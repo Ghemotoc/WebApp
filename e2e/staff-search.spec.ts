@@ -13,7 +13,8 @@
  * - the open dialog passes axe and doesn't scroll sideways at 390, 768 and 1440 px.
  * Criteria 4 to 6 (email search masked and logged, a member refused, per-role groups) are proved
  * by supabase/tests/database/455-staff-search.test.sql.
- * Test data: seed personas and the seed case R-000001; the owner's recent list is emptied first.
+ * Test data: seed personas and the oldest seed report case still in the database (R-000001 after a
+ * reset; another spec's clean-up may have removed it); the owner's recent list is emptied first.
  */
 import { type Browser, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
@@ -21,6 +22,19 @@ import { expect, test } from './support/test';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
+
+/**
+ * The reference of the oldest report case still in the database.
+ *
+ * Why not "R-000001" by name: epic-s1-e10.spec.ts clears adult_writer's open cases before its
+ * journey, and the seed case R-000001 can be one of them, so when that spec runs first on the
+ * same database the fixed reference finds nothing (Mac run BE, 11 Dec 2026).
+ */
+function oldestCaseReference(): string {
+  return runSql(
+    "select reference from public.cases where reference like 'R-%' order by reference limit 1;",
+  );
+}
 
 /** Opens an address in English as a persona, on a wide screen. */
 async function openAs(
@@ -70,7 +84,7 @@ test.describe('Find anything (S1-E11-43)', () => {
   }) => {
     const page = await openAs(browser, 'owner', '/staff/audit-log');
     // Step 1: the top bar's button opens it with the focus in the field.
-    const button = page.getByRole('button', { name: /^Find anything/ });
+    const button = page.getByRole('button', { name: /^Find a page, account, case or story/ });
     await button.click();
     await expect(searchDialog(page)).toBeVisible();
     await expect(page.getByRole('searchbox', { name: 'Search staff records' })).toBeFocused();
@@ -99,7 +113,8 @@ test.describe('Find anything (S1-E11-43)', () => {
       dialog.getByRole('region', { name: 'Accounts' }).getByRole('link', { name: /@adult_writer/ }),
     ).toBeVisible();
     // Step 2: the exact case reference and Enter open the case.
-    await field.fill('R-000001');
+    const caseReference = oldestCaseReference();
+    await field.fill(caseReference);
     await expect(dialog.getByRole('region', { name: 'Cases' })).toBeVisible();
     // The case page keeps itself under Recent in the background (remember_staff_record()), so
     // the test waits for that answer before opening the dialog again; reopening sooner raced it.
@@ -113,7 +128,9 @@ test.describe('Find anything (S1-E11-43)', () => {
     // Step 3: the empty field now lists the case under Recent.
     await pressFindKeys(page);
     await expect(
-      dialog.getByRole('region', { name: 'Recent' }).getByRole('link', { name: /R-000001/ }),
+      dialog
+        .getByRole('region', { name: 'Recent' })
+        .getByRole('link', { name: new RegExp(caseReference) }),
     ).toBeVisible();
     await page.context().close();
   });
@@ -122,8 +139,9 @@ test.describe('Find anything (S1-E11-43)', () => {
     const page = await openAs(browser, 'support', '/staff/support');
     await pressFindKeys(page);
     const dialog = searchDialog(page);
-    await dialog.getByRole('searchbox', { name: 'Search staff records' }).fill('R-000001');
-    await expect(dialog.getByRole('status')).toHaveText('Nothing found for “R-000001”.');
+    const caseReference = oldestCaseReference();
+    await dialog.getByRole('searchbox', { name: 'Search staff records' }).fill(caseReference);
+    await expect(dialog.getByRole('status')).toHaveText(`Nothing found for “${caseReference}”.`);
     await page.context().close();
   });
 

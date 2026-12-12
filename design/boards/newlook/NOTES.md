@@ -3880,6 +3880,24 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - In Play, English and Română switch the fields and the preview. A translation shows to readers only once every required field is filled; until then they read the English guide (LOCALISE-2).
 - The address is /country/language/guides/area/guide and keeps its end in every language. A guide is due for review 12 months after publishing.
 
+## S13-StaffSignIn · Staff: sign in
+- Address: /staff/sign-in
+- Bundle: NEWLOOK-14 (Staff site)
+- Canvas page: Staff (Version 60, builder gap 12 Dec 2026)
+- Live in Play: the three states under the card switch between the first visit, a personal Google account and the 15-minute pause
+
+**What changed**
+- NEW (Robert, 5 Dec 2026: staff sign in on a page of their own and land straight on /staff). Replaces the 17 Oct StaffSignIn board, which said ghemotoc.com; the domain is ghemotoc.tech (Robert, 1 Dec).
+- The staff bar without Find, the menu or a person (nobody is signed in), and Not staff? Member log-in on the right. One card on the page: the Staff kicker, Sign in, one line with the i, and Continue with Google, Google’s official G unchanged.
+- The old two-step list goes: Google runs its own two-step check on its page, so the card is one button. The explanations move into the i; recovery and first sign-in fold under Stuck?.
+
+**What it does**
+- Opened at /staff/sign-in, and from any /staff address while signed out (it comes back to that address after signing in). Continue with Google opens Google’s page and returns to /staff, Today (S01).
+- Only accounts on the staff domain (STAFF_EMAIL_DOMAIN, ghemotoc.tech) get in, and only when an owner or admin made them; a new account starts view-only, without areas holding personal data (Robert, 1 Dec).
+- A personal or member Google account: “That isn’t a ghemotoc.tech account” with Sign in with the work account, or use the member log-in. Nothing is created.
+- After 5 failed tries in a row: paused for 15 minutes (not built: docs/board-fixes.md).
+- Sessions end after 12 hours; changing a role asks for a fresh sign-in within 15 minutes (architecture 1.8.3).
+
 ## Q01-Covers · Quality check: every cover colour
 - Bundle: NEWLOOK-1 (Colours, type, components and the cover palette)
 - Canvas page: Quality check

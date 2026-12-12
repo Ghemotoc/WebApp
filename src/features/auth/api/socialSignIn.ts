@@ -28,6 +28,30 @@ export type SocialProvider = 'google' | 'apple' | 'azure';
 /** The providers in the order the boards show them. */
 export const socialProviders: SocialProvider[] = ['google', 'apple', 'azure'];
 
+/**
+ * Each provider's own switch (SOCIAL-1, Robert, 12 Dec 2026: Google, Microsoft and passkeys go
+ * live as each is set up; Apple waits for the paid developer account). A provider's button shows
+ * only while social_login and its own switch are both on.
+ */
+export const providerFlagOf: Record<SocialProvider, string> = {
+  google: 'social_login_google',
+  apple: 'social_login_apple',
+  azure: 'social_login_microsoft',
+};
+
+/**
+ * The providers whose buttons show, in board order.
+ *
+ * @param isOn - reads a flag by name (useFeatureFlags().isOn with a safe default of off)
+ * @returns no provider while social_login is off; otherwise each provider whose switch is on
+ */
+export function enabledSocialProviders(isOn: (flagKey: string) => boolean): SocialProvider[] {
+  // The main switch first: off means no provider at all, whatever their own switches say.
+  if (!isOn('social_login')) return [];
+  // Then each provider's own switch, keeping the order the boards draw.
+  return socialProviders.filter((provider) => isOn(providerFlagOf[provider]));
+}
+
 /** Which sign-up rule refused a provider sign-up (finish_social_sign_up()'s rule). */
 export type SocialSignUpRule =
   'age' | 'market' | 'username' | 'invite' | 'terms' | 'staff' | 'other';
@@ -40,7 +64,7 @@ export type SocialSignUpOutcome =
 const keptAnswersKey = 'social-sign-up-answers';
 
 /** Why the person went to the provider, when it isn't a sign-up or an ordinary log-in. */
-export type SocialReturnMode = 'link' | 'confirm';
+export type SocialReturnMode = 'link' | 'confirm' | 'staff';
 
 /** Where every provider sends the person back. */
 const returnPath = '/auth/social-return';
@@ -49,7 +73,8 @@ const returnPath = '/auth/social-return';
  * The address the provider sends the person back to.
  *
  * @param mode - 'link' when connecting from Settings; 'confirm' when logging in again to confirm
- *   deleting the account (S1-E13-03); nothing for a sign-up or log-in
+ *   deleting the account (S1-E13-03); 'staff' from the staff sign-in page (NEWLOOK-14, board
+ *   S13); nothing for a sign-up or log-in
  * @returns the full address on this site
  */
 export function socialReturnAddress(mode?: SocialReturnMode): string {
@@ -119,13 +144,15 @@ export async function startSocialSignUp(
  *
  * @param client - the shared Supabase client
  * @param provider - the provider chosen
- * @param mode - 'confirm' when logging in again to confirm deleting the account (S1-E13-03)
+ * @param mode - 'confirm' when logging in again to confirm deleting the account (S1-E13-03);
+ *   'staff' from the staff sign-in page, so a member account that comes back is refused there
+ *   (NEWLOOK-14, board S13)
  * Errors: throws when Supabase refuses to start, for example when the provider isn't set up.
  */
 export async function startSocialLogIn(
   client: AppSupabaseClient,
   provider: SocialProvider,
-  mode?: 'confirm',
+  mode?: 'confirm' | 'staff',
 ): Promise<void> {
   const { error } = await client.auth.signInWithOAuth({
     provider,

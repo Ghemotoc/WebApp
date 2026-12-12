@@ -1,6 +1,7 @@
 /**
  * GuideEntryList: the guides, areas or authors one tab of Staff › Guides lists, with Edit, and a
- * button to start a new one (story GUIDES-4; staff board S10).
+ * button to start a new one (story GUIDES-4; staff board S10, redrawn in NEWLOOK-14 as the staff
+ * table of board S10: the box with the Isabelline header row and a line between rows).
  *
  * Each row says where the entry stands: live or a draft, waiting for review, approved or sent
  * back, and in Due for review the day it was due.
@@ -9,6 +10,14 @@
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
+import {
+  staffTable,
+  staffTableBox,
+  staffTableCell,
+  staffTableHead,
+  staffTableHeading,
+  staffTableRowLine,
+} from '@/features/staff/lib/staffTableClasses';
 import { formatCalendarDate } from '@/lib/local-time';
 import type { GuideContentKind } from '@/schemas/guides';
 
@@ -58,10 +67,45 @@ function useStateWords() {
   };
 }
 
+/** What one row needs. */
+interface GuideEntryRowProps {
+  entry: GuideEditorEntry;
+  stateWords: string;
+  onEdit: (entry: GuideEditorEntry) => void;
+}
+
+/**
+ * One row: the title with its address under it, where it stands, and Edit.
+ *
+ * @returns the table row
+ */
+function GuideEntryRow({ entry, stateWords, onEdit }: GuideEntryRowProps) {
+  const { t } = useTranslation('guidesAdmin');
+  const title = titleOfContent(newestContentOf(entry)) || t('row.untitled');
+  return (
+    <tr className={`${staffTableRowLine} align-middle`}>
+      <td className={staffTableCell}>
+        <span className="block break-words font-semibold text-ink">{title}</span>
+        <span className="block type-meta text-ink-muted">/{entry.entryKey}</span>
+      </td>
+      <td className={`${staffTableCell} text-ink-muted`}>{stateWords}</td>
+      <td className={`${staffTableCell} text-right`}>
+        <Button
+          variant="secondary"
+          aria-label={t('row.editLabel', { title })}
+          onClick={() => onEdit(entry)}
+        >
+          {t('row.edit')}
+        </Button>
+      </td>
+    </tr>
+  );
+}
+
 /**
  * Renders the list.
  *
- * @returns the button and the rows
+ * @returns the button and the table
  */
 export function GuideEntryList({ tab, entries, onEdit, onNew }: GuideEntryListProps) {
   const { t } = useTranslation('guidesAdmin');
@@ -73,31 +117,35 @@ export function GuideEntryList({ tab, entries, onEdit, onNew }: GuideEntryListPr
         <Button onClick={() => onNew(newKind)}>{t(`new.${newKind}`)}</Button>
       </div>
       {entries.length === 0 && <p className="m-0 text-ink-muted">{t(`empty.${tab}`)}</p>}
-      <ul className="m-0 flex list-none flex-col p-0">
-        {entries.map((entry) => {
-          const title = titleOfContent(newestContentOf(entry)) || t('row.untitled');
-          return (
-            <li
-              key={`${entry.kind}-${entry.entryKey}`}
-              className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline py-3"
-            >
-              <span className="min-w-0 flex-1">
-                <span className="block break-words font-semibold text-ink">{title}</span>
-                <span className="block type-body text-ink-muted">
-                  /{entry.entryKey} · {stateWordsOf(entry, tab)}
-                </span>
-              </span>
-              <Button
-                variant="secondary"
-                aria-label={t('row.editLabel', { title })}
-                onClick={() => onEdit(entry)}
-              >
-                {t('row.edit')}
-              </Button>
-            </li>
-          );
-        })}
-      </ul>
+      {entries.length > 0 && (
+        <div className={staffTableBox}>
+          <table className={staffTable}>
+            <thead className={staffTableHead}>
+              <tr>
+                <th scope="col" className={staffTableHeading}>
+                  {t(`columns.${newKind}`)}
+                </th>
+                <th scope="col" className={staffTableHeading}>
+                  {t('columns.state')}
+                </th>
+                <th scope="col" className={staffTableHeading}>
+                  <span className="sr-only">{t('columns.actions')}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {entries.map((entry) => (
+                <GuideEntryRow
+                  key={`${entry.kind}-${entry.entryKey}`}
+                  entry={entry}
+                  stateWords={stateWordsOf(entry, tab)}
+                  onEdit={onEdit}
+                />
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }

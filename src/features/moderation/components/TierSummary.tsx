@@ -16,14 +16,6 @@ import type { CaseTier, QueueCase } from '../api/moderationQueue';
 /** The tiers from the most urgent down, as the cards are laid out. */
 const tiersInOrder: CaseTier[] = ['one_hour', 'same_day', 'two_days', 'seven_days'];
 
-/** The left edge of each card, from the board (red, pink, gold, grey). */
-const edgeOf: Record<CaseTier, string> = {
-  one_hour: 'border-l-destructive',
-  same_day: 'border-l-(--pill-blush-border)',
-  two_days: 'border-l-(--pill-gold-border)',
-  seven_days: 'border-l-border',
-};
-
 /**
  * Renders the cards.
  *
@@ -40,15 +32,12 @@ export function TierSummary({ openCases }: { openCases: QueueCase[] }) {
       {tiersInOrder.map((tier) => {
         const count = openCases.filter((theCase) => theCase.tier === tier).length;
         return (
-          <li
-            key={tier}
-            className={`flex flex-col gap-1 rounded-card border border-border border-l-4 bg-surface p-4 shadow-card ${edgeOf[tier]}`}
-          >
+          <li key={tier} className="flex flex-col gap-1 rounded-card bg-surface px-5 py-4">
             <span className="eyebrow">{t(`tiers.${tier}`)}</span>
-            <span className="font-heading type-heading font-bold text-ink-heading">
+            <span className="type-subheading text-ink-heading">
               {t('tierSummary.open', { count })}
             </span>
-            <span className="type-body text-ink-muted">{t(`tierSummary.${tier}`)}</span>
+            <span className="type-meta text-ink-muted">{t(`tierSummary.${tier}`)}</span>
           </li>
         );
       })}

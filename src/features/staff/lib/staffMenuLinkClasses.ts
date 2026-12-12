@@ -11,10 +11,13 @@
  * The classes of one menu link.
  *
  * @param props.isActive - true when the link is the page being shown (NavLink says so)
- * @returns the classes: a 44 px row, highlighted for the open page
+ * @returns the classes: a 44 px row, in the selected fill for the open page
  */
 export function staffMenuLinkClasses({ isActive }: { isActive: boolean }): string {
-  const shared =
-    'flex min-h-11 items-center rounded-field px-3 type-body no-underline hover:bg-tint';
-  return isActive ? `${shared} bg-tint font-semibold text-ink-heading` : `${shared} text-ink`;
+  // Board S01 (NEWLOOK-14): a 44 px row with a 12 px corner; the open page is the selected fill
+  // (Revolver by day, violet at night) with white words, never a left accent bar.
+  const shared = 'flex min-h-11 items-center gap-3 rounded-field px-3 type-body no-underline';
+  return isActive
+    ? `${shared} bg-(--quiet-pressed-bg) font-semibold text-(--quiet-pressed-text)`
+    : `${shared} text-ink hover:bg-paper`;
 }

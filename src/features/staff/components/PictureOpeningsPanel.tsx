@@ -30,11 +30,11 @@ export function PictureOpeningsPanel() {
     timeStyle: 'short',
   });
   return (
-    <details className="rounded-card border border-border bg-surface p-4">
-      <summary className="min-h-11 cursor-pointer content-center type-subheading text-ink-heading">
+    <details className="rounded-card bg-surface">
+      <summary className="flex min-h-16 cursor-pointer items-center px-6 py-4 type-subheading text-ink-heading">
         {t('home.pictureOpenings.heading')}
       </summary>
-      <div className="flex max-w-[720px] flex-col gap-3 pt-4">
+      <div className="flex max-w-[720px] flex-col gap-3 px-6 pb-6">
         <p className="m-0 type-body text-ink-muted">{t('home.pictureOpenings.intro')}</p>
         {openings.length === 0 ? (
           <p className="m-0 text-ink-muted">{t('home.pictureOpenings.none')}</p>

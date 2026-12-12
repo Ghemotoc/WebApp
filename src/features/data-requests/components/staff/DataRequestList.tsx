@@ -15,6 +15,14 @@ import { useDataRequestWords } from '../../hooks/useDataRequestWords';
 import { useDataRequestsTranslation } from '../../registerDataRequestsTranslations';
 
 import { DataRequestUrgencyPill } from './DataRequestUrgencyPill';
+import {
+  staffTable,
+  staffTableBox,
+  staffTableCell,
+  staffTableHead,
+  staffTableHeading,
+  staffTableRow,
+} from '../../../staff/lib/staffTableClasses';
 
 /**
  * The request cell: the reference as a link to the request's page, and the person under it.
@@ -76,35 +84,37 @@ export function DataRequestList({ requests }: { requests: DataRequest[] }) {
   const { headings, cellsOf } = useColumns();
   return (
     <>
-      <table className="hidden w-full border-collapse type-body lg:table">
-        <caption className="sr-only">{t('staff.listHeading')}</caption>
-        <thead>
-          <tr className="border-b border-border text-left text-ink-muted">
-            <th scope="col" className="py-2 pr-4 font-semibold">
-              {t('staff.columns.request')}
-            </th>
-            {headings.map((heading) => (
-              <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
-                {heading}
+      <div className={`hidden lg:block ${staffTableBox}`}>
+        <table className={staffTable}>
+          <caption className="sr-only">{t('staff.listHeading')}</caption>
+          <thead className={staffTableHead}>
+            <tr>
+              <th scope="col" className={staffTableHeading}>
+                {t('staff.columns.request')}
               </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {requests.map((request) => (
-            <tr key={request.id} className="border-b border-border align-top">
-              <td className="py-3 pr-4">
-                <RequestCell request={request} />
-              </td>
-              {cellsOf(request).map((cell, index) => (
-                <td key={headings[index]} className="py-3 pr-4">
-                  {cell}
-                </td>
+              {headings.map((heading) => (
+                <th key={heading} scope="col" className={staffTableHeading}>
+                  {heading}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {requests.map((request) => (
+              <tr key={request.id} className={staffTableRow}>
+                <td className={staffTableCell}>
+                  <RequestCell request={request} />
+                </td>
+                {cellsOf(request).map((cell, index) => (
+                  <td key={headings[index]} className={staffTableCell}>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <ul className="m-0 flex list-none flex-col gap-4 p-0 lg:hidden">
         {requests.map((request) => (
           <li key={request.id} className="rounded-card border border-border bg-surface p-4">

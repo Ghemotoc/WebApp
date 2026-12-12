@@ -32,7 +32,7 @@ export function StaffSearchResults({ groups, onOpen }: StaffSearchResultsProps) 
     <div className="flex flex-col gap-4">
       {groups.map((group) => (
         <section key={group.name} aria-labelledby={`staff-search-${group.name}`}>
-          <h3 id={`staff-search-${group.name}`} className="m-0 px-3 pb-1 eyebrow">
+          <h3 id={`staff-search-${group.name}`} className="m-0 px-3 pt-3 pb-2 eyebrow">
             {t(`search.groups.${group.name}`)}
           </h3>
           <ul className="m-0 flex list-none flex-col p-0">
@@ -41,7 +41,7 @@ export function StaffSearchResults({ groups, onOpen }: StaffSearchResultsProps) 
                 <Link
                   to={item.href}
                   onClick={onOpen}
-                  className="flex min-h-11 flex-wrap items-baseline gap-x-3 rounded-field px-3 py-2 no-underline hover:bg-tint"
+                  className="flex min-h-11 flex-wrap items-baseline gap-x-3 rounded-field px-3 py-2 no-underline hover:bg-(--staff-pick)"
                 >
                   <span className="type-body font-semibold text-ink-heading">{item.label}</span>
                   {item.detail !== '' && (

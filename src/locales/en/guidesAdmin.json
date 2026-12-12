@@ -127,5 +127,12 @@
     "list": "List",
     "quote": "Quote marks",
     "send": "Paper plane"
+  },
+  "columns": {
+    "guide": "Guide",
+    "guide_area": "Area",
+    "guide_author": "Author",
+    "state": "Where it stands",
+    "actions": "Actions"
   }
 }

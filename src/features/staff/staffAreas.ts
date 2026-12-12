@@ -9,14 +9,22 @@
  * convenience, never the protection: every staff action is checked again by the server
  * (architecture 1.8.1).
  * Every story that adds a staff page adds its area here, inside its side menu group (DASH-1:
- * Safety, People, Content, Website, System; Robert, 6 Nov 2026, 18:34 UTC).
+ * Safety, People, Content, Website, System; Robert, 6 Nov 2026, 18:34 UTC; Community joined in
+ * NEWLOOK-14, Robert, 5 Dec 2026).
  */
 
 /**
  * The side menu's groups, in the order they show (bundle DASH-1; Robert picked "Safety, People,
  * Content, Website, System" on 6 Nov 2026, 18:34 UTC). Each page belongs to exactly one.
  */
-export const staffMenuGroups = ['safety', 'people', 'content', 'website', 'system'] as const;
+export const staffMenuGroups = [
+  'safety',
+  'people',
+  'content',
+  'community',
+  'website',
+  'system',
+] as const;
 
 /** One of the side menu's groups. */
 export type StaffMenuGroup = (typeof staffMenuGroups)[number];
@@ -143,7 +151,7 @@ export const staffAreaPages: StaffAreaPage[] = [
     labelKey: 'nav.roles',
     descriptionKey: 'home.areas.roles',
   },
-  // Content: stories and what sits around them.
+  // Content: the stories themselves, the classics and the tags.
   // Stories (S1-E11-07): every story, for owner, admin, moderator and support (view only).
   {
     area: 'stories',
@@ -151,14 +159,6 @@ export const staffAreaPages: StaffAreaPage[] = [
     group: 'content',
     labelKey: 'nav.stories',
     descriptionKey: 'home.areas.stories',
-  },
-  // Stories › Featured (S1-E5-10): owner and admin pick Featured this week from the ranking.
-  {
-    area: 'featured',
-    href: '/staff/featured',
-    group: 'content',
-    labelKey: 'nav.featured',
-    descriptionKey: 'home.areas.featured',
   },
   // Stories › Classics (S1-E11-16): owner and admin, beside the Stories list (S1-E11-07).
   {
@@ -176,11 +176,21 @@ export const staffAreaPages: StaffAreaPage[] = [
     labelKey: 'nav.tags',
     descriptionKey: 'home.areas.tags',
   },
-  // Contests (S1-E11-15; CONTESTS-13b1): owner and admin, with the other content areas.
+  // Community (Robert, 5 Dec 2026, 17:05 UTC: "put all community features together in Staff";
+  // regrouped in NEWLOOK-14, docs/board-fixes.md): Featured, Contests, Writers' hub and Forums.
+  // Stories › Featured (S1-E5-10): owner and admin pick Featured this week from the ranking.
+  {
+    area: 'featured',
+    href: '/staff/featured',
+    group: 'community',
+    labelKey: 'nav.featured',
+    descriptionKey: 'home.areas.featured',
+  },
+  // Contests (S1-E11-15; CONTESTS-13b1): owner and admin, with the other community areas.
   {
     area: 'contests',
     href: '/staff/contests',
-    group: 'content',
+    group: 'community',
     labelKey: 'nav.contests',
     descriptionKey: 'home.areas.contests',
   },
@@ -188,9 +198,18 @@ export const staffAreaPages: StaffAreaPage[] = [
   {
     area: 'contests',
     href: '/staff/hub',
-    group: 'content',
+    group: 'community',
     labelKey: 'nav.hub',
     descriptionKey: 'home.areas.hub',
+  },
+  // Forum categories, forums and subforums (FORUMS-1a, S1-E8-01): part of Settings in
+  // architecture 1.8.2 ("categories, forums"), so the same owner and admins.
+  {
+    area: 'settings',
+    href: '/staff/forums',
+    group: 'community',
+    labelKey: 'nav.forums',
+    descriptionKey: 'home.areas.forums',
   },
   // Website: the public pages and the sponsors shown on them.
   // The website CMS: home page, notice banners, help and questions (S1-E11-06, 10, 12), owner
@@ -238,15 +257,6 @@ export const staffAreaPages: StaffAreaPage[] = [
     group: 'system',
     labelKey: 'nav.settings',
     descriptionKey: 'home.areas.settings',
-  },
-  // Forum categories, forums and subforums (FORUMS-1a, S1-E8-01): part of Settings in
-  // architecture 1.8.2 ("categories, forums"), so the same owner and admins.
-  {
-    area: 'settings',
-    href: '/staff/forums',
-    group: 'system',
-    labelKey: 'nav.forums',
-    descriptionKey: 'home.areas.forums',
   },
   // The March test numbers (S1-E15-02), just before the audit log (architecture 1.8.2).
   {

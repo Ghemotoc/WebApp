@@ -5,17 +5,22 @@
  * with the tests; this file only wires in the drawing library, the fonts, the cat and the
  * secrets.
  *
+ * The drawing library is vendor/drawing.js (satori draws the tree as SVG, resvg turns the SVG into
+ * a PNG) with its two wasm files, built by scripts/link-cards/build-drawing-bundle.sh. It replaced
+ * `npm:@vercel/og` on 12 Dec 2026 (LINKCARDS-DEPLOY): Supabase's deploy refused the function with
+ * @vercel/og at more than its 5 MB limit; this way the whole function is about 2.4 MB.
+ *
  * Who calls it: the database, every 2 minutes while a card is due and no batch is running
  * (run_link_card_worker(), job run-link-card-worker, through pg_net) with the worker key, and
  * the function itself for the next batch after a full one. It answers at once (202) and draws
  * afterwards (EdgeRuntime.waitUntil), so pg_net never waits on a drawing. Nobody else.
  *
- * Set up by hand at go-live (docs/runbooks/scheduled-jobs.md):
- * 1. `npx supabase functions deploy link-cards --no-verify-jwt` (the worker key is the check, not
- *    a user's session; config.toml says the same for local runs and lists the static files);
- * 2. `npx supabase secrets set LINK_CARD_WORKER_KEY=… BRAND_NAME=…` (the product name lives only
+ * Set up (docs/runbooks/scheduled-jobs.md):
+ * 1. deployed by Supabase's GitHub integration when main changes, with verify_jwt = false (the
+ *    worker key is the check, not a user's session) and the static files from config.toml;
+ * 2. by hand once: `npx supabase secrets set LINK_CARD_WORKER_KEY=… BRAND_NAME=…` (the product name lives only
  *    in settings and secrets, CLAUDE.md "Names and domains are settings");
- * 3. the Vault secrets link_card_worker_url (this function's address) and link_card_worker_key
+ * 3. by hand once, after the first deploy: the Vault secrets link_card_worker_url (this function's address) and link_card_worker_key
  *    (the same key). Until both are set the job does nothing and pages keep the colour square.
  * Supabase gives every Edge Function SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
  *
@@ -24,14 +29,14 @@
  * WOFF2; scripts/link-cards/merge-card-fonts.py), from Fontsource, SIL Open Font Licence
  * (fonts/OFL-*.txt). The brand is the quiet cat from the brand kit, in brand/.
  */
-// @ts-expect-error Deno resolves npm: imports; the repository's type check (Node) can't.
-import { ImageResponse } from 'npm:@vercel/og@^0';
+import { initLayout, initRaster, Resvg, satori } from './vendor/drawing.js';
 
 import englishWords from '../../../src/locales/en/linkCards.json' with { type: 'json' };
 import romanianWords from '../../../src/locales/ro/linkCards.json' with { type: 'json' };
 
 import { CARD_HEIGHT, CARD_WIDTH } from './cards.ts';
 import type { CardBrand, CardNode, CardWords } from './cards.ts';
+import type { DrawingFont } from './vendor/drawing.js';
 import { CARDS_A_CALL, CARDS_FIRST_CALL, handleLinkCards } from './worker.ts';
 
 /** The parts of Deno's global this file uses (declared here so the repository's type check reads it). */
@@ -45,12 +50,7 @@ declare const Deno: {
 const cardWordsByLanguage: Record<'ro' | 'en', CardWords> = { en: englishWords, ro: romanianWords };
 
 /** One font as the drawing library takes it. */
-interface CardFont {
-  name: string;
-  data: ArrayBuffer;
-  weight: 400 | 600 | 700;
-  style: 'normal';
-}
+type CardFont = DrawingFont;
 
 /**
  * The font files: family, file prefix and weight. Each is ONE file holding every letter set
@@ -123,6 +123,32 @@ async function cardBrand(): Promise<CardBrand | null> {
 /** The brand, read once for each running copy of the function rather than for every call. */
 const brandOnce = cardBrand().catch(() => null);
 
+/** The two wasm engines, started once per running copy of the function. */
+let startedEngines: Promise<void> | null = null;
+
+/**
+ * Starts satori's layout engine (vendor/yoga.wasm) and resvg's renderer (vendor/resvg.wasm) on
+ * first use. Both are static files of this function, so nothing is fetched from the internet.
+ * If starting fails, the next card tries again rather than every card failing for good.
+ *
+ * @returns when both are ready
+ */
+function drawingEngines(): Promise<void> {
+  if (startedEngines === null) {
+    startedEngines = (async () => {
+      const [yogaWasm, resvgWasm] = await Promise.all([
+        readOwnFile('vendor/yoga.wasm'),
+        readOwnFile('vendor/resvg.wasm'),
+      ]);
+      await Promise.all([initLayout(yogaWasm), initRaster(resvgWasm)]);
+    })().catch((problem: unknown) => {
+      startedEngines = null;
+      throw problem;
+    });
+  }
+  return startedEngines;
+}
+
 /**
  * Draws one card's tree as a 1200 × 630 PNG.
  *
@@ -130,8 +156,21 @@ const brandOnce = cardBrand().catch(() => null);
  * @returns the PNG bytes
  */
 async function drawCard(tree: CardNode): Promise<Uint8Array> {
-  const image = new ImageResponse(tree, { width: CARD_WIDTH, height: CARD_HEIGHT, fonts: await cardFonts() });
-  return new Uint8Array(await image.arrayBuffer());
+  // Step 1: make sure both wasm engines are running (only the first card waits for this).
+  await drawingEngines();
+  // Step 2: lay the card out and draw it as SVG, with the fonts from fonts/.
+  const svg = await satori(tree, { width: CARD_WIDTH, height: CARD_HEIGHT, fonts: await cardFonts() });
+  // Step 3: turn the SVG into a 1200 px wide PNG, then free the renderer's wasm memory, because
+  // one copy of the function draws many cards in a row.
+  const renderer = new Resvg(svg, { fitTo: { mode: 'width', value: CARD_WIDTH } });
+  try {
+    const image = renderer.render();
+    const png = image.asPng();
+    image.free();
+    return png;
+  } finally {
+    renderer.free();
+  }
 }
 
 /** The Edge Runtime's hook for work after the answer (Supabase background tasks). */

@@ -3,11 +3,15 @@
  * criterion 2; S1-E10-09). EU Regulation 2021/784 art. 3(3) gives one hour from the order to
  * remove terrorist content, so the notice says the time left in words and links straight to it.
  *
- * Who shows it: StaffTodayList, once for each open order. Amber only for this warning (staff
- * pages at night, 22 Nov 2026).
+ * Who shows it: StaffTodayList, once for each open order. Drawn as board S01's alert (NEWLOOK-14):
+ * the shield, the order and its time in the staff warning colour (red by day, amber at night) on
+ * its pale fill, and Open the order as the page's one main button.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+
+import { buttonClassName } from '@/components/ui/buttonStyles';
+import { StaffMenuIcon } from '@/components/icons/StaffMenuIcon';
 
 import { todayItemHref, type TodayItem } from '../../api/staffToday';
 import { isOverdue, relativeTime } from '../../lib/todayTime';
@@ -35,17 +39,19 @@ export function RemovalOrderNotice({ order }: { order: TodayItem }) {
   return (
     <section
       aria-labelledby={headingId}
-      className="flex flex-col gap-2 rounded-card border border-(--warning-border) bg-(--warning-bg) p-4 text-(--warning-text)"
+      className="flex flex-wrap items-center gap-4 rounded-card border border-(--staff-warn) bg-(--staff-warn-bg) px-5 py-4 text-ink"
     >
-      <h2 id={headingId} className="m-0 type-subheading">
-        {t('today.removalOrder.heading', { label: order.label ?? '' })}
-      </h2>
-      {order.detail !== null && <p className="m-0 type-body">{order.detail}</p>}
-      <p className="m-0 type-body font-semibold">{t(timeKey, { when })}</p>
-      <Link
-        to={todayItemHref(order)}
-        className="self-start type-label text-(--warning-text) underline"
-      >
+      <span className="text-(--staff-warn)">
+        <StaffMenuIcon name="safety" size={24} />
+      </span>
+      <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1">
+        <h2 id={headingId} className="m-0 type-label font-semibold text-(--staff-warn)">
+          {t('today.removalOrder.heading', { label: order.label ?? '' })}
+        </h2>
+        <p className="m-0 type-body font-semibold text-(--staff-warn)">{t(timeKey, { when })}</p>
+        {order.detail !== null && <p className="m-0 max-w-none type-body">{order.detail}</p>}
+      </div>
+      <Link to={todayItemHref(order)} className={buttonClassName({ variant: 'primary' })}>
         {t('today.removalOrder.open')}
       </Link>
     </section>

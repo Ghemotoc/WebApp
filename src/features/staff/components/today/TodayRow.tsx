@@ -1,9 +1,10 @@
 /**
- * TodayRow: one waiting item in the Today page's Needs you list (story S1-E11-44, criterion 1).
+ * TodayRow: one waiting item in the Today page's Needs you table (story S1-E11-44, criterion 1;
+ * drawn as board S01's table row in NEWLOOK-14).
  *
- * Who shows it: StaffTodayList. What it shows: the area, the item's code and a few words, when it
- * is due (or how long it has waited) and one action: Claim for a case nobody holds, Open for the
- * rest. Claim calls admin_claim_case through useClaimTodayCase, then opens the case. An overdue
+ * Who shows it: StaffTodayList. What it shows, one cell each: the area, the item's code and a few
+ * words, when it is due (or how long it has waited) and one action: Claim for a case nobody
+ * holds, Open for the rest. Claim calls admin_claim_case through useClaimTodayCase, then opens the case. An overdue
  * deadline is written out in words, not shown by colour alone (WCAG 2.2, 1.4.1).
  */
 import { useState } from 'react';
@@ -15,8 +16,11 @@ import { useClaimTodayCase } from '../../hooks/useStaffToday';
 import { isOverdue, relativeTime } from '../../lib/todayTime';
 import { dateLocaleFor } from '../../../../lib/romania-time';
 
-/** The quiet button look staff rows share (S1-E11-40): 44 px tall, plum text on the tint. */
-const actionClasses = 'button-glass inline-flex min-h-11 items-center px-4 no-underline';
+/** The row's action: a 44 px tall link-coloured text action, as the board's "Open" (S01). */
+const actionClasses =
+  'inline-flex min-h-11 items-center type-label text-link underline underline-offset-4 hover:text-(--link-hover)';
+/** A table cell: 12 px by 16 px, the fine line under the row; under 768 px the cells stack. */
+const cellClasses = 'px-4 py-3 align-top max-md:block max-md:py-1';
 
 /**
  * Says when the item is due, overdue, or how long it has waited.
@@ -69,7 +73,7 @@ function ClaimButton({ item, name }: { item: TodayItem; name: string }) {
     <div className="flex flex-col items-start gap-2">
       <button
         type="button"
-        className={actionClasses}
+        className={`${actionClasses} bg-transparent`}
         aria-label={t('today.claimFor', { label: name })}
         disabled={claim.isPending}
         onClick={() => void claimThenOpen()}
@@ -89,7 +93,7 @@ function ClaimButton({ item, name }: { item: TodayItem; name: string }) {
  * Renders the row.
  *
  * @param props.item - the waiting item
- * @returns the list item
+ * @returns the table row
  */
 export function TodayRow({ item }: { item: TodayItem }) {
   const { t, i18n } = useTranslation('staff');
@@ -99,37 +103,38 @@ export function TodayRow({ item }: { item: TodayItem }) {
   const time = useTimeWords(item, i18n.language);
 
   return (
-    <li className="flex flex-wrap items-center justify-between gap-4 border-b border-border py-3 last:border-b-0">
-      {/* Step 2: area, code and a few words on the left. */}
-      <div className="flex min-w-0 flex-col gap-1">
-        <span className="eyebrow">{area}</span>
-        <span className="type-label text-ink-heading">
-          {item.label !== null && <span className="font-semibold">{item.label}</span>}
-          {item.label !== null && item.detail !== null && ' · '}
-          {item.detail}
+    <tr className="border-b border-border last:border-b-0 max-md:block max-md:py-2">
+      {/* Step 2: the area, then the code and a few words, then the time words. */}
+      <td className={`${cellClasses} type-meta whitespace-nowrap text-ink-muted`}>{area}</td>
+      <td className={cellClasses}>
+        <span className="block type-label font-semibold text-ink-heading">
+          {item.label ?? area}
         </span>
-        <span
-          className={
-            time.isWarning
-              ? 'type-meta font-semibold text-(--warning-text)'
-              : 'type-meta text-ink-muted'
-          }
-        >
-          {time.text}
-        </span>
-      </div>
-      {/* Step 3: one action on the right. */}
-      {item.action === 'claim' ? (
-        <ClaimButton item={item} name={name} />
-      ) : (
-        <Link
-          to={todayItemHref(item)}
-          className={actionClasses}
-          aria-label={t('today.openFor', { label: name })}
-        >
-          {t('today.open')}
-        </Link>
-      )}
-    </li>
+        {item.detail !== null && (
+          <span className="mt-1 block type-meta text-ink-muted">{item.detail}</span>
+        )}
+      </td>
+      <td
+        className={`${cellClasses} whitespace-nowrap ${
+          time.isWarning ? 'type-body font-semibold text-(--staff-warn)' : 'type-body text-ink'
+        }`}
+      >
+        {time.text}
+      </td>
+      {/* Step 3: one action. */}
+      <td className={cellClasses}>
+        {item.action === 'claim' ? (
+          <ClaimButton item={item} name={name} />
+        ) : (
+          <Link
+            to={todayItemHref(item)}
+            className={actionClasses}
+            aria-label={t('today.openFor', { label: name })}
+          >
+            {t('today.open')}
+          </Link>
+        )}
+      </td>
+    </tr>
   );
 }

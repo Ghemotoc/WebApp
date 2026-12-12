@@ -46,4 +46,12 @@ export interface AgeCheckService {
    *   or expired), so nothing is stored
    */
   fetchResult: (sessionId: string, rawBody: string) => Promise<AgeCheckResult | null>;
+  /**
+   * Deletes the session at the service once its result is stored, so the service keeps nothing
+   * about the check (Didit only: Privacy notice 1.3 promises it; LEGAL, 12 Dec 2026). Services
+   * without it keep their own retention.
+   *
+   * @returns true when the service deleted it (or had already), false when it couldn't be reached
+   */
+  forgetSession?: (sessionId: string) => Promise<boolean>;
 }

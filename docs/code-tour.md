@@ -284,9 +284,9 @@ Things that need a secret or talk to another company (email, the picture check, 
 | `src/features/avatars/components/PersonAvatar.tsx` | The one small round avatar beside a person's name (posts, comments, notifications, chats, followed writers, writers in search, the dashboard's latest comments): initials in Inter 600 on a plain circle of the person's colour, the drawn avatar over them | LOOK-7, CALM-3 |
 | `src/components/ui/Shelf.tsx`, `useShelfScroll.ts`, `ShelfArrows.tsx` | Every sideways row of stories (CALM-4): 5 whole covers from 1024 px, 4 from 600 px, 2.3 on phones, no fade and no scrollbar; Previous and Next at the top right beside "View 54" move one screenful and are aria-disabled at the ends; phones swipe and snap. Tests in `Shelf.test.tsx` and `e2e/design-page.spec.ts` | S1-E1-03, CALM-4 |
 | `src/features/<feature>/` | One folder per feature: `components/` (screens), `hooks/` (data hooks), `api/` (Supabase calls) and a `README.md` | each feature story; `home/` by S1-E1-01 |
-| `src/lib/` | Shared helpers: `i18n.ts` (translations), `i18n-loading.ts` (English downloads only when someone reads in it; the reader speed fix; the English of the reader's feature namespaces, people, ads and library, loads there too, so `createNamespaceTranslations()` gets only their Romanian), `utils.ts` (`cn` for class names), `database.types.ts` (generated, never edited by hand), `supabase.ts` (the one browser client, loaded on demand; null without settings), `language-preference.ts` (the language kept in this browser), `romanian-text.ts` (ş and ţ become ș and ț), `query-retry.ts` (a refused read, 401 or 403, isn't retried; api/ functions keep the response status as the error's cause), `browserBarColour.ts` (`matchBrowserBarsToPage()`: the `theme-color` metas take `--paper`, the staff frame's own beige on a staff page, called by `applyTheme`, `applyLook`, `applyHighContrast` and the staff area's `StaffBrowserBars`, so a phone's bars match the page instead of showing black; CALM-1), and later `platform/` adapters | S1-E1-01, S1-E1-02, S1-E1-04, S1-E2-QA, CALM-1 |
+| `src/lib/` | Shared helpers: `i18n.ts` (translations), `i18n-loading.ts` (English downloads only when someone reads in it; the reader speed fix; the English of the reader's feature namespaces, people, ads and library, loads there too, so `createNamespaceTranslations()` gets only their Romanian), `utils.ts` (`cn` for class names), `database.types.ts` (generated, never edited by hand), `supabase.ts` (the one browser client, loaded on demand; null without settings), `language-preference.ts` (the language kept in this browser), `romanian-text.ts` (ş and ţ become ș and ț), `query-retry.ts` (a refused read, 401 or 403, isn't retried; api/ functions keep the response status as the error's cause), `browserBarColour.ts` (`matchBrowserBarsToPage()`: the `theme-color` metas take `--paper`, the staff frame's page colour on a staff page, called by `applyTheme`, `applyLook`, `applyHighContrast` and the staff area's `StaffBrowserBars`, so a phone's bars match the page instead of showing black; CALM-1), and later `platform/` adapters | S1-E1-01, S1-E1-02, S1-E1-04, S1-E2-QA, CALM-1 |
 | `src/locales/ro/`, `src/locales/en/` | All interface text, one JSON file per namespace; same keys in both | S1-E1-01, S1-E1-04 |
-| `src/styles/` | `tokens.css` (every colour: Lilac mist by day, one block per other look under `data-look` (G2), monochrome greys at night on one flat #0E0E10 page with solid grey boxes and no blur or shadows (NIGHT-1, NIGHT-2), with Valentino main buttons in Lilac mist and each theme's own button colour in the others (`[data-theme='night'][data-look=…]`; the flat themes bundle, 23 Nov 2026) and the staff set under `data-area="staff"` (flat beige by day; pure black and grey at night, amber #FFC98A only for warnings), plus fonts, type sizes, radii and shadows, from the liquid glass handoff), `fonts.css` (self-hosted fonts: Funnel Display for headings, Inter, Literata for story text and Playwrite Cuba for handwriting; FONTS), `index.css` (global rules: the flat page colour on `<html>` with nothing painted behind it (no mesh or gradient since the flat themes bundle, 23 Nov 2026), the type styles `type-display` to `type-reading` and the `cover-edge` hairline on every cover (CALM-1), glass blur on `bg-surface`, the main website's 3D liquid glass on member cards, floating bars (`glass-float`), nav pills (`nav-track`, `nav-bubble`) and coloured bands (`glass-band-deep`, `glass-band-tint`), with the main button's lighter hover colour `--plum-hover-*` (GLASS-2, guarded by `scripts/glass-like-website.test.ts`), focus ring with its halo, reduce motion and reduce transparency, tmc-* classes), `contrast-pairs.ts` (the pairs CI checks in all four looks, `scripts/token-contrast.test.ts`, which also follows a token that names another, such as `--thread: var(--accent)`) | S1-E1-01, S1-E1-03, G1, CALM-1 |
+| `src/styles/` | `tokens.css` (every colour: Lilac mist by day, one block per other look under `data-look` (G2), monochrome greys at night on one flat #0E0E10 page with solid grey boxes and no blur or shadows (NIGHT-1, NIGHT-2), with Valentino main buttons in Lilac mist and each theme's own button colour in the others (`[data-theme='night'][data-look=…]`; the flat themes bundle, 23 Nov 2026) and the staff set under `data-area="staff"` (since NEWLOOK-14 the new look itself, pinned whatever look a member picked: the lilac bar and side menu by day, #0E0E10 with a #141416 bar at night, violet #7B3A91 for the open page, and `--staff-warn` red by day or amber #FFC98A at night only for warnings), plus fonts, type sizes, radii and shadows, from the liquid glass handoff), `fonts.css` (self-hosted fonts: Funnel Display for headings, Inter, Literata for story text and Playwrite Cuba for handwriting; FONTS), `index.css` (global rules: the flat page colour on `<html>` with nothing painted behind it (no mesh or gradient since the flat themes bundle, 23 Nov 2026), the type styles `type-display` to `type-reading` and the `cover-edge` hairline on every cover (CALM-1), glass blur on `bg-surface`, the main website's 3D liquid glass on member cards, floating bars (`glass-float`), nav pills (`nav-track`, `nav-bubble`) and coloured bands (`glass-band-deep`, `glass-band-tint`), with the main button's lighter hover colour `--plum-hover-*` (GLASS-2, guarded by `scripts/glass-like-website.test.ts`), focus ring with its halo, reduce motion and reduce transparency, tmc-* classes), `contrast-pairs.ts` (the pairs CI checks in all four looks, `scripts/token-contrast.test.ts`, which also follows a token that names another, such as `--thread: var(--accent)`) | S1-E1-01, S1-E1-03, G1, CALM-1 |
 | `src/schemas/` | zod schemas shared with edge functions | first story with a form or function |
 | `src/test/` | Test set-up; later fixtures and MSW mocks | S1-E1-01 |
 | `public/` | Files copied as they are into `dist/`: `_redirects` (every address serves `index.html` on Cloudflare Pages), `theme-init.js` (light or night before the first paint, and the browser bars' colour, CALM-1) and `zod-init.js` (zod without eval, QA-1c) and `ads.txt` (the AdSense publisher allowed to sell ads on the site; `index.html` carries the matching `google-adsense-account` meta tag, S1-E12-04) | S1-E1-01, S1-E1-03 |
@@ -482,7 +482,7 @@ Yoti → /age-check/return (AgeCheckReturnPage) → my_age_check() every 2 s →
 
 `AgeCheckNotice` in `AppLayout` links an account that waits for a check to `/age-check` (hidden while `adults_only` is on). While `YOTI` isn't "real", `server/age-check/stub.ts` plays Yoti with its own page. Tests: `199` in `supabase/tests/database/`, `server/age-check.test.ts`, `src/features/age-check/lib/returnOutcome.test.ts`, `e2e/age-check.spec.ts`.
 
-With `AGE_CHECK_SERVICE=didit` (DIDIT-1), Didit takes Yoti's place: `server/age-check/didit.ts` starts the 13+ or 16+ face-only workflow (my_age_check()'s `face_minimum_age`), checks Didit's HMAC signature and fetches the decision; the estimate goes once, signed, to `record_face_age_check()`, which judges it against the date of birth (`face_age_check_result()`) and stores only the result. A mismatch keeps the account read-only and opens a manual check plus a support ticket (`open_age_proof_ticket()`). Tests: `501` in `supabase/tests/database/`, `server/age-check/didit.test.ts`.
+With `AGE_CHECK_SERVICE=didit` (DIDIT-1), Didit takes Yoti's place: `server/age-check/didit.ts` starts the 13+ or 16+ face-only workflow (my_age_check()'s `face_minimum_age`), checks Didit's HMAC signature and fetches the decision; the estimate goes once, signed, to `record_face_age_check()`, which judges it against the date of birth (`face_age_check_result()`) and stores only the result; the server then deletes the session at Didit (`forgetSession`, Privacy notice 1.3). A mismatch keeps the account read-only and opens a manual check plus a support ticket (`open_age_proof_ticket()`). Tests: `501` in `supabase/tests/database/`, `server/age-check/didit.test.ts`.
 
 When a check fails (S1-E2-08b), `ManualCheckPanel` offers "Ask for a manual check":
 
@@ -763,7 +763,7 @@ The schedule itself is `docs/retention.md`; every keep time is a setting (`*_kee
 stories / chapters / profiles / spaces / forum_threads / moderated_items change → link_card_mark_*() triggers → link_cards.stale
 every 2 minutes run-link-card-worker → run_link_card_worker() → pg_net → supabase/functions/link-cards/index.ts
   → worker.ts: link_card_worker_claim() (what each card may show, by the P07 rules; withdrawn files deleted at once)
-  → drawings.ts, more-drawings.ts, card-parts.ts + cards.ts (plain trees) → satori via npm:@vercel/og (index.ts, fonts in fonts/) → PNG
+  → drawings.ts, more-drawings.ts, card-parts.ts + cards.ts (plain trees) → satori + resvg from vendor/drawing.js (index.ts, fonts in fonts/) → PNG
   → Storage upload to link-cards/<random>.png → link_card_worker_save()
 a shared link → server/link-preview.ts → get_link_preview() → card { path, alt } → og:image 1200 × 630
 a profile     → server/profile-head.ts → profile_search_head() → card (adults with open profiles only)
@@ -832,7 +832,11 @@ Tests: `202` in `supabase/tests/database/`, `e2e/onboarding.spec.ts`, `api/regio
 
 ## Google, Apple, Microsoft and passkeys (S1-E2-09)
 
-All behind the `social_login` and `passkey_login` flags (off in March). A provider only replaces the
+All behind the `social_login` and `passkey_login` flags (off in March). Since SOCIAL-1 each
+provider also has its own switch (`social_login_google`, `social_login_microsoft`,
+`social_login_apple`): `useSocialProviders` (src/features/auth/hooks/) lists the ones on, and every
+screen that draws a provider button reads it, so Apple stays hidden until its developer account
+exists. A provider only replaces the
 password: the rest of the sign-up form, and the same database rules, still apply.
 
 ```
@@ -986,6 +990,8 @@ Tests: `supabase/tests/database/160-classic-works.test.sql`, `src/features/staff
 
 Many classics at once (Robert, 26 Nov 2026): the texts sit in `content/classics/bulk-2026-11/` as compressed JSON lines. Actions › "Load classics" (`.github/workflows/load-classics.yml`) runs `scripts/classics/build-load-sql.py`, which writes SQL parts that each define `pg_temp.load_classic` (`scripts/classics/load-classic.sql`) and run it once per work: the same steps as the three `admin_*` functions above, as the database owner, with the owner account in the audit log. The test is in `scripts/repository-setup.test.ts`.
 
+Genres and tags for every classic (CLASSICS-TAGS; Robert, 12 Dec 2026): `content/classics/tags/classic-tags.jsonl` lists each live classic's genres and tags (`vocabulary.txt` holds each tag's English and Romanian name; rules in that folder's README). Actions › "Load classics" in mode `tags` runs `scripts/classics/build-tags-sql.py`, whose parts call `pg_temp.name_classic_tags` and `pg_temp.tag_classic` (`scripts/classics/tag-classic.sql`): approved rows in `tags` with their names in `tag_names` (existing tags reused), genres into `stories.genre_slugs`, the work's `story_tags`, one audit row; no chapter is read or written. Test: `scripts/classics/classic-tags.test.ts`.
+
 Collections we only partly have (boards B21 and B22; Robert, 1 Dec 2026, approved 3 Dec 2026): a work line may carry `contents: [{title, missing}]`; `missing_parts()` in `build-load-sql.py` places each missing part after the chapter it follows, and the loader writes them to `story_missing_parts` (step 4b). Readers get them through `story_missing_parts(story_slug)`, which answers only for a story the caller may open (`reader_visible_story_anywhere()`); staff with Stories view may read the table. On screen: `useMissingParts` (classics only) → `lib/missingParts.ts` (each part in its place, runs of three or more folded, 60 parts a load) → `ClassicContentsList` on the story page in place of the chapter list, and `ReaderMissingContents` in the reader's Contents; `MissingPartRows` draws the greyed rows and the "Show missing parts" switch, and `MissingPartsBox` puts "Why some are missing" in the story page's side column (NEWLOOK-5a). Next and Previous skip missing parts on their own, as they aren't chapters. Tests: `470-classics-missing-parts`, `src/features/reading/lib/missingParts.test.ts`, `e2e/classics-missing-parts.spec.ts`.
 
 ### The classics shelf, research lists, 1 January and typo fixes (S1-E5-06, S1-E11-16 part 16b)
@@ -1034,7 +1040,7 @@ The error page shows the first six characters of the stored row's ID as the code
 ```
 /staff/* (src/app/router.tsx: staffRoutes, loaded only when opened)     src/features/staff/
   │  StaffLayout: skip link, StaffBar, StaffSideMenu (DASH-1: the areas the person may open in
-  │     five groups, Safety, People, Content, Website, System; behind "Menu" under 1024 px.
+  │     six groups, Safety, People, Content, Community, Website, System (Community since NEWLOOK-14); behind "Menu" under 1024 px.
   │     S1-E11-41: each group folds (StaffMenuGroupList → StaffMenuGroup, only the page's group
   │     open), carries its waiting number (useStaffMenuCounts → api/staffMenuCounts.ts, the same
   │     staff_dashboard() read; Safety opens in the warning colour while a removal order is open),
@@ -1076,7 +1082,7 @@ The error page shows the first six characters of the stored row's ID as the code
   │       + my_staff_session_ended() (DASH-1)
   │     a member or a visitor gets StaffAccessRefused instead (the server refused already);
   │     staff whose 12-hour session ran out get StaffSessionEnded ("Sign in again" → sign out →
-  │     /sign-in?next=/staff, checked by features/auth/lib/nextPath.ts) (DASH-1)
+  │     /staff/sign-in with Today kept to come back to, NEWLOOK-14) (DASH-1)
   │  staffAreas.ts: area → page and its menu group (each staff story adds its own)
   ├─ /staff            StaffHomePage, "Today" (S1-E11-44): StaffTodayList → useStaffToday →
   │                      api/staffToday.ts → staff_today() (at most 50 waiting items from the areas
@@ -1470,11 +1476,15 @@ On production, the first owner is made once with `bootstrap_first_owner()` from 
 ## Staff accounts on the staff domain (S1-E2-07c)
 
 ```
-/staff signed out (StaffAccessRefused) → "Continue with Google" → startSocialLogIn('google')
+/staff/… signed out → StaffLayout keeps the address (rememberStaffReturn) and goes to
+/staff/sign-in (staff/components/signIn/StaffSignInPage, board S13, NEWLOOK-14)
+  → "Continue with Google" → startSocialLogIn('google', 'staff')
 /auth/social-return (SocialReturnPage) → api/socialReturn.ts                src/features/auth/
   │  case 3c: api/staffSignIn.ts → finish_staff_sign_in(): on the first Google sign-in with a
   │     Workspace account of the staff domain it makes the profile (<first name> + the setting
-  │     staff_handle_suffix, no year of birth, is_staff_account) → straight to /staff
+  │     staff_handle_suffix, no year of birth, is_staff_account) → the kept address, or /staff
+  │  case 3d (mode=staff, not staff): signed out, nothing kept → /staff/sign-in?account=not-staff
+  │  a signed-in member at /staff still sees StaffAccessRefused
   │  the sign-up form asks is_staff_email() first and says "sign in on the admin site"
   ▼
 …_s1_e2_07c_staff_accounts.sql

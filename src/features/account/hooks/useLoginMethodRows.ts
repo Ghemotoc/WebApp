@@ -5,7 +5,8 @@
  * Who calls it: LoginMethodsSection. What it returns: one LoginMethodRow's props per row, in the
  * board's order: email and password, Google, Apple, Microsoft, then the passkeys.
  * The rules:
- * - a provider shows while social_login is on, or while it is connected (so it can be removed);
+ * - a provider shows while its switch is on (useSocialProviders, SOCIAL-1), or while it is
+ *   connected (so it can be removed);
  * - "Add a passkey" shows while passkey_login is on; each saved passkey always shows;
  * - Disconnect is disabled on the last way in (criterion 3).
  */
@@ -35,7 +36,8 @@ export interface LoginMethodRowData {
 
 /** What decides which rows show. */
 interface RowSettings {
-  isSocialLoginOn: boolean;
+  /** The providers switched on (useSocialProviders, SOCIAL-1). */
+  switchedOnProviders: SocialProvider[];
   isPasskeyLoginOn: boolean;
   /** The note a disabled Disconnect points at. */
   lastWayNoteId: string;
@@ -203,7 +205,8 @@ export function useLoginMethodRows(
     blockedBy: countLoginMethods(methods) === 1 ? settings.lastWayNoteId : null,
   };
   const shownProviders = socialProviders.filter(
-    (provider) => settings.isSocialLoginOn || methods.providers.includes(provider),
+    (provider) =>
+      settings.switchedOnProviders.includes(provider) || methods.providers.includes(provider),
   );
   return [
     emailRowOf(context),

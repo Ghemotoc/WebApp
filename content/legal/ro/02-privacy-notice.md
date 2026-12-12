@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.2, 12 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.3, 12 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -172,7 +172,7 @@ Echipa noastră. Doar cei din echipă care au nevoie pentru munca lor, iar fieca
 
 Companiile care lucrează pentru noi. Aceste companii folosesc datele doar după instrucțiunile noastre, cu un contract care le protejează (un acord de prelucrare a datelor):
 
-- Didit (verificarea vârstei). Didit prelucrează selfie-ul sau actul ca să-ți verifice vârsta, șterge fotografia și actul când verificarea s-a terminat și păstrează doar ce îi permite contractul cu noi.
+- Didit (verificarea vârstei), în UE (Irlanda). Didit prelucrează selfie-ul sau actul ca să-ți verifice vârsta și păstrează doar ce îi permite contractul cu noi.
 - Arachnid Shield, administrat de Canadian Centre for Child Protection (verificarea imaginilor față de imagini cunoscute cu abuz sexual asupra copiilor). Imaginile sunt verificate în Canada.
 - Supabase (baza noastră de date, conectarea și stocarea fișierelor), în UE (Irlanda).
 - Cloudflare (găzduirea site-ului, prin Cloudflare Pages), o companie americană acoperită de Cadrul UE-SUA privind protecția datelor (Data Privacy Framework).
@@ -194,7 +194,7 @@ Consilieri. Avocații și contabilii noștri, când au nevoie ca să ne sfătuia
 
 Date în afara UE. Cele mai multe date ale tale rămân în UE. Arachnid Shield verifică imaginile în Canada, despre care Comisia Europeană a decis că protejează datele cum trebuie. Cloudflare este acoperită de Cadrul UE-SUA privind protecția datelor. Trimitem date în afara UE doar unde Comisia Europeană a decis că țara protejează datele cum trebuie sau pe baza clauzelor contractuale standard ale Comisiei. Ne poți cere o copie a acestor garanții la [emailul pentru confidențialitate].
 
-Verificarea vârstei în afara UE. Dacă Didit sau unul dintre furnizorii săi face verificări ale vârstei în afara UE, numim aici țările și folosim una dintre garanțiile de mai sus înainte să pornească verificarea vârstei.
+Verificarea vârstei în afara UE. Didit face verificarea vârstei în UE (Irlanda). Câțiva dintre furnizorii lui Didit, de exemplu pentru email și rapoarte de erori, sunt în Statele Unite. Acolo unde aceștia prelucrează date personale, Didit folosește Cadrul UE–SUA privind protecția datelor sau clauzele contractuale standard ale Comisiei.
 
 Reclame. Nu îți folosim datele ca să alegem reclame, pentru nimeni.
 
@@ -222,7 +222,7 @@ Verificarea vârstei
 
 - Rezultatul, metoda și data: cât timp ai un cont.
 - Legătura temporară dintre contul tău și sesiunea ta Didit: ștearsă imediat ce sosește rezultatul.
-- La Didit: fotografia și actul sunt șterse când verificarea s-a terminat; rezultatul este păstrat doar cât permite contractul nostru cu Didit.
+- La Didit: ștergem verificarea, cu fotografia și actul, imediat ce primim rezultatul, iar Didit șterge orice a rămas după cel mult 30 de zile.
 
 Acordul părintelui sau tutorelui
 

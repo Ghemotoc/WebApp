@@ -46,7 +46,7 @@ export function StaffSearchField({ query, onChange, onSubmit }: StaffSearchField
         onChange={(event) => onChange(event.target.value)}
         aria-describedby="staff-search-hint"
         autoComplete="off"
-        className="h-11 w-full rounded-field border border-(--control-border) bg-surface-solid px-3 type-body text-ink"
+        className="h-11 w-full rounded-field border border-(--control-border) bg-(--field) px-3 type-subheading text-ink"
       />
       <p id="staff-search-hint" className="m-0 mt-2 type-meta text-ink-muted">
         {t('search.hint')}

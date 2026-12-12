@@ -49,7 +49,7 @@ function RailButton({ icon, label, accessibleName, onPress, children }: RailButt
         // Coming back with the pointer or the focus shows the tooltip again.
         onMouseEnter={() => setIsTooltipDismissed(false)}
         onBlur={() => setIsTooltipDismissed(false)}
-        className="relative grid size-12 place-items-center rounded-field text-ink hover:bg-tint"
+        className="relative grid size-12 place-items-center rounded-field text-ink hover:bg-paper"
       >
         <StaffMenuIcon name={icon} />
         {children}
@@ -89,7 +89,7 @@ interface StaffMenuRailProps {
 export function StaffMenuRail({ groups, counts, onOpenGroup, onUnfold }: StaffMenuRailProps) {
   const { t } = useTranslation('staff');
   return (
-    <div className="flex w-16 flex-col items-center gap-2 py-2">
+    <div className="flex w-12 flex-col items-center gap-2">
       {groups.map((group) => {
         const name = t(`menuGroups.${group}`);
         const waiting = counts[group];
@@ -107,13 +107,13 @@ export function StaffMenuRail({ groups, counts, onOpenGroup, onUnfold }: StaffMe
           >
             {waiting !== undefined && (
               <span aria-hidden="true" className="absolute -top-1 -right-2">
-                <StaffMenuCountPill waiting={waiting} />
+                <StaffMenuCountPill waiting={waiting} isBadge />
               </span>
             )}
           </RailButton>
         );
       })}
-      <div className="mt-4 border-t border-border pt-2">
+      <div className="mt-6">
         <RailButton
           icon="unfold"
           label={t('menu.unfold')}

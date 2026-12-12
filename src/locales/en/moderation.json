@@ -17,6 +17,7 @@
       "signals": "Signals",
       "user": "Account",
       "deadline": "Deadline",
+      "claimed": "Claimed",
       "decision": "Decision"
     },
     "filters": {
@@ -38,7 +39,7 @@
       "claimedAnyone": "By anyone",
       "claimedNobody": "Not claimed",
       "search": "Search cases",
-      "searchPlaceholder": "Case reference or username"
+      "searchPlaceholder": "Reference or username"
     },
     "showing": "Cases shown: {{count}}, most urgent first."
   },
@@ -392,6 +393,8 @@
     "release": "Release",
     "refused": "Someone else claimed this case less than an hour ago. Ask them, or try again later.",
     "pill": "Claimed by @{{handle}}",
+    "cellMine": "You",
+    "cellNone": "Not claimed",
     "pillMine": "Claimed by you",
     "claimedNote": "Claimed."
   },
@@ -625,5 +628,17 @@
     "linkConfirm": "Link account",
     "refused": "We couldn’t change the link: check the username exists, isn’t this case’s own account and isn’t already linked, and that you wrote a reason.",
     "automaticReason": "Signed up from the same scrambled IP address as this account, banned in the last 30 days."
+  },
+  "panel": {
+    "reportedItem": "Reported item",
+    "account": "Account",
+    "reports": "Reports",
+    "reportCount_one": "{{count}} report",
+    "reportCount_few": "{{count}} reports",
+    "reportCount_other": "{{count}} reports",
+    "reporter": "Reporter",
+    "reporterUnder18": "Under 18",
+    "reporterNotUnder18": "Not under 18",
+    "claimedBy": "Claimed by"
   }
 }

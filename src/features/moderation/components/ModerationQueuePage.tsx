@@ -24,6 +24,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { Button } from '@/components/ui/Button';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { useOpenRecord } from '@/features/staff/hooks/useOpenRecord';
 import { QueueKeysDialog } from '@/features/staff/components/list/QueueKeysDialog';
 import { useQueueKeys } from '@/features/staff/hooks/useQueueKeys';
 import { SavedViewTabs } from '@/features/staff/components/list/SavedViewTabs';
@@ -35,6 +36,7 @@ import { queueFiltersFromView, queueFiltersToView, sharedQueueViews } from '../l
 import { registerModerationTranslations } from '../registerModerationTranslations';
 
 import { CaseList } from './CaseList';
+import { QueueCasePanel } from './QueueCasePanel';
 import { DecisionEmailsPanel } from './DecisionEmailsPanel';
 import { PublicNoticesPanel } from './PublicNoticesPanel';
 import { QueueFilters } from './QueueFilters';
@@ -111,6 +113,9 @@ function QueueViews({ queue }: { queue: ReturnType<typeof useModerationQueue> })
 function QueueBody({ queue }: { queue: ReturnType<typeof useModerationQueue> }) {
   const { t } = useTranslation('moderation');
   const openCases = useOpenCases();
+  const opening = useOpenRecord();
+  // The case in the side panel, if it is in the list; a stale ID in the address shows no panel.
+  const openCase = queue.cases.find((theCase) => theCase.id === opening.openId) ?? null;
   if (queue.loadFailure === 'not_allowed') {
     return <p className="m-0 text-ink-muted">{t('queue.notAllowed')}</p>;
   }
@@ -125,7 +130,18 @@ function QueueBody({ queue }: { queue: ReturnType<typeof useModerationQueue> }) 
       <QueueViews queue={queue} />
       <QueueFilters filters={queue.filters} onChange={queue.setFilters} />
       <QueueKeys cases={queue.cases} />
-      <CaseList cases={queue.cases} isLoading={queue.isLoading} />
+      {/* Board S02: the table, with the open case's panel beside it from 1280 px. */}
+      <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
+        <div className="min-w-0 flex-1">
+          <CaseList
+            cases={queue.cases}
+            isLoading={queue.isLoading}
+            openId={opening.openId}
+            onOpen={opening.openRecord}
+          />
+        </div>
+        {openCase !== null && <QueueCasePanel theCase={openCase} onClose={opening.closeRecord} />}
+      </div>
     </>
   );
 }

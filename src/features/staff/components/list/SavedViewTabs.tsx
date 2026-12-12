@@ -50,8 +50,10 @@ function ViewButtons({
       <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
         {views.map((view) => (
           <li key={view.id}>
+            {/* Board S02 (NEWLOOK-14): a small tab-like button; the view on is the selected fill. */}
             <Button
               variant="secondary"
+              size="small"
               aria-pressed={viewMatches(view, current)}
               onClick={() => onApply(view.filters)}
             >

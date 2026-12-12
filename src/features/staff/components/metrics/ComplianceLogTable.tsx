@@ -16,6 +16,14 @@ import { LabelRows } from '@/components/ui/LabelRows';
 import { formatLocalDateTime } from '@/lib/local-time';
 
 import type { ComplianceEntry } from '../../api/complianceLog';
+import {
+  staffTable,
+  staffTableBox,
+  staffTableCell,
+  staffTableHead,
+  staffTableHeading,
+  staffTableRow,
+} from '../../lib/staffTableClasses';
 
 /** What the table needs. */
 interface ComplianceLogTableProps {
@@ -82,28 +90,30 @@ export function ComplianceLogTable({ entries, onComplete }: ComplianceLogTablePr
   const headings = columns.map((key) => t(`metrics.compliance.columns.${key}`));
   return (
     <>
-      <table className="hidden w-full border-collapse type-body lg:table">
-        <thead>
-          <tr className="border-b border-border text-left text-ink-muted">
-            {headings.map((heading) => (
-              <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
-                {heading}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {entries.map((entry) => (
-            <tr key={entry.reference} className="border-b border-border align-top text-ink">
-              {cellsOf(entry, onComplete).map((cell, index) => (
-                <td key={headings[index]} className="py-3 pr-4">
-                  {cell}
-                </td>
+      <div className={`hidden lg:block ${staffTableBox}`}>
+        <table className={staffTable}>
+          <thead className={staffTableHead}>
+            <tr>
+              {headings.map((heading) => (
+                <th key={heading} scope="col" className={staffTableHeading}>
+                  {heading}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {entries.map((entry) => (
+              <tr key={entry.reference} className={`${staffTableRow} text-ink`}>
+                {cellsOf(entry, onComplete).map((cell, index) => (
+                  <td key={headings[index]} className={staffTableCell}>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <ul className="m-0 flex list-none flex-col gap-4 p-0 lg:hidden">
         {entries.map((entry) => (
           <li key={entry.reference} className="rounded-card border border-border p-4">

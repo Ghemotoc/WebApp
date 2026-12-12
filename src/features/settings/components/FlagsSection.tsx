@@ -33,10 +33,10 @@ function FlagRow({ flag, isChanging, onToggle }: FlagRowProps) {
   const name = t(`flags.names.${flag.key}.label`, { defaultValue: flag.key });
   const description = t(`flags.names.${flag.key}.description`, { defaultValue: flag.description });
   return (
-    <li className="flex flex-col gap-3 border-t border-border pt-4 first:border-t-0 first:pt-0 sm:flex-row sm:items-start sm:justify-between">
+    <li className="flex flex-col gap-3 border-t border-border pt-4 first:border-t-0 first:pt-0 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 flex-col gap-1">
-        <h3 className="m-0 type-body font-bold text-ink-heading">{name}</h3>
-        <p className="m-0 type-body text-ink-muted">{description}</p>
+        <h3 className="m-0 type-label font-semibold text-ink-heading">{name}</h3>
+        <p className="m-0 type-meta text-ink-muted">{description}</p>
         <p className="m-0 type-meta text-ink-muted">
           {t('flags.keyLabel')} <code className="break-all">{flag.key}</code>
         </p>

@@ -17,6 +17,14 @@ import type { FeaturedCandidate } from '../../api/featured';
 import { useStaffStoryWords } from '../../hooks/useStaffStoryWords';
 
 import { featuredColumns } from './featuredColumns';
+import {
+  staffTable,
+  staffTableBox,
+  staffTableCell,
+  staffTableHead,
+  staffTableHeading,
+  staffTableRowLine,
+} from '../../lib/staffTableClasses';
 
 /** What the table needs. */
 export interface FeaturedTableProps {
@@ -76,19 +84,24 @@ function StoryCell({ story }: { story: FeaturedCandidate }) {
  *
  * @returns the results
  */
-export function FeaturedTable(props: FeaturedTableProps) {
+/**
+ * The wide-screen table: a pick box, the story and its facts in columns (board S05's table look).
+ *
+ * @returns the table in its box
+ */
+function FeaturedWideTable(props: FeaturedTableProps) {
   const { t } = useTranslation('staff');
   const words = useStaffStoryWords();
   const { headings, cellsOf } = featuredColumns(t, words.date);
   return (
-    <>
-      <table className="hidden w-full border-collapse type-body xl:table">
+    <div className={`hidden xl:block ${staffTableBox}`}>
+      <table className={staffTable}>
         <caption className="sr-only">{t('featured.tableCaption')}</caption>
-        <thead>
-          <tr className="border-b border-border text-left text-ink-muted">
+        <thead className={staffTableHead}>
+          <tr>
             {[t('featured.columns.pick'), t('featured.columns.story'), ...headings].map(
               (heading) => (
-                <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
+                <th key={heading} scope="col" className={staffTableHeading}>
                   {heading}
                 </th>
               ),
@@ -97,15 +110,15 @@ export function FeaturedTable(props: FeaturedTableProps) {
         </thead>
         <tbody>
           {props.stories.map((story) => (
-            <tr key={story.id} className="border-b border-border align-middle">
-              <td className="pr-2">
+            <tr key={story.id} className={`${staffTableRowLine} align-middle`}>
+              <td className="py-3 pl-4">
                 <PickBox story={story} props={props} />
               </td>
-              <td className="max-w-[240px] py-3 pr-4">
+              <td className={`max-w-[240px] ${staffTableCell}`}>
                 <StoryCell story={story} />
               </td>
               {cellsOf(story).map((cell, index) => (
-                <td key={headings[index]} className="py-3 pr-4">
+                <td key={headings[index]} className={staffTableCell}>
                   {cell}
                 </td>
               ))}
@@ -113,6 +126,17 @@ export function FeaturedTable(props: FeaturedTableProps) {
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+export function FeaturedTable(props: FeaturedTableProps) {
+  const { t } = useTranslation('staff');
+  const words = useStaffStoryWords();
+  const { headings, cellsOf } = featuredColumns(t, words.date);
+  return (
+    <>
+      <FeaturedWideTable {...props} />
       <ul className="m-0 flex list-none flex-col gap-4 p-0 xl:hidden">
         {props.stories.map((story) => (
           <li

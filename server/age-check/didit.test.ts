@@ -5,7 +5,7 @@
  * fresh webhook signed with our secret is accepted. The database's judgement of the estimate is
  * in pgTAP test 501.
  */
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { hmacHex } from '../signup-context';
 
@@ -15,6 +15,7 @@ import {
   diditSignatureHeader,
   diditTimestampHeader,
   isSignedByDidit,
+  realDidit,
   resultFromDidit,
 } from './didit';
 
@@ -132,5 +133,47 @@ describe('a Didit webhook', () => {
 
   it('is refused without a signature or a timestamp', async () => {
     expect(await isSignedByDidit(rawBody, new Headers(), secret, now)).toBe(false);
+  });
+});
+
+describe('deleting a Didit session (Privacy notice 1.3)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const didit = realDidit({
+    apiKey: 'test-key',
+    webhookSecret: secret,
+    workflowId: 'workflow-13',
+    workflowIdSixteen: 'workflow-16',
+  });
+
+  /** Fakes Didit's answer to the delete and records what was asked. */
+  function fakeDidit(status: number) {
+    const calls: { address: string; init: RequestInit | undefined }[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (address: string, init?: RequestInit) => {
+        calls.push({ address, init });
+        return new Response(status === 200 ? '{}' : null, { status });
+      }),
+    );
+    return calls;
+  }
+
+  it('sends DELETE to the session’s delete address with our API key', async () => {
+    const calls = fakeDidit(200);
+    expect(await didit.forgetSession?.('4c5c7f3a')).toBe(true);
+    expect(calls[0]?.address).toBe('https://verification.didit.me/v3/session/4c5c7f3a/delete/');
+    expect(calls[0]?.init?.method).toBe('DELETE');
+    expect((calls[0]?.init?.headers as Record<string, string>)['x-api-key']).toBe('test-key');
+  });
+
+  it('counts a session Didit no longer has as deleted', async () => {
+    fakeDidit(404);
+    expect(await didit.forgetSession?.('gone')).toBe(true);
+  });
+
+  it('reports a refused delete, so nothing claims it was deleted', async () => {
+    fakeDidit(403);
+    expect(await didit.forgetSession?.('s1')).toBe(false);
   });
 });

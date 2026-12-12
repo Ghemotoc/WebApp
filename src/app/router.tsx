@@ -1416,6 +1416,16 @@ const signInRoutes: RouteObject[] = [
  * Exported separately from the router so tests can render a route in memory.
  */
 export const appRoutes: RouteObject[] = [
+  // The staff sign-in page (board S13, NEWLOOK-14) stands outside the staff frame: a visitor
+  // isn't staff yet. Kept to one short entry (e2e/reader-performance.spec.ts).
+  {
+    path: '/staff/sign-in',
+    HydrateFallback: () => null,
+    lazy: async () => ({
+      Component: (await import('@/features/staff/components/signIn/StaffSignInPage'))
+        .StaffSignInPage,
+    }),
+  },
   // The admin site has its own frame (the staff bar), so it sits beside the public layout.
   staffRoutes,
   {

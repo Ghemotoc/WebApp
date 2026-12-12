@@ -1,0 +1,71 @@
+love	Love	Dragoste
+marriage	Marriage	Căsătorie
+family	Family	Familie
+childhood	Childhood	Copilărie
+youth	Youth	Tinerețe
+old age	Old age	Bătrânețe
+friendship	Friendship	Prietenie
+death	Death	Moarte
+grief	Grief	Doliu
+faith	Faith	Credință
+nature	Nature	Natură
+the sea	The sea	Marea
+animals	Animals	Animale
+war	War	Război
+revolution	Revolution	Revoluție
+history	History	Istorie
+politics	Politics	Politică
+power	Power	Putere
+social class	Social class	Clase sociale
+poverty	Poverty	Sărăcie
+wealth	Wealth	Bogăție
+rural life	Rural life	Viața la țară
+city life	City life	Viața la oraș
+women's lives	Women's lives	Viața femeilor
+injustice	Injustice	Nedreptate
+crime	Crime	Crimă
+justice	Justice	Dreptate
+revenge	Revenge	Răzbunare
+honour	Honour	Onoare
+betrayal	Betrayal	Trădare
+jealousy	Jealousy	Gelozie
+ambition	Ambition	Ambiție
+morality	Morality	Morală
+guilt	Guilt	Vinovăție
+madness	Madness	Nebunie
+dreams	Dreams	Vise
+memory	Memory	Memorie
+exile	Exile	Exil
+homeland	Homeland	Patrie
+emigration	Emigration	Emigrare
+national identity	National identity	Identitate națională
+freedom	Freedom	Libertate
+slavery	Slavery	Sclavie
+colonialism	Colonialism	Colonialism
+adventure	Adventure	Aventură
+journey	Journey	Călătorie
+the supernatural	The supernatural	Supranatural
+myth	Myth	Mit
+legend	Legend	Legendă
+magic	Magic	Magie
+heroes	Heroes	Eroi
+humour	Humour	Umor
+melancholy	Melancholy	Melancolie
+loneliness	Loneliness	Singurătate
+art and artists	Art and artists	Artă și artiști
+education	Education	Educație
+science	Science	Știință
+mysticism	Mysticism	Misticism
+desire	Desire	Dorință
+beauty	Beauty	Frumusețe
+time	Time	Timp
+seasons	Seasons	Anotimpuri
+mountains	Mountains	Munți
+folk tradition	Folk tradition	Tradiție populară
+ancient world	Ancient world	Antichitate
+middle ages	Middle Ages	Evul Mediu
+16th century	16th century	Secolul al XVI-lea
+17th century	17th century	Secolul al XVII-lea
+18th century	18th century	Secolul al XVIII-lea
+19th century	19th century	Secolul al XIX-lea
+20th century	20th century	Secolul al XX-lea

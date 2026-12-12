@@ -5,9 +5,11 @@
  * Who shows it: StaffLayout, instead of the staff frame, when my_staff_session_ended() says the
  * person holds a staff role but their session is older than staff_session_hours (S1-E11-01). The
  * server already refuses every staff action by then (is_staff_session()); this page only says so
- * and offers one button: sign out here and log in again, then come back to the admin site.
- * What it calls: signOutHere (features/auth/api/signIn.ts), then /sign-in?next=/staff, which
- * returns to /staff after the log-in (features/auth/lib/nextPath.ts).
+ * and offers one button: sign out here and sign in again, then come back to the admin site.
+ * What it calls: signOutHere (features/auth/api/signIn.ts), then the staff sign-in page
+ * (/staff/sign-in, board S13, NEWLOOK-14), with Today kept as the address to come back to
+ * (rememberStaffReturn). Signing out makes StaffLayout send a visitor there anyway, so the button
+ * goes there itself: one destination, whichever runs first.
  * Plain components, no doodles (CLAUDE.md, Designs: staff screens).
  */
 import { useQueryClient } from '@tanstack/react-query';
@@ -19,12 +21,10 @@ import { Button } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { signOutHere } from '@/features/auth/api/signIn';
+import { rememberStaffReturn, staffSignInPath } from '@/features/auth/api/staffSignIn';
 import { getSupabaseClient } from '@/lib/supabase';
 
 import { forgetStaffAccess } from '../hooks/useMyStaffAccess';
-
-/** The log-in page, set to come back to the admin site afterwards. */
-const signInAgainPath = '/sign-in?next=/staff';
 
 /**
  * Renders the page.
@@ -44,10 +44,12 @@ export function StaffSessionEnded() {
     setSignOutFailed(false);
     try {
       const client = await getSupabaseClient();
+      // Today is where signing in comes back to (board S13: "Today by default").
+      rememberStaffReturn('/staff');
       if (client !== null) await signOutHere(client);
       // The new session must be asked afresh, not shown this page again from the cache.
       forgetStaffAccess(queryClient);
-      void navigate(signInAgainPath);
+      void navigate(staffSignInPath, { replace: true });
     } catch {
       // Supabase couldn't be reached: say so and let the person try again.
       setSignOutFailed(true);

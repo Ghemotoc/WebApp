@@ -146,32 +146,36 @@ export function StaffSearchDialog({ isOpen, onClose, pages }: StaffSearchDialogP
       ref={dialogRef}
       aria-labelledby="staff-search-title"
       onClose={onClose}
-      className="m-auto mt-[10vh] w-[min(640px,calc(100vw-32px))] rounded-card border border-border bg-surface p-6 text-ink backdrop:bg-ink/45"
+      className="m-auto mt-24 w-[min(760px,calc(100vw-32px))] overflow-hidden rounded-dialog border border-(--line-dialog) bg-(--surface-dialog) p-0 text-ink shadow-dialog backdrop:bg-ink/35"
     >
-      <div className="flex flex-col gap-4">
-        <div className="flex items-center justify-between gap-3">
-          <h2
-            id="staff-search-title"
-            className="m-0 font-heading type-heading font-bold text-ink-heading"
-          >
-            {t('search.title')}
-          </h2>
-          <Button variant="text" onClick={onClose}>
-            {t('search.close')}
-          </Button>
+      {/* Board S08 (NEWLOOK-14): no visible title; the field fills the top row, then the results,
+          then a footer with the keys and what the search shows. */}
+      <h2 id="staff-search-title" className="sr-only">
+        {t('search.title')}
+      </h2>
+      <div className="flex items-start gap-3 border-b border-border px-5 py-3">
+        <div className="min-w-0 flex-1">
+          <StaffSearchField query={query} onChange={setQuery} onSubmit={openExactCode} />
         </div>
-        <StaffSearchField query={query} onChange={setQuery} onSubmit={openExactCode} />
+        <Button variant="secondary" size="small" onClick={onClose}>
+          {t('search.close')}
+        </Button>
+      </div>
+      <div className="flex flex-col gap-2 px-3 pt-2 pb-3">
         {/* Step 3: the count or "nothing found", read out as it changes. */}
-        <p role="status" className="m-0 type-meta text-ink">
+        <p role="status" className="m-0 px-3 pt-2 type-meta text-ink-muted empty:hidden">
           {statusWords(search, count, t)}
         </p>
         {isEmpty && count === 0 && (
-          <p className="m-0 type-body text-ink-muted">{t('search.recentEmpty')}</p>
+          <p className="m-0 px-3 py-2 type-body text-ink-muted">{t('search.recentEmpty')}</p>
         )}
         <div className="max-h-[50vh] overflow-y-auto">
           <StaffSearchResults groups={shown} onOpen={onClose} />
         </div>
       </div>
+      <p className="m-0 max-w-none border-t border-border bg-surface px-5 py-3 type-meta text-ink-muted">
+        {t('search.footer')}
+      </p>
     </dialog>
   );
 }
