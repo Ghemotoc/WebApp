@@ -5,7 +5,9 @@
  * From the outside in: SignedOutGate (members only, TRIAL-WALL), MaintenanceGate (S1-E1-05),
  * AccountClosingGate (S1-E13-03) and WaitlistGate (WAITLIST-1), then the account notices and
  * the route's own page.
- * Who uses it: AppLayout. What it calls: the four gates, AccountNotices and React Router's Outlet.
+ * Before the gates, PageScrollRestoration opens each new page at its top (BUGS, 12 Dec 2026).
+ * Who uses it: AppLayout. What it calls: PageScrollRestoration, the four gates, AccountNotices and
+ * React Router's Outlet.
  */
 import { Outlet } from 'react-router';
 
@@ -15,6 +17,7 @@ import { SignedOutGate } from '@/features/trial/components/SignedOutGate';
 import { WaitlistGate } from '@/features/waitlist/components/WaitlistGate';
 
 import { AccountNotices } from './AccountNotices';
+import { PageScrollRestoration } from './PageScrollRestoration';
 
 /**
  * Renders the route's page behind its gates.
@@ -23,20 +26,25 @@ import { AccountNotices } from './AccountNotices';
  */
 export function PageGates() {
   return (
-    // While the site is for members only, signed-out visitors see only the home page and Read (TRIAL-WALL).
-    <SignedOutGate>
-      {/* While maintenance mode is on, the maintenance page replaces all of this (S1-E1-05). */}
-      <MaintenanceGate>
-        {/* While the account waits to be deleted, the closing page replaces the rest (S1-E13-03). */}
-        <AccountClosingGate>
-          {/* While the person waits on the list, the holding page replaces the rest (WAITLIST-1). */}
-          <WaitlistGate>
-            {/* The account notices: Terms, country, username, age check, consent, sanctions. */}
-            <AccountNotices />
-            <Outlet />
-          </WaitlistGate>
-        </AccountClosingGate>
-      </MaintenanceGate>
-    </SignedOutGate>
+    <>
+      {/* Each new page opens at its top; Back returns to the place left (BUGS, 12 Dec 2026).
+          It sits outside the gates, so it works whichever page a gate shows. */}
+      <PageScrollRestoration />
+      {/* While the site is for members only, signed-out visitors see only the home page and Read (TRIAL-WALL). */}
+      <SignedOutGate>
+        {/* While maintenance mode is on, the maintenance page replaces all of this (S1-E1-05). */}
+        <MaintenanceGate>
+          {/* While the account waits to be deleted, the closing page replaces the rest (S1-E13-03). */}
+          <AccountClosingGate>
+            {/* While the person waits on the list, the holding page replaces the rest (WAITLIST-1). */}
+            <WaitlistGate>
+              {/* The account notices: Terms, country, username, age check, consent, sanctions. */}
+              <AccountNotices />
+              <Outlet />
+            </WaitlistGate>
+          </AccountClosingGate>
+        </MaintenanceGate>
+      </SignedOutGate>
+    </>
   );
 }

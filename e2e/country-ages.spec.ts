@@ -6,8 +6,7 @@
  * What it proves:
  * - a member who never said where they live is not asked: the country from the connection at
  *   sign-up stays (Robert, 8 Nov 2026, replacing "asked once" from S1-E2-20);
- * - Settings checks the new country's rule before saving: Australia refuses a 14-year-old and
- *   nothing changes (S1-E2-20, S1-E2-22);
+ * - Settings › Account neither shows nor asks the country (AUD-2; Robert, 12 Dec 2026);
  * - staff change a rule in Settings › Age rules by country with a reason, and it is audited
  *   (S1-E2-21);
  * - under the privacy notice, "Country" names the reader's country and its ages, and "Ages by
@@ -85,8 +84,8 @@ test.describe('the age rules by country (MARKETS-1)', () => {
   test('a member who never said where they live is not asked; their country stays', async ({
     browser,
   }) => {
-    // Robert, 8 Nov 2026: only the country is kept, taken from the connection at sign-up, so no
-    // page asks where a member lives. Settings › Account is the one place to change it.
+    // Robert, 8 Nov 2026 and 12 Dec 2026 (AUD-2): only the country is kept, taken from the
+    // connection at sign-up, so no page asks where a member lives or shows it.
     runSql(`update public.profiles set country_chosen_at = null where id = '${writerId}';`);
     const page = await openAs(browser, 'adult_writer', '/discover');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -98,19 +97,14 @@ test.describe('the age rules by country (MARKETS-1)', () => {
     await page.context().close();
   });
 
-  test('Settings checks the new country first: Australia refuses a 14-year-old', async ({
-    browser,
-  }) => {
-    runSql(`update public.profiles set birth_year = extract(year from now())::integer - 15
-      where id = '${kidId}';`);
+  test('Settings › Account neither shows nor asks the country (AUD-2)', async ({ browser }) => {
+    // Robert, 12 Dec 2026, 05:21 UTC: the country comes from the connection at sign-up and is
+    // never shown; Terms of use 1.1 says a member tells us through Contact us if it is wrong.
     const page = await openAs(browser, 'kid_14_ok', '/settings');
-    await page.getByRole('button', { name: 'Change country' }).click();
-    await page.getByLabel('Country you live in').selectOption({ label: 'Australia' });
-    await page.getByRole('button', { name: 'Save country' }).click();
-    await expect(page.getByText(/People your age can’t use .+ in that country/)).toBeVisible();
-    expect(runSql(`select country_code from public.profiles where id = '${kidId}';`).trim()).toBe(
-      'RO',
-    );
+    await expect(page.getByRole('heading', { name: 'Account', level: 2 })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Change country' })).toHaveCount(0);
+    await expect(page.getByLabel('Country you live in')).toHaveCount(0);
+    await expect(page.getByText('Country you live in')).toHaveCount(0);
     await page.context().close();
   });
 

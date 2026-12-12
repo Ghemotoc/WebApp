@@ -4,8 +4,8 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase with Mailpit started first).
  * What it proves:
  * - an invited adult's sign-up stores only the country code from the connection (signed by the
- *   local stand-in of our Pages Function) as the first answer of the country picker, and Settings
- *   shows "Romania" (MARKETS-1);
+ *   local stand-in of our Pages Function), and Settings never shows it (AUD-2: never asked, never
+ *   editable, never shown);
  * - an invitation works from a country outside the markets too (Q6);
  * - once sign-up is public, a country outside the markets or an unknown one still gets the sign-up
  *   form, because every country is open (Robert, 30 Nov 2026), and an under-16 in a 16-and-over
@@ -98,13 +98,14 @@ test.describe('country from the connection (S1-E2-10)', () => {
         ),
       ).toBe('RO');
 
-      // Confirm, then Settings shows the country.
+      // Confirm, then Settings never shows the country: it is never asked, never editable and
+      // never shown (AUD-2; Robert, 12 Dec 2026, 05:21 UTC; replaces MARKETS-1's picker).
       await page.goto(appPathFromEmail((await waitForEmail(address)).HTML));
       await page.getByRole('link', { name: 'Continue', exact: true }).click();
       await expect(page).toHaveURL(memberHomeAddressPattern);
       await page.goto('/settings');
-      // The country picker started on the connection's country (MARKETS-1).
-      await expect(page.getByText('Romania', { exact: true })).toBeVisible();
+      await expect(page.getByRole('heading').first()).toBeVisible();
+      await expect(page.getByText('Romania', { exact: true })).toHaveCount(0);
     } finally {
       removeAccount(address);
     }

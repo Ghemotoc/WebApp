@@ -102,7 +102,8 @@ export function MoreMenu({ label, items, triggerRef, triggerClassName }: MoreMen
   // Closes the menu and puts focus back on its button (Escape, or after an action).
   const closeToButton = () => {
     setIsOpen(false);
-    buttonRef.current?.focus();
+    // preventScroll: a plain focus() could scroll the page (BUGS, 12 Dec 2026).
+    buttonRef.current?.focus({ preventScroll: true });
   };
   return (
     <div ref={wrapperRef} className="relative flex-none">

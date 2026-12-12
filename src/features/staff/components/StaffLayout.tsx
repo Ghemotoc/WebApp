@@ -21,6 +21,7 @@ import { useRemoveBootPlaceholder } from '@/lib/loading/bootPlaceholder';
 import { useTranslation } from 'react-i18next';
 import { Outlet, useNavigate } from 'react-router';
 
+import { PageScrollRestoration } from '@/app/shell/PageScrollRestoration';
 import { StaffBar } from '@/app/shell/StaffBar';
 import { BrandTabIcon } from '@/features/branding/components/BrandTabIcon';
 import { signOutHere } from '@/features/auth/api/signIn';
@@ -138,6 +139,8 @@ export function StaffLayout() {
         <main id="main" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">
           {/* "Pin to menu" above a page that has a place in the menu (S1-E11-42). */}
           <StaffPinButton pages={menuItems} />
+          {/* Each staff page opens at its top; Back returns to the place left (BUGS, 12 Dec 2026). */}
+          <PageScrollRestoration />
           <Outlet />
         </main>
       </div>

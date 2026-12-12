@@ -98,22 +98,6 @@
     "actionFailed": "That didn’t work. Check your connection and try again.",
     "lagNote": "A device you log out can’t renew its access; it may stay open for up to an hour."
   },
-  "country": {
-    "label": "Country you live in",
-    "unknown": "Not known yet",
-    "note": "The law where you live sets some ages, such as when a parent has to agree.",
-    "change": "Change country",
-    "save": "Save country",
-    "saving": "Saving…",
-    "cancel": "Cancel",
-    "saved": "Saved. The rules where you live now apply.",
-    "consentNeeded": "Saved. Where you live, a parent or guardian needs to agree because of your age. Ask them by {{date}}. Until then you can keep writing.",
-    "failures": {
-      "under_country_age": "People your age can’t use {{productName}} in that country, so we didn’t change it.",
-      "unknown_country": "Choose a country from the list.",
-      "unreachable": "We couldn’t save your country. Check your connection and try again."
-    }
-  },
   "sanction": {
     "suspension": {
       "title": "Account suspended until {{until}}.",
@@ -281,9 +265,6 @@
       "heading": "Name and language",
       "languageLabel": "Interface language",
       "languageHint": "The language of menus and buttons. {{productName}} opens in Romanian for everyone. If you’d rather use English, pick it here or from the language menu. It applies on every device you use.",
-      "countryHeading": "Country",
-      "countryBody": "We work out your country from your connection, so we don’t ask. You can see it in Settings.",
-      "countryDetected": "We work out your country from your connection: {{country}}. You can change it in Settings.",
       "regionLabel": "County (optional)",
       "regionNone": "I’d rather not say",
       "regionHint": "Only if you choose it. We use it only for the “Popular in your area” shelf. We never track where you are."

@@ -2,9 +2,9 @@
  * SignUpForm: the sign-up form, board 2.1 (story S1-E2-01).
  *
  * Fields (S1-E2-01 criterion 1): email; a password typed twice, or "Email me a log-in link
- * instead"; the country the person lives in (MARKETS-1, SignUpCountryField, starting on the country of
- * the connection); the full date of birth (DOB-1, SignUpBirthDate, boards H01d and H01e); and
- * acceptance of the current terms with consent to the privacy notice.
+ * instead"; the full date of birth (DOB-1, SignUpBirthDate, boards H01d and H01e); and
+ * acceptance of the current terms with consent to the privacy notice. No country is asked: it comes
+ * from the connection (AUD-2; Robert, 12 Dec 2026, Terms of use 1.1).
  * The username sits under the email, with the same live "is it free?" check as setup (Robert,
  * 25 Oct 2026: chosen with the password, so the account has a name from the start); the pen name
  * stays optional and comes in setup or Settings (S1-E2-04). When the person joins the waiting
@@ -30,7 +30,6 @@ import type { useSignUpForm } from '../hooks/useSignUpForm';
 import { PasswordFields } from './PasswordFields';
 import { SignUpBirthDate } from './SignUpBirthDate';
 import { SignUpEmailField } from './SignUpEmailField';
-import { SignUpCountryField } from './SignUpCountryField';
 import { SocialSignUp } from './SocialSignUp';
 import { TermsCheckbox } from './TermsCheckbox';
 import { WaitlistFields } from './WaitlistFields';
@@ -99,8 +98,6 @@ export function SignUpForm({ form, ageCheckCountries, isAgeCheckLive }: SignUpFo
         onPasswordChange={(value) => setField('password', value)}
         onConfirmChange={(value) => setField('confirmPassword', value)}
       />
-      {/* The country before the date: its law sets the parent step and the age check (MARKETS-1). */}
-      <SignUpCountryField form={form} />
       <SignUpBirthDate
         form={form}
         ageCheckCountries={ageCheckCountries}

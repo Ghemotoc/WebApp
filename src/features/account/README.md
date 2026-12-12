@@ -12,6 +12,4 @@ The signed-in person's own account: their username and pen name, setup after sig
 - `lib/nameRules.ts`: the quick rules the form answers at once, `displayName()` and `nextChangeDate()`; `lib/outcomeMessages.ts`: the sentences.
 - The database side: `supabase/README.md`, "Usernames and pen names".
 
-The country the member lives in (MARKETS-1):
-- `components/CountrySetting.tsx` (Settings › Account) and `CountryChangeForm.tsx` (the form it holds). Members are never asked where they live: the country comes from the connection at sign-up (Robert, 8 Nov 2026).
-- `api/myCountry.ts` and `hooks/useMyCountry.ts`: `set_my_country()`, which checks the new country's age rule first.
+The country the member lives in: not shown and not asked anywhere (AUD-2; Robert, 12 Dec 2026, 05:21 UTC). It comes from the connection at sign-up, and staff correct it on request (Terms of use 1.1: "tell us through Contact us"). Settings › Account's country picker and `set_my_country()` for members were removed.
