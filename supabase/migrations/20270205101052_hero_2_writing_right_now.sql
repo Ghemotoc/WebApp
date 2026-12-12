@@ -12,9 +12,9 @@
 --    21:11 UTC). Under 18 a face is never shown, whatever the switch says.
 --    shows_in_writing_now_of() reads it; set_shows_in_writing_now() changes it;
 --    my_privacy_settings() returns it.
--- 2. The flag writing_now_row, OFF: the strip stays away until Privacy notice 1.1 names it
---    (LEGAL, PR #843, whose migration 101053 turns the flag on in the same release; legal basis
---    legitimate interest, with the switch as the way to object). With the flag off
+-- 2. The flag writing_now_row, ON: Privacy notice 1.1 names the strip (LEGAL, PR #843, approved
+--    by Robert 12 Dec 2026 and merged before this migration; legal basis legitimate interest,
+--    with the switch as the way to object). Staff can turn it off; with the flag off
 --    writing_right_now() returns no one.
 -- 3. writing_right_now(): for anyone, visitors included, how many members saved or published a
 --    chapter in the last 7 days (a total only; Robert, 12 Dec 2026, 05:21 UTC: "wrote within the
@@ -115,8 +115,8 @@ comment on function public.my_privacy_settings() is
 /* ---------- 2. The flag ---------- */
 
 insert into public.feature_flags (key, is_enabled, is_public, description) values
-  ('writing_now_row', false, false,
-   'The landing''s "N people writing right now" strip with faces (HERO-2). Off until the Privacy notice names it.')
+  ('writing_now_row', true, false,
+   'The landing''s "N people writing right now" strip with faces (HERO-2). On since Privacy notice 1.1 names it; off hides the strip.')
 on conflict (key) do nothing;
 
 /* ---------- 3. Who is writing right now ---------- */
