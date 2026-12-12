@@ -8,18 +8,19 @@
  * "You cannot press on the double A's. You cannot change between poem and play."):
  * - Prose, Poem and Play are a real radio group (CompactSegments, the editor's own track). The
  *   pick changes the story field's prompt, so the visitor sees how each layout starts.
- * - Aa is a real menu button (MenuButton) with Small, Medium and Large; the pick sets the story
- *   field's text size, as the reader's Text size does (an inline font size, never a size class).
+ * - Aa is a real button: each press steps the story field's text size through Medium, Large and
+ *   Small, as the reader's Text size does (an inline font size, never a size class). Its name says
+ *   the size now ("Text size: Large"). A plain button, not MenuButton, keeps the menu code out of
+ *   the home page's first load (scripts/check-bundle-size.ts).
  * - The title and story fields take typing and the word count follows it.
  * Nothing is saved or sent anywhere. The one action is the link to join.
- * Who uses it: LandingStoryParts. What it calls: CompactSegments, MenuButton, countSketchWords.
+ * Who uses it: LandingStoryParts. What it calls: CompactSegments, countSketchWords.
  */
 import { useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { CompactSegments } from '@/components/ui/CompactSegments';
-import { MenuButton } from '@/components/ui/MenuButton';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 
 import { countSketchWords } from '../../lib/sketchWords';
@@ -28,9 +29,15 @@ import { countSketchWords } from '../../lib/sketchWords';
 const sketchKinds = ['prose', 'poem', 'play'] as const;
 type SketchKind = (typeof sketchKinds)[number];
 
-/** The three text sizes the Aa menu offers. */
-const sketchSizes = ['small', 'medium', 'large'] as const;
-type SketchSize = (typeof sketchSizes)[number];
+/** The three text sizes the Aa button steps through. */
+type SketchSize = 'small' | 'medium' | 'large';
+
+/** The size each press of Aa moves to: Medium, then Large, then Small, then Medium again. */
+const nextSize: Record<SketchSize, SketchSize> = {
+  medium: 'large',
+  large: 'small',
+  small: 'medium',
+};
 
 /**
  * The story field's text size for each pick. Medium is left to `type-reading` (20/34, 17/28 on
@@ -72,24 +79,17 @@ function SketchToolbar({ kind, onKindChange, size, onSizeChange }: SketchToolbar
         value={kind}
         onChange={onKindChange}
       />
-      <div className="ml-auto">
-        {/* "Aa" is a picture of the action; the button's name is "Text size" (WCAG 2.5.3 is met
-            because the visible letters are not words). */}
-        <MenuButton
-          label={t('website.landing.sketch.textSize')}
-          isLabelTheButtonName
-          align="end"
-          triggerClassName="inline-flex min-h-11 items-center rounded-field px-3 type-label text-ink-heading hover:bg-tint"
-          items={sketchSizes.map((value) => ({
-            key: value,
-            label: t(`website.landing.sketch.sizes.${value}`),
-            isChecked: value === size,
-            onSelect: () => onSizeChange(value),
-          }))}
-        >
-          <span aria-hidden="true">Aa</span>
-        </MenuButton>
-      </div>
+      {/* "Aa" is a picture of the action; the button's name says what it is and the size now. */}
+      <button
+        type="button"
+        aria-label={t('website.landing.sketch.textSize', {
+          size: t(`website.landing.sketch.sizes.${size}`),
+        })}
+        onClick={() => onSizeChange(nextSize[size])}
+        className="ml-auto inline-flex min-h-11 items-center rounded-field px-3 type-label text-ink-heading hover:bg-tint"
+      >
+        <span aria-hidden="true">Aa</span>
+      </button>
     </div>
   );
 }

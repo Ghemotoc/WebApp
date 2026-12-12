@@ -1,7 +1,7 @@
 /**
  * Tests for the landing page's small editor (NEWLOOK-3b; BUGS, Robert, 12 Dec 2026).
- * Proves: Prose, Poem and Play are a real choice that changes the story field's prompt, and the
- * Aa menu changes the story field's text size, with the current size ticked.
+ * Proves: Prose, Poem and Play are a real choice that changes the story field's prompt, and each
+ * press of Aa steps the story field's text size, with the size now in the button's name.
  * Who runs it: `npm test` (Vitest).
  */
 import { fireEvent, screen } from '@testing-library/react';
@@ -38,22 +38,18 @@ describe('LandingWriteSketch', () => {
     expect(storyField.getAttribute('placeholder')).toMatch(/character's name/);
   });
 
-  it('changes the story text size from the Aa menu, with the current size ticked', () => {
+  it('steps the story text size with the Aa button, whose name says the size now', () => {
     drawSketch();
     const storyField = screen.getByRole('textbox', { name: 'Story text' });
-    fireEvent.click(screen.getByRole('button', { name: 'Text size' }));
-    expect(screen.getByRole('menuitemradio', { name: 'Medium' })).toHaveAttribute(
-      'aria-checked',
-      'true',
-    );
+    expect(storyField.style.fontSize).toBe('');
 
-    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Large' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Text size: Medium' }));
     expect(storyField.style.fontSize).toBe('24px');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Text size' }));
-    expect(screen.getByRole('menuitemradio', { name: 'Large' })).toHaveAttribute(
-      'aria-checked',
-      'true',
-    );
+    fireEvent.click(screen.getByRole('button', { name: 'Text size: Large' }));
+    expect(storyField.style.fontSize).toBe('17px');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Text size: Small' }));
+    expect(storyField.style.fontSize).toBe('');
   });
 });
