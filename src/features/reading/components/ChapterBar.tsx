@@ -4,7 +4,8 @@
  *
  * A 64 px band on the hero fill across the whole window, 48 px in from each side: a quiet
  * "Story" button back to the story page, then, centred, the story's title in semibold with
- * " · Chapter 15 of 15 · 12 min left" in the meta type, then the quiet buttons Characters (a play
+ * " · Chapter 15 of 15 · 2,480 words · 12 min left" in the meta type (the chapter's words since
+ * V85, Robert, 12 Dec 2026, board B04), then the quiet buttons Characters (a play
  * with a cast, LAYOUTS-3, board B16), Aa (Reading settings), Contents (the chapter list) and
  * Report (the chapter, S1-E10-01). A story in several languages keeps its "Read in" switch
  * before them (TRANSLATE-1b, board B07). Under the band a 4 px line in the box line colour fills
@@ -20,7 +21,7 @@
  * panels open in the right column or under the bar is the "Side panel" row of Settings › Reading
  * (board J34).
  * Who uses it: ChapterReading. What it calls: ChapterCharactersControl, ChapterContentsControl,
- * ReadingSettingsControl, ReadInSwitch and ReportButton.
+ * ReadingSettingsControl, ReadInSwitch, ReportButton and wordCountText (lib/storyWords.ts).
  */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -34,6 +35,7 @@ import { languageNameIn } from '@/lib/language-names';
 
 import type { ReaderChapter } from '../api/chapter';
 import { chapterPlaceText } from '../lib/chapterPlace';
+import { wordCountText } from '../lib/storyWords';
 import { useReaderUnit } from '../lib/readerUnit';
 
 import {
@@ -50,6 +52,11 @@ export interface ChapterBarProps {
   chapter: ReaderChapter;
   /** The minutes left to show at the end of the meta line, or null to show none. */
   minutesLeft: number | null;
+  /**
+   * The chapter's published words, shown before the minutes (V85, board B04), or null while the
+   * story page's chapter list loads or when the chapter has no count.
+   */
+  words?: number | null;
   /** How far through the chapter the reader is, 0 to 100, for the line under the bar. */
   progress: number;
   /** Aa's state and what it does, or null to leave Aa out (visitors, a missing translation). */
@@ -63,14 +70,20 @@ export interface ChapterBarProps {
 }
 
 /**
- * The meta line beside the title: "Chapter 14 of 15", then " · 3 min left" while there are
- * minutes to show, or " · not in English yet" for a chapter not translated yet (board B08).
+ * The meta line beside the title: "Chapter 14 of 15", then " · 2,480 words" once the chapter's
+ * words are known (V85, board B04), then " · 3 min left" while there are minutes to show; or
+ * " · not in English yet" for a chapter not translated yet (board B08).
  *
  * @param chapter - the chapter being read
  * @param minutesLeft - the minutes left, or null
+ * @param words - the chapter's published words, or null
  * @returns the line's words
  */
-function useMetaLine(chapter: ReaderChapter, minutesLeft: number | null): string {
+function useMetaLine(
+  chapter: ReaderChapter,
+  minutesLeft: number | null,
+  words: number | null,
+): string {
   const { t, i18n } = useTranslation('reading');
   const where = chapterPlaceText(t, chapter, useReaderUnit());
   // Board B08: a chapter this language doesn't have yet says so ("· not in English yet").
@@ -78,8 +91,12 @@ function useMetaLine(chapter: ReaderChapter, minutesLeft: number | null): string
     const language = languageNameIn(chapter.story.languageCode, i18n.language);
     return `${where} · ${t('reader.notInLanguageYet', { language })}`;
   }
-  if (minutesLeft === null) return where;
-  return `${where} · ${t('reader.minutesLeft', { count: minutesLeft })}`;
+  // Step 1: the place, then the words when the chapter list has them (V85).
+  const parts = [where];
+  if (words !== null) parts.push(wordCountText(t, words, i18n.language));
+  // Step 2: the minutes left while the reader keeps them in the bar.
+  if (minutesLeft !== null) parts.push(t('reader.minutesLeft', { count: minutesLeft }));
+  return parts.join(' · ');
 }
 
 /**
@@ -146,7 +163,7 @@ export function ChapterBar(props: ChapterBarProps) {
   const { chapter, minutesLeft, progress } = props;
   const { t } = useTranslation('reading');
   const storyAddress = `/s/${chapter.story.slug}`;
-  const metaLine = useMetaLine(chapter, minutesLeft);
+  const metaLine = useMetaLine(chapter, minutesLeft, props.words ?? null);
   const isMissing = chapter.missingTranslation !== null;
   // Board B02: the reader's bar is the only bar while reading, at every width.
   usePageOwnsEveryHeader();

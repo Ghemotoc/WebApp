@@ -114,5 +114,9 @@
   "readingSuggestions": {
     "label": "Sugestii din lectură",
     "hint": "Poveștile pe care le termini contează, ca totaluri fără nume, la „Povești asemănătoare”, iar în Citește apare „Pentru că ai citit”. Sub 18 ani pornește oprită."
+  },
+  "writingNow": {
+    "label": "Arată-mă în Scriu acum",
+    "hint": "Cât timp scrii, avatarul și numele pot apărea pe prima pagină, lângă numărul celor care scriu. De la 18 ani, cu profilul deschis tuturor. Ce scrii nu apare niciodată."
   }
 }

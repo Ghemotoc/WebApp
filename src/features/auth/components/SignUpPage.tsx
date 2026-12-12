@@ -27,12 +27,7 @@ import { Link, useParams, useSearchParams } from 'react-router';
 
 import { JoinBand } from '@/components/ui/JoinBand';
 import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
-import { JoinBubbles } from '@/components/ui/JoinBubbles';
-import {
-  joinHeroBlockTallClasses,
-  joinHeroLeadClasses,
-  joinHeroTitleSmallerClasses,
-} from '@/components/ui/joinBandStyles';
+import { JoinHeroWithBubbles } from '@/components/ui/JoinHeroWithBubbles';
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 import { useLegalVersions } from '@/features/legal/hooks/useLegalVersions';
 import { chooseLegalVersion } from '@/features/legal/lib/chooseLegalVersion';
@@ -119,33 +114,40 @@ function inviteGateReason(
 
 /**
  * The card's heading and the line under it (no eyebrow since CALM-9e, board H01): sign-up, or the
- * waiting list (WAITLIST-1).
+ * waiting list (WAITLIST-1). Boards H01 and H01d put only the offer line (13 px meta) under
+ * "Join free", 16 px down, with no "It takes a minute" line; on /join/<code> (board H02) the
+ * invitation's own note takes its place (SignUpCardFlow), because an invitation brings its own
+ * months of Pro.
  *
  * @param props.joinsWaitlist - whether this sign-up joins the waiting list
- * @returns the heading block
+ * @param props.hasInvite - whether a working invitation came with the address (board H02)
+ * @returns the heading, then the offer line (board H01d) or the waiting list's line
  */
-function SignUpHeading(props: { joinsWaitlist: boolean }) {
+function SignUpHeading(props: { joinsWaitlist: boolean; hasInvite: boolean }) {
   const { t } = useAuthTranslation();
   // Board H01 (Robert, 2 Dec 2026): one line says what joining by 31 January 2027 brings, until then (OFFER-1).
   const showsEarlyOffer = !props.joinsWaitlist && isEarlyMemberOfferOpen(new Date());
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-4">
       <h2 id="sign-up-heading" className="m-0 type-title text-ink-heading">
         {t(props.joinsWaitlist ? 'signUp.waitlist.heading' : 'signUp.heading')}
       </h2>
-      {showsEarlyOffer && (
-        <p className="m-0 font-semibold text-ink">{t('signUp.earlyMemberOffer')}</p>
+      {showsEarlyOffer && !props.hasInvite && (
+        <p className="m-0 type-meta text-ink-muted">{t('signUp.earlyMemberOffer')}</p>
       )}
-      <p className="m-0 text-ink-muted">
-        {t(props.joinsWaitlist ? 'signUp.waitlist.subheading' : 'signUp.subheading')}
-      </p>
+      {props.joinsWaitlist && (
+        <p className="m-0 text-ink-muted">{t('signUp.waitlist.subheading')}</p>
+      )}
     </div>
   );
 }
 
 /**
  * The band's left column (board H01d): the three-line title, the lead line and the two speech
- * bubbles floating over the title's right side (join layout brief, 12 Dec 2026).
+ * bubbles floating over the title's right side, never on its words (JoinHeroWithBubbles; join
+ * layout brief and join page fixes, 12 Dec 2026). The bubbles say what is true today in words
+ * (free to read and write, a person reads every report), not the board's sample member and live
+ * count, which the site doesn't have (docs/board-fixes.md).
  *
  * @returns the words beside the card
  */
@@ -161,28 +163,19 @@ function SignUpIntro({ isSent }: { isSent: boolean }) {
     );
   }
   return (
-    <div className={joinHeroBlockTallClasses}>
-      <h1 className={joinHeroTitleSmallerClasses}>
-        {t('signUp.band.title1')}
-        <br />
-        {t('signUp.band.title2')}
-        <br />
-        {t('signUp.band.title3')}
-      </h1>
-      <p className={joinHeroLeadClasses}>{t('signUp.band.lead')}</p>
-      <JoinBubbles
-        page="join"
-        bubbles={[
-          { title: t('signUp.band.freeTitle'), text: t('signUp.band.free') },
-          { title: t('signUp.band.personTitle'), text: t('signUp.band.person') },
-        ]}
-      />
-    </div>
+    <JoinHeroWithBubbles
+      titleLines={[t('signUp.band.title1'), t('signUp.band.title2'), t('signUp.band.title3')]}
+      lead={t('signUp.band.lead')}
+      bubbles={[
+        { title: t('signUp.band.freeTitle'), text: t('signUp.band.free') },
+        { title: t('signUp.band.personTitle'), text: t('signUp.band.person') },
+      ]}
+    />
   );
 }
 
 /**
- * "Already have an account? Log in" under the form (S1-E2-05).
+ * "Have an account? Log in" under the form (S1-E2-05; join layout brief, 12 Dec 2026).
  *
  * @returns the line
  */
@@ -235,7 +228,12 @@ export function SignUpPage() {
   const isSent = form.sentTo !== null;
   const card = (
     <>
-      {isSent ? null : <SignUpHeading joinsWaitlist={joinsWaitlist} />}
+      {isSent ? null : (
+        <SignUpHeading
+          joinsWaitlist={joinsWaitlist}
+          hasInvite={codeUsed !== null && gateReason === null}
+        />
+      )}
       <SignUpCardFlow
         gateReason={gateReason}
         inviteCode={codeUsed}

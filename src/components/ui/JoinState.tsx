@@ -4,7 +4,8 @@
  * sentence under it, in an Isabelline box with the 12 px corner. A finished step ("Message sent",
  * kit `.ic.ok`) fills the round with the success green and draws the icon in the page colour.
  *
- * Who uses it: ClosingAccountPage, ContactPage. What it calls: ActionIcon.
+ * Who uses it: ClosingAccountPage, ContactPage and SignUpCardFlow ("Invitation accepted", board
+ * H02). What it calls: ActionIcon.
  */
 import { ActionIcon, type ActionIconName } from '@/components/icons/ActionIcon';
 

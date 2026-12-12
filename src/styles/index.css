@@ -1942,65 +1942,64 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   letter-spacing: 0;
 }
 /* The reading paper (S1-E4-02; Paper from BOOKS B04; the website new look, boards B02, B04 and
-   B18, NEWLOOK-5b). White, the board's choice, is no sheet at all: the chapter sits on the page
-   as drawn, with no padding, corner or shadow, by day and at night. Sepia (the story paper,
-   #FFFBF2 by day), Grey (#EDEDED by day) and Black (the night tokens on the dark paper, set by
-   data-theme="night" on the same box) are a flat sheet of their colour with the box corner
-   (16 px) and no shadow, as every box in the new look; Night mode and high contrast still turn
-   them dark or plain. --reading-page-pad is the sheet's side padding, which ReadingPaper adds to
-   the text column's width so the line length stays the reader's choice. */
-/* .tmc-reading-width: a box above the paper as wide as the paper (the note after "Read in",
-   BOOKS B07), so it shares the paper's side padding variable at every width. */
-.tmc-reading-page,
-.tmc-reading-width {
-  --reading-page-pad: 20px;
-}
+   B18, NEWLOOK-5b; V82, Robert, 12 Dec 2026, board note B04-ReaderSettings). The chosen paper
+   colours the whole reading area under the bars, edge to edge, behind the 160 x 600 advert rails
+   too: .tmc-reading-area is the reader's row (ChapterReading's ReaderRow), and it paints --paper.
+   The text sits in no inner box: .tmc-reading-page, the chapter's own column, has no padding,
+   corner, border or shadow, and keeps the reader's 66ch line (the column width from
+   useReadingLook). The papers: White #FFFFFF (--reading-paper-white), Sepia #FFFBF2 (the story
+   paper), Grey #EDEDED (--reading-paper-grey) and Black #141416 (the night tokens on the dark
+   story paper, set by data-theme="night" on the same element, with story text #ECE7EF below).
+   Night mode and high contrast still turn every paper dark or plain, as before. The paper
+   classes set --paper on the area, on the chapter's column (tmc-reading-page--…) and on Settings ›
+   Reading's preview, so all three agree. */
 .tmc-reading-page {
-  padding: 24px var(--reading-page-pad) 24px;
-  border-radius: 16px;
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
 }
-@media (min-width: 600px) {
-  .tmc-reading-page,
-  .tmc-reading-width {
-    --reading-page-pad: 40px;
-  }
-  .tmc-reading-page {
-    padding-top: 40px;
-    padding-bottom: 40px;
-  }
+.tmc-reading-area {
+  /* The paper starts right under the bars and runs to the footer: the space above the text and
+     the page column's bottom padding (ChapterReaderPage's pb-12, cancelled by the negative
+     margin) are paper too. */
+  padding-top: 24px;
+  padding-bottom: 48px;
+  margin-bottom: -48px;
+  background-color: var(--paper);
+  color: var(--ink);
 }
 @media (min-width: 1024px) {
-  .tmc-reading-page,
-  .tmc-reading-width {
-    --reading-page-pad: 56px;
-  }
-  .tmc-reading-page {
-    padding-top: 56px;
-    padding-bottom: 56px;
+  .tmc-reading-area {
+    padding-top: 32px;
   }
 }
-.tmc-reading-page.tmc-reading-page--white,
-.tmc-reading-width:has(+ .tmc-reading-page--white) {
-  --reading-page-pad: 0px;
-}
-.tmc-reading-page.tmc-reading-page--white {
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
+/* Below 1024 px the row sits in the page column, so it reaches past the column's side space to
+   both window edges (from 1024 px .tmc-reader-row already runs the window's width). The page has
+   no sideways scroll (html overflow-x: clip, below), so 100vw's scrollbar width is cut. */
+@media (max-width: 1023px) {
+  .tmc-reading-area {
+    margin-inline: calc(50% - 50vw);
+    padding-inline: var(--page-column-side);
+  }
 }
 .tmc-reading-page--paper,
 .tmc-reading-page--sepia,
 .tmc-reading-page--white,
-.tmc-reading-page--grey {
+.tmc-reading-page--grey,
+.tmc-reading-area {
   --paper: var(--story-paper);
 }
-:root:not([data-theme='night']):not([data-contrast]) .tmc-reading-page--white {
+:root:not([data-theme='night']):not([data-contrast]) .tmc-reading-page--white,
+:root:not([data-theme='night']):not([data-contrast]) .tmc-reading-area--white {
   --paper: var(--reading-paper-white);
 }
-:root:not([data-theme='night']):not([data-contrast]) .tmc-reading-page--grey {
+:root:not([data-theme='night']):not([data-contrast]) .tmc-reading-page--grey,
+:root:not([data-theme='night']):not([data-contrast]) .tmc-reading-area--grey {
   --paper: var(--reading-paper-grey);
+}
+/* Story text at night and on Black paper is the soft white of the new look, #ECE7EF
+   (--story-ink at night; CLAUDE.md, Designs; V82). By day it keeps --ink. */
+[data-theme='night'] .tmc-chapter-text--reader {
+  color: var(--story-ink);
 }
 /* A paper's swatch on the reader's settings bar (board B04, kit .sws; NEWLOOK-5b): a 14 px
    square with the control edge, drawn before each Paper choice's word. The board's 4 px corner
@@ -2174,18 +2173,6 @@ html:has(.tmc-chapter-bar) {
 }
 :root[data-theme='night'] .tmc-reader-sheet::backdrop {
   background: rgb(0 0 0 / 0.5);
-}
-/* On phones a coloured paper (Sepia, Grey, Black) fills the screen's width (handover Step 3,
-   phones): it reaches past the page column's side space to both edges, with square corners, so
-   only its top and bottom show the page colour, 24 px inside. White has no sheet to stretch. */
-@media (max-width: 599px) {
-  .tmc-reading-page:not(.tmc-reading-page--white) {
-    --reading-page-pad: 24px;
-    margin-inline: calc(-1 * var(--page-column-side));
-    width: auto;
-    max-width: none !important;
-    border-radius: 0;
-  }
 }
 /* Two classes, so this also beats the quote and list margins above. */
 .tmc-chapter-text.tmc-chapter-text--reader > * + * {

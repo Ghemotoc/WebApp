@@ -3,7 +3,8 @@
  *
  * It joins the reader's saved settings (useReadingSettings) with the device's own text size,
  * read once when the chapter opens, and returns the values ChapterReading puts on the page: CSS
- * variables for the text, the column's width and the paper's box. The paper is the chapter's
+ * variables for the text, the column's width and the paper (the reading area's colour and the
+ * chapter column's class; V82). The paper is the chapter's
  * (useChapterPaper), so Night by the clock and a paper picked by hand apply (IDEAS-1 part a;
  * BOOKS B04).
  * Who calls it: ChapterReading in ChapterReaderPage.
@@ -22,28 +23,40 @@ import {
 import { useChapterPaper } from './useChapterPaper';
 import { useReadingSettings } from './useReadingSettings';
 
-/** The paper's box around the text: its class and, for Black, the night tokens. */
+/** A paper's classes and, for Black, the night tokens. */
 export interface ReadingPage {
+  /** The chapter column's class (tmc-reading-page and its paper), also Settings › Reading's preview's. */
   className: string;
+  /** The reading area's class (tmc-reading-area and its paper): the row under the bars it colours. */
+  areaClassName: string;
   dataTheme: 'night' | undefined;
 }
 
 /**
- * The box for a paper (BOOKS B04, board B04-ReaderSettings; colours from DESIGN, 24 Nov 2026;
- * NEWLOOK-5b): White is no sheet, the chapter sits on the page (boards B02 and B18); Sepia is the
- * story paper (#FFFBF2) and Grey its own sheet (#EDEDED), each a flat rounded box
- * (index.css, tmc-reading-page), and Black the story paper inside the night tokens, so it is the
- * dark paper with light text. With the site's Night mode on, Sepia and Grey turn dark too
- * ("Turns the whole page dark, paper included"), because their own colours apply by day only.
+ * The classes for a paper (BOOKS B04, board B04-ReaderSettings; colours from DESIGN, 24 Nov 2026;
+ * V82, Robert, 12 Dec 2026): the paper colours the whole reading area under the bars, edge to
+ * edge and behind the advert rails, and the text sits in no inner box (index.css,
+ * tmc-reading-area and tmc-reading-page). White is #FFFFFF, Sepia the story paper (#FFFBF2), Grey
+ * #EDEDED, and Black the story paper inside the night tokens (#141416), so it is the dark paper
+ * with light text. With the site's Night mode on, every paper turns dark ("Turns the whole page
+ * dark, paper included"), because White, Sepia and Grey apply by day only.
  *
  * @param paper - the chapter's paper
- * @returns the class and the data-theme value
+ * @returns the column's class, the area's class and the data-theme value
  */
 export function readingPageFor(paper: ReadingPaper): ReadingPage {
   if (paper === 'black') {
-    return { className: 'tmc-reading-page tmc-reading-page--paper', dataTheme: 'night' };
+    return {
+      className: 'tmc-reading-page tmc-reading-page--paper',
+      areaClassName: 'tmc-reading-area tmc-reading-area--black',
+      dataTheme: 'night',
+    };
   }
-  return { className: `tmc-reading-page tmc-reading-page--${paper}`, dataTheme: undefined };
+  return {
+    className: `tmc-reading-page tmc-reading-page--${paper}`,
+    areaClassName: `tmc-reading-area tmc-reading-area--${paper}`,
+    dataTheme: undefined,
+  };
 }
 
 /**
@@ -51,7 +64,7 @@ export function readingPageFor(paper: ReadingPaper): ReadingPage {
  *
  * @param chapterCode - the open chapter, whose paper may come from the clock or a pick by hand
  * @returns textVariables (a style with the CSS variables), columnWidth (px), page (the paper's
- *   box), deviceSize (the size that follows the device), isSignedIn and hasRuler (the reading
+ *   classes), deviceSize (the size that follows the device), isSignedIn and hasRuler (the reading
  *   ruler is on), timeLeft (where the minutes left show, CALM-5) and sidePanel (whether the side
  *   column shows from 1280 px, WIDE-1)
  */
