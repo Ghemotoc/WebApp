@@ -6,7 +6,7 @@
  * Rules: at least 10 characters, pasting allowed (no blocking of paste or of password managers:
  * WCAG 2.2, 3.3.8), checked against leaked passwords on submit. As soon as the second field has
  * something in it, a line under it says whether the two match, so the person knows before they
- * press "Create account" (Robert, canvas comment, 16 Oct 2026); the line is read out politely.
+ * press "Join free" (Robert, canvas comment, 16 Oct 2026); the line is read out politely.
  * "Email me a log-in link instead" swaps both fields for a short note.
  * Who uses it: SignUpForm.
  */

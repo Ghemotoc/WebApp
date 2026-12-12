@@ -3,7 +3,7 @@
  * from the liquid glass handoff, "Components: variants and states").
  *
  * Variants:
- *   primary      the action that finishes a task (Publish, Save, Continue, Create account): the
+ *   primary      the action that finishes a task (Publish, Save, Continue, Join free): the
  *                theme accent's gradient with white text (button-main in src/styles/index.css;
  *                plum in Lilac mist and at night, black in the staff area)
  *   secondary    every add action and "not yet" state (New story, Add chapter, Follow): clear grey

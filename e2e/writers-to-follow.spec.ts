@@ -101,7 +101,7 @@ test.describe('Writers to follow and the parent’s separate yes (S1-E5-11, S1-E
       .filter({ has: page.getByRole('link', { name: 'Lia Scrie' }) });
     await expect(card).toBeVisible();
     // Signed out, Follow is a link to log in.
-    await expect(card.getByRole('link', { name: 'Get in to follow' })).toBeVisible();
+    await expect(card.getByRole('link', { name: 'Log in to follow' })).toBeVisible();
     await expect(row.getByRole('link', { name: 'kid_14_ok' })).toHaveCount(0);
     await page.context().close();
   });

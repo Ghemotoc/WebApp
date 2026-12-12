@@ -4,7 +4,7 @@
  *
  * What it proves:
  * - Day, Month and Year sit in one group named "Date of birth", with the false-date line;
- * - Create account with a part missing, or with 30 February, says so beside the group and stays;
+ * - Join free with a part missing, or with 30 February, says so beside the group and stays;
  * - the "i" opens on keyboard focus and closes with Escape, keeping the focus;
  * - an under-13 date is refused with the decided wording and nothing is stored, and so is an
  *   under-18 date while adults_only is on (the March test);
@@ -59,10 +59,10 @@ test('a missing part, then 30 February, is said beside the group and nothing is 
   await fillTheRest(page, address);
   await page.getByLabel('Day', { exact: true }).fill('14');
   await page.getByLabel('Year', { exact: true }).fill('1990');
-  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.getByRole('button', { name: 'Join free' }).click();
   await expect(page.getByText('Fill in the day, the month and the year of birth.')).toBeVisible();
   await fillBirthDate(page, '1990-02-30');
-  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.getByRole('button', { name: 'Join free' }).click();
   await expect(page.getByText(/This date doesn’t exist or is in the future/)).toBeVisible();
   expect(accountsWith(address)).toBe('0');
 });
@@ -82,7 +82,7 @@ test('an under-13 date is refused and nothing is stored', async ({ page }) => {
   await openForm(page);
   await fillTheRest(page, address);
   await fillBirthDate(page, bornYearsAgo(10));
-  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.getByRole('button', { name: 'Join free' }).click();
   await expect(
     page.getByText('We don’t keep anything you typed. You can try again once you turn 13.'),
   ).toBeVisible();
@@ -96,7 +96,7 @@ test('while adults_only is on, an under-18 date is refused kindly and nothing is
   await openForm(page);
   await fillTheRest(page, address);
   await fillBirthDate(page, bornYearsAgo(17));
-  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.getByRole('button', { name: 'Join free' }).click();
   await expect(page.getByText(/Right now .* is for adults only/)).toBeVisible();
   expect(accountsWith(address)).toBe('0');
 });
@@ -105,7 +105,7 @@ for (const width of [390, 768, 1440]) {
   test(`axe: the date group with its problem and the open "i" at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await openForm(page);
-    await page.getByRole('button', { name: 'Create account' }).click();
+    await page.getByRole('button', { name: 'Join free' }).click();
     await expect(page.getByText('Fill in the day, the month and the year of birth.')).toBeVisible();
     await page.getByRole('button', { name: 'Why the date of birth is asked' }).focus();
     await expect(page.getByRole('tooltip')).toBeVisible();

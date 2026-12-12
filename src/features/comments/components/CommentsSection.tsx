@@ -4,7 +4,7 @@
  * Board values (B03-ReaderComments, NEWLOOK-5b): the heading "86 chapter comments" with the Newest
  * first / Oldest first drop-down at the far end, the composer, then the comments 24 px apart as
  * bubbles (no lines between them), and "Show more comments" under them. A visitor gets a
- * "Get in to comment" link instead of the composer; with comments off the section says so and
+ * "Log in to comment" link instead of the composer; with comments off the section says so and
  * lists nothing (the story's setting, S1-E3-05). While the writer has paused new comments, the
  * line "New comments are paused until …" stands where the composer was and Reply is hidden (bundle
  * CALM-8; the design handover's Step 4, points 5 and 7). No doodles (DoD: none on the reader).

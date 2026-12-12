@@ -55,7 +55,7 @@ async function signUpWith(page: Page, link: string, email: string) {
   await page.getByLabel('Confirm password').fill('a long enough passphrase');
   await fillBirthDate(page, '1990-03-14');
   await page.getByRole('checkbox').check();
-  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.getByRole('button', { name: 'Join free' }).click();
   await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
 }
 

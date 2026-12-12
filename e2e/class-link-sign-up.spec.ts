@@ -105,7 +105,7 @@ test.describe('the class link as the invitation (IDEAS-3c)', () => {
     await page.getByLabel('Confirm password').fill('a long enough passphrase');
     await fillBirthDate(page, '1990-03-14');
     await page.getByRole('checkbox').check();
-    await page.getByRole('button', { name: 'Create account' }).click();
+    await page.getByRole('button', { name: 'Join free' }).click();
     await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
     // Criterion 1: the account is a member of the class from the start.
     const status = runSql(`select space_members.status from public.space_members
@@ -123,7 +123,7 @@ test.describe('the class link as the invitation (IDEAS-3c)', () => {
       ),
     ).toBeVisible();
     await expect(page.getByLabel('Invitation code')).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Create account' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Join free' })).toBeVisible();
     // A new code for the accessibility views. Only now: a new code stops the old one at once.
     fivePlaces = makeCode(5);
   });
