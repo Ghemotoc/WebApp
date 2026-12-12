@@ -16,6 +16,7 @@
  * PictureRulesNote (src/features/pictures/components/), on every picture upload, and FactTip
  * (the 24 px "i" after a short fact, canvas Version 41).
  */
+import { InfoIcon } from '@/components/icons/InfoIcon';
 import { useState, type KeyboardEvent } from 'react';
 
 /** What the tooltip needs. */
@@ -47,19 +48,18 @@ export interface InfoTooltipProps {
 
 /** The 32 px "i" beside a field. */
 const buttonClassName =
-  'inline-flex size-8 items-center justify-center rounded-full border border-control-border bg-surface font-heading type-body font-bold text-ink-heading';
+  'inline-flex size-8 items-center justify-center rounded-full border border-control-border bg-surface text-ink-heading';
 
 /** The 20 px "i" inside a fact box; the ::after layer widens the touch area to 28 px. */
 const smallButtonClassName =
-  "relative inline-flex size-5 items-center justify-center rounded-full border border-control-border bg-field font-body type-kicker font-semibold normal-case tracking-normal text-ink-heading after:absolute after:-inset-1 after:content-['']";
+  "relative inline-flex size-5 items-center justify-center rounded-full border border-control-border bg-field text-ink-heading after:absolute after:-inset-1 after:content-['']";
 
 /**
- * The 24 px "i" after a short fact (kit .hjtip: 1 px control edge, 12 px Inter 600). The kicker
- * type capitalises and spaces its letters, so normal-case and tracking-normal keep the board's
- * lower-case "i" (the staff sign-in check, NEWLOOK-14, found a capital "I").
+ * The 24 px "i" after a short fact (kit .hjtip: 1 px control edge). The "i" is drawn (InfoIcon,
+ * canvas V80), so no font, kicker capitals or letter spacing can move it off centre.
  */
 const factButtonClassName =
-  'ml-2 inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-control-border bg-field font-body type-kicker font-semibold normal-case tracking-normal text-ink';
+  'ml-2 inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-control-border bg-field text-ink';
 
 /** The dark tooltip beside a field or in a fact box. */
 const darkBoxClassName =
@@ -120,7 +120,7 @@ export function InfoTooltip({
         onClick={() => setIsOpen((current) => !current)}
         className={buttonClassFor(isSmall, isFact)}
       >
-        i
+        <InfoIcon size={isSmall ? 12 : 16} />
       </button>
       {/* The tooltip listens for the pointer only so it stays open while the pointer is over it
           (WCAG 2.2, 1.4.13 "hoverable"); it takes no clicks or keys, so this is not a hidden control. */}
