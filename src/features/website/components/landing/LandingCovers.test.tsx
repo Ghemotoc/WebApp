@@ -11,13 +11,14 @@ import { renderWithProviders } from '@/test/renderWithProviders';
 
 import { LandingCovers } from './LandingCovers';
 
-/** Five stories with only the fields the covers read. */
+/** Five stories with only the fields the covers read (the writer is drawn on the label, V92). */
 const stories = ['one', 'two', 'three', 'four', 'five'].map(
   (slug) =>
     ({
       id: `id-${slug}`,
       slug,
       title: `Title ${slug}`,
+      writer: { handle: `writer_${slug}`, displayName: `@writer_${slug}`, rank: null },
       coverKind: 'automatic',
       drawnCover: null,
     }) as unknown as ListedStory,
@@ -37,13 +38,13 @@ function renderCovers() {
 }
 
 describe('LandingCovers', () => {
-  it('shows three covers, each a link to its story named by the title', () => {
+  it('shows three covers, each a link to its story named by the title and writer its label shows', () => {
     renderCovers();
     const links = screen.getAllByRole('link');
     expect(links).toHaveLength(3);
     for (const link of links) {
       const slug = link.getAttribute('href')?.replace('/s/', '') ?? '';
-      expect(link).toHaveAccessibleName(`Title ${slug}`);
+      expect(link).toHaveAccessibleName(`Title ${slug} @writer_${slug}`);
     }
   });
 

@@ -1,0 +1,391 @@
+{
+  "id": "tr-de-ende-gut-alles-gut",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Helena",
+      "role": "protagonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Verwaiste Tochter eines berühmten Arztes, Pflegetochter der Gräfin von Roussillon",
+        "personality": "Klug, entschlossen und tief verliebt.",
+        "arc": "Sie heilt den König, wählt Bertram zum Lohn, wird von ihm verlassen und gewinnt ihn mit einer List zurück.",
+        "key_lines": "\"Oft ist's der eigne Geist, der Rettung schafft, / Die wir beim Himmel suchen.\""
+      }
+    },
+    {
+      "name": "Bertram",
+      "role": "deuteragonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Graf von Roussillon",
+        "personality": "Jung, stolz und hochmütig; er weigert sich, die Tochter eines Arztes zu lieben.",
+        "arc": "Gezwungen, Helena zu heiraten, flieht er in den Krieg und stellt ihr unmögliche Bedingungen."
+      }
+    },
+    {
+      "name": "Die Gräfin von Roussillon",
+      "speaker": [
+        "Gräfin"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Bertrams Mutter",
+        "personality": "Weise und gütig; sie liebt Helena wie eine Tochter."
+      }
+    },
+    {
+      "name": "Der König von Frankreich",
+      "speaker": [
+        "König"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von Frankreich, zu Beginn des Stücks schwer krank"
+      }
+    },
+    {
+      "name": "Parolles",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Gesellschafter des Grafen",
+        "personality": "Ein prahlerischer Feigling in prächtigen Kleidern.",
+        "key_lines": "\"nähren muß mich nun / Mein nacktes Selbst.\""
+      }
+    },
+    {
+      "name": "Lafeu",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein alter Vasall des Königs, Freund der Gräfin",
+        "personality": "Scharfsichtig; er durchschaut Parolles sofort."
+      }
+    },
+    {
+      "name": "Diana",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine junge Florentinerin",
+        "backstory": "Bertram will sie verführen; sie hilft Helena."
+      }
+    },
+    {
+      "name": "Die Witwe",
+      "speaker": [
+        "Witwe"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Dianas Mutter, die in Florenz Pilger beherbergt"
+      }
+    },
+    {
+      "name": "Der Narr",
+      "speaker": [
+        "Narr"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Narr der Gräfin"
+      }
+    },
+    {
+      "name": "Die Brüder Dumain",
+      "speaker": [
+        "Erster Edelmann",
+        "Zweiter Edelmann"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Zwei französische Edelleute, die im florentinischen Krieg dienen",
+        "backstory": "Sie stellen die Falle, die Parolles bloßstellt."
+      }
+    },
+    {
+      "name": "Der Herzog von Florenz",
+      "speaker": [
+        "Herzog"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Herrscher von Florenz"
+      }
+    },
+    {
+      "name": "Mariana",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine Freundin Dianas"
+      }
+    },
+    {
+      "name": "Der Haushofmeister",
+      "speaker": [
+        "Haushofmeister"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Haushofmeister der Gräfin"
+      }
+    },
+    {
+      "name": "Gerhard von Narbonne",
+      "role": "mentioned",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein berühmter Arzt, Helenas verstorbener Vater",
+        "backstory": "Er hinterließ ihr seine geheimen Heilmittel."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Die Gräfin von Roussillon",
+      "to": "Bertram",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Gerhard von Narbonne",
+      "to": "Helena",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Die Gräfin von Roussillon",
+      "to": "Helena",
+      "kind": "custom",
+      "custom_label": "Pflegemutter von",
+      "reverse_label": "Pflegetochter von"
+    },
+    {
+      "from": "Helena",
+      "to": "Bertram",
+      "kind": "loves"
+    },
+    {
+      "from": "Bertram",
+      "to": "Helena",
+      "kind": "partner_of",
+      "note": "Auf Befehl des Königs verheiratet; er flieht sofort.",
+      "from_chapter": "Zweiter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Bertram",
+      "to": "Diana",
+      "kind": "custom",
+      "custom_label": "will verführen",
+      "reverse_label": "widersteht",
+      "from_chapter": "Dritter Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Die Witwe",
+      "to": "Diana",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Diana",
+      "to": "Helena",
+      "kind": "ally_of",
+      "from_chapter": "Dritter Aufzug, Siebente Szene"
+    },
+    {
+      "from": "Parolles",
+      "to": "Bertram",
+      "kind": "friend_of",
+      "note": "Ein schlechter Einfluss, bis er entlarvt wird."
+    },
+    {
+      "from": "Lafeu",
+      "to": "Parolles",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Lafeu",
+      "to": "Die Gräfin von Roussillon",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Helena",
+      "to": "Der König von Frankreich",
+      "kind": "custom",
+      "custom_label": "heilt",
+      "reverse_label": "geheilt von",
+      "from_chapter": "Zweiter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Der Narr",
+      "to": "Die Gräfin von Roussillon",
+      "kind": "works_for"
+    },
+    {
+      "from": "Der Haushofmeister",
+      "to": "Die Gräfin von Roussillon",
+      "kind": "works_for"
+    },
+    {
+      "from": "Die Brüder Dumain",
+      "to": "Parolles",
+      "kind": "custom",
+      "custom_label": "entlarven",
+      "reverse_label": "entlarvt von",
+      "from_chapter": "Vierter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Bertram",
+      "to": "Der Herzog von Florenz",
+      "kind": "works_for"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Helena, die verwaiste Tochter eines Arztes, heilt den König von Frankreich und darf sich einen Gatten wählen. Sie wählt Bertram, den jungen Grafen, den sie liebt; er flieht lieber in den Krieg, als mit ihr zu leben. Nur wenn sie seinen Ring erlangt und ein Kind von ihm trägt, will er sie annehmen, und genau das setzt sie ins Werk."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Roussillon",
+          "body": "Das Schloss der Gräfin im Süden Frankreichs.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Paris",
+          "body": "Der Hof des Königs, wo Helena ihre Heilung vollbringt und ihre Wahl trifft.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Florenz",
+          "body": "Wo Bertram im Krieg dient und Diana trifft.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Der Ring",
+          "body": "Bertrams ererbter Familienring; erst wenn Helena ihn hat, darf sie ihn Gatten nennen.",
+          "tags": [
+            "Gegenstand"
+          ]
+        },
+        {
+          "title": "Die Bettlist",
+          "body": "Helena nimmt im Dunkeln Dianas Platz bei dem Stelldichein ein, das Bertram verabredet hat.",
+          "tags": [
+            "Ereignis"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Geburt und Verdienst",
+          "body": "Der König sagt, Tugend und nicht Abstammung mache den Adel; Bertram will nicht hören."
+        },
+        {
+          "title": "Frauen, die handeln",
+          "body": "Helena verfolgt den Mann, den sie will; das stört manche Zuschauer und entzückt andere."
+        },
+        {
+          "title": "Ist alles gut?",
+          "body": "Das glückliche Ende kommt so eilig, dass viele Inszenierungen es offen lassen."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Nach einer Erzählung aus Boccaccios Decamerone (Dritter Tag, neunte Geschichte), über William Painters Palace of Pleasure. Um 1604 bis 1605 geschrieben; zuerst 1623 gedruckt. Die deutsche Übersetzung stammt von Wolf Graf Baudissin."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Bertram reist an den Hof",
+      "description": "Bertram geht nach Paris. Allein gesteht Helena, dass sie ihn liebt, und beschließt, das Heilmittel ihres Vaters am kranken König zu versuchen."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Die Gräfin erfährt die Wahrheit",
+      "description": "Die Gräfin entlockt Helena ihre Liebe zu ihrem Sohn und segnet ihre Reise."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Die Heilung",
+      "description": "Helena überredet den König, ihr Mittel zu versuchen, und setzt ihr Leben zum Pfand."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Helena wählt",
+      "description": "Geheilt lässt der König Helena einen Gatten wählen. Sie wählt Bertram, der sie heiraten muss, aber beschließt, in den Krieg zu fliehen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Bertrams Brief",
+      "description": "Bertram schreibt, sie dürfe ihn erst Gatten nennen, wenn sie seinen Ring und sein Kind hat. Helena verlässt das Haus, damit er heimkehren kann."
+    },
+    {
+      "chapter": "Dritter Aufzug, Fünfte Szene",
+      "title": "Helena in Florenz",
+      "description": "Als Pilgerin verkleidet hört Helena, dass Bertram Diana nachstellt."
+    },
+    {
+      "chapter": "Dritter Aufzug, Siebente Szene",
+      "title": "Der Plan",
+      "description": "Helena bezahlt die Witwe und Diana, damit sie die Bettlist einfädeln."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Diana bekommt den Ring",
+      "description": "Diana bringt Bertram dazu, ihr seinen Ring für eine Nacht mit ihr zu geben."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Parolles entlarvt; Helena 'tot'",
+      "description": "Mit verbundenen Augen 'gefangen', verrät Parolles seine Freunde, um sein Leben zu retten. Die Nachricht kommt, Helena sei tot; Bertram kehrt nach Frankreich zurück."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Dritte Szene",
+      "title": "Ende gut",
+      "description": "In Roussillon fliegen Bertrams Lügen auf, Diana klagt ihn an, und Helena erscheint lebend, mit seinem Ring und schwanger. Bertram verspricht, sie innig zu lieben."
+    },
+    {
+      "chapter": "Epilog",
+      "title": "Der Epilog des Königs",
+      "description": "Der König bittet das Publikum um Beifall."
+    }
+  ],
+  "title": "Ende gut, alles gut",
+  "author": "William Shakespeare"
+}

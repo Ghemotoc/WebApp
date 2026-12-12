@@ -1,0 +1,527 @@
+{
+  "id": "tr-de-antonius-und-cleopatra",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Marcus Antonius",
+      "speaker": [
+        "Antonius"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Einer der drei Herrscher (Triumvirn) der römischen Welt",
+        "personality": "Ein großer Feldherr, der dem Genuss verfallen ist; großmütig, ungestüm und hin- und hergerissen zwischen Rom und Ägypten.",
+        "key_lines": "\"Schmilz in die Tiber, Rom! Der weite Bogen / Des festen Reichs, zerbrich! Hier ist die Welt\""
+      }
+    },
+    {
+      "name": "Cleopatra",
+      "role": "protagonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Königin von Ägypten",
+        "personality": "Blendend, wechselhaft, theatralisch, eifersüchtig und am Ende großartig.",
+        "backstory": "Einst die Geliebte Julius Cäsars.",
+        "key_lines": "\"Den Mantel gib, setz' mir die Krone auf, / Ich fühl' ein Sehnen nach Unsterblichkeit!\""
+      }
+    },
+    {
+      "name": "Octavius Cäsar",
+      "speaker": [
+        "Cäsar"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Triumvir, Adoptiverbe Julius Cäsars, später Kaiser Augustus",
+        "personality": "Kühl, beherrscht und berechnend."
+      }
+    },
+    {
+      "name": "Domitius Enobarbus",
+      "speaker": [
+        "Enobarbus"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Freund und Offizier des Antonius",
+        "personality": "Derb, witzig und klarsichtig.",
+        "arc": "Er verlässt Antonius, wird durch die Großmut seines Herrn beschämt und stirbt vor Kummer.",
+        "key_lines": "\"Nicht kann sie Alter / Hinwelken, täglich Sehn an ihr nicht stumpfen / Die immerneue Reizung\""
+      }
+    },
+    {
+      "name": "Lepidus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "M. Ämilius Lepidus",
+        "occupation": "Der dritte Triumvir, schwach und bald beiseitegeschoben"
+      }
+    },
+    {
+      "name": "Sextus Pompejus",
+      "speaker": [
+        "Pompejus"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Sohn des großen Pompejus, Herr der Meere"
+      }
+    },
+    {
+      "name": "Menas",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Seeräuber im Dienst des Pompejus"
+      }
+    },
+    {
+      "name": "Octavia",
+      "speaker": [
+        "Octavia",
+        "Ovtavia"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Cäsars Schwester, mit Antonius verheiratet, um ein Bündnis zu besiegeln"
+      }
+    },
+    {
+      "name": "Charmion",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Im Dienste der Cleopatra"
+      }
+    },
+    {
+      "name": "Iras",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Im Dienste der Cleopatra"
+      }
+    },
+    {
+      "name": "Mardian",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Verschnittener im Dienste der Cleopatra"
+      }
+    },
+    {
+      "name": "Alexas",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Im Dienste der Cleopatra"
+      }
+    },
+    {
+      "name": "Eros",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Diener des Antonius, der sich lieber selbst tötet, als seinen Herrn zu töten"
+      }
+    },
+    {
+      "name": "Agrippa",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Cäsars Feldherr"
+      }
+    },
+    {
+      "name": "Mäcenas",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Cäsars Freund"
+      }
+    },
+    {
+      "name": "Dolabella",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Cäsars Offizier, der Cleopatra die Wahrheit sagt"
+      }
+    },
+    {
+      "name": "Proculejus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Cäsars Offizier"
+      }
+    },
+    {
+      "name": "Thyreus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Cäsars Bote, den Antonius peitschen lässt"
+      }
+    },
+    {
+      "name": "Scarus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein tapferer Soldat bei Antonius"
+      }
+    },
+    {
+      "name": "Der Wahrsager",
+      "speaker": [
+        "Wahrsager"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Wahrsager, der Antonius vor Cäsar warnt"
+      }
+    },
+    {
+      "name": "Der Bauer",
+      "speaker": [
+        "Bauer"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Landmann, der Feigen mit Nattern bringt"
+      }
+    },
+    {
+      "name": "Fulvia",
+      "role": "mentioned",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Erste Gemahlin des Antonius",
+        "life_status": "Stirbt früh im Stück"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Marcus Antonius",
+      "to": "Cleopatra",
+      "kind": "loves"
+    },
+    {
+      "from": "Cleopatra",
+      "to": "Marcus Antonius",
+      "kind": "loves"
+    },
+    {
+      "from": "Marcus Antonius",
+      "to": "Fulvia",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Marcus Antonius",
+      "to": "Octavia",
+      "kind": "partner_of",
+      "note": "Eine politische Ehe, die er bald verlässt.",
+      "from_chapter": "Zweiter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Octavius Cäsar",
+      "to": "Octavia",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Marcus Antonius",
+      "to": "Octavius Cäsar",
+      "kind": "ally_of",
+      "note": "Mit-Triumvirn, dann Rivalen um die ganze Welt."
+    },
+    {
+      "from": "Marcus Antonius",
+      "to": "Octavius Cäsar",
+      "kind": "enemy_of",
+      "from_chapter": "Dritter Aufzug, Sechste Szene"
+    },
+    {
+      "from": "Lepidus",
+      "to": "Octavius Cäsar",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Sextus Pompejus",
+      "to": "Octavius Cäsar",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Menas",
+      "to": "Sextus Pompejus",
+      "kind": "works_for"
+    },
+    {
+      "from": "Domitius Enobarbus",
+      "to": "Marcus Antonius",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Domitius Enobarbus",
+      "to": "Marcus Antonius",
+      "kind": "custom",
+      "custom_label": "verlässt",
+      "reverse_label": "verlassen von",
+      "from_chapter": "Vierter Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Eros",
+      "to": "Marcus Antonius",
+      "kind": "works_for"
+    },
+    {
+      "from": "Scarus",
+      "to": "Marcus Antonius",
+      "kind": "works_for"
+    },
+    {
+      "from": "Charmion",
+      "to": "Cleopatra",
+      "kind": "works_for"
+    },
+    {
+      "from": "Iras",
+      "to": "Cleopatra",
+      "kind": "works_for"
+    },
+    {
+      "from": "Mardian",
+      "to": "Cleopatra",
+      "kind": "works_for"
+    },
+    {
+      "from": "Alexas",
+      "to": "Cleopatra",
+      "kind": "works_for"
+    },
+    {
+      "from": "Agrippa",
+      "to": "Octavius Cäsar",
+      "kind": "works_for"
+    },
+    {
+      "from": "Mäcenas",
+      "to": "Octavius Cäsar",
+      "kind": "works_for"
+    },
+    {
+      "from": "Dolabella",
+      "to": "Octavius Cäsar",
+      "kind": "works_for"
+    },
+    {
+      "from": "Proculejus",
+      "to": "Octavius Cäsar",
+      "kind": "works_for"
+    },
+    {
+      "from": "Thyreus",
+      "to": "Octavius Cäsar",
+      "kind": "works_for"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Marcus Antonius, einer der drei Männer, die die römische Welt beherrschen, ist in Liebe zu Cleopatra, der Königin von Ägypten, verloren. Die Pflicht ruft ihn nach Rom und in eine politische Ehe, doch er kehrt zu ihr zurück. Es folgt der Krieg mit Octavius Cäsar, und die Niederlage bei Aktium treibt beide Liebenden in den Tod von eigener Hand."
+        }
+      ]
+    },
+    {
+      "preset": "history",
+      "entries": [
+        {
+          "title": "Die wirklichen Ereignisse",
+          "body": "Umfasst etwa die Jahre 40 bis 30 v. Chr.: das unruhige Triumvirat, den Frieden mit Sextus Pompejus, Antonius' Ehe mit Octavia, die Niederlage zur See bei Aktium (31 v. Chr.) und den Tod von Antonius und Cleopatra in Alexandria (30 v. Chr.).",
+          "tags": [
+            "Geschichte"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Ägypten und Alexandria",
+          "body": "Prunk, Gelage, Leidenschaft und Spiel.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Rom",
+          "body": "Pflicht, Politik, Zucht und Berechnung.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Aktium",
+          "body": "Wo Cleopatras Schiffe fliehen und Antonius ihr folgt und die Schlacht verliert.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Cleopatras Monument",
+          "body": "Wo sie sich verbirgt, wo Antonius hinaufgehoben wird, um zu sterben, und wo sie stirbt.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Nattern",
+          "body": "Giftschlangen, in einem Korb mit Feigen gebracht.",
+          "tags": [
+            "Gegenstand"
+          ]
+        },
+        {
+          "title": "Die Barke",
+          "body": "Enobarbus' berühmte Schilderung Cleopatras auf dem Fluss Cydnus.",
+          "tags": [
+            "Bild"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Liebe gegen Weltreich",
+          "body": "Ist Antonius' Liebe edle Überhöhung oder verderbliche Vernarrtheit? Das Stück lässt beides sehen."
+        },
+        {
+          "title": "Rom und Ägypten",
+          "body": "Zwei Welten und zwei Lebensweisen, Szene für Szene gegeneinandergestellt."
+        },
+        {
+          "title": "Treue",
+          "body": "Enobarbus, Eros und Cleopatras Frauen stehen jeder vor der Wahl zwischen Sicherheit und Treue."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Eng nach Plutarchs Leben des Marcus Antonius in Thomas Norths Übersetzung (1579). Um 1606 bis 1607 geschrieben; zuerst 1623 gedruckt. Die deutsche Übersetzung stammt von Wolf Graf Baudissin; sie teilt die Schlachtszenen anders ein als die englischen Ausgaben."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Die dreifache Säule",
+      "description": "Römische Soldaten sehen zu, wie Antonius Cleopatra anbetet; er weigert sich, die Boten aus Rom anzuhören."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Fulvia ist tot",
+      "description": "Antonius erfährt, dass seine Frau gestorben ist und Pompejus Rom bedroht; er beschließt, Ägypten zu verlassen."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Abschied",
+      "description": "Cleopatra spottet über Antonius' Abreise und segnet sie dann."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Eine Ehe für den Frieden",
+      "description": "Antonius und Cäsar flicken ihren Streit; Antonius willigt ein, Octavia zu heiraten. Enobarbus schildert Cleopatra auf ihrer Barke."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Fünfte Szene",
+      "title": "Der Bote",
+      "description": "Cleopatra fällt über den Boten her, der die Nachricht von Antonius' Heirat bringt."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Siebente Szene",
+      "title": "Gelage auf Pompejus' Galeere",
+      "description": "Die Triumvirn feiern mit Pompejus; Menas bietet an, ihnen die Kehlen durchzuschneiden, und Pompejus lehnt ab."
+    },
+    {
+      "chapter": "Dritter Aufzug, Sechste Szene",
+      "title": "Antonius krönt Cleopatra",
+      "description": "Cäsar erfährt, dass Antonius nach Ägypten zurückgekehrt ist und Cleopatra und ihre Kinder auf den Thron gesetzt hat."
+    },
+    {
+      "chapter": "Dritter Aufzug, Achte Szene",
+      "title": "Aktium",
+      "description": "Cleopatras Schiffe fliehen aus der Seeschlacht, und Antonius folgt ihr und verliert alles.",
+      "date": "31 v. Chr."
+    },
+    {
+      "chapter": "Dritter Aufzug, Neunte Szene",
+      "title": "Antonius' Schmach",
+      "description": "Antonius verzweifelt und vergibt dann Cleopatra mit einem Kuss."
+    },
+    {
+      "chapter": "Dritter Aufzug, Elfte Szene",
+      "title": "Thyreus gepeitscht",
+      "description": "Antonius lässt Cäsars Boten peitschen, weil er Cleopatras Hand geküsst hat."
+    },
+    {
+      "chapter": "Vierter Aufzug, Fünfte Szene",
+      "title": "Enobarbus läuft über",
+      "description": "Antonius schickt Enobarbus' Schätze hinter ihm her in Cäsars Lager."
+    },
+    {
+      "chapter": "Vierter Aufzug, Neunte Szene",
+      "title": "Enobarbus stirbt",
+      "description": "Beschämt stirbt Enobarbus an gebrochenem Herzen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zehnte Szene",
+      "title": "Verrat zur See",
+      "description": "Die ägyptische Flotte ergibt sich; Antonius glaubt, Cleopatra habe ihn verraten."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zwölfte Szene",
+      "title": "Antonius stürzt sich in sein Schwert",
+      "description": "Falsch berichtet, Cleopatra sei tot, bittet Antonius Eros, ihn zu töten; Eros tötet sich selbst, und Antonius verwundet sich tödlich."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dreizehnte Szene",
+      "title": "Antonius stirbt in ihren Armen",
+      "description": "Antonius wird in Cleopatras Monument hinaufgehoben und stirbt.",
+      "date": "30 v. Chr."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Cleopatras Tod",
+      "description": "Als sie erfährt, dass Cäsar sie im Triumph durch Rom führen will, kleidet sich Cleopatra als Königin und stirbt mit Charmion und Iras durch den Biss der Natter."
+    }
+  ],
+  "title": "Antonius und Cleopatra",
+  "author": "William Shakespeare"
+}

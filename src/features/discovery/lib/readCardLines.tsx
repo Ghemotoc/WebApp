@@ -2,12 +2,13 @@
  * readCardLines: the lines under a cover on the Read page's rows (NEWLOOK-4, board A04 of the
  * website new look, approved by Robert on 4 Dec 2026, 19:39 UTC; kit `.scard`).
  *
- * Board A04 writes the writer alone under each title, and adds a second line on two rows:
+ * The title and the writer are drawn on the cover (canvas V92, Robert, 12 Dec 2026), so the first
+ * line keeps only a translator, if any, and two rows add a second line:
  * - "New from writers you follow": what came out and when, the state in bold ("**New chapter
  *   22** · 5 hours ago", "**New poem** · 2 hours ago", "**New story** · Tuesday"), or
  *   "Completed" for a finished story;
  * - "Popular": the reads total, short ("18k reads"), when the list carries it.
- * Other rows (classics, genres, Because you read) have the writer only.
+ * Other rows (classics, genres, Because you read) have no line under the cover.
  * Who calls it: components/DiscoverShelf.tsx. What it calls: timeAgo (the comments' "2 hours ago").
  */
 import type { ReactNode } from 'react';
@@ -23,7 +24,7 @@ type Translate = ReturnType<typeof useDiscoveryTranslation>['t'];
 /** Which lines a Read row's cards carry. */
 export type ReadCardLines = 'writer' | 'following' | 'reads';
 
-/** The two lines a card shows: the writer, and the row's own second line or nothing. */
+/** The two lines a card shows: a translator or nothing, and the row's own second line or nothing. */
 export interface CardLines {
   metaLine: string;
   secondLine?: ReactNode;
@@ -68,19 +69,16 @@ function followingLine(story: ListedStory, t: Translate, language: string): Reac
 }
 
 /**
- * The writer under a card's title; a translated classic adds its translator ("Ion Creangă ·
- * Translated by Ana Vlad"), the only card with a second credit (TRANSLATE-1b).
+ * The translator under a translated story's cover ("Translated by Ana Pop"), or nothing. The writer
+ * is drawn on the cover itself (canvas V92), so it is no longer repeated here.
  *
  * @param story - the story
  * @param t - the discovery namespace's translate function
- * @returns the credit
+ * @returns the line, or an empty string for a story in its own language
  */
-export function writerCredit(story: ListedStory, t: Translate): string {
-  if (story.translatorName === null) return story.writer.displayName;
-  return t('card.writerAndTranslator', {
-    writer: story.writer.displayName,
-    translator: story.translatorName,
-  });
+export function translatorCredit(story: ListedStory, t: Translate): string {
+  if (story.translatorName === null) return '';
+  return t('card.translatedBy', { translator: story.translatorName });
 }
 
 /**
@@ -98,7 +96,8 @@ export function readCardLines(
   t: Translate,
   language: string,
 ): CardLines {
-  const metaLine = writerCredit(story, t);
+  // The writer is on the cover (canvas V92); the meta line keeps only a translator, if any.
+  const metaLine = translatorCredit(story, t);
   if (kind === 'following') return { metaLine, secondLine: followingLine(story, t, language) };
   if (kind === 'reads' && typeof story.reads === 'number') {
     const formatted = new Intl.NumberFormat(language, { notation: 'compact' }).format(story.reads);
