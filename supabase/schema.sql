@@ -18785,7 +18785,8 @@ CREATE OR REPLACE FUNCTION "public"."can_use_premium"("feature" "text") RETURNS 
 begin
   -- Step 1: only the features on the fixed list.
   if feature is null
-     or feature not in ('atlas_series', 'atlas_pdf', 'story_stats_deep', 'atlas_unlimited') then
+     or feature not in ('atlas_series', 'atlas_pdf', 'story_stats_deep', 'atlas_unlimited',
+                        'library_unlimited') then
     raise exception 'Unknown premium feature.' using errcode = 'invalid_parameter_value';
   end if;
   -- Step 2: a signed-out visitor never uses a premium feature.
@@ -18802,7 +18803,7 @@ $$;
 ALTER FUNCTION "public"."can_use_premium"("feature" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."can_use_premium"("feature" "text") IS 'May the signed-in account use this premium feature (atlas_series, atlas_pdf, story_stats_deep, atlas_unlimited)? True for everyone while premium_open_to_all is on (PREMIUM-1).';
+COMMENT ON FUNCTION "public"."can_use_premium"("feature" "text") IS 'May the signed-in account use this premium feature (atlas_series, atlas_pdf, story_stats_deep, atlas_unlimited, library_unlimited)? True for everyone while premium_open_to_all is on (PREMIUM-1; library_unlimited V86).';
 
 
 
@@ -26540,11 +26541,14 @@ begin
     raise exception 'You already have a list with that name.'
       using errcode = 'check_violation', hint = 'name_taken';
   end if;
-  if (select count(*) from public.reading_lists where user_id = caller_id and deleted_at is null) >= most_lists then
+  -- Step 3: the free plan's limit, only for an account without Premium (V86; board E44).
+  if not public.can_use_premium('library_unlimited')
+     and (select count(*) from public.reading_lists
+          where user_id = caller_id and deleted_at is null) >= most_lists then
     raise exception 'You can have at most % reading lists.', most_lists
       using errcode = 'check_violation', hint = 'too_many_lists';
   end if;
-  -- Step 3: the list, private until its owner says otherwise.
+  -- Step 4: the list, private until its owner says otherwise.
   insert into public.reading_lists (user_id, name) values (caller_id, clean_name)
   returning id into new_id;
   return jsonb_build_object('id', new_id);
@@ -26555,7 +26559,7 @@ $$;
 ALTER FUNCTION "public"."create_reading_list"("list_name" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."create_reading_list"("list_name" "text") IS 'Makes a private, empty reading list for the caller (GAPS-6).';
+COMMENT ON FUNCTION "public"."create_reading_list"("list_name" "text") IS 'Makes a private, empty reading list (bookshelf) for the caller; the free plan''s limit applies only without Premium (GAPS-6; V86).';
 
 
 
@@ -48268,10 +48272,6 @@ CREATE OR REPLACE FUNCTION "public"."reading_list_json"("target" "public"."readi
     from public.listed_stories('reading_list', target.id::text, null, null, null) as shown
     join public.reading_list_stories as entries
       on entries.list_id = target.id and entries.story_id = shown.id
-  ),
-  shelf_size as (
-    -- How many places one bookshelf has (CALM-4); 10 when the setting is missing.
-    select coalesce(public.setting_value('reading_list_stories_max') #>> '{}', '10')::integer as places
   )
   select jsonb_build_object(
     'id', target.id,
@@ -48281,17 +48281,18 @@ CREATE OR REPLACE FUNCTION "public"."reading_list_json"("target" "public"."readi
     'owner', (select jsonb_build_object('handle', profiles.handle, 'pen_name', profiles.pen_name)
               from public.profiles where profiles.id = target.user_id),
     'story_count', (select count(*) from listed),
+    -- The latest 20: one shelf of stories shows at most 20 (CLAUDE.md rule 20).
     'covers', (select coalesce(jsonb_agg(public.story_card_json(latest.id) order by latest.added_at desc), '[]'::jsonb)
                from (select listed.id, listed.added_at from listed
                      order by listed.added_at desc
-                     limit (select places from shelf_size)) as latest));
+                     limit 20) as latest));
 $$;
 
 
 ALTER FUNCTION "public"."reading_list_json"("target" "public"."reading_lists") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."reading_list_json"("target" "public"."reading_lists") IS 'Internal: a bookshelf (reading list) with its owner, its count and its latest covers up to the places one bookshelf has, as this caller may see them (GAPS-6; CALM-4).';
+COMMENT ON FUNCTION "public"."reading_list_json"("target" "public"."reading_lists") IS 'Internal: a bookshelf (reading list) with its owner, its count and its latest 20 covers, as this caller may see them (GAPS-6; CALM-4; V86).';
 
 
 
@@ -58607,9 +58608,11 @@ begin
   if target_story_id is null or not public.story_has_readable_chapter(target_story_id) then
     raise exception 'There is no such story.' using errcode = 'no_data_found';
   end if;
-  -- Step 4: room in the list, unless the story is already in it.
-  if not exists (select 1 from public.reading_list_stories as entries
-                 where entries.list_id = set_story_in_reading_list.list_id and entries.story_id = target_story_id)
+  -- Step 4: room in the list, unless the story is already in it. Only an account without
+  -- Premium has a limit (V86; board E44).
+  if not public.can_use_premium('library_unlimited')
+     and not exists (select 1 from public.reading_list_stories as entries
+                     where entries.list_id = set_story_in_reading_list.list_id and entries.story_id = target_story_id)
      and (select count(*) from public.reading_list_stories as entries
           where entries.list_id = set_story_in_reading_list.list_id) >= most_stories then
     raise exception 'A reading list holds at most % stories.', most_stories
@@ -58628,7 +58631,7 @@ $$;
 ALTER FUNCTION "public"."set_story_in_reading_list"("list_id" "uuid", "story_slug" "text", "is_in" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."set_story_in_reading_list"("list_id" "uuid", "story_slug" "text", "is_in" boolean) IS 'Puts a story in one of the caller''s reading lists or takes it out (GAPS-6).';
+COMMENT ON FUNCTION "public"."set_story_in_reading_list"("list_id" "uuid", "story_slug" "text", "is_in" boolean) IS 'Puts a story in one of the caller''s reading lists (bookshelves) or takes it out; the free plan''s limit applies only without Premium (GAPS-6; V86).';
 
 
 
