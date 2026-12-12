@@ -83,10 +83,12 @@
   --on-footer: #ffffff;
   /* The coloured cards of the new look (NEWLOOK-3; kit --card-sky, --card-yellow, --on-card):
      sky for Home's New chapter block, yellow for its Writing card, both with Revolver words; pink
-     for the landing's Together band (NEWLOOK-3b, kit --card-pink). */
-  --card-sky: #b4e8ff;
-  --card-yellow: #f5c700;
-  --card-pink: #ffd3f0;
+     for the landing's Together band (NEWLOOK-3b, kit --card-pink). Lighter tints since canvas V84
+     (Robert, 12 Dec 2026, 10:30 UTC): a sky or yellow cover vanished on the old #b4e8ff and
+     #f5c700 cards, so a card or band that can hold a cover never uses a cover colour. */
+  --card-sky: #dff4ff;
+  --card-yellow: #ffe98a;
+  --card-pink: #ffeaf8;
   /* The Library's first bookshelf band (NEWLOOK-6; kit --card-lilac, board C01 Reading now). */
   --card-lilac: #f6f1fb;
   --on-card: #2a0e33;
