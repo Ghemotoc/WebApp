@@ -8,20 +8,6 @@
     },
     "hidden": [
       {
-        "feature": "age_check",
-        "sections": [],
-        "passages": {
-          "en": [
-            "In the UK, Australia and Brazil, Didit also checks your age when you join.",
-            "The age check in the UK, Australia and Brazil."
-          ],
-          "ro": [
-            "În Regatul Unit, Australia și Brazilia, Didit îți verifică și vârsta când te înscrii.",
-            "Verificarea vârstei în Regatul Unit, Australia și Brazilia."
-          ]
-        }
-      },
-      {
         "feature": "media_embeds",
         "sections": [],
         "passages": {
@@ -42,44 +28,6 @@
       "ro": []
     },
     "hidden": [
-      {
-        "feature": "age_check",
-        "sections": [],
-        "passages": {
-          "en": [
-            "the result of your Didit age check: passed or not.",
-            "Didit: the result of your age check",
-            "To keep people safe: age checks, parental consent and moderation.",
-            "Checking your age. Only if you join from the UK",
-            "The age check. Didit’s selfie estimate decides which age group you’re in.",
-            "Didit, for the age check.",
-            "Didit (age check). Didit processes the selfie or document",
-            "Your result, its method and its date: for as long as you have an account.",
-            "The temporary link between your account and your Didit session",
-            "At Didit: the photo and document are deleted",
-            "Age checks outside the EU.",
-            "If no age check passes within 14 days",
-            "Age check",
-            "Age check in the UK, Australia and Brazil."
-          ],
-          "ro": [
-            "rezultatul verificării vârstei la Didit: a trecut sau nu.",
-            "Didit: rezultatul verificării vârstei",
-            "Ca să-i ținem pe oameni în siguranță: verificarea vârstei, acordul părinților și moderarea.",
-            "Verificarea vârstei. Doar dacă te înscrii din Regatul Unit",
-            "Verificarea vârstei. Estimarea din selfie a Didit decide în ce grupă de vârstă ești.",
-            "Didit, pentru verificarea vârstei.",
-            "Didit (verificarea vârstei). Didit prelucrează selfie-ul sau actul",
-            "Rezultatul, metoda și data: cât timp ai un cont.",
-            "Legătura temporară dintre contul tău și sesiunea ta Didit",
-            "La Didit: fotografia și actul sunt șterse",
-            "Verificarea vârstei în afara UE.",
-            "Dacă nicio verificare a vârstei nu trece în 14 zile",
-            "Verificarea vârstei",
-            "Verificarea vârstei în Regatul Unit, Australia și Brazilia."
-          ]
-        }
-      },
       {
         "feature": "popular_by_county",
         "sections": [],

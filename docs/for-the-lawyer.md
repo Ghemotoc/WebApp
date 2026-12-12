@@ -174,3 +174,7 @@ Privacy notice 1.2 (Robert, 12 Dec 2026) adds: "Remind me next term" (a school e
 The Join page accepts the Terms with a line beside the button ("By joining you agree to the Terms"), with no tick-box, and records the accepted versions with a time. The parent or guardian step for members under their country's consent age also accepts the Terms for the child.
 
 1. Is click-to-accept without a tick-box enough under Romanian and Swedish contract law (and CJEU C-322/14 El Majdoub), and does a 13 to 17-year-old's acceptance hold, given that minors under 14 have no capacity and 14 to 17-year-olds only limited capacity in Romania (Civil Code art. 41 to 43), even where they are at or over the GDPR consent age?
+
+### Didit live before these answers (12 Dec 2026)
+
+Robert decided on 12 Dec 2026 that the Didit age check goes live in the UK, Australia and Brazil before a lawyer has answered, because there is no budget for one yet. Every Didit question above (minors' face checks, the biometric basis under GDPR art. 9, the DPIA, proof of age) stays open for the first lawyer review, and the answers may change Privacy and Terms after launch.
