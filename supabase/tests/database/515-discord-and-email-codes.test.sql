@@ -1,4 +1,4 @@
--- Database tests for Discord and log-in codes (SOCIAL-2, migration …101058).
+-- Database tests for Discord and log-in codes (SOCIAL-2, migration …101103).
 -- What it proves: Discord counts as a sign-in provider (is_social_provider), Facebook doesn't
 -- (Robert, 12 Dec 2026, 07:19 UTC: "Don't do Facebook"); the two new switches exist and are
 -- public, so the log-in page reads them signed out (policy feature_flags_select_public, allowed),
