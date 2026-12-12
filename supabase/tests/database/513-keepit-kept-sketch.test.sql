@@ -9,7 +9,7 @@
 --   a sign-up without a sketch keeps nothing;
 -- - only the member reads their own sketch (allowed and denied), a visitor reads nothing, and
 --   nobody writes the table directly;
--- - my_kept_sketch() gives the card's title, words and layout;
+-- - my_kept_sketch() gives the card's title, first paragraph, words and layout;
 -- - start_chapter_from_kept_sketch() says no_sketch when there is none, else makes the chapter
 --   with the sketch as its draft (title, text, layout, poem switch, word count) and uses the
 --   sketch up; discard_kept_sketch() deletes it once;
@@ -153,10 +153,11 @@ select is(
 );
 select is(
   (select (public.my_kept_sketch()) ->> 'title') || ' · ' ||
+  (select (public.my_kept_sketch()) ->> 'opening') || ' · ' ||
   (select (public.my_kept_sketch()) ->> 'words') || ' · ' ||
   (select (public.my_kept_sketch()) ->> 'layout'),
-  'The first night · 6 · poem',
-  'my_kept_sketch() gives the card its title, words and layout'
+  'The first night · Rain on the glass. · 6 · poem',
+  'my_kept_sketch() gives the card its title, first paragraph, words and layout'
 );
 select throws_ok(
   $$ insert into public.kept_sketches (user_id, title) values ((select auth.uid()), 'Mine') $$,
