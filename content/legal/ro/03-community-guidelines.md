@@ -1,6 +1,6 @@
 # Regulile comunității
 
-**Versiunea 1.0, aprobată de Robert pe 10 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.1, 12 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -133,20 +133,22 @@ Raportează, nu face dreptate pe cont propriu: nu numi, nu face de rușine și n
 
 **Pe scurt**
 
-- Folosim pasul cel mai ușor care rezolvă problema.
-- Cele mai grave fapte închid un cont pe loc.
+- Încălcarea regulilor poate închide un cont imediat, fără avertisment.
+- Încălcarea legii sau a regulilor de siguranță îl închide mereu.
+- Pentru restul, de obicei avertizăm întâi: trei avertismente, apoi contul se închide.
 - Îți spunem mereu de ce și poți contesta.
 
 **Text complet**
 
-Cântărim cât de grav e, dacă s-a mai întâmplat, răul făcut și dacă pare intenționat. Pașii merg de la ușor la greu:
+Închis pe loc. Conținutul sexual cu un copil, grooming-ul, conținutul terorist, amenințările reale, distribuirea imaginilor intime, o dată a nașterii falsă, ascunderea locului în care ești când te înscrii (de exemplu cu un VPN), ocolirea unei verificări a vârstei, a acordului unui părinte sau tutore ori a unei interdicții, folosirea contului sau a identității altcuiva și cumpărarea sau vânzarea de conturi închid contul imediat, fără avertisment. Putem anunța poliția.
 
-1. Nicio acțiune, dacă conținutul e în regulă.
-1. O etichetă, o notă, o clasificare ridicată sau o vizibilitate limitată.
-1. Ștergerea conținutului sau tăierea exactă a părții care încalcă regulile.
-1. Un avertisment.
-1. O limită pentru o vreme: de exemplu fără comentarii sau mesaje.
-1. O suspendare: te poți conecta, poți citi, contesta și descărca datele, dar nu poți publica, comenta sau trimite mesaje.
-1. Închiderea contului. Nu poți deschide altul.
+Întâi avertismente. Pentru restul acestor reguli încercăm întâi să înțelegem ce s-a întâmplat. Cântărim cât de grav e, dacă s-a mai întâmplat, răul făcut și dacă pare intenționat. Dacă conținutul e în regulă, nu facem nimic. Altfel putem adăuga o etichetă sau o notă, ridica clasificarea, limita cine îl vede sau îl putem șterge, ori doar partea exactă care încalcă regulile. Fiecare încălcare e și un avertisment, care rămâne pe cont 12 luni:
 
-Conținutul sexual cu un copil, grooming-ul, conținutul terorist, distribuirea imaginilor intime și amenințările reale închid contul imediat și putem anunța poliția.
+1. Primul avertisment: îți explicăm ce să schimbi.
+1. Al doilea avertisment: și o limită de 7 zile, de exemplu fără comentarii sau mesaje.
+1. Al treilea avertisment: și o suspendare de 30 de zile. Te poți conecta, poți citi, contesta și descărca datele, dar nu poți publica, comenta sau trimite mesaje.
+1. După trei avertismente, următoarea încălcare închide contul. Nu poți deschide altul.
+
+O încălcare gravă poate sări peste pași.
+
+Îți spunem mereu ce am făcut, de ce și dacă a fost implicat un instrument automat. Ne poți cere să ne uităm din nou în șase luni; unde se poate, decide alt moderator. Termenii (secțiunile 8 și 9) și Politica de notificare și acțiune au toate detaliile.

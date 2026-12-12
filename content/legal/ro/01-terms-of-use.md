@@ -180,7 +180,8 @@ Fiecare încălcare confirmată a drepturilor de autor înseamnă o abatere. O a
 **Pe scurt**
 
 - Un om citește fiecare raportare. Cele mai grave vin primele.
-- Putem ascunde, limita sau eticheta un conținut, putem tăia o parte ilegală și putem avertiza, suspenda sau închide un cont.
+- Orice încălcare poate închide un cont imediat. Încălcarea legii sau a regulilor de siguranță îl închide mereu.
+- Pentru Regulile comunității de obicei avertizăm întâi: trei avertismente, apoi contul se închide.
 - Nu îți edităm niciodată cuvintele și afli mereu de ce.
 
 **Text complet**
@@ -197,7 +198,18 @@ Ce putem face. Dacă ceva încalcă legea, acești termeni sau Regulile comunit�
 - să adăugăm o notă la o poveste despre care am confirmat că e copiată sau s-o ștergem;
 - să te avertizăm, să-ți limităm o vreme ce poți face, să-ți suspendăm contul sau să-l închidem.
 
-Cum alegem. Alegem pasul cel mai ușor care rezolvă problema. Cântărim cât de grav e, dacă s-a mai întâmplat, răul pe care l-a făcut sau l-ar putea face și dacă pare intenționat. O primă greșeală mică primește de obicei un avertisment, iar înainte să limităm sau să închidem un cont îți spunem ce e greșit și îți dăm ocazia să repari, în afară de cazul în care încălcarea e gravă, răul e urgent sau legea ne oprește. Răul făcut unui copil, conținutul terorist, amenințările cu violență sau distribuirea imaginilor intime ale cuiva închid un cont pe loc.
+Cum alegem. Dacă încalci acești termeni sau Regulile comunității, contul tău poate fi închis imediat, fără un avertisment înainte. Ce facem de obicei depinde de tipul regulii încălcate.
+
+Închis pe loc. Dacă încalci legea sau regulile care țin ghemotoc legal și sigur, închidem contul imediat, fără avertisment. Asta înseamnă: răul făcut unui copil sau grooming-ul, conținutul terorist, amenințările reale cu violență, distribuirea imaginilor intime ale cuiva, o dată a nașterii falsă, ascunderea locului în care ești când te înscrii (de exemplu cu un VPN), ocolirea unei verificări a vârstei, a acordului unui părinte sau tutore ori a unei interdicții, folosirea contului sau a identității altcuiva și cumpărarea sau vânzarea de conturi. Putem anunța și poliția.
+
+Întâi avertismente. Pentru Regulile comunității (cum ne purtăm unii cu alții, clasificări și etichete, spam și joc corect), încercăm întâi să înțelegem ce s-a întâmplat și de obicei mergem pas cu pas. Fiecare pas e un avertisment care rămâne pe cont 12 luni:
+
+1. Primul avertisment: îți explicăm ce să schimbi.
+1. Al doilea avertisment: și o limită de 7 zile, de exemplu fără comentarii sau mesaje.
+1. Al treilea avertisment: și o suspendare de 30 de zile.
+1. După trei avertismente, următoarea încălcare închide contul.
+
+O încălcare gravă poate sări peste pași.
 
 Ce nu facem niciodată. Echipa noastră nu îți editează niciodată cuvintele, nici dacă ne ceri. Nu îți scriem niciodată un titlu nou.
 
@@ -284,7 +296,7 @@ Acești termeni există în română și engleză și ambele versiuni au aceeaș
 **Pe scurt**
 
 - Îți poți șterge contul oricând și ai 14 zile să te răzgândești.
-- Putem suspenda sau închide un cont care încalcă regulile grav sau în mod repetat și îți spunem de ce.
+- Putem suspenda sau închide un cont care încalcă regulile (secțiunea 8) și îți spunem de ce.
 - Conturile nefolosite se închid după 5 ani.
 
 **Text complet**

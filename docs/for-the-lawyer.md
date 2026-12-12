@@ -154,3 +154,9 @@ Robert (4 Dec 2026, 21:11 UTC) wants the home page to show the faces of adults w
 
 1. Does legitimate interest hold for showing that a named adult is active right now, or does the balancing test (art. 6(1)(f), EDPB Guidelines 1/2024) call for opt-in consent?
 2. The same question for "Suggest me and my stories to other people" in Privacy 1.0, which starts on for adults but names consent as its basis: should it move to legitimate interest with the switch as the objection, or start off?
+
+### Strikes and closing accounts at once (12 Dec 2026)
+
+Terms and Community guidelines 1.1 (Robert, 12 Dec 2026): any breach may close an account straight away. Breaking the law or the safety and compliance rules (including a false date of birth, hiding one's location with a VPN at sign-up, or getting round an age check, consent or a ban) always closes it. Other guideline breaches get three strikes kept for 12 months (warning; warning and 7-day limit; warning and 30-day suspension), then closure.
+
+1. Is immediate closure, without a warning, proportionate under DSA art. 14(4) and art. 23 for a false date of birth or a VPN at sign-up, and is "any breach may close an account" fair under the Unfair Contract Terms Directive (93/13/EEC) and Swedish consumer law?
