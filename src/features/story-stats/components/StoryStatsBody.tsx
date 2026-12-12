@@ -3,14 +3,15 @@
  *
  * Premium (board D22): the totals with their change, Read-through, Countries and Language
  * editions, Best time to publish, Likes and comments per 100 reads beside Where reads come from,
- * Saves and shares, and Supporters and earnings. Free (board D23): the totals, the Chapters table,
- * then each premium section's heading with the Premium note, and Supporters and earnings.
+ * Saves and shares, and Supporters and earnings. Free (board D23, once premium closes): the totals,
+ * the Chapters table, and Supporters and earnings. The free page names no premium section: since V87
+ * (Robert, 12 Dec 2026) no member page says what "comes with premium"; plan details live only in
+ * Settings › Plan, /c/plans and Help.
  * Who uses it: StoryStatsPage. What it calls: the section components.
  */
 import { HintSlot } from '@/features/tips/components/HintSlot';
 
 import type { StoryStats } from '../api/storyStats';
-import { useStoryStatsTranslation } from '../registerStoryStatsTranslations';
 
 import { StatsChapters } from './StatsChapters';
 import { StatsHours } from './StatsHours';
@@ -18,7 +19,6 @@ import { StatsPlaces } from './StatsPlaces';
 import { StatsRates } from './StatsRates';
 import { StatsReadThrough } from './StatsReadThrough';
 import { StatsSaves } from './StatsSaves';
-import { PremiumStatsSection } from './StatsSection';
 import { StatsSources } from './StatsSources';
 import { StatsSupporters } from './StatsSupporters';
 import { StatsTotals } from './StatsTotals';
@@ -46,25 +46,9 @@ function PremiumSections({ stats, isEveryStory }: Omit<StoryStatsBodyProps, 'isC
   );
 }
 
-/** The free sections: the Chapters table, then each premium section's note (board D23). */
+/** The free sections: the Chapters table alone (board D23; no premium notes since V87). */
 function FreeSections({ stats, isEveryStory }: Omit<StoryStatsBodyProps, 'isComparing'>) {
-  const { t } = useStoryStatsTranslation();
-  const notes = [
-    ['readThrough.headingFree', 'readThrough.premium'],
-    ['places.headingFree', 'places.premium'],
-    ['hours.heading', 'hours.premium'],
-    ['rates.heading', 'rates.premium'],
-    ['saves.headingFree', 'saves.premium'],
-    ['sources.heading', 'sources.premium'],
-  ];
-  return (
-    <>
-      <StatsChapters chapters={stats.chapters} isEveryStory={isEveryStory} />
-      {notes.map(([heading = '', sentence = '']) => (
-        <PremiumStatsSection key={heading} heading={t(heading)} sentence={t(sentence)} />
-      ))}
-    </>
-  );
+  return <StatsChapters chapters={stats.chapters} isEveryStory={isEveryStory} />;
 }
 
 /**

@@ -23,8 +23,8 @@
  * lists (books, PREMIUM-2b, board E42); and the missing parts of a classic (missing, boards B21
  * and B22); and the story lists' "Filter and sort" (filter, NEWLOOK-4b); and the chapter editor's
  * History and "Copy its text" (history, copy, board D20, NEWLOOK-7b); and Story Atlas's "Make a
- * series" and the "Free while we test" note (folder, gift, board E20, NEWLOOK-8a); the premium
- * note (gem, board E44, NEWLOOK-8b); and the Home box of tips for new members (openBook, comment,
+ * series" (folder, board E20, NEWLOOK-8a; the "Free while we test" note's gift went in V87); the
+ * premium note (gem, board E44, NEWLOOK-8b); and the Home box of tips for new members (openBook, comment,
  * chart, board A16).
  */
 import type { SVGProps } from 'react';
@@ -477,13 +477,6 @@ const drawings = {
   bookmark: <path d="M6 3h12v18l-6-4-6 4z" />,
   // Folder: Story Atlas's "Make a series" (NEWLOOK-8a, board E20).
   folder: <path d="M3 6h7l2 2h9v11H3z" />,
-  // Gift: the "Free while we test" note (NEWLOOK-8a, boards E20, E39, E40 and E44).
-  gift: (
-    <>
-      <path d="M4 10h16v11H4zM3 7h18v3H3zM12 7v14" />
-      <path d="M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0" />
-    </>
-  ),
   // Gem: the premium note, once premium closes (NEWLOOK-8b, board E44).
   gem: <path d="M6 3h12l4 6-10 12L2 9zM2 9h20M10 3 8 9l4 12 4-12-2-6" />,
 } as const;

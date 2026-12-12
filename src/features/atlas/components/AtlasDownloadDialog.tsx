@@ -63,7 +63,6 @@ export function AtlasDownloadDialog({ storySlug, isOpen, onClose }: AtlasDownloa
           bookTitle={subject.bookTitle}
           seriesName={subject.seriesName}
           seriesBookCount={subject.seriesBookCount}
-          isOpenToAll={premium.openToAll}
           onCancel={onClose}
         />
       )}

@@ -4,7 +4,8 @@
  *
  * Every number is a total and anything under 5 says "fewer than 5"; only the writer sees them
  * (story_stats() refuses anyone else). While premium is open to all, everyone sees the premium
- * page with the "Free while we test" notice; once it closes a free writer sees D23.
+ * page, with no plan notice (V87, Robert, 12 Dec 2026: plan details live only in Settings › Plan,
+ * /c/plans and Help); once it closes a free writer sees D23.
  * Who opens it: "See all stats" on the writer dashboard and "Story stats" on each story card.
  * What it calls: useStoryStats, usePremium('story_stats_deep'), useMyStories and the sections.
  */
@@ -16,7 +17,6 @@ import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { useSession } from '@/features/auth/hooks/useSession';
-import { PremiumTestNotice } from '@/features/premium/components/PremiumTestNotice';
 import { usePremium } from '@/features/premium/hooks/usePremium';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
 
@@ -37,7 +37,7 @@ import { StoryStatsBody } from './StoryStatsBody';
 function useStatsChoice() {
   const { storySlug = '' } = useParams();
   const navigate = useNavigate();
-  const { canUse, openToAll } = usePremium('story_stats_deep');
+  const { canUse } = usePremium('story_stats_deep');
   const [choice, setChoice] = useState<Omit<StatsChoice, 'storySlug'>>({
     period: '30d',
     ownDays: { firstDay: '', lastDay: '' },
@@ -53,18 +53,17 @@ function useStatsChoice() {
     if (nextSlug !== storySlug)
       void navigate(nextSlug === '' ? '/write/stats' : `/write/stats/${nextSlug}`);
   };
-  return { choice: shown, change, isDeep: canUse, openToAll };
+  return { choice: shown, change, isDeep: canUse };
 }
 
-/** The title, the intro, Download CSV and, while premium is open to all, the test notice. */
-function StatsHeader({ download, openToAll }: { download: ReactNode; openToAll: boolean }) {
+/** The title, the intro and Download CSV. */
+function StatsHeader({ download }: { download: ReactNode }) {
   const { t } = useStoryStatsTranslation();
   return (
     <header className="flex flex-col gap-4">
       <h1 className="m-0 page-title">{t('title')}</h1>
       <p className="m-0 type-body">{t('intro')}</p>
       {download}
-      {openToAll && <PremiumTestNotice sentence={t('testNotice')} />}
     </header>
   );
 }
@@ -97,7 +96,7 @@ export function StoryStatsPage() {
   const { t } = useStoryStatsTranslation();
   const { userId, isKnown } = useSession();
   const { stories } = useMyStories();
-  const { choice, change, isDeep, openToAll } = useStatsChoice();
+  const { choice, change, isDeep } = useStatsChoice();
   const days = daysOfPeriod(choice.period, romanianToday(new Date()), choice.ownDays);
   const query = useStoryStats(
     days === null
@@ -116,7 +115,6 @@ export function StoryStatsPage() {
           steps={[{ label: t('writing'), to: '/write' }, { label: title }, { label: t('title') }]}
         />
         <StatsHeader
-          openToAll={openToAll}
           download={<StatsDownloadButton stats={query.stats} title={title} days={days} />}
         />
       </div>

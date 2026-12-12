@@ -5,8 +5,8 @@
  * NEWLOOK-8b); pressed, it opens AddActForm under the view switch: a small form with the act's
  * name, "Add" and "Cancel". The new act
  * comes after the story's other acts, as a column before "No act". The cap of 12 acts went in
- * PREMIUM-1; FreeLimitNotice says where the story stands against the free plan's 3, and a refused
- * add shows the Premium note. "Add" waits while a save is on its way and a name another act has is
+ * PREMIUM-1; a refused add shows the Premium note, and nothing counts acts against a plan before
+ * that (V87, Robert, 12 Dec 2026: plan details live only in Settings › Plan, /c/plans and Help). "Add" waits while a save is on its way and a name another act has is
  * refused in plain words (break test, 10 Nov 2026). Who uses it: StorylinePage, on the Board view.
  * What it calls: useStoryline's addAct.
  */
@@ -16,7 +16,6 @@ import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { TextInput } from '@/components/ui/TextInput';
 import { freeLimitHint } from '@/features/premium/api/premium';
-import { FreeLimitNotice } from '@/features/premium/components/FreeLimitNotice';
 
 import { refusalHintOf } from '../api/checkedAnswer';
 import { actFailureKey } from '../api/storyline';
@@ -54,7 +53,7 @@ export function AddActButton({ onOpen, isPart = false }: { onOpen: () => void; i
  * @param props.isOpen - true once "Add act" was pressed
  * @param props.onClose - closes the form
  * @param props.isPart - true for a book of poems: the box says "Part name" (board E38)
- * @returns the notice, or the form
+ * @returns the form, or nothing while it is closed
  */
 export function AddActForm({
   slug,
@@ -67,8 +66,8 @@ export function AddActForm({
   onClose: () => void;
   isPart?: boolean;
 }) {
-  const { storyline } = useStoryline(slug);
-  if (!isOpen) return <FreeLimitNotice kind="acts" count={storyline?.acts.length ?? 0} />;
+  // Closed, the form draws nothing (V87: no plan count in its place).
+  if (!isOpen) return null;
   // Mounted afresh at each opening, so the form always starts empty.
   return <OpenAddActForm slug={slug} onClose={onClose} isPart={isPart} />;
 }

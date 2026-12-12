@@ -3,11 +3,12 @@
  *
  * What it proves:
  * - the open story row on Writing has "See all stats", which opens the story's page (board D01);
- * - while premium is open to all, the page shows the "Free while we test" notice, the totals,
- *   "fewer than 5" for a small total, and the premium sections, each with Chart and Table;
+ * - while premium is open to all, the page shows the totals, "fewer than 5" for a small total,
+ *   and the premium sections, each with Chart and Table, with no plan notice (V87, Robert,
+ *   12 Dec 2026);
  * - Download CSV saves a file with the same totals and no user ID;
- * - with premium closed, a free writer sees the free page: two periods, the Chapters table and
- *   the Premium note in each premium section, with no made-up numbers;
+ * - with premium closed, a free writer sees the free page: two periods and the Chapters table,
+ *   with no made-up numbers and no "comes with premium" line (V87);
  * - the page passes axe at 390, 768 and 1440 px, by day and at night, in Romanian and English.
  * Persona: adult_writer, with the seed story "Stația meteo" (statia-meteo-seed01), given three
  * published chapters and today's read totals here.
@@ -95,7 +96,7 @@ test.describe('Story stats (PREMIUM-4)', () => {
     browser,
   }) => {
     const page = await openAsWriter(browser, statsAddress);
-    await expect(page.getByText('Free while we test.')).toBeVisible();
+    await expect(page.getByText('Free while we test.')).toHaveCount(0);
     await expect(page.getByRole('listitem').filter({ hasText: /^Reads40/ })).toBeVisible();
     await expect(page.getByRole('listitem').filter({ hasText: /^Likes/ })).toContainText('0');
     await expect(
@@ -123,7 +124,7 @@ test.describe('Story stats (PREMIUM-4)', () => {
     await page.context().close();
   });
 
-  test('premium closed: the free page with the Premium notes', async ({ browser }) => {
+  test('premium closed: the free page, with no plan copy', async ({ browser }) => {
     runSql(`update public.settings set value = 'false'::jsonb where key = 'premium_open_to_all';`);
     const page = await openAsWriter(browser, statsAddress);
     const periods = page.getByRole('group', { name: 'Period' });
@@ -132,10 +133,11 @@ test.describe('Story stats (PREMIUM-4)', () => {
       page.getByRole('checkbox', { name: 'Compare with the period before' }),
     ).toHaveCount(0);
     await expect(page.getByRole('region', { name: 'Chapters' }).getByRole('row')).toHaveCount(4);
-    await expect(
-      page.getByRole('region', { name: 'Best time to publish' }).getByTestId('premium-note'),
-    ).toBeVisible();
+    // V87 (Robert, 12 Dec 2026): no premium section and no "comes with premium" line.
+    await expect(page.getByRole('region', { name: 'Best time to publish' })).toHaveCount(0);
     await expect(page.getByRole('region', { name: 'Countries', exact: true })).toHaveCount(0);
+    await expect(page.getByTestId('premium-note')).toHaveCount(0);
+    await expect(page.getByText(/with premium/)).toHaveCount(0);
     await page.context().close();
     runSql(`update public.settings set value = 'true'::jsonb where key = 'premium_open_to_all';`);
   });

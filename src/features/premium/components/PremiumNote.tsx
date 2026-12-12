@@ -6,11 +6,12 @@
  * optional second line (such as "Everything you already made stays"), and "What premium adds". It
  * shows right under the button that was pressed, never over the writer's work, and buttons stay
  * pressable (design books item 9). No blurred charts, no made-up numbers. While premium is open to
- * all it never shows; PremiumTestNotice does instead. Drawn as board E44 draws it (NEWLOOK-8b): the
- * lilac box with the gem icon, "Premium · <sentence>" on one line, then the quieter line and the
- * raspberry "What premium adds".
- * Who shows it: FreeLimitNotice now; the series Atlas, the Atlas download and Story stats once
- * premium closes. What it calls: ActionIcon.
+ * all it never shows, and nothing else names a plan on a member page either (V87, Robert,
+ * 12 Dec 2026: plan details live only in Settings › Plan, /c/plans and Help). Drawn as board E44
+ * draws it (NEWLOOK-8b): the lilac box with the gem icon, "Premium · <sentence>" on one line, then
+ * the quieter line and the raspberry "What premium adds".
+ * Who shows it: FreeLimitRefusal (after the database refuses an add at a free limit), and the
+ * series Atlas, the Atlas download and Story stats once premium closes. What it calls: ActionIcon.
  */
 import { Link } from 'react-router';
 
@@ -18,7 +19,8 @@ import { ActionIcon } from '@/components/icons/ActionIcon';
 
 import { usePremiumTranslation } from '../registerPremiumTranslations';
 
-import { premiumHelpPath } from './PremiumTestNotice';
+/** Where "What premium adds" leads: a help page staff write in the CMS (S1-E11-12). */
+export const premiumHelpPath = '/help/premium';
 
 /** What the note says. */
 interface PremiumNoteProps {

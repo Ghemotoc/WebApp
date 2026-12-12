@@ -3,12 +3,12 @@
  *
  * The lead line, "Name of the series" (up to 120 characters), the suggestion from old plans when
  * two or more share a series name (its name filled in and its books ticked; nothing is made until
- * Next), the stories to tick and order, then "Next: what the books bring" and Cancel, and the
- * "Free while we test" notice. Next makes the series and opens "What <book> brings" for each book
+ * Next), the stories to tick and order, then "Next: what the books bring" and Cancel (no plan
+ * notice since V87, Robert, 12 Dec 2026). Next makes the series and opens "What <book> brings" for each book
  * in turn (PREMIUM-2c, board E41), then its Atlas; a refusal says why in
  * plain words, and a free writer once premium closes sees the Premium note (board E44).
  * Who uses it: MakeSeriesDialog. What it calls: useMySeries (my_series(), series_suggestions(),
- * create_series()), useMyStories, SeriesStoryPicker, PremiumTestNotice and PremiumNote.
+ * create_series()), useMyStories, SeriesStoryPicker and PremiumNote.
  */
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -19,7 +19,6 @@ import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Notice } from '@/components/ui/Notice';
 import { TextInput } from '@/components/ui/TextInput';
 import { PremiumNote } from '@/features/premium/components/PremiumNote';
-import { PremiumTestNotice } from '@/features/premium/components/PremiumTestNotice';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
 import { useMissingField } from '@/lib/forms/useMissingField';
 
@@ -200,7 +199,6 @@ export function MakeSeriesForm({
         </Button>
       </ButtonRow>
       <MakeSeriesFailure failure={form.failure} />
-      <PremiumTestNotice sentence={t('series.premiumSentence')} />
     </form>
   );
 }

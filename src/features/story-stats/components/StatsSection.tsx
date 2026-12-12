@@ -1,15 +1,11 @@
 /**
  * StatsSection: one section of Story stats: its heading, a quiet line under it, an optional
  * Chart or Table switch at the right, and its content (story PREMIUM-4; boards D22 and D23).
- * PremiumStatsSection is the same heading with the Premium note in place of the numbers, for a
- * free writer once premium closes: no blurred chart and no made-up numbers (board E44).
- * Who uses it: StoryStatsBody and the premium sections. What it calls: SegmentedControl and
- * PremiumNote.
+ * Who uses it: StoryStatsBody and the premium sections. What it calls: SegmentedControl.
  */
 import { useId, type ReactNode } from 'react';
 
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
-import { PremiumNote } from '@/features/premium/components/PremiumNote';
 
 import type { StatsView } from '../hooks/useStatsView';
 import { useStoryStatsTranslation } from '../registerStoryStatsTranslations';
@@ -68,20 +64,5 @@ export function StatsSection({ heading, note, view, children }: StatsSectionProp
       </div>
       {children}
     </section>
-  );
-}
-
-/**
- * A premium section for a free writer: its heading and the Premium note.
- *
- * @param heading - the section's heading
- * @param sentence - what the section shows with premium
- * @returns the section
- */
-export function PremiumStatsSection({ heading, sentence }: { heading: string; sentence: string }) {
-  return (
-    <StatsSection heading={heading}>
-      <PremiumNote sentence={sentence} />
-    </StatsSection>
   );
 }
