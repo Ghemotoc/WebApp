@@ -34,7 +34,8 @@ const sketchTitle = 'The weather station';
 const sketchLines = ['Rain on the glass,', 'the kettle still warm.'] as const;
 
 /**
- * Removes the account a run made, with its stories and chapters.
+ * Removes the account a run made, with its stories, chapters and the writing day that writing
+ * chapter 1 counted (writing_days, GAPS-12f).
  *
  * @param address - the account's email
  */
@@ -44,6 +45,7 @@ function removeAccount(address: string) {
     delete from public.chapters where user_id in ${owner};
     delete from public.stories where user_id in ${owner};
     delete from public.consents where user_id in ${owner};
+    delete from public.writing_days where user_id in ${owner};
     delete from public.profiles where id in ${owner}
       and id not in (select user_id from public.audit_log where user_id is not null);
     delete from auth.users where email = '${address}' and id not in (select id from public.profiles);`);
