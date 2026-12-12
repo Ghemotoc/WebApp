@@ -115,8 +115,8 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
   test('the faces strip shows members writing right now while its switch is on (HERO-2)', async ({
     browser,
   }) => {
-    // The strip waits for the Privacy notice (flag writing_now_row, off); this test turns it on,
-    // gives adult_writer a draft saved just now, and puts both back afterwards.
+    // The strip shows while the flag writing_now_row is on (on since Privacy notice 1.1); this test
+    // makes sure it is on and gives adult_writer a draft saved just now.
     runSql(`update public.feature_flags set is_enabled = true where key = 'writing_now_row';
       update public.chapters set draft_saved_at = now()
       where id = (select id from public.chapters
@@ -127,7 +127,7 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
       await expect(page.locator('a[href="/u/adult_writer"]')).toBeVisible();
       await page.context().close();
     } finally {
-      runSql(`update public.feature_flags set is_enabled = false where key = 'writing_now_row';`);
+      runSql(`update public.feature_flags set is_enabled = true where key = 'writing_now_row';`);
     }
   });
 
