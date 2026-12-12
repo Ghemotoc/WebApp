@@ -273,9 +273,9 @@ There are no ads or sponsored items on {{productName}} today. If we add ads, the
 
 **Full text**
 
-If you joined through an invitation link, you get Pro free for 24 months from the day you joined. If you join by 31 December 2026 (Romanian time), you get Pro free for 12 months. If both apply, you get the longer one. Free Pro costs nothing, we never ask for your card, and it never turns into a paid plan by itself: when it ends, your account goes back to the free plan unless you choose a paid plan yourself. We show on {{productName}} what Pro includes, and we tell you at least 30 days before your free Pro ends.
+If you joined through an invitation link, you get Pro free for 24 months from the day you joined. If you join by 31 January 2027 (Romanian time), you get Pro free for 12 months. If both apply, you get the longer one. Free Pro costs nothing, we never ask for your card, and it never turns into a paid plan by itself: when it ends, your account goes back to the free plan unless you choose a paid plan yourself. We show on {{productName}} what Pro includes, and we tell you at least 30 days before your free Pro ends.
 
-We don’t take payments today. Before we do, we will add the terms for paid plans, including your right to cancel within 14 days where the law gives it, and tell you first.
+We don’t take payments today. Until we do, every member gets every Premium feature free, as Premium is described on {{productName}} at the time. Before we take payments, we will add the terms for paid plans, including your right to cancel within 14 days where the law gives it, and tell you first.
 
 ## 13. Other services and links
 
@@ -616,9 +616,9 @@ Azi nu există reclame sau conținut sponsorizat pe {{productName}}. Dacă adău
 
 **Text complet**
 
-Dacă te-ai înscris printr-un link de invitație, primești Pro gratuit 24 de luni din ziua în care te-ai înscris. Dacă te înscrii până la 31 decembrie 2026 (ora României), primești Pro gratuit 12 luni. Dacă se aplică amândouă, primești perioada mai lungă. Pro gratuit nu costă nimic, nu îți cerem niciodată cardul și nu devine niciodată de la sine un plan plătit: când se termină, contul tău revine la planul gratuit, în afară de cazul în care alegi tu un plan plătit. Arătăm pe {{productName}} ce include Pro și îți spunem cu cel puțin 30 de zile înainte să se termine Pro gratuit.
+Dacă te-ai înscris printr-un link de invitație, primești Pro gratuit 24 de luni din ziua în care te-ai înscris. Dacă te înscrii până la 31 ianuarie 2027 (ora României), primești Pro gratuit 12 luni. Dacă se aplică amândouă, primești perioada mai lungă. Pro gratuit nu costă nimic, nu îți cerem niciodată cardul și nu devine niciodată de la sine un plan plătit: când se termină, contul tău revine la planul gratuit, în afară de cazul în care alegi tu un plan plătit. Arătăm pe {{productName}} ce include Pro și îți spunem cu cel puțin 30 de zile înainte să se termine Pro gratuit.
 
-Azi nu primim plăți. Înainte să primim, adăugăm termenii pentru planurile plătite, inclusiv dreptul tău de a renunța în 14 zile acolo unde legea ți-l dă, și îți spunem întâi.
+Azi nu primim plăți. Până atunci, fiecare membru primește gratuit toate funcțiile Premium, așa cum e descris Premium pe {{productName}} la acel moment. Înainte să primim plăți, adăugăm termenii pentru planurile plătite, inclusiv dreptul tău de a renunța în 14 zile acolo unde legea ți-l dă, și îți spunem întâi.
 
 ## 13. Alte servicii și linkuri
 
@@ -740,7 +740,7 @@ We collect as little as we can. Here is everything.
 What you give us:
 
 - Your account: email address, password (we store it in a scrambled form nobody can read, not even us), and your date of birth. We never ask for your legal name.
-- Pro, if you have it free: why you got it (an invitation link, or joining by 31 December 2026) and the date it ends. Nobody else on {{productName}} sees it.
+- Pro, if you have it free: why you got it (an invitation link, or joining by 31 January 2027) and the date it ends. Nobody else on {{productName}} sees it.
 - Your profile: username, pen name if you add one, bio if you add one, the drawn avatar you build (the choices you made, never a photo; nothing is uploaded), interface language, how the site looks to you (theme, light or night, seasonal themes on or off), the county or region you pick (optional) and the categories and tags you like.
 - Your birthday month, if you add one: the month only, never the day or the year. Only you see it, and we use it only to wish you a happy birthday month. You can remove it in Settings at any time.
 - What you make: stories, chapters, drafts, comments, forum posts, private messages, pictures and drawings. Also the ratings and labels you give your stories.
@@ -1042,7 +1042,7 @@ Colectăm cât de puțin putem. Iată tot.
 Ce ne dai tu:
 
 - Contul tău: adresa de email, parola (o păstrăm într-o formă amestecată pe care nu o poate citi nimeni, nici măcar noi) și data nașterii. Nu îți cerem niciodată numele legal.
-- Pro, dacă îl ai gratuit: de ce l-ai primit (un link de invitație sau înscrierea până pe 31 decembrie 2026) și data la care se termină. Nimeni altcineva de pe {{productName}} nu îl vede.
+- Pro, dacă îl ai gratuit: de ce l-ai primit (un link de invitație sau înscrierea până pe 31 ianuarie 2027) și data la care se termină. Nimeni altcineva de pe {{productName}} nu îl vede.
 - Profilul tău: numele de utilizator, pseudonimul dacă adaugi unul, descrierea dacă adaugi una, avatarul desenat pe care îl construiești (alegerile tale, niciodată o fotografie; nu se încarcă nimic), limba interfeței, cum arată site-ul pentru tine (tema, luminos sau noapte, temele de sezon pornite sau oprite), județul sau regiunea pe care o alegi (opțional) și categoriile și etichetele care îți plac.
 - Luna ta de naștere, dacă o adaugi: doar luna, niciodată ziua sau anul. Doar tu o vezi și o folosim doar ca să-ți urăm „La mulți ani” în luna ta. O poți șterge oricând din Setări.
 - Ce creezi: povești, capitole, ciorne, comentarii, postări pe forum, mesaje private, imagini și desene. Și clasificările și etichetele pe care le dai poveștilor tale.

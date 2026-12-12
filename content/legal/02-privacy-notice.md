@@ -48,7 +48,7 @@ We collect as little as we can. Here is everything.
 What you give us:
 
 - Your account: email address, password (we store it in a scrambled form nobody can read, not even us), and your date of birth. We never ask for your legal name.
-- Pro, if you have it free: why you got it (an invitation link, or joining by 31 December 2026) and the date it ends. Nobody else on ghemotoc sees it.
+- Pro, if you have it free: why you got it (an invitation link, or joining by 31 January 2027) and the date it ends. Nobody else on ghemotoc sees it.
 - Your profile: username, pen name if you add one, bio if you add one, the drawn avatar you build (the choices you made, never a photo; nothing is uploaded), interface language, how the site looks to you (theme, light or night, seasonal themes on or off), the county or region you pick (optional) and the categories and tags you like.
 - Your birthday month, if you add one: the month only, never the day or the year. Only you see it, and we use it only to wish you a happy birthday month. You can remove it in Settings at any time.
 - What you make: stories, chapters, drafts, comments, forum posts, private messages, pictures and drawings. Also the ratings and labels you give your stories.

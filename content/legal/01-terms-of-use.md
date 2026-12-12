@@ -270,9 +270,9 @@ There are no ads or sponsored items on ghemotoc today. If we add ads, they will 
 
 **Full text**
 
-If you joined through an invitation link, you get Pro free for 24 months from the day you joined. If you join by 31 December 2026 (Romanian time), you get Pro free for 12 months. If both apply, you get the longer one. Free Pro costs nothing, we never ask for your card, and it never turns into a paid plan by itself: when it ends, your account goes back to the free plan unless you choose a paid plan yourself. We show on ghemotoc what Pro includes, and we tell you at least 30 days before your free Pro ends.
+If you joined through an invitation link, you get Pro free for 24 months from the day you joined. If you join by 31 January 2027 (Romanian time), you get Pro free for 12 months. If both apply, you get the longer one. Free Pro costs nothing, we never ask for your card, and it never turns into a paid plan by itself: when it ends, your account goes back to the free plan unless you choose a paid plan yourself. We show on ghemotoc what Pro includes, and we tell you at least 30 days before your free Pro ends.
 
-We don’t take payments today. Before we do, we will add the terms for paid plans, including your right to cancel within 14 days where the law gives it, and tell you first.
+We don’t take payments today. Until we do, every member gets every Premium feature free, as Premium is described on ghemotoc at the time. Before we take payments, we will add the terms for paid plans, including your right to cancel within 14 days where the law gives it, and tell you first.
 
 ## 13. Other services and links
 

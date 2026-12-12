@@ -46,7 +46,7 @@ Colectăm cât de puțin putem. Iată tot.
 Ce ne dai tu:
 
 - Contul tău: adresa de email, parola (o păstrăm într-o formă amestecată pe care nu o poate citi nimeni, nici măcar noi) și data nașterii. Nu îți cerem niciodată numele legal.
-- Pro, dacă îl ai gratuit: de ce l-ai primit (un link de invitație sau înscrierea până pe 31 decembrie 2026) și data la care se termină. Nimeni altcineva de pe ghemotoc nu îl vede.
+- Pro, dacă îl ai gratuit: de ce l-ai primit (un link de invitație sau înscrierea până pe 31 ianuarie 2027) și data la care se termină. Nimeni altcineva de pe ghemotoc nu îl vede.
 - Profilul tău: numele de utilizator, pseudonimul dacă adaugi unul, descrierea dacă adaugi una, avatarul desenat pe care îl construiești (alegerile tale, niciodată o fotografie; nu se încarcă nimic), limba interfeței, cum arată site-ul pentru tine (tema, luminos sau noapte, temele de sezon pornite sau oprite), județul sau regiunea pe care o alegi (opțional) și categoriile și etichetele care îți plac.
 - Luna ta de naștere, dacă o adaugi: doar luna, niciodată ziua sau anul. Doar tu o vezi și o folosim doar ca să-ți urăm „La mulți ani” în luna ta. O poți șterge oricând din Setări.
 - Ce creezi: povești, capitole, ciorne, comentarii, postări pe forum, mesaje private, imagini și desene. Și clasificările și etichetele pe care le dai poveștilor tale.

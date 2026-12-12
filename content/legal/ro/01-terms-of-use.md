@@ -268,9 +268,9 @@ Azi nu există reclame sau conținut sponsorizat pe ghemotoc. Dacă adăugăm re
 
 **Text complet**
 
-Dacă te-ai înscris printr-un link de invitație, primești Pro gratuit 24 de luni din ziua în care te-ai înscris. Dacă te înscrii până la 31 decembrie 2026 (ora României), primești Pro gratuit 12 luni. Dacă se aplică amândouă, primești perioada mai lungă. Pro gratuit nu costă nimic, nu îți cerem niciodată cardul și nu devine niciodată de la sine un plan plătit: când se termină, contul tău revine la planul gratuit, în afară de cazul în care alegi tu un plan plătit. Arătăm pe ghemotoc ce include Pro și îți spunem cu cel puțin 30 de zile înainte să se termine Pro gratuit.
+Dacă te-ai înscris printr-un link de invitație, primești Pro gratuit 24 de luni din ziua în care te-ai înscris. Dacă te înscrii până la 31 ianuarie 2027 (ora României), primești Pro gratuit 12 luni. Dacă se aplică amândouă, primești perioada mai lungă. Pro gratuit nu costă nimic, nu îți cerem niciodată cardul și nu devine niciodată de la sine un plan plătit: când se termină, contul tău revine la planul gratuit, în afară de cazul în care alegi tu un plan plătit. Arătăm pe ghemotoc ce include Pro și îți spunem cu cel puțin 30 de zile înainte să se termine Pro gratuit.
 
-Azi nu primim plăți. Înainte să primim, adăugăm termenii pentru planurile plătite, inclusiv dreptul tău de a renunța în 14 zile acolo unde legea ți-l dă, și îți spunem întâi.
+Azi nu primim plăți. Până atunci, fiecare membru primește gratuit toate funcțiile Premium, așa cum e descris Premium pe ghemotoc la acel moment. Înainte să primim plăți, adăugăm termenii pentru planurile plătite, inclusiv dreptul tău de a renunța în 14 zile acolo unde legea ți-l dă, și îți spunem întâi.
 
 ## 13. Alte servicii și linkuri
 
