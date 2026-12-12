@@ -29,7 +29,11 @@ select ok(not has_function_privilege('authenticated', 'public.link_card_writer_n
 
 /* ---------- 2. The cards' details ---------- */
 
--- adult_writer's All ages "Stația meteo" (seed), first with its pen name, then without one.
+-- adult_writer's All ages "Stația meteo" (seed), first with its pen name, then without one. The
+-- seed leaves it unpublished, and a card is drawn only for a published story, so the test
+-- publishes it first.
+update public.stories set first_published_at = now()
+where id = '00000000-0000-4000-9000-000000000001' and first_published_at is null;
 select is(public.link_card_story_details('00000000-0000-4000-9000-000000000001') ->> 'writer',
   (select pen_name from public.profiles where id = '00000000-0000-4000-8000-000000000001'),
   'a story card names a writer with a pen name by it');
@@ -49,7 +53,7 @@ select ok(not (public.link_card_space_details((select id from public.spaces wher
   'a public space''s card no longer carries its description');
 set local role anon;
 select is(public.space_search_head('fantasy-writers-circle') ->> 'description',
-  (select nullif(btrim(description), '') from public.spaces where slug = 'fantasy-writers-circle'),
+  'For people who write fantasy: magic systems, invented worlds and stories based on Romanian folklore. Share chapters, ask for feedback and take part in the monthly prompt.',
   'a visitor gets a public space''s description for its page''s og:description');
 select is(public.space_search_head('young-poets') ->> 'description', null,
   'a space for under-16s never sends its description');
