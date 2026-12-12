@@ -3,12 +3,15 @@
  * run of chapters (story S1-E3-03; redrawn to board B01 in NEWLOOK-5a, kit `.chl`).
  *
  * A row is the chapter's number in the meta type, its title (a link to the reader once it is
- * published), and on the right what the reader needs to know: a tick for a chapter read, how far
- * in for the chapter they stopped in, "New" for one out this week, "Draft" or "Scheduled" in the
- * owner's preview and "<language> only for now" for a chapter not translated yet. The chapter to
+ * published) with its words under it in the 13/18 meta type ("2,140 words"; V85, Robert,
+ * 12 Dec 2026, board B01's `.chl small`), and on the right what the reader needs to know: a tick
+ * for a chapter read, how far in for the chapter they stopped in, "New" for one out this week,
+ * "Draft" or "Scheduled" in the owner's preview and "<language> only for now" for a chapter not
+ * translated yet. The chapter to
  * read next sits on the hero fill (`.cur`). A fold row says "Chapters 3 to 12", "Read" under it
  * when the reader is past them, and a small "Show 10" button.
- * Who uses it: StoryChapterList. What it calls: chapter-kinds for the names, languageOwnName.
+ * Who uses it: StoryChapterList. What it calls: chapter-kinds for the names, languageOwnName and
+ * wordCountText (lib/storyWords.ts).
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -28,6 +31,7 @@ import {
   currentChapterRowClass as currentRowClass,
 } from '../lib/chapterRowClasses';
 import { isNewChapter } from '../lib/storyPageNumbers';
+import { wordCountText } from '../lib/storyWords';
 import { useEditionsTranslation } from '../registerEditionsTranslations';
 
 /** Where a row stands for the reader. */
@@ -73,6 +77,25 @@ function ChapterTitle(props: {
     >
       {title}
     </Link>
+  );
+}
+
+/**
+ * The chapter's words under its title (V85; board B01: "2,140 words" in the meta type, never
+ * semibold, even on the chapter to read next). Only a published chapter with a count shows them:
+ * the count is the published text's, set on every publish (chapters.published_word_count).
+ *
+ * @returns the line, or nothing
+ */
+function ChapterWords({ chapter }: { chapter: StoryPageChapter }) {
+  const { t, i18n } = useTranslation('reading');
+  if (chapter.status !== 'published' || chapter.wordCount === null || chapter.wordCount <= 0) {
+    return null;
+  }
+  return (
+    <span data-chapter-words className="block type-meta font-normal text-ink-muted">
+      {wordCountText(t, chapter.wordCount, i18n.language)}
+    </span>
   );
 }
 
@@ -146,6 +169,7 @@ export function StoryChapterRow(props: StoryChapterRowProps) {
       <span className={numberClass}>{chapter.kindNumber ?? ''}</span>
       <span className="min-w-0 flex-1">
         <ChapterTitle chapter={chapter} storySlug={storySlug} place={place} />
+        <ChapterWords chapter={chapter} />
       </span>
       <ChapterRowEnd
         chapter={chapter}
