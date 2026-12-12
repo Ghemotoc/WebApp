@@ -4462,3 +4462,76 @@
 {"id": "uk-zlodii-klenovi-lystky", "author": "Василь Стефаник", "title": "Злодій. Кленові листки", "genres": ["short_stories"], "tags": ["crime", "rural life", "20th century"]}
 {"id": "uk-zrada-divchyni", "author": "Марія Вольвач", "title": "Зрада дівчині", "genres": ["lyric_poetry"], "tags": ["betrayal", "love", "19th century"]}
 {"id": "yi-the-brief-travels-of-benjamin-the-third", "author": "מענדעלע מוכר־ספרים", "title": "קיצור מסעות בנימין השלישי", "genres": ["satire"], "tags": ["journey", "humour", "dreams", "19th century"]}
+{"id": "en-the-two-gentlemen-of-verona", "author": "William Shakespeare", "title": "The Two Gentlemen of Verona", "genres": ["plays", "romantic_comedy"], "tags": ["friendship", "love", "betrayal", "humour", "17th century"]}
+{"id": "en-the-taming-of-the-shrew", "author": "William Shakespeare", "title": "The Taming of the Shrew", "genres": ["plays", "romantic_comedy"], "tags": ["marriage", "women's lives", "humour", "wealth", "17th century"]}
+{"id": "en-henry-vi-part-i", "author": "William Shakespeare", "title": "Henry VI, Part 1", "genres": ["plays", "historical_fiction"], "tags": ["war", "power", "history", "national identity", "17th century"]}
+{"id": "en-henry-vi-part-ii", "author": "William Shakespeare", "title": "Henry VI, Part 2", "genres": ["plays", "historical_fiction"], "tags": ["power", "ambition", "politics", "revolution", "16th century"]}
+{"id": "en-henry-vi-part-iii", "author": "William Shakespeare", "title": "Henry VI, Part 3", "genres": ["plays", "historical_fiction"], "tags": ["war", "power", "family", "revenge", "16th century"]}
+{"id": "en-titus-andronicus", "author": "William Shakespeare", "title": "Titus Andronicus", "genres": ["plays"], "tags": ["revenge", "family", "war", "16th century"]}
+{"id": "en-richard-iii", "author": "William Shakespeare", "title": "Richard III", "genres": ["plays", "historical_fiction"], "tags": ["ambition", "power", "guilt", "betrayal", "16th century"]}
+{"id": "en-the-comedy-of-errors", "author": "William Shakespeare", "title": "The Comedy of Errors", "genres": ["plays"], "tags": ["family", "humour", "journey", "17th century"]}
+{"id": "en-loves-labours-lost", "author": "William Shakespeare", "title": "Love's Labour's Lost", "genres": ["plays", "romantic_comedy"], "tags": ["love", "education", "humour", "youth", "16th century"]}
+{"id": "en-richard-ii", "author": "William Shakespeare", "title": "Richard II", "genres": ["plays", "historical_fiction"], "tags": ["power", "exile", "politics", "history", "16th century"]}
+{"id": "en-king-john", "author": "William Shakespeare", "title": "King John", "genres": ["plays", "historical_fiction"], "tags": ["power", "war", "politics", "history", "17th century"]}
+{"id": "en-henry-iv-part-i", "author": "William Shakespeare", "title": "Henry IV, Part 1", "genres": ["plays", "historical_fiction"], "tags": ["family", "honour", "war", "friendship", "16th century"]}
+{"id": "en-henry-iv-part-ii", "author": "William Shakespeare", "title": "Henry IV, Part 2", "genres": ["plays", "historical_fiction"], "tags": ["old age", "power", "friendship", "honour", "16th century"]}
+{"id": "en-the-merry-wives-of-windsor", "author": "William Shakespeare", "title": "The Merry Wives of Windsor", "genres": ["plays"], "tags": ["marriage", "jealousy", "humour", "women's lives", "17th century"]}
+{"id": "en-henry-v", "author": "William Shakespeare", "title": "Henry V", "genres": ["plays", "historical_fiction"], "tags": ["war", "national identity", "heroes", "history", "16th century"]}
+{"id": "en-as-you-like-it", "author": "William Shakespeare", "title": "As You Like It", "genres": ["plays", "romantic_comedy"], "tags": ["love", "exile", "nature", "humour", "17th century"]}
+{"id": "en-troilus-and-cressida", "author": "William Shakespeare", "title": "Troilus and Cressida", "genres": ["plays"], "tags": ["war", "love", "betrayal", "17th century"]}
+{"id": "en-alls-well-that-ends-well", "author": "William Shakespeare", "title": "All's Well That Ends Well", "genres": ["plays"], "tags": ["love", "marriage", "social class", "women's lives", "17th century"]}
+{"id": "en-measure-for-measure", "author": "William Shakespeare", "title": "Measure for Measure", "genres": ["plays"], "tags": ["justice", "morality", "power", "faith", "17th century"]}
+{"id": "en-timon-of-athens", "author": "William Shakespeare", "title": "Timon of Athens", "genres": ["plays"], "tags": ["wealth", "friendship", "betrayal", "17th century"]}
+{"id": "en-antony-and-cleopatra", "author": "William Shakespeare", "title": "Antony and Cleopatra", "genres": ["plays"], "tags": ["love", "power", "politics", "17th century"]}
+{"id": "en-pericles", "author": "William Shakespeare", "title": "Pericles, Prince of Tyre", "genres": ["plays"], "tags": ["family", "journey", "the sea", "adventure", "17th century"]}
+{"id": "en-coriolanus", "author": "William Shakespeare", "title": "Coriolanus", "genres": ["plays"], "tags": ["honour", "politics", "war", "17th century"]}
+{"id": "en-the-winters-tale", "author": "William Shakespeare", "title": "The Winter's Tale", "genres": ["plays"], "tags": ["jealousy", "family", "time", "seasons", "17th century"]}
+{"id": "en-cymbeline", "author": "William Shakespeare", "title": "Cymbeline", "genres": ["plays"], "tags": ["love", "jealousy", "family", "journey", "17th century"]}
+{"id": "en-henry-viii", "author": "William Shakespeare", "title": "Henry VIII", "genres": ["plays", "historical_fiction"], "tags": ["power", "marriage", "faith", "history", "17th century"]}
+{"id": "en-edward-iii", "author": "William Shakespeare", "title": "Edward III", "genres": ["plays", "historical_fiction"], "tags": ["war", "honour", "desire", "history", "16th century"]}
+{"id": "en-venus-and-adonis", "author": "William Shakespeare", "title": "Venus and Adonis", "genres": ["narrative_poetry", "love_poetry"], "tags": ["desire", "love", "myth", "death", "16th century"]}
+{"id": "en-the-rape-of-lucrece", "author": "William Shakespeare", "title": "The Rape of Lucrece", "genres": ["narrative_poetry"], "tags": ["honour", "crime", "women's lives", "16th century"]}
+{"id": "en-the-passionate-pilgrim", "author": "William Shakespeare", "title": "The Passionate Pilgrim", "genres": ["lyric_poetry", "love_poetry"], "tags": ["love", "desire", "beauty", "16th century"]}
+{"id": "en-the-phoenix-and-the-turtle", "author": "William Shakespeare", "title": "The Phoenix and the Turtle", "genres": ["lyric_poetry", "elegies"], "tags": ["love", "death", "myth", "17th century"]}
+{"id": "en-a-lover-s-complaint", "author": "William Shakespeare", "title": "A Lover's Complaint", "genres": ["narrative_poetry"], "tags": ["love", "betrayal", "youth", "17th century"]}
+{"id": "en-the-two-noble-kinsmen", "author": "William Shakespeare", "title": "The Two Noble Kinsmen", "genres": ["plays"], "tags": ["friendship", "love", "honour", "17th century"]}
+{"id": "tr-fr-tout-est-bien-qui-finit-bien", "author": "William Shakespeare", "title": "Tout est bien qui finit bien", "genres": ["plays"], "tags": ["love", "marriage", "social class", "women's lives", "17th century"]}
+{"id": "tr-fr-antoine-et-cleopatre", "author": "William Shakespeare", "title": "Antoine et Cléopâtre", "genres": ["plays"], "tags": ["love", "power", "politics", "17th century"]}
+{"id": "tr-fr-comme-il-vous-plaira", "author": "William Shakespeare", "title": "Comme il vous plaira", "genres": ["plays", "romantic_comedy"], "tags": ["love", "exile", "nature", "humour", "17th century"]}
+{"id": "tr-fr-coriolan", "author": "William Shakespeare", "title": "Coriolan", "genres": ["plays"], "tags": ["honour", "politics", "war", "17th century"]}
+{"id": "tr-fr-cymbeline", "author": "William Shakespeare", "title": "Cymbeline", "genres": ["plays"], "tags": ["love", "jealousy", "family", "journey", "17th century"]}
+{"id": "tr-fr-edouard-iii", "author": "William Shakespeare", "title": "Édouard III", "genres": ["plays", "historical_fiction"], "tags": ["war", "honour", "desire", "history", "16th century"]}
+{"id": "tr-fr-hamlet", "author": "William Shakespeare", "title": "Hamlet", "genres": ["plays"], "tags": ["revenge", "madness", "death", "family", "17th century"]}
+{"id": "tr-fr-henry-iv-premiere-partie", "author": "William Shakespeare", "title": "Henry IV, première partie", "genres": ["plays", "historical_fiction"], "tags": ["family", "honour", "war", "friendship", "16th century"]}
+{"id": "tr-fr-henry-iv-deuxieme-partie", "author": "William Shakespeare", "title": "Henry IV, deuxième partie", "genres": ["plays", "historical_fiction"], "tags": ["old age", "power", "friendship", "honour", "16th century"]}
+{"id": "tr-fr-henry-v", "author": "William Shakespeare", "title": "Henry V", "genres": ["plays", "historical_fiction"], "tags": ["war", "national identity", "heroes", "history", "16th century"]}
+{"id": "tr-fr-henry-vi-premiere-partie", "author": "William Shakespeare", "title": "Henry VI, première partie", "genres": ["plays", "historical_fiction"], "tags": ["war", "power", "history", "national identity", "17th century"]}
+{"id": "tr-fr-henry-vi-deuxieme-partie", "author": "William Shakespeare", "title": "Henry VI, deuxième partie", "genres": ["plays", "historical_fiction"], "tags": ["power", "ambition", "politics", "revolution", "16th century"]}
+{"id": "tr-fr-henry-vi-troisieme-partie", "author": "William Shakespeare", "title": "Henry VI, troisième partie", "genres": ["plays", "historical_fiction"], "tags": ["war", "power", "family", "revenge", "16th century"]}
+{"id": "tr-fr-henry-viii", "author": "William Shakespeare", "title": "Henry VIII", "genres": ["plays", "historical_fiction"], "tags": ["power", "marriage", "faith", "history", "17th century"]}
+{"id": "tr-fr-jules-cesar", "author": "William Shakespeare", "title": "Jules César", "genres": ["plays"], "tags": ["power", "betrayal", "politics", "17th century"]}
+{"id": "tr-fr-le-roi-jean", "author": "William Shakespeare", "title": "Le Roi Jean", "genres": ["plays", "historical_fiction"], "tags": ["power", "war", "politics", "history", "17th century"]}
+{"id": "tr-fr-macbeth", "author": "William Shakespeare", "title": "Macbeth", "genres": ["plays"], "tags": ["ambition", "power", "guilt", "the supernatural", "17th century"]}
+{"id": "tr-fr-mesure-pour-mesure", "author": "William Shakespeare", "title": "Mesure pour mesure", "genres": ["plays"], "tags": ["justice", "morality", "power", "faith", "17th century"]}
+{"id": "tr-fr-beaucoup-de-bruit-pour-rien", "author": "William Shakespeare", "title": "Beaucoup de bruit pour rien", "genres": ["plays", "romantic_comedy"], "tags": ["love", "betrayal", "humour", "16th century"]}
+{"id": "tr-fr-pericles-prince-de-tyr", "author": "William Shakespeare", "title": "Périclès, prince de Tyr", "genres": ["plays"], "tags": ["family", "journey", "the sea", "adventure", "17th century"]}
+{"id": "tr-fr-richard-ii", "author": "William Shakespeare", "title": "Richard II", "genres": ["plays", "historical_fiction"], "tags": ["power", "exile", "politics", "history", "16th century"]}
+{"id": "tr-fr-richard-iii", "author": "William Shakespeare", "title": "Richard III", "genres": ["plays", "historical_fiction"], "tags": ["ambition", "power", "guilt", "betrayal", "16th century"]}
+{"id": "tr-fr-la-comedie-des-erreurs", "author": "William Shakespeare", "title": "La Comédie des erreurs", "genres": ["plays"], "tags": ["family", "humour", "journey", "17th century"]}
+{"id": "tr-fr-le-marchand-de-venise", "author": "William Shakespeare", "title": "Le Marchand de Venise", "genres": ["plays"], "tags": ["justice", "wealth", "love", "16th century"]}
+{"id": "tr-fr-les-joyeuses-epouses-de-windsor", "author": "William Shakespeare", "title": "Les Joyeuses Épouses de Windsor", "genres": ["plays"], "tags": ["marriage", "jealousy", "humour", "women's lives", "17th century"]}
+{"id": "tr-fr-la-sauvage-apprivoisee", "author": "William Shakespeare", "title": "La Sauvage apprivoisée", "genres": ["plays", "romantic_comedy"], "tags": ["marriage", "women's lives", "humour", "wealth", "17th century"]}
+{"id": "tr-fr-les-deux-gentilshommes-de-verone", "author": "William Shakespeare", "title": "Les Deux Gentilshommes de Vérone", "genres": ["plays", "romantic_comedy"], "tags": ["friendship", "love", "betrayal", "humour", "17th century"]}
+{"id": "tr-fr-les-deux-nobles-parents", "author": "William Shakespeare", "title": "Les Deux Nobles Parents", "genres": ["plays"], "tags": ["friendship", "love", "honour", "17th century"]}
+{"id": "tr-fr-le-conte-d-hiver", "author": "William Shakespeare", "title": "Le Conte d’hiver", "genres": ["plays"], "tags": ["jealousy", "family", "time", "seasons", "17th century"]}
+{"id": "tr-fr-timon-d-athenes", "author": "William Shakespeare", "title": "Timon d’Athènes", "genres": ["plays"], "tags": ["wealth", "friendship", "betrayal", "17th century"]}
+{"id": "tr-fr-titus-andronicus", "author": "William Shakespeare", "title": "Titus Andronicus", "genres": ["plays"], "tags": ["revenge", "family", "war", "16th century"]}
+{"id": "tr-fr-le-soir-des-rois-ou-ce-que-vous-voudrez", "author": "William Shakespeare", "title": "Le Soir des rois ou Ce que vous voudrez", "genres": ["plays", "romantic_comedy"], "tags": ["love", "humour", "17th century"]}
+{"id": "tr-fr-venus-et-adonis", "author": "William Shakespeare", "title": "Vénus et Adonis", "genres": ["narrative_poetry", "love_poetry"], "tags": ["desire", "love", "myth", "death", "16th century"]}
+{"id": "tr-fr-le-viol-de-lucrece", "author": "William Shakespeare", "title": "Le Viol de Lucrèce", "genres": ["narrative_poetry"], "tags": ["honour", "crime", "women's lives", "16th century"]}
+{"id": "tr-fr-sonnets", "author": "William Shakespeare", "title": "Sonnets", "genres": ["sonnets", "love_poetry"], "tags": ["love", "time", "beauty", "17th century"]}
+{"id": "tr-fr-le-pelerin-passionne", "author": "William Shakespeare", "title": "Le Pèlerin passionné", "genres": ["lyric_poetry", "love_poetry"], "tags": ["love", "desire", "beauty", "16th century"]}
+{"id": "tr-fr-le-phenix-et-la-colombe", "author": "William Shakespeare", "title": "Le Phénix et la Colombe", "genres": ["lyric_poetry", "elegies"], "tags": ["love", "death", "myth", "17th century"]}
+{"id": "tr-fr-les-plaintes-d-une-amoureuse", "author": "William Shakespeare", "title": "Les Plaintes d’une amoureuse", "genres": ["narrative_poetry"], "tags": ["love", "betrayal", "youth", "17th century"]}
+{"id": "tr-ro-visul-unei-nopti-de-vara", "author": "William Shakespeare", "title": "Visul unei nopți de vară", "genres": ["plays", "romantic_comedy"], "tags": ["love", "magic", "humour", "16th century"]}
+{"id": "tr-ro-tragedia-lui-othello", "author": "William Shakespeare", "title": "Tragedia lui Othello", "genres": ["plays"], "tags": ["jealousy", "betrayal", "love", "17th century"]}
