@@ -17,6 +17,7 @@
       "signals": "Semnale",
       "user": "Cont",
       "deadline": "Termen",
+      "claimed": "Preluat",
       "decision": "Decizie"
     },
     "filters": {
@@ -38,7 +39,7 @@
       "claimedAnyone": "De oricine",
       "claimedNobody": "Nepreluate",
       "search": "Caută cazuri",
-      "searchPlaceholder": "Referința cazului sau numele de utilizator"
+      "searchPlaceholder": "Referință sau utilizator"
     },
     "showing": "Cazuri afișate: {{count}}, cele mai urgente primele."
   },
@@ -392,6 +393,8 @@
     "release": "Eliberează",
     "refused": "Altcineva a preluat cazul acum mai puțin de o oră. Întreabă-l sau încearcă mai târziu.",
     "pill": "Preluat de @{{handle}}",
+    "cellMine": "Tu",
+    "cellNone": "Nepreluat",
     "pillMine": "Preluat de tine",
     "claimedNote": "Preluat."
   },
@@ -625,5 +628,17 @@
     "linkConfirm": "Leagă contul",
     "refused": "Nu am putut schimba legătura: verifică dacă numele de utilizator există, nu este contul acestui caz, nu e deja legat și dacă ai scris un motiv.",
     "automaticReason": "S-a înregistrat de pe aceeași adresă IP amestecată ca acest cont, interzis în ultimele 30 de zile."
+  },
+  "panel": {
+    "reportedItem": "Element raportat",
+    "account": "Cont",
+    "reports": "Rapoarte",
+    "reportCount_one": "{{count}} raport",
+    "reportCount_few": "{{count}} rapoarte",
+    "reportCount_other": "{{count}} de rapoarte",
+    "reporter": "Raportor",
+    "reporterUnder18": "Sub 18 ani",
+    "reporterNotUnder18": "Nu are sub 18 ani",
+    "claimedBy": "Preluat de"
   }
 }

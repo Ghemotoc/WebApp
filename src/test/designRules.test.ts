@@ -97,6 +97,8 @@ const rawColourClass =
 const ownColourExceptions = [
   '/src/features/certificates/', // printed on paper: the certificate keeps its own colours
   '/src/features/auth/components/SocialButtons.tsx', // the provider's own button (DoD, brand kits)
+  // The staff sign-in page's Google button (board S13): Google's own light button, unchanged.
+  '/src/features/staff/components/signIn/StaffGoogleButton.tsx',
   // Staff › Branding: a sample of the logo on the member day and night pages, whatever the staff theme.
   '/src/features/branding/components/staff/BrandSlotPreview.tsx',
 ];
@@ -164,7 +166,6 @@ const infoPillUsers = new Set([
   '/src/features/moderation/components/AppealCard.tsx',
   '/src/features/moderation/components/AppealOwnerReview.tsx',
   '/src/features/moderation/components/CaseAccountLinks.tsx',
-  '/src/features/moderation/components/CaseRow.tsx',
   '/src/features/moderation/components/CaseSignals.tsx',
   '/src/features/moderation/components/TierPill.tsx',
   '/src/features/moderator-mail/components/StaffMailInboxPage.tsx',

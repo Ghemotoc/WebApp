@@ -10,39 +10,51 @@
  * find it (S1-E11-46).
  * Who shows it: CaseList.
  */
-import type { TFunction } from 'i18next';
+import type { MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { InfoPill } from '@/components/ui/InfoPill';
-import { LabelRows } from '@/components/ui/LabelRows';
 import { queueRowMark } from '@/features/staff/hooks/useQueueKeys';
 
 import type { QueueCase } from '../api/moderationQueue';
 
+import { claimedText, reasonText } from './caseWords';
 import { CaseSignals } from './CaseSignals';
 import { DeadlineLabel } from './DeadlineLabel';
-import { TierPill } from './TierPill';
 
-/**
- * What was reported: the reason (or the source for an order or a picture) and the item.
- *
- * @param theCase - the case
- * @param t - the moderation translator
- * @returns the heading words
- */
-function reasonText(theCase: QueueCase, t: TFunction<'moderation'>): string {
-  if (theCase.source !== 'report') return t(`sources.${theCase.source}`);
-  return theCase.topReason === null ? t('reasons.none') : t(`reasons.${theCase.topReason}`);
+/** A table cell: 12 px by 16 px; under 768 px the cells stack (board S02, NEWLOOK-14). */
+const cellClasses = 'px-4 py-3 align-top max-md:block max-md:py-1';
+
+/** What a row needs. */
+interface CaseRowProps {
+  theCase: QueueCase;
+  /** True while this case is open in the side panel. */
+  isOpen: boolean;
+  /** Opens this case in the side panel (board S02). */
+  onOpen: (caseId: string) => void;
 }
 
 /**
- * Renders the card.
+ * Opens the side panel when a click lands on the row itself, not on its link: the link keeps
+ * opening the full case page, which is also the keyboard's way in.
+ *
+ * @param event - the click
+ * @param open - opens the panel
+ */
+function openUnlessLink(event: MouseEvent<HTMLTableRowElement>, open: () => void) {
+  const target = event.target as HTMLElement;
+  if (target.closest('a, button') !== null) return;
+  open();
+}
+
+/**
+ * Renders the row (board S02's table row): the case code and its tier, what was reported with
+ * the signals and the account, the deadline, and who holds it.
  *
  * @param props.theCase - the case
- * @returns a list item
+ * @returns a table row
  */
-export function CaseRow({ theCase }: { theCase: QueueCase }) {
+export function CaseRow({ theCase, isOpen, onOpen }: CaseRowProps) {
   const { t } = useTranslation('moderation');
   const account =
     theCase.reportedHandle === null
@@ -52,46 +64,47 @@ export function CaseRow({ theCase }: { theCase: QueueCase }) {
           ageBand: t(`ageBands.${theCase.reportedAgeBand}`),
         });
   return (
-    <li className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    // Step 0: a click anywhere else on the row shows the case in the side panel (board S02).
+    <tr
+      aria-current={isOpen ? 'true' : undefined}
+      onClick={(event) => openUnlessLink(event, () => onOpen(theCase.id))}
+      className={`cursor-pointer border-b border-border last:border-b-0 max-md:block max-md:py-2 ${isOpen ? 'bg-(--staff-pick)' : ''}`}
+    >
+      {/* Step 1: the code opens the case; the tier says how long the team has. */}
+      <td className={`${cellClasses} whitespace-nowrap`}>
         <Link
           to={`/staff/moderation/cases/${theCase.id}`}
           {...queueRowMark(theCase.id)}
           aria-label={t('queue.open', { reference: theCase.reference })}
-          className="font-heading type-long font-bold text-link underline"
+          className="type-label font-semibold text-ink-heading underline decoration-border underline-offset-4"
         >
           {theCase.reference}
         </Link>
-        <div className="flex flex-wrap items-center gap-2">
-          <TierPill tier={theCase.tier} />
-          <DeadlineLabel theCase={theCase} />
-          {theCase.claimedByHandle !== null && (
-            <InfoPill tone="sky">
-              {theCase.claimedByMe
-                ? t('claims.pillMine')
-                : t('claims.pill', { handle: theCase.claimedByHandle })}
-            </InfoPill>
-          )}
+        <span className="mt-1 block type-meta text-ink-muted">{t(`tiers.${theCase.tier}`)}</span>
+      </td>
+      {/* Step 2: what was reported, its signals, the account and any decision. */}
+      <td className={cellClasses}>
+        <span className="block type-label font-semibold text-ink-heading">
+          {reasonText(theCase, t)}
+        </span>
+        <span className="mt-1 block type-meta text-ink-muted">
+          {theCase.itemSummary} · {account}
+        </span>
+        <div className="mt-2">
+          <CaseSignals theCase={theCase} />
         </div>
-      </div>
-      <LabelRows
-        rows={[
-          {
-            label: t('queue.columns.what'),
-            value: (
-              <span>
-                <span className="font-semibold text-ink-heading">{reasonText(theCase, t)}</span>
-                <span className="block type-body text-ink-muted">{theCase.itemSummary}</span>
-              </span>
-            ),
-          },
-          { label: t('queue.columns.signals'), value: <CaseSignals theCase={theCase} /> },
-          { label: t('queue.columns.user'), value: account },
-          ...(theCase.decision === null
-            ? []
-            : [{ label: t('queue.columns.decision'), value: t(`actions.${theCase.decision}`) }]),
-        ]}
-      />
-    </li>
+        {theCase.decision !== null && (
+          <span className="mt-1 block type-meta text-ink-muted">
+            {t('queue.columns.decision')}: {t(`actions.${theCase.decision}`)}
+          </span>
+        )}
+      </td>
+      <td className={`${cellClasses} whitespace-nowrap`}>
+        <DeadlineLabel theCase={theCase} />
+      </td>
+      <td className={`${cellClasses} type-body whitespace-nowrap text-ink`}>
+        {claimedText(theCase, t)}
+      </td>
+    </tr>
   );
 }

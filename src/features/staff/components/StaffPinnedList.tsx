@@ -38,7 +38,10 @@ export function StaffPinnedList({ pages }: StaffPinnedListProps) {
 
   // Step 2: the eyebrow, then one row per pin: the link and its Unpin button.
   return (
-    <section aria-labelledby="staff-menu-pinned" className="mb-3 border-b border-border pb-3">
+    <section
+      aria-labelledby="staff-menu-pinned"
+      className="mb-2 border-b border-(--panel-border) pb-2"
+    >
       <h2 id="staff-menu-pinned" className="m-0 px-3 py-2 eyebrow">
         {t('pins.pinned')}
       </h2>
@@ -52,7 +55,7 @@ export function StaffPinnedList({ pages }: StaffPinnedListProps) {
               type="button"
               onClick={() => unpin(page.href)}
               aria-label={t('pins.unpinPage', { page: t(page.labelKey) })}
-              className="min-h-11 rounded-field px-2 type-meta text-ink-muted underline hover:bg-tint"
+              className="min-h-11 rounded-field px-2 type-meta text-ink-muted underline hover:bg-paper"
             >
               {t('pins.unpin')}
             </button>

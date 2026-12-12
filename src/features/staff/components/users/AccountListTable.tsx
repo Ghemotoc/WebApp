@@ -19,6 +19,14 @@ import { useAccountWords } from '../../hooks/useAccountWords';
 import { AccountLink } from './AccountLink';
 
 import { AccountListEmail } from './AccountListEmail';
+import {
+  staffTable,
+  staffTableBox,
+  staffTableCell,
+  staffTableHead,
+  staffTableHeading,
+  staffTableRow,
+} from '../../lib/staffTableClasses';
 
 /** What the table needs. */
 interface AccountListTableProps {
@@ -64,7 +72,7 @@ function StatusCell({ account }: { account: ListedAccount }) {
     <span className="flex flex-col">
       <span>{words.status(account.status)}</span>
       {account.sanctionKinds.length > 0 && (
-        <span className="text-(--warning-text)">{words.sanctionKinds(account.sanctionKinds)}</span>
+        <span className="text-(--staff-warn)">{words.sanctionKinds(account.sanctionKinds)}</span>
       )}
     </span>
   );
@@ -110,47 +118,50 @@ function useColumns() {
 function WideTable({ accounts, emailOf }: RowsProps) {
   const { t } = useTranslation('staff');
   const { plainHeadings, plainCells } = useColumns();
-  const headingClass = 'py-2 pr-4 font-semibold';
+  const headingClass = staffTableHeading;
   return (
-    <table className="hidden w-full border-collapse type-body lg:table">
-      <caption className="sr-only">{t('users.list.heading')}</caption>
-      <thead>
-        <tr className="border-b border-border text-left text-ink-muted">
-          <th scope="col" className={headingClass}>
-            {t('users.columns.account')}
-          </th>
-          <th scope="col" className={headingClass}>
-            {t('users.list.columns.email')}
-          </th>
-          {plainHeadings.map((heading) => (
-            <th key={heading} scope="col" className={headingClass}>
-              {heading}
+    // Board S05 (NEWLOOK-14): the shared staff table box, from 1024 px.
+    <div className={`hidden lg:block ${staffTableBox}`}>
+      <table className={staffTable}>
+        <caption className="sr-only">{t('users.list.heading')}</caption>
+        <thead className={staffTableHead}>
+          <tr>
+            <th scope="col" className={headingClass}>
+              {t('users.columns.account')}
             </th>
-          ))}
-          <th scope="col" className={headingClass}>
-            {t('users.columns.status')}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {accounts.map((account) => (
-          <tr key={account.userId} className="border-b border-border align-top">
-            <td className="py-3 pr-4">
-              <AccountCell account={account} />
-            </td>
-            <td className="py-3 pr-4">{emailOf(account)}</td>
-            {plainCells(account).map((cell, index) => (
-              <td key={plainHeadings[index]} className="py-3 pr-4">
-                {cell}
-              </td>
+            <th scope="col" className={headingClass}>
+              {t('users.list.columns.email')}
+            </th>
+            {plainHeadings.map((heading) => (
+              <th key={heading} scope="col" className={headingClass}>
+                {heading}
+              </th>
             ))}
-            <td className="py-3 pr-4">
-              <StatusCell account={account} />
-            </td>
+            <th scope="col" className={headingClass}>
+              {t('users.columns.status')}
+            </th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {accounts.map((account) => (
+            <tr key={account.userId} className={staffTableRow}>
+              <td className={staffTableCell}>
+                <AccountCell account={account} />
+              </td>
+              <td className={staffTableCell}>{emailOf(account)}</td>
+              {plainCells(account).map((cell, index) => (
+                <td key={plainHeadings[index]} className={staffTableCell}>
+                  {cell}
+                </td>
+              ))}
+              <td className={staffTableCell}>
+                <StatusCell account={account} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

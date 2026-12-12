@@ -79,13 +79,26 @@ test.describe('moderation queue (S1-E10-03a)', () => {
     expect(links[0]).toBe('TCO-0001');
     expect(links).toContain(reference);
 
-    const row = page.getByRole('listitem').filter({ hasText: reference });
+    const row = page.getByRole('row').filter({ hasText: reference });
     await expect(row).toContainText('7 days');
     await expect(row).toContainText('6 d 23 h left');
     await expect(row).toContainText('Spam');
     await expect(row).toContainText('@teacher');
     await expect(row).toContainText('Reports: 1');
     await expect(row).toContainText('Adult reporters');
+
+    // A click on the row itself (not its link) shows the case beside the table (board S02).
+    await row.getByRole('cell').nth(2).click();
+    const panel = page.getByRole('complementary', { name: `${reference} · Spam` });
+    await expect(panel).toContainText('@teacher');
+    await expect(panel).toContainText('1 report');
+    await expect(panel.getByRole('link', { name: 'Open full page' })).toHaveAttribute(
+      'href',
+      /\/staff\/moderation\/cases\//,
+    );
+    // Escape closes it, and the list stays where it was.
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
   });
 
   test('the moderator decides the case with an action and a note', async ({ browser }) => {
