@@ -483,7 +483,7 @@ update public.feature_flags set is_enabled = true where key = 'adults_only';
 -- Social sign-in and passkeys stay off locally and in CI too (SOCIAL-1): the live switches turn
 -- social_login, social_login_google and passkey_login on (migration …101101), but the older tests
 -- expect the March state with no provider or passkey buttons. e2e/ways-to-log-in.spec.ts switches
--- them on for itself. "Email me a code" (email_code_login, on from migration …101058, SOCIAL-2)
+-- them on for itself. "Email me a code" (email_code_login, on from migration …101103, SOCIAL-2)
 -- stays off too, so the older log-in tests keep the one "Email me a log-in link" button;
 -- e2e/log-in-code.spec.ts switches it on for itself.
 update public.feature_flags set is_enabled = false
