@@ -35,7 +35,7 @@ on conflict (key) do nothing;
 /* ---------- Google, Microsoft and passkeys go live ---------- */
 
 -- Robert set up the Google client and Supabase's Google provider on 12 Dec 2026, 06:58 UTC, and
--- passkeys (relying party ghemotoc.tech) at 07:08 UTC, and the Microsoft Entra app (personal and
+-- passkeys (relying party: the site's own domain) at 07:08 UTC, and the Microsoft Entra app (personal and
 -- work accounts) with Supabase's Azure provider at 07:26 UTC.
 update public.feature_flags
 set is_enabled = true, updated_at = now()
