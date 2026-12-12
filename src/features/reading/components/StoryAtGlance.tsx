@@ -1,7 +1,10 @@
 /**
  * StoryAtGlance: the story page's left column under the cover (NEWLOOK-5a; board B01 `.scols
- * .left`): the numbers as a label and value list (Chapters, Reads, Likes, Updates), then three
+ * .left`): the numbers as a label and value list (Chapters, Words, Reads, Likes, Updates), then three
  * small links, Share in the link colour and Report and Block in the meta colour.
+ * Words follows Chapters (V85, Robert, 12 Dec 2026; board B01): the published chapters' words,
+ * written the language's way ("32,400", "32.400"), left out while a chapter has no count yet so
+ * the total is never too small (publishedWordTotal).
  *
  * "Readers" on the board counts people; the platform keeps daily read totals only, never who read
  * (architecture 1.6, `chapter_reads`), so the row says Reads (docs/board-fixes.md, "B01 numbers").
@@ -9,7 +12,8 @@
  * date when there is no rhythm. A classic says "In the library 43 of 495" in place of Chapters and
  * "Source Gutenberg" in place of Updates (board B21). Block is the writer's, for a signed-in reader of someone else's
  * story; a classic's author has no account to block.
- * Who shows it: StoryPage. What it calls: StoryShareButton, ReportButton, BlockDialog.
+ * Who shows it: StoryPage. What it calls: StoryShareButton, ReportButton, BlockDialog and
+ * publishedWordTotal (lib/storyPageNumbers.ts).
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -25,6 +29,7 @@ import type { StoryPageData } from '../api/storyPage';
 import { useMissingParts } from '../hooks/useMissingParts';
 import { classicSourceShortName } from '../lib/classicCredit';
 import { sharedStoryOf } from '../lib/sharedStoryOf';
+import { publishedWordTotal } from '../lib/storyPageNumbers';
 import { updateWeekday } from '../lib/updateRhythm';
 
 /** One row of the list (kit `.dl`): the label in the meta type, the value semibold on the right. */
@@ -110,19 +115,24 @@ function GlanceNumbers({ story }: { story: StoryPageData }) {
   const published = story.chapters.filter((chapter) => chapter.status === 'published').length;
   const updates = useUpdatesRow(story);
   const classic = useClassicRows(story);
-  // A writer's story: Chapters, Reads, Likes and Updates; a classic: In the library, Reads,
-  // Likes and Source (board B21).
+  // A writer's story: Chapters, Words, Reads, Likes and Updates; a classic: In the library,
+  // Words, Reads, Likes and Source (boards B01 and B21).
   const first = classic?.first ?? {
     label: t('storyPage.chaptersHeading', unitContext(chapterUnitOf(story.categorySlug))),
     value: whole.format(published),
   };
   const last = classic === null ? updates : classic.last;
+  // V85 (board B01): Words after Chapters, a classic's counted from its loaded text too.
+  const words = publishedWordTotal(story);
   return (
     // A dl has no role a name can sit on, so a named group holds it ("Story numbers"); a role on
     // the dl itself would break its terms and values for screen readers (axe `dlitem`).
     <div role="group" aria-label={t('storyPage.statsLabel')}>
       <dl className="m-0 grid">
         <GlanceRow label={first.label} value={first.value} />
+        {words !== null && (
+          <GlanceRow label={t('storyPage.wordsLabel')} value={whole.format(words)} />
+        )}
         <GlanceRow label={t('storyPage.readsLabel')} value={whole.format(story.stats.reads)} />
         <GlanceRow label={t('storyPage.likesLabel')} value={whole.format(story.stats.likes)} />
         {last !== null && <GlanceRow label={last.label} value={last.value} />}

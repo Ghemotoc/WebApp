@@ -1,6 +1,8 @@
 /**
  * The chapter reader's ad slot (story S1-E4-01b; S1-E4-01 criterion: "the banner slot sits only
- * below the chapter text, never inside it"; S1-E12-01, filled by page_ads() since SPONSORS-a1).
+ * below the chapter text, never inside it"; S1-E12-01, filled by page_ads() since SPONSORS-a1),
+ * the line under the title, and the chapter's words in the bar and the next chapter's at the end
+ * (V85, Robert, 12 Dec 2026; boards B04 and B05).
  */
 import { screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
@@ -10,6 +12,7 @@ import type { PageAdSlot } from '@/schemas/ads';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 import type { ReaderChapter } from '../api/chapter';
+import type { StoryPageChapter, StoryPageData } from '../api/storyPage';
 
 import { ChapterReaderPage } from './ChapterReaderPage';
 
@@ -106,6 +109,11 @@ const untranslatedChapter: ReaderChapter = {
 
 /** What page_ads() answers for the chapter page in each test. */
 let slots: PageAdSlot[] = [];
+/** What get_story_page() answers in each test: nothing (still loading) unless a test sets it. */
+let storyPage: StoryPageData | null = null;
+vi.mock('../hooks/useStoryPage', () => ({
+  useStoryPage: () => ({ story: storyPage, isLoaded: storyPage !== null, loadFailed: false }),
+}));
 vi.mock('../hooks/useChapter', () => ({
   useChapter: () => ({ chapter, isLoaded: true, loadFailed: false }),
 }));
@@ -237,5 +245,88 @@ describe('the line under the title (board B02, NEWLOOK-5b; Q10; AUDIT-4)', () =>
     };
     renderReader();
     expect(document.querySelector('#chapter-title + p')).toBeNull();
+  });
+});
+
+/** One chapter of the story page's list, with its published words. */
+function listedChapter(code: string, number: number, wordCount: number): StoryPageChapter {
+  return {
+    code,
+    number,
+    kind: 'chapter',
+    kindNumber: number,
+    title: number === 1 ? 'Caietele bunicii' : 'Furtuna',
+    status: 'published',
+    publishedAt: '2026-10-09T09:00:00Z',
+    editedAt: null,
+    wordCount,
+    isTranslated: true,
+  };
+}
+
+/** The story page for the published chapter's story: two chapters of 2,140 and 2,480 words. */
+const storyWithWords: StoryPageData = {
+  id: '7d1c5e4a-0000-4000-a000-000000000009',
+  slug: 'statia-meteo',
+  title: 'Stația meteo',
+  blurb: 'x',
+  languageCode: 'ro',
+  categorySlug: 'fiction',
+  tags: [],
+  completionStatus: 'ongoing',
+  lastChapterNumber: 2,
+  nextChapter: null,
+  commentsEnabled: true,
+  commentsPausedUntil: null,
+  coverKind: 'automatic',
+  drawnCover: null,
+  writer: { displayName: 'Lia Scrie', handle: 'lia', bio: '', classicAuthor: null },
+  firstPublishedAt: '2026-10-09T09:00:00Z',
+  lastChapterPublishedAt: '2026-10-09T09:00:00Z',
+  isOwner: false,
+  isPublic: true,
+  appOnly: false,
+  unavailableHere: false,
+  chapters: [listedChapter('abcdefgh', 1, 2140), listedChapter('ijklmnop', 2, 2480)],
+  editions: [],
+  edition: null,
+  stats: { reads: 0, likes: 0, comments: 0 },
+  labels: {
+    rating: 'all_ages',
+    isFanFiction: false,
+    isParody: false,
+    dealsWithAbuseOrCoercion: false,
+    contentNote: '',
+    aiDisclosure: 'no_ai',
+    aiUndisclosedLabelled: false,
+  },
+};
+
+describe('the chapter words (V85; boards B04 and B05)', () => {
+  beforeEach(() => {
+    slots = [];
+    chapter = publishedChapter;
+  });
+
+  it('puts the chapter words between its place and the minutes in the bar', () => {
+    storyPage = storyWithWords;
+    renderReader();
+    expect(screen.getByTestId('chapter-bar-meta')).toHaveTextContent(
+      'Chapter 1 of 2 · 2,140 words · 3 min left',
+    );
+    storyPage = null;
+  });
+
+  it('leaves the words out of the bar while the story page loads', () => {
+    storyPage = null;
+    renderReader();
+    expect(screen.getByTestId('chapter-bar-meta')).not.toHaveTextContent('words');
+  });
+
+  it('adds the next chapter words to the line over the end row', () => {
+    storyPage = storyWithWords;
+    renderReader();
+    expect(screen.getByText(/2,480 words · 13 min/)).toBeInTheDocument();
+    storyPage = null;
   });
 });

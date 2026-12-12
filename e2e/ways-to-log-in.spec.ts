@@ -42,7 +42,7 @@ const madeAddresses: string[] = [];
 function setFlags(isOn: boolean) {
   runSql(
     // social_login alone shows no button since SOCIAL-1: each provider has its own switch too.
-    `update public.feature_flags set is_enabled = ${isOn} where key in ('social_login', 'passkey_login', 'social_login_google', 'social_login_microsoft', 'social_login_apple');`,
+    `update public.feature_flags set is_enabled = ${isOn} where key in ('social_login', 'passkey_login', 'social_login_google', 'social_login_microsoft', 'social_login_apple', 'social_login_discord');`,
   );
 }
 
@@ -179,9 +179,8 @@ test.describe('ways to log in', () => {
   }) => {
     setFlags(true);
     await openSignedOut(page, `/join/${workingInvite}`);
-    await expect(
-      page.getByText('They only replace your password.', { exact: false }),
-    ).toBeVisible();
+    // The age line under the providers (Robert, 12 Dec 2026): the date of birth is still asked.
+    await expect(page.getByText('We’ll still ask you to confirm the date of birth.')).toBeVisible();
 
     // Nothing filled in: the form says what is missing and stays here.
     await page.getByRole('button', { name: 'Continue with Google' }).click();

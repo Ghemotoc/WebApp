@@ -2,18 +2,22 @@
  * chapterEndLine: the words of the line over the chapter's end row (boards B05 and B06 of the
  * website new look, kit `.endline`; NEWLOOK-5b).
  *
- * B05, with a next chapter out: "Next: chapter 15, The lamp room" over "New today · 12 min".
+ * B05, with a next chapter out: "Next: chapter 15, The lamp room" over "New today · 2,480 words ·
+ * 12 min" (the words since V85, Robert, 12 Dec 2026).
  * B06, after the chapter the writer marked as the last: "That's the end of the story" over
  * "Completed · 9 chapters". The latest chapter so far (B02) has no line.
  * The next chapter's minutes are worked out as get_chapter() does (200 words a minute, at least
  * one), from the story page's chapter list, so the line needs no extra request.
- * Who uses it: ChapterEndLine. What it calls: formatLocalShortDate and localFieldsFor.
+ * Who uses it: ChapterEndLine. What it calls: formatLocalShortDate, localFieldsFor and
+ * wordCountText (storyWords.ts).
  */
 import type { TFunction } from 'i18next';
 
 import { formatLocalShortDate, localFieldsFor } from '@/lib/local-time';
 
 import type { StoryPageChapter } from '../api/storyPage';
+
+import { wordCountText } from './storyWords';
 
 /** Words a reader gets through in a minute, as get_chapter()'s minutes_to_read counts them. */
 const WORDS_PER_MINUTE = 200;
@@ -52,24 +56,29 @@ export function publishedWords(
 }
 
 /**
- * The meta words under "Next: chapter 15, The lamp room": when it came out and its minutes.
+ * The meta words under "Next: chapter 15, The lamp room": when it came out, its words (V85,
+ * board B05) and its minutes.
  *
  * @param next - the next chapter in the story page's list
  * @param language - the interface language
  * @param now - the moment to count from
  * @param t - the reading translations
- * @returns the parts, joined with " · " by the caller (the first one bold when it is "New today")
+ * @returns the parts, joined with " · " by the caller (the first one bold when it is "New today");
+ *   words is null when the chapter has no count
  */
 export function nextChapterFacts(
   next: StoryPageChapter,
   language: string,
   now: Date,
   t: TFunction<'reading'>,
-): { when: string | null; isNew: boolean; minutes: string } {
+): { when: string | null; isNew: boolean; words: string | null; minutes: string } {
   const when = publishedWords(next.publishedAt, language, now, t);
+  // V85: the words from the published text, written the language's way ("2,480", "2.480").
+  const hasWords = next.wordCount !== null && next.wordCount > 0;
   return {
     when,
     isNew: when === t('reader.endLine.newToday'),
+    words: hasWords ? wordCountText(t, next.wordCount ?? 0, language) : null,
     minutes: t('reader.endLine.minutes', { count: minutesForWords(next.wordCount) }),
   };
 }

@@ -483,7 +483,14 @@ update public.feature_flags set is_enabled = true where key = 'adults_only';
 -- Social sign-in and passkeys stay off locally and in CI too (SOCIAL-1): the live switches turn
 -- social_login, social_login_google and passkey_login on (migration …101101), but the older tests
 -- expect the March state with no provider or passkey buttons. e2e/ways-to-log-in.spec.ts switches
--- them on for itself.
+-- them on for itself. "Email me a code" (email_code_login, on from migration …101108, SOCIAL-2)
+-- stays off too, so the older log-in tests keep the one "Email me a log-in link" button;
+-- e2e/log-in-code.spec.ts switches it on for itself.
 update public.feature_flags set is_enabled = false
 where key in ('social_login', 'social_login_google', 'social_login_microsoft', 'social_login_apple',
-              'passkey_login');
+              'social_login_discord', 'passkey_login', 'email_code_login');
+-- The Didit age check stays off locally and in CI too (DIDIT-LIVE): the live switch turns
+-- didit_live on (migration …101109), but local runs have no Didit keys, and the tests that check
+-- the age-check countries (486, e2e/birth-date.spec.ts) start from the closed state and switch it
+-- on for themselves.
+update public.feature_flags set is_enabled = false where key = 'didit_live';
