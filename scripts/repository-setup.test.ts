@@ -39,14 +39,18 @@ describe('repository setup', () => {
     }
   });
 
-  it('loads the bulk classics only when a person presses Run and types LOAD (Robert, 26 Nov 2026)', () => {
+  it('loads the bulk classics only when a person presses Run and types LOAD, ATLAS or REPORT (Robert, 26 Nov 2026)', () => {
     // The load writes to a real database, so it must never start on a push or a pull request.
+    // ATLAS (fill classics' Story Atlases) and REPORT (list classics with no source) are typed the
+    // same way; any other word stops the run (CLASSICS, 12 Dec 2026).
     const workflow = readRepositoryFile('.github/workflows/load-classics.yml');
     const triggers = workflow.slice(workflow.indexOf('\non:'), workflow.indexOf('\npermissions:'));
 
     expect(triggers).toContain('workflow_dispatch:');
     expect(triggers).not.toMatch(/\b(push|pull_request|schedule):/);
-    expect(workflow).toContain('if [ "$CONFIRM" != "LOAD" ]; then');
+    expect(workflow).toContain(
+      'if [ "$CONFIRM" != "LOAD" ] && [ "$CONFIRM" != "ATLAS" ] && [ "$CONFIRM" != "REPORT" ]; then',
+    );
     expect(workflow).toContain('ON_ERROR_STOP=1');
   });
 
