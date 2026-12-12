@@ -37540,6 +37540,7 @@ ALTER FUNCTION "public"."link_card_writer_name"("handle" "text", "pen_name" "tex
 COMMENT ON FUNCTION "public"."link_card_writer_name"("handle" "text", "pen_name" "text") IS 'How a link card names a member: the pen name, else @username (LINKCARDS-FIT, canvas Version 94).';
 
 
+
 CREATE OR REPLACE FUNCTION "public"."list_default_sort"("list_kind" "text") RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
