@@ -22,11 +22,15 @@ import type { Json } from '@/lib/database.types';
 
 import { signUpData, type SignUpContext, type SignUpDataAnswers } from './signUp';
 
-/** The providers, in Supabase Auth's names: 'azure' is Microsoft (personal and work accounts). */
-export type SocialProvider = 'google' | 'apple' | 'azure';
+/**
+ * The providers, in Supabase Auth's names: 'azure' is Microsoft (personal and work accounts).
+ * Discord joined on 12 Dec 2026 (Robert, SOCIAL-2; Facebook was asked for, then dropped at 07:19
+ * UTC); its switch stays off until the Privacy notice names it (LEGAL, 12 Dec 2026).
+ */
+export type SocialProvider = 'google' | 'apple' | 'azure' | 'discord';
 
 /** The providers in the order the boards show them. */
-export const socialProviders: SocialProvider[] = ['google', 'apple', 'azure'];
+export const socialProviders: SocialProvider[] = ['google', 'apple', 'azure', 'discord'];
 
 /**
  * Each provider's own switch (SOCIAL-1, Robert, 12 Dec 2026: Google, Microsoft and passkeys go
@@ -37,6 +41,7 @@ export const providerFlagOf: Record<SocialProvider, string> = {
   google: 'social_login_google',
   apple: 'social_login_apple',
   azure: 'social_login_microsoft',
+  discord: 'social_login_discord',
 };
 
 /**
@@ -86,6 +91,8 @@ export function socialReturnAddress(mode?: SocialReturnMode): string {
 /**
  * What each provider is asked for: only the email, never contacts or a profile picture.
  * Microsoft needs "email" asked for by name; Google and Apple send it with the default scopes.
+ * Supabase's default for Discord, "identify email", is already the least LEGAL allows (12 Dec
+ * 2026), and it goes through Supabase's plain redirect: no Discord script ever loads here.
  *
  * @param provider - the provider
  * @returns the scopes, or undefined for the default
