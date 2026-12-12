@@ -12,15 +12,17 @@ test('the home page carries its description, canonical link and share tags for s
   request,
 }) => {
   const html = await (await request.get('/')).text();
-  // No search fields in the seed: the introduction stands in for the description.
-  expect(html).toMatch(
-    /<meta name="description" content="Publică povești, poezii și eseuri[^"]*">/,
+  // The seed's search description (HEADLINE-1, canvas Version 57).
+  expect(html).toContain(
+    '<meta name="description" content="Citește mai mult. Scrie mai mult. Discută cu lumea. Povești gratuite, de la clasici la scriitori noi.">',
   );
   // LOCALISE-1: the address without a place is read at the visitor's place, and the canonical link
   // names that place, with one alternate per open language of each open market.
   expect(html).toMatch(/<link rel="canonical" href="http:\/\/[^"]+\/ro\/ro">/);
   expect(html).toMatch(/<link rel="alternate" hreflang="en-RO" href="http:\/\/[^"]+\/ro\/en">/);
-  expect(html).toContain('<meta property="og:title" content="Scrie povești. Fii citit.">');
+  expect(html).toContain(
+    '<meta property="og:title" content="Citește mai mult. Scrie mai mult. Discută cu lumea.">',
+  );
   expect(html).toContain('<title data-page-head');
 });
 

@@ -13,15 +13,16 @@
  *   the width and, zoomed in, scrolls inside its own region while the page doesn't (S1-E17-15);
  * - a card dragged to an empty spot keeps its place, Arrange for me puts it back, and a card
  *   dropped on another opens Add a relationship with both picked (G10b2);
- * - "Add a relationship" in the top bar of another Atlas page opens this page with the form open,
- *   and the page is called Relationships (CALM-9a);
+ * - "Add a relationship" at the head of this page is its one main button and opens the dialog of
+ *   board E24 over the map and the tree alike, and ?add=1 opens it at once (NEWLOOK-8b, boards
+ *   E25 and E26); the page is called Relationships (CALM-9a);
  * - the family tree opens on a character with a family and puts generations top to bottom with
  *   partners side by side, "Include turned or made" counts makers, "Whose tree" picks any
  *   character, the characters with no family links are named, and Generations says it in words
  *   (S1-E17-16; story 6.7, board E26); on a phone the tree scrolls sideways inside its box,
  *   opened on the chosen character, with the swipe line once;
  * - a character's gender picks the family word (mother, son), told from the child on the child's
- *   own sheet, and the tree's "Add a relationship" opens the same dialog as a sheet: a double
+ *   own sheet, and "Add a relationship" over the tree opens the same dialog as a sheet: a double
  *   click saves once, the same relationship again is refused, and a long name stays in its box
  *   (GAPS-3 and its break test, 10 Nov 2026; story 6.7);
  * - the page passes axe, doesn't scroll sideways and draws no doodle at 390, 768 and
@@ -119,12 +120,11 @@ async function openAs(
 }
 
 /**
- * Opens the Relationships card on a character's sheet: every card but Basics folds shut on a
- * fresh sheet (CALM-9, board E23). Does nothing when it is open already.
+ * Waits for the Relationships group on a character's sheet: every group is open on the new-look
+ * sheet (board E23, NEWLOOK-8a).
  */
 async function openRelationshipsCard(page: Page) {
-  const button = page.getByRole('button', { name: /^Relationships/ });
-  if ((await button.getAttribute('aria-expanded')) === 'false') await button.click();
+  await expect(page.getByRole('region', { name: 'Relationships', exact: true })).toBeVisible();
 }
 
 /** Opens "Add a relationship" over a character's sheet (story 6.5) and returns the dialog. */
@@ -136,11 +136,15 @@ async function openAddDialog(page: Page) {
   return dialog;
 }
 
-/** "Add a relationship" at the foot of the Relationships page's Map view (story 6.6, board E25). */
-async function openAddForm(page: Page) {
-  const form = page.getByRole('region', { name: 'Add a relationship', exact: true });
-  await expect(form).toBeVisible();
-  return form;
+/**
+ * Opens "Add a relationship" from the head of the Relationships page (boards E25 and E26,
+ * NEWLOOK-8b) and returns the dialog, over the Map and the Family tree alike.
+ */
+async function openAddOnConnections(page: Page) {
+  await page.getByRole('button', { name: 'Add a relationship' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Add a relationship' });
+  await expect(dialog).toBeVisible();
+  return dialog;
 }
 
 /** Switches the Relationships page to one of its two views: Map or Family tree. */
@@ -158,19 +162,18 @@ interface NewLink {
 }
 
 /**
- * Fills in and sends the "Add a relationship" form at the foot of the Relationships page's Map
- * view; from the Family tree it goes to the Map for it and comes back.
+ * Fills in and sends "Add a relationship" from the head of the Relationships page, then closes
+ * the dialog; the view underneath (Map or Family tree) stays as it was.
  */
 async function addOnConnections(page: Page, { from, kind, to }: NewLink) {
-  const wasOnTree = await page.getByRole('radio', { name: 'Family tree', exact: true }).isChecked();
-  if (wasOnTree) await showView(page, 'Map');
-  const form = await openAddForm(page);
-  await form.getByLabel('Character', { exact: true }).selectOption({ label: from });
-  await form.getByLabel('Relationship', { exact: true }).selectOption({ label: kind });
-  await form.getByLabel('Other character', { exact: true }).selectOption({ label: to });
-  await form.getByRole('button', { name: 'Add relationship' }).click();
-  await expect(form.getByText('Relationship added.')).toBeVisible();
-  if (wasOnTree) await showView(page, 'Family tree');
+  const dialog = await openAddOnConnections(page);
+  await dialog.getByLabel('Character', { exact: true }).selectOption({ label: from });
+  await dialog.getByLabel('Relationship', { exact: true }).selectOption({ label: kind });
+  await dialog.getByLabel('Other character', { exact: true }).selectOption({ label: to });
+  await dialog.getByRole('button', { name: 'Add relationship' }).click();
+  await expect(dialog.getByText('Relationship added.')).toBeVisible();
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  await expect(dialog).toBeHidden();
 }
 
 test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
@@ -189,10 +192,10 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     await expect(section.getByText('No relationships yet.')).toBeVisible();
     // Add a relationship opens a dialog over the sheet (story 6.5, board E24).
     const dialog = await openAddDialog(page);
-    // The first character is the sheet's own, alone in its drop-down.
-    await expect(dialog.getByLabel('Character', { exact: true }).locator('option')).toHaveText([
+    // The first character is the sheet's own, read-only with its face (board E24).
+    await expect(dialog.getByRole('group', { name: 'Character', exact: true })).toContainText(
       'Ana',
-    ]);
+    );
     // One Relationship drop-down: the twelve kinds, Cousin of and Custom.
     const kinds = dialog.getByLabel('Relationship', { exact: true });
     await expect(kinds.locator('option')).toHaveText([
@@ -234,8 +237,8 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
       section.getByText('Ana is the parent of Vali', { exact: true }).first(),
     ).toBeVisible();
     await expect(section.getByText('Raised him alone.')).toBeVisible();
-    // The top bar's Add a relationship opens the same dialog here; Esc closes it.
-    await page.getByRole('link', { name: 'Add a relationship' }).click();
+    // ?add=relationship (the First steps link, NEWLOOK-8a) opens the same dialog here; Esc closes it.
+    await page.goto(`${page.url().split('?')[0]}?add=relationship`);
     await expect(page.getByRole('dialog', { name: 'Add a relationship' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog', { name: 'Add a relationship' })).toBeHidden();
@@ -251,20 +254,28 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     await page.context().close();
   });
 
-  test('Add a relationship in the top bar brings the form at the foot of the Relationships page', async ({
+  test('Add a relationship at the head of the Relationships page opens the dialog over both views', async ({
     browser,
   }) => {
-    const page = await openAs(browser, 'adult_writer', `${planAddress}/characters`);
-    await page.getByRole('link', { name: 'Add a relationship' }).click();
+    const page = await openAs(browser, 'adult_writer', `${planAddress}/connections`);
     await expect(page.getByRole('heading', { name: 'Relationships', level: 1 })).toBeVisible();
-    // The form takes the focus on its first picker, and ?add=1 leaves the address.
-    const form = page.getByRole('region', { name: 'Add a relationship', exact: true });
-    await expect(form.getByLabel('Character', { exact: true })).toBeFocused();
+    // The head's main button opens the dialog of board E24; the map has no form at its foot.
+    const dialog = await openAddOnConnections(page);
+    await expect(dialog.getByLabel('Character', { exact: true })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Add a relationship', exact: true })).toHaveCount(
+      0,
+    );
+    await dialog.getByRole('button', { name: 'Close' }).click();
+    await expect(dialog).toBeHidden();
+    // The same button over the Family tree (board E26), the tree's only "Add a relationship".
+    await showView(page, 'Family tree');
+    await expect(page.getByRole('button', { name: 'Add a relationship' })).toHaveCount(1);
+    await openAddOnConnections(page);
+    await dialog.getByRole('button', { name: 'Close' }).click();
+    // At a glance's "First steps" link (?add=1) opens it at once, and ?add=1 leaves the address.
+    await page.goto(`${planAddress}/connections?add=1`);
+    await expect(dialog).toBeVisible();
     await expect(page).toHaveURL(/\/connections$/);
-    // The bar keeps the button on this page too (board E25); a second press works again.
-    await page.locator('body').click({ position: { x: 5, y: 5 } });
-    await page.getByRole('link', { name: 'Add a relationship' }).click();
-    await expect(form.getByLabel('Character', { exact: true })).toBeFocused();
     await page.context().close();
   });
 
@@ -511,7 +522,7 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     browser,
   }) => {
     const page = await openAs(browser, 'adult_writer', `${planAddress}/connections?view=list`);
-    const form = await openAddForm(page);
+    const form = await openAddOnConnections(page);
     const list = page.getByRole('region', { name: 'Relationships', exact: true });
     // A second cousin once removed (G10b: first to third cousins, up to three times removed).
     await form.getByLabel('Character', { exact: true }).selectOption({ label: 'Mara' });
@@ -537,6 +548,7 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
       .fill('goddaughter of');
     await form.getByRole('button', { name: 'Add relationship' }).click();
     await expect(list.getByText('Ana: godmother of Mara', { exact: true }).first()).toBeVisible();
+    await form.getByRole('button', { name: 'Close' }).click();
     // In Ana's tree, the younger cousin sits a generation below Mara; Mara joins the top row.
     await showView(page, 'Family tree');
     await expect(
@@ -563,16 +575,16 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     await dialog.getByLabel('Relationship', { exact: true }).selectOption({ label: 'Sibling of' });
     await dialog.getByLabel('Other character', { exact: true }).selectOption({ label: 'Ana' });
     await dialog.getByRole('button', { name: 'Add relationship' }).click();
-    await expect(dialog.getByText('This clashes with a relationship already here')).toBeVisible();
-    await expect(dialog.getByText(/Already here: “Ana is the parent of Vali”/)).toBeVisible();
+    await expect(dialog.getByText('This clashes with one already there')).toBeVisible();
+    await expect(dialog.getByText(/Already there: “Ana is the parent of Vali”/)).toBeVisible();
     // Go back closes the warning and saves nothing.
     await dialog.getByRole('button', { name: 'Go back' }).click();
     await expect(dialog.getByLabel('Relationship', { exact: true })).toBeFocused();
     await expect(section.getByText('Vali is the sibling of Ana', { exact: true })).toHaveCount(0);
-    // Never a block: Save anyway keeps it, with the note on how both are true.
+    // Never a block: Save anyway keeps it, with the note (above the warning) on how both are true.
     await dialog.getByRole('button', { name: 'Add relationship' }).click();
     await dialog
-      .getByRole('textbox', { name: 'How both are true (optional)' })
+      .getByRole('textbox', { name: 'Note (optional)' })
       .fill('A spell swapped their ages.');
     await dialog.getByRole('button', { name: 'Save anyway' }).click();
     await expect(dialog.getByText('Relationship added.')).toBeVisible();
@@ -612,7 +624,8 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
         .getByText('Vali is the son of Ana', { exact: true })
         .first(),
     ).toBeVisible();
-    // The tree's one main button opens the same dialog as a sheet (story 6.7, board E26). Reduced
+    // The head's main button opens the same dialog over the tree as on a sheet (story 6.7, boards
+    // E24 and E26, NEWLOOK-8b). Reduced
     // motion, as checkScreen does, so axe measures the settled page and not one still fading in.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`${planAddress}/connections?view=tree`);

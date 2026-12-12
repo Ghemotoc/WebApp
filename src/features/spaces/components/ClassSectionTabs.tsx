@@ -2,11 +2,12 @@
  * ClassSectionTabs: "Class" and "Stories 6", the two sections of a class space (bundle BOOKS-8;
  * boards G03-Class and G04-ClassStories, user stories 8.3 and 8.4). The teacher also gets "Class
  * points", "Certificates" and "Members" (BOOKS-8 part 8b; boards G08 and G09, user story 8.8:
- * "only the teacher sees the last three"). The track scrolls sideways on a narrow phone.
+ * "only the teacher sees the last three"). The chips wrap onto a second line on a narrow phone.
  *
  * Who shows it: ClassSpaceContent (/spaces/:slug) and ClassStoriesPage (/spaces/:slug/stories).
- * What it shows: a small track of two links; the page on screen sits on the solid bubble in bold
- * and carries aria-current="page", so it shows by shape and weight, not colour alone (WCAG 1.4.1).
+ * What it shows (NEWLOOK-10): a row of chips, each a link; the page on screen is the selected
+ * chip (Revolver, white words, bold) and carries aria-current="page", the others quiet chips with
+ * the control edge, so it shows by fill and weight, not colour alone (WCAG 1.4.1).
  * What it calls: useClassSpaceStories → class_space_stories(), for the number of stories.
  */
 import { NavLink } from 'react-router';
@@ -15,16 +16,17 @@ import { useClassSpaceStories } from '../hooks/useClassStories';
 import { useSpacesTranslation } from '../registerSpacesTranslations';
 
 /**
- * The classes for one link: 40 px tall inside the track, the current page solid and bold.
+ * The classes for one link: a 36 px chip with the 12 px corner and a 44 px touch area (boards
+ * G03 and G08), the current page selected.
  *
  * @param state.isActive - true for the page on screen
  * @returns the link's classes
  */
 function tabClasses({ isActive }: { isActive: boolean }): string {
   const shared =
-    'inline-flex min-h-10 min-w-11 items-center justify-center rounded-full px-4 type-body whitespace-nowrap no-underline';
-  if (isActive) return `${shared} bg-surface-solid font-semibold text-ink-heading shadow-card`;
-  return `${shared} font-normal text-ink hover:text-ink-heading`;
+    "relative inline-flex h-9 items-center justify-center rounded-field border px-4 type-label whitespace-nowrap no-underline after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']";
+  if (isActive) return `${shared} border-chip-on bg-chip-on font-semibold text-chip-on-text`;
+  return `${shared} button-glass font-normal text-ink-heading`;
 }
 
 /**
@@ -67,8 +69,8 @@ export function ClassSectionTabs({
   const stories = useClassSpaceStories(slug);
   const count = stories.data?.length ?? 0;
   return (
-    <nav aria-label={t('classPage.sections')} className="max-w-full overflow-x-auto">
-      <ul className="m-0 inline-flex list-none gap-1 rounded-full bg-tint p-1">
+    <nav aria-label={t('classPage.sections')} className="max-w-full">
+      <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
         {sectionsFor(slug, isTeacher).map((section) => (
           <li key={section.to} className="flex">
             <NavLink to={section.to} end className={tabClasses}>

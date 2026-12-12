@@ -2,14 +2,13 @@
  * HubWeek: "This week" in the Writers' hub's side column (bundle GAPS-12b; board WritersHub,
  * "Your week", named without the possessive: copy rule, 9 Nov 2026).
  *
- * Four numbers for the last 7 days, side by side: chapters posted, reads, comments and new
- * followers (user story 1.3, board A03-WritersHub). A number
- * that comes from fewer than 5 people reads "fewer than 5", as on the dashboard (S1-E3-07
- * criterion 2). "Every number" opens the full statistics on /write.
- * HUBMATCH-3 (Robert, 28 Nov 2026): the board's labels (Chapters posted, New reads, Comments,
- * Followers), new followers shown as "+9", and a small line under the chapters ("in the last 7
- * days"). The board's other lines ("across 6 chapters", "18 on paragraphs", "147 in all") need
- * counts my_week_numbers() doesn't give yet, so they are a follow-up with their own migration.
+ * Four numbers for the last 7 days, two by two in a box, each a number over its words as board A03
+ * of the website new look draws them: chapters posted, new reads, notes ("38 notes, 18 on
+ * paragraphs": readers' comments, and those left on a paragraph) and followers ("+9 followers, 147
+ * in total": new followers, then everyone who follows). A number that comes from fewer than 5
+ * people reads "fewer than 5", as on the dashboard (S1-E3-07 criterion 2). "Every number" opens
+ * the full statistics on /write. NEWLOOK-3c added the paragraph and total counts and dropped the
+ * "in the last 7 days" line the old board had (board A03 has none).
  * Who shows it: WritersHubPage. What it calls: useHubWeek → my_week_numbers();
  * formatShownCount from the writing feature, so both screens write numbers the same way.
  */
@@ -23,16 +22,50 @@ import type { HubWeek as HubWeekNumbers } from '../api/hubWeek';
 import { useHubWeek } from '../hooks/useHubWeek';
 import { useHubTranslation } from '../registerHubTranslations';
 
+/** The four rows. */
+type WeekRowKey = 'chapters' | 'reads' | 'comments' | 'followers';
+
 /** The rows, in the board's order: the locale key and the number each one shows. */
 const weekRows: {
-  key: 'chapters' | 'reads' | 'comments' | 'followers';
-  field: keyof HubWeekNumbers;
+  key: WeekRowKey;
+  field: 'chaptersPosted' | 'reads' | 'comments' | 'followers';
 }[] = [
   { key: 'chapters', field: 'chaptersPosted' },
   { key: 'reads', field: 'reads' },
   { key: 'comments', field: 'comments' },
   { key: 'followers', field: 'followers' },
 ];
+
+/**
+ * The words under one number. Notes and followers carry a second count after a comma when
+ * there is one ("notes, 18 on paragraphs", "followers, 147 in total"); a second count of 0 is
+ * left out, and one from fewer than 5 people reads "fewer than 5".
+ *
+ * @param key - which row
+ * @param week - the numbers
+ * @param words - the translated pieces: t, and "fewer than 5" in the reader's language
+ * @returns the words
+ */
+function weekWords(
+  key: WeekRowKey,
+  week: HubWeekNumbers,
+  words: {
+    t: (key: string, values?: Record<string, string>) => string;
+    fewer: string;
+    language: string;
+  },
+): string {
+  // Step 1: the second count, if this row has one.
+  let second: number | null | undefined;
+  if (key === 'comments') second = week.paragraphComments;
+  if (key === 'followers') second = week.followersTotal;
+  // Step 2: rows without one, or with nothing to say, keep their plain words.
+  if (second === undefined || second === 0) return words.t(`hub.week.${key}`);
+  const shown = formatShownCount(second, words.language, words.fewer);
+  // Step 3: the words with the count in them.
+  if (key === 'comments') return words.t('hub.week.commentsOnParagraphs', { paragraphs: shown });
+  return words.t('hub.week.followersInTotal', { total: shown });
+}
 
 /**
  * Writes one number as the board does: new followers carry a plus sign ("+9"), because they are
@@ -50,9 +83,9 @@ function weekNumberText(key: string, shown: string, value: number | null): strin
 }
 
 /**
- * Renders the four numbers side by side, each with its label above (board A03-WritersHub: a
- * hairline on top, the label in meta, the number in the display font at 32/40). "Every number"
- * at the heading's right opens the full statistics on /write.
+ * Renders the four numbers two by two in a box (board A03 of the website new look, kit .lbox and
+ * .stats2: the number in Literata 28/34 over its label in meta). "Every number" at the heading's
+ * right opens the full statistics on /write.
  *
  * @returns the section
  */
@@ -61,9 +94,12 @@ export function HubWeek() {
   const { week, loadFailed } = useHubWeek();
   const fewerThanFive = t('hub.week.fewerThanFive');
   return (
-    <section aria-labelledby="hub-week" className="flex flex-col">
-      <div className="mb-3 flex items-start justify-between gap-4">
-        <h2 id="hub-week" className="m-0 type-heading">
+    <section
+      aria-labelledby="hub-week"
+      className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-6"
+    >
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 id="hub-week" className="m-0 type-subheading text-ink-heading">
           {t('hub.week.eyebrow')}
         </h2>
         <Link to="/write" className={buttonClassName({ variant: 'text' })}>
@@ -72,18 +108,21 @@ export function HubWeek() {
       </div>
       {loadFailed && <Notice tone="error">{t('hub.week.loadFailed')}</Notice>}
       {week !== null && (
-        <dl className="m-0 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <dl className="m-0 grid grid-cols-2 gap-4">
           {weekRows.map((row) => (
-            <div key={row.key} className="flex flex-col gap-1 border-t border-hairline py-4">
-              {/* Labels keep two lines' room, so the numbers line up when one label wraps. */}
-              <dt className="min-h-9 type-meta text-ink-muted">{t(`hub.week.${row.key}`)}</dt>
-              {/* A number in the display font; "fewer than 5" (a total from fewer than five
-                  people, kept hidden) reads as words, so it takes the label size instead. */}
+            <div key={row.key} className="flex flex-col gap-1">
+              {/* The label comes first for screen readers (a dt before its dd); order-first
+                  draws the number above it, as the board does. */}
+              <dt className="type-meta text-ink-muted">
+                {weekWords(row.key, week, { t, fewer: fewerThanFive, language: i18n.language })}
+              </dt>
+              {/* A number in Literata; "fewer than 5" (a total from fewer than five people, kept
+                  hidden) reads as words, so it takes the label size instead. */}
               <dd
                 className={
                   week[row.field] === null
-                    ? 'm-0 type-label text-ink-heading'
-                    : 'm-0 font-heading type-title text-ink-heading'
+                    ? 'order-first m-0 type-label text-ink-heading'
+                    : 'order-first m-0 font-heading type-h2 text-ink-heading'
                 }
               >
                 {weekNumberText(
@@ -92,11 +131,6 @@ export function HubWeek() {
                   week[row.field],
                 )}
               </dd>
-              {/* The small line under the number; only chapters has one until the other counts
-                  exist (see the header). */}
-              {row.key === 'chapters' && (
-                <dd className="m-0 type-meta text-ink-muted">{t('hub.week.chaptersLine')}</dd>
-              )}
             </div>
           ))}
         </dl>

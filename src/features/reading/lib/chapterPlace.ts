@@ -6,14 +6,14 @@
  * Why two forms: readers see "of 15" only once the writer has marked a chapter as the last
  * (Robert's decision card "A switch when publishing", 20 Nov 2026, 12:43 UTC); until then the
  * app doesn't know how many chapters the story will have, so it says the number only.
- * Who calls it: ChapterBar, ChapterReaderHeader, ChapterNavigation, ChapterEnd, AboutThisStory
- * and the story page's chapter meta line.
+ * Who calls it: ChapterBar, ChapterReaderHeader, ChapterNavigation, ChapterEnd and the story
+ * page's chapter meta line.
  * What it calls: chapterDayWording() in src/lib/local-time.ts for the day, and chapterHeading() in
  * src/lib/chapter-kinds.ts for a prologue's or an epilogue's name (CHAPTER-KINDS).
  */
 import type { TFunction } from 'i18next';
 
-import { chapterHeading } from '@/lib/chapter-kinds';
+import { chapterHeading, unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
 import { chapterDayWording } from '@/lib/local-time';
 
 import type { NextChapter, ReaderChapter } from '../api/chapter';
@@ -25,19 +25,25 @@ import type { NextChapter, ReaderChapter } from '../api/chapter';
  *
  * @param t - the reading namespace's translate function
  * @param chapter - the chapter's kind, its number among chapters and the marked last one's
+ * @param unit - "poem" in a Poetry story: "Poem 3 of 8" (board B19); "chapter" when left out
  * @returns the text
  */
 export function chapterPlaceText(
   t: TFunction<'reading'>,
   chapter: Pick<ReaderChapter, 'kind' | 'kindNumber' | 'lastKindNumber'>,
+  unit: ChapterUnit = 'chapter',
 ): string {
   // Step 1: a prologue, an epilogue and the rest are named, never numbered.
   if (chapter.kind !== 'chapter' || chapter.kindNumber === null) return chapterHeading(t, chapter);
   // Step 2: a chapter, with "of N" only once the writer marked the last one (CALM-6).
   if (chapter.lastKindNumber === null) {
-    return t('reader.kickerNumberOnly', { number: chapter.kindNumber });
+    return t('reader.kickerNumberOnly', { number: chapter.kindNumber, ...unitContext(unit) });
   }
-  return t('reader.kicker', { number: chapter.kindNumber, total: chapter.lastKindNumber });
+  return t('reader.kicker', {
+    number: chapter.kindNumber,
+    total: chapter.lastKindNumber,
+    ...unitContext(unit),
+  });
 }
 
 /**

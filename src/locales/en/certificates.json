@@ -17,7 +17,11 @@
     "logIn": "Get in",
     "listLabel": "Certificates",
     "contestPlace": "{{productName}} contest",
-    "code": "code {{code}}"
+    "code": "code {{code}}",
+    "howTitle": "How certificates work",
+    "howGiven": "Teachers and {{productName}} contests give them for programmes and contests taken part in.",
+    "howPrint": "Open one to choose the language, then print it or save a PDF.",
+    "howName": "The pen name prints, or the @username without one."
   },
   "page": {
     "documentTitle": "Certificate: {{programme}}",
@@ -33,31 +37,8 @@
   "name": {
     "title": "Name and language",
     "label": "Printed name",
-    "hint": "The pen name prints unless you add a real name. The real name is kept only with this class certificate, never on your profile.",
-    "save": "Save",
-    "saved": "Saved.",
-    "deletesOn": "The name is deleted on {{date}}. Save a copy before then.",
-    "deleted": "The class was archived more than 30 days ago, so the printed name was deleted. The certificate prints the pen name.",
-    "failures": {
-      "name_length": "Write the name in 80 characters or fewer.",
-      "name_deleted": "Printed names are deleted 30 days after the class is archived.",
-      "revoked": "This certificate was revoked.",
-      "missing": "We couldn’t find this certificate.",
-      "not_allowed": "Log in to change the certificate.",
-      "unreachable": "We couldn’t save the name. Try again.",
-      "teacher_only": "We couldn’t save the name. Try again.",
-      "not_member": "We couldn’t save the name. Try again.",
-      "result": "We couldn’t save the name. Try again.",
-      "programme": "We couldn’t save the name. Try again.",
-      "empty": "We couldn’t save the name. Try again.",
-      "archived": "We couldn’t save the name. Try again.",
-      "reason": "We couldn’t save the name. Try again.",
-      "look": "We couldn’t save the name. Try again.",
-      "crest": "We couldn’t save the name. Try again.",
-      "no_winners": "We couldn’t save the name. Try again.",
-      "readers_choice": "We couldn’t save the name. Try again.",
-      "competition_result": "We couldn’t save the name. Try again."
-    }
+    "rule": "The pen name prints, or the @username without one.",
+    "change": "Change the pen name"
   },
   "sheet": {
     "label": "Certificate",
@@ -94,8 +75,17 @@
     "givenInContest": "Given in a {{productName}} writing contest.",
     "signedByTeacher": "Signed by the teacher {{teacher}} on {{date}}.",
     "signedByProduct": "Signed by {{productName}} on {{date}}.",
-    "nameNote": "The pupil’s name doesn’t show here, to protect pupils.",
-    "revokedOn": "This certificate was withdrawn on {{date}}, so it is no longer valid."
+    "nameNote": "Only the pen name or @username shows here, to protect pupils.",
+    "revokedOn": "This certificate was withdrawn on {{date}}, so it is no longer valid.",
+    "cardTitle": "Check a code",
+    "codeHint": "Capitals and dashes don’t matter.",
+    "notePrivateTitle": "Pupils stay private",
+    "notePrivate": "Only a pen name or @username shows.",
+    "noteAccountTitle": "No account needed",
+    "noteAccount": "Anyone can check a code.",
+    "givenToSchool": "Given to {{name}} with {{className}}, {{school}}.",
+    "givenToClass": "Given to {{name}} with {{className}}.",
+    "givenToContest": "Given to {{name}} in a {{productName}} writing contest."
   },
   "class": {
     "documentTitle": "Certificates: {{name}}",
@@ -127,8 +117,6 @@
       "archived": "This class is archived, so it issues no more certificates.",
       "missing": "We couldn’t find this class.",
       "revoked": "This certificate was revoked.",
-      "name_deleted": "We couldn’t sign the certificates. Try again.",
-      "name_length": "We couldn’t sign the certificates. Try again.",
       "reason": "We couldn’t sign the certificates. Try again.",
       "unreachable": "We couldn’t sign the certificates. Try again.",
       "look": "Choose a colour and a pattern from the list.",
@@ -147,7 +135,16 @@
     "competitionNote": "Only pupils who entered are listed, with the published results; they can’t be changed here. Check the list, then sign.",
     "toSignLabel": "Certificates to sign",
     "secondCertificate": "a second certificate",
-    "code": "code {{code}}"
+    "code": "code {{code}}",
+    "export": {
+      "title": "Export with real names",
+      "intro": "For printing at school. Type the names here; they go only into the PDFs and {{productName}} never saves them.",
+      "realNameFor": "Real name of {{handle}}",
+      "placeholder": "First and last name",
+      "button": "Export PDFs",
+      "ruleName": "Pupils’ certificates print the pen name, or the @username without one.",
+      "ruleExport": "Only the teacher can export them with real names, typed at export and never saved."
+    }
   },
   "settingsCard": {
     "title": "Certificates",

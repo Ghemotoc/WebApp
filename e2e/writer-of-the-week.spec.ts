@@ -112,7 +112,11 @@ test.describe('writer of the week (GAPS-12e)', () => {
       '/u/adult_writer',
     );
     await expect(card.getByText(reason.ro)).toBeVisible();
-    await expect(card.getByText('Alegerea echipei')).toBeVisible();
+    // Board A03: the kicker names the pick, then "Poetry · 3 stories"-style meta and Follow.
+    await expect(
+      card.getByRole('heading', { name: 'Scriitorul săptămânii · alegerea echipei' }),
+    ).toBeVisible();
+    await expect(card.getByText(/\d+ (poveste|povești|de povești)$/)).toBeVisible();
     await expect(card.getByRole('button', { name: /Urmărește|Urmărești/ })).toBeVisible();
     await page.context().close();
   });

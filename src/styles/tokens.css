@@ -5,7 +5,7 @@
  * (bundle G1 TOKENS): the handoff doc's "Design tokens and themes" tab and the canvas boards
  * (design/README.md links both). Light is "Lilac mist", the default theme; night is black, white
  * and grey (bundle NIGHT-1, Robert, 8 Nov 2026) on one flat near-black page since NIGHT-2 (Robert,
- * 22 Nov 2026), with each theme's button colour kept on black (Valentino #7B3A91 in Lilac mist;
+ * 22 Nov 2026), with each theme's button colour kept on black (Valentino #7F319A in Lilac mist;
  * the flat themes bundle, Robert, 23 Nov 2026). No gradient, mesh or glow in any theme: every
  * page is one flat colour (Robert, 23 Nov 2026, 18:09 UTC). The staff area has its own flat beige set
  * by day, with no purple, so staff always know where they are (handoff, Staff tab), and the same
@@ -23,6 +23,23 @@
  * CALM-1b (canvas v38, Robert via DESIGN, 20 Nov 2026, 21:03 UTC) then deepened the muted text,
  * the link and the control edge for contrast, lifted the night warning pill's text and added the
  * pressed quiet button's night colours (--quiet-pressed-*).
+ *
+ * THE NEW LOOK (NEWLOOK-1a; approved by Robert, 4 Dec 2026, 19:39 UTC; the Rules tab of the
+ * "Website new look: Builder handover" doc linked in design/README.md) replaced the Lilac mist
+ * values and the night values of the two blocks below. Where an older comment in those blocks
+ * names an earlier colour, the value beside it is the new look's, and this list wins:
+ * - day: white page #FFFFFF, Isabelline boxes #F4F0EC with the #E4DCD3 line, every other line
+ *   #E4DCD3, a matte lilac top bar #F6F1FB with a #E6DCEF line and no blur, headings Revolver
+ *   #2A0E33, body #33283A, meta #5F5266, the control edge #6F5A78, raspberry #CA064B for the main
+ *   button (pressed #9C0239) and links, Revolver for a selected chip and a pressed quiet button,
+ *   the focus ring Revolver with a white gap, story text Revolver;
+ * - night: black #0E0E10 page, #141416 top bar, #18181B boxes with #232327 cards inside, #2A2A2F
+ *   lines, the control edge #6B6B75, white headings and body, meta #A1A1AA, links #FF6B9A, the
+ *   raspberry main button (pressed #D0245F), violet #7F319A only for a selected control, story
+ *   text #ECE7EF, the focus ring white;
+ * - nothing is glass any more: --nav-blur is none in every set, boxes have no shadow, and only
+ *   pop-overs, dialogs and covers cast one (--shadow-popover, --shadow-dialog, --shadow-cover).
+ * The staff area keeps its own set until the staff bundle (NEWLOOK-14).
  *
  * Boxes: cards (bg-surface) paint the one solid box surface (`--surface-glass` points at
  * `--surface-box`; no glass outside the nav bars since the flat themes bundle, 23 Nov 2026).
@@ -55,18 +72,45 @@
   /* What bg-surface paints: the one solid box surface, never see-through (no glass outside the
      nav bars, the flat themes bundle, Robert, 23 Nov 2026, 19:26 UTC). */
   --surface-glass: var(--surface-box);
-  --tint: #ebe3f7;
-  --panel: #eee8f7;
-  --panel-border: #d9cdea;
-  --nav-glass: rgba(255, 255, 255, 0.5);
+  --tint: #f6f1fb;
+  /* Selected words in a chapter (NEWLOOK-5b, boards B12 and B14, kit .sel): raspberry at 16%. */
+  --chapter-selection: rgba(202, 6, 75, 0.16);
+  --panel: #f6f1fb;
+  --panel-border: #e6dcef;
+  /* The footer band (NEWLOOK-2; every board's footer, kit .foot): Revolver by day, #141416 at
+     night, with every word on it white (Robert, 27 Nov 2026: text on a dark fill is #FFFFFF). */
+  --footer-band: #2a0e33;
+  --on-footer: #ffffff;
+  /* The coloured cards of the new look (NEWLOOK-3; kit --card-sky, --card-yellow, --on-card):
+     sky for Home's New chapter block, yellow for its Writing card, both with Revolver words; pink
+     for the landing's Together band (NEWLOOK-3b, kit --card-pink). */
+  --card-sky: #b4e8ff;
+  --card-yellow: #f5c700;
+  --card-pink: #ffd3f0;
+  /* The Library's first bookshelf band (NEWLOOK-6; kit --card-lilac, board C01 Reading now). */
+  --card-lilac: #f6f1fb;
+  --on-card: #2a0e33;
+  /* The lilac hero box and its edge (NEWLOOK-4d; kit --hero, --hero-line): the visitor's sign-up
+     band at the foot of a guide (board A14 .vband), the same lilac as the top bar. */
+  --hero: #f6f1fb;
+  --hero-line: #e6dcef;
+  /* The dark hero band at the top of the Classics page (NEWLOOK-4e; board A18 .clhero): Revolver
+     by day (the footer's band, so high contrast swaps it with the footer) with white words; the
+     night band (kit night --band) after dark. */
+  --hero-deep: var(--footer-band);
+  /* The passage card on that band (kit --paper by day, #1c1c20 at night, board A18 .clpass). */
+  --hero-card: #fffdf8;
+  /* The "Report a bug" tab's words and edge (NEWLOOK-2, kit .bugtab). */
+  --bug-tab-ink: #5b2a6e;
+  --nav-glass: #f6f1fb;
   /* The bright rim of every glass surface (handoff: --glass-border). */
-  --glass-border: rgba(255, 255, 255, 0.8);
+  --glass-border: #e6dcef;
   /* The main website's glass rim (--lg-rim, engage-grow-hub): raised pills and glass boxes (GLASS-3). */
   --lg-rim: rgb(255 255 255 / 0.85);
   /* The highlight along the top inside edge of glass: gone in the flat design (CALM-7a, canvas v47). */
   --glass-highlight: transparent;
   /* Input fill (handoff: --field). */
-  --field: rgba(255, 255, 255, 0.78);
+  --field: #ffffff;
 
   /*
    * Glass, flat (CALM-7a; Robert, 21 Nov 2026, 16:00 UTC: "copy what we have seen from the design
@@ -79,33 +123,33 @@
    */
   /* Only the top bar at rest still paints this see-through white: it is a nav bar, the one glass
      left (boxes paint --surface-box since the flat themes bundle, 23 Nov 2026). */
-  --lg-card-bg: linear-gradient(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.5));
+  --lg-card-bg: linear-gradient(#f6f1fb, #f6f1fb);
   /* Floating bars and the current nav pill: near-solid white, one even fill. */
-  --lg-float-bg: linear-gradient(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.9));
+  --lg-float-bg: linear-gradient(#f6f1fb, #f6f1fb);
   /* Boxes are never blurred; only the nav bars are glass (Robert, 23 Nov 2026, 19:26 UTC). */
   --lg-blur: none;
   --lg-blur-narrow: none;
   /* The frosting of the four nav bars (top bar, phone header, tab bar, focus header). */
-  --nav-blur: blur(24px) saturate(180%);
-  --lg-card-shadow: 0 1px 2px rgb(20 10 30 / 0.04), 0 18px 44px -24px rgb(20 10 30 / 0.18);
-  --lg-card-shadow-hover: 0 1px 2px rgb(20 10 30 / 0.05), 0 24px 56px -20px rgb(20 10 30 / 0.25);
+  --nav-blur: none;
+  --lg-card-shadow: none;
+  --lg-card-shadow-hover: none;
   /* No sheen on a coloured fill (main buttons, chips that are on, deep bands): it stays flat. */
   --lg-dark-sheen: linear-gradient(transparent, transparent);
-  --lg-dark-shadow: 0 1px 2px rgb(20 10 30 / 0.05), 0 24px 56px -20px rgb(20 10 30 / 0.25);
+  --lg-dark-shadow: none;
   /* Small pills and tags: no edge light and no shadow. */
   --lg-pill-shadow: 0 0 0 0 transparent;
 
   /* Text. Headings the darkest plum; eyebrows black, never gold (Robert, 7 Nov 2026, 11:48). */
-  --ink: #24133a;
+  --ink: #33283a;
   --heading: #2a0e33;
   /* Muted text and links deepened for contrast (canvas v38 contrast audit, Robert via DESIGN, 20 Nov 2026, 21:03 UTC; CALM-1b). */
-  --body: #4a3e60;
-  --meta: #4a3e60;
+  --body: #5f5266;
+  --meta: #5f5266;
   /* Kickers share the heading colour (one colour set for text, Robert, 23 Nov 2026, 14:46 UTC). */
   --eyebrow: #2a0e33;
-  --link: #3d4290;
-  --link-hover: #2a0e33;
-  --destructive: #a3122a;
+  --link: #ca064b;
+  --link-hover: #9c0239;
+  --destructive: #b00020;
 
   /* Accents and actions. No strong yellow anywhere, a soft honey tint at most (rulebook 6). */
   --gold: #f3dc9b;
@@ -113,17 +157,17 @@
   --on-gold: #2a0e33;
   /* The "Your rights" note on the home page's cover wall: pale yellow paper with the heading
      colour (the flat themes bundle, Robert, 23 Nov 2026: no glass on it). */
-  --note-paper: #fff4cc;
+  --note-paper: #fffdf8;
   --on-note: #2a0e33;
-  --primary: #48125d;
+  --primary: #2a0e33;
   /* Text on a plum fill is pure white (Robert, 27 Nov 2026), never cream. */
   --on-primary: #ffffff;
-  --chip-on: #48125d;
+  --chip-on: #2a0e33;
   --chip-on-text: #ffffff;
   /* The theme accent (buttons, active tab, bars, dots, switches, the logo): Lilac mist is plum.
      Bundle G2 sets one per theme (Robert, 7 Nov 2026, 17:52 and 18:44); at night it is a light
      Valentino #C4A6CE (23 Nov 2026). */
-  --accent: #672786;
+  --accent: #ca064b;
   --accent-deep: #2a0e33;
   /* The sleeping-cat logo and the wordmark: Revolver #2A0E33 in the main look (bundle LOGO-2;
      Robert, 11 Nov 2026: "In the main theme, we only use revolver ... also for the text next to
@@ -134,17 +178,17 @@
      #48125D, replacing the 11 Nov Revolver button (the simplified design, CALM-1; the cream text
      reads at 12.9:1 on it). Both ends are the same colour, so the fill is flat. The other looks
      keep their own accent gradient until CALM-2 makes every main button flat. */
-  --plum-from: #48125d;
-  --plum-to: #48125d;
+  --plum-from: #ca064b;
+  --plum-to: #ca064b;
   /* Text on the main buttons: pure white, as on every dark fill (Robert, 27 Nov 2026: text on a
      dark background is always pure white; it replaces the website's cream #fbf7ec). */
   --on-plum: #ffffff;
   /* Hover, press and current page: the brighter plum of the logo (GLASS-2). Every other look
      uses its own accent made a little lighter, as light as white text still reads at 4.5:1. */
-  --plum-hover-from: #672786;
-  --plum-hover-to: #672786;
+  --plum-hover-from: #9c0239;
+  --plum-hover-to: #9c0239;
   /* The segmented control's recessed track and its water bubble (bundle G3). */
-  --track: rgba(36, 19, 58, 0.08);
+  --track: #f6f1fb;
   --bubble: rgba(255, 255, 255, 1);
   /*
    * The tab bar's current page, written on the bubble: the theme's link colour by day. At night
@@ -166,15 +210,22 @@
   --strength-very-strong: #1e6b47;
 
   /* Lines. control-border reaches 3:1 for form fields and chips (WCAG 2.2, 1.4.11). */
-  --border: #d9cdea;
-  --hairline: #e8e0f3;
+  --border: #e4dcd3;
+  --hairline: #e4dcd3;
+  /* Loading placeholders (skeleton screens; Robert, 10 Dec 2026, 19:16 UTC): grey blocks in the
+     shape of the page while it loads, Isabelline on the white page, a deeper shade inside a box so
+     they still show there, and the soft light band that sweeps across them. index.html's start-up
+     placeholder repeats the first and the last of these (scripts/boot-placeholder.test.ts). */
+  --skeleton: #f4f0ec;
+  --skeleton-on-box: #e4dcd3;
+  --skeleton-shine: rgb(255 255 255 / 0.7);
   /* #725F88 since CALM-1b (canvas v38): a firmer edge on fields and chips. */
-  --control-border: #725f88;
+  --control-border: #6f5a78;
   /* A pressed quiet button (Following) by day takes the main button's fill and text (canvas v38;
      CALM-1b). The looks change --plum-to, and these follow it. */
-  --quiet-pressed-bg: var(--plum-to);
-  --quiet-pressed-hover: var(--plum-hover-to);
-  --quiet-pressed-text: var(--on-plum);
+  --quiet-pressed-bg: #2a0e33;
+  --quiet-pressed-hover: #2a0e33;
+  --quiet-pressed-text: #ffffff;
   /* The one box surface (CALM-1c; rules doc "Defaults from the full-canvas review", Robert, 21 Nov
      2026): every card and tinted band on a member page paints these (index.css). In Lilac mist the
      box is Isabelline #f4f0ec on the white page with a warm-grey edge that still shows on white
@@ -185,10 +236,18 @@
   --surface-box: #f4f0ec;
   --surface-box-inner: #ffffff;
   --line-box: #e4dcd3;
+  /* Dialogs and sheets (the kit's .dlg and .bsheet, every new-look board): white by day with no
+     edge, so they lift off the dimmed page; boxes inside them keep the box colour. */
+  --surface-dialog: #ffffff;
+  --line-dialog: #ffffff;
+  /* The chapter editor (NEWLOOK-7b; board D05, kit .edpage and .edpaper): the Isabelline page
+     under its three columns and the white paper the writer types on; #141416 paper at night. */
+  --editor-page: var(--surface-box);
+  --editor-paper: #ffffff;
   --dashed-border: #b3a5c8;
   /* Focus ring: 3 px plum with a 6 px soft white halo, so it shows on any glass (handoff). */
-  --focus-ring: #48125d;
-  --focus-halo: rgba(255, 255, 255, 0.9);
+  --focus-ring: #2a0e33;
+  --focus-halo: #ffffff;
 
   /*
    * Fixed colours for the few things that sit on a fixed ground whatever the theme (CALM-7a:
@@ -197,6 +256,7 @@
    * - ink on white: a line icon in the white circle a login method sits in, and the address
    *   under a QR code (scanners need the code on white);
    * - ink on a light swatch: the tick on a pale colour choice;
+   * - ink on a white button over a coloured note: Got it on a tip for new members (board A16);
    * - the swatch edge: the faint ring that keeps a pale colour choice visible on the page.
    */
   --ink-on-white: #1d1a20;
@@ -210,12 +270,19 @@
 
   /* Story paper: only where story text sits (reader, editor; rulebook 3). */
   --story-paper: #fffbf2;
-  --story-ink: #2b211c;
+  --story-ink: #2a0e33;
   /* The reader's White and Grey papers (BOOKS B04, board B04-ReaderSettings; DESIGN, 24 Nov
      2026). Sepia is --story-paper above; Black is the night story paper. Day only: index.css
      applies them outside Night mode and high contrast. */
   --reading-paper-white: #ffffff;
   --reading-paper-grey: #ededed;
+  /* The swatches beside each Paper choice on the reader's settings bar (board B04, kit .sws;
+     NEWLOOK-5b): each paper's own colour, the same by day and at night, so a swatch always says
+     which paper it picks. */
+  --paper-swatch-white: #ffffff;
+  --paper-swatch-sepia: #fffbf2;
+  --paper-swatch-grey: #ededed;
+  --paper-swatch-black: #141416;
 
   /* The hairline just inside every cover's edge, so a pale cover keeps its shape on the pale page
      (the simplified design, Robert, 20 Nov 2026; the cover-edge utility in index.css). */
@@ -232,7 +299,7 @@
   /* Notices: whole tinted glass cards; green done, red blocked or error, amber warning. */
   --success-bg: #e3f1ea;
   --success-border: #a3cdb7;
-  --success-text: #1e6b47;
+  --success-text: #1f6b3a;
   --info-bg: #ebe3f7;
   --info-border: #c4b3e0;
   --info-text: #3a2a5a;
@@ -272,8 +339,8 @@
    * (contrast-pairs.ts). Staff choosing their own band colours waits for GENRE-LOOK-1.
    */
   --band-text: #ffffff;
-  --band-plum-from: #48125d;
-  --band-plum-to: #48125d;
+  --band-plum-from: #2a0e33;
+  --band-plum-to: #2a0e33;
   --band-sage-from: #005c42;
   --band-sage-to: #005c42;
   --band-gold-from: #7a5600;
@@ -286,9 +353,12 @@
   --band-blush-to: #b11226;
 
   /* Shadows: soft and wide, so glass seems to float (handoff: --glass-shadow rgba(20,10,30,.10)). */
-  --shadow-nav: 0 1px 2px rgba(20, 10, 30, 0.04), 0 10px 30px -12px rgba(20, 10, 30, 0.1);
-  --shadow-card: 0 1px 2px rgba(20, 10, 30, 0.04), 0 18px 44px -24px rgba(20, 10, 30, 0.18);
-  --shadow-popover: 0 1px 2px rgba(20, 10, 30, 0.05), 0 24px 56px -20px rgba(20, 10, 30, 0.25);
+  --shadow-nav: none;
+  --shadow-card: none;
+  --shadow-popover: 0 10px 24px rgb(42 14 51 / 0.1);
+  /* Dialogs and covers (NEWLOOK-1a, Rules › Colours): the only other shadows; boxes have none. */
+  --shadow-dialog: 0 16px 40px rgb(42 14 51 / 0.18);
+  --shadow-cover: 0 6px 14px rgb(42 14 51 / 0.14);
 
   /* Story Atlas relationship colours (S1-E17-15; CALM-9, board E25): the eight swatches a writer
      picks from for each category. Pink, yellow, aqua and orange are darker than the board's by
@@ -308,12 +378,14 @@
 
 [data-theme='night'] {
   color-scheme: dark;
+  /* Selected words in a chapter at night (boards B12 and B14 night copies): pink at 28%. */
+  --chapter-selection: rgba(255, 141, 181, 0.28);
 
   /*
    * Night (bundle NIGHT-1; Robert, 8 Nov 2026, 11:19 to 12:33 UTC, DESIGN thread, canvas v117 to
    * v124): monochrome black, white and grey, the same with every theme, for members and staff.
    * Links, selected tabs, progress bars, dots and rings are white or grey. Main buttons were cobalt
-   * #0047AB; since 23 Nov 2026 they are Valentino #7B3A91, or each theme's own colour (below).
+   * #0047AB; since 23 Nov 2026 they are Valentino #7F319A, or each theme's own colour (below).
    *
    * Flat night (NIGHT-2; Robert, 22 Nov 2026, "rebuild the dark mode so it looks nice"; night
    * design file, kit "NIGHT, REBUILT"): one flat near-black page #0E0E10 with no galaxy, glows or
@@ -325,19 +397,34 @@
   /* The box: solid grey, one step above the page (NIGHT-2). */
   --surface: #18181b;
   --surface-glass: #18181b;
-  --tint: #222226;
+  --tint: #26262b;
   --panel: #18181b;
-  --panel-border: #2f2f34;
-  --nav-glass: #18181b;
+  --panel-border: #2a2a2f;
+  --nav-glass: #141416;
+  /* The footer band at night: the top bar's #141416, white words (NEWLOOK-2). */
+  --footer-band: #141416;
+  --on-footer: #ffffff;
+  /* The coloured cards at night: one dark grey box with white words (NEWLOOK-3, kit night). */
+  --card-sky: #26262b;
+  --card-yellow: #26262b;
+  --card-pink: #26262b;
+  --card-lilac: #26262b;
+  --on-card: #ffffff;
+  /* The hero box at night: the top bar's #141416 with the night line (kit night --hero). */
+  --hero: #141416;
+  --hero-line: #2a2a2f;
+  --hero-deep: #26262b;
+  --hero-card: #1c1c20;
+  --bug-tab-ink: #d9b8e6;
   /* The box edge: a solid grey line (NIGHT-2). */
   --glass-border: #2a2a2f;
   --lg-rim: #2a2a2f;
   /* No top edge light at night either (CALM-7a, canvas v47). */
   --glass-highlight: transparent;
-  --field: #1d1d21;
+  --field: #141416;
   /* Solid boxes with no shadow at night (NIGHT-2): one even fill, no bevel, no drop shadow. */
   --lg-card-bg: linear-gradient(#18181b, #18181b);
-  --lg-float-bg: linear-gradient(#18181b, #18181b);
+  --lg-float-bg: linear-gradient(#141416, #141416);
   /* Nothing is blurred at night, the nav bars included (NIGHT-2): every bar is solid. */
   --nav-blur: none;
   --lg-card-shadow: none;
@@ -346,50 +433,50 @@
   --lg-pill-shadow: 0 0 0 0 transparent;
 
   /* Soft white text #E8E8EA, muted #B4B4BA, headings #F7F7F8 (NIGHT-2; all above 7:1 on boxes). */
-  --ink: #e8e8ea;
-  --heading: #f7f7f8;
-  --body: #b4b4ba;
-  --meta: #b4b4ba;
-  --eyebrow: #f7f7f8;
+  --ink: #ffffff;
+  --heading: #ffffff;
+  --body: #a1a1aa;
+  --meta: #a1a1aa;
+  --eyebrow: #ffffff;
   /* Links are white; in running text they keep their underline, so colour is never the only cue. */
-  --link: #f7f7f8;
+  --link: #ff6b9a;
   --link-hover: #ffffff;
-  --destructive: #ff9aa8;
+  --destructive: #ff8a9a;
 
   /* "Gold" fills (count badges, the current step, unread dots, the switch knob) are white. */
   --gold: #f5f5f5;
   --on-gold: #0e0e10;
   /* The home page's rights note at night: one quiet box, like every box (NIGHT-2). */
-  --note-paper: #18181b;
+  --note-paper: #141416;
   --on-note: #e8e8ea;
   /* Solid fills (selected tabs and section links, carousel dots, progress and chart bars, your own
      chat bubbles) are white with near-black on them (canvas v117: "white or grey"). */
   --primary: #f2f2f3;
   --on-primary: #0e0e10;
   /* A chip or tab that is on: white with near-black text. */
-  --chip-on: #f2f2f3;
-  --chip-on-text: #0e0e10;
+  --chip-on: #7f319a;
+  --chip-on-text: #ffffff;
   /* Accent text, such as the current chapter's dot: a light Valentino #C4A6CE, 8.2:1 on a box
      (Robert, 23 Nov 2026: purple at night too, no more cobalt). */
-  --accent: #c4a6ce;
+  --accent: #ffffff;
   --accent-deep: #0e0e10;
   /* The logo and wordmark are soft white at night (Robert, 7 Nov 2026, 19:36). */
   --logo: #f2f2f3;
-  /* Main buttons: flat Valentino #7B3A91, a lighter #8F4FA6 on hover, with white labels (Robert,
+  /* Main buttons: flat Valentino #7F319A, a lighter #8F4FA6 on hover, with white labels (Robert,
      23 Nov 2026, 18:19 UTC: "purple at night too"; replaces the cobalt of NIGHT-1). The white
      label reads at 7.4:1, and 5.5:1 on the hover. Other themes keep their own colour at night
      (the night theme blocks below). */
-  --plum-from: #7b3a91;
-  --plum-to: #7b3a91;
+  --plum-from: #ca064b;
+  --plum-to: #ca064b;
   --on-plum: #ffffff;
-  --plum-hover-from: #8f4fa6;
-  --plum-hover-to: #8f4fa6;
+  --plum-hover-from: #d0245f;
+  --plum-hover-to: #d0245f;
   --track: rgba(0, 0, 0, 0.35);
   /* The selected segment's knob: white glass at 22% (canvas v117). */
   --bubble: rgba(255, 255, 255, 0.22);
   --tab-current: var(--ink);
   /* The thread is white at night (the simplified design; the day block explains it). */
-  --thread: #e8e8ea;
+  --thread: #ffffff;
   /* The new-chapter dot keeps its day colours: it sits on a cover, not on the night page. */
   --new-dot: #141114;
   --new-dot-ring: #ffffff;
@@ -399,33 +486,50 @@
   --strength-very-strong: #3fcf8a;
 
   /* Lines are solid greys; field and chip edges stay at 3:1 or more (WCAG 2.2, 1.4.11). */
-  --border: #2f2f34;
-  --hairline: #232327;
+  --border: #2a2a2f;
+  --hairline: #2a2a2f;
+  /* Loading placeholders at night: #232327 blocks on the black page, a lighter grey in a box. */
+  --skeleton: #232327;
+  --skeleton-on-box: #2a2a2f;
+  --skeleton-shine: rgb(255 255 255 / 0.06);
   /* #8E8E96 since NIGHT-2: 5.7:1 on a box. */
-  --control-border: #8e8e96;
+  --control-border: #6b6b75;
   /* A pressed quiet button (Following) at night: a near-white fill with dark text, because a
      coloured fill would look like the main button (canvas v38; CALM-1b). */
-  --quiet-pressed-bg: #f2f2f3;
-  --quiet-pressed-hover: #ffffff;
-  --quiet-pressed-text: #0e0e10;
+  --quiet-pressed-bg: #7f319a;
+  --quiet-pressed-hover: #8f4fa6;
+  --quiet-pressed-text: #ffffff;
   /* The box surface at night: solid #18181B with a #2A2A2F edge (NIGHT-2; was dark glass). */
   --surface-box: #18181b;
   --surface-box-solid: #18181b;
-  --surface-box-inner: var(--surface-box);
+  --surface-box-inner: #232327;
   --line-box: #2a2a2f;
+  /* Dialogs and sheets at night: the kit's #18181B with the #2A2A2F edge. */
+  --surface-dialog: #18181b;
+  --line-dialog: var(--line-box);
+  --editor-page: var(--surface-box);
+  --editor-paper: #141416;
   --dashed-border: #5c5c63;
   --focus-ring: #ffffff;
-  --focus-halo: rgba(14, 14, 16, 0.9);
+  --focus-halo: #0e0e10;
 
   /* Dark reading paper with light text (NIGHT-2). */
   --story-paper: #141416;
   /* White and Grey paper are day papers; at night every paper is the night story paper. */
   --reading-paper-white: #141416;
   --reading-paper-grey: #141416;
-  --story-ink: #e8e8ea;
+  /* The Paper swatches keep each paper's own colour at night too (NEWLOOK-5b). */
+  --paper-swatch-white: #ffffff;
+  --paper-swatch-sepia: #fffbf2;
+  --paper-swatch-grey: #ededed;
+  --paper-swatch-black: #141416;
+  --story-ink: #ece7ef;
 
   /* The cover hairline is white at night, so a dark cover keeps its shape on the night page. */
   --cover-edge: rgba(255, 255, 255, 0.16);
+  /* An Ink cover turns #3A1547 at night so it stands off the black page (board Q01n, NEWLOOK-1b).
+     By day there is no token: DrawnCover falls back to the Ink colour itself, #2A0E33. */
+  --cover-ink: #3a1547;
 
   /* Progress bars are flat white (canvas v117: "bars white"; no gradient, 23 Nov 2026). */
   --progress-from: #ffffff;
@@ -433,7 +537,7 @@
 
   --success-bg: #1d3a2e;
   --success-border: #4f8a6c;
-  --success-text: #8fe0b5;
+  --success-text: #7bd89b;
   /* Info notices, and the shared-passage tint in the reader: a raised grey (NIGHT-2). */
   --info-bg: #1f1f23;
   --info-border: #3a3a40;
@@ -443,7 +547,7 @@
   --warning-text: #ffc98a;
   --error-bg: #45192a;
   --error-border: #8f4a5c;
-  --error-text: #ff9aa8;
+  --error-text: #ff8a9a;
 
   /* The plum pill turns grey: no plum at night. The other pills keep a dark tint of their hue,
      because a rating or a status is learnt by its colour (DoD pill system). */
@@ -486,7 +590,10 @@
 
   --shadow-nav: none;
   --shadow-card: none;
-  --shadow-popover: 0 0 0 1px #2f2f34;
+  --shadow-popover: 0 0 0 1px #2a2a2f;
+  /* Night casts no shadow (NEWLOOK-1a): dialogs keep a 1 px line, covers nothing. */
+  --shadow-dialog: 0 0 0 1px #2a2a2f;
+  --shadow-cover: none;
 
   /* Story Atlas relationship colours at night (CALM-9, board E25's night values; green and red,
      which the board leaves out, are lifted the same way). Each stands 3:1 off the dark card. */
@@ -549,8 +656,8 @@
  */
 [data-look-swatch='lilac'] {
   --paper: #ffffff;
-  --accent: #672786;
-  --plum-to: #48125d;
+  --accent: #ca064b;
+  --plum-to: #ca064b;
 }
 
 /*
@@ -561,7 +668,8 @@
  * --lg-float-bg everywhere else.
  */
 :root:not([data-theme='night'], [data-contrast='more']):is(:not([data-look]), [data-look='lilac']) {
-  --nav-bar-bg: linear-gradient(rgb(250 248 246 / 0.85), rgb(250 248 246 / 0.85));
+  /* The new look's matte lilac top bar (NEWLOOK-1a): one flat colour, no blur. */
+  --nav-bar-bg: linear-gradient(#f6f1fb, #f6f1fb);
 }
 
 /* The staff top bar is frosted Isabelline by day too (staff canvas v12: rgba(250, 248, 246, .85));
@@ -832,6 +940,11 @@
   --surface-box-solid: #f4f0ec;
   --surface-box-inner: #ffffff;
   --line-box: #e4dcd3;
+  /* Staff dialogs keep the staff box until NEWLOOK-14. */
+  --surface-dialog: var(--surface-box);
+  --line-dialog: var(--line-box);
+  --editor-page: var(--surface-box);
+  --editor-paper: var(--paper);
   --tint: #ebe3f7;
   --panel: #eee8f7;
   --panel-border: #d9cdea;
@@ -912,6 +1025,10 @@
   --surface-box-solid: #161616;
   --surface-box-inner: var(--surface-box);
   --line-box: #3a3a3a;
+  --surface-dialog: var(--surface-box);
+  --line-dialog: var(--line-box);
+  --editor-page: var(--surface-box);
+  --editor-paper: var(--paper);
   --tint: #242424;
   --panel: #121212;
   --panel-border: #3a3a3a;
@@ -1030,6 +1147,14 @@
  */
 [data-contrast='more'] [data-theme='light'],
 [data-contrast='more'][data-theme='light'] {
+  /* The footer band in high contrast: plain black with white words (NEWLOOK-2). */
+  --footer-band: #000000;
+  /* Home's coloured cards in high contrast: plain white with black words (NEWLOOK-3). */
+  --card-sky: #ffffff;
+  --card-yellow: #ffffff;
+  --card-pink: #ffffff;
+  --card-lilac: #ffffff;
+  --on-card: #000000;
   /* Story Atlas relationship colours in high contrast: deeper still, so every line and dot
      stands 4.5:1 on white (CONTRAST-1's line for edges; CALM-9, board E25). */
   --atlas-swatch-blue: #2874d0;
@@ -1046,6 +1171,11 @@
   --surface-box-solid: var(--surface);
   --surface-box-inner: var(--surface-box);
   --line-box: var(--border);
+  /* High contrast: dialogs are the box itself, with its strong edge. */
+  --surface-dialog: var(--surface-box);
+  --line-dialog: var(--line-box);
+  --editor-page: var(--surface-box);
+  --editor-paper: var(--paper);
   /* Surfaces: plain white, solid (Robert, 13 Nov 2026). */
   --paper: #ffffff;
   --surface: #ffffff;
@@ -1173,10 +1303,18 @@
 }
 
 /* High contrast at night: plain black, white text, white edges; main buttons are Valentino
-   #7B3A91 (cobalt until 23 Nov 2026), which carries white text at 7.4:1, with a white rim so their
+   #7F319A (cobalt until 23 Nov 2026), which carries white text at 7.4:1, with a white rim so their
    shape shows on black (CONTRAST-1). */
 [data-contrast='more'] [data-theme='night'],
 [data-contrast='more'][data-theme='night'] {
+  /* The footer band in high contrast: plain black with white words (NEWLOOK-2). */
+  --footer-band: #000000;
+  /* Home's coloured cards in high contrast at night: black with white words (NEWLOOK-3). */
+  --card-sky: #000000;
+  --card-yellow: #000000;
+  --card-pink: #000000;
+  --card-lilac: #000000;
+  --on-card: #ffffff;
   /* Story Atlas relationship colours in high contrast at night: the night values already stand
      4.5:1 on black (CALM-9, board E25). */
   --atlas-swatch-blue: #3987e5;
@@ -1193,6 +1331,10 @@
   --surface-box-solid: var(--surface);
   --surface-box-inner: var(--surface-box);
   --line-box: var(--border);
+  --surface-dialog: var(--surface-box);
+  --line-dialog: var(--line-box);
+  --editor-page: var(--surface-box);
+  --editor-paper: var(--paper);
   --paper: #000000;
   /* No galaxy in high contrast, so the phone's bars stay plain black (CALM-1). */
   --browser-bar: #000000;
@@ -1237,8 +1379,8 @@
   --accent: #c4a6ce;
   --accent-deep: #000000;
   --logo: #ffffff;
-  --plum-from: #7b3a91;
-  --plum-to: #7b3a91;
+  --plum-from: #7f319a;
+  --plum-to: #7f319a;
   --on-plum: #ffffff;
   --plum-hover-from: #652f77;
   --plum-hover-to: #652f77;
@@ -1329,6 +1471,10 @@
   --surface-box-solid: var(--surface);
   --surface-box-inner: var(--surface-box);
   --line-box: var(--border);
+  --surface-dialog: var(--surface-box);
+  --line-dialog: var(--line-box);
+  --editor-page: var(--surface-box);
+  --editor-paper: var(--paper);
   /* Declared again here so they follow this block's black, not the colours worked out above. */
   --tab-current: var(--link);
   --thread: var(--accent);
@@ -1463,6 +1609,10 @@
   --color-surface: var(--surface-glass);
   --color-surface-solid: var(--surface);
   --color-field: var(--field);
+  /* A card inside a box: white by day, #232327 at night (kit --box-in; NEWLOOK-5a). */
+  --color-surface-inner: var(--surface-box-inner);
+  /* Loading placeholders (skeleton screens): bg-skeleton; the .skeleton class adds the sweep. */
+  --color-skeleton: var(--skeleton);
   --color-accent: var(--accent);
   /* The thread (the simplified design, CALM-1): bg-thread for the 2px progress and current lines. */
   --color-thread: var(--thread);
@@ -1470,6 +1620,21 @@
   --color-story-paper: var(--story-paper);
   --color-story-ink: var(--story-ink);
   --color-tint: var(--tint);
+  /* The footer band and its white words (NEWLOOK-2). */
+  --color-footer-band: var(--footer-band);
+  --color-on-footer: var(--on-footer);
+  /* The new look's coloured cards and their words (NEWLOOK-3). */
+  --color-card-sky: var(--card-sky);
+  --color-card-yellow: var(--card-yellow);
+  --color-card-pink: var(--card-pink);
+  --color-card-lilac: var(--card-lilac);
+  --color-on-card: var(--on-card);
+  --color-editor-page: var(--editor-page);
+  --color-editor-paper: var(--editor-paper);
+  --color-hero: var(--hero);
+  --color-hero-line: var(--hero-line);
+  --color-hero-deep: var(--hero-deep);
+  --color-hero-card: var(--hero-card);
   --color-panel: var(--panel);
   --color-panel-border: var(--panel-border);
   --color-ink: var(--ink);
@@ -1494,6 +1659,8 @@
   --color-on-note: var(--on-note);
   --color-primary: var(--primary);
   --color-on-primary: var(--on-primary);
+  /* Got it on a tip for new members: Revolver words on a white button, day and night (A16). */
+  --color-ink-on-light: var(--ink-on-light);
   /* The main button's gradient and its text (bundle G3: the theme accent, plum in Lilac mist). */
   --color-plum-from: var(--plum-from);
   --color-plum-to: var(--plum-to);
@@ -1510,11 +1677,21 @@
   --shadow-nav: var(--shadow-nav);
   --shadow-card: var(--shadow-card);
   --shadow-popover: var(--shadow-popover);
+  --shadow-dialog: var(--shadow-dialog);
+  --shadow-cover: var(--shadow-cover);
 }
 
 /* Fonts, type sizes and radii from the boards; the font files are self-hosted (src/styles/fonts.css). */
 @theme {
-  --font-heading: 'Funnel Display Variable', 'Funnel Display', system-ui, sans-serif;
+  /* The new look draws two weights only, 400 and 600 (NEWLOOK-1a, Rules › Type: Inter and
+     Literata at 400 and 600; Funnel Display 700 only in the wordmark utility, which sets its own
+     weight). Tailwind's font-bold therefore draws 600, so every heading that still carries it
+     takes Literata 600 at once; page bundles replace the class with font-semibold as they go. */
+  --font-weight-bold: 600;
+  /* Headings are Literata 600 in the new look (NEWLOOK-1a; Rules › Type); Funnel Display 700 is
+     kept only for the wordmark (--font-wordmark). */
+  --font-heading: 'Literata Variable', 'Literata', Georgia, serif;
+  --font-wordmark: 'Funnel Display Variable', 'Funnel Display', system-ui, sans-serif;
   --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
   /* Eyebrows use Inter, as the parent company's do (Robert, 6 Nov 2026; Cutive before). */
   --font-eyebrow: 'Inter Variable', 'Inter', system-ui, sans-serif;
@@ -1538,16 +1715,17 @@
   --text-h4: 19px;
 
   /*
-   * Radii (the design books, Robert, approved 23 Nov 2026, 13:25 UTC; replaces the 24 px cards of
-   * 20 Nov 2026): three only. Fully round for buttons, chips, pills and the floating bars
-   * (rounded-full, and rounded-nav, which is the same); 16 px for cards, sheets, dialogs, side
-   * panels, adverts and the hero (rounded-card, rounded-ad); 12 px for text fields, menu rows and
-   * small tiles (rounded-field). Covers have 12 px corners at every size (rounded-cover; the brand
-   * page's covers, Robert, 23 Nov 2026, 20:26 UTC, replacing the 4 px of CALM-1).
+   * Radii (the new look, NEWLOOK-1a; Rules › Components, Robert, 4 Dec 2026): every shape is a
+   * rounded rectangle and only faces are round (rounded-full is kept for faces and dots). 16 px
+   * for boxes, cards, sheets, adverts and the hero (rounded-card, rounded-ad); 12 px for buttons,
+   * fields, chips, drop-downs, search, menu rows and the nav links (rounded-field, rounded-nav);
+   * 20 px for dialogs (rounded-dialog); 6 px for covers at every size (rounded-cover). It replaces
+   * the design books' fully round buttons and 12 px covers of 23 Nov 2026.
    */
-  --radius-nav: 9999px;
+  --radius-nav: 12px;
   --radius-card: 16px;
   --radius-ad: 16px;
-  --radius-cover: 12px;
+  --radius-cover: 6px;
   --radius-field: 12px;
+  --radius-dialog: 20px;
 }

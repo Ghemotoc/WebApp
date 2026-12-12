@@ -51,10 +51,14 @@
     "total_one": "Total {{count}} punct",
     "total_few": "Total {{count}} puncte",
     "total_other": "Total {{count}} de puncte",
-    "outcomesLabel": "Ce cere criteriul {{label}}"
+    "outcomesLabel": "Ce cere criteriul {{label}}",
+    "pointsWord_one": "punct",
+    "pointsWord_few": "puncte",
+    "pointsWord_other": "de puncte"
   },
   "winner": {
     "eyebrow": "Câștigător",
+    "stateLine": "{{state}} · {{name}}",
     "noWinnerEyebrow": "Rezultate",
     "noWinner": "Rezultatele au apărut. Fiecare elev înscris este Concurent.",
     "chapterLink": "{{chapter}}, din {{story}}",
@@ -99,7 +103,6 @@
     "datesHint": "Sfârșitul este înainte de închiderea clasei. Orele sunt după ceasul acestui dispozitiv ({{zone}}).",
     "skippedHourNote": "Ora aceasta nu există în ziua aleasă, pentru că ceasul se dă înainte. Va fi {{time}}.",
     "criteriaHeading": "Criterii de notare",
-    "criteriaIntro": "Între 1 și 6 criterii. Elevii văd fiecare criteriu întreg de la început. Total: {{total}} puncte.",
     "criterion": "Criteriul {{number}}",
     "label": "Nume",
     "labelHint": "De exemplu „Limbaj”.",
@@ -145,7 +148,18 @@
     "missingName": "Dă-i concursului un nume.",
     "missingCriterion": "Adaugă un criteriu cu nume și cel puțin un rezultat al învățării.",
     "running": "„{{name}}” e în desfășurare. Se ține un singur concurs odată, iar elevii s-au înscris deja la acesta, deci nu se mai poate schimba.",
-    "seeRunning": "Vezi-l pe pagina clasei"
+    "seeRunning": "Vezi-l pe pagina clasei",
+    "lead": "Stabilește criteriile după care sunt judecați elevii. Doar profesorul vede pagina aceasta.",
+    "detailsTitle": "Detalii",
+    "detailsHint": "Numele pe care îl văd elevii și când se deschid și se închid înscrierile.",
+    "criteriaHint": "Între 1 și 6 criterii. Elevii văd fiecare criteriu întreg de la început.",
+    "previewHint": "Panoul așa cum îl va vedea clasa, actualizat pe măsură ce se scrie.",
+    "soFarTitle": "Criteriile de până acum",
+    "soFarTotal_one": "{{total}} puncte într-un criteriu",
+    "soFarTotal_few": "{{total}} puncte în {{count}} criterii",
+    "soFarTotal_other": "{{total}} de puncte în {{count}} de criterii",
+    "soFarNote": "Totalul se adună pe măsură ce criteriile se schimbă. Într-o clasă se desfășoară un singur concurs o dată.",
+    "lockNote": "Criteriile se pot schimba până se înscrie primul elev; apoi se blochează, ca toți să fie judecați la fel."
   },
   "scoring": {
     "documentTitle": "Rezultate · {{name}}",
@@ -175,7 +189,7 @@
     "entries_few": "{{count}} lucrări",
     "entries_other": "{{count}} de lucrări",
     "introLow": "Notează fiecare lucrare după criterii. Sub clasa a VIII-a, toți cei înscriși sunt Concurenți.",
-    "appNote": "Aplicația nu alege niciodată un câștigător. Totalurile și punctele clasei te ajută; alegerea îți aparține. Totalurile egale sunt marcate și nimic nu e ales dinainte.",
+    "appNote": "Aplicația nu alege niciodată un câștigător. Totalurile și punctele de clasă sunt doar un ajutor. Totalurile egale sunt marcate și nimic nu e ales dinainte.",
     "cardPosition": "Notezi {{number}} din {{count}}",
     "cardHeading": "{{name}} · {{story}}",
     "readEntry": "Citește lucrarea",
@@ -202,7 +216,12 @@
     "saveDraft": "Salvează ca ciornă",
     "draftSaved": "Punctajele au fost salvate. Încă nu e nimic publicat.",
     "publish": "Publică rezultatele",
-    "pickWinner": "Alege un Câștigător în coloana Rezultat."
+    "pickWinner": "Alege un Câștigător în coloana Rezultat.",
+    "asideLabel": "Cum funcționează rezultatele",
+    "choiceTitle": "Alegerea e a profesorului",
+    "readersChoiceTitle": "Alegerea cititorilor",
+    "readersChoiceRule": "Elevul cu cele mai multe puncte de clasă care nu e Câștigătorul primește și o diplomă Alegerea cititorilor. Nu arată niciun număr; la egalitate o împart. Niciuna sub clasa a VIII-a.",
+    "tableHint": "Punctajele se pot schimba și aici. Sub clasa a VIII-a rezultatul e doar Concurent."
   },
   "templates": {
     "documentTitle": "Șabloane de criterii",

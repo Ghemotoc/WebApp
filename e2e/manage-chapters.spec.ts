@@ -11,6 +11,8 @@
  * - moving a published chapter asks "Change the order readers see?" ("Keep the order" keeps it),
  *   a draft moves straight away, titles carry their chapter number, and the four numbers count
  *   chapters by state, the words out and the status with the marked last chapter (board D03);
+ * - Download opens the D19 dialog; Published chapters only as Markdown counts the chapters out
+ *   and saves "<slug>.md" made in the browser (NEWLOOK-7a);
  * - a long story opens on its newest six chapters with "Show chapters 1 to N";
  * - More holds Preview, Schedule, Copy link and Delete, with the addresses the editor reads;
  * - a chapter whose number changed says where it was ("moved here from chapter 2" for the one
@@ -22,6 +24,8 @@
  *   with the days left (30), and Restore brings it back at the end of the list.
  * Test data: chapters made in SQL on adult_writer's seed story "Stația meteo"; deleted after.
  */
+import { readFile } from 'node:fs/promises';
+
 import AxeBuilder from '@axe-core/playwright';
 import { type Browser, type Locator, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
@@ -150,7 +154,9 @@ async function openManageChapters(
   await context.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
   const page = await context.newPage();
   await page.goto(address);
-  await expect(page.getByRole('heading', { name: 'Chapters', level: 1 })).toBeVisible();
+  // Board D03 (NEWLOOK-7a): the story's title is the page's heading; the list follows it.
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(chapterList(page)).toBeVisible();
   return page;
 }
 
@@ -217,11 +223,9 @@ async function readerTitles(browser: Browser): Promise<string[]> {
   const chapters = page.getByRole('region', { name: /capitol|chapter/i });
   await expect(chapters).toBeVisible();
   // Each row's title is its heading-font line (StoryChapterList).
-  // Each title carries its number ("1. Dimineața", board B01); the order is what these checks
-  // compare, so the number is taken off here and checked on its own where it matters.
-  const titles = (await chapters.locator('[data-chapter-title]').allTextContents()).map((title) =>
-    title.replace(/^\d+\. /, ''),
-  );
+  // Each title stands alone, its number in a column of its own (board B01, NEWLOOK-5a); the
+  // order is what these checks compare.
+  const titles = await chapters.locator('[data-chapter-title]').allTextContents();
   await context.close();
   return titles;
 }
@@ -240,14 +244,13 @@ test.describe('Manage chapters (S1-E3-04)', () => {
     ).toBeVisible();
     const rows = chapterRows(page);
     await expect(rows).toHaveCount(5);
-    expect(await metaLine(rows.nth(0))).toMatch(/^Published · \d+ \w+ · 228 words$/);
+    // Board D03 (NEWLOOK-7a): a row says the state and when; the words left the row.
+    expect(await metaLine(rows.nth(0))).toMatch(/^Published · \d+ \w+$/);
     // The state is the bold first fact (MetaLine), so the word, not a colour, says it.
     await expect(rows.nth(0).locator('.meta-line > li').first()).toHaveClass(/font-semibold/);
     expect(await metaLine(rows.nth(1))).toMatch(/readers see “Edited on \d+ \w+”/);
-    expect(await metaLine(rows.nth(2))).toMatch(/^Draft · saved \d+ \w+ · 228 words$/);
-    expect(await metaLine(rows.nth(3))).toMatch(
-      /^Scheduled · goes live .*, local time · 228 words$/,
-    );
+    expect(await metaLine(rows.nth(2))).toMatch(/^Draft · saved \d+ \w+$/);
+    expect(await metaLine(rows.nth(3))).toMatch(/^Scheduled · goes live .*, local time$/);
     expect(await metaLine(rows.nth(4))).toContain(
       'readers can’t open it · comments hidden but kept',
     );
@@ -304,9 +307,14 @@ test.describe('Manage chapters (S1-E3-04)', () => {
     // The numbers follow the new order: the chapter moved up is now chapter 1.
     const reader = await browser.newPage();
     await reader.goto(`/s/${slug}`);
-    await expect(reader.locator('[data-chapter-title]').first()).toHaveText(
-      '1. Vântul de miercuri',
-    );
+    // Board B01 (NEWLOOK-5a): the number has its own column in the row, so the row reads
+    // "1" then the title, and the title link holds the title alone.
+    const firstRow = reader
+      .getByRole('listitem')
+      .filter({ has: reader.locator('[data-chapter-title]') })
+      .first();
+    await expect(firstRow.locator('[data-chapter-title]')).toHaveText('Vântul de miercuri');
+    await expect(firstRow.locator('span').first()).toHaveText('1');
     await reader.context().close();
   });
 
@@ -317,7 +325,7 @@ test.describe('Manage chapters (S1-E3-04)', () => {
     // The board has no handle: the row's title and meta line are what a person drags.
     const handle = chapterRows(page)
       .nth(0)
-      .getByRole('link', { name: /^Chapter 1:/ });
+      .getByRole('link', { name: 'Caietele bunicii', exact: true });
     const target = chapterRows(page).nth(2);
     const from = await handle.boundingBox();
     const to = await target.boundingBox();
@@ -345,7 +353,7 @@ test.describe('Manage chapters (S1-E3-04)', () => {
     await expect(page.getByText(/was chapter|moved here from chapter/)).toHaveCount(2);
     // A drag from the top to third place: the dragged chapter says where it came from.
     await page.setViewportSize({ width: 1440, height: 1600 });
-    const handle = rows.nth(0).getByRole('link', { name: /^Chapter 1:/ });
+    const handle = rows.nth(0).getByRole('link', { name: 'Caietele bunicii', exact: true });
     const from = await handle.boundingBox();
     const to = await rows.nth(2).boundingBox();
     if (from === null || to === null) throw new Error('The title or the row is not on screen.');
@@ -399,25 +407,59 @@ test.describe('Manage chapters (S1-E3-04)', () => {
     await expect(dialog).toBeHidden();
   });
 
-  test('the four numbers count chapters by state, the words out and the last chapter', async ({
+  test('the lead counts the chapters out and the draft, and each row says its numbers', async ({
     browser,
   }) => {
     const page = await openManageChapters(browser);
-    const numbers = page.getByRole('region', { name: 'This story in numbers' });
-    await expect(numbers.getByRole('definition').first()).toHaveText('5');
-    await expect(numbers).toContainText('2 out, 1 draft, 1 scheduled, 1 unpublished');
-    await expect(numbers).toContainText('2 chapters out');
-    await expect(numbers).toContainText('All time');
-    await expect(numbers).toContainText('No last chapter yet');
-    // Marking chapter 2 as the last one names it under Status and on its row (CALM-6).
+    // Board D03 (NEWLOOK-7a): "Ongoing · <rating> · 2 chapters out, chapter 3 in draft".
+    await expect(
+      page.getByText(/^Ongoing · .+ · 2 chapters out, chapter 3 in draft$/),
+    ).toBeVisible();
+    // A chapter readers can't open has no numbers yet.
+    await expect(chapterRows(page).nth(2)).toContainText('Not out yet');
+    // Marking chapter 2 as the last one says so on its row (CALM-6).
     runSql(`update public.chapters set is_last = true where code = 'mgpub002';`);
     await page.reload();
-    await expect(numbers).toContainText('Chapter 2 is the last');
-    expect(await metaLine(chapterRows(page).nth(1))).toContain('the last chapter');
-    // Chapter titles carry their number, which follows the reading order.
+    // Polled: right after the reload the rows aren't drawn yet, and a single read finds none.
+    await expect.poll(() => metaLine(chapterRows(page).nth(1))).toContain('the last chapter');
+    // The title stands alone; its number, which follows the reading order, has its own column.
+    const secondRow = chapterRows(page).nth(1);
     await expect(
-      chapterList(page).getByRole('link', { name: 'Chapter 2: Vântul de miercuri' }),
+      secondRow.getByRole('link', { name: 'Vântul de miercuri', exact: true }),
     ).toBeVisible();
+    await expect(secondRow).toContainText('2');
+  });
+
+  test('Download makes the published chapters as a Markdown file in the browser', async ({
+    browser,
+  }) => {
+    const page = await openManageChapters(browser);
+    // Board D19 (NEWLOOK-7a): Download opens "Download <title>" over the page.
+    await page.getByRole('button', { name: 'Download', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: /^Download / });
+    await expect(dialog).toBeVisible();
+    await expect(
+      dialog.getByRole('radio', { name: 'The whole story, drafts included' }),
+    ).toBeChecked();
+    await expect(dialog.getByRole('radio', { name: 'Word (.docx)' })).toBeChecked();
+    // Published chapters only: the two chapters out, said under the choices.
+    await dialog.getByRole('radio', { name: 'Published chapters only' }).check();
+    await dialog.getByRole('radio', { name: 'Markdown (.md)' }).check();
+    await expect(
+      dialog.getByText(
+        /^2 chapters( · \d+ footnotes?)? · made on this device, nothing is emailed\.$/,
+      ),
+    ).toBeVisible();
+    expect(await seriousAxeIssues(page)).toEqual([]);
+    // The file is made in the tab and saved straight away; the dialog closes.
+    const downloadStarted = page.waitForEvent('download');
+    await dialog.getByRole('button', { name: 'Download Markdown file' }).click();
+    const download = await downloadStarted;
+    expect(download.suggestedFilename()).toBe(`${slug}.md`);
+    const text = await readFile((await download.path()) ?? '', 'utf8');
+    expect(text).toMatch(/^# .+\n/);
+    expect(text).toMatch(/^## Chapter \d+/m);
+    await expect(dialog).toBeHidden();
   });
 
   test('on a phone, Earlier and Later sit in More and move the chapter', async ({ browser }) => {
@@ -474,7 +516,7 @@ test.describe('Manage chapters (S1-E3-04)', () => {
     }
     const page = await openManageChapters(browser);
     await expect(chapterRows(page)).toHaveCount(6);
-    await expect(chapterRows(page).nth(0)).toContainText('Chapter 6: Capitolul 7');
+    await expect(chapterRows(page).nth(0)).toContainText('Capitolul 7');
     await page.getByRole('button', { name: 'Show chapters 1 to 5' }).click();
     await expect(chapterRows(page)).toHaveCount(11);
     await expect(page.getByRole('button', { name: /^Show chapters/ })).toHaveCount(0);

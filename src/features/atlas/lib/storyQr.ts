@@ -40,7 +40,13 @@ export function qrChoices(slug: string, handle: string | null, isWorldShared: bo
 }
 
 /**
- * The code as an SVG file's text: black squares on white, whatever the theme, because scanners
+ * The squares' colour: Revolver #2A0E33, as board E32 draws the code (NEWLOOK-8b). It is about
+ * 17:1 on white, as dark as scanners need, and it stays the same whatever the theme.
+ */
+export const qrInk = '#2a0e33';
+
+/**
+ * The code as an SVG file's text: Revolver squares on white, whatever the theme, because scanners
  * need dark on light.
  *
  * @param address - the full address the code holds
@@ -53,7 +59,7 @@ export function qrSvgFile(address: string): string {
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="1024" height="1024" shape-rendering="crispEdges">`,
     `<rect width="${size}" height="${size}" fill="#fff"/>`,
-    `<path d="${qrPathFor(modules, qrQuietZone)}" fill="#000"/>`,
+    `<path d="${qrPathFor(modules, qrQuietZone)}" fill="${qrInk}"/>`,
     '</svg>',
   ].join('');
 }

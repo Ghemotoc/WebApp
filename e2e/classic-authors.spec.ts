@@ -56,17 +56,15 @@ test.describe('classics show their real author (S1-E5-06)', () => {
   test('the story page, the reader and the list name the real author', async ({ page }) => {
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
 
-    // The story page: the header and the author card, with no Follow and no profile.
+    // The story page: the author's name in the hero, with no Follow, no profile and no writer's
+    // box (board B21, NEWLOOK-5a).
     await page.goto(`/s/${slug}`);
     await expect(
       page.getByRole('heading', { level: 1, name: 'Old lighthouse tales' }),
     ).toBeVisible();
     await expect(page.getByText(`by ${authorName}`).first()).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: authorName })).toBeVisible();
-    await expect(
-      page.getByText('A classic in the public domain. Its author died in 1901.'),
-    ).toBeVisible();
-    // CLASSIC-CREDIT: a classic with no source saved says so.
+    await expect(page.getByText(authorName, { exact: true }).first()).toBeVisible();
+    // CLASSIC-CREDIT: a classic with no source saved says so, under the blurb.
     await expect(page.getByText('Source to be added.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'See profile' })).toHaveCount(0);
     await expect(
@@ -82,7 +80,7 @@ test.describe('classics show their real author (S1-E5-06)', () => {
     await expect(page.getByText(new RegExp(authorName)).first()).toBeVisible();
   });
 
-  test('the story page shows Completed in the facts line, the first publication year, and the title beside the cover', async ({
+  test('the story page shows Classic in the facts line, the first publication year, and the title beside the cover', async ({
     page,
   }) => {
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
@@ -91,17 +89,21 @@ test.describe('classics show their real author (S1-E5-06)', () => {
     const title = page.getByRole('heading', { level: 1, name: 'Old lighthouse tales' });
     await expect(title).toBeVisible();
 
-    // A finished story says Completed once, in bold first in the facts line (board B01); the
-    // labels give the year it was first published.
-    const header = page.locator('header').filter({ has: title });
-    await expect(header.getByText('Completed', { exact: true })).toBeVisible();
+    // A classic says Classic first in the facts line, never Completed (board B21); the labels
+    // give the year it was first published.
+    const facts = page.getByRole('list', { name: 'About this story' });
+    await expect(facts.getByText('Classic', { exact: true })).toBeVisible();
+    await expect(facts.getByText('Completed', { exact: true })).toHaveCount(0);
     const labels = page.getByRole('heading', { name: 'Labels from the writer' }).locator('..');
     await expect(labels.getByText('Completed', { exact: true })).toHaveCount(0);
     await expect(labels.getByText('First published')).toBeVisible();
     await expect(labels.getByText('1888', { exact: true })).toBeVisible();
 
     // Beside the cover: the title starts to the right of the cover and above its bottom edge.
-    const coverBox = await header.locator('div').first().boundingBox();
+    // The hero is a section named by the title (NEWLOOK-5a); its page column's first box is the
+    // cover, the box after it holds the facts and the title.
+    const hero = page.getByRole('region', { name: 'Old lighthouse tales' });
+    const coverBox = await hero.locator('[data-page-column] > div').first().boundingBox();
     const titleBox = await title.boundingBox();
     expect(coverBox).not.toBeNull();
     expect(titleBox).not.toBeNull();
@@ -110,7 +112,7 @@ test.describe('classics show their real author (S1-E5-06)', () => {
     expect(titleBox.y).toBeLessThan(coverBox.y + coverBox.height);
   });
 
-  test('axe: the author card at every width', async ({ page }) => {
+  test('axe: the classic story page at every width', async ({ page }) => {
     for (const view of everyView([`/s/${slug}`])) {
       await checkScreen(page, view);
     }

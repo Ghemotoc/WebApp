@@ -88,7 +88,10 @@ export function SpaceMembersList({ space }: { space: Space }) {
     matches(member, search.trim().toLowerCase()),
   );
   return (
-    <section aria-labelledby={`${fieldId}-heading`} className="flex flex-col gap-4">
+    <section
+      aria-labelledby={`${fieldId}-heading`}
+      className="flex min-w-0 scroll-mt-6 flex-col gap-4 rounded-card bg-surface px-6 py-6"
+    >
       <h2
         id={`${fieldId}-heading`}
         className="m-0 font-heading type-heading font-bold text-ink-heading"

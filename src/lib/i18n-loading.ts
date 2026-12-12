@@ -18,14 +18,7 @@
 import type { i18n as I18nInstance, ResourceLanguage } from 'i18next';
 
 /** The namespaces every page needs; the rest load with their screens (namespace-translations). */
-export const eagerNamespaces = [
-  'common',
-  'legal',
-  'auth',
-  'account',
-  'writing',
-  'reading',
-] as const;
+export const eagerNamespaces = ['common', 'legal', 'account', 'writing', 'reading'] as const;
 
 /**
  * Feature namespaces the chapter reader shows (the writer's card, the story's place in the library,
@@ -40,7 +33,7 @@ const englishLoadedHere = [...eagerNamespaces, ...readerFeatureNamespaces];
 
 /** The English files, each a chunk of its own that downloads only when asked for. */
 const englishFiles = import.meta.glob<{ default: Record<string, unknown> }>(
-  '../locales/en/{common,legal,auth,account,writing,reading,people,ads,library}.json',
+  '../locales/en/{common,legal,account,writing,reading,people,ads,library}.json',
 );
 
 /** Languages whose files are already here, by language code (filled by tests and by loading). */

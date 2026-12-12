@@ -1,5 +1,6 @@
 {
   "yearBeforeChrist": "{{year}} BC",
+  "titleLimit": "Titles can be up to {{max}} characters.",
   "home": {
     "documentTitle": "{{productName}}",
     "eyebrow": "For writers and readers",
@@ -12,7 +13,7 @@
     "pageTitle": "{{title}} · {{productName}}",
     "mainNavigation": "Main",
     "footer": {
-      "about": "A free website for writing and reading stories, poems, plays and non-fiction. Writers keep the rights to their work, and there are no tracking ads. In Romanian and English, starting in Romania.",
+      "about": "A free website for writing and reading stories, poems, plays and non-fiction. No tracking ads.",
       "read": "Read",
       "trending": "Trending this week",
       "writeAndTalk": "Write and talk",
@@ -25,7 +26,25 @@
       "reportWithoutAccount": "Report without an account",
       "aboutApps": "About the apps",
       "forPartners": "For partners",
-      "aboutUs": "About us"
+      "aboutUs": "About us",
+      "discover": "Discover",
+      "classics": "Classics",
+      "poetry": "Poetry",
+      "guides": "Guides",
+      "write": "Write",
+      "startStory": "Start a story",
+      "storyAtlas": "Story Atlas",
+      "writingGuides": "Writing guides",
+      "contact": "Contact",
+      "reportProblem": "Report a problem",
+      "terms": "Terms",
+      "privacy": "Privacy",
+      "cookies": "Cookies",
+      "communityRules": "Community rules",
+      "storeBadge": {
+        "appStore": "Download on the App Store",
+        "googlePlay": "Get it on Google Play"
+      }
     },
     "search": "Search",
     "searchLabel": "Search stories, writers and Together",
@@ -37,12 +56,12 @@
       "logIn": "Log in",
       "resetPassword": "Reset password",
       "setUp": "Set up the account",
+      "finishAccount": "Finish the account",
       "ageCheck": "Age check",
       "newStory": "New story",
       "editChapter": "Edit chapter",
       "character": "Character",
       "reading": "Reading",
-      "chat": "Chat",
       "newThread": "New thread",
       "thread": "Thread"
     }
@@ -79,7 +98,27 @@
     "help": "Help",
     "write": "Write",
     "notificationsManyUnread": "Notifications, {{number}} new",
-    "messagesManyUnread": "Messages, {{number}} chats with new messages"
+    "messagesManyUnread": "Messages, {{number}} chats with new messages",
+    "inbox": "Inbox",
+    "inboxUnread_one": "Inbox, {{count}} new",
+    "inboxUnread_few": "Inbox, {{count}} new",
+    "inboxUnread_other": "Inbox, {{count}} new",
+    "inboxManyUnread": "Inbox, {{number}} new",
+    "logIn": "Log in",
+    "joinFree": "Join free",
+    "search": "Search",
+    "classes": "Classes",
+    "menu": {
+      "discover": "Discover",
+      "classics": "Classics",
+      "poetry": "Poetry",
+      "startStory": "Start a story",
+      "writingGuides": "Writing guides",
+      "storyAtlas": "Story Atlas",
+      "forums": "Forums",
+      "spaces": "Spaces",
+      "joinClass": "Join a class"
+    }
   },
   "theme": {
     "label": "Mode",
@@ -87,7 +126,8 @@
     "light": "Light",
     "night": "Night",
     "dayMode": "Day mode",
-    "nightMode": "Night mode"
+    "nightMode": "Night mode",
+    "day": "Day"
   },
   "language": {
     "label": "Language",
@@ -110,9 +150,11 @@
     "readingSaving": "Saving…",
     "readingSaved": "Saved. The story lists follow these languages now.",
     "readingSaveFailed": "We couldn’t save that. Check your connection and try again.",
-    "readingLoadFailed": "We couldn’t load the languages you read. Refresh the page to try again."
+    "readingLoadFailed": "We couldn’t load the languages you read. Refresh the page to try again.",
+    "barLabel": "Language: {{language}}"
   },
   "shelf": {
+    "rankNumber": "Number {{rank}},",
     "regionLabel": "{{title}}, scrolls sideways",
     "previousIn": "Previous in {{title}}",
     "nextIn": "Next in {{title}}",
@@ -144,10 +186,15 @@
   },
   "notFound": {
     "documentTitle": "Page not found",
-    "heading": "We can’t find that page",
-    "body": "It may have moved, or the story was made private. Try searching, or go back to Read.",
-    "search": "Search {{productName}}",
-    "goDiscover": "Go to Read"
+    "titleLine1": "Lost the",
+    "titleLine2": "thread.",
+    "lead": "The address doesn’t lead anywhere. The rest of {{productName}} is one click away.",
+    "heading": "This page isn’t here",
+    "body": "It may have moved, or the story was made private.",
+    "searchLabel": "Search {{productName}}",
+    "searchPlaceholder": "Search stories, writers and Together",
+    "goDiscover": "Go to Read",
+    "goHome": "Go to Home"
   },
   "errorPage": {
     "documentTitle": "Something went wrong",
@@ -218,12 +265,8 @@
     }
   },
   "website": {
-    "whyEyebrow": "Why write here",
-    "coverWall": "Covers of stories on {{productName}}: {{titles}}",
     "trending": "Trending this week",
-    "trendingEyebrow": "Trending",
     "completed": "Completed stories",
-    "completedEyebrow": "Finished",
     "readFailed": "We couldn’t load this page’s text. Check your connection and try again.",
     "noticeLabel": "Notice",
     "noticeMore": "Find out more",
@@ -234,6 +277,7 @@
       "heading": "How can we help?",
       "intro": "Short guides to writing, reading and staying safe here, and answers to the questions people ask most.",
       "questions": "Popular questions",
+      "inThisPage": "In this page",
       "back": "Help pages",
       "notFoundHeading": "We can’t find that help page",
       "notFound": "It may have moved or been taken down. All help pages are on the Help page.",
@@ -249,29 +293,17 @@
       "updatedLine_other": "Updated {{date}} · {{count}} min read",
       "stillStuck": {
         "heading": "Still stuck?",
-        "supportTitle": "Ask the support team",
-        "supportLine": "A person reads every request. We usually answer within one working day.",
-        "contactTitle": "Contact us",
-        "contactLine": "Questions about {{productName}}, partners and schools.",
-        "reportTitle": "Report something",
-        "reportLine": "You can report without an account.",
-        "safetyTitle": "How we keep people safe",
-        "safetyLine": "Ages, messages, ratings and reports."
+        "line": "A person answers every request.",
+        "askForHelp": "Ask for help",
+        "contact": "Contact us",
+        "report": "Report something",
+        "safetyLink": "How people are kept safe: the community guidelines"
       }
     },
-    "allGenres": "Every genre",
-    "genreChips": "Show trending stories by genre",
-    "noTrending": "No stories in this genre are trending yet. Try another one.",
-    "spacesLabel": "Spaces people started",
-    "busyThreads": "Busy threads this week",
-    "threadLine_one": "Started by {{name}} · {{count}} reply",
-    "threadLine_few": "Started by {{name}} · {{count}} replies",
-    "threadLine_other": "Started by {{name}} · {{count}} replies",
-    "questionsEyebrow": "Questions",
     "moreHelp": {
-      "lead": "Something else?",
-      "contact": "Contact us",
-      "guidelines": "Read the community guidelines",
+      "label": "More help before joining",
+      "anythingElse": "Anything else goes to",
+      "help": "More questions in Help",
       "report": "Report something without an account"
     },
     "homeComment": {
@@ -279,7 +311,28 @@
       "onParagraph": "on paragraph {{number}}",
       "commented": "commented",
       "place": "{{story}} · Chapter {{position}}"
-    }
+    },
+    "landing": {
+      "passageLabel": "From a classic",
+      "readFromHere": "Read from here",
+      "readFromHereLabel": "Read from here: {{title}}",
+      "anotherPassage": "Another passage",
+      "sketch": {
+        "prose": "Prose",
+        "poem": "Poem",
+        "play": "Play",
+        "titleLabel": "Chapter title",
+        "titlePlaceholder": "Chapter title",
+        "textLabel": "Story text",
+        "textPlaceholder": "Start writing here. Nothing is saved until you join.",
+        "words_one": "{{count}} word",
+        "words_few": "{{count}} words",
+        "words_other": "{{count}} words"
+      }
+    },
+    "allGenres": "Every genre",
+    "genreChips": "Show trending stories by genre",
+    "noTrending": "No stories in this genre are trending yet. Try another one."
   },
   "sheet": {
     "close": "Close"
@@ -299,6 +352,7 @@
     "done": ", done"
   },
   "loading": {
+    "page": "Loading the page…",
     "shelf": "Loading the stories…"
   },
   "undo": {
@@ -307,6 +361,7 @@
   },
   "chapterKinds": {
     "numbered": "Chapter {{number}}",
+    "numbered_poem": "Poem {{number}}",
     "names": {
       "chapter": "Chapter",
       "prologue": "Prologue",

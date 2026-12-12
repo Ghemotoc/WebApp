@@ -1,6 +1,5 @@
 /**
- * TouchDeviceGate: on a phone or a touch-only tablet, the page, or "For now, the test runs on a
- * computer" in its place while the desktop_only flag is on (TRIAL-DESKTOP; board J33).
+ * TouchDeviceGate: on a phone or a touch-only tablet, the page, or "Apps on the way." (NEWLOOK-2) in its place while the desktop_only flag is on (TRIAL-DESKTOP; board J33).
  *
  * Who uses it: DesktopOnlyGate, which fetches this file only on a touch-first device, so a
  * computer's first download carries none of it (the reader's download budget, QA-1b).

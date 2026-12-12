@@ -178,7 +178,7 @@ test.describe('coming back to the same place (design books item 17)', () => {
     await expect(page).toHaveURL(new RegExp(`/s/${englishSlug}$`));
     await expect(page.getByRole('heading', { level: 1, name: 'The kept place' })).toBeVisible();
     await page.getByRole('button', { name: /^Read in:/ }).click();
-    await page.getByRole('link', { name: /^Română ·/ }).click();
+    await page.getByRole('link', { name: /^Română\s*·/ }).click();
     await expect(page).toHaveURL(new RegExp(`/s/${romanianSlug}$`));
     await expectKeptInAccount(readerId, 'story_edition');
     await page.context().close();

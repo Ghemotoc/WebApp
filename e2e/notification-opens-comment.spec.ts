@@ -88,15 +88,18 @@ async function openAs(browser: Browser, persona: keyof typeof personaIds): Promi
 /**
  * Opens the notification whose quote is the given comment.
  *
- * @param page - the page on /notifications
+ * @param page - the page on the Inbox's notes (/notifications forwards there)
  * @param quote - the comment's words
  */
 async function openNotification(page: Page, quote: string) {
+  // In the Inbox (NEWLOOK-9a, board E12) a note on a chapter opens beside the list first; its
+  // "Open in chapter N" goes to the exact place.
   await page
     .getByRole('listitem')
     .filter({ hasText: `“${quote}”` })
     .getByRole('link')
     .click();
+  await page.getByRole('link', { name: /^Open in (chapter \d+|the chapter)$/ }).click();
 }
 
 test.describe('a notification opens the comment itself (E11)', () => {

@@ -264,7 +264,7 @@ test.describe('epic S1-E8 class points journeys (S1-E8-QA2)', () => {
     await expect(section.getByText('Saved. This chapter has 3 points')).toBeVisible();
 
     // Step 3: what is left is real text a screen reader reads, on the chapter and the class.
-    await expect(section.getByText('7 of 10 left', { exact: true })).toBeVisible();
+    await expect(section.getByText('7 of 10 left this week', { exact: true })).toBeVisible();
     await kid.goto(`/spaces/${classSlug}`);
     await expect(kid.getByText('7 of 10 left', { exact: true })).toBeVisible();
 

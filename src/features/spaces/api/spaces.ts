@@ -569,7 +569,7 @@ export async function fetchSpace(client: AppSupabaseClient, slug: string): Promi
 }
 
 /**
- * Asks whether a name is free, for the form's "This name is available."
+ * Asks whether a name is free, for the form's "This name is free."
  *
  * @param client - the Supabase client
  * @param name - the name as typed

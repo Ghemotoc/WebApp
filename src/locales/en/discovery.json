@@ -1,15 +1,21 @@
 {
   "discover": {
     "documentTitle": "Read · {{productName}}",
-    "intro": "New chapters from writers on {{productName}}, by category and tag. Nothing here is picked from what you read.",
     "loadFailed": "We couldn’t load the stories. Check your connection and try again.",
     "empty": "No stories are published yet. Be the first: start writing.",
     "writeLink": "Start writing",
     "howRanking": "How ranking works",
-    "title": "Read",
-    "followedUpdates_one": "Writers you follow updated {{count}} story this week",
-    "followedUpdates_other": "Writers you follow updated {{count}} stories this week",
-    "followedUpdates_few": "Writers you follow updated {{count}} stories this week"
+    "eyebrow": "Read · {{date}}",
+    "heading": "Stories, poems, plays and essays.",
+    "introClassics_one": "New chapters from writers on {{productName}} and {{formatted}} classic, by genre and tag.",
+    "introClassics_few": "New chapters from writers on {{productName}} and {{formatted}} classics, by genre and tag.",
+    "introClassics_other": "New chapters from writers on {{productName}} and {{formatted}} classics, by genre and tag.",
+    "introNoClassics": "New chapters from writers on {{productName}}, by genre and tag.",
+    "everyShelf": "That’s every shelf",
+    "everyShelfMore": "More in",
+    "everyShelfLink": "Search and on each genre page.",
+    "sideLabel": "Writing, reading and writers to follow",
+    "title": "Read"
   },
   "lists": {
     "following": "New from writers you follow",
@@ -44,7 +50,16 @@
     "readerLibrary": "{{name}}",
     "readerLibraryEyebrow": "Library",
     "shared": "Most shared this week",
-    "sharedEyebrow": "Passed on by readers"
+    "sharedEyebrow": "Passed on by readers",
+    "followingLead": "New chapters and stories from writers you follow, the newest first.",
+    "pickedLead": "Stories in the genres picked when joining.",
+    "updatedLead": "Stories with a new chapter, the latest first.",
+    "newLead": "Stories that started most recently.",
+    "completedLead": "Stories with every chapter out, ready to read to the end.",
+    "popularLead": "Stories readers read and liked most lately.",
+    "risingLead": "Stories by writers who started publishing recently.",
+    "classicsLead": "Public-domain works, free to read for good.",
+    "sharedLead": "Stories readers passed on most in the last 7 days."
   },
   "card": {
     "meta_one": "{{writer}} · {{count}} chapter",
@@ -53,7 +68,14 @@
     "appOnly": "In the app only",
     "languageOriginal": "{{code}} · original",
     "originalHidden": ", the original",
-    "writerAndTranslator": "{{writer}} · Translated by {{translator}}"
+    "writerAndTranslator": "{{writer}} · Translated by {{translator}}",
+    "completed": "Completed",
+    "newPoem": "New poem",
+    "newStory": "New story",
+    "newChapter": "New chapter {{number}}",
+    "reads_one": "{{formatted}} read",
+    "reads_few": "{{formatted}} reads",
+    "reads_other": "{{formatted}} reads"
   },
   "seeAll": {
     "documentTitle": "{{title}} · {{productName}}",
@@ -96,8 +118,9 @@
     "tagEmpty": "No stories use #{{tag}} yet",
     "backToRead": "Back to Read",
     "ratingUpTo": "Ratings up to",
+    "ratingHiddenFact": "Hidden by age",
+    "ratingHiddenTipLabel": "About hidden ratings",
     "upToMyAge": "Up to my age",
-    "ratingUpToHint": "Ratings above your age never show, whatever you pick.",
     "upToRating": "Up to {{rating}}",
     "length": "Length",
     "anyLength": "Any length",
@@ -109,7 +132,13 @@
     "leaveOutHint": "Stories rated 16+ or 18+ for these reasons stay off the list.",
     "leavingOut_one": "Leaving out {{count}} label",
     "leavingOut_few": "Leaving out {{count}} labels",
-    "leavingOut_other": "Leaving out {{count}} labels"
+    "leavingOut_other": "Leaving out {{count}} labels",
+    "countSentence_one": "{{formatted}} story.",
+    "countSentence_few": "{{formatted}} stories.",
+    "countSentence_other": "{{formatted}} stories.",
+    "ratingSentence": "Ratings above the reader’s age never show.",
+    "otherLists": "Other lists",
+    "sideLabel": "More lists"
   },
   "sort": {
     "relevance": "Best match",
@@ -122,40 +151,30 @@
     "writer": "Writer, A to Z",
     "shared": "Most shared this week"
   },
-  "greeting": {
-    "morning": "Good morning, <name>{{name}}.</name>",
-    "afternoon": "Good afternoon, <name>{{name}}.</name>",
-    "evening": "Good evening, <name>{{name}}.</name>",
-    "birthdayMonth": "Happy birthday month, <name>{{name}}!</name>",
-    "anniversary": "Happy {{productName}} anniversary, <name>{{name}}!</name>"
-  },
   "featured": {
     "carousel": "carousel",
     "slide": "slide",
     "label": "Featured this week",
-    "eyebrow": "Featured this week",
     "slideLabel": "{{position}} of {{count}}: {{title}}",
     "readStory": "Read the story",
-    "showSlide": "Show story {{position}}: {{title}}",
-    "previous": "Previous story",
-    "next": "Next story",
-    "pause": "Pause slideshow",
-    "play": "Play slideshow",
-    "newChapter": "New chapter",
-    "by": "by",
+    "previous": "Previous featured story",
+    "next": "Next featured story",
     "chapters_one": "{{count}} chapter",
     "chapters_other": "{{count}} chapters",
     "addToLibrary": "Add to library",
     "inLibrary": "In library",
     "addFailed": "That didn’t save. Check your connection and try again.",
-    "chapters_few": "{{count}} chapters"
+    "chapters_few": "{{count}} chapters",
+    "eyebrowPick": "Featured this week · staff pick",
+    "position": "{{position}} of {{count}}",
+    "staffPick": "Staff pick",
+    "logInToSave": "Log in to save",
+    "reads_one": "{{formatted}} read",
+    "reads_few": "{{formatted}} reads",
+    "reads_other": "{{formatted}} reads"
   },
   "writersToFollow": {
-    "title": "Writers to follow this week",
-    "growth_one": "+{{count}} follower this week",
-    "growth_few": "+{{count}} followers this week",
-    "growth_other": "+{{count}} followers this week",
-    "latest": "Latest:"
+    "title": "Writers to follow this week"
   },
   "cards": {
     "label": "Dashboard",
@@ -184,12 +203,13 @@
   "risingWriters": {
     "title": "New and rising writers",
     "bandTitle": "Draw inspiration from new and rising writers",
-    "writes": "Writes {{category}}"
-  },
-  "writersBox": {
-    "title": "Writers",
-    "toFollow": "To follow this week",
-    "rising": "New and rising"
+    "writes": "Writes {{category}}",
+    "stories_one": "{{formatted}} story",
+    "stories_few": "{{formatted}} stories",
+    "stories_other": "{{formatted}} stories",
+    "followers_one": "{{formatted}} follower",
+    "followers_few": "{{formatted}} followers",
+    "followers_other": "{{formatted}} followers"
   },
   "popularIn": {
     "label": "Popular in",
@@ -203,10 +223,59 @@
     "why": "Why am I seeing this?",
     "whyMoreBy": "Other stories by the writer of this one that you can read.",
     "whyLikeThis": "At least 5 readers who finished this story also finished these. Only totals are counted, never who.",
-    "whyBecause": "You finished {{title}}, and at least 5 readers who finished it also finished these. Turn this off in Settings › Privacy, under Suggestions from reading."
+    "whyBecause": "You finished {{title}}, and at least 5 readers who finished it also finished these. Turn this off in Settings › Privacy, under Suggestions from reading.",
+    "whyRow": "Why this row?"
   },
   "topicTags": {
     "top": "Tags in this genre",
     "related": "Related"
+  },
+  "classicsPage": {
+    "documentTitle": "Classics · {{productName}}",
+    "kicker": "Classics",
+    "title_one": "{{formatted}} book, free and complete",
+    "title_few": "{{formatted}} books, free and complete",
+    "title_other": "{{formatted}} books, free and complete",
+    "titleNoCount": "Books free and complete",
+    "lead": "Every word checked against its source. Each book names where it came from and its licence.",
+    "howLink": "How classics are chosen and checked",
+    "passageLabel": "A passage from the classics",
+    "readFromHere": "Read from here",
+    "readFromHereLabel": "Read from here: {{title}}",
+    "anotherPassage": "Another passage",
+    "languageGroup": "Language of the classics",
+    "language": {
+      "ro": "Romanian",
+      "en": "English",
+      "world": "World, translated"
+    },
+    "searchLink": "Search the classics",
+    "shelf": {
+      "ro": "Romanian classics",
+      "en": "English classics",
+      "world": "World classics",
+      "poems": "Poems",
+      "plays": "Plays",
+      "short": "Short and complete"
+    },
+    "steps": {
+      "heading": "How a classic gets here",
+      "found": {
+        "title": "Found in a public source",
+        "body": "Wikisource, Project Gutenberg or a national library, and only when the writer died in 1955 or earlier and the book came out before 1931."
+      },
+      "checked": {
+        "title": "Checked word for word",
+        "body": "Every line against the source. Only the layout changes: chapters, paragraphs and the reading look."
+      },
+      "credited": {
+        "title": "Credited",
+        "body": "Each book names its source and licence, with links. A few are hidden in countries where they are still under copyright."
+      }
+    },
+    "endTitle": "That’s every shelf",
+    "endMore": "More in",
+    "endSearch": "Search",
+    "endRest": "and on each genre page."
   }
 }

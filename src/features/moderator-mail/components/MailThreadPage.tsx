@@ -2,25 +2,27 @@
  * MailThreadPage: /moderator-mail/:reference, one thread with the moderation team (story
  * S1-E10-11; board ModMailOne in the liquid glass redesign, bundle G8c; user stories bundle 10, board J24).
  *
- * Board J24: the trail "Settings / Moderator mail / M-000231", the subject as the title with one
- * meta line under it (the state in bold, the reference and the decision it is about), the
- * messages as blocks (the team's tinted), then the answer box straight on the page with the "Text
- * only" hint under it, and the note that answering a closed thread opens it again. The member never sees internal
+ * Board J24 (NEWLOOK-12b): inside Settings' frame (MailFrame, Privacy and safety open), the subject
+ * as the title with one meta line under it (the state in bold, the reference and the decision it
+ * is about), the messages as blocks (the team's tinted), then the answer in one box with the
+ * "Text only" hint under it and the note that answering a closed thread opens it again. The member never sees internal
  * notes or which person on the team wrote. A reference that isn't theirs reads as "not found".
  * Who shows it: the router; a moderator_mail_reply notification links here.
- * What it calls: useMyMailThread, MailMessages, MailReplyForm, MetaLine.
+ * What it calls: useMyMailThread, MailFrame, SettingsPageHead, MailMessages, MailReplyForm,
+ * MetaLine.
  */
 import { useParams } from 'react-router';
 
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
-import { PageContainer } from '@/components/ui/PageContainer';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
+import { SettingsPageHead } from '@/components/ui/SettingsPageHead';
 
 import type { MailThread } from '../api/moderatorMail';
 import { useMyMailThread } from '../hooks/useMyMail';
 import { useMailTranslation } from '../registerMailTranslations';
 
-import { MailBreadcrumb } from './MailBreadcrumb';
+import { MailFrame } from './MailFrame';
 import { MailMessages } from './MailMessages';
 import { MailReplyForm } from './MailReplyForm';
 
@@ -41,12 +43,9 @@ function ThreadHeader({ thread }: { thread: MailThread }) {
     facts.push({ text: t('thread.aboutDecision', { reference: thread.statementReference }) });
   }
   return (
-    <header className="flex min-w-0 flex-col gap-2">
-      <h1 className="m-0 type-title break-words text-ink-heading lg:type-display">
-        {thread.subject}
-      </h1>
+    <SettingsPageHead title={thread.subject}>
       <MetaLine facts={facts} />
-    </header>
+    </SettingsPageHead>
   );
 }
 
@@ -58,14 +57,14 @@ function ThreadHeader({ thread }: { thread: MailThread }) {
 function ThreadBody({ state }: { state: ReturnType<typeof useMyMailThread> }) {
   const { t } = useMailTranslation();
   if (state.thread.isError) return <Notice tone="error">{t('thread.loadFailed')}</Notice>;
-  if (state.thread.isPending) return null;
+  if (state.thread.isPending) return <PagePlaceholder shape="people" isInsidePage />;
   const thread = state.thread.data;
   if (thread === null) return <p className="m-0 text-ink-muted">{t('thread.notFound')}</p>;
   return (
-    <div className="flex max-w-[820px] flex-col gap-8">
+    <>
       <ThreadHeader thread={thread} />
       <MailMessages messages={thread.messages} />
-      <div className="flex flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-3 rounded-card bg-surface px-6 py-6">
         <MailReplyForm
           id="mail-reply"
           label={t('thread.replyLabel')}
@@ -77,7 +76,7 @@ function ThreadBody({ state }: { state: ReturnType<typeof useMyMailThread> }) {
         />
         <p className="m-0 type-meta text-ink-muted">{t('thread.reopens')}</p>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -91,10 +90,8 @@ export function MailThreadPage() {
   const { reference = '' } = useParams();
   const state = useMyMailThread(reference);
   return (
-    <PageContainer className="flex flex-col gap-8 pt-8 pb-16">
-      <title>{t('thread.documentTitle', { reference })}</title>
-      <MailBreadcrumb current={reference} />
+    <MailFrame documentTitle={t('thread.documentTitle', { reference })} current={reference}>
       <ThreadBody state={state} />
-    </PageContainer>
+    </MailFrame>
   );
 }

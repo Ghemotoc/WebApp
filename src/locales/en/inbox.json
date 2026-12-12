@@ -1,0 +1,120 @@
+{
+  "title": "Inbox",
+  "documentTitle": "Inbox",
+  "signedOut": "Log in to see the Inbox.",
+  "logIn": "Log in",
+  "loadFailed": "The Inbox couldn't load. Try again in a moment.",
+  "listLabel": "Inbox list",
+  "markAllRead": "Mark everything as read",
+  "markFailed": "The notes couldn't be marked as read. Try again.",
+  "showOlder": "Show older notes",
+  "filters": {
+    "label": "Show",
+    "everything": "Everything",
+    "messages": "Messages",
+    "notes": "Notes",
+    "requests": "Requests"
+  },
+  "empty": {
+    "everything": "Nothing here yet.",
+    "messages": "No messages yet.",
+    "notes": "No notes yet.",
+    "requests": "No requests waiting."
+  },
+  "row": {
+    "new": "New",
+    "message": "message",
+    "request": "message request",
+    "you": "You: {{text}}",
+    "removed": "[Removed by the moderation team]",
+    "waiting": "Waiting for an answer",
+    "saidNoThanks": "Said no thanks",
+    "notFollowed": "Not followed yet. {{text}}",
+    "notFollowedOnly": "Not followed yet."
+  },
+  "request": {
+    "accept": "Accept",
+    "decline": "Decline",
+    "block": "Block",
+    "acceptName": "Accept the request from {{name}}",
+    "declineName": "Decline the request from {{name}}",
+    "blockName": "Block {{name}}",
+    "accepted": "Accepted",
+    "inMessages": "{{name}} is in Messages now",
+    "declined": "Declined. {{name}} isn't told.",
+    "failed": "That didn't work. Try again in a moment."
+  },
+  "panel": {
+    "pick": "Pick a message or a note to read it here.",
+    "back": "Back to the Inbox",
+    "profile": "Profile",
+    "chatLabel": "Chat with {{name}}",
+    "noteLabel": "Note from {{name}}",
+    "moreFor": "More for the chat with {{name}}"
+  },
+  "note": {
+    "openIn": "Open in chapter {{number}}",
+    "openNote": "Open in the chapter",
+    "replyLabel": "Reply to {{name}}",
+    "replyHint": "The reply goes into the chapter's notes, not into Messages.",
+    "reply": "Reply",
+    "missing": "Write a reply first.",
+    "sent": "Reply posted in the chapter's notes.",
+    "failed": "The reply couldn't be posted. Try again in a moment."
+  },
+  "decision": {
+    "titles": {
+      "comment": "Decision about a comment",
+      "story": "Decision about a story",
+      "chapter": "Decision about a chapter",
+      "forum_post": "Decision about a post",
+      "forum_thread": "Decision about a thread",
+      "message": "Decision about a message",
+      "profile": "Decision about the profile",
+      "picture": "Decision about a picture",
+      "other": "Decision about a post",
+      "account": "Decision about the account"
+    },
+    "from": "From the moderation team · always sent",
+    "on": "On",
+    "decision": "Decision",
+    "why": "Why",
+    "decidedBy": "Decided by",
+    "byPerson": "A person on the team, {{date}}",
+    "wrong": "Think it's wrong?",
+    "howToAsk": "Ask within 6 months. A different moderator looks again.",
+    "ask": "Ask for another look",
+    "history": "Reports and decisions",
+    "notFound": "The details of this decision are in",
+    "loadFailed": "The decision couldn't load here. It is also in"
+  },
+  "newChat": {
+    "button": "New chat",
+    "title": "New chat",
+    "close": "Close",
+    "to": "To",
+    "toHint": "People you follow who can get a message from you. Type to narrow the list.",
+    "peopleFound": "People found",
+    "nobodyFound": "Nobody with that name among the people you follow.",
+    "pickSomeone": "Pick who the message is for.",
+    "writeSomething": "Write a message first.",
+    "cancel": "Cancel"
+  },
+  "settings": {
+    "title": "Inbox settings",
+    "savedAtOnce": "Saved as soon as they change",
+    "back": "Back to chat",
+    "messages": "Messages",
+    "emails": "Emails",
+    "emailsTipLabel": "About emails that always go out",
+    "emailsTip": "Decisions about posts, and account, safety and legal emails, always go out. No marketing emails under 18.",
+    "newMessages": "New messages",
+    "byEmail": "By email",
+    "off": "Off",
+    "emailFor": "Email for {{label}}",
+    "everyOther": "Quiet hours and every other email:",
+    "notificationsLink": "Settings › Notifications",
+    "loadFailed": "The settings couldn't load. Try again in a moment.",
+    "saveFailed": "That couldn't be saved. Try again."
+  }
+}

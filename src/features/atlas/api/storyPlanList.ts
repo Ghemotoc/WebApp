@@ -9,6 +9,8 @@
  */
 import type { AppSupabaseClient } from '@/lib/supabase';
 
+import type { TargetUnit } from '../lib/planAreas';
+
 import type { WritingStatus } from './storyPlans';
 
 /** One story's plan, as a row on /plan shows it. */
@@ -17,7 +19,13 @@ export interface StoryPlanSummary {
   logline: string;
   writingStatus: WritingStatus;
   wordTarget: number;
+  /** What the target counts: words, poems or lines (NEWLOOK-8a-2, board E38). */
+  targetUnit: TargetUnit;
   wordsWritten: number;
+  /** The lines with words in the drafts. */
+  linesWritten: number;
+  /** Every live chapter (poem), drafts included. */
+  chapterCount: number;
   /** How many of its chapters are published ("6 chapters out"; board E20). */
   publishedChapters: number;
   /** When the plan, the story or a chapter was last edited ("edited 10 min ago"). */
@@ -30,7 +38,10 @@ interface StoryPlanSummaryRow {
   logline: string;
   writing_status: WritingStatus;
   word_target: number;
+  target_unit: TargetUnit;
   words_written: number;
+  lines_written: number;
+  chapter_count: number;
   published_chapters: number;
   edited_at: string;
 }
@@ -57,7 +68,10 @@ export async function fetchMyStoryPlans(client: AppSupabaseClient): Promise<Stor
     logline: row.logline,
     writingStatus: row.writing_status,
     wordTarget: row.word_target,
+    targetUnit: row.target_unit,
     wordsWritten: row.words_written,
+    linesWritten: row.lines_written,
+    chapterCount: row.chapter_count,
     publishedChapters: row.published_chapters,
     editedAt: row.edited_at,
   }));

@@ -2,7 +2,7 @@
  * StorySeriesLine: "Book 2 of The Salt Mine books" on a story page, linking to the reader's series
  * page (story PREMIUM-2a, board B20: "Each book's story page links here"). Nothing shows when the
  * story is in no series this reader may see.
- * Who uses it: StoryHeader (src/features/reading). What it calls: useStorySeriesLine →
+ * Who uses it: StoryHero (src/features/reading). What it calls: useStorySeriesLine →
  * story_series_line().
  */
 import { Link } from 'react-router';

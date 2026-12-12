@@ -7,8 +7,10 @@
  * "#tag", user story 1.9, board A09), someone's library and /search/stories?q= (every story a
  * search finds, S1-E5-04). The address decides the list (listFromParams()). A writer's every
  * story, /u/:handle/stories, is ProfileStoriesPage (board C05).
- * What it shows: StoryListHeader (with the rating line under the title), the "Filter and sort"
- * button and its panel, then the stories as a grid with "Show 20 more" (StoryGrid), with the
+ * What it shows: StoryListHeader (the title, then a lead with the list's sentence, its count and
+ * the rating line), the "Filter and sort" button and its panel, then the stories as a grid with
+ * "Show 20 more" (StoryGrid; Popular and Most shared number their cards in their own order), and
+ * beside a list named by its kind alone a side column with "Other lists" (NEWLOOK-4b), with the
  * list's banner across the grid after every two rows (bundle G7e; Robert, 20 Nov 2026; user
  * stories 1.5 and 1.9, boards A05, A06 and A09). Filters
  * and the sort live in the address, so a list can be shared;
@@ -20,6 +22,7 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Notice } from '@/components/ui/Notice';
@@ -38,10 +41,12 @@ import {
   listFromParams,
   requestFromAddress,
 } from '../lib/listAddresses';
+import { hasOtherLists } from '../lib/otherLists';
 import { rememberedSort, rememberSort } from '../lib/sortMemory';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
 import { DiscoverShelf } from './DiscoverShelf';
+import { OtherLists } from './OtherLists';
 import { StoryGrid, type StoryGridAd } from './StoryGrid';
 import { PopularInNote } from './PopularInNote';
 import { StoryListFilters } from './StoryListFilters';
@@ -111,25 +116,42 @@ function sortInUse(request: ListRequest): SortOrder {
 }
 
 /**
+ * Whether the cards carry their place number (board A05: "1 The Lantern Keeper"). Only a list
+ * that is a ranking numbers its cards, and only in its own order: re-sorted by newest, a number
+ * would say something untrue.
+ *
+ * @param request - the list
+ * @param sortOrder - the sort in use
+ * @returns true for Popular and Most shared in their own order
+ */
+function isRankedList(request: ListRequest, sortOrder: SortOrder): boolean {
+  const isRanking = request.kind === 'popular' || request.kind === 'shared';
+  return isRanking && sortOrder === listDefaultSort(request.kind);
+}
+
+/**
  * The stories, or why there are none.
  *
  * @param request - the list with its filters
+ * @param sortOrder - the sort in use (a ranked list numbers its cards only in its own order)
  * @param list - what useStoryList() answered
  * @param onClearFilters - takes every filter away
  * @returns the grid, an empty state or an error
  */
 function ListResults({
   request,
+  sortOrder,
   list,
   onClearFilters,
 }: {
   request: ListRequest;
+  sortOrder: SortOrder;
   list: ReturnType<typeof useStoryList>;
   onClearFilters: () => void;
 }) {
   const { t } = useDiscoveryTranslation();
   if (list.loadFailed) return <Notice tone="error">{t('discover.loadFailed')}</Notice>;
-  if (!list.isLoaded) return null;
+  if (!list.isLoaded) return <PagePlaceholder shape="list" isInsidePage />;
   if (list.stories.length > 0) {
     return (
       <StoryGrid
@@ -138,6 +160,8 @@ function ListResults({
         isLoadingMore={list.isLoadingMore}
         onLoadMore={list.loadMore}
         ad={gridAdFor(request)}
+        cardLines={request.kind === 'classics' ? 'writer' : 'reads'}
+        isRanked={isRankedList(request, sortOrder)}
       />
     );
   }
@@ -268,10 +292,33 @@ function ListBody({
       {request.kind === 'classics' && listAdSlot(request, true)}
       <ListResults
         request={request}
+        sortOrder={sortOrder}
         list={list}
         onClearFilters={() => onChange(withoutFilters(request))}
       />
     </>
+  );
+}
+
+/**
+ * The page's columns (board A05, the kit's `hm`): the list on the left and, from 1200 px, a
+ * 400 px side column with "Other lists" (OtherLists), 48 px apart. A list with no side box keeps
+ * one column, as before.
+ *
+ * @param props.kind - the page's list
+ * @param props.children - the header and the list
+ * @returns the columns
+ */
+function ListColumns({ kind, children }: { kind: ListRequest['kind']; children: ReactNode }) {
+  const { t } = useDiscoveryTranslation();
+  if (!hasOtherLists(kind)) return <div className="flex min-w-0 flex-col gap-8">{children}</div>;
+  return (
+    <div className="grid grid-cols-1 gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="flex min-w-0 flex-col gap-10">{children}</div>
+      <aside aria-label={t('seeAll.sideLabel')} className="flex min-w-0 flex-col gap-5">
+        <OtherLists currentKind={kind} />
+      </aside>
+    </div>
   );
 }
 
@@ -309,21 +356,27 @@ function KnownListPage({ kind, listKey }: { kind: ListRequest['kind']; listKey: 
       <title>
         {t('seeAll.documentTitle', { title: heading.title, productName: brand.productName })}
       </title>
-      <StoryListHeader request={request} heading={heading} total={needsLogIn ? null : list.total} />
-      {needsLogIn ? (
-        <Notice tone="info">
-          {t(kind === 'picked' ? 'seeAll.pickedSignedOut' : 'seeAll.followingSignedOut')}{' '}
-          <Link to="/sign-in">{t('seeAll.logIn')}</Link>
-        </Notice>
-      ) : (
-        <ListBody
+      <ListColumns kind={kind}>
+        <StoryListHeader
           request={request}
-          sortOrder={sortOrder}
-          list={list}
-          genreName={heading.title}
-          onChange={changeRequest}
+          heading={heading}
+          total={needsLogIn ? null : list.total}
         />
-      )}
+        {needsLogIn ? (
+          <Notice tone="info">
+            {t(kind === 'picked' ? 'seeAll.pickedSignedOut' : 'seeAll.followingSignedOut')}{' '}
+            <Link to="/sign-in">{t('seeAll.logIn')}</Link>
+          </Notice>
+        ) : (
+          <ListBody
+            request={request}
+            sortOrder={sortOrder}
+            list={list}
+            genreName={heading.title}
+            onChange={changeRequest}
+          />
+        )}
+      </ListColumns>
     </>
   );
 }

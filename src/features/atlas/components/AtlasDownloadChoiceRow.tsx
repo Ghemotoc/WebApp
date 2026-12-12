@@ -2,7 +2,7 @@
  * AtlasDownloadChoiceRow: one choice in "Download the Atlas" (story PREMIUM-3, board E43): a
  * checkbox or a radio button with its name in bold and a quieter line under it, both part of its
  * label, so a press anywhere on the row picks it and a screen reader reads both.
- * Who uses it: AtlasDownloadScope (This book, Whole series), AtlasDownloadParts (the parts) and
+ * Who uses it: AtlasDownloadParts (the parts, two columns from 600 px) and
  * SeriesJoinMergePicks (PREMIUM-2c).
  * What it calls: nothing.
  */
@@ -40,7 +40,7 @@ export function AtlasDownloadChoiceRow({
         id={id}
         type={type}
         name={name}
-        className="mt-1 size-6 shrink-0"
+        className="mt-1 size-6 shrink-0 accent-(--quiet-pressed-bg)"
         checked={isChosen}
         onChange={onChange}
         aria-describedby={note === undefined ? undefined : `${id}-note`}

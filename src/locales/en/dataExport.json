@@ -270,6 +270,7 @@
       "library_entries": "Your library shelves, as saved in the app.",
       "live_session_reminders": "The live sessions you asked to be reminded of.",
       "manual_age_checks": "Requests for a person to check your age by hand.",
+      "member_hints": "Which tips for new members you saw and closed.",
       "member_last_active": "The last day you were in the app.",
       "messages": "The private messages you sent.",
       "moderator_mail_messages": "Messages with the moderation team.",
@@ -279,6 +280,7 @@
       "parental_consents": "What your parent or guardian agreed to, and when.",
       "picture_checks": "The checks on pictures you uploaded.",
       "quote_cards": "The quote cards you made.",
+      "reading_goals": "Your reading goal: how many stories a month and of which form.",
       "reading_habits": "Private reading streak settings.",
       "reading_list_stories": "Which stories are on each bookshelf, and when each was added.",
       "reading_lists": "Bookshelves: each name and whether it is public.",
@@ -316,6 +318,7 @@
       "teacher_checks": "The request for the Teacher badge.",
       "waitlist_entries": "Your place on the waiting list: when you joined, what you said you came for (write, read or both) and when you were let in.",
       "writer_spotlights": "Times you were picked as writer of the week, and the answer you gave.",
+      "writing_habits": "Your writing days target, writing month goal and whether you keep a streak.",
       "writing_days": "How many new words you wrote each day (never the words themselves)."
     },
     "empty": "(empty)",
@@ -323,7 +326,44 @@
   },
   "first": {
     "heading": "Download stories first",
-    "body": "Once your account is deleted, your stories are gone for good. Save every story and its plan as Word files now. You’ll stay on this step.",
-    "button": "Download stories first"
+    "body": "Deleted stories are gone for good.",
+    "button": "Download first",
+    "details": "Every story and its plan as Word files, in one ZIP. The page stays here meanwhile.",
+    "start": "Download stories"
+  },
+  "storyDownload": {
+    "title": "Download {{title}}",
+    "what": "What",
+    "whats": {
+      "whole": "The whole story, drafts included",
+      "published": "Published chapters only",
+      "chapter": "One chapter"
+    },
+    "chapter": "Chapter",
+    "format": "Format",
+    "formats": {
+      "word": "Word (.docx)",
+      "pdf": "PDF",
+      "markdown": "Markdown (.md)"
+    },
+    "chapters_one": "{{count}} chapter",
+    "chapters_few": "{{count}} chapters",
+    "chapters_other": "{{count}} chapters",
+    "footnotes_one": "{{count}} footnote",
+    "footnotes_few": "{{count}} footnotes",
+    "footnotes_other": "{{count}} footnotes",
+    "noChapters": "No chapters",
+    "privacy": "made on this device, nothing is emailed.",
+    "privacyAlone": "Made on this device, nothing is emailed.",
+    "buttons": {
+      "word": "Download Word file",
+      "pdf": "Download PDF",
+      "markdown": "Download Markdown file"
+    },
+    "cancel": "Cancel",
+    "making": "Making the file…",
+    "nothing": "There is nothing to download yet: no chapter matches this choice.",
+    "failed": "The file could not be made. Try again in a moment.",
+    "loadFailed": "The story could not be read. Close this and try again in a moment."
   }
 }

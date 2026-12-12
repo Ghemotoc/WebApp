@@ -6,7 +6,7 @@
  * Decorative, like the initials: the name is always written beside it. The picture sits in a
  * plain flat circle on the tint (`avatar-picture` in src/styles/index.css; bundle CALM-3, design
  * system Avatar/README.md: no ring, sheen or shadow).
- * Who uses it: ProfileAvatar (profile header) and ChatAvatar (messages). What it calls:
+ * Who uses it: ProfileAvatar (profile header) and PersonAvatar (the Inbox and elsewhere). What it calls:
  * useAvatarRecipe, AvatarDrawing.
  */
 import { useAvatarRecipe } from '../hooks/useAvatarRecipe';

@@ -11,13 +11,16 @@
  * changes it. On a genre or tag page the Follow button and the tag links follow (TopicFollowBar;
  * BOOKS-A06, BOOKS-A09). A sponsored category says "Sponsored by" under its heading (bundle SPONSORS-b3;
  * S1-E12-02 criterion 3), with or without a band.
- * Under the title, a line staff wrote for the genre or tag can lead the muted line (useListPageLine;
- * BOOKS-A06, BOOKS-A09).
+ * Under the title, the lead (board A05, NEWLOOK-4b): the list's own sentence, or the line staff
+ * wrote for the genre or tag (useListPageLine; BOOKS-A06, BOOKS-A09), then "4,812 stories." (the
+ * rating rule moved to "Hidden by age" in the filters, canvas Version 41). The breadcrumb is board A05's: muted 13 px words
+ * with a chevron.
  * Who uses it: StoryListPage. What it calls: useListPageBackground, useListPageLine,
  * TopicFollowBar and SponsoredByLine.
  */
 import { Link } from 'react-router';
 
+import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
 import { SponsoredByLine } from '@/features/ads/components/SponsoredByLine';
 import { cn } from '@/lib/utils';
 
@@ -39,28 +42,29 @@ export interface StoryListHeaderProps {
 }
 
 /**
- * "Discover / Fiction": the way back, with the list's own name as the current step.
+ * Read › the list, as board A05 draws it (NEWLOOK-4b): small muted words, the way back underlined,
+ * a chevron between, and the page's own name in the heading colour.
  *
- * @param props.title - the list's name
- * @returns the breadcrumb navigation
+ * @param props.title - the list's title
+ * @returns the breadcrumb
  */
 function ListBreadcrumb({ title }: { title: string }) {
   const { t } = useDiscoveryTranslation();
   return (
     <nav aria-label={t('seeAll.breadcrumb')}>
-      <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0 type-body text-ink-muted">
+      <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0 type-meta text-ink-muted">
         <li>
           <Link
             to="/discover"
-            className="inline-flex min-h-6 items-center text-link underline underline-offset-2"
+            className="inline-flex min-h-6 items-center text-ink-muted underline underline-offset-[3px]"
           >
             {t('seeAll.discover')}
           </Link>
         </li>
         {/* max-w-full and min-w-0 let one long word wrap inside a phone screen (GAPS-6 break test). */}
         <li className="flex max-w-full min-w-0 items-center gap-2">
-          <span aria-hidden="true">/</span>
-          <span aria-current="page" className="min-w-0 break-words text-ink-heading">
+          <ChevronRightIcon size={14} />
+          <span aria-current="page" className="min-w-0 font-semibold break-words text-ink-heading">
             {title}
           </span>
         </li>
@@ -70,44 +74,45 @@ function ListBreadcrumb({ title }: { title: string }) {
 }
 
 /**
- * The title and the line under it, the same inside the band and on the page (board A05: a
- * display title, then one muted line naming the list). The line is the list's description (its
- * old eyebrow), the count and "Ratings above your age never show", joined by middots; the count
- * is announced politely when a filter changes it. On a genre or tag page with a line staff wrote
- * (Staff › Website › Genre and tag pages), that line leads instead of the description (boards
- * A06 and A09).
+ * The lead under the title (board A05's `.lead`, Inter 18/30): what the list holds and how many
+ * stories it has. Rule 18's sentence sits in the filters' "Hidden by age" tip since Version 41.
  *
- * @param props.request - the list, for the staff line
- * @param props.heading - the list's description and title
- * @param props.total - how many stories, or null while loading
- * @returns the heading block
+ * @param props - the list, its words and its total
+ * @returns the paragraph
  */
-function ListHeading({ request, heading, total }: StoryListHeaderProps) {
-  const { t } = useDiscoveryTranslation();
-  // Board A06: "Maps, magic and long journeys. 4,812 stories…": the line staff wrote leads the
-  // muted line in place of the list's description; without one the description stays.
+function ListLead({ request, heading, total }: StoryListHeaderProps) {
+  const { t, i18n } = useDiscoveryTranslation();
+  // Board A06: "Maps, magic and long journeys. 4,812 stories…": the line staff wrote leads in place
+  // of the list's own sentence.
   const pageLine = useListPageLine(request);
+  const formatted = total === null ? '' : new Intl.NumberFormat(i18n.language).format(total);
   return (
-    <div className="flex flex-col gap-2">
+    <p className="m-0 type-lead text-ink">
+      {pageLine !== null && (
+        // lang marks an English line shown on a Romanian page (WCAG 3.1.2).
+        <span {...languageAttributes(pageLine.language)}>{pageLine.line} </span>
+      )}
+      {pageLine === null && heading.lead !== null && <>{heading.lead} </>}
+      <span aria-live="polite">
+        {total === null ? '' : t('seeAll.countSentence', { count: total, formatted })}
+      </span>
+    </p>
+  );
+}
+
+/**
+ * The title and the lead.
+ *
+ * @param props - the list, its words and its total
+ * @returns the block
+ */
+function ListHeading(props: StoryListHeaderProps) {
+  return (
+    <div className="flex flex-col gap-3">
       <h1 className="m-0 type-title lg:type-display break-words text-ink-heading">
-        {heading.title}
+        {props.heading.title}
       </h1>
-      <p className="m-0 type-body text-ink-muted">
-        {pageLine === null ? (
-          <>
-            {heading.eyebrow}
-            {' · '}
-          </>
-        ) : (
-          <>
-            {/* lang marks an English line shown on a Romanian page (WCAG 3.1.2). */}
-            <span {...languageAttributes(pageLine.language)}>{pageLine.line}</span>{' '}
-          </>
-        )}
-        <span aria-live="polite">{total === null ? '' : t('seeAll.count', { count: total })}</span>
-        {total === null ? '' : ' · '}
-        {t('seeAll.ratingShort')}
-      </p>
+      <ListLead {...props} />
     </div>
   );
 }

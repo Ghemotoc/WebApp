@@ -253,7 +253,7 @@ test.describe('readers to writers (IDEAS-1 part c)', () => {
     await expect(colour).toHaveValue('default');
     await colour.selectOption('sage');
     await settings.getByRole('button', { name: 'Save changes' }).click();
-    await expect(settings.getByText('Saved.')).toBeVisible();
+    await expect(settings.getByText('Saved.', { exact: true })).toBeVisible();
     expect(
       runSql(`select card_colour from public.stories where slug = '${storySlug}';`).trim(),
     ).toBe('sage');
@@ -263,7 +263,7 @@ test.describe('readers to writers (IDEAS-1 part c)', () => {
     const page = await openAs(browser, 'teacher', `/s/${storySlug}/${chapterCode}`);
     await expect(page.getByRole('heading', { level: 1, name: 'Lumina' })).toBeVisible();
     await selectParagraph(page);
-    await page.getByRole('button', { name: 'Share quote' }).click();
+    await page.getByRole('button', { name: 'Quote card', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Quote card' });
     await expect(dialog.getByRole('button', { name: 'Sage' })).toHaveAttribute(
       'aria-pressed',

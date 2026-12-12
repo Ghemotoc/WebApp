@@ -23,7 +23,7 @@
   "list": {
     "documentTitle": "Cereri de ajutor",
     "title": "Cereri de ajutor",
-    "intro": "Cere ajutor echipei de suport pentru cont, scris, citit sau orice altceva. O persoană răspunde la fiecare cerere.",
+    "intro": "Ajutor pentru cont, scris, citit sau orice altceva. Un om răspunde la fiecare cerere.",
     "write": "Cere ajutor",
     "empty": "Încă nu ai cerut ajutor.",
     "loadFailed": "Nu am putut încărca cererile tale. Verifică conexiunea și încearcă din nou.",
@@ -37,15 +37,16 @@
       "solved": "Rezolvată",
       "closed": "Închisă"
     },
-    "reportHeading": "Ca să raportezi o poveste, un comentariu sau ceva ilegal",
-    "reportText": "Folosește formularul de raportare. E mai rapid, pentru că ajunge direct la moderatori.",
-    "reportLink": "Raportează ceva"
+    "reportText": "Ca să raportezi o poveste, un comentariu sau ceva ilegal, folosește Raportează de lângă el: ajunge direct la moderatori.",
+    "reportLink": "Raportează ceva",
+    "open": "Deschide",
+    "openRequest": "Deschide {{subject}}"
   },
   "new": {
     "documentTitle": "Cere ajutor",
     "title": "Cere ajutor",
-    "intro": "Spune-ne ce s-a întâmplat. Nu scrie parole sau datele private ale altcuiva.",
-    "safety": "Dacă cineva e în pericol chiar acum, sună la 112. Ca să raportezi ceva ce ai văzut aici, folosește butonul Raportează de lângă acel lucru.",
+    "intro": "Spune ce s-a întâmplat. Fără parole sau datele private ale altor oameni.",
+    "safety": "Sună la 112. Ca să raportezi ceva văzut aici, folosește Raportează de lângă el.",
     "category": "Despre ce este vorba?",
     "subject": "Subiect",
     "body": "Mesaj",
@@ -309,6 +310,7 @@
   },
   "breadcrumb": {
     "label": "Unde ești",
-    "settings": "Setări"
+    "settings": "Setări",
+    "account": "Cont"
   }
 }

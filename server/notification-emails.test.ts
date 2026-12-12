@@ -314,9 +314,9 @@ describe('the notification email worker', () => {
     const [email] = await sendOnce([
       claimed({ delivery: 'required', unsubscribe_key: null, items: [archived] }),
     ]);
-    expect(email?.subject).toBe('Your class space is archived: keep copies of its certificates');
+    expect(email?.subject).toBe('Class space archived: the certificates stay');
     expect(email?.text).toContain('“Clasa a VII-a” is archived');
-    expect(email?.text).toContain('within 30 days');
+    expect(email?.text).toContain('can still be exported with real names');
     expect(email?.headers).toBeUndefined();
   });
 
@@ -386,7 +386,7 @@ describe('the notification email worker', () => {
     expect(html).toContain('href="https://site.test/notifications"');
     expect(html).toContain('>See everything on Product</a>');
     expect(html).toContain(
-      `<a href="https://site.test/unsubscribe?key=${unsubscribeKey}" style="color:#3D4290">Stop these emails with one click</a>`,
+      `<a href="https://site.test/unsubscribe?key=${unsubscribeKey}" style="color:#CA064B">Stop these emails with one click</a>`,
     );
     expect(html).not.toContain('https://company.test');
     expect(html).toContain('src="https://site.test/brand/email-logo.png"');

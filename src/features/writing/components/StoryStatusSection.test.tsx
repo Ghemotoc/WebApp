@@ -10,7 +10,7 @@ import { renderWithProviders } from '@/test/renderWithProviders';
 
 import type { StoryAnswers } from '../hooks/storyAnswers';
 
-import { StoryStatusSection } from './StoryStatusSection';
+import { StoryCommentsSection } from './StoryStatusSection';
 
 /** A story with comments on for everyone, as its settings form starts. */
 const answersWithComments: StoryAnswers = {
@@ -46,7 +46,7 @@ const answersWithComments: StoryAnswers = {
 function SectionWithAnswers({ first }: { first: StoryAnswers }) {
   const [answers, setAnswers] = useState(first);
   return (
-    <StoryStatusSection
+    <StoryCommentsSection
       answers={answers}
       set={(field, value) => setAnswers((current) => ({ ...current, [field]: value }))}
       pausedUntil={null}
@@ -59,7 +59,7 @@ function pauseSwitch() {
   return screen.queryByRole('switch', { name: 'Pause new comments' });
 }
 
-describe('StoryStatusSection: pausing new comments', () => {
+describe('StoryCommentsSection: pausing new comments', () => {
   it('offers the pause while comments are on', () => {
     renderWithProviders(<SectionWithAnswers first={answersWithComments} />, 'en');
     expect(pauseSwitch()).toHaveAttribute('aria-checked', 'false');
@@ -67,7 +67,9 @@ describe('StoryStatusSection: pausing new comments', () => {
 
   it('leaves the pause out once Who can comment is Nobody: there is nothing to pause', () => {
     renderWithProviders(<SectionWithAnswers first={answersWithComments} />, 'en');
-    fireEvent.click(screen.getByRole('radio', { name: /Nobody/ }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Who can comment' }), {
+      target: { value: 'nobody' },
+    });
     expect(pauseSwitch()).toBeNull();
   });
 

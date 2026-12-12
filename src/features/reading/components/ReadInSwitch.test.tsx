@@ -86,6 +86,24 @@ describe('ReadInSwitch', () => {
     expect(screen.getByRole('link', { name: /română/i })).toHaveTextContent('Română · Original');
   });
 
+  it('shows the language alone on the button and, in the reader, says the chapter stays (board B07)', () => {
+    renderSwitch(editions, 3);
+    const button = screen.getByRole('button', { name: 'Read in: English' });
+    expect(button).toHaveTextContent(/^English$/);
+    fireEvent.click(button);
+    // The link's name keeps the middot a screen reader hears; the note sits on a line of its own.
+    expect(screen.getByRole('link', { name: /^Română\s*·\s*Original$/ })).toBeInTheDocument();
+    expect(
+      screen.getByText('The chapter stays the same. The choice is remembered for this story.'),
+    ).toBeInTheDocument();
+  });
+
+  it('says nothing about the chapter outside the reader', () => {
+    renderSwitch(editions, null);
+    fireEvent.click(screen.getByRole('button', { name: 'Read in: English' }));
+    expect(screen.queryByText(/The chapter stays the same/)).not.toBeInTheDocument();
+  });
+
   it('in the reader, opens the same chapter and carries the paragraph on screen (BOOKS B07)', () => {
     // The chapter's third paragraph is the first one below the bars.
     const text = document.createElement('div');

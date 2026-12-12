@@ -21,6 +21,7 @@ import { checkScreen, everyView } from './support/accessibility';
 import { runSql } from './support/database';
 import { memberHomeAddressPattern } from './support/homeAddress';
 import { appPathFromEmail, waitForEmail } from './support/mailpit';
+import { fillBirthDate } from './support/birthDate';
 
 /** The seeded invite that works (supabase/seed.sql, supabase/README.md). */
 const workingInvite = 'PERSONAS-TEST-INVITE';
@@ -62,7 +63,7 @@ async function fillSignUp(page: Page, address: string, password: string) {
   await page.getByRole('textbox', { name: 'Username' }).fill(usernameFor(address));
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByLabel('Confirm password').fill(password);
-  await page.getByRole('combobox', { name: 'Year of birth' }).selectOption('1990');
+  await fillBirthDate(page, '1990-03-14');
   await page.getByRole('checkbox').check();
 }
 
@@ -80,9 +81,9 @@ test('while invite_only is on, sign-up without a code explains it is by invitati
   runSql(`update public.feature_flags set is_enabled = true where key = 'invite_only';`);
   try {
     await openInEnglish(page, '/');
-    // The header has one way in, "Get in", which opens log-in; sign-up is one line under its
-    // form (GETIN-1).
-    await page.getByRole('banner').getByRole('link', { name: 'Get in', exact: true }).click();
+    // The header's log-in link ("Log in" on a computer, NEWLOOK-2; "Get in" on a phone, GETIN-1)
+    // opens log-in; sign-up is one line under its form.
+    await page.getByRole('banner').locator('a[href="/sign-in"]').click();
     await expect(page.getByRole('heading', { name: 'Log in', exact: true })).toBeVisible();
     await page.getByRole('main').getByRole('link', { name: 'Join for free' }).click();
     await expect(page.getByRole('heading', { name: 'The test is by invitation' })).toBeVisible();

@@ -222,7 +222,11 @@ test.describe('share a passage or a picture (S1-E4-11)', () => {
     const page = await browser.newPage();
     expect(await previewDescription(page, `${chapterPath}/p2`)).toContain(`„${paragraphs[1]}”`);
     expect(await previewDescription(page, `${chapterPath}/p3`)).toContain(`Imagine: ${pictureAlt}`);
-    expect(await previewDescription(page, chapterPath)).toContain('Un paznic și un far.');
+    // The plain chapter link shows the card's share line, what it is and what to do (canvas
+    // Version 48, NEWLOOK-13b, server/share-line.ts), never a passage.
+    const chapterLine = await previewDescription(page, chapterPath);
+    expect(chapterLine).toContain('Lumina din Farul, de Lia Scrie.');
+    expect(chapterLine).not.toContain(`„${paragraphs[1]}”`);
     // IDEAS-2f criterion 1: a link to the passed picture shows the picture itself, from our
     // own address, which answers with the picture file.
     const image = await previewImage(page, `${chapterPath}/p3`);
@@ -254,7 +258,7 @@ test.describe('share a passage or a picture (S1-E4-11)', () => {
     await page.context().close();
   });
 
-  test('with the writer’s switches off, neither appears and the preview shows the blurb', async ({
+  test('with the writer’s switches off, neither appears and the preview shows the chapter line', async ({
     browser,
   }) => {
     setStory('quote_cards_enabled = false, picture_sharing_enabled = false');
@@ -264,7 +268,10 @@ test.describe('share a passage or a picture (S1-E4-11)', () => {
     await settle(page);
     await expect(page.getByRole('button', { name: 'Copy link to this passage' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Share picture/ })).toHaveCount(0);
-    expect(await previewDescription(page, `${chapterPath}/p2`)).toContain('Un paznic și un far.');
+    // No passage to quote, so the link shows the chapter's share line (NEWLOOK-13b).
+    expect(await previewDescription(page, `${chapterPath}/p2`)).toContain(
+      'Lumina din Farul, de Lia Scrie.',
+    );
     // IDEAS-2f criterion 2: a picture that may not be shared keeps the cover colour, and its
     // preview address answers nothing.
     expect(await previewImage(page, `${chapterPath}/p3`)).toContain('/link-previews/');
@@ -299,7 +306,7 @@ test.describe('share a passage or a picture (S1-E4-11)', () => {
     await expect(pictureSwitch).toHaveAttribute('aria-checked', 'true');
     await pictureSwitch.click();
     await writer.getByRole('button', { name: 'Save changes' }).click();
-    await expect(writer.getByText('Saved.')).toBeVisible();
+    await expect(writer.getByText('Saved.', { exact: true })).toBeVisible();
     expect(
       runSql(
         `select picture_sharing_enabled from public.stories where slug = '${storySlug}';`,

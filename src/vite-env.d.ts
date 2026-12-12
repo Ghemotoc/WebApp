@@ -29,6 +29,8 @@ interface ImportMetaEnv {
   readonly VITE_BRAND_OPERATOR_ADDRESS?: string;
   /** "true" includes the /design page in a build (staging only, decided 17 Oct 2026). */
   readonly VITE_SHOW_DESIGN_PAGE?: string;
+  /** "true" lets a browser ask for the long-word pseudo-locale (end-to-end builds only, NEWLOOK-QA). */
+  readonly VITE_PSEUDO_LOCALE?: string;
   /** Supabase API address (local: printed by `npx supabase start`). */
   readonly VITE_SUPABASE_URL?: string;
   /** Supabase public anon key. Never the service role key (CLAUDE.md rule 2). */

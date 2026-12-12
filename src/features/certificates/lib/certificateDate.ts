@@ -2,7 +2,7 @@
  * certificateDate: a date as words in a certificate's language (bundle CLASSES, part e; story
  * S1-E8-12; DoD: dates use locale-aware formatting).
  *
- * Who calls it: CertificateSheet, CertificateSentence, MyCertificatesPage, PrintedNameForm and
+ * Who calls it: CertificateSheet, CertificateSentence, MyCertificatesPage and
  * VerifyCertificatePage.
  */
 import { writtenLanguageFor } from '@/schemas/interfaceLanguages';

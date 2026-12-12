@@ -7,7 +7,7 @@
  * supabase/migrations/…_g7a_reader_levels.sql); this file mirrors the same thresholds only to draw
  * the ladder and the progress bar, never to decide. If the two ever disagree, the level shown is
  * still the database's.
- * Who calls it: api/readerLevel.ts, ReaderLevelPanel and ReaderLevelLadder. It calls nothing.
+ * Who calls it: api/readerLevel.ts, ReaderLevelProgressBar and ProfileLevelsBox. It calls nothing.
  */
 import type { Enums } from '@/lib/database.types';
 

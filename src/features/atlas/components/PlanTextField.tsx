@@ -4,7 +4,7 @@
  *
  * One line, or several (`isMultiline`) that grow with the text (S1-E17-09's rule, used here for
  * the logline). The note under it says Saving, Saved, or a plain message (SaveNote).
- * Who uses it: StoryDetailsSection and LinkedProjectSection. What it calls: useAutosaveField with
+ * Who uses it: StoryDetailsSection, LinkedProjectSection and MarketingFields. What it calls: useAutosaveField with
  * the save function it is given.
  */
 import { TextInput } from '@/components/ui/TextInput';
@@ -18,7 +18,13 @@ import { SaveNote } from './SaveNote';
 export interface PlanTextFieldProps {
   id: string;
   label: string;
-  hint?: string;
+  /**
+   * The line under the box; a function gets the text as it stands, for a live count (board E32:
+   * "102 of 500 characters").
+   */
+  hint?: string | ((value: string) => string);
+  /** Words shown in the empty box (board E32's query pitch). */
+  placeholder?: string;
   /** The saved value. */
   savedValue: string;
   /** Saves a new value; throws when it can't. */
@@ -41,6 +47,7 @@ export function PlanTextField({
   id,
   label,
   hint,
+  placeholder,
   savedValue,
   save,
   isValid,
@@ -51,12 +58,16 @@ export function PlanTextField({
 }: PlanTextFieldProps) {
   const field = useAutosaveField({ savedValue, save, isValid });
   const noteId = `${id}-save`;
+  // The hint as it stands now; an empty one counts as none.
+  const shownHint = typeof hint === 'function' ? hint(field.value) : hint;
+  const hasHint = shownHint !== undefined && shownHint !== '';
   // The box points at its hint (when there is one) and at the save note.
-  const describedBy = hint === undefined ? noteId : `${id}-hint ${noteId}`;
+  const describedBy = hasHint ? `${id}-hint ${noteId}` : noteId;
   const shared = {
     id,
     label,
-    hint,
+    hint: hasHint ? shownHint : undefined,
+    placeholder,
     value: field.value,
     maxLength,
     'aria-describedby': describedBy,

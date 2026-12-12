@@ -25,6 +25,9 @@ function renderMarkers(commentsPausedUntil: string | null) {
     earlier: 0,
     commentsPausedUntil,
     parts: [],
+    answeredBlocks: [],
+    chapterComments: 0,
+    readersReachedEnd: null,
   };
   const context = {
     address: { storySlug: 'statia-meteo-seed01', chapterCode: 'reace001' },
@@ -37,6 +40,7 @@ function renderMarkers(commentsPausedUntil: string | null) {
     layout: 'prose',
     playCast: [],
     isCentredPoem: false,
+    hasLineNumbers: false,
     language: 'ro',
     panelQuote: null,
     openPanel: vi.fn(),

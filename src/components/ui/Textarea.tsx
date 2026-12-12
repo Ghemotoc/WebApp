@@ -18,6 +18,8 @@ import { cn } from '@/lib/utils';
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   id: string;
   label: string;
+  /** A quiet word after the label, such as "optional" (board E29's .flab .meta). */
+  labelNote?: string;
   hint?: string;
   /** Said under the field when what was typed can't be sent, for example nothing yet. */
   errorMessage?: string;
@@ -33,6 +35,7 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
 export function Textarea({
   id,
   label,
+  labelNote,
   hint,
   errorMessage,
   className,
@@ -56,6 +59,9 @@ export function Textarea({
           sheet) breaks inside its column and never pushes the page sideways (rule 21). */}
       <label htmlFor={id} className="type-body font-semibold wrap-anywhere text-ink">
         {label}
+        {labelNote !== undefined && (
+          <span className="type-meta font-normal text-ink-muted"> {labelNote}</span>
+        )}
       </label>
       <textarea
         id={id}

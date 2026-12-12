@@ -1,8 +1,8 @@
 /**
  * Reply under a comment, and what a pause of new comments leaves alone (bundle CALM-8;
  * IDEA-20261109-8; the design handover's Step 4, point 7: "Reply is hidden while paused. Like,
- * reactions, Report and More stay."). The meta line, "On paragraph 3" and the arrow-only Downvote
- * (BOOKS B05, user story 2.5, board B05-ReaderEnd).
+ * reactions, Report and More stay."). "· Writer" after the name, "On paragraph 3" and the word
+ * Downvote (user story 2.5, board B03-ReaderComments, NEWLOOK-5b).
  */
 import { fireEvent, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
@@ -89,10 +89,10 @@ describe('CommentItem', () => {
     expect(screen.getByRole('button', { name: /Report/ })).toBeInTheDocument();
   });
 
-  it('says Writer in words in the meta line, with no pill', () => {
+  it('says "· Writer" after the name in words, with no pill', () => {
     renderComment(false, { ...comment, isWriter: true });
-    const writer = screen.getByText('Writer');
-    expect(writer.tagName).toBe('LI');
+    const writer = screen.getByText('· Writer');
+    expect(writer.tagName).toBe('SPAN');
     expect(writer.className).toContain('font-semibold');
   });
 
@@ -117,13 +117,13 @@ describe('CommentItem', () => {
     expect(screen.queryByRole('button', { name: 'On paragraph 3' })).toBeNull();
   });
 
-  it('downvotes from an arrow-only button named for the comment', () => {
+  it('downvotes from the word Downvote, named for moderators only and for the comment', () => {
     const setDownvoted = vi.fn();
     vi.mocked(useDownvoteComment).mockReturnValue({ setDownvoted, isSaving: false, failure: null });
     renderComment(false);
-    const downvote = screen.getByRole('button', { name: /^Downvote/ });
+    const downvote = screen.getByRole('button', { name: /^Downvote, only moderators see it / });
     expect(downvote).toHaveAttribute('aria-pressed', 'false');
-    expect(downvote.textContent).toBe('');
+    expect(downvote.textContent).toBe('Downvote');
     fireEvent.click(downvote);
     expect(setDownvoted).toHaveBeenCalledWith(true);
   });

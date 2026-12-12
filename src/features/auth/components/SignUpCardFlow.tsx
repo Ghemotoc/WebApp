@@ -10,7 +10,6 @@
  *    SignUpCardBody (the form, the age refusal or "Check your email").
  * Who shows it: SignUpPage, inside the card.
  */
-import { useTranslation } from 'react-i18next';
 
 import { Notice } from '@/components/ui/Notice';
 
@@ -19,6 +18,7 @@ import type { useSignUpForm } from '../hooks/useSignUpForm';
 
 import { InviteGate, type InviteGateReason } from './InviteGate';
 import { SignUpCardBody } from './SignUpCardBody';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** What the flow needs from the page. */
 interface SignUpCardFlowProps {
@@ -30,7 +30,6 @@ interface SignUpCardFlowProps {
   form: ReturnType<typeof useSignUpForm>;
   context: SignUpContext | null;
   legalFailed: boolean;
-  includesAgeCheck: boolean;
 }
 
 /**
@@ -39,7 +38,7 @@ interface SignUpCardFlowProps {
  * @returns the card's changing part
  */
 export function SignUpCardFlow(props: SignUpCardFlowProps) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const { gateReason, form } = props;
   if (gateReason === 'checking')
     return <p className="m-0 text-ink-muted">{t('invite.checking')}</p>;
@@ -55,11 +54,7 @@ export function SignUpCardFlow(props: SignUpCardFlowProps) {
         <Notice tone="info">{t('invite.notNeeded')}</Notice>
       )}
       {props.legalFailed && <Notice tone="error">{t('signUp.errors.legalNotLoaded')}</Notice>}
-      <SignUpCardBody
-        form={form}
-        context={props.context}
-        includesAgeCheck={props.includesAgeCheck}
-      />
+      <SignUpCardBody form={form} context={props.context} />
     </>
   );
 }

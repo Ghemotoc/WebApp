@@ -7,8 +7,8 @@
  * - Journey 1, a follow and a comment (S1-E6-05 × S1-E6-01 × S1-E7-01): teacher follows
  *   adult_writer and comments on their chapter in the browser; the writer's Notifications page
  *   says both.
- * - Journey 2, a new chapter (S1-E3-03 × S1-E7-01): the writer publishes chapter 2; teacher's bell
- *   counts it and "Read now" opens it; teen_17, who follows the writer in the seed, is told too.
+ * - Journey 2, a new chapter (S1-E3-03 × S1-E7-01): the writer publishes chapter 2; teacher's Inbox
+ *   button counts it and "Read now" opens it; teen_17, who follows the writer in the seed, is told too.
  * - Journey 3, ratings (S1-E3-06 × S1-E7-01): the story becomes 16+, and kid_14_ok and
  *   kid_14_waiting, who follow the story, aren't shown the chapter; teen_17 still is.
  * - Journey 4, blocks (S1-E5-05 × S1-E7-01): pending_check follows the writer and is then blocked:
@@ -21,6 +21,7 @@
  */
 import { type Browser, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
+import { inboxButtonWithCount } from './support/inboxButton';
 
 import { checkScreen, LANGUAGE_STORAGE_KEY, screenWidths } from './support/accessibility';
 import { runSql } from './support/database';
@@ -132,7 +133,10 @@ test.describe('epic check: notifications (S1-E7-QA)', () => {
     expect(error).toBeNull();
     runSql('select public.run_notification_jobs();');
     const reader = await openAs(browser, 'teacher', '/discover');
-    await reader.getByRole('link', { name: /^Notifications, (\d|9\+) new$/ }).click();
+    // The Inbox button counts the new chapter (NEWLOOK-9a); the notes page lists it.
+    await inboxButtonWithCount(reader).click();
+    await expect(reader).toHaveURL(/\/inbox$/);
+    await reader.goto('/notifications');
     const row = reader.getByRole('listitem').filter({ hasText: newChapterLine });
     await row.getByRole('link').click();
     await expect(reader).toHaveURL(new RegExp(`/s/${slug}/epicsev2$`));
@@ -148,7 +152,7 @@ test.describe('epic check: notifications (S1-E7-QA)', () => {
     runSql(`update public.stories set rating = '16_plus' where slug = '${slug}';`);
     for (const persona of ['kid_14_ok', 'kid_14_waiting'] as const) {
       const kid = await openAs(browser, persona, '/notifications');
-      await expect(kid.getByRole('heading', { level: 1, name: 'Notifications' })).toBeVisible();
+      await expect(kid.getByRole('heading', { level: 1, name: 'Inbox' })).toBeVisible();
       await expect(kid.getByText('Epica șapte', { exact: false })).toHaveCount(0);
       await kid.context().close();
     }
@@ -170,11 +174,16 @@ test.describe('epic check: notifications (S1-E7-QA)', () => {
   });
 
   for (const width of screenWidths) {
-    test(`journey 5: the Notifications page at ${width} px, at night, in Romanian`, async ({
+    test(`journey 5: the Inbox's notes at ${width} px, at night, in Romanian`, async ({
       browser,
     }) => {
       const page = await openAs(browser, 'adult_writer', '/notifications', 'ro');
-      await checkScreen(page, { address: '/notifications', width, theme: 'night', language: 'ro' });
+      await checkScreen(page, {
+        address: '/inbox?show=notes',
+        width,
+        theme: 'night',
+        language: 'ro',
+      });
       await page.context().close();
     });
   }

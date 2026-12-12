@@ -11,7 +11,7 @@
  * - scenes are added, moved with buttons, changed and deleted after a second click (S1-E17-25);
  * - "Appears in" on the sheet lists the chapters and opens one with one click (S1-E17-12);
  * - a chapter near the most one chapter holds warns the writer to split it (S1-E17-23);
- * - "New chapter" in the list makes an ordinary draft chapter (S1-E17-24);
+ * - "Add chapter" in the list makes an ordinary draft chapter (S1-E17-24);
  * - the editor passes axe, doesn't scroll sideways and draws no doodle at 390, 768 and
  *   1440 px, light and night, Romanian and English, with the plan open.
  * Test data: adult_writer gets a story of their own for this spec ("atlas-chapters-seed01") with
@@ -25,6 +25,7 @@ import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessib
 import { runSql } from './support/database';
 import { expectNoDoodles } from './support/noDoodles';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
+import { openChapterPlan } from './support/chapterEditor';
 
 const writerId = '00000000-0000-4000-8000-000000000001';
 const suspendedUserId = '00000000-0000-4000-8000-000000000013';
@@ -120,7 +121,8 @@ test.describe('Story Atlas chapter planning (S1-E17-23 to S1-E17-26)', () => {
       'page',
     );
     await expect(chapters.getByRole('link', { name: /Calmul/ })).toBeVisible();
-    const plan = page.getByRole('region', { name: 'Plan for this chapter' });
+    // Board D05 (NEWLOOK-7b): the plan starts folded to its button.
+    const plan = await openChapterPlan(page);
     await expect(plan.getByText('Only you see this. Readers never do.')).toBeVisible();
     // CALM-9, D05: the status and goal sit on top; type, point of view, act, date and place
     // fold under "More details".
@@ -134,7 +136,9 @@ test.describe('Story Atlas chapter planning (S1-E17-23 to S1-E17-26)', () => {
     await expect(page.getByTestId('atlas-chapter-words')).toHaveText('4 / 3,000 words');
     await expect(plan.getByText('4 of 3,000 words', { exact: true })).toBeVisible();
     await expect(chapters.getByRole('link', { name: /Furtuna/ })).toContainText('4 / 3,000 words');
-    await expect(chapters.getByRole('link', { name: /Furtuna/ })).toContainText('Prologue:');
+    await expect(chapters.getByRole('link', { name: /Furtuna/ })).toContainText(
+      'Prologue · Furtuna',
+    );
     await type(page, 'atlas-chapter-world-date', 'Spring, year 3');
     await type(page, 'atlas-chapter-world-sort', '3,5');
     await type(page, 'atlas-chapter-location', 'The lighthouse');
@@ -146,8 +150,10 @@ test.describe('Story Atlas chapter planning (S1-E17-23 to S1-E17-26)', () => {
     await expect(page.locator('#atlas-chapter-target-save')).toHaveText(
       'Type a whole number from 1 to 1,000,000, or leave it empty.',
     );
-    // After a reload, everything that saved is still there (the fold opens again first).
+    // After a reload, everything that saved is still there. The plan starts folded again (board
+    // D05), so it and its "More details" fold are opened first.
     await page.reload();
+    await openChapterPlan(page);
     await plan.getByText('More details', { exact: true }).click();
     await expect(page.locator('#atlas-chapter-kind')).toHaveValue('prologue');
     await expect(page.locator('#atlas-chapter-target')).toHaveValue('3000');
@@ -165,8 +171,7 @@ test.describe('Story Atlas chapter planning (S1-E17-23 to S1-E17-26)', () => {
 
   test('focus mode hides the plan and the chapter list', async ({ browser }) => {
     const page = await openAs(browser, 'adult_writer', editorAddress);
-    const plan = page.getByRole('region', { name: 'Plan for this chapter' });
-    await expect(plan).toBeVisible();
+    const plan = await openChapterPlan(page);
     await page.getByRole('button', { name: 'Focus mode' }).click();
     await expect(page.getByRole('button', { name: 'Focus mode' })).toHaveAttribute(
       'aria-pressed',
@@ -184,10 +189,8 @@ test.describe('Story Atlas chapter planning (S1-E17-23 to S1-E17-26)', () => {
     browser,
   }) => {
     const page = await openAs(browser, 'adult_writer', editorAddress);
-    await page
-      .getByRole('region', { name: 'Plan for this chapter' })
-      .getByText('More details', { exact: true })
-      .click();
+    const plan = await openChapterPlan(page);
+    await plan.getByText('More details', { exact: true }).click();
     const scenes = page.getByRole('region', { name: 'Scenes' });
     for (const title of ['Arrival', 'Dinner', 'Departure']) {
       await scenes.getByRole('textbox', { name: 'New scene’s title' }).fill(title);
@@ -221,9 +224,8 @@ test.describe('Story Atlas chapter planning (S1-E17-23 to S1-E17-26)', () => {
   }) => {
     const page = await openAs(browser, 'adult_writer', `/plan/s/${slug}/characters`);
     await page.getByRole('link', { name: 'Ana', exact: true }).click();
-    // Every card but Basics folds shut on the sheet (CALM-9, board E23): open "Appears in".
-    await page.getByRole('button', { name: /^Appears in/ }).click();
-    const appears = page.getByRole('region', { name: 'Appears in' });
+    // "Appears in" is a line of the open "Where they are" group (board E23, NEWLOOK-8a).
+    const appears = page.getByTestId('atlas-appears-in');
     await expect(appears.getByRole('listitem')).toHaveCount(1);
     await expect(appears.getByRole('listitem')).toContainText('point of view, present');
     await appears.getByRole('link', { name: 'Chapter 1: Furtuna' }).click();
@@ -231,7 +233,7 @@ test.describe('Story Atlas chapter planning (S1-E17-23 to S1-E17-26)', () => {
     await page.context().close();
   });
 
-  test('a long chapter warns, and "New chapter" in the list makes a draft chapter', async ({
+  test('a long chapter warns, and "Add chapter" in the list makes a draft chapter', async ({
     browser,
   }) => {
     runSql(
@@ -242,7 +244,7 @@ test.describe('Story Atlas chapter planning (S1-E17-23 to S1-E17-26)', () => {
       page.getByText('This chapter is close to the most one chapter can hold.', { exact: false }),
     ).toBeVisible();
     const chapters = page.getByRole('navigation', { name: 'Chapters of this story' });
-    await chapters.getByRole('button', { name: 'New chapter' }).click();
+    await chapters.getByRole('button', { name: 'Add chapter' }).click();
     await expect(page).toHaveURL(new RegExp(`/write/s/${slug}/c/[a-z0-9]{8}$`));
     await expect(chapters.getByRole('link')).toHaveCount(3);
     expect(
@@ -265,14 +267,17 @@ test.describe('Story Atlas chapter planning (S1-E17-23 to S1-E17-26)', () => {
       const page = await context.newPage();
       // The type folds under "More details" (CALM-9, D05): it is opened before axe runs, so axe
       // checks the folded fields too. The fold is found by what it holds, in either language.
-      // Under 1024 px the plan sits in a sheet the toolbar's "Chapter plan" button opens (D05).
+      // The plan starts folded at every width (board D05, NEWLOOK-7b): under 1024 px the
+      // toolbar's "Chapter plan" button opens it in a sheet, from 1024 px the right column's
+      // "Plan for this chapter" button opens it in place.
       await checkScreen(page, view, async (screen) => {
-        if (view.width < 1024) {
-          await screen
-            .getByRole('button', { name: /^(Chapter plan|Planul capitolului)$/ })
-            .filter({ visible: true })
-            .click();
-        }
+        await screen
+          .getByRole('button', {
+            name: /^(Chapter plan|Plan for this chapter|Planul capitolului)$/,
+          })
+          .filter({ visible: true })
+          .first()
+          .click();
         await screen.locator('details:has(#atlas-chapter-kind) > summary').click();
       });
       await expect(page.locator('#atlas-chapter-kind')).toBeVisible();

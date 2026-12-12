@@ -1,35 +1,90 @@
 /**
- * LanguageSwitchNote: "You stay on chapter 1. Your choice is remembered for this story.", shown
- * above the paper right after a reader changed language with "Read in" (BOOKS B07, user story
- * 2.7; board B07).
+ * LanguageSwitchNote: "You stay on chapter 1. Your choice is remembered for this story.", told
+ * to a screen reader right after a reader changed language with "Read in" (BOOKS B07, user story
+ * 2.7). Since NEWLOOK-5b board B07 draws no note above the paper, so it is not shown.
  *
  * It also brings back the paragraph the reader was on (lib/languageSwitchPlace.ts): once the new
  * text is drawn, that paragraph is put at the top of the screen, under the bars, at once. The note is
- * an information note (role="status", the info tint), so a screen reader hears it without losing its place.
+ * a status (role="status"), so a screen reader hears it without losing its place.
  * It is fetched only after a change of language, so its text (the editions namespace) never
  * weighs on the reader's first download (S1-E4-01b).
  * Who uses it: ChapterReading, lazily, when languageSwitchFrom() finds a change in the
  * navigation's state.
  */
-import { useEffect, type CSSProperties } from 'react';
+import { useEffect } from 'react';
 
 import { blockAtOrBefore } from '../lib/languageSwitchPlace';
 import { useEditionsTranslation } from '../registerEditionsTranslations';
 
 import { chapterPhrase, type ChapterKindPlace } from '@/lib/chapter-kinds';
 
-/** How long, in milliseconds, to keep at it before giving up, whatever happens. */
-const mostTimeToTry = 4000;
+/**
+ * How long, in milliseconds, to keep at it before giving up, whatever happens. The parts under the
+ * text load after it, and until they are there the page can be too short to reach the paragraph:
+ * on a slow computer that took longer than four seconds (CI, 6 Dec 2026: the reader stayed a few
+ * paragraphs short), so the job waits up to ten, plus the hold after it (timeToHold). The reader
+ * still takes over the moment they move.
+ */
+const mostTimeToTry = 15000;
 
 /**
  * How long, in milliseconds, the paragraph is held in place after it first appears. The rest of
- * the page (the comments, the bars, the parts under the text) can still be drawing and push it
- * about well after the text itself is there, above all on a slow computer.
+ * the page (the comments, the bars, the parts above and under the text) can still be drawing and
+ * push it about well after the text itself is there, above all on a slow computer: a second and a
+ * half was too short there (CI, 10 Dec 2026: something drawn above the text after the hold had
+ * ended pushed the paragraph down, off the screen). Holding longer costs a reader nothing, because
+ * the hold stops the moment they scroll, tap or press a key.
  */
-const timeToHold = 1500;
+const timeToHold = 5000;
+
+/**
+ * How long, in milliseconds, to wait for the paragraph itself before settling on the one before
+ * it: a translation can have fewer paragraphs than the chapter the reader came from.
+ */
+const timeToAcceptEarlier = 3000;
+
+/**
+ * Whether a drawn block is the paragraph wanted (a block can cover several, from data-block to
+ * data-block-end).
+ *
+ * @param element - the block found at or before the paragraph
+ * @param wanted - the paragraph's number
+ * @returns true when the block holds it
+ */
+function holdsParagraph(element: HTMLElement, wanted: number): boolean {
+  const first = Number(element.dataset.block);
+  const last = Number(element.dataset.blockEnd ?? element.dataset.block);
+  return first <= wanted && wanted <= last;
+}
+
+/**
+ * Whether the hold can start on this block: at once on the paragraph itself, on an earlier one
+ * only once the paragraph has had time to appear.
+ *
+ * @param element - the block found at or before the paragraph
+ * @param wanted - the paragraph's number
+ * @param timeSoFar - milliseconds since the job started
+ * @returns true when the hold starts now
+ */
+function holdStart(element: HTMLElement, wanted: number, timeSoFar: number): boolean {
+  return holdsParagraph(element, wanted) || timeSoFar >= timeToAcceptEarlier;
+}
 
 /** How many frames in a row the paragraph must stay in place, after that, before the job is done. */
 const framesToSettle = 10;
+
+/**
+ * Whether the job is done: held long enough, then still for a few frames.
+ *
+ * @param heldSince - when the hold started (performance.now()), or null when it hasn't yet
+ * @param now - the time now, from performance.now()
+ * @param framesInPlace - frames in a row the paragraph has stayed in its place
+ * @returns true when the job can stop
+ */
+function hasSettled(heldSince: number | null, now: number, framesInPlace: number): boolean {
+  if (heldSince === null) return false;
+  return now - heldSince >= timeToHold && framesInPlace >= framesToSettle;
+}
 
 /** How far, in pixels, the paragraph may sit from its place and still count as there. */
 const closeEnough = 4;
@@ -62,6 +117,35 @@ function placeFor(paragraph: HTMLElement): Place {
   };
 }
 
+/** Where the job stands while it keeps the paragraph in place. */
+interface Hold {
+  /** When to give up (performance.now()); a text drawn late pushes it back. */
+  lastsUntil: number;
+  /** The paragraph being held, or null before it is drawn. */
+  paragraph: HTMLElement | null;
+  /** When the hold started, or null when it hasn't yet. */
+  foundAt: number | null;
+  /** Frames in a row the paragraph has stayed in its place. */
+  framesInPlace: number;
+}
+
+/**
+ * Starts the hold again when the text on screen was swapped for another after it started: the
+ * page of the language left behind can still be up for a moment, and the new paragraph needs its
+ * own full hold (CI, 10 Dec 2026: the reader ended up at the top of the chapter).
+ *
+ * @param hold - where the job stands, changed in place
+ * @param paragraph - the paragraph found on this frame
+ * @param now - the time now, from performance.now()
+ */
+function followNewParagraph(hold: Hold, paragraph: HTMLElement, now: number) {
+  if (paragraph === hold.paragraph) return;
+  if (hold.paragraph !== null) hold.lastsUntil = Math.max(hold.lastsUntil, now + timeToHold + 1000);
+  hold.paragraph = paragraph;
+  hold.foundAt = null;
+  hold.framesInPlace = 0;
+}
+
 /** What a reader does to scroll the page themselves. */
 const readerScrollEvents = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
 
@@ -71,7 +155,7 @@ const readerScrollEvents = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as 
  * The scroll is instant, not smooth: this puts the reader back where they were, like the
  * browser's own back button, and a smooth scroll can be cut short by anything else that moves
  * the page in the first moments (the rest of the chapter, the comments and the bars still
- * drawing). For a second and a half afterwards (timeToHold) the paragraph is checked on every
+ * drawing). For five seconds afterwards (timeToHold) the paragraph is checked on every
  * frame and put back if the page moved under it (CI, 24 Nov 2026: the reader sometimes stayed
  * near the top of the chapter).
  * The moment the reader scrolls, taps or presses a key, the page is theirs and this stops.
@@ -82,8 +166,12 @@ function useBackToParagraph(block: number | null) {
   useEffect(() => {
     if (block === null) return undefined;
     const startedAt = performance.now();
-    let foundAt: number | null = null;
-    let framesInPlace = 0;
+    const hold: Hold = {
+      lastsUntil: startedAt + mostTimeToTry,
+      paragraph: null,
+      foundAt: null,
+      framesInPlace: 0,
+    };
     let frame = 0;
     /** One frame of the job: finds the paragraph, puts it back if it moved, and goes on or stops. */
     function keepParagraphInPlace() {
@@ -92,23 +180,27 @@ function useBackToParagraph(block: number | null) {
       const paragraph = blockAtOrBefore(block);
       // Step 1: the new text may still be drawing, so wait for it.
       if (paragraph === null) {
-        if (now - startedAt < mostTimeToTry) frame = requestAnimationFrame(keepParagraphInPlace);
+        if (now < hold.lastsUntil) frame = requestAnimationFrame(keepParagraphInPlace);
         return;
       }
-      foundAt ??= now;
+      followNewParagraph(hold, paragraph, now);
+      // The hold starts once the paragraph itself is drawn. An earlier one only counts after a
+      // while, for a translation that is shorter than the chapter the reader came from (CI, 6 Dec
+      // 2026: the job settled on an early paragraph while the rest of the text was still coming).
+      hold.foundAt ??= holdStart(paragraph, block, now - startedAt) ? now : null;
       // Step 2: put the paragraph under the bars, unless it is already there. While the page is
       // still too short to reach it, it doesn't count as in place: what is drawn below makes room.
       const place = placeFor(paragraph);
       if (Math.abs(window.scrollY - place.top) > closeEnough) {
         window.scrollTo({ top: place.top, behavior: 'instant' });
-        framesInPlace = 0;
+        hold.framesInPlace = 0;
       } else if (place.isReachable) {
-        framesInPlace += 1;
+        hold.framesInPlace += 1;
       }
       // Step 3: done once it has been held for a while and has then stayed put for a few frames
       // (CI, 24 Nov 2026: the rest of the page moved the reader after an earlier, shorter job).
-      const isSettled = now - foundAt >= timeToHold && framesInPlace >= framesToSettle;
-      if (!isSettled && now - startedAt < mostTimeToTry) {
+      const isSettled = hasSettled(hold.foundAt, now, hold.framesInPlace);
+      if (!isSettled && now < hold.lastsUntil) {
         frame = requestAnimationFrame(keepParagraphInPlace);
       }
     }
@@ -133,8 +225,6 @@ export interface LanguageSwitchNoteProps {
   chapter: ChapterKindPlace;
   /** The paragraph to go back to, or null for the top of the chapter. */
   block: number | null;
-  /** The paper's width, so the note lines up with it. */
-  style: CSSProperties;
 }
 
 /**
@@ -142,18 +232,15 @@ export interface LanguageSwitchNoteProps {
  *
  * @returns the information notice
  */
-export function LanguageSwitchNote({ chapter, block, style }: LanguageSwitchNoteProps) {
+export function LanguageSwitchNote({ chapter, block }: LanguageSwitchNoteProps) {
   const { t } = useEditionsTranslation();
   useBackToParagraph(block);
+  // NEWLOOK-5b, board B07: the new look draws no note above the paper (the open list already said
+  // the chapter stays the same), so the words are for a screen reader only, which hears where it
+  // is without losing its place.
   return (
-    <div className="tmc-reading-width mx-auto mb-6 w-full" style={style}>
-      {/* Board B07: the information tint with the field corner (12 px), not the card's. */}
-      <div
-        role="status"
-        className="rounded-field border border-(--info-border) bg-(--info-bg) p-4 type-body text-(--info-text)"
-      >
-        {chapterPhrase(t, chapter, { numbered: 'staysOnChapter', named: 'staysOnChapterNamed' })}
-      </div>
+    <div role="status" className="sr-only">
+      {chapterPhrase(t, chapter, { numbered: 'staysOnChapter', named: 'staysOnChapterNamed' })}
     </div>
   );
 }

@@ -1,14 +1,17 @@
 /**
- * MailThreadRows: a member's moderator mail threads as rows straight on the page (story
- * S1-E10-11; user stories bundle 10, board J22; it replaces the glass table of bundle G8c).
+ * MailThreadRows: a member's moderator mail threads as rows in one box (story S1-E10-11; user
+ * stories bundle 10 and NEWLOOK-12b, board J22, kit `.setcard` with `.setrow`; it replaces the
+ * glass table of bundle G8c).
  *
- * Each row: the subject as the link, then one meta line with the state in bold, the reference,
- * the decision it is linked to (when there is one) and the last update. Rows have a fine line
- * between them (DoD label rows).
- * Who shows it: MyMailPage. What it calls: MetaLine, dayAndTime.
+ * Each row: the subject, one meta line under it with the state in bold, the reference, the
+ * decision it is about (when there is one) and the last update, then a quiet Open named with the
+ * subject, so a screen reader tells the rows apart. Rows have a fine line between them (DoD label
+ * rows).
+ * Who shows it: MyMailPage. What it calls: MetaLine, dayAndTime, buttonClassName.
  */
 import { Link } from 'react-router';
 
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import { dayAndTime } from '@/lib/dayAndTime';
 
@@ -40,30 +43,38 @@ function useThreadFacts(thread: MailThreadSummary): MetaFact[] {
  * @returns a list item
  */
 function ThreadRow({ thread }: { thread: MailThreadSummary }) {
+  const { t } = useMailTranslation();
   const facts = useThreadFacts(thread);
   return (
-    <li className="flex flex-col gap-1 border-b border-hairline py-4">
+    <li className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-hairline py-4">
+      <div className="flex min-w-0 flex-[999_1_240px] flex-col gap-1">
+        <p className="m-0 font-semibold break-words text-ink-heading">{thread.subject}</p>
+        <MetaLine facts={facts} />
+      </div>
       <Link
         to={`/moderator-mail/${thread.reference}`}
-        className="w-fit font-semibold break-words text-ink-heading no-underline hover:underline"
+        aria-label={t('list.openThread', { subject: thread.subject })}
+        className={buttonClassName({ variant: 'secondary' })}
       >
-        {thread.subject}
+        {t('list.open')}
       </Link>
-      <MetaLine facts={facts} />
     </li>
   );
 }
 
 /**
- * Renders the rows.
+ * Renders the box of rows.
  *
  * @param props.threads - the person's threads, latest first
- * @returns the list
+ * @returns the box with the list
  */
 export function MailThreadRows({ threads }: { threads: MailThreadSummary[] }) {
   const { t } = useMailTranslation();
   return (
-    <ul aria-label={t('list.title')} className="m-0 list-none border-t border-hairline p-0">
+    <ul
+      aria-label={t('list.title')}
+      className="m-0 flex min-w-0 list-none flex-col rounded-card bg-surface px-6 py-2 [&>li:first-child]:border-t-0"
+    >
       {threads.map((thread) => (
         <ThreadRow key={thread.reference} thread={thread} />
       ))}

@@ -77,7 +77,7 @@
     "signatureChangeRequested": "schimbă semnătura de pe forum în 24 de ore, altfel va fi ștearsă.",
     "bannerChangeRequested": "schimbă imaginea de banner a spațiului {{space}} în 24 de ore, altfel va fi ștearsă.",
     "certificateIssued": "ai primit o diplomă semnată în {{space}}. O găsești în Diplome.",
-    "classArchived": "spațiul clasei „{{space}}” a fost arhivat. Salvează-ți copii ale diplomelor în 30 de zile: apoi numele reale tipărite pe ele se șterg.",
+    "classArchived": "spațiul clasei „{{space}}” a fost arhivat. Diplomele rămân în Diplome și pot fi exportate în continuare cu numele reale, pentru tipărit.",
     "classCompetitionWon": "ai câștigat concursul clasei din „{{space}}”. Felicitări!",
     "classReadersChoice": "colegii au dat cele mai multe puncte în clasă capitolelor cu care te-ai înscris în „{{space}}”: Alegerea cititorilor.",
     "classCompetitionResults": "rezultatele concursului clasei din „{{space}}” au fost publicate.",
@@ -279,11 +279,16 @@
   },
   "unsubscribe": {
     "documentTitle": "Dezabonare",
+    "titleLine1": "Mai puține",
+    "titleLine2": "emailuri.",
+    "lead": "O apăsare oprește toate emailurile de notificare. Totul apare în continuare în Inbox.",
     "heading": "Oprește emailurile de notificare",
-    "intro": "Astfel oprești toate emailurile de notificare pe care ți le trimitem: răspunsuri, capitole noi, comentarii și urmăritori noi. Emailurile despre cont, siguranță și aspecte legale vin în continuare.",
+    "intro": "Răspunsuri, capitole noi, comentarii și urmăritori noi.",
     "button": "Oprește aceste emailuri",
     "working": "Se oprește…",
-    "done": "Gata. Nu îți mai trimitem emailuri de notificare. Le poți porni din nou în Setări.",
+    "stillArrive": "Emailurile despre cont, siguranță și aspecte legale vin în continuare.",
+    "doneTitle": "Gata",
+    "done": "Nu mai vin emailuri de notificare. Se pot porni din nou în Setări.",
     "settingsLink": "Deschide Setările",
     "unknown": "Acest link nu mai merge. Conectează-te și schimbă emailurile din Setări.",
     "failed": "Nu am putut face asta. Verifică-ți conexiunea și încearcă din nou.",
@@ -320,6 +325,7 @@
     "avatar": "avatarul",
     "country": "țara",
     "locale": "limba",
+    "birth_date": "data nașterii",
     "account": "datele"
   }
 }

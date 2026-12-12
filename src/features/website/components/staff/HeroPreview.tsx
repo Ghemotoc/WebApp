@@ -1,6 +1,8 @@
 /**
  * HeroPreview: a live preview of the home page hero as the admin types (story S1-E11-06
- * criterion 4: "the hero text in the website's fonts and colours, text only").
+ * criterion 4: "the hero text in the website's fonts and colours, text only"); since NEWLOOK-3b
+ * the landing's hero of board A02: the small line, the two-colour title, the line under it, the
+ * two buttons and the note under them.
  *
  * It uses the same HeadlineLines as the page, so the two colours land as they will on the
  * website. It isn't a heading, so the staff page keeps its own outline; the buttons are shown as
@@ -41,20 +43,18 @@ export function HeroPreview({ page, language }: HeroPreviewProps) {
             second={withBrand(page.headlineSecond)}
           />
         </p>
-        <p className="m-0 type-long leading-[1.6] text-ink-muted">{withBrand(page.lede)}</p>
+        <p className="m-0 type-lead text-ink">{withBrand(page.lede)}</p>
         <p className="m-0 flex flex-wrap gap-2 type-body font-semibold">
-          <span className="rounded-full bg-primary px-4 py-2 text-on-primary">
+          <span className="rounded-field bg-primary px-4 py-2 text-on-primary">
             {withBrand(page.primaryButton)}
           </span>
-          <span className="rounded-full border border-control-border px-4 py-2 text-ink-heading">
+          <span className="rounded-field border border-control-border px-4 py-2 text-ink-heading">
             {withBrand(page.secondaryButton)}
           </span>
         </p>
-        <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 type-body text-ink">
-          {page.points.map((point, index) => (
-            <li key={String(index)}>{withBrand(point)}</li>
-          ))}
-        </ul>
+        {page.heroNote.trim() !== '' && (
+          <p className="m-0 type-meta text-ink-muted">{withBrand(page.heroNote)}</p>
+        )}
       </div>
     </figure>
   );

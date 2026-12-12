@@ -4,7 +4,7 @@
  *
  * It is a role="status" region, so a screen reader hears "Saved at 14:02." without the writer
  * leaving the text (WCAG 4.1.3). Most states are only said: the save words in the editor's bar
- * and at the foot of the paper show them (SaveWord). Four need the writer, so they also show as
+ * show them (SaveWord; board D05 keeps them in the bar only). Four need the writer, so they also show as
  * a tinted box above the paper: a conflict (the chapter changed on another device; the page adds
  * Keep this version and Compare versions under it), a refused save (the page adds Retry), a rule
  * the text breaks, and an account that can't save yet. The words follow the design books' item 13.

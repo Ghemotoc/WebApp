@@ -85,7 +85,8 @@ test.describe('tags (CMS-1e)', () => {
     browser,
   }) => {
     const page = await openAs(browser, 'adult_writer', `/write/s/${slug}/settings`);
-    const box = page.getByLabel('Tags', { exact: true });
+    // Board D07: the label reads "Tags optional" (NEWLOOK-7a).
+    const box = page.getByRole('textbox', { name: 'Tags optional', exact: true });
     // Step 1: "fantezie", typed with the interface in English, becomes Fantasy.
     await box.fill('fantezie');
     await box.press('Enter');
@@ -98,7 +99,7 @@ test.describe('tags (CMS-1e)', () => {
     await box.press(',');
     await expect(page.getByText(`${newTag}(waiting for approval)`)).toBeVisible();
     await page.getByRole('button', { name: 'Save changes' }).click();
-    await expect(page.getByText('Saved.')).toBeVisible();
+    await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   });
 
   test('a reader sees the approved tags in Romanian and not the waiting one', async ({

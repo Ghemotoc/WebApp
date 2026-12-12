@@ -113,11 +113,20 @@ export const guideContentSchema = z.object({
 });
 export type GuideContent = z.infer<typeof guideContentSchema>;
 
+/**
+ * The line icons an area card can show (NEWLOOK-4d, board A11); drawn by GuideAreaIcon. Staff pick
+ * one in the area editor; an area saved before the pick existed falls back to areaIconOf().
+ */
+export const guideAreaIcons = ['spark', 'people', 'book', 'list', 'quote', 'send'] as const;
+export type GuideAreaIconName = (typeof guideAreaIcons)[number];
+
 /** One guide area (board A12), or the Guides home page's own words when its key is "home". */
 export const guideAreaContentSchema = z.object({
   title: z.string(),
   summary: z.string(),
   order: z.coerce.number().int(),
+  /** The icon on its card on the Guides home (NEWLOOK-4d); none chosen reads the default. */
+  icon: z.enum(guideAreaIcons).optional().catch(undefined),
   search: pageSearchSchema.optional(),
 });
 export type GuideAreaContent = z.infer<typeof guideAreaContentSchema>;

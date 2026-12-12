@@ -40,7 +40,7 @@ const cleanUpSql = `
 /**
  * One published chapter, so the seed story is public and Discover has something to show. The
  * story gets the date publishing gives it, which also makes its writer new and rising, so Read's
- * third row (New and rising) has a story and its second banner shows (board A04).
+ * rows have something to show and its second banner shows (board A04).
  */
 const setUpSql = `
   insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count,
@@ -108,8 +108,8 @@ test.describe('Ad slots', () => {
   test('Read shows a wide banner after the first row and a second one lower down', async ({
     page,
   }) => {
-    // Board A04 (user story 1.4): the second banner sits between two rows, after the third row of
-    // the default four (following, popular, rising, classics) once that row has stories, so it is
+    // Board A04 (user story 1.4, NEWLOOK-4): the second banner sits between two rows, after the
+    // third of the board's rows (following, popular, classics, writers, categories), so it is
     // never next to the first. The rows follow the reader's languages (MARKETS-2c) and the seed
     // story is Romanian, so this reader reads Romanian (the interface stays English).
     await signInReader(page, 'ro');
@@ -137,7 +137,7 @@ test.describe('Ad slots', () => {
   }) => {
     // Board A03 (user story 1.3): one advert on the hub, drawn where the board draws it. From
     // 1200 px it is the side box under the writer of the week (slot hub_side); below 1200 px side
-    // boxes are not drawn, so a banner sits between the guides and the learning path instead
+    // boxes are not drawn, so a banner sits between the contests and the learning path instead
     // (slot hub_wide). A member sees one of the two, never both.
     await page.setViewportSize({ width: 1440, height: 900 });
     await signInReader(page);

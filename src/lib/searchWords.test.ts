@@ -36,7 +36,7 @@ describe('the words a page gets', () => {
     const body = `## Report\n\n[Report a story](/help/x) ${'word '.repeat(60)}`;
     const words = websitePageWords('help_page', { title: 'Reporting', body });
     expect(words.title).toBe('Reporting');
-    expect(words.description.startsWith('Report Report a story word')).toBe(true);
+    expect(words.description.startsWith('Report. Report a story word')).toBe(true);
     expect(words.description.length).toBeLessThanOrEqual(161);
     expect(words.description.endsWith('…')).toBe(true);
   });
@@ -61,6 +61,13 @@ describe('the words a page gets', () => {
     expect(shortenedAtWord('short', 10)).toBe('short');
     expect(shortenedAtWord('one two three', 8)).toBe('one two…');
     expect(plainWordsOf('**bold** and [a link](/x)')).toBe('bold and a link');
+  });
+
+  it('ends a heading with a full stop so it does not run into the paragraph under it', () => {
+    expect(plainWordsOf('## Before you start\n\nDownload the data first.')).toBe(
+      'Before you start. Download the data first.',
+    );
+    expect(plainWordsOf('## Why?\nBecause.')).toBe('Why? Because.');
   });
 });
 

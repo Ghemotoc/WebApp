@@ -33,7 +33,6 @@
       "outdent": "Shift+Tab",
       "stanza": "Enter de două ori"
     },
-    "undo": "Anulează",
     "plan": "Planul capitolului",
     "poemTitle": "Titlul poeziei",
     "indent": "Retrage versul",
@@ -106,8 +105,6 @@
     "lastHint": "Cititorii văd „din {{number}}”, iar povestea devine Terminată când apare acest capitol.",
     "lastMarked": "Acesta e ultimul capitol.",
     "markedBefore": "Capitolul {{number}} e marcat ca ultimul. Dacă îl publici pe acesta, marcajul se scoate.",
-    "chapterLine": "Capitolul {{number}} · {{title}}",
-    "chapterLineUntitled": "Capitolul {{number}}",
     "tellSwitch": "Anunță urmăritorii",
     "tellHint_one": "{{formatted}} urmăritor primește o notificare când apare.",
     "tellHint_few": "{{formatted}} urmăritori primesc o notificare când apare.",
@@ -115,7 +112,9 @@
     "tellHintNone": "Încă nu ai urmăritori, deci nu primește nimeni o notificare.",
     "staysCompleted": "Cititorii văd „Capitolul {{number}} din {{number}}”, iar povestea rămâne Încheiată.",
     "backToOngoing": "Povestea redevine În curs, iar cititorii văd „Capitolul {{number}}”.",
-    "saveDraft": "Salvează ciorna"
+    "saveDraft": "Salvează ciorna",
+    "lastHintOngoing": "Cititorii văd capitolul {{number}} dintr-o poveste în desfășurare.",
+    "headingNumbered": "Publică capitolul {{number}}"
   },
   "details": {
     "heading": "Detaliile poveștii",
@@ -328,7 +327,14 @@
     "back": "Înapoi la capitole",
     "focusMode": "Mod concentrare",
     "preview": "Previzualizare",
-    "publish": "Publică"
+    "publish": "Publică",
+    "schedule": "Programează",
+    "publishChapter": "Publică capitolul",
+    "status": {
+      "draft": "Ciornă",
+      "scheduled": "Programat",
+      "published": "Publicat"
+    }
   },
   "plan": {
     "open": "Planul capitolului"
@@ -336,14 +342,17 @@
   "footnote": {
     "label": "Nota de subsol {{number}}",
     "textLabel": "Textul notei de subsol {{number}}",
-    "count": "{{count}} din {{max}}",
+    "count": "{{count}} din {{max}} de caractere",
     "remove": "Scoate",
     "done": "Gata",
     "close": "Închide",
     "notesHeading": "Note",
     "edit": "Editează",
     "editLabel": "Editează nota de subsol {{number}}",
-    "notesNotCounted": "notele nu se numără"
+    "title": "Nota {{number}}",
+    "notes_one": "{{count}} notă",
+    "notes_few": "{{count}} note",
+    "notes_other": "{{count}} de note"
   },
   "play": {
     "toolbarLabel": "Formatare, piesă de teatru",
@@ -375,9 +384,9 @@
     "directions_few": "{{count}} indicații",
     "directions_other": "{{count}} de indicații",
     "cast": {
-      "heading": "Personaje",
-      "add": "Adaugă",
-      "intro": "Pentru toată povestea. Cititorii văd lista la începutul piesei.",
+      "heading": "Distribuția",
+      "add": "Adaugă în distribuție",
+      "intro": "Cititorii văd distribuția pe pagina poveștii.",
       "empty": "Încă nu sunt personaje. Adaugă-le aici sau scrie în text un nume urmat de două puncte.",
       "newHeading": "Personaj nou",
       "changeHeading": "Schimbă {{name}}",
@@ -433,6 +442,13 @@
       "centre": "Centrat"
     },
     "alignmentFailed": "Nu am putut schimba alinierea. Încearcă din nou.",
+    "lineNumbers": "Numerotarea versurilor",
+    "lineNumbersNote": "Cititorii o văd doar când e pornită",
+    "lineNumbersFailed": "Nu am putut schimba numerotarea versurilor. Încearcă din nou.",
+    "rating": "Clasificare",
+    "ratingSame": "Ca volumul · {{rating}}",
+    "ratingNote": "O poezie poate avea aceeași clasificare ca volumul sau una mai mare, niciodată mai mică.",
+    "ratingFailed": "Nu am putut schimba clasificarea. Încearcă din nou.",
     "lines_one": "{{count}} vers",
     "lines_few": "{{count}} versuri",
     "lines_other": "{{count}} de versuri",
@@ -461,5 +477,88 @@
   "kind": {
     "label": "Tip",
     "failed": "Nu am putut schimba tipul capitolului. Încearcă din nou."
+  },
+  "settingsBox": {
+    "heading": "Setările capitolului",
+    "comments": {
+      "label": "Comentarii",
+      "on": "Pornite",
+      "off": "Oprite",
+      "paused": "În pauză"
+    },
+    "rating": "Clasificarea poveștii"
+  },
+  "waiting": {
+    "heading_one": "{{count}} cititor așteaptă",
+    "heading_few": "{{count}} cititori așteaptă",
+    "heading_other": "{{count}} de cititori așteaptă",
+    "ping": "Primesc o notificare în clipa în care apare {{chapter}}."
+  },
+  "today": {
+    "heading": "Azi",
+    "words_one": "cuvânt scris",
+    "words_few": "cuvinte scrise",
+    "words_other": "de cuvinte scrise"
+  },
+  "addChapter": "Adaugă un capitol",
+  "paper": {
+    "minutes_one": "{{count}} minut de citit",
+    "minutes_few": "{{count}} minute de citit",
+    "minutes_other": "{{count}} de minute de citit",
+    "typeface": "Literata · 20 px",
+    "words_one": "{{formatted}} cuvânt",
+    "words_few": "{{formatted}} cuvinte",
+    "words_other": "{{formatted}} de cuvinte"
+  },
+  "addChapter_poem": "Adaugă o poezie",
+  "history": {
+    "button": "Istoric",
+    "versionsHeading": "Versiuni",
+    "now": "Acum",
+    "nowLine": "Ciornă · {{words}}",
+    "reasons": {
+      "autosave": "Salvare automată",
+      "published": "Publicat",
+      "edited": "Actualizat",
+      "restored": "Restaurat"
+    },
+    "kept": "Păstrate 90 de zile.",
+    "loading": "Se încarcă versiunile…",
+    "failed": "Versiunile nu s-au putut încărca. Încearcă din nou peste puțin timp.",
+    "empty": "Nicio versiune anterioară încă. Cât scrii, o versiune se păstrează la fiecare 10 minute.",
+    "describe": {
+      "publishedUntil": "Publicat · ce au citit cititorii până {{day}}",
+      "publishedNow": "Publicat · ce citesc cititorii acum",
+      "editedUntil": "Actualizat · ce au citit cititorii până {{day}}",
+      "editedNow": "Actualizat · ce citesc cititorii acum",
+      "autosave": "Salvare automată · ciorna așa cum era atunci",
+      "restored": "Restaurat · o versiune adusă înapoi",
+      "publishedLast": "Publicat · ultimul text pe care l-au citit cititorii",
+      "editedLast": "Actualizat · ultimul text pe care l-au citit cititorii"
+    },
+    "nowBox": "Textul așa cum este acum. Alege o versiune cu care să-l compari.",
+    "showOnly": "Arată doar această versiune",
+    "restore": "Restaurează această versiune",
+    "copy": "Copiază textul",
+    "copied": "Copiat.",
+    "copyFailed": "Nu s-a putut copia. Pornește „Arată doar această versiune”, apoi selectează textul și copiază-l.",
+    "restoreNote": "Textul de acum rămâne ca versiune, așa că nu se pierde nimic. Cititorii văd o versiune restaurată doar după Publică.",
+    "restoredNotice": "Versiunea din {{moment}} este din nou în ciornă. Cititorii o văd după Publică.",
+    "problems": {
+      "conflict": "Capitolul s-a schimbat pe alt dispozitiv. Întoarce-te la scris ca să-l vezi, apoi încearcă din nou.",
+      "notActive": "Contul nu poate salva capitole încă.",
+      "notFound": "Versiunea nu mai există. Versiunile se păstrează 90 de zile.",
+      "notSaved": "Ultimele cuvinte nu sunt salvate încă. Încearcă din nou când ciorna arată Salvat.",
+      "failed": "Versiunea nu s-a putut restaura. Încearcă din nou peste puțin timp."
+    },
+    "barMeta": "{{heading}} · comparat cu {{moment}}",
+    "barMetaNow": "{{heading}} · Istoric",
+    "backToWriting": "Înapoi la scris",
+    "added": "Adăugat",
+    "removed": "Șters",
+    "comparing": "Comparăm {{moment}} cu Acum",
+    "textLoading": "Se încarcă versiunea…",
+    "textFailed": "Versiunea nu s-a putut încărca. Încearcă din nou peste puțin timp.",
+    "paperLabel": "Textul capitolului comparat"
   }
 }

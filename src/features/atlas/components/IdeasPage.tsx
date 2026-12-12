@@ -2,15 +2,17 @@
  * IdeasPage: /plan/s/:storySlug/ideas, a story's questions and ideas in Story Atlas (stories
  * S1-E17-27 and S1-E17-28; redrawn by user stories bundle 6, story 6.12, board E31).
  *
- * The Story Atlas top bar and the heading, then two sections between hairlines, 32 px apart (the
- * spacing scale's step for board E31's 40): "Jot it down" and "Notes". Notes has the Show switch,
- * Open, Done or Both with each count (Both first, as the board presses it), then the notes, newest
- * first, as plain rows. Ticked notes keep their "Action or outcome", so Done reads as a log of
+ * The Story Atlas top bar and the heading, then "Jot it down" on its Isabelline box and "Notes",
+ * 32 px apart (board E31, NEWLOOK-8b). Notes has the Show switch at the right of its heading,
+ * Open, Done or Both with each count (Both chosen when the page opens, as the board presses it),
+ * then the notes, newest first, as plain rows; on Both the open ones come first and the done ones
+ * follow under a "Done" kicker. The right-hand column counts the notes by kind and says where a
+ * note also shows (IdeasSide). Ticked notes keep their "Action or outcome", so Done reads as a log of
  * decisions. Only the writer sees any of it. In a book of a series a filter (Everything in this book,
  * From the series, This book only) and its count line come first, and each note says "From the
  * series" or "This book only" (PREMIUM-2b, board E42).
  * Who calls it: src/app/router.tsx (loaded only when a writer opens it). What it calls:
- * useStoryIdeas → story_ideas() and the changers; IdeaQuickAdd and IdeaItem; lib/ideaFilters.ts;
+ * useStoryIdeas → story_ideas() and the changers; IdeaQuickAdd, IdeaItem and IdeasSide; lib/ideaFilters.ts;
  * useScrollToHash for a note opened from a search result; useMyStories for the top bar.
  */
 import { useState } from 'react';
@@ -21,6 +23,7 @@ import { FreeLimitNotice } from '@/features/premium/components/FreeLimitNotice';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { StoryIdea, StoryIdeas } from '../api/ideas';
 import { useScrollToHash } from '../hooks/useScrollToHash';
@@ -33,7 +36,8 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 import { AtlasPageHeading } from './AtlasPageHeading';
 import { AtlasFrame } from './AtlasFrame';
 import { IdeaItem } from './IdeaItem';
-import { SeriesListTools } from './SeriesListTools';
+import { IdeasSide } from './IdeasSide';
+import { SeriesListNote, SeriesListTools } from './SeriesListTools';
 import { IdeaQuickAdd } from './IdeaQuickAdd';
 
 /** The list's id, so the focus can land on it once a note is deleted. */
@@ -47,15 +51,26 @@ function useStartingFilter(): IdeaFilter {
 }
 
 /** The notes the filters keep, as rows. */
-function IdeaRows({ slug, ideas, shown }: { slug: string; ideas: StoryIdeas; shown: StoryIdea[] }) {
-  const { t } = useAtlasTranslation();
+function IdeaRows({
+  slug,
+  ideas,
+  shown,
+  id,
+  label,
+}: {
+  slug: string;
+  ideas: StoryIdeas;
+  shown: StoryIdea[];
+  id: string;
+  label: string;
+}) {
   const { save, remove, putBack } = useStoryIdeas(slug);
   return (
     // The list takes the focus once a note is deleted, so it never falls to the page.
     <ul
-      id={listId}
+      id={id}
       tabIndex={-1}
-      aria-label={t('ideas.heading')}
+      aria-label={label}
       className="m-0 flex list-none flex-col p-0 outline-none"
     >
       {shown.map((idea) => (
@@ -74,6 +89,50 @@ function IdeaRows({ slug, ideas, shown }: { slug: string; ideas: StoryIdeas; sho
   );
 }
 
+/**
+ * The notes shown: one list, or on Both the open ones and then the done ones under a "Done"
+ * kicker (board E31).
+ */
+function ShownNotes({
+  slug,
+  ideas,
+  shown,
+  filter,
+}: {
+  slug: string;
+  ideas: StoryIdeas;
+  shown: StoryIdea[];
+  filter: IdeaFilter;
+}) {
+  const { t } = useAtlasTranslation();
+  if (filter !== 'all') {
+    return (
+      <IdeaRows slug={slug} ideas={ideas} shown={shown} id={listId} label={t('ideas.heading')} />
+    );
+  }
+  const open = shown.filter((idea) => idea.doneAt === null);
+  const done = shown.filter((idea) => idea.doneAt !== null);
+  return (
+    <>
+      <IdeaRows slug={slug} ideas={ideas} shown={open} id={listId} label={t('ideas.openLabel')} />
+      {done.length > 0 && (
+        <div className="flex min-w-0 flex-col gap-2 pt-4">
+          <h3 id="atlas-ideas-done-heading" className="m-0 eyebrow pl-3">
+            {t('ideas.doneHeading')}
+          </h3>
+          <IdeaRows
+            slug={slug}
+            ideas={ideas}
+            shown={done}
+            id={`${listId}-done`}
+            label={t('ideas.doneHeading')}
+          />
+        </div>
+      )}
+    </>
+  );
+}
+
 /** The Show switch, then the notes it shows, or a plain line when there are none. */
 function IdeaList({ slug, ideas }: { slug: string; ideas: StoryIdeas }) {
   const { t } = useAtlasTranslation();
@@ -84,26 +143,15 @@ function IdeaList({ slug, ideas }: { slug: string; ideas: StoryIdeas }) {
   // "#atlas-idea-<id>" brings that note into view once the list is drawn.
   useScrollToHash(true);
   return (
-    <section
-      aria-labelledby="atlas-ideas-list-heading"
-      className="flex min-w-0 flex-col gap-4 border-t border-hairline pt-6"
-    >
-      <h2
-        id="atlas-ideas-list-heading"
-        className="m-0 font-heading type-heading font-bold text-ink-heading"
-      >
-        {t('ideas.listHeading')}
-      </h2>
-      <div className="flex min-w-0 flex-col gap-3">
-        {ideas.series !== null && (
-          <SeriesListTools
-            kind="ideas"
-            seriesName={ideas.series.name}
-            items={ideas.items}
-            filter={seriesFilter}
-            onFilterChange={setSeriesFilter}
-          />
-        )}
+    <section aria-labelledby="atlas-ideas-list-heading" className="flex min-w-0 flex-col gap-3">
+      {/* Board E31: the Show switch sits at the right of the heading. */}
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+        <h2
+          id="atlas-ideas-list-heading"
+          className="m-0 font-heading type-heading font-semibold text-ink-heading"
+        >
+          {t('ideas.listHeading')}
+        </h2>
         <SegmentedControl
           legend={t('ideas.filterLabel')}
           isLegendVisible={false}
@@ -118,10 +166,24 @@ function IdeaList({ slug, ideas }: { slug: string; ideas: StoryIdeas }) {
           value={filter}
           onChange={setFilter}
         />
+      </div>
+      <div className="flex min-w-0 flex-col gap-3">
+        {ideas.series !== null && (
+          <SeriesListTools
+            kind="ideas"
+            seriesName={ideas.series.name}
+            items={ideas.items}
+            filter={seriesFilter}
+            onFilterChange={setSeriesFilter}
+          />
+        )}
         {shown.length === 0 && (
           <p className="m-0 type-body text-ink-muted">{t(`ideas.empty.${filter}`)}</p>
         )}
-        <IdeaRows slug={slug} ideas={ideas} shown={shown} />
+        <ShownNotes slug={slug} ideas={ideas} shown={shown} filter={filter} />
+        {ideas.series !== null && ideas.items.length > 0 && (
+          <SeriesListNote kind="ideas" seriesName={ideas.series.name} />
+        )}
       </div>
     </section>
   );
@@ -140,13 +202,14 @@ export function IdeasPage() {
   const { stories } = useMyStories();
   const story = stories.find((candidate) => candidate.slug === storySlug);
 
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder />;
   return (
     <AtlasFrame
       slug={storySlug}
       writeAddress={writeAddressFor(story)}
       section="ideas"
       showsChrome={userId !== null}
+      aside={ideas ? <IdeasSide items={ideas.items} /> : undefined}
     >
       <title>
         {ideas ? t('ideas.documentTitle', { title: ideas.storyTitle }) : t('homeDocumentTitle')}

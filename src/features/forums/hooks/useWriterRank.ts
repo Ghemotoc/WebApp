@@ -1,7 +1,7 @@
 /**
  * A writer's rank as a React hook (story S1-E8-09).
  *
- * Who calls it: RankChip in the profile header, RankPanel in the profile's side column and the
+ * Who calls it: RankChip in the profile header, ProfileLevelsBox in the profile's side column and the
  * avatar's sticker; all three share one read through the query cache. What it calls:
  * api/writerRanks.ts.
  */

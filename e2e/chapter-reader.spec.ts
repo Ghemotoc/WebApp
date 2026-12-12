@@ -3,9 +3,10 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - from the story page a reader opens a chapter: "Chapter 1" (no "of 2" while no chapter is marked last, CALM-6), the title as the H1, "by
- *   <pen name> · <date> · n min read", the text as real HTML paragraphs in the story's language;
- *   "Next: chapter 2" at the chapter's end, the chapter navigation's Previous (named for its
+ * - from the story page a reader opens a chapter: "Chapter 1" (no "of 2" while no chapter is marked
+ *   last, CALM-6) over the title as the H1 with no byline (board B02, NEWLOOK-5b), the text as
+ *   real HTML paragraphs in the story's language;
+ *   "Next: chapter 2" at the chapter's end, the chapter navigation's "‹ Chapter 1" (named for its
  *   chapter) and the chapter bar's Back move between chapters and back to the story (CALM-5); a
  *   draft between them is skipped; the last chapter ends with "That's the latest chapter so far.";
  * - Contents in the chapter bar lists the published chapters with this one marked, takes turns
@@ -113,15 +114,11 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await page.getByRole('link', { name: 'Caietele bunicii' }).click();
     await expect(page).toHaveURL(`/s/${slug}/readera1`);
 
-    // The header: the place, the title as H1, the meta line.
+    // The header (board B02, NEWLOOK-5b): the place over the title as H1, and no byline: the
+    // minutes are in the reader's bar and the writer in About this story at the chapter's end.
     await expect(page.locator('header').getByText('Chapter 1', { exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { level: 1, name: 'Caietele bunicii' })).toBeVisible();
-    await expect(page.getByText('by Lia Scrie · 9 Oct 2026 · 3 min read')).toBeVisible();
-    // The pen name opens the writer's profile (WIDE-5).
-    await expect(page.locator('header').getByRole('link', { name: 'Lia Scrie' })).toHaveAttribute(
-      'href',
-      /^\/u\/[^/]+$/,
-    );
+    await expect(page.getByText('by Lia Scrie · 9 Oct 2026 · 3 min read')).toHaveCount(0);
 
     // The text is real HTML, in the story's language.
     const text = page.locator('.tmc-chapter-text');
@@ -130,21 +127,22 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await expect(text.locator('strong')).toHaveText('notează');
     await expectNoDoodles(page);
 
-    // Next skips the draft; the first chapter has no Previous.
-    await expect(chapterNav(page).getByRole('link', { name: /^Previous chapter/ })).toHaveCount(0);
+    // Next skips the draft; the first chapter has no previous one, so the navigation holds only
+    // "Chapter 2 ›" (board B05, NEWLOOK-5b).
+    await expect(chapterNav(page).getByRole('link')).toHaveCount(1);
     await page.getByRole('link', { name: 'Next: chapter 2' }).click();
     await expect(page).toHaveURL(`/s/${slug}/readerc3`);
     await expect(page.locator('header').getByText('Chapter 2', { exact: true })).toBeVisible();
     // WIDE-6: no "End of chapter" line, only the row of Like, Comment and the way on.
     await expect(page.getByText(/^End of chapter/)).toHaveCount(0);
     await expect(page.getByText('That’s the latest chapter so far.')).toBeVisible();
-    await expect(chapterNav(page).getByRole('link', { name: /^Next chapter/ })).toHaveCount(0);
+    // The latest chapter so far: the navigation's right side says "Latest" (board B02).
+    await expect(chapterNav(page).getByText('Latest', { exact: true })).toBeVisible();
+    await expect(chapterNav(page).getByRole('link')).toHaveCount(1);
     await expect(chapterBar(page).getByRole('link', { name: /^Next chapter/ })).toHaveCount(0);
 
     // Previous, named for its chapter, and the bar's Back to the story.
-    await chapterNav(page)
-      .getByRole('link', { name: 'Previous chapter: Caietele bunicii' })
-      .click();
+    await chapterNav(page).getByRole('link', { name: 'Chapter 1: Caietele bunicii' }).click();
     await expect(page).toHaveURL(`/s/${slug}/readera1`);
     await chapterBar(page)
       .getByRole('link', { name: /^Back to / })
@@ -152,13 +150,13 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await expect(page).toHaveURL(`/s/${slug}`);
   });
 
-  test('the chapter ends with one row: Like and Comment on the left, Next on the right (WIDE-6)', async ({
+  test('the chapter ends with one row: Like and Chapter comments on the left, Next on the right (WIDE-6, B02)', async ({
     browser,
   }) => {
     const page = await openAsPersona(browser, 'teacher', `/s/${slug}/readera1`);
-    const comment = page.getByRole('button', { name: 'Comment on the chapter' });
+    const comment = page.getByRole('button', { name: /^Chapter comments/ });
     const next = page.getByRole('link', { name: 'Next: chapter 2' });
-    // Wide: one row, Comment on the left of Next and level with it.
+    // Wide: one row, Chapter comments on the left of Next and level with it.
     await page.setViewportSize({ width: 1440, height: 900 });
     await next.scrollIntoViewIfNeeded();
     const commentBox = await boxOf(comment);
@@ -191,7 +189,7 @@ test.describe('chapter reader (S1-E4-01a)', () => {
       'href',
       `/s/${slug}`,
     );
-    await expect(about.getByText(/2 chapters · .* words so far · Ongoing/)).toBeVisible();
+    await expect(about.getByText(/2 chapters · .* words · Ongoing/)).toBeVisible();
     // The writer's part: the pen name opens the profile, and a reader can follow.
     await expect(about.getByRole('link', { name: 'Lia Scrie' })).toHaveAttribute('href', /^\/u\//);
     await expect(about.getByRole('button', { name: /Follow/ })).toBeVisible();
@@ -228,7 +226,8 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await expect(contents).toHaveAttribute('aria-expanded', 'true');
     // The two published chapters, not the draft between them; this one is marked in words.
     await expect(panel.getByRole('link')).toHaveCount(2);
-    const current = panel.getByRole('link', { name: /2\. Vântul de miercuri/ });
+    // The number has its own column (board B22), so the link is named by the title.
+    const current = panel.getByRole('link', { name: /Vântul de miercuri/ });
     await expect(current).toHaveAttribute('aria-current', 'page');
     await expect(current).toContainText('You are here');
     // Aa takes its place: one panel at a time.
@@ -243,7 +242,8 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await expect(contents).toBeFocused();
     // A chapter in the list opens it.
     await contents.click();
-    await panel.getByRole('link', { name: /1\. Caietele bunicii/ }).click();
+    // Named by the title alone, as above (board B22).
+    await panel.getByRole('link', { name: /Caietele bunicii/ }).click();
     await expect(page).toHaveURL(`/s/${slug}/readera1`);
     await page.context().close();
   });

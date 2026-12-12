@@ -7,7 +7,8 @@
  *   and 1440 px, by day and at night, in Romanian and English;
  * - Follow the series follows (the button turns into "Following the series") and is saved;
  * - Share opens "Share this series" with the series page's link;
- * - each book has its own read button, the first one the page's main button;
+ * - the hero's one main button opens the first book, and each book has a "Story page" link named
+ *   for its book (board B20, NEWLOOK-5b);
  * - "In every book" lists Mara Rus, and "See the cast and places" opens the first book's Atlas,
  *   where her card says "From the series · <name>".
  * Personas: adult_writer (the writer), blocker (an adult reader; their block is only on `blocked`).
@@ -104,7 +105,7 @@ test.describe('What readers see of a series (PREMIUM-2d)', () => {
     });
   });
 
-  test('Follow the series, Share, a read button per book and In every book', async ({
+  test('Follow the series, Share, the main button, Story page links and In every book', async ({
     browser,
   }) => {
     const page = await openAsReader(browser);
@@ -125,11 +126,14 @@ test.describe('What readers see of a series (PREMIUM-2d)', () => {
     const dialog = page.getByRole('dialog', { name: 'Share this series' });
     await expect(dialog.getByRole('textbox')).toHaveValue(new RegExp(`/series/${seriesSlug}$`));
     await dialog.getByRole('button', { name: 'Done' }).click();
-    // One read button per book, named for its book.
-    await expect(page.getByRole('link', { name: 'Start reading: Corul din salină' })).toBeVisible();
-    await expect(
-      page.getByRole('link', { name: 'Start reading: Lacul de sub Turda' }),
-    ).toBeVisible();
+    // Board B20 (NEWLOOK-5b): one main button in the hero opens the first book, and each book has
+    // a small "Story page" link named for its book.
+    await expect(page.getByRole('link', { name: 'Start reading', exact: true })).toHaveAttribute(
+      'href',
+      /\/s\/follow-e2e-one\//,
+    );
+    await expect(page.getByRole('link', { name: 'Story page: Corul din salină' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Story page: Lacul de sub Turda' })).toBeVisible();
     // In every book: Mara Rus, and the cast in the first book's Atlas, labelled with the series.
     const everyBook = page.getByRole('region', { name: 'In every book' });
     await expect(everyBook.getByText('Mara Rus')).toBeVisible();

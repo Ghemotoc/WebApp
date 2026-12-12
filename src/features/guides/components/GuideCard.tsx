@@ -1,15 +1,16 @@
 /**
- * GuideCard and GuideCardGrid: a guide as a card, and a grid of them (story GUIDES-2; boards A11,
- * A13 "Next" and A15).
+ * GuideCard and GuideCardGrid: a guide as a card, and a grid of them (story GUIDES-2; redrawn in
+ * NEWLOOK-4d to boards A13 "Next" and A15 .gcard of the website new look).
  *
- * A card is the box surface with the guide's title as its one link, its card line, and a quiet
- * meta line: the area's name (where the card sits outside its area) and the reading time. The
- * board's word "Guide" in that line is left out: every card on these pages is a guide (COPY-1,
- * interface copy says things once).
- * Who shows it: GuidesHomePage, GuidePage ("Next") and GuideAuthorPage. What it calls:
- * WebsiteLink, MetaLine and the guide addresses.
+ * A card is one link on the box surface (16 px corners, 20 px inside, no edge and no shadow): the
+ * folded-page icon, the guide's title (type-card-title, the kit's .gcard .h-4 at 18/24) and a meta
+ * line with the area's name and the reading time ("Characters · 5 min"). The board's cards carry
+ * no summary line, so neither do these.
+ * Who shows it: GuidePage ("Next", two a row), GuideAuthorPage (four a row) and the empty Write
+ * page's FirstStoryGuides (three a row, board D04). What it calls: WebsiteLink, GuideAreaIcon and
+ * the guide addresses.
  */
-import { MetaLine } from '@/components/ui/MetaLine';
+import { GuideAreaIcon } from '@/components/icons/GuideAreaIcon';
 import { WebsiteLink } from '@/features/website/components/WebsiteLink';
 import { withBrand } from '@/features/website/lib/brandText';
 import { languageAttributes } from '@/lib/text-direction';
@@ -21,36 +22,33 @@ import { useGuidesTranslation } from '../registerGuidesTranslations';
 /** What a card needs. */
 interface GuideCardProps {
   guide: GuideEntry;
-  /** The area's name, shown first in the meta line; left out on the area's own lists. */
-  areaTitle?: string;
+  /** The area's name, shown first in the meta line. */
+  areaTitle: string | undefined;
 }
 
 /**
  * One guide as a card.
  *
  * @param props.guide - the live guide
- * @param props.areaTitle - its area's name, when the card sits among other areas' guides
+ * @param props.areaTitle - its area's name (left out of the line when the area is gone)
  * @returns the list item
  */
 export function GuideCard({ guide, areaTitle }: GuideCardProps) {
   const { t } = useGuidesTranslation();
-  const facts = [
-    { text: areaTitle === undefined ? '' : withBrand(areaTitle) },
-    { text: t('guides.minutes', { count: guide.content.minutes }) },
-  ];
+  // Step 1: the meta line, "Area · 5 min", leaving out an area that is no longer live.
+  const minutes = t('guides.minutesShort', { count: guide.content.minutes });
+  const area = areaTitle === undefined || areaTitle === '' ? '' : withBrand(areaTitle);
+  const meta = area === '' ? minutes : `${area} · ${minutes}`;
   return (
-    <li
-      {...languageAttributes(guide.languageCode)}
-      className="flex min-w-0 flex-col gap-2 rounded-card border border-border bg-surface p-4 shadow-card"
-    >
+    <li {...languageAttributes(guide.languageCode)} className="flex min-w-0">
       <WebsiteLink
         to={guidePath(guide.content.area, guide.entryKey)}
-        className="font-heading type-subheading font-bold text-ink-heading underline-offset-3 hover:underline"
+        className="flex w-full flex-col gap-2 rounded-card bg-surface p-5 text-ink-heading no-underline hover:underline"
       >
-        {withBrand(guide.content.title)}
+        <GuideAreaIcon name="page" />
+        <span className="type-card-title text-ink-heading">{withBrand(guide.content.title)}</span>
+        <span className="type-meta text-ink-muted">{meta}</span>
       </WebsiteLink>
-      <p className="m-0 type-body text-ink-muted">{withBrand(guide.content.summary)}</p>
-      <MetaLine facts={facts} className="mt-auto" label={t('guides.cardFacts')} />
     </li>
   );
 }
@@ -58,17 +56,17 @@ export function GuideCard({ guide, areaTitle }: GuideCardProps) {
 /** What a grid needs. */
 interface GuideCardGridProps {
   guides: readonly GuideEntry[];
-  /** How many cards share a row on a desktop: 2, 3 or 4 (boards A11, A13, A15). */
+  /** How many cards share a row on a desktop: 2 (board A13 .g2c), 3 (board D04 .g3) or 4 (A15 .g4). */
   columns: 2 | 3 | 4;
-  /** The area names by area address, to show each card's area; left out on an area's own list. */
-  areaTitles?: ReadonlyMap<string, string>;
+  /** The area names by area address, for each card's meta line. */
+  areaTitles: ReadonlyMap<string, string>;
 }
 
 /** The grid classes for each column count: one card a row on phones, two on tablets. */
 const gridColumns = {
-  2: 'sm:grid-cols-2',
-  3: 'sm:grid-cols-2 lg:grid-cols-3',
-  4: 'sm:grid-cols-2 lg:grid-cols-4',
+  2: 'gap-5 sm:grid-cols-2',
+  3: 'gap-4 sm:grid-cols-3',
+  4: 'gap-4 sm:grid-cols-2 lg:grid-cols-4',
 } as const;
 
 /**
@@ -76,17 +74,17 @@ const gridColumns = {
  *
  * @param props.guides - the guides, in order
  * @param props.columns - the desktop column count
- * @param props.areaTitles - the area names, when the cards come from several areas
+ * @param props.areaTitles - the area names by area address
  * @returns the list
  */
 export function GuideCardGrid({ guides, columns, areaTitles }: GuideCardGridProps) {
   return (
-    <ul className={`m-0 grid list-none gap-4 p-0 ${gridColumns[columns]}`}>
+    <ul className={`m-0 grid list-none p-0 ${gridColumns[columns]}`}>
       {guides.map((guide) => (
         <GuideCard
           key={guide.entryKey}
           guide={guide}
-          areaTitle={areaTitles?.get(guide.content.area)}
+          areaTitle={areaTitles.get(guide.content.area)}
         />
       ))}
     </ul>

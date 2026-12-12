@@ -8,8 +8,8 @@
  * the writer's details placed in it and "Add detail"; then the writer's own groups of details, the
  * character fields with no place and "Add a group of details" (bundle GAPS-1); then the
  * relationships (S1-E17-14), where the character appears and is mentioned, what readers see of
- * them (S1-E17-32) and Delete. Every section sits flat under a fine line and folds; Basics is
- * open at first (story 6.4). Every field saves by itself.
+ * them (S1-E17-32) and Delete. Every group is open and sits flat under a fine line with a small
+ * heading (board E23 in the new look, NEWLOOK-8a). Every field saves by itself.
  * The caller gives it a key per character, so switching characters saves what was waiting and
  * starts the next sheet fresh.
  * Who uses it: CharactersPage. What it calls: useStoryCast's changers (through the props),
@@ -27,10 +27,9 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AddDetailGroupForm } from './AddDetailGroupForm';
 import { CharacterIdentityFields } from './CharacterIdentityFields';
-import { CharacterAppearancesSection } from './CharacterAppearancesSection';
-import { CharacterMentionsList } from './CharacterMentionsList';
 import { CharacterRelationshipsSection } from './CharacterRelationshipsSection';
 import { CharacterSheetHeader } from './CharacterSheetHeader';
+import { CharacterWhereSection } from './CharacterWhereSection';
 import { CustomValuesSection } from './CustomValuesSection';
 import { DeleteCharacterSection } from './DeleteCharacterSection';
 import { OwnDetailGroupSection } from './OwnDetailGroupSection';
@@ -77,7 +76,7 @@ function FirstAppearanceField({
   );
 }
 
-/** The sheet's lower sections: relationships, appears in, mentioned in, what readers see, Delete. */
+/** The sheet's lower sections: relationships, where they are, what readers see, Delete. */
 function SheetStorySections({
   slug,
   cast,
@@ -87,8 +86,7 @@ function SheetStorySections({
   return (
     <>
       <CharacterRelationshipsSection slug={slug} cast={cast} characterId={character.id} />
-      <CharacterAppearancesSection slug={slug} characterId={character.id} />
-      <CharacterMentionsList slug={slug} characterId={character.id} />
+      <CharacterWhereSection slug={slug} characterId={character.id} />
       <ReaderVisibilitySection
         slug={slug}
         characterId={character.id}

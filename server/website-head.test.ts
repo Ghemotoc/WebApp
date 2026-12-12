@@ -8,7 +8,9 @@ import {
   documentTitleOf,
   handleWebsitePage,
   homeExtraTags,
+  linkCardRequestOf,
   parseWebsiteAddress,
+  pictureTagsOf,
   plainWordsOf,
   visibleWordsHtml,
   visibleWordsOf,
@@ -152,30 +154,38 @@ describe('websiteHeadFrom', () => {
     );
     expect(head.title).toBe('Raportare');
     expect(head.tabTitle).toBe('Raportare');
-    expect(head.description.startsWith('Cum raportezi Apasă Raportează sau scrie-ne.')).toBe(true);
+    expect(head.description.startsWith('Cum raportezi. Apasă Raportează sau scrie-ne.')).toBe(true);
     expect(head.description.length).toBeLessThanOrEqual(161);
     expect(head.description.endsWith('…')).toBe(true);
   });
 });
 
 describe('visibleWordsOf', () => {
-  it('gives the home page’s headline, introduction, points and reasons, never the search fields', () => {
+  it('gives the home page’s headline and the words of its blocks, never the search fields', () => {
     const words = visibleWordsOf('home_page', {
       headlineFirst: 'Write stories.',
       headlineSecond: 'Get read.',
       lede: 'Post stories one chapter at a time.',
-      points: ['You keep your rights', '', 'Free to read and write'],
-      whyHeading: 'You own your work.',
-      whyCards: [{ title: 'No tracking ads', body: 'Banners match the page.' }, 'not a card'],
+      heroNote: 'Free to read and write.',
+      points: ['A retired point the page no longer shows'],
+      storyParts: { heading: 'Everything a story needs', lede: '' },
+      steps: {
+        heading: 'Start in 3 steps',
+        items: [{ title: 'Join free', body: 'An email and a pen name.' }, 'not a step'],
+      },
+      stay: { heading: 'Why readers and writers stay', cards: [{ title: 'Kind notes', body: '' }] },
       search: { title: 'Search title', description: 'Search description' },
     });
     expect(words).toEqual({
       heading: 'Write stories. Get read.',
       paragraphs: [
         'Post stories one chapter at a time.',
-        'You keep your rights. Free to read and write',
-        'You own your work.',
-        'No tracking ads. Banners match the page.',
+        'Free to read and write.',
+        'Everything a story needs',
+        'Start in 3 steps',
+        'Join free. An email and a pen name.',
+        'Why readers and writers stay',
+        'Kind notes',
       ],
     });
   });
@@ -185,7 +195,7 @@ describe('visibleWordsOf', () => {
       title: 'Raportare',
       body: '## Cum\n\nApasă **Raportează**.',
     });
-    expect(words).toEqual({ heading: 'Raportare', paragraphs: ['Cum Apasă Raportează.'] });
+    expect(words).toEqual({ heading: 'Raportare', paragraphs: ['Cum. Apasă Raportează.'] });
   });
 
   it('gives nothing when the page has no heading, so no empty <main> is written', () => {
@@ -207,7 +217,7 @@ describe('visibleWordsOf', () => {
 describe('plainWordsOf', () => {
   it('drops Markdown marks and keeps link text', () => {
     expect(plainWordsOf('# Title\n\n- one *two*\n> quote [link](/x) `code`')).toBe(
-      'Title one two quote link code',
+      'Title. one two quote link code',
     );
   });
 });
@@ -244,6 +254,60 @@ describe('homeExtraTags', () => {
       { ...page, siteName: '</script><b>' },
     );
     expect(tags.join('')).not.toContain('</script><b>');
+  });
+});
+
+describe('link cards (NEWLOOK-13b, board P05)', () => {
+  it('asks for a help page’s and a guide’s own card, and the site card for every other page', () => {
+    const place = null;
+    expect(linkCardRequestOf({ kind: 'help_page', entryKey: 'reporting', place })).toEqual({
+      kind: 'help_page',
+      key: 'reporting',
+    });
+    expect(
+      linkCardRequestOf({ kind: 'guide', areaKey: 'start', entryKey: 'first-chapter', place }),
+    ).toEqual({ kind: 'guide', key: 'first-chapter' });
+    for (const address of [
+      { kind: 'home_page', place },
+      { kind: 'help_home', place },
+      { kind: 'guides_home', place },
+      { kind: 'guide_area', entryKey: 'start', place },
+    ] as WebsiteAddress[]) {
+      expect(linkCardRequestOf(address)).toEqual({ kind: 'home_page', key: null });
+    }
+  });
+
+  it('shows the drawn card with its size and alt text when there is one', () => {
+    const card = { url: 'https://db.example.test/card.png', alt: 'Example: read and write.' };
+    const tags = pictureTagsOf(
+      { ...romanianHome, card },
+      { siteName: 'Brand', origin: 'https://example.test' },
+    );
+    expect(tags).toContain('<meta property="og:image" content="https://db.example.test/card.png">');
+    expect(tags).toContain('<meta property="og:image:alt" content="Example: read and write.">');
+    expect(tags).toContain('<meta name="twitter:card" content="summary_large_image">');
+    expect(tags.join('')).not.toContain('share.png');
+  });
+
+  it('keeps the site’s share picture while no card is drawn', () => {
+    const tags = pictureTagsOf(
+      { ...romanianHome, card: null },
+      { siteName: 'Brand', origin: 'https://example.test' },
+    );
+    expect(tags).toContain(
+      '<meta property="og:image" content="https://example.test/link-previews/share.png">',
+    );
+  });
+
+  it('writes the drawn card into the page the handler sends', async () => {
+    const card = { url: 'https://db.example.test/site-ro.png', alt: 'Example: scrie aici.' };
+    const response = await handleWebsitePage(
+      new Request('https://example.test/ro/ro'),
+      fakeHost({ ...romanianHome, card }),
+    );
+    const html = await response.text();
+    expect(html).toContain('og:image" content="https://db.example.test/site-ro.png"');
+    expect(html).not.toContain('share.png');
   });
 });
 

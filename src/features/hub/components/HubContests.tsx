@@ -1,130 +1,157 @@
 /**
- * HubContests: "Open for entries now" on the Home page, the contests the signed-in writer can
- * enter today (bundle G9 WRITING, part a; since CALM-7c the simplified board New-Home: up to
- * three columns, each under a 2 px thread line, with "Closes in 8 days" as the deadline in
- * colour, the name, a meta line and a quiet button; since user story 1.1 board A01 they sit in a
- * tinted band of their own).
+ * HubContests: "Contests" on the Writers' hub (GAPS-12a; since NEWLOOK-3c board A03 of the website
+ * new look): the contest closing first in a box (the closing words in bold raspberry, its facts,
+ * how to enter, "Enter the contest" and "Rules and prizes"), then the other open contests as a
+ * list of links, each with its closing words and facts.
  *
- * The contest's full page is its landing page at /c/<slug>, so the item links there; a writer
- * enters a story from that story's settings (StoryContestCard, S1-E11-15), which the item says.
- * GAPS-12a: the item opens with the landing page's first picture (only once it passed its check
- * and a moderator approved it) and counts the entries from the first one; members can't read
- * the contests or their entries themselves, so both come from writers_hub_contests().
- * Left out (CALM-7c): the board's "Contests and results" link, because members have no contests
- * page yet, and the description, which contests don't carry.
- * Who shows it: MemberHomePage. What it calls: hooks/useHubContests.ts and lib/hubDates.ts.
+ * Since NEWLOOK-3c the heading carries the board's "Contests and results" link (to /hub/contests),
+ * each contest names who runs it ("<product name> contest", "sponsored by Libris"), and the
+ * competitions running in the member's own classes follow the open contests as rows ("Class 9B:
+ * My town in 2050 · Class contest · only the class sees it"), each a link to its class. With no
+ * contest open the section keeps its heading with one quiet line (HUBMATCH-5).
+ * Who shows it: WritersHubPage. What it calls: useHubContests → writers_hub_contests(),
+ * useMyClassContests → my_class_contests(), closingWords and contestFacts, HomeSectionHead and
+ * ClassContestItem.
  */
 import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
-import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
+import { MetaLine } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
 
+import type { ClassContest } from '../api/contestsAndResults';
 import type { HubContest } from '../api/hubContests';
 import { useHubContests } from '../hooks/useHubContests';
-import { daysUntilClose } from '../lib/hubDates';
+import { useMyClassContests } from '../hooks/useMyClassContests';
+import { closingWords, contestFacts, contestsPagePath } from '../lib/contestFacts';
 import { useHubTranslation } from '../registerHubTranslations';
 
-type Translate = ReturnType<typeof useHubTranslation>['t'];
+import { ClassContestItem } from './ClassContestItem';
+import { HomeSectionHead } from './HomeSectionHead';
 
 /**
- * The contest's facts after the deadline: the word limit, the prize and the entries so far.
+ * The leading contest, in its box.
  *
- * @param contest - the contest
- * @param t - the hub namespace's translate function
- * @param isRomanian - whether the interface is in Romanian
- * @returns the facts, each only when it has something to say
+ * @param props.contest - the contest that closes first
+ * @param props.now - today, for the days left
+ * @returns the box
  */
-function contestFacts(contest: HubContest, t: Translate, isRomanian: boolean): MetaFact[] {
-  const facts: MetaFact[] = [];
-  if (contest.wordLimit !== null) {
-    facts.push({
-      text: t('hub.contests.wordLimit', {
-        count: contest.wordLimit,
-        words: contest.wordLimit.toLocaleString(isRomanian ? 'ro' : 'en-GB'),
-      }),
-    });
-  }
-  const prize = isRomanian ? contest.prizeRo : contest.prizeEn;
-  if (prize !== '') facts.push({ text: t('hub.contests.prize', { prize }) });
-  if (contest.entryCount > 0) {
-    facts.push({ text: t('hub.contests.entries', { count: contest.entryCount }) });
-  }
-  return facts;
-}
-
-/**
- * One contest: the picture, the deadline, the name, the facts and the link.
- *
- * @returns the article
- */
-function ContestItem({ contest, now }: { contest: HubContest; now: Date }) {
+function LeadContest({ contest, now }: { contest: HubContest; now: Date }) {
   const { t, i18n } = useHubTranslation();
-  // Step 1: the contest's words in the interface language.
   const isRomanian = i18n.language === 'ro';
   const name = isRomanian ? contest.nameRo : contest.nameEn;
-  // Step 2: the days left, with "Closes today" on the last day.
-  const daysLeft = daysUntilClose(contest.entriesCloseOn, now);
-  const closing =
-    daysLeft === 0
-      ? t('hub.contests.closesToday')
-      : t('hub.contests.closesIn', { count: daysLeft });
+  const address = `/c/${contest.pageSlug}`;
   return (
-    <li className="min-w-0 border-t-2 border-thread pt-4">
-      <article aria-labelledby={`hub-contest-${contest.contestId}`} className="flex flex-col gap-2">
-        {contest.coverUrl !== null && (
-          <img
-            src={contest.coverUrl}
-            alt={isRomanian ? contest.coverAltRo : contest.coverAltEn}
-            className="mb-2 block max-h-[200px] w-full rounded-card object-cover"
-          />
-        )}
-        <MetaLine facts={[{ text: closing, kind: 'deadline' }]} />
-        <h3 id={`hub-contest-${contest.contestId}`} className="m-0 type-subheading">
-          {name}
-        </h3>
-        <MetaLine facts={contestFacts(contest, t, isRomanian)} />
-        <p className="m-0 text-ink-muted">{t('hub.contests.howToEnter')}</p>
+    <article
+      aria-labelledby="hub-lead-contest"
+      className="box-surface flex flex-col gap-2 rounded-card p-6"
+    >
+      {/* Step 1: when it closes, first and in colour, then the contest's facts. */}
+      <MetaLine
+        facts={[
+          { text: closingWords(contest, now, t), kind: 'deadline' },
+          ...contestFacts(contest, t, isRomanian),
+        ]}
+      />
+      <h3 id="hub-lead-contest" className="m-0 type-heading text-ink-heading">
+        {name}
+      </h3>
+      <p className="m-0">{t('hub.contests.howToEnter')}</p>
+      {/* Step 2: the two ways in. */}
+      <div className="mt-2 flex flex-wrap items-center gap-4">
         <Link
-          to={`/c/${contest.pageSlug}`}
-          aria-label={t('hub.contests.openLabel', { name })}
-          className={buttonClassName({ variant: 'secondary' }, 'mt-2 self-start')}
+          to={address}
+          aria-label={t('hub.contests.enterLabel', { name })}
+          className={buttonClassName({ variant: 'secondary' })}
         >
-          {t('hub.contests.open')}
+          {t('hub.contests.enter')}
         </Link>
-      </article>
-    </li>
+        <Link to={address} className="font-semibold text-link underline underline-offset-4">
+          {t('hub.contests.rules')}
+        </Link>
+      </div>
+    </article>
   );
 }
 
 /**
- * Renders the open contests, or one line when none is open for this writer.
+ * The other open contests, then the member's class contests, as links.
+ *
+ * @param props.contests - the contests after the first
+ * @param props.classContests - the competitions running in the member's classes
+ * @param props.now - today, for the days left
+ * @returns the list, or nothing when there is no other contest
+ */
+function MoreContests({
+  contests,
+  classContests,
+  now,
+}: {
+  contests: HubContest[];
+  classContests: ClassContest[];
+  now: Date;
+}) {
+  const { t, i18n } = useHubTranslation();
+  if (contests.length === 0 && classContests.length === 0) return null;
+  const isRomanian = i18n.language === 'ro';
+  return (
+    <ul aria-label={t('hub.contests.more')} className="m-0 list-none p-0">
+      {contests.map((contest) => (
+        <li key={contest.contestId} className="border-b border-hairline">
+          <Link
+            to={`/c/${contest.pageSlug}`}
+            className="flex min-w-0 flex-col gap-1 py-3 text-ink no-underline hover:underline"
+          >
+            <span className="font-semibold break-words text-ink-heading">
+              {isRomanian ? contest.nameRo : contest.nameEn}
+            </span>
+            <MetaLine
+              facts={[
+                { text: closingWords(contest, now, t) },
+                ...contestFacts(contest, t, isRomanian),
+              ]}
+            />
+          </Link>
+        </li>
+      ))}
+      {classContests.map((classContest) => (
+        <ClassContestItem
+          key={`${classContest.spaceSlug}-${classContest.contestName}`}
+          classContest={classContest}
+        />
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Renders the section.
  *
  * @param props.now - today, for the days left
- * @returns the section, a plain message when the contests can't be read, or nothing while loading
+ * @returns the section
  */
 export function HubContests({ now }: { now: Date }) {
   const { t } = useHubTranslation();
-  const { contests, isLoaded, loadFailed } = useHubContests();
-  if (loadFailed) return <Notice tone="error">{t('hub.contests.loadFailed')}</Notice>;
-  if (!isLoaded) return null;
+  const { contests, loadFailed } = useHubContests();
+  const { classContests } = useMyClassContests();
+  const [lead, ...rest] = contests;
   return (
-    <section
-      aria-labelledby="hub-contests"
-      className="box-surface flex flex-col gap-6 rounded-card p-4 sm:p-8 lg:p-12"
-    >
-      {/* Board A01: the contests sit in their own tinted band, under a page-sized heading. */}
-      <h2 id="hub-contests" className="m-0 type-title">
-        {t('hub.contests.heading')}
-      </h2>
-      {contests.length === 0 && <p className="m-0 text-ink-muted">{t('hub.contests.none')}</p>}
-      {contests.length > 0 && (
-        <ul className="m-0 grid list-none gap-8 p-0 min-[900px]:grid-cols-3">
-          {contests.map((contest) => (
-            <ContestItem key={contest.contestId} contest={contest} now={now} />
-          ))}
-        </ul>
+    <section aria-labelledby="hub-contests" className="flex flex-col gap-4">
+      {/* Board A03: "Contests and results" at the heading's right opens every contest and the
+          published results. */}
+      <HomeSectionHead
+        headingId="hub-contests"
+        heading={t('hub.contests.emptyHeading')}
+        linkTo={contestsPagePath}
+        linkWords={t('hub.contests.andResults')}
+      />
+      {loadFailed && <Notice tone="error">{t('hub.contests.loadFailed')}</Notice>}
+      {/* HUBMATCH-5: with no contest open the section keeps its place with one quiet line. */}
+      {!loadFailed && lead === undefined && (
+        <p className="m-0 text-ink-muted">{t('hub.contests.empty')}</p>
       )}
+      {lead !== undefined && <LeadContest contest={lead} now={now} />}
+      <MoreContests contests={rest} classContests={classContests} now={now} />
     </section>
   );
 }

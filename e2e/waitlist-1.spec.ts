@@ -28,6 +28,7 @@ import {
   type SignInPersonaName,
 } from './support/personas';
 import { createTestAccount } from './support/testAccounts';
+import { fillBirthDate } from './support/birthDate';
 
 /** The stamp every synthetic account of this run carries, so clean-up finds them. */
 const stamp = Date.now();
@@ -95,7 +96,7 @@ async function fillWaitlistSignUp(page: Page, email: string, handle: string) {
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByLabel('Confirm password').fill(password);
   await page.getByRole('combobox', { name: 'Country you live in' }).selectOption('RO');
-  await page.getByRole('combobox', { name: 'Year of birth' }).selectOption('1990');
+  await fillBirthDate(page, '1990-03-14');
   await page.getByRole('radio', { name: 'Write' }).click();
   await page.getByRole('checkbox', { name: /I agree to the/ }).check();
 }

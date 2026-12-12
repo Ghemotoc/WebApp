@@ -73,6 +73,33 @@ describe('profileHeadTags', () => {
     expect(tags).not.toContain('name="description"');
     expect(tags).toContain('<meta property="og:title" content="Lia Scrie · Brand">');
   });
+
+  it('an adult’s open profile with a drawn writer card shows it as a large picture (NEWLOOK-13b)', () => {
+    const card = {
+      url: 'https://project.example/storage/v1/object/public/link-cards/w.png',
+      alt: 'Lia Scrie',
+    };
+    const tags = profileHeadTags(
+      { ...adultHead, card },
+      { url: 'https://example.test/u/lia', siteName: 'Brand' },
+    );
+    expect(tags).toContain(`<meta property="og:image" content="${card.url}">`);
+    expect(tags).toContain('<meta name="twitter:card" content="summary_large_image">');
+    expect(tags).not.toContain('content="summary">');
+  });
+
+  it('a closed or under-18 profile never shows a card, even if one is passed', () => {
+    const card = {
+      url: 'https://project.example/storage/v1/object/public/link-cards/w.png',
+      alt: 'Lia Scrie',
+    };
+    const tags = profileHeadTags(
+      { ...adultHead, indexable: false, card },
+      { url: 'https://example.test/u/lia', siteName: 'Brand' },
+    );
+    expect(tags).not.toContain('og:image');
+    expect(tags).toContain('<meta name="twitter:card" content="summary">');
+  });
 });
 
 describe('handleProfilePage', () => {

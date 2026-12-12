@@ -4,8 +4,9 @@
  *
  * Who shows it: ManualAgeChecksPage. What it shows: the username, the year (and month) of birth
  * with the age group (the named exception in architecture 1.8.3), the current result, when it was
- * asked and the date to answer by (5 working days), and each finished check. Never a picture or a
- * document; we never had one. "Decide" opens ManualDecisionForm. Plain staff component, no doodles.
+ * asked and the date to answer by (5 working days), and each finished check. A proof of age the
+ * member (or their parent or guardian) sent shows in ManualCheckProofPanel (DIDIT-1b, board S12);
+ * deciding deletes it. "Decide" opens ManualDecisionForm. Plain staff component, no doodles.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -20,6 +21,7 @@ import type {
   ManualDecision,
 } from '../../api/manualAgeChecks';
 
+import { ManualCheckProofPanel } from './ManualCheckProofPanel';
 import { ManualDecisionForm } from './ManualDecisionForm';
 
 /** What the card needs. */
@@ -93,6 +95,12 @@ export function ManualAgeCheckCard({ request, isDeciding, onDecide }: ManualAgeC
     <li className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6">
       <h2 className="m-0 type-subheading text-ink-heading">@{request.handle ?? ''}</h2>
       <LabelRows rows={rows} />
+      {request.hasProof || request.isProofExpired ? (
+        <ManualCheckProofPanel
+          requestId={request.requestId}
+          isProofExpired={request.isProofExpired}
+        />
+      ) : null}
       {isDeciderOpen ? (
         <ManualDecisionForm
           requestId={request.requestId}

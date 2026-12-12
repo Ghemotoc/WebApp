@@ -9,14 +9,18 @@
  * With goesAtOnce (IDEAS-1 part a, IDEA-20261031-4: the story page's "You are here" link, an
  * address ending "#resume"), it goes back to the place as soon as the text is on screen, shows
  * nothing, and takes "#resume" off the address so reloading starts where the reader is.
- * Who uses it: ChapterReaderPage, with the place from useSavedPlace.
+ * Board B18 (NEWLOOK-5b) draws it as a lilac strip with a bookmark above the chapter's header.
+ * Who uses it: AboveText in ReadingPaper, with the place from useSavedPlace.
  */
 import { useEffect, useState, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
+import { unitContext } from '@/lib/chapter-kinds';
 import { wantsLessMotion } from '@/lib/motion';
 
+import { useReaderUnit } from '../lib/readerUnit';
 import { scrollTopForPlace } from '../lib/savedPlace';
 
 /**
@@ -51,6 +55,7 @@ export function SavedPlaceOffer({
   goesAtOnce?: boolean;
 }) {
   const { t } = useTranslation('reading');
+  const unit = useReaderUnit();
   const [isUsed, setIsUsed] = useState(false);
   // "You are here": go back at once, then drop "#resume" from the address.
   useEffect(() => {
@@ -64,12 +69,17 @@ export function SavedPlaceOffer({
     setIsUsed(true);
   };
   return (
+    // Board B18's .resume: a lilac strip above the chapter's header, the bookmark, the words and
+    // a small quiet button at the end.
     <div
       role="status"
-      className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-card border border-border bg-tint px-4 py-3"
+      className="mb-6 flex items-center gap-3 rounded-field bg-hero py-2 pr-2 pl-4 text-ink"
     >
-      <p className="m-0 type-body text-ink-muted">{t('reader.savedPlace', { percent })}</p>
-      <Button variant="secondary" onClick={goBack}>
+      <ActionIcon name="bookmark" size={20} className="shrink-0" />
+      <p className="m-0 min-w-0 flex-1 type-body">
+        {t('reader.savedPlace', { percent, ...unitContext(unit) })}
+      </p>
+      <Button variant="secondary" size="small" className="shrink-0" onClick={goBack}>
         {t('reader.goToSavedPlace')}
       </Button>
     </div>

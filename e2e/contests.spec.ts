@@ -313,7 +313,10 @@ test.describe('Contests (S1-E11-15)', () => {
 
     // Step 2: the winner finds it under My certificates, marked as a contest of the product.
     const writer = await openAs(browser, 'adult_writer', '/certificates');
-    await expect(writer.getByText(`${brandDefaults.productName} contest`)).toBeVisible();
+    // Exact: the page's "How certificates are given" line also names the product's contests.
+    await expect(
+      writer.getByText(`${brandDefaults.productName} contest`, { exact: true }),
+    ).toBeVisible();
     await writer.getByRole('link', { name: /^The trial contest ?, Winner$/ }).click();
 
     // Step 3: no real-name form (CLAUDE.md rule 5), one signature and the contest's sentence.

@@ -19,6 +19,7 @@ tells visitors about it.
 - `components/StoryContestCard.tsx`: the Contests card in a story's settings.
 - `components/staff/`: Staff › Contests, the editor and the panel that opens a contest.
 - `lib/contestWords.ts`: names, days and countries in the reader's language.
+- The editor's Sponsor field (`sponsor_name`, NEWLOOK-3c) names who sponsors a contest; the Writers' hub shows it as "sponsored by …" and the published results are listed on `/hub/contests` (`src/features/hub/`).
 
 The field limits and problem codes are in `src/schemas/contests.ts`, mirrored by the database. The
 interface text is the `contests` namespace, registered by `registerContestTranslations.ts`.

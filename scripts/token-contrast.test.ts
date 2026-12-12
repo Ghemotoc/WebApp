@@ -214,70 +214,83 @@ describe('design token contrast', () => {
     expect(failingPairs(themes.staffNight)).toEqual([]);
   });
 
-  it('uses the Lilac mist colours of the approved design by day, on the white page with Isabelline boxes (bundle G1; CALM-1b; flat themes, 23 Nov 2026; white page, 26 Nov 2026)', () => {
+  it('uses the new look colours by day: white page, Isabelline boxes, Revolver headings (NEWLOOK-1a)', () => {
+    // Rules › Colours of the handover doc (approved by Robert, 4 Dec 2026, 19:39 UTC).
     expect(themes.light.get('paper')).toBe('#ffffff');
     expect(themes.light.get('surface-box')).toBe('#f4f0ec');
-    expect(themes.light.get('ink')).toBe('#24133a');
+    expect(themes.light.get('line-box')).toBe('#e4dcd3');
+    expect(themes.light.get('border')).toBe('#e4dcd3');
+    expect(themes.light.get('ink')).toBe('#33283a');
     expect(themes.light.get('heading')).toBe('#2a0e33');
-    expect(themes.light.get('body')).toBe('#4a3e60');
-    expect(themes.light.get('link')).toBe('#3d4290');
-    expect(themes.light.get('control-border')).toBe('#725f88');
-    expect(themes.light.get('focus-ring')).toBe('#48125d');
+    expect(themes.light.get('body')).toBe('#5f5266');
+    expect(themes.light.get('link')).toBe('#ca064b');
+    expect(themes.light.get('control-border')).toBe('#6f5a78');
+    expect(themes.light.get('focus-ring')).toBe('#2a0e33');
+    expect(themes.light.get('nav-glass')).toBe('#f6f1fb');
+    expect(themes.light.get('story-ink')).toBe('#2a0e33');
   });
 
-  it('takes the canvas v38 muted text, edges and pressed quiet button at night and in staff (CALM-1b)', () => {
-    // NIGHT-2 (Robert, 22 Nov 2026) set the muted text and the control edges again.
-    expect(themes.night.get('body')).toBe('#b4b4ba');
-    expect(themes.night.get('control-border')).toBe('#8e8e96');
+  it('takes the new look muted text, edges and pressed quiet button at night (NEWLOOK-1a)', () => {
+    expect(themes.night.get('body')).toBe('#a1a1aa');
+    expect(themes.night.get('control-border')).toBe('#6b6b75');
     expect(themes.night.get('pill-gold-text')).toBe('#fff4e4');
-    expect(themes.night.get('quiet-pressed-bg')).toBe('#f2f2f3');
-    expect(themes.night.get('quiet-pressed-text')).toBe('#0e0e10');
-    // Staff by day take the member muted text since S1-E11-40 (staff look matches the member site).
+    // A selected control is the one violet at night; Revolver with white words by day.
+    expect(themes.night.get('quiet-pressed-bg')).toBe('#7f319a');
+    expect(themes.night.get('quiet-pressed-text')).toBe('#ffffff');
+    expect(themes.night.get('chip-on')).toBe('#7f319a');
+    expect(themes.light.get('quiet-pressed-bg')).toBe('#2a0e33');
+    expect(themes.light.get('chip-on')).toBe('#2a0e33');
+    // Staff keep their own set until the staff bundle (NEWLOOK-14).
     expect(themes.staffLight.get('body')).toBe('#4a3e60');
   });
 
   it('draws eyebrows in the heading colour by day and white at night, never gold (one colour set for text, Robert, 23 Nov 2026)', () => {
     expect(themes.light.get('eyebrow')).toBe('#2a0e33');
-    expect(themes.night.get('eyebrow')).toBe('#f7f7f8');
+    expect(themes.night.get('eyebrow')).toBe('#ffffff');
   });
 
-  it('turns the interface black, white and grey at night, with Valentino main buttons (NIGHT-1; Robert, 23 Nov 2026)', () => {
+  it('turns the interface black, white and grey at night, with the raspberry main button (NEWLOOK-1a)', () => {
     expect(themes.night.get('paper')).toBe('#0e0e10');
-    expect(themes.night.get('ink')).toBe('#e8e8ea');
-    expect(themes.night.get('plum-to')).toBe('#7b3a91');
-    expect(themes.night.get('accent')).toBe('#c4a6ce');
+    expect(themes.night.get('ink')).toBe('#ffffff');
+    expect(themes.night.get('heading')).toBe('#ffffff');
+    expect(themes.night.get('plum-to')).toBe('#ca064b');
+    expect(themes.night.get('link')).toBe('#ff6b9a');
+    expect(themes.night.get('story-ink')).toBe('#ece7ef');
     // No cobalt is left on the main action (the sky genre band keeps its own deep blue).
     expect(themes.night.get('plum-hover-to')).not.toBe('#1a5bc4');
   });
 
-  it('draws night as one flat page with solid grey boxes in four steps (NIGHT-2, Robert, 22 Nov 2026)', () => {
-    // Page < box < raised < field, all solid: no see-through glass, no galaxy picture.
+  it('draws night as one flat page with solid grey boxes and a #141416 top bar (NIGHT-2; NEWLOOK-1a)', () => {
+    // Page < bar and field < box < card inside a box, all solid: no see-through glass.
     expect(themes.night.get('surface')).toBe('#18181b');
     expect(themes.night.get('surface-box')).toBe('#18181b');
+    expect(themes.night.get('surface-box-inner')).toBe('#232327');
     expect(themes.night.get('surface-glass')).toBe('#18181b');
-    expect(themes.night.get('tint')).toBe('#222226');
-    expect(themes.night.get('field')).toBe('#1d1d21');
+    expect(themes.night.get('nav-glass')).toBe('#141416');
+    expect(themes.night.get('field')).toBe('#141416');
     expect(themes.night.get('line-box')).toBe('#2a2a2f');
     expect(themes.night.get('story-paper')).toBe('#141416');
-    // Soft white text that still reads at 7:1 or more on a box, so long reading doesn't glare.
+    // White text reads at 7:1 or more on a box; meta text reaches AA (4.5:1).
     const box = themes.night.get('surface') ?? '';
     expect(contrastRatio(themes.night.get('ink') ?? '', box)).toBeGreaterThanOrEqual(7);
-    expect(contrastRatio(themes.night.get('body') ?? '', box)).toBeGreaterThanOrEqual(7);
+    expect(contrastRatio(themes.night.get('body') ?? '', box)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('draws the main button in one flat colour, plum by day and Valentino at night for members (CALM-1; 23 Nov 2026)', () => {
-    // Robert, 20 Nov 2026: flat plum #48125D, replacing the 11 Nov Revolver button.
-    expect(themes.light.get('plum-from')).toBe('#48125d');
-    expect(themes.light.get('plum-to')).toBe('#48125d');
-    expect(themes.light.get('plum-hover-from')).toBe('#672786');
-    expect(themes.light.get('plum-hover-to')).toBe('#672786');
-    expect(themes.night.get('plum-from')).toBe('#7b3a91');
-    expect(themes.night.get('plum-to')).toBe('#7b3a91');
-    expect(themes.night.get('plum-hover-from')).toBe('#8f4fa6');
-    expect(themes.night.get('plum-hover-to')).toBe('#8f4fa6');
-    // White labels on the button and its hover (WCAG 2.2, 1.4.3).
-    expect(contrastRatio('#ffffff', '#7b3a91')).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio('#ffffff', '#8f4fa6')).toBeGreaterThanOrEqual(4.5);
+  it('draws the main button in one flat raspberry, day and night (NEWLOOK-1a)', () => {
+    // Rules › Colours: raspberry #CA064B, pressed #9C0239 by day and #D0245F at night; it
+    // replaces the plum #48125D by day and Valentino #7F319A at night (CALM-1; 23 Nov 2026).
+    expect(themes.light.get('plum-from')).toBe('#ca064b');
+    expect(themes.light.get('plum-to')).toBe('#ca064b');
+    expect(themes.light.get('plum-hover-from')).toBe('#9c0239');
+    expect(themes.light.get('plum-hover-to')).toBe('#9c0239');
+    expect(themes.night.get('plum-from')).toBe('#ca064b');
+    expect(themes.night.get('plum-to')).toBe('#ca064b');
+    expect(themes.night.get('plum-hover-from')).toBe('#d0245f');
+    expect(themes.night.get('plum-hover-to')).toBe('#d0245f');
+    // White labels on the button and its pressed colours (WCAG 2.2, 1.4.3).
+    for (const fill of ['#ca064b', '#9c0239', '#d0245f']) {
+      expect(contrastRatio('#ffffff', fill)).toBeGreaterThanOrEqual(4.5);
+    }
   });
 
   it('draws staff at night in pure black and grey, with amber kept for warnings (staff night, Robert, 22 Nov 2026)', () => {
@@ -303,9 +316,9 @@ describe('design token contrast', () => {
     expect(hues).toEqual([]);
   });
 
-  it("draws the thread in each look's own accent by day and soft white at night (CALM-1, NIGHT-2)", () => {
-    expect(themes.light.get('thread')).toBe('#672786');
-    expect(themes.night.get('thread')).toBe('#e8e8ea');
+  it("draws the thread in each look's own accent by day and white at night (CALM-1; NEWLOOK-1a)", () => {
+    expect(themes.light.get('thread')).toBe('#ca064b');
+    expect(themes.night.get('thread')).toBe('#ffffff');
     expect(themes.staffLight.get('thread')).toBe(themes.staffLight.get('accent'));
     for (const [look, tokens] of lookTokens) {
       const day = resolveReferences(layered(lightTokens, tokens));
@@ -395,12 +408,16 @@ describe('design token contrast', () => {
   });
 
   it('defines the same tokens in both themes', () => {
-    // The glass fills and rims are see-through by day, so the reader above skips them there; at
-    // night they are solid greys (NIGHT-2), and the night page colour lives only at night. The
-    // night block also keeps --surface-box-solid, the box's solid look-alike from CALM-1c.
-    const solidOnlyAtNight = new Set(['field', 'glass-border', 'lg-rim', 'nav-glass']);
+    // The night block also keeps --surface-box-solid, the box's solid look-alike from CALM-1c.
+    // Since the new look (NEWLOOK-1a) the day field, rim and bar are solid too; only the day rim
+    // of the old glass (--lg-rim) stays see-through, and the segmented track is solid by day only.
+    // --cover-ink is night only: by day an Ink cover draws its own colour (NEWLOOK-1b, board Q01n).
+    const solidOnlyAtNight = new Set(['lg-rim', 'cover-ink']);
+    const solidOnlyByDay = new Set(['track']);
     const nightKeys = [...themes.night.keys()].filter((name) => !solidOnlyAtNight.has(name));
-    const lightKeys = [...themes.light.keys(), 'surface-box-solid'];
+    const lightKeys = [...themes.light.keys(), 'surface-box-solid'].filter(
+      (name) => !solidOnlyByDay.has(name),
+    );
     expect(nightKeys.sort()).toEqual(lightKeys.sort());
   });
 

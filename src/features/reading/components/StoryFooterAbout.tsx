@@ -40,9 +40,10 @@ function SentencePiece({
   if (piece.kind === 'title') return <cite className="font-semibold not-italic">{piece.text}</cite>;
   if (piece.kind === 'writer' && writerHandle !== null) {
     // Underlined: a link inside a sentence must not rely on colour alone (WCAG 1.4.1, axe
-    // link-in-text-block).
+    // link-in-text-block). White like the footer's words: raspberry on the Revolver band is 2.7:1
+    // (NEWLOOK-2).
     return (
-      <Link to={`/u/${writerHandle}`} className="underline underline-offset-2">
+      <Link to={`/u/${writerHandle}`} className="text-on-footer underline underline-offset-2">
         {piece.text}
       </Link>
     );
@@ -64,17 +65,19 @@ export function StoryFooterAbout({ statement }: { statement: StoryStatement }) {
 
   return (
     // overflow-wrap anywhere and min-w-0: a title or name that is one long word wraps inside a 390 px screen instead of widening the footer.
-    <div className="w-full max-w-[46ch] min-w-0 type-body [overflow-wrap:anywhere]">
-      <p className="m-0 text-ink">
+    <div className="w-full max-w-[46ch] min-w-0 type-body wrap-anywhere">
+      <p className="m-0 text-on-footer">
         {pieces.map((piece, index) => (
           <SentencePiece key={index} piece={piece} writerHandle={statement.writerHandle} />
         ))}
       </p>
-      {statement.facts.isMature && <p className="mt-4 mb-0 text-ink">{words.matureReaders}.</p>}
-      {statement.blurb.trim() !== '' && (
-        <p className="mt-4 mb-0 text-ink-muted">{statement.blurb}</p>
+      {statement.facts.isMature && (
+        <p className="mt-4 mb-0 text-on-footer">{words.matureReaders}.</p>
       )}
-      <p className="mt-4 mb-0 type-meta text-ink-muted">
+      {statement.blurb.trim() !== '' && (
+        <p className="mt-4 mb-0 type-meta text-on-footer">{statement.blurb}</p>
+      )}
+      <p className="mt-4 mb-0 type-meta text-on-footer">
         {statementSiteLine(words, brand.productName)}
       </p>
     </div>

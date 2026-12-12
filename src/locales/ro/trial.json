@@ -5,25 +5,29 @@
     "kindLabel": "Ce este?",
     "kinds": {
       "broke": "Ceva nu merge",
-      "looks_wrong": "Ceva arată greșit",
+      "looks_wrong": "Arată greșit",
       "idea": "O idee"
     },
     "message": "Ce s-a întâmplat?",
-    "whatWeSend": "Trimitem și adresa paginii, browserul și dimensiunea ecranului tău. Nu scrie parole sau alte date private.",
+    "whatWeSend": "Adresa paginii, browserul și dimensiunea ecranului pleacă odată cu el. Doar text.",
     "send": "Trimite",
     "cancel": "Anulează",
-    "sentBody": "Mulțumim. Am primit raportul și îl vom citi. Dacă avem nevoie de mai multe, îți scriem pe email.",
+    "sentTitle": "Mulțumim, raportul a ajuns",
+    "sentBody": "A ajuns la echipă ca tichet. Fila revine când se închide panoul.",
     "close": "Închide",
     "unsent": "Nu am putut trimite raportul. Textul tău a rămas aici. Încearcă din nou peste câteva minute.",
     "missing": "Scrie mai întâi ce s-a întâmplat."
   },
   "computerOnly": {
-    "documentTitle": "Deocamdată, testul merge pe calculator · {{productName}}",
-    "heading": "Deocamdată, testul merge pe calculator",
-    "body": "Deschide acest link pe un laptop sau pe un desktop.",
+    "documentTitle": "Aplicațiile sunt pe drum · {{productName}}",
+    "heading": "Aplicațiile sunt pe drum.",
+    "lead": "Telefoanele și tabletele primesc aplicații proprii. Până atunci, linkul acesta se deschide pe orice calculator.",
+    "cardTitle": "Deschide-l pe un calculator",
+    "cardBody": "Site-ul este făcut pentru calculator. Pe telefon sau tabletă, {{productName}} vine ca aplicație.",
+    "linkLabel": "Link",
     "copyLink": "Copiază linkul",
-    "copied": "Link copiat.",
-    "copyFailed": "Nu am putut copia linkul. Copiază-l din bara de adrese.",
-    "later": "Telefoanele și tabletele vin mai târziu."
+    "copied": "Copiat.",
+    "copyFailed": "Nu am putut copia linkul. Copiază-l din câmpul de mai sus.",
+    "later": "Aplicațiile pentru iPhone, iPad și Android sosesc până în martie 2027."
   }
 }

@@ -18,7 +18,7 @@ export type ReadingFont = Database['public']['Enums']['reading_font'];
 export type ReadingLineSpacing = Database['public']['Enums']['reading_line_spacing'];
 /** The line width choices. */
 export type ReadingLineWidth = Database['public']['Enums']['reading_line_width'];
-/** The paper the chapter is read on: White, Sepia (the default), Grey or Black (BOOKS B04). */
+/** The paper the chapter is read on: White (the default, NEWLOOK-5b), Sepia, Grey or Black (BOOKS B04). */
 export type ReadingPaper = Database['public']['Enums']['reading_paper'];
 
 /**
@@ -48,8 +48,8 @@ export interface ReadingSettings {
   /** Where the minutes left show (CALM-5). */
   timeLeft: ReadingTimeLeftPlace;
   /**
-   * Whether the side column shows beside the paper from 1280 px (WIDE-1, board B18-ReaderWide):
-   * true by default; false centres the paper and opens Reading settings under Aa.
+   * Whether Contents, Characters and paragraph notes open in the 360 px column from 1024 px
+   * (WIDE-1; boards B03 and B18): true by default; false opens them in a pop-over under the bar.
    */
   sidePanel: boolean;
 }
@@ -61,8 +61,8 @@ export const defaultReadingSettings: ReadingSettings = {
   textSize: null,
   lineSpacing: 'normal',
   lineWidth: 'medium',
-  // Sepia, today's story paper (BOOKS B04, story 2.4: "Sepia is today's default").
-  paper: 'sepia',
+  // White, the paper board B04 draws as chosen (NEWLOOK-5b; it was Sepia since BOOKS B04).
+  paper: 'white',
   nightByClock: false,
   nightFrom: null,
   nightUntil: null,

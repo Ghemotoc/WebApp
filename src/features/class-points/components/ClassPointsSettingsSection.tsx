@@ -1,11 +1,13 @@
 /**
- * ClassPointsSettingsSection: "Settings" at the foot of the teacher's class points page (bundle
- * BOOKS-8, part 8b; board G09-ClassPoints, user story 8.9: "the Class points switch (off for every
- * new class) and the weekly numbers").
+ * ClassPointsSettingsSection: "Settings" in the side column of the teacher's class points page
+ * (bundle BOOKS-8, part 8b; board G09-ClassPoints, user story 8.9: "the Class points switch (off
+ * for every new class) and the weekly numbers"; the new look, NEWLOOK-10, the kit's .lbox and
+ * .fokv).
  *
- * What it shows: the Class points switch in its box, then three label and value rows: points a
- * week for each pupil, most points to one chapter in a week, and when the week starts (Monday at
- * 00:00, Romanian time). An archived class shows the switch's state but can't change it.
+ * What it shows: a white box with the line: the Class points switch, then three label and value
+ * rows: points a week for each pupil, most points to one chapter in a week, and when the week
+ * starts (Monday at 00:00, Romanian time), and under them when points start. An archived class
+ * shows the switch's state but can't change it.
  * Who shows it: ClassPointsPage, for the class's teacher.
  * What it calls: useClassPointsSummary → class_points_summary(); useSetClassPoints →
  * set_class_points(), which writes the change to the class's log.
@@ -33,17 +35,15 @@ export function ClassPointsSettingsSection({ slug }: { slug: string }) {
   if (summary === undefined || summary === null || summary.role !== 'teacher') return null;
 
   return (
-    <section aria-labelledby="class-points-settings" className="flex flex-col gap-3">
-      <h2 id="class-points-settings" className="m-0 type-heading">
+    <section
+      aria-labelledby="class-points-settings"
+      className="flex flex-col gap-3 rounded-card border border-border bg-paper p-5"
+    >
+      <h2 id="class-points-settings" className="m-0 type-subheading text-ink-heading">
         {t('pointsSettings.title')}
       </h2>
-      <div className="flex items-center justify-between gap-4 rounded-card border border-border bg-surface p-4">
-        <div className="flex min-w-0 flex-col">
-          <span className="type-label text-ink-heading">{t('pointsSettings.switchLabel')}</span>
-          <span id={hintId} className="type-meta">
-            {t('pointsSettings.switchHint')}
-          </span>
-        </div>
+      <div className="flex items-center justify-between gap-4 border-b border-hairline pb-3">
+        <span className="type-body text-ink">{t('pointsSettings.switchLabel')}</span>
         <Switch
           label={t('pointsSettings.switchLabel')}
           isOn={summary.isEnabled}
@@ -65,6 +65,9 @@ export function ClassPointsSettingsSection({ slug }: { slug: string }) {
           { label: t('pointsSettings.weekStarts'), value: t('pointsSettings.weekStartsValue') },
         ]}
       />
+      <p id={hintId} className="m-0 type-meta text-ink-muted">
+        {t('pointsSettings.switchHint')}
+      </p>
     </section>
   );
 }

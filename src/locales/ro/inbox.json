@@ -1,0 +1,120 @@
+{
+  "title": "Inbox",
+  "documentTitle": "Inbox",
+  "signedOut": "Conectează-te ca să vezi Inbox-ul.",
+  "logIn": "Conectează-te",
+  "loadFailed": "Inbox-ul nu s-a putut încărca. Încearcă din nou peste puțin timp.",
+  "listLabel": "Lista din Inbox",
+  "markAllRead": "Marchează tot ca citit",
+  "markFailed": "Notele nu au putut fi marcate ca citite. Încearcă din nou.",
+  "showOlder": "Arată note mai vechi",
+  "filters": {
+    "label": "Arată",
+    "everything": "Tot",
+    "messages": "Mesaje",
+    "notes": "Note",
+    "requests": "Cereri"
+  },
+  "empty": {
+    "everything": "Nimic aici deocamdată.",
+    "messages": "Niciun mesaj deocamdată.",
+    "notes": "Nicio notă deocamdată.",
+    "requests": "Nicio cerere în așteptare."
+  },
+  "row": {
+    "new": "Nou",
+    "message": "mesaj",
+    "request": "cerere de mesaj",
+    "you": "Tu: {{text}}",
+    "removed": "[Eliminat de echipa de moderare]",
+    "waiting": "Așteaptă un răspuns",
+    "saidNoThanks": "A spus nu, mulțumesc",
+    "notFollowed": "Nu îl urmărești încă. {{text}}",
+    "notFollowedOnly": "Nu îl urmărești încă."
+  },
+  "request": {
+    "accept": "Acceptă",
+    "decline": "Refuză",
+    "block": "Blochează",
+    "acceptName": "Acceptă cererea de la {{name}}",
+    "declineName": "Refuză cererea de la {{name}}",
+    "blockName": "Blochează-l pe {{name}}",
+    "accepted": "Acceptat",
+    "inMessages": "{{name}} e acum în Mesaje",
+    "declined": "Refuzat. {{name}} nu află.",
+    "failed": "Nu a mers. Încearcă din nou peste puțin timp."
+  },
+  "panel": {
+    "pick": "Alege un mesaj sau o notă ca să o citești aici.",
+    "back": "Înapoi la Inbox",
+    "profile": "Profil",
+    "chatLabel": "Conversație cu {{name}}",
+    "noteLabel": "Notă de la {{name}}",
+    "moreFor": "Mai multe pentru conversația cu {{name}}"
+  },
+  "note": {
+    "openIn": "Deschide în capitolul {{number}}",
+    "openNote": "Deschide în capitol",
+    "replyLabel": "Răspunde-i lui {{name}}",
+    "replyHint": "Răspunsul ajunge în notele capitolului, nu în Mesaje.",
+    "reply": "Răspunde",
+    "missing": "Scrie mai întâi un răspuns.",
+    "sent": "Răspunsul a fost publicat în notele capitolului.",
+    "failed": "Răspunsul nu a putut fi publicat. Încearcă din nou peste puțin timp."
+  },
+  "decision": {
+    "titles": {
+      "comment": "Decizie despre un comentariu",
+      "story": "Decizie despre o poveste",
+      "chapter": "Decizie despre un capitol",
+      "forum_post": "Decizie despre o postare",
+      "forum_thread": "Decizie despre un fir de discuție",
+      "message": "Decizie despre un mesaj",
+      "profile": "Decizie despre profil",
+      "picture": "Decizie despre o imagine",
+      "other": "Decizie despre o postare",
+      "account": "Decizie despre cont"
+    },
+    "from": "De la echipa de moderare · se trimite mereu",
+    "on": "Despre",
+    "decision": "Decizie",
+    "why": "De ce",
+    "decidedBy": "Decisă de",
+    "byPerson": "O persoană din echipă, {{date}}",
+    "wrong": "Crezi că e o greșeală?",
+    "howToAsk": "Cere în cel mult 6 luni. Un alt moderator verifică din nou.",
+    "ask": "Cere o nouă verificare",
+    "history": "Rapoarte și decizii",
+    "notFound": "Detaliile acestei decizii sunt în",
+    "loadFailed": "Decizia nu s-a putut încărca aici. O găsești și în"
+  },
+  "newChat": {
+    "button": "Chat nou",
+    "title": "Chat nou",
+    "close": "Închide",
+    "to": "Către",
+    "toHint": "Persoanele pe care le urmărești și care pot primi un mesaj de la tine. Scrie ca să restrângi lista.",
+    "peopleFound": "Persoane găsite",
+    "nobodyFound": "Nimeni cu acest nume printre persoanele pe care le urmărești.",
+    "pickSomeone": "Alege cui îi scrii.",
+    "writeSomething": "Scrie mai întâi un mesaj.",
+    "cancel": "Anulează"
+  },
+  "settings": {
+    "title": "Setări Inbox",
+    "savedAtOnce": "Se salvează imediat ce le schimbi",
+    "back": "Înapoi la conversație",
+    "messages": "Mesaje",
+    "emails": "Emailuri",
+    "emailsTipLabel": "Despre emailurile care pleacă mereu",
+    "emailsTip": "Deciziile despre postări și emailurile despre cont, siguranță și cele legale pleacă mereu. Fără emailuri de marketing sub 18 ani.",
+    "newMessages": "Mesaje noi",
+    "byEmail": "Pe email",
+    "off": "Oprit",
+    "emailFor": "Email pentru {{label}}",
+    "everyOther": "Orele de liniște și celelalte emailuri:",
+    "notificationsLink": "Setări › Notificări",
+    "loadFailed": "Setările nu s-au putut încărca. Încearcă din nou peste puțin timp.",
+    "saveFailed": "Nu s-a putut salva. Încearcă din nou."
+  }
+}

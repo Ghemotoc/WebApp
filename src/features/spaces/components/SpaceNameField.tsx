@@ -1,5 +1,5 @@
 /**
- * SpaceNameField: the space's name, checked as the owner types: "This name is available." or
+ * SpaceNameField: the space's name, checked as the owner types: "This name is free." or
  * why not (bundle FORUMS-2, part a; S1-E8-06 criterion 2: "each name can only be used once").
  *
  * The check waits for a pause in typing, and the database checks again when the form is sent.

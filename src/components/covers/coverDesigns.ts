@@ -1,39 +1,66 @@
 /**
- * The drawn cover designs: the 19 approved backgrounds, the 9-colour palette and the pattern
- * artwork (story S1-E3-01; decided 16 Oct 2026: "Drawn covers use the 16 approved backgrounds:
- * 9 plain colours and 7 patterns", recolourable within the palette). Bundle G9 WRITING, part c,
- * adds the liquid glass New story board's three new patterns, Arches, Rings and Forest waves,
- * after the first 16, which stay as they were. The brand page's covers (Robert, 23 Nov 2026,
- * 20:26 UTC; design books covers part 2) add three more, Blush dots, Sky lines and Gold grid,
- * drawn in the writer's accent colour (Robert's decision card, 24 Nov 2026).
- * Classic covers (Robert, 26 Nov 2026, 18:20 UTC: "the classics make them all simple colours,
- * except for the raven, luceafărul and goblin market"; "Plain solid yes") add six more plain
- * colours and three artwork backdrops. They are for the classics account only: the writer's
- * picker and swatches never offer them (writerCoverDesigns, writerColourKeys) and the database
- * refuses them on anyone else's story (migration …_classic_plain_covers.sql).
+ * The drawn cover designs: the twelve cover colours of the website new look, the patterns, and the
+ * older colours kept only so a cover saved before the move still draws (story S1-E3-01; bundle
+ * NEWLOOK-1b).
  *
- * Where the values come from: design/boards/NewStory.dc.html (4.2), its `designs`, `pal` and
- * `art` lists, copied, not guessed. The artwork is drawn on a 100 × 160 (5:8) canvas, sliced to the 2:3 cover (CALM-4), so tiles,
- * previews and cards match exactly. One board mismatch: Waves' default accent (#6E93BF) is not
- * in the palette, so it defaults to Violet here, and the three G9c patterns' blues and greens are
- * mapped to the nearest palette colours the same way (docs/board-fixes.md).
+ * The twelve (Robert, canvas comments 4 Dec 2026, 19:00 UTC: "vibrant, never muted or dusty";
+ * "yes" to sending them to the Builder at 19:39 UTC; handover doc, Rules › Cover colours, board
+ * Q01-Covers): Ink, Violet, Raspberry, Coral, Orange, Yellow, Green, Turquoise, Sky, Blue, Lilac
+ * and Pink, in the picker's order. Five are dark and take white words, seven are light and take
+ * Revolver #2A0E33 words, every pair at 5:1 or more. Writers pick from all twelve, and a classic
+ * takes one of the twelve from its story ID (the colour map, approved 4 Dec 2026, 21:13 UTC).
+ *
+ * The older colours (the 9 a writer picked and the 6 only classics used, 26 Nov 2026) move to the
+ * twelve by the approved map (legacyColourMap below) in migration …_newlook_1b_cover_map.sql.
+ * Until that migration runs, a story saved with one of them still draws in its old colour, so the
+ * keys whose names are not reused (plum, gold, blush, sage, paper and the six classic ones) stay
+ * in coverPalette with their old values. Ink, Violet, Sky and Lilac keep their names with the new
+ * values. Nobody can pick an old colour any more: the picker, the form's schema and the
+ * database's check offer only the twelve.
+ *
+ * The three painted classic backdrops (Luceafărul, The Raven, Goblin Market) are gone: Robert,
+ * 4 Dec 2026, 21:13 UTC, those classics take one of the twelve from their ID like every other.
+ * Their keys stay readable here only as plain covers until the migration moves them.
+ *
+ * Where the values come from: design/boards/newlook/Q01-Covers.dc.html and the handover's Rules
+ * tab, copied, not guessed. The pattern artwork is drawn on a 100 × 160 (5:8) canvas, sliced to the
+ * 2:3 cover (CALM-4), so tiles, previews and cards match exactly.
  * Who uses it: DrawnCover (the drawing), DrawnCoverPicker and CoverColourSwatches (the choices,
- * src/features/writing/), the zod schema (src/schemas/story.ts) and the database constraints
- * (supabase/migrations/…_s1_e3_01_stories.sql), which list the same keys.
+ * src/features/writing/), the zod schema (src/schemas/story.ts), link previews
+ * (server/link-preview-palette.ts, kept equal by linkPreviewPalette.test.ts) and the database
+ * constraints, which list the same keys.
  * What it calls: src/lib/contrast.ts to pick dark or light title text. The pattern shapes live in
  * coverArtwork.ts, so screens that only read keys and colours (the chapter reader) don't load them.
  */
-import goblinMarketBackdrop from '@/assets/classic-covers/goblin-market.svg';
-import luceafarulBackdrop from '@/assets/classic-covers/luceafarul.svg';
-import theRavenBackdrop from '@/assets/classic-covers/the-raven.svg';
 import { contrastRatio } from '@/lib/contrast';
 
 /**
- * The colours a drawn cover may use, by key: the writer's 9, then the 6 classic covers add
- * (Robert's ten classic colours are plum, violet, ink and gold from the 9 plus these six; the
- * values are the tokens' crimson, seaglass, peach, pistachio, candy and link blue).
+ * The twelve new-look cover colours, in the picker's order (Rules › Cover colours). Ink draws
+ * #3A1547 at night through the --cover-ink token, so it stands off the black page (board Q01n);
+ * every other colour is the same by day and at night.
  */
-export const coverPalette = {
+export const newLookCoverPalette = {
+  ink: '#2A0E33',
+  violet: '#8E1AE7',
+  raspberry: '#CA064B',
+  coral: '#FF6B4A',
+  orange: '#FF8A1F',
+  yellow: '#F5C700',
+  green: '#00804F',
+  turquoise: '#11D8C6',
+  sky: '#B4E8FF',
+  blue: '#1C51FF',
+  lilac: '#C8A6FF',
+  pink: '#FFD3F0',
+} as const;
+
+/**
+ * The palette before the new look: the writer's 9, then the 6 classic colours (S1-E3-01,
+ * 16 Oct 2026; classic covers, 26 Nov 2026). Covers no longer use it for new choices; the avatar
+ * beads and the quote card colour field still read their own colours from it, because those are
+ * not covers and keep their look until their own bundle.
+ */
+export const legacyCoverPalette = {
   plum: '#481C5F',
   ink: '#26142E',
   violet: '#672786',
@@ -51,58 +78,100 @@ export const coverPalette = {
   linkblue: '#3D4290',
 } as const;
 
-/** One of the palette keys. */
+/** The older colour keys whose names the new look does not reuse. */
+type RetiredColourKey = Exclude<keyof typeof legacyCoverPalette, keyof typeof newLookCoverPalette>;
+
+/**
+ * Every colour a cover can draw: the twelve, then the retired keys with their old values, so a
+ * cover saved before the move draws as it did until the migration renames it.
+ */
+export const coverPalette: Record<keyof typeof newLookCoverPalette | RetiredColourKey, string> = {
+  ...newLookCoverPalette,
+  plum: legacyCoverPalette.plum,
+  gold: legacyCoverPalette.gold,
+  blush: legacyCoverPalette.blush,
+  sage: legacyCoverPalette.sage,
+  paper: legacyCoverPalette.paper,
+  crimson: legacyCoverPalette.crimson,
+  seaglass: legacyCoverPalette.seaglass,
+  peach: legacyCoverPalette.peach,
+  pistachio: legacyCoverPalette.pistachio,
+  candy: legacyCoverPalette.candy,
+  linkblue: legacyCoverPalette.linkblue,
+};
+
+/** One of the palette keys: a new-look colour or a retired one. */
 export type CoverColourKey = keyof typeof coverPalette;
 
-/** Every palette key, the writer's 9 first; used to check a colour the database sends. */
+/** One of the twelve new-look colours. */
+export type NewLookColourKey = keyof typeof newLookCoverPalette;
+
+/** Every palette key, the twelve first; used to check a colour the database sends. */
 export const coverColourKeys = Object.keys(coverPalette) as CoverColourKey[];
 
-/** The 6 colours only classic covers use (the classics account; Robert, 26 Nov 2026). */
-export const classicOnlyColourKeys: readonly CoverColourKey[] = [
-  'crimson',
-  'seaglass',
-  'peach',
-  'pistachio',
-  'candy',
-  'linkblue',
-];
-
-/** The 9 colours a writer can pick, in the order the swatches show them (the board's order). */
-export const writerColourKeys: CoverColourKey[] = coverColourKeys.filter(
-  (key) => !classicOnlyColourKeys.includes(key),
-);
+/** The twelve colours a writer can pick, in the order the swatches show them (Rules tab). */
+export const writerColourKeys = Object.keys(newLookCoverPalette) as NewLookColourKey[];
 
 /**
- * The ten solid colours a classic's cover takes, in the order the database picks from
- * (classic_cover_colour() in the migration hashes the story's ID over this list).
+ * The colours a classic's cover takes: the same twelve, in the order the database picks from
+ * (classic_cover_colour() hashes the story's ID over this list; approved 4 Dec 2026).
  */
-export const classicCoverColourKeys: readonly CoverColourKey[] = [
-  'plum',
-  'violet',
-  'ink',
-  'gold',
-  'crimson',
-  'seaglass',
-  'peach',
-  'pistachio',
-  'candy',
-  'linkblue',
-];
+export const classicCoverColourKeys: readonly NewLookColourKey[] = writerColourKeys;
 
 /**
- * The 31 design keys: 9 plain, the 7 first patterns, the 3 added in G9c, the brand page's 3,
- * then the classic covers' 6 plain colours and 3 artwork backdrops.
+ * The approved map from each older colour to its new-look colour (handover Rules tab, "How each
+ * live colour moves", nearest by CIEDE2000; approved 4 Dec 2026, 21:13 UTC). The migration applies
+ * the same map in SQL; the writer's form uses it so a story saved before the move opens with the
+ * colour it will become.
+ */
+export const legacyColourMap: Record<keyof typeof legacyCoverPalette, NewLookColourKey> = {
+  plum: 'ink',
+  ink: 'ink',
+  violet: 'violet',
+  gold: 'yellow',
+  lilac: 'pink',
+  blush: 'pink',
+  sky: 'sky',
+  sage: 'sky',
+  paper: 'sky',
+  crimson: 'raspberry',
+  seaglass: 'green',
+  peach: 'coral',
+  pistachio: 'green',
+  candy: 'raspberry',
+  linkblue: 'blue',
+};
+
+/**
+ * The colour a writer's picker shows for a stored key: a new-look key as it is, a retired key by
+ * the approved map. Ink, Violet, Sky and Lilac are already new-look keys, so they stay.
+ *
+ * @param key - the stored palette key
+ * @returns one of the twelve
+ */
+export function pickableColourFor(key: CoverColourKey): NewLookColourKey {
+  if (key in newLookCoverPalette) return key as NewLookColourKey;
+  return legacyColourMap[key as RetiredColourKey];
+}
+
+/**
+ * The design keys. The twelve plain colours first, then the patterns (the first 7, G9c's three
+ * and the brand page's three), then the retired plain designs, kept only so a story saved before
+ * the move still draws until the migration renames it.
  */
 export const coverDesignKeys = [
-  'plum',
   'ink',
   'violet',
-  'gold',
-  'lilac',
-  'blush',
+  'raspberry',
+  'coral',
+  'orange',
+  'yellow',
+  'green',
+  'turquoise',
   'sky',
-  'sage',
-  'paper',
+  'blue',
+  'lilac',
+  'pink',
   'stripes',
   'dots',
   'grid',
@@ -116,6 +185,11 @@ export const coverDesignKeys = [
   'blushdots',
   'skylines',
   'goldgrid',
+  'plum',
+  'gold',
+  'blush',
+  'sage',
+  'paper',
   'crimson',
   'seaglass',
   'peach',
@@ -145,14 +219,13 @@ export type CoverDesignKind =
   | 'forestwaves'
   | 'blushdots'
   | 'skylines'
-  | 'goldgrid'
-  | 'artwork';
+  | 'goldgrid';
 
 /** What the app knows about one design. */
 export interface CoverDesign {
   key: CoverDesignKey;
   kind: CoverDesignKind;
-  /** The default background and accent the board gives it. */
+  /** The default background and accent: the board's, moved to the twelve by the approved map. */
   background: CoverColourKey;
   accent: CoverColourKey;
   /**
@@ -160,91 +233,90 @@ export interface CoverDesign {
    * picker can say so; automatic covers never pick them, so existing covers keep their look.
    */
   isNew?: boolean;
-  /** True for the classic covers' designs: never offered to writers, never picked automatically. */
-  classicOnly?: boolean;
-  /** For an artwork design, the backdrop picture drawn behind the label (a file in src/assets). */
-  artworkUrl?: string;
+  /**
+   * True for the designs from before the new look: never offered, never picked automatically,
+   * drawn only for a story saved before the migration renames it.
+   */
+  isRetired?: boolean;
 }
 
-/** The 31 designs with their board defaults. */
+/**
+ * A plain design in one colour, with Revolver ink as its accent rule (the accent is only the short
+ * rule under a Big title on a plain cover).
+ *
+ * @param key - the colour key, which is also the design key
+ * @param isRetired - true for a colour from before the new look
+ * @returns the design
+ */
+function plainDesign(key: CoverColourKey & CoverDesignKey, isRetired = false): CoverDesign {
+  const accent: CoverColourKey = key === 'ink' ? 'yellow' : 'ink';
+  return isRetired
+    ? { key, kind: 'plain', background: key, accent, isRetired }
+    : { key, kind: 'plain', background: key, accent };
+}
+
+/**
+ * The designs with their default colours. The patterns keep the colours the board gave them,
+ * moved to the twelve by the approved map (plum and ink to Ink, gold to Yellow, lilac and blush to
+ * Pink, sage and paper to Sky).
+ */
 export const coverDesigns: readonly CoverDesign[] = [
-  { key: 'plum', kind: 'plain', background: 'plum', accent: 'gold' },
-  { key: 'ink', kind: 'plain', background: 'ink', accent: 'gold' },
-  { key: 'violet', kind: 'plain', background: 'violet', accent: 'gold' },
-  { key: 'gold', kind: 'plain', background: 'gold', accent: 'plum' },
-  { key: 'lilac', kind: 'plain', background: 'lilac', accent: 'violet' },
-  { key: 'blush', kind: 'plain', background: 'blush', accent: 'plum' },
-  { key: 'sky', kind: 'plain', background: 'sky', accent: 'violet' },
-  { key: 'sage', kind: 'plain', background: 'sage', accent: 'plum' },
-  { key: 'paper', kind: 'plain', background: 'paper', accent: 'violet' },
-  { key: 'stripes', kind: 'stripes', background: 'plum', accent: 'gold' },
-  { key: 'dots', kind: 'dots', background: 'lilac', accent: 'violet' },
-  { key: 'grid', kind: 'grid', background: 'paper', accent: 'lilac' },
-  // The board's blue (#6E93BF) is outside the palette; Violet is the nearest palette accent.
+  ...writerColourKeys.map((key) => plainDesign(key)),
+  { key: 'stripes', kind: 'stripes', background: 'ink', accent: 'yellow' },
+  { key: 'dots', kind: 'dots', background: 'pink', accent: 'violet' },
+  { key: 'grid', kind: 'grid', background: 'sky', accent: 'pink' },
   { key: 'waves', kind: 'waves', background: 'sky', accent: 'violet' },
-  { key: 'starry', kind: 'starry', background: 'ink', accent: 'gold' },
-  { key: 'sparkles', kind: 'sparkles', background: 'paper', accent: 'violet' },
-  { key: 'twotone', kind: 'twotone', background: 'blush', accent: 'plum' },
-  // G9c. The board draws these in blues and greens outside the palette (Arches #3B2A78 and
-  // #4B4FA8, Rings #672786 and #9A5BB8, Forest waves #005C42 and #1A8164); each takes the
-  // nearest palette pair, so every colour row and the 4.5:1 title check still hold.
+  { key: 'starry', kind: 'starry', background: 'ink', accent: 'yellow' },
+  { key: 'sparkles', kind: 'sparkles', background: 'sky', accent: 'violet' },
+  { key: 'twotone', kind: 'twotone', background: 'pink', accent: 'ink' },
   { key: 'arches', kind: 'arches', background: 'ink', accent: 'violet', isNew: true },
-  { key: 'rings', kind: 'rings', background: 'violet', accent: 'lilac', isNew: true },
-  { key: 'forestwaves', kind: 'forestwaves', background: 'sage', accent: 'ink', isNew: true },
-  // The brand page (23 Nov 2026) draws these tonal, a darker shade of the background (#EBBCC8,
-  // #C0D4E6, #D4AE35), which is outside the palette and would be the same key as the
-  // background. Robert chose the writer's accent colour for patterns (24 Nov 2026), so each
-  // takes a palette accent that reads on its background (docs/board-fixes.md).
-  { key: 'blushdots', kind: 'blushdots', background: 'blush', accent: 'plum', isNew: true },
+  { key: 'rings', kind: 'rings', background: 'violet', accent: 'pink', isNew: true },
+  { key: 'forestwaves', kind: 'forestwaves', background: 'sky', accent: 'ink', isNew: true },
+  { key: 'blushdots', kind: 'blushdots', background: 'pink', accent: 'ink', isNew: true },
   { key: 'skylines', kind: 'skylines', background: 'sky', accent: 'violet', isNew: true },
-  { key: 'goldgrid', kind: 'goldgrid', background: 'gold', accent: 'paper', isNew: true },
-  // Classic covers (Robert, 26 Nov 2026): a paper label on one solid colour. The accent is never
-  // drawn on a label cover; paper is stored so every row still has one.
-  { key: 'crimson', kind: 'plain', background: 'crimson', accent: 'paper', classicOnly: true },
-  { key: 'seaglass', kind: 'plain', background: 'seaglass', accent: 'paper', classicOnly: true },
-  { key: 'peach', kind: 'plain', background: 'peach', accent: 'paper', classicOnly: true },
-  { key: 'pistachio', kind: 'plain', background: 'pistachio', accent: 'paper', classicOnly: true },
-  { key: 'candy', kind: 'plain', background: 'candy', accent: 'paper', classicOnly: true },
-  { key: 'linkblue', kind: 'plain', background: 'linkblue', accent: 'paper', classicOnly: true },
-  // The three classics Robert kept as artwork (DESIGN covers thread, approved backdrops of
-  // 26 Nov 2026). Each backdrop is plum underneath, so plum is the colour a place that can't
-  // draw the picture (a link preview, an e-book cover) falls back to.
-  {
-    key: 'classic_luceafarul',
-    kind: 'artwork',
-    background: 'plum',
-    accent: 'paper',
-    classicOnly: true,
-    artworkUrl: luceafarulBackdrop,
-  },
-  {
-    key: 'classic_the_raven',
-    kind: 'artwork',
-    background: 'plum',
-    accent: 'paper',
-    classicOnly: true,
-    artworkUrl: theRavenBackdrop,
-  },
-  {
-    key: 'classic_goblin_market',
-    kind: 'artwork',
-    background: 'plum',
-    accent: 'paper',
-    classicOnly: true,
-    artworkUrl: goblinMarketBackdrop,
-  },
+  { key: 'goldgrid', kind: 'goldgrid', background: 'yellow', accent: 'sky', isNew: true },
+  // Retired plain colours: drawn in their old colour until the migration renames them.
+  ...(['plum', 'gold', 'blush', 'sage', 'paper'] as const).map((key) => plainDesign(key, true)),
+  ...(['crimson', 'seaglass', 'peach', 'pistachio', 'candy', 'linkblue'] as const).map((key) =>
+    plainDesign(key, true),
+  ),
+  // The three painted classics: their backdrops are gone (Robert, 4 Dec 2026, 21:13 UTC); until
+  // the migration gives them a colour from their ID, they draw as plain plum, the colour that
+  // was under each backdrop.
+  ...(['classic_luceafarul', 'classic_the_raven', 'classic_goblin_market'] as const).map(
+    (key): CoverDesign => ({
+      key,
+      kind: 'plain',
+      background: 'plum',
+      accent: 'ink',
+      isRetired: true,
+    }),
+  ),
 ];
 
-/** The 22 designs a writer can pick: everything but the classic covers' own. */
+/** The 25 designs a writer can pick: the twelve colours and the 13 patterns. */
 export const writerCoverDesigns: readonly CoverDesign[] = coverDesigns.filter(
-  (design) => design.classicOnly !== true,
+  (design) => design.isRetired !== true,
 );
 
-/** The writer's 22 design keys, for the story form's schema. */
+/** The writer's 25 design keys, for the story form's schema. */
 export const writerCoverDesignKeys = writerCoverDesigns.map((design) => design.key) as [
   CoverDesignKey,
   ...CoverDesignKey[],
 ];
+
+/**
+ * The design a writer's picker shows for a stored design key: a writer design as it is, a retired
+ * plain colour by the approved map, and a painted classic's backdrop as Ink.
+ *
+ * @param key - the stored design key
+ * @returns a key the writer can pick
+ */
+export function pickableDesignFor(key: CoverDesignKey): CoverDesignKey {
+  if (writerCoverDesignKeys.includes(key)) return key;
+  if (key in legacyColourMap) return legacyColourMap[key as keyof typeof legacyColourMap];
+  return 'ink';
+}
 
 /**
  * The three looks a drawn cover can have (bundle CALM-4, the simplified design's cover kinds):
@@ -298,23 +370,38 @@ export function defaultChoiceFor(key: CoverDesignKey): DrawnCoverChoice {
 }
 
 /**
- * The two title colours; whichever contrasts more with the surface is used. cover-ink and
- * on-action-main from the one colour set for text (Robert, 23 Nov 2026, 14:46 UTC).
+ * The two title colours; whichever contrasts more with the surface is used: Revolver #2A0E33 on
+ * the seven light colours and white on the five dark ones (Rules › Cover colours, board Q01;
+ * NEWLOOK-1b, replacing the cream #FBF7EC of 23 Nov 2026).
  */
 const darkText = '#2A0E33';
-const lightText = '#FBF7EC';
+const lightText = '#FFFFFF';
+
+/** The paper behind the title on the busiest patterns, the label's paper (board Q01). */
+const paperFill = '#FFFDF8';
 
 /**
  * Picks dark or light title text for a surface colour, so the title always reads at 4.5:1
- * (S1-E3-01 acceptance criterion; every palette colour clears 4.5:1 with one of the two).
+ * (S1-E3-01 acceptance criterion; every one of the twelve clears 5:1 with one of the two).
  *
  * @param surfaceHex - the colour the title sits on
- * @returns '#2A0E33' or '#FBF7EC'
+ * @returns '#2A0E33' or '#FFFFFF'
  */
 export function titleColourOn(surfaceHex: string): string {
   return contrastRatio(surfaceHex, darkText) >= contrastRatio(surfaceHex, lightText)
     ? darkText
     : lightText;
+}
+
+/**
+ * Says whether a cover's words are white, so the Initial's big letter can take its board
+ * strength (NEWLOOK-1b, board Q01: 32% in white, 14% in dark ink).
+ *
+ * @param surfaceHex - the cover's background
+ * @returns true when the words drawn on it are white
+ */
+export function coverWordsAreLight(surfaceHex: string): boolean {
+  return titleColourOn(surfaceHex) === lightText;
 }
 
 /** What the accent colours on a design: the line under the title, the bottom band or the pattern. */
@@ -355,7 +442,7 @@ export function titleSurfaceFor(choice: DrawnCoverChoice): {
   const background = coverPalette[choice.background];
   const accent = coverPalette[choice.accent];
   if (kind === 'plain') return { boxFill: null, surface: background };
-  if (kind === 'dots' || kind === 'waves') return { boxFill: lightText, surface: lightText };
+  if (kind === 'dots' || kind === 'waves') return { boxFill: paperFill, surface: paperFill };
   if (kind === 'twotone') return { boxFill: accent, surface: accent };
   return { boxFill: background, surface: background };
 }

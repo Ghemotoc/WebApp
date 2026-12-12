@@ -108,6 +108,12 @@ export interface ListRequest {
    * the reader doesn't want to see, or empty/absent for none.
    */
   leftOutLabels?: readonly StoryRatingReason[];
+  /**
+   * The meaning of a search's words as a bge-m3 vector, a JSON array as text (SEARCH-2d), or
+   * null/absent to search by words alone. Only the search list with the Best match sort uses it,
+   * and only while the semantic_search switch is on (the database checks the switch too).
+   */
+  queryMeaning?: string | null;
 }
 
 /** "Popular in › Everywhere": the overall ranking (MARKETS-2d). */
@@ -229,8 +235,8 @@ export interface ListedStory {
   chapterCount: number;
   lastChapterPublishedAt: string | null;
   /**
-   * The story's public reads total, on a search's rows only (story_list_row_extras(); user story
-   * 1.8, board A08); null on other lists.
+   * The story's public reads total, on every list's rows (story_list_row_extras(); user story 1.8,
+   * board A08; every list since NEWLOOK-4a, board A04); null on cards built elsewhere.
    */
   reads?: number | null;
   /** The writer chose "In the app only" and it applies now: the card's label (GAPS-15, Q4). */
@@ -284,7 +290,7 @@ export interface ListedStoryRow {
   };
   chapter_count: number;
   last_chapter_published_at: string | null;
-  /** A search's rows only: the story's public reads total (user story 1.8, board A08). */
+  /** Every list's rows (NEWLOOK-4a): the story's public reads total (user story 1.8, board A08). */
   reads?: number;
   /** GAPS-15 (story_card_json()); missing from functions that build their own cards. */
   app_only?: boolean;
@@ -393,6 +399,18 @@ function languageArguments(
 }
 
 /**
+ * The meaning input browse_stories() gets: only on a search, only when known (SEARCH-2d).
+ *
+ * @param request - the list
+ * @returns query_meaning, or nothing
+ */
+function meaningArgument(request: ListRequest): { query_meaning?: string } {
+  if (request.kind !== 'search') return {};
+  const queryMeaning = request.queryMeaning ?? null;
+  return queryMeaning === null ? {} : { query_meaning: queryMeaning };
+}
+
+/**
  * Reads one page of a list.
  *
  * @param client - the shared Supabase client
@@ -426,6 +444,7 @@ export async function fetchStoryList(
     ...(request.sortOrder === null ? {} : { sort_order: request.sortOrder }),
     ...(popularIn === null ? {} : { popular_in: popularIn }),
     ...rangeFilterArguments(request),
+    ...meaningArgument(request),
     page_size: page.pageSize,
     page_offset: page.offset,
   });

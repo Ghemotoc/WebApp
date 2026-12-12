@@ -1,67 +1,102 @@
 /**
- * ForumPage: one forum or subforum, at /forums/:forumSlug (bundle FORUMS-1, part a; S1-E8-01).
+ * ForumPage: one forum or subforum, at /forums/:forumSlug (bundle FORUMS-1, part a; S1-E8-01;
+ * board F03 of the website new look, NEWLOOK-9b).
  *
- * Who shows it: the router; the forum names on the index link here. Anyone can read it.
- * What it shows: the breadcrumb (Forums › category › forum), the forum's name and description,
- * the subforums inside it as rows like the index's, and its threads with "Start a thread"
- * (ThreadList, part b, S1-E8-02). A category's address shows its forums the same way; threads
- * live in the forums inside it. Part d adds "Mark as read" for the forum and those inside it
- * (MarkReadButton, S1-E8-04).
- * Liquid glass (bundle G8a; board Forum): the category as an eyebrow, the large title, "Mark as
- * read" at the heading's right and the index's side column (New for you, Spaces, the rules).
+ * Who shows it: the router; the forum names on Together link here. Anyone can read it.
+ * What it shows, as board F03 draws it (kit .hm, .ptop-l, .fogrp):
+ * - the breadcrumb (Together › category › forum), the small capital line "Writing craft · 312
+ *   threads · 4.1k posts", the name in 48/52, the forum's line as the lead, then New thread (the
+ *   one main button, the forum already picked; Log in to post signed out) and Mark as read
+ *   (quiet, with a tick; signed in only; S1-E8-04);
+ * - "Subforums 2" with the same rows as Together (ForumRow);
+ * - the threads (ThreadList, S1-E8-02), pinned first;
+ * - from 1200 px a 400 px side column with "Before posting here" (the forum's posting hint, or
+ *   the general reminder) and the box ad; under 1200 px a banner after the threads.
+ * A category's address shows its forums the same way, with no threads: they live in the forums.
  * A space's forum (FORUMS-2a, S1-E8-06) moves to the space's page, /spaces/<name>.
- * What it calls: useForumIndex (the same read as the index, so moving between them is instant);
- * lib/forumTree.ts finds the forum, its path and its children; ForumBreadcrumb, ThreadList,
- * NewForYou, SpacesCard and ForumRulesCard.
+ * What it calls: useForumIndex (the same read as Together, so moving between them is instant);
+ * lib/forumTree.ts finds the forum, its path and its children; useForumPostingRules for the hint;
+ * ForumBreadcrumb, ForumRow, ThreadList, NewThreadLink, MarkReadButton and PageAdSlot.
  */
 import { Link, Navigate, useParams } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
-import { SpacesCard } from '@/features/spaces/components/SpacesCard';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
+import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 
 import type { ForumEntry } from '../api/forumIndex';
 import { useForumIndex } from '../hooks/useForumIndex';
+import { useForumPostingRules } from '../hooks/useForumPostingRules';
 import { childrenOf, forumPath } from '../lib/forumTree';
 import { spaceSlugOfForum } from '../lib/spaceForums';
 import { useForumsTranslation } from '../registerForumsTranslations';
 
 import { ForumBreadcrumb } from './ForumBreadcrumb';
-import { ForumRulesCard } from './ForumRulesCard';
-import { MarkReadButton } from './MarkReadButton';
-import { NewForYou } from './NewForYou';
 import { ForumRow } from './ForumRow';
+import { MarkReadButton } from './MarkReadButton';
+import { NewThreadLink } from './NewThreadLink';
 import { ThreadList } from './ThreadList';
 
 /**
- * The forums inside this one, as rows with their own subforums.
+ * The small capital line: the category, then the forum's threads and posts.
  *
- * @returns a card with a heading and the rows, or nothing when there are none
+ * @returns "Writing craft · 312 threads · 4.1k posts"
+ */
+function useForumCountLine(forum: ForumEntry, category: ForumEntry | undefined): string {
+  const { t, i18n } = useForumsTranslation();
+  // Locale-aware short numbers, as on Together's rows (DoD: locale-aware numbers).
+  const format = new Intl.NumberFormat(i18n.language, { notation: 'compact' });
+  const threads = t('threadCount', {
+    count: forum.threadCount,
+    formatted: format.format(forum.threadCount),
+  });
+  const posts = t('postCount', {
+    count: forum.postCount,
+    formatted: format.format(forum.postCount),
+  });
+  return [category?.name, threads, posts].filter((part) => part !== undefined).join(' · ');
+}
+
+/** The heading block: the breadcrumb, the count line, the name, the lead and the two buttons. */
+function ForumHeader({ path, forum }: { path: ForumEntry[]; forum: ForumEntry }) {
+  // A forum's line names its category; a category's own page has none.
+  const category = path.length > 1 ? path[0] : undefined;
+  const countLine = useForumCountLine(forum, category);
+  // A category holds forums, not threads, so New thread opens the forum picker there.
+  const newThreadAddress = forum.level > 0 ? `/forums/${forum.slug}/new` : '/forums/new';
+  return (
+    <header className="flex flex-col items-start gap-3">
+      <ForumBreadcrumb path={path} />
+      <p className="eyebrow m-0">{countLine}</p>
+      <h1 className="m-0 type-display">{forum.name}</h1>
+      {forum.description !== '' && <p className="m-0 type-lead">{forum.description}</p>}
+      <div className="mt-1 flex flex-wrap items-center gap-3">
+        <NewThreadLink to={newThreadAddress} />
+        <MarkReadButton forumSlug={forum.slug} forumName={forum.name} />
+      </div>
+    </header>
+  );
+}
+
+/**
+ * "Subforums 2" and their rows, as Together draws a category (kit .fogrp).
+ *
+ * @returns the section, or nothing when there are none
  */
 function ForumChildren({ entries, forum }: { entries: ForumEntry[]; forum: ForumEntry }) {
   const { t } = useForumsTranslation();
   const children = childrenOf(entries, forum.id);
   if (children.length === 0) return null;
   return (
-    <section
-      aria-labelledby="forum-children-heading"
-      className="overflow-hidden rounded-card border border-border bg-surface"
-    >
-      <h2
-        id="forum-children-heading"
-        className="m-0 border-b border-border px-4 py-4 font-heading type-subheading font-bold text-ink-heading md:px-6"
-      >
+    <section aria-labelledby="forum-children-heading" className="flex flex-col gap-3">
+      <h2 id="forum-children-heading" className="m-0 type-heading">
         {t('forum.inside')}
+        <span className="ml-3 type-meta">{children.length}</span>
       </h2>
-      <ul className="m-0 list-none p-0">
+      <ul className="m-0 list-none border-t border-hairline p-0">
         {children.map((child) => (
-          <ForumRow
-            key={child.id}
-            forum={child}
-            subforums={childrenOf(entries, child.id)}
-            isInCard
-          />
+          <ForumRow key={child.id} forum={child} subforums={childrenOf(entries, child.id)} />
         ))}
       </ul>
     </section>
@@ -69,47 +104,69 @@ function ForumChildren({ entries, forum }: { entries: ForumEntry[]; forum: Forum
 }
 
 /**
+ * "Before posting here": the forum's own hint when staff wrote one, or the general reminder, and
+ * the link to the community guidelines (kit .lbox).
+ *
+ * @returns the box
+ */
+function BeforePostingHere({ forumSlug }: { forumSlug: string }) {
+  const { t } = useForumsTranslation();
+  const rules = useForumPostingRules(forumSlug);
+  return (
+    <section
+      aria-labelledby="forum-before-posting-heading"
+      className="flex flex-col rounded-card border border-hairline p-6"
+    >
+      <h2 id="forum-before-posting-heading" className="m-0 type-subheading">
+        {t('forum.beforePosting')}
+      </h2>
+      <p className="m-0 mt-3 type-body">{rules.hint !== '' ? rules.hint : t('beforePost.text')}</p>
+      <p className="m-0 mt-3">
+        <Link to="/legal/guidelines" className="type-label text-link underline">
+          {t('rules.guidelines')}
+        </Link>
+      </p>
+    </section>
+  );
+}
+
+/**
  * One forum, once the index has loaded and the address names a live forum.
  *
- * @returns the breadcrumb, the heading, the forums inside it and the threads
+ * @returns the heading, the subforums, the threads and the side column
  */
 function ForumContent({ entries, path }: { entries: ForumEntry[]; path: ForumEntry[] }) {
   const { t } = useForumsTranslation();
   const forum = path.at(-1);
-  if (forum === undefined) return null;
-  // The eyebrow names the forum's category (board Forum); a category's own page has none.
-  const category = path.length > 1 ? path[0] : undefined;
+  if (forum === undefined) return <PagePlaceholder shape="people" isInsidePage />;
   return (
-    <>
-      <ForumBreadcrumb path={path} />
-      <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div className="flex max-w-[720px] flex-col gap-3">
-          {category !== undefined && <Eyebrow>{category.name}</Eyebrow>}
-          <h1 className="page-title">{forum.name}</h1>
-          {forum.description !== '' && (
-            <p className="m-0 type-long leading-relaxed text-ink-muted">{forum.description}</p>
-          )}
-        </div>
-        <div className="shrink-0">
-          <MarkReadButton forumSlug={forum.slug} forumName={forum.name} />
-        </div>
-      </header>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
-        <div className="flex min-w-0 flex-col gap-6">
-          <ForumChildren entries={entries} forum={forum} />
-          {forum.level > 0 && <ThreadList forumSlug={forum.slug} />}
-          {forum.level === 0 && (
-            <p className="m-0 type-body text-ink-muted">{t('list.categoryNote')}</p>
-          )}
-        </div>
-        {/* The same side column as the index (board Forum): new threads, spaces and the rules. */}
-        <aside className="flex flex-col gap-6">
-          <NewForYou />
-          <SpacesCard />
-          <ForumRulesCard />
-        </aside>
+    <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="flex min-w-0 flex-col gap-10">
+        <ForumHeader path={path} forum={forum} />
+        <ForumChildren entries={entries} forum={forum} />
+        {forum.level > 0 && <ThreadList forumSlug={forum.slug} canStart={false} />}
+        {forum.level === 0 && (
+          <p className="m-0 type-body text-ink-muted">{t('list.categoryNote')}</p>
+        )}
+        {/* Tablets and phones: a banner after the threads (board F03). */}
+        <PageAdSlot
+          pageKey="forum"
+          position={2}
+          isSpaceReserved={false}
+          className="flex justify-center min-[1200px]:hidden"
+        />
       </div>
-    </>
+      <aside className="flex min-w-0 flex-col gap-5">
+        {forum.level > 0 && <BeforePostingHere forumSlug={forum.slug} />}
+        {/* Computers: the box ad at the foot of the side column (board F03). */}
+        <PageAdSlot
+          pageKey="forum"
+          position={1}
+          isSpaceReserved={false}
+          className="hidden min-[1200px]:block"
+        />
+      </aside>
+    </div>
   );
 }
 
@@ -127,7 +184,7 @@ export function ForumPage() {
   const spaceSlug = spaceSlugOfForum(forumSlug);
   if (spaceSlug !== null) return <Navigate to={`/spaces/${spaceSlug}`} replace />;
   return (
-    <PageContainer className="flex flex-col gap-6 py-8">
+    <PageContainer className="flex flex-col gap-6 pt-10 pb-12">
       {loadFailed && <Notice tone="error">{t('loadFailed')}</Notice>}
       {entries !== null && path.length === 0 && (
         <div className="flex flex-col items-start gap-3">

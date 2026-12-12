@@ -7,7 +7,10 @@
  * "Sorted by best match", one row per story, then "Show more results". Below 1024 px:
  * "Filter and sort · 1" opens the same fields in a sheet, with the number of filters on.
  * No banner sits between results (Robert, 20 Nov 2026, 17:43). With nothing found: "No stories
- * match “salt”", three suggestions and Clear filters.
+ * match “salt”", three suggestions and Clear filters. A misspelt search (SEARCH-2a) adds
+ * "Did you mean …?" or the "Showing results for …" box above the heading (SearchCorrectionLine).
+ * A search in plain words (SEARCH-2c, board A08b) puts the filters it named above them, as chips
+ * the reader can take off (SearchUnderstoodChips), and the heading drops the words: "3 stories".
  * Who uses it: SearchResults. What it calls: useStoryList() (the 'search' list, so ratings,
  * blocks and moderation stay in the database) and SearchFilterFields.
  */
@@ -17,15 +20,19 @@ import { designsForRow, resolveCoverChoice } from '@/components/covers/automatic
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Notice } from '@/components/ui/Notice';
+import { Select } from '@/components/ui/Select';
 import { Sheet } from '@/components/ui/Sheet';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import type { ListRequest } from '@/features/discovery/api/storyLists';
 import type { useStoryList } from '@/features/discovery/hooks/useStoryList';
 
-import { filtersOn, sortInUse } from '../lib/searchFilters';
+import { filtersOn, searchSorts, sortInUse } from '../lib/searchFilters';
+import type { UnderstoodFilter, UnderstoodKind } from '../lib/searchUnderstanding';
 import { useSearchTranslation } from '../registerSearchTranslations';
 
+import { SearchCorrectionLine, type SearchCorrectionInfo } from './SearchCorrectionLine';
 import { SearchFilterFields } from './SearchFilterFields';
+import { SearchUnderstoodChips } from './SearchUnderstoodChips';
 import { StoryResultRow } from './StoryResultRow';
 
 /** What the tab needs. */
@@ -33,6 +40,14 @@ export interface SearchStoriesTabProps {
   term: string;
   request: ListRequest;
   list: ReturnType<typeof useStoryList>;
+  /** What to say about a misspelt search, or null (SEARCH-2a). */
+  correction: SearchCorrectionInfo | null;
+  /** True while an empty result waits for the suggestion: nothing shows yet. */
+  isSettling: boolean;
+  /** The filters read from the words (SEARCH-2c); empty when none. */
+  understood: readonly UnderstoodFilter[];
+  /** Takes one read filter off. */
+  onRemoveFilter: (kind: UnderstoodKind) => void;
   onChange: (next: ListRequest) => void;
 }
 
@@ -64,16 +79,30 @@ function FilterSheet({ request, onChange }: Pick<SearchStoriesTabProps, 'request
 }
 
 /**
- * "No stories match …", three suggestions and Clear filters when any is on.
+ * "No stories match …", three suggestions and Clear filters when any is on; "Did you mean …?" above
+ * them when the reader kept a misspelt search as typed.
  *
  * @param props - the term, the list and how to change it
  * @returns the empty state
  */
-function NoStories({ term, request, onChange }: Omit<SearchStoriesTabProps, 'list'>) {
+function NoStories({
+  term,
+  request,
+  correction,
+  understood,
+  onRemoveFilter,
+  onChange,
+}: Omit<SearchStoriesTabProps, 'list' | 'isSettling'>) {
   const { t } = useSearchTranslation();
+  const isFiltered = understood.length > 0;
   return (
     <div className="flex flex-col gap-4 border-t border-hairline pt-6">
-      <h3 className="m-0 type-subheading text-ink-heading">{t('stories.none', { term })}</h3>
+      <SearchUnderstoodChips filters={understood} onRemove={onRemoveFilter} />
+      {/* After "Search for … instead", the suggestion still stands above (SEARCH-2a). */}
+      <SearchCorrectionLine correction={correction} />
+      <h3 className="m-0 type-subheading text-ink-heading">
+        {isFiltered ? t('stories.noneFiltered') : t('stories.none', { term })}
+      </h3>
       <ul className="m-0 flex list-disc flex-col gap-2 pl-6 type-body text-ink-muted">
         <li>{t('stories.tipSpelling')}</li>
         <li>{t('stories.tipFewer')}</li>
@@ -93,32 +122,64 @@ function NoStories({ term, request, onChange }: Omit<SearchStoriesTabProps, 'lis
 }
 
 /**
+ * The sort as a drop-down at the right of the results' heading (board A08: "Best match"), the
+ * same setting as the Sort by radios in the filter column, so changing one moves the other.
+ *
+ * @param props.request - the search's list
+ * @param props.onChange - applies the new sort
+ * @returns the drop-down
+ */
+function SortSelect({ request, onChange }: Pick<SearchStoriesTabProps, 'request' | 'onChange'>) {
+  const { t } = useSearchTranslation();
+  const id = useId();
+  return (
+    <Select
+      id={id}
+      label={t('filters.sortBy')}
+      options={searchSorts.map((sort) => ({ value: sort, label: t(`filters.sort.${sort}`) }))}
+      value={sortInUse(request)}
+      onChange={(sort) => {
+        const sortOrder = searchSorts.find((choice) => choice === sort) ?? null;
+        onChange({ ...request, sortOrder });
+      }}
+    />
+  );
+}
+
+/**
  * The heading, the rows and "Show more results".
  *
  * @param props - the term, the list and how to change it
  * @returns the results column
  */
-function StoryRows({ term, request, list, onChange }: SearchStoriesTabProps) {
+function StoryRows(props: SearchStoriesTabProps) {
+  const { term, request, list, correction, understood, onChange } = props;
   const { t } = useSearchTranslation();
   const headingId = useId();
   if (list.loadFailed) return <Notice tone="error">{t('page.loadFailed')}</Notice>;
-  if (!list.isLoaded || list.total === null) return null;
-  if (list.total === 0) return <NoStories term={term} request={request} onChange={onChange} />;
+  if (!list.isLoaded || list.total === null || props.isSettling) return null;
+  if (list.total === 0) return <NoStories {...props} />;
   const covers = designsForRow(list.stories);
+  // SEARCH-2c: once filters are read from the words, the heading counts without the words.
+  const heading =
+    understood.length > 0
+      ? t('stories.headingFiltered', { count: list.total })
+      : t('stories.heading', { count: list.total, term });
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 id={headingId} aria-live="polite" className="m-0 type-subheading text-ink-heading">
-          {t('stories.heading', { count: list.total, term })}
+      <SearchUnderstoodChips filters={understood} onRemove={props.onRemoveFilter} />
+      <SearchCorrectionLine correction={correction} />
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-4">
+        <h2 id={headingId} aria-live="polite" className="m-0 type-h2 text-ink-heading">
+          {heading}
         </h2>
-        <p className="m-0 type-meta text-ink-muted">
-          {t('stories.sortedBy', { sort: t(`filters.sort.${sortInUse(request)}`) })}
-        </p>
+        <SortSelect request={request} onChange={onChange} />
       </div>
-      <ul aria-labelledby={headingId} className="m-0 list-none border-t border-hairline p-0">
+      <ul aria-labelledby={headingId} className="m-0 list-none border-t border-border p-0">
         {list.stories.map((story, index) => (
           <StoryResultRow
             key={story.slug}
+            term={term}
             story={story}
             cover={covers[index] ?? resolveCoverChoice(story)}
           />
@@ -127,7 +188,7 @@ function StoryRows({ term, request, list, onChange }: SearchStoriesTabProps) {
       {list.hasMore && (
         <Button
           variant="secondary"
-          className="w-full"
+          className="mt-4 self-center"
           disabled={list.isLoadingMore}
           onClick={list.loadMore}
         >
@@ -147,7 +208,7 @@ function StoryRows({ term, request, list, onChange }: SearchStoriesTabProps) {
 export function SearchStoriesTab(props: SearchStoriesTabProps) {
   const { t } = useSearchTranslation();
   return (
-    <div className="grid gap-8 min-[1024px]:grid-cols-[minmax(0,300px)_minmax(0,1fr)] min-[1024px]:items-start min-[1024px]:gap-12">
+    <div className="grid gap-8 min-[1024px]:grid-cols-[280px_minmax(0,1fr)] min-[1024px]:items-start min-[1024px]:gap-12">
       <aside
         aria-labelledby="search-filters-heading"
         className="flex flex-col gap-8 max-[1023px]:hidden"

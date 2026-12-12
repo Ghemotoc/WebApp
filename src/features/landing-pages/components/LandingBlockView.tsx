@@ -11,6 +11,8 @@
  * builder's blocks (S1-E11-34) are drawn by BuilderBlocks.
  * Who shows it: LandingPageView. What it calls: CmsMarkdown and the shared formatters.
  */
+import type { ReactNode } from 'react';
+
 import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
 import { formatCalendarDate } from '@/lib/local-time';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
@@ -24,6 +26,7 @@ import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 import { BuilderBlockView } from './BuilderBlocks';
 import { FeaturedStoriesBlock } from './FeaturedStoriesBlock';
 import { LandingPicture } from './LandingPicture';
+import { LandingQuestions } from './LandingQuestions';
 import { RemindMeBlock } from './RemindMeBlock';
 
 /** What a block needs: the block and the language the visitor reads. */
@@ -37,6 +40,8 @@ interface BlockProps {
 interface LandingBlockViewProps extends BlockProps {
   extras: LandingExtras;
   isPreview?: boolean;
+  /** The page's main button, drawn again under the steps (board A10); omitted elsewhere. */
+  joinButton?: ReactNode;
 }
 
 /**
@@ -48,9 +53,7 @@ function TextSection({ block, language, extras, isPreview }: LandingBlockViewPro
   const body = wordsOf(block, language, 'body');
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="m-0 font-heading type-heading font-bold text-ink-heading">
-        {wordsOf(block, language, 'heading')}
-      </h2>
+      <h2 className="m-0 type-h2 text-ink-heading">{wordsOf(block, language, 'heading')}</h2>
       <LandingPicture
         block={block}
         language={language}
@@ -78,9 +81,7 @@ function KeyDates({ block, language }: BlockProps) {
   ];
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="m-0 font-heading type-heading font-bold text-ink-heading">
-        {wordsOf(block, language, 'heading')}
-      </h2>
+      <h2 className="m-0 type-h2 text-ink-heading">{wordsOf(block, language, 'heading')}</h2>
       {/* Label and value rows with a fine line between them (definition of done, design rules). */}
       <dl className="m-0 flex flex-col">
         {rows.map((row) => (
@@ -110,15 +111,20 @@ function WhoCanEnter({ block, language }: BlockProps) {
   const groups = block.age_groups ?? [];
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="m-0 font-heading type-heading font-bold text-ink-heading">
-        {wordsOf(block, language, 'heading')}
-      </h2>
-      <ul className="m-0 flex list-none flex-wrap gap-2 p-0" aria-label={t('ageGroupsLabel')}>
-        {groups.map((group) => (
-          <li
-            key={group}
-            className="inline-flex h-6 items-center rounded-full border border-(--pill-sage-border) bg-(--pill-sage-bg) px-3 type-body leading-none text-(--pill-sage-text)"
-          >
+      <h2 className="m-0 type-h2 text-ink-heading">{wordsOf(block, language, 'heading')}</h2>
+      {/* Small lists in words (Robert's rule for the new look): the age groups joined by middots,
+          still a list for screen readers. */}
+      <ul
+        className="m-0 flex list-none flex-wrap gap-x-2 p-0 type-label font-semibold text-ink-heading"
+        aria-label={t('ageGroupsLabel')}
+      >
+        {groups.map((group, position) => (
+          <li key={group}>
+            {position > 0 && (
+              <span aria-hidden="true" className="mr-2 text-ink-muted">
+                ·
+              </span>
+            )}
             {t(`ageGroups.${group}`)}
           </li>
         ))}
@@ -137,9 +143,7 @@ function Rules({ block, language }: BlockProps) {
   const body = wordsOf(block, language, 'body');
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="m-0 font-heading type-heading font-bold text-ink-heading">
-        {wordsOf(block, language, 'heading')}
-      </h2>
+      <h2 className="m-0 type-h2 text-ink-heading">{wordsOf(block, language, 'heading')}</h2>
       {body !== '' && <CmsMarkdown markdown={body} language={language} />}
       <a
         href={safeLandingLink(block.link)}
@@ -147,37 +151,6 @@ function Rules({ block, language }: BlockProps) {
       >
         {wordsOf(block, language, 'link_label')}
       </a>
-    </section>
-  );
-}
-
-/**
- * Questions and answers as board A10 draws them ("Before you start"): each question in bold with
- * its answer under it, a hairline between them, all open, so a visitor reads them at a glance
- * (BOOKS-A10; replaces the closed disclosures of G5b).
- *
- * @returns the section
- */
-function Questions({ block, language }: BlockProps) {
-  const items = block[language].items ?? [];
-  return (
-    <section className="flex flex-col gap-4">
-      <h2 className="m-0 font-heading type-heading font-bold text-ink-heading">
-        {wordsOf(block, language, 'heading')}
-      </h2>
-      <dl className="m-0 flex flex-col border-t border-hairline">
-        {items.map((item, position) => (
-          <div
-            key={`${String(position)}-${item.question}`}
-            className="flex flex-col gap-1 border-b border-hairline py-4 last:border-b-0"
-          >
-            <dt className="type-label font-semibold text-ink-heading">{item.question}</dt>
-            <dd className="m-0 text-ink-muted">
-              <CmsMarkdown markdown={item.answer} language={language} />
-            </dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }
@@ -211,7 +184,7 @@ export function LandingBlockView(props: LandingBlockViewProps) {
   if (block.kind === 'key_dates') return <KeyDates block={block} language={language} />;
   if (block.kind === 'who_can_enter') return <WhoCanEnter block={block} language={language} />;
   if (block.kind === 'rules') return <Rules block={block} language={language} />;
-  if (block.kind === 'questions') return <Questions block={block} language={language} />;
+  if (block.kind === 'questions') return <LandingQuestions block={block} language={language} />;
   if (block.kind === 'hero') return null;
   // The page builder's blocks (S1-E11-34) live in BuilderBlocks.tsx.
   if (isBuilderKind(block.kind)) return <BuilderBlockView {...props} />;

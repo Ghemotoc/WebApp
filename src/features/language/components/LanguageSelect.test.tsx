@@ -1,6 +1,6 @@
 /**
  * Tests for the language drop-downs and saving the choice (story S1-E1-04), drawn through the real
- * app shell, where the footer holds the one drop-down (bundle FIX-3).
+ * app shell, where the footer holds the Language menu (NEWLOOK-2).
  *
  * Supabase is replaced by a small stand-in, so these tests cover the screen's side: what is shown,
  * what is saved where and what is said when saving fails. The database side (only your own row,
@@ -79,13 +79,17 @@ function renderApp() {
 }
 
 /**
- * The footer's drop-down ("Limbă" while the screen is in Romanian). The top bar has none since
- * bundle FIX-3 (Robert, 9 Nov 2026, 12:20 UTC: the footer and Settings only).
+ * Picks a language from the footer's "Language" menu (NEWLOOK-2: a button that opens a menu naming
+ * each language in itself; it replaces FIX-3's drop-down). The button says "Limbă" while the
+ * screen is in Romanian.
+ *
+ * @param buttonName - the footer button's words on screen now
+ * @param languageName - the language to pick, as the menu names it ("English", "Română")
  */
-function languageDropDowns(name: string | RegExp) {
-  return {
-    footer: within(screen.getByRole('contentinfo')).getByRole('combobox', { name }),
-  };
+function chooseFooterLanguage(buttonName: string, languageName: string) {
+  const footer = screen.getByRole('contentinfo');
+  fireEvent.click(within(footer).getByRole('button', { name: buttonName }));
+  fireEvent.click(within(footer).getByRole('menuitemradio', { name: languageName }));
 }
 
 afterEach(() => {
@@ -101,41 +105,43 @@ afterEach(() => {
 });
 
 describe('the language drop-downs', () => {
-  it('is a drop-down in the footer only, naming each language in its own language', () => {
+  it('is a menu in the footer, naming each language in its own language', () => {
     renderApp();
-    const { footer } = languageDropDowns('Limbă');
+    const footer = screen.getByRole('contentinfo');
 
-    // The top bar has no language menu (bundle FIX-3); the footer names each language.
-    expect(
-      within(screen.getByRole('banner')).queryByRole('combobox', { name: 'Limbă' }),
-    ).not.toBeInTheDocument();
-    expect(footer.tagName).toBe('SELECT');
-    expect(
-      within(footer)
-        .getAllByRole('option')
-        .map((option) => option.textContent),
-    ).toEqual(['English', 'Română']);
-    expect(footer).toHaveValue('ro');
-    // Each option keeps its language, so a screen reader pronounces it right (WCAG 3.1.2).
-    expect(within(footer).getByRole('option', { name: 'Română' })).toHaveAttribute('lang', 'ro');
+    fireEvent.click(within(footer).getByRole('button', { name: 'Limbă' }));
+
+    const choices = within(footer).getAllByRole('menuitemradio');
+    expect(choices.map((choice) => choice.textContent)).toEqual(['English', 'Română']);
+    // The language on screen is ticked, and each keeps its language for screen readers (WCAG 3.1.2).
+    expect(within(footer).getByRole('menuitemradio', { name: 'Română' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(within(footer).getByRole('menuitemradio', { name: 'Română' })).toHaveAttribute(
+      'lang',
+      'ro',
+    );
   });
 
   it('switch the whole screen to English from the footer and remember it in this browser', async () => {
     renderApp();
 
-    fireEvent.change(languageDropDowns('Limbă').footer, { target: { value: 'en' } });
+    chooseFooterLanguage('Limbă', 'English');
 
     expect(await screen.findByRole('link', { name: 'Skip to content' })).toBeInTheDocument();
-    expect(languageDropDowns('Language').footer).toHaveValue('en');
+    expect(
+      within(screen.getByRole('contentinfo')).getByRole('button', { name: 'Language' }),
+    ).toBeInTheDocument();
     expect(window.localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('en');
   });
 
   it('switch back to Romanian from the footer', async () => {
     renderApp();
-    fireEvent.change(languageDropDowns('Limbă').footer, { target: { value: 'en' } });
+    chooseFooterLanguage('Limbă', 'English');
     await screen.findByRole('link', { name: 'Skip to content' });
 
-    fireEvent.change(languageDropDowns('Language').footer, { target: { value: 'ro' } });
+    chooseFooterLanguage('Language', 'Română');
 
     expect(await screen.findByRole('link', { name: 'Sari la conținut' })).toBeInTheDocument();
     expect(window.localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('ro');
@@ -145,7 +151,7 @@ describe('the language drop-downs', () => {
     Object.assign(supabaseStandIn, { isConfigured: true, isSignedIn: true });
     renderApp();
 
-    fireEvent.change(languageDropDowns('Limbă').footer, { target: { value: 'en' } });
+    chooseFooterLanguage('Limbă', 'English');
 
     await waitFor(() => expect(supabaseStandIn.savedLocales).toEqual(['en']));
     expect(await screen.findByText('Language saved to the account.')).toHaveAttribute(
@@ -159,7 +165,7 @@ describe('the language drop-downs', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     renderApp();
 
-    fireEvent.change(languageDropDowns('Limbă').footer, { target: { value: 'en' } });
+    chooseFooterLanguage('Limbă', 'English');
 
     expect(
       await screen.findByText(
@@ -173,7 +179,7 @@ describe('the language drop-downs', () => {
     Object.assign(supabaseStandIn, { isConfigured: true, isSignedIn: false });
     renderApp();
 
-    fireEvent.change(languageDropDowns('Limbă').footer, { target: { value: 'en' } });
+    chooseFooterLanguage('Limbă', 'English');
 
     await screen.findByRole('link', { name: 'Skip to content' });
     expect(supabaseStandIn.savedLocales).toEqual([]);
@@ -186,7 +192,7 @@ describe('the account language', () => {
     Object.assign(supabaseStandIn, { isConfigured: true, isSignedIn: true, accountLocale: 'en' });
     renderApp();
     await screen.findByRole('link', { name: 'Skip to content' });
-    fireEvent.change(languageDropDowns('Language').footer, { target: { value: 'ro' } });
+    chooseFooterLanguage('Language', 'Română');
     await screen.findByRole('link', { name: 'Sari la conținut' });
 
     // Supabase repeats SIGNED_IN (for example when the window gets focus again).

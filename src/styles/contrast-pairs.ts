@@ -37,6 +37,60 @@ const textPairs: ContrastPair[] = [
   { foreground: 'eyebrow', background: 'surface', minimumRatio: 4.5, usedFor: 'eyebrows on cards' },
   { foreground: 'link', background: 'paper', minimumRatio: 4.5, usedFor: 'links' },
   {
+    foreground: 'on-card',
+    background: 'card-sky',
+    minimumRatio: 4.5,
+    usedFor: 'words on Home’s New chapter block',
+  },
+  {
+    foreground: 'on-card',
+    background: 'card-yellow',
+    minimumRatio: 4.5,
+    usedFor: 'words on Home’s Writing card',
+  },
+  {
+    foreground: 'on-card',
+    background: 'card-pink',
+    minimumRatio: 4.5,
+    usedFor: 'words on the landing’s Together band',
+  },
+  {
+    foreground: 'on-footer',
+    background: 'footer-band',
+    minimumRatio: 4.5,
+    usedFor: 'footer words and links',
+  },
+  {
+    foreground: 'band-text',
+    background: 'hero-deep',
+    minimumRatio: 4.5,
+    usedFor: 'words on the Classics page’s dark hero band (NEWLOOK-4e)',
+  },
+  {
+    foreground: 'story-ink',
+    background: 'hero-card',
+    minimumRatio: 4.5,
+    usedFor: 'the passage on the Classics page’s card (NEWLOOK-4e)',
+  },
+  {
+    foreground: 'meta',
+    background: 'hero-card',
+    minimumRatio: 4.5,
+    usedFor: 'where the Classics page’s passage comes from',
+  },
+  {
+    foreground: 'link',
+    background: 'hero-card',
+    minimumRatio: 4.5,
+    usedFor: 'Read from here on the Classics page’s passage card',
+  },
+  {
+    foreground: 'bug-tab-ink',
+    background: 'paper',
+    minimumRatio: 4.5,
+    usedFor: 'the Report a bug tab',
+  },
+  {
     foreground: 'on-plum',
     background: 'plum-from',
     minimumRatio: 4.5,
@@ -197,10 +251,53 @@ const interfacePairs: ContrastPair[] = [
   },
 ];
 
+/**
+ * The new look's own pairs (NEWLOOK-1a, Rules › Colours and Components): the quiet button and
+ * fields on their white fill (#141416 at night), the matte top bar, the pressed states, links on
+ * a box and text on the card inside a box.
+ */
+const newLookPairs: ContrastPair[] = [
+  { foreground: 'heading', background: 'field', minimumRatio: 4.5, usedFor: 'quiet button words' },
+  { foreground: 'ink', background: 'field', minimumRatio: 4.5, usedFor: 'text typed in a field' },
+  {
+    foreground: 'control-border',
+    background: 'field',
+    minimumRatio: 3,
+    usedFor: 'quiet button and field edge on its own fill',
+  },
+  { foreground: 'heading', background: 'nav-glass', minimumRatio: 4.5, usedFor: 'top bar links' },
+  {
+    foreground: 'on-plum',
+    background: 'plum-hover-to',
+    minimumRatio: 4.5,
+    usedFor: 'main button words when pressed',
+  },
+  {
+    foreground: 'quiet-pressed-text',
+    background: 'quiet-pressed-bg',
+    minimumRatio: 4.5,
+    usedFor: 'pressed quiet button and selected chip',
+  },
+  { foreground: 'link', background: 'surface-box', minimumRatio: 4.5, usedFor: 'links in a box' },
+  {
+    foreground: 'ink',
+    background: 'surface-box-inner',
+    minimumRatio: 4.5,
+    usedFor: 'text on a card inside a box',
+  },
+  {
+    foreground: 'body',
+    background: 'surface-box-inner',
+    minimumRatio: 4.5,
+    usedFor: 'meta text on a card inside a box',
+  },
+];
+
 /** All pairs, checked in both themes. */
 export const contrastPairs: ContrastPair[] = [
   ...textPairs,
   ...tintedPairs,
   ...bandPairs,
   ...interfacePairs,
+  ...newLookPairs,
 ];

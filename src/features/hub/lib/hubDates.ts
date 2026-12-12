@@ -3,7 +3,7 @@
  * left (bundle G9 WRITING, part a; board WritersHub: "Writers' hub · Friday 7 November" and
  * "Closes in 23 days").
  *
- * Who calls it: HubHero and HubContests. What it calls: lib/romania-time.ts, because contests
+ * Who calls it: HomeHubCard and the contest sections of the hub. What it calls: lib/romania-time.ts, because contests
  * open and close by the Romanian calendar (S1-E11-15); today's day is shown on the viewer's own
  * calendar (Robert, 20 Nov 2026, 18:36 UTC).
  */

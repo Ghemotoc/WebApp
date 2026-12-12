@@ -3,22 +3,24 @@
  * BOOKS-8, part 8c).
  *
  * What it shows: for a real certificate, "Real certificate · checked just now", the result and the
- * programme, the class and school it was given in, who signed it and when, and that no pupil's
- * name shows. Board G17 also shows "given to" a short name; story S1-E8-12 criterion 6 ("never
- * the student's name") wins over the board (CLAUDE.md, Designs), so that waits for Robert. A
- * withdrawn certificate says so, with the date. A retired or unknown code says so in one line.
- * Who shows it: VerifyCertificatePage, under the code field.
- * What it calls: nothing; the answer comes from useCertificateCheck().
+ * programme, who it was given to (the pen name, or the @username without one; never a real
+ * name, CERT-1, board G17 V55, Robert 11 Dec 2026), the class and school, who signed it and when,
+ * and that only the pen name or @username shows. A withdrawn certificate says so, with the date. A retired or unknown code says so in one line.
+ * Who shows it: VerifyCertificatePage, under the code field in the "Check a code" card.
+ * Since NEWLOOK-10 (board G17, kit `.clreal`) the answer is a box with a 1 px edge: a real
+ * certificate starts with a round green tick beside "Real certificate · checked just now", the
+ * result in bold with the programme, and the sentence; the note on the name sits under the box.
+ * What it calls: CheckIcon; the answer comes from useCertificateCheck().
  */
+import { CheckIcon } from '@/components/icons/CheckIcon';
 import { MetaLine } from '@/components/ui/MetaLine';
 
 import type { CertificateCheck } from '../api/certificates';
 import { certificateDate, certificateLanguageOf } from '../lib/certificateDate';
 import { useCertificatesTranslation } from '../registerCertificatesTranslations';
 
-/** The box every answer sits in; a real certificate adds a green edge (board G17). */
-const boxClasses = 'flex flex-col gap-2 rounded-card bg-surface-solid p-4 sm:p-6';
-const realEdgeClasses = 'shadow-[inset_0_0_0_1px_var(--success-border)]';
+/** The box every answer sits in: the box colour, a 1 px edge and the 12 px corner (board G17). */
+const boxClasses = 'flex flex-col gap-1 rounded-field border border-border bg-surface px-5 py-4';
 
 /**
  * The "Given with … Signed by … on …" sentence of a known certificate.
@@ -33,18 +35,19 @@ function GivenInSentence({ check }: { check: CertificateCheck }) {
       ? ''
       : certificateDate(check.signedAt, certificateLanguageOf(i18n.language));
   const values = {
+    name: check.shownName ?? '',
     className: check.className ?? '',
     school: check.schoolName ?? '',
     teacher: check.teacherName ?? '',
     date,
   };
   // Step 1: a contest certificate is given by the product; a class one names its class and school.
-  let givenIn = t('verify.givenInContest', values);
+  // With a shown name (G17 V55) the sentence starts "Given to @lia.writes with …".
+  const prefix = check.shownName === null ? 'verify.givenIn' : 'verify.givenTo';
+  let givenIn = t(`${prefix}Contest`, values);
   if (!check.isContest) {
     givenIn =
-      check.schoolName === null
-        ? t('verify.givenInClass', values)
-        : t('verify.givenInSchool', values);
+      check.schoolName === null ? t(`${prefix}Class`, values) : t(`${prefix}School`, values);
   }
   // Step 2: who signed it: the teacher for a class, the product for a contest.
   const signedBy = check.isContest
@@ -61,14 +64,16 @@ function GivenInSentence({ check }: { check: CertificateCheck }) {
  */
 function AnswerHeading({ check }: { check: CertificateCheck }) {
   const { t } = useCertificatesTranslation();
-  const parts = [
-    check.result === null ? '' : t(`results.${check.result}`),
-    check.programmeName ?? '',
-  ];
+  const result = check.result === null ? '' : t(`results.${check.result}`);
+  const programme = check.programmeName ?? '';
+  // The result in bold, then the programme after a middot, as drawn.
+  const joiner = result !== '' && programme !== '' ? ' · ' : '';
   return (
-    <h2 className="m-0 type-subheading break-words text-ink-heading">
-      {parts.filter((part) => part !== '').join(' · ')}
-    </h2>
+    <h3 className="m-0 type-body font-normal break-words text-ink">
+      <strong className="font-semibold text-ink-heading">{result}</strong>
+      {joiner}
+      {programme}
+    </h3>
   );
 }
 
@@ -76,19 +81,33 @@ function AnswerHeading({ check }: { check: CertificateCheck }) {
  * The answer for a certificate that is real and still valid.
  *
  * @param props.check - the answer
- * @returns the box
+ * @returns the box and the note under it
  */
 function RealAnswer({ check }: { check: CertificateCheck }) {
   const { t } = useCertificatesTranslation();
   return (
-    <section aria-label={t('verify.valid')} className={`${boxClasses} ${realEdgeClasses}`}>
-      <MetaLine
-        facts={[{ text: t('verify.realState'), kind: 'state' }, { text: t('verify.checkedNow') }]}
-      />
-      <AnswerHeading check={check} />
-      <GivenInSentence check={check} />
+    <>
+      <section aria-label={t('verify.valid')} className={`${boxClasses} flex-row gap-3`}>
+        {/* The round green tick: words beside it say the same, so colour isn't the only sign. */}
+        <span
+          aria-hidden="true"
+          className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-(--success-text) text-paper"
+        >
+          <CheckIcon size={16} />
+        </span>
+        <div className="flex min-w-0 flex-col gap-1">
+          <MetaLine
+            facts={[
+              { text: t('verify.realState'), kind: 'state' },
+              { text: t('verify.checkedNow') },
+            ]}
+          />
+          <AnswerHeading check={check} />
+          <GivenInSentence check={check} />
+        </div>
+      </section>
       <p className="m-0 max-w-none type-meta text-ink-muted">{t('verify.nameNote')}</p>
-    </section>
+    </>
   );
 }
 

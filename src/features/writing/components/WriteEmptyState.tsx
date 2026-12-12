@@ -1,77 +1,85 @@
 /**
- * WriteEmptyState: the Write page of a member with no story yet (board D04, user story 5.4).
+ * WriteEmptyState: the Write page of a member with no story yet, as board D04 draws it
+ * (NEWLOOK-7a; user story 5.4).
  *
- * Three parts, one column at every size: the box (the one box surface, 24 px inside) with a
- * pencil in a tinted circle, "No stories yet", why it is empty and "New story" as the page's one
- * plum button; "Plan before you write", which opens the Story Atlas with a quiet button; and
- * "Guides for a first story" (FirstStoryGuides, CMS help pages). The story asks for no reader
- * numbers, followers graph or tables before the first chapter is out, and no Join a class notice
- * here: it lives in the footer's "Write and talk" on every page.
+ * Two columns from 1200 px (the main column and a 400 px side column, like Home and the Writers'
+ * hub), one column below:
+ * - the page top: the "Write" kicker, "Nothing written yet" in display type, the lead line, then
+ *   New story (the page's one raspberry button), Plan before you write (the Story Atlas) and Join
+ *   a class (the class code page), each with its line icon;
+ * - the big empty box: a pen, "The first story starts with one chapter" and why;
+ * - "Guides for a first story" with a "Writing guides" link, three guide cards (FirstStoryGuides);
+ * - the page's advert (slot write position 1; staff turn it off or book it in Sponsors);
+ * - the side column: "Three steps to a first reader", numbered in small rounded squares.
+ * No reader numbers, followers graph or tables before the first chapter is out (board D04).
  * Who shows it: YourWritingPage, when the signed-in member has no live story. What it calls:
- * ActionIcon, buttonClassName and FirstStoryGuides.
+ * ActionIcon, buttonClassName, FirstStoryGuides, FirstReaderSteps and PageAdSlot.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 
+import { FirstReaderSteps } from './FirstReaderSteps';
 import { FirstStoryGuides } from './FirstStoryGuides';
 
-/** The box: the mark, the heading, the line and New story. */
-function NoStoriesBox() {
+/** The page top: kicker, title, lead and the three ways in. */
+function EmptyPageTop() {
   const { t } = useTranslation('writing');
   return (
-    <section
-      aria-labelledby="write-empty-heading"
-      className="flex flex-col items-start gap-3 rounded-card border border-border bg-surface p-6"
-    >
-      <span
-        aria-hidden="true"
-        className="grid size-12 place-items-center rounded-full bg-tint text-ink-heading"
-      >
-        <ActionIcon name="pen" />
-      </span>
-      <h2 id="write-empty-heading" className="m-0 type-subheading text-ink-heading">
+    <header className="flex flex-col items-start gap-3">
+      <p className="m-0 type-kicker">{t('writeEmpty.kicker')}</p>
+      <h1 id="write-heading" className="m-0 type-display text-ink-heading">
         {t('writeEmpty.title')}
-      </h2>
-      <p className="m-0 max-w-[46ch] type-body text-ink-muted">{t('writeEmpty.line')}</p>
-      <Link to="/write/new" className={buttonClassName({ variant: 'primary' })}>
-        <ActionIcon name="plus" />
-        {t('writeEmpty.newStory')}
-      </Link>
-    </section>
+      </h1>
+      <p className="m-0 type-lead text-ink">{t('writeEmpty.lead')}</p>
+      <div className="mt-1 flex flex-wrap items-center gap-3">
+        <Link to="/write/new" className={buttonClassName({ variant: 'primary' })}>
+          <ActionIcon name="plus" size={20} />
+          {t('writeEmpty.newStory')}
+        </Link>
+        <Link to="/plan" className={buttonClassName({ variant: 'secondary' })}>
+          <ActionIcon name="map" size={20} />
+          {t('writeEmpty.plan')}
+        </Link>
+        <Link to="/class" className={buttonClassName({ variant: 'secondary' })}>
+          <ActionIcon name="school" size={20} />
+          {t('writeEmpty.joinClass')}
+        </Link>
+      </div>
+    </header>
   );
 }
 
-/** "Plan before you write": what the Atlas is for, and the way in. */
-function PlanBeforeYouWrite() {
+/** The big empty box: why the page is empty and what comes first. */
+function FirstChapterBox() {
   const { t } = useTranslation('writing');
   return (
-    <section aria-labelledby="write-empty-plan" className="flex flex-col items-start gap-3">
-      <h2 id="write-empty-plan" className="m-0 type-heading text-ink-heading">
-        {t('writeEmpty.plan.heading')}
-      </h2>
-      <p className="m-0 type-body">{t('writeEmpty.plan.line')}</p>
-      <Link to="/plan" className={buttonClassName({ variant: 'secondary' })}>
-        <ActionIcon name="map" />
-        {t('writeEmpty.plan.open')}
-      </Link>
-    </section>
+    <div className="flex flex-col items-center gap-2 rounded-card bg-surface px-8 py-12 text-center">
+      <ActionIcon name="write" size={32} aria-hidden="true" className="text-ink-heading" />
+      <p className="m-0 type-heading text-ink-heading">{t('writeEmpty.box.title')}</p>
+      <p className="m-0 max-w-[52ch] type-body">{t('writeEmpty.box.line')}</p>
+    </div>
   );
 }
 
 /**
- * Renders the three parts.
+ * Renders the empty Write page.
  *
- * @returns the box, the Atlas section and the guides
+ * @returns the main column and the side column
  */
 export function WriteEmptyState() {
   return (
-    <>
-      <NoStoriesBox />
-      <PlanBeforeYouWrite />
-      <FirstStoryGuides />
-    </>
+    <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="flex min-w-0 flex-col gap-10">
+        <EmptyPageTop />
+        <FirstChapterBox />
+        <FirstStoryGuides />
+        <PageAdSlot pageKey="write" position={1} className="w-full" />
+      </div>
+      <FirstReaderSteps />
+    </div>
   );
 }

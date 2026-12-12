@@ -7,7 +7,7 @@
  * line; they can't ask again for 30 days. Deleting takes the request out of the lists and the
  * sender is never told; they still can't send more. Report sits beside the message itself
  * (ChatMessages).
- * Who shows it: ChatPanel. What it calls: the onAnswer it is given.
+ * Who shows it: ChatBottom (ChatParts). What it calls: the onAnswer it is given.
  */
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';

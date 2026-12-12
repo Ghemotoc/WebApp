@@ -10,104 +10,18 @@
  * adults switch, which only they can change. The section has id "messages", so the Change links
  * on /messages open it. Chats already going carry on whatever is picked (S1-E9-03).
  * Below them, "Emails about messages" (MessageEmailSettings, IDEAS-2 idea 6).
- * Who shows it: SettingsPage. What it calls: useMyMessageSettings and useSaveMessageSettings.
+ * Who shows it: SettingsPage. What it calls: useMyMessageSettings, useSaveMessageSettings,
+ * MessageAudienceChoices and MessageAdultsSwitch (shared with the Inbox settings, board E15).
  */
-import { useState } from 'react';
-
-import { choiceRowClassName } from '@/components/ui/choiceRowStyles';
 import { Notice } from '@/components/ui/Notice';
-import { SettingSwitchRow } from '@/features/settings/components/SettingSwitchRow';
 
-import type { MessageAudience, MyMessageSettings } from '../api/messages';
 import { useMyMessageSettings } from '../hooks/useMessages';
 import { useSaveMessageSettings } from '../hooks/useMessageSettings';
 import { useMessagesTranslation } from '../registerMessagesTranslations';
 
+import { MessageAdultsSwitch } from './MessageAdultsSwitch';
+import { MessageAudienceChoices } from './MessageAudienceChoices';
 import { MessageEmailSettings } from './MessageEmailSettings';
-
-/** The three choices, in the order they are shown. */
-const audiences: MessageAudience[] = ['everyone', 'people_i_follow', 'nobody'];
-
-/** What the choices need. */
-interface ChoicesProps {
-  settings: MyMessageSettings;
-  saving: ReturnType<typeof useSaveMessageSettings>;
-}
-
-/**
- * The radio group "Who can message you".
- *
- * @returns the fieldset
- */
-function AudienceChoices({ settings, saving }: ChoicesProps) {
-  const { t } = useMessagesTranslation();
-  const [chosen, setChosen] = useState(settings.audience);
-
-  /** Shows the new choice, saves it, and puts the old one back if the save is refused. */
-  async function choose(audience: MessageAudience) {
-    const before = chosen;
-    setChosen(audience);
-    await saving.saveAudience(audience).catch(() => setChosen(before));
-  }
-
-  return (
-    <fieldset
-      className="m-0 flex flex-col gap-3 border-0 p-0"
-      aria-describedby="message-audience-hint"
-    >
-      <legend className="mb-2 p-0 type-body font-semibold text-ink">
-        {t('settings.whoLegend')}
-      </legend>
-      {audiences.map((audience) => (
-        <label key={audience} className={choiceRowClassName}>
-          <span className="flex items-center gap-3">
-            <input
-              type="radio"
-              name="message-audience"
-              value={audience}
-              checked={chosen === audience}
-              disabled={saving.isSaving}
-              onChange={() => void choose(audience)}
-              className="size-6 shrink-0 cursor-pointer accent-(--link)"
-            />
-            {t(`about.audience.${audience}`)}
-          </span>
-        </label>
-      ))}
-      <p id="message-audience-hint" className="m-0 type-meta text-ink-muted">
-        {t(settings.ageGroup === 'adult' ? 'settings.adultHint' : 'settings.under18Hint')}
-      </p>
-    </fieldset>
-  );
-}
-
-/**
- * "Let adults message me", for 16 and 17-year-olds only.
- *
- * @returns the switch with its name and hint (SettingSwitchRow, G11b)
- */
-function AdultsSwitch({ settings, saving }: ChoicesProps) {
-  const { t } = useMessagesTranslation();
-  const [isAllowed, setIsAllowed] = useState(settings.adultsMayMessage);
-
-  /** Shows the new state, saves it, and puts the old one back if the save is refused. */
-  async function change(allowed: boolean) {
-    setIsAllowed(allowed);
-    await saving.saveAdultsMayMessage(allowed).catch(() => setIsAllowed(!allowed));
-  }
-
-  return (
-    <SettingSwitchRow
-      id="settings-adults"
-      label={t('settings.adultsLabel')}
-      hint={t('about.adultsHint')}
-      isOn={isAllowed}
-      stateWord={t(isAllowed ? 'settings.on' : 'settings.off')}
-      isDisabled={saving.isSaving}
-      onToggle={() => void change(!isAllowed)}
-    />
-  );
-}
 
 /** The choices once the setting is known, or a plain line when it can't be read. */
 function MessageChoices() {
@@ -122,9 +36,9 @@ function MessageChoices() {
         <p className="m-0 text-ink-muted">{t('rules.minors')}</p>
       )}
       {saving.hasFailed && <Notice tone="error">{t('settings.saveFailed')}</Notice>}
-      <AudienceChoices settings={settings.data} saving={saving} />
+      <MessageAudienceChoices settings={settings.data} saving={saving} />
       {settings.data.ageGroup === 'teen' && (
-        <AdultsSwitch settings={settings.data} saving={saving} />
+        <MessageAdultsSwitch settings={settings.data} saving={saving} />
       )}
       <MessageEmailSettings choices={settings.data.email} />
       <p className="m-0 border-t border-border pt-4 type-body text-ink-muted">

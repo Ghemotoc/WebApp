@@ -8,7 +8,7 @@
  * S1-E4-01b). Only a writer managing a story's chapters reads these texts, so they travel with
  * those screens instead, as the editor's and the Reading settings panel's texts do.
  * Who calls it: the Manage chapters components in src/features/writing/components (ChapterList,
- * ChapterRowActions, ChapterStats and the rest), through useManageChaptersTranslation().
+ * ChapterRowActions, ChaptersSide and the rest), through useManageChaptersTranslation().
  * What it calls: src/lib/namespace-translations.ts.
  */
 import { useTranslation } from 'react-i18next';

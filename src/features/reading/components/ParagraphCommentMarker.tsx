@@ -3,17 +3,15 @@
  * the simplified design, bundle CALM-5, design handover Step 4, "Comments on a paragraph",
  * points 1 to 3; boards New-Reader and New-PhoneReader).
  *
- * Where it sits (index.css, .tmc-paragraph-marker):
- *   - from 1024 px in the paper's right margin, beside the paragraph's first line (Robert,
- *     24 Nov 2026; CALM-5 had the left): the comment mark and the number in the accent colour,
- *     with no border;
- *   - below 1024 px at the paragraph's top right corner, as a small 28 px white pill with a soft
- *     shadow, as in the app today, with a 44 px touch area round it.
- * Open, it takes the tint (aria-expanded) and the paragraph is tinted too (a 9% wash of the
- * thread colour, .tmc-paragraph-row--open). On a narrow screen, opening first scrolls the
+ * Where it sits (index.css, .tmc-paragraph-marker; boards B02 and B05, kit `.cnt`, NEWLOOK-5b):
+ * in the room each paragraph keeps at its end, beside the first line (on the right, Robert,
+ * 24 Nov 2026), as a speech bubble with the number: 32 px from 1024 px, 28 px below, with a
+ * 44 px touch area round it. Open, it takes the raspberry (aria-expanded); the paragraph isn't
+ * tinted (boards B03 and B13). On a narrow screen, opening first scrolls the
  * paragraph to just under the chapter bar, so it stays in sight above the sheet.
  * A paragraph without comments keeps a quiet plus in the same place, named "Comment on this
- * paragraph", so anyone can start a thread. While the writer has paused new comments (bundle
+ * paragraph", so anyone can start a thread. A raspberry dot after the number says the writer
+ * answered in the thread (boards B02 and B06; its name adds "the writer answered"). While the writer has paused new comments (bundle
  * CALM-8), a count still opens its thread for reading, but a paragraph without comments has
  * nothing to open. Its name says the count ("3 comments on this paragraph").
  * READER-SELECT (boards B13 and B14): the count is the total for the stanza, parts included,
@@ -36,7 +34,6 @@ import { ParagraphCommentsContext, type ParagraphComments } from '../lib/paragra
 
 import { LazyParagraphThread } from './LazyParagraphThread';
 import { PartButtons } from './PartButtons';
-import { CommentIcon } from './ReaderIcons';
 
 /** How many words of the paragraph the thread's head shows before the ellipsis. */
 const OPENING_WORD_COUNT = 14;
@@ -72,27 +69,21 @@ function openingWordsOf(row: Element | null): string {
 }
 
 /**
- * Tints the open paragraph (handover Step 4, point 3) and, while open, reads its opening words.
- * The row belongs to ChapterText, so the class is set on it here rather than through React.
+ * While open, reads the paragraph's opening words for the panel's yellow box. The paragraph itself
+ * isn't tinted: boards B03 and B13 show only the raspberry count (NEWLOOK-5b; it replaces the 9%
+ * wash of handover Step 4, point 3).
  *
  * @param buttonRef - the marker, inside the row
  * @param isOpen - its thread is open
  * @returns the opening words while open
  */
-function useOpenParagraph(
-  buttonRef: RefObject<HTMLButtonElement | null>,
-  isOpen: boolean,
-  isOnPart: boolean,
-): string {
+function useOpenParagraph(buttonRef: RefObject<HTMLButtonElement | null>, isOpen: boolean): string {
   const [words, setWords] = useState('');
   useEffect(() => {
     const row = buttonRef.current?.parentElement ?? null;
-    if (row === null) return;
-    // READER-SELECT: a panel open at some words tints those words (PartHighlights), not the stanza.
-    row.classList.toggle('tmc-paragraph-row--open', isOpen && !isOnPart);
-    if (isOpen) setWords(openingWordsOf(row));
-    return () => row.classList.remove('tmc-paragraph-row--open');
-  }, [buttonRef, isOpen, isOnPart]);
+    if (row === null || !isOpen) return;
+    setWords(openingWordsOf(row));
+  }, [buttonRef, isOpen]);
   return words;
 }
 
@@ -101,6 +92,8 @@ interface MarkerButtonProps {
   buttonRef: RefObject<HTMLButtonElement | null>;
   /** The paragraph's comments. */
   count: number;
+  /** The writer has a note in this paragraph's thread (the bubble's dot, boards B02 and B06). */
+  isAnswered: boolean;
   isOpen: boolean;
   /** The open thread's element ID, which aria-controls names. */
   threadId: string;
@@ -112,12 +105,15 @@ interface MarkerButtonProps {
  *
  * @returns the button
  */
-function MarkerButton({ buttonRef, count, isOpen, threadId, onClick }: MarkerButtonProps) {
+function MarkerButton(props: MarkerButtonProps) {
+  const { buttonRef, count, isAnswered, isOpen, threadId, onClick } = props;
   const { t } = useTranslation('reading');
-  const name =
-    count === 0
-      ? t('reader.paragraphComments.add')
-      : t('reader.paragraphComments.count', { count });
+  // The name says the count, and that the writer answered when the dot shows.
+  let name = t('reader.paragraphComments.add');
+  if (count > 0) name = t('reader.paragraphComments.count', { count });
+  if (count > 0 && isAnswered) {
+    name = t('reader.paragraphComments.writerAnswered', { name });
+  }
   return (
     <button
       ref={buttonRef}
@@ -128,8 +124,8 @@ function MarkerButton({ buttonRef, count, isOpen, threadId, onClick }: MarkerBut
       onClick={onClick}
       className={cn('tmc-paragraph-marker', count === 0 && 'tmc-paragraph-marker--add')}
     >
-      <CommentIcon size={14} />
       {count === 0 ? <PlusIcon /> : <span aria-hidden="true">{count}</span>}
+      {count > 0 && isAnswered && <span aria-hidden="true" className="tmc-paragraph-marker-dot" />}
     </button>
   );
 }
@@ -158,7 +154,7 @@ export function ParagraphCommentMarker({ block }: { block: number }) {
   const isWide = useIsWideReader();
   const isOpen = comments !== null && comments.openPlace === block;
   const panelQuote = openPanelQuote(comments, isOpen);
-  const openingWords = useOpenParagraph(buttonRef, isOpen, panelQuote !== null);
+  const openingWords = useOpenParagraph(buttonRef, isOpen);
   if (comments === null) return null;
   const count = comments.counts.byParagraph[block] ?? 0;
   const threadId = `paragraph-thread-${block}`;
@@ -187,6 +183,7 @@ export function ParagraphCommentMarker({ block }: { block: number }) {
       <MarkerButton
         buttonRef={buttonRef}
         count={count}
+        isAnswered={comments.counts.answeredBlocks.includes(block)}
         isOpen={isOpen}
         threadId={threadId}
         onClick={toggle}

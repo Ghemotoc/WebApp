@@ -4,7 +4,7 @@
  * In one place so the Library's rows, a new list and the story page's "Add to a list" all lead
  * to the same page, and the database's notification address (notification_item_json()) has one
  * front-end twin. The ID is the list's own, never a person's (CLAUDE.md rule 15).
- * Who uses it: ReadingListsCard, ReadingListPage and AddToReadingList.
+ * Who uses it: BookshelfBand, ReadingListPage and AddToReadingList.
  */
 
 /** A row ID as the database writes it. */

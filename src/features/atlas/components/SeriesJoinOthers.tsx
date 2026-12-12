@@ -2,7 +2,8 @@
  * SeriesJoinOthers: "Other items" on "What <book> brings" (PREMIUM-2c, board E41): every item of
  * the book that has no same-name partner, each with Move into the series or Keep in the book, and
  * Move every item and Keep every item at the top. The page starts with characters and places
- * moving and ideas staying.
+ * moving and ideas staying. What it is (Character, Story world, Idea) leads the meta line in bold
+ * (board E41's .akind, NEWLOOK-8b).
  *
  * Who uses it: SeriesJoinPage. What it calls: SegmentedControl, MetaLine and Button.
  */
@@ -39,7 +40,9 @@ function OtherItemRow({
         <p className="m-0 line-clamp-2 type-label font-semibold break-words text-ink-heading">
           {item.name}
         </p>
-        <MetaLine facts={[{ text: t(`series.join.kind.${item.kind}`) }, { text: where }]} />
+        <MetaLine
+          facts={[{ text: t(`series.join.kind.${item.kind}`), kind: 'state' }, { text: where }]}
+        />
       </div>
       <SegmentedControl
         legend={t('series.join.others.legend', { name: item.name })}

@@ -36,6 +36,8 @@ describe('readBrand', () => {
       VITE_BRAND_COMPANY_SITE_URL: 'https://company.example.com',
       VITE_BRAND_OPERATOR_NAME: 'Test Operator',
       VITE_BRAND_OPERATOR_ADDRESS: '1 Test Street, Test Town',
+      VITE_BRAND_APP_STORE_URL: 'https://apps.example.com/app',
+      VITE_BRAND_GOOGLE_PLAY_URL: 'https://play.example.com/app',
     });
 
     expect(brand).toEqual({
@@ -51,7 +53,14 @@ describe('readBrand', () => {
       companySiteUrl: 'https://company.example.com',
       operatorName: 'Test Operator',
       operatorAddress: '1 Test Street, Test Town',
+      appStoreUrl: 'https://apps.example.com/app',
+      googlePlayUrl: 'https://play.example.com/app',
     });
+  });
+
+  it('has no store links until the apps are in the stores, so no badge shows', () => {
+    expect(readBrand(undefined).appStoreUrl).toBe('');
+    expect(readBrand(undefined).googlePlayUrl).toBe('');
   });
 
   it("treats a blank variable as missing and falls back to today's value", () => {

@@ -3,5 +3,7 @@
     "ongoing": "Ongoing",
     "completed": "Completed"
   },
-  "storyPage": "Story page"
+  "storyPage": "Story page",
+  "classic": "Classic",
+  "inLanguage": "{{count}} in {{language}}"
 }

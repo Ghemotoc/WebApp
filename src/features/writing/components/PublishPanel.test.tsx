@@ -70,10 +70,12 @@ describe('PublishPanel: the last chapter (CALM-6)', () => {
   it('a draft: the switch starts off, says what it does, and goes with the publish', () => {
     const onAction = renderPanel('draft', lastStateWith());
     expect(lastSwitch()).toHaveAttribute('aria-checked', 'false');
+    // Board D06: off, the hint says what readers see now; on, what changes.
+    expect(lastSwitch()).toHaveAccessibleDescription('Readers see chapter 15 of an ongoing story.');
+    fireEvent.click(lastSwitch());
     expect(lastSwitch()).toHaveAccessibleDescription(
       'Readers see “of 15”, and the story turns Completed when this chapter is out.',
     );
-    fireEvent.click(lastSwitch());
     fireEvent.click(screen.getByRole('button', { name: 'Publish chapter 15' }));
     expect(onAction).toHaveBeenCalledWith({ kind: 'publish', asLast: true, tellFollowers: true });
   });

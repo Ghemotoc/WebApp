@@ -13,6 +13,11 @@
  * Indents (LAYOUTS-4, board B17): the spaces a line starts with (stored as non-breaking spaces,
  * four a step) become a class, `tmc-poem-indent-1` to `-4`, so a wrapped line hangs under the
  * line's own start. In a centred poem the spaces simply go: centring ignores indents (board D15).
+ * Line numbers (board B17, the kit's `.ln[data-n]`, NEWLOOK-5b): every fifth line with words gets
+ * `data-line-number`, which the styles draw small and muted in the margin; empty lines and wrapped
+ * parts of a line don't count, and a poem title inside the chapter (h3) starts the count again.
+ * Readers see them only when the writer switched them on in the editor's "This poem" box
+ * (board D15, NEWLOOK-7b: chapters.show_line_numbers), so they are off unless asked for.
  * Who uses it: ChapterText (src/features/reading/components/), for chapters whose is_poem is true.
  */
 import type { Element, ElementContent, Root } from 'hast';
@@ -23,6 +28,8 @@ export interface PoemStanzasOptions {
   stanzaLabel: (number: number) => string;
   /** True for a centred poem (LAYOUTS-4): indents are left out. */
   isCentred?: boolean;
+  /** True when every fifth line carries its number (board D15's Line numbers switch). */
+  hasLineNumbers?: boolean;
 }
 
 /** Spaces in one indent step, as the editor writes them (poemCommands.ts). */
@@ -30,6 +37,9 @@ const SPACES_PER_STEP = 4;
 
 /** The most indent steps a line can have. */
 const MOST_STEPS = 4;
+
+/** Every how many lines a number shows in the margin (board B17: 5, 10, …). */
+const NUMBER_EVERY = 5;
 
 /** True for a picture or card image, which keeps its paragraph as a block (ChapterText). */
 function isMedia(child: ElementContent): boolean {
@@ -109,6 +119,25 @@ export function applyLineIndent(line: Element, isCentred: boolean): void {
 }
 
 /**
+ * Counts a line with words and marks every fifth with its number (board B17).
+ *
+ * @param line - one line of a stanza
+ * @param lineCount - the poem's lines so far, carried from stanza to stanza
+ * @returns nothing; the line is changed in place
+ */
+export function numberLine(line: Element, lineCount: { value: number }): void {
+  // An empty line is a pause, not a line of the poem.
+  const hasWords = line.children.some(
+    (child) => child.type !== 'text' || child.value.trim() !== '',
+  );
+  if (!hasWords) return;
+  lineCount.value += 1;
+  if (lineCount.value % NUMBER_EVERY === 0) {
+    line.properties.dataLineNumber = String(lineCount.value);
+  }
+}
+
+/**
  * The plugin itself.
  *
  * @param options - the stanza label
@@ -117,7 +146,10 @@ export function applyLineIndent(line: Element, isCentred: boolean): void {
 export function poemStanzas(options: PoemStanzasOptions) {
   return (tree: Root) => {
     let stanzaNumber = 0;
+    const lineCount = { value: 0 };
     for (const part of tree.children) {
+      // A poem title inside the chapter starts another poem, so its lines count from 1 again.
+      if (part.type === 'element' && part.tagName === 'h3') lineCount.value = 0;
       // Step 1: only top-level paragraphs of words are stanzas.
       if (part.type !== 'element' || part.tagName !== 'p') continue;
       if (part.children.some(isMedia)) continue;
@@ -127,6 +159,7 @@ export function poemStanzas(options: PoemStanzasOptions) {
       part.properties.ariaLabel = options.stanzaLabel(stanzaNumber);
       const lines = splitPoemLines(part.children);
       lines.forEach((line) => applyLineIndent(line, options.isCentred === true));
+      if (options.hasLineNumbers === true) lines.forEach((line) => numberLine(line, lineCount));
       part.children = lines;
     }
   };

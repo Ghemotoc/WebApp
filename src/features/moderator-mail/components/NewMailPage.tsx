@@ -2,25 +2,27 @@
  * NewMailPage: /moderator-mail/new, "Write to the moderators" (story S1-E10-11; board ModMailNew in
  * the liquid glass redesign, bundle G8c; user stories bundle 10, board J23).
  *
- * Board J23: the trail "Settings / Moderator mail / Write to the moderators", the title and lead,
- * then the form straight on the page with the linked decision (when there is one), Subject, Message, the line saying a suspended
- * account can still write and where formal appeals go, and Cancel and Send. When opened from a
+ * Board J23 (NEWLOOK-12b): inside Settings' frame (MailFrame, Privacy and safety open), the title
+ * and lead, then the form in one box: the linked decision (when there is one) as a lilac note,
+ * Subject, Message, Send and Cancel, and the line saying a suspended account can still write and
+ * that formal appeals go through Reports and decisions (linked). When opened from a
  * decision (?decision=S-000012) the message is linked to it, so the team sees which decision it
  * is about. The thread lands in the team's one shared inbox, never with one moderator
  * (criterion 1). Once sent, the page shows the reference and a link to the thread.
  * Send stays pressable; pressed with a field empty, it says which one beside it and puts the
  * focus there (design books item 9). Send comes first, then Cancel (item 8).
- * Who shows it: the router. What it calls: useSendMail.
+ * Who shows it: the router. What it calls: useSendMail, MailFrame, SettingsPageHead, BoxNote.
  */
 import { useState, type FormEvent } from 'react';
+import { Trans } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 
-import { ActionIcon } from '@/components/icons/ActionIcon';
+import { BoxNote } from '@/components/ui/BoxNote';
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
-import { PageContainer } from '@/components/ui/PageContainer';
+import { SettingsPageHead } from '@/components/ui/SettingsPageHead';
 import { TextInput } from '@/components/ui/TextInput';
 import { Textarea } from '@/components/ui/Textarea';
 import { useSession } from '@/features/auth/hooks/useSession';
@@ -30,7 +32,7 @@ import { mailLimits } from '../api/moderatorMail';
 import { useSendMail } from '../hooks/useMyMail';
 import { useMailTranslation } from '../registerMailTranslations';
 
-import { MailBreadcrumb } from './MailBreadcrumb';
+import { MailFrame } from './MailFrame';
 
 /** A decision reference from the address, or null when it doesn't look like one. */
 function decisionFrom(value: string | null): string | null {
@@ -55,17 +57,20 @@ function SentNotice({ reference }: { reference: string }) {
 }
 
 /**
- * The note at the top of the form when the message is about a decision.
+ * The line under the buttons: writing works while suspended, and formal appeals go through
+ * Reports and decisions (linked).
  *
- * @param props.reference - the decision's reference ("S-000418")
- * @returns the note
+ * @returns the line
  */
-function DecisionNote({ reference }: { reference: string }) {
+function SuspendedNote() {
   const { t } = useMailTranslation();
   return (
-    <p className="m-0 flex items-start gap-2 rounded-field border border-border bg-panel px-4 py-3 type-body text-ink-muted">
-      <ActionIcon name="info" size={16} className="mt-1 shrink-0" />
-      <span>{t('new.about', { reference })}</span>
+    <p className="m-0 type-meta text-ink-muted">
+      <Trans
+        t={t}
+        i18nKey="new.suspendedNote"
+        components={{ reports: <Link to="/my-reports" className="text-link underline" /> }}
+      />
     </p>
   );
 }
@@ -94,8 +99,14 @@ function NewMailForm({ decision }: { decision: string | null }) {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="flex max-w-[720px] flex-col gap-4">
-      {decision !== null && <DecisionNote reference={decision} />}
+    <form
+      noValidate
+      onSubmit={handleSubmit}
+      className="flex min-w-0 flex-col gap-4 rounded-card bg-surface px-6 py-6"
+    >
+      {decision !== null && (
+        <BoxNote tone="lilac">{t('new.about', { reference: decision })}</BoxNote>
+      )}
       <TextInput
         id="mail-subject"
         label={t('new.subject')}
@@ -114,7 +125,6 @@ function NewMailForm({ decision }: { decision: string | null }) {
         value={body}
         onChange={(event) => setBody(event.target.value)}
       />
-      <p className="m-0 type-meta text-ink-muted">{t('new.suspendedNote')}</p>
       <div aria-live="polite">
         {mail.failure !== null && (
           <Notice tone="error">
@@ -123,6 +133,7 @@ function NewMailForm({ decision }: { decision: string | null }) {
         )}
       </div>
       <SendRow isSending={mail.isSending} />
+      <SuspendedNote />
     </form>
   );
 }
@@ -138,7 +149,6 @@ function SendRow({ isSending }: { isSending: boolean }) {
   return (
     <ButtonRow>
       <Button type="submit" disabled={isSending}>
-        <ActionIcon name="send" size={16} />
         {isSending ? t('new.sending') : t('new.send')}
       </Button>
       <Link to="/moderator-mail" className={buttonClassName({ variant: 'secondary' })}>
@@ -158,13 +168,10 @@ export function NewMailPage() {
   const { userId, isKnown } = useSession();
   const [searchParams] = useSearchParams();
   return (
-    <PageContainer className="flex flex-col gap-8 pt-8 pb-16">
-      <title>{t('new.documentTitle')}</title>
-      <MailBreadcrumb current={t('new.title')} />
-      <header className="flex max-w-[720px] flex-col gap-4">
-        <h1 className="page-title">{t('new.title')}</h1>
-        <p className="m-0 type-long leading-relaxed text-ink-muted">{t('new.intro')}</p>
-      </header>
+    <MailFrame documentTitle={t('new.documentTitle')} current={t('new.title')}>
+      <SettingsPageHead title={t('new.title')}>
+        <p className="m-0 type-meta text-ink-muted">{t('new.intro')}</p>
+      </SettingsPageHead>
       {isKnown && userId === null && (
         <p className="m-0 text-ink-muted">
           {t('signedOut')}{' '}
@@ -176,6 +183,6 @@ export function NewMailPage() {
       {isKnown && userId !== null && (
         <NewMailForm decision={decisionFrom(searchParams.get('decision'))} />
       )}
-    </PageContainer>
+    </MailFrame>
   );
 }

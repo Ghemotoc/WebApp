@@ -40,7 +40,8 @@
     "back": "Back to the spaces",
     "loadFailed": "We couldn’t load this space. Try again in a moment.",
     "membersLink": "Members",
-    "logLink": "Moderation log"
+    "logLink": "Moderation log",
+    "ownerLine": "owner"
   },
   "join": {
     "join": "Join space",
@@ -55,7 +56,13 @@
     "noteModerator": "You help moderate this space.",
     "noteOwner": "You run this space.",
     "noteOtherGroup": "This space takes members from another age group, so you can read it but not join.",
-    "noteNotActive": "This account can’t join spaces yet."
+    "noteNotActive": "This account can’t join spaces yet.",
+    "joined": "Joined",
+    "leaveTitle": "Leave {{name}}?",
+    "leaveTextApprove": "Threads and replies already posted stay. The owner checks each request, so joining again means asking again.",
+    "leaveTextOpen": "Threads and replies already posted stay. Joining again is open to anyone in the age group.",
+    "stay": "Stay",
+    "leaveConfirm": "Leave"
   },
   "threads": {
     "membersOnly": "Only members can post here. Join to start a thread or reply.",
@@ -66,13 +73,14 @@
   "rules": {
     "title": "Space rules",
     "none": "The owner hasn’t written any rules yet.",
-    "guidelines": "The community guidelines apply here too."
+    "guidelines": "The {{productName}} community guidelines apply here too.",
+    "setBy": "Set by the owner."
   },
   "runs": {
     "title": "Who runs it",
     "owner": "Owner",
-    "note": "Our moderation team can take action in any space.",
-    "moderator": "Moderator: {{powers}}"
+    "note": "Every moderator action is logged.",
+    "moderator": "Moderator · {{powers}}"
   },
   "requests": {
     "title": "Requests to join",
@@ -101,8 +109,8 @@
     "introUnknown": "We need to know your age group before you can start a space.",
     "logIn": "Get in to create a space.",
     "name": "Name",
-    "nameHint": "Each name can only be used once. You can name a space after a book or an author.",
-    "nameAvailable": "This name is available.",
+    "nameHint": "Each name can only be used once. A space can be named after a book or an author.",
+    "nameAvailable": "This name is free.",
     "nameChecking": "Checking the name…",
     "description": "Description",
     "rules": "Rules (optional)",
@@ -134,9 +142,9 @@
     "readersEverybodyNote": "Anyone can read it, but only under-16s can join or post.",
     "posting": "Who can post",
     "postingAnyone": "Anyone with an account",
-    "postingAnyoneNote": "Anyone in your space’s age group. Good for open discussion.",
+    "postingAnyoneNote": "Anyone in the space’s age group. Good for open discussion.",
     "postingMembers": "Members only",
-    "postingMembersNote": "Readers can still read. Only members can start threads and reply.",
+    "postingMembersNote": "Everyone can still read. Only members start threads and reply.",
     "joining": "How people join",
     "joiningApprove": "I approve each request",
     "joiningOpen": "Anyone can join straight away",
@@ -156,13 +164,29 @@
     "bannerHint": "One of the colours, or your own picture. Picture size: 2800 × 400 px (7 to 1). Keep words and the main shapes inside the middle box: cards and phones show only that part.",
     "bannerGuide": "Shows on every screen and on cards",
     "bannerChosen": "Chosen: {{name}}",
-    "editIntro": "Only the owner, a moderator given the settings power and our moderation team can change these.",
-    "aboutTitle": "About"
+    "editIntro": "The owner, moderators with the settings power and the {{productName}} moderators can change these.",
+    "aboutTitle": "About",
+    "lead": "Anyone can create a space and becomes its owner.",
+    "aboutHint": "Name, description and rules are needed. Everything here can be changed later.",
+    "lookTitle": "Look",
+    "lookHint": "Pictures are checked before they show; until then the space shows its banner colour.",
+    "whoTitle": "Who can join and post",
+    "whoHint16": "Spaces keep age groups apart. Because you’re 16 or over, this space takes members 16 and over, and anyone, with or without an account, can read it.",
+    "whoHintUnder16": "Spaces keep age groups apart. Because you’re under 16, this space takes members under 16, and you choose who can read it.",
+    "joiningApproveNote": "The owner or a moderator answers each request.",
+    "joiningOpenNote": "Join adds a member at once.",
+    "menuLabel": "Parts of the form",
+    "previewTitle": "How it shows in lists",
+    "previewNote": "The banner colour shows as a small tile. A logo takes its place once it is checked.",
+    "previewName": "Space name",
+    "createNote": "The space opens as soon as it is made, ready to share the link or invite members.",
+    "kindClassNeedsBadge": "Needs a Teacher badge."
   },
   "newThread": {
     "eyebrow": "New thread",
     "heading": "New thread",
-    "cannotPost": "You can’t post in this space yet. Go back to the space to join it."
+    "cannotPost": "You can’t post in this space yet. Go back to the space to join it.",
+    "seeSpace": "See the space"
   },
   "failures": {
     "signed_out": "Log in first.",
@@ -306,7 +330,7 @@
   },
   "log": {
     "title": "Moderation log",
-    "intro": "Everything the owner, the moderators and our moderation team have done in this space, newest first. Only the owner and our moderation team can read it.",
+    "intro": "Approvals, removals, hidden posts with the reason, rule changes, pins and powers.",
     "empty": "Nothing has happened yet.",
     "loadFailed": "We couldn’t load the log.",
     "showMore": "Show 50 older",
@@ -373,7 +397,9 @@
     "anyone": "Anyone",
     "who": "Who",
     "when": "When",
-    "what": "What happened"
+    "what": "What happened",
+    "boxTitle": "Every action, newest first",
+    "boxHint": "Only the owner and the {{productName}} moderators see this log."
   },
   "bannerPicture": {
     "title": "Banner picture",
@@ -445,28 +471,34 @@
     "title": "Join a class",
     "checking": "Checking the code…",
     "join": "Join the class",
-    "logIn": "Get in to join",
-    "signUpWithCode": "Create an account with this code",
-    "signUpWithCodeNote": "New here? Your class code is your invitation. You join the class as soon as your account is made.",
+    "logIn": "Log in",
     "ended": "This code doesn’t work any more. Ask the teacher for the new one.",
     "unknown": "No class has this code. Check it with the teacher.",
     "joinedWaiting": "You’re in. You can read the class once a parent or guardian says yes.",
     "openClass": "Open the class",
     "loadFailed": "We couldn’t check the code. Try again.",
     "code": "Class code",
-    "codeHint": "Letters and numbers. The dashes are optional.",
+    "codeHint": "Letters and numbers. Capitals and dashes don’t matter.",
     "codeEmpty": "Type the code from the teacher.",
     "check": "Find the class",
     "enterIntro": "Type the code the teacher shared. It looks like <example>K4TQ-72BX-9MNA</example>.",
-    "privacyNote": "Only the class name shows before joining. Class spaces are private: nobody outside the class sees their posts or stories.",
-    "invitedBody": "You’re invited to this class space. Only class members can see it. Members share stories with the class and talk in its threads.",
+    "privacyNote": "Only the class name shows before joining. Nobody outside the class sees its posts or stories.",
+    "invitedBody": "Only class members can see it. Share stories with the class and talk in its threads.",
     "notNow": "Not now",
     "codeUnknown": "No class has this code. Check it with the teacher.",
     "metaClassSpace": "Class space",
-    "seenTitle": "What the class sees about you",
-    "seenBody": "The pen name, the avatar and the stories shared with the class. Never the email, the age or a real name.",
-    "teacherLine": "Teaching a class? <create>Create a class space</create>.",
-    "teacherLineBadge": "Teaching a class? <create>Create a class space</create> with a Teacher badge."
+    "seenTitle": "What the class sees",
+    "seenBody": "The pen name and avatar, and the stories shared with the class. Never the email address, the age or a real name.",
+    "invitedTitle": "You’re invited to the class space",
+    "findTitle": "Find the class",
+    "joinFree": "Join free",
+    "notePrivateTitle": "Private",
+    "notePrivate": "Only the class sees its posts and stories.",
+    "noteAdsTitle": "No adverts",
+    "noteAds": "Class spaces never show any.",
+    "teacherBoxTitle": "Teaching a class?",
+    "teacherBoxLine": "Create a class space with a Teacher badge.",
+    "teacherBoxLink": "Create a class space"
   },
   "classLock": {
     "eyebrow": "End of the school year",
@@ -533,7 +565,11 @@
     "count_other": "{{count}} stories",
     "makePublic": "Make public",
     "makePublicLabel": "Make public: {{title}}",
-    "noAds": "Class spaces never show advertising of any kind: no ads, no sponsored items and no sponsor credits."
+    "noAds": "Class spaces never show advertising of any kind: no ads, no sponsored items and no sponsor credits.",
+    "howTitle": "How class stories work",
+    "ruleShare": "Share a story picks one of the pupil’s stories and marks it Class only.",
+    "ruleRead": "Classmates read it in the reader; class points and the teacher’s points work at the end of each chapter.",
+    "ruleStop": "Stopping sharing is in the story’s settings."
   },
   "storyClass": {
     "legend": "Share with a class",
@@ -714,7 +750,10 @@
     "ask": "Ask to join",
     "askLabel": "Ask to join {{name}}",
     "asked": "Asked",
-    "askedLabel": "Asked to join {{name}}. Press to take back the request."
+    "askedLabel": "Asked to join {{name}}. Press to take back the request.",
+    "shownOf_one": "{{shown, number}} of {{count, number}} space",
+    "shownOf_few": "{{shown, number}} of {{count, number}} spaces",
+    "shownOf_other": "{{shown, number}} of {{count, number}} spaces"
   },
   "invite": {
     "title": "Help run {{name}}?",
@@ -754,16 +793,7 @@
     "newThread": "New thread",
     "threadsFailed": "We couldn’t load the threads. Check the connection and try again.",
     "noThreads": "No threads yet.",
-    "moreThreads": "Show more threads",
-    "pinned": "Pinned",
-    "locked": "Locked",
     "due": "Due {{day}}",
-    "by": "by {{name}}",
-    "lastReply": "last reply {{time}}",
-    "replies_one": "{{count}} reply",
-    "replies_few": "{{count}} replies",
-    "replies_other": "{{count}} replies",
-    "new": "New",
     "classOnly": "Class only",
     "chapters_one": "{{count}} chapter",
     "chapters_few": "{{count}} chapters",
@@ -780,12 +810,14 @@
     "classSettings": "Class settings",
     "classLog": "Class log",
     "newCodeTitle": "The class is ready. Share its code",
-    "newCodeIntro": "Pupils join with this code or link. You can make a new code any time in class settings; the old one then stops working."
+    "newCodeIntro": "Pupils join with this code or link. You can make a new code any time in class settings; the old one then stops working.",
+    "sideLabel": "Class points and stories",
+    "sideLabelTeacher": "This week"
   },
   "classNew": {
     "crumb": "New class space",
     "title": "Create a class space",
-    "intro": "Only you and the pupils you invite can see a class space, whatever their ages. You can make one because you have a Teacher badge.",
+    "intro": "Only the teacher and the pupils invited see a class space, whatever their ages. Making one needs a Teacher badge.",
     "name": "Class name",
     "nameHint": "Pupils see this name. Use the name the school uses.",
     "nameMissing": "Give the class a name.",
@@ -795,24 +827,37 @@
     "gradeHint": "Needed for every class. Below grade 8, class competitions have no winner.",
     "gradeMissing": "Choose the class’s grade.",
     "school": "School",
-    "schoolHint": "Prints on certificates under your name.",
+    "schoolHint": "Prints on certificates under the teacher’s name.",
     "schoolMissing": "Give the school’s name.",
     "description": "Description",
     "points": "Class points",
-    "pointsHint": "Pupils get 10 points a week to give, at most 3 to one chapter. Off until you turn it on, here or in class settings.",
+    "pointsHint": "Pupils get 10 points a week to give, at most 3 to one chapter. Off until turned on, here or in class settings.",
     "create": "Create the class",
     "cancel": "Cancel",
     "guideTitle": "What the grade changes",
     "guideHigh": "Grade 8 and above",
-    "guideHighValue": "One Winner and any Finalists in a class competition",
+    "guideHighValue": "One Winner and any Finalists in a class competition.",
     "guideLow": "Below grade 8",
-    "guideLowValue": "Every entry is a Contestant: no Winner and no Winner card",
+    "guideLowValue": "Every entry is a Contestant: no Winner and no Winner card.",
     "guideAny": "Any grade",
-    "guideAnyValue": "Winners only in a competition the teacher runs"
+    "guideAnyValue": "Winners only in a competition the teacher runs.",
+    "aboutTitle": "About the class",
+    "aboutHint": "Class name, grade and school are needed. Everything can change later in class settings.",
+    "saveNote": "Opens the class with its code and an invite link to share. Class spaces never show adverts."
   },
   "classSchool": {
     "title": "School",
     "save": "Save the school",
     "saved": "Saved."
+  },
+  "mini": {
+    "membersOnly": "members-only posting",
+    "anyonePosts": "anyone can post"
+  },
+  "how": {
+    "title": "How spaces work",
+    "join": "Join adds a member at once. Ask to join sends a request the owner or a moderator answers; the button reads Asked until then.",
+    "ages": "Spaces keep age groups apart: under-16s see only under-16 spaces, and adults see one only if its owner opened it to everybody.",
+    "classes": "Class spaces never show here: only their pupils and teacher see them, under Joined."
   }
 }

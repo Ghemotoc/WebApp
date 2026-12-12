@@ -1,14 +1,15 @@
 /**
- * addHintVisits: whether the top bar's "New character" and "Add a relationship" still show their
- * words (user stories bundle 6, story 6.2: "The hints 'New character' and 'Add a relationship'
- * show for the first 3 visits, then fold away").
+ * addHintVisits: whether At a glance's "First steps" card (New character, Add a relationship)
+ * still shows (user stories bundle 6, story 6.2: "The hints 'New character' and 'Add a
+ * relationship' show for the first 3 visits, then fold away"; until NEWLOOK-8a the hints were the
+ * top bar's two buttons, which folded to their icons).
  *
- * A visit is one browser session that opens Story Atlas: the first Atlas page of a session adds
+ * A visit is one browser session that opens At a glance: the first time it opens in a session adds
  * one to a count kept on this device, and the other pages of the same session add nothing. After
- * three visits the two buttons fold to their icons alone (their names stay for screen readers).
+ * three visits the card folds away.
  * A per-device convenience only: the browser's storage can be empty, blocked or throw, so every
  * read and write is guarded, and without storage the words always show.
- * Who calls it: components/AtlasTopBar.tsx. What it calls: localStorage and sessionStorage.
+ * Who calls it: components/FirstStepsCard.tsx. What it calls: localStorage and sessionStorage.
  */
 
 /** The storage key of the number of visits on this device. */

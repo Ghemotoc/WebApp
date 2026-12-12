@@ -65,9 +65,12 @@ select results_eq(
        -- library_lower_wide), board D01 the two Write slots (write_wide, write_lower), bundle 7
        -- five forum and space slots (boards F02 to F08: forum_search_wide, forum_side,
        -- forum_wide, spaces_wide, space_side).
-       ('ad_slots', 29::bigint),
+       ('ad_slots', 30::bigint),
        ('age_check_attempts', 0::bigint),
        ('age_check_sessions', 0::bigint),
+       -- Proof of age files and parent or guardian links: the member's own only (DIDIT-1b).
+       ('age_proof_files', 0::bigint),
+       ('age_proof_guardian_links', 0::bigint),
        ('appeals', 0::bigint),
        -- A student's own "due tomorrow" reminders (MUST-1d).
        ('assignment_reminders', 0::bigint),
@@ -194,6 +197,7 @@ select results_eq(
        ('interface_text_overrides', 0::bigint),
        ('invites', 0::bigint),
        ('jobs', 0::bigint),
+       ('join_prompt_promotions', 0::bigint),
        -- Landing pages: staff only; visitors read the live page through landing_page() (S1-E11-14).
        -- A reader's own Remind me requests (CONTESTS-13a2b).
        ('landing_page_reminders', 0::bigint),
@@ -205,6 +209,8 @@ select results_eq(
        ('learning_path_progress', 0::bigint),
        ('learning_path_steps', 0::bigint),
        ('library_entries', 0::bigint),
+       -- Link preview cards: staff only; visitors get a card's file through get_link_preview() (NEWLOOK-13b).
+       ('link_cards', 0::bigint),
        -- Genre and tag page backgrounds: staff choices read through list_page_background() (G12b).
        ('list_page_backgrounds', 0::bigint),
        -- The line under a genre or tag page's title: website staff only; visitors read list_page_line() (BOOKS-A06).
@@ -217,6 +223,7 @@ select results_eq(
        ('legal_documents', (select count(*) from public.legal_documents)),
        ('manual_age_checks', 0::bigint),
        ('markets', (select count(*) from public.markets)),
+       ('member_hints', 0::bigint),
        ('member_last_active', 0::bigint),
        ('messages', 0::bigint),
        ('moderated_items', 0::bigint),
@@ -232,8 +239,12 @@ select results_eq(
        -- Staff changes to a member's details: staff with the Users area only (ADMIN-EDIT).
        ('profile_staff_changes', 0::bigint),
        ('profiles', 0::bigint),
+       -- Prompt picks: contest staff only; members read hub_prompt_picks() (NEWLOOK-3c).
+       ('prompt_picks', 0::bigint),
        ('public_notices', 0::bigint),
        ('quote_cards', 0::bigint),
+       -- A private reading goal is the reader's only (NEWLOOK reading goal).
+       ('reading_goals', 0::bigint),
        -- A private reading streak is the reader's only (IDEAS-1b).
        ('reading_habits', 0::bigint),
        -- A reader's lists are theirs; a public one opens through reading_list() only (GAPS-6).
@@ -263,6 +274,10 @@ select results_eq(
        ('safety_contact_gaps', 0::bigint),
        ('safety_contacts', (select count(*) from public.safety_contacts)),
        ('sanctions', 0::bigint),
+       -- Search totals: the owner and admins only (SEARCH-2e).
+       ('search_counts', 0::bigint),
+       -- The words stories use, for "Did you mean": staff only (SEARCH-2a).
+       ('search_words', 0::bigint),
        ('settings', (select count(*) from public.settings where is_public)),
        ('sign_in_failures', 0::bigint),
        -- Scrambled sign-up IPs: moderation staff only (ADMIN-2f2).
@@ -317,6 +332,8 @@ select results_eq(
        ('story_scores', 0::bigint),
        -- Stored search rows: staff only, visitors search through browse_stories() (QA-2a).
        ('story_search_documents', 0::bigint),
+       -- Each story's search words: staff only (SEARCH-2a).
+       ('story_search_words', 0::bigint),
        -- A writer's series and their books: the writer and moderators only; visitors read
        -- public_series() (PREMIUM-2a).
        ('story_series', 0::bigint),
@@ -348,6 +365,8 @@ select results_eq(
        ('writer_spotlights', 0::bigint),
        -- Words per day: the writer only (GAPS-12f).
        ('writing_days', 0::bigint),
+       -- The writing days' target, month goal and streak choice: the member only (NEWLOOK-3c).
+       ('writing_habits', 0::bigint),
        ('writing_prompts', 0::bigint)
      ) as expected (table_name, visible_rows) order by 1 $$,
   'a signed-out visitor sees only public flags, settings, markets, published legal documents, languages, categories, genres, tags, counties and age rules by country, nothing else'

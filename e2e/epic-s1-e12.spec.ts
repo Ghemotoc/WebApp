@@ -24,6 +24,7 @@ import { expect, test } from './support/test';
 import { checkScreen, LANGUAGE_STORAGE_KEY, screenWidths } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
+import { openStorySettingsFromWriting } from './support/writingRows';
 
 /** The test sponsor's name. */
 const sponsorName = 'E2E Epic';
@@ -153,14 +154,11 @@ test.describe('epic check S1-E12 (S1-E12-QA)', () => {
 
     // Step 2: the writer adds the Erotica genre in Story settings (S1-E3-01).
     const { page: writer } = await openAs(browser, 'adult_writer', '/write');
-    await writer
-      .getByRole('article', { name: 'Stația meteo' })
-      .getByRole('link', { name: 'Story settings' })
-      .click();
+    await openStorySettingsFromWriting(writer, 'Stația meteo');
     await writer.getByRole('combobox', { name: 'Genres' }).fill('Erotica');
     await expect(writer.getByRole('button', { name: 'Remove Erotica' })).toBeVisible();
     await writer.getByRole('button', { name: 'Save changes' }).click();
-    await expect(writer.getByText('Saved.')).toBeVisible();
+    await expect(writer.getByText('Saved.', { exact: true })).toBeVisible();
     await writer.context().close();
 
     // Step 3: the adult now sees our own ad there, and Google is never asked.

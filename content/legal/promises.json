@@ -1,18 +1,18 @@
 {
   "_about": "The promise register (FAQ-LEGAL-1; Robert, 4 Dec 2026). One row per promise the website makes to visitors, with the legal section that carries it, the feature switch it depends on (null when none), the decision behind it and every website row that repeats it (CMS kind and entry key, or a landing page slug). The rule: the FAQ, the About us page and the home page never promise more than the published Terms, Privacy notice and Community guidelines; where they differ, the legal page wins and the website row is fixed. legalFingerprint is a hash of every other file in content/legal/: when a legal draft or after-the-invited-test.json changes, scripts/legal/legal-promises.test.ts fails until someone checks each promise below against the change, fixes the rows that repeat it, and runs npm run promises:stamp. Staff edit the rows in Staff > Website without a pull request, so CI can't see those edits: supabase/tests/database/462-faq-matches-legal-pages.test.sql guards the seeded copy, and a staff review flag is a later story (layer 3 in the doc).",
-  "legalFingerprint": "20c8c7fbd0c542fb5a3362472b6768444f05ee8d16430405f9f8f671cf8fa187",
+  "legalFingerprint": "b9f704c82d9676cfed13e92136cd641216326a146103317bf4aed38b3ac3cb50",
   "promises": [
     {
       "id": "who-can-join",
-      "promise": "Anyone 18 or over can join, from any country, without an invitation; under-18s only once the age check and parent consent exist.",
+      "promise": "Anyone old enough for their country can join, without an invitation; the minimum age depends on the country (Ages by country), no public text names a fixed joining age, and sign-up from the UK, Australia and Brazil stays closed until the Didit age check is live there.",
       "legal": [
         {
           "document": "terms",
-          "section": "1. Who can join"
+          "section": "2. Who can join"
         }
       ],
       "switch": "age_check",
-      "decision": "Robert, 2 Dec 2026: open sign-up; adults_only stays on until the age check and parental consent exist",
+      "decision": "Robert, 9 and 10 Dec 2026 (LEGAL thread): full date of birth for everyone; under-18s join on date of birth outside the UK, Australia and Brazil; those three closed until Didit is live; no fixed joining age in public text. Replaces the 2 Dec 2026 adults-only row from the DOB-1 release",
       "pages": [
         {
           "kind": "question",
@@ -30,7 +30,7 @@
       "legal": [
         {
           "document": "terms",
-          "section": "1. Who can join"
+          "section": "2. Who can join"
         },
         {
           "document": "privacy",
@@ -48,11 +48,11 @@
     },
     {
       "id": "age-from-year-of-birth",
-      "promise": "Sign-up asks only for the year of birth (the month only when needed), never a full date of birth or a photo.",
+      "promise": "Sign-up asks for the full date of birth, which must be true (a false one closes the account); nobody else sees it; only in the UK, Australia and Brazil does Didit also check age, and we never get the photo or document. The only document we hold is proof of age sent for a check by a person, deleted as soon as staff decide, within 30 days at most (Robert, 11 Dec 2026).",
       "legal": [
         {
           "document": "terms",
-          "section": "1. Who can join"
+          "section": "2. Who can join"
         },
         {
           "document": "privacy",
@@ -60,7 +60,7 @@
         }
       ],
       "switch": "age_check",
-      "decision": "Robert, 22 Nov 2026 (NO-YOTI-1) and 2 Dec 2026 (Didit replaces Yoti, not live yet)",
+      "decision": "Robert, 9 Dec 2026 (project chat): full date of birth for everyone, Didit only in the UK, Australia and Brazil; replaces year of birth (NO-YOTI-1, 22 Nov 2026) from the DOB-1 release",
       "pages": [
         {
           "kind": "question",
@@ -78,7 +78,7 @@
       "legal": [
         {
           "document": "terms",
-          "section": "2. Your writing stays yours"
+          "section": "4. Your writing stays yours"
         }
       ],
       "switch": null,
@@ -100,7 +100,7 @@
       "legal": [
         {
           "document": "terms",
-          "section": "2. Your writing stays yours"
+          "section": "4. Your writing stays yours"
         }
       ],
       "switch": null,
@@ -118,7 +118,7 @@
       "legal": [
         {
           "document": "terms",
-          "section": "6. Ads and sponsors"
+          "section": "11. Ads and sponsors"
         },
         {
           "document": "privacy",
@@ -152,7 +152,7 @@
       "legal": [
         {
           "document": "terms",
-          "section": "9. Your account and how it ends"
+          "section": "12. Plans and free Pro"
         }
       ],
       "switch": "payments",
@@ -170,7 +170,11 @@
       "legal": [
         {
           "document": "terms",
-          "section": "4. How moderation works"
+          "section": "8. How moderation works"
+        },
+        {
+          "document": "guidelines",
+          "section": "6. If you see something wrong"
         }
       ],
       "switch": null,
@@ -187,8 +191,12 @@
       "promise": "Every story has a rating, and nobody sees a story rated above their age.",
       "legal": [
         {
+          "document": "terms",
+          "section": "5. What you post"
+        },
+        {
           "document": "guidelines",
-          "section": "2. Keep people safe"
+          "section": "4. Your own work, honestly labelled"
         }
       ],
       "switch": null,
@@ -210,7 +218,7 @@
         },
         {
           "document": "guidelines",
-          "section": "2. Keep people safe"
+          "section": "3. Keep people safe"
         }
       ],
       "switch": "age_check",
@@ -232,11 +240,11 @@
       "legal": [
         {
           "document": "terms",
-          "section": "1. Who can join"
+          "section": "2. Who can join"
         },
         {
           "document": "guidelines",
-          "section": "2. Keep people safe"
+          "section": "3. Keep people safe"
         }
       ],
       "switch": null,

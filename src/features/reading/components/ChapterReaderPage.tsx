@@ -13,8 +13,9 @@
  *     explains why (useStoryPreview → get_link_preview(), only when the chapter answered nothing);
  *   - AdultQuestionNotice for a visitor on an 18+ story who hasn't yet said they are 18 or over
  *     (CALM-9m);
- *   - MissingTranslationNotice for a chapter this language edition doesn't have yet
- *     (TRANSLATE-1b), and AppOnlyNotice when the writer chose "In the app only" (S1-E4-09);
+ *   - ChapterReading too for a chapter this language edition doesn't have yet (TRANSLATE-1b,
+ *     board B08: the bar and the navigation around MissingTranslationNotice), and AppOnlyNotice
+ *     when the writer chose "In the app only" (S1-E4-09);
  *   - UnavailableHereNotice (board B11) when the story is hidden in the reader's country
  *     (COUNTRY-1, useUnavailableHere → story_unavailable_here());
  *   - otherwise "This chapter isn't available", with the way home.
@@ -25,6 +26,7 @@ import { lazy, Suspense, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { parseSpot, type SpotRange } from '@/lib/chapter-blocks';
@@ -65,12 +67,6 @@ const AdultQuestionNotice = lazy(async () => {
   return { default: module.AdultQuestionNotice };
 });
 
-/** The screen for a chapter not translated yet: rare, so fetched only when needed (TRANSLATE-1b). */
-const MissingTranslationNotice = lazy(async () => {
-  const module = await import('./MissingTranslationNotice');
-  return { default: module.MissingTranslationNotice };
-});
-
 /**
  * What the page shows once the read has answered: the chapter, the teaser, the app only notice
  * or why not.
@@ -88,17 +84,8 @@ function ChapterShown(props: {
       </Suspense>
     );
   }
-  // TRANSLATE-1b: this language edition doesn't have the chapter yet.
-  if (props.chapter.missingTranslation !== null) {
-    return (
-      <Suspense fallback={null}>
-        <MissingTranslationNotice
-          chapter={props.chapter}
-          missing={props.chapter.missingTranslation}
-        />
-      </Suspense>
-    );
-  }
+  // TRANSLATE-1b: a chapter this language edition doesn't have yet opens in the reader too, with
+  // the bar and the navigation around the notice (board B08); ChapterReading draws it.
   // GAPS-15: the writer chose "In the app only" and it applies, so no text came (S1-E4-09).
   if (props.chapter.appOnly) {
     return (
@@ -174,7 +161,7 @@ export function ChapterReaderPage() {
       </PageContainer>
     );
   }
-  if (!isLoaded) return null;
+  if (!isLoaded) return <PagePlaceholder shape="reader" />;
   return (
     <PageContainer className="tmc-rise flex flex-col pt-3 pb-12 lg:pt-6">
       <ChapterShown

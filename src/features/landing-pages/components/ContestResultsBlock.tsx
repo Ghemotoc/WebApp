@@ -20,7 +20,7 @@ function ResultList({ heading, results }: { heading: string; results: LandingRes
   if (results.length === 0) return null;
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="m-0 font-heading type-subheading font-bold text-ink-heading">{heading}</h3>
+      <h3 className="m-0 type-subheading text-ink-heading">{heading}</h3>
       <ul className="m-0 flex flex-col gap-2 pl-4">
         {results.map((result) => (
           <li key={`${result.pen_name}-${result.story?.slug ?? ''}`} className="text-ink-muted">
@@ -51,10 +51,7 @@ export function ContestResultsBlock({ results }: { results: LandingResult[] }) {
   if (results.length === 0) return null;
   return (
     <section aria-labelledby="contest-results-heading" className="flex flex-col gap-4">
-      <h2
-        id="contest-results-heading"
-        className="m-0 font-heading type-heading font-bold text-ink-heading"
-      >
+      <h2 id="contest-results-heading" className="m-0 type-h2 text-ink-heading">
         {t('results.heading')}
       </h2>
       <ResultList

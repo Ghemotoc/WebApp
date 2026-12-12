@@ -2,20 +2,19 @@
  * ChapterFootnoteList: the chapter's notes, listed under the text (BOOKS-D05b; board
  * B15-ReaderFootnotes, approved "as drawn").
  *
- * Board values: under the text a hairline, then "Notes" as a small label in the heading colour and
- * the notes in order, each row the number in the link colour and the note in the story font, with
- * a Back link (the return arrow, named "Back to the text, note 1") that goes to the number in the
- * text and puts focus on it. A row the reader came to from its address is tinted (:target). It
+ * Board values (B15, the kit's `.fnlist`, NEWLOOK-5b): 32 px under the text a line, then "Notes"
+ * in the 20 px Literata heading and the notes in order, 12 px apart, each row the number and the
+ * note in Inter 15/24, with a raspberry Back link (named "Back to the text, note 1") that goes to
+ * the number in the text and puts focus on it. A row the reader came to from its address is tinted (:target). It
  * shows only when the chapter has notes. This is the way to every note for anyone who doesn't open
  * the numbers one by one, and the place a tablet or phone reader can read them all at once.
  * The numbers come from footnotesIn() (src/lib/chapter-footnotes.ts), which counts the notes in
  * the same order as the text's numbers (lib/numberFootnotes.ts).
- * Who uses it: ChapterText. What it calls: footnotesIn and ActionIcon.
+ * Who uses it: ChapterText. What it calls: footnotesIn.
  */
 import type { MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ActionIcon } from '@/components/icons/ActionIcon';
 import { footnotesIn } from '@/lib/chapter-footnotes';
 
 import { footnoteReferenceId } from '../lib/numberFootnotes';
@@ -57,8 +56,11 @@ export function ChapterFootnoteList({ markdown, language, idPrefix }: ChapterFoo
   if (notes.length === 0) return null;
   const headingId = `${idPrefix}-notes-heading`;
   return (
-    <section aria-labelledby={headingId} className="mt-12 border-t border-hairline pt-4">
-      <h2 id={headingId} className="eyebrow m-0 mb-3">
+    <section aria-labelledby={headingId} className="mt-8 border-t border-border pt-5">
+      <h2
+        id={headingId}
+        className="m-0 mb-3 font-heading type-subheading font-semibold text-ink-heading"
+      >
         {t('footnote.notesHeading')}
       </h2>
       <ol className="m-0 flex list-none flex-col gap-3 p-0">
@@ -71,20 +73,16 @@ export function ChapterFootnoteList({ markdown, language, idPrefix }: ChapterFoo
               id={`${idPrefix}-footnote-${number}`}
               className="tmc-footnote-row grid grid-cols-[24px_minmax(0,1fr)_auto] items-start gap-2"
             >
-              <span className="type-meta font-semibold text-link">{number}</span>
-              <span
-                {...languageAttributes(language)}
-                className="font-story type-body break-words text-ink"
-              >
+              <span className="type-body text-ink">{number}</span>
+              <span {...languageAttributes(language)} className="type-body break-words text-ink">
                 {note}
               </span>
               <a
                 href={`#${referenceId}`}
                 aria-label={t('footnote.backLabel', { number })}
                 onClick={(event) => goBackToNumber(event, referenceId)}
-                className="inline-flex min-h-6 items-center gap-1 type-meta font-semibold text-ink underline"
+                className="inline-flex min-h-6 items-center type-meta font-semibold whitespace-nowrap text-link underline underline-offset-2"
               >
-                <ActionIcon name="undo" size={14} />
                 {t('footnote.back')}
               </a>
             </li>

@@ -462,3 +462,21 @@ where not exists (select 1 from public.featured_picks where removed_at is null);
 -- ads behave for the day the flag goes off again. supabase/tests/database/470-ads-paused.test.sql
 -- switches it on inside its own transaction to prove the pause.
 update public.feature_flags set is_enabled = false where key = 'ads_paused';
+
+-- Tips for new members stay off locally and in CI (board A16): every seed persona was made on the
+-- day the database was reset, so with the switch on each one would see the Home box and the hints
+-- on pages the older end-to-end tests check word by word. The live switch is on (migration
+-- …101021); e2e/member-tips.spec.ts and supabase/tests/database/490-member-hints.test.sql switch it
+-- on for themselves.
+update public.feature_flags set is_enabled = false where key = 'member_tips';
+-- The join prompt for visitors stays off locally and in CI too (board A19): it opens on the second
+-- reading page a visitor opens, over pages the older end-to-end tests click through. The live
+-- switch is on (migration …101022); e2e/join-prompt.spec.ts switches it on for itself.
+update public.feature_flags set is_enabled = false where key = 'join_prompt';
+-- The switch-over's rules stay as they were locally and in CI (SWITCH-OVER): the live switches
+-- turn date_of_birth_rules on and adults_only off (migration …101047), but the seed personas and
+-- most tests make accounts with a year of birth only, which the date-of-birth rules would make
+-- read-only. The tests that check the new rules (486, 501, e2e/birth-date.spec.ts and others)
+-- switch them on for themselves, as they did before the switch-over.
+update public.feature_flags set is_enabled = false where key = 'date_of_birth_rules';
+update public.feature_flags set is_enabled = true where key = 'adults_only';

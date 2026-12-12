@@ -4,8 +4,9 @@
  *
  * What it does: calls create_chapter(slug) and opens the editor on the new chapter; a read-only
  * account or a failed call shows a plain message under the buttons.
- * Who uses it: WriterStoryCard ("Write chapter one") and Manage chapters ("+ New chapter",
- * S1-E3-04), which passes its own label, icon and size.
+ * Who uses it: WriterStoryRow ("Write chapter one"), Manage chapters ("+ New chapter",
+ * S1-E3-04) and the editor's chapter column ("+ Add chapter", board D05), which pass their own
+ * label, icon, size and classes.
  */
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
@@ -26,10 +27,12 @@ export interface NewChapterButtonProps {
   label?: string;
   /** A small icon before the words (Manage chapters' plus). */
   icon?: ReactNode;
-  size?: 'md' | 'lg';
+  size?: 'small' | 'md' | 'lg';
   /** The main button by default; the quiet one where the page already has its main button
    * (a story row on Write, CALM-7c). */
   variant?: 'primary' | 'secondary';
+  /** Extra classes for the button, such as the editor column's full width (board D05). */
+  className?: string;
 }
 
 /**
@@ -43,6 +46,7 @@ export function NewChapterButton({
   icon,
   size = 'md',
   variant = 'primary',
+  className,
 }: NewChapterButtonProps) {
   const { t } = useTranslation('writing');
   const { userId } = useSession();
@@ -62,6 +66,7 @@ export function NewChapterButton({
       <Button
         size={size}
         variant={variant}
+        className={className}
         onClick={() => create.mutate()}
         disabled={create.isPending}
       >

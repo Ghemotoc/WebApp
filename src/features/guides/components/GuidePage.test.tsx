@@ -130,12 +130,12 @@ describe('GuidePage', () => {
       'href',
       `/sign-up?next=${encodeURIComponent('/write/new?guide=how-to-start-a-story')}`,
     );
-    expect(screen.getByRole('link', { name: 'Finding a story idea' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /^Finding a story idea/ })).toHaveAttribute(
       'href',
       '/ro/en/guides/start/finding-an-idea',
     );
     expect(screen.getByRole('heading', { name: 'Write the next chapter here' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Join' })).toHaveAttribute('href', '/sign-up');
+    expect(screen.getByRole('link', { name: 'Join free' })).toHaveAttribute('href', '/sign-up');
   });
 
   it('gives a member "Start a draft" and no sign-up band', async () => {

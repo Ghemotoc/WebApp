@@ -2,59 +2,94 @@
  * RecentlyDeleted: the writer's deleted stories, with undo until the purge date (story S1-E3-05;
  * the same pattern as the board's "Recently deleted" chapters list, Chapters 4.4).
  *
- * Simplified look (bundle CALM-7c, board simplified/New-Write): a plain heading, the line about
- * the 30 days, and one row per story split by the hairline: the title, a meta line "Gone for good
- * on <date>" and a quiet "Undo". No panel and no eyebrow. The section shows only when there is
- * something to undo.
+ * New look (board D01, NEWLOOK-7a): the heading in type-h2, then the kit's word rows (`.words`):
+ * a line above the list and under each row, the title in bold, a meta line "Deleted 2 days ago ·
+ * gone for good on 1 January" and "Undo" as a text button at the row's end. The board draws the
+ * whole row as a link to the story page; a deleted story's page is hidden, so the row holds only
+ * the Undo button (docs/board-fixes.md). The section shows only when there is something to undo.
  * Who uses it: YourWritingPage. What it calls: useStoryActions → restore_my_story().
  */
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@/components/ui/Button';
+import { buttonClassName } from '@/components/ui/buttonStyles';
+import { MetaLine } from '@/components/ui/MetaLine';
+import { timeAgo } from '@/features/comments/lib/timeAgo';
 
 import type { MyStory } from '../api/stories';
 import { useStoryActions } from '../hooks/useStoryActions';
 import { purgeDateFor } from '../lib/purgeDate';
 
 /**
- * Renders the panel, or nothing when no story is deleted.
+ * One deleted story: its title, when it went and when it is gone for good, and Undo.
  *
- * @returns the panel
+ * @param props.story - the deleted story
+ * @param props.isBusy - true while an undo is on its way, so a second press waits
+ * @param props.onUndo - brings the story back
+ * @returns the list item
+ */
+function DeletedRow({
+  story,
+  isBusy,
+  onUndo,
+}: {
+  story: MyStory;
+  isBusy: boolean;
+  onUndo: () => void;
+}) {
+  const { t, i18n } = useTranslation('writing');
+  const deletedAt = story.deletedAt ?? '';
+  const undo = t('deleteStory.undo');
+  return (
+    <li className="flex min-h-14 items-center gap-3 border-b border-border px-1 py-3">
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="type-label font-semibold break-words text-ink-heading">{story.title}</span>
+        <MetaLine
+          facts={[
+            { text: t('recentlyDeleted.deletedWhen', { when: timeAgo(deletedAt, i18n.language) }) },
+            {
+              text: t('recentlyDeleted.goneOnLine', {
+                date: purgeDateFor(deletedAt, i18n.language),
+              }),
+            },
+          ]}
+        />
+      </span>
+      <button
+        type="button"
+        disabled={isBusy}
+        onClick={onUndo}
+        aria-label={`${undo}: ${story.title}`}
+        className={buttonClassName({ variant: 'text' }, 'shrink-0')}
+      >
+        {undo}
+      </button>
+    </li>
+  );
+}
+
+/**
+ * Renders the section, or nothing when no story is deleted.
+ *
+ * @param props.stories - the deleted stories still inside their 30 days
+ * @returns the section
  */
 export function RecentlyDeleted({ stories }: { stories: MyStory[] }) {
-  const { t, i18n } = useTranslation('writing');
+  const { t } = useTranslation('writing');
   const { restoreStory } = useStoryActions();
   if (stories.length === 0) return null;
   return (
-    <section aria-labelledby="recently-deleted-heading" className="flex flex-col gap-2">
-      <h2 id="recently-deleted-heading" className="m-0 type-heading text-ink-heading">
+    <section aria-labelledby="recently-deleted-heading" className="flex flex-col gap-4">
+      <h2 id="recently-deleted-heading" className="m-0 type-h2 text-ink-heading">
         {t('recentlyDeleted.heading')}
       </h2>
-      <p className="m-0 type-body text-ink-muted">{t('recentlyDeleted.intro')}</p>
-      <ul className="m-0 list-none p-0">
+      <ul className="m-0 list-none border-t border-border p-0">
         {stories.map((story) => (
-          <li
+          <DeletedRow
             key={story.id}
-            className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline py-4 first:border-t-0"
-          >
-            <span className="flex min-w-0 flex-col gap-1">
-              <span className="type-body leading-5 font-semibold break-words text-ink-heading">
-                {story.title}
-              </span>
-              <span className="type-meta">
-                {t('recentlyDeleted.goneOn', {
-                  date: purgeDateFor(story.deletedAt ?? '', i18n.language),
-                })}
-              </span>
-            </span>
-            <Button
-              variant="secondary"
-              disabled={restoreStory.isPending}
-              onClick={() => restoreStory.mutate(story.slug)}
-            >
-              {t('deleteStory.undo')}
-            </Button>
-          </li>
+            story={story}
+            isBusy={restoreStory.isPending}
+            onUndo={() => restoreStory.mutate(story.slug)}
+          />
         ))}
       </ul>
     </section>

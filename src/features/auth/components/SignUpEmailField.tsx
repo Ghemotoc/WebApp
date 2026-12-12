@@ -7,11 +7,11 @@
  * Who uses it: SignUpForm.
  * What it calls: nothing; the answer goes into the form's state (useSignUpForm).
  */
-import { useTranslation } from 'react-i18next';
 
 import { TextInput } from '@/components/ui/TextInput';
 
 import type { useSignUpForm } from '../hooks/useSignUpForm';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /**
  * Renders the email field.
@@ -20,7 +20,7 @@ import type { useSignUpForm } from '../hooks/useSignUpForm';
  * @returns the labelled email input with its hint and any problem
  */
 export function SignUpEmailField({ form }: { form: ReturnType<typeof useSignUpForm> }) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const { answers, setField, problems } = form;
   return (
     <TextInput

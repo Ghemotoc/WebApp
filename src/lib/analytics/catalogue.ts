@@ -42,6 +42,18 @@ export interface AnalyticsEventProperties {
   guide_exercise_started: { guide: string };
   /** A visitor pressed Join in the sign-up band at a guide's foot. */
   guide_signup_started: { guide: string };
+  /**
+   * A search finished (SEARCH-2e): how many stories it found as one of three sizes, whether a
+   * corrected spelling or filters read from the words were used, and the mode. Never the words.
+   */
+  search_performed: {
+    result_size: 'none' | 'few' | 'many';
+    used_correction: 'yes' | 'no';
+    used_filters: 'yes' | 'no';
+    mode: 'words' | 'meaning';
+  };
+  /** Someone took off a filter read from their words; which kind only (SEARCH-2e). */
+  search_filter_removed: { kind: string };
 }
 
 /** Every catalogued event's name. */
@@ -63,4 +75,6 @@ export const analyticsEventNames: readonly AnalyticsEventName[] = [
   'guide_opened',
   'guide_exercise_started',
   'guide_signup_started',
+  'search_performed',
+  'search_filter_removed',
 ];

@@ -119,11 +119,11 @@ test.describe('block and report inside messages (S1-E9-02)', () => {
     await expect(dialog).toBeHidden();
     await page.getByRole('button', { name: 'Block Lia Scrie' }).click();
     await dialog.getByRole('button', { name: 'Block Lia Scrie' }).click();
-    // Step 3: back on Messages, the chat is gone.
-    await expect(page).toHaveURL(/\/messages$/);
-    await expect(page.locator('a[href="/messages/adult_writer"]')).toHaveCount(0);
+    // Step 3: back on the Inbox's Messages, the chat is gone.
+    await expect(page).toHaveURL(/\/inbox\?show=messages$/);
+    await expect(page.locator('a[href="/inbox?show=messages&chat=adult_writer"]')).toHaveCount(0);
     // Step 4: adult_writer can't open the chat any more; nothing says why.
-    const writer = await openAs(browser, 'adult_writer', '/messages/teacher');
+    const writer = await openAs(browser, 'adult_writer', '/inbox?show=messages&chat=teacher');
     await expect(writer.getByText('There’s nobody to message with that username.')).toBeVisible();
     await expect(writer.getByLabel('Message to teacher')).toHaveCount(0);
   });

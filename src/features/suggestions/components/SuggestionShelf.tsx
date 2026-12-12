@@ -6,11 +6,17 @@
  * database sends at most 20, so there is never a "View more" card), with the story cards every
  * shelf uses. Above the row, "Why am I seeing this?" opens one sentence in place saying where the
  * row comes from, like "Why this ad?" (S1-E12-01). An empty row draws nothing.
+ * "Because you read" on Home and Read (boards A01 and A04 of the website new look, NEWLOOK-4)
+ * draws the reason as one quiet line under the row instead, with an info icon ("Why this row? …"),
+ * and its cards carry the writer alone, with no pills, as the boards draw them. The sentence stays
+ * the true one (at least 5 readers finished both): the boards' "follows the genres and tags" is
+ * not how the row is made (docs/board-fixes.md).
  * Who uses it: StorySuggestions and BecauseYouReadShelf. What it calls: Shelf, ListedStoryCard.
  */
 import { useId, useState } from 'react';
 
 import { designsForRow, resolveCoverChoice } from '@/components/covers/automaticCover';
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Shelf } from '@/components/ui/Shelf';
 import type { ListedStory } from '@/features/discovery/api/storyLists';
 import { ListedStoryCard } from '@/features/discovery/components/ListedStoryCard';
@@ -24,6 +30,30 @@ export interface SuggestionShelfProps {
   stories: ListedStory[];
   /** The section's id, for tests and links ("more-by-writer"). */
   anchorId: string;
+  /**
+   * 'toggle' (the default): "Why am I seeing this?" above the row opens the sentence. 'line':
+   * the sentence always shows under the row, after "Why this row?" (boards A01 and A04).
+   */
+  whyStyle?: 'toggle' | 'line';
+}
+
+/**
+ * The always-shown reason under the row (kit `.why-line`: an info icon, then the words, 16 px
+ * below the covers in the meta type; the board's 14 px rounds to the 16 px step).
+ *
+ * @param props.why - the sentence
+ * @returns the line
+ */
+function WhyLine({ why }: { why: string }) {
+  const { t } = useDiscoveryTranslation();
+  return (
+    <p className="m-0 flex max-w-none items-start gap-2 type-meta text-ink-muted">
+      <ActionIcon name="info" size={16} className="mt-px shrink-0" />
+      <span>
+        {t('suggestions.whyRow')} {why}
+      </span>
+    </p>
+  );
 }
 
 /**
@@ -63,7 +93,13 @@ function WhyThisRow({ why }: { why: string }) {
  *
  * @returns the shelf section or null
  */
-export function SuggestionShelf({ title, why, stories, anchorId }: SuggestionShelfProps) {
+export function SuggestionShelf({
+  title,
+  why,
+  stories,
+  anchorId,
+  whyStyle = 'toggle',
+}: SuggestionShelfProps) {
   // Step 1: an empty row isn't drawn, so a page never shows a row with nothing in it.
   if (stories.length === 0) return null;
   // Step 2: the cards, with the cover designs spread along the row as on every shelf.
@@ -72,11 +108,18 @@ export function SuggestionShelf({ title, why, stories, anchorId }: SuggestionShe
     <Shelf
       title={title}
       anchorId={anchorId}
-      toolbar={<WhyThisRow why={why} />}
+      toolbar={whyStyle === 'line' ? <WhyLine why={why} /> : <WhyThisRow why={why} />}
+      toolbarPlacement={whyStyle === 'line' ? 'below' : 'above'}
       items={stories.map((story, index) => ({
         key: story.slug,
         content: (
-          <ListedStoryCard story={story} cover={covers[index] ?? resolveCoverChoice(story)} />
+          <ListedStoryCard
+            story={story}
+            cover={covers[index] ?? resolveCoverChoice(story)}
+            {...(whyStyle === 'line'
+              ? { metaLine: story.writer.displayName, pillSet: 'none' as const }
+              : {})}
+          />
         ),
       }))}
     />

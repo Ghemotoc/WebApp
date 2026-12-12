@@ -1,5 +1,5 @@
 /**
- * ReaderSheet: the reader's bottom sheet below 1280 px, where Reading settings (Aa) and a
+ * ReaderSheet: the reader's bottom sheet below 1024 px, where Reading settings (Aa) and a
  * paragraph's comments open (bundle CALM-5; design handover Step 4, "Comments on a paragraph"
  * point 4 and "Reading settings" point 8; board New-PhoneReader; design system Sheet and
  * ParagraphComments).
@@ -16,7 +16,7 @@
  * the chapter text's, and the chapter's copy protection doesn't cover readers' comments.
  * When it closes, focus goes back to the control that had it as the sheet opened (the opener's
  * own onClose asks for the same, but the page is inert until the dialog has closed).
- * Who uses it: ReaderToolPlace (Reading settings) and LazyParagraphThread (a paragraph's comments).
+ * Who uses it: ChapterContentsPlace, ChapterCharactersPlace and LazyParagraphThread (a paragraph's comments).
  * What it calls: React's createPortal and the browser's <dialog>.
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';

@@ -6,21 +6,22 @@
  *   a place in the story (the chapter to carry on with, the next one when they finished theirs),
  *   and "Read again" once the story is on their Finished shelf.
  * - StoryLibraryButton, a quiet button: "Add to library", or "In library" once the story is on a
- *   Library shelf. It opens the "Add to a bookshelf" sheet (AddToReadingList), which also holds
- *   the Library drop-down (Reading, Saved for later, Finished) until board C03 redraws it
+ *   Library shelf. It opens the "Add to a bookshelf" panel (AddToReadingList), which also holds
+ *   the Library drop-down (Reading, Saved for later, Finished)
  *   (bundle 3, user story 3.3). A change saves at once.
  * - StoryFinishedThanks: on a story on the Finished shelf, "Tell the writer you finished it"
  *   beside the main button (FinishedThanksButton, IDEAS-1c), which turns into "Sent" once it went.
  * The story's writer sees none of them (their own story never fills their library). A signed-out
- * visitor sees only the main button; StoryHeader says "Get in to follow, like or save".
- * Who uses it: StoryHeader; StoryReadButton also PublicSeriesBook, once per book (PREMIUM-2d). What it calls: useStoryLibraryState → story_library_state() and
+ * visitor sees only the main button.
+ * Who uses it: StoryHeroActions; StoryReadButton also PublicSeriesBook, once per book (PREMIUM-2d). What it calls: useStoryLibraryState → story_library_state() and
  * set_library_shelf(), AddToReadingList and FinishedThanksButton.
  */
 import { Link } from 'react-router';
 
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { Select } from '@/components/ui/Select';
-import { chapterPhrase } from '@/lib/chapter-kinds';
+import { chapterPhrase, unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
 
 import { libraryShelves, type LibraryShelf } from '../api/library';
 import { useStoryLibraryState } from '../hooks/useStoryLibraryState';
@@ -32,13 +33,14 @@ import { useLibraryTranslation } from '../registerLibraryTranslations';
 /** The value the drop-down uses for "not in your library". */
 const notInLibrary = 'none';
 
-/** The main button's look: the one filled button on the page, 44 px tall. */
-const mainButtonClass =
-  'inline-flex h-11 items-center rounded-full button-main px-4 type-body font-semibold no-underline';
+/** The main button's look: the one raspberry button on the page, 44 px tall (NEWLOOK-1a). */
+const mainButtonClass = buttonClassName({ size: 'md' });
 
 /** The same button, quiet, where another one is the page's main button (a series page). */
-const quietButtonClass =
-  'inline-flex h-11 items-center rounded-full button-glass px-4 type-body font-semibold no-underline';
+const quietButtonClass = buttonClassName({ variant: 'secondary', size: 'md' });
+
+/** The story page hero's main button: 52 px (kit `.btn-l`, board B01, NEWLOOK-5a). */
+const heroButtonClass = buttonClassName({ size: 'hero' });
 
 /**
  * The button's accessible name when several books share one page: the visible words, then the
@@ -62,6 +64,18 @@ function readingPlaceOf(state: ReturnType<typeof useStoryLibraryState>['state'] 
   return { place: state?.place ?? null, hasFinished: state?.shelf === 'finished' };
 }
 
+/**
+ * The read button's classes.
+ *
+ * @param isMain - false for the quiet button
+ * @param isHero - true for the story page's 52 px hero button
+ * @returns the classes
+ */
+function readButtonClass(isMain: boolean, isHero: boolean): string {
+  if (isHero) return heroButtonClass;
+  return isMain ? mainButtonClass : quietButtonClass;
+}
+
 /** What the main button needs. */
 export interface StoryReadButtonProps {
   storySlug: string;
@@ -71,6 +85,13 @@ export interface StoryReadButtonProps {
   isMain?: boolean;
   /** The book's title, added to the name on a page of several books (PREMIUM-2d). */
   storyTitle?: string;
+  /**
+   * True on the story page's hero (board B01, NEWLOOK-5a): the 52 px button, and "Continue
+   * chapter 14" written out instead of "Continue".
+   */
+  isHero?: boolean;
+  /** "poem" in a Poetry story: "Continue: poem 3" (board B19); "chapter" when left out. */
+  unit?: ChapterUnit;
 }
 
 /**
@@ -83,11 +104,13 @@ export function StoryReadButton({
   firstChapterCode,
   isMain = true,
   storyTitle,
+  isHero = false,
+  unit = 'chapter',
 }: StoryReadButtonProps) {
   const { t } = useLibraryTranslation();
   const { state } = useStoryLibraryState(storySlug);
   const { place, hasFinished } = readingPlaceOf(state);
-  const className = isMain ? mainButtonClass : quietButtonClass;
+  const className = readButtonClass(isMain, isHero);
   // Step 1: a new reader, or one who finished, starts from chapter 1.
   if (place === null || hasFinished) {
     if (firstChapterCode === null) return null;
@@ -103,23 +126,25 @@ export function StoryReadButton({
     );
   }
   // Step 2: anyone else carries on where they stopped; the name says which chapter.
-  const continueName = chapterPhrase(t, continueChapterPlace(place), {
-    numbered: 'continueChapter',
-    named: 'continueChapterNamed',
-  });
+  const continueName = chapterPhrase(
+    t,
+    continueChapterPlace(place),
+    { numbered: 'continueChapter', named: 'continueChapterNamed' },
+    unitContext(unit),
+  );
   return (
     <Link
       to={continueAddress(storySlug, place)}
       aria-label={nameWithTitle(continueName, storyTitle) ?? continueName}
       className={className}
     >
-      {t('button.continueShort')}
+      {isHero ? continueName : t('button.continueShort')}
     </Link>
   );
 }
 
 /**
- * The Library drop-down inside the sheet (Reading, Saved for later, Finished), with the note when
+ * The Library drop-down inside the panel (Reading, Saved for later, Finished), with the note when
  * a change didn't save.
  *
  * @returns the drop-down
@@ -152,7 +177,8 @@ function LibraryShelfChoice({ storySlug }: { storySlug: string }) {
 }
 
 /**
- * "Add to library" or "In library": opens the bookshelf sheet, with the Library drop-down on top.
+ * "Add to library" or "In library": opens the bookshelf panel (board C03), with the Library
+ * drop-down under the limits.
  *
  * @returns the button, or nothing signed out or while the state loads
  */
@@ -161,12 +187,15 @@ export function StoryLibraryButton({ storySlug }: { storySlug: string }) {
   const library = useStoryLibraryState(storySlug);
   if (!library.isSignedIn || library.state === null) return null;
   const isInLibrary = library.state.shelf !== null;
+  // Board C03: a story the reader has opened is in History already, so bookshelves are extra.
+  const isInHistory = library.state.shelf === 'reading' || library.state.shelf === 'finished';
   return (
     <AddToReadingList
       storySlug={storySlug}
       buttonLabel={isInLibrary ? t('button.inLibrary') : t('button.addToLibrary')}
       isPressed={isInLibrary}
-      sheetTop={<LibraryShelfChoice storySlug={storySlug} />}
+      subline={isInHistory ? t('lists.add.inHistory') : null}
+      panelBottom={<LibraryShelfChoice storySlug={storySlug} />}
     />
   );
 }

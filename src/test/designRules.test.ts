@@ -17,18 +17,22 @@
  *   5. No 3D bevel or shine on member screens (canvas v47 is flat): the top edge light and the dark
  *      sheen are transparent in every member theme, and no CSS draws an inset bottom bevel. The
  *      staff area at night keeps its own pure black and grey token set.
- *   6. Three corners only: fully round (buttons, chips, pills, the floating bars), 16 px boxes
- *      (rounded-card) and 12 px tiles and fields (rounded-field); covers keep rounded-cover. A class
- *      never names its own corner (rounded-[20px], rounded-2xl).
- * Rules 6 to 10 are the design books (Robert, approved 23 Nov 2026, 13:25 UTC; the rules doc's
- * "Rules from the design books"), applied to member and staff screens alike (staff look matches the
- * member site, S1-E11-40; Robert approved the staff redesign 27 Nov 2026, 18:36 UTC):
- *   7. No hand-typed text size (text-[15px], text-sm): a member screen uses the ten type styles
- *      in src/styles/index.css (type-display to type-reading).
- *   8. Two weights for Inter (400 and 600) and one for Funnel Display (700): no font-medium,
- *      font-extrabold, font-black, font-light or font-thin.
- *   9. Space comes from the scale 4, 8, 12, 16, 24, 32, 48, 64 and 80 px: no padding, margin or gap
- *      in between (p-2.5, gap-5) and none typed by hand (mt-[18px]).
+ *   6. Corners (the new look, NEWLOOK-1a, Rules › Components; it replaces the design books'
+ *      three corners): 16 px boxes (rounded-card), 12 px buttons, fields, chips, drop-downs and
+ *      tiles (rounded-field, rounded-nav), 20 px dialogs (rounded-dialog) and 6 px covers
+ *      (rounded-cover); fully round only for faces, dots and switches. A class never names its own
+ *      corner (rounded-[20px], rounded-2xl), and the shared buttons, chips, tabs, drop-downs and
+ *      search fields in src/components/ui are never pills.
+ * Rules 7 to 9 began as the design books (Robert, approved 23 Nov 2026, 13:25 UTC) and take the new
+ * look's values since NEWLOOK-1a (Robert, 4 Dec 2026), applied to member and staff screens alike
+ * (staff look matches the member site, S1-E11-40):
+ *   7. No hand-typed text size (text-[15px], text-sm): a member screen uses the type styles in
+ *      src/styles/index.css (type-figure to type-reading).
+ *   8. Two weights for Inter and Literata (400 and 600), and Funnel Display 700 only in the
+ *      wordmark: no font-medium, font-extrabold, font-black, font-light or font-thin, and the
+ *      wordmark font only in the wordmark utility.
+ *   9. Space comes from the scale 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 72, 80 and 96 px: no
+ *      padding, margin or gap in between (p-2.5, gap-7) and none typed by hand (mt-[18px]).
  *  10. Text colours are ink, ink-muted, ink-heading, link and the state colours: a member screen
  *      writes text-ink-muted and text-ink-heading (not text-body, text-meta or text-heading), and
  *      no component types a hex colour (a QR code's black on white is the one exception).
@@ -103,7 +107,7 @@ const plainDateInput = /type(=|: ?)["'](date|datetime-local|time)["']/;
 /** Files that may keep a plain date or time input, with why. */
 const plainDateInputExceptions = [
   '/src/components/ui/DateTimeField.tsx', // the one field everyone else uses
-  '/src/features/reading/components/ReadingComfortFields.tsx', // a time of day on its own
+  '/src/features/reading/components/NightHours.tsx', // a time of day on its own
   // Staff forms the staff sweep moves to DateTimeField (S1-E11-49, S1-E11-55); the list only shrinks.
   '/src/features/contests/components/staff/ContestFieldGroups.tsx',
   '/src/features/data-requests/components/staff/NewDataRequestForm.tsx',
@@ -189,7 +193,6 @@ const infoPillUsers = new Set([
   '/src/features/support/components/StaffSupportInboxPage.tsx',
   '/src/features/support/lib/ticketStatusPill.ts',
   '/src/features/teacher-badge/components/TeacherBadgePill.tsx',
-  '/src/features/waitlist/components/FoundingMemberPill.tsx',
   '/src/features/website/api/staff/listPageBackgrounds.ts',
   '/src/features/website/components/staff/ListBackgroundEditor.tsx',
   '/src/features/website/components/staff/SearchSharingTab.tsx',
@@ -301,9 +304,50 @@ describe('the design rules are the defaults', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('a member screen uses three corners only: full, card and field', () => {
+  it('a member screen uses the named corners only: card, field, dialog, cover and full', () => {
     const ownCorner = /\brounded(-(t|b|l|r|s|e|tl|tr|bl|br))?-(\[[^\]]+\]|sm|md|lg|xl|2xl|3xl)\b/;
     expect(memberOffenders(ownCorner)).toEqual([]);
+  });
+
+  it('the shared buttons, chips, tabs, drop-downs and search fields are never pills', () => {
+    // NEWLOOK-1a: every shape is a rounded rectangle; only faces, dots and switches are round.
+    // The staff area keeps its round drop-downs and search until the staff bundle (NEWLOOK-14),
+    // so a staff-only class (in-data-[area=staff]:rounded-full) is allowed.
+    const sharedShapes = [
+      '/src/components/ui/buttonStyles.ts',
+      '/src/components/ui/Chip.tsx',
+      // ChoiceChips is left out: its chips share Chip's shape, but a choice may carry a round
+      // colour dot (a category's colour), which is a dot, not a pill.
+      '/src/components/ui/Tabs.tsx',
+      '/src/components/ui/SegmentedControl.tsx',
+      '/src/components/ui/Select.tsx',
+      '/src/components/ui/SearchInput.tsx',
+    ];
+    const memberPill = /(^|[\s"'`])rounded-full\b/m;
+    const offenders = sharedShapes.filter((path) => {
+      const text = sourceFiles[path];
+      return text === undefined || memberPill.test(withoutComments(text));
+    });
+    expect(offenders).toEqual([]);
+  });
+
+  it('nothing is glass: every member colour set turns the nav blur off', () => {
+    const tokens = styleSheets.find(([path]) => path.endsWith('/tokens.css'))?.[1] ?? '';
+    const blurs = linesWithSelector(tokens)
+      .filter(({ selector }) => !selector.includes('staff'))
+      .filter(({ line }) => /--nav-blur:/.test(line))
+      .filter(({ line }) => !/--nav-blur: none;/.test(line))
+      .map(({ line, selector }) => `${selector} ${line.trim()}`);
+    expect(blurs).toEqual([]);
+  });
+
+  it('Funnel Display is drawn only by the wordmark', () => {
+    const wordmarkFont = /font-wordmark|Funnel Display/;
+    const offenders = codeFiles()
+      .filter(([path]) => path.endsWith('.tsx'))
+      .filter(([, text]) => wordmarkFont.test(withoutComments(text)))
+      .map(([path]) => path);
+    expect(offenders).toEqual([]);
   });
 
   it('a member screen never types a text size of its own: it uses a type style', () => {
@@ -325,7 +369,7 @@ describe('the design rules are the defaults', () => {
       '(p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y)';
     const offScale = new RegExp(
       // pr-9 is the drop-down's 36 px (DoD, drop-downs: a 14 px chevron 14 px from the edge, 8 px gap).
-      `(^|[\\s"'\`:])-?(?!pr-9\\b)${spacing}-(0\\.5|1\\.5|2\\.5|3\\.5|5|7|9|10|11|13|14|15|18|22|28|36|40|44|52|56|60|72|96|\\[\\d+(\\.\\d+)?px\\])(?=[\\s"'\`}]|$)`,
+      `(^|[\\s"'\`:])-?(?!pr-9\\b)${spacing}-(0\\.5|1\\.5|2\\.5|3\\.5|7|9|11|13|15|22|28|36|40|44|52|56|60|72|96|\\[\\d+(\\.\\d+)?px\\])(?=[\\s"'\`}]|$)`,
       'm',
     );
     expect(memberOffenders(offScale)).toEqual([]);

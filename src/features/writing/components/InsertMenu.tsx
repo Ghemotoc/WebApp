@@ -207,8 +207,8 @@ export function InsertMenu({ items, footnote }: { items: InsertMenuItem[]; footn
         }}
         aria-label={t('insert.button')}
         title={t('insert.button')}
-        className={`inline-flex size-10 items-center justify-center rounded-full text-ink-heading ${
-          isOpen ? 'bg-tint' : 'hover:bg-tint'
+        className={`inline-flex size-10 lg:size-11 items-center justify-center rounded-field text-ink-heading ${
+          isOpen ? 'bg-chip-on text-chip-on-text' : 'hover:bg-tint'
         }`}
       >
         <ActionIcon name="plus" size={20} />

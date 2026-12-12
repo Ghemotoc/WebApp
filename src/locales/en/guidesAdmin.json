@@ -78,13 +78,14 @@
       "title": "Search title",
       "description": "Search description",
       "hidden": "Hidden from search engines"
-    }
+    },
+    "icon": "Icon on the Guides home"
   },
   "hints": {
     "summary": "The line on the guide’s card.",
     "subtitle": "Empty uses the card line.",
     "example": "A book from the library that shows the first step at work. Leave the title empty for none.",
-    "exampleLink": "One of our own addresses, such as /s/the-metamorphosis.",
+    "exampleLink": "The book's first chapter, at one of our own addresses, such as /s/the-metamorphosis.",
     "related": "Up to three. Empty shows the next guides in the area.",
     "reviewBy": "The day the guide is checked again. Visitors never see it.",
     "areaHome": "The area with the address “home” holds the Guides home page’s own title and line."
@@ -117,5 +118,14 @@
   },
   "takeDown": "Take down",
   "takeDownLabel": "Take down {{title}}",
-  "publishHint": "Only the owner and admins publish. A content editor asks for a review instead."
+  "publishHint": "Only the owner and admins publish. A content editor asks for a review instead.",
+  "areaIcons": {
+    "auto": "Chosen for the area",
+    "spark": "Spark",
+    "people": "Two people",
+    "book": "Open book",
+    "list": "List",
+    "quote": "Quote marks",
+    "send": "Paper plane"
+  }
 }

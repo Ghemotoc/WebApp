@@ -8,7 +8,9 @@ import {
   LOOK_CHOICE_STORAGE_KEY,
   SHOWN_LOOK_STORAGE_KEY,
   applyLook,
+  isLookPickerOn,
   isYearRoundLook,
+  lookToShow,
   readStoredLookChoice,
   saveStoredLookChoice,
 } from './looks';
@@ -49,9 +51,15 @@ describe('the choice on this device', () => {
     expect(readStoredLookChoice()).toEqual({ look: 'lilac' });
   });
 
-  it('shows a look on the page and remembers it for the next first paint', () => {
+  it('shows the main look on the page while the picker is off, and remembers it for the next first paint', () => {
+    // NEWLOOK-1a: a member who picked Pistachio sees the main look until the new themes come.
     applyLook('pistachio');
-    expect(document.documentElement.dataset.look).toBe('pistachio');
-    expect(window.localStorage.getItem(SHOWN_LOOK_STORAGE_KEY)).toBe('pistachio');
+    expect(document.documentElement.dataset.look).toBe('lilac');
+    expect(window.localStorage.getItem(SHOWN_LOOK_STORAGE_KEY)).toBe('lilac');
+  });
+
+  it('draws a picked look again once the picker is back on', () => {
+    expect(lookToShow('pistachio')).toBe(isLookPickerOn ? 'pistachio' : 'lilac');
+    expect(lookToShow('lilac')).toBe('lilac');
   });
 });

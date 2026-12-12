@@ -40,7 +40,8 @@
     "back": "Înapoi la spații",
     "loadFailed": "Nu am putut încărca spațiul. Încearcă din nou peste puțin timp.",
     "membersLink": "Membri",
-    "logLink": "Jurnalul moderării"
+    "logLink": "Jurnalul moderării",
+    "ownerLine": "proprietar"
   },
   "join": {
     "join": "Intră în spațiu",
@@ -55,7 +56,13 @@
     "noteModerator": "Ajuți la moderarea acestui spațiu.",
     "noteOwner": "Tu conduci acest spațiu.",
     "noteOtherGroup": "Spațiul primește membri din altă grupă de vârstă, așa că îl poți citi, dar nu poți intra.",
-    "noteNotActive": "Contul nu poate intra încă în spații."
+    "noteNotActive": "Contul nu poate intra încă în spații.",
+    "joined": "Te-ai alăturat",
+    "leaveTitle": "Părăsești {{name}}?",
+    "leaveTextApprove": "Discuțiile și răspunsurile deja postate rămân. Proprietarul verifică fiecare cerere, așa că revenirea înseamnă o cerere nouă.",
+    "leaveTextOpen": "Discuțiile și răspunsurile deja postate rămân. Oricine din grupa de vârstă poate intra din nou.",
+    "stay": "Rămân",
+    "leaveConfirm": "Părăsește"
   },
   "threads": {
     "membersOnly": "Aici postează doar membrii. Intră în spațiu ca să începi o discuție sau să răspunzi.",
@@ -66,13 +73,14 @@
   "rules": {
     "title": "Regulile spațiului",
     "none": "Încă nu există reguli.",
-    "guidelines": "Regulile comunității se aplică și aici."
+    "guidelines": "Regulile comunității {{productName}} se aplică și aici.",
+    "setBy": "Stabilite de proprietar."
   },
   "runs": {
     "title": "Cine îl conduce",
     "owner": "A creat spațiul",
-    "note": "Echipa noastră de moderare poate interveni în orice spațiu.",
-    "moderator": "Moderează: {{powers}}"
+    "note": "Fiecare acțiune a unui moderator este înregistrată.",
+    "moderator": "Moderator · {{powers}}"
   },
   "requests": {
     "title": "Cereri de intrare",
@@ -101,7 +109,7 @@
     "introUnknown": "Avem nevoie de grupa ta de vârstă înainte să poți crea un spațiu.",
     "logIn": "Intră ca să creezi un spațiu.",
     "name": "Nume",
-    "nameHint": "Fiecare nume poate fi folosit o singură dată. Poți numi un spațiu după o carte sau un autor.",
+    "nameHint": "Fiecare nume poate fi folosit o singură dată. Un spațiu poate purta numele unei cărți sau al unui autor.",
     "nameAvailable": "Numele este liber.",
     "nameChecking": "Verificăm numele…",
     "description": "Descriere",
@@ -136,7 +144,7 @@
     "postingAnyone": "Oricine are cont",
     "postingAnyoneNote": "Oricine din grupa de vârstă a spațiului. Potrivit pentru discuții deschise.",
     "postingMembers": "Doar membrii",
-    "postingMembersNote": "Cititorii pot citi în continuare. Doar membrii pot începe discuții și răspunde.",
+    "postingMembersNote": "Oricine poate citi în continuare. Doar membrii încep discuții și răspund.",
     "joining": "Cum se intră",
     "joiningApprove": "Aprob eu fiecare cerere",
     "joiningOpen": "Oricine poate intra imediat",
@@ -156,13 +164,29 @@
     "bannerHint": "Una dintre culori sau o imagine a ta. Mărimea imaginii: 2800 × 400 px (7 la 1). Ține cuvintele și formele principale în caseta din mijloc: cardurile și telefoanele arată doar acea parte.",
     "bannerGuide": "Se vede pe orice ecran și pe carduri",
     "bannerChosen": "Ales: {{name}}",
-    "editIntro": "Doar proprietarul, un moderator cu dreptul de a schimba setările și echipa noastră de moderare le pot schimba.",
-    "aboutTitle": "Despre"
+    "editIntro": "Proprietarul, moderatorii cu dreptul de a schimba setările și moderatorii {{productName}} le pot schimba.",
+    "aboutTitle": "Despre",
+    "lead": "Oricine poate crea un spațiu și devine proprietarul lui.",
+    "aboutHint": "Numele, descrierea și regulile sunt necesare. Totul se poate schimba mai târziu.",
+    "lookTitle": "Aspect",
+    "lookHint": "Imaginile sunt verificate înainte să apară; până atunci spațiul arată culoarea bannerului.",
+    "whoTitle": "Cine se alătură și cine postează",
+    "whoHint16": "Spațiile țin grupele de vârstă separat. Pentru că ai cel puțin 16 ani, spațiul primește membri de la 16 ani, iar oricine, cu sau fără cont, îl poate citi.",
+    "whoHintUnder16": "Spațiile țin grupele de vârstă separat. Pentru că ai sub 16 ani, spațiul primește membri sub 16 ani, iar tu alegi cine îl poate citi.",
+    "joiningApproveNote": "Proprietarul sau un moderator răspunde fiecărei cereri.",
+    "joiningOpenNote": "Butonul Intră adaugă membrul pe loc.",
+    "menuLabel": "Părțile formularului",
+    "previewTitle": "Cum apare în liste",
+    "previewNote": "Culoarea bannerului apare ca o mică pătrățică. Un logo îi ia locul după ce este verificat.",
+    "previewName": "Numele spațiului",
+    "createNote": "Spațiul se deschide imediat după ce este creat, gata să trimiți linkul sau să inviți membri.",
+    "kindClassNeedsBadge": "Are nevoie de insigna de profesor."
   },
   "newThread": {
     "eyebrow": "Discuție nouă",
     "heading": "Discuție nouă",
-    "cannotPost": "Încă nu poți posta în acest spațiu. Întoarce-te la spațiu ca să intri în el."
+    "cannotPost": "Încă nu poți posta în acest spațiu. Întoarce-te la spațiu ca să intri în el.",
+    "seeSpace": "Vezi spațiul"
   },
   "failures": {
     "signed_out": "Intră mai întâi în cont.",
@@ -306,7 +330,7 @@
   },
   "log": {
     "title": "Jurnalul moderării",
-    "intro": "Tot ce au făcut în acest spațiu cine l-a creat, cei care moderează și echipa noastră de moderare, de la cel mai nou. Doar cine a creat spațiul și echipa noastră de moderare îl pot citi.",
+    "intro": "Aprobări, eliminări, postări ascunse cu motivul, schimbări de reguli, fixări și puteri.",
     "empty": "Nu s-a întâmplat nimic încă.",
     "loadFailed": "Nu am putut încărca jurnalul.",
     "showMore": "Arată 50 mai vechi",
@@ -373,7 +397,9 @@
     "anyone": "Oricine",
     "who": "Cine",
     "when": "Când",
-    "what": "Ce s-a întâmplat"
+    "what": "Ce s-a întâmplat",
+    "boxTitle": "Fiecare acțiune, de la cea mai nouă",
+    "boxHint": "Doar proprietarul și moderatorii {{productName}} văd acest jurnal."
   },
   "bannerPicture": {
     "title": "Imaginea de banner",
@@ -445,28 +471,34 @@
     "title": "Intră într-o clasă",
     "checking": "Verificăm codul…",
     "join": "Intră în clasă",
-    "logIn": "Intră ca să te alături",
-    "signUpWithCode": "Creează un cont cu acest cod",
-    "signUpWithCodeNote": "Ești nou aici? Codul clasei este invitația ta. Intri în clasă imediat ce contul e gata.",
+    "logIn": "Conectează-te",
     "ended": "Acest cod nu mai funcționează. Cere-i profesorului codul nou.",
     "unknown": "Nicio clasă nu are acest cod. Verifică-l cu profesorul.",
     "joinedWaiting": "Ești în clasă. O poți citi după ce un părinte sau tutore spune da.",
     "openClass": "Deschide clasa",
     "loadFailed": "Nu am putut verifica codul. Încearcă din nou.",
     "code": "Codul clasei",
-    "codeHint": "Litere și cifre. Cratimele sunt opționale.",
+    "codeHint": "Litere și cifre. Majusculele și cratimele nu contează.",
     "codeEmpty": "Scrie codul primit de la profesor.",
     "check": "Găsește clasa",
     "enterIntro": "Scrie codul primit de la profesor. Arată așa: <example>K4TQ-72BX-9MNA</example>.",
-    "privacyNote": "Înainte de a intra se vede doar numele clasei. Spațiile de clasă sunt private: nimeni din afara clasei nu le vede postările sau poveștile.",
-    "invitedBody": "Ai o invitație în acest spațiu de clasă. Doar membrii clasei îl văd. Membrii împărtășesc povești cu clasa și discută în firele ei.",
+    "privacyNote": "Înainte de înscriere se vede doar numele clasei. Nimeni din afara clasei nu îi vede postările sau poveștile.",
+    "invitedBody": "Doar membrii clasei îl pot vedea. Împarte povești cu clasa și vorbește în discuțiile ei.",
     "notNow": "Nu acum",
     "codeUnknown": "Nicio clasă nu are acest cod. Verifică-l cu profesorul.",
     "metaClassSpace": "Spațiu de clasă",
-    "seenTitle": "Ce vede clasa despre tine",
-    "seenBody": "Pseudonimul, avatarul și poveștile împărtășite cu clasa. Niciodată e-mailul, vârsta sau un nume real.",
-    "teacherLine": "Predai la o clasă? <create>Creează un spațiu de clasă</create>.",
-    "teacherLineBadge": "Predai la o clasă? <create>Creează un spațiu de clasă</create> cu insigna de Profesor."
+    "seenTitle": "Ce vede clasa",
+    "seenBody": "Pseudonimul și avatarul, plus poveștile împărțite cu clasa. Niciodată adresa de email, vârsta sau un nume real.",
+    "invitedTitle": "Ești invitat în spațiul clasei",
+    "findTitle": "Găsește clasa",
+    "joinFree": "Înscrie-te gratuit",
+    "notePrivateTitle": "Privat",
+    "notePrivate": "Doar clasa îi vede postările și poveștile.",
+    "noteAdsTitle": "Fără reclame",
+    "noteAds": "Spațiile claselor nu arată niciuna.",
+    "teacherBoxTitle": "Predai la o clasă?",
+    "teacherBoxLine": "Creează un spațiu al clasei cu insigna de profesor.",
+    "teacherBoxLink": "Creează un spațiu al clasei"
   },
   "classLock": {
     "eyebrow": "Sfârșitul anului școlar",
@@ -533,7 +565,11 @@
     "count_other": "{{count}} de povești",
     "makePublic": "Fă-o publică",
     "makePublicLabel": "Fă-o publică: {{title}}",
-    "noAds": "Spațiile de clasă nu arată niciodată publicitate: nicio reclamă, niciun conținut sponsorizat și nicio mențiune a sponsorilor."
+    "noAds": "Spațiile de clasă nu arată niciodată publicitate: nicio reclamă, niciun conținut sponsorizat și nicio mențiune a sponsorilor.",
+    "howTitle": "Cum funcționează poveștile clasei",
+    "ruleShare": "Distribuie o poveste alege una dintre poveștile elevului și o marchează Doar clasa.",
+    "ruleRead": "Colegii o citesc în cititor; punctele clasei și punctele profesorului funcționează la finalul fiecărui capitol.",
+    "ruleStop": "Oprirea distribuirii se face din setările poveștii."
   },
   "storyClass": {
     "legend": "Împărtășește cu o clasă",
@@ -714,7 +750,10 @@
     "ask": "Cere să intri",
     "askLabel": "Cere să intri în {{name}}",
     "asked": "Cerere trimisă",
-    "askedLabel": "Ai cerut să intri în {{name}}. Apasă ca să retragi cererea."
+    "askedLabel": "Ai cerut să intri în {{name}}. Apasă ca să retragi cererea.",
+    "shownOf_one": "{{shown, number}} din {{count, number}} spațiu",
+    "shownOf_few": "{{shown, number}} din {{count, number}} spații",
+    "shownOf_other": "{{shown, number}} din {{count, number}} de spații"
   },
   "invite": {
     "title": "Ajuți la conducerea spațiului {{name}}?",
@@ -754,16 +793,7 @@
     "newThread": "Discuție nouă",
     "threadsFailed": "Nu am putut încărca discuțiile. Verifică conexiunea și încearcă din nou.",
     "noThreads": "Încă nu există discuții.",
-    "moreThreads": "Arată mai multe discuții",
-    "pinned": "Fixată",
-    "locked": "Închisă",
     "due": "Termen {{day}}",
-    "by": "de {{name}}",
-    "lastReply": "ultimul răspuns {{time}}",
-    "replies_one": "{{count}} răspuns",
-    "replies_few": "{{count}} răspunsuri",
-    "replies_other": "{{count}} de răspunsuri",
-    "new": "Nou",
     "classOnly": "Doar clasa",
     "chapters_one": "{{count}} capitol",
     "chapters_few": "{{count}} capitole",
@@ -780,12 +810,14 @@
     "classSettings": "Setările clasei",
     "classLog": "Jurnalul clasei",
     "newCodeTitle": "Clasa e gata. Trimite-le codul",
-    "newCodeIntro": "Elevii intră cu acest cod sau link. Poți face oricând un cod nou în setările clasei; cel vechi nu mai merge apoi."
+    "newCodeIntro": "Elevii intră cu acest cod sau link. Poți face oricând un cod nou în setările clasei; cel vechi nu mai merge apoi.",
+    "sideLabel": "Punctele clasei și poveștile",
+    "sideLabelTeacher": "Săptămâna aceasta"
   },
   "classNew": {
     "crumb": "Spațiu nou de clasă",
     "title": "Creează un spațiu de clasă",
-    "intro": "Doar tu și elevii pe care îi inviți vedeți un spațiu de clasă, oricare le-ar fi vârsta. Poți face unul pentru că ai insigna de Profesor.",
+    "intro": "Doar profesorul și elevii invitați văd un spațiu de clasă, oricare le-ar fi vârsta. Pentru a crea unul e nevoie de insigna de profesor.",
     "name": "Numele clasei",
     "nameHint": "Elevii văd acest nume. Folosește numele pe care îl folosește școala.",
     "nameMissing": "Dă-i clasei un nume.",
@@ -795,24 +827,37 @@
     "gradeHint": "E necesară pentru orice clasă. Sub clasa a VIII-a, concursurile clasei nu au câștigător.",
     "gradeMissing": "Alege anul școlar al clasei.",
     "school": "Școala",
-    "schoolHint": "Apare pe diplome sub numele tău.",
+    "schoolHint": "Apare pe diplome sub numele profesorului.",
     "schoolMissing": "Scrie numele școlii.",
     "description": "Descriere",
     "points": "Puncte în clasă",
-    "pointsHint": "Elevii primesc 10 puncte pe săptămână de dat, cel mult 3 unui capitol. Sunt oprite până le pornești, aici sau în setările clasei.",
+    "pointsHint": "Elevii primesc 10 puncte pe săptămână de dat, cel mult 3 unui capitol. Oprite până sunt pornite, aici sau în setările clasei.",
     "create": "Creează clasa",
     "cancel": "Renunță",
     "guideTitle": "Ce schimbă anul școlar",
     "guideHigh": "Clasa a VIII-a și peste",
-    "guideHighValue": "Un Câștigător și oricâți Finaliști într-un concurs al clasei",
+    "guideHighValue": "Un Câștigător și oricâți Finaliști într-un concurs al clasei.",
     "guideLow": "Sub clasa a VIII-a",
-    "guideLowValue": "Fiecare elev înscris e Concurent: fără Câștigător și fără cardul Câștigătorului",
+    "guideLowValue": "Fiecare elev înscris e Concurent: fără Câștigător și fără cardul Câștigătorului.",
     "guideAny": "Orice an școlar",
-    "guideAnyValue": "Câștigători doar într-un concurs pe care îl organizează profesorul"
+    "guideAnyValue": "Câștigători doar într-un concurs pe care îl organizează profesorul.",
+    "aboutTitle": "Despre clasă",
+    "aboutHint": "Numele clasei, anul școlar și școala sunt necesare. Totul se poate schimba mai târziu în setările clasei.",
+    "saveNote": "Deschide clasa cu codul ei și un link de invitație de trimis. Spațiile de clasă nu arată niciodată reclame."
   },
   "classSchool": {
     "title": "Școala",
     "save": "Salvează școala",
     "saved": "Salvat."
+  },
+  "mini": {
+    "membersOnly": "postează doar membrii",
+    "anyonePosts": "oricine poate posta"
+  },
+  "how": {
+    "title": "Cum funcționează spațiile",
+    "join": "Intră adaugă un membru pe loc. Cere să intri trimite o cerere la care răspunde proprietarul sau un moderator; până atunci butonul arată Cerere trimisă.",
+    "ages": "Spațiile țin grupele de vârstă separat: cei sub 16 ani văd doar spații pentru sub 16 ani, iar adulții văd unul doar dacă proprietarul l-a deschis pentru toți.",
+    "classes": "Spațiile claselor nu apar aici: le văd doar elevii și profesorul, la Te-ai alăturat."
   }
 }

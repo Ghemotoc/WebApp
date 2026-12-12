@@ -15,7 +15,7 @@
 import { type Browser } from '@playwright/test';
 import { expect, test } from './support/test';
 
-import { goToLastNewStoryStep, goToNewStoryStep } from './support/newStoryWizard';
+import { goToLastNewStoryStep, goToNewStoryStep, startNewStory } from './support/newStoryWizard';
 import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser } from './support/personas';
@@ -51,8 +51,8 @@ test.describe('automatic covers (S1-E3-13)', () => {
     browser,
   }) => {
     const page = await openAsWriter(browser, '/write/new');
-    // The cover is the wizard's third step (CALM-9, board D02); the basics need a title first.
-    await page.getByRole('textbox', { name: 'Title' }).fill('Scurt');
+    // The cover is step 3 (NEWLOOK-7a, board D02); steps 1 and 2 come first.
+    await startNewStory(page, { title: 'Scurt' });
     await goToNewStoryStep(page, 'Cover');
 
     // The automatic-cover box, with the design the story would get.
@@ -80,9 +80,8 @@ test.describe('automatic covers (S1-E3-13)', () => {
     await expect(rightNow).toBeVisible();
 
     // The title changes nothing: the same design is named after typing a long title.
-    await page.getByRole('button', { name: 'Change The basics' }).click();
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
     await page.getByRole('textbox', { name: 'Title' }).fill(title);
-    await page.getByLabel('Language of the story').fill('Romanian (ro)');
     await goToNewStoryStep(page, 'Cover');
     await expect(
       page.getByText(`Right now: ${namedDesign ?? ''}, picked for you automatically.`),
@@ -93,7 +92,7 @@ test.describe('automatic covers (S1-E3-13)', () => {
     await goToLastNewStoryStep(page);
     // Every story needs a rating and an AI answer before it saves (S1-E3-06).
     await page.getByRole('radio', { name: 'All ages', exact: true }).click();
-    await page.getByRole('radio', { name: 'No AI', exact: true }).click();
+    await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
     await page.getByRole('button', { name: 'Create and write chapter one' }).click();
     await expect(page).toHaveURL(/\/c\/[a-z0-9]{8}$/);
     await page.goto('/write');

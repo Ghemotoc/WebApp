@@ -5,8 +5,9 @@
  * What it proves:
  * - Settings › Profile offers the seven colours as one radio group, starting on the saved colour;
  *   arrow keys move between them;
- * - "Save colour" keeps the pick on the profile, says so, and the circle on the person's own
- *   profile page takes the new colour;
+ * - "Save colour" keeps the pick on the profile, says so, and the person's circle in the top bar
+ *   takes the new colour (the profile's band draws the initial on white since NEWLOOK-6, board
+ *   C04);
  * - "Build an avatar instead" brings the avatar builder into view;
  * - the section passes axe and doesn't scroll sideways at 390, 768 and 1440 px, light and night.
  * Test data: the seed persona teacher (no drawn avatar); the colour is set back to plum afterwards
@@ -77,9 +78,9 @@ test.describe('the circle colour (G11a, CALM-3)', () => {
     await section.getByRole('button', { name: 'Build an avatar instead' }).click();
     await expect(page.getByRole('heading', { name: 'Avatar', exact: true })).toBeInViewport();
 
-    // The profile page's circle takes the colour.
+    // The circle in the top bar takes the colour (the profile's band draws it on white, C04).
     await page.goto('/u/teacher');
-    const bead = page.locator('[data-avatar-bead]').first();
+    const bead = page.getByRole('banner').locator('[data-avatar-bead]').first();
     await expect
       .poll(() => bead.evaluate((element) => getComputedStyle(element).getPropertyValue('--bead')))
       .toBe(sky);

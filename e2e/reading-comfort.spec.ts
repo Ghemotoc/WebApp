@@ -5,7 +5,8 @@
  * Who runs it: `npm run test:e2e`, and CI after every merge to main (Supabase started first).
  * What it proves:
  * - "You are here" (idea 4): the story page marks the chapter the reader stopped in with
- *   "You are here, 42%" in words, and the mark opens that chapter at the saved place;
+ *   "42%" in its row (board B01) and a link named "You are here, 42% …", which opens that
+ *   chapter at the saved place;
  * - Atkinson Hyperlegible (idea 6): picking it changes the chapter at once, and the font comes
  *   from our own site;
  * - Night by the clock (idea 7): the reader sets both times themselves (the fields start empty),
@@ -123,11 +124,14 @@ test.describe('reading place and comfort (IDEAS-1 part a)', () => {
     // Step 1: a place 42% through chapter 2, saved earlier on another device.
     savePlace();
     const page = await openAs(browser, `/s/${storySlug}`);
-    // Step 2: the mark sits beside chapter 2, in words, and only there.
+    // Step 2: the mark sits on chapter 2 only. Board B01 (NEWLOOK-5a): the row's title is the
+    // link back to the place, named in words for screen readers, and the right column shows how
+    // far ("42%", the board's "93%").
     const mark = page.getByRole('link', { name: /You are here, 42% through chapter 2/ });
     await expect(mark).toBeVisible();
-    await expect(mark).toHaveText('You are here, 42%');
-    await expect(page.getByText(/You are here/)).toHaveCount(1);
+    await expect(mark).toHaveText('A doua oră');
+    await expect(page.getByRole('listitem').filter({ has: mark })).toContainText('42%');
+    await expect(page.getByRole('link', { name: /You are here/ })).toHaveCount(1);
     // Step 3: it opens chapter 2 at the place, not the top, and the address loses "#resume".
     await mark.click();
     await expect(page.getByRole('heading', { level: 1, name: 'A doua oră' })).toBeVisible();
@@ -165,7 +169,7 @@ test.describe('reading place and comfort (IDEAS-1 part a)', () => {
   test('the reader sets Night by the clock themselves, with no preset hours', async ({
     browser,
   }) => {
-    // Saved earlier: Atkinson Hyperlegible, so the panel shows when the saved copy has arrived.
+    // Saved earlier: Atkinson Hyperlegible, so the bar shows when the saved copy has arrived.
     saveSettings(`'white', false, null, null`);
     runSql(
       `update public.reading_settings set font = 'atkinson_hyperlegible' where user_id = '${readerId}';`,
@@ -173,7 +177,7 @@ test.describe('reading place and comfort (IDEAS-1 part a)', () => {
     const page = await openAs(browser, firstChapter);
     await page.getByRole('button', { name: 'Reading settings' }).click();
     await expect(page.getByRole('radio', { name: 'Atkinson', exact: true })).toBeChecked();
-    await page.getByText('More options').click();
+    await page.getByRole('button', { name: 'More options' }).click();
     // click(), then wait: the box is drawn from the cached settings, which update a moment later.
     await page.getByLabel('Night by the clock').click();
     await expect(page.getByLabel('Night by the clock')).toBeChecked();
@@ -217,10 +221,8 @@ test.describe('reading place and comfort (IDEAS-1 part a)', () => {
     ).toBe('sepia');
     // The next chapter opens in Night again.
     await page.keyboard.press('Escape');
-    await page
-      .getByRole('link', { name: /Next chapter/ })
-      .first()
-      .click();
+    // Board B02 (NEWLOOK-5b): the chapter's end says "Next: chapter 2".
+    await page.getByRole('link', { name: 'Next: chapter 2' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'A doua oră' })).toBeVisible();
     await expect(pageBox(page)).toHaveAttribute('data-theme', 'night');
   });
@@ -256,7 +258,7 @@ test.describe('reading place and comfort (IDEAS-1 part a)', () => {
   });
 
   for (const view of everyView([firstChapter])) {
-    test(`axe: the open panel at ${view.width} px, ${view.theme}, ${view.language}`, async ({
+    test(`axe: the open settings bar at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       page,
     }) => {
       runSql(`update public.profiles set locale = '${view.language}' where handle = 'editor';`);
@@ -266,7 +268,7 @@ test.describe('reading place and comfort (IDEAS-1 part a)', () => {
         const button = view.language === 'ro' ? 'Setări de citire' : 'Reading settings';
         await opened.getByRole('button', { name: button }).click();
         const more = view.language === 'ro' ? 'Mai multe opțiuni' : 'More options';
-        await opened.getByText(more).click();
+        await opened.getByRole('button', { name: more }).click();
         await expect(opened.locator('#reading-night-from')).toBeVisible();
       });
     });

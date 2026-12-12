@@ -56,11 +56,13 @@ export function NewThreadButtons(props: NewThreadButtonsProps) {
         >
           {isPreviewing ? t('reply.previewHide') : t('reply.preview')}
         </Button>
-        {/* CALM-9b (board F04): Cancel is a text button after the other two. */}
-        <Button variant="text" onClick={cancel}>
+        {/* NEWLOOK-9b (board F04): Cancel is a quiet button after the other two. */}
+        <Button variant="secondary" onClick={cancel}>
           {t('newThread.cancel')}
         </Button>
       </ButtonRow>
+      {/* Board F04: the words are kept on this device until posted (useThreadDraft). */}
+      <p className="m-0 type-meta text-ink-muted">{t('newThread.draftNote')}</p>
       <LeaveThreadDialog isOpen={isLeaving} onClose={() => setIsLeaving(false)} onLeave={onLeave} />
     </>
   );

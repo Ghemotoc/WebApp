@@ -28,7 +28,13 @@
       "more": "More contests",
       "emptyHeading": "Contests",
       "empty": "No contest is open right now. New ones show here.",
-      "moreEmpty": "No other contests open right now."
+      "moreEmpty": "No other contests open right now.",
+      "andResults": "Contests and results",
+      "ourContest": "{{productName}} contest",
+      "sponsoredBy": "sponsored by {{sponsor}}",
+      "classTitle": "{{className}}: {{contestName}}",
+      "classContest": "Class contest",
+      "classOnly": "only the class sees it"
     },
     "prompt": {
       "eyebrow": "Prompt of the week",
@@ -44,7 +50,18 @@
       "another": "Another prompt",
       "writingFrom": "Writing from this prompt",
       "loadFailed": "We couldn’t load the writing prompt. Check the connection and try again.",
-      "empty": "A new prompt shows here soon."
+      "empty": "A new prompt shows here soon.",
+      "bestThree": "the best three go on Prompt picks",
+      "bestThreeFirst": "The best three go on Prompt picks"
+    },
+    "promptPicks": {
+      "heading": "Prompt picks",
+      "likes_one": "{{formatted}} like",
+      "likes_few": "{{formatted}} likes",
+      "likes_other": "{{formatted}} likes",
+      "reads_one": "{{formatted}} read",
+      "reads_few": "{{formatted}} reads",
+      "reads_other": "{{formatted}} reads"
     },
     "guides": {
       "eyebrow": "Writing guides",
@@ -60,15 +77,15 @@
     "tools": {
       "eyebrow": "Tools",
       "atlasTitle": "Story Atlas",
-      "atlasLine": "Plan characters, places and the storyline",
-      "writeTitle": "Writing",
-      "writeLine": "Stories, drafts and statistics",
+      "atlasLine": "Characters, places and the storyline",
+      "goalsTitle": "Word goals",
+      "goalsLine": "Daily and monthly targets",
       "downloadTitle": "Export",
       "downloadLine": "PDF and EPUB of a story",
       "heading": "Tools for the next chapter",
       "guidesLink": "Guides",
       "canvaTitle": "Cover in Canva",
-      "canvaLine": "A blank cover-sized design, back in one click"
+      "canvaLine": "A blank cover-sized design"
     },
     "calls": {
       "eyebrow": "Calls for submissions",
@@ -85,20 +102,80 @@
     },
     "week": {
       "eyebrow": "This week",
-      "chapters": "Chapters posted",
-      "reads": "New reads",
-      "comments": "Comments",
-      "followers": "Followers",
+      "chapters": "chapters posted",
+      "reads": "new reads",
+      "comments": "notes",
+      "followers": "followers",
       "fewerThanFive": "fewer than 5",
       "seeStatistics": "Every number",
       "loadFailed": "We couldn’t load this week’s numbers. Check the connection and try again.",
-      "chaptersLine": "in the last 7 days"
+      "commentsOnParagraphs": "notes, {{paragraphs}} on paragraphs",
+      "followersInTotal": "followers, {{total}} in total"
     },
     "spotlight": {
-      "eyebrow": "Writer of the week",
-      "staffPick": "Staff pick",
+      "heading": "Writer of the week · staff pick",
+      "works_one": "{{count}} story",
+      "works_few": "{{count}} stories",
+      "works_other": "{{count}} stories",
+      "categoryWorks_one": "{{category}} · {{count}} story",
+      "categoryWorks_few": "{{category}} · {{count}} stories",
+      "categoryWorks_other": "{{category}} · {{count}} stories",
+      "interview": "Read the interview",
+      "interviewLabel": "Read the interview with {{name}}",
+      "categories": {
+        "fiction": "Fiction",
+        "poetry": "Poetry",
+        "nonfiction_essays": "Non-fiction",
+        "plays": "Plays"
+      },
       "loadFailed": "We couldn’t load the writer of the week. Check the connection and try again.",
       "empty": "No writer of the week yet. Staff pick one each week."
+    },
+    "writingDays": {
+      "heading": "Writing days",
+      "homeHeading": "This week",
+      "changeTarget": "Change target",
+      "ofTargetThisWeek": "{{count}} of {{target}} writing days this week",
+      "noTargetThisWeek_one": "{{count}} writing day this week",
+      "noTargetThisWeek_few": "{{count}} writing days this week",
+      "noTargetThisWeek_other": "{{count}} writing days this week",
+      "ofTarget": "{{count}} of {{target}} writing days",
+      "noTarget_one": "{{count}} writing day",
+      "noTarget_few": "{{count}} writing days",
+      "noTarget_other": "{{count}} writing days",
+      "stripLabel": "Writing days this week",
+      "day": {
+        "wrote": "{{weekday}}, wrote",
+        "today": "{{weekday}}, today",
+        "rest": "{{weekday}}, rest day"
+      },
+      "missedDay": "A missed day costs nothing.",
+      "homeNote": "The target comes from Settings. A missed day costs nothing.",
+      "streak_one": "{{count}}-day streak, with two rest days a week",
+      "streak_few": "{{count}}-day streak, with two rest days a week",
+      "streak_other": "{{count}}-day streak, with two rest days a week",
+      "lastStreak_one": "Last streak: {{count}} day",
+      "lastStreak_few": "Last streak: {{count}} days",
+      "lastStreak_other": "Last streak: {{count}} days",
+      "monthHeading": "Writing month",
+      "closesIn_one": "closes in {{count}} day",
+      "closesIn_few": "closes in {{count}} days",
+      "closesIn_other": "closes in {{count}} days",
+      "closesToday": "closes today",
+      "wordsOfGoal": "{{words}} of {{goal}} words",
+      "monthLine": "{{words}} of {{goal}} words · {{percent}}% of the goal",
+      "loadFailed": "The writing days could not be loaded. Check the connection and try again."
+    },
+    "milestones": {
+      "heading": "Milestones this month",
+      "names": {
+        "first_5000": "First 5,000 words",
+        "notes_10": "10 notes on one chapter",
+        "contest_entry": "First contest entry",
+        "goal": "{{words}} words"
+      },
+      "next": "next",
+      "note": "Text marks only, no badges to collect."
     },
     "invitation": {
       "eyebrow": "Invitation",
@@ -114,42 +191,6 @@
       "withdraw": "Take the card down",
       "agreeAfterAll": "Agree after all",
       "failed": "We couldn’t save the answer. Try again."
-    },
-    "month": {
-      "eyebrow": "Words written this month",
-      "ofGoal": "of {{goal}} words",
-      "progressLabel": "{{percent}}% of {{goal}} words this month",
-      "streak_one": "{{count}}-day streak",
-      "streak_few": "{{count}}-day streak",
-      "streak_other": "{{count}}-day streak",
-      "noStreak": "No streak yet",
-      "words_one": "{{formatted}} word",
-      "words_few": "{{formatted}} words",
-      "words_other": "{{formatted}} words",
-      "badgesHeading": "Badges this month",
-      "badges": {
-        "streak_5": "5-day streak",
-        "first_5000": "First 5,000",
-        "comments_10": "10 comments",
-        "contest_entry": "Contest entry",
-        "words_15000": "15,000 words"
-      },
-      "earned": "Earned",
-      "notYet": "Not yet",
-      "note": "Counted from saves in the editor. Nobody else sees this.",
-      "loadFailed": "We couldn’t load the writing month. Check the connection and try again.",
-      "daysInRow_one": "{{count}} day in a row",
-      "daysInRow_few": "{{count}} days in a row",
-      "daysInRow_other": "{{count}} days in a row",
-      "pace_one": "{{formatted}} word a day keeps you on track",
-      "pace_few": "{{formatted}} words a day keep you on track",
-      "pace_other": "{{formatted}} words a day keep you on track",
-      "goalReached": "Goal reached this month",
-      "barLabel": "{{percent}}% of the writing month goal",
-      "wordsOfGoal": "{{words}} of {{goal}} words",
-      "percentOfGoal": "{{percent}}% of the goal",
-      "heading": "Writing month · day {{day}}",
-      "seeBoard": "See the writing month board"
     },
     "path": {
       "eyebrow": "Learning path",
@@ -201,73 +242,139 @@
       "withdraw": "Take the comment down"
     },
     "home": {
-      "welcomeLead": "Welcome back,",
-      "welcomeName": "{{name}}.",
-      "welcomeNoName": "Welcome back.",
-      "waiting": "Chapter {{number}} of {{story}} is waiting for you.",
-      "waitingNamed": "{{kind}} of {{story}} is waiting for you.",
-      "contestsClosing_one": "{{count}} contest closes this month.",
-      "contestsClosing_few": "{{count}} contests close this month.",
-      "contestsClosing_other": "{{count}} contests close this month.",
-      "fresh": "A story, a poem or an essay. Nobody sees it until you publish.",
-      "keepWriting": "Keep writing chapter {{number}}",
-      "keepWritingNamed": "Keep writing {{kindInSentence}}",
-      "newStory": "Start a new story",
-      "activity": {
-        "label": "This week",
-        "comments_one": "{{count}} new comment on chapters",
-        "comments_few": "{{count}} new comments on chapters",
-        "comments_other": "{{count}} new comments on chapters",
-        "followers_one": "{{count}} new follower this week",
-        "followers_few": "{{count}} new followers this week",
-        "followers_other": "{{count}} new followers this week",
-        "newChapter": "{{name}} posted a new chapter"
+      "sideLabel": "Writing and reading",
+      "greeting": {
+        "morning": "Good morning, {{name}}.",
+        "morningNoName": "Good morning.",
+        "afternoon": "Good afternoon, {{name}}.",
+        "afternoonNoName": "Good afternoon.",
+        "evening": "Good evening, {{name}}.",
+        "eveningNoName": "Good evening.",
+        "answered_one": "{{count}} reader answered.",
+        "answered_few": "{{count}} readers answered.",
+        "answered_other": "{{count}} readers answered.",
+        "birthdayMonth": "Happy birthday month, {{name}}!",
+        "anniversary": "Happy {{productName}} anniversary, {{name}}!"
+      },
+      "newChapter": {
+        "eyebrowNew": "New chapter from {{writer}}",
+        "progress": "{{percent}}% read",
+        "finish": "Finish chapter {{number}}",
+        "finishNamed": "Finish {{kindInSentence}}",
+        "start": "Start chapter {{number}}",
+        "startNamed": "Start {{kindInSentence}}",
+        "continue": "Continue chapter {{number}}",
+        "continueNamed": "Continue {{kindInSentence}}",
+        "storyPage": "Story page",
+        "storyPageLabel": "Story page: {{title}}"
+      },
+      "saying": {
+        "heading": "What people are saying",
+        "view_one": "View {{count}}",
+        "view_few": "View {{count}}",
+        "view_other": "View {{count}}",
+        "quote": "“{{words}}”",
+        "answer": "Answer {{name}}"
+      },
+      "since": {
+        "heading": "Since the last visit",
+        "notifications": "Notifications",
+        "comments_one": "{{count}} new comment",
+        "comments_few": "{{count}} new comments",
+        "comments_other": "{{count}} new comments",
+        "commentsRest": "on chapters",
+        "followers_one": "{{count}} new follower",
+        "followers_few": "{{count}} new followers",
+        "followers_other": "{{count}} new followers",
+        "followersRest": "this week",
+        "newChapterRest": "posted a new chapter"
+      },
+      "writing": {
+        "eyebrow": "Writing",
+        "title": "{{story}}, chapter {{number}}",
+        "titleNamed": "{{story}}, {{kindInSentence}}",
+        "words_one": "Draft · {{words}} word",
+        "words_few": "Draft · {{words}} words",
+        "words_other": "Draft · {{words}} words",
+        "readersWaiting_one": "{{readers}} reader waiting",
+        "readersWaiting_few": "{{readers}} readers waiting",
+        "readersWaiting_other": "{{readers}} readers waiting",
+        "readersWaitingFew": "fewer than 5 readers waiting",
+        "keepWriting": "Keep writing",
+        "noneHeading": "Nothing in progress",
+        "none": "A story, a poem or an essay. Nobody sees it until it is published.",
+        "newStory": "Start a story",
+        "also": "Also in drafts:",
+        "and": "and",
+        "stateScheduled": "scheduled",
+        "stateDraft": "not published yet",
+        "state": {
+          "public": "public",
+          "unlisted": "unlisted",
+          "private": "private"
+        }
+      },
+      "sideContinue": {
+        "library": "Library",
+        "place": "Ch {{number}} of {{total}}",
+        "placeNumberOnly": "Ch {{number}}",
+        "placeNamed": "{{kind}}",
+        "label": "{{title}}, {{place}}"
+      },
+      "hubCard": {
+        "heading": "Writers’ hub",
+        "open": "Open",
+        "closesToday": "closes today",
+        "closesIn_one": "closes in {{count}} day",
+        "closesIn_few": "closes in {{count}} days",
+        "closesIn_other": "closes in {{count}} days"
       }
     },
     "continue": {
       "heading": "Continue reading",
-      "openLibrary": "Open library",
       "place": "{{writer}} · chapter {{number}} of {{total}}",
-      "continue": "Continue",
       "continueLabel": "Continue reading {{title}}",
       "placeNumberOnly": "{{writer}} · chapter {{number}}",
       "placeNamed": "{{writer}} · {{kindInSentence}}"
-    },
-    "drafts": {
-      "heading": "Drafts",
-      "write": "Write",
-      "draft": "Draft",
-      "scheduled": "Scheduled",
-      "private": "Private",
-      "unlisted": "Unlisted",
-      "public": "Public",
-      "editedWhen": "edited {{when}}",
-      "chapters_one": "{{count}} chapter",
-      "chapters_few": "{{count}} chapters",
-      "chapters_other": "{{count}} chapters",
-      "none": "Nothing in progress. A new story starts from Write.",
-      "loadFailed": "We couldn’t load the drafts. Check the connection and try again."
     },
     "following": {
       "heading": "New from writers you follow",
       "read": "Read"
     },
     "talk": {
-      "heading": "Talk about stories",
+      "heading": "Talk this week",
       "together": "Together",
-      "newPosts_one": "{{count}} new post",
-      "newPosts_few": "{{count}} new posts",
-      "newPosts_other": "{{count}} new posts",
       "empty": "Nothing new in Together since the last visit.",
-      "loadFailed": "We couldn’t load Together. Check the connection and try again."
+      "loadFailed": "We couldn’t load Together. Check the connection and try again.",
+      "meta_one": "{{forum}} · {{count}} new post",
+      "meta_few": "{{forum}} · {{count}} new posts",
+      "meta_other": "{{forum}} · {{count}} new posts"
     },
     "homeDocumentTitle": "Home · {{productName}}",
     "writersHub": {
       "place": "Writers’ hub",
       "titleFirst": "Everything for the",
       "titleSecond": "next chapter.",
-      "intro": "Open contests, this week’s prompt, guides and live sessions.",
-      "startWriting": "Start writing"
+      "sideLabel": "Writing tools"
+    },
+    "contestsPage": {
+      "documentTitle": "Contests and results · {{productName}}",
+      "backToHub": "Back to the Writers’ hub",
+      "intro": "Contests open for entries, the ones in classes and the results so far. Each contest’s page has its rules and every placing.",
+      "signedOut": "Log in to see the contests open for entries.",
+      "openHeading": "Open for entries",
+      "classesHeading": "In classes",
+      "resultsHeading": "Results",
+      "resultsOn": "Results on {{day}}",
+      "winner": "Winner: {{name}}",
+      "resultsEmpty": "No results yet. Finished contests show here once the judges publish them.",
+      "resultsLoadFailed": "We couldn’t load the results. Check the connection and try again."
+    },
+    "readingGoal": {
+      "progress_one": "{{done}} of {{count}} story this month",
+      "progress_few": "{{done}} of {{count}} stories this month",
+      "progress_other": "{{done}} of {{count}} stories this month",
+      "note": "Reading goal · only you see it"
     }
   },
   "hubStaff": {
@@ -301,6 +408,23 @@
       "empty": "No prompt yet. The hub shows the card once the first one starts.",
       "listLabel": "Writing prompts, newest first",
       "refused": "Fill in both texts, up to 300 characters each, and the start day."
+    },
+    "promptPicks": {
+      "heading": "Prompt picks",
+      "intro": "Up to three stories written from a prompt, shown on the Writers’ hub under the prompt of the week. The suggestions put the most liked first; reads break ties. Nothing shows while no picks are published.",
+      "switchLabel": "Show Prompt picks on the Writers’ hub",
+      "shown": "Shown",
+      "hidden": "Hidden",
+      "promptLabel": "Prompt",
+      "noPrompts": "No prompts yet. Add one above first.",
+      "noStories": "No published story open to everyone comes from this prompt yet.",
+      "suggestionsLabel": "Stories from this prompt",
+      "storyLine": "{{writer}} · {{likes}} likes · {{reads}} reads",
+      "place": "place {{place}}",
+      "reasonLabel": "Reason for the change",
+      "reasonMissing": "Say why, for the audit log.",
+      "publish": "Publish picks",
+      "takeDown": "Take the picks down"
     },
     "calls": {
       "heading": "Calls for submissions",
@@ -340,7 +464,13 @@
       "empty": "No pick yet. The hub shows the card once a writer agrees.",
       "listLabel": "Writer of the week picks, newest first",
       "refused": "Check the username, that the writer is an adult with an active account, and both lines (up to 300 characters).",
-      "dayTaken": "Another pick already starts on that day. Pick a different day."
+      "dayTaken": "Another pick already starts on that day. Pick a different day.",
+      "interviewLabel": "Interview link",
+      "interviewHint": "Optional. An https address; the hub shows “Read the interview” under the line. Leave empty to take it off.",
+      "interviewSave": "Save link",
+      "interviewSaveNamed": "Save the interview link for {{name}}",
+      "interviewSaved": "Interview link saved.",
+      "badLink": "The link must start with https:// and be at most 500 characters."
     },
     "path": {
       "heading": "Learning path",
@@ -375,6 +505,18 @@
       "empty": "No session yet. The hub shows the list once the first one is added.",
       "listLabel": "Live sessions, latest start first",
       "refused": "Fill in the titles (up to 120 characters), where it happens (up to 80) and the start. A link must start with https://."
+    },
+    "writingDays": {
+      "heading": "Writing days, milestones and reading goal",
+      "intro": "Writing days show on Home as This week and on the Writers’ hub with the writing month; Milestones this month show on the Writers’ hub; the reading goal shows on Home and in the Library; tips for new members show on Home for the first two weeks and beside what they explain. Each member’s numbers stay private: staff never see them.",
+      "switches": {
+        "writing_days": "Show writing days and the writing month",
+        "writing_milestones": "Show Milestones this month",
+        "reading_goal": "Show the reading goal",
+        "member_tips": "Show tips for new members"
+      },
+      "shown": "Shown",
+      "hidden": "Hidden"
     }
   },
   "resources": {

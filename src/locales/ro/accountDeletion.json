@@ -1,36 +1,27 @@
 {
   "settings": {
     "heading": "Șterge contul",
-    "intro_one": "Contul tău se închide imediat. Îl ștergem definitiv după {{count}} zi. Poți anula dacă te conectezi până atunci.",
-    "intro_few": "Contul tău se închide imediat. Îl ștergem definitiv după {{count}} zile. Poți anula dacă te conectezi până atunci.",
-    "intro_other": "Contul tău se închide imediat. Îl ștergem definitiv după {{count}} de zile. Poți anula dacă te conectezi până atunci.",
-    "storiesLine": "Poveștile și capitolele tale se șterg odată cu contul.",
-    "downloadFirstBefore": "Poate vrei să",
-    "downloadFirstLink": "descarci mai întâi datele",
-    "downloadFirstAfter": ".",
+    "intro_one": "Contul se închide imediat și se șterge definitiv după {{count}} zi. Dacă te conectezi până atunci, ștergerea se anulează.",
+    "intro_few": "Contul se închide imediat și se șterge definitiv după {{count}} zile. Dacă te conectezi până atunci, ștergerea se anulează.",
+    "intro_other": "Contul se închide imediat și se șterge definitiv după {{count}} de zile. Dacă te conectezi până atunci, ștergerea se anulează.",
     "start": "Șterge contul",
-    "webRoute": "Nu ai aplicația? Îți poți șterge contul și pe site-ul nostru, la {{address}}.",
-    "loadFailed": "Nu am putut verifica contul tău. Reîncarcă pagina ca să încerci din nou."
+    "loadFailed": "Nu am putut verifica contul tău. Reîncarcă pagina ca să încerci din nou.",
+    "deleteLabel": "Șterge contul",
+    "deleteHint": "Poveștile, capitolele și comentariile se șterg odată cu el.",
+    "staysLabel": "Ce rămâne",
+    "staysHint": "Postările din forum, sub „Cont șters”, fără profil. Raportările și deciziile de moderare, cât cere legea, fără profil."
   },
   "confirm": {
     "heading": "Ștergi contul?",
-    "body": "Contul tău se închide acum și nimeni nu-ți mai poate vedea profilul. Îl ștergem definitiv pe {{date}}. Dacă te răzgândești, conectează-te până atunci și anulează.",
-    "consequencesLabel": "Ce se întâmplă",
-    "consequences": {
-      "content": "Poveștile, capitolele, ciornele, comentariile și mesajele tale se șterg.",
-      "legalCase": "Dacă ceva ce ai postat face parte dintr-un caz legal deschis, păstrăm doar acel lucru până se încheie cazul.",
-      "records": "Raportările și deciziile de moderare despre contul tău se păstrează cât spune programul nostru de păstrare a datelor, fără profilul tău."
-    },
-    "downloadFirst": "Descarcă mai întâi datele",
+    "body": "Contul se închide acum și se șterge definitiv pe {{date}}. Dacă te conectezi până atunci, ștergerea se anulează.",
     "logInAgainLabel": "Conectează-te din nou ca să confirmi",
     "logInAgainHint": "Așa nimeni altcineva nu-ți poate șterge contul pe un dispozitiv unde ai rămas conectat.",
     "otherWays": "Conectează-te din nou cu",
     "passwordLabel": "Sau cu parola",
     "passwordButton": "Conectează-te",
     "passkey": "Folosește o cheie de acces",
-    "confirmed": "Te-ai conectat din nou. Acum îți poți șterge contul.",
+    "confirmed": "Te-ai conectat din nou.",
     "keep": "Păstrez contul",
-    "delete": "Șterge contul",
     "failures": {
       "wrongPassword": "Parola nu e corectă. Încearcă din nou.",
       "cancelled": "Fereastra pentru cheia de acces s-a închis. Încearcă din nou când ești gata.",
@@ -38,34 +29,67 @@
       "signInAgain": "Te-ai conectat acum ceva timp. Conectează-te din nou ca să confirmi.",
       "staffAccount": "Acesta e un cont de echipă. Cere unui proprietar să-ți scoată mai întâi rolul din echipă.",
       "deleteFailed": "Nu am putut șterge contul. Încearcă din nou peste un minut."
-    }
+    },
+    "forumPosts": "Postările din forum rămân sub „Cont șters”, fără profil.",
+    "typeLabel": "Scrie {{handle}} ca să confirmi",
+    "typeMissing": "Scrie întâi {{handle}} ca să confirmi.",
+    "typeWrong": "Nu e {{handle}}. Scrie numele de utilizator exact.",
+    "close": "Închide",
+    "delete_one": "Șterge în {{count}} zi",
+    "delete_few": "Șterge în {{count}} zile",
+    "delete_other": "Șterge în {{count}} de zile"
   },
   "closing": {
     "heading": "Contul se închide",
-    "body": "Îl ștergem definitiv pe {{date}}. Până atunci, nimeni nu-ți poate vedea profilul, poveștile sau comentariile.",
-    "changeMind": "Te-ai răzgândit? Păstrează-ți contul și totul revine cum era.",
     "keep": "Păstrez contul",
     "logOut": "Deconectează-te",
     "keepFailed": "Nu am putut păstra contul. Încearcă din nou peste un minut.",
     "kept": "Bine ai revenit. Contul e din nou deschis.",
-    "unusedBody": "Am închis contul pentru că nimeni nu s-a mai conectat de 5 ani. Îl ștergem definitiv pe {{date}}.",
     "unusedChoices": "Mai jos poți descărca o copie a datelor. Descărcarea nu păstrează contul. Ca să-l păstrezi, alege Păstrez contul sau mergi mai departe pe orice altă pagină. După ce contul este șters, poveștile și Atlasul lor rămân 5 ani într-o arhivă privată; un cont nou cu aceeași adresă de email le poate aduce înapoi din Setări.",
-    "keeping": "Redeschidem contul…"
+    "keeping": "Redeschidem contul…",
+    "title": "Se închide.",
+    "lead": "Contul e închis. Dacă te conectezi până pe {{date}}, îl poți păstra.",
+    "unusedLead": "Nimeni nu s-a mai conectat de 5 ani, așa că contul e închis. Dacă te conectezi până pe {{date}}, îl poți păstra.",
+    "notes": {
+      "daysTitle_one": "{{count}} zi",
+      "daysTitle_few": "{{count}} zile",
+      "daysTitle_other": "{{count}} de zile",
+      "daysText": "Apoi totul se șterge definitiv.",
+      "mindTitle": "Te-ai răzgândit?",
+      "mindText": "Păstrează contul: nu se pierde nimic."
+    },
+    "stateTitle": "Se șterge definitiv pe {{date}}",
+    "stateText": "Până atunci nimeni nu poate vedea profilul, poveștile sau comentariile. Dacă păstrezi contul, totul revine cum era."
   },
   "page": {
-    "heading": "Șterge contul",
-    "intro": "Îți poți șterge contul aici, pe site, fără aplicație.",
+    "heading": "Șterge un cont",
     "stepsLabel": "Cum",
+    "logIn": "Conectează-te",
+    "noAccess": "Nu te poți conecta? Scrie la {{email}}.",
+    "title": "Șterge contul",
+    "titleLine1": "Șterge",
+    "titleLine2": "un cont.",
+    "lead": "Ștergerea merge aici, pe site, fără aplicație. Poveștile se pot descărca înainte.",
+    "notes": {
+      "storiesTitle": "Întâi poveștile?",
+      "storiesText": "Descarcă-le din Setări, la Date și descărcări.",
+      "daysTitle_one": "{{count}} zi de gândire",
+      "daysTitle_few": "{{count}} zile de gândire",
+      "daysTitle_other": "{{count}} de zile de gândire",
+      "daysText_one": "Șterge în {{count}} zi lasă {{count}} zi pentru răzgândire.",
+      "daysText_few": "Șterge în {{count}} zile lasă {{count}} zile pentru răzgândire.",
+      "daysText_other": "Șterge în {{count}} de zile lasă {{count}} de zile pentru răzgândire.",
+      "staysTitle": "Ce rămâne",
+      "staysText": "Postările din forum, sub „Cont șters”, fără profil."
+    },
     "steps": {
       "logIn": "Conectează-te.",
-      "open": "Deschide Setări › Șterge contul.",
-      "confirm": "Conectează-te din nou ca să confirmi, apoi alege Șterge contul."
-    },
-    "after_one": "Contul tău se închide imediat și îl ștergem definitiv după {{count}} zi. Până atunci, te poți conecta și poți anula.",
-    "after_few": "Contul tău se închide imediat și îl ștergem definitiv după {{count}} zile. Până atunci, te poți conecta și poți anula.",
-    "after_other": "Contul tău se închide imediat și îl ștergem definitiv după {{count}} de zile. Până atunci, te poți conecta și poți anula.",
-    "logIn": "Conectează-te",
-    "noAccess": "Nu te poți conecta? Scrie-ne la {{email}} și te ajutăm.",
-    "title": "Șterge contul"
+      "openBold": "Deschide Setări, apoi Cont.",
+      "openRest": "Șterge contul e ultima casetă.",
+      "confirmBold": "Scrie numele de utilizator ca să confirmi,",
+      "confirmRest_one": "apoi alege Șterge în {{count}} zi.",
+      "confirmRest_few": "apoi alege Șterge în {{count}} zile.",
+      "confirmRest_other": "apoi alege Șterge în {{count}} de zile."
+    }
   }
 }

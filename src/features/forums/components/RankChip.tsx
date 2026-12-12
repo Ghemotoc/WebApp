@@ -6,8 +6,8 @@
  * icon and only the rank's name, never "Rank: …"; hovering says "Writing rank, from published
  * chapters and words", and screen readers hear "Writing rank:" first, so the badge never reads as
  * a bare word. The same badge on profiles, forum posts, story cards and notifications.
- * Who uses it: ProfileRankChip, ForumPostCard, the story cards (ListedStoryCard, IDEAS-3a) and
- *   NotificationRow. It calls nothing; the rank comes in as a prop.
+ * Who uses it: ForumPostCard, the story cards (ListedStoryCard, IDEAS-3a) and
+ *   the Inbox's note rows (NotificationRow's RowWords). It calls nothing; the rank comes in as a prop.
  */
 import { Badge } from '@/components/ui/Badge';
 

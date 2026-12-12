@@ -10,13 +10,13 @@
  * "Email me a log-in link instead" swaps both fields for a short note.
  * Who uses it: SignUpForm.
  */
-import { useTranslation } from 'react-i18next';
 
 import { CheckIcon } from '@/components/icons/CheckIcon';
 import { Button } from '@/components/ui/Button';
 import type { SignUpMethod } from '@/schemas/signUp';
 import { PasswordInput } from './PasswordInput';
 import { PasswordStrengthMeter } from './PasswordStrengthMeter';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** What the fields need from the form. */
 interface PasswordFieldsProps {
@@ -39,7 +39,7 @@ function MatchLine({
   password,
   confirmPassword,
 }: Pick<PasswordFieldsProps, 'password' | 'confirmPassword'>) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const isMatch = confirmPassword !== '' && confirmPassword === password;
   return (
     <p
@@ -59,7 +59,7 @@ function MatchLine({
  * @returns the fields and the switch between a password and an emailed link
  */
 export function PasswordFields(props: PasswordFieldsProps) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   if (props.method === 'link') {
     return (
       <div className="flex flex-col gap-1">

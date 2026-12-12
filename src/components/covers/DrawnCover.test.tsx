@@ -79,6 +79,30 @@ describe('DrawnCover', () => {
     expect(container.querySelector('.cover-glyph')).toHaveTextContent('Ș');
   });
 
+  it('draws the initial faint, as on board Q01: 32% on a dark cover, 14% on a light one', () => {
+    const dark = render(
+      <DrawnCover
+        title="Moth Summer"
+        choice={{ ...defaultChoiceFor('blue'), style: 'initial' }}
+        size="card"
+      />,
+    );
+    const darkCover = dark.container.querySelector<HTMLElement>('[style*="--cover-glyph-opacity"]');
+    expect(darkCover?.style.getPropertyValue('--cover-glyph-opacity')).toBe('0.32');
+    dark.unmount();
+    const light = render(
+      <DrawnCover
+        title="Moth Summer"
+        choice={{ ...defaultChoiceFor('pink'), style: 'initial' }}
+        size="card"
+      />,
+    );
+    const lightCover = light.container.querySelector<HTMLElement>(
+      '[style*="--cover-glyph-opacity"]',
+    );
+    expect(lightCover?.style.getPropertyValue('--cover-glyph-opacity')).toBe('0.14');
+  });
+
   it('draws every design in every look and hides the artwork from screen readers', () => {
     for (const design of coverDesigns) {
       for (const style of styles) {
@@ -99,8 +123,8 @@ describe('DrawnCover', () => {
     }
   });
 
-  it('draws a classic artwork backdrop behind the label, hidden from screen readers', () => {
-    // Robert, 26 Nov 2026: The Raven, Luceafărul and Goblin Market keep their artwork.
+  it('draws a painted classic saved before the move as a plain cover, with no picture', () => {
+    // Robert, 4 Dec 2026, 21:13 UTC: the three painted classics lose their artwork (NEWLOOK-1b).
     const { container } = render(
       <DrawnCover
         title="The Raven"
@@ -109,13 +133,25 @@ describe('DrawnCover', () => {
         size="card"
       />,
     );
-    const backdrop = container.querySelector('img');
-    expect(backdrop).toHaveAttribute('alt', '');
-    expect(backdrop).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('img')).toBeNull();
     expect(container.querySelector('.cover-label')).toHaveTextContent('The Raven');
   });
 
-  it('draws a solid classic colour as a plain label, with no picture', () => {
+  it('paints an Ink cover through the night-aware token and the other colours as they are', () => {
+    // Board Q01n: Ink turns #3A1547 at night; the token does it, so the cover reads it.
+    const { container, rerender } = render(
+      <DrawnCover title="Moth Summer" choice={defaultChoiceFor('ink')} size="card" />,
+    );
+    const cover = container.querySelector<HTMLElement>('[data-cover-design]');
+    expect(cover?.style.backgroundColor).toBe('var(--cover-ink, #2A0E33)');
+    rerender(<DrawnCover title="Moth Summer" choice={defaultChoiceFor('coral')} size="card" />);
+    expect(container.querySelector<HTMLElement>('[data-cover-design]')?.style.backgroundColor).toBe(
+      'rgb(255, 107, 74)',
+    );
+  });
+
+  it('draws a cover saved in a retired colour in its old colour until the migration moves it', () => {
+    // NEWLOOK-1b, done when 3: seaglass stays #0F766E until the map is applied.
     const { container } = render(
       <DrawnCover title="Ion" choice={defaultChoiceFor('seaglass')} size="card" />,
     );

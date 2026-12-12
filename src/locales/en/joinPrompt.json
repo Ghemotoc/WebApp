@@ -1,0 +1,17 @@
+{
+  "dialog": {
+    "heading": "Keep every story you start",
+    "body": "Save the place in each book and follow writers. Free, in a minute.",
+    "join": "Join free",
+    "orJoinWith": "or join with",
+    "otherWays": "Join another way",
+    "joinWithGoogle": "Join with Google",
+    "joinWithApple": "Join with Apple",
+    "joinWithMicrosoft": "Join with Microsoft",
+    "haveAccount": "Already a member?",
+    "logIn": "Log in",
+    "notNow": "Not now",
+    "covers": "Stories to start",
+    "coverName": "{{title}} by {{writer}}"
+  }
+}

@@ -1,14 +1,15 @@
 /**
- * The story page as drawn on board B01 in a real browser (bundle 2, user story 2.1; Robert pressed
- * "As drawn on the canvas", 24 Nov 2026).
+ * The story page's likes and numbers in a real browser (bundle 2, user story 2.1; the new-look
+ * story page of NEWLOOK-5a, board B01).
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - a member likes the whole story with the Like button between the library and Share, the
- *   numbers line's likes follow, and the like can be taken back;
- * - the numbers line starts with the public reads total, which a visitor sees too;
- * - the facts line starts with the state in bold (Ongoing here), and "Labels from the writer"
- *   has no Status row;
+ * - a member likes the whole story with the Like button under Add to library (until NEWLOOK-5b
+ *   moves it into the reader), the Likes row follows, and the like can be taken back;
+ * - the story numbers list the chapters, the public reads total and the likes, which a visitor
+ *   sees too;
+ * - the facts above the title show the state in a 600-weight box (Ongoing here), and "Labels from
+ *   the writer" has no Status row;
  * - the writer sees no Like on their own story, and a read-only account is told it can't like;
  * - the hero passes axe and doesn't scroll sideways at 390, 768 and 1440 px.
  * Test data: one published chapter on adult_writer's "Stația meteo", opened 12 times; removed
@@ -20,6 +21,7 @@ import { expect, test } from './support/test';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
+import { storyNumber } from './support/storyNumbers';
 
 const adultWriterId = '00000000-0000-4000-8000-000000000001';
 const storyId = '00000000-0000-4000-9000-000000000001';
@@ -68,15 +70,13 @@ test.describe('the story page as drawn on board B01 (bundle 2)', () => {
     browser,
   }) => {
     const page = await openAs(browser, null, storyAddress);
-    const stats = page.getByRole('list', { name: 'Story numbers' });
-    await expect(stats.getByRole('listitem').first()).toHaveText('12 reads');
-    await expect(stats).toContainText('0 likes');
-    const header = page.locator('header').filter({
-      has: page.getByRole('heading', { level: 1, name: 'Stația meteo' }),
-    });
-    const state = header.getByText('Ongoing', { exact: true });
+    await expect(storyNumber(page, 'Chapters')).toHaveText('1');
+    await expect(storyNumber(page, 'Reads')).toHaveText('12');
+    await expect(storyNumber(page, 'Likes')).toHaveText('0');
+    const facts = page.getByRole('list', { name: 'About this story' });
+    const state = facts.getByText('Ongoing', { exact: true });
     await expect(state).toBeVisible();
-    // "Bold" in the design books is Semibold (600), the MetaLine's state weight.
+    // The fact boxes are Inter 600 (kit `.fact`).
     await expect(state).toHaveCSS('font-weight', '600');
     await expect(page.getByRole('button', { name: 'Like', exact: true })).toHaveCount(0);
     const labels = page.getByRole('heading', { name: 'Labels from the writer' }).locator('..');
@@ -88,16 +88,15 @@ test.describe('the story page as drawn on board B01 (bundle 2)', () => {
     browser,
   }) => {
     const page = await openAs(browser, 'teacher', storyAddress);
-    const stats = page.getByRole('list', { name: 'Story numbers' });
     const like = page.getByRole('button', { name: 'Like', exact: true });
     await expect(like).toHaveAttribute('aria-pressed', 'false');
     await like.click();
     const liked = page.getByRole('button', { name: 'Liked', exact: true });
     await expect(liked).toHaveAttribute('aria-pressed', 'true');
-    await expect(stats).toContainText('1 like');
+    await expect(storyNumber(page, 'Likes')).toHaveText('1');
     await liked.click();
     await expect(like).toHaveAttribute('aria-pressed', 'false');
-    await expect(stats).toContainText('0 likes');
+    await expect(storyNumber(page, 'Likes')).toHaveText('0');
     await page.context().close();
   });
 

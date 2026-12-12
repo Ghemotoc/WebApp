@@ -1,16 +1,18 @@
 /**
- * useIsWideReader: whether the window is at least 1280 px wide, where the reader has room for a
- * side column beside the paper (bundle G7d2; board ReaderComments).
+ * useIsWideReader: whether the window is at least 1024 px wide, where the reader has room for a
+ * 360 px panel column beside the text (bundle G7d2; boards B03 and B18, NEWLOOK-5b: the kit's
+ * `.rgrid.two` at 1024 px and `.rgrid.open` from 1280 px).
  *
- * From 1280 px a paragraph's comments open in the side column, so the text keeps its place and
- * the reader sees both at once; below that they open under the paragraph, as before (S1-E6-06).
+ * From 1024 px a paragraph's notes, Contents and Characters open in the right-hand column, so the
+ * text keeps its place and the reader sees both at once; below that they open in the bottom sheet
+ * (S1-E6-06).
  * It follows the browser's own media query, so it changes the moment the window is resized.
  * Who calls it: LazyParagraphThread and ChapterReaderPage. What it calls: window.matchMedia.
  */
 import { useSyncExternalStore } from 'react';
 
-/** At least 1280 px: Tailwind's xl breakpoint, where the reader's side column appears. */
-const WIDE_QUERY = '(min-width: 1280px)';
+/** At least 1024 px: Tailwind's lg breakpoint, where the reader's panel column appears. */
+const WIDE_QUERY = '(min-width: 1024px)';
 
 /**
  * Reads the media query, or null where the browser has none (unit tests, very old browsers), so
@@ -24,7 +26,7 @@ function wideQuery(): MediaQueryList | null {
 }
 
 /**
- * Listens for the window crossing 1280 px.
+ * Listens for the window crossing 1024 px.
  *
  * @param onChange - React's callback to read the value again
  * @returns a function that stops listening
@@ -37,7 +39,7 @@ function subscribe(onChange: () => void): () => void {
 }
 
 /**
- * Whether the window is at least 1280 px wide right now.
+ * Whether the window is at least 1024 px wide right now.
  *
  * @returns true on a wide desktop window
  */

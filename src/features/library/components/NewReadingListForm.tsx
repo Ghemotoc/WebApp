@@ -4,7 +4,7 @@
  *
  * One field and two buttons. The name is checked by the database (one line, 1 to 60 characters,
  * no HTML, not a name the reader already uses); a refusal is said under the field in plain words.
- * Who uses it: ReadingListsCard (the Library) and AddToReadingList (the story page).
+ * Who uses it: LibraryBookshelves (the Library) and AddToReadingList (the story page).
  * What it calls: the onCreate it is given (useReadingListActions().createList).
  */
 import { useEffect, useRef, useState, type FormEvent } from 'react';

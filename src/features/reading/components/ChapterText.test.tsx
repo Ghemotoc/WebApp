@@ -138,6 +138,37 @@ describe('ChapterText', () => {
     expect(container.querySelector('.tmc-poem')).not.toBeNull();
   });
 
+  it('numbers every fifth line of a poem, across stanzas, and starts again after a title', () => {
+    const { container } = render(
+      <I18nextProvider i18n={createI18n('en')}>
+        <ChapterText
+          language="en"
+          isPoem
+          hasLineNumbers
+          markdown={'One\nTwo\nThree\nFour\n\nFive\nSix\n\n### Next\n\nA\nB\nC\nD\nE'}
+        />
+      </I18nextProvider>,
+    );
+    // Board B17: the fifth line carries its number for the margin; the others carry none.
+    const numbered = [...container.querySelectorAll('.tmc-poem-line[data-line-number]')];
+    expect(
+      numbered.map((line) => [line.textContent, line.getAttribute('data-line-number')]),
+    ).toEqual([
+      ['Five', '5'],
+      ['E', '5'],
+    ]);
+  });
+
+  it('leaves the line numbers out unless the writer switched them on (board D15)', () => {
+    const { container } = render(
+      <I18nextProvider i18n={createI18n('en')}>
+        <ChapterText language="en" isPoem markdown={'One\nTwo\nThree\nFour\nFive'} />
+      </I18nextProvider>,
+    );
+    expect(container.querySelectorAll('.tmc-poem-line')).toHaveLength(5);
+    expect(container.querySelector('[data-line-number]')).toBeNull();
+  });
+
   it('centres a centred poem and leaves its indents out (LAYOUTS-4)', () => {
     const nbsp = '\u00a0';
     const { container } = render(

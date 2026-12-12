@@ -1,0 +1,57 @@
+{
+  "onboarding": {
+    "homeTips": {
+      "regionLabel": "Tips for new members",
+      "heading": "New here? Three things worth knowing",
+      "hide": "Hide these tips",
+      "genres": {
+        "title": "Find the next favourite story",
+        "text": "Read has a shelf for every genre, from romance to mystery. Follow one and it waits in Library.",
+        "link": "Browse genres"
+      },
+      "comments": {
+        "title": "Decide who gets to comment",
+        "text": "Everyone, followers only or nobody: pick it for each story, and pause new comments any time.",
+        "link": "Comment settings"
+      },
+      "stats": {
+        "title": "Watch readers find the story",
+        "text": "Story stats count reads, comments and followers for each chapter. Small counts show as Fewer than 5, so no reader stands out.",
+        "link": "Open story stats"
+      }
+    },
+    "hints": {
+      "gotIt": "Got it",
+      "read_genres": {
+        "title": "Pick a genre, find a shelf.",
+        "text": "Every genre has a shelf, like in a bookshop."
+      },
+      "story_comments": {
+        "title": "Who gets to comment?",
+        "text": "Pick it for each story, and pause new comments whenever a break helps."
+      },
+      "story_stats": {
+        "title": "Every big story started at zero.",
+        "text": "Numbers grow slowly at first. Counts under 5 show as Fewer than 5, so nobody can tell who read it."
+      },
+      "editor_drafts": {
+        "title": "Write freely. Nothing is public yet.",
+        "text": "Drafts save as you type. Readers see a chapter only after Publish, or at the time it is scheduled for."
+      },
+      "comment_box": {
+        "title": "The comment writers remember.",
+        "text": "Say what worked and where a line lost you. Kind and specific beats long.",
+        "link": "Community guidelines"
+      },
+      "profile_safety": {
+        "title": "Something feels off? Two buttons help.",
+        "text": "Report and Block sit on every profile, story and comment."
+      },
+      "write_guides": {
+        "title": "Stuck on a scene?",
+        "text": "Writing guides go from beating writer’s block to point of view, each with a short exercise.",
+        "link": "Writing guides"
+      }
+    }
+  }
+}

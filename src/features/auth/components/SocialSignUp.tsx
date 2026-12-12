@@ -9,12 +9,12 @@
  * What it calls: useSignUpForm's continueWith(), which checks the answers and leaves for the
  * provider.
  */
-import { useTranslation } from 'react-i18next';
 
 import type { useSignUpForm } from '../hooks/useSignUpForm';
 
 import { OrDivider } from './OrDivider';
 import { SocialButtons } from './SocialButtons';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /**
  * Renders the divider, the buttons and the age line.
@@ -23,11 +23,12 @@ import { SocialButtons } from './SocialButtons';
  * @returns the provider part of the form
  */
 export function SocialSignUp({ form }: { form: ReturnType<typeof useSignUpForm> }) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   return (
     <>
       <OrDivider label={t('social.orSignUpWith')} />
       <SocialButtons
+        look="row"
         groupLabel={t('social.signUpGroup')}
         isBusy={form.isSending}
         onChoose={(provider) => void form.continueWith(provider)}

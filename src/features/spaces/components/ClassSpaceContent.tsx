@@ -3,17 +3,18 @@
  * user story 8.3).
  *
  * Who shows it: SpacePage, when the space is a class (an open space keeps its own layout).
- * What it shows (board G03): the header (ClassSpaceHeader), "Class · Stories 6", then two columns
- * from 1024 px, 1.9 to 1 and 64 px apart: the competition panel, the threads and the Winner card
- * on the left; the class points box and the stories shared with the class on the right. Tablets
- * and phones read one column in the order the story gives: competition, points, threads, Winner,
- * stories. A class space never has an ad, a sponsored item or a sponsor credit (Q70).
+ * What it shows (board G03; NEWLOOK-10): in the left column the breadcrumb, the header
+ * (ClassSpaceHeader), the sections ("Class", "Stories 6"), the competition panel, the threads and
+ * the Winner card; in the 400 px side column from 1200 px the class points box and the stories
+ * shared with the class. Tablets and phones read one column in the order the story gives:
+ * competition, points, threads, Winner, stories. A class space never has an ad, a sponsored item
+ * or a sponsor credit (Q70).
  * A member still waiting for their account reads only the header and why they wait; a locked
  * class says so above the threads.
  * The teacher's page (BOOKS-8 part 8b; board G08-ClassTeacher, user story 8.8) has five sections
- * in the tabs, the competition and the threads on the left, and "This week" (totals for the whole
- * class) and the Winner card on the right; on tablets and phones This week comes after the
- * competition. Right after "Create the class" the class's first code and link sit at the top
+ * in the tabs, the competition, the threads and the Winner card on the left, and "This week"
+ * (totals for the whole class) in the side column; on tablets and phones This week comes after
+ * the competition. Right after "Create the class" the class's first code and link sit at the top
  * (board G07, user story 8.7). "How a class space starts" moved to class settings.
  * What it calls: ClassSpaceHeader, ClassSectionTabs, ClassCompetitionCard, ClassPointsCard,
  * ClassWeekCard, ClassThreads, ClassLatestWinner, ClassSharedStories, NewClassInviteCode,
@@ -110,73 +111,95 @@ function FirstClassCode({ space }: { space: Space }) {
   );
 }
 
+/** The grid both views share: one column, then the left column and the 400 px side column. */
+const columnsClasses =
+  'grid grid-cols-1 gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px] min-[1200px]:grid-rows-[auto_auto_auto_auto_1fr] min-[1200px]:items-start';
+
+/** The side column: dissolved into the one column below 1200 px, a stack beside it above. */
+const sideClasses =
+  'contents min-[1200px]:col-start-2 min-[1200px]:row-span-5 min-[1200px]:row-start-1 min-[1200px]:flex min-[1200px]:min-w-0 min-[1200px]:flex-col min-[1200px]:gap-5';
+
 /**
- * The teacher's two columns (board G08): the competition and the threads on the left, This week
- * and the Winner card on the right, 1.9 to 1 and 64 px apart. Below 1024 px the right stack
- * dissolves and order reads: competition, This week, threads, Winner (user story 8.8).
+ * The left column's top: the breadcrumb, the teacher's first code, the header and the sections
+ * (boards G03 and G08 put them in the left column, beside the side column).
+ *
+ * @returns the top of the page
+ */
+function ClassTop({ space }: { space: Space }) {
+  const isTeacher = space.viewer.membership === 'owner';
+  return (
+    <div className="order-1 flex min-w-0 flex-col gap-4 min-[1200px]:col-start-1 min-[1200px]:row-start-1">
+      <SpaceBreadcrumb current={space.name} />
+      {isTeacher && <FirstClassCode space={space} />}
+      <ClassSpaceHeader space={space} />
+      {space.viewer.canRead && (
+        <div className="pt-2">
+          <ClassSectionTabs slug={space.slug} isTeacher={isTeacher} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The columns (boards G03 and G08, NEWLOOK-10): the header, the competition, the threads and the
+ * Winner card on the left; the side column at the right from 1200 px, 400 px wide and 48 px
+ * away, as on every new-look page with one (the pupil's class points and the stories shared with
+ * the class; the teacher's This week). A last flexible row takes any height the side column has
+ * over the left, so the left parts keep their gaps. Below 1200 px the side column dissolves
+ * (display: contents) and order puts everything in one column: competition, points, threads,
+ * Winner, stories (user stories 8.3 and 8.8).
  *
  * @returns the grid
  */
-function TeacherColumns({ space }: { space: Space }) {
+function ClassColumns({ space }: { space: Space }) {
   const { t } = useSpacesTranslation();
+  const isTeacher = space.viewer.membership === 'owner';
   const teacherName = nameOf(space.owner, t('row.ownerDeleted'));
   return (
-    <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-16">
-      <div className="order-1 flex min-w-0 flex-col gap-12 empty:hidden lg:col-start-1 lg:row-start-1">
+    <div className={columnsClasses}>
+      <ClassTop space={space} />
+      <div className="order-2 flex min-w-0 flex-col gap-12 empty:hidden min-[1200px]:col-start-1 min-[1200px]:row-start-2">
         <ClassNotes space={space} />
         <ClassCompetitionCard
           slug={space.slug}
           teacherName={teacherName}
-          pupilCount={Math.max(space.memberCount - 1, 0)}
+          pupilCount={isTeacher ? Math.max(space.memberCount - 1, 0) : undefined}
         />
       </div>
-      <div className="contents lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:min-w-0 lg:flex-col lg:gap-12">
-        <div className="order-2 min-w-0 empty:hidden">
-          <ClassWeekCard slug={space.slug} />
+      <aside
+        aria-label={t(isTeacher ? 'classPage.sideLabelTeacher' : 'classPage.sideLabel')}
+        className={sideClasses}
+      >
+        <div className="order-3 min-w-0 empty:hidden">
+          {isTeacher ? <ClassWeekCard slug={space.slug} /> : <ClassPointsCard slug={space.slug} />}
         </div>
-        <div className="order-4 min-w-0 empty:hidden">
-          <ClassLatestWinner slug={space.slug} />
-        </div>
-      </div>
-      <div className="order-3 min-w-0 lg:col-start-1 lg:row-start-2">
+        {!isTeacher && (
+          <div className="order-6 min-w-0 empty:hidden">
+            <ClassSharedStories slug={space.slug} />
+          </div>
+        )}
+      </aside>
+      <div className="order-4 min-w-0 min-[1200px]:col-start-1 min-[1200px]:row-start-3">
         <ClassThreads space={space} />
+      </div>
+      <div className="order-5 flex min-w-0 flex-col gap-12 empty:hidden min-[1200px]:col-start-1 min-[1200px]:row-start-4">
+        <ClassLatestWinner slug={space.slug} />
       </div>
     </div>
   );
 }
 
 /**
- * The two columns (board G03). From 1024 px the left parts sit in rows 1 to 3 of the first
- * column and the right parts in one stack beside them; a last flexible row takes any height the
- * right stack has over the left, so the left parts keep their 48 px gaps. Below 1024 px the right
- * stack dissolves (display: contents) and order puts everything in one column: competition,
- * points, threads, Winner, stories (user story 8.3).
+ * A member who can't read the class yet: the top of the page and why they wait.
  *
- * @returns the grid
+ * @returns the left column's top and the note
  */
-function ClassColumns({ space }: { space: Space }) {
-  const { t } = useSpacesTranslation();
-  const teacherName = nameOf(space.owner, t('row.ownerDeleted'));
+function ClassWaiting({ space }: { space: Space }) {
   return (
-    <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto_auto_1fr] lg:items-start lg:gap-x-16">
-      <div className="order-1 flex min-w-0 flex-col gap-12 empty:hidden lg:col-start-1 lg:row-start-1">
-        <ClassNotes space={space} />
-        <ClassCompetitionCard slug={space.slug} teacherName={teacherName} />
-      </div>
-      <div className="contents lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:flex lg:min-w-0 lg:flex-col lg:gap-12">
-        <div className="order-2 min-w-0 empty:hidden">
-          <ClassPointsCard slug={space.slug} />
-        </div>
-        <div className="order-5 min-w-0 empty:hidden">
-          <ClassSharedStories slug={space.slug} />
-        </div>
-      </div>
-      <div className="order-3 min-w-0 lg:col-start-1 lg:row-start-2">
-        <ClassThreads space={space} />
-      </div>
-      <div className="order-4 flex min-w-0 flex-col gap-12 empty:hidden lg:col-start-1 lg:row-start-3">
-        <ClassLatestWinner slug={space.slug} />
-      </div>
+    <div className="flex max-w-[860px] flex-col gap-12">
+      <ClassTop space={space} />
+      <ReadingNote space={space} />
     </div>
   );
 }
@@ -185,23 +208,9 @@ function ClassColumns({ space }: { space: Space }) {
  * Renders the page's content.
  *
  * @param props.space - the class space
- * @returns the breadcrumb, the header, the section links and the columns
+ * @returns the columns, or the top of the page and why the reader waits
  */
 export function ClassSpaceContent({ space }: { space: Space }) {
-  const isTeacher = space.viewer.membership === 'owner';
-  return (
-    <div className="flex flex-col gap-12">
-      <SpaceBreadcrumb current={space.name} />
-      {isTeacher && <FirstClassCode space={space} />}
-      <ClassSpaceHeader space={space} />
-      {space.viewer.canRead ? (
-        <>
-          <ClassSectionTabs slug={space.slug} isTeacher={isTeacher} />
-          {isTeacher ? <TeacherColumns space={space} /> : <ClassColumns space={space} />}
-        </>
-      ) : (
-        <ReadingNote space={space} />
-      )}
-    </div>
-  );
+  if (!space.viewer.canRead) return <ClassWaiting space={space} />;
+  return <ClassColumns space={space} />;
 }

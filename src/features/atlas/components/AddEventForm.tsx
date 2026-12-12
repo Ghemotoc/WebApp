@@ -3,8 +3,9 @@
  * bundle 6, story 6.10, board E29: "Title and Sort value are required … Add event is the one plum
  * button").
  *
- * A section between hairlines, as board E29 draws it: Title, then "Date as it shows" and Sort
- * value side by side, then Description, then the main button. Add event stays pressable; pressed
+ * A white box in the Atlas's right-hand column, as board E29 draws it (the kit's .lbox): the
+ * heading, then Title, "Date as it shows", Sort value and Description (optional) one under the
+ * other, each with the board's hint, then the main button with its plus. Add event stays pressable; pressed
  * with the title or the sort value missing, it says what is missing beside that field and puts
  * the focus there (design books item 9, useMissingField). A sort value reads "2055,3" too, as
  * Romanian writes it (lib/optionalNumbers.ts). The form empties once the event is saved.
@@ -12,6 +13,7 @@
  */
 import { useState } from 'react';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { Textarea } from '@/components/ui/Textarea';
@@ -55,30 +57,27 @@ function EventBoxes({
         }
         onChange={(changed) => setTyped({ ...typed, title: changed.target.value })}
       />
-      {/* Board E29: the two date boxes share one row from 600 px. */}
-      <div className="grid gap-4 sm:grid-cols-2">
-        <TextInput
-          id="atlas-event-date"
-          label={t('storyline.timeline.add.displayDate')}
-          hint={t('storyline.timeline.add.displayDateHint')}
-          placeholder={t('storyline.timeline.add.displayDatePlaceholder')}
-          maxLength={80}
-          value={typed.displayDate}
-          onChange={(changed) => setTyped({ ...typed, displayDate: changed.target.value })}
-        />
-        <TextInput
-          id="atlas-event-sort"
-          label={t('storyline.timeline.add.sortValue')}
-          hint={t('storyline.timeline.add.sortValueHint')}
-          placeholder={t('storyline.timeline.add.sortValuePlaceholder')}
-          inputMode="decimal"
-          value={typed.sortValue}
-          errorMessage={
-            required.sortValue.isShown ? t('storyline.timeline.add.sortRequired') : undefined
-          }
-          onChange={(changed) => setTyped({ ...typed, sortValue: changed.target.value })}
-        />
-      </div>
+      <TextInput
+        id="atlas-event-date"
+        label={t('storyline.timeline.add.displayDate')}
+        hint={t('storyline.timeline.add.displayDateHint')}
+        placeholder={t('storyline.timeline.add.displayDatePlaceholder')}
+        maxLength={80}
+        value={typed.displayDate}
+        onChange={(changed) => setTyped({ ...typed, displayDate: changed.target.value })}
+      />
+      <TextInput
+        id="atlas-event-sort"
+        label={t('storyline.timeline.add.sortValue')}
+        hint={t('storyline.timeline.add.sortValueHint')}
+        placeholder={t('storyline.timeline.add.sortValuePlaceholder')}
+        inputMode="decimal"
+        value={typed.sortValue}
+        errorMessage={
+          required.sortValue.isShown ? t('storyline.timeline.add.sortRequired') : undefined
+        }
+        onChange={(changed) => setTyped({ ...typed, sortValue: changed.target.value })}
+      />
     </>
   );
 }
@@ -130,17 +129,17 @@ export function AddEventForm({ onAdd }: { onAdd: (event: NewStoryEvent) => Promi
   return (
     <section
       aria-labelledby="atlas-add-event-heading"
-      className="flex flex-col gap-4 border-t border-hairline pt-6"
+      className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-editor-paper p-6"
     >
       <h2
         id="atlas-add-event-heading"
-        className="m-0 font-heading type-heading font-bold text-ink-heading"
+        className="m-0 font-heading type-subheading font-semibold text-ink-heading"
       >
         {t('storyline.timeline.add.heading')}
       </h2>
       <form
         noValidate
-        className="flex min-w-0 flex-col gap-4"
+        className="flex min-w-0 flex-col gap-3"
         onSubmit={(submitted) => {
           submitted.preventDefault();
           void add();
@@ -150,6 +149,8 @@ export function AddEventForm({ onAdd }: { onAdd: (event: NewStoryEvent) => Promi
         <Textarea
           id="atlas-event-description"
           label={t('storyline.timeline.add.description')}
+          labelNote={t('storyline.timeline.add.optional')}
+          placeholder={t('storyline.timeline.add.descriptionPlaceholder')}
           rows={2}
           maxLength={5000}
           value={typed.description}
@@ -159,6 +160,7 @@ export function AddEventForm({ onAdd }: { onAdd: (event: NewStoryEvent) => Promi
           {hasFailed && <Notice tone="error">{t('storyline.timeline.add.failed')}</Notice>}
         </div>
         <Button type="submit" className="self-start">
+          <ActionIcon name="plus" />
           {t('storyline.timeline.add.button')}
         </Button>
       </form>

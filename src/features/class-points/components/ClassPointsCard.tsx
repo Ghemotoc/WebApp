@@ -3,8 +3,8 @@
  * S1-E8-13 and S1-E8-14).
  *
  * What it shows, only while the teacher has class points on:
- * - to a pupil (board G03, BOOKS-8): "10 points to give this week", how to give them, a meter and
- *   "7 of 10 left · new points on Monday", the chapters they gave points to this week with Move,
+ * - to a pupil (board G03, BOOKS-8; NEWLOOK-10): "10 points to give this week", how to give
+ *   them, "7 of 10 left · new points on Monday" with the figure big, ten squares (one a point), the chapters they gave points to this week with Move,
  *   and that points can be moved until Sunday at 23:59. The points their own chapters received
  *   show on those chapters (board G06). Never a total of anyone else's, and no list of pupils in
  *   any order (Robert, 13 Nov 2026, decisions 2 and 5).
@@ -13,10 +13,10 @@
  * Who shows it: ClassSpaceContent, for a class space the viewer may read.
  * What it calls: useClassPointsSummary → class_points_summary().
  */
+import { Trans } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { MetaLine } from '@/components/ui/MetaLine';
-import { Meter } from '@/components/ui/Meter';
 import { Notice } from '@/components/ui/Notice';
 
 import type { ClassPointsSummary, GivenPoints } from '../api/classPointsSummary';
@@ -24,9 +24,36 @@ import { useClassPointsSummary } from '../hooks/useClassPoints';
 import { weekdayText } from '../lib/classPointsDates';
 import { useClassPointsTranslation } from '../registerClassPointsTranslations';
 
-/** Board G03's box: the solid tint with no edge or shadow, 24 px inside, so the competition stays
- * the page's one raised panel. */
-const cardClasses = 'flex flex-col gap-2 rounded-card bg-surface-solid p-6';
+import { PointSquares } from './PointSquares';
+
+/**
+ * Board G03's box (NEWLOOK-10): the one box surface with its edge, 24 px inside, in the side
+ * column; the competition stays the page's one coloured panel.
+ */
+const cardClasses = 'flex flex-col gap-3 rounded-card border border-border bg-surface p-6';
+
+/**
+ * "7 of 10 left · new points on Monday", the figure big (board G03).
+ *
+ * @returns the line
+ */
+function LeftLine({ budget, left, day }: { budget: number; left: number; day: string }) {
+  const { t } = useClassPointsTranslation();
+  return (
+    <p className="m-0 flex flex-wrap items-baseline gap-x-2 type-meta text-ink-muted">
+      <span>
+        <Trans
+          t={t}
+          i18nKey="card.leftBig"
+          count={budget}
+          values={{ left, count: budget }}
+          components={{ big: <span className="type-title text-ink-heading" /> }}
+        />
+      </span>
+      <span>{`· ${t('card.resetsShort', { day })}`}</span>
+    </p>
+  );
+}
 
 /**
  * One chapter the pupil gave points to this week, with Move (board G03).
@@ -53,14 +80,14 @@ function GivenRow({ gift }: { gift: GivenPoints }) {
           ]}
         />
       </span>
-      <span className="flex-none type-body font-semibold text-ink-heading">
+      <span className="flex-none type-meta font-semibold text-ink-heading">
         {t('card.points', { count: gift.points })}
       </span>
       {/* Moving points happens at the end of the chapter, where they were given. */}
       <Link
         to={`${address}#chapter-class-points-heading`}
         aria-label={t('card.moveLabel', { title: gift.storyTitle })}
-        className="flex min-h-11 flex-none items-center type-body font-semibold text-ink-heading underline"
+        className="flex min-h-11 flex-none items-center type-label font-semibold text-link underline"
       >
         {t('card.move')}
       </Link>
@@ -80,29 +107,17 @@ function PupilLines({ summary }: { summary: ClassPointsSummary }) {
   if (summary.week === null) return null;
   const { budget } = summary;
   const { left, resetsOn } = summary.week;
-  const given = budget - left;
   return (
     <>
       <h2 id="class-points-heading" className="m-0 type-subheading text-ink-heading">
         {t('card.pupilTitle', { count: budget })}
       </h2>
       <p className="m-0 type-body text-ink-muted">{t('card.intro', { cap: summary.cap })}</p>
-      <Meter
-        label={t('card.meterLabel')}
-        value={given}
-        max={budget}
-        valueText={t('card.meterText', { count: budget, given })}
-        className="mt-3 h-2 overflow-hidden rounded-full bg-tint"
-      />
-      <MetaLine
-        facts={[
-          { text: t('card.left', { count: budget, left }), kind: 'state' },
-          { text: t('card.resetsShort', { day: weekdayText(resetsOn, i18n.language) }) },
-        ]}
-      />
+      <LeftLine budget={budget} left={left} day={weekdayText(resetsOn, i18n.language)} />
+      <PointSquares budget={budget} left={left} />
       {summary.given.length > 0 && (
         <div className="flex flex-col pt-3">
-          <h3 className="m-0 type-label font-semibold text-ink-heading">{t('card.givenTitle')}</h3>
+          <h3 className="eyebrow m-0 pb-3">{t('card.givenTitle')}</h3>
           <ul className="m-0 flex list-none flex-col p-0">
             {summary.given.map((gift) => (
               <GivenRow key={`${gift.storySlug}/${gift.chapterCode}`} gift={gift} />

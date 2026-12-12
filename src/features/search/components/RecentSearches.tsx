@@ -1,9 +1,11 @@
 /**
  * RecentSearches: the last searches on this device, under the field (user story 1.7, board A07).
  *
- * A heading with Clear at its right, then one row per term split by hairlines: a clock, the term
- * as a link that searches it again, and × to take it off. The terms never leave this browser
- * (lib/recentSearches.ts). With nothing kept, one line says what Search finds instead.
+ * A heading with Clear at its right, then one row per term split by lines: a round tinted mark
+ * with a clock turning back, the term in bold as a link that searches it again, and a 36 px ×
+ * button to take it off, then a line saying where the terms are kept (NEWLOOK-4c, the kit's
+ * `.rsl`). The terms never leave this browser (lib/recentSearches.ts). With nothing kept, one
+ * line says what Search finds instead.
  * Who uses it: SearchPage, when there is no term yet. What it calls: lib/recentSearches.ts.
  */
 import { useEffect, useState } from 'react';
@@ -49,34 +51,37 @@ export function RecentSearches() {
   return (
     <section aria-labelledby="recent-searches-heading" className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-4">
-        <h2 id="recent-searches-heading" className="m-0 type-subheading text-ink-heading">
+        <h2 id="recent-searches-heading" className="m-0 type-h2 text-ink-heading">
           {t('recent.heading')}
         </h2>
         <Button variant="text" onClick={clearRecentSearches}>
           {t('recent.clear')}
         </Button>
       </div>
-      <ul className="m-0 list-none divide-y divide-border border-t border-border p-0">
+      <ul className="m-0 list-none border-t border-border p-0">
         {terms.map((term) => (
-          <li key={term} className="flex min-h-16 items-center gap-3">
-            <ActionIcon name="clock" size={18} className="shrink-0 text-ink-muted" />
+          <li key={term} className="flex items-center gap-2 border-b border-border">
             <Link
               to={searchAddress(term)}
-              className="min-w-0 flex-1 break-words type-label text-ink no-underline hover:underline"
+              className="flex min-w-0 flex-1 items-center gap-3 px-1 py-3 type-label font-semibold break-words text-ink no-underline hover:underline"
             >
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-tint text-ink">
+                <ActionIcon name="history" size={20} />
+              </span>
               {term}
             </Link>
             <button
               type="button"
               aria-label={t('recent.remove', { term })}
               onClick={() => removeRecentSearch(term)}
-              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-heading hover:bg-tint"
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-field border border-control-border bg-field text-ink-heading hover:bg-tint"
             >
               <CrossIcon size={18} />
             </button>
           </li>
         ))}
       </ul>
+      <p className="m-0 type-meta text-ink-muted">{t('recent.note')}</p>
     </section>
   );
 }

@@ -1,39 +1,37 @@
 /**
- * ForumRow: one forum on the index: its name (a link to the forum), its description, the
- * subforums inside it, its thread and post numbers and the latest post (bundle FORUMS-1, part a;
- * S1-E8-01, second criterion; board 5.1).
+ * ForumRow: one forum on Together: its name (a link to the forum), its line, the subforums inside
+ * it, its thread and post numbers and the latest thread (bundle FORUMS-1, part a; S1-E8-01,
+ * second criterion; board F01, NEWLOOK-9b).
  *
- * Since CALM-7c (board simplified/New-Together) the row is a hairline row with no card: the
- * new-posts dot, the name and description, "312 threads · 4.1k posts" as a meta line and the
- * latest post. From 1100 px they sit in four columns (12 px, the rest, 140 px and 250 px); under
- * it everything after the dot stacks in the second column.
- * Who uses it: ForumCategorySection, and ForumPage for the subforums inside a forum (in its card,
- * so it adds the card's side padding there).
- * What it calls: ForumLatestPost and MetaLine.
- * Part d adds the new-posts dot before the name (S1-E8-04).
+ * Board F01 (kit .forow): a hairline row of three columns from 1200 px (the rest, 112 px and
+ * 260 px, 24 px apart); under it the name and numbers share the first line and the latest thread
+ * runs under them. The new-posts dot is gone (Robert, 4 Dec 2026, 13:32 UTC: new things are
+ * words, never dots): a forum with posts since the last visit says "New posts" in bold at the
+ * start of its line.
+ * Who uses it: ForumCategorySection, and ForumPage for the subforums inside a forum.
+ * What it calls: ForumLatestPost, MetaLine and boldNumber.
  */
+import { Fragment } from 'react';
 import { Link } from 'react-router';
 
-import { MetaLine } from '@/components/ui/MetaLine';
+import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import { cn } from '@/lib/utils';
 
 import type { ForumEntry } from '../api/forumIndex';
+import { boldNumber } from '../lib/boldNumber';
 import { useForumsTranslation } from '../registerForumsTranslations';
 
 import { ForumLatestPost } from './ForumLatestPost';
-import { UnreadDot } from './UnreadDot';
 
 /** What a row needs. */
 export interface ForumRowProps {
   forum: ForumEntry;
   /** The subforums inside it, in staff's order; none for a subforum. */
   subforums: ForumEntry[];
-  /** True inside a card (the forum page), which needs the card's side padding. */
-  isInCard?: boolean;
 }
 
 /**
- * The "Subforums: Fantasy and sci-fi openings, School and everyday life" line.
+ * The "Subforums: Fantasy and sci-fi openings, School and everyday life" line (kit .fosubs).
  *
  * @returns the line, or nothing when there are none
  */
@@ -41,66 +39,79 @@ function SubforumLinks({ subforums }: { subforums: ForumEntry[] }) {
   const { t } = useForumsTranslation();
   if (subforums.length === 0) return null;
   return (
-    <p className="m-0 flex flex-wrap gap-x-3 gap-y-1 type-meta">
-      <span>{t('subforums')}</span>
-      {subforums.map((subforum) => (
-        <Link key={subforum.id} to={`/forums/${subforum.slug}`} className="text-link underline">
-          {subforum.name}
-        </Link>
+    <p className="m-0 mt-1 type-meta">
+      {t('subforums')}{' '}
+      {subforums.map((subforum, index) => (
+        <Fragment key={subforum.id}>
+          {index > 0 && ', '}
+          {/* A link inside a line of text is underlined (axe link-in-text-block). */}
+          <Link to={`/forums/${subforum.slug}`} className="text-link underline">
+            {subforum.name}
+          </Link>
+        </Fragment>
       ))}
     </p>
   );
 }
 
 /**
- * Threads and posts, as one meta line ("312 threads · 4.1k posts").
+ * The forum's line: "New posts" in bold first when there are new posts, then its description.
+ * A signed-in reader with nothing new hears "No new posts" (screen readers only), so the state is
+ * never told by a missing word alone; a visitor gets neither.
  *
- * @returns the line
+ * @returns the meta line and the hidden words
+ */
+function ForumLine({ forum }: { forum: ForumEntry }) {
+  const { t } = useForumsTranslation();
+  const facts: MetaFact[] = [];
+  if (forum.hasUnread === true) facts.push({ text: t('unread.newPosts'), kind: 'state' });
+  facts.push({ text: forum.description });
+  return (
+    <>
+      {forum.hasUnread === false && <span className="sr-only">{t('unread.none')}</span>}
+      <MetaLine facts={facts} />
+    </>
+  );
+}
+
+/**
+ * "312 threads" over "4.1k posts", each number in bold (kit .fonum).
+ *
+ * @returns the two lines
  */
 function ForumNumbers({ forum }: { forum: ForumEntry }) {
   const { t, i18n } = useForumsTranslation();
   // Locale-aware short numbers: 4.1k in English, 4,1 K in Romanian (DoD: locale-aware numbers).
   const format = new Intl.NumberFormat(i18n.language, { notation: 'compact' });
+  const threads = format.format(forum.threadCount);
+  const posts = format.format(forum.postCount);
   return (
-    <MetaLine
-      facts={[
-        {
-          text: t('threadCount', {
-            count: forum.threadCount,
-            formatted: format.format(forum.threadCount),
-          }),
-        },
-        {
-          text: t('postCount', {
-            count: forum.postCount,
-            formatted: format.format(forum.postCount),
-          }),
-        },
-      ]}
-    />
+    <p className="m-0 flex flex-col gap-1 type-meta">
+      <span>
+        {boldNumber(t('threadCount', { count: forum.threadCount, formatted: threads }), threads)}
+      </span>
+      <span>{boldNumber(t('postCount', { count: forum.postCount, formatted: posts }), posts)}</span>
+    </p>
   );
 }
 
 /**
  * Renders the row.
  *
- * @returns a list item
+ * @returns one list item
  */
-export function ForumRow({ forum, subforums, isInCard = false }: ForumRowProps) {
+export function ForumRow({ forum, subforums }: ForumRowProps) {
   return (
     <li
       className={cn(
-        'grid grid-cols-[12px_minmax(0,1fr)] items-start gap-x-4 gap-y-2 border-t border-hairline py-4 [&>*:nth-child(n+3)]:col-start-2',
-        'min-[1100px]:grid-cols-[12px_minmax(0,1fr)_140px_250px] min-[1100px]:[&>*:nth-child(n+3)]:col-start-auto',
-        isInCard && 'px-4 first:border-t-0 md:px-6',
+        // Under 1200 px: the name and numbers on one line, the latest thread across under them.
+        'grid grid-cols-[minmax(0,1fr)_96px] items-start gap-x-6 gap-y-2 border-b border-hairline px-1 py-4 [&>*:nth-child(3)]:col-span-2',
+        // From 1200 px: three columns, as on the board.
+        'min-[1200px]:grid-cols-[minmax(0,1fr)_112px_260px] min-[1200px]:[&>*:nth-child(3)]:col-span-1',
       )}
     >
-      {/* The dot keeps its 12 px column even for a visitor, so the names line up. */}
-      <span className="flex h-5 items-center">
-        <UnreadDot isNew={forum.hasUnread} />
-      </span>
       <div className="flex min-w-0 flex-col gap-1">
-        <h3 className="m-0 type-body leading-5 font-bold">
+        <h3 className="m-0 type-long leading-6 font-bold">
           <Link
             to={`/forums/${forum.slug}`}
             className="inline-flex min-h-6 items-center text-ink-heading no-underline hover:underline"
@@ -108,7 +119,7 @@ export function ForumRow({ forum, subforums, isInCard = false }: ForumRowProps) 
             {forum.name}
           </Link>
         </h3>
-        {forum.description !== '' && <p className="m-0 text-ink-muted">{forum.description}</p>}
+        <ForumLine forum={forum} />
         <SubforumLinks subforums={subforums} />
       </div>
       <ForumNumbers forum={forum} />

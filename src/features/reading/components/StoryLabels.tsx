@@ -19,6 +19,7 @@ import type { TFunction } from 'i18next';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { InfoTooltip } from '@/components/ui/InfoTooltip';
 import { runningPauseEnd } from '@/lib/comment-pause';
 import { languageMenuName } from '@/lib/language-names';
 import { formatLocalDayAndTime } from '@/lib/local-time';
@@ -33,6 +34,31 @@ function ratingRowText(rating: StoryPageData['labels']['rating'], t: TFunction<'
   // Nobody under 13 has an account, so 13+ hides the story from no reader (docs/board-fixes.md).
   if (rating === 'all_ages' || rating === '13_plus') return name;
   return t('storyPage.ratingHidden', { rating: name, age: ratingMinimumAge[rating] });
+}
+
+/**
+ * The rating's value with the "i" that says what it means (board B01: "Young Adult (i)").
+ *
+ * @returns the words and the tooltip
+ */
+function RatingValue(props: {
+  rating: StoryPageData['labels']['rating'];
+  t: TFunction<'reading'>;
+}) {
+  const { rating, t } = props;
+  return (
+    <span className="relative inline-flex items-center gap-2">
+      {ratingRowText(rating, t)}
+      <InfoTooltip
+        isSmall
+        tooltipId="story-rating-label-tip"
+        buttonLabel={t('storyPage.ratingTipLabel', {
+          rating: t(`rating.${rating}`, { ns: 'writing' }),
+        })}
+        text={t(`storyPage.ratingTip.${rating}`)}
+      />
+    </span>
+  );
 }
 
 /** The fan fiction row: "Yes", or "No, original story" (board New-Story). */
@@ -128,7 +154,7 @@ function labelRowsFor(
       label: t('storyPage.parodyLabel'),
       value: labels.isParody ? t('storyPage.yes') : t('storyPage.no'),
     },
-    { label: t('storyPage.ratingLabel'), value: ratingRowText(labels.rating, t) },
+    { label: t('storyPage.ratingLabel'), value: <RatingValue rating={labels.rating} t={t} /> },
     { label: t('storyPage.aiLabel'), value: aiRowText(labels, t) },
     {
       label: t('storyPage.languageLabel'),
@@ -142,17 +168,24 @@ function labelRowsFor(
 }
 
 /**
- * The grid (board B01): each label small above its value, under a hairline, 32 px between columns.
+ * The pairs as board B01 draws them (kit `.dl`): one column, the label in the meta colour on the
+ * left, the value semibold on the right, a fine line under each row.
  *
+ * @param props.pairs - the rows
  * @returns the description list
  */
 function LabelGrid({ pairs }: { pairs: LabelPair[] }) {
   return (
-    <dl className="m-0 grid grid-cols-2 gap-x-8 sm:grid-cols-3">
+    <dl className="m-0 grid min-w-0">
       {pairs.map((pair) => (
-        <div key={pair.label} className="border-t border-(--hairline) py-3">
-          <dt className="mb-1 type-meta text-ink-muted">{pair.label}</dt>
-          <dd className="m-0 type-body break-words text-ink-heading">{pair.value}</dd>
+        <div
+          key={pair.label}
+          className="flex min-w-0 justify-between gap-4 border-b border-border py-2"
+        >
+          <dt className="min-w-0 type-meta break-words text-ink-muted">{pair.label}</dt>
+          <dd className="m-0 min-w-0 text-right font-semibold break-words text-ink">
+            {pair.value}
+          </dd>
         </div>
       ))}
     </dl>
@@ -168,17 +201,18 @@ function LabelGrid({ pairs }: { pairs: LabelPair[] }) {
 export function StoryLabels({ story }: { story: StoryPageData }) {
   const { t, i18n } = useTranslation('reading');
   return (
-    <section aria-labelledby="story-labels-heading" className="flex flex-col gap-3">
-      <h2 id="story-labels-heading" className="m-0 type-heading text-ink-heading">
+    <section aria-labelledby="story-labels-heading" className="grid min-w-0 content-start gap-4">
+      <h2 id="story-labels-heading" className="m-0 type-heading break-words text-ink-heading">
         {t('storyPage.labelsHeading')}
       </h2>
       <LabelGrid pairs={labelRowsFor(story, t, i18n.language)} />
       {story.labels.contentNote !== '' && (
-        <div className="mt-3 flex flex-col gap-2">
+        // The content note box (kit `.cnote`): the box fill, 16 px round, 16 by 20 px inside.
+        <div className="grid gap-1 rounded-card bg-surface px-5 py-4 text-ink">
           <h3 className="m-0 type-label font-semibold text-ink-heading">
             {t('storyPage.contentNoteHeading')}
           </h3>
-          <p {...languageAttributes(story.languageCode)} className="m-0 type-body text-ink-muted">
+          <p {...languageAttributes(story.languageCode)} className="m-0 type-body text-ink">
             {story.labels.contentNote}
           </p>
         </div>

@@ -12,8 +12,8 @@
  * from the researched file (the story's legal note). No doodles: it sits on reporting screens.
  * Two looks: the full warm box with each contact's kind, hours and official site (ReportDialog,
  * S1-E10-01, and the contact page, /legal/contact, Q9d), and the compact list straight on the page,
- * one line per contact ("112 · Emergency number"), as board J11 draws it on the public report
- * form's side column (isCompact; user stories bundle 10).
+ * one line per contact ("112 · Emergency number"), which the public report form shows when the
+ * country has no phone line for SafetyContactNotes (isCompact; bundle 10, NEWLOOK-12b).
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

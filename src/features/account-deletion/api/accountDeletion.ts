@@ -92,7 +92,7 @@ export async function requestAccountDeletion(
 }
 
 /**
- * Keeps the signed-in person's closing account ("Keep account").
+ * Keeps the signed-in person's closing account ("Keep the account").
  *
  * @param client - the shared Supabase client
  * Errors: throws when the database can't be reached.

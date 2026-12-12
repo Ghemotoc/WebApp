@@ -3,7 +3,7 @@
   "eyebrow_few": "{{count, number}} threads",
   "eyebrow_other": "{{count, number}} threads",
   "title": "Together",
-  "intro": "Ask questions about writing, swap feedback and meet other writers. Anyone can read the forums. You need an account to post.",
+  "intro": "Ask questions about writing, swap feedback and meet other writers. Anyone can read the forums. Posting needs an account.",
   "loadFailed": "We couldn’t load the forums. Check your connection and try again.",
   "empty": "There are no forums yet.",
   "forumCount_one": "{{count}} forum",
@@ -24,8 +24,8 @@
   "rules": {
     "title": "Forum rules in short",
     "first": "Comment on the writing, not the writer.",
-    "second": "Don’t message people who asked you not to.",
-    "third": "Every post has a Report button. A person reads every report.",
+    "second": "Don’t message people who asked not to be messaged.",
+    "third": "Every post has Report. A person reads every report.",
     "guidelines": "Read the community guidelines"
   },
   "forum": {
@@ -33,15 +33,14 @@
     "inside": "Subforums",
     "noThreads": "No threads here yet.",
     "notFound": "There’s no forum at this address.",
-    "back": "Back to the forums"
+    "back": "Back to the forums",
+    "beforePosting": "Before posting here"
   },
   "list": {
     "heading": "Threads",
     "start": "Start a thread",
-    "startedBy": "Started by {{name}}",
     "replies_one": "{{count, number}} reply",
     "replies_other": "{{count, number}} replies",
-    "lastReply": "Last post {{time}} by {{name}}",
     "showMore": "Show more threads",
     "loadFailed": "We couldn’t load the threads. Check your connection and try again.",
     "logInToStart": "Get in to start a thread",
@@ -50,22 +49,28 @@
     "pinned": "Pinned",
     "locked": "Locked",
     "answered": "Answered",
-    "sortLabel": "Order of the threads",
+    "sortLabel": "Sort threads",
     "sort": {
       "latest": "Latest activity",
-      "newest": "Newest",
+      "newest": "Newest threads",
       "replies": "Most replies"
     },
     "shownOf_one": "{{shown, number}} of {{count, number}} thread",
     "shownOf_few": "{{shown, number}} of {{count, number}} threads",
-    "shownOf_other": "{{shown, number}} of {{count, number}} threads"
+    "shownOf_other": "{{shown, number}} of {{count, number}} threads",
+    "by": "by {{name}}",
+    "lastReplyAgo": "last reply {{time}}",
+    "readOnly": "read only",
+    "newCount_one": "{{count, number}} new",
+    "newCount_few": "{{count, number}} new",
+    "newCount_other": "{{count, number}} new"
   },
   "person": {
     "deleted": "Deleted account",
     "starter": "Thread starter"
   },
   "thread": {
-    "startedBy": "Started by <author>{{name}}</author> on {{date}}",
+    "startedBy": "Started by <author>{{name}}</author> · {{date}}",
     "replies_one": "{{count, number}} reply",
     "replies_other": "{{count, number}} replies",
     "notFound": "This thread isn’t here. It may have been deleted, or you can’t see it.",
@@ -84,7 +89,7 @@
     },
     "help": {
       "title": "Something wrong?",
-      "text": "Press Report on any post. A person on our team reads every report and tells you what we decided."
+      "text": "Press Report on any post. A person on the team reads every report and says what was decided."
     },
     "reportLabel": "the thread “{{title}}”",
     "replies_few": "{{count, number}} replies",
@@ -95,7 +100,13 @@
       "hintOn": "You get a notification when someone replies.",
       "failed": "That didn’t work. Try again."
     },
-    "due": "Due {{day}}"
+    "due": "Due {{day}}",
+    "views_one": "{{count, number}} view",
+    "views_few": "{{count, number}} views",
+    "views_other": "{{count, number}} views",
+    "crumb": "Thread",
+    "firstNew": "First new post",
+    "newSince": "New since the last visit"
   },
   "post": {
     "label": "Post {{number}} by {{name}}",
@@ -188,7 +199,8 @@
       "body": "The title and the post stay on this device until you post them.",
       "keep": "Keep writing",
       "leave": "Leave"
-    }
+    },
+    "draftNote": "The draft stays on this device until it is posted."
   },
   "failures": {
     "signed_out": "Log in first.",
@@ -234,10 +246,11 @@
     "markAll": "Mark all as read",
     "mark": "Mark as read",
     "markLabel": "Mark as read: {{name}}",
-    "markFailed": "We couldn’t mark that as read. Try again."
+    "markFailed": "We couldn’t mark that as read. Try again.",
+    "newPosts": "New posts"
   },
   "newForYou": {
-    "eyebrow": "Since the last visit",
+    "eyebrow": "since the last visit",
     "heading": "New for you",
     "note": "Each link opens at the first post you haven’t read.",
     "count_one": "{{count}} new",
@@ -294,12 +307,12 @@
     "label": "Search forum threads and posts",
     "submit": "Search",
     "forum": "Forum",
-    "allForums": "Every forum",
+    "allForums": "Any forum",
     "author": "Author",
     "authorPlaceholder": "Username",
     "title": "Search the forums",
     "tooShort": "Type at least 2 letters to search.",
-    "none": "Nothing found for “{{term}}”. Try another word, or search every forum.",
+    "none": "Nothing matches “{{term}}”. Try fewer words or Any forum.",
     "loadFailed": "We couldn’t search the forums. Check your connection and try again.",
     "showMore": "Show more results",
     "kindThread": "Thread",
@@ -308,18 +321,22 @@
     "sortLabel": "Sort",
     "sort": {
       "best": "Best match",
-      "newest": "Newest",
+      "newest": "Newest first",
       "replies": "Most replies"
     },
     "resultsFor_one": "{{count, number}} result for “{{term}}”",
     "resultsFor_few": "{{count, number}} results for “{{term}}”",
     "resultsFor_other": "{{count, number}} results for “{{term}}”",
     "orderNote": {
-      "best": "Thread titles first, then posts",
+      "best": "Thread titles first, then posts. Each opens the thread at that post.",
       "newest": "Newest first",
       "replies": "Threads with the most replies first"
     },
-    "replyTitle": "Re: {{title}}"
+    "replyTitle": "Re: {{title}}",
+    "narrow": "Narrow it down",
+    "shownOf_one": "{{shown, number}} of {{count, number}} result",
+    "shownOf_few": "{{shown, number}} of {{count, number}} results",
+    "shownOf_other": "{{shown, number}} of {{count, number}} results"
   },
   "space": {
     "spaces": "Spaces"
@@ -457,15 +474,29 @@
     "failed": "That didn’t work. Try again.",
     "help": {
       "title": "How votes work",
-      "text": "Everyone can see upvotes. Downvotes are private. They never show as a score. They only help moderators find posts to check."
+      "text": "Everyone sees upvotes. Downvotes are private: they never show as a score and only help moderators find posts to check."
     }
   },
   "beforePost": {
     "title": "Before you post",
-    "text": "Comment on the writing, not the writer. Keep your address, school and phone number private. Every post has Report."
+    "text": "Comment on the writing, not the writer. Keep your address, school and phone number private. Every post has Report.",
+    "first": "Comment on the writing, not the writer.",
+    "second": "Keep a home address, school and phone number private.",
+    "third": "Every post has Report."
   },
   "header": {
     "newThread": "New thread",
-    "getIn": "Get in to post"
+    "getIn": "Log in to post"
+  },
+  "prompt": {
+    "eyebrow": "Prompt of the week",
+    "endsToday": "ends today",
+    "endsIn_one": "ends in {{count}} day",
+    "endsIn_few": "ends in {{count}} days",
+    "endsIn_other": "ends in {{count}} days",
+    "tried_one": "{{count, number}} writer tried it",
+    "tried_few": "{{count, number}} writers tried it",
+    "tried_other": "{{count, number}} writers tried it",
+    "talk": "Talk about the prompt"
   }
 }

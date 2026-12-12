@@ -15,11 +15,11 @@
  *   at 1440, 768 and 390 px (DoD design rules);
  * - with a writer and a story followed, the Following cards stay inside a 390 px screen (the
  *   accessibility check of 6 Nov 2026 found them 19 px too wide; WCAG 1.4.10, CLAUDE.md rule 21).
- * - the Library comes in board C01's order (Continue reading, the shelves, a banner, Bookshelves,
- *   What you follow, the second banner, Written by you), and a new reader's Library is the short
- *   one of board C08: Continue reading with "Find a story", Bookshelves and What you follow, with
- *   no banner (Robert, 25 Nov 2026, 09:50 UTC: no widget missing between the canvas and the live
- *   site).
+ * - the Library's Shelves tab comes in board C01's order (the bookshelves, Reading days, a banner,
+ *   Written by you), the Following tab holds What you follow and the second banner, and a new
+ *   reader's Shelves tab is board C08's: "Stories that belong together" with "Find a story" and an
+ *   empty first bookshelf (NEWLOOK-6). Continue reading sits on History and Reading, Saved and
+ *   Finished on Reading lists.
  * Test data: adult_writer's story "Raftul bibliotecii" with two chapters (the first long enough to
  *   scroll); teen_17 reads it. All removed afterwards.
  */
@@ -116,7 +116,8 @@ test.describe('library and continue reading (S1-E4-03)', () => {
     await again.getByRole('button', { name: 'Go back there' }).click();
     await expect(again.getByRole('button', { name: 'Go back there' })).toBeHidden();
     // Step 3: the Library and the story page offer it too.
-    await again.goto('/library');
+    // NEWLOOK-6 (board C01): Continue reading sits on the History tab.
+    await again.goto('/library?tab=history');
     const card = again
       .getByRole('region', { name: 'Continue reading' })
       .getByRole('listitem')
@@ -126,13 +127,14 @@ test.describe('library and continue reading (S1-E4-03)', () => {
       'href',
       `/s/${storySlug}/libre2e1`,
     );
-    // Home's hero carries the story read last beside the writing month (board A01, story 1.1).
+    // Home's sky block carries the story read last (NEWLOOK-3, board A01, story 1.1).
     await again.goto('/');
-    const heroCard = again.getByRole('region', { name: 'Continue reading' }).first();
+    const heroCard = again.locator('section[aria-labelledby="home-new-chapter"]');
+    await expect(heroCard.getByRole('heading', { name: 'Raftul bibliotecii' })).toBeVisible();
     await expect(heroCard.getByRole('meter')).toBeVisible();
     await expect(
-      heroCard.getByRole('link', { name: 'Continue reading Raftul bibliotecii' }),
-    ).toHaveAttribute('href', `/s/${storySlug}/libre2e1`);
+      heroCard.getByRole('link', { name: /^(Finish|Continue|Start) chapter \d+$/ }),
+    ).toHaveAttribute('href', /\/s\/.+\/libre2e1$/);
     await again.goto(`/s/${storySlug}`);
     await expect(again.getByRole('link', { name: 'Continue chapter 1' })).toBeVisible();
     // Bundle 2 (board B01): the drop-down sits in the sheet "In library" opens.
@@ -151,7 +153,8 @@ test.describe('library and continue reading (S1-E4-03)', () => {
         runSql(`select shelf from public.library_entries where user_id = '${readerId}';`).trim(),
       )
       .toBe('saved');
-    await page.goto('/library');
+    // NEWLOOK-6 (board C01): Reading, Saved and Finished sit on the Reading lists tab.
+    await page.goto('/library?tab=lists');
     const shelves = page.getByRole('group', { name: 'Shelf' });
     await expect(shelves.getByRole('radio', { name: 'Reading · 0' })).toBeChecked();
     await shelves.getByText('Saved · 1').click();
@@ -168,7 +171,7 @@ test.describe('library and continue reading (S1-E4-03)', () => {
     // chapter now comes out, after the save.
     runSql(`update public.stories set last_chapter_published_at = now() + interval '1 minute'
       where slug = '${storySlug}';`);
-    const page = await openAs(browser, 'teen_17', '/library');
+    const page = await openAs(browser, 'teen_17', '/library?tab=lists');
     await page.getByRole('group', { name: 'Shelf' }).getByText('Saved · 1').click();
     const card = page
       .getByRole('listitem')
@@ -207,8 +210,8 @@ test.describe('library and continue reading (S1-E4-03)', () => {
         values ('${readerId}', '00000000-0000-4000-8000-000000000001');
       insert into public.follows_stories (user_id, story_id)
         select '${readerId}', id from public.stories where slug = '${storySlug}';`);
-    // Step 2: the Library on a phone, with nothing scrolling sideways.
-    const page = await openAs(browser, 'teen_17', '/library');
+    // Step 2: the Library's Following tab on a phone, with nothing scrolling sideways.
+    const page = await openAs(browser, 'teen_17', '/library?tab=following');
     await page.setViewportSize({ width: 390, height: 900 });
     await expect(page.getByRole('heading', { level: 3, name: 'Stories · 1' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 3, name: 'Writers · 1' })).toBeVisible();
@@ -217,43 +220,61 @@ test.describe('library and continue reading (S1-E4-03)', () => {
     await page.context().close();
   });
 
-  test('the Library comes in board C01’s order, with the second banner after What you follow', async ({
+  test('the Shelves tab comes in board C01’s order, and Following holds the second banner', async ({
     browser,
   }) => {
-    // teen_17 has a story on a shelf and follows from the tests above, so every section shows.
-    const page = await openAs(browser, 'teen_17', '/library');
+    // adult_writer has stories of their own, so the Library isn't new and Written by you shows.
+    const page = await openAs(browser, 'adult_writer', '/library');
     await page.setViewportSize({ width: 1440, height: 900 });
+    const tabs = page.getByRole('navigation', { name: 'Library' });
+    await expect(tabs.getByRole('link', { name: 'Shelves' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
     await expect(page.getByRole('heading', { level: 2, name: 'Written by you' })).toBeVisible();
-    await expect(page.locator('[data-ad]')).toHaveCount(2);
-    // Each section's heading and each banner, in the order they come down the page.
+    await expect(page.locator('main [data-ad]')).toHaveCount(1);
+    await expect(page.locator('#reading-days')).toBeVisible();
+    // Reading days (or its invitation) comes before the banner, and Written by you after it.
     const order = await page
-      .locator('main h2, main [data-ad]')
+      .locator('main #reading-days, main [data-ad], main h2')
       .evaluateAll((parts) =>
-        parts.map((part) => (part.hasAttribute('data-ad') ? 'banner' : (part.textContent ?? ''))),
+        parts.map((part) => {
+          if (part.hasAttribute('data-ad')) return 'banner';
+          if (part.id === 'reading-days') return 'reading days';
+          return part.textContent ?? '';
+        }),
       );
-    const wanted = ['Continue reading', 'banner', 'Bookshelves', 'What you follow', 'banner'];
-    const found = order.filter((part) => wanted.includes(part));
-    expect(found).toEqual(wanted);
-    expect(order.indexOf('Written by you')).toBeGreaterThan(order.lastIndexOf('banner'));
+    expect(order.indexOf('reading days')).toBeLessThan(order.indexOf('banner'));
+    expect(order.indexOf('Written by you')).toBeGreaterThan(order.indexOf('banner'));
+    // The Following tab holds What you follow and the page's second banner.
+    await tabs.getByRole('link', { name: 'Following' }).click();
+    await expect(page).toHaveURL(/\/library\?tab=following$/);
+    await expect(page.getByRole('heading', { level: 2, name: 'What you follow' })).toBeVisible();
+    await expect(page.locator('main [data-ad]')).toHaveCount(1);
     await page.context().close();
   });
 
-  test('a new reader’s Library is the short one, with Find a story and no banner', async ({
+  test('a new reader’s Library is board C08’s, with Find a story and the first bookshelf', async ({
     browser,
   }) => {
     // support keeps no library: nothing shelved, no bookshelf, nobody followed (board C08).
     const page = await openAs(browser, 'support', '/library');
-    await expect(page.getByRole('heading', { level: 2, name: 'What you follow' })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: 'Bookshelves' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { level: 2, name: 'Stories that belong together' }),
+    ).toBeVisible();
     await expect(page.getByRole('link', { name: 'Find a story' })).toHaveAttribute(
       'href',
       '/discover',
     );
+    await expect(page.getByRole('heading', { level: 2, name: 'First bookshelf' })).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: 'Empty place: find stories for First bookshelf' }),
+    ).toHaveCount(10);
+    await expect(page.getByRole('heading', { level: 2, name: 'Written by you' })).toHaveCount(0);
+    await page.goto('/library?tab=following');
     await expect(
       page.getByText('Follow writers and stories to hear when something new is out.'),
     ).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: 'Written by you' })).toHaveCount(0);
-    await expect(page.locator('[data-ad]')).toHaveCount(0);
     await page.context().close();
   });
 

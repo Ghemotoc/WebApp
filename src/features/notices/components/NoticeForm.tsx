@@ -1,7 +1,7 @@
 /**
- * NoticeForm: the public report form's card: what kind of content it is, then the fields for a
- * notice or for an authority's removal order, and Send (story S1-E10-02; board NoticeForm, 7.3;
- * DSA art. 16; Regulation (EU) 2021/784 art. 15). Needs the lawyer's review before launch.
+ * NoticeForm: the public report form inside JoinBand's card (board J11, NEWLOOK-12b): the title,
+ * what kind of content it is, then the fields for a notice or for an authority's removal order,
+ * and Send across the card (story S1-E10-02; DSA art. 16; Regulation (EU) 2021/784 art. 15). Needs the lawyer's review before launch.
  *
  * The form checks the answers itself before sending, lists what is wrong next to each field and
  * moves focus to the first one (WCAG 2.2, 3.3.1). /report?kind=removal_order opens it on the order,
@@ -107,11 +107,11 @@ export function NoticeForm({ language, isSending, failure, onSend }: NoticeFormP
       noValidate
       onSubmit={handleSubmit}
       aria-labelledby="notice-form-heading"
-      className="relative flex flex-col gap-4 rounded-card border border-border bg-surface p-4 lg:p-8 shadow-card"
+      className="relative flex flex-col gap-4"
     >
-      {/* Board J11 draws no heading in the card; this one names the form for screen readers and
-          says when it has turned into a removal order. */}
-      <h2 id="notice-form-heading" className="sr-only">
+      {/* The card's title, as on board J11 (NEWLOOK-12b); it also names the form and says when it
+          has turned into a removal order. The card around it is JoinBand's. */}
+      <h2 id="notice-form-heading" className="m-0 type-title text-ink-heading">
         {t(isOrder ? 'order.heading' : 'form.heading')}
       </h2>
       <NoticeKindPicker
@@ -129,9 +129,10 @@ export function NoticeForm({ language, isSending, failure, onSend }: NoticeFormP
           {t(`failures.${failure}`, { supportEmail: brand.supportEmail })}
         </Notice>
       )}
-      {/* Send, then the promise under it in the small meta size, as on the board. */}
-      <div className="flex flex-col items-start gap-3">
-        <Button type="submit" size="lg" disabled={isSending}>
+      {/* Send across the card's width in the big size, then what happens next in the small
+          meta size, as on board J11. */}
+      <div className="flex flex-col gap-3">
+        <Button type="submit" size="hero" className="w-full" disabled={isSending}>
           {t(sendLabelKey(isSending, isOrder))}
         </Button>
         <p className="m-0 type-meta text-ink-muted">{t('form.aPersonReads')}</p>

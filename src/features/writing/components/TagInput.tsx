@@ -42,14 +42,14 @@ function TagChip({
 }) {
   const { t } = useTranslation('writing');
   return (
-    <span className="inline-flex h-10 items-center gap-1 rounded-full border border-(--pill-plum-border) bg-(--pill-plum-bg) pl-4 type-body leading-none font-semibold text-(--pill-plum-text)">
+    <span className="inline-flex h-9 items-center gap-1 pr-1 rounded-field border border-hero-line bg-hero pl-3 type-meta leading-none font-semibold text-ink-heading">
       {tag}
       {isWaiting && <span className="ml-2 font-normal">{t('newStory.tagWaiting')}</span>}
       <button
         type="button"
         aria-label={t('newStory.removeTag', { tag })}
         onClick={onRemove}
-        className="inline-flex size-9 items-center justify-center rounded-full text-(--pill-plum-text) hover:bg-tint"
+        className="inline-flex size-7 items-center justify-center rounded-cover text-ink-heading hover:bg-tint"
       >
         <svg
           width="14"
@@ -166,10 +166,11 @@ export function TagInput({ tags, onChange, errorMessage }: TagInputProps) {
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="type-body font-semibold text-ink">
-        {t('newStory.tags')}
+      <label htmlFor={id} className="type-label font-semibold text-ink-heading">
+        {t('newStory.tags')}{' '}
+        <span className="type-meta font-normal text-ink-muted">{t('newStory.optional')}</span>
       </label>
-      <div className="flex flex-wrap items-center gap-2 rounded-card border border-control-border bg-surface p-2">
+      <div className="flex min-h-12 flex-wrap items-center gap-2 rounded-field border border-control-border bg-field p-2">
         {tags.map((tag) => (
           <TagChip
             key={tag}

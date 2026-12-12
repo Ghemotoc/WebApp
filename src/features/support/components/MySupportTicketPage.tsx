@@ -6,24 +6,26 @@
  * internal note), then a box to answer: answering a solved request, or one waiting for the
  * person, opens it again (criterion 7). A closed request says to ask again; one staff merged
  * into another links to it (part h4a, criterion 9). A number that isn't theirs reads as "not
- * found". Since user stories bundle 10 (board J21) the page opens with the trail "Settings /
- * Support requests / Request 2041", then the subject as the title with one meta line under it (the
- * state in bold, the request number, what it is about), the messages as blocks (the team's
- * tinted), and the answer box straight on the page with "Text only. Files can’t be sent here."
+ * found". Since NEWLOOK-12b it is board J21 inside Settings' frame (SupportFrame, the trail
+ * "Settings / Account / Support requests / Request 2041"): the subject as the title with one meta
+ * line under it (the state in bold, the request number, what it is about), the messages as blocks
+ * (the team's tinted), and the answer in an Isabelline box with "Text only. Files can’t be sent
+ * here."
  * Who shows it: the router. What it calls: useMyTicket, ticketStatusPill.
  */
 import { Link, useParams } from 'react-router';
 
 import { MetaLine } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
-import { PageContainer } from '@/components/ui/PageContainer';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
+import { SettingsPageHead } from '@/components/ui/SettingsPageHead';
 
 import type { MyTicket } from '../api/supportTickets';
 import { useMyTicket } from '../hooks/useMySupport';
 import { ticketStatusPill } from '../lib/ticketStatusPill';
 import { useSupportTranslation } from '../registerSupportTranslations';
 
-import { SupportBreadcrumb } from './SupportBreadcrumb';
+import { SupportFrame } from './SupportFrame';
 import { SupportReplyForm } from './SupportReplyForm';
 import { TicketMessageList, type TicketMessageItem } from './TicketMessageList';
 
@@ -59,11 +61,8 @@ function LoadedTicket({
   const lastFromTeam = ticket.messages.at(-1)?.fromTeam ?? false;
   const pill = ticketStatusPill(ticket.status, lastFromTeam);
   return (
-    <div className="flex max-w-[760px] flex-col gap-8">
-      <header className="flex min-w-0 flex-col gap-2">
-        <h1 className="m-0 type-title break-words text-ink-heading lg:type-display">
-          {ticket.subject}
-        </h1>
+    <div className="flex min-w-0 flex-col gap-6">
+      <SettingsPageHead title={ticket.subject}>
         <MetaLine
           facts={[
             { text: t(`list.states.${pill.state}`), kind: 'state' },
@@ -71,7 +70,7 @@ function LoadedTicket({
             { text: t(`categories.${ticket.category}`) },
           ]}
         />
-      </header>
+      </SettingsPageHead>
       <TicketMessageList messages={items} label={t('ticket.messagesLabel')} layout="blocks" />
       {ticket.mergedInto !== null && (
         <p className="m-0 text-ink-muted">
@@ -96,7 +95,8 @@ function LoadedTicket({
 function ReplyCard({ ticket, state }: { ticket: MyTicket; state: ReturnType<typeof useMyTicket> }) {
   const { t } = useSupportTranslation();
   return (
-    <div className="flex flex-col gap-3">
+    // The answer box in Isabelline, as on board J21 (kit `.setcard`).
+    <div className="flex flex-col gap-3 rounded-card bg-surface px-6 py-6">
       <SupportReplyForm
         id="support-reply"
         label={t('ticket.replyLabel')}
@@ -122,7 +122,7 @@ function ReplyCard({ ticket, state }: { ticket: MyTicket; state: ReturnType<type
 function TicketBody({ state }: { state: ReturnType<typeof useMyTicket> }) {
   const { t } = useSupportTranslation();
   if (state.ticket.isError) return <Notice tone="error">{t('ticket.loadFailed')}</Notice>;
-  if (state.ticket.isPending) return null;
+  if (state.ticket.isPending) return <PagePlaceholder shape="people" isInsidePage />;
   if (state.ticket.data === null)
     return <p className="m-0 text-ink-muted">{t('ticket.notFound')}</p>;
   return <LoadedTicket ticket={state.ticket.data} state={state} />;
@@ -138,10 +138,11 @@ export function MySupportTicketPage() {
   const ticketNumber = Number(useParams().number ?? '0');
   const state = useMyTicket(ticketNumber);
   return (
-    <PageContainer className="flex flex-col gap-8 pt-8 pb-16">
-      <title>{t('ticket.documentTitle', { number: ticketNumber })}</title>
-      <SupportBreadcrumb current={t('list.requestNumber', { number: ticketNumber })} />
+    <SupportFrame
+      documentTitle={t('ticket.documentTitle', { number: ticketNumber })}
+      current={t('list.requestNumber', { number: ticketNumber })}
+    >
       <TicketBody state={state} />
-    </PageContainer>
+    </SupportFrame>
   );
 }

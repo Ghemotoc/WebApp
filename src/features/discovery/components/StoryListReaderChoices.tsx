@@ -18,6 +18,7 @@ import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Chip } from '@/components/ui/Chip';
+import { FactTip } from '@/components/ui/FactTip';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Select } from '@/components/ui/Select';
 import { storyRatingReasons, storyRatings } from '@/schemas/story';
@@ -68,9 +69,14 @@ function HighestRatingSelect({ request, onChange }: StoryListReaderChoicesProps)
           onChange({ ...request, highestRating });
         }}
       />
-      <p id={hintId} className="m-0 type-meta text-ink-muted">
-        {t('seeAll.ratingUpToHint')}
-      </p>
+      {/* "Hidden by age" with the rule in the i; the drop-down points at the tip (Version 41, A05). */}
+      <FactTip
+        className="text-ink-muted"
+        tooltipId={hintId}
+        fact={t('seeAll.ratingHiddenFact')}
+        text={t('seeAll.ratingSentence')}
+        buttonLabel={t('seeAll.ratingHiddenTipLabel')}
+      />
     </div>
   );
 }

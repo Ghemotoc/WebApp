@@ -100,7 +100,7 @@ export function takeKeptAnswers(): Json | null {
  *
  * @param client - the shared Supabase client
  * @param provider - the provider chosen
- * @param answers - the checked year, month and username
+ * @param answers - the checked date of birth and username
  * @param context - the invite, the legal versions, the language and the signed country
  * Errors: throws when the answers can't be kept or Supabase refuses to start.
  */

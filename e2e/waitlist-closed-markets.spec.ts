@@ -24,6 +24,7 @@ import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessib
 import { runSql } from './support/database';
 import { makeTestClient, signInPersona, useSessionInBrowser } from './support/personas';
 import { createTestAccount } from './support/testAccounts';
+import { fillBirthDate } from './support/birthDate';
 
 /** The stamp every synthetic account of this run carries, so clean-up finds them. */
 const stamp = Date.now();
@@ -113,7 +114,7 @@ test.describe('sign-ups from a country outside the markets (MARKETS-2b; every co
     await page.getByRole('textbox', { name: 'Username' }).fill(`joins.${stamp}`);
     await page.getByLabel('Password', { exact: true }).fill(password);
     await page.getByLabel('Confirm password').fill(password);
-    await page.getByRole('combobox', { name: 'Year of birth' }).selectOption('1990');
+    await fillBirthDate(page, '1990-03-14');
     await page.getByRole('radio', { name: 'Read' }).click();
     await page.getByRole('checkbox', { name: /I agree to the/ }).check();
     await page.getByRole('button', { name: 'Create account' }).click();

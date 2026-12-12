@@ -21,11 +21,11 @@ describe('qrChoices', () => {
 });
 
 describe('qrSvgFile', () => {
-  it('draws black squares on white inside a quiet border', () => {
+  it('draws Revolver squares on white inside a quiet border', () => {
     const file = qrSvgFile('https://example.test/s/farul');
     expect(file.startsWith('<svg xmlns="http://www.w3.org/2000/svg"')).toBe(true);
     expect(file).toContain('fill="#fff"');
-    expect(file).toContain('fill="#000"');
+    expect(file).toContain('fill="#2a0e33"');
     // The first square can't sit inside the 4-square border.
     expect(file).toContain('<path d="M4 4h1v1h-1z');
   });

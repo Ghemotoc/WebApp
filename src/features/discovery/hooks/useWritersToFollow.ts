@@ -1,8 +1,8 @@
 /**
- * useWritersToFollow: "To follow this week" for the Read page's Writers box (user story 1.4,
- * board A04).
+ * useWritersToFollow: "To follow this week" for the Read page's side box "Writers to follow
+ * this week" (user story 1.4, board A04).
  *
- * Who calls it: components/ReadWritersBox.tsx. What it calls: api/writersToFollow.ts →
+ * Who calls it: components/ReadWritersToFollow.tsx. What it calls: api/writersToFollow.ts →
  * writers_to_follow_now(). What each person sees differs (blocks, themselves), so the cache key
  * names the reader; it shares its first part with New and rising writers, so Settings › Privacy's
  * fresh read after "Suggest me" changes reaches both lists.

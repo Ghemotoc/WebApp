@@ -7,6 +7,8 @@
  * then each premium section's heading with the Premium note, and Supporters and earnings.
  * Who uses it: StoryStatsPage. What it calls: the section components.
  */
+import { HintSlot } from '@/features/tips/components/HintSlot';
+
 import type { StoryStats } from '../api/storyStats';
 import { useStoryStatsTranslation } from '../registerStoryStatsTranslations';
 
@@ -73,7 +75,13 @@ function FreeSections({ stats, isEveryStory }: Omit<StoryStatsBodyProps, 'isComp
 export function StoryStatsBody({ stats, isComparing, isEveryStory }: StoryStatsBodyProps) {
   return (
     <div className="flex flex-col gap-16">
-      <StatsTotals stats={stats} isComparing={stats.deep && isComparing} />
+      <div className="flex flex-col gap-6">
+        <StatsTotals stats={stats} isComparing={stats.deep && isComparing} />
+        {/* Board A16, H3: the hint for new members beside the reads, once a chapter is out. */}
+        {stats.chapters.length > 0 && (
+          <HintSlot hintKey="story_stats" controlId="story-stats-totals" />
+        )}
+      </div>
       {stats.deep ? (
         <PremiumSections stats={stats} isEveryStory={isEveryStory} />
       ) : (

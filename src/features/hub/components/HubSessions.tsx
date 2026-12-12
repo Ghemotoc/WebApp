@@ -1,8 +1,8 @@
 /**
- * HubSessions: "Live sessions" on the Writers' hub (GAPS-12h; since user story 1.3 drawn as plain
- * rows, board A03-WritersHub).
+ * HubSessions: "Live sessions" on the Writers' hub (GAPS-12h; since NEWLOOK-3c drawn as board A03
+ * of the website new look, kit .rows).
  *
- * Each row: the session's title (opening the session in a new tab when it has a link), then
+ * Each row: a clock in a round lilac spot, the session's title (opening the session in a new tab when it has a link), then
  * "13 Nov · Thursday 18:00 · Romanian · 13+ · Together voice room" on this device's clock, and
  * Remind me at the right. Remind me turns pressed with a tick and "Reminder set" shows under the
  * row: a notification arrives in the hour before the start (story 1.3). Signed-in members only;
@@ -53,12 +53,14 @@ function sessionRow(
     href: session.linkUrl ?? undefined,
     outsideLabel: session.linkUrl === null ? undefined : t('hub.sessions.openLabel', { title }),
     facts,
+    icon: 'clock',
     note: session.isReminded ? (
       <p className="m-0 type-meta text-ink-muted">{t('hub.sessions.reminderSet')}</p>
     ) : undefined,
     action: (
       <Button
         variant="secondary"
+        size="small"
         aria-pressed={session.isReminded}
         aria-label={t('hub.sessions.remindLabel', { title })}
         disabled={state.isChanging}

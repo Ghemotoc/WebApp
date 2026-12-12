@@ -1,5 +1,6 @@
 {
   "yearBeforeChrist": "{{year}} î.Hr.",
+  "titleLimit": "Titlurile pot avea cel mult {{max}} de caractere.",
   "home": {
     "documentTitle": "{{productName}}",
     "eyebrow": "Pentru scriitori și cititori",
@@ -12,7 +13,7 @@
     "pageTitle": "{{title}} · {{productName}}",
     "mainNavigation": "Principal",
     "footer": {
-      "about": "Un site gratuit pentru a scrie și a citi povești, poezii, piese de teatru și non-ficțiune. Scriitorii își păstrează drepturile asupra textelor și nu există reclame care urmăresc cititorii. În română și engleză, începând cu România.",
+      "about": "Un site gratuit pentru a scrie și a citi povești, poezii, piese de teatru și non-ficțiune. Fără reclame care urmăresc cititorii.",
       "read": "Citește",
       "trending": "În tendințe săptămâna aceasta",
       "writeAndTalk": "Scrie și discută",
@@ -25,7 +26,25 @@
       "reportWithoutAccount": "Raportează fără cont",
       "aboutApps": "Despre aplicații",
       "forPartners": "Pentru parteneri",
-      "aboutUs": "Despre noi"
+      "aboutUs": "Despre noi",
+      "discover": "Descoperă",
+      "classics": "Clasici",
+      "poetry": "Poezie",
+      "guides": "Ghiduri",
+      "write": "Scrie",
+      "startStory": "Începe o poveste",
+      "storyAtlas": "Atlasul poveștii",
+      "writingGuides": "Ghiduri de scris",
+      "contact": "Contact",
+      "reportProblem": "Raportează o problemă",
+      "terms": "Termeni",
+      "privacy": "Confidențialitate",
+      "cookies": "Cookie-uri",
+      "communityRules": "Regulile comunității",
+      "storeBadge": {
+        "appStore": "Descarcă din App Store",
+        "googlePlay": "Descarcă de pe Google Play"
+      }
     },
     "search": "Caută",
     "searchLabel": "Caută povești, scriitori și în Împreună",
@@ -37,12 +56,12 @@
       "logIn": "Conectare",
       "resetPassword": "Resetează parola",
       "setUp": "Configurează contul",
+      "finishAccount": "Finalizează contul",
       "ageCheck": "Verificarea vârstei",
       "newStory": "Poveste nouă",
       "editChapter": "Editează capitolul",
       "character": "Personaj",
       "reading": "Lectură",
-      "chat": "Conversație",
       "newThread": "Discuție nouă",
       "thread": "Discuție"
     }
@@ -79,7 +98,27 @@
     "help": "Ajutor",
     "write": "Scrie",
     "notificationsManyUnread": "Notificări, {{number}} noi",
-    "messagesManyUnread": "Mesaje, {{number}} conversații cu mesaje noi"
+    "messagesManyUnread": "Mesaje, {{number}} conversații cu mesaje noi",
+    "inbox": "Inbox",
+    "inboxUnread_one": "Inbox, {{count}} nou",
+    "inboxUnread_few": "Inbox, {{count}} noi",
+    "inboxUnread_other": "Inbox, {{count}} de noi",
+    "inboxManyUnread": "Inbox, {{number}} noi",
+    "logIn": "Conectează-te",
+    "joinFree": "Înscrie-te gratuit",
+    "search": "Caută",
+    "classes": "Clase",
+    "menu": {
+      "discover": "Descoperă",
+      "classics": "Clasici",
+      "poetry": "Poezie",
+      "startStory": "Începe o poveste",
+      "writingGuides": "Ghiduri de scris",
+      "storyAtlas": "Atlasul poveștii",
+      "forums": "Forumuri",
+      "spaces": "Spații",
+      "joinClass": "Intră într-o clasă"
+    }
   },
   "theme": {
     "label": "Mod",
@@ -87,7 +126,8 @@
     "light": "Luminoasă",
     "night": "Noapte",
     "dayMode": "Mod de zi",
-    "nightMode": "Mod de noapte"
+    "nightMode": "Mod de noapte",
+    "day": "Zi"
   },
   "language": {
     "label": "Limbă",
@@ -110,9 +150,11 @@
     "readingSaving": "Se salvează…",
     "readingSaved": "Salvat. Listele de povești urmează acum aceste limbi.",
     "readingSaveFailed": "Nu am putut salva. Verifică conexiunea și încearcă din nou.",
-    "readingLoadFailed": "Nu am putut încărca limbile în care citești. Reîncarcă pagina ca să încerci din nou."
+    "readingLoadFailed": "Nu am putut încărca limbile în care citești. Reîncarcă pagina ca să încerci din nou.",
+    "barLabel": "Limbă: {{language}}"
   },
   "shelf": {
+    "rankNumber": "Numărul {{rank}},",
     "regionLabel": "{{title}}, se derulează lateral",
     "previousIn": "Înapoi în {{title}}",
     "nextIn": "Mai departe în {{title}}",
@@ -144,10 +186,15 @@
   },
   "notFound": {
     "documentTitle": "Pagina nu a fost găsită",
-    "heading": "Nu găsim pagina asta",
-    "body": "Poate a fost mutată sau povestea a devenit privată. Încearcă o căutare sau întoarce-te la Citește.",
-    "search": "Caută pe {{productName}}",
-    "goDiscover": "Mergi la Citește"
+    "titleLine1": "Ai pierdut",
+    "titleLine2": "firul.",
+    "lead": "Adresa nu duce nicăieri. Restul {{productName}} e la un clic distanță.",
+    "heading": "Pagina asta nu e aici",
+    "body": "Poate a fost mutată sau povestea a devenit privată.",
+    "searchLabel": "Caută pe {{productName}}",
+    "searchPlaceholder": "Caută povești, scriitori și Împreună",
+    "goDiscover": "Mergi la Citește",
+    "goHome": "Mergi la Acasă"
   },
   "errorPage": {
     "documentTitle": "A apărut o problemă",
@@ -218,12 +265,8 @@
     }
   },
   "website": {
-    "whyEyebrow": "De ce să scrii aici",
-    "coverWall": "Coperte de povești de pe {{productName}}: {{titles}}",
     "trending": "Populare săptămâna asta",
-    "trendingEyebrow": "Populare",
     "completed": "Povești terminate",
-    "completedEyebrow": "Terminate",
     "readFailed": "Nu am putut încărca textul acestei pagini. Verifică conexiunea și încearcă din nou.",
     "noticeLabel": "Anunț",
     "noticeMore": "Află mai multe",
@@ -234,6 +277,7 @@
       "heading": "Cu ce te putem ajuta?",
       "intro": "Ghiduri scurte despre scris, citit și siguranță aici, plus răspunsuri la întrebările puse cel mai des.",
       "questions": "Întrebări frecvente",
+      "inThisPage": "Pe această pagină",
       "back": "Pagini de ajutor",
       "notFoundHeading": "Nu găsim această pagină de ajutor",
       "notFound": "Poate a fost mutată sau scoasă. Toate paginile de ajutor sunt pe pagina Ajutor.",
@@ -249,29 +293,17 @@
       "updatedLine_other": "Actualizat pe {{date}} · {{count}} de minute de citit",
       "stillStuck": {
         "heading": "Tot nu ai găsit?",
-        "supportTitle": "Întreabă echipa de ajutor",
-        "supportLine": "Un om citește fiecare cerere. De obicei răspundem într-o zi lucrătoare.",
-        "contactTitle": "Contactează-ne",
-        "contactLine": "Întrebări despre {{productName}}, parteneri și școli.",
-        "reportTitle": "Raportează ceva",
-        "reportLine": "Poți raporta și fără cont.",
-        "safetyTitle": "Cum îi ținem pe oameni în siguranță",
-        "safetyLine": "Vârste, mesaje, clasificări și raportări."
+        "line": "Un om răspunde la fiecare cerere.",
+        "askForHelp": "Cere ajutor",
+        "contact": "Contactează-ne",
+        "report": "Raportează ceva",
+        "safetyLink": "Cum îi ținem pe oameni în siguranță: regulile comunității"
       }
     },
-    "allGenres": "Orice gen",
-    "genreChips": "Arată poveștile populare pe genuri",
-    "noTrending": "Încă nu e populară nicio poveste din acest gen. Încearcă altul.",
-    "spacesLabel": "Spații pornite de oameni",
-    "busyThreads": "Discuții active săptămâna asta",
-    "threadLine_one": "Pornită de {{name}} · {{count}} răspuns",
-    "threadLine_few": "Pornită de {{name}} · {{count}} răspunsuri",
-    "threadLine_other": "Pornită de {{name}} · {{count}} de răspunsuri",
-    "questionsEyebrow": "Întrebări",
     "moreHelp": {
-      "lead": "Altceva?",
-      "contact": "Contactează-ne",
-      "guidelines": "Citește regulile comunității",
+      "label": "Mai mult ajutor înainte de înscriere",
+      "anythingElse": "Pentru orice altceva, scrie la",
+      "help": "Mai multe întrebări în Ajutor",
       "report": "Raportează ceva fără cont"
     },
     "homeComment": {
@@ -279,7 +311,28 @@
       "onParagraph": "la paragraful {{number}}",
       "commented": "a comentat",
       "place": "{{story}} · Capitolul {{position}}"
-    }
+    },
+    "landing": {
+      "passageLabel": "Dintr-un clasic",
+      "readFromHere": "Citește de aici",
+      "readFromHereLabel": "Citește de aici: {{title}}",
+      "anotherPassage": "Alt pasaj",
+      "sketch": {
+        "prose": "Proză",
+        "poem": "Poezie",
+        "play": "Piesă",
+        "titleLabel": "Titlul capitolului",
+        "titlePlaceholder": "Titlul capitolului",
+        "textLabel": "Textul poveștii",
+        "textPlaceholder": "Începe să scrii aici. Nimic nu se salvează până nu te înscrii.",
+        "words_one": "{{count}} cuvânt",
+        "words_few": "{{count}} cuvinte",
+        "words_other": "{{count}} de cuvinte"
+      }
+    },
+    "allGenres": "Orice gen",
+    "genreChips": "Arată poveștile populare pe genuri",
+    "noTrending": "Încă nu e populară nicio poveste din acest gen. Încearcă altul."
   },
   "sheet": {
     "close": "Închide"
@@ -299,6 +352,7 @@
     "done": ", gata"
   },
   "loading": {
+    "page": "Se încarcă pagina…",
     "shelf": "Se încarcă poveștile…"
   },
   "undo": {
@@ -307,6 +361,7 @@
   },
   "chapterKinds": {
     "numbered": "Capitolul {{number}}",
+    "numbered_poem": "Poezia {{number}}",
     "names": {
       "chapter": "Capitol",
       "prologue": "Prolog",

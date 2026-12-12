@@ -21,14 +21,15 @@
  */
 import { type Browser, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
+import { chooseFooterLanguage } from './support/footerLanguage';
 
 import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser } from './support/personas';
 
 /** The home heading in each seeded language. */
-const romanianHeading = 'Scrie povești. Fii citit.';
-const englishHeading = 'Write stories. Get read.';
+const romanianHeading = 'Citește mai mult. Scrie mai mult. Discută cu lumea.';
+const englishHeading = 'Read more. Write more. Talk about it.';
 
 /**
  * Opens an address as a signed-out visitor who has chosen a language in this browser.
@@ -85,7 +86,8 @@ test.describe('Website pages by country and language (LOCALISE-1)', () => {
       await route.continue();
     });
     await page.goto('/');
-    await page.getByRole('contentinfo').getByRole('link', { name: 'Informații legale' }).click();
+    // NEWLOOK-2: the footer's Terms opens the Legal centre.
+    await page.getByRole('contentinfo').getByRole('link', { name: 'Termeni', exact: true }).click();
     await expect(page).toHaveURL(/\/legal\/terms$/);
     await expect(page.getByRole('navigation', { name: 'Documente legale' })).toBeVisible();
   });
@@ -98,7 +100,7 @@ test.describe('Website pages by country and language (LOCALISE-1)', () => {
     // and a pick made before that is undone by it (24 Nov 2026).
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
-    await page.getByRole('contentinfo').getByRole('combobox', { name: 'Limbă' }).selectOption('en');
+    await chooseFooterLanguage(page, 'English');
     await expect(page).toHaveURL(/\/ro\/en$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(englishHeading);
@@ -128,7 +130,7 @@ test.describe('Website pages by country and language (LOCALISE-1)', () => {
     for (const address of ['/fr/en', '/se/ro', '/ro/en/no-such-page']) {
       const page = await openWithChoice(browser, address, 'en');
       await expect(
-        page.getByRole('heading', { level: 1, name: 'We can’t find that page' }),
+        page.getByRole('heading', { level: 2, name: 'This page isn’t here' }),
       ).toBeVisible();
       await page.context().close();
     }

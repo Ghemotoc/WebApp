@@ -1,7 +1,6 @@
 {
   "documentTitle": "Bibliotecă",
   "title": "Bibliotecă",
-  "intro": "Continuă de unde ai rămas. Locul din fiecare capitol e păstrat pe orice dispozitiv pe care intri în cont.",
   "signedOut": {
     "title": "Păstrează o bibliotecă",
     "body": "Intră în cont ca să păstrezi povești pentru mai târziu și să continui de unde ai rămas, pe orice dispozitiv.",
@@ -50,17 +49,16 @@
     "empty": {
       "reading": "Încă nimic aici. Deschide orice capitol și povestea ajunge pe acest raft.",
       "saved": "Nimic păstrat pentru mai târziu. Folosește „Bibliotecă” pe pagina unei povești ca s-o păstrezi.",
-      "finished": "Poveștile citite până la capăt ajung aici.",
-      "mine": "Poveștile pe care le scrii apar aici, inclusiv ciornele. Doar tu vezi acest raft."
+      "finished": "Poveștile citite până la capăt ajung aici."
     },
     "mine": {
       "label": "Scrise de tine",
       "draft": "Ciornă",
       "ongoing": "În curs",
       "completed": "Terminată",
-      "newStory": "Începe o poveste nouă",
       "loadFailed": "Nu ți-am putut încărca poveștile. Verifică-ți conexiunea și încearcă din nou.",
-      "openWrite": "Deschide Scrie"
+      "openWrite": "Deschide Scrie",
+      "footer": "Doar tu vezi lista asta. Cifrele, notițele și toate uneltele poveștii sunt în Scrie."
     },
     "tabs": {
       "reading": "Citesc acum",
@@ -95,12 +93,15 @@
   },
   "startReading": "Începe lectura",
   "continueChapter": "Continuă capitolul {{number}}",
+  "continueChapter_poem": "Continuă: poezia {{number}}",
   "continueChapterNamed": "Continuă {{kindInSentence}}",
   "habit": {
     "heading": "Zile de citit",
     "offBody": "Numără zilele în care citești și pune-ți o țintă zilnică. Doar tu o vezi.",
     "turnOn": "Pornește",
-    "privateNote": "Doar tu vezi asta. Păstrăm minutele din fiecare zi, timp de două săptămâni.",
+    "privateFact": "Privat",
+    "privateTip": "Nimeni altcineva nu vede zilele de citit. Păstrăm minutele din fiecare zi, timp de două săptămâni.",
+    "privateTipLabel": "Despre zilele de citit",
     "target": "Ținta zilnică, în minute",
     "remindMe": "Amintește-mi dacă n-am atins-o",
     "reminderTime": "Ora",
@@ -122,17 +123,13 @@
     "chartDay_few": "{{day}}: {{count}} minute",
     "chartDay_other": "{{day}}: {{count}} de minute",
     "done": "Gata",
-    "todayOf": "Minute citite azi: {{minutes}} din {{target}}",
+    "todayOf": "{{minutes}} din {{target}} minute azi",
     "todayMinutes_one": "Minute citite azi: {{count}}",
     "todayMinutes_few": "Minute citite azi: {{count}}",
     "todayMinutes_other": "Minute citite azi: {{count}}",
-    "targetReached": "Ținta de azi e atinsă",
-    "planTarget_one": "Ținta: un minut pe zi.",
-    "planTarget_few": "Ținta: {{count}} minute pe zi.",
-    "planTarget_other": "Ținta: {{count}} de minute pe zi.",
-    "planNoTarget": "Fără țintă zilnică.",
-    "planReminder": "Memento la {{time}}.",
-    "changeInSettings": "Schimbă în Setări"
+    "changeTarget": "Schimbă ținta",
+    "todayBar": "Azi",
+    "targetLine": "{{count}} min"
   },
   "thanks": {
     "button": "Spune că ai terminat povestea",
@@ -144,8 +141,6 @@
   },
   "lists": {
     "heading": "Rafturi",
-    "intro": "Păstrează povești pe un raft, sub orice nume. Un raft rămâne privat până îl faci public.",
-    "empty": "Niciun raft încă. Fă unul, apoi adaugă povești din pagina unei povești.",
     "loadFailed": "Rafturile nu au putut fi încărcate. Verifică conexiunea și încearcă din nou.",
     "count_one": "{{count}} poveste",
     "count_few": "{{count}} povești",
@@ -169,7 +164,10 @@
       "addLabel": "Adaugă pe {{name}}",
       "removeLabel": "Scoate de pe {{name}}",
       "fullLabel": "{{name}} e plin",
-      "limitNote": "În planul gratuit: {{shelves}} rafturi, câte {{books}} cărți pe fiecare."
+      "close": "Închide",
+      "rowOn": "{{count}} · povestea e pe el",
+      "inHistory": "Povestea e deja în Istoric. Rafturile sunt în plus.",
+      "limitTip": "Planul gratuit păstrează {{shelves}} rafturi de câte {{books}} cărți. Un raft e privat."
     },
     "errors": {
       "nameLength": "Numele unui raft are între 1 și 60 de caractere.",
@@ -203,18 +201,75 @@
       "emptyOther": "Nimic de pe acest raft nu îți este deschis acum.",
       "discover": "Caută povești",
       "removedUndo": "Ai scos „{{title}}” de pe raft.",
-      "rename": "Redenumește"
+      "rename": "Redenumește",
+      "orderNote": "Cărțile rămân în ordinea în care au fost adăugate. Până la 18 ani, doar tu vezi un raft.",
+      "chapterOf": "Capitolul {{number}} din {{total}}",
+      "chapterNumberOnly": "Capitolul {{number}}",
+      "chapterNamed": "{{kind}}"
     },
     "books": "{{filled}} din {{count}} cărți",
-    "full": "Plin",
-    "shelvesUsed": "{{filled}} din {{shelves}} rafturi · câte {{books}} cărți pe fiecare în planul gratuit",
-    "findStories": "Caută povești pentru {{name}}",
-    "coverLink": "{{title}}, {{penName}}"
+    "coverLink": "{{title}}, {{penName}}",
+    "filled": "{{filled}} din {{count}}",
+    "rename": "Redenumește raftul",
+    "renameLabel": "Redenumește raftul: {{name}}",
+    "emptyPlace": "Loc gol: găsește povești pentru {{name}}",
+    "slotEmpty": "Gol",
+    "shelvesCount": "{{filled}} din {{shelves}} rafturi",
+    "shelvesTip": "Planul gratuit păstrează {{shelves}} rafturi de câte {{books}} cărți. Un raft rămâne privat până îl faci public.",
+    "shelvesTipLabel": "Despre rafturi"
   },
   "offline": {
     "heading": "Descărcate pentru citit offline",
     "state": "Vine cu aplicațiile",
     "body": "Cititul offline vine cu aplicațiile {{productName}} pentru calculatoare și telefoane, după testul din martie 2027. Descărcările rămân încuiate în aplicație, așa că nu pot fi deschise ca fișiere în altă parte, și sunt șterse după 30 de zile sau imediat ce ieși din cont.",
     "website": "Pe site nu ai nimic de descărcat. Până apar aplicațiile, citești online aici, pe orice dispozitiv pe care intri în cont."
+  },
+  "goal": {
+    "heading": "Doar tu vezi asta",
+    "progress_one": "{{done}} din {{count}} poveste luna aceasta",
+    "progress_few": "{{done}} din {{count}} povești luna aceasta",
+    "progress_other": "{{done}} din {{count}} de povești luna aceasta",
+    "label": "Ținta de citit",
+    "change": "Schimbă ținta",
+    "noneTitle": "Încă nicio țintă de citit",
+    "noneBody": "Opțional. Alege ce citești și cât.",
+    "set": "Alege o țintă",
+    "formHeading": "Ținta de citit",
+    "formIntro": "O poveste se numără când ajunge pe raftul Terminate. Doar tu vezi ținta.",
+    "form": "Ce citești",
+    "forms": {
+      "any": "Orice poveste",
+      "fiction": "Ficțiune",
+      "poetry": "Poezie",
+      "nonfiction_essays": "Non-ficțiune",
+      "plays": "Teatru"
+    },
+    "count": "Povești pe lună",
+    "countHint": "Între 1 și 50.",
+    "countMissing": "Scrie câte povești pe lună, între 1 și 50.",
+    "save": "Salvează ținta",
+    "cancel": "Renunță",
+    "remove": "Șterge ținta",
+    "saveFailed": "Ținta nu s-a salvat. Încearcă din nou.",
+    "loadFailed": "Ținta de citit nu se poate citi acum."
+  },
+  "tabs": {
+    "label": "Bibliotecă",
+    "shelves": "Rafturi",
+    "lists": "Liste de lectură",
+    "following": "Urmărite",
+    "history": "Istoric"
+  },
+  "limits": {
+    "full": "{{shelves}} rafturi de câte {{books}}, gratuit",
+    "some": "{{filled}} din {{shelves}} rafturi de câte {{books}}, gratuit"
+  },
+  "start": {
+    "heading": "Povești care merg împreună",
+    "body": "Fă un raft: până la {{books}} povești pe fiecare, {{shelves}} rafturi în planul gratuit. Poveștile începute apar în Istoric.",
+    "findStory": "Găsește o poveste",
+    "makeFirst": "Fă primul raft",
+    "firstName": "Primul raft",
+    "writersToTry": "Scriitori de încercat"
   }
 }

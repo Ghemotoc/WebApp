@@ -3,12 +3,14 @@
  * /s/:storySlug/atlas/world/:itemId (GAPS-4), the parts of a story's plan its writer shares with
  * readers (story S1-E17-33).
  *
- * PublicPlanHero (the story's cover, its title as a link back to its page and who wrote it),
- * then PublicPlanView. The database
+ * Two columns, as boards E35 to E37 draw them (NEWLOOK-8b): PublicPlanHero (the breadcrumb, "The
+ * story's world" and the lead) and PublicPlanView on the left, PublicPlanStoryCard (the story and
+ * the reader's place) on the right from 1024 px, under the page below that. The database
  * decides what this reader may see (get_public_story_plan(): the story's rating, blocks,
  * moderation and the writer's switches, S1-E17-32 to S1-E17-35); an area that is off or a story
  * the reader may not read gets the same plain message. No doodles: plain reading pages.
- * Who calls it: src/app/router.tsx. What it calls: usePublicPlan, PublicPlanHero and PublicPlanView.
+ * Who calls it: src/app/router.tsx. What it calls: usePublicPlan, PublicPlanHero, PublicPlanView and
+ * PublicPlanStoryCard.
  */
 import { useParams } from 'react-router';
 
@@ -22,6 +24,7 @@ import { findPublicEntry } from '../lib/worldEntries';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { PublicPlanHero } from './PublicPlanHero';
+import { PublicPlanStoryCard } from './PublicPlanStoryCard';
 import { PublicPlanView } from './PublicPlanView';
 
 /** The heading and the area, once the reader may see it. */
@@ -35,16 +38,22 @@ function PublicPlanBody({
   itemId: string | undefined;
 }) {
   return (
-    <>
-      <PublicPlanHero plan={plan} storyAddress={`/s/${plan.storySlug}`} />
-      <PublicPlanView
-        plan={plan}
-        area={area}
-        itemId={itemId}
-        base={readerPlanBase(plan.storySlug)}
-        isPreview={false}
-      />
-    </>
+    // Boards E35 to E37: the page and a 400 px story card, 48 px apart, from 1024 px.
+    <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12">
+      <div className="flex min-w-0 flex-col gap-8">
+        <PublicPlanHero plan={plan} storyAddress={`/s/${plan.storySlug}`} />
+        <PublicPlanView
+          plan={plan}
+          area={area}
+          itemId={itemId}
+          base={readerPlanBase(plan.storySlug)}
+          isPreview={false}
+        />
+      </div>
+      <aside className="min-w-0 lg:self-start">
+        <PublicPlanStoryCard plan={plan} />
+      </aside>
+    </div>
   );
 }
 

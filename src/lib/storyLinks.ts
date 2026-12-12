@@ -71,7 +71,8 @@ export function storyPathOfLink(link: string, siteUrl: string = brand.siteUrl): 
 }
 
 /**
- * Builds the Messages address that carries a share link: "/messages?share=<path>".
+ * Builds the Inbox address that carries a share link: "/inbox?show=messages&share=<path>"
+ * (NEWLOOK-9a: the Inbox holds the chats since /messages retired into it).
  *
  * @param link - the full share link
  * @param siteUrl - the website's address (the brand's, unless a test passes one)
@@ -83,7 +84,7 @@ export function messagesAddressForLink(
 ): string | null {
   const path = storyPathOfLink(link, siteUrl);
   if (path === null) return null;
-  return `/messages?${shareParameter}=${encodeURIComponent(path)}`;
+  return `/inbox?show=messages&${shareParameter}=${encodeURIComponent(path)}`;
 }
 
 /** One piece of a message: plain words, or a story link with the path it opens. */

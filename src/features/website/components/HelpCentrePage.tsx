@@ -2,9 +2,9 @@
  * HelpCentrePage: /help, the help pages by section and the questions marked for Help (story
  * S1-E11-12 criteria 2, 8 and 9; the glass look in G5b, board Help).
  *
- * Top to bottom, as on the board: the centred heading and search field in one box (bundle 10,
- * board J25: no eyebrow), the sections as tiles, then Popular questions beside "Still stuck?",
- * both set straight on the page with fine lines between rows. The search narrows the tiles and the
+ * Top to bottom, as on board J25 (NEWLOOK-12b): a lilac band across the page with the big heading
+ * and the wide search field, the sections as Isabelline tiles, then Popular questions beside the
+ * "Still stuck?" box. The search narrows the tiles and the
  * questions in the browser as the visitor types (helpSearch); a line read by screen readers says
  * how many match. The pages and questions are the published CMS content for the visitor's market
  * and language; the page's own title, labels and the "Still stuck?" links are interface text. One
@@ -34,7 +34,7 @@ import { QuestionList } from './QuestionList';
 import { QuestionsStructuredData } from './QuestionsStructuredData';
 
 /**
- * The centred heading and the search field, in one box as on board J25.
+ * The lilac band with the heading and the wide search field (board J25, kit `.hlband`).
  *
  * @param props.query - what is typed in the field
  * @param props.onQueryChange - called with the new words as the visitor types
@@ -49,26 +49,28 @@ function HelpHeader({
 }) {
   const { t } = useTranslation();
   return (
-    <header className="flex flex-col items-center gap-3 rounded-card border border-border bg-surface px-6 py-8 text-center shadow-card lg:px-12">
-      <h1 className="m-0 type-title lg:type-display text-ink-heading">
-        {t('website.help.heading')}
-      </h1>
-      <p className="m-0 max-w-[620px] type-body text-ink-muted">{t('website.help.intro')}</p>
-      {/* role="search" names the landmark; the results change as the visitor types, so the form
-          is never sent anywhere. */}
-      <form
-        role="search"
-        className="mt-3 w-full max-w-[560px] text-left"
-        onSubmit={(event) => event.preventDefault()}
-      >
-        <SearchInput
-          id="help-search"
-          label={t('website.help.searchLabel')}
-          placeholder={t('website.help.searchPlaceholder')}
-          value={query}
-          onChange={(event) => onQueryChange(event.target.value)}
-        />
-      </form>
+    <header className="bg-hero">
+      <PageContainer className="flex flex-col gap-6 pt-12 pb-12 lg:pt-16 lg:pb-14">
+        <h1 className="m-0 type-title text-ink-heading min-[600px]:type-display-2 lg:type-display-1">
+          {t('website.help.heading')}
+        </h1>
+        {/* role="search" names the landmark; the results change as the visitor types, so the
+            form is never sent anywhere. */}
+        <form
+          role="search"
+          className="w-full max-w-[960px]"
+          onSubmit={(event) => event.preventDefault()}
+        >
+          <SearchInput
+            isLarge
+            id="help-search"
+            label={t('website.help.searchLabel')}
+            placeholder={t('website.help.searchPlaceholder')}
+            value={query}
+            onChange={(event) => onQueryChange(event.target.value)}
+          />
+        </form>
+      </PageContainer>
     </header>
   );
 }
@@ -84,8 +86,8 @@ function PopularQuestions({ questions }: { questions: ParsedEntry<QuestionConten
   const { t } = useTranslation();
   if (questions.length === 0) return null;
   return (
-    <section aria-labelledby="help-questions" className="flex min-w-0 flex-col gap-3">
-      <h2 id="help-questions" className="m-0 font-heading type-heading font-bold text-ink-heading">
+    <section aria-labelledby="help-questions" className="flex min-w-0 flex-col gap-4">
+      <h2 id="help-questions" className="m-0 font-heading type-heading text-ink-heading">
         {t('website.help.questions')}
       </h2>
       <QuestionList questions={questions} groupName="help-questions" />
@@ -114,24 +116,26 @@ export function HelpCentrePage() {
   const isSearching = query.trim() !== '';
   const matchCount = shownPages.length + shownQuestions.length;
   return (
-    <PageContainer className="flex flex-col gap-8 pt-8 pb-16">
+    <>
       <title>{t('website.help.documentTitle')}</title>
       <HelpHeader query={query} onQueryChange={setQuery} />
-      {(pages.readFailed || questions.readFailed) && (
-        <Notice tone="error">{t('website.readFailed')}</Notice>
-      )}
-      {/* Step 2: say how many match, for screen readers and, when nothing does, for everyone. */}
-      <p
-        role="status"
-        className={isSearching && matchCount === 0 ? 'm-0 text-center text-ink-muted' : 'sr-only'}
-      >
-        {isSearching ? t('website.help.searchResults', { count: matchCount }) : ''}
-      </p>
-      <HelpTopicTiles pages={shownPages} />
-      <div className="grid items-start gap-8 lg:grid-cols-2">
-        <PopularQuestions questions={shownQuestions} />
-        <HelpStillStuck />
-      </div>
-    </PageContainer>
+      <PageContainer className="flex flex-col gap-12 pt-12 pb-16 lg:gap-14">
+        {(pages.readFailed || questions.readFailed) && (
+          <Notice tone="error">{t('website.readFailed')}</Notice>
+        )}
+        {/* Step 2: say how many match, for screen readers and, when nothing does, for everyone. */}
+        <p
+          role="status"
+          className={isSearching && matchCount === 0 ? 'm-0 text-ink-muted' : 'sr-only'}
+        >
+          {isSearching ? t('website.help.searchResults', { count: matchCount }) : ''}
+        </p>
+        <HelpTopicTiles pages={shownPages} />
+        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_400px]">
+          <PopularQuestions questions={shownQuestions} />
+          <HelpStillStuck />
+        </div>
+      </PageContainer>
+    </>
   );
 }

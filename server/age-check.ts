@@ -3,17 +3,20 @@
  *
  * The addresses, all under /api/age-check/:
  * - POST start, with the person's own sign-in: asks the database which age line to check
- *   (my_age_check()), creates a session at Yoti with a fresh random reference_id, links it to the
- *   person through begin_age_check() signed with AGE_CHECK_SECRET, and answers only the session
+ *   (my_age_check()), creates a session at the service (Didit or Yoti) with a fresh random
+ *   reference_id, links it to the person through begin_age_check() signed with AGE_CHECK_SECRET, and answers only the session
  *   ID, our SDK ID and the page to open (criterion 1);
- * - POST webhook, from Yoti with no sign-in: checks Yoti's signature, fetches the result from
- *   Yoti, and stores it through record_age_check_result() signed with AGE_CHECK_SECRET
- *   (criteria 4 and 5); an unsigned call is refused before anything else;
+ * - POST webhook, from the service with no sign-in: checks its signature, fetches the result
+ *   from the service, and stores it signed with AGE_CHECK_SECRET (criteria 4 and 5): a face age
+ *   estimate from Didit through record_face_age_check(), which compares it with the date of birth
+ *   on file and decides (DIDIT-1), anything else through record_age_check_result(); an unsigned
+ *   call is refused before anything else;
  * - GET stub/check and stub/finish: the stand-in's own page and its choice, only while YOTI isn't
  *   "real" (server/age-check/stub.ts).
  * No service key is used (CLAUDE.md rule 2): the start acts as the person, the webhook as a
  * visitor whose write only counts when signed. Nothing about the person or the check is logged
- * (rule 12), and no picture, document or estimated age ever reaches our server (rule 5).
+ * (rule 12). No picture or document ever reaches our server, and Didit's age estimate passes
+ * through once, straight to the database, which never stores it (rule 5).
  * Who calls it: functions/api/age-check/[[path]].ts on Cloudflare, server/pages-functions-plugin.ts
  * locally; src/features/age-check/ calls start.
  */
@@ -46,6 +49,8 @@ const statusForFailure: Record<AgeCheckFailure, number> = {
 interface MyAgeCheck {
   outcome: string;
   threshold?: number;
+  /** The youngest a face may look in the person's country: 13, or 16 in Australia (DIDIT-1). */
+  face_minimum_age?: number;
   can_start?: boolean;
 }
 
@@ -86,7 +91,7 @@ async function callDatabase<T>(
 }
 
 /**
- * POST start: a new session at Yoti, linked to the person.
+ * POST start: a new session at the age check service, linked to the person.
  *
  * @returns { sessionId, sdkId, checkUrl }, or { error } with its status
  */
@@ -104,10 +109,11 @@ async function start(
   if (mine === null) return fail('unavailable');
   if (mine.outcome !== 'ok' || mine.can_start !== true || mine.threshold === undefined)
     return fail('not_needed');
-  // Step 3: the session at Yoti, with a reference that says nothing about the person.
+  // Step 3: the session at the service, with a reference that says nothing about the person.
   const origin = new URL(request.url).origin;
   const created = await service.createSession({
     threshold: mine.threshold,
+    faceMinimumAge: mine.face_minimum_age ?? 13,
     referenceId: crypto.randomUUID(),
     returnUrl: `${origin}/age-check/return`,
     notificationUrl: `${origin}/api/age-check/webhook`,
@@ -134,7 +140,10 @@ async function start(
 }
 
 /**
- * Stores one finished session's result, signed, through record_age_check_result().
+ * Stores one finished session's result, signed. A face age estimate (Didit, DIDIT-1) goes to
+ * record_face_age_check(), where the database compares it with the date of birth on file and
+ * decides the result itself (Robert, 11 Dec 2026: the database checks it again); the estimate is
+ * never kept or logged (CLAUDE.md rule 5). Every other result goes to record_age_check_result().
  *
  * @returns true when the database took it
  */
@@ -143,6 +152,22 @@ async function storeResult(
   sessionId: string,
   result: AgeCheckResult,
 ): Promise<boolean> {
+  // A face estimate: the database makes the decision from the date of birth it holds.
+  if (result.outcome === 'passed' && result.estimatedAge !== undefined) {
+    const facePayload = `face|${sessionId}|${result.estimatedAge}`;
+    const judged = await callDatabase<{ outcome: string }>(
+      options,
+      'record_face_age_check',
+      {
+        yoti_session_id: sessionId,
+        estimated_age: result.estimatedAge,
+        signature: await hmacHex(facePayload, options.secret),
+      },
+      null,
+    );
+    return judged !== null;
+  }
+  // Any other result: passed or failed with its method, as before.
   const payload = `result|${sessionId}|${result.outcome}|${result.method}`;
   const stored = await callDatabase<{ outcome: string }>(
     options,
@@ -163,7 +188,7 @@ async function storeResult(
  *
  * @param rawBody - the notification exactly as it arrived (its signature covers these bytes)
  * @returns 200 when handled (stored, or nothing to store yet); 401 for an unsigned call; 503
- *   when the database didn't answer, so Yoti tries again
+ *   when the database didn't answer, so the service tries again
  */
 export async function handleNotification(
   rawBody: string,
@@ -171,7 +196,7 @@ export async function handleNotification(
   options: AgeCheckOptions & { secret: string },
   service: AgeCheckService,
 ): Promise<Response> {
-  // Step 1: Yoti's signature, before anything else (criterion 4).
+  // Step 1: the service's signature, before anything else (criterion 4).
   const sessionId = await service.readNotification(rawBody, headers);
   if (sessionId === null) return json({ error: 'not_signed' }, 401);
   // Step 2: the result from the service itself; nothing to store while it isn't finished.
@@ -225,9 +250,9 @@ async function route(
  * Answers every /api/age-check/ address.
  *
  * @param request - the request
- * @param options - the database, the secret and Yoti's settings
+ * @param options - the database, the secret and the service's settings
  * @returns the answer; 404 for an unknown address or a stand-in page in real mode; 503 without
- *   the secret or, in real mode, without Yoti's credentials
+ *   the secret or, in real mode, without the service's credentials
  * Errors: none thrown; nothing is logged.
  */
 export async function handleAgeCheck(

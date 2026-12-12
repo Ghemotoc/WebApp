@@ -19,7 +19,7 @@ import { type Browser } from '@playwright/test';
 import { expect, test } from './support/test';
 
 import { checkScreen } from './support/accessibility';
-import { goToLastNewStoryStep } from './support/newStoryWizard';
+import { goToLastNewStoryStep, startNewStory } from './support/newStoryWizard';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
 
@@ -106,11 +106,12 @@ test.describe('the prompt of the week (GAPS-12c)', () => {
     await expect(page).toHaveURL(/\/write\/new\?prompt=[0-9a-f-]{36}$/);
     await expect(page.getByText('Scrii pornind de la tema aceasta')).toBeVisible();
     await expect(page.getByText(thisWeek.ro)).toBeVisible();
-    await page.getByRole('textbox', { name: 'Titlu' }).fill(storyTitle);
-    // The rating and the AI answer sit on the wizard's last step (CALM-9, board D02).
+    await startNewStory(page, { title: storyTitle });
+    // The rating and the AI answer sit on the last step (NEWLOOK-7a, board D02).
     await goToLastNewStoryStep(page);
     await page.getByRole('radio', { name: 'Toate vârstele', exact: true }).click();
-    await page.getByRole('radio', { name: 'Fără AI', exact: true }).click();
+    // Board D07: "Did you use AI?" is a drop-down row (NEWLOOK-7a).
+    await page.getByRole('combobox', { name: /Ai folosit AI\?/ }).selectOption('no_ai');
     await page.getByRole('button', { name: 'Creează și scrie primul capitol' }).click();
     await expect(page).toHaveURL(/\/write\/s\/[a-z0-9-]+\/c\/[a-z0-9]{8}$/);
     // The story remembers its prompt, and the hub counts its writer.

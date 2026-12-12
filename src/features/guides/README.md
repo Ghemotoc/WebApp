@@ -9,8 +9,10 @@ designs and the build on 28 Nov 2026, 23:06 UTC; boards A11 to A15).
 - `components/` (GUIDES-2, GUIDES-3): `GuidesRoutes` (the one router entry, `guides/*`, picking the
   page with `lib/guidesSplat.ts`) and the public pages, `GuidesHomePage`, `GuideAreaPage`,
   `GuidePage` and `GuideAuthorPage`, with their parts (`GuideCard`, `GuideSteps`, `GuideTryIt`,
-  `GuideJoinBand`, `GuideByline`, `GuidesBreadcrumb`, `GuideMissing`), and `GuideExerciseNote` for the
-  new-story screen.
+  `GuideJoinBand`, `GuideByline`, `GuideContents`, `GuidesBreadcrumb`, `GuideMissing`, and on the
+  Guides home `GuidesStartHere`, `GuideAreaCards` and `GuidesNewThisMonth`; redrawn to the new look
+  in NEWLOOK-4d), and `GuideExerciseNote` for the new-story screen.
+- `lib/guidesHome.ts` (NEWLOOK-4d): each area's icon and the Guides home's "New this month".
 - `hooks/useGuides.ts`: the live guides, areas and authors for the visitor's place;
   `hooks/usePickedGuides.ts`: the guides staff picked for Home, the Writers' hub (GUIDES-5) and the
   empty Write page (GUIDES-6).

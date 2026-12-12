@@ -47,6 +47,18 @@ export interface ParagraphCounts {
   commentsPausedUntil: string | null;
   /** The chosen words still in the text, in text order (READER-SELECT); empty when none. */
   parts: CommentPart[];
+  /**
+   * The paragraphs whose notes include one by the writer (boards B02 and B06: the bubble's dot,
+   * "the writer answered"; NEWLOOK-5b); empty when none.
+   */
+  answeredBlocks: number[];
+  /** The chapter's own comments (not on a paragraph), replies included (B02's "Chapter comments · 86"). */
+  chapterComments: number;
+  /**
+   * How many readers reached the end of the chapter (B02's "1,240 readers reached the end"), or
+   * null under 5, which the line leaves out so a small number never points at someone.
+   */
+  readersReachedEnd: number | null;
 }
 
 /** One set of chosen words as paragraph_comment_counts() sends it. */
@@ -66,6 +78,9 @@ interface ParagraphCountsRow {
   earlier: number;
   comments_paused_until?: string | null;
   parts?: CommentPartRow[];
+  answered?: number[];
+  chapter_comments?: number;
+  readers_reached_end?: number | null;
 }
 
 /**
@@ -126,5 +141,8 @@ export async function fetchParagraphCounts(
     earlier: row.earlier,
     commentsPausedUntil: row.comments_paused_until ?? null,
     parts: (row.parts ?? []).map(partFrom),
+    answeredBlocks: row.answered ?? [],
+    chapterComments: row.chapter_comments ?? 0,
+    readersReachedEnd: row.readers_reached_end ?? null,
   };
 }

@@ -77,7 +77,7 @@
     "signatureChangeRequested": "change the forum signature within 24 hours, or it will be removed.",
     "bannerChangeRequested": "change the banner picture of {{space}} within 24 hours, or it will be removed.",
     "certificateIssued": "your teacher signed a certificate for you in {{space}}. It’s in Certificates.",
-    "classArchived": "the class space “{{space}}” is archived. Save your own copies of its certificates within 30 days: then the real names printed on them are deleted.",
+    "classArchived": "the class space “{{space}}” is archived. Its certificates stay in Certificates and can still be exported with real names for printing.",
     "classCompetitionWon": "you are the Winner of the class competition in “{{space}}”. Congratulations!",
     "classReadersChoice": "classmates gave the chapters you entered the most class points in “{{space}}”: Readers’ choice.",
     "classCompetitionResults": "the results of the class competition in “{{space}}” are out.",
@@ -279,11 +279,16 @@
   },
   "unsubscribe": {
     "documentTitle": "Unsubscribe",
+    "titleLine1": "Fewer",
+    "titleLine2": "emails.",
+    "lead": "One press stops every notification email. Everything still shows in the Inbox.",
     "heading": "Stop notification emails",
-    "intro": "This turns off every notification email we send you: replies, new chapters, comments and new followers. Emails about your account, safety and legal matters still arrive.",
+    "intro": "Replies, new chapters, comments and new followers.",
     "button": "Stop these emails",
     "working": "Stopping…",
-    "done": "Done. We won’t send you notification emails any more. You can turn them back on in Settings.",
+    "stillArrive": "Emails about the account, safety and legal matters still arrive.",
+    "doneTitle": "Done",
+    "done": "No more notification emails. They can be turned back on in Settings.",
     "settingsLink": "Open Settings",
     "unknown": "This link doesn’t work any more. Log in and change your emails in Settings.",
     "failed": "We couldn’t do that. Check your connection and try again.",
@@ -320,6 +325,7 @@
     "avatar": "avatar",
     "country": "country",
     "locale": "language",
+    "birth_date": "date of birth",
     "account": "details"
   }
 }

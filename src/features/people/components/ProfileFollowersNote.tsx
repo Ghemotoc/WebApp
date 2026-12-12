@@ -3,7 +3,7 @@
  * the profile's buttons (story S1-E6-05, Q50: the count is public, the list is the writer's only;
  * board C04 draws the line there). On one's own profile it says "only you" and adds "See who
  * follows you", which opens the list (FollowersDialog).
- * Who uses it: ProfileHeader.
+ * Who uses it: ProfileStats.
  */
 import { useState } from 'react';
 

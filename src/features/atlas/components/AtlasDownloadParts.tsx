@@ -47,17 +47,19 @@ export function AtlasDownloadParts({ chosen, onChange, problem }: AtlasDownloadP
       <legend className="mb-2 type-label font-semibold text-ink-heading">
         {t('download.parts')}
       </legend>
-      {atlasPdfParts.map((part) => (
-        <AtlasDownloadChoiceRow
-          key={part}
-          id={`atlas-download-part-${part}`}
-          type="checkbox"
-          label={t(`download.part.${part}`)}
-          note={t(`download.partNote.${part}`)}
-          isChosen={chosen.includes(part)}
-          onChange={() => onChange(toggled(chosen, part))}
-        />
-      ))}
+      <div className="grid min-w-0 gap-x-6 gap-y-3 min-[600px]:grid-cols-2">
+        {atlasPdfParts.map((part) => (
+          <AtlasDownloadChoiceRow
+            key={part}
+            id={`atlas-download-part-${part}`}
+            type="checkbox"
+            label={t(`download.part.${part}`)}
+            note={t(`download.partNote.${part}`)}
+            isChosen={chosen.includes(part)}
+            onChange={() => onChange(toggled(chosen, part))}
+          />
+        ))}
+      </div>
       <FieldProblem id={problemId} isShown={problem !== null}>
         {problem}
       </FieldProblem>

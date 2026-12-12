@@ -3,9 +3,9 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - a visitor opens /u/adult_writer: the name as the H1, "@adult_writer · Joined …", the bio, the
- *   numbers (stories, chapters published, reads, followers with "only … sees who") and the
- *   published stories as a shelf; the 16+ story is missing for kid_14_ok (rule 18);
+ * - a visitor opens /u/adult_writer: the band (board C04, NEWLOOK-6) with the name as the H1,
+ *   "joined …" and the bio, "In numbers" (chapters published, reads, followers with "only … sees
+ *   who") and the published stories as covers; the 16+ story is missing for kid_14_ok (rule 18);
  * - the page never shows the year of birth, the email or the user ID (second criterion);
  * - "See profile" on the story page's writer card leads to the profile;
  * - blocks: blocker sees "You block @blocked" with Unblock and no stories; blocked gets "This
@@ -81,13 +81,13 @@ test.describe('writer profile and blocks (S1-E5-05)', () => {
   }) => {
     const page = await openAs(browser, null, '/u/adult_writer');
     await expect(page.getByRole('heading', { level: 1, name: 'Lia Scrie' })).toBeVisible();
-    await expect(page.getByText(/@adult_writer · Joined \w+ \d{4}/)).toBeVisible();
+    await expect(page.getByText(/joined \w+ \d{4}/)).toBeVisible();
     await expect(page.getByText(seedBio)).toBeVisible();
-    // The numbers are the description list with Chapters published; "Also on" is another one.
+    // "In numbers" is the description list with Chapters published.
     const numbers = page.locator('dl').filter({ hasText: 'Chapter published' });
     await expect(numbers).toContainText('Following');
     await expect(page.getByText(/only Lia Scrie sees who they are/)).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Stories by Lia Scrie' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Stories', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: /Stația meteo/ })).toBeVisible();
     // The year of birth (30 years ago by the seed), the email and the user ID appear nowhere.
     const text = await page.locator('main').innerText();
@@ -121,7 +121,7 @@ test.describe('writer profile and blocks (S1-E5-05)', () => {
     const blockerPage = await openAs(browser, 'blocker', '/u/blocked');
     await expect(blockerPage.getByRole('heading', { name: 'You block @blocked' })).toBeVisible();
     await expect(blockerPage.getByRole('button', { name: 'Unblock blocked' })).toBeVisible();
-    await expect(blockerPage.getByRole('heading', { name: /Stories by/ })).toHaveCount(0);
+    await expect(blockerPage.getByRole('heading', { name: 'Stories', exact: true })).toHaveCount(0);
     await blockerPage.context().close();
 
     const blockedPage = await openAs(browser, 'blocked', '/u/blocker');

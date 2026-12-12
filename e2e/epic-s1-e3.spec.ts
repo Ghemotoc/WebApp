@@ -24,7 +24,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { type Browser, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
 
-import { goToLastNewStoryStep, goToNewStoryStep } from './support/newStoryWizard';
+import { goToLastNewStoryStep, startNewStory } from './support/newStoryWizard';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { expectNoDoodles } from './support/noDoodles';
@@ -87,11 +87,9 @@ async function readerTitles(browser: Browser, slug: string): Promise<string[]> {
   await page.goto(`/s/${slug}`);
   const chapters = page.getByRole('region', { name: /capitol|chapter/i });
   await expect(chapters).toBeVisible();
-  // Each title carries its number ("1. Dimineața", board B01); the order is what these checks
-  // compare, so the number is taken off here and checked on its own where it matters.
-  const titles = (await chapters.locator('[data-chapter-title]').allTextContents()).map((title) =>
-    title.replace(/^\d+\. /, ''),
-  );
+  // Each title stands alone, its number in a column of its own (board B01, NEWLOOK-5a); the
+  // order is what these checks compare.
+  const titles = await chapters.locator('[data-chapter-title]').allTextContents();
   await context.close();
   return titles;
 }
@@ -115,7 +113,10 @@ async function expectNoSeriousAxeIssue(page: Page) {
  */
 async function checkPreviewDialog(page: Page) {
   const preview = page.getByRole('button', { name: /^(Preview|Previzualizare)$/ });
-  const publishSheet = page.getByRole('dialog', { name: /^(Publish chapter|Publică capitolul)$/ });
+  // Board D06 numbers the dialog's heading: "Publish chapter 2".
+  const publishSheet = page.getByRole('dialog', {
+    name: /^(Publish chapter|Publică capitolul)( \d+)?$/,
+  });
   const throughSheet = (await preview.count()) === 0;
   if (throughSheet) {
     await page
@@ -174,14 +175,16 @@ test.describe('epic S1-E3 journeys', () => {
     test.setTimeout(90_000);
     // Create, with a rating, the AI answer and the automatic cover (S1-E3-01, S1-E3-06, S1-E3-13).
     const page = await openAsPersona(browser, 'adult_writer', '/write/new');
-    await page.getByRole('textbox', { name: 'Title' }).fill(storyTitle);
-    await page.getByLabel('Language of the story').fill('Romanian (ro)');
-    // The form is a five-step wizard (CALM-9, board D02): the category is step 2, the rating step 5.
-    await goToNewStoryStep(page, 'Category, tags and setting');
-    await page.getByRole('radio', { name: 'Fiction', exact: true }).click();
+    // Five steps (NEWLOOK-7a, boards D16 and D02): category and language, the basics, then on to
+    // the rating on step 5.
+    await startNewStory(page, {
+      title: storyTitle,
+      category: 'Fiction',
+      language: 'Romanian (ro)',
+    });
     await goToLastNewStoryStep(page);
     await page.getByRole('radio', { name: 'All ages', exact: true }).click();
-    await page.getByRole('radio', { name: 'No AI', exact: true }).click();
+    await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
     await page.getByRole('button', { name: 'Create and write chapter one' }).click();
 
     // Chapter one opens in the editor; write it and publish it now (S1-E3-02a, S1-E3-03).
@@ -197,12 +200,12 @@ test.describe('epic S1-E3 journeys', () => {
     // Back to chapters, in the editor's bar, opens Manage chapters; add chapter two and schedule it.
     await page.keyboard.press('Escape');
     await page.getByRole('link', { name: 'Back to chapters' }).filter({ visible: true }).click();
-    await expect(page.getByRole('heading', { name: 'Chapters', level: 1 })).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Chapters in reading order' })).toBeVisible();
     await page.getByRole('button', { name: 'New chapter' }).click();
     await writeChapter(page, 'Seara', 'Vântul se întoarce spre seară.');
     publishPanel = await openPublishSheet(page);
-    // "When to publish" › Later; the segment's radio is hidden, so the click goes to its words.
-    await publishPanel.getByText('Later', { exact: true }).click();
+    // "When to publish" › Later; the segment's radio lies over its words, so the click goes to the radio.
+    await publishPanel.getByRole('radio', { name: 'Later', exact: true }).click();
     await publishPanel
       .getByLabel('Day', { exact: true })
       .fill(`${new Date().getFullYear() + 1}-01-01`);
@@ -220,7 +223,11 @@ test.describe('epic S1-E3 journeys', () => {
 
     // Mark the story Completed in its settings (S1-E3-05).
     await page.goto(`/write/s/${slug}/settings`);
-    await page.getByRole('radio', { name: 'Completed' }).click();
+    // Board D07's small segmented track: the label lies over its radio, so the label is clicked.
+    await page
+      .getByRole('group', { name: 'Status', exact: true })
+      .locator('label', { hasText: 'Completed' })
+      .click();
     await page.getByRole('button', { name: 'Save changes' }).click();
     await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
 
@@ -240,10 +247,10 @@ test.describe('epic S1-E3 journeys', () => {
   }) => {
     for (const persona of ['teen_17', 'kid_14_ok', 'kid_14_waiting'] as const) {
       const page = await openAsPersona(browser, persona, '/write/new');
-      await page.getByRole('textbox', { name: 'Title' }).fill(`${storyTitle} (${persona})`);
+      await startNewStory(page, { title: `${storyTitle} (${persona})` });
       await goToLastNewStoryStep(page);
       await page.getByRole('radio', { name: 'All ages', exact: true }).click();
-      await page.getByRole('radio', { name: 'No AI', exact: true }).click();
+      await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
       await page.getByRole('button', { name: 'Create and write chapter one' }).click();
       await expect(
         page.getByText('Your account can’t create stories yet.', { exact: false }),

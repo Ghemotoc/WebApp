@@ -1,9 +1,11 @@
 /**
  * SpotlightItem: one writer-of-the-week pick on the staff page: the writer, the first day, the
- * writer's answer and the English line, with Delete (bundle GAPS-12e). There is no Edit: the
- * writer agreed to those words, so a change means deleting the pick and inviting again.
+ * writer's answer and the English line, the interview link (NEWLOOK-3c) and Delete (bundle
+ * GAPS-12e). The line has no Edit: the writer agreed to those words, so a change means deleting
+ * the pick and inviting again; the interview link can change at any time.
  *
- * Who shows it: SpotlightsSection. What it calls: the useStaffSpotlights state it is given.
+ * Who shows it: SpotlightsSection. What it calls: the useStaffSpotlights state it is given and
+ * SpotlightInterviewForm.
  */
 import { Card } from '@/components/ui/Card';
 import { InfoPill, type PillTone } from '@/components/ui/InfoPill';
@@ -14,6 +16,7 @@ import { useHubTranslation } from '../../registerHubTranslations';
 
 import { ConfirmDeleteButtons } from './ConfirmDeleteButtons';
 import { formatStaffDay } from './formatStaffDay';
+import { SpotlightInterviewForm } from './SpotlightInterviewForm';
 
 /** The pill colour for each answer; the words say it too, so colour is never the only sign. */
 const answerTones: Record<SpotlightAnswer, PillTone> = {
@@ -55,6 +58,7 @@ export function SpotlightItem({ spotlight, state }: SpotlightItemProps) {
         <p lang="en" className="m-0 type-body break-words text-ink-muted">
           {spotlight.reasonEn}
         </p>
+        <SpotlightInterviewForm spotlight={spotlight} state={state} />
         <div className="flex flex-wrap gap-3">
           <ConfirmDeleteButtons
             name={spotlight.displayName}

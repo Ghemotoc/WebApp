@@ -16,6 +16,17 @@ and one row per story.
 - `api/search.ts`: `search_writers()` and `search_tags()`. Stories come through the story list
   machinery (`browse_stories('search', term)`), so ratings, blocks and moderation are checked in
   one place. Together comes from the forums' `search_forum_posts()` (`useForumSearch`).
+- `hooks/useSearchSuggestion.ts` and `components/SearchCorrectionLine.tsx`: typo fixes (SEARCH-2a,
+  boards A08b and A08c): `search_suggestion()` gives the corrected words; with nothing found as
+  typed every tab shows them under "Showing results for …", otherwise "Did you mean …?" sits above
+  the stories.
+- `hooks/useSearchUnderstanding.ts`, `lib/searchUnderstanding.ts` and
+  `components/SearchUnderstoodChips.tsx`: filters read from plain words (SEARCH-2c, board A08b):
+  `understand_search()` reads genre, category, language, status, length and rating words; they apply as filters,
+  show as chips above the stories, and a chip's cross takes one off (`plain=` in the address).
+- `hooks/useSearchMeaning.ts` and `api/searchMeaning.ts`: search by meaning (SEARCH-2d): with the
+  `semantic_search` switch on and the Best match sort, `/api/search` turns the words into a vector
+  that goes to `browse_stories()` as `query_meaning`; without it, search is by words alone.
 - `hooks/useSearchGroupList.ts`: writers and tags, 24 a page with Load more (the Writers tab and the
   writers and tags See all pages).
 - `components/`: `SearchForm` (the field, a round × to clear, and Search), `SearchPage`,
@@ -24,4 +35,7 @@ and one row per story.
   The stories See all page is the shared `StoryListPage` at `/search/stories`, sorted by best
   match.
 
-The database half is `supabase/migrations/…_s1_e5_04_search.sql`.
+The database half is `supabase/migrations/…_s1_e5_04_search.sql`, with the typo fixes in
+`…_search_2a_typo_fixes.sql` and word forms in every story language in
+`…_search_2b_word_forms.sql`.
+- SEARCH-2e: `api/searchMeasure.ts` and `hooks/useSearchMeasure.ts` count each finished search once, by size only (`count_search()`, the `search_performed` event).

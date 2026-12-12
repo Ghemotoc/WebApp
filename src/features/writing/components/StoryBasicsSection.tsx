@@ -21,6 +21,7 @@ import type { SetStoryAnswer, StoryAnswers, StoryFieldErrors } from '../hooks/st
 
 import { FormSection } from './FormSection';
 import { LanguagePicker } from './LanguagePicker';
+import { useTitleLimitHint } from '@/components/ui/titleLimit';
 
 /** What the section needs. */
 export interface StoryBasicsSectionProps {
@@ -38,6 +39,7 @@ export interface StoryBasicsSectionProps {
  */
 export function StoryBasicsSection({ answers, errors, languages, set }: StoryBasicsSectionProps) {
   const { t } = useTranslation('writing');
+  const titleHint = useTitleLimitHint(answers.title, MAXIMUM_TITLE_LENGTH);
   return (
     <FormSection legend={t('newStory.basics')}>
       <TextInput
@@ -45,6 +47,7 @@ export function StoryBasicsSection({ answers, errors, languages, set }: StoryBas
         label={t('newStory.title')}
         value={answers.title}
         maxLength={MAXIMUM_TITLE_LENGTH}
+        hint={titleHint}
         autoComplete="off"
         onChange={(event) => set('title', event.target.value)}
         errorMessage={errors.title === undefined ? undefined : t(errors.title)}
@@ -62,23 +65,28 @@ export function StoryBasicsSection({ answers, errors, languages, set }: StoryBas
           max: MAXIMUM_BLURB_LENGTH,
         })}
       />
-      <LanguagePicker
-        id="story-language"
-        label={t('newStory.language')}
-        choices={languages}
-        value={answers.languageCode}
-        onChange={(value) => set('languageCode', value)}
-        descriptionId="story-language-hint"
-      />
-      {/* The hint, or the mistake in its place, read with the drop-down (aria-describedby). */}
-      <p
-        id="story-language-hint"
-        className={
-          errors.languageCode === undefined ? 'm-0 type-meta' : 'm-0 type-meta text-(--error-text)'
-        }
-      >
-        {errors.languageCode === undefined ? t('newStory.languageHint') : t(errors.languageCode)}
-      </p>
+      {/* One part: the picker and its line together, so the box's hairline goes above them. */}
+      <div className="flex flex-col gap-2">
+        <LanguagePicker
+          id="story-language"
+          label={t('newStory.language')}
+          choices={languages}
+          value={answers.languageCode}
+          onChange={(value) => set('languageCode', value)}
+          descriptionId="story-language-hint"
+        />
+        {/* The hint, or the mistake in its place, read with the drop-down (aria-describedby). */}
+        <p
+          id="story-language-hint"
+          className={
+            errors.languageCode === undefined
+              ? 'm-0 type-meta'
+              : 'm-0 type-meta text-(--error-text)'
+          }
+        >
+          {errors.languageCode === undefined ? t('newStory.languageHint') : t(errors.languageCode)}
+        </p>
+      </div>
     </FormSection>
   );
 }

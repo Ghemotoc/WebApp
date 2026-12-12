@@ -166,7 +166,7 @@ select pg_temp.as_postgres();
 select is((select string_agg(action::text, ',' order by issued_at, action::text) from public.statements_of_reasons
            where user_id = '00000000-0000-4000-8000-000000000001' and action = 'cover_hidden'),
   'cover_hidden', 'the writer gets a statement of reasons saying the cover was hidden');
-update public.stories set cover_background = 'gold' where id = '00000000-0000-4000-9000-000000000001';
+update public.stories set cover_background = 'yellow' where id = '00000000-0000-4000-9000-000000000001';
 select is((select cover_hidden_at from public.stories where id = '00000000-0000-4000-9000-000000000001'),
   null, 'once the writer picks another cover, it shows again');
 

@@ -7,9 +7,10 @@
  * link and hreflang links (server/website-head.ts), but the help centre itself went out as the
  * bare app page: the product name as its title, no canonical link and no words. To a crawler it
  * looked the same as every other empty app page, so Google picked one of them on its own.
- * The help centre's heading and introduction are interface text (HelpCentrePage reads
- * website.help.heading and website.help.intro from the ro and en locale files), not CMS words, so
- * this file reads the same keys. Staff overrides of interface text (S1-E11-18) aren't read here:
+ * The help centre's heading and description are interface text, not CMS words: HelpCentrePage
+ * reads website.help.heading from the ro and en locale files, and website.help.intro is the
+ * description search engines show (the page's lilac band has no lead under the heading since
+ * NEWLOOK-12b, board J25), so this file reads those keys. Staff overrides of interface text (S1-E11-18) aren't read here:
  * the app lays them over these words as soon as it starts, and the head only needs the default.
  * A language other than Romanian and English reads the English words, as the app does.
  * Who calls it: fetchWebsiteHead() in server/website-head.ts, for the 'help_home' address.

@@ -43,6 +43,8 @@ export interface CoverSectionProps {
   penName: string;
   cover: StoryCoverChoice;
   onChange: (cover: StoryCoverChoice) => void;
+  /** False on Story settings, which shows the preview at the side of the page (board D07). */
+  isPreviewShown?: boolean;
   /** True in Story settings, where the story exists and a picture can be uploaded (S1-E10-05). */
   canUpload?: boolean;
   /**
@@ -176,6 +178,7 @@ export function CoverSection({
   onChange,
   canUpload = false,
   look,
+  isPreviewShown = true,
 }: CoverSectionProps) {
   const { t } = useTranslation('writing');
   const drawnChoice = cover.kind === 'drawn' ? cover : null;
@@ -196,12 +199,14 @@ export function CoverSection({
 
   return (
     <FormSection legend={t('cover.heading')}>
-      <UploadPart storyId={storyId} cover={cover} canUpload={canUpload} onChange={onChange} />
       <div className="flex flex-col gap-6 md:flex-row md:items-start">
-        <div className="flex flex-col gap-2">
-          <Eyebrow>{t('cover.preview')}</Eyebrow>
-          <CoverPreview choice={previewChoice} title={shownTitle} penName={penName} />
-        </div>
+        {/* Story settings shows the preview at the side of the page (board D07), so not here. */}
+        {isPreviewShown && (
+          <div className="flex flex-col gap-2">
+            <Eyebrow>{t('cover.preview')}</Eyebrow>
+            <CoverPreview choice={previewChoice} title={shownTitle} penName={penName} />
+          </div>
+        )}
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           <p className="m-0 type-body font-semibold text-ink">{t('cover.pickBackground')}</p>
           <AutomaticCoverBox
@@ -219,6 +224,8 @@ export function CoverSection({
         />
       )}
       <p className="m-0 type-meta text-ink-muted">{t('cover.drawnNote')}</p>
+      {/* Design it in Canva and Upload a picture come last, as board D07 draws them. */}
+      <UploadPart storyId={storyId} cover={cover} canUpload={canUpload} onChange={onChange} />
     </FormSection>
   );
 }

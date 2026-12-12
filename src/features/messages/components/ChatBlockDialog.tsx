@@ -5,9 +5,9 @@
  *
  * It uses the same block as the profile (useBlock → set_block(), S1-E5-05), which ends the
  * follows both ways; the database then refuses messages both ways. Nothing is sent to the other
- * person. Once blocked, the chat is gone from both lists, so the reader goes back to Messages.
+ * person. Once blocked, the chat is gone from both lists, so the reader goes back to the Inbox.
  * No doodles (DoD: safety screens).
- * Who shows it: ChatHeader. What it calls: useBlock, then refreshes every Messages query.
+ * Who shows it: InboxChatPanel and InboxRequestRow (NEWLOOK-9a). What it calls: useBlock, then refreshes every Messages query.
  */
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
@@ -29,6 +29,8 @@ export interface ChatBlockDialogProps {
   handle: string;
   /** Their pen name or username, as the chat shows it. */
   name: string;
+  /** Where the reader goes once blocked: Messages, or the Inbox when blocked from there. */
+  afterBlockTo?: string;
 }
 
 /**
@@ -36,7 +38,13 @@ export interface ChatBlockDialogProps {
  *
  * @returns the dialog
  */
-export function ChatBlockDialog({ isOpen, onClose, handle, name }: ChatBlockDialogProps) {
+export function ChatBlockDialog({
+  isOpen,
+  onClose,
+  handle,
+  name,
+  afterBlockTo = '/inbox?show=messages',
+}: ChatBlockDialogProps) {
   const { t } = useMessagesTranslation();
   const block = useBlock();
   const queryClient = useQueryClient();
@@ -54,9 +62,9 @@ export function ChatBlockDialog({ isOpen, onClose, handle, name }: ChatBlockDial
     if (isBlocked !== true) return;
     // Step 1: the list, the top bar's count and this chat all change with a block.
     await queryClient.invalidateQueries({ queryKey: messagesKeys.all });
-    // Step 2: the chat is gone, so the reader goes back to Messages.
+    // Step 2: the chat is gone, so the reader goes back to Messages (or the Inbox).
     handleClose();
-    await navigate('/messages');
+    await navigate(afterBlockTo);
   }
 
   return (

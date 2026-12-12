@@ -167,32 +167,59 @@ test.describe('one story in several languages (TRANSLATE-1b)', () => {
       );
       expect(Math.abs(top - 140)).toBeLessThan(8);
     }).toPass();
-    await page.getByRole('button', { name: 'Read in: English' }).click();
-    // Board B07: one line per language, the one on screen ticked.
+    // The switch and the list are opened from the keyboard, not with a click: a click lets
+    // Playwright scroll the control into view first, and for a control in the sticky chapter bar
+    // that scroll goes to where the bar sits in the page's flow, up near the top. The reader then
+    // lost the paragraph before the switch even opened (Mac debug run, 11 Dec 2026: paragraph 8
+    // was first on screen, and at the first pointerdown paragraph 4 was). Focusing without a
+    // scroll and pressing Enter leaves the reader where they are, as a real click would.
+    const readInButton = page.getByRole('button', { name: 'Read in: English' });
+    await readInButton.evaluate((button) => (button as HTMLElement).focus({ preventScroll: true }));
+    await page.keyboard.press('Enter');
+    // Board B07: one row per language, the one on screen ticked, its note on a second line; the
+    // list says the chapter stays the same.
     const list = page.getByRole('navigation', { name: 'Read in' });
-    await expect(list.getByRole('link', { name: 'Română · Original' })).toBeVisible();
+    await expect(list.getByRole('link', { name: /Română\s*·\s*Original/ })).toBeVisible();
+    await expect(
+      list.getByText('The chapter stays the same. The choice is remembered for this story.'),
+    ).toBeVisible();
     // Something else moves the page right after the place is brought back (on a slow runner the
     // rest of the page can still be drawing): the reader must still end up on the paragraph.
+    // The knock comes on the first frame the Romanian paragraph is on the page, while the
+    // restore is still holding it. (Waiting for a scroll event instead was flaky: when the
+    // English page already sat where the Romanian paragraph goes, the restore never scrolled,
+    // and a later scroll knocked the page to the top after the restore had finished. CI,
+    // 6 Dec 2026.)
     await page.evaluate((romanianAddress) => {
-      function knockToTop() {
-        // Only once the Romanian page is scrolling down to the paragraph (the list opening may
-        // scroll the English page first, and the new page may start at the top).
-        if (window.location.pathname !== romanianAddress || window.scrollY === 0) return;
-        window.removeEventListener('scroll', knockToTop);
+      function knockOnceRomanianIsDrawn() {
+        const isRomanianDrawn =
+          window.location.pathname === romanianAddress &&
+          document.querySelector('.tmc-chapter-text[lang="ro"] [data-block="8"]') !== null;
+        if (!isRomanianDrawn) {
+          requestAnimationFrame(knockOnceRomanianIsDrawn);
+          return;
+        }
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
-      window.addEventListener('scroll', knockToTop);
+      requestAnimationFrame(knockOnceRomanianIsDrawn);
     }, `/s/${slug}/langro02`);
-    await list.getByRole('link', { name: /Română/ }).click();
+    // Opened from the keyboard for the same reason as the switch above.
+    await list
+      .getByRole('link', { name: /Română/ })
+      .evaluate((link) => (link as HTMLElement).focus({ preventScroll: true }));
+    await page.keyboard.press('Enter');
     await expect(page).toHaveURL(`/s/${slug}/langro02`);
     await expect(page.getByRole('heading', { level: 1, name: 'Capitolul 2' })).toBeVisible();
     await expect(page.locator('.tmc-chapter-text')).toHaveAttribute('lang', 'ro');
     await expect(
       page.getByText('You stay on chapter 2. Your choice is remembered for this story.'),
     ).toBeAttached();
-    // The same paragraph, in Romanian, is back at the top of the screen.
-    await expect(page.locator('[data-block="8"]')).toBeInViewport();
-    await expect(page.locator('[data-block="2"]')).not.toBeInViewport();
+    // The same paragraph, in Romanian, is back at the top of the screen. The reader keeps trying
+    // for up to fifteen seconds while the rest of the page is still drawing (LanguageSwitchNote's
+    // mostTimeToTry), so the check waits as long (CI, 10 Dec 2026: five seconds ran out first).
+    const restoreTime = { timeout: 15_000 };
+    await expect(page.locator('[data-block="8"]')).toBeInViewport(restoreTime);
+    await expect(page.locator('[data-block="2"]')).not.toBeInViewport(restoreTime);
   });
 
   test('a chapter that is not translated yet points to the original', async ({ browser }) => {

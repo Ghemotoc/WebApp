@@ -1,19 +1,20 @@
 /**
- * lookCheck: measures a member page in the browser against the design books' look rules
- * (user stories, Section 1 "look rules every story must pass", story 0.1; Robert, 23 Nov 2026).
+ * lookCheck: measures a member page in the browser against the new look's rules (NEWLOOK-1a;
+ * Rules tab of the handover doc linked in design/README.md, approved by Robert, 4 Dec 2026; it
+ * replaces the design books' set of 23 Nov 2026, user stories Section 1, story 0.1).
  *
  * The rules say every text size, weight, corner and gap on a member page is one of a small set
  * of values, all of them tokens or component defaults. This helper walks every visible element,
  * reads its computed style and lists each value outside the set, with a short path to the
  * element, so a spec can assert the list is empty and a person can see what drifted.
  *
- * What it checks (the allowed values come from Section 1 and src/styles/index.css):
- * - font sizes: the type scale, 48, 32, 24, 20, 17, 15, 13 and 12 px, plus 34 and 28 px line
- *   heights' text sizes for reading (20 and 17 px), which are already in the list;
- * - font weights: 400, 600 and 700 (no 500, 800 or 900);
- * - corners: 0, 12 and 16 px, and full round (half the element's height or more); 4 px only on
- *   a cover's paper label (the brand page recipe);
- * - gaps, padding and margins: 0, 4, 8, 12, 16, 24, 32, 48, 64 and 80 px.
+ * What it checks (the allowed values come from Rules › Type, Spacing and Components, and
+ * src/styles/index.css):
+ * - font sizes: the type scale, 120 (the live count's one figure), 72, 56, 48, 34, 28, 24, 20, 18, 17, 15, 13 and 12 px;
+ * - font weights: 400 and 600, and 700 for the wordmark (no 500, 800 or 900);
+ * - corners: 0, 6 (covers), 12 (buttons, fields, chips), 16 (boxes) and 20 px (dialogs), and
+ *   full round (half the element's height or more: faces, dots and switches);
+ * - gaps, padding and margins: 0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 72, 80 and 96 px.
  * What it leaves out: elements hidden from view or kept only for screen readers, the reader's
  * story text (readers set its size in Aa; marked data-story-text), the 36 px right padding the DoD
  * gives every select, drawn covers (data-cover-design: their titles are sized
@@ -40,10 +41,10 @@ export interface LookIssue {
 
 /** The allowed values, passed into the page as plain arrays. */
 const lookRules = {
-  fontSizes: [48, 32, 24, 20, 17, 15, 13, 12],
+  fontSizes: [120, 72, 56, 48, 34, 28, 24, 20, 18, 17, 15, 13, 12],
   fontWeights: [400, 600, 700],
-  corners: [0, 12, 16],
-  spacing: [0, 4, 8, 12, 16, 24, 32, 48, 64, 80],
+  corners: [0, 6, 12, 16, 20],
+  spacing: [0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 72, 80, 96],
 };
 
 /**
@@ -176,7 +177,7 @@ export async function findLookIssues(page: Page): Promise<LookIssue[]> {
 export async function expectLookRules(page: Page): Promise<void> {
   const issues = await findLookIssues(page);
   const report = issues.map((issue) => `${issue.property} ${issue.value} on ${issue.element}`);
-  expect(report, 'values outside the design books look rules').toEqual([]);
+  expect(report, 'values outside the new look rules').toEqual([]);
 }
 
 /**

@@ -5,7 +5,7 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
  * 1. "Layout" with Prose, Play and Poem sits on the paper; picking Play saves it, and the chapter
- *    list says "Play · Draft"; a reload keeps it;
+ *    list tags it "Play"; a reload keeps it;
  * 2. a break test: a layout given to someone else's chapter in a forged call changes nothing;
  * 3. the editor passes axe at 390, 768 and 1440 px, light and night, ro and en, and the look
  *    check by day and at night.
@@ -66,12 +66,13 @@ test.describe('chapter layouts (LAYOUTS-1)', () => {
     const page = await openEditor(browser);
     const layout = page.getByRole('group', { name: 'Layout' });
     await expect(layout.getByRole('radio', { name: 'Prose' })).toBeChecked();
-    await layout.getByText('Play', { exact: true }).click();
+    // The segment's radio lies over its words, so the click goes to the radio.
+    await layout.getByRole('radio', { name: 'Play' }).click();
     await expect(layout.getByRole('radio', { name: 'Play' })).toBeChecked();
     await expect.poll(storedLayout).toBe('play');
-    // The chapter list on the left (board D14: "16. Epilogue: Spring / Play · Draft").
+    // The chapter list on the left (board D14: "5 · Two voices  Play").
     const list = page.getByRole('navigation', { name: 'Chapters of this story' });
-    await expect(list.getByRole('link', { name: /Epilog/ })).toContainText('Play · Draft');
+    await expect(list.getByRole('link', { name: /Epilog/ })).toContainText('Play');
     // The Poem button left the formatting bar.
     await expect(page.getByRole('button', { name: 'Poem', exact: true })).toHaveCount(0);
     await page.reload();

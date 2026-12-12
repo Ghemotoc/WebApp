@@ -1,12 +1,12 @@
 /**
- * ReaderCharactersList: "Characters" on "What readers can see", every character with what readers
+ * ReaderCharactersList: "Characters" on "What readers see", every character with what readers
  * see of it (story S1-E17-32; redrawn by user stories bundle 6, story 6.14, board E33: "each
  * character, relationship and entry shows from a chapter the writer picks … Characters also
  * choose the parts of the sheet").
  *
  * A section between hairlines, as board E33 draws it: the heading, a line on the chapter guard,
  * then a hairline row per character in role order (Protagonist first, as the cast list), the
- * first five at first and "Show N more" for the rest. A story with no characters says so.
+ * first five at first and a small quiet "Show N more" button for the rest. A story with no characters says so.
  * Who uses it: ReaderViewPage. What it calls: useStoryCast, lib/castGroups.ts, AtlasSection and
  * ReaderCharacterRow.
  */
@@ -49,7 +49,11 @@ export function ReaderCharactersList({
   const shown = isAllShown ? ordered : ordered.slice(0, firstRows);
   const hiddenCount = ordered.length - shown.length;
   return (
-    <AtlasSection id="atlas-reader-characters" heading={t('readers.characters.heading')}>
+    <AtlasSection
+      id="atlas-reader-characters"
+      hasRule={false}
+      heading={t('readers.characters.heading')}
+    >
       <p className="m-0 -mt-2 max-w-none type-meta text-ink-muted">
         {t('readers.characters.hint')}
       </p>
@@ -71,7 +75,8 @@ export function ReaderCharactersList({
       )}
       {hiddenCount > 0 && (
         <Button
-          variant="text"
+          variant="secondary"
+          size="small"
           className="self-start"
           onClick={() => {
             // The button goes away, so the focus moves to the first character it brought in.

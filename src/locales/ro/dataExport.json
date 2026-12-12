@@ -270,6 +270,7 @@
       "library_entries": "Rafturile din biblioteca ta, așa cum sunt salvate în aplicație.",
       "live_session_reminders": "Sesiunile live despre care ai cerut să ți se amintească.",
       "manual_age_checks": "Cererile ca o persoană să-ți verifice vârsta manual.",
+      "member_hints": "Ce sfaturi pentru membrii noi ai văzut și ai închis.",
       "member_last_active": "Ultima zi în care ai fost în aplicație.",
       "messages": "Mesajele private trimise de tine.",
       "moderator_mail_messages": "Mesaje cu echipa de moderare.",
@@ -279,6 +280,7 @@
       "parental_consents": "Ce a acceptat părintele sau tutorele tău și când.",
       "picture_checks": "Verificările pozelor încărcate de tine.",
       "quote_cards": "Cardurile cu citate făcute de tine.",
+      "reading_goals": "Ținta ta de citit: câte povești pe lună și de ce fel.",
       "reading_habits": "Setările private pentru seria de citit.",
       "reading_list_stories": "Ce povești sunt pe fiecare raft și când a fost adăugată fiecare.",
       "reading_lists": "Rafturile: numele fiecăruia și dacă este public.",
@@ -316,6 +318,7 @@
       "teacher_checks": "Cererea pentru insigna de profesor.",
       "waitlist_entries": "Locul tău pe lista de așteptare: când te-ai înscris, ce ai spus că vrei să faci (să scrii, să citești sau amândouă) și când ai fost primit.",
       "writer_spotlights": "Când ai fost ales scriitorul săptămânii și răspunsul dat de tine.",
+      "writing_habits": "Ținta ta de zile de scris, ținta lunii de scris și dacă ții o serie.",
       "writing_days": "Câte cuvinte noi ai scris în fiecare zi (niciodată cuvintele în sine)."
     },
     "empty": "(gol)",
@@ -323,7 +326,44 @@
   },
   "first": {
     "heading": "Descarcă întâi poveștile",
-    "body": "După ce contul e șters, poveștile tale dispar definitiv. Salvează acum fiecare poveste și planul ei ca fișiere Word. Rămâi la acest pas.",
-    "button": "Descarcă întâi poveștile"
+    "body": "Poveștile șterse dispar definitiv.",
+    "button": "Descarcă întâi",
+    "details": "Fiecare poveste și planul ei ca fișiere Word, într-un ZIP. Pagina rămâne aici între timp.",
+    "start": "Descarcă poveștile"
+  },
+  "storyDownload": {
+    "title": "Descarcă {{title}}",
+    "what": "Ce",
+    "whats": {
+      "whole": "Toată povestea, cu ciornele",
+      "published": "Doar capitolele publicate",
+      "chapter": "Un capitol"
+    },
+    "chapter": "Capitol",
+    "format": "Format",
+    "formats": {
+      "word": "Word (.docx)",
+      "pdf": "PDF",
+      "markdown": "Markdown (.md)"
+    },
+    "chapters_one": "{{count}} capitol",
+    "chapters_few": "{{count}} capitole",
+    "chapters_other": "{{count}} de capitole",
+    "footnotes_one": "{{count}} notă de subsol",
+    "footnotes_few": "{{count}} note de subsol",
+    "footnotes_other": "{{count}} de note de subsol",
+    "noChapters": "Niciun capitol",
+    "privacy": "făcut pe acest dispozitiv, nu se trimite nimic pe email.",
+    "privacyAlone": "Făcut pe acest dispozitiv, nu se trimite nimic pe email.",
+    "buttons": {
+      "word": "Descarcă fișierul Word",
+      "pdf": "Descarcă PDF",
+      "markdown": "Descarcă fișierul Markdown"
+    },
+    "cancel": "Anulează",
+    "making": "Se face fișierul…",
+    "nothing": "Nu e nimic de descărcat încă: niciun capitol nu se potrivește cu alegerea.",
+    "failed": "Fișierul nu a putut fi făcut. Încearcă din nou peste puțin timp.",
+    "loadFailed": "Povestea nu a putut fi citită. Închide fereastra și încearcă din nou peste puțin timp."
   }
 }

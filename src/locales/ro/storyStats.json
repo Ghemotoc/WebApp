@@ -7,7 +7,6 @@
   "testNotice": "Statisticile de dincolo de totalurile din panou vor face parte mai târziu din premium.",
   "download": "Descarcă CSV",
   "fileName": "Statistici {{title}} {{first}} – {{last}}.csv",
-  "loading": "Se încarcă statisticile…",
   "loadFailed": "Statisticile nu s-au încărcat. Încearcă din nou peste puțin timp.",
   "notFound": "Povestea nu se află printre poveștile pe care le scrii.",
   "fewerThanFive": "mai puțin de 5",

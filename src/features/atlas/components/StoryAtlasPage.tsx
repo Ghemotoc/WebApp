@@ -18,6 +18,7 @@ import { Notice } from '@/components/ui/Notice';
 import { useSession } from '@/features/auth/hooks/useSession';
 import type { MyStory } from '@/features/writing/api/stories';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { StoryPlanPage } from '../api/storyPlans';
 import { useStoryPlan } from '../hooks/useStoryPlan';
@@ -26,7 +27,7 @@ import { writeAddressFor } from '../lib/writeAddress';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AtlasFrame } from './AtlasFrame';
-import { AtAGlance } from './AtAGlance';
+import { AtAGlance, GlanceAside } from './AtAGlance';
 
 /** What shows under the bar: a wait, a plain message or the page. */
 function AtlasBody({
@@ -64,13 +65,14 @@ export function StoryAtlasPage() {
   // A link from outside the Atlas (?resume) opens the section the writer had open last (item 17).
   const isResuming = useResumeAtlasSection(storySlug);
 
-  if (!isKnown || isResuming) return null;
+  if (!isKnown || isResuming) return <PagePlaceholder />;
   return (
     <AtlasFrame
       slug={storySlug}
       writeAddress={writeAddressFor(story)}
       section="glance"
       showsChrome={userId !== null}
+      aside={page ? <GlanceAside page={page} /> : undefined}
     >
       <title>
         {page ? t('documentTitle', { title: page.story.title }) : t('homeDocumentTitle')}

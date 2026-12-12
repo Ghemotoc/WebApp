@@ -20,6 +20,7 @@ import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
 import type { Database } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
 import type { ChapterDraftInput } from '@/schemas/chapter';
+import type { StoryRating } from '@/schemas/story';
 
 /** A chapter's status as stored. */
 export type ChapterStatus = Database['public']['Enums']['chapter_status'];
@@ -46,6 +47,10 @@ export interface MyChapter {
   layout: ChapterLayout;
   /** How a poem's lines sit: left, indents kept, or centre (LAYOUTS-4, board D15). */
   poemAlignment: PoemAlignment;
+  /** True when readers see a poem's line numbers (board D15, NEWLOOK-7b). */
+  showLineNumbers: boolean;
+  /** A poem's own rating, never lower than the book's; null for the book's (board D15). */
+  ownRating: StoryRating | null;
   /** CHAPTER-KINDS: what the chapter is: a numbered chapter, a prologue, an epilogue, … */
   kind: ChapterKind;
   /**
@@ -111,7 +116,7 @@ export async function fetchMyChapter(
   const { data, error } = await client
     .from('chapters')
     .select(
-      'id, code, position, story_id, kind, draft_title, draft_body, draft_version, draft_saved_at, status, word_count, published_title, published_body, last_published_at, scheduled_for, layout, poem_alignment, stories!inner(slug, title)',
+      'id, code, position, story_id, kind, draft_title, draft_body, draft_version, draft_saved_at, status, word_count, published_title, published_body, last_published_at, scheduled_for, layout, poem_alignment, show_line_numbers, own_rating, stories!inner(slug, title)',
     )
     .eq('code', code)
     .is('deleted_at', null)
@@ -136,6 +141,8 @@ export async function fetchMyChapter(
     scheduledFor: data.scheduled_for,
     layout: chapterLayoutOf(data.layout),
     poemAlignment: poemAlignmentOf(data.poem_alignment),
+    showLineNumbers: data.show_line_numbers,
+    ownRating: data.own_rating,
     kind: chapterKindOf(data.kind),
     numberAsChapter,
   };
@@ -241,6 +248,55 @@ export async function setChapterPoemAlignment(
 }
 
 /**
+ * Switches a poem's line numbers on or off for readers (board D15, NEWLOOK-7b). The editor
+ * always shows them; this decides only what readers see.
+ *
+ * @param client - the shared Supabase client
+ * @param code - the chapter's code
+ * @param isOn - true to show every fifth line's number to readers
+ * @returns 'ok', or 'not_found' when the writer has no live chapter at that code
+ * Errors: throws when the database can't be reached or answers something unexpected.
+ */
+export async function setChapterLineNumbers(
+  client: AppSupabaseClient,
+  code: string,
+  isOn: boolean,
+): Promise<'ok' | 'not_found'> {
+  const { data, error } = await client.rpc('set_chapter_line_numbers', {
+    chapter_code: code,
+    is_on: isOn,
+  });
+  if (error !== null) throw new Error(`Could not change the line numbers: ${error.message}`);
+  if (data === 'ok' || data === 'not_found') return data;
+  throw new Error(`Unexpected answer from set_chapter_line_numbers: ${JSON.stringify(data)}`);
+}
+
+/**
+ * Gives a poem its own rating, the same as the book or higher (board D15, NEWLOOK-7b). Passing
+ * the book's own rating means "Same as the book": the database then stores none, so the poem
+ * follows the book if the book's rating changes later.
+ *
+ * @param client - the shared Supabase client
+ * @param code - the chapter's code
+ * @param rating - the poem's rating
+ * @returns 'ok', 'below_book' when it is lower than the book's, or 'not_found'
+ * Errors: throws when the database can't be reached or answers something unexpected.
+ */
+export async function setChapterRating(
+  client: AppSupabaseClient,
+  code: string,
+  rating: StoryRating,
+): Promise<'ok' | 'below_book' | 'not_found'> {
+  const { data, error } = await client.rpc('set_chapter_rating', {
+    chapter_code: code,
+    new_rating: rating,
+  });
+  if (error !== null) throw new Error(`Could not change the rating: ${error.message}`);
+  if (data === 'ok' || data === 'below_book' || data === 'not_found') return data;
+  throw new Error(`Unexpected answer from set_chapter_rating: ${JSON.stringify(data)}`);
+}
+
+/**
  * Adds an empty chapter at the end of the writer's own story.
  *
  * @param client - the shared Supabase client
@@ -333,7 +389,7 @@ function conflictResult(answer: SaveDraftAnswer): SaveDraftResult {
  * @returns the result
  * Errors: throws on anything else.
  */
-function toSaveDraftResult(data: unknown): SaveDraftResult {
+export function toSaveDraftResult(data: unknown): SaveDraftResult {
   const answer = (data ?? {}) as SaveDraftAnswer;
   switch (answer.status) {
     case 'saved':

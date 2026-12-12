@@ -26,7 +26,7 @@ interface AtlasDownloadDialogProps {
  * The story's title and its series, once the series answer is in.
  *
  * @param storySlug - the story whose Atlas is open
- * @returns bookTitle, seriesName (null for a story in no series) and isKnown
+ * @returns bookTitle, seriesName (null for a story in no series), seriesBookCount and isKnown
  */
 function useDownloadSubject(storySlug: string) {
   const { series } = useMySeries();
@@ -38,6 +38,7 @@ function useDownloadSubject(storySlug: string) {
   return {
     bookTitle: story?.title ?? '',
     seriesName: storySeries?.name ?? null,
+    seriesBookCount: storySeries?.books.length ?? 0,
     isKnown: series !== undefined,
   };
 }
@@ -54,13 +55,14 @@ export function AtlasDownloadDialog({ storySlug, isOpen, onClose }: AtlasDownloa
   // The form mounts once both answers are in, so "Whole series" starts chosen for a series.
   const isReady = isOpen && premium.isKnown && subject.isKnown;
   return (
-    <Sheet isOpen={isOpen} onClose={onClose} title={t('download.title')} placement="centre">
+    <Sheet isOpen={isOpen} onClose={onClose} title={t('download.title')} placement="centre" isWide>
       {isReady && !premium.canUse && <PremiumNote sentence={t('download.premiumNote')} />}
       {isReady && premium.canUse && (
         <AtlasDownloadForm
           storySlug={storySlug}
           bookTitle={subject.bookTitle}
           seriesName={subject.seriesName}
+          seriesBookCount={subject.seriesBookCount}
           isOpenToAll={premium.openToAll}
           onCancel={onClose}
         />

@@ -8,7 +8,7 @@
  *    a typed "M" suggests "Mara" from the cast, Enter takes it and goes to the line, and the save
  *    stores `**Mara:** words`; the Direction button turns a block into a direction;
  * 2. pasted "NAME: words" lines become speeches and a line in brackets a direction;
- * 3. the Characters panel adds a character to the story's cast, and the footer counts lines and
+ * 3. the Cast panel adds a character to the story's cast, and the footer counts lines and
  *    directions;
  * 4. on a phone the cast's names ride above the formatting bar while a name is typed;
  * 5. a break test: another member's forged call can't change this story's cast;
@@ -88,6 +88,29 @@ async function pastePlainText(page: Page, text: string) {
   }, text);
 }
 
+/**
+ * True when the editor's own caret (the one Enter acts on, not only the browser's) sits at the very
+ * end of the first line, after "Who left the lights on?". TipTap hangs the editor on its element.
+ */
+async function caretIsAtEndOfLine(page: Page): Promise<boolean> {
+  return chapterText(page).evaluate((element) => {
+    interface CaretPlace {
+      empty: boolean;
+      $head: {
+        parentOffset: number;
+        parent: { type: { name: string }; content: { size: number }; textContent: string };
+      };
+    }
+    const editor = (element as unknown as { editor?: { state: { selection: CaretPlace } } }).editor;
+    if (editor === undefined) return false;
+    const { empty, $head } = editor.state.selection;
+    const isInTheLine =
+      $head.parent.type.name === 'playLine' &&
+      $head.parent.textContent === 'Who left the lights on?';
+    return empty && isInTheLine && $head.parentOffset === $head.parent.content.size;
+  });
+}
+
 test.describe('the play editor (LAYOUTS-2)', () => {
   test.describe.configure({ mode: 'serial' });
   test.beforeEach(seedPlay);
@@ -101,11 +124,17 @@ test.describe('the play editor (LAYOUTS-2)', () => {
     // The stored play opens as a speech beside its name and a direction.
     await expect(text.locator('[data-play-name]').first()).toHaveText('TEO');
     await expect(text.locator('[data-play-direction]')).toHaveText('The lift stops.');
+    // Let the late answers (the cast, the remembered caret) land first: one that arrives after the
+    // click can move the caret, and Enter at the start of Teo's line would split it instead.
+    await page.waitForLoadState('networkidle');
     // The caret at the end of Teo's line: Enter starts the next name.
     await text.locator('[data-play-line]').first().click();
     // Wait until the toolbar shows the caret in a line, so the keys land once the editor is ready.
     await expect(page.getByRole('button', { name: 'Line', pressed: true })).toBeVisible();
-    await page.keyboard.press('End');
+    await expect(async () => {
+      await page.keyboard.press('End');
+      expect(await caretIsAtEndOfLine(page)).toBe(true);
+    }).toPass();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('button', { name: 'Character', pressed: true })).toBeVisible();
     await page.keyboard.type('M');
@@ -138,16 +167,15 @@ test.describe('the play editor (LAYOUTS-2)', () => {
     await expect.poll(storedBody).toContain('*(He waves.)*');
   });
 
-  test('the Characters panel adds to the cast, and the foot counts lines and directions', async ({
+  test('the Cast panel adds to the cast, and the foot counts lines and directions', async ({
     browser,
   }) => {
     const page = await openEditor(browser);
-    const panel = page.getByRole('region', { name: 'Characters' });
-    await expect(
-      panel.getByText('For the whole story. Readers see this list at the start of the play.'),
-    ).toBeVisible();
+    // Board D14 (NEWLOOK-7b): "Cast", the rows, then "Add to the cast" and who sees the list.
+    const panel = page.getByRole('region', { name: 'Cast' });
+    await expect(panel.getByText('Readers see the cast on the story page.')).toBeVisible();
     await expect(page.getByText('9 words · 1 line · 1 direction')).toBeVisible();
-    await panel.getByRole('button', { name: 'Add', exact: true }).click();
+    await panel.getByRole('button', { name: 'Add to the cast' }).click();
     // Save stays pressable and says what is missing (design books item 9).
     await panel.getByRole('button', { name: 'Save' }).click();
     await expect(panel.getByText('Write the character’s name.')).toBeVisible();
@@ -193,7 +221,7 @@ test.describe('the play editor (LAYOUTS-2)', () => {
     }
     await context.close();
     await expectLookRulesByDayAndNight(browser, 'adult_writer', editorAddress, (ready) =>
-      expect(ready.getByRole('region', { name: /Characters|Personaje/ })).toBeVisible(),
+      expect(ready.getByRole('region', { name: /^(Cast|Distribuția)$/ })).toBeVisible(),
     );
   });
 });

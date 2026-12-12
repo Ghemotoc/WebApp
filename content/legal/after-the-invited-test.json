@@ -8,52 +8,16 @@
     },
     "hidden": [
       {
-        "feature": "ad_network",
-        "sections": [
-          6
-        ],
-        "passages": {
-          "en": [
-            "Ads are labelled, never personalised and never inside a story or a class space."
-          ],
-          "ro": [
-            "Reclamele sunt marcate, nu sunt niciodată personalizate și nu apar niciodată în interiorul unei povești sau într-un spațiu de clasă."
-          ]
-        }
-      },
-      {
         "feature": "age_check",
         "sections": [],
         "passages": {
           "en": [
-            "You must be 13 or over. Didit checks your age and we only get the result.",
-            "You must be 13 or older.",
-            "Then Didit checks your age. We only get the result, never a photo.",
-            "You must be 13 or older. If you’re younger, you can’t sign up.",
-            "The age check. After you sign up, Didit checks your age.",
-            "Stories rated 18+ and adult settings need an “18 or over” result."
+            "In the UK, Australia and Brazil, Didit also checks your age when you join.",
+            "The age check in the UK, Australia and Brazil."
           ],
           "ro": [
-            "Trebuie să ai cel puțin 13 ani. Didit îți verifică vârsta și noi primim doar rezultatul.",
-            "Trebuie să ai cel puțin 13 ani.",
-            "Apoi Didit îți verifică vârsta. Noi primim doar rezultatul, niciodată o fotografie.",
-            "Trebuie să ai cel puțin 13 ani. Dacă ești mai mic, nu te poți înscrie.",
-            "Verificarea vârstei. După ce te înscrii, Didit îți verifică vârsta.",
-            "Poveștile cu clasificarea 18+ și setările pentru adulți cer rezultatul „18 ani sau peste”."
-          ]
-        }
-      },
-      {
-        "feature": "parental_consent",
-        "sections": [],
-        "passages": {
-          "en": [
-            "If you’re below the age the law sets where you live",
-            "If you’re below your country’s age for consent."
-          ],
-          "ro": [
-            "Dacă ai sub vârsta stabilită de lege acolo unde locuiești",
-            "Dacă ai sub vârsta de acord din țara ta."
+            "În Regatul Unit, Australia și Brazilia, Didit îți verifică și vârsta când te înscrii.",
+            "Verificarea vârstei în Regatul Unit, Australia și Brazilia."
           ]
         }
       },
@@ -62,50 +26,10 @@
         "sections": [],
         "passages": {
           "en": [
-            "Google, Apple or Microsoft. You can sign up and log in with these accounts."
+            "Signing in with Google, Apple or Microsoft."
           ],
           "ro": [
-            "Google, Apple sau Microsoft. Te poți înscrie și conecta cu aceste conturi."
-          ]
-        }
-      },
-      {
-        "feature": "markets_one_by_one",
-        "sections": [],
-        "passages": {
-          "en": [
-            "Where ghemotoc is open. ghemotoc opens one country at a time."
-          ],
-          "ro": [
-            "Unde este deschis ghemotoc. ghemotoc se deschide țară cu țară."
-          ]
-        }
-      },
-      {
-        "feature": "popular_by_county",
-        "sections": [],
-        "passages": {
-          "en": [
-            "“Popular in your area” uses the county you picked.",
-            "Popular in your area. This uses the county or region you picked"
-          ],
-          "ro": [
-            "„Popular în zona ta” folosește județul pe care l-ai ales.",
-            "Popular în zona ta. Folosește județul sau regiunea pe care ai ales-o"
-          ]
-        }
-      },
-      {
-        "feature": "sponsors",
-        "sections": [],
-        "passages": {
-          "en": [
-            "Items from our sponsors are always labelled “Sponsored”, and they never move a story up a list.",
-            "Sponsors. Items from our sponsors are always labelled “Sponsored”."
-          ],
-          "ro": [
-            "Elementele de la sponsorii noștri sunt mereu marcate „Sponsorizat” și nu urcă niciodată o poveste într-o listă.",
-            "Sponsori. Elementele de la sponsorii noștri sunt mereu marcate „Sponsorizat”."
+            "Conectarea cu Google, Apple sau Microsoft."
           ]
         }
       },
@@ -114,10 +38,10 @@
         "sections": [],
         "passages": {
           "en": [
-            "Other services. Some things on ghemotoc come from other services"
+            "Some things on ghemotoc come from other services"
           ],
           "ro": [
-            "Alte servicii. Unele lucruri de pe ghemotoc vin de la alte servicii"
+            "Unele lucruri de pe ghemotoc vin de la alte servicii"
           ]
         }
       }
@@ -135,11 +59,10 @@
         "sections": [],
         "passages": {
           "en": [
-            "The result of your Didit age check: passed or not.",
+            "the result of your Didit age check: passed or not.",
             "Didit: the result of your age check",
-            "What you must give us. To create an account we need",
             "To keep people safe: age checks, parental consent and moderation.",
-            "Checking your age. Your year of birth, the Didit check",
+            "Checking your age. Only if you join from the UK",
             "The age check. Didit’s selfie estimate decides which age group you’re in.",
             "Didit, for the age check.",
             "Didit (age check). Didit processes the selfie or document",
@@ -148,14 +71,14 @@
             "At Didit: the photo and document are deleted",
             "Age checks outside the EU.",
             "If no age check passes within 14 days",
-            "Age check"
+            "Age check",
+            "Age check in the UK, Australia and Brazil."
           ],
           "ro": [
-            "Rezultatul verificării vârstei la Didit: a trecut sau nu.",
+            "rezultatul verificării vârstei la Didit: a trecut sau nu.",
             "Didit: rezultatul verificării vârstei",
-            "Ce trebuie să ne dai. Ca să creăm un cont avem nevoie",
             "Ca să-i ținem pe oameni în siguranță: verificarea vârstei, acordul părinților și moderarea.",
-            "Verificarea vârstei. Anul nașterii, verificarea Didit",
+            "Verificarea vârstei. Doar dacă te înscrii din Regatul Unit",
             "Verificarea vârstei. Estimarea din selfie a Didit decide în ce grupă de vârstă ești.",
             "Didit, pentru verificarea vârstei.",
             "Didit (verificarea vârstei). Didit prelucrează selfie-ul sau actul",
@@ -164,45 +87,8 @@
             "La Didit: fotografia și actul sunt șterse",
             "Verificarea vârstei în afara UE.",
             "Dacă nicio verificare a vârstei nu trece în 14 zile",
-            "Verificarea vârstei"
-          ]
-        }
-      },
-      {
-        "feature": "parental_consent",
-        "sections": [],
-        "passages": {
-          "en": [
-            "Under-16s need a parent’s or guardian’s consent.",
-            "Your parent or guardian, if you’re under 16: their email address",
-            "Parent or guardian consent for under-16s. Asking for it",
-            "Under 16. In Romania you can agree to your own data use from 16.",
-            "Your parent or guardian. If you’re under 16, they receive the consent request",
-            "The consent record (who agreed, when",
-            "Parent or guardian consent"
-          ],
-          "ro": [
-            "Cei sub 16 ani au nevoie de acordul unui părinte sau tutore.",
-            "Părintele sau tutorele tău, dacă ai sub 16 ani: adresa lui de email",
-            "Acordul părintelui sau tutorelui pentru cei sub 16 ani. Cererea lui",
-            "Sub 16 ani. În România poți fi de acord singur",
-            "Părintele sau tutorele tău. Dacă ai sub 16 ani, primește cererea de acord",
-            "Înregistrarea acordului (cine a fost de acord, când",
-            "Acordul părintelui sau tutorelui"
-          ]
-        }
-      },
-      {
-        "feature": "under_18_members",
-        "sections": [],
-        "passages": {
-          "en": [
-            "Protections for under-18s. If you’re under 18",
-            "If you’re 13 to 15. You can download your own data"
-          ],
-          "ro": [
-            "Protecții pentru cei sub 18 ani. Dacă ai sub 18 ani",
-            "Dacă ai între 13 și 15 ani. Îți poți descărca singur datele"
+            "Verificarea vârstei",
+            "Verificarea vârstei în Regatul Unit, Australia și Brazilia."
           ]
         }
       },

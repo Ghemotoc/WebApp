@@ -25,6 +25,7 @@ import type { StoryLanguages } from '../api/storyLanguages';
 import { useAddLanguage } from '../hooks/useAddLanguage';
 import { useStoryLanguagesTranslation } from '../registerStoryLanguagesTranslations';
 import { languageAttributes } from '@/lib/text-direction';
+import { useTitleLimitHint } from '@/components/ui/titleLimit';
 
 /** What the form needs. */
 export interface AddLanguageFormProps {
@@ -51,6 +52,7 @@ function AddLanguageFields(props: {
   const { form, left } = props;
   const { t } = useStoryLanguagesTranslation();
   const chosen = form.answers.languageCode === '' ? undefined : form.answers.languageCode;
+  const titleHint = useTitleLimitHint(form.answers.title, MAXIMUM_TITLE_LENGTH);
   return (
     <>
       <div className="flex max-w-[480px] flex-col gap-4">
@@ -68,6 +70,7 @@ function AddLanguageFields(props: {
           {...languageAttributes(chosen)}
           value={form.answers.title}
           maxLength={MAXIMUM_TITLE_LENGTH}
+          hint={titleHint}
           autoComplete="off"
           onChange={(event) => form.set('title', event.target.value)}
         />

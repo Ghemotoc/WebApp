@@ -4,7 +4,7 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase with Mailpit started first).
  * It adds no feature: it walks the epic's main journeys across its March stories, in a real browser.
  * - Journey 1, an invited adult (S1-E14-01 × S1-E2-01 × S1-E2-02 × S1-E2-10 × S1-E2-04 × S1-E2-05):
- *   signs up from Romania with an invite code and a year of birth, confirms the email, chooses a
+ *   signs up from Romania with an invite code and a date of birth, confirms the email, chooses a
  *   username and pen name, logs out, logs back in through the log-in screen, sees the country "from
  *   your connection" and this device in Settings, resets the password by email and logs in with
  *   the new one.
@@ -15,7 +15,7 @@
  *   manages roles; the moderator persona logs in and is told the page is for owners and admins.
  * - Fixes from Robert's staging check (17 Oct 2026): the invite field's empty-code and wrong-code
  *   errors (kept code, focus, aria-invalid, aria-describedby); a refused legal read fails at once
- *   instead of after ~7 seconds of retries; an unknown address says "We can't find that page".
+ *   instead of after ~7 seconds of retries; an unknown address says "This page isn’t here".
  * The axe runs for every screen of the epic, at 390, 768 and 1440 px, live in each story's own
  * spec (the new "page not found" screen's axe is here); docs/epic-reports/S1-E2.md lists them.
  * Test data: seed personas and one synthetic @example.com account, removed afterwards.
@@ -27,6 +27,7 @@ import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessib
 import { runSql } from './support/database';
 import { forwardedHomeAddressPattern, memberHomeAddressPattern } from './support/homeAddress';
 import { appPathFromEmail, waitForEmail } from './support/mailpit';
+import { fillBirthDate } from './support/birthDate';
 
 /** Turns sign-up by invitation only on or off (off since OPEN-SIGNUP; Robert, 2 Dec 2026). */
 function setInviteOnly(isOn: boolean) {
@@ -78,7 +79,7 @@ test.describe('epic S1-E2 journeys', () => {
       await expect(page.getByText(`@epic.${stamp} is free.`)).toBeVisible();
       await page.getByLabel('Password', { exact: true }).fill(firstPassword);
       await page.getByLabel('Confirm password').fill(firstPassword);
-      await page.getByRole('combobox', { name: 'Year of birth' }).selectOption('1990');
+      await fillBirthDate(page, '1990-03-14');
       await page.getByRole('checkbox').check();
       await page.getByRole('button', { name: 'Create account' }).click();
       await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
@@ -98,24 +99,27 @@ test.describe('epic S1-E2 journeys', () => {
       await expect(page.getByText('Saved.')).toBeVisible();
 
       // Log out, then back in through the log-in screen (S1-E2-05).
-      await page.getByRole('button', { name: 'Account' }).click();
+      await page.getByRole('button', { name: /^Account and settings/ }).click();
       await page.getByRole('button', { name: 'Log out' }).click();
-      await expect(page.getByRole('link', { name: 'Get in', exact: true })).toBeVisible();
+      await expect(page.getByRole('banner').locator('a[href="/sign-in"]')).toBeVisible();
       await logInWithScreen(page, address, firstPassword);
 
       // Settings: names, country and this device (S1-E2-04, S1-E2-10, S1-E2-05).
-      await page.getByRole('button', { name: 'Account' }).click();
+      await page.getByRole('button', { name: /^Account and settings/ }).click();
       await page.getByRole('link', { name: 'Settings' }).click();
       await expect(page.getByText(`Signed in as Epic Writer · @epic.${stamp}`)).toBeVisible();
       await expect(page.getByText('Romania', { exact: true })).toBeVisible();
-      // The devices sit in the "Email and sign-in" group (PROFILE-1).
-      await page.getByRole('link', { name: 'Email and sign-in' }).click();
+      // The devices sit in the Account group (board J07; NEWLOOK-12a).
+      await page
+        .getByRole('navigation', { name: 'Settings sections' })
+        .getByRole('link', { name: 'Account' })
+        .click();
       await expect(
         page.getByRole('region', { name: 'Signed-in devices' }).getByText('This device'),
       ).toBeVisible();
 
       // Reset the password by email and log in with the new one (S1-E2-05).
-      await page.getByRole('button', { name: 'Account' }).click();
+      await page.getByRole('button', { name: /^Account and settings/ }).click();
       await page.getByRole('button', { name: 'Log out' }).click();
       await page.goto('/forgot-password');
       await page.getByLabel('Email', { exact: true }).fill(address);
@@ -125,7 +129,7 @@ test.describe('epic S1-E2 journeys', () => {
       await page.getByLabel('Confirm new password').fill(newPassword);
       await page.getByRole('button', { name: 'Save new password' }).click();
       await expect(page.getByRole('heading', { name: 'New password saved.' })).toBeVisible();
-      await page.getByRole('button', { name: 'Account' }).click();
+      await page.getByRole('button', { name: /^Account and settings/ }).click();
       await page.getByRole('button', { name: 'Log out' }).click();
       await logInWithScreen(page, address, newPassword);
     } finally {
@@ -229,8 +233,16 @@ test.describe('fixes from the staging check (17 Oct 2026)', () => {
     page,
   }) => {
     await page.goto('/some/page/that/does/not/exist');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('We can’t find that page');
-    await expect(page.getByRole('link', { name: /^Search / })).toHaveAttribute('href', '/search');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lost the thread.');
+    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(
+      'This page isn’t here',
+    );
+    // The card's search field opens Search with the words typed (board J29, NEWLOOK-12b).
+    const search = page.getByRole('main').getByRole('searchbox', { name: /^Search / });
+    await search.fill('lighthouse');
+    await search.press('Enter');
+    await expect(page).toHaveURL('/search?q=lighthouse');
+    await page.goBack();
     await page.getByRole('link', { name: 'Go to Read' }).click();
     await expect(page).toHaveURL('/discover');
   });

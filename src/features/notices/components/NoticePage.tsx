@@ -1,42 +1,95 @@
 /**
- * NoticePage: /report, "Report illegal content": the one public report form for anyone, with or
- * without an account, and our contact point for authorities' removal orders (story S1-E10-02;
- * board NoticeForm, 7.3; DSA art. 11, 12 and 16; Regulation (EU) 2021/784 art. 15). Needs the
- * lawyer's review before launch.
+ * NoticePage: /report, "Report it.": the one public report form for anyone, with or without an
+ * account, and our contact point for authorities' removal orders (story S1-E10-02; DSA art. 11,
+ * 12 and 16; Regulation (EU) 2021/784 art. 15). Needs the lawyer's review before launch.
  *
- * Reached from the footer ("Report content") and the legal contact page. Two columns on wide
- * screens (the form, then the side column), one under the other on phones.
+ * Since NEWLOOK-12b it is board J11 on the lilac joining page (JoinBand): at the left the title,
+ * the lead, the emergency number and the children's helpline as two notes (SafetyContactNotes,
+ * from the database) and the contact-point line for authorities; at the right one card with the
+ * form, or "Report received" once it is sent. The old side column ("What happens next", "Have an
+ * account?") is gone, as drawn: the card's meta line says what happens next, and the line on
+ * contact details with the Privacy notice link stays under it (GDPR art. 13; docs/board-fixes.md).
+ * Reached from the footer ("Report a problem") and the legal contact page.
  * Who shows it: the router (loaded when opened). What it calls: useNoticeForm → api/notice.ts →
  * POST /api/notice → server/notice.ts → submit_public_notice().
  */
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
-import { PageContainer } from '@/components/ui/PageContainer';
+import { JoinBand } from '@/components/ui/JoinBand';
+import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
+import { SafetyContactNotes } from '@/features/safety/components/SafetyContactNotes';
+import { writtenLanguageFor } from '@/schemas/interfaceLanguages';
 
 import { useNoticeForm } from '../hooks/useNoticeForm';
 import { registerNoticeTranslations } from '../registerNoticeTranslations';
 
 import { NoticeForm } from './NoticeForm';
 import { NoticeReceived } from './NoticeReceived';
-import { NoticeSideColumn } from './NoticeSideColumn';
-import { writtenLanguageFor } from '@/schemas/interfaceLanguages';
 
 /**
- * The page's title block, as on board J11 (bundle 10): the heading and its lead with no eyebrow,
- * then the contact-point line for authorities in the small meta size.
+ * The words at the left: the title and lead, the two phone notes, then the line for authorities
+ * in the small meta size (kit `.lgauth`).
  *
- * @returns the header
+ * @returns the band's left column
  */
-function NoticeHeader() {
+function NoticeIntro() {
   const { t } = useTranslation('notices');
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-2">
-        <h1 className="m-0 type-title lg:type-display text-ink-heading">{t('heading')}</h1>
-        <p className="m-0 type-body text-ink-muted">{t('intro')}</p>
-      </div>
-      <p className="m-0 max-w-none type-meta text-ink-muted">{t('contactPoint')}</p>
-    </div>
+    <>
+      <JoinBandTitle lines={[t('title')]} lead={t('lead')} />
+      <SafetyContactNotes />
+      <p className="m-0 type-meta text-ink-muted">{t('contactPoint')}</p>
+    </>
+  );
+}
+
+/**
+ * What we keep and for how long, with the Privacy notice (GDPR art. 13), under the card's meta
+ * line; the board leaves it out, the transparency rule keeps it.
+ *
+ * @returns the meta paragraph
+ */
+function ContactDetailsLine() {
+  const { t } = useTranslation('notices');
+  return (
+    <p className="m-0 type-meta text-ink-muted">
+      {t('details.body')}{' '}
+      <Link to="/legal/privacy" className="text-link underline">
+        {t('details.privacy')}
+      </Link>
+    </p>
+  );
+}
+
+/**
+ * The card: the form, or "Report received" once sent, then the contact details line.
+ *
+ * @returns the card's contents
+ */
+function NoticeCard() {
+  const { i18n } = useTranslation();
+  const form = useNoticeForm();
+  const language = writtenLanguageFor(i18n.language);
+  return (
+    <>
+      {form.answer !== null && form.sent !== null ? (
+        <NoticeReceived
+          sent={form.sent}
+          answer={form.answer}
+          language={language}
+          onAgain={form.reset}
+        />
+      ) : (
+        <NoticeForm
+          language={language}
+          isSending={form.isSending}
+          failure={form.failure}
+          onSend={form.send}
+        />
+      )}
+      <ContactDetailsLine />
+    </>
   );
 }
 
@@ -49,34 +102,10 @@ export function NoticePage() {
   const { i18n } = useTranslation();
   registerNoticeTranslations(i18n);
   const { t } = useTranslation('notices');
-  const form = useNoticeForm();
-  const language = writtenLanguageFor(i18n.language);
   return (
-    <PageContainer className="flex flex-col gap-8 pt-12 pb-6">
+    <>
       <title>{t('documentTitle')}</title>
-      <NoticeHeader />
-      <div className="flex flex-wrap items-start gap-x-12 gap-y-8">
-        <div className="min-w-0 flex-[999_1_560px] lg:max-w-[720px]">
-          {form.answer !== null && form.sent !== null ? (
-            <NoticeReceived
-              sent={form.sent}
-              answer={form.answer}
-              language={language}
-              onAgain={form.reset}
-            />
-          ) : (
-            <NoticeForm
-              language={language}
-              isSending={form.isSending}
-              failure={form.failure}
-              onSend={form.send}
-            />
-          )}
-        </div>
-        <aside className="min-w-0 flex-[1_1_260px] lg:max-w-[360px]">
-          <NoticeSideColumn />
-        </aside>
-      </div>
-    </PageContainer>
+      <JoinBand intro={<NoticeIntro />} card={<NoticeCard />} cardLabel={t('form.heading')} />
+    </>
   );
 }

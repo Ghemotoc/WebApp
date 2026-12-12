@@ -1,8 +1,8 @@
 /**
- * The arrows on a story's Chapters page, drawn as inline SVG from board D03 (story S1-E3-04,
- * user story 5.3). Plain line icons, not doodles. Each is hidden from screen readers; the button
- * around it carries the name. The plus and the "…" come from ActionIcon.
- * Who uses it: ChapterRowActions.
+ * The chevrons and the drag mark on a story's Chapters page, drawn as inline SVG from board D03
+ * of the website new look (NEWLOOK-7a; story S1-E3-04, user story 5.3). Plain line icons, not
+ * doodles. Each is hidden from screen readers; the button around it carries the name. The plus and the "…" come from ActionIcon.
+ * Who uses it: ChapterRowActions (the chevrons) and ManagedChapterRow (the drag mark).
  */
 import type { SVGProps } from 'react';
 
@@ -25,22 +25,29 @@ function Frame(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-/** An arrow pointing up: "Move chapter 3 earlier" (board D03). */
+/** A chevron pointing up: "Move chapter 3 earlier" (board D03). */
 export function ArrowEarlierIcon() {
   return (
     <Frame>
-      <path d="M12 19V5" />
-      <path d="m5 12 7-7 7 7" />
+      <path d="m6 15 6-6 6 6" />
     </Frame>
   );
 }
 
-/** An arrow pointing down: "Move chapter 3 later" (board D03). */
+/** A chevron pointing down: "Move chapter 3 later" (board D03). */
 export function ArrowLaterIcon() {
   return (
     <Frame>
-      <path d="M12 5v14" />
-      <path d="m19 12-7 7-7-7" />
+      <path d="m6 9 6 6 6-6" />
+    </Frame>
+  );
+}
+
+/** The drag mark at the start of a row: one short line (board D03). The row is what drags. */
+export function DragLineIcon() {
+  return (
+    <Frame>
+      <path d="M4 12h16" />
     </Frame>
   );
 }

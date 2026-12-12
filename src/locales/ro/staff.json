@@ -434,7 +434,8 @@
       "staff_account": "Echipă",
       "suspended": "Suspendat",
       "banned": "Interzis",
-      "waitlisted": "Pe lista de așteptare"
+      "waitlisted": "Pe lista de așteptare",
+      "birth_date_missing": "Fără data nașterii încă"
     },
     "ageBands": {
       "under_13": "Sub 13 ani",
@@ -634,7 +635,8 @@
         "bio": "Descriere",
         "avatar": "Avatar",
         "country": "Țară",
-        "locale": "Limbă"
+        "locale": "Limbă",
+        "birth_date": "Data nașterii"
       },
       "none": "Niciuna",
       "avatarOwn": "O imagine sau un avatar desenat",
@@ -650,7 +652,8 @@
         "bio": "Descrierea afișată pe profil, cel mult 300 de caractere.",
         "avatar": "Elimină imaginea sau avatarul desenat. Profilul arată inițialele până când membrul alege altul.",
         "country": "Țara căreia îi aparține contul. Regula de vârstă a țării trebuie să permită vârsta membrului.",
-        "locale": "Limba în care aplicația și emailurile îi vorbesc contului. Se salvează doar limbile deschise."
+        "locale": "Limba în care aplicația și emailurile îi vorbesc contului. Se salvează doar limbile deschise.",
+        "birth_date": "Corectează ziua și luna din data nașterii membrului. Anul se schimbă doar prin verificarea vârstei, cu dovadă. Echipa nu vede niciodată data salvată; ea rămâne în jurnalul de audit."
       },
       "confirm": {
         "handle": "Salvează numele de utilizator",
@@ -658,10 +661,11 @@
         "bio": "Salvează descrierea",
         "avatar": "Elimină avatarul",
         "country": "Salvează țara",
-        "locale": "Salvează limba"
+        "locale": "Salvează limba",
+        "birth_date": "Salvează data nașterii"
       },
       "done": "{{detail}}: schimbat. Membrul a primit o notificare cu motivul.",
-      "birthYear": "Anul nașterii se schimbă doar prin verificarea vârstei, cu dovadă.",
+      "birthYear": "Echipa corectează aici ziua și luna din data nașterii. Anul se schimbă doar prin verificarea vârstei, cu dovadă.",
       "failures": {
         "not_allowed": "Acest rol nu poate schimba datele membrilor.",
         "own_account": "Folosește Setările pentru contul tău.",
@@ -677,8 +681,12 @@
         "under_country_age": "Vârsta membrului e sub regula acelei țări.",
         "unknown_language": "Limba aceasta nu e încă deschisă.",
         "refused": "Nu s-a salvat. Încalcă o regulă pentru nume sau lipsește un câmp.",
-        "unreachable": "Nu am putut ajunge la server. Verifică conexiunea și încearcă din nou."
-      }
+        "unreachable": "Nu am putut ajunge la server. Verifică conexiunea și încearcă din nou.",
+        "not_a_past_day": "Scrie o zi din trecut.",
+        "birth_year_fixed": "Anul nu se poate schimba aici. Doar verificarea vârstei îl schimbă, cu dovadă."
+      },
+      "birthDateHidden": "Ascunsă: echipa vede doar grupa de vârstă",
+      "birthDateNewValue": "Data nașterii corectată"
     },
     "sections": {
       "about": "Despre cont",
@@ -1017,6 +1025,22 @@
         "retention_day_7": "Au revenit după 7 zile (%)",
         "retention_day_30": "Au revenit după 30 de zile (%)"
       }
+    },
+    "search": {
+      "eyebrow": "Căutare",
+      "heading": "Căutări fără niciun rezultat",
+      "intro": "Fiecare căutare din pagina Căutare se numără o dată, doar după mărime: niciodată cuvintele sau cine a căutat. Numărate de când a intrat căutarea inteligentă.",
+      "none": "Încă nicio căutare numărată",
+      "latest": "{{share}}% din căutările din această săptămână n-au găsit nimic ({{nothing}} din {{searches}})",
+      "columns": {
+        "week": "Săptămâna din",
+        "searches": "Căutări",
+        "foundNothing": "Fără rezultat",
+        "share": "Procent",
+        "correction": "Ortografie corectată",
+        "filters": "Filtre citite din cuvinte"
+      },
+      "unreachable": "Nu am putut încărca numerele căutării. Verifică conexiunea și încearcă din nou."
     }
   },
   "classics": {
@@ -1244,7 +1268,7 @@
     "documentTitle": "Verificări manuale ale vârstei",
     "eyebrow": "Utilizatori",
     "heading": "Verificări manuale ale vârstei",
-    "intro": "Persoane la care verificarea vârstei nu a mers și care au cerut să le verifice cineva. Răspunde în 5 zile lucrătoare. Vezi anul nașterii aici doar ca să decizi; fiecare cerere afișată e înregistrată. Nu există niciodată o fotografie sau un act.",
+    "intro": "Persoane la care verificarea vârstei nu a mers și care au cerut să le verifice cineva. Răspunde în 5 zile lucrătoare. Vezi anul nașterii aici doar ca să decizi; fiecare cerere afișată e înregistrată. Dovada vârstei se șterge când decizi și cel târziu după 30 de zile.",
     "notAllowed": "Doar proprietarul, administratorii și moderatorii se ocupă de verificările manuale ale vârstei.",
     "none": "Nimeni nu așteaptă o verificare manuală a vârstei.",
     "birth": "Anul nașterii",
@@ -1277,6 +1301,31 @@
       "not_allowed": "Acest rol nu poate face asta.",
       "refused": "Nu a mers: poate cererea are deja o decizie. Reîncarcă pagina.",
       "unreachable": "Nu am putut ajunge la baza de date. Încearcă din nou peste puțin timp."
+    },
+    "proof": {
+      "heading": "Dovada vârstei",
+      "show": "Arată dovada",
+      "routeOwn": "Trimisă de membru",
+      "routeGuardian": "Trimisă de un părinte sau tutore, care a bifat că este părintele sau tutorele",
+      "roles": {
+        "guardian_id": "Actul părintelui sau tutorelui",
+        "birth_certificate": "Certificat de naștere"
+      },
+      "kinds": {
+        "passport": "Pașaport",
+        "id_card": "Carte de identitate",
+        "driving_licence": "Permis de conducere",
+        "birth_certificate": "Certificat de naștere",
+        "school_card": "Carnet de elev cu data nașterii"
+      },
+      "open": "Deschide la dimensiune mare (înregistrat)",
+      "logged": "Jurnalul de audit înregistrează fiecare vizualizare. Linkul merge un minut.",
+      "deleteBy": "Ștearsă cel târziu pe {{date}}",
+      "deciding": "Decizia șterge fișierul. După 30 de zile sistemul îl șterge oricum și mută verificarea în capul listei.",
+      "expired": "Dovadă ștearsă după 30 de zile, înainte de o decizie.",
+      "none": "Nicio dovadă în așteptare.",
+      "loadFailed": "Dovada nu s-a putut încărca. Încearcă din nou într-un moment.",
+      "openFailed": "Fișierul nu s-a putut deschide. Încearcă din nou într-un moment."
     }
   },
   "teacherChecks": {
@@ -1369,7 +1418,7 @@
     "documentTitle": "Diplome · Echipa",
     "eyebrow": "Școli",
     "heading": "Diplome",
-    "intro": "Caută o diplomă după cod ca să vezi ce scrie pe ea și retrage-o dacă a fost emisă din greșeală sau după o încălcare a regulilor. Nu vezi niciodată numele real tipărit de elev. Retragerea apare în jurnalul de audit, iar pagina de verificare arată apoi „retrasă”.",
+    "intro": "Caută o diplomă după cod ca să vezi ce scrie pe ea și retrage-o dacă a fost emisă din greșeală sau după o încălcare a regulilor. Diplomele arată doar pseudonimul sau @numele de utilizator. Retragerea apare în jurnalul de audit, iar pagina de verificare arată apoi „retrasă”.",
     "codeLabel": "Codul diplomei",
     "find": "Caută",
     "none": "Nicio diplomă nu are acest cod.",
@@ -1403,8 +1452,6 @@
       "programme": "Nu am putut-o retrage. Încearcă din nou.",
       "empty": "Nu am putut-o retrage. Încearcă din nou.",
       "archived": "Nu am putut-o retrage. Încearcă din nou.",
-      "name_deleted": "Nu am putut-o retrage. Încearcă din nou.",
-      "name_length": "Nu am putut-o retrage. Încearcă din nou.",
       "unreachable": "Nu am putut-o retrage. Încearcă din nou."
     }
   },

@@ -21,7 +21,7 @@ import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './su
 const adultWriterId = '00000000-0000-4000-8000-000000000001';
 const teacherId = '00000000-0000-4000-8000-000000000007';
 const chapterAddress = '/s/downv-e2e-story/downv001';
-const downvoteName = /^(Downvote|Vot negativ) /;
+const downvoteName = /^(Downvote|Vot negativ), /;
 
 /** Removes this spec's story, chapter, comment and downvotes. */
 function cleanUp() {

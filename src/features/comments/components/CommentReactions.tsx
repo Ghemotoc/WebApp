@@ -3,9 +3,9 @@
  * (story S1-E6-02; board 3.5, comment 1).
  *
  * - A chip for every kind someone picked, in the board's order: its icon and count. The reader's
- *   own is filled plum with a tick and aria-pressed (DoD pill system: never colour alone). Its
+ *   own is filled with a tick and aria-pressed (DoD pill system: never colour alone). Its
  *   name is read out as "Heart, 4, your reaction".
- * - "Add a reaction" (a plain round + button, board B05-ReaderEnd) opens a group of the six; picking one sets it, picking
+ * - "Add a reaction" (a + in a chip of its own, board B03) opens a group of the six; picking one sets it, picking
  *   the reader's own again takes it away (one per person, criterion 1). Escape closes the group.
  * - A visitor sees the counts only. The database refuses a read-only account, and the reason
  *   shows under the row.
@@ -30,9 +30,12 @@ import { useCommentsTranslation } from '../registerCommentsTranslations';
 import { ReactionIcon } from './ReactionIcon';
 import { dateLocaleFor } from '../../../lib/romania-time';
 
-/** The chip's shape: 36 px tall, its ::after layer making the touch target 44 px (DoD). */
+/**
+ * The chip's shape (board B03, the kit's `.rx`): 28 px tall with the 12 px field corner, the icon
+ * and the count in 13 px semibold; its ::after layer makes the touch target 44 px tall (DoD).
+ */
 const chipShape =
-  "relative inline-flex h-9 items-center justify-center gap-2 rounded-full border px-4 type-body leading-none font-semibold whitespace-nowrap after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']";
+  "relative inline-flex h-7 items-center justify-center gap-1 rounded-field border px-2 type-meta leading-none font-semibold whitespace-nowrap after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']";
 
 /** The kinds that have a chip: picked at least once, in the board's order. */
 function pickedKinds(reactions: Reactions): ReactionKind[] {
@@ -58,7 +61,7 @@ function ReactionChip(props: {
     : t('reactions.chip', { name, count });
   const look = props.isMine
     ? 'border-chip-on bg-chip-on text-chip-on-text'
-    : 'border-control-border bg-surface text-ink-heading';
+    : 'border-border bg-paper text-ink';
   // Step 1: a visitor can't react, so the chip only says how many.
   if (props.onPick === null) {
     return (
@@ -85,6 +88,12 @@ function ReactionChip(props: {
   );
 }
 
+/** The "Add a reaction" chip: the chip's shape with a muted + (board B03). */
+const addChipClassName = cn(
+  chipShape,
+  'cursor-pointer border-border bg-paper text-ink-muted hover:bg-tint',
+);
+
 /**
  * The open picker: the six reactions as 44 px buttons.
  *
@@ -104,7 +113,7 @@ function ReactionPicker(props: {
     <div
       role="group"
       aria-label={t('reactions.pick')}
-      className="mt-2 inline-flex flex-wrap gap-1 rounded-full border border-hairline bg-surface p-1 shadow-[0_12px_24px_-16px_rgba(38,20,46,0.35)]"
+      className="mt-2 inline-flex flex-wrap gap-1 rounded-field border border-hairline bg-paper p-1 shadow-popover"
     >
       {REACTION_KINDS.map((kind) => (
         <button
@@ -115,7 +124,7 @@ function ReactionPicker(props: {
           onClick={() => props.onPick(kind)}
           onKeyDown={closeOnEscape}
           className={cn(
-            'inline-flex h-11 w-11 items-center justify-center rounded-full',
+            'inline-flex h-11 w-11 items-center justify-center rounded-field',
             props.mine === kind ? 'bg-chip-on text-chip-on-text' : 'text-ink-heading hover:bg-tint',
           )}
         >
@@ -175,7 +184,7 @@ export function CommentReactions({
             aria-label={t('reactions.add')}
             aria-expanded={isPickerOpen}
             onClick={() => setIsPickerOpen(!isPickerOpen)}
-            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-ink-muted hover:bg-tint"
+            className={addChipClassName}
           >
             <PlusIcon />
           </button>

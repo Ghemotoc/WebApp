@@ -28,7 +28,13 @@
       "more": "Mai multe concursuri",
       "emptyHeading": "Concursuri",
       "empty": "Niciun concurs nu e deschis acum. Cele noi apar aici.",
-      "moreEmpty": "Niciun alt concurs nu e deschis acum."
+      "moreEmpty": "Niciun alt concurs nu e deschis acum.",
+      "andResults": "Concursuri și rezultate",
+      "ourContest": "Concurs {{productName}}",
+      "sponsoredBy": "sponsorizat de {{sponsor}}",
+      "classTitle": "{{className}}: {{contestName}}",
+      "classContest": "Concurs de clasă",
+      "classOnly": "doar clasa îl vede"
     },
     "prompt": {
       "eyebrow": "Tema săptămânii",
@@ -44,7 +50,18 @@
       "another": "Altă temă",
       "writingFrom": "Scrii pornind de la tema aceasta",
       "loadFailed": "Nu am putut încărca tema de scris. Verifică conexiunea și încearcă din nou.",
-      "empty": "Aici apare în curând o nouă temă."
+      "empty": "Aici apare în curând o nouă temă.",
+      "bestThree": "cele mai bune trei ajung în Alese din tema săptămânii",
+      "bestThreeFirst": "Cele mai bune trei ajung în Alese din tema săptămânii"
+    },
+    "promptPicks": {
+      "heading": "Alese din tema săptămânii",
+      "likes_one": "{{formatted}} apreciere",
+      "likes_few": "{{formatted}} aprecieri",
+      "likes_other": "{{formatted}} de aprecieri",
+      "reads_one": "{{formatted}} citire",
+      "reads_few": "{{formatted}} citiri",
+      "reads_other": "{{formatted}} de citiri"
     },
     "guides": {
       "eyebrow": "Ghiduri de scris",
@@ -60,15 +77,15 @@
     "tools": {
       "eyebrow": "Instrumente",
       "atlasTitle": "Story Atlas",
-      "atlasLine": "Plănuiește personaje, locuri și firul poveștii",
-      "writeTitle": "Scrieri",
-      "writeLine": "Povești, ciorne și statistici",
+      "atlasLine": "Personaje, locuri și firul poveștii",
+      "goalsTitle": "Ținte de cuvinte",
+      "goalsLine": "Ținte zilnice și lunare",
       "downloadTitle": "Export",
       "downloadLine": "PDF și EPUB pentru o poveste",
       "heading": "Unelte pentru capitolul următor",
       "guidesLink": "Ghiduri",
       "canvaTitle": "Copertă în Canva",
-      "canvaLine": "Un design gol de mărimea copertei, înapoi dintr-un clic"
+      "canvaLine": "Un design gol de mărimea copertei"
     },
     "calls": {
       "eyebrow": "Apeluri de texte",
@@ -85,20 +102,80 @@
     },
     "week": {
       "eyebrow": "Săptămâna aceasta",
-      "chapters": "Capitole publicate",
-      "reads": "Lecturi noi",
-      "comments": "Comentarii",
-      "followers": "Urmăritori",
+      "chapters": "capitole publicate",
+      "reads": "lecturi noi",
+      "comments": "comentarii",
+      "followers": "urmăritori",
       "fewerThanFive": "mai puțin de 5",
       "seeStatistics": "Toate cifrele",
       "loadFailed": "Nu am putut încărca cifrele săptămânii. Verifică conexiunea și încearcă din nou.",
-      "chaptersLine": "în ultimele 7 zile"
+      "commentsOnParagraphs": "comentarii, {{paragraphs}} pe paragrafe",
+      "followersInTotal": "urmăritori, {{total}} în total"
     },
     "spotlight": {
-      "eyebrow": "Scriitorul săptămânii",
-      "staffPick": "Alegerea echipei",
+      "heading": "Scriitorul săptămânii · alegerea echipei",
+      "works_one": "{{count}} poveste",
+      "works_few": "{{count}} povești",
+      "works_other": "{{count}} de povești",
+      "categoryWorks_one": "{{category}} · {{count}} poveste",
+      "categoryWorks_few": "{{category}} · {{count}} povești",
+      "categoryWorks_other": "{{category}} · {{count}} de povești",
+      "interview": "Citește interviul",
+      "interviewLabel": "Citește interviul cu {{name}}",
+      "categories": {
+        "fiction": "Ficțiune",
+        "poetry": "Poezie",
+        "nonfiction_essays": "Non-ficțiune",
+        "plays": "Teatru"
+      },
       "loadFailed": "Nu am putut încărca scriitorul săptămânii. Verifică conexiunea și încearcă din nou.",
       "empty": "Încă nu avem un scriitor al săptămânii. Echipa alege unul în fiecare săptămână."
+    },
+    "writingDays": {
+      "heading": "Zile de scris",
+      "homeHeading": "Săptămâna aceasta",
+      "changeTarget": "Schimbă ținta",
+      "ofTargetThisWeek": "{{count}} din {{target}} zile de scris săptămâna aceasta",
+      "noTargetThisWeek_one": "{{count}} zi de scris săptămâna aceasta",
+      "noTargetThisWeek_few": "{{count}} zile de scris săptămâna aceasta",
+      "noTargetThisWeek_other": "{{count}} de zile de scris săptămâna aceasta",
+      "ofTarget": "{{count}} din {{target}} zile de scris",
+      "noTarget_one": "{{count}} zi de scris",
+      "noTarget_few": "{{count}} zile de scris",
+      "noTarget_other": "{{count}} de zile de scris",
+      "stripLabel": "Zilele de scris din săptămâna aceasta",
+      "day": {
+        "wrote": "{{weekday}}, ai scris",
+        "today": "{{weekday}}, azi",
+        "rest": "{{weekday}}, zi de pauză"
+      },
+      "missedDay": "O zi ratată nu costă nimic.",
+      "homeNote": "Ținta vine din Setări. O zi ratată nu costă nimic.",
+      "streak_one": "Serie de {{count}} zi, cu două zile de pauză pe săptămână",
+      "streak_few": "Serie de {{count}} zile, cu două zile de pauză pe săptămână",
+      "streak_other": "Serie de {{count}} de zile, cu două zile de pauză pe săptămână",
+      "lastStreak_one": "Ultima serie: {{count}} zi",
+      "lastStreak_few": "Ultima serie: {{count}} zile",
+      "lastStreak_other": "Ultima serie: {{count}} de zile",
+      "monthHeading": "Luna de scris",
+      "closesIn_one": "se încheie peste {{count}} zi",
+      "closesIn_few": "se încheie peste {{count}} zile",
+      "closesIn_other": "se încheie peste {{count}} de zile",
+      "closesToday": "se încheie azi",
+      "wordsOfGoal": "{{words}} din {{goal}} de cuvinte",
+      "monthLine": "{{words}} din {{goal}} de cuvinte · {{percent}}% din obiectiv",
+      "loadFailed": "Nu am putut încărca zilele de scris. Verifică conexiunea și încearcă din nou."
+    },
+    "milestones": {
+      "heading": "Repere luna aceasta",
+      "names": {
+        "first_5000": "Primele 5.000 de cuvinte",
+        "notes_10": "10 comentarii la un capitol",
+        "contest_entry": "Prima înscriere la un concurs",
+        "goal": "{{words}} de cuvinte"
+      },
+      "next": "urmează",
+      "note": "Doar repere în text, fără insigne de adunat."
     },
     "invitation": {
       "eyebrow": "Invitație",
@@ -114,42 +191,6 @@
       "withdraw": "Scoate cardul",
       "agreeAfterAll": "Accept totuși",
       "failed": "Nu am putut salva răspunsul. Încearcă din nou."
-    },
-    "month": {
-      "eyebrow": "Cuvinte scrise luna aceasta",
-      "ofGoal": "din {{goal}} de cuvinte",
-      "progressLabel": "{{percent}}% din {{goal}} de cuvinte luna aceasta",
-      "streak_one": "Serie de {{count}} zi",
-      "streak_few": "Serie de {{count}} zile",
-      "streak_other": "Serie de {{count}} de zile",
-      "noStreak": "Nicio serie încă",
-      "words_one": "{{formatted}} cuvânt",
-      "words_few": "{{formatted}} cuvinte",
-      "words_other": "{{formatted}} de cuvinte",
-      "badgesHeading": "Insigne luna aceasta",
-      "badges": {
-        "streak_5": "Serie de 5 zile",
-        "first_5000": "Primele 5.000",
-        "comments_10": "10 comentarii",
-        "contest_entry": "Înscriere la concurs",
-        "words_15000": "15.000 de cuvinte"
-      },
-      "earned": "Obținută",
-      "notYet": "Încă nu",
-      "note": "Se numără din salvările din editor. Nimeni altcineva nu vede asta.",
-      "loadFailed": "Nu am putut încărca luna de scris. Verifică conexiunea și încearcă din nou.",
-      "daysInRow_one": "{{count}} zi la rând",
-      "daysInRow_few": "{{count}} zile la rând",
-      "daysInRow_other": "{{count}} de zile la rând",
-      "pace_one": "{{formatted}} cuvânt pe zi te ține în ritm",
-      "pace_few": "{{formatted}} cuvinte pe zi te țin în ritm",
-      "pace_other": "{{formatted}} de cuvinte pe zi te țin în ritm",
-      "goalReached": "Ținta lunii e atinsă",
-      "barLabel": "{{percent}}% din ținta lunii de scris",
-      "wordsOfGoal": "{{words}} din {{goal}} de cuvinte",
-      "percentOfGoal": "{{percent}}% din obiectiv",
-      "heading": "Luna de scris · ziua {{day}}",
-      "seeBoard": "Vezi panoul lunii de scris"
     },
     "path": {
       "eyebrow": "Traseu de învățare",
@@ -201,73 +242,139 @@
       "withdraw": "Scoate comentariul"
     },
     "home": {
-      "welcomeLead": "Bine ai revenit,",
-      "welcomeName": "{{name}}.",
-      "welcomeNoName": "Bine ai revenit.",
-      "waiting": "Capitolul {{number}} din {{story}} te așteaptă.",
-      "waitingNamed": "{{kind}} din {{story}} te așteaptă.",
-      "contestsClosing_one": "{{count}} concurs se încheie luna aceasta.",
-      "contestsClosing_few": "{{count}} concursuri se încheie luna aceasta.",
-      "contestsClosing_other": "{{count}} de concursuri se încheie luna aceasta.",
-      "fresh": "O poveste, o poezie sau un eseu. Nimeni nu le vede până nu le publici.",
-      "keepWriting": "Scrie mai departe capitolul {{number}}",
-      "keepWritingNamed": "Scrie mai departe {{kindInSentence}}",
-      "newStory": "Începe o poveste nouă",
-      "activity": {
-        "label": "Săptămâna aceasta",
-        "comments_one": "{{count}} comentariu nou la capitole",
-        "comments_few": "{{count}} comentarii noi la capitole",
-        "comments_other": "{{count}} de comentarii noi la capitole",
-        "followers_one": "{{count}} urmăritor nou săptămâna aceasta",
-        "followers_few": "{{count}} urmăritori noi săptămâna aceasta",
-        "followers_other": "{{count}} de urmăritori noi săptămâna aceasta",
-        "newChapter": "{{name}} a publicat un capitol nou"
+      "sideLabel": "Scris și lectură",
+      "greeting": {
+        "morning": "Bună dimineața, {{name}}.",
+        "morningNoName": "Bună dimineața.",
+        "afternoon": "Bună ziua, {{name}}.",
+        "afternoonNoName": "Bună ziua.",
+        "evening": "Bună seara, {{name}}.",
+        "eveningNoName": "Bună seara.",
+        "answered_one": "{{count}} cititor a răspuns.",
+        "answered_few": "{{count}} cititori au răspuns.",
+        "answered_other": "{{count}} de cititori au răspuns.",
+        "birthdayMonth": "Lună de naștere fericită, {{name}}!",
+        "anniversary": "La mulți ani pe {{productName}}, {{name}}!"
+      },
+      "newChapter": {
+        "eyebrowNew": "Capitol nou de la {{writer}}",
+        "progress": "{{percent}}% citit",
+        "finish": "Termină capitolul {{number}}",
+        "finishNamed": "Termină {{kindInSentence}}",
+        "start": "Începe capitolul {{number}}",
+        "startNamed": "Începe {{kindInSentence}}",
+        "continue": "Continuă capitolul {{number}}",
+        "continueNamed": "Continuă {{kindInSentence}}",
+        "storyPage": "Pagina poveștii",
+        "storyPageLabel": "Pagina poveștii: {{title}}"
+      },
+      "saying": {
+        "heading": "Ce spun oamenii",
+        "view_one": "Vezi {{count}}",
+        "view_few": "Vezi {{count}}",
+        "view_other": "Vezi {{count}}",
+        "quote": "„{{words}}”",
+        "answer": "Răspunde-i lui {{name}}"
+      },
+      "since": {
+        "heading": "De la ultima vizită",
+        "notifications": "Notificări",
+        "comments_one": "{{count}} comentariu nou",
+        "comments_few": "{{count}} comentarii noi",
+        "comments_other": "{{count}} de comentarii noi",
+        "commentsRest": "la capitole",
+        "followers_one": "{{count}} urmăritor nou",
+        "followers_few": "{{count}} urmăritori noi",
+        "followers_other": "{{count}} de urmăritori noi",
+        "followersRest": "săptămâna aceasta",
+        "newChapterRest": "a publicat un capitol nou"
+      },
+      "writing": {
+        "eyebrow": "Scris",
+        "title": "{{story}}, capitolul {{number}}",
+        "titleNamed": "{{story}}, {{kindInSentence}}",
+        "words_one": "Ciornă · {{words}} cuvânt",
+        "words_few": "Ciornă · {{words}} cuvinte",
+        "words_other": "Ciornă · {{words}} de cuvinte",
+        "readersWaiting_one": "{{readers}} cititor așteaptă",
+        "readersWaiting_few": "{{readers}} cititori așteaptă",
+        "readersWaiting_other": "{{readers}} de cititori așteaptă",
+        "readersWaitingFew": "mai puțin de 5 cititori așteaptă",
+        "keepWriting": "Scrie mai departe",
+        "noneHeading": "Nimic în lucru",
+        "none": "O poveste, o poezie sau un eseu. Nimeni nu le vede până nu sunt publicate.",
+        "newStory": "Începe o poveste",
+        "also": "Tot în ciorne:",
+        "and": "și",
+        "stateScheduled": "programată",
+        "stateDraft": "nepublicată încă",
+        "state": {
+          "public": "publică",
+          "unlisted": "nelistată",
+          "private": "privată"
+        }
+      },
+      "sideContinue": {
+        "library": "Bibliotecă",
+        "place": "Cap. {{number}} din {{total}}",
+        "placeNumberOnly": "Cap. {{number}}",
+        "placeNamed": "{{kind}}",
+        "label": "{{title}}, {{place}}"
+      },
+      "hubCard": {
+        "heading": "Centrul scriitorilor",
+        "open": "Deschide",
+        "closesToday": "se închide azi",
+        "closesIn_one": "se închide într-o zi",
+        "closesIn_few": "se închide în {{count}} zile",
+        "closesIn_other": "se închide în {{count}} de zile"
       }
     },
     "continue": {
       "heading": "Continuă lectura",
-      "openLibrary": "Deschide biblioteca",
       "place": "{{writer}} · capitolul {{number}} din {{total}}",
-      "continue": "Continuă",
       "continueLabel": "Continuă să citești {{title}}",
       "placeNumberOnly": "{{writer}} · capitolul {{number}}",
       "placeNamed": "{{writer}} · {{kindInSentence}}"
-    },
-    "drafts": {
-      "heading": "Ciorne",
-      "write": "Scrie",
-      "draft": "Ciornă",
-      "scheduled": "Programată",
-      "private": "Privată",
-      "unlisted": "Nelistată",
-      "public": "Publică",
-      "editedWhen": "modificată {{when}}",
-      "chapters_one": "{{count}} capitol",
-      "chapters_few": "{{count}} capitole",
-      "chapters_other": "{{count}} de capitole",
-      "none": "Nimic în lucru. O poveste nouă începe din Scrie.",
-      "loadFailed": "Nu am putut încărca ciornele. Verifică conexiunea și încearcă din nou."
     },
     "following": {
       "heading": "Nou de la scriitorii pe care îi urmărești",
       "read": "Citește"
     },
     "talk": {
-      "heading": "Despre povești",
+      "heading": "Discuții săptămâna aceasta",
       "together": "Împreună",
-      "newPosts_one": "{{count}} mesaj nou",
-      "newPosts_few": "{{count}} mesaje noi",
-      "newPosts_other": "{{count}} de mesaje noi",
       "empty": "Nimic nou în Împreună de la ultima vizită.",
-      "loadFailed": "Nu am putut încărca Împreună. Verifică conexiunea și încearcă din nou."
+      "loadFailed": "Nu am putut încărca Împreună. Verifică conexiunea și încearcă din nou.",
+      "meta_one": "{{forum}} · {{count}} mesaj nou",
+      "meta_few": "{{forum}} · {{count}} mesaje noi",
+      "meta_other": "{{forum}} · {{count}} de mesaje noi"
     },
     "homeDocumentTitle": "Acasă · {{productName}}",
     "writersHub": {
       "place": "Spațiul scriitorilor",
       "titleFirst": "Totul pentru",
       "titleSecond": "capitolul următor.",
-      "intro": "Concursuri deschise, tema săptămânii, ghiduri și sesiuni live.",
-      "startWriting": "Începe să scrii"
+      "sideLabel": "Unelte de scris"
+    },
+    "contestsPage": {
+      "documentTitle": "Concursuri și rezultate · {{productName}}",
+      "backToHub": "Înapoi la Spațiul scriitorilor",
+      "intro": "Concursurile deschise pentru înscrieri, cele din clase și rezultatele de până acum. Pagina fiecărui concurs are regulile și clasamentul complet.",
+      "signedOut": "Conectează-te ca să vezi concursurile deschise pentru înscrieri.",
+      "openHeading": "Deschise pentru înscrieri",
+      "classesHeading": "În clase",
+      "resultsHeading": "Rezultate",
+      "resultsOn": "Rezultate pe {{day}}",
+      "winner": "Premiul I: {{name}}",
+      "resultsEmpty": "Încă nu sunt rezultate. Concursurile încheiate apar aici după ce juriul le publică.",
+      "resultsLoadFailed": "Nu am putut încărca rezultatele. Verifică conexiunea și încearcă din nou."
+    },
+    "readingGoal": {
+      "progress_one": "{{done}} din {{count}} poveste luna aceasta",
+      "progress_few": "{{done}} din {{count}} povești luna aceasta",
+      "progress_other": "{{done}} din {{count}} de povești luna aceasta",
+      "note": "Ținta de citit · doar tu o vezi"
     }
   },
   "hubStaff": {
@@ -301,6 +408,23 @@
       "empty": "Nicio temă încă. Cardul apare în spațiu când începe prima.",
       "listLabel": "Teme de scris, de la cea mai nouă",
       "refused": "Completează ambele texte, cel mult 300 de caractere fiecare, și ziua de început."
+    },
+    "promptPicks": {
+      "heading": "Alese din tema săptămânii",
+      "intro": "Până la trei povești scrise pornind de la o temă, arătate în Spațiul scriitorilor sub tema săptămânii. Sugestiile le pun întâi pe cele mai apreciate; la egalitate decid citirile. Nu apare nimic cât timp nu sunt publicate alegeri.",
+      "switchLabel": "Arată Alese din tema săptămânii în Spațiul scriitorilor",
+      "shown": "Se vede",
+      "hidden": "Ascuns",
+      "promptLabel": "Tema",
+      "noPrompts": "Nicio temă încă. Adaugă întâi una mai sus.",
+      "noStories": "Încă nicio poveste publicată și deschisă tuturor nu pornește de la tema aceasta.",
+      "suggestionsLabel": "Povești de la tema aceasta",
+      "storyLine": "{{writer}} · {{likes}} aprecieri · {{reads}} citiri",
+      "place": "locul {{place}}",
+      "reasonLabel": "Motivul schimbării",
+      "reasonMissing": "Spune de ce, pentru jurnalul de audit.",
+      "publish": "Publică alegerile",
+      "takeDown": "Retrage alegerile"
     },
     "calls": {
       "heading": "Apeluri de texte",
@@ -340,7 +464,13 @@
       "empty": "Nicio alegere încă. Cardul apare în spațiu după ce un scriitor acceptă.",
       "listLabel": "Alegeri pentru scriitorul săptămânii, de la cea mai nouă",
       "refused": "Verifică numele de utilizator, că scriitorul este adult și are cont activ, și ambele rânduri (cel mult 300 de caractere).",
-      "dayTaken": "O altă alegere începe deja în ziua aceea. Alege altă zi."
+      "dayTaken": "O altă alegere începe deja în ziua aceea. Alege altă zi.",
+      "interviewLabel": "Link spre interviu",
+      "interviewHint": "Opțional. O adresă https; Spațiul scriitorilor arată „Citește interviul” sub rând. Lasă gol ca să îl scoți.",
+      "interviewSave": "Salvează linkul",
+      "interviewSaveNamed": "Salvează linkul spre interviu pentru {{name}}",
+      "interviewSaved": "Linkul spre interviu e salvat.",
+      "badLink": "Linkul trebuie să înceapă cu https:// și să aibă cel mult 500 de caractere."
     },
     "path": {
       "heading": "Traseu de învățare",
@@ -375,6 +505,18 @@
       "empty": "Nicio sesiune încă. Spațiul arată lista după ce este adăugată prima.",
       "listLabel": "Sesiuni live, cele mai târzii primele",
       "refused": "Completează titlurile (cel mult 120 de caractere), locul (cel mult 80) și începutul. Un link trebuie să înceapă cu https://."
+    },
+    "writingDays": {
+      "heading": "Zile de scris, repere și ținta de citit",
+      "intro": "Zilele de scris apar pe Acasă ca Săptămâna aceasta și în Spațiul scriitorilor cu luna de scris; Reperele lunii apar în Spațiul scriitorilor; ținta de citit apare pe Acasă și în Bibliotecă; sfaturile pentru membrii noi apar pe Acasă în primele două săptămâni și lângă ce explică. Cifrele fiecărui membru rămân private: echipa nu le vede niciodată.",
+      "switches": {
+        "writing_days": "Arată zilele de scris și luna de scris",
+        "writing_milestones": "Arată Repere luna aceasta",
+        "reading_goal": "Arată ținta de citit",
+        "member_tips": "Arată sfaturile pentru membrii noi"
+      },
+      "shown": "Afișat",
+      "hidden": "Ascuns"
     }
   },
   "resources": {

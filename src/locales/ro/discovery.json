@@ -1,15 +1,21 @@
 {
   "discover": {
     "documentTitle": "Citește · {{productName}}",
-    "intro": "Capitole noi de la scriitorii de pe {{productName}}, pe categorii și etichete. Nimic de aici nu e ales după ce citești.",
     "loadFailed": "Nu am putut încărca poveștile. Verifică conexiunea și încearcă din nou.",
     "empty": "Încă nu e publicată nicio poveste. Fii primul: începe să scrii.",
     "writeLink": "Începe să scrii",
     "howRanking": "Cum facem clasamentul",
-    "title": "Citește",
-    "followedUpdates_one": "Scriitorii pe care îi urmărești au actualizat {{count}} poveste săptămâna asta",
-    "followedUpdates_few": "Scriitorii pe care îi urmărești au actualizat {{count}} povești săptămâna asta",
-    "followedUpdates_other": "Scriitorii pe care îi urmărești au actualizat {{count}} de povești săptămâna asta"
+    "eyebrow": "Citește · {{date}}",
+    "heading": "Povești, poezii, piese și eseuri.",
+    "introClassics_one": "Capitole noi de la scriitorii de pe {{productName}} și {{formatted}} clasic, pe genuri și etichete.",
+    "introClassics_few": "Capitole noi de la scriitorii de pe {{productName}} și {{formatted}} clasice, pe genuri și etichete.",
+    "introClassics_other": "Capitole noi de la scriitorii de pe {{productName}} și {{formatted}} de clasice, pe genuri și etichete.",
+    "introNoClassics": "Capitole noi de la scriitorii de pe {{productName}}, pe genuri și etichete.",
+    "everyShelf": "Acestea sunt toate rafturile",
+    "everyShelfMore": "Mai multe în",
+    "everyShelfLink": "Căutare și pe pagina fiecărui gen.",
+    "sideLabel": "Scris, lectură și scriitori de urmărit",
+    "title": "Citește"
   },
   "lists": {
     "following": "Noutăți de la scriitorii pe care îi urmărești",
@@ -44,7 +50,16 @@
     "readerLibrary": "{{name}}",
     "readerLibraryEyebrow": "Bibliotecă",
     "shared": "Cele mai distribuite săptămâna asta",
-    "sharedEyebrow": "Recomandate de cititori"
+    "sharedEyebrow": "Recomandate de cititori",
+    "followingLead": "Capitole și povești noi de la scriitorii pe care îi urmărești, cele mai noi primele.",
+    "pickedLead": "Povești din genurile alese la înscriere.",
+    "updatedLead": "Povești cu un capitol nou, cele mai recente primele.",
+    "newLead": "Poveștile începute cel mai recent.",
+    "completedLead": "Povești cu toate capitolele publicate, gata de citit până la capăt.",
+    "popularLead": "Poveștile cele mai citite și apreciate în ultima vreme.",
+    "risingLead": "Povești de la scriitori care au început să publice de curând.",
+    "classicsLead": "Opere din domeniul public, libere de citit pentru totdeauna.",
+    "sharedLead": "Poveștile pe care cititorii le-au dat mai departe cel mai des în ultimele 7 zile."
   },
   "card": {
     "meta_one": "{{writer}} · {{count}} capitol",
@@ -53,7 +68,14 @@
     "appOnly": "Doar în aplicație",
     "languageOriginal": "{{code}} · original",
     "originalHidden": ", limba originală",
-    "writerAndTranslator": "{{writer}} · Tradus de {{translator}}"
+    "writerAndTranslator": "{{writer}} · Tradus de {{translator}}",
+    "completed": "Terminată",
+    "newPoem": "Poezie nouă",
+    "newStory": "Poveste nouă",
+    "newChapter": "Capitolul {{number}}, nou",
+    "reads_one": "{{formatted}} citire",
+    "reads_few": "{{formatted}} citiri",
+    "reads_other": "{{formatted}} de citiri"
   },
   "seeAll": {
     "documentTitle": "{{title}} · {{productName}}",
@@ -96,8 +118,9 @@
     "tagEmpty": "Încă nicio poveste nu folosește #{{tag}}",
     "backToRead": "Înapoi la Citește",
     "ratingUpTo": "Clasificări până la",
+    "ratingHiddenFact": "Ascunse după vârstă",
+    "ratingHiddenTipLabel": "Despre clasificările ascunse",
     "upToMyAge": "Până la vârsta mea",
-    "ratingUpToHint": "Clasificările peste vârsta ta nu apar, orice ai alege.",
     "upToRating": "Până la {{rating}}",
     "length": "Lungime",
     "anyLength": "Orice lungime",
@@ -109,7 +132,13 @@
     "leaveOutHint": "Poveștile cu 16+ sau 18+ pentru aceste motive nu apar în listă.",
     "leavingOut_one": "Fără {{count}} etichetă",
     "leavingOut_few": "Fără {{count}} etichete",
-    "leavingOut_other": "Fără {{count}} de etichete"
+    "leavingOut_other": "Fără {{count}} de etichete",
+    "countSentence_one": "{{formatted}} poveste.",
+    "countSentence_few": "{{formatted}} povești.",
+    "countSentence_other": "{{formatted}} de povești.",
+    "ratingSentence": "Clasificările peste vârsta cititorului nu apar niciodată.",
+    "otherLists": "Alte liste",
+    "sideLabel": "Mai multe liste"
   },
   "sort": {
     "relevance": "Cele mai potrivite",
@@ -122,40 +151,30 @@
     "writer": "Scriitor, de la A la Z",
     "shared": "Cele mai distribuite săptămâna asta"
   },
-  "greeting": {
-    "morning": "Bună dimineața, <name>{{name}}.</name>",
-    "afternoon": "Bună ziua, <name>{{name}}.</name>",
-    "evening": "Bună seara, <name>{{name}}.</name>",
-    "birthdayMonth": "Lună de naștere fericită, <name>{{name}}!</name>",
-    "anniversary": "La mulți ani pe {{productName}}, <name>{{name}}!</name>"
-  },
   "featured": {
     "carousel": "carusel",
     "slide": "diapozitiv",
     "label": "Recomandatele săptămânii",
-    "eyebrow": "Recomandatele săptămânii",
     "slideLabel": "{{position}} din {{count}}: {{title}}",
     "readStory": "Citește povestea",
-    "showSlide": "Arată povestea {{position}}: {{title}}",
-    "previous": "Povestea anterioară",
-    "next": "Povestea următoare",
-    "pause": "Oprește prezentarea",
-    "play": "Pornește prezentarea",
-    "newChapter": "Capitol nou",
-    "by": "de",
+    "previous": "Povestea recomandată anterioară",
+    "next": "Povestea recomandată următoare",
     "chapters_one": "{{count}} capitol",
     "chapters_few": "{{count}} capitole",
     "chapters_other": "{{count}} de capitole",
     "addToLibrary": "Adaugă în bibliotecă",
     "inLibrary": "În bibliotecă",
-    "addFailed": "Nu s-a salvat. Verifică conexiunea și încearcă din nou."
+    "addFailed": "Nu s-a salvat. Verifică conexiunea și încearcă din nou.",
+    "eyebrowPick": "Recomandat săptămâna asta · alegerea echipei",
+    "position": "{{position}} din {{count}}",
+    "staffPick": "Alegerea echipei",
+    "logInToSave": "Intră în cont ca să salvezi",
+    "reads_one": "{{formatted}} citire",
+    "reads_few": "{{formatted}} citiri",
+    "reads_other": "{{formatted}} de citiri"
   },
   "writersToFollow": {
-    "title": "Scriitori de urmărit săptămâna asta",
-    "growth_one": "+{{count}} urmăritor săptămâna asta",
-    "growth_few": "+{{count}} urmăritori săptămâna asta",
-    "growth_other": "+{{count}} de urmăritori săptămâna asta",
-    "latest": "Cea mai nouă:"
+    "title": "Scriitori de urmărit săptămâna asta"
   },
   "cards": {
     "label": "Panou",
@@ -184,12 +203,13 @@
   "risingWriters": {
     "title": "Scriitori noi și în ascensiune",
     "bandTitle": "Inspiră-te de la scriitori noi și în ascensiune",
-    "writes": "Scrie {{category}}"
-  },
-  "writersBox": {
-    "title": "Scriitori",
-    "toFollow": "De urmărit săptămâna asta",
-    "rising": "Noi și în ascensiune"
+    "writes": "Scrie {{category}}",
+    "stories_one": "{{formatted}} poveste",
+    "stories_few": "{{formatted}} povești",
+    "stories_other": "{{formatted}} de povești",
+    "followers_one": "{{formatted}} urmăritor",
+    "followers_few": "{{formatted}} urmăritori",
+    "followers_other": "{{formatted}} de urmăritori"
   },
   "popularIn": {
     "label": "Populare în",
@@ -203,10 +223,59 @@
     "why": "De ce văd asta?",
     "whyMoreBy": "Alte povești ale autorului acesteia, pe care le poți citi.",
     "whyLikeThis": "Cel puțin 5 cititori care au terminat povestea asta le-au terminat și pe acestea. Se numără doar totalurile, niciodată cine.",
-    "whyBecause": "Ai terminat {{title}}, iar cel puțin 5 cititori care au terminat-o le-au terminat și pe acestea. Poți opri asta din Setări › Confidențialitate, la Sugestii din lectură."
+    "whyBecause": "Ai terminat {{title}}, iar cel puțin 5 cititori care au terminat-o le-au terminat și pe acestea. Poți opri asta din Setări › Confidențialitate, la Sugestii din lectură.",
+    "whyRow": "De ce acest rând?"
   },
   "topicTags": {
     "top": "Etichete din acest gen",
     "related": "Înrudite"
+  },
+  "classicsPage": {
+    "documentTitle": "Clasici · {{productName}}",
+    "kicker": "Clasici",
+    "title_one": "{{formatted}} carte, gratuită și completă",
+    "title_few": "{{formatted}} cărți, gratuite și complete",
+    "title_other": "{{formatted}} de cărți, gratuite și complete",
+    "titleNoCount": "Cărți gratuite și complete",
+    "lead": "Fiecare cuvânt verificat cu sursa. Fiecare carte spune de unde provine și sub ce licență.",
+    "howLink": "Cum alegem și verificăm clasicii",
+    "passageLabel": "Un fragment din clasici",
+    "readFromHere": "Citește de aici",
+    "readFromHereLabel": "Citește de aici: {{title}}",
+    "anotherPassage": "Alt fragment",
+    "languageGroup": "Limba clasicilor",
+    "language": {
+      "ro": "Română",
+      "en": "Engleză",
+      "world": "Universali, traduși"
+    },
+    "searchLink": "Caută în clasici",
+    "shelf": {
+      "ro": "Clasici români",
+      "en": "Clasici englezi",
+      "world": "Clasici universali",
+      "poems": "Poezii",
+      "plays": "Piese de teatru",
+      "short": "Scurte și complete"
+    },
+    "steps": {
+      "heading": "Cum ajunge aici un clasic",
+      "found": {
+        "title": "Găsit într-o sursă publică",
+        "body": "Wikisource, Project Gutenberg sau o bibliotecă națională, și doar când autorul a murit în 1955 sau mai devreme, iar cartea a apărut înainte de 1931."
+      },
+      "checked": {
+        "title": "Verificat cuvânt cu cuvânt",
+        "body": "Fiecare rând, cu sursa. Se schimbă doar așezarea: capitolele, paragrafele și aspectul de citire."
+      },
+      "credited": {
+        "title": "Cu sursa numită",
+        "body": "Fiecare carte își numește sursa și licența, cu linkuri. Câteva sunt ascunse în țările unde au încă drepturi de autor."
+      }
+    },
+    "endTitle": "Acestea sunt toate rafturile",
+    "endMore": "Mai multe în",
+    "endSearch": "Căutare",
+    "endRest": "și pe pagina fiecărui gen."
   }
 }

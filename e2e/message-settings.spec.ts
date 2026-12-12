@@ -3,12 +3,12 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - criterion 1: "Message settings" on /messages opens Settings › Messages; adult_writer picks
- *   "Nobody", the notice on /messages says so and another adult no longer gets Message on their
+ * - criterion 1: Change in the Inbox's rules (Messages) opens Settings › Messages; adult_writer
+ *   picks "Nobody", the rules line in the Inbox says so and another adult no longer gets Message on their
  *   profile; teen_17 sees "Let adults message me" (an adult doesn't) and turning it on lets
  *   adult_writer write to them;
- * - Delete chat: adult_writer deletes the chat with teacher from About this chat after a
- *   confirmation; it leaves their list while teacher still has it;
+ * - Delete chat: adult_writer deletes the chat with teacher from More in the Inbox (board E16)
+ *   after a confirmation; it leaves their list while teacher still has it;
  * - axe at 390, 768 and 1440 px, light and night, ro and en, on Settings scrolled to Messages and
  *   no sideways scroll.
  * Test data: the seed personas adult_writer, teacher, teen_17 and blocker, and the seeded chat.
@@ -81,9 +81,9 @@ test.describe('message settings and Delete chat (S1-E9-04)', () => {
   });
 
   test('"Nobody" stops new chats, and the notice says so', async ({ browser }) => {
-    // Step 1: from /messages to Settings › Messages.
-    const page = await openAs(browser, 'adult_writer', '/messages');
-    await page.getByRole('link', { name: 'Message settings' }).click();
+    // Step 1: from the Inbox's Messages to Settings › Messages.
+    const page = await openAs(browser, 'adult_writer', '/inbox?show=messages');
+    await page.getByRole('link', { name: 'Change who can message you' }).click();
     await expect(page).toHaveURL(/\/settings#messages$/);
     const section = page.getByRole('region', { name: 'Who can message you' });
     await expect(section.getByRole('radio', { name: 'Everyone' })).toBeChecked();
@@ -91,7 +91,7 @@ test.describe('message settings and Delete chat (S1-E9-04)', () => {
     // Step 2: "Nobody", saved at once.
     await section.getByRole('radio', { name: 'Nobody' }).check();
     await expect(section.getByRole('radio', { name: 'Nobody' })).toBeChecked();
-    await page.goto('/messages');
+    await page.goto('/inbox?show=messages');
     await expect(page.getByText('Right now, nobody can start a new chat with you.')).toBeVisible();
     // Step 3: another adult has no Message on adult_writer's profile.
     const other = await openAs(browser, 'blocker', '/u/adult_writer');
@@ -119,23 +119,26 @@ test.describe('message settings and Delete chat (S1-E9-04)', () => {
   });
 
   test('Delete chat removes the chat for one person only', async ({ browser }) => {
-    const page = await openAs(browser, 'adult_writer', '/messages/teacher');
-    // CALM-9 (board E13): a confirm popup that takes focus and closes with Escape.
-    const deleteButton = page.getByRole('button', { name: 'Delete chat' });
-    await deleteButton.click();
-    const dialog = page.getByRole('alertdialog', { name: 'Delete this chat?' });
+    const page = await openAs(browser, 'adult_writer', '/inbox?show=messages&chat=teacher');
+    // Board E16: More holds Delete chat; the confirm popup takes focus and closes with Escape.
+    const openConfirmation = async () => {
+      await page.getByRole('button', { name: 'More for the chat with teacher' }).click();
+      await page.getByRole('menuitem', { name: 'Delete chat' }).click();
+    };
+    await openConfirmation();
+    const dialog = page.getByRole('alertdialog', { name: 'Delete the chat with teacher?' });
     await expect(dialog).toContainText(
-      /It goes from your messages straight away\. When .+ deletes it too, the messages are gone for good\./,
+      'It leaves the Inbox now. teacher keeps a copy until they delete it too; then the messages are gone for good.',
     );
     await expect(dialog.getByRole('button', { name: 'Keep the chat' })).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
-    await deleteButton.click();
-    await dialog.getByRole('button', { name: 'Delete the chat' }).click();
-    await expect(page).toHaveURL(/\/messages$/);
-    await expect(page.locator('a[href="/messages/teacher"]')).toHaveCount(0);
-    const teacher = await openAs(browser, 'teacher', '/messages');
-    await expect(teacher.locator('a[href="/messages/adult_writer"]')).toBeVisible();
+    await openConfirmation();
+    await dialog.getByRole('button', { name: 'Delete chat' }).click();
+    await expect(page).toHaveURL(/\/inbox\?show=messages$/);
+    await expect(page.locator('a[href="/inbox?show=messages&chat=teacher"]')).toHaveCount(0);
+    const teacher = await openAs(browser, 'teacher', '/inbox?show=messages');
+    await expect(teacher.locator('a[href="/inbox?show=messages&chat=adult_writer"]')).toBeVisible();
   });
 
   for (const view of everyView(['/settings#messages'])) {

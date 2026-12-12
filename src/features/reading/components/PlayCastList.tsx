@@ -2,11 +2,11 @@
  * PlayCastList: a play's characters as a list, "MARA sings alto, sixteen" (bundle LAYOUTS-3;
  * board B16-ReaderPlay, the Characters box).
  *
- * Each name is drawn like a speaker's name in the text (Inter 600, small capitals, the heading
- * colour) with its note after it in the story's font. It is a description list, so a screen reader
- * pairs each name with its note. The names are in the story's language (WCAG 3.1.2). With
- * `columns`, the list runs in two columns from 600 px, filled down then across as the board draws
- * it; in the panel it stays one column.
+ * Each row is the name, drawn like a speaker's name in the text (Inter 600, small capitals, the
+ * heading colour), in its own column, then the note in Inter 15/24, muted, with a line between rows
+ * (the kit's `.cast`, NEWLOOK-5b). It is a description list, so a screen reader pairs each name
+ * with its note. The names are in the story's language (WCAG 3.1.2). With `columns` (the box at
+ * the start of the chapter) the names' column is 160 px from 600 px; in the panel it is 112 px.
  * Who uses it: PlayCastBox (at the start of the chapter) and ChapterCharactersPlace (the panel).
  */
 import type { CastMember } from '@/schemas/playCast';
@@ -31,19 +31,16 @@ export interface PlayCastListProps {
  */
 export function PlayCastList({ cast, language, columns = false }: PlayCastListProps) {
   return (
-    <dl
-      {...languageAttributes(language)}
-      className={cn('m-0 grid gap-x-8 gap-y-2', columns && 'sm:grid-flow-col sm:grid-cols-2')}
-      style={
-        columns ? { gridTemplateRows: `repeat(${Math.ceil(cast.length / 2)}, auto)` } : undefined
-      }
-    >
+    <dl {...languageAttributes(language)} className="m-0 flex flex-col">
       {cast.map((member) => (
-        <div key={member.name} className="flex min-w-0 flex-wrap items-baseline gap-x-2">
-          <dt className="tmc-play-cast-name">{member.name}</dt>
-          {member.note !== '' && (
-            <dd className="m-0 min-w-0 font-story type-body text-ink">{member.note}</dd>
-          )}
+        <div
+          key={member.name}
+          className="flex min-w-0 gap-4 border-b border-border py-2 last:border-b-0"
+        >
+          <dt className={cn('tmc-play-cast-name w-28 shrink-0', columns && 'sm:w-40')}>
+            {member.name}
+          </dt>
+          <dd className="m-0 min-w-0 type-body text-ink-muted">{member.note}</dd>
         </div>
       ))}
     </dl>

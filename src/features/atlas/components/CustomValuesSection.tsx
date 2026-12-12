@@ -9,16 +9,15 @@
  * at-a-glance page, which this section links to.
  * It folds shut, with the fields' names as its hint (CALM-9, board E23).
  * Who uses it: CharacterSheet. What it calls: OwnDetailBoxes with the save it is given,
- * AddDetailForm and FoldingCard.
+ * AddDetailForm and SheetSection.
  */
 import { Link } from 'react-router';
 
 import type { CharacterField, StoryCharacter } from '../api/characters';
-import { detailNames } from '../lib/detailNames';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AddDetailForm } from './AddDetailForm';
-import { FoldingCard } from './FoldingCard';
+import { SheetSection } from './SheetSection';
 import { OwnDetailBoxes } from './OwnDetailBoxes';
 
 /** What the section needs. */
@@ -47,7 +46,7 @@ export function CustomValuesSection({
   const unplaced = fields.filter((field) => field.sheetGroup === null && field.ownGroup === null);
   const hasShownFields = unplaced.some((field) => !field.isHidden);
   return (
-    <FoldingCard title={heading} hint={detailNames(unplaced)}>
+    <SheetSection title={heading}>
       {!hasShownFields && <p className="m-0 text-ink-muted">{t('characters.custom.none')}</p>}
       <OwnDetailBoxes character={character} fields={unplaced} saveValue={saveValue} />
       <AddDetailForm
@@ -62,6 +61,6 @@ export function CustomValuesSection({
       >
         {t('characters.custom.manage')}
       </Link>
-    </FoldingCard>
+    </SheetSection>
   );
 }

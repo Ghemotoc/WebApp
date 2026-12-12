@@ -1,10 +1,11 @@
 /**
- * ChapterList: the story's chapters in reading order on the Chapters page (board D03, user story
- * 5.3; first built as a card in S1-E3-04): the note on how to move them, "Show chapters 1 to 10"
- * for a long story, then one plain row per chapter.
+ * ChapterList: the story's chapters in reading order on the Chapters page (board D03 of the
+ * website new look, NEWLOOK-7a; user story 5.3; first built as a card in S1-E3-04): "Show
+ * chapters 1 to 10" for a long story, one row per chapter between hairlines, then the note on
+ * how to move them.
  *
- * Board values: no card and no eyebrow; the note in the meta style; a story with more than 10
- * chapters opens on its newest six, with a text button that shows the earlier ones. The list
+ * Board values: no card and no eyebrow; the note under the list in the meta style; a story with
+ * more than 10 chapters opens on its newest six, with a text button that shows the earlier ones. The list
  * keeps a heading for screen readers only ("15 published, 1 draft"), which also takes the focus
  * after a delete or an undo, because the row the writer was on has moved.
  * A change that didn't go through shows one plain message above the list.
@@ -14,6 +15,7 @@
 import { useState, type RefObject } from 'react';
 
 import { Button } from '@/components/ui/Button';
+import { FactTip } from '@/components/ui/FactTip';
 import { Notice } from '@/components/ui/Notice';
 
 import type { DashboardChapter } from '../api/dashboard';
@@ -33,7 +35,7 @@ const NEWEST_SHOWN = 6;
 export interface ChapterListProps {
   slug: string;
   chapters: ManagedChapter[];
-  /** The writer dashboard's chapters, for each row's likes; empty while loading. */
+  /** The writer dashboard's chapters, for each row's numbers; empty while loading. */
   dashboardChapters: DashboardChapter[];
   problem: ManageProblem | null;
   isBusy: boolean;
@@ -58,7 +60,6 @@ export function ChapterList({ problem, headingRef, ...listProps }: ChapterListPr
       <h2 id="chapter-list-heading" ref={headingRef} tabIndex={-1} className="sr-only">
         {chapterSummary(t, listProps.chapters)}
       </h2>
-      <p className="m-0 max-w-none type-meta">{t('manageChapters:note')}</p>
       {problem !== null && (
         <Notice tone={problem === 'failed' ? 'error' : 'warning'}>
           {t(`manageChapters:problems.${problem}`)}
@@ -70,6 +71,13 @@ export function ChapterList({ problem, headingRef, ...listProps }: ChapterListPr
         </Button>
       )}
       <SortableChapterList {...listProps} firstShown={firstShown} />
+      {/* The how on the page, the why in the i (canvas Version 41, board D03). */}
+      <FactTip
+        className="mt-2"
+        fact={t('manageChapters:note')}
+        text={t('manageChapters:noteTip')}
+        buttonLabel={t('manageChapters:noteTipLabel')}
+      />
     </section>
   );
 }

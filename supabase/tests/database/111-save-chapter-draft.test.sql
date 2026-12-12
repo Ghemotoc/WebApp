@@ -66,8 +66,8 @@ select throws_ok($$ select public.save_chapter_draft(pg_temp.code(), 't', E'Snea
   '23514', null, 'an escaped backslash followed by a real tag is still refused');
 select throws_ok($$ select public.save_chapter_draft(pg_temp.code(), 't', repeat('a', 100001), 5) $$,
   '23514', null, 'a body over chapter_max_characters (100,000) is refused');
-select throws_ok($$ select public.save_chapter_draft(pg_temp.code(), repeat('t', 121), 'ok', 5) $$,
-  '23514', null, 'a title over 120 characters is refused');
+select throws_ok($$ select public.save_chapter_draft(pg_temp.code(), repeat('t', 201), 'ok', 5) $$,
+  '23514', null, 'a title over 200 characters is refused (TITLES-1)');
 
 -- 4. ş and ţ (cedilla) become ș and ț (comma below) on the server (rule 4).
 select is((public.save_chapter_draft(pg_temp.code(), 'Poveşti', 'Aşa şi ţie, Ştefan.', 5)) ->> 'status', 'saved',

@@ -4,7 +4,8 @@
  *
  * Who shows it: the router, at /age-check. AgeCheckNotice and the return page link here.
  * What it shows: the line being checked (13 or 18, from my_age_check()), the two methods, what we
- * keep and "Continue with Yoti" (AgeCheckStartPanel), with the three steps beside it. A check
+ * keep and "Continue with Yoti" (AgeCheckStartPanel) in the card of the lilac joining band (board
+ * H09, NEWLOOK-11), with "One quick check." and the three steps at the left. A check
  * already done shows its result instead; with nothing to check it says so. Signed out, it asks
  * the person to log in. After a check that didn't work, ManualCheckPanel offers a manual check
  * (part 08b).
@@ -12,10 +13,12 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
-import { PageContainer } from '@/components/ui/PageContainer';
+import { JoinBand } from '@/components/ui/JoinBand';
+import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
+import { brand } from '@/config/brand';
 import { useSession } from '@/features/auth/hooks/useSession';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { MyAgeCheck } from '../api/ageCheck';
 import { useMyAgeCheck } from '../hooks/useMyAgeCheck';
@@ -61,7 +64,7 @@ function AgeCheckCardBody() {
   const { t } = useTranslation('account');
   const { userId, isKnown } = useSession();
   const { check, loadFailed } = useMyAgeCheck();
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder shape="text" isInsidePage />;
   if (userId === null) {
     return (
       <div className="flex flex-col gap-3">
@@ -93,29 +96,33 @@ export function AgeCheckPage() {
   const { t } = useTranslation('account');
   const { check } = useMyAgeCheck();
   // The 18 line is checked when the year of birth says 18 or over; otherwise the 13 line.
-  const intro = check?.threshold === 18 ? t('ageCheck.intro18') : t('ageCheck.intro13');
+  const cardIntro = check?.threshold === 18 ? t('ageCheck.intro18') : t('ageCheck.intro13');
 
-  return (
-    <PageContainer className="tmc-rise grid gap-6 pt-12 pb-6 min-[1000px]:grid-cols-[minmax(0,1fr)_360px] min-[1000px]:items-start">
-      <title>{t('ageCheck.documentTitle')}</title>
-      <section
-        aria-labelledby="age-check-heading"
-        className="flex flex-col gap-4 rounded-card border border-border bg-surface p-4 lg:p-8 shadow-card"
-      >
-        <div className="flex flex-col gap-2">
-          <Eyebrow>{t('ageCheck.eyebrow')}</Eyebrow>
-          <h1
-            id="age-check-heading"
-            className="m-0 font-heading type-title font-bold text-ink-heading"
-          >
-            {t('ageCheck.heading')}
-          </h1>
-          <p className="m-0 text-ink-muted">{intro}</p>
-        </div>
-        <AgeCheckCardBody />
-        <p className="m-0 type-body text-ink-muted">{t('ageCheck.byYoti')}</p>
-      </section>
+  // Board H09 (NEWLOOK-11): the lilac band, "One quick check." and the lead at the left with
+  // the three steps under them, and the card with the methods at the right.
+  const intro = (
+    <>
+      <JoinBandTitle
+        lines={[t('ageCheck.band.title1'), t('ageCheck.band.title2')]}
+        lead={t('ageCheck.band.lead', { productName: brand.productName })}
+      />
       <AgeCheckSteps />
-    </PageContainer>
+    </>
+  );
+  const card = (
+    <>
+      <div className="flex flex-col gap-2">
+        <h2 className="m-0 type-title text-ink-heading">{t('ageCheck.heading')}</h2>
+        <p className="m-0 type-body text-ink-muted">{cardIntro}</p>
+      </div>
+      <AgeCheckCardBody />
+      <p className="m-0 type-body text-ink-muted">{t('ageCheck.byYoti')}</p>
+    </>
+  );
+  return (
+    <>
+      <title>{t('ageCheck.documentTitle')}</title>
+      <JoinBand intro={intro} card={card} cardLabel={t('ageCheck.heading')} />
+    </>
   );
 }

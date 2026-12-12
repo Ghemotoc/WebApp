@@ -111,7 +111,8 @@ test.describe('genre and tag follows (BOOKS-A06, BOOKS-A09)', () => {
   });
 
   test('Library lists the genre and the tag, and unfollows them there', async ({ browser }) => {
-    const page = await openAs(browser, true, '/library');
+    // NEWLOOK-6 (board C01): what the reader follows sits on the Library's Following tab.
+    const page = await openAs(browser, true, '/library?tab=following');
     await expect(page.getByText('Genres and tags · 2')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Fiction', exact: true })).toHaveAttribute(
       'href',

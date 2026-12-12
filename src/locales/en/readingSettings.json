@@ -47,12 +47,11 @@
     "timeLeftPage": "On the page",
     "timeLeftHint": "Minutes left in this chapter",
     "moreOptions": "More options",
-    "sidePanel": {
-      "label": "Side panel",
-      "show": "Show",
-      "hide": "Hide",
-      "hint": "About this story, notes and the box advert",
-      "button": "Hide the side panel"
-    }
+    "smallerText": "Smaller text",
+    "largerText": "Larger text",
+    "smallerSample": "A−",
+    "largerSample": "A+",
+    "savedEverywhere": "Saved on every device",
+    "savedHere": "Saved in this browser"
   }
 }

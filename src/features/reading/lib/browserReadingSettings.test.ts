@@ -40,7 +40,7 @@ describe('a visitor’s reading settings in the browser', () => {
       textSize: 99,
       timeLeft: 'page',
     });
-    expect(settings.paper).toBe('sepia');
+    expect(settings.paper).toBe('white');
     expect(settings.font).toBe('sans');
     expect(settings.textSize).toBeNull();
     expect(settings.timeLeft).toBe('page');

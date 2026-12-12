@@ -2793,6 +2793,70 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - The same browser can’t try again with another year for 24 hours (proposal); trying shows this page again.
 - Reading stays open to visitors everywhere.
 
+
+## H01d-SignUpBirthDate · Getting in: join with the full date of birth
+- Address: /sign-up
+- Bundle: DOB-1b (date of birth; Version 40 copy pass)
+- Canvas page: Getting in
+
+**What changed**
+- DOB-1 (Robert, 9 Dec 2026): Year of birth becomes the full date of birth, as Day, Month and Year in one labelled group (the DateTimeField rule). It takes its own row under Username, so the three parts never squeeze.
+- The i beside Date of birth says: Sets which stories show. Nobody else sees it. One line under it: A false date of birth closes the account. (Copy pass, Robert 10 Dec 2026: shorter lines.)
+- Shown as Luca, 14, in Romania. Members join from 13 on the date of birth alone (Robert, 10 Dec 2026); below the country’s age of consent (16 in Romania) one line says a parent or guardian agrees after joining, and the steps go on to Ask a parent or guardian (H11).
+
+**What it does**
+- Copy (en / ro): “Date of birth” / “Data nașterii”; Day, Month, Year / Zi, Lună, An; “Sets which stories show. Nobody else sees it.” / “Stabilește ce povești apar. Nu o vede nimeni altcineva.”; “A false date of birth closes the account.” / “O dată a nașterii falsă închide contul.”; “Under 16: a parent or guardian approves next.” / “Sub 16 ani: urmează acordul unui părinte sau tutore.”
+- Day and Year are typed (numbers only), Month is a drop-down with month names in the page language. Pressing Join free with a part missing says which one beside the group.
+- Below the age to join on that exact day (13, or the country’s higher age): the stop page (H16); nothing is kept. Below the country’s age of consent: the parent or guardian step (H11) before posting. A future date or 30 February is refused beside the field.
+- Google, Apple and Microsoft don’t share an age, so after their way back (H04) the same date of birth group shows before the account is made.
+- The date is never shown to anyone else and can’t be changed by the member; staff correct it with a reason, logged.
+
+## H01e-SignUpAgeCheckCountry · Getting in: join from the UK, Australia or Brazil
+- Address: /sign-up (country GB, AU or BR)
+- Bundle: DOB-1b (date of birth; Version 40 copy pass)
+- Canvas page: Getting in
+
+**What changed**
+- DOB-1: the same Join card, with one more line under the date of birth for the three countries where the law asks for a real check: “In the UK the law asks for an age check. After joining, Didit confirms the age with a selfie or an ID.” The country name follows the connection.
+- After Confirm the email, the steps continue to Confirm the age with Didit (H09) and its result (H10): read-only until the check passes, deleted after 14 days without one.
+- The countries come from a staff setting (age_check_countries), so more can be added without new code.
+- Drawn for when Didit is live. Until then (Robert, 10 Dec 2026) sign-up from these three countries is closed: H16b.
+
+**What it does**
+- Copy (en / ro): “{Country} law asks for an age check: a selfie or an ID, after joining.” / “Legea din {country} cere o verificare a vârstei: un selfie sau un act, după înscriere.”
+- ghemotoc keeps only the result, its date and the method; never the photo or the document.
+
+## H16b-NotOpenCountry · Getting in: joining from the UK, Australia or Brazil opens soon
+- Address: /sign-up (country GB, AU or BR, before Didit is live)
+- Bundle: DOB-1b (date of birth; Version 40 copy pass)
+- Canvas page: Getting in
+
+**What changed**
+- DOB-1 (Robert, 10 Dec 2026): until Didit is live (data processing agreement signed and listed in the privacy notice), joining from the UK, Australia and Brazil is closed. Drawn on the stop page (H16) with the reason given plainly, because here it teaches nothing to get round.
+- No raspberry button: nothing to push. Reading stays open, so Read classics is the quiet way on.
+
+**What it does**
+- Opened by Join free, any Join button, the join prompt (A19) and the way back from Google, Apple or Microsoft when the connection is from GB, AU or BR. The join prompt doesn’t show in these countries while this is on.
+- Members who joined from these countries before keep their accounts; at the next log-in they get the date of birth step (H17) and then Didit once it is live.
+- Nothing typed is kept. Staff switch it off country by country (age_check_countries) once Didit is live there.
+- Copy (en / ro): “Joining from the UK opens soon” / “Înscrierea din Regatul Unit se deschide în curând”; “UK law needs an age check first. Reading stays open.” / “Legea din Regatul Unit cere întâi o verificare a vârstei. Cititul rămâne deschis.”
+
+## H17-FinishAccount · Getting in: two things before posting (members who joined before 1.0)
+- Address: /finish-account
+- Bundle: DOB-1b (date of birth; Version 40 copy pass)
+- Canvas page: Getting in
+
+**What changed**
+- DOB-1 (Robert, 9 Dec 2026): a member with no date of birth, or an email not confirmed yet, sees this one calm page after logging in. Drawn on the agreed Join board with the setup bar.
+- Two numbered parts in the card: 1 Confirm the email (sent to the address, Send again), 2 Date of birth (the same group and lines as Join). Save is the one raspberry button; Keep reading is a quiet text button, because reading stays open.
+- A part already done shows as done (green tick) and drops its control; when only one part is left, the heading says One thing before posting.
+
+**What it does**
+- Search engines: /finish-account and the closed page are noindex; Join (/sign-up) stays indexable with its title “Join free · ghemotoc” and one-line description.
+- Shown once per log-in, before Home. Keep reading goes where the member was heading; posting, comments, likes, follows and messages show “Finish the account to post” with a link back here until both parts are done (is_active_member()).
+- Send again: at most once a minute; the line says when it was sent. The email link confirms and comes back here.
+- A date that puts the member under the age rules follows the same path as a new sign-up: under the age to join, the account is closed with the closing email; below the country’s age of consent, the parent or guardian step (H11). In the UK, Australia and Brazil the Didit step (H09) follows.
+- Copy (en / ro): “Two things before posting” / “Două lucruri înainte de a posta”; “New terms today. Reading stays open.” / “Termeni noi de azi. Cititul rămâne deschis.”; “Confirm the email” / “Confirmă emailul”; “Send again” / “Trimite din nou”; “Keep reading” / “Citește mai departe”.
 ## J01-Settings · Settings: profile
 - Address: /settings#profile
 - Bundle: NEWLOOK-12 (Settings, account and help)
@@ -3626,7 +3690,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - Redrawn from the staff canvas Today board: the removal-order banner, the shift note, one Needs you list across every area, sorted by deadline, and the numbers folded away.
 - In the agreed look: the matte lilac top bar and side menu with the plum Staff strip and Staff tag, the white page, Isabelline boxes, Literata headings and Open the order as the one raspberry button.
 - Dates move to the demo day, Friday 20 November; the manual age check is Didit’s (Robert, 2 Dec); the menu has no Waiting list (deleted 30 Nov).
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - The staff home after signing in with a ghemotoc.tech account. It lists only what the role can act on; view-only staff see no area with personal data.
@@ -3646,7 +3710,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - A picked row takes the lilac fill and is announced as pressed; the staff canvas’s plum bar on its left edge goes (no left accent bars).
 - Tabs, buttons and fields take the agreed 12 px corners and plum selected state; Claim (or Open the case) is the one raspberry button.
 - Robert is the one signed in, so his cases say You; the copied-work case is now “Glass Harbour”, so it isn’t confused with The Salt Mine Choir.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Most urgent first: the removal order (1 hour), then Same day, 48 hours and 7 days. A deadline under 8 hours is in the warning colour with a clock.
@@ -3665,7 +3729,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - Redrawn from the staff canvas case (Record page): the reported content and the reporter’s note open, the account, our own records, the reporter, the statement of reasons and the history folded.
 - Sections are Isabelline boxes with 20 px Literata headings and a chevron; What you can do stays beside them, with Decide as the one raspberry button.
 - Dates move to the demo week (reported Thursday 19 November, 22:14; claimed Friday 08:41). The statement of reasons drops “your” (interface copy has no possessives).
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Opened from the queue or from Today. Everything a moderator needs to decide is open; the rest folds. In Play each heading opens and closes its section.
@@ -3684,7 +3748,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - Reset pen name becomes Change details…: staff may change a member’s username, pen name, bio, picture, country and language, each with a reason, an audit-log row and a notice to the member (Robert, 28 Nov).
 - The age check line names Didit (Robert, 2 Dec); the plan line follows the free Pro for everyone who joins by 31 December (Robert, 2 Dec).
 - Ban… is the one danger button, outlined in the warning colour; Open the case is the one raspberry button.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Opened from Users, a case or Find. The user ID shows shortened with Copy; it never appears on the member site.
@@ -3703,7 +3767,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - Newest first now really is newest first (the staff canvas listed the oldest first under that label).
 - Status words for sanctions (Suspended, Restricted) are in the warning colour with an icon; Open the account is the one raspberry button.
 - Ages show as age groups only: 18 or over, or Waiting for a check while Didit hasn’t decided.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Who can open it follows the roles table: owners, admins and moderators act, support only views, and view-only staff never see it (personal data). Every view of the list is logged and there is no export.
@@ -3721,7 +3785,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - The preview shows today’s agreed home page hero (Read and write stories with readers who care., Join free and Start reading) instead of the old invite-only words; the draft changes one thing, 1,084 classics to 1,120.
 - Languages are the five launch languages: English (main), Română, Svenska, Dansk and Norsk bokmål, each with how complete it is.
 - The preview follows the frame: by day in the day frame, at night in the night frame, with By day and At night to switch it.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - English is the main language. A translation shows to visitors only once every text the English page has is filled; until then they read the English page (LOCALISE-2).
@@ -3740,7 +3804,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - Who can join follows the decisions since 27 Nov: Open sign-up replaces Invite only, the Waiting list switch goes, Adults only says it switches off once Didit is live, and Pro for early members holds the 31 December offer.
 - Ads and sponsors becomes Ads (off until AdSense approves; non-personalised only) and Payments is new (off until the company exists).
 - The unsaved change is marked “Not saved” in words on its row; the save bar asks for the reason before Save, the one raspberry button.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Only admins and the owner change settings. Each change applies within a minute of Save and goes in the audit log with the reason and the before and after values.
@@ -3757,7 +3821,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - Redrawn from the staff canvas Find: the box over the dimmed page, the scope buttons, results grouped by kind with the first one picked, and the keys along the foot.
 - Results all match what was typed (night): the account, its two cases, the story under the removal order and a support ticket; the staff canvas mixed in pages that didn’t match.
 - The picked result takes the lilac fill and shows Enter; the scopes are the agreed segmented buttons.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Ctrl K, or the Find field in the bar, opens it from any staff page; Esc closes it and puts the focus back.
@@ -3774,7 +3838,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - Ratings are the new three, Everyone, Young Adult and Adult (Robert, 3 Dec), and the category column shows the category and the genre (Fiction · Mystery).
 - The staff canvas said “Filter: with open reports” over stories with none; it now sorts by open reports, then the latest update.
 - Open reports are in the warning colour with a flag, so they don’t rely on colour alone.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Fold the menu at the foot of the side menu; the rail remembers it. The open page’s group has the plum fill; hover or focus names each icon.
@@ -3791,7 +3855,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - Authors and reviewers are named by their staff usernames (robert_ghemotoc, ana_ghemotoc; Robert, 1 Dec) instead of [author] and [reviewer].
 - The guides match the member Guides pages: the published ones are live there, and the ones still in review (Point of view, Writing a good blurb) aren’t.
 - Due for review is empty on the demo day, since the first guides went live in November; the canvas showed one due a year early.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Content editors write and review guides; only admins and the owner publish them (GUIDES-1). Nobody reviews their own guide.
@@ -3809,7 +3873,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - The guide in review is Point of view by ana_ghemotoc, reviewed by robert_ghemotoc; its classic example is Ion by Liviu Rebreanu from the library.
 - Approve is the one raspberry button for the reviewer; Publish is quiet until the guide is approved.
 - The preview follows the frame (by day or at night), with By day and At night to switch it; the Try it box takes the agreed yellow card.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Content editors write and review; only admins and the owner publish (GUIDES-1). Nobody approves their own guide; sending a guide back needs a note.

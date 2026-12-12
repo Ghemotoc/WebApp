@@ -181,13 +181,13 @@ test.describe('privacy settings (S1-E13-01)', () => {
         ).trim(),
       )
       .toBe('t');
-    // Step 2: adult_writer sees the dot by blocker's name.
+    // Step 2: adult_writer reads "Online" on blocker's band (board C04).
     const writer = await openAs(browser, 'adult_writer', '/u/blocker');
-    await expect(writer.getByTitle('Online')).toBeVisible();
+    await expect(writer.getByText('Online', { exact: true })).toBeVisible();
     // Step 3: someone blocker doesn't follow sees no dot.
     const teacher = await openAs(browser, 'teacher', '/u/blocker');
     await expect(teacher.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(teacher.getByTitle('Online')).toHaveCount(0);
+    await expect(teacher.getByText('Online', { exact: true })).toHaveCount(0);
   });
 
   for (const view of everyView(['/settings#privacy'])) {

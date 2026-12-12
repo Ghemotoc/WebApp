@@ -20,20 +20,25 @@ function renderCard(changes: Partial<Pick<StoryAnswers, 'visibility' | 'isAppOnl
 }
 
 describe('StoryWhoCanReadSection (board D07)', () => {
-  it('shows Visibility as three radios, each named plainly and described by its line', () => {
+  it('shows Who can read it as a drop-down described by the chosen line', () => {
     renderCard();
-    const group = screen.getByRole('group', { name: 'Visibility' });
-    expect(group).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: 'Public' })).toBeChecked();
-    expect(screen.getByRole('radio', { name: 'Unlisted' })).toHaveAccessibleDescription(
-      /^Only people with the link can read it\./,
+    const choice = screen.getByRole('combobox', { name: 'Who can read it' });
+    expect(choice).toHaveValue('public');
+    expect(choice).toHaveAccessibleDescription(
+      'Public: anyone can find it in Read, search, tags and on your profile.',
     );
-    expect(screen.getByRole('radio', { name: 'Private' })).not.toBeChecked();
+    expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
+      'Public',
+      'Unlisted',
+      'Private',
+    ]);
   });
 
   it('picking Unlisted saves that answer', () => {
     const set = renderCard();
-    fireEvent.click(screen.getByRole('radio', { name: 'Unlisted' }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Who can read it' }), {
+      target: { value: 'unlisted' },
+    });
     expect(set).toHaveBeenCalledWith('visibility', 'unlisted');
   });
 

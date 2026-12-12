@@ -2,8 +2,9 @@
  * PublicCharacter: one character's public page (story S1-E17-33; user stories bundle 6, story
  * 6.18, board E37).
  *
- * The text link back to the cast, then the head (the face, the name, and one quiet line with the
- * role, the age and the pronouns when the writer opened them), then each part of the sheet the
+ * The head (board E37, NEWLOOK-8b): the 104 px face, and beside it "Back to characters" as a text
+ * link over the name and one quiet line with the role in bold, the age and the pronouns when the
+ * writer opened them. Then each part of the sheet the
  * writer opened (Basics as a grid of facts, the longer parts as paragraphs) and the connections
  * to the other characters readers can see, each a link to that character's page. Inside and In
  * the story stay private unless the writer opened them; the database leaves closed parts out.
@@ -13,8 +14,6 @@
  */
 import { Link } from 'react-router';
 
-import { ChevronLeftIcon } from '@/components/icons/ChevronLeftIcon';
-import { buttonClassName } from '@/components/ui/buttonStyles';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { ReportButton } from '@/features/reporting/components/ReportButton';
 
@@ -63,11 +62,19 @@ function useExtraFacts(plan: PublicPlan, character: StoryCharacter): SheetFact[]
   return facts;
 }
 
-/** The head: the face, the name and the quiet line under it. */
-function CharacterHead({ plan, character }: { plan: PublicPlan; character: StoryCharacter }) {
+/** The head: the face, and beside it the way back, the name and the quiet line under it. */
+function CharacterHead({
+  plan,
+  character,
+  base,
+}: {
+  plan: PublicPlan;
+  character: StoryCharacter;
+  base: string;
+}) {
   const { t } = useAtlasTranslation();
   return (
-    <div className="flex min-w-0 items-center gap-4">
+    <div className="flex min-w-0 items-start gap-5">
       <CharacterFace
         id={character.id}
         name={character.name}
@@ -76,9 +83,15 @@ function CharacterHead({ plan, character }: { plan: PublicPlan; character: Story
         alt={character.pictureAlt}
       />
       <div className="flex min-w-0 flex-col gap-1">
+        <Link
+          to={`${base}/characters`}
+          className="inline-flex min-h-6 items-center self-start type-label font-semibold text-link underline underline-offset-2"
+        >
+          {t('publicPlan.character.back')}
+        </Link>
         <h2
           id="atlas-public-character-heading"
-          className="m-0 font-heading type-title font-bold wrap-anywhere text-ink-heading"
+          className="m-0 mt-1 font-heading type-h2 font-semibold wrap-anywhere text-ink-heading"
         >
           {character.name}
         </h2>
@@ -101,10 +114,9 @@ function CharacterHead({ plan, character }: { plan: PublicPlan; character: Story
 /**
  * Renders the page.
  *
- * @returns the back link and the character's article
+ * @returns the character's article
  */
 export function PublicCharacter({ plan, character, base, isPreview }: PublicCharacterProps) {
-  const { t } = useAtlasTranslation();
   const extraFacts = useExtraFacts(plan, character);
   const groups = Object.keys(sheetGroups) as SheetGroup[];
   return (
@@ -112,14 +124,7 @@ export function PublicCharacter({ plan, character, base, isPreview }: PublicChar
       aria-labelledby="atlas-public-character-heading"
       className="flex min-w-0 flex-col gap-6"
     >
-      <Link
-        to={`${base}/characters`}
-        className={buttonClassName({ variant: 'text' }, 'gap-2 self-start')}
-      >
-        <ChevronLeftIcon size={16} />
-        {t('publicPlan.character.back')}
-      </Link>
-      <CharacterHead plan={plan} character={character} />
+      <CharacterHead plan={plan} character={character} base={base} />
       {groups.map((group) => (
         <PublicSheetSection
           key={group}

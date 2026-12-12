@@ -2,13 +2,14 @@
  * SpaceBannerBand: the coloured background at the top of a space's header (bundle FORUMS-2,
  * parts a and c, redrawn in G8b; S1-E8-06 criterion 1; design/boards/Space.dc.html's banner).
  *
- * It fills the header's banner area behind the space's name and buttons. It always paints the
- * space's colour, and lays the uploaded banner picture over it, under a dark wash so white text
- * reads on any picture, once the picture's check passed (CLAUDE.md rule 19). Until then everyone,
+ * It fills the header's 7 to 1 banner strip (board F08, NEWLOOK-9b; the name and buttons sit
+ * under it on the page since then). It always paints the space's colour, and lays the uploaded
+ * banner picture over it, under the same soft wash as before, once the picture's check passed
+ * (CLAUDE.md rule 19). Until then everyone,
  * the uploader included, sees the colour; the settings page shows the uploader a preview and where
  * the check is. The band is decoration: the space's name is the heading on it, so screen readers
  * skip it.
- * Who shows it: SpaceHeaderCard, which also decides the text colour on it (lib/spaceLook.ts).
+ * Who shows it: SpaceHeaderCard, inside its positioned banner strip. What it calls: lib/spaceLook.ts.
  */
 import type { SpaceBanner } from '../api/spaces';
 import { bannerBackground, pictureScrim } from '../lib/spaceLook';

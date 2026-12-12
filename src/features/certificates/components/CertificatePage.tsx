@@ -4,13 +4,13 @@
  *
  * What it shows: a breadcrumb back to Certificates, the programme as the title with a meta line
  * (result, class, who signed it, date), then the certificate beside a "Name and language" panel
- * (the printed name, the language it prints in, Print or save as PDF, Save, and where anyone can
- * check it). A revoked certificate shows a note instead and can't be printed. A contest
- * certificate has no printed-name field: a real name is stored only with a class certificate
- * (CLAUDE.md rule 5; CONTESTS-13b2c), so it always prints the pen name.
+ * (the printed name, which is the pen name or the @username without one, the language it prints
+ * in, Print or save as PDF, and where anyone can check it). A revoked certificate shows a note
+ * instead and can't be printed. No certificate stores a real name: only the teacher exports class
+ * certificates with real names, typed at export and never saved (CERT-1, canvas V55).
  * Who shows it: the router; Certificates links here. Only the member reaches it: the list comes
  * from my_certificates(), which answers only their own.
- * What it calls: useMyCertificates(), CertificateSheet and PrintedNameForm.
+ * What it calls: useMyCertificates(), CertificateSheet and CertificateNamePanel.
  */
 import { useState } from 'react';
 import { useParams } from 'react-router';
@@ -30,7 +30,7 @@ import {
 import { useCertificatesTranslation } from '../registerCertificatesTranslations';
 
 import { CertificateSheet } from './CertificateSheet';
-import { PrintedNameForm } from './PrintedNameForm';
+import { CertificateNamePanel } from './CertificateNamePanel';
 
 /**
  * The facts under the title: result, class (or the product's contest), who signed it, the date.
@@ -47,7 +47,6 @@ function CertificateFacts({ certificate }: { certificate: MyCertificate }) {
     : t('page.signedBy', { name: certificate.teacherName });
   return (
     <MetaLine
-      className="mt-1"
       facts={[
         { text: certificate.isRevoked ? t('my.revoked') : '', kind: 'urgent' },
         { text: t(`results.${certificate.result}`), kind: 'state' },
@@ -72,11 +71,11 @@ function PrintableCertificate({ certificate }: { certificate: MyCertificate }) {
     certificateLanguageOf(i18n.language),
   );
   return (
-    <div className="grid items-start gap-8 md:gap-12 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-16">
+    <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
       <div className="min-w-0">
         <CertificateSheet certificate={certificate} language={language} />
       </div>
-      <PrintedNameForm
+      <CertificateNamePanel
         certificate={certificate}
         language={language}
         onLanguageChange={setLanguage}
@@ -120,14 +119,14 @@ export function CertificatePage() {
   const certificate = read.data?.find((candidate) => candidate.id === certificateId);
   const heading = certificate === undefined ? t('my.title') : certificate.programmeName;
   return (
-    <PageContainer className="flex max-w-[1280px] flex-col gap-8 pt-6 pb-12 md:gap-12 lg:gap-16 lg:pt-12 lg:pb-20">
+    <PageContainer className="flex flex-col gap-8 py-8">
       <title>{t('page.documentTitle', { programme: heading })}</title>
       <Breadcrumb
         label={t('page.breadcrumb')}
         steps={[{ label: t('page.back'), to: '/certificates' }, { label: heading }]}
       />
       <header className="flex flex-col gap-2">
-        <h1 className="m-0 page-title break-words">{heading}</h1>
+        <h1 className="m-0 type-display break-words text-ink-heading">{heading}</h1>
         {certificate !== undefined && <CertificateFacts certificate={certificate} />}
       </header>
       <CertificateBody read={read} certificate={certificate} />

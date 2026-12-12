@@ -4,11 +4,12 @@
  *
  * Who runs it: `npm run test:e2e` (Supabase started first).
  * What it proves:
- * - the reader sees their own Reading level card while it is hidden, with "Only you can see
- *   this" and the way to Settings › Privacy, and no pill in their header;
- * - a visitor sees neither the pill nor the card while it is hidden;
- * - "Show it on the profile" in Settings › Privacy saves at once, and then a visitor sees the
- *   "New reader" pill above the name and the card with "3 of 50 chapters read to Reader";
+ * - the reader sees their own reading level in "Writing rank and reading level" (board C04,
+ *   NEWLOOK-6) while it is hidden, with "Only you can see this" and the way to Settings › Privacy;
+ * - a visitor sees no box while it is hidden;
+ * - "Show it on the profile" in Settings › Privacy saves at once, and then a visitor sees the box
+ *   with "New reader · 1 of 4", "3 of 50 chapters read to Reader" and "Shown because … turned it
+ *   on." (the band draws no reading level mark, as the board has none);
  * - the profile with the level shown passes axe at 390, 768 and 1440 px, light and night, ro
  *   and en.
  * Test data: one completed story "Niveluri e2e" with three chapters by the owner persona, read
@@ -82,24 +83,23 @@ test.describe('reader levels (G7a)', () => {
 
   test('the reader sees their own hidden level, with the way to show it', async ({ browser }) => {
     const page = await openPage(browser, '/u/support', true);
-    const card = page.getByRole('region', { name: 'New reader' });
-    await expect(card).toBeVisible();
+    const card = page.getByRole('region', { name: 'Writing rank and reading level' });
+    await expect(card.getByText('New reader · 1 of 4')).toBeVisible();
     await expect(card.getByText('Only you can see this.', { exact: false })).toBeVisible();
     await expect(card.getByRole('link', { name: 'Open Privacy settings' })).toHaveAttribute(
       'href',
       '/settings#privacy',
     );
     await expect(card.getByText('3 of 50 chapters read to Reader')).toBeVisible();
-    // The header shows what others see: nothing while it is hidden.
-    await expect(page.getByTestId('reader-level-pill')).toHaveCount(0);
     await page.context().close();
   });
 
   test('a visitor sees nothing while the level is hidden', async ({ browser }) => {
     const page = await openPage(browser, '/u/support', false);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByTestId('reader-level-pill')).toHaveCount(0);
-    await expect(page.getByText('The four reading levels')).toHaveCount(0);
+    await expect(page.getByRole('region', { name: 'Writing rank and reading level' })).toHaveCount(
+      0,
+    );
     await page.context().close();
   });
 
@@ -115,13 +115,11 @@ test.describe('reader levels (G7a)', () => {
       )
       .toContain('t');
     await settings.context().close();
-    // Step 2: a visitor now sees the pill and the card.
+    // Step 2: a visitor now sees the level, its place and why it shows.
     const page = await openPage(browser, '/u/support', false);
-    await expect(page.getByTestId('reader-level-pill')).toHaveText('Reading level: New reader');
-    const card = page.getByRole('region', { name: 'New reader' });
-    const ladder = card.getByRole('list', { name: 'The four reading levels' });
-    await expect(ladder.getByRole('listitem')).toHaveCount(4);
-    await expect(ladder.locator('[aria-current="step"]')).toContainText('New reader');
+    const card = page.getByRole('region', { name: 'Writing rank and reading level' });
+    await expect(card.getByText('New reader · 1 of 4')).toBeVisible();
+    await expect(card.getByText(/^Shown because .+ turned it on\.$/)).toBeVisible();
     await expect(card.getByText('3 of 50 chapters read to Reader')).toBeVisible();
     await expect(card.getByText('Only you can see this.', { exact: false })).toHaveCount(0);
     await page.context().close();
@@ -134,7 +132,11 @@ test.describe('reader levels (G7a)', () => {
     const page = await context.newPage();
     for (const view of everyView(['/u/support'])) {
       await checkScreen(page, view);
-      await expect(page.getByTestId('reader-level-pill')).toBeVisible();
+      await expect(
+        page.getByRole('region', {
+          name: /Writing rank and reading level|Rang de scriitor și nivel de cititor/,
+        }),
+      ).toBeVisible();
     }
     await context.close();
   });

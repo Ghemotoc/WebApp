@@ -1,10 +1,14 @@
 /**
- * Cloudflare Pages Function for every /api/age-check/… address: the age check with Yoti (story
- * S1-E2-08, part 08a; ADR 0010).
+ * Cloudflare Pages Function for every /api/age-check/… address: the age check with Didit (DIDIT-1) or
+ * Yoti (story S1-E2-08, part 08a; ADR 0010).
  *
  * The logic lives in server/age-check.ts, shared with local development and the tests; this file
  * hands it what only Cloudflare has, set in Cloudflare → Workers & Pages → the Pages project →
  * Settings → Variables and Secrets (GO-LIVE in by-hand-for-robert.md):
+ * - AGE_CHECK_SERVICE: "didit" for Didit's face age estimation (DIDIT-1), with DIDIT_API_KEY (a
+ *   secret), DIDIT_WEBHOOK_SECRET (a secret, the webhook destination's signing secret),
+ *   DIDIT_WORKFLOW_ID (the 13+ face-only workflow's workflow_id, for the UK and Brazil) and
+ *   DIDIT_WORKFLOW_ID_16 (the 16+ one, for Australia; Robert, 11 Dec 2026, 11:34 UTC);
  * - YOTI: "real" for Yoti's Age Verification API; unset or "stub" uses the stand-in, which never
  *   leaves our server and lets anyone pass, so it must be "real" before minors can join;
  * - YOTI_API_KEY (a secret) and YOTI_SDK_ID: our account at Yoti (criterion 1: never the client);
@@ -20,6 +24,11 @@ import { handleAgeCheck } from '../../../server/age-check';
 interface PagesContext {
   request: Request;
   env: {
+    AGE_CHECK_SERVICE?: string;
+    DIDIT_API_KEY?: string;
+    DIDIT_WEBHOOK_SECRET?: string;
+    DIDIT_WORKFLOW_ID?: string;
+    DIDIT_WORKFLOW_ID_16?: string;
     YOTI?: string;
     YOTI_API_KEY?: string;
     YOTI_SDK_ID?: string;
@@ -43,6 +52,11 @@ export const onRequest = (context: PagesContext): Promise<Response> =>
     secret: context.env.AGE_CHECK_SECRET,
     settings: {
       mode: context.env.YOTI,
+      service: context.env.AGE_CHECK_SERVICE,
+      diditApiKey: context.env.DIDIT_API_KEY,
+      diditWebhookSecret: context.env.DIDIT_WEBHOOK_SECRET,
+      diditWorkflowId: context.env.DIDIT_WORKFLOW_ID,
+      diditWorkflowIdSixteen: context.env.DIDIT_WORKFLOW_ID_16,
       apiKey: context.env.YOTI_API_KEY,
       sdkId: context.env.YOTI_SDK_ID,
       notificationPublicKey: context.env.YOTI_NOTIFICATION_PUBLIC_KEY,

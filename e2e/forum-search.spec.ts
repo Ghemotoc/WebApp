@@ -134,19 +134,22 @@ test.describe('forum search (FORUMS-1f, S1-E8-10)', () => {
     await expect.poll(() => resultsShown(page)).toEqual([`Thread ${dragonTitle}`]);
     await page.goto('/forums/search?q=dragoni');
     // Wait for the results first: they load after the page has hydrated, and a pick made before
-    // that is reset to the empty forum when React takes over the server-drawn select.
+    // that is reset when React takes over the server-drawn radios.
     await expect.poll(() => resultsShown(page)).toContain(`Thread ${dragonTitle}`);
-    await page.getByLabel('Forum', { exact: true }).selectOption('worldbuilding');
-    await page.getByRole('button', { name: 'Search', exact: true }).click();
+    // Board F02 (NEWLOOK-9b): the choices beside the results apply at once, with no Search press.
+    const narrow = page.getByRole('region', { name: 'Narrow it down' });
+    await narrow.getByRole('radio', { name: 'Worldbuilding', exact: true }).check();
     await expect(page).toHaveURL(/forum=worldbuilding/);
     // Each new filter is a fresh search (no results are kept while it runs), and on a busy CI
     // runner the filtered search can take longer than the 5-second default, so allow 15.
     await expect
       .poll(() => resultsShown(page), { timeout: filteredSearchTimeout })
       .toEqual([`Post 1 ${mapTitle}`]);
-    await page.getByLabel('Forum', { exact: true }).selectOption('');
-    await page.getByLabel('Author', { exact: true }).fill('@teacher');
-    await page.getByRole('button', { name: 'Search', exact: true }).click();
+    await narrow.getByRole('radio', { name: 'Any forum', exact: true }).check();
+    await expect(page).not.toHaveURL(/forum=/);
+    // The author applies on Enter, so a search doesn't run on every letter.
+    await narrow.getByLabel('Author', { exact: true }).fill('@teacher');
+    await narrow.getByLabel('Author', { exact: true }).press('Enter');
     await expect(page).toHaveURL(/author=%40teacher/);
     await expect
       .poll(async () => (await resultsShown(page)).sort(), { timeout: filteredSearchTimeout })
@@ -165,7 +168,7 @@ test.describe('forum search (FORUMS-1f, S1-E8-10)', () => {
 
   test('a term that finds nothing says so', async ({ browser }) => {
     const page = await openAs(browser, 'adult_writer', '/forums/search?q=zzqqxx');
-    await expect(page.getByText('Nothing found for “zzqqxx”.', { exact: false })).toBeVisible();
+    await expect(page.getByText('Nothing matches “zzqqxx”.', { exact: false })).toBeVisible();
     await page.context().close();
   });
 

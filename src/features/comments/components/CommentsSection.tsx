@@ -1,9 +1,9 @@
 /**
  * CommentsSection: "Comments" under the chapter (story S1-E6-01; board 3.5).
  *
- * Board values (B05-ReaderEnd, BOOKS B05): the heading "212 comments" (no eyebrow since board B02)
- * with the Newest first / Oldest first drop-down beside it, the composer, then the comments one
- * under another, each under a hairline, and "Show more comments" under them. A visitor gets a
+ * Board values (B03-ReaderComments, NEWLOOK-5b): the heading "86 chapter comments" with the Newest
+ * first / Oldest first drop-down at the far end, the composer, then the comments 24 px apart as
+ * bubbles (no lines between them), and "Show more comments" under them. A visitor gets a
  * "Get in to comment" link instead of the composer; with comments off the section says so and
  * lists nothing (the story's setting, S1-E3-05). While the writer has paused new comments, the
  * line "New comments are paused until …" stands where the composer was and Reply is hidden (bundle
@@ -130,11 +130,8 @@ export function CommentsSection({ address }: { address: ChapterAddress }) {
   // Grey comment shapes after 300 ms while the first page loads (design books item 15).
   if (firstPage === null) {
     return (
-      <section aria-labelledby="comments-heading" className="mt-12 flex flex-col">
-        <h2
-          id="comments-heading"
-          className="m-0 font-heading type-heading font-bold tracking-[-0.01em] text-ink-heading"
-        >
+      <section aria-labelledby="comments-heading" className="mt-16 flex flex-col gap-6">
+        <h2 id="comments-heading" className="m-0 type-h2 text-ink-heading">
           {t('section.eyebrow')}
         </h2>
         <PlaceholderComments label={t('paragraph.loading')} />
@@ -145,23 +142,21 @@ export function CommentsSection({ address }: { address: ChapterAddress }) {
   const pauseEnd = runningPauseEnd(firstPage.pause.pausedUntil, new Date());
   const isPaused = pauseEnd !== null;
   return (
-    <section aria-labelledby="comments-heading" className="mt-12 flex flex-col">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        {/* No eyebrow over "212 comments": it would repeat the heading (board B02; COPY-1). */}
-        <h2
-          id="comments-heading"
-          className="m-0 font-heading type-heading font-bold tracking-[-0.01em] text-ink-heading"
-        >
+    <section aria-labelledby="comments-heading" className="mt-16 flex flex-col gap-6">
+      {/* Board B03: "86 chapter comments" with the order at the far end, 64 px under the box
+          above, then the box to write in, the comments 24 px apart and Show more. */}
+      <div className="flex flex-wrap items-baseline justify-between gap-4">
+        <h2 id="comments-heading" className="m-0 type-h2 text-ink-heading">
           {t('section.heading', { count: firstPage.total })}
         </h2>
         {firstPage.total > 1 && <CommentOrderSelect order={order} onChange={setOrder} />}
       </div>
       <CommentEntry address={address} page={firstPage} pauseEnd={pauseEnd} />
       {firstPage.commentsEnabled && !isPaused && comments.comments.length === 0 && (
-        <p className="m-0 mt-4 type-body text-ink-muted">{t('section.empty')}</p>
+        <p className="m-0 type-body text-ink-muted">{t('section.empty')}</p>
       )}
       {comments.comments.length > 0 && (
-        <div className="mt-4 divide-y divide-hairline border-t border-hairline">
+        <div className="flex flex-col gap-6">
           {comments.comments.map((comment) => (
             <CommentItem key={comment.id} address={address} comment={comment} isPaused={isPaused} />
           ))}
@@ -170,7 +165,7 @@ export function CommentsSection({ address }: { address: ChapterAddress }) {
       {comments.hasMore && (
         <Button
           variant="secondary"
-          className="mt-4 self-start"
+          className="self-start"
           disabled={comments.isLoadingMore}
           onClick={comments.showMore}
         >

@@ -1,7 +1,10 @@
 /**
  * ThreadList: a forum's threads, latest activity first, with "Start a thread" (bundle FORUMS-1,
- * part b; S1-E8-02; board 5.1), a drop-down for the order and "7 of 312 threads" (BOOKS-7, boards
- * F03 and F08).
+ * part b; S1-E8-02; board 5.1), the order and "7 of 312 threads" (BOOKS-7, boards F03 and F08).
+ * Board F03 (NEWLOOK-9b; kit .thhead, .seg, .thrws): no card; "Threads" in 24/30 with the order
+ * as segmented buttons beside it (Latest activity, Newest threads, Most replies), the rows on
+ * hairlines, then "Show more threads" with "7 of 312 threads" beside it. A forum's page has New
+ * thread in its own heading, so it hides "Start a thread" here (canStart false).
  *
  * Threads with the newest post come first and never close on their own (Q45); the reader may
  * pick newest or most replies first instead. "Show more threads" reads the next page. Signed out, the button says to log in; a read-only account sees
@@ -9,11 +12,12 @@
  * Who uses it: ForumPage, for a forum or subforum (a category holds forums, not threads), and
  * SpacePage for a space's threads (FORUMS-2a, S1-E8-06), whose "New thread" opens the space's own
  * page (startAddress) and whose heading and note come from the space.
- * What it calls: useThreadList → forum_thread_list(), ThreadSortSelect and ThreadListMore.
+ * What it calls: useThreadList → forum_thread_list(), ThreadSortSegments and ThreadListMore.
  */
 import { useState } from 'react';
 import { Link } from 'react-router';
 
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { useSession } from '@/features/auth/hooks/useSession';
 
@@ -23,11 +27,10 @@ import { useForumsTranslation } from '../registerForumsTranslations';
 
 import { ThreadListMore } from './ThreadListMore';
 import { ThreadRow } from './ThreadRow';
-import { ThreadSortSelect } from './ThreadSortSelect';
+import { ThreadSortSegments } from './ThreadSortSegments';
 
-/** The link style of "Start a thread". */
-const startLink =
-  'inline-flex h-11 items-center rounded-full button-main px-4 type-body font-semibold no-underline';
+/** The link style of "Start a thread": the main button. */
+const startLink = buttonClassName();
 
 /**
  * "Start a thread", or the way to log in first.
@@ -70,7 +73,7 @@ interface ThreadListHeadingProps extends ThreadListProps {
 }
 
 /**
- * The card's top: "Threads", the order drop-down, "Start a thread" and the optional note.
+ * The heading row: "Threads", the order, "Start a thread" where it shows, and the optional note.
  *
  * @returns the heading row
  */
@@ -78,15 +81,16 @@ function ThreadListHeading(props: ThreadListHeadingProps) {
   const { forumSlug, startAddress, note, canStart = true, sort, onSortChange } = props;
   const { t } = useForumsTranslation();
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-4 md:px-6">
-      <h2
-        id="thread-list-heading"
-        className="m-0 font-heading type-subheading font-bold text-ink-heading"
-      >
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <h2 id="thread-list-heading" className="m-0 type-heading">
         {t('list.heading')}
       </h2>
       <div className="flex flex-wrap items-center gap-3">
-        <ThreadSortSelect id={`thread-sort-${forumSlug}`} value={sort} onChange={onSortChange} />
+        <ThreadSortSegments
+          name={`thread-sort-${forumSlug}`}
+          value={sort}
+          onChange={onSortChange}
+        />
         {canStart && <StartThreadLink startAddress={startAddress ?? `/forums/${forumSlug}/new`} />}
       </div>
       {note !== undefined && <p className="m-0 w-full type-body text-ink-muted">{note}</p>}
@@ -97,7 +101,7 @@ function ThreadListHeading(props: ThreadListHeadingProps) {
 /**
  * Renders the list.
  *
- * @returns a card with the heading, the button and the threads
+ * @returns a section with the heading, the order and the threads
  */
 export function ThreadList({ forumSlug, startAddress, note, canStart = true }: ThreadListProps) {
   const { t } = useForumsTranslation();
@@ -105,10 +109,7 @@ export function ThreadList({ forumSlug, startAddress, note, canStart = true }: T
   const list = useThreadList(forumSlug, sort);
   const shownCount = list.threads?.length ?? 0;
   return (
-    <section
-      aria-labelledby="thread-list-heading"
-      className="overflow-hidden rounded-card border border-border bg-surface"
-    >
+    <section aria-labelledby="thread-list-heading" className="flex flex-col gap-4">
       <ThreadListHeading
         forumSlug={forumSlug}
         startAddress={startAddress}
@@ -117,16 +118,12 @@ export function ThreadList({ forumSlug, startAddress, note, canStart = true }: T
         sort={sort}
         onSortChange={setSort}
       />
-      {list.loadFailed && (
-        <div className="p-4">
-          <Notice tone="error">{t('list.loadFailed')}</Notice>
-        </div>
-      )}
+      {list.loadFailed && <Notice tone="error">{t('list.loadFailed')}</Notice>}
       {list.threads !== null && list.threads.length === 0 && (
-        <p className="m-0 px-4 py-4 type-body text-ink-muted md:px-6">{t('forum.noThreads')}</p>
+        <p className="m-0 type-body text-ink-muted">{t('forum.noThreads')}</p>
       )}
       {list.threads !== null && list.threads.length > 0 && (
-        <ul className="m-0 list-none p-0">
+        <ul className="m-0 list-none border-t border-hairline p-0">
           {list.threads.map((thread) => (
             <ThreadRow key={thread.number} forumSlug={forumSlug} thread={thread} />
           ))}

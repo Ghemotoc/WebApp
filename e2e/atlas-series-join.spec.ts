@@ -110,7 +110,7 @@ test.describe('What a book brings when it joins a series (PREMIUM-2c)', () => {
     ).toBeVisible();
     await expect(page.getByText(`Adding book 2 to ${seriesName}`)).toBeVisible();
     const pair = page.getByRole('region', { name: 'Same name: Mara Rus' });
-    await expect(pair.getByText('In the series (from book 1)')).toBeVisible();
+    await expect(pair.getByText('In the series, from book 1')).toBeVisible();
     await expect(pair.getByRole('radio', { name: 'Merge into one' })).toBeChecked();
     await pair.getByRole('radio', { name: 'This book: 14' }).check();
     await page.getByRole('button', { name: 'Add to the series' }).click();

@@ -72,7 +72,7 @@ test('the footer button switches to night mode and the choice survives a reload'
   page,
 }) => {
   await page.goto('/design');
-  await page.getByRole('button', { name: 'Mod de noapte' }).click();
+  await page.getByRole('button', { name: 'Noapte', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
 
   await page.reload();
@@ -83,10 +83,10 @@ test('turning Night mode off wins over a device in dark mode', async ({ page }) 
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/design');
   // The device is dark, so the button names the other mode, Day; a press picks Light for good.
-  await page.getByRole('button', { name: 'Mod de zi' }).click();
+  await page.getByRole('button', { name: 'Zi', exact: true }).click();
 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(page.getByRole('button', { name: 'Mod de noapte' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Noapte', exact: true })).toBeVisible();
 });
 
 test('reduce motion removes the entrance animation', async ({ page }) => {
@@ -107,7 +107,8 @@ test('headings, body, eyebrows and handwriting use the fonts from the DoD', asyn
       .first()
       .evaluate((element) => getComputedStyle(element));
 
-  expect((await fontOf('h1')).fontFamily).toContain('Funnel Display');
+  // Headings are Literata in the new look (NEWLOOK-1a); Funnel Display is only the wordmark.
+  expect((await fontOf('h1')).fontFamily).toContain('Literata');
   expect((await fontOf('body')).fontFamily).toContain('Inter');
   // Eyebrows: Inter Semibold 600, 12 px, capitals, 0.18em (resized by the design books, 23 Nov 2026).
   const eyebrow = await fontOf('[data-testid="type-samples"] p.eyebrow');

@@ -20,6 +20,8 @@ export const contestFieldLimits = {
   prize: 500,
   judges: 500,
   prizeDeliveredBy: 200,
+  /** The sponsor's name on the Writers' hub (NEWLOOK-3c). */
+  sponsorName: 80,
 } as const;
 
 /** The smallest and largest word limit the database accepts. */
@@ -142,4 +144,6 @@ export interface ContestDetails {
   prize_delivered_by: string;
   judges: string;
   rules_page_key: string | null;
+  /** Who sponsors the contest ("Libris"); empty when the platform runs it (NEWLOOK-3c, board A03). */
+  sponsor_name: string;
 }

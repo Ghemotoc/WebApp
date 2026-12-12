@@ -1,19 +1,18 @@
 /**
- * StoryLikeButton: "Like" / "Liked" for the whole story, in the story page's row of buttons
- * between the library and Share (bundle 2, board B01; Robert pressed "As drawn on the canvas",
- * 24 Nov 2026).
+ * StoryLikeButton: "Like" / "Liked" for the whole story, in the story page's hero buttons under
+ * Add to library (bundle 2; NEWLOOK-5a keeps it there until NEWLOOK-5b moves it into the reader,
+ * board B02).
  *
- * Look (board B01): a quiet 44 px button with a heart and the word, no count (the count is in the
- * numbers line, "418 likes"); liked, the tint with the heart filled in. It is a toggle:
+ * Look: a quiet 44 px button with a heart and the word, no count (the count is the Likes row of
+ * the story numbers); liked, the pressed fill with the heart filled in. It is a toggle:
  * aria-pressed says whether the reader likes it, so the state never rests on colour alone. Only a
- * member who isn't the writer sees it (StoryHeader decides); a visitor reads "Get in to follow,
- * like or save" under the row instead. A read-only account is told why it can't like. Nothing
+ * member who isn't the writer sees it (StoryHeroActions decides). A read-only account is told why it can't like. Nothing
  * shows while the state loads.
- * Who uses it: StoryHeader. What it calls: useStoryLike → like_story().
+ * Who uses it: StoryHeroActions. What it calls: useStoryLike → like_story().
  */
 import { useTranslation } from 'react-i18next';
 
-import { cn } from '@/lib/utils';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 
 import { useStoryLike } from '../hooks/useStoryLike';
 
@@ -37,10 +36,11 @@ export function StoryLikeButton({ storySlug }: { storySlug: string }) {
         aria-pressed={isLiked}
         disabled={like.isSaving}
         onClick={like.toggle}
-        className={cn(
-          'inline-flex h-11 cursor-pointer items-center gap-2 rounded-full px-4 type-body font-semibold disabled:cursor-wait',
-          // Liked: the tint with the heart filled in, so the state never rests on colour alone.
-          isLiked ? 'bg-tint text-ink-heading' : 'button-glass text-ink-heading',
+        // The quiet button of the new look; liked, it takes the pressed fill and the heart fills
+        // in, so the state never rests on colour alone.
+        className={buttonClassName(
+          { variant: 'secondary', size: 'md' },
+          'gap-2 disabled:cursor-wait',
         )}
       >
         <HeartIcon isFilled={isLiked} />

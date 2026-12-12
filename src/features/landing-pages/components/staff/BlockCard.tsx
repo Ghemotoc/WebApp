@@ -67,7 +67,13 @@ function BlockCardHeader({ content, index, onNext }: BlockCardProps) {
         </h3>
       </div>
       {next !== undefined && (
-        <Button variant="secondary" onClick={onNext}>
+        // The Romanian label is long ("Blocul următor: Întrebări și răspunsuri"), so it may wrap
+        // rather than push the card past a 390 px screen (CLAUDE.md rule 21).
+        <Button
+          variant="secondary"
+          onClick={onNext}
+          className="h-auto min-h-11 max-w-full py-2 whitespace-normal"
+        >
           {t('editor.nextBlock', { kind: t(`kinds.${next.kind}`) })}
         </Button>
       )}

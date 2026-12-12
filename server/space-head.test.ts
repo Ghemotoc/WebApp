@@ -5,26 +5,36 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { handleSpacePage, parseSpaceAddress, type SpaceHeadHost } from './space-head';
+import {
+  handleSpacePage,
+  parseSpaceAddress,
+  parseThreadNumber,
+  type SpaceHead,
+  type SpaceHeadHost,
+} from './space-head';
 
 /** A small index.html like the one the build makes. */
 const indexHtml =
   '<!doctype html><html lang="ro"><head><title>Brand</title></head><body><div id="root"></div></body></html>';
 
-/** A host that serves indexHtml and answers whether the space is public (or throws). */
-function fakeHost(answer: boolean | Error, asked: string[] = []): SpaceHeadHost {
+/** What the fake database answers: a yes or no alone, a whole head, or an error. */
+type FakeAnswer = boolean | SpaceHead | Error;
+
+/** A host that serves indexHtml and answers about the space (or throws). */
+function fakeHost(answer: FakeAnswer, asked: string[] = []): SpaceHeadHost {
   return {
     fetchIndexHtml: async () => new Response(indexHtml, { headers: { ETag: '"abc"' } }),
-    isSearchable: async (spaceSlug) => {
-      asked.push(spaceSlug);
+    findHead: async (spaceSlug, threadNumber) => {
+      asked.push(threadNumber === null ? spaceSlug : `${spaceSlug}#${threadNumber}`);
       if (answer instanceof Error) throw answer;
+      if (typeof answer === 'boolean') return { indexable: answer, card: null };
       return answer;
     },
   };
 }
 
 /** Asks the handler for one address and reads the page and its robots header. */
-async function open(path: string, answer: boolean | Error, asked: string[] = []) {
+async function open(path: string, answer: FakeAnswer, asked: string[] = []) {
   const response = await handleSpacePage(
     new Request(`https://example.test${path}`),
     fakeHost(answer, asked),
@@ -48,11 +58,25 @@ describe('parseSpaceAddress', () => {
   });
 });
 
+describe('parseThreadNumber', () => {
+  it('reads a thread’s number from its address', () => {
+    expect(parseThreadNumber('/forums/space-cercul/12')).toBe(12);
+    expect(parseThreadNumber('/forums/space-cercul/12/')).toBe(12);
+  });
+
+  it('gives none for the space’s page, its forum, a new thread or a strange number', () => {
+    expect(parseThreadNumber('/spaces/cercul')).toBeNull();
+    expect(parseThreadNumber('/forums/space-cercul')).toBeNull();
+    expect(parseThreadNumber('/forums/space-cercul/new')).toBeNull();
+    expect(parseThreadNumber('/forums/space-cercul/012')).toBeNull();
+  });
+});
+
 describe('handleSpacePage', () => {
   it('lets search engines list a fully public space and its threads', async () => {
     const asked: string[] = [];
     const page = await open('/forums/space-cercul/3', true, asked);
-    expect(asked).toEqual(['cercul']);
+    expect(asked).toEqual(['cercul#3']);
     expect(page.html).not.toContain('noindex');
     expect(page.robots).toBeNull();
   });
@@ -75,5 +99,29 @@ describe('handleSpacePage', () => {
     expect(asked).toEqual([]);
     expect(page.html).toBe(indexHtml);
     expect(page.robots).toBeNull();
+  });
+
+  it('adds the drawn card of a public thread as its link preview picture (NEWLOOK-13b, P04)', async () => {
+    const card = {
+      url: 'https://db.example.test/storage/v1/object/public/link-cards/t.png',
+      alt: 'A thread in Cercul.',
+    };
+    const page = await open('/forums/space-cercul/3', { indexable: true, card });
+    expect(page.html).toContain(`<meta property="og:image" content="${card.url}">`);
+    expect(page.html).toContain('<meta property="og:image:alt" content="A thread in Cercul.">');
+    expect(page.html).not.toContain('noindex');
+    expect(page.robots).toBeNull();
+  });
+
+  it('gives a class the card that names nothing, and keeps it out of search engines (P07)', async () => {
+    const card = {
+      url: 'https://db.example.test/storage/v1/object/public/link-cards/class-ro.png',
+      alt: 'A class.',
+    };
+    const page = await open('/spaces/clasa-a-noua', { indexable: false, card });
+    expect(page.html).toContain('<meta name="robots" content="noindex">');
+    expect(page.html).toContain('class-ro.png');
+    expect(page.html).not.toContain('clasa-a-noua');
+    expect(page.robots).toBe('noindex');
   });
 });

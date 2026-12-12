@@ -7,7 +7,6 @@
   "testNotice": "Story stats beyond the dashboard totals will be part of premium later.",
   "download": "Download CSV",
   "fileName": "{{title}} stats {{first}} to {{last}}.csv",
-  "loading": "Loading the stats…",
   "loadFailed": "The stats didn't load. Try again in a moment.",
   "notFound": "This story can't be found among the stories you write.",
   "fewerThanFive": "fewer than 5",

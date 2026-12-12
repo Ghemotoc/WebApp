@@ -1,14 +1,14 @@
 # Privacy notice
 
-**Draft for lawyer review, 17 October 2026**
+**Version 1.0, 10 December 2026. A lawyer reviews it before launch.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
 ## In short
 
-- We collect as little as we can: your email, username, year of birth and what you choose to post.
+- We collect as little as we can: your email, username, date of birth and what you choose to post.
 - We use it to run your account, keep people safe and follow the law. We never use it to choose ads and we don’t track you.
-- Under-16s need a parent’s or guardian’s consent.
+- Below your country’s age for consent (16 in Romania), a parent or guardian also has to agree.
 - A few companies help us, mostly in the EU. Each one is named here.
 - You can see, download, correct and delete your data. You can also complain to IMY, the Swedish data protection authority, or the one where you live.
 
@@ -35,9 +35,9 @@ This notice may change. If we make an important change, we tell you on ghemotoc 
 
 **In short**
 
-- Your email, password, year of birth (and birth month, if we needed it), username and pen name, if you add one. We store your password in a form nobody can read.
+- Your email, password, date of birth, username and pen name, if you add one. We store your password in a form nobody can read.
 - What you write, comment and send in messages, and the pictures you upload.
-- The result of your Didit age check: passed or not. Never the photo.
+- In the UK, Australia and Brazil, the result of your Didit age check: passed or not. Never the photo.
 - The country you live in, which you choose when you join (we suggest the one your connection shows), and the province or state if it has its own age rules, such as Quebec. We use it to apply the ages the law sets where you live.
 - The county you pick, if you pick one.
 
@@ -47,7 +47,7 @@ We collect as little as we can. Here is everything.
 
 What you give us:
 
-- Your account: email address, password (we store it in a scrambled form nobody can read, not even us), year of birth, and your birth month only if we need it to work out whether you are under or over 13 or 16. We never ask for your full date of birth or your legal name.
+- Your account: email address, password (we store it in a scrambled form nobody can read, not even us), and your date of birth. We never ask for your legal name.
 - Pro, if you have it free: why you got it (an invitation link, or joining by 31 December 2026) and the date it ends. Nobody else on ghemotoc sees it.
 - Your profile: username, pen name if you add one, bio if you add one, the drawn avatar you build (the choices you made, never a photo; nothing is uploaded), interface language, how the site looks to you (theme, light or night, seasonal themes on or off), the county or region you pick (optional) and the categories and tags you like.
 - Your birthday month, if you add one: the month only, never the day or the year. Only you see it, and we use it only to wish you a happy birthday month. You can remove it in Settings at any time.
@@ -55,12 +55,13 @@ What you give us:
 - What you do: likes, follows, your library and where you are in a story, and private downvotes (only our staff can see these). Reads are counted per day as totals, not as a list of who read what.
 - When you contact us: support messages, reports you make, appeals and data requests.
 - Before you join, if you ask us to tell you when we open in your country: your email address, your connection’s country and the language of the page.
-- Optional extras: if you ask for a Teacher badge, your school email address or the proof you send (we delete the proof once we’ve checked it). If you ask for a writing certificate, the name you want printed on it.
+- Optional extras: if you ask for a Teacher badge, your school email address or the proof you send (we delete the proof once we’ve checked it).
+- Proof of age, only if we ask you for it: the document you send us so a person on our team can check your age, such as a passport, ID card or birth certificate. We use it only to confirm your age and delete it as soon as we decide, within 30 days at the latest.
 
 What we get from others:
 
 - Didit: the result of your age check (“13 or over”, “18 or over” or failed), how it was done (selfie estimate, ID document or a check by a person) and the date. Never the photo, the document or an estimated age.
-- Your parent or guardian, if you’re under 16: their email address and their answer, with the date and the version of this notice they saw.
+- Your parent or guardian, if you’re under your country’s age for consent: their email address and their answer, with the date and the version of this notice they saw.
 - Google, Apple or Microsoft, if you sign in with them: your email address and, only if you allow it, your name. They don’t tell us your age.
 - Your connection: when you sign up, we read your country from your internet connection to suggest it, and keep only the country code. For security we keep your IP address only in a scrambled form, for 30 days. If a new account signs up from the same scrambled address as an account banned in the last 30 days, a moderator looks at it; nobody is blocked because of it, since schools and families share connections.
 - How the app works for you: each time the app asks our servers for something, we note what kind of request it was, whether it worked, its error code, how long it took, the page you were on and the app version, with your account’s ID if you’re signed in. Never what you sent or what you saw. Only the owner and administrators can look, each look at one person’s requests is logged, and we delete it all after 30 days.
@@ -70,11 +71,11 @@ What we get from others:
 
 Your user ID. Every account gets a random, permanent ID that links everything you make on ghemotoc. Nobody else ever sees it. You’ll find it in your own data downloads.
 
-What we never collect: your legal name (unless you ask for a certificate), your full date of birth, your exact location, your contacts and any selfie or ID document.
+What we never collect: your legal name (certificates show your pen name or username; a teacher who prints class certificates with real names types them in at the moment of printing, and we don’t keep them), your exact location, your contacts or any selfie. The one document we ever hold is proof of age you send us for a check by a person, and we delete it as soon as we decide (see “Proof of age” below).
 
-What you must give us. Until our age check is ready, to create an account we need your email address, a password or sign-in link and your year of birth, which must show you’re 18 or over. Without these we can’t open an account for you. Everything else is up to you.
+What you must give us. To create an account we need your email address, a password or sign-in link and your date of birth. If you’re under your country’s age for consent, we also need your parent’s or guardian’s agreement. Without these we can’t open an account for you. Everything else is up to you.
 
-What you must give us. To create an account we need your email address, a password or sign-in link, your year of birth and an age check, and, if you’re under 16, your parent’s or guardian’s consent. Without these we can’t open an account for you. Everything else is up to you.
+Age check in the UK, Australia and Brazil. If you join from one of these countries, you also need a Didit age check.
 
 ## 3. Why we use it
 
@@ -89,13 +90,19 @@ What you must give us. To create an account we need your email address, a passwo
 
 The law says we need a valid reason, called a “legal basis”, for each way we use your data. Here is each use and its reason.
 
-Running your account and showing your work. Creating your account, giving you free Pro if you have it, showing your stories, comments and posts to the readers your settings allow, messages, notifications, your library and your settings. Legal basis: the contract between us: these are the things you signed up for when you accepted the Terms (GDPR art. 6(1)(b)). If you’re under 16, your parent or guardian must agree as well.
+Running your account and showing your work. Creating your account, giving you free Pro if you have it, showing your stories, comments and posts to the readers your settings allow, messages, notifications, your library and your settings. Legal basis: the contract between us: these are the things you signed up for when you accepted the Terms (GDPR art. 6(1)(b)). If you’re under your country’s age for consent, your parent or guardian must agree as well.
 
-Checking your age. Your year of birth, the Didit check and the protections that fit your age. Legal basis: your consent, which you give on Didit’s consent screen before the check.
+Your date of birth. We use it to apply the age rules on the right day: which stories you can see, the protections for under-18s and, where your country needs it, the parent or guardian step. We ask for the whole date because a year alone can’t tell us the exact day you reach 13, 16 or 18. Legal basis: the contract with you (GDPR art. 6(1)(b)) and our legal duties to protect minors (art. 6(1)(c); DSA art. 28).
 
-Parent or guardian consent for under-16s. Asking for it, recording it and checking a parent’s request against it. Legal basis: the law requires us to get it and to be able to show we got it.
+Checking your age. Only if you join from the UK, Australia or Brazil, where the law requires a real age check: Didit checks your age, and we keep the result, how it was done and when. Elsewhere we ask Didit to check only if we have good reason to think a date of birth is false (Terms, section 2). Legal basis: our legal duty in those countries, and your explicit consent on Didit’s screen for the selfie estimate (GDPR art. 9(2)(a)).
 
-Suggesting writers to other readers. Showing your username or pen name, avatar and published stories in lists such as New and rising writers and Writers to follow, only while “Suggest me and my stories to other people” is on in Settings › Privacy. It starts on for adults and off for anyone under 18. If you’re under 16, your parent or guardian must also say yes, separately from the account’s consent, and can take it back at any time. Legal basis: your consent and, under 16, your parent’s or guardian’s.
+Proof of age. If we need to check your age by hand, for example because an age check doesn’t match the date of birth you gave or we have good reason to think a date of birth is false, your account becomes read-only, we open a support ticket and ask you for proof of age, such as a passport, ID card or birth certificate. Any official document that shows your date of birth will do, because not everyone your age has an ID card. Send the whole document, not a copy with parts covered or cut off, so we can tell it is real. We look only at your date of birth and whether the document is genuine, we copy nothing else from it, and we use it only to confirm your age. A person on our team checks it, and we delete the file as soon as we decide, within 30 days at the latest. We keep only the result, the date and who decided. Legal basis: our legal obligation to protect minors (GDPR art. 6(1)(c); DSA art. 28) and the contract with you (GDPR art. 6(1)(b)).
+
+Members who joined before version 1.0. The next time you sign in, we ask for your full date of birth and, if not done yet, to confirm your email address. We then delete the old year and month fields.
+
+Parent or guardian consent below your country’s age for consent. Asking for it, recording it and checking a parent’s request against it. Legal basis: the law requires us to get it and to be able to show we got it.
+
+Suggesting writers to other readers. Showing your username or pen name, avatar and published stories in lists such as New and rising writers and Writers to follow, only while “Suggest me and my stories to other people” is on in Settings › Privacy. It starts on for adults and off for anyone under 18. If you’re under your country’s age for consent, your parent or guardian must also say yes, separately from the account’s consent, and can take it back at any time. Legal basis: your consent and, below your country’s age for consent, your parent’s or guardian’s.
 
 Keeping people safe. Reading reports, checking every picture on upload, moderating, warnings and suspensions, statements of reasons and appeals. Legal basis: our legal duties under EU platform law, and our legitimate interest in keeping ghemotoc safe, especially for young people.
 
@@ -113,7 +120,7 @@ Telling you when we open in your country. Before you have an account, you can le
 
 Answering you. Support requests and data requests. Legal basis: for support, the contract between us: these are the things you signed up for when you accepted the Terms (GDPR art. 6(1)(b)); for data requests, our legal duty to answer requests about your data.
 
-Teacher badges and certificates. Checking that you teach, and printing your name on a certificate you ask for. Legal basis: your consent.
+Teacher badges and certificates. Checking that you teach, and printing certificates with your pen name or username. Legal basis: your consent for the Teacher badge; the contract with you for certificates (GDPR art. 6(1)(b)).
 
 Keeping forum posts after an account is deleted. So that conversations still make sense, posts stay under “Deleted user”. Legal basis: our legitimate interest in keeping discussions readable. You can ask us to remove personal information in them.
 
@@ -121,7 +128,7 @@ Keeping records in case of a dispute. Keeping reports and decisions for a limite
 
 Counting what works. We count reads, finished chapters, sign-ups, active members, minutes spent in the app and reading, and returning readers as totals, without cookies and without tracking anyone. For this we keep one date per member: the last day you used the app, replaced each day, never a list of the days or pages. It is deleted 35 days after your last visit. Legal basis: our legitimate interest.
 
-Deleting accounts nobody uses. We also keep the last day you logged in or used the app, replaced each time. While nobody uses an account we email a reminder once a year, and every 3 months in the fifth year. If nobody uses it for 5 years, we email you that it closes in 30 days. On the day it closes we email a link for downloading a copy of your data, which works for 14 days after you log in; then the account is deleted, with everything in it, in the same way as when you delete it yourself. Logging in and using the site at any time before then keeps it; downloading the copy alone does not. The story archive. When an unused account is deleted, we keep its stories, chapters and Story Atlas (not pictures) in a private archive for 5 more years, so the writer can get them back. With them we keep what lets us recognise the writer: a scrambled form of the email address (a hash, never the address itself), the year of birth, the pen name and the username. Nobody reads the archive, our team included. A new account with the same confirmed email address gets the stories back by giving the year of birth and the pen name, the username or a story’s title; three wrong tries lock the form for a day. The archive is deleted after 5 years, when the stories are brought back, when you ask us to delete it, or if the company stops trading. Nothing is archived when you delete your account yourself. Legal basis for the archive: our legitimate interest, and the writer’s, in not losing their work (GDPR art. 6(1)(f)); you can object at any time. Legal basis: we keep personal data only as long as it is needed (GDPR art. 5(1)(e)).
+Deleting accounts nobody uses. We also keep the last day you logged in or used the app, replaced each time. While nobody uses an account we email a reminder once a year, and every 3 months in the fifth year. If nobody uses it for 5 years, we email you that it closes in 30 days. On the day it closes we email a link for downloading a copy of your data, which works for 14 days after you log in; then the account is deleted, with everything in it, in the same way as when you delete it yourself. Logging in and using the site at any time before then keeps it; downloading the copy alone does not. The story archive. When an unused account is deleted, we keep its stories, chapters and Story Atlas (not pictures) in a private archive for 5 more years, so the writer can get them back. With them we keep what lets us recognise the writer: a scrambled form of the email address (a hash, never the address itself), the date of birth, the pen name and the username. Nobody reads the archive, our team included. A new account with the same confirmed email address gets the stories back by giving the date of birth and the pen name, the username or a story’s title; three wrong tries lock the form for a day. The archive is deleted after 5 years, when the stories are brought back, when you ask us to delete it, or if the company stops trading. Nothing is archived when you delete your account yourself. Legal basis for the archive: our legitimate interest, and the writer’s, in not losing their work (GDPR art. 6(1)(f)); you can object at any time. Legal basis: we keep personal data only as long as it is needed (GDPR art. 5(1)(e)).
 
 Suggestions from reading. When you finish a story, it can count, as a total with no names, towards "Stories like this": stories that 5 or more of the same readers finished. Discover then shows "Because you read" from the stories you finished. It is on for adults and off for anyone under 18, and you can turn it off or on in Settings › Privacy. Legal basis: our legitimate interest, and your choice for members under 18.
 
@@ -129,7 +136,7 @@ Where we rely on legitimate interest, you can object, as explained in “Your ri
 
 Withdrawing consent. Where we rely on your consent (only for optional extras), you can withdraw it at any time by writing to [privacy email] or through Contact us. Withdrawing doesn’t make what we did before unlawful. To stop us using your data to run your account, delete your account.
 
-Under 16. In Romania you can agree to your own data use from 16. Below that, a parent or guardian must agree too. We email them a link; until they agree, your account stays read-only. A parent or guardian can withdraw their consent at any time. Your account then goes read-only and we tell you both what happens next.
+Below your country’s age for consent. Where you live sets the age from which you can agree to your own data use: 16 in Romania, and the ages in “Ages by country” elsewhere. Below that, a parent or guardian must agree too. We email them a link; until they agree, your account stays read-only. A parent or guardian can withdraw their consent at any time. Your account then goes read-only and we tell you both what happens next.
 
 Protections for under-18s. If you’re under 18, your settings start at the most private choices. Adults can never message anyone under 16. If you’re 16 or 17, messages from adults are off unless you turn them on, and only you can do that. Nothing on ghemotoc tells an adult how old you are. You get no marketing emails, and quiet hours apply to notifications.
 
@@ -151,9 +158,9 @@ What we never do. We don’t sell your data. We don’t use it to choose ads, fo
 
 **Full text**
 
-Other people on ghemotoc. What you publish is shown under your pen name or username to the readers your settings and ratings allow. The people you message see your messages. Space and class members see what you post in that space, and your teacher sees what you share with the class. Writers see their readers only as totals; below five readers they see “fewer than 5”. Nobody else sees your email address, your age, your year of birth or your age check result.
+Other people on ghemotoc. What you publish is shown under your pen name or username to the readers your settings and ratings allow. The people you message see your messages. Space and class members see what you post in that space, and your teacher sees what you share with the class. Writers see their readers only as totals; below five readers they see “fewer than 5”. Nobody else sees your email address, your age, your date of birth or your age check result.
 
-Our staff. Only staff who need it for their job, and each look is logged. They read private messages only when the messages are part of a report or the law requires it. During a manual age check, the staff member handling it sees your year of birth.
+Our staff. Only staff who need it for their job, and each look is logged. They read private messages only when the messages are part of a report or the law requires it. During an age check by a person, the staff member handling it sees your date of birth and any proof of age you send. Nobody else on our team does, and each look is logged.
 
 Companies that work for us. These companies handle data only on our instructions, under a contract that protects it (a data processing agreement):
 
@@ -163,11 +170,13 @@ Companies that work for us. These companies handle data only on our instructions
 - Cloudflare (hosting for the website, through Cloudflare Pages), a US company covered by the EU–US Data Privacy Framework.
 - Brevo (sending our emails), in the EU.
 
+- Cloudflare Workers AI (smart search). When you search, Cloudflare turns your search words, and the public titles, blurbs and tags of stories, into numbers so we can find stories that mean the same thing even when the words differ or are misspelt. It processes them only for us, keeps nothing and never trains on them. We never send chapter text, private messages or anything about you. Cloudflare is covered by the EU–US Data Privacy Framework.
+
 Services you choose to use. When you sign in with Google, Apple or Microsoft, or press play on music or a video from Spotify, Apple Music, YouTube, Vimeo or Loom, that company gets data under its own privacy rules. Nothing loads from these services until you choose to use them.
 
 Schools. If you’re in a class space, the school receives the information the teacher handles for the class, such as grades and feedback.
 
-Your parent or guardian. If you’re under 16, they receive the consent request and can ask for your data on your behalf.
+Your parent or guardian. If you’re under your country’s age for consent, they receive the consent request and can ask for your data on your behalf.
 
 Authorities. We share data with the police, prosecutors, courts, Post- och telestyrelsen (PTS), IMY or other authorities only when the law requires it, or when someone’s life or safety is at risk.
 
@@ -247,6 +256,7 @@ Before you join
 Optional extras
 
 - Teacher badge proof: deleted as soon as we’ve checked it. We keep only how you asked, our decision, the date and who decided.
+- Proof of age: deleted as soon as we’ve decided, within 30 days at the latest. We keep only the result, the date and who decided.
 - Certificates: deleted when your account is deleted. The certificate’s code then shows “no longer available”.
 
 Records the law makes us keep
@@ -276,7 +286,7 @@ You have these rights over your data. Using them is free.
 
 How to ask. Use Settings, Contact us or [privacy email]. We answer within one month. If a request is complicated, we may need up to two more months, and we’ll tell you within the first month. If you don’t ask from inside your signed-in account, we first check that you are who you say you are, by a link to your account’s email address or by asking you to sign in. We never send your data to any other address.
 
-If you’re 13 to 15. You can download your own data from your own account. A parent or guardian can also ask on your behalf; we check them against the consent record first.
+If you’re under your country’s age for consent. You can download your own data from your own account. A parent or guardian can also ask on your behalf; we check them against the consent record first.
 
 Complaints. If you think we’ve got something wrong, please tell us first. You can always complain to Integritetsskyddsmyndigheten (IMY), the Swedish data protection authority (imy.se), or to the authority where you live or work, for example ANSPDCP in Romania (dataprotection.ro).
 
@@ -321,6 +331,8 @@ Ads. When ads are on, Google AdSense shows only non-personalised ads, but it use
 Every new script or stored item is checked before it goes live, so this list stays true.
 
 ## Drafting notes for the lawyer
+
+- Version 1.0 (10 December 2026): full date of birth instead of year of birth (Robert, 9 Dec 2026), with the reason given for minimisation (GDPR art. 5(1)(c)); Didit only in the UK, Australia and Brazil, its lines hidden until it is live and those countries stay closed until then (Robert, 10 Dec 2026); parent or guardian consent and the under-18 protections shown, because under-18s join from this release (Robert, 10 Dec 2026), with the consent age taken from the member's country (GDPR art. 8) instead of a fixed 16; existing members asked at their next sign-in; Cloudflare Workers AI named as processor for smart search, which stays off until this version is live. Proof of age (Robert, 11 Dec 2026): when an age check doesn't match the date of birth, the member sends proof of age through a support ticket; staff check it and the file is deleted at the decision, 30 days at most (GDPR art. 5(1)(c) and (e)); the old "never any ID document" promise is replaced. Certificates (Robert, 11 Dec 2026): pupils get certificates with their pen name or username only; a teacher may export class certificates with real names. Read here (DESIGN's reading, not Robert's words) as names typed by the teacher at export and never stored, which removes the 17 Oct 2026 exception that stored a pupil's real name for 30 days; if the names are ever stored or generated on our servers, this notice must say so (lawyer question). The whole, unredacted document is asked for (Robert, 11 Dec 2026) so staff can spot a fake; minimisation rests on looking only at the date of birth and authenticity, copying nothing else and deleting the file at the decision (lawyer question on national ID numbers). Update the record of processing, the retention schedule and the DPIA in the same release. Lawyer questions: docs/for-the-lawyer.md, "Terms and Community guidelines 1.0".
 
 - Version 0.3 (3 December 2026): invitation removed from "What you must give us" (open sign-up, 2 Dec 2026); free Pro (reason and end date, `profiles.pro_until` and `profiles.pro_reason`) added to account data on the contract basis, GDPR art. 6(1)(b); Didit replaces Yoti in the hidden age-check lines, with no claims about data location or retention until Didit's data processing agreement confirms them (GDPR art. 13(1)(e) and (f), art. 28, art. 44 to 46); the hidden ads line names Google AdSense in limited ads mode.
 - AdSense (Robert, 3 Dec 2026: standard non-personalised ads with a consent banner, replacing limited ads chosen earlier the same day): Google acts as a separate controller for the ad request. Its non-personalised ads use cookies for frequency capping and fraud prevention, which needs consent (ePrivacy art. 5(3); Law 506/2004 art. 4(5)), collected through Google's free Privacy and messaging consent banner (an IAB TCF certified consent platform); without consent AdSense serves limited ads. The version that switches the ad network on must also change section 7's "That's why there's no cookie banner" line, which is live and true while the network is off. Lawyer: whether a member under 16 can give this consent alone (GDPR art. 8 by analogy) or should always get limited ads.

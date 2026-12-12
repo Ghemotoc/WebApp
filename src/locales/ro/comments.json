@@ -1,9 +1,9 @@
 {
   "section": {
     "eyebrow": "Comentarii",
-    "heading_one": "{{count}} comentariu",
-    "heading_few": "{{count}} comentarii",
-    "heading_other": "{{count}} de comentarii",
+    "heading_one": "{{count}} comentariu la capitol",
+    "heading_few": "{{count}} comentarii la capitol",
+    "heading_other": "{{count}} de comentarii la capitol",
     "newestFirst": "Cele mai noi primele",
     "oldestFirst": "Cele mai vechi primele",
     "order": "Ordinea comentariilor",
@@ -21,16 +21,17 @@
   "composer": {
     "label": "Adaugă un comentariu",
     "replyLabel": "Răspunde-i lui {{name}}",
-    "placeholder": "Ce ți s-a părut capitolul?",
+    "placeholder": "Ce ți-a făcut capitolul acesta?",
     "spoiler": "Ascunde ca spoiler",
     "counter": "{{count}} / {{limit}}",
     "counterLabel": "{{count}} din {{limit}} de caractere",
     "post": "Publică comentariul",
     "postReply": "Publică răspunsul",
+    "postNote": "Publică nota",
     "cancel": "Renunță",
-    "kind": "Fii blând. Fiecare raportare e citită de un om.",
+    "kind": "Fii blând. Un om citește fiecare raportare.",
     "posted": "Comentariu publicat.",
-    "paragraphLabel": "Comentează acest paragraf",
+    "paragraphLabel": "Adaugă o notă · cel mult {{limit}} de caractere",
     "missing": "Scrie mai întâi un comentariu."
   },
   "failures": {
@@ -53,8 +54,7 @@
   },
   "comment": {
     "writer": "Scriitor",
-    "spoilerLabel": "Spoiler.",
-    "spoilerNote": "Comentariul acesta e marcat ca spoiler.",
+    "spoilerNote": "Marcat ca spoiler.",
     "showSpoiler": "Arată spoilerul",
     "reply": "Răspunde",
     "delete": "Șterge",
@@ -87,6 +87,7 @@
   },
   "downvote": {
     "label": "Vot negativ",
+    "onlyModerators": "doar moderatorii îl văd",
     "sent": "Vot negativ trimis. E privat: nimeni nu vede un număr, nici măcar scriitorul. Doar moderatorii se uită la el.",
     "failures": {
       "read_only": "Contul nu poate da încă vot negativ.",
@@ -102,7 +103,15 @@
     "earlierTitle_few": "{{count}} comentarii la o versiune mai veche",
     "earlierTitle_other": "{{count}} de comentarii la o versiune mai veche",
     "earlierNote": "Scriitorul a schimbat aceste paragrafe după ce au fost lăsate comentariile.",
-    "close": "Închide"
+    "close": "Închide",
+    "notesTitle_one": "{{count}} notă",
+    "notesTitle_few": "{{count}} note",
+    "notesTitle_other": "{{count}} de note",
+    "notesTitleLoading": "Note",
+    "stanzaNumber": "Strofa {{number}}",
+    "paragraphNumber": "Paragraful {{number}}",
+    "writerAnswered": "Scriitorul a răspuns aici.",
+    "quotedWords": "„{{words}}”"
   },
   "nudge": {
     "question": "Aici ne susținem unii pe alții. Vrei totuși să trimiți asta?",
@@ -124,6 +133,15 @@
     "pickHintProse": "Tab până la numărul paragrafului, Enter, apoi Alege propoziții. Spațiu bifează o propoziție.",
     "composerLabel": "Comentează această parte",
     "linesLabel": "Comentează aceste versuri",
-    "sentencesLabel": "Comentează aceste propoziții"
+    "sentencesLabel": "Comentează aceste propoziții",
+    "addNoteOn": "Adaugă o notă la „{{words}}”",
+    "addNoteOnWords": "Adaugă o notă la aceste cuvinte · cel mult {{limit}} de caractere"
+  },
+  "note": {
+    "like": "Apreciază",
+    "likes_one": "{{count}} apreciere",
+    "likes_few": "{{count}} aprecieri",
+    "likes_other": "{{count}} de aprecieri",
+    "likeLabel": "Apreciază nota lui {{name}}"
   }
 }

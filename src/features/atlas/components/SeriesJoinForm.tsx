@@ -5,6 +5,7 @@
  *
  * Add to the series sends every choice at once; the words a choice writes (the "(book 2)" name and
  * the idea keeping the book's notes) are made here in the writer's language (CLAUDE.md rule 4).
+ * Back is a quiet button beside it and a line above the row closes the list (board E41, NEWLOOK-8b).
  * Who uses it: SeriesJoinPage. What it calls: SeriesJoinPairCard, SeriesJoinOthers, the page's
  * apply() (hooks/useSeriesJoin.ts), PremiumNote and lib/seriesJoin.ts.
  */
@@ -116,16 +117,19 @@ function SeriesJoinFooter({
 }) {
   const { t } = useAtlasTranslation();
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 border-t border-border pt-6">
       <div aria-live="polite">
         {failure === 'premium' && <PremiumNote sentence={t('series.premiumNote')} />}
         {failure === 'failed' && <Notice tone="error">{t('series.join.failed')}</Notice>}
       </div>
       <ButtonRow>
-        <Button className="rounded-full px-6" onClick={onAdd} disabled={isSaving}>
+        <Button onClick={onAdd} disabled={isSaving}>
           {t('series.join.add')}
         </Button>
-        <Link to={`/plan/series/${seriesSlug}`} className={buttonClassName({ variant: 'text' })}>
+        <Link
+          to={`/plan/series/${seriesSlug}`}
+          className={buttonClassName({ variant: 'secondary' })}
+        >
           {t('series.join.back')}
         </Link>
         <p className="m-0 type-meta text-ink-muted">{t('series.join.stays')}</p>
@@ -173,7 +177,7 @@ export function SeriesJoinForm({ choices, apply, onDone }: SeriesJoinFormProps) 
   }
 
   return (
-    <div className="flex max-w-5xl flex-col gap-12">
+    <div className="flex min-w-0 flex-col gap-10">
       {choices.sameName.map((pair, index) => (
         <SeriesJoinPairCard
           key={pair.bookItem.id}

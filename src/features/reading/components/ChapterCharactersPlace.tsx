@@ -3,7 +3,7 @@
  * bar (bundle LAYOUTS-3; board B16-ReaderPlay), so a reader deep in the play can check who is who
  * without scrolling back to the start.
  *
- * It opens where Contents and Reading settings open: from 1280 px at the top of the reader's side
+ * It opens where Contents and Reading settings open: from 1024 px at the top of the reader's side
  * column, as its own box; below that in the reader's bottom sheet. It closes with ×, Escape or
  * the button again, and closing gives focus back to the button (WCAG 2.4.3). Opening moves focus
  * to its heading, so the next Tab is inside it.
@@ -23,7 +23,7 @@ import { ReaderSheet } from './ReaderSheet';
 
 /** What the place needs. */
 export interface ChapterCharactersPlaceProps {
-  /** True in the side column (from 1280 px); false in the bottom sheet. */
+  /** True in the panel column (from 1024 px); false in the bottom sheet. */
   isInSideColumn: boolean;
   /** The story's characters. */
   cast: CastMember[];
@@ -47,9 +47,9 @@ function useCloseAndReturn(onClose: () => void) {
 }
 
 /**
- * Escape closes the panel in the side column (the sheet does it itself, as a dialog).
+ * Escape closes the panel in the panel column (the sheet does it itself, as a dialog).
  *
- * @param isActive - true in the side column
+ * @param isActive - true in the panel column
  * @param close - closes and gives focus back
  */
 function useEscapeCloses(isActive: boolean, close: () => void) {
@@ -79,7 +79,7 @@ function CharactersPanel(props: ChapterCharactersPlaceProps & { close: () => voi
     <section
       id={chapterCharactersPanelId}
       aria-labelledby={titleId}
-      // In the side column it is its own box; in the sheet the sheet is the box, with its padding.
+      // In the panel column it is its own box; in the sheet the sheet is the box, with its padding.
       className={cn('flex flex-col gap-4', props.isInSideColumn && 'box-surface rounded-card p-6')}
     >
       <div className="flex items-center justify-between gap-2">
@@ -110,7 +110,7 @@ function CharactersPanel(props: ChapterCharactersPlaceProps & { close: () => voi
  * Renders the open list in its place.
  *
  * @param props - where it sits, the cast and how it closes
- * @returns the panel, in the side column or the sheet
+ * @returns the panel, in the panel column or the sheet
  */
 export function ChapterCharactersPlace(props: ChapterCharactersPlaceProps) {
   const { t } = useTranslation('reading');

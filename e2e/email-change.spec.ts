@@ -22,6 +22,7 @@ import { expect, test } from './support/test';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { appPathFromEmail, waitForEmail } from './support/mailpit';
+import { fillBirthDate } from './support/birthDate';
 
 /** The seeded invite that works (supabase/seed.sql). */
 const workingInvite = 'PERSONAS-TEST-INVITE';
@@ -40,7 +41,9 @@ const password = 'a long and private passphrase';
  * @returns the code
  */
 function codeFromEmail(html: string): string {
-  const match = /letter-spacing:8px[^>]*>(\d{6})</.exec(html);
+  // The code is the one six-digit word in bold (since NEWLOOK-13a, board E05: a big Revolver code
+  // on an Isabelline tile).
+  const match = /<strong[^>]*>(\d{6})<\/strong>/.exec(html);
   if (match?.[1] === undefined) throw new Error('No code in the email.');
   return match[1];
 }
@@ -87,7 +90,7 @@ async function signUpAndConfirm(page: Page) {
   await page.getByRole('textbox', { name: 'Username' }).fill(username);
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByLabel('Confirm password').fill(password);
-  await page.getByRole('combobox', { name: 'Year of birth' }).selectOption('1990');
+  await fillBirthDate(page, '1990-03-14');
   await page.getByRole('checkbox').check();
   await page.getByRole('button', { name: 'Create account' }).click();
   await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
@@ -101,7 +104,7 @@ async function logIn(page: Page, address: string) {
   await page.locator('#sign-in-email').fill(address);
   await page.locator('#sign-in-password').fill(password);
   await page.locator('form button[type="submit"]').click();
-  await expect(page.getByRole('button', { name: 'Account' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Account and settings/ })).toBeVisible();
 }
 
 test.describe('email address in Settings (S1-E2-05)', () => {
@@ -165,7 +168,7 @@ test.describe('email address in Settings (S1-E2-05)', () => {
     // Settings shows the new address, and the account logs in with it.
     await page.goto('/settings#account');
     await expect(panel.getByText(newAddress, { exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'Account' }).click();
+    await page.getByRole('button', { name: /^Account and settings/ }).click();
     await page.getByRole('button', { name: 'Log out', exact: true }).click();
     await logIn(page, newAddress);
   });

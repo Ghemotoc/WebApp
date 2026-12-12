@@ -1,0 +1,136 @@
+{
+  "notes": {
+    "readTitle": "Keep reading",
+    "readText": "Posting waits for the check.",
+    "personTitle": "A person decides",
+    "personText": "We delete the file once they do."
+  },
+  "needed": {
+    "heading": "Age not confirmed",
+    "result": "The face and the date of birth don’t agree. Didit deleted the photo.",
+    "nextTitle": "Next: one document",
+    "nextText": "A person checks it, usually within 2 working days.",
+    "send": "Send proof",
+    "readOnly": "Until then, read but don’t post. We never close the account for this.",
+    "refusedTitle": "Not confirmed",
+    "sendAnother": "Send another document"
+  },
+  "page": {
+    "documentTitle": "Send proof of age",
+    "title1": "Show the",
+    "title2": "date of birth.",
+    "lead": "A person checks one document, then we delete it.",
+    "guardianTitle1": "Ask a parent",
+    "guardianTitle2": "or guardian.",
+    "guardianLead": "They send their ID and the birth certificate. We delete both after the check.",
+    "heading": "Send proof of age",
+    "intro": "One photo or scan showing the date of birth.",
+    "notNeeded": "No proof of age is needed now.",
+    "backToCheck": "Age check",
+    "loadFailed": "The page couldn’t load. Try again in a moment."
+  },
+  "whose": {
+    "legend": "Whose ID",
+    "own": "Own ID",
+    "ownLine": "Passport, ID card, licence, birth certificate or school card.",
+    "guardian": "A parent’s or guardian’s",
+    "guardianLine": "They send their ID and the birth certificate."
+  },
+  "kinds": {
+    "label": "Document",
+    "passport": "Passport",
+    "id_card": "ID card",
+    "driving_licence": "Driving licence",
+    "birth_certificate": "Birth certificate",
+    "school_card": "School card with the date of birth"
+  },
+  "file": {
+    "label": "The file",
+    "hint": "JPG, PNG or PDF, up to 10 MB",
+    "whole": "Show the whole document, nothing covered.",
+    "wholeBoth": "Show both whole documents, nothing covered.",
+    "deleted": "Deleted after the check",
+    "deletedTip": "We use it only for this check (GDPR). A person looks at it, and we delete it once they decide, within 30 days. We keep only the result, its date and the method.",
+    "deletedTipButton": "What happens to the file"
+  },
+  "own": {
+    "send": "Send proof",
+    "sending": "Sending…"
+  },
+  "failures": {
+    "wrong_type": "Choose a JPG, PNG or PDF file.",
+    "too_big": "The file is bigger than 10 MB.",
+    "no_file": "Choose a file.",
+    "unknown_kind": "Pick the kind of document.",
+    "not_available": "Proof of age isn’t needed now.",
+    "unavailable": "It didn’t send. Try again in a moment."
+  },
+  "guardianLink": {
+    "intro": "We email them a private link. No account needed.",
+    "emailLabel": "Parent’s or guardian’s email",
+    "languageLegend": "Language of the email",
+    "send": "Send link",
+    "sending": "Sending…",
+    "sentTitle": "Sent to {{email}}",
+    "sentText": "The link works for 14 days.",
+    "sendAgain": "Send again",
+    "changeEmail": "Change email",
+    "declined": "The person at {{email}} chose “Not for me”. Send the link to someone else, or send a document.",
+    "failures": {
+      "signed_out": "Log in again, then send the link.",
+      "invalid": "Check the email.",
+      "own_email": "That’s the email of this account. Use the parent’s or guardian’s.",
+      "not_available": "Proof of age isn’t needed now.",
+      "too_soon": "Wait a minute before sending again.",
+      "unavailable": "It didn’t send. Try again in a moment."
+    }
+  },
+  "languages": {
+    "en": "English",
+    "ro": "Română"
+  },
+  "sent": {
+    "documentTitle": "Proof received",
+    "title1": "Thank",
+    "title2": "you.",
+    "lead": "Keep reading while we check.",
+    "heading": "Sent",
+    "receivedTitle": "Proof received",
+    "receivedText": "We usually check within 2 working days and reply in the Inbox and by email.",
+    "fileTitle": "The file",
+    "fileText": "Only the team sees it. We delete it after the check, by {{date}} at the latest.",
+    "keepReading": "Keep reading",
+    "sendAnother": "Send another document"
+  },
+  "guardian": {
+    "documentTitle": "Proof of age",
+    "title1": "A quick",
+    "title2": "check.",
+    "lead": "{{name}} needs help with an age check on {{productName}}, where people read and write stories.",
+    "whyTitle": "Why this email",
+    "whyText": "{{name}} has no ID, so a parent or guardian helps.",
+    "deletedTitle": "Deleted after",
+    "deletedText": "We delete both files after the check, within 30 days.",
+    "heading": "Proof of age for {{name}}",
+    "intro": "Send two files. A person checks them.",
+    "idLabel": "Parent or guardian ID",
+    "certificateLabel": "Birth certificate of {{name}}",
+    "tick": "I’m the parent or guardian of {{name}}.",
+    "tickNeeded": "Tick this to send.",
+    "send": "Send",
+    "sending": "Sending…",
+    "notForMe": "Not for me",
+    "doneHeading": "Sent",
+    "doneText": "A person on the team checks both files, usually within 2 working days. {{name}} gets the answer in the Inbox and by email.",
+    "declinedHeading": "Thank you",
+    "declinedText": "The link no longer works. We told the team.",
+    "usedHeading": "Already sent",
+    "usedText": "The files arrived. A person on the team checks them.",
+    "expiredHeading": "The link ran out",
+    "expiredText": "It worked for 14 days. {{name}} can send a new one.",
+    "goneHeading": "This link doesn’t work",
+    "goneText": "It was replaced or the account no longer exists.",
+    "loadFailed": "The page couldn’t load. Try again in a moment.",
+    "noToken": "This page needs the whole link from the email."
+  }
+}

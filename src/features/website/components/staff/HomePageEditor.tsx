@@ -2,8 +2,10 @@
  * HomePageEditor: Website › Home page, the editor for one market's home page in one language
  * (story S1-E11-06 criteria 2 to 8; architecture 1.8.6).
  *
- * The admin edits the hero, "Why write here", the safety lines and the questions heading, with a
- * counter on every field and a live preview of the hero beside them. Save draft keeps the work;
+ * The admin edits the landing's words in its order (NEWLOOK-3b, board A02): the hero with its note
+ * and facts line, "Everything a story needs", "Start in 3 steps", "Why readers and writers stay"
+ * and the questions heading, with a counter on every field and a live preview of the hero beside
+ * them. Save draft keeps the work;
  * Publish (or Schedule, for a later date) sends it live at 00:00 Romanian time on the "show from"
  * date. Earlier versions can be restored as a draft.
  * Who shows it: WebsiteAdminPage, after the market and language are picked.
@@ -21,11 +23,11 @@ import { useWebsiteEditor, type WebsiteEditorState } from '../../hooks/useWebsit
 import { labelPartsOf, textAt, withTextAt } from '../../lib/contentPaths';
 import { problemAt } from '../../lib/fieldProblems';
 import {
-  bandFields,
-  bandNames,
   emptyHomePage,
   heroFields,
-  sectionFields,
+  lowerFields,
+  storyPartFields,
+  storyPartNames,
   withEveryPart,
   type HomePageField,
 } from '../../lib/homePageFields';
@@ -52,8 +54,7 @@ interface HomePageEditorProps {
 function homePageOf(version: ContentVersion | null): HomePageContent {
   const parsed = homePageContentSchema.safeParse(version?.content);
   if (!parsed.success) return emptyHomePage();
-  // A version saved before the "Your rights" card (LOOK-2) or the bands (LOOK-3) existed gets
-  // empty fields for them.
+  // A version saved before the new look's blocks (NEWLOOK-3b) existed gets empty fields for them.
   return withEveryPart(parsed.data);
 }
 
@@ -66,12 +67,12 @@ function useHomeFieldLabel() {
   const { t } = useTranslation('websiteAdmin');
   return (path: string) => {
     const { labelKey, number } = labelPartsOf(path);
-    // A band's field ("writeBand.points.2.title") shares one label with the band's name in it.
-    const [first, ...rest] = labelKey.split('.');
-    const isBand = bandNames.some((name) => name === first);
-    if (isBand) {
-      const band = t(`home.fields.bandNames.${first ?? ''}`);
-      return t(`home.fields.band.${rest.join('.')}`, { band, number: number ?? 1 });
+    // A part's field ("storyParts.together.note") shares one label with the part's name in it.
+    const [first, second, ...rest] = labelKey.split('.');
+    const isPart = first === 'storyParts' && storyPartNames.some((name) => name === second);
+    if (isPart) {
+      const part = t(`home.fields.partNames.${second ?? ''}`);
+      return t(`home.fields.part.${rest.join('.')}`, { part });
     }
     return t(`home.fields.${labelKey}`, { number: number ?? 1 });
   };
@@ -156,7 +157,8 @@ function HomeFieldset({
 }
 
 /**
- * The fields under the hero: the sections, then the bands (LOOK-3).
+ * The fields under the hero: "Everything a story needs", then the steps, why people stay and the
+ * questions heading (NEWLOOK-3b).
  *
  * @returns the two fieldsets
  */
@@ -164,8 +166,8 @@ function LowerFieldsets(props: Omit<Parameters<typeof FieldGroup>[0], 'fields'>)
   const { t } = useTranslation('websiteAdmin');
   return (
     <>
-      <HomeFieldset legend={t('home.sectionsLegend')} fields={sectionFields} {...props} />
-      <HomeFieldset legend={t('home.bandsLegend')} fields={bandFields} {...props} />
+      <HomeFieldset legend={t('home.partsLegend')} fields={storyPartFields} {...props} />
+      <HomeFieldset legend={t('home.lowerLegend')} fields={lowerFields} {...props} />
     </>
   );
 }

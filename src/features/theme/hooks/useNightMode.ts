@@ -6,7 +6,7 @@
  * A member who leaves the mode on "Device" sees the mode the device shows now; switching then
  * picks light or night for good. It changes the same mode as Settings › Appearance
  * (useAppearance), so the footer, Reading settings and Settings never disagree.
- * Who calls it: NightModeButton (the footer) and ReadingSettingsPanel (the Night mode switch).
+ * Who calls it: NightModeButton (the footer) and ReadingSettingsBarGroups (the Night mode switch).
  * What it calls: useAppearance and resolveTheme (src/lib/theme.ts).
  */
 import { DEVICE_DARK_QUERY, resolveTheme } from '@/lib/theme';

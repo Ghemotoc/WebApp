@@ -5,7 +5,8 @@
  * Who shows it: the router; "Create a space" on the forum index and on /spaces link here.
  * What it shows: signed out, a link to log in; with no known age group, why a space can't be
  * started yet; otherwise the intro for the owner's age group and the form. The new space opens
- * once it is made. An adult with the Teacher badge is first asked "What kind of space?": an open
+ * once it is made. The open form follows board F07 (NEWLOOK-9b): the title, a menu of the boxes and
+ * a preview of the list row sit in a side column (NewSpaceSide). An adult with the Teacher badge is first asked "What kind of space?": an open
  * space or a class space (bundle CLASSES, part b; S1-E8-11 criterion 2). Choosing a class space
  * (or arriving with ?kind=class from "Join a class") opens the class form instead, with its own
  * title (NewClassSpaceForm; bundle BOOKS-8, part 8b, board G07). Everyone else never sees the
@@ -20,12 +21,14 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { useSession } from '@/features/auth/hooks/useSession';
 
 import { useMyTeacherCheck } from '@/features/teacher-badge/hooks/useMyTeacherCheck';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { SpaceAgeGroup, SpaceKind, SpaceSettings } from '../api/spaces';
 import { useCreateSpace, useMyAgeGroup } from '../hooks/useSpaces';
 import { useSpacesTranslation } from '../registerSpacesTranslations';
 
 import { NewClassSpaceForm } from './NewClassSpaceForm';
+import { NewSpaceSide } from './NewSpaceSide';
 import { SpaceBreadcrumb } from './SpaceBreadcrumb';
 import { SpaceForm } from './SpaceForm';
 import { SpaceFormCard } from './SpaceFormCard';
@@ -72,18 +75,23 @@ function SpaceKindChoice({
       onChange={onChange}
       options={[
         { value: 'open', label: t('form.kindOpen'), note: t('form.kindOpenNote') },
-        { value: 'class', label: t('form.kindClass'), note: t('form.kindClassNote') },
+        {
+          value: 'class',
+          label: t('form.kindClass'),
+          note: `${t('form.kindClassNote')} ${t('form.kindClassNeedsBadge')}`,
+        },
       ]}
     />
   );
 }
 
 /**
- * The open space's form, for a signed-in person whose age group is known.
+ * The open space's form, for a signed-in person whose age group is known, in the settings layout
+ * of board F07: the title, menu and list preview in the side column, the three boxes beside it.
  *
  * @param props.ageGroup - the owner's age group
  * @param props.isTeacher - whether they hold the Teacher badge (and so may start a class)
- * @returns the card with the intro, the kind choice for a teacher, and the form
+ * @returns the form with its side column
  */
 function NewSpaceForm({ ageGroup, isTeacher }: { ageGroup: SpaceAgeGroup; isTeacher: boolean }) {
   const { t } = useSpacesTranslation();
@@ -103,23 +111,20 @@ function NewSpaceForm({ ageGroup, isTeacher }: { ageGroup: SpaceAgeGroup; isTeac
   }
 
   return (
-    <SpaceFormCard
-      eyebrow={t('form.eyebrow')}
-      title={t('form.title')}
-      intro={ageGroup === 'under_16' ? t('form.introUnder16') : t('form.intro16')}
-    >
-      {isTeacher && <SpaceKindChoice value="open" onChange={chooseKind} />}
-      <SpaceForm
-        initial={newSpaceDefaults(ageGroup)}
-        ageGroup={ageGroup}
-        ownName={null}
-        submitLabel={t('form.create')}
-        onSubmit={create}
-        failure={creating.failure}
-        isRunning={creating.isRunning}
-        cancelTo="/spaces"
-      />
-    </SpaceFormCard>
+    <SpaceForm
+      initial={newSpaceDefaults(ageGroup)}
+      ageGroup={ageGroup}
+      ownName={null}
+      submitLabel={t('form.create')}
+      onSubmit={create}
+      failure={creating.failure}
+      isRunning={creating.isRunning}
+      cancelTo="/spaces"
+      whoHint={ageGroup === 'under_16' ? t('form.whoHintUnder16') : t('form.whoHint16')}
+      saveNote={t('form.createNote')}
+      aboutLead={isTeacher ? <SpaceKindChoice value="open" onChange={chooseKind} /> : undefined}
+      side={(settings) => <NewSpaceSide settings={settings} />}
+    />
   );
 }
 
@@ -150,7 +155,7 @@ function NewSpaceBody() {
   const ageGroup = useMyAgeGroup();
   const { teacherCheck } = useMyTeacherCheck();
   const formKind = useFormKind(ageGroup.data);
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder shape="text" isInsidePage />;
   if (userId === null)
     return (
       <p className="m-0 type-body text-ink-muted">
@@ -185,7 +190,7 @@ export function NewSpacePage() {
   const isClass = useFormKind(ageGroup.data) === 'class';
   return (
     <PageContainer className="flex flex-col gap-6 py-8">
-      <SpaceBreadcrumb current={isClass ? t('classNew.crumb') : t('form.title')} />
+      <SpaceBreadcrumb current={isClass ? t('classNew.crumb') : t('form.eyebrow')} />
       <NewSpaceBody />
     </PageContainer>
   );

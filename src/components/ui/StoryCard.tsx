@@ -32,6 +32,11 @@ export interface StoryCardProps {
   title: string;
   /** For example "Ana Pop · 3.4k reads"; the caller formats it in the reader's language. */
   metaLine: string;
+  /**
+   * A second meta line under the first, such as the Read page's "**New chapter 22** · 5 hours ago"
+   * or "18k reads" (board A04, kit `.m1`, NEWLOOK-4); bold words in it draw in the heading colour.
+   */
+  secondLine?: ReactNode;
   cover: DrawnCoverChoice;
   href: string;
   /** An optional InfoPill such as "Chapter 15". */
@@ -51,10 +56,28 @@ export interface StoryCardProps {
    */
   language?: string;
   /**
-   * The name drawn on the cover under the title: the writer's pen name, or the author for a
-   * classic (boards A04, C01, A08). Left out, the cover shows the title only.
+   * The story's place on a ranked list ("1" before the title, board A05's `.rkn`: Literata 600
+   * 20/20; NEWLOOK-4b), or nothing on an unranked one. A screen reader hears "Number 1,".
    */
-  coverPenName?: string;
+  rank?: number;
+}
+
+/**
+ * The rank before a ranked list's title: the number for the eye, "Number 1," for a screen reader.
+ *
+ * @param props.rank - the place, from 1
+ * @returns the number
+ */
+function RankNumber({ rank }: { rank: number }) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <span aria-hidden="true" className="mr-2 inline-block min-w-6 type-subheading">
+        {rank}
+      </span>
+      <span className="sr-only">{t('shelf.rankNumber', { ns: 'common', rank })} </span>
+    </>
+  );
 }
 
 /**
@@ -78,6 +101,7 @@ function ProgressLine({ percent }: { percent: number }) {
 export function StoryCard({
   title,
   metaLine,
+  secondLine,
   cover,
   href,
   pill,
@@ -85,20 +109,13 @@ export function StoryCard({
   progressPercent,
   hasNewChapter = false,
   language,
-  coverPenName,
+  rank,
 }: StoryCardProps) {
   const { t } = useTranslation();
-  // The drawn cover: decorative, because the title is repeated as text below. The pen name sits
-  // on its label under the title (boards A04, C01, A08).
+  // The drawn cover: decorative, because the title is repeated as text below. It draws the title
+  // alone, as boards A01, A04, C01 and A08 do: the pen name is written under the cover.
   const drawnCover = (
-    <DrawnCover
-      title={title}
-      penName={coverPenName}
-      choice={cover}
-      size="shelf"
-      isDecorative
-      className="w-full"
-    />
+    <DrawnCover title={title} choice={cover} size="shelf" isDecorative className="w-full" />
   );
   return (
     // min-w-0 with break-words on the title: a title that is one long word wraps inside the card
@@ -117,13 +134,16 @@ export function StoryCard({
       </span>
       {progressPercent !== undefined && <ProgressLine percent={progressPercent} />}
       {pill !== undefined && <span className="mt-3">{pill}</span>}
-      <span
-        {...languageAttributes(language)}
-        className={`${pill === undefined ? 'mt-2' : 'mt-2'} type-label break-words text-ink-heading`}
-      >
-        {title}
+      <span className="mt-2 type-label break-words text-ink-heading">
+        {rank !== undefined && <RankNumber rank={rank} />}
+        <span {...languageAttributes(language)}>{title}</span>
       </span>
       <span className="type-meta break-words">{metaLine}</span>
+      {secondLine !== undefined && (
+        <span className="type-meta break-words text-ink-muted [&_b]:font-semibold [&_b]:text-ink-heading">
+          {secondLine}
+        </span>
+      )}
       {progressPercent !== undefined && (
         <span className="sr-only">
           {t('shelf.percentRead', { percent: Math.round(progressPercent) })}

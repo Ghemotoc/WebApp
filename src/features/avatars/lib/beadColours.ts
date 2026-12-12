@@ -4,9 +4,10 @@
  * plain coloured circle, its colour picked at random from the cover palette, and they can change
  * it"; design system Avatar/README.md).
  *
- * Seven colours, all from the cover palette (coverPalette in src/components/covers/coverDesigns.ts,
- * never new hex codes): plum and violet carry paper initials, the five light ones ink initials,
- * every pair 9:1 or better. Every profile has one (profiles.initials_colour, picked at random when
+ * Seven colours, all from the cover palette before the new look (legacyCoverPalette in
+ * src/components/covers/coverDesigns.ts, never new hex codes; covers moved to the twelve new-look
+ * colours in NEWLOOK-1b, circles keep these until their own bundle): plum and violet carry paper
+ * initials, the five light ones ink initials, every pair 9:1 or better. Every profile has one (profiles.initials_colour, picked at random when
  * the member joins, changed in Settings › Profile, Circle colour). Only a deleted account (no
  * username) or a profile whose colour can't be read falls back to a colour from its name, so the
  * same person still gets the same colour on every screen.
@@ -14,7 +15,7 @@
  */
 import type { CSSProperties } from 'react';
 
-import { coverPalette } from '@/components/covers/coverDesigns';
+import { legacyCoverPalette as coverPalette } from '@/components/covers/coverDesigns';
 
 /**
  * The seven circle names, in a fixed order. The database's initials_colour_names() lists the same

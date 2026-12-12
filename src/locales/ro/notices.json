@@ -1,10 +1,10 @@
 {
   "documentTitle": "Raportează conținut ilegal · {{productName}}",
-  "heading": "Raportează conținut ilegal",
-  "intro": "Oricine poate folosi acest formular, cu sau fără cont. Spune-ne unde este conținutul și de ce crezi că încalcă legea. O persoană din echipa noastră citește fiecare raportare.",
-  "contactPoint": "Acest formular este punctul nostru de contact pentru autorități, inclusiv pentru ordinele de eliminare emise în temeiul Regulamentului (UE) 2021/784. Acceptăm raportări și ordine în română și engleză și acționăm asupra ordinelor de eliminare în cel mult o oră.",
+  "title": "Raportează.",
+  "lead": "Oricine poate folosi formularul, cu sau fără cont. Spune unde este conținutul și de ce încalcă legea.",
+  "contactPoint": "Este cineva în pericol chiar acum? Sună mai întâi aici. Formularul este și punctul de contact pentru autorități, inclusiv pentru ordinele de eliminare conform Regulamentului (UE) 2021/784, în română și engleză.",
   "form": {
-    "heading": "Raportare",
+    "heading": "Raportează conținut ilegal",
     "kind": "Ce fel de conținut este?",
     "required": "obligatoriu",
     "optional": "opțional",
@@ -21,7 +21,7 @@
     "website": "Lasă acest câmp gol",
     "send": "Trimite raportarea",
     "sending": "Se trimite…",
-    "aPersonReads": "O persoană citește fiecare raportare.",
+    "aPersonReads": "Un om citește fiecare raportare: întâi o confirmare, apoi decizia și cum poți cere o nouă verificare.",
     "problems": {
       "kind_missing": "Alege ce fel de conținut este.",
       "url_missing": "Lipește linkul exact către conținut.",
@@ -60,21 +60,7 @@
     "again": "Trimite altă raportare",
     "home": "Înapoi la {{productName}}"
   },
-  "next": {
-    "heading": "Ce urmează",
-    "steps": {
-      "receipt": "Îți trimitem pe email o confirmare cu un număr de referință.",
-      "check": "O persoană din echipa noastră verifică conținutul față de lege și regulile noastre.",
-      "decision": "Îți trimitem pe email decizia noastră și cum ne poți cere să ne uităm din nou."
-    }
-  },
-  "account": {
-    "heading": "Ai cont?",
-    "body": "Intră în cont și folosește butonul Raportează de pe poveste, capitol sau profil. Completează linkul pentru tine.",
-    "logIn": "Intră"
-  },
   "details": {
-    "heading": "Date de contact",
     "body": "Folosim numele și adresa ta de email doar ca să ne ocupăm de această raportare. Le păstrăm 3 ani după închiderea raportării, apoi le ștergem.",
     "privacy": "Citește Nota de informare privind datele"
   }

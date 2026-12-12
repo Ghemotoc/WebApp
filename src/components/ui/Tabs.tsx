@@ -88,7 +88,7 @@ export function Tabs<Key extends string>(props: TabsProps<Key>) {
               tabIndex={isSelected ? 0 : -1}
               onClick={() => onSelect(tab.key)}
               onKeyDown={handleKeyDown}
-              className={`min-h-11 flex-none rounded-full px-4 type-body whitespace-nowrap ${
+              className={`min-h-11 flex-none rounded-field px-4 type-body whitespace-nowrap ${
                 isSelected
                   ? 'font-semibold text-link'
                   : 'font-normal text-ink-muted hover:text-ink-heading'

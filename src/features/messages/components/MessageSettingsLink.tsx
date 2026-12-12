@@ -5,7 +5,7 @@
  * The visible word is short ("Change"), so the accessible name says what it changes; it starts
  * with the visible word (WCAG 2.5.3, label in name). It is the boards' text button (ink, underlined,
  * 44 px tall; board E12-Messages).
- * Who shows it: MessagesRulesNotice and ChatPanel (the line that says why the box is gone).
+ * Who shows it: InboxRules and ChatParts (the line that says why the box is gone).
  */
 import { Link } from 'react-router';
 

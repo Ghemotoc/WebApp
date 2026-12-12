@@ -4,14 +4,14 @@
  * budget, e2e/reader-performance.spec.ts).
  *
  * Where they open (bundle CALM-5; design handover Step 4, "Comments on a paragraph", point 4;
- * boards New-Reader and New-PhoneReader): from 1280 px in the reader's side column
- * (ReaderSideColumn), under About this story and level with its paragraph (CALM-9, board B03),
- * so the text doesn't move and the paragraph and its comments sit side by side; there the thread takes focus when the reader opened it, because it sits away from its
- * button. Below 1280 px they open in the reader's bottom sheet (ReaderSheet), a modal dialog
+ * boards New-Reader and New-PhoneReader): from 1024 px in the reader's panel column
+ * (ReaderSideColumn), at the top of the column that sticks under the chapter bar (board B03,
+ * NEWLOOK-5b), so the text doesn't move and the paragraph and its comments sit side by side;
+ * there the thread takes focus when the reader opened it, because it sits away from its button. Below 1024 px they open in the reader's bottom sheet (ReaderSheet), a modal dialog
  * named "Comments on this paragraph" that keeps focus inside until it closes; the thread takes
  * focus as it opens there.
  * Who uses it: ParagraphCommentMarker and EarlierVersionComments.
- * What it reads: ParagraphCommentsContext (the side column's slot) and useIsWideReader.
+ * What it reads: ParagraphCommentsContext (the panel column's slot) and useIsWideReader.
  * What it calls: src/features/comments/components/ParagraphThread.tsx and ReaderSheet.
  */
 import { lazy, Suspense, useContext } from 'react';
@@ -29,7 +29,7 @@ const ParagraphThread = lazy(async () => {
   return { default: module.ParagraphThread };
 });
 
-/** The bottom sheet, fetched with the first thread opened below 1280 px. */
+/** The bottom sheet, fetched with the first thread opened below 1024 px. */
 const ReaderSheet = lazy(async () => {
   const module = await import('./ReaderSheet');
   return { default: module.ReaderSheet };
@@ -42,7 +42,7 @@ type LazyParagraphThreadProps = Omit<ParagraphThreadProps, 'isInSidePanel' | 'ta
  * Renders the thread once its file has arrived (nothing until then).
  *
  * @param props - what ParagraphThread needs
- * @returns the thread, in the side column or the bottom sheet
+ * @returns the thread, in the panel column or the bottom sheet
  */
 export function LazyParagraphThread(props: LazyParagraphThreadProps) {
   const { t } = useTranslation('reading');
@@ -50,7 +50,7 @@ export function LazyParagraphThread(props: LazyParagraphThreadProps) {
   const isWide = useIsWideReader();
   const sidePanel = comments?.sidePanel ?? null;
 
-  // Narrow window, or no side column: the bottom sheet, which takes focus as a dialog does.
+  // Narrow window, or no panel column: the bottom sheet, which takes focus as a dialog does.
   if (!isWide || sidePanel === null) {
     const label =
       props.place === 'earlier'
@@ -66,7 +66,7 @@ export function LazyParagraphThread(props: LazyParagraphThreadProps) {
     );
   }
 
-  // Wide window: the thread goes into the side column; it takes focus when the reader opened it.
+  // Wide window: the thread goes into the panel column; it takes focus when the reader opened it.
   return createPortal(
     <Suspense fallback={null}>
       <ParagraphThread {...props} isInSidePanel takesFocus={comments?.isOpenedByReader ?? false} />

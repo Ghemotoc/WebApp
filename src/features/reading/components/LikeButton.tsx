@@ -1,11 +1,11 @@
 /**
- * LikeButton: "Like this chapter" / "Liked" with the public count, after the chapter (story
- * S1-E6-03; board 3.5, the first button in the row under "End of chapter").
+ * LikeButton: "Like · 639" / "Liked · 640" with the public count, the first button of the
+ * chapter's end row (story S1-E6-03; boards B02, B05 and B06 of the website new look, NEWLOOK-5b).
  *
- * Look (the simplified design, CALM-5; board New-Reader): a quiet 44 px button with a heart; liked,
- * the tint with the heart filled in. It is a toggle: aria-pressed says
- * whether the reader likes it, so the state never rests on colour alone, and the count is part of
- * the name. Board B02 (user story 2.2) shows it short, "Like · 64"; the name stays "Like this chapter
+ * Look: the new look's quiet 44 px button with words only, as drawn; liked, the pressed quiet
+ * button (Revolver with white words, button-glass) and the word turns to "Liked". It is a toggle:
+ * aria-pressed says whether the reader likes it, so the state never rests on colour alone, and
+ * the count is part of the name. Board B02 (user story 2.2) shows it short, "Like · 64"; the name stays "Like this chapter
  * 64 likes", which starts with the visible word, so speech input matches (WCAG 2.5.3): "this
  * chapter" and "likes" are said but not shown, and the middot and the bare number are shown but
  * not said. Signed out, it is a "Get in to like" link with the count. A read-only account is told why it can't like. Nothing shows while the state loads.
@@ -14,16 +14,14 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { cn } from '@/lib/utils';
 
 import type { ChapterAddress } from '../api/likes';
 import { useChapterLike } from '../hooks/useChapterLike';
 
-import { HeartIcon } from './ReaderIcons';
-
-/** The quiet button's shape (the simplified design, CALM-5: 44 px high, the quiet glass). */
-const pillShape =
-  'inline-flex h-11 items-center gap-2 rounded-full px-4 type-body font-semibold no-underline';
+/** The new look's quiet button (44 px, the 12 px field corner, the control edge). */
+const quietButton = buttonClassName({ variant: 'secondary' });
 
 /**
  * "Like · 64" on screen, "Like this chapter 64 likes" to a screen reader (board B02); once liked,
@@ -63,8 +61,7 @@ export function LikeButton({ address }: { address: ChapterAddress }) {
   const count = like.state.likeCount;
   if (!like.isSignedIn) {
     return (
-      <Link to="/sign-in" className={cn(pillShape, 'button-glass text-ink-heading')}>
-        <HeartIcon isFilled={false} />
+      <Link to="/sign-in" className={quietButton}>
         {t('likes.logIn')}
         <span className="font-normal">{t('likes.count', { count })}</span>
       </Link>
@@ -78,14 +75,8 @@ export function LikeButton({ address }: { address: ChapterAddress }) {
         aria-pressed={isLiked}
         disabled={like.isSaving}
         onClick={like.toggle}
-        className={cn(
-          pillShape,
-          'cursor-pointer disabled:cursor-wait',
-          // Liked: the tint with the heart filled in, so the state never rests on colour alone.
-          isLiked ? 'bg-tint text-ink-heading' : 'button-glass text-ink-heading',
-        )}
+        className={cn(quietButton, 'cursor-pointer disabled:cursor-wait')}
       >
-        <HeartIcon isFilled={isLiked} />
         <LikeWords count={count} isLiked={isLiked} />
       </button>
       {like.failure !== null && (

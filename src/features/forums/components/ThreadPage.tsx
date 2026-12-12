@@ -19,16 +19,17 @@
  * What it calls: useForumThread → forum_thread(); useForumIndex for the breadcrumb;
  * useQuotePicks.
  */
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { ClassRepliesPanel } from '@/features/spaces/components/ClassRepliesPanel';
 
-import type { ForumPost } from '../api/forumThreads';
+import type { ForumPost, ForumThreadHeader } from '../api/forumThreads';
 import { useForumIndex } from '../hooks/useForumIndex';
 import { useMarkThreadRead } from '../hooks/useForumReads';
 import { useForumThread } from '../hooks/useForumThreads';
@@ -38,6 +39,7 @@ import { forumPath } from '../lib/forumTree';
 import { useForumsTranslation } from '../registerForumsTranslations';
 
 import { ForumPostCard } from './ForumPostCard';
+import { ForumPostingHint } from './ForumPostingHint';
 import { ReplyForm } from './ReplyForm';
 import { ThreadAnswerNote } from './ThreadAnswerNote';
 import { ThreadHeader } from './ThreadHeader';
@@ -74,6 +76,38 @@ function useScrollToPost(posts: ForumPost[], wanted: number | null) {
 }
 
 /**
+ * The first post new to the reader when the thread first loaded (board F05). It is kept while the
+ * page stays open: opening the thread marks it read, and the next load would no longer know it.
+ *
+ * @param thread - the thread once loaded, or undefined/null before
+ * @returns the post number, or null when nothing was new
+ */
+function useFirstNewPost(thread: ForumThreadHeader | null | undefined): number | null {
+  const [kept, setKept] = useState<{ threadId: string; post: number | null } | null>(null);
+  const threadId = thread?.id ?? null;
+  // Step 1: a newly loaded thread (or another thread) sets what is kept, once.
+  if (thread !== undefined && thread !== null && kept?.threadId !== thread.id) {
+    setKept({ threadId: thread.id, post: thread.firstUnreadPost });
+  }
+  // Step 2: only the kept value of this thread counts.
+  return kept !== null && kept.threadId === threadId ? kept.post : null;
+}
+
+/**
+ * "New since the last visit" above the first new post (board F05): a line in the link colour.
+ *
+ * @returns the line
+ */
+function NewSinceLine() {
+  const { t } = useForumsTranslation();
+  return (
+    <p className="m-0 mb-4 flex items-center gap-4 type-meta font-semibold text-link before:h-px before:flex-1 before:bg-current after:h-px after:flex-1 after:bg-current">
+      {t('thread.newSince')}
+    </p>
+  );
+}
+
+/**
  * The posts, "Show more replies" and the reply card.
  *
  * @returns the main column
@@ -81,9 +115,11 @@ function useScrollToPost(posts: ForumPost[], wanted: number | null) {
 function ThreadPosts({
   read,
   threadNumber,
+  firstNewPost,
 }: {
   read: ReturnType<typeof useForumThread>;
   threadNumber: number;
+  firstNewPost: number | null;
 }) {
   const { t } = useForumsTranslation();
   const quotePicks = useQuotePicks();
@@ -97,6 +133,8 @@ function ThreadPosts({
       <ol className="m-0 flex list-none flex-col gap-4 p-0">
         {read.posts.map((post) => (
           <li key={post.id}>
+            {/* Not above #1: then the whole thread is new and the line would say nothing. */}
+            {post.number === firstNewPost && post.number > 1 && <NewSinceLine />}
             <ForumPostCard
               post={post}
               forumSlug={thread.forumSlug}
@@ -109,7 +147,7 @@ function ThreadPosts({
         ))}
       </ol>
       {read.hasMore && (
-        <div className="flex justify-center">
+        <div className="flex">
           <Button variant="secondary" onClick={read.showMore} disabled={read.isLoadingMore}>
             {t('thread.showMore')}
           </Button>
@@ -161,28 +199,31 @@ function ThreadContent({
 }) {
   const { entries } = useForumIndex();
   const thread = read.thread;
-  if (thread === undefined || thread === null) return null;
+  const firstNewPost = useFirstNewPost(thread);
+  if (thread === undefined || thread === null)
+    return <PagePlaceholder shape="people" isInsidePage />;
   const path = entries === null ? [] : forumPath(entries, thread.forumSlug);
   return (
-    <>
-      <ThreadHeader thread={thread} path={path} />
-      {/* GAPS-9: the forum's rules thread, above every other thread of the forum. */}
-      <ThreadRulesStrip rules={thread.rules} />
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="flex min-w-0 flex-col gap-6">
-          <ThreadPosts read={read} threadNumber={threadNumber} />
-          {/* Below the reply box, never between replies (S1-E12-01, Robert 17 Oct 2026). */}
-          <PageAdSlot pageKey="thread" position={1} />
-        </div>
-        <div className="flex flex-col gap-4">
-          <ThreadSidePanel thread={thread} />
-          <ThreadModeration thread={thread} />
-          {/* IDEAS-3b: the class's teacher sees who has replied; everyone else sees nothing. */}
-          <ClassRepliesPanel threadId={thread.id} isInSpace={thread.space !== null} />
-          <PageAdSlot pageKey="thread" position={2} isSpaceReserved={false} />
-        </div>
+    // Board F05 (NEWLOOK-9b): the heading and posts in the main column, the facts in the 400 px
+    // side column from 1200 px.
+    <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="flex min-w-0 flex-col gap-6">
+        <ThreadHeader thread={thread} path={path} firstNewPost={firstNewPost} />
+        <ForumPostingHint forumSlug={thread.forumSlug} />
+        {/* GAPS-9: the forum's rules thread, above every other thread of the forum. */}
+        <ThreadRulesStrip rules={thread.rules} />
+        <ThreadPosts read={read} threadNumber={threadNumber} firstNewPost={firstNewPost} />
+        {/* Below the reply box, never between replies (S1-E12-01, Robert 17 Oct 2026). */}
+        <PageAdSlot pageKey="thread" position={1} />
       </div>
-    </>
+      <div className="flex flex-col gap-5">
+        <ThreadSidePanel thread={thread} />
+        <ThreadModeration thread={thread} />
+        {/* IDEAS-3b: the class's teacher sees who has replied; everyone else sees nothing. */}
+        <ClassRepliesPanel threadId={thread.id} isInSpace={thread.space !== null} />
+        <PageAdSlot pageKey="thread" position={2} isSpaceReserved={false} />
+      </div>
+    </div>
   );
 }
 

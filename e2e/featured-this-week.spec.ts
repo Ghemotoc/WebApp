@@ -108,17 +108,19 @@ test.describe('Featured this week (S1-E5-10)', () => {
     await page.context().close();
   });
 
-  test('a visitor sees the band in the staff’s order and can pause it', async ({ page }) => {
+  test('a visitor sees the band in the staff’s order and steps through it', async ({ page }) => {
     await page.goto('/discover');
     const band = page.getByTestId('featured-band');
     await expect(band).toBeVisible();
     await expect(
       band.getByRole('group', { name: /^1 din 2: Fata care repara radiouri$/ }),
     ).toBeVisible();
-    // The pill says what it will do: "Pause slideshow", then "Play slideshow" once paused (CALM-1b).
-    await band.getByRole('button', { name: 'Oprește prezentarea' }).click();
-    await expect(band.getByRole('button', { name: 'Pornește prezentarea' })).toBeVisible();
-    await band.getByRole('button', { name: 'Povestea următoare' }).click();
+    // Board A04 (NEWLOOK-4): "1 of 2" and two arrows, no slideshow; at the start Previous is off.
+    await expect(band.getByText('1 din 2', { exact: true })).toBeVisible();
+    await expect(
+      band.getByRole('button', { name: 'Povestea recomandată anterioară' }),
+    ).toHaveAttribute('aria-disabled', 'true');
+    await band.getByRole('button', { name: 'Povestea recomandată următoare' }).click();
     await expect(band.getByRole('group', { name: /^2 din 2: Corul din salină$/ })).toBeVisible();
     await band.getByRole('link', { name: 'Citește povestea' }).click();
     await expect(page).toHaveURL(/\/s\/featured-e2e-one$/);

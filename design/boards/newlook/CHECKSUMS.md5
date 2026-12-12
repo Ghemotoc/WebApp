@@ -19,8 +19,8 @@ c9ec26ef0f2881436fc26823302675b1  ./A14-GuideVisitor.dc.html
 2c8e2cd45174fb35328f7f9802c3d849  ./A16-HomeHints.dc.html
 689202b8759b7aa6d9ad271e9e153ce4  ./A18-Classics-Night.dc.html
 0a67ee67170c85f9535a043322a805e0  ./A18-Classics.dc.html
-8ecadfa2b0346abba97727e2f0dce54e  ./B01-Story-Night.dc.html
-99ae7c50befba40296f5c1fdf745d0f9  ./B01-Story.dc.html
+d74a3f000662bd78f90f540a7e62afbf  ./B01-Story-Night.dc.html
+3103fd5283eb3c69f819c80e37bfd8d4  ./B01-Story.dc.html
 a047b1299804788d19627495d2a86330  ./B02-Reader-Night.dc.html
 e35a1dec7412086b76d1659b8e104a1e  ./B02-Reader.dc.html
 3dd840c1e4b33e874d7f9ca4a3ae15f3  ./B03-ReaderComments-Night.dc.html
@@ -286,8 +286,14 @@ b07738cf2856feee6eed5e0a24f81225  ./avatars/lia.svg
 6602cc01eb7e455e432a965c2008f084  ./avatars/saltminer.svg
 3da8517030557aaf2b86d39d4add5b08  ./avatars/teo_ink.svg
 3fe0f127a0c379f04dec25a8137bd45c  ./canvas.json
-18d6e4d3d472d5c7bdb541f94d40324d  ./kit/ag.css
+4580073603a52c56091451de00330986  ./kit/ag.css
 5fd36f9d9af1b14e54f0a52f5c5213ed  ./kit/logo-night.svg
 1f44c2750342ab306b1bbe1dffab782e  ./kit/logo.svg
 fa7f00001ee0008063ea0a76e8a34300  ./kit/look.css
 5dc5c93bab4e7ba90a71740d5df06eee  ./kit/today-share.png
+09d7a809246cc5b79b7b83795241bfc0  ./H01d-SignUpBirthDate.dc.html
+80f33004ae95f3cdfbcefa2904bae78c  ./H01d-SignUpBirthDate-Night.dc.html
+d20f7f1f8007ef258e6525e11b60750a  ./H01e-SignUpAgeCheckCountry.dc.html
+5da696ecf4e2e1792bca03b525d8275d  ./H16b-NotOpenCountry.dc.html
+d66efd6ed7aefa8aaa6408eab739b5b2  ./H17-FinishAccount.dc.html
+e2f19b9ed8a528ed155c89dca6bdbe55  ./H17-FinishAccount-Night.dc.html

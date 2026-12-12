@@ -5,7 +5,7 @@
  * A pure function, so the counting is tested without a browser. It reads only the notifications
  * the person already has (the first page, newest first), so nothing new is stored or shown to
  * anyone else.
- * Who calls it: HubHeroActivity. What it calls: nothing.
+ * Who calls it: HomeSinceLastVisit and HomeGreeting (NEWLOOK-3). What it calls: nothing.
  */
 import type { AppNotification } from '@/features/notifications/api/notifications';
 

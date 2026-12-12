@@ -48,7 +48,7 @@ export function TellFollowersSwitch({ isOn, onToggle, followerCount }: TellFollo
     <div className="flex flex-col gap-1">
       <div className="flex items-center justify-between gap-3">
         {/* The visible label; the switch carries the same words as its accessible name. */}
-        <span aria-hidden="true" className="type-body text-ink">
+        <span aria-hidden="true" className="type-label text-ink-heading">
           {t('publish.tellSwitch')}
         </span>
         <Switch

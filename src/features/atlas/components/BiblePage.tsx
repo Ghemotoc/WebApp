@@ -25,11 +25,13 @@ import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { StoryBible } from '../api/bible';
 import { useStoryBible } from '../hooks/useStoryBible';
 import { filterBySeries, type SeriesFilter } from '../lib/seriesFilter';
 import { writeAddressFor } from '../lib/writeAddress';
+import { useSectionName } from '../hooks/useSectionName';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AtlasPageHeading } from './AtlasPageHeading';
@@ -38,7 +40,7 @@ import { AddFromSeriesButton } from './AddFromSeriesDialog';
 import { BibleContents } from './BibleContents';
 import { BibleEntryView } from './BibleEntryView';
 import { BibleSectionsManager } from './BibleSectionsManager';
-import { SeriesListTools } from './SeriesListTools';
+import { SeriesListNote, SeriesListTools } from './SeriesListTools';
 
 /** "Sections": on a phone, the way back from an open entry to the list (board E27). */
 function BackToSections({ slug }: { slug: string }) {
@@ -75,6 +77,12 @@ function OpenEntry({ slug, bible, entryId }: { slug: string; bible: StoryBible; 
       }}
     />
   );
+}
+
+/** Under the contents of a book in a series: what a series entry means (board E42's note). */
+function EntriesSeriesNote({ bible }: { bible: StoryBible }) {
+  if (bible.series === null || bible.entries.length === 0) return null;
+  return <SeriesListNote kind="entries" seriesName={bible.series.name} />;
 }
 
 /** The contents and the right-hand side: the open entry, or the section manager. */
@@ -118,13 +126,14 @@ function BibleBody({
           />
         </div>
       )}
-      <div className={`${contentsClass} min-w-0 flex-col`}>
+      <div className={`${contentsClass} min-w-0 flex-col gap-4`}>
         <BibleContents
           slug={slug}
           bible={shownBible}
           openEntryId={entryId}
           onCreateEntry={createEntry}
         />
+        <EntriesSeriesNote bible={bible} />
       </div>
       <div className="flex min-w-0 flex-col gap-4">
         {entryId !== undefined && <BackToSections slug={slug} />}
@@ -198,12 +207,14 @@ function NewEntryButton({
 export function BiblePage() {
   const { t } = useAtlasTranslation();
   const { storySlug = '', entryId } = useParams();
+  // A book of poems or non-fiction calls this section "Notes" (board E38).
+  const sectionName = useSectionName(storySlug);
   const { userId, isKnown } = useSession();
   const { bible, loadFailed } = useStoryBible(storySlug);
   const { stories } = useMyStories();
   const story = stories.find((candidate) => candidate.slug === storySlug);
 
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder />;
   return (
     <AtlasFrame
       slug={storySlug}
@@ -220,7 +231,7 @@ export function BiblePage() {
       {bible !== undefined && bible !== null && (
         <>
           <AtlasPageHeading
-            title={t('bible.heading')}
+            title={sectionName('bible')}
             action={
               <>
                 <NewEntryButton slug={storySlug} bible={bible} entryId={entryId} />

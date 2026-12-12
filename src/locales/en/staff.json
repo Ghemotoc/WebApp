@@ -434,7 +434,8 @@
       "staff_account": "Staff",
       "suspended": "Suspended",
       "banned": "Banned",
-      "waitlisted": "On the waitlist"
+      "waitlisted": "On the waitlist",
+      "birth_date_missing": "No date of birth yet"
     },
     "ageBands": {
       "under_13": "Under 13",
@@ -634,7 +635,8 @@
         "bio": "Bio",
         "avatar": "Avatar",
         "country": "Country",
-        "locale": "Language"
+        "locale": "Language",
+        "birth_date": "Date of birth"
       },
       "none": "None",
       "avatarOwn": "A picture or drawn avatar",
@@ -650,7 +652,8 @@
         "bio": "The bio the profile shows, at most 300 characters.",
         "avatar": "Removes the picture or drawn avatar. The profile shows the initials until the member picks a new one.",
         "country": "The country the account belongs to. Its age rule must allow the member’s age.",
-        "locale": "The language the app and emails use for the account. Only open languages are saved."
+        "locale": "The language the app and emails use for the account. Only open languages are saved.",
+        "birth_date": "Corrects the day and the month of the member’s date of birth. The year changes only through the age check, with proof. Staff never see the saved date; it stays in the audit log."
       },
       "confirm": {
         "handle": "Save username",
@@ -658,10 +661,11 @@
         "bio": "Save bio",
         "avatar": "Remove avatar",
         "country": "Save country",
-        "locale": "Save language"
+        "locale": "Save language",
+        "birth_date": "Save date of birth"
       },
       "done": "{{detail}} changed. The member has a notice with the reason.",
-      "birthYear": "The year of birth changes only through the age check, with proof.",
+      "birthYear": "Staff correct the day and the month of the date of birth here. The year changes only through the age check, with proof.",
       "failures": {
         "not_allowed": "This role can’t change member details.",
         "own_account": "Use Settings for your own account.",
@@ -677,8 +681,12 @@
         "under_country_age": "The member’s age is below that country’s rule.",
         "unknown_language": "That language isn’t open yet.",
         "refused": "That wasn’t saved. It breaks a name rule, or a field is missing.",
-        "unreachable": "We couldn’t reach our server. Check your connection and try again."
-      }
+        "unreachable": "We couldn’t reach our server. Check your connection and try again.",
+        "not_a_past_day": "Type a day in the past.",
+        "birth_year_fixed": "The year can’t change here. Only the age check changes it, with proof."
+      },
+      "birthDateHidden": "Hidden: staff see the age group only",
+      "birthDateNewValue": "Corrected date of birth"
     },
     "sections": {
       "about": "About the account",
@@ -1017,6 +1025,22 @@
         "retention_day_7": "Came back after 7 days (%)",
         "retention_day_30": "Came back after 30 days (%)"
       }
+    },
+    "search": {
+      "eyebrow": "Search",
+      "heading": "Searches that found nothing",
+      "intro": "Each search on the Search page counts once, by size only: never the words or who searched. Counted since the smart search went in.",
+      "none": "No searches counted yet",
+      "latest": "{{share}}% of searches this week found nothing ({{nothing}} of {{searches}})",
+      "columns": {
+        "week": "Week of",
+        "searches": "Searches",
+        "foundNothing": "Found nothing",
+        "share": "Share",
+        "correction": "Corrected spelling",
+        "filters": "Filters read from words"
+      },
+      "unreachable": "We couldn’t load the search numbers. Check your connection and try again."
     }
   },
   "classics": {
@@ -1244,7 +1268,7 @@
     "documentTitle": "Manual age checks",
     "eyebrow": "Users",
     "heading": "Manual age checks",
-    "intro": "People whose age check didn’t work and who asked for a person to check. Answer within 5 working days. You see the year of birth here only to decide; every request shown is logged. There is never a photo or a document.",
+    "intro": "People whose age check didn’t work and who asked for a person to check. Answer within 5 working days. You see the year of birth here only to decide; every request shown is logged. A proof of age is deleted when you decide, and after 30 days at the latest.",
     "notAllowed": "Only the owner, admins and moderators handle manual age checks.",
     "none": "No one is waiting for a manual age check.",
     "birth": "Year of birth",
@@ -1277,6 +1301,31 @@
       "not_allowed": "This role can’t do this.",
       "refused": "That didn’t work: the request may already be decided. Reload the page.",
       "unreachable": "We couldn’t reach the database. Try again in a moment."
+    },
+    "proof": {
+      "heading": "Proof of age",
+      "show": "Show the proof",
+      "routeOwn": "Sent by the member",
+      "routeGuardian": "Sent by a parent or guardian, who ticked that they are the parent or guardian",
+      "roles": {
+        "guardian_id": "Parent or guardian ID",
+        "birth_certificate": "Birth certificate"
+      },
+      "kinds": {
+        "passport": "Passport",
+        "id_card": "ID card",
+        "driving_licence": "Driving licence",
+        "birth_certificate": "Birth certificate",
+        "school_card": "School card with the date of birth"
+      },
+      "open": "Open full size (logged)",
+      "logged": "The audit log records every view. The link works for one minute.",
+      "deleteBy": "Deleted by {{date}} at the latest",
+      "deciding": "Deciding deletes the file. After 30 days the system deletes it anyway and moves the check to the top.",
+      "expired": "Proof deleted after 30 days, before anyone decided.",
+      "none": "No proof waiting.",
+      "loadFailed": "The proof couldn’t load. Try again in a moment.",
+      "openFailed": "The file couldn’t open. Try again in a moment."
     }
   },
   "teacherChecks": {
@@ -1369,7 +1418,7 @@
     "documentTitle": "Certificates · Staff",
     "eyebrow": "Schools",
     "heading": "Certificates",
-    "intro": "Find a certificate by its code to see what it says and revoke it if it was made in error or after a rule breach. You never see the real name a student printed. Revoking is in the audit log and the check page then says “revoked”.",
+    "intro": "Find a certificate by its code to see what it says and revoke it if it was made in error or after a rule breach. Certificates show only the pen name or @username. Revoking is in the audit log and the check page then says “revoked”.",
     "codeLabel": "Certificate code",
     "find": "Find",
     "none": "No certificate has this code.",
@@ -1403,8 +1452,6 @@
       "programme": "We couldn’t revoke it. Try again.",
       "empty": "We couldn’t revoke it. Try again.",
       "archived": "We couldn’t revoke it. Try again.",
-      "name_deleted": "We couldn’t revoke it. Try again.",
-      "name_length": "We couldn’t revoke it. Try again.",
       "unreachable": "We couldn’t revoke it. Try again."
     }
   },

@@ -53,6 +53,13 @@ export interface Brand {
   operatorName: string;
   /** The operator's postal address, for the legal texts' {{operatorAddress}} placeholder. */
   operatorAddress: string;
+  /**
+   * The app's App Store and Google Play pages, for the footer's store badges (NEWLOOK-2; Robert,
+   * 4 Dec 2026, 19:39 UTC). Empty until the apps are in the stores, and a badge shows only once its
+   * link is set, so nothing points to a store page that doesn't exist yet.
+   */
+  appStoreUrl: string;
+  googlePlayUrl: string;
 }
 
 /**
@@ -73,6 +80,8 @@ export interface BrandEnvironment {
   VITE_BRAND_COMPANY_SITE_URL?: string;
   VITE_BRAND_OPERATOR_NAME?: string;
   VITE_BRAND_OPERATOR_ADDRESS?: string;
+  VITE_BRAND_APP_STORE_URL?: string;
+  VITE_BRAND_GOOGLE_PLAY_URL?: string;
 }
 
 /**
@@ -101,6 +110,9 @@ export const brandDefaults: Readonly<Omit<Brand, 'siteUrl'>> = {
   companySiteUrl: 'https://themagiccoffin.com',
   operatorName: 'Robert Marian Stănescu',
   operatorAddress: 'Skogängsvägen 9b Lgh 1117 16349 Spånga, Stockholm, Sweden',
+  // No store pages yet: the apps arrive by March 2027 (Robert, 1 Dec 2026).
+  appStoreUrl: '',
+  googlePlayUrl: '',
 };
 
 /**
@@ -150,6 +162,11 @@ export function readBrand(environment: BrandEnvironment | undefined): Brand {
     operatorAddress: valueOrDefault(
       variables.VITE_BRAND_OPERATOR_ADDRESS,
       brandDefaults.operatorAddress,
+    ),
+    appStoreUrl: valueOrDefault(variables.VITE_BRAND_APP_STORE_URL, brandDefaults.appStoreUrl),
+    googlePlayUrl: valueOrDefault(
+      variables.VITE_BRAND_GOOGLE_PLAY_URL,
+      brandDefaults.googlePlayUrl,
     ),
   };
 }

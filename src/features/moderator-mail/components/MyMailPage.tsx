@@ -3,25 +3,26 @@
  * DSA art. 12: one place to reach the moderators; board ModMail in the liquid glass redesign,
  * bundle G8c; user stories bundle 10, board J22).
  *
- * Board J22: the trail "Settings / Moderator mail", the title and the lead with "Write to the
- * moderators" under them, the threads as rows straight on the page, then a note for people
- * without an account pointing to the public report form and Contact us. Signed-out visitors are
- * asked to log in.
+ * Board J22 (NEWLOOK-12b): inside Settings' frame (MailFrame, Privacy and safety open), the title
+ * with "Write to the moderators" beside it and the lead under them, the threads as rows in one box
+ * with an Open each, then a note for people without an account pointing to the public report form
+ * and Contact us. Signed-out visitors are asked to log in.
  * Who shows it: the router; My reports and Settings link here.
- * What it calls: useMyMail, MailThreadRows.
+ * What it calls: useMyMail, MailFrame, SettingsPageHead, MailThreadRows.
  */
 import { Trans } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
-import { PageContainer } from '@/components/ui/PageContainer';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
+import { SettingsPageHead } from '@/components/ui/SettingsPageHead';
 import { useSession } from '@/features/auth/hooks/useSession';
 
 import { useMyMail } from '../hooks/useMyMail';
 import { useMailTranslation } from '../registerMailTranslations';
 
-import { MailBreadcrumb } from './MailBreadcrumb';
+import { MailFrame } from './MailFrame';
 import { MailThreadRows } from './MailThreadRows';
 
 /**
@@ -33,32 +34,32 @@ function SignedInList() {
   const { t } = useMailTranslation();
   const mail = useMyMail(true);
   if (mail.isError) return <Notice tone="error">{t('list.loadFailed')}</Notice>;
-  if (mail.isPending) return null;
-  if (mail.data.length === 0) return <p className="m-0 text-ink-muted">{t('list.empty')}</p>;
+  if (mail.isPending) return <PagePlaceholder shape="people" isInsidePage />;
+  if (mail.data.length === 0) {
+    return (
+      <p className="m-0 rounded-card bg-surface px-6 py-4 text-ink-muted">{t('list.empty')}</p>
+    );
+  }
   return <MailThreadRows threads={mail.data} />;
 }
 
 /**
- * The title and lead, with "Write to the moderators" under them for a signed-in person.
+ * The title with "Write to the moderators" beside it for a signed-in person, and the lead.
  *
  * @param props.isSignedIn - true to show the button
  * @returns the header
  */
 function MailHeader({ isSignedIn }: { isSignedIn: boolean }) {
   const { t } = useMailTranslation();
+  const write = isSignedIn ? (
+    <Link to="/moderator-mail/new" className={buttonClassName({ variant: 'primary' })}>
+      {t('list.write')}
+    </Link>
+  ) : undefined;
   return (
-    <header className="flex max-w-[720px] flex-col gap-4">
-      <h1 className="page-title">{t('list.title')}</h1>
-      <p className="m-0 type-long leading-relaxed text-ink-muted">{t('list.intro')}</p>
-      {isSignedIn && (
-        <Link
-          to="/moderator-mail/new"
-          className={buttonClassName({ variant: 'primary' }, 'mt-2 w-fit')}
-        >
-          {t('list.write')}
-        </Link>
-      )}
-    </header>
+    <SettingsPageHead title={t('list.title')} action={write}>
+      <p className="m-0 type-meta text-ink-muted">{t('list.intro')}</p>
+    </SettingsPageHead>
   );
 }
 
@@ -93,9 +94,7 @@ export function MyMailPage() {
   const { userId, isKnown } = useSession();
   const isSignedIn = isKnown && userId !== null;
   return (
-    <PageContainer className="flex flex-col gap-8 pt-8 pb-16">
-      <title>{t('list.documentTitle')}</title>
-      {isSignedIn && <MailBreadcrumb />}
+    <MailFrame documentTitle={t('list.documentTitle')}>
       <MailHeader isSignedIn={isSignedIn} />
       {isKnown && userId === null && (
         <p className="m-0 text-ink-muted">
@@ -107,6 +106,6 @@ export function MyMailPage() {
       )}
       {isSignedIn && <SignedInList />}
       <NoAccountNote />
-    </PageContainer>
+    </MailFrame>
   );
 }

@@ -2,8 +2,9 @@
  * PublishPanel: the controls inside the editor's Publish dialog (story S1-E3-03; board D06, user
  * story 5.6, "Publish chapter").
  *
- * Board D06: under the heading "Chapter 16 · Epilogue: Spring"; a draft then shows "When to
- * publish" as Now | Later (SegmentedControl), the day and time on the writer's own clock when
+ * Board D06 (NEWLOOK-7b): under the heading "Publish chapter 4", "Between floors · 1,240 words ·
+ * Young Adult"; a draft then shows Now | Later as the small track (CompactSegments, "When to
+ * publish" its name for screen readers), the day and time on the writer's own clock when
  * Later (DateTimeField, as the DoD asks, not the board's two selects), "This is the last chapter",
  * "Tell followers" with how many hear (TellFollowersSwitch), what happens to the story when an
  * earlier chapter holds the mark, then the main button ("Publish chapter 16" or "Schedule chapter
@@ -22,8 +23,8 @@ import { useState } from 'react';
 
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
+import { CompactSegments } from '@/components/ui/CompactSegments';
 import { DateTimeField } from '@/components/ui/DateTimeField';
-import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { defaultScheduleFields, formatLocalDateTime, localTimeToInstant } from '@/lib/local-time';
 
 import type { ChapterLastState } from '../api/lastChapter';
@@ -51,8 +52,8 @@ export interface PublishPanelProps {
 }
 
 /**
- * "When to publish": the words on the left, Now | Later on the right (board D06). The words are
- * the group's name too, so a screen reader hears them once, from the legend.
+ * "When to publish" as Now | Later, the small segmented track at the dialog's left (board D06).
+ * The words stay the group's name for a screen reader; the board shows the track alone.
  */
 function WhenChoice({
   isLater,
@@ -67,15 +68,10 @@ function WhenChoice({
     { value: 'later', label: t('publish.later') },
   ] as const;
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <span aria-hidden="true" className="type-label text-ink-heading">
-        {t('publish.whenLabel')}
-      </span>
-      <SegmentedControl
+    <div className="self-start">
+      <CompactSegments<'now' | 'later'>
         legend={t('publish.whenLabel')}
-        isLegendVisible={false}
         name="chapter-publish-when"
-        columns={2}
         options={options}
         value={isLater ? 'later' : 'now'}
         onChange={(value) => onChange(value === 'later')}
@@ -177,23 +173,19 @@ function DraftControls(props: Omit<PublishPanelProps, 'state' | 'problem'>) {
           skippedHourNote={(time) => t('publish.skippedHourNote', { time })}
         />
       )}
-      {/* Board D06: a hairline above each switch row, as the Sheet's rows are split. */}
+      {/* Board D06: the switch rows sit on the dialog with no lines between them. */}
       {choices.canMark && lastState !== null && (
-        <div className="border-t border-border pt-4">
-          <LastChapterSwitch
-            isOn={choices.asLast}
-            onToggle={choices.toggleLast}
-            number={lastState.number}
-          />
-        </div>
-      )}
-      <div className="border-t border-border pt-4">
-        <TellFollowersSwitch
-          isOn={choices.tellFollowers}
-          onToggle={choices.toggleTell}
-          followerCount={props.followersToTell}
+        <LastChapterSwitch
+          isOn={choices.asLast}
+          onToggle={choices.toggleLast}
+          number={lastState.number}
         />
-      </div>
+      )}
+      <TellFollowersSwitch
+        isOn={choices.tellFollowers}
+        onToggle={choices.toggleTell}
+        followerCount={props.followersToTell}
+      />
       <MarkedBeforeLines lastState={lastState} asLast={choices.asLast} />
       <ButtonRow>
         <Button onClick={submit} disabled={isBusy}>

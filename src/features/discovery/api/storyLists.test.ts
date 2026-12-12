@@ -21,6 +21,7 @@ import {
   followsReadingLanguages,
   languageFilterFor,
   languagesFirstFor,
+  type ListRequest,
 } from './storyLists';
 
 describe('the language filter a list sends', () => {
@@ -120,5 +121,30 @@ describe('"Popular in" a country (MARKETS-2d)', () => {
       page_offset: 0,
     });
     expect(page.popularIn).toBeNull();
+  });
+});
+
+describe('the meaning of a search (SEARCH-2d)', () => {
+  /** Calls fetchStoryList and answers what went to browse_stories(). */
+  async function argumentsFor(request: ListRequest) {
+    const rpc = vi.fn().mockResolvedValue({ data: { total: 0, stories: [] }, error: null });
+    await fetchStoryList({ rpc } as unknown as AppSupabaseClient, request, {
+      pageSize: 21,
+      offset: 0,
+    });
+    return rpc.mock.calls[0]?.[1] as Record<string, unknown>;
+  }
+
+  it('sends the meaning with a search', async () => {
+    const sent = await argumentsFor({ ...plainList('search'), key: 'sea', queryMeaning: '[1,2]' });
+    expect(sent.query_meaning).toBe('[1,2]');
+  });
+
+  it('sends no meaning when there is none, or on any other list', async () => {
+    expect(await argumentsFor({ ...plainList('search'), key: 'sea' })).not.toHaveProperty(
+      'query_meaning',
+    );
+    const other = await argumentsFor({ ...plainList('updated'), queryMeaning: '[1,2]' });
+    expect(other).not.toHaveProperty('query_meaning');
   });
 });

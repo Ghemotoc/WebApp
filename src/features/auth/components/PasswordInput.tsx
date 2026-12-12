@@ -9,9 +9,9 @@
  * Who uses it: SignInForm, PasswordFields (sign-up) and NewPasswordForm.
  */
 import { useState, type InputHTMLAttributes } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/utils';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** A normal <input>'s attributes plus the label and an error. */
 interface PasswordInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
@@ -49,7 +49,7 @@ export function PasswordInput({
   className,
   ...inputProps
 }: PasswordInputProps) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const [isShown, setIsShown] = useState(false);
   const { hintId, errorId, describedBy } = describedByIds(id, hint, errorMessage);
 

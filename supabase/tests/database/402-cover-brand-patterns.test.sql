@@ -1,7 +1,7 @@
 -- Database tests for the brand page's three cover patterns (design books, covers part 2;
 -- Robert, 23 Nov 2026, and his pick of the writer's accent colour, 24 Nov 2026).
 -- What it proves: a drawn cover may use blushdots, skylines and goldgrid with palette colours
--- (allowed), and a design key the app can't draw is still refused (denied).
+-- (allowed; the twelve new-look colours since NEWLOOK-1b), and a design key the app can't draw is still refused (denied).
 -- Seed story …9000…01 belongs to adult_writer. Rolled back.
 begin;
 
@@ -11,7 +11,7 @@ select plan(5);
 
 select lives_ok(
   $$update public.stories set cover_kind = 'drawn', cover_design = 'blushdots',
-      cover_background = 'blush', cover_accent = 'plum'
+      cover_background = 'pink', cover_accent = 'ink'
     where id = '00000000-0000-4000-9000-000000000001'$$,
   'a drawn cover can use Blush dots'
 );
@@ -21,7 +21,7 @@ select lives_ok(
   'a drawn cover can use Sky lines'
 );
 select lives_ok(
-  $$update public.stories set cover_design = 'goldgrid', cover_background = 'gold', cover_accent = 'paper'
+  $$update public.stories set cover_design = 'goldgrid', cover_background = 'yellow', cover_accent = 'sky'
     where id = '00000000-0000-4000-9000-000000000001'$$,
   'a drawn cover can use Gold grid'
 );

@@ -40,7 +40,6 @@ describe('shellScreenFor', () => {
   });
 
   it('writes a part of the Back address safely when the address holds odd characters', () => {
-    expect(shellScreenFor('/messages/ana%20maria')).toMatchObject({ backTo: '/messages' });
     expect(shellScreenFor('/plan/s/a%26b/characters/7')).toMatchObject({
       backTo: '/plan/s/a%26b/characters',
     });

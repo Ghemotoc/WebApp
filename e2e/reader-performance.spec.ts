@@ -52,8 +52,9 @@ const FIRST_PARAGRAPH_BUDGET_MS = process.env.CI ? 2500 : FIRST_PARAGRAPH_GOAL_M
  * the notice under the top bar keeps its lines in account.json).
  * WIDE-1 (29 Nov 2026): the side panel took it to 1,300.4 KB. The side column and the Side panel
  * button now load only on windows wide enough to draw them (LazyReaderSideColumn,
- * LazySidePanelControl), and the Reading settings panel's texts load with the panel
- * (readingSettings.json; Aa's name and the panel's title stay in reading.json).
+ * LazySidePanelControl, gone since NEWLOOK-5b with the button), and the Reading settings
+ * panel's texts load with the panel (readingSettings.json; Aa's name and the panel's title stay
+ * in reading.json).
  * PREMIUM-2a (30 Nov 2026): the series line and routes took it to 1,301 KB. The Manage chapters
  * texts (5 KB) now load with those screens only (manageChapters.json,
  * src/features/writing/registerManageChaptersTranslations.ts).

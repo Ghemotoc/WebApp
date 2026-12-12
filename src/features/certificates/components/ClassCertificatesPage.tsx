@@ -5,8 +5,9 @@
  * What it shows: the class's section tabs, the results form for a new programme beside its
  * Preview (only while the class isn't archived), filled in from a class competition's confirmed
  * results when the Winner card opened the page (CLASS-POINTS part 3; story S1-E8-17), and every
- * certificate signed in the class, with each pupil's name, the programme, the result and the
- * code. Never a pupil's printed real name. Board G14 (bundle BOOKS-8, part 8c) sets the layout.
+ * certificate signed in the class, with each pupil's @username, the programme, the result and the
+ * code, then "Export with real names" (ClassCertificateExport): real names typed for printing only,
+ * never stored (CERT-1, canvas V55). Board G14 (bundle BOOKS-8, part 8c) sets the layout.
  * Who shows it: the router; the class's settings link here (ClassCertificatesCard). The database
  * lets in only whoever holds the class's settings power, and only the teacher signs.
  * What it calls: useSpace() and useSpaceMembers() from spaces, useClassCertificates() and
@@ -30,6 +31,7 @@ import { useClassCertificates } from '../hooks/useClassCertificates';
 import { defaultCertificateLook, type CertificateLook } from '../lib/certificateLook';
 import { useCertificatesTranslation } from '../registerCertificatesTranslations';
 
+import { ClassCertificateExport } from './ClassCertificateExport';
 import { ClassResultsForm, type ClassStudent } from './ClassResultsForm';
 import { CompetitionCertificatesForm } from './CompetitionCertificatesForm';
 
@@ -43,7 +45,10 @@ function SignedCertificates({ slug }: { slug: string }) {
   const { t } = useCertificatesTranslation();
   const read = useClassCertificates(slug);
   return (
-    <section aria-labelledby="signed-certificates-heading" className="flex flex-col gap-4">
+    <section
+      aria-labelledby="signed-certificates-heading"
+      className="flex flex-col gap-4 rounded-card bg-surface p-6"
+    >
       <h2 id="signed-certificates-heading" className="m-0 type-heading text-ink-heading">
         {t('class.issuedTitle')}
       </h2>
@@ -54,8 +59,9 @@ function SignedCertificates({ slug }: { slug: string }) {
       <ul className="m-0 flex list-none flex-col p-0">
         {(read.data ?? []).map((certificate) => (
           <li key={certificate.code} className="flex flex-col border-t border-hairline py-3">
+            {/* G14 V55: pupils by @username, never a real name (CERT-1). */}
             <span className="type-label break-words text-ink-heading">
-              {certificate.studentName}
+              @{certificate.studentHandle}
             </span>
             {/* "Revoked" first in red, then the result in bold, as words (CALM-9f). */}
             <MetaLine
@@ -71,6 +77,18 @@ function SignedCertificates({ slug }: { slug: string }) {
       </ul>
     </section>
   );
+}
+
+/**
+ * "Export with real names" for the class's certificates (G14 V55), once they have loaded.
+ *
+ * @param props.slug - the class's address
+ * @returns the card, or nothing
+ */
+function ExportWithRealNames({ slug }: { slug: string }) {
+  const read = useClassCertificates(slug);
+  if (read.data === undefined) return null;
+  return <ClassCertificateExport certificates={read.data} />;
 }
 
 /**
@@ -212,9 +230,9 @@ function ClassCertificatesBody({ slug, space }: { slug: string; space: Space | n
   }
   return (
     <>
-      <ClassSectionTabs slug={slug} isTeacher />
       <NewResults space={space} />
       <SignedCertificates slug={slug} />
+      <ExportWithRealNames slug={slug} />
     </>
   );
 }
@@ -230,12 +248,19 @@ export function ClassCertificatesPage() {
   const space = useSpace(spaceSlug);
   const name = space.data?.name ?? '';
   return (
-    <PageContainer className="flex max-w-[1280px] flex-col gap-8 pt-6 pb-12 md:gap-12 lg:gap-16 lg:pt-12 lg:pb-20">
+    <PageContainer className="flex flex-col gap-10 py-8">
       <title>{t('class.documentTitle', { name })}</title>
       <SpaceBreadcrumb space={{ slug: spaceSlug, name }} current={t('class.title')} />
-      <header className="flex flex-col gap-2">
-        <h1 className="m-0 page-title break-words">{t('class.title')}</h1>
-        <p className="m-0 max-w-[34em] type-body text-ink-muted">{t('class.pageIntro')}</p>
+      {/* The header of board G14: the title, the class, the lead line and the class's sections. */}
+      <header className="flex flex-col items-start gap-3">
+        <h1 className="m-0 type-display break-words text-ink-heading">{t('class.title')}</h1>
+        {name !== '' && <MetaLine facts={[{ text: name }]} />}
+        <p className="m-0 type-lead text-ink">{t('class.pageIntro')}</p>
+        {space.data?.viewer.membership === 'owner' && (
+          <div className="pt-2">
+            <ClassSectionTabs slug={spaceSlug} isTeacher />
+          </div>
+        )}
       </header>
       <ClassCertificatesBody slug={spaceSlug} space={space.data} />
     </PageContainer>

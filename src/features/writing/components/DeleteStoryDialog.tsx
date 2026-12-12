@@ -3,11 +3,11 @@
  * dialog in the middle of the screen (a sheet from the bottom on phones) that says what goes,
  * for how long Undo can bring it back, and asks for the title to be typed before it deletes.
  *
- * What it shows: the title as the heading with Close ×; one line ("It disappears from <site>
- * straight away: 6 chapters, its comments and its place in readers' bookshelves. For 30 days it
- * waits in Recently deleted on Writing, where Undo brings everything back. After that it is gone
- * for good."); "Type the title to delete it" with "Type <title>" under it; then "Delete the
- * story" and "Keep the story" on the left (design books item 8).
+ * What it shows: the title as the heading with Close ×; a body line ("The story is hidden at
+ * once and waits 30 days in Recently deleted, with Undo. After that it is deleted for good.");
+ * a meta line naming what goes with it ("3 published chapters, 1 draft and their comments and
+ * notes go with it."); "Type the title to delete it"; then "Keep the story" (the main button)
+ * and "Delete the story" (the red outline with a bin) on the left, in the board's order.
  * Rules: the story is hidden at once and purged after 30 days (S1-E3-05, content_purge_days);
  * the button stays pressable and, pressed before the title matches, says so beside the field
  * (design books item 9, useMissingField).
@@ -17,6 +17,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Notice } from '@/components/ui/Notice';
@@ -53,6 +54,30 @@ function typedTitleMatches(typed: string, title: string): boolean {
 }
 
 /**
+ * The meta line under the body: what goes with the story, counted from its live chapters
+ * (published ones, then drafts and scheduled ones together), joined the reader's own way
+ * ("3 published chapters, 1 draft and their comments and notes go with it").
+ *
+ * @returns the line in the interface language
+ */
+function useWhatGoesLine(story: MyStory): string {
+  const { t, i18n } = useTranslation('writing');
+  // Step 1: count the published chapters and the rest (drafts and scheduled chapters).
+  const published = story.chapters.filter((chapter) => chapter.status === 'published').length;
+  const unpublished = story.chapters.length - published;
+  // Step 2: name each count that isn't zero.
+  const parts: string[] = [];
+  if (published > 0) parts.push(t('deleteStory.goesPublished', { count: published }));
+  if (unpublished > 0) parts.push(t('deleteStory.goesDrafts', { count: unpublished }));
+  if (parts.length === 0) return t('deleteStory.goesNothing');
+  // Step 3: join them as "a, b and c" (en-GB has no comma before "and").
+  parts.push(t('deleteStory.goesComments'));
+  const listLocale = i18n.language === 'en' ? 'en-GB' : i18n.language;
+  const list = new Intl.ListFormat(listLocale, { type: 'conjunction' }).format(parts);
+  return t('deleteStory.goesWith', { list });
+}
+
+/**
  * Renders the dialog.
  *
  * @returns the sheet, or nothing while it is closed
@@ -62,6 +87,7 @@ export function DeleteStoryDialog(props: DeleteStoryDialogProps) {
   const { t } = useTranslation('writing');
   const [typed, setTyped] = useState('');
   const missing = useMissingField(!typedTitleMatches(typed, story.title), titleFieldId);
+  const whatGoes = useWhatGoesLine(story);
   return (
     <Sheet
       isOpen={isOpen}
@@ -70,13 +96,11 @@ export function DeleteStoryDialog(props: DeleteStoryDialogProps) {
       title={t('deleteStory.dialogTitle', { title: story.title })}
     >
       <div className="flex flex-col gap-4">
-        <p className="m-0 type-body text-ink">
-          {t('deleteStory.dialogBody', { count: story.chapters.length })}
-        </p>
+        <p className="m-0 type-body text-ink">{t('deleteStory.dialogBody')}</p>
+        <p className="m-0 type-meta text-ink-muted">{whatGoes}</p>
         <TextInput
           id={titleFieldId}
           label={t('deleteStory.typeTitle')}
-          hint={t('deleteStory.typeTitleHint', { title: story.title })}
           errorMessage={missing.isShown ? t('deleteStory.titleMismatch') : undefined}
           value={typed}
           autoComplete="off"
@@ -85,6 +109,9 @@ export function DeleteStoryDialog(props: DeleteStoryDialogProps) {
         />
         {hasFailed && <Notice tone="error">{t('deleteStory.failed')}</Notice>}
         <ButtonRow>
+          <Button variant="primary" onClick={onClose}>
+            {t('deleteStory.keep')}
+          </Button>
           <Button
             variant="destructive"
             disabled={isDeleting}
@@ -95,10 +122,8 @@ export function DeleteStoryDialog(props: DeleteStoryDialogProps) {
               onDelete();
             }}
           >
+            <ActionIcon name="bin" size={20} />
             {t('deleteStory.confirm')}
-          </Button>
-          <Button variant="secondary" onClick={onClose}>
-            {t('deleteStory.keep')}
           </Button>
         </ButtonRow>
       </div>

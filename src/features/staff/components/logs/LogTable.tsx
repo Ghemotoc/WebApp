@@ -50,7 +50,7 @@ export function LogTable({ caption, headings, rows, emptyNote }: LogTableProps) 
           {rows.map((row) => (
             <tr key={row.key} className="border-b border-border align-top">
               {row.cells.map((cell, index) => (
-                <td key={headings[index]} className="py-3 pr-4 [overflow-wrap:anywhere]">
+                <td key={headings[index]} className="py-3 pr-4 wrap-anywhere">
                   {cell}
                 </td>
               ))}
@@ -65,7 +65,7 @@ export function LogTable({ caption, headings, rows, emptyNote }: LogTableProps) 
               rows={row.cells.map((cell, index) => ({
                 label: headings[index] ?? '',
                 // Call names and routes have no spaces to wrap at, so they may break anywhere.
-                value: <span className="[overflow-wrap:anywhere]">{cell}</span>,
+                value: <span className="wrap-anywhere">{cell}</span>,
               }))}
             />
           </li>

@@ -13,8 +13,8 @@
  * Picture covers (bundle CALM-4, cover.style 'picture'): the writer's picture with the same paper
  * label as a drawn Label cover on top of it, holding the title and pen name; a Custom cover
  * ('custom', and every upload saved before CALM-4) is the picture alone.
- * Who uses it: StoryCard rows (ListedStoryCard, ProfileStories), StoryHeader, TeaserStoryCard
- * and WriterStoryCard. What it calls: useStoryCoverPicture.
+ * Who uses it: StoryCard rows (ListedStoryCard, ProfileStories), StoryHero, TeaserStoryCard
+ * and WriterStoryRow. What it calls: useStoryCoverPicture.
  */
 import type { CSSProperties, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -63,7 +63,7 @@ function CoverBox({ className, children }: { className?: string; children: React
 
 /**
  * The paper label over a Picture cover (CALM-4): the same label as a drawn Label cover, with the
- * title and pen name. The label is paper with dark ink, so it reads on any picture. Hidden from
+ * title alone (board Q01, NEWLOOK-1b re-check). The label is paper with dark ink, so it reads on any picture. Hidden from
  * screen readers, because the title is written beside every cover.
  *
  * @returns the label, or nothing when the cover is not a Picture cover
@@ -74,9 +74,6 @@ function PictureLabel({ story }: { story: StoryCoverArtProps['story'] }) {
   return (
     <span className="cover-label" aria-hidden="true" style={fit}>
       <span className="cover-words-title">{story.title}</span>
-      {story.writer !== undefined && (
-        <span className="cover-words-by">{story.writer.displayName}</span>
-      )}
     </span>
   );
 }

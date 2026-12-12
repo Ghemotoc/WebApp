@@ -25,7 +25,9 @@ test('the home page opens in Romanian with the CMS headline and the product name
   await page.goto('/');
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Scrie povești. Fii citit.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Citește mai mult. Scrie mai mult. Discută cu lumea.',
+  );
   await expect(page).toHaveTitle(brand.productName);
 });
 
@@ -66,5 +68,5 @@ test('an unknown address shows "page not found" in the reader’s language, not 
 
   // The interface opens in Romanian (decided 17 Oct 2026, 11:48); S1-E2-QA added this page.
   await expect(page).toHaveURL('/some/page/that/does/not/exist');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nu găsim pagina asta');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ai pierdut firul.');
 });

@@ -31,8 +31,9 @@ export interface ParagraphComments {
   /** Opens a thread (closing any other), or closes it with null. */
   setOpenPlace: (place: ParagraphPlace | null) => void;
   /**
-   * The side column's slot, where the thread opens from 1280 px, or null while it isn't drawn
-   * (narrower windows open the thread in the bottom sheet).
+   * The panel column's slot, where the thread opens from 1024 px (boards B03 and B18), or null
+   * while it isn't drawn (narrower windows, or Side panel set to Hidden, use the sheet or the
+   * pop-over).
    */
   sidePanel: HTMLElement | null;
   /**

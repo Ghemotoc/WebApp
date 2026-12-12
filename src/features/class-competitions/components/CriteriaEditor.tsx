@@ -190,7 +190,7 @@ function CriterionRow(props: { number: number; criterion: Criterion; onOpen: () 
   return (
     <div className="flex items-center justify-between gap-4 border-t border-border py-3">
       <div className="flex min-w-0 flex-col">
-        <span className="type-label text-ink-heading [overflow-wrap:anywhere]">
+        <span className="type-label text-ink-heading wrap-anywhere">
           {t('form.criterionSummary', { number, label: criterion.label })}
         </span>
         <span className="type-meta">

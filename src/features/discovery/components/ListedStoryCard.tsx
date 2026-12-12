@@ -14,6 +14,8 @@
  * story in one language gets no tag (Robert, 16 Nov 2026).
  * Who uses it: DiscoverShelf and StoryGrid.
  */
+import type { ReactNode } from 'react';
+
 import type { DrawnCoverChoice } from '@/components/covers/coverDesigns';
 import { InfoPill } from '@/components/ui/InfoPill';
 import { StoryCard } from '@/components/ui/StoryCard';
@@ -23,6 +25,7 @@ import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 import { languageOwnName } from '@/lib/language-names';
 
 import type { ListedStory } from '../api/storyLists';
+import { writerCredit } from '../lib/readCardLines';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
 /**
@@ -52,6 +55,52 @@ function LanguageTags({ languages }: { languages: ListedStory['languages'] }) {
   );
 }
 
+/** Which pills a card shows: every one, only the language tags, or none. */
+export type ListedCardPills = 'every' | 'languages' | 'none';
+
+/**
+ * The status, app-only, rank and language pills (the cards on pages not yet redrawn).
+ *
+ * @param props.story - the story
+ * @returns the pills
+ */
+function EveryPill({ story }: { story: ListedStory }) {
+  const { t } = useDiscoveryTranslation();
+  return (
+    <span className="flex flex-wrap gap-2">
+      {/* Robert, 6 Nov 2026: only "Ongoing" shows as a pill; "Completed" is a filter. */}
+      {story.completionStatus === 'ongoing' && (
+        <InfoPill tone="sage">{t('status.ongoing', { ns: 'writing' })}</InfoPill>
+      )}
+      {story.appOnly && <InfoPill tone="plum">{t('card.appOnly')}</InfoPill>}
+      {story.writer.rank !== null && <RankChip rank={story.writer.rank} />}
+      <LanguageTags languages={story.languages} />
+    </span>
+  );
+}
+
+/**
+ * The pills for the set asked for, or nothing, so a card without pills keeps no empty space.
+ *
+ * @param pillSet - which pills
+ * @param story - the story
+ * @returns the pills, or undefined
+ */
+function pillsFor(pillSet: ListedCardPills, story: ListedStory): ReactNode {
+  if (pillSet === 'every') return <EveryPill story={story} />;
+  // The list pages keep the writer's rank pill (IDEAS-3a, a decision that wins over board A05)
+  // and the language tags of a story in two or more languages; with neither, no pill row at all.
+  const hasRank = story.writer.rank !== null;
+  const hasLanguages = story.languages.length >= 2;
+  if (!hasRank && !hasLanguages) return undefined;
+  return (
+    <span className="flex flex-wrap gap-2">
+      {story.writer.rank !== null && <RankChip rank={story.writer.rank} />}
+      {hasLanguages && <LanguageTags languages={story.languages} />}
+    </span>
+  );
+}
+
 /**
  * Renders the card.
  *
@@ -59,43 +108,37 @@ function LanguageTags({ languages }: { languages: ListedStory['languages'] }) {
  * @param props.cover - the cover this list gives it
  * @param props.metaLine - the line under the title when the row wants its own (the follows row's
  *   "poppyverse · 2 hours ago", CALM-7c); the writer and the chapter count otherwise
+ * @param props.secondLine - a second line under it (board A04: "New chapter 22 · 5 hours ago")
+ * @param props.pillSet - 'every' (the default), 'languages' for the list pages (board A05) or
+ *   'none' for the Read page's rows (board A04)
+ * @param props.rank - the place on a ranked list, drawn before the title (board A05)
  * @returns the card, one link to the story page
  */
 export function ListedStoryCard(props: {
   story: ListedStory;
   cover: DrawnCoverChoice;
   metaLine?: string;
+  secondLine?: ReactNode;
+  pillSet?: ListedCardPills;
+  rank?: number;
 }) {
   const { story, cover } = props;
   const { t } = useDiscoveryTranslation();
-  // "Ion Creangă · Translated by Ana Vlad": only a translated classic has a second credit.
-  const writerLine =
-    story.translatorName === null
-      ? story.writer.displayName
-      : t('card.writerAndTranslator', {
-          writer: story.writer.displayName,
-          translator: story.translatorName,
-        });
+  const writerLine = writerCredit(story, t);
+  // Boards A04 and A05 draw no pills (NEWLOOK-4): Read's rows turn them off and the list pages
+  // keep only the language tags, the one fact the card has no words for.
+  const pillSet = props.pillSet ?? 'every';
   return (
     <StoryCard
       title={story.title}
       language={story.languageCode}
       metaLine={props.metaLine ?? t('card.meta', { writer: writerLine, count: story.chapterCount })}
+      secondLine={props.secondLine}
       cover={cover}
-      coverPenName={story.writer.displayName}
       href={`/s/${story.slug}`}
       wrapCover={(drawn) => <StoryCoverArt story={story} drawn={drawn} className="w-full" />}
-      pill={
-        <span className="flex flex-wrap gap-2">
-          {/* Robert, 6 Nov 2026: only "Ongoing" shows as a pill; "Completed" is a filter. */}
-          {story.completionStatus === 'ongoing' && (
-            <InfoPill tone="sage">{t('status.ongoing', { ns: 'writing' })}</InfoPill>
-          )}
-          {story.appOnly && <InfoPill tone="plum">{t('card.appOnly')}</InfoPill>}
-          {story.writer.rank !== null && <RankChip rank={story.writer.rank} />}
-          <LanguageTags languages={story.languages} />
-        </span>
-      }
+      rank={props.rank}
+      pill={pillsFor(pillSet, story)}
     />
   );
 }

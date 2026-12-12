@@ -8,7 +8,7 @@
  * it works, and opens /class/<code> (the invite, board G02) when it does. A code that is unknown or
  * has ended is said under the field and the field keeps what was typed (user story 8.1). Case and
  * dashes don't matter: the database reads the code that way (class_invite_row()).
- * BOOKS-8 (board G01): the button runs the width of the page's column, as drawn.
+ * Board G01 (NEWLOOK-10): the field and the button run the width of the "Find the class" card.
  * What it calls: fetchClassInvitePreview() → class_invite_preview().
  */
 import { type FormEvent, useState } from 'react';
@@ -88,8 +88,8 @@ export function ClassCodeForm() {
   }
 
   return (
-    <form className="flex flex-col gap-6" onSubmit={submit} noValidate>
-      <div className="w-full max-w-[480px]">
+    <form className="flex flex-col gap-5" onSubmit={submit} noValidate>
+      <div className="w-full">
         <TextInput
           id="class-code"
           label={t('joinClass.code')}

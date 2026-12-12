@@ -28,6 +28,7 @@ import { Notice } from '@/components/ui/Notice';
 import { FreeLimitNotice } from '@/features/premium/components/FreeLimitNotice';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { StoryCast } from '../api/characters';
 import { useStoryCast } from '../hooks/useStoryCast';
@@ -42,7 +43,7 @@ import { AtlasFrame } from './AtlasFrame';
 import { CastList } from './CastList';
 import { CharacterSheet } from './CharacterSheet';
 import { NewCharacterButton } from './NewCharacterButton';
-import { SeriesListTools } from './SeriesListTools';
+import { SeriesListNote, SeriesListTools } from './SeriesListTools';
 
 /** The open character's sheet, or a plain line when the address names no character. */
 function OpenCharacter({
@@ -81,15 +82,17 @@ function OpenCharacter({
   );
 }
 
-/** The right-hand place before a character is chosen: a quiet icon and a plain line. */
+/**
+ * The right-hand place before a character is chosen (board E22): a dashed box with a person, what
+ * to do, and where New character is.
+ */
 function ChooseCharacter() {
   const { t } = useAtlasTranslation();
   return (
-    <div className="flex min-h-80 flex-col items-center justify-center gap-3 text-center">
-      <span className="inline-flex size-12 items-center justify-center rounded-full bg-tint text-ink-heading">
-        <ActionIcon name="people" size={20} />
-      </span>
-      <p className="m-0 type-body text-ink-muted">{t('characters.choose')}</p>
+    <div className="flex min-h-130 flex-col items-center justify-center gap-2 rounded-card border border-dashed border-control-border p-6 text-center">
+      <ActionIcon name="person" size={24} />
+      <p className="m-0 type-label font-semibold text-ink-heading">{t('characters.choose')}</p>
+      <p className="m-0 type-meta">{t('characters.chooseNote')}</p>
     </div>
   );
 }
@@ -100,7 +103,7 @@ function BackToCast({ slug }: { slug: string }) {
   return (
     <Link
       to={`/plan/s/${slug}/characters`}
-      className={`${buttonClassName({ variant: 'text' })} self-start lg:hidden`}
+      className={`${buttonClassName({ variant: 'text' })} self-start min-[1024px]:hidden`}
     >
       <NavIcon name="back" size={16} />
       {t('characters.backToCast')}
@@ -125,7 +128,6 @@ function CastColumn({
 }) {
   const { t } = useAtlasTranslation();
   const [filter, setFilter] = useState('');
-  const isOpen = characterId !== undefined;
   const shown = filterBySeries(cast.characters, seriesFilter);
   return (
     <>
@@ -140,7 +142,6 @@ function CastColumn({
           filter={filter}
           onFilterChange={setFilter}
           openCharacterId={characterId}
-          showsFilter={!isOpen}
           showsSeriesLabels={cast.series !== null}
         />
       )}
@@ -149,10 +150,10 @@ function CastColumn({
 }
 
 /**
- * The cast: the list on the left and the sheet (or "Choose a character…") on the right. Under
- * 768 px with no character open the list stands alone; under 1024 px an open sheet stands alone
- * with "Characters" to go back (stories 6.3 and 6.4). Beside an open sheet the list is a narrow
- * 260 px column without the filter, as board E23 draws it.
+ * The cast: the list on the left and the sheet (or "Choose a character…") on the right, the list
+ * 220 px wide from 1024 px and 300 px from 1280 px (kit .charsplit, boards E22 and E23). Under
+ * 1024 px with no character open the list stands alone; an open sheet stands alone with
+ * "Characters" to go back (stories 6.3 and 6.4).
  */
 function CastBody({
   slug,
@@ -166,16 +167,11 @@ function CastBody({
   const isOpen = characterId !== undefined;
   const [seriesFilter, setSeriesFilter] = useState<SeriesFilter>('all');
   return (
-    <div
-      className={
-        isOpen
-          ? 'grid items-start gap-8 lg:grid-cols-[260px_minmax(0,1fr)]'
-          : 'grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]'
-      }
-    >
-      {/* A book in a series: the filter and its count line across the page (board E42). */}
+    <div className="grid items-start gap-6 min-[1024px]:grid-cols-[220px_minmax(0,1fr)] min-[1280px]:grid-cols-[300px_minmax(0,1fr)] min-[1280px]:gap-8">
+      {/* A book in a series: the filter and its count line across the page, and its note under the
+          list (board E42). */}
       {cast.series !== null && !isOpen && (
-        <div className="min-w-0 md:col-span-2">
+        <div className="min-w-0 min-[1024px]:col-span-2">
           <SeriesListTools
             kind="characters"
             seriesName={cast.series.name}
@@ -187,7 +183,9 @@ function CastBody({
       )}
       <div
         className={
-          isOpen ? 'hidden min-w-0 lg:flex lg:flex-col lg:gap-4' : 'flex min-w-0 flex-col gap-4'
+          isOpen
+            ? 'hidden min-w-0 min-[1024px]:flex min-[1024px]:flex-col min-[1024px]:gap-4'
+            : 'flex min-w-0 flex-col gap-4'
         }
       >
         <CastColumn slug={slug} cast={cast} characterId={characterId} seriesFilter={seriesFilter} />
@@ -199,10 +197,15 @@ function CastBody({
         </div>
       ) : (
         cast.characters.length > 0 && (
-          <div className="hidden min-w-0 md:block">
+          <div className="hidden min-w-0 min-[1024px]:block">
             <ChooseCharacter />
           </div>
         )
+      )}
+      {cast.series !== null && !isOpen && cast.characters.length > 0 && (
+        <div className="min-w-0 min-[1024px]:col-span-2">
+          <SeriesListNote kind="characters" seriesName={cast.series.name} />
+        </div>
       )}
     </div>
   );
@@ -243,7 +246,7 @@ export function CharactersPage() {
   const { stories } = useMyStories();
   const story = stories.find((candidate) => candidate.slug === storySlug);
 
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder shape="people" />;
   return (
     <AtlasFrame
       slug={storySlug}

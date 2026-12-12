@@ -100,12 +100,23 @@ test.describe('offline banner (S1-E1-05)', () => {
     test(`axe: the offline banner at ${width} px`, async ({ page, context }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/legal/terms');
+      // Wait for the page to load before going offline: a page cut off half-way keeps its loading
+      // placeholder, whose shimmer runs on and never settles.
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await context.setOffline(true);
       await expect(page.getByRole('status').filter({ hasText: /Nu ești conectat/ })).toBeVisible();
       // The page is already loaded, so axe can check it with the banner showing. First let every
       // entrance animation finish: axe measures colours as they are, and a fading line reads paler.
+      // An endless animation (a placeholder's shimmer) never finishes, so it is left out here and
+      // stopped by reduce motion below.
       await page.waitForFunction(() =>
-        document.getAnimations().every((animation) => animation.playState !== 'running'),
+        document
+          .getAnimations()
+          .every(
+            (animation) =>
+              animation.playState !== 'running' ||
+              animation.effect?.getTiming().iterations === Infinity,
+          ),
       );
       // Reduce motion ends every animation at once, so axe measures the colours the screen
       // settles on, not a fade half-way through (as in e2e/support/accessibility.ts; FINAL-1).

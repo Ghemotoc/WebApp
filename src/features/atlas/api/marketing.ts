@@ -156,3 +156,36 @@ export async function deleteMarketingDetail(
   });
   checkedAnswer(answer, 'delete the marketing detail');
 }
+
+/** The longest blurb a story page takes (stories_blurb_length in the stories migration). */
+export const storyPageBlurbLength = 500;
+
+/** What "Use on the story page" can answer. */
+export type StoryPageBlurbOutcome = 'ok' | 'not_active' | 'not_found';
+
+/**
+ * Copies the back-cover blurb to the story page (board E32, NEWLOOK-8b: "Use on the story page
+ * copies the blurb there in one press"). update_my_story() keeps every other setting as it is
+ * when `changes` holds only the blurb.
+ *
+ * @param client - the shared Supabase client
+ * @param slug - the story's public address
+ * @param blurb - the back-cover blurb, at most storyPageBlurbLength characters
+ * @returns 'ok', or 'not_active' / 'not_found' when the database refuses the writer or the story
+ * Errors: throws when the blurb is too long for the story page or the database can't be reached.
+ */
+export async function copyBlurbToStoryPage(
+  client: AppSupabaseClient,
+  slug: string,
+  blurb: string,
+): Promise<StoryPageBlurbOutcome> {
+  const { data, error } = await client.rpc('update_my_story', {
+    story_slug: slug,
+    changes: { blurb },
+  });
+  if (error !== null)
+    throw new Error(`Could not copy the blurb to the story page: ${error.message}`);
+  const outcome = (data as { outcome?: string } | null)?.outcome;
+  if (outcome === 'ok' || outcome === 'not_active' || outcome === 'not_found') return outcome;
+  throw new Error(`Unexpected answer when copying the blurb: ${JSON.stringify(data)}`);
+}

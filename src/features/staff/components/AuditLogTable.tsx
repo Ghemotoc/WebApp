@@ -164,7 +164,7 @@ export function AuditLogTable({ entries }: { entries: AuditLogEntry[] }) {
           {entries.map((entry) => (
             <tr key={entry.id} className="border-b border-border align-top">
               {cellsOf(entry).map((cell, index) => (
-                <td key={headings[index]} className="py-3 pr-4 [overflow-wrap:anywhere]">
+                <td key={headings[index]} className="py-3 pr-4 wrap-anywhere">
                   {cell}
                 </td>
               ))}
@@ -179,7 +179,7 @@ export function AuditLogTable({ entries }: { entries: AuditLogEntry[] }) {
               rows={cellsOf(entry).map((cell, index) => ({
                 label: headings[index] ?? '',
                 // Action names and JSON have no spaces to wrap at, so they may break anywhere.
-                value: <div className="[overflow-wrap:anywhere]">{cell}</div>,
+                value: <div className="wrap-anywhere">{cell}</div>,
               }))}
             />
           </li>

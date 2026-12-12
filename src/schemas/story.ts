@@ -18,8 +18,8 @@ import {
 import { MAXIMUM_TAG_LENGTH, MAXIMUM_TAGS, normaliseTag } from '@/features/writing/lib/tags';
 import type { Database } from '@/lib/database.types';
 
-/** The title's limits (board 4.2: maxlength 120). */
-export const MAXIMUM_TITLE_LENGTH = 120;
+/** The title's limit: 200 characters with spaces, as on Amazon KDP (Robert, 11 Dec 2026, TITLES-1; board 4.2 said 120). */
+export const MAXIMUM_TITLE_LENGTH = 200;
 
 /** The blurb's limit (board 4.2: "of 500 characters"). */
 export const MAXIMUM_BLURB_LENGTH = 500;
@@ -33,8 +33,8 @@ export const storyCoverSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('upload'), tallPath: z.string().min(1).max(200) }),
   z.object({
     kind: z.literal('drawn'),
-    // Only what a writer can pick: the classic covers' colours and backdrops are the classics
-    // account's (Robert, 26 Nov 2026), and the database refuses them on anyone else's story.
+    // Only what a writer can pick: the twelve new-look colours and their designs (NEWLOOK-1b).
+    // The colours from before the new look are refused here and by the database.
     design: z.enum(writerCoverDesignKeys),
     background: z.enum(writerColourKeys as [CoverColourKey, ...CoverColourKey[]]),
     accent: z.enum(writerColourKeys as [CoverColourKey, ...CoverColourKey[]]),
@@ -202,8 +202,20 @@ const newStoryShape = z.object({
   ...storyLabelsShape,
 });
 
-/** The new story form's answers, with the label rules (S1-E3-06). */
-export const newStorySchema = newStoryShape.superRefine(labelRules);
+/**
+ * The new story form's answers, with the label rules (S1-E3-06). A new story needs a blurb
+ * (NEWLOOK-7a, board D02: "Write a blurb to go on: one or two sentences"); story settings keeps
+ * it optional, so a story saved before can still change its other settings.
+ */
+export const newStorySchema = newStoryShape
+  .extend({
+    blurb: z
+      .string()
+      .trim()
+      .min(1, 'errors.blurbMissing')
+      .max(MAXIMUM_BLURB_LENGTH, 'errors.blurbTooLong'),
+  })
+  .superRefine(labelRules);
 
 /** The checked answers. */
 export type NewStoryInput = z.infer<typeof newStorySchema>;

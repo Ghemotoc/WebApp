@@ -1,36 +1,33 @@
 /**
- * DiscoverPage: Read, screen 3.1 at /discover (stories S1-E5-01 and S1-E5-12; since CALM-7c the
- * simplified board New-Read, page template "shelf page").
+ * DiscoverPage: Read, screen 3.1 at /discover (stories S1-E5-01 and S1-E5-12; redrawn in
+ * NEWLOOK-4 to board A04 of the website new look, approved by Robert on 4 Dec 2026, 19:39 UTC).
  *
  * Who shows it: the router, at /discover; the top bar's and the tab bar's "Read".
- * What it shows, top to bottom:
- * - ReadHeader: the title "Read", the meta line (the date and, for someone signed in, the
- *   greeting and how many stories by writers they follow were updated this week) and the line
- *   with "How ranking works" (the terms' ranking section, DSA art. 27; S1-E5-03);
- * - Featured this week (S1-E5-10) as the page's one glass hero, when staff picked stories this
- *   reader may see;
+ * Layout (kit `.hm`): two columns from 1200 px, the rows on the left and a 400 px side column
+ * 48 px to the right (ReadSideColumn: the Writing card, Continue reading, Writers to follow this
+ * week); under 1200 px the side column follows the rows. The main column, 40 px between parts:
+ * - ReadHeader ("Read · Friday 20 November", "Stories, poems, plays and essays." and the lead line
+ *   with the classics count and "How ranking works", DSA art. 27; S1-E5-03), 24 px above
+ * - Featured this week (S1-E5-10): the sky block with "1 of 3" and its arrows, when staff picked
+ *   stories this reader may see;
  * - the rows in the order of the public setting discover_shelves (S1-E5-03, Q46: changed
- *   without a release). Since LOOK-4b (Robert, 6 Nov 2026, D5) it holds the board's five: New from
- *   writers you follow (signed in), Popular, New and rising, Public-domain classics and Writers to
- *   follow this week (S1-E5-11). The other words (picked, shared, new, completed, updated,
- *   categories) still work if staff put them back. Rows have a plain heading, no eyebrow (CALM-7c);
- * - for a member (user story 1.4, board A04): the writers' box beside the featured story
- *   (ReadWritersBox, New and rising writers), then the row of cards "For Lia" (ReadSideColumn:
- *   Continue reading, the latest draft and "Start a new story"), then the rows the full width.
- *   For a member the writers move from the rows into the box, so they show once.
+ *   without a release). Board A04's order is New from writers you follow (signed in), Popular
+ *   (with "Popular in" in its heading row), Classics, New and rising writers (three cards,
+ *   RisingWritersCards) and one row per genre. The other words (picked, shared, new, completed,
+ *   updated, rising) still work if staff put them back;
+ * - "That's every shelf", with a link to Search.
  * Every row is one line of at most 20 with "View" (CLAUDE.md rule 20), and the database leaves out
  * what this reader may not see: ratings above their age (rule 18), writers either side of a block,
  * drafts and moderated stories. Nothing is chosen from what the reader has read (no personalised
- * feed in Stage 1; S1-E5-09's legal note); the cards show only the member's own places and
- * drafts. Popular ranks by totals only (reads, likes, comments; never downvotes), the same for
- * everyone. The wide ad slot sits after the first row (S1-E12-01; board), then, for a member with
- * "Suggestions from reading" on, "Because you read" (BecauseYouReadShelf, S1-E15-06). A second
- * wide banner sits lower down between two rows: between the first two genre rows, or after the
- * third row (board A04; lib/secondAdPlace.ts). Staff book and switch both in Sponsors › Placements.
- * What it calls: ReadHeader, FeaturedBand, ReadWritersBox, ReadSideColumn, DiscoverShelf (useStoryShelf →
- * browse_stories()), PopularShelf and RisingWritersShelf.
+ * feed in Stage 1; S1-E5-09's legal note), except "Because you read" for a member with
+ * "Suggestions from reading" on (S1-E15-06), right after the first row. Popular ranks by totals
+ * only (reads, likes, comments; never downvotes), the same for everyone. The wide banner sits
+ * after the first row and "Because you read" (S1-E12-01), the second after the third row
+ * (lib/secondAdPlace.ts). Staff book and switch both in Sponsors › Placements.
+ * What it calls: ReadHeader, FeaturedBand, ReadSideColumn, DiscoverShelf (useStoryShelf →
+ * browse_stories()), PopularShelf, RisingWritersCards and BecauseYouReadShelf.
  */
-import { Fragment } from 'react';
+import { Fragment, type MouseEvent } from 'react';
 import { Link } from 'react-router';
 
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -42,10 +39,11 @@ import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { usePublicSettings } from '@/features/flags/hooks/usePublicSettings';
 import { BecauseYouReadShelf } from '@/features/suggestions/components/BecauseYouReadShelf';
+import { HintSlot } from '@/features/tips/components/HintSlot';
+import { useStopHint } from '@/features/tips/hooks/useStopHint';
 import { useStoryCategories } from '@/features/writing/hooks/useStoryCategories';
 
 import { everyLanguage, type ListKind } from '../api/storyLists';
-import { useFeaturedStories } from '../hooks/useFeaturedStories';
 import { useStoryShelf } from '../hooks/useStoryShelf';
 import { discoverListKinds, plainList } from '../lib/listAddresses';
 import { secondAdPlace } from '../lib/secondAdPlace';
@@ -56,14 +54,13 @@ import { FeaturedBand } from './FeaturedBand';
 import { PopularShelf } from './PopularShelf';
 import { ReadHeader } from './ReadHeader';
 import { ReadSideColumn } from './ReadSideColumn';
-import { ReadWritersBox } from './ReadWritersBox';
-import { RisingWritersShelf } from './RisingWritersShelf';
+import { RisingWritersCards } from './RisingWritersCards';
 
 /**
  * The decided shelf order, used until the setting arrives or if it can't be read (S1-E5-03;
- * the board's five since LOOK-4b, D5). "categories" would stand for one shelf per category.
+ * board A04's order since NEWLOOK-4). "categories" stands for one shelf per category.
  */
-const defaultShelfOrder = ['following', 'popular', 'rising', 'classics', 'writers'] as const;
+const defaultShelfOrder = ['following', 'popular', 'classics', 'writers', 'categories'] as const;
 
 /**
  * Turns one word of the setting into a list, if it names one.
@@ -76,9 +73,9 @@ function shelfKindFrom(word: string): ListKind | null {
 }
 
 /**
- * Whether a word of the setting can draw anything for this reader: "categories" and known lists
- * can; the follows shelf and "Picked for you" only for someone signed in; "writers" only for a
- * visitor (a member has them in the writers' box); an unknown word never. Used so the ad slot follows the first shelf the reader can actually get, not an
+ * Whether a word of the setting can draw anything for this reader: "categories", "writers" and
+ * known lists can; the follows shelf and "Picked for you" only for someone signed in; an unknown
+ * word never. Used so the ad slot follows the first shelf the reader can actually get, not an
  * empty place (a visitor's ad sat straight under the heading before).
  *
  * @param word - from discover_shelves
@@ -86,71 +83,61 @@ function shelfKindFrom(word: string): ListKind | null {
  * @returns true when the word may draw a shelf
  */
 function shelfCanShow(word: string, isSignedIn: boolean): boolean {
-  if (word === 'categories') return true;
-  // CALM-7c: a member meets these writers in the writers' box beside the featured story, so the row is for visitors only.
-  if (word === 'writers') return !isSignedIn;
+  if (word === 'categories' || word === 'writers') return true;
   const kind = shelfKindFrom(word);
   if (kind === null) return false;
   return isSignedIn || (kind !== 'following' && kind !== 'picked');
 }
 
 /**
- * One shelf per category, in the categories table's order; with hasAdBetween, the page's second
- * banner sits between the first two (board A04: between Mystery and Poetry).
+ * One shelf per category, in the categories table's order (board A04: Mystery, Poetry and so on).
  *
- * @param props.hasAdBetween - whether the second banner goes after the first genre row
  * @returns the genre rows
  */
-function GenreShelves({ hasAdBetween }: { hasAdBetween: boolean }) {
+function GenreShelves() {
   const { t } = useDiscoveryTranslation();
   const { categories } = useStoryCategories();
-  return categories.map((category, index) => (
-    <Fragment key={category.slug}>
-      <DiscoverShelf
-        title={t(`categories.${category.slug}`, { ns: 'writing' })}
-        request={plainList('category', category.slug)}
-      />
-      {hasAdBetween && index === 0 && categories.length > 1 && (
-        <GenreRowAd categorySlug={category.slug} />
-      )}
-    </Fragment>
-  ));
+  const stopHint = useStopHint('read_genres');
+  /**
+   * Opening a genre's list stops the tip for new members above the shelves (board A16, H1).
+   *
+   * @param event - a click anywhere in the genre shelves
+   */
+  function noteGenreOpened(event: MouseEvent<HTMLDivElement>) {
+    if (event.target instanceof Element && event.target.closest('a[href*="/discover/"]') !== null) {
+      stopHint();
+    }
+  }
+  return (
+    // A group the hint can point at; Read has no genre chips (Robert, 20 Nov 2026), so the hint
+    // sits above the genre shelves (docs/board-fixes.md, A16).
+    <div id="read-genre-shelves" className="flex flex-col gap-10" onClickCapture={noteGenreOpened}>
+      <HintSlot hintKey="read_genres" controlId="read-genre-shelves" />
+      {categories.map((category) => (
+        <DiscoverShelf
+          key={category.slug}
+          title={t(`categories.${category.slug}`, { ns: 'writing' })}
+          request={plainList('category', category.slug)}
+          cardLines="writer"
+        />
+      ))}
+    </div>
+  );
 }
 
 /**
- * The second banner after the first genre row, drawn only once that row has stories.
- *
- * @param props.categorySlug - the first genre
- * @returns the slot, or nothing while the row loads or when it is empty
- */
-function GenreRowAd({ categorySlug }: { categorySlug: string }) {
-  const { shelf } = useStoryShelf(plainList('category', categorySlug));
-  if (shelf === null || shelf.stories.length === 0) return null;
-  return <PageAdSlot pageKey="discover" position={2} />;
-}
-
-/**
- * One shelf of the setting: a list, or one shelf per category.
+ * One shelf of the setting: a list, the writers' cards, or one shelf per category.
  *
  * @param props.word - one word of discover_shelves
  * @param props.isSignedIn - the follows shelf is only for someone signed in
- * @param props.hasAdBetweenGenres - whether the second banner goes between the genre rows
  * @returns the shelf or shelves, or nothing
  */
-function ShelfFromSetting({
-  word,
-  isSignedIn,
-  hasAdBetweenGenres = false,
-}: {
-  word: string;
-  isSignedIn: boolean;
-  hasAdBetweenGenres?: boolean;
-}) {
+function ShelfFromSetting({ word, isSignedIn }: { word: string; isSignedIn: boolean }) {
   const { t } = useDiscoveryTranslation();
   // Step 1: "categories" is one shelf per category.
-  if (word === 'categories') return <GenreShelves hasAdBetween={hasAdBetweenGenres} />;
-  // Step 2: "writers" is Writers to follow this week (S1-E5-11), a shelf of people, not stories.
-  if (word === 'writers') return <RisingWritersShelf />;
+  if (word === 'categories') return <GenreShelves />;
+  // Step 2: "writers" is New and rising writers (S1-E5-11): three writer cards (board A04).
+  if (word === 'writers') return <RisingWritersCards />;
   // Step 3: any other word is a list; an unknown word (a typo in the setting) shows nothing.
   const kind = shelfKindFrom(word);
   if (kind === null) return null;
@@ -162,7 +149,7 @@ function ShelfFromSetting({
     <DiscoverShelf
       title={t(`lists.${kind}`)}
       request={plainList(kind)}
-      isFollowingRow={kind === 'following'}
+      cardLines={kind === 'following' ? 'following' : 'writer'}
     />
   );
 }
@@ -184,18 +171,71 @@ function FirstShelfAd({ word }: { word: string }) {
 }
 
 /**
- * The second wide banner, after a row lower down (board A04; lib/secondAdPlace.ts), drawn only
- * once that row has stories, so the two banners never end up next to each other above empty rows.
- * It reads the same cached list as the row (Popular without its country), so it asks for nothing
- * new.
+ * The second wide banner, after the third row (board A04; lib/secondAdPlace.ts). It waits until
+ * the two rows between the banners (the second and the third) have loaded, and shows only when
+ * at least one of them has stories, so the two banners are never next to each other. An empty
+ * row (Classics for a reader whose languages have none) hides itself, so the banner then follows
+ * the row before it. It reads the same cached lists as the rows, so it asks for nothing new.
  *
- * @param props.word - the word of discover_shelves the banner follows
- * @returns the slot, or nothing while the row loads or when it is empty
+ * @param props.wordsBetween - the words of the second and third rows of discover_shelves
+ * @returns the slot, or nothing while those rows load or when both are empty
  */
-function LowerRowAd({ word }: { word: string }) {
-  const { shelf } = useStoryShelf(plainList(shelfKindFrom(word) ?? 'updated'));
-  if (shelf === null || shelf.stories.length === 0) return null;
+function LowerRowAd({ wordsBetween }: { wordsBetween: readonly [string, string] }) {
+  const second = useStoryShelf(plainList(shelfKindFrom(wordsBetween[0]) ?? 'updated'));
+  const third = useStoryShelf(plainList(shelfKindFrom(wordsBetween[1]) ?? 'updated'));
+  if (second.shelf === null || third.shelf === null) return null;
+  const storiesBetween = second.shelf.stories.length + third.shelf.stories.length;
+  if (storiesBetween === 0) return null;
   return <PageAdSlot pageKey="discover" position={2} />;
+}
+
+/**
+ * The end of the rows (kit `.endmark`): "That's every shelf", then where to find more.
+ *
+ * @returns the mark
+ */
+function EveryShelfMark() {
+  const { t } = useDiscoveryTranslation();
+  return (
+    <div className="flex flex-col items-center gap-2 py-6 text-center">
+      <p className="m-0 type-label font-semibold text-ink-heading">{t('discover.everyShelf')}</p>
+      <p className="m-0 type-meta text-ink-muted">
+        {t('discover.everyShelfMore')}{' '}
+        <Link to="/search" className="font-semibold text-link underline underline-offset-[3px]">
+          {t('discover.everyShelfLink')}
+        </Link>
+      </p>
+    </div>
+  );
+}
+
+/**
+ * The rows in order, with the page's two wide banners among them and the end mark after them.
+ *
+ * @param props.words - the words of discover_shelves this reader can get, in order
+ * @param props.isSignedIn - whether someone is signed in
+ * @returns the rows
+ */
+function ShelfRows({ words, isSignedIn }: { words: string[]; isSignedIn: boolean }) {
+  // Board A04: the second banner sits after the third row (lib/secondAdPlace.ts).
+  const secondAd = secondAdPlace(words);
+  return (
+    <div className="flex flex-col gap-10">
+      {words.map((word, index) => (
+        <Fragment key={word}>
+          <ShelfFromSetting word={word} isSignedIn={isSignedIn} />
+          {/* "Because you read" (S1-E15-06): a member's own row, after the first shelf. */}
+          {index === 0 && <BecauseYouReadShelf />}
+          {/* The wide ad slot comes after them, so the reader meets stories first (board A04). */}
+          {index === 0 && <FirstShelfAd word={word} />}
+          {secondAd.kind === 'afterRow' && secondAd.index === index && (
+            <LowerRowAd wordsBetween={[words[index - 1] ?? word, word]} />
+          )}
+        </Fragment>
+      ))}
+      <EveryShelfMark />
+    </div>
+  );
 }
 
 /**
@@ -217,7 +257,7 @@ function DiscoverShelves() {
   // While the first read runs, two rows of grey cover shapes after 300 ms (design books item 15).
   if (shelf === null) {
     return (
-      <div className="flex flex-col gap-12">
+      <div className="flex flex-col gap-10">
         <PlaceholderShelf />
         <PlaceholderShelf />
       </div>
@@ -242,63 +282,28 @@ function DiscoverShelves() {
 }
 
 /**
- * The rows in order, with the page's two wide banners among them.
- *
- * @param props.words - the words of discover_shelves this reader can get, in order
- * @param props.isSignedIn - whether someone is signed in
- * @returns the rows
- */
-function ShelfRows({ words, isSignedIn }: { words: string[]; isSignedIn: boolean }) {
-  // Board A04: the second banner sits lower down, between two rows (lib/secondAdPlace.ts).
-  const secondAd = secondAdPlace(words);
-  return (
-    <div className="flex flex-col gap-12">
-      {words.map((word, index) => (
-        <Fragment key={word}>
-          <ShelfFromSetting
-            word={word}
-            isSignedIn={isSignedIn}
-            hasAdBetweenGenres={secondAd.kind === 'betweenGenres'}
-          />
-          {/* The wide ad slot comes after the first shelf, so the reader meets stories first. */}
-          {index === 0 && <FirstShelfAd word={word} />}
-          {/* "Because you read" (S1-E15-06): a member's own row, after the first shelf. */}
-          {index === 0 && <BecauseYouReadShelf />}
-          {secondAd.kind === 'afterRow' && secondAd.index === index && <LowerRowAd word={word} />}
-        </Fragment>
-      ))}
-    </div>
-  );
-}
-
-/**
  * Renders the page.
  *
  * @returns Discover
  */
 export function DiscoverPage() {
   const { t } = useDiscoveryTranslation();
-  const { userId } = useSession();
-  // The same cached list FeaturedBand reads, so asking here costs no second request.
-  const hasFeatured = useFeaturedStories().stories.length > 0;
   return (
-    <PageContainer className="tmc-rise flex flex-col gap-8 pt-8 pb-16">
+    <PageContainer className="tmc-rise pt-8 pb-16">
       <title>{t('discover.documentTitle', { productName: brand.productName })}</title>
-      <ReadHeader />
       {/* No search field of its own (bundle G4 SHELL: the top bar and the tab bar open Search)
           and no genre chips (Robert, 20 Nov 2026: Read has no genre chip bar). */}
-      {/* Board A04: the featured story with the writers' box beside it from 1024 px. Without a
-          featured story the box joins the row of cards instead, so it never stretches alone. */}
-      {hasFeatured && (
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] [&>*:only-child]:col-span-full">
-          {/* Featured this week, picked by staff (S1-E5-10). */}
-          <FeaturedBand />
-          {userId !== null && <ReadWritersBox />}
+      <div className="grid grid-cols-1 gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
+        <div className="flex min-w-0 flex-col gap-10">
+          {/* Board A04: the header sits 24 px above the featured block (kit `.hm-h`). */}
+          <div className="flex flex-col gap-6">
+            <ReadHeader />
+            <FeaturedBand />
+          </div>
+          <DiscoverShelves />
         </div>
-      )}
-      {/* For a member: Continue reading, the draft and Start a new story, side by side. */}
-      {userId !== null && <ReadSideColumn withWriters={!hasFeatured} />}
-      <DiscoverShelves />
+        <ReadSideColumn />
+      </div>
     </PageContainer>
   );
 }

@@ -2,7 +2,7 @@
  * useChapterInsights: one chapter's most-loved lines and where readers stop, for its writer
  * (bundle IDEAS-1, part d; ideas IDEA-20261031-1 and -5).
  *
- * Who calls it: ChapterInsights on the writer dashboard. What it calls: api/insights.ts →
+ * Who calls it: LinesReadersLoved on the writer dashboard (board D01, NEWLOOK-7a). What it calls: api/insights.ts →
  * writer_chapter_insights(). It asks only once a chapter is chosen.
  */
 import { useQuery } from '@tanstack/react-query';

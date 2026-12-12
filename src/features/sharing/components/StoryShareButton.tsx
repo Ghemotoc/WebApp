@@ -6,7 +6,8 @@
  * opens the system share sheet; on a computer it copies the link and opens "Share this story".
  * The link is the story page's address with nothing added: no sharer ID, no tracking code. A
  * whole-story share isn't counted anywhere (the ranking counts chapter shares only).
- * Who uses it: StoryHeader. What it calls: lib/shareLink.ts, lib/clipboard.ts and
+ * Who uses it: StoryAtGlance (the Share link) and StoryHeroActions (where the story is
+ * hidden). What it calls: lib/shareLink.ts, lib/clipboard.ts and
  * StoryShareDialog.
  */
 import { useState } from 'react';
@@ -27,7 +28,14 @@ import { StoryShareDialog } from './StoryShareDialog';
  *
  * @returns the button and the dialog once opened
  */
-export function StoryShareButton({ story }: { story: SharedStory }) {
+export function StoryShareButton({
+  story,
+  look = 'button',
+}: {
+  story: SharedStory;
+  /** button: the quiet button; meta: a small underlined word in the link colour (board B01). */
+  look?: 'button' | 'meta';
+}) {
   const { t, i18n } = useTranslation('sharing');
   registerSharingTranslations(i18n);
   const [isOpen, setIsOpen] = useState(false);
@@ -52,7 +60,8 @@ export function StoryShareButton({ story }: { story: SharedStory }) {
   return (
     <>
       <Button
-        variant="secondary"
+        variant={look === 'meta' ? 'text' : 'secondary'}
+        className={look === 'meta' ? 'hit-target h-6 type-meta' : undefined}
         aria-haspopup="dialog"
         aria-label={t('story.buttonLabel', { title: story.title })}
         onClick={() => void share()}

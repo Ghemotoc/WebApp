@@ -266,7 +266,8 @@ test.describe('music and video in chapters (S1-E3-10)', () => {
       await expect(page.locator('.ProseMirror [role="group"]').first()).toBeVisible();
       await expectAccessibleAndFitting(page, width);
       // Insert › Video link (board D05), in either language.
-      await page.locator('button[aria-haspopup="menu"]').click();
+      // The footer's Language button is a menu too (NEWLOOK-2), so the editor's Insert is found by name.
+      await page.getByRole('button', { name: /^(Insert a picture|Inserează o imagine)/ }).click();
       await page.getByRole('menuitem', { name: /^(Video link|Link video)/ }).click();
       await expect(page.getByRole('dialog')).toBeVisible();
       await expectAccessibleAndFitting(page, width);

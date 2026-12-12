@@ -1,19 +1,26 @@
 /**
- * The approved drawn cover designs and their colours (story S1-E3-01; decided 16 Oct 2026).
+ * The approved drawn cover designs and their colours (story S1-E3-01; decided 16 Oct 2026), moved
+ * to the twelve new-look colours in NEWLOOK-1b (Rules › Cover colours, board Q01).
  */
 import { describe, expect, it } from 'vitest';
 
 import { contrastRatio } from '@/lib/contrast';
+import englishWriting from '@/locales/en/writing.json';
+import romanianWriting from '@/locales/ro/writing.json';
 
 import {
   classicCoverColourKeys,
-  classicOnlyColourKeys,
   coverAccentPart,
   coverColourKeys,
   coverDesignKeys,
   coverDesigns,
   coverPalette,
   defaultChoiceFor,
+  legacyColourMap,
+  legacyCoverPalette,
+  newLookCoverPalette,
+  pickableColourFor,
+  pickableDesignFor,
   titleColourOn,
   titleSurfaceFor,
   writerColourKeys,
@@ -23,31 +30,72 @@ import {
 import { coverArtwork } from './coverArtwork';
 
 describe('cover designs', () => {
-  it('are the 22 approved backgrounds: 9 plain colours, 10 patterns and the 3 new ones', () => {
-    expect(writerCoverDesigns).toHaveLength(22);
-    expect(writerCoverDesigns.filter((design) => design.kind === 'plain')).toHaveLength(9);
+  it('offer writers the twelve colours and the 13 patterns', () => {
+    expect(writerCoverDesigns).toHaveLength(25);
+    expect(writerCoverDesigns.filter((design) => design.kind === 'plain')).toHaveLength(12);
     expect(writerCoverDesigns.filter((design) => design.kind !== 'plain')).toHaveLength(13);
     expect(coverDesigns.map((design) => design.key)).toEqual([...coverDesignKeys]);
     expect(writerCoverDesigns.map((design) => design.key)).toEqual([...writerCoverDesignKeys]);
-    // G9c's three and the brand page's three (23 Nov 2026) are marked "New" and come last.
+    // G9c's three and the brand page's three (23 Nov 2026) are marked "New".
     expect(
       coverDesigns.filter((design) => design.isNew === true).map((design) => design.key),
     ).toEqual(['arches', 'rings', 'forestwaves', 'blushdots', 'skylines', 'goldgrid']);
   });
 
-  it('use a 9-colour palette, and every default colour is in it', () => {
-    expect(writerColourKeys).toHaveLength(9);
+  it('list the twelve colours in the picker order of the Rules tab, with the board values', () => {
+    expect(writerColourKeys).toEqual([
+      'ink',
+      'violet',
+      'raspberry',
+      'coral',
+      'orange',
+      'yellow',
+      'green',
+      'turquoise',
+      'sky',
+      'blue',
+      'lilac',
+      'pink',
+    ]);
+    expect(newLookCoverPalette.raspberry).toBe('#CA064B');
+    expect(newLookCoverPalette.ink).toBe('#2A0E33');
+    expect(newLookCoverPalette.pink).toBe('#FFD3F0');
+    expect(classicCoverColourKeys).toEqual(writerColourKeys);
+  });
+
+  it('give every default colour of a writer design one of the twelve', () => {
     for (const design of writerCoverDesigns) {
       expect(writerColourKeys).toContain(design.background);
       expect(writerColourKeys).toContain(design.accent);
     }
   });
 
-  it('keep the classic covers’ 6 plain colours and 3 artworks to the classics', () => {
-    // Robert, 26 Nov 2026: classics are solid colours, except three with artwork.
-    const classicDesigns = coverDesigns.filter((design) => design.classicOnly === true);
-    expect(coverDesigns).toHaveLength(31);
-    expect(classicDesigns.map((design) => design.key)).toEqual([
+  it('write white words on the five dark colours and Revolver on the seven light ones', () => {
+    // Rules › Cover colours: every pair reaches 5:1 or more.
+    const whiteOn = writerColourKeys.filter(
+      (colour) => titleColourOn(coverPalette[colour]) === '#FFFFFF',
+    );
+    expect(whiteOn).toEqual(['ink', 'violet', 'raspberry', 'green', 'blue']);
+    // Green with white is 4.9993:1, which the board and the Rules tab round to 5.0:1; every pair
+    // clears the 4.5:1 the DoD asks for with room to spare.
+    for (const colour of writerColourKeys) {
+      const surface = coverPalette[colour];
+      expect(contrastRatio(surface, titleColourOn(surface))).toBeGreaterThanOrEqual(4.99);
+    }
+  });
+
+  it('keep the retired colours drawable in their old colour until the migration moves them', () => {
+    // A story saved with plum before the move still draws plum (NEWLOOK-1b, done when 3).
+    expect(coverPalette.plum).toBe(legacyCoverPalette.plum);
+    expect(coverPalette.gold).toBe('#E6C24C');
+    expect(coverColourKeys).toHaveLength(23);
+    const retired = coverDesigns.filter((design) => design.isRetired === true);
+    expect(retired.map((design) => design.key)).toEqual([
+      'plum',
+      'gold',
+      'blush',
+      'sage',
+      'paper',
       'crimson',
       'seaglass',
       'peach',
@@ -58,22 +106,25 @@ describe('cover designs', () => {
       'classic_the_raven',
       'classic_goblin_market',
     ]);
-    expect(classicDesigns.filter((design) => design.artworkUrl !== undefined)).toHaveLength(3);
-    expect(coverColourKeys).toHaveLength(15);
-    expect(classicCoverColourKeys).toHaveLength(10);
-    for (const colour of classicCoverColourKeys) expect(coverColourKeys).toContain(colour);
-    for (const colour of classicOnlyColourKeys) expect(writerColourKeys).not.toContain(colour);
+    // The painted backdrops are gone: the three classics draw as plain covers until they move.
+    for (const design of retired) expect(design.kind).toBe('plain');
   });
 
-  it('give the title at least 4.5:1 on every classic colour', () => {
-    for (const colour of classicCoverColourKeys) {
-      const surface = coverPalette[colour];
-      expect(contrastRatio(surface, titleColourOn(surface))).toBeGreaterThanOrEqual(4.5);
-    }
+  it('move every older colour to the twelve by the approved map', () => {
+    expect(Object.keys(legacyColourMap)).toEqual(Object.keys(legacyCoverPalette));
+    for (const target of Object.values(legacyColourMap)) expect(writerColourKeys).toContain(target);
+    expect(pickableColourFor('plum')).toBe('ink');
+    expect(pickableColourFor('gold')).toBe('yellow');
+    expect(pickableColourFor('linkblue')).toBe('blue');
+    // Lilac is a new-look name too, so a lilac saved after the move stays lilac.
+    expect(pickableColourFor('lilac')).toBe('lilac');
+    expect(pickableDesignFor('sage')).toBe('sky');
+    expect(pickableDesignFor('stripes')).toBe('stripes');
+    expect(pickableDesignFor('classic_the_raven')).toBe('ink');
   });
 
   it('give the title at least 4.5:1 contrast for every background and accent pair', () => {
-    // Every design × background × accent: 22 × 9 × 9 = 1,782 choices.
+    // Every design × background × accent: 25 × 12 × 12 = 3,600 choices.
     const choices = writerCoverDesigns.flatMap((design) =>
       writerColourKeys.flatMap((background) =>
         writerColourKeys.map((accent) => ({ design: design.key, background, accent })),
@@ -85,7 +136,7 @@ describe('cover designs', () => {
         return { choice, ratio: contrastRatio(surface, titleColourOn(surface)) };
       })
       .filter((pair) => pair.ratio < 4.5);
-    expect(choices).toHaveLength(1782);
+    expect(choices).toHaveLength(3600);
     expect(weakPairs).toEqual([]);
   });
 
@@ -106,40 +157,41 @@ describe('cover designs', () => {
   });
 
   it('read the grid design’s title clearly even when its lines are the title’s colour', () => {
-    // The case Robert saw: dark lines on paper, and a dark title on top of them.
+    // The case Robert saw: dark lines on a pale cover, and a dark title on top of them.
     const { boxFill, surface } = titleSurfaceFor({
       design: 'grid',
-      background: 'paper',
+      background: 'sky',
       accent: 'ink',
     });
-    expect(boxFill).toBe(coverPalette.paper);
+    expect(boxFill).toBe(coverPalette.sky);
     expect(contrastRatio(surface, titleColourOn(surface))).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('gives each design its board default colours', () => {
+  it('gives each design its board default colours, moved to the twelve by the approved map', () => {
+    // Stripes was plum and gold: plum becomes Ink and gold Yellow.
     expect(defaultChoiceFor('stripes')).toEqual({
       design: 'stripes',
-      background: 'plum',
-      accent: 'gold',
+      background: 'ink',
+      accent: 'yellow',
     });
-    // Waves: the board's blue is outside the palette, so Violet stands in (docs/board-fixes.md).
     expect(defaultChoiceFor('waves').accent).toBe('violet');
-    expect(coverPalette.plum).toBe('#481C5F');
-    // G9c: the board's blues and greens map to the nearest palette pair (docs/board-fixes.md).
     expect(defaultChoiceFor('arches')).toEqual({
       design: 'arches',
       background: 'ink',
       accent: 'violet',
     });
-    expect(defaultChoiceFor('forestwaves').background).toBe('sage');
-    // The brand page's tonal shades are outside the palette, so each takes a palette accent.
+    // Sage and paper become Sky; blush becomes Pink.
+    expect(defaultChoiceFor('forestwaves').background).toBe('sky');
     expect(defaultChoiceFor('blushdots')).toEqual({
       design: 'blushdots',
-      background: 'blush',
-      accent: 'plum',
+      background: 'pink',
+      accent: 'ink',
     });
-    expect(defaultChoiceFor('skylines').background).toBe('sky');
-    expect(defaultChoiceFor('goldgrid').accent).toBe('paper');
+    expect(defaultChoiceFor('goldgrid')).toEqual({
+      design: 'goldgrid',
+      background: 'yellow',
+      accent: 'sky',
+    });
   });
 
   it('draw the brand page patterns in the accent colour, as artwork on the cover', () => {
@@ -147,5 +199,14 @@ describe('cover designs', () => {
     expect(coverArtwork('skylines').strokePath).not.toBe('');
     expect(coverArtwork('goldgrid').strokePath).not.toBe('');
     expect(coverAccentPart('goldgrid')).toBe('pattern');
+  });
+
+  it('name every design and colour in English and Romanian, so the picker never shows a key', () => {
+    for (const locale of [englishWriting, romanianWriting]) {
+      const designNames: Record<string, string> = locale.cover.designNames;
+      const colourNames: Record<string, string> = locale.cover.colourNames;
+      for (const key of coverDesignKeys) expect(designNames[key]).toBeTruthy();
+      for (const key of coverColourKeys) expect(colourNames[key]).toBeTruthy();
+    }
   });
 });

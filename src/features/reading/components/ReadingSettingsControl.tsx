@@ -2,24 +2,30 @@
  * ReadingSettingsControl: Aa, the chapter bar's "Reading settings" button (story S1-E4-02; the
  * simplified design, bundle CALM-5; design system FocusBar).
  *
- * A round 44 px quiet button with a bold "Aa", named "Reading settings" (the "Aa" is hidden from
- * screen readers). It doesn't hold the panel any more: since CALM-5 the settings open at the top
- * of the reader's side column from 1280 px, or in the reader's bottom sheet below that, so the
- * reader page keeps whether they are open (only one of Reading settings and a paragraph's
- * comments is open at a time; handover Step 4, point 8). aria-expanded says whether they are
- * open, and aria-controls names the panel while it is. The button carries a fixed id, so closing
- * the panel can give it focus back. Only signed-in readers see it: settings are saved to the
- * account.
+ * A 44 px quiet button that says "Aa" (board B02, NEWLOOK-5b), named "Reading settings" (the "Aa" is hidden from
+ * screen readers). It doesn't hold the settings: they open as a second bar under the chapter
+ * bar (ReadingSettingsBar, board B04), and the reader page keeps whether they are open (only one
+ * of the bar's panels and a paragraph's comments is open at a time; handover Step 4, point 8).
+ * While they are open the button takes the selected fill, as the kit draws every open button
+ * (.btn[aria-expanded=true]). aria-expanded says whether they are open, and aria-controls names
+ * the bar while it is. The button carries a fixed id, so closing the bar can give it focus back.
+ * Readers and visitors alike see it: a reader's settings go to the account, a visitor's stay in
+ * the browser.
  * Who uses it: ChapterBar. What it calls: nothing; it reports presses upwards.
  */
 import { useTranslation } from 'react-i18next';
 
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { cn } from '@/lib/utils';
 
-/** The button's id, which ReaderToolPlace gives focus back to when the panel closes. */
+/** The button's id, which ReadingSettingsBar gives focus back to when the bar closes. */
 export const readingSettingsButtonId = 'reading-settings-button';
 
-/** The panel's id, which aria-controls names while it is open. */
+/** An open bar button: the selected fill, as the kit draws .btn[aria-expanded=true] (board B04). */
+export const openButtonClass =
+  'border-chip-on bg-chip-on text-chip-on-text hover:bg-chip-on hover:text-chip-on-text';
+
+/** The settings bar's id, which aria-controls names while it is open. */
 export const readingSettingsPanelId = 'reading-settings-panel';
 
 /** What the button needs. */
@@ -45,11 +51,12 @@ export function ReadingSettingsControl({ isOpen, onToggle }: ReadingSettingsCont
       aria-expanded={isOpen}
       aria-controls={isOpen ? readingSettingsPanelId : undefined}
       onClick={onToggle}
-      className={cn(
-        'inline-flex size-11 shrink-0 items-center justify-center rounded-full font-heading type-long leading-none font-bold',
-        isOpen ? 'bg-tint text-ink-heading' : 'text-ink-heading hover:bg-tint',
+      className={buttonClassName(
+        { variant: 'secondary', size: 'md' },
+        cn('shrink-0', isOpen && openButtonClass),
       )}
     >
+      {/* Board B02: the quiet button says "Aa"; its name is Reading settings. */}
       <span aria-hidden="true">{t('settings.buttonSample')}</span>
     </button>
   );

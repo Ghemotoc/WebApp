@@ -50,7 +50,7 @@ export function MyReportRow({ report }: { report: MyReport }) {
   const facts = useReportFacts(report);
   return (
     <li className="flex flex-col gap-1 border-b border-hairline py-4 last:border-b-0">
-      <p className="m-0 font-semibold text-ink-heading [overflow-wrap:anywhere]">
+      <p className="m-0 font-semibold text-ink-heading wrap-anywhere">
         {report.itemSummary ?? t('reports.unknownItem')}
       </p>
       <MetaLine facts={facts} />

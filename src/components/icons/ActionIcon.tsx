@@ -10,7 +10,7 @@
  * only needed on the pages that show them, so they travel with those pages instead.
  * Same drawing rules as NavIcon: a 24 px grid, a 1.8 px stroke in the current text colour, hidden
  * from screen readers because the button or link beside it carries the words.
- * Who uses it: ChatFocusBar, ChatMessages, MessageComposer, NewChatButton, MailReplyForm,
+ * Who uses it: ChatMessages, MessageComposer, the Inbox (NEWLOOK-9a), MailReplyForm,
  * MyMailPage, NewMailPage, and in notifications NotificationIcon; the class and teacher check
  * pages (G8e); and, since NO-DOODLES replaced the old hand-drawn icon set, every screen that used
  * it (the home page hero and safety lines, sign-up, log-in ways, story stats, the writer
@@ -21,7 +21,11 @@
  * and Story Atlas's Delete on a note (bin, user stories bundle 6, board E31); and the Marketing
  * page's Download PNG and Download SVG (download, board E32); and the series label on Story Atlas
  * lists (books, PREMIUM-2b, board E42); and the missing parts of a classic (missing, boards B21
- * and B22).
+ * and B22); and the story lists' "Filter and sort" (filter, NEWLOOK-4b); and the chapter editor's
+ * History and "Copy its text" (history, copy, board D20, NEWLOOK-7b); and Story Atlas's "Make a
+ * series" and the "Free while we test" note (folder, gift, board E20, NEWLOOK-8a); the premium
+ * note (gem, board E44, NEWLOOK-8b); and the Home box of tips for new members (openBook, comment,
+ * chart, board A16).
  */
 import type { SVGProps } from 'react';
 
@@ -46,6 +50,31 @@ const drawings = {
     <>
       <circle cx="12" cy="12" r="3" />
       <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+    </>
+  ),
+  // Story settings: three sliders, as the new look's Chapters page draws them (board D03, NEWLOOK-7a).
+  // Two scripts: "Manage languages" on Story settings (board D07, NEWLOOK-7a).
+  translate: (
+    <>
+      <path d="M4 5h9" />
+      <path d="M8.5 3v2" />
+      <path d="M6 5c0 4 3 7 6 8" />
+      <path d="M11 5c0 4-3 8-6 9" />
+      <path d="M13 21l4-9 4 9" />
+      <path d="M14.5 18h5" />
+    </>
+  ),
+  sliders: (
+    <>
+      <path d="M4 6h9" />
+      <path d="M17 6h3" />
+      <circle cx="15" cy="6" r="2" />
+      <path d="M4 12h3" />
+      <path d="M11 12h9" />
+      <circle cx="9" cy="12" r="2" />
+      <path d="M4 18h11" />
+      <path d="M19 18h1" />
+      <circle cx="17" cy="18" r="2" />
     </>
   ),
   // Write to someone: a plus (bundle G8c, "New chat" and "Write to the moderators").
@@ -116,6 +145,14 @@ const drawings = {
       <path d="M5 17a3 3 0 0 1 3-3h10" />
     </>
   ),
+  // An open book, two pages from the spine: the story world on "What readers see" (NEWLOOK-8b,
+  // board E33).
+  openBook: (
+    <>
+      <path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z" />
+      <path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z" />
+    </>
+  ),
   // Books on a shelf, two upright and one leaning: "From the series" on Story Atlas lists
   // (PREMIUM-2b, board E42).
   books: (
@@ -127,6 +164,9 @@ const drawings = {
   ),
   // Replies: a speech bubble (bundle G8d).
   comment: <path d="M4 5h16v11H9l-5 4z" />,
+  // Bar chart: the story stats tip in the Home box of tips for new members (board A16; the genres
+  // tip uses openBook and the comment tip uses comment, above).
+  chart: <path d="M4 20V10M10 20V4M16 20v-7M2 20h20" />,
   // Follows: a person (bundle G8d).
   person: (
     <>
@@ -152,6 +192,14 @@ const drawings = {
       <path d="M12 7v5l3 2" />
     </>
   ),
+  // A document with a folded corner and two lines (board J08's status note, NEWLOOK-12b).
+  document: <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5" />,
+  // A recent search: a clock with an arrow turning back (board A07, NEWLOOK-4c).
+  history: <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2" />,
+  // Copy: two squares, one over the other (History's "Copy its text", board D20, NEWLOOK-7b).
+  copy: <path d="M8 8h12v12H8zM16 8V4H4v12h4" />,
+  // A footnote (board D13, NEWLOOK-7b): three lines of text with a small raised mark.
+  footnote: <path d="M4 7h10M4 12h16M4 17h8M18 3v5M16.5 4.5 18 3" />,
   // Likes: a heart.
   heart: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />,
   // Email: an envelope.
@@ -184,6 +232,14 @@ const drawings = {
     </>
   ),
   // Reads: an eye.
+  /** A crossed-out eye: words kept hidden (a comment marked as a spoiler, board B03). */
+  eyeOff: (
+    <>
+      <path d="M3 3l18 18" />
+      <path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1" />
+      <path d="M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7c1.7 0 3.2-.5 4.5-1.1" />
+    </>
+  ),
   eye: (
     <>
       <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
@@ -245,6 +301,69 @@ const drawings = {
     </>
   ),
   // Story Atlas: a folded map (CALM-9a, board D01).
+  // Fiction: an open book seen from above (board D16's Fiction card).
+  fiction: (
+    <>
+      <path d="M12 7c-2-1.6-5-2.2-9-2v13c4-.2 7 .4 9 2 2-1.6 5-2.2 9-2V5c-4-.2-7 .4-9 2z" />
+      <path d="M12 7v13" />
+    </>
+  ),
+  // Non-fiction: a page with a folded corner and two lines (board D16).
+  nonfiction: (
+    <>
+      <path d="M6 3h9l4 4v14H6z" />
+      <path d="M14 3v5h5" />
+      <path d="M9 13h7" />
+      <path d="M9 17h5" />
+    </>
+  ),
+  // Poetry: two quotation marks (board D16).
+  poetry: (
+    <>
+      <path d="M10 7H6a2 2 0 0 0-2 2v3h6V7z" />
+      <path d="M10 12c0 3-1.5 5-5 5" />
+      <path d="M20 7h-4a2 2 0 0 0-2 2v3h6V7z" />
+      <path d="M20 12c0 3-1.5 5-5 5" />
+    </>
+  ),
+  // Plays: two people, a cast (board D16).
+  plays: (
+    <>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M17 14.5c2.4.2 4 1.8 4.5 4.5" />
+    </>
+  ),
+  // Next: an arrow to the right (board D16's Next).
+  arrowRight: (
+    <>
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
+    </>
+  ),
+  // Back: an arrow to the left (board D02's Back).
+  arrowLeft: (
+    <>
+      <path d="M19 12H5" />
+      <path d="m11 6-6 6 6 6" />
+    </>
+  ),
+  // A class: a mortarboard (board D04's Join a class).
+  school: (
+    <>
+      <path d="M2 9l10-5 10 5-10 5z" />
+      <path d="M6 11v5c3 2 9 2 12 0v-5" />
+      <path d="M22 9v6" />
+    </>
+  ),
+  // A blank page with a pen: the first story starts with one chapter (board D04's empty box).
+  write: (
+    <>
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+    </>
+  ),
   map: (
     <>
       <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z" />
@@ -335,6 +454,38 @@ const drawings = {
   ),
   // Missing: a dashed circle, for a part of a classic that isn't in the library (B21, B22).
   missing: <circle cx="12" cy="12" r="8" strokeDasharray="3 3" />,
+  // Filter: a funnel, on "Filter and sort" of the story lists (NEWLOOK-4b, boards A05, A06, A09).
+  filter: <path d="M4 5h16l-6 8v6l-4-2v-4z" />,
+  // Moon and sun: the footer's Night and Day button (NEWLOOK-2; every board's footer).
+  moon: <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" />,
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </>
+  ),
+  // Refresh: a circling arrow, on the Classics page's "Another passage" (NEWLOOK-4e, board A18).
+  refresh: <path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" />,
+  // Search: a magnifier, on the Classics page's "Search the classics" (NEWLOOK-4e, board A18).
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </>
+  ),
+  // Bookmark: a ribbon, on the reader's "You stopped 93% of the way" offer (NEWLOOK-5b, board B18).
+  bookmark: <path d="M6 3h12v18l-6-4-6 4z" />,
+  // Folder: Story Atlas's "Make a series" (NEWLOOK-8a, board E20).
+  folder: <path d="M3 6h7l2 2h9v11H3z" />,
+  // Gift: the "Free while we test" note (NEWLOOK-8a, boards E20, E39, E40 and E44).
+  gift: (
+    <>
+      <path d="M4 10h16v11H4zM3 7h18v3H3zM12 7v14" />
+      <path d="M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0" />
+    </>
+  ),
+  // Gem: the premium note, once premium closes (NEWLOOK-8b, board E44).
+  gem: <path d="M6 3h12l4 6-10 12L2 9zM2 9h20M10 3 8 9l4 12 4-12-2-6" />,
 } as const;
 
 /** The icons there are. */

@@ -91,7 +91,7 @@ select is((select cover_style::text from public.stories where id = '00000000-000
   'initial', 'the denied attempts changed nothing');
 
 -- 13 to 14: the constraint holds for anything that writes the table.
-select lives_ok($$update public.stories set cover_kind = 'drawn', cover_design = 'stripes', cover_background = 'plum', cover_accent = 'gold', cover_style = 'picture' where id = '00000000-0000-4000-9000-000000000002'$$,
+select lives_ok($$update public.stories set cover_kind = 'drawn', cover_design = 'stripes', cover_background = 'ink', cover_accent = 'yellow', cover_style = 'picture' where id = '00000000-0000-4000-9000-000000000002'$$,
   'the trigger turns a misfit style into the kind''s plain style rather than storing it');
 select is((select cover_style::text from public.stories where id = '00000000-0000-4000-9000-000000000002'),
   'label', 'a drawn cover given Picture is stored as a Label');

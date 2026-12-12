@@ -6,27 +6,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>ghemotoc</title>
-<style>@media (max-width:480px){.email-gutter{padding-left:12px!important;padding-right:12px!important}.email-card{padding:28px 20px 24px!important}.email-heading{font-size:24px!important;line-height:30px!important}.email-button{width:100%!important}.email-button a{display:block!important}}</style>
+<style>@media (max-width:480px){.email-gutter{padding-left:12px!important;padding-right:12px!important}.email-card{padding:24px 20px 20px!important}.email-heading{font-size:24px!important;line-height:30px!important}.email-button{width:100%!important}.email-button a{display:block!important}}</style>
 </head>
-<body style="margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%">
+<body style="margin:0;padding:0;background:#F6F1FB;-webkit-text-size-adjust:100%">
 {{ if eq .Data.locale "en" }}
 <div lang="en">
 <div style="display:none;max-height:0;overflow:hidden;mso-hide:all">The link works once and expires after an hour.</div>
-<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#FFFFFF"><tr><td style="padding:40px 0 44px">
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#F6F1FB"><tr><td style="padding:28px 0 32px">
 <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:600px;margin:0 auto">
-<tr><td class="email-gutter" style="padding:0 8px 20px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle;padding-right:10px"><img src="https://ghemotoc.tech/brand/email-logo.png" width="30" height="33" alt="" style="display:block;border:0"></td><td style="vertical-align:middle;font:700 24px/1 'Funnel Display','Helvetica Neue',Helvetica,Arial,sans-serif;color:#2A0E33;letter-spacing:-0.2px">ghemotoc</td></tr></table></td></tr>
-<tr><td class="email-gutter" style="padding:0 8px"><table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#F4F0EC;border:1px solid #E4DCD3;border-radius:16px"><tr><td class="email-card" style="padding:40px 40px 32px">
-<h1 class="email-heading" style="margin:0 0 16px;font:700 28px/34px 'Funnel Display','Helvetica Neue',Helvetica,Arial,sans-serif;color:#2A0E33">Reset password</h1>
-<p style="margin:0 0 16px;font:400 16px/25px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#24133A">Someone asked to reset the password for your ghemotoc account. If it was you, press the button to choose a new one.</p>
-<table role="presentation" cellpadding="0" cellspacing="0" class="email-button" style="margin:8px 0 20px"><tr><td style="border-radius:999px;background:#48125D;text-align:center;padding:14px 28px"><a href="{{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery" style="display:inline-block;font:600 16px/20px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#FBF7EC;text-decoration:none">Choose a new password</a></td></tr></table>
-<p style="margin:0 0 8px;font:400 14px/22px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#4A3E60">The link works once and expires after an hour.</p>
-<p style="margin:0 0 16px;font:400 13px/20px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#4A3E60">Or paste this link into your browser:<br><a href="{{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery" style="color:#3D4290;word-break:break-all">{{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery</a></p>
-<hr style="border:0;border-top:1px solid #E4DCD3;margin:24px 0 20px">
-<p style="margin:0 0 16px;font:400 14px/22px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#4A3E60">If you didn’t ask for this, you can ignore this email. Nothing will change.</p>
-<p style="margin:0;font:600 15px/22px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#24133A">The ghemotoc team</p>
+<tr><td class="email-gutter" style="padding:0 20px 16px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle;padding-right:8px"><img src="https://ghemotoc.tech/brand/email-logo.png" width="26" height="28" alt="" style="display:block;border:0"></td><td style="vertical-align:middle;font:700 22px/24px 'Funnel Display','Helvetica Neue',Helvetica,Arial,sans-serif;color:#2A0E33">ghemotoc</td></tr></table></td></tr>
+<tr><td class="email-gutter" style="padding:0 20px"><table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#FFFFFF;border:1px solid #E6DCEF;border-radius:16px"><tr><td class="email-card" style="padding:32px 32px 28px">
+<h1 class="email-heading" style="margin:0 0 16px;font:600 28px/34px Literata,Georgia,serif;color:#2A0E33">Reset password</h1>
+<p style="margin:0 0 16px;font:400 16px/26px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#33283A">Someone asked to reset the password for your ghemotoc account. If it was you, press the button to choose a new one.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" class="email-button" style="margin:0 0 16px"><tr><td style="border-radius:12px;background:#CA064B;text-align:center;padding:14px 28px"><a href="{{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery" style="display:inline-block;font:600 16px/20px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#FFFFFF;text-decoration:none">Choose a new password</a></td></tr></table>
+<p style="margin:0 0 16px;font:400 13px/18px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#5F5266">The link works once and expires after an hour.</p>
+<p style="margin:0 0 16px;font:400 13px/18px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#5F5266">Or paste this link into your browser:<br><a href="{{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery" style="color:#CA064B;word-break:break-all">{{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery</a></p>
+<hr style="border:0;border-top:1px solid #E4DCD3;margin:4px 0 16px">
+<p style="margin:0 0 16px;font:400 13px/18px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#5F5266">If you didn’t ask for this, you can ignore this email. Nothing will change.</p>
+<p style="margin:0;font:600 15px/22px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#2A0E33">The ghemotoc team</p>
 </td></tr></table></td></tr>
-<tr><td class="email-gutter" style="padding:20px 8px 0">
-<p style="margin:0 0 6px;font:400 12px/18px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#4A3E60">Questions? Write to <a href="mailto:hello@ghemotoc.tech" style="color:#4A3E60">hello@ghemotoc.tech</a></p>
+<tr><td class="email-gutter" style="padding:16px 24px 0">
+<p style="margin:0 0 4px;font:400 13px/18px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#5F5266">Questions? Write to <a href="mailto:hello@ghemotoc.tech" style="color:#CA064B">hello@ghemotoc.tech</a></p>
 </td></tr>
 </table>
 </td></tr></table>
@@ -34,21 +34,21 @@
 {{ else }}
 <div lang="ro">
 <div style="display:none;max-height:0;overflow:hidden;mso-hide:all">Linkul merge o singură dată și expiră după o oră.</div>
-<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#FFFFFF"><tr><td style="padding:40px 0 44px">
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#F6F1FB"><tr><td style="padding:28px 0 32px">
 <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:600px;margin:0 auto">
-<tr><td class="email-gutter" style="padding:0 8px 20px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle;padding-right:10px"><img src="https://ghemotoc.tech/brand/email-logo.png" width="30" height="33" alt="" style="display:block;border:0"></td><td style="vertical-align:middle;font:700 24px/1 'Funnel Display','Helvetica Neue',Helvetica,Arial,sans-serif;color:#2A0E33;letter-spacing:-0.2px">ghemotoc</td></tr></table></td></tr>
-<tr><td class="email-gutter" style="padding:0 8px"><table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#F4F0EC;border:1px solid #E4DCD3;border-radius:16px"><tr><td class="email-card" style="padding:40px 40px 32px">
-<h1 class="email-heading" style="margin:0 0 16px;font:700 28px/34px 'Funnel Display','Helvetica Neue',Helvetica,Arial,sans-serif;color:#2A0E33">Resetează parola</h1>
-<p style="margin:0 0 16px;font:400 16px/25px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#24133A">Cineva a cerut resetarea parolei contului tău ghemotoc. Dacă ai fost tu, apasă butonul ca să alegi una nouă.</p>
-<table role="presentation" cellpadding="0" cellspacing="0" class="email-button" style="margin:8px 0 20px"><tr><td style="border-radius:999px;background:#48125D;text-align:center;padding:14px 28px"><a href="{{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery" style="display:inline-block;font:600 16px/20px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#FBF7EC;text-decoration:none">Alege o parolă nouă</a></td></tr></table>
-<p style="margin:0 0 8px;font:400 14px/22px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#4A3E60">Linkul merge o singură dată și expiră după o oră.</p>
-<p style="margin:0 0 16px;font:400 13px/20px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#4A3E60">Sau lipește acest link în browser:<br><a href="{{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery" style="color:#3D4290;word-break:break-all">{{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery</a></p>
-<hr style="border:0;border-top:1px solid #E4DCD3;margin:24px 0 20px">
-<p style="margin:0 0 16px;font:400 14px/22px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#4A3E60">Dacă nu ai cerut asta, poți ignora acest email. Nu se schimbă nimic.</p>
-<p style="margin:0;font:600 15px/22px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#24133A">Echipa ghemotoc</p>
+<tr><td class="email-gutter" style="padding:0 20px 16px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle;padding-right:8px"><img src="https://ghemotoc.tech/brand/email-logo.png" width="26" height="28" alt="" style="display:block;border:0"></td><td style="vertical-align:middle;font:700 22px/24px 'Funnel Display','Helvetica Neue',Helvetica,Arial,sans-serif;color:#2A0E33">ghemotoc</td></tr></table></td></tr>
+<tr><td class="email-gutter" style="padding:0 20px"><table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#FFFFFF;border:1px solid #E6DCEF;border-radius:16px"><tr><td class="email-card" style="padding:32px 32px 28px">
+<h1 class="email-heading" style="margin:0 0 16px;font:600 28px/34px Literata,Georgia,serif;color:#2A0E33">Resetează parola</h1>
+<p style="margin:0 0 16px;font:400 16px/26px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#33283A">Cineva a cerut resetarea parolei contului tău ghemotoc. Dacă ai fost tu, apasă butonul ca să alegi una nouă.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" class="email-button" style="margin:0 0 16px"><tr><td style="border-radius:12px;background:#CA064B;text-align:center;padding:14px 28px"><a href="{{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery" style="display:inline-block;font:600 16px/20px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#FFFFFF;text-decoration:none">Alege o parolă nouă</a></td></tr></table>
+<p style="margin:0 0 16px;font:400 13px/18px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#5F5266">Linkul merge o singură dată și expiră după o oră.</p>
+<p style="margin:0 0 16px;font:400 13px/18px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#5F5266">Sau lipește acest link în browser:<br><a href="{{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery" style="color:#CA064B;word-break:break-all">{{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&amp;type=recovery</a></p>
+<hr style="border:0;border-top:1px solid #E4DCD3;margin:4px 0 16px">
+<p style="margin:0 0 16px;font:400 13px/18px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#5F5266">Dacă nu ai cerut asta, poți ignora acest email. Nu se schimbă nimic.</p>
+<p style="margin:0;font:600 15px/22px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#2A0E33">Echipa ghemotoc</p>
 </td></tr></table></td></tr>
-<tr><td class="email-gutter" style="padding:20px 8px 0">
-<p style="margin:0 0 6px;font:400 12px/18px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#4A3E60">Întrebări? Scrie-ne la <a href="mailto:hello@ghemotoc.tech" style="color:#4A3E60">hello@ghemotoc.tech</a></p>
+<tr><td class="email-gutter" style="padding:16px 24px 0">
+<p style="margin:0 0 4px;font:400 13px/18px Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#5F5266">Întrebări? Scrie-ne la <a href="mailto:hello@ghemotoc.tech" style="color:#CA064B">hello@ghemotoc.tech</a></p>
 </td></tr>
 </table>
 </td></tr></table>

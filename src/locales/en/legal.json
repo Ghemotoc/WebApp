@@ -1,33 +1,29 @@
 {
   "documentTitle": "{{documentTitle}} · Legal centre · {{productName}}",
-  "heading": "The rules, in plain words",
-  "lead": "Every page starts with a short version that anyone can follow. The full legal text sits under each part. If the two ever seem to disagree, ask us.",
+  "sideHeading": "Legal",
+  "sideMeta": "The rules, in plain words",
+  "lead": "Every part starts with a short version that anyone can follow. If the two ever seem to disagree, ask us.",
   "documentsNavLabel": "Legal documents",
   "documents": {
     "terms": {
       "tab": "Terms",
-      "name": "Terms",
-      "intro": "The agreement between you and {{productName}}. Read the short version in each box. The full text sits under it."
+      "name": "Terms"
     },
     "privacy": {
       "tab": "Privacy notice",
-      "name": "Privacy notice",
-      "intro": "What we collect about you, why we need it and what you can do about it."
+      "name": "Privacy notice"
     },
     "guidelines": {
       "tab": "Community guidelines",
-      "name": "Community guidelines",
-      "intro": "How we treat each other here. They apply to stories, comments, forums and private messages."
+      "name": "Community guidelines"
     },
     "contact": {
       "tab": "Contact",
-      "name": "Contact and company details",
-      "intro": "How to reach us: for users, for authorities and for removal orders, and who runs {{productName}}."
+      "name": "Contact and company details"
     },
     "accessibility": {
       "tab": "Accessibility",
-      "name": "Accessibility statement",
-      "intro": "How {{productName}} meets WCAG 2.2 AA, what doesn’t work yet and how to tell us about a barrier."
+      "name": "Accessibility statement"
     }
   },
   "status": {
@@ -40,7 +36,6 @@
   "summaryHeading": "In short",
   "shortVersion": "In short",
   "fullText": "Full text",
-  "loading": "Loading the document…",
   "loadFailed": {
     "title": "We couldn’t load this page",
     "body": "Check the connection and try again.",
@@ -48,7 +43,7 @@
   },
   "notFound": {
     "title": "There’s no document at this address",
-    "body": "Choose one of the documents above."
+    "body": "Choose one of the documents in the list."
   },
   "update": {
     "regionLabel": "Updated rules",

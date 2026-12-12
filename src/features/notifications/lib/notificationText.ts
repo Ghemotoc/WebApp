@@ -642,8 +642,8 @@ function certificateIssuedText(t: TFunction, notification: AppNotification): Not
 }
 
 /**
- * The reader's class was archived: keep copies of its certificates within 30 days, before the
- * printed real names are deleted (CLASSES-e; S1-E8-12 criterion 3; decided 17 Oct 2026, 12:44).
+ * The teacher's class was archived: its certificates stay, and the teacher can still export them
+ * with real names for printing (CLASSES-e; CERT-1, board E04 V55, Robert 11 Dec 2026).
  *
  * @param t - the notifications translation function
  * @param notification - a class_archived row

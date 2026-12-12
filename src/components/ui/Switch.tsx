@@ -56,14 +56,14 @@ export function Switch({
         className,
       )}
     >
-      {/* The track: 52 × 32 px; control-border when off, primary when on. */}
+      {/* The track: 52 × 32 px; control-border when off, the action colour when on (index.css). */}
       <span
         aria-hidden="true"
         data-state={isOn ? 'on' : 'off'}
         className={cn(
           'relative box-border block h-8 w-[52px] rounded-full border border-transparent transition-colors motion-reduce:transition-none',
-          // switch-track-on: the theme's button colour with a light rim at night (index.css).
-          isOn ? 'switch-track-on bg-primary' : 'bg-control-border',
+          // switch-track-on: the action colour (raspberry by day), with a light rim at night.
+          isOn ? 'switch-track-on' : 'bg-control-border',
         )}
       >
         {/* The knob: 26 px, 3 px in from the track's edge. The track's 1 px border counts, so the

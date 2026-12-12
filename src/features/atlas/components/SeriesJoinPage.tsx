@@ -2,52 +2,48 @@
  * SeriesJoinPage: /plan/series/:seriesSlug/add/:storySlug, "What <book> brings" when a book joins
  * a series (story PREMIUM-2c, board E41 "A book joins the series").
  *
- * "Story Atlas / The Salt Mine books", the line "Adding book 2 to The Salt Mine books", the title
- * "What The Lake Under Turda brings" and the lead, then the choices (SeriesJoinForm). Make a
+ * The page sits in the book's Story Atlas frame (AtlasFrame: the top bar with the breadcrumb, the
+ * left column with the story picker, the series' lilac box and the plan, no section open), and on
+ * its paper the eyebrow "Adding book 2 to The Salt Mine books", the title "What The Lake Under
+ * Turda brings" and the lead, then the choices (SeriesJoinForm; NEWLOOK-8b). Make a
  * series sends the writer through each of its books in turn (?next=), and Add a story sends them
  * here for the story they added; a book with nothing of its own to bring is skipped. Nothing is
  * merged or moved until Add to the series.
  * Who calls it: src/app/router.tsx. What it calls: useSeriesJoin → series_join_choices() and
- * apply_series_join(), SeriesJoinForm, PremiumTestNotice and lib/seriesJoin.ts.
+ * apply_series_join(), AtlasFrame, SeriesJoinForm, PremiumTestNotice and lib/seriesJoin.ts.
  */
 import { useEffect } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 
-import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Notice } from '@/components/ui/Notice';
-import { PageContainer } from '@/components/ui/PageContainer';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { PremiumTestNotice } from '@/features/premium/components/PremiumTestNotice';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
+import { useMyStories } from '@/features/writing/hooks/useMyStories';
 
 import type { SeriesJoinChoices } from '../api/seriesJoin';
 import { useSeriesJoin } from '../hooks/useSeriesJoin';
 import { bringsAnything, nextJoinAddress } from '../lib/seriesJoin';
+import { writeAddressFor } from '../lib/writeAddress';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
+import { AtlasFrame } from './AtlasFrame';
 import { SeriesJoinForm } from './SeriesJoinForm';
 
-/** The page's header: breadcrumb, the line naming the series, the title and the lead. */
+/** The page's header: the line naming the series (an eyebrow), the title and the lead (board E41). */
 function SeriesJoinHeader({ choices }: { choices: SeriesJoinChoices }) {
   const { t } = useAtlasTranslation();
   const { series, book } = choices;
   return (
-    <header className="flex flex-col gap-4">
-      <Breadcrumb
-        label={t('breadcrumb.label')}
-        steps={[
-          { label: t('home.heading'), to: '/plan' },
-          { label: series.name, to: `/plan/series/${series.slug}` },
-          { label: book.title },
-        ]}
-      />
-      <div className="max-w-3xl">
-        <p className="m-0 type-label font-semibold text-ink-muted">
-          {t('series.join.eyebrow', { number: book.number, name: series.name })}
-        </p>
-        <h1 className="m-0 mt-2 type-title break-words text-ink-heading lg:type-display">
+    <header className="flex flex-col gap-3">
+      <p className="m-0 eyebrow">
+        {t('series.join.eyebrow', { number: book.number, name: series.name })}
+      </p>
+      <div>
+        <h1 className="m-0 type-title break-words text-ink-heading">
           {t('series.join.heading', { title: book.title })}
         </h1>
-        <p className="m-0 mt-2 type-body text-ink-muted">{t('series.join.lead')}</p>
+        <p className="m-0 mt-1 max-w-none type-meta text-ink-muted">{t('series.join.lead')}</p>
       </div>
       <PremiumTestNotice sentence={t('series.premiumSentence')} />
     </header>
@@ -102,6 +98,8 @@ export function SeriesJoinPage() {
   const { userId, isKnown } = useSession();
   const { choices, loadFailed, apply } = useSeriesJoin(seriesSlug, storySlug);
   const nextAddress = useNextAddress(seriesSlug);
+  const { stories } = useMyStories();
+  const story = stories.find((candidate) => candidate.slug === storySlug);
   // Step 1: the loaded choices, or null while loading, when not found or when there is nothing.
   const found = choices ?? null;
   const hasNothing = found !== null && !bringsAnything(found);
@@ -112,9 +110,14 @@ export function SeriesJoinPage() {
     if (hasNothing) void navigate(nextAddress, { replace: true });
   }, [hasNothing, navigate, nextAddress]);
 
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder shape="text" />;
   return (
-    <PageContainer className="tmc-rise flex flex-col gap-12 pt-8 pb-12">
+    <AtlasFrame
+      slug={storySlug}
+      writeAddress={writeAddressFor(story)}
+      section={null}
+      showsChrome={userId !== null}
+    >
       <JoinProblems
         isSignedOut={userId === null}
         loadFailed={loadFailed}
@@ -132,6 +135,6 @@ export function SeriesJoinPage() {
           />
         </>
       )}
-    </PageContainer>
+    </AtlasFrame>
   );
 }

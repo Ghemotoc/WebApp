@@ -1,49 +1,135 @@
 /**
- * TopBar: the floating glass pill at the top of every public page on a wide screen, from 1024 px
- * (story S1-E1-03; restyled in bundle G4 SHELL from the liquid glass handoff, "Navigation":
- * "Website top bar: recessed track, water bubble on the current page, search, Write, bell, avatar";
- * canvas Discover.web board).
+ * TopBar: the website's top bar on every public page from 1024 px (story S1-E1-03; redrawn in
+ * NEWLOOK-2 from boards A01 and A02 of the website new look, approved by Robert, 4 Dec 2026).
  *
- * From left to right (the simplified design, bundle CALM-2): the logo and wordmark (BrandMark), one
- * link named "<brand name>, Home"; Home (Hub at /hub when signed in, Robert, 25 Nov 2026), Read,
- * Library and Together in a recessed track with the
- * white bubble under the page on screen (NavTrack); then the end
- * slot: the quiet Write button, the round search link (HeaderSearch, user story 1.7), Messages and Notifications as icon buttons and the account avatar,
- * or the one "Get in" button for a visitor (GETIN-1). The pill wraps onto a second row when a window is only just wide
- * enough, so nothing is cut off. Day and night, and the language, live in the footer and in
- * Settings, never here (handoff; Robert, 9 Nov 2026, 12:20 UTC, bundle FIX-3). Below 1024 px AppLayout draws PhoneHeader or FocusHeader instead.
- * Decisions: links appear only when their page exists (src/app/navigation.ts). Messages is an icon
- * button in the end slot since CALM-2 (it was a link in the track, S1-E9-01).
- * Two sizes, as on the main website (GLASS-3; Robert, 11 Nov 2026): at the top of a page the pill
- * sits a little lower, a little taller and more see-through (the website's .lg-light glass); once
- * the page scrolls more than 12 px it moves up, tightens and turns nearly solid, so its links stay
- * easy to read over any row (usePageScrolled, data-solid; index.css).
+ * The bar is one flat strip across the whole window, 72 px tall, in the matte lilac #F6F1FB with
+ * the #E6DCEF line under it by day and #141416 at night. Nothing is glass: no blur, no shadow
+ * (Robert, 4 Dec 2026: "No glass anywhere in the new look"). Its sides are 64 px from 1200 px and
+ * 32 px from 1024 px (kit/ag.css, `.bar`).
+ * From left to right:
+ * - the logo and wordmark (BrandMark), one link to Home;
+ * - for a member, the words Home, Read, Library, Write and Together, the page on screen in
+ *   semibold and underlined (A01);
+ * - for a visitor, Read, Write, Together and Classes as menus, then Help, which steps aside under
+ *   1,200 px (A02);
+ * - the end slot AppLayout fills: Search, the Inbox and the avatar for a member; Search,
+ *   the language, Log in and Join free for a visitor.
+ * Below 1024 px AppLayout draws PhoneHeader or FocusHeader instead.
+ * Decisions: links appear only when their page exists (src/app/navigation.ts).
  * Who uses it: AppLayout, and the /design page with the full board links.
- * What it calls: NavTrack, BrandMark, usePageScrolled, and useHomeAddress for where
- * the logo goes ("/", Home, since user story 1.1).
+ * What it calls: React Router's NavLink, MenuButton for the visitor's menus, BrandMark and
+ * useHomeAddress for where Home goes.
  */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, NavLink } from 'react-router';
 
-import { linksFor, primaryNavigation, type NavigationItem } from '@/app/navigation';
+import {
+  homeNavigationPlaceholder,
+  linksFor,
+  primaryNavigation,
+  visitorMenus,
+  type NavigationItem,
+} from '@/app/navigation';
+import { CaretDownIcon } from '@/components/icons/CaretDownIcon';
+import { MenuButton } from '@/components/ui/MenuButton';
 import { brand } from '@/config/brand';
 import { BrandMark } from '@/features/branding/components/BrandMark';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useHomeAddress } from '@/features/hub/hooks/useHomeAddress';
 
-import { NavTrack } from './NavTrack';
-import { usePageScrolled } from './usePageScrolled';
-
 /** What the top bar needs. All optional: AppLayout uses the defaults. */
 export interface TopBarProps {
   navigationItems?: NavigationItem[];
-  /** Controls at the right-hand end: Write, the bell and the account. */
+  /** Controls at the right-hand end: Search, the Inbox and the account, or Log in and Join free. */
   endSlot?: ReactNode;
   /** The navigation's accessible name; a specimen on /design passes its own so it isn't a second "Main". */
   navigationLabel?: string;
   /** Links after the list that decide themselves whether to show (the /design specimen's extras). */
   navigationEnd?: ReactNode;
+}
+
+/**
+ * The look of one link in the bar: ink words, and the page on screen in semibold, underlined 6 px
+ * below the words with a 2 px line (kit/ag.css, `.nav a[aria-current=page]`).
+ *
+ * @param state - React Router's NavLink state
+ * @returns the class names
+ */
+function topBarLinkClasses({ isActive }: { isActive: boolean }): string {
+  const base =
+    'inline-flex min-h-11 items-center type-body text-ink no-underline hover:underline hover:underline-offset-[6px]';
+  if (!isActive) return base;
+  return `${base} font-semibold underline decoration-2 underline-offset-[6px]`;
+}
+
+/**
+ * The member's words in the bar, each a plain link.
+ *
+ * @param props.items - the links to show
+ * @param props.end - extra links from the /design specimen
+ * @returns the list of links
+ */
+function MemberLinks({ items, end }: { items: readonly NavigationItem[]; end?: ReactNode }) {
+  const { t } = useTranslation();
+  // Where "Home" goes: "/", the member's Home or the public home page (user story 1.1).
+  const homeAddress = useHomeAddress();
+  return (
+    // 20 px apart under 1,200 px, 24 px from there (kit/ag.css .nav).
+    <ul className="m-0 flex list-none flex-wrap items-center gap-x-5 p-0 min-[1200px]:gap-x-6">
+      {items.map((item) => (
+        <li key={item.href} className="flex">
+          <NavLink
+            to={item.href === homeNavigationPlaceholder ? homeAddress : item.href}
+            end={item.href !== '/write'}
+            className={topBarLinkClasses}
+          >
+            {t(item.labelKey)}
+          </NavLink>
+        </li>
+      ))}
+      {end}
+    </ul>
+  );
+}
+
+/**
+ * The visitor's words in the bar: four menus, then Help (A02). Help leaves the bar under 1,200 px,
+ * where the footer still has it, so the bar never wraps at 1024 px.
+ *
+ * @returns the list of menus
+ */
+function VisitorMenus() {
+  const { t } = useTranslation();
+  return (
+    // 16 px apart under 1,200 px (kit/ag.css .nav.vis), 24 px from there (the board's 28 px is off
+    // the spacing scale), so the bar stays one 72 px line at 1024 px in Romanian too.
+    <ul className="m-0 flex list-none flex-wrap items-center gap-x-4 p-0 min-[1200px]:gap-x-6">
+      {visitorMenus.map((menu) => (
+        <li key={menu.labelKey} className="flex">
+          <MenuButton
+            label={t(menu.labelKey)}
+            isLabelTheButtonName
+            triggerClassName="inline-flex min-h-11 items-center gap-1 type-body font-semibold text-ink"
+            items={menu.links.map((link) => ({
+              key: link.href,
+              label: t(link.labelKey),
+              to: link.href,
+            }))}
+          >
+            {t(menu.labelKey)}
+            {/* The board's "▾" after the name, as an SVG (DoD: icons are never glyphs). */}
+            <CaretDownIcon size={10} aria-hidden="true" />
+          </MenuButton>
+        </li>
+      ))}
+      <li className="flex max-[1199px]:hidden">
+        <NavLink to="/help" className={topBarLinkClasses}>
+          <span className="font-semibold">{t('nav.help')}</span>
+        </NavLink>
+      </li>
+    </ul>
+  );
 }
 
 /**
@@ -60,42 +146,35 @@ export function TopBar({
   const { t } = useTranslation();
   // The logo opens Home at "/": the member's Home signed in, the public home page signed out (1.1).
   const homeAddress = useHomeAddress();
-  // A visitor sees no members' links (Library, Together) (TRIAL-WALL).
+  // A visitor sees the four menus; a member the five words (A01, A02).
   const { userId } = useSession();
   const isSignedIn = userId !== null;
   const visibleItems = linksFor(navigationItems, isSignedIn);
-  // Tight and nearly solid once the page has scrolled under the bar; roomier and clearer at the top.
-  const isScrolled = usePageScrolled();
+  // The /design specimen passes its own list, which always draws as words.
+  const isSpecimen = navigationItems !== primaryNavigation;
+  const showsVisitorMenus = !isSignedIn && !isSpecimen;
 
   return (
-    // NAV-1 (Robert, 10 Nov 2026): the bar floats over the page however far it scrolls. The
-    // header's own box lets clicks through to the page around the pill; the pill takes them.
-    // The website's numbers: 16 px from the top with 12 px inside at rest, 10 px and 8 px scrolled.
-    // CALM-9 (Robert's canvas comments of 23 Nov 2026): the bar is up to 1376 px wide, wider than
-    // the 1280 px page column, with 32 px of side space at 1440 px.
-    <header
-      data-scrolled={isScrolled}
-      className="top-bar pointer-events-none sticky top-0 z-30 px-4 lg:px-8"
-    >
-      <div
-        data-solid={isScrolled}
-        className="top-bar-pill glass-float pointer-events-auto mx-auto flex max-w-[1376px] flex-wrap items-center gap-x-4 gap-y-3 rounded-full pr-2 pl-4"
+    // NAV-1 (Robert, 10 Nov 2026): the bar stays at the top however far the page scrolls.
+    <header className="site-bar sticky top-0 z-30 flex min-h-18 flex-wrap items-center gap-x-6 gap-y-2 border-b px-8 min-[1200px]:gap-x-8 min-[1200px]:px-16">
+      <Link
+        to={homeAddress}
+        aria-label={t('shell.home', { productName: brand.productName })}
+        className="inline-flex min-h-11 items-center text-ink-heading no-underline"
       >
-        <Link
-          to={homeAddress}
-          aria-label={t('shell.home', { productName: brand.productName })}
-          className="inline-flex min-h-11 items-center font-heading type-heading font-bold tracking-[-0.01em] text-ink-heading no-underline"
-        >
-          <BrandMark />
-        </Link>
-        {visibleItems.length > 0 && (
-          <nav aria-label={navigationLabel ?? t('shell.mainNavigation')}>
-            <NavTrack items={visibleItems} end={navigationEnd} />
-          </nav>
+        <BrandMark wordmarkSize="bar" />
+      </Link>
+      <nav aria-label={navigationLabel ?? t('shell.mainNavigation')}>
+        {showsVisitorMenus ? (
+          <VisitorMenus />
+        ) : (
+          <MemberLinks items={visibleItems} end={navigationEnd} />
         )}
-        {/* Wraps when the window is only just wide enough, so the end slot never
-            pushes the page sideways (S1-E2-05; CLAUDE.md rule 21). */}
-        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">{endSlot}</div>
+      </nav>
+      {/* Wraps when the window is only just wide enough, so the end slot never pushes the page
+          sideways (S1-E2-05; CLAUDE.md rule 21). 12 px apart, 8 px under 1,200 px (A01). */}
+      <div className="ml-auto flex flex-wrap items-center justify-end gap-2 min-[1200px]:gap-3">
+        {endSlot}
       </div>
     </header>
   );

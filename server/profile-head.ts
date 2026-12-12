@@ -24,8 +24,11 @@ import {
   escapeHtml,
   injectIntoHead,
   injectIntoRoot,
+  linkCardFrom,
+  linkCardTags,
   siteNameOf,
   type DatabaseSettings,
+  type LinkCard,
 } from './link-preview.ts';
 
 /** What a profile's head says. */
@@ -36,6 +39,8 @@ export interface ProfileHead {
   bio: string;
   /** True only for an adult whose profile is open to everyone (profile_is_searchable()). */
   indexable: boolean;
+  /** The drawn writer card (NEWLOOK-13b, board P03), only for an indexable profile; else null. */
+  card?: LinkCard | null;
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
@@ -92,6 +97,7 @@ interface ProfileHeadRow {
   display_name?: string;
   bio?: string;
   indexable?: boolean;
+  card?: { path: string; alt: string } | null;
 }
 
 /**
@@ -120,7 +126,14 @@ export async function fetchProfileHead(
   // Step 2: no profile, or one without a name, has no head.
   const row = (await response.json()) as ProfileHeadRow | null;
   if (row === null || typeof row.display_name !== 'string' || row.display_name === '') return null;
-  return { displayName: row.display_name, bio: row.bio ?? '', indexable: row.indexable === true };
+  const indexable = row.indexable === true;
+  return {
+    displayName: row.display_name,
+    bio: row.bio ?? '',
+    indexable,
+    // The writer card only for an adult's open profile (the database says so too).
+    card: indexable ? linkCardFrom(settings.supabaseUrl, row.card) : null,
+  };
 }
 
 /**
@@ -152,9 +165,12 @@ export function profileHeadTags(
     `<meta property="og:site_name" content="${escapeHtml(page.siteName)}">`,
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:url" content="${escapeHtml(page.url)}">`,
-    `<meta name="twitter:card" content="summary">`,
     `<meta name="twitter:title" content="${title}">`,
   ];
+  // NEWLOOK-13b: the drawn writer card as the picture, the large card on X; without one, the
+  // small text card as before.
+  if (head.indexable && head.card) tags.push(...linkCardTags(head.card));
+  else tags.push(`<meta name="twitter:card" content="summary">`);
   // The bio is the description, only when its owner shows it to everyone.
   if (head.bio !== '') {
     const description = escapeHtml(head.bio);

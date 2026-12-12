@@ -9,7 +9,6 @@
  * What it calls: api/signIn.ts → sendResetLink().
  */
 import type { FormEvent } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
@@ -19,6 +18,7 @@ import { useResetRequest } from '../hooks/useResetRequest';
 
 import { AuthCard } from './AuthCard';
 import { SendProblem } from './SendProblem';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /**
  * Renders the page.
@@ -26,7 +26,7 @@ import { SendProblem } from './SendProblem';
  * @returns the reset request screen
  */
 export function ForgotPasswordPage() {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const request = useResetRequest();
   const isSending = request.state === 'sending';
 
@@ -39,6 +39,10 @@ export function ForgotPasswordPage() {
   return (
     <AuthCard
       documentTitle={t('forgot.documentTitle')}
+      band={{
+        titleLines: [t('forgot.band.title1'), t('forgot.band.title2')],
+        lead: t('forgot.band.lead'),
+      }}
       heading={request.hasSent ? t('forgot.sentHeading') : t('forgot.heading')}
       intro={
         request.hasSent ? t('forgot.sentBody', { email: request.email.trim() }) : t('forgot.body')

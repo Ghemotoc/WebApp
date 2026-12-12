@@ -18,14 +18,18 @@ Each space owns one hidden forum, so its threads reuse the forums feature (`Thre
   `lib/pictureOutcome.ts`: what the logo and banner upload fields say after an upload.
 - `components/SpacesPage.tsx` (`/spaces`) with a `SpaceCard` per space (G8b), each starting with
   a 64 px `SpaceTile` (the logo or the colour, CALM-9 F06); `SpacesCard` on the forum index with
-  a `SpaceCoverCard` per space (CALM-9 F01).
-- `components/SpacePage.tsx` (`/spaces/:spaceSlug`): `SpaceBreadcrumb`, `SpaceHeaderCard`
-  (`SpaceBannerBand`, `SpaceLogo`, `SpaceFacts`, `SpaceJoinActions`, Report: everything on the
-  banner, in the colour that reads on it; G8b), the forums' `ThreadList`,
-  `SpaceRequestsCard`, `SpaceRulesCard` and `SpaceRunsCard`.
+  a 40 px `SpaceTile` row per space (board F01, NEWLOOK-9b).
+- `components/SpacePage.tsx` (`/spaces/:spaceSlug`, board F08, NEWLOOK-9b): on the left
+  `SpaceBreadcrumb`, `SpaceHeaderCard` (the `SpaceBannerBand` strip, then the name with
+  `SpaceLogo`, `SpaceFacts`, the description and `SpaceJoinActions`: New thread, Joined with
+  `SpaceLeaveDialog`, Share, Report and `SpaceToolLinks`) and the forums' `ThreadList`; in the
+  400 px side column `SpaceRequestsCard`, `SpaceRulesCard`, `SpaceRunsCard` and the box ad.
 - `components/NewSpacePage.tsx` (`/spaces/new`) and `SpaceSettingsPage.tsx`
-  (`/spaces/:spaceSlug/settings`), both with `SpaceFormCard` and `SpaceForm` (`SpaceNameField`,
-  `SpaceBannerChoice`, `SpaceRadioGroup`).
+  (`/spaces/:spaceSlug/settings`), both with `SpaceForm` (`SpaceNameField`, `SpaceBannerChoice`,
+  `SpaceRadioGroup`) in three boxes (About, Look, Who can join and post; ids in
+  `lib/spaceFormBoxIds.ts`). Create a space (board F07, NEWLOOK-9b) lays them in the settings
+  layout (`SettingsColumns`, `SettingsBox`, `SettingsAnchorMenu` in `src/components/ui/`) with
+  `NewSpaceSide`: the title, a menu of the boxes and a preview of the list row.
 - `components/SpaceNewThreadPage.tsx` (`/spaces/:spaceSlug/new`): the forums' `NewThreadForm` on
   the space's forum.
 - `api/spaceModeration.ts` and `hooks/useSpaceModeration.ts` (part b): `space_moderators()`,
@@ -35,8 +39,9 @@ Each space owns one hidden forum, so its threads reuse the forums feature (`Thre
   `SpaceAddModerator`, `SpacePowerChoices`); `SpaceToolLinks` on the header;
   `SpaceMembersPage.tsx` (`/spaces/:spaceSlug/members`, with `SpaceMemberRow`) and
   `SpaceLogPage.tsx` (`/spaces/:spaceSlug/log`, with `SpaceLogTable`, `SpaceLogLine` and
-  `SpaceLogWhoSelect`). Bundle BOOKS-7 (boards F10 to F12) adds `SpaceToolsHeader` and
-  `SpaceSectionNav` at the top of each page that runs a space, the members page's
+  `SpaceLogWhoSelect`). Bundle BOOKS-7 (boards F10 to F12) adds
+  `SpaceSectionNav` to each page that runs a space (since NEWLOOK-9b in `SpaceToolsLayout`, the
+  settings layout's side column with `SpaceListPreview`), the members page's
   `SpaceMembersList`, `SpaceMemberMore`, `SpaceMemberReasonForm`, `SpaceMemberInviteForm`,
   `hooks/useMemberFacts.ts`, `hooks/useSpaceMemberChanges.ts` and `SpaceBlockedList` (blocks in `api/spaceBlocks.ts`,
   `hooks/useSpaceBlocks.ts`), and `SpaceModeratorInviteNote` on the space's page, where an invited
@@ -68,13 +73,14 @@ Each space owns one hidden forum, so its threads reuse the forums feature (`Thre
   the settings.
 - `api/classStories.ts` and `hooks/useClassStories.ts` (bundle CLASSES, part c; S1-E8-11):
   sharing a story only with a class (`story_class_share()`, `set_story_class()`) and the class's
-  list (`class_space_stories()`); `StoryClassCard` in Story settings, `ClassSharedStories` (rows of
-  `ClassStoryRow`) and `ShareClassStory` on the class page and `ClassStoriesPage` at
-  `/spaces/<slug>/stories` (BOOKS-8, board G04: the same rows, "Share a story", the tabs and
+  list (`class_space_stories()`); `StoryClassCard` in Story settings, `ClassSharedStories` (a white box of
+  `ClassStoryWordRow`, words only, since NEWLOOK-10) and `ShareClassStory` on the class page and
+  `ClassStoriesPage` at `/spaces/<slug>/stories` (BOOKS-8, board G04: `ClassStoryRow` with covers, "Share a story", the tabs and
   `ClassStoryMakePublic` on the writer's own story).
 - `ClassSpaceContent` (bundle BOOKS-8, board G03): a class space's own page, chosen by `SpacePage`
   for a class: `ClassSpaceHeader`, `ClassSectionTabs` ("Class · Stories 6"), the competition
-  panel, the class points box, `ClassThreads` (with `ClassThreadRow`) and the Winner card. The
+  panel, the class points box, `ClassThreads` (with `ClassThreadRow`, the forum's `ThreadRow` with the homework's due moment
+  since NEWLOOK-10) and the Winner card (yellow since NEWLOOK-10). The
   teacher's page (BOOKS-8b, board G08) adds `ClassTeacherActions` (the class log, invite and
   settings links) and the class points feature's `ClassWeekCard`.
 - `archiveClassSpace()` in `api/classTools.ts` and `useArchiveClass()` (bundle CLASSES, part d):

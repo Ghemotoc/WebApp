@@ -3,7 +3,7 @@
     "button": "Share",
     "buttonLabel": "Share chapter {{number}}",
     "buttonLabelNamed": "Share {{kindInSentence}}",
-    "quoteButton": "Share quote",
+    "quoteButton": "Quote card",
     "quoteCount": "{{count}} of 280 characters",
     "quoteTooLong": "Select 280 characters or fewer to share a quote. You have {{count}}.",
     "passageLink": "Copy link to this passage",

@@ -2,19 +2,14 @@
  * useCertificates: the reads and changes behind "Certificates", one certificate's page and the
  * public check page (bundle CLASSES, part e; story S1-E8-12).
  *
- * Who calls it: MyCertificatesPage, CertificatePage, PrintedNameForm and VerifyCertificatePage.
- * What it calls: api/certificates.ts. After the printed name changes, the list is read again.
+ * Who calls it: MyCertificatesPage, CertificatePage and VerifyCertificatePage.
+ * What it calls: api/certificates.ts.
  */
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { requireClient } from '@/features/account/hooks/useMyNames';
 
-import {
-  CertificateError,
-  listMyCertificates,
-  setPrintedName,
-  verifyCertificate,
-} from '../api/certificates';
+import { CertificateError, listMyCertificates, verifyCertificate } from '../api/certificates';
 
 /** The cache key of the signed-in student's certificates. */
 export const myCertificatesKey = ['my-certificates'];
@@ -41,27 +36,6 @@ export function useMyCertificates() {
     retry: false,
     queryFn: async () => listMyCertificates(await requireClient()),
   });
-}
-
-/**
- * Writes or clears the real name one class certificate prints.
- *
- * @param certificateId - the certificate
- * @returns save(name); the failure, isRunning and isDone
- */
-export function useSetPrintedName(certificateId: string) {
-  const queryClient = useQueryClient();
-  const mutation = useMutation({
-    mutationFn: async (printedName: string) =>
-      setPrintedName(await requireClient(), { certificateId, printedName }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: myCertificatesKey }),
-  });
-  return {
-    save: mutation.mutateAsync,
-    failure: certificateFailureOf(mutation.error),
-    isRunning: mutation.isPending,
-    isDone: mutation.isSuccess,
-  };
 }
 
 /**

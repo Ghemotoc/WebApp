@@ -89,71 +89,65 @@ function asLine(facts: MetaFact[]): string {
 /** A moment well after every date below, so no fact says "today" by accident. */
 const later = new Date('2026-11-20T10:00:00Z');
 
-/** The row options in English, with no likes. */
-const inEnglish = { language: 'en', now: later, likes: null };
+/** The row options in English. */
+const inEnglish = { language: 'en', now: later };
 
 describe('chapterRowFacts', () => {
-  it('a published chapter shows the day, the words and the "Edited on" readers see', () => {
+  it('a published chapter shows the day and the "Edited on" readers see', () => {
     const published = chapter({ state: 'published', firstPublishedAt: '2026-09-05T10:00:00Z' });
-    expect(asLine(chapterRowFacts(english, published, inEnglish))).toBe(
-      '*Published · 5 Sep · 228 words',
-    );
+    expect(asLine(chapterRowFacts(english, published, inEnglish))).toBe('*Published · 5 Sep');
     const edited = { ...published, editedAt: '2026-10-12T10:00:00Z' };
     expect(asLine(chapterRowFacts(english, edited, inEnglish))).toBe(
-      '*Published · 5 Sep · readers see “Edited on 12 Oct” · 228 words',
+      '*Published · 5 Sep · readers see “Edited on 12 Oct”',
     );
   });
 
-  it('a chapter out today says "today", and its likes and the last-chapter mark follow', () => {
+  it('a chapter out today says "today", and the last-chapter mark follows', () => {
     const today = chapter({
       state: 'published',
       firstPublishedAt: '2026-11-20T08:00:00Z',
       isMarkedLast: true,
     });
     inTimeZone('Europe/Bucharest', () => {
-      expect(asLine(chapterRowFacts(english, today, { ...inEnglish, likes: 212 }))).toBe(
-        '*Published · today · 228 words · 212 likes · the last chapter',
+      expect(asLine(chapterRowFacts(english, today, inEnglish))).toBe(
+        '*Published · today · the last chapter',
       );
     });
   });
 
-  it('a draft shows when it was saved and its words', () => {
-    expect(asLine(chapterRowFacts(english, chapter({}), inEnglish))).toBe(
-      '*Draft · saved 23 Oct · 228 words',
-    );
+  it('a draft shows when it was saved', () => {
+    expect(asLine(chapterRowFacts(english, chapter({}), inEnglish))).toBe('*Draft · saved 23 Oct');
     const facts = chapterRowFacts(romanian, chapter({ wordCount: 1 }), {
       ...inEnglish,
       language: 'ro',
     });
-    expect(asLine(facts)).toMatch(/^\*Ciornă · salvat pe 23 oct.* · 1 cuvânt$/);
+    expect(asLine(facts)).toMatch(/^\*Ciornă · salvat pe 23 oct/);
   });
 
   it('a scheduled chapter shows when it goes live on the writer’s own clock (CALM-8b)', () => {
     const scheduled = chapter({ state: 'scheduled', scheduledFor: '2026-10-24T15:00:00Z' });
     inTimeZone('Europe/Bucharest', () => {
       expect(asLine(chapterRowFacts(english, scheduled, inEnglish))).toBe(
-        '*Scheduled · goes live Saturday 24 October at 18:00, local time · 228 words',
+        '*Scheduled · goes live Saturday 24 October at 18:00, local time',
       );
     });
     inTimeZone('Europe/Stockholm', () => {
       const facts = chapterRowFacts(romanian, scheduled, { ...inEnglish, language: 'ro' });
-      expect(asLine(facts)).toBe(
-        '*Programat · apare sâmbătă, 24 octombrie la 17:00, ora locală · 228 de cuvinte',
-      );
+      expect(asLine(facts)).toBe('*Programat · apare sâmbătă, 24 octombrie la 17:00, ora locală');
     });
   });
 
   it('an unpublished chapter says readers can’t open it and comments are kept', () => {
     const unpublished = chapter({ state: 'unpublished', unpublishedAt: '2026-10-20T10:00:00Z' });
     expect(asLine(chapterRowFacts(english, unpublished, inEnglish))).toBe(
-      '*Unpublished · 20 Oct · readers can’t open it · comments hidden but kept · 228 words',
+      '*Unpublished · 20 Oct · readers can’t open it · comments hidden but kept',
     );
   });
 
-  it('a moved chapter says where it was, and likes show only on a published chapter', () => {
+  it('a moved chapter says where it was', () => {
     const moved = chapter({ position: 14, wasPosition: 13 });
-    expect(asLine(chapterRowFacts(english, moved, { ...inEnglish, likes: 40 }))).toBe(
-      '*Draft · saved 23 Oct · 228 words · was chapter 13',
+    expect(asLine(chapterRowFacts(english, moved, inEnglish))).toBe(
+      '*Draft · saved 23 Oct · was chapter 13',
     );
   });
 });

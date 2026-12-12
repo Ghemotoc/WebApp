@@ -1,33 +1,29 @@
 {
   "documentTitle": "{{documentTitle}} · Centrul legal · {{productName}}",
-  "heading": "Regulile, pe înțelesul tuturor",
-  "lead": "Fiecare pagină începe cu o versiune scurtă pe care o poate urmări oricine. Textul legal complet este sub fiecare parte. Dacă vreodată cele două par să nu se potrivească, întreabă-ne.",
+  "sideHeading": "Informații legale",
+  "sideMeta": "Regulile, pe înțelesul tuturor",
+  "lead": "Fiecare parte începe cu o versiune scurtă pe care o poate urmări oricine. Dacă vreodată cele două par să nu se potrivească, întreabă-ne.",
   "documentsNavLabel": "Documente legale",
   "documents": {
     "terms": {
       "tab": "Termeni",
-      "name": "Termenii",
-      "intro": "Acordul dintre tine și {{productName}}. Citește versiunea scurtă din fiecare casetă. Textul complet este sub ea."
+      "name": "Termenii"
     },
     "privacy": {
       "tab": "Nota de confidențialitate",
-      "name": "Nota de confidențialitate",
-      "intro": "Ce colectăm despre tine, de ce avem nevoie de asta și ce poți face în privința asta."
+      "name": "Nota de confidențialitate"
     },
     "guidelines": {
       "tab": "Regulile comunității",
-      "name": "Regulile comunității",
-      "intro": "Cum ne purtăm unii cu alții aici. Se aplică poveștilor, comentariilor, forumurilor și mesajelor private."
+      "name": "Regulile comunității"
     },
     "contact": {
       "tab": "Contact",
-      "name": "Contact și datele companiei",
-      "intro": "Cum ne poți contacta: ca utilizator, ca autoritate sau pentru ordine de eliminare, și cine administrează {{productName}}."
+      "name": "Contact și datele companiei"
     },
     "accessibility": {
       "tab": "Accesibilitate",
-      "name": "Declarație de accesibilitate",
-      "intro": "Cum respectă {{productName}} WCAG 2.2 AA, ce nu funcționează încă și cum ne poți spune despre o barieră."
+      "name": "Declarație de accesibilitate"
     }
   },
   "status": {
@@ -40,7 +36,6 @@
   "summaryHeading": "Pe scurt",
   "shortVersion": "Pe scurt",
   "fullText": "Text complet",
-  "loading": "Se încarcă documentul…",
   "loadFailed": {
     "title": "Nu am putut încărca această pagină",
     "body": "Verifică conexiunea și încearcă din nou.",
@@ -48,7 +43,7 @@
   },
   "notFound": {
     "title": "Nu există niciun document la această adresă",
-    "body": "Alege unul dintre documentele de mai sus."
+    "body": "Alege unul dintre documentele din listă."
   },
   "update": {
     "regionLabel": "Reguli actualizate",

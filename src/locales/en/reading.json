@@ -6,8 +6,6 @@
     "by": "by",
     "tags": "Tags",
     "writerEyebrow": "The writer",
-    "authorEyebrow": "The author",
-    "classicAuthorNote": "A classic in the public domain. Its author died in {{year}}.",
     "labelsHeading": "Labels from the writer",
     "languageLabel": "Language",
     "firstPublishedLabel": "First published",
@@ -24,6 +22,10 @@
     "aiLabel": "AI use",
     "contentNoteHeading": "Content notes from the writer",
     "chaptersHeading": "Chapters",
+    "poemCountFact_other": "{{count}} poems",
+    "poemCountFact_few": "{{count}} poems",
+    "poemCountFact_one": "{{count}} poem",
+    "chaptersHeading_poem": "Poems",
     "chapterNumber": "Chapter {{number}}",
     "untitledChapter": "Untitled",
     "editedOn": "Edited {{date}}",
@@ -47,23 +49,27 @@
     "likes_few": "{{value}} likes",
     "comments_few": "{{value}} comments",
     "chapterCount_few": "{{count}} chapters",
-    "classicSource": "Text from:",
-    "classicTranslator": "Translated by {{name}}.",
+    "classicSource": "Source:",
     "rankBadges": "Where this story ranks in its tags",
     "rankBadge": "#{{rank}} in {{tag}}",
-    "rankBadgeOutOf_one": "out of {{count}} story",
-    "rankBadgeOutOf_few": "out of {{count}} stories",
-    "rankBadgeOutOf_other": "out of {{count}} stories",
     "world": {
       "heading": "The story’s world",
       "areas": {
         "characters": "Characters",
-        "relationship_map": "Map",
+        "relationship_map": "Relationship map",
         "family_tree": "Family tree",
-        "bible": "World",
+        "bible": "Story world",
         "timeline": "Timeline"
       },
-      "sharedHeading": "Shared by the writer"
+      "sharedHeading": "Shared by the writer",
+      "areaNotes": {
+        "characters": "The people in the story",
+        "relationship_map": "Who is related to whom",
+        "family_tree": "Who descends from whom",
+        "bible": "Places, objects and rules",
+        "timeline": "What happens when"
+      },
+      "fromAtlas": "From the writer’s Story Atlas."
     },
     "youAreHere": "You are here, {{percent}}%",
     "youAreHereLink": "You are here, {{percent}}% through chapter {{number}}. Go back to that place",
@@ -107,13 +113,61 @@
     "readOnWebAndApps": "On the web, and in the apps once they launch",
     "webAndApp": "Web and app",
     "writerFollowers_few": "{{value}} followers",
-    "writerReads_few": "{{value}} reads"
+    "writerReads_few": "{{value}} reads",
+    "factsLabel": "About this story",
+    "ratingTipLabel": "What {{rating}} means",
+    "ratingTip": {
+      "all_ages": "All ages: anyone can read it.",
+      "13_plus": "13+: for readers 13 and over. Peril and strong feelings, no explicit scenes.",
+      "16_plus": "16+: for readers 16 and over. Stronger themes; the writer says why in the content note.",
+      "18_plus": "18+: for adults only. Hidden from anyone under 18."
+    },
+    "chapterRead": "Read",
+    "placePercent": "{{percent}}%",
+    "foldRange": "Chapters {{from}} to {{to}}",
+    "foldRange_poem": "Poems {{from}} to {{to}}",
+    "foldRead": "Read",
+    "showCount": "Show {{value}}",
+    "viewChapters": "View {{value}}",
+    "reportShort": "Report",
+    "reportShortEnd": "this story",
+    "blockWriter": "Block",
+    "updatesLabel": "Updates",
+    "updatesLabel_poem": "Updates",
+    "lastUpdateLabel": "Last chapter",
+    "readsLabel": "Reads",
+    "likesLabel": "Likes",
+    "updatesOn": {
+      "0": "Sundays",
+      "1": "Mondays",
+      "2": "Tuesdays",
+      "3": "Wednesdays",
+      "4": "Thursdays",
+      "5": "Fridays",
+      "6": "Saturdays"
+    },
+    "threadChapter": "Chapter {{number}}",
+    "threadChapter_poem": "Poem {{number}}",
+    "threadChapterNamed": "{{kind}}",
+    "threadBarLabel": "{{percent}}% read",
+    "rankOf": "of {{value}}",
+    "rankedHeading": "Ranked",
+    "classicTranslatedBy": "Translated by {{name}}",
+    "inLibraryLabel": "In the library",
+    "inLibraryValue": "{{have}} of {{count}}",
+    "sourceLabel": "Source",
+    "classicFact": "Classic",
+    "partsInLibraryFact_one": "{{have}} of {{count}} part",
+    "partsInLibraryFact_few": "{{have}} of {{count}} parts",
+    "partsInLibraryFact_other": "{{have}} of {{count}} parts"
   },
   "reader": {
     "documentTitle": "{{chapter}} · {{story}}",
     "next": "Next chapter",
     "kicker": "Chapter {{number}} of {{total}}",
+    "kicker_poem": "Poem {{number}} of {{total}}",
     "kickerNumberOnly": "Chapter {{number}}",
+    "kickerNumberOnly_poem": "Poem {{number}}",
     "by": "by",
     "minutes_one": "{{count}} min read",
     "minutes_few": "{{count}} min read",
@@ -124,15 +178,12 @@
     "edited": "edited {{date}}",
     "untitled": "Untitled chapter",
     "readNext": "Next: chapter {{number}}",
+    "readNext_poem": "Next: poem {{number}}",
     "readNextNamed": "Next: {{kind}}",
     "latestChapter": "That’s the latest chapter so far.",
-    "endOfStory": "That’s the end of the story.",
-    "completedChapters_one": "Completed · {{count}} chapter",
-    "completedChapters_few": "Completed · {{count}} chapters",
-    "completedChapters_other": "Completed · {{count}} chapters",
     "moreBy": "More by {{name}}",
     "whatNext": "What next",
-    "storyComplete": "{{story}} is complete. It moves to Finished in the Library, and readers who follow it get one last notification.",
+    "storyComplete": "{{story}} moves to Finished in the Library, and followers get one last notification.",
     "nextChapterDay": "Next chapter {{day}}",
     "lastChapterDay": "Last chapter {{day}}",
     "chapterDay": {
@@ -150,6 +201,7 @@
     "reportLabel": "chapter {{number}} of {{story}}",
     "reportLabelNamed": "{{kind}} of {{story}}",
     "savedPlace": "You stopped {{percent}}% of the way through this chapter.",
+    "savedPlace_poem": "You stopped {{percent}}% of the way through this poem.",
     "goToSavedPlace": "Go back there",
     "sharedPassage": {
       "found": "You opened a link to a passage. It’s highlighted below.",
@@ -165,16 +217,21 @@
       "earlier_few": "{{count}} comments on an earlier version of this chapter",
       "earlier_other": "{{count}} comments on an earlier version of this chapter",
       "sheetLabel": "Comments on this paragraph",
-      "earlierSheetLabel": "Comments on an earlier version"
+      "earlierSheetLabel": "Comments on an earlier version",
+      "writerAnswered": "{{name}}, the writer answered"
     },
     "chapterBar": "Chapter",
     "backTo": "Back to {{story}}",
     "chapterNavigation": "Chapter navigation",
+    "navigation": {
+      "latest": "Latest",
+      "theEnd": "The end",
+      "sideName": "{{words}}: {{title}}"
+    },
     "previousChapter": "Previous chapter",
     "previousChapterNamed": "Previous chapter: {{title}}",
     "nextChapter": "Next chapter",
     "nextChapterNamed": "Next chapter: {{title}}",
-    "commentOnChapter": "Comment on the chapter",
     "tools": "Reading tools",
     "about": {
       "title": "About this story",
@@ -189,11 +246,42 @@
       "button_one": "{{count}} comment on: {{words}}",
       "button_few": "{{count}} comments on: {{words}}",
       "button_other": "{{count}} comments on: {{words}}",
-      "comment": "Comment",
+      "comment": "Add a note",
       "tooLong": "Select less to comment",
       "tooLongHint": "Up to {{limit}} characters. These words have {{count}}.",
       "barLabel": "Comment on the chosen words"
-    }
+    },
+    "storyButton": "Story",
+    "backToStoryPage": "Back to the story page",
+    "theLastChapter": "the last chapter",
+    "theLastChapter_poem": "the last poem",
+    "chapterComments": "Chapter comments",
+    "endLine": {
+      "storyEnd": "That’s the end of the story",
+      "completed": "Completed",
+      "chapters_one": "{{count}} chapter",
+      "chapters_few": "{{count}} chapters",
+      "chapters_other": "{{count}} chapters",
+      "next": "{{place}}, {{title}}",
+      "newToday": "New today",
+      "minutes_one": "{{count}} min",
+      "minutes_few": "{{count}} min",
+      "minutes_other": "{{count}} min"
+    },
+    "endMeta": {
+      "notes_one": "{{shown}} note",
+      "notes_few": "{{shown}} notes",
+      "notes_other": "{{shown}} notes",
+      "comments_one": "{{shown}} comment",
+      "comments_few": "{{shown}} comments",
+      "comments_other": "{{shown}} comments",
+      "both": "{{notes}} and {{comments}} on this chapter",
+      "onChapter": "{{words}} on this chapter",
+      "readers_one": "{{shown}} reader reached the end",
+      "readers_few": "{{shown}} readers reached the end",
+      "readers_other": "{{shown}} readers reached the end"
+    },
+    "notInLanguageYet": "not in {{language}} yet"
   },
   "teaser": {
     "shared": "Shared with you · chapter {{number}} of {{total}}",
@@ -215,7 +303,12 @@
     "byWriter": "by {{name}}",
     "matureReaders": "For mature readers",
     "picture": "Picture: {{alt}}",
-    "quoted": "“{{passage}}”"
+    "quoted": "“{{passage}}”",
+    "shareStory": "{{genre}} by {{name}}. Read free on {{site}}.",
+    "shareStoryMature": "{{genre}} for mature readers by {{name}}. Read it on {{site}}.",
+    "shareChapter": "{{chapter}} of {{title}}, by {{name}}. Read it free on {{site}}.",
+    "shareClassic": "{{title}} by {{name}}. Read the whole classic free on {{site}}.",
+    "storyWord": "story"
   },
   "likes": {
     "like": "Like this chapter",
@@ -278,13 +371,13 @@
   },
   "poem": {
     "stanza": "Stanza {{number}}",
-    "layout": "Poem"
+    "layout": "a poem"
   },
   "play": {
     "characters": "Characters",
     "charactersButton": "Characters",
     "close": "Close characters",
-    "layout": "Play"
+    "layout": "a play"
   },
   "editions": {
     "translatedFromBy": "Translated from {{language}} by {{name}}"
@@ -316,8 +409,7 @@
     "title": "Contents",
     "close": "Close contents",
     "youAreHere": "You are here",
-    "loading": "Loading the chapters…",
-    "row": "{{number}}. {{title}}"
+    "loading": "Loading the chapters…"
   },
   "footnote": {
     "label": "Footnote {{number}}",
@@ -334,7 +426,12 @@
       "cc0": "CC0 (public domain)",
       "public-domain-transcription": "Public-domain transcription"
     },
-    "sourceMissing": "Source to be added."
+    "sourceMissing": "Source to be added.",
+    "sourceName": {
+      "wikisource": "Wikisource",
+      "standard-ebooks": "Standard Ebooks",
+      "gutenberg": "Gutenberg"
+    }
   },
   "missingParts": {
     "heading": "Parts",
@@ -345,7 +442,6 @@
     "readerSummary_few": "{{have}} of {{count}} parts are in the library.",
     "readerSummary_other": "{{have}} of {{count}} parts are in the library.",
     "switchLabel": "Show missing parts",
-    "switchHint": "Greyed out, in their place. Turn off to list only the ones you can read.",
     "notInLibrary": "Not in the library",
     "runTitle": "{{first}} to {{last}}",
     "runCount_one": "{{count}} not in the library",
@@ -362,6 +458,13 @@
     "whyHeading": "Why some are missing",
     "whyText": "This edition has {{have}} of the {{count}} parts. The others have no free edition in the library yet.",
     "tellUs": "Tell us about a free edition",
-    "reading": "Reading"
+    "reading": "Reading",
+    "minutes_one": "{{count}} min",
+    "minutes_few": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "hiddenCount_one": "{{count}} missing part hidden.",
+    "hiddenCount_few": "{{count}} missing parts hidden.",
+    "hiddenCount_other": "{{count}} missing parts hidden.",
+    "navigationPlace": "{{number}} of {{count}} in the library"
   }
 }

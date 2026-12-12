@@ -1,22 +1,24 @@
 /**
- * ManagedChapterRow: one chapter on a story's Chapters page (story S1-E3-04; board D03, user
- * story 5.3).
+ * ManagedChapterRow: one chapter on a story's Chapters page (story S1-E3-04; user story 5.3;
+ * board D03 of the website new look, NEWLOOK-7a).
  *
- * What it shows, left to right: the title with its number ("Chapter 3: The lighthouse", a link
- * to the editor) over a meta line that says what readers know ("Published · 18 Sep · 2,300
- * words", "Draft · saved 23 Oct · 240 words", "… · the last chapter"; lib/chapterListText.ts),
- * then ChapterRowActions. The number is the chapter's place in the reading order, so it changes
- * when the chapter moves; a chapter whose number changed in the last 7 days says where it was
- * ("was chapter 13", GAPS-11). The board's plain row replaces the pills and the drag handle.
+ * What it shows, left to right (board D03's .chrow): the drag mark, the chapter's number in the
+ * reading order (Literata), the title (a link to the editor; a prologue or another named kind
+ * says its kind first, "Prologue: The storm") over a meta line that says what readers know
+ * ("Published · 18 Sep", "Draft · saved 23 Oct", "… · the last chapter"; lib/chapterListText.ts),
+ * the numbers at the right ("64 reads · 18 likes · 9 notes" or "Not out yet";
+ * lib/chapterStats.ts), then ChapterRowActions. The number changes when the chapter moves; a
+ * chapter whose number changed in the last 7 days says where it was ("was chapter 13", GAPS-11).
  * Rename (in More) turns the title into RenameChapterForm; when it closes, focus goes back to
  * the "…" button. Copy link says whether it worked in a status line under the meta line.
- * Dragging: the row's title and meta line are what a person drags (dnd-kit's useSortable; the
- * sensors are in SortableChapterList), so its buttons never start a drag, and nor does the
+ * Dragging: the row's mark, title and meta line are what a person drags (dnd-kit's useSortable;
+ * the sensors are in SortableChapterList), so its buttons never start a drag, and nor does the
  * rename field. The dragged row follows the pointer, so its title link is under it when the
  * button comes up; SortableChapterList drops that click (lib/blockClickAfterDrag.ts).
  * Earlier and Later are the keyboard way.
  * Who uses it: SortableChapterList. What it calls: dnd-kit, ChapterRowActions,
- * RenameChapterForm, MetaLine, lib/chapterListText.ts and sharing's copy helpers.
+ * RenameChapterForm, MetaLine, lib/chapterListText.ts, lib/chapterStats.ts and sharing's copy
+ * helpers.
  */
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -29,18 +31,21 @@ import { chapterShareLink } from '@/features/sharing/lib/shareLink';
 import { chapterHeading } from '@/lib/chapter-kinds';
 import { cn } from '@/lib/utils';
 
+import type { DashboardChapter } from '../api/dashboard';
 import type { ManagedChapter } from '../api/manageChapters';
 import type { ChapterChange } from '../hooks/useManageChapters';
 import { chapterRowFacts } from '../lib/chapterListText';
+import { chapterNumbersText } from '../lib/chapterStats';
 
 import { ChapterRowActions } from './ChapterRowActions';
+import { DragLineIcon } from './ManageChaptersIcons';
 import { RenameChapterForm } from './RenameChapterForm';
 import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
 
 /**
- * A row's title: "Chapter 3: The storm" for a numbered chapter, and "Prologue: The storm" for a
- * prologue, an epilogue and the other kinds (CHAPTER-KINDS). A deleted chapter, which has no
- * number any more, is named by its kind.
+ * A row's title: the title alone for a numbered chapter, whose number has its own column
+ * (board D03), and "Prologue: The storm" for a prologue, an epilogue and the other kinds
+ * (CHAPTER-KINDS).
  *
  * @param t - the manage chapters translate function
  * @param chapter - the row's chapter
@@ -52,9 +57,7 @@ function managedRowTitle(
   chapter: ManagedChapter,
   title: string,
 ): string {
-  if (chapter.kind === 'chapter' && chapter.kindNumber !== null) {
-    return t('manageChapters:rowTitle', { number: chapter.kindNumber, title });
-  }
+  if (chapter.kind === 'chapter') return title;
   return t('manageChapters:namedRowTitle', { kind: chapterHeading(t, chapter), title });
 }
 
@@ -64,8 +67,8 @@ export interface ManagedChapterRowProps {
   chapter: ManagedChapter;
   number: number;
   isLast: boolean;
-  /** The chapter's likes from the writer dashboard, or null. */
-  likes: number | null;
+  /** The chapter's numbers from the writer dashboard, or undefined while they load. */
+  numbers: DashboardChapter | undefined;
   isBusy: boolean;
   onChange: (change: ChapterChange) => void;
   onAskDelete: (chapter: ManagedChapter) => void;
@@ -76,7 +79,6 @@ function ChapterRowText(props: {
   slug: string;
   chapter: ManagedChapter;
   number: number;
-  likes: number | null;
   isRenaming: boolean;
   copyNote: string | null;
   /** dnd-kit's mouse and touch listeners: the text is the part a person drags. */
@@ -87,13 +89,9 @@ function ChapterRowText(props: {
   const { t, i18n } = useManageChaptersTranslation();
   const { chapter } = props;
   const title = chapter.title === '' ? t('manageChapters:untitled') : chapter.title;
-  const facts = chapterRowFacts(t, chapter, {
-    language: i18n.language,
-    now: new Date(),
-    likes: props.likes,
-  });
+  const facts = chapterRowFacts(t, chapter, { language: i18n.language, now: new Date() });
   return (
-    <div {...props.dragListeners} className="flex min-w-0 flex-[1_1_220px] flex-col gap-1">
+    <div {...props.dragListeners} className="flex min-w-0 flex-[1_1_200px] flex-col gap-1">
       {props.isRenaming ? (
         <RenameChapterForm
           code={chapter.code}
@@ -106,7 +104,7 @@ function ChapterRowText(props: {
         <Link
           to={`/write/s/${props.slug}/c/${chapter.code}`}
           draggable={false}
-          className="w-fit type-label font-semibold break-words text-ink-heading no-underline hover:underline"
+          className="w-fit type-label font-semibold break-words text-ink no-underline hover:underline"
         >
           {managedRowTitle(t, chapter, title)}
         </Link>
@@ -168,6 +166,7 @@ function useCopyLink(slug: string, chapter: ManagedChapter, number: number) {
  * @returns the list item
  */
 export function ManagedChapterRow(props: ManagedChapterRowProps) {
+  const { t } = useManageChaptersTranslation();
   const { chapter, number } = props;
   const renaming = useRenaming();
   const copying = useCopyLink(props.slug, chapter, number);
@@ -184,15 +183,22 @@ export function ManagedChapterRow(props: ManagedChapterRowProps) {
       ref={setNodeRef}
       style={style}
       className={cn(
-        'relative flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-hairline bg-page py-3 select-none',
-        isDragging && 'z-10 rounded-card shadow-card',
+        'relative flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-hairline bg-page px-1 py-3 select-none',
+        isDragging && 'z-10 rounded-card shadow-popover',
       )}
     >
+      {/* The drag mark and the number belong to the part a person drags. */}
+      <span
+        {...(renaming.isRenaming ? {} : listeners)}
+        className="flex flex-none cursor-grab items-center gap-4 text-ink-muted"
+      >
+        <DragLineIcon />
+        <span className="w-7 type-subheading text-ink-heading">{chapter.kindNumber ?? ''}</span>
+      </span>
       <ChapterRowText
         slug={props.slug}
         chapter={chapter}
         number={number}
-        likes={props.likes}
         isRenaming={renaming.isRenaming}
         copyNote={copying.copyNote}
         dragListeners={renaming.isRenaming ? undefined : listeners}
@@ -202,6 +208,9 @@ export function ManagedChapterRow(props: ManagedChapterRowProps) {
           renaming.stop();
         }}
       />
+      <p className="m-0 flex-none type-meta whitespace-nowrap text-ink-muted min-[600px]:w-[280px] min-[600px]:text-right">
+        {chapterNumbersText(t, chapter, props.numbers)}
+      </p>
       <ChapterRowActions
         slug={props.slug}
         chapter={chapter}

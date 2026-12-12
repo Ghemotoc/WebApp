@@ -3,7 +3,8 @@
  * description (bundle BOOKS-8, part 8b; board G07-ClassNew, user story 8.7: "Class name, grade
  * and school are needed").
  *
- * Each field is at most 480 px wide, as on the board. A field that was empty when "Create the
+ * Each field is a row of the "About the class" box (SettingsBox draws the line above each) and at
+ * most 480 px wide, as on the board. A field that was empty when "Create the
  * class" was pressed says what is missing under it (DoD: buttons are never greyed out).
  * Who uses it: NewClassSpaceForm. What it calls: SpaceNameField (the name is checked as the
  * teacher types), TextInput, Select, Textarea and FieldProblem.
@@ -78,35 +79,43 @@ function GradeField({ values, change, missing }: Omit<ClassNewFieldsProps, 'name
 export function ClassNewFields({ values, change, missing, nameProblem }: ClassNewFieldsProps) {
   const { t } = useSpacesTranslation();
   return (
-    <div className="flex max-w-[480px] flex-col gap-6">
-      <SpaceNameField
-        fieldId={classFieldIds.name}
-        label={t('classNew.name')}
-        hint={t('classNew.nameHint')}
-        value={values.name}
-        onChange={(name) => change({ name })}
-        ownName={null}
-        sentProblem={nameProblem}
-        missingMessage={missing.name === true ? t('classNew.nameMissing') : undefined}
-      />
-      <GradeField values={values} change={change} missing={missing} />
-      <TextInput
-        id={classFieldIds.school}
-        label={t('classNew.school')}
-        hint={t('classNew.schoolHint')}
-        value={values.school}
-        maxLength={120}
-        onChange={(event) => change({ school: event.target.value })}
-        errorMessage={missing.school === true ? t('classNew.schoolMissing') : undefined}
-      />
-      <Textarea
-        id={classFieldIds.description}
-        label={t('classNew.description')}
-        value={values.description}
-        maxLength={300}
-        rows={3}
-        onChange={(event) => change({ description: event.target.value })}
-      />
-    </div>
+    <>
+      <div className="max-w-[480px]">
+        <SpaceNameField
+          fieldId={classFieldIds.name}
+          label={t('classNew.name')}
+          hint={t('classNew.nameHint')}
+          value={values.name}
+          onChange={(name) => change({ name })}
+          ownName={null}
+          sentProblem={nameProblem}
+          missingMessage={missing.name === true ? t('classNew.nameMissing') : undefined}
+        />
+      </div>
+      <div className="max-w-[480px]">
+        <GradeField values={values} change={change} missing={missing} />
+      </div>
+      <div className="max-w-[480px]">
+        <TextInput
+          id={classFieldIds.school}
+          label={t('classNew.school')}
+          hint={t('classNew.schoolHint')}
+          value={values.school}
+          maxLength={120}
+          onChange={(event) => change({ school: event.target.value })}
+          errorMessage={missing.school === true ? t('classNew.schoolMissing') : undefined}
+        />
+      </div>
+      <div className="max-w-[480px]">
+        <Textarea
+          id={classFieldIds.description}
+          label={t('classNew.description')}
+          value={values.description}
+          maxLength={300}
+          rows={3}
+          onChange={(event) => change({ description: event.target.value })}
+        />
+      </div>
+    </>
   );
 }

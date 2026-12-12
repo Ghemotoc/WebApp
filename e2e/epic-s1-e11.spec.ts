@@ -26,6 +26,7 @@ import { expect, test } from './support/test';
 import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
+import { fillBirthDate } from './support/birthDate';
 
 /** The stamp every synthetic account of this run carries, so clean-up finds it. */
 const stamp = Date.now();
@@ -111,7 +112,7 @@ test.describe('epic S1-E11 journeys', () => {
     await visitorPage.getByRole('textbox', { name: 'Username' }).fill(`epic.e11.${stamp}`);
     await visitorPage.getByLabel('Password', { exact: true }).fill('a long enough passphrase');
     await visitorPage.getByLabel('Confirm password').fill('a long enough passphrase');
-    await visitorPage.getByRole('combobox', { name: 'Year of birth' }).selectOption('1990');
+    await fillBirthDate(visitorPage, '1990-03-14');
     await visitorPage.getByRole('checkbox').check();
     await visitorPage.getByRole('button', { name: 'Create account' }).click();
     await expect(visitorPage.getByRole('status').getByText(/We sent a link/)).toBeVisible();
@@ -244,7 +245,7 @@ test.describe('epic S1-E11 journeys', () => {
     // whatever their interface language (decided 17 Oct 2026, 19:16).
     const american = await openAsVisitor(browser, '/', 'ro', 'US');
     await expect(american.getByRole('heading', { level: 1 })).toHaveText(
-      'Write stories. Get read.',
+      'Read more. Write more. Talk about it.',
     );
   });
 

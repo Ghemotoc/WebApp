@@ -4,7 +4,7 @@
  * Undo” for 8 seconds)").
  *
  * Reads as a row: "Event", the title and the description as a meta line, whose [[Name]] links
- * are links (S1-E17-31). The "…" More menu holds Edit, which opens the fields in place (each
+ * are links (S1-E17-31), then "Readers learn this in chapter N." when it waits for a chapter. The "…" More menu holds Edit, which opens the fields in place (each
  * saves by itself) with Done to close them, and Delete, which deletes at once and offers Undo in
  * the shared note for 8 seconds (design books item 14); Undo puts the event back exactly as it
  * was, its "Keep private" and the chapter it waits for included (restore_story_event()).
@@ -39,6 +39,8 @@ export interface TimelineEventItemProps {
   putBack: (removed: RemovedStoryEvent) => Promise<void>;
   /** Called once the event is deleted, so the focus has somewhere to go. */
   onRemoved: () => void;
+  /** The chapter number readers must reach to see it ("Readers see it from"), or null. */
+  learnedIn: number | null;
 }
 
 /** The sort value box: it saves only a number, as the form asks. */
@@ -156,6 +158,7 @@ export function TimelineEventItem(props: TimelineEventItemProps) {
       sortValue={event.sortValue}
       end={
         <RowMoreMenu
+          isCompact
           label={t('storyline.timeline.more', { title: event.title })}
           items={menuItems}
         />
@@ -165,6 +168,12 @@ export function TimelineEventItem(props: TimelineEventItemProps) {
       {event.description !== '' && !isEditing && (
         <p className="m-0 type-meta break-words whitespace-pre-line text-ink-muted">
           <CrossLinkText text={event.description} />
+        </p>
+      )}
+      {/* Board E29: "Readers learn this in chapter 10." for an event that waits for a chapter. */}
+      {props.learnedIn !== null && !isEditing && (
+        <p className="m-0 type-meta text-ink-muted">
+          {t('storyline.timeline.learnedIn', { number: props.learnedIn })}
         </p>
       )}
       {isEditing && <EventFields event={event} save={save} onDone={() => setIsEditing(false)} />}

@@ -7,14 +7,21 @@
  * reader's chapter bar already holds Back, the story's title and Aa, so while it is on screen the
  * shell leaves its own header out and the paper fills the screen under one glass bar. Pages that
  * show no chapter bar at the same address (the teaser for visitors, "not available") keep header
- * A, because they never ask. From 1024 px the website's top bar always stays.
+ * A, because they never ask. From 1024 px the website's top bar stays, except while the reader's
+ * chapter bar is on screen: board B02 draws the reader under its own bar alone, at every width
+ * (NEWLOOK-5b, usePageOwnsEveryHeader).
  * Who uses it: AppLayout (provides the setter and reads the answer) and usePageOwnsNarrowHeader
  * (pages that draw their own bar). What it calls: React context only.
  */
 import { createContext, useContext, useLayoutEffect } from 'react';
 
-/** Tells the shell whether the page on screen draws its own narrow-screen bar. */
-export const PageHeaderContext = createContext<(isOwned: boolean) => void>(() => undefined);
+/** Which of the shell's headers the page on screen stands in for. */
+export type PageHeaderOwnership = 'none' | 'narrow' | 'every';
+
+/** Tells the shell which of its headers the page on screen draws its own bar in place of. */
+export const PageHeaderContext = createContext<(ownership: PageHeaderOwnership) => void>(
+  () => undefined,
+);
 
 /**
  * Says, for as long as the calling component is on screen, that the page draws its own bar, so
@@ -22,9 +29,26 @@ export const PageHeaderContext = createContext<(isOwned: boolean) => void>(() =>
  * before the browser paints the bar under it.
  */
 export function usePageOwnsNarrowHeader(): void {
-  const setIsOwned = useContext(PageHeaderContext);
+  useHeaderOwnership('narrow');
+}
+
+/**
+ * Says, for as long as the calling component is on screen, that the page draws its own bar at
+ * every width, so the website's top bar steps aside too (the reader's bar, board B02, NEWLOOK-5b).
+ */
+export function usePageOwnsEveryHeader(): void {
+  useHeaderOwnership('every');
+}
+
+/**
+ * Sets the ownership while the caller is on screen and gives it back when it leaves.
+ *
+ * @param ownership - which headers the page stands in for
+ */
+function useHeaderOwnership(ownership: PageHeaderOwnership): void {
+  const setOwnership = useContext(PageHeaderContext);
   useLayoutEffect(() => {
-    setIsOwned(true);
-    return () => setIsOwned(false);
-  }, [setIsOwned]);
+    setOwnership(ownership);
+    return () => setOwnership('none');
+  }, [setOwnership, ownership]);
 }

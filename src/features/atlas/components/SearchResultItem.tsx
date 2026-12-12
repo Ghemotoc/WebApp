@@ -60,7 +60,7 @@ export function SearchResultItem({
   return (
     <li
       data-testid="atlas-search-result"
-      className="flex min-w-0 flex-col border-t border-hairline py-3"
+      className="flex min-w-0 flex-col border-b border-hairline py-3"
     >
       <Link
         to={itemAddress(slug, result)}

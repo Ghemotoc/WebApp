@@ -4,10 +4,10 @@
  *
  * Who runs it: `npm run test:e2e` (Supabase started first).
  * What it proves:
- * - a visitor sees "Writers to follow this week" on Discover with a new adult writer's card and a
- *   Follow link (board Discover, shelf 3), and never a 14-year-old whose parent hasn't said yes;
+ * - a visitor sees "New and rising writers" on Read with a new adult writer's card and a Follow
+ *   link (board A04, NEWLOOK-4), and never a 14-year-old whose parent hasn't said yes;
  * - the writer turns "Suggest me and my stories to other people" off in Settings › Privacy and
- *   leaves the shelf at once;
+ *   leaves the row at once;
  * - a parent opens the one-question page signed out, says yes, sees it confirmed, and can take it
  *   back from the same page (GDPR art. 7(3));
  * - the one-question page passes axe at 390 px, in Romanian and English.
@@ -93,13 +93,16 @@ test.describe('Writers to follow and the parent’s separate yes (S1-E5-11, S1-E
     browser,
   }) => {
     const page = await openAs(browser, null, '/discover');
-    await expect(page.getByRole('heading', { name: 'Writers to follow this week' })).toBeVisible();
-    const card = page.getByRole('article', { name: 'Lia Scrie' });
+    // Board A04 (NEWLOOK-4): the rising writers are three cards under "New and rising writers".
+    const row = page.getByRole('region', { name: 'New and rising writers', exact: true });
+    await expect(row).toBeVisible();
+    const card = row
+      .getByRole('listitem')
+      .filter({ has: page.getByRole('link', { name: 'Lia Scrie' }) });
     await expect(card).toBeVisible();
-    await expect(card.getByRole('link', { name: 'Harta din pod' })).toBeVisible();
     // Signed out, Follow is a link to log in.
     await expect(card.getByRole('link', { name: 'Get in to follow' })).toBeVisible();
-    await expect(page.getByRole('article', { name: 'kid_14_ok' })).toHaveCount(0);
+    await expect(row.getByRole('link', { name: 'kid_14_ok' })).toHaveCount(0);
     await page.context().close();
   });
 
@@ -116,7 +119,11 @@ test.describe('Writers to follow and the parent’s separate yes (S1-E5-11, S1-E
     await settings.context().close();
     const visitor = await openAs(browser, null, '/discover');
     await expect(visitor.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(visitor.getByRole('article', { name: 'Lia Scrie' })).toHaveCount(0);
+    await expect(
+      visitor
+        .getByRole('region', { name: 'New and rising writers', exact: true })
+        .getByRole('link', { name: 'Lia Scrie' }),
+    ).toHaveCount(0);
     await visitor.context().close();
   });
 

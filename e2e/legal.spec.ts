@@ -15,6 +15,7 @@
  */
 import { type Page } from '@playwright/test';
 import { expect, test } from './support/test';
+import { chooseFooterLanguage } from './support/footerLanguage';
 
 import { checkScreen, everyView } from './support/accessibility';
 import { runSql } from './support/database';
@@ -24,12 +25,18 @@ test('a signed-out visitor opens the terms from the footer, in Romanian, with no
   page,
 }) => {
   await page.goto('/');
-  await page.getByRole('contentinfo').getByRole('link', { name: 'Informații legale' }).click();
+  // NEWLOOK-2: the footer's Legal column starts with Terms, which opens the Legal centre.
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Termeni', exact: true }).click();
 
   await expect(page).toHaveURL(/\/legal\/terms$/);
+  // NEWLOOK-12b (board J08): "Legal" heads the side column; the document's own title is for
+  // screen readers, because the list's current link shows it on screen.
+  await expect(page.getByRole('heading', { level: 1, name: 'Informații legale' })).toBeVisible();
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Regulile, pe înțelesul tuturor' }),
-  ).toBeVisible();
+    page
+      .getByRole('navigation', { name: 'Documente legale' })
+      .getByRole('link', { name: 'Termeni' }),
+  ).toHaveAttribute('aria-current', 'page');
   await expect(
     page.getByRole('heading', { level: 2, name: 'Termeni de utilizare' }),
   ).toHaveAttribute('lang', 'ro');
@@ -55,11 +62,11 @@ async function expectFullTextShows(page: Page, words: RegExp) {
   await expect(section.getByText(words)).toBeVisible();
 }
 
-test('each document opens from the row of documents, and English is one choice away', async ({
+test('each document opens from the list of documents, and English is one choice away', async ({
   page,
 }) => {
   await page.goto('/legal/terms');
-  await page.getByRole('contentinfo').getByRole('combobox', { name: 'Limbă' }).selectOption('en');
+  await chooseFooterLanguage(page, 'English');
   await expect(page.getByRole('heading', { level: 2, name: 'Terms of use' })).toBeVisible();
 
   const documents = page.getByRole('navigation', { name: 'Legal documents' });

@@ -14,7 +14,6 @@
  * saveNewPassword().
  */
 import { useQuery } from '@tanstack/react-query';
-import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 
 import { getSupabaseClient } from '@/lib/supabase';
@@ -24,6 +23,7 @@ import { useNewPasswordForm } from '../hooks/useNewPasswordForm';
 
 import { AuthCard } from './AuthCard';
 import { NewPasswordForm } from './NewPasswordForm';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** The link styled as the main button. */
 const primaryLinkClasses =
@@ -69,7 +69,7 @@ function useResetLink(tokenHash: string | null) {
  * @returns "Opening your link…", the form, the saved message or the expired message
  */
 export function ResetPasswordPage() {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const [searchParams] = useSearchParams();
   const link = useResetLink(searchParams.get('token_hash'));
   const form = useNewPasswordForm();
@@ -85,6 +85,10 @@ export function ResetPasswordPage() {
   return (
     <AuthCard
       documentTitle={t('reset.documentTitle')}
+      band={{
+        titleLines: [t('reset.band.title1'), t('reset.band.title2')],
+        lead: t('reset.band.lead'),
+      }}
       heading={t(texts.heading)}
       intro={texts.intro === undefined ? undefined : t(texts.intro)}
     >

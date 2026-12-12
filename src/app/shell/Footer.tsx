@@ -1,62 +1,66 @@
 /**
- * Footer: the bottom of every member and public screen (story S1-E1-03; redrawn in NIGHT-2 from
- * the footer on every page of the design files, Robert, 23 Nov 2026).
+ * Footer: the bottom of every member and public screen (story S1-E1-03; redrawn in NEWLOOK-2 from
+ * the footer on every new-look board, kit .foot).
  *
- * Design values: a 1 px hairline on top; a few words about the site (or, on a story's pages, the
- * story's sentence and blurb), then three columns of links (Read, Write and talk, Help and legal),
- * four across from 1024 px, two from 640 px and the words above two columns on phones; then
- * the Night mode button and the language drop-down, placed as each size draws them.
- * Headings are 15 px semibold, links 15 px at least 32 px tall with a 44 px row.
- * Decisions: no company line: "An app by …" was taken out everywhere (Robert, 27 Nov 2026,
- * replacing the canvas comment of 16 Oct 2026); the full Device / Light / Night choice stays in
- * Settings › Appearance and
- * the staff footer; the end slot holds the language drop-down from S1-E1-04. Links are listed in
- * src/app/navigation.ts and appear only when their page exists.
- * Robert, 24 Nov 2026, 07:06 UTC: the emblem and the name sit at the top of the first column,
- * above the words, as the same "<brand name>, Home" link the top bar draws (BrandMark, so the logo
- * colour rules are the same), lined up with the words' left edge with 16 px below it.
- * Who uses it: AppLayout. What it calls: BrandMark, useHomeAddress, FooterLinkColumn and
- * NightModeButton.
+ * One slim dark band (Robert, 4 Dec 2026, 19:17 UTC: "it becomes too big when we include the
+ * description of the page for SEO"), Revolver by day and #141416 at night, 40 px above and below,
+ * no hairlines, every word on it white (Robert, 27 Nov 2026: size and weight set the order, never a
+ * faded tint):
+ * - first line: the name as the wordmark (a "<brand name>, Home" link) with the App Store and
+ *   Google Play badges beside it once their links are set (StoreBadges; Robert, 19:39 UTC); at the
+ *   right the two small controls, Night (or Day) and Language (Robert, 19:41 UTC: the button says
+ *   only Language; its menu names each language in itself);
+ * - then one row of five: the words for search engines in a wider first column (the site's line,
+ *   or on a story's pages the story statement, CALM-9s), beside Read, Write, the site's name and
+ *   Legal (footerColumns in src/app/navigation.ts). Never a band of its own.
+ * From 1,200 px the band's sides are 64 px, as the top bar's; from 1,024 px 32 px with 24 px
+ * between the columns (Rules › Narrow windows); under 1,024 px it keeps the earlier responsive
+ * grid: the words across the top, then the columns two by two.
+ * Decisions: no company line ("An app by …" was taken out everywhere, Robert, 27 Nov 2026); the
+ * full Device / Light / Night choice stays in Settings › Appearance.
+ * Who uses it: AppLayout. What it calls: useHomeAddress, StoreBadges, FooterLinkColumn,
+ * NightModeButton and the end slot AppLayout passes (LanguageMenu).
  */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { type FooterColumn, footerColumns } from '@/app/navigation';
-import { PageContainer } from '@/components/ui/PageContainer';
 import { brand } from '@/config/brand';
-import { BrandMark } from '@/features/branding/components/BrandMark';
 import { useHomeAddress } from '@/features/hub/hooks/useHomeAddress';
 import { NightModeButton } from '@/features/theme/components/NightModeButton';
+
+import { StoreBadges } from './StoreBadges';
 
 /** What the footer needs. */
 export interface FooterProps {
   /** The words in the first place; the site's own words when left out. */
   about?: ReactNode;
-  /** Extra controls after the Night mode button, such as the language drop-down. */
+  /** Extra controls after the Night button, such as the Language menu. */
   endSlot?: ReactNode;
 }
 
 /**
- * One column: its heading and its links, each a named navigation landmark.
+ * One column: its heading and its links, each a named navigation landmark. A column whose
+ * heading key is empty is headed by the site's name (names are settings, CLAUDE.md).
  *
  * @param props.column - the column's heading key and links
  * @returns the column
  */
 function FooterLinkColumn({ column }: { column: FooterColumn }) {
   const { t } = useTranslation();
+  const heading = column.titleKey === '' ? brand.productName : t(column.titleKey);
   return (
-    <nav aria-label={t(column.titleKey)}>
-      <h2 className="m-0 font-body type-body leading-5 font-semibold text-ink-heading">
-        {t(column.titleKey)}
-      </h2>
-      <ul className="mt-3 mb-0 flex list-none flex-col gap-1 p-0">
+    <nav aria-label={heading}>
+      <h2 className="m-0 font-body type-body font-semibold text-on-footer">{heading}</h2>
+      <ul className="mt-3 mb-0 flex list-none flex-col p-0">
         {column.links.map((link) => (
-          <li key={link.href}>
-            {/* 32 px tall in a 44 px reach: the column's 2 px gaps add up to the touch target. */}
+          <li key={`${link.href}-${link.labelKey}`}>
+            {/* One link every 30 px, as kit/ag.css .foot .links draws it (24 px lines 6 px apart):
+                each target is 30 px tall, above WCAG 2.2's 24 px; underlined on hover and focus. */}
             <Link
               to={link.href}
-              className="inline-flex min-h-8 items-center type-body text-ink no-underline hover:underline"
+              className="inline-flex min-h-[30px] items-center type-body text-on-footer no-underline hover:underline"
             >
               {t(link.labelKey)}
             </Link>
@@ -68,61 +72,62 @@ function FooterLinkColumn({ column }: { column: FooterColumn }) {
 }
 
 /**
- * Renders the footer. One grid holds every part, so each screen size only moves the parts around
- * (the design files' footer at 1440, 768 and 390 px):
- * - phones: the words across the top, then two columns (Read and Write and talk, then Help and
- *   legal beside Night mode and the language);
- * - from 640 px: two columns (the words beside Read, then Write and talk beside Help and legal),
- *   then a bottom row across the whole width with the small controls at its right edge;
- * - from 1024 px: the words and the three columns in one line of four, then the same bottom row.
+ * The first line: the name and the store badges at the left, the two small controls at the right.
+ *
+ * @param props.endSlot - the controls after the Night button
+ * @returns the line
+ */
+function FooterTopLine({ endSlot }: { endSlot?: ReactNode }) {
+  const { t } = useTranslation();
+  // The name goes where the top bar's logo goes: Home, at "/" (user story 1.1).
+  const homeAddress = useHomeAddress();
+  return (
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="flex min-w-0 flex-wrap items-center gap-6">
+        <Link
+          to={homeAddress}
+          aria-label={t('shell.home', { productName: brand.productName })}
+          className="wordmark inline-flex min-h-8 items-center text-on-footer no-underline"
+        >
+          {brand.productName}
+        </Link>
+        <StoreBadges />
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <NightModeButton />
+        {endSlot}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Renders the footer band.
  *
  * @param props.about - the words in the first place; the site's own words when left out
- * @param props.endSlot - extra controls after the Night mode button, such as the language drop-down
+ * @param props.endSlot - the controls after the Night button, such as the Language menu
  * @returns the footer
  */
 export function Footer({ about, endSlot }: FooterProps) {
   const { t } = useTranslation();
-  // The brand link goes where the top bar's does: Home, at "/" (user story 1.1).
-  const homeAddress = useHomeAddress();
-
   return (
-    <footer className="mt-16">
-      <PageContainer>
-        {/* The top line spans the content column only, as in the design, not the side padding. */}
-        <div className="border-t border-hairline pt-6 pb-8 sm:pt-8 lg:pt-8 lg:pb-12">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-8 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
-            {/* Step 1: the brand link, then the words: the whole width on phones, the first column
-                from 640 px. The link lines up with the words' left edge, 16 px above them (gap-4;
-                Robert, 24 Nov 2026). The link is the mark's own 32 px tall (not the top bar's 44 px)
-                so the space under the cat is the 16 px asked for; 32 px is above the 24 px minimum. */}
-            <div className="col-span-2 flex min-w-0 flex-col items-start gap-4 sm:col-span-1">
-              <Link
-                to={homeAddress}
-                aria-label={t('shell.home', { productName: brand.productName })}
-                className="inline-flex min-h-8 items-center font-heading type-heading font-bold tracking-[-0.01em] text-ink-heading no-underline"
-              >
-                <BrandMark />
-              </Link>
-              {about ?? (
-                <p className="m-0 max-w-[46ch] type-body leading-6 text-ink-muted">
-                  {t('shell.footer.about')}
-                </p>
-              )}
-            </div>
-            {/* Step 2: the three columns of links. */}
-            {footerColumns.map((column) => (
-              <FooterLinkColumn key={column.titleKey} column={column} />
-            ))}
-            {/* Step 3: Night mode and the language, both small: beside Help and legal on phones, and
-                from 640 px a bottom row of its own across the whole width, with the two controls
-                at its right edge (Robert, 27 Nov 2026: smaller and aligned right). */}
-            <div className="flex flex-col items-start gap-3 self-start sm:order-last sm:col-span-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:self-center lg:col-span-4">
-              <NightModeButton />
-              {endSlot}
-            </div>
-          </div>
+    <footer className="mt-24 bg-footer-band px-4 py-10 text-on-footer min-[1024px]:px-8 min-[1200px]:px-16">
+      <FooterTopLine endSlot={endSlot} />
+      <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-8 min-[1024px]:grid-cols-[minmax(0,2.4fr)_repeat(4,minmax(0,1fr))] min-[1024px]:gap-6 min-[1200px]:gap-8">
+        {/* The words: the whole width under 1,024 px, then the wider first column. Long words
+            break inside the column rather than run past it (board B23, the break test). */}
+        <div className="col-span-2 min-w-0 wrap-anywhere min-[1024px]:col-span-1">
+          {about ?? (
+            <p className="m-0 max-w-[56ch] type-meta text-on-footer">{t('shell.footer.about')}</p>
+          )}
         </div>
-      </PageContainer>
+        {footerColumns.map((column) => (
+          <FooterLinkColumn
+            key={column.titleKey === '' ? 'site' : column.titleKey}
+            column={column}
+          />
+        ))}
+      </div>
     </footer>
   );
 }

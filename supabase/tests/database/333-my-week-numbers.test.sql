@@ -60,7 +60,8 @@ where chapter_id in (select chapters.id from public.chapters join public.stories
 select pg_temp.sign_out();
 select is(pg_temp.refusal($$ select public.my_week_numbers() $$), '42501', 'a visitor who isn''t logged in gets no week');
 select pg_temp.sign_in(pg_temp.persona(1)::text);
-select is(public.my_week_numbers(),
+-- The paragraph and total counts NEWLOOK-3c added are tested in 477-hub-details.
+select is(public.my_week_numbers() - 'paragraph_comments' - 'followers_total',
   '{"chapters_posted": 0, "reads": 0, "comments": 0, "followers": 0}'::jsonb,
   'a writer with a quiet week gets four zeros');
 reset role;

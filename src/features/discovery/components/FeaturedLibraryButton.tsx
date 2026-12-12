@@ -13,13 +13,14 @@
  */
 import { Link } from 'react-router';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { useStoryLibraryState } from '@/features/library/hooks/useStoryLibraryState';
 
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
-/** The quiet button's look, shared by the button and the link it turns into. */
-const quietButton =
-  'inline-flex h-11 cursor-pointer items-center rounded-full button-glass px-4 font-semibold no-underline';
+/** The quiet button's look (NEWLOOK-4, board A04), shared by the button and the links. */
+const quietButton = buttonClassName({ variant: 'secondary' }, 'cursor-pointer');
 
 /**
  * Renders the button, the link, or nothing.
@@ -30,8 +31,15 @@ const quietButton =
 export function FeaturedLibraryButton({ storySlug }: { storySlug: string }) {
   const { t } = useDiscoveryTranslation();
   const library = useStoryLibraryState(storySlug);
-  // Step 1: nothing for a visitor, or while the story's shelf loads.
-  if (!library.isSignedIn || library.state === null) return null;
+  // Step 1: a visitor is asked to log in to save it (board A04's note); nothing while it loads.
+  if (!library.isSignedIn) {
+    return (
+      <Link to="/sign-in" className={quietButton}>
+        {t('featured.logInToSave')}
+      </Link>
+    );
+  }
+  if (library.state === null) return null;
   // Step 2: already on a shelf: a link to the Library.
   if (library.state.shelf !== null) {
     return (
@@ -49,6 +57,7 @@ export function FeaturedLibraryButton({ storySlug }: { storySlug: string }) {
         onClick={() => library.changeShelf('saved')}
         className={quietButton}
       >
+        <ActionIcon name="plus" size={20} />
         {t('featured.addToLibrary')}
       </button>
       {library.saveFailed && (

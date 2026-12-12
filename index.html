@@ -47,9 +47,215 @@
     <script src="/theme-init.js"></script>
     <!-- zod's settings, before any app code builds a schema: no eval under the security policy (QA-1c). -->
     <script src="/zod-init.js"></script>
+    <!-- The start-up placeholder's look (skeleton screens; Robert, 10 Dec 2026, 19:16 UTC): written
+         here, not in the app's style sheet, so it draws on the very first paint, before any file has
+         downloaded. Day and night follow data-theme, which theme-init.js has just set. The colours
+         repeat tokens.css (--paper, the top bar, --skeleton, --skeleton-shine); the unit test
+         scripts/boot-placeholder.test.ts keeps them the same. The sweep stops under "Reduce motion"
+         and the "Less motion" switch (data-motion="less"). -->
+    <style>
+      body {
+        margin: 0;
+      }
+      #boot-skeleton {
+        --bsk-page: #ffffff;
+        --bsk-bar: #f6f1fb;
+        --bsk-bar-line: #e6dcef;
+        --bsk-bar-block: #e4dcd3;
+        --bsk-block: #f4f0ec;
+        --bsk-shine: rgb(255 255 255 / 0.7);
+        min-height: 100vh;
+        background: var(--bsk-page);
+      }
+      [data-theme='night'] #boot-skeleton {
+        --bsk-page: #0e0e10;
+        --bsk-bar: #141416;
+        --bsk-bar-line: #2a2a2f;
+        --bsk-bar-block: #232327;
+        --bsk-block: #232327;
+        --bsk-shine: rgb(255 255 255 / 0.06);
+      }
+      #root:has(> div) ~ #boot-skeleton {
+        display: none;
+      }
+      .bsk-bar {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        min-height: 72px;
+        padding: 0 32px;
+        background: var(--bsk-bar);
+        border-bottom: 1px solid var(--bsk-bar-line);
+      }
+      .bsk-bar .bsk {
+        background-color: var(--bsk-bar-block);
+      }
+      .bsk-end {
+        display: flex;
+        gap: 12px;
+        margin-left: auto;
+      }
+      .bsk-page {
+        box-sizing: content-box;
+        max-width: 1312px;
+        margin: 0 auto;
+        padding: 48px 24px;
+      }
+      .bsk-row {
+        display: grid;
+        grid-auto-columns: 40%;
+        grid-auto-flow: column;
+        gap: 16px;
+        overflow: hidden;
+        margin-bottom: 48px;
+      }
+      .bsk {
+        position: relative;
+        overflow: hidden;
+        border-radius: 6px;
+        background-color: var(--bsk-block);
+      }
+      .bsk::after {
+        position: absolute;
+        inset: 0;
+        content: '';
+        background-image: linear-gradient(
+          100deg,
+          transparent 20%,
+          var(--bsk-shine) 50%,
+          transparent 80%
+        );
+        transform: translateX(-100%);
+        animation: bsk-sweep 1.6s ease-in-out infinite;
+      }
+      @keyframes bsk-sweep {
+        to {
+          transform: translateX(100%);
+        }
+      }
+      [dir='rtl'] .bsk::after {
+        transform: translateX(100%);
+        animation-name: bsk-sweep-rtl;
+      }
+      @keyframes bsk-sweep-rtl {
+        to {
+          transform: translateX(-100%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bsk::after {
+          display: none;
+        }
+      }
+      [data-motion='less'] .bsk::after {
+        display: none;
+      }
+      .bsk-cover {
+        aspect-ratio: 2 / 3;
+      }
+      .bsk-nav {
+        display: none;
+        gap: 20px;
+      }
+      @media (min-width: 600px) {
+        .bsk-row {
+          grid-auto-columns: auto;
+          grid-auto-flow: row;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 24px;
+        }
+        .bsk-row > :nth-child(5) {
+          display: none;
+        }
+      }
+      @media (min-width: 768px) {
+        .bsk-page {
+          padding: 48px 32px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .bsk-page {
+          padding: 48px 64px;
+        }
+        .bsk-row {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+        .bsk-row > :nth-child(5) {
+          display: block;
+        }
+        .bsk-nav {
+          display: flex;
+        }
+      }
+      @media (min-width: 1200px) {
+        .bsk-bar {
+          gap: 32px;
+          padding: 0 64px;
+        }
+      }
+    </style>
+    <!-- Without JavaScript the app never starts: show the page's own words and no placeholder. -->
+    <noscript>
+      <style>
+        #boot-skeleton {
+          display: none;
+        }
+        html body #root > :not(div) {
+          position: static;
+          width: auto;
+          height: auto;
+          max-width: 720px;
+          margin: 0 auto;
+          padding: 96px 24px;
+          overflow: visible;
+          clip-path: none;
+          white-space: normal;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>
+    <!-- The start-up placeholder (skeleton screen; Robert, 10 Dec 2026): the top bar and grey blocks
+         in the shape of a page, shown from the first paint until the app draws its frame into
+         #root, never raw words. The style above hides it as soon as #root holds the app's <div>,
+         and the app's frames remove it (removeBootPlaceholder in src/lib/loading/). Hidden from
+         screen readers: they read the page's own words inside #root meanwhile. -->
+    <div id="boot-skeleton" aria-hidden="true">
+      <div class="bsk-bar">
+        <div class="bsk" style="width: 132px; height: 28px"></div>
+        <div class="bsk-nav">
+          <div class="bsk" style="width: 56px; height: 14px"></div>
+          <div class="bsk" style="width: 56px; height: 14px"></div>
+          <div class="bsk" style="width: 56px; height: 14px"></div>
+          <div class="bsk" style="width: 56px; height: 14px"></div>
+        </div>
+        <div class="bsk-end">
+          <div class="bsk" style="width: 44px; height: 44px; border-radius: 12px"></div>
+          <div class="bsk" style="width: 96px; height: 44px; border-radius: 12px"></div>
+        </div>
+      </div>
+      <div class="bsk-page">
+        <div class="bsk" style="width: min(560px, 80%); height: 40px; margin-bottom: 16px"></div>
+        <div class="bsk" style="width: min(400px, 60%); height: 16px; margin-bottom: 48px"></div>
+        <div class="bsk" style="width: 200px; height: 24px; margin-bottom: 16px"></div>
+        <div class="bsk-row">
+          <div class="bsk bsk-cover"></div>
+          <div class="bsk bsk-cover"></div>
+          <div class="bsk bsk-cover"></div>
+          <div class="bsk bsk-cover"></div>
+          <div class="bsk bsk-cover"></div>
+        </div>
+        <div class="bsk" style="width: 240px; height: 24px; margin-bottom: 16px"></div>
+        <div class="bsk-row">
+          <div class="bsk bsk-cover"></div>
+          <div class="bsk bsk-cover"></div>
+          <div class="bsk bsk-cover"></div>
+          <div class="bsk bsk-cover"></div>
+          <div class="bsk bsk-cover"></div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

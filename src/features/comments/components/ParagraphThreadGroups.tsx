@@ -3,9 +3,10 @@
  * B13-ReaderPartComments, redrawn 24 Nov 2026 after Robert picked option A).
  *
  * Comments on the whole stanza come first, with no heading. Then one group per underlined part,
- * in text order, headed by its words in small italic with a thin bar in the theme colour; the
- * heading is a button that brings those words into view in the text. The group the panel opened at is
- * tinted and scrolled into view. Pointing at a group tints its words in the text, and pointing at
+ * in text order, headed by its words in Literata on a lilac box (the kit's `.ngr` and `.gq`,
+ * NEWLOOK-5b); the heading is a button that brings those words into view in the text. The group
+ * the panel opened at is a white card with its words in yellow and its notes in the box colour
+ * (`.ngr.on`), and scrolls into view; a group the pointer is on turns white too. Pointing at a group tints its words in the text, and pointing at
  * underlined words tints their group (hoverKey in ParagraphCommentsContext). A comment in the
  * first group whose words the writer has since changed keeps its quote above its text.
  * Who uses it: ParagraphThread. What it calls: groupStanzaComments (lib/commentParts.ts) and
@@ -110,7 +111,11 @@ function PartGroup({ address, group, isActive, isPaused }: GroupProps) {
       ref={groupRef}
       role="group"
       aria-label={t('part.groupLabel', { words })}
-      className={cn('tmc-comment-group', (isActive || isPointedAt) && 'tmc-comment-group--active')}
+      className={cn(
+        'tmc-comment-group',
+        isActive && 'tmc-comment-group--active',
+        isPointedAt && 'tmc-comment-group--pointed',
+      )}
     >
       <button
         type="button"
@@ -145,9 +150,9 @@ export function ParagraphThreadGroups(props: ParagraphThreadGroupsProps) {
   const { address, isPaused, activeKey } = props;
   const [whole, ...partGroups] = groupStanzaComments(props.comments, props.parts);
   return (
-    <div className="mt-2">
+    <div className="flex flex-col gap-3">
       {whole !== undefined && whole.comments.length > 0 && (
-        <div className="divide-y divide-hairline">
+        <div className="tmc-comment-group">
           {whole.comments.map((comment) => (
             <CommentItem
               key={comment.id}
