@@ -15,7 +15,7 @@
 import type { PlaceToSave } from '@/features/library/api/library';
 
 /** The storage key, one place per browser. */
-const storageKey = 'ghemotoc:place-before-sign-in';
+const storageKey = 'reading-place-before-sign-in';
 
 /** A kept place is carried over only within a day of reading it. */
 const keptForMilliseconds = 24 * 60 * 60 * 1000;

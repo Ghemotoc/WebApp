@@ -47,7 +47,7 @@ describe('CarryPlaceAfterSignIn', () => {
     vi.mocked(useSession).mockReturnValue({ userId: 'member-1', isKnown: true });
     draw();
     await waitFor(() => expect(saveReadingPosition).toHaveBeenCalledWith({}, place));
-    expect(localStorage.getItem('ghemotoc:place-before-sign-in')).toBeNull();
+    expect(localStorage.getItem('reading-place-before-sign-in')).toBeNull();
   });
 
   it('saves nothing while the visitor is still signed out', async () => {
@@ -56,6 +56,6 @@ describe('CarryPlaceAfterSignIn', () => {
     draw();
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(saveReadingPosition).not.toHaveBeenCalled();
-    expect(localStorage.getItem('ghemotoc:place-before-sign-in')).not.toBeNull();
+    expect(localStorage.getItem('reading-place-before-sign-in')).not.toBeNull();
   });
 });

@@ -42,7 +42,7 @@ describe('placeBeforeSignIn', () => {
   });
 
   it('gives nothing back for a broken stored value', () => {
-    localStorage.setItem('ghemotoc:place-before-sign-in', '{not json');
+    localStorage.setItem('reading-place-before-sign-in', '{not json');
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     expect(takePlaceBeforeSignIn()).toBeNull();
   });

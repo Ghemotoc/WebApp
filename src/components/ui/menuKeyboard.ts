@@ -49,7 +49,7 @@ export function moveMenuFocus(event: KeyboardEvent<HTMLElement>, menu: HTMLEleme
 }
 
 /** The document event a menu sends as it opens, so any other open menu closes (one at a time). */
-const menuOpenedEvent = 'ghemotoc:menu-opened';
+const menuOpenedEvent = 'menu-button:opened';
 
 /**
  * The open state: closes on a press outside or when another menu opens, and focuses the first
