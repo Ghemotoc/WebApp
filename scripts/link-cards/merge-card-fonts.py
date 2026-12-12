@@ -2,8 +2,8 @@
 
 Who runs it: a developer, by hand, only when a card font changes (Fontsource ships each font as
 separate letter-set files: latin, latin-ext, cyrillic, greek, vietnamese).
-Why: given several files under one family name, the drawing library (satori, inside
-@vercel/og) falls back between them letter by letter and picks the wrong weight for letters
+Why: given several files under one family name, the drawing library (satori,
+vendor/drawing.js) falls back between them letter by letter and picks the wrong weight for letters
 such as Ă, or draws an empty box for Ț. One merged file per weight has every letter, so there is
 nothing to fall back to.
 What it writes: supabase/functions/link-cards/fonts/<family>-<weight>.woff, read by index.ts.

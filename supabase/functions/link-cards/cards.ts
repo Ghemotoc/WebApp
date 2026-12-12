@@ -1,6 +1,6 @@
 /**
  * The link preview cards' drawings: what each 1200 × 630 card holds, as a tree of boxes and
- * words that the drawing library (satori, through @vercel/og) turns into a PNG (NEWLOOK-13b,
+ * words that the drawing library (satori and resvg, vendor/drawing.js) turns into a PNG (NEWLOOK-13b,
  * boards P02 story, P03 writer and classic, P07 rules).
  *
  * Why plain trees: the drawing itself only runs in the Edge Function (Deno), but what goes on a

@@ -763,7 +763,7 @@ The schedule itself is `docs/retention.md`; every keep time is a setting (`*_kee
 stories / chapters / profiles / spaces / forum_threads / moderated_items change → link_card_mark_*() triggers → link_cards.stale
 every 2 minutes run-link-card-worker → run_link_card_worker() → pg_net → supabase/functions/link-cards/index.ts
   → worker.ts: link_card_worker_claim() (what each card may show, by the P07 rules; withdrawn files deleted at once)
-  → drawings.ts, more-drawings.ts, card-parts.ts + cards.ts (plain trees) → satori via npm:@vercel/og (index.ts, fonts in fonts/) → PNG
+  → drawings.ts, more-drawings.ts, card-parts.ts + cards.ts (plain trees) → satori + resvg from vendor/drawing.js (index.ts, fonts in fonts/) → PNG
   → Storage upload to link-cards/<random>.png → link_card_worker_save()
 a shared link → server/link-preview.ts → get_link_preview() → card { path, alt } → og:image 1200 × 630
 a profile     → server/profile-head.ts → profile_search_head() → card (adults with open profiles only)
