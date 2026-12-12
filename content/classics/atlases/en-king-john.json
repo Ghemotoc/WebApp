@@ -1,0 +1,73 @@
+{
+  "id": "en-king-john", "author": "William Shakespeare", "title": "King John",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "King John", "role": "protagonist", "gender": "he",
+     "sheet": {"occupation": "King of England", "personality": "Insecure about his claim, defiant towards Rome, and capable of ordering a child's death.",
+               "arc": "From defiant king to a frightened ruler who submits to the Pope and dies poisoned."}},
+    {"name": "Philip the Bastard", "speaker": ["Bastard"], "role": "deuteragonist", "gender": "he",
+     "sheet": {"also_known_as": "Philip Faulconbridge; Sir Richard Plantagenet", "occupation": "Illegitimate son of King Richard the Lionheart",
+               "personality": "Witty, blunt and patriotic; he comments on the 'commodity' (self-interest) that moves the great.",
+               "key_lines": "\"This England never did, nor never shall, / Lie at the proud foot of a conqueror.\""}},
+    {"name": "Arthur", "role": "supporting", "gender": "he", "sheet": {"also_known_as": "Duke of Brittany", "occupation": "John's young nephew, with a rival claim to the throne"}},
+    {"name": "Constance", "role": "supporting", "gender": "she", "sheet": {"occupation": "Arthur's mother", "key_lines": "\"Grief fills the room up of my absent child.\""}},
+    {"name": "Queen Elinor", "speaker": ["Elinor"], "role": "supporting", "gender": "she", "sheet": {"also_known_as": "Eleanor of Aquitaine", "occupation": "John's mother"}},
+    {"name": "Hubert", "role": "supporting", "gender": "he", "sheet": {"occupation": "A follower of John, Arthur's keeper", "arc": "Ordered to blind and kill Arthur, he cannot bring himself to do it."}},
+    {"name": "King Philip of France", "speaker": ["King Philip"], "role": "antagonist", "gender": "he", "sheet": {"occupation": "King of France, supporter of Arthur's claim"}},
+    {"name": "Lewis the Dauphin", "speaker": ["Lewis"], "role": "minor", "gender": "he", "sheet": {"occupation": "Son of King Philip"}},
+    {"name": "Blanch of Spain", "speaker": ["Blanch"], "role": "minor", "gender": "she", "sheet": {"occupation": "John's niece, married to Lewis to seal a peace"}},
+    {"name": "Cardinal Pandulph", "speaker": ["Pandulph"], "role": "supporting", "gender": "he", "sheet": {"occupation": "The Pope's legate"}},
+    {"name": "The Archduke of Austria", "speaker": ["Austria"], "role": "minor", "gender": "he", "sheet": {"occupation": "Ally of France", "backstory": "Wears the lion skin of Richard the Lionheart, whom he is said to have killed."}},
+    {"name": "The Earl of Salisbury", "speaker": ["Salisbury"], "role": "minor", "gender": "he", "sheet": {"occupation": "An English lord"}},
+    {"name": "The Earl of Pembroke", "speaker": ["Pembroke", "Pembroke+Bigot"], "role": "minor", "gender": "he", "sheet": {"occupation": "An English lord"}},
+    {"name": "Prince Henry", "role": "minor", "gender": "he", "sheet": {"occupation": "John's son, later King Henry III"}},
+    {"name": "Lady Faulconbridge", "role": "minor", "gender": "she", "sheet": {"occupation": "The Bastard's mother"}},
+    {"name": "Robert Faulconbridge", "speaker": ["Robert"], "role": "minor", "gender": "he", "sheet": {"occupation": "The Bastard's half-brother"}},
+    {"name": "King Richard the Lionheart", "role": "mentioned", "gender": "he", "sheet": {"occupation": "John's late elder brother, King of England"}}
+  ],
+  "relationships": [
+    {"from": "Queen Elinor", "to": "King John", "kind": "parent_of"},
+    {"from": "Queen Elinor", "to": "King Richard the Lionheart", "kind": "parent_of"},
+    {"from": "King John", "to": "King Richard the Lionheart", "kind": "sibling_of"},
+    {"from": "King Richard the Lionheart", "to": "Philip the Bastard", "kind": "parent_of"},
+    {"from": "Lady Faulconbridge", "to": "Philip the Bastard", "kind": "parent_of"},
+    {"from": "Lady Faulconbridge", "to": "Robert Faulconbridge", "kind": "parent_of"},
+    {"from": "Constance", "to": "Arthur", "kind": "parent_of"},
+    {"from": "King John", "to": "Prince Henry", "kind": "parent_of"},
+    {"from": "King Philip of France", "to": "Lewis the Dauphin", "kind": "parent_of"},
+    {"from": "Lewis the Dauphin", "to": "Blanch of Spain", "kind": "partner_of", "from_chapter": "Act II"},
+    {"from": "King John", "to": "Arthur", "kind": "enemy_of", "note": "Arthur, son of John's elder brother Geoffrey, has a strong claim to the crown."},
+    {"from": "King Philip of France", "to": "Arthur", "kind": "ally_of"},
+    {"from": "Hubert", "to": "King John", "kind": "works_for"},
+    {"from": "Philip the Bastard", "to": "King John", "kind": "ally_of"},
+    {"from": "Philip the Bastard", "to": "The Archduke of Austria", "kind": "killed", "from_chapter": "Act III, Scene II"},
+    {"from": "Cardinal Pandulph", "to": "King John", "kind": "enemy_of", "note": "Excommunicates him, then later makes peace.", "from_chapter": "Act III, Scene I"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [{"title": "What the play is about", "body": "King John's right to the throne is challenged by his nephew Arthur, backed by France. Wars, broken alliances and a quarrel with the Pope follow; Arthur dies, the lords revolt, and John is poisoned. Through it all John's brave, mocking nephew, the Bastard, holds England together."}]},
+    {"preset": "history", "entries": [
+      {"title": "The real events", "body": "Loosely covers John's reign (1199 to 1216): the claim of Arthur of Brittany, war with Philip II of France, the quarrel with Pope Innocent III and John's death. Magna Carta is never mentioned.", "tags": ["history"]}]},
+    {"preset": "world", "entries": [
+      {"title": "Angiers", "body": "A French town whose citizens refuse to open their gates to either king until one proves himself.", "tags": ["place"]},
+      {"title": "Commodity", "body": "The Bastard's word for the self-interest that makes kings break oaths for advantage.", "tags": ["idea"]},
+      {"title": "The lion's skin", "body": "Austria wears the hide of Richard the Lionheart; the Bastard takes revenge on him.", "tags": ["object"]}]},
+    {"preset": "themes", "entries": [
+      {"title": "Legitimacy", "body": "Who has the right to rule, and how much does right matter when power decides?"},
+      {"title": "England and loyalty", "body": "The Bastard's patriotism outlasts the failings of the king he serves."}]},
+    {"preset": "sources", "entries": [{"title": "Where the story comes from", "body": "Based on the anonymous play The Troublesome Reign of King John (1591) and Holinshed's Chronicles. Written about 1595 to 1596; first printed in 1623."}]}
+  ],
+  "events": [
+    {"chapter": "Act I", "title": "Challenge and the Bastard", "from_chapter": "", "description": "France demands the crown for Arthur. John settles an inheritance dispute between two brothers, and the elder, Philip, gives up his lands to be acknowledged as Richard the Lionheart's son."},
+    {"chapter": "Act II", "title": "Before Angiers", "description": "The English and French armies fight to a standstill outside Angiers, then make peace by marrying Blanch to the Dauphin, abandoning Arthur."},
+    {"chapter": "Act III, Scene I", "title": "Excommunication", "description": "John defies the Pope's legate Pandulph and is excommunicated; France breaks the new peace."},
+    {"chapter": "Act III, Scene II", "title": "Arthur captured", "description": "The Bastard kills Austria; Arthur is taken prisoner."},
+    {"chapter": "Act III, Scene III", "title": "John's hint to Hubert", "description": "John hints to Hubert that Arthur must die."},
+    {"chapter": "Act III, Scene IV", "title": "Constance's grief", "description": "Constance mourns her lost son. Pandulph urges the Dauphin to invade England."},
+    {"chapter": "Act IV, Scene I", "title": "Hubert spares Arthur", "description": "Arthur pleads with Hubert, who has come to burn out his eyes; Hubert cannot do it."},
+    {"chapter": "Act IV, Scene II", "title": "False news of death", "description": "John, hearing of the lords' anger, regrets the order. His mother and Constance are dead and the French have landed."},
+    {"chapter": "Act IV, Scene III", "title": "Arthur's leap", "description": "Trying to escape, Arthur jumps from the castle wall and dies. The lords, believing him murdered, join the French."},
+    {"chapter": "Act V, Scene I", "title": "John submits to Rome", "description": "John hands his crown to Pandulph and receives it back as the Pope's vassal."},
+    {"chapter": "Act V, Scene IV", "title": "The lords return", "description": "Warned that the Dauphin plans to kill them, the English lords return to John."},
+    {"chapter": "Act V, Scene VII", "title": "John's death", "description": "Poisoned by a monk, John dies at Swinstead Abbey. Prince Henry succeeds, and the Bastard swears England will stand if it stays true to itself."}
+  ]
+}

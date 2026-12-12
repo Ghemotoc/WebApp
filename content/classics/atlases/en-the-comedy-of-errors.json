@@ -1,0 +1,66 @@
+{
+  "id": "en-the-comedy-of-errors", "author": "William Shakespeare", "title": "The Comedy of Errors",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "Antipholus of Syracuse", "role": "protagonist", "gender": "he",
+     "sheet": {"occupation": "A merchant's son searching for his lost twin", "origin": "Syracuse",
+               "personality": "Restless and melancholy; he fears Ephesus is a town of witches when strangers greet him by name.",
+               "key_lines": "\"I to the world am like a drop of water / That in the ocean seeks another drop.\""}},
+    {"name": "Antipholus of Ephesus", "role": "protagonist", "gender": "he",
+     "sheet": {"occupation": "A prosperous citizen of Ephesus", "origin": "Separated from his family as a baby in a shipwreck",
+               "personality": "Short-tempered when locked out of his own house and arrested for debts he doesn't owe."}},
+    {"name": "Dromio of Syracuse", "role": "supporting", "gender": "he", "sheet": {"occupation": "Servant to Antipholus of Syracuse", "personality": "A quick, punning clown, beaten for his twin's mistakes."}},
+    {"name": "Dromio of Ephesus", "role": "supporting", "gender": "he", "sheet": {"occupation": "Servant to Antipholus of Ephesus", "personality": "A clown beaten by both masters."}},
+    {"name": "Adriana", "role": "deuteragonist", "gender": "she", "sheet": {"occupation": "Wife of Antipholus of Ephesus", "personality": "Passionate and jealous, hurt by her husband's neglect."}},
+    {"name": "Luciana", "role": "supporting", "gender": "she", "sheet": {"occupation": "Adriana's unmarried sister", "personality": "Gentle and sensible; preaches patience in marriage."}},
+    {"name": "Egeon", "speaker": ["Aegeon"], "role": "supporting", "gender": "he",
+     "sheet": {"also_known_as": "Aegeon", "occupation": "A merchant of Syracuse", "backstory": "Lost his wife and one of each set of twins in a shipwreck years ago; condemned to death for entering Ephesus."}},
+    {"name": "The Abbess", "speaker": ["Abbess"], "role": "supporting", "gender": "she", "sheet": {"also_known_as": "Emilia", "occupation": "Head of the priory in Ephesus"}},
+    {"name": "Solinus, Duke of Ephesus", "speaker": ["Duke"], "role": "minor", "gender": "he", "sheet": {"occupation": "Ruler of Ephesus"}},
+    {"name": "Angelo", "role": "minor", "gender": "he", "sheet": {"occupation": "A goldsmith", "backstory": "Makes the gold chain that causes much of the trouble."}},
+    {"name": "The Courtesan", "speaker": ["Courtesan"], "role": "minor", "gender": "she", "sheet": {"occupation": "A courtesan of Ephesus"}},
+    {"name": "Doctor Pinch", "speaker": ["Pinch"], "role": "minor", "gender": "he", "sheet": {"occupation": "A schoolmaster and would-be exorcist"}},
+    {"name": "Luce", "role": "minor", "gender": "she", "sheet": {"also_known_as": "Nell", "occupation": "Adriana's kitchen-maid", "backstory": "Married to Dromio of Ephesus, and keen to claim the wrong Dromio."}},
+    {"name": "Balthazar", "role": "minor", "gender": "he", "sheet": {"occupation": "A merchant"}}
+  ],
+  "relationships": [
+    {"from": "Antipholus of Syracuse", "to": "Antipholus of Ephesus", "kind": "sibling_of", "note": "Identical twins parted in a shipwreck."},
+    {"from": "Dromio of Syracuse", "to": "Dromio of Ephesus", "kind": "sibling_of", "note": "Identical twins parted in the same shipwreck."},
+    {"from": "Egeon", "to": "Antipholus of Syracuse", "kind": "parent_of"},
+    {"from": "Egeon", "to": "Antipholus of Ephesus", "kind": "parent_of"},
+    {"from": "The Abbess", "to": "Antipholus of Syracuse", "kind": "parent_of", "from_chapter": "Act V"},
+    {"from": "The Abbess", "to": "Antipholus of Ephesus", "kind": "parent_of", "from_chapter": "Act V"},
+    {"from": "Egeon", "to": "The Abbess", "kind": "partner_of", "note": "Long-lost husband and wife.", "from_chapter": "Act V"},
+    {"from": "Antipholus of Ephesus", "to": "Adriana", "kind": "partner_of"},
+    {"from": "Adriana", "to": "Luciana", "kind": "sibling_of"},
+    {"from": "Antipholus of Syracuse", "to": "Luciana", "kind": "loves", "from_chapter": "Act III, Scene II"},
+    {"from": "Dromio of Syracuse", "to": "Antipholus of Syracuse", "kind": "works_for"},
+    {"from": "Dromio of Ephesus", "to": "Antipholus of Ephesus", "kind": "works_for"},
+    {"from": "Dromio of Ephesus", "to": "Luce", "kind": "partner_of"},
+    {"from": "Luce", "to": "Adriana", "kind": "works_for"},
+    {"from": "Angelo", "to": "Antipholus of Ephesus", "kind": "custom", "custom_label": "makes a chain for", "reverse_label": "orders a chain from"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [{"title": "What the play is about", "body": "Two sets of identical twins, a pair of masters and a pair of servants, were separated in a shipwreck. In one day in Ephesus the Syracusan pair arrive while their brothers go about their business, and everyone mistakes everyone for someone else."}]},
+    {"preset": "world", "entries": [
+      {"title": "Ephesus", "body": "A trading city at war with Syracuse; any Syracusan found there must pay a thousand marks or die. It has a reputation for sorcerers and cheats.", "tags": ["place"]},
+      {"title": "The Phoenix and the Porpentine", "body": "The Phoenix is Antipholus of Ephesus's house; the Porpentine is the courtesan's house, where he goes to dine when locked out.", "tags": ["place"]},
+      {"title": "The gold chain", "body": "Ordered by one Antipholus, delivered to the other, and the cause of an arrest.", "tags": ["object"]},
+      {"title": "One day", "body": "The whole action takes place between morning and five o'clock, when Egeon is to be executed.", "tags": ["time"]}]},
+    {"preset": "themes", "entries": [
+      {"title": "Identity", "body": "Who are you when the whole town insists you are someone else?"},
+      {"title": "Marriage", "body": "Adriana and Luciana argue about what a wife owes a husband, and what he owes her."},
+      {"title": "Families lost and found", "body": "A farce that opens with a man condemned to die and ends with a family made whole."}]},
+    {"preset": "sources", "entries": [{"title": "Where the story comes from", "body": "Based on Plautus's Roman comedy Menaechmi, with the locked-out master from his Amphitruo. Shakespeare's shortest play, written about 1594; first printed in 1623."}]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "Egeon's story", "from_chapter": "", "description": "Condemned for entering Ephesus, Egeon tells the Duke how a shipwreck split his family. The Duke gives him until evening to find the ransom."},
+    {"chapter": "Act I, Scene II", "title": "The wrong Dromio", "description": "Antipholus of Syracuse sends his Dromio to the inn; Dromio of Ephesus arrives instead to call him home to dinner and is beaten."},
+    {"chapter": "Act II, Scene II", "title": "A stranger's wife", "description": "Adriana claims Antipholus of Syracuse as her husband and takes him home to dinner."},
+    {"chapter": "Act III, Scene I", "title": "Locked out", "description": "Antipholus of Ephesus is shut out of his own house while his twin dines inside; he goes to the courtesan's instead."},
+    {"chapter": "Act III, Scene II", "title": "Love for Luciana", "description": "Antipholus of Syracuse woos his \"wife's\" sister Luciana. His Dromio flees the kitchen-maid who claims him."},
+    {"chapter": "Act IV, Scene I", "title": "Arrested for the chain", "description": "Antipholus of Ephesus is arrested for not paying for a chain he never received."},
+    {"chapter": "Act IV, Scene IV", "title": "Declared mad", "description": "Doctor Pinch pronounces Antipholus of Ephesus and his Dromio possessed; they are bound and taken away."},
+    {"chapter": "Act V", "title": "Two of everything", "description": "The Syracusan pair take refuge in the priory. With both pairs of twins before the Duke, the knots untie: the Abbess is Egeon's lost wife, Egeon is freed, and the families are reunited."}
+  ]
+}
