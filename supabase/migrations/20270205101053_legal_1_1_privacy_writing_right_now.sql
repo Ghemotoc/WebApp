@@ -609,3 +609,10 @@ Fiecare script nou sau element păstrat nou este verificat înainte să apară, 
 $legal_text$,
   false, false, '2026-12-12T05:30:00Z'
 from public.legal_documents where legal_documents.slug = 'privacy';
+
+-- Writing right now (home page faces row): the Privacy notice 1.1 above is what makes it lawful to show,
+-- so the row's switch goes on in the same migration. The flag itself is created by the faces migration
+-- (20270205101052, WEB builder); this file merges only after that one is on main.
+update public.feature_flags
+set is_enabled = true, updated_at = now()
+where key = 'writing_now_row';
