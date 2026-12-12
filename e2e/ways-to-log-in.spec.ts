@@ -189,7 +189,8 @@ test.describe('ways to log in', () => {
     ).toBeVisible();
     expect(new URL(page.url()).pathname).toBe(`/join/${workingInvite}`);
 
-    // The date of birth, username and terms are enough: no email or password.
+    // The date of birth and username are enough: no email or password. Joining accepts the
+    // Terms by the line above the button (LEGAL, 12 Dec 2026: no tick-box).
     let providerAddress: URL | null = null;
     await page.route('**/auth/v1/authorize**', async (route) => {
       providerAddress = new URL(route.request().url());
@@ -197,7 +198,7 @@ test.describe('ways to log in', () => {
     });
     await page.getByRole('textbox', { name: 'Username' }).fill(`social_form_${stamp}`);
     await fillBirthDate(page, '1990-03-14');
-    await page.getByRole('checkbox').check();
+    await expect(page.getByText(/By joining you agree to the/)).toBeVisible();
     await page.getByRole('button', { name: 'Continue with Google' }).click();
     await expect(page.getByText('Google', { exact: true })).toBeVisible();
     expect(providerAddress).not.toBeNull();
