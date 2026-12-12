@@ -1525,6 +1525,7 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('home_comment_picks', 'delete', 1, null),
     ('identity_link_requests', 'delete', 1, null),
     ('invites', 'kept', 0, 'invites staff made; purged 90 days after they expire (docs/retention.md)'),
+    ('kept_sketches', 'delete', 1, null),
     ('landing_page_reminders', 'delete', 1, null),
     ('learning_path_progress', 'delete', 1, null),
     ('library_entries', 'delete', 1, null),
@@ -27002,6 +27003,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     ('home_comment_picks', true, null),
     ('identity_link_requests', false, 'a ten-minute step while connecting a way to log in; the ways to log in are in the account part'),
     ('invites', true, null),
+    ('kept_sketches', true, null),
     ('landing_page_reminders', true, null),
     ('learning_path_progress', true, null),
     ('library_entries', true, null),
@@ -28357,6 +28359,24 @@ COMMENT ON FUNCTION "public"."derive_handle_forms"() IS 'Trigger: stores the web
 
 
 
+CREATE OR REPLACE FUNCTION "public"."discard_kept_sketch"() RETURNS boolean
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with gone as (
+    delete from public.kept_sketches where kept_sketches.user_id = (select auth.uid()) returning 1
+  )
+  select exists (select 1 from gone);
+$$;
+
+
+ALTER FUNCTION "public"."discard_kept_sketch"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."discard_kept_sketch"() IS 'Deletes the caller''s kept home page sketch; true when there was one (KEEPIT-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."disconnect_canva"() RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -28501,6 +28521,26 @@ ALTER FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote
 
 
 COMMENT ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote" boolean) IS 'Adds or takes away the caller''s private downvote on a comment they may read; never answers a count (S1-E6-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."drop_sign_up_sketch"() RETURNS "trigger"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+begin
+  if new.raw_user_meta_data ? 'sketch' then
+    new.raw_user_meta_data := new.raw_user_meta_data - 'sketch';
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."drop_sign_up_sketch"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."drop_sign_up_sketch"() IS 'Internal trigger on auth.users: takes the home page sketch out of every later write of the sign-up data, because Supabase Auth writes its own copy back after the insert (KEEPIT-1).';
 
 
 
@@ -35229,6 +35269,53 @@ COMMENT ON FUNCTION "public"."keep_setting"("setting_key" "text", "default_value
 
 
 
+CREATE OR REPLACE FUNCTION "public"."keep_sign_up_sketch"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  sent jsonb;
+  clean_title text;
+  clean_body text;
+  clean_layout text;
+begin
+  -- Step 1: the sketch, if the sign-up sent one.
+  select users.raw_user_meta_data -> 'sketch' into sent
+  from auth.users where users.id = new.id;
+  if sent is null or jsonb_typeof(sent) <> 'object' then
+    return new;
+  end if;
+  begin
+    -- Step 2: tidy it as the editor would: spaces in the title, ș and ț, the chapter text rules.
+    clean_title := left(public.normalise_romanian_letters(
+      regexp_replace(btrim(coalesce(sent ->> 'title', '')), '\s+', ' ', 'g')), 200);
+    clean_body := public.check_chapter_text(btrim(coalesce(sent ->> 'body', '')));
+    clean_layout := coalesce(nullif(sent ->> 'layout', ''), 'prose');
+    -- Step 3: keep it (the table's checks refuse an empty or over-long one).
+    if clean_title <> '' or clean_body <> '' then
+      insert into public.kept_sketches (user_id, title, body, layout)
+      values (new.id, clean_title, clean_body, clean_layout);
+    end if;
+  exception when others then
+    -- A sketch that breaks a rule is dropped: the account matters more than the sketch.
+    null;
+  end;
+  -- Step 4: the text leaves the sign-up data, so it never travels in the session token.
+  update auth.users
+  set raw_user_meta_data = auth.users.raw_user_meta_data - 'sketch'
+  where auth.users.id = new.id;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_sign_up_sketch"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."keep_sign_up_sketch"() IS 'Internal trigger: keeps the home page sketch sent with the sign-up in kept_sketches and takes it out of the sign-up data; a broken sketch is dropped, never the sign-up (KEEPIT-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."keep_story_genres_within_rating"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -40584,6 +40671,32 @@ ALTER FUNCTION "public"."my_home_comment_invitations"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."my_home_comment_invitations"() IS 'The caller''s own invitations to show a comment on the home page, with their answer (GAPS-13).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."my_kept_sketch"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'title', sketches.title,
+    -- The first paragraph as plain words, so the card shows the writing itself (canvas V65):
+    -- bold marks and backslash escapes of the Markdown subset come off, cut at 200 characters.
+    'opening', left(btrim(regexp_replace(
+      replace(split_part(sketches.body, chr(10) || chr(10), 1), '**', ''),
+      '\\(.)', '\1', 'g')), 200),
+    'words', public.count_words(sketches.body),
+    'layout', sketches.layout,
+    'keptAt', sketches.created_at)
+  from public.kept_sketches as sketches
+  where sketches.user_id = (select auth.uid());
+$$;
+
+
+ALTER FUNCTION "public"."my_kept_sketch"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_kept_sketch"() IS 'The caller''s kept home page sketch: {title, opening, words, layout, keptAt}, or null (KEEPIT-1).';
 
 
 
@@ -61959,6 +62072,48 @@ COMMENT ON FUNCTION "public"."staff_today_last_closed"() IS 'When an item in the
 
 
 
+CREATE OR REPLACE FUNCTION "public"."start_chapter_from_kept_sketch"("story_slug" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  sketch public.kept_sketches;
+  made jsonb;
+begin
+  -- Step 1: the caller's sketch; without one, nothing to do.
+  select * into sketch from public.kept_sketches where kept_sketches.user_id = caller_id;
+  if sketch.id is null then
+    return jsonb_build_object('outcome', 'no_sketch');
+  end if;
+  -- Step 2: an empty chapter through the usual door (the account gate, the writer's own story).
+  made := public.create_chapter(story_slug);
+  if made ->> 'outcome' <> 'ok' then
+    return made;
+  end if;
+  -- Step 3: the sketch becomes the chapter's draft, its layout and its count.
+  update public.chapters
+  set draft_title = sketch.title,
+      draft_body = sketch.body,
+      layout = sketch.layout,
+      is_poem = sketch.layout = 'poem',
+      word_count = public.count_words(sketch.body),
+      draft_saved_at = now()
+  where chapters.code = made ->> 'code' and chapters.user_id = caller_id;
+  -- Step 4: the sketch is used up.
+  delete from public.kept_sketches where kept_sketches.id = sketch.id;
+  return made;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."start_chapter_from_kept_sketch"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."start_chapter_from_kept_sketch"("story_slug" "text") IS 'Turns the caller''s kept home page sketch into a new draft chapter of their own story and deletes the sketch: {outcome: ok, code, position} | no_sketch | not_active | not_found | is_translation (KEEPIT-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."start_chapter_translation"("story_slug" "text", "original_chapter_code" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -72790,6 +72945,37 @@ COMMENT ON COLUMN "public"."join_prompt_promotions"."ends_at" IS 'When it stops 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."kept_sketches" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "title" "text" DEFAULT ''::"text" NOT NULL,
+    "body" "text" DEFAULT ''::"text" NOT NULL,
+    "layout" "text" DEFAULT 'prose'::"text" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "kept_sketches_body_length" CHECK (("char_length"("body") <= 10000)),
+    CONSTRAINT "kept_sketches_layout_known" CHECK (("layout" = ANY (ARRAY['prose'::"text", 'poem'::"text", 'play'::"text"]))),
+    CONSTRAINT "kept_sketches_not_empty" CHECK ((("btrim"("title") <> ''::"text") OR ("btrim"("body") <> ''::"text"))),
+    CONSTRAINT "kept_sketches_title_length" CHECK (("char_length"("title") <= 200))
+);
+
+
+ALTER TABLE "public"."kept_sketches" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."kept_sketches" IS 'kind: user_content; reportable: story
+What a visitor typed in the home page''s small editor before joining, kept with the new account until it becomes a chapter or the member deletes it (KEEPIT-1; Robert, 12 Dec 2026). Only the member reads it; nobody else ever sees it.';
+
+
+
+COMMENT ON COLUMN "public"."kept_sketches"."body" IS 'The sketch as chapter text (the Markdown subset of rule 8), made from plain typing by src/lib/keptSketch.ts and checked with check_chapter_text().';
+
+
+
+COMMENT ON COLUMN "public"."kept_sketches"."layout" IS 'The layout picked in the home page''s editor: prose, poem or play, as chapters.layout.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."landing_page_reminders" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -75935,6 +76121,16 @@ ALTER TABLE ONLY "public"."jobs"
 
 ALTER TABLE ONLY "public"."join_prompt_promotions"
     ADD CONSTRAINT "join_prompt_promotions_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."kept_sketches"
+    ADD CONSTRAINT "kept_sketches_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."kept_sketches"
+    ADD CONSTRAINT "kept_sketches_user_id_key" UNIQUE ("user_id");
 
 
 
@@ -79308,6 +79504,10 @@ CREATE OR REPLACE TRIGGER "profiles_derive_handle_forms" BEFORE INSERT OR UPDATE
 
 
 
+CREATE OR REPLACE TRIGGER "profiles_keep_sign_up_sketch" AFTER INSERT ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "public"."keep_sign_up_sketch"();
+
+
+
 CREATE OR REPLACE TRIGGER "profiles_refuse_id_change" BEFORE UPDATE ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('id');
 
 
@@ -80994,6 +81194,11 @@ ALTER TABLE ONLY "public"."invites"
 
 ALTER TABLE ONLY "public"."invites"
     ADD CONSTRAINT "invites_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."kept_sketches"
+    ADD CONSTRAINT "kept_sketches_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
@@ -83384,6 +83589,17 @@ CREATE POLICY "join_prompt_promotions_select_staff" ON "public"."join_prompt_pro
 
 
 COMMENT ON POLICY "join_prompt_promotions_select_staff" ON "public"."join_prompt_promotions" IS 'Staff with the website area read every promotion line (board A19). Visitors read only the live line through join_prompt_now(); changes go through the admin_ functions.';
+
+
+
+ALTER TABLE "public"."kept_sketches" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "kept_sketches_select_own" ON "public"."kept_sketches" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
+COMMENT ON POLICY "kept_sketches_select_own" ON "public"."kept_sketches" IS 'The member reads only their own kept sketch (KEEPIT-1). Nobody else, staff included, reads it here; it is private writing like a draft chapter. Changes go through start_chapter_from_kept_sketch() and discard_kept_sketch().';
 
 
 
@@ -88243,6 +88459,11 @@ REVOKE ALL ON FUNCTION "public"."derive_handle_forms"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."discard_kept_sketch"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."discard_kept_sketch"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."disconnect_canva"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."disconnect_canva"() TO "authenticated";
 
@@ -88260,6 +88481,10 @@ GRANT ALL ON FUNCTION "public"."dismiss_space_welcome"("slug" "text") TO "authen
 
 REVOKE ALL ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote" boolean) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."drop_sign_up_sketch"() FROM PUBLIC;
 
 
 
@@ -89165,6 +89390,10 @@ REVOKE ALL ON FUNCTION "public"."keep_setting"("setting_key" "text", "default_va
 
 
 
+REVOKE ALL ON FUNCTION "public"."keep_sign_up_sketch"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."keep_story_genres_within_rating"() FROM PUBLIC;
 
 
@@ -89965,6 +90194,11 @@ GRANT ALL ON FUNCTION "public"."my_greeting"() TO "authenticated";
 
 REVOKE ALL ON FUNCTION "public"."my_home_comment_invitations"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_home_comment_invitations"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."my_kept_sketch"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_kept_sketch"() TO "authenticated";
 
 
 
@@ -92792,6 +93026,11 @@ GRANT ALL ON FUNCTION "public"."staff_today_last_closed"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."start_chapter_from_kept_sketch"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."start_chapter_from_kept_sketch"("story_slug" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."start_chapter_translation"("story_slug" "text", "original_chapter_code" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."start_chapter_translation"("story_slug" "text", "original_chapter_code" "text") TO "authenticated";
 
@@ -94307,6 +94546,11 @@ GRANT SELECT ON TABLE "public"."jobs" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."join_prompt_promotions" TO "service_role";
 GRANT SELECT ON TABLE "public"."join_prompt_promotions" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."kept_sketches" TO "service_role";
+GRANT SELECT ON TABLE "public"."kept_sketches" TO "authenticated";
 
 
 
