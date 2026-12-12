@@ -20,7 +20,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(25);
+select plan(27);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -229,6 +229,20 @@ select is(
 
 insert into public.kept_sketches (user_id, title, body, layout)
 values ('00000000-0000-4000-8000-000000000001', 'Second', 'Words.', 'prose');
+-- The select policy: the writer reads the own sketch, and nobody else reads it.
+select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
+select is(
+  (select count(*)::integer from public.kept_sketches),
+  1,
+  'allowed: kept_sketches_select_own (the writer reads the own sketch)'
+);
+select pg_temp.sign_in('00000000-0000-4000-8000-000000000002');
+select is(
+  (select count(*)::integer from public.kept_sketches
+   where user_id = '00000000-0000-4000-8000-000000000001'),
+  0,
+  'denied: kept_sketches_select_own (another member never reads it)'
+);
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 select is(
   public.discard_kept_sketch()::text || ' then ' || public.discard_kept_sketch()::text,
