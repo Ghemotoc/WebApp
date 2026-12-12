@@ -1,18 +1,16 @@
 /**
  * SignUpForm: the sign-up form, board 2.1 (story S1-E2-01).
  *
- * Fields (S1-E2-01 criterion 1): email; a password typed twice, or "Email me a log-in link
- * instead"; the full date of birth (DOB-1, SignUpBirthDate, boards H01d and H01e); and
- * acceptance of the current terms with consent to the privacy notice. No country is asked: it comes
- * from the connection (AUD-2; Robert, 12 Dec 2026, Terms of use 1.1).
- * The username comes after the password, as board H01 orders the card (AUDIT-2), with the same
- * live "is it free?" check as setup (Robert, 25 Oct 2026: chosen with the password, so the account
- * has a name from the start); the pen name
- * stays optional and comes in setup or Settings (S1-E2-04). When the person joins the waiting
- * list (no invite code), "write, read or both" and the news opt-in come before the terms
+ * Fields, in board H01d's order (join layout brief, Robert, 12 Dec 2026, 07:34 UTC): email; one
+ * password (no second copy, and no emailed-link choice: that lives on Log in); the username, with
+ * the same live "is it free?" check as setup (Robert, 25 Oct 2026); the full date of birth with
+ * "A false date of birth closes the account." (DOB-1, SignUpBirthDate, boards H01d and H01e); the
+ * Terms line right above "Join free", with no tick-box (TermsLine, LEGAL 12 Dec 2026). No country
+ * is asked: it comes from the connection (AUD-2; Robert, 12 Dec 2026, Terms of use 1.1). The pen
+ * name stays optional and comes in setup or Settings (S1-E2-04). When the person joins the
+ * waiting list (no invite code), "write, read or both" and the news opt-in come after the date
  * (WaitlistFields, WAITLIST-1); the email field is SignUpEmailField. Under "Join free", the
- * Google, Apple and Microsoft buttons (SocialSignUp, S1-E2-09) show only while the social_login
- * flag is on.
+ * provider buttons (SocialSignUp, S1-E2-09) show only while the social_login flag is on.
  * What it calls: useSignUpForm (checks, the leaked-password check, Supabase Auth). Once the link
  * is sent, the parent shows CheckYourEmail instead.
  * Who uses it: SignUpPage.
@@ -32,7 +30,7 @@ import { PasswordFields } from './PasswordFields';
 import { SignUpBirthDate } from './SignUpBirthDate';
 import { SignUpEmailField } from './SignUpEmailField';
 import { SocialSignUp } from './SocialSignUp';
-import { TermsCheckbox } from './TermsCheckbox';
+import { TermsLine } from './TermsLine';
 import { WaitlistFields } from './WaitlistFields';
 import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
@@ -81,14 +79,9 @@ export function SignUpForm({ form, ageCheckCountries, isAgeCheckLive }: SignUpFo
     >
       <SignUpEmailField form={form} />
       <PasswordFields
-        method={answers.method}
         password={answers.password}
-        confirmPassword={answers.confirmPassword}
         passwordProblem={problems.password}
-        confirmProblem={problems.confirmPassword}
-        onMethodChange={(method) => setField('method', method)}
         onPasswordChange={(value) => setField('password', value)}
-        onConfirmChange={(value) => setField('confirmPassword', value)}
       />
       <HandleField
         id="sign-up-handle"
@@ -105,12 +98,9 @@ export function SignUpForm({ form, ageCheckCountries, isAgeCheckLive }: SignUpFo
         isAgeCheckLive={isAgeCheckLive}
       />
       {form.joinsWaitlist && <WaitlistFields form={form} />}
-      <TermsCheckbox
-        isChecked={answers.acceptsTerms}
-        problem={problems.acceptsTerms}
-        onChange={(value) => setField('acceptsTerms', value)}
-      />
       {form.failure !== null && <Notice tone="error">{t(failureMessages[form.failure])}</Notice>}
+      {/* The Terms line sits directly above the button: pressing it is the agreement (LEGAL). */}
+      <TermsLine />
       <Button type="submit" size="xl" disabled={form.isSending}>
         {form.isSending ? t('signUp.submitting') : t('signUp.submit')}
       </Button>

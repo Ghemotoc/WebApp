@@ -94,10 +94,8 @@ async function fillWaitlistSignUp(page: Page, email: string, handle: string) {
   await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByRole('textbox', { name: 'Username' }).fill(handle);
   await page.getByLabel('Password', { exact: true }).fill(password);
-  await page.getByLabel('Confirm password').fill(password);
   await fillBirthDate(page, '1990-03-14');
   await page.getByRole('radio', { name: 'Write' }).click();
-  await page.getByRole('checkbox', { name: /I agree to the/ }).check();
 }
 
 test.describe('the waiting list (WAITLIST-1)', () => {
