@@ -321,6 +321,15 @@
         "prose": "Prose",
         "poem": "Poem",
         "play": "Play",
+        "layoutLabel": "Layout",
+        "poemPlaceholder": "Write a line, then press Enter for the next one. Nothing is saved until you join.",
+        "playPlaceholder": "MARA: a character's name, then what they say. Nothing is saved until you join.",
+        "textSize": "Text size: {{size}}",
+        "sizes": {
+          "small": "Small",
+          "medium": "Medium",
+          "large": "Large"
+        },
         "titleLabel": "Chapter title",
         "titlePlaceholder": "Chapter title",
         "textLabel": "Story text",

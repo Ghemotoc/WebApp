@@ -110,6 +110,8 @@ function VisitorMenus() {
           <MenuButton
             label={t(menu.labelKey)}
             isLabelTheButtonName
+            // The categories open on hover as well as on click (BUGS, Robert, 12 Dec 2026).
+            opensOnHover
             triggerClassName="inline-flex min-h-11 items-center gap-1 type-body font-semibold text-ink"
             items={menu.links.map((link) => ({
               key: link.href,
