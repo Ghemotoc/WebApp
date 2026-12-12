@@ -480,9 +480,10 @@ update public.feature_flags set is_enabled = false where key = 'join_prompt';
 -- switch them on for themselves, as they did before the switch-over.
 update public.feature_flags set is_enabled = false where key = 'date_of_birth_rules';
 update public.feature_flags set is_enabled = true where key = 'adults_only';
--- Social sign-in stays off locally and in CI too (SOCIAL-1): the live switches turn social_login
--- and social_login_google on (migration …101057), but the older tests expect the March state with
--- no provider buttons. e2e/ways-to-log-in.spec.ts switches social_login and every provider on for
--- itself.
+-- Social sign-in and passkeys stay off locally and in CI too (SOCIAL-1): the live switches turn
+-- social_login, social_login_google and passkey_login on (migration …101057), but the older tests
+-- expect the March state with no provider or passkey buttons. e2e/ways-to-log-in.spec.ts switches
+-- them on for itself.
 update public.feature_flags set is_enabled = false
-where key in ('social_login', 'social_login_google', 'social_login_microsoft', 'social_login_apple');
+where key in ('social_login', 'social_login_google', 'social_login_microsoft', 'social_login_apple',
+              'passkey_login');
