@@ -56,8 +56,8 @@ select is((select language_code from public.website_content('home_page', null, '
   'ro', 'an unknown country gets the shared page too, in the wanted language');
 select is((select language_code from public.website_content('home_page', 'RO', 'hu')),
   'en', 'a language with no page gets English');
-select is((select count(*)::integer from public.website_content('question', 'RO', 'en')), 8,
-  'the eight seeded questions are live in English');
+select is((select count(*)::integer from public.website_content('question', 'RO', 'en')), 10,
+  'the ten seeded questions are live in English (eight, then two more in OFFER-1)');
 select throws_ok($$ select public.admin_save_cms_draft('home_page', 'home', 'RO', 'ro', '{}'::jsonb) $$,
   '42501', null, 'a visitor can''t save anything');
 reset role;
