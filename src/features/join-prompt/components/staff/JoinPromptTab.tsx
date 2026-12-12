@@ -1,7 +1,7 @@
 /**
  * JoinPromptTab: Staff › Website › Join prompt, where staff with the website area write the
  * promotion line of the join prompt for visitors (board A19: "staff-edited copy with an end
- * date"; the 2 Dec 2026 offer ends on 31 December and hides itself).
+ * date"; the early-member offer ends on 31 January 2027 and hides itself; OFFER-1).
  *
  * Every line, live or not, with its dates, Edit and Remove, then the form. A language with no
  * line live shows the English one; a line past its end shows nowhere.

@@ -1,0 +1,424 @@
+{
+  "id": "tr-de-viel-laermen-um-nichts",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Beatrice",
+      "role": "protagonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Leonatos Nichte",
+        "origin": "Messina",
+        "personality": "Glänzend, scharfzüngig und unbedingt treu; sie schwört, nie zu heiraten.",
+        "key_lines": "\"Lieber wollt' ich meinen Hund eine Krähe anbellen hören, als einen Mann schwören, daß er mich liebe.\"; \"o Gott! daß ich ein Mann wäre!\""
+      }
+    },
+    {
+      "name": "Benedikt",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Edelmann aus Padua, Soldat im Dienst Don Pedros",
+        "personality": "Witzig und stolz darauf, ein eingefleischter Junggeselle zu sein.",
+        "key_lines": "\"Als ich sagte, ich wolle als Junggeselle sterben, dacht' ich es nicht zu erleben, daß ich noch eine Frau nehmen würde.\""
+      }
+    },
+    {
+      "name": "Hero",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Leonatos Tochter",
+        "origin": "Messina",
+        "personality": "Sanft und still."
+      }
+    },
+    {
+      "name": "Claudio",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein florentinischer Graf, Soldat im Dienst Don Pedros",
+        "personality": "Tapfer, aber jung und schnell bereit, das Schlimmste zu glauben."
+      }
+    },
+    {
+      "name": "Don Pedro",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Prinz von Arragon",
+        "personality": "Großzügig, verspielt und ein leidenschaftlicher Ehestifter."
+      }
+    },
+    {
+      "name": "Don Juan",
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Don Pedros Halbbruder, unehelich geboren",
+        "personality": "Mürrisch und boshaft; eben erst in einem Aufstand gegen seinen Bruder unterlegen.",
+        "key_lines": "\"daß ich ein aufrichtiger Bösewicht sei\""
+      }
+    },
+    {
+      "name": "Leonato",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Gouverneur von Messina",
+        "personality": "Ein herzlicher Gastgeber und stolzer Vater."
+      }
+    },
+    {
+      "name": "Antonio",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Leonatos Bruder"
+      }
+    },
+    {
+      "name": "Borachio",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Don Juans Begleiter"
+      }
+    },
+    {
+      "name": "Konrad",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Don Juans Begleiter"
+      }
+    },
+    {
+      "name": "Margareta",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Heros Kammerfrau"
+      }
+    },
+    {
+      "name": "Ursula",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Heros Kammerfrau"
+      }
+    },
+    {
+      "name": "Holzapfel",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Gerichtsdiener, Anführer der Nachtwache",
+        "personality": "Aufgeblasen und greift ständig zum falschen Wort.",
+        "key_lines": "\"Wär' er doch noch hier, daß er es aufschreiben könnte, daß ich ein Esel bin!\""
+      }
+    },
+    {
+      "name": "Schlehwein",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Holzapfels betagter Gefährte"
+      }
+    },
+    {
+      "name": "Pater Franziskus",
+      "speaker": [
+        "Mönch"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Mönch"
+      }
+    },
+    {
+      "name": "Balthasar",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Don Pedros Diener und Sänger"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Leonato",
+      "to": "Hero",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Leonato",
+      "to": "Antonio",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Beatrice",
+      "to": "Hero",
+      "kind": "cousin_of",
+      "cousin_degree": 1,
+      "cousin_removed": 0
+    },
+    {
+      "from": "Leonato",
+      "to": "Beatrice",
+      "kind": "custom",
+      "custom_label": "Onkel von",
+      "reverse_label": "Nichte von"
+    },
+    {
+      "from": "Don Pedro",
+      "to": "Don Juan",
+      "kind": "sibling_of",
+      "note": "Halbbrüder; nach einem Aufstand eben erst versöhnt."
+    },
+    {
+      "from": "Benedikt",
+      "to": "Don Pedro",
+      "kind": "works_for"
+    },
+    {
+      "from": "Claudio",
+      "to": "Don Pedro",
+      "kind": "works_for"
+    },
+    {
+      "from": "Benedikt",
+      "to": "Claudio",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Borachio",
+      "to": "Don Juan",
+      "kind": "works_for"
+    },
+    {
+      "from": "Konrad",
+      "to": "Don Juan",
+      "kind": "works_for"
+    },
+    {
+      "from": "Margareta",
+      "to": "Hero",
+      "kind": "works_for"
+    },
+    {
+      "from": "Ursula",
+      "to": "Hero",
+      "kind": "works_for"
+    },
+    {
+      "from": "Balthasar",
+      "to": "Don Pedro",
+      "kind": "works_for"
+    },
+    {
+      "from": "Schlehwein",
+      "to": "Holzapfel",
+      "kind": "works_for"
+    },
+    {
+      "from": "Beatrice",
+      "to": "Benedikt",
+      "kind": "custom",
+      "custom_label": "streitet mit",
+      "reverse_label": "streitet mit",
+      "note": "Ein lustiger Krieg des Witzes, und eine alte Geschichte zwischen ihnen."
+    },
+    {
+      "from": "Don Juan",
+      "to": "Claudio",
+      "kind": "resents",
+      "note": "Claudio hat bei der Niederschlagung seines Aufstands Ruhm gewonnen."
+    },
+    {
+      "from": "Borachio",
+      "to": "Margareta",
+      "kind": "loves"
+    },
+    {
+      "from": "Claudio",
+      "to": "Hero",
+      "kind": "loves",
+      "from_chapter": "Erster Aufzug, Erste Szene"
+    },
+    {
+      "from": "Benedikt",
+      "to": "Beatrice",
+      "kind": "loves",
+      "from_chapter": "Zweiter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Beatrice",
+      "to": "Benedikt",
+      "kind": "loves",
+      "from_chapter": "Dritter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Claudio",
+      "to": "Hero",
+      "kind": "partner_of",
+      "from_chapter": "Fünfter Aufzug, Vierte Szene"
+    },
+    {
+      "from": "Benedikt",
+      "to": "Beatrice",
+      "kind": "partner_of",
+      "from_chapter": "Fünfter Aufzug, Vierte Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Aus dem Krieg heimkehrende Soldaten sind Gäste des Gouverneurs von Messina. Der junge Claudio verliebt sich in Hero, die Tochter des Gouverneurs, während ihre Cousine Beatrice und der Soldat Benedikt einander mit Spott überhäufen. Ihre Freunde bringen die beiden Streithähne durch eine List dazu, sich zu verlieben, und die Tücke eines Bösewichts richtet Hero beinahe zugrunde."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Messina",
+          "body": "Eine sonnige sizilianische Stadt und Leonatos Haus und Garten, wo auf den Krieg ein Monat voller Feste, Tänze und Lauschereien folgt.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Belauschen",
+          "body": "Die ganze Handlung dreht sich um Menschen, die etwas belauschen und beobachten und dabei falsch verstehen. Im englischen Titel klingt das Wortspiel zwischen 'nothing' und 'noting' (Bemerken) mit.",
+          "tags": [
+            "Sprache"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Liebe und Witz",
+          "body": "Hinter dem Streit von Beatrice und Benedikt steckt Liebe; hinter der stillen Werbung von Claudio und Hero steckt, wie wenig sie einander kennen."
+        },
+        {
+          "title": "Ehre und Ruf",
+          "body": "Eine einzige falsche Szene genügt, um den guten Namen einer Frau im Nu zu zerstören; das Stück zeigt, wie schnell Männer es glauben."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Die Handlung um Hero und Claudio stammt aus einer Novelle Matteo Bandellos und einer Episode in Ariosts Rasendem Roland. Beatrice, Benedikt und Holzapfel sind Shakespeares eigene Erfindung. Um 1598 geschrieben; zuerst 1600 gedruckt. Die deutsche Übersetzung stammt von Wolf Graf Baudissin."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Die Soldaten kehren heim",
+      "description": "Don Pedro und seine Soldaten kommen in Leonatos Haus. Beatrice und Benedikt streiten sofort. Claudio gesteht, dass er Hero liebt, und Don Pedro bietet an, auf dem Maskenball für ihn um sie zu werben."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Ein falsch verstandener Plan",
+      "description": "Antonio erzählt Leonato irrtümlich, Don Pedro wolle selbst um Hero werben."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Don Juans Bosheit",
+      "description": "Don Juan erfährt von Borachio vom Plan, Hero für Claudio zu gewinnen, und beschließt, ihn zu vereiteln."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Der Maskenball",
+      "description": "Auf dem Maskenball verspottet Beatrice Benedikt ins Gesicht. Don Juan erzählt Claudio, Don Pedro werbe für sich selbst um Hero, doch Don Pedro bringt Claudio die gute Nachricht: Hero ist sein. Dann plant Don Pedro, Beatrice und Benedikt ineinander verliebt zu machen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Borachios Plan",
+      "description": "Borachio schlägt vor, Hero untreu erscheinen zu lassen: Claudio und Don Pedro sollen ihn nachts an ihrem Fenster sehen, mit Margareta in Heros Kleidern."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Benedikt wird überlistet",
+      "description": "Benedikt versteckt sich im Garten und belauscht Don Pedro, Leonato und Claudio, die sagen, Beatrice sterbe vor Liebe zu ihm. Er beschließt, ihre Liebe zu erwidern."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Beatrice wird überlistet",
+      "description": "Hero und Ursula lassen Beatrice mit anhören, dass Benedikt sie liebt. Beatrice beschließt, seine Liebe zu erwidern."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Don Juans Anklage",
+      "description": "Benedikts Freunde necken ihn wegen seines neuen Aussehens. Don Juan erzählt Claudio und Don Pedro, Hero sei untreu, und bietet an, ihnen in der Nacht den Beweis zu zeigen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Die Nachtwache",
+      "description": "Holzapfel unterweist die tölpelhafte Nachtwache. Sie belauschen Borachio, der mit seinem Streich prahlt, und verhaften ihn und Konrad."
+    },
+    {
+      "chapter": "Dritter Aufzug, Vierte Szene",
+      "title": "Der Hochzeitsmorgen",
+      "description": "Hero kleidet sich mit Margareta und Beatrice für die Hochzeit an; Beatrice ist erkältet und offensichtlich verliebt."
+    },
+    {
+      "chapter": "Dritter Aufzug, Fünfte Szene",
+      "title": "Holzapfel will Bericht erstatten",
+      "description": "Holzapfel und Schlehwein wollen Leonato von der Verhaftung erzählen, doch er hat es zu eilig, um zuzuhören."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Die Hochzeit",
+      "description": "Am Altar klagt Claudio Hero der Untreue an, und Don Pedro gibt ihm recht. Hero fällt in Ohnmacht. Der Mönch rät, sie für tot zu erklären. Allein mit Beatrice gesteht Benedikt seine Liebe, und sie verlangt, dass er Claudio tötet."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Das Verhör",
+      "description": "Holzapfel verhört die Gefangenen auf komische Weise, doch der Schreiber bringt die Wahrheit ans Licht und geht zu Leonato."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Die Wahrheit kommt ans Licht",
+      "description": "Leonato und Antonio stellen Claudio und Don Pedro zur Rede, und Benedikt fordert Claudio heraus. Dann bringt die Wache Borachio, der gesteht. Der vom Schmerz gebeugte Claudio nimmt Leonatos Bedingungen an: um Hero zu trauern und stattdessen ihre Cousine, Antonios Tochter, zu heiraten."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Benedikt verliebt",
+      "description": "Benedikt versucht, Liebesgedichte zu schreiben, und tauscht mit Beatrice zärtliche Sticheleien."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Dritte Szene",
+      "title": "An Heros Grab",
+      "description": "Claudio hängt Verse an Heros Grab und trauert die Nacht hindurch um sie."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Vierte Szene",
+      "title": "Zwei Hochzeiten",
+      "description": "Claudio heiratet die verschleierte Braut, die sich als die lebende Hero erweist. Benedikt und Beatrice leugnen ihre Liebe, bis ihre Freunde die Liebesgedichte hervorholen, die sie geschrieben haben, und sie willigen in die Heirat ein. Die Nachricht kommt, dass Don Juan gefasst ist."
+    }
+  ],
+  "title": "Viel Lärmen um nichts",
+  "author": "William Shakespeare"
+}

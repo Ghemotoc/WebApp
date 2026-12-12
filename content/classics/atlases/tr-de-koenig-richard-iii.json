@@ -1,0 +1,574 @@
+{
+  "id": "tr-de-koenig-richard-iii",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Richard III.",
+      "speaker": [
+        "Gloster",
+        "Richard"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Richard, Herzog von Gloster",
+        "occupation": "Bruder König Eduards IV.; nachmals König von England",
+        "appearance": "Bucklig und hinkend, wie das Stück ihn zeigt",
+        "personality": "Witzig, gewinnend, mörderisch und entzückt von seiner eigenen Schurkerei; er spricht die Zuschauer direkt an.",
+        "key_lines": "\"Nun ward der Winter unsers Mißvergnügens / Glorreicher Sommer durch die Sonne Yorks\"; \"Ein Pferd! ein Pferd! mein Königreich für 'n Pferd!\""
+      }
+    },
+    {
+      "name": "Der Herzog von Buckingham",
+      "speaker": [
+        "Buckingham"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Richards rechte Hand",
+        "arc": "Hilft Richard auf den Thron, schreckt vor dem Mord an den Prinzen zurück, lehnt sich auf und wird hingerichtet."
+      }
+    },
+    {
+      "name": "Königin Elisabeth",
+      "speaker": [
+        "Elisabeth"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eduards IV. Königin",
+        "backstory": "Einst Lady Grey, eine Witwe mit Söhnen aus erster Ehe."
+      }
+    },
+    {
+      "name": "Lady Anna",
+      "speaker": [
+        "Anna"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Witwe des Sohnes Heinrichs VI.",
+        "arc": "Richard wirbt um sie am Sarg ihres Schwiegervaters; als seine Königin stirbt sie unglücklich."
+      }
+    },
+    {
+      "name": "Königin Margareta",
+      "speaker": [
+        "Margareta"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Witwe Heinrichs VI.",
+        "personality": "Eine gespenstische Unheilsprophetin, die alle verflucht."
+      }
+    },
+    {
+      "name": "Die Herzogin von York",
+      "speaker": [
+        "Herzogin"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Mutter Eduards IV., Clarences und Richards",
+        "backstory": "Sie verflucht ihren Sohn Richard."
+      }
+    },
+    {
+      "name": "George, Herzog von Clarence",
+      "speaker": [
+        "Clarence"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Richards Bruder",
+        "backstory": "In einem Fass Malvasierwein ertränkt."
+      }
+    },
+    {
+      "name": "König Eduard IV.",
+      "speaker": [
+        "Eduard"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von England, krank und sterbend"
+      }
+    },
+    {
+      "name": "Lord Hastings",
+      "speaker": [
+        "Hastings"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Oberkämmerer, den Söhnen Eduards treu"
+      }
+    },
+    {
+      "name": "Eduard, Prinz von Wales",
+      "speaker": [
+        "Prinz"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Eduards IV. älterer Sohn, kurz König Eduard V."
+      }
+    },
+    {
+      "name": "Richard, Herzog von York",
+      "speaker": [
+        "York"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Eduards IV. jüngerer Sohn"
+      }
+    },
+    {
+      "name": "Heinrich, Graf von Richmond",
+      "speaker": [
+        "Richmond",
+        "Richmomd"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Thronanwärter der Partei Lancaster, nachmals König Heinrich VII."
+      }
+    },
+    {
+      "name": "Lord Stanley",
+      "speaker": [
+        "Stanley"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Graf von Derby",
+        "occupation": "Richmonds Stiefvater, der bei Bosworth die Seite wechselt"
+      }
+    },
+    {
+      "name": "Lord Rivers",
+      "speaker": [
+        "Rivers"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Bruder der Königin Elisabeth"
+      }
+    },
+    {
+      "name": "Lord Grey",
+      "speaker": [
+        "Grey"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Sohn der Königin Elisabeth aus erster Ehe"
+      }
+    },
+    {
+      "name": "Sir William Catesby",
+      "speaker": [
+        "Catesby"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Richards Gefolgsmann"
+      }
+    },
+    {
+      "name": "Sir Richard Ratcliff",
+      "speaker": [
+        "Ratcliff"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Richards Gefolgsmann"
+      }
+    },
+    {
+      "name": "Sir James Tyrrel",
+      "speaker": [
+        "Tyrrel"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Lässt die Prinzen ermorden"
+      }
+    },
+    {
+      "name": "Die Mörder",
+      "speaker": [
+        "Erster Mörder",
+        "Zweiter Mörder"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Gedungen, um Clarence zu töten; dem zweiten versagen die Nerven"
+      }
+    },
+    {
+      "name": "Brakenbury",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Kommandant des Turmes"
+      }
+    },
+    {
+      "name": "Elisabeth von York",
+      "role": "mentioned",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Tochter Eduards IV. und der Königin Elisabeth",
+        "backstory": "Richard wirbt über ihre Mutter um sie; sie heiratet Richmond."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Die Herzogin von York",
+      "to": "Richard III.",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Die Herzogin von York",
+      "to": "König Eduard IV.",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Die Herzogin von York",
+      "to": "George, Herzog von Clarence",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Richard III.",
+      "to": "König Eduard IV.",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Richard III.",
+      "to": "George, Herzog von Clarence",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "König Eduard IV.",
+      "to": "George, Herzog von Clarence",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "König Eduard IV.",
+      "to": "Königin Elisabeth",
+      "kind": "partner_of"
+    },
+    {
+      "from": "König Eduard IV.",
+      "to": "Eduard, Prinz von Wales",
+      "kind": "parent_of"
+    },
+    {
+      "from": "König Eduard IV.",
+      "to": "Richard, Herzog von York",
+      "kind": "parent_of"
+    },
+    {
+      "from": "König Eduard IV.",
+      "to": "Elisabeth von York",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Königin Elisabeth",
+      "to": "Eduard, Prinz von Wales",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Königin Elisabeth",
+      "to": "Richard, Herzog von York",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Königin Elisabeth",
+      "to": "Elisabeth von York",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Königin Elisabeth",
+      "to": "Lord Grey",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Königin Elisabeth",
+      "to": "Lord Rivers",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Richard III.",
+      "to": "Lady Anna",
+      "kind": "partner_of",
+      "from_chapter": "Vierter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Lord Stanley",
+      "to": "Heinrich, Graf von Richmond",
+      "kind": "custom",
+      "custom_label": "Stiefvater von",
+      "reverse_label": "Stiefsohn von"
+    },
+    {
+      "from": "Heinrich, Graf von Richmond",
+      "to": "Elisabeth von York",
+      "kind": "partner_of",
+      "from_chapter": "Fünfter Aufzug, Vierte Szene"
+    },
+    {
+      "from": "Der Herzog von Buckingham",
+      "to": "Richard III.",
+      "kind": "ally_of",
+      "note": "Bis Richard ihm den Lohn verweigert.",
+      "from_chapter": "Erster Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Sir William Catesby",
+      "to": "Richard III.",
+      "kind": "works_for"
+    },
+    {
+      "from": "Sir Richard Ratcliff",
+      "to": "Richard III.",
+      "kind": "works_for"
+    },
+    {
+      "from": "Sir James Tyrrel",
+      "to": "Richard III.",
+      "kind": "works_for"
+    },
+    {
+      "from": "Richard III.",
+      "to": "George, Herzog von Clarence",
+      "kind": "killed",
+      "note": "Durch gedungene Mörder.",
+      "from_chapter": "Erster Aufzug, Vierte Szene"
+    },
+    {
+      "from": "Richard III.",
+      "to": "Lord Hastings",
+      "kind": "killed",
+      "from_chapter": "Dritter Aufzug, Vierte Szene"
+    },
+    {
+      "from": "Richard III.",
+      "to": "Eduard, Prinz von Wales",
+      "kind": "killed",
+      "note": "Auf seinen Befehl im Turm ermordet.",
+      "from_chapter": "Vierter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Richard III.",
+      "to": "Richard, Herzog von York",
+      "kind": "killed",
+      "note": "Auf seinen Befehl im Turm ermordet.",
+      "from_chapter": "Vierter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Richard III.",
+      "to": "Der Herzog von Buckingham",
+      "kind": "killed",
+      "from_chapter": "Fünfter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Heinrich, Graf von Richmond",
+      "to": "Richard III.",
+      "kind": "killed",
+      "from_chapter": "Fünfter Aufzug, Vierte Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es im Stück geht",
+          "body": "Richard, Herzog von Gloster, bahnt sich mit Charme, Lügen und Mord den Weg zur Krone: sein Bruder Clarence, seine Neffen, die kleinen Prinzen, und jeder andere, der ihm im Weg steht. Von seinen Opfern heimgesucht, wird er bei Bosworth von Richmond besiegt und getötet, womit die Rosenkriege enden."
+        }
+      ]
+    },
+    {
+      "preset": "history",
+      "entries": [
+        {
+          "title": "Die wirklichen Ereignisse",
+          "body": "Umfasst 1471 bis 1485: den Tod Clarences (1478), den Tod Eduards IV. (1483), Richards Griff nach dem Thron, das Verschwinden der Prinzen im Turm und die Schlacht bei Bosworth (22. August 1485). Das Stück folgt Geschichtswerken der Tudorzeit, die Richard feindlich gesinnt waren.",
+          "tags": [
+            "Geschichte"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Der Turm von London",
+          "body": "Gefängnis für Clarence und die Prinzen und der Ort ihres Todes.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Das Feld bei Bosworth",
+          "body": "Wo Richard, vom Pferd gestürzt, bis zum Ende kämpft.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Geister",
+          "body": "In der Nacht vor der Schlacht verfluchen die Geister von Richards Opfern ihn und segnen Richmond.",
+          "tags": [
+            "Ereignis"
+          ]
+        },
+        {
+          "title": "Margaretas Flüche",
+          "body": "Jeder Fluch, den sie im ersten Aufzug ausgesprochen hat, erfüllt sich.",
+          "tags": [
+            "Bild"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Ehrgeiz und Böses",
+          "body": "Richard macht die Zuschauer zu seinen Mitwissern, bevor er sie gegen sich aufbringt."
+        },
+        {
+          "title": "Gewissen",
+          "body": "\"O feig Gewissen, wie du mich bedrängst!\" Am Ende kann selbst Richard ihm nicht entkommen."
+        },
+        {
+          "title": "Schicksal und Vorsehung",
+          "body": "Prophezeiungen, Träume und Flüche geben dem Blutvergießen ein Muster, das im Frieden der Tudors endet."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Beruht auf den Chroniken von Hall und Holinshed, die aus Thomas Mores Geschichte König Richards III. schöpften. Um 1592 bis 1593 entstanden, 1597 zuerst gedruckt. Die deutsche Übersetzung stammt von August Wilhelm Schlegel."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Der Winter unsers Mißvergnügens",
+      "from_chapter": "",
+      "description": "Richard erklärt den Zuschauern, dass er entschlossen ist, ein Bösewicht zu werden. Sein Bruder Clarence wird durch Richards Ränke in den Turm geführt."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Die Werbung um Anna",
+      "description": "Am Sarg Heinrichs VI. wirbt Richard um Anna, deren Gemahl und Schwiegervater er getötet hat, und gewinnt sie."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Margaretas Flüche",
+      "description": "Die alte Königin Margareta verflucht den Hof und warnt Buckingham vor Richard."
+    },
+    {
+      "chapter": "Erster Aufzug, Vierte Szene",
+      "title": "Clarences Traum und Tod",
+      "description": "Clarence erzählt einen Albtraum vom Ertrinken; die Mörder erstechen ihn und ertränken ihn in einem Weinfass."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Eduard erfährt von Clarence",
+      "description": "Richard verkündet, dass Clarence tot ist; der kranke König bricht zusammen.",
+      "date": "1478"
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Eduard IV. stirbt",
+      "description": "Der König stirbt; Richard und Buckingham planen, sich des jungen Prinzen zu bemächtigen.",
+      "date": "1483"
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Die Prinzen in den Turm",
+      "description": "Richard begrüßt seine Neffen und schickt sie zur Wohnung in den Turm."
+    },
+    {
+      "chapter": "Dritter Aufzug, Vierte Szene",
+      "title": "Hastings verurteilt",
+      "description": "Richard beschuldigt Hastings der Hexerei und befiehlt, ihm vor dem Mittagessen den Kopf abzuschlagen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Siebente Szene",
+      "title": "Der zögernde König",
+      "description": "Buckingham inszeniert Richard betend zwischen zwei Bischöfen; die Bürger flehen ihn an, König zu werden."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Richard gekrönt",
+      "description": "Endlich König, verlangt Richard von Buckingham, die Prinzen zu töten; Buckingham zögert und fällt in Ungnade."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Die Prinzen ermordet",
+      "description": "Tyrrel meldet den Mord an den Kindern. Richard plant, seine Nichte Elisabeth zu heiraten."
+    },
+    {
+      "chapter": "Vierter Aufzug, Vierte Szene",
+      "title": "Die Klage der Frauen",
+      "description": "Margareta, die Herzogin und Königin Elisabeth trauern gemeinsam; die Herzogin verflucht ihren Sohn. Richard bittet Elisabeth um die Hand ihrer Tochter."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Buckingham hingerichtet",
+      "description": "Buckingham geht in den Tod und erinnert sich an Margaretas Fluch."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Dritte Szene",
+      "title": "Die Geister",
+      "description": "Elf Geister besuchen Richard und Richmond im Schlaf. Richard erwacht voller Entsetzen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Vierte Szene",
+      "title": "Ein Pferd! und Bosworth",
+      "description": "Vom Pferd gestürzt, ruft Richard nach einem Pferd. Richmond tötet ihn, wird als Heinrich VII. gekrönt und will Elisabeth heiraten, um die weiße und die rote Rose zu vereinen.",
+      "date": "22. August 1485"
+    }
+  ],
+  "title": "König Richard III.",
+  "author": "William Shakespeare"
+}

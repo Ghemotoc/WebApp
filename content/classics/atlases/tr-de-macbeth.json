@@ -1,0 +1,604 @@
+{
+  "id": "tr-de-macbeth",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Macbeth",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Than von Glamis",
+        "occupation": "Ein Feldherr im Heer König Duncans",
+        "origin": "Schottland",
+        "personality": "Ein tapferer, gefürchteter Krieger mit starker Einbildungskraft, vom Gewissen geplagt, aber vom Ehrgeiz getrieben.",
+        "wants": "Größe und die Krone, die ihm die Hexen versprechen.",
+        "key_lines": "\"Ist das ein Dolch, was ich vor mir erblicke\"; \"Morgen, und morgen, und dann wieder morgen\"; \"Ich bin einmal so tief in Blut gestiegen, / Daß, wollt' ich nun im Waten stille stehn, / Rückkehr so schwierig wär', als durch zu gehn.\""
+      }
+    },
+    {
+      "name": "Lady Macbeth",
+      "role": "deuteragonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Macbeths Gemahlin",
+        "origin": "Schottland",
+        "personality": "Leidenschaftlich, entschlossen und schneller zur Tat als ihr Mann; sie treibt ihn an und verachtet seine Zweifel.",
+        "wants": "Ihren Mann als König sehen, koste es, was es wolle.",
+        "key_lines": "\"entweibt mich hier\"; \"blick' harmlos wie die Blume, / Doch sei die Schlange drunter!\"; \"Fort, verdammter Fleck!\""
+      }
+    },
+    {
+      "name": "Banquo",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Feldherr, Macbeths Mitstreiter",
+        "origin": "Schottland",
+        "personality": "Tapfer und ehrlich; auch er hört die Hexen, will aber nicht nach ihren Worten handeln.",
+        "backstory": "Die Hexen sagen ihm, er werde Könige zeugen, ohne selbst einer zu sein."
+      }
+    },
+    {
+      "name": "Duncan",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "König Duncan",
+        "occupation": "König von Schottland",
+        "origin": "Schottland",
+        "personality": "Ein gütiger, vertrauensvoller alter König, der Treue großzügig belohnt."
+      }
+    },
+    {
+      "name": "Malcolm",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Prinz von Cumberland, Duncans älterer Sohn und Erbe",
+        "origin": "Schottland",
+        "personality": "Vorsichtig und bedacht darauf, wem er traut."
+      }
+    },
+    {
+      "name": "Donalbain",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Duncans jüngerer Sohn",
+        "origin": "Schottland"
+      }
+    },
+    {
+      "name": "Macduff",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Than von Fife, ein schottischer Edler",
+        "origin": "Schottland",
+        "personality": "Treu, geradeheraus und Macbeth gegenüber schon früh misstrauisch."
+      }
+    },
+    {
+      "name": "Lady Macduff",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Macduffs Gemahlin",
+        "origin": "Fife, Schottland"
+      }
+    },
+    {
+      "name": "Macduffs Sohn",
+      "speaker": [
+        "Sohn"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Macduffs kleiner Sohn",
+        "personality": "Aufgeweckt und vorlaut gegenüber seiner Mutter."
+      }
+    },
+    {
+      "name": "Fleance",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Banquos junger Sohn",
+        "origin": "Schottland"
+      }
+    },
+    {
+      "name": "Die drei Hexen",
+      "speaker": [
+        "Erste Hexe",
+        "Zweite Hexe",
+        "Dritte Hexe"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Die Schicksalsschwestern",
+        "species": "Hexen",
+        "appearance": "Wilde, verdorrte Frauen mit Bärten, die sich in Luft auflösen.",
+        "personality": "Sprechen in Rätseln und Halbwahrheiten; sie sagen die Zukunft voraus, ohne zu sagen, wie sie eintreten wird.",
+        "key_lines": "\"Schön ist häßlich, häßlich schön\"; \"Spart am Werk nicht Fleiß noch Mühe, / Feuer sprühe, Kessel glühe!\""
+      }
+    },
+    {
+      "name": "Hekate",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "species": "Göttin der Zauberei",
+        "occupation": "Königin der Hexen"
+      }
+    },
+    {
+      "name": "Rosse",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein schottischer Edler, der Nachrichten überbringt"
+      }
+    },
+    {
+      "name": "Lenox",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein schottischer Edler"
+      }
+    },
+    {
+      "name": "Angus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein schottischer Edler"
+      }
+    },
+    {
+      "name": "Menteth",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein schottischer Edler"
+      }
+    },
+    {
+      "name": "Cathness",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein schottischer Edler"
+      }
+    },
+    {
+      "name": "Siward",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Graf von Northumberland, Führer der englischen Truppen",
+        "origin": "England"
+      }
+    },
+    {
+      "name": "Der junge Siward",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Siwards Sohn, ein Krieger",
+        "origin": "England"
+      }
+    },
+    {
+      "name": "Seyton",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Offizier in Macbeths Gefolge"
+      }
+    },
+    {
+      "name": "Der Pförtner",
+      "speaker": [
+        "Pförtner"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Torhüter auf Macbeths Schloss",
+        "personality": "Betrunken und voller Späße."
+      }
+    },
+    {
+      "name": "Der Arzt",
+      "speaker": [
+        "Arzt"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Arzt, der Lady Macbeth beisteht (ein anderer Arzt dient dem englischen König)"
+      }
+    },
+    {
+      "name": "Die Kammerfrau",
+      "speaker": [
+        "Kammerfrau"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Kammerfrau der Lady Macbeth"
+      }
+    },
+    {
+      "name": "Die Mörder",
+      "speaker": [
+        "Erster Mörder",
+        "Zweiter Mörder",
+        "Dritter Mörder"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Gedungene Mörder"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Macbeth",
+      "to": "Lady Macbeth",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Duncan",
+      "to": "Malcolm",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Duncan",
+      "to": "Donalbain",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Malcolm",
+      "to": "Donalbain",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Banquo",
+      "to": "Fleance",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Macduff",
+      "to": "Lady Macduff",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Macduff",
+      "to": "Macduffs Sohn",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Lady Macduff",
+      "to": "Macduffs Sohn",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Siward",
+      "to": "Der junge Siward",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Macbeth",
+      "to": "Duncan",
+      "kind": "custom",
+      "custom_label": "Vetter und Feldherr von",
+      "reverse_label": "Vetter und König von",
+      "note": "Duncan nennt Macbeth seinen tapferen Vetter."
+    },
+    {
+      "from": "Macbeth",
+      "to": "Banquo",
+      "kind": "friend_of",
+      "note": "Feldherren, die Seite an Seite gekämpft haben."
+    },
+    {
+      "from": "Hekate",
+      "to": "Die drei Hexen",
+      "kind": "custom",
+      "custom_label": "herrscht über",
+      "reverse_label": "beherrscht von"
+    },
+    {
+      "from": "Lady Macbeth",
+      "to": "Macbeth",
+      "kind": "custom",
+      "custom_label": "treibt an",
+      "reverse_label": "angetrieben von",
+      "note": "Als er schwankt, überredet sie ihn zum Mord.",
+      "from_chapter": "Erster Aufzug, Siebente Szene"
+    },
+    {
+      "from": "Macbeth",
+      "to": "Duncan",
+      "kind": "killed",
+      "note": "Im Schlaf erstochen, als Gast auf Macbeths Schloss.",
+      "from_chapter": "Zweiter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Macbeth",
+      "to": "Banquo",
+      "kind": "killed",
+      "note": "Lässt ihn von gedungenen Mördern umbringen; Fleance entkommt.",
+      "from_chapter": "Dritter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Die Mörder",
+      "to": "Macbeth",
+      "kind": "works_for",
+      "from_chapter": "Dritter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Macbeth",
+      "to": "Lady Macduff",
+      "kind": "killed",
+      "note": "Schickt Mörder auf Macduffs Schloss, die seine Frau, seine Kinder und seine Diener töten.",
+      "from_chapter": "Vierter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Macduff",
+      "to": "Macbeth",
+      "kind": "enemy_of",
+      "from_chapter": "Vierter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Malcolm",
+      "to": "Macbeth",
+      "kind": "enemy_of",
+      "from_chapter": "Vierter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Macbeth",
+      "to": "Der junge Siward",
+      "kind": "killed",
+      "from_chapter": "Fünfter Aufzug, Siebente Szene"
+    },
+    {
+      "from": "Macduff",
+      "to": "Macbeth",
+      "kind": "killed",
+      "note": "Macduff, der aus Mutterleib geschnitten ward, tötet ihn und bringt Malcolm seinen Kopf.",
+      "from_chapter": "Fünfter Aufzug, Siebente Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Drei Hexen sagen einem siegreichen schottischen Feldherrn, er werde König. Von seiner Frau angetrieben ermordet Macbeth König Duncan und nimmt die Krone, muss dann immer weiter morden, um sie zu halten, bis Schuld, Angst und ein Heer ihn einkreisen."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Schottland",
+          "body": "Zu Beginn des Stücks ein Land im Krieg: Duncans Heer hat gerade einen Aufstand und einen norwegischen Einfall niedergeschlagen. Unter Macbeth wird es ein Land der Angst, der Spitzel und des Mordes.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Inverneß und Dunsinan",
+          "body": "Macbeths Schlösser. Duncan wird als Gast in Inverneß ermordet; in Dunsinan wehrt sich Macbeth zum letzten Mal.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Birnams Wald",
+          "body": "Ein Wald einige Meilen von Dunsinan. Die Erscheinung der Hexen sagt, Macbeth sei sicher, bis Birnams Wald zum Hügel von Dunsinan heraufkommt.",
+          "tags": [
+            "Ort",
+            "Prophezeiung"
+          ]
+        },
+        {
+          "title": "England",
+          "body": "Wohin Malcolm flieht und wo er Unterstützung sammelt. Der englische König leiht ihm zehntausend Krieger unter Siward.",
+          "tags": [
+            "Ort"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "magic",
+      "entries": [
+        {
+          "title": "Die Prophezeiungen",
+          "body": "Die Hexen grüßen Macbeth als Than von Glamis, Than von Cawdor und künftigen König und sagen Banquo, seine Kinder würden Könige sein. Später warnen drei Erscheinungen Macbeth vor Macduff, versprechen ihm, kein vom Weib Geborener könne ihm schaden, und sagen, er werde nie besiegt, bis Birnams Wald nach Dunsinan kommt.",
+          "tags": [
+            "Prophezeiung"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Ehrgeiz",
+          "body": "Was geschieht, wenn der Wunsch aufzusteigen keine Grenze kennt, und wie ein Verbrechen das nächste notwendig macht."
+        },
+        {
+          "title": "Schuld",
+          "body": "Blut, das sich nicht abwaschen lässt, ein Dolch, der nicht da ist, ein Geist beim Festmahl, Schlafwandeln: Die Schuld zeigt sich in Geist und Körper."
+        },
+        {
+          "title": "Schicksal und Wahl",
+          "body": "Die Hexen sagen, was geschehen wird, zwingen aber niemanden dazu. Das Stück lässt offen, wie viel vorherbestimmt und wie viel gewählt war."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Shakespeare nahm die Geschichte aus Raphael Holinsheds Chronicles (1587), die vom wirklichen schottischen König Macbeth im elften Jahrhundert erzählen, und änderte vieles. Das Stück entstand um 1606 und wurde zuerst in der First Folio von 1623 gedruckt. Die deutsche Übersetzung stammt von Dorothea Tieck."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Drei Hexen",
+      "from_chapter": "",
+      "description": "Bei Donner und Blitz verabreden drei Hexen, Macbeth nach der Schlacht zu treffen."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Nachricht von der Schlacht",
+      "description": "Ein blutender Krieger erzählt König Duncan, wie tapfer Macbeth gegen die Aufrührer gekämpft hat. Duncan lässt den verräterischen Than von Cawdor hinrichten und gibt seinen Titel Macbeth."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Die Prophezeiung",
+      "description": "Die Hexen grüßen Macbeth als Than von Glamis, Than von Cawdor und künftigen König und sagen Banquo, seine Nachkommen würden Könige sein. Gleich darauf bringt Rosse die Nachricht, dass Macbeth nun Than von Cawdor ist."
+    },
+    {
+      "chapter": "Erster Aufzug, Vierte Szene",
+      "title": "Malcolm wird Thronfolger",
+      "description": "Duncan ernennt seinen Sohn Malcolm zum Thronfolger und kündigt an, Macbeths Schloss zu besuchen. Macbeth sieht in Malcolm eine Stufe, die ihm im Weg steht."
+    },
+    {
+      "chapter": "Erster Aufzug, Fünfte Szene",
+      "title": "Lady Macbeth liest den Brief",
+      "description": "Lady Macbeth liest den Brief ihres Mannes über die Hexen und fürchtet, er sei zu gütig, um die Krone zu ergreifen. Als sie hört, dass Duncan noch in dieser Nacht kommt, ruft sie finstere Geister an, sie mit Grausamkeit zu füllen."
+    },
+    {
+      "chapter": "Erster Aufzug, Sechste Szene",
+      "title": "Duncan trifft ein",
+      "description": "Duncan kommt auf Macbeths Schloss an und lobt die milde Luft. Lady Macbeth empfängt ihn herzlich."
+    },
+    {
+      "chapter": "Erster Aufzug, Siebente Szene",
+      "title": "Macbeth schwankt",
+      "description": "Macbeth beschließt, den Mord nicht zu begehen. Seine Frau nennt ihn einen Feigling und legt einen Plan dar, Duncans Kämmerer zu betäuben und ihnen die Schuld zu geben, und er willigt ein."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Der Dolch",
+      "description": "Banquo kann vor Gedanken an die Hexen nicht schlafen. Allein sieht Macbeth einen blutigen Dolch vor sich schweben und geht dann, als die Glocke ertönt, in Duncans Zimmer."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Der Mord",
+      "description": "Macbeth kommt zurück, nachdem er Duncan getötet hat, erschüttert und noch mit den Dolchen in der Hand. Lady Macbeth bringt sie zurück und beschmiert die schlafenden Kämmerer mit Blut. Es klopft am Tor. Der betrunkene Pförtner öffnet Macduff und Lenox, und Macduff findet den König tot. Macbeth tötet die Kämmerer und sagt, er habe es aus Wut getan. Malcolm und Donalbain fürchten um ihr Leben und fliehen nach England und Irland."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Seltsame Zeichen",
+      "description": "Rosse und ein alter Mann sprechen über die unnatürlichen Dinge seit dem Mord. Der Verdacht fällt auf die Königssöhne, weil sie geflohen sind, und Macbeth zieht zur Krönung nach Scone."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Banquo wird zur Gefahr",
+      "description": "Banquo hat Macbeth im Verdacht. Macbeth, nun König, fürchtet Banquo und die Prophezeiung über seine Söhne und dingt zwei Männer, Banquo und Fleance zu töten."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Eine gequälte Ehe",
+      "description": "Lady Macbeth findet ihren Mann schlaflos und gepeinigt. Er deutet eine furchtbare Tat an, sagt ihr aber nicht, welche."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Banquo wird ermordet",
+      "description": "Die Mörder, zu denen ein dritter stößt, töten Banquo auf der Straße, doch Fleance entkommt im Dunkeln."
+    },
+    {
+      "chapter": "Dritter Aufzug, Vierte Szene",
+      "title": "Das Festmahl",
+      "description": "Bei einem Fest für seine Edlen sieht Macbeth Banquos Geist auf seinem Platz sitzen und tobt gegen ihn, während die Gäste nichts sehen. Lady Macbeth schickt sie fort. Macbeth bemerkt, dass Macduff fernblieb, und beschließt, die Hexen aufzusuchen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Fünfte Szene",
+      "title": "Hekate",
+      "description": "Hekate, die Königin der Hexen, schilt die drei, weil sie ohne sie mit Macbeth verhandelt haben, und plant, ihn mit falscher Sicherheit zu täuschen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Sechste Szene",
+      "title": "Zweifel am König",
+      "description": "Lenox und ein anderer Lord sprechen mit vorsichtiger Ironie über Macbeths Verbrechen. Macduff ist nach England gegangen, um sich Malcolm anzuschließen und den englischen König um Hilfe zu bitten."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Die Erscheinungen",
+      "description": "Um ihren Kessel zeigen die Hexen Macbeth drei Erscheinungen: Hüte dich vor Macduff; kein vom Weib Geborener kann dir schaden; du wirst nicht besiegt, bis Birnams Wald nach Dunsinan kommt. Dann einen Zug von acht Königen, Banquos Erben. Als er hört, dass Macduff nach England geflohen ist, beschließt Macbeth, dessen Familie zu töten."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Macduffs Familie",
+      "description": "Lady Macduff, gekränkt, weil ihr Mann sie verlassen hat, spricht mit ihrem kleinen Sohn. Mörder stürzen herein und töten den Jungen, und sie flieht, verfolgt von ihnen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "In England",
+      "description": "Malcolm prüft Macduffs Treue, indem er sich schlechter stellt als Macbeth, und enthüllt dann, dass ein englisches Heer bereitsteht. Rosse bringt die Nachricht, dass Macduffs Frau und Kinder hingeschlachtet wurden, und Macduff schwört Rache."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Die Nachtwandlerin",
+      "description": "Ein Arzt und eine Kammerfrau sehen Lady Macbeth im Schlaf umhergehen, unsichtbares Blut von den Händen waschen und von den Morden sprechen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Die Aufständischen ziehen heran",
+      "description": "Schottische Edle ziehen Malcolms Heer bei Birnams Wald entgegen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Dritte Szene",
+      "title": "Macbeth rüstet sich",
+      "description": "In Dunsinan klammert sich Macbeth, von vielen verlassen, an die Prophezeiungen und verlangt seine Rüstung. Der Arzt sagt, er könne den Geist der Königin nicht heilen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Vierte Szene",
+      "title": "Zweige aus Birnams Wald",
+      "description": "Malcolm befiehlt jedem Krieger, einen Zweig aus Birnams Wald zu hauen und vor sich herzutragen, um ihre Zahl zu verbergen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Fünfte Szene",
+      "title": "„Morgen, und morgen“",
+      "description": "Macbeth hört, dass seine Frau tot ist, und denkt, das Leben bedeute nichts. Dann meldet ein Bote, der Wald bewege sich auf das Schloss zu."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Sechste Szene",
+      "title": "Der Angriff",
+      "description": "Malcolms Heer wirft die Zweige ab und greift an."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Siebente Szene",
+      "title": "Macbeths Ende",
+      "description": "Macbeth tötet den jungen Siward im Kampf und vertraut darauf, dass ihm kein vom Weib Geborener schaden kann. Macduff sagt ihm, er sei aus Mutterleib geschnitten worden. Macbeth kämpft dennoch weiter und fällt. Macduff bringt Malcolm seinen Kopf, und Malcolm wird als König von Schottland begrüßt."
+    }
+  ],
+  "title": "Macbeth",
+  "author": "William Shakespeare"
+}

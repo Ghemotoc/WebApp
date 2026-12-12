@@ -1,0 +1,450 @@
+{
+  "id": "tr-de-die-lustigen-weiber-von-windsor",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Sir John Falstaff",
+      "speaker": [
+        "Falstaff"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein dicker, mittelloser Ritter, der im Gasthof zum Hosenbande wohnt",
+        "wants": "Geld, indem er zwei reiche Ehefrauen zugleich verführt.",
+        "personality": "Eitel, erfinderisch und seines Zaubers stets gewiss."
+      }
+    },
+    {
+      "name": "Frau Page",
+      "role": "protagonist",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Gretchen",
+        "occupation": "Eine Bürgersfrau aus Windsor",
+        "personality": "Flink, lustig und einfallsreich."
+      }
+    },
+    {
+      "name": "Frau Fluth",
+      "role": "protagonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine Bürgersfrau aus Windsor",
+        "personality": "Klug und gutgelaunt."
+      }
+    },
+    {
+      "name": "Herr Fluth",
+      "speaker": [
+        "Fluth"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Franz; 'Bach' (seine Verkleidung)",
+        "occupation": "Ein Bürger von Windsor",
+        "personality": "Rasend eifersüchtig auf seine Frau."
+      }
+    },
+    {
+      "name": "Herr Page",
+      "speaker": [
+        "Page"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Georg",
+        "occupation": "Ein Bürger von Windsor",
+        "personality": "Gelassen und vertrauensvoll."
+      }
+    },
+    {
+      "name": "Anne Page",
+      "speaker": [
+        "Anne"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Tochter der Pages",
+        "backstory": "Von drei Freiern umworben, deren jeder einen anderen Fürsprecher hat."
+      }
+    },
+    {
+      "name": "Fenton",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein junger Edelmann, einst wild, der Anne aufrichtig liebt"
+      }
+    },
+    {
+      "name": "Schmächtig",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Schaals törichter Vetter, Herrn Pages Wahl für Anne"
+      }
+    },
+    {
+      "name": "Doktor Cajus",
+      "speaker": [
+        "Cajus"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein französischer Arzt, Frau Pages Wahl für Anne"
+      }
+    },
+    {
+      "name": "Sir Hugh Evans",
+      "speaker": [
+        "Evans"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein wallisischer Pfarrer und Schulmeister"
+      }
+    },
+    {
+      "name": "Frau Hurtig",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Haushälterin des Doktor Cajus",
+        "personality": "Eine geschäftige Vermittlerin, die jedem Freier ihre Hilfe verspricht."
+      }
+    },
+    {
+      "name": "Friedensrichter Schaal",
+      "speaker": [
+        "Schaal"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Friedensrichter vom Lande"
+      }
+    },
+    {
+      "name": "Der Wirt zum Hosenbande",
+      "speaker": [
+        "Wirt"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Wirt des Gasthofs zum Hosenbande",
+        "personality": "Ein lauter Possenreißer."
+      }
+    },
+    {
+      "name": "Pistol",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Falstaffs Gefolgsmann"
+      }
+    },
+    {
+      "name": "Nym",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Falstaffs Gefolgsmann"
+      }
+    },
+    {
+      "name": "Bardolph",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Falstaffs Gefolgsmann, der Kellner im Hosenbande wird"
+      }
+    },
+    {
+      "name": "Simpel",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Schmächtigs Diener"
+      }
+    },
+    {
+      "name": "Wilhelm Page",
+      "speaker": [
+        "Wilhelm"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Der kleine Sohn der Pages, der im Latein geprüft wird"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Herr Page",
+      "to": "Frau Page",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Herr Fluth",
+      "to": "Frau Fluth",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Herr Page",
+      "to": "Anne Page",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Frau Page",
+      "to": "Anne Page",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Herr Page",
+      "to": "Wilhelm Page",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Frau Page",
+      "to": "Wilhelm Page",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Anne Page",
+      "to": "Wilhelm Page",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Frau Page",
+      "to": "Frau Fluth",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Sir John Falstaff",
+      "to": "Frau Page",
+      "kind": "custom",
+      "custom_label": "will verführen",
+      "reverse_label": "überlistet"
+    },
+    {
+      "from": "Sir John Falstaff",
+      "to": "Frau Fluth",
+      "kind": "custom",
+      "custom_label": "will verführen",
+      "reverse_label": "überlistet"
+    },
+    {
+      "from": "Fenton",
+      "to": "Anne Page",
+      "kind": "loves"
+    },
+    {
+      "from": "Anne Page",
+      "to": "Fenton",
+      "kind": "loves"
+    },
+    {
+      "from": "Fenton",
+      "to": "Anne Page",
+      "kind": "partner_of",
+      "note": "Heimlich verheiratet.",
+      "from_chapter": "Fünfter Aufzug, Vierte Szene"
+    },
+    {
+      "from": "Schmächtig",
+      "to": "Anne Page",
+      "kind": "custom",
+      "custom_label": "wirbt um",
+      "reverse_label": "umworben von"
+    },
+    {
+      "from": "Doktor Cajus",
+      "to": "Anne Page",
+      "kind": "custom",
+      "custom_label": "wirbt um",
+      "reverse_label": "umworben von"
+    },
+    {
+      "from": "Friedensrichter Schaal",
+      "to": "Schmächtig",
+      "kind": "cousin_of",
+      "cousin_degree": 1
+    },
+    {
+      "from": "Frau Hurtig",
+      "to": "Doktor Cajus",
+      "kind": "works_for"
+    },
+    {
+      "from": "Simpel",
+      "to": "Schmächtig",
+      "kind": "works_for"
+    },
+    {
+      "from": "Pistol",
+      "to": "Sir John Falstaff",
+      "kind": "works_for"
+    },
+    {
+      "from": "Nym",
+      "to": "Sir John Falstaff",
+      "kind": "works_for"
+    },
+    {
+      "from": "Bardolph",
+      "to": "Sir John Falstaff",
+      "kind": "works_for"
+    },
+    {
+      "from": "Doktor Cajus",
+      "to": "Sir Hugh Evans",
+      "kind": "enemy_of",
+      "note": "Der Wirt vereitelt ihren Zweikampf, und sie wenden sich gemeinsam gegen ihn."
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Knapp bei Kasse, schickt Falstaff zwei Bürgersfrauen von Windsor gleichlautende Liebesbriefe. Sie vergleichen die Briefe und führen ihn in drei Demütigungen, während der eifersüchtige Herr Fluth verkleidet seiner eigenen Frau nachspioniert und drei Freier um Anne, die Tochter der Pages, werben."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Windsor",
+          "body": "Ein lebhaftes englisches Marktstädtchen beim königlichen Schloss; die einzige Komödie Shakespeares, die in seinem eigenen England spielt.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Der Gasthof zum Hosenbande",
+          "body": "Wo Falstaff wohnt und der Wirt seine Possen treibt.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Der Waschkorb",
+          "body": "Ein Wäschekorb, in dem Falstaff versteckt und in die Themse gekippt wird.",
+          "tags": [
+            "Gegenstand"
+          ]
+        },
+        {
+          "title": "Die dicke Frau aus Brentford",
+          "body": "Falstaff entkommt aus Fluths Haus als dicke alte Frau verkleidet und wird verprügelt.",
+          "tags": [
+            "Ereignis"
+          ]
+        },
+        {
+          "title": "Hernes Eiche",
+          "body": "Im Park von Windsor wird Falstaff um Mitternacht mit einem Hirschgeweih auf dem Kopf von 'Feen' gezwickt.",
+          "tags": [
+            "Ort"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Ein Weib kann lustig und doch ehrlich sein",
+          "body": "Die Streiche der Frauen beweisen ihre Tugend und ihren Witz."
+        },
+        {
+          "title": "Eifersucht",
+          "body": "Fluths Argwohn ist so lächerlich wie Falstaffs Eitelkeit."
+        },
+        {
+          "title": "Heirat aus Liebe",
+          "body": "Anne entgeht der Wahl beider Eltern und heiratet den Mann, den sie liebt."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Keine einzelne Quelle. Einer Legende nach wollte Königin Elisabeth Falstaff verliebt sehen. Um 1597 bis 1601 geschrieben; zuerst 1602 gedruckt. Die deutsche Übersetzung stammt von Wolf Graf Baudissin."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Schaals Klage",
+      "description": "Schaal beschuldigt Falstaffs Leute allerlei Unrechts; Schmächtig wird gedrängt, um Anne Page zu werben."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Zwei Briefe",
+      "description": "Falstaff schreibt Frau Fluth und Frau Page gleichlautende Liebesbriefe. Pistol und Nym weigern sich, sie zu überbringen, und wollen es den Ehemännern verraten."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Die Frauen vergleichen",
+      "description": "Die Frauen entdecken, dass ihre Briefe gleich sind, und sinnen auf Rache. Fluth erfährt davon und wird eifersüchtig."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Herr Bach",
+      "description": "Fluth, der sich Bach nennt, bezahlt Falstaff dafür, seine eigene Frau zu verführen, und erfährt von einem Stelldichein."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Der Zweikampf, der keiner war",
+      "description": "Der Wirt schickt Cajus und Evans für ihren Zweikampf an verschiedene Orte."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Der Waschkorb",
+      "description": "Als Fluth kommt, versteckt sich Falstaff in einem Waschkorb und wird in die Themse gekippt."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Die dicke Frau aus Brentford",
+      "description": "Beim zweiten Besuch entkommt Falstaff als alte Frau verkleidet, und Fluth verprügelt ihn."
+    },
+    {
+      "chapter": "Vierter Aufzug, Vierte Szene",
+      "title": "Der Plan für Hernes Eiche",
+      "description": "Die Frauen erzählen alles ihren Männern; Fluth bereut. Alle planen einen letzten Streich im Park."
+    },
+    {
+      "chapter": "Vierter Aufzug, Sechste Szene",
+      "title": "Fentons Plan",
+      "description": "Fenton gewinnt die Hilfe des Wirts, um Anne im nächtlichen Durcheinander heimlich zu heiraten."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Vierte Szene",
+      "title": "Hernes Eiche",
+      "description": "Falstaff wird mit Hörnern auf dem Kopf von als Feen verkleideten Kindern gezwickt und dann entlarvt. Schmächtig und Cajus laufen jeder mit einem Knaben in Weiß oder Grün davon, während Anne Fenton heiratet. Alle gehen heim, um am Feuer darüber zu lachen."
+    }
+  ],
+  "title": "Die lustigen Weiber von Windsor",
+  "author": "William Shakespeare"
+}

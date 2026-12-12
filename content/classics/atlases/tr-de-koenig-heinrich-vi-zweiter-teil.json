@@ -1,0 +1,486 @@
+{
+  "id": "tr-de-koenig-heinrich-vi-zweiter-teil",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "König Heinrich VI.",
+      "speaker": [
+        "König Heinrich"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von England",
+        "personality": "Gütig und fromm, doch unfähig, seine treuen Diener zu schützen oder seine Edlen zu regieren."
+      }
+    },
+    {
+      "name": "Königin Margareta",
+      "speaker": [
+        "Königin",
+        "Margareta"
+      ],
+      "role": "antagonist",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Margareta von Anjou",
+        "occupation": "Heinrichs Königin",
+        "personality": "Stolz, wild und politisch rücksichtslos."
+      }
+    },
+    {
+      "name": "Humphrey, Herzog von Gloster",
+      "speaker": [
+        "Gloster"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Der gute Herzog Humphrey",
+        "occupation": "Protektor des Reiches",
+        "personality": "Ehrlich und vom Volk geliebt."
+      }
+    },
+    {
+      "name": "Eleonore, Herzogin von Gloster",
+      "speaker": [
+        "Herzogin"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Glosters ehrgeizige Gemahlin",
+        "backstory": "Wird ertappt, als sie eine Hexe über das Schicksal des Königs befragt."
+      }
+    },
+    {
+      "name": "Richard, Herzog von York",
+      "speaker": [
+        "York"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Thronanwärter",
+        "personality": "Geduldig und ränkevoll; er wartet auf seine Stunde."
+      }
+    },
+    {
+      "name": "Der Herzog von Suffolk",
+      "speaker": [
+        "Suffolk"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Günstling und Geliebter der Königin"
+      }
+    },
+    {
+      "name": "Kardinal Beaufort",
+      "speaker": [
+        "Kardinal",
+        "Beaufort"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Glosters alter Feind"
+      }
+    },
+    {
+      "name": "Hans Cade",
+      "speaker": [
+        "Cade"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Rebellenführer aus Kent, von York angestiftet",
+        "key_lines": "Sein Anhänger Märten: \"Das erste, was wir tun müssen, ist, daß wir alle Rechtsgelahrte umbringen.\""
+      }
+    },
+    {
+      "name": "Märten der Fleischer",
+      "speaker": [
+        "Märten"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Einer von Cades Anhängern"
+      }
+    },
+    {
+      "name": "Der Graf von Warwick",
+      "speaker": [
+        "Warwick"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein großer Graf, der York unterstützt"
+      }
+    },
+    {
+      "name": "Der Graf von Salisbury",
+      "speaker": [
+        "Salisbury"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Warwicks Vater, ein Anhänger Yorks"
+      }
+    },
+    {
+      "name": "Der Herzog von Buckingham",
+      "speaker": [
+        "Buckingham"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Lord der Partei Lancaster"
+      }
+    },
+    {
+      "name": "Der Herzog von Somerset",
+      "speaker": [
+        "Somerset"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Yorks Feind, bei Saint Albans erschlagen"
+      }
+    },
+    {
+      "name": "Lord Clifford",
+      "speaker": [
+        "Clifford"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein treuer Anhänger Lancasters, von York getötet"
+      }
+    },
+    {
+      "name": "Der junge Clifford",
+      "speaker": [
+        "Clifford Sohn"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Cliffords Sohn, der Rache schwört"
+      }
+    },
+    {
+      "name": "Richard",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Yorks Sohn, nachmals Herzog von Gloster und König Richard III."
+      }
+    },
+    {
+      "name": "Lord Say",
+      "speaker": [
+        "Say"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein gelehrter Lord, von Cades Rebellen hingerichtet"
+      }
+    },
+    {
+      "name": "Alexander Iden",
+      "speaker": [
+        "Iden"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Edelmann aus Kent, der Cade tötet"
+      }
+    },
+    {
+      "name": "Simpcox",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Bettler, der ein Wunder vortäuscht"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "König Heinrich VI.",
+      "to": "Königin Margareta",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Königin Margareta",
+      "to": "Der Herzog von Suffolk",
+      "kind": "loves"
+    },
+    {
+      "from": "Humphrey, Herzog von Gloster",
+      "to": "Eleonore, Herzogin von Gloster",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Humphrey, Herzog von Gloster",
+      "to": "König Heinrich VI.",
+      "kind": "custom",
+      "custom_label": "Oheim und Protektor von",
+      "reverse_label": "Neffe von"
+    },
+    {
+      "from": "Königin Margareta",
+      "to": "Humphrey, Herzog von Gloster",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Kardinal Beaufort",
+      "to": "Humphrey, Herzog von Gloster",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Der Herzog von Suffolk",
+      "to": "Humphrey, Herzog von Gloster",
+      "kind": "killed",
+      "note": "Lässt ihn in seinem Bett ermorden.",
+      "from_chapter": "Dritter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Richard, Herzog von York",
+      "to": "Richard",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Der Graf von Salisbury",
+      "to": "Der Graf von Warwick",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Der Graf von Warwick",
+      "to": "Richard, Herzog von York",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Richard, Herzog von York",
+      "to": "Hans Cade",
+      "kind": "custom",
+      "custom_label": "stiftet heimlich an",
+      "reverse_label": "Werkzeug von"
+    },
+    {
+      "from": "Richard, Herzog von York",
+      "to": "König Heinrich VI.",
+      "kind": "enemy_of",
+      "from_chapter": "Fünfter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Richard, Herzog von York",
+      "to": "Der Herzog von Somerset",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Lord Clifford",
+      "to": "Der junge Clifford",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Richard, Herzog von York",
+      "to": "Lord Clifford",
+      "kind": "killed",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Richard",
+      "to": "Der Herzog von Somerset",
+      "kind": "killed",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Alexander Iden",
+      "to": "Hans Cade",
+      "kind": "killed",
+      "from_chapter": "Vierter Aufzug, Zehnte Szene"
+    },
+    {
+      "from": "Märten der Fleischer",
+      "to": "Hans Cade",
+      "kind": "works_for"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es im Stück geht",
+          "body": "Königin Margareta und ihre Verbündeten stürzen den guten Herzog Humphrey, während der Herzog von York still Macht sammelt und Hans Cades Aufstand anzettelt. Es endet mit York im offenen Krieg gegen König Heinrich bei Saint Albans."
+        }
+      ]
+    },
+    {
+      "preset": "history",
+      "entries": [
+        {
+          "title": "Die wirklichen Ereignisse",
+          "body": "Umfasst 1445 bis 1455: Margaretas Ankunft, den Sturz von Eleonore Cobham und Humphrey von Gloster (1447), Suffolks Ermordung auf See (1450), Jack Cades Aufstand (1450) und die erste Schlacht bei Saint Albans (1455).",
+          "tags": [
+            "Geschichte"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Saint Albans",
+          "body": "Schauplatz des falschen Wunders und der ersten Schlacht der Rosenkriege.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Der Londner Stein",
+          "body": "Cade schlägt mit seinem Stab darauf und ruft sich zum Herrn von London aus.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Beschwörung",
+          "body": "Eleonore sieht zu, wie eine Hexe einen Geist heraufbeschwört, der den Tod der Großen prophezeit.",
+          "tags": [
+            "Ereignis"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Schwaches Königtum",
+          "body": "Ein guter Mensch kann ein schlechter König sein; Heinrichs Güte lässt den Wölfen Raum."
+        },
+        {
+          "title": "Volksaufstand",
+          "body": "Cades Erhebung zeigt den Zorn der Armen ebenso wie das Chaos der Pöbelherrschaft."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Beruht auf den Chroniken von Hall und Holinshed. Um 1591 entstanden; eine frühe Fassung wurde 1594 als The First Part of the Contention gedruckt. Die deutsche Übersetzung stammt von August Wilhelm Schlegel."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Margareta kommt",
+      "from_chapter": "",
+      "description": "Suffolk bringt Margareta als Heinrichs Königin, um den Preis von Ländereien in Frankreich. Die Edlen verschwören sich gegen Gloster; York enthüllt seinen eigenen Ehrgeiz.",
+      "date": "1445"
+    },
+    {
+      "chapter": "Erster Aufzug, Vierte Szene",
+      "title": "Die Beschwörung",
+      "description": "Eleonore sieht zu, wie ein Geist heraufbeschworen wird; sie wird auf frischer Tat verhaftet."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Das falsche Wunder",
+      "description": "In Saint Albans entlarvt Gloster Simpcox, der behauptet, von seiner Blindheit geheilt worden zu sein."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Yorks Anspruch",
+      "description": "York erklärt Warwick und Salisbury seinen Anspruch auf die Krone, und sie schwören, ihn zu unterstützen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Vierte Szene",
+      "title": "Eleonores Buße",
+      "description": "Eleonore geht barfuß durch London, bevor sie verbannt wird."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Gloster verhaftet",
+      "description": "Gloster wird des Hochverrats angeklagt; York wird ausgeschickt, um einen Aufstand in Irland niederzuschlagen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Gloster ermordet",
+      "description": "Gloster wird tot im Bett gefunden. Das Volk fordert Suffolks Verbannung; er und Margareta nehmen Abschied."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Der Tod des Kardinals",
+      "description": "Kardinal Beaufort stirbt, von Schuld gepeinigt, im Wahn."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Suffolk getötet",
+      "description": "Seeräuber fangen Suffolk und enthaupten ihn auf See.",
+      "date": "1450"
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Cades Aufstand",
+      "description": "Hans Cade behauptet königliche Abstammung und verspricht dem Volk alles."
+    },
+    {
+      "chapter": "Vierter Aufzug, Siebente Szene",
+      "title": "Lord Say hingerichtet",
+      "description": "Cades Leute enthaupten Lord Say, weil er gelehrt ist."
+    },
+    {
+      "chapter": "Vierter Aufzug, Achte Szene",
+      "title": "Die Rebellen zerstreuen sich",
+      "description": "Als ihnen Begnadigung angeboten wird, verlassen die Rebellen Cade."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zehnte Szene",
+      "title": "Cades Tod",
+      "description": "Ausgehungert steigt Cade in Idens Garten und wird getötet."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Yorks offene Herausforderung",
+      "description": "York kehrt mit einem Heer zurück und beansprucht die Krone."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Die erste Schlacht bei Saint Albans",
+      "description": "York tötet Clifford, Richard tötet Somerset, und der junge Clifford schwört Rache.",
+      "date": "1455"
+    },
+    {
+      "chapter": "Fünfter Aufzug, Dritte Szene",
+      "title": "York siegt",
+      "description": "Die Anhänger Yorks reiten dem König nach London nach."
+    }
+  ],
+  "title": "König Heinrich VI. Zweiter Teil",
+  "author": "William Shakespeare"
+}

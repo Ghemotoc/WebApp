@@ -1,0 +1,537 @@
+{
+  "id": "tr-de-koenig-lear",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "König Lear",
+      "speaker": [
+        "Lear"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von Britannien",
+        "age_or_born": "Über achtzig",
+        "origin": "Das alte Britannien",
+        "personality": "Stolz, jähzornig und gewohnt, dass man ihm gehorcht; er will Liebe in Worten bewiesen sehen.",
+        "wants": "Die Sorgen des Regierens abgeben und doch die Ehre eines Königs behalten.",
+        "key_lines": "\"Aus nichts kann nichts entstehn\"; \"Blast, Wind', und sprengt die Backen!\"; \"Ich bin ein Mann, an dem / Man mehr gesündigt, als er sündigte.\""
+      }
+    },
+    {
+      "name": "Goneril",
+      "role": "antagonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Lears älteste Tochter",
+        "personality": "Kalt, berechnend und ungeduldig mit ihrem Vater."
+      }
+    },
+    {
+      "name": "Regan",
+      "role": "antagonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Lears zweite Tochter",
+        "personality": "So rücksichtslos wie ihre Schwester und grausamer, wenn sie Gelegenheit dazu hat."
+      }
+    },
+    {
+      "name": "Cordelia",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Lears jüngste Tochter",
+        "personality": "Ehrlich und liebevoll, aber sie will nicht schmeicheln.",
+        "key_lines": "\"ich lieb' Eu'r Hoheit, / Wie's meine Pflicht geziemt, nicht mehr, nicht minder.\""
+      }
+    },
+    {
+      "name": "Herzog von Albanien",
+      "speaker": [
+        "Albanien"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Herzog; Gonerils Gemahl",
+        "personality": "Zuerst sanft, dann mehr und mehr angewidert von der Grausamkeit seiner Frau."
+      }
+    },
+    {
+      "name": "Herzog von Cornwall",
+      "speaker": [
+        "Cornwall"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Herzog; Regans Gemahl",
+        "personality": "Gewalttätig und schnell mit Strafen."
+      }
+    },
+    {
+      "name": "Graf von Kent",
+      "speaker": [
+        "Kent"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Edler, Lears treuer Ratgeber",
+        "personality": "Unverblümt und furchtlos, wenn es um die Wahrheit geht."
+      }
+    },
+    {
+      "name": "Graf von Gloster",
+      "speaker": [
+        "Gloster"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Edler",
+        "personality": "Gutmütig, aber leichtgläubig.",
+        "backstory": "Vater Edgars, seines ehelichen Sohnes, und Edmunds, seines unehelichen Sohnes."
+      }
+    },
+    {
+      "name": "Edgar",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Der arme Thoms (in seiner Verkleidung)",
+        "occupation": "Glosters älterer, ehelicher Sohn und Erbe",
+        "personality": "Vertrauensvoll und treu."
+      }
+    },
+    {
+      "name": "Edmund",
+      "speaker": [
+        "Edmund",
+        "Edmunnd"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Glosters jüngerer, unehelicher Sohn",
+        "personality": "Klug, kühn und gewinnend; er hasst das Gesetz, das ihn zum geringeren Sohn macht.",
+        "key_lines": "\"Nun, Götter, schirmt Bastarde!\""
+      }
+    },
+    {
+      "name": "Der Narr",
+      "speaker": [
+        "Narr"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Lears Narr",
+        "personality": "Scharfsinnig, traurig, und es ist ihm erlaubt, dem König in Witzen und Liedern harte Wahrheiten zu sagen."
+      }
+    },
+    {
+      "name": "Oswald",
+      "speaker": [
+        "Haushofmeister"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Gonerils Haushofmeister",
+        "personality": "Ein kriecherischer Diener seiner Herrin."
+      }
+    },
+    {
+      "name": "König von Frankreich",
+      "speaker": [
+        "Frankreich"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von Frankreich, ein Freier Cordelias"
+      }
+    },
+    {
+      "name": "Herzog von Burgund",
+      "speaker": [
+        "Burgund"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Freier Cordelias"
+      }
+    },
+    {
+      "name": "Curan",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Höfling in Glosters Haus"
+      }
+    },
+    {
+      "name": "Alter Mann",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Pächter Glosters"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "König Lear",
+      "to": "Goneril",
+      "kind": "parent_of"
+    },
+    {
+      "from": "König Lear",
+      "to": "Regan",
+      "kind": "parent_of"
+    },
+    {
+      "from": "König Lear",
+      "to": "Cordelia",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Goneril",
+      "to": "Regan",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Goneril",
+      "to": "Cordelia",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Regan",
+      "to": "Cordelia",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Herzog von Albanien",
+      "to": "Goneril",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Herzog von Cornwall",
+      "to": "Regan",
+      "kind": "partner_of"
+    },
+    {
+      "from": "König von Frankreich",
+      "to": "Cordelia",
+      "kind": "partner_of",
+      "note": "Nimmt sie ohne Mitgift zur Königin.",
+      "from_chapter": "Erster Aufzug, Erste Szene"
+    },
+    {
+      "from": "Graf von Gloster",
+      "to": "Edgar",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Graf von Gloster",
+      "to": "Edmund",
+      "kind": "parent_of",
+      "note": "Unehelich geboren."
+    },
+    {
+      "from": "Edgar",
+      "to": "Edmund",
+      "kind": "sibling_of",
+      "note": "Halbbrüder."
+    },
+    {
+      "from": "Graf von Kent",
+      "to": "König Lear",
+      "kind": "works_for",
+      "note": "Verbannt, weil er für Cordelia sprach, kehrt er verkleidet als Diener Cajus zurück."
+    },
+    {
+      "from": "Der Narr",
+      "to": "König Lear",
+      "kind": "works_for"
+    },
+    {
+      "from": "Oswald",
+      "to": "Goneril",
+      "kind": "works_for"
+    },
+    {
+      "from": "Cordelia",
+      "to": "König Lear",
+      "kind": "loves"
+    },
+    {
+      "from": "Edmund",
+      "to": "Edgar",
+      "kind": "resents",
+      "note": "Plant, seinem Bruder das Erbe zu nehmen."
+    },
+    {
+      "from": "Goneril",
+      "to": "Edmund",
+      "kind": "loves",
+      "from_chapter": "Vierter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Regan",
+      "to": "Edmund",
+      "kind": "loves",
+      "from_chapter": "Vierter Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Herzog von Cornwall",
+      "to": "Graf von Gloster",
+      "kind": "custom",
+      "custom_label": "blendete",
+      "reverse_label": "geblendet von",
+      "from_chapter": "Dritter Aufzug, Siebente Szene"
+    },
+    {
+      "from": "Edmund",
+      "to": "Graf von Gloster",
+      "kind": "custom",
+      "custom_label": "verriet",
+      "reverse_label": "verraten von",
+      "from_chapter": "Dritter Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Edgar",
+      "to": "Oswald",
+      "kind": "killed",
+      "from_chapter": "Vierter Aufzug, Sechste Szene"
+    },
+    {
+      "from": "Edgar",
+      "to": "Edmund",
+      "kind": "killed",
+      "note": "Im Zweikampf.",
+      "from_chapter": "Fünfter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Goneril",
+      "to": "Regan",
+      "kind": "killed",
+      "note": "Vergiftet ihre Nebenbuhlerin um Edmund.",
+      "from_chapter": "Fünfter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Edmund",
+      "to": "Cordelia",
+      "kind": "killed",
+      "note": "Lässt sie im Gefängnis erhängen.",
+      "from_chapter": "Fünfter Aufzug, Dritte Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Ein alter König teilt sein Reich unter den Töchtern auf, die ihm am besten schmeicheln, und verstößt die eine, die ihn ehrlich liebt. Von den beiden Belohnten hinausgeworfen, irrt Lear in einen Sturm und in den Wahnsinn, während der Graf von Gloster, von einem seiner Söhne verraten, einen ähnlichen Sturz erleidet."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Das alte Britannien",
+          "body": "Ein heidnisches Britannien lange vor dem Christentum, in dem man bei Apollo, Jupiter und den alten Göttern schwört. Lears Reich wird zwischen den Herzögen von Albanien und Cornwall geteilt.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Heide",
+          "body": "Offenes, wildes Land, wo Lear vom Sturm überrascht wird, in einer Hütte Schutz sucht und dem armen Thoms begegnet.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Dover",
+          "body": "Die Küste, wo das französische Heer landet und wohin sich der blinde Gloster an den Rand der Klippe führen lassen will.",
+          "tags": [
+            "Ort"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Eltern und Kinder",
+          "body": "Zwei Väter verkennen ihre Kinder: Jeder vertraut dem, der lügt, und verstößt den, der ihn liebt."
+        },
+        {
+          "title": "Sehen und Blindheit",
+          "body": "Lear erkennt die Wahrheit erst, als er den Verstand verliert; Gloster sieht erst klar, nachdem man ihn geblendet hat."
+        },
+        {
+          "title": "Macht und was ein Mensch ist",
+          "body": "Ohne Krone, Ritter und Obdach fragt Lear, was von einem Menschen übrig bleibt."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Die Sage von König Leir und seinen drei Töchtern geht auf Geoffrey of Monmouth (zwölftes Jahrhundert) zurück und wurde in Holinsheds Chronicles und einem älteren Stück, King Leir, erzählt. Die Gloster-Handlung stammt aus Philip Sidneys Arcadia. Das Stück wurde 1608 zuerst gedruckt. Die deutsche Übersetzung stammt von Wolf Graf Baudissin."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Die Liebesprobe",
+      "from_chapter": "",
+      "description": "Lear teilt sein Reich, indem er seine Töchter fragt, wie sehr sie ihn lieben. Goneril und Regan schmeicheln ihm; Cordelia sagt nur, sie liebe ihn, wie es einer Tochter zukommt. Lear verstößt sie und verbannt Kent, der sie verteidigt. Der König von Frankreich nimmt Cordelia ohne Mitgift zur Frau."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Edmunds gefälschter Brief",
+      "description": "Mit einem gefälschten Brief bringt Edmund seinen Vater Gloster dazu zu glauben, Edgar wolle ihn töten, und warnt dann Edgar, dem Vater aus dem Weg zu gehen."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Goneril wird kalt",
+      "description": "Goneril beklagt sich über ihren Vater und seine lärmenden Ritter und befiehlt ihrem Haushofmeister Oswald, ihn kühl zu behandeln."
+    },
+    {
+      "chapter": "Erster Aufzug, Vierte Szene",
+      "title": "Lear und Goneril streiten",
+      "description": "Der verkleidete Kent tritt in Lears Dienst. Der Narr verspottet Lears Torheit. Goneril verlangt, dass Lear die Hälfte seiner Ritter entlässt, und er verflucht sie und bricht zu Regan auf."
+    },
+    {
+      "chapter": "Erster Aufzug, Fünfte Szene",
+      "title": "Angst vor dem Wahnsinn",
+      "description": "Lear schickt Kent mit Briefen voraus. Der Narr scherzt weiter, und Lear beginnt um seinen Verstand zu fürchten."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Edgar flieht",
+      "description": "Edmund inszeniert einen Kampf und treibt Edgar in die Flucht. Gloster erklärt Edgar für geächtet und Edmund zu seinem Erben. Regan und Cornwall treffen auf Glosters Schloss ein."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Kent im Block",
+      "description": "Kent gerät mit Oswald in Streit und verprügelt ihn. Cornwall lässt Kent in den Block schließen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Der arme Thoms",
+      "description": "Gejagt beschließt Edgar, sich als wahnsinniger Bettler, als armer Thoms, zu verkleiden."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Vierte Szene",
+      "title": "Hinausgeworfen",
+      "description": "Lear findet seinen Boten im Block. Goneril kommt, und die beiden Schwestern nehmen ihm gemeinsam seine Ritter. Lear stürzt hinaus in den aufziehenden Sturm, und sie schließen die Tore hinter ihm."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Nachricht von Frankreich",
+      "description": "Auf der Heide schickt Kent einen Edelmann nach Dover mit der Nachricht, dass französische Truppen Lear zu Hilfe kommen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Der Sturm",
+      "description": "Lear tobt gegen den Sturm, nur der Narr ist bei ihm. Kent führt sie zu einer Hütte."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Gloster bezieht Stellung",
+      "description": "Gloster sagt Edmund, er wolle dem König heimlich helfen. Edmund beschließt, ihn an Cornwall zu verraten."
+    },
+    {
+      "chapter": "Dritter Aufzug, Vierte Szene",
+      "title": "Der nackte Mensch",
+      "description": "An der Hütte finden sie Edgar als armen Thoms. Lear, dessen Verstand zerbricht, reißt sich die Kleider vom Leib. Gloster kommt, um sie in Sicherheit zu bringen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Fünfte Szene",
+      "title": "Edmund verrät seinen Vater",
+      "description": "Edmund zeigt Cornwall einen Brief, der Glosters Verbindung mit Frankreich beweist. Cornwall macht Edmund zum Grafen von Gloster."
+    },
+    {
+      "chapter": "Dritter Aufzug, Sechste Szene",
+      "title": "Das Scheingericht",
+      "description": "In einem Bauernhaus hält Lear ein wahnsinniges Gericht über seine Töchter, mit dem armen Thoms und dem Narren als Richtern. Gloster warnt vor einem Anschlag auf das Leben des Königs, und sie bringen ihn nach Dover."
+    },
+    {
+      "chapter": "Dritter Aufzug, Siebente Szene",
+      "title": "Glosters Blendung",
+      "description": "Cornwall und Regan fesseln Gloster, und Cornwall reißt ihm die Augen aus. Ein Diener verwundet Cornwall und wird getötet. Regan sagt Gloster, Edmund habe ihn verraten, und er wird hinausgestoßen, um seinen Weg nach Dover zu suchen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Vater und Sohn",
+      "description": "Edgar, noch verkleidet, trifft seinen geblendeten Vater, der den armen Thoms bittet, ihn zu den Klippen von Dover zu führen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Goneril und Albanien",
+      "description": "Goneril tändelt mit Edmund. Albanien, entsetzt über das Geschehene, wendet sich gegen seine Frau und erfährt, dass Cornwall an seiner Wunde gestorben ist."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Cordelias Schmerz",
+      "description": "Ein Edelmann erzählt Kent, wie Cordelia bei der Nachricht von ihrem Vater weinte. Lear schämt sich und will sie nicht sehen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Vierte Szene",
+      "title": "Cordelia in Dover",
+      "description": "Cordelia schickt Soldaten aus, um ihren Vater zu suchen, den man mit Unkraut bekränzt umherirren sah."
+    },
+    {
+      "chapter": "Vierter Aufzug, Fünfte Szene",
+      "title": "Regan und Oswald",
+      "description": "Regan, nun Witwe, sagt Oswald, sie wolle Edmund für sich selbst."
+    },
+    {
+      "chapter": "Vierter Aufzug, Sechste Szene",
+      "title": "Die Klippe von Dover",
+      "description": "Edgar überzeugt seinen blinden Vater, er habe sich von einer Klippe gestürzt und überlebt. Lear, wahnsinnig und mit Blumen bekränzt, trifft Gloster. Oswald will Gloster töten und wird von Edgar erschlagen, der Gonerils Brief an Edmund findet."
+    },
+    {
+      "chapter": "Vierter Aufzug, Siebente Szene",
+      "title": "Lear und Cordelia",
+      "description": "Im französischen Lager erwacht Lear aus dem Schlaf, erkennt Cordelia und bittet sie um Vergebung."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Vor der Schlacht",
+      "description": "Die britischen Heere rüsten sich gegen die Franzosen. Edgar gibt Albanien Gonerils Brief. Edmund überlegt, welche der Schwestern er nehmen soll."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Die Schlacht ist verloren",
+      "description": "Die Franzosen werden geschlagen, und Lear und Cordelia werden gefangen genommen. Edgar überredet seinen Vater weiterzugehen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Dritte Szene",
+      "title": "Das Ende",
+      "description": "Edmund schickt Lear und Cordelia mit einem geheimen Befehl ins Gefängnis. Edgar besiegt Edmund in Rüstung im Zweikampf. Goneril vergiftet Regan und tötet sich selbst. Der sterbende Edmund will seinen Befehl widerrufen, zu spät: Lear tritt mit der toten Cordelia in den Armen auf und stirbt über ihrem Leichnam."
+    }
+  ],
+  "title": "König Lear",
+  "author": "William Shakespeare"
+}
