@@ -124,7 +124,12 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
     try {
       const page = await openLanding(browser, 'en');
       await expect(page.getByText(/^\d+ (person|people) writing right now$/)).toBeVisible();
-      await expect(page.locator('a[href="/u/adult_writer"]')).toBeVisible();
+      // Each face is a link named for the person: the name is the link's text (for screen readers),
+      // never an aria-label beside the visible initials (WCAG 2.5.3).
+      const face = page.locator('a[href="/u/adult_writer"]');
+      await expect(face).toBeVisible();
+      await expect(face).not.toHaveAttribute('aria-label');
+      await expect(face).toHaveAccessibleName(/\S/);
       await page.context().close();
     } finally {
       runSql(`update public.feature_flags set is_enabled = true where key = 'writing_now_row';`);

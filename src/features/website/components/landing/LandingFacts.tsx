@@ -21,8 +21,8 @@ import { useWritingRightNow } from '../../hooks/useWritingRightNow';
 import { withBrand } from '../../lib/brandText';
 
 /**
- * The overlapping faces, each a link to the profile named for the person (the avatar itself is
- * decorative).
+ * The overlapping faces, each a link to the profile whose text is the person's name, read by screen
+ * readers only (the avatar itself is decorative).
  *
  * @param props.faces - the faces, latest save first
  * @returns the row of faces
@@ -32,12 +32,17 @@ function WritingFaces({ faces }: { faces: WritingFace[] }) {
     <ul className="m-0 flex flex-none list-none p-0">
       {faces.map((face, index) => (
         <li key={face.handle} className={index === 0 ? 'flex-none' : '-ml-3 flex-none'}>
+          {/* The name is the link's own text, hidden from sight, and the initials are hidden from
+              screen readers: an aria-label beside the visible initials breaks WCAG 2.5.3 (label in
+              name), which axe flags as label-content-name-mismatch (Mac job DK, 12 Dec 2026). */}
           <Link
             to={`/u/${encodeURIComponent(face.handle)}`}
-            aria-label={face.displayName}
             className="block rounded-full no-underline ring-[3px] ring-tint"
           >
-            <PersonAvatar name={face.displayName} handle={face.handle} size="card" />
+            <span aria-hidden="true" className="block">
+              <PersonAvatar name={face.displayName} handle={face.handle} size="card" />
+            </span>
+            <span className="sr-only">{face.displayName}</span>
           </Link>
         </li>
       ))}
