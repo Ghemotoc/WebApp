@@ -148,15 +148,22 @@ test.describe('staff dashboard and side menu (DASH-1)', () => {
     await expect(menu.getByRole('link', { name: 'Users' })).toBeHidden();
   });
 
-  test('an ended staff session asks to sign in again, and signing in returns to /staff', async ({
+  test('an ended staff session asks to sign in again, goes to the staff sign-in page and returns to /staff', async ({
     browser,
   }) => {
     const page = await openAs(browser, 'admin', '/staff', { sessionEnded: true });
     await expect(page.getByRole('heading', { name: 'Staff session ended' })).toBeVisible();
     await expect(page.getByRole('navigation', { name: 'Staff' })).toHaveCount(0);
 
+    // Signing out sends the person to the staff sign-in page (board S13, NEWLOOK-14), with Today
+    // kept as the address to come back to.
     await page.getByRole('button', { name: 'Sign in again' }).click();
-    await expect(page).toHaveURL(/\/sign-in\?next=\/staff$/);
+    await expect(page).toHaveURL(/\/staff\/sign-in$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Sign in' })).toBeVisible();
+    expect(await page.evaluate(() => sessionStorage.getItem('staff-sign-in-return'))).toBe('/staff');
+
+    // Seed staff accounts have no Google here, so the test logs in by email and comes back.
+    await page.goto('/sign-in?next=/staff');
     await page.getByLabel('Email', { exact: true }).fill('admin@personas.test');
     await page.getByLabel('Password', { exact: true }).fill('Persona-Test-2026!');
     await page.getByRole('button', { name: 'Log in', exact: true }).click();

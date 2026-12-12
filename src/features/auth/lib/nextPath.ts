@@ -2,7 +2,8 @@
  * nextPath: where the log-in page goes after a successful log-in (bundle DASH-1).
  *
  * Who calls it: SignInPage, with the `next` value of its address, for example
- * /sign-in?next=/staff from the admin site's "Your staff session has ended" page.
+ * /sign-in?next=/staff (a staff member logging in by email while Google Workspace sign-in is
+ * not required yet).
  * Why it checks: the address can be written by anyone, so an unchecked value could send a person
  * who just logged in to another website (an "open redirect", OWASP ASVS 5.1.5). Only a path on
  * this site is accepted; everything else goes to the home page, as before DASH-1.

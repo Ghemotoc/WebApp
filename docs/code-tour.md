@@ -1076,7 +1076,7 @@ The error page shows the first six characters of the stored row's ID as the code
   │       + my_staff_session_ended() (DASH-1)
   │     a member or a visitor gets StaffAccessRefused instead (the server refused already);
   │     staff whose 12-hour session ran out get StaffSessionEnded ("Sign in again" → sign out →
-  │     /sign-in?next=/staff, checked by features/auth/lib/nextPath.ts) (DASH-1)
+  │     /staff/sign-in with Today kept to come back to, NEWLOOK-14) (DASH-1)
   │  staffAreas.ts: area → page and its menu group (each staff story adds its own)
   ├─ /staff            StaffHomePage, "Today" (S1-E11-44): StaffTodayList → useStaffToday →
   │                      api/staffToday.ts → staff_today() (at most 50 waiting items from the areas
