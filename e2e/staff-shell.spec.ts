@@ -4,7 +4,7 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request.
  * What it proves:
  * - a member at /staff sees "This part is for staff" and no staff menu, and a visitor is sent to
- *   log in, with "Continue with Google" for team members (S1-E2-07c); the database gives neither
+ *   the staff sign-in page with "Continue with Google" (S1-E2-07c; board S13); the database gives neither
  *   anything (the pgTAP test 040 proves the server side);
  * - each staff persona sees only the areas its role allows (architecture 1.8.3): owner and admin
  *   get Moderation (S1-E10-03a), Users (S1-E11-02, with Invites as its tab), Roles and Audit
@@ -56,24 +56,21 @@ test.describe('admin shell (S1-E11-01)', () => {
       where handle in ('owner', 'admin', 'moderator', 'support', 'editor', 'adult_writer');`);
   });
 
-  test('a member is refused and a visitor is sent to log in', async ({ browser, page }) => {
+  test('a member is refused and a visitor is sent to the staff sign-in page', async ({
+    browser,
+    page,
+  }) => {
     const memberPage = await openAs(browser, 'adult_writer', '/staff/audit-log');
     await expect(memberPage.getByRole('heading', { name: 'This part is for staff' })).toBeVisible();
     await expect(memberPage.getByRole('navigation', { name: 'Staff' })).toHaveCount(0);
     await expect(memberPage.getByRole('heading', { name: 'Audit log' })).toHaveCount(0);
 
+    // A visitor at any staff address lands on the staff sign-in page (board S13, NEWLOOK-14).
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
     await page.goto('/staff');
-    await expect(
-      page.getByText('Log in with a staff account to open the admin site.'),
-    ).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/sign-in');
-    // A team member's first Google sign-in makes their staff account (S1-E2-07c).
-    await expect(
-      page
-        .getByRole('group', { name: 'Sign in to the admin site' })
-        .getByRole('button', { name: /Google/ }),
-    ).toBeVisible();
+    await expect(page).toHaveURL(/\/staff\/sign-in$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Sign in' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Continue with Google' })).toBeVisible();
   });
 
   test('each staff persona sees only the areas its role allows', async ({ browser }) => {

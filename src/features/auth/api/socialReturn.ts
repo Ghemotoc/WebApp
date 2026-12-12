@@ -14,7 +14,10 @@
  *    deleting the account (mode=confirm, S1-E13-03): back to Settings › Delete account with
  *    ?delete=confirm, which opens the dialog again;
  * 3c. a staff account on the staff domain (made now on its first Google sign-in): straight to
- *     /staff, with any kept answers dropped (S1-E2-07c; Robert, 1 Dec 2026);
+ *     the staff address asked for, or /staff, with any kept answers dropped (S1-E2-07c; Robert,
+ *     1 Dec 2026; NEWLOOK-14, board S13);
+ * 3d. from the staff sign-in page (mode=staff) with an account that isn't staff: nothing is
+ *     kept, that session is closed and the page says "That isn't a staff account" (board S13);
  * 4. the sign-up form kept answers: finish the sign-up, or cancel it when a rule refuses;
  * 5. no answers: an ordinary log-in, or someone who never joined, whose account is cancelled.
  */
@@ -26,7 +29,8 @@ import {
   takeKeptAnswers,
   type SocialSignUpRule,
 } from './socialSignIn';
-import { finishStaffSignIn, staffHomePath } from './staffSignIn';
+import { signOutHere } from './signIn';
+import { finishStaffSignIn, staffSignInPath, takeStaffReturn } from './staffSignIn';
 
 /** What the return page says when it doesn't move on. */
 export type SocialReturnMessage =
@@ -40,7 +44,10 @@ export type SocialReturnOutcome =
 
 /** What the address said when the person came back, read before Supabase tidies it. */
 export interface SocialReturnAddress {
-  /** 'link' when connecting from Settings; 'confirm' when confirming a deletion (S1-E13-03). */
+  /**
+   * 'link' when connecting from Settings; 'confirm' when confirming a deletion (S1-E13-03);
+   * 'staff' from the staff sign-in page (board S13).
+   */
   mode: string | null;
   /** The error code from the provider or Supabase Auth, if any. */
   errorCode: string | null;
@@ -104,6 +111,22 @@ async function finishWithAnswers(
 }
 
 /**
+ * Refuses an account that came back from the staff sign-in page but isn't staff (case 3d): a
+ * provider account made just now is removed, a member's own account is left as it was, this
+ * device is signed out, and the staff sign-in page explains (board S13, "Wrong account").
+ *
+ * @param client - the shared Supabase client, signed in
+ * @returns the staff sign-in page with ?account=not-staff
+ */
+async function refuseOnStaffSignIn(client: AppSupabaseClient): Promise<SocialReturnOutcome> {
+  takeKeptAnswers();
+  takeStaffReturn();
+  await cancelSocialSignUp(client);
+  await signOutHere(client);
+  return { kind: 'go', to: `${staffSignInPath}?account=not-staff` };
+}
+
+/**
  * Decides what the return page does (the cases above).
  *
  * @param client - the shared Supabase client
@@ -131,8 +154,10 @@ export async function settleSocialReturn(
   // Case 3c: staff go straight to the staff site; they never become members.
   if (await finishStaffSignIn(client)) {
     takeKeptAnswers();
-    return { kind: 'go', to: staffHomePath };
+    return { kind: 'go', to: takeStaffReturn() };
   }
+  // Case 3d: the staff sign-in page with a member or personal account: refused, nothing created.
+  if (address.mode === 'staff') return refuseOnStaffSignIn(client);
   // Case 4: a sign-up started on the form.
   const keptAnswers = takeKeptAnswers();
   if (keptAnswers !== null) return finishWithAnswers(client, keptAnswers);

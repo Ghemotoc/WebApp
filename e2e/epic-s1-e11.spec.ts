@@ -143,8 +143,10 @@ test.describe('epic S1-E11 journeys', () => {
     // Step 5: each role's menu (S1-E11-01 × S1-E2-07a × S1-E10-03a; SAFE-4 added moderator mail,
     // appeals and the safety contacts; CMS-1a added Settings; CMS-1b added Website; ADMIN-2a added
     // Stories, ADMIN-2c1 Data requests and ADMIN-2e1b Pictures to check; WAITLIST-1 added Waitlist;
-    // GAPS-12c added Writers’ hub; CMS-2b added Page builder for the owner, admins and moderators).
+    // GAPS-12c added Writers’ hub; CMS-2b added Page builder for the owner, admins and moderators;
+    // NEWLOOK-14 put Today, the staff front page, first in every menu, board S09).
     expect(await menuLinks(owner)).toEqual([
+      'Today',
       'Moderation',
       'Pictures to check',
       'Moderator mail',
@@ -175,6 +177,7 @@ test.describe('epic S1-E11 journeys', () => {
     ]);
     const moderator = await openAs(browser, 'moderator', '/staff');
     expect(await menuLinks(moderator)).toEqual([
+      'Today',
       'Moderation',
       'Pictures to check',
       'Moderator mail',
@@ -190,6 +193,7 @@ test.describe('epic S1-E11 journeys', () => {
     ]);
     const support = await openAs(browser, 'support', '/staff');
     expect(await menuLinks(support)).toEqual([
+      'Today',
       'Safety contacts',
       'On call',
       'Users',

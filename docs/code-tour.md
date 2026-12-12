@@ -1474,11 +1474,15 @@ On production, the first owner is made once with `bootstrap_first_owner()` from 
 ## Staff accounts on the staff domain (S1-E2-07c)
 
 ```
-/staff signed out (StaffAccessRefused) → "Continue with Google" → startSocialLogIn('google')
+/staff/… signed out → StaffLayout keeps the address (rememberStaffReturn) and goes to
+/staff/sign-in (staff/components/signIn/StaffSignInPage, board S13, NEWLOOK-14)
+  → "Continue with Google" → startSocialLogIn('google', 'staff')
 /auth/social-return (SocialReturnPage) → api/socialReturn.ts                src/features/auth/
   │  case 3c: api/staffSignIn.ts → finish_staff_sign_in(): on the first Google sign-in with a
   │     Workspace account of the staff domain it makes the profile (<first name> + the setting
-  │     staff_handle_suffix, no year of birth, is_staff_account) → straight to /staff
+  │     staff_handle_suffix, no year of birth, is_staff_account) → the kept address, or /staff
+  │  case 3d (mode=staff, not staff): signed out, nothing kept → /staff/sign-in?account=not-staff
+  │  a signed-in member at /staff still sees StaffAccessRefused
   │  the sign-up form asks is_staff_email() first and says "sign in on the admin site"
   ▼
 …_s1_e2_07c_staff_accounts.sql
