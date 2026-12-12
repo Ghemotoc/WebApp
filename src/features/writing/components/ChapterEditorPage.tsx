@@ -42,6 +42,7 @@ import { brand } from '@/config/brand';
 import { chapterHeading, chapterUnitOf, type ChapterUnit } from '@/lib/chapter-kinds';
 import { ChapterPlanPanel } from '@/features/atlas/components/ChapterPlanPanel';
 import { ChapterWordsLine } from '@/features/atlas/components/ChapterWordsLine';
+import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 import { useOnlineStatus } from '@/features/offline/hooks/useOnlineStatus';
 import { HintSlot } from '@/features/tips/components/HintSlot';
 
@@ -831,17 +832,15 @@ function pageMessage(
   return null;
 }
 
-/** The page while the editor can't show: signed out, a failed load, loading or not found. */
+/**
+ * The page while the editor can't show: a failed load, loading or not found; signed out sends
+ * the visitor to log in.
+ */
 function EditorPageMessage({ kind }: { kind: PageMessageKind }) {
   const { t } = useEditorTranslation();
   if (kind === 'loading') return <PagePlaceholder shape="text" />;
-  if (kind === 'signedOut') {
-    return (
-      <PageContainer className="tmc-rise pt-12 pb-6">
-        <p className="m-0 text-ink-muted">{t('signedOut')}</p>
-      </PageContainer>
-    );
-  }
+  // A visitor goes straight to log in and comes back to this chapter (Robert, 12 Dec 2026).
+  if (kind === 'signedOut') return <SignInRedirect />;
   if (kind === 'loadFailed') {
     return (
       <PageContainer className="tmc-rise pt-12 pb-6">
@@ -863,7 +862,8 @@ function EditorPageMessage({ kind }: { kind: PageMessageKind }) {
 /**
  * Renders the page.
  *
- * @returns the editor screen, or a plain message while loading, signed out or not found
+ * @returns the editor screen, a plain message while loading or not found, or the log-in page
+ *   for a visitor
  */
 export function ChapterEditorPage() {
   const { storySlug = '', chapterCode = '' } = useParams();

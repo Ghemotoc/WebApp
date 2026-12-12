@@ -15,6 +15,10 @@
  * - a signed-out visitor gets the teaser page instead of the reader (S1-E4-04; the teaser itself
  *   is tested in teaser.spec.ts);
  * - kid_14_ok gets "This chapter isn't available" for a 16+ story; so does a draft's address;
+ * - the chapters' words (V85, Robert, 12 Dec 2026; boards B01, B04 and B05): Words after Chapters
+ *   in the story page's numbers, each published chapter's words under its title, the open
+ *   chapter's in the reader's bar and the next chapter's in the line over the end row, written
+ *   the language's way ("2,140 words", "2.140 de cuvinte");
  * - no doodles on the reader; axe in all 12 views (390, 768 and 1440 px, light and night,
  *   Romanian and English) finds nothing serious; nothing scrolls sideways, down to 320 px.
  * Test data: chapters made in SQL on adult_writer's seed story "Stația meteo"; removed after.
@@ -69,12 +73,22 @@ function readsToday(code: string): string {
       where chapters.code = '${code}' and read_on = (now() at time zone 'Europe/Bucharest')::date), 0)`);
 }
 
-/** Opens a page in English as a persona, in a fresh browser context. */
-async function openAsPersona(browser: Browser, persona: SignInPersonaName, path: string) {
-  runSql(`update public.profiles set locale = 'en' where id = '${personaIds[persona] ?? ''}';`);
+/** Opens a page as a persona, in a fresh browser context, in English unless a test asks. */
+async function openAsPersona(
+  browser: Browser,
+  persona: SignInPersonaName,
+  path: string,
+  language: 'en' | 'ro' = 'en',
+) {
+  runSql(
+    `update public.profiles set locale = '${language}' where id = '${personaIds[persona] ?? ''}';`,
+  );
   const context = await browser.newContext();
   await useSessionInBrowser(context, (await signInPersona(persona)).session);
-  await context.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+  await context.addInitScript(([key, value]) => localStorage.setItem(key, value), [
+    LANGUAGE_STORAGE_KEY,
+    language,
+  ] as const);
   const page = await context.newPage();
   await page.goto(path);
   return page;
@@ -210,6 +224,33 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     ).violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? ''));
     expect(serious).toEqual([]);
     await page.context().close();
+  });
+
+  test('the chapter words show on the story page, in the bar and at the end (V85)', async ({
+    browser,
+  }) => {
+    // The first chapter's published text counts 2,140 words; the second, 3 (seedChapters).
+    runSql(`update public.chapters set published_word_count = 2140 where code = 'readera1';`);
+    const page = await openAsPersona(browser, 'teacher', `/s/${slug}`);
+    // Board B01: Words after Chapters, the published chapters' words added up.
+    const numbers = page.getByRole('group', { name: 'Story numbers' });
+    await expect(numbers.getByText('Words', { exact: true })).toBeVisible();
+    await expect(numbers.getByText('2,143', { exact: true })).toBeVisible();
+    // Board B01: each chapter row shows its words under the title, in the muted meta type.
+    const firstWords = page.locator('[data-chapter-words]').first();
+    await expect(firstWords).toHaveText('2,140 words');
+    await expect(firstWords).toHaveCSS('font-size', '13px');
+    await expect(page.locator('[data-chapter-words]').nth(1)).toHaveText('3 words');
+    // Board B04: the reader's bar says the chapter's words after its place.
+    await page.getByRole('link', { name: 'Caietele bunicii' }).click();
+    await expect(page.getByTestId('chapter-bar-meta')).toContainText('Chapter 1 · 2,140 words');
+    // Board B05: the line over the end row adds the next chapter's words before its minutes.
+    await expect(page.getByText(/3 words · 1 min$/)).toBeVisible();
+    await page.context().close();
+    // In Romanian the number takes a point between thousands and the plural "de cuvinte".
+    const romanian = await openAsPersona(browser, 'teacher', `/s/${slug}/readera1`, 'ro');
+    await expect(romanian.getByTestId('chapter-bar-meta')).toContainText('2.140 de cuvinte');
+    await romanian.context().close();
   });
 
   test('Contents in the chapter bar lists the chapters, marks this one and closes like Aa', async ({

@@ -31,6 +31,7 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { atlasEntryAddress } from '@/features/atlas/lib/atlasSections';
 import { StoryDownloadDialog } from '@/features/data-export/components/StoryDownloadDialog';
 import { chapterHeading } from '@/lib/chapter-kinds';
+import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 
 import type { ManagedChapter } from '../api/manageChapters';
 import type { MyStory } from '../api/stories';
@@ -260,14 +261,13 @@ export function ManageChaptersPage() {
   const { storySlug = '' } = useParams();
   const writing = useMyStories();
   const story = writing.stories.find((candidate) => candidate.slug === storySlug);
+  // A visitor goes straight to log in and comes back here (Robert, 12 Dec 2026).
+  if (writing.isKnown && !writing.isSignedIn) return <SignInRedirect />;
 
   return (
     <PageContainer className="tmc-rise flex flex-col gap-8 pt-8 pb-12">
       <title>{t('manageChapters:documentTitle')}</title>
-      {writing.isKnown && !writing.isSignedIn && (
-        <p className="m-0 text-ink-muted">{t('newStory.signedOut')}</p>
-      )}
-      {writing.isKnown && writing.isSignedIn && story === undefined && (
+      {writing.isKnown && story === undefined && (
         <Notice tone="error">{t('settings.notFound')}</Notice>
       )}
       {story !== undefined && <ManageChaptersBody story={story} />}

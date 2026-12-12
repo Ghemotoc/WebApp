@@ -26,6 +26,7 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { guidesHomePath } from '@/features/guides/lib/guideAddresses';
 import { HintSlot } from '@/features/tips/components/HintSlot';
+import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 
 import type { DashboardChapter, DashboardPeriod, WriterDashboard } from '../api/dashboard';
 import type { MyStory } from '../api/stories';
@@ -164,6 +165,8 @@ export function YourWritingPage() {
   const parts = usePageParts(writing, dashboard);
 
   const storyTitles = titlesBySlug(parts.liveStories);
+  // A visitor goes straight to log in and comes back to Write (Robert, 12 Dec 2026).
+  if (writing.isKnown && !writing.isSignedIn) return <SignInRedirect />;
 
   return (
     <PageContainer className="tmc-rise flex flex-col gap-12 pt-12 pb-6">

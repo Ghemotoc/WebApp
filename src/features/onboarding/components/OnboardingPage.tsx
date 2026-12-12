@@ -20,6 +20,7 @@ import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { SetupForm } from '@/features/account/components/SetupForm';
 import { useMyNames } from '@/features/account/hooks/useMyNames';
+import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
@@ -67,7 +68,7 @@ function UsernameOnly() {
 }
 
 /**
- * What goes in the card: a wait, an error, the signed-out line, the steps or the username form.
+ * What goes in the card: a wait, an error, the steps or the username form; a visitor goes to log in.
  *
  * @returns the card's body, or a redirect home when there is nothing to set up
  */
@@ -76,7 +77,8 @@ function SetupBody() {
   const { userId, isKnown } = useSession();
   const state = useMyOnboarding();
   if (!isKnown) return <PagePlaceholder shape="text" isInsidePage />;
-  if (userId === null) return <p className="m-0 text-ink-muted">{t('settings.signedOut')}</p>;
+  // A visitor goes straight to log in and comes back here (Robert, 12 Dec 2026).
+  if (userId === null) return <SignInRedirect />;
   if (state.loadFailed) return <Notice tone="error">{t('onboarding.loadFailed')}</Notice>;
   if (state.onboarding === undefined || state.onboarding === null) return null;
   if (state.onboarding.isDue)

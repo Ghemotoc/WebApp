@@ -125,7 +125,6 @@
     }
   },
   "notFound": "Nu găsim acest capitol în cont.",
-  "signedOut": "Intră în cont ca să scrii.",
   "errors": {
     "titleTooLong": "Titlul unui capitol poate avea cel mult {{max}} de caractere.",
     "bodyTooLong": "Un capitol poate avea cel mult {{max}} de caractere. Împarte-l în două capitole.",

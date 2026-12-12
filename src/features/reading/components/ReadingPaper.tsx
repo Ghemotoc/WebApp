@@ -3,10 +3,11 @@
  * B04 and B18 of the website new look, NEWLOOK-5b).
  *
  * The paper takes the theme's colours (useReadingLook), the reader's text variables and the text
- * column's width plus the paragraphs' room for their note counts (--reading-marker-room) and the
- * sheet's side padding, so the line length stays the reader's choice. White, the boards' paper,
- * is no sheet: the chapter sits straight on the page; Sepia, Grey and Black are a flat 16 px box
- * of their colour (index.css, .tmc-reading-page). On it the chapter's <article>:
+ * column's width plus the paragraphs' room for their note counts (--reading-marker-room), so the
+ * line length stays the reader's choice. Since V82 (Robert, 12 Dec 2026) the paper's colour fills
+ * the whole reading area under the bars (ChapterReading's row, index.css .tmc-reading-area) and
+ * this column is no box: no padding, corner, border or shadow (.tmc-reading-page). In it the
+ * chapter's <article>:
  * ChapterReaderHeader, the text (ChapterTextBlock) and, once there is text, ChapterEnd.
  * ChapterTextBlock draws the text as real HTML (ProtectedChapterText: right-click and copy off,
  * S1-E4-06a), with a paragraph comment marker beside each paragraph (S1-E6-06), the reading
@@ -108,7 +109,7 @@ interface ReadingPaperProps {
 export function ReadingPaper({ look, chapter, story, aboveHeader, children }: ReadingPaperProps) {
   const paperStyle = {
     ...look.textVariables,
-    maxWidth: `calc(${look.columnWidth}px + var(--reading-marker-room) + 2 * var(--reading-page-pad))`,
+    maxWidth: `calc(${look.columnWidth}px + var(--reading-marker-room))`,
   };
   return (
     <div
