@@ -1,0 +1,71 @@
+{
+  "id": "en-timon-of-athens", "author": "William Shakespeare", "title": "Timon of Athens",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "Timon", "role": "protagonist", "gender": "he",
+     "sheet": {"occupation": "A rich, generous lord of Athens", "personality": "Lavish and trusting, then savage in his hatred of mankind.",
+               "arc": "Gives away his fortune to flatterers, is refused help by all of them and leaves Athens to live in a cave as a misanthrope.",
+               "key_lines": "\"I am Misanthropos, and hate mankind.\""}},
+    {"name": "Apemantus", "role": "supporting", "gender": "he", "sheet": {"occupation": "A churlish philosopher", "personality": "A cynic who mocks everyone, Timon included."}},
+    {"name": "Flavius", "role": "supporting", "gender": "he", "sheet": {"occupation": "Timon's steward", "personality": "Honest and devoted; the one true friend Timon has."}},
+    {"name": "Alcibiades", "role": "supporting", "gender": "he", "sheet": {"occupation": "An Athenian captain", "arc": "Banished by the senate, he marches on Athens and spares it on terms."}},
+    {"name": "Lucullus", "role": "minor", "gender": "he", "sheet": {"occupation": "A flattering lord who refuses Timon a loan"}},
+    {"name": "Lucius", "role": "minor", "gender": "he", "sheet": {"occupation": "A flattering lord who refuses Timon a loan"}},
+    {"name": "Sempronius", "role": "minor", "gender": "he", "sheet": {"occupation": "A flattering lord who refuses Timon a loan"}},
+    {"name": "Ventidius", "role": "minor", "gender": "he", "sheet": {"occupation": "A friend whom Timon frees from debt", "backstory": "Inherits a fortune but will not help Timon."}},
+    {"name": "The Poet", "speaker": ["Poet"], "role": "minor", "gender": "he", "sheet": {"occupation": "Courts Timon with flattery"}},
+    {"name": "The Painter", "speaker": ["Painter"], "role": "minor", "gender": "he", "sheet": {"occupation": "Courts Timon with flattery"}},
+    {"name": "Flaminius", "role": "minor", "gender": "he", "sheet": {"occupation": "Timon's servant"}},
+    {"name": "Servilius", "role": "minor", "gender": "he", "sheet": {"occupation": "Timon's servant"}},
+    {"name": "Lucilius", "role": "minor", "gender": "he", "sheet": {"occupation": "Timon's servant, whom Timon helps to marry"}},
+    {"name": "The Old Athenian", "speaker": ["Old Athenian"], "role": "minor", "gender": "he", "sheet": {"occupation": "Father of the girl Lucilius loves"}},
+    {"name": "Phrynia and Timandra", "speaker": ["Timandra", "Phrynia+Timandra"], "role": "minor", "gender": "she", "sheet": {"occupation": "Courtesans travelling with Alcibiades"}},
+    {"name": "The Senators", "speaker": ["First Senator", "Second Senator", "Senator"], "role": "minor", "gender": "he", "sheet": {"occupation": "Rulers of Athens"}},
+    {"name": "The creditors' servants", "speaker": ["Caphis", "Varro’s Servant", "Lucilius’ Servant", "Isidore’s Servant", "Varro’s First Servant", "Varro’s Second Servant", "Titus", "Hortensius", "Philotus"], "role": "minor", "gender": "he", "sheet": {"occupation": "Sent to collect Timon's debts"}},
+    {"name": "The Fool", "speaker": ["Fool"], "role": "minor", "gender": "he", "sheet": {"occupation": "A fool who teases the creditors' servants"}},
+    {"name": "The Bandits", "speaker": ["First Bandit", "Second Bandit", "Third Bandit", "Banditti"], "role": "minor", "gender": "he", "sheet": {"occupation": "Thieves who come for Timon's gold"}}
+  ],
+  "relationships": [
+    {"from": "Flavius", "to": "Timon", "kind": "works_for", "note": "Loyal to the end."},
+    {"from": "Flaminius", "to": "Timon", "kind": "works_for"},
+    {"from": "Servilius", "to": "Timon", "kind": "works_for"},
+    {"from": "Lucilius", "to": "Timon", "kind": "works_for"},
+    {"from": "Apemantus", "to": "Timon", "kind": "custom", "custom_label": "mocks", "reverse_label": "mocked by"},
+    {"from": "Alcibiades", "to": "Timon", "kind": "friend_of"},
+    {"from": "Lucullus", "to": "Timon", "kind": "custom", "custom_label": "flatters, then refuses", "reverse_label": "betrayed by", "from_chapter": "Act III, Scene I"},
+    {"from": "Lucius", "to": "Timon", "kind": "custom", "custom_label": "flatters, then refuses", "reverse_label": "betrayed by", "from_chapter": "Act III, Scene II"},
+    {"from": "Sempronius", "to": "Timon", "kind": "custom", "custom_label": "flatters, then refuses", "reverse_label": "betrayed by", "from_chapter": "Act III, Scene III"},
+    {"from": "Ventidius", "to": "Timon", "kind": "custom", "custom_label": "owes his freedom to", "reverse_label": "freed from prison"},
+    {"from": "The Old Athenian", "to": "Lucilius", "kind": "custom", "custom_label": "gives his daughter to", "reverse_label": "marries the daughter of"},
+    {"from": "Alcibiades", "to": "The Senators", "kind": "enemy_of", "from_chapter": "Act III, Scene V"},
+    {"from": "Phrynia and Timandra", "to": "Alcibiades", "kind": "custom", "custom_label": "travel with", "reverse_label": "travels with"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [{"title": "What the play is about", "body": "Timon gives lavish gifts and feasts to every friend in Athens until his money runs out. When none of them will lend him anything, he leaves the city in disgust, curses humanity from a cave in the woods and dies alone, while the banished soldier Alcibiades marches on Athens."}]},
+    {"preset": "world", "entries": [
+      {"title": "Athens", "body": "A city of flatterers, creditors and senators who repay favours with ingratitude.", "tags": ["place"]},
+      {"title": "The woods outside Athens", "body": "Where Timon lives in a cave and digs up gold he no longer wants.", "tags": ["place"]},
+      {"title": "The mock banquet", "body": "Timon invites his false friends to a feast of covered dishes of warm water and throws it at them.", "tags": ["event"]},
+      {"title": "The gold", "body": "Found while digging for roots; Timon gives it to Alcibiades, courtesans and bandits to spread ruin.", "tags": ["object"]}]},
+    {"preset": "themes", "entries": [
+      {"title": "Gratitude and ingratitude", "body": "Generosity buys flattery, not friendship."},
+      {"title": "Money", "body": "Timon's speech on gold calls it the 'yellow slave' that makes black white and foul fair."},
+      {"title": "Misanthropy", "body": "From loving everyone to hating everyone, with no middle ground."}]},
+    {"preset": "sources", "entries": [{"title": "Where the story comes from", "body": "Drawn from Plutarch's Life of Mark Antony and Life of Alcibiades and from Lucian's dialogue Timon. Written about 1605 to 1606, probably with Thomas Middleton; first printed in 1623, possibly unfinished."}]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "Timon's generosity", "from_chapter": "", "description": "Artists and suitors crowd Timon's house. He pays Ventidius's debts and a dowry for his servant Lucilius."},
+    {"chapter": "Act I, Scene II", "title": "The feast", "description": "Timon gives a great banquet with a masque; Flavius worries privately that his master is broke."},
+    {"chapter": "Act II, Scene II", "title": "The creditors", "description": "Creditors' servants demand payment. Flavius tells Timon all his land is gone; Timon sends to his friends for loans."},
+    {"chapter": "Act III, Scene I", "title": "Lucullus refuses", "description": "Lucullus tries to bribe Timon's servant to say he could not find him."},
+    {"chapter": "Act III, Scene II", "title": "Lucius refuses", "description": "Lucius claims he has no money to spare."},
+    {"chapter": "Act III, Scene III", "title": "Sempronius refuses", "description": "Sempronius pretends to be hurt that he was not asked first."},
+    {"chapter": "Act III, Scene V", "title": "Alcibiades banished", "description": "Alcibiades pleads for a soldier's life; the senate banishes him."},
+    {"chapter": "Act III, Scene VI", "title": "The mock banquet", "description": "Timon serves his false friends warm water and stones, curses them and leaves Athens."},
+    {"chapter": "Act IV, Scene I", "title": "Timon's curse on Athens", "description": "Outside the walls, Timon curses the whole city."},
+    {"chapter": "Act IV, Scene III", "title": "Gold in the woods", "description": "Digging for roots, Timon finds gold. He gives it to Alcibiades to destroy Athens, trades insults with Apemantus and weeps over Flavius's loyalty."},
+    {"chapter": "Act V, Scene I", "title": "The senators beg", "description": "Senators ask Timon to return and save Athens; he tells them to hang themselves on his tree."},
+    {"chapter": "Act V, Scene III", "title": "Timon's tomb", "description": "A soldier finds Timon's grave by the sea."},
+    {"chapter": "Act V, Scene IV", "title": "Alcibiades at Athens", "description": "The city opens its gates. Alcibiades agrees to punish only his and Timon's enemies and reads Timon's bitter epitaph."}
+  ]
+}

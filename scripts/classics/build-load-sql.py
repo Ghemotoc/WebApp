@@ -11,7 +11,9 @@ it once per piece of a work. psql or the SQL Editor runs the parts in order.
 Input files are gzip-compressed JSON lines (content/classics/bulk-2026-11/works-*.jsonl.gz), one
 work per line: {id, title, author, author_died, language, kind, category, rating, first_published,
 blurb, source_title, source_url, chapters: [{title, body, kind?}], and for a translation
-original_language, translator_name, translator_died_year, translation_rights}. A chapter's kind is
+original_language, translator_name, translator_died_year, translation_rights}. A work with
+"details_only": true carries no chapters: the loader saves its details (its source, kind and year,
+and a classic_works row when it has none) and leaves its text alone. A chapter's kind is
 "prologue", "epilogue" or another of chapter_kinds(); "chapter" when left out (CHAPTER-KINDS).
 A collection we only partly have may also carry contents: [{title, missing}] in the work's order;
 the parts marked missing are listed greyed out in their place (boards B21 and B22; Robert,
@@ -99,7 +101,8 @@ def pieces(work):
         header["missing_parts"] = missing_parts(work["contents"])
     # A work being taken down has no chapters; it still needs its one call so the loader
     # unpublishes it (load-classic.sql, the "withdraw" step).
-    if work.get("withdraw"):
+    # A work that only needs its details (its source; Robert, 12 Dec 2026) has no chapters either.
+    if work.get("withdraw") or work.get("details_only"):
         yield dict(header, chapters=[])
         return
     current, size = [], 0

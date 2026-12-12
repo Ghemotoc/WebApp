@@ -1,0 +1,77 @@
+{
+  "id": "en-henry-vi-part-iii", "author": "William Shakespeare", "title": "Henry VI, Part 3",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "King Henry VI", "speaker": ["King Henry"], "role": "protagonist", "gender": "he", "sheet": {"occupation": "King of England, twice deposed", "personality": "Gentle and saintly; he wishes he were a shepherd."}},
+    {"name": "Queen Margaret", "role": "antagonist", "gender": "she", "sheet": {"occupation": "Henry's queen, leader of the Lancastrian army", "personality": "A ferocious soldier for her son's rights.", "key_lines": "York calls her a \"tiger's heart wrapp'd in a woman's hide\"."}},
+    {"name": "Richard, Duke of York", "speaker": ["York"], "role": "supporting", "gender": "he", "sheet": {"occupation": "Claimant to the throne"}},
+    {"name": "Edward", "speaker": ["Edward", "King Edward"], "role": "protagonist", "gender": "he", "sheet": {"also_known_as": "Earl of March; later King Edward IV", "occupation": "York's eldest son", "personality": "Brave but led by his desires."}},
+    {"name": "Richard of Gloucester", "speaker": ["Richard", "Gloucester"], "role": "supporting", "gender": "he",
+     "sheet": {"occupation": "York's son, later King Richard III", "appearance": "Born with a hunched back", "personality": "Savage, witty and boundlessly ambitious.", "key_lines": "\"I can add colours to the chameleon.\""}},
+    {"name": "George, Duke of Clarence", "speaker": ["Clarence", "George"], "role": "minor", "gender": "he", "sheet": {"occupation": "York's son, who changes sides twice"}},
+    {"name": "Rutland", "role": "minor", "gender": "he", "sheet": {"occupation": "York's youngest son, killed by Clifford"}},
+    {"name": "The Earl of Warwick", "speaker": ["Warwick"], "role": "supporting", "gender": "he", "sheet": {"also_known_as": "The Kingmaker", "occupation": "The most powerful earl in England"}},
+    {"name": "Lord Clifford", "speaker": ["Clifford"], "role": "minor", "gender": "he", "sheet": {"occupation": "A Lancastrian lord avenging his father"}},
+    {"name": "Lady Grey", "speaker": ["Lady Grey", "Queen Elizabeth"], "role": "minor", "gender": "she", "sheet": {"also_known_as": "Elizabeth Woodville; later Queen Elizabeth", "occupation": "A widow who marries Edward IV"}},
+    {"name": "Edward, Prince of Wales", "speaker": ["Prince"], "role": "minor", "gender": "he", "sheet": {"occupation": "Son of Henry and Margaret"}},
+    {"name": "King Lewis of France", "speaker": ["King Lewis"], "role": "minor", "gender": "he", "sheet": {"occupation": "King of France"}},
+    {"name": "Lady Bona", "speaker": ["Bona"], "role": "minor", "gender": "she", "sheet": {"occupation": "Sister of the French queen, proposed as Edward's bride"}},
+    {"name": "The Earl of Oxford", "speaker": ["Oxford"], "role": "minor", "gender": "he", "sheet": {"occupation": "A Lancastrian lord"}},
+    {"name": "The Marquess of Montague", "speaker": ["Montague"], "role": "minor", "gender": "he", "sheet": {"occupation": "Warwick's brother"}},
+    {"name": "Lord Hastings", "speaker": ["Hastings"], "role": "minor", "gender": "he", "sheet": {"occupation": "A Yorkist lord"}},
+    {"name": "The Son that hath killed his Father", "speaker": ["Son"], "role": "minor", "gender": "he", "sheet": {"occupation": "A soldier at Towton"}},
+    {"name": "The Father that hath killed his Son", "speaker": ["Father"], "role": "minor", "gender": "he", "sheet": {"occupation": "A soldier at Towton"}}
+  ],
+  "relationships": [
+    {"from": "King Henry VI", "to": "Queen Margaret", "kind": "partner_of"},
+    {"from": "King Henry VI", "to": "Edward, Prince of Wales", "kind": "parent_of"},
+    {"from": "Queen Margaret", "to": "Edward, Prince of Wales", "kind": "parent_of"},
+    {"from": "Richard, Duke of York", "to": "Edward", "kind": "parent_of"},
+    {"from": "Richard, Duke of York", "to": "Richard of Gloucester", "kind": "parent_of"},
+    {"from": "Richard, Duke of York", "to": "George, Duke of Clarence", "kind": "parent_of"},
+    {"from": "Richard, Duke of York", "to": "Rutland", "kind": "parent_of"},
+    {"from": "Edward", "to": "Richard of Gloucester", "kind": "sibling_of"},
+    {"from": "Edward", "to": "George, Duke of Clarence", "kind": "sibling_of"},
+    {"from": "Richard of Gloucester", "to": "George, Duke of Clarence", "kind": "sibling_of"},
+    {"from": "Edward", "to": "Lady Grey", "kind": "partner_of", "from_chapter": "Act III, Scene II"},
+    {"from": "The Earl of Warwick", "to": "The Marquess of Montague", "kind": "sibling_of"},
+    {"from": "The Earl of Warwick", "to": "Edward", "kind": "ally_of", "note": "Warwick makes Edward king, then turns against him when Edward marries Lady Grey.", "from_chapter": "Act I, Scene I"},
+    {"from": "The Earl of Warwick", "to": "Edward", "kind": "enemy_of", "from_chapter": "Act III, Scene III"},
+    {"from": "Lord Clifford", "to": "Rutland", "kind": "killed", "from_chapter": "Act I, Scene III"},
+    {"from": "Queen Margaret", "to": "Richard, Duke of York", "kind": "killed", "note": "With Clifford, after taunting him with a napkin dipped in Rutland's blood.", "from_chapter": "Act I, Scene IV"},
+    {"from": "Edward", "to": "The Earl of Warwick", "kind": "killed", "from_chapter": "Act V, Scene II"},
+    {"from": "Edward", "to": "Edward, Prince of Wales", "kind": "killed", "note": "With his brothers at Tewkesbury.", "from_chapter": "Act V, Scene V"},
+    {"from": "Richard of Gloucester", "to": "King Henry VI", "kind": "killed", "from_chapter": "Act V, Scene VI"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [{"title": "What the play is about", "body": "The Wars of the Roses at their bloodiest. York is killed, his son becomes Edward IV, the kingmaker Warwick switches sides, and the crown changes hands until the Lancastrians are destroyed at Tewkesbury. Through it all, Richard of Gloucester sharpens his knife for the throne."}]},
+    {"preset": "history", "entries": [
+      {"title": "The real events", "body": "Covers 1455 to 1471: the battles of Wakefield (1460), Towton (1461), Barnet and Tewkesbury (1471), and the death of Henry VI in the Tower.", "tags": ["history"]}]},
+    {"preset": "world", "entries": [
+      {"title": "The molehill at Wakefield", "body": "Margaret makes the captured York stand on a molehill and crowns him with paper.", "tags": ["place"]},
+      {"title": "Towton", "body": "Henry sits on a molehill and watches a son who has killed his father and a father who has killed his son.", "tags": ["place"]},
+      {"title": "The Tower of London", "body": "Henry's prison, where Richard murders him.", "tags": ["place"]}]},
+    {"preset": "themes", "entries": [
+      {"title": "Civil war", "body": "Families destroy themselves; the Towton scene shows it in miniature."},
+      {"title": "Oaths broken", "body": "Almost every vow in the play is broken."},
+      {"title": "The rise of a villain", "body": "Richard's long soliloquy sets up Richard III."}]},
+    {"preset": "sources", "entries": [{"title": "Where the story comes from", "body": "Based on Hall's and Holinshed's chronicles. Written about 1591; an early version was printed in 1595 as The True Tragedy of Richard Duke of York."}]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "Henry disinherits his son", "from_chapter": "", "description": "York sits on the throne. To keep the crown for life, Henry agrees York's line will succeed him; Margaret is furious and raises an army."},
+    {"chapter": "Act I, Scene III", "title": "Rutland killed", "description": "Clifford murders York's young son Rutland."},
+    {"chapter": "Act I, Scene IV", "title": "York's death", "description": "Margaret mocks the captured York with a paper crown and a napkin stained with Rutland's blood; she and Clifford stab him.", "date": "1460"},
+    {"chapter": "Act II, Scene I", "title": "Three suns", "description": "Edward and Richard see three suns in the sky and hear of their father's death."},
+    {"chapter": "Act II, Scene V", "title": "Towton molehill", "description": "Henry laments on a molehill as a son and a father discover whom they have killed.", "date": "1461"},
+    {"chapter": "Act II, Scene VI", "title": "Clifford dies", "description": "Clifford dies; Edward is to be crowned and Warwick sent to France to arrange his marriage."},
+    {"chapter": "Act III, Scene II", "title": "Edward marries Lady Grey; Richard's soliloquy", "description": "Edward woos and marries the widow Lady Grey. Alone, Richard reveals his ambition for the crown."},
+    {"chapter": "Act III, Scene III", "title": "Warwick changes sides", "description": "In France, humiliated by Edward's marriage, Warwick joins Margaret."},
+    {"chapter": "Act IV, Scene III", "title": "Edward captured", "description": "Warwick seizes Edward and takes the crown from him."},
+    {"chapter": "Act IV, Scene VI", "title": "Henry restored", "description": "Henry briefly rules again, with Warwick as protector."},
+    {"chapter": "Act V, Scene I", "title": "Clarence returns", "description": "Clarence deserts Warwick and rejoins his brothers."},
+    {"chapter": "Act V, Scene II", "title": "Barnet", "description": "Warwick dies on the battlefield.", "date": "1471"},
+    {"chapter": "Act V, Scene V", "title": "Tewkesbury", "description": "The Yorkists stab Prince Edward before his mother's eyes."},
+    {"chapter": "Act V, Scene VI", "title": "Henry murdered", "description": "Richard kills Henry in the Tower and plans to clear his own brothers out of his way."},
+    {"chapter": "Act V, Scene VII", "title": "Edward on the throne", "description": "Edward celebrates peace with his newborn son; Richard kisses the baby like Judas."}
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "en-henry-vi-part-ii", "author": "William Shakespeare", "title": "Henry VI, Part 2",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "King Henry VI", "speaker": ["King"], "role": "protagonist", "gender": "he", "sheet": {"occupation": "King of England", "personality": "Kind and devout, but unable to protect his loyal servants or govern his nobles."}},
+    {"name": "Queen Margaret", "speaker": ["Queen"], "role": "antagonist", "gender": "she", "sheet": {"also_known_as": "Margaret of Anjou", "occupation": "Henry's queen", "personality": "Proud, fierce and politically ruthless."}},
+    {"name": "Humphrey, Duke of Gloucester", "speaker": ["Gloucester"], "role": "supporting", "gender": "he", "sheet": {"also_known_as": "'Good Duke Humphrey'", "occupation": "Lord Protector", "personality": "Honest and loved by the people."}},
+    {"name": "Eleanor, Duchess of Gloucester", "speaker": ["Duchess"], "role": "minor", "gender": "she", "sheet": {"occupation": "Gloucester's ambitious wife", "backstory": "Caught consulting a witch about the king's fate."}},
+    {"name": "Richard, Duke of York", "speaker": ["York"], "role": "antagonist", "gender": "he", "sheet": {"occupation": "Claimant to the throne", "personality": "Patient and scheming; he waits for his moment."}},
+    {"name": "The Earl of Suffolk", "speaker": ["Suffolk"], "role": "antagonist", "gender": "he", "sheet": {"occupation": "The queen's favourite and lover"}},
+    {"name": "Cardinal Beaufort", "speaker": ["Cardinal"], "role": "minor", "gender": "he", "sheet": {"occupation": "Gloucester's old enemy"}},
+    {"name": "Jack Cade", "speaker": ["Cade"], "role": "supporting", "gender": "he", "sheet": {"occupation": "A Kentish rebel leader, set up by York", "key_lines": "His follower Dick: \"The first thing we do, let's kill all the lawyers.\""}},
+    {"name": "Dick the Butcher", "speaker": ["Dick"], "role": "minor", "gender": "he", "sheet": {"occupation": "One of Cade's followers"}},
+    {"name": "The Earl of Warwick", "speaker": ["Warwick"], "role": "supporting", "gender": "he", "sheet": {"occupation": "A great earl who backs York"}},
+    {"name": "The Earl of Salisbury", "speaker": ["Salisbury"], "role": "minor", "gender": "he", "sheet": {"occupation": "Warwick's father, a Yorkist"}},
+    {"name": "The Duke of Buckingham", "speaker": ["Buckingham"], "role": "minor", "gender": "he", "sheet": {"occupation": "A Lancastrian lord"}},
+    {"name": "The Duke of Somerset", "speaker": ["Somerset"], "role": "minor", "gender": "he", "sheet": {"occupation": "York's enemy, killed at St Albans"}},
+    {"name": "Lord Clifford", "speaker": ["Clifford"], "role": "minor", "gender": "he", "sheet": {"occupation": "A loyal Lancastrian, killed by York"}},
+    {"name": "Young Clifford", "role": "minor", "gender": "he", "sheet": {"occupation": "Clifford's son, who swears revenge"}},
+    {"name": "Richard", "role": "minor", "gender": "he", "sheet": {"occupation": "York's son, later Duke of Gloucester and King Richard III"}},
+    {"name": "Lord Say", "speaker": ["Say"], "role": "minor", "gender": "he", "sheet": {"occupation": "A learned lord executed by Cade's rebels"}},
+    {"name": "Alexander Iden", "speaker": ["Iden"], "role": "minor", "gender": "he", "sheet": {"occupation": "A Kentish gentleman who kills Cade"}},
+    {"name": "Simpcox", "role": "minor", "gender": "he", "sheet": {"occupation": "A beggar who fakes a miracle"}}
+  ],
+  "relationships": [
+    {"from": "King Henry VI", "to": "Queen Margaret", "kind": "partner_of"},
+    {"from": "Queen Margaret", "to": "The Earl of Suffolk", "kind": "loves"},
+    {"from": "Humphrey, Duke of Gloucester", "to": "Eleanor, Duchess of Gloucester", "kind": "partner_of"},
+    {"from": "Humphrey, Duke of Gloucester", "to": "King Henry VI", "kind": "custom", "custom_label": "uncle and Protector of", "reverse_label": "nephew of"},
+    {"from": "Queen Margaret", "to": "Humphrey, Duke of Gloucester", "kind": "enemy_of"},
+    {"from": "Cardinal Beaufort", "to": "Humphrey, Duke of Gloucester", "kind": "enemy_of"},
+    {"from": "The Earl of Suffolk", "to": "Humphrey, Duke of Gloucester", "kind": "killed", "note": "Has him murdered in his bed.", "from_chapter": "Act III, Scene II"},
+    {"from": "Richard, Duke of York", "to": "Richard", "kind": "parent_of"},
+    {"from": "The Earl of Salisbury", "to": "The Earl of Warwick", "kind": "parent_of"},
+    {"from": "The Earl of Warwick", "to": "Richard, Duke of York", "kind": "ally_of"},
+    {"from": "Richard, Duke of York", "to": "Jack Cade", "kind": "custom", "custom_label": "secretly stirs up", "reverse_label": "a tool of"},
+    {"from": "Richard, Duke of York", "to": "King Henry VI", "kind": "enemy_of", "from_chapter": "Act V, Scene I"},
+    {"from": "Richard, Duke of York", "to": "The Duke of Somerset", "kind": "enemy_of"},
+    {"from": "Lord Clifford", "to": "Young Clifford", "kind": "parent_of"},
+    {"from": "Richard, Duke of York", "to": "Lord Clifford", "kind": "killed", "from_chapter": "Act V, Scene II"},
+    {"from": "Richard", "to": "The Duke of Somerset", "kind": "killed", "from_chapter": "Act V, Scene II"},
+    {"from": "Alexander Iden", "to": "Jack Cade", "kind": "killed", "from_chapter": "Act IV, Scene X"},
+    {"from": "Dick the Butcher", "to": "Jack Cade", "kind": "works_for"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [{"title": "What the play is about", "body": "Queen Margaret and her allies bring down the good Duke Humphrey, while the Duke of York quietly gathers power and stirs up Jack Cade's rebellion. It ends with York in open war against King Henry at St Albans."}]},
+    {"preset": "history", "entries": [
+      {"title": "The real events", "body": "Covers 1445 to 1455: Margaret's arrival, the fall of Eleanor Cobham and Humphrey of Gloucester (1447), Suffolk's murder at sea (1450), Jack Cade's rebellion (1450) and the first battle of St Albans (1455).", "tags": ["history"]}]},
+    {"preset": "world", "entries": [
+      {"title": "St Albans", "body": "Scene of the fake miracle and of the first battle of the Wars of the Roses.", "tags": ["place"]},
+      {"title": "London Stone", "body": "Cade strikes it and proclaims himself lord of London.", "tags": ["place"]},
+      {"title": "The conjuring", "body": "Eleanor watches a witch raise a spirit who prophesies the deaths of the great.", "tags": ["event"]}]},
+    {"preset": "themes", "entries": [
+      {"title": "Weak kingship", "body": "A good man can be a bad king; Henry's goodness leaves room for wolves."},
+      {"title": "Popular rebellion", "body": "Cade's rising shows both the anger of the poor and the chaos of mob rule."}]},
+    {"preset": "sources", "entries": [{"title": "Where the story comes from", "body": "Based on Hall's and Holinshed's chronicles. Written about 1591; an early version was printed in 1594 as The First Part of the Contention."}]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "Margaret arrives", "from_chapter": "", "description": "Suffolk brings Margaret as Henry's queen, at the cost of lands in France. The nobles plot against Gloucester; York reveals his own ambition.", "date": "1445"},
+    {"chapter": "Act I, Scene IV", "title": "The conjuring", "description": "Eleanor watches a spirit raised; she is arrested in the act."},
+    {"chapter": "Act II, Scene I", "title": "The false miracle", "description": "At St Albans Gloucester exposes Simpcox, who claims to have been cured of blindness."},
+    {"chapter": "Act II, Scene II", "title": "York's claim", "description": "York explains his claim to the crown to Warwick and Salisbury, who swear to support him."},
+    {"chapter": "Act II, Scene IV", "title": "Eleanor's penance", "description": "Eleanor walks barefoot through London before banishment."},
+    {"chapter": "Act III, Scene I", "title": "Gloucester arrested", "description": "Gloucester is charged with treason; York is sent to put down a rising in Ireland."},
+    {"chapter": "Act III, Scene II", "title": "Gloucester murdered", "description": "Gloucester is found dead in bed. The commons demand Suffolk's banishment; he and Margaret part."},
+    {"chapter": "Act III, Scene III", "title": "The Cardinal's death", "description": "Cardinal Beaufort dies raving with guilt."},
+    {"chapter": "Act IV, Scene I", "title": "Suffolk killed", "description": "Pirates capture and behead Suffolk at sea.", "date": "1450"},
+    {"chapter": "Act IV, Scene II", "title": "Cade's rebellion", "description": "Jack Cade claims royal descent and promises the commons everything."},
+    {"chapter": "Act IV, Scene VII", "title": "Lord Say executed", "description": "Cade's men behead Lord Say for being learned."},
+    {"chapter": "Act IV, Scene VIII", "title": "The rebels melt away", "description": "Offered pardon, the rebels desert Cade."},
+    {"chapter": "Act IV, Scene X", "title": "Cade dies", "description": "Starving, Cade climbs into Iden's garden and is killed."},
+    {"chapter": "Act V, Scene I", "title": "York's open challenge", "description": "York returns with an army and claims the crown."},
+    {"chapter": "Act V, Scene II", "title": "First battle of St Albans", "description": "York kills Clifford, Richard kills Somerset, and Young Clifford vows revenge.", "date": "1455"},
+    {"chapter": "Act V, Scene III", "title": "York victorious", "description": "The Yorkists ride for London after the king."}
+  ]
+}

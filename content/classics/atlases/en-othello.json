@@ -1,0 +1,91 @@
+{
+  "id": "en-othello", "author": "William Shakespeare", "title": "Othello",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "Othello", "role": "protagonist", "gender": "he",
+     "sheet": {"also_known_as": "The Moor of Venice", "occupation": "General in the service of the Republic of Venice", "origin": "North Africa; a Moor who has lived his life as a soldier",
+               "personality": "Noble, dignified and open-hearted, a commanding leader, but trusting and, once roused, violently jealous.",
+               "backstory": "Captured and sold into slavery as a young man, he rose to become Venice's greatest general. He won Desdemona by telling her the story of his life.",
+               "key_lines": "\"She loved me for the dangers I had pass'd, / And I loved her that she did pity them\"; \"one that loved not wisely but too well\"."}},
+    {"name": "Iago", "role": "antagonist", "gender": "he",
+     "sheet": {"occupation": "Othello's ensign (standard-bearer)", "origin": "Venice",
+               "personality": "Clever, cynical and charming to everyone's face; known to all as \"honest Iago\".",
+               "wants": "Revenge on Othello, who passed him over and made Cassio lieutenant instead; he also hints at other grudges.",
+               "key_lines": "\"I am not what I am\"; \"O, beware, my lord, of jealousy; / It is the green-eyed monster.\""}},
+    {"name": "Desdemona", "role": "deuteragonist", "gender": "she",
+     "sheet": {"occupation": "A Venetian noblewoman", "origin": "Venice",
+               "personality": "Brave, warm and loyal; she defies her father to marry the man she loves.",
+               "backstory": "Daughter of the senator Brabantio. She has secretly married Othello as the play opens."}},
+    {"name": "Cassio", "role": "supporting", "gender": "he",
+     "sheet": {"also_known_as": "Michael Cassio", "occupation": "Othello's lieutenant", "origin": "Florence",
+               "personality": "Courteous, handsome and loyal, but has a weak head for drink."}},
+    {"name": "Emilia", "role": "supporting", "gender": "she",
+     "sheet": {"occupation": "Desdemona's attendant", "origin": "Venice", "personality": "Worldly, frank and fond of her mistress.",
+               "backstory": "Iago's wife."}},
+    {"name": "Roderigo", "role": "supporting", "gender": "he",
+     "sheet": {"occupation": "A rich Venetian gentleman", "personality": "Foolish and easily led.", "wants": "Desdemona, whom he has courted without success."}},
+    {"name": "Brabantio", "role": "minor", "gender": "he", "sheet": {"occupation": "A Venetian senator", "backstory": "Desdemona's father."}},
+    {"name": "The Duke of Venice", "speaker": ["Duke"], "role": "minor", "gender": "he", "sheet": {"occupation": "Ruler of Venice"}},
+    {"name": "Lodovico", "role": "minor", "gender": "he", "sheet": {"occupation": "A Venetian nobleman, Brabantio's kinsman"}},
+    {"name": "Gratiano", "role": "minor", "gender": "he", "sheet": {"occupation": "A Venetian nobleman, Brabantio's brother"}},
+    {"name": "Montano", "role": "minor", "gender": "he", "sheet": {"occupation": "Governor of Cyprus before Othello"}},
+    {"name": "Bianca", "role": "minor", "gender": "she", "sheet": {"occupation": "A woman of Cyprus", "backstory": "In love with Cassio."}},
+    {"name": "The Clown", "speaker": ["Clown"], "role": "minor", "gender": "he", "sheet": {"occupation": "Othello's servant"}}
+  ],
+  "relationships": [
+    {"from": "Othello", "to": "Desdemona", "kind": "partner_of", "note": "Married in secret just before the play begins."},
+    {"from": "Iago", "to": "Emilia", "kind": "partner_of"},
+    {"from": "Brabantio", "to": "Desdemona", "kind": "parent_of"},
+    {"from": "Gratiano", "to": "Brabantio", "kind": "sibling_of"},
+    {"from": "Lodovico", "to": "Brabantio", "kind": "custom", "custom_label": "kinsman of", "reverse_label": "kinsman of"},
+    {"from": "Iago", "to": "Othello", "kind": "works_for", "note": "His ensign; he secretly hates him."},
+    {"from": "Cassio", "to": "Othello", "kind": "works_for", "note": "His lieutenant."},
+    {"from": "Emilia", "to": "Desdemona", "kind": "works_for"},
+    {"from": "The Clown", "to": "Othello", "kind": "works_for"},
+    {"from": "Iago", "to": "Othello", "kind": "resents", "note": "For promoting Cassio over him."},
+    {"from": "Iago", "to": "Cassio", "kind": "resents"},
+    {"from": "Roderigo", "to": "Desdemona", "kind": "loves"},
+    {"from": "Bianca", "to": "Cassio", "kind": "loves"},
+    {"from": "Iago", "to": "Roderigo", "kind": "custom", "custom_label": "uses", "reverse_label": "used by", "note": "Takes his money with promises of winning Desdemona."},
+    {"from": "Brabantio", "to": "Othello", "kind": "enemy_of", "note": "Accuses him of winning his daughter by witchcraft."},
+    {"from": "Othello", "to": "Cassio", "kind": "resents", "note": "Comes to believe Cassio is Desdemona's lover.", "from_chapter": "Act III, Scene III"},
+    {"from": "Iago", "to": "Roderigo", "kind": "killed", "note": "Stabs him to silence him.", "from_chapter": "Act V, Scene I"},
+    {"from": "Othello", "to": "Desdemona", "kind": "killed", "note": "Smothers her in their bed.", "from_chapter": "Act V, Scene II"},
+    {"from": "Iago", "to": "Emilia", "kind": "killed", "note": "Stabs her when she reveals his plot.", "from_chapter": "Act V, Scene II"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [
+      {"title": "What the play is about", "body": "Othello, a Moorish general, has married Desdemona, a senator's daughter. His ensign Iago, who hates him, works on his trust with lies and a stolen handkerchief until Othello believes his wife is unfaithful, with deadly results."}
+    ]},
+    {"preset": "world", "entries": [
+      {"title": "Venice", "body": "A rich, proud republic ruled by a Duke and senators. It relies on Othello as a soldier while some of its citizens look down on him as an outsider.", "tags": ["place"]},
+      {"title": "Cyprus", "body": "A Venetian island outpost threatened by a Turkish fleet. A storm wrecks the Turks before they arrive, and the rest of the play takes place in the garrison there, far from home.", "tags": ["place"]},
+      {"title": "The handkerchief", "body": "Othello's first gift to Desdemona, embroidered with strawberries. He tells her an Egyptian charmer gave it to his mother. Iago turns it into his \"proof\".", "tags": ["object"]}
+    ]},
+    {"preset": "themes", "entries": [
+      {"title": "Jealousy", "body": "How suspicion, once planted, feeds on anything and grows into certainty."},
+      {"title": "Being an outsider", "body": "Othello is honoured as a general and insulted as a Moor. The play shows how prejudice gives Iago his tools."},
+      {"title": "Honesty and reputation", "body": "Everyone calls Iago honest. Cassio mourns his lost reputation, and Desdemona's good name is destroyed by a lie."}
+    ]},
+    {"preset": "sources", "entries": [
+      {"title": "Where the story comes from", "body": "The plot comes from a tale in Giovanni Battista Giraldi Cinthio's Hecatommithi (1565). The play was first performed around 1604 and first printed in 1622."}
+    ]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "Iago wakes Brabantio", "from_chapter": "", "description": "In the night streets of Venice, Iago tells Roderigo he hates Othello for promoting Cassio. Together they wake the senator Brabantio and tell him crudely that his daughter has run off with the Moor."},
+    {"chapter": "Act I, Scene II", "title": "Othello is summoned", "description": "Iago warns Othello that Brabantio is coming for him. Othello calmly faces Brabantio's armed men. The Duke has summoned him to the Senate on urgent business."},
+    {"chapter": "Act I, Scene III", "title": "Before the Senate", "description": "The Turks are sailing for Cyprus. Brabantio accuses Othello of witchcraft. Othello tells how he won Desdemona, and she declares her love for him. Othello is sent to Cyprus and Desdemona goes too. Iago tells Roderigo to sell his lands and follow."},
+    {"chapter": "Act II, Scene I", "title": "Arrival in Cyprus", "description": "A storm wrecks the Turkish fleet. Cassio, then Desdemona with Iago and Emilia, then Othello land safely in Cyprus. Iago plans to make Othello believe Cassio loves Desdemona."},
+    {"chapter": "Act II, Scene II", "title": "A night of celebration", "description": "A herald proclaims a night of feasting to celebrate the end of the Turkish threat and Othello's marriage."},
+    {"chapter": "Act II, Scene III", "title": "Cassio's disgrace", "description": "Iago gets Cassio drunk and sets Roderigo to provoke him. Cassio wounds Montano in a brawl, and Othello strips him of his rank. Iago advises Cassio to ask Desdemona to plead for him."},
+    {"chapter": "Act III, Scene I", "title": "Cassio seeks help", "description": "Cassio asks Emilia to arrange for him to speak with Desdemona."},
+    {"chapter": "Act III, Scene II", "title": "Othello at work", "description": "Othello sends letters to Venice and goes to inspect the fortifications."},
+    {"chapter": "Act III, Scene III", "title": "The seeds of jealousy", "description": "Desdemona promises to help Cassio. Iago draws Othello's attention to Cassio leaving her, and with hints and warnings plants suspicion. Emilia picks up Desdemona's dropped handkerchief and gives it to Iago. Othello demands proof, and Iago claims Cassio talks of Desdemona in his sleep and has her handkerchief. Othello swears revenge and makes Iago his lieutenant."},
+    {"chapter": "Act III, Scene IV", "title": "The missing handkerchief", "description": "Othello asks Desdemona for the handkerchief and tells her of its magic. She cannot find it and keeps pleading for Cassio. Cassio gives Bianca a handkerchief he found in his room and asks her to copy the embroidery."},
+    {"chapter": "Act IV, Scene I", "title": "Othello's fit", "description": "Iago's words drive Othello into a fit. Hidden, Othello watches Cassio laugh about Bianca and believes he is boasting about Desdemona; Bianca throws the handkerchief back at Cassio. Othello resolves to kill his wife. Lodovico arrives from Venice and is shocked to see Othello strike her."},
+    {"chapter": "Act IV, Scene II", "title": "\"Whore\"", "description": "Othello questions Emilia, then calls Desdemona a whore to her face. Desdemona, bewildered, turns to Iago for comfort. Iago persuades Roderigo to kill Cassio."},
+    {"chapter": "Act IV, Scene III", "title": "The willow song", "description": "Ordered to bed, Desdemona sings a sad song about willow while Emilia undresses her, and the two women talk about husbands and faithfulness."},
+    {"chapter": "Act V, Scene I", "title": "An ambush in the dark", "description": "Roderigo attacks Cassio and is wounded. Iago wounds Cassio from behind, then stabs Roderigo to silence him and blames Bianca."},
+    {"chapter": "Act V, Scene II", "title": "The bedchamber", "description": "Othello smothers Desdemona in her bed. Emilia raises the alarm and, learning the truth about the handkerchief, exposes her husband; Iago kills her. Othello understands what he has done, wounds Iago and kills himself. Cassio is made governor of Cyprus."}
+  ]
+}

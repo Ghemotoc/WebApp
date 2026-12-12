@@ -1,0 +1,84 @@
+{
+  "id": "en-the-merchant-of-venice", "author": "William Shakespeare", "title": "The Merchant of Venice",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "Antonio", "role": "supporting", "gender": "he", "sheet": {"occupation": "A Venetian merchant, the merchant of the title", "personality": "Generous to his friends, melancholy, and openly contemptuous of Shylock.", "key_lines": "\"In sooth, I know not why I am so sad.\""}},
+    {"name": "Bassanio", "role": "protagonist", "gender": "he", "sheet": {"occupation": "A young Venetian gentleman", "personality": "Charming but in debt.", "wants": "To win the rich heiress Portia."}},
+    {"name": "Portia", "role": "protagonist", "gender": "she", "sheet": {"occupation": "A rich heiress of Belmont", "personality": "Clever, witty and resourceful.", "backstory": "Her late father's will says she must marry whoever chooses the right one of three caskets.", "key_lines": "\"The quality of mercy is not strain'd; / It droppeth as the gentle rain from heaven.\""}},
+    {"name": "Shylock", "role": "antagonist", "gender": "he", "sheet": {"occupation": "A Jewish moneylender in Venice", "personality": "Shrewd and proud; long insulted by the Christians of Venice, especially Antonio, he bears a deep grudge.", "key_lines": "\"Hath not a Jew eyes?\"; \"If you prick us, do we not bleed?\""}},
+    {"name": "Jessica", "role": "supporting", "gender": "she", "sheet": {"occupation": "Shylock's daughter", "wants": "To escape her father's house and marry Lorenzo."}},
+    {"name": "Nerissa", "role": "supporting", "gender": "she", "sheet": {"occupation": "Portia's waiting-gentlewoman and confidante"}},
+    {"name": "Gratiano", "role": "supporting", "gender": "he", "sheet": {"occupation": "Bassanio's friend", "personality": "Loud, talkative and joking."}},
+    {"name": "Lorenzo", "role": "minor", "gender": "he", "sheet": {"occupation": "A friend of Antonio and Bassanio"}},
+    {"name": "Launcelot Gobbo", "speaker": ["Launcelot"], "role": "minor", "gender": "he", "sheet": {"occupation": "A clown; Shylock's servant, then Bassanio's"}},
+    {"name": "Old Gobbo", "speaker": ["Gobbo"], "role": "minor", "gender": "he", "sheet": {"occupation": "Launcelot's half-blind father"}},
+    {"name": "Tubal", "role": "minor", "gender": "he", "sheet": {"occupation": "A Jewish merchant, Shylock's friend"}},
+    {"name": "Salarino", "role": "minor", "gender": "he", "sheet": {"occupation": "A friend of Antonio"}},
+    {"name": "Salanio", "role": "minor", "gender": "he", "sheet": {"occupation": "A friend of Antonio"}},
+    {"name": "The Prince of Morocco", "speaker": ["Morocco"], "role": "minor", "gender": "he", "sheet": {"occupation": "A suitor of Portia"}},
+    {"name": "The Prince of Arragon", "speaker": ["Arragon"], "role": "minor", "gender": "he", "sheet": {"occupation": "A suitor of Portia"}},
+    {"name": "The Duke of Venice", "speaker": ["Duke"], "role": "minor", "gender": "he", "sheet": {"occupation": "Ruler of Venice"}}
+  ],
+  "relationships": [
+    {"from": "Shylock", "to": "Jessica", "kind": "parent_of"},
+    {"from": "Old Gobbo", "to": "Launcelot Gobbo", "kind": "parent_of"},
+    {"from": "Antonio", "to": "Bassanio", "kind": "friend_of", "note": "Antonio loves him dearly and would give him anything."},
+    {"from": "Gratiano", "to": "Bassanio", "kind": "friend_of"},
+    {"from": "Lorenzo", "to": "Bassanio", "kind": "friend_of"},
+    {"from": "Salarino", "to": "Antonio", "kind": "friend_of"},
+    {"from": "Salanio", "to": "Antonio", "kind": "friend_of"},
+    {"from": "Tubal", "to": "Shylock", "kind": "friend_of"},
+    {"from": "Nerissa", "to": "Portia", "kind": "works_for"},
+    {"from": "Launcelot Gobbo", "to": "Shylock", "kind": "works_for", "note": "Leaves him to serve Bassanio."},
+    {"from": "Shylock", "to": "Antonio", "kind": "enemy_of", "note": "Antonio has spat on him and called him names in public."},
+    {"from": "Antonio", "to": "Shylock", "kind": "enemy_of"},
+    {"from": "Bassanio", "to": "Portia", "kind": "loves"},
+    {"from": "Jessica", "to": "Lorenzo", "kind": "loves"},
+    {"from": "The Prince of Morocco", "to": "Portia", "kind": "custom", "custom_label": "courts", "reverse_label": "courted by"},
+    {"from": "The Prince of Arragon", "to": "Portia", "kind": "custom", "custom_label": "courts", "reverse_label": "courted by"},
+    {"from": "Antonio", "to": "Shylock", "kind": "custom", "custom_label": "borrows from", "reverse_label": "lends to", "note": "Three thousand ducats for three months, with a pound of Antonio's flesh as the forfeit.", "from_chapter": "Act I, Scene III"},
+    {"from": "Jessica", "to": "Lorenzo", "kind": "partner_of", "note": "Elopes with him, taking her father's money and jewels.", "from_chapter": "Act II, Scene VI"},
+    {"from": "Bassanio", "to": "Portia", "kind": "partner_of", "from_chapter": "Act III, Scene II"},
+    {"from": "Gratiano", "to": "Nerissa", "kind": "partner_of", "from_chapter": "Act III, Scene II"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [
+      {"title": "What the play is about", "body": "To help his friend Bassanio court the heiress Portia, the merchant Antonio borrows money from Shylock, a moneylender he has long insulted, agreeing to forfeit a pound of his own flesh if he cannot repay. When Antonio's ships are lost, Shylock demands his bond in court, and Portia, disguised as a lawyer, comes to Venice."}
+    ]},
+    {"preset": "world", "entries": [
+      {"title": "Venice", "body": "A rich trading city whose laws protect foreign traders and contracts. Jews live there under strict limits and open contempt; Shylock is spat on in the market.", "tags": ["place"]},
+      {"title": "Belmont", "body": "Portia's estate on the mainland, a place of music, wealth and moonlit gardens.", "tags": ["place"]},
+      {"title": "The three caskets", "body": "Gold, silver and lead, each with a motto. Portia's father's will says whoever chooses the casket holding her picture may marry her; those who choose wrongly must never marry.", "tags": ["object"]}
+    ]},
+    {"preset": "themes", "entries": [
+      {"title": "Mercy and justice", "body": "The trial sets the letter of the law against mercy, and the play asks how much mercy the Christians show in return."},
+      {"title": "Prejudice", "body": "The play reflects the antisemitism of Shakespeare's time. It also gives Shylock some of its most powerful lines about shared humanity, and readers and audiences have long argued about how to see him."},
+      {"title": "Money and love", "body": "Loans, bonds, dowries and caskets: love and friendship in the play are tangled up with money."}
+    ]},
+    {"preset": "sources", "entries": [
+      {"title": "Where the story comes from", "body": "The bond plot comes from Giovanni Fiorentino's Il Pecorone (1558); the caskets from the medieval Gesta Romanorum. The play was written around 1596 to 1598 and first printed in 1600."}
+    ]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "Antonio's sadness", "from_chapter": "", "description": "The merchant Antonio is sad for no reason he can name. His friend Bassanio asks to borrow money to court Portia, a rich lady of Belmont. Antonio's money is all at sea, but he offers his credit."},
+    {"chapter": "Act I, Scene II", "title": "Portia's suitors", "description": "In Belmont, Portia complains to Nerissa about her father's casket test and mocks each of her suitors. She remembers Bassanio fondly."},
+    {"chapter": "Act I, Scene III", "title": "The bond", "description": "Shylock agrees to lend Antonio three thousand ducats. Recalling the insults Antonio has heaped on him, he proposes as a \"merry\" forfeit a pound of Antonio's flesh. Antonio signs."},
+    {"chapter": "Act II, Scene I", "title": "Morocco", "description": "The Prince of Morocco arrives to try the caskets."},
+    {"chapter": "Act II, Scene II", "title": "Launcelot changes masters", "description": "Launcelot Gobbo decides to leave Shylock, teases his half-blind father, and joins Bassanio's service. Gratiano will go with Bassanio to Belmont."},
+    {"chapter": "Act II, Scene III", "title": "Jessica's letter", "description": "Jessica, Shylock's daughter, gives Launcelot a letter for Lorenzo."},
+    {"chapter": "Act II, Scene IV", "title": "Lorenzo's plan", "description": "Lorenzo reveals that Jessica will escape that night disguised as a page, with her father's gold and jewels."},
+    {"chapter": "Act II, Scene V", "title": "Shylock goes to supper", "description": "Shylock goes reluctantly to supper with the Christians and tells Jessica to lock up the house."},
+    {"chapter": "Act II, Scene VI", "title": "The elopement", "description": "Jessica, dressed as a boy, throws down a casket of money and runs off with Lorenzo during the masquerade."},
+    {"chapter": "Act II, Scene VII", "title": "The gold casket", "description": "Morocco chooses gold and finds a skull: \"All that glisters is not gold.\""},
+    {"chapter": "Act II, Scene VIII", "title": "Shylock's loss", "description": "Salanio and Salarino mock Shylock's cries for his daughter and his ducats, and hear that a Venetian ship has been wrecked."},
+    {"chapter": "Act II, Scene IX", "title": "The silver casket", "description": "The Prince of Arragon chooses silver and finds a fool's portrait. Word comes that Bassanio has arrived."},
+    {"chapter": "Act III, Scene I", "title": "\"Hath not a Jew eyes?\"", "description": "Antonio's ships are reported lost. Shylock, taunted, defends his humanity and vows revenge. Tubal brings news of Jessica's spending and of Antonio's ruin."},
+    {"chapter": "Act III, Scene II", "title": "Bassanio chooses", "description": "Bassanio chooses the lead casket and wins Portia, who gives him a ring he swears never to part with. Gratiano will marry Nerissa. A letter brings news that Antonio's ships are lost and his bond forfeit, and Bassanio hurries to Venice with money."},
+    {"chapter": "Act III, Scene III", "title": "Shylock will have his bond", "description": "Antonio, under guard, begs Shylock to listen, but Shylock insists on his bond."},
+    {"chapter": "Act III, Scene IV", "title": "Portia's plan", "description": "Portia leaves her house to Lorenzo and Jessica and secretly sets off for Venice with Nerissa, both disguised as men."},
+    {"chapter": "Act III, Scene V", "title": "Launcelot and Jessica", "description": "Launcelot teases Jessica in Belmont, and she praises Portia to Lorenzo."},
+    {"chapter": "Act IV, Scene I", "title": "The trial", "description": "Shylock refuses all offers and demands his pound of flesh. Portia, disguised as the young lawyer Balthazar, pleads for mercy, then turns the law on Shylock: he may have flesh but no blood. Shylock loses his wealth and is forced to become a Christian. Bassanio gives \"Balthazar\" Portia's ring as a reward."},
+    {"chapter": "Act IV, Scene II", "title": "Nerissa's ring", "description": "Nerissa, still disguised, plans to get her ring from Gratiano too."},
+    {"chapter": "Act V", "title": "Moonlight in Belmont", "description": "Lorenzo and Jessica talk under the moon. The others return, and the wives tease their husbands about the missing rings before revealing the truth. Antonio learns that three of his ships are safe after all."}
+  ]
+}

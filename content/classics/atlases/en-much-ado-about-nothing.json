@@ -1,0 +1,81 @@
+{
+  "id": "en-much-ado-about-nothing", "author": "William Shakespeare", "title": "Much Ado About Nothing",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "Beatrice", "role": "protagonist", "gender": "she", "sheet": {"occupation": "Leonato's niece", "origin": "Messina", "personality": "Brilliant, sharp-tongued and fiercely loyal; she swears she will never marry.", "key_lines": "\"I had rather hear my dog bark at a crow than a man swear he loves me\"; \"O God, that I were a man!\""}},
+    {"name": "Benedick", "role": "protagonist", "gender": "he", "sheet": {"occupation": "A lord of Padua, a soldier serving Don Pedro", "personality": "Witty and proud of being a confirmed bachelor.", "key_lines": "\"When I said I would die a bachelor, I did not think I should live till I were married.\""}},
+    {"name": "Hero", "role": "supporting", "gender": "she", "sheet": {"occupation": "Leonato's daughter", "origin": "Messina", "personality": "Gentle and quiet."}},
+    {"name": "Claudio", "role": "supporting", "gender": "he", "sheet": {"occupation": "A young lord of Florence, a soldier serving Don Pedro", "personality": "Brave but young, and quick to believe the worst."}},
+    {"name": "Don Pedro", "role": "supporting", "gender": "he", "sheet": {"occupation": "Prince of Aragon", "personality": "Generous, playful and fond of matchmaking."}},
+    {"name": "Don John", "role": "antagonist", "gender": "he", "sheet": {"occupation": "Don Pedro's half-brother, born outside marriage", "personality": "Sullen and spiteful; recently defeated in a rebellion against his brother.", "key_lines": "\"I am a plain-dealing villain.\""}},
+    {"name": "Leonato", "role": "supporting", "gender": "he", "sheet": {"occupation": "Governor of Messina", "personality": "A warm host and proud father."}},
+    {"name": "Antonio", "role": "minor", "gender": "he", "sheet": {"occupation": "Leonato's brother"}},
+    {"name": "Borachio", "role": "minor", "gender": "he", "sheet": {"occupation": "Follower of Don John"}},
+    {"name": "Conrade", "role": "minor", "gender": "he", "sheet": {"occupation": "Follower of Don John"}},
+    {"name": "Margaret", "role": "minor", "gender": "she", "sheet": {"occupation": "Hero's gentlewoman"}},
+    {"name": "Ursula", "role": "minor", "gender": "she", "sheet": {"occupation": "Hero's gentlewoman"}},
+    {"name": "Dogberry", "role": "supporting", "gender": "he", "sheet": {"occupation": "Constable in charge of the night watch", "personality": "Pompous and forever using the wrong word.", "key_lines": "\"O that he were here to write me down an ass!\""}},
+    {"name": "Verges", "role": "minor", "gender": "he", "sheet": {"occupation": "Dogberry's elderly partner"}},
+    {"name": "Friar Francis", "speaker": ["Friar"], "role": "minor", "gender": "he", "sheet": {"occupation": "A friar"}},
+    {"name": "Balthasar", "role": "minor", "gender": "he", "sheet": {"occupation": "A singer attending Don Pedro"}}
+  ],
+  "relationships": [
+    {"from": "Leonato", "to": "Hero", "kind": "parent_of"},
+    {"from": "Leonato", "to": "Antonio", "kind": "sibling_of"},
+    {"from": "Beatrice", "to": "Hero", "kind": "cousin_of", "cousin_degree": 1, "cousin_removed": 0},
+    {"from": "Leonato", "to": "Beatrice", "kind": "custom", "custom_label": "uncle of", "reverse_label": "niece of"},
+    {"from": "Don Pedro", "to": "Don John", "kind": "sibling_of", "note": "Half-brothers; they have just been reconciled after a rebellion."},
+    {"from": "Benedick", "to": "Don Pedro", "kind": "works_for"},
+    {"from": "Claudio", "to": "Don Pedro", "kind": "works_for"},
+    {"from": "Benedick", "to": "Claudio", "kind": "friend_of"},
+    {"from": "Borachio", "to": "Don John", "kind": "works_for"},
+    {"from": "Conrade", "to": "Don John", "kind": "works_for"},
+    {"from": "Margaret", "to": "Hero", "kind": "works_for"},
+    {"from": "Ursula", "to": "Hero", "kind": "works_for"},
+    {"from": "Balthasar", "to": "Don Pedro", "kind": "works_for"},
+    {"from": "Verges", "to": "Dogberry", "kind": "works_for"},
+    {"from": "Beatrice", "to": "Benedick", "kind": "custom", "custom_label": "spars with", "reverse_label": "spars with", "note": "A \"merry war\" of wit, and an old history between them."},
+    {"from": "Don John", "to": "Claudio", "kind": "resents", "note": "Claudio won glory in putting down his rebellion."},
+    {"from": "Borachio", "to": "Margaret", "kind": "loves"},
+    {"from": "Claudio", "to": "Hero", "kind": "loves", "from_chapter": "Act I, Scene I"},
+    {"from": "Benedick", "to": "Beatrice", "kind": "loves", "from_chapter": "Act II, Scene III"},
+    {"from": "Beatrice", "to": "Benedick", "kind": "loves", "from_chapter": "Act III, Scene I"},
+    {"from": "Claudio", "to": "Hero", "kind": "partner_of", "from_chapter": "Act V, Scene IV"},
+    {"from": "Benedick", "to": "Beatrice", "kind": "partner_of", "from_chapter": "Act V, Scene IV"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [
+      {"title": "What the play is about", "body": "Soldiers back from war stay with the governor of Messina. Young Claudio falls for the governor's daughter Hero, while her cousin Beatrice and the soldier Benedick trade insults. Their friends trick the two sparring wits into love, and a villain's trick nearly destroys Hero."}
+    ]},
+    {"preset": "world", "entries": [
+      {"title": "Messina", "body": "A sunny Sicilian town and Leonato's house and garden, where a month of feasting, dancing and eavesdropping follows the war.", "tags": ["place"]},
+      {"title": "Noting", "body": "In Shakespeare's English \"nothing\" sounded like \"noting\": the whole plot turns on people overhearing and watching, and noting things wrongly.", "tags": ["language"]}
+    ]},
+    {"preset": "themes", "entries": [
+      {"title": "Love and wit", "body": "Beatrice and Benedick's quarrels hide love; Claudio and Hero's quiet courtship hides how little they know each other."},
+      {"title": "Honour and reputation", "body": "One false scene is enough to destroy a woman's good name in a moment; the play shows how quickly men believe it."}
+    ]},
+    {"preset": "sources", "entries": [
+      {"title": "Where the story comes from", "body": "The Hero and Claudio plot comes from a story by Matteo Bandello and an episode in Ariosto's Orlando Furioso. Beatrice, Benedick and Dogberry are Shakespeare's own. The play was written around 1598 and first printed in 1600."}
+    ]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "The soldiers return", "from_chapter": "", "description": "Don Pedro and his soldiers arrive at Leonato's house. Beatrice and Benedick spar at once. Claudio confesses he loves Hero, and Don Pedro offers to woo her for him at the masked dance."},
+    {"chapter": "Act I, Scene II", "title": "A misheard plan", "description": "Antonio tells Leonato, wrongly, that Don Pedro means to woo Hero for himself."},
+    {"chapter": "Act I, Scene III", "title": "Don John's malice", "description": "Don John learns from Borachio of the plan to win Hero for Claudio and resolves to spoil it."},
+    {"chapter": "Act II, Scene I", "title": "The masked dance", "description": "At the masked ball, Beatrice mocks Benedick to his face. Don John tells Claudio that Don Pedro is wooing Hero for himself, but Don Pedro brings Claudio the good news: Hero is his. Don Pedro then plans to make Beatrice and Benedick fall in love."},
+    {"chapter": "Act II, Scene II", "title": "Borachio's plan", "description": "Borachio proposes to make Hero seem unfaithful: Claudio and Don Pedro will see him at her window at night with Margaret dressed as Hero."},
+    {"chapter": "Act II, Scene III", "title": "Benedick is gulled", "description": "Benedick hides in the garden and overhears Don Pedro, Leonato and Claudio saying that Beatrice is dying of love for him. He decides to love her back."},
+    {"chapter": "Act III, Scene I", "title": "Beatrice is gulled", "description": "Hero and Ursula let Beatrice overhear them say that Benedick loves her. Beatrice resolves to return his love."},
+    {"chapter": "Act III, Scene II", "title": "Don John's accusation", "description": "Benedick's friends tease him about his new looks. Don John tells Claudio and Don Pedro that Hero is unfaithful and offers to show them proof that night."},
+    {"chapter": "Act III, Scene III", "title": "The watch", "description": "Dogberry instructs the bumbling night watch. They overhear Borachio boasting of the trick he has played, and arrest him and Conrade."},
+    {"chapter": "Act III, Scene IV", "title": "The wedding morning", "description": "Hero dresses for her wedding with Margaret and Beatrice, who has a cold and has clearly fallen in love."},
+    {"chapter": "Act III, Scene V", "title": "Dogberry tries to report", "description": "Dogberry and Verges try to tell Leonato about the arrest, but he is in too much of a hurry to listen."},
+    {"chapter": "Act IV, Scene I", "title": "The wedding", "description": "At the altar Claudio denounces Hero as unfaithful, and Don Pedro backs him. Hero faints. The friar suggests they announce she is dead. Alone with Beatrice, Benedick declares his love, and she asks him to kill Claudio."},
+    {"chapter": "Act IV, Scene II", "title": "The examination", "description": "Dogberry questions the prisoners comically, but the sexton gets the truth and goes to tell Leonato."},
+    {"chapter": "Act V, Scene I", "title": "The truth comes out", "description": "Leonato and Antonio confront Claudio and Don Pedro, and Benedick challenges Claudio. Then the watch bring Borachio, who confesses. Claudio, grief-stricken, agrees to Leonato's terms: to mourn Hero and marry her cousin, Antonio's daughter, instead."},
+    {"chapter": "Act V, Scene II", "title": "Benedick in love", "description": "Benedick tries to write love poems and trades affectionate barbs with Beatrice."},
+    {"chapter": "Act V, Scene III", "title": "At Hero's tomb", "description": "Claudio hangs a verse on Hero's tomb and mourns her through the night."},
+    {"chapter": "Act V, Scene IV", "title": "Two weddings", "description": "Claudio marries the veiled bride, who turns out to be Hero, alive. Benedick and Beatrice deny their love until their friends produce the love poems they have written, and they agree to marry. News comes that Don John has been caught."}
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "en-loves-labours-lost", "author": "William Shakespeare", "title": "Love's Labour's Lost",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "Ferdinand, King of Navarre", "speaker": ["King"], "role": "protagonist", "gender": "he",
+     "sheet": {"occupation": "King of Navarre", "wants": "To make his court a little academy, with three years of study, fasting and no women."}},
+    {"name": "Biron", "role": "protagonist", "gender": "he",
+     "sheet": {"also_known_as": "Berowne", "occupation": "A lord attending the King",
+               "personality": "The wittiest of the lords; he doubts the oath from the start but signs it anyway.",
+               "key_lines": "\"They are the books, the arts, the academes, / That show, contain and nourish all the world.\""}},
+    {"name": "Longaville", "role": "supporting", "gender": "he", "sheet": {"occupation": "A lord attending the King"}},
+    {"name": "Dumain", "role": "supporting", "gender": "he", "sheet": {"occupation": "A lord attending the King"}},
+    {"name": "The Princess of France", "speaker": ["Princess"], "role": "deuteragonist", "gender": "she",
+     "sheet": {"occupation": "Daughter of the King of France", "backstory": "Sent as an ambassador to settle a dispute over the province of Aquitaine."}},
+    {"name": "Rosaline", "role": "supporting", "gender": "she", "sheet": {"occupation": "A lady attending the Princess", "personality": "Dark-eyed and sharp-witted, Biron's match."}},
+    {"name": "Maria", "role": "minor", "gender": "she", "sheet": {"occupation": "A lady attending the Princess"}},
+    {"name": "Katharine", "role": "minor", "gender": "she", "sheet": {"occupation": "A lady attending the Princess"}},
+    {"name": "Boyet", "role": "supporting", "gender": "he", "sheet": {"occupation": "A lord attending the Princess", "personality": "A courtly gossip and go-between."}},
+    {"name": "Don Adriano de Armado", "speaker": ["Armado"], "role": "supporting", "gender": "he",
+     "sheet": {"occupation": "A fantastical Spaniard living at court", "personality": "Pompous, grand-worded and in love with the country girl Jaquenetta."}},
+    {"name": "Moth", "role": "minor", "gender": "he", "sheet": {"occupation": "Armado's page", "personality": "Small, quick and cheeky."}},
+    {"name": "Costard", "role": "supporting", "gender": "he", "sheet": {"occupation": "A country clown", "backstory": "Caught with Jaquenetta, breaking the King's new law."}},
+    {"name": "Jaquenetta", "role": "minor", "gender": "she", "sheet": {"occupation": "A country girl"}},
+    {"name": "Holofernes", "role": "minor", "gender": "he", "sheet": {"occupation": "A schoolmaster", "personality": "Fond of Latin and long words."}},
+    {"name": "Sir Nathaniel", "speaker": ["Nathaniel"], "role": "minor", "gender": "he", "sheet": {"occupation": "A curate"}},
+    {"name": "Dull", "role": "minor", "gender": "he", "sheet": {"occupation": "A constable"}},
+    {"name": "Mercade", "role": "minor", "gender": "he", "sheet": {"occupation": "A lord who brings news from France"}}
+  ],
+  "relationships": [
+    {"from": "Ferdinand, King of Navarre", "to": "The Princess of France", "kind": "loves"},
+    {"from": "Biron", "to": "Rosaline", "kind": "loves"},
+    {"from": "Longaville", "to": "Maria", "kind": "loves"},
+    {"from": "Dumain", "to": "Katharine", "kind": "loves"},
+    {"from": "Biron", "to": "Ferdinand, King of Navarre", "kind": "works_for"},
+    {"from": "Longaville", "to": "Ferdinand, King of Navarre", "kind": "works_for"},
+    {"from": "Dumain", "to": "Ferdinand, King of Navarre", "kind": "works_for"},
+    {"from": "Rosaline", "to": "The Princess of France", "kind": "works_for"},
+    {"from": "Maria", "to": "The Princess of France", "kind": "works_for"},
+    {"from": "Katharine", "to": "The Princess of France", "kind": "works_for"},
+    {"from": "Boyet", "to": "The Princess of France", "kind": "works_for"},
+    {"from": "Moth", "to": "Don Adriano de Armado", "kind": "works_for"},
+    {"from": "Don Adriano de Armado", "to": "Jaquenetta", "kind": "loves"},
+    {"from": "Costard", "to": "Jaquenetta", "kind": "custom", "custom_label": "courts", "reverse_label": "courted by"},
+    {"from": "Holofernes", "to": "Sir Nathaniel", "kind": "friend_of"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [{"title": "What the play is about", "body": "The King of Navarre and three lords swear to study for three years and avoid women. At once the Princess of France arrives with three ladies, and each man secretly falls in love. The ladies outwit them at every turn, and the play ends not with weddings but with a year's wait."}]},
+    {"preset": "world", "entries": [
+      {"title": "Navarre", "body": "A small kingdom whose court is to become 'a little academe'. The Princess and her ladies must camp in the park outside, since no woman may enter the court.", "tags": ["place"]},
+      {"title": "The oath", "body": "Three years of study, one meal a day, little sleep and no women within a mile of the court.", "tags": ["object"]},
+      {"title": "The Nine Worthies", "body": "A clumsy pageant of heroes staged by Armado, Holofernes, Nathaniel, Costard and Moth for the court.", "tags": ["event"]},
+      {"title": "The masque of Muscovites", "body": "The lords woo the ladies disguised as Russians; warned by Boyet, the ladies swap their love-tokens so each man courts the wrong woman.", "tags": ["event"]}]},
+    {"preset": "themes", "entries": [
+      {"title": "Words and wit", "body": "The play overflows with puns, sonnets and showy language, and it mocks those who love words more than life."},
+      {"title": "Vows", "body": "Oaths made lightly are broken lightly; the ladies demand a year's proof before they will believe new ones."}]},
+    {"preset": "sources", "entries": [{"title": "Where the story comes from", "body": "No single source is known; the lords share names with real nobles of Henri of Navarre's court. Written about 1594 to 1596; first printed in 1598."}]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "The oath", "from_chapter": "", "description": "The King and his lords swear to three years of study. Biron points out that the Princess of France is about to arrive. Costard is caught with Jaquenetta."},
+    {"chapter": "Act I, Scene II", "title": "Armado in love", "description": "Armado confesses to his page Moth that he loves Jaquenetta."},
+    {"chapter": "Act II", "title": "The Princess arrives", "description": "The Princess is kept outside in the park. The King and lords meet the ladies and are smitten."},
+    {"chapter": "Act III", "title": "Mixed-up letters", "description": "Armado and Biron each give Costard a love letter to deliver, one to Jaquenetta and one to Rosaline."},
+    {"chapter": "Act IV, Scene I", "title": "The wrong letter", "description": "Costard gives Armado's letter to the Princess, who reads it aloud for laughs."},
+    {"chapter": "Act IV, Scene III", "title": "Four forsworn", "description": "Hiding in turn, each lord overhears the next read a love poem. Biron mocks the others until his own letter is exposed; they agree to woo the ladies."},
+    {"chapter": "Act V, Scene II", "title": "Masques, Worthies and news", "description": "The ladies trick the disguised lords, the comic pageant of the Nine Worthies falls apart, and Mercade brings news that the King of France is dead. The ladies set the men a year of penance before they will marry; Jack hath not Jill."}
+  ]
+}
