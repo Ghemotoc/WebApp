@@ -168,3 +168,9 @@ Privacy notice 1.2 (Robert, 12 Dec 2026) adds: "Remind me next term" (a school e
 1. With a plain redirect and no provider script on our pages, are we a joint controller with Discord for the data sent when the member presses the Discord button (CJEU C-40/17 Fashion ID)?
 2. May members aged 13 to 15 use Discord sign-in, given that the sign-in rests on contract (GDPR art. 6(1)(b)) rather than consent, and Discord sets its own minimum age by country?
 3. For reader quotes, is asking only members at or over the country's consent age (GDPR art. 8) enough, or should quotes stay adults only?
+
+### Accepting the Terms at sign-up (12 Dec 2026)
+
+The Join page accepts the Terms with a line beside the button ("By joining you agree to the Terms"), with no tick-box, and records the accepted versions with a time. The parent or guardian step for members under their country's consent age also accepts the Terms for the child.
+
+1. Is click-to-accept without a tick-box enough under Romanian and Swedish contract law (and CJEU C-322/14 El Majdoub), and does a 13 to 17-year-old's acceptance hold, given that minors under 14 have no capacity and 14 to 17-year-olds only limited capacity in Romania (Civil Code art. 41 to 43), even where they are at or over the GDPR consent age?
