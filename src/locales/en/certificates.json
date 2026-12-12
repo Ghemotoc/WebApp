@@ -14,7 +14,7 @@
     "revoked": "Revoked",
     "checkLink": "Check a code",
     "signedOut": "Log in to see certificates.",
-    "logIn": "Get in",
+    "logIn": "Log in",
     "listLabel": "Certificates",
     "contestPlace": "{{productName}} contest",
     "code": "code {{code}}",

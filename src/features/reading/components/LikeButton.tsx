@@ -8,7 +8,7 @@
  * the count is part of the name. Board B02 (user story 2.2) shows it short, "Like · 64"; the name stays "Like this chapter
  * 64 likes", which starts with the visible word, so speech input matches (WCAG 2.5.3): "this
  * chapter" and "likes" are said but not shown, and the middot and the bare number are shown but
- * not said. Signed out, it is a "Get in to like" link with the count. A read-only account is told why it can't like. Nothing shows while the state loads.
+ * not said. Signed out, it is a "Log in to like" link with the count. A read-only account is told why it can't like. Nothing shows while the state loads.
  * Who uses it: ChapterEnd. What it calls: useChapterLike → like_chapter().
  */
 import { useTranslation } from 'react-i18next';

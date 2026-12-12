@@ -38,6 +38,7 @@ import { useAgeRules } from '../hooks/useAgeRules';
 import { useInviteAndMarket } from '../hooks/useInviteAndMarket';
 import type { useInviteCheck } from '../hooks/useInviteCheck';
 import { useSignUpForm } from '../hooks/useSignUpForm';
+import { isEarlyMemberOfferOpen } from '../lib/earlyMemberOffer';
 import type { SignUpMarket } from '../hooks/useSignUpMarket';
 import { rememberPathAfterSignUp } from '../lib/pathAfterSignUp';
 
@@ -120,11 +121,16 @@ function inviteGateReason(
  */
 function SignUpHeading(props: { joinsWaitlist: boolean }) {
   const { t } = useAuthTranslation();
+  // Board H01 (Robert, 2 Dec 2026): one line says what joining by 31 December brings, until then.
+  const showsEarlyOffer = !props.joinsWaitlist && isEarlyMemberOfferOpen(new Date());
   return (
     <div className="flex flex-col gap-2">
       <h2 id="sign-up-heading" className="m-0 type-title text-ink-heading">
         {t(props.joinsWaitlist ? 'signUp.waitlist.heading' : 'signUp.heading')}
       </h2>
+      {showsEarlyOffer && (
+        <p className="m-0 font-semibold text-ink">{t('signUp.earlyMemberOffer')}</p>
+      )}
       <p className="m-0 text-ink-muted">
         {t(props.joinsWaitlist ? 'signUp.waitlist.subheading' : 'signUp.subheading')}
       </p>

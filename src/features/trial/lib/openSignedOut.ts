@@ -4,7 +4,7 @@
  * it says get in").
  *
  * Who calls it: components/SignedOutGate.tsx.
- * Why these: the home page with "Get in"; signing in, signing up, invite links, the email
+ * Why these: the home page with "Log in"; signing in, signing up, invite links, the email
  * links' landing page and a new password, so a member can get in; the Legal centre, Contact us
  * and the public report form, the contact points the DSA asks to keep reachable (art. 11, 12
  * and 16), as the maintenance page and the computers-only gate keep them open; and the links a

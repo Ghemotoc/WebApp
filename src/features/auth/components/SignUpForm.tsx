@@ -5,11 +5,12 @@
  * instead"; the full date of birth (DOB-1, SignUpBirthDate, boards H01d and H01e); and
  * acceptance of the current terms with consent to the privacy notice. No country is asked: it comes
  * from the connection (AUD-2; Robert, 12 Dec 2026, Terms of use 1.1).
- * The username sits under the email, with the same live "is it free?" check as setup (Robert,
- * 25 Oct 2026: chosen with the password, so the account has a name from the start); the pen name
+ * The username comes after the password, as board H01 orders the card (AUDIT-2), with the same
+ * live "is it free?" check as setup (Robert, 25 Oct 2026: chosen with the password, so the account
+ * has a name from the start); the pen name
  * stays optional and comes in setup or Settings (S1-E2-04). When the person joins the waiting
  * list (no invite code), "write, read or both" and the news opt-in come before the terms
- * (WaitlistFields, WAITLIST-1); the email field is SignUpEmailField. Under "Create account", the
+ * (WaitlistFields, WAITLIST-1); the email field is SignUpEmailField. Under "Join free", the
  * Google, Apple and Microsoft buttons (SocialSignUp, S1-E2-09) show only while the social_login
  * flag is on.
  * What it calls: useSignUpForm (checks, the leaked-password check, Supabase Auth). Once the link
@@ -79,15 +80,6 @@ export function SignUpForm({ form, ageCheckCountries, isAgeCheckLive }: SignUpFo
       className="flex flex-col gap-4"
     >
       <SignUpEmailField form={form} />
-      <HandleField
-        id="sign-up-handle"
-        value={answers.handle}
-        onChange={(value) => setField('handle', value)}
-        currentHandle={null}
-        savedOutcome={(problems.handle as HandleOutcome | undefined) ?? null}
-        waitingDays={0}
-        hint={t('signUp.handleHint')}
-      />
       <PasswordFields
         method={answers.method}
         password={answers.password}
@@ -97,6 +89,15 @@ export function SignUpForm({ form, ageCheckCountries, isAgeCheckLive }: SignUpFo
         onMethodChange={(method) => setField('method', method)}
         onPasswordChange={(value) => setField('password', value)}
         onConfirmChange={(value) => setField('confirmPassword', value)}
+      />
+      <HandleField
+        id="sign-up-handle"
+        value={answers.handle}
+        onChange={(value) => setField('handle', value)}
+        currentHandle={null}
+        savedOutcome={(problems.handle as HandleOutcome | undefined) ?? null}
+        waitingDays={0}
+        hint={t('signUp.handleHint')}
       />
       <SignUpBirthDate
         form={form}

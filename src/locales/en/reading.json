@@ -101,7 +101,6 @@
     "showChapterRange": "Show chapters {{from}} to {{to}}",
     "lastChapterOut": "last chapter out {{date}}",
     "tagLink": "#{{tag}}",
-    "getInToSave": "Get in to follow, like or save",
     "writerHeading": "The writer",
     "writesOne": "Writes {{first}}",
     "writesTwo": "Writes {{first}} and {{second}}",
@@ -195,7 +194,7 @@
       "date": "{{date}}"
     },
     "backToStory": "Back to the story",
-    "signIn": "Get in",
+    "signIn": "Log in",
     "unavailableTitle": "This chapter isn’t available",
     "unavailableBody": "It may not be published, it may be rated for older readers, it may have been removed, or the link may be wrong.",
     "loadFailed": "We couldn’t load this chapter. Check your connection and try again.",
@@ -299,7 +298,7 @@
     "noPreviewTitle": "No preview for this story",
     "noPreviewBody_16_plus": "The writer rated it 16+. We don’t know the age of visitors who aren’t logged in, so they see the story’s details but none of the text.",
     "noPreviewBody_18_plus": "The writer rated it 18+. We don’t know the age of visitors who aren’t logged in, so they see the story’s details but none of the text.",
-    "noPreviewLogIn": "Get in to check if you can read it"
+    "noPreviewLogIn": "Log in to check if you can read it"
   },
   "linkPreview": {
     "byWriter": "by {{name}}",
@@ -317,7 +316,7 @@
     "likeWord": "Like",
     "likeRest": "this chapter",
     "liked": "Liked",
-    "logIn": "Get in to like",
+    "logIn": "Log in to like",
     "count_one": "{{count}} like",
     "count_few": "{{count}} likes",
     "count_other": "{{count}} likes",

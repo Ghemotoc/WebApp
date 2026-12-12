@@ -177,7 +177,7 @@
     "readOnly": "Until the check is done, you can read but not post.",
     "byYoti": "Age check by Yoti",
     "signedOut": "Log in to check age.",
-    "logIn": "Get in",
+    "logIn": "Log in",
     "loadFailed": "We couldn’t load your age check. Try again in a moment.",
     "nothingToDo": "There’s no age check to do right now.",
     "birthYearInSettings": "Year of birth is in Settings.",

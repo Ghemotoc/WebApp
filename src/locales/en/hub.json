@@ -3,7 +3,7 @@
     "documentTitle": "Writers’ hub · {{productName}}",
     "heading": "Everything for the next chapter.",
     "signedOut": "Log in to see contests, guides and writing tools.",
-    "logIn": "Get in",
+    "logIn": "Log in",
     "contests": {
       "closesToday": "Closes today",
       "closesIn_one": "Closes in {{count}} day",
