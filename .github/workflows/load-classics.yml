@@ -13,6 +13,10 @@
 # that is already there is found again and only missing chapters are added.
 # Rule: schema changes still go only through migrations (CLAUDE.md rule 3); this adds rows only,
 # through the same helpers the Staff › Classics screens use (S1-E11-16).
+# Mode "tags" (CLASSICS-TAGS, Robert, 12 Dec 2026) loads only the genres and tags in
+# content/classics/tags/classic-tags.jsonl onto the classics already live, through
+# scripts/classics/build-tags-sql.py and scripts/classics/tag-classic.sql. It never touches a
+# chapter, so the classics text stays word for word as the source.
 name: Load classics
 
 on:
@@ -22,8 +26,16 @@ on:
         description: 'Type LOAD to add the classics to the database in the CLASSICS_DATABASE_URL secret'
         required: true
         default: ''
+      mode:
+        description: 'What to load: texts (the classics themselves) or tags (only genres and tags on the classics already live; no text changes)'
+        required: true
+        type: choice
+        options:
+          - texts
+          - tags
+        default: texts
       pack:
-        description: 'Optional: load only some packs, by the word after works-, separated by spaces (for example: hidden nonfiction). Empty loads every pack'
+        description: 'Optional, texts mode only: load only some packs, by the word after works-, separated by spaces (for example: hidden nonfiction). Empty loads every pack'
         required: false
         default: ''
 
@@ -71,8 +83,15 @@ jobs:
       # path outside the folder); without any, every pack is.
       - name: Write the SQL parts
         env:
+          MODE: ${{ inputs.mode }}
           PACK: ${{ inputs.pack }}
         run: |
+          # Tags mode: the genres and tags only, checked against the vocabulary before any SQL is
+          # written (the script stops with a plain message at the first bad line).
+          if [ "$MODE" = "tags" ]; then
+            python3 scripts/classics/build-tags-sql.py "$RUNNER_TEMP/classics-sql"
+            exit 0
+          fi
           if [ -z "$PACK" ]; then
             python3 scripts/classics/build-load-sql.py "$RUNNER_TEMP/classics-sql"
             exit 0
@@ -115,4 +134,21 @@ jobs:
             from public.stories
             join public.classic_works on classic_works.story_id = stories.id
             where stories.first_published_at is not null and stories.deleted_at is null
+            group by stories.language_code order by stories.language_code;"
+
+      # Tags mode: print how many live classics now carry genres and tags.
+      - name: Show the classics with genres and tags
+        if: inputs.mode == 'tags'
+        env:
+          DATABASE_URL: ${{ secrets.CLASSICS_DATABASE_URL }}
+        run: |
+          psql "$DATABASE_URL" --no-psqlrc -c "
+            select stories.language_code as language, count(*) as live_classics,
+              count(*) filter (where cardinality(stories.genre_slugs) > 0) as with_genres,
+              count(*) filter (where exists (select 1 from public.story_tags
+                where story_tags.story_id = stories.id)) as with_tags
+            from public.stories
+            join public.classic_works on classic_works.story_id = stories.id
+            where stories.first_published_at is not null and stories.deleted_at is null
+              and stories.edition_of_story_id is null
             group by stories.language_code order by stories.language_code;"
