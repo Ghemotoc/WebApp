@@ -198,6 +198,8 @@ select results_eq(
        ('invites', 0::bigint),
        ('jobs', 0::bigint),
        ('join_prompt_promotions', 0::bigint),
+       -- A sketch kept from the home page is its writer's only (KEEPIT-1).
+       ('kept_sketches', 0::bigint),
        -- Landing pages: staff only; visitors read the live page through landing_page() (S1-E11-14).
        -- A reader's own Remind me requests (CONTESTS-13a2b).
        ('landing_page_reminders', 0::bigint),
