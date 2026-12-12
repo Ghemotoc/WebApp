@@ -111,6 +111,24 @@ test.describe('follows (S1-E6-05)', () => {
     await page.context().close();
   });
 
+  test('a visitor sees Add to library and Follow story as links to log in and back', async ({
+    browser,
+  }) => {
+    // Board B01 notes: visitors see "Log in to follow, like or save." (AUDIT-2).
+    const page = await openAs(browser, null, '/s/statia-meteo-seed01');
+    await expect(page.getByText('Log in to follow, like or save.')).toBeVisible();
+    const backHere = /\/sign-in\?next=%2Fs%2Fstatia-meteo-seed01$/;
+    await expect(page.getByRole('link', { name: 'Add to library' })).toHaveAttribute(
+      'href',
+      backHere,
+    );
+    await expect(page.getByRole('link', { name: 'Follow story' })).toHaveAttribute(
+      'href',
+      backHere,
+    );
+    await page.context().close();
+  });
+
   test('a visitor sees the count and a log-in link, never the list', async ({ browser }) => {
     const page = await openAs(browser, null, '/u/adult_writer');
     await expect(

@@ -159,7 +159,8 @@
     "classicFact": "Classic",
     "partsInLibraryFact_one": "{{have}} of {{count}} part",
     "partsInLibraryFact_few": "{{have}} of {{count}} parts",
-    "partsInLibraryFact_other": "{{have}} of {{count}} parts"
+    "partsInLibraryFact_other": "{{have}} of {{count}} parts",
+    "visitorPrompt": "Log in to follow, like or save."
   },
   "reader": {
     "documentTitle": "{{chapter}} · {{story}}",

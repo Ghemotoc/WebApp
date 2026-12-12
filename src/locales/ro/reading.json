@@ -159,7 +159,8 @@
     "classicFact": "Clasic",
     "partsInLibraryFact_one": "{{have}} din {{count}} parte",
     "partsInLibraryFact_few": "{{have}} din {{count}} părți",
-    "partsInLibraryFact_other": "{{have}} din {{count}} de părți"
+    "partsInLibraryFact_other": "{{have}} din {{count}} de părți",
+    "visitorPrompt": "Intră în cont ca să urmărești, să apreciezi sau să salvezi."
   },
   "reader": {
     "documentTitle": "{{chapter}} · {{story}}",
