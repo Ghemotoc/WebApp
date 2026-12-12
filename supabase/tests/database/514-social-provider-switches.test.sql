@@ -1,7 +1,7 @@
 -- Database tests for the per-provider sign-in switches (SOCIAL-1, migration …101057).
 -- What it proves: the three switches exist and are public, so the log-in and join pages read them
 -- signed out (policy feature_flags_select_public, allowed), while a private flag stays hidden
--- (denied); and the live migration left Microsoft and Apple off. Google and social_login are on
+-- (denied); and the live migration left Apple off. Google, Microsoft and social_login are on
 -- live; supabase/seed.sql turns them off again locally, so this test checks only what the seed
 -- doesn't touch.
 begin;
