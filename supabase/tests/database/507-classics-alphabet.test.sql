@@ -36,15 +36,18 @@ select is(public.check_chapter_text('Un şir'), 'Un șir', 'the one-argument che
 -- The seed persona "teacher" stands in for the classics account (as in 385-classic-editions).
 update public.settings set value = '"teacher"'::jsonb where key = 'classics_account_handle';
 insert into public.classic_authors (name, died_year) values ('Test author for CLASSICS-ALPHABET', 1900);
+-- The story is made first and its id kept, because a query can't see a row its own function call
+-- inserted (one snapshot per statement).
+create temporary table made_classic on commit drop as
+  select public.classic_upsert_story(
+    null,
+    jsonb_build_object('title', 'Şeyh Bedreddin Destanı', 'blurb', '', 'language_code', 'tr',
+      'rating', 'all_ages', 'content_note', '',
+      'author_id', (select classic_authors.id from public.classic_authors
+                    where classic_authors.name = 'Test author for CLASSICS-ALPHABET')),
+    (select categories.id from public.categories where categories.slug = 'fiction')) as story_id;
 select is(
-  (select stories.title from public.stories
-   where stories.id = public.classic_upsert_story(
-     null,
-     jsonb_build_object('title', 'Şeyh Bedreddin Destanı', 'blurb', '', 'language_code', 'tr',
-       'rating', 'all_ages', 'content_note', '',
-       'author_id', (select classic_authors.id from public.classic_authors
-                     where classic_authors.name = 'Test author for CLASSICS-ALPHABET')),
-     (select categories.id from public.categories where categories.slug = 'fiction'))),
+  (select stories.title from public.stories join made_classic on made_classic.story_id = stories.id),
   'Şeyh Bedreddin Destanı', 'a Turkish classic keeps ş in its title');
 
 -- Denied: a signed-in member can't call the new check (only saving functions and scripts do).
