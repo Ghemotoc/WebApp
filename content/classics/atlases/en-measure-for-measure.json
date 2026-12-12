@@ -1,0 +1,73 @@
+{
+  "id": "en-measure-for-measure", "author": "William Shakespeare", "title": "Measure for Measure",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "Duke Vincentio", "speaker": ["Duke"], "role": "protagonist", "gender": "he",
+     "sheet": {"also_known_as": "Friar Lodowick (his disguise)", "occupation": "Duke of Vienna",
+               "personality": "Watchful and secretive; he stages and steers events from behind a friar's hood.",
+               "arc": "Pretends to leave the city, watches his deputy in disguise and arranges every reversal of the last act."}},
+    {"name": "Isabella", "role": "protagonist", "gender": "she",
+     "sheet": {"occupation": "A novice about to enter a convent", "personality": "Passionate, eloquent and unbending in her faith.",
+               "key_lines": "\"O, it is excellent / To have a giant's strength; but it is tyrannous / To use it like a giant.\""}},
+    {"name": "Angelo", "speaker": ["Angelo", "Angelo+Escalus"], "role": "antagonist", "gender": "he",
+     "sheet": {"occupation": "The Duke's deputy", "personality": "Cold, strict and outwardly pure; temptation reveals him as a hypocrite.",
+               "backstory": "Broke off his engagement to Mariana when her dowry was lost."}},
+    {"name": "Claudio", "role": "supporting", "gender": "he", "sheet": {"occupation": "Isabella's brother", "backstory": "Condemned to death for getting his betrothed, Juliet, pregnant before marriage.", "key_lines": "\"Ay, but to die, and go we know not where.\""}},
+    {"name": "Juliet", "role": "minor", "gender": "she", "sheet": {"occupation": "Claudio's betrothed, pregnant with his child"}},
+    {"name": "Mariana", "role": "supporting", "gender": "she", "sheet": {"occupation": "Angelo's abandoned fiancée, living at a moated grange"}},
+    {"name": "Lucio", "role": "supporting", "gender": "he", "sheet": {"occupation": "A man about town", "personality": "Witty, slanderous and loyal to Claudio; he insults the 'friar' about the Duke to his face."}},
+    {"name": "Escalus", "role": "supporting", "gender": "he", "sheet": {"occupation": "An old, merciful lord who serves with Angelo"}},
+    {"name": "The Provost", "speaker": ["Provost"], "role": "minor", "gender": "he", "sheet": {"occupation": "Keeper of the prison", "personality": "Humane and helpful."}},
+    {"name": "Pompey", "role": "minor", "gender": "he", "sheet": {"occupation": "A tapster and pimp, later the hangman's assistant"}},
+    {"name": "Mistress Overdone", "role": "minor", "gender": "she", "sheet": {"occupation": "A brothel-keeper"}},
+    {"name": "Elbow", "role": "minor", "gender": "he", "sheet": {"occupation": "A muddle-headed constable"}},
+    {"name": "Abhorson", "role": "minor", "gender": "he", "sheet": {"occupation": "The executioner"}},
+    {"name": "Barnardine", "role": "minor", "gender": "he", "sheet": {"occupation": "A drunken prisoner who refuses to be executed today"}},
+    {"name": "Friar Peter", "role": "minor", "gender": "he", "sheet": {"occupation": "A friar who helps the Duke"}},
+    {"name": "Friar Thomas", "role": "minor", "gender": "he", "sheet": {"occupation": "Lends the Duke his habit"}},
+    {"name": "Froth", "role": "minor", "gender": "he", "sheet": {"occupation": "A foolish gentleman"}}
+  ],
+  "relationships": [
+    {"from": "Isabella", "to": "Claudio", "kind": "sibling_of"},
+    {"from": "Claudio", "to": "Juliet", "kind": "loves", "note": "Betrothed by private contract."},
+    {"from": "Angelo", "to": "Mariana", "kind": "custom", "custom_label": "abandoned", "reverse_label": "abandoned by"},
+    {"from": "Angelo", "to": "Mariana", "kind": "partner_of", "note": "Married by the Duke's order.", "from_chapter": "Act V"},
+    {"from": "Mariana", "to": "Angelo", "kind": "loves"},
+    {"from": "Angelo", "to": "Isabella", "kind": "custom", "custom_label": "tries to coerce", "reverse_label": "refuses", "from_chapter": "Act II, Scene IV"},
+    {"from": "Angelo", "to": "Duke Vincentio", "kind": "works_for"},
+    {"from": "Escalus", "to": "Duke Vincentio", "kind": "works_for"},
+    {"from": "The Provost", "to": "Duke Vincentio", "kind": "works_for"},
+    {"from": "Lucio", "to": "Claudio", "kind": "friend_of"},
+    {"from": "Lucio", "to": "Duke Vincentio", "kind": "custom", "custom_label": "slanders", "reverse_label": "slandered by"},
+    {"from": "Pompey", "to": "Mistress Overdone", "kind": "works_for"},
+    {"from": "Pompey", "to": "Abhorson", "kind": "works_for", "from_chapter": "Act IV, Scene II"},
+    {"from": "Duke Vincentio", "to": "Isabella", "kind": "custom", "custom_label": "proposes to", "reverse_label": "proposed to by", "from_chapter": "Act V"},
+    {"from": "Friar Peter", "to": "Duke Vincentio", "kind": "ally_of"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [{"title": "What the play is about", "body": "The Duke of Vienna hands power to the strict Angelo and disappears, only to watch in disguise. Angelo condemns Claudio to death for sex before marriage, then offers to spare him if Claudio's sister Isabella, a novice nun, will sleep with him."}]},
+    {"preset": "world", "entries": [
+      {"title": "Vienna", "body": "A city where old laws against vice have gone unenforced for years and brothels flourish.", "tags": ["place"]},
+      {"title": "The prison", "body": "Where much of the play takes place, among condemned men, gaolers and an executioner.", "tags": ["place"]},
+      {"title": "The moated grange", "body": "Mariana's lonely house, where she has waited for five years.", "tags": ["place"]},
+      {"title": "The bed trick and the head trick", "body": "Mariana takes Isabella's place in Angelo's bed; a dead pirate's head is sent in place of Claudio's.", "tags": ["event"]}]},
+    {"preset": "themes", "entries": [
+      {"title": "Justice and mercy", "body": "The title comes from the Sermon on the Mount: 'with what measure ye mete, it shall be measured to you again'."},
+      {"title": "Power and hypocrisy", "body": "Angelo, who seemed incorruptible, is corrupted the moment he holds power."},
+      {"title": "Sex and the law", "body": "Should the state control private desire? The play shows both licence and harshness failing."}]},
+    {"preset": "sources", "entries": [{"title": "Where the story comes from", "body": "Based on a story in Giraldi Cinthio's Hecatommithi and George Whetstone's play Promos and Cassandra (1578). Written about 1603 to 1604; first printed in 1623."}]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "Angelo in charge", "from_chapter": "", "description": "The Duke leaves Angelo to rule Vienna in his absence, with Escalus to help."},
+    {"chapter": "Act I, Scene II", "title": "Claudio arrested", "description": "Claudio is led to prison, condemned under an old law for getting Juliet pregnant. He sends Lucio to his sister."},
+    {"chapter": "Act I, Scene III", "title": "The Duke disguises himself", "description": "The Duke borrows a friar's habit to watch how Angelo governs."},
+    {"chapter": "Act I, Scene IV", "title": "Lucio fetches Isabella", "description": "Lucio finds Isabella at the convent and urges her to plead for her brother."},
+    {"chapter": "Act II, Scene II", "title": "Isabella pleads", "description": "Isabella argues for mercy; Angelo is stirred by her."},
+    {"chapter": "Act II, Scene IV", "title": "Angelo's bargain", "description": "Angelo offers Claudio's life for Isabella's body and says no one would believe her if she told."},
+    {"chapter": "Act III, Scene I", "title": "Claudio's fear", "description": "Claudio begs his sister to save him; she refuses in fury. The 'friar' proposes the bed trick with Mariana."},
+    {"chapter": "Act IV, Scene I", "title": "Mariana agrees", "description": "At the moated grange Mariana agrees to take Isabella's place."},
+    {"chapter": "Act IV, Scene II", "title": "Angelo breaks his word", "description": "Though he thinks Isabella has submitted, Angelo orders Claudio's execution anyway."},
+    {"chapter": "Act IV, Scene III", "title": "A different head", "description": "Barnardine refuses to die; the head of a pirate who died of fever is sent to Angelo instead. Isabella is told Claudio is dead."},
+    {"chapter": "Act V", "title": "The Duke returns", "description": "Isabella and Mariana accuse Angelo; the Duke unmasks himself. Angelo must marry Mariana and is spared at the women's pleading; Claudio is revealed alive; Lucio must marry the woman he wronged; and the Duke asks Isabella to marry him. She does not answer."}
+  ]
+}
