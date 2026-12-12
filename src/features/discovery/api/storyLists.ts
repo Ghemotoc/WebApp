@@ -29,6 +29,8 @@ export type ListKind =
   | 'following'
   | 'writer'
   | 'popular'
+  // AUDIT-2: the popular order, only stories people read (a score above 0); the home Trending shelf.
+  | 'trending'
   | 'rising'
   | 'classics'
   | 'search'
@@ -150,6 +152,7 @@ const readingLanguageKinds: ReadonlySet<ListKind> = new Set<ListKind>([
   'category',
   'tag',
   'popular',
+  'trending',
   'rising',
   'picked',
   'shared',

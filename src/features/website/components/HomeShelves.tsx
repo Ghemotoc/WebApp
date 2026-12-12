@@ -43,7 +43,9 @@ function shelfRequest(kind: ListRequest['kind'], categorySlug: string | null = n
 }
 
 /**
- * Trending this week, with the genre chips under it when asked for.
+ * Trending this week, with the genre chips under it when asked for. It lists only stories people
+ * are reading (the 'trending' list, AUDIT-2), so it never repeats the Completed shelf's unread
+ * classics; with none yet it says so instead of vanishing.
  *
  * @param props.withGenreChips - true on a member's Home (board A01), false on the landing
  * @returns the shelf
@@ -66,8 +68,8 @@ export function TrendingShelf({ withGenreChips = false }: { withGenreChips?: boo
     <DiscoverShelf
       anchorId="trending"
       title={t('website.trending')}
-      request={shelfRequest('popular', genre === allGenres ? null : genre)}
-      emptyNote={t('website.noTrending')}
+      request={shelfRequest('trending', genre === allGenres ? null : genre)}
+      emptyNote={t(genre === allGenres ? 'website.noTrendingYet' : 'website.noTrending')}
       toolbarPlacement="below"
       toolbar={
         showChips ? (
