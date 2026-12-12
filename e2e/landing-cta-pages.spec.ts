@@ -18,6 +18,7 @@
 import { expect, test } from './support/test';
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
+import { runSql } from './support/database';
 import { expectLookRules } from './support/lookCheck';
 import { expectNoDoodles } from './support/noDoodles';
 
@@ -55,7 +56,42 @@ const pages = [
   },
 ] as const;
 
+const classicAuthorName = 'Author CTA e2e';
+
+/** Removes this spec's classics, their chapters and their author. */
+function removeClassics() {
+  runSql(`delete from public.chapters where code like 'ctae2e%';
+    delete from public.stories where slug like 'cta-e2e-%';
+    delete from public.classic_authors where name = '${classicAuthorName}';`);
+}
+
+/**
+ * Two published English classics for all ages, each with a first chapter of real paragraphs, so
+ * the Read page's random first chapter has something to pick (the seed holds no classics; the
+ * home page's spec seeds its own the same way).
+ */
+function seedClassics() {
+  removeClassics();
+  runSql(`insert into public.classic_authors (name, died_year) values ('${classicAuthorName}', 1889);
+    insert into public.stories (user_id, slug, title, blurb, language_code, category_id,
+      completion_status, rating, first_published_at, last_chapter_published_at, classic_author_id)
+    select '00000000-0000-4000-8000-000000000001', 'cta-e2e-' || number, 'First chapter classic ' || number,
+      'x', 'en', (select id from public.categories where slug = 'fiction'), 'completed', 'all_ages',
+      now(), now(), (select id from public.classic_authors where name = '${classicAuthorName}')
+    from generate_series(1, 2) as number;
+    insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
+      word_count, status, published_title, published_body, published_word_count, first_published_at)
+    select id, user_id, 'ctae2e0' || right(slug, 1), 1, 'One', 'x', 40, 'published', 'One',
+      'Once upon a time there was a king who had three sons and a garden full of old apple trees, '
+        || 'and every autumn his apples ripened before all the others in the land.',
+      40, now()
+    from public.stories where slug like 'cta-e2e-%';`);
+}
+
 test.describe('landing pages for Write, Read, Together and Classes (LANDING-CTA)', () => {
+  test.beforeAll(seedClassics);
+  test.afterAll(removeClassics);
+
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(([key]) => localStorage.setItem(key, 'en'), [
       LANGUAGE_STORAGE_KEY,
