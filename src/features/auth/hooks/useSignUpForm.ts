@@ -8,10 +8,10 @@
  * 3. api/signUp.ts → Supabase Auth → the sign-up trigger, which checks everything again.
  * Before any of that, the age rules (src/lib/birthDate.ts, src/lib/age-rules.ts): a date of birth
  * that makes the person under 13, or under 18 while adults_only is on, or too young for the
- * country they chose (blocked under 16 in Australia, MARKETS-1), is refused; every answer is
+ * country of their connection (blocked under 16 in Australia, MARKETS-1), is refused; every answer is
  * cleared and nothing is sent ("We don't keep anything you typed", S1-E2-02). Since DOB-1 the age
  * is exact, from the full date of birth.
- * The country picker starts on the country of the connection; the person's own choice wins.
+ * The country is the connection's, never asked (AUD-2; Robert, 12 Dec 2026, Terms of use 1.1).
  * "Continue with Google" (or Apple or Microsoft, S1-E2-09) runs the same checks except the email
  * and password, then leaves for the provider (api/socialSignIn.ts); the return page finishes it.
  * What it returns: the answers and a setter per field, the problems to show (translation keys),
@@ -76,7 +76,7 @@ export interface SignUpRefusal {
 }
 
 /**
- * The draft with the country of the connection in place of a country not chosen yet.
+ * The draft with the country of the connection (the form has no country field since AUD-2).
  *
  * @param draft - the form's answers
  * @param hintCountry - the country of the connection, or null
@@ -90,7 +90,7 @@ export function withCountryHint(draft: SignUpDraft, hintCountry: string | null):
  * Whether joining from this country waits for the age check (DOB-1; as the database's
  * is_age_check_country_closed()).
  *
- * @param country - the chosen country, or null
+ * @param country - the connection's country, or null
  * @param context - the age-check countries and whether the check runs yet
  * @returns true when the country is on the list and the check isn't live
  */
@@ -124,7 +124,7 @@ function refusalBeforeSending(
     return { reason: ageOutcome, country, age: 13 };
   }
   if (ageOutcome !== 'ok') return null;
-  // The chosen country's own ages (MARKETS-1, S1-E2-22): blocked or under its minimum.
+  // The connection country's own ages (MARKETS-1, S1-E2-22): blocked or under its minimum.
   const rule = ruleFor(context.ageRules, country, answers.legalRegion);
   const outcome = ageRuleOutcome(rule, exactAgeOf(answers));
   if (rule === undefined || (outcome !== 'blocked' && outcome !== 'under_minimum')) return null;
@@ -300,8 +300,8 @@ function useDraftAnswers() {
  *
  * @param context - the invite, the legal versions and the language, or null while they load
  * @param isAdultsOnly - the adults_only flag (on in March)
- * @returns answers (with the country of the connection until one is chosen), setField, the age
- *   rule of the chosen country, all the rules, problems, ageOutcome, exactAge, submit, continueWith, isSending, failure,
+ * @returns answers (with the country of the connection (never asked, AUD-2)), setField, the age
+ *   rule of the connection's country, all the rules, problems, ageOutcome, exactAge, submit, continueWith, isSending, failure,
  *   refusal and sentTo
  */
 export function useSignUpForm(context: SignUpContext | null, isAdultsOnly: boolean) {
@@ -323,7 +323,7 @@ export function useSignUpForm(context: SignUpContext | null, isAdultsOnly: boole
    */
   async function checkThenSend(send: SendAnswers, onSent: () => void) {
     if (context === null || isSending) return;
-    // The age rules first, the chosen country's own ages included: a refusal clears every answer
+    // The age rules first, the connection country's own ages included: a refusal clears every answer
     // and sends nothing.
     const tooYoung = refusalBeforeSending(ageOutcome, answers, context);
     if (tooYoung !== null) {

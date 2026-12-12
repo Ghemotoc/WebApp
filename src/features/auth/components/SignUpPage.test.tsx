@@ -119,12 +119,34 @@ function fillForm() {
   fireEvent.change(screen.getByLabelText('Confirm password'), {
     target: { value: 'a long passphrase' },
   });
-  fireEvent.change(screen.getByLabelText('Country you live in'), { target: { value: 'RO' } });
   typeBirthDate('14', '3', '1990');
   fireEvent.click(screen.getByRole('checkbox'));
 }
 
+/**
+ * Makes /api/signup-context answer with this country, as Cloudflare would for the connection
+ * (AUD-2: the only place the country comes from).
+ *
+ * @param country - the two-letter code
+ */
+function connectionCountry(country: string) {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(
+      async () =>
+        new Response(JSON.stringify({ country, token: null, ipToken: null }), { status: 200 }),
+    ),
+  );
+}
+
+/** Waits until the form has asked /api/signup-context and read its answer. */
+async function connectionCountryKnown() {
+  await waitFor(() => expect(globalThis.fetch).toHaveBeenCalled());
+  await new Promise((resolve) => setTimeout(resolve, 0));
+}
+
 beforeEach(() => {
+  vi.unstubAllGlobals();
   vi.clearAllMocks();
   marchFlags();
   vi.mocked(useLegalVersions).mockImplementation(
@@ -242,8 +264,6 @@ describe('the sign-up form', () => {
       isAgeCheckLive: false,
     });
     expect(vi.mocked(signUp).mock.calls[0]?.[1]).toMatchObject({
-      country: 'RO',
-      legalRegion: '',
       birthDay: '14',
       birthMonth: '3',
       birthYear: '1990',
@@ -377,9 +397,10 @@ describe('the date of birth (DOB-1)', () => {
 
   it('with the date rules on, closes joining from the UK until the age check is live', async () => {
     minorsFlags(true);
+    connectionCountry('GB');
     openSignUp('/join/GOOD');
+    await connectionCountryKnown();
     fillForm();
-    fireEvent.change(screen.getByLabelText('Country you live in'), { target: { value: 'GB' } });
     fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
     expect(
       await screen.findByRole('heading', { name: 'Joining from the UK opens soon' }),
@@ -393,35 +414,25 @@ describe('the date of birth (DOB-1)', () => {
   });
 });
 
-describe('the country you live in (MARKETS-1)', () => {
+describe('the country, from the connection only (AUD-2)', () => {
   beforeEach(() => inviteAnswer('valid'));
 
-  it('asks for the country and sends nothing without one', async () => {
+  it('asks no country: the form has no country or province field', () => {
     openSignUp('/join/GOOD');
-    fillForm();
-    fireEvent.change(screen.getByLabelText('Country you live in'), { target: { value: '' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
-    expect(await screen.findByText('Choose the country you live in.')).toBeInTheDocument();
-    expect(signUp).not.toHaveBeenCalled();
-  });
-
-  it('asks for the province only where one has its own ages', () => {
-    openSignUp('/join/GOOD');
-    fireEvent.change(screen.getByLabelText('Country you live in'), { target: { value: 'RO' } });
+    expect(screen.queryByLabelText('Country you live in')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Province or state')).not.toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText('Country you live in'), { target: { value: 'CA' } });
-    expect(screen.getByLabelText('Province or state')).toBeInTheDocument();
   });
 
-  it('once minors may join, refuses a 14-year-old in Australia by name and sends nothing', async () => {
+  it('once minors may join, refuses a 14-year-old connecting from Australia by name and sends nothing', async () => {
     vi.mocked(useFeatureFlags).mockReturnValue({
       isOn: (key: string) => key === 'invite_only',
       isLoaded: true,
       hasFailed: false,
     });
+    connectionCountry('AU');
     openSignUp('/join/GOOD');
+    await connectionCountryKnown();
     fillForm();
-    fireEvent.change(screen.getByLabelText('Country you live in'), { target: { value: 'AU' } });
     bornYearsAgo(15);
     fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
     expect(await screen.findByText(/isn’t open to under-16s in Australia yet/)).toBeInTheDocument();
@@ -449,7 +460,6 @@ describe('SignUpPage with the waiting list (WAITLIST-1)', () => {
     fireEvent.change(screen.getByLabelText('Confirm password'), {
       target: { value: 'a long passphrase' },
     });
-    fireEvent.change(screen.getByLabelText('Country you live in'), { target: { value: 'RO' } });
     typeBirthDate('14', '3', '1990');
     fireEvent.click(screen.getByRole('checkbox', { name: /I agree to the/ }));
   }

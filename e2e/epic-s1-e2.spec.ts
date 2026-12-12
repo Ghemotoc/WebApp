@@ -5,9 +5,8 @@
  * It adds no feature: it walks the epic's main journeys across its March stories, in a real browser.
  * - Journey 1, an invited adult (S1-E14-01 × S1-E2-01 × S1-E2-02 × S1-E2-10 × S1-E2-04 × S1-E2-05):
  *   signs up from Romania with an invite code and a date of birth, confirms the email, chooses a
- *   username and pen name, logs out, logs back in through the log-in screen, sees the country "from
- *   your connection" and this device in Settings, resets the password by email and logs in with
- *   the new one.
+ *   username and pen name, logs out, logs back in through the log-in screen, sees this device in
+ *   Settings (never the country, AUD-2), resets the password by email and logs in with the new one.
  * - Journey 2, the personas the story names (S1-E2-05 × S1-E2-04): adult_writer, teen_17, kid_14_ok
  *   and kid_14_waiting log in through the log-in screen and see their own username in Settings.
  *   Their read-only state in March is proved in supabase/tests/database/091-epic-s1-e2.test.sql.
@@ -104,11 +103,11 @@ test.describe('epic S1-E2 journeys', () => {
       await expect(page.getByRole('banner').locator('a[href="/sign-in"]')).toBeVisible();
       await logInWithScreen(page, address, firstPassword);
 
-      // Settings: names, country and this device (S1-E2-04, S1-E2-10, S1-E2-05).
+      // Settings: names and this device (S1-E2-04, S1-E2-05); the country is never shown (AUD-2).
       await page.getByRole('button', { name: /^Account and settings/ }).click();
       await page.getByRole('link', { name: 'Settings' }).click();
       await expect(page.getByText(`Signed in as Epic Writer · @epic.${stamp}`)).toBeVisible();
-      await expect(page.getByText('Romania', { exact: true })).toBeVisible();
+      await expect(page.getByText('Romania', { exact: true })).toHaveCount(0);
       // The devices sit in the Account group (board J07; NEWLOOK-12a).
       await page
         .getByRole('navigation', { name: 'Settings sections' })

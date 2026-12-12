@@ -431,14 +431,13 @@ SignUpPage → useSignUpMarket                         src/features/auth/
   │     SIGNUP_CONTEXT_SECRET, 10 minutes); the IP address is never read or kept
   │  every country may sign up (MARKETS-3, 30 Nov 2026); only its age rule can refuse
   ▼
-signUp() sends signup_context = token, plus the country the person chose (MARKETS-1, below)
+signUp() sends signup_context = token, and no typed country (AUD-2; Robert, 12 Dec 2026)
   ▼
-handle_new_auth_user() → sign_up_country(data) (the person's choice) or
-  verified_signup_country(token) with Vault's signup_context_secret
+handle_new_auth_user() → verified_signup_country(token) with Vault's signup_context_secret
   → sign_up_market_outcome() (always ok in the invited test, Q6) → profiles.country_code
 ```
 
-Settings › Account shows it as "Country you live in", with "Change country" (`CountrySetting`, MARKETS-1).
+Nobody is asked for the country and no member page shows it (AUD-2; Robert, 12 Dec 2026, 05:21 UTC; Terms of use 1.1): it comes from the connection at sign-up, and staff correct it on request (`admin_set_member_detail()`, ADMIN-EDIT). Hiding where you are with a VPN is the member's own risk under the Terms.
 
 ## The age rules by country (MARKETS-1)
 
@@ -449,16 +448,13 @@ country_age_rules (public read; 57 seeded rows, "ZZ" = any other country)
   │  age_rule_for(country, region)   a region with its own law (Quebec) wins over its country
   │  age_rule_outcome(year, month, country, region) → ok | consent_needed | under_minimum | blocked
   ▼
-sign-up        CountryFields (starts on the connection's country; a province or state only where
-               one has its own row) → sign_up_data.country and legal_region
-               → create_profile_from_sign_up(): profiles.country_code, legal_region_code,
-                 country_chosen_at; too young there → no account (S1-E2-22)
+sign-up        no country field (AUD-2): the connection's country, from the signed token
+               → create_profile_from_sign_up(): profiles.country_code; too young there → no
+                 account (S1-E2-22). The form mirrors the rule with the same country to refuse early
 the gate       account_state() step 6 → needs_country_consent(): below the place's consent age,
                a parent's yes (S1-E2-03), after any consent_grace_until
-Settings       CountrySetting → CountryChangeForm → set_my_country(): the new rule is checked
-               first; a new need for consent starts 14 days' grace
-not asked      members are never asked where they live; the country from the connection at
-               sign-up stays until they change it in Settings (Robert, 8 Nov 2026)
+not asked      members are never asked where they live and can't change it themselves:
+               set_my_country() is closed to them (AUD-2); staff correct it on request
 staff          Staff › Settings › Age rules by country (AgeRulesSection, AgeRuleEditor)
                → admin_save_age_rule(rule, reason): audited with before and after values;
                start_consent_grace_for_rule() gives members newly asked for consent 14 days
