@@ -204,7 +204,22 @@ export async function handleNotification(
   if (result === null) return json({ stored: false }, 200);
   // Step 3: only the result, its date and its method are stored (criterion 5).
   const isStored = await storeResult(options, sessionId, result);
-  return isStored ? json({ stored: true }, 200) : json({ error: 'unavailable' }, 503);
+  if (!isStored) return json({ error: 'unavailable' }, 503);
+  // Step 4: once our copy is safe, the service deletes its own (Didit; Privacy notice 1.3). Only
+  // after storing, so a retry after a database outage can still fetch the result. A failed delete
+  // doesn't fail the notification: the service's own retention removes the session later.
+  await forgetAtService(service, sessionId);
+  return json({ stored: true }, 200);
+}
+
+/**
+ * Asks the service to delete a finished session, when it can. Never throws.
+ *
+ * @param sessionId - the session whose result was just stored
+ */
+async function forgetAtService(service: AgeCheckService, sessionId: string): Promise<void> {
+  if (service.forgetSession === undefined) return;
+  await service.forgetSession(sessionId).catch(() => false);
 }
 
 /**
