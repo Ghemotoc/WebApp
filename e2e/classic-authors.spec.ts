@@ -89,13 +89,16 @@ test.describe('classics show their real author (S1-E5-06)', () => {
     const title = page.getByRole('heading', { level: 1, name: 'Old lighthouse tales' });
     await expect(title).toBeVisible();
 
-    // A classic says Classic first in the facts line, never Completed (board B21); the labels
-    // give the year it was first published.
+    // A classic says Classic first in the facts line, never Completed (board B21); "About this
+    // work" gives the year it was first published and none of a writer's choices (AUDIT-2).
     const facts = page.getByRole('list', { name: 'About this story' });
     await expect(facts.getByText('Classic', { exact: true })).toBeVisible();
     await expect(facts.getByText('Completed', { exact: true })).toHaveCount(0);
-    const labels = page.getByRole('heading', { name: 'Labels from the writer' }).locator('..');
+    await expect(page.getByRole('heading', { name: 'Labels from the writer' })).toHaveCount(0);
+    const labels = page.getByRole('heading', { name: 'About this work' }).locator('..');
     await expect(labels.getByText('Completed', { exact: true })).toHaveCount(0);
+    await expect(labels.getByText('Fan fiction')).toHaveCount(0);
+    await expect(labels.getByText('AI use')).toHaveCount(0);
     await expect(labels.getByText('First published')).toBeVisible();
     await expect(labels.getByText('1888', { exact: true })).toBeVisible();
 

@@ -11,6 +11,8 @@
  * paused new comments, the Comments row says until when, in the reader's own local time (bundles
  * CALM-8 and CALM-8b). Under the list, "Content notes from the writer" with the writer's words,
  * when they left a note (S1-E3-06: readers see it before they open a chapter).
+ * A classic has no writer to choose labels (board B21 draws none), so its section is "About this
+ * work" without the Fan fiction, Parody and AI use rows (AUDIT-2, after-go-live audit 12 Dec 2026).
  * The board's "Quote cards" row waits for get_story_page() to send that setting (a follow-up).
  * Who uses it: StoryPage. What it calls: the pause helpers in lib/comment-pause.
  */
@@ -135,6 +137,24 @@ function commentsRows(story: StoryPageData, t: TFunction<'reading'>, language: s
 }
 
 /**
+ * The rows only a writer chooses: Fan fiction and Parody (before the rating), then AI use.
+ *
+ * @param labels - the story's labels
+ * @param t - the reading namespace's translate function
+ * @returns the three rows, in the board's order
+ */
+function writerChoiceRows(labels: StoryPageData['labels'], t: TFunction<'reading'>): LabelPair[] {
+  return [
+    { label: t('storyPage.fanFictionLabel'), value: fanFictionRowText(labels, t) },
+    {
+      label: t('storyPage.parodyLabel'),
+      value: labels.isParody ? t('storyPage.yes') : t('storyPage.no'),
+    },
+    { label: t('storyPage.aiLabel'), value: aiRowText(labels, t) },
+  ];
+}
+
+/**
  * Every row of the list, in the board's order, then the page's own rows.
  *
  * @param story - the story page's data
@@ -148,14 +168,13 @@ function labelRowsFor(
   language: string,
 ): LabelPair[] {
   const { labels } = story;
+  // AUDIT-2: a classic's author made none of the writer's choices, so those rows stay off.
+  const isClassic = story.writer.classicAuthor !== null;
+  const writerRows = isClassic ? [] : writerChoiceRows(labels, t);
   return [
-    { label: t('storyPage.fanFictionLabel'), value: fanFictionRowText(labels, t) },
-    {
-      label: t('storyPage.parodyLabel'),
-      value: labels.isParody ? t('storyPage.yes') : t('storyPage.no'),
-    },
+    ...writerRows.slice(0, 2),
     { label: t('storyPage.ratingLabel'), value: <RatingValue rating={labels.rating} t={t} /> },
-    { label: t('storyPage.aiLabel'), value: aiRowText(labels, t) },
+    ...writerRows.slice(2),
     {
       label: t('storyPage.languageLabel'),
       // S1-E3-01: any language of the world, named in the interface language by the browser.
@@ -203,7 +222,11 @@ export function StoryLabels({ story }: { story: StoryPageData }) {
   return (
     <section aria-labelledby="story-labels-heading" className="grid min-w-0 content-start gap-4">
       <h2 id="story-labels-heading" className="m-0 type-heading break-words text-ink-heading">
-        {t('storyPage.labelsHeading')}
+        {t(
+          story.writer.classicAuthor === null
+            ? 'storyPage.labelsHeading'
+            : 'storyPage.classicLabelsHeading',
+        )}
       </h2>
       <LabelGrid pairs={labelRowsFor(story, t, i18n.language)} />
       {story.labels.contentNote !== '' && (
