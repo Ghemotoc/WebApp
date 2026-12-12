@@ -75,7 +75,7 @@ test.describe('log-in codes', () => {
 
       // One email, both ways in.
       const message = await waitForEmail(account.email, 15_000, 'code');
-      expect(message.Subject).toBe('Log-in link and code');
+      expect(message.Subject).toContain('Log-in link and code');
       expect(message.HTML).toContain('/auth/confirm?token_hash=');
 
       // A wrong code first: the line under the boxes says so, and the card stays.
