@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.2, 12 December 2026. A lawyer reviews it before launch.**
+**Version 1.3, 12 December 2026. A lawyer reviews it before launch.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -174,7 +174,7 @@ Our staff. Only staff who need it for their job, and each look is logged. They r
 
 Companies that work for us. These companies handle data only on our instructions, under a contract that protects it (a data processing agreement):
 
-- Didit (age check). Didit processes the selfie or document to check your age, deletes the photo and document when the check is done, and keeps only what our contract with it allows.
+- Didit (age check), in the EU (Ireland). Didit processes the selfie or document to check your age and keeps only what our contract with it allows.
 - Arachnid Shield, run by the Canadian Centre for Child Protection (picture check against known child sexual abuse images). Pictures are checked in Canada.
 - Supabase (our database, sign-in and file storage), in the EU (Ireland).
 - Cloudflare (hosting for the website, through Cloudflare Pages), a US company covered by the EU–US Data Privacy Framework.
@@ -196,7 +196,7 @@ Advisers. Our lawyers and accountants, when they need it to advise us, under a d
 
 Data outside the EU. Most of your data stays in the EU. Arachnid Shield checks pictures in Canada, which the European Commission has decided protects data properly. Cloudflare is covered by the EU–US Data Privacy Framework. We only send data outside the EU where the European Commission has decided the country protects data properly, or under the Commission’s standard contract clauses. You can ask us for a copy of these safeguards at [privacy email].
 
-Age checks outside the EU. If Didit or one of its own suppliers handles age checks outside the EU, we name the countries here and use one of the safeguards above before the age check starts.
+Age checks outside the EU. Didit runs the age check in the EU (Ireland). A few of Didit’s own suppliers, for example for email and error reports, are in the United States. Where they handle personal data, Didit uses the EU–US Data Privacy Framework or the Commission’s standard contract clauses.
 
 Ads. We don’t use your data to choose ads, for anyone.
 
@@ -224,7 +224,7 @@ Age check
 
 - Your result, its method and its date: for as long as you have an account.
 - The temporary link between your account and your Didit session: deleted as soon as the result arrives.
-- At Didit: the photo and document are deleted when the check is done; the result is kept only as long as our contract with Didit allows.
+- At Didit: we delete the check, with its photo and document, as soon as we have the result, and Didit deletes anything left after 30 days at the latest.
 
 Parent or guardian consent
 
@@ -347,6 +347,7 @@ Every new script or stored item is checked before it goes live, so this list sta
 ## Drafting notes for the lawyer
 
 - Version 1.0 (10 December 2026): full date of birth instead of year of birth (Robert, 9 Dec 2026), with the reason given for minimisation (GDPR art. 5(1)(c)); Didit only in the UK, Australia and Brazil, its lines hidden until it is live and those countries stay closed until then (Robert, 10 Dec 2026); parent or guardian consent and the under-18 protections shown, because under-18s join from this release (Robert, 10 Dec 2026), with the consent age taken from the member's country (GDPR art. 8) instead of a fixed 16; existing members asked at their next sign-in; Cloudflare Workers AI named as processor for smart search, which stays off until this version is live. Proof of age (Robert, 11 Dec 2026): when an age check doesn't match the date of birth, the member sends proof of age through a support ticket; staff check it and the file is deleted at the decision, 30 days at most (GDPR art. 5(1)(c) and (e)); the old "never any ID document" promise is replaced. Certificates (Robert, 11 Dec 2026): pupils get certificates with their pen name or username only; a teacher may export class certificates with real names. Read here (DESIGN's reading, not Robert's words) as names typed by the teacher at export and never stored, which removes the 17 Oct 2026 exception that stored a pupil's real name for 30 days; if the names are ever stored or generated on our servers, this notice must say so (lawyer question). The whole, unredacted document is asked for (Robert, 11 Dec 2026) so staff can spot a fake; minimisation rests on looking only at the date of birth and authenticity, copying nothing else and deleting the file at the decision (lawyer question on national ID numbers). Update the record of processing, the retention schedule and the DPIA in the same release. Lawyer questions: docs/for-the-lawyer.md, "Terms and Community guidelines 1.0".
+- Version 1.3 (12 December 2026): the Didit age check goes live in the UK, Australia and Brazil (Robert, 12 Dec 2026, 11:58 UTC: no lawyer budget yet, so it goes live before the lawyer's answers, which stay on the list). The age_check lines are shown; Didit's region (AWS Ireland, eu-west-1, from Didit's DPA and data residency page) and its US sub-processors (Didit's sub-processor list, safeguards per section 8 of its DPA) are named; retention: we delete each Didit session through its API once the result arrives, with Didit's retention set to its 1-month minimum as a backstop (GDPR art. 5(1)(e)). Didit's DPA is Annex 2 of its Business Terms, accepted in the Didit console before didit_live goes on (art. 28).
 - Version 1.2 (12 December 2026, approved by Robert at 07:30 UTC): "Remind me next term" and reader quotes on consent (GDPR art. 6(1)(a)), quotes asked only of members at or over their country's consent age (art. 8); sign-in lines shown, now that Google sign-in and passkeys are live, with Discord added (Facebook dropped by Robert, 12 Dec 2026); passkeys and sign-in links and codes named. The music and video sentence moves to its own paragraph so it stays hidden while players are off. The teacher reminder and reader quote lines stay hidden (groups remind_next_term and reader_quotes) until those features are built; social_login_discord goes on with this version. Lawyer questions: docs/for-the-lawyer.md, "Privacy 1.2".
 
 - Version 0.3 (3 December 2026): invitation removed from "What you must give us" (open sign-up, 2 Dec 2026); free Pro (reason and end date, `profiles.pro_until` and `profiles.pro_reason`) added to account data on the contract basis, GDPR art. 6(1)(b); Didit replaces Yoti in the hidden age-check lines, with no claims about data location or retention until Didit's data processing agreement confirms them (GDPR art. 13(1)(e) and (f), art. 28, art. 44 to 46); the hidden ads line names Google AdSense in limited ads mode.
