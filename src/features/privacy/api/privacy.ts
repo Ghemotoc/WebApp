@@ -62,6 +62,11 @@ export interface PrivacySettings {
    * "Suggestions from my reading" (S1-E15-06): on for adults and off under 18 until chosen.
    */
   suggestsFromReading: boolean;
+  /**
+   * "Show me in Writing right now" (HERO-2): on for adults until chosen; always false under 18,
+   * where the switch isn't offered.
+   */
+  showsInWritingNow: boolean;
 }
 
 /** not_needed (16 and over), agreed, asked (email sent, no answer yet) or none. */
@@ -80,6 +85,7 @@ interface PrivacySettingsRow {
   shows_reader_level: boolean;
   checks_personal_details: boolean;
   suggests_from_reading: boolean;
+  shows_in_writing_now: boolean;
 }
 
 /**
@@ -105,6 +111,7 @@ export async function fetchPrivacySettings(client: AppSupabaseClient): Promise<P
     showsReaderLevel: row.shows_reader_level,
     checksPersonalDetails: row.checks_personal_details,
     suggestsFromReading: row.suggests_from_reading,
+    showsInWritingNow: row.shows_in_writing_now,
   };
 }
 
@@ -251,6 +258,21 @@ export async function saveSuggestsFromReading(
   });
   if (error !== null)
     throw new Error(`Could not save Suggestions from my reading: ${error.message}`);
+}
+
+/**
+ * Turns "Show me in Writing right now" on or off (HERO-2). Off takes the caller's face out of the
+ * home page's faces strip from the next time it is read.
+ *
+ * @throws Error with Supabase's message when the save is refused
+ */
+export async function saveShowsInWritingNow(
+  client: AppSupabaseClient,
+  shouldShow: boolean,
+): Promise<void> {
+  const { error } = await client.rpc('set_shows_in_writing_now', { should_show: shouldShow });
+  if (error !== null)
+    throw new Error(`Could not save Show me in Writing right now: ${error.message}`);
 }
 
 export async function saveChecksPersonalDetails(
