@@ -13,7 +13,7 @@ What it calls: the packs in content/classics/bulk-2026-11/ (read only) and load-
 An Atlas file holds: id, author, title, public_areas, characters [{name, speaker: [labels as the
 text writes them], role, gender, sheet {...}, from_chapter?}], relationships [{from, to, kind,
 note, from_chapter?, ...}], world [{preset, entries [{title, body, tags?, from_chapter?}]}] and
-events [{chapter, title, description}]. An event shows from its own chapter unless it says
+events [{chapter, date?, title, description}] ("date" is the line shown above it, the chapter title by default; plays whose live chapters are whole acts give the scene there). An event shows from its own chapter unless it says
 "from_chapter": "" (no guard); the first scene's events never need one.
 """
 import glob
@@ -119,6 +119,7 @@ def check_and_fill(atlas, work):
     for event in atlas.get("events", []):
         problems.need(event["chapter"] in titles, f"event chapter {event['chapter']!r} is not a chapter")
         problems.need(1 <= len(event["title"]) <= 200 and len(event.get("description", "")) <= 5000, f"event {event['title'][:40]}")
+        problems.need(len(event.get("date", "")) <= 80, f"event date too long {event.get('date')}")
         # Each event shows from its own scene, so the timeline grows as the reader reads.
         if "from_chapter" not in event:
             event["from_chapter"] = event["chapter"]

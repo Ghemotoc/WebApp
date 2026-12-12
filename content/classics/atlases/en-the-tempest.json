@@ -1,0 +1,77 @@
+{
+  "id": "en-the-tempest", "author": "William Shakespeare", "title": "The Tempest",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "Prospero", "role": "protagonist", "gender": "he", "sheet": {"also_known_as": "The rightful Duke of Milan", "occupation": "A magician", "origin": "Milan",
+       "personality": "Learned, commanding and quick to anger, with long-held grievances.",
+       "backstory": "Twelve years ago his brother Antonio, helped by the King of Naples, seized his dukedom and set him adrift at sea with his small daughter. They landed on an island, where he mastered magic from his books.",
+       "key_lines": "\"We are such stuff / As dreams are made on, and our little life / Is rounded with a sleep.\""}},
+    {"name": "Miranda", "role": "deuteragonist", "gender": "she", "sheet": {"origin": "Milan; raised on the island", "age_or_born": "Nearly fifteen", "personality": "Compassionate and wonder-struck; she has never seen any man but her father and Caliban.", "key_lines": "\"O brave new world, / That has such people in't!\""}},
+    {"name": "Ariel", "role": "supporting", "gender": "they", "sheet": {"species": "An airy spirit", "occupation": "Prospero's servant", "backstory": "Imprisoned in a pine tree by the witch Sycorax until Prospero freed it; it serves him in return for a promise of freedom.", "wants": "Freedom."}},
+    {"name": "Caliban", "role": "supporting", "gender": "he", "sheet": {"origin": "The island", "occupation": "Prospero's slave", "backstory": "Son of the witch Sycorax. He showed Prospero the island, and was enslaved after attacking Miranda.", "key_lines": "\"This island's mine, by Sycorax my mother, / Which thou takest from me\"; \"Be not afeard; the isle is full of noises.\""}},
+    {"name": "Ferdinand", "role": "supporting", "gender": "he", "sheet": {"occupation": "Prince of Naples, the king's son"}},
+    {"name": "Alonso", "role": "supporting", "gender": "he", "sheet": {"occupation": "King of Naples", "backstory": "Helped Antonio overthrow Prospero."}},
+    {"name": "Antonio", "role": "antagonist", "gender": "he", "sheet": {"occupation": "Duke of Milan by usurpation", "backstory": "Prospero's brother, who took his dukedom."}},
+    {"name": "Sebastian", "role": "minor", "gender": "he", "sheet": {"occupation": "Alonso's brother"}},
+    {"name": "Gonzalo", "role": "supporting", "gender": "he", "sheet": {"occupation": "An honest old counsellor of Naples", "backstory": "He gave Prospero food, clothes and his books when he was set adrift."}},
+    {"name": "Adrian", "role": "minor", "gender": "he", "sheet": {"occupation": "A lord of Naples"}},
+    {"name": "Francisco", "role": "minor", "gender": "he", "sheet": {"occupation": "A lord of Naples"}},
+    {"name": "Trinculo", "role": "minor", "gender": "he", "sheet": {"occupation": "Alonso's jester"}},
+    {"name": "Stephano", "role": "minor", "gender": "he", "sheet": {"occupation": "Alonso's drunken butler"}},
+    {"name": "The Boatswain", "speaker": ["Boatswain"], "role": "minor", "gender": "he", "sheet": {"occupation": "Boatswain of the king's ship"}},
+    {"name": "Sycorax", "role": "mentioned", "gender": "she", "sheet": {"species": "Witch", "life_status": "Dead before the play begins", "backstory": "Banished from Algiers to the island, where she gave birth to Caliban and imprisoned Ariel."}}
+  ],
+  "relationships": [
+    {"from": "Prospero", "to": "Miranda", "kind": "parent_of"},
+    {"from": "Prospero", "to": "Antonio", "kind": "sibling_of"},
+    {"from": "Alonso", "to": "Ferdinand", "kind": "parent_of"},
+    {"from": "Alonso", "to": "Sebastian", "kind": "sibling_of"},
+    {"from": "Sycorax", "to": "Caliban", "kind": "parent_of"},
+    {"from": "Antonio", "to": "Prospero", "kind": "enemy_of", "note": "Took his dukedom and set him adrift."},
+    {"from": "Alonso", "to": "Antonio", "kind": "ally_of", "note": "Helped him overthrow Prospero."},
+    {"from": "Ariel", "to": "Prospero", "kind": "works_for", "note": "Serves him in exchange for freedom."},
+    {"from": "Caliban", "to": "Prospero", "kind": "works_for", "note": "Enslaved; he hates his master."},
+    {"from": "Caliban", "to": "Prospero", "kind": "resents"},
+    {"from": "Gonzalo", "to": "Alonso", "kind": "works_for"},
+    {"from": "Trinculo", "to": "Alonso", "kind": "works_for"},
+    {"from": "Stephano", "to": "Alonso", "kind": "works_for"},
+    {"from": "Gonzalo", "to": "Prospero", "kind": "friend_of", "note": "Helped him when he was cast away."},
+    {"from": "Sycorax", "to": "Ariel", "kind": "custom", "custom_label": "imprisoned", "reverse_label": "imprisoned by"},
+    {"from": "Ferdinand", "to": "Miranda", "kind": "loves", "from_chapter": "Act I, Scene II"},
+    {"from": "Miranda", "to": "Ferdinand", "kind": "loves", "from_chapter": "Act I, Scene II"},
+    {"from": "Antonio", "to": "Sebastian", "kind": "ally_of", "note": "Plot together to kill Alonso so Sebastian can be king.", "from_chapter": "Act II, Scene I"},
+    {"from": "Caliban", "to": "Stephano", "kind": "custom", "custom_label": "worships", "reverse_label": "worshipped by", "note": "Takes the drunken butler for a god and plots with him to kill Prospero.", "from_chapter": "Act II, Scene II"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [
+      {"title": "What the play is about", "body": "Twelve years after his brother stole his dukedom, the magician Prospero raises a storm that wrecks his enemies' ship on his island. Over one afternoon he uses his spirit Ariel to scatter, test and torment them, brings his daughter together with the King of Naples's son, and finally chooses forgiveness over revenge."}
+    ]},
+    {"preset": "world", "entries": [
+      {"title": "The island", "body": "An island somewhere in the Mediterranean, between Tunis and Naples, full of strange sounds and spirits. Before Prospero came it belonged to Sycorax and her son Caliban.", "tags": ["place"]},
+      {"title": "Milan and Naples", "body": "The Italian states left behind: Milan, Prospero's stolen dukedom, and Naples, ruled by Alonso. The royal party was sailing home from a wedding in Tunis.", "tags": ["place"]},
+      {"title": "Time", "body": "The whole play happens in about four hours, roughly the time it takes to perform.", "tags": ["time"]}
+    ]},
+    {"preset": "magic", "entries": [
+      {"title": "Prospero's art", "body": "Prospero's power comes from his books, his staff and his magic robe. Through Ariel and lesser spirits he raises storms, casts sleep, makes music and shows visions. In the end he breaks his staff and drowns his book.", "tags": ["magic"]}
+    ]},
+    {"preset": "themes", "entries": [
+      {"title": "Forgiveness", "body": "\"The rarer action is / In virtue than in vengeance\": Prospero holds all his enemies in his power and lets them go."},
+      {"title": "Power and freedom", "body": "Ariel longs for freedom, Caliban calls the island his own, and nearly everyone plots to rule someone else."}
+    ]},
+    {"preset": "sources", "entries": [
+      {"title": "Where the story comes from", "body": "The story is Shakespeare's own invention, though reports of a 1609 shipwreck in Bermuda and Montaigne's essay \"Of Cannibals\" fed into it. Written around 1611, it was first printed as the opening play of the First Folio of 1623."}
+    ]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "The shipwreck", "from_chapter": "", "description": "A violent storm batters a ship carrying the King of Naples and his court. The sailors fight it while the nobles get in the way, and the ship seems to split."},
+    {"chapter": "Act I, Scene II", "title": "Prospero's story", "description": "Prospero tells Miranda how they came to the island and that he raised the storm; no one was hurt. Ariel reports the ship's passengers scattered across the island and is promised freedom soon. Caliban curses his master. Ariel's music leads Ferdinand to Miranda, and they fall in love at first sight; Prospero pretends to be harsh to test him."},
+    {"chapter": "Act II, Scene I", "title": "A plot against the king", "description": "Alonso mourns his son, believing him drowned, while Gonzalo tries to cheer him. When the others sleep, Antonio persuades Sebastian to kill Alonso and take his crown. Ariel wakes Gonzalo just in time."},
+    {"chapter": "Act II, Scene II", "title": "Caliban finds a god", "description": "Caliban hides under his cloak; the jester Trinculo crawls under it to escape the rain. The drunken butler Stephano finds them, and Caliban, tasting his wine, swears to serve him as a god."},
+    {"chapter": "Act III, Scene I", "title": "Ferdinand and Miranda", "description": "Ferdinand carries logs for Prospero; Miranda comes to help him and they promise to marry, while Prospero watches unseen, pleased."},
+    {"chapter": "Act III, Scene II", "title": "Plotting to kill Prospero", "description": "Caliban urges Stephano and Trinculo to kill Prospero while he sleeps and take the island and Miranda. The invisible Ariel stirs up quarrels between them and leads them off with music."},
+    {"chapter": "Act III, Scene III", "title": "The vanishing banquet", "description": "Spirits set a banquet before the weary nobles. As they reach for it, Ariel appears as a harpy, makes it vanish and accuses Alonso, Antonio and Sebastian of their crime against Prospero. They run off in desperation."},
+    {"chapter": "Act IV", "title": "The masque", "description": "Prospero gives Miranda to Ferdinand and has spirits perform a masque of goddesses blessing their marriage. Suddenly remembering Caliban's plot, he ends the show. Ariel lures the plotters with fine clothes, and spirits in the shape of hounds chase them away."},
+    {"chapter": "Act V", "title": "Forgiveness", "description": "Moved by Ariel's pity, Prospero chooses mercy. He abjures his magic, reveals himself to his enemies, forgives his brother and takes back his dukedom. Alonso finds Ferdinand alive and playing chess with Miranda. The ship is found safe, Ariel is set free, and all prepare to sail home."},
+    {"chapter": "Epilogue", "title": "Set me free", "description": "Prospero, his magic gone, asks the audience to release him with their applause."}
+  ]
+}

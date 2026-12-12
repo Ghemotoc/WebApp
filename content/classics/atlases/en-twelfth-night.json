@@ -1,0 +1,82 @@
+{
+  "id": "en-twelfth-night", "author": "William Shakespeare", "title": "Twelfth Night",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "Viola", "role": "protagonist", "gender": "she", "sheet": {"also_known_as": "Cesario, her disguise as a young man", "origin": "Messaline", "occupation": "Page to Duke Orsino, in disguise",
+       "personality": "Quick-witted, resourceful and loyal, hiding deep feeling behind her disguise.", "backstory": "Shipwrecked on the coast of Illyria, she believes her twin brother drowned.",
+       "key_lines": "\"I am not that I play\"; \"O time! thou must untangle this, not I; / It is too hard a knot for me to untie!\""}},
+    {"name": "Sebastian", "role": "supporting", "gender": "he", "sheet": {"origin": "Messaline", "backstory": "Viola's twin brother, rescued from the same shipwreck by Antonio; he believes Viola drowned."}},
+    {"name": "Orsino", "speaker": ["Duke"], "role": "supporting", "gender": "he", "sheet": {"also_known_as": "Duke Orsino", "occupation": "Duke of Illyria", "personality": "Romantic, moody and in love with being in love.", "key_lines": "\"If music be the food of love, play on.\""}},
+    {"name": "Olivia", "role": "supporting", "gender": "she", "sheet": {"occupation": "A rich countess", "backstory": "In mourning for her father and brother, she has sworn to see no man for seven years."}},
+    {"name": "Malvolio", "role": "antagonist", "gender": "he", "sheet": {"occupation": "Olivia's steward", "personality": "Puritanical, self-important and secretly ambitious.", "key_lines": "\"Some are born great, some achieve greatness, and some have greatness thrust upon 'em\" (from the letter); \"I'll be revenged on the whole pack of you.\""}},
+    {"name": "Sir Toby Belch", "speaker": ["Sir Toby"], "role": "supporting", "gender": "he", "sheet": {"occupation": "Olivia's uncle, living in her house", "personality": "A merry, drunken knight who loves late nights and jokes."}},
+    {"name": "Sir Andrew Aguecheek", "speaker": ["Sir Andrew"], "role": "minor", "gender": "he", "sheet": {"occupation": "A foolish knight", "wants": "To marry Olivia, encouraged by Sir Toby, who spends his money."}},
+    {"name": "Maria", "role": "supporting", "gender": "she", "sheet": {"occupation": "Olivia's gentlewoman", "personality": "Sharp and clever; she devises the trick on Malvolio."}},
+    {"name": "Feste", "speaker": ["Clown"], "role": "supporting", "gender": "he", "sheet": {"also_known_as": "The Clown", "occupation": "Olivia's fool and a singer", "personality": "Wise, witty and a little melancholy.", "key_lines": "\"Better a witty fool than a foolish wit.\""}},
+    {"name": "Fabian", "role": "minor", "gender": "he", "sheet": {"occupation": "A servant in Olivia's household"}},
+    {"name": "Antonio", "role": "minor", "gender": "he", "sheet": {"occupation": "A sea captain", "backstory": "Rescued Sebastian and is devoted to him, though he is a wanted man in Illyria."}},
+    {"name": "The Captain", "speaker": ["Captain"], "role": "minor", "gender": "he", "sheet": {"occupation": "Captain of Viola's wrecked ship"}},
+    {"name": "Valentine", "role": "minor", "gender": "he", "sheet": {"occupation": "Gentleman attending the Duke"}},
+    {"name": "Curio", "role": "minor", "gender": "he", "sheet": {"occupation": "Gentleman attending the Duke"}}
+  ],
+  "relationships": [
+    {"from": "Viola", "to": "Sebastian", "kind": "sibling_of", "note": "Twins, each believing the other drowned."},
+    {"from": "Sir Toby Belch", "to": "Olivia", "kind": "custom", "custom_label": "uncle of", "reverse_label": "niece of"},
+    {"from": "Orsino", "to": "Olivia", "kind": "loves", "note": "She refuses him."},
+    {"from": "Viola", "to": "Orsino", "kind": "works_for", "note": "As his page, Cesario."},
+    {"from": "Viola", "to": "Orsino", "kind": "loves", "from_chapter": "Act I, Scene IV"},
+    {"from": "Olivia", "to": "Viola", "kind": "loves", "note": "Falls for \"Cesario\".", "from_chapter": "Act I, Scene V"},
+    {"from": "Malvolio", "to": "Olivia", "kind": "works_for"},
+    {"from": "Maria", "to": "Olivia", "kind": "works_for"},
+    {"from": "Feste", "to": "Olivia", "kind": "works_for"},
+    {"from": "Fabian", "to": "Olivia", "kind": "works_for"},
+    {"from": "Valentine", "to": "Orsino", "kind": "works_for"},
+    {"from": "Curio", "to": "Orsino", "kind": "works_for"},
+    {"from": "Sir Toby Belch", "to": "Sir Andrew Aguecheek", "kind": "friend_of", "note": "Drinking companion, and spends his money."},
+    {"from": "Malvolio", "to": "Sir Toby Belch", "kind": "enemy_of"},
+    {"from": "Antonio", "to": "Sebastian", "kind": "loves", "note": "Rescued him and follows him into danger."},
+    {"from": "The Captain", "to": "Viola", "kind": "friend_of"},
+    {"from": "Malvolio", "to": "Olivia", "kind": "loves", "note": "Believes she loves him, thanks to a forged letter.", "from_chapter": "Act II, Scene V"},
+    {"from": "Olivia", "to": "Sebastian", "kind": "partner_of", "note": "Married, thinking he is Cesario.", "from_chapter": "Act IV, Scene III"},
+    {"from": "Sir Toby Belch", "to": "Maria", "kind": "partner_of", "from_chapter": "Act V"},
+    {"from": "Orsino", "to": "Viola", "kind": "loves", "from_chapter": "Act V"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [
+      {"title": "What the play is about", "body": "Shipwrecked in Illyria, Viola disguises herself as a young man and serves Duke Orsino, who sends her to woo the Countess Olivia. Olivia falls for the disguised Viola, Viola falls for Orsino, and when Viola's twin brother turns up alive the confusion grows, while Olivia's household plays a cruel trick on her steward Malvolio."}
+    ]},
+    {"preset": "world", "entries": [
+      {"title": "Illyria", "body": "A dreamlike coastal land on the Adriatic, ruled by Duke Orsino; a place of music, feasting and melancholy love.", "tags": ["place"]},
+      {"title": "Olivia's house", "body": "A household in mourning, where Sir Toby's late-night revels clash with Malvolio's strict rule.", "tags": ["place"]},
+      {"title": "Twelfth Night", "body": "The last night of the Christmas season, traditionally a time of festivity, disguise and turning the world upside down. The title hints at that holiday mood.", "tags": ["time"]}
+    ]},
+    {"preset": "themes", "entries": [
+      {"title": "Disguise and identity", "body": "A woman dressed as a man, twins mistaken for each other, a steward who dreams of being a count: the play plays with who people are and who they seem."},
+      {"title": "Love and longing", "body": "Almost everyone loves someone who cannot or will not love them back, at least for now."},
+      {"title": "Festivity and its cost", "body": "\"Dost thou think, because thou art virtuous, there shall be no more cakes and ale?\" The revellers win, but the treatment of Malvolio leaves a sour note."}
+    ]},
+    {"preset": "sources", "entries": [
+      {"title": "Where the story comes from", "body": "The twins plot goes back to the Italian comedy Gl'Ingannati (1531) and Barnabe Riche's story \"Of Apolonius and Silla\" (1581). The Malvolio plot is Shakespeare's own. The play was first performed around 1601 and first printed in the First Folio of 1623."}
+    ]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "\"If music be the food of love\"", "from_chapter": "", "description": "Duke Orsino languishes for love of the Countess Olivia, who is in mourning and refuses to see any man."},
+    {"chapter": "Act I, Scene II", "title": "Washed ashore", "description": "Viola, saved from a shipwreck, fears her twin brother drowned. She decides to disguise herself as a young man and serve Orsino."},
+    {"chapter": "Act I, Scene III", "title": "Sir Toby and Sir Andrew", "description": "Maria warns Sir Toby about his drinking. Sir Andrew, Toby's foolish friend, thinks of leaving, and Toby persuades him to stay and keep courting Olivia."},
+    {"chapter": "Act I, Scene IV", "title": "Cesario", "description": "Within three days \"Cesario\" has become Orsino's favourite, and he sends her to woo Olivia for him. Viola admits to herself she loves him."},
+    {"chapter": "Act I, Scene V", "title": "Olivia unveils", "description": "Feste jests with Olivia, and Malvolio sneers at him. Cesario insists on seeing Olivia, who unveils and is charmed. When Cesario leaves, Olivia sends Malvolio after her with a ring."},
+    {"chapter": "Act II, Scene I", "title": "Sebastian lives", "description": "Viola's twin Sebastian is alive, rescued by the sea captain Antonio. He sets off for Orsino's court, and Antonio, despite his enemies there, follows."},
+    {"chapter": "Act II, Scene II", "title": "The ring", "description": "Malvolio throws the ring at Viola, and she realises that Olivia has fallen in love with her disguise."},
+    {"chapter": "Act II, Scene III", "title": "Cakes and ale", "description": "Sir Toby, Sir Andrew and Feste carouse late at night. Malvolio comes to stop them and threatens Maria. Maria plans to forge a love letter from Olivia to fool him."},
+    {"chapter": "Act II, Scene IV", "title": "Patience on a monument", "description": "Orsino and Cesario talk of love; Viola tells him of a \"sister\" who never told her love. He sends her back to Olivia."},
+    {"chapter": "Act II, Scene V", "title": "The letter", "description": "Hidden in a box tree, the pranksters watch Malvolio find the letter and believe Olivia loves him. He resolves to wear yellow stockings, cross-gartered, and smile constantly, as it asks."},
+    {"chapter": "Act III, Scene I", "title": "Olivia declares herself", "description": "Viola trades wit with Feste, then meets Olivia, who openly declares her love. Viola says no woman will ever be mistress of her heart."},
+    {"chapter": "Act III, Scene II", "title": "A challenge", "description": "Sir Andrew, jealous of Cesario, is egged on by Sir Toby to challenge him to a duel."},
+    {"chapter": "Act III, Scene III", "title": "Antonio's purse", "description": "Antonio gives Sebastian his purse and goes to hide at an inn while Sebastian sees the town."},
+    {"chapter": "Act III, Scene IV", "title": "Yellow stockings and a duel", "description": "Malvolio appears cross-gartered and grinning, and Olivia thinks him mad; the pranksters lock him up. Sir Toby frightens Viola and Sir Andrew into a duel, which Antonio interrupts, mistaking Viola for Sebastian. Antonio is arrested and calls her ungrateful, and Viola starts to hope her brother lives."},
+    {"chapter": "Act IV, Scene I", "title": "Mistaken twin", "description": "Feste, Sir Andrew and Sir Toby mistake Sebastian for Cesario; he beats them back. Olivia arrives and takes him home, to his astonishment."},
+    {"chapter": "Act IV, Scene II", "title": "Malvolio in the dark", "description": "Feste, disguised as a curate, Sir Topas, torments the imprisoned Malvolio and tells him he is mad, then agrees to bring him pen and paper."},
+    {"chapter": "Act IV, Scene III", "title": "A sudden marriage", "description": "Sebastian, wondering at his luck, goes with Olivia to a priest to be married."},
+    {"chapter": "Act V", "title": "Untangling", "description": "Orsino comes to Olivia's house with Cesario. Olivia calls Cesario her husband, and Sir Andrew and Sir Toby arrive beaten by \"Cesario\". Then Sebastian appears and the twins are reunited. Orsino turns his love to Viola. Malvolio is released, learns of the trick, and storms off vowing revenge. Sir Toby has married Maria, and Feste ends with a song."}
+  ]
+}

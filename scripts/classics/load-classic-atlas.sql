@@ -93,7 +93,7 @@ begin
   for item in select value from jsonb_array_elements(coalesce(atlas -> 'events', '[]'::jsonb)) loop
     event_number := event_number + 1;
     insert into public.story_events (story_id, user_id, title, display_date, sort_value, description, show_from_chapter_id)
-    values (story.id, story.user_id, item ->> 'title', coalesce(item ->> 'chapter', ''), event_number,
+    values (story.id, story.user_id, item ->> 'title', coalesce(item ->> 'date', item ->> 'chapter', ''), event_number,
       coalesce(item ->> 'description', ''), pg_temp.atlas_chapter(story.id, item ->> 'from_chapter'));
   end loop;
   -- Step 8: open the areas readers may see. Ideas are never among them.
