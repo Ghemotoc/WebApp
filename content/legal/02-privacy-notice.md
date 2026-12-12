@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.0, 10 December 2026. A lawyer reviews it before launch.**
+**Version 1.1, 12 December 2026. A lawyer reviews it before launch.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -48,7 +48,7 @@ We collect as little as we can. Here is everything.
 What you give us:
 
 - Your account: email address, password (we store it in a scrambled form nobody can read, not even us), and your date of birth. We never ask for your legal name.
-- Pro, if you have it free: why you got it (an invitation link, or joining by 31 December 2026) and the date it ends. Nobody else on ghemotoc sees it.
+- Pro, if you have it free: why you got it (an invitation link, or joining by 31 January 2027) and the date it ends. Nobody else on ghemotoc sees it.
 - Your profile: username, pen name if you add one, bio if you add one, the drawn avatar you build (the choices you made, never a photo; nothing is uploaded), interface language, how the site looks to you (theme, light or night, seasonal themes on or off), the county or region you pick (optional) and the categories and tags you like.
 - Your birthday month, if you add one: the month only, never the day or the year. Only you see it, and we use it only to wish you a happy birthday month. You can remove it in Settings at any time.
 - What you make: stories, chapters, drafts, comments, forum posts, private messages, pictures and drawings. Also the ratings and labels you give your stories.
@@ -114,7 +114,7 @@ Security and stopping spam. Scrambled IP addresses, sign-in limits and spam limi
 
 Keeping the app working. The record of the app’s requests (above), to find and fix faults and to trace a problem you tell us about. Legal basis: our legitimate interest in an app that works.
 
-Your country. The country you live in sets the ages that apply to you: the age to join and the age below which a parent or guardian has to agree. Legal basis: our legal duty to apply the age rules where you live, and our legitimate interest.
+Your country. We don’t ask for it: we take it from where you are when you create your account, from your connection, never your exact location. It sets the ages that apply to you: the age to join and the age below which a parent or guardian has to agree. Legal basis: our legal duty to apply the age rules where you live, and our legitimate interest.
 
 Telling you when we open in your country. Before you have an account, you can leave your email address on the “We’re not open in your country yet” page. We send one email to confirm it and, once you’ve confirmed, one email on the day we open there. Legal basis: your consent, which you give by confirming the address and can take back at any time with the link in the email.
 
@@ -131,6 +131,8 @@ Counting what works. We count reads, finished chapters, sign-ups, active members
 Deleting accounts nobody uses. We also keep the last day you logged in or used the app, replaced each time. While nobody uses an account we email a reminder once a year, and every 3 months in the fifth year. If nobody uses it for 5 years, we email you that it closes in 30 days. On the day it closes we email a link for downloading a copy of your data, which works for 14 days after you log in; then the account is deleted, with everything in it, in the same way as when you delete it yourself. Logging in and using the site at any time before then keeps it; downloading the copy alone does not. The story archive. When an unused account is deleted, we keep its stories, chapters and Story Atlas (not pictures) in a private archive for 5 more years, so the writer can get them back. With them we keep what lets us recognise the writer: a scrambled form of the email address (a hash, never the address itself), the date of birth, the pen name and the username. Nobody reads the archive, our team included. A new account with the same confirmed email address gets the stories back by giving the date of birth and the pen name, the username or a story’s title; three wrong tries lock the form for a day. The archive is deleted after 5 years, when the stories are brought back, when you ask us to delete it, or if the company stops trading. Nothing is archived when you delete your account yourself. Legal basis for the archive: our legitimate interest, and the writer’s, in not losing their work (GDPR art. 6(1)(f)); you can object at any time. Legal basis: we keep personal data only as long as it is needed (GDPR art. 5(1)(e)).
 
 Suggestions from reading. When you finish a story, it can count, as a total with no names, towards "Stories like this": stories that 5 or more of the same readers finished. Discover then shows "Because you read" from the stories you finished. It is on for adults and off for anyone under 18, and you can turn it off or on in Settings › Privacy. Legal basis: our legitimate interest, and your choice for members under 18.
+
+Writing right now. If you’re 18 or over and your profile is open to everyone, your avatar can appear in the “writing right now” row on the home page if you’ve written in the last 7 days (saved or published a chapter). When nobody has, the row doesn’t show. Each face links to your profile. It never shows what you’re writing, and the number beside the row is a total. It is on for adults, never shown for anyone under 18, and you can turn it off at any time in Settings › Privacy (“Show me in Writing right now”). People you’ve blocked never see you there. We store nothing new for it apart from that choice. Legal basis: our legitimate interest in showing that real people write here, and you can object by turning it off.
 
 Where we rely on legitimate interest, you can object, as explained in “Your rights”.
 
@@ -158,7 +160,7 @@ What we never do. We don’t sell your data. We don’t use it to choose ads, fo
 
 **Full text**
 
-Other people on ghemotoc. What you publish is shown under your pen name or username to the readers your settings and ratings allow. The people you message see your messages. Space and class members see what you post in that space, and your teacher sees what you share with the class. Writers see their readers only as totals; below five readers they see “fewer than 5”. Nobody else sees your email address, your age, your date of birth or your age check result.
+Other people on ghemotoc. What you publish is shown under your pen name or username to the readers your settings and ratings allow. The people you message see your messages. Space and class members see what you post in that space, and your teacher sees what you share with the class. If you’re an adult and haven’t turned it off, visitors can see that you’re writing right now (section 3), never what you write. Writers see their readers only as totals; below five readers they see “fewer than 5”. Nobody else sees your email address, your age, your date of birth or your age check result.
 
 Our staff. Only staff who need it for their job, and each look is logged. They read private messages only when the messages are part of a report or the law requires it. During an age check by a person, the staff member handling it sees your date of birth and any proof of age you send. Nobody else on our team does, and each look is logged.
 

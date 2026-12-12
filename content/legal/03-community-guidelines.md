@@ -1,6 +1,6 @@
 # Community guidelines
 
-**Version 1.0, approved by Robert on 10 December 2026. A lawyer reviews it before launch.**
+**Version 1.1, 12 December 2026. A lawyer reviews it before launch.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -135,23 +135,23 @@ Report, don’t take matters into your own hands: don’t name, shame or pile on
 
 **In short**
 
-- We use the lightest step that fixes the problem.
-- The most serious harms close an account at once.
+- Breaking the rules can close an account straight away, without a warning.
+- Breaking the law or the safety rules always does.
+- For everything else we usually warn first: three strikes, then the account closes.
 - We always tell you why, and you can appeal.
 
 **Full text**
 
-We weigh how serious it is, whether it happened before, the harm it caused and whether it looks deliberate. Steps go from light to heavy:
+Closed at once. Sexual content involving a child, grooming, terrorist content, real threats, sharing intimate images, a false date of birth, hiding where you are when you join (for example with a VPN), getting round an age check, a parent’s or guardian’s consent or a ban, using someone else’s account or identity, and buying or selling accounts close the account straight away, with no warning. We may tell the police.
 
-1. No action, if the content is fine.
-1. A label, a note, a raised rating or limited visibility.
-1. Removing the content, or cutting out the exact part that breaks the rules.
-1. A warning.
-1. A limit for a while: for example no comments or messages.
-1. A suspension: you can sign in, read, appeal and download your data, but can’t post, comment or message.
-1. Closing the account. You may not open another one.
+Warnings first. For the rest of these guidelines we first try to understand what happened. We weigh how serious it is, whether it happened before, the harm it caused and whether it looks deliberate. If the content is fine, we do nothing. Otherwise we may add a label or a note, raise the rating, limit who sees it, or remove it or the exact part that breaks the rules. Each breach is also a strike, and a strike stays on the account for 12 months:
 
-Sexual content involving a child, grooming, terrorist content, sharing intimate images and real threats close the account straight away, and we may tell the police.
+1. First strike: a warning, and we explain what to change.
+1. Second strike: a warning and a limit for 7 days, for example no comments or messages.
+1. Third strike: a warning and a suspension for 30 days. You can still sign in, read, appeal and download your data, but can’t post, comment or message.
+1. After three strikes, the next breach closes the account. You may not open another one.
+
+A serious breach can skip steps.
 
 We always tell you what we did, why, and whether an automatic tool was involved. You can ask us to look again within six months; where possible a different moderator decides. The Terms (sections 8 and 9) and the Notice and action policy have every detail.
 
@@ -160,7 +160,7 @@ We always tell you what we did, why, and whether an automatic tool was involved.
 - Version 1.0 (10 December 2026) keeps every rule in version 0.3 and adds a values opening, a test for dark themes in fiction, what each rating allows, real-person fiction, AI-made content, platform manipulation, reporter anonymity and a step-by-step enforcement ladder. Ratings use the names Everyone, Young Adult and Adult (Robert, 3 Dec 2026); the age rules behind them don't change. The ratings are a list, not a table, because the Legal centre shows no tables.
 - No public text names a fixed joining age (Robert, 10 Dec 2026, 10:41 UTC): "Everyone" is for anyone old enough to join.
 - Section 6: reporter anonymity and anonymous child-safety reports (DSA art. 16); unfounded reports (DSA art. 23(2), good practice).
-- Section 7: the enforcement ladder follows DSA art. 14(4) proportionality; immediate closure for the most serious harms.
+- Section 7 (version 1.1, Robert, 12 Dec 2026): any breach may close an account at once; breaking the law or the safety and compliance rules always does; other guideline breaches get three strikes (warning; warning and 7-day limit; warning and 30-day suspension), each kept 12 months, then closure. The lawyer checks this against DSA art. 14(4) proportionality and art. 23.
 
 ### Notes from versions 0.1 to 0.3 (old section numbers)
 

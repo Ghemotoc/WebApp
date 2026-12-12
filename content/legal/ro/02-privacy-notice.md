@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.0, 10 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.1, 12 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -46,7 +46,7 @@ Colectăm cât de puțin putem. Iată tot.
 Ce ne dai tu:
 
 - Contul tău: adresa de email, parola (o păstrăm într-o formă amestecată pe care nu o poate citi nimeni, nici măcar noi) și data nașterii. Nu îți cerem niciodată numele legal.
-- Pro, dacă îl ai gratuit: de ce l-ai primit (un link de invitație sau înscrierea până pe 31 decembrie 2026) și data la care se termină. Nimeni altcineva de pe ghemotoc nu îl vede.
+- Pro, dacă îl ai gratuit: de ce l-ai primit (un link de invitație sau înscrierea până pe 31 ianuarie 2027) și data la care se termină. Nimeni altcineva de pe ghemotoc nu îl vede.
 - Profilul tău: numele de utilizator, pseudonimul dacă adaugi unul, descrierea dacă adaugi una, avatarul desenat pe care îl construiești (alegerile tale, niciodată o fotografie; nu se încarcă nimic), limba interfeței, cum arată site-ul pentru tine (tema, luminos sau noapte, temele de sezon pornite sau oprite), județul sau regiunea pe care o alegi (opțional) și categoriile și etichetele care îți plac.
 - Luna ta de naștere, dacă o adaugi: doar luna, niciodată ziua sau anul. Doar tu o vezi și o folosim doar ca să-ți urăm „La mulți ani” în luna ta. O poți șterge oricând din Setări.
 - Ce creezi: povești, capitole, ciorne, comentarii, postări pe forum, mesaje private, imagini și desene. Și clasificările și etichetele pe care le dai poveștilor tale.
@@ -112,7 +112,7 @@ Securitate și oprirea spamului. Adrese IP amestecate, limite la conectare și l
 
 Ca aplicația să funcționeze. Evidența cererilor aplicației (mai sus), ca să găsim și să reparăm defecte și să urmărim o problemă despre care ne spui. Temei legal: interesul nostru legitim de a avea o aplicație care funcționează.
 
-Țara ta. Țara în care locuiești stabilește vârstele care ți se aplică: vârsta de la care te poți înscrie și vârsta sub care trebuie să fie de acord un părinte sau tutore. Temei legal: obligația noastră legală de a aplica regulile de vârstă de acolo unde locuiești și interesul nostru legitim.
+Țara ta. Nu ți-o cerem: o luăm din locul în care ești când îți creezi contul, din conexiunea ta, niciodată locul tău exact. Ea stabilește vârstele care ți se aplică: vârsta de la care te poți înscrie și vârsta sub care trebuie să fie de acord un părinte sau tutore. Temei legal: obligația noastră legală de a aplica regulile de vârstă de acolo unde locuiești și interesul nostru legitim.
 
 Să-ți spunem când deschidem în țara ta. Înainte să ai un cont, îți poți lăsa adresa de email pe pagina „Încă nu suntem deschiși în țara ta”. Îți trimitem un email ca s-o confirmi și, după ce ai confirmat-o, un email în ziua în care deschidem acolo. Temei legal: acordul tău, pe care îl dai când confirmi adresa și pe care îl poți retrage oricând cu linkul din email.
 
@@ -129,6 +129,8 @@ Numărarea a ce funcționează. Numărăm citirile, capitolele terminate, înscr
 Ștergerea conturilor pe care nu le folosește nimeni. Mai păstrăm și ultima zi în care te-ai conectat sau ai folosit aplicația, înlocuită de fiecare dată. Cât timp nimeni nu folosește un cont, îți trimitem un e-mail de reamintire o dată pe an și la fiecare 3 luni în al cincilea an. Dacă nimeni nu îl folosește timp de 5 ani, îți scriem că se închide în 30 de zile. În ziua în care se închide îți trimitem un link pentru descărcarea unei copii a datelor, care funcționează 14 zile după ce te conectezi; apoi contul este șters, cu tot ce e în el, la fel ca atunci când îl ștergi tu. Dacă te conectezi și folosești site-ul oricând până atunci, contul rămâne; doar descărcarea copiei nu îl păstrează. Arhiva de povești. Când un cont nefolosit este șters, păstrăm poveștile, capitolele și Atlasul lor (nu și imaginile) într-o arhivă privată încă 5 ani, ca autorul să le poată primi înapoi. Împreună cu ele păstrăm ce ne ajută să recunoaștem autorul: o formă amestecată a adresei de email (un hash, niciodată adresa însăși), data nașterii, pseudonimul și numele de utilizator. Nimeni nu citește arhiva, nici echipa noastră. Un cont nou cu aceeași adresă de email confirmată primește poveștile înapoi dacă spune data nașterii și pseudonimul, numele de utilizator sau titlul unei povești; trei încercări greșite blochează formularul o zi. Arhiva este ștearsă după 5 ani, când poveștile sunt aduse înapoi, când ne ceri să o ștergem sau dacă firma își încetează activitatea. Nimic nu se arhivează când îți ștergi singur contul. Temei legal pentru arhivă: interesul nostru legitim, și al autorului, de a nu-i pierde munca (art. 6 alin. (1) lit. (f) din GDPR); te poți opune oricând. Temei legal: păstrăm datele personale doar cât e nevoie de ele (art. 5 alin. (1) lit. (e) din GDPR).
 
 Sugestii din lectură. Când termini o poveste, ea poate conta, ca total fără nume, pentru „Povești asemănătoare”: povești pe care le-au terminat 5 sau mai mulți dintre aceiași cititori. Descoperă îți arată apoi „Pentru că ai citit” din poveștile pe care le-ai terminat. Este pornită pentru adulți și oprită pentru cei sub 18 ani, iar o poți opri sau porni din Setări › Confidențialitate. Temei legal: interesul nostru legitim și alegerea ta pentru membrii sub 18 ani.
+
+Scriu acum. Dacă ai 18 ani sau mai mult și profilul tău e deschis tuturor, avatarul tău poate apărea în rândul „scriu acum” de pe prima pagină dacă ai scris în ultimele 7 zile (ai salvat sau ai publicat un capitol). Când nu a scris nimeni, rândul nu apare. Fiecare față duce la profilul tău. Nu arată niciodată ce scrii, iar numărul de lângă rând e un total. E pornit pentru adulți, nu apare niciodată pentru cei sub 18 ani și îl poți opri oricând din Setări › Confidențialitate („Arată-mă în Scriu acum”). Oamenii pe care i-ai blocat nu te văd niciodată acolo. Nu păstrăm nimic nou pentru asta, în afară de această alegere. Temei legal: interesul nostru legitim de a arăta că aici scriu oameni reali, și te poți opune oprindu-l.
 
 Acolo unde ne bazăm pe interesul legitim, te poți opune, cum explicăm în „Drepturile tale”.
 
@@ -156,7 +158,7 @@ Ce nu facem niciodată. Nu îți vindem datele. Nu le folosim ca să alegem recl
 
 **Text complet**
 
-Alți oameni de pe ghemotoc. Ce publici apare sub pseudonimul sau numele tău de utilizator pentru cititorii pe care îi permit setările și clasificările tale. Oamenii cărora le trimiți mesaje îți văd mesajele. Membrii spațiilor și ai claselor văd ce postezi în acel spațiu, iar profesorul tău vede ce împarți cu clasa. Scriitorii își văd cititorii doar ca totaluri; sub cinci cititori văd „mai puțin de 5”. Nimeni altcineva nu îți vede adresa de email, vârsta, data nașterii sau rezultatul verificării vârstei.
+Alți oameni de pe ghemotoc. Ce publici apare sub pseudonimul sau numele tău de utilizator pentru cititorii pe care îi permit setările și clasificările tale. Oamenii cărora le trimiți mesaje îți văd mesajele. Membrii spațiilor și ai claselor văd ce postezi în acel spațiu, iar profesorul tău vede ce împarți cu clasa. Dacă ești adult și nu ai oprit opțiunea, vizitatorii pot vedea că scrii acum (secțiunea 3), niciodată ce scrii. Scriitorii își văd cititorii doar ca totaluri; sub cinci cititori văd „mai puțin de 5”. Nimeni altcineva nu îți vede adresa de email, vârsta, data nașterii sau rezultatul verificării vârstei.
 
 Echipa noastră. Doar cei din echipă care au nevoie pentru munca lor, iar fiecare consultare este înregistrată. Citesc mesajele private doar când mesajele fac parte dintr-o raportare sau când legea o cere. În timpul unei verificări a vârstei făcute de un om, persoana din echipă care se ocupă de ea îți vede data nașterii și dovada vârstei pe care o trimiți. Nimeni altcineva din echipă nu o vede, iar fiecare consultare este înregistrată.
 

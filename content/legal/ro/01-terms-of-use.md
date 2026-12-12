@@ -1,6 +1,6 @@
 # Termeni de utilizare
 
-**Versiunea 1.0, aprobată de Robert pe 10 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.1, 12 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -44,6 +44,8 @@ Dacă citești ghemotoc fără cont, secțiunile 6, 7, 8 și 16 se aplică și �
 **Text complet**
 
 Vârsta. Vârsta minimă de înscriere depinde de țara în care locuiești. „Vârste pe țări”, sub acești termeni, arată fiecare regulă pe care o aplicăm. Dacă ești sub vârsta de înscriere, nu te poți înscrie; nu păstrăm nimic din ce ai scris și poți încerca din nou când ai vârsta potrivită.
+
+Țara ta. Nu te întrebăm în ce țară locuiești. O luăm din locul în care ești când îți creezi contul, din conexiunea ta, și aplicăm contului tău regulile acelei țări. Nu ascunde unde ești când îți creezi contul, de exemplu cu un VPN. Dacă o faci, regulile pe care le aplicăm pot să nu fie cele din țara în care locuiești, iar asta e responsabilitatea ta, nu a noastră. Dacă aflăm că ai folosit un VPN sau alt mod de a ascunde unde erai când ți-ai creat contul, îți putem închide contul. Trebuie să respecți în continuare regulile de vârstă din țara în care locuiești. Dacă te muți sau am greșit țara, spune-ne prin Contactează-ne.
 
 În afara Regatului Unit, Australiei și Braziliei, data nașterii este felul în care îți știm vârsta. Protecțiile pentru cei sub 18 ani din acești termeni și din Regulile comunității se aplică pornind de la data pe care o dai.
 
@@ -178,7 +180,8 @@ Fiecare încălcare confirmată a drepturilor de autor înseamnă o abatere. O a
 **Pe scurt**
 
 - Un om citește fiecare raportare. Cele mai grave vin primele.
-- Putem ascunde, limita sau eticheta un conținut, putem tăia o parte ilegală și putem avertiza, suspenda sau închide un cont.
+- Orice încălcare poate închide un cont imediat. Încălcarea legii sau a regulilor de siguranță îl închide mereu.
+- Pentru Regulile comunității de obicei avertizăm întâi: trei avertismente, apoi contul se închide.
 - Nu îți edităm niciodată cuvintele și afli mereu de ce.
 
 **Text complet**
@@ -195,7 +198,18 @@ Ce putem face. Dacă ceva încalcă legea, acești termeni sau Regulile comunit�
 - să adăugăm o notă la o poveste despre care am confirmat că e copiată sau s-o ștergem;
 - să te avertizăm, să-ți limităm o vreme ce poți face, să-ți suspendăm contul sau să-l închidem.
 
-Cum alegem. Alegem pasul cel mai ușor care rezolvă problema. Cântărim cât de grav e, dacă s-a mai întâmplat, răul pe care l-a făcut sau l-ar putea face și dacă pare intenționat. O primă greșeală mică primește de obicei un avertisment, iar înainte să limităm sau să închidem un cont îți spunem ce e greșit și îți dăm ocazia să repari, în afară de cazul în care încălcarea e gravă, răul e urgent sau legea ne oprește. Răul făcut unui copil, conținutul terorist, amenințările cu violență sau distribuirea imaginilor intime ale cuiva închid un cont pe loc.
+Cum alegem. Dacă încalci acești termeni sau Regulile comunității, contul tău poate fi închis imediat, fără un avertisment înainte. Ce facem de obicei depinde de tipul regulii încălcate.
+
+Închis pe loc. Dacă încalci legea sau regulile care țin ghemotoc legal și sigur, închidem contul imediat, fără avertisment. Asta înseamnă: răul făcut unui copil sau grooming-ul, conținutul terorist, amenințările reale cu violență, distribuirea imaginilor intime ale cuiva, o dată a nașterii falsă, ascunderea locului în care ești când te înscrii (de exemplu cu un VPN), ocolirea unei verificări a vârstei, a acordului unui părinte sau tutore ori a unei interdicții, folosirea contului sau a identității altcuiva și cumpărarea sau vânzarea de conturi. Putem anunța și poliția.
+
+Întâi avertismente. Pentru Regulile comunității (cum ne purtăm unii cu alții, clasificări și etichete, spam și joc corect), încercăm întâi să înțelegem ce s-a întâmplat și de obicei mergem pas cu pas. Fiecare pas e un avertisment care rămâne pe cont 12 luni:
+
+1. Primul avertisment: îți explicăm ce să schimbi.
+1. Al doilea avertisment: și o limită de 7 zile, de exemplu fără comentarii sau mesaje.
+1. Al treilea avertisment: și o suspendare de 30 de zile.
+1. După trei avertismente, următoarea încălcare închide contul.
+
+O încălcare gravă poate sări peste pași.
 
 Ce nu facem niciodată. Echipa noastră nu îți editează niciodată cuvintele, nici dacă ne ceri. Nu îți scriem niciodată un titlu nou.
 
@@ -254,9 +268,9 @@ Azi nu există reclame sau conținut sponsorizat pe ghemotoc. Dacă adăugăm re
 
 **Text complet**
 
-Dacă te-ai înscris printr-un link de invitație, primești Pro gratuit 24 de luni din ziua în care te-ai înscris. Dacă te înscrii până la 31 decembrie 2026 (ora României), primești Pro gratuit 12 luni. Dacă se aplică amândouă, primești perioada mai lungă. Pro gratuit nu costă nimic, nu îți cerem niciodată cardul și nu devine niciodată de la sine un plan plătit: când se termină, contul tău revine la planul gratuit, în afară de cazul în care alegi tu un plan plătit. Arătăm pe ghemotoc ce include Pro și îți spunem cu cel puțin 30 de zile înainte să se termine Pro gratuit.
+Dacă te-ai înscris printr-un link de invitație, primești Pro gratuit 24 de luni din ziua în care te-ai înscris. Dacă te înscrii până la 31 ianuarie 2027 (ora României), primești Pro gratuit 12 luni. Dacă se aplică amândouă, primești perioada mai lungă. Pro gratuit nu costă nimic, nu îți cerem niciodată cardul și nu devine niciodată de la sine un plan plătit: când se termină, contul tău revine la planul gratuit, în afară de cazul în care alegi tu un plan plătit. Arătăm pe ghemotoc ce include Pro și îți spunem cu cel puțin 30 de zile înainte să se termine Pro gratuit.
 
-Azi nu primim plăți. Înainte să primim, adăugăm termenii pentru planurile plătite, inclusiv dreptul tău de a renunța în 14 zile acolo unde legea ți-l dă, și îți spunem întâi.
+Azi nu primim plăți. Până atunci, fiecare membru primește gratuit toate funcțiile Premium, așa cum e descris Premium pe ghemotoc la acel moment. Înainte să primim plăți, adăugăm termenii pentru planurile plătite, inclusiv dreptul tău de a renunța în 14 zile acolo unde legea ți-l dă, și îți spunem întâi.
 
 ## 13. Alte servicii și linkuri
 
@@ -282,7 +296,7 @@ Acești termeni există în română și engleză și ambele versiuni au aceeaș
 **Pe scurt**
 
 - Îți poți șterge contul oricând și ai 14 zile să te răzgândești.
-- Putem suspenda sau închide un cont care încalcă regulile grav sau în mod repetat și îți spunem de ce.
+- Putem suspenda sau închide un cont care încalcă regulile (secțiunea 8) și îți spunem de ce.
 - Conturile nefolosite se închid după 5 ani.
 
 **Text complet**

@@ -147,3 +147,16 @@ When an age check doesn't match the date of birth, or staff have good reason to 
 3. For the UK (Online Safety Act) and Australia, does a manual document check by our staff count as "highly effective" age assurance, or must the fallback also go through a certified provider?
 4. Robert (11 Dec 2026) asks for the whole, unredacted document so staff can spot a fake. Is that proportionate under GDPR art. 5(1)(c) when only the date of birth is needed, given the national ID numbers on such documents (Romanian CNP, Law 190/2018 art. 4; Swedish personnummer) and the 30-day maximum before deletion? Would asking members to cover the ID number only be safer?
 5. Class certificates with real names (Robert, 11 Dec 2026): pupils' certificates show the pen name or username; only the teacher can export them with real names. The teacher types the names in the browser and saves the sheets through the browser's own "Save as PDF"; no name reaches our servers (WEB builder, CERT-1). Please confirm ghemotoc is then neither controller nor processor for those names, and say whether the school agreement should still mention it.
+
+### Writing right now on the home page (12 Dec 2026)
+
+Robert (4 Dec 2026, 21:11 UTC) wants the home page to show the faces of adults who are writing right now, each linked to their profile, on by default from 18 with a switch to turn it off. Privacy notice 1.1 names legitimate interest (GDPR art. 6(1)(f)) with the switch as the way to object (art. 21), because consent can't be on by default (art. 4(11), art. 7; CJEU C-673/17 Planet49). Under-18s are never shown; only adults whose profile is open to everyone; blocks respected; nothing new stored except the choice.
+
+1. Does legitimate interest hold for showing that a named adult is active right now, or does the balancing test (art. 6(1)(f), EDPB Guidelines 1/2024) call for opt-in consent?
+2. The same question for "Suggest me and my stories to other people" in Privacy 1.0, which starts on for adults but names consent as its basis: should it move to legitimate interest with the switch as the objection, or start off?
+
+### Strikes and closing accounts at once (12 Dec 2026)
+
+Terms and Community guidelines 1.1 (Robert, 12 Dec 2026): any breach may close an account straight away. Breaking the law or the safety and compliance rules (including a false date of birth, hiding one's location with a VPN at sign-up, or getting round an age check, consent or a ban) always closes it. Other guideline breaches get three strikes kept for 12 months (warning; warning and 7-day limit; warning and 30-day suspension), then closure.
+
+1. Is immediate closure, without a warning, proportionate under DSA art. 14(4) and art. 23 for a false date of birth or a VPN at sign-up, and is "any breach may close an account" fair under the Unfair Contract Terms Directive (93/13/EEC) and Swedish consumer law?

@@ -1,6 +1,6 @@
 # Terms of use
 
-**Version 1.0, approved by Robert on 10 December 2026. A lawyer reviews it before launch.**
+**Version 1.1, 12 December 2026. A lawyer reviews it before launch.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -46,6 +46,8 @@ If you read ghemotoc without an account, sections 6, 7, 8 and 16 apply to you to
 **Full text**
 
 Age. The minimum age to join depends on the country you live in. “Ages by country”, under these terms, lists every rule we apply. If you’re below the age to join, you can’t sign up; we keep nothing you typed, and you can try again once you’re old enough.
+
+Your country. We don’t ask which country you live in. We take it from where you are when you create your account, from your connection, and apply that country’s rules to your account. Don’t hide where you are when you create your account, for example with a VPN. If you do, the rules we apply may not be the ones where you live, and that is your responsibility, not ours. If we find that you used a VPN or another way of hiding where you were when you created your account, we may close your account. You must still follow the age rules of the country you live in. If you move or we got your country wrong, tell us through Contact us.
 
 Outside the UK, Australia and Brazil, your date of birth is how we know your age. The protections for under-18s in these terms and the Community guidelines apply from the date you give.
 
@@ -180,7 +182,8 @@ Each confirmed copyright breach is a strike. A strike lasts 12 months. An accoun
 **In short**
 
 - A person reads every report. The most serious come first.
-- We may hide, limit or label content, remove an unlawful part, warn, suspend or close an account.
+- Any breach can close an account straight away. Breaking the law or the safety rules always does.
+- For the Community guidelines we usually warn first: three strikes, then the account closes.
 - We never edit your words, and you always hear why.
 
 **Full text**
@@ -197,7 +200,18 @@ What we may do. If something breaks the law, these terms or the Community guidel
 - add a note to a story we confirmed was copied, or remove it;
 - warn you, limit what you can do for a while, suspend your account or close it.
 
-How we choose. We pick the lightest step that fixes the problem. We weigh how serious it is, whether it happened before, the harm it caused or could cause, and whether it looks deliberate. A first, minor slip usually gets a warning, and before we limit or close an account we tell you what’s wrong and give you a chance to fix it, unless the breach is serious, the harm is urgent or the law stops us. Harm to a child, terrorist content, threats of violence or sharing someone’s intimate images close an account at once.
+How we choose. Breaking these terms or the Community guidelines can get your account closed straight away, without a warning first. What we usually do depends on the kind of rule you broke.
+
+Closed at once. If you break the law, or the rules that keep ghemotoc lawful and safe, we close the account straight away, with no warning. This covers: harm to a child or grooming, terrorist content, real threats of violence, sharing someone’s intimate images, giving a false date of birth, hiding where you are when you join (for example with a VPN), getting round an age check, a parent’s or guardian’s consent or a ban, using someone else’s account or identity, and buying or selling accounts. We may also tell the police.
+
+Warnings first. For the Community guidelines (how we treat each other, ratings and labels, spam and playing fair), we first try to understand what happened, and we usually go step by step. Each step is a strike, and a strike stays on the account for 12 months:
+
+1. First strike: a warning, and we explain what to change.
+1. Second strike: a warning and a limit for 7 days, for example no comments or messages.
+1. Third strike: a warning and a suspension for 30 days.
+1. After three strikes, the next breach closes the account.
+
+A serious breach can skip steps.
 
 What we never do. Our staff never edit your words, not even if you ask. We never write a new title for you.
 
@@ -256,9 +270,9 @@ There are no ads or sponsored items on ghemotoc today. If we add ads, they will 
 
 **Full text**
 
-If you joined through an invitation link, you get Pro free for 24 months from the day you joined. If you join by 31 December 2026 (Romanian time), you get Pro free for 12 months. If both apply, you get the longer one. Free Pro costs nothing, we never ask for your card, and it never turns into a paid plan by itself: when it ends, your account goes back to the free plan unless you choose a paid plan yourself. We show on ghemotoc what Pro includes, and we tell you at least 30 days before your free Pro ends.
+If you joined through an invitation link, you get Pro free for 24 months from the day you joined. If you join by 31 January 2027 (Romanian time), you get Pro free for 12 months. If both apply, you get the longer one. Free Pro costs nothing, we never ask for your card, and it never turns into a paid plan by itself: when it ends, your account goes back to the free plan unless you choose a paid plan yourself. We show on ghemotoc what Pro includes, and we tell you at least 30 days before your free Pro ends.
 
-We don’t take payments today. Before we do, we will add the terms for paid plans, including your right to cancel within 14 days where the law gives it, and tell you first.
+We don’t take payments today. Until we do, every member gets every Premium feature free, as Premium is described on ghemotoc at the time. Before we take payments, we will add the terms for paid plans, including your right to cancel within 14 days where the law gives it, and tell you first.
 
 ## 13. Other services and links
 
@@ -284,7 +298,7 @@ These terms are in Romanian and English, and both are equally valid. If they eve
 **In short**
 
 - You can delete your account at any time, with 14 days to change your mind.
-- We may suspend or close an account that seriously or repeatedly breaks the rules, and we tell you why.
+- We may suspend or close an account that breaks the rules (section 8), and we tell you why.
 - Unused accounts close after 5 years.
 
 **Full text**
