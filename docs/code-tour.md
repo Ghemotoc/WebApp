@@ -1586,10 +1586,14 @@ the fact boxes (StoryFactChips: the category as a link to its list, the state, t
 the rating with its (i)), the title, the writer with followers and Follow, Read in, and on the
 right StoryHeroActions (the main button, the reader's thread "Chapter 14 · 93% · 1 min left",
 Add to library, Follow story and, until NEWLOOK-5b, Like);
-then three columns: StoryAtGlance (the "Story numbers" group: Chapters, Reads, Likes, Updates
-from lib/updateRhythm.ts; then Share, Report and Block), the blurb, and StoryChapterList (the
-first two and last three chapters and the reader's own, the rest folded, lib/chapterFolding.ts;
-StoryChapterRow draws each row with its tick, percentage or New);
+then three columns: StoryAtGlance (the "Story numbers" group: Chapters, Words, Reads, Likes,
+Updates from lib/updateRhythm.ts; then Share, Report and Block), the blurb, and StoryChapterList
+(the first two and last three chapters and the reader's own, the rest folded,
+lib/chapterFolding.ts; StoryChapterRow draws each row with its words under the title, and its
+tick, percentage or New). The words (V85) are the published text's, chapters.published_word_count,
+set by every publish and by the classics loader, read through get_story_page()'s chapter list and
+written by lib/storyWords.ts ("2,140 words", "2.140 de cuvinte"); the reader's bar and the Next
+line at a chapter's end take the same counts, so they need no extra request;
 then Tags (StoryTagChips) and Ranked (RankBadges), Shared by the writer (StoryWorldLinks) and
 StoryLabels ("Labels from the writer" with "First published": a classic's first_published_year,
 copied from classic_works by a trigger, or the year of first_published_at; the content note

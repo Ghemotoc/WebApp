@@ -28,7 +28,8 @@
  * Who uses it: ChapterReaderPage.
  * What it calls: useReadingProgress, useRecordRead → record_chapter_read(), useReadingMinutes,
  * useSavedPlace, useReadingLook, useReaderTools, useStoryPage → get_story_page() (the chapter
- * titles for the navigation and the facts in About this story), useIsWideReader. After a change of
+ * titles for the navigation, the facts in About this story and the chapter's words in the bar,
+ * chapterWordCount, V85), useIsWideReader. After a change of
  * language ("Read in", BOOKS B07) LanguageSwitchNote brings back the paragraph the reader was on
  * and tells a screen reader so.
  */
@@ -61,6 +62,7 @@ import { isStoryEnd } from '../lib/chapterPlace';
 import { languageSwitchFrom } from '../lib/languageSwitchPlace';
 import { ParagraphCommentsContext } from '../lib/paragraphCommentsContext';
 import { minutesLeft } from '../lib/readingTimeLeft';
+import { chapterWordCount } from '../lib/storyWords';
 import { toSharedChapter } from '../lib/toSharedChapter';
 import { ReaderUnitContext } from '../lib/readerUnit';
 
@@ -532,6 +534,7 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
       <ChapterBar
         chapter={chapter}
         minutesLeft={screen.barMinutes}
+        words={chapterWordCount(story, chapter.code)}
         progress={screen.track.progress}
         settings={aa}
         contents={contents}
