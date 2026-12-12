@@ -834,9 +834,16 @@ Tests: `202` in `supabase/tests/database/`, `e2e/onboarding.spec.ts`, `api/regio
 
 All behind the `social_login` and `passkey_login` flags (off in March). Since SOCIAL-1 each
 provider also has its own switch (`social_login_google`, `social_login_microsoft`,
-`social_login_apple`): `useSocialProviders` (src/features/auth/hooks/) lists the ones on, and every
-screen that draws a provider button reads it, so Apple stays hidden until its developer account
-exists. A provider only replaces the
+`social_login_apple`, and `social_login_discord` since SOCIAL-2): `useSocialProviders`
+(src/features/auth/hooks/) lists the ones on, and every screen that draws a provider button reads
+it, so Apple stays hidden until its developer account exists and Discord until Privacy 1.2.
+
+Log-in codes (SOCIAL-2, flag `email_code_login`): "Email me a link" and "Email me a code" on Log in
+send the same email (server/send-email.ts adds the code under the button), so the cards
+`LogInLinkSent` and `LogInCodeStep` switch without a new send. `useLogInCode` → `verifyLogInCode()`
+(src/features/auth/api/signIn.ts) → `auth.verifyOtp({ type: 'email' })`; Supabase answers the same
+for a wrong and an old code, so `isCodePastLifetime()` (src/features/auth/lib/logInCode.ts) tells
+them apart, and wrong codes count in the same 5-tries pause as wrong passwords. A provider only replaces the
 password: the rest of the sign-up form, and the same database rules, still apply.
 
 ```
@@ -983,7 +990,7 @@ Tests: `supabase/tests/database/159-birthday-and-anniversary.test.sql`, `src/fea
   │  Unpublish (with a reason) → admin_unpublish_classic()
   ▼
 every admin_* function checks staff_may('classics') (owner, admin) and writes the audit log
-readers: get_story_page() → story_classic_author() → "Text from: <source edition>" (StorySideColumn)
+readers: get_story_page() → story_classic_author() → the source and licence under the blurb (ClassicCredit)
 ```
 
 Tests: `supabase/tests/database/160-classic-works.test.sql`, `src/features/staff/lib/splitClassicText.test.ts`, `src/features/staff/lib/publicDomain.test.ts`, `e2e/classics.spec.ts`.
@@ -1590,10 +1597,12 @@ then three columns: StoryAtGlance (the "Story numbers" group: Chapters, Reads, L
 from lib/updateRhythm.ts; then Share, Report and Block), the blurb, and StoryChapterList (the
 first two and last three chapters and the reader's own, the rest folded, lib/chapterFolding.ts;
 StoryChapterRow draws each row with its tick, percentage or New);
-then Tags (StoryTagChips) and Ranked (RankBadges), Shared by the writer (StoryWorldLinks) and
-StoryLabels ("Labels from the writer" with "First published": a classic's first_published_year,
-copied from classic_works by a trigger, or the year of first_published_at; the content note
-under it), and StorySideColumn (the writer's card and the advert in StoryAdSlot);
+then the lower band in three columns (design version V83): on the left Tags (StoryTagChips),
+Ranked (RankBadges) and StoryLabels ("Labels from the writer" with "First published": a
+classic's first_published_year, copied from classic_works by a trigger, or the year of
+first_published_at; the content note under it); in the middle StoryMiddleColumn (Shared by the
+writer, StoryWorldLinks, or a classic's About this edition, then the one advert in StoryAdSlot,
+centred in a 360 px box); on the right StorySideColumn (the writer's card);
 the Report link is Lane C's shared
 <ReportButton itemType="story"> → report_item('story', id), S1-E10-01)
 ```

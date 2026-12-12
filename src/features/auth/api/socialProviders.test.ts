@@ -42,4 +42,16 @@ describe('enabledSocialProviders', () => {
   it('shows nothing when social_login is on but no provider is', () => {
     expect(enabledSocialProviders(flagsOn('social_login'))).toEqual([]);
   });
+
+  it('puts Discord after Microsoft, and shows it only while its own switch is on (SOCIAL-2)', () => {
+    const withoutDiscord = flagsOn('social_login', 'social_login_google');
+    expect(enabledSocialProviders(withoutDiscord)).toEqual(['google']);
+    const withDiscord = flagsOn(
+      'social_login',
+      'social_login_discord',
+      'social_login_google',
+      'social_login_microsoft',
+    );
+    expect(enabledSocialProviders(withDiscord)).toEqual(['google', 'azure', 'discord']);
+  });
 });
