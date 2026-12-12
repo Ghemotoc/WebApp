@@ -52,7 +52,8 @@ async function openSignIn(browser: Browser): Promise<Page> {
  */
 async function codeFromEmail(email: string): Promise<string> {
   const message = await waitForEmail(email, 15_000, 'code');
-  const match = /Code:\s*(\d{6})/.exec(message.Text);
+  // GoTrue sends HTML only; Mailpit's text version draws the code's <strong> as **123456**.
+  const match = /Code:\s*\**\s*(\d{6})/.exec(message.Text);
   if (match?.[1] === undefined) throw new Error('The log-in email has no code.');
   return match[1];
 }
