@@ -81,11 +81,15 @@ export interface NavigationMenu {
  * Classics and Poetry; Write opens Start a story, Writing guides and Story Atlas; Together opens
  * Forums and Spaces; Classes opens Join a class (/class, S1-E8-11). A page for members only asks a
  * visitor to join first, as everywhere else (TRIAL-WALL).
+ * LANDING-CTA (boards A10d to A10g) puts each menu's landing page first: About reading (/c/read),
+ * About writing (/c/write), About the community (/c/together) and For teachers (/c/teachers), the
+ * pages staff edit in Website › Landing pages.
  */
 export const visitorMenus: NavigationMenu[] = [
   {
     labelKey: 'nav.read',
     links: [
+      { href: '/c/read', labelKey: 'nav.menu.aboutReading' },
       { href: '/discover', labelKey: 'nav.menu.discover' },
       { href: '/classics', labelKey: 'nav.menu.classics' },
       { href: '/discover/c/poetry', labelKey: 'nav.menu.poetry' },
@@ -94,6 +98,7 @@ export const visitorMenus: NavigationMenu[] = [
   {
     labelKey: 'nav.write',
     links: [
+      { href: '/c/write', labelKey: 'nav.menu.aboutWriting' },
       { href: '/write/new', labelKey: 'nav.menu.startStory' },
       { href: '/guides', labelKey: 'nav.menu.writingGuides' },
       { href: '/plan', labelKey: 'nav.menu.storyAtlas' },
@@ -102,13 +107,17 @@ export const visitorMenus: NavigationMenu[] = [
   {
     labelKey: 'nav.together',
     links: [
+      { href: '/c/together', labelKey: 'nav.menu.aboutTogether' },
       { href: '/forums', labelKey: 'nav.menu.forums' },
       { href: '/spaces', labelKey: 'nav.menu.spaces' },
     ],
   },
   {
     labelKey: 'nav.classes',
-    links: [{ href: '/class', labelKey: 'nav.menu.joinClass' }],
+    links: [
+      { href: '/c/teachers', labelKey: 'nav.menu.forTeachers' },
+      { href: '/class', labelKey: 'nav.menu.joinClass' },
+    ],
   },
 ];
 

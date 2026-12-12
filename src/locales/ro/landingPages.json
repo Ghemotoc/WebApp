@@ -22,7 +22,9 @@
     "cards": "Carduri",
     "steps": "Pași",
     "quote": "Citat",
-    "call_to_action": "Îndemn"
+    "call_to_action": "Îndemn",
+    "try_editor": "Încearcă editorul",
+    "first_chapter": "Citește un prim capitol"
   },
   "languages": {
     "ro": "Română",
@@ -145,7 +147,15 @@
       "search": "Căutare și distribuire",
       "kicker": "Rândul de deasupra titlului",
       "title_accent": "Titlul, al doilea rând (violet)",
-      "member_button_label": "Textul butonului pentru membri"
+      "member_button_label": "Textul butonului pentru membri",
+      "showcase": "Imaginea produsului",
+      "showcase_alt": "Descrierea imaginii (text alternativ)",
+      "showcase_label": "Imagine: unde e",
+      "showcase_status": "Imagine: starea de sus",
+      "showcase_title": "Imagine: titlu",
+      "showcase_text": "Imagine: textul principal (un rând gol între paragrafe; > la început evidențiază unul)",
+      "showcase_lines": "Imagine: replici (câte una pe rând, nume: cuvinte; > la început pentru autor)",
+      "showcase_meta": "Imagine: ultimul rând"
     },
     "problems": {
       "empty": "completează câmpul",
@@ -180,7 +190,8 @@
       "one_remind_me": "o pagină poate avea un singur bloc „Amintește-mi”",
       "remind_me_needs_dates": "un bloc „Amintește-mi” are nevoie de un bloc „Date importante” pe pagină",
       "picture_empty": "Adaugă o imagine.",
-      "wrong_number": "numărul de carduri sau pași nu e în limite ori diferă între limbi"
+      "wrong_number": "numărul de carduri sau pași nu e în limite ori diferă între limbi",
+      "showcase_unknown": "Alege una dintre cele patru imagini sau niciuna."
     },
     "failures": {
       "take_down_before_show_from": "Data scoaterii trebuie să fie după data „Afișează de la”.",
@@ -252,7 +263,15 @@
       "hidden": "Ascunde pagina de motoarele de căutare",
       "hiddenHint": "Vizitatorii o pot deschide în continuare dintr-un link."
     },
-    "liveCount": "Arată în direct cuvintele scrise luna aceasta"
+    "liveCount": "Arată în direct cuvintele scrise luna aceasta",
+    "showcase": {
+      "none": "Fără imagine",
+      "editor": "Editorul",
+      "reader": "Cititorul, noaptea",
+      "forum": "O discuție pe forum",
+      "class_space": "Un spațiu de clasă"
+    },
+    "buttonDirect": "Butonul deschide linkul și pentru vizitatori, fără înscriere înainte"
   },
   "picture": {
     "states": {
@@ -286,6 +305,7 @@
   "families": {
     "top": "Începutul paginii",
     "words": "Text și imagini",
+    "try": "De încercat înainte de înscriere",
     "lists": "Liste",
     "contest": "Detaliile concursului",
     "stories": "Povești",
@@ -306,7 +326,9 @@
     "rules": "Un scurt rezumat cu link la regulamentul complet.",
     "featured": "Până la 12 povești, alese de mână sau după etichetă.",
     "call_to_action": "Un titlu, un rând de text și un buton.",
-    "remind_me": "Cititorii pot cere o reamintire înainte să se închidă înscrierile."
+    "remind_me": "Cititorii pot cere o reamintire înainte să se închidă înscrierile.",
+    "try_editor": "Editorul mic, în care vizitatorii scriu înainte de înscriere. Nu se salvează nimic.",
+    "first_chapter": "Un prim capitol ales la întâmplare dintre clasici, cu „Altul”."
   },
   "adminPage": {
     "documentTitle": "Constructorul de pagini",
@@ -449,5 +471,20 @@
   },
   "questions": {
     "contact": "Orice altceva trimite la {{email}}."
+  },
+  "showcase": {
+    "bold": "B",
+    "italic": "I",
+    "quote": "„ ”",
+    "textSize": "Aa",
+    "smaller": "A−",
+    "larger": "A+",
+    "publish": "Publică"
+  },
+  "firstChapter": {
+    "another": "Altul",
+    "loading": "Căutăm un prim capitol…",
+    "none": "Acum nu e niciun prim capitol de arătat. Încearcă mai târziu.",
+    "readLabel": "{{label}}: {{title}}"
   }
 }

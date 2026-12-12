@@ -199,6 +199,25 @@ describe('the shell on a wide window (NEWLOOK-2, boards A01 and A02)', () => {
       '/class',
     );
   });
+
+  it("opens each visitor menu's landing page first (LANDING-CTA)", () => {
+    renderApp('/discover');
+
+    const landingPages = [
+      { menu: 'Read', link: 'About reading', href: '/c/read' },
+      { menu: 'Write', link: 'About writing', href: '/c/write' },
+      { menu: 'Together', link: 'About the community', href: '/c/together' },
+      { menu: 'Classes', link: 'For teachers', href: '/c/teachers' },
+    ];
+    for (const landingPage of landingPages) {
+      fireEvent.click(screen.getByRole('button', { name: landingPage.menu }));
+      const [firstItem] = screen.getAllByRole('menuitem');
+      if (firstItem === undefined) throw new Error(`The ${landingPage.menu} menu has no links`);
+      expect(firstItem).toHaveAccessibleName(landingPage.link);
+      expect(firstItem).toHaveAttribute('href', landingPage.href);
+      fireEvent.keyDown(firstItem, { key: 'Escape' });
+    }
+  });
 });
 
 describe('the shell on a narrow window (bundle G4 SHELL)', () => {

@@ -6,6 +6,8 @@
  * remembered (/sign-up?next=/hub), so the new member lands there after setup; a signed-in member
  * sees the member's words ("Join writing month"), which open the link. Once the page has ended the
  * button goes to Read. Both copies read the hero's own words, so staff write them once.
+ * A hero with button_direct (LANDING-CTA) opens its link for visitors too: "Start reading" opens
+ * Discover and "Write to us" opens Contact us, where Sign up first would only get in the way.
  * Who shows it: LandingHero (under the title) and LandingPageView (under the steps, through
  * LandingBlockView). What it calls: useSession, wordsOf and safeLandingLink.
  */
@@ -42,9 +44,11 @@ export function LandingJoinButton({ hero, language, hasEnded }: LandingJoinButto
   const isMember = userId !== null;
   const label = isMember && memberLabel !== '' ? memberLabel : visitorLabel;
   if (label === '') return null;
-  // Step 2: where it goes: Read once ended, the link for a member, Sign up for a visitor.
+  // Step 2: where it goes: Read once ended, the link for a member or for a direct button,
+  // Sign up for a visitor.
   const link = safeLandingLink(hero.link);
-  let href = isMember ? link : `/sign-up?next=${encodeURIComponent(link)}`;
+  const opensLink = isMember || hero.button_direct === true;
+  let href = opensLink ? link : `/sign-up?next=${encodeURIComponent(link)}`;
   if (hasEnded) href = readPath;
   return (
     <a href={href} className={buttonClassName({ variant: 'primary', size: 'hero' })}>
