@@ -98,8 +98,9 @@ select throws_ok($$ select public.admin_list_invites() $$, null, null,
 --   and (e), DSA art. 17 and 20);
 -- - platform tables whose user_id is the staff member who wrote the row (pages, sponsors, ads,
 --   contests, staff languages), not the member;
--- - short logs purged on their own clock: call_log (30 days, Robert, 6 Nov 2026) and
---   assignment_reminders (30 days after the due moment; audit finding: it has no deletion rule).
+-- - call_log, a short log purged on its own clock (30 days, Robert, 6 Nov 2026).
+-- assignment_reminders was left out until migration 20270205101049 gave it a deletion rule
+-- (audit finding 4); it is checked here now like every other member table.
 reset role;
 select is(array(
     select columns.table_name::text from information_schema.columns
@@ -109,7 +110,7 @@ select is(array(
       and coalesce(obj_description(pg_class.oid), '') !~ '^kind: staff'
       and columns.table_name not in ('ad_blocked_categories', 'ad_bookings', 'cms_versions', 'contests',
         'house_ads', 'landing_page_versions', 'landing_pages', 'sponsor_campaigns', 'sponsors',
-        'staff_languages', 'call_log', 'assignment_reminders')
+        'staff_languages', 'call_log')
       and columns.table_name not in (select rules.table_name from public.account_deletion_rules() as rules)
     order by 1),
   '{}'::text[], 'every member table with a user_id column has an account deletion rule');

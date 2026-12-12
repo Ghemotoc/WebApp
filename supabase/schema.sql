@@ -1480,6 +1480,7 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('age_proof_files', 'delete', 1, 'the files themselves leave Storage through the sweep (storage_files_to_sweep())'),
     ('age_proof_guardian_links', 'delete', 1, null),
     ('appeals', 'kept', 0, 'a moderation record, kept as long as its statement of reasons and case (docs/retention.md)'),
+    ('assignment_reminders', 'delete', 1, 'a student''s "due tomorrow" reminders (MUST-1d), added by the after-go-live audit'),
     ('blocks', 'own_step', 0, 'deleted both ways: who the person blocked and who blocked them'),
     ('canva_connections', 'delete', 1, null),
     ('certificates', 'delete', 1, null),
