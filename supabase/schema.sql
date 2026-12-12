@@ -34291,14 +34291,15 @@ CREATE OR REPLACE FUNCTION "public"."is_story_list_kind"("list_kind" "text") RET
     SET "search_path" TO ''
     AS $$
   select list_kind in ('updated', 'new', 'popular', 'rising', 'completed', 'category', 'tag',
-    'following', 'writer', 'search', 'classics', 'library', 'picked', 'reader_library', 'shared', 'reading_list');
+    'following', 'writer', 'search', 'classics', 'library', 'picked', 'reader_library', 'shared', 'reading_list',
+    'trending');
 $$;
 
 
 ALTER FUNCTION "public"."is_story_list_kind"("list_kind" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."is_story_list_kind"("list_kind" "text") IS 'Internal: the story lists browse_stories() accepts (S1-E5-06, GAPS-6).';
+COMMENT ON FUNCTION "public"."is_story_list_kind"("list_kind" "text") IS 'Internal: the story lists browse_stories() accepts (S1-E5-06, GAPS-6, AUDIT-2).';
 
 
 
@@ -37423,6 +37424,11 @@ CREATE OR REPLACE FUNCTION "public"."list_holds_story"("target" "public"."storie
       where earlier.user_id = target.user_id and earlier.deleted_at is null
     ) >= now() - make_interval(days => coalesce(public.setting_value('rising_writer_days') #>> '{}', '90')::integer)
     when 'completed' then target.completion_status = 'completed'
+    -- AUDIT-2: Trending holds only stories the hourly job scored above 0, so a story nobody has
+    -- read is never "trending".
+    when 'trending' then exists (
+      select 1 from public.story_scores
+      where story_scores.story_id = target.id and story_scores.score > 0)
     when 'category' then exists (
       select 1 from public.categories where categories.id = target.category_id and categories.slug = list_key)
     -- CMS-1e: the tag a name stands for in any language ("fantezie" is Fantasy), approved only.
@@ -37474,7 +37480,7 @@ $$;
 ALTER FUNCTION "public"."list_holds_story"("target" "public"."stories", "list_kind" "text", "list_key" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."list_holds_story"("target" "public"."stories", "list_kind" "text", "list_key" "text") IS 'Internal: does a story belong to a list, before the reader''s rules (S1-E5-01, GAPS-6).';
+COMMENT ON FUNCTION "public"."list_holds_story"("target" "public"."stories", "list_kind" "text", "list_key" "text") IS 'Internal: does a story belong to a list, before the reader''s rules (S1-E5-01, GAPS-6, AUDIT-2).';
 
 
 
