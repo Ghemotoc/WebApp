@@ -140,7 +140,7 @@ function StoryChapters({ story }: { story: StoryPageData }) {
 
 /** The three columns' widths (kit `.scols` and `.srows`), shared by both rows. */
 const columnGrid =
-  'grid gap-8 min-[1024px]:grid-cols-[200px_minmax(0,1fr)] min-[1024px]:gap-10 min-[1200px]:grid-cols-[260px_minmax(0,1fr)_380px] min-[1200px]:gap-12';
+  'grid grid-cols-[minmax(0,1fr)] gap-8 min-[1024px]:grid-cols-[200px_minmax(0,1fr)] min-[1024px]:gap-10 min-[1200px]:grid-cols-[260px_minmax(0,1fr)_380px] min-[1200px]:gap-12';
 
 /**
  * The notes above the hero: "Only you see this story" before anything is published, and a

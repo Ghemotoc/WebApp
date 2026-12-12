@@ -167,12 +167,17 @@ select is(public.issue_class_certificates('clasa-epic-opt', 'Cercul epic 2027',
   'the teacher signs kid_14_ok''s certificate (S1-E8-12)');
 select pg_temp.sign_in('03');
 insert into kept select 'certificate', public.my_certificates() -> 0 ->> 'code';
+-- CERT-1: the name the certificate shows, read while kid_14_ok can see their own profile.
+insert into kept select 'shown_name', public.my_certificates() -> 0 ->> 'pen_name';
 select is(jsonb_array_length(public.my_certificates()), 1, 'kid_14_ok finds it under My certificates');
 select pg_temp.sign_out();
 select is(public.verify_certificate(pg_temp.kept_value('certificate')) ->> 'status', 'valid',
   'a signed-out visitor checks the code');
-select is(public.verify_certificate(pg_temp.kept_value('certificate'))::text like '%kid_14_ok%', false,
-  'and never sees the student');
+-- CERT-1: the check shows the pen name, or the @username without one, never a real name.
+select ok(pg_temp.kept_value('shown_name') is not null
+  and public.verify_certificate(pg_temp.kept_value('certificate')) ->> 'shown_name'
+      = pg_temp.kept_value('shown_name'),
+  'and sees only the pen name or @username, never a real name');
 
 select * from finish();
 rollback;

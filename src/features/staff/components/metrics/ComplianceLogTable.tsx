@@ -60,7 +60,7 @@ function useCells() {
       t(`metrics.compliance.kinds.${entry.kind}`),
       entry.authority,
       time(entry.receivedAt),
-      <span key="content" className="[overflow-wrap:anywhere]">
+      <span key="content" className="wrap-anywhere">
         {entry.content}
       </span>,
       action ?? '',

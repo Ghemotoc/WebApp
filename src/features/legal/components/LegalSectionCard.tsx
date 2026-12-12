@@ -8,7 +8,7 @@
  * under it. The button is a real <details> summary, so it needs no script and a screen reader says
  * whether it is open; it is 36 px tall (24 px minimum, CLAUDE.md rule 9).
  * Each numbered section has the address part #section-<number>, so a link can open one section,
- * for example Discover's "How ranking works" (/legal/terms#section-5, S1-E5-03; DSA art. 27). The
+ * for example Discover's "How ranking works" (/legal/terms#section-10 since Terms 1.0, S1-E5-03; DSA art. 27). The
  * text arrives after the page, so the section scrolls itself into view and opens its full text
  * when the address names it.
  * Drafting notes stay off the page (AUDIT-1, Robert, 28 Nov 2026: "internal notes in public text,

@@ -303,7 +303,12 @@
     "byWriter": "de {{name}}",
     "matureReaders": "Pentru cititori maturi",
     "picture": "Imagine: {{alt}}",
-    "quoted": "„{{passage}}”"
+    "quoted": "„{{passage}}”",
+    "shareStory": "{{genre}} de {{name}}. Citește gratuit pe {{site}}.",
+    "shareStoryMature": "{{genre}} pentru cititori maturi, de {{name}}. Citește pe {{site}}.",
+    "shareChapter": "{{chapter}} din {{title}}, de {{name}}. Citește gratuit pe {{site}}.",
+    "shareClassic": "{{title}} de {{name}}. Citește clasicul întreg gratuit pe {{site}}.",
+    "storyWord": "poveste"
   },
   "likes": {
     "like": "Apreciază capitolul",

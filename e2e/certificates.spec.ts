@@ -5,10 +5,14 @@
  * What it proves:
  * - the teacher opens Certificates from the class's settings, picks a result for a student and
  *   approves the list, which signs it (criteria 1 and 5);
- * - the student finds it under My certificates, types the real name it prints, and sees the
- *   certificate in English and in Romanian, ready to print (criteria 2 and 4);
- * - a visitor checks the code and sees "Real certificate" with the class, the school and the
- *   teacher, never the pupil's name (criterion 6; board G17, user story 8.17);
+ * - the teacher exports the certificates with a real name typed for printing, which goes only into
+ *   the printed sheets: no request carries it and the database never holds it (CERT-1, board G14
+ *   V55);
+ * - the student finds it under My certificates, where it prints the pen name or the @username, with
+ *   a link to change the pen name, in English and in Romanian, ready to print (criteria 2 and 4;
+ *   CERT-1, board G16 V55);
+ * - a visitor checks the code and sees "Real certificate", given to the pen name or @username, with
+ *   the class, the school and the teacher, never a real name (criterion 6; board G17 V55);
  * - staff with Schools access find the code and revoke it; the check page then says "revoked"
  *   (criterion 7);
  * - archiving the class tells the teacher in the app and queues an email (criterion 3);
@@ -111,6 +115,23 @@ function studentName(): string {
   ).trim();
 }
 
+/** What the certificate prints and the check shows: the pen name, or the @username (CERT-1). */
+function shownName(): string {
+  return runSql(
+    `select coalesce(nullif(btrim(pen_name), ''), '@' || handle) from public.profiles where id = '${studentId}';`,
+  ).trim();
+}
+
+/** The student's username, without the @. */
+function studentHandle(): string {
+  return runSql(`select handle from public.profiles where id = '${studentId}';`).trim();
+}
+
+/** A text as a regular expression that matches it literally. */
+function literally(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 /** The certificate's code and ID, once signed. */
 function certificate(): { code: string; id: string } {
   const [code = '', id = ''] = runSql(
@@ -177,18 +198,62 @@ test.describe('writing certificates (CLASSES-e, S1-E8-12)', () => {
     await expect(page).not.toHaveTitle('crest script ran');
     await page.getByRole('button', { name: 'Approve and sign' }).click();
     await expect(page.getByText('Signed: 1 certificate made or changed.')).toBeVisible();
-    await expect(page.getByText(certificate().code)).toBeVisible();
+    await expect(page.getByText(`code ${certificate().code}`, { exact: true })).toBeVisible();
     await page.context().close();
   });
 
-  test('the student prints it with their real name', async ({ browser }) => {
+  test('the teacher exports with a real name that is never sent or stored (CERT-1, G14)', async ({
+    browser,
+  }) => {
+    const page = await openAs(browser, 'teacher', `/spaces/${classSlug}/certificates`);
+    // Print would open the browser's dialog; count the calls instead.
+    await page.evaluate(() => {
+      (window as unknown as { printCalls: number }).printCalls = 0;
+      window.print = () => {
+        (window as unknown as { printCalls: number }).printCalls += 1;
+      };
+    });
+    // Every request the page makes from here on, to prove the name never leaves the browser.
+    const sentBodies: string[] = [];
+    page.on('request', (request) =>
+      sentBodies.push(`${request.url()} ${request.postData() ?? ''}`),
+    );
+    const card = page.getByRole('region', { name: 'Export with real names' });
+    await expect(card).toBeVisible();
+    await card.getByLabel(`Real name of @${studentHandle()}`).fill('Ana Popescu');
+    await card.getByRole('button', { name: 'Export PDFs' }).click();
+    expect(
+      await page.evaluate(() => (window as unknown as { printCalls: number }).printCalls),
+    ).toBe(1);
+    // The print-only sheet carries the typed name; nothing else does.
+    await expect(page.locator('.certificate-export .certificate-sheet')).toHaveCount(1);
+    await expect(page.locator('.certificate-export')).toContainText('Ana Popescu');
+    expect(sentBodies.filter((body) => body.includes('Popescu'))).toEqual([]);
+    expect(
+      runSql(
+        `select count(*) from public.certificates where to_jsonb(certificates)::text like '%Popescu%';`,
+      ).trim(),
+    ).toBe('0');
+    await page.context().close();
+  });
+
+  test('the student’s certificate prints the pen name or @username (CERT-1, G16)', async ({
+    browser,
+  }) => {
     const page = await openAs(browser, 'pending_check', '/certificates');
     await page.getByRole('link', { name: new RegExp(`^${programme}.*Winner$`) }).click();
-    await page.getByLabel('Printed name').fill('Ana Popescu');
-    await page.getByRole('button', { name: 'Save', exact: true }).click();
-    await expect(page.getByText('Saved.')).toBeVisible();
+    const panel = page.getByRole('region', { name: 'Name and language' });
+    await expect(panel.getByText(shownName(), { exact: true })).toBeVisible();
+    await expect(panel.getByRole('link', { name: 'Change the pen name' })).toHaveAttribute(
+      'href',
+      '/settings#profile',
+    );
+    // No name field and no Save: a real name is never stored (CERT-1).
+    await expect(panel.getByRole('textbox')).toHaveCount(0);
+    await expect(panel.getByRole('button', { name: 'Save', exact: true })).toHaveCount(0);
     const sheet = page.getByRole('article', { name: 'Certificate' });
-    await expect(sheet.getByText('Ana Popescu')).toBeVisible();
+    await expect(sheet.getByText(shownName(), { exact: true })).toBeVisible();
+    await expect(sheet.getByText('Ana Popescu')).toHaveCount(0);
     await expect(sheet.getByRole('heading', { name: 'A story well told' })).toBeVisible();
     await expect(sheet.getByText(certificate().code)).toBeVisible();
     // The look the teacher signed with, and a real link to the check page.
@@ -215,10 +280,13 @@ test.describe('writing certificates (CLASSES-e, S1-E8-12)', () => {
     const answer = page.getByRole('region', { name: 'This certificate is real.' });
     await expect(answer.getByText('Real certificate')).toBeVisible();
     await expect(answer.getByRole('heading', { name: `Winner · ${programme}` })).toBeVisible();
-    await expect(answer.getByText(/^Given in Clasa a VIII-a diplome/)).toBeVisible();
-    // Story S1-E8-12 criterion 6: never the pupil's name, not even in part (board G17 asks for
-    // "Ana P."; the story wins until Robert decides).
-    await expect(page.getByText(/Ana P|Popescu/)).toHaveCount(0);
+    await expect(
+      answer.getByText(
+        new RegExp(`^Given to ${literally(shownName())} with Clasa a VIII-a diplome`),
+      ),
+    ).toBeVisible();
+    // Never a real name (CERT-1, board G17 V55): only the pen name or @username.
+    await expect(page.getByText(/Popescu/)).toHaveCount(0);
     await page.context().close();
   });
 

@@ -106,7 +106,7 @@ function ClassmateNotes({ notes }: { notes: { id: string; note: string }[] }) {
             key={note.id}
             className="flex flex-wrap items-baseline justify-between gap-4 border-b border-hairline py-2"
           >
-            <span className="min-w-0 flex-1 type-body text-ink [overflow-wrap:anywhere]">
+            <span className="min-w-0 flex-1 type-body text-ink wrap-anywhere">
               {t('chapter.quoted', { text: note.note })}
             </span>
             <ReportButton

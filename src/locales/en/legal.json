@@ -28,23 +28,14 @@
   },
   "status": {
     "label": "Document status",
-    "draft": "Draft: a Romanian lawyer reviews this before launch",
-    "reviewed": "Checked by a lawyer",
     "version": "Version {{version}}",
     "updated": "Last updated {{date}}",
     "bothLanguages": "In Romanian and English"
   },
-  "translationDraft": "The Romanian translation is a draft and hasn’t been checked by a lawyer.",
   "fallbackLanguage": "This text isn’t available in your language yet, so it is shown in English.",
   "summaryHeading": "In short",
   "shortVersion": "In short",
   "fullText": "Full text",
-  "history": {
-    "heading": "Version history",
-    "item": "Version {{version}} · {{date}}",
-    "draft": "Draft",
-    "note": "Every version stays here, in Romanian and English. You can also find these pages at sign-up and in Settings."
-  },
   "loadFailed": {
     "title": "We couldn’t load this page",
     "body": "Check the connection and try again.",

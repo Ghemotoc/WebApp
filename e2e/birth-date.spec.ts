@@ -97,7 +97,7 @@ test('while adults_only is on, an under-18 date is refused kindly and nothing is
   await fillTheRest(page, address);
   await fillBirthDate(page, bornYearsAgo(17));
   await page.getByRole('button', { name: 'Create account' }).click();
-  await expect(page.getByText(/This early test is for invited adults only/)).toBeVisible();
+  await expect(page.getByText(/Right now .* is for adults only/)).toBeVisible();
   expect(accountsWith(address)).toBe('0');
 });
 

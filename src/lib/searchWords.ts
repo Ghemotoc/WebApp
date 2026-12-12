@@ -75,8 +75,14 @@ export function shortenedAtWord(text: string, longest: number): string {
 export function plainWordsOf(markdown: string): string {
   // Step 1: a link keeps only its text ("[report a story](/help/report)" → "report a story").
   const withoutLinks = markdown.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');
-  // Step 2: the formatting marks go; every run of spaces and line breaks becomes one space.
-  return withoutLinks
+  // Step 2: a heading ends with a full stop when it has no mark of its own, so it doesn't run
+  // into the paragraph under it ("Before you start Download…" → "Before you start. Download…").
+  const withHeadingStops = withoutLinks.replace(
+    /^\s{0,3}#{1,6}\s+(.*?)\s*$/gm,
+    (_line, heading: string) => (/[.!?:…]$/.test(heading) ? heading : `${heading}.`),
+  );
+  // Step 3: the formatting marks go; every run of spaces and line breaks becomes one space.
+  return withHeadingStops
     .replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)\s+/gm, '')
     .replace(/[*_`~]/g, '')
     .replace(/\s+/g, ' ')

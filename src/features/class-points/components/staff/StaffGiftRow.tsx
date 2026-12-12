@@ -44,11 +44,11 @@ export function StaffGiftRow({ gift, isRunning, onRemove }: StaffGiftRowProps) {
       <td className={cellClasses}>{week.format(new Date(`${gift.weekStart}T12:00:00Z`))}</td>
       <td className={cellClasses}>@{gift.giverHandle}</td>
       <td className={cellClasses}>@{gift.receiverHandle}</td>
-      <td className={`${cellClasses} [overflow-wrap:anywhere]`}>
+      <td className={`${cellClasses} wrap-anywhere`}>
         {t('table.chapterLine', { story: gift.storyTitle, number: gift.chapterPosition })}
       </td>
       <td className={`${cellClasses} text-right`}>{gift.points}</td>
-      <td className={`${cellClasses} [overflow-wrap:anywhere]`}>{gift.note ?? ''}</td>
+      <td className={`${cellClasses} wrap-anywhere`}>{gift.note ?? ''}</td>
       <td className={cellClasses}>
         {gift.isRemoved ? (
           t('staff.removed', { reason: gift.removedReason ?? '' })

@@ -180,7 +180,8 @@ test.describe('the web teaser and link previews (S1-E4-04)', () => {
       '<meta property="og:title" content="Stația meteo · Caietele bunicii">',
     );
     expect(chapterHtml).toMatch(
-      /<meta property="og:description" content="de Lia Scrie · [^"·]+ · Bunica mea/,
+      // NEWLOOK-13b, canvas Version 48: the chapter, its story, the writer, then what to do.
+      /<meta property="og:description" content="Caietele bunicii din Stația meteo, de Lia Scrie\. Citește gratuit pe [^"]+\.">/,
     );
     expect(chapterHtml).toMatch(
       /<meta property="og:image" content="http[^"]+\/link-previews\/sky\.png">/,
@@ -209,7 +210,8 @@ test.describe('the web teaser and link previews (S1-E4-04)', () => {
       '<meta property="og:title" content="Stația meteo · Caietele bunicii">',
     );
     expect(sixteenHtml).toMatch(
-      /<meta property="og:description" content="de Lia Scrie · [^"·]+ · Bunica mea/,
+      // NEWLOOK-13b, canvas Version 48: the chapter, its story, the writer, then what to do.
+      /<meta property="og:description" content="Caietele bunicii din Stația meteo, de Lia Scrie\. Citește gratuit pe [^"]+\.">/,
     );
     // The rating as a word on its own: a time stamp's "…816+00:00" in the page's data isn't one.
     expect(sixteenHtml).not.toMatch(/(?<!\d)16\+/);
@@ -220,7 +222,11 @@ test.describe('the web teaser and link previews (S1-E4-04)', () => {
     const eighteenHtml = await (await request.get(`/s/${slug}`)).text();
     expect(eighteenHtml).toMatch(
       // FOOTER-READ (Robert, 27 Nov 2026): "Citește gratuit [titlu] … de [scriitor] … pe [site]."
-      /<meta property="og:description" content="Citește gratuit Stația meteo[^"]* de Lia Scrie,? pe [^".]+\. Pentru cititori maturi\. Bunica mea/,
+      /<meta name="description" content="Citește gratuit Stația meteo[^"]* de Lia Scrie,? pe [^".]+\. Pentru cititori maturi\. Bunica mea/,
+    );
+    // NEWLOOK-13b, canvas Version 48: the card's line starts with the blurb and ends with what to do.
+    expect(eighteenHtml).toMatch(
+      /<meta property="og:description" content="Bunica mea[^"]* pentru cititori maturi, de Lia Scrie\. Citește pe [^"]+\.">/,
     );
     // As above: "dateModified" can end in "…18+00:00", which is a time, not the rating.
     expect(eighteenHtml).not.toMatch(/(?<!\d)18\+/);

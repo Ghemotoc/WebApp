@@ -123,10 +123,8 @@ function Entries(props: BuilderBlockProps) {
           >
             {isSteps && <StepNumber position={position} />}
             <div className="flex min-w-0 flex-col gap-1">
-              <h3 className="m-0 type-heading text-ink-heading [overflow-wrap:anywhere]">
-                {entry.title}
-              </h3>
-              <p className="m-0 type-body text-ink-muted [overflow-wrap:anywhere]">{entry.body}</p>
+              <h3 className="m-0 type-heading text-ink-heading wrap-anywhere">{entry.title}</h3>
+              <p className="m-0 type-body text-ink-muted wrap-anywhere">{entry.body}</p>
             </div>
           </li>
         ))}
@@ -148,7 +146,7 @@ function Quote({ block, language }: BuilderBlockProps) {
   return (
     <figure className="m-0 flex flex-col gap-3 rounded-card bg-card-sky p-6 text-on-card lg:p-10">
       <blockquote className="m-0 font-story type-title text-on-card">
-        <p className="m-0 [overflow-wrap:anywhere]">{wordsOf(block, language, 'quote')}</p>
+        <p className="m-0 wrap-anywhere">{wordsOf(block, language, 'quote')}</p>
       </blockquote>
       {source !== '' && <figcaption className="type-meta text-on-card">{source}</figcaption>}
     </figure>

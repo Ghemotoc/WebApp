@@ -2,7 +2,7 @@
  * TopBar: the website's top bar on every public page from 1024 px (story S1-E1-03; redrawn in
  * NEWLOOK-2 from boards A01 and A02 of the website new look, approved by Robert, 4 Dec 2026).
  *
- * The bar is one flat strip across the whole window, 72 px tall, in the matte lilac #F6F2FA with
+ * The bar is one flat strip across the whole window, 72 px tall, in the matte lilac #F6F1FB with
  * the #E6DCEF line under it by day and #141416 at night. Nothing is glass: no blur, no shadow
  * (Robert, 4 Dec 2026: "No glass anywhere in the new look"). Its sides are 64 px from 1200 px and
  * 32 px from 1024 px (kit/ag.css, `.bar`).

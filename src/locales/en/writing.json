@@ -280,7 +280,7 @@
   },
   "errors": {
     "titleMissing": "Give the story a title.",
-    "titleTooLong": "A title can have at most 120 characters.",
+    "titleTooLong": "A title can have at most 200 characters.",
     "blurbTooLong": "A blurb can have at most 500 characters.",
     "languageMissing": "Choose the language your story is written in.",
     "categoryMissing": "Choose a category.",

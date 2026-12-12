@@ -23,6 +23,9 @@
  * translated yet falls back to English, never to Romanian (the brief: "missing keys fall back to
  * English"). Which languages a person can pick is the languages table's status
  * (useOpenInterfaceLanguages()); a closed language shows in no menu.
+ * The long-word pseudo-locale (NEWLOOK-QA): in a development or end-to-end build, a browser that
+ * asks for it gets every text about 40% longer through an i18next post-processor
+ * (src/lib/pseudo-locale.ts), so e2e/size-and-fit.spec.ts can see what cuts or overflows.
  */
 import i18next, { type i18n as I18nInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
@@ -34,6 +37,11 @@ import {
   type InterfaceLanguage,
 } from '@/schemas/interfaceLanguages';
 import { loadEnglishBeforeSwitching, preloadedResources } from '@/lib/i18n-loading';
+import {
+  isPseudoLocaleOn,
+  PSEUDO_LOCALE_PROCESSOR_NAME,
+  pseudoLocalePostProcessor,
+} from '@/lib/pseudo-locale';
 import romanianAccount from '@/locales/ro/account.json';
 import romanianCommon from '@/locales/ro/common.json';
 import romanianLegal from '@/locales/ro/legal.json';
@@ -115,9 +123,18 @@ export function createI18n(language: SupportedLanguage = defaultLanguage): I18nI
   // A fresh instance, so tests can render in English without changing the app's language.
   const instance = i18next.createInstance();
 
+  // The long-word pseudo-locale lengthens every text by about 40%, only in a development or
+  // end-to-end build and only for a browser that asked for it (NEWLOOK-QA; src/lib/pseudo-locale.ts).
+  // The build check is written out here, not only inside isPseudoLocaleOn(), so a staging or
+  // production build sees `false && …` and leaves the pseudo-locale's code out of the bundle.
+  const isPseudoLocaleBuild = import.meta.env.DEV || import.meta.env.VITE_PSEUDO_LOCALE === 'true';
+  const usePseudoLocale = isPseudoLocaleBuild && isPseudoLocaleOn();
+  if (usePseudoLocale) instance.use(pseudoLocalePostProcessor);
+
   // Connect it to React and start it with what is here already: the Nordic files, Romanian, and
   // English if it was loaded before.
   void instance.use(initReactI18next).init({
+    postProcess: usePseudoLocale ? [PSEUDO_LOCALE_PROCESSOR_NAME] : false,
     // Each language gets a fresh top level per instance, so a feature's text added to one instance
     // (namespace-translations adds ro and en together) never makes another skip it.
     resources: {

@@ -137,9 +137,9 @@ test.describe('chapter editor (S1-E3-02a)', () => {
     await text.click();
     await page.keyboard.press('End');
     await page.keyboard.press('Enter');
-    await page.keyboard.press('Control+b');
+    await page.keyboard.press('ControlOrMeta+b');
     await page.keyboard.type('Important');
-    await page.keyboard.press('Control+b');
+    await page.keyboard.press('ControlOrMeta+b');
     await page.keyboard.type(' <script>alert(1)</script>');
     await expect(toolbar.getByRole('button', { name: 'Bold', exact: true })).toHaveAttribute(
       'aria-pressed',
@@ -163,7 +163,7 @@ test.describe('chapter editor (S1-E3-02a)', () => {
     await expect(text).toContainText('Bunica mea');
     await text.click();
     await page.keyboard.press('End');
-    await page.keyboard.press('Control+Enter');
+    await page.keyboard.press('ControlOrMeta+Enter');
     // Drawn as the toolbar's four diamonds (a mask in the meta colour), not a thin line (G9e).
     const sceneBreak = text.locator('hr');
     await expect(sceneBreak).toBeVisible();

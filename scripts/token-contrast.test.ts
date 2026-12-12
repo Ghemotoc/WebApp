@@ -223,10 +223,10 @@ describe('design token contrast', () => {
     expect(themes.light.get('ink')).toBe('#33283a');
     expect(themes.light.get('heading')).toBe('#2a0e33');
     expect(themes.light.get('body')).toBe('#5f5266');
-    expect(themes.light.get('link')).toBe('#ba1650');
+    expect(themes.light.get('link')).toBe('#ca064b');
     expect(themes.light.get('control-border')).toBe('#6f5a78');
     expect(themes.light.get('focus-ring')).toBe('#2a0e33');
-    expect(themes.light.get('nav-glass')).toBe('#f6f2fa');
+    expect(themes.light.get('nav-glass')).toBe('#f6f1fb');
     expect(themes.light.get('story-ink')).toBe('#2a0e33');
   });
 
@@ -235,9 +235,9 @@ describe('design token contrast', () => {
     expect(themes.night.get('control-border')).toBe('#6b6b75');
     expect(themes.night.get('pill-gold-text')).toBe('#fff4e4');
     // A selected control is the one violet at night; Revolver with white words by day.
-    expect(themes.night.get('quiet-pressed-bg')).toBe('#7b3a91');
+    expect(themes.night.get('quiet-pressed-bg')).toBe('#7f319a');
     expect(themes.night.get('quiet-pressed-text')).toBe('#ffffff');
-    expect(themes.night.get('chip-on')).toBe('#7b3a91');
+    expect(themes.night.get('chip-on')).toBe('#7f319a');
     expect(themes.light.get('quiet-pressed-bg')).toBe('#2a0e33');
     expect(themes.light.get('chip-on')).toBe('#2a0e33');
     // Staff keep their own set until the staff bundle (NEWLOOK-14).
@@ -253,7 +253,7 @@ describe('design token contrast', () => {
     expect(themes.night.get('paper')).toBe('#0e0e10');
     expect(themes.night.get('ink')).toBe('#ffffff');
     expect(themes.night.get('heading')).toBe('#ffffff');
-    expect(themes.night.get('plum-to')).toBe('#ba1650');
+    expect(themes.night.get('plum-to')).toBe('#ca064b');
     expect(themes.night.get('link')).toBe('#ff6b9a');
     expect(themes.night.get('story-ink')).toBe('#ece7ef');
     // No cobalt is left on the main action (the sky genre band keeps its own deep blue).
@@ -277,18 +277,18 @@ describe('design token contrast', () => {
   });
 
   it('draws the main button in one flat raspberry, day and night (NEWLOOK-1a)', () => {
-    // Rules › Colours: raspberry #BA1650, pressed #8F0F3D by day and #D0245F at night; it
-    // replaces the plum #48125D by day and Valentino #7B3A91 at night (CALM-1; 23 Nov 2026).
-    expect(themes.light.get('plum-from')).toBe('#ba1650');
-    expect(themes.light.get('plum-to')).toBe('#ba1650');
-    expect(themes.light.get('plum-hover-from')).toBe('#8f0f3d');
-    expect(themes.light.get('plum-hover-to')).toBe('#8f0f3d');
-    expect(themes.night.get('plum-from')).toBe('#ba1650');
-    expect(themes.night.get('plum-to')).toBe('#ba1650');
+    // Rules › Colours: raspberry #CA064B, pressed #9C0239 by day and #D0245F at night; it
+    // replaces the plum #48125D by day and Valentino #7F319A at night (CALM-1; 23 Nov 2026).
+    expect(themes.light.get('plum-from')).toBe('#ca064b');
+    expect(themes.light.get('plum-to')).toBe('#ca064b');
+    expect(themes.light.get('plum-hover-from')).toBe('#9c0239');
+    expect(themes.light.get('plum-hover-to')).toBe('#9c0239');
+    expect(themes.night.get('plum-from')).toBe('#ca064b');
+    expect(themes.night.get('plum-to')).toBe('#ca064b');
     expect(themes.night.get('plum-hover-from')).toBe('#d0245f');
     expect(themes.night.get('plum-hover-to')).toBe('#d0245f');
     // White labels on the button and its pressed colours (WCAG 2.2, 1.4.3).
-    for (const fill of ['#ba1650', '#8f0f3d', '#d0245f']) {
+    for (const fill of ['#ca064b', '#9c0239', '#d0245f']) {
       expect(contrastRatio('#ffffff', fill)).toBeGreaterThanOrEqual(4.5);
     }
   });
@@ -317,7 +317,7 @@ describe('design token contrast', () => {
   });
 
   it("draws the thread in each look's own accent by day and white at night (CALM-1; NEWLOOK-1a)", () => {
-    expect(themes.light.get('thread')).toBe('#ba1650');
+    expect(themes.light.get('thread')).toBe('#ca064b');
     expect(themes.night.get('thread')).toBe('#ffffff');
     expect(themes.staffLight.get('thread')).toBe(themes.staffLight.get('accent'));
     for (const [look, tokens] of lookTokens) {

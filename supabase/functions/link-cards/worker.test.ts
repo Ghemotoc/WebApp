@@ -1,0 +1,230 @@
+/**
+ * Unit tests for the link-cards worker (NEWLOOK-13b): the key check, drawing and keeping the due
+ * cards, deleting withdrawn and unused files, and the cards whose letters the fonts lack. A fake
+ * drawing and a fake fetch stand in for satori, the database and the Storage API.
+ */
+import { describe, expect, it } from 'vitest';
+
+import englishWords from '../../../src/locales/en/linkCards.json';
+import romanianWords from '../../../src/locales/ro/linkCards.json';
+
+import type { StoryCardDetails } from './cards';
+import {
+  MAX_CARD_BYTES,
+  handleLinkCards,
+  isPng,
+  isSameKey,
+  withProductName,
+  type DueCard,
+  type WorkerOptions,
+} from './worker';
+
+/** A call the fake fetch saw. */
+interface SeenCall {
+  url: string;
+  method: string;
+  body: unknown;
+}
+
+/** The first bytes of every PNG, then a little more. */
+const pngBytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3]);
+
+/** An Everyone story's details. */
+function storyDetails(title = 'The Lantern Keeper'): StoryCardDetails {
+  return {
+    kind: 'story',
+    language: 'en',
+    title,
+    writer: 'Mara Ilie',
+    blurb: null,
+    rating: 'all_ages',
+    category_slug: 'fiction',
+    genre: null,
+    completion: 'completed',
+    chapter_count: 2,
+    year: null,
+    cover: { kind: 'automatic', background: null, style: null },
+  };
+}
+
+/** What the fake project answers. */
+interface FakeAnswers {
+  due: DueCard[];
+  withdrawn?: string[];
+  unused?: string[];
+  uploadWorks?: boolean;
+  claimWorks?: boolean;
+}
+
+/**
+ * Worker options with a fake project and a fake drawing.
+ *
+ * @param answers - what the database and Storage answer
+ * @param drawing - the bytes the fake drawing returns
+ * @returns the options and the calls seen
+ */
+function fakeProject(answers: FakeAnswers, drawing: Uint8Array = pngBytes) {
+  const calls: SeenCall[] = [];
+  let nameNumber = 0;
+  const fetchFunction = (async (url: string, init: RequestInit) => {
+    const isJson = typeof init.body === 'string';
+    calls.push({ url, method: init.method ?? 'GET', body: isJson ? JSON.parse(String(init.body)) : 'bytes' });
+    if (url.endsWith('/rpc/link_card_worker_claim')) {
+      if (answers.claimWorks === false) return new Response('no', { status: 500 });
+      return Response.json({ due: answers.due, withdrawn: answers.withdrawn ?? [] });
+    }
+    if (url.endsWith('/rpc/link_card_worker_save')) {
+      const items = (JSON.parse(String(init.body)) as { items: unknown[] }).items;
+      return Response.json({ saved: items.length, unused: answers.unused ?? [] });
+    }
+    if (init.method === 'POST') return answers.uploadWorks === false ? new Response('no', { status: 500 }) : Response.json({});
+    return Response.json([]);
+  }) as typeof fetch;
+  const options: WorkerOptions = {
+    supabaseUrl: 'https://project.example',
+    serviceRoleKey: 'service-key',
+    workerKey: 'worker-key',
+    brand: { name: 'Example', mark: 'data:,c', markOnDark: 'data:,d' },
+    wordsByLanguage: { en: englishWords, ro: romanianWords },
+    draw: async () => drawing,
+    newName: () => `00000000-0000-4000-8000-00000000000${(nameNumber += 1)}`,
+    fetchFunction,
+  };
+  return { options, calls };
+}
+
+/** A call from the database with the given key. */
+function callWith(key: string, method = 'POST'): Request {
+  return new Request('https://project.example/functions/v1/link-cards', {
+    method,
+    headers: { Authorization: `Bearer ${key}` },
+  });
+}
+
+describe('handleLinkCards', () => {
+  it('refuses anything but POST', async () => {
+    const { options } = fakeProject({ due: [] });
+    expect((await handleLinkCards(callWith('worker-key', 'GET'), options)).status).toBe(405);
+  });
+
+  it('answers "not set up" while the key or the brand is missing', async () => {
+    const withoutKey = fakeProject({ due: [] }).options;
+    expect((await handleLinkCards(callWith(''), { ...withoutKey, workerKey: undefined })).status).toBe(503);
+    expect((await handleLinkCards(callWith('worker-key'), { ...withoutKey, brand: null })).status).toBe(503);
+  });
+
+  it('refuses a wrong key without asking the database anything', async () => {
+    const { options, calls } = fakeProject({ due: [] });
+    expect((await handleLinkCards(callWith('guess'), options)).status).toBe(401);
+    expect(calls).toEqual([]);
+  });
+
+  it('draws each due card, uploads it under a new name and points the card at it', async () => {
+    const due: DueCard = { card_id: 'card-1', version: 'v1', details: storyDetails() };
+    const { options, calls } = fakeProject({ due: [due] });
+    const answer = await handleLinkCards(callWith('worker-key'), options);
+    expect(await answer.json()).toEqual({ drawn: 1, undrawable: 0, saved: 1, failed: 0, withdrawn: 0 });
+    const upload = calls.find((call) => call.url.includes('/storage/v1/object/link-cards/'));
+    expect(upload?.url).toBe('https://project.example/storage/v1/object/link-cards/00000000-0000-4000-8000-000000000001.png');
+    const save = calls.find((call) => call.url.endsWith('/rpc/link_card_worker_save'));
+    expect(save?.body).toEqual({
+      items: [
+        {
+          card_id: 'card-1',
+          version: 'v1',
+          file_path: '00000000-0000-4000-8000-000000000001.png',
+          alt_text: 'The Lantern Keeper by Mara Ilie, a story on Example.',
+        },
+      ],
+    });
+  });
+
+  it('answers 202 at once and draws afterwards when it can run work after the answer', async () => {
+    const due: DueCard = { card_id: 'card-1', version: 'v1', details: storyDetails() };
+    const { options, calls } = fakeProject({ due: [due] });
+    const later: Promise<unknown>[] = [];
+    const answer = await handleLinkCards(callWith('worker-key'), { ...options, runLater: (task) => later.push(task) });
+    expect(answer.status).toBe(202);
+    await Promise.all(later);
+    expect(calls.some((call) => call.url.endsWith('/rpc/link_card_worker_save'))).toBe(true);
+  });
+
+  it('asks for the next batch only after a full one, so batches run one after another', async () => {
+    const due = (id: string): DueCard => ({ card_id: id, version: 'v1', details: storyDetails() });
+    let nextCalls = 0;
+    const callNext = async () => {
+      nextCalls += 1;
+    };
+    const full = fakeProject({ due: [due('card-1'), due('card-2')] });
+    await handleLinkCards(callWith('worker-key'), { ...full.options, batchSize: 2, callNext });
+    expect(nextCalls).toBe(1);
+    const short = fakeProject({ due: [due('card-3')] });
+    await handleLinkCards(callWith('worker-key'), { ...short.options, batchSize: 2, callNext });
+    expect(nextCalls).toBe(1);
+    const claim = short.calls.find((call) => call.url.endsWith('/rpc/link_card_worker_claim'));
+    expect(claim?.body).toEqual({ batch_size: 2 });
+  });
+
+  it('deletes the files of withdrawn cards and the drawings the database did not take', async () => {
+    const due: DueCard = { card_id: 'card-1', version: 'v1', details: storyDetails() };
+    const { options, calls } = fakeProject({ due: [due], withdrawn: ['old.png'], unused: ['late.png'] });
+    const answer = await handleLinkCards(callWith('worker-key'), options);
+    expect((await answer.json()).withdrawn).toBe(1);
+    const deletes = calls.filter((call) => call.method === 'DELETE').map((call) => call.body);
+    expect(deletes).toEqual([{ prefixes: ['old.png'] }, { prefixes: ['late.png'] }]);
+  });
+
+  it('keeps a card whose letters the fonts lack without a picture, and draws nothing for it', async () => {
+    const due: DueCard = { card_id: 'card-2', version: 'v2', details: storyDetails('ألف ليلة وليلة') };
+    const { options, calls } = fakeProject({ due: [due] });
+    const answer = await handleLinkCards(callWith('worker-key'), options);
+    expect(await answer.json()).toEqual({ drawn: 0, undrawable: 1, saved: 1, failed: 0, withdrawn: 0 });
+    expect(calls.some((call) => call.url.includes('/storage/v1/object/link-cards/'))).toBe(false);
+    const save = calls.find((call) => call.url.endsWith('/rpc/link_card_worker_save'));
+    expect(save?.body).toEqual({ items: [{ card_id: 'card-2', version: 'v2', undrawable: true }] });
+  });
+
+  it('counts a drawing that is not a PNG, or too big, as failed and keeps nothing', async () => {
+    const due: DueCard = { card_id: 'card-1', version: 'v1', details: storyDetails() };
+    const notPng = fakeProject({ due: [due] }, new Uint8Array([1, 2, 3]));
+    expect((await (await handleLinkCards(callWith('worker-key'), notPng.options)).json()).failed).toBe(1);
+    const tooBig = new Uint8Array(MAX_CARD_BYTES + 1);
+    tooBig.set(pngBytes);
+    const big = fakeProject({ due: [due] }, tooBig);
+    expect((await (await handleLinkCards(callWith('worker-key'), big.options)).json()).failed).toBe(1);
+    expect(big.calls.some((call) => call.url.endsWith('/rpc/link_card_worker_save'))).toBe(false);
+  });
+
+  it('counts a failed upload as failed', async () => {
+    const due: DueCard = { card_id: 'card-1', version: 'v1', details: storyDetails() };
+    const { options } = fakeProject({ due: [due], uploadWorks: false });
+    expect((await (await handleLinkCards(callWith('worker-key'), options)).json()).failed).toBe(1);
+  });
+
+  it('answers 502 when the database can’t be reached', async () => {
+    const { options } = fakeProject({ due: [], claimWorks: false });
+    expect((await handleLinkCards(callWith('worker-key'), options)).status).toBe(502);
+  });
+});
+
+describe('isSameKey and isPng', () => {
+  it('matches only the exact key', () => {
+    expect(isSameKey('worker-key', 'worker-key')).toBe(true);
+    expect(isSameKey('worker-ke', 'worker-key')).toBe(false);
+    expect(isSameKey('', 'worker-key')).toBe(false);
+  });
+
+  it('knows a PNG by its signature', () => {
+    expect(isPng(pngBytes)).toBe(true);
+    expect(isPng(new Uint8Array([0xff, 0xd8, 0xff]))).toBe(false);
+  });
+});
+
+describe('withProductName', () => {
+  it('fills the product name staff wrote as a placeholder, quotes and all', () => {
+    const due: DueCard = { card_id: 'card-1', version: 'v1', details: storyDetails('What {{productName}} can do') };
+    const filled = withProductName(due, 'Example "Books"');
+    expect(filled.details).toMatchObject({ title: 'What Example "Books" can do' });
+    expect(filled.version).toBe('v1');
+  });
+});

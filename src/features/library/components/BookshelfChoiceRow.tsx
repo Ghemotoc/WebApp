@@ -90,7 +90,7 @@ export function BookshelfChoiceRow({ choice, places, onChange, index }: Bookshel
       />
       <span className="flex min-w-0 flex-1 flex-col">
         {/* "anywhere" lets a name that is one long word wrap inside a phone's width (GAPS-6). */}
-        <span className="type-label [overflow-wrap:anywhere] text-ink-heading">{choice.name}</span>
+        <span className="type-label wrap-anywhere text-ink-heading">{choice.name}</span>
         <span className="type-meta text-ink-muted">{howFull}</span>
       </span>
       <button

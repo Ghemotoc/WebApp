@@ -28,7 +28,7 @@ function NothingToContinue() {
       <p className="m-0 type-body text-ink-muted">{t('continue.empty')}</p>
       <Link
         to="/discover"
-        className="inline-flex h-11 items-center rounded-full button-main px-4 type-body font-semibold whitespace-nowrap no-underline"
+        className="inline-flex h-11 max-w-full items-center rounded-full button-main px-4 text-center type-body font-semibold whitespace-normal no-underline min-[600px]:whitespace-nowrap"
       >
         {t('continue.findStory')}
       </Link>

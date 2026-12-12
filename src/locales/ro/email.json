@@ -91,8 +91,8 @@
     "subjectLoginMethod": "O schimbare la felul în care intri pe {{productName}}",
     "loginMethodAdded": "Un nou mod de autentificare a fost conectat la contul tău. Le vezi pe toate în Setări, la Moduri de autentificare. Dacă nu ai fost tu, schimbă-ți parola și scrie-ne.",
     "loginMethodRemoved": "Un mod de autentificare a fost deconectat de la contul tău. Le vezi pe cele rămase în Setări, la Moduri de autentificare. Dacă nu ai fost tu, schimbă-ți parola și scrie-ne.",
-    "subjectClassArchived": "Spațiul clasei a fost arhivat: păstrează copii ale diplomelor",
-    "classArchived": "Spațiul clasei „{{space}}” a fost arhivat. Salvează-ți copii ale diplomelor în 30 de zile: după aceea, numele reale tipărite pe ele se șterg.",
+    "subjectClassArchived": "Spațiul clasei a fost arhivat: diplomele rămân",
+    "classArchived": "Spațiul clasei „{{space}}” a fost arhivat. Diplomele lui rămân în Diplome și pot fi exportate în continuare cu numele reale, pentru tipărit.",
     "subjectDataRequestConfirm": "Tu ai trimis această cerere privind datele?",
     "dataRequestConfirm": "Am primit o cerere privind datele din contul tău ({{reference}}) prin email sau poștă, nu din contul tău. Intră în cont și deschide Setări, la Cereri privind datele, ca să ne spui dacă tu ai trimis-o. Dacă nu, spune-ne acolo: nu îi vom da curs.",
     "subjectDataRequestExtended": "Avem nevoie de mai mult timp pentru cererea ta privind datele",
@@ -157,6 +157,13 @@
     "linkBody": "Cineva a cerut o insignă de Profesor pe {{productName}} și a dat această adresă ca adresă de la școală. Deschide linkul ca să confirmi că este a ta.",
     "linkAction": "Confirmă adresa de la școală: {{link}}",
     "linkNotYou": "Nu ai cerut asta? Ignoră acest email și nu se schimbă nimic. Linkul nu mai funcționează după o vreme."
+  },
+  "ageProof": {
+    "guardianSubject": "{{name}} te roagă să-i confirmi vârsta pe {{productName}}",
+    "guardianBody": "{{name}} a dat adresa ta ca părinte sau tutore. Verificarea vârstei după chip nu s-a potrivit cu data nașterii din cont și nu are un act de identitate al său, așa că avem nevoie de ajutorul tău ca să-i confirmăm vârsta. Până atunci poate doar să citească.",
+    "guardianAction": "Trimite o fotografie a actului tău de identitate și a certificatului său de naștere, ambele întregi, fără nimic acoperit: {{link}}",
+    "guardianPrivacy": "O persoană din echipă verifică ambele fișiere și le ștergem imediat ce decidem, cel târziu după 30 de zile. Păstrăm doar rezultatul.",
+    "guardianDeadline": "Linkul funcționează până pe {{deadline}}. Nu ești părintele sau tutorele său? Deschide linkul și alege Nu e pentru mine sau ignoră acest email."
   },
   "supportTickets": {
     "acknowledgementSubject": "Cerere primită [#{{number}}] · {{productName}}",

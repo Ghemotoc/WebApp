@@ -116,7 +116,7 @@ export function Footer({ about, endSlot }: FooterProps) {
       <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-8 min-[1024px]:grid-cols-[minmax(0,2.4fr)_repeat(4,minmax(0,1fr))] min-[1024px]:gap-6 min-[1200px]:gap-8">
         {/* The words: the whole width under 1,024 px, then the wider first column. Long words
             break inside the column rather than run past it (board B23, the break test). */}
-        <div className="col-span-2 min-w-0 [overflow-wrap:anywhere] min-[1024px]:col-span-1">
+        <div className="col-span-2 min-w-0 wrap-anywhere min-[1024px]:col-span-1">
           {about ?? (
             <p className="m-0 max-w-[56ch] type-meta text-on-footer">{t('shell.footer.about')}</p>
           )}

@@ -96,7 +96,7 @@ test.describe('in-app notifications (S1-E7-01)', () => {
     browser,
   }) => {
     // Design books item 16 (Robert's pick, 24 Nov 2026): something new shows a small count, 1 to 9
-    // then 9+. Since NEWLOOK-9a (board A01) it sits on the quiet Inbox button, raspberry #BA1650
+    // then 9+. Since NEWLOOK-9a (board A01) it sits on the quiet Inbox button, raspberry #CA064B
     // with white figures by day and at night; the link's name ("Inbox, 3 new") carries the full
     // count, so the count is aria-hidden and never the only cue.
     const page = await openSignedIn(browser);
@@ -111,7 +111,7 @@ test.describe('in-app notifications (S1-E7-01)', () => {
     const badge = inbox.locator('[data-count-badge]');
     await expect(badge).toHaveAttribute('data-glyph', count > 9 ? '9+' : String(count));
     await expect(badge).toHaveAttribute('aria-hidden', 'true');
-    await expect(badge).toHaveCSS('background-color', 'rgb(186, 22, 80)');
+    await expect(badge).toHaveCSS('background-color', 'rgb(202, 6, 75)');
     await expect(badge).toHaveCSS('color', 'rgb(255, 255, 255)');
     await page.context().close();
   });

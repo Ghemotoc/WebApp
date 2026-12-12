@@ -24,6 +24,7 @@ import { useIssueClassCertificates } from '../hooks/useClassCertificates';
 import { certificateDate, certificateLanguageOf } from '../lib/certificateDate';
 import type { CertificateLook } from '../lib/certificateLook';
 import { competitionCertificateEntries } from '../lib/competitionCertificates';
+import { printedNameOf } from '../lib/printedName';
 import { useCertificatesTranslation } from '../registerCertificatesTranslations';
 
 import { CertificateEntryRows, type CompetitionCertificateEntrant } from './CertificateEntryRows';
@@ -89,6 +90,19 @@ function ResultsSection({
 }
 
 /**
+ * The preview's pupil: the first entrant's printed name and result (CERT-1: pen name or @username).
+ *
+ * @param first - the first entrant, if any
+ * @returns the preview entry
+ */
+function previewEntryOf(first: CompetitionCertificateEntrant | undefined) {
+  return {
+    name: first === undefined ? null : printedNameOf(first),
+    result: first?.result ?? 'participant',
+  };
+}
+
+/**
  * Renders the form.
  *
  * @returns the form, or a note when nobody entered
@@ -135,7 +149,7 @@ export function CompetitionCertificatesForm({
           programmeName: competition.name,
           className: space.name,
           slug: space.slug,
-          entry: { name: first?.displayName ?? null, result: first?.result ?? 'participant' },
+          entry: previewEntryOf(first),
         }}
       >
         <ResultsSection competition={competition} entrants={entrants} />

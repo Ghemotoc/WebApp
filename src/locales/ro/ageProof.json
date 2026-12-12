@@ -1,0 +1,136 @@
+{
+  "notes": {
+    "readTitle": "Citește mai departe",
+    "readText": "Postările așteaptă verificarea.",
+    "personTitle": "O persoană decide",
+    "personText": "Ștergem fișierul după decizie."
+  },
+  "needed": {
+    "heading": "Vârsta nu e confirmată",
+    "result": "Fața și data nașterii nu se potrivesc. Didit a șters fotografia.",
+    "nextTitle": "Urmează: un document",
+    "nextText": "O persoană îl verifică, de obicei în 2 zile lucrătoare.",
+    "send": "Trimite dovada",
+    "readOnly": "Până atunci, citești, dar nu postezi. Nu închidem contul pentru asta.",
+    "refusedTitle": "Neconfirmată",
+    "sendAnother": "Trimite alt document"
+  },
+  "page": {
+    "documentTitle": "Trimite dovada vârstei",
+    "title1": "Arată",
+    "title2": "data nașterii.",
+    "lead": "O persoană verifică un document, apoi îl ștergem.",
+    "guardianTitle1": "Cere ajutorul unui",
+    "guardianTitle2": "părinte sau tutore.",
+    "guardianLead": "Ei trimit actul lor și certificatul de naștere. Le ștergem pe amândouă după verificare.",
+    "heading": "Trimite dovada vârstei",
+    "intro": "O fotografie sau o scanare cu data nașterii.",
+    "notNeeded": "Acum nu e nevoie de dovada vârstei.",
+    "backToCheck": "Verificarea vârstei",
+    "loadFailed": "Pagina nu s-a încărcat. Încearcă din nou peste puțin timp."
+  },
+  "whose": {
+    "legend": "Al cui act",
+    "own": "Act propriu",
+    "ownLine": "Pașaport, carte de identitate, permis, certificat de naștere sau carnet de elev.",
+    "guardian": "Al unui părinte sau tutore",
+    "guardianLine": "Ei trimit actul lor și certificatul de naștere."
+  },
+  "kinds": {
+    "label": "Document",
+    "passport": "Pașaport",
+    "id_card": "Carte de identitate",
+    "driving_licence": "Permis de conducere",
+    "birth_certificate": "Certificat de naștere",
+    "school_card": "Carnet de elev cu data nașterii"
+  },
+  "file": {
+    "label": "Fișierul",
+    "hint": "JPG, PNG sau PDF, până la 10 MB",
+    "whole": "Arată tot documentul, fără nimic acoperit.",
+    "wholeBoth": "Arată ambele documente întregi, fără nimic acoperit.",
+    "deleted": "Șters după verificare",
+    "deletedTip": "Îl folosim doar pentru această verificare (GDPR). O persoană îl vede și îl ștergem după decizie, în cel mult 30 de zile. Păstrăm doar rezultatul, data și metoda.",
+    "deletedTipButton": "Ce se întâmplă cu fișierul"
+  },
+  "own": {
+    "send": "Trimite dovada",
+    "sending": "Se trimite…"
+  },
+  "failures": {
+    "wrong_type": "Alege un fișier JPG, PNG sau PDF.",
+    "too_big": "Fișierul are peste 10 MB.",
+    "no_file": "Alege un fișier.",
+    "unknown_kind": "Alege tipul documentului.",
+    "not_available": "Acum nu e nevoie de dovada vârstei.",
+    "unavailable": "Nu s-a trimis. Încearcă din nou peste puțin timp."
+  },
+  "guardianLink": {
+    "intro": "Le trimitem pe email un link privat. Nu e nevoie de cont.",
+    "emailLabel": "Emailul părintelui sau tutorelui",
+    "languageLegend": "Limba emailului",
+    "send": "Trimite linkul",
+    "sending": "Se trimite…",
+    "sentTitle": "Trimis la {{email}}",
+    "sentText": "Linkul merge 14 zile.",
+    "sendAgain": "Trimite din nou",
+    "changeEmail": "Schimbă emailul",
+    "declined": "Persoana de la {{email}} a ales „Nu e pentru mine”. Trimite linkul altcuiva sau trimite un document.",
+    "failures": {
+      "signed_out": "Intră din nou în cont, apoi trimite linkul.",
+      "invalid": "Verifică emailul.",
+      "own_email": "Acesta e emailul contului. Folosește emailul părintelui sau tutorelui.",
+      "not_available": "Acum nu e nevoie de dovada vârstei.",
+      "too_soon": "Așteaptă un minut înainte să trimiți din nou.",
+      "unavailable": "Nu s-a trimis. Încearcă din nou peste puțin timp."
+    }
+  },
+  "languages": {
+    "en": "English",
+    "ro": "Română"
+  },
+  "sent": {
+    "documentTitle": "Dovada a ajuns",
+    "title1": "Mulțumim.",
+    "title2": "",
+    "lead": "Citește mai departe cât verificăm.",
+    "heading": "Trimis",
+    "receivedTitle": "Dovada a ajuns",
+    "receivedText": "De obicei verificăm în 2 zile lucrătoare și răspundem în Inbox și pe email.",
+    "fileTitle": "Fișierul",
+    "fileText": "Doar echipa îl vede. Îl ștergem după verificare, cel târziu pe {{date}}.",
+    "keepReading": "Citește mai departe",
+    "sendAnother": "Trimite alt document"
+  },
+  "guardian": {
+    "documentTitle": "Dovada vârstei",
+    "title1": "O verificare",
+    "title2": "rapidă.",
+    "lead": "{{name}} are nevoie de ajutor la verificarea vârstei pe {{productName}}, unde oamenii citesc și scriu povești.",
+    "whyTitle": "De ce acest email",
+    "whyText": "{{name}} nu are act, așa că un părinte sau tutore ajută.",
+    "deletedTitle": "Șterse după",
+    "deletedText": "Ștergem ambele fișiere după verificare, în cel mult 30 de zile.",
+    "heading": "Dovada vârstei pentru {{name}}",
+    "intro": "Trimite două fișiere. O persoană le verifică.",
+    "idLabel": "Actul părintelui sau tutorelui",
+    "certificateLabel": "Certificatul de naștere al {{name}}",
+    "tick": "Sunt părintele sau tutorele lui {{name}}.",
+    "tickNeeded": "Bifează ca să trimiți.",
+    "send": "Trimite",
+    "sending": "Se trimite…",
+    "notForMe": "Nu e pentru mine",
+    "doneHeading": "Trimis",
+    "doneText": "O persoană din echipă verifică ambele fișiere, de obicei în 2 zile lucrătoare. {{name}} primește răspunsul în Inbox și pe email.",
+    "declinedHeading": "Mulțumim",
+    "declinedText": "Linkul nu mai merge. Am anunțat echipa.",
+    "usedHeading": "Deja trimis",
+    "usedText": "Fișierele au ajuns. O persoană din echipă le verifică.",
+    "expiredHeading": "Linkul a expirat",
+    "expiredText": "A mers 14 zile. {{name}} poate trimite unul nou.",
+    "goneHeading": "Linkul nu merge",
+    "goneText": "A fost înlocuit sau contul nu mai există.",
+    "loadFailed": "Pagina nu s-a încărcat. Încearcă din nou peste puțin timp.",
+    "noToken": "Pagina are nevoie de linkul întreg din email."
+  }
+}

@@ -4,7 +4,7 @@
  *
  * The rule (the new look, NEWLOOK-1a, Rules › Components; kit .chip): a 12 px rounded
  * rectangle 36 px tall with a 44 px touch target, the white field fill (button-glass) with the
- * 3:1 control edge, Inter 600 13/18; selected, it turns Revolver with white words (violet #7B3A91
+ * 3:1 control edge, Inter 600 13/18; selected, it turns Revolver with white words (violet #7F319A
  * at night) and shows a tick, with aria-pressed, never colour alone. A visible focus ring for the
  * keyboard.
  * Who uses it: filters on Discover and Search, tabs in the admin site.

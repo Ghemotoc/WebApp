@@ -83,7 +83,7 @@ function FlagSubject({ flag }: { flag: ClassPointFlag }) {
   const { t } = useClassPointsTranslation();
   if (flag.chapter !== null) {
     return (
-      <p className="m-0 text-ink-muted [overflow-wrap:anywhere]">
+      <p className="m-0 text-ink-muted wrap-anywhere">
         {t('staff.flagChapter', {
           story: flag.chapter.storyTitle,
           number: flag.chapter.position,
@@ -123,7 +123,7 @@ export function StaffFlagCard({ flag }: { flag: ClassPointFlag }) {
       </div>
       <FlagSubject flag={flag} />
       {flag.note !== null && (
-        <p className="m-0 text-ink-muted [overflow-wrap:anywhere]">
+        <p className="m-0 text-ink-muted wrap-anywhere">
           {t('staff.flagNote', { note: flag.note })}
         </p>
       )}

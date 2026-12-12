@@ -21,6 +21,7 @@ import type { SetStoryAnswer, StoryAnswers, StoryFieldErrors } from '../hooks/st
 
 import { FormSection } from './FormSection';
 import { LanguagePicker } from './LanguagePicker';
+import { useTitleLimitHint } from '@/components/ui/titleLimit';
 
 /** What the section needs. */
 export interface StoryBasicsSectionProps {
@@ -38,6 +39,7 @@ export interface StoryBasicsSectionProps {
  */
 export function StoryBasicsSection({ answers, errors, languages, set }: StoryBasicsSectionProps) {
   const { t } = useTranslation('writing');
+  const titleHint = useTitleLimitHint(answers.title, MAXIMUM_TITLE_LENGTH);
   return (
     <FormSection legend={t('newStory.basics')}>
       <TextInput
@@ -45,6 +47,7 @@ export function StoryBasicsSection({ answers, errors, languages, set }: StoryBas
         label={t('newStory.title')}
         value={answers.title}
         maxLength={MAXIMUM_TITLE_LENGTH}
+        hint={titleHint}
         autoComplete="off"
         onChange={(event) => set('title', event.target.value)}
         errorMessage={errors.title === undefined ? undefined : t(errors.title)}

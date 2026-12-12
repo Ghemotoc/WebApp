@@ -45,12 +45,19 @@ export async function elementsPastTheEdge(page: Page): Promise<string> {
         )
         .join(' | ');
     }
-    return innermost
-      .slice(0, 5)
-      .map(
-        (element) =>
-          `${element.tagName.toLowerCase()}.${String(element.getAttribute('class') ?? '').slice(0, 120)}`,
-      )
-      .join(' | ');
+    // An element with no class of its own is named with its nearest parent that has one and its
+    // first words, so the report says where to look ("span in p.flex …: Copying is off…").
+    const describe = (element: Element): string => {
+      const own = `${element.tagName.toLowerCase()}.${String(element.getAttribute('class') ?? '').slice(0, 120)}`;
+      if (element.getAttribute('class')) return own;
+      const parent = element.parentElement?.closest('[class]');
+      const parentName =
+        parent === null || parent === undefined
+          ? ''
+          : ` in ${parent.tagName.toLowerCase()}.${String(parent.getAttribute('class')).slice(0, 80)}`;
+      const words = (element.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 50);
+      return `${own}${parentName}: "${words}" (right ${Math.round(element.getBoundingClientRect().right)})`;
+    };
+    return innermost.slice(0, 5).map(describe).join(' | ');
   });
 }

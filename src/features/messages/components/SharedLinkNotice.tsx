@@ -27,7 +27,7 @@ export function SharedLinkNotice({ hasOpenChat }: { hasOpenChat: boolean }) {
     <Notice tone="info">
       <span className="flex flex-col gap-2">
         <span>{t(hasOpenChat ? 'share.ready' : 'share.pick')}</span>
-        <span className="font-semibold [overflow-wrap:anywhere]">{shared.link}</span>
+        <span className="font-semibold wrap-anywhere">{shared.link}</span>
         <Button variant="secondary" className="w-fit" onClick={shared.clear}>
           {t('share.cancel')}
         </Button>

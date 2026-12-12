@@ -280,7 +280,7 @@
   },
   "errors": {
     "titleMissing": "Dă-i poveștii un titlu.",
-    "titleTooLong": "Un titlu poate avea cel mult 120 de caractere.",
+    "titleTooLong": "Un titlu poate avea cel mult 200 de caractere.",
     "blurbTooLong": "Descrierea scurtă poate avea cel mult 500 de caractere.",
     "languageMissing": "Alege limba în care e scrisă povestea.",
     "categoryMissing": "Alege o categorie.",

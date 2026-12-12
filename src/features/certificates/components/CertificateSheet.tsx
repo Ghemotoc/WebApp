@@ -4,7 +4,7 @@
  * 28 Nov 2026).
  *
  * What it shows, top to bottom and centred (G16): the seal, the kicker "A story well told", the
- * name it is awarded to (the real name the student typed, or the pen name), the sentence with the
+ * name it is awarded to (the pen name, or the @username without one; CERT-1), the sentence with the
  * result, the programme, the class and the month (CertificateSentence), the two signatures side
  * by side (the teacher above the school's name, then the product's name above "Issued by"; story
  * criterion 4: co-signed by us and the teacher) and the issued line: the date, "signed
@@ -20,7 +20,8 @@
  * dark ink, the same by day and at night, so they keep their contrast on every colour; the frame
  * prints in colour too. Since G13b the seal shows the school's crest when the teacher chose it and
  * its picture passed the check; until then, the cat.
- * Who shows it: CertificatePage. Decorative: the frame, pattern and seal, hidden from screen
+ * Who shows it: CertificatePage, and ClassCertificateExport (G14), which passes the real name the
+ * teacher typed for that print only (awardedName; never stored, CERT-1). Decorative: the frame, pattern and seal, hidden from screen
  * readers (no doodles; the boards' QR code is left out).
  */
 import type { TFunction } from 'i18next';
@@ -132,20 +133,22 @@ function programmeOf(certificate: MyCertificate, language: CertificateLanguage):
  *
  * @param props.certificate - the certificate
  * @param props.language - the language it prints in
+ * @param props.awardedName - a name typed by the teacher for an export with real names (G14);
+ *   left out, the sheet prints the pen name, or the @username without one
  * @returns the sheet
  */
 export function CertificateSheet({
   certificate,
   language,
+  awardedName = certificate.penName,
 }: {
   certificate: MyCertificate;
   language: CertificateLanguage;
+  awardedName?: string;
 }) {
   useCertificatesTranslation();
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(language, 'certificates');
-  // Criterion 2: the real name only when the student typed one, otherwise the pen name.
-  const awardedName = certificate.printedName ?? certificate.penName;
   // G13b: the crest it was signed with, once its check passed; null keeps the cat.
   const crestUrl = useSignedCertificateCrest(certificate.crest).data ?? null;
   return (

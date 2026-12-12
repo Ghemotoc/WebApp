@@ -28,8 +28,8 @@ import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser } from './support/personas';
 
 /** The home heading in each seeded language. */
-const romanianHeading = 'Scrie povești. Fii citit.';
-const englishHeading = 'Write stories. Get read.';
+const romanianHeading = 'Citește mai mult. Scrie mai mult. Discută cu lumea.';
+const englishHeading = 'Read more. Write more. Talk about it.';
 
 /**
  * Opens an address as a signed-out visitor who has chosen a language in this browser.

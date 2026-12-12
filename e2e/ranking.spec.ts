@@ -142,9 +142,9 @@ test.describe('popularity ranking (S1-E5-03)', () => {
   test('"How ranking works" opens the terms at the ranking section', async ({ browser }) => {
     const page = await openAsVisitor(browser, '/discover');
     await page.getByRole('link', { name: 'How ranking works' }).click();
-    await expect(page).toHaveURL(/\/legal\/terms#section-5$/);
-    await expect(page.locator('#section-5')).toBeInViewport();
-    await expect(page.locator('#section-5')).toContainText(/rank/i);
+    await expect(page).toHaveURL(/\/legal\/terms#section-10$/);
+    await expect(page.locator('#section-10')).toBeInViewport();
+    await expect(page.locator('#section-10')).toContainText(/rank/i);
   });
 
   // Board B01 lists Chapters, Readers (Reads here: the platform keeps read totals, never who

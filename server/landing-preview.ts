@@ -7,8 +7,9 @@
  * this handler takes the app's index.html, asks landing_page() what a visitor who isn't logged in
  * sees (only the live version, never a draft) and writes into the page's <head> the title, the
  * description and the Open Graph and Twitter tags: the hero's title and introduction, in Romanian
- * (the interface opens in Romanian for everyone, decided 17 Oct 2026), and a plain picture in the
- * page's theme colour. Staff's search title and description (S1-E11-38) win over the hero's words,
+ * (the interface opens in Romanian for everyone, decided 17 Oct 2026), and the page's drawn link
+ * card (NEWLOOK-13b, board P05, from landing_link_card()) or, while none is drawn, a plain picture
+ * in the page's theme colour. Staff's search title and description (S1-E11-38) win over the hero's words,
  * and a canonical link names the page's one address. A live page is indexable unless staff hid it
  * from search engines; an unknown, archived or not yet live address gets noindex. If the database can't be reached, the page goes out unchanged.
  * SEO-FIX-1 (Search Console, 4 Dec 2026: Google picked "/c/apps" over "/ro/ro/c/apps" as the same
@@ -21,7 +22,8 @@
  * JavaScript doesn't see an empty page.
  * Who calls it: functions/c/[[path]].ts on Cloudflare Pages, and server/pages-functions-plugin.ts
  * locally (npm run dev, npm run preview and the end-to-end tests).
- * What it calls: the Supabase REST endpoint /rest/v1/rpc/landing_page with the public anon key,
+ * What it calls: the Supabase REST endpoints /rest/v1/rpc/landing_page and landing_link_card with
+ * the public anon key,
  * the shared helpers in server/link-preview.ts, and src/lib/searchWords.ts for the words (shared
  * with Staff › Website › Search and sharing, S1-E11-39).
  * Never logged: the request, the visitor or any page text (CLAUDE.md rule 12).
@@ -30,8 +32,11 @@ import {
   escapeHtml,
   injectIntoHead,
   injectIntoRoot,
+  linkCardFrom,
+  linkCardTags,
   siteNameOf,
   type DatabaseSettings,
+  type LinkCard,
 } from './link-preview.ts';
 import { linkPreviewPalette } from './link-preview-palette.ts';
 import {
@@ -55,6 +60,11 @@ export interface LandingPreview {
    * written into the first HTML as real text (SEO-FIX-1). Missing in older callers and tests.
    */
   visible?: { heading: string; intro: string };
+  /**
+   * The page's drawn link card in this language (NEWLOOK-13b, board P05), or null (or left out)
+   * while none is drawn, and the preview keeps the plain colour square.
+   */
+  card?: LinkCard | null;
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
@@ -214,7 +224,64 @@ export async function fetchLandingPreview(
   if (!response.ok) throw new Error(`landing_page answered ${response.status}`);
   // Step 2: no page, or a page without a title, has no preview.
   const row = (await response.json()) as LandingRow | null;
-  return row === null ? null : landingPreviewFrom(row, language);
+  if (row === null) return null;
+  const preview = landingPreviewFrom(row, language);
+  // Step 3 (NEWLOOK-13b): the drawn card joins a live page's preview.
+  if (preview !== null) preview.card = await landingLinkCardOrNull(settings, slug, language);
+  return preview;
+}
+
+/**
+ * Asks the database for a landing page's drawn card in one language (NEWLOOK-13b).
+ *
+ * @param settings - the Supabase address and public anon key
+ * @param slug - the page's name
+ * @param language - the language the address reads the page in
+ * @returns the card, or null while none is drawn or when the database can't answer (the preview
+ *   then keeps the colour square: the card is a nicety)
+ */
+export async function landingLinkCardOrNull(
+  settings: DatabaseSettings,
+  slug: string,
+  language: LandingLanguage,
+): Promise<LinkCard | null> {
+  try {
+    const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/landing_link_card`, {
+      method: 'POST',
+      headers: {
+        apikey: settings.anonKey,
+        Authorization: `Bearer ${settings.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ page_slug: slug, wanted_language: language }),
+    });
+    if (!response.ok) throw new Error(`landing_link_card answered ${response.status}`);
+    const card = (await response.json()) as { path: string; alt: string } | null;
+    return linkCardFrom(settings.supabaseUrl, card);
+  } catch {
+    console.warn('Landing preview: the link card could not be read; the colour square stays.');
+    return null;
+  }
+}
+
+/**
+ * The preview's picture tags: the drawn card when there is one (NEWLOOK-13b), otherwise the plain
+ * square in the page's theme colour, whose alt text names the page it stands for (S1-E11-39).
+ *
+ * @param preview - the page's preview
+ * @param origin - the site's origin
+ * @returns the og:image and twitter:card tags
+ */
+export function landingPictureTags(preview: LandingPreview, origin: string): string[] {
+  if (preview.card !== null && preview.card !== undefined) return linkCardTags(preview.card);
+  const image = `${origin}/link-previews/${preview.colour}.png`;
+  return [
+    `<meta property="og:image" content="${escapeHtml(image)}">`,
+    `<meta property="og:image:width" content="${PREVIEW_IMAGE_SIDE}">`,
+    `<meta property="og:image:height" content="${PREVIEW_IMAGE_SIDE}">`,
+    `<meta property="og:image:alt" content="${escapeHtml(preview.title)}">`,
+    `<meta name="twitter:card" content="summary">`,
+  ];
 }
 
 /**
@@ -228,19 +295,13 @@ export function landingHeadTags(
   preview: LandingPreview,
   page: { url: string; siteName: string; origin: string },
 ): string {
-  const image = `${page.origin}/link-previews/${preview.colour}.png`;
   const tags = [
     `<link rel="canonical" href="${escapeHtml(page.url)}">`,
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="${escapeHtml(page.siteName)}">`,
     `<meta property="og:title" content="${escapeHtml(preview.title)}">`,
     `<meta property="og:url" content="${escapeHtml(page.url)}">`,
-    `<meta property="og:image" content="${escapeHtml(image)}">`,
-    `<meta property="og:image:width" content="${PREVIEW_IMAGE_SIDE}">`,
-    `<meta property="og:image:height" content="${PREVIEW_IMAGE_SIDE}">`,
-    // S1-E11-39: the picture is a plain colour card, so its alt text names the page it stands for.
-    `<meta property="og:image:alt" content="${escapeHtml(preview.title)}">`,
-    `<meta name="twitter:card" content="summary">`,
+    ...landingPictureTags(preview, page.origin),
     `<meta name="twitter:title" content="${escapeHtml(preview.title)}">`,
   ];
   // The description only when the hero has an introduction.

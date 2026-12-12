@@ -23,6 +23,7 @@ import { certificateResults, type CertificateResult } from '../api/certificates'
 import { useIssueClassCertificates } from '../hooks/useClassCertificates';
 import type { CertificateLook } from '../lib/certificateLook';
 import { pickedResults } from '../lib/pickedResults';
+import { printedNameOf } from '../lib/printedName';
 import { useCertificatesTranslation } from '../registerCertificatesTranslations';
 
 import type { CertificatePreviewEntry } from './CertificateLookPreview';
@@ -100,10 +101,15 @@ function previewEntryOf(
 ): CertificatePreviewEntry {
   const results = pickedResults(picked);
   const firstPicked = results[0];
+  const first = students[0];
   if (firstPicked === undefined)
-    return { name: students[0]?.displayName ?? null, result: 'winner' };
+    return { name: first === undefined ? null : printedNameOf(first), result: 'winner' };
   const student = students.find((candidate) => candidate.handle === firstPicked.handle);
-  return { name: student?.displayName ?? null, result: firstPicked.result };
+  // CERT-1: the preview prints what the certificate prints, the pen name or the @username.
+  return {
+    name: student === undefined ? null : printedNameOf(student),
+    result: firstPicked.result,
+  };
 }
 
 /**

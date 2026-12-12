@@ -41,15 +41,15 @@ import { contrastRatio } from '@/lib/contrast';
  */
 export const newLookCoverPalette = {
   ink: '#2A0E33',
-  violet: '#8C2BD6',
-  raspberry: '#BA1650',
+  violet: '#8E1AE7',
+  raspberry: '#CA064B',
   coral: '#FF6B4A',
   orange: '#FF8A1F',
   yellow: '#F5C700',
   green: '#00804F',
-  turquoise: '#22C7B8',
-  sky: '#B7E7FC',
-  blue: '#2B59F0',
+  turquoise: '#11D8C6',
+  sky: '#B4E8FF',
+  blue: '#1C51FF',
   lilac: '#C8A6FF',
   pink: '#FFD3F0',
 } as const;

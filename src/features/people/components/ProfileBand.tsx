@@ -136,7 +136,10 @@ export function ProfileBand({ profile }: { profile: WriterProfile }) {
     <section aria-labelledby="profile-name" className="bg-card-sky text-on-card">
       <PageContainer className="flex flex-col items-start gap-6 py-10 min-[1024px]:flex-row min-[1024px]:items-center min-[1024px]:gap-10">
         <ProfileAvatar name={profile.displayName} handle={profile.handle} isOnBand />
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
+        {/* max-w-full and wrap-anywhere: under 1024 px the band is a column with items-start, so
+            this block takes its words' width; a name or bio typed as one long word must still
+            break inside a 320 px window (size and fit rules; break test). */}
+        <div className="flex max-w-full min-w-0 flex-1 flex-col gap-2 wrap-anywhere">
           <Marks profile={profile} />
           <h1
             id="profile-name"

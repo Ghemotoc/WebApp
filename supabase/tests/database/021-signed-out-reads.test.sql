@@ -68,6 +68,9 @@ select results_eq(
        ('ad_slots', 30::bigint),
        ('age_check_attempts', 0::bigint),
        ('age_check_sessions', 0::bigint),
+       -- Proof of age files and parent or guardian links: the member's own only (DIDIT-1b).
+       ('age_proof_files', 0::bigint),
+       ('age_proof_guardian_links', 0::bigint),
        ('appeals', 0::bigint),
        -- A student's own "due tomorrow" reminders (MUST-1d).
        ('assignment_reminders', 0::bigint),
@@ -206,6 +209,8 @@ select results_eq(
        ('learning_path_progress', 0::bigint),
        ('learning_path_steps', 0::bigint),
        ('library_entries', 0::bigint),
+       -- Link preview cards: staff only; visitors get a card's file through get_link_preview() (NEWLOOK-13b).
+       ('link_cards', 0::bigint),
        -- Genre and tag page backgrounds: staff choices read through list_page_background() (G12b).
        ('list_page_backgrounds', 0::bigint),
        -- The line under a genre or tag page's title: website staff only; visitors read list_page_line() (BOOKS-A06).

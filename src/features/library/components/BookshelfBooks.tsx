@@ -84,10 +84,10 @@ function BookCard(props: {
     <li className="flex min-w-0 flex-col gap-1">
       <BookshelfBook story={story} cover={props.cover} />
       <ReadingThread place={props.place} />
-      <span className="mt-1 type-label font-semibold [overflow-wrap:anywhere] text-ink-heading">
+      <span className="mt-1 type-label font-semibold wrap-anywhere text-ink-heading">
         {story.title}
       </span>
-      <span className="type-meta [overflow-wrap:anywhere] text-ink-muted">{metaLine}</span>
+      <span className="type-meta wrap-anywhere text-ink-muted">{metaLine}</span>
       <RemoveButton entry={story} onRemove={props.onRemove} />
     </li>
   );

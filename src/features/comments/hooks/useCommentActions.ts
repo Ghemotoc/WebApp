@@ -7,6 +7,7 @@
  * database now holds.
  */
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useRef } from 'react';
 
 import { requireClient } from '@/features/account/hooks/useMyNames';
 import { useSession } from '@/features/auth/hooks/useSession';
@@ -46,8 +47,21 @@ export function usePostComment(address: ChapterAddress) {
     mutationFn: async (comment: NewComment) => postComment(await requireClient(), address, comment),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: commentsQueryKey(address, userId) }),
   });
+  // The press in flight, if any. A double click fires both clicks before React has drawn the
+  // button as disabled, so the second press reuses the first one's save instead of posting the
+  // comment twice (NEWLOOK-QA break test).
+  const inFlight = useRef<ReturnType<typeof post.mutateAsync> | null>(null);
+  /** Saves the comment once, however many presses arrive while it saves. */
+  function postOnce(comment: NewComment) {
+    if (inFlight.current !== null) return inFlight.current;
+    const saving = post.mutateAsync(comment).finally(() => {
+      inFlight.current = null;
+    });
+    inFlight.current = saving;
+    return saving;
+  }
   return {
-    post: (comment: NewComment) => post.mutateAsync(comment),
+    post: postOnce,
     isPosting: post.isPending,
     failure: commentErrorOf(post.error),
   };

@@ -43,7 +43,7 @@ export function WritingBreadcrumb({ crumbs }: { crumbs: WritingCrumb[] }) {
               <span
                 aria-current="page"
                 {...languageAttributes(crumb.lang)}
-                className="min-w-0 [overflow-wrap:anywhere]"
+                className="min-w-0 wrap-anywhere"
               >
                 {crumb.label}
               </span>

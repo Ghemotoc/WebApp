@@ -65,7 +65,7 @@ export function StoryFooterAbout({ statement }: { statement: StoryStatement }) {
 
   return (
     // overflow-wrap anywhere and min-w-0: a title or name that is one long word wraps inside a 390 px screen instead of widening the footer.
-    <div className="w-full max-w-[46ch] min-w-0 type-body [overflow-wrap:anywhere]">
+    <div className="w-full max-w-[46ch] min-w-0 type-body wrap-anywhere">
       <p className="m-0 text-on-footer">
         {pieces.map((piece, index) => (
           <SentencePiece key={index} piece={piece} writerHandle={statement.writerHandle} />

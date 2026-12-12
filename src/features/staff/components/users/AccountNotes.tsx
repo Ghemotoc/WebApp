@@ -32,7 +32,7 @@ function AccountNoteItem({ note }: { note: AccountNote }) {
       <p className="m-0 type-body text-ink-muted">
         {t('users.notes.byline', { who: author, when: words.dateTime(note.createdAt) })}
       </p>
-      <p className="m-0 whitespace-pre-wrap text-ink-muted [overflow-wrap:anywhere]">{note.body}</p>
+      <p className="m-0 whitespace-pre-wrap text-ink-muted wrap-anywhere">{note.body}</p>
     </li>
   );
 }

@@ -102,6 +102,10 @@ export default defineConfig({
     // the local Supabase so signed-in tests work (S1-E1-04).
     env: {
       VITE_SHOW_DESIGN_PAGE: 'true',
+      // Lets a test ask for the long-word pseudo-locale (every interface text about 40% longer,
+      // src/lib/pseudo-locale.ts; NEWLOOK-QA, e2e/size-and-fit.spec.ts). Staging and production
+      // builds never set it, so no real reader can switch it on.
+      VITE_PSEUDO_LOCALE: 'true',
       // The leaked-password check answers from a fixed list, not the internet (S1-E2-01).
       PASSWORD_CHECK_STUB: '1',
       // The sign-up country token's secret for local tests only (S1-E2-10); e2e/country.spec.ts

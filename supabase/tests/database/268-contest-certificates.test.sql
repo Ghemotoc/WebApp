@@ -106,7 +106,7 @@ select ok(not exists (select 1 from public.certificates
                         and user_id = '00000000-0000-4000-8000-000000000002'),
   'a withdrawn entry gets no certificate');
 select ok(
-  (select bool_and(space_id is null and class_name is null and teacher_name is null and printed_name is null)
+  (select bool_and(space_id is null and class_name is null and teacher_name is null)
    from public.certificates where contest_id = (select id from kept where label = 'contest')),
   'a contest certificate has no class, no teacher and no real name');
 select ok(exists (select 1 from public.notifications
@@ -139,10 +139,9 @@ select is(
    from jsonb_array_elements(public.my_certificates()) as item where item ->> 'result' = 'finalist'),
   '{"is_contest": true, "contest_name": {"ro": "Concursul cu diplome", "en": "The certificates contest"}}'::jsonb,
   'the writer''s list marks it as a contest certificate, with the contest''s name in both languages');
-select is(pg_temp.hint_of($$ select public.set_certificate_printed_name(
-    (select (item ->> 'id')::uuid from jsonb_array_elements(public.my_certificates()) as item where item ->> 'result' = 'finalist'),
-    'Ana Pop') $$),
-  'certificate:missing', 'a contest certificate never takes a real name');
+select ok((select item ->> 'pen_name' like '_%' and not item ? 'printed_name'
+           from jsonb_array_elements(public.my_certificates()) as item where item ->> 'result' = 'finalist'),
+  'a contest certificate prints the pen name or @username, never a real name (CERT-1)');
 
 -- The code, read before signing out, as a school would type it from the printed certificate.
 reset role;

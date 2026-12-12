@@ -36,7 +36,7 @@ export function TeacherNoteCard({
         <li>{t('chapter.teacher.noteFrom')}</li>
         <li className="font-semibold text-ink">{t('chapter.teacher.noteAudienceShort')}</li>
       </ul>
-      <p className="m-0 font-story type-long text-ink [overflow-wrap:anywhere] whitespace-pre-line">
+      <p className="m-0 font-story type-long text-ink wrap-anywhere whitespace-pre-line">
         {t('chapter.quoted', { text: note })}
       </p>
       <span className="self-start">

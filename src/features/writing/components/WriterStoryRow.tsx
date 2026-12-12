@@ -70,7 +70,9 @@ function OpenRowLinks({ slug, title }: { slug: string; title: string }) {
   const { t } = useTranslation('writing');
   const textLink = buttonClassName({ variant: 'text' }, 'h-auto');
   return (
-    <span className="flex shrink-0 flex-wrap items-center gap-4">
+    // min-w-0, not shrink-0: a shrink-0 item sizes at its widest line, so at 320 px the links
+    // pushed the row past the screen (size and fit rules, rule 21).
+    <span className="flex max-w-full min-w-0 flex-wrap items-center gap-4">
       <Link to={`/write/s/${slug}/chapters`} className={textLink}>
         {t('storyCard.chapters')}
         <span className="sr-only"> {title}</span>
