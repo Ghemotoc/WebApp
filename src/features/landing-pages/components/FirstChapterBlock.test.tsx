@@ -31,6 +31,8 @@ const passage = {
   author: 'Louisa May Alcott',
   chapterCode: 'c1',
   chapterTitle: 'Playing Pilgrims',
+  // No guess on this block (HERO-1's choices only play on the home page's hero).
+  choices: [],
 };
 
 describe('FirstChapterBlock', () => {
