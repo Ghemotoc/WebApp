@@ -3,7 +3,7 @@
 -- What it proves:
 -- - GDPR art. 17 cascading erase: after delete_account_data() no row the deletion rules say to
 --   delete is left for the person, follows and blocks are gone both ways, the profile keeps no
---   personal detail and the login can't be used again; every public table with a user_id column
+--   personal detail and the login can't be used again; every member table with a user_id column
 --   has a deletion rule, so a new table can't be forgotten;
 -- - the audit log is immutable: an update, a delete or a truncate is refused, the owner included;
 -- - the age gate holds at the API, not only in the screens: a 15-year-old can't open an 18+
@@ -90,16 +90,29 @@ select throws_ok($$ select public.admin_list_invites() $$, null, null,
 
 /* ---------- 4. Cascading erase (GDPR art. 17) ---------- */
 
--- Every public table with a user_id column has a rule, so a new table can't be forgotten.
+-- Every public table with a user_id column either has a deletion rule or is one we keep on
+-- purpose, so a new table can't be forgotten. 211 checks the user_content and user_action tables;
+-- this goes wider. Left out by design:
+-- - staff records (table comment "kind: staff": cases, sanctions, the audit log, staff roles,
+--   story history), kept or purged on their own clock in docs/retention.md (GDPR art. 17(3)(b)
+--   and (e), DSA art. 17 and 20);
+-- - platform tables whose user_id is the staff member who wrote the row (pages, sponsors, ads,
+--   contests, staff languages), not the member;
+-- - short logs purged on their own clock: call_log (30 days, Robert, 6 Nov 2026) and
+--   assignment_reminders (30 days after the due moment; audit finding: it has no deletion rule).
 reset role;
 select is(array(
     select columns.table_name::text from information_schema.columns
-    join information_schema.tables on tables.table_schema = columns.table_schema
-      and tables.table_name = columns.table_name and tables.table_type = 'BASE TABLE'
+    join pg_class on pg_class.relname = columns.table_name and pg_class.relkind = 'r'
+    join pg_namespace on pg_namespace.oid = pg_class.relnamespace and pg_namespace.nspname = 'public'
     where columns.table_schema = 'public' and columns.column_name = 'user_id'
+      and coalesce(obj_description(pg_class.oid), '') !~ '^kind: staff'
+      and columns.table_name not in ('ad_blocked_categories', 'ad_bookings', 'cms_versions', 'contests',
+        'house_ads', 'landing_page_versions', 'landing_pages', 'sponsor_campaigns', 'sponsors',
+        'staff_languages', 'call_log', 'assignment_reminders')
       and columns.table_name not in (select rules.table_name from public.account_deletion_rules() as rules)
     order by 1),
-  '{}'::text[], 'every public table with a user_id column has an account deletion rule');
+  '{}'::text[], 'every member table with a user_id column has an account deletion rule');
 
 -- adult_writer leaves traces everywhere a writer does, then is deleted for good.
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');

@@ -11,14 +11,14 @@
 --   words the chapter doesn't hold;
 -- - staff functions: visitors can't call any admin_* function, a member gets nothing back from any
 --   of them, and a member has no staff session;
--- - rate limits refuse an action past its hourly limit;
+-- - rate limits refuse an action past its hourly limit, and members can't call the limiter itself;
 -- - session hygiene: no client role can read the login tables.
 -- Paid chapters: not applicable, there are no payments (CLAUDE.md rule 10).
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(20);
+select plan(21);
 
 -- Signs in as a seed persona for the statements that follow.
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
@@ -64,8 +64,10 @@ begin
       and has_function_privilege(current_user, procs.oid, 'execute')
     order by procs.proname
   loop
-    -- A whole row of nulls is "nothing"; `not (called.v is null)` is true when any field is set.
-    call_sql := format('select count(*) from (select public.%I(%s) as v) as called where not (called.v is null)',
+    -- A whole row of nulls is "nothing" (`not (called.v is null)` is true when any field is set),
+    -- and so is a bare 0, false or empty list: a counter answering 0 to a member tells nothing.
+    call_sql := format('select count(*) from (select public.%I(%s) as v) as called '
+      || 'where not (called.v is null) and called.v::text not in (''0'', ''false'', ''[]'', ''{}'', '''')',
       staff_function.proname, array_to_string(staff_function.nulls, ', '));
     begin
       execute call_sql into rows_back;
@@ -176,11 +178,15 @@ select is(pg_temp.admin_functions_that_answer(), '{}'::text[],
 reset role;
 update public.settings set value = '{"audit_probe": {"new_account": 2, "older_account": 2}}'::jsonb
 where key = 'rate_limits';
-select pg_temp.sign_in('00000000-0000-4000-8000-000000000007');
+-- take_rate_limit() is internal (only the functions that use it may call it), so it is called here
+-- as the owner with teacher's claims, the way those functions call it for the signed-in member.
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-8000-000000000007", "role": "authenticated"}', true);
 select public.take_rate_limit('audit_probe');
 select public.take_rate_limit('audit_probe');
 select throws_ok($$ select public.take_rate_limit('audit_probe') $$, '54000', null,
   'an action past its hourly limit is refused');
+select ok(not has_function_privilege('authenticated', 'public.take_rate_limit(text)', 'execute'),
+  'a member can''t call the limiter directly to fill or probe someone''s limits');
 reset role;
 select ok(not has_table_privilege('anon', 'auth.users', 'select')
     and not has_table_privilege('authenticated', 'auth.users', 'select')
