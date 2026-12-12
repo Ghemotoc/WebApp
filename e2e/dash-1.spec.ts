@@ -160,7 +160,9 @@ test.describe('staff dashboard and side menu (DASH-1)', () => {
     await page.getByRole('button', { name: 'Sign in again' }).click();
     await expect(page).toHaveURL(/\/staff\/sign-in$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Sign in' })).toBeVisible();
-    expect(await page.evaluate(() => sessionStorage.getItem('staff-sign-in-return'))).toBe('/staff');
+    expect(await page.evaluate(() => sessionStorage.getItem('staff-sign-in-return'))).toBe(
+      '/staff',
+    );
 
     // Seed staff accounts have no Google here, so the test logs in by email and comes back.
     await page.goto('/sign-in?next=/staff');
