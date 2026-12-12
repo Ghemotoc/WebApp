@@ -19930,6 +19930,7 @@ export type Database = {
         Args: { is_shown: boolean; series_slug: string };
         Returns: undefined;
       };
+      set_shows_in_writing_now: { Args: { should_show: boolean }; Returns: undefined };
       set_shows_online_status: { Args: { should_show: boolean }; Returns: undefined };
       set_shows_reader_level: { Args: { should_show: boolean }; Returns: undefined };
       set_space_banner_picture: { Args: { picture_id?: string; slug: string }; Returns: Json };
@@ -21609,6 +21610,7 @@ export type Database = {
       writing_run_length: { Args: { last_day: string; written: string[] }; Returns: number };
       writing_run_of: { Args: { today: string; writer_id: string }; Returns: Json };
       writing_streak: { Args: { today: string; writer_id: string }; Returns: number };
+      writing_right_now: { Args: Record<PropertyKey, never>; Returns: Json };
       written_language_for: { Args: { code: string }; Returns: string };
       youngest_age: {
         Args: { birth_month: number; birth_year: number; on_date: string };

@@ -114,5 +114,9 @@
   "readingSuggestions": {
     "label": "Suggestions from reading",
     "hint": "Stories you finish count, as totals with no names, towards \"Stories like this\", and Read shows \"Because you read\". Starts off under 18."
+  },
+  "writingNow": {
+    "label": "Show me in Writing right now",
+    "hint": "While writing, the avatar and name can show on the home page beside the number of people writing. From 18, with a profile open to everyone. What is written never shows."
   }
 }

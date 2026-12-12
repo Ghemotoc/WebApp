@@ -2,8 +2,7 @@
  * WebsiteHomePage: the public home page at "/" (story S1-E5-08; NEWLOOK-3b, board A02).
  *
  * What it shows, top to bottom, in Robert's order for the landing (4 Dec 2026, 12:52 UTC): the
- * title and passage (LandingHero), the facts line (LandingFacts; the faces row with its opt-out
- * comes in its own pull request after the page bundles), "Everything a story needs"
+ * title and passage (LandingHero), the faces strip and the facts line (LandingFacts; HERO-2), "Everything a story needs"
  * (LandingStoryParts), Trending this week, "Start in 3 steps" (LandingSteps), Completed stories,
  * "Why readers and writers stay" (LandingStay) and "Before you join" (the questions, one open at
  * a time, with FAQPage data for search engines), then the footer. No adverts anywhere on this

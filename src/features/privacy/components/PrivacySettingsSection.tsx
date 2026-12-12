@@ -35,6 +35,7 @@ import { OnlineStatusSwitch } from './OnlineStatusSwitch';
 import { PersonalDetailsSwitch } from './PersonalDetailsSwitch';
 import { ReadingSuggestionsSwitch } from './ReadingSuggestionsSwitch';
 import { SuggestMeSwitch } from './SuggestMeSwitch';
+import { WritingNowSwitch } from './WritingNowSwitch';
 
 /** "Who can message you: Everyone · Change", pointing at the Messages panel. */
 function MessageAudienceLine({ settings }: { settings: PrivacySettings }) {
@@ -59,8 +60,8 @@ function MessageAudienceLine({ settings }: { settings: PrivacySettings }) {
 }
 
 /**
- * The four on and off switches: online status, Suggest me, Suggestions from reading (S1-E15-06)
- * and the personal details heads-up (MUST-1b).
+ * The on and off switches: online status, Suggest me, Suggestions from reading (S1-E15-06),
+ * Show me in Writing right now (HERO-2, adults only) and the personal details heads-up (MUST-1b).
  *
  * @param props.settings - the saved settings
  * @param props.saving - the saves, from useSavePrivacySettings()
@@ -86,6 +87,13 @@ function PrivacySwitches({
         isSaving={saving.isSaving}
         onSave={saving.saveReadingSuggestions}
       />
+      {!settings.isUnder18 && (
+        <WritingNowSwitch
+          saved={settings.showsInWritingNow}
+          isSaving={saving.isSaving}
+          onSave={saving.saveWritingNow}
+        />
+      )}
       <PersonalDetailsSwitch
         saved={settings.checksPersonalDetails}
         isUnder18={settings.isUnder18}
