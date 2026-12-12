@@ -128,7 +128,7 @@ test.describe('genre and tag follows (BOOKS-A06, BOOKS-A09)', () => {
 
   test('a visitor is offered the log-in link instead of Follow', async ({ browser }) => {
     const page = await openAs(browser, false, '/discover/c/fiction');
-    await expect(page.getByRole('link', { name: 'Get in to follow' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Log in to follow' })).toBeVisible();
     await expect(page.getByRole('button', { name: /^Follow/ })).toHaveCount(0);
     await page.context().close();
   });

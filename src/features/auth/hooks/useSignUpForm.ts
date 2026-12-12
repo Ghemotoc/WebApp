@@ -2,7 +2,7 @@
  * useSignUpForm: the sign-up form's answers, its checks and sending it (stories S1-E2-01, S1-E2-02).
  *
  * Who calls it: SignUpForm (src/features/auth/components/).
- * What it calls, in order, when the person presses "Create account":
+ * What it calls, in order, when the person presses "Join free":
  * 1. the form rules (src/schemas/signUp.ts): every field at once, so all problems show together;
  * 2. the leaked-password check (lib/passwordLeak.ts), for a password sign-up;
  * 3. api/signUp.ts → Supabase Auth → the sign-up trigger, which checks everything again.
@@ -38,7 +38,7 @@ import { signUp, SignUpError, type SignUpContext, type SignUpFailure } from '../
 import { startSocialSignUp, type SocialProvider } from '../api/socialSignIn';
 import { checkPasswordLeak } from '../lib/passwordLeak';
 
-/** What the form holds before it is checked: the box may still be unticked. */
+/** What the form holds before it is checked. */
 export type SignUpDraft = Omit<SignUpAnswers, 'acceptsTerms'> & { acceptsTerms: boolean };
 
 /** An empty form, with a password chosen by default (as on the board). */
@@ -47,14 +47,15 @@ const emptyDraft: SignUpDraft = {
   email: '',
   handle: '',
   password: '',
-  confirmPassword: '',
   birthDay: '',
   birthMonth: '',
   birthYear: '',
   // '' until the person picks one: the country of the connection shows in its place.
   country: '',
   legalRegion: '',
-  acceptsTerms: false,
+  // No tick-box since the join layout of 12 Dec 2026: pressing "Join free", right under the
+  // Terms line, is the agreement (LEGAL). Nothing is sent or recorded before that press.
+  acceptsTerms: true,
   // Asked only while the waiting list is on (WAITLIST-1); news emails are never ticked for anyone.
   waitlistInterest: '',
   newsEmails: false,

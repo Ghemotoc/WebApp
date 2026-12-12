@@ -79,7 +79,6 @@
     "terms": "Termeni",
     "privacy": "Confidențialitate",
     "guidelines": "Regulile comunității",
-    "getIn": "Intră",
     "viewProfile": "Vezi profilul public",
     "editProfile": "Editează profilul",
     "settings": "Setări",
@@ -342,7 +341,8 @@
     },
     "allGenres": "Orice gen",
     "genreChips": "Arată poveștile populare pe genuri",
-    "noTrending": "Încă nu e populară nicio poveste din acest gen. Încearcă altul."
+    "noTrending": "Încă nu e populară nicio poveste din acest gen. Încearcă altul.",
+    "noTrendingYet": "Încă nu e nicio poveste populară săptămâna asta."
   },
   "sheet": {
     "close": "Închide"

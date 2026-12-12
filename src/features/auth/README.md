@@ -15,14 +15,14 @@ Sign-up (S1-E2-01):
 
 Year of birth (S1-E2-02):
 
-- `components/DateOfBirthField.tsx` (DOB-1, boards H01d, H01e, H17): the full date of birth as Day, Month and Year boxes with the 24 px "i" ("Sets which stories show") and the "false date closes the account" line; `components/SignUpBirthDate.tsx` adds the sign-up's own lines (the parent step, the age check) and the inline "Sorry, you can't create an account right now." alert.
+- `components/DateOfBirthField.tsx` (DOB-1, boards H01d, H01e, H17): the full date of birth as Day, Month and Year boxes with the 24 px "i" ("Ratings use it to show stories for the age") and the "false date closes the account" line; `components/SignUpBirthDate.tsx` adds the sign-up's own lines (the parent step, the age check) and the inline "Sorry, you can't create an account right now." alert.
 - `components/AgeRefusal.tsx`: the full refusal (under 13, or under 18 while `adults_only` is on); the answers are cleared and nothing is sent.
 - The rules are in `src/lib/birthDate.ts` (DOB-1: the exact age from the full date of birth), and the database applies the same ones (`sign_up_birth_date()`, `sign_up_age_outcome_for_age()`).
 
 Logging in (S1-E2-05):
 
 - `components/SignInPage.tsx` with `SignInForm`, `PasswordInput` (Show / Hide) and `SignInMessage`: `/sign-in` (board 2.2). `hooks/useSignInForm.ts` holds the answers.
-- `components/ForgotPasswordPage.tsx` (`/forgot-password`, `hooks/useResetRequest.ts`, `SendProblem`) and `ResetPasswordPage.tsx` with `NewPasswordForm` (`/reset-password`, `hooks/useNewPasswordForm.ts`). `AuthCard` is the page all three share: since NEWLOOK-11 (boards H03, H06 and H07) it is the lilac `JoinBand` with a two-line title and a lead at the left and the card (h2 heading and a quieter line) at the right. Since NEWLOOK-11 the sign-up page sits in a `JoinBand` (title, lead and `JoinNotes` beside the card) and has no steps or "what next" rows.
+- `components/ForgotPasswordPage.tsx` (`/forgot-password`, `hooks/useResetRequest.ts`, `SendProblem`) and `ResetPasswordPage.tsx` with `NewPasswordForm` (`/reset-password`, `hooks/useNewPasswordForm.ts`). `AuthCard` is the page all three share: since NEWLOOK-11 (boards H03, H06 and H07) it is the lilac `JoinBand` with a two-line title and a lead at the left and the card (h2 heading and a quieter line) at the right. Since NEWLOOK-11 the sign-up page sits in a `JoinBand` and has no steps or "what next" rows; since the join layout of 12 Dec 2026 (boards H01d, H05) Join and Log in use the centred band with `JoinBubbles` on Join, one password field and `TermsLine` (no tick-box) above "Join free".
 - `components/AccountMenu.tsx`: the top bar's account button: your name and @username (opens your public profile), Edit profile (Settings › Profile), Settings and Log out (NAV-1); `AccountLinks` shows "Log in" and "Join for free" while signed out.
 - `api/signIn.ts` (log in with the pause, log-in and reset links, new password, log out), `api/sessions.ts` (`list_my_sessions()`, `end_my_session()`), `lib/emailHash.ts`, `lib/deviceName.ts`.
 - Settings › Signed-in devices lives in `src/features/account/` (`SignedInDevicesSection`, `DeviceRow`, `hooks/useMySessions.ts`).

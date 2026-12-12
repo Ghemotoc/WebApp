@@ -30,7 +30,7 @@
   "withdrawnBody": "Your account is read-only for now: you can read, but not publish, comment, post or send messages. We’ll tell you and them what happens next.",
   "nothingToDo": "There’s nothing to ask a parent or guardian for right now.",
   "signedOut": "Log in to ask a parent or guardian.",
-  "logIn": "Get in",
+  "logIn": "Log in",
   "loadFailed": "We couldn’t load this page. Try again in a moment.",
   "failures": {
     "signed_out": "Log in again, then send the email.",

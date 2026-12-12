@@ -16,7 +16,7 @@
     "resumeNotActive": "This account can’t change its stories right now.",
     "showMore": "Show more comments",
     "loadFailed": "We couldn’t load the comments. Check your connection and try again.",
-    "logIn": "Get in to comment"
+    "logIn": "Log in to comment"
   },
   "composer": {
     "label": "Add a comment",

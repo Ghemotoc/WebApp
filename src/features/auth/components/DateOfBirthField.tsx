@@ -3,7 +3,7 @@
  * H01d, H01e and H17, canvas Version 40 copy; Robert, 9 Dec 2026: a full date of birth for everyone).
  *
  * Board values (kit `.dob`, `.dobrow`, `.dobp`): a fieldset whose legend is "Date of birth" with the
- * 24 px "i" after it ("Sets which stories show. Nobody else sees it."), then one row of a 88 px
+ * 24 px "i" after it ("Ratings use it to show stories for the age. Nobody else sees it.", V78), then one row of a 88 px
  * day box, the month drop-down filling the middle and a 112 px year box, 12 px apart, each with
  * its small word above it. Under the row the board's line "A false date of birth closes the
  * account." always shows; a page adds its own lines (the parent step, the age check) as children.
