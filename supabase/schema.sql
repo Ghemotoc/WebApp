@@ -34145,14 +34145,14 @@ CREATE OR REPLACE FUNCTION "public"."is_social_provider"("provider" "text") RETU
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select provider in ('google', 'apple', 'azure');
+  select provider in ('google', 'apple', 'azure', 'discord');
 $$;
 
 
 ALTER FUNCTION "public"."is_social_provider"("provider" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."is_social_provider"("provider" "text") IS 'Internal: Google, Apple or Microsoft ("azure"), the providers of S1-E2-09.';
+COMMENT ON FUNCTION "public"."is_social_provider"("provider" "text") IS 'Internal: Google, Apple, Microsoft ("azure") or Discord (S1-E2-09, SOCIAL-2).';
 
 
 

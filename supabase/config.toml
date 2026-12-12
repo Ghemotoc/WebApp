@@ -270,7 +270,7 @@ subject = "Confirmă-ți adresa de email · Confirm your email address"
 content_path = "./supabase/templates/confirmation.html"
 
 [auth.email.template.magic_link]
-subject = "Linkul tău de conectare · Your log-in link"
+subject = "Link și cod de conectare · Log-in link and code"
 content_path = "./supabase/templates/magic_link.html"
 
 # S1-E2-05: the reset link opens /reset-password.
