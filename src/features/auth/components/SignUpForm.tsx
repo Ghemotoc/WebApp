@@ -21,11 +21,11 @@ import type { FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { HandleField } from '@/features/account/components/HandleField';
-import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 import type { HandleOutcome } from '@/features/account/lib/nameRules';
 
 import type { SignUpFailure } from '../api/signUp';
 import type { useSignUpForm } from '../hooks/useSignUpForm';
+import { useSocialProviders } from '../hooks/useSocialProviders';
 
 import { PasswordFields } from './PasswordFields';
 import { SignUpBirthDate } from './SignUpBirthDate';
@@ -62,8 +62,8 @@ interface SignUpFormProps {
 export function SignUpForm({ form, ageCheckCountries, isAgeCheckLive }: SignUpFormProps) {
   const { t } = useAuthTranslation();
   const { answers, setField, problems } = form;
-  // Off in March: the buttons appear only once the providers are set up (S1-E2-09).
-  const isSocialLoginOn = useFeatureFlags().isOn('social_login', false);
+  // The buttons appear only for providers that are set up and switched on (S1-E2-09, SOCIAL-1).
+  const isSocialLoginOn = useSocialProviders().length > 0;
 
   /** Sends the form without reloading the page. */
   function handleSubmit(event: FormEvent) {

@@ -2,7 +2,8 @@
  * WritingWeekBody: the writing week as boards A01 ("This week" on Home) and A03 ("Writing days"
  * on the Writers' hub) draw it: "3 of 4 writing days" (A03 adds "this week"; with no target,
  * "3 writing days"), the week strip, the streak's length for a member from 18 who keeps one, and
- * a note ("A missed day costs nothing.", or Home's longer line) (NEWLOOK-3c).
+ * a note ("Missed a day? Don’t beat yourself up. You can start again today.", canvas V81)
+ * (NEWLOOK-3c).
  * Who shows it: HubWritingDays and HomeWritingWeek. What it calls: WeekStrip.
  */
 import type { WritingDays } from '../api/writingDays';

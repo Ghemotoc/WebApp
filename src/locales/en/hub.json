@@ -149,8 +149,8 @@
         "today": "{{weekday}}, today",
         "rest": "{{weekday}}, rest day"
       },
-      "missedDay": "A missed day costs nothing.",
-      "homeNote": "The target comes from Settings. A missed day costs nothing.",
+      "missedDay": "Missed a day? Don’t beat yourself up. You can start again today.",
+      "homeNote": "Missed a day? Don’t beat yourself up. You can start again today.",
       "streak_one": "{{count}}-day streak, with two rest days a week",
       "streak_few": "{{count}}-day streak, with two rest days a week",
       "streak_other": "{{count}}-day streak, with two rest days a week",

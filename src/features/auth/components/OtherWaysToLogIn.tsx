@@ -19,6 +19,8 @@ import { getSupabaseClient } from '@/lib/supabase';
 
 import { signInWithPasskey, startSocialLogIn, type SocialProvider } from '../api/socialSignIn';
 
+import { useSocialProviders } from '../hooks/useSocialProviders';
+
 import { OrDivider } from './OrDivider';
 import { SocialButtons } from './SocialButtons';
 import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
@@ -73,7 +75,8 @@ function useOtherWays(onSignedIn: () => void) {
 export function OtherWaysToLogIn({ onSignedIn }: { onSignedIn: () => void }) {
   const { t } = useAuthTranslation();
   const flags = useFeatureFlags();
-  const isSocialLoginOn = flags.isOn('social_login', false);
+  // Only providers that are set up and switched on count (SOCIAL-1).
+  const isSocialLoginOn = useSocialProviders().length > 0;
   const isPasskeyLoginOn = flags.isOn('passkey_login', false);
   const ways = useOtherWays(onSignedIn);
   if (!isSocialLoginOn && !isPasskeyLoginOn) return null;

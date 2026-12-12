@@ -149,8 +149,8 @@
         "today": "{{weekday}}, azi",
         "rest": "{{weekday}}, zi de pauză"
       },
-      "missedDay": "O zi ratată nu costă nimic.",
-      "homeNote": "Ținta vine din Setări. O zi ratată nu costă nimic.",
+      "missedDay": "Ai ratat o zi? Nu te învinovăți. Poți începe din nou azi.",
+      "homeNote": "Ai ratat o zi? Nu te învinovăți. Poți începe din nou azi.",
       "streak_one": "Serie de {{count}} zi, cu două zile de pauză pe săptămână",
       "streak_few": "Serie de {{count}} zile, cu două zile de pauză pe săptămână",
       "streak_other": "Serie de {{count}} de zile, cu două zile de pauză pe săptămână",
