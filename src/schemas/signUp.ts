@@ -27,8 +27,9 @@ export const signUpSchema = z
     // by check_handle() before sending and again by the sign-up trigger. Its problem is a
     // check_handle() answer ("too_short"), which the username field turns into words.
     handle: z.string().refine((value) => [...value].length >= 3, 'too_short'),
+    // One password field, no second copy (board H01d; DESIGN brief 12 Dec 2026, Robert 07:34 UTC):
+    // the eye button shows what was typed, so a typo is seen there.
     password: z.string(),
-    confirmPassword: z.string(),
     // The full date of birth as three boxes (DOB-1; Robert, 9 Dec 2026): the day and year as
     // typed, the month '1' to '12'. birthDateProblem() below checks they make a real day in the
     // past, outside the schema, so the date's problem shows together with every other field's.
@@ -42,6 +43,9 @@ export const signUpSchema = z
     // A region with its own age law (Quebec, Florida …); always '' until AUD-2b reads it from the
     // connection.
     legalRegion: z.string(),
+    // Joining is agreeing to the Terms: a line sits right above "Join free", with no tick-box
+    // (LEGAL, 12 Dec 2026: contract, not consent). The form sends true once Join free is pressed;
+    // the sign-up trigger records the Terms and Privacy versions shown, with the time.
     acceptsTerms: z.literal(true, 'signUp.errors.termsNotAccepted'),
     // While the waiting list is on (WAITLIST-1): "write, read or both", '' until answered. The
     // form asks for it only then (useSignUpForm), so the schema allows ''.
@@ -57,13 +61,6 @@ export const signUpSchema = z
         code: 'custom',
         path: ['password'],
         message: 'signUp.errors.passwordTooShort',
-      });
-    }
-    if (answers.confirmPassword !== answers.password) {
-      context.addIssue({
-        code: 'custom',
-        path: ['confirmPassword'],
-        message: 'signUp.errors.passwordsDiffer',
       });
     }
   });

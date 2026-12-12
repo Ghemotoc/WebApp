@@ -121,3 +121,37 @@ describe('StoryLabels, the Comments row', () => {
     expect(commentsRowOf(story, 'en')).toBe('On');
   });
 });
+
+/** A classic's author, as the story page receives it. */
+const CLASSIC_AUTHOR = {
+  name: 'Ion Creangă',
+  diedYear: 1889,
+  sourceTitle: null,
+  sourceUrl: null,
+  translatorName: null,
+  firstPublishedYear: 1881,
+};
+
+describe('StoryLabels, a classic', () => {
+  it('is About this work, without the rows only a writer chooses', () => {
+    const story = storyWith({
+      writer: {
+        displayName: 'Ion Creangă',
+        handle: 'classics',
+        bio: '',
+        classicAuthor: CLASSIC_AUTHOR,
+      },
+    });
+    renderWithProviders(
+      <MemoryRouter>
+        <StoryLabels story={story} />
+      </MemoryRouter>,
+      'en',
+    );
+    expect(screen.getByRole('heading', { name: 'About this work' })).toBeInTheDocument();
+    expect(screen.queryByText('Fan fiction')).not.toBeInTheDocument();
+    expect(screen.queryByText('Parody')).not.toBeInTheDocument();
+    expect(screen.queryByText('AI use')).not.toBeInTheDocument();
+    expect(screen.getByText('Rating')).toBeInTheDocument();
+  });
+});

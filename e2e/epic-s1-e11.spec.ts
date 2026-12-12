@@ -111,10 +111,8 @@ test.describe('epic S1-E11 journeys', () => {
     await visitorPage.getByLabel('Email', { exact: true }).fill(`epic-${stamp}@example.com`);
     await visitorPage.getByRole('textbox', { name: 'Username' }).fill(`epic.e11.${stamp}`);
     await visitorPage.getByLabel('Password', { exact: true }).fill('a long enough passphrase');
-    await visitorPage.getByLabel('Confirm password').fill('a long enough passphrase');
     await fillBirthDate(visitorPage, '1990-03-14');
-    await visitorPage.getByRole('checkbox').check();
-    await visitorPage.getByRole('button', { name: 'Create account' }).click();
+    await visitorPage.getByRole('button', { name: 'Join free' }).click();
     await expect(visitorPage.getByRole('status').getByText(/We sent a link/)).toBeVisible();
 
     // Step 3: the link is used up, and the list never shows who used it.

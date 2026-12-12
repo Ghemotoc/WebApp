@@ -4,7 +4,8 @@
  * Who shows it: the router, at /sign-up and at /join/<code> (an invite link, S1-E11-17); the top
  * bar's "Join for free" links here.
  * Layout (board H01, NEWLOOK-11): the lilac joining band (JoinBand): at the left the big title
- * "Say hi. Stay up. Read on.", the lead line and two notes; at the right the white card. One
+ * "Read more. Write more. Talk about it." (canvas V78), the lead line and two speech bubbles;
+ * beside it the 480 px card. One
  * column under 1024 px, the card after the words.
  * What the card shows, in order of priority:
  * 1. while invite_only is on and there is no working invitation: InviteGate (off since
@@ -26,8 +27,12 @@ import { Link, useParams, useSearchParams } from 'react-router';
 
 import { JoinBand } from '@/components/ui/JoinBand';
 import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
-import { joinLeadClasses, joinTitleClasses } from '@/components/ui/joinBandStyles';
-import { JoinNotes } from '@/components/ui/JoinNotes';
+import { JoinBubbles } from '@/components/ui/JoinBubbles';
+import {
+  joinHeroBlockTallClasses,
+  joinHeroLeadClasses,
+  joinHeroTitleSmallerClasses,
+} from '@/components/ui/joinBandStyles';
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 import { useLegalVersions } from '@/features/legal/hooks/useLegalVersions';
 import { chooseLegalVersion } from '@/features/legal/lib/chooseLegalVersion';
@@ -38,6 +43,7 @@ import { useAgeRules } from '../hooks/useAgeRules';
 import { useInviteAndMarket } from '../hooks/useInviteAndMarket';
 import type { useInviteCheck } from '../hooks/useInviteCheck';
 import { useSignUpForm } from '../hooks/useSignUpForm';
+import { isEarlyMemberOfferOpen } from '../lib/earlyMemberOffer';
 import type { SignUpMarket } from '../hooks/useSignUpMarket';
 import { rememberPathAfterSignUp } from '../lib/pathAfterSignUp';
 
@@ -120,11 +126,16 @@ function inviteGateReason(
  */
 function SignUpHeading(props: { joinsWaitlist: boolean }) {
   const { t } = useAuthTranslation();
+  // Board H01 (Robert, 2 Dec 2026): one line says what joining by 31 December brings, until then.
+  const showsEarlyOffer = !props.joinsWaitlist && isEarlyMemberOfferOpen(new Date());
   return (
     <div className="flex flex-col gap-2">
       <h2 id="sign-up-heading" className="m-0 type-title text-ink-heading">
         {t(props.joinsWaitlist ? 'signUp.waitlist.heading' : 'signUp.heading')}
       </h2>
+      {showsEarlyOffer && (
+        <p className="m-0 font-semibold text-ink">{t('signUp.earlyMemberOffer')}</p>
+      )}
       <p className="m-0 text-ink-muted">
         {t(props.joinsWaitlist ? 'signUp.waitlist.subheading' : 'signUp.subheading')}
       </p>
@@ -133,7 +144,8 @@ function SignUpHeading(props: { joinsWaitlist: boolean }) {
 }
 
 /**
- * The band's left column (board H01): the three-line title, the lead line and two notes.
+ * The band's left column (board H01d): the three-line title, the lead line and the two speech
+ * bubbles floating over the title's right side (join layout brief, 12 Dec 2026).
  *
  * @returns the words beside the card
  */
@@ -149,22 +161,23 @@ function SignUpIntro({ isSent }: { isSent: boolean }) {
     );
   }
   return (
-    <>
-      <h1 className={joinTitleClasses}>
+    <div className={joinHeroBlockTallClasses}>
+      <h1 className={joinHeroTitleSmallerClasses}>
         {t('signUp.band.title1')}
         <br />
         {t('signUp.band.title2')}
         <br />
         {t('signUp.band.title3')}
       </h1>
-      <p className={joinLeadClasses}>{t('signUp.band.lead')}</p>
-      <JoinNotes
-        notes={[
+      <p className={joinHeroLeadClasses}>{t('signUp.band.lead')}</p>
+      <JoinBubbles
+        page="join"
+        bubbles={[
           { title: t('signUp.band.freeTitle'), text: t('signUp.band.free') },
           { title: t('signUp.band.personTitle'), text: t('signUp.band.person') },
         ]}
       />
-    </>
+    </div>
   );
 }
 
@@ -241,6 +254,7 @@ export function SignUpPage() {
         intro={<SignUpIntro isSent={isSent} />}
         card={card}
         cardLabel={t(joinsWaitlist ? 'signUp.waitlist.heading' : 'signUp.heading')}
+        isCentred
       />
     </>
   );

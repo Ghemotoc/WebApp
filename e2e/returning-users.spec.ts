@@ -61,9 +61,7 @@ async function fillSignUp(page: Page, address: string) {
     .getByRole('textbox', { name: 'Username' })
     .fill(address.replace(/@.*/, '').replace(/[^a-z0-9]+/g, '.'));
   await page.getByLabel('Password', { exact: true }).fill('a long and private passphrase');
-  await page.getByLabel('Confirm password').fill('a long and private passphrase');
   await fillBirthDate(page, '1990-03-14');
-  await page.getByRole('checkbox').check();
 }
 
 /** Opens an address in English as the moderator. */
@@ -128,7 +126,7 @@ test.describe('possible returning users (ADMIN-2f2)', () => {
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
     await page.goto(`/join/${workingInvite}`);
     await fillSignUp(page, address);
-    await page.getByRole('button', { name: 'Create account' }).click();
+    await page.getByRole('button', { name: 'Join free' }).click();
     await expect(page.getByRole('status').getByText(/We sent a link to/)).toBeVisible();
 
     // Step 2: never a block; only the scrambled values are kept, never the address.

@@ -94,10 +94,8 @@ async function fillWaitlistSignUp(page: Page, email: string, handle: string) {
   await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByRole('textbox', { name: 'Username' }).fill(handle);
   await page.getByLabel('Password', { exact: true }).fill(password);
-  await page.getByLabel('Confirm password').fill(password);
   await fillBirthDate(page, '1990-03-14');
   await page.getByRole('radio', { name: 'Write' }).click();
-  await page.getByRole('checkbox', { name: /I agree to the/ }).check();
 }
 
 test.describe('the waiting list (WAITLIST-1)', () => {
@@ -121,10 +119,10 @@ test.describe('the waiting list (WAITLIST-1)', () => {
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
     await page.goto('/sign-up');
     await expect(page.getByRole('heading', { name: 'Join the waiting list' })).toBeVisible();
-    await page.getByRole('button', { name: 'Create account' }).click();
+    await page.getByRole('button', { name: 'Join free' }).click();
     await expect(page.getByText('Choose write, read or both.')).toBeVisible();
     await fillWaitlistSignUp(page, email, handle);
-    await page.getByRole('button', { name: 'Create account' }).click();
+    await page.getByRole('button', { name: 'Join free' }).click();
     await expect(page.getByRole('heading', { name: 'You’re on the list' })).toBeVisible();
 
     // Step 2: the confirmation email is the waiting list's, and confirming leaves them waiting.
