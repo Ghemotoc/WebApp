@@ -1,0 +1,529 @@
+{
+  "id": "tr-de-julius-caesar",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Julius Cäsar",
+      "speaker": [
+        "Cäsar"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Roms größter Feldherr und sein mächtigster Mann",
+        "origin": "Rom",
+        "personality": "Stolz, selbstsicher und zunehmend taub für Warnungen.",
+        "key_lines": "\"Der Feige stirbt schon vielmal, eh' er stirbt, / Die Tapfern kosten einmal nur den Tod.\"; \"Brutus, auch du? – So falle, Cäsar!\""
+      }
+    },
+    {
+      "name": "Brutus",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Marcus Brutus",
+        "occupation": "Ein römischer Senator",
+        "personality": "Ehrenhaft, idealistisch und nachdenklich; er handelt aus Grundsatz, manchmal mit tödlicher Arglosigkeit.",
+        "backstory": "Ein Freund Cäsars, Nachfahre jenes Brutus, der den letzten König aus Rom vertrieb.",
+        "key_lines": "\"nicht, weil ich Cäsarn weniger liebte, sondern weil ich Rom mehr liebte\""
+      }
+    },
+    {
+      "name": "Cassius",
+      "role": "deuteragonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Cajus Cassius",
+        "occupation": "Ein römischer Senator und Soldat",
+        "personality": "Scharfsinnig, leidenschaftlich und neidisch auf Cäsars Macht.",
+        "key_lines": "\"Nicht durch die Schuld der Sterne, lieber Brutus, / Durch eigne Schuld nur sind wir Schwächlinge.\""
+      }
+    },
+    {
+      "name": "Marcus Antonius",
+      "speaker": [
+        "Antonius"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Cäsars treuer Freund und Anhänger",
+        "personality": "Spielen und Vergnügen zugetan, aber ein glänzender Redner und ein rücksichtsloser Politiker.",
+        "key_lines": "\"Mitbürger! Freunde! Römer! hört mich an\"; \"»Mord!« rufen und des Krieges Hund' entfesseln\""
+      }
+    },
+    {
+      "name": "Octavius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Octavius Cäsar",
+        "occupation": "Cäsars junger Erbe"
+      }
+    },
+    {
+      "name": "Lepidus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "M. Ämilius Lepidus",
+        "occupation": "Ein römischer Feldherr"
+      }
+    },
+    {
+      "name": "Casca",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Verschworener",
+        "personality": "Grob und spöttisch."
+      }
+    },
+    {
+      "name": "Decius Brutus",
+      "speaker": [
+        "Decius"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Verschworener"
+      }
+    },
+    {
+      "name": "Cinna",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Verschworener (ein anderer Cinna, ein Dichter, wird vom Pöbel getötet)"
+      }
+    },
+    {
+      "name": "Metellus Cimber",
+      "speaker": [
+        "Metellus"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Verschworener"
+      }
+    },
+    {
+      "name": "Trebonius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Verschworener"
+      }
+    },
+    {
+      "name": "Ligarius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Verschworener"
+      }
+    },
+    {
+      "name": "Portia",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Gemahlin des Brutus",
+        "backstory": "Tochter des Cato.",
+        "personality": "Willensstark und hingebungsvoll."
+      }
+    },
+    {
+      "name": "Calpurnia",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Gemahlin des Cäsar"
+      }
+    },
+    {
+      "name": "Der Wahrsager",
+      "speaker": [
+        "Wahrsager"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Wahrsager",
+        "key_lines": "\"Nimm vor des Märzen Idus dich in acht!\""
+      }
+    },
+    {
+      "name": "Artemidorus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Sophist von Knidos"
+      }
+    },
+    {
+      "name": "Cicero",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Senator und Redner"
+      }
+    },
+    {
+      "name": "Lucius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Der junge Diener des Brutus"
+      }
+    },
+    {
+      "name": "Titinius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Offizier und Freund des Cassius"
+      }
+    },
+    {
+      "name": "Pindarus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Diener des Cassius"
+      }
+    },
+    {
+      "name": "Messala",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Offizier im Heer des Brutus"
+      }
+    },
+    {
+      "name": "Lucilius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Offizier im Heer des Brutus"
+      }
+    },
+    {
+      "name": "Strato",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Diener des Brutus"
+      }
+    },
+    {
+      "name": "Flavius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Tribun"
+      }
+    },
+    {
+      "name": "Marullus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Tribun"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Brutus",
+      "to": "Portia",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Julius Cäsar",
+      "to": "Calpurnia",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Julius Cäsar",
+      "to": "Octavius",
+      "kind": "custom",
+      "custom_label": "Großonkel und Adoptivvater von",
+      "reverse_label": "Erbe von"
+    },
+    {
+      "from": "Brutus",
+      "to": "Julius Cäsar",
+      "kind": "friend_of",
+      "note": "Cäsar liebt ihn."
+    },
+    {
+      "from": "Marcus Antonius",
+      "to": "Julius Cäsar",
+      "kind": "friend_of",
+      "note": "Sein treuester Anhänger."
+    },
+    {
+      "from": "Cassius",
+      "to": "Brutus",
+      "kind": "friend_of",
+      "note": "In der Geschichte Schwäger; im Stück enge Freunde und Verbündete."
+    },
+    {
+      "from": "Cassius",
+      "to": "Julius Cäsar",
+      "kind": "resents"
+    },
+    {
+      "from": "Lucius",
+      "to": "Brutus",
+      "kind": "works_for"
+    },
+    {
+      "from": "Strato",
+      "to": "Brutus",
+      "kind": "works_for"
+    },
+    {
+      "from": "Messala",
+      "to": "Brutus",
+      "kind": "works_for"
+    },
+    {
+      "from": "Lucilius",
+      "to": "Brutus",
+      "kind": "works_for"
+    },
+    {
+      "from": "Pindarus",
+      "to": "Cassius",
+      "kind": "works_for"
+    },
+    {
+      "from": "Titinius",
+      "to": "Cassius",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Casca",
+      "to": "Cassius",
+      "kind": "ally_of",
+      "note": "Mitverschworener."
+    },
+    {
+      "from": "Cassius",
+      "to": "Brutus",
+      "kind": "custom",
+      "custom_label": "zieht in die Verschwörung",
+      "reverse_label": "in die Verschwörung gezogen von",
+      "from_chapter": "Erster Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Brutus",
+      "to": "Julius Cäsar",
+      "kind": "killed",
+      "note": "Mit den anderen Verschworenen an den Iden des März.",
+      "from_chapter": "Dritter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Cassius",
+      "to": "Julius Cäsar",
+      "kind": "killed",
+      "from_chapter": "Dritter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Casca",
+      "to": "Julius Cäsar",
+      "kind": "killed",
+      "note": "Sticht als Erster zu.",
+      "from_chapter": "Dritter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Marcus Antonius",
+      "to": "Brutus",
+      "kind": "enemy_of",
+      "from_chapter": "Dritter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Marcus Antonius",
+      "to": "Octavius",
+      "kind": "ally_of",
+      "note": "Sie regieren Rom mit Lepidus.",
+      "from_chapter": "Vierter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Marcus Antonius",
+      "to": "Lepidus",
+      "kind": "ally_of",
+      "from_chapter": "Vierter Aufzug, Erste Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Aus Furcht, Julius Cäsar werde sich zum König machen, ziehen einige Senatoren unter Führung des Cassius den ehrenhaften Brutus in eine Verschwörung, ihn zu töten. Es gelingt ihnen, doch Marcus Antonius wiegelt das Volk von Rom gegen sie auf, und es folgt der Bürgerkrieg."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Rom, 44 v. Chr.",
+          "body": "Eine Republik, vom Senat regiert und nun von einem siegreichen Feldherrn beherrscht. Die Römer fürchten die Rückkehr der Könige.",
+          "tags": [
+            "Ort",
+            "Geschichte"
+          ]
+        },
+        {
+          "title": "Die Iden des März",
+          "body": "Der fünfzehnte März, der Tag, vor dem der Wahrsager Cäsar warnt, und der Tag, an dem er auf dem Kapitol getötet wird.",
+          "tags": [
+            "Zeit"
+          ]
+        },
+        {
+          "title": "Sardes und Philippi",
+          "body": "In Kleinasien und Griechenland, wo Brutus und Cassius ihr Lager haben und ihre letzten Schlachten schlagen.",
+          "tags": [
+            "Ort"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Ehre und Politik",
+          "body": "Brutus handelt zum Wohl Roms, andere um der Macht willen. Das Stück fragt, ob gute Absichten in der Politik bestehen können."
+        },
+        {
+          "title": "Worte und Überredung",
+          "body": "Den Wendepunkt bilden zwei Leichenreden: Brutus' schlichte Begründung und Antonius' meisterhafter Appell an das Gefühl."
+        },
+        {
+          "title": "Vorzeichen und Schicksal",
+          "body": "Stürme, Träume, ein Wahrsager und ein Geist warnen alle vor dem, was kommt, und werden nicht beachtet."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Shakespeare folgte eng Plutarchs Lebensbeschreibungen des Brutus, Cäsar und Antonius in Thomas Norths englischer Übersetzung (1579). Das Stück wurde 1599 zuerst gespielt und in der First Folio von 1623 zuerst gedruckt. Die deutsche Übersetzung stammt von August Wilhelm Schlegel."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Cäsars Triumph",
+      "from_chapter": "",
+      "description": "Zwei Tribunen schelten das Volk, das Cäsars Sieg über die Söhne des Pompejus feiert, und reißen den Schmuck von seinen Bildsäulen."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "„Nimm vor des Märzen Idus dich in acht!“",
+      "description": "Ein Wahrsager warnt Cäsar. Cassius horcht Brutus über Cäsars Macht aus, während draußen Jubel zu hören ist. Casca berichtet, Antonius habe Cäsar dreimal eine Krone angeboten und er habe sie abgelehnt."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Eine Nacht der Vorzeichen",
+      "description": "In einem wilden Unwetter voll seltsamer Zeichen gewinnt Cassius Casca und plant, Brutus mit gefälschten Briefen zu gewinnen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Brutus entscheidet sich",
+      "description": "Brutus kann nicht schlafen und überzeugt sich, dass Cäsar sterben muss; die Verschworenen treffen sich in seinem Haus. Er weigert sich, auch Antonius zu töten. Portia bittet ihn, ihr zu sagen, was ihn quält."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Calpurnias Traum",
+      "description": "Calpurnia träumt, Cäsars Bildsäule ströme Blut, und bittet ihn, zu Hause zu bleiben. Decius deutet den Traum um und überredet ihn, in den Senat zu gehen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Ein warnender Brief",
+      "description": "Artemidorus liest einen Brief, den er Cäsar geben will und der die Verschworenen nennt."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Vierte Szene",
+      "title": "Portias Angst",
+      "description": "Portia, außer sich vor Sorge, schickt Lucius zum Senat."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Der Mord",
+      "description": "Cäsar schlägt die Warnungen in den Wind. Auf dem Kapitol umringen ihn die Verschworenen und erstechen ihn; Brutus sticht als Letzter zu. Antonius schüttelt ihre blutigen Hände und bittet, bei der Leichenfeier sprechen zu dürfen, und schwört dann allein Rache."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Die Leichenreden",
+      "description": "Brutus erklärt der Menge, warum Cäsar sterben musste, und gewinnt sie für sich. Antonius macht mit „Mitbürger! Freunde! Römer!“, mit Cäsars Leichnam und seinem Testament aus der Menge einen Pöbel, der losstürmt, um die Häuser der Verschworenen anzuzünden."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Cinna der Poet",
+      "description": "Der Pöbel tötet den Dichter Cinna, weil er denselben Namen trägt wie einer der Verschworenen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Die Triumvirn",
+      "description": "Antonius, Octavius und Lepidus stellen eine Liste von Feinden auf, die sterben sollen, und planen den Kampf gegen Brutus und Cassius."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Kühle bei Sardes",
+      "description": "Im Lager bei Sardes bemerkt Brutus, dass Cassius ihm fremd geworden ist."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Der Streit und der Geist",
+      "description": "Brutus und Cassius streiten heftig und versöhnen sich. Brutus enthüllt, dass Portia tot ist. Sie beschließen, nach Philippi zu ziehen. In der Nacht erscheint Brutus der Geist Cäsars und sagt, sie würden sich dort wiedersehen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Vor der Schlacht",
+      "description": "Die Feldherren tauschen vor der Schlacht bei Philippi Beleidigungen. Brutus und Cassius nehmen Abschied, falls sie sich nie wiedersehen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Brutus greift an",
+      "description": "Brutus lässt Messala sagen, er solle alle Legionen in den Angriff werfen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Dritte Szene",
+      "title": "Cassius' Tod",
+      "description": "Im irrigen Glauben, sein Freund Titinius sei gefangen, lässt sich Cassius von Pindarus töten. Titinius findet den Leichnam und tötet sich selbst. Brutus betrauert sie."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Vierte Szene",
+      "title": "Lucilius' List",
+      "description": "Der junge Cato fällt. Lucilius gibt sich als Brutus aus, um ihn zu schützen, und wird gefangen genommen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Fünfte Szene",
+      "title": "Brutus' Tod",
+      "description": "Besiegt stürzt sich Brutus in sein Schwert, das Strato hält. Antonius rühmt ihn als den besten Römer unter allen."
+    }
+  ],
+  "title": "Julius Cäsar",
+  "author": "William Shakespeare"
+}
