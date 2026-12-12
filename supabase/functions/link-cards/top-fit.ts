@@ -21,6 +21,7 @@ import type { CardNode } from './cards.ts';
 import {
   type CardFont,
   clampLines,
+  wrapWords,
   fitKickerText,
   fitOtherLine,
   fitQuote,
@@ -48,8 +49,12 @@ export type TopPart =
   | { kind: 'line'; text: string; colour: string }
   /** .lp-q: a quote in Literata, cut to 40 letters. */
   | { kind: 'quote'; text: string; colour: string }
-  /** .lp-src: where a quote comes from ("A Christmas Carol · Charles Dickens"). */
-  | { kind: 'source'; text: string };
+  /**
+   * .lp-src: where a quote comes from. Since Version 98 a classic gives two: the work's title,
+   * then "by Author" on its own line, which is never cut (whole) and sits 8 px closer to the line
+   * above it (board .lp-src + .lp-src { margin-top: -8px }).
+   */
+  | { kind: 'source'; text: string; whole?: boolean };
 
 /** The room the words above the button get (Version 96, rule 7): 518 less the button and its gap. */
 const HEIGHT_WITH_FOOT = 398;
@@ -65,6 +70,8 @@ const SOURCE_SIZE = 34;
 const SOURCE_LINE = 42;
 const SOURCE_SMALL_SIZE = 30;
 const SOURCE_SMALL_LINE = 38;
+/** A second source line sits this much closer to the first (board .lp-src + .lp-src). */
+const SOURCE_PAIR_PULL = 8;
 /** The most tries the height step makes before it keeps what it has. */
 const MOST_TRIES = 8;
 
@@ -121,20 +128,51 @@ function interPart(fitted: FittedLines, weight: 400 | 600, colour?: string): Fit
 }
 
 /**
- * The source line under a quote: one line at 34 px when it fits, else two lines at 30 px.
+ * A source line under a quote: one line at 34 px when it fits, else two lines at 30 px. A whole
+ * line (a classic's "by Author", Version 98) wraps at 30 px as far as it needs and is never cut.
  *
  * @param text - the words
  * @param width - the room clear of the cat
+ * @param whole - true when the line may never be cut
  * @returns the drawing and its height
  */
-function sourcePart(text: string, width: number): FittedPart {
+function sourcePart(text: string, width: number, whole: boolean): FittedPart {
   const font: CardFont = 'inter-600';
   const oneLine = fitsOneLine(text, { font, fontSize: SOURCE_SIZE }, width);
   const fontSize = oneLine ? SOURCE_SIZE : SOURCE_SMALL_SIZE;
   const lineHeight = oneLine ? SOURCE_LINE : SOURCE_SMALL_LINE;
-  const lines = oneLine ? [text] : clampLines(text, { font, fontSize }, width, 2);
+  // Step 1: the lines; a whole line keeps every word, any other line is cut after two.
+  let lines = [text];
+  if (!oneLine) {
+    lines = whole ? wrapWords(text, { font, fontSize }, width) : clampLines(text, { font, fontSize }, width, 2);
+  }
   const style = { fontWeight: 600, fontSize, lineHeight: `${lineHeight}px`, opacity: 0.85 };
   return { node: measuredBlock(lines, style), height: lines.length * lineHeight };
+}
+
+/**
+ * Pulls each source line that follows another 8 px up (board .lp-src + .lp-src), so a classic's
+ * title and "by Author" read as one block.
+ *
+ * @param parts - the card's parts, top to bottom
+ * @param fitted - each part's fit, in the same order (null where the height step dropped it)
+ * @returns the fitted parts with the pull applied, dropped parts left out
+ */
+function pullSourcePairs(parts: TopPart[], fitted: (FittedPart | null)[]): FittedPart[] {
+  const kept: FittedPart[] = [];
+  fitted.forEach((part, index) => {
+    if (part === null) return;
+    // Step 1: only a source line right under a source line that is drawn moves up.
+    const follows = parts[index]?.kind === 'source' && parts[index - 1]?.kind === 'source';
+    if (!follows || (fitted[index - 1] ?? null) === null) {
+      kept.push(part);
+      return;
+    }
+    // Step 2: move it up 8 px and count it 8 px shorter, so the height step sees the real height.
+    const node = { ...part.node, props: { ...part.node.props, style: { ...part.node.props.style, marginTop: -SOURCE_PAIR_PULL } } };
+    kept.push({ node, height: part.height - SOURCE_PAIR_PULL });
+  });
+  return kept;
 }
 
 /** How one kind of part is fitted: the part, the room clear of the cat and what was taken away. */
@@ -162,7 +200,7 @@ const partFitters: { [Kind in TopPart['kind']]: PartFitter<Kind> } = {
       : interPart(fitOtherLine(part.text, 'inter-400', width, giveWay.otherLines), 400, part.colour),
   quote: (part, width, giveWay) =>
     literataPart(fitQuote(part.text, width + CAT_CLEARANCE - QUOTE_RIGHT_ROOM, giveWay.quoteLines), part.colour),
-  source: (part, width) => sourcePart(part.text.trim(), width),
+  source: (part, width) => sourcePart(part.text.trim(), width, part.whole === true),
 };
 
 /**
@@ -245,7 +283,10 @@ export function fittedTop(parts: TopPart[], width: number, hasFoot: boolean): Ca
   let fitted: FittedPart[] = [];
   for (let attempt = 0; attempt < MOST_TRIES; attempt += 1) {
     // Step 1: fit every part to what the height step leaves it.
-    fitted = parts.map((part) => fitPart(part, width, giveWay)).filter((part): part is FittedPart => part !== null);
+    fitted = pullSourcePairs(
+      parts,
+      parts.map((part) => fitPart(part, width, giveWay)),
+    );
     // Step 2: done when the parts and the gaps between them fit the height.
     const height = fitted.reduce((sum, part) => sum + part.height, 0) + PART_GAP * Math.max(0, fitted.length - 1);
     if (height <= budget) break;

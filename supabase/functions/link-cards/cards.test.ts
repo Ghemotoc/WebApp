@@ -183,14 +183,15 @@ describe('the story card (board P02)', () => {
 describe('the classic card (board P03, Version 49)', () => {
   const opening = 'Omul să fie mulțumit cu sărăcia sa, căci, dacă e vorba, nu bogăția, ci liniștea colibei tale te face fericit.';
 
-  it('is deep plum with the opening line as a big quote, then title · author and Read free', () => {
+  it('is deep plum with the opening line as a big quote, then the title, "by Author" and Read free', () => {
     const classic = story({ kind: 'classic', title: 'Moara cu noroc', writer: 'Ioan Slavici', year: 1881, opening });
     const card = cardTreeFor(classic, english, brand);
     const texts = textsOf(card).join(' ');
     expect(card.props.style?.background).toBe(cardColours.ink);
     expect(texts).toContain('\u201C');
     expect(texts).toContain('Omul să fie mulțumit');
-    expect(texts).toContain('Moara cu noroc · Ioan Slavici');
+    expect(texts).toContain('Moara cu noroc by Ioan Slavici');
+    expect(texts).not.toContain('·');
     expect(texts).toContain('Read free');
     expect(texts).not.toContain('Public domain');
     const pictures = nodesOf(card).filter((node) => node.type === 'img');
@@ -202,7 +203,24 @@ describe('the classic card (board P03, Version 49)', () => {
     const texts = textsOf(cardTreeFor(classic, english, brand)).join(' ');
     expect(texts).toContain('Classic');
     expect(texts).toContain('Moara cu noroc');
-    expect(texts).toContain('Ioan Slavici');
+    expect(texts).toContain('by Ioan Slavici');
+  });
+
+  it('puts "by Author" on its own line, 8 px under the title, and never cuts the author (Version 98)', () => {
+    const writer = 'Mihail Kogălniceanu și Vasile Alecsandri, după o culegere de povești populare';
+    const classic = story({ kind: 'classic', title: 'Moara cu noroc', writer, year: 1881, opening });
+    const card = cardTreeFor(classic, english, brand);
+    const texts = textsOf(card);
+    expect(texts.join(' ')).toContain('Moara cu noroc');
+    expect(texts.join(' ')).toContain('populare');
+    const pulled = nodesOf(card).filter((node) => node.props.style?.marginTop === -8);
+    expect(pulled).toHaveLength(1);
+    expect(textsOf(pulled[0]).join(' ')).toBe(`by ${writer}`);
+  });
+
+  it('says "de Autor" in Romanian', () => {
+    const classic = story({ kind: 'classic', title: 'Moara cu noroc', writer: 'Ioan Slavici', year: 1881, opening });
+    expect(textsOf(cardTreeFor(classic, romanian, brand)).join(' ')).toContain('de Ioan Slavici');
   });
 
   it('quotes the opening line in the alt text', () => {

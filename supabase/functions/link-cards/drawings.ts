@@ -100,9 +100,10 @@ export function storyCard(details: StoryCardDetails, cardWords: CardWords, brand
 
 /**
  * A classic's card (board P03, canvas Version 49, Robert, 11 Dec 2026): no cover; on deep plum,
- * the pink quote mark and the work's opening line big in white, then its title and author small on
- * one line ("A Christmas Carol · Charles Dickens"), then Read free; the cream cat in the corner. A
- * classic whose first chapter has no prose to quote shows its title big in the quote's place.
+ * the pink quote mark and the work's opening line big in white, then its title, then "by Author"
+ * on its own line (Version 98, Robert, 12 Dec 2026, as with "by @writer"; the author is never
+ * cut), then Read free; the cream cat in the corner. A classic whose first chapter has no prose to
+ * quote shows its title big in the quote's place, then "by Author".
  *
  * @param details - the classic's details
  * @param cardWords - the card's words
@@ -112,17 +113,18 @@ export function storyCard(details: StoryCardDetails, cardWords: CardWords, brand
 export function classicCard(details: StoryCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const width = wordsWidthBeside(0);
   const opening = openingLine(details.opening);
-  const source = `${details.title} · ${details.writer}`;
+  const byAuthor: TopPart = { kind: 'source', text: fillIn(cardWords.card.by, { writer: details.writer }), whole: true };
   const parts: TopPart[] =
     opening === null
       ? [
           { kind: 'kicker', text: cardWords.card.classic },
           { kind: 'title', text: details.title, colour: cardColours.white },
-          { kind: 'source', text: details.writer },
+          byAuthor,
         ]
       : [
           { kind: 'quote', text: opening, colour: cardColours.white },
-          { kind: 'source', text: source },
+          { kind: 'source', text: details.title },
+          byAuthor,
         ];
   const foot = cardFoot(cardWords.card.actions.readFree, '', false, width);
   const column = wordsColumn(fittedTop(parts, width, true), foot, 0);
