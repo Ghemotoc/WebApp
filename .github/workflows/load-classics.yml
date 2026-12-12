@@ -19,11 +19,11 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: 'Type LOAD to add the classics to the database in the CLASSICS_DATABASE_URL secret, or REPORT to only list the live classics that show "Source to be added" (reads, writes nothing)'
+        description: 'Type LOAD to add the classics to the database in the CLASSICS_DATABASE_URL secret, ATLAS to load the public Story Atlases in content/classics/atlases/, or REPORT to only list the live classics that show "Source to be added" (reads, writes nothing)'
         required: true
         default: ''
       pack:
-        description: 'Optional: load only some packs, by the word after works-, separated by spaces (for example: hidden nonfiction). Empty loads every pack'
+        description: 'Optional: load only some packs, by the word after works- (for example: hidden nonfiction), or with ATLAS only some atlases, by file name without .json (for example: en-hamlet). Separate names by spaces. Empty loads all'
         required: false
         default: ''
 
@@ -41,14 +41,14 @@ jobs:
       group: load-classics
       cancel-in-progress: false
     steps:
-      # Refuse to run unless the person typed LOAD (or REPORT, which only reads), so a stray
+      # Refuse to run unless the person typed LOAD, ATLAS or REPORT (which only reads), so a stray
       # click does nothing.
       - name: Check the confirmation
         env:
           CONFIRM: ${{ inputs.confirm }}
         run: |
-          if [ "$CONFIRM" != "LOAD" ] && [ "$CONFIRM" != "REPORT" ]; then
-            echo "Type LOAD in the confirm box to run the load, or REPORT to list classics without a source." >&2
+          if [ "$CONFIRM" != "LOAD" ] && [ "$CONFIRM" != "ATLAS" ] && [ "$CONFIRM" != "REPORT" ]; then
+            echo "Type LOAD in the confirm box to run the load, ATLAS to load the Story Atlases, or REPORT to list classics without a source." >&2
             exit 1
           fi
 
@@ -106,6 +106,33 @@ jobs:
             echo "Part $number of $count: $(basename "$part")"
             psql "$DATABASE_URL" --quiet --no-psqlrc -v ON_ERROR_STOP=1 \
               --command "set statement_timeout = 0" --file "$part" > /dev/null
+          done
+
+      # ATLAS (Robert, 12 Dec 2026): the public Story Atlases of classic plays (characters,
+      # relationship map, family tree, story world, timeline). build-atlas-sql.py checks each file
+      # against the play's text first and writes nothing if any file has a problem. Names are
+      # letters, digits and hyphens only, so a name can't reach a path outside the folder.
+      - name: Load the Story Atlases
+        if: inputs.confirm == 'ATLAS'
+        env:
+          PACK: ${{ inputs.pack }}
+          DATABASE_URL: ${{ secrets.CLASSICS_DATABASE_URL }}
+        run: |
+          files=()
+          for name in $PACK; do
+            if ! printf '%s' "$name" | grep -Eq '^[a-z0-9-]+$' || [ ! -f "content/classics/atlases/$name.json" ]; then
+              echo "There is no atlas called '$name' in content/classics/atlases/." >&2
+              exit 1
+            fi
+            files+=("content/classics/atlases/$name.json")
+          done
+          python3 scripts/classics/build-atlas-sql.py "$RUNNER_TEMP/atlas-sql" "${files[@]}"
+          for part in "$RUNNER_TEMP"/atlas-sql/part-*.sql; do
+            echo "Atlas $(basename "$part")"
+            # The step stops here at the first error (psql's message goes to the log); otherwise
+            # each Atlas's one-line result is printed.
+            psql "$DATABASE_URL" --no-psqlrc --quiet -v ON_ERROR_STOP=1 --tuples-only --file "$part" > "$part.out"
+            grep -v '^ *$' "$part.out" || true
           done
 
       # Print the totals so the run's log says what is now on the shelf.
