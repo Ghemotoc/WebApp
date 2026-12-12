@@ -191,6 +191,17 @@ describe('the Send Email hook', () => {
     expect(sent[0]?.text).not.toContain('O aplicație de la');
   });
 
+  it('a log-in email carries both the link and the 6-digit code, so either card works (SOCIAL-2)', async () => {
+    const { sent } = await run(payloadFor('magiclink', 'en'));
+    expect(sent[0]?.subject).toBe('Log-in link and code');
+    expect(sent[0]?.text).toContain('https://example.test/auth/confirm?token_hash=hash&type=email');
+    expect(sent[0]?.text).toContain('Code: 123456');
+    const html = sent[0]?.html ?? '';
+    expect(html).toContain('class="email-button"');
+    expect(html).toContain('123456');
+    expect(html).toContain('The link and the code work once and expire after an hour.');
+  });
+
   it('shows a change of email’s code in the HTML part, with no button', async () => {
     const { sent } = await run(payloadFor('email_change', 'en'));
     expect(sent[0]?.html).toContain('123456');
