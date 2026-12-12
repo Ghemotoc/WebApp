@@ -20774,6 +20774,38 @@ COMMENT ON FUNCTION "public"."check_chapter_text"("body" "text") IS 'Internal: r
 
 
 
+CREATE OR REPLACE FUNCTION "public"."check_chapter_text_for_language"("body" "text", "language_code" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  clean_body text := public.normalise_letters_for(body, language_code);
+  longest integer := coalesce((public.setting_value('chapter_max_characters'))::integer, 100000);
+begin
+  -- Step 1: the length limit (a setting; proposal 100,000 characters).
+  if char_length(clean_body) > longest then
+    raise exception 'A chapter can have at most % characters (S1-E3-02a).', longest using errcode = 'check_violation';
+  end if;
+  -- Step 2: no raw HTML (has_html_tag(): a "<" between numbers and escaped text are fine).
+  if public.has_html_tag(clean_body) then
+    raise exception 'HTML tags are not allowed in a chapter (CLAUDE.md rule 8).' using errcode = 'check_violation';
+  end if;
+  -- Step 3: link addresses may not be javascript:, data: or vbscript: (has_unsafe_link()).
+  if public.has_unsafe_link(clean_body) then
+    raise exception 'Only http, https and mailto links are allowed (CLAUDE.md rule 8).' using errcode = 'check_violation';
+  end if;
+  return clean_body;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."check_chapter_text_for_language"("body" "text", "language_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."check_chapter_text_for_language"("body" "text", "language_code" "text") IS 'Chapter text checks with the ş/ţ swap only for Romanian; used by the classics loader (CLASSICS-ALPHABET).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."check_character_texts"("texts" "jsonb", "allowed_keys" "text"[]) RETURNS "void"
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -23125,7 +23157,8 @@ CREATE OR REPLACE FUNCTION "public"."classic_upsert_story"("target_story_id" "uu
     SET "search_path" TO ''
     AS $$
 declare
-  clean_title text := public.normalise_romanian_letters(btrim(coalesce(details ->> 'title', '')));
+  -- CLASSICS-ALPHABET: the swap only for Romanian (was normalise_romanian_letters() for every language).
+  clean_title text := public.normalise_letters_for(btrim(coalesce(details ->> 'title', '')), details ->> 'language_code');
   saved_story_id uuid := target_story_id;
 begin
   if saved_story_id is null then
@@ -42782,6 +42815,24 @@ ALTER FUNCTION "public"."normalise_invite_code"("code" "text") OWNER TO "postgre
 
 
 COMMENT ON FUNCTION "public"."normalise_invite_code"("code" "text") IS 'Upper case, letters and digits only: the form an invite code is hashed and compared in (S1-E2-01).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."normalise_letters_for"("input_text" "text", "language_code" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when public.uses_romanian_letters(language_code) then public.normalise_romanian_letters(input_text)
+    else coalesce(input_text, '')
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."normalise_letters_for"("input_text" "text", "language_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."normalise_letters_for"("input_text" "text", "language_code" "text") IS 'ş/ţ become ș/ț only in Romanian text; other languages keep their own alphabet (CLASSICS-ALPHABET, Robert, 12 Dec 2026).';
 
 
 
@@ -68600,6 +68651,22 @@ COMMENT ON FUNCTION "public"."username_skeleton"("name" "text") IS 'The look-ali
 
 
 
+CREATE OR REPLACE FUNCTION "public"."uses_romanian_letters"("language_code" "text") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  -- No language means the Romanian default (the interface opens in Romanian, CLAUDE.md).
+  select language_code is null or lower(language_code) in ('ro', 'ron', 'rum', 'mo', 'mol');
+$$;
+
+
+ALTER FUNCTION "public"."uses_romanian_letters"("language_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."uses_romanian_letters"("language_code" "text") IS 'True for Romanian (and no language): ş/ţ become ș/ț; every other alphabet keeps its letters (CLASSICS-ALPHABET).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."verified_country_token"("token" "text", "max_age_seconds" integer) RETURNS "text"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -87426,6 +87493,10 @@ REVOKE ALL ON FUNCTION "public"."check_chapter_text"("body" "text") FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."check_chapter_text_for_language"("body" "text", "language_code" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."check_character_texts"("texts" "jsonb", "allowed_keys" "text"[]) FROM PUBLIC;
 
 
@@ -90477,6 +90548,11 @@ REVOKE ALL ON FUNCTION "public"."next_notice_reference"("notice_kind" "text") FR
 
 
 REVOKE ALL ON FUNCTION "public"."no_thanks_pause_ends"("chat" "public"."conversations") FROM PUBLIC;
+
+
+
+GRANT ALL ON FUNCTION "public"."normalise_letters_for"("input_text" "text", "language_code" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."normalise_letters_for"("input_text" "text", "language_code" "text") TO "authenticated";
 
 
 
@@ -93845,6 +93921,11 @@ REVOKE ALL ON FUNCTION "public"."use_sign_up_invite"("code" "text", "new_user_id
 
 
 REVOKE ALL ON FUNCTION "public"."use_sign_up_invite_if_working"("code" "text", "new_user_id" "uuid") FROM PUBLIC;
+
+
+
+GRANT ALL ON FUNCTION "public"."uses_romanian_letters"("language_code" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."uses_romanian_letters"("language_code" "text") TO "authenticated";
 
 
 
