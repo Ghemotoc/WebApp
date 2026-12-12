@@ -181,10 +181,18 @@ def blocks_of(node, depth):
                     blocks.append(f"### {text}")
             elif child.name == "header":
                 # A byline or note under the title ("By David Garrick, Esq.") is text too.
+                # A paragraph that is the section's own title (a stanza's "I" in a poem) is
+                # already its ### heading, so it isn't written twice (12 Dec 2026).
+                own_title = heading_of(node)
                 for paragraph in child.find_all("p", recursive=False):
                     text = tidy_paragraph(inline(paragraph))
-                    if text:
+                    if text and text != own_title:
                         blocks.append(text)
+                # An epigraph set in the header (Béranger above Poe's "The Fall of the House of
+                # Usher") is the author's choice of text, so it stays as a quotation (12 Dec 2026:
+                # the converter used to drop it).
+                for epigraph in child.find_all("blockquote", recursive=False):
+                    blocks.extend(quote(blocks_of(epigraph, depth)))
         elif name == "p":
             text = tidy_paragraph(inline(child))
             if text:
