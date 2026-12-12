@@ -24,6 +24,7 @@
  * What it adds:
  *   kept_sketches                         one private sketch per member (user content)
  *   keep_sign_up_sketch()                 trigger on profiles: sign-up data -> kept_sketches
+ *   drop_sign_up_sketch()                 trigger on auth.users: later writes lose the sketch
  *   my_kept_sketch()                      the member's own sketch: title, first lines, words, layout
  *   start_chapter_from_kept_sketch(slug)  the sketch becomes a new draft chapter of that story
  *   discard_kept_sketch()                 the member throws it away
@@ -129,6 +130,37 @@ revoke all on function public.keep_sign_up_sketch() from public, anon, authentic
 create trigger profiles_keep_sign_up_sketch
   after insert on public.profiles
   for each row execute function public.keep_sign_up_sketch();
+
+/**
+ * drop_sign_up_sketch: trigger before every update of auth.users that takes 'sketch' out of the
+ * sign-up data.
+ * Why: Supabase Auth writes the user's metadata back from its own copy right after the insert,
+ * and again when the email is confirmed, which would put the sketch back after Step 4 above
+ * (found by Mac job DN, 12 Dec 2026). The sketch is already in kept_sketches by then, so every
+ * later write is cleaned and the text never travels in the session token.
+ * Inputs: the row being written. Returns it without 'sketch'. Errors: none.
+ */
+create or replace function public.drop_sign_up_sketch()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.raw_user_meta_data ? 'sketch' then
+    new.raw_user_meta_data := new.raw_user_meta_data - 'sketch';
+  end if;
+  return new;
+end;
+$$;
+
+comment on function public.drop_sign_up_sketch() is
+  'Internal trigger on auth.users: takes the home page sketch out of every later write of the sign-up data, because Supabase Auth writes its own copy back after the insert (KEEPIT-1).';
+
+revoke all on function public.drop_sign_up_sketch() from public, anon, authenticated;
+
+create trigger auth_users_drop_sign_up_sketch
+  before update on auth.users
+  for each row execute function public.drop_sign_up_sketch();
 
 /* ---------- 3. What the member does with it ---------- */
 

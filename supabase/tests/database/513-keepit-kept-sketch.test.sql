@@ -4,7 +4,8 @@
 -- What it proves:
 -- - kept_sketches exists with row-level security on;
 -- - a sign-up that sends a sketch keeps it with the new account, tidied (spaces, the chapter text
---   rules), and the sketch leaves the sign-up data, so it never travels in the session token;
+--   rules), and the sketch leaves the sign-up data, also after a later write of it (Supabase Auth
+--   writes its copy back), so it never travels in the session token;
 -- - a sketch that breaks a rule (HTML, an unknown layout) is dropped and the account is still made;
 --   a sign-up without a sketch keeps nothing;
 -- - only the member reads their own sketch (allowed and denied), a visitor reads nothing, and
@@ -19,7 +20,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(24);
+select plan(25);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -107,6 +108,15 @@ select is(
   (select raw_user_meta_data ? 'sketch' from auth.users where email = 'keepit.one@example.com'),
   false,
   'the sketch leaves the sign-up data, so it never travels in the session token'
+);
+-- Supabase Auth writes its own copy of the metadata back after the insert and on confirm.
+update auth.users
+set raw_user_meta_data = raw_user_meta_data || '{"sketch": {"title": "Back again"}}'::jsonb
+where email = 'keepit.one@example.com';
+select is(
+  (select raw_user_meta_data ? 'sketch' from auth.users where email = 'keepit.one@example.com'),
+  false,
+  'a later write of the sign-up data that brings the sketch back loses it again'
 );
 
 select lives_ok(
