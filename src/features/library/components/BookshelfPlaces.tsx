@@ -2,8 +2,8 @@
  * BookshelfPlaces: the pieces a bookshelf's places are drawn with (bundle CALM-4; redrawn for the
  * website new look in NEWLOOK-6): one book (its cover as a link to the story, BookshelfBook) and
  * the 2 px reading thread under it (ReadingThread). The free places are EmptyPlace.
- * Each book is one link named by every word drawn on its cover. Covers this small show the title
- * only (DrawnCover under 100 px), so nothing is cut off.
+ * Each book is one link named by every word drawn on its cover: the title and the writer
+ * (canvas V92). Nothing is written under the cover but the reading thread.
  * Who uses it: BookshelfBand (the Library's coloured bands) and BookshelfBooks (a bookshelf's own
  * page). What it calls: DrawnCover and StoryCoverArt for uploaded covers.
  */
@@ -14,6 +14,7 @@ import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 
 import type { DrawnCoverChoice } from '@/components/covers/coverDesigns';
 import type { ListedStory } from '@/features/discovery/api/storyLists';
+import { coverWriterName } from '@/lib/coverWriterName';
 
 import type { CardPlace } from '../api/library';
 import { useLibraryTranslation } from '../registerLibraryTranslations';
@@ -47,10 +48,17 @@ export function ReadingThread({ place }: { place: CardPlace | undefined }) {
 export function BookshelfBook({ story, cover }: { story: ListedStory; cover: DrawnCoverChoice }) {
   const { t } = useLibraryTranslation();
   const drawn = (
-    <DrawnCover title={story.title} choice={cover} size="tile" isDecorative className="w-full" />
+    <DrawnCover
+      title={story.title}
+      penName={coverWriterName(story.writer)}
+      choice={cover}
+      size="tile"
+      isDecorative
+      className="w-full"
+    />
   );
-  // The cover draws the title alone (board C01); the link's name adds the pen name, so a voice
-  // user can say the title they see and a screen reader hears who wrote it (WCAG 2.5.3).
+  // The cover draws the title and the pen name (canvas V92); the link's name says both, so a
+  // voice user can say the title they see and a screen reader hears who wrote it (WCAG 2.5.3).
   return (
     <Link
       to={`/s/${story.slug}`}

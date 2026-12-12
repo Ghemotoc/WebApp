@@ -21,6 +21,7 @@ import { useTranslation } from 'react-i18next';
 
 import { coverTitleFit } from '@/lib/cover-title';
 import { cn } from '@/lib/utils';
+import { coverWriterName } from '@/lib/coverWriterName';
 
 import { useStoryCoverPicture } from '../hooks/usePictures';
 
@@ -33,7 +34,7 @@ export interface StoryCoverArtProps {
     coverStyle?: string | null;
     /** The title and pen name the Picture label shows. */
     title?: string;
-    writer?: { displayName: string };
+    writer?: { handle?: string; displayName: string };
   };
   /** The drawn cover to show for drawn and automatic covers, and as the fall-back. */
   drawn: ReactNode;
@@ -63,7 +64,7 @@ function CoverBox({ className, children }: { className?: string; children: React
 
 /**
  * The paper label over a Picture cover (CALM-4): the same label as a drawn Label cover, with the
- * title alone (board Q01, NEWLOOK-1b re-check). The label is paper with dark ink, so it reads on any picture. Hidden from
+ * title and the writer (canvas V92) (board Q01, NEWLOOK-1b re-check). The label is paper with dark ink, so it reads on any picture. Hidden from
  * screen readers, because the title is written beside every cover.
  *
  * @returns the label, or nothing when the cover is not a Picture cover
@@ -74,6 +75,12 @@ function PictureLabel({ story }: { story: StoryCoverArtProps['story'] }) {
   return (
     <span className="cover-label" aria-hidden="true" style={fit}>
       <span className="cover-words-title">{story.title}</span>
+      {story.writer !== undefined && (
+        <>
+          {' '}
+          <span className="cover-words-by">{coverWriterName(story.writer)}</span>
+        </>
+      )}
     </span>
   );
 }
