@@ -68,12 +68,29 @@ async function signOutAndLeave(navigate: (to: string) => unknown): Promise<void>
 }
 
 /**
+ * The "Skip to content" link, hidden until a keyboard user tabs onto it (WCAG 2.4.1).
+ *
+ * @returns the link to the page's main region
+ */
+function StaffSkipLink() {
+  const { t } = useTranslation();
+  return (
+    <a
+      href="#main"
+      className="sr-only z-40 rounded-full bg-surface-solid px-4 py-2 focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+    >
+      {t('shell.skipToContent')}
+    </a>
+  );
+}
+
+/**
  * Renders the frame and the current staff page inside it.
  *
  * @returns the admin site's layout
  */
 export function StaffLayout() {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   registerStaffTranslations(i18n);
   const { t: tStaff } = useTranslation('staff');
   const navigate = useNavigate();
@@ -118,12 +135,7 @@ export function StaffLayout() {
   // background.
   return (
     <div data-area="staff" className="flex min-h-dvh flex-col bg-paper text-ink">
-      <a
-        href="#main"
-        className="sr-only z-40 rounded-full bg-surface-solid px-4 py-2 focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
-      >
-        {t('shell.skipToContent')}
-      </a>
+      <StaffSkipLink />
       {/* The approved emblem in the tab (BRAND-1b); the phone's bars in staff colours (CALM-1). */}
       <BrandTabIcon />
       <StaffBrowserBars />
