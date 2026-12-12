@@ -136,6 +136,8 @@ export function listAddress(request: ListRequest): string {
   const key = encodeURIComponent(request.key ?? '');
   const paths: Record<ListKind, string> = {
     popular: '/discover/all/popular',
+    // AUDIT-2: Trending has no page of its own; its See all opens the popular list.
+    trending: '/discover/all/popular',
     rising: '/discover/all/rising',
     shared: '/discover/all/shared',
     updated: '/discover/all/updated',

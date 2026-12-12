@@ -13,9 +13,17 @@
  * Who shows it: StoryHero. What it calls: StoryReadButton, StoryLibraryButton, StoryFinishedThanks
  * (useStoryLibraryState → story_library_state()), StoryLikeButton, StoryFollowButton,
  * StoryShareButton.
+ *
+ * A visitor (no account, or not logged in) sees the same Add to library and Follow story buttons as
+ * links to the log-in page, with "Log in to follow, like or save." under them (board B01 notes,
+ * "Visitors see Log in to follow, like or save."; AUDIT-2, 12 Dec 2026). After logging in they
+ * come back to this story (`next`, checked by pathAfterSignIn).
  */
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link, useLocation } from 'react-router-dom';
 
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { useSession } from '@/features/auth/hooks/useSession';
 import {
@@ -24,6 +32,8 @@ import {
   StoryReadButton,
 } from '@/features/library/components/StoryReadingActions';
 import { useStoryLibraryState } from '@/features/library/hooks/useStoryLibraryState';
+import { useLibraryTranslation } from '@/features/library/registerLibraryTranslations';
+import { usePeopleTranslation } from '@/features/people/registerPeopleTranslations';
 import { StoryShareButton } from '@/features/sharing/components/StoryShareButton';
 import { chapterPhrase, chapterUnitOf, unitContext } from '@/lib/chapter-kinds';
 
@@ -88,12 +98,88 @@ function MemberButtons({ story }: { story: StoryPageData }) {
       {/* Until NEWLOOK-5b, when the Like moves into the reader (board B02). */}
       {story.isPublic && <StoryLikeButton storySlug={story.slug} />}
       {/* Board B01 (Version 35): Follow story only while the story is Ongoing, never a classic. */}
-      {story.isPublic &&
-        story.completionStatus === 'ongoing' &&
-        story.writer.classicAuthor === null && (
-          <StoryFollowButton storySlug={story.slug} storyTitle={story.title} />
-        )}
+      {offersFollowStory(story) && (
+        <StoryFollowButton storySlug={story.slug} storyTitle={story.title} />
+      )}
       <StoryFinishedThanks storySlug={story.slug} />
+    </>
+  );
+}
+
+/**
+ * Whether the story offers Follow story: public, Ongoing and not a classic (board B01, Version 35).
+ *
+ * @param story - the story page's data
+ * @returns true when the button belongs on the page
+ */
+function offersFollowStory(story: StoryPageData): boolean {
+  return (
+    story.isPublic && story.completionStatus === 'ongoing' && story.writer.classicAuthor === null
+  );
+}
+
+/**
+ * A visitor's buttons: Add to library and Follow story lead to the log-in page and back, with the
+ * board's line under them saying why.
+ *
+ * @returns the two links and the line
+ */
+function VisitorButtons({ story }: { story: StoryPageData }) {
+  const { t } = useTranslation('reading');
+  const { t: tLibrary } = useLibraryTranslation();
+  const { t: tPeople } = usePeopleTranslation();
+  const location = useLocation();
+  const promptId = useId();
+  // Step 1: the log-in page, told to come back to this story afterwards.
+  const here = `${location.pathname}${location.search}`;
+  const signInPath = `/sign-in?next=${encodeURIComponent(here)}`;
+  const linkLook = buttonClassName({ variant: 'secondary' }, 'w-full');
+  // Step 2: the same quiet buttons a member sees, each described by the line under them.
+  return (
+    <>
+      <Link to={signInPath} className={linkLook} aria-describedby={promptId}>
+        {tLibrary('button.addToLibrary')}
+      </Link>
+      {offersFollowStory(story) && (
+        <Link to={signInPath} className={linkLook} aria-describedby={promptId}>
+          {tPeople('follow.followStory')}
+        </Link>
+      )}
+      <p id={promptId} className="m-0 type-meta text-ink-muted">
+        {t('storyPage.visitorPrompt')}
+      </p>
+    </>
+  );
+}
+
+/**
+ * What a reader (anyone but the writer) sees: the main button, their thread, then a member's
+ * buttons or, once the session is known to be empty, a visitor's.
+ *
+ * @returns the reader's part of the column
+ */
+function ReaderActions({
+  story,
+  userId,
+  isKnown,
+}: {
+  story: StoryPageData;
+  userId: string | null;
+  isKnown: boolean;
+}) {
+  const firstChapterCode =
+    story.chapters.find((chapter) => chapter.status === 'published')?.code ?? null;
+  return (
+    <>
+      <StoryReadButton
+        storySlug={story.slug}
+        firstChapterCode={firstChapterCode}
+        isHero
+        unit={chapterUnitOf(story.categorySlug)}
+      />
+      <ReadingThread story={story} />
+      {userId !== null && <MemberButtons story={story} />}
+      {isKnown && userId === null && <VisitorButtons story={story} />}
     </>
   );
 }
@@ -105,7 +191,7 @@ function MemberButtons({ story }: { story: StoryPageData }) {
  */
 export function StoryHeroActions({ story }: { story: StoryPageData }) {
   const { t } = useTranslation('reading');
-  const { userId } = useSession();
+  const { userId, isKnown } = useSession();
   // COUNTRY-3: hidden in the reader's country, the page opens but nothing here reads it.
   if (story.unavailableHere) {
     return (
@@ -115,21 +201,9 @@ export function StoryHeroActions({ story }: { story: StoryPageData }) {
       </div>
     );
   }
-  const isReader = !story.isOwner;
-  const firstChapterCode =
-    story.chapters.find((chapter) => chapter.status === 'published')?.code ?? null;
   return (
     <div className="flex flex-col items-stretch gap-2 min-[1200px]:min-w-[200px]">
-      {isReader && (
-        <StoryReadButton
-          storySlug={story.slug}
-          firstChapterCode={firstChapterCode}
-          isHero
-          unit={chapterUnitOf(story.categorySlug)}
-        />
-      )}
-      {isReader && <ReadingThread story={story} />}
-      {isReader && userId !== null && <MemberButtons story={story} />}
+      {!story.isOwner && <ReaderActions story={story} userId={userId} isKnown={isKnown} />}
     </div>
   );
 }
