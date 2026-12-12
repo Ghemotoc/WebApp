@@ -10,8 +10,7 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(4);
 
--- 1. The three switches exist and are public (LEGAL 1.2's Discord switch, migration 101100, is
---    SOCIAL-2's and is checked there).
+-- 1. The three switches exist and are public (SOCIAL-2's Discord switch is checked in 515).
 select results_eq(
   $$ select key, is_public from public.feature_flags
      where key in ('social_login_apple', 'social_login_google', 'social_login_microsoft')

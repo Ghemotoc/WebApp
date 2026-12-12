@@ -40,6 +40,8 @@ export interface AuthEmail {
   linkTemplate?: string;
   /** True when the email shows Supabase's 6-digit code ({{ .Token }}) instead of a button. */
   showsCode?: boolean;
+  /** True when the email shows the code under its button as well (the log-in email, SOCIAL-2). */
+  alsoShowsCode?: boolean;
   /** False for a notice of something already done ("password changed"): there is nothing to ignore. */
   includesIgnoreLine?: boolean;
   /** The words used instead when the sign-up joined the waiting list (WAITLIST-1). */
@@ -58,6 +60,8 @@ export const authEmails: AuthEmail[] = [
     fileName: 'magic_link.html',
     textGroup: 'magicLink',
     linkTemplate: '{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email',
+    // "Email me a code" sends this same email: the code sits under the button (SOCIAL-2).
+    alsoShowsCode: true,
   },
   // S1-E2-05: "Forgot your password?" sends this; the link opens /reset-password.
   {
@@ -96,6 +100,18 @@ const templateBrand: EmailBrand = {
 };
 
 /**
+ * What one email carries: Supabase's code, its link, or both (the log-in email).
+ *
+ * @param email - which email
+ * @returns the code and the link, as Go templates Supabase fills in
+ */
+function emailAction(email: AuthEmail): { link?: string; code?: string } {
+  if (email.showsCode === true) return { code: '{{ .Token }}' };
+  const link = email.linkTemplate ?? '';
+  return email.alsoShowsCode === true ? { link, code: '{{ .Token }}' } : { link };
+}
+
+/**
  * The body of one email in one language: the branded layout with Supabase's link or code.
  *
  * @param texts - that language's email.json
@@ -106,9 +122,8 @@ function emailBody(texts: EmailTexts, email: AuthEmail): string {
   // Step 1: a reader over the file text with the brand's names filled in (no admin overrides:
   // these files are what Supabase sends until the hook, which reads the overrides, is on).
   const read = (path: string) => textOf(texts, new Map(), path, templateBrand);
-  // Step 2: the one action, Supabase's code or the link Supabase fills in.
-  const action =
-    email.showsCode === true ? { code: '{{ .Token }}' } : { link: email.linkTemplate ?? '' };
+  // Step 2: the action, Supabase's code, the link Supabase fills in, or both.
+  const action = emailAction(email);
   const kind = { group: email.textGroup, includesIgnoreLine: email.includesIgnoreLine };
   return renderEmailBody(authEmailContent(kind, action, read), templateBrand);
 }

@@ -9,11 +9,15 @@
  * window (StoryHero: cover, fact boxes, title, the writer's row and the read buttons); then three
  * columns from 1200 px, 260 px, the rest and 380 px (`.scols`): the numbers and Share, Report and
  * Block under the hanging cover (StoryAtGlance), the blurb, and the chapters (StoryChapterList;
- * for a classic with missing parts ClassicContentsList, board B21). Then a second row on the same
- * columns (`.srows`): Tags and Ranked (StoryTagChips, RankBadges); "Shared by the writer" and
- * "Labels from the writer" (StoryWorldLinks, StoryLabels); the writer's box and the advert
- * (StorySideColumn). From 1024 px the first column narrows to 200 px and the third moves under the
- * second; under 1024 px everything stacks. Last, "More by" and "Stories like this"
+ * for a classic with missing parts ClassicContentsList, board B21). From 1024 px the first column
+ * narrows to 200 px and the chapters move under the blurb; under 1024 px everything stacks. Then
+ * the lower band in three columns of its own (`.srows`, design version V83; Robert, 12 Dec 2026,
+ * 10:22 UTC): Tags, Ranked and "Labels from the writer" with the content note (StoryTagChips,
+ * RankBadges, StoryLabels); "Shared by the writer" and one 336 by 280 advert under it
+ * (StoryMiddleColumn; a classic's edition box in the Atlas's place); the writer's box
+ * (StorySideColumn). From 1024 px to 1199 px the band is two equal columns with the writer's box
+ * spread under them (kit `.w1024 .srows`); under 1024 px it stacks left, middle, right. Last,
+ * "More by" and "Stories like this"
  * (StorySuggestions, S1-E15-06). The owner sees a note while nothing is published yet.
  * A signed-out visitor on a 16+ or 18+ story gets its title and NoPreviewNotice instead of "not
  * available" (S1-E4-04; they count as under 16, Q6).
@@ -55,10 +59,10 @@ import { CopiedWorkNote } from './CopiedWorkNote';
 import { StoryAtGlance } from './StoryAtGlance';
 import { StoryHero } from './StoryHero';
 import { StoryLanguageNote } from './StoryLanguageNote';
+import { StoryMiddleColumn } from './StoryMiddleColumn';
 import { StoryTagChips } from './StoryTagChips';
 import { StoryLabels } from './StoryLabels';
 import { StorySideColumn } from './StorySideColumn';
-import { StoryWorldLinks } from './StoryWorldLinks';
 import { useStoryStatement } from '../hooks/useStoryStatement';
 
 /** "This story isn't available", with the way home. */
@@ -138,7 +142,7 @@ function StoryChapters({ story }: { story: StoryPageData }) {
   );
 }
 
-/** The three columns' widths (kit `.scols` and `.srows`), shared by both rows. */
+/** The first row's three columns (kit `.scols`); the lower band has its own (lowerBandGrid). */
 const columnGrid =
   'grid grid-cols-[minmax(0,1fr)] gap-8 min-[1024px]:grid-cols-[200px_minmax(0,1fr)] min-[1024px]:gap-10 min-[1200px]:grid-cols-[260px_minmax(0,1fr)_380px] min-[1200px]:gap-12';
 
@@ -191,23 +195,32 @@ function StoryColumns({ story }: { story: StoryPageData }) {
 }
 
 /**
- * The second row (kit `.srows`): Tags and Ranked; Shared by the writer and the labels; the writer
- * and the advert.
+ * The lower band's three columns (kit `.srows`): 260 px, the rest and 380 px from 1200 px, 48 px
+ * apart; two equal columns 40 px apart from 1024 px (kit `.w1024 .srows`); one column below that.
+ * The band keeps its own widths, apart from the first row's, as the kit does.
+ */
+const lowerBandGrid =
+  'grid grid-cols-[minmax(0,1fr)] gap-12 min-[1024px]:grid-cols-2 min-[1024px]:gap-10 min-[1200px]:grid-cols-[260px_minmax(0,1fr)_380px] min-[1200px]:gap-12';
+
+/**
+ * The lower band (kit `.srows`, design version V83, board B01): on the left Tags, Ranked and the
+ * labels with the content note; in the middle "Shared by the writer" and the advert; on the right
+ * the writer's box. Under 1024 px the three stack in that order.
  *
- * @returns the row
+ * @returns the band
  */
 function StoryLowerRow({ story }: { story: StoryPageData }) {
   return (
-    <div className={`${columnGrid} items-start pt-16 min-[1024px]:pt-18`}>
+    <div className={`${lowerBandGrid} items-start pt-16 min-[1024px]:pt-18`}>
+      {/* Left (kit `.col-48`): Tags, Ranked, then the labels and the content note, 48 px apart. */}
       <div className="grid min-w-0 content-start gap-12">
         <StoryTagChips tags={story.tags} />
         <RankBadges slug={story.slug} />
-      </div>
-      <div className="grid min-w-0 content-start gap-12">
-        {/* The parts of the plan the writer shares (S1-E17-33). */}
-        <StoryWorldLinks storySlug={story.slug} />
         <StoryLabels story={story} />
       </div>
+      {/* Middle: the parts of the plan the writer shares (S1-E17-33), then the advert. */}
+      <StoryMiddleColumn story={story} />
+      {/* Right (kit `.col-24`): the writer's box. */}
       <StorySideColumn story={story} />
     </div>
   );
