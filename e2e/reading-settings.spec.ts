@@ -14,7 +14,10 @@
  * - time left sits in the chapter bar by default; "On the page" puts back the floating pill and
  *   takes the minutes out of the bar, and the choice is saved (CALM-5, handover Step 4, points 11
  *   and 12); Reading settings and a paragraph's comments are never open together;
- * - the open bar passes axe at 390 px in ro and en, on Black paper, and fits at 320 px.
+ * - the open bar passes axe at 390 px in ro and en, on Black paper, and fits at 320 px;
+ * - the chosen paper colours the whole reading area under the bars, edge to edge at 1440 and
+ *   390 px, and the text sits in no inner box; Black paper writes the story text in #ECE7EF
+ *   (V82, Robert, 12 Dec 2026; board note B04-ReaderSettings).
  * Test data: adult_writer's story "Ploaia de joi" with one chapter; pending_check reads it
  *   (no other spec reads as pending_check in the reader). All removed afterwards.
  */
@@ -144,7 +147,8 @@ test.describe('reading settings (S1-E4-02)', () => {
     // 1024 px, board B03; NEWLOOK-5b).
     await expect(page.locator('article')).toHaveCSS('max-width', '624px');
     await panel.locator('label', { hasText: 'Grey' }).click();
-    await expect(page.locator('.tmc-reading-page--grey')).toHaveCSS(
+    // V82: the paper colours the reading area under the bars, not a box around the text.
+    await expect(page.getByTestId('reading-area')).toHaveCSS(
       'background-color',
       'rgb(237, 237, 237)',
     );
@@ -251,4 +255,62 @@ test.describe('reading settings (S1-E4-02)', () => {
       expect(pageWidth).toBeLessThanOrEqual(320);
     });
   }
+
+  test('the chosen paper fills the reading area edge to edge, with no box around the text (V82)', async ({
+    browser,
+  }) => {
+    runSql(`insert into public.reading_settings (user_id, paper) values ('${readerId}', 'sepia')
+      on conflict (user_id) do update set paper = 'sepia';`);
+    const page = await openChapter(browser);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const area = page.getByTestId('reading-area');
+    // Sepia #FFFBF2 colours the area from the window's left edge to its right, behind the rails.
+    await expect(area).toHaveCSS('background-color', 'rgb(255, 251, 242)');
+    await expectFromEdgeToEdge(page, 1440);
+    // It starts right under the bars.
+    const barBox = await page.locator('.tmc-chapter-bar').boundingBox();
+    const areaBox = await area.boundingBox();
+    expect(Math.abs((areaBox?.y ?? 0) - ((barBox?.y ?? 0) + (barBox?.height ?? 0)))).toBeLessThan(
+      2,
+    );
+    // The text sits in no inner box: no fill, corner, border or shadow on the chapter's column.
+    const column = page.getByTestId('chapter-page');
+    await expect(column).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(column).toHaveCSS('border-top-left-radius', '0px');
+    await expect(column).toHaveCSS('padding-left', '0px');
+    await expect(column).toHaveCSS('box-shadow', 'none');
+    await expect(column).toHaveCSS('border-top-width', '0px');
+    // Phones: the paper still runs to both edges.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expectFromEdgeToEdge(page, 390);
+    await page.context().close();
+    // Black: the dark paper #141416 with the story text in #ECE7EF, while the bars stay as they are.
+    runSql(`update public.reading_settings set paper = 'black' where user_id = '${readerId}';`);
+    const dark = await openChapter(browser);
+    await expect(dark.getByTestId('reading-area')).toHaveCSS('background-color', 'rgb(20, 20, 22)');
+    await expect(dark.locator('.tmc-chapter-text--reader')).toHaveCSS(
+      'color',
+      'rgb(236, 231, 239)',
+    );
+    await expect(dark.getByTestId('chapter-bar')).not.toHaveCSS(
+      'background-color',
+      'rgb(20, 20, 22)',
+    );
+    await dark.context().close();
+    runSql(`delete from public.reading_settings where user_id = '${readerId}';`);
+  });
 });
+
+/**
+ * Checks the reading area runs from the window's left edge to its right (V82). The right edge may
+ * stop short by a scrollbar's width, which 100vw leaves out under the page's sideways clip.
+ *
+ * @param page - the open chapter
+ * @param width - the window's width in px
+ */
+async function expectFromEdgeToEdge(page: Page, width: number) {
+  const box = await page.getByTestId('reading-area').boundingBox();
+  expect(box).not.toBeNull();
+  expect(box?.x ?? 1).toBeLessThanOrEqual(0.5);
+  expect((box?.x ?? 0) + (box?.width ?? 0)).toBeGreaterThanOrEqual(width - 20);
+}

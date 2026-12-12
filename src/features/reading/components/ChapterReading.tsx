@@ -283,7 +283,9 @@ function useRailContext(chapter: ReaderChapter): AdPageContext | null {
 
 /**
  * The row of the text column, the panel column and the two thin advert rails (boards B02, B03
- * and B18; WIDE-2). Each rail draws nothing until AdSense is live, and styles/index.css places
+ * and B18; WIDE-2). It is the reading area: the chosen paper colours it edge to edge, from under
+ * the bars to the footer, behind the rails too (V82, Robert, 12 Dec 2026; board note
+ * B04-ReaderSettings), and Black brings the night tokens to everything on it. Each rail draws nothing until AdSense is live, and styles/index.css places
  * every part in its grid column, so the text keeps its place whether a rail or a panel is drawn
  * or not: the left rail from 1280 px, the right one from 1024 px, and a panel in the right rail's
  * place. The text column is first in the page's order, so a screen reader reaches the chapter
@@ -292,16 +294,22 @@ function useRailContext(chapter: ReaderChapter): AdPageContext | null {
  *
  * @param props.side - the panel column, or null where there is none
  * @param props.railContext - the page for the rails' advert, or null for no rails
+ * @param props.page - the paper's classes (useReadingLook): the area's class and data-theme
  * @returns the row
  */
 function ReaderRow(props: {
   side: ReactNode;
   railContext: AdPageContext | null;
+  page: ReadingLook['page'];
   children: ReactNode;
 }) {
-  const { side, railContext } = props;
+  const { side, railContext, page } = props;
   return (
-    <div className="tmc-reader-row mt-6 lg:mt-8">
+    <div
+      data-testid="reading-area"
+      className={`tmc-reader-row ${page.areaClassName}`}
+      data-theme={page.dataTheme}
+    >
       <div className="tmc-reader-text flex min-w-0 flex-col">{props.children}</div>
       {side}
       {railContext !== null && <LazyRailAd context={railContext} side="left" />}
@@ -544,7 +552,7 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
       {/* WIDE-1: with the panel column switched off, panels open as a small panel under the bar. */}
       {isWide && !hasSideColumn && <div className="tmc-reader-popover">{panel}</div>}
       <ParagraphCommentsContext.Provider value={tools.paragraphComments}>
-        <ReaderRow side={side} railContext={railContext}>
+        <ReaderRow side={side} railContext={railContext} page={look.page}>
           <RowText chapter={chapter} spot={props.spot} screen={screen} />
         </ReaderRow>
       </ParagraphCommentsContext.Provider>
