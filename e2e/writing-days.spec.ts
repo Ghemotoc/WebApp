@@ -56,7 +56,9 @@ test.describe('writing days and milestones (NEWLOOK-3c)', () => {
     await expect(box.getByText('0 zile de scris săptămâna aceasta')).toBeVisible();
     const week = box.getByRole('list', { name: 'Zilele de scris din săptămâna aceasta' });
     await expect(week.getByRole('listitem')).toHaveCount(7);
-    await expect(box.getByText('O zi ratată nu costă nimic.')).toBeVisible();
+    await expect(
+      box.getByText('Ai ratat o zi? Nu te învinovăți. Poți începe din nou azi.'),
+    ).toBeVisible();
     await expect(box.getByText('0 din 15.000 de cuvinte · 0% din obiectiv')).toBeVisible();
     const marks = page.getByRole('region', { name: 'Repere luna aceasta' });
     // Nothing reached yet: only the first milestone, marked "next".
