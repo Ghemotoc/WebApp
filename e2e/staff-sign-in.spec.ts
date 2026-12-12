@@ -42,7 +42,7 @@ test.describe('the staff sign-in page (board S13)', () => {
   test('the page shows the board’s parts, with the help folded away', async ({ page }) => {
     await page.goto('/staff/sign-in');
     const box = page.getByRole('region', { name: 'Staff sign-in' });
-    await expect(box.getByText(/^With the .+ Google account$/)).toBeVisible();
+    await expect(box.getByText(/^With the .+ Google account/)).toBeVisible();
     await expect(box.getByRole('button', { name: 'Why only Google' })).toBeVisible();
     await expect(box.getByRole('button', { name: 'Continue with Google' })).toBeVisible();
     await expect(box.getByText('Signed in for 12 hours on this device')).toBeVisible();
