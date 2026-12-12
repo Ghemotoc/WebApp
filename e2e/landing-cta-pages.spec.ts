@@ -1,7 +1,7 @@
 /**
  * The four landing pages behind the top bar's menus in a real browser (bundle LANDING-CTA; boards
  * A10d Write, A10e Read, A10f Together and A10g Classes; migration
- * 20270205101115_landing_pages_write_read_together_classes).
+ * 20270205101123_landing_pages_write_read_together_classes).
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:

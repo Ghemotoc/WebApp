@@ -1,6 +1,6 @@
 -- Database test: the four landing pages behind the top bar's Read, Write, Together and Classes
 -- menus (bundle LANDING-CTA; boards A10d to A10g; migration
--- 20270205101115_landing_pages_write_read_together_classes).
+-- 20270205101123_landing_pages_write_read_together_classes).
 -- Covers: the new fields and blocks are in landing_block_field_rules() (the hero's product
 -- picture words, a quote's note, try_editor and first_chapter); a hero's picture must be one of the
 -- four we draw and carry its description in both languages, while a hero without one still passes
