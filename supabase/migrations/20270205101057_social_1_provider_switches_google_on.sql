@@ -1,6 +1,6 @@
 /**
- * SOCIAL-1: one switch per sign-in provider, Google and passkeys switched on (Robert, 12 Dec 2026: "Google
- * done" after following the setup guide; Microsoft and passkeys follow as he finishes them, and
+ * SOCIAL-1: one switch per sign-in provider, Google, Microsoft and passkeys switched on (Robert, 12 Dec
+ * 2026: "Google done", "Passkeys done" and "Microsoft done" after following the setup guide;
  * Apple waits for the paid Apple developer account).
  *
  * Why a switch per provider: social_login alone showed Google, Apple and Microsoft together, so
@@ -11,7 +11,8 @@
  * What it adds:
  *   flags  social_login_google, social_login_microsoft, social_login_apple: public, so the log-in
  *          and join pages can read them signed out (policy feature_flags_select_public);
- *   turns  social_login, social_login_google and passkey_login on. Microsoft and Apple stay off.
+ *   turns  social_login, social_login_google, social_login_microsoft and passkey_login on. Apple
+ *          stays off.
  * Who reads it: useSocialProviders (SocialButtons, SignUpForm, OtherWaysToLogIn,
  * JoinPromptSocialLinks, Settings › Ways to log in). Staff change the switches on Staff ›
  * Settings like any other flag. Test: supabase/tests/database/514-social-provider-switches.test.sql.
@@ -31,10 +32,11 @@ insert into public.feature_flags (key, is_enabled, is_public, description) value
    'Show "Continue with Apple" while social_login is on. Off until the Apple developer account exists (SOCIAL-1).')
 on conflict (key) do nothing;
 
-/* ---------- Google and passkeys go live ---------- */
+/* ---------- Google, Microsoft and passkeys go live ---------- */
 
 -- Robert set up the Google client and Supabase's Google provider on 12 Dec 2026, 06:58 UTC, and
--- passkeys (relying party ghemotoc.tech) at 07:08 UTC.
+-- passkeys (relying party ghemotoc.tech) at 07:08 UTC, and the Microsoft Entra app (personal and
+-- work accounts) with Supabase's Azure provider at 07:26 UTC.
 update public.feature_flags
 set is_enabled = true, updated_at = now()
-where key in ('social_login', 'social_login_google', 'passkey_login');
+where key in ('social_login', 'social_login_google', 'social_login_microsoft', 'passkey_login');
