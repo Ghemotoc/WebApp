@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: 'Type LOAD to add the classics to the database in the CLASSICS_DATABASE_URL secret'
+        description: 'Type LOAD to add the classics to the database in the CLASSICS_DATABASE_URL secret, or REPORT to only list the live classics that show "Source to be added" (reads, writes nothing)'
         required: true
         default: ''
       pack:
@@ -41,13 +41,14 @@ jobs:
       group: load-classics
       cancel-in-progress: false
     steps:
-      # Refuse to run unless the person typed LOAD, so a stray click does nothing.
+      # Refuse to run unless the person typed LOAD (or REPORT, which only reads), so a stray
+      # click does nothing.
       - name: Check the confirmation
         env:
           CONFIRM: ${{ inputs.confirm }}
         run: |
-          if [ "$CONFIRM" != "LOAD" ]; then
-            echo "Type LOAD in the confirm box to run the load." >&2
+          if [ "$CONFIRM" != "LOAD" ] && [ "$CONFIRM" != "REPORT" ]; then
+            echo "Type LOAD in the confirm box to run the load, or REPORT to list classics without a source." >&2
             exit 1
           fi
 
@@ -70,6 +71,7 @@ jobs:
       # With packs named, only those files are loaded (letters only, so a name can't reach a
       # path outside the folder); without any, every pack is.
       - name: Write the SQL parts
+        if: inputs.confirm == 'LOAD'
         env:
           PACK: ${{ inputs.pack }}
         run: |
@@ -93,6 +95,7 @@ jobs:
       # part's own session only: one part holding a long work (the Russian pack) ran past it on
       # 27 Nov 2026. PGOPTIONS alone did not reach the database through the session pooler.
       - name: Run the SQL parts in order
+        if: inputs.confirm == 'LOAD'
         env:
           DATABASE_URL: ${{ secrets.CLASSICS_DATABASE_URL }}
         run: |
@@ -116,3 +119,22 @@ jobs:
             join public.classic_works on classic_works.story_id = stories.id
             where stories.first_published_at is not null and stories.deleted_at is null
             group by stories.language_code order by stories.language_code;"
+
+      # Robert, 12 Dec 2026: no classic should say "Source to be added". ClassicCredit shows that
+      # line when the work has no classic_works row or its source_title or source_url is empty
+      # (story_classic_author() left-joins classic_works). This lists every live classic in that
+      # state, after a load and on its own with REPORT. It only reads.
+      - name: List live classics without a source
+        env:
+          DATABASE_URL: ${{ secrets.CLASSICS_DATABASE_URL }}
+        run: |
+          psql "$DATABASE_URL" --no-psqlrc -c "
+            select stories.slug, stories.title, classic_authors.name as author, stories.language_code as language,
+                   (works.story_id is not null) as has_work_row, works.source_title, works.source_url
+            from public.stories
+            join public.classic_authors on classic_authors.id = stories.classic_author_id
+            left join public.classic_works as works on works.story_id = stories.id
+            where stories.deleted_at is null
+              and (works.story_id is null or nullif(btrim(coalesce(works.source_title, '')), '') is null
+                   or nullif(btrim(coalesce(works.source_url, '')), '') is null)
+            order by stories.language_code, classic_authors.name, stories.title;"
