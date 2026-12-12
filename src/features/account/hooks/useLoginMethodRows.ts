@@ -16,6 +16,7 @@ import { useLoginMethodsTranslation } from '@/features/account/registerLoginMeth
 import appleLogo from '@/assets/brands/apple.svg';
 import googleLogo from '@/assets/brands/google.svg';
 import microsoftLogo from '@/assets/brands/microsoft.svg';
+import discordLogo from '@/assets/brands/discord.svg';
 import { socialProviders, type SocialProvider } from '@/features/auth/api/socialSignIn';
 import { formatLocalDate } from '@/lib/local-time';
 
@@ -48,6 +49,8 @@ const providerParts: Record<SocialProvider, { logo: string; textKey: string }> =
   google: { logo: googleLogo, textKey: 'google' },
   apple: { logo: appleLogo, textKey: 'apple' },
   azure: { logo: microsoftLogo, textKey: 'microsoft' },
+  // Board J07 (DESIGN V75): the Discord row under Microsoft (SOCIAL-2).
+  discord: { logo: discordLogo, textKey: 'discord' },
 };
 
 /** An empty list while it loads, so the rows can be drawn at once. */

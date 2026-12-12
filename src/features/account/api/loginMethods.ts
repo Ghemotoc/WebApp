@@ -46,7 +46,7 @@ interface LoginMethodsReply {
 }
 
 /** The providers this screen knows; any other identity (email) is not a provider. */
-const knownProviders = new Set<string>(['google', 'apple', 'azure']);
+const knownProviders = new Set<string>(['google', 'apple', 'azure', 'discord']);
 
 /**
  * Loads the ways to log in.

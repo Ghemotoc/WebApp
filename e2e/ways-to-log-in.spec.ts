@@ -42,7 +42,7 @@ const madeAddresses: string[] = [];
 function setFlags(isOn: boolean) {
   runSql(
     // social_login alone shows no button since SOCIAL-1: each provider has its own switch too.
-    `update public.feature_flags set is_enabled = ${isOn} where key in ('social_login', 'passkey_login', 'social_login_google', 'social_login_microsoft', 'social_login_apple');`,
+    `update public.feature_flags set is_enabled = ${isOn} where key in ('social_login', 'passkey_login', 'social_login_google', 'social_login_microsoft', 'social_login_apple', 'social_login_discord');`,
   );
 }
 

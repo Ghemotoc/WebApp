@@ -32,6 +32,10 @@
     "name": "Microsoft (Outlook)",
     "detail": "Use an Outlook or Microsoft account"
   },
+  "discord": {
+    "name": "Discord",
+    "detail": "Use a Discord account"
+  },
   "passkey": {
     "name": "Passkey",
     "anotherName": "Another passkey",

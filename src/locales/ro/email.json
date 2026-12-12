@@ -25,11 +25,12 @@
     "linkNote": "Linkul merge o singură dată și expiră după o oră."
   },
   "magicLink": {
-    "subject": "Link de conectare",
-    "heading": "Link de conectare",
-    "body": "Apasă butonul ca să te conectezi la {{productName}}. Nu ai nevoie de parolă.",
+    "subject": "Link și cod de conectare",
+    "heading": "Link și cod de conectare",
+    "body": "Apasă butonul ca să te conectezi la {{productName}} sau scrie codul pe pagina de conectare. Nu ai nevoie de parolă.",
     "button": "Mă conectez",
-    "linkNote": "Linkul merge o singură dată și expiră după o oră."
+    "codeLabel": "Cod:",
+    "linkNote": "Linkul și codul merg o singură dată și expiră după o oră."
   },
   "recovery": {
     "subject": "Resetează parola",

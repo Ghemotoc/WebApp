@@ -270,11 +270,15 @@ function cardInsideHtml(content: EmailContent): string {
     ...content.paragraphs.map((paragraph) => bodyParagraph(textWithLinks(paragraph))),
     listHtml(content.listItems ?? []),
   ];
-  // Step 1: the one action, a code or a button, with the link note between the button and the link.
-  if (content.code !== undefined) parts.push(codeHtml(content.code), linkNoteHtml(content));
+  // Step 1: the action, a code or a button, with the link note between the button and the link.
+  // The log-in email has both (SOCIAL-2): the button first, then the code, then one note.
   if (content.action !== undefined) {
     const { button, fullLink } = actionHtml(content.action);
-    parts.push(button, linkNoteHtml(content), fullLink);
+    parts.push(button);
+    if (content.code !== undefined) parts.push(codeHtml(content.code));
+    parts.push(linkNoteHtml(content), fullLink);
+  } else if (content.code !== undefined) {
+    parts.push(codeHtml(content.code), linkNoteHtml(content));
   }
   // The words that follow the button in a plain letter keep their place after it.
   parts.push(...(content.afterAction ?? []).map((line) => bodyParagraph(textWithLinks(line))));

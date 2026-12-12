@@ -32,6 +32,10 @@
     "name": "Microsoft (Outlook)",
     "detail": "Folosește un cont Outlook sau Microsoft"
   },
+  "discord": {
+    "name": "Discord",
+    "detail": "Folosește un cont Discord"
+  },
   "passkey": {
     "name": "Cheie de acces",
     "anotherName": "Altă cheie de acces",

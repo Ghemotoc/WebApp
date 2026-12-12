@@ -1,6 +1,6 @@
 /**
- * SocialButtons: "Continue with Google", "Continue with Apple" and "Continue with Microsoft"
- * (story S1-E2-09; boards SignIn.dc.html "Log in another way" and Main.dc.html "Join with another
+ * SocialButtons: "Continue with Google", "Continue with Apple", "Continue with Microsoft"
+ * and "Continue with Discord" (story S1-E2-09, SOCIAL-2; boards SignIn.dc.html "Log in another way" and Main.dc.html "Join with another
  * account").
  *
  * Each button carries the provider's own full-colour logo, unchanged (DoD design rules: brand
@@ -16,6 +16,7 @@
 import type { ReactNode } from 'react';
 
 import appleLogo from '@/assets/brands/apple.svg';
+import discordLogo from '@/assets/brands/discord.svg';
 import googleLogo from '@/assets/brands/google.svg';
 import microsoftLogo from '@/assets/brands/microsoft.svg';
 
@@ -28,6 +29,7 @@ const logoOf: Record<SocialProvider, string> = {
   google: googleLogo,
   apple: appleLogo,
   azure: microsoftLogo,
+  discord: discordLogo,
 };
 
 /** Each provider's button text key in auth.json. */
@@ -35,6 +37,7 @@ const labelKeyOf: Record<SocialProvider, string> = {
   google: 'social.continueWithGoogle',
   apple: 'social.continueWithApple',
   azure: 'social.continueWithMicrosoft',
+  discord: 'social.continueWithDiscord',
 };
 
 /** What the buttons need. */

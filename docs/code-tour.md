@@ -834,9 +834,16 @@ Tests: `202` in `supabase/tests/database/`, `e2e/onboarding.spec.ts`, `api/regio
 
 All behind the `social_login` and `passkey_login` flags (off in March). Since SOCIAL-1 each
 provider also has its own switch (`social_login_google`, `social_login_microsoft`,
-`social_login_apple`): `useSocialProviders` (src/features/auth/hooks/) lists the ones on, and every
-screen that draws a provider button reads it, so Apple stays hidden until its developer account
-exists. A provider only replaces the
+`social_login_apple`, and `social_login_discord` since SOCIAL-2): `useSocialProviders`
+(src/features/auth/hooks/) lists the ones on, and every screen that draws a provider button reads
+it, so Apple stays hidden until its developer account exists and Discord until Privacy 1.2.
+
+Log-in codes (SOCIAL-2, flag `email_code_login`): "Email me a link" and "Email me a code" on Log in
+send the same email (server/send-email.ts adds the code under the button), so the cards
+`LogInLinkSent` and `LogInCodeStep` switch without a new send. `useLogInCode` → `verifyLogInCode()`
+(src/features/auth/api/signIn.ts) → `auth.verifyOtp({ type: 'email' })`; Supabase answers the same
+for a wrong and an old code, so `isCodePastLifetime()` (src/features/auth/lib/logInCode.ts) tells
+them apart, and wrong codes count in the same 5-tries pause as wrong passwords. A provider only replaces the
 password: the rest of the sign-up form, and the same database rules, still apply.
 
 ```

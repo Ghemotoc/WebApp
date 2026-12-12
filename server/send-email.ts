@@ -65,6 +65,11 @@ interface AuthEmailKind {
   linkFor?: (siteUrl: string, tokenHash: string) => string;
   /** False for a notice of something done: there is nothing to ignore. */
   includesIgnoreLine?: boolean;
+  /**
+   * True when the email carries Supabase's 6-digit code under the button as well: the log-in
+   * email, so "Email me a code" and "Email me a link" send the same email (SOCIAL-2, board H05c).
+   */
+  alsoShowsCode?: boolean;
 }
 
 /** The emails by Supabase's action type (the same as scripts/build-auth-email-templates.ts). */
@@ -76,6 +81,7 @@ const authEmailKinds: Record<string, AuthEmailKind> = {
   magiclink: {
     group: 'magicLink',
     linkFor: (site, hash) => `${site}/auth/confirm?token_hash=${hash}&type=email`,
+    alsoShowsCode: true,
   },
   recovery: {
     group: 'recovery',
@@ -222,12 +228,13 @@ export function authEmailContent(
     signOff: read('signOff'),
     questions: read('questions'),
   };
-  // The one action: the code Supabase made, or the button with its link.
+  // The action: the code Supabase made, the button with its link, or both (the log-in email).
   if (action.code !== undefined) {
     content.code = { label: read(`${kind.group}.codeLabel`), value: action.code };
-  } else {
+  }
+  if (action.link !== undefined) {
     const pasteLabel = read('pasteLink');
-    content.action = { label: read(`${kind.group}.button`), url: action.link ?? '', pasteLabel };
+    content.action = { label: read(`${kind.group}.button`), url: action.link, pasteLabel };
   }
   if (kind.includesIgnoreLine !== false) content.notYou = read('notYou');
   return content;
@@ -248,10 +255,10 @@ export function composeAuthEmail(
 ): { subject: string; text: string; html: string } {
   const read = context.read;
   const lines = [read(`${kind.group}.heading`), '', read(`${kind.group}.body`), ''];
-  // The one action: the code Supabase made, or the button's link.
+  // The action: the button's link, the code Supabase made, or both (the log-in email).
+  if (action.link !== undefined) lines.push(`${read(`${kind.group}.button`)}: ${action.link}`, '');
   if (action.code !== undefined)
     lines.push(`${read(`${kind.group}.codeLabel`)} ${action.code}`, '');
-  else lines.push(`${read(`${kind.group}.button`)}: ${action.link ?? ''}`, '');
   lines.push(read(`${kind.group}.linkNote`));
   if (kind.includesIgnoreLine !== false) lines.push('', read('notYou'));
   lines.push('', read('signOff'));
@@ -310,8 +317,12 @@ function recipientsOf(
   siteUrl: string,
 ): AuthEmailRecipient[] {
   const data = payload.email_data;
-  if (kind.linkFor !== undefined)
-    return [{ to: payload.user.email, link: kind.linkFor(siteUrl, data.token_hash) }];
+  if (kind.linkFor !== undefined) {
+    const link = kind.linkFor(siteUrl, data.token_hash);
+    // The log-in email also carries the code, for "Email me a code" (SOCIAL-2).
+    if (kind.alsoShowsCode === true) return [{ to: payload.user.email, link, code: data.token }];
+    return [{ to: payload.user.email, link }];
+  }
   if (data.email_action_type === 'email_change') return emailChangeRecipientsOf(payload);
   return [{ to: payload.user.email, code: data.token }];
 }

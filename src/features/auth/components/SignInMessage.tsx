@@ -79,9 +79,6 @@ export function SignInMessage({ message }: { message: Message | null }) {
     );
   }
   if (message.kind === 'paused') return <PausedMessage until={message.until} />;
-  if (message.kind === 'link_sent') {
-    return <Notice tone="success">{t('signIn.linkSent', { email: message.email })}</Notice>;
-  }
   const simple = simpleMessages[message.kind];
   return simple === undefined ? null : <Notice tone={simple.tone}>{t(simple.key)}</Notice>;
 }
