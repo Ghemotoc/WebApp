@@ -5,15 +5,17 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
  * - a reader makes a bookshelf from the Library, lands on its page, and adds a story from the
- *   story page's "Add to a bookshelf" panel; the Library's band then says "1 of 10", draws the
- *   book and nine Empty places that link to Read, and "Rename shelf" opens the name field
- *   (board C01, NEWLOOK-6);
+ *   story page's "Add to a bookshelf" panel; the Library's band then says "1 story", draws the
+ *   book and one "Add a story" place that links to Discover, and "Rename shelf" opens the name
+ *   field (board C01, NEWLOOK-6; no plan limits since V86, Robert, 12 Dec 2026);
+ * - neither the Library nor the panel shows plan copy: no "of 10", no "of 3 bookshelves", no
+ *   "free plan" (V86 and V87);
  * - a private list shows "There is no such list" to another account and to a visitor; once its
  *   owner makes it public, a visitor sees its name, whose it is and its story, and another
  *   account gets the Report action, never the owner's tools;
- * - the bookshelf's page is drawn as board C02: "0 of 10 books · Only you" above the name, the
- *   owner's row of actions (Rename, who sees it, Delete bookshelf) and the first empty place's +
- *   (Robert, 25 Nov 2026, 09:50 UTC);
+ * - the bookshelf's page is drawn as board C02: "0 stories · Only you" above the name, the
+ *   owner's row of actions (Rename, who sees it, Delete bookshelf) and one "Add a story" place
+ *   (Robert, 25 Nov 2026, 09:50 UTC; V86, 12 Dec 2026);
  * - a second list can't take the first one's name; the owner takes a story out with the Remove
  *   under its cover and deletes the list after a second, confirming click;
  * - a list name and a story title that are one long word stay inside a 390 px screen;
@@ -34,6 +36,8 @@ import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './su
 const readerId = '00000000-0000-4000-8000-000000000007';
 const storySlug = 'reading-lists-e2e';
 const listName = 'Rainy day reads';
+/** Plan copy the Library and the panel showed before V86 and V87 (Robert, 12 Dec 2026). */
+const planCopy = /free plan|of 3 bookshelves|of 10 books|shelves of 10/i;
 
 /** Removes the spec's story and chapter and the reader's lists. */
 function cleanUp() {
@@ -94,40 +98,29 @@ test.describe('reading lists (GAPS-6)', () => {
   test.afterAll(cleanUp);
 
   test('a reader makes a list and adds a story from the story page', async ({ browser }) => {
-    // Step 1: with no bookshelf yet the Library invites one (board C08); "Make the first
-    // bookshelf", a name, and the list's own page opens.
+    // Step 1: with no bookshelf yet the Library invites one (board C08); "Make a bookshelf", a
+    // name, and the list's own page opens. No line counts bookshelves against a plan (V86).
     const page = await openAs(browser, 'teacher', '/library');
-    await expect(
-      page.getByRole('heading', { level: 2, name: 'Stories that belong together' }),
-    ).toBeVisible();
-    await expect(
-      page.getByText('Make a bookshelf: up to 10 stories each, 3 bookshelves on the free plan.', {
-        exact: false,
-      }),
-    ).toBeVisible();
-    await page.getByRole('button', { name: 'Make the first bookshelf' }).click();
+    await expect(page.getByRole('heading', { level: 2, name: 'No bookshelves yet' })).toBeVisible();
+    await expect(page.getByRole('main').getByText(planCopy)).toHaveCount(0);
+    await page.getByRole('button', { name: 'Make a bookshelf' }).click();
     await expect(page.getByLabel('Bookshelf name')).toBeFocused();
     await page.getByLabel('Bookshelf name').fill(listName);
     await page.getByRole('button', { name: 'Create bookshelf' }).click();
     await expect(page.getByRole('heading', { level: 1, name: listName })).toBeVisible();
     await expect(page).toHaveURL(/\/library\/lists\/[0-9a-f-]{36}$/);
-    // Board C02: the meta line says how full it is, and every empty place leads to Read.
-    await expect(page.getByText('0 of 10 books', { exact: true })).toBeVisible();
-    await expect(
-      page.getByRole('link', { name: `Empty place: find stories for ${listName}` }),
-    ).toHaveCount(10);
+    // Board C02: the meta line counts the stories, and one "Add a story" place leads to Discover.
+    await expect(page.getByText('0 stories', { exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: `Add a story to ${listName}` })).toHaveCount(1);
     // Step 2: the story page's "Add to a bookshelf" panel (board C03) puts the story on it.
     await page.goto(`/s/${storySlug}`);
     await page.getByRole('button', { name: /^(Add to|In) library$/ }).click();
     const sheet = page.getByRole('dialog', { name: 'Add to a bookshelf' });
     await expect(sheet).toBeVisible();
-    await expect(sheet.getByText('0 of 10', { exact: true })).toBeVisible();
-    // The count on the panel, the plan in its i (canvas Version 41, board C03).
-    await expect(sheet.getByText('1 of 3 bookshelves', { exact: true })).toBeVisible();
-    await sheet.getByRole('button', { name: 'About bookshelves' }).hover();
-    await expect(
-      sheet.getByText('The free plan keeps 3 bookshelves of 10 books. A bookshelf is private.'),
-    ).toBeVisible();
+    // The row counts the stories like the Library's band; the panel names no plan (V86, V87).
+    await expect(sheet.getByText('0 stories', { exact: true })).toBeVisible();
+    await expect(sheet.getByText(planCopy)).toHaveCount(0);
+    await expect(sheet.getByRole('button', { name: 'About bookshelves' })).toHaveCount(0);
     await sheet.getByRole('button', { name: `Add to ${listName}` }).click();
     await expect(sheet.getByRole('button', { name: `Take off ${listName}` })).toHaveAttribute(
       'aria-pressed',
@@ -144,16 +137,18 @@ test.describe('reading lists (GAPS-6)', () => {
     await sheet.getByRole('button', { name: 'Close' }).click();
     await expect(sheet).toHaveCount(0);
     await expect(page.getByRole('button', { name: /^(Add to|In) library$/ })).toBeFocused();
-    // Step 3: the Library's band counts it, and each empty place leads to Read (board C01).
+    // Step 3: the Library's band counts it, and its one "Add a story" place leads to Discover
+    // (board C01; V86). The top says the bookshelves are private, with no plan line.
     await page.goto('/library');
+    await expect(page.getByText('Only you see bookshelves')).toBeVisible();
+    await expect(page.getByRole('main').getByText(planCopy)).toHaveCount(0);
     const band = page.getByRole('region', { name: listName });
-    await expect(band.getByText('1 of 10', { exact: true })).toBeVisible();
-    await expect(
-      band.getByRole('link', { name: `Empty place: find stories for ${listName}` }),
-    ).toHaveCount(9);
-    await expect(
-      band.getByRole('link', { name: `Empty place: find stories for ${listName}` }).first(),
-    ).toHaveAttribute('href', '/discover');
+    await expect(band.getByText('1 story', { exact: true })).toBeVisible();
+    await expect(band.getByRole('link', { name: `Add a story to ${listName}` })).toHaveCount(1);
+    await expect(band.getByRole('link', { name: `Add a story to ${listName}` })).toHaveAttribute(
+      'href',
+      '/discover',
+    );
     await expect(band.getByRole('link', { name: `Rename shelf: ${listName}` })).toHaveAttribute(
       'href',
       /\/library\/lists\/[0-9a-f-]{36}#rename$/,
@@ -217,18 +212,16 @@ test.describe('reading lists (GAPS-6)', () => {
     await page.getByRole('link', { name: listName, exact: true }).click();
     const remove = page.getByRole('button', { name: 'Remove Lista de ploaie from this bookshelf' });
     await remove.click();
-    await expect(page.getByText('0 of 10 books', { exact: true })).toBeVisible();
+    await expect(page.getByText('0 stories', { exact: true })).toBeVisible();
     await page
       .locator('[aria-live]')
       .filter({ hasText: 'Lista de ploaie is off the bookshelf.' })
       .getByRole('button', { name: 'Undo' })
       .click();
-    await expect(page.getByText('1 of 10 books', { exact: true })).toBeVisible();
+    await expect(page.getByText('1 story', { exact: true })).toBeVisible();
     await remove.click();
-    await expect(page.getByText('0 of 10 books', { exact: true })).toBeVisible();
-    await expect(
-      page.getByRole('link', { name: `Empty place: find stories for ${listName}` }),
-    ).toHaveCount(10);
+    await expect(page.getByText('0 stories', { exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: `Add a story to ${listName}` })).toHaveCount(1);
     // Step 3: "Delete list" asks once more, then the Library no longer shows it.
     await page.getByRole('button', { name: 'Delete bookshelf' }).click();
     await expect(
@@ -236,9 +229,7 @@ test.describe('reading lists (GAPS-6)', () => {
     ).toBeFocused();
     await page.getByRole('button', { name: 'Yes, delete' }).click();
     await expect(page).toHaveURL(/\/library$/);
-    await expect(
-      page.getByRole('heading', { level: 2, name: 'Stories that belong together' }),
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'No bookshelves yet' })).toBeVisible();
     expect(
       runSql(`select count(*) from public.reading_lists where user_id = '${readerId}';`).trim(),
     ).toBe('0');

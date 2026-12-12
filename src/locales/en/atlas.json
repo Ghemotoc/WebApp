@@ -1144,7 +1144,6 @@
     "chapters_one": "{{count}} chapter",
     "chapters_few": "{{count}} chapters",
     "chapters_other": "{{count}} chapters",
-    "premiumSentence": "Series will be part of premium later.",
     "premiumNote": "Series are part of premium.",
     "changeFailed": "That didn't save. Check your connection and try again.",
     "dialog": {
@@ -1409,7 +1408,6 @@
     "picturesNote": "Only pictures that passed the picture check. Others show initials.",
     "private": "Private notes",
     "privateNote": "Notes only the writer sees. Off before sending it to an editor.",
-    "premiumSentence": "Downloading the Atlas will be part of premium later.",
     "premiumNote": "Downloading the Atlas is part of premium.",
     "fileLine": "A PDF named “{{fileName}}”, made on this device. {{brand}} keeps no copy.",
     "submit": "Download PDF",

@@ -4,7 +4,6 @@
   "breadcrumbLabel": "Where you are",
   "writing": "Writing",
   "everyStory": "Every story",
-  "testNotice": "Story stats beyond the dashboard totals will be part of premium later.",
   "download": "Download CSV",
   "fileName": "{{title}} stats {{first}} to {{last}}.csv",
   "loadFailed": "The stats didn't load. Try again in a moment.",
@@ -26,8 +25,7 @@
     "compare": "Compare with the period before",
     "range": "{{first}} to {{last}}",
     "rangeCompared": "{{first}} to {{last}}, compared with {{beforeFirst}} to {{beforeLast}}",
-    "datesMissing": "Choose both dates, the first on or before the second.",
-    "premium": "Other periods, two dates and comparing with the period before come with premium."
+    "datesMissing": "Choose both dates, the first on or before the second."
   },
   "totals": {
     "heading": "Totals",
@@ -62,9 +60,7 @@
   },
   "readThrough": {
     "heading": "Read-through",
-    "headingFree": "Read-through, chapter by chapter",
     "note": "Of the readers who started chapter 1, the share who reached each chapter.",
-    "premium": "The share of readers who went on, chapter by chapter, comes with premium.",
     "oneStory": "Pick one story to see its read-through.",
     "starters": "Readers who started chapter 1 in the period: {{value}}",
     "reached": "Readers who reached it",
@@ -83,15 +79,10 @@
     "note": "Reads by edition of the story.",
     "item": "Edition"
   },
-  "places": {
-    "headingFree": "Countries and language editions",
-    "premium": "Reads by country and by edition come with premium."
-  },
   "hours": {
     "heading": "Best time to publish",
     "note": "Reads by weekday and hour, Romanian time.",
     "best": "{{day}} at {{hour}} brings the most.",
-    "premium": "Reads by weekday and hour come with premium.",
     "fewer": "Fewer than 5",
     "most": "Most reads",
     "day": "Day",
@@ -102,14 +93,12 @@
   "rates": {
     "heading": "Likes and comments per 100 reads",
     "note": "Chapter by chapter, so a short chapter and a long one compare fairly.",
-    "premium": "Rates per chapter come with premium.",
     "likes": "Likes per 100 reads",
     "comments": "Comments per 100 reads"
   },
   "sources": {
     "heading": "Where reads come from",
     "note": "Counted when a read starts. No web address is kept.",
-    "premium": "Where reads start comes with premium.",
     "item": "Started from",
     "names": {
       "discover": "Read and Home",
@@ -122,8 +111,6 @@
   },
   "saves": {
     "heading": "Saves and shares",
-    "headingFree": "Saves and shares in detail",
-    "premium": "Bookshelves, Saved for later, Library and quote cards come with premium.",
     "bookshelves": "Added to bookshelves",
     "savedForLater": "Saved for later",
     "library": "Added to library",

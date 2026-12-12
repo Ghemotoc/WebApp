@@ -1,12 +1,13 @@
--- Database tests for the bookshelf limits on the free plan (CALM-4; Robert, 20 Nov 2026).
+-- Database tests for the bookshelf limits on the free plan (CALM-4; Robert, 20 Nov 2026). Since
+-- V86 the limits apply only once premium closes, so this file switches premium_open_to_all off
+-- (515-library-no-limits proves that nothing is limited while it is on).
 -- What it proves:
--- - the limits are 3 bookshelves of 10 books, and anyone may read them, signed out too, because
---   the Library and the "Add to a bookshelf" sheet write them in words;
+-- - the limits are 3 bookshelves of 10 books, and anyone may read them, signed out too;
 -- - allowed: a member makes a third bookshelf and puts a tenth book on one;
 -- - denied: a fourth bookshelf and an eleventh book are refused, with the hints the sheet reads;
 -- - a member who already has more than the limits keeps every bookshelf and every book, and the
 --   sheet counts every book they hold;
--- - a bookshelf draws its latest covers up to the 10 places it has.
+-- - a bookshelf draws its latest covers, up to 20 (V86, CLAUDE.md rule 20).
 -- Test data: eleven stories by adult_writer; bookshelves by teacher and support; rolled back.
 begin;
 
@@ -63,8 +64,10 @@ select is((select value::text from public.settings where key = 'reading_lists_ma
 select is((select value::text from public.settings where key = 'reading_list_stories_max'), '10',
   'and the limit of 10 books on each');
 
-/* ---------- 2. Up to the limits, and no further ---------- */
+/* ---------- 2. Up to the limits, and no further, once premium closes ---------- */
 
+select pg_temp.as_postgres();
+update public.settings set value = 'false'::jsonb where key = 'premium_open_to_all';
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000007');
 insert into kept select 'first', (public.create_reading_list('First') ->> 'id')::uuid;
 insert into kept select 'second', (public.create_reading_list('Second') ->> 'id')::uuid;
@@ -108,7 +111,7 @@ select is((select (entry ->> 'story_count')::integer from jsonb_array_elements(p
   11, 'and all eleven books');
 select is(jsonb_array_length((select entry -> 'covers' from jsonb_array_elements(public.my_reading_lists()) as entry
                               where entry ->> 'name' = 'Old 1')),
-  10, 'the bookshelf draws its ten latest covers');
+  11, 'the bookshelf draws all eleven covers, fewer than the 20 a shelf shows');
 select is(pg_temp.hint_of($$ select public.create_reading_list('Fifth') $$), 'too_many_lists',
   'but makes no new bookshelf while over the limit');
 

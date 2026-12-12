@@ -17,9 +17,11 @@
  *   accessibility check of 6 Nov 2026 found them 19 px too wide; WCAG 1.4.10, CLAUDE.md rule 21).
  * - the Library's Shelves tab comes in board C01's order (the bookshelves, Reading days, a banner,
  *   Written by you), the Following tab holds What you follow and the second banner, and a new
- *   reader's Shelves tab is board C08's: "Stories that belong together" with "Find a story" and an
- *   empty first bookshelf (NEWLOOK-6). Continue reading sits on History and Reading, Saved and
- *   Finished on Reading lists.
+ *   reader's Shelves tab is board C08's: "No bookshelves yet" with "Find a story" and "Make a
+ *   bookshelf", and no ready-made bookshelf (NEWLOOK-6; V86, Robert, 12 Dec 2026). Continue
+ *   reading sits on History and Reading, Saved and Finished on Reading lists.
+ * - no plan copy shows in the Library: the top says "Private · Only you see bookshelves" and
+ *   no line counts shelves or places (V86 and V87, Robert, 12 Dec 2026).
  * Test data: adult_writer's story "Raftul bibliotecii" with two chapters (the first long enough to
  *   scroll); teen_17 reads it. All removed afterwards.
  */
@@ -254,27 +256,41 @@ test.describe('library and continue reading (S1-E4-03)', () => {
     await page.context().close();
   });
 
-  test('a new reader’s Library is board C08’s, with Find a story and the first bookshelf', async ({
+  test('a new reader’s Library is board C08’s, with Find a story and Make a bookshelf', async ({
     browser,
   }) => {
     // support keeps no library: nothing shelved, no bookshelf, nobody followed (board C08).
     const page = await openAs(browser, 'support', '/library');
+    await expect(page.getByRole('heading', { level: 2, name: 'No bookshelves yet' })).toBeVisible();
     await expect(
-      page.getByRole('heading', { level: 2, name: 'Stories that belong together' }),
+      page.getByText('Group stories that belong together. Stories you start show in History.'),
     ).toBeVisible();
     await expect(page.getByRole('link', { name: 'Find a story' })).toHaveAttribute(
       'href',
       '/discover',
     );
-    await expect(page.getByRole('heading', { level: 2, name: 'First bookshelf' })).toBeVisible();
-    await expect(
-      page.getByRole('link', { name: 'Empty place: find stories for First bookshelf' }),
-    ).toHaveCount(10);
+    await expect(page.getByRole('button', { name: 'Make a bookshelf' })).toBeVisible();
+    // V86 (Robert, 12 Dec 2026): no ready-made "First bookshelf" and no row of empty places.
+    await expect(page.getByRole('heading', { level: 2, name: 'First bookshelf' })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /^Empty place/ })).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 2, name: 'Written by you' })).toHaveCount(0);
     await page.goto('/library?tab=following');
     await expect(
       page.getByText('Follow writers and stories to hear when something new is out.'),
     ).toBeVisible();
+    await page.context().close();
+  });
+
+  test('the Library shows no plan copy, only that bookshelves are private', async ({ browser }) => {
+    // V86 and V87 (Robert, 12 Dec 2026): plan details live only in Settings › Plan, /c/plans and
+    // Help, so the Library never counts shelves against a plan.
+    const page = await openAs(browser, 'support', '/library');
+    await expect(page.getByText('Only you see bookshelves')).toBeVisible();
+    const main = page.getByRole('main');
+    await expect(
+      main.getByText(/free plan|of 3 bookshelves|shelves of 10|of 10 books/i),
+    ).toHaveCount(0);
+    await expect(main.getByText(/Free while we test|open to everyone for now/)).toHaveCount(0);
     await page.context().close();
   });
 
