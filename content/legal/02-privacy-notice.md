@@ -114,7 +114,7 @@ Security and stopping spam. Scrambled IP addresses, sign-in limits and spam limi
 
 Keeping the app working. The record of the app’s requests (above), to find and fix faults and to trace a problem you tell us about. Legal basis: our legitimate interest in an app that works.
 
-Your country. The country you live in sets the ages that apply to you: the age to join and the age below which a parent or guardian has to agree. Legal basis: our legal duty to apply the age rules where you live, and our legitimate interest.
+Your country. We don’t ask for it: we take it from where you are when you create your account, from your connection, never your exact location. It sets the ages that apply to you: the age to join and the age below which a parent or guardian has to agree. Legal basis: our legal duty to apply the age rules where you live, and our legitimate interest.
 
 Telling you when we open in your country. Before you have an account, you can leave your email address on the “We’re not open in your country yet” page. We send one email to confirm it and, once you’ve confirmed, one email on the day we open there. Legal basis: your consent, which you give by confirming the address and can take back at any time with the link in the email.
 
@@ -132,7 +132,7 @@ Deleting accounts nobody uses. We also keep the last day you logged in or used t
 
 Suggestions from reading. When you finish a story, it can count, as a total with no names, towards "Stories like this": stories that 5 or more of the same readers finished. Discover then shows "Because you read" from the stories you finished. It is on for adults and off for anyone under 18, and you can turn it off or on in Settings › Privacy. Legal basis: our legitimate interest, and your choice for members under 18.
 
-Writing right now. If you’re 18 or over and your profile is open to everyone, your avatar can appear in the “writing right now” row on the home page while you’ve saved a chapter draft in the last 15 minutes. Each face links to your profile. It never shows what you’re writing, and the number beside the row is a total. It is on for adults, never shown for anyone under 18, and you can turn it off at any time in Settings › Privacy (“Show me in Writing right now”). People you’ve blocked never see you there. We store nothing new for it apart from that choice. Legal basis: our legitimate interest in showing that real people write here, and you can object by turning it off.
+Writing right now. If you’re 18 or over and your profile is open to everyone, your avatar can appear in the “writing right now” row on the home page if you’ve written in the last 7 days (saved or published a chapter). When nobody has, the row doesn’t show. Each face links to your profile. It never shows what you’re writing, and the number beside the row is a total. It is on for adults, never shown for anyone under 18, and you can turn it off at any time in Settings › Privacy (“Show me in Writing right now”). People you’ve blocked never see you there. We store nothing new for it apart from that choice. Legal basis: our legitimate interest in showing that real people write here, and you can object by turning it off.
 
 Where we rely on legitimate interest, you can object, as explained in “Your rights”.
 

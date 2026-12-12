@@ -1,6 +1,6 @@
 # Termeni de utilizare
 
-**Versiunea 1.0, aprobată de Robert pe 10 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.1, 12 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -44,6 +44,8 @@ Dacă citești ghemotoc fără cont, secțiunile 6, 7, 8 și 16 se aplică și �
 **Text complet**
 
 Vârsta. Vârsta minimă de înscriere depinde de țara în care locuiești. „Vârste pe țări”, sub acești termeni, arată fiecare regulă pe care o aplicăm. Dacă ești sub vârsta de înscriere, nu te poți înscrie; nu păstrăm nimic din ce ai scris și poți încerca din nou când ai vârsta potrivită.
+
+Țara ta. Nu te întrebăm în ce țară locuiești. O luăm din locul în care ești când îți creezi contul, din conexiunea ta, și aplicăm contului tău regulile acelei țări. Dacă ascunzi unde ești, de exemplu cu un VPN, regulile pe care le aplicăm pot să nu fie cele din țara în care locuiești, iar asta e responsabilitatea ta, nu a noastră. Trebuie să respecți în continuare regulile de vârstă din țara în care locuiești. Dacă te muți sau am greșit țara, spune-ne prin Contactează-ne.
 
 În afara Regatului Unit, Australiei și Braziliei, data nașterii este felul în care îți știm vârsta. Protecțiile pentru cei sub 18 ani din acești termeni și din Regulile comunității se aplică pornind de la data pe care o dai.
 

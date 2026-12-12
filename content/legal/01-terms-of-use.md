@@ -1,6 +1,6 @@
 # Terms of use
 
-**Version 1.0, approved by Robert on 10 December 2026. A lawyer reviews it before launch.**
+**Version 1.1, 12 December 2026. A lawyer reviews it before launch.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -46,6 +46,8 @@ If you read ghemotoc without an account, sections 6, 7, 8 and 16 apply to you to
 **Full text**
 
 Age. The minimum age to join depends on the country you live in. “Ages by country”, under these terms, lists every rule we apply. If you’re below the age to join, you can’t sign up; we keep nothing you typed, and you can try again once you’re old enough.
+
+Your country. We don’t ask which country you live in. We take it from where you are when you create your account, from your connection, and apply that country’s rules to your account. If you hide where you are, for example with a VPN, the rules we apply may not be the ones where you live, and that is your responsibility, not ours. You must still follow the age rules of the country you live in. If you move or we got your country wrong, tell us through Contact us.
 
 Outside the UK, Australia and Brazil, your date of birth is how we know your age. The protections for under-18s in these terms and the Community guidelines apply from the date you give.
 

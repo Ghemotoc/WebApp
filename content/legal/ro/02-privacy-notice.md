@@ -112,7 +112,7 @@ Securitate și oprirea spamului. Adrese IP amestecate, limite la conectare și l
 
 Ca aplicația să funcționeze. Evidența cererilor aplicației (mai sus), ca să găsim și să reparăm defecte și să urmărim o problemă despre care ne spui. Temei legal: interesul nostru legitim de a avea o aplicație care funcționează.
 
-Țara ta. Țara în care locuiești stabilește vârstele care ți se aplică: vârsta de la care te poți înscrie și vârsta sub care trebuie să fie de acord un părinte sau tutore. Temei legal: obligația noastră legală de a aplica regulile de vârstă de acolo unde locuiești și interesul nostru legitim.
+Țara ta. Nu ți-o cerem: o luăm din locul în care ești când îți creezi contul, din conexiunea ta, niciodată locul tău exact. Ea stabilește vârstele care ți se aplică: vârsta de la care te poți înscrie și vârsta sub care trebuie să fie de acord un părinte sau tutore. Temei legal: obligația noastră legală de a aplica regulile de vârstă de acolo unde locuiești și interesul nostru legitim.
 
 Să-ți spunem când deschidem în țara ta. Înainte să ai un cont, îți poți lăsa adresa de email pe pagina „Încă nu suntem deschiși în țara ta”. Îți trimitem un email ca s-o confirmi și, după ce ai confirmat-o, un email în ziua în care deschidem acolo. Temei legal: acordul tău, pe care îl dai când confirmi adresa și pe care îl poți retrage oricând cu linkul din email.
 
@@ -130,7 +130,7 @@ Numărarea a ce funcționează. Numărăm citirile, capitolele terminate, înscr
 
 Sugestii din lectură. Când termini o poveste, ea poate conta, ca total fără nume, pentru „Povești asemănătoare”: povești pe care le-au terminat 5 sau mai mulți dintre aceiași cititori. Descoperă îți arată apoi „Pentru că ai citit” din poveștile pe care le-ai terminat. Este pornită pentru adulți și oprită pentru cei sub 18 ani, iar o poți opri sau porni din Setări › Confidențialitate. Temei legal: interesul nostru legitim și alegerea ta pentru membrii sub 18 ani.
 
-Scriu acum. Dacă ai 18 ani sau mai mult și profilul tău e deschis tuturor, avatarul tău poate apărea în rândul „scriu acum” de pe prima pagină cât timp ai salvat o ciornă de capitol în ultimele 15 minute. Fiecare față duce la profilul tău. Nu arată niciodată ce scrii, iar numărul de lângă rând e un total. E pornit pentru adulți, nu apare niciodată pentru cei sub 18 ani și îl poți opri oricând din Setări › Confidențialitate („Arată-mă în Scriu acum”). Oamenii pe care i-ai blocat nu te văd niciodată acolo. Nu păstrăm nimic nou pentru asta, în afară de această alegere. Temei legal: interesul nostru legitim de a arăta că aici scriu oameni reali, și te poți opune oprindu-l.
+Scriu acum. Dacă ai 18 ani sau mai mult și profilul tău e deschis tuturor, avatarul tău poate apărea în rândul „scriu acum” de pe prima pagină dacă ai scris în ultimele 7 zile (ai salvat sau ai publicat un capitol). Când nu a scris nimeni, rândul nu apare. Fiecare față duce la profilul tău. Nu arată niciodată ce scrii, iar numărul de lângă rând e un total. E pornit pentru adulți, nu apare niciodată pentru cei sub 18 ani și îl poți opri oricând din Setări › Confidențialitate („Arată-mă în Scriu acum”). Oamenii pe care i-ai blocat nu te văd niciodată acolo. Nu păstrăm nimic nou pentru asta, în afară de această alegere. Temei legal: interesul nostru legitim de a arăta că aici scriu oameni reali, și te poți opune oprindu-l.
 
 Acolo unde ne bazăm pe interesul legitim, te poți opune, cum explicăm în „Drepturile tale”.
 
