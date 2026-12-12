@@ -119,8 +119,12 @@ begin
   select stories.id into saved_story_id from public.stories
   join public.classic_works on classic_works.story_id = stories.id
   join public.classic_authors on classic_authors.id = stories.classic_author_id
-  where classic_authors.name = work ->> 'author' and stories.title = clean_title
-    and stories.deleted_at is null and stories.edition_of_story_id is null;
+  -- CLASSICS-ALPHABET: a title keeps its own alphabet's letters (ş in Turkish); a work loaded
+  -- before that fix still carries the Romanian ș, so either form finds it.
+  where classic_authors.name = work ->> 'author'
+    and stories.title in (clean_title, btrim(work ->> 'title'))
+    and stories.deleted_at is null and stories.edition_of_story_id is null
+  order by (stories.title = btrim(work ->> 'title')) desc limit 1;
   if saved_story_id is null then
     return clean_title || ': not on the platform, skipped';
   end if;
