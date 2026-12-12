@@ -11,6 +11,8 @@
  * - the blocks come in Robert's order (4 Dec 2026, 12:52 UTC): "Everything a story needs",
  *   Trending, "Start in 3 steps", Completed, "Why readers and writers stay", then the questions;
  *   and the page shows no advert;
+ * - the faces strip shows members writing right now, each a link to the profile, while the flag
+ *   writing_now_row is on (HERO-2);
  * - the four tabs answer the arrow keys, Home and End, and the small editor counts the words typed
  *   without saving anything;
  * - "Before you join" points to the support address, Help and the report form;
@@ -108,6 +110,25 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
     await expect(passage.getByRole('link', { name: /^Citește de aici: .+$/ })).toHaveCount(0);
     expect(await guessAndReadAddress()).not.toBe(firstAddress);
     await page.context().close();
+  });
+
+  test('the faces strip shows members writing right now while its switch is on (HERO-2)', async ({
+    browser,
+  }) => {
+    // The strip waits for the Privacy notice (flag writing_now_row, off); this test turns it on,
+    // gives adult_writer a draft saved just now, and puts both back afterwards.
+    runSql(`update public.feature_flags set is_enabled = true where key = 'writing_now_row';
+      update public.chapters set draft_saved_at = now()
+      where id = (select id from public.chapters
+                  where user_id = '00000000-0000-4000-8000-000000000001' order by position limit 1);`);
+    try {
+      const page = await openLanding(browser, 'en');
+      await expect(page.getByText(/^\d+ (person|people) writing right now$/)).toBeVisible();
+      await expect(page.locator('a[href="/u/adult_writer"]')).toBeVisible();
+      await page.context().close();
+    } finally {
+      runSql(`update public.feature_flags set is_enabled = false where key = 'writing_now_row';`);
+    }
   });
 
   test('the blocks come in Robert’s order and the page shows no advert', async ({ browser }) => {
