@@ -4,7 +4,8 @@
  *
  * The words are the "dataRequestParent" group of email.json, ro and en, with the admins' wording
  * laid over them ("email:dataRequestParent.*" overrides, S1-E11-19). Placeholders such as
- * {{handle}}, {{reference}}, {{link}} and {{date}} are locked in the admin editor.
+ * {{name}} (the pen name, or @username without one; PARENTNAME-1), {{handle}}, {{reference}},
+ * {{link}} and {{date}} are locked in the admin editor.
  * Who calls it: server/data-request-parent.ts. What it calls: textOf() from server/send-email.ts.
  */
 import englishEmail from '../../src/locales/en/email.json';
@@ -64,7 +65,7 @@ function fill(text: string, values: Record<string, string>): string {
  *
  * @param kind - which email
  * @param to - the parent's address from the parental consent
- * @param values - the placeholders' values (handle, reference, link, date)
+ * @param values - the placeholders' values (name, handle, reference, link, date)
  * @param context - the language, the admins' wording and the names
  * @returns the email, ready to send
  */

@@ -6,7 +6,7 @@
  * Who shows it: the router, at /data-request/parent. The link is /data-request/parent#<token>:
  * the token sits after "#", so it never reaches a server log or a Referer header.
  * What it shows, from useParentLink(token):
- * - a check link: "Did you ask for @handle's data?" and the answer (ParentCheckPanel);
+ * - a check link: "Did you ask for {name}'s data?" and the answer (ParentCheckPanel);
  * - a copy link: the one-time link to the files (ParentCopyPanel);
  * - a link that no longer works: "This link no longer works".
  * Works signed out. Once the link loads, the page switches to the language the parent agreed in
@@ -124,10 +124,10 @@ function ParentBody({ state }: { state: LinkState }) {
   if (link.link === 'check') {
     return (
       <ParentCard
-        heading={t('parent.checkHeading', { handle: link.handle })}
+        heading={t('parent.checkHeading', { name: link.name })}
         lead={t('parent.band.checkLead', {
           what: t(`parent.what.${link.requestType}`),
-          handle: link.handle,
+          name: link.name,
           productName: brand.productName,
         })}
       >
@@ -141,7 +141,7 @@ function ParentBody({ state }: { state: LinkState }) {
     );
   }
   return (
-    <ParentCard heading={t('parent.copyHeading', { handle: link.handle })}>
+    <ParentCard heading={t('parent.copyHeading', { name: link.name })}>
       <ParentCopyPanel
         link={link}
         isOpening={state.isOpening}

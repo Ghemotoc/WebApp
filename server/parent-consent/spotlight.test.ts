@@ -87,6 +87,13 @@ describe('a 14-year-old asks their parent about suggestions', () => {
     expect(email?.subject).toBe('May we suggest @ana to other readers?');
   });
 
+  it('uses the pen name the database sends (PARENTNAME-1)', async () => {
+    fakeDatabase({ begin_spotlight_request: { body: { ...stored, name: 'Ana Writes' } } });
+    const sent: OutgoingEmail[] = [];
+    await handleParentConsent(post('spotlight-request', {}, childToken), makeOptions(sent));
+    expect(sent[0]?.subject).toBe('May we suggest Ana Writes to other readers?');
+  });
+
   it('refuses a visitor, and says plainly when there is nothing to ask or it is too soon', async () => {
     const options = makeOptions([]);
     fakeDatabase({});
@@ -123,7 +130,7 @@ describe('the parent answers about suggestions', () => {
     const sent: OutgoingEmail[] = [];
     const withdraw = post('spotlight-answer', { token, decision: 'withdraw', language: 'ro' });
     expect((await handleParentConsent(withdraw, makeOptions(sent))).status).toBe(200);
-    expect(sent[0]?.subject).toBe('Nu mai recomandăm contul @ana');
+    expect(sent[0]?.subject).toBe('Nu mai recomandăm contul lui @ana');
     fakeDatabase({ answer_spotlight_consent: { body: { outcome: 'gone' } } });
     const again = post('spotlight-answer', { token, decision: 'withdraw', language: 'ro' });
     const gone = await handleParentConsent(again, makeOptions([]));

@@ -5,8 +5,8 @@
  * "may we suggest your child?" request and its confirmations (S1-E2-03b).
  *
  * The words are the "parentConsent" group of email.json, ro and en, with the admins' wording laid
- * over them ("email:parentConsent.*" overrides, S1-E11-19). Placeholders such as {{handle}} and
- * {{link}} are locked in the admin editor, so an edit can't break an email.
+ * over them ("email:parentConsent.*" overrides, S1-E11-19). Placeholders such as {{name}} (the pen
+ * name, or @username without one; PARENTNAME-1), {{handle}} and {{link}} are locked in the admin editor, so an edit can't break an email.
  * Who calls it: server/parent-consent.ts. What it calls: textOf() from server/send-email.ts.
  */
 import englishEmail from '../../src/locales/en/email.json';
@@ -70,7 +70,7 @@ export interface ConsentEmailContext {
 }
 
 /**
- * Fills {{handle}}, {{link}}, {{spotlightLink}}, {{deadline}} and {{date}} in one text.
+ * Fills {{name}}, {{handle}}, {{link}}, {{spotlightLink}}, {{deadline}} and {{date}} in one text.
  *
  * @returns the text with every known placeholder filled
  */
@@ -103,7 +103,7 @@ export function consentDate(moment: string, language: ConsentLanguage): string {
  *
  * @param kind - which email
  * @param to - the address
- * @param values - the placeholders' values (handle, link, deadline, date)
+ * @param values - the placeholders' values (name, handle, link, deadline, date)
  * @param context - the language, the admins' wording and the names
  * @returns the email, ready to send
  */

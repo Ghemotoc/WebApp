@@ -530,7 +530,7 @@ the parent's email → /parent-consent/answer#<token> (ParentAnswerPage, signed 
   → POST /api/parent-consent/answer, signed → answer_parental_consent() → active, erased or read-only
 ```
 
-`ParentConsentNotice` in `AppLayout` links an account that waits for a parent to `/parent-consent`. Staff withdraw from the account page ("Withdraw parental consent", `admin_withdraw_parental_consent()`). Tests: `201` in `supabase/tests/database/`, `server/parent-consent.test.ts`, `e2e/parent-consent.spec.ts`.
+`ParentConsentNotice` in `AppLayout` links an account that waits for a parent to `/parent-consent`. Staff withdraw from the account page ("Withdraw parental consent", `admin_withdraw_parental_consent()`). The parent's emails and pages call the writer by `name`: the pen name, or @username without one, from `called_name()` in the database (`src/lib/calledName.ts` covers an answer without it; PARENTNAME-1). Tests: `201` and `510` in `supabase/tests/database/`, `server/parent-consent.test.ts`, `e2e/parent-consent.spec.ts`.
 
 ## Who may message whom (S1-E9-03)
 

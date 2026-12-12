@@ -92,7 +92,7 @@ export function ParentCopyPanel({
   return (
     <>
       <p className="m-0 text-ink-muted">
-        {t('parent.copyIntro', { reference: link.reference, handle: link.handle })}
+        {t('parent.copyIntro', { reference: link.reference, name: link.name })}
       </p>
       {closed !== null && <Notice tone="info">{t(closed)}</Notice>}
       {closed === null && opened?.outcome !== 'ok' && (

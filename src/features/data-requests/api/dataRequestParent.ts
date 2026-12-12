@@ -15,6 +15,7 @@
  */
 import { z } from 'zod';
 
+import { calledNameOf } from '@/lib/calledName';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 import { parentLinkFailures } from '../../../schemas/dataRequestParent';
@@ -81,6 +82,7 @@ const parentLinkSchema = z.union([
     link: z.literal('check'),
     language: z.enum(['ro', 'en']),
     handle: z.string().nullable(),
+    name: z.string().nullable().optional(),
     reference: z.string(),
     request_type: z.string(),
     received_on: z.string(),
@@ -91,6 +93,7 @@ const parentLinkSchema = z.union([
     link: z.literal('copy'),
     language: z.enum(['ro', 'en']),
     handle: z.string().nullable(),
+    name: z.string().nullable().optional(),
     reference: z.string(),
     state: z.enum(['ready', 'open', 'used', 'expired']),
     open_until: z.string().nullable(),
@@ -103,6 +106,8 @@ export interface ParentCheckLink {
   link: 'check';
   language: 'ro' | 'en';
   handle: string;
+  /** The pen name, or @username without one (PARENTNAME-1): what the page calls the member. */
+  name: string;
   reference: string;
   /** "copy" or "move": what was asked for. */
   requestType: string;
@@ -116,6 +121,8 @@ export interface ParentCopyLink {
   link: 'copy';
   language: 'ro' | 'en';
   handle: string;
+  /** The pen name, or @username without one (PARENTNAME-1): what the page calls the member. */
+  name: string;
   reference: string;
   state: ParentCopyState;
   openUntil: string | null;
@@ -144,7 +151,12 @@ function parentLinkFrom(value: unknown): ParentLink {
   if (!parsed.success) throw new ParentLinkError();
   const row = parsed.data;
   if (row.outcome === 'gone') return null;
-  const shared = { language: row.language, handle: row.handle ?? '', reference: row.reference };
+  const shared = {
+    language: row.language,
+    handle: row.handle ?? '',
+    name: calledNameOf(row),
+    reference: row.reference,
+  };
   if (row.link === 'check') {
     return {
       ...shared,

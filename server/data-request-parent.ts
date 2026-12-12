@@ -35,6 +35,7 @@ import { newConsentToken } from './parent-consent';
 import { consentDate } from './parent-consent/emails';
 import { bearerToken } from './picture-check';
 import { hmacHex } from './signup-context';
+import { calledNameOf } from '../src/lib/calledName';
 import { writtenLanguageFor } from '../src/schemas/interfaceLanguages';
 
 /** What the handler needs from its surroundings. */
@@ -58,6 +59,8 @@ interface ParentEmailDetails {
   parent_email: string;
   language: string;
   handle: string | null;
+  /** The pen name, or @username without one (called_name(), PARENTNAME-1). */
+  name?: string | null;
   reference: string;
   expires_at?: string;
 }
@@ -171,6 +174,7 @@ async function sendParentEmail(
   const overrides = await options.readOverrides(language).catch(() => new Map<string, string>());
   const values = {
     handle: details.handle ?? '',
+    name: calledNameOf(details),
     reference: details.reference,
     link,
     date: details.expires_at === undefined ? '' : consentDate(details.expires_at, language),

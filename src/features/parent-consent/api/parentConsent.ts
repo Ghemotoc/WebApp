@@ -14,6 +14,7 @@
  *   POST /api/parent-consent/spotlight-answer: the parent's separate yes to suggestions
  *   (story S1-E2-03b; server/parent-consent/spotlight.ts).
  */
+import { calledNameOf } from '@/lib/calledName';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 import {
@@ -69,6 +70,8 @@ export interface ConsentRequestDetails {
   language: ConsentLanguage;
   writerEmail: string;
   handle: string;
+  /** The pen name, or @username without one (PARENTNAME-1): what the page calls the member. */
+  name: string;
   birthYear: number | null;
   ageCheckPassed: boolean;
   deadline: string;
@@ -84,6 +87,7 @@ interface ConsentRequestRow {
   language: ConsentLanguage;
   writer_email: string;
   handle: string;
+  name?: string;
   birth_year: number | null;
   age_check_passed: boolean;
   deadline: string;
@@ -145,6 +149,7 @@ export async function fetchConsentRequest(
     language: row.language,
     writerEmail: row.writer_email,
     handle: row.handle,
+    name: calledNameOf(row),
     birthYear: row.birth_year,
     ageCheckPassed: row.age_check_passed,
     deadline: row.deadline,
@@ -228,6 +233,8 @@ export async function sendSpotlightRequest(client: AppSupabaseClient): Promise<v
 /** What the one-question suggestions page shows. */
 export interface SpotlightRequestDetails {
   handle: string;
+  /** The pen name, or @username without one (PARENTNAME-1): what the page calls the member. */
+  name: string;
   language: ConsentLanguage;
   /** True while the parent's yes stands. */
   isAgreed: boolean;
@@ -251,11 +258,17 @@ export async function fetchSpotlightRequest(
   const row = answer.data as unknown as {
     outcome: string;
     handle: string;
+    name?: string;
     language: ConsentLanguage;
     is_agreed: boolean;
   };
   if (row.outcome !== 'ok') return null;
-  return { handle: row.handle, language: row.language, isAgreed: row.is_agreed };
+  return {
+    handle: row.handle,
+    name: calledNameOf(row),
+    language: row.language,
+    isAgreed: row.is_agreed,
+  };
 }
 
 /**

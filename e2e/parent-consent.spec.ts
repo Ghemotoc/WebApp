@@ -174,9 +174,16 @@ test.describe('parental consent (S1-E2-03)', () => {
     const email = await waitForEmail(parentEmail, 15_000, 'asked');
     const path = /\/parent-consent\/answer#[A-Za-z0-9_-]+/.exec(email.Text)?.[0];
     if (path === undefined) throw new Error('The email has no consent link.');
+    // The writer picks a pen name first: the parent's page and emails call them by it, never by a
+    // real name and no longer by @username (Robert, 11 Dec 2026; PARENTNAME-1).
+    const penName = `Pen ${stamp}`;
+    runSql(
+      `update public.profiles set pen_name = '${penName}' where handle = '${writers.asking.handle}';`,
+    );
     const page = await openAsParent(browser, path);
     await expect(page.getByRole('heading', { name: /Your child wants to join/ })).toBeVisible();
-    await expect(page.getByText(`@${writers.asking.handle}`, { exact: false })).toBeVisible();
+    await expect(page.getByText(`as ${penName} and gave`, { exact: false })).toBeVisible();
+    await expect(page.getByText(`@${writers.asking.handle}`, { exact: false })).toHaveCount(0);
     // A yes needs the guardian box.
     await page.getByRole('button', { name: 'I agree' }).click();
     await expect(
@@ -190,6 +197,7 @@ test.describe('parental consent (S1-E2-03)', () => {
     expect(accountState(writers.asking)).toBe('active');
     const confirmation = await waitForEmail(parentEmail, 15_000, 'agreed');
     expect(confirmation.Text).toContain(path);
+    expect(confirmation.Text).toContain(`so ${penName} can now publish`);
   });
 
   test('the writer sees the account is ready and is told', async ({ browser }) => {

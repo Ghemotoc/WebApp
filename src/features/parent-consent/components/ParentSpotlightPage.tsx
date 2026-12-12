@@ -63,14 +63,14 @@ function SpotlightQuestion({
   const decision = request.isAgreed ? 'withdraw' : 'agree';
   return (
     <>
-      <p className="m-0 text-ink-muted">{t('spotlight.intro', { handle: request.handle })}</p>
+      <p className="m-0 text-ink-muted">{t('spotlight.intro', { name: request.name })}</p>
       <ul className="m-0 flex list-disc flex-col gap-2 pl-4 text-ink-muted">
         <li>{t('spotlight.whereShown')}</li>
         <li>{t('spotlight.whatShown')}</li>
         <li>{t('spotlight.whatNot')}</li>
       </ul>
       {request.isAgreed && (
-        <Notice tone="success">{t('spotlight.agreedNow', { handle: request.handle })}</Notice>
+        <Notice tone="success">{t('spotlight.agreedNow', { name: request.name })}</Notice>
       )}
       {state.answerFailure !== null && (
         <Notice tone="error">{t(`failures.${state.answerFailure}`)}</Notice>

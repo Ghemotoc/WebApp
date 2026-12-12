@@ -55,7 +55,7 @@ export function ParentCheckPanel({
     date: formatCalendarDate(link.receivedOn, i18n.language),
     reference: link.reference,
     what: t(`parent.what.${link.requestType}`),
-    handle: link.handle,
+    name: link.name,
   });
   return (
     <>

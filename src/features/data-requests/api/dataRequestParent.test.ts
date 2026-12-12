@@ -40,11 +40,30 @@ describe('fetchParentLink', () => {
       link: 'check',
       language: 'en',
       handle: 'lia',
+      name: '@lia',
       reference: 'D-000012',
       requestType: 'copy',
       receivedOn: '2026-11-02',
       identity: 'asked',
     });
+  });
+
+  it('calls the member by the pen name the database sends (PARENTNAME-1)', async () => {
+    const link = await fetchParentLink(
+      fakeClient({
+        outcome: 'ok',
+        link: 'copy',
+        language: 'en',
+        handle: 'lia',
+        name: 'Lia Writes',
+        reference: 'D-000012',
+        state: 'ready',
+        open_until: null,
+        expires_at: null,
+      }),
+      'token',
+    );
+    expect(link?.name).toBe('Lia Writes');
   });
 
   it('gives null for a link that no longer works', async () => {

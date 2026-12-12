@@ -103,7 +103,7 @@ select pg_temp.sign_out();
 select is(public.data_request_parent_link('ask-token-0'), '{"outcome": "gone"}'::jsonb,
   'the replaced link no longer works');
 select is((public.data_request_parent_link('ask-token-1') - 'reference' - 'received_on'),
-  '{"outcome": "ok", "link": "check", "language": "ro", "handle": "kid_14_ok", "request_type": "copy", "identity": "asked"}'::jsonb,
+  '{"outcome": "ok", "link": "check", "language": "ro", "handle": "kid_14_ok", "name": "@kid_14_ok", "request_type": "copy", "identity": "asked"}'::jsonb,
   'the parent sees which account and which request, signed out, and no user ID or email');
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000003');

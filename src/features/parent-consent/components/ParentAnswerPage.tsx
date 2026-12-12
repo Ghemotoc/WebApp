@@ -89,7 +89,7 @@ function WaitingCard({ state, request }: { state: ConsentState; request: Consent
   const { t } = useParentConsentTranslation();
   const intro = t('parent.intro', {
     email: request.writerEmail,
-    handle: request.handle,
+    name: request.name,
     year: request.birthYear ?? '',
   });
   return (

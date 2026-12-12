@@ -101,6 +101,17 @@ describe('asking a parent or guardian', () => {
     expect(email.text).toContain('20 November 2026');
   });
 
+  it('calls the writer by the pen name the database sends, never a real name (PARENTNAME-1)', async () => {
+    fakeDatabase({ begin_parental_consent: { body: { ...stored, name: 'Ana Writes' } } });
+    const sent: OutgoingEmail[] = [];
+    await handleParentConsent(
+      post('request', { parentEmail: 'mum@example.com', language: 'en' }, writerToken),
+      makeOptions(sent),
+    );
+    expect(firstOf(sent).subject).toBe('Ana Writes asked you to agree to their Here account');
+    expect(firstOf(sent).text).not.toContain('@ana');
+  });
+
   it('refuses a visitor who isn’t signed in, and a wrong email', async () => {
     fakeDatabase({});
     const options = makeOptions([]);
@@ -153,6 +164,15 @@ describe('the parent’s answer', () => {
     );
     expect(sent[0]?.to).toBe('mum@example.com');
     expect(sent[0]?.text).toContain(`/parent-consent/answer#${token}`);
+    expect(sent[0]?.subject).toBe('You agreed to @ana’s account');
+  });
+
+  it('uses the pen name in the confirmation when the writer chose one (PARENTNAME-1)', async () => {
+    fakeDatabase({ answer_parental_consent: { body: { ...answered, name: 'Ana Writes' } } });
+    const sent: OutgoingEmail[] = [];
+    const request = post('answer', { token, decision: 'agree', language: 'en', isGuardian: true });
+    await handleParentConsent(request, makeOptions(sent));
+    expect(sent[0]?.subject).toBe('You agreed to Ana Writes’s account');
   });
 
   it('needs the guardian box ticked for a yes', async () => {

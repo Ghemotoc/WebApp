@@ -110,7 +110,15 @@ describe('asking the parent or guardian', () => {
     fakeDatabase({ admin_ask_data_request_parent: { body: { ...details, language: 'ro' } } });
     const sent: OutgoingEmail[] = [];
     await handleDataRequestParent(post('ask', { requestId }), makeOptions(sent));
-    expect(firstOf(sent).subject).toBe('Ai cerut datele contului @lia?');
+    expect(firstOf(sent).subject).toBe('Ai cerut datele contului lui @lia?');
+  });
+
+  it('calls the member by the pen name the database sends, never a real name (PARENTNAME-1)', async () => {
+    fakeDatabase({ admin_ask_data_request_parent: { body: { ...details, name: 'Lia Writes' } } });
+    const sent: OutgoingEmail[] = [];
+    await handleDataRequestParent(post('ask', { requestId }), makeOptions(sent));
+    expect(firstOf(sent).subject).toBe('Did you ask for Lia Writes’s data?');
+    expect(firstOf(sent).text).not.toContain('@lia');
   });
 
   it('refuses a visitor who isn’t signed in, and a request that isn’t an ID', async () => {

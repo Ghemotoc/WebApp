@@ -74,14 +74,15 @@ export function ParentAnswerOutcome({
   onWithdraw,
 }: ParentAnswerOutcomeProps) {
   const { t, i18n } = useParentConsentTranslation();
-  const handle = request.handle;
+  // The pen name, or @username without one (PARENTNAME-1).
+  const name = request.name;
   if (request.status === 'agreed') {
     const date =
       request.decidedAt === null ? '' : formatLocalDate(new Date(request.decidedAt), i18n.language);
     return (
       <div className="flex flex-col gap-4">
         <Notice tone="success" title={t('parent.agreedHeading', { date })}>
-          {t('parent.agreedBody', { handle })}
+          {t('parent.agreedBody', { name })}
         </Notice>
         {failure !== null && <Notice tone="error">{t(`failures.${failure}`)}</Notice>}
         <WithdrawControl isAnswering={isAnswering} onWithdraw={onWithdraw} />
@@ -91,7 +92,7 @@ export function ParentAnswerOutcome({
   if (request.status === 'withdrawn') {
     return (
       <Notice tone="info" title={t('parent.withdrawnHeading')}>
-        {t('parent.withdrawnBody', { handle })}
+        {t('parent.withdrawnBody', { name })}
       </Notice>
     );
   }

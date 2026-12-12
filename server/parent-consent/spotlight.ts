@@ -32,6 +32,7 @@ import {
   userIdOf,
   type ReadyOptions,
 } from './shared';
+import { calledNameOf } from '../../src/lib/calledName';
 import { writtenLanguageFor } from '../../src/schemas/interfaceLanguages';
 
 /** What begin_spotlight_request() answers. */
@@ -40,6 +41,8 @@ interface StoredRequest {
   parent_email?: string;
   language?: string;
   handle?: string;
+  /** The pen name, or @username without one (called_name(), PARENTNAME-1). */
+  name?: string;
 }
 
 /** What answer_spotlight_consent() answers. */
@@ -47,6 +50,8 @@ interface StoredSpotlightAnswer {
   outcome: 'ok' | 'gone' | 'already_answered';
   parent_email?: string;
   handle?: string;
+  /** The pen name, or @username without one (called_name(), PARENTNAME-1). */
+  name?: string;
 }
 
 /**
@@ -86,7 +91,7 @@ export async function requestSpotlight(request: Request, options: ReadyOptions):
   const link = `${new URL(request.url).origin}/parent-consent/spotlight#${token}`;
   const isSent = await sendConsentEmail(options, 'spotlightRequest', stored.data.parent_email, {
     language: languageOf(stored.data.language),
-    values: { handle: stored.data.handle ?? '', link },
+    values: { handle: stored.data.handle ?? '', name: calledNameOf(stored.data), link },
     siteUrl: new URL(request.url).origin,
   });
   return isSent ? json({ sent: true }, 200) : fail('unavailable');
@@ -123,6 +128,7 @@ export async function answerSpotlight(request: Request, options: ReadyOptions): 
       siteUrl: new URL(request.url).origin,
       values: {
         handle: stored.data.handle ?? '',
+        name: calledNameOf(stored.data),
         link: `${new URL(request.url).origin}/parent-consent/spotlight#${answer.token}`,
         date: consentDate(new Date().toISOString(), answer.language),
       },

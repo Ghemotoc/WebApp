@@ -40,6 +40,7 @@ import {
 import { answerSpotlight, requestSpotlight } from './parent-consent/spotlight';
 import { bearerToken } from './picture-check';
 import { hmacHex } from './signup-context';
+import { calledNameOf } from '../src/lib/calledName';
 import { writtenLanguageFor } from '../src/schemas/interfaceLanguages';
 
 /** Kept here for the callers that import them from this file. */
@@ -51,6 +52,8 @@ interface StoredAnswer {
   writer_email?: string;
   writer_language?: string;
   handle?: string;
+  /** The pen name, or @username without one (called_name(), PARENTNAME-1). */
+  name?: string;
   parent_email?: string;
   /** True when the yes came with the separate suggestions box ticked (S1-E2-03b). */
   allow_spotlight?: boolean;
@@ -85,7 +88,12 @@ async function requestConsent(request: Request, options: ReadyOptions): Promise<
     `consent|${userId}|${parentEmail}|${language}|${hash}`,
     options.secret,
   );
-  const stored = await callDatabase<{ outcome: string; handle: string; deadline: string }>(
+  const stored = await callDatabase<{
+    outcome: string;
+    handle: string;
+    name?: string;
+    deadline: string;
+  }>(
     options,
     'begin_parental_consent',
     { parent_email: parentEmail, language, token_hash: hash, signature },
@@ -100,6 +108,7 @@ async function requestConsent(request: Request, options: ReadyOptions): Promise<
     siteUrl: new URL(request.url).origin,
     values: {
       handle: stored.data.handle,
+      name: calledNameOf(stored.data),
       link,
       deadline: consentDate(stored.data.deadline, language),
     },
@@ -132,11 +141,13 @@ async function sendFollowUp(
   link: string,
 ): Promise<void> {
   const handle = stored.handle ?? '';
+  // The pen name, or @username without one (Robert, 11 Dec 2026; PARENTNAME-1).
+  const name = calledNameOf(stored);
   if (answer.decision === 'refuse' && stored.writer_email !== undefined) {
     const writerLanguage = writtenLanguageFor(stored.writer_language);
     await sendConsentEmail(options, 'refused', stored.writer_email, {
       language: writerLanguage,
-      values: { handle },
+      values: { handle, name },
       siteUrl: new URL(link).origin,
     });
     return;
@@ -148,7 +159,7 @@ async function sendFollowUp(
   const spotlightLink = link.replace('/parent-consent/answer#', '/parent-consent/spotlight#');
   await sendConsentEmail(options, kind, stored.parent_email, {
     language: answer.language,
-    values: { handle, link, date, spotlightLink },
+    values: { handle, name, link, date, spotlightLink },
     siteUrl: new URL(link).origin,
   });
 }
