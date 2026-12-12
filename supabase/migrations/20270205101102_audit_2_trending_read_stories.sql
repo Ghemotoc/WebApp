@@ -9,7 +9,7 @@
  * (S1-E5-03, story_scores) scored above 0, in the popular order (list_default_sort()'s default).
  * 'popular' stays as it was, so Discover's Popular list and its See all page keep every story.
  * Who calls it: browse_stories(list_kind => 'trending') from the home page's TrendingShelf.
- * Numbered 101054, above LEGAL's 101053 (Privacy notice 1.1), which is still waiting to merge.
+ * Numbered 101102, above LEGAL's 101100 (Terms and Privacy 1.2) and SOCIAL-1's 101101.
  */
 
 -- Unchanged except for the new kind, trending.
