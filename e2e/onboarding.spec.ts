@@ -3,9 +3,9 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - a new adult sees "Finish setting up your profile" on every page, goes through three steps
- *   (name and language with the optional county, likes, then the optional "Are you a teacher?",
- *   S1-E2-11) and lands on Discover, where "Picked for you" shows stories in what they picked
+ * - a new adult sees "Finish setting up your profile" on every page, goes through two steps
+ *   (name and language with the optional county, then likes; never "Are you a teacher?", BUGS,
+ *   12 Dec 2026) and lands on Discover, where "Picked for you" shows stories in what they picked
  *   (criteria 1 and 2);
  * - a 17-year-old gets a third step, "Staying safe here", with "Let adults message me" off until
  *   they tick it (criterion 3);
@@ -194,13 +194,13 @@ test.describe('onboarding (S1-E2-06)', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Set up profile' })).toBeVisible();
 
     // Step 1: the language and the optional county; the country is never asked.
-    await expect(page.getByText('Step 1 of 3')).toBeVisible();
+    await expect(page.getByText('Step 1 of 2')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Name and language' })).toBeVisible();
     await page.getByLabel('County (optional)').selectOption('RO-CJ');
     await page.getByRole('button', { name: 'Next' }).click();
 
     // Step 2: the likes. Focus moves to the new step's heading.
-    await expect(page.getByText('Step 2 of 3')).toBeVisible();
+    await expect(page.getByText('Step 2 of 2')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'What do you like?' })).toBeFocused();
     const reading = page.getByRole('group', { name: 'I like to read' });
     await reading.getByRole('button', { name: 'Poetry' }).click();
@@ -209,12 +209,10 @@ test.describe('onboarding (S1-E2-06)', () => {
       'true',
     );
     await expect(page.getByRole('status').filter({ hasText: '1 picked' })).toBeVisible();
-    await page.getByRole('button', { name: 'Next' }).click();
-
-    // Step 3, for adults only and optional: "Are you a teacher?" (S1-E2-11).
-    await expect(page.getByText('Step 3 of 3 · for adults (18+) · optional')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Are you a teacher?' })).toBeFocused();
+    // Adults have two steps: setup never asks whether someone is a teacher (BUGS, Robert,
+    // 12 Dec 2026); the Teacher badge is in Settings.
     await page.getByRole('button', { name: 'Go to Read' }).click();
+    await expect(page.getByRole('heading', { name: 'Are you a teacher?' })).toHaveCount(0);
 
     // Discover, with "Picked for you"; setup is done and the notice is gone.
     await expect(page).toHaveURL(/\/discover$/);
@@ -269,9 +267,9 @@ test.describe('onboarding (S1-E2-06)', () => {
     browser,
   }) => {
     const page = await openAs(browser, accounts.teen, '/setup');
-    await expect(page.getByText('Step 1 of 3')).toBeVisible();
+    await expect(page.getByText('Step 1 of 2')).toBeVisible();
     await page.getByRole('button', { name: 'Next' }).click();
-    await expect(page.getByText('Step 2 of 3')).toBeVisible();
+    await expect(page.getByText('Step 2 of 2')).toBeVisible();
     await page.getByRole('button', { name: 'Next' }).click();
 
     await expect(page.getByText('Step 3 of 3 · for under-18s')).toBeVisible();

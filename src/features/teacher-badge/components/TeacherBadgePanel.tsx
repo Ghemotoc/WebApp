@@ -2,7 +2,7 @@
  * TeacherBadgePanel: the badge's status and the form to ask for it, shared by onboarding step 3
  * and Settings (story S1-E2-11).
  *
- * Who shows it: TeacherStep and TeacherBadgeSection. What it shows:
+ * Who shows it: TeacherBadgeSection (Settings). What it shows:
  * - before anything is sent here: where the badge stands (TeacherBadgeStatus), then the form
  *   while the person may ask;
  * - once something is sent: the board's note (SentNote, "Link sent to …" or "Thanks, we've got

@@ -3,7 +3,7 @@
  * granted, a link waiting to be opened, a request with our team ("Teacher badge · pending"), or
  * the last request turned down with the team's reason and how to try again.
  *
- * Who shows it: TeacherBadgeSection (Settings) and TeacherStep (onboarding), above the form.
+ * Who shows it: TeacherBadgeSection (Settings), above the form.
  * Nothing shows before the first request.
  */
 import { useTranslation } from 'react-i18next';

@@ -795,10 +795,10 @@ Delete my account → request_account_deletion() → 14 days → purge_closed_ac
 
 ## The Teacher badge (S1-E2-11)
 
-An adult shows they teach, in onboarding step 3 or in Settings › Teacher badge:
+An adult shows they teach in Settings › Teacher badge (setup never asks, BUGS, 12 Dec 2026):
 
 ```
-TeacherStep / TeacherBadgeSection (useMyTeacherCheck → my_teacher_check())   src/features/teacher-badge/
+TeacherBadgeSection (useMyTeacherCheck → my_teacher_check())   src/features/teacher-badge/
   school email: SchoolEmailWay → POST /api/teacher-check/link (server/teacher-check.ts) with the person's sign-in
     → a random token; begin_teacher_email_check(domain, hash), signed → teacher_checks → the email (Mailpit locally)
     the email → /teacher-check/confirm#<token> (TeacherConfirmPage) → confirm_teacher_email(token)

@@ -2,8 +2,8 @@
  * StepHeader: "Step 1 of 3" and the step's heading (story S1-E2-06; board Onboarding 2.5, the
  * numbered circle above each step).
  *
- * Who shows it: OnboardingSteps, above NameStep, LikesStep, SafetyStep or TeacherStep. The heading is an h2 under the page's h1, and
- * the step line is plain text before it, so a screen reader hears where it is first. The heading
+ * Who shows it: OnboardingSteps, above NameStep, LikesStep or SafetyStep. The heading is an h2
+ * under the page's h1, and the step line is plain text before it, so a screen reader hears where it is first. The heading
  * can take focus (tabIndex -1): OnboardingSteps moves focus to it when the step changes.
  */
 import { useTranslation } from 'react-i18next';
@@ -12,7 +12,6 @@ import { useTranslation } from 'react-i18next';
 const stepLineKeys = {
   plain: 'onboarding.stepOf',
   safety: 'onboarding.safety.stepLine',
-  teacher: 'teacherBadge.stepLine',
 };
 
 /** What the header needs. */
@@ -23,10 +22,10 @@ export interface StepHeaderProps {
   /** The heading's id, so the step's section can be labelled by it. */
   headingId: string;
   /**
-   * Which step 3 this is, for its step line: "· for under-18s" (the safety step) or "· for adults
-   * (18+) · optional" (the Teacher badge step, S1-E2-11), as the board's two step 3s say.
+   * Which step 3 this is, for its step line: "· for under-18s" (the safety step). Adults have no
+   * step 3 since the teacher question went (BUGS, 12 Dec 2026).
    */
-  stepThree?: 'safety' | 'teacher' | null;
+  stepThree?: 'safety' | null;
 }
 
 /**
