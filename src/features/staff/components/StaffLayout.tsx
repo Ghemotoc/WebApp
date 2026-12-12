@@ -6,15 +6,16 @@
  * appears where <Outlet /> is. It is loaded on its own, so staff code never ships in the reader's
  * bundle (architecture 1.8.1).
  * What it shows: for a person with a staff role, the bar, the side menu with only the areas the
- * database allows them (useMyStaffAccess → my_staff_areas()) and the page. For a visitor or a member, the
- * "This part is for staff" page instead of any staff page. For a staff member whose session isn't
+ * database allows them (useMyStaffAccess → my_staff_areas()) and the page. For a visitor, the staff
+ * sign-in page (/staff/sign-in, board S13, NEWLOOK-14), which brings them back to the address they
+ * asked for; for a member, the "This part is for staff" page instead of any staff page. For a staff member whose session isn't
  * a Google Workspace sign-in once the staff domain is set (S1-E2-07b), the page that asks them to
  * sign in with Google (StaffWorkspaceSignIn). For a staff member whose 12-hour staff session has
  * run out, the "Sign in again" page (StaffSessionEnded, DASH-1). The server refuses everything on its
  * own as well: every staff read and write goes through policies and admin_* functions that ask
  * staff_may(); this frame only keeps a member from seeing empty staff screens.
  * What it calls: useMyStaffAccess, staffAreas.ts (which areas have a page), StaffSideMenu,
- * StaffPinButton, StaffSearchButton, StaffAccessRefused, StaffWorkspaceSignIn, StaffSessionEnded and StaffBrowserBars (the phone's
+ * StaffPinButton, StaffSearchButton, StaffAccessRefused, StaffSignInRedirect, StaffWorkspaceSignIn, StaffSessionEnded and StaffBrowserBars (the phone's
  * bars in the staff area's page colour, CALM-1).
  */
 import { useRemoveBootPlaceholder } from '@/lib/loading/bootPlaceholder';
@@ -41,6 +42,7 @@ import { StaffSessionEnded } from './StaffSessionEnded';
 import { StaffPinButton } from './StaffPinButton';
 import { StaffSearchButton } from './StaffSearchButton';
 import { StaffSideMenu } from './StaffSideMenu';
+import { StaffSignInRedirect } from './signIn/StaffSignInRedirect';
 import { StaffWorkspaceSignIn } from './StaffWorkspaceSignIn';
 
 /**
@@ -85,12 +87,14 @@ export function StaffLayout() {
   // Step 1: wait until Supabase has said who is signed in, so the page never flashes.
   if (!isKnown) return null;
 
-  // Step 2: a visitor or a member sees the refusal page, with no staff bar at all.
+  // Step 2: a visitor goes to the staff sign-in page, which brings them back here after Google
+  // (board S13: "Any /staff address while signed out comes here"; NEWLOOK-14).
+  if (!isSignedIn) return <StaffSignInRedirect />;
+
+  // Step 2b: a member sees the refusal page, with no staff bar at all.
   // A custom role counts as staff too (S1-E11-33, CMS-2a).
   const isStaff = access.roles.length > 0 || access.holdsCustomRole;
-  if (!isStaff) {
-    return <StaffAccessRefused reason={isSignedIn ? 'not_staff' : 'signed_out'} />;
-  }
+  if (!isStaff) return <StaffAccessRefused />;
 
   // Step 3: staff whose session isn't a Google Workspace sign-in are asked for one first
   // (S1-E2-07b); until then the server allows them no staff action anyway.

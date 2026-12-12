@@ -150,4 +150,29 @@ describe('the social return page', () => {
     });
     expect(called).not.toContain('cancel_social_sign_up');
   });
+
+  it('returns a staff member to the staff page they asked for before signing in (board S13)', async () => {
+    window.sessionStorage.setItem('staff-sign-in-return', '/staff/moderation?tier=1');
+    const { client } = fakeClient({ isSignedIn: true, isStaff: true });
+    expect(await settleSocialReturn(client, { ...plainReturn, mode: 'staff' })).toEqual({
+      kind: 'go',
+      to: '/staff/moderation?tier=1',
+    });
+    expect(window.sessionStorage.getItem('staff-sign-in-return')).toBeNull();
+  });
+
+  it('never returns a staff member to an address off the staff site (board S13)', async () => {
+    window.sessionStorage.setItem('staff-sign-in-return', '//elsewhere.example/staff');
+    const { client } = fakeClient({ isSignedIn: true, isStaff: true });
+    expect(await settleSocialReturn(client, plainReturn)).toEqual({ kind: 'go', to: '/staff' });
+  });
+
+  it('refuses a member account on the staff sign-in page and signs it out (board S13)', async () => {
+    const { client, called } = fakeClient({ isSignedIn: true, cancelErrorCode: '23514' });
+    expect(await settleSocialReturn(client, { ...plainReturn, mode: 'staff' })).toEqual({
+      kind: 'go',
+      to: '/staff/sign-in?account=not-staff',
+    });
+    expect(called).toEqual(['finish_staff_sign_in', 'cancel_social_sign_up']);
+  });
 });
