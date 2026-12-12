@@ -15241,6 +15241,7 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "pro_until" timestamp with time zone,
     "pro_reason" "text",
     "birth_date" "date",
+    "shows_in_writing_now" boolean,
     CONSTRAINT "profiles_avatar_recipe_shape" CHECK ("public"."avatar_recipe_valid"("avatar_recipe")),
     CONSTRAINT "profiles_bio_length" CHECK (("char_length"("bio") <= 300)),
     CONSTRAINT "profiles_birth_date_is_plausible" CHECK (("birth_date" >= '1900-01-01'::"date")),
@@ -15488,6 +15489,10 @@ COMMENT ON COLUMN "public"."profiles"."pro_reason" IS 'Why the member has Pro: i
 
 
 COMMENT ON COLUMN "public"."profiles"."birth_date" IS 'The full date of birth (DOB-1; Robert, 9 Dec 2026). Null only for members who joined with a year and haven''t given the date yet. Read only by the member (profiles_select_own); staff change it through admin_set_birth_date().';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."shows_in_writing_now" IS 'Show me in Writing right now (HERO-2): null until chosen, which counts as on for adults; never shown under 18. Private to the member.';
 
 
 
@@ -41198,7 +41203,9 @@ CREATE OR REPLACE FUNCTION "public"."my_privacy_settings"() RETURNS "jsonb"
     -- MUST-1b: whether the browser asks "Post anyway?" before sending what looks like contact details.
     'checks_personal_details', public.checks_personal_details_of(profiles),
     -- S1-E15-06: "Suggestions from my reading".
-    'suggests_from_reading', coalesce(public.suggests_from_reading_of(profiles.id), false))
+    'suggests_from_reading', coalesce(public.suggests_from_reading_of(profiles.id), false),
+    -- HERO-2: "Show me in Writing right now" (false under 18, where it isn't offered).
+    'shows_in_writing_now', coalesce(public.shows_in_writing_now_of(profiles.id), false))
   from public.profiles where profiles.id = public.require_live_profile();
 $$;
 
@@ -41206,7 +41213,7 @@ $$;
 ALTER FUNCTION "public"."my_privacy_settings"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."my_privacy_settings"() IS 'The signed-in member''s privacy settings, with Suggest me, the parent''s separate yes, the reading level switch, the personal details heads-up and Suggestions from my reading (S1-E13-01, S1-E5-11, S1-E2-03b, G7a, MUST-1b, S1-E15-06).';
+COMMENT ON FUNCTION "public"."my_privacy_settings"() IS 'The signed-in member''s privacy settings, with Suggest me, the parent''s separate yes, the reading level switch, the personal details heads-up, Suggestions from my reading and Show me in Writing right now (S1-E13-01, S1-E5-11, S1-E2-03b, G7a, MUST-1b, S1-E15-06, HERO-2).';
 
 
 
@@ -58276,6 +58283,22 @@ COMMENT ON FUNCTION "public"."set_series_on_reader_page"("series_slug" "text", "
 
 
 
+CREATE OR REPLACE FUNCTION "public"."set_shows_in_writing_now"("should_show" boolean) RETURNS "void"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  update public.profiles set shows_in_writing_now = coalesce(should_show, false), updated_at = now()
+  where profiles.id = public.require_live_profile();
+$$;
+
+
+ALTER FUNCTION "public"."set_shows_in_writing_now"("should_show" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_shows_in_writing_now"("should_show" boolean) IS 'The signed-in member turns Show me in Writing right now on or off (HERO-2).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."set_shows_online_status"("should_show" boolean) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -59107,6 +59130,22 @@ ALTER FUNCTION "public"."shown_count"("total" numeric) OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."shown_count"("total" numeric) IS 'Internal: a total, or null when it comes from fewer than 5 (S1-E3-07).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."shows_in_writing_now_of"("person_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.age_band_of(profiles.id) = '18_plus' and coalesce(profiles.shows_in_writing_now, true)
+  from public.profiles where profiles.id = person_id;
+$$;
+
+
+ALTER FUNCTION "public"."shows_in_writing_now_of"("person_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."shows_in_writing_now_of"("person_id" "uuid") IS 'Internal: whether the member''s face may show in Writing right now: adults only, on until they turn it off (HERO-2).';
 
 
 
@@ -70873,6 +70912,60 @@ COMMENT ON FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_
 
 
 
+CREATE OR REPLACE FUNCTION "public"."writing_right_now"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with
+  -- Step 1: members with a chapter draft saved in the last 15 minutes, latest save each. Staff,
+  -- the classics account and suspended or banned members never count.
+  recent as (
+    select chapters.user_id, max(chapters.draft_saved_at) as saved_at
+    from public.chapters
+    where chapters.deleted_at is null
+      and chapters.draft_saved_at >= now() - interval '15 minutes'
+      and (select feature_flags.is_enabled from public.feature_flags
+           where feature_flags.key = 'writing_now_row')
+    group by chapters.user_id
+  ),
+  writers as (
+    select recent.user_id, recent.saved_at
+    from recent
+    join public.profiles on profiles.id = recent.user_id and profiles.deleted_at is null
+    where not public.is_staff_account(recent.user_id)
+      and not public.is_classics_account(recent.user_id)
+      and (public.active_sanction(recent.user_id, 'suspension')).id is null
+      and (public.active_sanction(recent.user_id, 'ban')).id is null
+  ),
+  -- Step 2: the faces: adults with a profile open to everyone and the switch on, never between
+  -- people who block each other.
+  faces as (
+    select profiles.handle, coalesce(nullif(btrim(profiles.pen_name), ''), profiles.handle) as display_name,
+      writers.saved_at
+    from writers
+    join public.profiles on profiles.id = writers.user_id
+    where public.profile_is_searchable(writers.user_id)
+      and public.shows_in_writing_now_of(writers.user_id)
+      and not public.is_blocked_with(writers.user_id)
+    order by writers.saved_at desc, profiles.handle
+    limit 6
+  )
+  select jsonb_build_object(
+    'count', (select count(*) from writers),
+    'faces', coalesce((select jsonb_agg(jsonb_build_object('handle', faces.handle,
+                                                           'display_name', faces.display_name)
+                                        order by faces.saved_at desc, faces.handle)
+                       from faces), '[]'::jsonb));
+$$;
+
+
+ALTER FUNCTION "public"."writing_right_now"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writing_right_now"() IS 'The landing''s faces strip: how many members saved a draft in the last 15 minutes and up to six adult faces who allow it; nothing while writing_now_row is off (HERO-2).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."writing_run_length"("written" "date"[], "last_day" "date") RETURNS integer
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -77149,6 +77242,10 @@ CREATE INDEX "chapter_scenes_story_id_idx" ON "public"."chapter_scenes" USING "b
 
 
 CREATE INDEX "chapter_scenes_user_id_fk_idx" ON "public"."chapter_scenes" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "chapters_draft_saved_at_index" ON "public"."chapters" USING "btree" ("draft_saved_at") WHERE (("deleted_at" IS NULL) AND ("draft_saved_at" IS NOT NULL));
 
 
 
@@ -92279,6 +92376,11 @@ GRANT ALL ON FUNCTION "public"."set_series_on_reader_page"("series_slug" "text",
 
 
 
+REVOKE ALL ON FUNCTION "public"."set_shows_in_writing_now"("should_show" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_shows_in_writing_now"("should_show" boolean) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."set_shows_online_status"("should_show" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_shows_online_status"("should_show" boolean) TO "authenticated";
 
@@ -92388,6 +92490,10 @@ REVOKE ALL ON FUNCTION "public"."show_passed_avatar"("picture" "public"."picture
 
 
 REVOKE ALL ON FUNCTION "public"."shown_count"("total" numeric) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."shows_in_writing_now_of"("person_id" "uuid") FROM PUBLIC;
 
 
 
@@ -93894,6 +94000,12 @@ GRANT ALL ON FUNCTION "public"."writers_to_follow_now"() TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."writing_right_now"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."writing_right_now"() TO "anon";
+GRANT ALL ON FUNCTION "public"."writing_right_now"() TO "authenticated";
 
 
 
