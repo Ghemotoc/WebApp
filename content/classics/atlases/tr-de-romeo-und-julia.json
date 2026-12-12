@@ -1,0 +1,581 @@
+{
+  "id": "tr-de-romeo-und-julia",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Romeo",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Romeo Montague",
+        "origin": "Verona",
+        "occupation": "Einziger Sohn des Hauses Montague",
+        "personality": "Leidenschaftlich, ungestüm und romantisch; zu Beginn des Stücks schwermütig aus Liebe zu Rosalinde.",
+        "key_lines": "\"Doch still, was schimmert durch das Fenster dort? / Es ist der Ost, und Julia die Sonne!\"; \"Weh mir, ich Narr des Glücks!\""
+      }
+    },
+    {
+      "name": "Julia",
+      "role": "protagonist",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Julia Capulet",
+        "origin": "Verona",
+        "age_or_born": "Noch nicht ganz vierzehn",
+        "occupation": "Einzige Tochter des Hauses Capulet",
+        "personality": "Klarsichtig, mutig und praktischer als Romeo; sie wird schnell erwachsen.",
+        "key_lines": "\"O Romeo! warum denn Romeo?\"; \"Was ist ein Name? Was uns Rose heißt, / Wie es auch hieße, würde lieblich duften\""
+      }
+    },
+    {
+      "name": "Mercutio",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Romeos Freund, Verwandter des Prinzen",
+        "personality": "Glänzend, rastlos und derb, nie um einen Witz verlegen.",
+        "key_lines": "\"Hol' der Henker eure beiden Häuser!\""
+      }
+    },
+    {
+      "name": "Benvolio",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Romeos Vetter und Freund",
+        "personality": "Ein Friedensstifter, der die Kämpfe beenden will."
+      }
+    },
+    {
+      "name": "Tybalt",
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Julias Vetter",
+        "personality": "Stolz, hitzig und schnell mit dem Degen; er hasst alle Montagues."
+      }
+    },
+    {
+      "name": "Die Wärterin",
+      "speaker": [
+        "Wärterin"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Juliens Amme",
+        "occupation": "Julias Amme seit ihrer Kindheit",
+        "personality": "Warmherzig, weitschweifig und derb; Julias Botin."
+      }
+    },
+    {
+      "name": "Bruder Lorenzo",
+      "speaker": [
+        "Lorenzo"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Franziskaner, Romeos Beichtvater",
+        "personality": "Gütig, kräuterkundig und voller Hoffnung, dass eine Heirat die Fehde beenden könnte."
+      }
+    },
+    {
+      "name": "Capulet",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Haupt des Hauses Capulet",
+        "personality": "Gastfreundlich und jovial, aber tyrannisch, wenn man ihm widerspricht."
+      }
+    },
+    {
+      "name": "Gräfin Capulet",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Julias Mutter"
+      }
+    },
+    {
+      "name": "Montague",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Haupt des Hauses Montague"
+      }
+    },
+    {
+      "name": "Gräfin Montague",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Romeos Mutter"
+      }
+    },
+    {
+      "name": "Paris",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Graf Paris",
+        "occupation": "Ein junger Edelmann, Verwandter des Prinzen",
+        "wants": "Julia heiraten."
+      }
+    },
+    {
+      "name": "Prinz Escalus",
+      "speaker": [
+        "Prinz"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Prinz von Verona"
+      }
+    },
+    {
+      "name": "Balthasar",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Romeos Diener"
+      }
+    },
+    {
+      "name": "Peter",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Diener der Wärterin"
+      }
+    },
+    {
+      "name": "Simson",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Bedienter der Capulets"
+      }
+    },
+    {
+      "name": "Gregorio",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Bedienter der Capulets"
+      }
+    },
+    {
+      "name": "Abraham",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Bedienter der Montagues"
+      }
+    },
+    {
+      "name": "Bruder Marcus",
+      "speaker": [
+        "Marcus"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Franziskaner"
+      }
+    },
+    {
+      "name": "Der Apotheker",
+      "speaker": [
+        "Apotheker"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein armer Apotheker in Mantua"
+      }
+    },
+    {
+      "name": "Rosalinde",
+      "role": "mentioned",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Capulets Nichte",
+        "backstory": "Die Frau, nach der Romeo sich zu Beginn des Stücks verzehrt; sie tritt nie auf."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Montague",
+      "to": "Romeo",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Gräfin Montague",
+      "to": "Romeo",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Montague",
+      "to": "Gräfin Montague",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Capulet",
+      "to": "Julia",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Gräfin Capulet",
+      "to": "Julia",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Capulet",
+      "to": "Gräfin Capulet",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Benvolio",
+      "to": "Romeo",
+      "kind": "cousin_of",
+      "cousin_degree": 1,
+      "cousin_removed": 0,
+      "note": "Montagues Neffe."
+    },
+    {
+      "from": "Tybalt",
+      "to": "Julia",
+      "kind": "cousin_of",
+      "cousin_degree": 1,
+      "cousin_removed": 0,
+      "note": "Neffe der Gräfin Capulet."
+    },
+    {
+      "from": "Mercutio",
+      "to": "Romeo",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Benvolio",
+      "to": "Mercutio",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Mercutio",
+      "to": "Prinz Escalus",
+      "kind": "custom",
+      "custom_label": "verwandt mit",
+      "reverse_label": "verwandt mit"
+    },
+    {
+      "from": "Paris",
+      "to": "Prinz Escalus",
+      "kind": "custom",
+      "custom_label": "verwandt mit",
+      "reverse_label": "verwandt mit"
+    },
+    {
+      "from": "Die Wärterin",
+      "to": "Julia",
+      "kind": "custom",
+      "custom_label": "stillte und erzog",
+      "reverse_label": "erzogen von"
+    },
+    {
+      "from": "Die Wärterin",
+      "to": "Capulet",
+      "kind": "works_for"
+    },
+    {
+      "from": "Peter",
+      "to": "Die Wärterin",
+      "kind": "works_for"
+    },
+    {
+      "from": "Simson",
+      "to": "Capulet",
+      "kind": "works_for"
+    },
+    {
+      "from": "Gregorio",
+      "to": "Capulet",
+      "kind": "works_for"
+    },
+    {
+      "from": "Abraham",
+      "to": "Montague",
+      "kind": "works_for"
+    },
+    {
+      "from": "Balthasar",
+      "to": "Romeo",
+      "kind": "works_for"
+    },
+    {
+      "from": "Bruder Lorenzo",
+      "to": "Romeo",
+      "kind": "mentors"
+    },
+    {
+      "from": "Romeo",
+      "to": "Rosalinde",
+      "kind": "loves",
+      "note": "Bis er Julia sieht."
+    },
+    {
+      "from": "Montague",
+      "to": "Capulet",
+      "kind": "enemy_of",
+      "note": "Ein alter Groll zwischen beiden Häusern."
+    },
+    {
+      "from": "Tybalt",
+      "to": "Romeo",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Paris",
+      "to": "Julia",
+      "kind": "loves",
+      "note": "Hält bei Capulet um ihre Hand an."
+    },
+    {
+      "from": "Romeo",
+      "to": "Julia",
+      "kind": "loves",
+      "from_chapter": "Erster Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Romeo",
+      "to": "Julia",
+      "kind": "partner_of",
+      "note": "Heimlich von Bruder Lorenzo getraut.",
+      "from_chapter": "Zweiter Aufzug, Sechste Szene"
+    },
+    {
+      "from": "Tybalt",
+      "to": "Mercutio",
+      "kind": "killed",
+      "note": "Unter Romeos Arm hindurch, als Romeo sie trennen will.",
+      "from_chapter": "Dritter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Romeo",
+      "to": "Tybalt",
+      "kind": "killed",
+      "note": "Aus Rache für Mercutio.",
+      "from_chapter": "Dritter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Romeo",
+      "to": "Paris",
+      "kind": "killed",
+      "note": "Am Grabmal der Capulets.",
+      "from_chapter": "Fünfter Aufzug, Dritte Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "In Verona liegen zwei edle Familien seit Generationen in Fehde. Ihre Kinder Romeo und Julia lernen sich auf einem Fest kennen, verlieben sich und heiraten heimlich, und binnen weniger Tage führen ein Straßenkampf, eine Verbannung und ein verzweifelter Plan zu ihrem Tod, der endlich die Fehde beendet."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Verona",
+          "body": "Eine Stadt in Norditalien, in deren heißen Sommerstraßen es schnell zu Raufereien zwischen den Häusern Montague und Capulet kommt. Der Prinz hat erklärt, der nächste Kampf werde Leben kosten.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Mantua",
+          "body": "Eine nahe Stadt, in die Romeo verbannt wird.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Das Grabmal der Capulets",
+          "body": "Die Familiengruft, in der die Toten der Capulets liegen, auch Tybalt.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Zeit",
+          "body": "Die Geschichte eilt dahin: Von der Rauferei am Sonntagmorgen bis zum Tod der Liebenden vergehen etwa vier Tage.",
+          "tags": [
+            "Zeit"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Liebe",
+          "body": "Von Romeos Schmachten nach Rosalinde bis zur plötzlichen, völligen Liebe der Fensterszene zeigt das Stück die Liebe als Glück und als Gefahr."
+        },
+        {
+          "title": "Hass und Fehde",
+          "body": "Niemand weiß mehr, wie der Streit begann, doch er bestimmt jede Entscheidung der jungen Leute."
+        },
+        {
+          "title": "Schicksal und Eile",
+          "body": "Die Liebenden sind vom Unstern verfolgt, und doch geht alles durch Hast und Pech schief: ein verspäteter Brief, ein paar Minuten zu früh."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Die italienischen Dichter Luigi da Porto und Matteo Bandello erzählten die Geschichte, und sie erreichte Shakespeare über Arthur Brookes langes englisches Gedicht The Tragicall Historye of Romeus and Juliet (1562). Das Stück wurde 1597 zuerst gedruckt. Die deutsche Übersetzung stammt von August Wilhelm Schlegel (1797); sie lässt den Prolog des Chors weg."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Eine Rauferei auf der Straße",
+      "from_chapter": "",
+      "description": "Bediente der beiden Häuser beginnen einen Kampf, in den Benvolio, Tybalt und die Häupter beider Familien hineingezogen werden. Der Prinz droht für die nächste Rauferei mit dem Tod. Benvolio findet Romeo liebeskrank nach Rosalinde."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Eine Einladung",
+      "description": "Paris bittet Capulet um Julias Hand, und Capulet lädt ihn für den Abend zu einem Fest ein. Romeo und Benvolio erfahren von dem Fest und beschließen hinzugehen, damit Romeo Rosalinde sehen kann."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Julia hört von Paris",
+      "description": "Gräfin Capulet und die Wärterin sagen Julia, dass Paris sie heiraten will, und bitten sie, ihn sich auf dem Fest anzusehen."
+    },
+    {
+      "chapter": "Erster Aufzug, Vierte Szene",
+      "title": "Frau Mab",
+      "description": "Auf dem Weg zum Fest, maskiert, erzählt Romeo von einem unheilvollen Traum, und Mercutio spinnt eine fantastische Rede über Frau Mab, die Fee, die Träume bringt."
+    },
+    {
+      "chapter": "Erster Aufzug, Fünfte Szene",
+      "title": "Das Fest",
+      "description": "Romeo sieht Julia und verliebt sich sofort. Tybalt erkennt ihn und will kämpfen, wird aber von Capulet zurückgehalten. Romeo und Julia sprechen und küssen sich, und erst danach erfährt jeder, wer der andere ist."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Über die Mauer",
+      "description": "Romeo entwischt seinen Freunden und klettert in den Garten der Capulets, während Mercutio ihn verspottet."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Am Fenster",
+      "description": "Aus dem Garten hört Romeo, wie Julia an ihrem Fenster ihre Liebe zu ihm ausspricht. Sie tauschen Schwüre und verabreden die Heirat; morgen will sie zu ihm schicken."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Der Mönch willigt ein",
+      "description": "Im Morgengrauen staunt Bruder Lorenzo, wie schnell Romeo Rosalinde vergessen hat, willigt aber ein, ihn mit Julia zu trauen, in der Hoffnung, die Fehde zu beenden."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Vierte Szene",
+      "title": "Der Auftrag der Wärterin",
+      "description": "Mercutio und Benvolio hören, dass Tybalt Romeo herausgefordert hat. Die Wärterin sucht Romeo, und er sagt ihr, Julia solle am Nachmittag zur Zelle des Mönchs kommen, um getraut zu werden."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Fünfte Szene",
+      "title": "Julia wartet",
+      "description": "Julia wartet ungeduldig auf die Wärterin, die sie neckt, bevor sie die Nachricht überbringt."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Sechste Szene",
+      "title": "Die Trauung",
+      "description": "Romeo und Julia treffen sich in Bruder Lorenzos Zelle, um getraut zu werden."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Zwei Tote",
+      "description": "Tybalt fordert Romeo heraus, der seinen neuen Verwandten nicht bekämpfen will. Mercutio ficht an seiner Stelle und wird unter Romeos Arm hindurch getötet. Romeo tötet Tybalt und flieht. Der Prinz verbannt ihn."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Julia hört die Nachricht",
+      "description": "Julia sehnt sich nach der Nacht und nach Romeo. Die Wärterin bringt die Nachricht von Tybalts Tod und Romeos Verbannung. Julia schickt sie, Romeo für eine gemeinsame Nacht zu holen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Verbannt",
+      "description": "In der Zelle des Mönchs verzweifelt Romeo an seiner Verbannung und will sich erstechen. Der Mönch bringt ihn zur Vernunft: Er soll heute Nacht zu Julia gehen und im Morgengrauen nach Mantua aufbrechen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Vierte Szene",
+      "title": "Die Hochzeit wird festgesetzt",
+      "description": "Capulet beschließt, dass Julia am Donnerstag Paris heiraten soll."
+    },
+    {
+      "chapter": "Dritter Aufzug, Fünfte Szene",
+      "title": "Morgen und Widerstand",
+      "description": "Romeo verlässt Julia bei Tagesanbruch. Ihre Eltern sagen ihr, sie werde Paris heiraten; als sie sich weigert, droht ihr Vater, sie hinauszuwerfen. Die Wärterin rät ihr, Paris zu heiraten, und Julia beschließt, zum Mönch zu gehen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Der Trank des Mönchs",
+      "description": "In der Zelle des Mönchs trifft Julia auf Paris und droht dann, sich zu töten. Der Mönch gibt ihr einen Trank, der sie zwei Tage lang wie tot erscheinen lässt, und verspricht, nach Romeo zu schicken."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Julia stellt sich einverstanden",
+      "description": "Julia sagt ihrem Vater, sie werde Paris heiraten, und der glückliche Capulet verlegt die Hochzeit auf Mittwoch vor."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Der Trank",
+      "description": "Allein stellt sich Julia ihrer Angst, in der Gruft zu erwachen, und trinkt dann den Trank."
+    },
+    {
+      "chapter": "Vierter Aufzug, Vierte Szene",
+      "title": "Hochzeitsvorbereitungen",
+      "description": "Das Haus Capulet ist die ganze Nacht mit den Vorbereitungen für die Hochzeit beschäftigt."
+    },
+    {
+      "chapter": "Vierter Aufzug, Fünfte Szene",
+      "title": "Julia wird gefunden",
+      "description": "Die Wärterin findet Julia scheinbar tot. Die Hochzeit wird zum Begräbnis."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Nachricht in Mantua",
+      "description": "Balthasar sagt Romeo, Julia sei tot. Romeo kauft einem armen Apotheker Gift ab und bricht nach Verona auf."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Der Brief, der nie ankam",
+      "description": "Bruder Marcus sagt Bruder Lorenzo, er habe den Brief an Romeo nicht überbringen können. Lorenzo eilt zur Gruft."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Dritte Szene",
+      "title": "Die Gruft",
+      "description": "An der Gruft tötet Romeo Paris und trinkt dann neben Julia das Gift. Sie erwacht, findet ihn tot und ersticht sich mit seinem Dolch. Die Familien kommen zusammen; der Mönch erzählt die Geschichte, und Montague und Capulet versöhnen sich über den Leichen ihrer Kinder."
+    }
+  ],
+  "title": "Romeo und Julia",
+  "author": "William Shakespeare"
+}

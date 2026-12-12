@@ -1,0 +1,451 @@
+{
+  "id": "tr-de-ein-sommernachtstraum",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Theseus",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Herzog von Athen",
+        "personality": "Vernünftig, gutmütig und skeptisch gegenüber den Grillen der Verliebten und Dichter."
+      }
+    },
+    {
+      "name": "Hippolyta",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Königin der Amazonen",
+        "backstory": "Von Theseus im Kampf besiegt, soll sie ihn nun heiraten."
+      }
+    },
+    {
+      "name": "Hermia",
+      "role": "protagonist",
+      "gender": "she",
+      "sheet": {
+        "origin": "Athen",
+        "appearance": "Klein und dunkel",
+        "personality": "Lebhaft und entschlossen; sie will den Mann nicht heiraten, den ihr Vater wählt.",
+        "wants": "Lysander heiraten."
+      }
+    },
+    {
+      "name": "Lysander",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "origin": "Athen",
+        "personality": "Ein romantischer junger Mann.",
+        "key_lines": "\"Rann nie der Strom der treuen Liebe sanft\""
+      }
+    },
+    {
+      "name": "Helena",
+      "role": "protagonist",
+      "gender": "she",
+      "sheet": {
+        "origin": "Athen",
+        "appearance": "Groß und blond",
+        "personality": "Treu und voller Selbstzweifel; sie liebt Demetrius, der sie für Hermia verlassen hat.",
+        "key_lines": "\"sie sieht mit dem Gemüt, nicht mit den Augen\""
+      }
+    },
+    {
+      "name": "Demetrius",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "origin": "Athen",
+        "personality": "Starrköpfig; einst mit Helena verlobt, will er nun Hermia."
+      }
+    },
+    {
+      "name": "Egeus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Hermias Vater",
+        "wants": "Hermia zwingen, Demetrius zu heiraten."
+      }
+    },
+    {
+      "name": "Philostrat",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Aufseher der Lustbarkeiten am Hof des Theseus"
+      }
+    },
+    {
+      "name": "Oberon",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "species": "Elfe",
+        "occupation": "König der Elfen",
+        "personality": "Stolz und schelmisch, aber den Liebenden wohlgesinnt."
+      }
+    },
+    {
+      "name": "Titania",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "species": "Elfe",
+        "occupation": "Königin der Elfen",
+        "backstory": "Sie hat sich mit Oberon um einen kleinen indischen Knaben gestritten, den sie aufzieht."
+      }
+    },
+    {
+      "name": "Droll",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Der Kobold (im Englischen Puck oder Robin Goodfellow)",
+        "species": "Elfe, ein Kobold",
+        "occupation": "Oberons Spaßmacher und Bote",
+        "personality": "Ein lustiger Schalk.",
+        "key_lines": "\"Oh, die tollen Sterblichen!\""
+      }
+    },
+    {
+      "name": "Zettel",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Weber; spielt den Pyramus",
+        "personality": "Grenzenlos selbstbewusst und begierig, jede Rolle zu spielen.",
+        "key_lines": "\"Ich habe ein äußerst rares Gesicht gehabt.\""
+      }
+    },
+    {
+      "name": "Squenz",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Zimmermann; Verfasser und Spielleiter des Stücks der Handwerker"
+      }
+    },
+    {
+      "name": "Flaut",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Bälgenflicker; spielt die Thisbe"
+      }
+    },
+    {
+      "name": "Schnauz",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Kesselflicker; spielt die Wand"
+      }
+    },
+    {
+      "name": "Schnock",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Schreiner; spielt den Löwen"
+      }
+    },
+    {
+      "name": "Schlucker",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Schneider; spielt den Mondschein"
+      }
+    },
+    {
+      "name": "Bohnenblüte",
+      "role": "minor",
+      "gender": "they",
+      "sheet": {
+        "species": "Elfe",
+        "occupation": "Im Gefolge Titanias"
+      }
+    },
+    {
+      "name": "Spinnweb",
+      "role": "minor",
+      "gender": "they",
+      "sheet": {
+        "species": "Elfe",
+        "occupation": "Im Gefolge Titanias"
+      }
+    },
+    {
+      "name": "Motte",
+      "role": "mentioned",
+      "gender": "they",
+      "sheet": {
+        "species": "Elfe",
+        "occupation": "Im Gefolge Titanias"
+      }
+    },
+    {
+      "name": "Senfsamen",
+      "role": "minor",
+      "gender": "they",
+      "sheet": {
+        "species": "Elfe",
+        "occupation": "Im Gefolge Titanias"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Theseus",
+      "to": "Hippolyta",
+      "kind": "partner_of",
+      "note": "Zu Beginn des Stücks sind es noch vier Tage bis zu ihrer Hochzeit."
+    },
+    {
+      "from": "Oberon",
+      "to": "Titania",
+      "kind": "partner_of",
+      "note": "König und Königin der Elfen, im Streit."
+    },
+    {
+      "from": "Egeus",
+      "to": "Hermia",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Hermia",
+      "to": "Lysander",
+      "kind": "loves"
+    },
+    {
+      "from": "Lysander",
+      "to": "Hermia",
+      "kind": "loves"
+    },
+    {
+      "from": "Helena",
+      "to": "Demetrius",
+      "kind": "loves"
+    },
+    {
+      "from": "Demetrius",
+      "to": "Hermia",
+      "kind": "loves",
+      "note": "Der Mann, den Egeus für sie ausgesucht hat."
+    },
+    {
+      "from": "Hermia",
+      "to": "Helena",
+      "kind": "friend_of",
+      "note": "Freundinnen seit der Kindheit."
+    },
+    {
+      "from": "Droll",
+      "to": "Oberon",
+      "kind": "works_for"
+    },
+    {
+      "from": "Philostrat",
+      "to": "Theseus",
+      "kind": "works_for"
+    },
+    {
+      "from": "Bohnenblüte",
+      "to": "Titania",
+      "kind": "works_for"
+    },
+    {
+      "from": "Spinnweb",
+      "to": "Titania",
+      "kind": "works_for"
+    },
+    {
+      "from": "Motte",
+      "to": "Titania",
+      "kind": "works_for"
+    },
+    {
+      "from": "Senfsamen",
+      "to": "Titania",
+      "kind": "works_for"
+    },
+    {
+      "from": "Squenz",
+      "to": "Zettel",
+      "kind": "friend_of",
+      "note": "Handwerker, die gemeinsam ein Stück proben."
+    },
+    {
+      "from": "Zettel",
+      "to": "Flaut",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Schnauz",
+      "to": "Schnock",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Schlucker",
+      "to": "Squenz",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Titania",
+      "to": "Zettel",
+      "kind": "loves",
+      "note": "Unter dem Zauber des Liebessafts, während er einen Eselskopf trägt.",
+      "from_chapter": "Dritter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Lysander",
+      "to": "Helena",
+      "kind": "loves",
+      "note": "Unter dem Zauber, für eine Nacht.",
+      "from_chapter": "Zweiter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Demetrius",
+      "to": "Helena",
+      "kind": "partner_of",
+      "note": "Der Zauber bleibt auf ihm, und sie heiraten.",
+      "from_chapter": "Vierter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Lysander",
+      "to": "Hermia",
+      "kind": "partner_of",
+      "from_chapter": "Vierter Aufzug, Erste Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Am Vorabend der Hochzeit des Herzogs Theseus fliehen vier junge Liebende in einen Wald vor Athen, wo sich der Elfenkönig und die Elfenkönigin streiten und eine Gruppe von Handwerkern ein Stück probt. Ein schelmischer Elfe und eine Zauberblume stellen für eine Nacht alle Liebschaften auf den Kopf."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Athen",
+          "body": "Die Stadt des Herzogs, in der Gesetz und Väter herrschen: Nach athenischem Recht darf eine Tochter, die ihrem Vater nicht gehorcht, getötet oder ins Kloster geschickt werden.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Der Wald",
+          "body": "Ein Wald eine Meile vor der Stadt, nachts von Elfen beherrscht, wo sich die Liebenden verirren und die Handwerker proben.",
+          "tags": [
+            "Ort"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "magic",
+      "entries": [
+        {
+          "title": "Lieb' im Müßiggang",
+          "body": "Eine kleine westliche Blume, von Amors Pfeil getroffen. Ihr Saft, auf schlafende Augen geträufelt, lässt den Schläfer sich in das erste lebende Wesen verlieben, das er sieht. Ein anderes Kraut löst den Zauber.",
+          "tags": [
+            "Zauber"
+          ]
+        },
+        {
+          "title": "Die Elfen",
+          "body": "Winzige, mächtige Geister der Nacht. Der Streit zwischen Oberon und Titania hat die Jahreszeiten in Unordnung gebracht.",
+          "tags": [
+            "Zauber"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Liebe und ihr Wahnsinn",
+          "body": "„Verliebte und Verrückte / Sind beide von so brausendem Gehirn“: Die Liebe ist im Stück plötzlich, blind und wankelmütig."
+        },
+        {
+          "title": "Traum und Theater",
+          "body": "Die Nacht im Wald kommt denen, die sie erlebt haben, wie ein Traum vor, und das unbeholfene Stück der Handwerker hält dem Theater selbst einen Spiegel vor."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Shakespeare mischte eigene Erfindung mit Chaucers Erzählung des Ritters (Theseus und Hippolyta), Ovids Metamorphosen (Pyramus und Thisbe) und englischem Feenglauben. Das Stück entstand um 1595 und wurde 1600 zuerst gedruckt. Die deutsche Übersetzung stammt von August Wilhelm Schlegel."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Hermias Wahl",
+      "from_chapter": "",
+      "description": "Theseus und Hippolyta planen ihre Hochzeit. Egeus verlangt, dass seine Tochter Hermia Demetrius heiratet, obwohl sie Lysander liebt, und Theseus gibt ihr bis zum Hochzeitstag Zeit zu gehorchen. Hermia und Lysander planen, durch den Wald zu fliehen, und Helena beschließt, es Demetrius zu verraten."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Das Stück der Handwerker",
+      "description": "Squenz verteilt die Rollen in einem Stück von Pyramus und Thisbe für die Hochzeit des Herzogs. Zettel will alle Rollen spielen. Sie verabreden, im Wald zu proben."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Oberons Plan",
+      "description": "Oberon und Titania streiten sich um einen Wechselbalg. Oberon schickt Droll nach der Zauberblume, um Titania zu bestrafen. Als er sieht, wie grausam Demetrius Helena abweist, befiehlt er Droll, auch dem Athener die Augen zu salben."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Der falsche Athener",
+      "description": "Oberon träufelt den Saft auf die schlafende Titania. Droll hält Lysander für Demetrius und salbt ihn; Lysander erwacht, sieht Helena und verliebt sich in sie. Hermia erwacht allein."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Zettel verwandelt",
+      "description": "Droll setzt Zettel während der Probe einen Eselskopf auf, und seine Freunde fliehen. Titania erwacht, sieht ihn und verliebt sich."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Der Streit der Liebenden",
+      "description": "Oberon salbt Demetrius, der ebenfalls in Helena verliebt erwacht. Helena glaubt, beide Männer verspotten sie, und Hermia wendet sich gegen ihre Freundin. Oberon lässt Droll die jungen Männer im Nebel in die Irre führen, bis sie einschlafen, und träufelt Lysander das Gegenmittel auf die Augen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Erwachen",
+      "description": "Oberon, nun im Besitz des Wechselbalgs, befreit Titania vom Zauber, und sie versöhnen sich. Theseus findet auf der Jagd die vier Liebenden, nun glücklich gepaart, und überstimmt Egeus: Beide Paare sollen mit ihm heiraten. Zettel erwacht und staunt über sein äußerst rares Gesicht."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Zettel kehrt zurück",
+      "description": "Die Handwerker verzweifeln ohne Zettel, bis er mit der Nachricht hereinplatzt, dass ihr Stück ausgewählt ist."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Pyramus und Thisbe",
+      "description": "Nach den drei Hochzeiten spielen die Handwerker ihr Stück zum Vergnügen und Spott des Hofes. Um Mitternacht segnen die Elfen das Haus, und Droll bittet die Zuschauer, alles für einen Traum zu halten."
+    }
+  ],
+  "title": "Ein Sommernachtstraum",
+  "author": "William Shakespeare"
+}
