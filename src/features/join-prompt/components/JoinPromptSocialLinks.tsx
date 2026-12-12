@@ -14,17 +14,19 @@ import { Link } from 'react-router';
 import appleLogo from '@/assets/brands/apple.svg';
 import googleLogo from '@/assets/brands/google.svg';
 import microsoftLogo from '@/assets/brands/microsoft.svg';
+import discordLogo from '@/assets/brands/discord.svg';
 import { OrDivider } from '@/features/auth/components/OrDivider';
 import { useSocialProviders } from '@/features/auth/hooks/useSocialProviders';
 import type { SocialProvider } from '@/features/auth/api/socialSignIn';
 
 import { useJoinPromptTranslation } from '../registerJoinPromptTranslations';
 
-/** The three tiles: each logo and its accessible name. */
+/** The tiles, in board order (A19; Discord since SOCIAL-2): logo and accessible name. */
 const tiles: { key: SocialProvider; logo: string; labelKey: string }[] = [
   { key: 'google', logo: googleLogo, labelKey: 'dialog.joinWithGoogle' },
   { key: 'apple', logo: appleLogo, labelKey: 'dialog.joinWithApple' },
   { key: 'azure', logo: microsoftLogo, labelKey: 'dialog.joinWithMicrosoft' },
+  { key: 'discord', logo: discordLogo, labelKey: 'dialog.joinWithDiscord' },
 ];
 
 /** What the tiles need. */
