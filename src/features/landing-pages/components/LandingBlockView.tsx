@@ -8,7 +8,8 @@
  * today": copy aimed at minors must not pressure them (story legal notes).
  * Part a2a: a Text block may carry a picture (LandingPicture), and Featured stories draws a
  * shelf of story cards (FeaturedStoriesBlock). Part a2b: Remind me (RemindMeBlock). The page
- * builder's blocks (S1-E11-34) are drawn by BuilderBlocks.
+ * builder's blocks (S1-E11-34) are drawn by BuilderBlocks. The Plans page's cards and table
+ * (PLANS-1, board A10b) are PlanCardsBlock and PlanTableBlock.
  * Who shows it: LandingPageView. What it calls: CmsMarkdown and the shared formatters.
  */
 import type { ReactNode } from 'react';
@@ -27,6 +28,8 @@ import { BuilderBlockView } from './BuilderBlocks';
 import { FeaturedStoriesBlock } from './FeaturedStoriesBlock';
 import { LandingPicture } from './LandingPicture';
 import { LandingQuestions } from './LandingQuestions';
+import { PlanCardsBlock } from './PlanCardsBlock';
+import { PlanTableBlock } from './PlanTableBlock';
 import { RemindMeBlock } from './RemindMeBlock';
 
 /** What a block needs: the block and the language the visitor reads. */
@@ -186,6 +189,9 @@ export function LandingBlockView(props: LandingBlockViewProps) {
   if (block.kind === 'rules') return <Rules block={block} language={language} />;
   if (block.kind === 'questions') return <LandingQuestions block={block} language={language} />;
   if (block.kind === 'hero') return null;
+  // The Plans page's blocks (PLANS-1, board A10b).
+  if (block.kind === 'plan_cards') return <PlanCardsBlock block={block} language={language} />;
+  if (block.kind === 'plan_table') return <PlanTableBlock block={block} language={language} />;
   // The page builder's blocks (S1-E11-34) live in BuilderBlocks.tsx.
   if (isBuilderKind(block.kind)) return <BuilderBlockView {...props} />;
   return <ExtrasOrTextBlock {...props} />;

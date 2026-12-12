@@ -10,6 +10,11 @@
   },
   "shell": {
     "skipToContent": "Sari la conținut",
+    "offerBanner": {
+      "label": "Ofertă",
+      "seePlans": "Vezi planurile",
+      "hide": "Ascunde anunțul"
+    },
     "pageTitle": "{{title}} · {{productName}}",
     "mainNavigation": "Principal",
     "footer": {

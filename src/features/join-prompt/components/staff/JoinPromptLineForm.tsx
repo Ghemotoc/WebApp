@@ -24,12 +24,15 @@ import {
   type JoinPromptPromotionDraft,
 } from '../../api/joinPromptAdmin';
 
+/** What the form hands back: the tab adds the place it edits (PLANS-1). */
+export type LineFormDraft = Omit<JoinPromptPromotionDraft, 'placement'>;
+
 /** What the form needs. */
 interface JoinPromptLineFormProps {
   /** The line being changed, or null for a new one. */
   editing: JoinPromptPromotion | null;
   isBusy: boolean;
-  onSave: (draft: JoinPromptPromotionDraft) => void;
+  onSave: (draft: LineFormDraft) => void;
   onCancel: () => void;
 }
 
@@ -64,10 +67,7 @@ function momentOf(value: DateTimeValue): Date | null {
  * @param onSave - called with the draft when the words are there
  * @returns the fields, their setters and submit
  */
-function useLineDraft(
-  editing: JoinPromptPromotion | null,
-  onSave: (draft: JoinPromptPromotionDraft) => void,
-) {
+function useLineDraft(editing: JoinPromptPromotion | null, onSave: (draft: LineFormDraft) => void) {
   const [languageCode, setLanguageCode] = useState(editing?.languageCode ?? 'en');
   const [words, setWords] = useState(editing?.words ?? '');
   const [showsFrom, setShowsFrom] = useState(fieldsFor(editing?.showsFrom ?? null));

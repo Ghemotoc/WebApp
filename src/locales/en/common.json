@@ -10,6 +10,11 @@
   },
   "shell": {
     "skipToContent": "Skip to content",
+    "offerBanner": {
+      "label": "Offer",
+      "seePlans": "See plans",
+      "hide": "Hide this notice"
+    },
     "pageTitle": "{{title}} · {{productName}}",
     "mainNavigation": "Main",
     "footer": {

@@ -11,6 +11,8 @@
 --   and a support worker read none, a visitor can't read the table, and nobody writes it directly;
 -- - only staff with the website area list, save and remove lines; each change is in the audit
 --   log; an unknown language, empty words or an end before the start are refused.
+-- Since PLANS-1 the table also holds the offer banner's lines (placement offer_banner), so the
+-- seeded lines are read by their placement.
 -- Personas: adult_writer (…01), admin (…09), support (…11). Rolled back.
 begin;
 
@@ -47,11 +49,13 @@ grant execute on all functions in schema pg_temp to anon, authenticated;
 /* ---------- 1. The seeded promotion ---------- */
 
 select is(
-  (select ends_at from public.join_prompt_promotions where language_code = 'en'),
+  (select ends_at from public.join_prompt_promotions
+   where language_code = 'en' and placement = 'join_prompt'),
   timestamp '2026-12-31 23:59:00' at time zone 'Europe/Stockholm',
   'the promotion of 2 Dec 2026 ends at 23:59 Stockholm time on 31 December');
 select is(
-  (select words from public.join_prompt_promotions where language_code = 'ro'),
+  (select words from public.join_prompt_promotions
+   where language_code = 'ro' and placement = 'join_prompt'),
   'Intră până pe 31 decembrie: Pro gratuit 12 luni.',
   'and has its Romanian line');
 

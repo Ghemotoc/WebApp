@@ -11,7 +11,7 @@
  * 2). Part a2a adds pictures in the Hero and Text blocks and the Featured stories block; Remind me
  * arrives in part a2b; the sponsor block waits for sponsor campaigns (bundle 14). The page builder
  * (S1-E11-34, CMS-2b) adds picture and text, cards, steps, a quote and a call to action, and the
- * menu's families.
+ * menu's families. PLANS-1 adds Plan cards and Plan table for the Plans page (board A10b).
  */
 import { z } from 'zod';
 
@@ -41,6 +41,9 @@ export const landingBlockKinds = [
   'steps',
   'quote',
   'call_to_action',
+  // PLANS-1 (board A10b): the plan cards and the plans side by side, for the Plans page.
+  'plan_cards',
+  'plan_table',
 ] as const;
 export type LandingBlockKind = (typeof landingBlockKinds)[number];
 
@@ -54,6 +57,7 @@ export const landingBlockFamilies = [
   { family: 'lists', kinds: ['cards', 'steps', 'questions'] },
   { family: 'contest', kinds: ['key_dates', 'who_can_enter', 'prize', 'how_to_enter', 'rules'] },
   { family: 'stories', kinds: ['featured'] },
+  { family: 'plans', kinds: ['plan_cards', 'plan_table'] },
   { family: 'ending', kinds: ['call_to_action', 'remind_me'] },
 ] as const satisfies readonly { family: string; kinds: readonly LandingBlockKind[] }[];
 export type LandingBlockFamily = (typeof landingBlockFamilies)[number]['family'];
@@ -134,6 +138,18 @@ export const landingFieldRules: Record<
     { field: 'heading', longest: 80, isRequired: true },
     { field: 'body', longest: 300, isRequired: false },
     { field: 'button_label', longest: 40, isRequired: true },
+  ],
+  // PLANS-1 (board A10b): one line per item; the format is in lib/planBlocks.ts and in the
+  // migration …_plans_page_and_offer_banner.sql, which checks it before publishing.
+  plan_cards: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'plans', longest: 3000, isRequired: true },
+  ],
+  plan_table: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'columns', longest: 400, isRequired: true },
+    { field: 'rows', longest: 8000, isRequired: true },
+    { field: 'note', longest: 300, isRequired: false },
   ],
 };
 

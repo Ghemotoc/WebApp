@@ -30,6 +30,9 @@
  * signed in, for the day's totals; it draws nothing.
  * The join prompt for visitors (board A19): LazyJoinPromptHost loads it only for a visitor who
  * isn't logged in, after the page.
+ * The offer banner (board A10c, PLANS-1): OfferBanner draws a slim lilac strip above the header
+ * for a visitor who isn't logged in, with the staff's offer line and "See plans"; never for a
+ * member.
  * Pictures (S1-E10-05): usePendingPictureRetry asks once per signed-in visit for the check of any
  * picture whose services were down when it was uploaded.
  * The account notices (Terms, the country question, username, age check, consent and sanctions)
@@ -77,6 +80,7 @@ import { OfflineBanner } from '@/features/offline/components/OfflineBanner';
 import { PresenceHeartbeat } from '@/features/privacy/components/PresenceHeartbeat';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { LazyJoinPromptHost } from '@/features/join-prompt/components/LazyJoinPromptHost';
+import { OfferBanner } from '@/features/join-prompt/components/OfferBanner';
 import { usePendingPictureRetry } from '@/features/pictures/hooks/usePictures';
 import { NoticeStrip } from '@/features/website/components/NoticeStrip';
 import { DesktopOnlyGate } from '@/features/trial/components/DesktopOnlyGate';
@@ -185,8 +189,7 @@ export function AppLayout() {
   // The server's title for the first page goes back to the site's name on the next (S1-E11-37).
   useServerHeadReset();
   // Check again any picture whose check couldn't run when it was uploaded (S1-E10-05).
-  const { userId } = useSession();
-  usePendingPictureRetry(userId);
+  usePendingPictureRetry(useSession().userId);
   // Whether the page draws its own narrow-screen bar (the reader's chapter bar, CALM-5).
   const [headerOwnership, setHeaderOwnership] = useState<PageHeaderOwnership>('none');
   // The story statement a story's page puts in the footer, or null (CALM-9s).
@@ -210,8 +213,9 @@ export function AppLayout() {
         >
           {t('shell.skipToContent')}
         </a>
-        {/* The approved emblem in the browser tab (BRAND-1b). */}
+        {/* The tab's emblem (BRAND-1b); the visitors' offer strip above the sticky header (A10c). */}
         <BrandTabIcon />
+        <OfferBanner />
         {header}
         {/* "You're offline" and "You're back online" (S1-E1-05). */}
         <OfflineBanner />

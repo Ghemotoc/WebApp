@@ -22,7 +22,9 @@
     "cards": "Carduri",
     "steps": "Pași",
     "quote": "Citat",
-    "call_to_action": "Îndemn"
+    "call_to_action": "Îndemn",
+    "plan_cards": "Carduri de planuri",
+    "plan_table": "Tabel de planuri"
   },
   "languages": {
     "ro": "Română",
@@ -145,7 +147,10 @@
       "search": "Căutare și distribuire",
       "kicker": "Rândul de deasupra titlului",
       "title_accent": "Titlul, al doilea rând (violet)",
-      "member_button_label": "Textul butonului pentru membri"
+      "member_button_label": "Textul butonului pentru membri",
+      "plans": "Carduri",
+      "columns": "Planuri (coloane)",
+      "rows": "Rânduri"
     },
     "problems": {
       "empty": "completează câmpul",
@@ -180,7 +185,10 @@
       "one_remind_me": "o pagină poate avea un singur bloc „Amintește-mi”",
       "remind_me_needs_dates": "un bloc „Amintește-mi” are nevoie de un bloc „Date importante” pe pagină",
       "picture_empty": "Adaugă o imagine.",
-      "wrong_number": "numărul de carduri sau pași nu e în limite ori diferă între limbi"
+      "wrong_number": "numărul de carduri sau pași nu e în limite ori diferă între limbi",
+      "bad_format": "rândurile nu urmează formatul din indicație",
+      "plans_unequal": "ambele limbi au nevoie de același număr de carduri",
+      "rows_unequal": "ambele limbi au nevoie de aceleași planuri și aceleași rânduri, în aceeași ordine"
     },
     "failures": {
       "take_down_before_show_from": "Data scoaterii trebuie să fie după data „Afișează de la”.",
@@ -252,7 +260,12 @@
       "hidden": "Ascunde pagina de motoarele de căutare",
       "hiddenHint": "Vizitatorii o pot deschide în continuare dintr-un link."
     },
-    "liveCount": "Arată în direct cuvintele scrise luna aceasta"
+    "liveCount": "Arată în direct cuvintele scrise luna aceasta",
+    "fieldHints": {
+      "plans": "Începe fiecare card cu „## Nume | Stare | Rând de început” (rândul de început e opțional), apoi câte un rând pentru fiecare element. Între 2 și 4 carduri; ultimul iese în evidență.",
+      "columns": "Câte un rând pentru fiecare plan: „Nume | Stare”. Între 2 și 4 planuri.",
+      "rows": "„# Grup” începe un grup. Fiecare alt rând este „Funcție | Beneficiu | câte o valoare pentru fiecare plan | indicație (opțional)”. ✓ desenează o bifă, ✗ un x gri; orice altceva apare ca text."
+    }
   },
   "picture": {
     "states": {
@@ -289,6 +302,7 @@
     "lists": "Liste",
     "contest": "Detaliile concursului",
     "stories": "Povești",
+    "plans": "Planuri",
     "ending": "Final"
   },
   "kindHints": {
@@ -306,7 +320,9 @@
     "rules": "Un scurt rezumat cu link la regulamentul complet.",
     "featured": "Până la 12 povești, alese de mână sau după etichetă.",
     "call_to_action": "Un titlu, un rând de text și un buton.",
-    "remind_me": "Cititorii pot cere o reamintire înainte să se închidă înscrierile."
+    "remind_me": "Cititorii pot cere o reamintire înainte să se închidă înscrierile.",
+    "plan_cards": "Între două și patru planuri, unul lângă altul, fiecare cu starea și o listă. Ultimul card iese în evidență.",
+    "plan_table": "Planurile, unul lângă altul: un rând pentru fiecare funcție, o coloană pentru fiecare plan, pe grupuri."
   },
   "adminPage": {
     "documentTitle": "Constructorul de pagini",
@@ -449,5 +465,11 @@
   },
   "questions": {
     "contact": "Orice altceva trimite la {{email}}."
+  },
+  "plans": {
+    "featureColumn": "Funcție",
+    "included": "Inclus",
+    "notIncluded": "Nu este inclus",
+    "tipLabel": "Despre {{feature}}"
   }
 }

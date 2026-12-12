@@ -1,10 +1,10 @@
 /**
  * useJoinPromptPromotions, useSaveJoinPromptPromotion and useRemoveJoinPromptPromotion: the data
- * behind Staff › Website › Join prompt (board A19).
+ * behind Staff › Website › Join prompt (board A19) and › Offer banner (board A10c, PLANS-1).
  *
  * Who calls them: components/staff/JoinPromptTab.tsx.
- * What they call: api/joinPromptAdmin.ts. After a change the staff list and the visitor's
- * prompt on this device are read again.
+ * What they call: api/joinPromptAdmin.ts. After a change the staff list, the visitor's prompt
+ * and the offer banner (PLANS-1) on this device are read again.
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -16,6 +16,8 @@ import {
   saveJoinPromptPromotion,
   type JoinPromptPromotionDraft,
 } from '../api/joinPromptAdmin';
+
+import { offerBannerKey } from './useOfferBanner';
 
 /** The staff tab's query key. */
 const promotionsKey = ['staff-join-prompt-promotions'] as const;
@@ -43,6 +45,8 @@ function useRefreshAfterChange() {
   return async () => {
     await queryClient.invalidateQueries({ queryKey: promotionsKey });
     await queryClient.invalidateQueries({ queryKey: ['join-prompt'] });
+    // PLANS-1: the same lines hold the offer banner above the top bar (board A10c).
+    await queryClient.invalidateQueries({ queryKey: offerBannerKey });
   };
 }
 

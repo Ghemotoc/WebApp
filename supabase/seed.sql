@@ -473,6 +473,11 @@ update public.feature_flags set is_enabled = false where key = 'member_tips';
 -- reading page a visitor opens, over pages the older end-to-end tests click through. The live
 -- switch is on (migration …101022); e2e/join-prompt.spec.ts switches it on for itself.
 update public.feature_flags set is_enabled = false where key = 'join_prompt';
+-- The offer banner above the top bar for visitors stays off locally and in CI too (board A10c,
+-- PLANS-1): it would push every visitor page down a line under the older end-to-end tests' looks
+-- and clicks. The live switch is on (migration …101116); e2e/plans-page.spec.ts switches it on
+-- for itself.
+update public.feature_flags set is_enabled = false where key = 'offer_banner';
 -- The switch-over's rules stay as they were locally and in CI (SWITCH-OVER): the live switches
 -- turn date_of_birth_rules on and adults_only off (migration …101047), but the seed personas and
 -- most tests make accounts with a year of birth only, which the date-of-birth rules would make
