@@ -15262,6 +15262,10 @@ export type Database = {
       check_chapter_embeds: { Args: { body: string; owner_id: string }; Returns: undefined };
       check_chapter_pictures: { Args: { body: string; owner_id: string }; Returns: undefined };
       check_chapter_text: { Args: { body: string }; Returns: string };
+      check_chapter_text_for_language: {
+        Args: { body: string; language_code: string };
+        Returns: string;
+      };
       check_character_texts: { Args: { allowed_keys: string[]; texts: Json }; Returns: undefined };
       check_class_certificate_result: {
         Args: {
@@ -18157,6 +18161,10 @@ export type Database = {
         Returns: string;
       };
       normalise_invite_code: { Args: { code: string }; Returns: string };
+      normalise_letters_for: {
+        Args: { input_text: string; language_code: string };
+        Returns: string;
+      };
       normalise_pen_name: { Args: { typed_name: string }; Returns: string };
       normalise_romanian_letters: { Args: { input_text: string }; Returns: string };
       normalise_tag: { Args: { tag_name: string }; Returns: string };
@@ -21362,6 +21370,7 @@ export type Database = {
         Returns: boolean;
       };
       username_skeleton: { Args: { name: string }; Returns: string };
+      uses_romanian_letters: { Args: { language_code: string }; Returns: boolean };
       verified_country_token: { Args: { max_age_seconds: number; token: string }; Returns: string };
       verified_signup_country: { Args: { token: string }; Returns: string };
       verified_signup_ips: {

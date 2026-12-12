@@ -48,7 +48,11 @@ declare
   classics_id uuid := public.classics_account_id();
   author_id uuid;
   saved_story_id uuid;
-  clean_title text := public.normalise_romanian_letters(btrim(work ->> 'title'));
+  -- CLASSICS-ALPHABET (Robert, 12 Dec 2026): the ş/ţ swap only for Romanian; other alphabets keep
+  -- their own letters, so the text stays a word-for-word copy of its source.
+  clean_title text := public.normalise_letters_for(btrim(work ->> 'title'), work ->> 'language');
+  -- The title as loads before CLASSICS-ALPHABET stored it, so those works are found and corrected.
+  old_title text := public.normalise_romanian_letters(btrim(work ->> 'title'));
   chapter jsonb;
   clean_body text;
   added integer := 0;
@@ -75,7 +79,7 @@ begin
     select stories.id into saved_story_id from public.stories
     join public.classic_works on classic_works.story_id = stories.id
     join public.classic_authors on classic_authors.id = stories.classic_author_id
-    where classic_authors.name = work ->> 'author' and stories.title = clean_title
+    where classic_authors.name = work ->> 'author' and stories.title in (clean_title, old_title)
       and stories.deleted_at is null and stories.edition_of_story_id is null;
     if saved_story_id is null then
       return clean_title || ': not loaded, nothing to withdraw';
@@ -97,8 +101,9 @@ begin
   -- Step 3: the story, found again by title and author when an earlier part already made it.
   select stories.id into saved_story_id from public.stories
   join public.classic_works on classic_works.story_id = stories.id
-  where stories.classic_author_id = author_id and stories.title = clean_title
-    and stories.deleted_at is null and stories.edition_of_story_id is null;
+  where stories.classic_author_id = author_id and stories.title in (clean_title, old_title)
+    and stories.deleted_at is null and stories.edition_of_story_id is null
+  order by (stories.title = clean_title) desc limit 1;
   -- The work's form: Plays exists from FORMS-1 (27 Nov 2026); a database without it yet files a
   -- play under Fiction, and the next run moves it.
   if not exists (select 1 from public.categories where categories.slug = work ->> 'category') then
@@ -109,11 +114,15 @@ begin
     'author_id', author_id, 'category_slug', work ->> 'category');
   if saved_story_id is not null and exists (select 1 from public.stories where stories.id = saved_story_id
        and (stories.blurb is distinct from details ->> 'blurb'
-            or stories.category_id is distinct from public.classic_story_category(details))) then
+            or stories.category_id is distinct from public.classic_story_category(details)
+            or stories.title is distinct from clean_title)) then
     -- Step 3a: a story already loaded keeps its settings; only a rewritten blurb and a new form
     -- (a play moved to Plays) are saved. The blurb is also the page's description for search
     -- engines and link previews (CALM-9s).
-    update public.stories set blurb = details ->> 'blurb', category_id = public.classic_story_category(details)
+    -- A title saved with the Romanian swap in another language gets its own letters back
+    -- (CLASSICS-ALPHABET); its address (slug) stays, so links keep working.
+    update public.stories set blurb = details ->> 'blurb', category_id = public.classic_story_category(details),
+      title = clean_title
     where stories.id = saved_story_id;
     insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
     values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
@@ -160,8 +169,8 @@ begin
     where chapters.story_id = saved_story_id
       and chapters.position = (chapter ->> 'position')::integer and chapters.deleted_at is null
       and chapters.kind <> coalesce(nullif(chapter ->> 'kind', ''), 'chapter');
-    clean_body := public.check_chapter_text(chapter ->> 'body');
-    clean_chapter_title := left(public.normalise_romanian_letters(btrim(chapter ->> 'title')), 120);
+    clean_body := public.check_chapter_text_for_language(chapter ->> 'body', work ->> 'language');
+    clean_chapter_title := left(public.normalise_letters_for(btrim(chapter ->> 'title'), work ->> 'language'), 120);
     select chapters.* into saved_chapter from public.chapters where chapters.story_id = saved_story_id
       and chapters.position = (chapter ->> 'position')::integer and chapters.deleted_at is null;
     if saved_chapter.id is not null then
@@ -210,7 +219,7 @@ begin
   if jsonb_array_length(coalesce(work -> 'missing_parts', '[]'::jsonb)) > 0 then
     insert into public.story_missing_parts (story_id, after_position, sequence, title)
     select saved_story_id, (part ->> 'after_position')::integer, (part ->> 'sequence')::integer,
-      left(public.normalise_romanian_letters(btrim(part ->> 'title')), 200)
+      left(public.normalise_letters_for(btrim(part ->> 'title'), work ->> 'language'), 200)
     from jsonb_array_elements(work -> 'missing_parts') as part
     on conflict (story_id, after_position, sequence) do update set title = excluded.title
     where story_missing_parts.title <> excluded.title;
