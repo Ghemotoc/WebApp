@@ -267,9 +267,9 @@ test.describe('onboarding (S1-E2-06)', () => {
     browser,
   }) => {
     const page = await openAs(browser, accounts.teen, '/setup');
-    await expect(page.getByText('Step 1 of 2')).toBeVisible();
+    await expect(page.getByText('Step 1 of 3')).toBeVisible();
     await page.getByRole('button', { name: 'Next' }).click();
-    await expect(page.getByText('Step 2 of 2')).toBeVisible();
+    await expect(page.getByText('Step 2 of 3')).toBeVisible();
     await page.getByRole('button', { name: 'Next' }).click();
 
     await expect(page.getByText('Step 3 of 3 · for under-18s')).toBeVisible();
