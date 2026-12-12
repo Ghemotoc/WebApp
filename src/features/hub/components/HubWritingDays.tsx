@@ -4,7 +4,7 @@
  * 18 an optional streak with two rest days").
  *
  * The heading with "Change target" (Settings › Reading › Writing days), the week
- * (WritingWeekBody: "3 of 4 writing days this week", the strip, "A missed day costs nothing.")
+ * (WritingWeekBody: "3 of 4 writing days this week", the strip, "Missed a day? Don’t beat yourself up…", canvas V81)
  * and, under a line, the writing month: "closes in 10 days", the bar and "6,240 of 15,000 words
  * · 42% of the goal". Staff switch the whole box off on Staff › Hub (flag writing_days). Only
  * the member sees any of it.

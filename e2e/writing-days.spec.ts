@@ -97,7 +97,7 @@ test.describe('writing days and milestones (NEWLOOK-3c)', () => {
       .filter({ hasText: 'zile de scris' });
     await expect(card.getByText('1 din 4 zile de scris')).toBeVisible();
     await expect(
-      card.getByText('Ținta vine din Setări. O zi ratată nu costă nimic.'),
+      card.getByText('Ai ratat o zi? Nu te învinovăți. Poți începe din nou azi.'),
     ).toBeVisible();
     await expect(card.getByRole('link', { name: 'Schimbă ținta' })).toHaveAttribute(
       'href',
