@@ -5,7 +5,8 @@
  * Every load picks three at random from the list's first page, and each cover is a link to its
  * story (Robert, 12 Dec 2026: "the Books there should also shuffle, but also they should be
  * clickable, so if people click on any of them, they are sent to that place"). Each cover draws
- * the title and the writer on its label (canvas V92), and each link is named by the story's title, so the screen reader hears where it goes. Uploaded pictures are
+ * the title and the writer on its label (canvas V92), and each link is named by the title and
+ * writer its label shows, so the screen reader hears where it goes. Uploaded pictures are
  * not drawn here; every cover is the drawn or automatic one (CALM-4), which needs no picture
  * check. Nothing shows while the list loads or holds no story.
  * Who uses it: LandingStoryParts and LandingStay. What it calls: useStoryShelf (the shared lists,
@@ -58,14 +59,16 @@ export function LandingCovers({
   // Step 1: this page load's random order of the first page, then the first three of it.
   const stories = useShuffledOnce(shelf?.stories).slice(0, coverCount);
   if (stories.length === 0) return null;
-  // Step 2: each cover is a link to its story page, named by the title.
+  // Step 2: each cover is a link to its story page, named by the words its label shows: the title
+  // and the writer (canvas V92). The name holds the visible words in the same order, so a voice
+  // user can say what they see (WCAG 2.5.3; axe label-content-name-mismatch).
   return (
     <ul className="m-0 flex list-none items-end justify-center gap-4 p-0">
       {stories.map((story) => (
         <li key={story.id} className={coverClassName}>
           <Link
             to={`/s/${story.slug}`}
-            aria-label={story.title}
+            aria-label={`${story.title} ${coverWriterName(story.writer)}`.trim()}
             className="block rounded-cover hover:opacity-90"
           >
             <DrawnCover
