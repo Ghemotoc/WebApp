@@ -103,13 +103,16 @@ describe('where a chapter sits', () => {
 });
 
 describe('the chapter card (board P02, sky)', () => {
-  it('shows the place, the title, the story and writer, Read chapter and the reading time (Version 48)', () => {
+  it('shows the place, the title, the story, by the writer on its own line, Read chapter and the reading time (Version 95)', () => {
     const card = cardTreeFor(chapter(), english, brand);
     const texts = wordsOf(card);
     expect(card.props.style?.background).toBe(cardColours.sky);
     expect(texts).toContain('Chapter 15 of 15');
     expect(texts).toContain('The Harbour');
-    expect(texts).toContain('The Lantern Keeper · by Mara Ilie');
+    // Version 95 (Robert, 12 Dec 2026): the story's name on one line, "by …" on its own line under it.
+    expect(texts).toContain('The Lantern Keeper');
+    expect(texts).toContain('by Mara Ilie');
+    expect(texts).not.toContain('The Lantern Keeper · by Mara Ilie');
     expect(texts).toContain('Read chapter');
     expect(texts).toContain('9 min read');
     expect(texts).not.toContain('Fantasy');
@@ -138,14 +141,10 @@ describe('the space and thread cards (board P04, green)', () => {
     expect(card.props.style?.background).toBe(cardColours.green);
     expect(texts).toContain('Sea stories');
     expect(texts).toContain('Stories about the coast.');
-    // LINKCARDS-V88: at the bigger 36 px size the two facts no longer fit beside
-    // the button, so they drop under it, one fact a line.
-    expect(texts).toContain('Anyone can read');
-    expect(texts).toContain('members post');
-  });
-
-  it('says anyone can post where anyone can', () => {
-    expect(wordsOf(cardTreeFor(space({ posting: 'anyone' }), english, brand))).toContain('Anyone can read and post');
+    expect(texts).toContain('Open space');
+    // Version 96, rule 8: who may post sits beside Open space only when it fits there; in the
+    // 582 px column fewer than 12 of its letters fit, so it drops rather than show "Anyone c…".
+    expect(texts).not.toContain('members post');
   });
 
   it('shows a thread’s title, its space and Join the talk', () => {

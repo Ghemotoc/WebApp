@@ -8,21 +8,16 @@
  * more-drawings.ts and website-drawings.ts, and the shared helpers in cards.ts.
  */
 import {
+  backgroundQuoteMark,
   bigCat,
-  bigQuote,
   cardFoot,
   cardFrame,
-  cardTitle,
   COVER_WIDTH,
   coverOf,
   FACE_SIZE,
-  kicker,
   kickerFits,
-  metaLine,
-  oneLineKicker,
   READING_FONT,
   storyCover,
-  twoLines,
   withoutEndStop,
   wordsColumn,
   wordsWidthBeside,
@@ -35,7 +30,6 @@ import {
   isStoryCard,
   isWebsiteCard,
   storiesPhrase,
-  words,
   type CardBrand,
   type CardDetails,
   type CardNode,
@@ -45,6 +39,7 @@ import {
 } from './cards.ts';
 import { moreCardAltText, moreCardTree } from './more-drawings.ts';
 import { openingLine } from './opening-line.ts';
+import { fittedTop, type TopPart } from './top-fit.ts';
 import { websiteCardAltText, websiteCardTree } from './website-drawings.ts';
 
 /**
@@ -81,11 +76,13 @@ function storyKicker(details: StoryCardDetails, cardWords: CardWords, columnWidt
  */
 export function storyCard(details: StoryCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const width = wordsWidthBeside(COVER_WIDTH);
-  const top: CardNode[] = [
-    oneLineKicker(storyKicker(details, cardWords, width), width),
-    cardTitle(details.title, cardColours.ink, width),
-    metaLine(fillIn(cardWords.card.by, { writer: details.writer }), width),
+  // Version 94-96: "by @username" (or the pen name) on its own line, which never drops.
+  const parts: TopPart[] = [
+    { kind: 'kicker', text: storyKicker(details, cardWords, width) },
+    { kind: 'title', text: details.title, colour: cardColours.ink },
+    { kind: 'writer', text: fillIn(cardWords.card.by, { writer: details.writer }), name: details.writer },
   ];
+  const top = fittedTop(parts, width, true);
   const isAdult = details.rating === '18_plus';
   // No "0 chapters" on a story whose chapters were all taken down again.
   const footFacts = details.chapter_count > 0 ? [chaptersPhrase(details, cardWords)] : [];
@@ -116,26 +113,22 @@ export function classicCard(details: StoryCardDetails, cardWords: CardWords, bra
   const width = wordsWidthBeside(0);
   const opening = openingLine(details.opening);
   const source = `${details.title} · ${details.writer}`;
-  const top: CardNode[] =
+  const parts: TopPart[] =
     opening === null
-      ? [kicker(cardWords.card.classic), cardTitle(details.title, cardColours.white, width), sourceLine(details.writer)]
-      : [...bigQuote(opening, cardColours.white, width), sourceLine(source)];
+      ? [
+          { kind: 'kicker', text: cardWords.card.classic },
+          { kind: 'title', text: details.title, colour: cardColours.white },
+          { kind: 'source', text: details.writer },
+        ]
+      : [
+          { kind: 'quote', text: opening, colour: cardColours.white },
+          { kind: 'source', text: source },
+        ];
   const foot = cardFoot(cardWords.card.actions.readFree, '', false, width);
-  return cardFrame(cardColours.ink, cardColours.white, [wordsColumn(top, foot, 0)], bigCat(brand, true));
-}
-
-/**
- * The small line under a classic's quote: its title and author (board .lp-src, Inter 600 34/42
- * since Version 88, a little faded, 8 px above). One line, cut at a word with "…" when long.
- *
- * @param text - the words
- * @returns the line
- */
-function sourceLine(text: string): CardNode {
-  return words(
-    { fontWeight: 600, fontSize: 34, lineHeight: '42px', opacity: 0.85, marginTop: -8, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
-    text,
-  );
+  const column = wordsColumn(fittedTop(parts, width, true), foot, 0);
+  // Version 96: the quotation mark sits large and faint behind the quote.
+  const children = opening === null ? [column] : [backgroundQuoteMark(), column];
+  return cardFrame(cardColours.ink, cardColours.white, children, bigCat(brand, true));
 }
 
 /**
@@ -149,8 +142,12 @@ function sourceLine(text: string): CardNode {
  */
 export function writerCard(details: WriterCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const width = wordsWidthBeside(FACE_SIZE);
-  const top: CardNode[] = [kicker(cardWords.card.writer), cardTitle(details.name, cardColours.ink, width, 'large')];
-  if (details.line !== null) top.push(twoLines(details.line, cardColours.body, width));
+  const parts: TopPart[] = [
+    { kind: 'kicker', text: cardWords.card.writer },
+    { kind: 'title', text: details.name, colour: cardColours.ink, start: 'large' },
+  ];
+  if (details.line !== null) parts.push({ kind: 'line', text: details.line, colour: cardColours.body });
+  const top = fittedTop(parts, width, true);
   // Only counts above nought: a new writer's card shows their name and line alone.
   const counts: string[] = [];
   if (details.story_count > 0) counts.push(storiesPhrase(details, cardWords));
@@ -172,7 +169,9 @@ export function writerCard(details: WriterCardDetails, cardWords: CardWords, bra
  * @returns the circle
  */
 function writerFace(details: WriterCardDetails): CardNode {
-  const initial = Array.from(details.name)[0]?.toLocaleUpperCase(details.language) ?? '';
+  // A writer without a pen name is named "@username" (Version 94): the circle shows the name's
+  // first letter, not the "@".
+  const initial = Array.from(details.name.replace(/^@/u, ''))[0]?.toLocaleUpperCase(details.language) ?? '';
   return box(
     {
       width: FACE_SIZE,

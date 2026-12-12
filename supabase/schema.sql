@@ -36607,7 +36607,7 @@ CREATE OR REPLACE FUNCTION "public"."link_card_drawing_version"() RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select 'v88'::text;
+  select 'v96'::text;
 $$;
 
 
@@ -37219,7 +37219,12 @@ begin
     'kind', case when story.classic_author_id is null then 'story' else 'classic' end,
     'language', card_language,
     'title', story.title,
-    'writer', (select public.story_writer_name(story.id, profiles.handle, profiles.pen_name)
+    -- LINKCARDS-FIT (canvas Version 94): a classic names its author; anyone else is named by
+    -- pen name, else "@username", as every card writes a member's name.
+    'writer', (select coalesce(
+                 (select classic_authors.name from public.classic_authors
+                  where classic_authors.id = story.classic_author_id),
+                 public.link_card_writer_name(profiles.handle, profiles.pen_name))
                from public.profiles where profiles.id = story.user_id),
     'blurb', nullif(btrim(story.blurb), ''),
     'rating', story.rating,
@@ -37470,7 +37475,8 @@ begin
   return jsonb_build_object(
     'kind', 'writer',
     'language', public.link_card_language(person.locale),
-    'name', public.display_name(person.handle, person.pen_name),
+    -- LINKCARDS-FIT (canvas Version 94): pen name, else "@username".
+    'name', public.link_card_writer_name(person.handle, person.pen_name),
     'line', nullif(btrim(person.headline), ''),
     'story_count', cardinality(shown_stories),
     'chapter_count', (select count(*) from public.chapters
@@ -37481,6 +37487,20 @@ $$;
 
 
 ALTER FUNCTION "public"."link_card_writer_details"("person_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_writer_name"("handle" "text", "pen_name" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(nullif(btrim(pen_name), ''), '@' || handle);
+$$;
+
+
+ALTER FUNCTION "public"."link_card_writer_name"("handle" "text", "pen_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_writer_name"("handle" "text", "pen_name" "text") IS 'How a link card names a member: the pen name, else @username (LINKCARDS-FIT, canvas Version 94).';
 
 
 CREATE OR REPLACE FUNCTION "public"."list_default_sort"("list_kind" "text") RETURNS "text"
@@ -89612,6 +89632,10 @@ GRANT ALL ON FUNCTION "public"."link_card_worker_save"("items" "jsonb") TO "serv
 
 
 REVOKE ALL ON FUNCTION "public"."link_card_writer_details"("person_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_writer_name"("handle" "text", "pen_name" "text") FROM PUBLIC;
 
 
 

@@ -6,17 +6,20 @@
  * (font-widths.ts), not guessed from the number of letters, and every text is split into the lines
  * it will be drawn in, so satori draws exactly what was measured.
  *
- * - A title starts at 108 px (a writer's name at 124, a sentence such as a thread's title or the
- *   home page's headline at 96) and steps down 100 → 96 → 92 → 84 → 76 until it fits one line;
- *   still too long at 76 it takes two balanced lines, never one word alone on the second, and past
- *   two lines it is cut at a word with "…" (Version 88: never under 76 px).
+ * The fit system of canvas Version 96 (P07 "How the words fit", P08 "The longest words", Robert,
+ * 12 Dec 2026):
+ * - A title starts at 108 px (a writer's name at 124, a sentence at 96) and steps down 8 px at a
+ *   time to 72 on one line; then two balanced lines at 84, 76 or 68; then three lines at 64, cut at
+ *   a word with "…". A title with no spaces stays on one line down to 56 px, then is cut.
  * - The home page's headline takes one sentence a line ("Read more." / "Write more." / "Talk about
  *   it.", Robert, 12 Dec 2026).
- * - A quote (a classic's opening line) is 96 px in at most two lines, broken at the comma, colon or
- *   semicolon nearest its middle, else balanced; it steps 96 → 86 (two lines) → 76 (three lines),
- *   then is cut at a sentence's end, else at a word with "…".
- * - A line under a title is 44 px, at most two lines, cut at a word with "…".
- * Who calls it: card-parts.ts. What it calls: FONT_WIDTHS in font-widths.ts.
+ * - A quote keeps at most 40 letters (cut at a sentence end, else a word with "…"), at 108, 96, 84
+ *   or 76 px in at most three lines, broken at the mark nearest its middle.
+ * - The writer line ("by @username") is 42, 36 or 30 px on its own line; a pen name then wraps to
+ *   two lines, a username is cut with "…". It never drops.
+ * - Other lines are 42 or 36 px on one line, then two lines at 36, cut with "…".
+ * - The kicker's second part drops first; the facts beside the button drop last-first.
+ * Who calls it: card-parts.ts and top-fit.ts. What it calls: FONT_WIDTHS in font-widths.ts.
  */
 import { FONT_WIDTHS } from './font-widths.ts';
 
@@ -143,6 +146,21 @@ export function cutWithEllipsis(text: string, style: TextStyle, width: number): 
 }
 
 /**
+ * A line cut by letters so it fits with "…" after it, for words that must not lose their last word
+ * whole (a username: "by @averylongusern…", never "by…").
+ *
+ * @param text - the line
+ * @param style - the font, size and spacing
+ * @param width - the room in pixels
+ * @returns the cut line
+ */
+export function cutLettersWithEllipsis(text: string, style: TextStyle, width: number): string {
+  const letters = [...text.trim()];
+  while (letters.length > 1 && !fitsOneLine(`${letters.join('').trimEnd()}…`, style, width)) letters.pop();
+  return `${letters.join('').trimEnd()}…`;
+}
+
+/**
  * Words in at most a number of lines: wrapped, and the last line cut with "…" when words were left.
  *
  * @param text - the words
@@ -197,16 +215,20 @@ export interface FittedLines {
   lineHeight: number;
 }
 
-/** The title steps from the biggest down (kit ag.css, the third size step, canvas Version 88). */
-const TITLE_STEPS: { fontSize: number; lineHeight: number }[] = [
-  { fontSize: 124, lineHeight: 128 },
-  { fontSize: 108, lineHeight: 112 },
-  { fontSize: 100, lineHeight: 104 },
-  { fontSize: 96, lineHeight: 100 },
-  { fontSize: 92, lineHeight: 98 },
-  { fontSize: 84, lineHeight: 90 },
-  { fontSize: 76, lineHeight: 82 },
-];
+/** The one-line title sizes step down 8 px at a time to 72 (P07 "How the words fit", Version 96). */
+const ONE_LINE_STEP = 8;
+const ONE_LINE_SMALLEST = 72;
+/** A one-line title's line height: 1.05 of its size (board .lp-t, Version 96). */
+const ONE_LINE_LEADING = 1.05;
+/** Two balanced lines at 84, 76 or 68 px, 1.08 line height (Version 96). */
+const TWO_LINE_SIZES = [84, 76, 68];
+const TWO_LINE_LEADING = 1.08;
+/** Past two lines: three lines at 64 px (one line at 72 when only one is left), 1.1 line height. */
+const THREE_LINE_SIZE = 64;
+const CUT_LEADING = 1.1;
+/** A title with no spaces (a username) shrinks on one line 4 px at a time down to 56 px, then is cut. */
+const NO_SPACE_STEP = 4;
+const NO_SPACE_SMALLEST = 56;
 
 /** Where a title's steps start: large (a writer's name), normal, or sentence (a thread, the site). */
 export type TitleStart = 'large' | 'normal' | 'sentence';
@@ -215,14 +237,18 @@ export type TitleStart = 'large' | 'normal' | 'sentence';
 const START_SIZES: Record<TitleStart, number> = { large: 124, normal: 108, sentence: 96 };
 
 /**
- * The sizes a title of a start may take: its first step and every smaller one, down to 76 px.
+ * The one-line sizes a title of a start may take: its first size, then 8 px smaller each step,
+ * down to 72 px (124 → 116 → … → 76; 108 → 100 → … → 76; 96 → 88 → 80 → 72).
  *
  * @param start - where the steps start
  * @returns the steps, biggest first
  */
 function titleStepsFor(start: TitleStart): { fontSize: number; lineHeight: number }[] {
-  const first = START_SIZES[start];
-  return TITLE_STEPS.filter((step) => step.fontSize <= first);
+  const steps: { fontSize: number; lineHeight: number }[] = [];
+  for (let fontSize = START_SIZES[start]; fontSize >= ONE_LINE_SMALLEST; fontSize -= ONE_LINE_STEP) {
+    steps.push({ fontSize, lineHeight: Math.round(fontSize * ONE_LINE_LEADING) });
+  }
+  return steps;
 }
 
 /** A title's style at a size: Literata 600 with the board's -0.02 em spacing. */
@@ -231,24 +257,56 @@ export function titleStyle(fontSize: number): TextStyle {
 }
 
 /**
- * A title's size and lines: the biggest step at which it fits one line; else two balanced lines at
- * the smallest step; else two lines cut at a word with "…".
+ * A title with no spaces (a username on a writer's card) can't wrap: it shrinks on one line from
+ * its first size down to 56 px, then is cut with "…" at 56 px (Version 96, rule 3).
+ *
+ * @param title - the title, one word
+ * @param width - the room in pixels
+ * @param start - where its sizes start
+ * @returns the size and line
+ */
+function fitOneWordTitle(title: string, width: number, start: TitleStart): FittedLines {
+  for (let fontSize = START_SIZES[start]; fontSize >= NO_SPACE_SMALLEST; fontSize -= NO_SPACE_STEP) {
+    if (fitsOneLine(title, titleStyle(fontSize), width)) {
+      return { lines: [title], fontSize, lineHeight: Math.round(fontSize * CUT_LEADING) };
+    }
+  }
+  const line = cutWithEllipsis(title, titleStyle(NO_SPACE_SMALLEST), width);
+  return { lines: [line], fontSize: NO_SPACE_SMALLEST, lineHeight: Math.round(NO_SPACE_SMALLEST * CUT_LEADING) };
+}
+
+/**
+ * A title's size and lines (P07 "How the words fit", canvas Version 96, Robert, 12 Dec 2026):
+ * one line at the biggest step that fits (down to 72 px); else two balanced lines at 84, 76 or
+ * 68 px; else three lines at 64 px, cut at a word with "…". When the card's height takes lines
+ * away (maxLines), a title keeps two lines, or one at 72 px, cut with "…".
  *
  * @param title - the title
  * @param width - the room in pixels (titles may run over the cat's column)
  * @param start - where its steps start
+ * @param maxLines - the most lines the card's height leaves it: 3 (the default), 2 or 1
  * @returns the size and lines
  */
-export function fitTitle(title: string, width: number, start: TitleStart = 'normal'): FittedLines {
-  const steps = titleStepsFor(start);
-  for (const step of steps) {
-    if (fitsOneLine(title, titleStyle(step.fontSize), width)) return { lines: [title.trim()], ...step };
+export function fitTitle(title: string, width: number, start: TitleStart = 'normal', maxLines = 3): FittedLines {
+  const text = title.trim().replace(/\s+/gu, ' ');
+  // Step 1: a username or any word without spaces stays on one line.
+  if (!text.includes(' ')) return fitOneWordTitle(text, width, start);
+  // Step 2: one line at the biggest step that fits.
+  for (const step of titleStepsFor(start)) {
+    if (fitsOneLine(text, titleStyle(step.fontSize), width)) return { lines: [text], ...step };
   }
-  const smallest = steps[steps.length - 1] ?? { fontSize: 76, lineHeight: 82 };
-  const style = titleStyle(smallest.fontSize);
-  const balanced = balancedTwoLines(title, style, width);
-  const lines = balanced ?? clampLines(title, style, width, 2);
-  return { lines, ...smallest };
+  // Step 3: two balanced lines at 84, 76 or 68 px.
+  if (maxLines >= 2) {
+    for (const fontSize of TWO_LINE_SIZES) {
+      const balanced = balancedTwoLines(text, titleStyle(fontSize), width);
+      if (balanced !== null) return { lines: balanced, fontSize, lineHeight: Math.round(fontSize * TWO_LINE_LEADING) };
+    }
+  }
+  // Step 4: three lines at 64 px (or what the height leaves), cut at a word with "…".
+  const mostLines = Math.max(1, Math.min(3, maxLines));
+  const fontSize = mostLines === 1 ? ONE_LINE_SMALLEST : THREE_LINE_SIZE;
+  const lines = clampLines(text, titleStyle(fontSize), width, mostLines);
+  return { lines, fontSize, lineHeight: Math.round(fontSize * CUT_LEADING) };
 }
 
 /** The most lines a headline may take ("Read more." / "Write more." / "Talk about it."). */
@@ -296,15 +354,13 @@ export function fitTitleInLines(pageLines: string[], width: number, start: Title
   return fitTitle(whole, width, start);
 }
 
-/** The quote steps (board .lp-q, Version 88), each with the most lines it may take in the card's height. */
-const QUOTE_STEPS: { fontSize: number; lineHeight: number; mostLines: number }[] = [
-  { fontSize: 96, lineHeight: 108, mostLines: 2 },
-  { fontSize: 86, lineHeight: 98, mostLines: 2 },
-  { fontSize: 76, lineHeight: 88, mostLines: 3 },
-];
-
-/** The most lines a quote takes at its smallest step. */
-const QUOTE_MOST_LINES = 3;
+/** The quote sizes (Version 96, rule 6): 108, 96, 84 or 76 px, 1.1 line height, at most three lines. */
+const QUOTE_SIZES = [108, 96, 84, 76];
+const QUOTE_LEADING = 1.1;
+/** A quote keeps at most 40 characters (Version 96, Robert, 12 Dec 2026). */
+export const QUOTE_MOST_LETTERS = 40;
+/** A sentence end counts as a cut only in the quote's second half (from the 20th letter). */
+const QUOTE_SENTENCE_FROM = 20;
 
 /**
  * A quote broken at the comma, colon or semicolon nearest its middle, when both halves fit
@@ -343,43 +399,144 @@ function quoteLinesAt(quote: string, style: TextStyle, width: number): string[] 
 }
 
 /**
- * A quote's size and lines: the biggest step at which it takes no more lines than that step allows
- * (two at 96 and 86 px, three at 76 px, so the quote, its source and the button fit the card);
- * past that, cut at the end of a sentence that fits, else at a word with "…".
+ * A quote cut to 40 letters at most (Version 96, rule 6): at the last sentence end within them
+ * when one falls in their second half, else at the last whole word, with "…".
+ *
+ * @param quote - the words
+ * @returns the words to draw
+ */
+export function cutQuote(quote: string): string {
+  const text = quote.trim().replace(/\s+/gu, ' ');
+  const letters = [...text];
+  if (letters.length <= QUOTE_MOST_LETTERS) return text;
+  const head = letters.slice(0, QUOTE_MOST_LETTERS + 1).join('');
+  // Step 1: the last sentence end inside the first 41 letters, if it is past the 20th.
+  const sentenceEnds = [...head.matchAll(/[.!?…](?=\s|$)/gu)].map((match) => match.index ?? 0);
+  const lastEnd = sentenceEnds[sentenceEnds.length - 1];
+  if (lastEnd !== undefined && lastEnd >= QUOTE_SENTENCE_FROM) return head.slice(0, lastEnd + 1);
+  // Step 2: the last whole word that leaves room for "…".
+  const room = letters.slice(0, QUOTE_MOST_LETTERS - 1).join('');
+  const lastSpace = room.lastIndexOf(' ');
+  const cut = lastSpace > QUOTE_MOST_LETTERS / 2 ? room.slice(0, lastSpace) : room;
+  return `${cut.replace(/[\s,;:·–—-]+$/u, '')}…`;
+}
+
+/**
+ * A quote's size and lines: cut to 40 letters, then the biggest of 108, 96, 84 and 76 px at
+ * which it takes no more lines than the card's height leaves it; past that, 76 px cut with "…".
  *
  * @param quote - the quote, without quotation marks
  * @param width - the room in pixels
+ * @param maxLines - the most lines: 3 (the default) or 2
  * @returns the size and lines
  */
-export function fitQuote(quote: string, width: number): FittedLines {
-  const text = quote.trim();
-  for (const { mostLines, ...step } of QUOTE_STEPS) {
-    const lines = quoteLinesAt(text, titleStyle(step.fontSize), width);
-    if (lines.length <= mostLines) return { lines, ...step };
+export function fitQuote(quote: string, width: number, maxLines = 3): FittedLines {
+  const text = cutQuote(quote);
+  for (const fontSize of QUOTE_SIZES) {
+    const lines = quoteLinesAt(text, titleStyle(fontSize), width);
+    if (lines.length <= maxLines) return { lines, fontSize, lineHeight: Math.round(fontSize * QUOTE_LEADING) };
   }
-  const smallest = { fontSize: 76, lineHeight: 88 };
-  const style = titleStyle(smallest.fontSize);
-  // A whole sentence that fits three lines reads better than words cut off.
-  const sentences = text.match(/[^.!?…]+[.!?…]+/gu) ?? [];
-  const firstSentence = (sentences[0] ?? '').trim();
-  if (firstSentence !== '' && firstSentence !== text) {
-    const lines = wrapWords(firstSentence, style, width);
-    if (lines.length <= QUOTE_MOST_LINES) return { lines, ...smallest };
-  }
-  return { lines: clampLines(text, style, width, QUOTE_MOST_LINES), ...smallest };
+  const fontSize = QUOTE_SIZES[QUOTE_SIZES.length - 1] ?? 76;
+  return { lines: clampLines(text, titleStyle(fontSize), width, maxLines), fontSize, lineHeight: Math.round(fontSize * QUOTE_LEADING) };
 }
 
-/** The line under a title: Inter 400 at 44/58 (board .lp-l, Version 88). */
-export const LINE_STYLE: TextStyle = { font: 'inter-400', fontSize: 44 };
-export const LINE_HEIGHT = 58;
+/** The writer line's sizes (Version 96, rule 4): 42, 36 or 30 px on one line, 1.24 line height. */
+const WRITER_SIZES = [42, 36, 30];
+const WRITER_LEADING = 1.24;
+/** At 30 px a pen name wraps to two lines of 38 px. */
+const WRITER_SMALLEST = 30;
+const WRITER_WRAP_HEIGHT = 38;
 
 /**
- * The line under a title: at most two lines, cut at a word with "…".
+ * The writer line ("by @username", "by Pen Name"): one line at 42, 36 or 30 px; past that a pen
+ * name (with spaces) wraps to two lines at 30 px and a username is cut with "…". It never drops
+ * (Version 96, rule 4).
+ *
+ * @param text - the whole line, "by" included
+ * @param name - the name alone (pen name or @username), to tell the two apart
+ * @param width - the room in pixels
+ * @returns the size and lines
+ */
+export function fitWriter(text: string, name: string, width: number): FittedLines {
+  const line = text.trim();
+  for (const fontSize of WRITER_SIZES) {
+    if (fitsOneLine(line, { font: 'inter-600', fontSize }, width)) {
+      return { lines: [line], fontSize, lineHeight: Math.round(fontSize * WRITER_LEADING) };
+    }
+  }
+  const style: TextStyle = { font: 'inter-600', fontSize: WRITER_SMALLEST };
+  // A username is one word: cut it by letters, so "by @averylongusern…" keeps most of the name.
+  const lines = name.trim().includes(' ') ? clampLines(line, style, width, 2) : [cutLettersWithEllipsis(line, style, width)];
+  return { lines, fontSize: WRITER_SMALLEST, lineHeight: WRITER_WRAP_HEIGHT };
+}
+
+/** The other lines' sizes (Version 96, rule 5): 42 or 36 px on one line (1.3), then two lines at 36/46. */
+const OTHER_LINE_SIZES = [42, 36];
+const OTHER_LINE_LEADING = 1.3;
+const OTHER_LINE_SMALLEST = 36;
+const OTHER_LINE_WRAP_HEIGHT = 46;
+
+/**
+ * A line under a title (the story's name on a chapter card in Inter 600, a blurb or a writer's
+ * line in Inter 400): one line at 42 or 36 px, then up to maxLines lines at 36 px, cut with "…".
  *
  * @param text - the words
+ * @param font - inter-600 (.lp-m) or inter-400 (.lp-l)
  * @param width - the room in pixels
- * @returns the lines
+ * @param maxLines - 2 (the default) or 1 when the card's height takes a line away
+ * @returns the size and lines
  */
-export function fitLine(text: string, width: number): string[] {
-  return clampLines(text.replace(/\s+/gu, ' '), LINE_STYLE, width, 2);
+export function fitOtherLine(text: string, font: CardFont, width: number, maxLines = 2): FittedLines {
+  const line = text.trim().replace(/\s+/gu, ' ');
+  for (const fontSize of OTHER_LINE_SIZES) {
+    if (fitsOneLine(line, { font, fontSize }, width)) {
+      return { lines: [line], fontSize, lineHeight: Math.round(fontSize * OTHER_LINE_LEADING) };
+    }
+  }
+  const lines = clampLines(line, { font, fontSize: OTHER_LINE_SMALLEST }, width, maxLines);
+  return { lines, fontSize: OTHER_LINE_SMALLEST, lineHeight: OTHER_LINE_WRAP_HEIGHT };
+}
+
+/** The kicker: Inter 600 capitals at 36/42 with 0.16 em spacing (board .lp-k, Version 88). */
+export const KICKER_FIT_STYLE: TextStyle = { font: 'inter-600', fontSize: 36, letterSpacing: 0.16 * 36 };
+
+/**
+ * The kicker's words for one line (Version 96, rule 2): whole when they fit; else its second part
+ * ("· Ongoing") drops; still too long, cut with "…". Measured in capitals, as drawn.
+ *
+ * @param text - the kicker's words
+ * @param width - the room in pixels
+ * @returns the words to draw
+ */
+export function fitKickerText(text: string, width: number): string {
+  const fits = (words: string) => fitsOneLine(words.toLocaleUpperCase(), KICKER_FIT_STYLE, width);
+  if (fits(text)) return text;
+  const firstPart = text.split(' · ')[0] ?? text;
+  if (fits(firstPart)) return firstPart;
+  // Measured in capitals, as drawn; the words keep their own case for the text-transform.
+  const cut = cutWithEllipsis(firstPart.toLocaleUpperCase(), KICKER_FIT_STYLE, width);
+  const keptLetters = [...cut].length - 1;
+  return `${[...firstPart].slice(0, keptLetters).join('').trimEnd()}…`;
+}
+
+/** A fact cut shorter than 12 letters says too little to keep (Version 96, rule 8). */
+const FACT_FEWEST_LETTERS = 12;
+
+/**
+ * The facts beside the button (Version 96, rule 8): the last fact drops first until they fit the
+ * room; a single fact still too long is cut with "…", or drops when fewer than 12 letters fit.
+ *
+ * @param factsLine - the facts joined by " · "
+ * @param style - the facts' font and size
+ * @param width - the room beside the button
+ * @returns the facts to draw, or an empty text for none
+ */
+export function fitFacts(factsLine: string, style: TextStyle, width: number): string {
+  if (factsLine.trim() === '') return '';
+  const facts = factsLine.split(' · ');
+  while (facts.length > 1 && !fitsOneLine(facts.join(' · '), style, width)) facts.pop();
+  const kept = facts.join(' · ');
+  if (fitsOneLine(kept, style, width)) return kept;
+  const cut = cutWithEllipsis(kept, style, width);
+  return [...cut].length - 1 >= FACT_FEWEST_LETTERS ? cut : '';
 }

@@ -18,16 +18,12 @@ import {
   bigCat,
   cardFoot,
   cardFrame,
-  cardTitle,
-  cardTitleInLines,
   coverStack,
   FACE_SIZE,
   iconCircle,
-  kicker,
   RASPBERRY,
   stackWidthOf,
   storyCover,
-  twoLines,
   withoutEndStop,
   wordsColumn,
   wordsWidthBeside,
@@ -48,6 +44,7 @@ import {
   type WebsiteCardDetails,
 } from './cards.ts';
 import { linkPreviewPalette } from '../../../server/link-preview-palette.ts';
+import { fittedTop, type TopPart } from './top-fit.ts';
 import { guideMinutes, guideWords, helpWords, homeHeadline, homeHeadlineLines, landingWords } from './website-words.ts';
 
 /** The line icons of board P05, on a 24 px grid. */
@@ -88,8 +85,9 @@ export function siteCard(details: SiteCardDetails, cardWords: CardWords, brand: 
   const covers = siteCovers(details);
   // One cover alone takes only its own width, so the words sit beside it (Mac job BT).
   const leftWidth = covers === null ? 0 : covers.width;
-  const title = cardTitleInLines(homeHeadlineLines(details.home), cardColours.ink, wordsWidthBeside(leftWidth), 'sentence');
-  const column = wordsColumn([title], cardFoot(cardWords.card.joinFree, ''), leftWidth);
+  const headline: TopPart = { kind: 'headline', lines: homeHeadlineLines(details.home), colour: cardColours.ink, start: 'sentence' };
+  const top = fittedTop([headline], wordsWidthBeside(leftWidth), true);
+  const column = wordsColumn(top, cardFoot(cardWords.card.joinFree, ''), leftWidth);
   const parts = covers === null ? [column] : [covers.stack, column];
   return cardFrame(cardColours.white, cardColours.ink, parts, bigCat(brand, false));
 }
@@ -109,10 +107,14 @@ function iconCard(
   // Dark words on a light colour, white on a dark one (the landing page's theme may be either).
   const isLight = isLightColour(parts.background);
   const textColour = isLight ? cardColours.ink : cardColours.white;
-  const width = wordsWidthBeside(FACE_SIZE);
-  const top: CardNode[] = [kicker(parts.kickerText), cardTitle(parts.title, textColour, width)];
   const lineColour = isLight ? cardColours.body : cardColours.white;
-  if (parts.line !== '') top.push(twoLines(parts.line, lineColour, width));
+  // Version 96: kicker, title and line fit together; the line drops before the title loses room.
+  const wanted: TopPart[] = [
+    { kind: 'kicker', text: parts.kickerText },
+    { kind: 'title', text: parts.title, colour: textColour },
+  ];
+  if (parts.line !== '') wanted.push({ kind: 'line', text: parts.line, colour: lineColour });
+  const top = fittedTop(wanted, wordsWidthBeside(FACE_SIZE), true);
   const isOnRaspberry = parts.background.toUpperCase() === RASPBERRY;
   const foot = cardFoot(parts.action, '', isOnRaspberry);
   return cardFrame(
@@ -195,9 +197,10 @@ export function landingCard(details: LandingCardDetails, cardWords: CardWords, b
  * @returns the card
  */
 export function joinCard(details: JoinCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
-  const title = cardTitleInLines(homeHeadlineLines(details.home), cardColours.white, wordsWidthBeside(0), 'sentence');
+  const headline: TopPart = { kind: 'headline', lines: homeHeadlineLines(details.home), colour: cardColours.white, start: 'sentence' };
+  const top = fittedTop([headline], wordsWidthBeside(0), true);
   const foot = cardFoot(cardWords.card.joinFree, '', true);
-  return cardFrame(RASPBERRY, cardColours.white, [wordsColumn([title], foot, 0)], bigCat(brand, true));
+  return cardFrame(RASPBERRY, cardColours.white, [wordsColumn(top, foot, 0)], bigCat(brand, true));
 }
 
 /**
@@ -211,12 +214,15 @@ export function joinCard(details: JoinCardDetails, cardWords: CardWords, brand: 
  */
 export function inviteCard(cardWords: CardWords, brand: CardBrand): CardNode {
   const { card } = cardWords;
-  const width = wordsWidthBeside(0);
-  const top: CardNode[] = [
-    kicker(card.invitation),
-    cardTitle(fillIn(card.inviteTitle, { site: brand.name }), cardColours.white, width),
-    twoLines(card.inviteLine, cardColours.white, width),
-  ];
+  const top = fittedTop(
+    [
+      { kind: 'kicker', text: card.invitation },
+      { kind: 'title', text: fillIn(card.inviteTitle, { site: brand.name }), colour: cardColours.white },
+      { kind: 'line', text: card.inviteLine, colour: cardColours.white },
+    ],
+    wordsWidthBeside(0),
+    true,
+  );
   const foot = cardFoot(card.acceptInvitation, '');
   return cardFrame(cardColours.ink, cardColours.white, [wordsColumn(top, foot, 0)], bigCat(brand, true));
 }

@@ -15,6 +15,7 @@ import {
   canDrawCard,
   cardColours,
   cardTitleSize,
+  chaptersPhrase,
   coverColourFor,
   coverTitleSize,
   countPhrase,
@@ -85,11 +86,13 @@ function nodesOf(node: CardChild): CardNode[] {
 }
 
 describe('the story card (board P02)', () => {
-  it('shows the genre and state, the title, by the writer, Start reading and the chapters (Version 48)', () => {
+  it('shows the genre and state, the title, by the writer on its own line and Start reading (Version 95, 96)', () => {
     const texts = textsOf(cardTreeFor(story(), english, brand));
-    // The first words are the title on the cover's paper label; at Version 88's sizes the card's
-    // title takes two balanced lines beside the cover.
-    expect(texts).toEqual(['The Lantern Keeper', 'Fantasy · Ongoing', 'The', 'Lantern Keeper', 'by Mara Ilie', 'Start reading', '15 chapters']);
+    // The first words are the title on the cover's paper label; the card's title takes two
+    // balanced lines beside the cover. "15 chapters" doesn't fit beside Start reading in the
+    // 522 px column, so it drops (Version 96, rule 8: the button never shrinks; board P02 shows
+    // the story card with the button alone).
+    expect(texts).toEqual(['The Lantern Keeper', 'Fantasy · Ongoing', 'The', 'Lantern Keeper', 'by Mara Ilie', 'Start reading']);
   });
 
   it('leaves the blurb to the page description, and names the category when there is no genre', () => {
@@ -142,7 +145,6 @@ describe('the story card (board P02)', () => {
     // safety words stay (Version 50: a kicker keeps one line and drops its second part first,
     // but safety words never drop).
     expect(textsOf(card)[1]).toBe('For mature readers');
-    expect(textsOf(card).join(' ')).toContain('15 chapters');
     expect(card.props.style?.background).toBe(cardColours.box);
   });
 
@@ -166,8 +168,9 @@ describe('the story card (board P02)', () => {
   });
 
   it('writes the chapter count in Romanian plural forms', () => {
-    const texts = textsOf(cardTreeFor(story({ language: 'ro', chapter_count: 20 }), romanian, brand));
-    expect(texts.join(' ')).toContain('20 de capitole');
+    // The phrase reaches the card's facts and the alt text; on the card it drops when the
+    // button leaves it no room (Version 96, rule 8).
+    expect(chaptersPhrase(story({ language: 'ro', chapter_count: 20 }), romanian)).toBe('20 de capitole');
     expect(countPhrase('ro', { one: '{{count}} capitol', few: '{{count}} capitole', other: '{{count}} de capitole' }, 1)).toBe(
       '1 capitol',
     );
@@ -210,12 +213,19 @@ describe('the classic card (board P03, Version 49)', () => {
 });
 
 describe('the writer card (board P03)', () => {
-  it('shows the name, the line and the story and chapter counts', () => {
+  it('shows the first letter of an @username in the circle, not the "@" (Version 94)', () => {
+    const texts = textsOf(cardTreeFor(writer({ name: '@inkwolf' }), english, brand));
+    expect(texts[0]).toBe('I');
+    expect(texts).toContain('@inkwolf');
+  });
+
+  it('shows the name, the line and the story count, the chapter count dropping first (Version 96)', () => {
     const texts = textsOf(cardTreeFor(writer(), english, brand)).join(' ');
     expect(texts).toContain('Mara Ilie');
     expect(texts).toContain('Sea stories and small towns.');
     expect(texts).toContain('3 stories');
-    expect(texts).toContain('41 chapters');
+    // "3 stories · 41 chapters" is wider than the room beside See stories: the last fact drops.
+    expect(texts).not.toContain('41 chapters');
   });
 
   it('shows no likes, reads or followers, numbers that move fast (P07)', () => {

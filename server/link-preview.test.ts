@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  cardWriterName,
   escapeHtml,
   handleSharedLink,
   linkCardFrom,
@@ -117,6 +118,21 @@ describe('the preview card', () => {
       title: 'Stația meteo · Caietele bunicii',
       description: 'de Lia Scrie · Bunica notează vremea.',
     });
+  });
+
+  it('names a writer without a pen name as @username, and a classic by its author (Version 94)', () => {
+    const noPenName: LinkPreview = {
+      ...chapterPreview,
+      languageCode: 'en',
+      writerName: 'adult_writer',
+    };
+    expect(cardWriterName(noPenName)).toBe('@adult_writer');
+    expect(previewText(noPenName).description).toBe('by @adult_writer · Bunica notează vremea.');
+    expect(cardWriterName(chapterPreview)).toBe('Lia Scrie');
+    expect(
+      cardWriterName({ ...chapterPreview, writerName: 'Ion Creangă', writerHandle: null }),
+    ).toBe('Ion Creangă');
+    expect(cardWriterName({ ...chapterPreview, writerName: null })).toBeNull();
   });
 
   it('uses the story’s language for the few words of its own', () => {

@@ -458,6 +458,21 @@ export function previewColour(preview: LinkPreview): string {
 }
 
 /**
+ * How a shared link's words name the writer (canvas Version 94, Robert, 12 Dec 2026): the pen name
+ * when there is one, else "@username", never the bare username. A classic's author has no username
+ * and keeps the author's name. The page's own words (structured data, the story statement) keep
+ * writerName as it is.
+ *
+ * @param preview - the story's preview
+ * @returns the name, or null when the preview names no writer
+ */
+export function cardWriterName(preview: LinkPreview): string | null {
+  if (preview.writerName === null) return null;
+  const isBareHandle = preview.writerHandle !== null && preview.writerName === preview.writerHandle;
+  return isBareHandle ? `@${preview.writerName}` : preview.writerName;
+}
+
+/**
  * The preview card's title and description: "by Pen name · Category · blurb", with "For mature
  * readers" after the pen name for 18+ only (never the rating itself; Robert, 11 Nov 2026).
  *
@@ -471,8 +486,8 @@ export function previewText(preview: LinkPreview): { title: string; description:
     preview.chapterTitle === null ? preview.title : `${preview.title} · ${preview.chapterTitle}`;
   // Step 2: the short parts, each only when the story has it.
   const parts: string[] = [];
-  if (preview.writerName !== null)
-    parts.push(words.byWriter.replace('{{name}}', preview.writerName));
+  const writerName = cardWriterName(preview);
+  if (writerName !== null) parts.push(words.byWriter.replace('{{name}}', writerName));
   // Robert, 11 Nov 2026: only 18+ says so; 16+ looks like every other story.
   if (preview.rating === '18_plus') parts.push(words.matureReaders);
   const category = categoryName(preview);
@@ -561,7 +576,7 @@ export function cardDescription(preview: LinkPreview, siteName: string): string 
   const facts = {
     title: preview.title,
     chapterTitle: preview.chapterTitle,
-    writerName: preview.writerName,
+    writerName: cardWriterName(preview) ?? preview.writerName,
     genre: preview.genre ?? categoryName(preview),
     blurb: preview.blurb,
     isMature: preview.rating === '18_plus',

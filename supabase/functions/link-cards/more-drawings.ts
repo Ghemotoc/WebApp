@@ -15,16 +15,10 @@ import {
   bigCat,
   cardFoot,
   cardFrame,
-  cardTitle,
   coverOf,
   FACE_SIZE,
-  factsFitBeside,
   iconCircle,
-  kicker,
   kickerFits,
-  metaLine,
-  oneLineKicker,
-  twoLines,
   withoutEndStop,
   wordsColumn,
   wordsWidthBeside,
@@ -41,6 +35,7 @@ import {
   type SpaceCardDetails,
   type ThreadCardDetails,
 } from './cards.ts';
+import { fittedTop, type TopPart } from './top-fit.ts';
 
 /** The kinds this file draws. */
 export type MoreCardDetails = ChapterCardDetails | SpaceCardDetails | ThreadCardDetails | NoNameCardDetails;
@@ -81,28 +76,6 @@ export function chapterPlace(details: ChapterCardDetails, cardWords: CardWords):
 }
 
 /**
- * A chapter's title: one line at the biggest size that fits, from 84 px down (P07, Version 50).
- *
- * @param title - the chapter's title
- * @param columnWidth - the words' width
- * @returns the title
- */
-function chapterTitle(title: string, columnWidth: number): CardNode {
-  return cardTitle(title, cardColours.ink, columnWidth);
-}
-
-/**
- * A thread's title: a sentence, so its sizes start a step lower, at 72 px (board .lp-t.m, P07).
- *
- * @param title - the thread's title
- * @param columnWidth - the words' width
- * @returns the title
- */
-function threadTitle(title: string, columnWidth: number): CardNode {
-  return cardTitle(title, cardColours.ink, columnWidth, 'sentence');
-}
-
-/**
  * A chapter's card (board P02, sky, canvas Version 48): the story's cover, the chapter's place, its
  * title, the story and writer, then Read chapter beside the minutes. A chapter with no title
  * shows its place as the title.
@@ -115,11 +88,18 @@ function threadTitle(title: string, columnWidth: number): CardNode {
 export function chapterCard(details: ChapterCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const width = wordsWidthBeside(CHAPTER_COVER_WIDTH);
   const place = chapterPlace(details, cardWords);
-  const top: CardNode[] =
-    details.title === null ? [chapterTitle(place, width)] : [kicker(place), chapterTitle(details.title, width)];
-  const storyLine = fillIn(cardWords.card.storyBy, { story: details.story_title, writer: details.writer });
-  // The story and writer may take two lines, so a long story title never cuts the writer's name.
-  top.push(metaLine(storyLine, width, 2));
+  // Version 95 (Robert, 12 Dec 2026): the story's name on one line, then "by @writer" on its own
+  // line, never joined with "·".
+  const parts: TopPart[] =
+    details.title === null
+      ? [{ kind: 'title', text: place, colour: cardColours.ink }]
+      : [
+          { kind: 'kicker', text: place },
+          { kind: 'title', text: details.title, colour: cardColours.ink },
+        ];
+  parts.push({ kind: 'meta', text: details.story_title });
+  parts.push({ kind: 'writer', text: fillIn(cardWords.card.by, { writer: details.writer }), name: details.writer });
+  const top = fittedTop(parts, width, true);
   const { minutes_one: one, minutes_few: few, minutes_other: other } = cardWords.card;
   const minutes = countPhrase(details.language, { one, few, other }, details.minutes);
   const foot = cardFoot(cardWords.card.actions.readChapter, minutes, false, width);
@@ -162,14 +142,14 @@ function circleCard(
  */
 export function spaceCard(details: SpaceCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const width = wordsWidthBeside(FACE_SIZE);
-  const top: CardNode[] = [kicker(cardWords.card.publicSpace), cardTitle(details.name, cardColours.ink, width)];
+  const parts: TopPart[] = [
+    { kind: 'kicker', text: cardWords.card.publicSpace },
+    { kind: 'title', text: details.name, colour: cardColours.ink },
+  ];
+  if (details.line !== null) parts.push({ kind: 'line', text: details.line, colour: cardColours.body });
+  const top = fittedTop(parts, width, true);
   const posting = details.posting === 'anyone' ? cardWords.card.anyonePosts : cardWords.card.membersPost;
-  const openSpace = cardWords.card.actions.openSpace;
-  // Who may post goes under the button when it can't sit beside it; the line then keeps to one
-  // line, so the words fit the card's height at Version 88's sizes.
-  const lineMost = factsFitBeside(openSpace, posting, width) ? 2 : 1;
-  if (details.line !== null) top.push(twoLines(details.line, cardColours.body, width, lineMost));
-  const foot = cardFoot(openSpace, posting, false, width);
+  const foot = cardFoot(cardWords.card.actions.openSpace, posting, false, width);
   return circleCard({ background: cardColours.green, icon: icons.people, top, foot }, brand);
 }
 
@@ -188,7 +168,11 @@ export function threadCard(details: ThreadCardDetails, cardWords: CardWords, bra
   // isn't cut after its first word (Mac job BT: "DISCUȚIE · FANTASY…").
   const threadIn = fillIn(cardWords.card.threadIn, { space: details.space_name });
   const kickerText = kickerFits(threadIn, width) ? threadIn : details.space_name;
-  const top: CardNode[] = [oneLineKicker(kickerText, width), threadTitle(details.title, width)];
+  const parts: TopPart[] = [
+    { kind: 'kicker', text: kickerText },
+    { kind: 'title', text: details.title, colour: cardColours.ink, start: 'sentence' },
+  ];
+  const top = fittedTop(parts, width, true);
   const foot = cardFoot(cardWords.card.actions.joinTalk, '');
   return circleCard({ background: cardColours.green, icon: icons.reply, top, foot }, brand);
 }
@@ -208,11 +192,12 @@ export function noNameCard(details: NoNameCardDetails, cardWords: CardWords, bra
   const isClass = details.kind === 'class';
   const width = wordsWidthBeside(FACE_SIZE);
   const title = isClass ? fillIn(card.classTitle, { site: brand.name }) : card.privateSpaceTitle;
-  const top: CardNode[] = [
-    kicker(isClass ? card.classes : card.privateSpace),
-    cardTitle(title, cardColours.ink, width),
-    twoLines(isClass ? card.classLine : card.privateSpaceLine, cardColours.body, width),
+  const parts: TopPart[] = [
+    { kind: 'kicker', text: isClass ? card.classes : card.privateSpace },
+    { kind: 'title', text: title, colour: cardColours.ink },
+    { kind: 'line', text: isClass ? card.classLine : card.privateSpaceLine, colour: cardColours.body },
   ];
+  const top = fittedTop(parts, width, true);
   const foot = cardFoot(isClass ? card.actions.joinClass : card.actions.logInToOpen, '');
   const background = isClass ? cardColours.pink : cardColours.box;
   return circleCard({ background, icon: isClass ? icons.graduation : icons.lock, top, foot }, brand);
