@@ -1,0 +1,487 @@
+{
+  "id": "tr-de-koenig-heinrich-vi-dritter-teil",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "König Heinrich VI.",
+      "speaker": [
+        "König Heinrich"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von England, zweimal abgesetzt",
+        "personality": "Sanft und heiligmäßig; er wünscht, er wäre ein Schäfer."
+      }
+    },
+    {
+      "name": "Königin Margareta",
+      "speaker": [
+        "Margareta"
+      ],
+      "role": "antagonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Heinrichs Königin, Anführerin des Heeres von Lancaster",
+        "personality": "Eine wilde Kämpferin für die Rechte ihres Sohnes.",
+        "key_lines": "York nennt sie ein \"Tigerherz, in Weiberhaut gesteckt\"."
+      }
+    },
+    {
+      "name": "Richard, Herzog von York",
+      "speaker": [
+        "York"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Thronanwärter"
+      }
+    },
+    {
+      "name": "Eduard",
+      "speaker": [
+        "Eduard",
+        "König Eduard"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Graf von March; nachmals König Eduard IV.",
+        "occupation": "Yorks ältester Sohn",
+        "personality": "Tapfer, aber von seinen Begierden gelenkt."
+      }
+    },
+    {
+      "name": "Richard von Gloster",
+      "speaker": [
+        "Richard",
+        "Gloster"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Yorks Sohn, nachmals König Richard III.",
+        "appearance": "Mit einem Buckel geboren",
+        "personality": "Grausam, witzig und grenzenlos ehrgeizig.",
+        "key_lines": "\"Ich leihe Farben dem Chamäleon\""
+      }
+    },
+    {
+      "name": "George, Herzog von Clarence",
+      "speaker": [
+        "Clarence",
+        "George"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Yorks Sohn, der zweimal die Seite wechselt"
+      }
+    },
+    {
+      "name": "Rutland",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Yorks jüngster Sohn, von Clifford getötet"
+      }
+    },
+    {
+      "name": "Der Graf von Warwick",
+      "speaker": [
+        "Warwick"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Der Königsmacher",
+        "occupation": "Der mächtigste Graf Englands"
+      }
+    },
+    {
+      "name": "Lord Clifford",
+      "speaker": [
+        "Clifford"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Lord der Partei Lancaster, der seinen Vater rächt"
+      }
+    },
+    {
+      "name": "Lady Grey",
+      "speaker": [
+        "Lady Grey",
+        "Königin Elisabeth"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Elisabeth Woodville; nachmals Königin Elisabeth",
+        "occupation": "Eine Witwe, die Eduard IV. heiratet"
+      }
+    },
+    {
+      "name": "Eduard, Prinz von Wales",
+      "speaker": [
+        "Prinz"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Sohn Heinrichs und Margaretas"
+      }
+    },
+    {
+      "name": "König Ludwig von Frankreich",
+      "speaker": [
+        "König Ludwig"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von Frankreich"
+      }
+    },
+    {
+      "name": "Lady Bona",
+      "speaker": [
+        "Bona"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Schwester der französischen Königin, als Eduards Braut vorgeschlagen"
+      }
+    },
+    {
+      "name": "Der Graf von Oxford",
+      "speaker": [
+        "Oxford"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Lord der Partei Lancaster"
+      }
+    },
+    {
+      "name": "Der Marquis von Montague",
+      "speaker": [
+        "Montague"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Warwicks Bruder"
+      }
+    },
+    {
+      "name": "Lord Hastings",
+      "speaker": [
+        "Hastings"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Lord der Partei York"
+      }
+    },
+    {
+      "name": "Der Sohn, der seinen Vater erschlagen hat",
+      "speaker": [
+        "Sohn"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Soldat bei Towton"
+      }
+    },
+    {
+      "name": "Der Vater, der seinen Sohn erschlagen hat",
+      "speaker": [
+        "Vater"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Soldat bei Towton"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "König Heinrich VI.",
+      "to": "Königin Margareta",
+      "kind": "partner_of"
+    },
+    {
+      "from": "König Heinrich VI.",
+      "to": "Eduard, Prinz von Wales",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Königin Margareta",
+      "to": "Eduard, Prinz von Wales",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Richard, Herzog von York",
+      "to": "Eduard",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Richard, Herzog von York",
+      "to": "Richard von Gloster",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Richard, Herzog von York",
+      "to": "George, Herzog von Clarence",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Richard, Herzog von York",
+      "to": "Rutland",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Eduard",
+      "to": "Richard von Gloster",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Eduard",
+      "to": "George, Herzog von Clarence",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Richard von Gloster",
+      "to": "George, Herzog von Clarence",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Eduard",
+      "to": "Lady Grey",
+      "kind": "partner_of",
+      "from_chapter": "Dritter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Der Graf von Warwick",
+      "to": "Der Marquis von Montague",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Der Graf von Warwick",
+      "to": "Eduard",
+      "kind": "ally_of",
+      "note": "Warwick macht Eduard zum König und wendet sich gegen ihn, als Eduard Lady Grey heiratet.",
+      "from_chapter": "Erster Aufzug, Erste Szene"
+    },
+    {
+      "from": "Der Graf von Warwick",
+      "to": "Eduard",
+      "kind": "enemy_of",
+      "from_chapter": "Dritter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Lord Clifford",
+      "to": "Rutland",
+      "kind": "killed",
+      "from_chapter": "Erster Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Königin Margareta",
+      "to": "Richard, Herzog von York",
+      "kind": "killed",
+      "note": "Mit Clifford, nachdem sie ihn mit einem in Rutlands Blut getauchten Tuch verhöhnt hat.",
+      "from_chapter": "Erster Aufzug, Vierte Szene"
+    },
+    {
+      "from": "Eduard",
+      "to": "Der Graf von Warwick",
+      "kind": "killed",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Eduard",
+      "to": "Eduard, Prinz von Wales",
+      "kind": "killed",
+      "note": "Mit seinen Brüdern bei Tewkesbury.",
+      "from_chapter": "Fünfter Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Richard von Gloster",
+      "to": "König Heinrich VI.",
+      "kind": "killed",
+      "from_chapter": "Fünfter Aufzug, Sechste Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es im Stück geht",
+          "body": "Die Rosenkriege auf ihrem blutigsten Höhepunkt. York wird getötet, sein Sohn wird Eduard IV., der Königsmacher Warwick wechselt die Seite, und die Krone geht von Hand zu Hand, bis die Partei Lancaster bei Tewkesbury vernichtet ist. Durch alles hindurch wetzt Richard von Gloster sein Messer für den Thron."
+        }
+      ]
+    },
+    {
+      "preset": "history",
+      "entries": [
+        {
+          "title": "Die wirklichen Ereignisse",
+          "body": "Umfasst 1455 bis 1471: die Schlachten bei Wakefield (1460), Towton (1461), Barnet und Tewkesbury (1471) und den Tod Heinrichs VI. im Turm.",
+          "tags": [
+            "Geschichte"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Der Maulwurfshügel bei Wakefield",
+          "body": "Margareta stellt den gefangenen York auf einen Maulwurfshügel und krönt ihn mit Papier.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Towton",
+          "body": "Heinrich sitzt auf einem Maulwurfshügel und sieht einen Sohn, der seinen Vater erschlagen hat, und einen Vater, der seinen Sohn erschlagen hat.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Der Turm von London",
+          "body": "Heinrichs Gefängnis, in dem Richard ihn ermordet.",
+          "tags": [
+            "Ort"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Bürgerkrieg",
+          "body": "Familien zerstören sich selbst; die Szene bei Towton zeigt es im Kleinen."
+        },
+        {
+          "title": "Gebrochene Eide",
+          "body": "Fast jeder Schwur im Stück wird gebrochen."
+        },
+        {
+          "title": "Der Aufstieg eines Schurken",
+          "body": "Richards langer Monolog bereitet Richard III. vor."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Beruht auf den Chroniken von Hall und Holinshed. Um 1591 entstanden; eine frühe Fassung wurde 1595 als The True Tragedy of Richard Duke of York gedruckt. Die deutsche Übersetzung stammt von August Wilhelm Schlegel."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Heinrich enterbt seinen Sohn",
+      "from_chapter": "",
+      "description": "York setzt sich auf den Thron. Um die Krone auf Lebenszeit zu behalten, willigt Heinrich ein, dass Yorks Haus ihm nachfolgt; Margareta ist außer sich und stellt ein Heer auf."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Rutland getötet",
+      "description": "Clifford ermordet Yorks jungen Sohn Rutland."
+    },
+    {
+      "chapter": "Erster Aufzug, Vierte Szene",
+      "title": "Yorks Tod",
+      "description": "Margareta verhöhnt den gefangenen York mit einer Papierkrone und einem mit Rutlands Blut befleckten Tuch; sie und Clifford erstechen ihn.",
+      "date": "1460"
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Drei Sonnen",
+      "description": "Eduard und Richard sehen drei Sonnen am Himmel und hören vom Tod ihres Vaters."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Fünfte Szene",
+      "title": "Der Maulwurfshügel bei Towton",
+      "description": "Heinrich klagt auf einem Maulwurfshügel, während ein Sohn und ein Vater entdecken, wen sie getötet haben.",
+      "date": "1461"
+    },
+    {
+      "chapter": "Zweiter Aufzug, Sechste Szene",
+      "title": "Clifford stirbt",
+      "description": "Clifford stirbt; Eduard soll gekrönt und Warwick nach Frankreich geschickt werden, um seine Heirat zu stiften."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Eduard heiratet Lady Grey; Richards Monolog",
+      "description": "Eduard wirbt um die Witwe Lady Grey und heiratet sie. Allein enthüllt Richard seinen Ehrgeiz nach der Krone."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Warwick wechselt die Seite",
+      "description": "In Frankreich, gedemütigt durch Eduards Heirat, schließt sich Warwick Margareta an."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Eduard gefangen",
+      "description": "Warwick überwältigt Eduard und nimmt ihm die Krone."
+    },
+    {
+      "chapter": "Vierter Aufzug, Sechste Szene",
+      "title": "Heinrich wieder eingesetzt",
+      "description": "Heinrich herrscht kurz wieder, mit Warwick als Protektor."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Clarence kehrt zurück",
+      "description": "Clarence verlässt Warwick und schließt sich wieder seinen Brüdern an."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Barnet",
+      "description": "Warwick stirbt auf dem Schlachtfeld.",
+      "date": "1471"
+    },
+    {
+      "chapter": "Fünfter Aufzug, Fünfte Szene",
+      "title": "Tewkesbury",
+      "description": "Die Brüder aus dem Haus York erstechen Prinz Eduard vor den Augen seiner Mutter."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Sechste Szene",
+      "title": "Heinrich ermordet",
+      "description": "Richard tötet Heinrich im Turm und plant, seine eigenen Brüder aus dem Weg zu räumen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Siebente Szene",
+      "title": "Eduard auf dem Thron",
+      "description": "Eduard feiert den Frieden mit seinem neugeborenen Sohn; Richard küsst das Kind wie Judas."
+    }
+  ],
+  "title": "König Heinrich VI. Dritter Teil",
+  "author": "William Shakespeare"
+}

@@ -1,0 +1,483 @@
+{
+  "id": "tr-de-koenig-heinrich-viii",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "König Heinrich VIII.",
+      "speaker": [
+        "König"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von England",
+        "personality": "Herzhaft und gebieterisch; im Lauf des Stücks wächst er in seinem eigenen Urteil."
+      }
+    },
+    {
+      "name": "Kardinal Wolsey",
+      "speaker": [
+        "Wolsey"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Lordkanzler und Erzbischof von York",
+        "personality": "Glänzend begabt, stolz und habgierig.",
+        "arc": "Steigt über den Adel auf und stürzt, als seine geheimen Papiere den König erreichen.",
+        "key_lines": "\"Ein langes Fahrewohl all meiner Größe!\""
+      }
+    },
+    {
+      "name": "Königin Katharina",
+      "speaker": [
+        "Königin",
+        "Katharina"
+      ],
+      "role": "deuteragonist",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Katharina von Aragonien",
+        "occupation": "Heinrichs erste Königin",
+        "personality": "Würdevoll, ehrlich und standhaft.",
+        "arc": "Weigert sich, die Zuständigkeit des Gerichts anzuerkennen, wird geschieden und stirbt in der Verbannung, verzeihend."
+      }
+    },
+    {
+      "name": "Anna Bullen",
+      "speaker": [
+        "Anna"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Anne Boleyn",
+        "occupation": "Hoffräulein, nachmals Heinrichs zweite Königin"
+      }
+    },
+    {
+      "name": "Der Herzog von Buckingham",
+      "speaker": [
+        "Buckingham"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein großer Edelmann und Wolseys Feind",
+        "backstory": "Auf falsches Zeugnis hin des Hochverrats angeklagt und hingerichtet."
+      }
+    },
+    {
+      "name": "Der Herzog von Norfolk",
+      "speaker": [
+        "Norfolk"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein führender Edelmann"
+      }
+    },
+    {
+      "name": "Der Herzog von Suffolk",
+      "speaker": [
+        "Suffolk"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein führender Edelmann"
+      }
+    },
+    {
+      "name": "Der Graf von Surrey",
+      "speaker": [
+        "Surrey"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Buckinghams Schwiegersohn"
+      }
+    },
+    {
+      "name": "Der Lord Kämmerer",
+      "speaker": [
+        "Lord Kämmerer",
+        "Der Lord Kämmerer"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Beamter des königlichen Hofhalts"
+      }
+    },
+    {
+      "name": "Thomas Cranmer",
+      "speaker": [
+        "Cranmer"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Erzbischof von Canterbury",
+        "key_lines": "Seine Prophezeiung von der glanzvollen Regierung der neugeborenen Elisabeth."
+      }
+    },
+    {
+      "name": "Stephen Gardiner",
+      "speaker": [
+        "Gardiner"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Bischof von Winchester, Cranmers Feind"
+      }
+    },
+    {
+      "name": "Thomas Cromwell",
+      "speaker": [
+        "Cromwell"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Wolseys treuer Diener, nachmals Rat des Königs"
+      }
+    },
+    {
+      "name": "Kardinal Campejus",
+      "speaker": [
+        "Campejus"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Legat des Papstes"
+      }
+    },
+    {
+      "name": "Griffith",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Katharinas Kammerherr"
+      }
+    },
+    {
+      "name": "Die alte Hofdame",
+      "speaker": [
+        "Hofdame"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Annas Gefährtin, offenherzig und weltklug"
+      }
+    },
+    {
+      "name": "Sir Thomas Lovell",
+      "speaker": [
+        "Lovell"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Höfling"
+      }
+    },
+    {
+      "name": "Lord Sands",
+      "speaker": [
+        "Sands"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein lustiger Höfling"
+      }
+    },
+    {
+      "name": "Die Edelleute",
+      "speaker": [
+        "Erster",
+        "Zweiter",
+        "Dritter"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Höflinge, die von den Ereignissen auf den Straßen berichten"
+      }
+    },
+    {
+      "name": "Prinzessin Elisabeth",
+      "role": "mentioned",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Die kleine Tochter Heinrichs und Annas, nachmals Elisabeth I."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "König Heinrich VIII.",
+      "to": "Königin Katharina",
+      "kind": "partner_of",
+      "note": "Zwanzig Jahre verheiratet; im Stück geschieden."
+    },
+    {
+      "from": "König Heinrich VIII.",
+      "to": "Anna Bullen",
+      "kind": "loves",
+      "from_chapter": "Erster Aufzug, Vierte Szene"
+    },
+    {
+      "from": "König Heinrich VIII.",
+      "to": "Anna Bullen",
+      "kind": "partner_of",
+      "from_chapter": "Dritter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "König Heinrich VIII.",
+      "to": "Prinzessin Elisabeth",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Anna Bullen",
+      "to": "Prinzessin Elisabeth",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Anna Bullen",
+      "to": "Königin Katharina",
+      "kind": "works_for"
+    },
+    {
+      "from": "Kardinal Wolsey",
+      "to": "König Heinrich VIII.",
+      "kind": "works_for"
+    },
+    {
+      "from": "Kardinal Wolsey",
+      "to": "Der Herzog von Buckingham",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Kardinal Wolsey",
+      "to": "Königin Katharina",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Der Herzog von Norfolk",
+      "to": "Kardinal Wolsey",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Der Graf von Surrey",
+      "to": "Kardinal Wolsey",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Der Graf von Surrey",
+      "to": "Der Herzog von Buckingham",
+      "kind": "custom",
+      "custom_label": "Schwiegersohn von",
+      "reverse_label": "Schwiegervater von"
+    },
+    {
+      "from": "Thomas Cromwell",
+      "to": "Kardinal Wolsey",
+      "kind": "works_for"
+    },
+    {
+      "from": "Stephen Gardiner",
+      "to": "Thomas Cranmer",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "König Heinrich VIII.",
+      "to": "Thomas Cranmer",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Griffith",
+      "to": "Königin Katharina",
+      "kind": "works_for"
+    },
+    {
+      "from": "Die alte Hofdame",
+      "to": "Anna Bullen",
+      "kind": "friend_of"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es im Stück geht",
+          "body": "Am Hof Heinrichs VIII. vernichtet der allmächtige Kardinal Wolsey den Herzog von Buckingham und stürzt dann selbst. Heinrich lässt sich von Königin Katharina scheiden, um Anna Bullen zu heiraten, schützt Erzbischof Cranmer vor seinen Feinden, und das Stück endet mit der Taufe des Kindes, das Elisabeth I. werden wird."
+        }
+      ]
+    },
+    {
+      "preset": "history",
+      "entries": [
+        {
+          "title": "Die wirklichen Ereignisse",
+          "body": "Drängt 1520 bis 1533 zusammen: das Treffen auf dem Feld des Güldenen Tuchs, Buckinghams Hinrichtung (1521), den Scheidungsprozess in Blackfriars (1529), Wolseys Sturz (1529), Annas Krönung und Elisabeths Geburt (1533). Cranmers Verhör (1544) wird vorverlegt.",
+          "tags": [
+            "Geschichte"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Das Feld des Güldenen Tuchs",
+          "body": "Das prunkvolle Treffen des englischen und des französischen Königs, von dem die erste Szene erzählt.",
+          "tags": [
+            "Ereignis"
+          ]
+        },
+        {
+          "title": "Wolseys Bankett",
+          "body": "Wo Heinrich, maskiert, Anna zum ersten Mal begegnet.",
+          "tags": [
+            "Ereignis"
+          ]
+        },
+        {
+          "title": "Blackfriars",
+          "body": "Wo über die Scheidung verhandelt wird und Katharina das Gericht verlässt.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Das Inventar",
+          "body": "Wolseys geheime Papiere, die seinen Reichtum auflisten, gelangen versehentlich zum König.",
+          "tags": [
+            "Gegenstand"
+          ]
+        },
+        {
+          "title": "Maskenspiel und Festzug",
+          "body": "Das Stück ist reich an Aufzügen: eine Krönung, eine Taufe und Katharinas Vision von Geistern.",
+          "tags": [
+            "Bild"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Der Fall der Großen",
+          "body": "Buckingham, Wolsey und Katharina stürzen jeder und begegnen dem Fall mit Würde."
+        },
+        {
+          "title": "Wahrheit",
+          "body": "Sein anderer Titel war All Is True (Alles ist wahr); vieles im Stück handelt von Gerücht und Bericht."
+        },
+        {
+          "title": "Vorsehung",
+          "body": "Aus den Stürzen geht Elisabeth hervor, gepriesen in Cranmers Prophezeiung."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Beruht auf Holinsheds Chronik und John Foxes Acts and Monuments. 1613 mit John Fletcher geschrieben; bei einer Aufführung setzte ein Kanonenschuss das Globe-Theater in Brand. 1623 zuerst gedruckt. Die deutsche Übersetzung stammt von Wolf Graf Baudissin."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Prolog",
+      "title": "Ein ernstes Stück",
+      "from_chapter": "",
+      "description": "Der Prolog verspricht eine edle, traurige Geschichte, keine lustige."
+    },
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Buckingham verhaftet",
+      "description": "Buckingham wettert gegen Wolseys Hochmut und wird wegen Hochverrats verhaftet.",
+      "date": "1521"
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Katharina ergreift das Wort",
+      "description": "Die Königin erzählt Heinrich von Wolseys ungerechten Steuern; Buckinghams Verwalter sagt gegen ihn aus."
+    },
+    {
+      "chapter": "Erster Aufzug, Vierte Szene",
+      "title": "Wolseys Bankett",
+      "description": "Heinrich tanzt maskiert mit Anna Bullen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Buckinghams Abschied",
+      "description": "Auf dem Weg zur Hinrichtung vergibt Buckingham seinen Feinden."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Anna wird Marquise",
+      "description": "Anna bedauert Katharina; der König macht Anna zur Marquise von Pembroke."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Vierte Szene",
+      "title": "Der Scheidungsprozess",
+      "description": "Katharina kniet vor Heinrich, klagt Wolsey an und verlässt das Gericht.",
+      "date": "1529"
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Wolseys Sturz",
+      "description": "Heinrich liest Wolseys Inventar seiner Reichtümer und seine Briefe an den Papst; Wolsey verliert seine Ämter und nimmt Abschied von seiner Größe."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Anna gekrönt",
+      "description": "Edelleute beschreiben Annas Krönungszug.",
+      "date": "1533"
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Katharinas Tod",
+      "description": "Katharina hört von Wolseys Tod, sieht eine Vision von Geistern und stirbt in Frieden."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Cranmer vor dem Staatsrat",
+      "description": "Gardiner und der Rat wollen Cranmer in den Turm schicken; er zeigt den Ring des Königs, und Heinrich weist sie zurecht."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Vierte Szene",
+      "title": "Die Taufe",
+      "description": "Bei Elisabeths Taufe prophezeit Cranmer ihre glanzvolle Regierung und die ihres Nachfolgers."
+    },
+    {
+      "chapter": "Epilog",
+      "title": "Epilog",
+      "description": "Der Sprecher hofft, dass die guten Frauen im Publikum das Stück mögen."
+    }
+  ],
+  "title": "König Heinrich VIII.",
+  "author": "William Shakespeare"
+}

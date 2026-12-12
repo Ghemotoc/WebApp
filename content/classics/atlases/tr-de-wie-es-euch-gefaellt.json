@@ -1,0 +1,439 @@
+{
+  "id": "tr-de-wie-es-euch-gefaellt",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Rosalinde",
+      "role": "protagonist",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Ganymed (ihre Verkleidung als junger Mann)",
+        "occupation": "Tochter des vertriebenen Herzogs",
+        "personality": "Geistreich, herzlich, klarsichtig in der Liebe und voller Übermut.",
+        "arc": "Vom Hof verbannt, flieht sie als Knabe in den Ardenner Wald und lehrt Orlando, wie er um sie werben soll.",
+        "key_lines": "\"die Menschen sind von Zeit zu Zeit gestorben, und die Würmer haben sie verzehrt, aber nicht aus Liebe.\""
+      }
+    },
+    {
+      "name": "Orlando",
+      "role": "deuteragonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Jüngster Sohn des Freiherrn Roland de Boys",
+        "personality": "Stark, großherzig und liebeskrank; er hängt Gedichte an Rosalinde an die Bäume.",
+        "backstory": "Sein älterer Bruder Oliver hält ihn ohne Erziehung und trachtet ihm nach dem Leben."
+      }
+    },
+    {
+      "name": "Celia",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Aliena (ihre Verkleidung als Schäferin)",
+        "occupation": "Friedrichs Tochter",
+        "personality": "Treu und verspielt; sie verlässt ihren Vater, um mit Rosalinde zu gehen."
+      }
+    },
+    {
+      "name": "Probstein",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Der Narr des Hofes",
+        "personality": "Ein spöttischer Witzbold, der den Cousinen in den Wald folgt."
+      }
+    },
+    {
+      "name": "Jaques",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Edelmann im Gefolge des vertriebenen Herzogs",
+        "personality": "Schwermütig, scharf beobachtend und unbeteiligt.",
+        "key_lines": "\"Die ganze Welt ist Bühne, / Und alle Frau'n und Männer bloße Spieler.\""
+      }
+    },
+    {
+      "name": "Oliver",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ältester Sohn des Freiherrn Roland de Boys",
+        "arc": "Von dem Bruder, dem er Unrecht tat, vor einer Löwin gerettet, bereut er und verliebt sich in Celia."
+      }
+    },
+    {
+      "name": "Der vertriebene Herzog",
+      "speaker": [
+        "Herzog"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Der rechtmäßige Herzog, in den Wald verbannt",
+        "key_lines": "\"Süß ist die Frucht der Widerwärtigkeit\""
+      }
+    },
+    {
+      "name": "Herzog Friedrich",
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Bruder des Herzogs und Usurpator seines Gebiets",
+        "arc": "Er zieht gegen den Wald, um seinen Bruder zu töten, trifft einen Einsiedler und entsagt der Welt."
+      }
+    },
+    {
+      "name": "Adam",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein alter Diener der Familie de Boys",
+        "personality": "Treu; er gibt Orlando sein Erspartes und folgt ihm."
+      }
+    },
+    {
+      "name": "Silvius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein junger Schäfer, hoffnungslos in Phöbe verliebt"
+      }
+    },
+    {
+      "name": "Phöbe",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine Schäferin, die Silvius verschmäht und sich in 'Ganymed' verliebt"
+      }
+    },
+    {
+      "name": "Corinnus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein alter Schäfer"
+      }
+    },
+    {
+      "name": "Käthchen",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Ein Bauernmädchen, das Probstein heiratet"
+      }
+    },
+    {
+      "name": "Wilhelm",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Bauernbursche, in Käthchen verliebt"
+      }
+    },
+    {
+      "name": "Charles",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Friedrichs Ringer"
+      }
+    },
+    {
+      "name": "Amiens",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Edelmann im Gefolge des vertriebenen Herzogs, der im Wald singt"
+      }
+    },
+    {
+      "name": "Le Beau",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Hofmann in Friedrichs Diensten"
+      }
+    },
+    {
+      "name": "Jaques de Boys",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Mittlerer Sohn des Freiherrn Roland de Boys"
+      }
+    },
+    {
+      "name": "Hymen",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "species": "Gott der Ehe",
+        "occupation": "Erscheint bei den Hochzeiten"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Der vertriebene Herzog",
+      "to": "Rosalinde",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Herzog Friedrich",
+      "to": "Celia",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Der vertriebene Herzog",
+      "to": "Herzog Friedrich",
+      "kind": "sibling_of",
+      "note": "Friedrich hat seinen älteren Bruder vom Thron gestoßen."
+    },
+    {
+      "from": "Rosalinde",
+      "to": "Celia",
+      "kind": "cousin_of",
+      "cousin_degree": 1,
+      "note": "Einander näher als Schwestern."
+    },
+    {
+      "from": "Oliver",
+      "to": "Orlando",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Oliver",
+      "to": "Jaques de Boys",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Orlando",
+      "to": "Jaques de Boys",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Rosalinde",
+      "to": "Orlando",
+      "kind": "loves"
+    },
+    {
+      "from": "Orlando",
+      "to": "Rosalinde",
+      "kind": "loves"
+    },
+    {
+      "from": "Oliver",
+      "to": "Orlando",
+      "kind": "resents",
+      "note": "Bis Orlando ihm das Leben rettet."
+    },
+    {
+      "from": "Oliver",
+      "to": "Celia",
+      "kind": "loves",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Silvius",
+      "to": "Phöbe",
+      "kind": "loves"
+    },
+    {
+      "from": "Phöbe",
+      "to": "Rosalinde",
+      "kind": "loves",
+      "note": "Sie hält Rosalinde für den Jüngling Ganymed.",
+      "from_chapter": "Dritter Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Probstein",
+      "to": "Käthchen",
+      "kind": "partner_of",
+      "from_chapter": "Fünfter Aufzug, Vierte Szene"
+    },
+    {
+      "from": "Wilhelm",
+      "to": "Käthchen",
+      "kind": "loves"
+    },
+    {
+      "from": "Adam",
+      "to": "Orlando",
+      "kind": "works_for"
+    },
+    {
+      "from": "Jaques",
+      "to": "Der vertriebene Herzog",
+      "kind": "works_for"
+    },
+    {
+      "from": "Amiens",
+      "to": "Der vertriebene Herzog",
+      "kind": "works_for"
+    },
+    {
+      "from": "Probstein",
+      "to": "Herzog Friedrich",
+      "kind": "works_for"
+    },
+    {
+      "from": "Charles",
+      "to": "Herzog Friedrich",
+      "kind": "works_for"
+    },
+    {
+      "from": "Corinnus",
+      "to": "Rosalinde",
+      "kind": "works_for",
+      "note": "Rosalinde und Celia kaufen die Hütte und die Herde, die er hütet.",
+      "from_chapter": "Zweiter Aufzug, Vierte Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Rosalinde, von ihrem Oheim, dem Usurpator, verbannt, flieht als junger Mann verkleidet mit ihrer Cousine Celia und dem Narren Probstein in den Ardenner Wald. Dort trifft sie Orlando, der vor seinem mörderischen Bruder geflohen ist und Liebesgedichte an sie schreibt, und lehrt ihn, unerkannt, wie man liebt."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Der Hof",
+          "body": "Der Hof Herzog Friedrichs: misstrauisch, gefährlich und schnell mit der Verbannung.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Der Ardenner Wald",
+          "body": "Eine grüne Welt der Verbannten, Schäfer und Lieder, in der die Regeln des Hofes nicht gelten, kalte Winde wehen und Löwen streifen.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Liebesgedichte",
+          "body": "Orlando schnitzt und hängt Verse an Rosalinde an die Bäume des Waldes.",
+          "tags": [
+            "Gegenstand"
+          ]
+        },
+        {
+          "title": "Der Ringkampf",
+          "body": "Orlando besiegt Charles, den Ringer des Herzogs; Rosalinde schenkt ihm ihre Kette.",
+          "tags": [
+            "Ereignis"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Hof und Land",
+          "body": "Ist das Leben fern vom Hof einfacher und wahrer, oder hat jeder Ort seine Torheiten?"
+        },
+        {
+          "title": "Die Liebe und ihr Spiel",
+          "body": "Rosalinde spottet über die romantische Liebe und steckt doch tief in ihr; ihre Verkleidung lässt sie prüfen, was Liebe wirklich ist."
+        },
+        {
+          "title": "Geschlecht und Verkleidung",
+          "body": "Ein Knabe spielt eine Frau, die einen Mann spielt, der eine Frau spielt; der Epilog scherzt darüber."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Nach Thomas Lodges Prosaroman Rosalynde (1590). Um 1599 geschrieben; zuerst 1623 gedruckt. Die deutsche Übersetzung stammt von August Wilhelm Schlegel."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Brüder im Streit",
+      "description": "Orlando beklagt sich über die Behandlung durch seinen Bruder Oliver. Oliver stachelt den Ringer Charles an, Orlando das Genick zu brechen."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Der Ringkampf",
+      "description": "Orlando besiegt Charles. Er und Rosalinde verlieben sich auf den ersten Blick."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Rosalinde verbannt",
+      "description": "Herzog Friedrich verbannt Rosalinde. Celia geht mit ihr, beide verkleidet, und mit Probstein."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Der verbannte Hof",
+      "description": "Der vertriebene Herzog preist das einfache Leben im Wald."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Orlando flieht",
+      "description": "Von Adam gewarnt, dass Oliver ihn töten will, zieht Orlando mit dem alten Diener fort."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Siebente Szene",
+      "title": "Die ganze Welt ist Bühne",
+      "description": "Orlando stürmt in das Mahl des Herzogs, verlangt Essen für Adam und wird willkommen geheißen. Jaques beschreibt die sieben Lebensalter des Menschen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Gedichte an den Bäumen",
+      "description": "Rosalinde findet Orlandos Verse und bietet ihm als Ganymed an, ihn von der Liebe zu heilen, wenn er um sie wirbt, als wäre sie Rosalinde."
+    },
+    {
+      "chapter": "Dritter Aufzug, Fünfte Szene",
+      "title": "Phöbe verliebt sich in Ganymed",
+      "description": "Rosalinde schilt die hochmütige Phöbe, die sich daraufhin in sie verliebt."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Die Werbung zum Schein",
+      "description": "Ganymed und Orlando spielen Liebeswerbung und halten sogar eine Scheinhochzeit."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Die Löwin",
+      "description": "Der verwandelte Oliver berichtet, wie Orlando ihn vor einer Löwin rettete und verwundet wurde. Rosalinde fällt in Ohnmacht."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Versprechen",
+      "description": "Oliver und Celia lieben sich. Rosalinde verspricht, bis morgen alle Liebeshändel zu lösen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Vierte Szene",
+      "title": "Vier Hochzeiten",
+      "description": "Hymen führt Rosalinde in Frauenkleidern herein. Vier Paare heiraten, und es kommt die Nachricht, dass Herzog Friedrich Einsiedler geworden ist und seinem Bruder alles zurückgibt."
+    },
+    {
+      "chapter": "Epilog",
+      "title": "Rosalindes Epilog",
+      "description": "Rosalinde bittet das Publikum um Beifall."
+    }
+  ],
+  "title": "Wie es euch gefällt",
+  "author": "William Shakespeare"
+}

@@ -1,0 +1,358 @@
+{
+  "id": "tr-de-liebes-leid-und-lust",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Ferdinand, König von Navarra",
+      "speaker": [
+        "König"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von Navarra",
+        "wants": "Seinen Hof zu einer kleinen Akademie zu machen, mit drei Jahren Studium, Fasten und ohne Frauen."
+      }
+    },
+    {
+      "name": "Biron",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Herr im Gefolge des Königs",
+        "personality": "Der Witzigste der Herren; er zweifelt von Anfang an am Schwur und unterschreibt ihn doch.",
+        "key_lines": "\"Aus Frauenaugen zieh' ich diese Lehre; / Sie sind der Grund, das Buch, die hohe Schule\""
+      }
+    },
+    {
+      "name": "Longaville",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Herr im Gefolge des Königs"
+      }
+    },
+    {
+      "name": "Dumain",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Herr im Gefolge des Königs"
+      }
+    },
+    {
+      "name": "Die Prinzessin von Frankreich",
+      "speaker": [
+        "Prinzessin"
+      ],
+      "role": "deuteragonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Tochter des Königs von Frankreich",
+        "backstory": "Als Gesandte geschickt, um einen Streit um Aquitanien zu schlichten."
+      }
+    },
+    {
+      "name": "Rosaline",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Ein Hoffräulein der Prinzessin",
+        "personality": "Dunkeläugig und scharfzüngig, Birons ebenbürtiges Gegenüber."
+      }
+    },
+    {
+      "name": "Maria",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Ein Hoffräulein der Prinzessin"
+      }
+    },
+    {
+      "name": "Katharine",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Ein Hoffräulein der Prinzessin"
+      }
+    },
+    {
+      "name": "Boyet",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Herr im Gefolge der Prinzessin",
+        "personality": "Ein höfischer Klatschbote und Vermittler."
+      }
+    },
+    {
+      "name": "Don Adriano de Armado",
+      "speaker": [
+        "Armado"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein phantastischer Spanier am Hof",
+        "personality": "Aufgeblasen, voll großer Worte und verliebt in das Milchmädchen Jacquenette."
+      }
+    },
+    {
+      "name": "Motte",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Page des Don Adriano de Armado",
+        "personality": "Klein, flink und vorlaut."
+      }
+    },
+    {
+      "name": "Schädel",
+      "speaker": [
+        "Schädel",
+        "Schädbl"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Bauer",
+        "backstory": "Mit Jacquenette ertappt, gegen das neue Gesetz des Königs."
+      }
+    },
+    {
+      "name": "Jacquenette",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Ein Milchmädchen"
+      }
+    },
+    {
+      "name": "Holofernes",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Schulmeister",
+        "personality": "Liebt Latein und lange Wörter."
+      }
+    },
+    {
+      "name": "Sir Nathanael",
+      "speaker": [
+        "Nathanael"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Dorfpfarrer"
+      }
+    },
+    {
+      "name": "Dumm",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Konstabel"
+      }
+    },
+    {
+      "name": "Mercade",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Herr, der Nachricht aus Frankreich bringt"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Ferdinand, König von Navarra",
+      "to": "Die Prinzessin von Frankreich",
+      "kind": "loves"
+    },
+    {
+      "from": "Biron",
+      "to": "Rosaline",
+      "kind": "loves"
+    },
+    {
+      "from": "Longaville",
+      "to": "Maria",
+      "kind": "loves"
+    },
+    {
+      "from": "Dumain",
+      "to": "Katharine",
+      "kind": "loves"
+    },
+    {
+      "from": "Biron",
+      "to": "Ferdinand, König von Navarra",
+      "kind": "works_for"
+    },
+    {
+      "from": "Longaville",
+      "to": "Ferdinand, König von Navarra",
+      "kind": "works_for"
+    },
+    {
+      "from": "Dumain",
+      "to": "Ferdinand, König von Navarra",
+      "kind": "works_for"
+    },
+    {
+      "from": "Rosaline",
+      "to": "Die Prinzessin von Frankreich",
+      "kind": "works_for"
+    },
+    {
+      "from": "Maria",
+      "to": "Die Prinzessin von Frankreich",
+      "kind": "works_for"
+    },
+    {
+      "from": "Katharine",
+      "to": "Die Prinzessin von Frankreich",
+      "kind": "works_for"
+    },
+    {
+      "from": "Boyet",
+      "to": "Die Prinzessin von Frankreich",
+      "kind": "works_for"
+    },
+    {
+      "from": "Motte",
+      "to": "Don Adriano de Armado",
+      "kind": "works_for"
+    },
+    {
+      "from": "Don Adriano de Armado",
+      "to": "Jacquenette",
+      "kind": "loves"
+    },
+    {
+      "from": "Schädel",
+      "to": "Jacquenette",
+      "kind": "custom",
+      "custom_label": "wirbt um",
+      "reverse_label": "umworben von"
+    },
+    {
+      "from": "Holofernes",
+      "to": "Sir Nathanael",
+      "kind": "friend_of"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Der König von Navarra und drei Herren schwören, drei Jahre zu studieren und Frauen zu meiden. Sogleich trifft die Prinzessin von Frankreich mit drei Damen ein, und jeder der Männer verliebt sich heimlich. Die Damen sind ihnen in allem über, und das Stück endet nicht mit Hochzeiten, sondern mit einem Jahr des Wartens."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Navarra",
+          "body": "Ein kleines Königreich, dessen Hof eine 'klein' Akademie' werden soll. Die Prinzessin und ihre Damen müssen draußen im Park lagern, da keine Frau den Hof betreten darf.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Der Schwur",
+          "body": "Drei Jahre Studium, eine Mahlzeit am Tag, wenig Schlaf und keine Frau im Umkreis einer Meile vom Hof.",
+          "tags": [
+            "Gegenstand"
+          ]
+        },
+        {
+          "title": "Die neun Helden",
+          "body": "Ein ungeschicktes Schauspiel von Helden, aufgeführt von Armado, Holofernes, Nathanael, Schädel und Motte vor dem Hof.",
+          "tags": [
+            "Ereignis"
+          ]
+        },
+        {
+          "title": "Die Maske der Moskowiten",
+          "body": "Die Herren werben, als Russen verkleidet, um die Damen; von Boyet gewarnt, tauschen die Damen ihre Liebespfänder, sodass jeder Mann um die falsche Frau wirbt.",
+          "tags": [
+            "Ereignis"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Worte und Witz",
+          "body": "Das Stück strotzt vor Wortspielen, Sonetten und prunkender Sprache und verspottet die, die Worte mehr lieben als das Leben."
+        },
+        {
+          "title": "Gelübde",
+          "body": "Leichtfertig geschworene Eide werden leichtfertig gebrochen; die Damen verlangen ein Jahr der Bewährung, bevor sie neuen glauben."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Keine einzelne Quelle ist bekannt; die Herren tragen Namen wirklicher Edelleute vom Hof Heinrichs von Navarra. Um 1594 bis 1596 geschrieben; zuerst 1598 gedruckt. Die deutsche Übersetzung stammt von Wolf Graf Baudissin; sie teilt die Szenen anders ein als die englischen Ausgaben."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Der Schwur",
+      "description": "Der König und seine Herren schwören auf drei Jahre Studium. Biron erinnert daran, dass die Prinzessin von Frankreich bald eintrifft. Schädel wird mit Jacquenette ertappt."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Armado verliebt",
+      "description": "Armado gesteht seinem Pagen Motte, dass er Jacquenette liebt."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Die Prinzessin trifft ein",
+      "description": "Die Prinzessin muss draußen im Park bleiben. Der König und die Herren begegnen den Damen und sind bezaubert."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Vertauschte Briefe",
+      "description": "Armado und Biron geben Schädel je einen Liebesbrief, den einen für Jacquenette, den anderen für Rosaline."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Der falsche Brief",
+      "description": "Schädel gibt Armados Brief der Prinzessin, die ihn zum Gelächter vorlesen lässt."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Vier Eidbrüchige",
+      "description": "Einer nach dem anderen versteckt, belauscht jeder Herr den nächsten beim Vorlesen eines Liebesgedichts. Biron verspottet die anderen, bis sein eigener Brief ans Licht kommt; sie beschließen, um die Damen zu werben."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Masken, Helden und Nachrichten",
+      "description": "Die Damen narren die verkleideten Herren, das komische Schauspiel der neun Helden fällt auseinander, und Mercade bringt die Nachricht, dass der König von Frankreich tot ist. Die Damen legen den Männern ein Jahr der Buße auf, bevor sie heiraten wollen."
+    }
+  ],
+  "title": "Liebes Leid und Lust",
+  "author": "William Shakespeare"
+}

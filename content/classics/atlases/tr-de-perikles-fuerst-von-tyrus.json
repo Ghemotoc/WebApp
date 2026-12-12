@@ -1,0 +1,454 @@
+{
+  "id": "tr-de-perikles-fuerst-von-tyrus",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Perikles",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Fürst von Tyrus",
+        "personality": "Edel, geduldig und leidgeprüft.",
+        "arc": "Flieht vor einem tödlichen Geheimnis, erleidet Schiffbruch, gewinnt eine Frau, verliert Frau und Tochter an das Meer und findet beide nach Jahren der Trauer wieder."
+      }
+    },
+    {
+      "name": "Marina",
+      "role": "deuteragonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Tochter des Perikles, auf dem Meer geboren",
+        "personality": "Tugendhaft, klug und so überzeugend, dass sie die Kunden eines Bordells bekehrt."
+      }
+    },
+    {
+      "name": "Thaisa",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Tochter des Königs Simonides, Gemahlin des Perikles",
+        "arc": "Bei der Geburt für tot gehalten und dem Meer übergeben, wird sie wiederbelebt und Priesterin der Diana."
+      }
+    },
+    {
+      "name": "Gower",
+      "speaker": [
+        "Gower"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Englischer Dichter des Mittelalters, Erzähler des Stücks"
+      }
+    },
+    {
+      "name": "Simonides",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von Pentapolis"
+      }
+    },
+    {
+      "name": "Helicanus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein treuer Lord, der Tyrus in Abwesenheit des Perikles regiert"
+      }
+    },
+    {
+      "name": "Antiochus",
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von Antiochien",
+        "secrets": "Lebt in Blutschande mit seiner Tochter."
+      }
+    },
+    {
+      "name": "Die Tochter des Antiochus",
+      "speaker": [
+        "Die Tochter"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Prinzessin von Antiochien"
+      }
+    },
+    {
+      "name": "Thaliard",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Von Antiochus ausgesandt, um Perikles zu töten"
+      }
+    },
+    {
+      "name": "Cleon",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Statthalter von Tharsus"
+      }
+    },
+    {
+      "name": "Dionysa",
+      "role": "antagonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Cleons Gemahlin",
+        "wants": "Marinas Tod, weil sie ihre eigene Tochter überstrahlt."
+      }
+    },
+    {
+      "name": "Cerimon",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein heilkundiger Lord aus Ephesus, der Thaisa wiederbelebt"
+      }
+    },
+    {
+      "name": "Lysimachus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Statthalter von Mitylene"
+      }
+    },
+    {
+      "name": "Leonin",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Dionysas Diener, der Marina ermorden soll"
+      }
+    },
+    {
+      "name": "Die Kupplerin",
+      "speaker": [
+        "Kupplerin"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Führt das Bordell in Mitylene"
+      }
+    },
+    {
+      "name": "Der Kuppler",
+      "speaker": [
+        "Kuppler"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ihr Partner im Bordell"
+      }
+    },
+    {
+      "name": "Bolz",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ihr Diener"
+      }
+    },
+    {
+      "name": "Lychorida",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Marinas Amme"
+      }
+    },
+    {
+      "name": "Die Fischer",
+      "speaker": [
+        "Erster Fischer",
+        "Zweiter Fischer",
+        "Dritter Fischer"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Fischer aus Pentapolis, die Perikles retten und seine Rüstung aus dem Netz ziehen"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Perikles",
+      "to": "Thaisa",
+      "kind": "partner_of",
+      "from_chapter": "Zweiter Akt, Sechste Szene"
+    },
+    {
+      "from": "Perikles",
+      "to": "Marina",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Thaisa",
+      "to": "Marina",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Simonides",
+      "to": "Thaisa",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Antiochus",
+      "to": "Die Tochter des Antiochus",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Antiochus",
+      "to": "Perikles",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Thaliard",
+      "to": "Antiochus",
+      "kind": "works_for"
+    },
+    {
+      "from": "Helicanus",
+      "to": "Perikles",
+      "kind": "works_for"
+    },
+    {
+      "from": "Cleon",
+      "to": "Dionysa",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Cleon",
+      "to": "Marina",
+      "kind": "custom",
+      "custom_label": "Pflegevater von",
+      "reverse_label": "aufgezogen von",
+      "from_chapter": "Dritter Akt, Vierte Szene"
+    },
+    {
+      "from": "Dionysa",
+      "to": "Marina",
+      "kind": "enemy_of",
+      "from_chapter": "Vierter Akt, Zweite Szene"
+    },
+    {
+      "from": "Leonin",
+      "to": "Dionysa",
+      "kind": "works_for"
+    },
+    {
+      "from": "Cerimon",
+      "to": "Thaisa",
+      "kind": "custom",
+      "custom_label": "belebt wieder",
+      "reverse_label": "wiederbelebt von",
+      "from_chapter": "Dritter Akt, Dritte Szene"
+    },
+    {
+      "from": "Lychorida",
+      "to": "Marina",
+      "kind": "works_for"
+    },
+    {
+      "from": "Lysimachus",
+      "to": "Marina",
+      "kind": "partner_of",
+      "note": "Am Ende verlobt.",
+      "from_chapter": "Fünfter Akt, Zweite Szene"
+    },
+    {
+      "from": "Bolz",
+      "to": "Die Kupplerin",
+      "kind": "works_for"
+    },
+    {
+      "from": "Der Kuppler",
+      "to": "Die Kupplerin",
+      "kind": "partner_of"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Erzählt vom alten Dichter Gower, folgt diese Romanze Perikles durch das östliche Mittelmeer: Er flieht vor einem mörderischen König, erleidet Schiffbruch, gewinnt Thaisa, verliert sie bei der Geburt auf See, lässt seine Tochter Marina von anderen aufziehen und findet Jahre später Frau und Tochter in einem doppelten Wiedersehen."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Antiochien",
+          "body": "Wo Freier ein Rätsel lösen müssen oder sterben; seine Lösung ist die Blutschande des Königs.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Tyrus",
+          "body": "Das eigene Reich des Perikles.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Tharsus",
+          "body": "Eine hungernde Stadt, der Perikles mit Korn hilft; später wächst Marina dort auf.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Pentapolis",
+          "body": "Wo Fischer Perikles retten und er ein Turnier und Thaisa gewinnt.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Ephesus",
+          "body": "Wo Thaisas Sarg an Land treibt und sie im Tempel der Diana dient.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Mitylene",
+          "body": "Wo Seeräuber Marina an ein Bordell verkaufen und wo Perikles sie findet.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Das Meer",
+          "body": "Es nimmt Perikles alles und gibt ihm alles zurück.",
+          "tags": [
+            "Bild"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Verlust und Wiederkehr",
+          "body": "Geduld im Leiden wird mit einem wundersamen Wiedersehen belohnt."
+        },
+        {
+          "title": "Tugend",
+          "body": "Marinas Güte übersteht einen Mordversuch, Seeräuber und ein Bordell."
+        },
+        {
+          "title": "Väter und Töchter",
+          "body": "Die verdorbene Liebe des Antiochus steht gegen die wahre des Perikles."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Nach der Geschichte von Apollonius von Tyrus, wie sie John Gower in der Confessio Amantis und Laurence Twine in The Pattern of Painful Adventures erzählen. Geschrieben um 1607 bis 1608, wahrscheinlich mit George Wilkins (erster und zweiter Akt); zuerst 1609 gedruckt. Die deutsche Übersetzung stammt von Ludwig Tieck."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Akt, Erste Szene",
+      "title": "Gower beginnt",
+      "description": "Gower, von den Toten erstanden, führt in die Geschichte und das Rätsel des Antiochus ein."
+    },
+    {
+      "chapter": "Erster Akt, Zweite Szene",
+      "title": "Das Rätsel",
+      "description": "Perikles löst das Rätsel, entdeckt die Blutschande des Antiochus und flieht um sein Leben."
+    },
+    {
+      "chapter": "Erster Akt, Sechste Szene",
+      "title": "Korn für Tharsus",
+      "description": "Perikles bringt Schiffe voll Korn in das hungernde Tharsus."
+    },
+    {
+      "chapter": "Zweiter Akt, Zweite Szene",
+      "title": "Schiffbruch",
+      "description": "In Pentapolis gestrandet, wird Perikles von Fischern versorgt, die die Rüstung seines Vaters aus dem Netz ziehen."
+    },
+    {
+      "chapter": "Zweiter Akt, Dritte Szene",
+      "title": "Das Turnier",
+      "description": "In rostiger Rüstung tritt Perikles beim Turnier des Königs Simonides an."
+    },
+    {
+      "chapter": "Zweiter Akt, Sechste Szene",
+      "title": "Perikles gewinnt Thaisa",
+      "description": "Simonides prüft Perikles und gibt ihm Thaisa zur Frau."
+    },
+    {
+      "chapter": "Dritter Akt, Zweite Szene",
+      "title": "Geburt und Bestattung auf See",
+      "description": "Im Sturm bringt Thaisa Marina zur Welt und scheint zu sterben; die Matrosen zwingen Perikles, ihren Sarg ins Meer zu senken."
+    },
+    {
+      "chapter": "Dritter Akt, Dritte Szene",
+      "title": "Thaisa wiederbelebt",
+      "description": "Cerimon öffnet den in Ephesus angetriebenen Sarg und bringt Thaisa ins Leben zurück."
+    },
+    {
+      "chapter": "Dritter Akt, Vierte Szene",
+      "title": "Marina bleibt in Tharsus",
+      "description": "Perikles lässt das Kind bei Cleon und Dionysa."
+    },
+    {
+      "chapter": "Dritter Akt, Fünfte Szene",
+      "title": "Thaisa wird Priesterin",
+      "description": "In dem Glauben, Perikles sei verloren, tritt Thaisa in den Tempel der Diana ein."
+    },
+    {
+      "chapter": "Vierter Akt, Zweite Szene",
+      "title": "Der vereitelte Mord",
+      "description": "Dionysas Diener will Marina gerade töten, als Seeräuber sie entführen."
+    },
+    {
+      "chapter": "Vierter Akt, Sechste Szene",
+      "title": "Perikles am Grab",
+      "description": "Perikles kommt nach Tharsus und wird zu Marinas falschem Grab geführt; in tiefem Schmerz legt er ein Trauerkleid an."
+    },
+    {
+      "chapter": "Vierter Akt, Achte Szene",
+      "title": "Marina bekehrt ein Bordell",
+      "description": "An ein Bordell in Mitylene verkauft, bringt Marina jeden Kunden zur Tugend, auch Lysimachus, und entkommt, um zu unterrichten."
+    },
+    {
+      "chapter": "Fünfter Akt, Zweite Szene",
+      "title": "Vater und Tochter",
+      "description": "Marina soll einen stummen, trauernden Fremden auf einem Schiff aufheitern. Stück für Stück erfährt er, dass sie seine Tochter ist, und hört die Musik der Sphären."
+    },
+    {
+      "chapter": "Fünfter Akt, Vierte Szene",
+      "title": "Thaisa gefunden",
+      "description": "Von einer Erscheinung der Diana geleitet, erzählt Perikles in ihrem Tempel zu Ephesus seine Geschichte, und Thaisa erkennt ihn."
+    }
+  ],
+  "title": "Perikles, Fürst von Tyrus",
+  "author": "William Shakespeare"
+}
