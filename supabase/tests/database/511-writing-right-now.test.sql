@@ -2,9 +2,9 @@
 -- the faces strip; Robert, 4 Dec 2026, 09:18 and 21:11 UTC).
 -- What it proves:
 -- - with the flag writing_now_row off, nobody is shown and the total is 0;
--- - with it on, a member who saved a draft in the last 15 minutes counts, and an adult with a
+-- - with it on, a member who saved a draft in the last 7 days counts (Robert, 12 Dec 2026), and an adult with a
 --   profile open to everyone shows as a face, with the username and name only (no user ID);
--- - a save older than 15 minutes, staff, a suspended member and a banned member never count;
+-- - a save older than 7 days, staff, a suspended member and a banned member never count;
 -- - under 18, a profile not open to everyone, or the switch off: counted, never a face;
 -- - people who block each other never see each other's face;
 -- - the switch is on for adults until chosen, a member may turn it off, and signed out nobody
@@ -34,8 +34,10 @@ grant execute on all functions in schema pg_temp to anon, authenticated;
 
 /* ---------- Set-up ---------- */
 
--- No recent saves left by the seed (rolled back at the end), and nobody has chosen yet.
-update public.chapters set draft_saved_at = now() - interval '1 day' where draft_saved_at is not null;
+-- No recent saves or publishes left by the seed (rolled back at the end), and nobody has chosen yet.
+update public.chapters set draft_saved_at = now() - interval '8 days' where draft_saved_at is not null;
+update public.chapters set first_published_at = now() - interval '8 days'
+where first_published_at >= now() - interval '7 days';
 update public.profiles set shows_in_writing_now = null;
 
 -- One draft chapter each for: adult_writer (…01), teen_17 (…02), teacher (…07), owner (…08,
@@ -99,10 +101,10 @@ select ok(not ('suspended_user' = any(pg_temp.face_handles()) or 'banned_user' =
 select is(pg_temp.writing_count(), 4, 'the total counts members writing now, never staff or sanctioned members');
 reset role;
 
-update public.chapters set draft_saved_at = now() - interval '16 minutes'
+update public.chapters set draft_saved_at = now() - interval '8 days'
 where user_id = '00000000-0000-4000-8000-000000000007';
 select pg_temp.sign_out();
-select is(pg_temp.writing_count(), 3, 'a draft saved more than 15 minutes ago no longer counts');
+select is(pg_temp.writing_count(), 3, 'a draft saved more than 7 days ago no longer counts');
 reset role;
 
 update public.profiles set profile_visible_to = 'members' where id = '00000000-0000-4000-8000-000000000015';

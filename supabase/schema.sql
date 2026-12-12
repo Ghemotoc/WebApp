@@ -70917,16 +70917,26 @@ CREATE OR REPLACE FUNCTION "public"."writing_right_now"() RETURNS "jsonb"
     SET "search_path" TO ''
     AS $$
   with
-  -- Step 1: members with a chapter draft saved in the last 15 minutes, latest save each. Staff,
-  -- the classics account and suspended or banned members never count.
-  recent as (
-    select chapters.user_id, max(chapters.draft_saved_at) as saved_at
+  -- Step 1: members who saved a chapter draft or published a chapter in the last 7 days, latest
+  -- each (Robert, 12 Dec 2026). Two reads, each on its own index. Staff, the classics account and
+  -- suspended or banned members never count.
+  activity as (
+    select chapters.user_id, chapters.draft_saved_at as written_at
     from public.chapters
     where chapters.deleted_at is null
-      and chapters.draft_saved_at >= now() - interval '15 minutes'
-      and (select feature_flags.is_enabled from public.feature_flags
+      and chapters.draft_saved_at >= now() - interval '7 days'
+    union all
+    select chapters.user_id, chapters.first_published_at as written_at
+    from public.chapters
+    where chapters.deleted_at is null
+      and chapters.first_published_at >= now() - interval '7 days'
+  ),
+  recent as (
+    select activity.user_id, max(activity.written_at) as saved_at
+    from activity
+    where (select feature_flags.is_enabled from public.feature_flags
            where feature_flags.key = 'writing_now_row')
-    group by chapters.user_id
+    group by activity.user_id
   ),
   writers as (
     select recent.user_id, recent.saved_at
@@ -70962,7 +70972,7 @@ $$;
 ALTER FUNCTION "public"."writing_right_now"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."writing_right_now"() IS 'The landing''s faces strip: how many members saved a draft in the last 15 minutes and up to six adult faces who allow it; nothing while writing_now_row is off (HERO-2).';
+COMMENT ON FUNCTION "public"."writing_right_now"() IS 'The landing''s faces strip: how many members saved or published a chapter in the last 7 days and up to six adult faces who allow it; nothing while writing_now_row is off (HERO-2).';
 
 
 
@@ -77246,6 +77256,10 @@ CREATE INDEX "chapter_scenes_user_id_fk_idx" ON "public"."chapter_scenes" USING 
 
 
 CREATE INDEX "chapters_draft_saved_at_index" ON "public"."chapters" USING "btree" ("draft_saved_at") WHERE (("deleted_at" IS NULL) AND ("draft_saved_at" IS NOT NULL));
+
+
+
+CREATE INDEX "chapters_first_published_at_index" ON "public"."chapters" USING "btree" ("first_published_at") WHERE (("deleted_at" IS NULL) AND ("first_published_at" IS NOT NULL));
 
 
 

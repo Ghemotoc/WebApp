@@ -16,16 +16,18 @@
 --    (LEGAL, PR #843, whose migration 101053 turns the flag on in the same release; legal basis
 --    legitimate interest, with the switch as the way to object). With the flag off
 --    writing_right_now() returns no one.
--- 3. writing_right_now(): for anyone, visitors included, how many members saved a chapter draft
---    in the last 15 minutes (a total only) and the faces of up to six of them: adults whose
+-- 3. writing_right_now(): for anyone, visitors included, how many members saved or published a
+--    chapter in the last 7 days (a total only; Robert, 12 Dec 2026, 05:21 UTC: "wrote within the
+--    past week", and the line doesn't show when nobody has) and the faces of up to six of them: adults whose
 --    profile is open to everyone (profile_is_searchable(), the same test search engines use),
 --    with the switch on, never staff, the classics account, a suspended or banned member, or
 --    someone who blocked the viewer or whom the viewer blocked (CLAUDE.md rule 6). A face carries
 --    the username and the name shown, never a user ID (CLAUDE.md rule 15).
--- 4. An index on chapters.draft_saved_at, so the 15-minute window reads only recent saves.
+-- 4. Indexes on chapters.draft_saved_at and chapters.first_published_at, so the 7-day window
+--    reads only recent saves and publishes.
 --
 -- What it stores: nothing new about anyone apart from the switch; "writing right now" is worked
--- out from draft_saved_at, which every draft save already writes.
+-- out from draft_saved_at and first_published_at, which saving and publishing already write.
 -- Who calls it: LandingFacts on the home page (writing_right_now()), Settings › Privacy (the
 --   switch). What it calls next: profile_is_searchable(), age_band_of(), is_staff_account(),
 --   is_classics_account(), active_sanction(), is_blocked_with().
@@ -123,11 +125,15 @@ create index if not exists chapters_draft_saved_at_index
   on public.chapters (draft_saved_at)
   where deleted_at is null and draft_saved_at is not null;
 
+create index if not exists chapters_first_published_at_index
+  on public.chapters (first_published_at)
+  where deleted_at is null and first_published_at is not null;
+
 /**
  * writing_right_now: the landing's faces strip (HERO-2, board A02).
  * Inputs: none; the viewer is the caller (a visitor too).
  * Returns: {"count": n, "faces": [{"handle", "display_name"}, …]}: how many members saved a
- *   chapter draft in the last 15 minutes, and up to six faces, latest save first. With the flag
+ *   or published a chapter in the last 7 days, and up to six faces, latest first. With the flag
  *   writing_now_row off: {"count": 0, "faces": []}.
  * Errors: none.
  * Where it fits: useWritingRightNow → this, every minute on the home page.
@@ -142,16 +148,26 @@ security definer
 set search_path = ''
 as $$
   with
-  -- Step 1: members with a chapter draft saved in the last 15 minutes, latest save each. Staff,
-  -- the classics account and suspended or banned members never count.
-  recent as (
-    select chapters.user_id, max(chapters.draft_saved_at) as saved_at
+  -- Step 1: members who saved a chapter draft or published a chapter in the last 7 days, latest
+  -- each (Robert, 12 Dec 2026). Two reads, each on its own index. Staff, the classics account and
+  -- suspended or banned members never count.
+  activity as (
+    select chapters.user_id, chapters.draft_saved_at as written_at
     from public.chapters
     where chapters.deleted_at is null
-      and chapters.draft_saved_at >= now() - interval '15 minutes'
-      and (select feature_flags.is_enabled from public.feature_flags
+      and chapters.draft_saved_at >= now() - interval '7 days'
+    union all
+    select chapters.user_id, chapters.first_published_at as written_at
+    from public.chapters
+    where chapters.deleted_at is null
+      and chapters.first_published_at >= now() - interval '7 days'
+  ),
+  recent as (
+    select activity.user_id, max(activity.written_at) as saved_at
+    from activity
+    where (select feature_flags.is_enabled from public.feature_flags
            where feature_flags.key = 'writing_now_row')
-    group by chapters.user_id
+    group by activity.user_id
   ),
   writers as (
     select recent.user_id, recent.saved_at
@@ -183,6 +199,6 @@ as $$
                        from faces), '[]'::jsonb));
 $$;
 comment on function public.writing_right_now() is
-  'The landing''s faces strip: how many members saved a draft in the last 15 minutes and up to six adult faces who allow it; nothing while writing_now_row is off (HERO-2).';
+  'The landing''s faces strip: how many members saved or published a chapter in the last 7 days and up to six adult faces who allow it; nothing while writing_now_row is off (HERO-2).';
 revoke execute on function public.writing_right_now() from public;
 grant execute on function public.writing_right_now() to anon, authenticated;
