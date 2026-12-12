@@ -52,9 +52,9 @@ where people.id in ('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-
   and exists (select 1 from public.stories where stories.user_id = people.id);
 
 -- Give anyone in that list without a story one, so every persona above has a draft.
-insert into public.stories (user_id, slug, title, blurb, language_code, category_id)
+insert into public.stories (user_id, slug, title, blurb, language_code, category_id, rating)
 select people.id, 'wrn-' || right(people.id::text, 5), 'Draft story', 'x', 'en',
-  (select id from public.categories where slug = 'fiction')
+  (select id from public.categories where slug = 'fiction'), 'all_ages'
 from public.profiles as people
 where people.id in ('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000002',
   '00000000-0000-4000-8000-000000000007', '00000000-0000-4000-8000-000000000008',
