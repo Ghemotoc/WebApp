@@ -160,3 +160,17 @@ Robert (4 Dec 2026, 21:11 UTC) wants the home page to show the faces of adults w
 Terms and Community guidelines 1.1 (Robert, 12 Dec 2026): any breach may close an account straight away. Breaking the law or the safety and compliance rules (including a false date of birth, hiding one's location with a VPN at sign-up, or getting round an age check, consent or a ban) always closes it. Other guideline breaches get three strikes kept for 12 months (warning; warning and 7-day limit; warning and 30-day suspension), then closure.
 
 1. Is immediate closure, without a warning, proportionate under DSA art. 14(4) and art. 23 for a false date of birth or a VPN at sign-up, and is "any breach may close an account" fair under the Unfair Contract Terms Directive (93/13/EEC) and Swedish consumer law?
+
+### Privacy 1.2: teacher reminders, reader quotes and new sign-in methods (12 Dec 2026)
+
+Privacy notice 1.2 (Robert, 12 Dec 2026) adds: "Remind me next term" (a school email kept for one reminder, then deleted; consent), reader quotes on landing pages (shown only after the member says yes to a notice, asked only of members at or over their country's consent age, under-18s never with a name or face; consent), Discord sign-in, passkeys, and sign-in links and codes by email. Discord sign-in is a plain redirect with no Discord script on our pages; the scopes are identify and email.
+
+1. With a plain redirect and no provider script on our pages, are we a joint controller with Discord for the data sent when the member presses the Discord button (CJEU C-40/17 Fashion ID)?
+2. May members aged 13 to 15 use Discord sign-in, given that the sign-in rests on contract (GDPR art. 6(1)(b)) rather than consent, and Discord sets its own minimum age by country?
+3. For reader quotes, is asking only members at or over the country's consent age (GDPR art. 8) enough, or should quotes stay adults only?
+
+### Accepting the Terms at sign-up (12 Dec 2026)
+
+The Join page accepts the Terms with a line beside the button ("By joining you agree to the Terms"), with no tick-box, and records the accepted versions with a time. The parent or guardian step for members under their country's consent age also accepts the Terms for the child.
+
+1. Is click-to-accept without a tick-box enough under Romanian and Swedish contract law (and CJEU C-322/14 El Majdoub), and does a 13 to 17-year-old's acceptance hold, given that minors under 14 have no capacity and 14 to 17-year-olds only limited capacity in Romania (Civil Code art. 41 to 43), even where they are at or over the GDPR consent age?

@@ -22,18 +22,6 @@
         }
       },
       {
-        "feature": "social_login",
-        "sections": [],
-        "passages": {
-          "en": [
-            "Signing in with Google, Apple or Microsoft."
-          ],
-          "ro": [
-            "Conectarea cu Google, Apple sau Microsoft."
-          ]
-        }
-      },
-      {
         "feature": "media_embeds",
         "sections": [],
         "passages": {
@@ -105,28 +93,16 @@
         }
       },
       {
-        "feature": "social_login_and_media_embeds",
-        "sections": [],
-        "passages": {
-          "en": [
-            "Google, Apple or Microsoft, if you sign in with them",
-            "Services you choose to use. When you sign in with Google"
-          ],
-          "ro": [
-            "Google, Apple sau Microsoft, dacă te conectezi cu ele",
-            "Servicii pe care alegi să le folosești. Când te conectezi cu Google"
-          ]
-        }
-      },
-      {
         "feature": "media_embeds",
         "sections": [],
         "passages": {
           "en": [
-            "Music and video. Songs and videos from other services"
+            "Music and video. Songs and videos from other services",
+            "Music and video players. When you press play"
           ],
           "ro": [
-            "Muzică și video. Melodiile și videoclipurile de la alte servicii"
+            "Muzică și video. Melodiile și videoclipurile de la alte servicii",
+            "Playere de muzică și video. Când apeși play"
           ]
         }
       },
@@ -159,6 +135,34 @@
             "Să-ți spunem când deschidem în țara ta.",
             "„Anunță-mă când vă deschideți aici”",
             "Înscrierea dintr-o țară în care încă nu ne-am deschis"
+          ]
+        }
+      },
+      {
+        "feature": "remind_next_term",
+        "sections": [],
+        "passages": {
+          "en": [
+            "Reminding teachers next term. If you ask us",
+            "Remind me next term: the school email address"
+          ],
+          "ro": [
+            "Amintirea pentru profesori semestrul viitor. Dacă ne ceri",
+            "Amintirea pentru semestrul viitor: adresa de email a școlii"
+          ]
+        }
+      },
+      {
+        "feature": "reader_quotes",
+        "sections": [],
+        "passages": {
+          "en": [
+            "Your words on our pages. We sometimes ask a reader",
+            "Quotes on our pages: removed within a minute"
+          ],
+          "ro": [
+            "Cuvintele tale pe paginile noastre. Uneori întrebăm",
+            "Citatele de pe paginile noastre: scoase"
           ]
         }
       }
