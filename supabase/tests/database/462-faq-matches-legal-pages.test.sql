@@ -1,6 +1,7 @@
 -- Database test: the website's questions and pages say only what the legal pages say
 -- (bundle FAQ-LEGAL-1; Robert, 4 Dec 2026).
--- Covers: the eight questions are live in the approved order in English and Romanian, with the
+-- Covers: the ten questions (eight since FAQ-LEGAL-1, two more since OFFER-1) are live in the
+-- approved order in English and Romanian, with the
 -- new AI question marked as legal wording; "Can readers support writers?" is taken down; "Is it
 -- free?" has a version from 1 Feb 2027 without the offer line (OFFER-1: the offer runs to 31 Jan 2027); and the stale-phrase guard:
 -- no live website copy (home page, questions, help pages, landing pages such as About us) brings
@@ -14,18 +15,18 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(8);
 
--- 1. A visitor reads the eight questions in the approved order, in both languages.
+-- 1. A visitor reads the ten questions in the approved order, in both languages (OFFER-1).
 set local role anon;
 select is(
   (select array_agg(live.entry_key order by (live.content ->> 'position')::integer)
    from public.website_content('question', 'RO', 'en') as live),
   array['is-it-free', 'who-owns-my-story', 'ai-training', 'who-can-join', 'age-check',
-        'keeping-safe', 'how-do-ads-work', 'class-space'],
-  'a visitor reads the eight questions in the approved order in English');
+        'keeping-safe', 'how-do-ads-work', 'class-space', 'read-without-account', 'pro-and-premium'],
+  'a visitor reads the ten questions in the approved order in English (OFFER-1 adds two)');
 select is(
   (select count(*)::integer from public.website_content('question', 'RO', 'ro') as live
    where live.language_code = 'ro'),
-  8, 'the eight questions are live in Romanian too');
+  10, 'the ten questions are live in Romanian too');
 select is(
   (select live.content ->> 'isLegal' from public.website_content('question', 'RO', 'en') as live
    where live.entry_key = 'ai-training'),
@@ -53,8 +54,9 @@ select is(
    where versions.content_kind = 'question' and versions.entry_key = 'is-it-free'
      and versions.status = 'published' and versions.show_from = date '2027-02-01'
      and versions.content ->> 'answer' not like '%31 January%'
-     and versions.content ->> 'answer' not like '%31 ianuarie%'),
-  2, '"Is it free?" has an English and a Romanian version from 1 Feb 2027 without the offer line');
+     and versions.content ->> 'answer' not like '%31 ianuarie%'
+     and versions.content ->> 'answer' like '%Premium%'),
+  2, '"Is it free?" has an English and a Romanian version from 1 Feb 2027 without the offer line, keeping the Premium line');
 
 -- 3. The stale-phrase guard: no live website copy makes a promise the legal pages dropped.
 select is(
