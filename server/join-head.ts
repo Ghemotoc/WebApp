@@ -1,23 +1,35 @@
 /**
- * Share pictures for the joining pages: "/sign-up" shows the raspberry join card and an invite
- * link "/join/<code>" the invitation card (bundle NEWLOOK-13b, board P05; Robert's canvas rule of
- * 4 Dec 2026: "Link previews: raspberry join card, plum invite card").
+ * Search and share words for the joining and signing-in pages: "/sign-up" (the join card),
+ * an invite link "/join/<code>" (the invitation card), the log-in page "/sign-in" and the staff
+ * sign-in page "/staff/sign-in" (bundle NEWLOOK-13b, board P05; bundle LINKCARDS-V88).
  *
  * Why it exists: people share the sign-up page and invite links in WhatsApp, Messenger and e-mail,
  * and those apps read the page's HTML without running its JavaScript, so without these tags the
- * link shows only the product's name. This handler takes the app's index.html, asks
- * website_link_card() for the drawn card (never a picture of a person, never an offer line) and
- * writes its Open Graph and Twitter picture tags into the page's <head>. The interface opens in
- * Romanian for everyone (CLAUDE.md, decided 17 Oct 2026), so the Romanian card is asked for, as
- * server/app-page-head.ts does for its words. An invite address also says noindex: its code is
- * meant for the people it was sent to, never for search results. If the database can't be reached,
- * or no card is drawn yet, the page goes out with no picture tags; it always loads.
- * Who calls it: functions/sign-up.ts and functions/join/[[path]].ts on Cloudflare Pages, and
- * server/pages-functions-plugin.ts locally (npm run dev, npm run preview and the end-to-end tests).
- * What it calls: the Supabase REST endpoint /rest/v1/rpc/website_link_card with the public anon
- * key, and the shared helpers in server/link-preview.ts.
+ * link shows only the product's name. Search engines read the same first HTML. Robert asked on
+ * 12 Dec 2026 (DESIGN V88) for an explicit, descriptive title and a description of 140 characters
+ * or fewer on every public page, in og:title, og:description and the twitter tags too. This
+ * handler takes the app's index.html and writes into its <head>:
+ * - the page's title and description, from src/locales/<language>/pageHeads.json (interface text,
+ *   so it lives in the locale files; staff overrides aren't read here);
+ * - the drawn link card, from website_link_card() (never a picture of a person, never an offer
+ *   line): the join card on "/sign-up", the invitation card on an invite link and the site card on
+ *   "/sign-in"; the staff page has no picture;
+ * - noindex on an invite link (its code is meant for the people it was sent to) and on the staff
+ *   page (it is for the team only), and a canonical link on the two pages search may list.
+ * Language (Robert, 12 Dec 2026): previews are in English by default; an invite link is in the
+ * language the member who made it uses (their profile's locale, read by invite_link_language()).
+ * If the database can't be reached, or no card is drawn yet, the page still goes out with its
+ * words (English, and the share picture on the log-in page); it always loads.
+ * Who calls it: functions/sign-up.ts, functions/join/[[path]].ts, functions/sign-in.ts and
+ * functions/staff/sign-in.ts on Cloudflare Pages, and server/pages-functions-plugin.ts locally
+ * (npm run dev, npm run preview and the end-to-end tests).
+ * What it calls: the Supabase REST endpoints /rest/v1/rpc/website_link_card and
+ * /rest/v1/rpc/invite_link_language with the public anon key, and the shared helpers in
+ * server/link-preview.ts and server/website-head.ts.
  * Never logged: the request, the code or the visitor (CLAUDE.md rule 12).
  */
+import englishPageHeads from '../src/locales/en/pageHeads.json';
+import romanianPageHeads from '../src/locales/ro/pageHeads.json';
 import {
   escapeHtml,
   injectIntoHead,
@@ -27,121 +39,342 @@ import {
   type DatabaseSettings,
   type LinkCard,
 } from './link-preview.ts';
+import { sharePictureTags, withMarkedTitle } from './website-head.ts';
 
-/** The joining pages: the sign-up page and an invite link. */
-export type JoinPage = 'join' | 'invite';
+/** The pages this file writes a head for. */
+export type JoinPage = 'join' | 'invite' | 'signIn' | 'staffSignIn';
+
+/** The languages the page words and the cards exist in. */
+export type HeadLanguage = 'en' | 'ro';
+
+/** The drawn cards these pages show: the join card, the invitation card and the site card. */
+export type JoinCardKind = 'join' | 'invite' | 'home_page';
+
+/** A joining page's address, read from the request's path. */
+export interface JoinAddress {
+  page: JoinPage;
+  /** The invite's code on an invite link; null on every other page. */
+  inviteCode: string | null;
+}
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
 export interface JoinHeadHost {
   /** The app's index.html as the host would serve it. */
   fetchIndexHtml: () => Promise<Response>;
-  /** The drawn card for a joining page, or null while none is drawn. */
-  findCard: (page: JoinPage) => Promise<LinkCard | null>;
+  /** A drawn card in one language, or null while none is drawn. */
+  findCard: (kind: JoinCardKind, language: HeadLanguage) => Promise<LinkCard | null>;
+  /** The language an invite's maker uses, or null when the code is unknown. */
+  findInviteLanguage: (inviteCode: string) => Promise<HeadLanguage | null>;
+}
+
+/** The words one page's head carries. */
+interface PageWords {
+  title: string;
+  description: string;
 }
 
 /** Invite codes as links carry them: letters, digits, "-" and "_" (S1-E11-17). */
 const inviteCodePattern = /^[A-Za-z0-9_-]{1,64}$/;
 
-/** The language of the card asked for: the interface opens in Romanian (17 Oct 2026). */
-const CARD_LANGUAGE = 'ro';
+/** Previews are in English unless a page says otherwise (Robert, 12 Dec 2026). */
+const DEFAULT_LANGUAGE: HeadLanguage = 'en';
+
+/** Each page's own address, for its canonical link and og:url (never a copy with a query). */
+const pagePaths: Record<Exclude<JoinPage, 'invite'>, string> = {
+  join: '/sign-up',
+  signIn: '/sign-in',
+  staffSignIn: '/staff/sign-in',
+};
+
+/** The words file each page reads, by page name in pageHeads.json. */
+const pageWordKeys: Record<JoinPage, keyof typeof englishPageHeads> = {
+  join: 'signUp',
+  invite: 'invite',
+  signIn: 'signIn',
+  staffSignIn: 'staffSignIn',
+};
+
+/** The card each page shows; the staff page shows none. */
+const pageCards: Record<JoinPage, JoinCardKind | null> = {
+  join: 'join',
+  invite: 'invite',
+  signIn: 'home_page',
+  staffSignIn: null,
+};
+
+/** Open Graph's name for each language (og:locale). */
+const openGraphLocales: Record<HeadLanguage, string> = { en: 'en_GB', ro: 'ro_RO' };
 
 /**
  * Reads which joining page a path is.
  *
  * @param pathname - the request's path, for example "/sign-up" or "/join/ABC-123"
- * @returns "join" for the sign-up page, "invite" for an invite link, or null for anything else
+ * @returns the page, with the invite's code on an invite link, or null for anything else
  */
-export function parseJoinAddress(pathname: string): JoinPage | null {
-  // A trailing slash is the same page.
+export function parseJoinAddress(pathname: string): JoinAddress | null {
+  // Step 1: a trailing slash is the same page.
   const trimmed = pathname.replace(/\/+$/, '');
-  if (trimmed === '/sign-up') return 'join';
+  // Step 2: the three fixed addresses.
+  if (trimmed === pagePaths.join) return { page: 'join', inviteCode: null };
+  if (trimmed === pagePaths.signIn) return { page: 'signIn', inviteCode: null };
+  if (trimmed === pagePaths.staffSignIn) return { page: 'staffSignIn', inviteCode: null };
+  // Step 3: an invite link, only with a code shaped like the ones the app makes.
   const match = /^\/join\/([^/]+)$/.exec(trimmed);
-  if (match === null) return null;
-  return inviteCodePattern.test(match[1] ?? '') ? 'invite' : null;
+  const code = match?.[1] ?? '';
+  if (!inviteCodePattern.test(code)) return null;
+  return { page: 'invite', inviteCode: code };
 }
 
 /**
- * Asks the database for a joining page's drawn card.
+ * Reads a language as one of the two the pages exist in.
+ *
+ * @param value - what the database answered
+ * @returns "ro" or "en", or null for anything else
+ */
+function headLanguageOf(value: unknown): HeadLanguage | null {
+  return value === 'ro' || value === 'en' ? value : null;
+}
+
+/**
+ * Calls one public database function as a visitor (the anon key).
  *
  * @param settings - the Supabase address and public anon key
- * @param page - the sign-up page or an invite link
- * @returns the card, or null while none is drawn
+ * @param name - the function's name
+ * @param body - its arguments
+ * @returns the function's answer, parsed
  * Errors: throws when the database answers with an error or can't be reached.
  */
-export async function fetchJoinCard(
+async function callPublicFunction(
   settings: DatabaseSettings,
-  page: JoinPage,
-): Promise<LinkCard | null> {
-  // Step 1: the public read, as a visitor (the anon key).
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/website_link_card`, {
+  name: string,
+  body: Record<string, unknown>,
+): Promise<unknown> {
+  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/${name}`, {
     method: 'POST',
     headers: {
       apikey: settings.anonKey,
       Authorization: `Bearer ${settings.anonKey}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ wanted_kind: page, wanted_key: null, wanted_language: CARD_LANGUAGE }),
+    body: JSON.stringify(body),
   });
-  if (!response.ok) throw new Error(`website_link_card answered ${response.status}`);
-  // Step 2: only a drawn picture counts.
-  const card = (await response.json()) as { path: string; alt: string } | null;
+  if (!response.ok) throw new Error(`${name} answered ${response.status}`);
+  return response.json();
+}
+
+/**
+ * Asks the database for a drawn card.
+ *
+ * @param settings - the Supabase address and public anon key
+ * @param kind - the join card, the invitation card or the site card
+ * @param language - the card's language
+ * @returns the card, or null while none is drawn
+ * Errors: throws when the database answers with an error or can't be reached.
+ */
+export async function fetchJoinCard(
+  settings: DatabaseSettings,
+  kind: JoinCardKind,
+  language: HeadLanguage,
+): Promise<LinkCard | null> {
+  const card = (await callPublicFunction(settings, 'website_link_card', {
+    wanted_kind: kind,
+    wanted_key: null,
+    wanted_language: language,
+  })) as { path: string; alt: string } | null;
+  // Only a drawn picture counts.
   return linkCardFrom(settings.supabaseUrl, card);
+}
+
+/**
+ * Asks the database which language an invite's maker uses (LINKCARDS-V88).
+ *
+ * @param settings - the Supabase address and public anon key
+ * @param inviteCode - the code from the invite link
+ * @returns "ro" or "en", or null when the code is unknown
+ * Errors: throws when the database answers with an error or can't be reached.
+ */
+export async function fetchInviteLanguage(
+  settings: DatabaseSettings,
+  inviteCode: string,
+): Promise<HeadLanguage | null> {
+  const answer = await callPublicFunction(settings, 'invite_link_language', { code: inviteCode });
+  return headLanguageOf(answer);
+}
+
+/**
+ * The host every caller uses: index.html from the caller, the card and the invite's language from
+ * the database's public functions.
+ *
+ * @param settings - the Supabase address and public anon key
+ * @param fetchIndexHtml - how the caller reads the app's index.html
+ * @returns the host for handleJoinPage
+ */
+export function joinHeadHostFor(
+  settings: DatabaseSettings,
+  fetchIndexHtml: () => Promise<Response>,
+): JoinHeadHost {
+  return {
+    fetchIndexHtml,
+    findCard: (kind, language) => fetchJoinCard(settings, kind, language),
+    findInviteLanguage: (inviteCode) => fetchInviteLanguage(settings, inviteCode),
+  };
+}
+
+/**
+ * One page's title and description with the site's name filled in.
+ *
+ * @param page - the joining page
+ * @param language - the words' language
+ * @param siteName - the site's name from index.html (never written in code: CLAUDE.md)
+ * @returns the words
+ */
+export function joinPageWords(page: JoinPage, language: HeadLanguage, siteName: string): PageWords {
+  const words = (language === 'ro' ? romanianPageHeads : englishPageHeads)[pageWordKeys[page]];
+  const named = (text: string) => text.replaceAll('{{productName}}', siteName);
+  return { title: named(words.title), description: named(words.description) };
+}
+
+/** What joinHeadTags needs to know about the page. */
+export interface JoinHeadInput {
+  page: JoinPage;
+  language: HeadLanguage;
+  card: LinkCard | null;
+  siteName: string;
+  /** The site's origin, for the canonical link, og:url and the share picture. */
+  origin: string;
+  /** The request's path without a query, for og:url on an invite link. */
+  pathname: string;
+}
+
+/**
+ * Whether search engines may list a page: an invite's code and the staff page are never listed.
+ *
+ * @param page - the joining page
+ * @returns true for the sign-up and log-in pages
+ */
+export function isListedPage(page: JoinPage): boolean {
+  return page === 'join' || page === 'signIn';
+}
+
+/**
+ * The picture tags: the drawn card, the share picture on the log-in page while its card isn't
+ * drawn, and nothing on the staff page.
+ *
+ * @param input - the page, its card, the site's name and origin
+ * @returns the og:image and twitter:card tags, or a summary twitter card with no picture
+ */
+function pictureTagsFor(input: JoinHeadInput): string[] {
+  if (input.card !== null) return linkCardTags(input.card);
+  if (input.page === 'signIn') return sharePictureTags(input);
+  return ['<meta name="twitter:card" content="summary">'];
 }
 
 /**
  * The tags a joining page gets.
  *
- * @param page - the sign-up page or an invite link
- * @param card - the drawn card, or null
- * @param siteName - the site's name from index.html
- * @returns the tags (an empty list for the sign-up page with no card)
+ * @param input - the page, its language, its card, the site's name, origin and path
+ * @returns the tags, in the order they go into <head>
  */
-export function joinHeadTags(page: JoinPage, card: LinkCard | null, siteName: string): string[] {
-  const tags: string[] = [];
-  // Step 1: an invite's code is never for search results.
-  if (page === 'invite') tags.push('<meta name="robots" content="noindex">');
-  // Step 2: the drawn card, with the site's name as the share card's title.
-  if (card !== null) {
-    tags.push(
-      `<meta property="og:type" content="website">`,
-      `<meta property="og:site_name" content="${escapeHtml(siteName)}">`,
-      ...linkCardTags(card),
-    );
-  }
+export function joinHeadTags(input: JoinHeadInput): string[] {
+  // Step 1: the words, the same in the search result and the share card.
+  const words = joinPageWords(input.page, input.language, input.siteName);
+  const title = escapeHtml(words.title);
+  const description = escapeHtml(words.description);
+  const listed = isListedPage(input.page);
+  const pageUrl = listed
+    ? `${input.origin}${pagePaths[input.page as Exclude<JoinPage, 'invite'>]}`
+    : `${input.origin}${input.pathname}`;
+  const tags = [
+    `<meta name="description" content="${description}">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="${escapeHtml(input.siteName)}">`,
+    `<meta property="og:title" content="${title}">`,
+    `<meta property="og:description" content="${description}">`,
+    `<meta property="og:url" content="${escapeHtml(pageUrl)}">`,
+    `<meta property="og:locale" content="${openGraphLocales[input.language]}">`,
+    ...pictureTagsFor(input),
+    `<meta name="twitter:title" content="${title}">`,
+    `<meta name="twitter:description" content="${description}">`,
+  ];
+  // Step 2: the canonical link on a listed page, noindex on the others.
+  if (listed) tags.push(`<link rel="canonical" href="${escapeHtml(pageUrl)}">`);
+  else tags.push('<meta name="robots" content="noindex">');
   return tags;
 }
 
 /**
- * Answers a request for a joining page with the app's page and its card.
+ * The language of a page's words and card: English, or the invite maker's language on an
+ * invite link (Robert, 12 Dec 2026).
+ *
+ * @param address - the joining page's address
+ * @param host - how to read the invite's language
+ * @returns the language; English when the code is unknown or the database can't be reached
+ */
+async function languageFor(address: JoinAddress, host: JoinHeadHost): Promise<HeadLanguage> {
+  if (address.inviteCode === null) return DEFAULT_LANGUAGE;
+  try {
+    return (await host.findInviteLanguage(address.inviteCode)) ?? DEFAULT_LANGUAGE;
+  } catch {
+    console.warn('Join head: the invite language could not be read; the page is in English.');
+    return DEFAULT_LANGUAGE;
+  }
+}
+
+/**
+ * The page's card, or null while none is drawn or the database can't be reached.
+ *
+ * @param page - the joining page
+ * @param language - the card's language
+ * @param host - how to read the card
+ * @returns the card or null
+ */
+async function cardFor(
+  page: JoinPage,
+  language: HeadLanguage,
+  host: JoinHeadHost,
+): Promise<LinkCard | null> {
+  const kind = pageCards[page];
+  if (kind === null) return null;
+  try {
+    return await host.findCard(kind, language);
+  } catch {
+    console.warn('Join head: the link card could not be read; the page went out without it.');
+    return null;
+  }
+}
+
+/**
+ * Answers a request for a joining page with the app's page, its words and its card.
  *
  * @param request - the incoming GET request
- * @param host - how to read index.html and the card
- * @returns the page with its tags; unchanged for any other address, and without a picture when
- *   the database can't be reached (an invite link still says noindex)
+ * @param host - how to read index.html, the card and an invite's language
+ * @returns the page with its title and tags; unchanged for any other address; with its words but
+ *   no card when the database can't be reached (an invite link and the staff page still say
+ *   noindex)
  */
 export async function handleJoinPage(request: Request, host: JoinHeadHost): Promise<Response> {
   // Step 1: the page itself; anything but a joining address goes out as it is.
   const page = await host.fetchIndexHtml();
-  const joinPage = parseJoinAddress(new URL(request.url).pathname);
-  if (joinPage === null || !page.ok) return page;
+  const url = new URL(request.url);
+  const address = parseJoinAddress(url.pathname);
+  if (address === null || !page.ok) return page;
   const html = await page.text();
   const headers = new Headers(page.headers);
   headers.set('Content-Type', 'text/html; charset=utf-8');
   // The page's text changes, so the static file's length and version tag no longer apply.
   headers.delete('Content-Length');
   headers.delete('ETag');
-  if (joinPage === 'invite') headers.set('X-Robots-Tag', 'noindex');
-  // Step 2: the card; when the database can't be reached the page goes out without one.
-  let card: LinkCard | null = null;
-  try {
-    card = await host.findCard(joinPage);
-  } catch {
-    console.warn('Join head: the link card could not be read; the page went out without it.');
-  }
-  // Step 3: the tags.
-  const tags = joinHeadTags(joinPage, card, siteNameOf(html));
-  if (tags.length === 0) return new Response(html, { status: page.status, headers });
-  return new Response(injectIntoHead(html, null, tags.join('\n    ')), {
+  if (!isListedPage(address.page)) headers.set('X-Robots-Tag', 'noindex');
+  // Step 2: the language, then the card in that language.
+  const language = await languageFor(address, host);
+  const card = await cardFor(address.page, language, host);
+  // Step 3: the title (marked, so the app puts the site's name back on the next screen) and tags.
+  const siteName = siteNameOf(html);
+  const input = { page: address.page, language, card, siteName, origin: url.origin };
+  const tags = joinHeadTags({ ...input, pathname: url.pathname.replace(/\/+$/, '') });
+  const title = joinPageWords(address.page, language, siteName).title;
+  const titled = withMarkedTitle(html, title, siteName);
+  return new Response(injectIntoHead(titled, null, tags.join('\n    ')), {
     status: page.status,
     headers,
   });

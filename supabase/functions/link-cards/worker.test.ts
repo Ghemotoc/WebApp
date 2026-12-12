@@ -123,7 +123,7 @@ describe('handleLinkCards', () => {
     const due: DueCard = { card_id: 'card-1', version: 'v1', details: storyDetails() };
     const { options, calls } = fakeProject({ due: [due] });
     const answer = await handleLinkCards(callWith('worker-key'), options);
-    expect(await answer.json()).toEqual({ drawn: 1, undrawable: 0, saved: 1, failed: 0, withdrawn: 0 });
+    expect(await answer.json()).toEqual({ drawn: 1, undrawable: 0, saved: 1, failed: 0, released: 0, withdrawn: 0 });
     const upload = calls.find((call) => call.url.includes('/storage/v1/object/link-cards/'));
     expect(upload?.url).toBe('https://project.example/storage/v1/object/link-cards/00000000-0000-4000-8000-000000000001.png');
     const save = calls.find((call) => call.url.endsWith('/rpc/link_card_worker_save'));
@@ -178,13 +178,13 @@ describe('handleLinkCards', () => {
     const due: DueCard = { card_id: 'card-2', version: 'v2', details: storyDetails('ألف ليلة وليلة') };
     const { options, calls } = fakeProject({ due: [due] });
     const answer = await handleLinkCards(callWith('worker-key'), options);
-    expect(await answer.json()).toEqual({ drawn: 0, undrawable: 1, saved: 1, failed: 0, withdrawn: 0 });
+    expect(await answer.json()).toEqual({ drawn: 0, undrawable: 1, saved: 1, failed: 0, released: 0, withdrawn: 0 });
     expect(calls.some((call) => call.url.includes('/storage/v1/object/link-cards/'))).toBe(false);
     const save = calls.find((call) => call.url.endsWith('/rpc/link_card_worker_save'));
     expect(save?.body).toEqual({ items: [{ card_id: 'card-2', version: 'v2', undrawable: true }] });
   });
 
-  it('counts a drawing that is not a PNG, or too big, as failed and keeps nothing', async () => {
+  it('counts a drawing that is not a PNG, or too big, as failed, uploads nothing and lets the card go', async () => {
     const due: DueCard = { card_id: 'card-1', version: 'v1', details: storyDetails() };
     const notPng = fakeProject({ due: [due] }, new Uint8Array([1, 2, 3]));
     expect((await (await handleLinkCards(callWith('worker-key'), notPng.options)).json()).failed).toBe(1);
@@ -192,7 +192,54 @@ describe('handleLinkCards', () => {
     tooBig.set(pngBytes);
     const big = fakeProject({ due: [due] }, tooBig);
     expect((await (await handleLinkCards(callWith('worker-key'), big.options)).json()).failed).toBe(1);
-    expect(big.calls.some((call) => call.url.endsWith('/rpc/link_card_worker_save'))).toBe(false);
+    expect(big.calls.some((call) => call.url.includes('/storage/v1/object/link-cards/'))).toBe(false);
+    // LINKCARDS-V88: the failure is saved, so the database lets the claim go and counts it.
+    const save = big.calls.find((call) => call.url.endsWith('/rpc/link_card_worker_save'));
+    expect(save?.body).toEqual({ items: [{ card_id: 'card-1', version: 'v1', failed: true }] });
+  });
+
+  it('keeps going when one card’s drawing throws, and lets that card go (LINKCARDS-V88)', async () => {
+    const first: DueCard = { card_id: 'card-1', version: 'v1', details: storyDetails() };
+    const second: DueCard = { card_id: 'card-2', version: 'v2', details: storyDetails('The Harbour') };
+    const { options, calls } = fakeProject({ due: [first, second] });
+    let drawings = 0;
+    const draw = async () => {
+      drawings += 1;
+      if (drawings === 1) throw new Error('the words could not be placed');
+      return pngBytes;
+    };
+    const errors: string[] = [];
+    const originalError = console.error;
+    console.error = (message: string) => errors.push(message);
+    try {
+      const answer = await handleLinkCards(callWith('worker-key'), { ...options, draw });
+      expect(await answer.json()).toMatchObject({ drawn: 1, failed: 1, saved: 2 });
+    } finally {
+      console.error = originalError;
+    }
+    // The log names the card's kind, never its words or the error's message.
+    expect(errors).toEqual(['link-cards: a story card could not be drawn: it threw a Error']);
+    const save = calls.find((call) => call.url.endsWith('/rpc/link_card_worker_save'));
+    const items = (save?.body as { items: { card_id: string }[] }).items;
+    expect(items.map((item) => item.card_id).sort()).toEqual(['card-1', 'card-2']);
+  });
+
+  it('hands back the cards left once the drawing time is spent, and asks for the next batch', async () => {
+    const due = (id: string): DueCard => ({ card_id: id, version: 'v1', details: storyDetails() });
+    const { options, calls } = fakeProject({ due: [due('card-1'), due('card-2'), due('card-3')] });
+    // A fake clock: every reading is 2,000 ms later than the one before, past the 1,200 ms budget.
+    let clock = 0;
+    const now = () => (clock += 2000);
+    let nextCalls = 0;
+    const callNext = async () => {
+      nextCalls += 1;
+    };
+    const answer = await handleLinkCards(callWith('worker-key'), { ...options, batchSize: 4, now, callNext });
+    expect(await answer.json()).toMatchObject({ drawn: 1, released: 2, failed: 0 });
+    const save = calls.find((call) => call.url.endsWith('/rpc/link_card_worker_save'));
+    expect((save?.body as { items: unknown[] }).items).toContainEqual({ card_id: 'card-3', version: 'v1', released: true });
+    // The batch wasn't full, but cards were handed back, so the next call starts at once.
+    expect(nextCalls).toBe(1);
   });
 
   it('counts a failed upload as failed', async () => {

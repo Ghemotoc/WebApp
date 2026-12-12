@@ -5,9 +5,11 @@
  * card's alt text (P07: every card has one).
  *
  * The rules these drawings keep:
- * - P05: the sign-up and invite cards carry no offer line. Board P05 draws "Pro is free for 12
- *   (24) months. No card needed."; public copy never says "No card needed" and never names a
- *   minimum age (Robert, 10 Dec 2026), and offers change, so the picture would go stale.
+ * - No card carries an offer or plan line (Robert, 12 Dec 2026, 16:31 UTC: the sign-up card drops
+ *   "Join by 31 January: Pro free for 12 months"); public copy never says "No card needed" and
+ *   never names a minimum age (Robert, 10 Dec 2026), and offers change, so a picture would go stale.
+ * - The home page's headline takes one sentence a line on the site and sign-up cards ("Read
+ *   more." / "Write more." / "Talk about it.", Robert, 12 Dec 2026; canvas Version 88).
  * - P07: a card's words are the page's own (website-words.ts); nothing a member wrote.
  * Who calls it: drawings.ts (cardTreeFor, cardAltText). What it calls: the pieces in
  * card-parts.ts, the words in website-words.ts and the shared helpers in cards.ts.
@@ -48,7 +50,6 @@ import {
 import { linkPreviewPalette } from '../../../server/link-preview-palette.ts';
 import { guideMinutes, guideWords, helpWords, homeHeadline, homeHeadlineLines, landingWords } from './website-words.ts';
 
-
 /** The line icons of board P05, on a 24 px grid. */
 const icons = {
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 1-1 1.7v.5"/><path d="M12 17h.01"/>',
@@ -75,8 +76,8 @@ function siteCovers(details: SiteCardDetails): { stack: CardNode; width: number 
 }
 
 /**
- * The site's own card (board P05 "Home", canvas Version 48): two classics overlapping on the left,
- * the home page's headline and Join free. The cat in the corner is the brand, so no wordmark.
+ * The site's own card (board P05 "Home", canvas Version 88): two classics overlapping on the left,
+ * the home page's headline (one sentence a line) and Join free. The cat in the corner is the brand, so no wordmark.
  *
  * @param details - the home page's words and the covers
  * @param cardWords - the card's words
@@ -185,8 +186,8 @@ export function landingCard(details: LandingCardDetails, cardWords: CardWords, b
 }
 
 /**
- * The sign-up page's card (board P05, raspberry, Version 48): the site's headline and Join free,
- * white on the raspberry. No offer line (see the file header).
+ * The sign-up page's card (board P05, raspberry, Version 88): the site's headline, one sentence a
+ * line, and Join free, white on the raspberry. No offer line (see the file header).
  *
  * @param details - the home page's words
  * @param cardWords - the card's words
@@ -194,14 +195,15 @@ export function landingCard(details: LandingCardDetails, cardWords: CardWords, b
  * @returns the card
  */
 export function joinCard(details: JoinCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
-  const title = cardTitleInLines(homeHeadlineLines(details.home), cardColours.white, wordsWidthBeside(0));
+  const title = cardTitleInLines(homeHeadlineLines(details.home), cardColours.white, wordsWidthBeside(0), 'sentence');
   const foot = cardFoot(cardWords.card.joinFree, '', true);
   return cardFrame(RASPBERRY, cardColours.white, [wordsColumn([title], foot, 0)], bigCat(brand, true));
 }
 
 /**
- * An invite link's card (board P05, deep plum, Version 48): "Invitation", "Read and write on
- * <site>." and Accept invitation. No offer line (see the file header).
+ * An invite link's card (board P05, deep plum, Version 88): "Invitation", "Read and write on
+ * <site>.", "A member invited you to join." and Accept invitation. No offer line (see the file
+ * header). The invite link's head asks for the card in the inviter's language (server/join-head.ts).
  *
  * @param cardWords - the words of the card's language (the details hold only the language)
  * @param brand - the brand
@@ -209,9 +211,11 @@ export function joinCard(details: JoinCardDetails, cardWords: CardWords, brand: 
  */
 export function inviteCard(cardWords: CardWords, brand: CardBrand): CardNode {
   const { card } = cardWords;
+  const width = wordsWidthBeside(0);
   const top: CardNode[] = [
     kicker(card.invitation),
-    cardTitle(fillIn(card.inviteTitle, { site: brand.name }), cardColours.white, wordsWidthBeside(0)),
+    cardTitle(fillIn(card.inviteTitle, { site: brand.name }), cardColours.white, width),
+    twoLines(card.inviteLine, cardColours.white, width),
   ];
   const foot = cardFoot(card.acceptInvitation, '');
   return cardFrame(cardColours.ink, cardColours.white, [wordsColumn(top, foot, 0)], bigCat(brand, true));

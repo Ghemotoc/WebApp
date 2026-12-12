@@ -18,6 +18,7 @@ import {
   FACE_SIZE,
   kicker,
   kickerFits,
+  metaLine,
   oneLineKicker,
   READING_FONT,
   storyCover,
@@ -83,7 +84,7 @@ export function storyCard(details: StoryCardDetails, cardWords: CardWords, brand
   const top: CardNode[] = [
     oneLineKicker(storyKicker(details, cardWords, width), width),
     cardTitle(details.title, cardColours.ink, width),
-    words({ fontWeight: 600, fontSize: 34, lineHeight: '42px' }, fillIn(cardWords.card.by, { writer: details.writer })),
+    metaLine(fillIn(cardWords.card.by, { writer: details.writer }), width),
   ];
   const isAdult = details.rating === '18_plus';
   // No "0 chapters" on a story whose chapters were all taken down again.
@@ -124,15 +125,15 @@ export function classicCard(details: StoryCardDetails, cardWords: CardWords, bra
 }
 
 /**
- * The small line under a classic's quote: its title and author (board .lp-src, Inter 600 26/32,
- * a little faded, 8 px above). One line, cut at a word with "…" when long.
+ * The small line under a classic's quote: its title and author (board .lp-src, Inter 600 34/42
+ * since Version 88, a little faded, 8 px above). One line, cut at a word with "…" when long.
  *
  * @param text - the words
  * @returns the line
  */
 function sourceLine(text: string): CardNode {
   return words(
-    { fontWeight: 600, fontSize: 26, lineHeight: '32px', opacity: 0.85, marginTop: -8, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
+    { fontWeight: 600, fontSize: 34, lineHeight: '42px', opacity: 0.85, marginTop: -8, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
     text,
   );
 }

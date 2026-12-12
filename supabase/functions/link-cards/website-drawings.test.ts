@@ -174,10 +174,11 @@ describe('the site card (board P05 "Home")', () => {
     expect(wordsOf(cardTreeFor(site({ covers: null }), english, brand))).toContain('Read more. Write more.');
   });
 
-  it('breaks the headline at its sentences, never inside one (Version 57)', () => {
+  it('puts the headline on three lines, one sentence a line (Robert, 12 Dec 2026)', () => {
     const lines = textsOf(cardTreeFor(site(), english, brand));
-    expect(lines).toContain('Talk about it.');
-    expect(lines.some((line) => line === 'Read more. Write more.' || line === 'Write more.')).toBe(true);
+    const first = lines.indexOf('Read more.');
+    expect(first).toBeGreaterThanOrEqual(0);
+    expect(lines.slice(first, first + 3)).toEqual(['Read more.', 'Write more.', 'Talk about it.']);
   });
 
   it('reads "Example: read more, write more, talk about it." as alt text (Version 57)', () => {
@@ -287,11 +288,36 @@ describe('the sign-up and invite cards (board P05)', () => {
     expect(texts).toContain('Read more. Write more. Talk about it.');
   });
 
-  it('carries no offer line: no "No card needed", no free months, no age', () => {
+  it('puts the sign-up card’s headline on three lines, in Romanian too (Robert, 12 Dec 2026)', () => {
+    const lines = textsOf(cardTreeFor({ kind: 'join', language: 'en', home }, english, brand));
+    const first = lines.indexOf('Read more.');
+    expect(lines.slice(first, first + 3)).toEqual(['Read more.', 'Write more.', 'Talk about it.']);
+    const romanianHome = { ...home, headlineFirst: 'Citește mai mult. Scrie mai mult.', headlineSecond: 'Discută cu lumea.' };
+    const romanianLines = textsOf(cardTreeFor({ kind: 'join', language: 'ro', home: romanianHome }, romanian, brand));
+    const romanianFirst = romanianLines.indexOf('Citește mai mult.');
+    expect(romanianLines.slice(romanianFirst, romanianFirst + 3)).toEqual([
+      'Citește mai mult.',
+      'Scrie mai mult.',
+      'Discută cu lumea.',
+    ]);
+  });
+
+  it('says a member invited you on the invite card, with no offer (Robert, 12 Dec 2026)', () => {
+    expect(wordsOf(cardTreeFor({ kind: 'invite', language: 'en' }, english, brand))).toContain(
+      'A member invited you to join.',
+    );
+    expect(wordsOf(cardTreeFor({ kind: 'invite', language: 'ro' }, romanian, brand))).toContain(
+      'Un membru te-a invitat să te înscrii.',
+    );
+  });
+
+  it('carries no offer line: no "No card needed", no free months, no plan, no age', () => {
     const join = wordsOf(cardTreeFor({ kind: 'join', language: 'en', home }, english, brand));
     const invite = wordsOf(cardTreeFor({ kind: 'invite', language: 'en' }, english, brand));
     for (const texts of [join, invite]) {
       expect(texts).not.toMatch(/card needed|free for|months|\b1[36]\b/iu);
+      // No plan or early-member offer either (Robert, 12 Dec 2026: "Join by 31 January: Pro free").
+      expect(texts).not.toMatch(/\bPro\b|\b31\b|January|plan/iu);
     }
   });
 

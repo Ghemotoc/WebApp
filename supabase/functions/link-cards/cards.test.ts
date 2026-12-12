@@ -87,8 +87,9 @@ function nodesOf(node: CardChild): CardNode[] {
 describe('the story card (board P02)', () => {
   it('shows the genre and state, the title, by the writer, Start reading and the chapters (Version 48)', () => {
     const texts = textsOf(cardTreeFor(story(), english, brand));
-    // The first words are the title on the cover's paper label.
-    expect(texts).toEqual(['The Lantern Keeper', 'Fantasy · Ongoing', 'The Lantern Keeper', 'by Mara Ilie', 'Start reading', '15 chapters']);
+    // The first words are the title on the cover's paper label; at Version 88's sizes the card's
+    // title takes two balanced lines beside the cover.
+    expect(texts).toEqual(['The Lantern Keeper', 'Fantasy · Ongoing', 'The', 'Lantern Keeper', 'by Mara Ilie', 'Start reading', '15 chapters']);
   });
 
   it('leaves the blurb to the page description, and names the category when there is no genre', () => {
@@ -97,10 +98,10 @@ describe('the story card (board P02)', () => {
     expect(texts[1]).toBe('Fiction · Ongoing');
   });
 
-  it('draws Start reading as the raspberry main button with white words', () => {
+  it('draws Start reading as the raspberry main button with white words, 88 px tall with 36 px words (Version 88)', () => {
     const card = cardTreeFor(story(), english, brand);
     const button = nodesOf(card).find((node) => node.props.children === 'Start reading');
-    expect(button?.props.style).toMatchObject({ background: '#CA064B', color: cardColours.white, height: 68 });
+    expect(button?.props.style).toMatchObject({ background: '#CA064B', color: cardColours.white, height: 88, fontSize: 36, borderRadius: 16 });
   });
 
   it('draws an Everyone story’s drawn cover in its own colour', () => {

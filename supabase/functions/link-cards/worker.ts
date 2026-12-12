@@ -9,12 +9,17 @@
  * 3. deletes at once the files of cards that may no longer exist (a story deleted or hidden, a
  *    profile closed or turned under 18);
  * 4. draws each due card, checks it is a PNG under 600 KB (board P07: WhatsApp's limit) and
- *    uploads it under a new random name (apps keep a link's old card a while);
- * 5. points the cards at their new files (link_card_worker_save()) and deletes the drawings the
- *    database didn't take, because the details changed while they were drawn;
- * 6. when its batch was full, calls the function again for the next one, so batches run one
- *    after another and never several at once.
- * Never logged: titles, names, file names or keys (CLAUDE.md rule 12); only counts.
+ *    uploads it under a new random name (apps keep a link's old card a while). A card that fails
+ *    (its drawing throws, or the picture or the upload is refused) is logged by its kind and
+ *    handed back as failed; once the call has spent its drawing time, the cards left are handed
+ *    back undrawn, so one heavy card can't take the call past the processor limit (LINKCARDS-V88);
+ * 5. points the cards at their new files (link_card_worker_save()), which also lets go of the
+ *    failed and undrawn ones, and deletes the drawings the database didn't take, because the
+ *    details changed while they were drawn;
+ * 6. when its batch was full or cards were handed back undrawn, calls the function again for the
+ *    next one, so batches run one after another and never several at once.
+ * Never logged: titles, names, file names or keys (CLAUDE.md rule 12); only counts, a card's kind
+ * and the drawing library's own error message.
  * Who calls it: index.ts in this folder, which the database calls every 2 minutes through pg_net
  * (run_link_card_worker(), job run-link-card-worker). Tested by worker.test.ts with a fake
  * drawing and a fake fetch.
@@ -40,8 +45,17 @@ export const CARDS_A_CALL = 4;
 /**
  * The cards the first call of a fresh copy of the function draws: loading the fonts and the
  * drawing library takes processor time of its own, and a cold call of 4 hit the limit (Mac job BS).
+ * One since LINKCARDS-V88: a cold call that claimed both site cards (the heaviest drawing, two
+ * covers with their shadows) was stopped by the limit and left them claimed (12 Dec 2026, 16:20 UTC).
  */
-export const CARDS_FIRST_CALL = 2;
+export const CARDS_FIRST_CALL = 1;
+
+/**
+ * How long one call may spend drawing before it hands the rest of its cards back undrawn, in
+ * milliseconds of the clock. The processor limit is about 2 s; drawing is nearly all processor
+ * time, so the clock is a fair stand-in. The first card is always drawn.
+ */
+export const DRAWING_BUDGET_MS = 1200;
 
 /** One card the database says is due. */
 export interface DueCard {
@@ -73,6 +87,8 @@ export interface WorkerOptions {
   runLater?: (task: Promise<unknown>) => void;
   /** Asks the function for the next batch once this one is done (index.ts calls itself). */
   callNext?: () => Promise<unknown>;
+  /** The clock in milliseconds, for the drawing budget; Date.now by default (a fake in the tests). */
+  now?: () => number;
 }
 
 /** How a run went. */
@@ -82,6 +98,8 @@ export interface WorkerResult {
   undrawable: number;
   saved: number;
   failed: number;
+  /** Cards handed back undrawn because the call had spent its drawing time. */
+  released: number;
   withdrawn: number;
 }
 
@@ -99,6 +117,23 @@ interface UndrawableCard {
   version: string;
   undrawable: true;
 }
+
+/** A card whose drawing or upload failed: the database lets it go and counts the failure. */
+interface FailedCard {
+  card_id: string;
+  version: string;
+  failed: true;
+}
+
+/** A card this call had no time left for: the database lets it go for the next call. */
+interface ReleasedCard {
+  card_id: string;
+  version: string;
+  released: true;
+}
+
+/** Everything one call hands back to link_card_worker_save(). */
+type SavedItem = DrawnCard | UndrawableCard | FailedCard | ReleasedCard;
 
 /**
  * The headers every call to the project carries: the service role key (CLAUDE.md rule 2: it
@@ -166,7 +201,8 @@ export function isPng(bytes: Uint8Array): boolean {
 }
 
 /**
- * Draws one card and uploads it.
+ * Draws one card and uploads it. Nothing it does can throw: a failure is logged by the card's kind
+ * (never its words) and comes back as null, so one card never stops the others in its batch.
  *
  * @param options - the worker's options
  * @param brand - the brand
@@ -174,13 +210,45 @@ export function isPng(bytes: Uint8Array): boolean {
  * @returns the drawn card, or null when it could not be drawn or kept
  */
 export async function drawAndUpload(options: WorkerOptions, brand: CardBrand, due: DueCard): Promise<DrawnCard | null> {
-  // Step 1: the drawing, in the card's language.
-  const cardWords = options.wordsByLanguage[due.details.language];
-  const bytes = await options.draw(cardTreeFor(due.details, cardWords, brand)).catch(() => null);
-  if (bytes === null || !isPng(bytes) || bytes.length > MAX_CARD_BYTES) return null;
-  // Step 2: the file, under a new random name (never a user ID, architecture 1.6). Apps cache a
-  // card's picture for a long time, so the file never changes once it is kept.
-  const fileName = `${options.newName()}.png`;
+  try {
+    // Step 1: the drawing, in the card's language. Building the tree is inside the try too: a
+    // card whose words the sizing can't place must fail alone (LINKCARDS-V88).
+    const cardWords = options.wordsByLanguage[due.details.language];
+    const bytes = await options.draw(cardTreeFor(due.details, cardWords, brand));
+    if (!isPng(bytes) || bytes.length > MAX_CARD_BYTES) {
+      logCardFailure(due, 'the picture was not a PNG under 600 KB');
+      return null;
+    }
+    // Step 2: the file, under a new random name (never a user ID, architecture 1.6). Apps cache a
+    // card's picture for a long time, so the file never changes once it is kept.
+    const fileName = `${options.newName()}.png`;
+    const uploaded = await uploadCardFile(options, fileName, bytes);
+    if (!uploaded) {
+      logCardFailure(due, 'the upload was refused');
+      return null;
+    }
+    return {
+      card_id: due.card_id,
+      version: due.version,
+      file_path: fileName,
+      alt_text: cardAltText(due.details, cardWords, brand.name),
+    };
+  } catch (error) {
+    // Only the error's kind: a drawing library's message may quote the card's words (rule 12).
+    logCardFailure(due, error instanceof Error ? `it threw a ${error.name}` : 'it threw');
+    return null;
+  }
+}
+
+/**
+ * Uploads one drawn card to the public bucket.
+ *
+ * @param options - the worker's options
+ * @param fileName - its new random name
+ * @param bytes - the PNG
+ * @returns true when Storage kept it
+ */
+async function uploadCardFile(options: WorkerOptions, fileName: string, bytes: Uint8Array): Promise<boolean> {
   const fetchFunction = options.fetchFunction ?? fetch;
   const response = await fetchFunction(`${options.supabaseUrl}/storage/v1/object/${CARD_BUCKET}/${fileName}`, {
     method: 'POST',
@@ -193,13 +261,18 @@ export async function drawAndUpload(options: WorkerOptions, brand: CardBrand, du
     // A copy on its own ArrayBuffer, the body type fetch takes.
     body: new Uint8Array(bytes),
   }).catch(() => null);
-  if (response?.ok !== true) return null;
-  return {
-    card_id: due.card_id,
-    version: due.version,
-    file_path: fileName,
-    alt_text: cardAltText(due.details, cardWords, brand.name),
-  };
+  return response?.ok === true;
+}
+
+/**
+ * Logs one card that could not be drawn or kept: its kind and the reason, never its words, its
+ * file name or a key (CLAUDE.md rule 12).
+ *
+ * @param due - the card
+ * @param reason - what went wrong
+ */
+function logCardFailure(due: DueCard, reason: string): void {
+  console.error(`link-cards: a ${due.details.kind} card could not be drawn: ${reason}`);
 }
 
 /**
@@ -217,12 +290,46 @@ export function withProductName(due: DueCard, productName: string): DueCard {
   return { ...due, details: JSON.parse(filled) as CardDetails };
 }
 
+/** What drawing one claim's cards gave, before saving. */
+interface DrawingOutcome {
+  drawn: DrawnCard[];
+  failed: FailedCard[];
+  released: ReleasedCard[];
+}
+
+/**
+ * Draws the cards that can be drawn, one after another (each takes 30 to 300 ms of processor
+ * time), until the call has spent its drawing time; the cards left are handed back undrawn.
+ *
+ * @param options - the worker's options
+ * @param brand - the brand
+ * @param drawable - the cards whose letters the fonts hold
+ * @returns the drawn, failed and undrawn cards
+ */
+async function drawWithinBudget(options: WorkerOptions, brand: CardBrand, drawable: DueCard[]): Promise<DrawingOutcome> {
+  const now = options.now ?? Date.now;
+  const started = now();
+  const outcome: DrawingOutcome = { drawn: [], failed: [], released: [] };
+  for (const due of drawable) {
+    // The first card is always drawn; after it, a call that spent its time hands the rest back.
+    const hasDrawnOne = outcome.drawn.length + outcome.failed.length > 0;
+    if (hasDrawnOne && now() - started > DRAWING_BUDGET_MS) {
+      outcome.released.push({ card_id: due.card_id, version: due.version, released: true });
+      continue;
+    }
+    const card = await drawAndUpload(options, brand, due);
+    if (card === null) outcome.failed.push({ card_id: due.card_id, version: due.version, failed: true });
+    else outcome.drawn.push(card);
+  }
+  return outcome;
+}
+
 /**
  * Draws every due card of one claim and saves them.
  *
  * @param options - the worker's options
  * @param brand - the brand
- * @param dueCards - the cards
+ * @param claimedCards - the cards
  * @returns the counts
  */
 async function drawDueCards(
@@ -236,15 +343,12 @@ async function drawDueCards(
     .filter((due) => !canDrawCard(due.details))
     .map((due) => ({ card_id: due.card_id, version: due.version, undrawable: true }));
   const drawable = dueCards.filter((due) => canDrawCard(due.details));
-  // Step 2: draw the others one after another (each takes 30 to 50 ms of processor time).
-  const drawn: DrawnCard[] = [];
-  for (const due of drawable) {
-    const card = await drawAndUpload(options, brand, due);
-    if (card !== null) drawn.push(card);
-  }
-  // Step 3: point the cards at their files; delete the drawings the database didn't take.
+  // Step 2: draw the others while the call has time.
+  const { drawn, failed, released } = await drawWithinBudget(options, brand, drawable);
+  // Step 3: point the cards at their files and let go of the failed and undrawn ones; delete the
+  // drawings the database didn't take.
   let saved = 0;
-  const items: Array<DrawnCard | UndrawableCard> = [...drawn, ...undrawable];
+  const items: SavedItem[] = [...drawn, ...undrawable, ...failed, ...released];
   if (items.length > 0) {
     const answer = (await callDatabase(options, 'link_card_worker_save', { items })) as {
       saved: number;
@@ -257,7 +361,8 @@ async function drawDueCards(
     drawn: drawn.length,
     undrawable: undrawable.length,
     saved,
-    failed: drawable.length - drawn.length,
+    failed: failed.length,
+    released: released.length,
   };
 }
 
@@ -309,9 +414,10 @@ async function runOneBatch(options: WorkerOptions, brand: CardBrand): Promise<Wo
   await deleteCardFiles(options, claim.withdrawn);
   // Step 2: draw, keep and point.
   const counts = await drawDueCards(options, brand, claim.due);
-  // Step 3: a full batch means more may wait, so the next call starts now rather than at the next
-  // two-minute run. A failed hand-over only waits for that run.
-  if (claim.due.length >= batchSize && options.callNext !== undefined) {
+  // Step 3: a full batch, or cards handed back undrawn, means more may wait, so the next call
+  // starts now rather than at the next two-minute run. A failed hand-over only waits for that run.
+  const moreMayWait = claim.due.length >= batchSize || counts.released > 0;
+  if (moreMayWait && options.callNext !== undefined) {
     await options.callNext().catch(() => console.error('link-cards: the next batch could not be asked for'));
   }
   return { ...counts, withdrawn: claim.withdrawn.length };
@@ -323,7 +429,7 @@ async function runOneBatch(options: WorkerOptions, brand: CardBrand): Promise<Wo
  * @param request - the call, with "Authorization: Bearer <key>"
  * @param options - the worker's options
  * @returns 202 { started } at once when the drawing runs later (runLater), otherwise
- *   { drawn, undrawable, saved, failed, withdrawn } as JSON; 405 for anything but POST, 503 while a
+ *   { drawn, undrawable, saved, failed, released, withdrawn } as JSON; 405 for anything but POST, 503 while a
  *   key or the brand is not set, 401 for a wrong key, 502 when the database couldn't be reached
  */
 export async function handleLinkCards(request: Request, options: WorkerOptions): Promise<Response> {

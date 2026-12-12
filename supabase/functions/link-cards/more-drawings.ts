@@ -18,9 +18,11 @@ import {
   cardTitle,
   coverOf,
   FACE_SIZE,
+  factsFitBeside,
   iconCircle,
   kicker,
   kickerFits,
+  metaLine,
   oneLineKicker,
   twoLines,
   withoutEndStop,
@@ -31,7 +33,6 @@ import {
   cardColours,
   countPhrase,
   fillIn,
-  words,
   type CardBrand,
   type CardNode,
   type CardWords,
@@ -117,7 +118,8 @@ export function chapterCard(details: ChapterCardDetails, cardWords: CardWords, b
   const top: CardNode[] =
     details.title === null ? [chapterTitle(place, width)] : [kicker(place), chapterTitle(details.title, width)];
   const storyLine = fillIn(cardWords.card.storyBy, { story: details.story_title, writer: details.writer });
-  top.push(words({ fontWeight: 600, fontSize: 34, lineHeight: '42px' }, storyLine));
+  // The story and writer may take two lines, so a long story title never cuts the writer's name.
+  top.push(metaLine(storyLine, width, 2));
   const { minutes_one: one, minutes_few: few, minutes_other: other } = cardWords.card;
   const minutes = countPhrase(details.language, { one, few, other }, details.minutes);
   const foot = cardFoot(cardWords.card.actions.readChapter, minutes, false, width);
@@ -161,9 +163,13 @@ function circleCard(
 export function spaceCard(details: SpaceCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const width = wordsWidthBeside(FACE_SIZE);
   const top: CardNode[] = [kicker(cardWords.card.publicSpace), cardTitle(details.name, cardColours.ink, width)];
-  if (details.line !== null) top.push(twoLines(details.line, cardColours.body, width));
   const posting = details.posting === 'anyone' ? cardWords.card.anyonePosts : cardWords.card.membersPost;
-  const foot = cardFoot(cardWords.card.actions.openSpace, posting, false, width);
+  const openSpace = cardWords.card.actions.openSpace;
+  // Who may post goes under the button when it can't sit beside it; the line then keeps to one
+  // line, so the words fit the card's height at Version 88's sizes.
+  const lineMost = factsFitBeside(openSpace, posting, width) ? 2 : 1;
+  if (details.line !== null) top.push(twoLines(details.line, cardColours.body, width, lineMost));
+  const foot = cardFoot(openSpace, posting, false, width);
   return circleCard({ background: cardColours.green, icon: icons.people, top, foot }, brand);
 }
 

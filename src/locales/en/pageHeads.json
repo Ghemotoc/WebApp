@@ -1,0 +1,18 @@
+{
+  "signUp": {
+    "title": "Join {{productName}}: read and write stories, one chapter at a time",
+    "description": "Read more. Write more. Talk about it. Stories, poems and essays, one chapter at a time."
+  },
+  "invite": {
+    "title": "A member invited you to {{productName}}",
+    "description": "A member invited you to {{productName}}. Read more, write more, talk about it."
+  },
+  "signIn": {
+    "title": "Log in to {{productName}}: pick up the story where you left it",
+    "description": "Log in to {{productName}} to read, write and talk about stories, poems and essays. Pick up where you left off."
+  },
+  "staffSignIn": {
+    "title": "Staff sign-in · {{productName}}",
+    "description": "Sign-in for the {{productName}} team. Moderation and the running of the site happen here, for staff accounts only."
+  }
+}
