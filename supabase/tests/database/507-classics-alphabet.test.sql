@@ -33,6 +33,8 @@ select throws_ok($$ select public.check_chapter_text_for_language('<b>şey</b>',
 select is(public.check_chapter_text('Un şir'), 'Un șir', 'the one-argument check still swaps, as before');
 
 -- A classic's title (its author added here, so the test needs no seeded classic).
+-- The seed persona "teacher" stands in for the classics account (as in 385-classic-editions).
+update public.settings set value = '"teacher"'::jsonb where key = 'classics_account_handle';
 insert into public.classic_authors (name, died_year) values ('Test author for CLASSICS-ALPHABET', 1900);
 select is(
   (select stories.title from public.stories
