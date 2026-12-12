@@ -151,6 +151,23 @@ function usePageParts(writing: ReturnType<typeof useMyStories>, dashboard: Write
 }
 
 /**
+ * The notices for a member just arrived from New story: the story was made, or its first chapter
+ * could not be (each only when it happened).
+ *
+ * @returns the notices, or nothing
+ */
+function ArrivalNotices() {
+  const { t } = useTranslation('writing');
+  const { justCreated, chapterFailed } = useArrivalNotices();
+  return (
+    <>
+      {justCreated && <Notice tone="success">{t('yourWriting.created')}</Notice>}
+      {chapterFailed && <Notice tone="warning">{t('errors.chapterCreateFailed')}</Notice>}
+    </>
+  );
+}
+
+/**
  * Renders the page.
  *
  * @returns the Your writing screen
@@ -161,7 +178,6 @@ export function YourWritingPage() {
   // The figures open on the last 30 days, as board D01 draws them (user story 5.1).
   const [period, setPeriod] = useState<DashboardPeriod>('last_30_days');
   const { dashboard, loadFailed } = useWriterDashboard(period);
-  const { justCreated, chapterFailed } = useArrivalNotices();
   const parts = usePageParts(writing, dashboard);
 
   const storyTitles = titlesBySlug(parts.liveStories);
@@ -181,8 +197,7 @@ export function YourWritingPage() {
       )}
       {/* Board A16, H7: the hint for new members at the top, the first time on Write. */}
       <HintSlot hintKey="write_guides" controlId="write-heading" linkTo={guidesHomePath} />
-      {justCreated && <Notice tone="success">{t('yourWriting.created')}</Notice>}
-      {chapterFailed && <Notice tone="warning">{t('errors.chapterCreateFailed')}</Notice>}
+      <ArrivalNotices />
       {/* The empty page (board D04) shows the card under its own page top instead. */}
       {!parts.hasNoStory && <KeptSketchCard />}
       {parts.hasStories && (
