@@ -126,7 +126,7 @@ function inviteGateReason(
  */
 function SignUpHeading(props: { joinsWaitlist: boolean }) {
   const { t } = useAuthTranslation();
-  // Board H01 (Robert, 2 Dec 2026): one line says what joining by 31 December brings, until then.
+  // Board H01 (Robert, 2 Dec 2026): one line says what joining by 31 January 2027 brings, until then (OFFER-1).
   const showsEarlyOffer = !props.joinsWaitlist && isEarlyMemberOfferOpen(new Date());
   return (
     <div className="flex flex-col gap-2">

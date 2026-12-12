@@ -2,7 +2,7 @@
 -- (bundle FAQ-LEGAL-1; Robert, 4 Dec 2026).
 -- Covers: the eight questions are live in the approved order in English and Romanian, with the
 -- new AI question marked as legal wording; "Can readers support writers?" is taken down; "Is it
--- free?" has a version from 1 Jan 2027 without the 31 Dec offer line; and the stale-phrase guard:
+-- free?" has a version from 1 Feb 2027 without the offer line (OFFER-1: the offer runs to 31 Jan 2027); and the stale-phrase guard:
 -- no live website copy (home page, questions, help pages, landing pages such as About us) brings
 -- back a promise the legal pages dropped (Yoti, the waiting list, invitation-only joining, sponsors
 -- paying for the site, AI crawlers "blocked"). content/legal/promises.json lists those promises.
@@ -36,7 +36,7 @@ select is(
   'the answer to "Who can join?" matches the published Terms (18 or over, no invitation)');
 reset role;
 
--- 2. The supporter question is gone and the offer line ends on 1 Jan 2027.
+-- 2. The supporter question is gone and the offer line ends on 1 Feb 2027 (OFFER-1).
 select is(
   (select count(*)::integer from public.cms_live_versions('question') as live
    where live.entry_key = 'supporting-writers'),
@@ -44,10 +44,10 @@ select is(
 select is(
   (select count(*)::integer from public.cms_versions as versions
    where versions.content_kind = 'question' and versions.entry_key = 'is-it-free'
-     and versions.status = 'published' and versions.show_from = date '2027-01-01'
-     and versions.content ->> 'answer' not like '%31 December%'
-     and versions.content ->> 'answer' not like '%31 decembrie%'),
-  2, '"Is it free?" has an English and a Romanian version from 1 Jan 2027 without the offer line');
+     and versions.status = 'published' and versions.show_from = date '2027-02-01'
+     and versions.content ->> 'answer' not like '%31 January%'
+     and versions.content ->> 'answer' not like '%31 ianuarie%'),
+  2, '"Is it free?" has an English and a Romanian version from 1 Feb 2027 without the offer line');
 
 -- 3. The stale-phrase guard: no live website copy makes a promise the legal pages dropped.
 select is(
