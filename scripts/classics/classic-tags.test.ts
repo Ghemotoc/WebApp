@@ -1,0 +1,140 @@
+/**
+ * classic-tags: guards the genres and tags list for every classic (CLASSICS-TAGS; Robert,
+ * 12 Dec 2026: "add tags to every classic book that we currently have").
+ *
+ * What it checks: every line of content/classics/tags/classic-tags.jsonl follows the rules in
+ * content/classics/tags/README.md (1 to 3 seeded genres, no 18+ genre, 1 to 6 tags from
+ * vocabulary.txt, at most one period tag, no work twice), and the SQL that loads it
+ * (scripts/classics/tag-classic.sql and build-tags-sql.py) never names the chapters table, so a
+ * tags run can't change a word of a classic (Robert, 30 Nov 2026: text word for word as the source).
+ * Who runs it: Vitest (npm test, the "scripts" project). What it reads: the files above and the
+ * genres migration.
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { describe, expect, it } from 'vitest';
+
+/** Reads one repository file (Vitest runs from the repository root). */
+function readRepositoryFile(relativePath: string): string {
+  return readFileSync(join(process.cwd(), relativePath), 'utf8');
+}
+
+/** One line of the tag list. */
+interface ClassicTagLine {
+  id: string;
+  author: string;
+  title: string;
+  genres: string[];
+  tags: string[];
+}
+
+/** Genres only an 18+ story may carry (rule 18). */
+const adultGenres = new Set(['erotic_romance', 'erotica', 'erotic_poetry']);
+
+/** The period tags; a work carries at most one (README, "Vocabulary"). */
+const periodTags = new Set([
+  'ancient world',
+  'middle ages',
+  '16th century',
+  '17th century',
+  '18th century',
+  '19th century',
+  '20th century',
+]);
+
+/** The genre slugs the genres migration seeds: rows read (position, 'group_key', 'slug', ...). */
+function seededGenreSlugs(): Set<string> {
+  const migration = readRepositoryFile('supabase/migrations/20270205100814_s1_e3_01_genres.sql');
+  const slugs = [...migration.matchAll(/\(\d+,\s*'[a-z_]+',\s*'([a-z_]{2,40})'/g)].map(
+    (match) => match[1] ?? '',
+  );
+  return new Set(slugs);
+}
+
+/** Every line of the tag list, parsed. */
+function tagLines(): ClassicTagLine[] {
+  return readRepositoryFile('content/classics/tags/classic-tags.jsonl')
+    .split('\n')
+    .filter((line) => line.trim() !== '')
+    .map((line) => JSON.parse(line) as ClassicTagLine);
+}
+
+/** The allowed tag names, one per line of vocabulary.txt. */
+function vocabulary(): Set<string> {
+  const lines = readRepositoryFile('content/classics/tags/vocabulary.txt').split('\n');
+  return new Set(lines.map((line) => line.trim()).filter((line) => line !== ''));
+}
+
+/** The genre rules one line breaks (empty when its genres are fine). */
+function genreProblems(line: ClassicTagLine, genres: Set<string>): string[] {
+  const problems: string[] = [];
+  if (line.genres.length < 1 || line.genres.length > 3) problems.push('needs 1 to 3 genres');
+  for (const genre of line.genres) {
+    if (!genres.has(genre)) problems.push(`unknown genre ${genre}`);
+    if (adultGenres.has(genre)) problems.push(`18+ genre ${genre}`);
+  }
+  return problems;
+}
+
+/** The tag rules one line breaks (empty when its tags are fine). */
+function tagProblems(line: ClassicTagLine, allowedTags: Set<string>): string[] {
+  const problems: string[] = [];
+  if (line.tags.length < 1 || line.tags.length > 6) problems.push('needs 1 to 6 tags');
+  if (new Set(line.tags).size !== line.tags.length) problems.push('a tag is listed twice');
+  const unknown = line.tags.filter((tag) => !allowedTags.has(tag));
+  problems.push(...unknown.map((tag) => `tag not in vocabulary.txt: ${tag}`));
+  if (line.tags.filter((tag) => periodTags.has(tag)).length > 1) problems.push('two period tags');
+  return problems;
+}
+
+/** Every rule one line breaks, as short sentences (empty when the line is fine). */
+function problemsIn(line: ClassicTagLine, genres: Set<string>, allowedTags: Set<string>): string[] {
+  return [...genreProblems(line, genres), ...tagProblems(line, allowedTags)];
+}
+
+describe('the classics tag list (CLASSICS-TAGS)', () => {
+  it('gives every work 1 to 3 seeded genres and 1 to 6 tags from the vocabulary', () => {
+    // Step 1: read the rules' sources once.
+    const genres = seededGenreSlugs();
+    const allowedTags = vocabulary();
+    expect(genres.size).toBe(170);
+    // Step 2: collect every line that breaks a rule, so a failure names them all.
+    const broken = tagLines()
+      .map((line) => ({ id: line.id, problems: problemsIn(line, genres, allowedTags) }))
+      .filter((line) => line.problems.length > 0);
+    expect(broken).toEqual([]);
+  });
+
+  it('lists each work once, with the author and title the loader finds it by', () => {
+    const lines = tagLines();
+    const ids = lines.map((line) => line.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const line of lines) {
+      expect(line.author.trim()).not.toBe('');
+      expect(line.title.trim()).not.toBe('');
+    }
+  });
+
+  it('keeps every period tag in the vocabulary, so the README and the list agree', () => {
+    const allowedTags = vocabulary();
+    for (const tag of periodTags) expect(allowedTags.has(tag)).toBe(true);
+  });
+
+  it('never touches chapter text: the tags SQL and its builder never name the chapters table', () => {
+    // Robert, 30 Nov 2026: a classic's text is a word-for-word copy of its source, so a tags run
+    // may change genres and tags only.
+    const tagger = readRepositoryFile('scripts/classics/tag-classic.sql');
+    const builder = readRepositoryFile('scripts/classics/build-tags-sql.py');
+    expect(tagger).not.toMatch(/chapters/i);
+    expect(builder).not.toMatch(/chapters/i);
+    expect(tagger).toContain('create or replace function pg_temp.tag_classic(work jsonb)');
+  });
+
+  it('runs from Actions › Load classics in its tags mode only', () => {
+    const workflow = readRepositoryFile('.github/workflows/load-classics.yml');
+    expect(workflow).toMatch(/options:\s*\n\s*- texts\s*\n\s*- tags/);
+    expect(workflow).toContain('if [ "$MODE" = "tags" ]; then');
+    expect(workflow).toContain('python3 scripts/classics/build-tags-sql.py');
+  });
+});
