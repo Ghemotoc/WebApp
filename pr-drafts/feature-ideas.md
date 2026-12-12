@@ -10,6 +10,10 @@ Format when sent: a user story (As a, I want, so that), Given/When/Then criteria
 
 ## Sent
 
+### Sent 12 Dec 2026 (doc "Product: feature ideas", Tracker rows plus category tabs; also sent to DESIGN to draw, Robert's 06:47 UTC rule)
+
+8 ideas, IDEA-20261212-11 to 18 (-1, -2 were added earlier by hand and -3 to -8 are DESIGN's numbers): a nudge when only one way to log in is left, signed-in devices say how each got in, turn my forum post into a chapter draft, a try-it writing box after a shared chapter, a private question to the teacher on an assignment, which chapter brought new followers, private star ratings for the reader alone, hide the numbers on a writer's own pages.
+
 ### Sent 11 Dec 2026 (doc "Product: feature ideas", by category; Notion skipped, deleted 27 Nov)
 
 11 ideas, IDEA-20261211-1 to 11: pick one from my want-to-read list, a "Newly added classics" shelf, a cuttings drawer for passages I take out, a note when a character has been away for a while, compare two of my stories in Story stats, tell me when my story is linked in a forum, a "New here" mark on a member's first posts, show a model answer to the class with the name hidden, ask staff to correct my date of birth, screen readers hear when a page has finished loading, school reading shelves for Sweden, Denmark and Norway.
