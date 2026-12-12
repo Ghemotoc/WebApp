@@ -1,6 +1,7 @@
 /**
  * PlanCompareTable: Free, Pro and Premium side by side (NEWLOOK-12a, board J27), with the prices
- * Robert set on 2 Dec 2026 and the about-€2 ad-free offer for members who joined by 31 December.
+ * Robert set on 2 Dec 2026. The about-€2 ad-free add-on line was taken off while ads are paused
+ * (Robert, 12 Dec 2026, ADFREE-OFF); it comes back only if ads do.
  *
  * Who shows it: PlanSettingsSection, once Compare plans is pressed.
  * What it calls: nothing; every word and price comes from the premium locale files, so a price
@@ -66,9 +67,6 @@ export function PlanCompareTable() {
           </tbody>
         </table>
       </div>
-      <p className="m-0 type-body text-ink-muted">
-        <b className="font-semibold text-ink-heading">{t('plan.afterTitle')}</b> {t('plan.after')}
-      </p>
     </div>
   );
 }
