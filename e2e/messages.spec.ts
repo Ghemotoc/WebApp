@@ -28,7 +28,7 @@ import { expect, test } from './support/test';
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
-import { inboxButtonWithCount, inboxCount } from './support/inboxButton';
+import { inboxButtonWithCount, inboxCount, settledInboxCount } from './support/inboxButton';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
 
 /** The seeded chat between teacher and adult_writer (supabase/seed.sql). */
@@ -120,7 +120,8 @@ test.describe('private messages (S1-E9-01)', () => {
     const teacher = await openAs(browser, 'teacher', '/discover');
     const link = inboxButtonWithCount(teacher);
     await expect(link).toBeVisible();
-    const countBefore = await inboxCount(teacher);
+    // The chats' and the notes' counts arrive separately, so read the count once it settles.
+    const countBefore = await settledInboxCount(teacher);
     await link.click();
     await expect(teacher).toHaveURL(/\/inbox$/);
     // adult_writer writes as their pen name, Lia Scrie. The panel holds the full chat.

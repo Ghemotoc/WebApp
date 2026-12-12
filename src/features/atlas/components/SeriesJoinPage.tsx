@@ -10,14 +10,13 @@
  * here for the story they added; a book with nothing of its own to bring is skipped. Nothing is
  * merged or moved until Add to the series.
  * Who calls it: src/app/router.tsx. What it calls: useSeriesJoin → series_join_choices() and
- * apply_series_join(), AtlasFrame, SeriesJoinForm, PremiumTestNotice and lib/seriesJoin.ts.
+ * apply_series_join(), AtlasFrame, SeriesJoinForm and lib/seriesJoin.ts.
  */
 import { useEffect } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { useSession } from '@/features/auth/hooks/useSession';
-import { PremiumTestNotice } from '@/features/premium/components/PremiumTestNotice';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
 
@@ -45,7 +44,6 @@ function SeriesJoinHeader({ choices }: { choices: SeriesJoinChoices }) {
         </h1>
         <p className="m-0 mt-1 max-w-none type-meta text-ink-muted">{t('series.join.lead')}</p>
       </div>
-      <PremiumTestNotice sentence={t('series.premiumSentence')} />
     </header>
   );
 }

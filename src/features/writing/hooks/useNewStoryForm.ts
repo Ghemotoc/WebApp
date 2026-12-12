@@ -5,7 +5,9 @@
  * answers, then api/stories.ts → create_story(); on success the writer's story list is refreshed,
  * who can read it and "Set in" are saved (saveNewStoryExtras(), CALM-9 board D02), chapter one is
  * made (api/chapters.ts → create_chapter(), S1-E3-02a) and the editor opens on it;
- * a story made from Story Atlas (?from=plan) opens on its plan instead (S1-E17-01).
+ * a story made from Story Atlas (?from=plan) opens on its plan instead (S1-E17-01); a story made
+ * from the Write card of the home page's sketch (?from=sketch) gets the sketch as chapter 1
+ * (api/keptSketch.ts → start_chapter_from_kept_sketch(), KEEPIT-1).
  * Errors: each field's mistake is a translation key; 'not_active' and a failed call become a
  * plain message at the top of the form. The wizard (CALM-9) checks the basics on "Next" with
  * checkFields(), and opens the first step with a mistake when Create finds one.
@@ -22,10 +24,12 @@ import { hubPromptsKey } from '@/features/hub/hooks/useHubPrompts';
 import { newStorySchema, type NewStoryInput } from '@/schemas/story';
 import { trackEvent } from '@/lib/analytics/track';
 
-import { createChapter } from '../api/chapters';
+import { createChapter, type CreateChapterResult } from '../api/chapters';
+import { startChapterFromKeptSketch } from '../api/keptSketch';
 import { createStory, saveNewStoryExtras } from '../api/stories';
 
 import { toStoryFieldErrors, type StoryAnswers, type StoryFieldErrors } from './storyAnswers';
+import { keptSketchKey } from './useKeptSketch';
 import { myStoriesKey } from './useMyStories';
 
 /**
@@ -131,15 +135,37 @@ async function saveExtrasSafely(storySlug: string, input: NewStoryInput): Promis
 }
 
 /**
+ * Makes chapter one: from the kept home page sketch when the writer came from its card (KEEPIT-1),
+ * else empty. A sketch that is already gone (deleted on another device) gives an empty chapter.
+ *
+ * @param storySlug - the new story's address
+ * @param fromSketch - true when the form was opened with ?from=sketch
+ * @returns create_chapter()'s outcomes
+ */
+async function makeChapterOne(
+  storySlug: string,
+  fromSketch: boolean,
+): Promise<CreateChapterResult> {
+  const client = await requireClient();
+  if (fromSketch) {
+    const started = await startChapterFromKeptSketch(client, storySlug);
+    if (started.outcome === 'ok' || started.outcome === 'not_active') return started;
+    if (started.outcome === 'not_found') return started;
+  }
+  return createChapter(client, storySlug);
+}
+
+/**
  * Makes chapter one straight away and opens the editor on it (board 4.2's "Create and write
  * chapter one"); if that fails the story is still there on Your writing, which says so.
  *
  * @param navigate - the router's navigate
  * @param storySlug - the new story's address
+ * @param fromSketch - true when chapter one starts from the kept home page sketch
  */
-async function openChapterOne(navigate: NavigateFunction, storySlug: string) {
+async function openChapterOne(navigate: NavigateFunction, storySlug: string, fromSketch: boolean) {
   try {
-    const chapter = await createChapter(await requireClient(), storySlug);
+    const chapter = await makeChapterOne(storySlug, fromSketch);
     if (chapter.outcome === 'ok') {
       await navigate(`/write/s/${storySlug}/c/${chapter.code}`);
       return;
@@ -201,6 +227,8 @@ export function useNewStoryForm() {
   // "New story" in Story Atlas links here with ?from=plan (S1-E17-01).
   const [searchParams] = useSearchParams();
   const startedFromAtlas = searchParams.get('from') === 'plan';
+  // The Write card of the home page's sketch links here with ?from=sketch (KEEPIT-1).
+  const startedFromSketch = searchParams.get('from') === 'sketch';
 
   // The hub's "Write from this prompt" links here with ?prompt=<ID> (GAPS-12c).
   const promptId = promptIdFrom(searchParams.get('prompt'));
@@ -229,8 +257,11 @@ export function useNewStoryForm() {
         await navigate(`/plan/s/${result.slug}`);
         return;
       }
-      // Step 5: chapter one, and the editor opens on it.
-      await openChapterOne(navigate, result.slug);
+      // Step 5: chapter one (from the kept sketch when the writer came from its card), and the
+      // editor opens on it; the Write card goes once the sketch is used.
+      await openChapterOne(navigate, result.slug, startedFromSketch);
+      if (startedFromSketch)
+        await queryClient.invalidateQueries({ queryKey: keptSketchKey(userId) });
     },
     onError: () => setFormError('createFailed'),
   });

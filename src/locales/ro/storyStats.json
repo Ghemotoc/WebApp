@@ -4,7 +4,6 @@
   "breadcrumbLabel": "Unde te afli",
   "writing": "Scris",
   "everyStory": "Toate poveștile",
-  "testNotice": "Statisticile de dincolo de totalurile din panou vor face parte mai târziu din premium.",
   "download": "Descarcă CSV",
   "fileName": "Statistici {{title}} {{first}} – {{last}}.csv",
   "loadFailed": "Statisticile nu s-au încărcat. Încearcă din nou peste puțin timp.",
@@ -26,8 +25,7 @@
     "compare": "Compară cu perioada dinainte",
     "range": "{{first}} – {{last}}",
     "rangeCompared": "{{first}} – {{last}}, comparat cu {{beforeFirst}} – {{beforeLast}}",
-    "datesMissing": "Alege ambele date, prima în aceeași zi sau înaintea celei de-a doua.",
-    "premium": "Celelalte perioade, cele două date și comparația cu perioada dinainte vin cu premium."
+    "datesMissing": "Alege ambele date, prima în aceeași zi sau înaintea celei de-a doua."
   },
   "totals": {
     "heading": "Totaluri",
@@ -62,9 +60,7 @@
   },
   "readThrough": {
     "heading": "Citire până la capăt",
-    "headingFree": "Citire până la capăt, capitol cu capitol",
     "note": "Dintre cititorii care au început capitolul 1, partea care a ajuns la fiecare capitol.",
-    "premium": "Partea cititorilor care au mers mai departe, capitol cu capitol, vine cu premium.",
     "oneStory": "Alege o poveste ca să vezi cât se citește din ea.",
     "starters": "Cititori care au început capitolul 1 în perioada aleasă: {{value}}",
     "reached": "Cititori care au ajuns aici",
@@ -83,15 +79,10 @@
     "note": "Citiri pe edițiile poveștii.",
     "item": "Ediție"
   },
-  "places": {
-    "headingFree": "Țări și ediții în alte limbi",
-    "premium": "Citirile pe țări și pe ediții vin cu premium."
-  },
   "hours": {
     "heading": "Cel mai bun moment de publicare",
     "note": "Citiri pe zile ale săptămânii și ore, ora României.",
     "best": "{{day}} la {{hour}} aduce cele mai multe.",
-    "premium": "Citirile pe zile și ore vin cu premium.",
     "fewer": "Mai puțin de 5",
     "most": "Cele mai multe citiri",
     "day": "Zi",
@@ -102,14 +93,12 @@
   "rates": {
     "heading": "Aprecieri și comentarii la 100 de citiri",
     "note": "Capitol cu capitol, ca un capitol scurt și unul lung să se compare corect.",
-    "premium": "Valorile pe capitole vin cu premium.",
     "likes": "Aprecieri la 100 de citiri",
     "comments": "Comentarii la 100 de citiri"
   },
   "sources": {
     "heading": "De unde vin citirile",
     "note": "Se numără când începe o citire. Nu se păstrează nicio adresă web.",
-    "premium": "De unde încep citirile vine cu premium.",
     "item": "Începută din",
     "names": {
       "discover": "Citește și Acasă",
@@ -122,8 +111,6 @@
   },
   "saves": {
     "heading": "Salvări și distribuiri",
-    "headingFree": "Salvări și distribuiri în detaliu",
-    "premium": "Rafturile, Salvate pentru mai târziu, Biblioteca și cardurile cu citate vin cu premium.",
     "bookshelves": "Adăugată pe rafturi",
     "savedForLater": "Salvată pentru mai târziu",
     "library": "Adăugată în bibliotecă",

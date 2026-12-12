@@ -3,7 +3,7 @@
  *
  * What it proves:
  * - At a glance has Download; it opens "Download the Atlas" with every part ticked, Pictures and
- *   Private notes on, and the "Free while we test" notice;
+ *   Private notes on, and no plan notice (V87, Robert, 12 Dec 2026);
  * - pressing Download PDF with no part ticked says "Tick at least one part." and makes nothing;
  * - with Cast ticked it saves "<title> Atlas <date>.pdf" on the device;
  * - for a story in a series, "Whole series" is chosen and the file is named after the series;
@@ -85,7 +85,9 @@ test.describe('Download the Atlas (PREMIUM-3)', () => {
       'aria-checked',
       'true',
     );
-    await expect(dialog.getByText('Free while we test.')).toBeVisible();
+    // V87: the dialog names no plan while premium is open to everyone.
+    await expect(dialog.getByText('Free while we test.')).toHaveCount(0);
+    await expect(dialog.getByText(/part of premium/)).toHaveCount(0);
     // A story in no series has no "What" choice.
     await expect(dialog.getByRole('radio')).toHaveCount(0);
     await page.context().close();

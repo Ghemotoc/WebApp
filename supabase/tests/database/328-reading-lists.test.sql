@@ -128,8 +128,10 @@ select is(public.story_reading_lists('rl1') -> 0 ->> 'has_story', 'true',
 select is(public.story_reading_lists('rl2') -> 0 ->> 'has_story', 'false',
   'and that another story is not');
 
--- The limit on stories per list, lowered for the test.
+-- The limit on stories per list, lowered for the test. The limits apply only without Premium
+-- (V86), so premium is closed for this part.
 select pg_temp.as_postgres();
+update public.settings set value = 'false'::jsonb where key = 'premium_open_to_all';
 update public.settings set value = '2'::jsonb where key = 'reading_list_stories_max';
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000007');
 select is(pg_temp.hint_of($$ select public.set_story_in_reading_list(pg_temp.list_called('rainy'), 'rl2', true) $$), 'too_many_stories',
@@ -142,6 +144,7 @@ select is(pg_temp.hint_of($$ select public.create_reading_list('One too many') $
   'a person at the limit makes no more lists');
 select pg_temp.as_postgres();
 update public.settings set value = '30'::jsonb where key = 'reading_lists_max';
+update public.settings set value = 'true'::jsonb where key = 'premium_open_to_all';
 
 /* ---------- 3. Private until made public ---------- */
 

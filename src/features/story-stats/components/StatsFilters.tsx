@@ -2,15 +2,15 @@
  * StatsFilters: the box at the top of Story stats (story PREMIUM-4; boards D22 and D23): which
  * story (or every story), the period, the writer's two dates, and "Compare with the period before".
  *
- * Free writers pick "Since chapter 1" or "Last 30 days", with the Premium note under them naming
- * the rest once premium closes; premium adds 7 and 90 days, 12 months, two dates and comparing.
+ * Free writers (once premium closes) pick "Since chapter 1" or "Last 30 days"; premium adds 7 and
+ * 90 days, 12 months, two dates and comparing. Nothing names the periods a free writer lacks (V87,
+ * Robert, 12 Dec 2026: no "comes with premium" line on a member page).
  * Who uses it: StoryStatsPage. What it calls: Select, SegmentedControl, DateTimeField and
- * PremiumNote; the choices go back up to the page.
+ * StatsRangeLine; the choices go back up to the page.
  */
 import { DateTimeField } from '@/components/ui/DateTimeField';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Select } from '@/components/ui/Select';
-import { PremiumNote } from '@/features/premium/components/PremiumNote';
 
 import {
   freeStatsPeriods,
@@ -125,11 +125,7 @@ export function StatsFilters({ stories, choice, onChange, isDeep, days }: StatsF
         <OwnDays choice={choice} onChange={onChange} days={days} />
       )}
       {isDeep && <CompareBox choice={choice} onChange={onChange} />}
-      {isDeep ? (
-        <StatsRangeLine days={days} isComparing={choice.isComparing} />
-      ) : (
-        <PremiumNote sentence={t('filters.premium')} />
-      )}
+      {isDeep && <StatsRangeLine days={days} isComparing={choice.isComparing} />}
     </div>
   );
 }
