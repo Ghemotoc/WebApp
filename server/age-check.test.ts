@@ -136,6 +136,60 @@ describe('a notification', () => {
   });
 });
 
+describe('deleting the session at the service (Privacy notice 1.3)', () => {
+  const ready = { ...options, secret: 'test-secret' };
+
+  /** A service that reports a finished check and records each delete it is asked for. */
+  function forgettingService(result: { outcome: 'passed' | 'failed' } | null) {
+    const forgotten: string[] = [];
+    const service = {
+      ...standInYoti('http://localhost'),
+      readNotification: async () => 's1',
+      fetchResult: async () =>
+        result === null ? null : ({ ...result, method: 'facial_estimation' } as const),
+      forgetSession: async (sessionId: string) => {
+        forgotten.push(sessionId);
+        return true;
+      },
+    };
+    return { service, forgotten };
+  }
+
+  it('asks the service to delete the session once the result is stored', async () => {
+    fakeDatabase();
+    const { service, forgotten } = forgettingService({ outcome: 'failed' });
+    const response = await handleNotification('{}', new Headers(), ready, service);
+    expect(await response.json()).toEqual({ stored: true });
+    expect(forgotten).toEqual(['s1']);
+  });
+
+  it('keeps the session while the check isn’t finished', async () => {
+    fakeDatabase();
+    const { service, forgotten } = forgettingService(null);
+    await handleNotification('{}', new Headers(), ready, service);
+    expect(forgotten).toEqual([]);
+  });
+
+  it('keeps the session when the database didn’t store the result, so the retry can fetch it', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('down', { status: 503 })),
+    );
+    const { service, forgotten } = forgettingService({ outcome: 'failed' });
+    const response = await handleNotification('{}', new Headers(), ready, service);
+    expect(response.status).toBe(503);
+    expect(forgotten).toEqual([]);
+  });
+
+  it('still answers stored when the delete fails, because the service’s retention removes it later', async () => {
+    fakeDatabase();
+    const { service } = forgettingService({ outcome: 'failed' });
+    const failing = { ...service, forgetSession: async () => Promise.reject(new Error('offline')) };
+    const response = await handleNotification('{}', new Headers(), ready, failing);
+    expect(await response.json()).toEqual({ stored: true });
+  });
+});
+
 describe('the stand-in in real mode', () => {
   it('has no pages', async () => {
     const real = { ...options, settings: { mode: 'real' } };

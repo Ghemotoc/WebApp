@@ -17,6 +17,9 @@
  *   The estimated age goes once, signed, to record_face_age_check(), where the database compares
  *   it with the date of birth on file and the country's minimum age and keeps only the result:
  *   the estimate is never stored or logged (CLAUDE.md rule 5).
+ * - forgetSession: DELETE /v3/session/{id}/delete/ once the result is stored, so Didit keeps no
+ *   face or session data (Privacy notice 1.3; LEGAL, 12 Dec 2026). A 404 means it is already
+ *   gone. If the call fails, Didit's console retention (set to its minimum, one month) deletes it.
  * Who calls it: server/age-check/index.ts.
  */
 import type { AgeCheckResult } from '../../src/schemas/ageCheck';
@@ -194,6 +197,12 @@ export function realDidit(credentials: DiditCredentials): AgeCheckService {
       if (response === null || !response.ok) return null;
       const decision = (await response.json().catch(() => ({}))) as DiditDecision;
       return resultFromDidit(decision);
+    },
+    forgetSession: async (sessionId) => {
+      const address = `${diditAddress}/v3/session/${encodeURIComponent(sessionId)}/delete/`;
+      const response = await fetch(address, { method: 'DELETE', headers }).catch(() => null);
+      // 404: Didit has no such session any more (deleted earlier, or by its own retention).
+      return response !== null && (response.ok || response.status === 404);
     },
   };
 }
