@@ -36,11 +36,13 @@ select is(public.check_chapter_text('Un şir'), 'Un șir', 'the one-argument che
 insert into public.classic_authors (name, died_year) values ('Test author for CLASSICS-ALPHABET', 1900);
 select is(
   (select stories.title from public.stories
-   where stories.id = public.classic_upsert_story(null,
+   where stories.id = public.classic_upsert_story(
+     null,
      jsonb_build_object('title', 'Şeyh Bedreddin Destanı', 'blurb', '', 'language_code', 'tr',
        'rating', 'all_ages', 'content_note', '',
-       'author_id', (select classic_authors.id from public.classic_authors where classic_authors.name = 'Test author for CLASSICS-ALPHABET')),
-     (select categories.id from public.categories where categories.slug = 'fiction')))),
+       'author_id', (select classic_authors.id from public.classic_authors
+                     where classic_authors.name = 'Test author for CLASSICS-ALPHABET')),
+     (select categories.id from public.categories where categories.slug = 'fiction'))),
   'Şeyh Bedreddin Destanı', 'a Turkish classic keeps ş in its title');
 
 -- Denied: a signed-in member can't call the new check (only saving functions and scripts do).
