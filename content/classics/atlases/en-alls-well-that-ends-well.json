@@ -1,0 +1,70 @@
+{
+  "id": "en-alls-well-that-ends-well", "author": "William Shakespeare", "title": "All's Well That Ends Well",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "Helena", "role": "protagonist", "gender": "she",
+     "sheet": {"occupation": "Orphaned daughter of a famous doctor, ward of the Countess of Rousillon", "personality": "Clever, determined and deeply in love.",
+               "arc": "Cures the King, chooses Bertram as her reward, is abandoned by him and wins him back with a trick.",
+               "key_lines": "\"Our remedies oft in ourselves do lie, / Which we ascribe to heaven.\""}},
+    {"name": "Bertram", "role": "deuteragonist", "gender": "he",
+     "sheet": {"occupation": "Count of Rousillon", "personality": "Young, proud and snobbish; he refuses to love a doctor's daughter.",
+               "arc": "Forced to marry Helena, he runs off to war and sets her impossible conditions."}},
+    {"name": "The Countess of Rousillon", "speaker": ["Countess"], "role": "supporting", "gender": "she", "sheet": {"occupation": "Bertram's mother", "personality": "Wise and kind; she loves Helena like a daughter."}},
+    {"name": "The King of France", "speaker": ["King"], "role": "supporting", "gender": "he", "sheet": {"occupation": "King of France, gravely ill when the play opens"}},
+    {"name": "Parolles", "role": "supporting", "gender": "he", "sheet": {"occupation": "Bertram's companion", "personality": "A boastful coward in fancy clothes.", "key_lines": "\"Simply the thing I am / Shall make me live.\""}},
+    {"name": "Lafeu", "role": "supporting", "gender": "he", "sheet": {"occupation": "An old lord, friend of the Countess", "personality": "Shrewd; he sees through Parolles at once."}},
+    {"name": "Diana", "role": "supporting", "gender": "she", "sheet": {"occupation": "A young woman of Florence", "backstory": "Bertram tries to seduce her; she helps Helena."}},
+    {"name": "The Widow", "speaker": ["Widow"], "role": "minor", "gender": "she", "sheet": {"occupation": "Diana's mother, keeper of a lodging in Florence"}},
+    {"name": "Lavatch", "speaker": ["Clown"], "role": "minor", "gender": "he", "sheet": {"occupation": "The Countess's clown"}},
+    {"name": "The Lords Dumaine", "speaker": ["First Lord", "Second Lord"], "role": "minor", "gender": "he", "sheet": {"occupation": "Two brothers, French lords serving in the Florentine war", "backstory": "They set up the trick that exposes Parolles."}},
+    {"name": "The Duke of Florence", "speaker": ["Duke"], "role": "minor", "gender": "he", "sheet": {"occupation": "Ruler of Florence"}},
+    {"name": "Mariana", "role": "minor", "gender": "she", "sheet": {"occupation": "A neighbour of the Widow"}},
+    {"name": "Rinaldo", "speaker": ["Steward"], "role": "minor", "gender": "he", "sheet": {"occupation": "The Countess's steward"}},
+    {"name": "Gerard de Narbon", "role": "mentioned", "gender": "he", "sheet": {"occupation": "A famous physician, Helena's late father", "backstory": "Left her his secret remedies."}}
+  ],
+  "relationships": [
+    {"from": "The Countess of Rousillon", "to": "Bertram", "kind": "parent_of"},
+    {"from": "Gerard de Narbon", "to": "Helena", "kind": "parent_of"},
+    {"from": "The Countess of Rousillon", "to": "Helena", "kind": "custom", "custom_label": "guardian of", "reverse_label": "ward of"},
+    {"from": "Helena", "to": "Bertram", "kind": "loves"},
+    {"from": "Bertram", "to": "Helena", "kind": "partner_of", "note": "Married at the King's command; he flees at once.", "from_chapter": "Act II, Scene III"},
+    {"from": "Bertram", "to": "Diana", "kind": "custom", "custom_label": "tries to seduce", "reverse_label": "resists", "from_chapter": "Act III, Scene V"},
+    {"from": "The Widow", "to": "Diana", "kind": "parent_of"},
+    {"from": "Diana", "to": "Helena", "kind": "ally_of", "from_chapter": "Act III, Scene VII"},
+    {"from": "Parolles", "to": "Bertram", "kind": "friend_of", "note": "A bad influence, until exposed."},
+    {"from": "Lafeu", "to": "Parolles", "kind": "enemy_of"},
+    {"from": "Lafeu", "to": "The Countess of Rousillon", "kind": "friend_of"},
+    {"from": "Helena", "to": "The King of France", "kind": "custom", "custom_label": "cures", "reverse_label": "cured by", "from_chapter": "Act II, Scene I"},
+    {"from": "Lavatch", "to": "The Countess of Rousillon", "kind": "works_for"},
+    {"from": "Rinaldo", "to": "The Countess of Rousillon", "kind": "works_for"},
+    {"from": "The Lords Dumaine", "to": "Parolles", "kind": "custom", "custom_label": "expose", "reverse_label": "exposed by", "from_chapter": "Act IV, Scene III"},
+    {"from": "Bertram", "to": "The Duke of Florence", "kind": "works_for"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [{"title": "What the play is about", "body": "Helena, a doctor's orphaned daughter, cures the King of France and is allowed to choose a husband. She picks Bertram, the young count she loves, who flees to war rather than live with her. Only if she can get his ring and bear his child will he accept her, so she sets out to do exactly that."}]},
+    {"preset": "world", "entries": [
+      {"title": "Rousillon", "body": "The Countess's home in the south of France.", "tags": ["place"]},
+      {"title": "Paris", "body": "The King's court, where Helena makes her cure and her choice.", "tags": ["place"]},
+      {"title": "Florence", "body": "Where Bertram serves in the wars and meets Diana.", "tags": ["place"]},
+      {"title": "The ring", "body": "Bertram's ancestral ring; he says Helena may call him husband only when she has it.", "tags": ["object"]},
+      {"title": "The bed trick", "body": "Helena takes Diana's place in the dark at the meeting Bertram arranged.", "tags": ["event"]}]},
+    {"preset": "themes", "entries": [
+      {"title": "Birth and merit", "body": "The King argues that virtue, not ancestry, makes nobility; Bertram refuses to listen."},
+      {"title": "Women who act", "body": "Helena pursues the man she wants, which troubles some audiences and delights others."},
+      {"title": "Is all well?", "body": "The happy ending is so hurried that many productions leave it uncertain."}]},
+    {"preset": "sources", "entries": [{"title": "Where the story comes from", "body": "Based on a tale in Boccaccio's Decameron (Day 3, Story 9), via William Painter's Palace of Pleasure. Written about 1604 to 1605; first printed in 1623."}]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "Bertram leaves for court", "from_chapter": "", "description": "Bertram goes to Paris. Alone, Helena confesses she loves him and resolves to try her father's cure on the sick King."},
+    {"chapter": "Act I, Scene III", "title": "The Countess learns the truth", "description": "The Countess draws out Helena's love for her son and blesses her journey."},
+    {"chapter": "Act II, Scene I", "title": "The cure", "description": "Helena persuades the King to try her remedy, wagering her life on it."},
+    {"chapter": "Act II, Scene III", "title": "Helena chooses", "description": "Cured, the King lets Helena choose a husband. She picks Bertram, who must marry her but resolves to flee to the wars."},
+    {"chapter": "Act III, Scene II", "title": "Bertram's letter", "description": "Bertram writes that she may call him husband only when she has his ring and his child. Helena leaves home so he can return."},
+    {"chapter": "Act III, Scene V", "title": "Helena in Florence", "description": "Disguised as a pilgrim, Helena hears Bertram is pursuing Diana."},
+    {"chapter": "Act III, Scene VII", "title": "The plan", "description": "Helena pays the Widow and Diana to arrange the bed trick."},
+    {"chapter": "Act IV, Scene II", "title": "Diana gets the ring", "description": "Diana makes Bertram give her his ring in exchange for a night with her."},
+    {"chapter": "Act IV, Scene III", "title": "Parolles exposed; Helena 'dead'", "description": "Blindfolded and 'captured', Parolles betrays his friends to save his life. News arrives that Helena is dead; Bertram returns to France."},
+    {"chapter": "Act V, Scene III", "title": "All's well", "description": "In Rousillon, Bertram's lies unravel, Diana accuses him, and Helena appears alive, with his ring and pregnant. Bertram promises to love her dearly."},
+    {"chapter": "Epilogue", "title": "The King's epilogue", "description": "The King asks the audience for applause."}
+  ]
+}

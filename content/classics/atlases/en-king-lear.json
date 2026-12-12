@@ -1,0 +1,99 @@
+{
+  "id": "en-king-lear", "author": "William Shakespeare", "title": "King Lear",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "King Lear", "speaker": ["King Lear", "Lear"], "role": "protagonist", "gender": "he",
+     "sheet": {"occupation": "King of Britain", "age_or_born": "Over eighty", "origin": "Ancient Britain",
+               "personality": "Proud, hot-tempered and used to being obeyed; he wants love proved in words.",
+               "wants": "To give up the cares of ruling while keeping the honour of a king.",
+               "key_lines": "\"Nothing will come of nothing\"; \"Blow, winds, and crack your cheeks!\"; \"I am a man / More sinn'd against than sinning.\""}},
+    {"name": "Goneril", "role": "antagonist", "gender": "she", "sheet": {"occupation": "Lear's eldest daughter", "personality": "Cold, calculating and impatient with her father."}},
+    {"name": "Regan", "role": "antagonist", "gender": "she", "sheet": {"occupation": "Lear's second daughter", "personality": "As ruthless as her sister, and crueller when given the chance."}},
+    {"name": "Cordelia", "role": "supporting", "gender": "she", "sheet": {"occupation": "Lear's youngest daughter", "personality": "Honest and loving, but will not flatter.", "key_lines": "\"I love your majesty / According to my bond; no more nor less.\""}},
+    {"name": "Duke of Albany", "speaker": ["Albany"], "role": "supporting", "gender": "he", "sheet": {"occupation": "Duke; Goneril's husband", "personality": "Mild at first, slowly sickened by his wife's cruelty."}},
+    {"name": "Duke of Cornwall", "speaker": ["Cornwall"], "role": "supporting", "gender": "he", "sheet": {"occupation": "Duke; Regan's husband", "personality": "Violent and quick to punish."}},
+    {"name": "Earl of Kent", "speaker": ["Kent"], "role": "supporting", "gender": "he", "sheet": {"occupation": "A nobleman, Lear's loyal counsellor", "personality": "Blunt and fearless in telling the truth."}},
+    {"name": "Earl of Gloucester", "speaker": ["Gloucester"], "role": "supporting", "gender": "he", "sheet": {"occupation": "A nobleman", "personality": "Good-natured but credulous.", "backstory": "Father of Edgar, his legitimate son, and Edmund, his son born outside marriage."}},
+    {"name": "Edgar", "role": "supporting", "gender": "he", "sheet": {"occupation": "Gloucester's elder, legitimate son and heir", "personality": "Trusting and loyal."}},
+    {"name": "Edmund", "role": "antagonist", "gender": "he", "sheet": {"occupation": "Gloucester's younger son, born outside marriage", "personality": "Clever, bold and charming; he resents the law that makes him a lesser son.", "key_lines": "\"Now, gods, stand up for bastards!\""}},
+    {"name": "The Fool", "speaker": ["Fool"], "role": "supporting", "gender": "he", "sheet": {"occupation": "Lear's jester", "personality": "Sharp, sad and allowed to tell the king hard truths in jokes and songs."}},
+    {"name": "Oswald", "role": "minor", "gender": "he", "sheet": {"occupation": "Goneril's steward", "personality": "A cringing servant to his mistress."}},
+    {"name": "King of France", "role": "minor", "gender": "he", "sheet": {"occupation": "King of France, a suitor of Cordelia"}},
+    {"name": "Duke of Burgundy", "speaker": ["Burgundy"], "role": "minor", "gender": "he", "sheet": {"occupation": "A suitor of Cordelia"}},
+    {"name": "Curan", "role": "minor", "gender": "he", "sheet": {"occupation": "A courtier in Gloucester's household"}},
+    {"name": "Old man", "role": "minor", "gender": "he", "sheet": {"occupation": "A tenant of Gloucester's"}}
+  ],
+  "relationships": [
+    {"from": "King Lear", "to": "Goneril", "kind": "parent_of"},
+    {"from": "King Lear", "to": "Regan", "kind": "parent_of"},
+    {"from": "King Lear", "to": "Cordelia", "kind": "parent_of"},
+    {"from": "Goneril", "to": "Regan", "kind": "sibling_of"},
+    {"from": "Goneril", "to": "Cordelia", "kind": "sibling_of"},
+    {"from": "Regan", "to": "Cordelia", "kind": "sibling_of"},
+    {"from": "Duke of Albany", "to": "Goneril", "kind": "partner_of"},
+    {"from": "Duke of Cornwall", "to": "Regan", "kind": "partner_of"},
+    {"from": "King of France", "to": "Cordelia", "kind": "partner_of", "note": "Takes her as his queen without a dowry.", "from_chapter": "Act I, Scene I"},
+    {"from": "Earl of Gloucester", "to": "Edgar", "kind": "parent_of"},
+    {"from": "Earl of Gloucester", "to": "Edmund", "kind": "parent_of", "note": "Born outside marriage."},
+    {"from": "Edgar", "to": "Edmund", "kind": "sibling_of", "note": "Half-brothers."},
+    {"from": "Earl of Kent", "to": "King Lear", "kind": "works_for", "note": "Banished for speaking up for Cordelia, he comes back in disguise as a servant, \"Caius\"."},
+    {"from": "The Fool", "to": "King Lear", "kind": "works_for"},
+    {"from": "Oswald", "to": "Goneril", "kind": "works_for"},
+    {"from": "Cordelia", "to": "King Lear", "kind": "loves"},
+    {"from": "Edmund", "to": "Edgar", "kind": "resents", "note": "Plots to take his brother's inheritance."},
+    {"from": "Goneril", "to": "Edmund", "kind": "loves", "from_chapter": "Act IV, Scene II"},
+    {"from": "Regan", "to": "Edmund", "kind": "loves", "from_chapter": "Act IV, Scene V"},
+    {"from": "Duke of Cornwall", "to": "Earl of Gloucester", "kind": "custom", "custom_label": "blinded", "reverse_label": "blinded by", "from_chapter": "Act III, Scene VII"},
+    {"from": "Edmund", "to": "Earl of Gloucester", "kind": "custom", "custom_label": "betrayed", "reverse_label": "betrayed by", "from_chapter": "Act III, Scene V"},
+    {"from": "Edgar", "to": "Oswald", "kind": "killed", "from_chapter": "Act IV, Scene VI"},
+    {"from": "Edgar", "to": "Edmund", "kind": "killed", "note": "In single combat.", "from_chapter": "Act V, Scene III"},
+    {"from": "Goneril", "to": "Regan", "kind": "killed", "note": "Poisons her rival for Edmund.", "from_chapter": "Act V, Scene III"},
+    {"from": "Edmund", "to": "Cordelia", "kind": "killed", "note": "Orders her hanged in prison.", "from_chapter": "Act V, Scene III"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [
+      {"title": "What the play is about", "body": "An old king divides his kingdom between the daughters who flatter him best and banishes the one who loves him honestly. Turned out by the two he rewarded, Lear wanders into a storm and into madness, while the Earl of Gloucester, betrayed by one son, suffers a parallel fall."}
+    ]},
+    {"preset": "world", "entries": [
+      {"title": "Ancient Britain", "body": "A pagan Britain long before Christianity, where people swear by Apollo, Jupiter and the old gods. Lear's kingdom is split between the dukes of Albany and Cornwall.", "tags": ["place"]},
+      {"title": "The heath", "body": "Open, wild country where Lear is caught in the storm, shelters in a hovel and meets \"Poor Tom\".", "tags": ["place"]},
+      {"title": "Dover", "body": "The coast where the French army lands and where the blind Gloucester asks to be led to the cliff edge.", "tags": ["place"]}
+    ]},
+    {"preset": "themes", "entries": [
+      {"title": "Parents and children", "body": "Two fathers misjudge their children: each trusts the one who lies and rejects the one who loves him."},
+      {"title": "Sight and blindness", "body": "Lear cannot see the truth until he loses his mind; Gloucester sees clearly only after he is blinded."},
+      {"title": "Power and what a person is", "body": "Stripped of his crown, his knights and his shelter, Lear asks what is left of a man without them."}
+    ]},
+    {"preset": "sources", "entries": [
+      {"title": "Where the story comes from", "body": "The legend of King Leir and his three daughters goes back to Geoffrey of Monmouth (twelfth century) and was told in Holinshed's Chronicles and an older play, King Leir. The Gloucester story comes from Philip Sidney's Arcadia. The play was first printed in 1608."}
+    ]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "The love test", "from_chapter": "", "description": "Lear divides his kingdom by asking his daughters how much they love him. Goneril and Regan flatter him; Cordelia will say only that she loves him as a daughter should. Lear disowns her and banishes Kent for defending her. The King of France takes Cordelia as his wife without a dowry."},
+    {"chapter": "Act I, Scene II", "title": "Edmund's forged letter", "description": "Edmund tricks his father Gloucester with a forged letter into believing Edgar plans to kill him, then warns Edgar to keep out of their father's way."},
+    {"chapter": "Act I, Scene III", "title": "Goneril grows cold", "description": "Goneril complains about her father and his rowdy knights and tells her steward Oswald to treat him coldly."},
+    {"chapter": "Act I, Scene IV", "title": "Lear and Goneril quarrel", "description": "Kent, in disguise, enters Lear's service. The Fool mocks Lear's folly. Goneril demands that Lear dismiss half his knights, and he curses her and leaves for Regan's."},
+    {"chapter": "Act I, Scene V", "title": "\"Let me not be mad\"", "description": "Lear sends Kent ahead with letters. The Fool keeps jesting, and Lear begins to fear for his mind."},
+    {"chapter": "Act II, Scene I", "title": "Edgar flees", "description": "Edmund stages a fight and makes Edgar run. Gloucester declares Edgar an outlaw and Edmund his heir. Regan and Cornwall arrive at Gloucester's castle."},
+    {"chapter": "Act II, Scene II", "title": "Kent in the stocks", "description": "Kent quarrels with Oswald and beats him. Cornwall puts Kent in the stocks."},
+    {"chapter": "Act II, Scene III", "title": "Poor Tom", "description": "Hunted, Edgar decides to disguise himself as a mad beggar, \"Poor Tom\"."},
+    {"chapter": "Act II, Scene IV", "title": "Turned out", "description": "Lear finds his messenger in the stocks. Goneril arrives, and the two sisters together strip him of his knights. Lear rushes out into the coming storm, and they shut the doors behind him."},
+    {"chapter": "Act III, Scene I", "title": "News of France", "description": "On the heath, Kent sends a gentleman to Dover with word that a French force is coming to help Lear."},
+    {"chapter": "Act III, Scene II", "title": "The storm", "description": "Lear rages at the storm, with only the Fool beside him. Kent leads them towards a hovel."},
+    {"chapter": "Act III, Scene III", "title": "Gloucester takes a side", "description": "Gloucester tells Edmund he will secretly help the king. Edmund decides to betray him to Cornwall."},
+    {"chapter": "Act III, Scene IV", "title": "Unaccommodated man", "description": "At the hovel they find Edgar as Poor Tom. Lear, his mind breaking, tears off his clothes. Gloucester comes to lead them to shelter."},
+    {"chapter": "Act III, Scene V", "title": "Edmund betrays his father", "description": "Edmund shows Cornwall a letter proving Gloucester's contact with France. Cornwall makes Edmund Earl of Gloucester."},
+    {"chapter": "Act III, Scene VI", "title": "The mock trial", "description": "In a farmhouse, Lear holds a mad trial of his daughters with Poor Tom and the Fool as judges. Gloucester warns that there is a plot to kill the king, and they carry him off towards Dover."},
+    {"chapter": "Act III, Scene VII", "title": "The blinding of Gloucester", "description": "Cornwall and Regan tie up Gloucester and Cornwall tears out his eyes. A servant wounds Cornwall and is killed. Regan tells Gloucester it was Edmund who betrayed him, and he is thrown out to find his way to Dover."},
+    {"chapter": "Act IV, Scene I", "title": "Father and son", "description": "Edgar, still disguised, meets his blinded father, who asks Poor Tom to lead him to the cliffs of Dover."},
+    {"chapter": "Act IV, Scene II", "title": "Goneril and Albany", "description": "Goneril flirts with Edmund. Albany, appalled by what has been done, turns on his wife, and hears that Cornwall has died of his wound."},
+    {"chapter": "Act IV, Scene III", "title": "Cordelia's grief", "description": "A gentleman tells Kent how Cordelia wept at news of her father. Lear, ashamed, will not see her."},
+    {"chapter": "Act IV, Scene IV", "title": "Cordelia in Dover", "description": "Cordelia sends soldiers to find her father, who has been seen wandering crowned with weeds."},
+    {"chapter": "Act IV, Scene V", "title": "Regan and Oswald", "description": "Regan, now a widow, tells Oswald she means to have Edmund herself."},
+    {"chapter": "Act IV, Scene VI", "title": "Dover cliff", "description": "Edgar convinces his blind father he has thrown himself from a cliff and survived. Lear, mad and garlanded with flowers, meets Gloucester. Oswald tries to kill Gloucester and is killed by Edgar, who finds Goneril's letter to Edmund."},
+    {"chapter": "Act IV, Scene VII", "title": "Lear and Cordelia", "description": "In the French camp Lear wakes from sleep and recognises Cordelia, and begs her forgiveness."},
+    {"chapter": "Act V, Scene I", "title": "Before the battle", "description": "The British armies prepare to fight the French. Edgar gives Albany Goneril's letter. Edmund wonders which sister to take."},
+    {"chapter": "Act V, Scene II", "title": "The battle is lost", "description": "The French are beaten and Lear and Cordelia are captured. Edgar persuades his father to keep going."},
+    {"chapter": "Act V, Scene III", "title": "The end", "description": "Edmund sends Lear and Cordelia to prison with a secret order. Edgar, in armour, defeats Edmund in combat. Goneril poisons Regan and kills herself. The dying Edmund tries to cancel his order, too late: Lear enters with Cordelia dead in his arms and dies over her body."}
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "en-julius-caesar", "author": "William Shakespeare", "title": "Julius Caesar",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "Julius Caesar", "speaker": ["Caesar"], "role": "supporting", "gender": "he", "sheet": {"occupation": "Rome's greatest general and its most powerful man", "origin": "Rome", "personality": "Proud, confident, and growing deaf to warnings.", "key_lines": "\"Cowards die many times before their deaths; / The valiant never taste of death but once\"; \"Et tu, Brute?\""}},
+    {"name": "Brutus", "role": "protagonist", "gender": "he", "sheet": {"also_known_as": "Marcus Brutus", "occupation": "A Roman senator", "personality": "Honourable, idealistic and thoughtful; he acts from principle, sometimes with fatal naivety.", "backstory": "A friend of Caesar's, descended from the Brutus who drove out Rome's last king.", "key_lines": "\"Not that I loved Caesar less, but that I loved Rome more.\""}},
+    {"name": "Cassius", "role": "deuteragonist", "gender": "he", "sheet": {"also_known_as": "Caius Cassius", "occupation": "A Roman senator and soldier", "personality": "Shrewd, passionate and envious of Caesar's power.", "key_lines": "\"The fault, dear Brutus, is not in our stars, / But in ourselves, that we are underlings.\""}},
+    {"name": "Mark Antony", "speaker": ["Antony"], "role": "supporting", "gender": "he", "sheet": {"occupation": "Caesar's loyal friend and follower", "personality": "Fond of games and pleasure, but a brilliant speaker and a ruthless politician.", "key_lines": "\"Friends, Romans, countrymen, lend me your ears\"; \"Cry 'Havoc,' and let slip the dogs of war.\""}},
+    {"name": "Octavius", "role": "minor", "gender": "he", "sheet": {"also_known_as": "Octavius Caesar", "occupation": "Caesar's young heir"}},
+    {"name": "Lepidus", "role": "minor", "gender": "he", "sheet": {"occupation": "A Roman general"}},
+    {"name": "Casca", "role": "minor", "gender": "he", "sheet": {"occupation": "A conspirator", "personality": "Blunt and sarcastic."}},
+    {"name": "Decius Brutus", "speaker": ["Decius"], "role": "minor", "gender": "he", "sheet": {"occupation": "A conspirator"}},
+    {"name": "Cinna", "role": "minor", "gender": "he", "sheet": {"occupation": "A conspirator (another Cinna, a poet, is killed by the mob)"}},
+    {"name": "Metellus Cimber", "speaker": ["Metellus"], "role": "minor", "gender": "he", "sheet": {"occupation": "A conspirator"}},
+    {"name": "Trebonius", "role": "minor", "gender": "he", "sheet": {"occupation": "A conspirator"}},
+    {"name": "Ligarius", "role": "minor", "gender": "he", "sheet": {"occupation": "A conspirator"}},
+    {"name": "Portia", "role": "minor", "gender": "she", "sheet": {"occupation": "Brutus's wife", "backstory": "Daughter of Cato.", "personality": "Strong-willed and devoted."}},
+    {"name": "Calpurnia", "role": "minor", "gender": "she", "sheet": {"occupation": "Caesar's wife"}},
+    {"name": "The Soothsayer", "speaker": ["Soothsayer"], "role": "minor", "gender": "he", "sheet": {"occupation": "A fortune-teller", "key_lines": "\"Beware the ides of March.\""}},
+    {"name": "Artemidorus", "role": "minor", "gender": "he", "sheet": {"occupation": "A teacher of rhetoric"}},
+    {"name": "Cicero", "role": "minor", "gender": "he", "sheet": {"occupation": "A senator and orator"}},
+    {"name": "Lucius", "role": "minor", "gender": "he", "sheet": {"occupation": "Brutus's boy servant"}},
+    {"name": "Titinius", "role": "minor", "gender": "he", "sheet": {"occupation": "Cassius's officer and friend"}},
+    {"name": "Pindarus", "role": "minor", "gender": "he", "sheet": {"occupation": "Cassius's servant"}},
+    {"name": "Messala", "role": "minor", "gender": "he", "sheet": {"occupation": "An officer in Brutus's army"}},
+    {"name": "Lucilius", "role": "minor", "gender": "he", "sheet": {"occupation": "An officer in Brutus's army"}},
+    {"name": "Strato", "role": "minor", "gender": "he", "sheet": {"occupation": "Brutus's servant"}},
+    {"name": "Flavius", "role": "minor", "gender": "he", "sheet": {"occupation": "A tribune"}},
+    {"name": "Marullus", "role": "minor", "gender": "he", "sheet": {"occupation": "A tribune"}}
+  ],
+  "relationships": [
+    {"from": "Brutus", "to": "Portia", "kind": "partner_of"},
+    {"from": "Julius Caesar", "to": "Calpurnia", "kind": "partner_of"},
+    {"from": "Julius Caesar", "to": "Octavius", "kind": "custom", "custom_label": "great-uncle and adoptive father of", "reverse_label": "heir of"},
+    {"from": "Brutus", "to": "Julius Caesar", "kind": "friend_of", "note": "Caesar loves him."},
+    {"from": "Mark Antony", "to": "Julius Caesar", "kind": "friend_of", "note": "His most loyal follower."},
+    {"from": "Cassius", "to": "Brutus", "kind": "friend_of", "note": "Brothers-in-law in history; close friends and allies in the play."},
+    {"from": "Cassius", "to": "Julius Caesar", "kind": "resents"},
+    {"from": "Lucius", "to": "Brutus", "kind": "works_for"},
+    {"from": "Strato", "to": "Brutus", "kind": "works_for"},
+    {"from": "Messala", "to": "Brutus", "kind": "works_for"},
+    {"from": "Lucilius", "to": "Brutus", "kind": "works_for"},
+    {"from": "Pindarus", "to": "Cassius", "kind": "works_for"},
+    {"from": "Titinius", "to": "Cassius", "kind": "friend_of"},
+    {"from": "Casca", "to": "Cassius", "kind": "ally_of", "note": "Fellow conspirator."},
+    {"from": "Cassius", "to": "Brutus", "kind": "custom", "custom_label": "draws into the plot", "reverse_label": "drawn into the plot by", "from_chapter": "Act I, Scene II"},
+    {"from": "Brutus", "to": "Julius Caesar", "kind": "killed", "note": "With the other conspirators, on the ides of March.", "from_chapter": "Act III, Scene I"},
+    {"from": "Cassius", "to": "Julius Caesar", "kind": "killed", "from_chapter": "Act III, Scene I"},
+    {"from": "Casca", "to": "Julius Caesar", "kind": "killed", "note": "Strikes first.", "from_chapter": "Act III, Scene I"},
+    {"from": "Mark Antony", "to": "Brutus", "kind": "enemy_of", "from_chapter": "Act III, Scene I"},
+    {"from": "Mark Antony", "to": "Octavius", "kind": "ally_of", "note": "They rule Rome with Lepidus.", "from_chapter": "Act IV, Scene I"},
+    {"from": "Mark Antony", "to": "Lepidus", "kind": "ally_of", "from_chapter": "Act IV, Scene I"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [
+      {"title": "What the play is about", "body": "Fearing that Julius Caesar will make himself king, a group of senators led by Cassius draws the honourable Brutus into a plot to kill him. They succeed, but Mark Antony turns the people of Rome against them, and civil war follows."}
+    ]},
+    {"preset": "world", "entries": [
+      {"title": "Rome, 44 BC", "body": "A republic ruled by its senate, now dominated by one victorious general. Romans fear the return of kings.", "tags": ["place", "history"]},
+      {"title": "The ides of March", "body": "The fifteenth of March, the day the Soothsayer warns Caesar about, and the day he is killed at the Capitol.", "tags": ["time"]},
+      {"title": "Sardis and Philippi", "body": "In Asia Minor and Greece, where Brutus and Cassius camp and fight their last battles.", "tags": ["place"]}
+    ]},
+    {"preset": "themes", "entries": [
+      {"title": "Honour and politics", "body": "Brutus acts for the good of Rome; others act for power. The play asks whether good intentions survive in politics."},
+      {"title": "Words and persuasion", "body": "The turning point is two funeral speeches: Brutus's plain reasoning and Antony's masterful appeal to feeling."},
+      {"title": "Omens and fate", "body": "Storms, dreams, a soothsayer and a ghost all warn of what is coming, and are ignored."}
+    ]},
+    {"preset": "sources", "entries": [
+      {"title": "Where the story comes from", "body": "Shakespeare followed Plutarch's Lives of Brutus, Caesar and Antony in Thomas North's English translation (1579) closely. The play was first performed in 1599 and first printed in the First Folio of 1623."}
+    ]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "Caesar's triumph", "from_chapter": "", "description": "Two tribunes scold the common people for celebrating Caesar's victory over Pompey's sons, and pull decorations off his statues."},
+    {"chapter": "Act I, Scene II", "title": "\"Beware the ides of March\"", "description": "A soothsayer warns Caesar. Cassius sounds out Brutus about Caesar's power while shouts are heard offstage. Casca reports that Antony offered Caesar a crown three times and he refused it."},
+    {"chapter": "Act I, Scene III", "title": "A night of omens", "description": "In a wild storm full of strange signs, Cassius recruits Casca and plans to win Brutus with forged letters."},
+    {"chapter": "Act II, Scene I", "title": "Brutus decides", "description": "Brutus, unable to sleep, persuades himself Caesar must die, and the conspirators meet at his house. He refuses to kill Antony too. Portia begs him to tell her what troubles him."},
+    {"chapter": "Act II, Scene II", "title": "Calpurnia's dream", "description": "Calpurnia dreams of Caesar's statue running with blood and begs him to stay home. Decius reinterprets the dream and persuades him to go to the Senate."},
+    {"chapter": "Act II, Scene III", "title": "A warning letter", "description": "Artemidorus reads a letter he plans to give Caesar, naming the conspirators."},
+    {"chapter": "Act II, Scene IV", "title": "Portia's fear", "description": "Portia, frantic with worry, sends Lucius to the Senate house."},
+    {"chapter": "Act III, Scene I", "title": "The assassination", "description": "Caesar brushes aside the warnings. At the Capitol the conspirators surround him and stab him; Brutus strikes last. Antony shakes their bloody hands and asks to speak at the funeral, then alone vows revenge."},
+    {"chapter": "Act III, Scene II", "title": "The funeral speeches", "description": "Brutus explains to the crowd why Caesar had to die and wins them over. Antony, with \"Friends, Romans, countrymen\", Caesar's body and his will, turns the crowd into a mob that runs to burn the conspirators' houses."},
+    {"chapter": "Act III, Scene III", "title": "Cinna the poet", "description": "The mob kills Cinna the poet because he has the same name as one of the conspirators."},
+    {"chapter": "Act IV, Scene I", "title": "The triumvirs", "description": "Antony, Octavius and Lepidus draw up a list of enemies to be put to death and plan to fight Brutus and Cassius."},
+    {"chapter": "Act IV, Scene II", "title": "Coolness at Sardis", "description": "In camp near Sardis, Brutus notices that Cassius has grown distant."},
+    {"chapter": "Act IV, Scene III", "title": "The quarrel and the ghost", "description": "Brutus and Cassius quarrel bitterly and make up. Brutus reveals that Portia is dead. They decide to march to Philippi. That night Caesar's ghost appears to Brutus and says they will meet again there."},
+    {"chapter": "Act V, Scene I", "title": "Before the battle", "description": "The generals exchange insults before the battle of Philippi. Brutus and Cassius say goodbye in case they never meet again."},
+    {"chapter": "Act V, Scene II", "title": "Brutus attacks", "description": "Brutus sends word to Messala to throw all his legions into the attack."},
+    {"chapter": "Act V, Scene III", "title": "Cassius's death", "description": "Believing wrongly that his friend Titinius has been captured, Cassius has Pindarus kill him. Titinius finds the body and kills himself. Brutus mourns them."},
+    {"chapter": "Act V, Scene IV", "title": "Lucilius's bluff", "description": "Young Cato is killed. Lucilius pretends to be Brutus to protect him and is captured."},
+    {"chapter": "Act V, Scene V", "title": "Brutus's death", "description": "Defeated, Brutus runs on his sword, held by Strato. Antony praises him as \"the noblest Roman of them all\"."}
+  ]
+}

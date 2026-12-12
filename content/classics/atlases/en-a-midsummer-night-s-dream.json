@@ -1,0 +1,82 @@
+{
+  "id": "en-a-midsummer-night-s-dream", "author": "William Shakespeare", "title": "A Midsummer Night's Dream",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "Theseus", "role": "supporting", "gender": "he", "sheet": {"occupation": "Duke of Athens", "personality": "Reasonable, good-humoured and sceptical of lovers' and poets' fancies."}},
+    {"name": "Hippolyta", "role": "supporting", "gender": "she", "sheet": {"occupation": "Queen of the Amazons", "backstory": "Defeated in battle by Theseus, she is now to marry him."}},
+    {"name": "Hermia", "role": "protagonist", "gender": "she", "sheet": {"origin": "Athens", "appearance": "Short and dark", "personality": "Spirited and determined; she will not marry the man her father chooses.", "wants": "To marry Lysander."}},
+    {"name": "Lysander", "role": "protagonist", "gender": "he", "sheet": {"origin": "Athens", "personality": "A romantic young man.", "key_lines": "\"The course of true love never did run smooth.\""}},
+    {"name": "Helena", "role": "protagonist", "gender": "she", "sheet": {"origin": "Athens", "appearance": "Tall and fair", "personality": "Loyal and self-doubting; she loves Demetrius, who has left her for Hermia.", "key_lines": "\"Love looks not with the eyes, but with the mind.\""}},
+    {"name": "Demetrius", "role": "protagonist", "gender": "he", "sheet": {"origin": "Athens", "personality": "Stubborn; once engaged to Helena, he now wants Hermia."}},
+    {"name": "Egeus", "role": "minor", "gender": "he", "sheet": {"occupation": "Hermia's father", "wants": "To make Hermia marry Demetrius."}},
+    {"name": "Philostrate", "role": "minor", "gender": "he", "sheet": {"occupation": "Master of the revels at Theseus's court"}},
+    {"name": "Oberon", "role": "supporting", "gender": "he", "sheet": {"species": "Fairy", "occupation": "King of the fairies", "personality": "Proud and mischievous, but kind to the lovers."}},
+    {"name": "Titania", "role": "supporting", "gender": "she", "sheet": {"species": "Fairy", "occupation": "Queen of the fairies", "backstory": "She has quarrelled with Oberon over a little Indian boy she is raising."}},
+    {"name": "Puck", "role": "supporting", "gender": "he", "sheet": {"also_known_as": "Robin Goodfellow", "species": "Fairy, a hobgoblin", "occupation": "Oberon's jester and messenger", "personality": "A merry prankster.", "key_lines": "\"Lord, what fools these mortals be!\""}},
+    {"name": "Nick Bottom", "speaker": ["Bottom"], "role": "supporting", "gender": "he", "sheet": {"occupation": "A weaver; plays Pyramus", "personality": "Boundlessly confident and eager to play every part.", "key_lines": "\"I have had a most rare vision.\""}},
+    {"name": "Peter Quince", "speaker": ["Quince"], "role": "minor", "gender": "he", "sheet": {"occupation": "A carpenter; writer and director of the workmen's play"}},
+    {"name": "Francis Flute", "speaker": ["Flute"], "role": "minor", "gender": "he", "sheet": {"occupation": "A bellows-mender; plays Thisbe"}},
+    {"name": "Tom Snout", "speaker": ["Snout"], "role": "minor", "gender": "he", "sheet": {"occupation": "A tinker; plays Wall"}},
+    {"name": "Snug", "role": "minor", "gender": "he", "sheet": {"occupation": "A joiner; plays Lion"}},
+    {"name": "Robin Starveling", "speaker": ["Starveling"], "role": "minor", "gender": "he", "sheet": {"occupation": "A tailor; plays Moonshine"}},
+    {"name": "Peaseblossom", "role": "minor", "gender": "they", "sheet": {"species": "Fairy", "occupation": "Attends Titania"}},
+    {"name": "Cobweb", "role": "minor", "gender": "they", "sheet": {"species": "Fairy", "occupation": "Attends Titania"}},
+    {"name": "Moth", "role": "minor", "gender": "they", "sheet": {"species": "Fairy", "occupation": "Attends Titania"}},
+    {"name": "Mustardseed", "role": "minor", "gender": "they", "sheet": {"species": "Fairy", "occupation": "Attends Titania"}}
+  ],
+  "relationships": [
+    {"from": "Theseus", "to": "Hippolyta", "kind": "partner_of", "note": "Their wedding is four days away when the play opens."},
+    {"from": "Oberon", "to": "Titania", "kind": "partner_of", "note": "King and queen of the fairies, quarrelling."},
+    {"from": "Egeus", "to": "Hermia", "kind": "parent_of"},
+    {"from": "Hermia", "to": "Lysander", "kind": "loves"},
+    {"from": "Lysander", "to": "Hermia", "kind": "loves"},
+    {"from": "Helena", "to": "Demetrius", "kind": "loves"},
+    {"from": "Demetrius", "to": "Hermia", "kind": "loves", "note": "Egeus's choice of husband for her."},
+    {"from": "Hermia", "to": "Helena", "kind": "friend_of", "note": "Childhood friends."},
+    {"from": "Puck", "to": "Oberon", "kind": "works_for"},
+    {"from": "Philostrate", "to": "Theseus", "kind": "works_for"},
+    {"from": "Peaseblossom", "to": "Titania", "kind": "works_for"},
+    {"from": "Cobweb", "to": "Titania", "kind": "works_for"},
+    {"from": "Moth", "to": "Titania", "kind": "works_for"},
+    {"from": "Mustardseed", "to": "Titania", "kind": "works_for"},
+    {"from": "Peter Quince", "to": "Nick Bottom", "kind": "friend_of", "note": "Fellow workmen rehearsing a play."},
+    {"from": "Nick Bottom", "to": "Francis Flute", "kind": "friend_of"},
+    {"from": "Tom Snout", "to": "Snug", "kind": "friend_of"},
+    {"from": "Robin Starveling", "to": "Peter Quince", "kind": "friend_of"},
+    {"from": "Titania", "to": "Nick Bottom", "kind": "loves", "note": "Under the spell of the love juice, while he wears an ass's head.", "from_chapter": "Act III, Scene I"},
+    {"from": "Lysander", "to": "Helena", "kind": "loves", "note": "Under the spell, for one night.", "from_chapter": "Act II, Scene II"},
+    {"from": "Demetrius", "to": "Helena", "kind": "partner_of", "note": "The spell stays on him, and they marry.", "from_chapter": "Act IV, Scene I"},
+    {"from": "Lysander", "to": "Hermia", "kind": "partner_of", "from_chapter": "Act IV, Scene I"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [
+      {"title": "What the play is about", "body": "On the eve of Duke Theseus's wedding, four young lovers run into a wood outside Athens, where the fairy king and queen are quarrelling and a group of workmen are rehearsing a play. A mischievous fairy and a magic flower turn everyone's loves upside down for one night."}
+    ]},
+    {"preset": "world", "entries": [
+      {"title": "Athens", "body": "The duke's city, where law and fathers rule: by Athenian law a daughter who disobeys her father may be put to death or sent to a convent.", "tags": ["place"]},
+      {"title": "The wood", "body": "A wood a league outside the city, ruled at night by fairies, where the lovers get lost and the workmen rehearse.", "tags": ["place"]}
+    ]},
+    {"preset": "magic", "entries": [
+      {"title": "Love-in-idleness", "body": "A little western flower struck by Cupid's arrow. Its juice, put on sleeping eyes, makes the sleeper fall in love with the first living thing they see. Another herb undoes the spell.", "tags": ["magic"]},
+      {"title": "The fairies", "body": "Tiny, powerful spirits of the night. Oberon and Titania's quarrel has thrown the seasons into disorder.", "tags": ["magic"]}
+    ]},
+    {"preset": "themes", "entries": [
+      {"title": "Love and its madness", "body": "\"Lovers and madmen have such seething brains\": love in the play is sudden, blind and changeable."},
+      {"title": "Dreams and theatre", "body": "The night in the wood feels like a dream to those who lived it, and the workmen's clumsy play holds up a mirror to theatre itself."}
+    ]},
+    {"preset": "sources", "entries": [
+      {"title": "Where the story comes from", "body": "Shakespeare mixed his own invention with Chaucer's Knight's Tale (Theseus and Hippolyta), Ovid's Metamorphoses (Pyramus and Thisbe) and English fairy lore. The play was written around 1595 and first printed in 1600."}
+    ]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "Hermia's choice", "from_chapter": "", "description": "Theseus and Hippolyta plan their wedding. Egeus demands that his daughter Hermia marry Demetrius, though she loves Lysander, and Theseus gives her until the wedding day to obey. Hermia and Lysander plan to run away through the wood, and Helena decides to tell Demetrius."},
+    {"chapter": "Act I, Scene II", "title": "The workmen's play", "description": "Peter Quince hands out parts in a play of Pyramus and Thisbe for the duke's wedding. Bottom wants to play them all. They agree to rehearse in the wood."},
+    {"chapter": "Act II, Scene I", "title": "Oberon's plan", "description": "Oberon and Titania quarrel over a changeling boy. Oberon sends Puck for the magic flower to punish Titania. Seeing Demetrius cruelly reject Helena, he tells Puck to anoint the Athenian's eyes too."},
+    {"chapter": "Act II, Scene II", "title": "The wrong Athenian", "description": "Oberon drops the juice on the sleeping Titania. Puck mistakes Lysander for Demetrius and anoints him; Lysander wakes, sees Helena and falls in love with her. Hermia wakes alone."},
+    {"chapter": "Act III, Scene I", "title": "Bottom transformed", "description": "Puck gives Bottom an ass's head during the rehearsal, and his friends flee. Titania wakes, sees him and falls in love."},
+    {"chapter": "Act III, Scene II", "title": "The lovers' quarrel", "description": "Oberon anoints Demetrius, who wakes in love with Helena too. Helena thinks both men are mocking her, and Hermia turns on her friend. Oberon has Puck lead the young men astray in a fog until they fall asleep, and puts the cure on Lysander's eyes."},
+    {"chapter": "Act IV, Scene I", "title": "Waking", "description": "Oberon, now owning the changeling, frees Titania from the spell and they make peace. Theseus, out hunting, finds the four lovers, now happily paired, and overrules Egeus: both couples will marry with him. Bottom wakes, amazed at his \"most rare vision\"."},
+    {"chapter": "Act IV, Scene II", "title": "Bottom returns", "description": "The workmen despair without Bottom until he bursts in with news that their play is chosen."},
+    {"chapter": "Act V", "title": "Pyramus and Thisbe", "description": "After the three weddings, the workmen perform their play to the delight and mockery of the court. At midnight the fairies bless the house, and Puck asks the audience to think of it all as a dream."}
+  ]
+}

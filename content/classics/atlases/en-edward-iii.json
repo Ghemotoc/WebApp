@@ -1,0 +1,68 @@
+{
+  "id": "en-edward-iii", "author": "William Shakespeare", "title": "Edward III",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "King Edward III", "speaker": ["King Edward"], "role": "protagonist", "gender": "he",
+     "sheet": {"occupation": "King of England", "arc": "Claims the French crown, nearly disgraces himself pursuing the Countess of Salisbury, then wins great victories in France."}},
+    {"name": "Edward, the Black Prince", "speaker": ["Prince Edward"], "role": "deuteragonist", "gender": "he", "sheet": {"also_known_as": "Prince of Wales", "occupation": "The king's son", "personality": "Young, fearless and chivalrous."}},
+    {"name": "The Countess of Salisbury", "speaker": ["Countess"], "role": "supporting", "gender": "she", "sheet": {"occupation": "Wife of the Earl of Salisbury", "personality": "Virtuous and resourceful; she threatens to kill herself rather than yield to the king."}},
+    {"name": "The Earl of Warwick", "speaker": ["Warwick"], "role": "minor", "gender": "he", "sheet": {"occupation": "The Countess's father"}},
+    {"name": "Lodowick", "speaker": ["Lodwick"], "role": "minor", "gender": "he", "sheet": {"occupation": "The king's secretary, asked to write love poems"}},
+    {"name": "Lord Audley", "speaker": ["Audley"], "role": "minor", "gender": "he", "sheet": {"occupation": "An old English lord at Poitiers"}},
+    {"name": "The Earl of Derby", "speaker": ["Derby"], "role": "minor", "gender": "he", "sheet": {"occupation": "An English lord"}},
+    {"name": "The Earl of Salisbury", "speaker": ["Salisbury"], "role": "minor", "gender": "he", "sheet": {"occupation": "An English lord, the Countess's husband"}},
+    {"name": "Robert of Artois", "speaker": ["Artois"], "role": "minor", "gender": "he", "sheet": {"occupation": "A French exile who urges Edward's claim"}},
+    {"name": "King John of France", "speaker": ["King John"], "role": "antagonist", "gender": "he", "sheet": {"occupation": "King of France", "backstory": "Captured at Poitiers."}},
+    {"name": "Charles, Duke of Normandy", "speaker": ["Charles"], "role": "minor", "gender": "he", "sheet": {"occupation": "King John's son"}},
+    {"name": "Prince Philip", "speaker": ["Philip"], "role": "minor", "gender": "he", "sheet": {"occupation": "King John's younger son"}},
+    {"name": "Villiers", "role": "minor", "gender": "he", "sheet": {"occupation": "A French lord on parole"}},
+    {"name": "The Duke of Lorraine", "speaker": ["Lorraine"], "role": "minor", "gender": "he", "sheet": {"occupation": "French envoy"}},
+    {"name": "King David of Scotland", "speaker": ["King David"], "role": "minor", "gender": "he", "sheet": {"occupation": "King of Scots, besieging the Countess's castle"}},
+    {"name": "Queen Philippa", "speaker": ["Queen"], "role": "minor", "gender": "she", "sheet": {"occupation": "Edward's queen", "backstory": "Pleads for the lives of the citizens of Calais."}},
+    {"name": "John Copland", "speaker": ["Copland"], "role": "minor", "gender": "he", "sheet": {"occupation": "A squire who captures King David"}}
+  ],
+  "relationships": [
+    {"from": "King Edward III", "to": "Queen Philippa", "kind": "partner_of"},
+    {"from": "King Edward III", "to": "Edward, the Black Prince", "kind": "parent_of"},
+    {"from": "Queen Philippa", "to": "Edward, the Black Prince", "kind": "parent_of"},
+    {"from": "The Earl of Warwick", "to": "The Countess of Salisbury", "kind": "parent_of"},
+    {"from": "The Earl of Salisbury", "to": "The Countess of Salisbury", "kind": "partner_of"},
+    {"from": "King Edward III", "to": "The Countess of Salisbury", "kind": "custom", "custom_label": "tries to seduce", "reverse_label": "resists", "from_chapter": "Act I, Scene II"},
+    {"from": "Lodowick", "to": "King Edward III", "kind": "works_for"},
+    {"from": "Robert of Artois", "to": "King Edward III", "kind": "ally_of"},
+    {"from": "King Edward III", "to": "King John of France", "kind": "enemy_of"},
+    {"from": "King John of France", "to": "Charles, Duke of Normandy", "kind": "parent_of"},
+    {"from": "King John of France", "to": "Prince Philip", "kind": "parent_of"},
+    {"from": "Charles, Duke of Normandy", "to": "Prince Philip", "kind": "sibling_of"},
+    {"from": "Lord Audley", "to": "Edward, the Black Prince", "kind": "mentors"},
+    {"from": "Edward, the Black Prince", "to": "King John of France", "kind": "custom", "custom_label": "captures", "reverse_label": "captured by", "from_chapter": "Act IV, Scene VII"},
+    {"from": "John Copland", "to": "King David of Scotland", "kind": "custom", "custom_label": "captures", "reverse_label": "captured by", "from_chapter": "Act V"},
+    {"from": "Villiers", "to": "Charles, Duke of Normandy", "kind": "works_for"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [{"title": "What the play is about", "body": "King Edward III claims the throne of France. Rescuing the Countess of Salisbury from the Scots, he falls in love with her and tries to force her, until her courage shames him. He then turns to war, and his son the Black Prince wins glory at Crécy and Poitiers."}]},
+    {"preset": "history", "entries": [
+      {"title": "The real events", "body": "Covers the opening of the Hundred Years' War: the naval battle of Sluys (1340), Crécy (1346), the siege of Calais (1346 to 1347) and Poitiers (1356), all compressed together.", "tags": ["history"]}]},
+    {"preset": "world", "entries": [
+      {"title": "Roxborough Castle", "body": "The Countess's castle, besieged by the Scots.", "tags": ["place"]},
+      {"title": "Crécy", "body": "Where the king refuses to send help so his son can win his spurs alone.", "tags": ["place"]},
+      {"title": "Calais", "body": "Where six burghers offer their lives and the queen begs mercy.", "tags": ["place"]},
+      {"title": "Poitiers", "body": "Where the Black Prince, hugely outnumbered, captures the French king.", "tags": ["place"]}]},
+    {"preset": "themes", "entries": [
+      {"title": "Honour and desire", "body": "A king must govern himself before he can govern others."},
+      {"title": "Keeping one's word", "body": "Villiers's parole and Salisbury's safe-conduct test the honour of both sides."}]},
+    {"preset": "sources", "entries": [{"title": "Where the story comes from", "body": "Based on Froissart's Chronicles and William Painter's Palace of Pleasure. Printed anonymously in 1596; scholars now credit Shakespeare with at least the Countess scenes, written with another playwright about 1592 to 1593."}]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "The claim to France", "from_chapter": "", "description": "Artois sets out Edward's claim to the French crown. Edward defies the French envoy and hears the Scots are besieging the Countess of Salisbury."},
+    {"chapter": "Act I, Scene II", "title": "Rescue at Roxborough", "description": "The Scots flee before Edward arrives. He falls in love with the Countess at first sight."},
+    {"chapter": "Act II, Scene I", "title": "Love poems and a vow", "description": "Edward has his secretary write love poems, then tricks the Countess's own father into pleading his cause."},
+    {"chapter": "Act II, Scene II", "title": "The Countess's knives", "description": "The Countess offers to yield if Edward will kill his queen and her husband, then threatens to stab herself. Ashamed, Edward gives up and turns to war."},
+    {"chapter": "Act III, Scene I", "title": "Sluys", "description": "A Frenchman describes the English victory at sea.", "date": "1340"},
+    {"chapter": "Act III, Scene III", "title": "The prince armed", "description": "The Black Prince is knighted and armed before battle."},
+    {"chapter": "Act III, Scene V", "title": "Crécy", "description": "Edward refuses to rescue his son; the prince returns victorious.", "date": "1346"},
+    {"chapter": "Act IV, Scene IV", "title": "Odds at Poitiers", "description": "Surrounded by a vast French army, the prince refuses to give in."},
+    {"chapter": "Act IV, Scene VII", "title": "The French king captured", "description": "The prince wins at Poitiers and takes King John prisoner.", "date": "1356"},
+    {"chapter": "Act V", "title": "Calais and triumph", "description": "The queen saves the six burghers of Calais; King David is captured; the prince arrives with the French king as his prisoner."}
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "en-henry-vi-part-i", "author": "William Shakespeare", "title": "Henry VI, Part 1",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "Lord Talbot", "speaker": ["Talbot"], "role": "protagonist", "gender": "he",
+     "sheet": {"also_known_as": "Earl of Shrewsbury", "occupation": "England's great general in France", "personality": "Fearless, loyal and feared by the French as 'the scourge of France'."}},
+    {"name": "Joan la Pucelle", "speaker": ["Pucelle"], "role": "antagonist", "gender": "she",
+     "sheet": {"also_known_as": "Joan of Arc; the Maid of Orleans", "occupation": "A shepherd's daughter who leads the French army",
+               "personality": "Bold and persuasive; the English call her a witch, and the play ends by showing her calling up spirits."}},
+    {"name": "King Henry VI", "speaker": ["King"], "role": "supporting", "gender": "he", "sheet": {"occupation": "Boy king of England", "personality": "Gentle and pious, but too young and mild to control his nobles."}},
+    {"name": "Humphrey, Duke of Gloucester", "speaker": ["Gloucester"], "role": "supporting", "gender": "he", "sheet": {"occupation": "Lord Protector, the king's uncle"}},
+    {"name": "Bishop of Winchester", "speaker": ["Winchester", "Cardinal"], "role": "antagonist", "gender": "he", "sheet": {"also_known_as": "Henry Beaufort, later Cardinal", "occupation": "Great-uncle of the king and Gloucester's bitter rival"}},
+    {"name": "Richard Plantagenet", "speaker": ["Plantagenet", "York"], "role": "supporting", "gender": "he",
+     "sheet": {"also_known_as": "Later Duke of York", "occupation": "A nobleman with a claim to the crown", "arc": "Picks a white rose in the Temple Garden and learns from his dying uncle Mortimer that he is the rightful heir."}},
+    {"name": "The Duke of Somerset", "speaker": ["Somerset"], "role": "minor", "gender": "he", "sheet": {"occupation": "Leader of the red-rose faction, York's enemy"}},
+    {"name": "The Earl of Suffolk", "speaker": ["Suffolk"], "role": "supporting", "gender": "he", "sheet": {"occupation": "An ambitious lord", "backstory": "Captures Margaret of Anjou, falls for her and arranges her marriage to the king."}},
+    {"name": "Margaret of Anjou", "speaker": ["Margaret"], "role": "minor", "gender": "she", "sheet": {"occupation": "Daughter of Reignier"}},
+    {"name": "Charles the Dauphin", "speaker": ["Charles"], "role": "minor", "gender": "he", "sheet": {"occupation": "Heir to the French crown"}},
+    {"name": "Reignier", "role": "minor", "gender": "he", "sheet": {"occupation": "Duke of Anjou, titular King of Naples"}},
+    {"name": "John Talbot", "speaker": ["John"], "role": "minor", "gender": "he", "sheet": {"occupation": "Talbot's son"}},
+    {"name": "The Earl of Warwick", "speaker": ["Warwick"], "role": "minor", "gender": "he", "sheet": {"occupation": "A powerful earl who takes the white rose"}},
+    {"name": "Edmund Mortimer", "speaker": ["Mortimer"], "role": "minor", "gender": "he", "sheet": {"occupation": "Earl of March, dying in the Tower"}},
+    {"name": "The Duke of Bedford", "speaker": ["Bedford"], "role": "minor", "gender": "he", "sheet": {"occupation": "Regent of France, the king's uncle"}},
+    {"name": "The Countess of Auvergne", "speaker": ["Countess"], "role": "minor", "gender": "she", "sheet": {"occupation": "A French noblewoman who tries to trap Talbot"}},
+    {"name": "The Duke of Burgundy", "speaker": ["Burgundy"], "role": "minor", "gender": "he", "sheet": {"occupation": "England's ally until Joan wins him over"}},
+    {"name": "Sir William Lucy", "speaker": ["Lucy"], "role": "minor", "gender": "he", "sheet": {"occupation": "An English messenger"}},
+    {"name": "The Shepherd", "speaker": ["Shepherd"], "role": "minor", "gender": "he", "sheet": {"occupation": "Joan's father, whom she denies"}}
+  ],
+  "relationships": [
+    {"from": "Lord Talbot", "to": "John Talbot", "kind": "parent_of"},
+    {"from": "The Shepherd", "to": "Joan la Pucelle", "kind": "parent_of"},
+    {"from": "Reignier", "to": "Margaret of Anjou", "kind": "parent_of"},
+    {"from": "Humphrey, Duke of Gloucester", "to": "King Henry VI", "kind": "custom", "custom_label": "uncle and Protector of", "reverse_label": "nephew of"},
+    {"from": "The Duke of Bedford", "to": "Humphrey, Duke of Gloucester", "kind": "sibling_of"},
+    {"from": "Humphrey, Duke of Gloucester", "to": "Bishop of Winchester", "kind": "enemy_of"},
+    {"from": "Richard Plantagenet", "to": "The Duke of Somerset", "kind": "enemy_of", "note": "White rose against red: the start of the Wars of the Roses."},
+    {"from": "The Earl of Warwick", "to": "Richard Plantagenet", "kind": "ally_of"},
+    {"from": "The Earl of Suffolk", "to": "The Duke of Somerset", "kind": "ally_of"},
+    {"from": "Edmund Mortimer", "to": "Richard Plantagenet", "kind": "custom", "custom_label": "uncle of", "reverse_label": "nephew of"},
+    {"from": "Lord Talbot", "to": "Joan la Pucelle", "kind": "enemy_of"},
+    {"from": "Joan la Pucelle", "to": "Charles the Dauphin", "kind": "ally_of"},
+    {"from": "The Earl of Suffolk", "to": "Margaret of Anjou", "kind": "loves", "from_chapter": "Act V, Scene III"},
+    {"from": "King Henry VI", "to": "Margaret of Anjou", "kind": "custom", "custom_label": "betrothed to", "reverse_label": "betrothed to", "from_chapter": "Act V, Scene V"},
+    {"from": "Lord Talbot", "to": "King Henry VI", "kind": "works_for"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [{"title": "What the play is about", "body": "Henry V is dead, his son is a child, and England begins to lose France. The great soldier Talbot fights Joan of Arc and the French, while at home the nobles quarrel and pick red and white roses, beginning the Wars of the Roses."}]},
+    {"preset": "history", "entries": [
+      {"title": "The real events", "body": "Freely rearranges events from 1422 to 1453: Henry V's funeral, the siege of Orleans, Joan of Arc's campaigns and death (1431), Talbot's death at Castillon (1453) and Henry's marriage to Margaret (1445).", "tags": ["history"]}]},
+    {"preset": "world", "entries": [
+      {"title": "The Temple Garden", "body": "Lawyers' garden in London where Plantagenet and Somerset's followers pluck white and red roses.", "tags": ["place"]},
+      {"title": "Orleans and Rouen", "body": "French cities won and lost as Joan's fortunes rise.", "tags": ["place"]},
+      {"title": "The roses", "body": "White for York, red for Lancaster.", "tags": ["object"]}]},
+    {"preset": "themes", "entries": [
+      {"title": "Division", "body": "England loses abroad because its nobles fight each other at home."},
+      {"title": "Heroism and its end", "body": "Talbot embodies an old chivalry that dies with him."}]},
+    {"preset": "sources", "entries": [{"title": "Where the story comes from", "body": "Based on Edward Hall's and Holinshed's chronicles. Probably written about 1591 to 1592, possibly with other writers such as Thomas Nashe; first printed in 1623."}]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "Henry V's funeral", "from_chapter": "", "description": "At the funeral the nobles quarrel; messengers bring news of French losses and of Talbot's capture.", "date": "1422"},
+    {"chapter": "Act I, Scene II", "title": "Joan appears", "description": "Joan beats the Dauphin in single combat and wins his trust to raise the siege of Orleans."},
+    {"chapter": "Act I, Scene III", "title": "Gloucester and Winchester fight", "description": "Their men brawl at the gates of the Tower of London."},
+    {"chapter": "Act II, Scene III", "title": "The Countess's trap", "description": "The Countess of Auvergne tries to capture Talbot, who has his soldiers waiting."},
+    {"chapter": "Act II, Scene IV", "title": "The Temple Garden", "description": "Plantagenet and Somerset's followers pick white and red roses."},
+    {"chapter": "Act II, Scene V", "title": "Mortimer's secret", "description": "The dying Mortimer tells Plantagenet of his claim to the crown."},
+    {"chapter": "Act III, Scene I", "title": "Plantagenet restored", "description": "The king makes peace between Gloucester and Winchester and restores Plantagenet as Duke of York."},
+    {"chapter": "Act III, Scene III", "title": "Burgundy turns", "description": "Joan persuades the Duke of Burgundy to change sides."},
+    {"chapter": "Act IV, Scene I", "title": "The king picks a rose", "description": "Crowned in Paris, Henry carelessly picks a red rose, angering York."},
+    {"chapter": "Act IV, Scene VII", "title": "Talbot's death", "description": "Left without help by York and Somerset, Talbot and his son die fighting."},
+    {"chapter": "Act V, Scene III", "title": "Joan captured; Suffolk meets Margaret", "description": "Joan's spirits abandon her and she is taken by York. Suffolk captures Margaret and plans to make her queen."},
+    {"chapter": "Act V, Scene IV", "title": "Joan condemned", "description": "Joan denies her father and is sent to be burnt."},
+    {"chapter": "Act V, Scene V", "title": "A queen for Henry", "description": "Henry breaks an earlier engagement to marry Margaret; Suffolk hopes to rule through her."}
+  ]
+}
