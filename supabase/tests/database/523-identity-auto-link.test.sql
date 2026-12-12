@@ -1,6 +1,6 @@
 -- Database tests for SOCIAL-3: a Google, Apple, Microsoft or Discord log-in joins the account that
 -- already has the same email, when the provider verified that email (Robert, decision card,
--- 12 Dec 2026 17:56 UTC; migration 20270205101118).
+-- 12 Dec 2026 17:56 UTC; migration 20270205101126).
 -- What it proves:
 -- - a provider identity with email_verified true and the account's confirmed email joins on its own
 --   (Google, Apple with the email in other capitals, Discord);
