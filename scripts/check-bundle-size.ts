@@ -63,7 +63,7 @@ import { gzipSync } from 'node:zlib';
  * setup change (#848) landed together on main and left the reader at 355.8, so main itself failed
  * this check; SOCIAL-1's per-provider switches and the i button's SVG (about 40 bytes) put the
  * first load at 281.5. The budgets go to 282 and 356 so main is green again; trimming the bundled
- * Romanian text is still the next step. 12 Dec 2026 (KEEPIT-1): the home page sketch kept at
+ * Romanian text is still the next step. 12 Dec 2026 (READER V82/V85, with KEEPIT-1): word counts in the reader bar, and the home page sketch kept at
  * sign-up (lib/keptSketch.ts, read by the sign-up and the home page's small editor) put the first
  * load at 283 and the reader at 357. Several bundles land the same evening, so the budgets go to
  * 284 and 358; trimming the bundled Romanian text is still the next step.

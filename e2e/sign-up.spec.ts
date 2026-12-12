@@ -113,7 +113,10 @@ test('an invited adult signs up, confirms the email from Mailpit and is confirme
   const address = newAddress();
   try {
     await openInEnglish(page, `/join/${workingInvite}`);
-    await expect(page.getByText('Invitation accepted. Create an account below.')).toBeVisible();
+    await expect(page.getByText('Invitation accepted', { exact: true })).toBeVisible();
+    await expect(
+      page.getByText(`Pro free for 24 months comes with it. Code ${workingInvite}.`),
+    ).toBeVisible();
 
     // A 9-character password is caught before anything is sent.
     await fillSignUp(page, address, '123456789');
