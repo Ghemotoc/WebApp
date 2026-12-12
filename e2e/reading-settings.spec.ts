@@ -203,8 +203,9 @@ test.describe('reading settings (S1-E4-02)', () => {
     await page.setViewportSize({ width: 1280, height: 400 });
     // Step 1: the default, in the bar, and no floating pill.
     const barMeta = page.getByTestId('chapter-bar-meta');
-    // Board B02: the meta follows the story's title in the bar, after a middle dot.
-    await expect(barMeta).toHaveText('· Chapter 1 · 1 min left');
+    // Board B02: the meta follows the story's title in the bar, after a middle dot; V85 puts the
+    // chapter's words between its place and the minutes once the story page has loaded.
+    await expect(barMeta).toHaveText('· Chapter 1 · 40 words · 1 min left');
     await expect(page.getByTestId('reading-time-left')).toHaveCount(0);
     // Step 2: On the page: the pill comes back and the bar keeps only the place.
     await page.getByRole('button', { name: 'Reading settings' }).click();
@@ -212,7 +213,7 @@ test.describe('reading settings (S1-E4-02)', () => {
     // Time left sits under More options (board B04).
     await panel.getByRole('button', { name: 'More options' }).click();
     await panel.locator('label', { hasText: 'On the page' }).click();
-    await expect(barMeta).toHaveText('· Chapter 1');
+    await expect(barMeta).toHaveText('· Chapter 1 · 40 words');
     await expect(page.getByTestId('reading-time-left')).toHaveText('1 min left');
     await expect
       .poll(() =>
