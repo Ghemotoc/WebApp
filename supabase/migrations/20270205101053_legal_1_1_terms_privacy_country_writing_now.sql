@@ -54,7 +54,7 @@ If you read {{productName}} without an account, sections 6, 7, 8 and 16 apply to
 
 Age. The minimum age to join depends on the country you live in. “Ages by country”, under these terms, lists every rule we apply. If you’re below the age to join, you can’t sign up; we keep nothing you typed, and you can try again once you’re old enough.
 
-Your country. We don’t ask which country you live in. We take it from where you are when you create your account, from your connection, and apply that country’s rules to your account. If you hide where you are, for example with a VPN, the rules we apply may not be the ones where you live, and that is your responsibility, not ours. You must still follow the age rules of the country you live in. If you move or we got your country wrong, tell us through Contact us.
+Your country. We don’t ask which country you live in. We take it from where you are when you create your account, from your connection, and apply that country’s rules to your account. Don’t hide where you are when you create your account, for example with a VPN. If you do, the rules we apply may not be the ones where you live, and that is your responsibility, not ours. If we find that you used a VPN or another way of hiding where you were when you created your account, we may close your account. You must still follow the age rules of the country you live in. If you move or we got your country wrong, tell us through Contact us.
 
 Outside the UK, Australia and Brazil, your date of birth is how we know your age. The protections for under-18s in these terms and the Community guidelines apply from the date you give.
 
@@ -385,7 +385,7 @@ Dacă citești {{productName}} fără cont, secțiunile 6, 7, 8 și 16 se aplic�
 
 Vârsta. Vârsta minimă de înscriere depinde de țara în care locuiești. „Vârste pe țări”, sub acești termeni, arată fiecare regulă pe care o aplicăm. Dacă ești sub vârsta de înscriere, nu te poți înscrie; nu păstrăm nimic din ce ai scris și poți încerca din nou când ai vârsta potrivită.
 
-Țara ta. Nu te întrebăm în ce țară locuiești. O luăm din locul în care ești când îți creezi contul, din conexiunea ta, și aplicăm contului tău regulile acelei țări. Dacă ascunzi unde ești, de exemplu cu un VPN, regulile pe care le aplicăm pot să nu fie cele din țara în care locuiești, iar asta e responsabilitatea ta, nu a noastră. Trebuie să respecți în continuare regulile de vârstă din țara în care locuiești. Dacă te muți sau am greșit țara, spune-ne prin Contactează-ne.
+Țara ta. Nu te întrebăm în ce țară locuiești. O luăm din locul în care ești când îți creezi contul, din conexiunea ta, și aplicăm contului tău regulile acelei țări. Nu ascunde unde ești când îți creezi contul, de exemplu cu un VPN. Dacă o faci, regulile pe care le aplicăm pot să nu fie cele din țara în care locuiești, iar asta e responsabilitatea ta, nu a noastră. Dacă aflăm că ai folosit un VPN sau alt mod de a ascunde unde erai când ți-ai creat contul, îți putem închide contul. Trebuie să respecți în continuare regulile de vârstă din țara în care locuiești. Dacă te muți sau am greșit țara, spune-ne prin Contactează-ne.
 
 În afara Regatului Unit, Australiei și Braziliei, data nașterii este felul în care îți știm vârsta. Protecțiile pentru cei sub 18 ani din acești termeni și din Regulile comunității se aplică pornind de la data pe care o dai.
 
@@ -1271,10 +1271,3 @@ Fiecare script nou sau element păstrat nou este verificat înainte să apară, 
 $legal_text$,
   false, false, '2026-12-12T05:00:00Z'
 from public.legal_documents where legal_documents.slug = 'privacy';
-
--- Writing right now (home page faces row): the Privacy notice 1.1 above is what makes it lawful to show,
--- so the row's switch goes on in the same migration. The flag itself is created by the faces migration
--- (20270205101052, WEB builder); this file merges only after that one is on main.
-update public.feature_flags
-set is_enabled = true, updated_at = now()
-where key = 'writing_now_row';

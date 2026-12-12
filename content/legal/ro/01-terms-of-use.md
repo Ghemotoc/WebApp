@@ -45,7 +45,7 @@ Dacă citești ghemotoc fără cont, secțiunile 6, 7, 8 și 16 se aplică și �
 
 Vârsta. Vârsta minimă de înscriere depinde de țara în care locuiești. „Vârste pe țări”, sub acești termeni, arată fiecare regulă pe care o aplicăm. Dacă ești sub vârsta de înscriere, nu te poți înscrie; nu păstrăm nimic din ce ai scris și poți încerca din nou când ai vârsta potrivită.
 
-Țara ta. Nu te întrebăm în ce țară locuiești. O luăm din locul în care ești când îți creezi contul, din conexiunea ta, și aplicăm contului tău regulile acelei țări. Dacă ascunzi unde ești, de exemplu cu un VPN, regulile pe care le aplicăm pot să nu fie cele din țara în care locuiești, iar asta e responsabilitatea ta, nu a noastră. Trebuie să respecți în continuare regulile de vârstă din țara în care locuiești. Dacă te muți sau am greșit țara, spune-ne prin Contactează-ne.
+Țara ta. Nu te întrebăm în ce țară locuiești. O luăm din locul în care ești când îți creezi contul, din conexiunea ta, și aplicăm contului tău regulile acelei țări. Nu ascunde unde ești când îți creezi contul, de exemplu cu un VPN. Dacă o faci, regulile pe care le aplicăm pot să nu fie cele din țara în care locuiești, iar asta e responsabilitatea ta, nu a noastră. Dacă aflăm că ai folosit un VPN sau alt mod de a ascunde unde erai când ți-ai creat contul, îți putem închide contul. Trebuie să respecți în continuare regulile de vârstă din țara în care locuiești. Dacă te muți sau am greșit țara, spune-ne prin Contactează-ne.
 
 În afara Regatului Unit, Australiei și Braziliei, data nașterii este felul în care îți știm vârsta. Protecțiile pentru cei sub 18 ani din acești termeni și din Regulile comunității se aplică pornind de la data pe care o dai.
 
