@@ -5,7 +5,7 @@
  * - from 1024 px the website top bar is one flat strip across the whole window, 72 px tall, with
  *   the logo 64 px in from 1,200 px and 32 px below, and no blur or shadow (NEWLOOK-2, boards A01
  *   and A02 of the website new look; it replaces the floating pill of GLASS-4 and CALM-9);
- * - under 1024 px (the phone header's floating pills) the column stays at least 10 px inside them;
+ * - under 1024 px (the phone header's logo and account tools) the column stays at least 10 px inside them;
  * - on the narrowest phones (320 px) the Write and Legal pages still fit: nothing pushes the page
  *   sideways (CLAUDE.md rule 21). Before GLASS-4's fit fixes the "Write chapter one" button and
  *   the legal draft pill spilled past the screen edge.
@@ -75,8 +75,9 @@ for (const width of [1920, 1440, 1024]) {
   });
 }
 
-// Under 1024 px the bar is the phone header: two floating pills 14 px from the screen edges
-// (PhoneHeader). The column's side space there is at least 26 px, so it stays inside the pills.
+// Under 1024 px the bar is the phone header: one flat strip whose logo and account tools sit 16 px
+// in from the screen edges
+// (PhoneHeader). The column's side space there is at least 26 px, so it stays inside them.
 for (const width of [768, 390]) {
   test(`at ${String(width)} px the page column sits at least 10 px inside the phone header`, async ({
     browser,
