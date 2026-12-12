@@ -1,7 +1,9 @@
 # Classics tags (CLASSICS-TAGS)
 
-Every classic carries up to three genres and a handful of English tags, so readers can
-find classics by genre and theme in every language (Robert, 12 Dec 2026).
+Every classic carries up to three genres and a handful of tags, so readers can find classics
+by genre and theme in every language (Robert, 12 Dec 2026). A tag is one idea with a name in
+each interface language (CMS-1e, Robert, 30 Oct 2026): readers see "Dragoste" in Romanian and
+"Love" in English.
 
 ## Pack fields
 
@@ -21,8 +23,11 @@ Example:
 
 ## Vocabulary
 
-`vocabulary.txt` holds one tag per line: the theme tags first, then the period tags.
-Tags are in English for every language, because tags have no translations yet.
+`vocabulary.txt` holds one tag per line, the theme tags first, then the period tags, in three
+columns separated by a tab: the key the list and packs use (lower case), the English name and
+the Romanian name (with ș and ț, comma below). The loader stores both names in `tag_names`, so
+each reader sees the tag in their interface language. Swedish, Danish and Norwegian names follow
+when those languages open (staff add them in Staff › Tags, as for any tag).
 The period tag comes from the earlier of the year of first publication and the year the author
 died, so a work printed long after its author's death, or a translation dated by its translator,
 is placed in the author's time: "ancient world" before 500, "middle ages" 500 to 1499, then the
@@ -40,8 +45,11 @@ line against the rules above.
 
 To load it: Actions › "Load classics" › Run workflow, mode **tags**, confirm `LOAD`. The workflow
 runs `scripts/classics/build-tags-sql.py`, which checks the list again and writes SQL parts that
-call `pg_temp.tag_classic` (`scripts/classics/tag-classic.sql`) once per work. That function sets
-`stories.genre_slugs`, adds each tag to `tags` as approved (by the owner account), makes the
+call `pg_temp.name_classic_tags` once and `pg_temp.tag_classic` once per work
+(`scripts/classics/tag-classic.sql`). The first makes sure every vocabulary tag exists, approved
+by the owner account, with its English and Romanian names; a tag already on the platform under
+either name (Love, War) is reused rather than copied, and a name staff already gave is kept. The
+second sets `stories.genre_slugs`, makes the
 work's `story_tags` exactly the listed ones and writes one audit row per changed work. It never
 reads or writes chapter text. Running it twice changes nothing the second time; a work that isn't
 on the platform is skipped.

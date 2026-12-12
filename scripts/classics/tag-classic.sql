@@ -10,7 +10,11 @@
 -- What it changes, and nothing else:
 --   stories.genre_slugs   the work's 1 to 3 genres, from content/classics/tags/classic-tags.jsonl;
 --   tags                  each tag the work names, added once and approved by the owner account
---                         (a classic's tags are staff-chosen, from vocabulary.txt);
+--                         (a classic's tags are staff-chosen, from vocabulary.txt), or the tag
+--                         already there under the same English or Romanian name (Love, War...);
+--   tag_names             each tag's English and Romanian names, so readers see a tag in their
+--                         interface language (CMS-1e, Robert, 30 Oct 2026: one tag, a name per
+--                         language); a name staff already gave is never replaced;
 --   story_tags            the work's tags become exactly the listed ones;
 --   audit_log             one row per work that changed, so Staff > Audit log shows the run.
 -- Classics text must never change (Robert, 30 Nov 2026: word for word as the source), so this file
@@ -18,6 +22,75 @@
 -- ever names that table.
 -- Safe to run twice: a work whose genres and tags already match changes nothing and writes no
 -- audit row. A work that isn't on the platform (withdrawn, or not loaded yet) is skipped.
+
+-- pg_temp.classic_tag(tag_key): the tag a vocabulary key stands for ("old age"), found first by its
+-- English name in tag_names, then by the stored form in tags. Returns: the tags row, or null.
+create or replace function pg_temp.classic_tag(tag_key text) returns public.tags
+language sql stable as $finder$
+  select tags.* from public.tags
+  where tags.id = coalesce(
+    (select tag_names.tag_id from public.tag_names
+     where tag_names.language_code = 'en' and tag_names.normalised_name = public.normalise_tag(tag_key)),
+    (select found.id from public.tags as found where found.normalised_name = public.normalise_tag(tag_key)));
+$finder$;
+
+-- pg_temp.name_classic_tags(names): makes sure every vocabulary tag exists, is approved and has its
+-- English and Romanian names. Input: {"old age": {"en": "Old age", "ro": "Bătrânețe"}, ...}, written
+-- by build-tags-sql.py from vocabulary.txt. Returns: how many names it added (0 on a second run).
+-- A tag already on the platform under either name is reused, so "Love" stays one tag; a tag staff
+-- rejected stays rejected (tag_classic then skips it); a name another tag holds is left alone.
+create or replace function pg_temp.name_classic_tags(names jsonb) returns integer
+language plpgsql as $namer$
+declare
+  owner_id uuid;
+  entry record;
+  tag_row public.tags;
+  added integer := 0;
+  added_now integer;
+begin
+  -- Step 1: the owner account stands in as the staff member who named the tags (as tag_classic).
+  select staff_roles.user_id into owner_id from public.staff_roles
+  where staff_roles.role = 'owner' order by staff_roles.created_at limit 1;
+  if owner_id is null then
+    raise exception 'No owner account was found in staff_roles; give your account the owner role first.';
+  end if;
+  for entry in select key, value ->> 'en' as english, value ->> 'ro' as romanian from jsonb_each(names) loop
+    -- Step 2: find the tag by its English name, then by its Romanian name; add it when neither exists.
+    tag_row := pg_temp.classic_tag(entry.key);
+    if tag_row.id is null then
+      select tags.* into tag_row from public.tags
+      join public.tag_names on tag_names.tag_id = tags.id
+      where tag_names.language_code = 'ro' and tag_names.normalised_name = public.normalise_tag(entry.romanian)
+        -- only a tag with no English name yet, so tag_classic can find it by the English one
+        and not exists (select 1 from public.tag_names as english
+                        where english.tag_id = tags.id and english.language_code = 'en');
+    end if;
+    if tag_row.status = 'rejected' then
+      continue;  -- staff said no to this tag; it gets no names and tag_classic skips it
+    elsif tag_row.id is null then
+      insert into public.tags (name, normalised_name, status, decided_by_user_id, decided_at, decision_reason)
+      values (entry.english, public.normalise_tag(entry.english), 'approved', owner_id, now(),
+        'Classics tag list (CLASSICS-TAGS, Robert, 12 Dec 2026)')
+      returning * into tag_row;
+    elsif tag_row.status = 'waiting' then
+      -- Step 3: a writer's waiting tag with the same name is approved, as staff would.
+      update public.tags set status = 'approved', decided_by_user_id = owner_id, decided_at = now(),
+        decision_reason = 'Classics tag list (CLASSICS-TAGS, Robert, 12 Dec 2026)'
+      where tags.id = tag_row.id;
+    end if;
+    -- Step 4: the names in each open interface language; "do nothing" keeps a name staff gave and
+    -- never takes a name another tag already holds in that language.
+    insert into public.tag_names (tag_id, language_code, name, normalised_name, named_by_user_id)
+    values (tag_row.id, 'en', entry.english, public.normalise_tag(entry.english), owner_id),
+           (tag_row.id, 'ro', entry.romanian, public.normalise_tag(entry.romanian), owner_id)
+    on conflict do nothing;
+    get diagnostics added_now = row_count;
+    added := added + added_now;
+  end loop;
+  return added;
+end;
+$namer$;
+
 create or replace function pg_temp.tag_classic(work jsonb) returns text
 language plpgsql as $tagger$
 declare
@@ -62,18 +135,12 @@ begin
   update public.stories set genre_slugs = wanted_genres
   where stories.id = saved_story_id and stories.genre_slugs is distinct from wanted_genres;
   genres_changed := found;
-  -- Step 5: each tag once in public.tags, approved, so it shows on the story page and in search
-  -- (only approved tags are public). A tag staff once rejected stays rejected and is skipped.
+  -- Step 5: each tag as name_classic_tags left it (approved, with its names). A tag staff once
+  -- rejected stays rejected and is skipped; a tag that wasn't prepared stops the part.
   foreach tag_name in array array(select jsonb_array_elements_text(work -> 'tags')) loop
-    insert into public.tags (name, normalised_name, status, decided_by_user_id, decided_at, decision_reason)
-    values (tag_name, public.normalise_tag(tag_name), 'approved', owner_id, now(),
-      'Classics tag list (CLASSICS-TAGS, Robert, 12 Dec 2026)')
-    on conflict (normalised_name) do nothing;
-    select tags.* into tag_row from public.tags where tags.normalised_name = public.normalise_tag(tag_name);
-    if tag_row.status = 'waiting' then
-      update public.tags set status = 'approved', decided_by_user_id = owner_id, decided_at = now(),
-        decision_reason = 'Classics tag list (CLASSICS-TAGS, Robert, 12 Dec 2026)'
-      where tags.id = tag_row.id;
+    tag_row := pg_temp.classic_tag(tag_name);
+    if tag_row.id is null then
+      raise exception '%: the tag "%" was not prepared; run pg_temp.name_classic_tags first', clean_title, tag_name;
     elsif tag_row.status = 'rejected' then
       skipped := skipped || tag_name;
       continue;

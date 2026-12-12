@@ -8,8 +8,9 @@ Who calls it: the "Load classics" GitHub workflow when its mode is "tags"
 (.github/workflows/load-classics.yml), or a person by hand:
 python3 scripts/classics/build-tags-sql.py <out_dir> [<tag list .jsonl>].
 What it calls next: nothing; it writes part-001.sql, part-002.sql, ... into <out_dir>. Each part is
-one transaction: it defines pg_temp.tag_classic (scripts/classics/tag-classic.sql) and calls it
-once per work. It never writes chapter text: the SQL it builds only touches genres and tags.
+one transaction: it defines the functions in scripts/classics/tag-classic.sql, calls
+pg_temp.name_classic_tags once (every tag with its English and Romanian names, from vocabulary.txt)
+and pg_temp.tag_classic once per work. It never writes chapter text: the SQL it builds only touches genres and tags.
 Before writing anything it checks every line against vocabulary.txt and the seeded genres, and
 stops with a plain message at the first problem, so a typo never reaches the database.
 """
@@ -43,9 +44,22 @@ def dollar_quote(text):
 
 
 def read_vocabulary():
-    """The allowed tag names, one per line of vocabulary.txt. Returns: a set of names."""
+    """The allowed tags and their names, from vocabulary.txt.
+
+    Each line is "key<TAB>English name<TAB>Romanian name" ("old age", "Old age", "Bătrânețe").
+    Returns: a dict {key: {"en": English name, "ro": Romanian name}}, in file order.
+    Raises: ValueError naming a line without three columns, or whose English name isn't its key.
+    """
+    names = {}
     with open(VOCABULARY, encoding="utf-8") as lines:
-        return {line.strip() for line in lines if line.strip()}
+        for number, line in enumerate(lines, 1):
+            if not line.strip():
+                continue
+            columns = [column.strip() for column in line.rstrip("\n").split("\t")]
+            if len(columns) != 3 or not all(columns) or columns[1].lower() != columns[0]:
+                raise ValueError(f"{VOCABULARY} line {number}: needs key, English name and Romanian name")
+            names[columns[0]] = {"en": columns[1], "ro": columns[2]}
+    return names
 
 
 def read_genre_slugs():
@@ -103,8 +117,8 @@ def read_list(path, vocabulary, genre_slugs):
     return works
 
 
-def part_text(number, total, works, tagger):
-    """The full SQL of one part: a header comment, the tagger function and one call per work."""
+def part_text(number, total, works, tagger, vocabulary):
+    """The full SQL of one part: a header comment, the functions, the tag names and one call per work."""
     head = (
         f"-- Classics tags: part {number} of {total} ({len(works)} works).\n"
         "-- Run the parts in order. Each part is safe to run twice; no chapter text is touched.\n\n"
@@ -117,7 +131,10 @@ def part_text(number, total, works, tagger):
         + "::jsonb);\n"
         for work in works
     )
-    return head + tagger + "\n" + calls + "\ncommit;\n"
+    # Every part names the tags first, so any part can run on its own (cheap: about 70 rows).
+    naming = ("select pg_temp.name_classic_tags("
+              + dollar_quote(json.dumps(vocabulary, ensure_ascii=False)) + "::jsonb);\n")
+    return head + tagger + "\n" + naming + calls + "\ncommit;\n"
 
 
 def main(arguments):
@@ -129,7 +146,8 @@ def main(arguments):
     path = arguments[1] if len(arguments) > 1 else DEFAULT_LIST
     # Step 1: check the whole list before writing anything.
     try:
-        works = read_list(path, read_vocabulary(), read_genre_slugs())
+        vocabulary = read_vocabulary()
+        works = read_list(path, vocabulary, read_genre_slugs())
     except (OSError, ValueError) as error:
         print(f"The tag list can't be loaded: {error}", file=sys.stderr)
         return 1
@@ -141,7 +159,7 @@ def main(arguments):
     groups = [works[start:start + WORKS_PER_PART] for start in range(0, len(works), WORKS_PER_PART)]
     for number, group in enumerate(groups, 1):
         with open(os.path.join(out_dir, f"part-{number:03d}.sql"), "w", encoding="utf-8") as out:
-            out.write(part_text(number, len(groups), group, tagger))
+            out.write(part_text(number, len(groups), group, tagger, vocabulary))
     print(f"{len(works)} works in {len(groups)} parts, written to {out_dir}")
     return 0
 

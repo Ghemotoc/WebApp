@@ -60,10 +60,29 @@ function tagLines(): ClassicTagLine[] {
     .map((line) => JSON.parse(line) as ClassicTagLine);
 }
 
-/** The allowed tag names, one per line of vocabulary.txt. */
+/** One vocabulary line: the key the list uses, and the tag's English and Romanian names. */
+interface VocabularyLine {
+  key: string;
+  english: string;
+  romanian: string;
+}
+
+/** Every line of vocabulary.txt ("key<TAB>English name<TAB>Romanian name"), parsed. */
+function vocabularyLines(): VocabularyLine[] {
+  return readRepositoryFile('content/classics/tags/vocabulary.txt')
+    .split('\n')
+    .filter((line) => line.trim() !== '')
+    .map((line) => {
+      const [key = '', english = '', romanian = ''] = line
+        .split('\t')
+        .map((column) => column.trim());
+      return { key, english, romanian };
+    });
+}
+
+/** The allowed tag keys, the first column of vocabulary.txt. */
 function vocabulary(): Set<string> {
-  const lines = readRepositoryFile('content/classics/tags/vocabulary.txt').split('\n');
-  return new Set(lines.map((line) => line.trim()).filter((line) => line !== ''));
+  return new Set(vocabularyLines().map((line) => line.key));
 }
 
 /** The genre rules one line breaks (empty when its genres are fine). */
@@ -113,6 +132,16 @@ describe('the classics tag list (CLASSICS-TAGS)', () => {
     for (const line of lines) {
       expect(line.author.trim()).not.toBe('');
       expect(line.title.trim()).not.toBe('');
+    }
+  });
+
+  it('names every tag in English and Romanian, with the Romanian letters ș and ț (rule 4)', () => {
+    // CMS-1e (Robert, 30 Oct 2026): one tag, a name in each interface language, so a Romanian
+    // reader sees "Dragoste" where an English reader sees "Love".
+    for (const line of vocabularyLines()) {
+      expect(line.english.toLowerCase()).toBe(line.key);
+      expect(line.romanian).not.toBe('');
+      expect(line.romanian).not.toMatch(/[şţŞŢ]/);
     }
   });
 
