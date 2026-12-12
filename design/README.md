@@ -115,7 +115,7 @@ The design canvas (17 Oct 2026, version 162) is the source of truth for every sc
 | 7.3 Report without an account | `boards/NoticeForm.dc.html` | `renders/desktop/NoticeForm.jpg` | `renders/phone/NoticeForm.jpg` |
 | 7.4 Error, offline and maintenance | `boards/States.dc.html` | `renders/desktop/States.jpg` | `renders/phone/States.jpg` |
 | 7.5 Ad and sponsor formats | `boards/AdFormats.dc.html` | `renders/desktop/AdFormats.jpg` | `renders/phone/AdFormats.jpg` |
-| 8.1 Staff sign-in (Google Workspace) | `boards/StaffSignIn.dc.html` | `renders/desktop/StaffSignIn.jpg` | `renders/phone/StaffSignIn.jpg` |
+| 8.1 Staff sign-in (Google Workspace); replaced by the new look's `boards/newlook/S13-StaffSignIn.dc.html` (/staff/sign-in, NEWLOOK-14), which wins | `boards/StaffSignIn.dc.html` | `renders/desktop/StaffSignIn.jpg` | `renders/phone/StaffSignIn.jpg` |
 | 8.2 Moderation queue | `boards/Moderation.dc.html` | `renders/desktop/Moderation.jpg` | `renders/phone/Moderation.jpg` |
 | 8.3 Moderation case | `boards/ModCase.dc.html` | `renders/desktop/ModCase.jpg` | `renders/phone/ModCase.jpg` |
 | 8.4 Appeals and removal orders | `boards/Appeals.dc.html` | `renders/desktop/Appeals.jpg` | `renders/phone/Appeals.jpg` |

@@ -17,6 +17,7 @@ import { type Browser, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
 
 import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
+import { waitForAnimationsToFinish } from './support/animations';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser } from './support/personas';
 
@@ -62,6 +63,9 @@ test.describe('saved views on the Report queue (S1-E11-54)', () => {
     await expect(viewTab(page, 'Claimed by me')).toHaveAttribute('aria-pressed', 'true');
     await expect(viewTab(page, 'Open')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#queue-claimed')).toHaveValue('mine');
+    // The tabs fade between their pressed and plain colours (button-glass, 120 ms); axe read one
+    // mid-fade once on the Mac (grey on grey), so it scans only once the colours have settled.
+    await waitForAnimationsToFinish(page);
 
     const results = await new AxeBuilder({ page }).include('main').analyze();
     const serious = results.violations.filter((violation) =>

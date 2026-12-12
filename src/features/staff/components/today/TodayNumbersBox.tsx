@@ -33,17 +33,13 @@ export function TodayNumbersBox() {
   }
 
   return (
-    <details
-      open={isOpen}
-      onToggle={rememberToggle}
-      className="rounded-card border border-border bg-surface p-4"
-    >
-      <summary className="min-h-11 cursor-pointer content-center type-subheading text-ink-heading">
+    <details open={isOpen} onToggle={rememberToggle} className="rounded-card bg-surface">
+      <summary className="flex min-h-16 cursor-pointer items-center px-6 py-4 type-subheading text-ink-heading">
         {t('today.numbers')}
       </summary>
       {/* Step 3: the tiles only load once the box is open, so a closed box costs no read. */}
       {isOpen && (
-        <div className="pt-4">
+        <div className="px-6 pb-6">
           <StaffDashboardTiles showHeading={false} />
         </div>
       )}

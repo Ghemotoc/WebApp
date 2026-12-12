@@ -84,7 +84,7 @@ test.describe('epic S1-E10 journeys', () => {
 
     // Step 2: the moderator finds the case and suspends the account for 7 days (S1-E10-03a × 06).
     const modPage = await openAs(browser, 'moderator', '/staff/moderation');
-    const row = modPage.getByRole('listitem').filter({ hasText: reference });
+    const row = modPage.getByRole('row').filter({ hasText: reference });
     await expect(row).toContainText('7 days');
     await expect(row).toContainText('Reporter under 18');
     await modPage.getByRole('link', { name: `Open case ${reference}` }).click();

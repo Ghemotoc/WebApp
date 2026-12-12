@@ -43,29 +43,35 @@ export function FoldingSection({
   const bodyId = useId();
   const headingId = useId();
   return (
-    <section
-      aria-labelledby={headingId}
-      className="flex flex-col gap-4 border-b border-border pb-6 last:border-b-0"
-    >
-      {/* Step 1: the heading is a button, so the whole line opens and closes the section. */}
-      <h2 id={headingId} className="m-0 type-heading text-ink-heading">
-        <button
-          type="button"
-          aria-expanded={isOpen}
-          aria-controls={bodyId}
-          onClick={onToggle}
-          className="flex min-h-11 w-full items-center justify-between gap-4 rounded-field text-left text-ink-heading"
-        >
-          <span>{title}</span>
-          <ChevronDownIcon size={20} className={isOpen ? 'rotate-180' : undefined} />
-        </button>
-      </h2>
-      {/* Step 2: a closed section says in one line what it holds. */}
-      {!isOpen && summary !== undefined && summary !== '' && (
-        <p className="m-0 -mt-2 type-meta text-ink-muted">{summary}</p>
-      )}
+    <section aria-labelledby={headingId} className="flex flex-col rounded-card bg-surface">
+      {/* Board S03 (NEWLOOK-14): an Isabelline box whose 64 px heading row holds the title in
+          Literata 20 and, while closed, the one-line summary beside it in meta text. */}
+      <div className="relative flex min-h-16 flex-wrap items-center gap-x-3 gap-y-1 px-6 py-4">
+        {/* Step 1: the heading is a button whose cover reaches over the whole row, so a click
+            anywhere on the line opens and closes the section. Its name stays the title alone, so it
+            never changes when the section opens. */}
+        <h2 id={headingId} className="m-0 type-subheading text-ink-heading">
+          <button
+            type="button"
+            aria-expanded={isOpen}
+            aria-controls={bodyId}
+            onClick={onToggle}
+            className="text-left text-ink-heading after:absolute after:inset-0 after:rounded-card"
+          >
+            {title}
+          </button>
+        </h2>
+        {/* Step 2: a closed section says in one line what it holds, beside the button. */}
+        {!isOpen && summary !== undefined && summary !== '' && (
+          <span className="flex-1 type-meta text-ink-muted">{summary}</span>
+        )}
+        <ChevronDownIcon
+          size={20}
+          className={`ml-auto text-ink-heading ${isOpen ? 'rotate-180' : ''}`}
+        />
+      </div>
       {/* Step 3: the body stays mounted while closed, hidden from sight and screen readers. */}
-      <div id={bodyId} hidden={!isOpen} className="flex flex-col gap-6">
+      <div id={bodyId} hidden={!isOpen} className="flex flex-col gap-6 px-6 pb-6">
         {children}
       </div>
     </section>

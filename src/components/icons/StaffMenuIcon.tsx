@@ -36,6 +36,14 @@ const drawings = {
       <path d="M8 7h7" />
     </>
   ),
+  // Community: two speech bubbles (NEWLOOK-14: featured stories, contests, the Writers' hub and
+  // the forums).
+  community: (
+    <>
+      <path d="M3 5h12v8H8l-4 3v-3H3z" />
+      <path d="M17 9h4v8h-1v3l-4-3h-5v-2" />
+    </>
+  ),
   // Website: a globe.
   website: (
     <>

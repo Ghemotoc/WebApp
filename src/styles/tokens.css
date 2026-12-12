@@ -39,7 +39,7 @@
  *   text #ECE7EF, the focus ring white;
  * - nothing is glass any more: --nav-blur is none in every set, boxes have no shadow, and only
  *   pop-overs, dialogs and covers cast one (--shadow-popover, --shadow-dialog, --shadow-cover).
- * The staff area keeps its own set until the staff bundle (NEWLOOK-14).
+ * The staff area takes the same values since NEWLOOK-14 (its block near the end pins them).
  *
  * Boxes: cards (bg-surface) paint the one solid box surface (`--surface-glass` points at
  * `--surface-box`; no glass outside the nav bars since the flat themes bundle, 23 Nov 2026).
@@ -672,12 +672,6 @@
   --nav-bar-bg: linear-gradient(#f6f1fb, #f6f1fb);
 }
 
-/* The staff top bar is frosted Isabelline by day too (staff canvas v12: rgba(250, 248, 246, .85));
-   at night and in high contrast it is the flat staff box colour (set in those blocks below). */
-:root [data-area='staff'] {
-  --nav-bar-bg: linear-gradient(rgb(250 248 246 / 0.85), rgb(250 248 246 / 0.85));
-}
-
 /*
  * The other day looks keep white boxes with the #e8e4e0 edge on their tinted pages (only Lilac mist
  * moved to Isabelline boxes on a white page; Robert, DESIGN card, 26 Nov 2026, 20:55 UTC).
@@ -919,74 +913,75 @@
 }
 
 /*
- * The staff area by day looks like the member site (S1-E11-40, STAFF-1; staff redesign approved by
- * Robert, 27 Nov 2026, 18:36 UTC; staff canvas v12, project/staff.css): the Lilac mist values of the
- * :root set above, a white page with Isabelline #F4F0EC boxes and the #E4DCD3 edge, white cards and
- * fields inside a box, plum main buttons and the member text colours. They are written out again
- * here, so the staff area keeps them whichever look a member picked for themselves in Settings ›
- * Appearance (a look sets its values on <html>; these sit on the staff root, closer in). What still
- * tells staff they are in the admin site is the 4 px plum Staff strip on the top bar and the Staff
- * tag beside the logo (--staff-strip). It replaces the flat beige look of 22 Nov 2026.
- * StaffLayout puts data-area="staff" on its root. At night staff stay pure black and grey, with
- * amber kept for warnings (staff night, 22 Nov 2026; the block after this one).
+ * The staff area (NEWLOOK-14; boards S01 to S11 of the new-look canvas, approved by Robert 4 Dec 2026,
+ * 19:39 UTC): the member site's new look, so staff work in the same colours as everyone else.
+ * By day: the white page, Isabelline #F4F0EC boxes with the #E4DCD3 edge, Revolver #2A0E33 headings
+ * and selected rows, the raspberry #BA1650 main button and links, and the matte lilac #F6F2FA top bar
+ * and side menu (one L-shaped frame round the page). At night: the #0E0E10 page, the #141416 bar and
+ * menu, #18181B boxes, violet #7B3A91 for the open page and a selected control, and amber #FFC98A on
+ * #2A2118 for warnings and anything destructive ("amber only for warnings", staff canvas).
+ * The values are written out here (they match the member :root and night sets above), so the staff
+ * area keeps the main look whichever look a member picked for themselves in Settings › Appearance
+ * (a look sets its values on <html>; these sit on the staff root, closer in). The night block sets
+ * every key the day block sets, because the day block matches at night too.
+ * What still tells staff they are in the admin site: the 4 px Staff strip along the top of the bar
+ * and the Staff tag beside the logo (--staff-strip: Revolver by day, violet at night).
+ * --staff-warn, --staff-warn-bg and --staff-pick are the board's --st-warn, --st-warn-bg and
+ * --st-pick: an open removal order or a deadline close to its end, and the lilac fill of a picked row.
+ * StaffLayout puts data-area="staff" on its root. It replaces the staff set of S1-E11-40 (27 Nov 2026)
+ * and the pure black staff night of 22 Nov 2026.
  */
 [data-area='staff'] {
+  --nav-bar-bg: linear-gradient(#f6f2fa, #f6f2fa);
   --logo: #2a0e33;
   --ink-on-light: #2a0e33;
   --paper: #ffffff;
   --surface: #f4f0ec;
-  --surface-glass: #f4f0ec;
+  --surface-glass: var(--surface-box);
   --surface-box: #f4f0ec;
   --surface-box-solid: #f4f0ec;
   --surface-box-inner: #ffffff;
   --line-box: #e4dcd3;
-  /* Staff dialogs keep the staff box until NEWLOOK-14. */
-  --surface-dialog: var(--surface-box);
-  --line-dialog: var(--line-box);
+  --surface-dialog: #ffffff;
+  --line-dialog: #ffffff;
   --editor-page: var(--surface-box);
-  --editor-paper: var(--paper);
-  --tint: #ebe3f7;
-  --panel: #eee8f7;
-  --panel-border: #d9cdea;
-  --nav-glass: rgba(255, 255, 255, 0.5);
-  --glass-border: rgba(255, 255, 255, 0.8);
+  --editor-paper: #ffffff;
+  --tint: #f6f2fa;
+  --panel: #f6f2fa;
+  --panel-border: #e6dcef;
+  --nav-glass: #f6f2fa;
+  --glass-border: #e6dcef;
   --glass-highlight: transparent;
-  /* A field is plain white, inside a box or on the page (staff canvas: --field #FFFFFF). */
   --field: #ffffff;
-
-  --ink: #24133a;
+  --ink: #33283a;
   --heading: #2a0e33;
-  --body: #4a3e60;
-  --meta: #4a3e60;
+  --body: #5f5266;
+  --meta: #5f5266;
   --eyebrow: #2a0e33;
-  --link: #3d4290;
-  --link-hover: #2a0e33;
+  --link: #ba1650;
+  --link-hover: #8f0f3d;
   --destructive: #a3122a;
-
-  --primary: #48125d;
+  --primary: #2a0e33;
   --on-primary: #ffffff;
-  --chip-on: #48125d;
+  --chip-on: #2a0e33;
   --chip-on-text: #ffffff;
-  --accent: #672786;
+  --accent: #ba1650;
   --accent-deep: #2a0e33;
   --thread: var(--accent);
-  /* The one main button: flat plum, violet on hover and press, white text (staff canvas). */
-  --plum-from: #48125d;
-  --plum-to: #48125d;
+  --plum-from: #ba1650;
+  --plum-to: #ba1650;
   --on-plum: #ffffff;
-  --plum-hover-from: #672786;
-  --plum-hover-to: #672786;
-  --quiet-pressed-bg: var(--plum-to);
-  --quiet-pressed-hover: var(--plum-hover-to);
-  --quiet-pressed-text: var(--on-plum);
-
-  --border: #d9cdea;
-  --hairline: #e8e0f3;
-  --control-border: #725f88;
+  --plum-hover-from: #8f0f3d;
+  --plum-hover-to: #8f0f3d;
+  --quiet-pressed-bg: #2a0e33;
+  --quiet-pressed-hover: #2a0e33;
+  --quiet-pressed-text: #ffffff;
+  --border: #e4dcd3;
+  --hairline: #e4dcd3;
+  --control-border: #6f5a78;
   --dashed-border: #b3a5c8;
-  --focus-ring: #48125d;
-  --focus-halo: rgba(255, 255, 255, 0.9);
-
+  --focus-ring: #2a0e33;
+  --focus-halo: #ffffff;
   --info-bg: #ebe3f7;
   --info-border: #c4b3e0;
   --info-text: #3a2a5a;
@@ -996,136 +991,83 @@
   --pill-neutral-bg: #eeeaf3;
   --pill-neutral-border: #d3cbdc;
   --pill-neutral-text: #4a3d5c;
-
   --progress-from: var(--accent);
   --progress-to: var(--accent);
-
-  /* The Staff strip along the top of the top bar and the Staff tag beside the logo (S1-E11-40). */
-  --staff-strip: #48125d;
+  --staff-strip: #2a0e33;
   --on-staff-strip: #ffffff;
+  --staff-warn: #a3122a;
+  --staff-warn-bg: #fbeaec;
+  --staff-pick: #f6f2fa;
 }
 
 [data-theme='night'] [data-area='staff'] {
-  --nav-bar-bg: linear-gradient(var(--surface), var(--surface));
-  /* Staff at night: pure black and grey, flat, desktop only (staff night design files, DESIGN,
-     22 Nov 2026; approved by Robert 22 Nov 2026, 05:54 UTC: "I like how it looks in dark"). There
-     is no cobalt and no other hue: the main button is the near-white fill with dark text, cards
-     are three steps of grey on a black page, nothing casts a shadow, and the one colour left is
-     amber #FFC98A, kept for warnings and anything destructive so it still stands out. */
-  /* The Staff strip and tag at night: grey with black text (staff canvas v12). */
-  --staff-strip: #8e8e94;
-  --on-staff-strip: #000000;
-  --logo: #f5f5f5;
-  --paper: #000000;
-  /* No galaxy here, so the phone's bars keep the flat page colour (CALM-1). */
-  --browser-bar: #000000;
-  --surface: #161616;
-  --surface-glass: #161616;
-  --surface-box: #161616;
-  --surface-box-solid: #161616;
-  --surface-box-inner: var(--surface-box);
-  --line-box: #3a3a3a;
-  --surface-dialog: var(--surface-box);
+  --nav-bar-bg: linear-gradient(#141416, #141416);
+  --browser-bar: #0e0e10;
+  --logo: #f2f2f3;
+  --ink-on-light: #2a0e33;
+  --paper: #0e0e10;
+  --surface: #18181b;
+  --surface-glass: #18181b;
+  --surface-box: #18181b;
+  --surface-box-solid: #18181b;
+  --surface-box-inner: #232327;
+  --line-box: #2a2a2f;
+  --surface-dialog: #18181b;
   --line-dialog: var(--line-box);
   --editor-page: var(--surface-box);
-  --editor-paper: var(--paper);
-  --tint: #242424;
-  --panel: #121212;
-  --panel-border: #3a3a3a;
-  --nav-glass: #161616;
-  --glass-border: #3a3a3a;
+  --editor-paper: #141416;
+  --tint: #26262b;
+  --panel: #18181b;
+  --panel-border: #2a2a2f;
+  --nav-glass: #141416;
+  --glass-border: #2a2a2f;
   --glass-highlight: transparent;
-  --field: #0e0e0e;
-  --story-paper: #121212;
-  --story-ink: #f5f5f5;
-  --cover-edge: #3a3a3a;
-
-  --ink: #f5f5f5;
-  --ink-on-light: #111113;
+  --field: #141416;
+  --ink: #ffffff;
   --heading: #ffffff;
-  --body: #c4c4c4;
-  --meta: #c4c4c4;
+  --body: #a1a1aa;
+  --meta: #a1a1aa;
   --eyebrow: #ffffff;
-  --link: #ffffff;
-  --link-hover: #d6d6d6;
+  --link: #ff6b9a;
+  --link-hover: #ffffff;
   --destructive: #ffc98a;
-
-  --primary: #f5f5f5;
-  --on-primary: #111113;
-  --chip-on: #f5f5f5;
-  --chip-on-text: #111113;
-  --accent: #d6d6d6;
-  --accent-deep: #000000;
-  --thread: #f5f5f5;
-  --gold: #f5f5f5;
-  --on-gold: #111113;
-  /* The main button: the near-white fill with dark text, a light grey on hover and press. */
-  --plum-from: #f5f5f5;
-  --plum-to: #f5f5f5;
-  --on-plum: #111113;
-  --plum-hover-from: #d6d6d6;
-  --plum-hover-to: #d6d6d6;
-  --quiet-pressed-bg: #f5f5f5;
-  --quiet-pressed-hover: #ffffff;
-  --quiet-pressed-text: #111113;
-  --tab-current: var(--ink);
-
-  --border: #3a3a3a;
-  --hairline: #262626;
-  --control-border: #8e8e94;
-  --dashed-border: #6e6e72;
+  --primary: #f2f2f3;
+  --on-primary: #0e0e10;
+  --chip-on: #7b3a91;
+  --chip-on-text: #ffffff;
+  --accent: #ffffff;
+  --accent-deep: #0e0e10;
+  --thread: #ffffff;
+  --plum-from: #ba1650;
+  --plum-to: #ba1650;
+  --on-plum: #ffffff;
+  --plum-hover-from: #d0245f;
+  --plum-hover-to: #d0245f;
+  --quiet-pressed-bg: #7b3a91;
+  --quiet-pressed-hover: #8f4fa6;
+  --quiet-pressed-text: #ffffff;
+  --border: #2a2a2f;
+  --hairline: #2a2a2f;
+  --control-border: #6b6b75;
+  --dashed-border: #5c5c63;
   --focus-ring: #ffffff;
-  --focus-halo: rgba(0, 0, 0, 0.9);
-
-  /* Every pill is grey: staff read the word, not the colour. */
-  --info-bg: #1e1e1e;
-  --info-border: #5a5a5a;
-  --info-text: #f5f5f5;
-  --pill-plum-bg: #1e1e1e;
-  --pill-plum-border: #5a5a5a;
+  --focus-halo: #0e0e10;
+  --info-bg: #1f1f23;
+  --info-border: #3a3a40;
+  --info-text: #e8e8ea;
+  --pill-plum-bg: #2a2a2d;
+  --pill-plum-border: #5a5a5e;
   --pill-plum-text: #f5f5f5;
-  --pill-neutral-bg: #1e1e1e;
-  --pill-neutral-border: #5a5a5a;
+  --pill-neutral-bg: #262629;
+  --pill-neutral-border: #5a5a5e;
   --pill-neutral-text: #e6e6e6;
-  --pill-sage-bg: #1e1e1e;
-  --pill-sage-border: #5a5a5a;
-  --pill-sage-text: #f5f5f5;
-  --pill-sky-bg: #1e1e1e;
-  --pill-sky-border: #5a5a5a;
-  --pill-sky-text: #f5f5f5;
-  /* Gold and blush pills mark something that needs a look, so they take the amber warning. */
-  --pill-gold-bg: #161616;
-  --pill-gold-border: #ffc98a;
-  --pill-gold-text: #ffc98a;
-  --pill-blush-bg: #161616;
-  --pill-blush-border: #ffc98a;
-  --pill-blush-text: #ffc98a;
-
-  /* Notices: success is grey; a warning or an error is the amber edge and text on a grey box. */
-  --success-bg: #1e1e1e;
-  --success-border: #5a5a5a;
-  --success-text: #f5f5f5;
-  --warning-bg: #161616;
-  --warning-border: #ffc98a;
-  --warning-text: #ffc98a;
-  --error-bg: #161616;
-  --error-border: #ffc98a;
-  --error-text: #ffc98a;
-
-  --progress-from: #8a8a8a;
-  --progress-to: #f5f5f5;
-  --track: #262626;
-
-  /* Flat: no glass film, no rim and no shadow anywhere in the staff area at night. */
-  --lg-rim: #3a3a3a;
-  --lg-card-bg: none;
-  --lg-float-bg: none;
-  --lg-card-shadow: none;
-  --lg-card-shadow-hover: none;
-  --lg-dark-shadow: none;
-  --shadow-nav: none;
-  --shadow-card: none;
-  --shadow-popover: none;
+  --progress-from: #ffffff;
+  --progress-to: #ffffff;
+  --staff-strip: #7b3a91;
+  --on-staff-strip: #ffffff;
+  --staff-warn: #ffc98a;
+  --staff-warn-bg: #2a2118;
+  --staff-pick: #232327;
 }
 
 /*

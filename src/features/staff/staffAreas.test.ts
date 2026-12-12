@@ -23,13 +23,14 @@ describe('the staff side menu groups', () => {
     expect(groupPositions).toEqual(sorted);
   });
 
-  it('shows the owner all five groups, Safety first and System last', () => {
+  it('shows the owner all six groups, Safety first and System last', () => {
     const everyArea = staffAreaPages.map((page) => page.area);
     const groups = groupStaffPages(pagesForAreas(everyArea));
     expect(groups.map((entry) => entry.group)).toEqual([
       'safety',
       'people',
       'content',
+      'community',
       'website',
       'system',
     ]);

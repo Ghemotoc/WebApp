@@ -40,7 +40,7 @@ export type SocialSignUpOutcome =
 const keptAnswersKey = 'social-sign-up-answers';
 
 /** Why the person went to the provider, when it isn't a sign-up or an ordinary log-in. */
-export type SocialReturnMode = 'link' | 'confirm';
+export type SocialReturnMode = 'link' | 'confirm' | 'staff';
 
 /** Where every provider sends the person back. */
 const returnPath = '/auth/social-return';
@@ -49,7 +49,8 @@ const returnPath = '/auth/social-return';
  * The address the provider sends the person back to.
  *
  * @param mode - 'link' when connecting from Settings; 'confirm' when logging in again to confirm
- *   deleting the account (S1-E13-03); nothing for a sign-up or log-in
+ *   deleting the account (S1-E13-03); 'staff' from the staff sign-in page (NEWLOOK-14, board
+ *   S13); nothing for a sign-up or log-in
  * @returns the full address on this site
  */
 export function socialReturnAddress(mode?: SocialReturnMode): string {
@@ -119,13 +120,15 @@ export async function startSocialSignUp(
  *
  * @param client - the shared Supabase client
  * @param provider - the provider chosen
- * @param mode - 'confirm' when logging in again to confirm deleting the account (S1-E13-03)
+ * @param mode - 'confirm' when logging in again to confirm deleting the account (S1-E13-03);
+ *   'staff' from the staff sign-in page, so a member account that comes back is refused there
+ *   (NEWLOOK-14, board S13)
  * Errors: throws when Supabase refuses to start, for example when the provider isn't set up.
  */
 export async function startSocialLogIn(
   client: AppSupabaseClient,
   provider: SocialProvider,
-  mode?: 'confirm',
+  mode?: 'confirm' | 'staff',
 ): Promise<void> {
   const { error } = await client.auth.signInWithOAuth({
     provider,

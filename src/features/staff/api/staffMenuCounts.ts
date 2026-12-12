@@ -49,6 +49,7 @@ const waitingSourcesByGroup: Record<StaffMenuGroup, WaitingSource[]> = {
     { section: 'waitlist', field: 'waiting' },
   ],
   content: [],
+  community: [],
   website: [],
   system: [],
 };

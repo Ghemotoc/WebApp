@@ -225,6 +225,7 @@ f6862284c5f4a8151ca63e0d29d90adc  ./S08-StaffFind.dc.html
 e0e23d160d5900a48dbd83fd972ca3cc  ./S09-StaffRail.dc.html
 589f010c82fe19fc13f4d5424c2c0727  ./S10-StaffGuides.dc.html
 46f3370c874c9df623432fe456dfbe6d  ./S11-StaffGuideEditor.dc.html
+d5e23fe6e5bd20469b2537affccc3714  ./S13-StaffSignIn.dc.html
 867969fad1b6415b2b5470153258194e  ./avatars/aurora.v.svg
 dc0771a4909d2432e80d96130211e7dd  ./avatars/bookfox.svg
 520c680b80c0e98c6eb0f112344435e3  ./avatars/dan.liu.svg
@@ -286,7 +287,7 @@ b07738cf2856feee6eed5e0a24f81225  ./avatars/lia.svg
 6602cc01eb7e455e432a965c2008f084  ./avatars/saltminer.svg
 3da8517030557aaf2b86d39d4add5b08  ./avatars/teo_ink.svg
 3fe0f127a0c379f04dec25a8137bd45c  ./canvas.json
-4580073603a52c56091451de00330986  ./kit/ag.css
+bdb670b1580d58b6170d4d175a675c00  ./kit/ag.css
 5fd36f9d9af1b14e54f0a52f5c5213ed  ./kit/logo-night.svg
 1f44c2750342ab306b1bbe1dffab782e  ./kit/logo.svg
 fa7f00001ee0008063ea0a76e8a34300  ./kit/look.css

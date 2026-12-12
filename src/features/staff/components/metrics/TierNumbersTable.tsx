@@ -18,6 +18,14 @@ import type { TierNumbers } from '../../api/metricsOverview';
 import { shareInTime, tierTotals } from '../../lib/tierShares';
 
 import { MetricsCard } from './MetricsCard';
+import {
+  staffTable,
+  staffTableBox,
+  staffTableCell,
+  staffTableHead,
+  staffTableHeading,
+  staffTableRow,
+} from '../../lib/staffTableClasses';
 
 /**
  * A tier's time limit as words: "1 hour", "24 hours", "7 days".
@@ -32,8 +40,10 @@ function limitText(hours: number, t: TFunction<'staff'>): string {
 }
 
 /**
- * The rows as a table on wide screens and as label and value rows on phones. Also used by
- * SearchNumbersTable (SEARCH-2e).
+ * The rows as a table from 1024 px and as label and value rows below it. Also used by
+ * SearchNumbersTable (SEARCH-2e), whose six columns don't fit beside the staff side menu at
+ * 768 px: a table there would scroll sideways with nothing to focus (axe scrollable-region-focusable),
+ * so the switch sits at 1024 px like the other staff tables.
  *
  * @param props.headings - the column headings
  * @param props.rows - each tier's key and cells, in column order
@@ -48,29 +58,31 @@ export function TierRows({
 }) {
   return (
     <>
-      <table className="hidden w-full border-collapse type-body md:table">
-        <thead>
-          <tr className="border-b border-border text-left text-ink-muted">
-            {headings.map((heading) => (
-              <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
-                {heading}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.key} className="border-b border-border align-top">
-              {row.cells.map((cell, index) => (
-                <td key={headings[index]} className="py-3 pr-4 text-ink">
-                  {cell}
-                </td>
+      <div className={`hidden lg:block ${staffTableBox}`}>
+        <table className={staffTable}>
+          <thead className={staffTableHead}>
+            <tr>
+              {headings.map((heading) => (
+                <th key={heading} scope="col" className={staffTableHeading}>
+                  {heading}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-      <ul className="m-0 flex list-none flex-col gap-4 p-0 md:hidden">
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.key} className={staffTableRow}>
+                {row.cells.map((cell, index) => (
+                  <td key={headings[index]} className={`${staffTableCell} text-ink`}>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ul className="m-0 flex list-none flex-col gap-4 p-0 lg:hidden">
         {rows.map((row) => (
           <li key={row.key} className="rounded-card border border-border p-4">
             <LabelRows
