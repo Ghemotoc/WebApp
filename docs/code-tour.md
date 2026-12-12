@@ -990,7 +990,7 @@ Tests: `supabase/tests/database/159-birthday-and-anniversary.test.sql`, `src/fea
   │  Unpublish (with a reason) → admin_unpublish_classic()
   ▼
 every admin_* function checks staff_may('classics') (owner, admin) and writes the audit log
-readers: get_story_page() → story_classic_author() → "Text from: <source edition>" (StorySideColumn)
+readers: get_story_page() → story_classic_author() → the source and licence under the blurb (ClassicCredit)
 ```
 
 Tests: `supabase/tests/database/160-classic-works.test.sql`, `src/features/staff/lib/splitClassicText.test.ts`, `src/features/staff/lib/publicDomain.test.ts`, `e2e/classics.spec.ts`.
@@ -1597,10 +1597,12 @@ then three columns: StoryAtGlance (the "Story numbers" group: Chapters, Reads, L
 from lib/updateRhythm.ts; then Share, Report and Block), the blurb, and StoryChapterList (the
 first two and last three chapters and the reader's own, the rest folded, lib/chapterFolding.ts;
 StoryChapterRow draws each row with its tick, percentage or New);
-then Tags (StoryTagChips) and Ranked (RankBadges), Shared by the writer (StoryWorldLinks) and
-StoryLabels ("Labels from the writer" with "First published": a classic's first_published_year,
-copied from classic_works by a trigger, or the year of first_published_at; the content note
-under it), and StorySideColumn (the writer's card and the advert in StoryAdSlot);
+then the lower band in three columns (design version V83): on the left Tags (StoryTagChips),
+Ranked (RankBadges) and StoryLabels ("Labels from the writer" with "First published": a
+classic's first_published_year, copied from classic_works by a trigger, or the year of
+first_published_at; the content note under it); in the middle StoryMiddleColumn (Shared by the
+writer, StoryWorldLinks, or a classic's About this edition, then the one advert in StoryAdSlot,
+centred in a 360 px box); on the right StorySideColumn (the writer's card);
 the Report link is Lane C's shared
 <ReportButton itemType="story"> → report_item('story', id), S1-E10-01)
 ```
