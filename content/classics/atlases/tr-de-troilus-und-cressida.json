@@ -1,0 +1,456 @@
+{
+  "id": "tr-de-troilus-und-cressida",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Troilus",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein trojanischer Prinz, jüngster Sohn des Königs Priamus",
+        "personality": "Glühend, idealistisch und arglos in der Liebe.",
+        "arc": "Er gewinnt Cressida für eine einzige Nacht, verliert sie an die Griechen, sieht, wie sie sich Diomedes hingibt, und wütet auf dem Schlachtfeld."
+      }
+    },
+    {
+      "name": "Cressida",
+      "speaker": [
+        "Cressida",
+        "Crzssida"
+      ],
+      "role": "deuteragonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine Trojanerin, Tochter des Priesters Kalchas",
+        "personality": "Witzig, zurückhaltend und nüchtern im Blick auf die Männer.",
+        "backstory": "Ihr Vater ist zu den Griechen übergelaufen.",
+        "key_lines": "\"Nichts weiß ein liebend Mädchen, bis sie weiß, / Allein das Unerreichte steh' im Preis\""
+      }
+    },
+    {
+      "name": "Pandarus",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Oheim der Cressida, Vermittler der Liebenden",
+        "personality": "Geschwätzig und derb; sein Name wurde im Englischen zum Wort für den Kuppler."
+      }
+    },
+    {
+      "name": "Thersites",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein missgestalteter, schmähsüchtiger Grieche",
+        "personality": "Schimpft auf alle und jeden.",
+        "key_lines": "\"Unzucht, Unzucht; lauter Krieg und Lüderlichkeit\""
+      }
+    },
+    {
+      "name": "Ulysses",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein griechischer Heerführer, berühmt für seine List",
+        "key_lines": "\"Tilg' Abstufung, verstimme diese Saite, / Und höre dann den Mißklang!\""
+      }
+    },
+    {
+      "name": "Achilles",
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Der größte griechische Krieger, schmollend in seinem Zelt",
+        "personality": "Stolz und untätig, bis Patroklus fällt."
+      }
+    },
+    {
+      "name": "Hektor",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Trojanischer Prinz und Held",
+        "personality": "Ehrenhaft und ritterlich."
+      }
+    },
+    {
+      "name": "Ajax",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein schwerfälliger griechischer Krieger, von Ulysses' Schmeichelei aufgeblasen"
+      }
+    },
+    {
+      "name": "Diomedes",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein griechischer Heerführer, der Cressida geleiten soll"
+      }
+    },
+    {
+      "name": "Agamemnon",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Oberanführer der Griechen"
+      }
+    },
+    {
+      "name": "Nestor",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein alter griechischer Heerführer"
+      }
+    },
+    {
+      "name": "Menelaus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von Sparta, Helenas Gemahl"
+      }
+    },
+    {
+      "name": "Patroklus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Gefährte des Achilles"
+      }
+    },
+    {
+      "name": "Äneas",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein trojanischer Heerführer"
+      }
+    },
+    {
+      "name": "Paris",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Trojanischer Prinz, der Helena entführte"
+      }
+    },
+    {
+      "name": "Helena",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Gemahlin des Menelaus, die mit Paris in Troja lebt",
+        "backstory": "Die Ursache des Krieges."
+      }
+    },
+    {
+      "name": "Priamus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von Troja"
+      }
+    },
+    {
+      "name": "Kassandra",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Tochter des Priamus, eine Seherin, der niemand glaubt"
+      }
+    },
+    {
+      "name": "Andromache",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Gemahlin des Hektor"
+      }
+    },
+    {
+      "name": "Kalchas",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein trojanischer Priester, der zu den Griechen übergegangen ist"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Troilus",
+      "to": "Cressida",
+      "kind": "loves"
+    },
+    {
+      "from": "Cressida",
+      "to": "Troilus",
+      "kind": "loves",
+      "note": "In ihrer einzigen gemeinsamen Nacht schwören sie einander ewige Treue."
+    },
+    {
+      "from": "Diomedes",
+      "to": "Cressida",
+      "kind": "custom",
+      "custom_label": "gewinnt",
+      "reverse_label": "gibt sich hin",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Pandarus",
+      "to": "Cressida",
+      "kind": "custom",
+      "custom_label": "Oheim von",
+      "reverse_label": "Nichte von"
+    },
+    {
+      "from": "Kalchas",
+      "to": "Cressida",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Priamus",
+      "to": "Troilus",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Priamus",
+      "to": "Hektor",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Priamus",
+      "to": "Paris",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Priamus",
+      "to": "Kassandra",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Troilus",
+      "to": "Hektor",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Troilus",
+      "to": "Paris",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Hektor",
+      "to": "Paris",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Hektor",
+      "to": "Kassandra",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Hektor",
+      "to": "Andromache",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Menelaus",
+      "to": "Helena",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Paris",
+      "to": "Helena",
+      "kind": "loves"
+    },
+    {
+      "from": "Agamemnon",
+      "to": "Menelaus",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Achilles",
+      "to": "Patroklus",
+      "kind": "loves",
+      "note": "Thersites verspottet ihr Verhältnis."
+    },
+    {
+      "from": "Hektor",
+      "to": "Ajax",
+      "kind": "cousin_of",
+      "cousin_degree": 1,
+      "note": "Ajax' Mutter ist die Schwester des Priamus, darum begegnen sie sich in Freundschaft."
+    },
+    {
+      "from": "Troilus",
+      "to": "Diomedes",
+      "kind": "enemy_of",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Achilles",
+      "to": "Hektor",
+      "kind": "killed",
+      "note": "Seine Myrmidonen erschlagen den unbewaffneten Hektor.",
+      "from_chapter": "Fünfter Aufzug, Neunte Szene"
+    },
+    {
+      "from": "Thersites",
+      "to": "Ajax",
+      "kind": "works_for"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Im siebten Jahr des Trojanischen Krieges werden der trojanische Prinz Troilus und Cressida ein Liebespaar, doch schon am nächsten Morgen wird sie an die Griechen ausgetauscht und gibt sich bald Diomedes hin. Um sie herum zanken, schmollen und intrigieren Homers Helden, und der Krieg schleppt sich ohne Ruhm dahin."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Troja",
+          "body": "Die belagerte Stadt, in der die Trojaner beraten, ob Helena den Krieg wert ist, und beschließen, sie zu behalten.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Das griechische Lager",
+          "body": "Vom Stolz gespalten: Achilles schmollt in seinem Zelt, und die Heerführer ersinnen Ränke, um ihn aufzustacheln.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Ärmelkrause und Handschuh",
+          "body": "Liebespfänder: Troilus' Ärmelkrause geht von Cressida an Diomedes, der sie in der Schlacht trägt.",
+          "tags": [
+            "Gegenstand"
+          ]
+        },
+        {
+          "title": "Hektors Herausforderung",
+          "body": "Ein Zweikampf zwischen Hektor und einem griechischen Helden, so eingefädelt, dass der schwerfällige Ajax gewählt wird.",
+          "tags": [
+            "Ereignis"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Wert",
+          "body": "\"Was hat wohl andern Wert, als wir es schätzen?\" fragt Troilus. Helena, Cressida und die Ehre werden geschätzt und gehandelt wie Waren."
+        },
+        {
+          "title": "Ordnung und Unordnung",
+          "body": "Ulysses' Rede über die Abstufung warnt, wie alles zerfällt, wenn der Rang missachtet wird."
+        },
+        {
+          "title": "Ernüchterung",
+          "body": "Liebe und Heldentum versagen beide; das Stück wurde Komödie, Tragödie und Historie genannt."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Schöpft aus Chaucers Troilus and Criseyde, George Chapmans Übersetzung von Homers Ilias und mittelalterlichen Trojaerzählungen. Um 1602 geschrieben; zuerst 1609 gedruckt. Die deutsche Übersetzung stammt von Wolf Graf Baudissin."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Prologus",
+      "title": "Der gewappnete Prolog",
+      "description": "Ein Prolog in Rüstung führt in das Geschehen ein: Der Krieg währt schon sieben Jahre."
+    },
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Troilus liebeskrank",
+      "description": "Troilus kann nicht kämpfen, weil er nur an Cressida denkt, und bittet Pandarus um Hilfe."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Cressida sieht die Helden",
+      "description": "Pandarus preist Troilus, während die Trojaner vorüberziehen; allein gesteht Cressida, dass sie ihn liebt, hält sich aber zurück."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Die Abstufung",
+      "description": "Ulysses schreibt das Scheitern der Griechen der Unordnung und Achilles' Stolz zu; Hektors Herausforderung trifft ein."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Helena behalten?",
+      "description": "Die Trojaner beraten, ob sie Helena zurückgeben sollen; Hektor spricht für die Vernunft und willigt dann ein, um der Ehre willen weiterzukämpfen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Die Nacht der Liebenden",
+      "description": "Pandarus führt die Liebenden zusammen; sie schwören einander ewige Treue."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Der Austausch beschlossen",
+      "description": "Kalchas bittet die Griechen, einen trojanischen Gefangenen gegen seine Tochter auszutauschen. Ulysses bearbeitet Achilles' Stolz."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Der Morgen danach",
+      "description": "Die Nachricht kommt, dass Cressida zu den Griechen muss."
+    },
+    {
+      "chapter": "Vierter Aufzug, Vierte Szene",
+      "title": "Abschied",
+      "description": "Die Liebenden tauschen Ärmelkrause und Handschuh und schwören einander Treue; Diomedes führt sie fort."
+    },
+    {
+      "chapter": "Vierter Aufzug, Fünfte Szene",
+      "title": "Hektor und Ajax",
+      "description": "Cressida wird von den griechischen Feldherren geküsst. Hektor und Ajax kämpfen und umarmen sich dann als Vettern."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Cressida und Diomedes",
+      "description": "Mit Ulysses sieht Troilus zu, wie Cressida Diomedes seine Ärmelkrause gibt; Thersites verspottet alles."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Dritte Szene",
+      "title": "Hektor rüstet sich",
+      "description": "Andromache und Kassandra flehen Hektor an, nicht zu kämpfen; er zieht dennoch hinaus."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Neunte Szene",
+      "title": "Hektors Tod",
+      "description": "Achilles' Myrmidonen umringen und töten den unbewaffneten Hektor; Achilles schleift seinen Leichnam."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Elfte Szene",
+      "title": "Pandarus' Abschied",
+      "description": "Troilus schwört Rache für Hektor und stößt Pandarus fort, der das Stück mit einem bitteren Epilog beschließt."
+    }
+  ],
+  "title": "Troilus und Cressida",
+  "author": "William Shakespeare"
+}

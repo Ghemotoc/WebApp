@@ -321,6 +321,13 @@
       "readFromHere": "Read from here",
       "readFromHereLabel": "Read from here: {{title}}",
       "anotherPassage": "Another passage",
+      "writingNow_one": "{{count}} person writing right now",
+      "writingNow_few": "{{count}} people writing right now",
+      "writingNow_other": "{{count}} people writing right now",
+      "guessButton": "Which story is this?",
+      "guessHeading": "Which story is this?",
+      "guessRight": "Right: it is <b>{{title}}</b> by {{author}}.",
+      "guessWrong": "Not this one. It is <b>{{title}}</b> by {{author}}.",
       "sketch": {
         "prose": "Prose",
         "poem": "Poem",

@@ -4555,3 +4555,41 @@
 {"id": "classic-18-the-yellow-wallpaper", "author": "Charlotte Perkins Gilman", "title": "The Yellow Wallpaper", "genres": ["short_stories"], "tags": ["madness", "women's lives", "marriage", "19th century"]}
 {"id": "classic-20-goblin-market", "author": "Christina Rossetti", "title": "Goblin Market", "genres": ["narrative_poetry"], "tags": ["desire", "family", "the supernatural", "19th century"]}
 {"id": "classic-19-the-rime-of-the-ancient-mariner", "author": "Samuel Taylor Coleridge", "title": "The Rime of the Ancient Mariner", "genres": ["narrative_poetry"], "tags": ["the sea", "guilt", "the supernatural", "18th century"]}
+{"id": "tr-de-koenig-johann", "author": "William Shakespeare", "title": "König Johann", "genres": ["plays", "historical_fiction"], "tags": ["power", "war", "politics", "history", "17th century"]}
+{"id": "tr-de-koenig-richard-ii", "author": "William Shakespeare", "title": "König Richard II.", "genres": ["plays", "historical_fiction"], "tags": ["power", "exile", "politics", "history", "16th century"]}
+{"id": "tr-de-koenig-heinrich-iv-erster-teil", "author": "William Shakespeare", "title": "König Heinrich IV. Erster Teil", "genres": ["plays", "historical_fiction"], "tags": ["family", "honour", "war", "friendship", "16th century"]}
+{"id": "tr-de-koenig-heinrich-iv-zweiter-teil", "author": "William Shakespeare", "title": "König Heinrich IV. Zweiter Teil", "genres": ["plays", "historical_fiction"], "tags": ["old age", "power", "friendship", "honour", "16th century"]}
+{"id": "tr-de-koenig-heinrich-v", "author": "William Shakespeare", "title": "König Heinrich V.", "genres": ["plays", "historical_fiction"], "tags": ["war", "national identity", "heroes", "history", "16th century"]}
+{"id": "tr-de-koenig-heinrich-vi-erster-teil", "author": "William Shakespeare", "title": "König Heinrich VI. Erster Teil", "genres": ["plays", "historical_fiction"], "tags": ["war", "power", "history", "national identity", "17th century"]}
+{"id": "tr-de-koenig-heinrich-vi-zweiter-teil", "author": "William Shakespeare", "title": "König Heinrich VI. Zweiter Teil", "genres": ["plays", "historical_fiction"], "tags": ["power", "ambition", "politics", "revolution", "16th century"]}
+{"id": "tr-de-koenig-heinrich-vi-dritter-teil", "author": "William Shakespeare", "title": "König Heinrich VI. Dritter Teil", "genres": ["plays", "historical_fiction"], "tags": ["war", "power", "family", "revenge", "16th century"]}
+{"id": "tr-de-koenig-richard-iii", "author": "William Shakespeare", "title": "König Richard III.", "genres": ["plays", "historical_fiction"], "tags": ["ambition", "power", "guilt", "betrayal", "16th century"]}
+{"id": "tr-de-koenig-heinrich-viii", "author": "William Shakespeare", "title": "König Heinrich VIII.", "genres": ["plays", "historical_fiction"], "tags": ["power", "marriage", "faith", "history", "17th century"]}
+{"id": "tr-de-die-komoedie-der-irrungen", "author": "William Shakespeare", "title": "Die Komödie der Irrungen", "genres": ["plays"], "tags": ["family", "humour", "journey", "17th century"]}
+{"id": "tr-de-der-widerspenstigen-zaehmung", "author": "William Shakespeare", "title": "Der Widerspenstigen Zähmung", "genres": ["plays", "romantic_comedy"], "tags": ["marriage", "women's lives", "humour", "wealth", "17th century"]}
+{"id": "tr-de-die-beiden-veroneser", "author": "William Shakespeare", "title": "Die beiden Veroneser", "genres": ["plays", "romantic_comedy"], "tags": ["friendship", "love", "betrayal", "humour", "17th century"]}
+{"id": "tr-de-liebes-leid-und-lust", "author": "William Shakespeare", "title": "Liebes Leid und Lust", "genres": ["plays", "romantic_comedy"], "tags": ["love", "education", "humour", "youth", "16th century"]}
+{"id": "tr-de-ein-sommernachtstraum", "author": "William Shakespeare", "title": "Ein Sommernachtstraum", "genres": ["plays", "romantic_comedy"], "tags": ["love", "magic", "humour", "16th century"]}
+{"id": "tr-de-der-kaufmann-von-venedig", "author": "William Shakespeare", "title": "Der Kaufmann von Venedig", "genres": ["plays"], "tags": ["justice", "wealth", "love", "16th century"]}
+{"id": "tr-de-die-lustigen-weiber-von-windsor", "author": "William Shakespeare", "title": "Die lustigen Weiber von Windsor", "genres": ["plays"], "tags": ["marriage", "jealousy", "humour", "women's lives", "17th century"]}
+{"id": "tr-de-viel-laermen-um-nichts", "author": "William Shakespeare", "title": "Viel Lärmen um nichts", "genres": ["plays", "romantic_comedy"], "tags": ["love", "betrayal", "humour", "16th century"]}
+{"id": "tr-de-wie-es-euch-gefaellt", "author": "William Shakespeare", "title": "Wie es euch gefällt", "genres": ["plays", "romantic_comedy"], "tags": ["love", "exile", "nature", "humour", "17th century"]}
+{"id": "tr-de-was-ihr-wollt", "author": "William Shakespeare", "title": "Was ihr wollt", "genres": ["plays", "romantic_comedy"], "tags": ["love", "humour", "17th century"]}
+{"id": "tr-de-troilus-und-cressida", "author": "William Shakespeare", "title": "Troilus und Cressida", "genres": ["plays"], "tags": ["war", "love", "betrayal", "17th century"]}
+{"id": "tr-de-ende-gut-alles-gut", "author": "William Shakespeare", "title": "Ende gut, alles gut", "genres": ["plays"], "tags": ["love", "marriage", "social class", "women's lives", "17th century"]}
+{"id": "tr-de-mass-fuer-mass", "author": "William Shakespeare", "title": "Maß für Maß", "genres": ["plays"], "tags": ["justice", "morality", "power", "faith", "17th century"]}
+{"id": "tr-de-perikles-fuerst-von-tyrus", "author": "William Shakespeare", "title": "Perikles, Fürst von Tyrus", "genres": ["plays"], "tags": ["family", "journey", "the sea", "adventure", "17th century"]}
+{"id": "tr-de-cymbeline", "author": "William Shakespeare", "title": "Cymbeline", "genres": ["plays"], "tags": ["love", "jealousy", "family", "journey", "17th century"]}
+{"id": "tr-de-das-wintermaerchen", "author": "William Shakespeare", "title": "Das Wintermärchen", "genres": ["plays"], "tags": ["jealousy", "family", "time", "seasons", "17th century"]}
+{"id": "tr-de-der-sturm", "author": "William Shakespeare", "title": "Der Sturm", "genres": ["plays"], "tags": ["magic", "power", "revenge", "17th century"]}
+{"id": "tr-de-die-beiden-edlen-vettern", "author": "William Shakespeare", "title": "Die beiden edlen Vettern", "genres": ["plays"], "tags": ["friendship", "love", "honour", "17th century"]}
+{"id": "tr-de-titus-andronicus", "author": "William Shakespeare", "title": "Titus Andronicus", "genres": ["plays"], "tags": ["revenge", "family", "war", "16th century"]}
+{"id": "tr-de-romeo-und-julia", "author": "William Shakespeare", "title": "Romeo und Julia", "genres": ["plays"], "tags": ["love", "family", "death", "youth", "16th century"]}
+{"id": "tr-de-julius-caesar", "author": "William Shakespeare", "title": "Julius Cäsar", "genres": ["plays"], "tags": ["power", "betrayal", "politics", "17th century"]}
+{"id": "tr-de-hamlet-prinz-von-daenemark", "author": "William Shakespeare", "title": "Hamlet, Prinz von Dänemark", "genres": ["plays"], "tags": ["revenge", "madness", "death", "family", "17th century"]}
+{"id": "tr-de-othello", "author": "William Shakespeare", "title": "Othello", "genres": ["plays"], "tags": ["jealousy", "betrayal", "love", "17th century"]}
+{"id": "tr-de-koenig-lear", "author": "William Shakespeare", "title": "König Lear", "genres": ["plays"], "tags": ["power", "family", "madness", "old age", "17th century"]}
+{"id": "tr-de-macbeth", "author": "William Shakespeare", "title": "Macbeth", "genres": ["plays"], "tags": ["ambition", "power", "guilt", "the supernatural", "17th century"]}
+{"id": "tr-de-antonius-und-cleopatra", "author": "William Shakespeare", "title": "Antonius und Cleopatra", "genres": ["plays"], "tags": ["love", "power", "politics", "17th century"]}
+{"id": "tr-de-coriolanus", "author": "William Shakespeare", "title": "Coriolanus", "genres": ["plays"], "tags": ["honour", "politics", "war", "17th century"]}
+{"id": "tr-de-timon-von-athen", "author": "William Shakespeare", "title": "Timon von Athen", "genres": ["plays"], "tags": ["wealth", "friendship", "betrayal", "17th century"]}

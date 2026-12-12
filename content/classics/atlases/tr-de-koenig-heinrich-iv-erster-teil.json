@@ -1,0 +1,475 @@
+{
+  "id": "tr-de-koenig-heinrich-iv-erster-teil",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Prinz Heinrich",
+      "speaker": [
+        "Prinz Heinrich"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Heinrich, Prinz von Wales; Heinz",
+        "occupation": "Ältester Sohn und Erbe des Königs",
+        "personality": "Klug, verspielt und berechnend; er verbringt seine Tage in Schenken, plant aber, die Welt zu überraschen.",
+        "arc": "Vom Müßiggänger der Schenke zum Krieger, der Percy bei Shrewsbury tötet.",
+        "key_lines": "\"Ich kenn' euch all' und unterstütz' ein Weilchen / Das wilde Wesen eures Müßiggangs.\""
+      }
+    },
+    {
+      "name": "Sir John Falstaff",
+      "speaker": [
+        "Falstaff"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein dicker, alternder Ritter, Dieb und König der Schenke",
+        "personality": "Witzig, prahlerisch, feige, wenn es ihm passt, unerschöpflich erfinderisch und voller Leben.",
+        "key_lines": "\"Das bessere Teil der Tapferkeit ist Vorsicht\"; \"Was ist Ehre? Ein Wort.\""
+      }
+    },
+    {
+      "name": "Heinrich Percy, genannt Heißsporn",
+      "speaker": [
+        "Percy"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Heißsporn",
+        "occupation": "Sohn des Grafen von Northumberland",
+        "personality": "Tapfer, hitzköpfig, ungeduldig und besessen von der Ehre; Prinz Heinrichs Gegenstück.",
+        "key_lines": "\"aus der Nessel Gefahr pflücken wir die Blume Sicherheit\""
+      }
+    },
+    {
+      "name": "König Heinrich IV.",
+      "speaker": [
+        "König Heinrich"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Heinrich Bolingbroke",
+        "occupation": "König von England",
+        "backstory": "Nahm Richard II. die Krone; geplagt von Schuld und Aufruhr."
+      }
+    },
+    {
+      "name": "Poins",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Prinz Heinrichs Kumpan in der Schenke"
+      }
+    },
+    {
+      "name": "Der Graf von Worcester",
+      "speaker": [
+        "Worcester"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Percys Oheim und Ränkeschmied des Aufstands"
+      }
+    },
+    {
+      "name": "Der Graf von Northumberland",
+      "speaker": [
+        "Northumberland"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Percys Vater",
+        "backstory": "Bleibt Shrewsbury fern, angeblich krank."
+      }
+    },
+    {
+      "name": "Owen Glendower",
+      "speaker": [
+        "Glendower"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Walisischer Anführer, der sich Zauberkräfte zuschreibt"
+      }
+    },
+    {
+      "name": "Edmund Mortimer",
+      "speaker": [
+        "Mortimer"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Graf von March, Glendowers Schwiegersohn",
+        "backstory": "Von Richard II. zum Erben bestimmt."
+      }
+    },
+    {
+      "name": "Der Graf von Douglas",
+      "speaker": [
+        "Douglas"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein wilder schottischer Krieger"
+      }
+    },
+    {
+      "name": "Lady Percy",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Käthchen",
+        "occupation": "Percys Gemahlin, Mortimers Schwester"
+      }
+    },
+    {
+      "name": "Frau Hurtig",
+      "speaker": [
+        "Wirtin"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Wirtin der Schenke zum wilden Schweinskopf in Eastcheap"
+      }
+    },
+    {
+      "name": "Bardolph",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Einer von Falstaffs Gefolgsleuten, berühmt für seine rote Nase"
+      }
+    },
+    {
+      "name": "Peto",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Einer von Falstaffs Gefolgsleuten"
+      }
+    },
+    {
+      "name": "Gadshill",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Dieb, der den Raub vorbereitet"
+      }
+    },
+    {
+      "name": "Prinz Johann von Lancaster",
+      "speaker": [
+        "Prinz Johann"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Jüngerer Sohn des Königs"
+      }
+    },
+    {
+      "name": "Sir Walter Blunt",
+      "speaker": [
+        "Blunt"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein treuer Ritter",
+        "backstory": "Fällt bei Shrewsbury, als König verkleidet."
+      }
+    },
+    {
+      "name": "Sir Richard Vernon",
+      "speaker": [
+        "Vernon"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein aufständischer Ritter"
+      }
+    },
+    {
+      "name": "Franz",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Küfer und Aufwärter in der Schenke"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "König Heinrich IV.",
+      "to": "Prinz Heinrich",
+      "kind": "parent_of",
+      "note": "Der König verzweifelt am wilden Leben seines Sohnes."
+    },
+    {
+      "from": "König Heinrich IV.",
+      "to": "Prinz Johann von Lancaster",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Prinz Heinrich",
+      "to": "Prinz Johann von Lancaster",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Prinz Heinrich",
+      "to": "Sir John Falstaff",
+      "kind": "friend_of",
+      "note": "Eine Freundschaft der Späße, und einer Abrechnung, die noch aussteht."
+    },
+    {
+      "from": "Prinz Heinrich",
+      "to": "Poins",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Der Graf von Northumberland",
+      "to": "Heinrich Percy, genannt Heißsporn",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Der Graf von Northumberland",
+      "to": "Der Graf von Worcester",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Heinrich Percy, genannt Heißsporn",
+      "to": "Lady Percy",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Lady Percy",
+      "to": "Edmund Mortimer",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Owen Glendower",
+      "to": "Edmund Mortimer",
+      "kind": "custom",
+      "custom_label": "Schwiegervater von",
+      "reverse_label": "Schwiegersohn von"
+    },
+    {
+      "from": "Heinrich Percy, genannt Heißsporn",
+      "to": "Prinz Heinrich",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Heinrich Percy, genannt Heißsporn",
+      "to": "König Heinrich IV.",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Heinrich Percy, genannt Heißsporn",
+      "to": "Owen Glendower",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Heinrich Percy, genannt Heißsporn",
+      "to": "Der Graf von Douglas",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Bardolph",
+      "to": "Sir John Falstaff",
+      "kind": "works_for"
+    },
+    {
+      "from": "Peto",
+      "to": "Sir John Falstaff",
+      "kind": "works_for"
+    },
+    {
+      "from": "Der Graf von Douglas",
+      "to": "Sir Walter Blunt",
+      "kind": "killed",
+      "from_chapter": "Fünfter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Prinz Heinrich",
+      "to": "Heinrich Percy, genannt Heißsporn",
+      "kind": "killed",
+      "from_chapter": "Fünfter Aufzug, Vierte Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es im Stück geht",
+          "body": "König Heinrich IV. steht einem Aufstand gegenüber, den der feurige junge Percy anführt, während sein eigener Erbe, Prinz Heinrich, seine Zeit in Schenken mit dem großen komischen Schelm Falstaff vertut. In der Schlacht bei Shrewsbury bewährt sich der Prinz und tötet Percy."
+        }
+      ]
+    },
+    {
+      "preset": "history",
+      "entries": [
+        {
+          "title": "Die wirklichen Ereignisse",
+          "body": "Umfasst 1402 bis 1403: den Aufstand der Familie Percy gegen Heinrich IV. und die Schlacht bei Shrewsbury (21. Juli 1403). Shakespeare macht Percy so alt wie den Prinzen; der wirkliche Heißsporn war älter als der König.",
+          "tags": [
+            "Geschichte"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Die Schenke zum wilden Schweinskopf, Eastcheap",
+          "body": "Falstaffs Londoner Schenke, geführt von Frau Hurtig, in der die Spielszenen stattfinden.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Gadshill",
+          "body": "Wo Falstaff Reisende beraubt und Prinz Heinrich und Poins, verkleidet, Falstaff berauben.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Shrewsbury",
+          "body": "Das entscheidende Schlachtfeld.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Landkarte",
+          "body": "Die Aufständischen teilen England auf einer Karte auf, ehe sie es gewonnen haben.",
+          "tags": [
+            "Gegenstand"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Ehre",
+          "body": "Percy lebt für sie; Falstaff nennt sie \"Luft\"; der Prinz lernt, wie man sie gewinnt."
+        },
+        {
+          "title": "Väter und Söhne",
+          "body": "Heinrich und sein Sohn, Northumberland und Percy, und Falstaff als falscher Vater."
+        },
+        {
+          "title": "Schauspiel und Königtum",
+          "body": "In der Schenke spielen der Prinz und Falstaff abwechselnd den König."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Beruht auf Holinsheds Chronik, Samuel Daniels Gedicht über die Bürgerkriege und dem anonymen Stück The Famous Victories of Henry V. Um 1596 bis 1597 entstanden, 1598 zuerst gedruckt. Die deutsche Übersetzung stammt von August Wilhelm Schlegel."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Nachricht vom Aufruhr",
+      "from_chapter": "",
+      "description": "Der König wünscht, sein Sohn gliche mehr Percy, der sich geweigert hat, seine Gefangenen auszuliefern.",
+      "date": "1402"
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Das Versprechen des Prinzen",
+      "description": "Der Prinz willigt in Poins' Streich gegen Falstaff ein und verrät dann den Zuschauern, dass er eines Tages sein wildes Wesen abwerfen will."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Die Percys wenden sich ab",
+      "description": "Percy streitet mit dem König um Mortimer; Worcester beginnt, den Aufstand zu planen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Der Raub bei Gadshill",
+      "description": "Falstaff und seine Leute berauben Reisende; der Prinz und Poins, verkleidet, berauben wiederum sie."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Percy und Käthchen",
+      "description": "Percy weigert sich, seiner Frau seine Pläne zu verraten, und zieht in den Krieg."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Vierte Szene",
+      "title": "Das Spiel in der Schenke",
+      "description": "Falstaffs Lügenmärchen über den Raub fliegen auf. Er und der Prinz spielen abwechselnd den König. Der Prinz sagt, er werde Falstaff verbannen: \"Das tu' ich, das will ich.\""
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Die Teilung der Karte",
+      "description": "Die Aufständischen wollen England aufteilen; Percy spottet über Glendowers Zauberei."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Der Prinz und sein Vater",
+      "description": "Der Prinz verspricht dem König, sich an Percys Haupt zu bewähren."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Northumberland bleibt fern",
+      "description": "Die Aufständischen erfahren, dass Northumberland krank und Glendower verspätet ist; Percy beschließt dennoch zu kämpfen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Falstaffs zerlumpte Soldaten",
+      "description": "Falstaff gibt zu, dass er Geld genommen hat, um tüchtige Männer freizulassen, und Bettler ausgehoben hat."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Was ist Ehre?",
+      "description": "Der König bietet Begnadigung an, die Worcester vor Percy verheimlicht. Falstaff befindet, Ehre sei nur ein Wort."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Dritte Szene",
+      "title": "Blunt stirbt als König",
+      "description": "Douglas tötet Blunt, der als König gekleidet ist."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Vierte Szene",
+      "title": "Der Prinz tötet Percy",
+      "description": "Der Prinz rettet seinen Vater vor Douglas und tötet Percy im Zweikampf. Falstaff, der sich tot gestellt hat, beansprucht den Sieg für sich.",
+      "date": "21. Juli 1403"
+    },
+    {
+      "chapter": "Fünfter Aufzug, Fünfte Szene",
+      "title": "Sieg bei Shrewsbury",
+      "description": "Worcester und Vernon werden hingerichtet. Der König teilt seine Truppen, um mit den übrigen Aufständischen fertig zu werden."
+    }
+  ],
+  "title": "König Heinrich IV. Erster Teil",
+  "author": "William Shakespeare"
+}

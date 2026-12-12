@@ -55,9 +55,9 @@
     "textareaLabel": "Comment",
     "searchLabel": "Search stories",
     "searchPlaceholder": "Search stories, writers and tags",
-    "tooltipLabel": "Year of birth",
-    "tooltipButton": "Why we ask for your year of birth",
-    "tooltipText": "We ask for the year, and sometimes the month, to pick the right safety settings."
+    "tooltipLabel": "Date of birth",
+    "tooltipButton": "Why the date of birth is asked",
+    "tooltipText": "Ratings use it to show stories for the age. Nobody else sees it."
   },
   "pills": {
     "plum": "Fiction",

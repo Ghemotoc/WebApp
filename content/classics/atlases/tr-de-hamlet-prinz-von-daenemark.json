@@ -1,0 +1,598 @@
+{
+  "id": "tr-de-hamlet-prinz-von-daenemark",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Hamlet",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Prinz von Dänemark",
+        "occupation": "Prinz; Student an der Universität Wittenberg",
+        "origin": "Helsingör, Dänemark",
+        "personality": "Klug, bitter witzig und schlagfertig, aber voller Zweifel und eher ein Denker als ein Täter. Zu Beginn des Stücks in tiefer Trauer.",
+        "wants": "Zuerst um seinen Vater trauern und einem Hof entkommen, der viel zu schnell zur Tagesordnung übergegangen ist. Dann die Wahrheit über den Tod seines Vaters herausfinden.",
+        "backstory": "Sein Vater, König Hamlet, starb zwei Monate vor Beginn des Stücks ganz plötzlich. Sein Onkel Claudius bestieg den Thron und heiratete binnen eines Monats seine Mutter.",
+        "key_lines": "\"Sein oder Nichtsein, das ist hier die Frage\"; \"Schwachheit, dein Nam' ist Weib!\"; \"Das Schauspiel sei die Schlinge, / In die den König sein Gewissen bringe!\""
+      }
+    },
+    {
+      "name": "Claudius",
+      "speaker": [
+        "König"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Der König",
+        "occupation": "König von Dänemark",
+        "origin": "Dänemark",
+        "personality": "Ein glatter, fähiger Politiker, der öffentlich gut redet und im Stillen Ränke schmiedet.",
+        "wants": "Die Krone und die Königin behalten, die er gerade gewonnen hat, und seinen Hof ruhig halten.",
+        "backstory": "Bruder des verstorbenen Königs Hamlet. Nach dem Tod seines Bruders wurde er König und heiratete dessen Witwe Gertrude.",
+        "key_lines": "\"Die Worte fliegen auf, der Sinn hat keine Schwingen: / Wort ohne Sinn kann nicht zum Himmel dringen.\""
+      }
+    },
+    {
+      "name": "Gertrude",
+      "speaker": [
+        "Königin"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Die Königin",
+        "occupation": "Königin von Dänemark",
+        "origin": "Dänemark",
+        "personality": "Warmherzig zu ihrem Sohn und auf Frieden in der Familie bedacht; sie merkt nur langsam, was um sie herum geschieht.",
+        "backstory": "Witwe König Hamlets und Mutter des Prinzen Hamlet. Kurz nach dem Tod ihres Mannes heiratete sie dessen Bruder Claudius.",
+        "key_lines": "\"Die Dame, wie mich dünkt, gelobt zu viel.\""
+      }
+    },
+    {
+      "name": "Der Geist von Hamlets Vater",
+      "speaker": [
+        "Geist"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Der Geist; der verstorbene König Hamlet",
+        "life_status": "Schon vor Beginn des Stücks tot",
+        "origin": "Dänemark",
+        "appearance": "Geht nachts in voller Rüstung auf der Terrasse um, so wie er im Leben aussah.",
+        "backstory": "Der frühere König von Dänemark, der einst den alten Fortinbras von Norwegen im Zweikampf besiegte.",
+        "key_lines": "\"Gedenke mein!\""
+      }
+    },
+    {
+      "name": "Polonius",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Oberkämmerer, der erste Ratgeber des Königs",
+        "origin": "Dänemark",
+        "personality": "Redselig, verliebt in gute Ratschläge und in seine eigene Klugheit, und stets bereit, für den König zu spionieren.",
+        "backstory": "Vater von Laertes und Ophelia.",
+        "key_lines": "\"Kein Borger sei und auch Verleiher nicht\"; \"Dies über alles: sei dir selber treu\""
+      }
+    },
+    {
+      "name": "Ophelia",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine junge Adlige am Hof",
+        "origin": "Dänemark",
+        "personality": "Sanft und ihrem Vater und Bruder gehorsam.",
+        "backstory": "Tochter des Polonius und Schwester des Laertes. Hamlet hat vor Beginn des Stücks um sie geworben.",
+        "key_lines": "\"welch ein edler Geist ist hier zerstört!\"; \"Rosmarin, das ist für die Treue.\""
+      }
+    },
+    {
+      "name": "Laertes",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein junger Edelmann, der in Paris lebt",
+        "origin": "Dänemark",
+        "personality": "Hitzköpfig, stolz und rasch beim Handeln; in vielem Hamlets Gegenstück.",
+        "backstory": "Sohn des Polonius und Bruder der Ophelia. Er kam zur Krönung nach Hause und möchte nach Frankreich zurück."
+      }
+    },
+    {
+      "name": "Horatio",
+      "role": "deuteragonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Gelehrter, Hamlets Studienfreund aus Wittenberg",
+        "origin": "Dänemark",
+        "personality": "Ruhig, treu und besonnen; der einzige Mensch, dem Hamlet ganz vertraut.",
+        "key_lines": "\"Da bricht ein edles Herz. – Gute Nacht, mein Fürst! / Und Engelscharen singen dich zur Ruh'!\""
+      }
+    },
+    {
+      "name": "Rosenkranz",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Hofmann",
+        "backstory": "Ein alter Schulfreund Hamlets, vom König und der Königin herbeigerufen."
+      }
+    },
+    {
+      "name": "Güldenstern",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Hofmann",
+        "backstory": "Ein alter Schulfreund Hamlets, vom König und der Königin herbeigerufen; immer an der Seite von Rosenkranz."
+      }
+    },
+    {
+      "name": "Fortinbras",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Prinz von Norwegen",
+        "occupation": "Prinz von Norwegen an der Spitze eines Heeres",
+        "origin": "Norwegen",
+        "backstory": "Sohn des alten Königs Fortinbras, der im Zweikampf mit König Hamlet Land verlor. Wie Hamlet ist er ein Sohn, der einen toten Vater zu rächen hat."
+      }
+    },
+    {
+      "name": "Marcellus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Offizier der Wache",
+        "key_lines": "\"Etwas ist faul im Staate Dänemarks.\""
+      }
+    },
+    {
+      "name": "Bernardo",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Offizier der Wache"
+      }
+    },
+    {
+      "name": "Francisco",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Soldat auf Wache"
+      }
+    },
+    {
+      "name": "Reinhold",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Diener des Polonius"
+      }
+    },
+    {
+      "name": "Osrick",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein junger Hofmann mit gezierten Manieren"
+      }
+    },
+    {
+      "name": "Voltimand",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Hofmann, als Gesandter nach Norwegen geschickt"
+      }
+    },
+    {
+      "name": "Cornelius",
+      "speaker": [
+        "Cornelius und Voltimand"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Hofmann, als Gesandter nach Norwegen geschickt"
+      }
+    },
+    {
+      "name": "Erster Schauspieler",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Anführer einer Truppe reisender Schauspieler"
+      }
+    },
+    {
+      "name": "Erster Totengräber",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Der Totengräber",
+        "occupation": "Totengräber",
+        "personality": "Scharfsinnig und voller Rätsel; Hamlet im Wortspiel ebenbürtig."
+      }
+    },
+    {
+      "name": "Yorick",
+      "role": "mentioned",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Der Narr des alten Königs",
+        "life_status": "Seit vielen Jahren tot",
+        "key_lines": "\"Ach, armer Yorick! – Ich kannte ihn, Horatio\""
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Der Geist von Hamlets Vater",
+      "to": "Hamlet",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Gertrude",
+      "to": "Hamlet",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Der Geist von Hamlets Vater",
+      "to": "Gertrude",
+      "kind": "partner_of",
+      "note": "Verheiratet bis zu seinem Tod; sie ist nun seine Witwe."
+    },
+    {
+      "from": "Claudius",
+      "to": "Gertrude",
+      "kind": "partner_of",
+      "note": "Kaum einen Monat nach dem Tod ihres ersten Mannes geheiratet."
+    },
+    {
+      "from": "Claudius",
+      "to": "Der Geist von Hamlets Vater",
+      "kind": "sibling_of",
+      "note": "Brüder."
+    },
+    {
+      "from": "Claudius",
+      "to": "Hamlet",
+      "kind": "custom",
+      "custom_label": "Onkel und Stiefvater von",
+      "reverse_label": "Neffe und Stiefsohn von"
+    },
+    {
+      "from": "Polonius",
+      "to": "Laertes",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Polonius",
+      "to": "Ophelia",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Laertes",
+      "to": "Ophelia",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Hamlet",
+      "to": "Ophelia",
+      "kind": "loves",
+      "note": "Er hat mit Geschenken und Briefen um sie geworben; Vater und Bruder raten ihr, sich fernzuhalten."
+    },
+    {
+      "from": "Horatio",
+      "to": "Hamlet",
+      "kind": "friend_of",
+      "note": "Studienfreund und Hamlets einziger wahrer Vertrauter."
+    },
+    {
+      "from": "Rosenkranz",
+      "to": "Hamlet",
+      "kind": "friend_of",
+      "note": "Alte Schulfreunde, nun vom König geschickt, um ihn auszuspionieren."
+    },
+    {
+      "from": "Güldenstern",
+      "to": "Hamlet",
+      "kind": "friend_of",
+      "note": "Alte Schulfreunde, nun vom König geschickt, um ihn auszuspionieren."
+    },
+    {
+      "from": "Rosenkranz",
+      "to": "Claudius",
+      "kind": "works_for"
+    },
+    {
+      "from": "Güldenstern",
+      "to": "Claudius",
+      "kind": "works_for"
+    },
+    {
+      "from": "Polonius",
+      "to": "Claudius",
+      "kind": "works_for",
+      "note": "Oberkämmerer und erster Ratgeber."
+    },
+    {
+      "from": "Reinhold",
+      "to": "Polonius",
+      "kind": "works_for"
+    },
+    {
+      "from": "Osrick",
+      "to": "Claudius",
+      "kind": "works_for"
+    },
+    {
+      "from": "Voltimand",
+      "to": "Claudius",
+      "kind": "works_for"
+    },
+    {
+      "from": "Cornelius",
+      "to": "Claudius",
+      "kind": "works_for"
+    },
+    {
+      "from": "Marcellus",
+      "to": "Horatio",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Claudius",
+      "to": "Der Geist von Hamlets Vater",
+      "kind": "killed",
+      "note": "Goss ihm im Garten Gift ins Ohr, während er schlief, wie der Geist Hamlet erzählt.",
+      "from_chapter": "Erster Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Hamlet",
+      "to": "Claudius",
+      "kind": "enemy_of",
+      "note": "Hat geschworen, den Mord an seinem Vater zu rächen.",
+      "from_chapter": "Erster Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Hamlet",
+      "to": "Polonius",
+      "kind": "killed",
+      "note": "Durch einen Vorhang im Zimmer der Königin erstochen, weil Hamlet ihn für den König hielt.",
+      "from_chapter": "Dritter Aufzug, Vierte Szene"
+    },
+    {
+      "from": "Laertes",
+      "to": "Hamlet",
+      "kind": "enemy_of",
+      "note": "Will Rache für den Tod seines Vaters.",
+      "from_chapter": "Vierter Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Hamlet",
+      "to": "Rosenkranz",
+      "kind": "custom",
+      "custom_label": "schickte in den Tod",
+      "reverse_label": "in den Tod geschickt von",
+      "note": "Hamlet schreibt den Brief des Königs um, sodass die Überbringer in England hingerichtet werden.",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Hamlet",
+      "to": "Güldenstern",
+      "kind": "custom",
+      "custom_label": "schickte in den Tod",
+      "reverse_label": "in den Tod geschickt von",
+      "note": "Hamlet schreibt den Brief des Königs um, sodass die Überbringer in England hingerichtet werden.",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Laertes",
+      "to": "Hamlet",
+      "kind": "killed",
+      "note": "Mit einem vergifteten, ungestumpften Degen beim Fechtkampf.",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Hamlet",
+      "to": "Laertes",
+      "kind": "killed",
+      "note": "Mit demselben vergifteten Degen, im Handgemenge vertauscht.",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Hamlet",
+      "to": "Claudius",
+      "kind": "killed",
+      "note": "Mit dem vergifteten Degen und dem vergifteten Wein.",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Claudius",
+      "to": "Gertrude",
+      "kind": "killed",
+      "note": "Sie trinkt aus dem vergifteten Becher, den er für Hamlet bestimmt hatte.",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Ein junger Prinz kommt zur Beerdigung seines Vaters nach Hause und findet seinen Onkel auf dem Thron und mit seiner Mutter verheiratet. Als ihm der Geist seines Vaters sagt, er sei ermordet worden, muss Hamlet entscheiden, was er glauben und was er tun soll, und sein Zögern kostet fast alle um ihn herum das Leben."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Helsingör",
+          "body": "Das königliche Schloss Dänemarks an der Küste. Fast das ganze Stück spielt hier: nachts auf der kalten Terrasse, im großen Saal, in Zimmern, in denen hinter Vorhängen gelauscht wird, und zuletzt auf einem Kirchhof in der Nähe.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Dänemark und Norwegen",
+          "body": "Vor Jahren gewann König Hamlet im Zweikampf Land vom alten König Fortinbras von Norwegen. Nun stellt der junge Fortinbras ein Heer auf, und Dänemark rüstet sich zum Krieg.",
+          "tags": [
+            "Ort",
+            "Politik"
+          ]
+        },
+        {
+          "title": "Wittenberg",
+          "body": "Die deutsche Universität, an der Hamlet und Horatio studieren. Hamlet bittet, dorthin zurückkehren zu dürfen, und Claudius verweigert es.",
+          "tags": [
+            "Ort"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Rache und Zögern",
+          "body": "Drei Söhne haben einen Vater zu rächen: Hamlet, Laertes und Fortinbras. Jeder handelt in einem anderen Tempo, und das Stück fragt immer wieder, was das Handeln kostet und was das Nachdenken."
+        },
+        {
+          "title": "Schein und Wahrheit",
+          "body": "Spione, ein Schauspiel im Schauspiel, ein Geist, der ehrlich oder ein Teufel sein kann, und Hamlets eigener gespielter Wahnsinn: In Helsingör sagt kaum jemand, was er meint."
+        },
+        {
+          "title": "Der Tod",
+          "body": "Vom Geist auf der Terrasse bis zu den Schädeln auf dem Kirchhof kehrt das Stück immer wieder zur Frage zurück, was der Tod ist und was danach kommen mag."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Die Sage vom dänischen Prinzen Amleth erzählte Saxo Grammaticus um 1200; François de Belleforest erzählte sie 1570 auf Französisch nach. Ein älteres, heute verlorenes englisches Hamlet-Stück war in den 1580er Jahren auf der Bühne. Das Stück wurde 1603 zuerst gedruckt; die längeren Fassungen sind die Quarto von 1604 und die First Folio von 1623. Die deutsche Übersetzung stammt von August Wilhelm Schlegel (1798)."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Ein Geist auf der Terrasse",
+      "from_chapter": "",
+      "description": "Um Mitternacht auf den Schlossmauern zeigen die Wachen Horatio den Geist, den sie schon zweimal gesehen haben. Er gleicht dem toten König Hamlet. Mit Horatio spricht er nicht, und Horatio beschließt, es dem jungen Hamlet zu sagen."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Der Hof des neuen Königs",
+      "description": "Claudius dankt dem Hof, dass er seine Ehe mit Gertrude hingenommen hat, schickt Gesandte nach Norwegen und lässt Laertes nach Frankreich zurückkehren, verbietet Hamlet aber die Rückkehr nach Wittenberg. Allein macht Hamlet seinem Abscheu über die schnelle Wiederheirat der Mutter Luft. Horatio erzählt ihm von dem Geist."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Ophelia wird gewarnt",
+      "description": "Laertes reist nach Frankreich ab und warnt seine Schwester Ophelia, Hamlets Liebe nicht zu trauen. Polonius gibt seinem Sohn Ratschläge für die Reise und verbietet Ophelia dann, Hamlet weiter zu sehen."
+    },
+    {
+      "chapter": "Erster Aufzug, Vierte Szene",
+      "title": "Hamlet folgt dem Geist",
+      "description": "Hamlet hält mit Horatio und Marcellus Wache. Der Geist erscheint und winkt ihm, und Hamlet folgt ihm trotz der Warnungen seiner Freunde."
+    },
+    {
+      "chapter": "Erster Aufzug, Fünfte Szene",
+      "title": "Die Erzählung des Geistes",
+      "description": "Der Geist erzählt Hamlet, dass Claudius ihn ermordet hat, indem er ihm im Schlaf Gift ins Ohr goss, und verlangt Rache, die Mutter aber soll Hamlet dem Himmel überlassen. Hamlet lässt seine Freunde Verschwiegenheit schwören und warnt sie, er werde sich vielleicht wahnsinnig stellen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Hamlets seltsamer Besuch",
+      "description": "Polonius schickt Reinhold, um Laertes in Paris auszuspähen. Ophelia erzählt ihrem Vater verstört, Hamlet sei bleich und verwirrt in ihr Zimmer gekommen und wortlos wieder gegangen. Polonius schließt, Hamlet sei vor Liebe wahnsinnig."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Spione und Schauspieler",
+      "description": "König und Königin bitten Rosenkranz und Güldenstern herauszufinden, was Hamlet quält. Polonius liest Hamlets Liebesbrief an Ophelia vor. Hamlet durchschaut seine alten Freunde. Reisende Schauspieler kommen an, und Hamlet bittet sie, ein Stück zu spielen, das dem Mord an seinem Vater gleicht, damit er das Gesicht des Königs beobachten kann."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "„Sein oder Nichtsein“",
+      "description": "Claudius und Polonius verstecken sich, um Hamlets Begegnung mit Ophelia zu belauschen. Hamlet denkt laut über Leben und Tod nach, wendet sich dann gegen Ophelia und schickt sie ins Kloster. Claudius beschließt, Hamlet nach England zu schicken."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Das Schauspiel im Schauspiel",
+      "description": "Hamlet unterweist die Schauspieler und bittet Horatio, den König zu beobachten. Als im Stück ein Giftmischer einem schlafenden König Gift ins Ohr gießt, steht Claudius auf und bricht die Vorstellung ab. Hamlet ist sicher, dass der Geist die Wahrheit gesagt hat. Seine Mutter lässt ihn rufen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Der König im Gebet",
+      "description": "Allein gesteht sich Claudius sein Verbrechen ein und versucht zu beten. Hamlet findet ihn auf den Knien und könnte ihn töten, hält aber inne, um seine Seele nicht in den Himmel zu schicken."
+    },
+    {
+      "chapter": "Dritter Aufzug, Vierte Szene",
+      "title": "Im Zimmer der Königin",
+      "description": "Polonius versteckt sich hinter einem Vorhang in Gertrudes Zimmer. Hamlet hört einen Schrei, sticht durch den Vorhang und tötet ihn. Er hält seiner Mutter ihre Ehe vor, bis der Geist noch einmal erscheint, den nur er sieht."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Der König erfährt von der Tat",
+      "description": "Gertrude erzählt Claudius, dass Hamlet Polonius getötet hat. Claudius schickt Rosenkranz und Güldenstern, die Leiche zu suchen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Hamlet schweigt",
+      "description": "Hamlet verspottet Rosenkranz und Güldenstern und will nicht sagen, wo er die Leiche gelassen hat."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Nach England geschickt",
+      "description": "Hamlet sagt dem König, wo die Leiche liegt, und wird sofort nach England geschickt. Allein verrät Claudius, dass seine Briefe den englischen König bitten, Hamlet töten zu lassen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Vierte Szene",
+      "title": "Das Heer des Fortinbras",
+      "description": "Auf dem Weg zum Schiff sieht Hamlet Fortinbras ein Heer in den Kampf um ein wertloses Stück Land führen und schämt sich seines eigenen Zögerns."
+    },
+    {
+      "chapter": "Vierter Aufzug, Fünfte Szene",
+      "title": "Ophelias Wahnsinn und Laertes' Rückkehr",
+      "description": "Die Trauer um ihren Vater hat Ophelia in den Wahnsinn getrieben; sie singt und verteilt Blumen. Laertes stürmt an der Spitze einer Menge den Palast und fordert Rache für seinen Vater. Claudius beruhigt ihn und verspricht zu zeigen, wer die Schuld trägt."
+    },
+    {
+      "chapter": "Vierter Aufzug, Sechste Szene",
+      "title": "Ein Brief von Hamlet",
+      "description": "Matrosen bringen Horatio einen Brief: Seeräuber haben Hamlets Schiff überfallen und ihn nach Dänemark zurückgebracht."
+    },
+    {
+      "chapter": "Vierter Aufzug, Siebente Szene",
+      "title": "Ein Anschlag auf Hamlet und Ophelias Tod",
+      "description": "Claudius und Laertes planen einen Fechtkampf, bei dem Laertes einen ungestumpften, vergifteten Degen führen soll, mit vergiftetem Wein als Rückhalt. Gertrude bringt die Nachricht, dass Ophelia ertrunken ist."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Der Kirchhof",
+      "description": "Hamlet und Horatio sehen zwei Totengräbern bei der Arbeit zu, und Hamlet hält den Schädel Yoricks, des Narren des alten Königs, in der Hand. Das Grab ist Ophelias. Laertes springt hinein, und Hamlet ringt dort mit ihm."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Der Fechtkampf",
+      "description": "Hamlet erzählt Horatio, wie er Rosenkranz und Güldenstern an seiner Stelle in den Tod geschickt hat. Beim Fechten trinkt Gertrude den vergifteten Wein, Laertes verwundet Hamlet, und im Handgemenge verwundet Hamlet Laertes mit derselben Klinge. Laertes enthüllt den Anschlag, und Hamlet tötet Claudius. Hamlet stirbt in Horatios Armen und bestimmt Fortinbras zum nächsten König, der eintrifft, um den Thron zu übernehmen."
+    }
+  ],
+  "title": "Hamlet, Prinz von Dänemark",
+  "author": "William Shakespeare"
+}

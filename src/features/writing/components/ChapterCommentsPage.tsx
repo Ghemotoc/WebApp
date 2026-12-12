@@ -20,6 +20,7 @@ import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { Select } from '@/components/ui/Select';
 import { useSession } from '@/features/auth/hooks/useSession';
+import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 
 import type { CommentedStory } from '../api/chapterComments';
 import { useMyChapterComments } from '../hooks/useMyChapterComments';
@@ -124,21 +125,19 @@ function CommentsBody() {
 /**
  * Renders the page.
  *
- * @returns the comments page, or a plain line for someone who isn't signed in
+ * @returns the comments page, or the log-in page for a visitor
  */
 export function ChapterCommentsPage() {
   const { t } = useTranslation('writing');
   const { userId, isKnown } = useSession();
   if (!isKnown) return null;
+  // A visitor goes straight to log in and comes back here (Robert, 12 Dec 2026).
+  if (userId === null) return <SignInRedirect />;
   return (
     <PageContainer className="tmc-rise flex flex-col gap-8 pt-8 pb-16">
       <title>{t('allComments.documentTitle')}</title>
       <CommentsHeader />
-      {userId === null ? (
-        <p className="m-0 text-ink-muted">{t('yourWriting.signedOut')}</p>
-      ) : (
-        <CommentsBody />
-      )}
+      <CommentsBody />
     </PageContainer>
   );
 }

@@ -1,0 +1,457 @@
+{
+  "id": "tr-de-koenig-heinrich-vi-erster-teil",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Lord Talbot",
+      "speaker": [
+        "Talbot"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Graf von Shrewsbury",
+        "occupation": "Englands großer Feldherr in Frankreich",
+        "personality": "Furchtlos, treu und von den Franzosen als Geißel Frankreichs gefürchtet."
+      }
+    },
+    {
+      "name": "Jeanne d'Arc, genannt La Pucelle",
+      "speaker": [
+        "Pucelle"
+      ],
+      "role": "antagonist",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Die Jungfrau von Orleans",
+        "occupation": "Eine Schäferstochter, die das französische Heer anführt",
+        "personality": "Kühn und überzeugend; die Engländer nennen sie eine Hexe, und am Ende zeigt das Stück, wie sie Geister beschwört."
+      }
+    },
+    {
+      "name": "König Heinrich VI.",
+      "speaker": [
+        "König Heinrich"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Der junge König von England",
+        "personality": "Sanft und fromm, aber zu jung und zu mild, um seine Edlen zu lenken."
+      }
+    },
+    {
+      "name": "Humphrey, Herzog von Gloster",
+      "speaker": [
+        "Gloster"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Protektor des Reiches, Oheim des Königs"
+      }
+    },
+    {
+      "name": "Der Bischof von Winchester",
+      "speaker": [
+        "Winchester",
+        "Kardinal"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Heinrich Beaufort, nachmals Kardinal",
+        "occupation": "Großoheim des Königs und Glosters erbitterter Gegner"
+      }
+    },
+    {
+      "name": "Richard Plantagenet",
+      "speaker": [
+        "Plantagenet",
+        "York"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Nachmals Herzog von York",
+        "occupation": "Ein Edelmann mit einem Anspruch auf die Krone",
+        "arc": "Pflückt im Tempelgarten eine weiße Rose und erfährt von seinem sterbenden Oheim Mortimer, dass er der rechtmäßige Erbe ist."
+      }
+    },
+    {
+      "name": "Der Herzog von Somerset",
+      "speaker": [
+        "Somerset"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Anführer der Partei der roten Rose, Yorks Feind"
+      }
+    },
+    {
+      "name": "Der Graf von Suffolk",
+      "speaker": [
+        "Suffolk"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein ehrgeiziger Lord",
+        "backstory": "Nimmt Margareta von Anjou gefangen, verliebt sich in sie und stiftet ihre Heirat mit dem König."
+      }
+    },
+    {
+      "name": "Margareta von Anjou",
+      "speaker": [
+        "Margareta"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Reigniers Tochter"
+      }
+    },
+    {
+      "name": "Karl der Dauphin",
+      "speaker": [
+        "Karl"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Erbe der französischen Krone"
+      }
+    },
+    {
+      "name": "Reignier",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Herzog von Anjou, Titularkönig von Neapel"
+      }
+    },
+    {
+      "name": "Johann Talbot",
+      "speaker": [
+        "John"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Talbots Sohn"
+      }
+    },
+    {
+      "name": "Der Graf von Warwick",
+      "speaker": [
+        "Warwick"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein mächtiger Graf, der die weiße Rose nimmt"
+      }
+    },
+    {
+      "name": "Edmund Mortimer",
+      "speaker": [
+        "Mortimer"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Graf von March, sterbend im Turm"
+      }
+    },
+    {
+      "name": "Der Herzog von Bedford",
+      "speaker": [
+        "Bedford"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Regent von Frankreich, Oheim des Königs"
+      }
+    },
+    {
+      "name": "Die Gräfin von Auvergne",
+      "speaker": [
+        "Gräfin"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine französische Edelfrau, die Talbot in eine Falle locken will"
+      }
+    },
+    {
+      "name": "Der Herzog von Burgund",
+      "speaker": [
+        "Burgund"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Englands Verbündeter, bis Jeanne ihn umstimmt"
+      }
+    },
+    {
+      "name": "Sir William Lucy",
+      "speaker": [
+        "Lucy"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein englischer Bote"
+      }
+    },
+    {
+      "name": "Der Schäfer",
+      "speaker": [
+        "Schäfer"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Jeannes Vater, den sie verleugnet"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Lord Talbot",
+      "to": "Johann Talbot",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Der Schäfer",
+      "to": "Jeanne d'Arc, genannt La Pucelle",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Reignier",
+      "to": "Margareta von Anjou",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Humphrey, Herzog von Gloster",
+      "to": "König Heinrich VI.",
+      "kind": "custom",
+      "custom_label": "Oheim und Protektor von",
+      "reverse_label": "Neffe von"
+    },
+    {
+      "from": "Der Herzog von Bedford",
+      "to": "Humphrey, Herzog von Gloster",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Humphrey, Herzog von Gloster",
+      "to": "Der Bischof von Winchester",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Richard Plantagenet",
+      "to": "Der Herzog von Somerset",
+      "kind": "enemy_of",
+      "note": "Weiße Rose gegen rote: der Beginn der Rosenkriege."
+    },
+    {
+      "from": "Der Graf von Warwick",
+      "to": "Richard Plantagenet",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Der Graf von Suffolk",
+      "to": "Der Herzog von Somerset",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Edmund Mortimer",
+      "to": "Richard Plantagenet",
+      "kind": "custom",
+      "custom_label": "Oheim von",
+      "reverse_label": "Neffe von"
+    },
+    {
+      "from": "Lord Talbot",
+      "to": "Jeanne d'Arc, genannt La Pucelle",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Jeanne d'Arc, genannt La Pucelle",
+      "to": "Karl der Dauphin",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Der Graf von Suffolk",
+      "to": "Margareta von Anjou",
+      "kind": "loves",
+      "from_chapter": "Fünfter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "König Heinrich VI.",
+      "to": "Margareta von Anjou",
+      "kind": "custom",
+      "custom_label": "verlobt mit",
+      "reverse_label": "verlobt mit",
+      "from_chapter": "Fünfter Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Lord Talbot",
+      "to": "König Heinrich VI.",
+      "kind": "works_for"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es im Stück geht",
+          "body": "Heinrich V. ist tot, sein Sohn ist ein Kind, und England beginnt Frankreich zu verlieren. Der große Krieger Talbot kämpft gegen Jeanne d'Arc und die Franzosen, während daheim die Edlen streiten und rote und weiße Rosen pflücken, womit die Rosenkriege beginnen."
+        }
+      ]
+    },
+    {
+      "preset": "history",
+      "entries": [
+        {
+          "title": "Die wirklichen Ereignisse",
+          "body": "Ordnet Ereignisse von 1422 bis 1453 frei neu: Heinrichs V. Begräbnis, die Belagerung von Orleans, Jeanne d'Arcs Feldzüge und Tod (1431), Talbots Tod bei Castillon (1453) und Heinrichs Heirat mit Margareta (1445).",
+          "tags": [
+            "Geschichte"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Der Tempelgarten",
+          "body": "Der Garten der Rechtsgelehrten in London, wo die Anhänger Plantagenets und Somersets weiße und rote Rosen pflücken.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Orleans und Rouen",
+          "body": "Französische Städte, gewonnen und verloren, je nachdem Jeannes Glück steigt.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Rosen",
+          "body": "Weiß für York, rot für Lancaster.",
+          "tags": [
+            "Gegenstand"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Zwietracht",
+          "body": "England verliert in der Fremde, weil seine Edlen daheim gegeneinander kämpfen."
+        },
+        {
+          "title": "Heldentum und sein Ende",
+          "body": "Talbot verkörpert eine alte Ritterlichkeit, die mit ihm stirbt."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Beruht auf den Chroniken von Edward Hall und Holinshed. Wahrscheinlich um 1591 bis 1592 entstanden, vielleicht zusammen mit anderen Autoren wie Thomas Nashe; 1623 zuerst gedruckt. Die deutsche Übersetzung stammt von August Wilhelm Schlegel."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Heinrichs V. Begräbnis",
+      "from_chapter": "",
+      "description": "Beim Begräbnis streiten die Edlen; Boten bringen Nachricht von französischen Verlusten und von Talbots Gefangennahme.",
+      "date": "1422"
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Jeanne erscheint",
+      "description": "Jeanne besiegt den Dauphin im Zweikampf und gewinnt sein Vertrauen, um die Belagerung von Orleans aufzuheben."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Gloster und Winchester kämpfen",
+      "description": "Ihre Leute raufen vor den Toren des Londoner Turms."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Die Falle der Gräfin",
+      "description": "Die Gräfin von Auvergne will Talbot gefangen nehmen, doch seine Soldaten warten schon."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Vierte Szene",
+      "title": "Der Tempelgarten",
+      "description": "Die Anhänger Plantagenets und Somersets pflücken weiße und rote Rosen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Fünfte Szene",
+      "title": "Mortimers Geheimnis",
+      "description": "Der sterbende Mortimer erzählt Plantagenet von seinem Anspruch auf die Krone."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Plantagenet wieder eingesetzt",
+      "description": "Der König stiftet Frieden zwischen Gloster und Winchester und setzt Plantagenet als Herzog von York wieder ein."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Burgund wechselt die Seite",
+      "description": "Jeanne überredet den Herzog von Burgund, die Seite zu wechseln."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Der König wählt eine Rose",
+      "description": "In Paris gekrönt, pflückt Heinrich achtlos eine rote Rose und erzürnt damit York."
+    },
+    {
+      "chapter": "Vierter Aufzug, Siebente Szene",
+      "title": "Talbots Tod",
+      "description": "Von York und Somerset ohne Hilfe gelassen, sterben Talbot und sein Sohn im Kampf."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Dritte Szene",
+      "title": "Jeanne gefangen; Suffolk trifft Margareta",
+      "description": "Jeannes Geister verlassen sie, und York nimmt sie gefangen. Suffolk fängt Margareta und plant, sie zur Königin zu machen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Vierte Szene",
+      "title": "Jeanne verurteilt",
+      "description": "Jeanne verleugnet ihren Vater und wird zum Feuertod geschickt."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Fünfte Szene",
+      "title": "Eine Königin für Heinrich",
+      "description": "Heinrich bricht ein früheres Verlöbnis, um Margareta zu heiraten; Suffolk hofft, durch sie zu herrschen."
+    }
+  ],
+  "title": "König Heinrich VI. Erster Teil",
+  "author": "William Shakespeare"
+}

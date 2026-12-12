@@ -13,7 +13,8 @@
  * - the upload tab is not offered while picture_uploads is off (no uploads in the demo);
  * - teen_17 (read-only while the test is adults only) can't create a story, never sees
  *   adult_writer's new story and is never offered an 18+ genre (rule 18);
- * - the Write button leads to /write, and a signed-out visitor is asked to log in;
+ * - the Write button leads to /write, and a signed-out visitor is sent to log in and comes back
+ *   to /write/new afterwards (JOIN-FIX);
  * - /write and /write/new pass axe, don't scroll sideways and draw no doodle at 390,
  *   768 and 1440 px, in light and night mode, in Romanian and English.
  * Test data: the seed personas; the story this test makes is deleted at the end.
@@ -245,9 +246,21 @@ test.describe('create a story (S1-E3-01)', () => {
     );
   });
 
-  test('a signed-out visitor is asked to log in', async ({ page }) => {
+  test('a signed-out visitor is sent to log in and comes back to /write/new', async ({
+    browser,
+  }) => {
+    // JOIN-FIX (Robert, 12 Dec 2026): /write/new used to show only a line asking to log in.
+    const context = await browser.newContext();
+    await context.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+    const page = await context.newPage();
     await page.goto('/write/new');
-    await expect(page.getByText(/Conectează-te|Log in/)).toBeVisible();
+    await expect(page).toHaveURL(/\/sign-in\?next=%2Fwrite%2Fnew$/);
+    // Logging in by email brings the writer back to the new story page.
+    await page.getByLabel('Email', { exact: true }).fill('adult_writer@personas.test');
+    await page.getByLabel('Password', { exact: true }).fill('Persona-Test-2026!');
+    await page.getByRole('button', { name: 'Log in', exact: true }).click();
+    await expect(page).toHaveURL(/\/write\/new$/);
+    await context.close();
   });
 
   test.describe('every view is accessible, fits the width and draws no doodle', () => {

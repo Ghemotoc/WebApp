@@ -17,14 +17,14 @@ set local role anon;
 select is(
   (select live.content ->> 'answer' from public.website_content('question', 'RO', 'en') as live
    where live.entry_key = 'is-it-free'),
-  'Yes. Reading, writing and commenting are free, and they stay free. Paid plans with extra tools come later; nobody can buy one yet. Everyone who joins by 31 December 2026 gets Pro free for 12 months (24 months through an invitation link), with no charge afterwards.',
+  'Yes. Reading, writing and commenting are free. Paid plans are coming soon. Until then, every member gets Premium. Join by 31 January 2027 and get Pro free for 12 months. Invite-link joiners get 24.',
   '"Is it free?" keeps the Pro offer line without "no card"');
 
 -- 2. "Who can join?" says the minimum age depends on the country, in both languages.
 select is(
   (select live.content ->> 'answer' from public.website_content('question', 'RO', 'ro') as live
    where live.entry_key = 'who-can-join' and live.language_code = 'ro'),
-  'Oricine are cel puțin 18 ani, din orice țară, fără invitație. Cei sub 18 ani se vor putea înscrie când verificarea vârstei e gata. Vârsta minimă depinde de țara în care locuiești, iar membrii mai tineri pot avea nevoie de acordul unui părinte sau tutore.',
+  'Oricine are vârsta potrivită pentru țara în care locuiește, fără invitație. Vârsta minimă depinde de țară („Vârste pe țări”, în Termeni), iar sub vârsta de acord din țara ta trebuie să fie de acord întâi un părinte sau tutore. Înscrierea din Regatul Unit, Australia și Brazilia se deschide când verificarea vârstei e gata acolo.',
   '"Cine se poate înscrie?" says the minimum age depends on the country');
 
 -- 3. The help page about downloading data starts without "from 13".

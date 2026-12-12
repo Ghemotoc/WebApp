@@ -9,7 +9,8 @@
  *   every one named with its shortcut; Ctrl+B makes bold text, which is stored as **bold**;
  * - a typed "<script>" is stored as escaped text and shows as text, never runs;
  * - the autosave saves on its own half a second after typing stops (user story 5.5);
- * - teen_17 can't open adult_writer's chapter; a signed-out visitor is asked to log in;
+ * - teen_17 can't open adult_writer's chapter; a signed-out visitor is sent to log in, with the
+ *   chapter as the page to come back to (JOIN-FIX);
  * - the editor passes axe, fits the width and draws no doodle at 390, 768 and 1440 px,
  *   light and night, ro and en.
  * Test data: the seed story "Stația meteo" (adult_writer); its chapters are deleted after.
@@ -196,15 +197,17 @@ test.describe('chapter editor (S1-E3-02a)', () => {
     await expect(page.getByRole('link', { name: 'Continue chapter 1' })).toHaveCount(0);
   });
 
-  test('teen_17 can’t open adult_writer’s chapter; a visitor is asked to log in', async ({
+  test('teen_17 can’t open adult_writer’s chapter; a visitor is sent to log in', async ({
     browser,
     page,
   }) => {
     const code = firstChapterCode();
     const teenPage = await openAsPersona(browser, 'teen_17', `/write/s/${slug}/c/${code}`);
     await expect(teenPage.getByText('We can’t find this chapter on this account.')).toBeVisible();
+    // JOIN-FIX (Robert, 12 Dec 2026): a visitor goes straight to log in, which comes back here.
     await page.goto(`/write/s/${slug}/c/${code}`);
-    await expect(page.getByText(/Intră în cont ca să scrii|Log in to write/)).toBeVisible();
+    const backHere = encodeURIComponent(`/write/s/${slug}/c/${code}`);
+    await expect(page).toHaveURL(new RegExp(`/sign-in\\?next=${backHere}$`));
   });
 
   test('"Continue chapter 1" on the card opens the editor again', async ({ browser }) => {

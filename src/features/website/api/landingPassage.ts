@@ -1,6 +1,7 @@
 /**
  * The passage beside the landing's title (NEWLOOK-3b, board A02): one short passage from the
- * first chapter of a classic rated for all ages, with its title, author and chapter.
+ * first chapter of a classic rated for all ages, with its title, author and chapter, and three
+ * choices for "Which story is this?" (HERO-1).
  *
  * Who calls it: hooks/useLandingPassage.ts (the landing's passage panel).
  * What it calls next: landing_passage() (migration newlook_3b_landing), which anyone may call,
@@ -18,7 +19,15 @@ const passageRowSchema = z.object({
   author: z.string(),
   chapter_code: z.string(),
   chapter_title: z.string(),
+  // HERO-1: the passage's story and up to two others, in random order. Older answers had none.
+  choices: z.array(z.object({ title: z.string(), author: z.string() })).default([]),
 });
+
+/** One answer to "Which story is this?": a title and its author. */
+export interface LandingPassageChoice {
+  title: string;
+  author: string;
+}
 
 /** One passage and where it comes from. */
 export interface LandingPassage {
@@ -28,6 +37,8 @@ export interface LandingPassage {
   author: string;
   chapterCode: string;
   chapterTitle: string;
+  /** The choices for the guess, in the order shown (A, B, C); fewer than three means no guess. */
+  choices: LandingPassageChoice[];
 }
 
 /**
@@ -60,5 +71,6 @@ export async function fetchLandingPassage(
     author: row.author,
     chapterCode: row.chapter_code,
     chapterTitle: row.chapter_title,
+    choices: row.choices,
   };
 }

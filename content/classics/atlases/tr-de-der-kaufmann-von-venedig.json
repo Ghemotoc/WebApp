@@ -1,0 +1,451 @@
+{
+  "id": "tr-de-der-kaufmann-von-venedig",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Antonio",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein venezianischer Kaufmann, der Kaufmann des Titels",
+        "personality": "Großzügig zu seinen Freunden, schwermütig und voller offener Verachtung für Shylock.",
+        "key_lines": "\"Fürwahr, ich weiß nicht, was mich traurig macht\""
+      }
+    },
+    {
+      "name": "Bassanio",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein junger venezianischer Edelmann",
+        "personality": "Einnehmend, aber verschuldet.",
+        "wants": "Die reiche Erbin Porzia gewinnen."
+      }
+    },
+    {
+      "name": "Porzia",
+      "role": "protagonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine reiche Erbin in Belmont",
+        "personality": "Klug, geistreich und einfallsreich.",
+        "backstory": "Das Testament ihres verstorbenen Vaters bestimmt, dass sie heiraten muss, wer das richtige von drei Kästchen wählt.",
+        "key_lines": "\"Die Art der Gnade weiß von keinem Zwang, / Sie träufelt, wie des Himmels milder Regen\""
+      }
+    },
+    {
+      "name": "Shylock",
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein jüdischer Geldverleiher in Venedig",
+        "personality": "Scharfsinnig und stolz; lange von den Christen Venedigs, besonders von Antonio, beschimpft, hegt er einen tiefen Groll.",
+        "key_lines": "\"Hat nicht ein Jude Augen?\"; \"Wenn ihr uns stecht, bluten wir nicht?\""
+      }
+    },
+    {
+      "name": "Jessica",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Shylocks Tochter",
+        "wants": "Aus dem Haus ihres Vaters fliehen und Lorenzo heiraten."
+      }
+    },
+    {
+      "name": "Nerissa",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Porzias Begleiterin und Vertraute"
+      }
+    },
+    {
+      "name": "Graziano",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Bassanios Freund",
+        "personality": "Laut, redselig und zu Späßen aufgelegt."
+      }
+    },
+    {
+      "name": "Lorenzo",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Freund Antonios und Bassanios"
+      }
+    },
+    {
+      "name": "Lanzelot Gobbo",
+      "speaker": [
+        "Lanzelot"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Spaßmacher; Shylocks Diener, später Bassanios"
+      }
+    },
+    {
+      "name": "Der alte Gobbo",
+      "speaker": [
+        "Gobbo"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Lanzelots halbblinder Vater"
+      }
+    },
+    {
+      "name": "Tubal",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein jüdischer Kaufmann, Shylocks Freund"
+      }
+    },
+    {
+      "name": "Salarino",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Freund Antonios"
+      }
+    },
+    {
+      "name": "Solanio",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Freund Antonios"
+      }
+    },
+    {
+      "name": "Der Prinz von Marokko",
+      "speaker": [
+        "Marokko"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Freier Porzias"
+      }
+    },
+    {
+      "name": "Der Prinz von Arragon",
+      "speaker": [
+        "Arragon"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Freier Porzias"
+      }
+    },
+    {
+      "name": "Der Doge von Venedig",
+      "speaker": [
+        "Doge"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Herrscher von Venedig"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Shylock",
+      "to": "Jessica",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Der alte Gobbo",
+      "to": "Lanzelot Gobbo",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Antonio",
+      "to": "Bassanio",
+      "kind": "friend_of",
+      "note": "Antonio liebt ihn innig und würde ihm alles geben."
+    },
+    {
+      "from": "Graziano",
+      "to": "Bassanio",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Lorenzo",
+      "to": "Bassanio",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Salarino",
+      "to": "Antonio",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Solanio",
+      "to": "Antonio",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Tubal",
+      "to": "Shylock",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Nerissa",
+      "to": "Porzia",
+      "kind": "works_for"
+    },
+    {
+      "from": "Lanzelot Gobbo",
+      "to": "Shylock",
+      "kind": "works_for",
+      "note": "Verlässt ihn, um Bassanio zu dienen."
+    },
+    {
+      "from": "Shylock",
+      "to": "Antonio",
+      "kind": "enemy_of",
+      "note": "Antonio hat ihn öffentlich angespien und beschimpft."
+    },
+    {
+      "from": "Antonio",
+      "to": "Shylock",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Bassanio",
+      "to": "Porzia",
+      "kind": "loves"
+    },
+    {
+      "from": "Jessica",
+      "to": "Lorenzo",
+      "kind": "loves"
+    },
+    {
+      "from": "Der Prinz von Marokko",
+      "to": "Porzia",
+      "kind": "custom",
+      "custom_label": "wirbt um",
+      "reverse_label": "umworben von"
+    },
+    {
+      "from": "Der Prinz von Arragon",
+      "to": "Porzia",
+      "kind": "custom",
+      "custom_label": "wirbt um",
+      "reverse_label": "umworben von"
+    },
+    {
+      "from": "Antonio",
+      "to": "Shylock",
+      "kind": "custom",
+      "custom_label": "leiht von",
+      "reverse_label": "leiht an",
+      "note": "Dreitausend Dukaten auf drei Monate, mit einem Pfund von Antonios Fleisch als Verfall.",
+      "from_chapter": "Erster Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Jessica",
+      "to": "Lorenzo",
+      "kind": "partner_of",
+      "note": "Flieht mit ihm und nimmt Geld und Juwelen ihres Vaters mit.",
+      "from_chapter": "Zweiter Aufzug, Sechste Szene"
+    },
+    {
+      "from": "Bassanio",
+      "to": "Porzia",
+      "kind": "partner_of",
+      "from_chapter": "Dritter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Graziano",
+      "to": "Nerissa",
+      "kind": "partner_of",
+      "from_chapter": "Dritter Aufzug, Zweite Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Um seinem Freund Bassanio die Werbung um die Erbin Porzia zu ermöglichen, leiht sich der Kaufmann Antonio Geld bei Shylock, einem Geldverleiher, den er lange beschimpft hat, und verpfändet ein Pfund seines eigenen Fleisches, falls er nicht zahlen kann. Als Antonios Schiffe verloren gehen, verlangt Shylock vor Gericht seinen Schein, und Porzia kommt, als Rechtsgelehrter verkleidet, nach Venedig."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Venedig",
+          "body": "Eine reiche Handelsstadt, deren Gesetze fremde Kaufleute und Verträge schützen. Juden leben dort unter strengen Beschränkungen und offener Verachtung; Shylock wird auf dem Markt angespien.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Belmont",
+          "body": "Porzias Landsitz auf dem Festland, ein Ort der Musik, des Reichtums und mondbeschienener Gärten.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die drei Kästchen",
+          "body": "Gold, Silber und Blei, jedes mit einem Spruch. Das Testament von Porzias Vater bestimmt, dass sie heiraten darf, wer das Kästchen mit ihrem Bild wählt; wer falsch wählt, darf nie heiraten.",
+          "tags": [
+            "Gegenstand"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Gnade und Recht",
+          "body": "Der Prozess stellt den Buchstaben des Gesetzes gegen die Gnade, und das Stück fragt, wie viel Gnade die Christen ihrerseits zeigen."
+        },
+        {
+          "title": "Vorurteil",
+          "body": "Das Stück spiegelt die Judenfeindschaft zu Shakespeares Zeit. Zugleich gibt es Shylock einige seiner stärksten Worte über die gemeinsame Menschlichkeit, und Leser und Zuschauer streiten seit Langem darüber, wie er zu sehen ist."
+        },
+        {
+          "title": "Geld und Liebe",
+          "body": "Darlehen, Schuldscheine, Mitgift und Kästchen: Liebe und Freundschaft sind im Stück mit Geld verflochten."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Die Handlung um den Schuldschein stammt aus Giovanni Fiorentinos Il Pecorone (1558), die Kästchen aus den mittelalterlichen Gesta Romanorum. Das Stück entstand zwischen 1596 und 1598 und wurde 1600 zuerst gedruckt. Die deutsche Übersetzung stammt von August Wilhelm Schlegel."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Antonios Traurigkeit",
+      "from_chapter": "",
+      "description": "Der Kaufmann Antonio ist traurig, ohne zu wissen warum. Sein Freund Bassanio bittet ihn um Geld, um Porzia, eine reiche Dame in Belmont, zu umwerben. Antonios Vermögen ist ganz auf See, doch er bietet seinen Kredit an."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Porzias Freier",
+      "description": "In Belmont klagt Porzia Nerissa über die Kästchenprobe ihres Vaters und verspottet jeden ihrer Freier. An Bassanio erinnert sie sich gern."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Der Schuldschein",
+      "description": "Shylock willigt ein, Antonio dreitausend Dukaten zu leihen. Er erinnert an die Beleidigungen, mit denen Antonio ihn überhäuft hat, und schlägt zum Scherz als Verfall ein Pfund von Antonios Fleisch vor. Antonio unterschreibt."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Marokko",
+      "description": "Der Prinz von Marokko kommt, um die Kästchen zu versuchen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Lanzelot wechselt den Herrn",
+      "description": "Lanzelot Gobbo beschließt, Shylock zu verlassen, neckt seinen halbblinden Vater und tritt in Bassanios Dienst. Graziano will mit Bassanio nach Belmont."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Jessicas Brief",
+      "description": "Jessica, Shylocks Tochter, gibt Lanzelot einen Brief an Lorenzo."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Vierte Szene",
+      "title": "Lorenzos Plan",
+      "description": "Lorenzo verrät, dass Jessica noch in dieser Nacht als Page verkleidet fliehen wird, mit Gold und Juwelen ihres Vaters."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Fünfte Szene",
+      "title": "Shylock geht zum Abendessen",
+      "description": "Shylock geht widerwillig zum Abendessen bei den Christen und befiehlt Jessica, das Haus zu verschließen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Sechste Szene",
+      "title": "Die Flucht",
+      "description": "Jessica wirft, als Junge verkleidet, ein Kästchen mit Geld hinunter und flieht während des Maskenzugs mit Lorenzo."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Siebente Szene",
+      "title": "Das goldene Kästchen",
+      "description": "Marokko wählt Gold und findet einen Totenkopf: „Alles ist nicht Gold, was gleißt.“"
+    },
+    {
+      "chapter": "Zweiter Aufzug, Achte Szene",
+      "title": "Shylocks Verlust",
+      "description": "Solanio und Salarino spotten über Shylocks Geschrei nach seiner Tochter und seinen Dukaten und hören, dass ein venezianisches Schiff gescheitert ist."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Neunte Szene",
+      "title": "Das silberne Kästchen",
+      "description": "Der Prinz von Arragon wählt Silber und findet das Bild eines Narren. Die Nachricht kommt, dass Bassanio eingetroffen ist."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "„Hat nicht ein Jude Augen?“",
+      "description": "Antonios Schiffe werden als verloren gemeldet. Shylock, verhöhnt, verteidigt seine Menschlichkeit und schwört Rache. Tubal bringt Nachricht von Jessicas Ausgaben und von Antonios Ruin."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Bassanio wählt",
+      "description": "Bassanio wählt das bleierne Kästchen und gewinnt Porzia, die ihm einen Ring gibt, von dem er sich nie zu trennen schwört. Graziano wird Nerissa heiraten. Ein Brief meldet, dass Antonios Schiffe verloren sind und sein Schein verfallen ist, und Bassanio eilt mit Geld nach Venedig."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Shylock besteht auf seinem Schein",
+      "description": "Antonio bittet unter Bewachung Shylock, ihn anzuhören, doch Shylock besteht auf seinem Schein."
+    },
+    {
+      "chapter": "Dritter Aufzug, Vierte Szene",
+      "title": "Porzias Plan",
+      "description": "Porzia überlässt Lorenzo und Jessica ihr Haus und bricht heimlich mit Nerissa nach Venedig auf, beide als Männer verkleidet."
+    },
+    {
+      "chapter": "Dritter Aufzug, Fünfte Szene",
+      "title": "Lanzelot und Jessica",
+      "description": "Lanzelot neckt Jessica in Belmont, und sie preist Porzia gegenüber Lorenzo."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Der Prozess",
+      "description": "Shylock schlägt jedes Angebot aus und verlangt sein Pfund Fleisch. Porzia, als junger Rechtsgelehrter Balthasar verkleidet, bittet um Gnade und wendet dann das Gesetz gegen Shylock: Er darf Fleisch nehmen, aber kein Blut. Shylock verliert sein Vermögen und wird gezwungen, Christ zu werden. Bassanio gibt Balthasar zum Lohn Porzias Ring."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Nerissas Ring",
+      "description": "Nerissa, noch verkleidet, plant, auch Graziano ihren Ring abzunehmen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Mondschein in Belmont",
+      "description": "Lorenzo und Jessica plaudern unter dem Mond. Die anderen kehren zurück, und die Frauen necken ihre Männer wegen der fehlenden Ringe, bevor sie die Wahrheit enthüllen. Antonio erfährt, dass drei seiner Schiffe doch heil angekommen sind."
+    }
+  ],
+  "title": "Der Kaufmann von Venedig",
+  "author": "William Shakespeare"
+}

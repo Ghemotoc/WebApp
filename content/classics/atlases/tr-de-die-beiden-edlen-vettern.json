@@ -1,0 +1,427 @@
+{
+  "id": "tr-de-die-beiden-edlen-vettern",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Palämon",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein thebanischer Edelmann, Neffe des Königs Kreon",
+        "personality": "Leidenschaftlich und heftig.",
+        "arc": "Von Theseus gefangen, verliebt er sich auf den ersten Blick in Emilia und kämpft mit seinem Vetter um sie."
+      }
+    },
+    {
+      "name": "Arcites",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein thebanischer Edelmann, Neffe des Königs Kreon",
+        "personality": "Höflich und tapfer.",
+        "arc": "Freigelassen und verbannt, kehrt er verkleidet zurück, um Emilia zu dienen, gewinnt das Turnier und stirbt."
+      }
+    },
+    {
+      "name": "Emilia",
+      "role": "deuteragonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Schwester der Hippolyta",
+        "personality": "Nachdenklich; sie hält die Erinnerung an eine Mädchenfreundschaft hoch und kann zwischen den Vettern nicht wählen."
+      }
+    },
+    {
+      "name": "Theseus",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Herzog von Athen"
+      }
+    },
+    {
+      "name": "Hippolyta",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Königin der Amazonen, Braut des Theseus"
+      }
+    },
+    {
+      "name": "Pirithous",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Der liebste Freund des Theseus"
+      }
+    },
+    {
+      "name": "Die Tochter des Kerkermeisters",
+      "speaker": [
+        "Tochter"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Tochter von Palämons Kerkermeister",
+        "arc": "Verliebt sich in Palämon, befreit ihn, wird im Wald verlassen und verliert den Verstand."
+      }
+    },
+    {
+      "name": "Der Kerkermeister",
+      "speaker": [
+        "Kerkermeister"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Hüter des Gefängnisses"
+      }
+    },
+    {
+      "name": "Der Freier",
+      "speaker": [
+        "Freier"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Freier der Tochter des Kerkermeisters",
+        "backstory": "Gibt sich als Palämon aus, um sie zu heilen."
+      }
+    },
+    {
+      "name": "Der Doctor",
+      "speaker": [
+        "Doctor"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Behandelt den Wahnsinn der Tochter"
+      }
+    },
+    {
+      "name": "Gerrold",
+      "speaker": [
+        "Gerrold"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein eitler Schulmeister, der den Morristanz der Landleute anführt"
+      }
+    },
+    {
+      "name": "Die drei Königinnen",
+      "speaker": [
+        "Erste",
+        "Zweite",
+        "Dritte",
+        "Erste Königin",
+        "Zweite Königin",
+        "Dritte Königin",
+        "Alle Drei"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Witwen, deren Gatten im Kampf gegen Kreon fielen und unbestattet liegen"
+      }
+    },
+    {
+      "name": "Die Landleute",
+      "speaker": [
+        "Erster Landmann",
+        "Zweiter Landmann",
+        "Dritter Landmann",
+        "Vierter Landmann",
+        "Dritter Langmann",
+        "Erster Bauer",
+        "Zweiter Bauer",
+        "Dritter Bauer",
+        "Vierter Bauer"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Dorfleute, die vor Theseus tanzen"
+      }
+    },
+    {
+      "name": "Valerius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein thebanischer Edelmann"
+      }
+    },
+    {
+      "name": "Kreon",
+      "role": "mentioned",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Tyrannischer König von Theben, Oheim der Vettern"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Palämon",
+      "to": "Arcites",
+      "kind": "cousin_of",
+      "cousin_degree": 1,
+      "note": "Geschworene Freunde, bis sie Emilia sehen."
+    },
+    {
+      "from": "Palämon",
+      "to": "Arcites",
+      "kind": "enemy_of",
+      "from_chapter": "Zweiter Act, Zweite Scene"
+    },
+    {
+      "from": "Palämon",
+      "to": "Emilia",
+      "kind": "loves",
+      "from_chapter": "Zweiter Act, Zweite Scene"
+    },
+    {
+      "from": "Arcites",
+      "to": "Emilia",
+      "kind": "loves",
+      "from_chapter": "Zweiter Act, Zweite Scene"
+    },
+    {
+      "from": "Kreon",
+      "to": "Palämon",
+      "kind": "custom",
+      "custom_label": "Oheim von",
+      "reverse_label": "Neffe von"
+    },
+    {
+      "from": "Kreon",
+      "to": "Arcites",
+      "kind": "custom",
+      "custom_label": "Oheim von",
+      "reverse_label": "Neffe von"
+    },
+    {
+      "from": "Theseus",
+      "to": "Hippolyta",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Hippolyta",
+      "to": "Emilia",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Theseus",
+      "to": "Pirithous",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Theseus",
+      "to": "Kreon",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Der Kerkermeister",
+      "to": "Die Tochter des Kerkermeisters",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Die Tochter des Kerkermeisters",
+      "to": "Palämon",
+      "kind": "loves"
+    },
+    {
+      "from": "Der Freier",
+      "to": "Die Tochter des Kerkermeisters",
+      "kind": "loves"
+    },
+    {
+      "from": "Arcites",
+      "to": "Theseus",
+      "kind": "works_for",
+      "note": "Verkleidet, als Diener der Emilia.",
+      "from_chapter": "Zweiter Act, Fünfte Scene"
+    },
+    {
+      "from": "Palämon",
+      "to": "Emilia",
+      "kind": "partner_of",
+      "note": "Ihm nach dem Tod des Arcites gegeben.",
+      "from_chapter": "Fünfter Act, Vierte Scene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Zwei Vettern und treue Freunde, Palämon und Arcites, geraten in die Gefangenschaft des Theseus von Athen. Aus ihrer Zelle verlieben sich beide in Emilia, und ihre Freundschaft wird zur Rivalität. Unterdessen befreit die Tochter des Kerkermeisters, die Palämon liebt, ihn und verliert den Verstand, als er sie verlässt."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Athen",
+          "body": "Die Stadt des Theseus, wo das Stück mit einer Hochzeit beginnt, die drei trauernde Königinnen unterbrechen.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Theben",
+          "body": "Vom Tyrannen Kreon beherrscht, den Theseus besiegt.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Das Gefängnis",
+          "body": "Wo die Vettern Emilia zum ersten Mal unten im Garten sehen.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Der Wald",
+          "body": "Wo die Vettern sich zum Kampf treffen und die Tochter des Kerkermeisters wahnsinnig umherirrt.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Altäre",
+          "body": "Vor dem Turnier betet Arcites zu Mars, Palämon zu Venus und Emilia zu Diana.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Säule",
+          "body": "Die Regel des Turniers: Der Verlierer und seine Ritter sollen hingerichtet werden.",
+          "tags": [
+            "Gegenstand"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Freundschaft und Liebe",
+          "body": "Die Liebe zu einer Frau zerstört eine Freundschaft, die fürs Leben geschworen war."
+        },
+        {
+          "title": "Zufall und Götter",
+          "body": "Jeder Gott erhört das Gebet, das an ihn gerichtet wird, aber anders, als jemand erwartet hat."
+        },
+        {
+          "title": "Wahnsinn und Liebe",
+          "body": "Der Wahnsinn der Tochter spiegelt die \"edlere\" Torheit der Vettern."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Nach Chaucers Erzählung des Ritters aus den Canterbury-Erzählungen. Geschrieben um 1613 bis 1614 mit John Fletcher; zuerst 1634 gedruckt. Die deutsche Übersetzung stammt von Ferdinand Adolf Gelbcke."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Prolog",
+      "title": "Prolog",
+      "description": "Der Sprecher kündigt eine Geschichte nach Chaucer an."
+    },
+    {
+      "chapter": "Erster Act, Erste Scene",
+      "title": "Die drei Königinnen",
+      "description": "Drei verwitwete Königinnen unterbrechen die Hochzeit des Theseus und bitten ihn, gegen Kreon zu ziehen, der ihre Gatten nicht bestatten lässt. Er willigt ein."
+    },
+    {
+      "chapter": "Erster Act, Zweite Scene",
+      "title": "Die Vettern in Theben",
+      "description": "Palämon und Arcites verachten ihren Oheim Kreon, wollen aber für Theben kämpfen."
+    },
+    {
+      "chapter": "Erster Act, Vierte Scene",
+      "title": "Gefangen genommen",
+      "description": "Nach dem Sieg werden die verwundeten Vettern gefunden und als Gefangene nach Athen gebracht."
+    },
+    {
+      "chapter": "Zweiter Act, Zweite Scene",
+      "title": "Emilia im Garten",
+      "description": "Im Gefängnis schwören die Vettern einander ewige Freundschaft, dann sehen beide Emilia und streiten bitter um sie."
+    },
+    {
+      "chapter": "Zweiter Act, Vierte Scene",
+      "title": "Die Liebe der Tochter",
+      "description": "Die Tochter des Kerkermeisters gesteht, dass sie Palämon liebt, und beschließt, ihn zu befreien."
+    },
+    {
+      "chapter": "Zweiter Act, Fünfte Scene",
+      "title": "Arcites verkleidet",
+      "description": "Der verbannte Arcites kehrt verkleidet zurück, siegt bei den Spielen und wird Emilias Diener."
+    },
+    {
+      "chapter": "Dritter Act, Erste Scene",
+      "title": "Begegnung im Wald",
+      "description": "Der entflohene Palämon findet Arcites im Wald; sie verabreden einen Kampf."
+    },
+    {
+      "chapter": "Dritter Act, Fünfte Scene",
+      "title": "Der Morristanz",
+      "description": "Die Landleute des Schulmeisters tanzen mit der wahnsinnigen Tochter vor Theseus."
+    },
+    {
+      "chapter": "Dritter Act, Sechste Scene",
+      "title": "Der unterbrochene Kampf",
+      "description": "Theseus findet die Vettern im Kampf und verurteilt sie; die Frauen bitten für sie, und er setzt stattdessen ein Turnier in einem Monat an, mit dem Tod für den Verlierer."
+    },
+    {
+      "chapter": "Vierter Act, Dritte Scene",
+      "title": "Die Kur des Doctors",
+      "description": "Der Doctor rät dem Freier, um die Tochter als Palämon zu werben."
+    },
+    {
+      "chapter": "Fünfter Act, Erste Scene",
+      "title": "Gebete",
+      "description": "Arcites betet zu Mars, Palämon zu Venus, Emilia zu Diana."
+    },
+    {
+      "chapter": "Fünfter Act, Dritte Scene",
+      "title": "Das Turnier",
+      "description": "Emilia will nicht zusehen; sie hört die Berichte, während Arcites siegt."
+    },
+    {
+      "chapter": "Fünfter Act, Vierte Scene",
+      "title": "Der Sturz des Arcites",
+      "description": "Palämon steht schon am Block, als die Nachricht kommt, dass Arcites' Pferd ihn abgeworfen und zerquetscht hat. Sterbend gibt Arcites Emilia seinem Vetter."
+    },
+    {
+      "chapter": "Epilog",
+      "title": "Epilog",
+      "description": "Der Sprecher bittet die Zuschauer um Nachsicht."
+    }
+  ],
+  "title": "Die beiden edlen Vettern",
+  "author": "William Shakespeare"
+}

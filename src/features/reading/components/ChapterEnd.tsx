@@ -3,7 +3,8 @@
  * website new look, kit `.endline`, `.endrow` and `.endmeta`; NEWLOOK-5b).
  *
  * As drawn, under the last paragraph with no rule:
- *   1. the end line (ChapterEndLine): "Next: chapter 15, The lamp room · New today · 12 min"
+ *   1. the end line (ChapterEndLine): "Next: chapter 15, The lamp room · New today · 2,480 words ·
+ *      12 min"
  *      when the next chapter is out (B05), "That's the end of the story · Completed · 9
  *      chapters" after the chapter the writer marked as the last (B06), nothing after the latest
  *      chapter so far (B02);
