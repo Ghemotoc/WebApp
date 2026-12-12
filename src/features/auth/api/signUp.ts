@@ -88,14 +88,7 @@ export function signUpFailureFromCode(code: string | undefined): SignUpFailure {
 /** The answers the sign-up trigger (and finish_social_sign_up()) reads besides the email. */
 export type SignUpDataAnswers = Pick<
   SignUpAnswers,
-  | 'birthDay'
-  | 'birthMonth'
-  | 'birthYear'
-  | 'handle'
-  | 'country'
-  | 'legalRegion'
-  | 'waitlistInterest'
-  | 'newsEmails'
+  'birthDay' | 'birthMonth' | 'birthYear' | 'handle' | 'waitlistInterest' | 'newsEmails'
 >;
 
 /**
@@ -141,11 +134,8 @@ export function signUpData(answers: SignUpDataAnswers, context: SignUpContext) {
     locale: context.locale,
     // The username from the form; the trigger checks it with check_handle() (S1-E2-04).
     handle: answers.handle,
-    // The country the person lives in, and its region with its own age law if any: their ages
-    // follow it (MARKETS-1). The trigger checks both against country_age_rules.
-    country: answers.country,
-    legal_region: answers.legalRegion,
-    // The country, signed by our Pages Function; the trigger checks it (S1-E2-10).
+    // The country, signed by our Pages Function: the only country the trigger reads (S1-E2-10).
+    // Nobody types a country any more (AUD-2; Robert, 12 Dec 2026, Terms of use 1.1).
     signup_context: context.signupToken,
     // The scrambled IP address, signed; the trigger keeps it 30 days to spot a returning banned
     // account for a moderator, never to block anyone (bundle ADMIN-2, part f2).

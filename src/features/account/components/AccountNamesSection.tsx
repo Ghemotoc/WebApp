@@ -4,7 +4,8 @@
  *
  * The board's "Name … only you and our team see this" row is left out on purpose: the platform
  * never collects legal names (S1-E2-04, "Legal and compliance"; CLAUDE.md rule 5). Email, year of
- * birth and the county or region come with later stories; the country setting is MARKETS-1's.
+ * birth and the county or region come with later stories. The country is neither shown nor asked: it
+ * comes from the connection at sign-up and staff correct it on request (AUD-2; Robert, 12 Dec 2026).
  * Who shows it: SettingsPage. The two forms save separately, so a refusal in one never loses the
  * other.
  */
@@ -13,7 +14,6 @@ import { useTranslation } from 'react-i18next';
 import type { MyNames } from '../api/accountNames';
 import type { useMyNames } from '../hooks/useMyNames';
 
-import { CountrySetting } from './CountrySetting';
 import { HandleSettingsForm } from './HandleSettingsForm';
 import { PenNameSettingsForm } from './PenNameSettingsForm';
 
@@ -44,10 +44,6 @@ export function AccountNamesSection({ account, names }: AccountNamesSectionProps
       <HandleSettingsForm account={account} names={names} />
       <div className="border-t border-border pt-6">
         <PenNameSettingsForm account={account} names={names} />
-      </div>
-      {/* The country the person lives in, which sets the ages that apply (MARKETS-1). */}
-      <div className="border-t border-border pt-6">
-        <CountrySetting names={names} />
       </div>
     </section>
   );

@@ -98,22 +98,6 @@
     "actionFailed": "Nu a mers. Verifică-ți conexiunea și încearcă din nou.",
     "lagNote": "Un dispozitiv deconectat nu își mai poate reînnoi accesul; poate rămâne deschis cel mult o oră."
   },
-  "country": {
-    "label": "Țara în care locuiești",
-    "unknown": "Încă nu știm",
-    "note": "Legea locului în care trăiești stabilește unele vârste, de exemplu când trebuie să fie de acord un părinte.",
-    "change": "Schimbă țara",
-    "save": "Salvează țara",
-    "saving": "Se salvează…",
-    "cancel": "Renunță",
-    "saved": "Salvat. Acum se aplică regulile locului în care trăiești.",
-    "consentNeeded": "Salvat. Acolo unde locuiești, din cauza vârstei tale, trebuie să fie de acord un părinte sau tutore. Roagă-l până pe {{date}}. Până atunci poți scrie în continuare.",
-    "failures": {
-      "under_country_age": "Cei de vârsta ta nu pot folosi {{productName}} în acea țară, așa că nu am schimbat-o.",
-      "unknown_country": "Alege o țară din listă.",
-      "unreachable": "Nu am putut salva țara. Verifică conexiunea și încearcă din nou."
-    }
-  },
   "sanction": {
     "suspension": {
       "title": "Cont suspendat până la {{until}}.",
@@ -281,9 +265,6 @@
       "heading": "Nume și limbă",
       "languageLabel": "Limba interfeței",
       "languageHint": "Limba meniurilor și a butoanelor. {{productName}} se deschide în română pentru toată lumea. Dacă preferi engleza, alege-o aici sau din meniul de limbă. Se aplică pe toate dispozitivele tale.",
-      "countryHeading": "Țara",
-      "countryBody": "Îți aflăm țara din conexiune, așa că nu te întrebăm. O vezi în Setări.",
-      "countryDetected": "Îți aflăm țara din conexiune: {{country}}. O poți schimba în Setări.",
       "regionLabel": "Județul (opțional)",
       "regionNone": "Prefer să nu spun",
       "regionHint": "Doar dacă îl alegi. Îl folosim numai pentru raftul „Populare în zona ta”. Nu urmărim niciodată unde ești."

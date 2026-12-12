@@ -9,8 +9,9 @@
 -- - sign-up: the chosen country is checked and never "ZZ"; Australia refuses a 14-year-old;
 -- - policy country_age_rules_select_public: anyone may read the rules, nobody writes them directly;
 -- - admin_save_age_rule(): owner and admin only, with a reason, audited with before and after;
--- - set_my_country(): the new country's rule decides, a refused change saves nothing, and a new
---   need for a parent's consent starts 14 days' grace; so does a rule change by staff;
+-- - set_my_country() is closed to members and visitors (AUD-2; Robert, 12 Dec 2026); a country
+--   staff give a member applies at once, and a rule change by staff that newly needs a parent's
+--   consent starts 14 days' grace;
 -- - after the grace the account waits for a parent, read-only.
 -- Personas: kid_14_waiting (…04, born 14 years ago, Romania), admin (…09), moderator (…10).
 -- Test data: rolled back.
@@ -97,14 +98,19 @@ select pg_temp.as_postgres();
 select is(public.account_state('00000000-0000-4000-8000-000000000004'), 'awaiting_parental_consent',
   'in Romania a 14-year-old waits for a parent');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000004');
-select throws_ok($$ select public.set_my_country('AU') $$, '23514', null,
-  'set_my_country(): Australia refuses someone this young');
+select throws_ok($$ select public.set_my_country('GB') $$, '42501', null,
+  'set_my_country(): a member can no longer change their own country (AUD-2)');
 select is((select country_code from public.profiles where id = '00000000-0000-4000-8000-000000000004'), 'RO',
-  'and the refused change is not saved');
-select throws_ok($$ select public.set_my_country('Romania') $$, '23514', null,
-  'set_my_country(): a code that isn''t one is refused');
-select is(public.set_my_country('gb') ->> 'consent_needed', 'false', 'set_my_country(): the UK asks for no parent at 14');
+  'and the country stays the one from the connection');
+select ok(not has_function_privilege('anon', 'public.set_my_country(text, text)', 'execute'),
+  'set_my_country(): closed to visitors too');
+-- Staff correct the country on request (Terms of use 1.1); here the test moves the member to the
+-- UK directly, as admin_set_member_detail() would.
 select pg_temp.as_postgres();
+update public.profiles set country_code = 'GB', legal_region_code = ''
+  where id = '00000000-0000-4000-8000-000000000004';
+select is((public.needs_country_consent('00000000-0000-4000-8000-000000000004')), false,
+  'the UK asks for no parent at 14');
 select isnt(public.account_state('00000000-0000-4000-8000-000000000004'), 'awaiting_parental_consent',
   'so the account no longer waits for one');
 

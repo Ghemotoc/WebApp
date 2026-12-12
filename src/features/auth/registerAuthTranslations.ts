@@ -9,8 +9,7 @@
  * The auth pages load in their own files, so their texts now travel with them, both languages
  * together. Same pattern as the editor's texts (src/features/writing/registerEditorTranslations.ts).
  * Who calls it: every component that shows auth text, through useAuthTranslation(): the pages in
- * src/features/auth/components and the parts other screens borrow (CountryFields in Settings,
- * SocialButtons and PasswordInput on the staff sign-in and the account deletion check).
+ * src/features/auth/components and the parts other screens borrow (SocialButtons and PasswordInput on the staff sign-in and the account deletion check).
  */
 import { createNamespaceTranslations } from '@/lib/namespace-translations';
 import englishAuth from '@/locales/en/auth.json';
