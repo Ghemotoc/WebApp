@@ -5,8 +5,9 @@
  * Who runs it: `npm run test:e2e` (Supabase started first).
  * What it proves:
  * - a visitor sees the CMS title beside a passage from the first chapter of an all-ages classic,
- *   with its title and author, "Read from here" opening that chapter, and "Another passage"
- *   moving to another classic;
+ *   guesses which story it is from three titles ("Which story is this?", HERO-1, Robert 12 Dec
+ *   2026, 04:51 UTC), then sees the answer with "Read from here" opening that chapter, and
+ *   "Another passage" moving to another classic;
  * - the blocks come in Robert's order (4 Dec 2026, 12:52 UTC): "Everything a story needs",
  *   Trending, "Start in 3 steps", Completed, "Why readers and writers stay", then the questions;
  *   and the page shows no advert;
@@ -17,7 +18,7 @@
  * - at 390, 768 and 1440 px, light and night, Romanian and English: axe finds no serious or
  *   critical issue, nothing scrolls sideways and no doodle is drawn (DoD design rules; CLAUDE.md
  *   rules 9 and 21).
- * Test data: two Romanian classics for all ages by a made-up author, removed afterwards.
+ * Test data: three Romanian classics for all ages by a made-up author, removed afterwards.
  */
 import { type Browser } from '@playwright/test';
 import { expect, test } from './support/test';
@@ -36,7 +37,7 @@ function cleanUp() {
     delete from public.classic_authors where name = '${authorName}';`);
 }
 
-/** Two published Romanian classics for all ages, each with a first chapter of real paragraphs. */
+/** Three published Romanian classics (a guess needs three titles) for all ages, each with a first chapter of real paragraphs. */
 function seedClassics() {
   cleanUp();
   runSql(`insert into public.classic_authors (name, died_year) values ('${authorName}', 1889);
@@ -45,7 +46,7 @@ function seedClassics() {
     select '00000000-0000-4000-8000-000000000001', 'landing-e2e-' || number, 'Pasaj clasic ' || number,
       'x', 'ro', (select id from public.categories where slug = 'fiction'), 'completed', 'all_ages',
       now(), now(), (select id from public.classic_authors where name = '${authorName}')
-    from generate_series(1, 2) as number;
+    from generate_series(1, 3) as number;
     insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
       word_count, status, published_title, published_body, published_word_count, first_published_at)
     select id, user_id, 'lnde2e0' || right(slug, 1), 1, 'Unu', 'x', 40, 'published', 'Unu',
@@ -76,17 +77,36 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
   test.beforeAll(seedClassics);
   test.afterAll(cleanUp);
 
-  test('a visitor sees a passage from a classic and can ask for another', async ({ browser }) => {
+  test('a visitor guesses which classic a passage is from and can ask for another', async ({
+    browser,
+  }) => {
     const page = await openLanding(browser, 'ro');
     const passage = page.getByRole('article', { name: 'Dintr-un clasic' });
     await expect(passage).toBeVisible();
-    const readFromHere = passage.getByRole('link', { name: /^Citește de aici: .+$/ });
-    await expect(readFromHere).toHaveAttribute('href', /^\/s\/[a-z0-9-]+\/[a-z0-9]{8}$/);
-    const firstAddress = await readFromHere.getAttribute('href');
 
-    // "Another passage" always moves to another classic.
+    /**
+     * Opens the guess, picks the first of the three titles and returns the "Read from here"
+     * address the answer shows.
+     */
+    async function guessAndReadAddress(): Promise<string | null> {
+      await passage.getByRole('button', { name: 'Din ce poveste e?' }).click();
+      const choices = passage.getByRole('group', { name: 'Din ce poveste e?' }).getByRole('button');
+      await expect(choices).toHaveCount(3);
+      // Opening the guess puts the keyboard on the first title.
+      await expect(choices.first()).toBeFocused();
+      await choices.first().click();
+      await expect(choices.first()).toHaveAttribute('aria-pressed', 'true');
+      await expect(passage.getByText(/^(Corect:|Nu aceasta\.)/)).toBeVisible();
+      const readFromHere = passage.getByRole('link', { name: /^Citește de aici: .+$/ });
+      await expect(readFromHere).toHaveAttribute('href', /^\/s\/[a-z0-9-]+\/[a-z0-9]{8}$/);
+      return readFromHere.getAttribute('href');
+    }
+
+    const firstAddress = await guessAndReadAddress();
+    // "Another passage" always moves to another classic, with a fresh guess.
     await passage.getByRole('button', { name: 'Alt pasaj' }).click();
-    await expect(readFromHere).not.toHaveAttribute('href', firstAddress ?? '');
+    await expect(passage.getByRole('link', { name: /^Citește de aici: .+$/ })).toHaveCount(0);
+    expect(await guessAndReadAddress()).not.toBe(firstAddress);
     await page.context().close();
   });
 

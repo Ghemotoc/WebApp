@@ -10,12 +10,15 @@
 -- - landing_passage() for a visitor (allowed): a passage of 12 to 60 words from the first chapter
 --   of a classic rated for all ages, with its title, author and chapter; never a classic rated
 --   older, hidden in a country or removed by staff (denied), and "Another passage" skips the
---   story shown; the internal helpers stay closed to visitors and members.
+--   story shown; the internal helpers stay closed to visitors and members;
+-- - HERO-1: with it come three choices for "Which story is this?", the passage's own story and two
+--   others from the same pool (never a classic rated older, hidden in a country or removed), each
+--   title once; fewer when the pool is that small.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(16);
+select plan(19);
 
 /* ---------- 1. Version 1 and the checks ---------- */
 
@@ -95,13 +98,19 @@ from public.stories where slug like 'landing-473-%';
 insert into public.moderated_items (user_id, item_type, item_id, state, moderated_by_user_id, note)
 select user_id, 'story', id, 'hidden', '00000000-0000-4000-8000-000000000009', 'Test 473'
 from public.stories where slug = 'landing-473-removed';
+-- HERO-1: a third classic for all ages with no chapter yet: never the passage, but a wrong choice.
+insert into public.stories (user_id, slug, title, blurb, language_code, category_id,
+  completion_status, rating, first_published_at, last_chapter_published_at, classic_author_id)
+values ('00000000-0000-4000-8000-000000000001', 'landing-473-third', 'Landing third', 'x', 'en',
+  (select id from public.categories where slug = 'fiction'), 'completed', 'all_ages', now(), now(),
+  (select id from public.classic_authors where name = 'Landing Author 473'));
 
 set local role anon;
 select ok((select bool_and(public.landing_passage('en', null) ->> 'story_slug'
                            in ('landing-473-open', 'landing-473-second'))
            from generate_series(1, 40)),
   'allowed: a visitor gets a passage only from an all-ages classic every country may read, never one rated older, hidden in a country or removed');
-select is(public.landing_passage('en', 'landing-473-second') - 'story_slug' - 'story_title',
+select is(public.landing_passage('en', 'landing-473-second') - 'story_slug' - 'story_title' - 'choices',
   jsonb_build_object('passage', 'The open river ran quietly past the mill, and the miller''s daughter counted the boats until the evening bell called her home.',
     'author', 'Landing Author 473', 'chapter_code', 'lnd47ope', 'chapter_title', 'One'),
   'the passage is a paragraph that reads alone, never the heading or a short line, with its author and chapter');
@@ -109,12 +118,27 @@ select is(public.landing_passage('en', 'landing-473-open') ->> 'story_slug', 'la
   'Another passage skips the story shown');
 select is(public.landing_passage('ro', null) ->> 'story_slug' in ('landing-473-open', 'landing-473-second'), true,
   'a language with no classic falls back to English');
+select ok((select bool_and(jsonb_array_length(answer -> 'choices') = 3
+                           and (answer -> 'choices') @> jsonb_build_array(jsonb_build_object(
+                             'title', answer ->> 'story_title', 'author', 'Landing Author 473'))
+                           and (select count(distinct choice ->> 'title') = 3
+                                from jsonb_array_elements(answer -> 'choices') as choice))
+           from (select public.landing_passage('en', null) as answer
+                 from generate_series(1, 20)) as answers),
+  'HERO-1: three choices, the passage''s own story among them, each title once');
+select ok((select bool_and(choice ->> 'title' in ('Landing open', 'Landing second', 'Landing third'))
+           from generate_series(1, 20),
+                jsonb_array_elements(public.landing_passage('en', null) -> 'choices') as choice),
+  'HERO-1: a wrong choice is never a classic rated older, hidden in a country or removed');
+select is(jsonb_array_length(public.landing_passage('en', 'landing-473-second') -> 'choices'), 2,
+  'HERO-1: fewer choices when the pool is that small (the page then shows the source)');
 select throws_ok($$ select * from public.landing_paragraphs('x') $$, '42501', null,
   'denied: the paragraph helper stays closed to visitors');
 reset role;
 
 -- When no classic fits, the panel stays away.
-update public.stories set rating = '16_plus' where slug in ('landing-473-open', 'landing-473-second');
+update public.stories set rating = '16_plus'
+where slug in ('landing-473-open', 'landing-473-second', 'landing-473-third');
 select is(public.landing_passage('en', null), null::jsonb,
   'no classic fits: the answer is empty and the panel stays away');
 

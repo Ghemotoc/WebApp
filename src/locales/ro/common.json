@@ -317,6 +317,10 @@
       "readFromHere": "Citește de aici",
       "readFromHereLabel": "Citește de aici: {{title}}",
       "anotherPassage": "Alt pasaj",
+      "guessButton": "Din ce poveste e?",
+      "guessHeading": "Din ce poveste e?",
+      "guessRight": "Corect: este <b>{{title}}</b> de {{author}}.",
+      "guessWrong": "Nu aceasta. Este <b>{{title}}</b> de {{author}}.",
       "sketch": {
         "prose": "Proză",
         "poem": "Poezie",
