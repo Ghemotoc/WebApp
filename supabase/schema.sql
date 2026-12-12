@@ -53245,10 +53245,22 @@ CREATE OR REPLACE FUNCTION "public"."rising_writers"("page_size" integer DEFAULT
     union
     select blocks.user_id from public.blocks, caller where blocks.blocked_user_id = caller.id
   ),
+  -- SWITCHFIX-1: only writers with a public story first published inside the rising window can
+  -- be rising, so find them from plain columns first and run the costly checks below on their
+  -- stories alone (the classics account's thousands of stories timed out on the live site).
+  cutoff as (
+    select now() - make_interval(days => (public.setting_value('rising_writer_days'))::text::integer) as at
+  ),
+  candidates as (
+    select distinct stories.user_id from public.stories, cutoff
+    where stories.deleted_at is null and stories.visibility = 'public' and not stories.class_only
+      and stories.first_published_at >= cutoff.at
+  ),
   -- Stories anyone may find: public, not class-only, readable, not moderated or restricted.
   open_stories as (
     select stories.* from public.stories
-    where stories.deleted_at is null and stories.visibility = 'public' and not stories.class_only
+    where stories.user_id in (select candidates.user_id from candidates)
+      and stories.deleted_at is null and stories.visibility = 'public' and not stories.class_only
       and public.story_has_readable_chapter(stories.id)
       and not public.is_moderated_away('story', stories.id)
       and not exists (select 1 from public.story_restrictions
