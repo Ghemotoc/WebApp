@@ -1,0 +1,419 @@
+{
+  "id": "tr-de-die-beiden-veroneser",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Valentin",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein junger Edelmann aus Verona",
+        "origin": "Verona",
+        "personality": "Offen, treu und romantisch; erst spottet er über die Liebe, dann verliebt er sich heftig in Silvia.",
+        "arc": "Aus Mailand verbannt, wird er Hauptmann einer Räuberbande und vergibt am Ende dem Freund, der ihn verraten hat.",
+        "key_lines": "\"Wer stets zu Haus bleibt, hat nur Witz fürs Haus.\""
+      }
+    },
+    {
+      "name": "Proteus",
+      "role": "deuteragonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein junger Edelmann aus Verona",
+        "origin": "Verona",
+        "personality": "Charmant und wankelmütig, wie sein Name; neue Begierde siegt bei ihm über Freundschaft und sein Versprechen an Julia.",
+        "arc": "Nach Mailand geschickt, verliebt er sich in Silvia, verrät Valentin an den Herzog und stellt ihr nach, bis er ertappt wird und bereut.",
+        "key_lines": "\"Ich bin mir selber näher als der Freund\""
+      }
+    },
+    {
+      "name": "Julia",
+      "role": "deuteragonist",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Sebastian (ihre Verkleidung als Page)",
+        "occupation": "Eine edle Veroneserin",
+        "origin": "Verona",
+        "personality": "Lebhaft, liebevoll und standhaft.",
+        "arc": "Sie folgt Proteus als Knabe verkleidet nach Mailand, dient ihm als Page und überbringt Silvia seine Liebespfänder."
+      }
+    },
+    {
+      "name": "Silvia",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Tochter des Herzogs von Mailand",
+        "origin": "Mailand",
+        "personality": "Geistreich, treu und mutig; sie weist Proteus ab und flieht, um Valentin zu suchen."
+      }
+    },
+    {
+      "name": "Flink",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Diener des Valentin",
+        "personality": "Ein schneller, wortspielender Spaßmacher."
+      }
+    },
+    {
+      "name": "Lanz",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Diener des Proteus",
+        "personality": "Ein langsamer, gutmütiger Spaßmacher, der an seinem Hund Krabb hängt.",
+        "key_lines": "\"Ich denke, Krabb, mein Hund, ist der allerhartherzigste Hund auf der ganzen Welt\""
+      }
+    },
+    {
+      "name": "Krabb",
+      "role": "mentioned",
+      "gender": "he",
+      "sheet": {
+        "species": "Hund",
+        "personality": "Durch nichts zu rühren, zur Verzweiflung seines Herrn."
+      }
+    },
+    {
+      "name": "Lucetta",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Kammermädchen der Julia"
+      }
+    },
+    {
+      "name": "Der Herzog von Mailand",
+      "speaker": [
+        "Herzog"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Herrscher von Mailand",
+        "wants": "Seine Tochter Silvia mit dem reichen, törichten Thurio zu verheiraten."
+      }
+    },
+    {
+      "name": "Thurio",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein törichter Nebenbuhler um Silvia"
+      }
+    },
+    {
+      "name": "Antonio",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Vater des Proteus"
+      }
+    },
+    {
+      "name": "Panthino",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Diener des Antonio"
+      }
+    },
+    {
+      "name": "Eglamour",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Edelmann, der Silvia bei der Flucht hilft"
+      }
+    },
+    {
+      "name": "Der Wirt",
+      "speaker": [
+        "Wirt"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Wirt in Mailand, bei dem Julia wohnt"
+      }
+    },
+    {
+      "name": "Die Räuber",
+      "speaker": [
+        "Erster Räuber",
+        "Zweiter Räuber",
+        "Dritter Räuber",
+        "Räuber"
+      ],
+      "role": "minor",
+      "gender": "they",
+      "sheet": {
+        "occupation": "Verbannte Edelleute, die im Wald bei Mantua leben",
+        "backstory": "Sie machen Valentin zu ihrem Hauptmann."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Valentin",
+      "to": "Proteus",
+      "kind": "friend_of",
+      "note": "Jugendfreunde; die Freundschaft wird durch Proteus' Verrat auf die Probe gestellt."
+    },
+    {
+      "from": "Proteus",
+      "to": "Julia",
+      "kind": "loves",
+      "note": "Sie tauschen Ringe, bevor er Verona verlässt."
+    },
+    {
+      "from": "Julia",
+      "to": "Proteus",
+      "kind": "loves"
+    },
+    {
+      "from": "Valentin",
+      "to": "Silvia",
+      "kind": "loves"
+    },
+    {
+      "from": "Silvia",
+      "to": "Valentin",
+      "kind": "loves"
+    },
+    {
+      "from": "Proteus",
+      "to": "Silvia",
+      "kind": "loves",
+      "note": "Eine plötzliche Leidenschaft, die ihn zum Verräter am Freund macht.",
+      "from_chapter": "Zweiter Aufzug, Vierte Szene"
+    },
+    {
+      "from": "Proteus",
+      "to": "Valentin",
+      "kind": "custom",
+      "custom_label": "verrät",
+      "reverse_label": "verraten von",
+      "from_chapter": "Dritter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Der Herzog von Mailand",
+      "to": "Silvia",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Antonio",
+      "to": "Proteus",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Thurio",
+      "to": "Silvia",
+      "kind": "custom",
+      "custom_label": "wirbt um",
+      "reverse_label": "umworben von"
+    },
+    {
+      "from": "Flink",
+      "to": "Valentin",
+      "kind": "works_for"
+    },
+    {
+      "from": "Lanz",
+      "to": "Proteus",
+      "kind": "works_for"
+    },
+    {
+      "from": "Lucetta",
+      "to": "Julia",
+      "kind": "works_for"
+    },
+    {
+      "from": "Panthino",
+      "to": "Antonio",
+      "kind": "works_for"
+    },
+    {
+      "from": "Julia",
+      "to": "Proteus",
+      "kind": "works_for",
+      "note": "Verkleidet als der Page Sebastian.",
+      "from_chapter": "Vierter Aufzug, Vierte Szene"
+    },
+    {
+      "from": "Eglamour",
+      "to": "Silvia",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Die Räuber",
+      "to": "Valentin",
+      "kind": "custom",
+      "custom_label": "folgen als Hauptmann",
+      "reverse_label": "Hauptmann von",
+      "from_chapter": "Vierter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Lanz",
+      "to": "Krabb",
+      "kind": "custom",
+      "custom_label": "besitzt",
+      "reverse_label": "gehört"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Zwei Freunde aus Verona kommen an den Hof des Herzogs in Mailand. Valentin verliebt sich in die Herzogstochter Silvia; Proteus, der sich Julia versprochen hat, verliebt sich ebenfalls in Silvia und verrät seinen Freund. Julia folgt ihm verkleidet, und in einem Wald voller Räuber löst sich alles auf."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Verona",
+          "body": "Heimat der beiden Freunde und Julias.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Mailand",
+          "body": "Der Hof des Herzogs, wohin junge Edelleute geschickt werden, um die Welt kennenzulernen.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Der Wald",
+          "body": "Wildes Grenzgebiet bei Mantua, wo verbannte Edelleute als Räuber leben und die Liebenden einander wiederfinden.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die seilgeknüpfte Leiter",
+          "body": "Valentins Plan, Silvia aus ihrem Turm zu entführen; der Herzog findet die Leiter unter seinem Mantel.",
+          "tags": [
+            "Gegenstand"
+          ]
+        },
+        {
+          "title": "Die Ringe",
+          "body": "Julia und Proteus tauschen in Verona Ringe. Später schickt Proteus Julias Ring an Silvia, durch Julias eigene Hand.",
+          "tags": [
+            "Gegenstand"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Freundschaft und Liebe",
+          "body": "Was zählt mehr: ein Freund oder eine Geliebte? Der Schluss des Stücks stellt die Frage ohne Umschweife."
+        },
+        {
+          "title": "Beständigkeit",
+          "body": "Julia und Silvia bleiben treu, während Proteus sich mit dem Wind dreht."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Die Julia-Handlung geht auf Jorge de Montemayors spanischen Roman Diana zurück. Wohl eines von Shakespeares frühesten Stücken (etwa 1589 bis 1593); zuerst 1623 gedruckt. Die deutsche Übersetzung stammt von Dorothea Tieck."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Valentin reist nach Mailand",
+      "description": "Valentin verabschiedet sich von Proteus und neckt ihn, weil er aus Liebe zu Julia daheim bleibt."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Julia zerreißt einen Brief",
+      "description": "Julia tut, als läge ihr nichts an Proteus' Liebesbrief, zerreißt ihn und sammelt dann die Stücke auf."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Proteus wird fortgeschickt",
+      "description": "Antonio beschließt, dass sein Sohn Valentin an den Hof des Herzogs folgen soll."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Ringe getauscht",
+      "description": "Proteus und Julia tauschen Ringe und Schwüre, bevor er abreist."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Lanz und sein Hund",
+      "description": "Lanz spielt den tränenreichen Abschied seiner Familie nach, während Krabb keine Träne vergießt."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Vierte Szene",
+      "title": "Proteus sieht Silvia",
+      "description": "Valentin stellt Proteus Silvia vor und vertraut ihm an, dass sie fliehen wollen. Proteus verliebt sich sofort in sie."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Sechste Szene",
+      "title": "Proteus wählt den Verrat",
+      "description": "Allein beschließt Proteus, Julia zu vergessen und dem Herzog von der Flucht zu erzählen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Siebente Szene",
+      "title": "Julia plant ihre Reise",
+      "description": "Julia beschließt, Proteus als Knabe verkleidet nach Mailand zu folgen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Valentin verbannt",
+      "description": "Von Proteus gewarnt, findet der Herzog die Strickleiter unter Valentins Mantel und verbannt ihn."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Hauptmann der Räuber",
+      "description": "Räuber im Wald halten Valentin an und bitten ihn, ihr Anführer zu werden."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Das Ständchen",
+      "description": "Verkleidet sieht Julia zu, wie Proteus Silvia ein Ständchen bringt (\"Wer ist Silvia?\"), und hört, wie Silvia ihn abweist."
+    },
+    {
+      "chapter": "Vierter Aufzug, Vierte Szene",
+      "title": "Julia überbringt den Ring",
+      "description": "Als Page wird Julia von Proteus geschickt, Silvia ihren eigenen Ring zu geben. Silvia lehnt ihn aus Mitleid mit dem verlassenen Mädchen ab."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Silvia flieht",
+      "description": "Silvia verlässt Mailand mit Eglamour, um Valentin zu suchen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Vierte Szene",
+      "title": "Wiedersehen im Wald",
+      "description": "Proteus rettet Silvia vor den Räubern und will ihr dann Gewalt antun. Valentin hält ihn auf; Proteus bereut, Julia gibt sich zu erkennen, und der Herzog gibt Silvia Valentin. Beide Paare sollen heiraten."
+    }
+  ],
+  "title": "Die beiden Veroneser",
+  "author": "William Shakespeare"
+}

@@ -1,0 +1,586 @@
+{
+  "id": "tr-de-koenig-heinrich-v",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "König Heinrich V.",
+      "speaker": [
+        "König Heinrich",
+        "Cönig Heinrich"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Harry; früher Prinz Heinrich",
+        "occupation": "König von England",
+        "age_or_born": "Geboren 1386",
+        "personality": "Gebieterisch, beredt und fromm; rücksichtslos, wenn er muss, und fähig, mit einfachen Soldaten zu reden.",
+        "key_lines": "\"Noch einmal stürmt, noch einmal, lieben Freunde!\"; \"Uns wen'ge, uns beglücktes Häuflein Brüder\""
+      }
+    },
+    {
+      "name": "Der Chorus",
+      "speaker": [
+        "Chorus"
+      ],
+      "role": "supporting",
+      "gender": "they",
+      "sheet": {
+        "occupation": "Spricht die Prologe und den Epilog",
+        "key_lines": "\"Oh! eine Feuermuse\""
+      }
+    },
+    {
+      "name": "Fluellen",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein walisischer Hauptmann",
+        "personality": "Pedantisch in Sachen Kriegskunst, tapfer und treu."
+      }
+    },
+    {
+      "name": "Gower",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein englischer Hauptmann"
+      }
+    },
+    {
+      "name": "Hauptmann Jamy",
+      "speaker": [
+        "Jamy"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein schottischer Hauptmann"
+      }
+    },
+    {
+      "name": "Hauptmann Macmorris",
+      "speaker": [
+        "Macmorris"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein irischer Hauptmann"
+      }
+    },
+    {
+      "name": "Pistol",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein großsprecherischer Soldat, früher Falstaffs Gefolgsmann",
+        "backstory": "Hat Frau Hurtig geheiratet."
+      }
+    },
+    {
+      "name": "Bardolph",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Soldat, Falstaffs alter Gefolgsmann",
+        "backstory": "In Frankreich gehängt, weil er eine Kirche bestohlen hat."
+      }
+    },
+    {
+      "name": "Nym",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Soldat, Falstaffs alter Gefolgsmann"
+      }
+    },
+    {
+      "name": "Der Bursch",
+      "speaker": [
+        "Bursch"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Falstaffs ehemaliger Page"
+      }
+    },
+    {
+      "name": "Frau Hurtig",
+      "speaker": [
+        "Frau Hurtig"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Wirtin, jetzt Pistols Frau",
+        "backstory": "Erzählt von Falstaffs Tod."
+      }
+    },
+    {
+      "name": "Michael Williams",
+      "speaker": [
+        "Williams"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein einfacher Soldat, der mit dem verkleideten König streitet"
+      }
+    },
+    {
+      "name": "John Bates",
+      "speaker": [
+        "Bates"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein einfacher Soldat"
+      }
+    },
+    {
+      "name": "Der Herzog von Exeter",
+      "speaker": [
+        "Exeter"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Heinrichs Oheim"
+      }
+    },
+    {
+      "name": "Der Erzbischof von Canterbury",
+      "speaker": [
+        "Canterbury"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Begründet Heinrichs Anspruch auf Frankreich"
+      }
+    },
+    {
+      "name": "Der König von Frankreich",
+      "speaker": [
+        "König Karl"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Karl VI.",
+        "occupation": "König von Frankreich"
+      }
+    },
+    {
+      "name": "Der Dauphin",
+      "speaker": [
+        "Dauphin"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Louis",
+        "occupation": "Erbe des französischen Throns",
+        "backstory": "Schickt Heinrich ein spöttisches Geschenk von Bällen."
+      }
+    },
+    {
+      "name": "Der Connetable von Frankreich",
+      "speaker": [
+        "Connetable"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Befehlshaber des französischen Heeres"
+      }
+    },
+    {
+      "name": "Prinzessin Katharina",
+      "speaker": [
+        "Katharina"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Tochter des Königs von Frankreich"
+      }
+    },
+    {
+      "name": "Alice",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Katharinas Hoffräulein, das ihr Englisch beibringt"
+      }
+    },
+    {
+      "name": "Königin Isabelle",
+      "speaker": [
+        "Isabelle"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Königin von Frankreich"
+      }
+    },
+    {
+      "name": "Montjoye",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Der französische Herold"
+      }
+    },
+    {
+      "name": "Der Graf von Cambridge",
+      "speaker": [
+        "Cambridge"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Verräter"
+      }
+    },
+    {
+      "name": "Lord Scroop",
+      "speaker": [
+        "Scroop",
+        "Grey und Scroop"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Verräter, einst Heinrichs enger Freund"
+      }
+    },
+    {
+      "name": "Sir Thomas Grey",
+      "speaker": [
+        "Grey"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Verräter"
+      }
+    },
+    {
+      "name": "Sir John Falstaff",
+      "role": "mentioned",
+      "gender": "he",
+      "sheet": {
+        "life_status": "Stirbt früh im Stück, hinter der Bühne",
+        "backstory": "Der alte Gefährte des Prinzen, bei seiner Krönung verstoßen."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Der König von Frankreich",
+      "to": "Der Dauphin",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Der König von Frankreich",
+      "to": "Prinzessin Katharina",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Königin Isabelle",
+      "to": "Prinzessin Katharina",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Der König von Frankreich",
+      "to": "Königin Isabelle",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Der Dauphin",
+      "to": "Prinzessin Katharina",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "König Heinrich V.",
+      "to": "Prinzessin Katharina",
+      "kind": "partner_of",
+      "note": "Als Teil des Friedens verlobt.",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "König Heinrich V.",
+      "to": "Der Dauphin",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Der Herzog von Exeter",
+      "to": "König Heinrich V.",
+      "kind": "custom",
+      "custom_label": "Oheim von",
+      "reverse_label": "Neffe von"
+    },
+    {
+      "from": "Pistol",
+      "to": "Frau Hurtig",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Fluellen",
+      "to": "König Heinrich V.",
+      "kind": "works_for"
+    },
+    {
+      "from": "Gower",
+      "to": "König Heinrich V.",
+      "kind": "works_for"
+    },
+    {
+      "from": "Fluellen",
+      "to": "Gower",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Fluellen",
+      "to": "Pistol",
+      "kind": "enemy_of",
+      "note": "Fluellen zwingt Pistol, einen Lauch zu essen."
+    },
+    {
+      "from": "Bardolph",
+      "to": "Sir John Falstaff",
+      "kind": "works_for"
+    },
+    {
+      "from": "Nym",
+      "to": "Sir John Falstaff",
+      "kind": "works_for"
+    },
+    {
+      "from": "Der Bursch",
+      "to": "Sir John Falstaff",
+      "kind": "works_for"
+    },
+    {
+      "from": "Alice",
+      "to": "Prinzessin Katharina",
+      "kind": "works_for"
+    },
+    {
+      "from": "Lord Scroop",
+      "to": "König Heinrich V.",
+      "kind": "custom",
+      "custom_label": "verrät",
+      "reverse_label": "verraten von",
+      "from_chapter": "Zweiter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Der Graf von Cambridge",
+      "to": "König Heinrich V.",
+      "kind": "custom",
+      "custom_label": "verrät",
+      "reverse_label": "verraten von",
+      "from_chapter": "Zweiter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Sir Thomas Grey",
+      "to": "König Heinrich V.",
+      "kind": "custom",
+      "custom_label": "verrät",
+      "reverse_label": "verraten von",
+      "from_chapter": "Zweiter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Michael Williams",
+      "to": "König Heinrich V.",
+      "kind": "custom",
+      "custom_label": "streitet (ohne ihn zu kennen) mit",
+      "reverse_label": "streitet verkleidet mit",
+      "from_chapter": "Vierter Aufzug, Erste Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es im Stück geht",
+          "body": "Der junge König Heinrich V., einst der wilde Prinz Heinrich, beansprucht den Thron von Frankreich und fällt dort ein. Sein krankes, unterlegenes Heer siegt wider alle Erwartung bei Agincourt, und das Stück endet mit Frieden und seiner Werbung um die französische Prinzessin Katharina."
+        }
+      ]
+    },
+    {
+      "preset": "history",
+      "entries": [
+        {
+          "title": "Die wirklichen Ereignisse",
+          "body": "Umfasst 1414 bis 1420: die Verschwörung von Southampton, die Belagerung von Harfleur, die Schlacht bei Agincourt (25. Oktober 1415) und den Vertrag von Troyes, der Heinrich zum Erben Frankreichs machte.",
+          "tags": [
+            "Geschichte"
+          ]
+        },
+        {
+          "title": "Das salische Gesetz",
+          "body": "Nach französischem Recht durfte die Krone nicht über eine Frau vererbt werden; Canterbury erklärt, dass es in Frankreich nicht gelte, und stützt so Heinrichs Anspruch über seine Ururgroßmutter.",
+          "tags": [
+            "Recht"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Harfleur",
+          "body": "Ein französischer Hafen, den Heinrich belagert; er droht der Stadt mit allen Schrecken, bis sie sich ergibt.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Agincourt",
+          "body": "Wo das erschöpfte englische Heer am Crispinus-Tag ein weit größeres französisches schlägt.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Bälle",
+          "body": "Das beleidigende Geschenk des Dauphins, das Heinrich in Kanonenkugeln zu verwandeln schwört.",
+          "tags": [
+            "Gegenstand"
+          ]
+        },
+        {
+          "title": "Das \"O von Holz\"",
+          "body": "Der Chorus bittet um Nachsicht, dass ein kleines Theater die Felder Frankreichs fassen muss.",
+          "tags": [
+            "Bild"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Führung",
+          "body": "Heinrich begeistert mit Worten, geht verkleidet unter seinen Männern umher und nimmt die Last ihrer Leben auf sich."
+        },
+        {
+          "title": "Der Preis des Krieges",
+          "body": "Neben dem Ruhm: die Drohungen gegen Harfleur, die Hinrichtung Bardolphs, die Tötung der Gefangenen und die Angst der Soldaten."
+        },
+        {
+          "title": "Ein Volk aus vielen",
+          "body": "Englische, walisische, schottische und irische Hauptleute kämpfen Seite an Seite und streiten miteinander."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Beruht auf Holinsheds Chronik und The Famous Victories of Henry V. 1599 entstanden, 1600 zuerst gedruckt. Die deutsche Übersetzung stammt von August Wilhelm Schlegel."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Prolog",
+      "title": "Eine Feuermuse",
+      "from_chapter": "",
+      "description": "Der Chorus bittet die Zuschauer, sich Heere und Königreiche auf der kleinen Bühne vorzustellen."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Die Bälle",
+      "description": "Der Erzbischof stützt Heinrichs Anspruch auf Frankreich. Der Dauphin schickt Bälle; Heinrich erklärt den Krieg.",
+      "date": "1414"
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Alte Freunde streiten",
+      "description": "Pistol und Nym streiten; die Nachricht kommt, dass Falstaff schwer krank ist."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Die Verräter von Southampton",
+      "description": "Heinrich entlarvt Cambridge, Scroop und Grey, die von Frankreich bestochen wurden, und schickt sie zur Hinrichtung.",
+      "date": "1415"
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Falstaffs Tod",
+      "description": "Frau Hurtig erzählt, wie Falstaff starb und \"von grünen Feldern\" faselte."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Noch einmal stürmt",
+      "description": "Heinrich sammelt seine Soldaten vor den Mauern von Harfleur."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Harfleur ergibt sich",
+      "description": "Heinrich droht der Stadt mit allen Schrecken des Krieges; der Befehlshaber ergibt sich."
+    },
+    {
+      "chapter": "Dritter Aufzug, Vierte Szene",
+      "title": "Die Englischstunde",
+      "description": "Prinzessin Katharina lernt von Alice englische Wörter."
+    },
+    {
+      "chapter": "Dritter Aufzug, Sechste Szene",
+      "title": "Bardolph gehängt",
+      "description": "Heinrich billigt, dass sein alter Gefährte Bardolph gehängt wird, weil er eine Kirche bestohlen hat."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Die Nacht vor Agincourt",
+      "description": "In einem geliehenen Mantel spricht Heinrich mit Soldaten über die Verantwortung eines Königs, gerät mit Williams in Streit und betet dann allein."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Der Crispinus-Tag",
+      "description": "In der Unterzahl sagt Heinrich seinen Männern, dass wer heute mit ihm kämpft, sein Bruder sein wird.",
+      "date": "25. Oktober 1415"
+    },
+    {
+      "chapter": "Vierter Aufzug, Sechste Szene",
+      "title": "Tötet die Gefangenen",
+      "description": "Als er hört, dass die Franzosen sich neu sammeln, befiehlt Heinrich jedem Soldaten, seine Gefangenen zu töten."
+    },
+    {
+      "chapter": "Vierter Aufzug, Achte Szene",
+      "title": "Der Sieg",
+      "description": "Heinrich legt den Handschuhstreit mit Williams bei. Die Listen der Toten zeigen einen gewaltigen französischen Verlust und wenige englische Tote."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Der Lauch",
+      "description": "Fluellen zwingt Pistol, einen Lauch zu essen, weil er die Waliser verspottet hat."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Frieden und Werbung",
+      "description": "Der Frieden wird geschlossen, und Heinrich wirbt in gebrochenem Französisch und schlichtem Englisch um Katharina. Zum Schluss erinnert der Chorus daran, dass Heinrichs Sohn Frankreich verlor, \"was oft auf unsrer Bühne vorgegangen\".",
+      "date": "1420"
+    }
+  ],
+  "title": "König Heinrich V.",
+  "author": "William Shakespeare"
+}

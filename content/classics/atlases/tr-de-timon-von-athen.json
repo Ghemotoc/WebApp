@@ -1,0 +1,438 @@
+{
+  "id": "tr-de-timon-von-athen",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Timon",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein reicher, freigebiger Edelmann in Athen",
+        "personality": "Verschwenderisch und vertrauensvoll, dann wild in seinem Hass auf die Menschen.",
+        "arc": "Er verschenkt sein Vermögen an Schmeichler, wird von allen um Hilfe abgewiesen und verlässt Athen, um als Menschenfeind in einer Höhle zu leben.",
+        "key_lines": "\"Misanthropos bin ich, und hasse Menschheit.\""
+      }
+    },
+    {
+      "name": "Apemantus",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein mürrischer Philosoph",
+        "personality": "Ein Zyniker, der alle verspottet, auch Timon."
+      }
+    },
+    {
+      "name": "Flavius",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Timons Haushofmeister",
+        "personality": "Ehrlich und treu; der einzige wahre Freund, den Timon hat."
+      }
+    },
+    {
+      "name": "Alcibiades",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein athenischer Feldherr",
+        "arc": "Vom Senat verbannt, zieht er gegen Athen und verschont die Stadt unter Bedingungen."
+      }
+    },
+    {
+      "name": "Lucullus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein schmeichelnder Lord, der Timon ein Darlehen verweigert"
+      }
+    },
+    {
+      "name": "Lucius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein schmeichelnder Lord, der Timon ein Darlehen verweigert"
+      }
+    },
+    {
+      "name": "Sempronius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein schmeichelnder Lord, der Timon ein Darlehen verweigert"
+      }
+    },
+    {
+      "name": "Ventidius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Freund, den Timon aus der Schuldhaft befreit",
+        "backstory": "Erbt ein Vermögen, will Timon aber nicht helfen."
+      }
+    },
+    {
+      "name": "Der Dichter",
+      "speaker": [
+        "Dichter"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Umwirbt Timon mit Schmeichelei"
+      }
+    },
+    {
+      "name": "Der Maler",
+      "speaker": [
+        "Maler"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Umwirbt Timon mit Schmeichelei"
+      }
+    },
+    {
+      "name": "Flaminius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Timons Diener"
+      }
+    },
+    {
+      "name": "Servilius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Timons Diener"
+      }
+    },
+    {
+      "name": "Lucilius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Timons Diener, dem Timon zur Heirat verhilft"
+      }
+    },
+    {
+      "name": "Der alte Athenienser",
+      "speaker": [
+        "Athenienser"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Vater des Mädchens, das Lucilius liebt"
+      }
+    },
+    {
+      "name": "Phrynia und Timandra",
+      "speaker": [
+        "Phrynia",
+        "Timandra",
+        "Phrynia und Timandra"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Kurtisanen im Gefolge des Alcibiades"
+      }
+    },
+    {
+      "name": "Die Senatoren",
+      "speaker": [
+        "Erster Senator",
+        "Zweiter Senator",
+        "Dritter Senator",
+        "Senator"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Die Herren von Athen"
+      }
+    },
+    {
+      "name": "Die Diener der Gläubiger",
+      "speaker": [
+        "Caphis",
+        "Varros Diener",
+        "Lucius' Diener",
+        "Isidors Diener",
+        "Varros Erster Diener",
+        "Varros Zweiter Diener",
+        "Die beiden Diener des Varro",
+        "Titus",
+        "Hortensius",
+        "Philotus"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Geschickt, um Timons Schulden einzutreiben"
+      }
+    },
+    {
+      "name": "Der Narr",
+      "speaker": [
+        "Narr"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Narr, der die Diener der Gläubiger neckt"
+      }
+    },
+    {
+      "name": "Die Banditen",
+      "speaker": [
+        "Erster Bandit",
+        "Zweiter Bandit",
+        "Dritter Bandit",
+        "Die Anderen Banditen",
+        "Die Banditen"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Diebe, die es auf Timons Gold abgesehen haben"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Flavius",
+      "to": "Timon",
+      "kind": "works_for",
+      "note": "Treu bis zum Ende."
+    },
+    {
+      "from": "Flaminius",
+      "to": "Timon",
+      "kind": "works_for"
+    },
+    {
+      "from": "Servilius",
+      "to": "Timon",
+      "kind": "works_for"
+    },
+    {
+      "from": "Lucilius",
+      "to": "Timon",
+      "kind": "works_for"
+    },
+    {
+      "from": "Apemantus",
+      "to": "Timon",
+      "kind": "custom",
+      "custom_label": "verspottet",
+      "reverse_label": "verspottet von"
+    },
+    {
+      "from": "Alcibiades",
+      "to": "Timon",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Lucullus",
+      "to": "Timon",
+      "kind": "custom",
+      "custom_label": "schmeichelt, dann verweigert",
+      "reverse_label": "verraten von",
+      "from_chapter": "Dritter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Lucius",
+      "to": "Timon",
+      "kind": "custom",
+      "custom_label": "schmeichelt, dann verweigert",
+      "reverse_label": "verraten von",
+      "from_chapter": "Dritter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Sempronius",
+      "to": "Timon",
+      "kind": "custom",
+      "custom_label": "schmeichelt, dann verweigert",
+      "reverse_label": "verraten von",
+      "from_chapter": "Dritter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Ventidius",
+      "to": "Timon",
+      "kind": "custom",
+      "custom_label": "verdankt seine Freiheit",
+      "reverse_label": "aus dem Gefängnis befreit"
+    },
+    {
+      "from": "Der alte Athenienser",
+      "to": "Lucilius",
+      "kind": "custom",
+      "custom_label": "gibt seine Tochter",
+      "reverse_label": "heiratet die Tochter von"
+    },
+    {
+      "from": "Alcibiades",
+      "to": "Die Senatoren",
+      "kind": "enemy_of",
+      "from_chapter": "Dritter Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Phrynia und Timandra",
+      "to": "Alcibiades",
+      "kind": "custom",
+      "custom_label": "reisen mit",
+      "reverse_label": "reist mit"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Timon beschenkt und bewirtet jeden Freund in Athen, bis sein Geld aufgebraucht ist. Als ihm keiner etwas leihen will, verlässt er angewidert die Stadt, verflucht die Menschheit aus einer Höhle im Wald und stirbt allein, während der verbannte Feldherr Alcibiades gegen Athen zieht."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Athen",
+          "body": "Eine Stadt der Schmeichler, Gläubiger und Senatoren, die Wohltaten mit Undank vergelten.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Der Wald vor Athen",
+          "body": "Hier lebt Timon in einer Höhle und gräbt Gold aus, das er nicht mehr will.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Das Spottgastmahl",
+          "body": "Timon lädt seine falschen Freunde zu einem Mahl aus zugedeckten Schüsseln mit warmem Wasser und schleudert es ihnen ins Gesicht.",
+          "tags": [
+            "Ereignis"
+          ]
+        },
+        {
+          "title": "Das Gold",
+          "body": "Beim Graben nach Wurzeln gefunden; Timon gibt es Alcibiades, den Kurtisanen und den Banditen, damit sie Verderben stiften.",
+          "tags": [
+            "Gegenstand"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Dank und Undank",
+          "body": "Freigebigkeit kauft Schmeichelei, keine Freundschaft."
+        },
+        {
+          "title": "Geld",
+          "body": "Timons Rede über das Gold sagt, so viel davon mache \"schwarz weiß, häßlich schön\"."
+        },
+        {
+          "title": "Menschenhass",
+          "body": "Von der Liebe zu allen zum Hass auf alle, ohne Mitte."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Nach Plutarchs Lebensbeschreibungen des Marcus Antonius und des Alcibiades und nach Lukians Dialog Timon. Geschrieben um 1605 bis 1606, wahrscheinlich mit Thomas Middleton; zuerst 1623 gedruckt, vielleicht unvollendet. Die deutsche Übersetzung stammt von Dorothea Tieck."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Timons Freigebigkeit",
+      "description": "Künstler und Bittsteller drängen sich in Timons Haus. Er bezahlt die Schulden des Ventidius und eine Mitgift für seinen Diener Lucilius."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Das Fest",
+      "description": "Timon gibt ein großes Gastmahl mit einem Maskenspiel; Flavius sorgt sich insgeheim, dass sein Herr pleite ist."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Die Gläubiger",
+      "description": "Die Diener der Gläubiger fordern Zahlung. Flavius sagt Timon, dass all sein Land verloren ist; Timon schickt zu seinen Freunden um Darlehen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Lucullus verweigert",
+      "description": "Lucullus will Timons Diener bestechen, damit er sagt, er habe ihn nicht angetroffen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Lucius verweigert",
+      "description": "Lucius behauptet, er habe kein Geld übrig."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Sempronius verweigert",
+      "description": "Sempronius tut gekränkt, weil man ihn nicht zuerst gefragt hat."
+    },
+    {
+      "chapter": "Dritter Aufzug, Fünfte Szene",
+      "title": "Alcibiades verbannt",
+      "description": "Alcibiades bittet um das Leben eines Soldaten; der Senat verbannt ihn."
+    },
+    {
+      "chapter": "Dritter Aufzug, Sechste Szene",
+      "title": "Das Spottgastmahl",
+      "description": "Timon setzt seinen falschen Freunden warmes Wasser und Steine vor, verflucht sie und verlässt Athen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Timons Fluch auf Athen",
+      "description": "Vor den Mauern verflucht Timon die ganze Stadt."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Gold im Wald",
+      "description": "Beim Graben nach Wurzeln findet Timon Gold. Er gibt es Alcibiades, um Athen zu zerstören, tauscht Beleidigungen mit Apemantus und weint über die Treue des Flavius."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Die Senatoren bitten",
+      "description": "Senatoren bitten Timon, zurückzukehren und Athen zu retten; er rät ihnen, sich an seinem Baum aufzuhängen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Vierte Szene",
+      "title": "Timons Grab",
+      "description": "Ein Soldat findet Timons Grab am Meer."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Fünfte Szene",
+      "title": "Alcibiades vor Athen",
+      "description": "Die Stadt öffnet ihre Tore. Alcibiades will nur seine und Timons Feinde strafen und liest Timons bittere Grabschrift."
+    }
+  ],
+  "title": "Timon von Athen",
+  "author": "William Shakespeare"
+}

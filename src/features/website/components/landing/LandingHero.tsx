@@ -52,7 +52,9 @@ function HeroButtons({ page }: { page: HomePageContent }) {
  */
 export function LandingHero({ page, language }: LandingHeroProps) {
   return (
-    <header className="grid items-center gap-12 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:pt-20 min-[1200px]:grid-cols-[600px_minmax(0,1fr)]">
+    // From 1024 px the words take two fifths and the classic passage three fifths, so the passage
+    // has room to run longer (Robert, 12 Dec 2026, 16:14 UTC: "more like 40/60").
+    <header className="grid items-center gap-12 pt-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16 lg:pt-20">
       {/* Step 1: the words, on the left (or on top under 1024 px). */}
       <div {...languageAttributes(language)} className="flex min-w-0 flex-col gap-6">
         <p className="eyebrow m-0">{withBrand(page.eyebrow)}</p>

@@ -1,10 +1,12 @@
 /**
- * SocialSignUp: the bottom of the sign-up form, "or sign up with" Google, Apple or Microsoft
- * (story S1-E2-09; board Main.dc.html, "Social sign-up: replaces the password only").
+ * SocialSignUp: the bottom of the sign-up form, "or join with" Google, Apple or Microsoft
+ * (story S1-E2-09; board Main.dc.html, "Social sign-up: replaces the password only"; board H01d).
  *
- * A provider only replaces the password: the year of birth, the username and the terms on the
- * form above are still needed, and the age check still follows (criterion 1). The line under the
- * buttons says so, because Google, Apple and Microsoft don't tell us how old someone is.
+ * A provider only replaces the password: the full date of birth, the username and the terms on
+ * the form above are still needed (criterion 1; DOB-1), because Google, Apple and Microsoft don't
+ * tell us how old someone is. The line under the buttons says so: Robert's "We will still ask you
+ * to confirm your birthday" (12 Dec 2026), written around the full date of birth and without
+ * "your" (COPY-1). It replaced a line about the year of birth and the age check.
  * Who shows it: SignUpForm, while the social_login flag is on.
  * What it calls: useSignUpForm's continueWith(), which checks the answers and leaves for the
  * provider.

@@ -1,0 +1,441 @@
+{
+  "id": "tr-de-titus-andronicus",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Titus",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Titus Andronicus",
+        "occupation": "Ein edler Römer und Heerführer wider die Goten",
+        "origin": "Rom",
+        "personality": "Stolz, starr und Rom ergeben; Schmerz und Kränkung treiben ihn zu grausamer Rache.",
+        "backstory": "Hat einundzwanzig Söhne in Roms Kriegen verloren. Zu Beginn des Stücks kehrt er siegreich über die Goten heim.",
+        "key_lines": "\"Wie eine Wüstenei, von Tigern voll?\""
+      }
+    },
+    {
+      "name": "Tamora",
+      "role": "antagonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Königin der Goten, später Kaiserin von Rom",
+        "wants": "Rache an Titus, der ihren ältesten Sohn geopfert hat."
+      }
+    },
+    {
+      "name": "Aaron",
+      "speaker": [
+        "Aaron",
+        "Aron"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Aaron, der Mohr",
+        "occupation": "Tamoras Geliebter und Diener",
+        "personality": "Glänzend, voll Freude an der Bosheit und wild entschlossen, seinen kleinen Sohn zu schützen.",
+        "key_lines": "\"Und tat ich je ein einzig gutes Werk, / Von ganzem Herzen wünsch' ich's ungeschehn.\""
+      }
+    },
+    {
+      "name": "Lavinia",
+      "role": "deuteragonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Tochter des Titus Andronicus",
+        "backstory": "Mit Bassianus verlobt."
+      }
+    },
+    {
+      "name": "Marcus",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Marcus Andronicus",
+        "occupation": "Volkstribun, des Titus Bruder"
+      }
+    },
+    {
+      "name": "Lucius",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ältester überlebender Sohn des Titus",
+        "arc": "Verbannt, sammelt er ein Heer von Goten und kehrt zurück, um Kaiser zu werden."
+      }
+    },
+    {
+      "name": "Saturninus",
+      "speaker": [
+        "Saturninus",
+        "Satruninus"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Sohn des letzten römischen Kaisers, später selbst Kaiser",
+        "personality": "Eitel, argwöhnisch und leicht von Tamora gelenkt."
+      }
+    },
+    {
+      "name": "Bassianus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Jüngerer Bruder des Saturninus, Liebhaber der Lavinia"
+      }
+    },
+    {
+      "name": "Demetrius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Sohn der Tamora"
+      }
+    },
+    {
+      "name": "Chiron",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Sohn der Tamora"
+      }
+    },
+    {
+      "name": "Der jüngere Lucius",
+      "speaker": [
+        "Knabe"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Lucius' Sohn, Titus' Enkel"
+      }
+    },
+    {
+      "name": "Quintus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Sohn des Titus"
+      }
+    },
+    {
+      "name": "Marcius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Sohn des Titus"
+      }
+    },
+    {
+      "name": "Mutius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Jüngster Sohn des Titus"
+      }
+    },
+    {
+      "name": "Alarbus",
+      "role": "mentioned",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ältester Sohn der Tamora",
+        "backstory": "Zu Beginn des Stücks von den Söhnen des Titus geopfert."
+      }
+    },
+    {
+      "name": "Der Bauer",
+      "speaker": [
+        "Bauer"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Landmann, der Titus' Botschaft zum Kaiser trägt"
+      }
+    },
+    {
+      "name": "Die Wärterin",
+      "speaker": [
+        "Wärterin"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Bringt Aaron das neugeborene Kind der Tamora"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Titus",
+      "to": "Lavinia",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Titus",
+      "to": "Lucius",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Titus",
+      "to": "Quintus",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Titus",
+      "to": "Marcius",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Titus",
+      "to": "Mutius",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Lucius",
+      "to": "Der jüngere Lucius",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Titus",
+      "to": "Marcus",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Saturninus",
+      "to": "Bassianus",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Bassianus",
+      "to": "Lavinia",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Tamora",
+      "to": "Demetrius",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Tamora",
+      "to": "Chiron",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Tamora",
+      "to": "Alarbus",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Saturninus",
+      "to": "Tamora",
+      "kind": "partner_of",
+      "note": "Er macht die gefangene Königin zu seiner Kaiserin."
+    },
+    {
+      "from": "Aaron",
+      "to": "Tamora",
+      "kind": "loves",
+      "note": "Ihr heimlicher Geliebter; ihr kleiner Sohn wird im vierten Aufzug geboren.",
+      "from_chapter": "Zweiter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Titus",
+      "to": "Mutius",
+      "kind": "killed",
+      "note": "Er tötet seinen eigenen Sohn, weil der sich ihm widersetzt.",
+      "from_chapter": "Erster Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Titus",
+      "to": "Tamora",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Aaron",
+      "to": "Saturninus",
+      "kind": "works_for"
+    },
+    {
+      "from": "Demetrius",
+      "to": "Bassianus",
+      "kind": "killed",
+      "from_chapter": "Zweiter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Titus",
+      "to": "Chiron",
+      "kind": "killed",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Titus",
+      "to": "Demetrius",
+      "kind": "killed",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Titus",
+      "to": "Tamora",
+      "kind": "killed",
+      "from_chapter": "Fünfter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Saturninus",
+      "to": "Titus",
+      "kind": "killed",
+      "from_chapter": "Fünfter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Lucius",
+      "to": "Saturninus",
+      "kind": "killed",
+      "from_chapter": "Fünfter Aufzug, Dritte Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Titus kehrt im Triumph über die Goten nach Rom zurück und opfert den Sohn der gefangenen Königin Tamora. Als Tamora Kaiserin wird, nehmen sie, ihre Söhne und ihr Geliebter Aaron furchtbare Rache an Titus' Familie, und Titus antwortet mit einer eigenen Rache."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Das späte kaiserliche Rom",
+          "body": "Ein erfundenes Rom im Niedergang des Reiches, zerrissen zwischen rivalisierenden Erben und offen für seine Feinde.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Der Wald und die Grube",
+          "body": "Während einer königlichen Jagd wird Bassianus ermordet und in eine Grube geworfen; Titus' Söhne werden des Verbrechens bezichtigt.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Goten",
+          "body": "Roms besiegte Feinde, die später Lucius gegen Saturninus folgen.",
+          "tags": [
+            "Volk"
+          ]
+        },
+        {
+          "title": "Ovids Metamorphosen",
+          "body": "Lavinia zeigt mit Ovids Buch und der Geschichte der Philomele, was ihr angetan wurde.",
+          "tags": [
+            "Gegenstand"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Rache",
+          "body": "Jedes Unrecht gebiert ein schlimmeres, bis fast niemand mehr übrig ist."
+        },
+        {
+          "title": "Rom und Barbarei",
+          "body": "Die Römer halten sich für gesittet und handeln doch so grausam wie die 'barbarischen' Goten."
+        },
+        {
+          "title": "Schmerz und Sprache",
+          "body": "Lavinia wird zum Schweigen gebracht; Titus und Marcus füllen die Stille mit einem Strom von Worten."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Shakespeares erste Tragödie, wohl um 1588 bis 1593 geschrieben und zuerst 1594 gedruckt. Sie schöpft aus Ovid und den Rachetragödien Senecas; George Peele schrieb vermutlich Teile des ersten Aufzugs. Die deutsche Übersetzung stammt von Wolf Graf Baudissin."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Titus kehrt im Triumph heim",
+      "description": "Titus bringt gefangene Goten nach Rom, opfert Tamoras Sohn Alarbus, gibt Saturninus die Krone und tötet im Streit um Lavinia seinen eigenen Sohn Mutius. Saturninus heiratet stattdessen Tamora."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Aarons Plan",
+      "description": "Aaron stachelt Tamoras Söhne, die beide Lavinia begehren, an, sie während der Jagd zu ergreifen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Mord im Wald",
+      "description": "Bassianus wird ermordet und Lavinia fortgeschleppt."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Vierte Szene",
+      "title": "Die Söhne in der Grube",
+      "description": "Titus' Söhne Quintus und Marcius fallen in die Grube mit Bassianus' Leichnam und werden durch einen gefälschten Brief des Mordes bezichtigt."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Fünfte Szene",
+      "title": "Marcus findet Lavinia",
+      "description": "Marcus findet Lavinia geschändet und verstümmelt, Zunge und Hände abgeschnitten."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Titus' Hand",
+      "description": "Von Aaron getäuscht, haut Titus sich die Hand ab, um seine Söhne zu retten, und erhält dafür ihre Köpfe. Lucius wird verbannt und geht zu den Goten."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Lavinia nennt die Täter",
+      "description": "Mit Ovids Buch und einem Stab im Mund schreibt Lavinia die Namen Chiron und Demetrius in den Sand."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Aarons Sohn",
+      "description": "Tamora bringt Aarons dunkelhäutiges Kind zur Welt. Aaron tötet die Wärterin, um das Geheimnis zu wahren, und flieht mit seinem Sohn."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Pfeile an die Götter",
+      "description": "Der scheinbar wahnsinnige Titus schießt Pfeile mit Botschaften an die Götter in den Hof des Kaisers."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Aaron gesteht",
+      "description": "Lucius nimmt Aaron gefangen, der alles gesteht, um das Leben seines Kindes zu retten."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Die Rache",
+      "description": "Tamora besucht Titus, verkleidet als die Rache, mit ihren Söhnen als Raub und Mord. Titus behält die Söhne zurück, schneidet ihnen die Kehlen durch und bereitet aus ihnen ein Gericht."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Dritte Szene",
+      "title": "Das Gastmahl",
+      "description": "Titus setzt Tamora ihre in einer Pastete gebackenen Söhne vor, tötet Lavinia und Tamora und wird von Saturninus getötet, den Lucius daraufhin tötet. Lucius wird Kaiser und verurteilt Aaron zum Tod."
+    }
+  ],
+  "title": "Titus Andronicus",
+  "author": "William Shakespeare"
+}

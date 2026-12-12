@@ -426,6 +426,25 @@ describe('the country, from the connection only (AUD-2)', () => {
   });
 });
 
+describe('social sign-up (S1-E2-09)', () => {
+  it('says the full date of birth is still asked, never a year alone', () => {
+    // Robert, 12 Dec 2026: "We will still ask you to confirm your birthday", around the full date.
+    vi.mocked(useFeatureFlags).mockReturnValue({
+      isOn: (key: string) =>
+        ['invite_only', 'adults_only', 'social_login', 'social_login_google'].includes(key),
+      isLoaded: true,
+      hasFailed: false,
+    });
+    inviteAnswer('valid');
+    openSignUp('/join/GOOD');
+    expect(screen.getByText('or join with')).toBeInTheDocument();
+    expect(
+      screen.getByText('We’ll still ask you to confirm the date of birth.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/year of birth/i)).not.toBeInTheDocument();
+  });
+});
+
 describe('SignUpPage with the waiting list (WAITLIST-1)', () => {
   /** The flags with the waiting list on, as on staging from WAITLIST-1. */
   function waitlistFlags() {

@@ -1,0 +1,436 @@
+{
+  "id": "tr-de-das-wintermaerchen",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Leontes",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von Sizilien",
+        "personality": "Von plötzlicher, grundloser Eifersucht ergriffen; tyrannisch, dann sechzehn Jahre lang reuig."
+      }
+    },
+    {
+      "name": "Hermione",
+      "role": "deuteragonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Königin von Sizilien",
+        "personality": "Herzlich, würdevoll und mutig unter falscher Anklage.",
+        "key_lines": "\"Ich weine nicht so schnell, wie mein Geschlecht / Wohl pflegt\""
+      }
+    },
+    {
+      "name": "Perdita",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "'Die Verlorene'",
+        "occupation": "Tochter des Leontes und der Hermione, in Böhmen als Schäferstochter aufgewachsen"
+      }
+    },
+    {
+      "name": "Polyxenes",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von Böhmen, Jugendfreund des Leontes"
+      }
+    },
+    {
+      "name": "Florizel",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Doricles (seine Verkleidung)",
+        "occupation": "Prinz von Böhmen, Sohn des Polyxenes"
+      }
+    },
+    {
+      "name": "Paulina",
+      "speaker": [
+        "Paulina",
+        "Palina"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Antigonus' Gemahlin, Vertraute der Königin",
+        "personality": "Furchtlos und offen; sie ist sechzehn Jahre lang das Gewissen des Leontes."
+      }
+    },
+    {
+      "name": "Camillo",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein vornehmer Sizilianer",
+        "backstory": "Er weigert sich, Polyxenes zu vergiften, und flieht mit ihm nach Böhmen."
+      }
+    },
+    {
+      "name": "Antigonus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Paulinas Gemahl",
+        "backstory": "Er muss das Neugeborene aussetzen und flieht, 'von einem Bären verfolgt'."
+      }
+    },
+    {
+      "name": "Mamillius",
+      "speaker": [
+        "Mamillius",
+        "Mamiluus"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Junger Prinz von Sizilien",
+        "key_lines": "\"Ein traurig Märchen / Paßt für den Winter\""
+      }
+    },
+    {
+      "name": "Autolycus",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Spitzbube, Liederhändler und Taschendieb",
+        "personality": "Ein lustiger 'Aufschnapper von unbedeutenden Kleinigkeiten'."
+      }
+    },
+    {
+      "name": "Der alte Schäfer",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein böhmischer Schäfer, der Perdita findet und aufzieht"
+      }
+    },
+    {
+      "name": "Der junge Schäfer",
+      "speaker": [
+        "Der junge Schäfer",
+        "Der Jünge Schäfer"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Sohn des alten Schäfers"
+      }
+    },
+    {
+      "name": "Die Zeit",
+      "speaker": [
+        "Zeit"
+      ],
+      "role": "minor",
+      "gender": "they",
+      "sheet": {
+        "occupation": "Chorus, der eine Lücke von sechzehn Jahren ankündigt"
+      }
+    },
+    {
+      "name": "Cleomenes",
+      "speaker": [
+        "Cleomenes",
+        "Cleomenes und Dion"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein vornehmer Sizilianer, zum Orakel gesandt"
+      }
+    },
+    {
+      "name": "Dion",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein vornehmer Sizilianer, zum Orakel gesandt"
+      }
+    },
+    {
+      "name": "Mopsa",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine Schäferin"
+      }
+    },
+    {
+      "name": "Dorcas",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine Schäferin"
+      }
+    },
+    {
+      "name": "Emilia",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Kammerfrau der Königin"
+      }
+    },
+    {
+      "name": "Archidamus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Herr am Hof des Königs von Böhmen"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Leontes",
+      "to": "Hermione",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Leontes",
+      "to": "Mamillius",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Hermione",
+      "to": "Mamillius",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Leontes",
+      "to": "Perdita",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Hermione",
+      "to": "Perdita",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Mamillius",
+      "to": "Perdita",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Polyxenes",
+      "to": "Florizel",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Leontes",
+      "to": "Polyxenes",
+      "kind": "friend_of",
+      "note": "Freunde seit Knabentagen."
+    },
+    {
+      "from": "Leontes",
+      "to": "Polyxenes",
+      "kind": "enemy_of",
+      "note": "Leontes verdächtigt ihn plötzlich mit Hermione.",
+      "from_chapter": "Erster Aufzug, Erste Szene"
+    },
+    {
+      "from": "Florizel",
+      "to": "Perdita",
+      "kind": "loves"
+    },
+    {
+      "from": "Perdita",
+      "to": "Florizel",
+      "kind": "loves"
+    },
+    {
+      "from": "Der alte Schäfer",
+      "to": "Perdita",
+      "kind": "custom",
+      "custom_label": "Ziehvater von",
+      "reverse_label": "aufgezogen von"
+    },
+    {
+      "from": "Der alte Schäfer",
+      "to": "Der junge Schäfer",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Paulina",
+      "to": "Antigonus",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Paulina",
+      "to": "Hermione",
+      "kind": "works_for"
+    },
+    {
+      "from": "Emilia",
+      "to": "Hermione",
+      "kind": "works_for"
+    },
+    {
+      "from": "Camillo",
+      "to": "Leontes",
+      "kind": "works_for"
+    },
+    {
+      "from": "Camillo",
+      "to": "Polyxenes",
+      "kind": "works_for",
+      "from_chapter": "Erster Aufzug, Erste Szene"
+    },
+    {
+      "from": "Paulina",
+      "to": "Camillo",
+      "kind": "partner_of",
+      "note": "In den letzten Zeilen von Leontes verbunden.",
+      "from_chapter": "Fünfter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Autolycus",
+      "to": "Der junge Schäfer",
+      "kind": "custom",
+      "custom_label": "bestiehlt",
+      "reverse_label": "bestohlen von"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "König Leontes von Sizilien wird überzeugt, dass seine schwangere Gemahlin Hermione ihn mit seinem besten Freund betrügt. Seine Eifersucht zerstört seine Familie: sein Sohn stirbt, seine neugeborene Tochter wird ausgesetzt, und seine Frau wird für tot erklärt. Sechzehn Jahre später verliebt sich die verlorene Tochter in Böhmen in einen Prinzen, und das Stück bewegt sich auf Vergebung und ein Wunder zu."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Sizilien",
+          "body": "Der Hof des Leontes, winterlich vor Argwohn und Trauer.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Böhmen",
+          "body": "Das Reich des Polyxenes, dem Shakespeare eine Meeresküste gibt; eine Frühlingswelt von Schäfern, Liedern und Schafschur.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Das Orakel Apollos zu Delphi",
+          "body": "Erklärt Hermione für unschuldig und warnt, der König werde ohne Erben leben, bis das Verlorene gefunden ist.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Der Bär",
+          "body": "Tötet Antigonus, nachdem er Perdita an der böhmischen Küste ausgesetzt hat.",
+          "tags": [
+            "Ereignis"
+          ]
+        },
+        {
+          "title": "Hermiones Bildsäule",
+          "body": "Eine lebensechte Statue, die Paulina verwahrt und am Ende zeigt.",
+          "tags": [
+            "Gegenstand"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Eifersucht und ihr Preis",
+          "body": "Die kranke Einbildung eines Mannes zerstört eine Familie in einer Stunde; sie wiederherzustellen dauert sechzehn Jahre."
+        },
+        {
+          "title": "Zeit und Erneuerung",
+          "body": "Der Winter wird zum Frühling; die zweite Hälfte kehrt die erste um."
+        },
+        {
+          "title": "Kunst und Natur",
+          "body": "Perdita und Polyxenes streiten über das Veredeln von Blumen; die Szene mit der Statue verwischt Kunst und Leben."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Nach Robert Greenes Prosaroman Pandosto (1588), mit vertauschten Rollen der beiden Länder und einem neuen, glücklichen Ende. Um 1610 bis 1611 geschrieben; zuerst 1623 gedruckt. Die deutsche Übersetzung stammt von Dorothea Tieck."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Die Eifersucht bricht aus",
+      "description": "Herren aus Sizilien und Böhmen preisen die lebenslange Freundschaft ihrer Könige. Hermione überredet Polyxenes, länger zu bleiben; Leontes wird von Eifersucht ergriffen und befiehlt Camillo, ihn zu vergiften. Camillo warnt Polyxenes, und sie fliehen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Hermione angeklagt",
+      "description": "Leontes nimmt Mamillius seiner Mutter weg und lässt Hermione in den Kerker werfen; er sendet Boten zum Orakel."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Das Kind ausgesetzt",
+      "description": "Paulina bringt die neugeborene Prinzessin zu Leontes; er befiehlt Antigonus, sie an einem wilden Ort auszusetzen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Das Gericht",
+      "description": "Das Orakel erklärt Hermione für unschuldig. Leontes leugnet es; die Nachricht kommt, dass Mamillius gestorben ist; Hermione bricht zusammen und wird für tot erklärt. Leontes bereut."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Von einem Bären verfolgt",
+      "description": "Antigonus setzt das Kind an der böhmischen Küste aus und wird von einem Bären getötet. Ein Schäfer findet das Kind mit Gold. Danach verkündet die Zeit, dass sechzehn Jahre vergangen sind."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Autolycus",
+      "description": "Der Spitzbube Autolycus singt und bestiehlt den jungen Schäfer."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Die Schafschur",
+      "description": "Perdita, Königin des Festes, verteilt Blumen. Der verkleidete Polyxenes verbietet seinem Sohn, eine Schäferin zu heiraten. Camillo hilft den Liebenden, nach Sizilien zu fliehen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Die Buße des Leontes",
+      "description": "Paulina lässt Leontes versprechen, nicht ohne ihre Zustimmung wieder zu heiraten. Florizel und Perdita kommen an, gefolgt von Polyxenes."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Die Verlorene gefunden",
+      "description": "Edelleute berichten, dass Perdita als Tochter des Leontes erkannt worden ist."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Dritte Szene",
+      "title": "Die Bildsäule",
+      "description": "Paulina zeigt die Statue der Hermione. Zu Musik regt sie sich: Hermione lebt und umarmt ihre Tochter."
+    }
+  ],
+  "title": "Das Wintermärchen",
+  "author": "William Shakespeare"
+}

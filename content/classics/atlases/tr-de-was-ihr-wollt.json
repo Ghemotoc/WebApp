@@ -1,0 +1,438 @@
+{
+  "id": "tr-de-was-ihr-wollt",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Viola",
+      "role": "protagonist",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Cesario, ihre Verkleidung als junger Mann",
+        "origin": "Metelin",
+        "occupation": "Page bei Herzog Orsino, verkleidet",
+        "personality": "Schlagfertig, findig und treu; tiefe Gefühle verbirgt sie hinter ihrer Verkleidung.",
+        "backstory": "An die Küste Illyriens verschlagen, glaubt sie, ihr Zwillingsbruder sei ertrunken.",
+        "key_lines": "\"ich bin nicht, was ich spiele\"; \"O Zeit! du selbst entwirre dies, nicht ich: / Ein zu verschlungner Knoten ist's für mich.\""
+      }
+    },
+    {
+      "name": "Sebastian",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "origin": "Metelin",
+        "backstory": "Violas Zwillingsbruder, von Antonio aus demselben Schiffbruch gerettet; er glaubt, Viola sei ertrunken."
+      }
+    },
+    {
+      "name": "Orsino",
+      "speaker": [
+        "Herzog"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Herzog Orsino",
+        "occupation": "Herzog von Illyrien",
+        "personality": "Schwärmerisch, launisch und verliebt ins Verliebtsein.",
+        "key_lines": "\"Wenn die Musik der Liebe Nahrung ist, / Spielt weiter!\""
+      }
+    },
+    {
+      "name": "Olivia",
+      "speaker": [
+        "Olivia",
+        "Oliva"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine reiche Gräfin",
+        "backstory": "In Trauer um Vater und Bruder hat sie geschworen, sieben Jahre lang keinen Mann zu sehen."
+      }
+    },
+    {
+      "name": "Malvolio",
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Olivias Haushofmeister",
+        "personality": "Sittenstreng, eingebildet und heimlich ehrgeizig.",
+        "key_lines": "\"Einige werden hoch geboren, einige erwerben Hoheit, und einigen wird sie zugeworfen\" (aus dem Brief); \"ich räche mich an Eurer ganzen Rotte.\""
+      }
+    },
+    {
+      "name": "Junker Tobias von Rülp",
+      "speaker": [
+        "Junker Tobias"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Olivias Oheim, der in ihrem Haus lebt",
+        "personality": "Ein lustiger, trinkfester Ritter, der lange Nächte und Späße liebt."
+      }
+    },
+    {
+      "name": "Junker Christoph von Bleichenwang",
+      "speaker": [
+        "Junker Christoph"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein törichter Ritter",
+        "wants": "Olivia zu heiraten; Junker Tobias ermuntert ihn dazu und verbraucht dabei sein Geld."
+      }
+    },
+    {
+      "name": "Maria",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Olivias Kammermädchen",
+        "personality": "Scharf und klug; sie ersinnt den Streich gegen Malvolio."
+      }
+    },
+    {
+      "name": "Der Narr",
+      "speaker": [
+        "Narr"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Olivias Narr und Sänger",
+        "personality": "Weise, witzig und ein wenig schwermütig.",
+        "key_lines": "\"Die witzigen Leute, die dich zu haben glauben, werden oft zu Narren\""
+      }
+    },
+    {
+      "name": "Fabio",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Diener in Olivias Haus"
+      }
+    },
+    {
+      "name": "Antonio",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Schiffshauptmann",
+        "backstory": "Hat Sebastian gerettet und ist ihm ergeben, obwohl er in Illyrien gesucht wird."
+      }
+    },
+    {
+      "name": "Der Schiffshauptmann",
+      "speaker": [
+        "Schiffshauptmann",
+        "Schiffshauptmamn"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Hauptmann von Violas gescheitertem Schiff"
+      }
+    },
+    {
+      "name": "Valentin",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Edelmann im Gefolge des Herzogs"
+      }
+    },
+    {
+      "name": "Curio",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Edelmann im Gefolge des Herzogs"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Viola",
+      "to": "Sebastian",
+      "kind": "sibling_of",
+      "note": "Zwillinge; jedes glaubt das andere ertrunken."
+    },
+    {
+      "from": "Junker Tobias von Rülp",
+      "to": "Olivia",
+      "kind": "custom",
+      "custom_label": "Oheim von",
+      "reverse_label": "Nichte von"
+    },
+    {
+      "from": "Orsino",
+      "to": "Olivia",
+      "kind": "loves",
+      "note": "Sie weist ihn ab."
+    },
+    {
+      "from": "Viola",
+      "to": "Orsino",
+      "kind": "works_for",
+      "note": "Als sein Page Cesario."
+    },
+    {
+      "from": "Viola",
+      "to": "Orsino",
+      "kind": "loves",
+      "from_chapter": "Erster Aufzug, Vierte Szene"
+    },
+    {
+      "from": "Olivia",
+      "to": "Viola",
+      "kind": "loves",
+      "note": "Verliebt sich in \"Cesario\".",
+      "from_chapter": "Erster Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Malvolio",
+      "to": "Olivia",
+      "kind": "works_for"
+    },
+    {
+      "from": "Maria",
+      "to": "Olivia",
+      "kind": "works_for"
+    },
+    {
+      "from": "Der Narr",
+      "to": "Olivia",
+      "kind": "works_for"
+    },
+    {
+      "from": "Fabio",
+      "to": "Olivia",
+      "kind": "works_for"
+    },
+    {
+      "from": "Valentin",
+      "to": "Orsino",
+      "kind": "works_for"
+    },
+    {
+      "from": "Curio",
+      "to": "Orsino",
+      "kind": "works_for"
+    },
+    {
+      "from": "Junker Tobias von Rülp",
+      "to": "Junker Christoph von Bleichenwang",
+      "kind": "friend_of",
+      "note": "Zechbruder, der sein Geld ausgibt."
+    },
+    {
+      "from": "Malvolio",
+      "to": "Junker Tobias von Rülp",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Antonio",
+      "to": "Sebastian",
+      "kind": "loves",
+      "note": "Hat ihn gerettet und folgt ihm in die Gefahr."
+    },
+    {
+      "from": "Der Schiffshauptmann",
+      "to": "Viola",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Malvolio",
+      "to": "Olivia",
+      "kind": "loves",
+      "note": "Glaubt dank eines gefälschten Briefes, sie liebe ihn.",
+      "from_chapter": "Zweiter Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Olivia",
+      "to": "Sebastian",
+      "kind": "partner_of",
+      "note": "Verheiratet, im Glauben, er sei Cesario.",
+      "from_chapter": "Vierter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Junker Tobias von Rülp",
+      "to": "Maria",
+      "kind": "partner_of",
+      "from_chapter": "Fünfter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Orsino",
+      "to": "Viola",
+      "kind": "loves",
+      "from_chapter": "Fünfter Aufzug, Erste Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es im Stück geht",
+          "body": "Nach einem Schiffbruch in Illyrien verkleidet sich Viola als junger Mann und dient Herzog Orsino, der sie zur Gräfin Olivia schickt, um für ihn zu werben. Olivia verliebt sich in die verkleidete Viola, Viola verliebt sich in Orsino, und als Violas Zwillingsbruder lebend auftaucht, wächst die Verwirrung, während Olivias Hausgenossen ihrem Haushofmeister Malvolio einen grausamen Streich spielen."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Illyrien",
+          "body": "Ein traumhaftes Küstenland an der Adria, regiert von Herzog Orsino; ein Ort der Musik, der Feste und der schwermütigen Liebe.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Olivias Haus",
+          "body": "Ein Haus in Trauer, in dem die nächtlichen Gelage von Junker Tobias mit Malvolios strengem Regiment zusammenstoßen.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Dreikönigsabend",
+          "body": "Der englische Titel \"Twelfth Night\" meint den letzten Abend der Weihnachtszeit, traditionell eine Zeit der Feste, Verkleidungen und verkehrten Welt. Der Titel spielt auf diese Feiertagsstimmung an.",
+          "tags": [
+            "Zeit"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Verkleidung und Identität",
+          "body": "Eine Frau als Mann verkleidet, Zwillinge, die verwechselt werden, ein Haushofmeister, der davon träumt, Graf zu werden: Das Stück spielt damit, wer Menschen sind und wer sie zu sein scheinen."
+        },
+        {
+          "title": "Liebe und Sehnsucht",
+          "body": "Fast jeder liebt jemanden, der ihn nicht wiederlieben kann oder will, zumindest vorerst."
+        },
+        {
+          "title": "Das Fest und sein Preis",
+          "body": "\"Vermeinest du, weil du tugendhaft seiest, solle es in der Welt keine Torten und keinen Wein mehr geben?\" Die Zecher siegen, doch die Behandlung Malvolios hinterlässt einen bitteren Nachgeschmack."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Die Zwillingshandlung geht auf die italienische Komödie Gl'Ingannati (1531) und Barnabe Riches Erzählung \"Of Apolonius and Silla\" (1581) zurück. Die Malvolio-Handlung ist Shakespeares eigene. Das Stück wurde um 1601 zuerst aufgeführt und 1623 in der First Folio gedruckt. Die deutsche Übersetzung stammt von August Wilhelm Schlegel."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "\"Wenn die Musik der Liebe Nahrung ist\"",
+      "from_chapter": "",
+      "description": "Herzog Orsino schmachtet aus Liebe zur Gräfin Olivia, die trauert und keinen Mann sehen will."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "An Land gespült",
+      "description": "Viola, aus einem Schiffbruch gerettet, fürchtet, ihr Zwillingsbruder sei ertrunken. Sie beschließt, sich als junger Mann zu verkleiden und Orsino zu dienen."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Junker Tobias und Junker Christoph",
+      "description": "Maria warnt Junker Tobias vor seiner Trinkerei. Junker Christoph, sein törichter Freund, will abreisen, und Tobias überredet ihn zu bleiben und weiter um Olivia zu werben."
+    },
+    {
+      "chapter": "Erster Aufzug, Vierte Szene",
+      "title": "Cesario",
+      "description": "Binnen drei Tagen ist \"Cesario\" Orsinos Liebling geworden, und er schickt sie, um für ihn bei Olivia zu werben. Viola gesteht sich ein, dass sie ihn liebt."
+    },
+    {
+      "chapter": "Erster Aufzug, Fünfte Szene",
+      "title": "Olivia entschleiert sich",
+      "description": "Der Narr scherzt mit Olivia, und Malvolio spottet über ihn. Cesario besteht darauf, Olivia zu sehen, die sich entschleiert und bezaubert ist. Als Cesario geht, schickt Olivia ihm Malvolio mit einem Ring nach."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Sebastian lebt",
+      "description": "Violas Zwilling Sebastian lebt, gerettet vom Schiffshauptmann Antonio. Er bricht zu Orsinos Hof auf, und Antonio folgt ihm trotz seiner Feinde dort."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Der Ring",
+      "description": "Malvolio wirft Viola den Ring hin, und sie begreift, dass Olivia sich in ihre Verkleidung verliebt hat."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Torten und Wein",
+      "description": "Junker Tobias, Junker Christoph und der Narr zechen spät in der Nacht. Malvolio will sie zur Ruhe bringen und droht Maria. Maria plant, einen Liebesbrief Olivias zu fälschen, um ihn zum Narren zu halten."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Vierte Szene",
+      "title": "Wie die Geduld auf einer Gruft",
+      "description": "Orsino und Cesario sprechen über die Liebe; Viola erzählt ihm von einer \"Schwester\", die ihre Liebe nie gestand. Er schickt sie zurück zu Olivia."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Fünfte Szene",
+      "title": "Der Brief",
+      "description": "Versteckt hinter einer Hecke beobachten die Spaßvögel, wie Malvolio den Brief findet und glaubt, Olivia liebe ihn. Er beschließt, wie verlangt gelbe Strümpfe mit kreuzweise gebundenen Kniegürteln zu tragen und ständig zu lächeln."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Olivia erklärt sich",
+      "description": "Viola wechselt Witze mit dem Narren und trifft dann Olivia, die ihr offen ihre Liebe erklärt. Viola sagt, keine Frau werde je Herrin ihres Herzens sein."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Eine Herausforderung",
+      "description": "Junker Christoph, eifersüchtig auf Cesario, wird von Junker Tobias angestachelt, ihn zum Zweikampf zu fordern."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Antonios Börse",
+      "description": "Antonio gibt Sebastian seine Börse und versteckt sich in einem Gasthaus, während Sebastian die Stadt besieht."
+    },
+    {
+      "chapter": "Dritter Aufzug, Vierte Szene",
+      "title": "Gelbe Strümpfe und ein Zweikampf",
+      "description": "Malvolio erscheint mit Kniegürteln und Grinsen, und Olivia hält ihn für verrückt; die Spaßvögel sperren ihn ein. Junker Tobias jagt Viola und Junker Christoph in einen Zweikampf, den Antonio unterbricht, weil er Viola für Sebastian hält. Antonio wird verhaftet und nennt sie undankbar, und Viola beginnt zu hoffen, dass ihr Bruder lebt."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Der verwechselte Zwilling",
+      "description": "Der Narr, Junker Christoph und Junker Tobias halten Sebastian für Cesario; er schlägt sie zurück. Olivia kommt und nimmt ihn zu seinem Erstaunen mit nach Hause."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Malvolio im Dunkeln",
+      "description": "Der Narr, als Pfarrer Ehrn Matthias verkleidet, quält den eingesperrten Malvolio und redet ihm ein, er sei verrückt; dann verspricht er, ihm Feder und Papier zu bringen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Eine rasche Hochzeit",
+      "description": "Sebastian, verwundert über sein Glück, geht mit Olivia zu einem Priester, um sich trauen zu lassen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Die Entwirrung",
+      "description": "Orsino kommt mit Cesario zu Olivias Haus. Olivia nennt Cesario ihren Gemahl, und Junker Christoph und Junker Tobias kommen, von \"Cesario\" verprügelt. Dann erscheint Sebastian, und die Zwillinge finden sich wieder. Orsino wendet seine Liebe Viola zu. Malvolio wird freigelassen, erfährt von dem Streich und stürmt Rache schwörend davon. Junker Tobias hat Maria geheiratet, und der Narr schließt mit einem Lied."
+    }
+  ],
+  "title": "Was ihr wollt",
+  "author": "William Shakespeare"
+}

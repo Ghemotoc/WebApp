@@ -257,7 +257,7 @@ function ageCheckDecidedText(t: TFunction): NotificationText {
 }
 
 /**
- * The person's year of birth now says 18 or over while they hold only "13 or over" (S1-E2-08b,
+ * The person's date of birth now says 18 or over while they hold only "13 or over" (S1-E2-08b,
  * criterion 10): an invitation to take an "18 or over" check.
  *
  * @param t - the notifications translation function

@@ -15241,6 +15241,7 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "pro_until" timestamp with time zone,
     "pro_reason" "text",
     "birth_date" "date",
+    "shows_in_writing_now" boolean,
     CONSTRAINT "profiles_avatar_recipe_shape" CHECK ("public"."avatar_recipe_valid"("avatar_recipe")),
     CONSTRAINT "profiles_bio_length" CHECK (("char_length"("bio") <= 300)),
     CONSTRAINT "profiles_birth_date_is_plausible" CHECK (("birth_date" >= '1900-01-01'::"date")),
@@ -15488,6 +15489,10 @@ COMMENT ON COLUMN "public"."profiles"."pro_reason" IS 'Why the member has Pro: i
 
 
 COMMENT ON COLUMN "public"."profiles"."birth_date" IS 'The full date of birth (DOB-1; Robert, 9 Dec 2026). Null only for members who joined with a year and haven''t given the date yet. Read only by the member (profiles_select_own); staff change it through admin_set_birth_date().';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."shows_in_writing_now" IS 'Show me in Writing right now (HERO-2): null until chosen, which counts as on for adults; never shown under 18. Private to the member.';
 
 
 
@@ -20769,6 +20774,38 @@ COMMENT ON FUNCTION "public"."check_chapter_text"("body" "text") IS 'Internal: r
 
 
 
+CREATE OR REPLACE FUNCTION "public"."check_chapter_text_for_language"("body" "text", "language_code" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  clean_body text := public.normalise_letters_for(body, language_code);
+  longest integer := coalesce((public.setting_value('chapter_max_characters'))::integer, 100000);
+begin
+  -- Step 1: the length limit (a setting; proposal 100,000 characters).
+  if char_length(clean_body) > longest then
+    raise exception 'A chapter can have at most % characters (S1-E3-02a).', longest using errcode = 'check_violation';
+  end if;
+  -- Step 2: no raw HTML (has_html_tag(): a "<" between numbers and escaped text are fine).
+  if public.has_html_tag(clean_body) then
+    raise exception 'HTML tags are not allowed in a chapter (CLAUDE.md rule 8).' using errcode = 'check_violation';
+  end if;
+  -- Step 3: link addresses may not be javascript:, data: or vbscript: (has_unsafe_link()).
+  if public.has_unsafe_link(clean_body) then
+    raise exception 'Only http, https and mailto links are allowed (CLAUDE.md rule 8).' using errcode = 'check_violation';
+  end if;
+  return clean_body;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."check_chapter_text_for_language"("body" "text", "language_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."check_chapter_text_for_language"("body" "text", "language_code" "text") IS 'Chapter text checks with the ş/ţ swap only for Romanian; used by the classics loader (CLASSICS-ALPHABET).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."check_character_texts"("texts" "jsonb", "allowed_keys" "text"[]) RETURNS "void"
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -23120,7 +23157,8 @@ CREATE OR REPLACE FUNCTION "public"."classic_upsert_story"("target_story_id" "uu
     SET "search_path" TO ''
     AS $$
 declare
-  clean_title text := public.normalise_romanian_letters(btrim(coalesce(details ->> 'title', '')));
+  -- CLASSICS-ALPHABET: the swap only for Romanian (was normalise_romanian_letters() for every language).
+  clean_title text := public.normalise_letters_for(btrim(coalesce(details ->> 'title', '')), details ->> 'language_code');
   saved_story_id uuid := target_story_id;
 begin
   if saved_story_id is null then
@@ -34164,14 +34202,14 @@ CREATE OR REPLACE FUNCTION "public"."is_social_provider"("provider" "text") RETU
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select provider in ('google', 'apple', 'azure');
+  select provider in ('google', 'apple', 'azure', 'discord');
 $$;
 
 
 ALTER FUNCTION "public"."is_social_provider"("provider" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."is_social_provider"("provider" "text") IS 'Internal: Google, Apple or Microsoft ("azure"), the providers of S1-E2-09.';
+COMMENT ON FUNCTION "public"."is_social_provider"("provider" "text") IS 'Internal: Google, Apple, Microsoft ("azure") or Discord (S1-E2-09, SOCIAL-2).';
 
 
 
@@ -35833,7 +35871,8 @@ CREATE OR REPLACE FUNCTION "public"."landing_passage"("wanted_language" "text" D
     SET "search_path" TO ''
     AS $$
   with candidates as (
-    -- Step 1: up to 30 classics in random order, the wanted language first, then English.
+    -- Step 1: up to 30 classics in random order, the wanted language first, then English. The CTE
+    -- is read twice below, so Postgres works it out once and both reads see the same 30.
     select stories.id, stories.slug, stories.title, authors.name as author,
       (stories.language_code = wanted_language) as is_wanted
     from public.stories
@@ -35843,45 +35882,77 @@ CREATE OR REPLACE FUNCTION "public"."landing_passage"("wanted_language" "text" D
       and stories.title_hidden_at is null and not stories.class_only and not stories.is_app_only
       and cardinality(stories.hidden_in_countries) = 0
       and stories.language_code in (wanted_language, 'en')
-      and stories.slug is distinct from skip_slug
       and not public.is_moderated_away('story', stories.id)
     order by (stories.language_code = wanted_language) desc, random()
     limit 30
+  ),
+  answer as (
+    -- Step 2: the first classic other than the one shown now (skip_slug) whose first published
+    -- chapter has a paragraph that reads alone; one of that chapter's first ten such paragraphs, at
+    -- random. The one shown now may still be a wrong choice, so a small pool keeps three titles.
+    select candidates.id, candidates.slug, candidates.title, candidates.author, candidates.is_wanted,
+      first_chapter.code, coalesce(first_chapter.published_title, '') as chapter_title,
+      picked.passage
+    from candidates
+    cross join lateral (
+      select chapters.id, chapters.code, chapters.published_title, chapters.published_body
+      from public.chapters
+      where chapters.story_id = candidates.id and chapters.status = 'published'
+        and chapters.deleted_at is null
+        and not public.is_moderated_away('chapter', chapters.id)
+      order by chapters.position
+      limit 1
+    ) as first_chapter
+    cross join lateral (
+      select paragraphs.passage
+      from (select * from public.landing_paragraphs(first_chapter.published_body) limit 10) as paragraphs
+      order by random()
+      limit 1
+    ) as picked
+    where candidates.slug is distinct from skip_slug
+    order by candidates.is_wanted desc
+    limit 1
+  ),
+  other_titles as (
+    -- Step 3: two other classics from the same 30 for the wrong choices, the passage's language
+    -- first, each with a title of its own (a classic loaded in two languages can share a title).
+    select distinct on (candidates.title) candidates.title, candidates.author, candidates.is_wanted
+    from candidates
+    cross join answer
+    where candidates.id <> answer.id and candidates.title <> answer.title
+    order by candidates.title, random()
+  ),
+  wrong_choices as (
+    select other_titles.title, other_titles.author
+    from other_titles
+    cross join answer
+    order by (other_titles.is_wanted = answer.is_wanted) desc, random()
+    limit 2
   )
-  -- Step 2: the first classic whose first published chapter has a paragraph that reads alone;
-  -- one of that chapter's first ten such paragraphs, at random.
+  -- Step 4: the passage and its source as before, plus the three choices in random order.
   select jsonb_build_object(
-      'passage', picked.passage,
-      'story_slug', candidates.slug,
-      'story_title', candidates.title,
-      'author', candidates.author,
-      'chapter_code', first_chapter.code,
-      'chapter_title', coalesce(first_chapter.published_title, ''))
-  from candidates
-  cross join lateral (
-    select chapters.id, chapters.code, chapters.published_title, chapters.published_body
-    from public.chapters
-    where chapters.story_id = candidates.id and chapters.status = 'published'
-      and chapters.deleted_at is null
-      and not public.is_moderated_away('chapter', chapters.id)
-    order by chapters.position
-    limit 1
-  ) as first_chapter
-  cross join lateral (
-    select paragraphs.passage
-    from (select * from public.landing_paragraphs(first_chapter.published_body) limit 10) as paragraphs
-    order by random()
-    limit 1
-  ) as picked
-  order by candidates.is_wanted desc
-  limit 1;
+      'passage', answer.passage,
+      'story_slug', answer.slug,
+      'story_title', answer.title,
+      'author', answer.author,
+      'chapter_code', answer.code,
+      'chapter_title', answer.chapter_title,
+      'choices', (
+        select coalesce(jsonb_agg(jsonb_build_object('title', choice.title, 'author', choice.author)
+          order by random()), '[]'::jsonb)
+        from (
+          select answer.title, answer.author
+          union all
+          select wrong_choices.title, wrong_choices.author from wrong_choices
+        ) as choice))
+  from answer;
 $$;
 
 
 ALTER FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") IS 'The landing''s passage panel for anyone: a short passage from the first chapter of an all-ages classic every country may read, with its title, author and chapter (NEWLOOK-3b, board A02).';
+COMMENT ON FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") IS 'The landing''s passage panel for anyone: a short passage from the first chapter of an all-ages classic every country may read, with its title, author, chapter and three choices for "Which story is this?" (NEWLOOK-3b, HERO-1, board A02).';
 
 
 
@@ -41267,7 +41338,9 @@ CREATE OR REPLACE FUNCTION "public"."my_privacy_settings"() RETURNS "jsonb"
     -- MUST-1b: whether the browser asks "Post anyway?" before sending what looks like contact details.
     'checks_personal_details', public.checks_personal_details_of(profiles),
     -- S1-E15-06: "Suggestions from my reading".
-    'suggests_from_reading', coalesce(public.suggests_from_reading_of(profiles.id), false))
+    'suggests_from_reading', coalesce(public.suggests_from_reading_of(profiles.id), false),
+    -- HERO-2: "Show me in Writing right now" (false under 18, where it isn't offered).
+    'shows_in_writing_now', coalesce(public.shows_in_writing_now_of(profiles.id), false))
   from public.profiles where profiles.id = public.require_live_profile();
 $$;
 
@@ -41275,7 +41348,7 @@ $$;
 ALTER FUNCTION "public"."my_privacy_settings"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."my_privacy_settings"() IS 'The signed-in member''s privacy settings, with Suggest me, the parent''s separate yes, the reading level switch, the personal details heads-up and Suggestions from my reading (S1-E13-01, S1-E5-11, S1-E2-03b, G7a, MUST-1b, S1-E15-06).';
+COMMENT ON FUNCTION "public"."my_privacy_settings"() IS 'The signed-in member''s privacy settings, with Suggest me, the parent''s separate yes, the reading level switch, the personal details heads-up, Suggestions from my reading and Show me in Writing right now (S1-E13-01, S1-E5-11, S1-E2-03b, G7a, MUST-1b, S1-E15-06, HERO-2).';
 
 
 
@@ -42832,6 +42905,24 @@ ALTER FUNCTION "public"."normalise_invite_code"("code" "text") OWNER TO "postgre
 
 
 COMMENT ON FUNCTION "public"."normalise_invite_code"("code" "text") IS 'Upper case, letters and digits only: the form an invite code is hashed and compared in (S1-E2-01).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."normalise_letters_for"("input_text" "text", "language_code" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when public.uses_romanian_letters(language_code) then public.normalise_romanian_letters(input_text)
+    else coalesce(input_text, '')
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."normalise_letters_for"("input_text" "text", "language_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."normalise_letters_for"("input_text" "text", "language_code" "text") IS 'ş/ţ become ș/ț only in Romanian text; other languages keep their own alphabet (CLASSICS-ALPHABET, Robert, 12 Dec 2026).';
 
 
 
@@ -58360,6 +58451,22 @@ COMMENT ON FUNCTION "public"."set_series_on_reader_page"("series_slug" "text", "
 
 
 
+CREATE OR REPLACE FUNCTION "public"."set_shows_in_writing_now"("should_show" boolean) RETURNS "void"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  update public.profiles set shows_in_writing_now = coalesce(should_show, false), updated_at = now()
+  where profiles.id = public.require_live_profile();
+$$;
+
+
+ALTER FUNCTION "public"."set_shows_in_writing_now"("should_show" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_shows_in_writing_now"("should_show" boolean) IS 'The signed-in member turns Show me in Writing right now on or off (HERO-2).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."set_shows_online_status"("should_show" boolean) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -59191,6 +59298,22 @@ ALTER FUNCTION "public"."shown_count"("total" numeric) OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."shown_count"("total" numeric) IS 'Internal: a total, or null when it comes from fewer than 5 (S1-E3-07).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."shows_in_writing_now_of"("person_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.age_band_of(profiles.id) = '18_plus' and coalesce(profiles.shows_in_writing_now, true)
+  from public.profiles where profiles.id = person_id;
+$$;
+
+
+ALTER FUNCTION "public"."shows_in_writing_now_of"("person_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."shows_in_writing_now_of"("person_id" "uuid") IS 'Internal: whether the member''s face may show in Writing right now: adults only, on until they turn it off (HERO-2).';
 
 
 
@@ -68583,6 +68706,22 @@ COMMENT ON FUNCTION "public"."username_skeleton"("name" "text") IS 'The look-ali
 
 
 
+CREATE OR REPLACE FUNCTION "public"."uses_romanian_letters"("language_code" "text") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  -- No language means the Romanian default (the interface opens in Romanian, CLAUDE.md).
+  select language_code is null or lower(language_code) in ('ro', 'ron', 'rum', 'mo', 'mol');
+$$;
+
+
+ALTER FUNCTION "public"."uses_romanian_letters"("language_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."uses_romanian_letters"("language_code" "text") IS 'True for Romanian (and no language): ş/ţ become ș/ț; every other alphabet keeps its letters (CLASSICS-ALPHABET).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."verified_country_token"("token" "text", "max_age_seconds" integer) RETURNS "text"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -70954,6 +71093,70 @@ ALTER FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start
 
 
 COMMENT ON FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) IS 'Internal: the writer''s milestones this month (First 5,000 words, 10 notes on one chapter, first contest entry, the goal) and the day each was reached (NEWLOOK-3c, board A03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writing_right_now"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with
+  -- Step 1: members who saved a chapter draft or published a chapter in the last 7 days, latest
+  -- each (Robert, 12 Dec 2026). Two reads, each on its own index. Staff, the classics account and
+  -- suspended or banned members never count.
+  activity as (
+    select chapters.user_id, chapters.draft_saved_at as written_at
+    from public.chapters
+    where chapters.deleted_at is null
+      and chapters.draft_saved_at >= now() - interval '7 days'
+    union all
+    select chapters.user_id, chapters.first_published_at as written_at
+    from public.chapters
+    where chapters.deleted_at is null
+      and chapters.first_published_at >= now() - interval '7 days'
+  ),
+  recent as (
+    select activity.user_id, max(activity.written_at) as saved_at
+    from activity
+    where (select feature_flags.is_enabled from public.feature_flags
+           where feature_flags.key = 'writing_now_row')
+    group by activity.user_id
+  ),
+  writers as (
+    select recent.user_id, recent.saved_at
+    from recent
+    join public.profiles on profiles.id = recent.user_id and profiles.deleted_at is null
+    where not public.is_staff_account(recent.user_id)
+      and not public.is_classics_account(recent.user_id)
+      and (public.active_sanction(recent.user_id, 'suspension')).id is null
+      and (public.active_sanction(recent.user_id, 'ban')).id is null
+  ),
+  -- Step 2: the faces: adults with a profile open to everyone and the switch on, never between
+  -- people who block each other.
+  faces as (
+    select profiles.handle, coalesce(nullif(btrim(profiles.pen_name), ''), profiles.handle) as display_name,
+      writers.saved_at
+    from writers
+    join public.profiles on profiles.id = writers.user_id
+    where public.profile_is_searchable(writers.user_id)
+      and public.shows_in_writing_now_of(writers.user_id)
+      and not public.is_blocked_with(writers.user_id)
+    order by writers.saved_at desc, profiles.handle
+    limit 6
+  )
+  select jsonb_build_object(
+    'count', (select count(*) from writers),
+    'faces', coalesce((select jsonb_agg(jsonb_build_object('handle', faces.handle,
+                                                           'display_name', faces.display_name)
+                                        order by faces.saved_at desc, faces.handle)
+                       from faces), '[]'::jsonb));
+$$;
+
+
+ALTER FUNCTION "public"."writing_right_now"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writing_right_now"() IS 'The landing''s faces strip: how many members saved or published a chapter in the last 7 days and up to six adult faces who allow it; nothing while writing_now_row is off (HERO-2).';
 
 
 
@@ -77239,6 +77442,14 @@ CREATE INDEX "chapter_scenes_story_id_idx" ON "public"."chapter_scenes" USING "b
 
 
 CREATE INDEX "chapter_scenes_user_id_fk_idx" ON "public"."chapter_scenes" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "chapters_draft_saved_at_index" ON "public"."chapters" USING "btree" ("draft_saved_at") WHERE (("deleted_at" IS NULL) AND ("draft_saved_at" IS NOT NULL));
+
+
+
+CREATE INDEX "chapters_first_published_at_index" ON "public"."chapters" USING "btree" ("first_published_at") WHERE (("deleted_at" IS NULL) AND ("first_published_at" IS NOT NULL));
 
 
 
@@ -87343,6 +87554,10 @@ REVOKE ALL ON FUNCTION "public"."check_chapter_text"("body" "text") FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."check_chapter_text_for_language"("body" "text", "language_code" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."check_character_texts"("texts" "jsonb", "allowed_keys" "text"[]) FROM PUBLIC;
 
 
@@ -90415,6 +90630,11 @@ REVOKE ALL ON FUNCTION "public"."no_thanks_pause_ends"("chat" "public"."conversa
 
 
 
+GRANT ALL ON FUNCTION "public"."normalise_letters_for"("input_text" "text", "language_code" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."normalise_letters_for"("input_text" "text", "language_code" "text") TO "authenticated";
+
+
+
 GRANT ALL ON FUNCTION "public"."normalise_romanian_letters"("input_text" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."normalise_romanian_letters"("input_text" "text") TO "authenticated";
 
@@ -92386,6 +92606,11 @@ GRANT ALL ON FUNCTION "public"."set_series_on_reader_page"("series_slug" "text",
 
 
 
+REVOKE ALL ON FUNCTION "public"."set_shows_in_writing_now"("should_show" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_shows_in_writing_now"("should_show" boolean) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."set_shows_online_status"("should_show" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_shows_online_status"("should_show" boolean) TO "authenticated";
 
@@ -92495,6 +92720,10 @@ REVOKE ALL ON FUNCTION "public"."show_passed_avatar"("picture" "public"."picture
 
 
 REVOKE ALL ON FUNCTION "public"."shown_count"("total" numeric) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."shows_in_writing_now_of"("person_id" "uuid") FROM PUBLIC;
 
 
 
@@ -93770,6 +93999,11 @@ REVOKE ALL ON FUNCTION "public"."use_sign_up_invite_if_working"("code" "text", "
 
 
 
+GRANT ALL ON FUNCTION "public"."uses_romanian_letters"("language_code" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."uses_romanian_letters"("language_code" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."verified_country_token"("token" "text", "max_age_seconds" integer) FROM PUBLIC;
 
 
@@ -94001,6 +94235,12 @@ GRANT ALL ON FUNCTION "public"."writers_to_follow_now"() TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."writing_right_now"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."writing_right_now"() TO "anon";
+GRANT ALL ON FUNCTION "public"."writing_right_now"() TO "authenticated";
 
 
 

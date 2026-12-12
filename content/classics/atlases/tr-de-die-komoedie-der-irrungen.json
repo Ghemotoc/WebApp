@@ -1,0 +1,365 @@
+{
+  "id": "tr-de-die-komoedie-der-irrungen",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Antipholus von Syrakus",
+      "speaker": [
+        "Antipholus von Syrakus",
+        "Antipholus von Sykarus",
+        "Antipholus"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Kaufmannssohn auf der Suche nach seinem verlorenen Zwillingsbruder",
+        "origin": "Syrakus",
+        "personality": "Rastlos und schwermütig; er fürchtet, Ephesus sei eine Stadt der Hexen, als Fremde ihn beim Namen grüßen.",
+        "key_lines": "\"Ich gleich' in dieser Welt 'nem Tropfen Wasser, / Der einen andern Tropfen sucht im Meer\""
+      }
+    },
+    {
+      "name": "Antipholus von Ephesus",
+      "speaker": [
+        "Antipholus von Ephesus"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein wohlhabender Bürger von Ephesus",
+        "origin": "Als Kind bei einem Schiffbruch von seiner Familie getrennt",
+        "personality": "Aufbrausend, als er aus seinem eigenen Haus gesperrt und für Schulden verhaftet wird, die er nicht hat."
+      }
+    },
+    {
+      "name": "Dromio von Syrakus",
+      "speaker": [
+        "Dromio von Syrakus",
+        "Dromio"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Diener des Antipholus von Syrakus",
+        "personality": "Ein flinker, wortspielender Spaßmacher, der für die Fehler seines Zwillings geschlagen wird."
+      }
+    },
+    {
+      "name": "Dromio von Ephesus",
+      "speaker": [
+        "Dromio von Ephesus"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Diener des Antipholus von Ephesus",
+        "personality": "Ein Spaßmacher, der von beiden Herren geschlagen wird."
+      }
+    },
+    {
+      "name": "Adriana",
+      "role": "deuteragonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Frau des Antipholus von Ephesus",
+        "personality": "Leidenschaftlich und eifersüchtig, gekränkt von der Gleichgültigkeit ihres Mannes."
+      }
+    },
+    {
+      "name": "Luciana",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Adrianas unverheiratete Schwester",
+        "personality": "Sanft und vernünftig; sie predigt Geduld in der Ehe."
+      }
+    },
+    {
+      "name": "Ägeon",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Kaufmann aus Syrakus",
+        "backstory": "Verlor vor Jahren bei einem Schiffbruch seine Frau und je einen der beiden Zwillingspaare; zum Tod verurteilt, weil er Ephesus betreten hat."
+      }
+    },
+    {
+      "name": "Die Äbtissin",
+      "speaker": [
+        "Äbtissin"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Ämilia",
+        "occupation": "Vorsteherin des Klosters in Ephesus"
+      }
+    },
+    {
+      "name": "Solinus, Herzog von Ephesus",
+      "speaker": [
+        "Herzog"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Herrscher von Ephesus"
+      }
+    },
+    {
+      "name": "Angelo",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Goldschmied",
+        "backstory": "Fertigt die goldene Kette, die viel Verwirrung stiftet."
+      }
+    },
+    {
+      "name": "Die Kurtisane",
+      "speaker": [
+        "Kurtisane"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine Kurtisane in Ephesus"
+      }
+    },
+    {
+      "name": "Doktor Zwick",
+      "speaker": [
+        "Zwick"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Schulmeister und Beschwörer"
+      }
+    },
+    {
+      "name": "Lucie",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Adrianas Kammermädchen",
+        "backstory": "Mit Dromio von Ephesus verbandelt und erpicht darauf, den falschen Dromio für sich zu beanspruchen."
+      }
+    },
+    {
+      "name": "Balthasar",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Kaufmann"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Antipholus von Syrakus",
+      "to": "Antipholus von Ephesus",
+      "kind": "sibling_of",
+      "note": "Eineiige Zwillinge, bei einem Schiffbruch getrennt."
+    },
+    {
+      "from": "Dromio von Syrakus",
+      "to": "Dromio von Ephesus",
+      "kind": "sibling_of",
+      "note": "Eineiige Zwillinge, beim selben Schiffbruch getrennt."
+    },
+    {
+      "from": "Ägeon",
+      "to": "Antipholus von Syrakus",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Ägeon",
+      "to": "Antipholus von Ephesus",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Die Äbtissin",
+      "to": "Antipholus von Syrakus",
+      "kind": "parent_of",
+      "from_chapter": "Fünfter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Die Äbtissin",
+      "to": "Antipholus von Ephesus",
+      "kind": "parent_of",
+      "from_chapter": "Fünfter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Ägeon",
+      "to": "Die Äbtissin",
+      "kind": "partner_of",
+      "note": "Lange verlorene Eheleute.",
+      "from_chapter": "Fünfter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Antipholus von Ephesus",
+      "to": "Adriana",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Adriana",
+      "to": "Luciana",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Antipholus von Syrakus",
+      "to": "Luciana",
+      "kind": "loves",
+      "from_chapter": "Dritter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Dromio von Syrakus",
+      "to": "Antipholus von Syrakus",
+      "kind": "works_for"
+    },
+    {
+      "from": "Dromio von Ephesus",
+      "to": "Antipholus von Ephesus",
+      "kind": "works_for"
+    },
+    {
+      "from": "Dromio von Ephesus",
+      "to": "Lucie",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Lucie",
+      "to": "Adriana",
+      "kind": "works_for"
+    },
+    {
+      "from": "Angelo",
+      "to": "Antipholus von Ephesus",
+      "kind": "custom",
+      "custom_label": "fertigt eine Kette für",
+      "reverse_label": "bestellt eine Kette bei"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es im Stück geht",
+          "body": "Zwei Paare eineiiger Zwillinge, ein Paar Herren und ein Paar Diener, wurden bei einem Schiffbruch getrennt. An einem Tag in Ephesus kommt das Paar aus Syrakus an, während seine Brüder ihren Geschäften nachgehen, und jeder hält jeden für jemand anderen."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Ephesus",
+          "body": "Eine Handelsstadt im Krieg mit Syrakus; jeder Syrakuser, der dort angetroffen wird, muss tausend Mark zahlen oder sterben. Sie steht im Ruf, voller Zauberer und Betrüger zu sein.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Der Phönix und das Stachelschwein",
+          "body": "Der Phönix ist das Haus des Antipholus von Ephesus; das Stachelschwein ist das Haus der Kurtisane, wo er speist, als er ausgesperrt ist.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die goldene Kette",
+          "body": "Von dem einen Antipholus bestellt, dem anderen geliefert, und Anlass einer Verhaftung.",
+          "tags": [
+            "Gegenstand"
+          ]
+        },
+        {
+          "title": "Ein Tag",
+          "body": "Die ganze Handlung spielt zwischen Morgen und Abend, wenn Ägeon hingerichtet werden soll.",
+          "tags": [
+            "Zeit"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Identität",
+          "body": "Wer ist man, wenn die ganze Stadt darauf besteht, dass man jemand anders ist?"
+        },
+        {
+          "title": "Ehe",
+          "body": "Adriana und Luciana streiten darüber, was eine Frau ihrem Mann schuldet und was er ihr."
+        },
+        {
+          "title": "Verlorene und wiedergefundene Familien",
+          "body": "Eine Posse, die mit einem zum Tod verurteilten Mann beginnt und mit einer wieder vereinten Familie endet."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Beruht auf der römischen Komödie Menaechmi des Plautus, mit dem ausgesperrten Herrn aus seinem Amphitruo. Shakespeares kürzestes Stück, um 1594 entstanden, 1623 zuerst gedruckt. Die deutsche Übersetzung stammt von Wolf Graf Baudissin."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Ägeons Geschichte",
+      "from_chapter": "",
+      "description": "Verurteilt, weil er Ephesus betreten hat, erzählt Ägeon dem Herzog, wie ein Schiffbruch seine Familie trennte. Der Herzog gibt ihm bis zum Abend Zeit, das Lösegeld zu finden."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Der falsche Dromio",
+      "description": "Antipholus von Syrakus schickt seinen Dromio in den Gasthof; stattdessen kommt Dromio von Ephesus, um ihn zum Essen heimzurufen, und wird geschlagen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Die Frau eines Fremden",
+      "description": "Adriana hält Antipholus von Syrakus für ihren Mann und nimmt ihn mit nach Hause zum Essen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Ausgesperrt",
+      "description": "Antipholus von Ephesus wird aus seinem eigenen Haus gesperrt, während sein Zwilling drinnen speist; er geht stattdessen zur Kurtisane."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Liebe zu Luciana",
+      "description": "Antipholus von Syrakus wirbt um Luciana, die Schwester seiner \"Frau\". Sein Dromio flieht vor dem Küchenmädchen, das ihn beansprucht."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Verhaftet wegen der Kette",
+      "description": "Antipholus von Ephesus wird verhaftet, weil er eine Kette nicht bezahlt, die er nie erhalten hat."
+    },
+    {
+      "chapter": "Vierter Aufzug, Vierte Szene",
+      "title": "Für verrückt erklärt",
+      "description": "Doktor Zwick erklärt Antipholus von Ephesus und seinen Dromio für besessen; sie werden gebunden und fortgebracht."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Alles doppelt",
+      "description": "Das Paar aus Syrakus flüchtet ins Kloster. Als beide Zwillingspaare vor dem Herzog stehen, lösen sich die Knoten: Die Äbtissin ist Ägeons verlorene Frau, Ägeon wird freigelassen, und die Familien finden wieder zusammen."
+    }
+  ],
+  "title": "Die Komödie der Irrungen",
+  "author": "William Shakespeare"
+}

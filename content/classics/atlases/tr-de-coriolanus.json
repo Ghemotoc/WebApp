@@ -1,0 +1,407 @@
+{
+  "id": "tr-de-coriolanus",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Coriolanus",
+      "speaker": [
+        "Coriolanus",
+        "Marcius"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Cajus Marcius",
+        "occupation": "Ein edler Römer und Feldherr",
+        "personality": "Furchtlos im Kampf, stolz und offen verächtlich gegen das gemeine Volk.",
+        "arc": "Er gewinnt den Namen Coriolanus durch die Einnahme der Stadt Corioli, erlangt die Stimmen des Volkes nicht, wird verbannt, verbündet sich mit seinem Feind und verschont Rom auf die Bitte seiner Mutter.",
+        "key_lines": "\"Du schlechtes Hundepack!\"; \"Noch anderswo gibt's eine Welt.\""
+      }
+    },
+    {
+      "name": "Volumnia",
+      "role": "deuteragonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Coriolans Mutter",
+        "personality": "Grimmig und stolz; sie hat ihren Sohn für den Krieg erzogen."
+      }
+    },
+    {
+      "name": "Menenius Agrippa",
+      "speaker": [
+        "Menenius"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein alter Patrizier, Coriolans Freund",
+        "personality": "Humorvoll, gesprächig und ein geschickter Friedensstifter."
+      }
+    },
+    {
+      "name": "Tullus Aufidius",
+      "speaker": [
+        "Aufidius"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Anführer der Volsker",
+        "backstory": "Coriolans großer Rivale im Krieg."
+      }
+    },
+    {
+      "name": "Virgilia",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Coriolans Gemahlin",
+        "personality": "Still und sanft; er nennt sie 'mein lieblich Schweigen'."
+      }
+    },
+    {
+      "name": "Der junge Marcius",
+      "role": "mentioned",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Coriolans kleiner Sohn"
+      }
+    },
+    {
+      "name": "Valeria",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Virgilias Freundin"
+      }
+    },
+    {
+      "name": "Sicinius Velutus",
+      "speaker": [
+        "Sicinius"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Volkstribun"
+      }
+    },
+    {
+      "name": "Junius Brutus",
+      "speaker": [
+        "Brutus"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Volkstribun"
+      }
+    },
+    {
+      "name": "Cominius",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein römischer Feldherr und Konsul"
+      }
+    },
+    {
+      "name": "Titus Lartius",
+      "speaker": [
+        "Titus"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein römischer Feldherr"
+      }
+    },
+    {
+      "name": "Die Bürger",
+      "speaker": [
+        "Erster Bürger",
+        "Zweiter Bürger",
+        "Dritter Bürger",
+        "Vierter Bürger",
+        "Fünfter Bürger",
+        "Sechster Bürger",
+        "Alle Bürger",
+        "Beide Bürger",
+        "Mehrere Bürger",
+        "Die Bürger",
+        "Bürger"
+      ],
+      "role": "minor",
+      "gender": "they",
+      "sheet": {
+        "occupation": "Die hungernden Plebejer Roms"
+      }
+    },
+    {
+      "name": "Die volskischen Diener",
+      "speaker": [
+        "Erster Diener",
+        "Zweiter Diener",
+        "Dritter Diener"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Diener in Aufidius' Haus"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Volumnia",
+      "to": "Coriolanus",
+      "kind": "parent_of",
+      "note": "Das stärkste Band im ganzen Stück."
+    },
+    {
+      "from": "Coriolanus",
+      "to": "Virgilia",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Coriolanus",
+      "to": "Der junge Marcius",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Virgilia",
+      "to": "Der junge Marcius",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Virgilia",
+      "to": "Valeria",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Menenius Agrippa",
+      "to": "Coriolanus",
+      "kind": "mentors",
+      "note": "Ihm wie ein Vater."
+    },
+    {
+      "from": "Cominius",
+      "to": "Coriolanus",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Titus Lartius",
+      "to": "Coriolanus",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Tullus Aufidius",
+      "to": "Coriolanus",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Tullus Aufidius",
+      "to": "Coriolanus",
+      "kind": "ally_of",
+      "note": "Er nimmt ihn als Verbündeten gegen Rom auf und grollt ihm dann.",
+      "from_chapter": "Vierter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Sicinius Velutus",
+      "to": "Coriolanus",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Junius Brutus",
+      "to": "Coriolanus",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Sicinius Velutus",
+      "to": "Junius Brutus",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Coriolanus",
+      "to": "Die Bürger",
+      "kind": "resents"
+    },
+    {
+      "from": "Tullus Aufidius",
+      "to": "Coriolanus",
+      "kind": "killed",
+      "note": "Mit seinen Verschworenen.",
+      "from_chapter": "Fünfter Aufzug, Fünfte Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Cajus Marcius, Roms größter Krieger, erringt im Krieg den Namen Coriolanus, bringt es aber nicht über sich, um die Stimmen des gemeinen Volkes zu werben. Von den Tribunen verbannt, schließt er sich seinem alten Feind Aufidius an und zieht gegen Rom, bis seine Mutter ihn anfleht, die Stadt zu verschonen."
+        }
+      ]
+    },
+    {
+      "preset": "history",
+      "entries": [
+        {
+          "title": "Das frühe Rom",
+          "body": "Spielt in der frühen römischen Republik um 490 v. Chr., kurz nachdem die Volkstribunen eingesetzt wurden, um den Plebejern eine Stimme zu geben.",
+          "tags": [
+            "Geschichte"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Rom",
+          "body": "Eine Stadt, gespalten zwischen Patriziern und hungernden Plebejern, in der die Kornpreise Aufstände auslösen.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Corioli",
+          "body": "Die Stadt der Volsker, die Marcius fast allein einnimmt.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Antium",
+          "body": "Die Heimat des Aufidius, wohin der verbannte Coriolanus verkleidet geht.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Fabel vom Bauch",
+          "body": "Menenius beruhigt die Aufrührer mit einem Gleichnis: Der Senat ist der Bauch, der den ganzen Leib ernährt.",
+          "tags": [
+            "Bild"
+          ]
+        },
+        {
+          "title": "Das Gewand der Demut",
+          "body": "Wer Konsul werden will, muss es tragen und dem Volk seine Wunden zeigen, um um seine Stimmen zu bitten.",
+          "tags": [
+            "Gegenstand"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Politik und Volk",
+          "body": "Klassenkampf, Hungersnot und Manipulation durch Tribunen wie Patrizier."
+        },
+        {
+          "title": "Stolz",
+          "body": "Coriolans Größe und sein Untergang entspringen derselben Weigerung, sich zu beugen."
+        },
+        {
+          "title": "Mütter und Söhne",
+          "body": "Volumnia hat den Krieger geschaffen, und nur sie kann ihn wieder bezwingen."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Eng nach Plutarchs Leben des Cajus Marcius Coriolanus in Norths Übersetzung. Um 1608 geschrieben; zuerst 1623 gedruckt. Die deutsche Übersetzung stammt von Dorothea Tieck; sie teilt den dritten bis fünften Aufzug anders ein als die englischen Ausgaben."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Der Kornaufruhr",
+      "description": "Hungernde Bürger empören sich. Menenius erzählt ihnen die Fabel vom Bauch; Marcius beschimpft sie. Der Krieg mit den Volskern wird verkündet."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Die Frauen daheim",
+      "description": "Volumnia freut sich, dass ihr Sohn in den Krieg zieht; Virgilia bangt um ihn."
+    },
+    {
+      "chapter": "Erster Aufzug, Vierte Szene",
+      "title": "Allein in Corioli",
+      "description": "Marcius verfolgt den Feind durch die Tore, die sich hinter ihm schließen; er kämpft sich wieder heraus."
+    },
+    {
+      "chapter": "Erster Aufzug, Achte Szene",
+      "title": "Marcius und Aufidius",
+      "description": "Die beiden Rivalen kämpfen; Aufidius' Leute zerren ihn fort."
+    },
+    {
+      "chapter": "Erster Aufzug, Neunte Szene",
+      "title": "Ein neuer Name",
+      "description": "Cominius gibt Marcius für seinen Sieg den Namen Coriolanus."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Das Gewand der Demut",
+      "description": "Widerwillig bittet Coriolanus die Bürger um ihre Stimmen; die Tribunen überreden sie, sie zurückzunehmen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Aufruhr auf dem Markt",
+      "description": "Coriolanus wütet gegen die Macht der Tribunen; sie fordern seinen Tod."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Volumnias Rat",
+      "description": "Seine Mutter überredet ihn, zurückzugehen und milde zu sprechen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Verbannt",
+      "description": "Vom Wort 'Verräter' gereizt, bricht Coriolanus los und wird verbannt. Er verbannt seinerseits Rom."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Zu Aufidius",
+      "description": "Verkleidet kommt Coriolanus in Aufidius' Haus in Antium und bietet ihm seine Dienste gegen Rom an."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Menenius abgewiesen",
+      "description": "Coriolanus weigert sich, seinen alten Freund zu sehen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Dritte Szene",
+      "title": "Die Bitte der Mutter",
+      "description": "Volumnia, Virgilia und sein Sohn knien vor ihm. Er hält sie schweigend an der Hand und gibt nach: Rom wird verschont."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Vierte Szene",
+      "title": "Rom jubelt",
+      "description": "Die Tribunen erfahren, dass die Stadt gerettet ist."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Fünfte Szene",
+      "title": "Coriolans Tod",
+      "description": "Aufidius nennt ihn einen Verräter und einen weinerlichen Knaben; die Verschworenen töten Coriolanus."
+    }
+  ],
+  "title": "Coriolanus",
+  "author": "William Shakespeare"
+}

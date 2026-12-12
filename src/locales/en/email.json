@@ -25,11 +25,12 @@
     "linkNote": "The link works once and expires after an hour."
   },
   "magicLink": {
-    "subject": "Log-in link",
-    "heading": "Log-in link",
-    "body": "Press the button to log in to {{productName}}. No password needed.",
+    "subject": "Log-in link and code",
+    "heading": "Log-in link and code",
+    "body": "Press the button to log in to {{productName}}, or type the code on the log-in page. No password needed.",
     "button": "Log in",
-    "linkNote": "The link works once and expires after an hour."
+    "codeLabel": "Code:",
+    "linkNote": "The link and the code work once and expire after an hour."
   },
   "recovery": {
     "subject": "Reset password",

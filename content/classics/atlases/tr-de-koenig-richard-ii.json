@@ -1,0 +1,440 @@
+{
+  "id": "tr-de-koenig-richard-ii",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "König Richard II.",
+      "speaker": [
+        "König Richard"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von England",
+        "age_or_born": "Geboren 1367; König seit seinem zehnten Jahr",
+        "personality": "Beredt, eitel und leichtfertig mit der Macht; er glaubt, Gott schütze einen gesalbten König.",
+        "arc": "Vom verschwenderischen Herrscher zum abgesetzten Gefangenen, der in seinem Fall wahre Tiefe findet.",
+        "key_lines": "\"Ums Himmels willen, laßt uns niedersitzen / Zu Trauermären von der Kön'ge Tod\""
+      }
+    },
+    {
+      "name": "Heinrich Bolingbroke",
+      "speaker": [
+        "Bolingbroke"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Herzog von Hereford; nachmals König Heinrich IV.",
+        "occupation": "Sohn Johanns von Gaunt",
+        "personality": "Nüchtern, beherrscht und still ehrgeizig.",
+        "arc": "Von Richard verbannt, kehrt er zurück, um sein Erbe zu fordern, und nimmt am Ende die Krone."
+      }
+    },
+    {
+      "name": "Johann von Gaunt",
+      "speaker": [
+        "Gaunt"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Herzog von Lancaster, Richards Oheim",
+        "key_lines": "\"Der segensvolle Fleck, dies Reich, dies England\""
+      }
+    },
+    {
+      "name": "Edmund von Langley, Herzog von York",
+      "speaker": [
+        "York"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Richards Oheim; Reichsverweser, während Richard in Irland ist",
+        "personality": "Hin- und hergerissen zwischen Treue zum König und dem, was recht ist."
+      }
+    },
+    {
+      "name": "Die Herzogin von York",
+      "speaker": [
+        "Herzogin"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Yorks Gemahlin"
+      }
+    },
+    {
+      "name": "Der Herzog von Aumerle",
+      "speaker": [
+        "Aumerle"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Yorks Sohn, Richard treu"
+      }
+    },
+    {
+      "name": "Die Königin",
+      "speaker": [
+        "Königin"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Isabella",
+        "occupation": "Richards Gemahlin"
+      }
+    },
+    {
+      "name": "Der Graf von Northumberland",
+      "speaker": [
+        "Northumberland"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein mächtiger Lord des Nordens, der sich Bolingbroke anschließt"
+      }
+    },
+    {
+      "name": "Heinrich Percy",
+      "speaker": [
+        "Percy"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Heißsporn",
+        "occupation": "Northumberlands Sohn"
+      }
+    },
+    {
+      "name": "Thomas Mowbray",
+      "speaker": [
+        "Norfolk"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Herzog von Norfolk",
+        "backstory": "Von Bolingbroke beschuldigt, den Herzog von Gloster ermordet zu haben; auf Lebenszeit verbannt."
+      }
+    },
+    {
+      "name": "Der Bischof von Carlisle",
+      "speaker": [
+        "Carlisle"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein treuer Geistlicher, der vor dem Bürgerkrieg warnt"
+      }
+    },
+    {
+      "name": "Bushy",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Einer von Richards Günstlingen"
+      }
+    },
+    {
+      "name": "Bagot",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Einer von Richards Günstlingen"
+      }
+    },
+    {
+      "name": "Green",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Einer von Richards Günstlingen"
+      }
+    },
+    {
+      "name": "Sir Pierce von Exton",
+      "speaker": [
+        "Exton"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Ritter, der Richard ermordet"
+      }
+    },
+    {
+      "name": "Der Gärtner",
+      "speaker": [
+        "Gärtner"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Königlicher Gärtner, der England mit einem verwahrlosten Garten vergleicht"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Johann von Gaunt",
+      "to": "Heinrich Bolingbroke",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Edmund von Langley, Herzog von York",
+      "to": "Der Herzog von Aumerle",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Die Herzogin von York",
+      "to": "Der Herzog von Aumerle",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Edmund von Langley, Herzog von York",
+      "to": "Die Herzogin von York",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Johann von Gaunt",
+      "to": "Edmund von Langley, Herzog von York",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "König Richard II.",
+      "to": "Heinrich Bolingbroke",
+      "kind": "cousin_of",
+      "cousin_degree": 1
+    },
+    {
+      "from": "König Richard II.",
+      "to": "Der Herzog von Aumerle",
+      "kind": "cousin_of",
+      "cousin_degree": 1
+    },
+    {
+      "from": "König Richard II.",
+      "to": "Die Königin",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Der Graf von Northumberland",
+      "to": "Heinrich Percy",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Heinrich Bolingbroke",
+      "to": "Thomas Mowbray",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Heinrich Bolingbroke",
+      "to": "König Richard II.",
+      "kind": "enemy_of",
+      "from_chapter": "Zweiter Aufzug, Vierte Szene"
+    },
+    {
+      "from": "Der Graf von Northumberland",
+      "to": "Heinrich Bolingbroke",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Bushy",
+      "to": "König Richard II.",
+      "kind": "works_for"
+    },
+    {
+      "from": "Bagot",
+      "to": "König Richard II.",
+      "kind": "works_for"
+    },
+    {
+      "from": "Green",
+      "to": "König Richard II.",
+      "kind": "works_for"
+    },
+    {
+      "from": "Der Herzog von Aumerle",
+      "to": "König Richard II.",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Sir Pierce von Exton",
+      "to": "König Richard II.",
+      "kind": "killed",
+      "from_chapter": "Fünfter Aufzug, Vierte Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es im Stück geht",
+          "body": "Richard II. verbannt seinen Vetter Bolingbroke und zieht sein Erbe ein, um einen Krieg in Irland zu bezahlen. Bolingbroke kehrt mit einem Heer zurück, die Edlen verlassen Richard, und der König muss die Krone abgeben und wird später im Gefängnis ermordet. Es ist das erste Stück der großen Königsdramen-Folge um Lancaster."
+        }
+      ]
+    },
+    {
+      "preset": "history",
+      "entries": [
+        {
+          "title": "Die wirklichen Ereignisse",
+          "body": "Umfasst 1398 bis 1400: den Streit zwischen Bolingbroke und Mowbray, Richards Einziehung der Güter von Lancaster, seine Absetzung und seinen Tod auf der Burg Pomfret.",
+          "tags": [
+            "Geschichte"
+          ]
+        },
+        {
+          "title": "Der Herzog von Gloster",
+          "body": "Richards Oheim, ermordet, bevor das Stück beginnt; Richards Schuld lastet auf dem Streit zu Beginn.",
+          "tags": [
+            "Vorgeschichte"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "England als Garten",
+          "body": "Gaunts Rede vor seinem Tod preist England als \"zweite Eden\"; später beschreiben die Gärtner es als von Unkraut überwuchert.",
+          "tags": [
+            "Bild"
+          ]
+        },
+        {
+          "title": "Flint-Burg",
+          "body": "Wo Richard herabsteigt, um Bolingbroke zu begegnen, \"wie Phaeton\".",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Pomfret",
+          "body": "Richards Gefängnis, in dem er ermordet wird.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Der Spiegel",
+          "body": "Bei seiner Absetzung lässt Richard sich einen Spiegel bringen und zerschmettert ihn.",
+          "tags": [
+            "Gegenstand"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Das Gottesgnadentum",
+          "body": "Darf ein gekrönter König abgesetzt werden? Carlisle warnt, dass es Geschlechter lang Bürgerkrieg bringen wird."
+        },
+        {
+          "title": "Sprache und Macht",
+          "body": "Richard hat die Worte; Bolingbroke hat die Soldaten."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Beruht vor allem auf Raphael Holinsheds Chronik. Ganz in Versen geschrieben, um 1595; 1597 zuerst gedruckt, die Absetzungsszene erst 1608. Die deutsche Übersetzung stammt von August Wilhelm Schlegel."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Bolingbroke klagt Mowbray an",
+      "from_chapter": "",
+      "description": "Vor Richard klagt Bolingbroke Mowbray des Verrats und der Ermordung des Herzogs von Gloster an. Beide fordern den Zweikampf.",
+      "date": "1398"
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Beide verbannt",
+      "description": "Richard bricht den Zweikampf ab und verbannt Mowbray auf Lebenszeit und Bolingbroke auf sechs Jahre."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Gaunt stirbt; Richard nimmt seine Güter",
+      "description": "Gaunt preist England und verurteilt Richard, dann stirbt er. Richard zieht Gaunts Güter ein, um seinen irischen Krieg zu bezahlen, und die Lords beginnen sich abzuwenden."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Vierte Szene",
+      "title": "Bolingbroke kehrt zurück",
+      "description": "Bolingbroke landet mit einem Heer und sagt, er komme nur um sein Erbe. York kann ihn nicht aufhalten.",
+      "date": "1399"
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Bushy und Green hingerichtet",
+      "description": "Bolingbroke lässt Richards Günstlinge hinrichten."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Richard kehrt aus Irland zurück",
+      "description": "Eine schlimme Nachricht folgt der anderen; Richard setzt sich nieder \"zu Trauermären von der Kön'ge Tod\"."
+    },
+    {
+      "chapter": "Dritter Aufzug, Vierte Szene",
+      "title": "Flint-Burg",
+      "description": "Richard steigt zu Bolingbroke herab und fügt sich seinen Forderungen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Fünfte Szene",
+      "title": "Die Gärtner",
+      "description": "Die Königin belauscht Gärtner, die England mit einem verwahrlosten Garten vergleichen, und erfährt, dass Richard abgesetzt ist."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Die Absetzung",
+      "description": "Richard übergibt die Krone, lässt sich einen Spiegel bringen und zerschmettert ihn. Carlisle prophezeit den Bürgerkrieg und wird verhaftet."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Richard und die Königin scheiden",
+      "description": "Richard wird nach Pomfret geschickt, die Königin nach Frankreich."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Aumerles Verschwörung verziehen",
+      "description": "York entdeckt die Verschwörung seines Sohnes gegen den neuen König und klagt ihn an; die Herzogin fleht Heinrich um Aumerles Leben an, und er wird begnadigt."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Vierte Szene",
+      "title": "Richards Tod",
+      "description": "Allein im Gefängnis sinnt Richard über die Zeit und sein Leben nach, dann kämpft er und wird von Exton erschlagen.",
+      "date": "1400"
+    },
+    {
+      "chapter": "Fünfter Aufzug, Fünfte Szene",
+      "title": "Heinrichs Schuld",
+      "description": "Exton bringt Richards Sarg. Heinrich verbannt ihn und gelobt eine Fahrt ins Heilige Land, um seine Schuld abzuwaschen."
+    }
+  ],
+  "title": "König Richard II.",
+  "author": "William Shakespeare"
+}

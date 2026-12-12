@@ -1,0 +1,396 @@
+{
+  "id": "tr-de-der-sturm",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Prospero",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Der rechtmäßige Herzog von Mailand",
+        "occupation": "Ein Zauberer",
+        "origin": "Mailand",
+        "personality": "Gelehrt, gebieterisch und schnell erzürnt, mit lange gehegtem Groll.",
+        "backstory": "Vor zwölf Jahren riss sein Bruder Antonio mit Hilfe des Königs von Neapel sein Herzogtum an sich und setzte ihn mit seiner kleinen Tochter auf dem Meer aus. Sie landeten auf einer Insel, wo er aus seinen Büchern die Zauberkunst erlernte.",
+        "key_lines": "\"Wir sind solcher Zeug / Wie der zu Träumen, und dies kleine Leben / Umfaßt ein Schlaf.\""
+      }
+    },
+    {
+      "name": "Miranda",
+      "role": "deuteragonist",
+      "gender": "she",
+      "sheet": {
+        "origin": "Mailand; auf der Insel aufgewachsen",
+        "age_or_born": "Fast fünfzehn",
+        "personality": "Mitfühlend und voller Staunen; sie hat nie einen anderen Mann gesehen als ihren Vater und Caliban.",
+        "key_lines": "\"Wackre neue Welt, / Die solche Bürger trägt!\""
+      }
+    },
+    {
+      "name": "Ariel",
+      "role": "supporting",
+      "gender": "they",
+      "sheet": {
+        "species": "Ein Luftgeist",
+        "occupation": "Prosperos Diener",
+        "backstory": "Von der Hexe Sycorax in eine Fichte gesperrt, bis Prospero ihn befreite; er dient ihm gegen das Versprechen der Freiheit.",
+        "wants": "Freiheit."
+      }
+    },
+    {
+      "name": "Caliban",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "origin": "Die Insel",
+        "occupation": "Prosperos Sklave",
+        "backstory": "Sohn der Hexe Sycorax. Er zeigte Prospero die Insel und wurde versklavt, nachdem er Miranda angegriffen hatte.",
+        "key_lines": "\"Dieses Eiland / Ist mein, von meiner Mutter Sycorax, / Das du mir wegnimmst.\"; \"Sei nicht in Angst! Die Insel ist voll Lärm\""
+      }
+    },
+    {
+      "name": "Ferdinand",
+      "speaker": [
+        "Ferdinand",
+        "Fbrdinand"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Prinz von Neapel, Sohn des Königs"
+      }
+    },
+    {
+      "name": "Alonso",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von Neapel",
+        "backstory": "Half Antonio, Prospero zu stürzen."
+      }
+    },
+    {
+      "name": "Antonio",
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Unrechtmäßiger Herzog von Mailand",
+        "backstory": "Prosperos Bruder, der ihm das Herzogtum nahm."
+      }
+    },
+    {
+      "name": "Sebastian",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Alonsos Bruder"
+      }
+    },
+    {
+      "name": "Gonzalo",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein ehrlicher alter Rat des Königs von Neapel",
+        "backstory": "Er gab Prospero Nahrung, Kleider und seine Bücher mit, als er ausgesetzt wurde."
+      }
+    },
+    {
+      "name": "Adrian",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Herr vom Hofe in Neapel"
+      }
+    },
+    {
+      "name": "Francisco",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Herr vom Hofe in Neapel"
+      }
+    },
+    {
+      "name": "Trinculo",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Spaßmacher des Königs"
+      }
+    },
+    {
+      "name": "Stephano",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein betrunkener Kellner des Königs"
+      }
+    },
+    {
+      "name": "Der Bootsmann",
+      "speaker": [
+        "Bootsmann"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Bootsmann auf dem Schiff des Königs"
+      }
+    },
+    {
+      "name": "Sycorax",
+      "role": "mentioned",
+      "gender": "she",
+      "sheet": {
+        "species": "Hexe",
+        "life_status": "Schon vor Beginn des Stücks tot",
+        "backstory": "Aus Algier auf die Insel verbannt, wo sie Caliban gebar und Ariel einsperrte."
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Prospero",
+      "to": "Miranda",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Prospero",
+      "to": "Antonio",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Alonso",
+      "to": "Ferdinand",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Alonso",
+      "to": "Sebastian",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Sycorax",
+      "to": "Caliban",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Antonio",
+      "to": "Prospero",
+      "kind": "enemy_of",
+      "note": "Nahm ihm das Herzogtum und setzte ihn auf dem Meer aus."
+    },
+    {
+      "from": "Alonso",
+      "to": "Antonio",
+      "kind": "ally_of",
+      "note": "Half ihm, Prospero zu stürzen."
+    },
+    {
+      "from": "Ariel",
+      "to": "Prospero",
+      "kind": "works_for",
+      "note": "Dient ihm gegen das Versprechen der Freiheit."
+    },
+    {
+      "from": "Caliban",
+      "to": "Prospero",
+      "kind": "works_for",
+      "note": "Versklavt; er hasst seinen Herrn."
+    },
+    {
+      "from": "Caliban",
+      "to": "Prospero",
+      "kind": "resents"
+    },
+    {
+      "from": "Gonzalo",
+      "to": "Alonso",
+      "kind": "works_for"
+    },
+    {
+      "from": "Trinculo",
+      "to": "Alonso",
+      "kind": "works_for"
+    },
+    {
+      "from": "Stephano",
+      "to": "Alonso",
+      "kind": "works_for"
+    },
+    {
+      "from": "Gonzalo",
+      "to": "Prospero",
+      "kind": "friend_of",
+      "note": "Half ihm, als er ausgesetzt wurde."
+    },
+    {
+      "from": "Sycorax",
+      "to": "Ariel",
+      "kind": "custom",
+      "custom_label": "sperrte ein",
+      "reverse_label": "eingesperrt von"
+    },
+    {
+      "from": "Ferdinand",
+      "to": "Miranda",
+      "kind": "loves",
+      "from_chapter": "Erster Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Miranda",
+      "to": "Ferdinand",
+      "kind": "loves",
+      "from_chapter": "Erster Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Antonio",
+      "to": "Sebastian",
+      "kind": "ally_of",
+      "note": "Verschwören sich, Alonso zu töten, damit Sebastian König wird.",
+      "from_chapter": "Zweiter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Caliban",
+      "to": "Stephano",
+      "kind": "custom",
+      "custom_label": "verehrt",
+      "reverse_label": "verehrt von",
+      "note": "Hält den betrunkenen Kellner für einen Gott und plant mit ihm, Prospero zu töten.",
+      "from_chapter": "Zweiter Aufzug, Zweite Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Zwölf Jahre nachdem sein Bruder ihm das Herzogtum gestohlen hat, entfesselt der Zauberer Prospero einen Sturm, der das Schiff seiner Feinde an seiner Insel scheitern lässt. An einem einzigen Nachmittag zerstreut, prüft und quält er sie mit Hilfe seines Geistes Ariel, führt seine Tochter mit dem Sohn des Königs von Neapel zusammen und wählt zuletzt die Vergebung statt der Rache."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Die Insel",
+          "body": "Eine Insel irgendwo im Mittelmeer, zwischen Tunis und Neapel, voller seltsamer Klänge und Geister. Bevor Prospero kam, gehörte sie Sycorax und ihrem Sohn Caliban.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Mailand und Neapel",
+          "body": "Die zurückgelassenen italienischen Staaten: Mailand, Prosperos gestohlenes Herzogtum, und Neapel, wo Alonso herrscht. Die königliche Gesellschaft segelte von einer Hochzeit in Tunis heim.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Zeit",
+          "body": "Das ganze Stück spielt in etwa vier Stunden, ungefähr so lange, wie die Aufführung dauert.",
+          "tags": [
+            "Zeit"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "magic",
+      "entries": [
+        {
+          "title": "Prosperos Kunst",
+          "body": "Prosperos Macht kommt aus seinen Büchern, seinem Stab und seinem Zaubermantel. Durch Ariel und geringere Geister erregt er Stürme, schickt Schlaf, macht Musik und zeigt Erscheinungen. Am Ende zerbricht er seinen Stab und versenkt sein Buch.",
+          "tags": [
+            "Zauber"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Vergebung",
+          "body": "„der Tugend Übung / Ist höher als der Rache“: Prospero hat alle seine Feinde in der Gewalt und lässt sie gehen."
+        },
+        {
+          "title": "Macht und Freiheit",
+          "body": "Ariel sehnt sich nach Freiheit, Caliban nennt die Insel sein Eigen, und fast alle planen, über jemand anderen zu herrschen."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Die Geschichte ist Shakespeares eigene Erfindung, doch Berichte von einem Schiffbruch auf den Bermudas 1609 und Montaignes Essay über die Kannibalen flossen in sie ein. Um 1611 entstanden, wurde sie als erstes Stück der First Folio von 1623 gedruckt. Die deutsche Übersetzung stammt von August Wilhelm Schlegel."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Der Schiffbruch",
+      "from_chapter": "",
+      "description": "Ein heftiger Sturm peitscht ein Schiff mit dem König von Neapel und seinem Hof. Die Seeleute kämpfen dagegen an, während die Edlen im Weg stehen, und das Schiff scheint zu zerbrechen."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Prosperos Erzählung",
+      "description": "Prospero erzählt Miranda, wie sie auf die Insel kamen und dass er den Sturm erregt hat; niemand ist zu Schaden gekommen. Ariel meldet, dass die Reisenden über die Insel verstreut sind, und erhält das Versprechen baldiger Freiheit. Caliban verflucht seinen Herrn. Ariels Musik führt Ferdinand zu Miranda, und sie verlieben sich auf den ersten Blick; Prospero stellt sich streng, um ihn zu prüfen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Ein Anschlag auf den König",
+      "description": "Alonso trauert um seinen Sohn, den er ertrunken glaubt, während Gonzalo ihn aufzuheitern versucht. Als die anderen schlafen, überredet Antonio Sebastian, Alonso zu töten und seine Krone zu nehmen. Ariel weckt Gonzalo gerade noch rechtzeitig."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Caliban findet einen Gott",
+      "description": "Caliban versteckt sich unter seinem Mantel; der Spaßmacher Trinculo kriecht vor dem Regen mit darunter. Der betrunkene Kellner Stephano findet sie, und Caliban kostet seinen Wein und schwört, ihm als Gott zu dienen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Ferdinand und Miranda",
+      "description": "Ferdinand schleppt Holz für Prospero; Miranda kommt, um ihm zu helfen, und sie versprechen einander die Ehe, während Prospero ungesehen und zufrieden zusieht."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Ein Mordplan gegen Prospero",
+      "description": "Caliban drängt Stephano und Trinculo, Prospero im Schlaf zu töten und die Insel und Miranda zu nehmen. Der unsichtbare Ariel stiftet Streit zwischen ihnen und lockt sie mit Musik fort."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Das verschwindende Mahl",
+      "description": "Geister stellen den erschöpften Edlen ein Festmahl hin. Als sie danach greifen, erscheint Ariel als Harpyie, lässt es verschwinden und klagt Alonso, Antonio und Sebastian ihres Verbrechens an Prospero an. Verzweifelt laufen sie davon."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Das Maskenspiel",
+      "description": "Prospero gibt Miranda Ferdinand zur Frau und lässt Geister ein Maskenspiel von Göttinnen aufführen, die ihre Ehe segnen. Plötzlich erinnert er sich an Calibans Anschlag und bricht das Spiel ab. Ariel lockt die Verschwörer mit schönen Kleidern, und Geister in Hundegestalt jagen sie davon."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Vergebung",
+      "description": "Von Ariels Mitleid bewegt, wählt Prospero die Gnade. Er schwört seiner Zauberei ab, gibt sich seinen Feinden zu erkennen, vergibt seinem Bruder und nimmt sein Herzogtum zurück. Alonso findet Ferdinand lebend beim Schachspiel mit Miranda. Das Schiff ist heil, Ariel wird freigelassen, und alle rüsten sich zur Heimfahrt."
+    },
+    {
+      "chapter": "Epilog",
+      "title": "Befreit mich",
+      "description": "Prospero, seiner Zauberkraft ledig, bittet die Zuschauer, ihn mit ihrem Beifall freizugeben."
+    }
+  ],
+  "title": "Der Sturm",
+  "author": "William Shakespeare"
+}
