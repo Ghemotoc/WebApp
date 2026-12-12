@@ -11,7 +11,9 @@
  * 2). Part a2a adds pictures in the Hero and Text blocks and the Featured stories block; Remind me
  * arrives in part a2b; the sponsor block waits for sponsor campaigns (bundle 14). The page builder
  * (S1-E11-34, CMS-2b) adds picture and text, cards, steps, a quote and a call to action, and the
- * menu's families.
+ * menu's families. LANDING-CTA (boards A10d to A10g) adds the hero's product picture (showcase and
+ * its showcase_* words) and direct button, a quote's note, and two blocks a visitor can use before
+ * joining: try_editor and first_chapter.
  */
 import { z } from 'zod';
 
@@ -41,6 +43,9 @@ export const landingBlockKinds = [
   'steps',
   'quote',
   'call_to_action',
+  // LANDING-CTA (boards A10d and A10e): try the editor, and read a first chapter now.
+  'try_editor',
+  'first_chapter',
 ] as const;
 export type LandingBlockKind = (typeof landingBlockKinds)[number];
 
@@ -51,6 +56,8 @@ export type LandingBlockKind = (typeof landingBlockKinds)[number];
 export const landingBlockFamilies = [
   { family: 'top', kinds: ['hero'] },
   { family: 'words', kinds: ['text', 'picture_text', 'quote'] },
+  // LANDING-CTA: the two blocks a visitor can use before joining (boards A10d and A10e).
+  { family: 'try', kinds: ['try_editor', 'first_chapter'] },
   { family: 'lists', kinds: ['cards', 'steps', 'questions'] },
   { family: 'contest', kinds: ['key_dates', 'who_can_enter', 'prize', 'how_to_enter', 'rules'] },
   { family: 'stories', kinds: ['featured'] },
@@ -85,6 +92,16 @@ export const landingFieldRules: Record<
     { field: 'member_button_label', longest: 40, isRequired: false },
     // NEWLOOK-3d (board A10): the note under the buttons, optional.
     { field: 'note', longest: 200, isRequired: false },
+    // LANDING-CTA (boards A10d to A10g): the words inside the product picture beside the title.
+    // Each is optional here; landing_block_extra_problems() asks for the description (the
+    // picture's alt text) once a picture is picked (see landingShowcaseKinds).
+    { field: 'showcase_alt', longest: 200, isRequired: false },
+    { field: 'showcase_label', longest: 80, isRequired: false },
+    { field: 'showcase_status', longest: 80, isRequired: false },
+    { field: 'showcase_title', longest: 120, isRequired: false },
+    { field: 'showcase_text', longest: 600, isRequired: false },
+    { field: 'showcase_lines', longest: 600, isRequired: false },
+    { field: 'showcase_meta', longest: 120, isRequired: false },
   ],
   text: [
     { field: 'heading', longest: 80, isRequired: true },
@@ -129,13 +146,38 @@ export const landingFieldRules: Record<
   quote: [
     { field: 'quote', longest: 300, isRequired: true },
     { field: 'source', longest: 80, isRequired: false },
+    // LANDING-CTA (boards A10d to A10g): the line beside the quote, optional.
+    { field: 'note', longest: 200, isRequired: false },
   ],
   call_to_action: [
     { field: 'heading', longest: 80, isRequired: true },
     { field: 'body', longest: 300, isRequired: false },
     { field: 'button_label', longest: 40, isRequired: true },
   ],
+  // LANDING-CTA (board A10d): the small editor a visitor can type in, with nothing saved.
+  try_editor: [
+    { field: 'kicker', longest: 80, isRequired: false },
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'button_label', longest: 40, isRequired: true },
+  ],
+  // LANDING-CTA (board A10e): a first chapter picked at random, and "Another one".
+  first_chapter: [
+    { field: 'kicker', longest: 80, isRequired: false },
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'button_label', longest: 40, isRequired: true },
+  ],
 };
+
+/**
+ * The product pictures a hero can show beside its title (LANDING-CTA; Robert, 12 Dec 2026: "show
+ * the product so visitors see how it works"): the editor, the reader at night, a forum thread or a
+ * class space, each a faithful drawing of our own screen with the words staff write in the
+ * showcase_* fields. The same list is in landing_block_extra_problems().
+ */
+export const landingShowcaseKinds = ['editor', 'reader', 'forum', 'class_space'] as const;
+export type LandingShowcaseKind = (typeof landingShowcaseKinds)[number];
 
 /** The blocks that may carry a picture, and the longest its alt text may be (part a2a). */
 export const landingPictureKinds: readonly LandingBlockKind[] = ['hero', 'text', 'picture_text'];
@@ -236,6 +278,13 @@ export const landingBlockSchema = z.object({
   tag: z.string().optional(),
   /** hero only: show the words every writer wrote this month (BOOKS-A10, board A10). */
   live_count: z.boolean().optional(),
+  /** hero only: the product picture beside the title (LANDING-CTA, boards A10d to A10g). */
+  showcase: z.enum(landingShowcaseKinds).optional(),
+  /**
+   * hero only: the button opens its link for visitors too, instead of Sign up first (LANDING-CTA:
+   * "Start reading" opens Discover and "Write to us" opens Contact us).
+   */
+  button_direct: z.boolean().optional(),
 });
 export type LandingBlock = z.infer<typeof landingBlockSchema>;
 
