@@ -15,7 +15,7 @@ Sign-up (S1-E2-01):
 
 Year of birth (S1-E2-02):
 
-- `components/DateOfBirthField.tsx` (DOB-1, boards H01d, H01e, H17): the full date of birth as Day, Month and Year boxes with the 24 px "i" ("Sets which stories show") and the "false date closes the account" line; `components/SignUpBirthDate.tsx` adds the sign-up's own lines (the parent step, the age check) and the inline "Sorry, you can't create an account right now." alert.
+- `components/DateOfBirthField.tsx` (DOB-1, boards H01d, H01e, H17): the full date of birth as Day, Month and Year boxes with the 24 px "i" ("Ratings use it to show stories for the age") and the "false date closes the account" line; `components/SignUpBirthDate.tsx` adds the sign-up's own lines (the parent step, the age check) and the inline "Sorry, you can't create an account right now." alert.
 - `components/AgeRefusal.tsx`: the full refusal (under 13, or under 18 while `adults_only` is on); the answers are cleared and nothing is sent.
 - The rules are in `src/lib/birthDate.ts` (DOB-1: the exact age from the full date of birth), and the database applies the same ones (`sign_up_birth_date()`, `sign_up_age_outcome_for_age()`).
 
