@@ -1,6 +1,6 @@
 # Terms of use
 
-**Version 1.2, 12 December 2026. A lawyer reviews it before launch.**
+**Version 1.3, 12 December 2026. A lawyer reviews it before launch.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
