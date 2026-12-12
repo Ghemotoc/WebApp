@@ -5,6 +5,7 @@
  * Who shows it: the router, at /write; the top bar's "Write" leads here.
  * What it shows, top to bottom, as board D01 draws it:
  * - WritingHeader: "Writing", the lead line and Continue chapter N, New story and Story Atlas;
+ * - KeptSketchCard: the draft from the home page's small editor, while there is one (KEEPIT-1);
  * - WriterDashboardTop: "How readers respond" (the sky card), then "Followers over time" beside
  *   "Not published yet", then the first advert;
  * - StoryByStory: the stories as rows, the first one with a chapter out open with its table;
@@ -32,6 +33,7 @@ import { useMyStories } from '../hooks/useMyStories';
 import { useWriterDashboard } from '../hooks/useWriterDashboard';
 import { liveStoriesFor } from '../lib/liveStories';
 
+import { KeptSketchCard } from './KeptSketchCard';
 import { LatestComments } from './LatestComments';
 import { LinesReadersLoved } from './LinesReadersLoved';
 import { RecentlyDeleted } from './RecentlyDeleted';
@@ -178,6 +180,8 @@ export function YourWritingPage() {
       <HintSlot hintKey="write_guides" controlId="write-heading" linkTo={guidesHomePath} />
       {justCreated && <Notice tone="success">{t('yourWriting.created')}</Notice>}
       {chapterFailed && <Notice tone="warning">{t('errors.chapterCreateFailed')}</Notice>}
+      {/* The empty page (board D04) shows the card under its own page top instead. */}
+      {!parts.hasNoStory && <KeptSketchCard />}
       {parts.hasStories && (
         <DashboardTopWhenReady
           dashboard={dashboard}

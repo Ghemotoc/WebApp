@@ -721,5 +721,24 @@
     "edition_one": "{{language}} edition, {{published}} of {{count}} chapter translated",
     "edition_few": "{{language}} edition, {{published}} of {{count}} chapters translated",
     "edition_other": "{{language}} edition, {{published}} of {{count}} chapters translated"
+  },
+  "keptSketch": {
+    "heading": "Draft from the home page",
+    "untitled": "Untitled chapter",
+    "layouts": {
+      "prose": "Prose",
+      "poem": "Poem",
+      "play": "Play"
+    },
+    "words_one": "{{count}} word",
+    "words_few": "{{count}} words",
+    "words_other": "{{count}} words",
+    "line": "It becomes chapter 1 of a new story once the story has its category, rating and language.",
+    "makeChapter": "Make it chapter 1",
+    "delete": "Delete",
+    "deleteForGood": "Delete for good",
+    "keep": "Keep it",
+    "deleteFailed": "The draft wasn't deleted. Try again.",
+    "newStoryNote": "The draft from the home page becomes chapter 1 of this story."
   }
 }

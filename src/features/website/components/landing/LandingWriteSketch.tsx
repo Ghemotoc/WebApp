@@ -13,8 +13,11 @@
  *   the size now ("Text size: Large"). A plain button, not MenuButton, keeps the menu code out of
  *   the home page's first load (scripts/check-bundle-size.ts).
  * - The title and story fields take typing and the word count follows it.
- * Nothing is saved or sent anywhere. The one action is the link to join.
- * Who uses it: LandingStoryParts. What it calls: CompactSegments, countSketchWords.
+ * Nothing is sent anywhere while the visitor types. The one action is the link to join: pressing it
+ * keeps the title, the text and the layout in this browser (keepSketch), the sign-up sends them
+ * and the new account finds them in Write as a draft (KEEPIT-1; Robert, 12 Dec 2026: "they should
+ * have it as a draft in their account").
+ * Who uses it: LandingStoryParts. What it calls: CompactSegments, countSketchWords, keepSketch.
  */
 import { useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -22,6 +25,7 @@ import { Link } from 'react-router';
 
 import { CompactSegments } from '@/components/ui/CompactSegments';
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { keepSketch, SKETCH_TEXT_LIMIT, SKETCH_TITLE_LIMIT } from '@/lib/keptSketch';
 
 import { countSketchWords } from '../../lib/sketchWords';
 
@@ -117,6 +121,7 @@ export function LandingWriteSketch({ button }: { button: string }) {
         <input
           id="landing-sketch-title"
           value={title}
+          maxLength={SKETCH_TITLE_LIMIT}
           onChange={(event) => setTitle(event.target.value)}
           placeholder={t('website.landing.sketch.titlePlaceholder')}
           className="w-full border-0 bg-transparent p-0 font-story type-heading text-ink-heading placeholder:text-ink-muted"
@@ -128,6 +133,7 @@ export function LandingWriteSketch({ button }: { button: string }) {
           id="landing-sketch-text"
           value={text}
           rows={6}
+          maxLength={SKETCH_TEXT_LIMIT}
           onChange={(event) => setText(event.target.value)}
           placeholder={t(placeholderKeys[kind])}
           data-layout={kind}
@@ -139,7 +145,12 @@ export function LandingWriteSketch({ button }: { button: string }) {
         <p className="m-0 flex-1 type-meta text-ink-muted" aria-live="polite">
           {t('website.landing.sketch.words', { count: words })}
         </p>
-        <Link to="/sign-up" className={buttonClassName()}>
+        {/* Keeping happens on press, so a visitor who never joins leaves nothing behind. */}
+        <Link
+          to="/sign-up"
+          onClick={() => keepSketch({ title, text, layout: kind })}
+          className={buttonClassName()}
+        >
           {button}
         </Link>
       </div>

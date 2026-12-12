@@ -7,13 +7,14 @@
  * - the page top: the "Write" kicker, "Nothing written yet" in display type, the lead line, then
  *   New story (the page's one raspberry button), Plan before you write (the Story Atlas) and Join
  *   a class (the class code page), each with its line icon;
+ * - the draft from the home page's small editor, while there is one (KeptSketchCard, KEEPIT-1);
  * - the big empty box: a pen, "The first story starts with one chapter" and why;
  * - "Guides for a first story" with a "Writing guides" link, three guide cards (FirstStoryGuides);
  * - the page's advert (slot write position 1; staff turn it off or book it in Sponsors);
  * - the side column: "Three steps to a first reader", numbered in small rounded squares.
  * No reader numbers, followers graph or tables before the first chapter is out (board D04).
  * Who shows it: YourWritingPage, when the signed-in member has no live story. What it calls:
- * ActionIcon, buttonClassName, FirstStoryGuides, FirstReaderSteps and PageAdSlot.
+ * ActionIcon, buttonClassName, FirstStoryGuides, FirstReaderSteps, KeptSketchCard and PageAdSlot.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -23,6 +24,7 @@ import { buttonClassName } from '@/components/ui/buttonStyles';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 
 import { FirstReaderSteps } from './FirstReaderSteps';
+import { KeptSketchCard } from './KeptSketchCard';
 import { FirstStoryGuides } from './FirstStoryGuides';
 
 /** The page top: kicker, title, lead and the three ways in. */
@@ -75,6 +77,7 @@ export function WriteEmptyState() {
     <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
       <div className="flex min-w-0 flex-col gap-10">
         <EmptyPageTop />
+        <KeptSketchCard />
         <FirstChapterBox />
         <FirstStoryGuides />
         <PageAdSlot pageKey="write" position={1} className="w-full" />

@@ -13,7 +13,9 @@
  * that (NewStoryPreview).
  * Coming from the hub's "Write from this prompt" (?prompt=<ID>, GAPS-12c), PromptNote shows the
  * prompt under the header and the new story remembers it. Coming from a writing guide's "Start a
- * draft" (?guide=<address>, GUIDES-2), GuideExerciseNote shows the guide's exercise there.
+ * draft" (?guide=<address>, GUIDES-2), GuideExerciseNote shows the guide's exercise there. Coming
+ * from the Write card of the home page's sketch (?from=sketch, KEEPIT-1), a note says the sketch
+ * becomes chapter 1.
  * What it calls: useNewStoryForm (the answers, checks and create_story()), useStoryFormOptions
  * (languages and categories), useMyNames (the pen name for the preview), useNewStorySteps and
  * useStepWizard (the steps).
@@ -21,6 +23,7 @@
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
@@ -45,6 +48,8 @@ import { WritingBreadcrumb } from './WritingBreadcrumb';
  */
 function NewStoryHeader() {
   const { t } = useTranslation('writing');
+  const [searchParams] = useSearchParams();
+  const fromSketch = searchParams.get('from') === 'sketch';
   return (
     <header className="flex flex-col gap-3">
       <WritingBreadcrumb
@@ -56,6 +61,8 @@ function NewStoryHeader() {
       <PromptNote />
       {/* A guide's exercise, when the writer came from its "Start a draft" (GUIDES-2). */}
       <GuideExerciseNote />
+      {/* The home page's sketch, when the writer came from its card in Write (KEEPIT-1). */}
+      {fromSketch && <Notice tone="info">{t('keptSketch.newStoryNote')}</Notice>}
     </header>
   );
 }

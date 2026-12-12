@@ -5433,6 +5433,45 @@ export type Database = {
         };
         Relationships: [];
       };
+      kept_sketches: {
+        Row: {
+          body: string;
+          created_at: string;
+          id: string;
+          layout: string;
+          title: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body?: string;
+          created_at?: string;
+          id?: string;
+          layout?: string;
+          title?: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          id?: string;
+          layout?: string;
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'kept_sketches_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       landing_page_reminders: {
         Row: {
           created_at: string;
@@ -16343,6 +16382,7 @@ export type Database = {
       delete_story_character: { Args: { character_id: string }; Returns: Json };
       delete_story_event: { Args: { event_id: string }; Returns: Json };
       delete_story_idea: { Args: { idea_id: string }; Returns: Json };
+      discard_kept_sketch: { Args: Record<PropertyKey, never>; Returns: boolean };
       disconnect_canva: { Args: Record<PropertyKey, never>; Returns: boolean };
       dismiss_class_winner_notice: { Args: { target_competition_id: string }; Returns: boolean };
       dismiss_space_welcome: { Args: { slug: string }; Returns: undefined };
@@ -17887,6 +17927,7 @@ export type Database = {
           story_title: string;
         }[];
       };
+      my_kept_sketch: { Args: Record<PropertyKey, never>; Returns: Json };
       my_legal_documents_to_accept: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -20636,6 +20677,7 @@ export type Database = {
         }[];
       };
       staff_today_last_closed: { Args: Record<PropertyKey, never>; Returns: string };
+      start_chapter_from_kept_sketch: { Args: { story_slug: string }; Returns: Json };
       start_chapter_translation: {
         Args: { original_chapter_code: string; story_slug: string };
         Returns: Json;
