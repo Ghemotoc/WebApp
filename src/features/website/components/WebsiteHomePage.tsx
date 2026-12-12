@@ -152,7 +152,7 @@ function HomeSections({ entry }: { entry: ParsedEntry<HomePageContent> }) {
   return (
     <>
       <LandingHero page={page} language={languageCode} />
-      <LandingFacts facts={page.factsLine} language={languageCode} />
+      <LandingFacts />
       <StoryPartsBlock page={page} language={languageCode} />
       <TrendingShelf />
       {steps !== undefined && <LandingSteps steps={steps} language={languageCode} />}

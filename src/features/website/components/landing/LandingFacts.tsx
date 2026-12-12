@@ -1,14 +1,12 @@
 /**
  * LandingFacts: the lilac strip under the landing's hero (NEWLOOK-3b; board A02, the faces strip).
  *
- * It holds the faces of members writing right now with "128 people writing right
- * now" (HERO-2; Robert, 4 Dec 2026, 09:18 and 21:11 UTC: adults only, each face a link to the
- * profile, with an opt-out in Settings › Privacy); only when nobody wrote in the last 7 days does
- * the facts line from the CMS take its place (Robert, 12 Dec 2026, 16:15 UTC). Faces never shrink: 44 px, round, the same 12 px overlap at every width; the words
- * beside them wrap instead (Robert, 4 Dec 2026, Q03 comment). The strip stays away while nobody is
- * writing and the facts line is empty. It runs the full width of the page, under both hero columns
- * (Robert, 12 Dec 2026, 16:14 UTC); the facts line is a paragraph, so it lifts the 66ch paragraph
- * limit with max-w-none.
+ * It holds the faces of members writing right now with "128 people writing right now" (HERO-2;
+ * Robert, 4 Dec 2026, 09:18 and 21:11 UTC: adults only, each face a link to the profile, with an
+ * opt-out in Settings › Privacy). It runs the full width of the page, under both hero columns, and
+ * is not drawn at all when nobody wrote in the last 7 days; the CMS facts line no longer shows here
+ * (Robert, 12 Dec 2026, 16:14-16:16 UTC). Faces never shrink: 44 px, round, the same 12 px overlap
+ * at every width; the words beside them wrap instead (Robert, 4 Dec 2026, Q03 comment).
  * Who shows it: WebsiteHomePage. What it calls: useWritingRightNow (writing_right_now()),
  * PersonAvatar.
  */
@@ -16,11 +14,9 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
-import { languageAttributes } from '@/lib/text-direction';
 
 import type { WritingFace, WritingRightNow } from '../../api/writingRightNow';
 import { useWritingRightNow } from '../../hooks/useWritingRightNow';
-import { withBrand } from '../../lib/brandText';
 
 /**
  * The overlapping faces, each a link to the profile whose text is the person's name, read by screen
@@ -71,32 +67,19 @@ function WritingRightNowLine({ writing }: { writing: WritingRightNow }) {
 }
 
 /**
- * Renders the strip: the faces of members writing right now, or, when nobody wrote in the last
- * 7 days (or the switch is off), the facts line from the CMS instead (Robert, 12 Dec 2026,
- * 16:15 UTC: the faces replace "Free classics · chapter 1 opens without signing in…"). While the
- * first read is on its way the strip waits, so the facts line never flashes before the faces.
+ * Renders the strip: the faces of members writing right now, or nothing at all when nobody wrote
+ * in the last 7 days or the switch is off (Robert, 12 Dec 2026, 16:15-16:16 UTC: the faces replace
+ * "Free classics · chapter 1 opens without signing in…", and the strip disappears rather than fall
+ * back to it). The facts line stays in the CMS for the landing pages that still use it.
  *
- * @param props.facts - the facts line from the CMS
- * @param props.language - the copy's language
- * @returns the strip, or nothing while loading or when both parts are empty
+ * @returns the strip, or nothing while loading or while nobody is writing
  */
-export function LandingFacts({ facts, language }: { facts: string; language: string }) {
+export function LandingFacts() {
   const writing = useWritingRightNow();
-  // Step 1: wait for the first read; an error falls through to the facts line.
-  if (writing.isPending) return null;
-  // Step 2: someone is writing, so the faces take the strip.
-  const isSomeoneWriting = writing.data !== undefined && writing.data.count > 0;
-  // Step 3: otherwise the facts line, or nothing when staff left it empty.
-  if (!isSomeoneWriting && facts.trim() === '') return null;
+  if (writing.data === undefined || writing.data.count < 1) return null;
   return (
     <div className="flex flex-wrap items-center gap-x-8 gap-y-4 rounded-card bg-tint px-6 py-6 lg:px-8">
-      {isSomeoneWriting ? (
-        <WritingRightNowLine writing={writing.data} />
-      ) : (
-        <p {...languageAttributes(language)} className="m-0 min-w-0 max-w-none text-ink-heading">
-          {withBrand(facts)}
-        </p>
-      )}
+      <WritingRightNowLine writing={writing.data} />
     </div>
   );
 }
