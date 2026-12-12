@@ -90,12 +90,14 @@ export interface ChapterCardDetails {
   minutes: number;
 }
 
-/** A public space's details as link_card_space_details() gives them (board P04, green). */
+/**
+ * A public space's details as link_card_space_details() gives them (board P04, green). No
+ * description since Version 97: it goes into the page's og:description instead of the card.
+ */
 export interface SpaceCardDetails {
   kind: 'space';
   language: 'ro' | 'en';
   name: string;
-  line: string | null;
   posting: 'anyone' | 'members';
 }
 
@@ -513,7 +515,7 @@ function moreCardTexts(
     case 'chapter':
       return [details.story_title, details.writer, details.title ?? '', details.genre ?? ''];
     case 'space':
-      return [details.name, details.line ?? ''];
+      return [details.name];
     case 'thread':
       return [details.title, details.space_name];
     default:

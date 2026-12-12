@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  descriptionTags,
   handleSpacePage,
   parseSpaceAddress,
   parseThreadNumber,
@@ -27,7 +28,7 @@ function fakeHost(answer: FakeAnswer, asked: string[] = []): SpaceHeadHost {
     findHead: async (spaceSlug, threadNumber) => {
       asked.push(threadNumber === null ? spaceSlug : `${spaceSlug}#${threadNumber}`);
       if (answer instanceof Error) throw answer;
-      if (typeof answer === 'boolean') return { indexable: answer, card: null };
+      if (typeof answer === 'boolean') return { indexable: answer, card: null, description: null };
       return answer;
     },
   };
@@ -106,7 +107,7 @@ describe('handleSpacePage', () => {
       url: 'https://db.example.test/storage/v1/object/public/link-cards/t.png',
       alt: 'A thread in Cercul.',
     };
-    const page = await open('/forums/space-cercul/3', { indexable: true, card });
+    const page = await open('/forums/space-cercul/3', { indexable: true, card, description: null });
     expect(page.html).toContain(`<meta property="og:image" content="${card.url}">`);
     expect(page.html).toContain('<meta property="og:image:alt" content="A thread in Cercul.">');
     expect(page.html).not.toContain('noindex');
@@ -118,10 +119,36 @@ describe('handleSpacePage', () => {
       url: 'https://db.example.test/storage/v1/object/public/link-cards/class-ro.png',
       alt: 'A class.',
     };
-    const page = await open('/spaces/clasa-a-noua', { indexable: false, card });
+    const page = await open('/spaces/clasa-a-noua', { indexable: false, card, description: null });
     expect(page.html).toContain('<meta name="robots" content="noindex">');
     expect(page.html).toContain('class-ro.png');
     expect(page.html).not.toContain('clasa-a-noua');
     expect(page.robots).toBe('noindex');
+  });
+
+  it('puts a public space’s description in its page head, since its card no longer draws it (Version 97)', async () => {
+    const description = 'For people who write fantasy: magic systems, invented worlds & folklore.';
+    const page = await open('/spaces/cercul', { indexable: true, card: null, description });
+    const line = 'For people who write fantasy: magic systems, invented worlds &amp; folklore.';
+    expect(page.html).toContain(`<meta property="og:description" content="${line}">`);
+    expect(page.html).toContain(`<meta name="twitter:description" content="${line}">`);
+    expect(page.html).toContain(`<meta name="description" content="${line}">`);
+    expect(page.html).not.toContain('noindex');
+  });
+
+  it('never puts a description on a space search engines may not list', async () => {
+    const page = await open('/spaces/young-poets', {
+      indexable: false,
+      card: null,
+      description: 'Poems.',
+    });
+    expect(page.html).not.toContain('og:description');
+    expect(page.robots).toBe('noindex');
+  });
+
+  it('shortens a long description to whole words', () => {
+    const [tag] = descriptionTags(`${'word '.repeat(60)}end`);
+    expect(tag).toMatch(/word…">$/);
+    expect(descriptionTags('   ')).toEqual([]);
   });
 });

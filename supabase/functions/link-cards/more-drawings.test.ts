@@ -52,7 +52,7 @@ function chapter(overrides: Partial<ChapterCardDetails> = {}): ChapterCardDetail
 
 /** A public space where members post. */
 function space(overrides: Partial<SpaceCardDetails> = {}): SpaceCardDetails {
-  return { kind: 'space', language: 'en', name: 'Sea stories', line: 'Stories about the coast.', posting: 'members', ...overrides };
+  return { kind: 'space', language: 'en', name: 'Sea stories', posting: 'members', ...overrides };
 }
 
 /** A thread in that space. */
@@ -135,16 +135,18 @@ describe('the chapter card (board P02, sky)', () => {
 });
 
 describe('the space and thread cards (board P04, green)', () => {
-  it('shows a public space’s name, line and who may post, never a post or its writer', () => {
+  it('shows a public space’s name and who may post above Open space, never a post or its writer', () => {
     const card = cardTreeFor(space(), english, brand);
     const texts = wordsOf(card);
     expect(card.props.style?.background).toBe(cardColours.green);
     expect(texts).toContain('Sea stories');
-    expect(texts).toContain('Stories about the coast.');
-    expect(texts).toContain('Open space');
-    // Version 96, rule 8: who may post sits beside Open space only when it fits there; in the
-    // 582 px column fewer than 12 of its letters fit, so it drops rather than show "Anyone c…".
-    expect(texts).not.toContain('members post');
+    // Version 97: who may post is the line above the button, whole, and nothing sits beside it.
+    expect(texts).toContain('Sea stories Anyone can read. Members post. Open space');
+  });
+
+  it('says anyone can post when the space lets anyone post', () => {
+    const texts = wordsOf(cardTreeFor(space({ posting: 'anyone' }), english, brand));
+    expect(texts).toContain('Anyone can read and post.');
   });
 
   it('shows a thread’s title, its space and Join the talk', () => {

@@ -5,6 +5,9 @@
 -- - link_card_writer_name() gives the pen name, else "@" and the username (a blank pen name counts
 --   as none), and visitors and members can't call it;
 -- - the story card's writer and the writer card's name follow it;
+-- - a public space's card details no longer carry its description (Version 97), and
+--   space_search_head() sends the description for the space's own page only, never for a space
+--   for under-16s;
 -- - the drawing's version is 'v96'.
 -- No table or policy is added, so there is no new allowed and denied pair (CLAUDE.md rule 1); the
 -- link_cards policy keeps its tests in 498.
@@ -12,7 +15,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(9);
+select plan(12);
 
 /* ---------- 1. The name ---------- */
 
@@ -40,7 +43,19 @@ select is(public.link_card_writer_details('00000000-0000-4000-8000-000000000001'
   (select '@' || handle from public.profiles where id = '00000000-0000-4000-8000-000000000001'),
   'a writer card names a writer without a pen name as @username');
 
-/* ---------- 3. Every card drawn again ---------- */
+/* ---------- 3. A public space's card and page head (Version 97) ---------- */
+
+select ok(not (public.link_card_space_details((select id from public.spaces where slug = 'fantasy-writers-circle')) ? 'line'),
+  'a public space''s card no longer carries its description');
+set local role anon;
+select is(public.space_search_head('fantasy-writers-circle') ->> 'description',
+  (select nullif(btrim(description), '') from public.spaces where slug = 'fantasy-writers-circle'),
+  'a visitor gets a public space''s description for its page''s og:description');
+select is(public.space_search_head('young-poets') ->> 'description', null,
+  'a space for under-16s never sends its description');
+reset role;
+
+/* ---------- 4. Every card drawn again ---------- */
 
 select is(public.link_card_drawing_version(), 'v96', 'the drawing''s version is Version 96''s');
 

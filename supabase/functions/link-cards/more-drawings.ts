@@ -132,8 +132,10 @@ function circleCard(
 }
 
 /**
- * A public space's card (board P04, green, Version 48): "Public space", its name, its description,
- * then Open space beside who may post.
+ * A public space's card (board P04, green, Version 48; Version 97): "Public space", its name, then
+ * who may post as the line above Open space ("Anyone can read. Members post."). Nothing sits beside
+ * the button, and the space's own description is not drawn: it goes into og:description (the
+ * space's page head, server/space-head.ts), so the fit rules never drop it from the card.
  *
  * @param details - the space's details
  * @param cardWords - the card's words
@@ -145,11 +147,15 @@ export function spaceCard(details: SpaceCardDetails, cardWords: CardWords, brand
   const parts: TopPart[] = [
     { kind: 'kicker', text: cardWords.card.publicSpace },
     { kind: 'title', text: details.name, colour: cardColours.ink },
+    {
+      kind: 'line',
+      text: details.posting === 'anyone' ? cardWords.card.anyonePosts : cardWords.card.membersPost,
+      colour: cardColours.body,
+    },
   ];
-  if (details.line !== null) parts.push({ kind: 'line', text: details.line, colour: cardColours.body });
   const top = fittedTop(parts, width, true);
-  const posting = details.posting === 'anyone' ? cardWords.card.anyonePosts : cardWords.card.membersPost;
-  const foot = cardFoot(cardWords.card.actions.openSpace, posting, false, width);
+  // Step 2: the button alone (V97: no facts beside Open space).
+  const foot = cardFoot(cardWords.card.actions.openSpace, '', false, width);
   return circleCard({ background: cardColours.green, icon: icons.people, top, foot }, brand);
 }
 

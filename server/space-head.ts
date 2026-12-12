@@ -15,13 +15,18 @@
  * Link previews (NEWLOOK-13b, board P04): the same answer carries the drawn card for the address,
  * which goes into og:image. A public space's page shows the space's card, its thread the thread's
  * card; a private space or class shows a card that names nothing (P07), never the space's name.
+ * Since canvas Version 97 the space's card no longer draws its description: a fully public
+ * space's own page carries it in <meta name="description">, og:description and
+ * twitter:description instead, shortened to whole words.
  * Who calls it: functions/spaces/[[path]].ts and functions/forums/[[path]].ts on Cloudflare
  * Pages, and server/pages-functions-plugin.ts locally.
  * What it calls: the Supabase REST endpoint /rest/v1/rpc/space_search_head with the public anon
  * key, and injectIntoHead() in server/link-preview.ts.
  * Never logged: the request, the visitor or any space's name (CLAUDE.md rule 12).
  */
+import { shortenForDescription } from '../src/lib/story-statement.ts';
 import {
+  escapeHtml,
   injectIntoHead,
   linkCardFrom,
   linkCardTags,
@@ -29,10 +34,14 @@ import {
   type LinkCard,
 } from './link-preview.ts';
 
-/** What the database says about a space's address: may it be listed, and its drawn card. */
+/**
+ * What the database says about a space's address: may it be listed, its drawn card, and a fully
+ * public space's description for its own page (null on a thread's page and for any other space).
+ */
 export interface SpaceHead {
   indexable: boolean;
   card: LinkCard | null;
+  description: string | null;
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
@@ -95,6 +104,7 @@ export function parseThreadNumber(pathname: string): number | null {
 interface SpaceHeadRow {
   indexable?: boolean;
   card?: { path: string; alt: string } | null;
+  description?: string | null;
 }
 
 /**
@@ -127,6 +137,7 @@ export async function fetchSpaceHead(
   return {
     indexable: row?.indexable === true,
     card: linkCardFrom(settings.supabaseUrl, row?.card),
+    description: typeof row?.description === 'string' ? row.description : null,
   };
 }
 
@@ -146,17 +157,16 @@ export async function handleSpacePage(request: Request, host: SpaceHeadHost): Pr
   const spaceSlug = parseSpaceAddress(pathname);
   if (spaceSlug === null || !page.ok) return page;
   // Step 2: ask about the space; an error counts as "not listed" with no card.
-  let head: SpaceHead = { indexable: false, card: null };
+  let head: SpaceHead = { indexable: false, card: null, description: null };
   try {
     head = await host.findHead(spaceSlug, parseThreadNumber(pathname));
   } catch {
     console.warn('Space head: the database could not be reached; the page went out as noindex.');
   }
-  if (head.indexable && head.card === null) return page;
-  // Step 3: the tags. The page's text changes, so the static file's length and version tag no
-  // longer apply.
-  const tags = head.card === null ? [] : linkCardTags(head.card);
-  if (!head.indexable) tags.unshift('<meta name="robots" content="noindex">');
+  const tags = headTags(head);
+  if (tags.length === 0) return page;
+  // Step 3: the page with its tags. Its text changes, so the static file's length and version
+  // tag no longer apply.
   const html = await page.text();
   const headers = new Headers(page.headers);
   headers.set('Content-Type', 'text/html; charset=utf-8');
@@ -167,4 +177,35 @@ export async function handleSpacePage(request: Request, host: SpaceHeadHost): Pr
     status: page.status,
     headers,
   });
+}
+
+/**
+ * The tags a space's page adds to its head: noindex for a space search engines may not list, the
+ * drawn card's picture tags, and a fully public space's description (Version 97).
+ *
+ * @param head - what the database says about the address
+ * @returns the tags, none when the page goes out as it is
+ */
+function headTags(head: SpaceHead): string[] {
+  const tags = head.card === null ? [] : linkCardTags(head.card);
+  if (!head.indexable) return ['<meta name="robots" content="noindex">', ...tags];
+  if (head.description !== null) tags.push(...descriptionTags(head.description));
+  return tags;
+}
+
+/**
+ * The description tags for a fully public space's own page (canvas Version 97): its description
+ * on one line, cut at a whole word, for search engines and for the line under a shared link's card.
+ *
+ * @param description - the space's description as its owner wrote it
+ * @returns the three tags, or none when the description is blank
+ */
+export function descriptionTags(description: string): string[] {
+  const line = escapeHtml(shortenForDescription(description));
+  if (line === '') return [];
+  return [
+    `<meta name="description" content="${line}">`,
+    `<meta property="og:description" content="${line}">`,
+    `<meta name="twitter:description" content="${line}">`,
+  ];
 }

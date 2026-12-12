@@ -768,7 +768,8 @@ every 2 minutes run-link-card-worker → run_link_card_worker() → pg_net → s
 a shared link → server/link-preview.ts → get_link_preview() → card { path, alt } → og:image 1200 × 630
 a profile     → server/profile-head.ts → profile_search_head() → card (adults with open profiles only)
 a space/thread → server/space-head.ts → space_search_head() → the space's or thread's card, or the
-               card that names nothing for a private space or class (one per language, link_card_fixed_subject())
+               card that names nothing for a private space or class (one per language, link_card_fixed_subject());
+               a public space's own page also gets its description as og:description (canvas Version 97)
 cms_versions / landing_page_versions / landing_pages change → link_card_mark_website_change(), link_card_mark_landing_change()
 hourly mark-website-link-cards → link_card_mark_website_due() (versions go live on a date, not on a change)
 a website page → server/website-head.ts → website_link_card() → the help page's or guide's card, else the site card

@@ -114,7 +114,7 @@ select is(public.space_search_head('fantasy-writers-circle') #>> '{card,path}',
 select is(public.space_search_head('fantasy-writers-circle', (select value from thread_number)) #>> '{card,path}',
   'aaaaaaaa-4990-4000-8000-000000000004.png', 'and a thread''s own card on the thread');
 select is(public.space_search_head('young-poets'),
-  '{"indexable": false, "card": {"path": "aaaaaaaa-4990-4000-8000-000000000005.png", "alt": "Alt private_space"}}'::jsonb,
+  '{"indexable": false, "card": {"path": "aaaaaaaa-4990-4000-8000-000000000005.png", "alt": "Alt private_space"}, "description": null}'::jsonb,
   'a space for under-16s stays out of search and shows the card that names nothing (P07)');
 reset role;
 
