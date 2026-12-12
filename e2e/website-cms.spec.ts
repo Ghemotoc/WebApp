@@ -112,13 +112,15 @@ test.describe('Website CMS (S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08)', () => {
     await expect(page.getByText(/Published\. It goes live on/)).toBeVisible();
 
     const visitor = await openAs(browser, null, '/legal/terms', 'en');
-    const notice = visitor.getByRole('region', { name: 'Notice' });
+    // exact: Terms 1.0 has a section "7. Copyright and plagiarism notices", a region whose name
+    // also contains "notice".
+    const notice = visitor.getByRole('region', { name: 'Notice', exact: true });
     await expect(notice.getByText('There are new shelves on Discover.')).toBeVisible();
     await notice.getByRole('button', { name: 'Close this notice' }).click();
     await expect(notice).toHaveCount(0);
     await visitor.goto('/contact');
     await expect(visitor.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(visitor.getByRole('region', { name: 'Notice' })).toHaveCount(0);
+    await expect(visitor.getByRole('region', { name: 'Notice', exact: true })).toHaveCount(0);
   });
 
   test('Help lists the help pages and opens one', async ({ browser }) => {
