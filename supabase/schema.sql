@@ -53255,6 +53255,9 @@ CREATE OR REPLACE FUNCTION "public"."rising_writers"("page_size" integer DEFAULT
     select distinct stories.user_id from public.stories, cutoff
     where stories.deleted_at is null and stories.visibility = 'public' and not stories.class_only
       and stories.first_published_at >= cutoff.at
+      -- The classics account isn't a member who is rising: its books were loaded recently, so
+      -- without this it would count as new and bring back its thousands of stories (SWITCHFIX-1).
+      and not public.is_classics_account(stories.user_id)
   ),
   -- Stories anyone may find: public, not class-only, readable, not moderated or restricted.
   open_stories as (

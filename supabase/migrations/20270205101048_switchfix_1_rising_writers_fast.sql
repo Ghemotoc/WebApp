@@ -10,7 +10,8 @@
  * writers who have a public story first published inside rising_writer_days. A writer is rising
  * only when the earliest of their open stories is inside the window, so every rising writer has
  * such a story and the answer is exactly the same; the costly checks now run only on those
- * writers' stories. Who reads it: useRisingWriters (Discover and the Writers' hub).
+ * writers' stories. The classics account is left out: "New and rising writers" is for members, and its
+ * books, loaded in Nov and Dec 2026, would otherwise make it a candidate with thousands of stories. Who reads it: useRisingWriters (Discover and the Writers' hub).
  */
 
 create or replace function public.rising_writers(page_size integer default 20)
@@ -38,6 +39,9 @@ as $$
     select distinct stories.user_id from public.stories, cutoff
     where stories.deleted_at is null and stories.visibility = 'public' and not stories.class_only
       and stories.first_published_at >= cutoff.at
+      -- The classics account isn't a member who is rising: its books were loaded recently, so
+      -- without this it would count as new and bring back its thousands of stories (SWITCHFIX-1).
+      and not public.is_classics_account(stories.user_id)
   ),
   -- Stories anyone may find: public, not class-only, readable, not moderated or restricted.
   open_stories as (
