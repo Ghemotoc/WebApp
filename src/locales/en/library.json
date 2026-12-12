@@ -159,21 +159,16 @@
     "add": {
       "button": "Add to a bookshelf",
       "none": "No bookshelves yet.",
-      "rowCount": "{{filled}} of {{count}}",
-      "rowFull": "{{filled}} of {{count}} · Full",
       "addLabel": "Add to {{name}}",
       "removeLabel": "Take off {{name}}",
-      "fullLabel": "{{name}} is full",
       "close": "Close",
-      "rowOn": "{{count}} · this story is on it",
-      "inHistory": "The story is in History already. Bookshelves are extra.",
-      "limitTip": "The free plan keeps {{shelves}} bookshelves of {{books}} books. A bookshelf is private."
+      "rowOn": "{{stories}} · this story is on it",
+      "inHistory": "The story is in History already. Bookshelves are extra."
     },
     "errors": {
       "nameLength": "A bookshelf name has 1 to 60 characters.",
       "nameHtml": "A bookshelf name is plain text, with no HTML.",
       "nameTaken": "Another bookshelf has that name. Choose a different one.",
-      "tooManyLists": "You have every bookshelf the free plan holds. Delete one to make room.",
       "tooManyStories": "This bookshelf is full. Take a story off to make room.",
       "notActive": "This account can’t make a bookshelf public right now.",
       "saveFailed": "That didn’t save. Try again."
@@ -207,16 +202,11 @@
       "chapterNumberOnly": "Chapter {{number}}",
       "chapterNamed": "{{kind}}"
     },
-    "books": "{{filled}} of {{count}} books",
     "coverLink": "{{title}}, {{penName}}",
-    "filled": "{{filled}} of {{count}}",
     "rename": "Rename shelf",
     "renameLabel": "Rename shelf: {{name}}",
-    "emptyPlace": "Empty place: find stories for {{name}}",
-    "slotEmpty": "Empty",
-    "shelvesCount": "{{filled}} of {{shelves}} bookshelves",
-    "shelvesTip": "The free plan keeps {{shelves}} bookshelves of {{books}} books. A bookshelf stays private until you make it public.",
-    "shelvesTipLabel": "About bookshelves"
+    "addStory": "Add a story",
+    "addStoryLabel": "Add a story to {{name}}"
   },
   "offline": {
     "heading": "Downloaded to read offline",
@@ -260,16 +250,15 @@
     "following": "Following",
     "history": "History"
   },
-  "limits": {
-    "full": "{{shelves}} shelves of {{books}}, free",
-    "some": "{{filled}} of {{shelves}} shelves of {{books}}, free"
-  },
   "start": {
-    "heading": "Stories that belong together",
-    "body": "Make a bookshelf: up to {{books}} stories each, {{shelves}} bookshelves on the free plan. Stories you start show in History.",
+    "heading": "No bookshelves yet",
+    "body": "Group stories that belong together. Stories you start show in History.",
     "findStory": "Find a story",
-    "makeFirst": "Make the first bookshelf",
-    "firstName": "First bookshelf",
+    "makeBookshelf": "Make a bookshelf",
     "writersToTry": "Writers to try"
+  },
+  "privateLine": {
+    "lead": "Private",
+    "body": "Only you see bookshelves"
   }
 }

@@ -31,7 +31,7 @@ export interface ReadingList {
   ownerName: string;
   /** How many of its stories this reader may see. */
   storyCount: number;
-  /** The stories added last, as many as one bookshelf holds (CALM-4), for its places. */
+  /** The stories added last, up to 20 (CALM-4; V86, CLAUDE.md rule 20), for its band. */
   covers: ListedStory[];
 }
 
@@ -52,7 +52,7 @@ export interface StoryListChoice {
   name: string;
   isPublic: boolean;
   hasStory: boolean;
-  /** How many books the bookshelf holds, for "7 of 10" in the sheet (CALM-4). */
+  /** How many books the bookshelf holds, for "7 stories" in the panel (CALM-4; V86). */
   bookCount: number;
 }
 
@@ -83,12 +83,15 @@ export class ReadingListChangeError extends Error {
   }
 }
 
-/** The refusals the screens have words for, and each one's locale key under lists.errors. */
+/**
+ * The refusals the screens have words for, and each one's locale key under lists.errors. The
+ * free plan's too_many_lists has none: no member page shows plan copy (V86; board E44), and while
+ * every member has Premium the database never raises it, so it falls to the general "didn't save".
+ */
 const refusalKeys = {
   name_length: 'nameLength',
   name_html: 'nameHtml',
   name_taken: 'nameTaken',
-  too_many_lists: 'tooManyLists',
   too_many_stories: 'tooManyStories',
   not_active: 'notActive',
 } as const;

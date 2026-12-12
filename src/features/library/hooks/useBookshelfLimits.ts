@@ -3,9 +3,11 @@
  * the free plan (bundle CALM-4; Robert, 20 Nov 2026: 3 bookshelves of 10 books).
  *
  * The limits are public settings (reading_lists_max and reading_list_stories_max, migration
- * …_calm4_bookshelf_limits.sql), so a new limit needs no release; the database enforces them in
- * create_reading_list() and set_story_in_reading_list(), this only writes them in words.
- * Who calls it: LibraryBookshelves, LibraryHeader and AddToReadingList.
+ * …_calm4_bookshelf_limits.sql). Since V86 (Robert, 12 Dec 2026) the database applies them only
+ * to an account without Premium, which today is nobody, and no member page writes them in words
+ * (board E44). The one reader left is a profile's bookshelves page, which uses the books number
+ * to decide which public lists stand on a band and which are listed in words.
+ * Who calls it: ProfileBookshelvesPage.
  * What it calls: usePublicSettings → the public settings.
  */
 import { usePublicSettings } from '@/features/flags/hooks/usePublicSettings';
