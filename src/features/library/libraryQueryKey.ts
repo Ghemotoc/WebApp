@@ -6,6 +6,7 @@
  * library after saving a place, doesn't fetch the library's hooks with it: the reader must stay
  * inside its 40 KB script budget (e2e/reader-performance.spec.ts).
  * Who uses it: hooks/useLibraryOverview.ts, hooks/useStoryLibraryState.ts and
- * src/features/reading/hooks/useSavedPlace.ts.
+ * src/features/reading/hooks/useSavedPlace.ts and
+ * src/features/reading/components/CarryPlaceAfterSignIn.tsx.
  */
 export const libraryQueryKey = 'library';
