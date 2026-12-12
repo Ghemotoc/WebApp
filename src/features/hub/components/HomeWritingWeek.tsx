@@ -3,7 +3,7 @@
  * .goal).
  *
  * The heading with "Change target" (Settings › Reading › Writing days), "3 of 4 writing days",
- * the week strip and "The target comes from Settings. A missed day costs nothing.", then, under a
+ * the week strip and "Missed a day? Don’t beat yourself up. You can start again today." (canvas V81), then, under a
  * line, the reading goal: the ring, "3 of 5 stories this month" and "Reading goal · only you see
  * it". The goal is opt-in (engagement idea 4), so it shows only once the member set one in the
  * Library. Staff switch the writing days (flag writing_days) and the reading goal (flag

@@ -832,7 +832,11 @@ Tests: `202` in `supabase/tests/database/`, `e2e/onboarding.spec.ts`, `api/regio
 
 ## Google, Apple, Microsoft and passkeys (S1-E2-09)
 
-All behind the `social_login` and `passkey_login` flags (off in March). A provider only replaces the
+All behind the `social_login` and `passkey_login` flags (off in March). Since SOCIAL-1 each
+provider also has its own switch (`social_login_google`, `social_login_microsoft`,
+`social_login_apple`): `useSocialProviders` (src/features/auth/hooks/) lists the ones on, and every
+screen that draws a provider button reads it, so Apple stays hidden until its developer account
+exists. A provider only replaces the
 password: the rest of the sign-up form, and the same database rules, still apply.
 
 ```

@@ -28,6 +28,30 @@ export type SocialProvider = 'google' | 'apple' | 'azure';
 /** The providers in the order the boards show them. */
 export const socialProviders: SocialProvider[] = ['google', 'apple', 'azure'];
 
+/**
+ * Each provider's own switch (SOCIAL-1, Robert, 12 Dec 2026: Google, Microsoft and passkeys go
+ * live as each is set up; Apple waits for the paid developer account). A provider's button shows
+ * only while social_login and its own switch are both on.
+ */
+export const providerFlagOf: Record<SocialProvider, string> = {
+  google: 'social_login_google',
+  apple: 'social_login_apple',
+  azure: 'social_login_microsoft',
+};
+
+/**
+ * The providers whose buttons show, in board order.
+ *
+ * @param isOn - reads a flag by name (useFeatureFlags().isOn with a safe default of off)
+ * @returns no provider while social_login is off; otherwise each provider whose switch is on
+ */
+export function enabledSocialProviders(isOn: (flagKey: string) => boolean): SocialProvider[] {
+  // The main switch first: off means no provider at all, whatever their own switches say.
+  if (!isOn('social_login')) return [];
+  // Then each provider's own switch, keeping the order the boards draw.
+  return socialProviders.filter((provider) => isOn(providerFlagOf[provider]));
+}
+
 /** Which sign-up rule refused a provider sign-up (finish_social_sign_up()'s rule). */
 export type SocialSignUpRule =
   'age' | 'market' | 'username' | 'invite' | 'terms' | 'staff' | 'other';

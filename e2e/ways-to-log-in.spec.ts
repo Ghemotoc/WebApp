@@ -41,7 +41,8 @@ const madeAddresses: string[] = [];
 /** Switches both flags on or off. */
 function setFlags(isOn: boolean) {
   runSql(
-    `update public.feature_flags set is_enabled = ${isOn} where key in ('social_login', 'passkey_login');`,
+    // social_login alone shows no button since SOCIAL-1: each provider has its own switch too.
+    `update public.feature_flags set is_enabled = ${isOn} where key in ('social_login', 'passkey_login', 'social_login_google', 'social_login_microsoft', 'social_login_apple');`,
   );
 }
 
