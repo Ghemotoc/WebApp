@@ -130,6 +130,18 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
       await expect(face).toBeVisible();
       await expect(face).not.toHaveAttribute('aria-label');
       await expect(face).toHaveAccessibleName(/\S/);
+      // The strip runs under both hero columns, and the faces replace the facts line (Robert,
+      // 12 Dec 2026, 16:14-16:15 UTC); from 1024 px the passage takes three fifths of the hero.
+      const strip = page.locator('div.bg-tint', { hasText: /writing right now/ });
+      await expect(strip).not.toContainText('Free classics');
+      const stripBox = await strip.boundingBox();
+      const heroBox = await page
+        .locator('header')
+        .filter({ has: page.locator('h1') })
+        .boundingBox();
+      expect(stripBox !== null && heroBox !== null && stripBox.width > heroBox.width * 0.95).toBe(
+        true,
+      );
       await page.context().close();
     } finally {
       runSql(`update public.feature_flags set is_enabled = true where key = 'writing_now_row';`);

@@ -1,12 +1,14 @@
 /**
  * LandingFacts: the lilac strip under the landing's hero (NEWLOOK-3b; board A02, the faces strip).
  *
- * It holds, left to right, the faces of members writing right now with "128 people writing right
+ * It holds the faces of members writing right now with "128 people writing right
  * now" (HERO-2; Robert, 4 Dec 2026, 09:18 and 21:11 UTC: adults only, each face a link to the
- * profile, hidden when nobody writes, with an opt-out in Settings › Privacy), then the facts line
- * from the CMS. Faces never shrink: 44 px, round, the same 12 px overlap at every width; the words
+ * profile, with an opt-out in Settings › Privacy); only when nobody wrote in the last 7 days does
+ * the facts line from the CMS take its place (Robert, 12 Dec 2026, 16:15 UTC). Faces never shrink: 44 px, round, the same 12 px overlap at every width; the words
  * beside them wrap instead (Robert, 4 Dec 2026, Q03 comment). The strip stays away while nobody is
- * writing and the facts line is empty.
+ * writing and the facts line is empty. It runs the full width of the page, under both hero columns
+ * (Robert, 12 Dec 2026, 16:14 UTC); the facts line is a paragraph, so it lifts the 66ch paragraph
+ * limit with max-w-none.
  * Who shows it: WebsiteHomePage. What it calls: useWritingRightNow (writing_right_now()),
  * PersonAvatar.
  */
@@ -16,7 +18,7 @@ import { Link } from 'react-router';
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
 import { languageAttributes } from '@/lib/text-direction';
 
-import type { WritingFace } from '../../api/writingRightNow';
+import type { WritingFace, WritingRightNow } from '../../api/writingRightNow';
 import { useWritingRightNow } from '../../hooks/useWritingRightNow';
 import { withBrand } from '../../lib/brandText';
 
@@ -51,41 +53,47 @@ function WritingFaces({ faces }: { faces: WritingFace[] }) {
 }
 
 /**
- * The faces and the count, or nothing while nobody is writing.
+ * The faces and the count.
  *
- * @returns the faces with the count line, or null
+ * @param props.writing - who is writing right now: the total and the faces
+ * @returns the faces with the count line
  */
-function WritingRightNowLine() {
+function WritingRightNowLine({ writing }: { writing: WritingRightNow }) {
   const { t } = useTranslation();
-  const writing = useWritingRightNow();
-  const count = writing.data?.count ?? 0;
-  if (count < 1) return null;
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-4">
-      {writing.data !== undefined && writing.data.faces.length > 0 && (
-        <WritingFaces faces={writing.data.faces} />
-      )}
-      <p className="m-0 min-w-0 type-long font-semibold text-ink-heading">
-        {t('website.landing.writingNow', { count })}
+      {writing.faces.length > 0 && <WritingFaces faces={writing.faces} />}
+      <p className="m-0 min-w-0 max-w-none type-long font-semibold text-ink-heading">
+        {t('website.landing.writingNow', { count: writing.count })}
       </p>
     </div>
   );
 }
 
 /**
- * Renders the strip.
+ * Renders the strip: the faces of members writing right now, or, when nobody wrote in the last
+ * 7 days (or the switch is off), the facts line from the CMS instead (Robert, 12 Dec 2026,
+ * 16:15 UTC: the faces replace "Free classics · chapter 1 opens without signing in…"). While the
+ * first read is on its way the strip waits, so the facts line never flashes before the faces.
  *
  * @param props.facts - the facts line from the CMS
  * @param props.language - the copy's language
- * @returns the strip; it collapses to nothing when both parts are empty
+ * @returns the strip, or nothing while loading or when both parts are empty
  */
 export function LandingFacts({ facts, language }: { facts: string; language: string }) {
-  const hasFacts = facts.trim() !== '';
+  const writing = useWritingRightNow();
+  // Step 1: wait for the first read; an error falls through to the facts line.
+  if (writing.isPending) return null;
+  // Step 2: someone is writing, so the faces take the strip.
+  const isSomeoneWriting = writing.data !== undefined && writing.data.count > 0;
+  // Step 3: otherwise the facts line, or nothing when staff left it empty.
+  if (!isSomeoneWriting && facts.trim() === '') return null;
   return (
-    <div className="flex flex-wrap items-center gap-x-8 gap-y-4 rounded-card bg-tint px-6 py-6 empty:hidden lg:px-8">
-      <WritingRightNowLine />
-      {hasFacts && (
-        <p {...languageAttributes(language)} className="m-0 min-w-0 flex-1 text-ink-heading">
+    <div className="flex flex-wrap items-center gap-x-8 gap-y-4 rounded-card bg-tint px-6 py-6 lg:px-8">
+      {isSomeoneWriting ? (
+        <WritingRightNowLine writing={writing.data} />
+      ) : (
+        <p {...languageAttributes(language)} className="m-0 min-w-0 max-w-none text-ink-heading">
           {withBrand(facts)}
         </p>
       )}
