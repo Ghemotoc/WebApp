@@ -18,7 +18,7 @@
  * visitors included. It comes from the first chapter of a classic in the wanted language (English
  * when that language has none), rated for all ages, readable in every country, not hidden or
  * removed by staff. A different classic from the one named in skip_slug, so "Another passage"
- * moves on. With it come three choices for "Which story is this?" (HERO-1).
+ * moves on (that classic may still be one of the wrong choices). With it come three choices for "Which story is this?" (HERO-1).
  * Inputs: wanted_language, the interface language ('ro', 'en', …); skip_slug, the story shown
  *   now, or null.
  * Returns: { passage, story_slug, story_title, author, chapter_code, chapter_title, choices }, where
@@ -46,14 +46,14 @@ as $$
       and stories.title_hidden_at is null and not stories.class_only and not stories.is_app_only
       and cardinality(stories.hidden_in_countries) = 0
       and stories.language_code in (wanted_language, 'en')
-      and stories.slug is distinct from skip_slug
       and not public.is_moderated_away('story', stories.id)
     order by (stories.language_code = wanted_language) desc, random()
     limit 30
   ),
   answer as (
-    -- Step 2: the first classic whose first published chapter has a paragraph that reads alone;
-    -- one of that chapter's first ten such paragraphs, at random.
+    -- Step 2: the first classic other than the one shown now (skip_slug) whose first published
+    -- chapter has a paragraph that reads alone; one of that chapter's first ten such paragraphs, at
+    -- random. The one shown now may still be a wrong choice, so a small pool keeps three titles.
     select candidates.id, candidates.slug, candidates.title, candidates.author, candidates.is_wanted,
       first_chapter.code, coalesce(first_chapter.published_title, '') as chapter_title,
       picked.passage
@@ -73,6 +73,7 @@ as $$
       order by random()
       limit 1
     ) as picked
+    where candidates.slug is distinct from skip_slug
     order by candidates.is_wanted desc
     limit 1
   ),
