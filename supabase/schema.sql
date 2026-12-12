@@ -35813,7 +35813,8 @@ CREATE OR REPLACE FUNCTION "public"."landing_passage"("wanted_language" "text" D
     SET "search_path" TO ''
     AS $$
   with candidates as (
-    -- Step 1: up to 30 classics in random order, the wanted language first, then English.
+    -- Step 1: up to 30 classics in random order, the wanted language first, then English. The CTE
+    -- is read twice below, so Postgres works it out once and both reads see the same 30.
     select stories.id, stories.slug, stories.title, authors.name as author,
       (stories.language_code = wanted_language) as is_wanted
     from public.stories
@@ -35823,45 +35824,77 @@ CREATE OR REPLACE FUNCTION "public"."landing_passage"("wanted_language" "text" D
       and stories.title_hidden_at is null and not stories.class_only and not stories.is_app_only
       and cardinality(stories.hidden_in_countries) = 0
       and stories.language_code in (wanted_language, 'en')
-      and stories.slug is distinct from skip_slug
       and not public.is_moderated_away('story', stories.id)
     order by (stories.language_code = wanted_language) desc, random()
     limit 30
+  ),
+  answer as (
+    -- Step 2: the first classic other than the one shown now (skip_slug) whose first published
+    -- chapter has a paragraph that reads alone; one of that chapter's first ten such paragraphs, at
+    -- random. The one shown now may still be a wrong choice, so a small pool keeps three titles.
+    select candidates.id, candidates.slug, candidates.title, candidates.author, candidates.is_wanted,
+      first_chapter.code, coalesce(first_chapter.published_title, '') as chapter_title,
+      picked.passage
+    from candidates
+    cross join lateral (
+      select chapters.id, chapters.code, chapters.published_title, chapters.published_body
+      from public.chapters
+      where chapters.story_id = candidates.id and chapters.status = 'published'
+        and chapters.deleted_at is null
+        and not public.is_moderated_away('chapter', chapters.id)
+      order by chapters.position
+      limit 1
+    ) as first_chapter
+    cross join lateral (
+      select paragraphs.passage
+      from (select * from public.landing_paragraphs(first_chapter.published_body) limit 10) as paragraphs
+      order by random()
+      limit 1
+    ) as picked
+    where candidates.slug is distinct from skip_slug
+    order by candidates.is_wanted desc
+    limit 1
+  ),
+  other_titles as (
+    -- Step 3: two other classics from the same 30 for the wrong choices, the passage's language
+    -- first, each with a title of its own (a classic loaded in two languages can share a title).
+    select distinct on (candidates.title) candidates.title, candidates.author, candidates.is_wanted
+    from candidates
+    cross join answer
+    where candidates.id <> answer.id and candidates.title <> answer.title
+    order by candidates.title, random()
+  ),
+  wrong_choices as (
+    select other_titles.title, other_titles.author
+    from other_titles
+    cross join answer
+    order by (other_titles.is_wanted = answer.is_wanted) desc, random()
+    limit 2
   )
-  -- Step 2: the first classic whose first published chapter has a paragraph that reads alone;
-  -- one of that chapter's first ten such paragraphs, at random.
+  -- Step 4: the passage and its source as before, plus the three choices in random order.
   select jsonb_build_object(
-      'passage', picked.passage,
-      'story_slug', candidates.slug,
-      'story_title', candidates.title,
-      'author', candidates.author,
-      'chapter_code', first_chapter.code,
-      'chapter_title', coalesce(first_chapter.published_title, ''))
-  from candidates
-  cross join lateral (
-    select chapters.id, chapters.code, chapters.published_title, chapters.published_body
-    from public.chapters
-    where chapters.story_id = candidates.id and chapters.status = 'published'
-      and chapters.deleted_at is null
-      and not public.is_moderated_away('chapter', chapters.id)
-    order by chapters.position
-    limit 1
-  ) as first_chapter
-  cross join lateral (
-    select paragraphs.passage
-    from (select * from public.landing_paragraphs(first_chapter.published_body) limit 10) as paragraphs
-    order by random()
-    limit 1
-  ) as picked
-  order by candidates.is_wanted desc
-  limit 1;
+      'passage', answer.passage,
+      'story_slug', answer.slug,
+      'story_title', answer.title,
+      'author', answer.author,
+      'chapter_code', answer.code,
+      'chapter_title', answer.chapter_title,
+      'choices', (
+        select coalesce(jsonb_agg(jsonb_build_object('title', choice.title, 'author', choice.author)
+          order by random()), '[]'::jsonb)
+        from (
+          select answer.title, answer.author
+          union all
+          select wrong_choices.title, wrong_choices.author from wrong_choices
+        ) as choice))
+  from answer;
 $$;
 
 
 ALTER FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") IS 'The landing''s passage panel for anyone: a short passage from the first chapter of an all-ages classic every country may read, with its title, author and chapter (NEWLOOK-3b, board A02).';
+COMMENT ON FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") IS 'The landing''s passage panel for anyone: a short passage from the first chapter of an all-ages classic every country may read, with its title, author, chapter and three choices for "Which story is this?" (NEWLOOK-3b, HERO-1, board A02).';
 
 
 
