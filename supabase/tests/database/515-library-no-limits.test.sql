@@ -1,5 +1,5 @@
 -- Database tests for V86, the Library without plan limits (Robert, 12 Dec 2026; boards C01, C03
--- and E44; migration 20270205101114_v86_library_no_limits.sql).
+-- and E44; migration 20270205101122_v86_library_no_limits.sql).
 -- What it proves:
 -- - can_use_premium() knows library_unlimited: true for a signed-in member while premium is open
 --   to all, false when signed out, and a feature not on the list is still refused;
