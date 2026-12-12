@@ -18,6 +18,8 @@ import type { CreateChapterResult } from './chapters';
 export interface KeptSketchSummary {
   /** The chapter title typed on the home page, or an empty string. */
   title: string;
+  /** The first paragraph as plain words (at most 200 characters), or an empty string. */
+  opening: string;
   /** How many words the text holds. */
   words: number;
   /** The layout picked on the home page. */
@@ -40,6 +42,7 @@ function toSummary(answer: unknown): KeptSketchSummary | null {
     fields.layout === 'prose' || fields.layout === 'poem' || fields.layout === 'play';
   if (
     typeof fields.title !== 'string' ||
+    typeof fields.opening !== 'string' ||
     typeof fields.words !== 'number' ||
     typeof fields.keptAt !== 'string' ||
     !isKnownLayout
@@ -48,6 +51,7 @@ function toSummary(answer: unknown): KeptSketchSummary | null {
   }
   return {
     title: fields.title,
+    opening: fields.opening,
     words: fields.words,
     layout: fields.layout as KeptSketchSummary['layout'],
     keptAt: fields.keptAt,

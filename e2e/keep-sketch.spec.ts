@@ -125,7 +125,19 @@ test('a sketch kept on the home page is a draft in the new account on another de
     await expect(card).toBeVisible();
     await expect(card.getByText(sketchTitle)).toBeVisible();
     await expect(card.getByText('8 words')).toBeVisible();
-    const axe = await new AxeBuilder({ page: second }).include('#kept-sketch-heading').analyze();
+    await expect(card.getByText('saved when you joined')).toBeVisible();
+    // The writing itself shows, not only a count (canvas V65).
+    await expect(card.locator('blockquote')).toHaveText('Rain on the glass,');
+    // Delete asks once more inline; Keep it puts the buttons and the focus back.
+    await card.getByRole('button', { name: 'Delete', exact: true }).click();
+    const confirm = card.getByRole('group', { name: 'Delete the draft for good?' });
+    await expect(confirm).toBeFocused();
+    await expect(confirm.getByText('It can’t come back.')).toBeVisible();
+    await confirm.getByRole('button', { name: 'Keep it' }).click();
+    await expect(card.getByRole('button', { name: 'Delete', exact: true })).toBeFocused();
+    const axe = await new AxeBuilder({ page: second })
+      .include('section[aria-labelledby="kept-sketch-heading"]')
+      .analyze();
     expect(
       axe.violations.filter((issue) => ['serious', 'critical'].includes(issue.impact ?? '')),
     ).toEqual([]);

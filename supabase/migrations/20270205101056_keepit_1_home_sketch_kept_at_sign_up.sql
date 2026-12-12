@@ -24,14 +24,14 @@
  * What it adds:
  *   kept_sketches                         one private sketch per member (user content)
  *   keep_sign_up_sketch()                 trigger on profiles: sign-up data -> kept_sketches
- *   my_kept_sketch()                      the member's own sketch: title, words, layout
+ *   my_kept_sketch()                      the member's own sketch: title, first lines, words, layout
  *   start_chapter_from_kept_sketch(slug)  the sketch becomes a new draft chapter of that story
  *   discard_kept_sketch()                 the member throws it away
  *   account_deletion_rules(), data_export_tables(): one row each (deleted with the account,
  *   included in the data download).
  * A Google, Apple or Microsoft sign-up (social_login, off today) doesn't carry the sketch yet:
  * a follow-up in the pull request.
- * Tests: supabase/tests/database/512-keepit-kept-sketch.test.sql, e2e/keep-sketch.spec.ts.
+ * Tests: supabase/tests/database/513-keepit-kept-sketch.test.sql, e2e/keep-sketch.spec.ts.
  */
 
 /* ---------- 1. The table ---------- */
@@ -134,7 +134,7 @@ create trigger profiles_keep_sign_up_sketch
 
 /**
  * my_kept_sketch: the signed-in member's kept sketch, for the card in Write.
- * Returns {title, words, layout, keptAt}, or null when there is none.
+ * Returns {title, opening, words, layout, keptAt}, or null when there is none.
  * Errors: none; a visitor gets null.
  * Where it fits: src/features/writing/hooks/useKeptSketch.ts.
  */
@@ -147,6 +147,11 @@ set search_path = ''
 as $$
   select jsonb_build_object(
     'title', sketches.title,
+    -- The first paragraph as plain words, so the card shows the writing itself (canvas V65):
+    -- bold marks and backslash escapes of the Markdown subset come off, cut at 200 characters.
+    'opening', left(btrim(regexp_replace(
+      replace(split_part(sketches.body, chr(10) || chr(10), 1), '**', ''),
+      '\\(.)', '\1', 'g')), 200),
     'words', public.count_words(sketches.body),
     'layout', sketches.layout,
     'keptAt', sketches.created_at)
@@ -155,7 +160,7 @@ as $$
 $$;
 
 comment on function public.my_kept_sketch() is
-  'The caller''s kept home page sketch: {title, words, layout, keptAt}, or null (KEEPIT-1).';
+  'The caller''s kept home page sketch: {title, opening, words, layout, keptAt}, or null (KEEPIT-1).';
 
 revoke all on function public.my_kept_sketch() from public, anon;
 grant execute on function public.my_kept_sketch() to authenticated;
