@@ -5,7 +5,7 @@
  * Who calls it: LogInCodeStep. What it calls: api/signIn.ts (verifyLogInCode, sendLogInCode).
  * Pasting or typing the sixth digit logs in at once (board H05c), so there is no extra press.
  */
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { getSupabaseClient } from '@/lib/supabase';
 
@@ -34,6 +34,8 @@ export function useLogInCode({ email, sentAt, onResent }: LogInCodeOptions) {
   const [code, setCode] = useState('');
   const [message, setMessage] = useState<LogInCodeMessage | null>(null);
   const [isBusy, setIsBusy] = useState(false);
+  // The last code sent for checking, so the same six digits are not sent twice by themselves.
+  const lastTried = useRef('');
 
   /**
    * Checks six digits with Supabase Auth.
@@ -42,6 +44,7 @@ export function useLogInCode({ email, sentAt, onResent }: LogInCodeOptions) {
    */
   async function verify(digits: string) {
     if (digits.length < logInCodeLength) return setMessage({ kind: 'code_missing' });
+    lastTried.current = digits;
     setIsBusy(true);
     try {
       const client = await getSupabaseClient();
@@ -69,9 +72,11 @@ export function useLogInCode({ email, sentAt, onResent }: LogInCodeOptions) {
    */
   function changeCode(typed: string) {
     const digits = codeDigits(typed);
-    const wasComplete = code.length === logInCodeLength;
     setCode(digits);
-    if (!wasComplete && digits.length === logInCodeLength && !isBusy) void verify(digits);
+    // Any six digits not already tried go off at once, so pasting the right code over a wrong
+    // full one logs in too (Mac job DT, 12 Dec 2026: only a change from five to six digits did).
+    const isNewFullCode = digits.length === logInCodeLength && digits !== lastTried.current;
+    if (isNewFullCode && !isBusy) void verify(digits);
   }
 
   /** "Send a new code": a new email, which cancels the old code (Supabase keeps only the newest). */
@@ -83,6 +88,7 @@ export function useLogInCode({ email, sentAt, onResent }: LogInCodeOptions) {
       const outcome = await sendLogInCode(client, email);
       if (outcome === 'too_many_attempts') return setMessage({ kind: 'too_many_attempts' });
       setCode('');
+      lastTried.current = '';
       setMessage(null);
       onResent(Date.now());
     } catch {
