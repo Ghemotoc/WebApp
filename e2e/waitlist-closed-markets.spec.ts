@@ -113,10 +113,8 @@ test.describe('sign-ups from a country outside the markets (MARKETS-2b; every co
     await page.getByLabel('Email', { exact: true }).fill(email);
     await page.getByRole('textbox', { name: 'Username' }).fill(`joins.${stamp}`);
     await page.getByLabel('Password', { exact: true }).fill(password);
-    await page.getByLabel('Confirm password').fill(password);
     await fillBirthDate(page, '1990-03-14');
     await page.getByRole('radio', { name: 'Read' }).click();
-    await page.getByRole('checkbox', { name: /I agree to the/ }).check();
     await page.getByRole('button', { name: 'Join free' }).click();
     await expect(page.getByRole('heading', { name: 'You’re on the list' })).toBeVisible();
 

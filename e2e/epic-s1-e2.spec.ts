@@ -77,9 +77,7 @@ test.describe('epic S1-E2 journeys', () => {
       await page.getByRole('textbox', { name: 'Username' }).fill(`epic.${stamp}`);
       await expect(page.getByText(`@epic.${stamp} is free.`)).toBeVisible();
       await page.getByLabel('Password', { exact: true }).fill(firstPassword);
-      await page.getByLabel('Confirm password').fill(firstPassword);
       await fillBirthDate(page, '1990-03-14');
-      await page.getByRole('checkbox').check();
       await page.getByRole('button', { name: 'Join free' }).click();
       await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
 

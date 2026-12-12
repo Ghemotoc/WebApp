@@ -11,7 +11,6 @@ const goodAnswers = {
   email: 'new.writer@example.com',
   handle: 'new.writer',
   password: 'a long passphrase',
-  confirmPassword: 'a long passphrase',
   birthDay: '14',
   birthMonth: '3',
   birthYear: '1990',
@@ -33,25 +32,17 @@ describe('the sign-up rules', () => {
   });
 
   it('asks for at least 10 characters (canvas 2.1): 9 is too short', () => {
-    expect(
-      findSignUpProblems({ ...goodAnswers, password: '123456789', confirmPassword: '123456789' }),
-    ).toEqual({ password: 'signUp.errors.passwordTooShort' });
+    expect(findSignUpProblems({ ...goodAnswers, password: '123456789' })).toEqual({
+      password: 'signUp.errors.passwordTooShort',
+    });
   });
 
   it('asks for a username of at least 3 characters (S1-E2-04)', () => {
     expect(Object.keys(findSignUpProblems({ ...goodAnswers, handle: 'ab' }))).toEqual(['handle']);
   });
 
-  it('asks for the same password twice', () => {
-    expect(findSignUpProblems({ ...goodAnswers, confirmPassword: 'something else' })).toEqual({
-      confirmPassword: 'signUp.errors.passwordsDiffer',
-    });
-  });
-
-  it('needs no password when the person asks for an emailed link instead', () => {
-    expect(
-      findSignUpProblems({ ...goodAnswers, method: 'link', password: '', confirmPassword: '' }),
-    ).toEqual({});
+  it('needs no password for a provider sign-up, which sends the method "link"', () => {
+    expect(findSignUpProblems({ ...goodAnswers, method: 'link', password: '' })).toEqual({});
   });
 
   it('needs an email address, a date of birth and the terms accepted, all at once', () => {
