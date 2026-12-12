@@ -1,0 +1,78 @@
+{
+  "id": "en-henry-viii", "author": "William Shakespeare", "title": "Henry VIII",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "King Henry VIII", "speaker": ["King"], "role": "protagonist", "gender": "he", "sheet": {"occupation": "King of England", "personality": "Hearty and commanding, growing in his own judgement as the play goes on."}},
+    {"name": "Cardinal Wolsey", "speaker": ["Wolsey"], "role": "antagonist", "gender": "he",
+     "sheet": {"occupation": "Lord Chancellor and Archbishop of York", "personality": "Brilliant, proud and grasping.", "arc": "Rises above the nobility, then falls when his secret papers reach the king.",
+               "key_lines": "\"Farewell, a long farewell, to all my greatness!\""}},
+    {"name": "Queen Katherine", "speaker": ["Queen Katherine", "Katherine"], "role": "deuteragonist", "gender": "she",
+     "sheet": {"also_known_as": "Katherine of Aragon", "occupation": "Henry's first queen", "personality": "Dignified, honest and steadfast.", "arc": "Refuses to accept the court's authority, is divorced and dies in exile, forgiving."}},
+    {"name": "Anne Bullen", "speaker": ["Anne"], "role": "supporting", "gender": "she", "sheet": {"also_known_as": "Anne Boleyn", "occupation": "Lady-in-waiting, later Henry's second queen"}},
+    {"name": "The Duke of Buckingham", "speaker": ["Buckingham"], "role": "supporting", "gender": "he", "sheet": {"occupation": "A great noble and Wolsey's enemy", "backstory": "Arrested for treason on false evidence and executed."}},
+    {"name": "The Duke of Norfolk", "speaker": ["Norfolk"], "role": "minor", "gender": "he", "sheet": {"occupation": "A leading noble"}},
+    {"name": "The Duke of Suffolk", "speaker": ["Suffolk"], "role": "minor", "gender": "he", "sheet": {"occupation": "A leading noble"}},
+    {"name": "The Earl of Surrey", "speaker": ["Surrey"], "role": "minor", "gender": "he", "sheet": {"occupation": "Buckingham's son-in-law"}},
+    {"name": "The Lord Chamberlain", "speaker": ["Chamberlain"], "role": "minor", "gender": "he", "sheet": {"occupation": "Officer of the royal household"}},
+    {"name": "Thomas Cranmer", "speaker": ["Cranmer"], "role": "supporting", "gender": "he", "sheet": {"occupation": "Archbishop of Canterbury", "key_lines": "His prophecy of the newborn Elizabeth's glorious reign."}},
+    {"name": "Stephen Gardiner", "speaker": ["Gardiner"], "role": "minor", "gender": "he", "sheet": {"occupation": "Bishop of Winchester, Cranmer's enemy"}},
+    {"name": "Thomas Cromwell", "speaker": ["Cromwell"], "role": "minor", "gender": "he", "sheet": {"occupation": "Wolsey's loyal servant, later the king's councillor"}},
+    {"name": "Cardinal Campeius", "speaker": ["Campeius"], "role": "minor", "gender": "he", "sheet": {"occupation": "The Pope's legate"}},
+    {"name": "Griffith", "role": "minor", "gender": "he", "sheet": {"occupation": "Katherine's gentleman usher"}},
+    {"name": "The Old Lady", "speaker": ["Old Lady"], "role": "minor", "gender": "she", "sheet": {"occupation": "Anne's companion, frank and worldly"}},
+    {"name": "Sir Thomas Lovell", "speaker": ["Lovell"], "role": "minor", "gender": "he", "sheet": {"occupation": "A courtier"}},
+    {"name": "Lord Sands", "speaker": ["Sands"], "role": "minor", "gender": "he", "sheet": {"occupation": "A merry courtier"}},
+    {"name": "The Gentlemen", "speaker": ["First Gentleman", "Second Gentleman", "Third Gentleman"], "role": "minor", "gender": "he", "sheet": {"occupation": "Courtiers who report events in the streets"}},
+    {"name": "Princess Elizabeth", "role": "mentioned", "gender": "she", "sheet": {"occupation": "Henry and Anne's baby daughter, later Elizabeth I"}}
+  ],
+  "relationships": [
+    {"from": "King Henry VIII", "to": "Queen Katherine", "kind": "partner_of", "note": "Married twenty years; divorced in the play."},
+    {"from": "King Henry VIII", "to": "Anne Bullen", "kind": "loves", "from_chapter": "Act I, Scene IV"},
+    {"from": "King Henry VIII", "to": "Anne Bullen", "kind": "partner_of", "from_chapter": "Act III, Scene II"},
+    {"from": "King Henry VIII", "to": "Princess Elizabeth", "kind": "parent_of"},
+    {"from": "Anne Bullen", "to": "Princess Elizabeth", "kind": "parent_of"},
+    {"from": "Anne Bullen", "to": "Queen Katherine", "kind": "works_for"},
+    {"from": "Cardinal Wolsey", "to": "King Henry VIII", "kind": "works_for"},
+    {"from": "Cardinal Wolsey", "to": "The Duke of Buckingham", "kind": "enemy_of"},
+    {"from": "Cardinal Wolsey", "to": "Queen Katherine", "kind": "enemy_of"},
+    {"from": "The Duke of Norfolk", "to": "Cardinal Wolsey", "kind": "enemy_of"},
+    {"from": "The Earl of Surrey", "to": "Cardinal Wolsey", "kind": "enemy_of"},
+    {"from": "The Earl of Surrey", "to": "The Duke of Buckingham", "kind": "custom", "custom_label": "son-in-law of", "reverse_label": "father-in-law of"},
+    {"from": "Thomas Cromwell", "to": "Cardinal Wolsey", "kind": "works_for"},
+    {"from": "Stephen Gardiner", "to": "Thomas Cranmer", "kind": "enemy_of"},
+    {"from": "King Henry VIII", "to": "Thomas Cranmer", "kind": "ally_of"},
+    {"from": "Griffith", "to": "Queen Katherine", "kind": "works_for"},
+    {"from": "The Old Lady", "to": "Anne Bullen", "kind": "friend_of"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [{"title": "What the play is about", "body": "At the court of Henry VIII, the all-powerful Cardinal Wolsey destroys the Duke of Buckingham, then falls himself. Henry divorces Queen Katherine to marry Anne Bullen, protects Archbishop Cranmer from his enemies, and the play ends with the christening of the baby who will be Elizabeth I."}]},
+    {"preset": "history", "entries": [
+      {"title": "The real events", "body": "Compresses 1520 to 1533: the Field of the Cloth of Gold, Buckingham's execution (1521), the divorce trial at Blackfriars (1529), Wolsey's fall (1529), Anne's coronation and Elizabeth's birth (1533). Cranmer's trial (1544) is moved earlier.", "tags": ["history"]}]},
+    {"preset": "world", "entries": [
+      {"title": "The Field of the Cloth of Gold", "body": "The dazzling meeting of the English and French kings, described in the first scene.", "tags": ["event"]},
+      {"title": "Wolsey's banquet", "body": "Where Henry, masked, first meets Anne.", "tags": ["event"]},
+      {"title": "Blackfriars", "body": "Where the divorce is tried and Katherine walks out.", "tags": ["place"]},
+      {"title": "The inventory", "body": "Wolsey's secret papers, listing his wealth, accidentally reach the king.", "tags": ["object"]},
+      {"title": "Masque and pageant", "body": "The play is rich in processions: a coronation, a christening and Katherine's vision of spirits.", "tags": ["image"]}]},
+    {"preset": "themes", "entries": [
+      {"title": "The fall of the great", "body": "Buckingham, Wolsey and Katherine each fall and meet it with dignity."},
+      {"title": "Truth", "body": "Its other title was All Is True; much of the play is about rumour and report."},
+      {"title": "Providence", "body": "Out of the falls comes Elizabeth, praised in Cranmer's prophecy."}]},
+    {"preset": "sources", "entries": [{"title": "Where the story comes from", "body": "Based on Holinshed's Chronicles and John Foxe's Acts and Monuments. Written in 1613 with John Fletcher; a cannon fired during a performance burned down the Globe Theatre. First printed in 1623."}]}
+  ],
+  "events": [
+    {"chapter": "Prologue", "title": "A serious play", "from_chapter": "", "description": "The prologue promises a noble, sad story, not a merry one."},
+    {"chapter": "Act I, Scene I", "title": "Buckingham arrested", "description": "Buckingham rages against Wolsey's pride and is arrested for treason.", "date": "1521"},
+    {"chapter": "Act I, Scene II", "title": "Katherine speaks up", "description": "The queen tells Henry about Wolsey's unjust taxes; Buckingham's surveyor testifies against him."},
+    {"chapter": "Act I, Scene IV", "title": "Wolsey's banquet", "description": "Henry, masked, dances with Anne Bullen."},
+    {"chapter": "Act II, Scene I", "title": "Buckingham's farewell", "description": "Buckingham forgives his enemies on the way to execution."},
+    {"chapter": "Act II, Scene III", "title": "Anne made marchioness", "description": "Anne pities Katherine; the king makes Anne Marchioness of Pembroke."},
+    {"chapter": "Act II, Scene IV", "title": "The divorce trial", "description": "Katherine kneels to Henry, denounces Wolsey and walks out of the court.", "date": "1529"},
+    {"chapter": "Act III, Scene II", "title": "Wolsey's fall", "description": "Henry reads Wolsey's inventory of wealth and his letters to the Pope; Wolsey is stripped of his offices and bids farewell to his greatness."},
+    {"chapter": "Act IV, Scene I", "title": "Anne crowned", "description": "Gentlemen describe Anne's coronation procession.", "date": "1533"},
+    {"chapter": "Act IV, Scene II", "title": "Katherine's death", "description": "Katherine hears of Wolsey's death, sees a vision of spirits and dies at peace."},
+    {"chapter": "Act V, Scene II", "title": "Cranmer before the council", "description": "Gardiner and the council try to send Cranmer to the Tower; he shows the king's ring and Henry rebukes them."},
+    {"chapter": "Act V, Scene V", "title": "The christening", "description": "At Elizabeth's christening Cranmer prophesies her glorious reign and that of her successor."},
+    {"chapter": "Epilogue", "title": "Epilogue", "description": "The speaker hopes good women in the audience will like the play."}
+  ]
+}
