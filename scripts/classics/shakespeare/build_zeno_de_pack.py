@@ -120,7 +120,7 @@ def build_one(folder, meta, pages_dir, english):
         "first_published": year,
         "blurb": blurb,
         "source_title": f"zeno.org ({EDITION}), public domain; formatting adapted; translated by {translator} ({year})",
-        "source_url": "http://www.zeno.org/nid/" + permalink,
+        "source_url": "https://www.zeno.org/nid/" + permalink,
         "hidden_in_countries": [],
         "genres": english.get("genres", ["plays"]),
         "tags": english.get("tags", []),
