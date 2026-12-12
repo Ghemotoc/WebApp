@@ -433,18 +433,19 @@ deno_version = 2
 verify_jwt = false
 
 # The link preview cards (NEWLOOK-13b): the database calls it with the worker key, not a user's
-# session. Its fonts and the emblem ship with it as static files.
-# enabled = false: Supabase's GitHub integration bundles functions on Supabase's side, where the
-# upload limit is 5 MB, and this function (with @vercel/og's renderer and the fonts) is larger, so
-# deploying it from main failed with "413 request entity too large" at the switch-over
-# (12 Dec 2026). Skipping it keeps main's deploy green; shared links show the plain preview
-# picture until it is deployed by hand: set enabled = true in a local copy and run
-# `npx supabase functions deploy link-cards --use-docker` (local bundling allows 20 MB), then add
-# the secrets and Vault entries listed in its README. Follow-up: shrink the bundle under 5 MB.
+# session. Its fonts, the emblem and the drawing library's two wasm files ship with it as static
+# files. Supabase's GitHub integration bundles functions on Supabase's side, where the upload limit
+# is 5 MB: with npm:@vercel/og the function was larger and the deploy failed with "413 request
+# entity too large" (12 Dec 2026), so it now draws with the small vendor/ bundle (about 2.4 MB in
+# all, LINKCARDS-DEPLOY). Keep it under 5 MB: supabase/functions/link-cards/drawing.test.ts checks.
 [functions.link-cards]
-enabled = false
+enabled = true
 verify_jwt = false
-static_files = ["./functions/link-cards/fonts/*.woff", "./functions/link-cards/brand/*.svg"]
+static_files = [
+  "./functions/link-cards/fonts/*.woff",
+  "./functions/link-cards/brand/*.svg",
+  "./functions/link-cards/vendor/*.wasm",
+]
 
 # Proof of age's upload addresses for a parent or guardian (DIDIT-1b): they have no account, so
 # the link's token in the request is the check, not a user's session.

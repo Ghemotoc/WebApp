@@ -3,8 +3,11 @@
 The Edge Function that draws the link preview cards (NEWLOOK-13b; boards P02 to P04 and P07;
 Robert, 11 Dec 2026: "Supabase, on each change").
 
-- `index.ts`: Deno wiring only: the drawing library (satori through `npm:@vercel/og`), the fonts,
-  the cat and the secrets.
+- `index.ts`: Deno wiring only: the drawing library, the fonts, the cat and the secrets.
+- `vendor/`: the drawing library, small enough for Supabase's 5 MB upload (LINKCARDS-DEPLOY):
+  `drawing.js` (satori draws a card's tree as SVG, resvg turns it into a PNG) and its two wasm
+  files, made by `scripts/link-cards/build-drawing-bundle.sh`; never edit them by hand
+  (`vendor/README.md`). It replaced `npm:@vercel/og`, whose packages took the function over 5 MB.
 - `worker.ts`: what a run does: claim the due cards, draw, check, upload, save, delete unused and
   withdrawn files. Tested by `worker.test.ts` with a fake drawing and a fake fetch.
 - `drawings.ts` (story, classic, writer), `more-drawings.ts` (chapter, public space, thread,
