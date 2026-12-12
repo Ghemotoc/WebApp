@@ -336,7 +336,26 @@
         "textPlaceholder": "Start writing here. Nothing is saved until you join.",
         "words_one": "{{count}} word",
         "words_few": "{{count}} words",
-        "words_other": "{{count}} words"
+        "words_other": "{{count}} words",
+        "toolbarLabel": "Formatting",
+        "more": "More formatting",
+        "tools": {
+          "bold": "Bold",
+          "italic": "Italic",
+          "heading": "Heading",
+          "quote": "Quote",
+          "list": "List",
+          "sceneBreak": "Scene break",
+          "picture": "Picture",
+          "link": "Link",
+          "undo": "Undo"
+        },
+        "pictureNote": "Pictures need an account, because every picture is checked before anyone sees it.",
+        "pictureJoin": "Join free to add pictures",
+        "linkLabel": "Link address",
+        "linkAdd": "Add link",
+        "linkCancel": "Cancel",
+        "linkProblem": "Type a web address, such as example.org."
       }
     },
     "allGenres": "Every genre",

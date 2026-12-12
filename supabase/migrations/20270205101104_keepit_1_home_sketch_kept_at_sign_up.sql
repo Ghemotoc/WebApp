@@ -54,7 +54,7 @@ create table public.kept_sketches (
 
 comment on table public.kept_sketches is 'kind: user_content; reportable: story
 What a visitor typed in the home page''s small editor before joining, kept with the new account until it becomes a chapter or the member deletes it (KEEPIT-1; Robert, 12 Dec 2026). Only the member reads it; nobody else ever sees it.';
-comment on column public.kept_sketches.body is 'The sketch as chapter text (the Markdown subset of rule 8), made from plain typing by src/lib/keptSketch.ts and checked with check_chapter_text().';
+comment on column public.kept_sketches.body is 'The sketch as chapter text (the Markdown subset of rule 8), made by the home page''s editor (src/features/website/lib/sketchEditor.ts, src/lib/keptSketch.ts) and checked with check_chapter_text().';
 comment on column public.kept_sketches.layout is 'The layout picked in the home page''s editor: prose, poem or play, as chapters.layout.';
 
 alter table public.kept_sketches enable row level security;

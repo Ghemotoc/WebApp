@@ -61,7 +61,18 @@ async function keepSketchFromHome(page: Page) {
   await page.goto('/');
   await page.getByRole('radio', { name: 'Poem', exact: true }).check();
   await page.getByRole('textbox', { name: 'Chapter title' }).fill(sketchTitle);
-  await page.getByRole('textbox', { name: 'Story text' }).fill(sketchLines.join('\n'));
+  // The story field is the small TipTap editor: one line, Enter, then the second line in
+  // italics with the Italic button, so the kept draft must carry the formatting.
+  const storyField = page.getByRole('textbox', { name: 'Story text' });
+  await storyField.click();
+  await page.keyboard.type(sketchLines[0]);
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Italic', exact: true }).click();
+  await page.keyboard.type(sketchLines[1]);
+  await expect(page.getByRole('button', { name: 'Italic', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
   await page.getByRole('link', { name: 'Keep it: join free' }).click();
   await expect(page).toHaveURL(/\/sign-up/);
 }
@@ -106,6 +117,13 @@ test('a sketch kept on the home page is a draft in the new account on another de
          join auth.users on users.id = kept_sketches.user_id where users.email = '${address}'`,
       ),
     ).toBe(`${sketchTitle} | poem`);
+    // The formatting came along: the second line is stored in italics.
+    expect(
+      runSql(
+        `select body from public.kept_sketches
+         join auth.users on users.id = kept_sketches.user_id where users.email = '${address}'`,
+      ),
+    ).toContain(`*${sketchLines[1]}*`);
     expect(
       runSql(
         `select (raw_user_meta_data ? 'sketch')::text from auth.users where email = '${address}'`,

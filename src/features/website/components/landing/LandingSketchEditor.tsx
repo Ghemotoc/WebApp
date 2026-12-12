@@ -1,0 +1,104 @@
+/**
+ * LandingSketchEditor: the story field of the home page's try-it editor, a small TipTap editor
+ * with the chapter editor's formatting (Robert, 12 Dec 2026: the try-it editor gets every tool
+ * on the canvas, board A02). It is loaded only when the Write band draws, so the home page's
+ * first load stays the same size (scripts/check-bundle-size.ts).
+ *
+ * It tells the screen around it what it needs on every change: the editor itself (for the
+ * toolbar), the word count, the pressed tools and whether it is empty (for the prompt).
+ * Who uses it: LandingWriteSketch (lazy). What it calls: TipTap, sketchExtensions,
+ * activeSketchTools, cleanPastedHtml and countSketchWords.
+ */
+import type { Editor } from '@tiptap/core';
+import { EditorContent, useEditor } from '@tiptap/react';
+import { useEffect, type CSSProperties } from 'react';
+
+import { cleanPastedHtml } from '@/features/writing/lib/pasteCleaning';
+
+import { activeSketchTools, sketchExtensions, type SketchTool } from '../../lib/sketchEditor';
+import { countSketchWords } from '../../lib/sketchWords';
+
+/** What the editor reports after each change. */
+export interface SketchSnapshot {
+  words: number;
+  pressed: SketchTool[];
+  isEmpty: boolean;
+}
+
+/** What the editor needs from the screen. */
+export interface LandingSketchEditorProps {
+  /** The field's name for screen readers ("Story text"). */
+  label: string;
+  /** The prompt shown while the field is empty, which follows the layout. */
+  placeholder: string;
+  /** The layout, as data-layout for the styles. */
+  layout: string;
+  /** The text size picked with Aa, or undefined for the reading size. */
+  sizeStyle: CSSProperties | undefined;
+  onReady: (editor: Editor) => void;
+  onChange: (snapshot: SketchSnapshot) => void;
+}
+
+/**
+ * What the screen needs to know now.
+ *
+ * @param editor - the editor
+ * @returns the snapshot
+ */
+function snapshotOf(editor: Editor): SketchSnapshot {
+  return {
+    words: countSketchWords(editor.getText({ blockSeparator: ' ' })),
+    pressed: activeSketchTools(editor),
+    isEmpty: editor.isEmpty,
+  };
+}
+
+/**
+ * Renders the story field.
+ *
+ * @param props - see LandingSketchEditorProps
+ * @returns the field
+ */
+export function LandingSketchEditor(props: LandingSketchEditorProps) {
+  const { label, placeholder, layout, sizeStyle, onReady, onChange } = props;
+  const editor = useEditor({
+    extensions: sketchExtensions(),
+    content: '',
+    editorProps: {
+      attributes: {
+        id: 'landing-sketch-text',
+        'aria-label': label,
+        'aria-multiline': 'true',
+        role: 'textbox',
+        class: 'min-h-[204px] outline-none',
+      },
+      // Text pasted from Word, Google Docs or a web page keeps only the allowed formatting.
+      transformPastedHTML: (html) => cleanPastedHtml(html),
+    },
+    // Every keystroke and every caret move updates the word count and the pressed tools.
+    onTransaction: ({ editor: changed }) => onChange(snapshotOf(changed)),
+  });
+  // Step 1: hand the editor to the toolbar once it exists.
+  useEffect(() => {
+    if (editor !== null) onReady(editor);
+  }, [editor, onReady]);
+  // Step 2: the field, with its prompt drawn behind it while it is empty.
+  const isEmpty = editor?.isEmpty ?? true;
+  return (
+    <div
+      className="tmc-chapter-text tmc-chapter-text--editor relative"
+      data-layout={layout}
+      style={sizeStyle}
+    >
+      {isEmpty ? (
+        <p
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 m-0 text-ink-muted"
+        >
+          {placeholder}
+        </p>
+      ) : null}
+      <EditorContent editor={editor} />
+    </div>
+  );
+}
