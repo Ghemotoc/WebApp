@@ -16121,9 +16121,11 @@ begin
      or decision not in ('agree', 'refuse', 'withdraw') then
     return jsonb_build_object('outcome', 'already_answered', 'status', request.status);
   end if;
-  -- Step 3: who to write to, read before a refusal erases the writer's address.
+  -- Step 3: who to write to, read before a refusal erases the writer's address; "name" is the
+  -- pen name or @username (PARENTNAME-1).
   select jsonb_build_object('outcome', 'ok', 'decision', decision, 'writer_email', users.email,
       'writer_language', coalesce(profiles.locale, 'ro'), 'handle', profiles.handle,
+      'name', coalesce(nullif(btrim(profiles.pen_name), ''), '@' || profiles.handle),
       'parent_email', request.parent_email, 'parent_language', request.language,
       'allow_spotlight', wants_spotlight)
     into answer
@@ -16302,8 +16304,10 @@ begin
     update public.parental_consents set spotlight_withdrawn_at = now() where id = consent.id;
     perform public.notify(consent.user_id, 'spotlight_consent_withdrawn', null, '{}'::jsonb);
   end if;
+  -- Step 4: what the confirmation email needs; "name" is the pen name or @username.
   return jsonb_build_object('outcome', 'ok', 'decision', decision, 'parent_email', consent.parent_email,
-    'language', consent.language, 'handle', (select handle from public.profiles where id = consent.user_id));
+    'language', consent.language, 'handle', (select handle from public.profiles where id = consent.user_id),
+    'name', public.called_name(consent.user_id));
 end;
 $$;
 
@@ -17512,9 +17516,11 @@ begin
   update public.parental_consents set status = 'replaced' where id = waiting.id;
   insert into public.parental_consents (user_id, parent_email, language, token_hash)
   values (me, wanted_email, begin_parental_consent.language, lower(begin_parental_consent.token_hash));
+  -- Step 5: what the email needs; "name" is the pen name or @username (PARENTNAME-1).
   return jsonb_build_object(
     'outcome', 'ok',
     'handle', (select handle from public.profiles where id = me),
+    'name', public.called_name(me),
     'deadline', public.parental_consent_deadline(me));
 end;
 $$;
@@ -17555,8 +17561,10 @@ begin
   update public.parental_consents
   set spotlight_token_hash = lower(begin_spotlight_request.token_hash), spotlight_requested_at = now()
   where id = consent.id;
+  -- Step 5: what the email needs; "name" is the pen name or @username (PARENTNAME-1).
   return jsonb_build_object('outcome', 'ok', 'parent_email', consent.parent_email,
-    'language', consent.language, 'handle', (select handle from public.profiles where id = me));
+    'language', consent.language, 'handle', (select handle from public.profiles where id = me),
+    'name', public.called_name(me));
 end;
 $$;
 
@@ -18693,6 +18701,22 @@ ALTER FUNCTION "public"."call_log_time_of"("raw_time" "text") OWNER TO "postgres
 
 
 COMMENT ON FUNCTION "public"."call_log_time_of"("raw_time" "text") IS 'The browser''s time for a call when it is within the last day and not in the future, otherwise now (LOGS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."called_name"("person_id" "uuid") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(nullif(btrim(profiles.pen_name), ''), '@' || profiles.handle)
+  from public.profiles where profiles.id = person_id;
+$$;
+
+
+ALTER FUNCTION "public"."called_name"("person_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."called_name"("person_id" "uuid") IS 'Internal: the pen name, or @username without one; never a real name (Robert, 11 Dec 2026; PARENTNAME-1).';
 
 
 
@@ -27266,6 +27290,7 @@ CREATE OR REPLACE FUNCTION "public"."data_request_parent_email"("request" "publi
     'parent_email', consent.parent_email,
     'language', consent.language,
     'handle', (select profiles.handle from public.profiles where profiles.id = request.user_id),
+    'name', public.called_name(request.user_id),
     'reference', request.reference,
     'request_type', request.request_type);
 $$;
@@ -27310,9 +27335,11 @@ begin
   if request.id is null or (hash = request.parent_check_token_hash and request.state = 'closed') then
     return jsonb_build_object('outcome', 'gone');
   end if;
+  -- "name" is the pen name or @username (PARENTNAME-1).
   base := jsonb_build_object('outcome', 'ok',
     'language', coalesce((public.data_request_parent_consent(request.user_id)).language, 'ro'),
     'handle', (select profiles.handle from public.profiles where profiles.id = request.user_id),
+    'name', public.called_name(request.user_id),
     'reference', request.reference);
   -- Step 2: the check link asks "did you ask for this?"; the copy link offers the files.
   if hash = request.parent_check_token_hash then
@@ -44693,13 +44720,14 @@ begin
   if request.id is null or request.status = 'replaced' or writer.id is null then
     return jsonb_build_object('outcome', 'gone');
   end if;
-  -- Step 2: what the parent needs to decide (board 2.4).
+  -- Step 2: what the parent needs to decide (board H12); "name" is the pen name or @username.
   return jsonb_build_object(
     'outcome', 'ok',
     'status', request.status,
     'language', request.language,
     'writer_email', (select email from auth.users where id = writer.id),
     'handle', writer.handle,
+    'name', coalesce(nullif(btrim(writer.pen_name), ''), '@' || writer.handle),
     'birth_year', writer.birth_year,
     'age_check_passed', writer.age_check_result in ('13_or_over', '18_or_over'),
     'deadline', public.parental_consent_deadline(writer.id),
@@ -44732,7 +44760,9 @@ begin
   if consent.id is null or writer_handle is null then
     return jsonb_build_object('outcome', 'gone');
   end if;
-  return jsonb_build_object('outcome', 'ok', 'handle', writer_handle, 'language', consent.language,
+  -- "name" is the pen name or @username (PARENTNAME-1).
+  return jsonb_build_object('outcome', 'ok', 'handle', writer_handle,
+    'name', public.called_name(consent.user_id), 'language', consent.language,
     'is_agreed', consent.spotlight_agreed_at is not null and consent.spotlight_withdrawn_at is null);
 end;
 $$;
@@ -86923,6 +86953,10 @@ REVOKE ALL ON FUNCTION "public"."call_log_room_left"("caller_id" "uuid") FROM PU
 
 
 REVOKE ALL ON FUNCTION "public"."call_log_time_of"("raw_time" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."called_name"("person_id" "uuid") FROM PUBLIC;
 
 
 

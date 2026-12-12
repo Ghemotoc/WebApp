@@ -85,7 +85,7 @@ select throws_ok($$ select pg_temp.ask((select id from test_requests where name 
 select throws_ok($$ select pg_temp.ask((select id from test_requests where name = 'waiting_kid'), 'ask-token-z') $$,
   '23514', 'No parent or guardian agreed for this account.', 'without an agreed parent nobody is written to');
 select is((select pg_temp.ask(id, 'ask-token-0') - 'reference' from test_requests where name = 'kid'),
-  '{"parent_email": "parent.kid14ok@example.com", "language": "ro", "handle": "kid_14_ok", "request_type": "copy"}'::jsonb,
+  '{"parent_email": "parent.kid14ok@example.com", "language": "ro", "handle": "kid_14_ok", "name": "@kid_14_ok", "request_type": "copy"}'::jsonb,
   'the server gets the parent''s address from the consent, never from the request');
 -- Asking again replaces the link.
 select lives_ok($$ select pg_temp.ask((select id from test_requests where name = 'kid'), 'ask-token-1') $$,

@@ -14889,6 +14889,7 @@ export type Database = {
       call_log_outcome_of: { Args: { status_code: number }; Returns: string };
       call_log_room_left: { Args: { caller_id: string }; Returns: number };
       call_log_time_of: { Args: { raw_time: string }; Returns: string };
+      called_name: { Args: { person_id: string }; Returns: string };
       caller_profile_for_teacher_check: {
         Args: Record<PropertyKey, never>;
         Returns: {
