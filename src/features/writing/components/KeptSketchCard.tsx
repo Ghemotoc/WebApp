@@ -24,6 +24,7 @@ import { Notice } from '@/components/ui/Notice';
 
 import type { KeptSketchSummary } from '../api/keptSketch';
 import { useKeptSketch } from '../hooks/useKeptSketch';
+import { readableOpening } from '../lib/readableOpening';
 
 /** The address of the New story form that turns the sketch into chapter 1. */
 export const newStoryFromSketchPath = '/write/new?from=sketch';
@@ -121,8 +122,9 @@ function SketchFacts({ sketch }: { sketch: KeptSketchSummary }) {
       />
       {sketch.opening !== '' && (
         // The writing itself, not only a count (canvas V65): Literata 17/28 on the inner box.
-        <blockquote className="m-0 rounded-field border border-border bg-surface-inner px-4 py-3 font-story type-long break-words text-story-ink">
-          {sketch.opening}
+        // A poem's lines keep their breaks (whitespace-pre-line).
+        <blockquote className="m-0 rounded-field border border-border bg-surface-inner px-4 py-3 font-story type-long break-words whitespace-pre-line text-story-ink">
+          {readableOpening(sketch.opening)}
         </blockquote>
       )}
     </div>
