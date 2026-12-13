@@ -69,8 +69,11 @@ import { gzipSync } from 'node:zlib';
  * 284 and 358; trimming the bundled Romanian text is still the next step.
  * 13 Dec 2026 (LINKCARDS-FIT): SKETCH-TOOLS, the phone top bar, PLANS-1 (the offer banner in the
  * shell), link cards V88 and SOCIAL-3 landed on main within the hour and left the reader at 359,
- * so main itself failed this check. The reader budget goes to 359 so main is green again;
- * trimming the bundled Romanian text is still the next step.
+ * so main itself failed this check, and the reader's raw script (e2e/reader-performance.spec.ts)
+ * reached 1,320.7 KB. The home sketch's texts (about 1.3 KB of Romanian) move out of common into
+ * their own namespace (src/features/website/registerSketchTranslations.ts), which brings the raw
+ * script back under 1,320; the reader budget here goes to 359 so main is green again either way.
+ * Trimming the bundled Romanian text is still the next step.
  */
 export const budgetsInKilobytes = { firstLoad: 284, chapterReader: 359 };
 

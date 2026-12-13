@@ -332,47 +332,7 @@
       "guessButton": "Din ce poveste e?",
       "guessHeading": "Din ce poveste e?",
       "guessRight": "Corect: este <b>{{title}}</b> de {{author}}.",
-      "guessWrong": "Nu aceasta. Este <b>{{title}}</b> de {{author}}.",
-      "sketch": {
-        "prose": "Proză",
-        "poem": "Poezie",
-        "play": "Piesă",
-        "layoutLabel": "Așezare",
-        "poemPlaceholder": "Scrie un vers, apoi apasă Enter pentru următorul. Nimic nu se salvează până nu te înscrii.",
-        "playPlaceholder": "MARA: numele personajului, apoi ce spune. Nimic nu se salvează până nu te înscrii.",
-        "textSize": "Mărimea textului: {{size}}",
-        "sizes": {
-          "small": "Mică",
-          "medium": "Medie",
-          "large": "Mare"
-        },
-        "titleLabel": "Titlul capitolului",
-        "titlePlaceholder": "Titlul capitolului",
-        "textLabel": "Textul poveștii",
-        "textPlaceholder": "Începe să scrii aici. Nimic nu se salvează până nu te înscrii.",
-        "words_one": "{{count}} cuvânt",
-        "words_few": "{{count}} cuvinte",
-        "words_other": "{{count}} de cuvinte",
-        "toolbarLabel": "Formatare",
-        "more": "Mai multă formatare",
-        "tools": {
-          "bold": "Aldin",
-          "italic": "Cursiv",
-          "heading": "Titlu de secțiune",
-          "quote": "Citat",
-          "list": "Listă",
-          "sceneBreak": "Pauză de scenă",
-          "picture": "Imagine",
-          "link": "Link",
-          "undo": "Anulează"
-        },
-        "pictureNote": "Imaginile cer un cont, pentru că fiecare imagine e verificată înainte să o vadă cineva.",
-        "pictureJoin": "Înscrie-te gratuit ca să adaugi imagini",
-        "linkLabel": "Adresa linkului",
-        "linkAdd": "Adaugă linkul",
-        "linkCancel": "Renunță",
-        "linkProblem": "Scrie o adresă web, de exemplu example.org."
-      }
+      "guessWrong": "Nu aceasta. Este <b>{{title}}</b> de {{author}}."
     },
     "allGenres": "Orice gen",
     "genreChips": "Arată poveștile populare pe genuri",

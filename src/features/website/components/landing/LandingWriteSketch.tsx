@@ -22,7 +22,6 @@
  */
 import type { Editor } from '@tiptap/core';
 import { lazy, Suspense, useCallback, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
@@ -41,6 +40,7 @@ import {
   type SketchTool,
 } from '../../lib/sketchEditor';
 
+import { useSketchTranslation } from '../../registerSketchTranslations';
 import type { SketchSnapshot } from './LandingSketchEditor';
 import { SketchLinkRow, SketchPictureRow } from './LandingSketchRows';
 import { LandingSketchToolbar } from './LandingSketchToolbar';
@@ -124,11 +124,11 @@ function SketchFooter({
   button: string;
   onJoin: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t } = useSketchTranslation();
   return (
     <div className="flex flex-wrap items-center gap-3 border-t border-hairline bg-paper px-4 py-3 lg:pl-8">
       <p className="m-0 flex-1 type-meta text-ink-muted" aria-live="polite">
-        {t('website.landing.sketch.words', { count: words })}
+        {t('words', { count: words })}
       </p>
       <Link to="/sign-up" onClick={onJoin} className={buttonClassName()}>
         {button}
@@ -144,7 +144,7 @@ function SketchFooter({
  * @returns the editor
  */
 export function LandingWriteSketch({ button }: { button: string }) {
-  const { t } = useTranslation();
+  const { t } = useSketchTranslation();
   const [title, setTitle] = useState('');
   const [kind, setKind] = useState<SketchKind>('prose');
   const [size, setSize] = useState<SketchSize>('medium');
@@ -176,19 +176,19 @@ export function LandingWriteSketch({ button }: { button: string }) {
       {sketch.openRow === 'picture' ? <SketchPictureRow onJoin={keepIt} /> : null}
       <div className="flex flex-col gap-3 px-6 py-6 lg:px-8">
         <label htmlFor="landing-sketch-title" className="sr-only">
-          {t('website.landing.sketch.titleLabel')}
+          {t('titleLabel')}
         </label>
         <input
           id="landing-sketch-title"
           value={title}
           maxLength={SKETCH_TITLE_LIMIT}
           onChange={(event) => setTitle(event.target.value)}
-          placeholder={t('website.landing.sketch.titlePlaceholder')}
+          placeholder={t('titlePlaceholder')}
           className="w-full border-0 bg-transparent p-0 font-story type-h2 text-ink-heading placeholder:text-ink-muted"
         />
         <Suspense fallback={<LoadingField prompt={prompt} />}>
           <LandingSketchEditor
-            label={t('website.landing.sketch.textLabel')}
+            label={t('textLabel')}
             placeholder={prompt}
             layout={kind}
             sizeStyle={sketchSizeStyles[size]}

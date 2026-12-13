@@ -7,11 +7,12 @@
  * Who uses it: LandingWriteSketch. What it calls: nothing but the router's Link.
  */
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { FieldProblem } from '@/components/ui/FieldProblem';
+
+import { useSketchTranslation } from '../../registerSketchTranslations';
 
 /** A row's frame: the box colour, under the bar. */
 const rowClassName =
@@ -31,7 +32,7 @@ export function SketchLinkRow({
   onAdd: (address: string) => boolean;
   onClose: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t } = useSketchTranslation();
   const fieldId = useId();
   const problemId = useId();
   const [address, setAddress] = useState('');
@@ -48,7 +49,7 @@ export function SketchLinkRow({
   return (
     <form className={rowClassName} onSubmit={submit}>
       <label htmlFor={fieldId} className="type-label text-ink-heading">
-        {t('website.landing.sketch.linkLabel')}
+        {t('linkLabel')}
       </label>
       <input
         id={fieldId}
@@ -62,14 +63,14 @@ export function SketchLinkRow({
         className="min-h-11 min-w-0 flex-1 rounded-field border border-control-border bg-paper px-3"
       />
       <button type="submit" className={buttonClassName({ variant: 'secondary', size: 'small' })}>
-        {t('website.landing.sketch.linkAdd')}
+        {t('linkAdd')}
       </button>
       <button type="button" onClick={onClose} className={buttonClassName({ variant: 'text' })}>
-        {t('website.landing.sketch.linkCancel')}
+        {t('linkCancel')}
       </button>
       <div className="w-full">
         <FieldProblem id={problemId} isShown={hasProblem}>
-          {t('website.landing.sketch.linkProblem')}
+          {t('linkProblem')}
         </FieldProblem>
       </div>
     </form>
@@ -83,12 +84,12 @@ export function SketchLinkRow({
  * @returns the row
  */
 export function SketchPictureRow({ onJoin }: { onJoin: () => void }) {
-  const { t } = useTranslation();
+  const { t } = useSketchTranslation();
   return (
     <div className={rowClassName} role="status">
-      <p className="m-0 flex-1 text-ink">{t('website.landing.sketch.pictureNote')}</p>
+      <p className="m-0 flex-1 text-ink">{t('pictureNote')}</p>
       <Link to="/sign-up" onClick={onJoin} className="font-semibold text-link">
-        {t('website.landing.sketch.pictureJoin')}
+        {t('pictureJoin')}
       </Link>
     </div>
   );
