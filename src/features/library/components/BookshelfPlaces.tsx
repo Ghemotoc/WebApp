@@ -1,7 +1,7 @@
 /**
  * BookshelfPlaces: the pieces a bookshelf's places are drawn with (bundle CALM-4; redrawn for the
  * website new look in NEWLOOK-6): one book (its cover as a link to the story, BookshelfBook) and
- * the 2 px reading thread under it (ReadingThread). The free places are EmptyPlace.
+ * the 2 px reading thread under it (ReadingThread). The band's last place is AddStoryPlace.
  * Each book is one link named by every word drawn on its cover: the title and the writer
  * (canvas V92). Nothing is written under the cover but the reading thread.
  * Who uses it: BookshelfBand (the Library's coloured bands) and BookshelfBooks (a bookshelf's own

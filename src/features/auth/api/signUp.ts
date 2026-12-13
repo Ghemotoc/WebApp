@@ -15,6 +15,7 @@
  */
 import type { AgeRule } from '@/lib/age-rules';
 import { isoDay, readBirthDate, romanianDay } from '@/lib/birthDate';
+import { forgetKeptSketch, readKeptSketch } from '@/lib/keptSketch';
 import type { AppSupabaseClient } from '@/lib/supabase';
 import type { SignUpAnswers } from '@/schemas/signUp';
 
@@ -178,8 +179,10 @@ export async function signUp(
   // Step 1b: a staff address signs in on the staff site instead (S1-E2-07c; Robert, 1 Dec 2026).
   // The sign-up trigger refuses it anyway; asking first lets the form say why.
   if (await isStaffEmail(client, answers.email)) throw new SignUpError('staff_email');
-  // Step 2: the data the sign-up trigger checks.
-  const data = signUpData(answers, context);
+  // Step 2: the data the sign-up trigger checks, plus the sketch kept from the home page's small
+  // editor, if any (KEEPIT-1). The database keeps it with the account as soon as the account
+  // exists and takes it out of the sign-up data, so it works on any device after this.
+  const data = { ...signUpData(answers, context), sketch: readKeptSketch() };
   // Step 3: a password, or a link emailed each time.
   const { error } =
     answers.method === 'password'
@@ -193,6 +196,8 @@ export async function signUp(
           options: { data, shouldCreateUser: true },
         });
   if (error !== null) throw new SignUpError(signUpFailureFromCode(error.code));
+  // Step 4: the account holds the sketch now, so this browser forgets it.
+  forgetKeptSketch();
 }
 
 /**

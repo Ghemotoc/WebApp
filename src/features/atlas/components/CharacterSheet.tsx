@@ -152,7 +152,7 @@ function SheetGroups({ slug, cast, character, saveChange }: CharacterSheetProps)
         fields={cast.fields}
         saveValue={saveDetail}
       />
-      <AddDetailGroupForm slug={slug} groupCount={ownDetailGroups(cast.fields).length} />
+      <AddDetailGroupForm slug={slug} />
     </>
   );
 }

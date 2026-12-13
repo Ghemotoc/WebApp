@@ -41,3 +41,26 @@ export async function inboxCount(page: Page): Promise<number> {
   // Step 2: "9+" counts as 10, more than any single figure.
   return match[2] === '+' ? 10 : Number(match[1]);
 }
+
+/**
+ * The Inbox count once it has stopped changing: the chats' count and the notes' count arrive
+ * separately, so a count read the moment the button first shows a number can still grow (the
+ * messages spec read 1 and then saw 4). Reads the count until two reads half a second apart
+ * agree, for at most 10 seconds.
+ *
+ * @param page - a signed-in page
+ * @returns the settled count in the button's name
+ * Errors: throws when the count is still changing after 10 seconds.
+ */
+export async function settledInboxCount(page: Page): Promise<number> {
+  let previous = await inboxCount(page);
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    // Step 1: wait half a second and read again.
+    await page.waitForTimeout(500);
+    const current = await inboxCount(page);
+    // Step 2: two equal reads in a row means both counts have arrived.
+    if (current === previous) return current;
+    previous = current;
+  }
+  throw new Error('The Inbox count was still changing after 10 seconds.');
+}

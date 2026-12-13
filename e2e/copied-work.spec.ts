@@ -89,7 +89,14 @@ test.describe('copied-work reports (S1-E10-08)', () => {
     const heading = page.getByRole('heading', { level: 1, name: storyTitle });
     await expect(heading).toBeVisible();
     // Select the title on the page, the way a reader drags across text, then press Report.
-    await heading.selectText();
+    // The story page can draw its heading once more as its data settles (the old element then
+    // leaves the page), so the selection is retried until the title is really selected.
+    await expect(async () => {
+      await heading.selectText({ timeout: 2_000 });
+      expect(await page.evaluate(() => window.getSelection()?.toString() ?? '')).toContain(
+        storyTitle,
+      );
+    }).toPass({ timeout: 15_000 });
     await page.getByRole('button', { name: 'Report this story' }).click();
 
     const dialog = page.getByRole('dialog', { name: 'Report this story' });

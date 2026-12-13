@@ -1525,6 +1525,7 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('home_comment_picks', 'delete', 1, null),
     ('identity_link_requests', 'delete', 1, null),
     ('invites', 'kept', 0, 'invites staff made; purged 90 days after they expire (docs/retention.md)'),
+    ('kept_sketches', 'delete', 1, null),
     ('landing_page_reminders', 'delete', 1, null),
     ('learning_path_progress', 'delete', 1, null),
     ('library_entries', 'delete', 1, null),
@@ -7093,19 +7094,22 @@ CREATE OR REPLACE FUNCTION "public"."admin_join_prompt_promotions"() RETURNS "js
     SET "search_path" TO ''
     AS $$
 begin
+  -- Step 1: website staff only (decided 17 Oct 2026, 19:19: website copy is admin-only).
   if not public.staff_may('website_cms', 'view') then
     raise exception 'Only staff with the website area can see the join prompt.' using errcode = 'insufficient_privilege';
   end if;
+  -- Step 2: every line, with whether it shows now.
   return coalesce((
     select jsonb_agg(jsonb_build_object(
              'id', promotions.id,
+             'placement', promotions.placement,
              'language_code', promotions.language_code,
              'words', promotions.words,
              'shows_from', promotions.shows_from,
              'ends_at', promotions.ends_at,
              'is_live', promotions.shows_from <= now()
                         and (promotions.ends_at is null or promotions.ends_at > now()))
-           order by promotions.language_code, promotions.shows_from desc)
+           order by promotions.placement, promotions.language_code, promotions.shows_from desc)
     from public.join_prompt_promotions as promotions), '[]'::jsonb);
 end;
 $$;
@@ -7114,7 +7118,7 @@ $$;
 ALTER FUNCTION "public"."admin_join_prompt_promotions"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_join_prompt_promotions"() IS 'Staff with the website area: every promotion line of the join prompt, live or not (board A19).';
+COMMENT ON FUNCTION "public"."admin_join_prompt_promotions"() IS 'Staff with the website area: every promotion line of the join prompt and the offer banner, live or not (boards A19 and A10c).';
 
 
 
@@ -11260,7 +11264,7 @@ COMMENT ON FUNCTION "public"."admin_save_interface_text"("text_key" "text", "loc
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid" DEFAULT NULL::"uuid", "new_shows_from" timestamp with time zone DEFAULT NULL::timestamp with time zone, "new_ends_at" timestamp with time zone DEFAULT NULL::timestamp with time zone) RETURNS "uuid"
+CREATE OR REPLACE FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid" DEFAULT NULL::"uuid", "new_shows_from" timestamp with time zone DEFAULT NULL::timestamp with time zone, "new_ends_at" timestamp with time zone DEFAULT NULL::timestamp with time zone, "new_placement" "text" DEFAULT NULL::"text") RETURNS "uuid"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -11272,15 +11276,16 @@ begin
   if not public.staff_may('website_cms', 'act') then
     raise exception 'Only staff with the website area can change the join prompt.' using errcode = 'insufficient_privilege';
   end if;
-  -- Step 2: only an interface language a visitor can read the dialog in.
+  -- Step 2: only an interface language a visitor can read the line in.
   if not exists (select 1 from public.languages
                  where languages.code = wanted_language and languages.is_interface) then
     raise exception 'Pick a language the website is shown in.' using errcode = 'check_violation';
   end if;
   -- Step 3: a new line, or the change of one that is there.
   if promotion_id is null then
-    insert into public.join_prompt_promotions (language_code, words, shows_from, ends_at)
-    values (wanted_language, btrim(new_words), coalesce(new_shows_from, now()), new_ends_at)
+    insert into public.join_prompt_promotions (language_code, words, shows_from, ends_at, placement)
+    values (wanted_language, btrim(new_words), coalesce(new_shows_from, now()), new_ends_at,
+            coalesce(new_placement, 'join_prompt'))
     returning id into saved_id;
   else
     select to_jsonb(promotions) into before_values
@@ -11290,7 +11295,8 @@ begin
     end if;
     update public.join_prompt_promotions
     set language_code = wanted_language, words = btrim(new_words),
-        shows_from = coalesce(new_shows_from, now()), ends_at = new_ends_at
+        shows_from = coalesce(new_shows_from, now()), ends_at = new_ends_at,
+        placement = coalesce(new_placement, join_prompt_promotions.placement)
     where join_prompt_promotions.id = promotion_id
     returning id into saved_id;
   end if;
@@ -11303,10 +11309,10 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone) OWNER TO "postgres";
+ALTER FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone, "new_placement" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone) IS 'Staff with the website area: writes or changes a promotion line of the join prompt, in the audit log (board A19).';
+COMMENT ON FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone, "new_placement" "text") IS 'Staff with the website area: writes or changes a promotion line of the join prompt or the offer banner, in the audit log (boards A19 and A10c).';
 
 
 
@@ -18790,7 +18796,8 @@ CREATE OR REPLACE FUNCTION "public"."can_use_premium"("feature" "text") RETURNS 
 begin
   -- Step 1: only the features on the fixed list.
   if feature is null
-     or feature not in ('atlas_series', 'atlas_pdf', 'story_stats_deep', 'atlas_unlimited') then
+     or feature not in ('atlas_series', 'atlas_pdf', 'story_stats_deep', 'atlas_unlimited',
+                        'library_unlimited') then
     raise exception 'Unknown premium feature.' using errcode = 'invalid_parameter_value';
   end if;
   -- Step 2: a signed-out visitor never uses a premium feature.
@@ -18807,7 +18814,7 @@ $$;
 ALTER FUNCTION "public"."can_use_premium"("feature" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."can_use_premium"("feature" "text") IS 'May the signed-in account use this premium feature (atlas_series, atlas_pdf, story_stats_deep, atlas_unlimited)? True for everyone while premium_open_to_all is on (PREMIUM-1).';
+COMMENT ON FUNCTION "public"."can_use_premium"("feature" "text") IS 'May the signed-in account use this premium feature (atlas_series, atlas_pdf, story_stats_deep, atlas_unlimited, library_unlimited)? True for everyone while premium_open_to_all is on (PREMIUM-1; library_unlimited V86).';
 
 
 
@@ -26578,11 +26585,14 @@ begin
     raise exception 'You already have a list with that name.'
       using errcode = 'check_violation', hint = 'name_taken';
   end if;
-  if (select count(*) from public.reading_lists where user_id = caller_id and deleted_at is null) >= most_lists then
+  -- Step 3: the free plan's limit, only for an account without Premium (V86; board E44).
+  if not public.can_use_premium('library_unlimited')
+     and (select count(*) from public.reading_lists
+          where user_id = caller_id and deleted_at is null) >= most_lists then
     raise exception 'You can have at most % reading lists.', most_lists
       using errcode = 'check_violation', hint = 'too_many_lists';
   end if;
-  -- Step 3: the list, private until its owner says otherwise.
+  -- Step 4: the list, private until its owner says otherwise.
   insert into public.reading_lists (user_id, name) values (caller_id, clean_name)
   returning id into new_id;
   return jsonb_build_object('id', new_id);
@@ -26593,7 +26603,7 @@ $$;
 ALTER FUNCTION "public"."create_reading_list"("list_name" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."create_reading_list"("list_name" "text") IS 'Makes a private, empty reading list for the caller (GAPS-6).';
+COMMENT ON FUNCTION "public"."create_reading_list"("list_name" "text") IS 'Makes a private, empty reading list (bookshelf) for the caller; the free plan''s limit applies only without Premium (GAPS-6; V86).';
 
 
 
@@ -27040,6 +27050,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     ('home_comment_picks', true, null),
     ('identity_link_requests', false, 'a ten-minute step while connecting a way to log in; the ways to log in are in the account part'),
     ('invites', true, null),
+    ('kept_sketches', true, null),
     ('landing_page_reminders', true, null),
     ('learning_path_progress', true, null),
     ('library_entries', true, null),
@@ -28395,6 +28406,24 @@ COMMENT ON FUNCTION "public"."derive_handle_forms"() IS 'Trigger: stores the web
 
 
 
+CREATE OR REPLACE FUNCTION "public"."discard_kept_sketch"() RETURNS boolean
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with gone as (
+    delete from public.kept_sketches where kept_sketches.user_id = (select auth.uid()) returning 1
+  )
+  select exists (select 1 from gone);
+$$;
+
+
+ALTER FUNCTION "public"."discard_kept_sketch"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."discard_kept_sketch"() IS 'Deletes the caller''s kept home page sketch; true when there was one (KEEPIT-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."disconnect_canva"() RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -28539,6 +28568,26 @@ ALTER FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote
 
 
 COMMENT ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote" boolean) IS 'Adds or takes away the caller''s private downvote on a comment they may read; never answers a count (S1-E6-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."drop_sign_up_sketch"() RETURNS "trigger"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+begin
+  if new.raw_user_meta_data ? 'sketch' then
+    new.raw_user_meta_data := new.raw_user_meta_data - 'sketch';
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."drop_sign_up_sketch"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."drop_sign_up_sketch"() IS 'Internal trigger on auth.users: takes the home page sketch out of every later write of the sign-up data, because Supabase Auth writes its own copy back after the insert (KEEPIT-1).';
 
 
 
@@ -34819,19 +34868,7 @@ CREATE OR REPLACE FUNCTION "public"."join_prompt_promotion_now"("wanted_language
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  with chosen_language as (
-    select case
-      when exists (select 1 from public.join_prompt_promotions
-                   where join_prompt_promotions.language_code = wanted_language) then wanted_language
-      else 'en' end as code
-  )
-  select join_prompt_promotions.words
-  from public.join_prompt_promotions, chosen_language
-  where join_prompt_promotions.language_code = chosen_language.code
-    and join_prompt_promotions.shows_from <= now()
-    and (join_prompt_promotions.ends_at is null or join_prompt_promotions.ends_at > now())
-  order by join_prompt_promotions.shows_from desc
-  limit 1;
+  select public.promotion_line_now('join_prompt', wanted_language);
 $$;
 
 
@@ -35286,6 +35323,53 @@ COMMENT ON FUNCTION "public"."keep_setting"("setting_key" "text", "default_value
 
 
 
+CREATE OR REPLACE FUNCTION "public"."keep_sign_up_sketch"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  sent jsonb;
+  clean_title text;
+  clean_body text;
+  clean_layout text;
+begin
+  -- Step 1: the sketch, if the sign-up sent one.
+  select users.raw_user_meta_data -> 'sketch' into sent
+  from auth.users where users.id = new.id;
+  if sent is null or jsonb_typeof(sent) <> 'object' then
+    return new;
+  end if;
+  begin
+    -- Step 2: tidy it as the editor would: spaces in the title, ș and ț, the chapter text rules.
+    clean_title := left(public.normalise_romanian_letters(
+      regexp_replace(btrim(coalesce(sent ->> 'title', '')), '\s+', ' ', 'g')), 200);
+    clean_body := public.check_chapter_text(btrim(coalesce(sent ->> 'body', '')));
+    clean_layout := coalesce(nullif(sent ->> 'layout', ''), 'prose');
+    -- Step 3: keep it (the table's checks refuse an empty or over-long one).
+    if clean_title <> '' or clean_body <> '' then
+      insert into public.kept_sketches (user_id, title, body, layout)
+      values (new.id, clean_title, clean_body, clean_layout);
+    end if;
+  exception when others then
+    -- A sketch that breaks a rule is dropped: the account matters more than the sketch.
+    null;
+  end;
+  -- Step 4: the text leaves the sign-up data, so it never travels in the session token.
+  update auth.users
+  set raw_user_meta_data = auth.users.raw_user_meta_data - 'sketch'
+  where auth.users.id = new.id;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_sign_up_sketch"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."keep_sign_up_sketch"() IS 'Internal trigger: keeps the home page sketch sent with the sign-up in kept_sketches and takes it out of the sign-up data; a broken sketch is dropped, never the sign-up (KEEPIT-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."keep_story_genres_within_rating"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -35321,14 +35405,29 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_extra_problems"("block" "json
     SET "search_path" TO ''
     AS $_$
 declare
-  problems text[] := public.landing_block_extra_problems_before_hero(block, block_path);
+  problems text[] := public.landing_block_extra_problems_before_hero(block, block_path)
+                     || public.landing_plan_problems(block, block_path);
   hero_link text := btrim(coalesce(block ->> 'link', ''));
+  showcase_kind text := btrim(coalesce(block ->> 'showcase', ''));
   has_button boolean;
+  language_code text;
 begin
   if block ->> 'kind' <> 'hero' then
     return problems;
   end if;
-  -- Step 1: a hero needs a link only when either language shows a button.
+  -- Step 1 (LANDING-CTA): a product picture is one we draw, and says what it shows in both
+  -- languages, because a screen reader reads that description instead of the drawing.
+  if showcase_kind <> '' then
+    if showcase_kind not in ('editor', 'reader', 'forum', 'class_space') then
+      problems := problems || (block_path || '.showcase:unknown');
+    end if;
+    foreach language_code in array array['ro', 'en'] loop
+      if btrim(coalesce(block #>> array[language_code, 'showcase_alt'], '')) = '' then
+        problems := problems || (block_path || '.' || language_code || '.showcase_alt:empty');
+      end if;
+    end loop;
+  end if;
+  -- Step 2: a hero needs a link only when either language shows a button.
   has_button := btrim(coalesce(block #>> '{ro,button_label}', '')) <> ''
     or btrim(coalesce(block #>> '{en,button_label}', '')) <> ''
     or btrim(coalesce(block #>> '{ro,member_button_label}', '')) <> ''
@@ -35336,7 +35435,7 @@ begin
   if not has_button then
     return problems;
   end if;
-  -- Step 2: the same rule as a call to action: one of our pages or an https address, never "//".
+  -- Step 3: the same rule as a call to action: one of our pages or an https address, never "//".
   if hero_link = '' then
     problems := problems || (block_path || '.link:empty');
   elsif hero_link !~ '^(/([a-z0-9_-][a-z0-9/_-]*)?|https://[^\s]+)$' then
@@ -35350,7 +35449,7 @@ $_$;
 ALTER FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link included (S1-E11-14, BOOKS-A10).';
+COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1).';
 
 
 
@@ -35461,6 +35560,12 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_field_rules"() RETURNS TABLE(
     ('hero', 'button_label', 40, false), ('hero', 'member_button_label', 40, false),
     -- NEWLOOK-3d: the note under the buttons, optional (board A10).
     ('hero', 'note', 200, false),
+    -- LANDING-CTA: the words inside the product picture beside the title (boards A10d to A10g).
+    -- Optional here; landing_block_extra_problems() asks for the description once a picture is on.
+    ('hero', 'showcase_alt', 200, false), ('hero', 'showcase_label', 80, false),
+    ('hero', 'showcase_status', 80, false), ('hero', 'showcase_title', 120, false),
+    ('hero', 'showcase_text', 600, false), ('hero', 'showcase_lines', 600, false),
+    ('hero', 'showcase_meta', 120, false),
     ('text', 'heading', 80, true), ('text', 'body', 4000, true),
     ('key_dates', 'heading', 80, true), ('key_dates', 'note', 300, false),
     ('who_can_enter', 'heading', 80, true), ('who_can_enter', 'body', 1000, true),
@@ -35474,15 +35579,26 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_field_rules"() RETURNS TABLE(
     ('cards', 'heading', 80, true),
     ('steps', 'heading', 80, true),
     ('quote', 'quote', 300, true), ('quote', 'source', 80, false),
+    -- LANDING-CTA: the line beside a quote, optional (boards A10d to A10g).
+    ('quote', 'note', 200, false),
     ('call_to_action', 'heading', 80, true), ('call_to_action', 'body', 300, false),
-    ('call_to_action', 'button_label', 40, true);
+    ('call_to_action', 'button_label', 40, true),
+    -- LANDING-CTA: try the editor (board A10d) and read a first chapter now (board A10e).
+    ('try_editor', 'kicker', 80, false), ('try_editor', 'heading', 80, true),
+    ('try_editor', 'body', 300, false), ('try_editor', 'button_label', 40, true),
+    ('first_chapter', 'kicker', 80, false), ('first_chapter', 'heading', 80, true),
+    ('first_chapter', 'body', 300, false), ('first_chapter', 'button_label', 40, true),
+    -- PLANS-1 (board A10b): the plan cards and the plans side by side.
+    ('plan_cards', 'heading', 80, true), ('plan_cards', 'plans', 3000, true),
+    ('plan_table', 'heading', 80, true), ('plan_table', 'columns', 400, true),
+    ('plan_table', 'rows', 8000, true), ('plan_table', 'note', 300, false);
 $$;
 
 
 ALTER FUNCTION "public"."landing_block_field_rules"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14).';
+COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA adds the product picture words, a quote''s note, try_editor and first_chapter; PLANS-1 adds Plan cards and Plan table).';
 
 
 
@@ -36023,6 +36139,182 @@ ALTER FUNCTION "public"."landing_picture_upload_allowed"("object_name" "text") O
 
 
 COMMENT ON FUNCTION "public"."landing_picture_upload_allowed"("object_name" "text") IS 'True for staff with the landing pages area, a random file name under a live landing page''s ID and picture_uploads on (CONTESTS-13a2a, S1-E11-34).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_plan_card_count"("words" "text") RETURNS integer
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  card_lines text[] := public.landing_plan_lines(words);
+  line text;
+  card_count integer := 0;
+  item_count integer := 0;
+begin
+  -- Step 1: nothing written is no cards (the required-field check names the empty field).
+  if cardinality(card_lines) = 0 then
+    return 0;
+  end if;
+  -- Step 2: the first line must start a card.
+  if card_lines[1] !~ '^## ' then
+    return -1;
+  end if;
+  -- Step 3: each card needs a name and at least one line before the next card starts.
+  foreach line in array card_lines loop
+    if line ~ '^## ' then
+      if card_count > 0 and item_count = 0 then
+        return -1;
+      end if;
+      if btrim(split_part(substr(line, 4), '|', 1)) = '' then
+        return -1;
+      end if;
+      card_count := card_count + 1;
+      item_count := 0;
+    else
+      item_count := item_count + 1;
+    end if;
+  end loop;
+  -- Step 4: the last card needs a line too.
+  if item_count = 0 then
+    return -1;
+  end if;
+  return card_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."landing_plan_card_count"("words" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_plan_card_count"("words" "text") IS 'Internal: the number of cards in a Plan cards field, or -1 when its lines are broken (PLANS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_plan_lines"("words" "text") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(array_agg(btrim(lines.line) order by lines.place)
+                    filter (where btrim(lines.line) <> ''), '{}')
+  from regexp_split_to_table(coalesce(words, ''), '\r?\n') with ordinality as lines (line, place);
+$$;
+
+
+ALTER FUNCTION "public"."landing_plan_lines"("words" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_plan_lines"("words" "text") IS 'Internal: the trimmed, non-empty lines of a Plan cards or Plan table field (PLANS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_plan_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := '{}';
+  language_code text;
+  card_counts integer[] := '{}';
+  column_counts integer[] := '{}';
+  row_shapes text[] := '{}';
+  card_count integer;
+  column_count integer;
+  row_shape text;
+begin
+  if block ->> 'kind' = 'plan_cards' then
+    -- Step 1: 2 to 4 cards in each language, each with a name and at least one line.
+    foreach language_code in array array['ro', 'en'] loop
+      card_count := public.landing_plan_card_count(block #>> array[language_code, 'plans']);
+      if card_count <> 0 and card_count not between 2 and 4 then
+        problems := problems || (block_path || '.' || language_code || '.plans:bad_format');
+      end if;
+      card_counts := card_counts || card_count;
+    end loop;
+    -- Step 2: the same number of cards in both languages.
+    if card_counts[1] between 2 and 4 and card_counts[2] between 2 and 4
+       and card_counts[1] <> card_counts[2] then
+      problems := problems || (block_path || ':plans_unequal');
+    end if;
+  elsif block ->> 'kind' = 'plan_table' then
+    foreach language_code in array array['ro', 'en'] loop
+      -- Step 3: 2 to 4 plan columns, each with a name.
+      column_count := cardinality(public.landing_plan_lines(block #>> array[language_code, 'columns']));
+      if column_count <> 0 and (column_count not between 2 and 4 or exists (
+          select 1 from unnest(public.landing_plan_lines(block #>> array[language_code, 'columns'])) as columns (line)
+          where btrim(split_part(columns.line, '|', 1)) = '')) then
+        problems := problems || (block_path || '.' || language_code || '.columns:bad_format');
+      end if;
+      column_counts := column_counts || column_count;
+      -- Step 4: every row a group or a feature with one value per column.
+      if btrim(coalesce(block #>> array[language_code, 'rows'], '')) = '' then
+        row_shapes := row_shapes || ''::text;
+        continue;
+      end if;
+      row_shape := public.landing_plan_row_shape(block #>> array[language_code, 'rows'], column_count);
+      if row_shape is null or row_shape !~ 'f' or length(row_shape) > 60 then
+        problems := problems || (block_path || '.' || language_code || '.rows:bad_format');
+      end if;
+      row_shapes := row_shapes || coalesce(row_shape, '');
+    end loop;
+    -- Step 5: the same columns and the same rows, in the same order, in both languages.
+    if column_counts[1] <> column_counts[2] or row_shapes[1] <> row_shapes[2] then
+      problems := problems || (block_path || ':rows_unequal');
+    end if;
+  end if;
+  return problems;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."landing_plan_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_plan_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a Plan cards or Plan table block''s problems beyond its text fields: the lines'' format and the same cards, columns and rows in both languages (PLANS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_plan_row_shape"("words" "text", "column_count" integer) RETURNS "text"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  line text;
+  parts text[];
+  shape text := '';
+  part_number integer;
+begin
+  foreach line in array public.landing_plan_lines(words) loop
+    -- Step 1: "# Reading" starts a group; it needs a name.
+    if line ~ '^# ' then
+      if btrim(substr(line, 3)) = '' then
+        return null;
+      end if;
+      shape := shape || 'g';
+      continue;
+    end if;
+    -- Step 2: a feature: name, benefit, one value per plan, and an optional tip at the end.
+    parts := string_to_array(line, '|');
+    if cardinality(parts) not in (column_count + 2, column_count + 3) then
+      return null;
+    end if;
+    -- Step 3: the name, the benefit line and every value are written (the tip may be empty).
+    for part_number in 1 .. column_count + 2 loop
+      if btrim(parts[part_number]) = '' then
+        return null;
+      end if;
+    end loop;
+    shape := shape || 'f';
+  end loop;
+  return shape;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."landing_plan_row_shape"("words" "text", "column_count" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_plan_row_shape"("words" "text", "column_count" integer) IS 'Internal: one letter per Plan table row (g for a group, f for a feature), or null when a row is broken (PLANS-1).';
 
 
 
@@ -40774,6 +41066,32 @@ COMMENT ON FUNCTION "public"."my_home_comment_invitations"() IS 'The caller''s o
 
 
 
+CREATE OR REPLACE FUNCTION "public"."my_kept_sketch"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'title', sketches.title,
+    -- The first paragraph as plain words, so the card shows the writing itself (canvas V65):
+    -- bold marks and backslash escapes of the Markdown subset come off, cut at 200 characters.
+    'opening', left(btrim(regexp_replace(
+      replace(split_part(sketches.body, chr(10) || chr(10), 1), '**', ''),
+      '\\(.)', '\1', 'g')), 200),
+    'words', public.count_words(sketches.body),
+    'layout', sketches.layout,
+    'keptAt', sketches.created_at)
+  from public.kept_sketches as sketches
+  where sketches.user_id = (select auth.uid());
+$$;
+
+
+ALTER FUNCTION "public"."my_kept_sketch"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_kept_sketch"() IS 'The caller''s kept home page sketch: {title, opening, words, layout, keptAt}, or null (KEEPIT-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."my_legal_documents_to_accept"() RETURNS TABLE("document_slug" "text", "version_label" "text", "change_summary" "text")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -43933,6 +44251,21 @@ COMMENT ON FUNCTION "public"."notify_space_membership"() IS 'Internal: the join 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."offer_banner_now"("wanted_language" "text") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.promotion_line_now('offer_banner', wanted_language);
+$$;
+
+
+ALTER FUNCTION "public"."offer_banner_now"("wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."offer_banner_now"("wanted_language" "text") IS 'The offer banner for visitors: its line live now in the language (English when the language has none), or null (board A10c).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."offer_space_handover"("slug" "text", "handle" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -46227,6 +46560,37 @@ COMMENT ON FUNCTION "public"."profile_story_cards"("writer_id" "uuid", "is_owner
 
 
 
+CREATE OR REPLACE FUNCTION "public"."promotion_line_now"("wanted_placement" "text", "wanted_language" "text") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with chosen_language as (
+    -- Step 1: the language's own lines when it has any in this place, otherwise English.
+    select case
+      when exists (select 1 from public.join_prompt_promotions
+                   where join_prompt_promotions.placement = wanted_placement
+                     and join_prompt_promotions.language_code = wanted_language) then wanted_language
+      else 'en' end as code
+  )
+  -- Step 2: the newest line of that place and language that has started and not ended.
+  select join_prompt_promotions.words
+  from public.join_prompt_promotions, chosen_language
+  where join_prompt_promotions.placement = wanted_placement
+    and join_prompt_promotions.language_code = chosen_language.code
+    and join_prompt_promotions.shows_from <= now()
+    and (join_prompt_promotions.ends_at is null or join_prompt_promotions.ends_at > now())
+  order by join_prompt_promotions.shows_from desc
+  limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."promotion_line_now"("wanted_placement" "text", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."promotion_line_now"("wanted_placement" "text", "wanted_language" "text") IS 'Internal: the promotion line live now in one place (join_prompt or offer_banner) and language, English when the language has none there, or null (boards A19 and A10c).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target_story_id" "uuid") RETURNS "text"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -48475,10 +48839,6 @@ CREATE OR REPLACE FUNCTION "public"."reading_list_json"("target" "public"."readi
     from public.listed_stories('reading_list', target.id::text, null, null, null) as shown
     join public.reading_list_stories as entries
       on entries.list_id = target.id and entries.story_id = shown.id
-  ),
-  shelf_size as (
-    -- How many places one bookshelf has (CALM-4); 10 when the setting is missing.
-    select coalesce(public.setting_value('reading_list_stories_max') #>> '{}', '10')::integer as places
   )
   select jsonb_build_object(
     'id', target.id,
@@ -48488,17 +48848,18 @@ CREATE OR REPLACE FUNCTION "public"."reading_list_json"("target" "public"."readi
     'owner', (select jsonb_build_object('handle', profiles.handle, 'pen_name', profiles.pen_name)
               from public.profiles where profiles.id = target.user_id),
     'story_count', (select count(*) from listed),
+    -- The latest 20: one shelf of stories shows at most 20 (CLAUDE.md rule 20).
     'covers', (select coalesce(jsonb_agg(public.story_card_json(latest.id) order by latest.added_at desc), '[]'::jsonb)
                from (select listed.id, listed.added_at from listed
                      order by listed.added_at desc
-                     limit (select places from shelf_size)) as latest));
+                     limit 20) as latest));
 $$;
 
 
 ALTER FUNCTION "public"."reading_list_json"("target" "public"."reading_lists") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."reading_list_json"("target" "public"."reading_lists") IS 'Internal: a bookshelf (reading list) with its owner, its count and its latest covers up to the places one bookshelf has, as this caller may see them (GAPS-6; CALM-4).';
+COMMENT ON FUNCTION "public"."reading_list_json"("target" "public"."reading_lists") IS 'Internal: a bookshelf (reading list) with its owner, its count and its latest 20 covers, as this caller may see them (GAPS-6; CALM-4; V86).';
 
 
 
@@ -58830,9 +59191,11 @@ begin
   if target_story_id is null or not public.story_has_readable_chapter(target_story_id) then
     raise exception 'There is no such story.' using errcode = 'no_data_found';
   end if;
-  -- Step 4: room in the list, unless the story is already in it.
-  if not exists (select 1 from public.reading_list_stories as entries
-                 where entries.list_id = set_story_in_reading_list.list_id and entries.story_id = target_story_id)
+  -- Step 4: room in the list, unless the story is already in it. Only an account without
+  -- Premium has a limit (V86; board E44).
+  if not public.can_use_premium('library_unlimited')
+     and not exists (select 1 from public.reading_list_stories as entries
+                     where entries.list_id = set_story_in_reading_list.list_id and entries.story_id = target_story_id)
      and (select count(*) from public.reading_list_stories as entries
           where entries.list_id = set_story_in_reading_list.list_id) >= most_stories then
     raise exception 'A reading list holds at most % stories.', most_stories
@@ -58851,7 +59214,7 @@ $$;
 ALTER FUNCTION "public"."set_story_in_reading_list"("list_id" "uuid", "story_slug" "text", "is_in" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."set_story_in_reading_list"("list_id" "uuid", "story_slug" "text", "is_in" boolean) IS 'Puts a story in one of the caller''s reading lists or takes it out (GAPS-6).';
+COMMENT ON FUNCTION "public"."set_story_in_reading_list"("list_id" "uuid", "story_slug" "text", "is_in" boolean) IS 'Puts a story in one of the caller''s reading lists (bookshelves) or takes it out; the free plan''s limit applies only without Premium (GAPS-6; V86).';
 
 
 
@@ -62208,6 +62571,48 @@ ALTER FUNCTION "public"."staff_today_last_closed"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."staff_today_last_closed"() IS 'When an item in the caller''s staff areas was last closed, for the empty Today list (S1-E11-44).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."start_chapter_from_kept_sketch"("story_slug" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  sketch public.kept_sketches;
+  made jsonb;
+begin
+  -- Step 1: the caller's sketch; without one, nothing to do.
+  select * into sketch from public.kept_sketches where kept_sketches.user_id = caller_id;
+  if sketch.id is null then
+    return jsonb_build_object('outcome', 'no_sketch');
+  end if;
+  -- Step 2: an empty chapter through the usual door (the account gate, the writer's own story).
+  made := public.create_chapter(story_slug);
+  if made ->> 'outcome' <> 'ok' then
+    return made;
+  end if;
+  -- Step 3: the sketch becomes the chapter's draft, its layout and its count.
+  update public.chapters
+  set draft_title = sketch.title,
+      draft_body = sketch.body,
+      layout = sketch.layout,
+      is_poem = sketch.layout = 'poem',
+      word_count = public.count_words(sketch.body),
+      draft_saved_at = now()
+  where chapters.code = made ->> 'code' and chapters.user_id = caller_id;
+  -- Step 4: the sketch is used up.
+  delete from public.kept_sketches where kept_sketches.id = sketch.id;
+  return made;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."start_chapter_from_kept_sketch"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."start_chapter_from_kept_sketch"("story_slug" "text") IS 'Turns the caller''s kept home page sketch into a new draft chapter of their own story and deletes the sketch: {outcome: ok, code, position} | no_sketch | not_active | not_found | is_translation (KEEPIT-1).';
 
 
 
@@ -73096,8 +73501,10 @@ CREATE TABLE IF NOT EXISTS "public"."join_prompt_promotions" (
     "ends_at" timestamp with time zone,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "placement" "text" DEFAULT 'join_prompt'::"text" NOT NULL,
     CONSTRAINT "join_prompt_promotions_ends_after_start" CHECK ((("ends_at" IS NULL) OR ("ends_at" > "shows_from"))),
     CONSTRAINT "join_prompt_promotions_language_is_bcp47" CHECK (("language_code" ~ '^[a-z]{2,3}(-[A-Z]{2})?$'::"text")),
+    CONSTRAINT "join_prompt_promotions_placement_known" CHECK (("placement" = ANY (ARRAY['join_prompt'::"text", 'offer_banner'::"text"]))),
     CONSTRAINT "join_prompt_promotions_words_length" CHECK ((("char_length"("btrim"("words")) >= 1) AND ("char_length"("btrim"("words")) <= 120)))
 );
 
@@ -73106,7 +73513,7 @@ ALTER TABLE "public"."join_prompt_promotions" OWNER TO "postgres";
 
 
 COMMENT ON TABLE "public"."join_prompt_promotions" IS 'kind: platform
-The promotion line of the join prompt for visitors, per language, with the moment it starts and ends (board A19). Website copy staff edit in Staff › Website › Join prompt; the audit log says who wrote it.';
+Staff-edited promotion lines for visitors, per language, with the moment each starts and ends: the join prompt''s line (board A19) and the offer banner above the top bar (board A10c). Website copy staff edit in Staff › Website; the audit log says who wrote each one.';
 
 
 
@@ -73119,6 +73526,41 @@ COMMENT ON COLUMN "public"."join_prompt_promotions"."shows_from" IS 'When the li
 
 
 COMMENT ON COLUMN "public"."join_prompt_promotions"."ends_at" IS 'When it stops by itself; null keeps it until staff take it away.';
+
+
+
+COMMENT ON COLUMN "public"."join_prompt_promotions"."placement" IS 'Where the line shows: join_prompt (the line in the join prompt for visitors, board A19) or offer_banner (the slim strip above the top bar for visitors, board A10c).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."kept_sketches" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "title" "text" DEFAULT ''::"text" NOT NULL,
+    "body" "text" DEFAULT ''::"text" NOT NULL,
+    "layout" "text" DEFAULT 'prose'::"text" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "kept_sketches_body_length" CHECK (("char_length"("body") <= 10000)),
+    CONSTRAINT "kept_sketches_layout_known" CHECK (("layout" = ANY (ARRAY['prose'::"text", 'poem'::"text", 'play'::"text"]))),
+    CONSTRAINT "kept_sketches_not_empty" CHECK ((("btrim"("title") <> ''::"text") OR ("btrim"("body") <> ''::"text"))),
+    CONSTRAINT "kept_sketches_title_length" CHECK (("char_length"("title") <= 200))
+);
+
+
+ALTER TABLE "public"."kept_sketches" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."kept_sketches" IS 'kind: user_content; reportable: story
+What a visitor typed in the home page''s small editor before joining, kept with the new account until it becomes a chapter or the member deletes it (KEEPIT-1; Robert, 12 Dec 2026). Only the member reads it; nobody else ever sees it.';
+
+
+
+COMMENT ON COLUMN "public"."kept_sketches"."body" IS 'The sketch as chapter text (the Markdown subset of rule 8), made from plain typing by src/lib/keptSketch.ts and checked with check_chapter_text().';
+
+
+
+COMMENT ON COLUMN "public"."kept_sketches"."layout" IS 'The layout picked in the home page''s editor: prose, poem or play, as chapters.layout.';
 
 
 
@@ -76276,6 +76718,16 @@ ALTER TABLE ONLY "public"."join_prompt_promotions"
 
 
 
+ALTER TABLE ONLY "public"."kept_sketches"
+    ADD CONSTRAINT "kept_sketches_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."kept_sketches"
+    ADD CONSTRAINT "kept_sketches_user_id_key" UNIQUE ("user_id");
+
+
+
 ALTER TABLE ONLY "public"."landing_page_reminders"
     ADD CONSTRAINT "landing_page_reminders_one_per_page" UNIQUE ("user_id", "page_id");
 
@@ -77934,7 +78386,7 @@ CREATE INDEX "jobs_unprocessed_idx" ON "public"."jobs" USING "btree" ("kind", "r
 
 
 
-CREATE INDEX "join_prompt_promotions_language_idx" ON "public"."join_prompt_promotions" USING "btree" ("language_code", "shows_from");
+CREATE INDEX "join_prompt_promotions_place_language_idx" ON "public"."join_prompt_promotions" USING "btree" ("placement", "language_code", "shows_from");
 
 
 
@@ -79654,6 +80106,10 @@ CREATE OR REPLACE TRIGGER "profiles_derive_handle_forms" BEFORE INSERT OR UPDATE
 
 
 
+CREATE OR REPLACE TRIGGER "profiles_keep_sign_up_sketch" AFTER INSERT ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "public"."keep_sign_up_sketch"();
+
+
+
 CREATE OR REPLACE TRIGGER "profiles_refuse_id_change" BEFORE UPDATE ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('id');
 
 
@@ -81340,6 +81796,11 @@ ALTER TABLE ONLY "public"."invites"
 
 ALTER TABLE ONLY "public"."invites"
     ADD CONSTRAINT "invites_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."kept_sketches"
+    ADD CONSTRAINT "kept_sketches_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
@@ -83730,6 +84191,17 @@ CREATE POLICY "join_prompt_promotions_select_staff" ON "public"."join_prompt_pro
 
 
 COMMENT ON POLICY "join_prompt_promotions_select_staff" ON "public"."join_prompt_promotions" IS 'Staff with the website area read every promotion line (board A19). Visitors read only the live line through join_prompt_now(); changes go through the admin_ functions.';
+
+
+
+ALTER TABLE "public"."kept_sketches" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "kept_sketches_select_own" ON "public"."kept_sketches" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
+COMMENT ON POLICY "kept_sketches_select_own" ON "public"."kept_sketches" IS 'The member reads only their own kept sketch (KEEPIT-1). Nobody else, staff included, reads it here; it is private writing like a draft chapter. Changes go through start_chapter_from_kept_sketch() and discard_kept_sketch().';
 
 
 
@@ -86366,8 +86838,8 @@ GRANT ALL ON FUNCTION "public"."admin_save_interface_text"("text_key" "text", "l
 
 
 
-REVOKE ALL ON FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone) FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone) TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone, "new_placement" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone, "new_placement" "text") TO "authenticated";
 
 
 
@@ -88593,6 +89065,11 @@ REVOKE ALL ON FUNCTION "public"."derive_handle_forms"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."discard_kept_sketch"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."discard_kept_sketch"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."disconnect_canva"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."disconnect_canva"() TO "authenticated";
 
@@ -88610,6 +89087,10 @@ GRANT ALL ON FUNCTION "public"."dismiss_space_welcome"("slug" "text") TO "authen
 
 REVOKE ALL ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote" boolean) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."drop_sign_up_sketch"() FROM PUBLIC;
 
 
 
@@ -89521,6 +90002,10 @@ REVOKE ALL ON FUNCTION "public"."keep_setting"("setting_key" "text", "default_va
 
 
 
+REVOKE ALL ON FUNCTION "public"."keep_sign_up_sketch"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."keep_story_genres_within_rating"() FROM PUBLIC;
 
 
@@ -89615,6 +90100,22 @@ REVOKE ALL ON FUNCTION "public"."landing_picture_problems"("block" "jsonb", "blo
 
 REVOKE ALL ON FUNCTION "public"."landing_picture_upload_allowed"("object_name" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."landing_picture_upload_allowed"("object_name" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_plan_card_count"("words" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_plan_lines"("words" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_plan_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_plan_row_shape"("words" "text", "column_count" integer) FROM PUBLIC;
 
 
 
@@ -90340,6 +90841,11 @@ GRANT ALL ON FUNCTION "public"."my_home_comment_invitations"() TO "authenticated
 
 
 
+REVOKE ALL ON FUNCTION "public"."my_kept_sketch"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_kept_sketch"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."my_legal_documents_to_accept"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_legal_documents_to_accept"() TO "authenticated";
 
@@ -90763,6 +91269,12 @@ REVOKE ALL ON FUNCTION "public"."notify_space_membership"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."offer_banner_now"("wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."offer_banner_now"("wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."offer_banner_now"("wanted_language" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."offer_space_handover"("slug" "text", "handle" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."offer_space_handover"("slug" "text", "handle" "text") TO "authenticated";
 
@@ -91112,6 +91624,10 @@ GRANT ALL ON FUNCTION "public"."profile_signature"("wanted_handle" "text") TO "a
 
 
 REVOKE ALL ON FUNCTION "public"."profile_story_cards"("writer_id" "uuid", "is_owner" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."promotion_line_now"("wanted_placement" "text", "wanted_language" "text") FROM PUBLIC;
 
 
 
@@ -93178,6 +93694,11 @@ GRANT ALL ON FUNCTION "public"."staff_today_last_closed"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."start_chapter_from_kept_sketch"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."start_chapter_from_kept_sketch"("story_slug" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."start_chapter_translation"("story_slug" "text", "original_chapter_code" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."start_chapter_translation"("story_slug" "text", "original_chapter_code" "text") TO "authenticated";
 
@@ -94704,6 +95225,11 @@ GRANT SELECT ON TABLE "public"."jobs" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."join_prompt_promotions" TO "service_role";
 GRANT SELECT ON TABLE "public"."join_prompt_promotions" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."kept_sketches" TO "service_role";
+GRANT SELECT ON TABLE "public"."kept_sketches" TO "authenticated";
 
 
 

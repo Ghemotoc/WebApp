@@ -32,6 +32,14 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
   user story 1.10).
 - `components/LandingQuestions.tsx`: "Before you start" of board A10, questions that open and
   close with the contact line under the heading (NEWLOOK-3d).
+- `components/PlanCardsBlock.tsx`, `components/PlanTableBlock.tsx` and `lib/planBlocks.ts`: the
+  Plans page's Plan cards and Plan table (bundle PLANS-1, board A10b), read from plain lines in
+  ordinary text fields; the page itself, `/c/plans`, is seeded by `…101124_plans_page_and_offer_banner.sql`.
+- `components/showcase/` (`LandingShowcase` and its four drawings), `lib/showcaseLines.ts`,
+  `components/TryEditorBlock.tsx`, `components/FirstChapterBlock.tsx` and
+  `components/staff/HeroShowcaseFields.tsx`: the menus' landing pages Write, Read, Together and
+  Classes (bundle LANDING-CTA, boards A10d to A10g): a hero that shows the product, its direct
+  button, Try the editor, Read a first chapter now and a quote with its note.
 - `lib/blocks.ts`: adding, moving and changing blocks without a server; `lib/problemLabels.ts`:
   names the fields the server says to fix.
 

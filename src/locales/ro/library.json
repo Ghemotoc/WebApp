@@ -159,21 +159,16 @@
     "add": {
       "button": "Adaugă pe un raft",
       "none": "Niciun raft încă.",
-      "rowCount": "{{filled}} din {{count}}",
-      "rowFull": "{{filled}} din {{count}} · Plin",
       "addLabel": "Adaugă pe {{name}}",
       "removeLabel": "Scoate de pe {{name}}",
-      "fullLabel": "{{name}} e plin",
       "close": "Închide",
-      "rowOn": "{{count}} · povestea e pe el",
-      "inHistory": "Povestea e deja în Istoric. Rafturile sunt în plus.",
-      "limitTip": "Planul gratuit păstrează {{shelves}} rafturi de câte {{books}} cărți. Un raft e privat."
+      "rowOn": "{{stories}} · povestea e pe el",
+      "inHistory": "Povestea e deja în Istoric. Rafturile sunt în plus."
     },
     "errors": {
       "nameLength": "Numele unui raft are între 1 și 60 de caractere.",
       "nameHtml": "Numele unui raft este text simplu, fără HTML.",
       "nameTaken": "Alt raft are acest nume. Alege altul.",
-      "tooManyLists": "Ai toate rafturile din planul gratuit. Șterge unul ca să faci loc.",
       "tooManyStories": "Raftul e plin. Scoate o poveste ca să faci loc.",
       "notActive": "Acest cont nu poate face public un raft acum.",
       "saveFailed": "Nu s-a salvat. Încearcă din nou."
@@ -207,16 +202,11 @@
       "chapterNumberOnly": "Capitolul {{number}}",
       "chapterNamed": "{{kind}}"
     },
-    "books": "{{filled}} din {{count}} cărți",
     "coverLink": "{{title}}, {{penName}}",
-    "filled": "{{filled}} din {{count}}",
     "rename": "Redenumește raftul",
     "renameLabel": "Redenumește raftul: {{name}}",
-    "emptyPlace": "Loc gol: găsește povești pentru {{name}}",
-    "slotEmpty": "Gol",
-    "shelvesCount": "{{filled}} din {{shelves}} rafturi",
-    "shelvesTip": "Planul gratuit păstrează {{shelves}} rafturi de câte {{books}} cărți. Un raft rămâne privat până îl faci public.",
-    "shelvesTipLabel": "Despre rafturi"
+    "addStory": "Adaugă o poveste",
+    "addStoryLabel": "Adaugă o poveste pe {{name}}"
   },
   "offline": {
     "heading": "Descărcate pentru citit offline",
@@ -260,16 +250,15 @@
     "following": "Urmărite",
     "history": "Istoric"
   },
-  "limits": {
-    "full": "{{shelves}} rafturi de câte {{books}}, gratuit",
-    "some": "{{filled}} din {{shelves}} rafturi de câte {{books}}, gratuit"
-  },
   "start": {
-    "heading": "Povești care merg împreună",
-    "body": "Fă un raft: până la {{books}} povești pe fiecare, {{shelves}} rafturi în planul gratuit. Poveștile începute apar în Istoric.",
+    "heading": "Niciun raft încă",
+    "body": "Grupează poveștile care merg împreună. Poveștile începute apar în Istoric.",
     "findStory": "Găsește o poveste",
-    "makeFirst": "Fă primul raft",
-    "firstName": "Primul raft",
+    "makeBookshelf": "Fă un raft",
     "writersToTry": "Scriitori de încercat"
+  },
+  "privateLine": {
+    "lead": "Privat",
+    "body": "Doar tu vezi rafturile"
   }
 }

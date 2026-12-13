@@ -6,10 +6,12 @@
  * A lilac band holds the places, five a line from 900 px (three from 600 px, two on phones). Each
  * book is its cover (a link to the story), the 2 px reading thread when the owner has started it,
  * the title, a meta line with the writer and the owner's place ("inkwolf · Chapter 14 of 15"),
- * and for the owner "× Remove" (with Undo, useRemoveFromBookshelf). The free places are dashed
- * and say Empty, each leading to Read (EmptyPlace). A story the owner can no longer see a cover
- * for (moderated, or rated above their age) still shows by title with its Remove, under the band.
- * Who uses it: ReadingListPage. What it calls: BookshelfBook, ReadingThread, EmptyPlace,
+ * and for the owner "× Remove" (with Undo, useRemoveFromBookshelf). For the owner the band ends
+ * with one dashed "Add a story" place that leads to Read (AddStoryPlace; V86, Robert, 12 Dec
+ * 2026: no plan limit, so no row of Empty places). The band draws the latest 20 books; a story
+ * the owner has no cover for here (past those 20, moderated, or rated above their age) still
+ * shows by title with its Remove, under the band.
+ * Who uses it: ReadingListPage. What it calls: BookshelfBook, ReadingThread, AddStoryPlace,
  * designsForRow so neighbours never share a design, chapterOfPhrase for the place, and
  * useRemoveFromBookshelf → set_story_in_reading_list().
  */
@@ -28,7 +30,7 @@ import { useRemoveFromBookshelf } from '../hooks/useRemoveFromBookshelf';
 import { useLibraryTranslation } from '../registerLibraryTranslations';
 
 import { BookshelfBook, ReadingThread } from './BookshelfPlaces';
-import { EmptyPlace } from './EmptyPlace';
+import { AddStoryPlace } from './AddStoryPlace';
 
 /** The band: 2 a line on phones, 3 from 600 px, 5 from 900 px, on lilac (board C02). */
 const booksGrid =
@@ -115,18 +117,16 @@ function HiddenEntries(props: { entries: ReadingListEntry[]; onRemove: RemoveSto
 export interface BookshelfBooksProps {
   /** The bookshelf, with its books (covers) and, for the owner, its entries. */
   list: ReadingListDetails;
-  /** How many books one bookshelf holds (reading_list_stories_max). */
-  places: number;
   /** The owner's place in each story, by address (my_library()); empty for anyone else. */
   readingPlaces: Record<string, CardPlace>;
 }
 
 /**
- * Renders the books, and for the owner the places left and the Remove buttons.
+ * Renders the books, and for the owner the Add a story place and the Remove buttons.
  *
  * @returns the band, or one line for someone else's empty bookshelf
  */
-export function BookshelfBooks({ list, places, readingPlaces }: BookshelfBooksProps) {
+export function BookshelfBooks({ list, readingPlaces }: BookshelfBooksProps) {
   const { t } = useLibraryTranslation();
   const { remove, hasFailed } = useRemoveFromBookshelf(list.id);
   // Step 1: someone else's empty bookshelf says so in one line.
@@ -140,10 +140,6 @@ export function BookshelfBooks({ list, places, readingPlaces }: BookshelfBooksPr
   const onRemove: RemoveStory = list.isOwn ? remove : null;
   const shownSlugs = new Set(list.covers.map((story) => story.slug));
   const hiddenEntries = list.entries.filter((entry) => !shownSlugs.has(entry.slug));
-  // Step 3: for the owner, the places left on the shelf, each a dashed Empty.
-  const emptyCount = list.isOwn
-    ? Math.max(0, places - list.covers.length - hiddenEntries.length)
-    : 0;
   return (
     <div className="flex flex-col gap-4">
       <ul className={booksGrid}>
@@ -156,11 +152,12 @@ export function BookshelfBooks({ list, places, readingPlaces }: BookshelfBooksPr
             onRemove={onRemove}
           />
         ))}
-        {Array.from({ length: emptyCount }, (_, position) => (
-          <li key={`empty-${String(position)}`} className="min-w-0">
-            <EmptyPlace shelfName={list.name} />
+        {/* Step 3: for the owner, the one "Add a story" place (board C02). */}
+        {list.isOwn && (
+          <li className="min-w-0">
+            <AddStoryPlace shelfName={list.name} />
           </li>
-        ))}
+        )}
       </ul>
       <HiddenEntries entries={hiddenEntries} onRemove={onRemove} />
       <div aria-live="polite">

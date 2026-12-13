@@ -1,19 +1,20 @@
 /**
- * LibraryHeader: the top of the Library (boards C01 and C08 of the website new look, approved by
- * Robert on 4 Dec 2026, 19:39 UTC, kit `.libhead`; NEWLOOK-6).
+ * LibraryHeader: the top of the Library (boards C01, C07 and C08 of the website new look, approved
+ * by Robert on 4 Dec 2026, 19:39 UTC, kit `.libhead`; NEWLOOK-6, V86).
  *
  * As drawn: "Library" in the 72 px display type with the four tabs beside it on the left, and on
- * the right, in the meta type, how many bookshelves the free plan keeps ("3 shelves of 10, free",
- * or "1 of 3 shelves of 10, free" while there is room). The board's second line, "Private until
- * 18", is the reader's own library setting here (LibraryVisibilityLine: who sees it, with
- * Change), because an adult chooses who sees the library (S1-E13-01; docs/board-fixes.md).
+ * the right, in the meta type, "Private · Only you see bookshelves". Since V86 (Robert, 12 Dec
+ * 2026) the right side shows no plan limit: plans are explained only in Settings › Plan, the Plans
+ * page and Help (board E44). The privacy line shows while every bookshelf is private, which is
+ * the default; from 18 a member can make one public (docs/board-fixes.md, NEWLOOK-6), and then
+ * the line would not be true, so it stays away. Under it, the reader's own library setting
+ * (LibraryVisibilityLine: who sees the library, with Change; S1-E13-01).
  * Under 1024 px the right side drops under the title.
- * Who uses it: LibraryPage. What it calls: LibraryTabs, useReadingLists (how many bookshelves),
- * useBookshelfLimits and LibraryVisibilityLine.
+ * Who uses it: LibraryPage. What it calls: LibraryTabs, useReadingLists (are the bookshelves
+ * private?) and LibraryVisibilityLine.
  */
 import { LibraryVisibilityLine } from '@/features/privacy/components/LibraryVisibilityLine';
 
-import { useBookshelfLimits } from '../hooks/useBookshelfLimits';
 import { useReadingLists } from '../hooks/useReadingLists';
 import type { LibraryTab } from '../lib/libraryTabs';
 import { useLibraryTranslation } from '../registerLibraryTranslations';
@@ -21,18 +22,22 @@ import { useLibraryTranslation } from '../registerLibraryTranslations';
 import { LibraryTabs } from './LibraryTabs';
 
 /**
- * "3 shelves of 10, free", or "1 of 3 shelves of 10, free" while there is room for another.
+ * "Private · Only you see bookshelves" (boards C01, C07 and C08), the state first in bold.
  *
- * @returns the line, or nothing while the bookshelves load
+ * @returns the line, or nothing while the bookshelves load or when one of them is public
  */
-function ShelfLimitsLine() {
+function BookshelvesPrivateLine() {
   const { t } = useLibraryTranslation();
   const { lists } = useReadingLists();
-  const limits = useBookshelfLimits();
   if (lists === null) return null;
-  const values = { filled: lists.length, shelves: limits.shelves, books: limits.books };
-  const key = lists.length >= limits.shelves ? 'limits.full' : 'limits.some';
-  return <p className="m-0 type-meta text-ink-muted">{t(key, values)}</p>;
+  // A public bookshelf (possible from 18) would make "Only you" untrue.
+  if (lists.some((list) => list.isPublic)) return null;
+  return (
+    <ul className="meta-line">
+      <li className="font-semibold text-ink">{t('privateLine.lead')}</li>
+      <li>{t('privateLine.body')}</li>
+    </ul>
+  );
 }
 
 /**
@@ -64,7 +69,7 @@ export function LibraryHeader({
       </div>
       {isSignedIn && (
         <div className="flex flex-col gap-1 min-[1024px]:items-end min-[1024px]:text-right">
-          <ShelfLimitsLine />
+          <BookshelvesPrivateLine />
           <LibraryVisibilityLine />
         </div>
       )}

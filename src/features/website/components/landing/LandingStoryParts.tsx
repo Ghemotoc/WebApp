@@ -137,6 +137,19 @@ function PartTabs({
 }
 
 /**
+ * The panel's two columns, as the board draws them (kit ag.css .lband and .lband.wide; Robert,
+ * 12 Dec 2026: "the writer has more space in the box than the text"). Write gives the editor a
+ * fixed 640 px and the words the rest from 1360 px, and below that puts the editor under the
+ * words at full width (the board's 1024 px frame); the other parts keep 520 px for their picture.
+ */
+const panelColumns: Record<StoryPartName, string> = {
+  write: 'min-[1360px]:grid-cols-[minmax(0,1fr)_640px]',
+  read: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)]',
+  together: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)]',
+  classes: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)]',
+};
+
+/**
  * Renders the block.
  *
  * @param props.parts - the block's words from the CMS
@@ -170,7 +183,7 @@ export function LandingStoryParts({
         role="tabpanel"
         id="landing-part-panel"
         aria-labelledby={`landing-part-tab-${selected}`}
-        className={`grid items-center gap-8 rounded-card p-6 text-on-card lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-12 lg:p-12 ${look.band}`}
+        className={`grid items-center gap-8 rounded-card p-6 text-on-card lg:gap-12 lg:p-12 ${panelColumns[selected]} ${look.band}`}
       >
         <div className="flex min-w-0 flex-col gap-4">
           <h3 className="m-0 type-title text-on-card">{withBrand(part.heading)}</h3>

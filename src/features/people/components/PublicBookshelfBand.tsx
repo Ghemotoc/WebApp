@@ -15,7 +15,7 @@ import { Link } from 'react-router';
 import { designsForRow, resolveCoverChoice } from '@/components/covers/automaticCover';
 import type { ReadingList } from '@/features/library/api/readingLists';
 import { BookshelfBook } from '@/features/library/components/BookshelfPlaces';
-import { bookshelfPlacesGrid } from '@/features/library/components/EmptyPlace';
+import { bookshelfPlacesGrid } from '@/features/library/components/AddStoryPlace';
 import { bookshelfBandColour } from '@/features/library/lib/bookshelfBandColours';
 import { readingListAddress } from '@/features/library/lib/readingListAddress';
 import { cn } from '@/lib/utils';

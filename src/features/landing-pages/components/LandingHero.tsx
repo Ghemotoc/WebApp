@@ -3,6 +3,10 @@
  * (NEWLOOK-3d; BOOKS-A10, user story 1.10): a kicker line, the page's one h1 in Literata (its
  * second line in raspberry), the introduction, the main button and a quiet "How it works", and on
  * the right the live count of words written this month in a yellow box.
+ * LANDING-CTA (boards A10d to A10g) adds the product picture on the right (LandingShowcase): the
+ * editor, the reader, a forum thread or a class space, so the visitor sees the product working.
+ * A page with a picture takes the inner landing page's hero size for its title (type-display-2,
+ * 56/60) so the long title and the picture share the row.
  *
  * The main button is LandingJoinButton (the visitor's or the member's words); "How it works"
  * jumps to the page's first Steps block. Under the buttons sits the hero's optional note, the
@@ -10,7 +14,7 @@
  * count reads again every minute, is rounded to one decimal ("21.6M") and names how many writers
  * wrote this month ("3,412 writers · updated every minute"); the writer line hides under five.
  * Who shows it: LandingPageView. What it calls: LandingJoinButton, useLandingWordsThisMonth,
- * useLandingWritersThisMonth and LandingPicture.
+ * useLandingWritersThisMonth, LandingPicture and LandingShowcase.
  */
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import type {
@@ -29,6 +33,7 @@ import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 
 import { LandingJoinButton } from './LandingJoinButton';
 import { LandingPicture } from './LandingPicture';
+import { LandingShowcase } from './showcase/LandingShowcase';
 
 /** What the hero needs. */
 interface LandingHeroProps {
@@ -135,6 +140,33 @@ function HeroNote({ hero, language }: Pick<LandingHeroProps, 'hero' | 'language'
 }
 
 /**
+ * The title's size from 1024 px: a hero with a product picture takes the inner landing page's
+ * size (type-display-2), so the long title and the picture share the row (LANDING-CTA).
+ *
+ * @param hero - the hero block, or undefined
+ * @returns the size class
+ */
+function titleSizeOf(hero: LandingBlock | undefined): string {
+  if (hero?.showcase !== undefined) return 'lg:type-display-2';
+  return 'lg:type-display-1';
+}
+
+/**
+ * The hero's right side: the product picture (LANDING-CTA) and the live count (board A10), each
+ * only when the hero has it.
+ *
+ * @returns the column
+ */
+function HeroAside(props: LandingHeroProps) {
+  return (
+    <div className="flex min-w-0 flex-col gap-6">
+      {props.hero !== undefined && <LandingShowcase hero={props.hero} language={props.language} />}
+      <LiveCount {...props} />
+    </div>
+  );
+}
+
+/**
  * Renders the hero: the open hero for plum, a tinted box for the other themes.
  *
  * @returns the header
@@ -144,13 +176,14 @@ export function LandingHero(props: LandingHeroProps) {
   const kicker = hero === undefined ? '' : wordsOf(hero, language, 'kicker');
   const accent = hero === undefined ? '' : wordsOf(hero, language, 'title_accent');
   const intro = hero === undefined ? '' : wordsOf(hero, language, 'intro');
+  const titleSize = titleSizeOf(hero);
   return (
     <header
       className={`grid gap-10 lg:grid-cols-[minmax(0,600px)_minmax(0,1fr)] lg:items-center lg:gap-16 ${themeBoxes[props.theme]}`}
     >
       <div className="flex min-w-0 flex-col gap-6">
         {kicker !== '' && <p className="eyebrow m-0">{kicker}</p>}
-        <h1 className="m-0 type-title break-words text-ink-heading lg:type-display-1">
+        <h1 className={`m-0 type-title break-words text-ink-heading ${titleSize}`}>
           {hero === undefined ? '' : wordsOf(hero, language, 'title')}
           {/* The title's end in raspberry, on the same line, as the board draws it. */}
           {accent !== '' && <span className="text-link"> {accent}</span>}
@@ -170,7 +203,7 @@ export function LandingHero(props: LandingHeroProps) {
           />
         )}
       </div>
-      <LiveCount {...props} />
+      <HeroAside {...props} />
     </header>
   );
 }

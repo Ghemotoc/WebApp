@@ -3,8 +3,8 @@
  * PREMIUM-2a, board E40).
  *
  * In the Atlas frame (SeriesAtlasFrame, board E40 in NEWLOOK-8b): on the paper the series' name
- * with Add a story (the page's one main button) beside it, the lead line and the "Free while we
- * test" notice; then "Books, in order": one card per book with Earlier and Later; then "Shared by
+ * with Add a story (the page's one main button) beside it and the lead line (no plan notice since
+ * V87, Robert, 12 Dec 2026); then "Books, in order": one card per book with Earlier and Later; then "Shared by
  * the series" once the database counts it. Series page and Series settings sit in the frame's top
  * bar; Series settings opens the settings box under the books. The right column says what readers
  * see on the series page and how a series works (SeriesAtlasSide).
@@ -21,7 +21,6 @@ import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { useSession } from '@/features/auth/hooks/useSession';
-import { PremiumTestNotice } from '@/features/premium/components/PremiumTestNotice';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
@@ -38,7 +37,7 @@ import { SeriesBookRow } from './SeriesBookRow';
 import { SeriesSettings } from './SeriesSettings';
 import { SeriesSharedCards } from './SeriesSharedCards';
 
-/** The paper's head: the series' name with Add a story beside it, the lead line, the notice. */
+/** The paper's head: the series' name with Add a story beside it, and the lead line. */
 function SeriesHeader({ atlas, onAdd }: { atlas: SeriesAtlas; onAdd: () => void }) {
   const { t } = useAtlasTranslation();
   return (
@@ -55,7 +54,6 @@ function SeriesHeader({ atlas, onAdd }: { atlas: SeriesAtlas; onAdd: () => void 
           {t('series.atlas.addStory')}
         </Button>
       </div>
-      <PremiumTestNotice sentence={t('series.premiumSentence')} />
     </header>
   );
 }

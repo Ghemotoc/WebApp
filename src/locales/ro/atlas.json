@@ -1144,7 +1144,6 @@
     "chapters_one": "{{count}} capitol",
     "chapters_few": "{{count}} capitole",
     "chapters_other": "{{count}} de capitole",
-    "premiumSentence": "Seriile vor face parte din premium mai târziu.",
     "premiumNote": "Seriile fac parte din premium.",
     "changeFailed": "Nu s-a salvat. Verifică conexiunea și încearcă din nou.",
     "dialog": {
@@ -1409,7 +1408,6 @@
     "picturesNote": "Doar imaginile care au trecut verificarea. Celelalte arată inițialele.",
     "private": "Notițe private",
     "privateNote": "Notițe pe care le vede doar scriitorul. Oprite înainte să le trimiți unui editor.",
-    "premiumSentence": "Descărcarea Atlasului va face parte din premium mai târziu.",
     "premiumNote": "Descărcarea Atlasului face parte din premium.",
     "fileLine": "Un PDF numit „{{fileName}}”, făcut pe acest dispozitiv. {{brand}} nu păstrează nicio copie.",
     "submit": "Descarcă PDF",

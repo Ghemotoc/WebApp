@@ -22,7 +22,8 @@
     "search": "Căutare și distribuire",
     "branding": "Identitate vizuală",
     "listPages": "Pagini de gen și etichetă",
-    "joinPrompt": "Invitație de înscriere"
+    "joinPrompt": "Invitație de înscriere",
+    "offerBanner": "Banda cu oferta"
   },
   "picker": {
     "label": "Limba și țara",
@@ -58,7 +59,8 @@
     "before_start": "Alege o ultimă zi egală cu prima sau după ea.",
     "longer_than_a_year": "Ce revine în fiecare an poate dura cel mult un an.",
     "unknown": "Alege una care există.",
-    "too_many": "Sunt prea multe."
+    "too_many": "Sunt prea multe.",
+    "bad_format": "Rândurile nu urmează formatul din indicație."
   },
   "failures": {
     "not_allowed": "Doar proprietarul și administratorii pot edita site-ul.",
@@ -429,6 +431,14 @@
       "notAllowed": "Pentru a schimba invitația e nevoie de zona website.",
       "refused": "Rândul nu a fost salvat: verifică limba, textul și ca sfârșitul să fie după început.",
       "failed": "Ceva nu a mers. Încearcă din nou."
+    }
+  },
+  "offerBanner": {
+    "heading": "Banda cu oferta pentru vizitatori",
+    "intro": "Banda subțire de deasupra barei de sus, pe care vizitatorii o văd pe fiecare pagină, cu linkul Vezi planurile spre /c/plans. Membrii nu o văd niciodată. O limbă fără un rând activ arată rândul în engleză; după data de sfârșit, banda se ascunde singură. Comutatorul offer_banner din Setări o oprește peste tot.",
+    "savedLabel": "Rândurile benzii cu oferta",
+    "failures": {
+      "notAllowed": "Pentru a schimba banda cu oferta e nevoie de zona website."
     }
   }
 }

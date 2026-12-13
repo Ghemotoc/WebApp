@@ -4,7 +4,7 @@
  * What it proves, at desktop width (the website top bar) and phone width (header B and the tab
  * bar), signed out and signed in:
  * - after scrolling to the foot of a long page, the header is still at the top of the screen;
- * - the space beside the floating pills doesn't swallow clicks meant for the page under it;
+ * - at phone width the header is one solid strip, so the page never shows beside its logo;
  * - a keyboard focus that scrolls the page stops below the header, not under it
  *   (WCAG 2.2, 2.4.11 Focus not obscured);
  * - on a phone, tabbing down a long page never leaves the focused control under the floating tab
@@ -185,22 +185,21 @@ test('at 390 px a focused control stays clear of the tab bar when the page grows
   await context.close();
 });
 
-test('the gap beside the phone header lets a click reach the page under it', async ({
+test('the phone header is one solid strip: the page never shows beside its logo', async ({
   browser,
 }) => {
+  // Since 12 Dec 2026 the phone header is a flat lilac strip like the website top bar, not two
+  // floating pills, so headings never slide under or between them (Robert's phone screenshot).
   const context = await browser.newContext({ viewport: { width: 390, height: 800 } });
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  // The header's box is wider than its pills; the point in its top padding isn't the header's.
+  // A point in the header's top-left corner, beside the logo, belongs to the header itself.
   const header = await page.locator('header').first().boundingBox();
-  const hit = await page.evaluate(
-    (point) => {
-      const element = document.elementFromPoint(point.x, point.y);
-      return element === null ? 'nothing' : getComputedStyle(element).pointerEvents;
-    },
+  const isHeader = await page.evaluate(
+    (point) => document.elementFromPoint(point.x, point.y)?.closest('header') !== null,
     { x: (header?.x ?? 0) + 4, y: (header?.y ?? 0) + 4 },
   );
-  expect(hit).not.toBe('none');
+  expect(isHeader).toBe(true);
   await context.close();
 });

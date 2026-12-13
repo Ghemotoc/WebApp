@@ -3,12 +3,12 @@
  * board E43).
  *
  * What (This book or Whole series, only when the story is in a series), the parts (all ticked to
- * start with), Pictures and Private notes (both on), the "Free while we test" notice, the line
- * naming the file ("… made on this device. <the product> keeps no copy."), then Download PDF and
+ * start with), Pictures and Private notes (both on), the line naming the file ("… made on this device. <the product> keeps no copy."), then Download PDF and
  * Cancel. Download PDF never greys out: with no part ticked it says so; while the file is being
- * made it waits. A free writer once premium closes sees the Premium note instead (board E44).
+ * made it waits. A free writer once premium closes sees the Premium note instead (board E44); while
+ * premium is open to everyone the form names no plan (V87, Robert, 12 Dec 2026).
  * Who uses it: AtlasDownloadDialog. What it calls: useAtlasDownload, AtlasDownloadScope,
- * AtlasDownloadParts, AtlasDownloadSwitches, PremiumTestNotice and PremiumNote.
+ * AtlasDownloadParts, AtlasDownloadSwitches and PremiumNote.
  */
 import { useState } from 'react';
 
@@ -18,7 +18,6 @@ import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Notice } from '@/components/ui/Notice';
 import { brand } from '@/config/brand';
 import { PremiumNote } from '@/features/premium/components/PremiumNote';
-import { PremiumTestNotice } from '@/features/premium/components/PremiumTestNotice';
 
 import { useAtlasDownload, type AtlasDownloadState } from '../hooks/useAtlasDownload';
 import { atlasPdfFileName, atlasPdfParts, type AtlasPdfPart } from '../lib/atlasPdfPlan';
@@ -36,8 +35,6 @@ interface AtlasDownloadFormProps {
   seriesName: string | null;
   /** How many books the series holds (0 for a story in none). */
   seriesBookCount: number;
-  /** Show the "Free while we test" notice (premium open to everyone). */
-  isOpenToAll: boolean;
   onCancel: () => void;
 }
 
@@ -131,7 +128,6 @@ export function AtlasDownloadForm(props: AtlasDownloadFormProps) {
         withPrivate={choices.withPrivate}
         onPrivateChange={setters.setWithPrivate}
       />
-      {props.isOpenToAll && <PremiumTestNotice sentence={t('download.premiumSentence')} />}
       <p className="m-0 type-body text-ink">
         {t('download.fileLine', { fileName, brand: brand.productName })}
       </p>
