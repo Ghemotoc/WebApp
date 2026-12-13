@@ -29,11 +29,19 @@
     "quote": "Citat",
     "list": "Listă",
     "sceneBreak": "Pauză de scenă",
+    "poemTitle": "Titlul poeziei",
+    "stanzaBreak": "Strofă nouă",
+    "centre": "Centrat",
+    "act": "Act",
+    "scene": "Scenă",
+    "character": "Personaj",
+    "direction": "Indicație",
     "link": "Link",
     "undo": "Anulează"
   },
   "linkLabel": "Adresa linkului",
   "linkAdd": "Adaugă linkul",
   "linkCancel": "Renunță",
-  "linkProblem": "Scrie o adresă web, de exemplu example.org."
+  "linkProblem": "Scrie o adresă web, de exemplu example.org.",
+  "nameWord": "Nume"
 }

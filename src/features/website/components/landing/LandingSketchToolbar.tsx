@@ -16,11 +16,13 @@ import type { ReactNode } from 'react';
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { CompactSegments } from '@/components/ui/CompactSegments';
 import {
+  AlignCentreIcon,
   BoldIcon,
   HeadingIcon,
   ItalicIcon,
   LinkIcon,
   ListIcon,
+  PoemTitleIcon,
   QuoteIcon,
   StanzaIcon,
 } from '@/features/writing/components/EditorToolbarIcons';
@@ -36,18 +38,22 @@ import {
 import {
   phoneSketchTools,
   pressableSketchTools,
-  sketchTools,
+  sketchToolsByLayout,
+  wordSketchTools,
   type SketchTool,
 } from '../../lib/sketchEditor';
 
-/** Each tool's line icon. */
-const toolIcons: Record<SketchTool, ReactNode> = {
+/** Each icon tool's line icon; the play's tools are words (wordSketchTools). */
+const toolIcons: Partial<Record<SketchTool, ReactNode>> = {
   bold: <BoldIcon />,
   italic: <ItalicIcon />,
   heading: <HeadingIcon />,
   quote: <QuoteIcon />,
   list: <ListIcon />,
   sceneBreak: <StanzaIcon />,
+  poemTitle: <PoemTitleIcon />,
+  stanzaBreak: <StanzaIcon />,
+  centre: <AlignCentreIcon />,
   link: <LinkIcon />,
   undo: <ActionIcon name="undo" size={18} />,
 };
@@ -88,6 +94,7 @@ function ToolButton({
 }): ReactNode {
   const { t } = useSketchTranslation();
   const isPressable = pressableSketchTools.includes(tool);
+  const isWord = wordSketchTools.includes(tool);
   // Under 600 px only the phone's tools show, unless More is open.
   const phoneHidden =
     !phoneSketchTools.includes(tool) && !bar.isMoreOpen ? 'max-[599px]:hidden' : '';
@@ -96,7 +103,7 @@ function ToolButton({
       type="button"
       aria-label={t(`tools.${tool}`)}
       // The tool's name shows under it on hover and focus (index.css; Robert, 13 Dec 2026).
-      data-hover-label={t(`tools.${tool}`)}
+      data-hover-label={isWord ? undefined : t(`tools.${tool}`)}
       aria-pressed={isPressable ? bar.pressed.includes(tool) : undefined}
       aria-disabled={bar.isReady ? undefined : true}
       // Keep the caret in the text: a press must not move focus before the command runs.
@@ -104,7 +111,13 @@ function ToolButton({
       onClick={() => bar.onTool(tool)}
       className={`${toolClassName} ${phoneHidden}`}
     >
-      {toolIcons[tool]}
+      {isWord ? (
+        <span aria-hidden="true" className="type-label">
+          {t(`tools.${tool}`)}
+        </span>
+      ) : (
+        toolIcons[tool]
+      )}
     </button>
   );
 }
@@ -135,7 +148,8 @@ export function LandingSketchToolbar(props: LandingSketchToolbarProps) {
         aria-label={t('toolbarLabel')}
         className="ml-2 flex flex-wrap items-center gap-1"
       >
-        {sketchTools.map((tool) => (
+        {/* The bar changes with the layout, as the chapter editor's does (sketchToolsByLayout). */}
+        {sketchToolsByLayout[kind].map((tool) => (
           <ToolButton key={tool} tool={tool} bar={props} />
         ))}
         <button

@@ -35,6 +35,7 @@ import {
   type SketchKind,
   type SketchSize,
 } from '../../lib/sketchChoices';
+import { startPlaySpeech } from '../../lib/sketchLayoutCommands';
 import {
   runSketchTool,
   setSketchLink,
@@ -74,7 +75,10 @@ function LoadingField({ prompt }: { prompt: string }) {
  * @returns the state and the handlers
  */
 function useSketchState() {
+  const { t } = useSketchTranslation();
   const editorRef = useRef<Editor | null>(null);
+  // A poem's Centre (board D15): only the look changes, so it lives here, not in the text.
+  const [isCentred, setIsCentred] = useState(false);
   const [isReady, setIsReady] = useState(false);
   const [snapshot, setSnapshot] = useState<SketchSnapshot>(emptySnapshot);
   const [openRow, setOpenRow] = useState<OpenRow>('none');
@@ -82,12 +86,20 @@ function useSketchState() {
     editorRef.current = editor;
     setIsReady(true);
   }, []);
-  /** Runs a tool, or opens the Link row. */
+  /** Runs a tool; Link opens its row, Centre flips the poem's look, Character adds a name. */
   function onTool(tool: SketchTool) {
     const editor = editorRef.current;
     if (editor === null) return;
     if (tool === 'link') {
       setOpenRow((open) => (open === 'link' ? 'none' : 'link'));
+      return;
+    }
+    if (tool === 'centre') {
+      setIsCentred((centred) => !centred);
+      return;
+    }
+    if (tool === 'character') {
+      startPlaySpeech(editor, t('nameWord'));
       return;
     }
     runSketchTool(editor, tool);
@@ -99,6 +111,7 @@ function useSketchState() {
   return {
     editorRef,
     isReady,
+    isCentred,
     snapshot,
     setSnapshot,
     openRow,
@@ -166,7 +179,9 @@ export function LandingWriteSketch({ button }: { button: string }) {
         onKindChange={setKind}
         size={size}
         onSizeChange={setSize}
-        pressed={sketch.snapshot.pressed}
+        pressed={
+          sketch.isCentred ? [...sketch.snapshot.pressed, 'centre'] : sketch.snapshot.pressed
+        }
         isReady={sketch.isReady}
         onTool={sketch.onTool}
         isMoreOpen={isMoreOpen}
@@ -192,6 +207,7 @@ export function LandingWriteSketch({ button }: { button: string }) {
             label={t('textLabel')}
             placeholder={prompt}
             layout={kind}
+            isCentred={sketch.isCentred}
             sizeStyle={sketchSizeStyles[size]}
             onReady={sketch.onReady}
             onChange={sketch.setSnapshot}
