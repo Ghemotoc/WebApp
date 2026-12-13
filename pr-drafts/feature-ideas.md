@@ -10,6 +10,10 @@ Format when sent: a user story (As a, I want, so that), Given/When/Then criteria
 
 ## Sent
 
+### Sent 13 Dec 2026 (doc "Product: feature ideas", Tracker rows plus category tabs; also sent to DESIGN to draw, Robert's 06:47 UTC rule)
+
+11 ideas, IDEA-20261213-1 to 11: continue on my phone with a QR code, reading time that learns my own pace, tense-switch check in a draft, download a chapter in standard manuscript format, classics on screen (films and series made from them), comments I haven't answered yet, reading sprints together in spaces, a literary terms glossary with classic examples, report a wrong link preview, a private submission tracker for outside calls, an easy-read Terms and Privacy summary for teens. Top 3 to Robert: unanswered comments, manuscript format, report a wrong link preview.
+
 ### Sent 12 Dec 2026 (doc "Product: feature ideas", Tracker rows plus category tabs; also sent to DESIGN to draw, Robert's 06:47 UTC rule)
 
 8 ideas, IDEA-20261212-11 to 18 (-1, -2 were added earlier by hand and -3 to -8 are DESIGN's numbers): a nudge when only one way to log in is left, signed-in devices say how each got in, turn my forum post into a chapter draft, a try-it writing box after a shared chapter, a private question to the teacher on an assignment, which chapter brought new followers, private star ratings for the reader alone, hide the numbers on a writer's own pages.
