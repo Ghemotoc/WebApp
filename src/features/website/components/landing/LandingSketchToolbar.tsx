@@ -11,7 +11,6 @@
  * Who uses it: LandingWriteSketch. What it calls: CompactSegments and the icons.
  */
 import type { ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { CompactSegments } from '@/components/ui/CompactSegments';
@@ -24,6 +23,8 @@ import {
   QuoteIcon,
   StanzaIcon,
 } from '@/features/writing/components/EditorToolbarIcons';
+
+import { useSketchTranslation } from '../../registerSketchTranslations';
 
 import {
   nextSketchSize,
@@ -85,7 +86,7 @@ function ToolButton({
   tool: SketchTool;
   bar: LandingSketchToolbarProps;
 }): ReactNode {
-  const { t } = useTranslation();
+  const { t } = useSketchTranslation();
   const isPressable = pressableSketchTools.includes(tool);
   // Under 600 px only the phone's tools show, unless More is open.
   const phoneHidden =
@@ -93,7 +94,7 @@ function ToolButton({
   return (
     <button
       type="button"
-      aria-label={t(`website.landing.sketch.tools.${tool}`)}
+      aria-label={t(`tools.${tool}`)}
       aria-pressed={isPressable ? bar.pressed.includes(tool) : undefined}
       aria-disabled={bar.isReady ? undefined : true}
       // Keep the caret in the text: a press must not move focus before the command runs.
@@ -113,23 +114,23 @@ function ToolButton({
  * @returns the bar
  */
 export function LandingSketchToolbar(props: LandingSketchToolbarProps) {
-  const { t } = useTranslation();
+  const { t } = useSketchTranslation();
   const { kind, onKindChange, size, onSizeChange, isMoreOpen, onMoreToggle } = props;
   return (
     <div className="flex flex-wrap items-center gap-1 border-b border-hairline bg-paper px-3 py-2">
       <CompactSegments<SketchKind>
-        legend={t('website.landing.sketch.layoutLabel')}
+        legend={t('layoutLabel')}
         name="landing-sketch-layout"
         options={sketchKinds.map((value) => ({
           value,
-          label: t(`website.landing.sketch.${value}`),
+          label: t(`${value}`),
         }))}
         value={kind}
         onChange={onKindChange}
       />
       <div
         role="group"
-        aria-label={t('website.landing.sketch.toolbarLabel')}
+        aria-label={t('toolbarLabel')}
         className="ml-2 flex flex-wrap items-center gap-1"
       >
         {sketchTools.map((tool) => (
@@ -137,7 +138,7 @@ export function LandingSketchToolbar(props: LandingSketchToolbarProps) {
         ))}
         <button
           type="button"
-          aria-label={t('website.landing.sketch.more')}
+          aria-label={t('more')}
           aria-expanded={isMoreOpen}
           onClick={onMoreToggle}
           className={`${toolClassName} min-[600px]:hidden`}
@@ -148,8 +149,8 @@ export function LandingSketchToolbar(props: LandingSketchToolbarProps) {
       {/* "Aa" is a picture of the action; the button's name says what it is and the size now. */}
       <button
         type="button"
-        aria-label={t('website.landing.sketch.textSize', {
-          size: t(`website.landing.sketch.sizes.${size}`),
+        aria-label={t('textSize', {
+          size: t(`sizes.${size}`),
         })}
         onClick={() => onSizeChange(nextSketchSize[size])}
         className="ml-auto inline-flex min-h-11 items-center rounded-field px-3 type-label text-ink-heading hover:bg-tint"

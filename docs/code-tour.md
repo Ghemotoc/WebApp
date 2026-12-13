@@ -769,7 +769,9 @@ every 2 minutes run-link-card-worker → run_link_card_worker() → pg_net → s
 a shared link → server/link-preview.ts → get_link_preview() → card { path, alt } → og:image 1200 × 630
 a profile     → server/profile-head.ts → profile_search_head() → card (adults with open profiles only)
 a space/thread → server/space-head.ts → space_search_head() → the space's or thread's card, or the
-               card that names nothing for a private space or class (one per language, link_card_fixed_subject())
+               card that names nothing for a private space or class (one per language, link_card_fixed_subject());
+               a public space's own page also gets its description as og:description, a public thread's page
+               "<title> Join the talk in <space> on <site>." (canvas Version 97)
 cms_versions / landing_page_versions / landing_pages change → link_card_mark_website_change(), link_card_mark_landing_change()
 hourly mark-website-link-cards → link_card_mark_website_due() (versions go live on a date, not on a change)
 a website page → server/website-head.ts → website_link_card() → the help page's or guide's card, else the site card
@@ -780,7 +782,7 @@ a landing page → server/landing-preview.ts → landing_link_card() → the pag
               (the inviter's language, else English) and, like the staff page, says noindex
 ```
 
-What a card may show is decided in the database (`link_card_story_details()`, `link_card_writer_details()`, `link_card_chapter_details()`, `link_card_space_details()`, `link_card_thread_details()`), never in the function: an Adult story with sexual content, nudity or an Erotica genre draws the plain cover (every other story its cover's colour), an Adult story adds "For mature readers", a writer card has no likes, reads or followers, and an under-18's profile has no card, a chapter card never shows the chapter's text, a classic's chapters share the classic's card, a space or thread card never names who posted, and a website card never copies an offer or an age (`link_card_one_a_language_details()`, `link_card_help_details()`, `link_card_guide_details()`, `link_card_landing_details()`). The card words come from `src/locales/<language>/linkCards.json`. A card whose words use letters the fonts lack (Arabic, Chinese, emoji) is saved as undrawable and the page keeps the colour square. Tests: `498`, `499`, `500`, `521`, `supabase/functions/link-cards/*.test.ts`, `server/link-preview.test.ts`, `server/profile-head.test.ts`, `server/space-head.test.ts`, `server/website-head.test.ts`, `server/landing-preview.test.ts`, `server/join-head.test.ts`.
+What a card may show is decided in the database (`link_card_story_details()`, `link_card_writer_details()`, `link_card_chapter_details()`, `link_card_space_details()`, `link_card_thread_details()`), never in the function: an Adult story with sexual content, nudity or an Erotica genre draws the plain cover (every other story its cover's colour), an Adult story adds "For mature readers", a writer card has no likes, reads or followers, and an under-18's profile has no card, a chapter card never shows the chapter's text, a classic's chapters share the classic's card, a space or thread card never names who posted, and a website card never copies an offer or an age (`link_card_one_a_language_details()`, `link_card_help_details()`, `link_card_guide_details()`, `link_card_landing_details()`). The card words come from `src/locales/<language>/linkCards.json`. A card whose words use letters the fonts lack (Arabic, Chinese, emoji) is saved as undrawable and the page keeps the colour square. Tests: `498`, `499`, `500`, `521`, `524`, `supabase/functions/link-cards/*.test.ts`, `server/link-preview.test.ts`, `server/profile-head.test.ts`, `server/space-head.test.ts`, `server/website-head.test.ts`, `server/landing-preview.test.ts`, `server/join-head.test.ts`.
 
 ### One journey through the whole epic (S1-E13-QA)
 

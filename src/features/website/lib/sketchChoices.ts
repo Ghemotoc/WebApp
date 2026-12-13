@@ -31,7 +31,7 @@ export const sketchSizeStyles: Record<SketchSize, CSSProperties | undefined> = {
 
 /** The story field's prompt for each layout: a poem starts line by line, a play with a name. */
 export const sketchPlaceholderKeys: Record<SketchKind, string> = {
-  prose: 'website.landing.sketch.textPlaceholder',
-  poem: 'website.landing.sketch.poemPlaceholder',
-  play: 'website.landing.sketch.playPlaceholder',
+  prose: 'textPlaceholder',
+  poem: 'poemPlaceholder',
+  play: 'playPlaceholder',
 };

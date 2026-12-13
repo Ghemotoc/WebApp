@@ -332,47 +332,7 @@
       "guessButton": "Which story is this?",
       "guessHeading": "Which story is this?",
       "guessRight": "Right: it is <b>{{title}}</b> by {{author}}.",
-      "guessWrong": "Not this one. It is <b>{{title}}</b> by {{author}}.",
-      "sketch": {
-        "prose": "Prose",
-        "poem": "Poem",
-        "play": "Play",
-        "layoutLabel": "Layout",
-        "poemPlaceholder": "Write a line, then press Enter for the next one. Nothing is saved until you join.",
-        "playPlaceholder": "MARA: a character's name, then what they say. Nothing is saved until you join.",
-        "textSize": "Text size: {{size}}",
-        "sizes": {
-          "small": "Small",
-          "medium": "Medium",
-          "large": "Large"
-        },
-        "titleLabel": "Chapter title",
-        "titlePlaceholder": "Chapter title",
-        "textLabel": "Story text",
-        "textPlaceholder": "Start writing here. Nothing is saved until you join.",
-        "words_one": "{{count}} word",
-        "words_few": "{{count}} words",
-        "words_other": "{{count}} words",
-        "toolbarLabel": "Formatting",
-        "more": "More formatting",
-        "tools": {
-          "bold": "Bold",
-          "italic": "Italic",
-          "heading": "Heading",
-          "quote": "Quote",
-          "list": "List",
-          "sceneBreak": "Scene break",
-          "picture": "Picture",
-          "link": "Link",
-          "undo": "Undo"
-        },
-        "pictureNote": "Pictures need an account, because every picture is checked before anyone sees it.",
-        "pictureJoin": "Join free to add pictures",
-        "linkLabel": "Link address",
-        "linkAdd": "Add link",
-        "linkCancel": "Cancel",
-        "linkProblem": "Type a web address, such as example.org."
-      }
+      "guessWrong": "Not this one. It is <b>{{title}}</b> by {{author}}."
     },
     "allGenres": "Every genre",
     "genreChips": "Show trending stories by genre",

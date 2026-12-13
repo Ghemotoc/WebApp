@@ -62,8 +62,10 @@ grant execute on all functions in schema pg_temp to anon, authenticated, service
 
 /* ---------- 1. The fingerprint and who may call what ---------- */
 
-select is(public.link_card_drawing_version(), 'v88', 'the drawing''s version is Version 88''s');
-select is(public.link_card_fingerprint('{"kind": "join"}'::jsonb), md5('v88:{"kind": "join"}'),
+-- LINKCARDS-FIT moved the drawing to 'v96' (524); the fingerprint follows whatever version is live.
+select ok(public.link_card_drawing_version() ~ '^v[0-9]+$', 'the drawing has a version');
+select is(public.link_card_fingerprint('{"kind": "join"}'::jsonb),
+  md5(public.link_card_drawing_version() || ':{"kind": "join"}'),
   'a card''s fingerprint is the drawing''s version and its details');
 select col_not_null('public', 'link_cards', 'draw_failures', 'every card counts its failed drawings');
 

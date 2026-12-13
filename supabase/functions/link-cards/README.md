@@ -26,16 +26,22 @@ Robert, 11 Dec 2026: "Supabase, on each change").
   WOFF2), from Fontsource, under the SIL Open Font Licence (`fonts/OFL-*.txt`). Each weight is one
   file with every letter set merged in by `scripts/link-cards/merge-card-fonts.py`: with separate
   letter-set files satori drew Ă in the wrong weight and Ț as an empty box.
-- `fit.ts` (Version 50, the sizing system): measures words with the fonts' real advance widths in
-  `font-widths.ts` (made by `scripts/link-cards/make-card-font-widths.py` from the same WOFF files;
-  run it again whenever the fonts change) plus a 2% margin for kerning, then steps a title down
-  (Version 88, about 1.3 times the Version 50 sizes: large 124, normal 108, sentence 96, then
-  100, 96, 92, 84, 76), breaks it into two balanced lines and only then cuts it with "…", never
-  under 76 px. The site and join headlines keep one sentence a line, so they sit on three lines.
-  Quotes are 96/108 in two lines, then 86 (two) and 76 (three), broken at the comma, colon or
-  semicolon nearest the middle. The other Version 88 sizes live in `card-parts.ts`: kicker
-  36/42, line 44/58, facts 36/44 (under the button, one fact a line, when they don't fit beside
-  it), byline 42/52, source 34/42, the button 88 px tall with 36 px words. Tested by `fit.test.ts`.
+- `fit.ts` (Version 96, the fit system, Robert, 12 Dec 2026; P07 "How the words fit" is the
+  spec and P08 "The longest words" the stress test): measures words with the fonts' real advance
+  widths in `font-widths.ts` (made by `scripts/link-cards/make-card-font-widths.py` from the same
+  WOFF files; run it again whenever the fonts change) plus a 2% margin for kerning. A title steps
+  down 8 px at a time on one line (large 124, normal 108, sentence 96) to 72, then takes two
+  balanced lines at 84, 76 or 68, then three lines at 64 cut with "…"; a title with no spaces
+  stays on one line down to 56. A quote keeps 40 letters at most (108, 96, 84 or 76 px). The
+  writer line ("by @username", Version 95: always its own line) is 42, 36 or 30 px: a pen name
+  then wraps to two lines, a username is cut by letters. Other lines 42 or 36, then two lines at
+  36. The kicker's second part drops first; the facts beside the button drop last fact first (a
+  lone fact cut with "…", or dropped when fewer than 12 letters fit). Tested by `fit.test.ts`.
+- `top-fit.ts` (Version 96): fits a card's words together with `fittedTop()`. The words above the
+  button get 398 px (518 with no button); past that, in order, the quote and then the title lose
+  a line, the story's line goes to one, the line under the title drops, the kicker drops. The
+  writer line never drops. Every drawing (`drawings.ts`, `more-drawings.ts`,
+  `website-drawings.ts`) builds its words as `TopPart`s. Tested by `top-fit.test.ts`.
 - `opening-line.ts` (Version 49): the classic card's quote, the first sentence of the first
   published chapter cut at a word under 60 characters. The database sends the chapter's start
   (`opening` in `link_card_story_details()`) only for classics, never a writer's text.

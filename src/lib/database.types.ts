@@ -17335,6 +17335,7 @@ export type Database = {
       };
       link_card_worker_save: { Args: { items: Json }; Returns: Json };
       link_card_writer_details: { Args: { person_id: string }; Returns: Json };
+      link_card_writer_name: { Args: { handle: string; pen_name: string }; Returns: string };
       list_default_sort: { Args: { list_kind: string }; Returns: string };
       list_holds_story: {
         Args: {

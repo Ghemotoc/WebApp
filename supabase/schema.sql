@@ -36976,7 +36976,7 @@ CREATE OR REPLACE FUNCTION "public"."link_card_drawing_version"() RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select 'v88'::text;
+  select 'v96'::text;
 $$;
 
 
@@ -37551,7 +37551,6 @@ CREATE OR REPLACE FUNCTION "public"."link_card_space_details"("target_space_id" 
       'kind', 'space',
       'language', public.link_card_language(profiles.locale),
       'name', spaces.name,
-      'line', nullif(btrim(spaces.description), ''),
       'posting', spaces.posting) end
   from public.spaces
   join public.profiles on profiles.id = spaces.user_id
@@ -37588,7 +37587,12 @@ begin
     'kind', case when story.classic_author_id is null then 'story' else 'classic' end,
     'language', card_language,
     'title', story.title,
-    'writer', (select public.story_writer_name(story.id, profiles.handle, profiles.pen_name)
+    -- LINKCARDS-FIT (canvas Version 94): a classic names its author; anyone else is named by
+    -- pen name, else "@username", as every card writes a member's name.
+    'writer', (select coalesce(
+                 (select classic_authors.name from public.classic_authors
+                  where classic_authors.id = story.classic_author_id),
+                 public.link_card_writer_name(profiles.handle, profiles.pen_name))
                from public.profiles where profiles.id = story.user_id),
     'blurb', nullif(btrim(story.blurb), ''),
     'rating', story.rating,
@@ -37839,7 +37843,8 @@ begin
   return jsonb_build_object(
     'kind', 'writer',
     'language', public.link_card_language(person.locale),
-    'name', public.display_name(person.handle, person.pen_name),
+    -- LINKCARDS-FIT (canvas Version 94): pen name, else "@username".
+    'name', public.link_card_writer_name(person.handle, person.pen_name),
     'line', nullif(btrim(person.headline), ''),
     'story_count', cardinality(shown_stories),
     'chapter_count', (select count(*) from public.chapters
@@ -37850,6 +37855,21 @@ $$;
 
 
 ALTER FUNCTION "public"."link_card_writer_details"("person_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_writer_name"("handle" "text", "pen_name" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(nullif(btrim(pen_name), ''), '@' || handle);
+$$;
+
+
+ALTER FUNCTION "public"."link_card_writer_name"("handle" "text", "pen_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_writer_name"("handle" "text", "pen_name" "text") IS 'How a link card names a member: the pen name, else @username (LINKCARDS-FIT, canvas Version 94).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."list_default_sort"("list_kind" "text") RETURNS "text"
@@ -61576,33 +61596,46 @@ declare
   space public.spaces;
   is_searchable boolean;
   card jsonb;
+  space_description text;
+  found_thread_id uuid;
+  thread_details jsonb;
 begin
   -- Step 1: the live space behind the slug; none has no card and stays out of search.
   select * into space from public.spaces
   where spaces.slug = wanted_slug and spaces.deleted_at is null
   limit 1;
   if not found then
-    return jsonb_build_object('indexable', false, 'card', null);
+    return jsonb_build_object('indexable', false, 'card', null, 'description', null, 'thread', null);
   end if;
   is_searchable := public.space_is_searchable(space.id);
-  -- Step 2: a fully public space: the thread's card, else the space's.
+  -- Step 2: a fully public space: the thread's card and details (title and space name, for the
+  -- page's description), else the space's card and description.
   if is_searchable then
     if wanted_thread_number is not null then
-      select public.link_card_of('thread', forum_threads.id) into card
+      select forum_threads.id into found_thread_id
       from public.forum_threads
       join public.forums on forums.id = forum_threads.forum_id
       where forums.space_id = space.id and forum_threads.thread_number = wanted_thread_number
         and forum_threads.deleted_at is null
       limit 1;
+      if found_thread_id is not null then
+        card := public.link_card_of('thread', found_thread_id);
+        -- Null for a thread moderators hid, which then gets the space's words.
+        thread_details := public.link_card_thread_details(found_thread_id);
+      end if;
+    end if;
+    if thread_details is null then
+      space_description := nullif(btrim(space.description), '');
     end if;
     card := coalesce(card, public.link_card_of('space', space.id));
-  -- Step 3: any other live space: the card that names nothing (P07).
+  -- Step 3: any other live space: the card that names nothing (P07), and no description.
   elsif not public.is_moderated_away('space', space.id) then
     card := public.link_card_of(
       case when space.kind = 'class' then 'class' else 'private_space' end,
       public.link_card_fixed_subject('ro'));
   end if;
-  return jsonb_build_object('indexable', is_searchable, 'card', card);
+  return jsonb_build_object('indexable', is_searchable, 'card', card, 'description', space_description,
+    'thread', thread_details);
 end;
 $$;
 
@@ -61610,7 +61643,7 @@ $$;
 ALTER FUNCTION "public"."space_search_head"("wanted_slug" "text", "wanted_thread_number" bigint) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."space_search_head"("wanted_slug" "text", "wanted_thread_number" bigint) IS 'Whether a space''s pages may be listed by search engines, and the link card its links show (the space''s or thread''s, or one that names nothing for a private space or class), by slug (GROWTH-4, NEWLOOK-13b).';
+COMMENT ON FUNCTION "public"."space_search_head"("wanted_slug" "text", "wanted_thread_number" bigint) IS 'Whether a space''s pages may be listed by search engines, the link card its links show (the space''s or thread''s, or one that names nothing for a private space or class) and a fully public space''s description or public thread''s title and space name for the page''s og:description, by slug (GROWTH-4, NEWLOOK-13b, LINKCARDS-FIT Version 97).';
 
 
 
@@ -90369,6 +90402,10 @@ GRANT ALL ON FUNCTION "public"."link_card_worker_save"("items" "jsonb") TO "serv
 
 
 REVOKE ALL ON FUNCTION "public"."link_card_writer_details"("person_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_writer_name"("handle" "text", "pen_name" "text") FROM PUBLIC;
 
 
 

@@ -44,8 +44,8 @@
     "storyBy": "{{story}} · by {{writer}}",
     "publicSpace": "Public space",
     "threadIn": "Thread · {{space}}",
-    "membersPost": "Anyone can read · members post",
-    "anyonePosts": "Anyone can read and post",
+    "membersPost": "Anyone can read. Members post.",
+    "anyonePosts": "Anyone can read and post.",
     "privateSpaceTitle": "Members only",
     "privateSpaceLine": "Join with an invite from a member.",
     "classes": "Class",
@@ -103,5 +103,8 @@
     "landing": "{{title}} on {{site}}.",
     "join": "Join {{site}} free: {{headline}}",
     "invite": "An invitation to join {{site}}."
+  },
+  "pageDescription": {
+    "thread": "{{title}} Join the talk in {{space}} on {{site}}."
   }
 }

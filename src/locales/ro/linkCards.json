@@ -44,8 +44,8 @@
     "storyBy": "{{story}} · de {{writer}}",
     "publicSpace": "Spațiu public",
     "threadIn": "Discuție · {{space}}",
-    "membersPost": "Oricine citește · membrii scriu",
-    "anyonePosts": "Oricine citește și scrie",
+    "membersPost": "Oricine citește. Membrii scriu.",
+    "anyonePosts": "Oricine citește și scrie.",
     "privateSpaceTitle": "Doar pentru membri",
     "privateSpaceLine": "Intri cu o invitație de la un membru.",
     "classes": "Clasă",
@@ -103,5 +103,8 @@
     "landing": "{{title}} pe {{site}}.",
     "join": "Înscrie-te gratuit pe {{site}}: {{headline}}",
     "invite": "O invitație pe {{site}}."
+  },
+  "pageDescription": {
+    "thread": "{{title}} Intră în discuție în {{space}} pe {{site}}."
   }
 }
