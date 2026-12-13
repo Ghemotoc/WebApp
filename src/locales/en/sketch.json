@@ -29,11 +29,19 @@
     "quote": "Quote",
     "list": "List",
     "sceneBreak": "Scene break",
+    "poemTitle": "Poem title",
+    "stanzaBreak": "Stanza break",
+    "centre": "Centre",
+    "act": "Act",
+    "scene": "Scene",
+    "character": "Character",
+    "direction": "Direction",
     "link": "Link",
     "undo": "Undo"
   },
   "linkLabel": "Link address",
   "linkAdd": "Add link",
   "linkCancel": "Cancel",
-  "linkProblem": "Type a web address, such as example.org."
+  "linkProblem": "Type a web address, such as example.org.",
+  "nameWord": "Name"
 }

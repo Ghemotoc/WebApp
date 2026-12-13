@@ -4,7 +4,8 @@
  * Proves: Prose, Poem and Play change the story field's layout, look and prompt and the title's
  * prompt; Aa steps the text size; the eight tools are there in the board's order with no Picture
  * (Robert, 13 Dec 2026), Bold formats the text and shows pressed, Link refuses an address the
- * platform doesn't allow, and Join free keeps the formatted text as chapter Markdown.
+ * platform doesn't allow, and Join free keeps the formatted text as chapter Markdown; a poem
+ * and a play get their own bars, and Centre sets a poem in the centre.
  * Who runs it: `npm test` (Vitest).
  */
 import type { Editor } from '@tiptap/core';
@@ -85,6 +86,47 @@ describe('LandingWriteSketch', () => {
       'Undo',
       'More formatting',
     ]);
+  });
+
+  it('changes the bar with the layout, as the chapter editor does', async () => {
+    await drawSketch();
+    /** The names of the bar's buttons now. */
+    const toolNames = () =>
+      within(screen.getByRole('group', { name: 'Formatting' }))
+        .getAllByRole('button')
+        .map((button) => button.getAttribute('aria-label'));
+
+    fireEvent.click(screen.getByRole('radio', { name: 'Poem' }));
+    expect(toolNames()).toEqual([
+      'Bold',
+      'Italic',
+      'Poem title',
+      'Stanza break',
+      'Centre',
+      'Link',
+      'Undo',
+      'More formatting',
+    ]);
+
+    fireEvent.click(screen.getByRole('radio', { name: 'Play' }));
+    expect(toolNames()).toEqual([
+      'Bold',
+      'Italic',
+      'Act',
+      'Scene',
+      'Character',
+      'Direction',
+      'Undo',
+      'More formatting',
+    ]);
+  });
+
+  it('sets a poem in the centre with Centre', async () => {
+    const storyField = await drawSketch();
+    fireEvent.click(screen.getByRole('radio', { name: 'Poem' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Centre' }));
+    expect(screen.getByRole('button', { name: 'Centre' })).toHaveAttribute('aria-pressed', 'true');
+    expect(storyFrame(storyField)).toHaveClass('tmc-poem--centre');
   });
 
   it('refuses a link address the platform does not allow', async () => {

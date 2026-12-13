@@ -11,11 +11,12 @@
  */
 import type { Editor } from '@tiptap/core';
 import { EditorContent, useEditor } from '@tiptap/react';
-import { useEffect, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 
 import { cleanPastedHtml } from '@/features/writing/lib/pasteCleaning';
 
 import { activeSketchTools, sketchExtensions, type SketchTool } from '../../lib/sketchEditor';
+import { PoemSwitch } from '../../lib/sketchLayoutCommands';
 import { countSketchWords } from '../../lib/sketchWords';
 
 /**
@@ -42,8 +43,10 @@ export interface LandingSketchEditorProps {
   label: string;
   /** The prompt shown while the field is empty, which follows the layout. */
   placeholder: string;
-  /** The layout, as data-layout for the styles. */
+  /** The layout, as data-layout and the chapter text's layout class. */
   layout: string;
+  /** A poem set in the centre (the poem's Centre tool). */
+  isCentred: boolean;
   /** The text size picked with Aa, or undefined for the reading size. */
   sizeStyle: CSSProperties | undefined;
   onReady: (editor: Editor) => void;
@@ -71,9 +74,12 @@ function snapshotOf(editor: Editor): SketchSnapshot {
  * @returns the field
  */
 export function LandingSketchEditor(props: LandingSketchEditorProps) {
-  const { label, placeholder, layout, sizeStyle, onReady, onChange } = props;
+  const { label, placeholder, layout, isCentred, sizeStyle, onReady, onChange } = props;
+  // The poem's Enter key asks this switch on each press, so a change of layout needs no new
+  // editor; the effect below keeps it in step with the layout.
+  const [poemSwitch] = useState(() => new PoemSwitch(layout === 'poem'));
   const editor = useEditor({
-    extensions: sketchExtensions(),
+    extensions: sketchExtensions(poemSwitch),
     content: '',
     editorProps: {
       attributes: {
@@ -89,6 +95,10 @@ export function LandingSketchEditor(props: LandingSketchEditorProps) {
     // Every keystroke and every caret move updates the word count and the pressed tools.
     onTransaction: ({ editor: changed }) => onChange(snapshotOf(changed)),
   });
+  // Keep the poem's Enter key on only while the layout is Poem.
+  useEffect(() => {
+    poemSwitch.set(layout === 'poem');
+  }, [poemSwitch, layout]);
   // Step 1: hand the editor to the toolbar once it exists.
   useEffect(() => {
     if (editor !== null) onReady(editor);
@@ -97,7 +107,9 @@ export function LandingSketchEditor(props: LandingSketchEditorProps) {
   const isEmpty = editor?.isEmpty ?? true;
   return (
     <div
-      className={`tmc-chapter-text tmc-chapter-text--editor relative ${layoutClassNames[layout] ?? ''}`}
+      className={`tmc-chapter-text tmc-chapter-text--editor relative ${layoutClassNames[layout] ?? ''} ${
+        layout === 'poem' && isCentred ? 'tmc-poem--centre' : ''
+      }`}
       data-layout={layout}
       style={sizeStyle}
     >

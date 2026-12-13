@@ -145,8 +145,9 @@ test('a sketch kept on the home page is a draft in the new account on another de
     await expect(card.getByText(sketchTitle)).toBeVisible();
     await expect(card.getByText('8 words')).toBeVisible();
     await expect(card.getByText('saved when you joined')).toBeVisible();
-    // The writing itself shows, not only a count (canvas V65).
-    await expect(card.locator('blockquote')).toHaveText('Rain on the glass,');
+    // The writing itself shows, not only a count (canvas V65): the poem's first stanza, line by
+    // line, without its Markdown marks (Enter is a new line in a poem since 13 Dec 2026).
+    await expect(card.locator('blockquote')).toHaveText(`${sketchLines[0]}\n${sketchLines[1]}`);
     // Delete asks once more inline; Keep it puts the buttons and the focus back.
     await card.getByRole('button', { name: 'Delete', exact: true }).click();
     const confirm = card.getByRole('group', { name: 'Delete the draft for good?' });
