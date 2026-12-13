@@ -18729,6 +18729,10 @@ export type Database = {
         Args: { target_prompt_id: string; target_story_id: string };
         Returns: string;
       };
+      provider_email_verified_for_link: {
+        Args: { identity_data: Json; provider_name: string; target_user_id: string };
+        Returns: boolean;
+      };
       public_character_json: {
         Args: {
           as_preview: boolean;

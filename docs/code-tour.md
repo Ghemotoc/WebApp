@@ -860,7 +860,8 @@ Sign-up: SignUpForm → SocialSignUp → useSignUpForm.continueWith()       src/
 Log in: OtherWaysToLogIn → signInWithOAuth() or signInWithPasskey()
 Settings › Ways to log in: LoginMethodsSection → useLoginMethods       src/features/account/
   → my_login_methods(); Connect: expect_identity_link() → linkIdentity()
-  → guard_identity_link() (auth.identities) lets a provider join only when asked for
+  → guard_identity_link() (auth.identities) lets a provider join only when asked for,
+    or on its own with the same verified email: provider_email_verified_for_link() (SOCIAL-3)
   → notify_login_method_change() → login_method_added / _removed, always emailed
 ```
 
