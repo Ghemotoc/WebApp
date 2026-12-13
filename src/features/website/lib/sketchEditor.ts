@@ -1,7 +1,8 @@
 /**
  * sketchEditor: the formatting behind the home page's try-it editor (Robert, 12 Dec 2026: "the
  * mini writer did not copy all the features that we have in the design canvas"; board A02's
- * toolbar: Bold, Italic, Heading, Quote, List, Scene break, Picture, Link and Undo).
+ * toolbar: Bold, Italic, Heading, Quote, List, Scene break, Link and Undo; Picture left out until
+ * members can add pictures, Robert, 13 Dec 2026).
  *
  * The try-it editor runs the same TipTap formatting as the chapter editor (editorExtensions.ts:
  * headings 2 and 3, bold, italic, quote, bullet list, scene break and safe links; no code,
@@ -27,7 +28,6 @@ export const sketchTools = [
   'quote',
   'list',
   'sceneBreak',
-  'picture',
   'link',
   'undo',
 ] as const;
@@ -72,7 +72,7 @@ export function sketchExtensions() {
   ];
 }
 
-/** The commands behind the tools that change the text (Picture and Link open a row instead). */
+/** The commands behind the tools that change the text (Link opens a row instead). */
 const toolCommands: Partial<Record<SketchTool, (editor: Editor) => void>> = {
   bold: (editor) => editor.chain().focus().toggleBold().run(),
   italic: (editor) => editor.chain().focus().toggleItalic().run(),
@@ -88,8 +88,7 @@ const toolCommands: Partial<Record<SketchTool, (editor: Editor) => void>> = {
  *
  * @param editor - the try-it editor
  * @param tool - the tool pressed
- * @returns true when the tool changed the text, false for Picture and Link (the screen opens
- *   their row)
+ * @returns true when the tool changed the text, false for Link (the screen opens its row)
  */
 export function runSketchTool(editor: Editor, tool: SketchTool): boolean {
   const command = toolCommands[tool];

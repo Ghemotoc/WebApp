@@ -18,6 +18,17 @@ import { cleanPastedHtml } from '@/features/writing/lib/pasteCleaning';
 import { activeSketchTools, sketchExtensions, type SketchTool } from '../../lib/sketchEditor';
 import { countSketchWords } from '../../lib/sketchWords';
 
+/**
+ * The chapter text's layout class for each pick, so the field looks like the real editor's poem
+ * (stanza lines) or play (closer blocks) and not only its data-layout (Robert, 13 Dec 2026: "the
+ * editor should change too").
+ */
+const layoutClassNames: Record<string, string> = {
+  prose: '',
+  poem: 'tmc-poem',
+  play: 'tmc-play',
+};
+
 /** What the editor reports after each change. */
 export interface SketchSnapshot {
   words: number;
@@ -82,11 +93,11 @@ export function LandingSketchEditor(props: LandingSketchEditorProps) {
   useEffect(() => {
     if (editor !== null) onReady(editor);
   }, [editor, onReady]);
-  // Step 2: the field, with its prompt drawn behind it while it is empty.
+  // Step 2: the field, with its prompt drawn behind it while it is empty, in the layout's look.
   const isEmpty = editor?.isEmpty ?? true;
   return (
     <div
-      className="tmc-chapter-text tmc-chapter-text--editor relative"
+      className={`tmc-chapter-text tmc-chapter-text--editor relative ${layoutClassNames[layout] ?? ''}`}
       data-layout={layout}
       style={sizeStyle}
     >

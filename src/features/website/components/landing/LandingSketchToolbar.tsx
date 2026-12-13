@@ -2,7 +2,8 @@
  * LandingSketchToolbar: the bar on top of the home page's try-it editor (board A02's mini
  * editor; Robert, 12 Dec 2026: "the mini writer did not copy all the features that we have in
  * the design canvas"). In the board's order: Prose, Poem and Play, then Bold, Italic, Heading,
- * Quote, List, Scene break, Picture, Link and Undo, then Aa at the right. Under 600 px the bar
+ * Quote, List, Scene break, Link and Undo (no Picture until members
+ * can add pictures, Robert, 13 Dec 2026), then Aa at the right. Under 600 px the bar
  * keeps Bold, Italic, Heading and Undo, and More shows the rest (board A02 at 390 px).
  *
  * Each tool is a 36 px button with its line icon and its name for screen readers; the ones that
@@ -47,7 +48,6 @@ const toolIcons: Record<SketchTool, ReactNode> = {
   quote: <QuoteIcon />,
   list: <ListIcon />,
   sceneBreak: <StanzaIcon />,
-  picture: <ActionIcon name="picture" size={18} />,
   link: <LinkIcon />,
   undo: <ActionIcon name="undo" size={18} />,
 };
@@ -95,6 +95,8 @@ function ToolButton({
     <button
       type="button"
       aria-label={t(`tools.${tool}`)}
+      // The tool's name shows under it on hover and focus (index.css; Robert, 13 Dec 2026).
+      data-hover-label={t(`tools.${tool}`)}
       aria-pressed={isPressable ? bar.pressed.includes(tool) : undefined}
       aria-disabled={bar.isReady ? undefined : true}
       // Keep the caret in the text: a press must not move focus before the command runs.
@@ -139,6 +141,7 @@ export function LandingSketchToolbar(props: LandingSketchToolbarProps) {
         <button
           type="button"
           aria-label={t('more')}
+          data-hover-label={t('more')}
           aria-expanded={isMoreOpen}
           onClick={onMoreToggle}
           className={`${toolClassName} min-[600px]:hidden`}
@@ -152,6 +155,8 @@ export function LandingSketchToolbar(props: LandingSketchToolbarProps) {
         aria-label={t('textSize', {
           size: t(`sizes.${size}`),
         })}
+        data-hover-label={t('textSize', { size: t(`sizes.${size}`) })}
+        data-hover-label-align="end"
         onClick={() => onSizeChange(nextSketchSize[size])}
         className="ml-auto inline-flex min-h-11 items-center rounded-field px-3 type-label text-ink-heading hover:bg-tint"
       >

@@ -351,6 +351,31 @@ export async function updateMyStory(
 }
 
 /**
+ * Turns comments on or off for every chapter of the writer's own story, from the chapter
+ * editor's Chapter settings (Robert, 13 Dec 2026: "an option to turn off the comments from here
+ * directly"). update_my_story() keeps every key it isn't sent, so only comments_enabled changes;
+ * who can comment and a pause stay as Story settings left them.
+ *
+ * @param client - the shared Supabase client
+ * @param slug - the story's public address
+ * @param isOn - true to let readers comment, false to turn comments off
+ * @returns 'ok', 'not_active' or 'not_found'
+ * Errors: throws when the database refuses the change or can't be reached.
+ */
+export async function setMyStoryCommentsOn(
+  client: AppSupabaseClient,
+  slug: string,
+  isOn: boolean,
+): Promise<SettingsOutcome> {
+  const { data, error } = await client.rpc('update_my_story', {
+    story_slug: slug,
+    changes: { comments_enabled: isOn },
+  });
+  if (error !== null) throw new Error(`Could not save the comments setting: ${error.message}`);
+  return toSettingsOutcome(data);
+}
+
+/**
  * Saves the countries the writer's own story takes place in ("Set in"; CALM-9, board D02). The
  * database writes it to every edition of the story.
  *

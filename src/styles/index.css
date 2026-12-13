@@ -1892,9 +1892,67 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   -webkit-line-clamp: 2;
   line-clamp: 2;
 }
+/* Hover labels (Robert, 13 Dec 2026: "on hover people can see … what each item means"): an
+   icon button in an editor's bar carries data-hover-label with its name, and a small dark label
+   shows under it on hover and on keyboard focus, sooner than the browser's own title tooltip.
+   It is drawn by CSS only and adds nothing for screen readers: the button's aria-label already
+   names it. data-hover-label-align="end" pins it to the button's right edge, for a button at the
+   right of a box that clips (the try-it editor's Aa). Pop-overs may cast a shadow (DoD). */
+[data-hover-label] {
+  position: relative;
+}
+[data-hover-label]::after {
+  content: attr(data-hover-label);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  z-index: 40;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--chip-on);
+  color: var(--chip-on-text);
+  box-shadow: var(--shadow-popover);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 120ms ease 250ms,
+    visibility 0s linear 370ms;
+}
+[data-hover-label-align='end']::after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+[data-hover-label]:hover::after,
+[data-hover-label]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 120ms ease 250ms,
+    visibility 0s linear 250ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-hover-label]::after,
+  [data-hover-label]:hover::after,
+  [data-hover-label]:focus-visible::after {
+    transition: none;
+  }
+}
+
 /* ProseMirror's own needs: the placeholder-free empty paragraph still takes a line. */
 .tmc-chapter-text .ProseMirror {
   outline: none;
+  /* The global focus ring's 2 px halo (--focus-halo, white by day) drew a white frame across the
+     editor's prompt (Robert, 13 Dec 2026, home page try-it editor). The caret shows where the
+     focus is, as in the chapter editor. */
+  box-shadow: none;
   min-height: 320px;
 }
 .tmc-chapter-text .ProseMirror p.is-empty::before {
