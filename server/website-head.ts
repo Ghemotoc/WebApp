@@ -602,6 +602,17 @@ export function pictureTagsOf(
   page: { siteName: string; origin: string },
 ): string[] {
   if (head.card !== null && head.card !== undefined) return linkCardTags(head.card);
+  return sharePictureTags(page);
+}
+
+/**
+ * The site's share picture as picture tags (S1-E11-38): what a page shows while it has no drawn
+ * card. Also used by the log-in page's head (server/join-head.ts, LINKCARDS-V88).
+ *
+ * @param page - the site's name (the picture's alt text) and origin
+ * @returns the og:image and twitter:card tags
+ */
+export function sharePictureTags(page: { siteName: string; origin: string }): string[] {
   const picture = `${page.origin}${SHARE_PICTURE}`;
   return [
     `<meta property="og:image" content="${escapeHtml(picture)}">`,

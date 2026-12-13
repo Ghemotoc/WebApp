@@ -243,6 +243,8 @@ export interface CardWords {
     joinFree: string;
     invitation: string;
     inviteTitle: string;
+    /** The line under the invite card's title: "A member invited you to join." (Version 88). */
+    inviteLine: string;
     acceptInvitation: string;
     /** The one call to action on every card (canvas Version 48). */
     actions: {

@@ -33873,6 +33873,25 @@ COMMENT ON FUNCTION "public"."invite_code_hash"("code" "text") IS 'SHA-256 (hex)
 
 
 
+CREATE OR REPLACE FUNCTION "public"."invite_link_language"("code" "text") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.link_card_language(profiles.locale)
+  from public.invites
+  join public.profiles on profiles.id = invites.user_id
+  where invites.code_hash = public.invite_code_hash(code)
+  limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."invite_link_language"("code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."invite_link_language"("code" "text") IS 'The language of an invite link''s preview: the inviter''s interface language, ro or en, or null for an unknown code (LINKCARDS-V88).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."invite_new_adults_to_age_check"() RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -36947,6 +36966,28 @@ $$;
 ALTER FUNCTION "public"."link_card_details"("kind" "text", "subject" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."link_card_drawing_version"() RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select 'v88'::text;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_drawing_version"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_fingerprint"("details" "jsonb") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select md5(public.link_card_drawing_version() || ':' || details::text);
+$$;
+
+
+ALTER FUNCTION "public"."link_card_fingerprint"("details" "jsonb") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."link_card_fixed_details"("kind" "text", "subject" "uuid") RETURNS "jsonb"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -37614,31 +37655,46 @@ begin
     select * from public.link_cards
     where link_cards.stale
       and (link_cards.claimed_at is null or link_cards.claimed_at < now() - interval '5 minutes')
-    order by link_cards.updated_at
+    order by (link_cards.subject_kind in ('site', 'join', 'invite')) desc, link_cards.updated_at
     limit least(greatest(coalesce(batch_size, 25), 1), 50)
     for update skip locked
   loop
+    -- Step 1: a claim that ran out means the call that drew it died (the processor limit): count
+    -- it, and give up on this card for now after three in a row.
+    if card.claimed_at is not null then
+      if card.draw_failures + 1 >= 3 then
+        update public.link_cards set stale = false, claimed_at = null, draw_failures = 0
+        where link_cards.id = card.id;
+        raise warning 'link card % (%) stopped drawing three times in a row; due again on its next change',
+          card.id, card.subject_kind;
+        continue;
+      end if;
+      card.draw_failures := card.draw_failures + 1;
+    end if;
     details := public.link_card_details(card.subject_kind, card.subject_id);
-    -- Step 1: no card allowed any more: forget the file now (no 30-day grace) and say which.
+    -- Step 2: no card allowed any more: forget the file now (no 30-day grace) and say which.
     if details is null then
       if card.file_path is not null then
         withdrawn := withdrawn || to_jsonb(card.file_path);
       end if;
       update public.link_cards
       set file_path = null, alt_text = null, drawn_version = null, stale = false, claimed_at = null,
+          draw_failures = 0,
           previous_file_path = coalesce(card.file_path, card.previous_file_path),
           replaced_at = case when card.file_path is null then card.replaced_at end
       where link_cards.id = card.id;
       continue;
     end if;
-    version := md5(details::text);
-    -- Step 2: drawn (or found undrawable) from the same details already: nothing to draw.
+    version := public.link_card_fingerprint(details);
+    -- Step 3: drawn (or found undrawable) from the same details and drawing already: nothing to do.
     if card.drawn_version = version then
-      update public.link_cards set stale = false, claimed_at = null where link_cards.id = card.id;
+      update public.link_cards set stale = false, claimed_at = null, draw_failures = 0
+      where link_cards.id = card.id;
       continue;
     end if;
-    -- Step 3: due for drawing.
-    update public.link_cards set claimed_at = now() where link_cards.id = card.id;
+    -- Step 4: due for drawing.
+    update public.link_cards set claimed_at = now(), draw_failures = card.draw_failures
+    where link_cards.id = card.id;
     due := due || jsonb_build_object('card_id', card.id, 'version', version, 'details', details);
   end loop;
   return jsonb_build_object('due', due, 'withdrawn', withdrawn);
@@ -37649,8 +37705,38 @@ $$;
 ALTER FUNCTION "public"."link_card_worker_claim"("batch_size" integer) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."link_card_worker_claim"("batch_size" integer) IS 'The link cards due for drawing with what each may show, and the files of withdrawn cards; service role only (NEWLOOK-13b).';
+COMMENT ON FUNCTION "public"."link_card_worker_claim"("batch_size" integer) IS 'The link cards due for drawing with what each may show (the site, join and invitation cards first), and the files of withdrawn cards; service role only (NEWLOOK-13b, LINKCARDS-V88).';
 
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_worker_release"("target_card_id" "uuid", "is_failure" boolean) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  card public.link_cards;
+begin
+  select * into card from public.link_cards where link_cards.id = target_card_id for update;
+  -- Only a card that is still claimed; one saved or withdrawn meanwhile stays as it is.
+  if not found or card.claimed_at is null then
+    return;
+  end if;
+  if not is_failure then
+    update public.link_cards set claimed_at = null where link_cards.id = card.id;
+  elsif card.draw_failures + 1 >= 3 then
+    update public.link_cards set claimed_at = null, stale = false, draw_failures = 0
+    where link_cards.id = card.id;
+    raise warning 'link card % (%) failed to draw three times in a row; due again on its next change',
+      card.id, card.subject_kind;
+  else
+    update public.link_cards set claimed_at = null, draw_failures = card.draw_failures + 1
+    where link_cards.id = card.id;
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_worker_release"("target_card_id" "uuid", "is_failure" boolean) OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."link_card_worker_save"("items" "jsonb") RETURNS "jsonb"
@@ -37666,7 +37752,13 @@ declare
   unused jsonb := '[]'::jsonb;
 begin
   for item in select value from jsonb_array_elements(coalesce(items, '[]'::jsonb)) loop
-    -- Step 1: a well-formed file name and alt text (P07: every card has alt text). A card the
+    -- Step 1: a card the worker couldn't draw is only let go (LINKCARDS-V88).
+    if coalesce((item ->> 'failed')::boolean, false) or coalesce((item ->> 'released')::boolean, false) then
+      perform public.link_card_worker_release((item ->> 'card_id')::uuid,
+                                              coalesce((item ->> 'failed')::boolean, false));
+      continue;
+    end if;
+    -- Step 2: a well-formed file name and alt text (P07: every card has alt text). A card the
     -- worker can't draw (its words use letters the card fonts don't have, such as Arabic or
     -- Chinese) comes back as "undrawable": it keeps no file, so the page shows the colour square.
     if coalesce((item ->> 'undrawable')::boolean, false) then
@@ -37682,19 +37774,23 @@ begin
         raise exception 'Alt text is needed, at most 300 characters.' using errcode = 'invalid_parameter_value';
       end if;
     end if;
-    -- Step 2: only while the card still shows what the file was drawn from.
+    -- Step 3: only while the card still shows what the file was drawn from.
     select * into card from public.link_cards where link_cards.id = (item ->> 'card_id')::uuid for update;
-    if not found or md5(coalesce(public.link_card_details(card.subject_kind, card.subject_id)::text, ''))
-                    <> item ->> 'version' then
+    if not found or public.link_card_fingerprint(public.link_card_details(card.subject_kind, card.subject_id))
+                    is distinct from item ->> 'version' then
       if new_file is not null then
         unused := unused || to_jsonb(new_file);
       end if;
+      -- The details changed while it was drawn: let it go, so the next call draws the new ones.
+      if found then
+        update public.link_cards set claimed_at = null where link_cards.id = card.id;
+      end if;
       continue;
     end if;
-    -- Step 3: the new file; the one it replaces is kept 30 days for apps that cached it.
+    -- Step 4: the new file; the one it replaces is kept 30 days for apps that cached it.
     update public.link_cards
     set file_path = new_file, alt_text = new_alt, drawn_version = item ->> 'version',
-        drawn_at = now(), stale = false, claimed_at = null,
+        drawn_at = now(), stale = false, claimed_at = null, draw_failures = 0,
         previous_file_path = coalesce(card.file_path, card.previous_file_path),
         replaced_at = case when card.file_path is not null then now() else card.replaced_at end
     where link_cards.id = card.id;
@@ -37708,7 +37804,7 @@ $_$;
 ALTER FUNCTION "public"."link_card_worker_save"("items" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."link_card_worker_save"("items" "jsonb") IS 'Points link cards at their newly drawn files, keeping a replaced file 30 days; service role only (NEWLOOK-13b).';
+COMMENT ON FUNCTION "public"."link_card_worker_save"("items" "jsonb") IS 'Points link cards at their newly drawn files, keeping a replaced file 30 days, and lets go of cards the worker could not draw; service role only (NEWLOOK-13b, LINKCARDS-V88).';
 
 
 
@@ -73610,6 +73706,8 @@ CREATE TABLE IF NOT EXISTS "public"."link_cards" (
     "claimed_at" timestamp with time zone,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "draw_failures" integer DEFAULT 0 NOT NULL,
+    CONSTRAINT "link_cards_draw_failures_counted" CHECK (("draw_failures" >= 0)),
     CONSTRAINT "link_cards_file_name" CHECK ((("file_path" IS NULL) OR ("file_path" ~ '^[0-9a-f-]{36}\.png$'::"text"))),
     CONSTRAINT "link_cards_file_with_alt" CHECK ((("file_path" IS NULL) = ("alt_text" IS NULL))),
     CONSTRAINT "link_cards_kind_known" CHECK (("subject_kind" = ANY (ARRAY['story'::"text", 'writer'::"text", 'chapter'::"text", 'space'::"text", 'thread'::"text", 'private_space'::"text", 'class'::"text", 'site'::"text", 'help'::"text", 'guide'::"text", 'landing'::"text", 'join'::"text", 'invite'::"text"])))
@@ -73620,6 +73718,10 @@ ALTER TABLE "public"."link_cards" OWNER TO "postgres";
 
 
 COMMENT ON TABLE "public"."link_cards" IS 'kind: platform. One link preview card a story, writer, chapter, public space, thread, help page or writing guide version or landing page version (per language) has, plus the cards one a language: private space, class, site, join and invitation. The drawn file in the public link-cards bucket, its alt text and whether it is due again (NEWLOOK-13b). Never read by visitors directly: get_link_preview(), profile_search_head(), space_search_head(), website_link_card() and landing_link_card() give the file.';
+
+
+
+COMMENT ON COLUMN "public"."link_cards"."draw_failures" IS 'How many times in a row this card''s drawing failed or its call died; back to 0 once it is drawn or given up (LINKCARDS-V88).';
 
 
 
@@ -89631,6 +89733,12 @@ REVOKE ALL ON FUNCTION "public"."investor_months"("months" integer) FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."invite_link_language"("code" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."invite_link_language"("code" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."invite_link_language"("code" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."invite_new_adults_to_age_check"() FROM PUBLIC;
 
 
@@ -90089,6 +90197,14 @@ REVOKE ALL ON FUNCTION "public"."link_card_details"("kind" "text", "subject" "uu
 
 
 
+REVOKE ALL ON FUNCTION "public"."link_card_drawing_version"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_fingerprint"("details" "jsonb") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."link_card_fixed_details"("kind" "text", "subject" "uuid") FROM PUBLIC;
 
 
@@ -90199,6 +90315,10 @@ REVOKE ALL ON FUNCTION "public"."link_card_thread_details"("target_thread_id" "u
 
 REVOKE ALL ON FUNCTION "public"."link_card_worker_claim"("batch_size" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."link_card_worker_claim"("batch_size" integer) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_worker_release"("target_card_id" "uuid", "is_failure" boolean) FROM PUBLIC;
 
 
 

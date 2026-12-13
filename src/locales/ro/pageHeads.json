@@ -1,0 +1,18 @@
+{
+  "signUp": {
+    "title": "Înscrie-te pe {{productName}}: citește și scrie povești, capitol cu capitol",
+    "description": "Citește mai mult. Scrie mai mult. Discută cu lumea. Povești, poezii și eseuri, capitol cu capitol."
+  },
+  "invite": {
+    "title": "Un membru te-a invitat pe {{productName}}",
+    "description": "Un membru te-a invitat pe {{productName}}. Citește mai mult, scrie mai mult, discută cu lumea."
+  },
+  "signIn": {
+    "title": "Conectează-te la {{productName}}: continuă povestea de unde ai rămas",
+    "description": "Conectează-te la {{productName}} ca să citești, să scrii și să discuți despre povești, poezii și eseuri."
+  },
+  "staffSignIn": {
+    "title": "Conectare echipă · {{productName}}",
+    "description": "Conectarea pentru echipa {{productName}}. Aici se fac moderarea și administrarea site-ului, doar cu conturi de echipă."
+  }
+}

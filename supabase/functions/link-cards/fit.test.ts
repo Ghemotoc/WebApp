@@ -1,7 +1,9 @@
 /**
  * Tests for the cards' sizing system (fit.ts; board P07 "When the words are longer", canvas
- * Version 50): widths come from the fonts' own letter widths, titles sit on one line wherever they
- * can, quotes break at the mark nearest their middle, and nothing is cut without "…".
+ * Version 50; the bigger sizes of canvas Version 88, Robert, 12 Dec 2026): widths come from the
+ * fonts' own letter widths, titles sit on one line wherever they can and never shrink below 76 px,
+ * the home headline takes one sentence a line, quotes break at the mark nearest their middle, and
+ * nothing is cut without "…".
  */
 import { describe, expect, it } from 'vitest';
 
@@ -34,27 +36,28 @@ describe('measuring words with the card fonts', () => {
 
 describe('titles (one line wherever possible)', () => {
   it('keeps a short title on one line at the start size', () => {
-    expect(fitTitle('The Lamp Room', TITLE_ROOM)).toEqual({ lines: ['The Lamp Room'], fontSize: 84, lineHeight: 90 });
+    expect(fitTitle('The Lamp', TITLE_ROOM)).toEqual({ lines: ['The Lamp'], fontSize: 108, lineHeight: 112 });
   });
 
   it('steps a longer title down until it fits one line', () => {
-    const fitted = fitTitle('The Salt Mine Choir', TITLE_ROOM);
+    const fitted = fitTitle('The Salt Mine', TITLE_ROOM);
     expect(fitted.lines).toHaveLength(1);
-    expect(fitted.fontSize).toBeLessThan(84);
+    expect(fitted.fontSize).toBeLessThan(108);
+    expect(fitted.fontSize).toBeGreaterThanOrEqual(76);
     expect(textWidth(fitted.lines[0] ?? '', 'literata-600', fitted.fontSize, -0.02 * fitted.fontSize)).toBeLessThanOrEqual(
       TITLE_ROOM,
     );
   });
 
-  it('starts a writer’s name at 100 px and a sentence at 72 px', () => {
-    expect(fitTitle('inkwolf', TITLE_ROOM, 'large').fontSize).toBe(100);
-    expect(fitTitle('Which town?', TITLE_ROOM, 'sentence').fontSize).toBe(72);
+  it('starts a writer’s name at 124 px and a sentence at 96 px', () => {
+    expect(fitTitle('inkwolf', TITLE_ROOM, 'large').fontSize).toBe(124);
+    expect(fitTitle('Which town?', TITLE_ROOM, 'sentence').fontSize).toBe(96);
   });
 
-  it('balances a title too long for one line at 60 px over two lines, never one word alone', () => {
-    const title = 'The Lighthouse Keeper’s Daughter';
+  it('balances a title too long for one line at 76 px over two lines, never one word alone', () => {
+    const title = 'Winter at the Lantern House';
     const fitted = fitTitle(title, TITLE_ROOM);
-    expect(fitted.fontSize).toBe(60);
+    expect(fitted.fontSize).toBe(76);
     expect(fitted.lines).toHaveLength(2);
     expect(fitted.lines.join(' ')).toBe(title);
     expect((fitted.lines[1] ?? '').split(' ').length).toBeGreaterThan(1);
@@ -69,18 +72,19 @@ describe('titles (one line wherever possible)', () => {
 });
 
 describe('titles the page already breaks (the home headline, Version 57)', () => {
-  it('keeps the page’s break when both lines fit: "Read more. Write more." / "Talk about it."', () => {
+  it('puts each sentence on its own line, even when the page’s lines would fit (Robert, 12 Dec 2026)', () => {
     const fitted = fitTitleInLines(['Read more. Write more.', 'Talk about it.'], 1000, 'sentence');
-    expect(fitted.lines).toEqual(['Read more. Write more.', 'Talk about it.']);
+    expect(fitted.lines).toEqual(['Read more.', 'Write more.', 'Talk about it.']);
+    expect(fitted.fontSize).toBe(96);
   });
 
-  it('puts each sentence on its own line when a page line is too wide, as the home hero does', () => {
+  it('puts each sentence on its own line in the narrower column too, as the home hero does', () => {
     const fitted = fitTitleInLines(['Read more. Write more.', 'Talk about it.'], TITLE_ROOM, 'sentence');
     expect(fitted.lines).toEqual(['Read more.', 'Write more.', 'Talk about it.']);
   });
 
-  it('puts a short title on one line', () => {
-    expect(fitTitleInLines(['Read.', 'Write.'], TITLE_ROOM, 'sentence').lines).toEqual(['Read. Write.']);
+  it('puts a one-sentence title on one line', () => {
+    expect(fitTitleInLines(['Read and write'], TITLE_ROOM, 'sentence').lines).toEqual(['Read and write']);
   });
 
   it('falls back to balanced lines when a page line is too long for one', () => {
@@ -96,15 +100,16 @@ describe('quotes (a classic’s opening line)', () => {
     // A classic's card: the whole inside, 1,056 px, as a quote may run over the cat's column.
     expect(fitQuote('Marley was dead: to begin with.', 1056)).toEqual({
       lines: ['Marley was dead:', 'to begin with.'],
-      fontSize: 76,
-      lineHeight: 84,
+      fontSize: 96,
+      lineHeight: 108,
     });
   });
 
-  it('never takes more than three lines', () => {
+  it('never takes more than three lines, nor more than two above 76 px', () => {
     const quote = 'It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief.';
     const fitted = fitQuote(quote, 1056);
     expect(fitted.lines.length).toBeLessThanOrEqual(3);
+    if (fitted.lines.length === 3) expect(fitted.fontSize).toBe(76);
   });
 });
 
@@ -117,7 +122,7 @@ describe('the line under a title', () => {
 
   it('keeps every line inside its width', () => {
     for (const line of clampLines('Stories that happen in Romanian towns, and the writers who set them there.', LINE_STYLE, 522, 2)) {
-      expect(textWidth(line, 'inter-400', 36)).toBeLessThanOrEqual(522);
+      expect(textWidth(line, 'inter-400', 44)).toBeLessThanOrEqual(522);
     }
   });
 

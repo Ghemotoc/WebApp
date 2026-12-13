@@ -5854,6 +5854,7 @@ export type Database = {
           alt_text: string | null;
           claimed_at: string | null;
           created_at: string;
+          draw_failures: number;
           drawn_at: string | null;
           drawn_version: string | null;
           file_path: string | null;
@@ -5870,6 +5871,7 @@ export type Database = {
           alt_text?: string | null;
           claimed_at?: string | null;
           created_at?: string;
+          draw_failures?: number;
           drawn_at?: string | null;
           drawn_version?: string | null;
           file_path?: string | null;
@@ -5885,6 +5887,7 @@ export type Database = {
           alt_text?: string | null;
           claimed_at?: string | null;
           created_at?: string;
+          draw_failures?: number;
           drawn_at?: string | null;
           drawn_version?: string | null;
           file_path?: string | null;
@@ -17011,6 +17014,7 @@ export type Database = {
       };
       investor_months: { Args: { months: number }; Returns: Json };
       invite_code_hash: { Args: { code: string }; Returns: string };
+      invite_link_language: { Args: { code: string }; Returns: string };
       invite_new_adults_to_age_check: { Args: Record<PropertyKey, never>; Returns: number };
       invite_opens_closed_market: { Args: { code: string }; Returns: boolean };
       is_account_closed_email: {
@@ -17297,6 +17301,8 @@ export type Database = {
         Returns: boolean;
       };
       link_card_details: { Args: { kind: string; subject: string }; Returns: Json };
+      link_card_drawing_version: { Args: Record<PropertyKey, never>; Returns: string };
+      link_card_fingerprint: { Args: { details: Json }; Returns: string };
       link_card_fixed_details: { Args: { kind: string; subject: string }; Returns: Json };
       link_card_fixed_language: { Args: { subject: string }; Returns: string };
       link_card_fixed_subject: { Args: { card_language: string }; Returns: string };
@@ -17323,6 +17329,10 @@ export type Database = {
       link_card_story_details: { Args: { story_id: string }; Returns: Json };
       link_card_thread_details: { Args: { target_thread_id: string }; Returns: Json };
       link_card_worker_claim: { Args: { batch_size?: number }; Returns: Json };
+      link_card_worker_release: {
+        Args: { is_failure: boolean; target_card_id: string };
+        Returns: undefined;
+      };
       link_card_worker_save: { Args: { items: Json }; Returns: Json };
       link_card_writer_details: { Args: { person_id: string }; Returns: Json };
       list_default_sort: { Args: { list_kind: string }; Returns: string };

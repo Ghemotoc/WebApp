@@ -138,7 +138,10 @@ describe('the space and thread cards (board P04, green)', () => {
     expect(card.props.style?.background).toBe(cardColours.green);
     expect(texts).toContain('Sea stories');
     expect(texts).toContain('Stories about the coast.');
-    expect(texts).toContain('Anyone can read · members post');
+    // LINKCARDS-V88: at the bigger 36 px size the two facts no longer fit beside
+    // the button, so they drop under it, one fact a line.
+    expect(texts).toContain('Anyone can read');
+    expect(texts).toContain('members post');
   });
 
   it('says anyone can post where anyone can', () => {
@@ -166,7 +169,8 @@ describe('the cards that name nothing (board P04, P07)', () => {
     const name = 'The very long circle of fantasy writers who meet on Thursdays';
     const texts = wordsOf(cardTreeFor(thread({ space_name: name }), english, brand));
     expect(texts).not.toContain('Thread ·');
-    expect(texts).toContain('The very long circle of…');
+    // At Version 88's 36 px capitals fewer words fit the line than before.
+    expect(texts).toContain('The very long…');
   });
 
   it('draws a class on pink with no school, teacher or pupil', () => {

@@ -62,6 +62,7 @@
     "joinFree": "Join free",
     "invitation": "Invitation",
     "inviteTitle": "Read and write on {{site}}.",
+    "inviteLine": "A member invited you to join.",
     "acceptInvitation": "Accept invitation",
     "by": "by {{writer}}",
     "writer": "Writer",

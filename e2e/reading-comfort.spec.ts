@@ -236,9 +236,17 @@ test.describe('reading place and comfort (IDEAS-1 part a)', () => {
     );
     const page = await openAs(browser, firstChapter);
     const paragraph = page.locator('.tmc-chapter-text--reader p').nth(2);
-    await paragraph.hover();
     const ruler = page.getByTestId('reading-ruler');
-    await expect(ruler).toBeVisible();
+    // The ruler is lazy loaded (ReadingPaper) and listens for pointer moves only once it and the
+    // reader's settings have loaded, so a single
+    // hover can land before the listener exists and the band never appears (CI, 12 Dec 2026).
+    // Move over the paragraph again, at a new point each time, until the band answers.
+    let nudge = 0;
+    await expect(async () => {
+      nudge += 1;
+      await paragraph.hover({ position: { x: 20 + (nudge % 2) * 20, y: 8 } });
+      await expect(ruler).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 10_000 });
     await expect(ruler).toHaveAttribute('aria-hidden', 'true');
     // About one line tall, not a paragraph.
     const height = (await ruler.boundingBox())?.height ?? 0;

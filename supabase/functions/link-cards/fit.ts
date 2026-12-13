@@ -1,17 +1,21 @@
 /**
  * The sizing system for the cards' words (board P07 "When the words are longer", canvas Version 50,
  * NEWLOOK-13b; Robert, 11 Dec 2026: titles on one line wherever possible, sized for real words, not
- * hand-fitted examples). Every width is measured with the card fonts' own letter widths
+ * hand-fitted examples; the third size step of canvas Version 88, Robert, 12 Dec 2026: "one size
+ * bigger, or even 1.5", kit ag.css). Every width is measured with the card fonts' own letter widths
  * (font-widths.ts), not guessed from the number of letters, and every text is split into the lines
  * it will be drawn in, so satori draws exactly what was measured.
  *
- * - A title steps 84 → 76 → 68 → 60 px (large titles start at 100, sentence titles at 72) until it
- *   fits one line; still too long at 60 it takes two balanced lines, never one word alone on the
- *   second, and past two lines it is cut at a word with "…".
- * - A quote (a classic's opening line) is 76 px, broken at the comma, colon or semicolon nearest
- *   its middle, else balanced; it steps 76 → 68 → 60 and takes at most three lines, then is cut at
- *   a sentence's end, else at a word with "…".
- * - A line under a title is 36 px, at most two lines, cut at a word with "…".
+ * - A title starts at 108 px (a writer's name at 124, a sentence such as a thread's title or the
+ *   home page's headline at 96) and steps down 100 → 96 → 92 → 84 → 76 until it fits one line;
+ *   still too long at 76 it takes two balanced lines, never one word alone on the second, and past
+ *   two lines it is cut at a word with "…" (Version 88: never under 76 px).
+ * - The home page's headline takes one sentence a line ("Read more." / "Write more." / "Talk about
+ *   it.", Robert, 12 Dec 2026).
+ * - A quote (a classic's opening line) is 96 px in at most two lines, broken at the comma, colon or
+ *   semicolon nearest its middle, else balanced; it steps 96 → 86 (two lines) → 76 (three lines),
+ *   then is cut at a sentence's end, else at a word with "…".
+ * - A line under a title is 44 px, at most two lines, cut at a word with "…".
  * Who calls it: card-parts.ts. What it calls: FONT_WIDTHS in font-widths.ts.
  */
 import { FONT_WIDTHS } from './font-widths.ts';
@@ -193,26 +197,32 @@ export interface FittedLines {
   lineHeight: number;
 }
 
-/** The title steps from the biggest down (board P07, Version 50). */
+/** The title steps from the biggest down (kit ag.css, the third size step, canvas Version 88). */
 const TITLE_STEPS: { fontSize: number; lineHeight: number }[] = [
+  { fontSize: 124, lineHeight: 128 },
+  { fontSize: 108, lineHeight: 112 },
   { fontSize: 100, lineHeight: 104 },
+  { fontSize: 96, lineHeight: 100 },
+  { fontSize: 92, lineHeight: 98 },
   { fontSize: 84, lineHeight: 90 },
   { fontSize: 76, lineHeight: 82 },
-  { fontSize: 72, lineHeight: 78 },
-  { fontSize: 68, lineHeight: 74 },
-  { fontSize: 60, lineHeight: 66 },
 ];
 
 /** Where a title's steps start: large (a writer's name), normal, or sentence (a thread, the site). */
 export type TitleStart = 'large' | 'normal' | 'sentence';
 
-/** The first step of each start: 100, 84 or 72 px. */
-const START_SIZES: Record<TitleStart, number> = { large: 100, normal: 84, sentence: 72 };
+/** The first step of each start: 124, 108 or 96 px (board .lp-t.xl, .lp-t and .lp-t.m). */
+const START_SIZES: Record<TitleStart, number> = { large: 124, normal: 108, sentence: 96 };
 
-/** The sizes a title of a start may take: its first step, then 76, 68 and 60 px below it. */
+/**
+ * The sizes a title of a start may take: its first step and every smaller one, down to 76 px.
+ *
+ * @param start - where the steps start
+ * @returns the steps, biggest first
+ */
 function titleStepsFor(start: TitleStart): { fontSize: number; lineHeight: number }[] {
   const first = START_SIZES[start];
-  return TITLE_STEPS.filter((step) => step.fontSize === first || (step.fontSize < first && step.fontSize !== 72));
+  return TITLE_STEPS.filter((step) => step.fontSize <= first);
 }
 
 /** A title's style at a size: Literata 600 with the board's -0.02 em spacing. */
@@ -234,14 +244,14 @@ export function fitTitle(title: string, width: number, start: TitleStart = 'norm
   for (const step of steps) {
     if (fitsOneLine(title, titleStyle(step.fontSize), width)) return { lines: [title.trim()], ...step };
   }
-  const smallest = steps[steps.length - 1] ?? { fontSize: 60, lineHeight: 66 };
+  const smallest = steps[steps.length - 1] ?? { fontSize: 76, lineHeight: 82 };
   const style = titleStyle(smallest.fontSize);
   const balanced = balancedTwoLines(title, style, width);
   const lines = balanced ?? clampLines(title, style, width, 2);
   return { lines, ...smallest };
 }
 
-/** The most lines a page's own breaks may give a title ("Read more." / "Write more." / "Talk about it."). */
+/** The most lines a headline may take ("Read more." / "Write more." / "Talk about it."). */
 const PAGE_LINES_MOST = 3;
 
 /**
@@ -260,10 +270,10 @@ function biggestStepForLines(lines: string[], width: number, start: TitleStart):
 }
 
 /**
- * A title the page already breaks into lines (the home page's two headline lines, canvas
- * Version 57: "Read more. Write more." / "Talk about it."): one line at the biggest step where it
- * fits; else the page's own lines; else those lines broken at each sentence's end, as the home
- * page's hero shows them ("Read more." / "Write more." / "Talk about it."); else fitTitle().
+ * The home page's headline on a card: one sentence a line, as the home page's hero shows it
+ * ("Read more." / "Write more." / "Talk about it.", Robert, 12 Dec 2026, replacing Version 57's one
+ * line wherever it fitted); else the page's own lines; else the whole headline on one line; else
+ * fitTitle(). Each choice takes the biggest step at which all its lines fit.
  *
  * @param pageLines - the page's lines, empty ones left out by the caller
  * @param width - the room in pixels
@@ -273,27 +283,27 @@ function biggestStepForLines(lines: string[], width: number, start: TitleStart):
 export function fitTitleInLines(pageLines: string[], width: number, start: TitleStart = 'normal'): FittedLines {
   const lines = pageLines.map((line) => line.trim()).filter((line) => line !== '');
   const whole = lines.join(' ');
-  // One line reads best, so it wins whenever the whole title fits on one.
-  const oneLine = biggestStepForLines([whole], width, start);
-  if (oneLine !== null) return oneLine;
-  // Then the page's own break, then each sentence on its own line, at most three lines.
+  // Step 1: each sentence on a line of its own, then the page's own break (two or three lines).
   const sentenceLines = lines.flatMap((line) => line.split(/(?<=[.!?])\s+/u));
-  for (const candidate of [lines, sentenceLines]) {
+  for (const candidate of [sentenceLines, lines]) {
     if (candidate.length < 2 || candidate.length > PAGE_LINES_MOST) continue;
     const fitted = biggestStepForLines(candidate, width, start);
     if (fitted !== null) return fitted;
   }
+  // Step 2: a headline of one sentence (or more than three) on one line when it fits.
+  const oneLine = biggestStepForLines([whole], width, start);
+  if (oneLine !== null) return oneLine;
   return fitTitle(whole, width, start);
 }
 
-/** The quote steps (board .lp-q, Version 50). */
-const QUOTE_STEPS: { fontSize: number; lineHeight: number }[] = [
-  { fontSize: 76, lineHeight: 84 },
-  { fontSize: 68, lineHeight: 76 },
-  { fontSize: 60, lineHeight: 68 },
+/** The quote steps (board .lp-q, Version 88), each with the most lines it may take in the card's height. */
+const QUOTE_STEPS: { fontSize: number; lineHeight: number; mostLines: number }[] = [
+  { fontSize: 96, lineHeight: 108, mostLines: 2 },
+  { fontSize: 86, lineHeight: 98, mostLines: 2 },
+  { fontSize: 76, lineHeight: 88, mostLines: 3 },
 ];
 
-/** The most lines a quote takes. */
+/** The most lines a quote takes at its smallest step. */
 const QUOTE_MOST_LINES = 3;
 
 /**
@@ -333,8 +343,9 @@ function quoteLinesAt(quote: string, style: TextStyle, width: number): string[] 
 }
 
 /**
- * A quote's size and lines: the biggest step at which it takes at most three lines; past that,
- * cut at the end of a sentence that fits, else at a word with "…".
+ * A quote's size and lines: the biggest step at which it takes no more lines than that step allows
+ * (two at 96 and 86 px, three at 76 px, so the quote, its source and the button fit the card);
+ * past that, cut at the end of a sentence that fits, else at a word with "…".
  *
  * @param quote - the quote, without quotation marks
  * @param width - the room in pixels
@@ -342,11 +353,11 @@ function quoteLinesAt(quote: string, style: TextStyle, width: number): string[] 
  */
 export function fitQuote(quote: string, width: number): FittedLines {
   const text = quote.trim();
-  for (const step of QUOTE_STEPS) {
+  for (const { mostLines, ...step } of QUOTE_STEPS) {
     const lines = quoteLinesAt(text, titleStyle(step.fontSize), width);
-    if (lines.length <= QUOTE_MOST_LINES) return { lines, ...step };
+    if (lines.length <= mostLines) return { lines, ...step };
   }
-  const smallest = QUOTE_STEPS[QUOTE_STEPS.length - 1] ?? { fontSize: 60, lineHeight: 68 };
+  const smallest = { fontSize: 76, lineHeight: 88 };
   const style = titleStyle(smallest.fontSize);
   // A whole sentence that fits three lines reads better than words cut off.
   const sentences = text.match(/[^.!?…]+[.!?…]+/gu) ?? [];
@@ -358,9 +369,9 @@ export function fitQuote(quote: string, width: number): FittedLines {
   return { lines: clampLines(text, style, width, QUOTE_MOST_LINES), ...smallest };
 }
 
-/** The line under a title: Inter 400 at 36/48 (board .lp-l). */
-export const LINE_STYLE: TextStyle = { font: 'inter-400', fontSize: 36 };
-export const LINE_HEIGHT = 48;
+/** The line under a title: Inter 400 at 44/58 (board .lp-l, Version 88). */
+export const LINE_STYLE: TextStyle = { font: 'inter-400', fontSize: 44 };
+export const LINE_HEIGHT = 58;
 
 /**
  * The line under a title: at most two lines, cut at a word with "…".

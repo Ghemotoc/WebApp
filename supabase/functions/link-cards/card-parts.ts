@@ -21,6 +21,7 @@ import {
   type StoryCardDetails,
 } from './cards.ts';
 import {
+  clampLines,
   cutWithEllipsis,
   fitLine,
   fitQuote,
@@ -38,8 +39,14 @@ import {
 /** The card's padding top and bottom, and left and right (board .lpc, canvas Version 46). */
 export const CARD_PADDING_Y = 56;
 export const CARD_PADDING_X = 72;
-/** The tallest the words may run: the card less its padding (board .lp-txt max-height). */
-export const WORDS_MAX_HEIGHT = 630 - 2 * CARD_PADDING_Y;
+/**
+ * The tallest the words may run (board .lp-txt max-height 560, the third size step of canvas
+ * Version 88): a little taller than the card's inside, so the bigger words may reach into the
+ * padding. The fitting keeps every card's words within it.
+ */
+export const WORDS_MAX_HEIGHT = 560;
+/** The gap between the words and the foot (board .lp-txt gap, Version 88). */
+export const WORDS_FOOT_GAP = 32;
 
 /** The cover's width on a story or classic card (the board's .lp-left .cv, 300 px). */
 export const COVER_WIDTH = 300;
@@ -252,7 +259,8 @@ export const RASPBERRY = '#CA064B';
 /**
  * The card's one call to action, drawn like the site's main button (board .lp-cta, canvas
  * Version 48, Robert, 11 Dec 2026): raspberry with white words, or white with raspberry words on
- * a raspberry card. A picture, not a link: the whole card is the link in a chat.
+ * a raspberry card. A picture, not a link: the whole card is the link in a chat. Version 88: 88 px
+ * tall, 36 px words, 44 px each side.
  *
  * @param label - its words
  * @param isOnRaspberry - true on a raspberry card
@@ -263,13 +271,13 @@ export function actionButton(label: string, isOnRaspberry: boolean): CardNode {
     {
       alignItems: 'center',
       flexShrink: 0,
-      height: 68,
-      padding: '0 32px',
-      borderRadius: 14,
+      height: 88,
+      padding: `0 ${BUTTON_SIDE}px`,
+      borderRadius: 16,
       background: isOnRaspberry ? cardColours.white : RASPBERRY,
       color: isOnRaspberry ? RASPBERRY : cardColours.white,
       fontWeight: 600,
-      fontSize: 28,
+      fontSize: BUTTON_STYLE.fontSize,
       lineHeight: 1,
     },
     label,
@@ -279,8 +287,9 @@ export function actionButton(label: string, isOnRaspberry: boolean): CardNode {
 /**
  * The card's foot: the call to action, then the short facts beside it (board .lp-foot, .lp-fl,
  * Version 48). The button never shrinks or wraps (P07, Version 50). Facts too long to sit beside
- * it go on their own line under it, as on the space card; facts too long even for that drop from
- * the last one back.
+ * it go under it, as on the space card: on one line when they fit, else one fact a line (Version
+ * 88's 36 px words made "Anyone can read · members post" lose its second half when the last fact
+ * was dropped), else two lines cut at a word with "…".
  *
  * @param label - the call to action's words
  * @param factsLine - the facts joined by " · ", or an empty text for none
@@ -296,19 +305,53 @@ export function cardFoot(
 ): CardNode {
   const button = actionButton(label, isOnRaspberry);
   if (factsLine === '') return box({ alignItems: 'center' }, [button]);
-  const beside = columnWidth - textWidth(label, BUTTON_STYLE.font, BUTTON_STYLE.fontSize) - BUTTON_SIDES - FOOT_GAP;
-  if (fitsOneLine(factsLine, FACTS_STYLE, beside)) {
+  if (factsFitBeside(label, factsLine, columnWidth)) {
     return box({ alignItems: 'center', gap: FOOT_GAP }, [button, factsWords(factsLine)]);
   }
-  const under = factsThatFit(factsLine, columnWidth);
-  const parts = under === '' ? [button] : [button, factsWords(under)];
-  return box({ flexDirection: 'column', alignItems: 'flex-start', gap: 20 }, parts);
+  return box({ flexDirection: 'column', alignItems: 'flex-start', gap: 20 }, [
+    button,
+    factsLines(factsUnderLines(factsLine, columnWidth)),
+  ]);
 }
 
-/** The button's words (Inter 600 28 px), its 32 px sides, and the facts' type (Inter 600 30/36). */
-const BUTTON_STYLE: TextStyle = { font: 'inter-600', fontSize: 28 };
-const BUTTON_SIDES = 64;
-const FACTS_STYLE: TextStyle = { font: 'inter-600', fontSize: 30 };
+/**
+ * Whether a card's facts sit beside its button on one line (cardFoot()); a card whose facts go
+ * under the button has less room above it (the space card then keeps its line to one line).
+ *
+ * @param label - the call to action's words
+ * @param factsLine - the facts joined by " · "
+ * @param columnWidth - the room beside the cat
+ * @returns true when they sit beside it, or when there are none
+ */
+export function factsFitBeside(label: string, factsLine: string, columnWidth: number): boolean {
+  if (factsLine === '') return true;
+  const beside = columnWidth - textWidth(label, BUTTON_STYLE.font, BUTTON_STYLE.fontSize) - BUTTON_SIDES - FOOT_GAP;
+  return fitsOneLine(factsLine, FACTS_STYLE, beside);
+}
+
+/**
+ * The facts under the button: one line when they fit; else one fact a line when there are two
+ * and each fits ("Anyone can read" / "members post", never "members" / "post"); else two lines
+ * cut at a word with "…".
+ *
+ * @param factsLine - the facts joined by " · "
+ * @param width - the room in pixels
+ * @returns the lines
+ */
+function factsUnderLines(factsLine: string, width: number): string[] {
+  if (fitsOneLine(factsLine, FACTS_STYLE, width)) return [factsLine];
+  const facts = factsLine.split(' · ');
+  if (facts.length === 2 && facts.every((fact) => fitsOneLine(fact, FACTS_STYLE, width))) return facts;
+  return clampLines(factsLine, FACTS_STYLE, width, 2);
+}
+
+/** The button's words (Inter 600 36 px) and its 44 px sides (board .lp-cta, Version 88). */
+const BUTTON_STYLE: TextStyle = { font: 'inter-600', fontSize: 36 };
+const BUTTON_SIDE = 44;
+const BUTTON_SIDES = 2 * BUTTON_SIDE;
+/** The facts beside the button: Inter 600 36/44 (board .lp-fl, Version 88). */
+const FACTS_STYLE: TextStyle = { font: 'inter-600', fontSize: 36 };
+const FACTS_LINE_HEIGHT = 44;
 const FOOT_GAP = 28;
 
 /**
@@ -318,20 +361,20 @@ const FOOT_GAP = 28;
  * @returns the line
  */
 function factsWords(facts: string): CardNode {
-  return words({ fontWeight: 600, fontSize: 30, lineHeight: '36px', whiteSpace: 'nowrap' }, facts);
+  return words(
+    { fontWeight: 600, fontSize: FACTS_STYLE.fontSize, lineHeight: `${FACTS_LINE_HEIGHT}px`, whiteSpace: 'nowrap' },
+    facts,
+  );
 }
 
 /**
- * The facts that fit one line of a width, dropping from the last one back (P07, Version 50).
+ * The facts under the button, one or two measured lines.
  *
- * @param factsLine - the facts joined by " · "
- * @param width - the room in pixels
- * @returns the facts that fit, or an empty text
+ * @param lines - the lines clampLines() split them into
+ * @returns the block
  */
-function factsThatFit(factsLine: string, width: number): string {
-  const facts = factsLine.split(' · ');
-  while (facts.length > 0 && !fitsOneLine(facts.join(' · '), FACTS_STYLE, width)) facts.pop();
-  return facts.join(' · ');
+function factsLines(lines: string[]): CardNode {
+  return measuredLines(lines, { fontWeight: 600, fontSize: FACTS_STYLE.fontSize, lineHeight: `${FACTS_LINE_HEIGHT}px` });
 }
 
 /** The card's inner width: 1200 px less 72 px padding each side (board .lpc, Version 46). */
@@ -370,7 +413,7 @@ export function wordsColumn(top: CardNode[], foot: CardNode | null, leftWidth: n
   // under the cat in the corner.
   const wordsWidth = clearsCat ? width - CAT_CLEARANCE : width;
   // Canvas Version 46: the words and the foot are one block, centred top to bottom so it lines
-  // up with the cover, 36 px between them, never taller than the card's inside.
+  // up with the cover, 32 px between them (Version 88), never taller than 560 px.
   // Canvas Version 50: a title may run over the cat's column; every other line keeps 170 px clear.
   const topParts = top.map((part) => (isTitle(part) ? part : box({ width: wordsWidth }, [part])));
   const parts = [box({ flexDirection: 'column', gap: 16, width }, topParts)];
@@ -380,7 +423,7 @@ export function wordsColumn(top: CardNode[], foot: CardNode | null, leftWidth: n
       flexDirection: 'column',
       justifyContent: 'center',
       alignSelf: 'center',
-      gap: 36,
+      gap: WORDS_FOOT_GAP,
       width,
       maxHeight: WORDS_MAX_HEIGHT,
       flexShrink: 0,
@@ -479,11 +522,15 @@ function isTitle(part: CardNode): boolean {
 
 /** The pink of the quote mark on a deep plum card (board .lp-qm, canvas Version 49). */
 export const QUOTE_PINK = '#FF8FBF';
+/** The quote mark's size, line and the height of its box (board .lp-qm, Version 88). */
+const QUOTE_MARK_SIZE = 160;
+const QUOTE_MARK_LINE = 116;
+export const QUOTE_MARK_HEIGHT = 76;
 
 /**
- * A quote drawn big (board .lp-q, canvas Version 49 and 50): the pink quote mark, then the words
- * in Literata at 76, 68 or 60 px, broken at the mark nearest their middle (fitQuote()). Like a
- * title, it may run over the cat's column.
+ * A quote drawn big (board .lp-q, canvas Version 49, 50 and 88): the pink quote mark, then the
+ * words in Literata at 96, 86 or 76 px, broken at the mark nearest their middle (fitQuote()). Like
+ * a title, it may run over the cat's column.
  *
  * @param quote - the words, without quotation marks
  * @param colour - their colour
@@ -492,8 +539,16 @@ export const QUOTE_PINK = '#FF8FBF';
  */
 export function bigQuote(quote: string, colour: string, columnWidth: number): CardNode[] {
   const fitted = fitQuote(quote, columnWidth + CAT_CLEARANCE);
+  // The pink mark (board .lp-qm, Version 88: 160 px), its box kept short so the quote sits close.
   const mark = words(
-    { fontFamily: READING_FONT, fontWeight: 600, fontSize: 120, lineHeight: '64px', height: 56, color: QUOTE_PINK },
+    {
+      fontFamily: READING_FONT,
+      fontWeight: 600,
+      fontSize: QUOTE_MARK_SIZE,
+      lineHeight: `${QUOTE_MARK_LINE}px`,
+      height: QUOTE_MARK_HEIGHT,
+      color: QUOTE_PINK,
+    },
     '\u201C',
   );
   const lines = measuredLines(fitted.lines, {
@@ -519,6 +574,29 @@ export function withoutEndStop(title: string): string {
   return title.replace(/[.…]+$/u, '');
 }
 
+/** A line of short facts under a title, such as "by inkwolf": Inter 600 42/52 (board .lp-m, Version 88). */
+export const META_LINE_STYLE: TextStyle = { font: 'inter-600', fontSize: 42 };
+export const META_LINE_HEIGHT = 52;
+
+/**
+ * A line of short facts under a title (board .lp-m): one line, or up to mostLines lines (the
+ * chapter card's "<story> · by <writer>", so a long story title doesn't cut the writer's name),
+ * cut at a word with "…" when a long story title or name would run past them.
+ *
+ * @param text - the words
+ * @param columnWidth - the words' width
+ * @param mostLines - the most lines it may take (1 by default)
+ * @returns the line or lines
+ */
+export function metaLine(text: string, columnWidth: number, mostLines = 1): CardNode {
+  const lines = clampLines(text.trim(), META_LINE_STYLE, columnWidth, mostLines);
+  return measuredLines(lines, {
+    fontWeight: 600,
+    fontSize: META_LINE_STYLE.fontSize,
+    lineHeight: `${META_LINE_HEIGHT}px`,
+  });
+}
+
 /**
  * The words beside a story's 300 px cover, clear of the big cat (1056 - 300 - 64 - 170), the
  * narrowest a two-line text sits in, used when a caller doesn't say how wide its column is.
@@ -527,15 +605,23 @@ const NARROWEST_WORDS_WIDTH = 522;
 
 /**
  * Two lines of a blurb or a writer's line under the title, cut at a word with "…" after the
- * second (board .lp-l, 36/48; P07 Version 50: measured with the font's own widths).
+ * second (board .lp-l, 44/58 since Version 88; P07 Version 50: measured with the font's own widths),
+ * or one line where the card has less room (the space card when its facts go under the button).
  *
  * @param text - the words
  * @param colour - their colour
  * @param columnWidth - the words column's width, when the caller knows it
+ * @param mostLines - 2 (the default) or 1
  * @returns the paragraph
  */
-export function twoLines(text: string, colour: string, columnWidth = NARROWEST_WORDS_WIDTH): CardNode {
-  return measuredLines(fitLine(text, columnWidth), {
+export function twoLines(
+  text: string,
+  colour: string,
+  columnWidth = NARROWEST_WORDS_WIDTH,
+  mostLines: 1 | 2 = 2,
+): CardNode {
+  const lines = mostLines === 1 ? clampLines(text.replace(/\s+/gu, ' '), LINE_STYLE, columnWidth, 1) : fitLine(text, columnWidth);
+  return measuredLines(lines, {
     fontSize: LINE_STYLE.fontSize,
     lineHeight: `${LINE_HEIGHT}px`,
     color: colour,
@@ -571,20 +657,27 @@ export function iconCircle(iconShapes: string): CardNode {
 }
 
 /**
- * The small capitals line above a card's title (board .lp-k).
+ * The small capitals line above a card's title (board .lp-k, Version 88: 36/42).
  *
  * @param text - the words
  * @returns the line
  */
 export function kicker(text: string): CardNode {
   return words(
-    { fontWeight: 600, fontSize: 28, lineHeight: '32px', letterSpacing: 4.48, textTransform: 'uppercase' },
+    {
+      fontWeight: 600,
+      fontSize: KICKER_STYLE.fontSize,
+      lineHeight: `${KICKER_LINE_HEIGHT}px`,
+      letterSpacing: KICKER_STYLE.letterSpacing ?? 0,
+      textTransform: 'uppercase',
+    },
     text,
   );
 }
 
-/** The kicker's type (board .lp-k): Inter 600 at 28 px in capitals, 0.16 em apart. */
-const KICKER_STYLE: TextStyle = { font: 'inter-600', fontSize: 28, letterSpacing: 4.48 };
+/** The kicker's type (board .lp-k, Version 88): Inter 600 at 36/42 in capitals, 0.16 em apart. */
+const KICKER_STYLE: TextStyle = { font: 'inter-600', fontSize: 36, letterSpacing: 0.16 * 36 };
+export const KICKER_LINE_HEIGHT = 42;
 
 /**
  * Whether a kicker fits on one line of a column, measured in capitals with the font's widths, so
