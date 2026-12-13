@@ -4,7 +4,8 @@
  * the left; on the right a pill with bell, chats and avatar (44px each, dot when something is
  * new)"; canvas Discover board). Since design books item 16 the dot is a small count, 1 to 9 then 9+.
  *
- * Below 1024 px AppLayout draws this instead of the website top bar, together with the floating
+ * Below 1024 px AppLayout draws this instead of the website top bar (since 12 Dec 2026 the same
+ * flat lilac strip, no longer floating pills), together with the floating
  * TabBar at the bottom. The logo pill is the link home ("/", since user story 1.1); the right-hand pill holds the chats
  * button and the bell (one Inbox button since NEWLOOK-9a) and the account avatar while signed in,
  * in the top bar's order, or "Log in" and "Join for free" for a
@@ -31,16 +32,18 @@ export function PhoneHeader() {
   // The logo opens Home at "/": the member's Home signed in, the public home page signed out (1.1).
   const homeAddress = useHomeAddress();
   return (
-    // NAV-1 (Robert, 10 Nov 2026): the pills float over the page however far it scrolls; the
-    // header's own box lets clicks through to the page between them.
-    // The page draws under a phone's status bar (viewport-fit=cover, bundle CALM-1), so the pills
-    // sit 16 px below the notch or status bar, not under it (env() is 0 where there is none).
-    <header className="pointer-events-none sticky top-0 z-30 flex items-center justify-between gap-2 px-4 pt-[calc(16px+env(safe-area-inset-top))]">
+    // One flat matte lilac strip across the screen, like the website top bar (site-bar): the page
+    // never shows behind or between the logo and the account tools. It replaces NAV-1's floating
+    // pills (10 Nov 2026), which let headings slide under them once the new look dropped the blur
+    // (Robert's phone screenshot, 12 Dec 2026, 22:48 UTC).
+    // The page draws under a phone's status bar (viewport-fit=cover, bundle CALM-1), so the strip
+    // starts 8 px below the notch or status bar, not under it (env() is 0 where there is none).
+    <header className="site-bar sticky top-0 z-30 flex items-center justify-between gap-2 border-b px-4 pt-[calc(8px+env(safe-area-inset-top))] pb-2">
       {/* The logo pill: the way home, named for screen readers as on the board. */}
       <Link
         to={homeAddress}
         aria-label={t('shell.home', { productName: brand.productName })}
-        className="glass-float pointer-events-auto inline-flex h-13 items-center rounded-full pr-4 pl-3 font-heading type-subheading font-bold text-ink-heading no-underline"
+        className="inline-flex h-13 items-center rounded-field pr-4 pl-3 font-heading type-subheading font-bold text-ink-heading no-underline"
       >
         <BrandMark />
       </Link>
@@ -50,7 +53,7 @@ export function PhoneHeader() {
       <div
         role="group"
         aria-label={t('shell.accountTools')}
-        className="glass-float pointer-events-auto flex min-h-13 flex-wrap items-center justify-end gap-1 rounded-card p-1"
+        className="flex min-h-13 flex-wrap items-center justify-end gap-1 p-1"
       >
         {/* The Inbox, then the account, in the top bar's order (NEWLOOK-9a). */}
         <InboxHeaderLink />
