@@ -5408,6 +5408,7 @@ export type Database = {
           ends_at: string | null;
           id: string;
           language_code: string;
+          placement: string;
           shows_from: string;
           updated_at: string;
           words: string;
@@ -5418,6 +5419,7 @@ export type Database = {
           ends_at?: string | null;
           id?: string;
           language_code: string;
+          placement?: string;
           shows_from?: string;
           updated_at?: string;
           words: string;
@@ -5427,6 +5429,7 @@ export type Database = {
           ends_at?: string | null;
           id?: string;
           language_code?: string;
+          placement?: string;
           shows_from?: string;
           updated_at?: string;
           words?: string;
@@ -13889,6 +13892,7 @@ export type Database = {
       admin_save_join_prompt_promotion: {
         Args: {
           new_ends_at?: string;
+          new_placement?: string;
           new_shows_from?: string;
           new_words: string;
           promotion_id?: string;
@@ -17197,6 +17201,10 @@ export type Database = {
       landing_passage: { Args: { skip_slug?: string; wanted_language?: string }; Returns: Json };
       landing_picture_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_picture_upload_allowed: { Args: { object_name: string }; Returns: boolean };
+      landing_plan_card_count: { Args: { words: string }; Returns: number };
+      landing_plan_lines: { Args: { words: string }; Returns: string[] };
+      landing_plan_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
+      landing_plan_row_shape: { Args: { column_count: number; words: string }; Returns: string };
       landing_reminder_json: { Args: { content: Json; target_page_id: string }; Returns: Json };
       landing_search_problems: { Args: { search: Json }; Returns: string[] };
       landing_text_problem: {
@@ -18257,6 +18265,7 @@ export type Database = {
       };
       notify_chapter_published: { Args: { payload: Json }; Returns: undefined };
       notify_comment_posted: { Args: { payload: Json }; Returns: undefined };
+      offer_banner_now: { Args: { wanted_language: string }; Returns: string };
       offer_space_handover: { Args: { handle: string; slug: string }; Returns: Json };
       on_call_gaps: { Args: { from_time: string; to_time: string }; Returns: Json };
       on_call_now: { Args: { at_time?: string }; Returns: string };
@@ -18702,6 +18711,10 @@ export type Database = {
       profile_search_head: { Args: { wanted_handle: string }; Returns: Json };
       profile_signature: { Args: { wanted_handle: string }; Returns: Json };
       profile_story_cards: { Args: { is_owner: boolean; writer_id: string }; Returns: Json };
+      promotion_line_now: {
+        Args: { wanted_language: string; wanted_placement: string };
+        Returns: string;
+      };
       prompt_pick_refusal: {
         Args: { target_prompt_id: string; target_story_id: string };
         Returns: string;

@@ -6,14 +6,25 @@
  * What it calls next: admin_join_prompt_promotions(), admin_save_join_prompt_promotion() and
  * admin_remove_join_prompt_promotion() in …_newlook_a19_join_prompt.sql. Each checks the staff
  * member's website area (view to list, act to change) and writes the audit log.
+ * Since PLANS-1 the same lines also hold the offer banner above the top bar (board A10c): each
+ * line has a placement, and Staff › Website › Offer banner edits the banner's lines.
  */
 import { z } from 'zod';
 
 import type { AppSupabaseClient } from '@/lib/supabase';
 
+/**
+ * The two places a promotion line shows (join_prompt_promotions.placement, PLANS-1): the join
+ * prompt's line (board A19) and the offer banner above the top bar for visitors (board A10c).
+ */
+export const promotionPlacements = ['join_prompt', 'offer_banner'] as const;
+export type PromotionPlacement = (typeof promotionPlacements)[number];
+
 /** One promotion line as the tab shows it. */
 export interface JoinPromptPromotion {
   id: string;
+  /** Where it shows: the join prompt or the offer banner. */
+  placement: PromotionPlacement;
   /** The interface language it shows in ("en", "ro"). */
   languageCode: string;
   words: string;
@@ -28,6 +39,8 @@ export interface JoinPromptPromotion {
 /** A line to save: a new one (no id) or a change. */
 export interface JoinPromptPromotionDraft {
   id: string | null;
+  /** Where it shows; a change keeps it. */
+  placement: PromotionPlacement;
   languageCode: string;
   words: string;
   /** Null: from now. */
@@ -52,6 +65,8 @@ export const longestPromotionLine = 120;
 const promotionsSchema = z.array(
   z.object({
     id: z.string(),
+    // Lines saved before PLANS-1 belong to the join prompt.
+    placement: z.enum(promotionPlacements).default('join_prompt'),
     language_code: z.string(),
     words: z.string(),
     shows_from: z.string(),
@@ -87,6 +102,7 @@ export async function fetchJoinPromptPromotions(
   if (error !== null) throw new Error(error.message);
   return promotionsSchema.parse(data).map((row) => ({
     id: row.id,
+    placement: row.placement,
     languageCode: row.language_code,
     words: row.words,
     showsFrom: row.shows_from,
@@ -113,6 +129,7 @@ export async function saveJoinPromptPromotion(
     promotion_id: draft.id ?? undefined,
     new_shows_from: draft.showsFrom?.toISOString(),
     new_ends_at: draft.endsAt?.toISOString(),
+    new_placement: draft.placement,
   });
   if (error !== null) throw changeErrorFrom(error);
   return data;

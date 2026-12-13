@@ -7094,19 +7094,22 @@ CREATE OR REPLACE FUNCTION "public"."admin_join_prompt_promotions"() RETURNS "js
     SET "search_path" TO ''
     AS $$
 begin
+  -- Step 1: website staff only (decided 17 Oct 2026, 19:19: website copy is admin-only).
   if not public.staff_may('website_cms', 'view') then
     raise exception 'Only staff with the website area can see the join prompt.' using errcode = 'insufficient_privilege';
   end if;
+  -- Step 2: every line, with whether it shows now.
   return coalesce((
     select jsonb_agg(jsonb_build_object(
              'id', promotions.id,
+             'placement', promotions.placement,
              'language_code', promotions.language_code,
              'words', promotions.words,
              'shows_from', promotions.shows_from,
              'ends_at', promotions.ends_at,
              'is_live', promotions.shows_from <= now()
                         and (promotions.ends_at is null or promotions.ends_at > now()))
-           order by promotions.language_code, promotions.shows_from desc)
+           order by promotions.placement, promotions.language_code, promotions.shows_from desc)
     from public.join_prompt_promotions as promotions), '[]'::jsonb);
 end;
 $$;
@@ -7115,7 +7118,7 @@ $$;
 ALTER FUNCTION "public"."admin_join_prompt_promotions"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_join_prompt_promotions"() IS 'Staff with the website area: every promotion line of the join prompt, live or not (board A19).';
+COMMENT ON FUNCTION "public"."admin_join_prompt_promotions"() IS 'Staff with the website area: every promotion line of the join prompt and the offer banner, live or not (boards A19 and A10c).';
 
 
 
@@ -11261,7 +11264,7 @@ COMMENT ON FUNCTION "public"."admin_save_interface_text"("text_key" "text", "loc
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid" DEFAULT NULL::"uuid", "new_shows_from" timestamp with time zone DEFAULT NULL::timestamp with time zone, "new_ends_at" timestamp with time zone DEFAULT NULL::timestamp with time zone) RETURNS "uuid"
+CREATE OR REPLACE FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid" DEFAULT NULL::"uuid", "new_shows_from" timestamp with time zone DEFAULT NULL::timestamp with time zone, "new_ends_at" timestamp with time zone DEFAULT NULL::timestamp with time zone, "new_placement" "text" DEFAULT NULL::"text") RETURNS "uuid"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -11273,15 +11276,16 @@ begin
   if not public.staff_may('website_cms', 'act') then
     raise exception 'Only staff with the website area can change the join prompt.' using errcode = 'insufficient_privilege';
   end if;
-  -- Step 2: only an interface language a visitor can read the dialog in.
+  -- Step 2: only an interface language a visitor can read the line in.
   if not exists (select 1 from public.languages
                  where languages.code = wanted_language and languages.is_interface) then
     raise exception 'Pick a language the website is shown in.' using errcode = 'check_violation';
   end if;
   -- Step 3: a new line, or the change of one that is there.
   if promotion_id is null then
-    insert into public.join_prompt_promotions (language_code, words, shows_from, ends_at)
-    values (wanted_language, btrim(new_words), coalesce(new_shows_from, now()), new_ends_at)
+    insert into public.join_prompt_promotions (language_code, words, shows_from, ends_at, placement)
+    values (wanted_language, btrim(new_words), coalesce(new_shows_from, now()), new_ends_at,
+            coalesce(new_placement, 'join_prompt'))
     returning id into saved_id;
   else
     select to_jsonb(promotions) into before_values
@@ -11291,7 +11295,8 @@ begin
     end if;
     update public.join_prompt_promotions
     set language_code = wanted_language, words = btrim(new_words),
-        shows_from = coalesce(new_shows_from, now()), ends_at = new_ends_at
+        shows_from = coalesce(new_shows_from, now()), ends_at = new_ends_at,
+        placement = coalesce(new_placement, join_prompt_promotions.placement)
     where join_prompt_promotions.id = promotion_id
     returning id into saved_id;
   end if;
@@ -11304,10 +11309,10 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone) OWNER TO "postgres";
+ALTER FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone, "new_placement" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone) IS 'Staff with the website area: writes or changes a promotion line of the join prompt, in the audit log (board A19).';
+COMMENT ON FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone, "new_placement" "text") IS 'Staff with the website area: writes or changes a promotion line of the join prompt or the offer banner, in the audit log (boards A19 and A10c).';
 
 
 
@@ -34844,19 +34849,7 @@ CREATE OR REPLACE FUNCTION "public"."join_prompt_promotion_now"("wanted_language
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  with chosen_language as (
-    select case
-      when exists (select 1 from public.join_prompt_promotions
-                   where join_prompt_promotions.language_code = wanted_language) then wanted_language
-      else 'en' end as code
-  )
-  select join_prompt_promotions.words
-  from public.join_prompt_promotions, chosen_language
-  where join_prompt_promotions.language_code = chosen_language.code
-    and join_prompt_promotions.shows_from <= now()
-    and (join_prompt_promotions.ends_at is null or join_prompt_promotions.ends_at > now())
-  order by join_prompt_promotions.shows_from desc
-  limit 1;
+  select public.promotion_line_now('join_prompt', wanted_language);
 $$;
 
 
@@ -35393,7 +35386,8 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_extra_problems"("block" "json
     SET "search_path" TO ''
     AS $_$
 declare
-  problems text[] := public.landing_block_extra_problems_before_hero(block, block_path);
+  problems text[] := public.landing_block_extra_problems_before_hero(block, block_path)
+                     || public.landing_plan_problems(block, block_path);
   hero_link text := btrim(coalesce(block ->> 'link', ''));
   showcase_kind text := btrim(coalesce(block ->> 'showcase', ''));
   has_button boolean;
@@ -35436,7 +35430,7 @@ $_$;
 ALTER FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link and product picture included (S1-E11-14, BOOKS-A10, LANDING-CTA).';
+COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1).';
 
 
 
@@ -35574,14 +35568,18 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_field_rules"() RETURNS TABLE(
     ('try_editor', 'kicker', 80, false), ('try_editor', 'heading', 80, true),
     ('try_editor', 'body', 300, false), ('try_editor', 'button_label', 40, true),
     ('first_chapter', 'kicker', 80, false), ('first_chapter', 'heading', 80, true),
-    ('first_chapter', 'body', 300, false), ('first_chapter', 'button_label', 40, true);
+    ('first_chapter', 'body', 300, false), ('first_chapter', 'button_label', 40, true),
+    -- PLANS-1 (board A10b): the plan cards and the plans side by side.
+    ('plan_cards', 'heading', 80, true), ('plan_cards', 'plans', 3000, true),
+    ('plan_table', 'heading', 80, true), ('plan_table', 'columns', 400, true),
+    ('plan_table', 'rows', 8000, true), ('plan_table', 'note', 300, false);
 $$;
 
 
 ALTER FUNCTION "public"."landing_block_field_rules"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA adds the product picture words, a quote''s note, try_editor and first_chapter).';
+COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA adds the product picture words, a quote''s note, try_editor and first_chapter; PLANS-1 adds Plan cards and Plan table).';
 
 
 
@@ -36122,6 +36120,182 @@ ALTER FUNCTION "public"."landing_picture_upload_allowed"("object_name" "text") O
 
 
 COMMENT ON FUNCTION "public"."landing_picture_upload_allowed"("object_name" "text") IS 'True for staff with the landing pages area, a random file name under a live landing page''s ID and picture_uploads on (CONTESTS-13a2a, S1-E11-34).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_plan_card_count"("words" "text") RETURNS integer
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  card_lines text[] := public.landing_plan_lines(words);
+  line text;
+  card_count integer := 0;
+  item_count integer := 0;
+begin
+  -- Step 1: nothing written is no cards (the required-field check names the empty field).
+  if cardinality(card_lines) = 0 then
+    return 0;
+  end if;
+  -- Step 2: the first line must start a card.
+  if card_lines[1] !~ '^## ' then
+    return -1;
+  end if;
+  -- Step 3: each card needs a name and at least one line before the next card starts.
+  foreach line in array card_lines loop
+    if line ~ '^## ' then
+      if card_count > 0 and item_count = 0 then
+        return -1;
+      end if;
+      if btrim(split_part(substr(line, 4), '|', 1)) = '' then
+        return -1;
+      end if;
+      card_count := card_count + 1;
+      item_count := 0;
+    else
+      item_count := item_count + 1;
+    end if;
+  end loop;
+  -- Step 4: the last card needs a line too.
+  if item_count = 0 then
+    return -1;
+  end if;
+  return card_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."landing_plan_card_count"("words" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_plan_card_count"("words" "text") IS 'Internal: the number of cards in a Plan cards field, or -1 when its lines are broken (PLANS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_plan_lines"("words" "text") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(array_agg(btrim(lines.line) order by lines.place)
+                    filter (where btrim(lines.line) <> ''), '{}')
+  from regexp_split_to_table(coalesce(words, ''), '\r?\n') with ordinality as lines (line, place);
+$$;
+
+
+ALTER FUNCTION "public"."landing_plan_lines"("words" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_plan_lines"("words" "text") IS 'Internal: the trimmed, non-empty lines of a Plan cards or Plan table field (PLANS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_plan_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := '{}';
+  language_code text;
+  card_counts integer[] := '{}';
+  column_counts integer[] := '{}';
+  row_shapes text[] := '{}';
+  card_count integer;
+  column_count integer;
+  row_shape text;
+begin
+  if block ->> 'kind' = 'plan_cards' then
+    -- Step 1: 2 to 4 cards in each language, each with a name and at least one line.
+    foreach language_code in array array['ro', 'en'] loop
+      card_count := public.landing_plan_card_count(block #>> array[language_code, 'plans']);
+      if card_count <> 0 and card_count not between 2 and 4 then
+        problems := problems || (block_path || '.' || language_code || '.plans:bad_format');
+      end if;
+      card_counts := card_counts || card_count;
+    end loop;
+    -- Step 2: the same number of cards in both languages.
+    if card_counts[1] between 2 and 4 and card_counts[2] between 2 and 4
+       and card_counts[1] <> card_counts[2] then
+      problems := problems || (block_path || ':plans_unequal');
+    end if;
+  elsif block ->> 'kind' = 'plan_table' then
+    foreach language_code in array array['ro', 'en'] loop
+      -- Step 3: 2 to 4 plan columns, each with a name.
+      column_count := cardinality(public.landing_plan_lines(block #>> array[language_code, 'columns']));
+      if column_count <> 0 and (column_count not between 2 and 4 or exists (
+          select 1 from unnest(public.landing_plan_lines(block #>> array[language_code, 'columns'])) as columns (line)
+          where btrim(split_part(columns.line, '|', 1)) = '')) then
+        problems := problems || (block_path || '.' || language_code || '.columns:bad_format');
+      end if;
+      column_counts := column_counts || column_count;
+      -- Step 4: every row a group or a feature with one value per column.
+      if btrim(coalesce(block #>> array[language_code, 'rows'], '')) = '' then
+        row_shapes := row_shapes || ''::text;
+        continue;
+      end if;
+      row_shape := public.landing_plan_row_shape(block #>> array[language_code, 'rows'], column_count);
+      if row_shape is null or row_shape !~ 'f' or length(row_shape) > 60 then
+        problems := problems || (block_path || '.' || language_code || '.rows:bad_format');
+      end if;
+      row_shapes := row_shapes || coalesce(row_shape, '');
+    end loop;
+    -- Step 5: the same columns and the same rows, in the same order, in both languages.
+    if column_counts[1] <> column_counts[2] or row_shapes[1] <> row_shapes[2] then
+      problems := problems || (block_path || ':rows_unequal');
+    end if;
+  end if;
+  return problems;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."landing_plan_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_plan_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a Plan cards or Plan table block''s problems beyond its text fields: the lines'' format and the same cards, columns and rows in both languages (PLANS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_plan_row_shape"("words" "text", "column_count" integer) RETURNS "text"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  line text;
+  parts text[];
+  shape text := '';
+  part_number integer;
+begin
+  foreach line in array public.landing_plan_lines(words) loop
+    -- Step 1: "# Reading" starts a group; it needs a name.
+    if line ~ '^# ' then
+      if btrim(substr(line, 3)) = '' then
+        return null;
+      end if;
+      shape := shape || 'g';
+      continue;
+    end if;
+    -- Step 2: a feature: name, benefit, one value per plan, and an optional tip at the end.
+    parts := string_to_array(line, '|');
+    if cardinality(parts) not in (column_count + 2, column_count + 3) then
+      return null;
+    end if;
+    -- Step 3: the name, the benefit line and every value are written (the tip may be empty).
+    for part_number in 1 .. column_count + 2 loop
+      if btrim(parts[part_number]) = '' then
+        return null;
+      end if;
+    end loop;
+    shape := shape || 'f';
+  end loop;
+  return shape;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."landing_plan_row_shape"("words" "text", "column_count" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_plan_row_shape"("words" "text", "column_count" integer) IS 'Internal: one letter per Plan table row (g for a group, f for a feature), or null when a row is broken (PLANS-1).';
 
 
 
@@ -43961,6 +44135,21 @@ COMMENT ON FUNCTION "public"."notify_space_membership"() IS 'Internal: the join 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."offer_banner_now"("wanted_language" "text") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.promotion_line_now('offer_banner', wanted_language);
+$$;
+
+
+ALTER FUNCTION "public"."offer_banner_now"("wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."offer_banner_now"("wanted_language" "text") IS 'The offer banner for visitors: its line live now in the language (English when the language has none), or null (board A10c).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."offer_space_handover"("slug" "text", "handle" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -46252,6 +46441,37 @@ ALTER FUNCTION "public"."profile_story_cards"("writer_id" "uuid", "is_owner" boo
 
 
 COMMENT ON FUNCTION "public"."profile_story_cards"("writer_id" "uuid", "is_owner" boolean) IS 'Internal: the stories a reader may see on a profile (S1-E5-05).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."promotion_line_now"("wanted_placement" "text", "wanted_language" "text") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with chosen_language as (
+    -- Step 1: the language's own lines when it has any in this place, otherwise English.
+    select case
+      when exists (select 1 from public.join_prompt_promotions
+                   where join_prompt_promotions.placement = wanted_placement
+                     and join_prompt_promotions.language_code = wanted_language) then wanted_language
+      else 'en' end as code
+  )
+  -- Step 2: the newest line of that place and language that has started and not ended.
+  select join_prompt_promotions.words
+  from public.join_prompt_promotions, chosen_language
+  where join_prompt_promotions.placement = wanted_placement
+    and join_prompt_promotions.language_code = chosen_language.code
+    and join_prompt_promotions.shows_from <= now()
+    and (join_prompt_promotions.ends_at is null or join_prompt_promotions.ends_at > now())
+  order by join_prompt_promotions.shows_from desc
+  limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."promotion_line_now"("wanted_placement" "text", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."promotion_line_now"("wanted_placement" "text", "wanted_language" "text") IS 'Internal: the promotion line live now in one place (join_prompt or offer_banner) and language, English when the language has none there, or null (boards A19 and A10c).';
 
 
 
@@ -73152,8 +73372,10 @@ CREATE TABLE IF NOT EXISTS "public"."join_prompt_promotions" (
     "ends_at" timestamp with time zone,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "placement" "text" DEFAULT 'join_prompt'::"text" NOT NULL,
     CONSTRAINT "join_prompt_promotions_ends_after_start" CHECK ((("ends_at" IS NULL) OR ("ends_at" > "shows_from"))),
     CONSTRAINT "join_prompt_promotions_language_is_bcp47" CHECK (("language_code" ~ '^[a-z]{2,3}(-[A-Z]{2})?$'::"text")),
+    CONSTRAINT "join_prompt_promotions_placement_known" CHECK (("placement" = ANY (ARRAY['join_prompt'::"text", 'offer_banner'::"text"]))),
     CONSTRAINT "join_prompt_promotions_words_length" CHECK ((("char_length"("btrim"("words")) >= 1) AND ("char_length"("btrim"("words")) <= 120)))
 );
 
@@ -73162,7 +73384,7 @@ ALTER TABLE "public"."join_prompt_promotions" OWNER TO "postgres";
 
 
 COMMENT ON TABLE "public"."join_prompt_promotions" IS 'kind: platform
-The promotion line of the join prompt for visitors, per language, with the moment it starts and ends (board A19). Website copy staff edit in Staff › Website › Join prompt; the audit log says who wrote it.';
+Staff-edited promotion lines for visitors, per language, with the moment each starts and ends: the join prompt''s line (board A19) and the offer banner above the top bar (board A10c). Website copy staff edit in Staff › Website; the audit log says who wrote each one.';
 
 
 
@@ -73175,6 +73397,10 @@ COMMENT ON COLUMN "public"."join_prompt_promotions"."shows_from" IS 'When the li
 
 
 COMMENT ON COLUMN "public"."join_prompt_promotions"."ends_at" IS 'When it stops by itself; null keeps it until staff take it away.';
+
+
+
+COMMENT ON COLUMN "public"."join_prompt_promotions"."placement" IS 'Where the line shows: join_prompt (the line in the join prompt for visitors, board A19) or offer_banner (the slim strip above the top bar for visitors, board A10c).';
 
 
 
@@ -78025,7 +78251,7 @@ CREATE INDEX "jobs_unprocessed_idx" ON "public"."jobs" USING "btree" ("kind", "r
 
 
 
-CREATE INDEX "join_prompt_promotions_language_idx" ON "public"."join_prompt_promotions" USING "btree" ("language_code", "shows_from");
+CREATE INDEX "join_prompt_promotions_place_language_idx" ON "public"."join_prompt_promotions" USING "btree" ("placement", "language_code", "shows_from");
 
 
 
@@ -86477,8 +86703,8 @@ GRANT ALL ON FUNCTION "public"."admin_save_interface_text"("text_key" "text", "l
 
 
 
-REVOKE ALL ON FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone) FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone) TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone, "new_placement" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone, "new_placement" "text") TO "authenticated";
 
 
 
@@ -89736,6 +89962,22 @@ GRANT ALL ON FUNCTION "public"."landing_picture_upload_allowed"("object_name" "t
 
 
 
+REVOKE ALL ON FUNCTION "public"."landing_plan_card_count"("words" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_plan_lines"("words" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_plan_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_plan_row_shape"("words" "text", "column_count" integer) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."landing_reminder_json"("target_page_id" "uuid", "content" "jsonb") FROM PUBLIC;
 
 
@@ -90870,6 +91112,12 @@ REVOKE ALL ON FUNCTION "public"."notify_space_membership"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."offer_banner_now"("wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."offer_banner_now"("wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."offer_banner_now"("wanted_language" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."offer_space_handover"("slug" "text", "handle" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."offer_space_handover"("slug" "text", "handle" "text") TO "authenticated";
 
@@ -91219,6 +91467,10 @@ GRANT ALL ON FUNCTION "public"."profile_signature"("wanted_handle" "text") TO "a
 
 
 REVOKE ALL ON FUNCTION "public"."profile_story_cards"("writer_id" "uuid", "is_owner" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."promotion_line_now"("wanted_placement" "text", "wanted_language" "text") FROM PUBLIC;
 
 
 

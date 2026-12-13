@@ -62,6 +62,8 @@ const tabs = [
   { area: 'list-pages', href: '/staff/website/list-pages', labelKey: 'tabs.listPages' },
   // The join prompt's promotion line (board A19).
   { area: 'join-prompt', href: '/staff/website/join-prompt', labelKey: 'tabs.joinPrompt' },
+  // PLANS-1: the offer banner above the top bar for visitors (board A10c).
+  { area: 'offer-banner', href: '/staff/website/offer-banner', labelKey: 'tabs.offerBanner' },
 ] as const;
 
 /** The email templates are the keys of the email namespace (S1-E11-19). */
@@ -115,6 +117,8 @@ function WebsiteEditors({ area }: { area: string | undefined }) {
   if (area === 'list-pages') return <ListBackgroundsTab />;
   // The join prompt's line is per language, with dates, not per market (board A19).
   if (area === 'join-prompt') return <JoinPromptTab />;
+  // The offer banner's line works the same way, in the same table (board A10c, PLANS-1).
+  if (area === 'offer-banner') return <JoinPromptTab placement="offer_banner" />;
   if (area === 'emails') {
     return (
       <div className="flex flex-col gap-4">

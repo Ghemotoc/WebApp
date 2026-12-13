@@ -13,7 +13,8 @@
  * (S1-E11-34, CMS-2b) adds picture and text, cards, steps, a quote and a call to action, and the
  * menu's families. LANDING-CTA (boards A10d to A10g) adds the hero's product picture (showcase and
  * its showcase_* words) and direct button, a quote's note, and two blocks a visitor can use before
- * joining: try_editor and first_chapter.
+ * joining: try_editor and first_chapter. PLANS-1 adds Plan cards and Plan table for the Plans page
+ * (board A10b).
  */
 import { z } from 'zod';
 
@@ -46,6 +47,9 @@ export const landingBlockKinds = [
   // LANDING-CTA (boards A10d and A10e): try the editor, and read a first chapter now.
   'try_editor',
   'first_chapter',
+  // PLANS-1 (board A10b): the plan cards and the plans side by side, for the Plans page.
+  'plan_cards',
+  'plan_table',
 ] as const;
 export type LandingBlockKind = (typeof landingBlockKinds)[number];
 
@@ -61,6 +65,7 @@ export const landingBlockFamilies = [
   { family: 'lists', kinds: ['cards', 'steps', 'questions'] },
   { family: 'contest', kinds: ['key_dates', 'who_can_enter', 'prize', 'how_to_enter', 'rules'] },
   { family: 'stories', kinds: ['featured'] },
+  { family: 'plans', kinds: ['plan_cards', 'plan_table'] },
   { family: 'ending', kinds: ['call_to_action', 'remind_me'] },
 ] as const satisfies readonly { family: string; kinds: readonly LandingBlockKind[] }[];
 export type LandingBlockFamily = (typeof landingBlockFamilies)[number]['family'];
@@ -167,6 +172,18 @@ export const landingFieldRules: Record<
     { field: 'heading', longest: 80, isRequired: true },
     { field: 'body', longest: 300, isRequired: false },
     { field: 'button_label', longest: 40, isRequired: true },
+  ],
+  // PLANS-1 (board A10b): one line per item; the format is in lib/planBlocks.ts and in the
+  // migration …_plans_page_and_offer_banner.sql, which checks it before publishing.
+  plan_cards: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'plans', longest: 3000, isRequired: true },
+  ],
+  plan_table: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'columns', longest: 400, isRequired: true },
+    { field: 'rows', longest: 8000, isRequired: true },
+    { field: 'note', longest: 300, isRequired: false },
   ],
 };
 

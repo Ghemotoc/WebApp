@@ -143,6 +143,10 @@
         {
           "kind": "home_page",
           "key": "home"
+        },
+        {
+          "kind": "landing_page",
+          "key": "plans"
         }
       ]
     },
@@ -161,6 +165,10 @@
         {
           "kind": "question",
           "key": "is-it-free"
+        },
+        {
+          "kind": "landing_page",
+          "key": "plans"
         }
       ]
     },

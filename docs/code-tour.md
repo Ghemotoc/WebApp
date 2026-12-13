@@ -3636,6 +3636,14 @@ One dialog that leads a visitor who isn't logged in to a free account: five cove
 - **When it opens:** `AppLayout` → `LazyJoinPromptHost` (visitors only, flag on) → `JoinPromptHost` → `useJoinPromptTiming` (rules in `lib/joinPromptRules.ts`: reading pages only, once a visit, after 60 s or on the second page, in the reader at the chapter's end (`data-chapter-end` in `ChapterEnd`), never while typing; "Not now" 3 days, quiet after the third) → `JoinPromptDialog` → `fetchJoinPrompt()` → `join_prompt_now()`. Everything about timing stays in the browser's storage; nothing is sent.
 - Tests: `491-join-prompt.test.sql`, `src/features/join-prompt/lib/joinPromptRules.test.ts`, `e2e/join-prompt.spec.ts`.
 
+## The Plans page and the offer banner (PLANS-1, boards A10b and A10c)
+
+One page that compares Free, Pro and Premium (no prices, no Buy buttons), and a slim lilac strip above the top bar that tells visitors about the early-member offer. Migration `…101124_plans_page_and_offer_banner.sql`.
+
+- **The page:** `/c/plans` is an information landing page (see Landing pages), seeded in English and Romanian and edited in Staff › Website › Landing pages. Two block kinds of its own: Plan cards (`plan_cards`) and Plan table (`plan_table`). Their words are plain lines in ordinary text fields ("## Name | State | Opening line" for a card; "Name | State" per plan column; "# Group" and "Feature | Benefit | one value per plan | tip" per row), read by `src/features/landing-pages/lib/planBlocks.ts` and drawn by `PlanCardsBlock` and `PlanTableBlock` (from `LandingBlockView`). `landing_plan_problems()`, called from `landing_block_extra_problems()`, refuses broken lines and languages that differ before Publish.
+- **The banner:** `AppLayout` → `OfferBanner` (`src/features/join-prompt/components/`; visitors only, flag `offer_banner`, on live and off in the seed) → `useOfferBanner()` → `fetchOfferBanner()` → `offer_banner_now(language)`, which reads the live line of the placement `offer_banner` in `join_prompt_promotions` (the join prompt's own lines are the placement `join_prompt`; both go through `promotion_line_now()`). After its end date the line is gone, so the strip hides itself; its × remembers the hidden line in localStorage. Staff › Website › Offer banner is `JoinPromptTab` with `placement="offer_banner"`.
+- Tests: `522-plans-page-offer-banner.test.sql`, `src/features/landing-pages/lib/planBlocks.test.ts`, `e2e/plans-page.spec.ts`.
+
 ## Typo fixes in search (SEARCH-2a, boards A08b and A08c)
 
 When a search holds a misspelt word, the Search page offers the closest spelling the stories use. Nothing leaves the database: no outside service, no AI.

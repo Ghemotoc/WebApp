@@ -6,6 +6,7 @@
  * before publishing, so the counter and the server agree. Each input carries its language in
  * `lang`, so a screen reader reads the Romanian words in Romanian. A hero's product picture words
  * (showcase_*, LANDING-CTA) show only once a picture is picked, so the column stays short.
+ * The Plans page's plan fields carry a hint with their line format (PLANS-1).
  * Who shows it: BlockCard, once for each language. What it calls: CountedField from the website
  * editors.
  */
@@ -37,6 +38,12 @@ function isFieldShown(block: LandingBlock, field: string): boolean {
   if (!field.startsWith('showcase_')) return true;
   return block.showcase !== undefined;
 }
+
+/**
+ * The Plans page's line-by-line fields (PLANS-1): each gets a hint with its format and a taller
+ * box, because one line is one card item, plan or row.
+ */
+const lineFormatFields = new Set(['plans', 'columns', 'rows']);
 
 /** What the column needs. */
 interface BlockLanguageColumnProps {
@@ -79,6 +86,10 @@ export function BlockLanguageColumn({
               value={wordsOf(block, language, rule.field)}
               limit={rule.longest}
               isMultiline={rule.longest > longestSingleLine}
+              hint={
+                lineFormatFields.has(rule.field) ? t(`editor.fieldHints.${rule.field}`) : undefined
+              }
+              rows={lineFormatFields.has(rule.field) ? 12 : undefined}
               serverProblem={problemFor(problems, path)}
               onChange={(value) => onChange(withWords(block, language, rule.field, value))}
             />

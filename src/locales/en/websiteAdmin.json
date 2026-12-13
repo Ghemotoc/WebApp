@@ -22,7 +22,8 @@
     "search": "Search and sharing",
     "branding": "Branding",
     "listPages": "Genre and tag pages",
-    "joinPrompt": "Join prompt"
+    "joinPrompt": "Join prompt",
+    "offerBanner": "Offer banner"
   },
   "picker": {
     "label": "Language and country",
@@ -58,7 +59,8 @@
     "before_start": "Pick a last day on or after the first day.",
     "longer_than_a_year": "Something that comes back every year can last a year at most.",
     "unknown": "Pick one that exists.",
-    "too_many": "There are too many."
+    "too_many": "There are too many.",
+    "bad_format": "The lines don’t follow the format in the hint."
   },
   "failures": {
     "not_allowed": "Only the owner and admins can edit the website.",
@@ -429,6 +431,14 @@
       "notAllowed": "Changing the join prompt needs the website area.",
       "refused": "The line wasn't saved: check the language, the words and that it ends after it starts.",
       "failed": "Something went wrong. Try again."
+    }
+  },
+  "offerBanner": {
+    "heading": "Offer banner for visitors",
+    "intro": "The slim strip above the top bar that visitors see on every page, with a See plans link to /c/plans. Members never see it. A language with no line live shows the English one; after its end date the banner hides itself. The offer_banner flag in Settings switches it off everywhere.",
+    "savedLabel": "Offer banner lines",
+    "failures": {
+      "notAllowed": "Changing the offer banner needs the website area."
     }
   }
 }

@@ -23,6 +23,8 @@
     "steps": "Steps",
     "quote": "Quote",
     "call_to_action": "Call to action",
+    "plan_cards": "Plan cards",
+    "plan_table": "Plan table",
     "try_editor": "Try the editor",
     "first_chapter": "Read a first chapter"
   },
@@ -148,6 +150,9 @@
       "kicker": "Line above the title",
       "title_accent": "Title, second line (violet)",
       "member_button_label": "Button text for members",
+      "plans": "Cards",
+      "columns": "Plans (columns)",
+      "rows": "Rows",
       "showcase": "Product picture",
       "showcase_alt": "Picture description (alt text)",
       "showcase_label": "Picture: where it is",
@@ -191,6 +196,9 @@
       "remind_me_needs_dates": "a Remind me block needs a Key dates block on the page",
       "picture_empty": "Add a picture.",
       "wrong_number": "the number of cards or steps is outside the limits, or differs between languages",
+      "bad_format": "the lines don’t follow the format in the hint",
+      "plans_unequal": "both languages need the same number of cards",
+      "rows_unequal": "both languages need the same plans and the same rows, in the same order",
       "showcase_unknown": "Pick one of the four pictures, or none."
     },
     "failures": {
@@ -264,6 +272,11 @@
       "hiddenHint": "Visitors can still open it from a link."
     },
     "liveCount": "Show the live count of words written this month",
+    "fieldHints": {
+      "plans": "Start each card with “## Name | State | Opening line” (the opening line is optional), then one line per item. 2 to 4 cards; the last one stands out.",
+      "columns": "One line per plan: “Name | State”. 2 to 4 plans.",
+      "rows": "“# Group” starts a group. Every other line is “Feature | Benefit | one value per plan | tip (optional)”. ✓ draws a tick, ✗ a grey cross; anything else shows as words."
+    },
     "showcase": {
       "none": "No picture",
       "editor": "The editor",
@@ -309,6 +322,7 @@
     "lists": "Lists",
     "contest": "Contest details",
     "stories": "Stories",
+    "plans": "Plans",
     "ending": "Ending"
   },
   "kindHints": {
@@ -327,6 +341,8 @@
     "featured": "Up to 12 stories, picked by hand or by tag.",
     "call_to_action": "A heading, a line of text and one button.",
     "remind_me": "Lets readers ask for a reminder before entries close.",
+    "plan_cards": "Two to four plans side by side, each with its state and a list. The last card stands out.",
+    "plan_table": "Plans side by side: one row per feature, one column per plan, in groups.",
     "try_editor": "The small editor visitors can type in before joining. Nothing is saved.",
     "first_chapter": "A first chapter picked at random from the classics, with “Another one”."
   },
@@ -471,6 +487,12 @@
   },
   "questions": {
     "contact": "Anything else goes to {{email}}."
+  },
+  "plans": {
+    "featureColumn": "Feature",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "tipLabel": "About {{feature}}"
   },
   "showcase": {
     "bold": "B",

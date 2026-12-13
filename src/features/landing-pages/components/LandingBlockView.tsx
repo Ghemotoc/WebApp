@@ -10,7 +10,8 @@
  * shelf of story cards (FeaturedStoriesBlock). Part a2b: Remind me (RemindMeBlock). The page
  * builder's blocks (S1-E11-34) are drawn by BuilderBlocks. LANDING-CTA adds the two blocks a
  * visitor can use before joining: Try the editor (TryEditorBlock) and Read a first chapter now
- * (FirstChapterBlock).
+ * (FirstChapterBlock). The Plans page's cards and table (PLANS-1, board A10b) are PlanCardsBlock
+ * and PlanTableBlock.
  * Who shows it: LandingPageView. What it calls: CmsMarkdown and the shared formatters.
  */
 import type { ReactNode } from 'react';
@@ -30,6 +31,8 @@ import { FeaturedStoriesBlock } from './FeaturedStoriesBlock';
 import { FirstChapterBlock } from './FirstChapterBlock';
 import { LandingPicture } from './LandingPicture';
 import { LandingQuestions } from './LandingQuestions';
+import { PlanCardsBlock } from './PlanCardsBlock';
+import { PlanTableBlock } from './PlanTableBlock';
 import { RemindMeBlock } from './RemindMeBlock';
 import { TryEditorBlock } from './TryEditorBlock';
 
@@ -193,6 +196,9 @@ export function LandingBlockView(props: LandingBlockViewProps) {
   if (block.kind === 'rules') return <Rules block={block} language={language} />;
   if (block.kind === 'questions') return <LandingQuestions block={block} language={language} />;
   if (block.kind === 'hero') return null;
+  // The Plans page's blocks (PLANS-1, board A10b).
+  if (block.kind === 'plan_cards') return <PlanCardsBlock block={block} language={language} />;
+  if (block.kind === 'plan_table') return <PlanTableBlock block={block} language={language} />;
   // The page builder's blocks (S1-E11-34) live in BuilderBlocks.tsx.
   if (isBuilderKind(block.kind)) return <BuilderBlockView {...props} />;
   return <ExtrasOrTextBlock {...props} />;
