@@ -20,7 +20,8 @@
  * right edge and the foot. The writer (pen name, else @username; a classic's author) sits under
  * the title, after a short raspberry line, wherever a place passes one (canvas V92, Robert,
  * 12 Dec 2026, option C: "it should show like that everywhere"), so the cover alone carries the
- * title and the writer and nothing is written under it. Every size inside is in cqi (1% of the cover's width; the cover-* classes in index.css),
+ * title and the writer and nothing is written under it. The writer is smaller than the title and
+ * always fits without splitting a word (CoverWriterLine; Robert, 13 Dec 2026). Every size inside is in cqi (1% of the cover's width; the cover-* classes in index.css),
  * so a cover looks the same at every width; under 100 px it shows the title only, because the
  * title is written beside it. The title font is Literata 600 unless the writer picked another
  * (choice.titleFont). These replace the per-size padding and title tables of S1-E3-01; `size`
@@ -46,6 +47,7 @@ import {
   type DrawnCoverChoice,
 } from './coverDesigns';
 import { coverArtwork } from './coverArtwork';
+import { CoverWriterLine } from './CoverWriterLine';
 
 /**
  * The places a drawn cover is shown. Since CALM-4 the sizes inside the cover follow its width, so
@@ -108,25 +110,8 @@ interface CoverWordsProps {
 }
 
 /**
- * The writer under the title (canvas V92, kit/ag.css .cv b .lby): a short raspberry line, then the
- * pen name or @username in Inter 400. The space before it keeps the title and the writer apart in
- * the text a screen reader or a voice user's link name reads ("Title Pen"), not "TitlePen"
- * (WCAG 2.5.3).
- *
- * @returns the writer line, or nothing when the place passes no writer
- */
-function WriterLine({ penName }: { penName?: string }) {
-  if (penName === undefined || penName.trim() === '') return null;
-  return (
-    <>
-      {' '}
-      <span className="cover-words-by">{penName}</span>
-    </>
-  );
-}
-
-/**
- * Label: the paper label near the top with the title alone (Literata 600 at 10cqi, board Q01). The
+ * Label: the paper label near the top with the title (Literata 600 at 12cqi, board Q01; 10cqi
+ * before Robert's 13 Dec 2026 "titles also bigger"). The
  * label is always paper with dark ink, so it reads at 4.5:1 on every colour and pattern.
  *
  * @returns the label, with the writer under the title when one is passed
@@ -135,7 +120,7 @@ function LabelWords({ title, penName }: CoverWordsProps) {
   return (
     <span className="cover-label">
       <span className="cover-words-title">{title}</span>
-      <WriterLine penName={penName} />
+      <CoverWriterLine penName={penName} look="label" />
     </span>
   );
 }
@@ -150,7 +135,7 @@ function BigTitleWords({ title, penName }: CoverWordsProps) {
   return (
     <span className="cover-inner cover-big">
       <span className="cover-words-title">{title}</span>
-      <WriterLine penName={penName} />
+      <CoverWriterLine penName={penName} look="big_title" />
     </span>
   );
 }
@@ -181,7 +166,7 @@ function InitialWords({ title, penName }: CoverWordsProps) {
       </span>
       <span className="cover-inner cover-initial">
         <span className="cover-words-title">{title}</span>
-        <WriterLine penName={penName} />
+        <CoverWriterLine penName={penName} look="initial" />
       </span>
     </>
   );

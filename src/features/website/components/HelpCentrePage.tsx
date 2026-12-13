@@ -4,14 +4,14 @@
  *
  * Top to bottom, as on board J25 (NEWLOOK-12b): a lilac band across the page with the big heading
  * and the wide search field, the sections as Isabelline tiles, then Popular questions beside the
- * "Still stuck?" box. The search narrows the tiles and the
+ * "Still stuck?" box with the Plans box under it. The search narrows the tiles and the
  * questions in the browser as the visitor types (helpSearch); a line read by screen readers says
  * how many match. The pages and questions are the published CMS content for the visitor's market
  * and language; the page's own title, labels and the "Still stuck?" links are interface text. One
  * h1, real headings, the content's `lang`. The questions carry FAQPage data for search engines.
  * Who shows it: the router for "/help". What it calls: useWebsiteContent for help pages and
  * questions, matchingHelpPages and matchingQuestions, HelpTopicTiles, QuestionList,
- * QuestionsStructuredData and HelpStillStuck.
+ * QuestionsStructuredData, HelpStillStuck and HelpPlansBox (the plans, Robert, 13 Dec 2026).
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -28,6 +28,7 @@ import {
 import { useWebsiteContent, type ParsedEntry } from '../hooks/useWebsiteContent';
 import { matchingHelpPages, matchingQuestions } from '../lib/helpSearch';
 
+import { HelpPlansBox } from './HelpPlansBox';
 import { HelpStillStuck } from './HelpStillStuck';
 import { HelpTopicTiles } from './HelpTopicTiles';
 import { QuestionList } from './QuestionList';
@@ -133,7 +134,10 @@ export function HelpCentrePage() {
         <HelpTopicTiles pages={shownPages} />
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_400px]">
           <PopularQuestions questions={shownQuestions} />
-          <HelpStillStuck />
+          <div className="flex min-w-0 flex-col gap-6">
+            <HelpStillStuck />
+            <HelpPlansBox />
+          </div>
         </div>
       </PageContainer>
     </>

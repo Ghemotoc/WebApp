@@ -19,6 +19,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { CoverWriterLine } from '@/components/covers/CoverWriterLine';
 import { coverTitleFit } from '@/lib/cover-title';
 import { cn } from '@/lib/utils';
 import { coverWriterName } from '@/lib/coverWriterName';
@@ -76,10 +77,7 @@ function PictureLabel({ story }: { story: StoryCoverArtProps['story'] }) {
     <span className="cover-label" aria-hidden="true" style={fit}>
       <span className="cover-words-title">{story.title}</span>
       {story.writer !== undefined && (
-        <>
-          {' '}
-          <span className="cover-words-by">{coverWriterName(story.writer)}</span>
-        </>
+        <CoverWriterLine penName={coverWriterName(story.writer)} look="label" />
       )}
     </span>
   );

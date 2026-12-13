@@ -123,6 +123,32 @@ describe('DrawnCover', () => {
     }
   });
 
+  it('keeps a one-word name on one line and gives every name its size step', () => {
+    // Robert, 13 Dec 2026: names always fit and never split inside a word ("Shakespear / e").
+    const { container, rerender } = render(
+      <DrawnCover
+        title="Black Beauty"
+        penName="@lia.writes"
+        choice={defaultChoiceFor('ink')}
+        size="card"
+      />,
+    );
+    const username = container.querySelector<HTMLElement>('.cover-words-by');
+    expect(username).toHaveAttribute('data-one-word', 'true');
+    expect(username?.style.getPropertyValue('--writer-fit')).toBe('1');
+    rerender(
+      <DrawnCover
+        title="Timon of Athens"
+        penName="William Shakespeare"
+        choice={defaultChoiceFor('ink')}
+        size="card"
+      />,
+    );
+    const penName = container.querySelector<HTMLElement>('.cover-words-by');
+    expect(penName).not.toHaveAttribute('data-one-word');
+    expect(penName).toHaveTextContent('William Shakespeare');
+  });
+
   it('draws a painted classic saved before the move as a plain cover, with no picture', () => {
     // Robert, 4 Dec 2026, 21:13 UTC: the three painted classics lose their artwork (NEWLOOK-1b).
     const { container } = render(

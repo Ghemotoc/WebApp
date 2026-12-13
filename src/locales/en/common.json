@@ -307,6 +307,11 @@
         "contact": "Contact us",
         "report": "Report something",
         "safetyLink": "How people are kept safe: the community guidelines"
+      },
+      "plans": {
+        "heading": "Plans",
+        "line": "What Free, Pro and Premium each give.",
+        "link": "See plans"
       }
     },
     "moreHelp": {

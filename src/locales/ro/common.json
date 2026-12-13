@@ -307,6 +307,11 @@
         "contact": "Contactează-ne",
         "report": "Raportează ceva",
         "safetyLink": "Cum îi ținem pe oameni în siguranță: regulile comunității"
+      },
+      "plans": {
+        "heading": "Planuri",
+        "line": "Ce oferă Gratuit, Pro și Premium.",
+        "link": "Vezi planurile"
       }
     },
     "moreHelp": {

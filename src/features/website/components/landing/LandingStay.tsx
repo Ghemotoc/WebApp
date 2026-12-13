@@ -39,7 +39,7 @@ function CardTop({
   stay: HomeStay;
   figure: { value: string; label: string } | null;
 }): ReactNode {
-  if (place === 0) return <LandingCovers kind="classics" coverClassName="w-20" />;
+  if (place === 0) return <LandingCovers kind="classics" coverClassName="w-24 sm:w-28" />;
   if (place === 1) {
     return (
       <div className="flex w-full flex-col gap-3">

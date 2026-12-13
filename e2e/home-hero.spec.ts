@@ -201,9 +201,10 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
     ).toBeVisible();
     await page.keyboard.press('End');
     await expect(tabs.getByRole('tab', { name: 'Clase' })).toHaveAttribute('aria-selected', 'true');
+    // The Classes band opens the teachers' landing page (Robert, 13 Dec 2026).
     await expect(panel.getByRole('link', { name: /Pentru profesori/ })).toHaveAttribute(
       'href',
-      '/class',
+      '/c/teachers',
     );
     await page.context().close();
   });
