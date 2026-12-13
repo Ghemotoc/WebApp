@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { coverTitleFit, coverTitleSize } from './cover-title';
+import { coverTitleFit, coverTitleSize, coverWriterFit } from './cover-title';
 
 /** The break-test titles: a short one, one long word, and the 120-character maximum. */
 const shortTitle = 'Ion';
@@ -69,5 +69,23 @@ describe('coverTitleFit', () => {
 
   it('never returns less than 0.3', () => {
     expect(coverTitleFit('a'.repeat(400), 'initial', 'hand')).toBe(0.3);
+  });
+});
+
+describe('coverWriterFit', () => {
+  it('a usual name keeps the one size, so it stays smaller than the title', () => {
+    expect(coverWriterFit('William Shakespeare', 'label')).toBe(1);
+    expect(coverWriterFit('@lia.writes', 'label')).toBe(1);
+  });
+
+  it('a long username steps down until its one word fits the line', () => {
+    const fit = coverWriterFit('@a.very.long.username.of.thirty', 'label');
+    expect(fit).toBeLessThan(1);
+    expect(fit).toBeGreaterThanOrEqual(0.3);
+  });
+
+  it('a long pen name steps down until it fits two lines', () => {
+    const name = 'Ana Maria Popescu din Valea Lungă de Sus cea Mare';
+    expect(coverWriterFit(name, 'label')).toBeLessThan(1);
   });
 });

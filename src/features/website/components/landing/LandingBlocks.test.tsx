@@ -109,7 +109,10 @@ describe('LandingStoryParts', () => {
     fireEvent.keyDown(screen.getByRole('tab', { name: 'Read' }), { key: 'End' });
     expect(screen.getByRole('heading', { name: 'A private space for each class' })).toBeTruthy();
     expect(screen.getByText('10')).toBeTruthy();
-    expect(screen.getByRole('link', { name: /For teachers/ })).toHaveAttribute('href', '/class');
+    expect(screen.getByRole('link', { name: /For teachers/ })).toHaveAttribute(
+      'href',
+      '/c/teachers',
+    );
     fireEvent.keyDown(screen.getByRole('tab', { name: 'Classes' }), { key: 'ArrowLeft' });
     expect(screen.getByText('Who is the forty-first?')).toBeTruthy();
     fireEvent.keyDown(screen.getByRole('tab', { name: 'Together' }), { key: 'Home' });

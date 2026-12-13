@@ -21,12 +21,16 @@ import { withBrand } from '../../lib/brandText';
 import { LandingCovers } from './LandingCovers';
 import { LandingWriteSketch } from './LandingWriteSketch';
 
-/** Each part's band colour and where its link goes (the board's links). */
+/**
+ * Each part's band colour and where its link goes: the part's own landing page (Robert, 13 Dec
+ * 2026: phones have no top-bar menu with these pages, so "Explore writing", "Start reading", "See
+ * Together" and "For teachers" open /c/write, /c/read, /c/together and /c/teachers).
+ */
 const partLooks: Record<StoryPartName, { band: string; address: string }> = {
-  write: { band: 'bg-card-yellow', address: '/guides' },
-  read: { band: 'bg-card-sky', address: '/discover' },
-  together: { band: 'bg-card-pink', address: '/forums' },
-  classes: { band: 'bg-tint', address: '/class' },
+  write: { band: 'bg-card-yellow', address: '/c/write' },
+  read: { band: 'bg-card-sky', address: '/c/read' },
+  together: { band: 'bg-card-pink', address: '/c/together' },
+  classes: { band: 'bg-tint', address: '/c/teachers' },
 };
 
 /**
@@ -38,7 +42,7 @@ const partLooks: Record<StoryPartName, { band: string; address: string }> = {
  */
 function PartPicture({ name, parts }: { name: StoryPartName; parts: HomeStoryParts }): ReactNode {
   if (name === 'write') return <LandingWriteSketch button={withBrand(parts.write.button)} />;
-  if (name === 'read') return <LandingCovers kind="popular" coverClassName="w-28 lg:w-36" />;
+  if (name === 'read') return <LandingCovers kind="popular" coverClassName="w-28 lg:w-40" />;
   if (name === 'together') {
     return (
       <div className="flex flex-col gap-3">

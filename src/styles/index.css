@@ -340,7 +340,8 @@
  *                     the cover's width) and a cover looks the same at every size
  *   cover-label       Label: the paper label 12% from the top, 80.8% of the cover's width with
  *                     9.6% on each side, 4 px corners and no outline or rule, holding the title
- *                     only (board Q01, kit/ag.css .cv b: Literata 600 10cqi/1.25, padding 5% 4%)
+ *                     (board Q01, kit/ag.css .cv b: Literata 600 /1.25, padding 5% 4%; 12cqi
+ *                     since Robert's 13 Dec 2026 "titles also bigger", 10cqi before)
  *   cover-big         Big title: the title large at the top left (.cv.bigt b: 17cqi/1.04, 9% in)
  *   cover-initial     Initial: the Big title's words over one big faint letter (.cv .ini: 112cqi,
  *                     8% past the right edge and 16% past the foot)
@@ -401,24 +402,39 @@
   hyphens: none;
 }
 .cover-label .cover-words-title {
-  font-size: max(11px, calc(10cqi * var(--fit, 1)));
+  /* 12cqi (Robert, 13 Dec 2026: "titles also bigger"; 10cqi on board Q01 before). */
+  font-size: max(11px, calc(12cqi * var(--fit, 1)));
   line-height: 1.25;
 }
 /* The writer under the title (canvas V92, Robert, 12 Dec 2026, option C; kit/ag.css .cv b .lby):
-   Inter 400 at 7cqi (never under 10 px) in ink on the paper label, 1em below the title, after a
-   short raspberry line (20% of the label, 1.5 px, centred, 0.9em above the name). On Big title and
-   Initial the line sits at the left in the words' own colour. */
+   Inter 400 in ink on the paper label, 1em below the title, after a short raspberry line (20% of
+   the label, 1.5 px, centred, 0.9em above the name). On Big title and Initial the line sits at the
+   left in the words' own colour.
+   Smaller than the title and always fits (Robert, 13 Dec 2026: "the names of the writers smaller
+   - maybe a rule should be to always fit - so names never split"): 6cqi, stepped down by
+   --writer-fit (coverWriterFit in src/lib/cover-title.ts) until the longest word fits one line
+   and the name two, never under 9 px. A word never breaks inside: a name of one word (an
+   @username) stays on one line and, only if even 9 px is too wide, is cut with "…"; a longer word
+   in a pen name is cut the same way at the line's end. The full name stays in the text for
+   screen readers and in the link's name. */
 .cover-words-by {
   display: block;
   margin-top: 1em;
   font-family: var(--font-body);
-  font-size: max(10px, 7cqi);
+  font-size: max(9px, calc(6cqi * var(--writer-fit, 1)));
   line-height: 1.3;
   font-weight: 400;
   font-style: normal;
   letter-spacing: 0;
   color: #2a0e33;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cover-words-by[data-one-word='true'] {
+  white-space: nowrap;
 }
 .cover-words-by::before {
   content: '';
@@ -430,7 +446,7 @@
 .cover-big .cover-words-by,
 .cover-initial .cover-words-by {
   color: inherit;
-  font-size: max(10px, 7.5cqi);
+  font-size: max(9px, calc(6.5cqi * var(--writer-fit, 1)));
 }
 .cover-big .cover-words-by::before,
 .cover-initial .cover-words-by::before {
@@ -473,7 +489,7 @@
 }
 @container (max-width: 99px) {
   .cover-label .cover-words-title {
-    font-size: calc(10cqi * var(--fit, 1));
+    font-size: calc(12cqi * var(--fit, 1));
   }
   .cover-big .cover-words-title,
   .cover-initial .cover-words-title {
@@ -486,7 +502,7 @@
     padding: 4cqi 3cqi;
   }
   .cover-label .cover-words-title {
-    font-size: calc(11cqi * var(--fit, 1));
+    font-size: calc(13cqi * var(--fit, 1));
   }
 }
 

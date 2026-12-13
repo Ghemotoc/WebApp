@@ -41,7 +41,8 @@ export type CoverTitleFontKey = 'reading' | 'display' | 'sans' | 'hand';
  * the title's one size, the width and height it may fill and its line height. They mirror
  * index.css (cover-label, cover-big, cover-initial), which follow board Q01 (kit/ag.css .cv b,
  * .cv.bigt b and .cv .ini; NEWLOOK-1b re-check, 5 Dec 2026).
- * - Label: 80.8 wide less 4 padding each side. The label starts 12% from the top (18) and may
+ * - Label: 80.8 wide less 4 padding each side; the title's one size is 12 (Robert, 13 Dec 2026:
+ *   "titles also bigger"; 10 on board Q01 before). The label starts 12% from the top (18) and may
  *   grow down to 12% from the bottom (132), so it is at most 114 tall; less 5 padding top and
  *   bottom, the title has 104 (Robert, DESIGN card, 26 Nov 2026, 21:07 UTC). It holds the title
  *   alone. Its lines are 1.25 tall.
@@ -54,7 +55,7 @@ const roomForTitle: Record<
   CoverTitleLook,
   { baseSize: number; width: number; height: number; lineHeight: number }
 > = {
-  label: { baseSize: 10, width: 72.8, height: 104, lineHeight: 1.25 },
+  label: { baseSize: 12, width: 72.8, height: 104, lineHeight: 1.25 },
   big_title: { baseSize: 17, width: 82, height: 122, lineHeight: 1.04 },
   initial: { baseSize: 17, width: 82, height: 48, lineHeight: 1.04 },
 };
@@ -173,6 +174,53 @@ export function coverTitleFit(
     const longestFits = Math.max(...wordWidths) <= lineWidth;
     const height = linesFor(wordWidths, lineWidth, spaceWidth) * room.lineHeight * size;
     if (longestFits && height <= room.height) return Math.round(fit * 100) / 100;
+    fit -= 0.02;
+  }
+  return 0.3;
+}
+
+/**
+ * The room the writer's line has under the title, in cqi: its one size and the line's width
+ * (index.css .cover-words-by). Smaller than the title (Robert, 13 Dec 2026: "the names of the
+ * writers smaller").
+ */
+const roomForWriter: Record<CoverTitleLook, { baseSize: number; width: number }> = {
+  label: { baseSize: 6, width: 72.8 },
+  big_title: { baseSize: 6.5, width: 82 },
+  initial: { baseSize: 6.5, width: 82 },
+};
+
+/** A pen name with spaces may wrap to two lines at most (app label rule, 12 Dec 2026). */
+const MOST_WRITER_LINES = 2;
+
+/**
+ * The step the writer's name takes so it always fits and never splits inside a word (Robert,
+ * 13 Dec 2026: "maybe a rule should be to always fit - so names never split", after "Shakespear /
+ * e" broke on a phone). It starts from 1 and steps down until the longest word fits one line and
+ * the whole name fits two lines. The CSS multiplies the line's size by it (--writer-fit) and still
+ * never goes below its floor; past the floor a name is cut with "…" (an @username) rather than
+ * broken (index.css .cover-words-by).
+ *
+ * @param name - the pen name, @username or a classic's author
+ * @param look - where the cover sets its words
+ * @returns the multiplier, between 0.3 and 1
+ */
+export function coverWriterFit(name: string, look: CoverTitleLook): number {
+  const room = roomForWriter[look];
+  // The writer line is Inter 400; the sans widths (measured at 700) err on the small side.
+  const wordWidths = name
+    .trim()
+    .split(/\s+/)
+    .map((word) => wordWidthInEm(word, 'sans'));
+  const spaceWidth = letterWidths.sans.lower * 0.5;
+
+  // Step down from the one size, 0.02 at a time, only while the name doesn't fit.
+  let fit = 1;
+  while (fit > 0.3) {
+    const lineWidth = room.width / (room.baseSize * fit);
+    const longestFits = Math.max(...wordWidths) <= lineWidth;
+    const lines = linesFor(wordWidths, lineWidth, spaceWidth);
+    if (longestFits && lines <= MOST_WRITER_LINES) return Math.round(fit * 100) / 100;
     fit -= 0.02;
   }
   return 0.3;

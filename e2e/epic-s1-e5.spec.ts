@@ -13,8 +13,8 @@
  *   never on kid_14_ok's or kid_14_waiting's.
  * - Journey 4, blocks (S1-E5-05 × S1-E5-03): blocker, who blocks `blocked` in the seed, never
  *   gets blocked's story on Popular; teacher does.
- * - Journey 6, from the website (S1-E5-08 × S1-E5-01): the public home page → "Start reading" →
- *   Discover → a category → a story.
+ * - Journey 6, from the website (S1-E5-08 × S1-E5-01): the public home page → "Start reading"
+ *   (the Read landing page) → Discover → a category → a story.
  * - Journey 5, axe on the See all and profile pages at 390, 768 and 1440 px, at night, in
  *   Romanian (the stories' own specs cover the other views).
  * The database half is supabase/tests/database/098-epic-s1-e5.test.sql.
@@ -138,8 +138,10 @@ test.describe('epic check S1-E5 (S1-E5-QA)', () => {
   test('journey 6: a visitor goes from the home page to a story', async ({ browser }) => {
     // Step 1: the website's home page, its text from the CMS (S1-E5-08).
     const page = await openAs(browser, null, '/');
+    // "Start reading" opens the Read landing page (Robert, 13 Dec 2026), then Discover.
     await page.getByRole('link', { name: 'Start reading' }).click();
-    await expect(page).toHaveURL(/\/discover$/);
+    await expect(page).toHaveURL(/\/c\/read$/);
+    await page.goto('/discover');
     // Step 2: a story from a shelf, then its category through the fact above the title.
     await card(page, 'Quiet orchard').first().click();
     await expect(page.getByRole('heading', { level: 1, name: 'Quiet orchard' })).toBeVisible();
