@@ -121,7 +121,11 @@
       "storyAtlas": "Story Atlas",
       "forums": "Forums",
       "spaces": "Spaces",
-      "joinClass": "Join a class"
+      "joinClass": "Join a class",
+      "aboutReading": "About reading",
+      "aboutWriting": "About writing",
+      "aboutTogether": "About the community",
+      "forTeachers": "For teachers"
     }
   },
   "theme": {

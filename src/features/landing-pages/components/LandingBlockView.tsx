@@ -8,8 +8,10 @@
  * today": copy aimed at minors must not pressure them (story legal notes).
  * Part a2a: a Text block may carry a picture (LandingPicture), and Featured stories draws a
  * shelf of story cards (FeaturedStoriesBlock). Part a2b: Remind me (RemindMeBlock). The page
- * builder's blocks (S1-E11-34) are drawn by BuilderBlocks. The Plans page's cards and table
- * (PLANS-1, board A10b) are PlanCardsBlock and PlanTableBlock.
+ * builder's blocks (S1-E11-34) are drawn by BuilderBlocks. LANDING-CTA adds the two blocks a
+ * visitor can use before joining: Try the editor (TryEditorBlock) and Read a first chapter now
+ * (FirstChapterBlock). The Plans page's cards and table (PLANS-1, board A10b) are PlanCardsBlock
+ * and PlanTableBlock.
  * Who shows it: LandingPageView. What it calls: CmsMarkdown and the shared formatters.
  */
 import type { ReactNode } from 'react';
@@ -26,11 +28,13 @@ import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 
 import { BuilderBlockView } from './BuilderBlocks';
 import { FeaturedStoriesBlock } from './FeaturedStoriesBlock';
+import { FirstChapterBlock } from './FirstChapterBlock';
 import { LandingPicture } from './LandingPicture';
 import { LandingQuestions } from './LandingQuestions';
 import { PlanCardsBlock } from './PlanCardsBlock';
 import { PlanTableBlock } from './PlanTableBlock';
 import { RemindMeBlock } from './RemindMeBlock';
+import { TryEditorBlock } from './TryEditorBlock';
 
 /** What a block needs: the block and the language the visitor reads. */
 interface BlockProps {
@@ -159,8 +163,8 @@ function Rules({ block, language }: BlockProps) {
 }
 
 /**
- * Draws the blocks that need data beyond their own words: featured stories and the reminder
- * sign-up. Anything else is a heading and Markdown text (text, prize and how to enter, and a text
+ * Draws the blocks that need data or behaviour beyond their own words: featured stories, the
+ * reminder sign-up, the small editor and a random first chapter (LANDING-CTA). Anything else is a heading and Markdown text (text, prize and how to enter, and a text
  * block's picture too).
  *
  * @returns the block
@@ -174,6 +178,9 @@ function ExtrasOrTextBlock(props: LandingBlockViewProps) {
   if (block.kind === 'remind_me') {
     return <RemindMeBlock block={block} language={language} reminder={extras.reminder} />;
   }
+  if (block.kind === 'try_editor') return <TryEditorBlock block={block} language={language} />;
+  if (block.kind === 'first_chapter')
+    return <FirstChapterBlock block={block} language={language} />;
   return <TextSection {...props} />;
 }
 

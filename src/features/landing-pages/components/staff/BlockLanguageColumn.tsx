@@ -4,7 +4,8 @@
  *
  * The fields and their limits come from landingFieldRules, the same table the database checks
  * before publishing, so the counter and the server agree. Each input carries its language in
- * `lang`, so a screen reader reads the Romanian words in Romanian.
+ * `lang`, so a screen reader reads the Romanian words in Romanian. A hero's product picture words
+ * (showcase_*, LANDING-CTA) show only once a picture is picked, so the column stays short.
  * The Plans page's plan fields carry a hint with their line format (PLANS-1).
  * Who shows it: BlockCard, once for each language. What it calls: CountedField from the website
  * editors.
@@ -25,6 +26,18 @@ import { languageAttributes } from '@/lib/text-direction';
 
 /** The longest single-line field; anything longer gets a text area. */
 const longestSingleLine = 80;
+
+/**
+ * Says whether a field shows in the column: a hero's picture words only once it has a picture.
+ *
+ * @param block - the block
+ * @param field - the field's name
+ * @returns true when the field is drawn
+ */
+function isFieldShown(block: LandingBlock, field: string): boolean {
+  if (!field.startsWith('showcase_')) return true;
+  return block.showcase !== undefined;
+}
 
 /**
  * The Plans page's line-by-line fields (PLANS-1): each gets a hint with its format and a taller
@@ -59,27 +72,29 @@ export function BlockLanguageColumn({
       <legend className="mb-2 p-0 type-body font-semibold text-ink">
         {t(`languages.${language}`)}
       </legend>
-      {landingFieldRules[block.kind].map((rule) => {
-        // Step 1: the field's path is the one the server uses in its list of fields to fix.
-        const path = `blocks.${index}.${language}.${rule.field}`;
-        return (
-          <CountedField
-            key={rule.field}
-            id={`landing-b${index}-${language}-${rule.field}`}
-            label={t(`editor.fields.${rule.field}`)}
-            {...languageAttributes(language)}
-            value={wordsOf(block, language, rule.field)}
-            limit={rule.longest}
-            isMultiline={rule.longest > longestSingleLine}
-            hint={
-              lineFormatFields.has(rule.field) ? t(`editor.fieldHints.${rule.field}`) : undefined
-            }
-            rows={lineFormatFields.has(rule.field) ? 12 : undefined}
-            serverProblem={problemFor(problems, path)}
-            onChange={(value) => onChange(withWords(block, language, rule.field, value))}
-          />
-        );
-      })}
+      {landingFieldRules[block.kind]
+        .filter((rule) => isFieldShown(block, rule.field))
+        .map((rule) => {
+          // Step 1: the field's path is the one the server uses in its list of fields to fix.
+          const path = `blocks.${index}.${language}.${rule.field}`;
+          return (
+            <CountedField
+              key={rule.field}
+              id={`landing-b${index}-${language}-${rule.field}`}
+              label={t(`editor.fields.${rule.field}`)}
+              {...languageAttributes(language)}
+              value={wordsOf(block, language, rule.field)}
+              limit={rule.longest}
+              isMultiline={rule.longest > longestSingleLine}
+              hint={
+                lineFormatFields.has(rule.field) ? t(`editor.fieldHints.${rule.field}`) : undefined
+              }
+              rows={lineFormatFields.has(rule.field) ? 12 : undefined}
+              serverProblem={problemFor(problems, path)}
+              onChange={(value) => onChange(withWords(block, language, rule.field, value))}
+            />
+          );
+        })}
       {/* Part a2a: a block with a picture needs its alt text in this language (criterion 5). */}
       {block.picture_id !== undefined && (
         <CountedField

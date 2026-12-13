@@ -3,7 +3,8 @@
  * the age groups who can enter and the Rules link (story S1-E11-14; bundle CONTESTS-13a1).
  *
  * Part a2a adds how a Featured stories block picks its stories (FeaturedFields). BOOKS-A10 adds
- * the hero's link (where its buttons go) and its live count switch (HeroFields).
+ * the hero's link (where its buttons go) and its live count switch (HeroFields). LANDING-CTA adds
+ * the hero's product picture and its direct button (HeroShowcaseFields).
  * Dates are plain dates in Romanian time, shown without a countdown (no countdown timers, plan
  * 13a1). The Rules link is one of our own pages ("/help/contest-rules") or an https address; the
  * database checks it before publishing.
@@ -18,6 +19,7 @@ import { problemFor } from '../../lib/problemLabels';
 import { useLandingPageTranslation } from '../../registerLandingPageTranslations';
 
 import { FeaturedFields } from './FeaturedFields';
+import { HeroShowcaseFields } from './HeroShowcaseFields';
 
 /** What the fields need. */
 interface BlockSharedFieldsProps {
@@ -131,9 +133,9 @@ function LinkField({ block, index, problems, onChange }: BlockSharedFieldsProps)
 
 /**
  * The hero's shared fields (BOOKS-A10, board A10): where its buttons go, and whether it shows the
- * words every writer wrote this month.
+ * words every writer wrote this month; then its product picture and direct button (LANDING-CTA).
  *
- * @returns the link field and the switch
+ * @returns the link field, the switch and the picture fields
  */
 function HeroFields(props: BlockSharedFieldsProps) {
   const { t } = useLandingPageTranslation();
@@ -155,6 +157,7 @@ function HeroFields(props: BlockSharedFieldsProps) {
         />
         {t('editor.liveCount')}
       </label>
+      <HeroShowcaseFields {...props} />
     </div>
   );
 }

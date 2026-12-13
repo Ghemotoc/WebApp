@@ -121,7 +121,11 @@
       "storyAtlas": "Atlasul poveștii",
       "forums": "Forumuri",
       "spaces": "Spații",
-      "joinClass": "Intră într-o clasă"
+      "joinClass": "Intră într-o clasă",
+      "aboutReading": "Despre citit",
+      "aboutWriting": "Despre scris",
+      "aboutTogether": "Despre comunitate",
+      "forTeachers": "Pentru profesori"
     }
   },
   "theme": {

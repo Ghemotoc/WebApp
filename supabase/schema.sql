@@ -35389,12 +35389,26 @@ declare
   problems text[] := public.landing_block_extra_problems_before_hero(block, block_path)
                      || public.landing_plan_problems(block, block_path);
   hero_link text := btrim(coalesce(block ->> 'link', ''));
+  showcase_kind text := btrim(coalesce(block ->> 'showcase', ''));
   has_button boolean;
+  language_code text;
 begin
   if block ->> 'kind' <> 'hero' then
     return problems;
   end if;
-  -- Step 1: a hero needs a link only when either language shows a button.
+  -- Step 1 (LANDING-CTA): a product picture is one we draw, and says what it shows in both
+  -- languages, because a screen reader reads that description instead of the drawing.
+  if showcase_kind <> '' then
+    if showcase_kind not in ('editor', 'reader', 'forum', 'class_space') then
+      problems := problems || (block_path || '.showcase:unknown');
+    end if;
+    foreach language_code in array array['ro', 'en'] loop
+      if btrim(coalesce(block #>> array[language_code, 'showcase_alt'], '')) = '' then
+        problems := problems || (block_path || '.' || language_code || '.showcase_alt:empty');
+      end if;
+    end loop;
+  end if;
+  -- Step 2: a hero needs a link only when either language shows a button.
   has_button := btrim(coalesce(block #>> '{ro,button_label}', '')) <> ''
     or btrim(coalesce(block #>> '{en,button_label}', '')) <> ''
     or btrim(coalesce(block #>> '{ro,member_button_label}', '')) <> ''
@@ -35402,7 +35416,7 @@ begin
   if not has_button then
     return problems;
   end if;
-  -- Step 2: the same rule as a call to action: one of our pages or an https address, never "//".
+  -- Step 3: the same rule as a call to action: one of our pages or an https address, never "//".
   if hero_link = '' then
     problems := problems || (block_path || '.link:empty');
   elsif hero_link !~ '^(/([a-z0-9_-][a-z0-9/_-]*)?|https://[^\s]+)$' then
@@ -35416,7 +35430,7 @@ $_$;
 ALTER FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link and the plan blocks'' lines included (S1-E11-14, BOOKS-A10, PLANS-1).';
+COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1).';
 
 
 
@@ -35527,6 +35541,12 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_field_rules"() RETURNS TABLE(
     ('hero', 'button_label', 40, false), ('hero', 'member_button_label', 40, false),
     -- NEWLOOK-3d: the note under the buttons, optional (board A10).
     ('hero', 'note', 200, false),
+    -- LANDING-CTA: the words inside the product picture beside the title (boards A10d to A10g).
+    -- Optional here; landing_block_extra_problems() asks for the description once a picture is on.
+    ('hero', 'showcase_alt', 200, false), ('hero', 'showcase_label', 80, false),
+    ('hero', 'showcase_status', 80, false), ('hero', 'showcase_title', 120, false),
+    ('hero', 'showcase_text', 600, false), ('hero', 'showcase_lines', 600, false),
+    ('hero', 'showcase_meta', 120, false),
     ('text', 'heading', 80, true), ('text', 'body', 4000, true),
     ('key_dates', 'heading', 80, true), ('key_dates', 'note', 300, false),
     ('who_can_enter', 'heading', 80, true), ('who_can_enter', 'body', 1000, true),
@@ -35540,8 +35560,15 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_field_rules"() RETURNS TABLE(
     ('cards', 'heading', 80, true),
     ('steps', 'heading', 80, true),
     ('quote', 'quote', 300, true), ('quote', 'source', 80, false),
+    -- LANDING-CTA: the line beside a quote, optional (boards A10d to A10g).
+    ('quote', 'note', 200, false),
     ('call_to_action', 'heading', 80, true), ('call_to_action', 'body', 300, false),
     ('call_to_action', 'button_label', 40, true),
+    -- LANDING-CTA: try the editor (board A10d) and read a first chapter now (board A10e).
+    ('try_editor', 'kicker', 80, false), ('try_editor', 'heading', 80, true),
+    ('try_editor', 'body', 300, false), ('try_editor', 'button_label', 40, true),
+    ('first_chapter', 'kicker', 80, false), ('first_chapter', 'heading', 80, true),
+    ('first_chapter', 'body', 300, false), ('first_chapter', 'button_label', 40, true),
     -- PLANS-1 (board A10b): the plan cards and the plans side by side.
     ('plan_cards', 'heading', 80, true), ('plan_cards', 'plans', 3000, true),
     ('plan_table', 'heading', 80, true), ('plan_table', 'columns', 400, true),
@@ -35552,7 +35579,7 @@ $$;
 ALTER FUNCTION "public"."landing_block_field_rules"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; Plan cards and Plan table, PLANS-1).';
+COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA adds the product picture words, a quote''s note, try_editor and first_chapter; PLANS-1 adds Plan cards and Plan table).';
 
 
 
