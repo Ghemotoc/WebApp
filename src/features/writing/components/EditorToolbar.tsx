@@ -320,7 +320,8 @@ function ToolButton(props: {
     <button
       type="button"
       aria-label={props.label}
-      title={props.label}
+      // The quick hover label (index.css), in place of the browser's slower title tooltip.
+      data-hover-label={props.label}
       onClick={props.onClick}
       className={`inline-flex size-10 lg:size-11 items-center justify-center rounded-field text-ink-heading hover:bg-tint ${props.className ?? ''}`}
     >
@@ -390,12 +391,12 @@ export function EditorToolbar(props: EditorToolbarProps) {
 }
 
 /**
- * An icon button's title: its name, with its keys where it has any ("Indent (Tab)").
+ * An icon button's hover label: its name, with its keys where it has any ("Indent (Tab)").
  *
  * @param t - the editor's translations
  * @param name - the button's name, or undefined for a word button (named by its words)
  * @param action - the button
- * @returns the title, or undefined for a word button
+ * @returns the hover label, or undefined for a word button
  */
 function buttonTitle(
   t: ReturnType<typeof useEditorTranslation>['t'],
@@ -434,7 +435,8 @@ function ToolbarActionButton(props: {
       type="button"
       // A word button is named by its words; an icon button by its label, with the shortcut.
       aria-label={name}
-      title={buttonTitle(t, name, action)}
+      // The name, with its shortcut, as the quick hover label (index.css; Robert, 13 Dec 2026).
+      data-hover-label={buttonTitle(t, name, action)}
       aria-keyshortcuts={action.keyshortcuts}
       aria-pressed={action.isOn === undefined ? undefined : isOn}
       tabIndex={props.isFocusTarget ? 0 : -1}

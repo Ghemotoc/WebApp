@@ -95,6 +95,8 @@ function ToolButton({
     <button
       type="button"
       aria-label={t(`tools.${tool}`)}
+      // The tool's name shows under it on hover and focus (index.css; Robert, 13 Dec 2026).
+      data-hover-label={t(`tools.${tool}`)}
       aria-pressed={isPressable ? bar.pressed.includes(tool) : undefined}
       aria-disabled={bar.isReady ? undefined : true}
       // Keep the caret in the text: a press must not move focus before the command runs.
@@ -139,6 +141,7 @@ export function LandingSketchToolbar(props: LandingSketchToolbarProps) {
         <button
           type="button"
           aria-label={t('more')}
+          data-hover-label={t('more')}
           aria-expanded={isMoreOpen}
           onClick={onMoreToggle}
           className={`${toolClassName} min-[600px]:hidden`}
@@ -152,6 +155,8 @@ export function LandingSketchToolbar(props: LandingSketchToolbarProps) {
         aria-label={t('textSize', {
           size: t(`sizes.${size}`),
         })}
+        data-hover-label={t('textSize', { size: t(`sizes.${size}`) })}
+        data-hover-label-align="end"
         onClick={() => onSizeChange(nextSketchSize[size])}
         className="ml-auto inline-flex min-h-11 items-center rounded-field px-3 type-label text-ink-heading hover:bg-tint"
       >
