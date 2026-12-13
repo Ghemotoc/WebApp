@@ -12,7 +12,7 @@ import { genreName, type Genre, type ListedGenre } from '../api/genres';
 
 /**
  * How many genres the empty field suggests (Robert, 29 Nov 2026, 12:58 UTC: "the 14 most common
- * genres to pick from, and typing still searches all 170").
+ * genres to pick from, and typing still searches all 170"; 173 since COOK-0).
  */
 export const SUGGESTED_GENRE_COUNT = 14;
 

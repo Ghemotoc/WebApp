@@ -1,7 +1,8 @@
 -- Database tests for genres (story S1-E3-01; Robert, 26 Nov 2026: "all the genres ... like in
 -- bookshops").
 -- What it proves:
--- - the list holds the mainstream bookshop genres, each with an English and a Romanian name;
+-- - the list holds the mainstream bookshop genres, each with an English and a Romanian name,
+--   Cookery, Crafts and making and Home and garden among them (COOK-0);
 -- - genres_select_public: anyone reads the all-ages genres, an adult reads the 18+ ones, and an
 --   under-18 or a visitor never sees an 18+ genre (rule 18, age_band());
 -- - set_my_story_genres(): only the writer sets them, at most three, cleaned and in order; an
@@ -16,7 +17,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(22);
+select plan(23);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -44,6 +45,11 @@ select is_empty($$ select slug from public.genres where name_ro !~ '\S' or name_
   'every genre has an English and a Romanian name, the Romanian one with ș and ț (comma below)');
 select is(array(select slug from public.genres where minimum_rating = '18_plus' order by slug),
   array['erotic_poetry', 'erotic_romance', 'erotica'], 'the erotic genres are 18+ only');
+select is(array(select slug from public.genres
+                where slug in ('cookery', 'crafts_and_making', 'home_and_garden')
+                  and group_key = 'nonfiction' and minimum_rating = 'all_ages' order by position),
+  array['cookery', 'crafts_and_making', 'home_and_garden'],
+  'Cookery, Crafts and making and Home and garden are all-ages Non-fiction genres (COOK-0, Robert, 13 Dec 2026)');
 
 /* ---------- 2. Who reads which genres (genres_select_public) ---------- */
 
