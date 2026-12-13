@@ -182,7 +182,10 @@ function ChapterTitleField(props: EditorPaperProps) {
         {...languageAttributes(props.language)}
         onChange={(event) => props.onTitleChange(event.target.value)}
         onBlur={props.onTitleBlur}
-        className="tmc-editor-title min-h-11 w-full border-0 bg-transparent p-0 text-ink-heading"
+        // A grey "Chapter title" while it is empty, so a writer sees where the title goes
+        // (Robert, 13 Dec 2026).
+        placeholder={t('titleLabel')}
+        className="tmc-editor-title min-h-11 w-full border-0 bg-transparent p-0 text-ink-heading placeholder:text-ink-muted"
       />
       {/* TITLES-1: says why the field stopped, only once the title is 200 characters long. */}
       <TitleLimitLine
@@ -191,6 +194,28 @@ function ChapterTitleField(props: EditorPaperProps) {
         maximum={MAXIMUM_CHAPTER_TITLE_LENGTH}
       />
     </>
+  );
+}
+
+/**
+ * The grey prompt behind an empty text, lined up with the text's own column (max 680 px,
+ * useChapterEditor). A play draws its own "Name" prompt, so it shows none. It is hidden from
+ * screen readers: the field's name already says what goes there.
+ *
+ * @param props.editor - the chapter's editor, or null while it starts
+ * @param props.isPlay - true in a play
+ * @returns the prompt, or nothing once there is text
+ */
+function EmptyTextPrompt({ editor, isPlay }: { editor: Editor | null; isPlay: boolean }) {
+  const { t } = useEditorTranslation();
+  if (editor === null || isPlay || !editor.isEmpty) return null;
+  return (
+    <p
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-0 m-0 mx-auto max-w-[680px] text-ink-muted"
+    >
+      {t('bodyPlaceholder')}
+    </p>
   );
 }
 
@@ -214,6 +239,8 @@ function PaperText(props: EditorPaperProps) {
         className={`tmc-chapter-text tmc-chapter-text--editor relative mt-6 ${layoutClass(props)}`}
       >
         {/* The blocks inside the text (pictures, cards) read the chapter from here (GAPS-8). */}
+        {/* A grey "Start writing here…" while the text is empty (Robert, 13 Dec 2026). */}
+        <EmptyTextPrompt editor={props.editor} isPlay={isPlay} />
         <EditingChapterContext value={props.chapterId}>
           <EditorContent editor={props.editor} />
         </EditingChapterContext>

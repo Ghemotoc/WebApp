@@ -669,6 +669,9 @@ function SideColumns(props: {
       chapterStatus={props.publishing.state.status}
       chapterHeading={props.heading}
       kind={loaded.kind}
+      title={loaded.title}
+      onTitleChange={loaded.changeTitle}
+      onTitleBlur={() => void loaded.autosave.saveNow()}
       story={props.story}
       followersToTell={props.publishing.followersToTell}
       wordCount={loaded.wordCount}

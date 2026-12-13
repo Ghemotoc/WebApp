@@ -35,3 +35,10 @@ export const sketchPlaceholderKeys: Record<SketchKind, string> = {
   poem: 'poemPlaceholder',
   play: 'playPlaceholder',
 };
+
+/** The title's prompt for each layout (Robert, 13 Dec 2026: the switch changes the heading too). */
+export const sketchTitlePlaceholderKeys: Record<SketchKind, string> = {
+  prose: 'titlePlaceholder',
+  poem: 'poemTitlePlaceholder',
+  play: 'playTitlePlaceholder',
+};

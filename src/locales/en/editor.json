@@ -10,6 +10,7 @@
   },
   "titleLabel": "Chapter title",
   "bodyLabel": "Chapter text",
+  "bodyPlaceholder": "Start writing here…",
   "toolbar": {
     "label": "Formatting",
     "bold": "Bold",
@@ -479,11 +480,15 @@
   },
   "settingsBox": {
     "heading": "Chapter settings",
+    "title": "Title",
     "comments": {
       "label": "Comments",
       "on": "On",
       "off": "Off",
-      "paused": "Paused"
+      "paused": "Paused",
+      "hint": "For every chapter of this story. Story settings decides who can comment.",
+      "pausedHint": "Paused for now. Story settings changes the pause.",
+      "failed": "The comments setting wasn't saved. Try again."
     },
     "rating": "Story rating"
   },

@@ -2,9 +2,11 @@
  * EditorSettingsColumn: the chapter editor's right column from 1024 px (board D05; NEWLOOK-7b).
  *
  * Top to bottom, as the board draws it in its 300 px column:
- * - "Chapter settings", a white box: Kind with its drop-down (KindChoice, moved here from the
- *   paper), then two facts that apply to every chapter, read-only here because Story settings is
- *   the one place they change: Comments ("On", "Off" or "Paused") and Story rating.
+ * - "Chapter settings", a white box: the chapter's Title (the same text as the paper's title field,
+ *   so typing in either changes both; Robert, 13 Dec 2026), Kind with its drop-down (KindChoice,
+ *   moved here from the paper), Comments as a switch for the whole story (EditorCommentsSwitch;
+ *   Robert, 13 Dec 2026: turn comments off from here) and the Story rating, read-only because
+ *   Story settings is the one place it changes.
  * - "3 readers waiting", a sky box, while the chapter isn't out yet and someone follows: the
  *   followers new_chapter_audience() tells (the same count as Publish's Tell followers, board D06)
  *   and "They get a ping the moment chapter 4 goes up." The newest reader's question the board
@@ -13,22 +15,26 @@
  *   This poem alone in place of Chapter settings (board D15).
  * - The chapter's plan (Story Atlas, S1-E17-23), or its button when folded; the board leaves it
  *   out of the first screen, so it opens folded (docs/board-fixes.md, D05).
- * Who uses it: ChapterEditorPage. What it calls: KindChoice and ChapterPlanPanel; the story and
+ * Who uses it: ChapterEditorPage. What it calls: KindChoice, EditorCommentsSwitch and
+ * ChapterPlanPanel; the story and
  * the follower count come from the page.
  */
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { ChapterPlanPanel } from '@/features/atlas/components/ChapterPlanPanel';
 import type { ChapterUnit } from '@/lib/chapter-kinds';
+import { languageAttributes } from '@/lib/text-direction';
+import { MAXIMUM_CHAPTER_TITLE_LENGTH } from '@/schemas/chapter';
 
 import type { ChapterLayout, ChapterStatus } from '../api/chapters';
 import type { MyStory } from '../api/stories';
 import type { ChapterKindState } from '../hooks/useChapterKind';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
+import { EditorCommentsSwitch } from './EditorCommentsSwitch';
 import { KindChoice } from './KindChoice';
 
 /** What the column needs. */
@@ -39,6 +45,11 @@ export interface EditorSettingsColumnProps {
   /** "Chapter 4", or the kind's name (CHAPTER-KINDS). */
   chapterHeading: string;
   kind: ChapterKindState;
+  /** The chapter's title: the same value the paper's title field shows. */
+  title: string;
+  onTitleChange: (title: string) => void;
+  /** Saves at once when the field loses the focus, as the paper's title does. */
+  onTitleBlur: () => void;
   /** The writer's story, or null while it loads. */
   story: MyStory | null;
   /** How many followers hear when the chapter goes out, or null while it loads. */
@@ -54,14 +65,34 @@ export interface EditorSettingsColumnProps {
   unit: ChapterUnit;
 }
 
-/** "On", "Off" or "Paused": the story's comments as a reader finds them now. */
-function commentsWordKey(story: MyStory, now: number): string {
-  if (!story.commentsEnabled) return 'settingsBox.comments.off';
-  const pausedUntil = story.commentsPausedUntil;
-  if (pausedUntil !== null && new Date(pausedUntil).getTime() > now) {
-    return 'settingsBox.comments.paused';
-  }
-  return 'settingsBox.comments.on';
+/**
+ * The chapter's title inside Chapter settings. It edits the same value as the paper's title, so
+ * whichever field the writer types in, the other follows. Its label is "Title", so the paper's
+ * field keeps the one "Chapter title" name on the page.
+ *
+ * @returns the label and the field
+ */
+function SettingsTitleField(props: EditorSettingsColumnProps) {
+  const { t } = useEditorTranslation();
+  return (
+    <div className="grid gap-1">
+      <label htmlFor="settings-chapter-title" className="type-meta text-ink-muted">
+        {t('settingsBox.title')}
+      </label>
+      <input
+        id="settings-chapter-title"
+        type="text"
+        value={props.title}
+        maxLength={MAXIMUM_CHAPTER_TITLE_LENGTH}
+        autoComplete="off"
+        placeholder={t('titleLabel')}
+        {...languageAttributes(props.story?.languageCode ?? 'ro')}
+        onChange={(event) => props.onTitleChange(event.target.value)}
+        onBlur={props.onTitleBlur}
+        className="min-h-11 w-full rounded-field border border-control-border bg-surface px-3 type-body text-ink placeholder:text-ink-muted"
+      />
+    </div>
+  );
 }
 
 /** The white Chapter settings box (kit .edbox). */
@@ -69,8 +100,6 @@ function ChapterSettingsBox(props: EditorSettingsColumnProps) {
   const { t } = useEditorTranslation();
   const { t: tWriting } = useTranslation('writing');
   const { story } = props;
-  // Read the clock once: a pause that ends while the page is open shows on the next visit.
-  const [now] = useState(() => Date.now());
   return (
     <section
       aria-labelledby="editor-settings-heading"
@@ -79,11 +108,11 @@ function ChapterSettingsBox(props: EditorSettingsColumnProps) {
       <h2 id="editor-settings-heading" className="eyebrow m-0 mb-1">
         {t('settingsBox.heading')}
       </h2>
+      <SettingsTitleField {...props} />
       <KindChoice {...props.kind} isStacked />
+      {story !== null && <EditorCommentsSwitch story={story} />}
       {story !== null && (
         <dl className="m-0 grid gap-2">
-          <dt className="type-meta text-ink-muted">{t('settingsBox.comments.label')}</dt>
-          <dd className="m-0 type-body text-ink">{t(commentsWordKey(story, now))}</dd>
           <dt className="type-meta text-ink-muted">{t('settingsBox.rating')}</dt>
           <dd className="m-0 type-body text-ink">{tWriting(`rating.${story.rating}`)}</dd>
         </dl>

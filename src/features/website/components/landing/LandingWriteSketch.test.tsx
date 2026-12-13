@@ -1,10 +1,10 @@
 /**
  * Tests for the landing page's small editor (NEWLOOK-3b; BUGS and Robert's note of 12 Dec 2026:
  * every tool on the canvas, board A02).
- * Proves: Prose, Poem and Play change the story field's layout and prompt; Aa steps the text
- * size; the nine tools are there in the board's order, Bold formats the text and shows pressed,
- * Picture says pictures need an account, Link refuses an address the platform doesn't allow, and
- * Join free keeps the formatted text as chapter Markdown.
+ * Proves: Prose, Poem and Play change the story field's layout, look and prompt and the title's
+ * prompt; Aa steps the text size; the eight tools are there in the board's order with no Picture
+ * (Robert, 13 Dec 2026), Bold formats the text and shows pressed, Link refuses an address the
+ * platform doesn't allow, and Join free keeps the formatted text as chapter Markdown.
  * Who runs it: `npm test` (Vitest).
  */
 import type { Editor } from '@tiptap/core';
@@ -40,17 +40,24 @@ function storyFrame(storyField: HTMLElement): HTMLElement {
 beforeEach(() => window.localStorage.clear());
 
 describe('LandingWriteSketch', () => {
-  it('switches between Prose, Poem and Play, and the prompt follows the pick', async () => {
+  it('switches between Prose, Poem and Play, and the prompts and look follow the pick', async () => {
     const storyField = await drawSketch();
+    const titleField = screen.getByRole('textbox', { name: 'Chapter title' });
     expect(screen.getByRole('radio', { name: 'Prose' })).toBeChecked();
     expect(storyFrame(storyField)).toHaveAttribute('data-layout', 'prose');
+    expect(titleField).toHaveAttribute('placeholder', 'Chapter title');
 
     fireEvent.click(screen.getByRole('radio', { name: 'Poem' }));
     expect(storyFrame(storyField)).toHaveAttribute('data-layout', 'poem');
+    expect(storyFrame(storyField)).toHaveClass('tmc-poem');
+    expect(titleField).toHaveAttribute('placeholder', 'Poem title');
     expect(screen.getByText(/Enter for the next one/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('radio', { name: 'Play' }));
     expect(storyFrame(storyField)).toHaveAttribute('data-layout', 'play');
+    expect(storyFrame(storyField)).toHaveClass('tmc-play');
+    expect(storyFrame(storyField)).not.toHaveClass('tmc-poem');
+    expect(titleField).toHaveAttribute('placeholder', 'Play title');
     expect(screen.getByText(/character's name/)).toBeInTheDocument();
   });
 
@@ -63,7 +70,7 @@ describe('LandingWriteSketch', () => {
     expect(storyFrame(storyField).style.fontSize).toBe('17px');
   });
 
-  it('has the nine tools of the board, in its order', async () => {
+  it("has the board's tools in its order, without Picture", async () => {
     await drawSketch();
     const tools = within(screen.getByRole('group', { name: 'Formatting' }));
     const names = tools.getAllByRole('button').map((button) => button.getAttribute('aria-label'));
@@ -74,21 +81,10 @@ describe('LandingWriteSketch', () => {
       'Quote',
       'List',
       'Scene break',
-      'Picture',
       'Link',
       'Undo',
       'More formatting',
     ]);
-  });
-
-  it('says pictures need an account and links to Join free', async () => {
-    await drawSketch();
-    fireEvent.click(screen.getByRole('button', { name: 'Picture' }));
-    expect(screen.getByText(/Pictures need an account/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Join free to add pictures' })).toHaveAttribute(
-      'href',
-      '/sign-up',
-    );
   });
 
   it('refuses a link address the platform does not allow', async () => {

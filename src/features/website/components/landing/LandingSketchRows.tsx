@@ -1,13 +1,12 @@
 /**
- * LandingSketchRows: the two small rows under the try-it editor's bar (Robert, 12 Dec 2026).
+ * LandingSketchRows: the small row under the try-it editor's bar (Robert, 12 Dec 2026).
  * - Link: a field for the address with Add link and Cancel. An address the platform doesn't allow
  *   (only http, https and mailto) gets a plain message beside the field.
- * - Picture: pictures need an account, because every picture goes through the picture check
- *   before anyone sees it (CLAUDE.md rule 19), so the row says so and links to Join free.
- * Who uses it: LandingWriteSketch. What it calls: nothing but the router's Link.
+ * The Picture row was removed with the Picture button (Robert, 13 Dec 2026: pictures aren't
+ * available yet).
+ * Who uses it: LandingWriteSketch. What it calls: FieldProblem.
  */
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { FieldProblem } from '@/components/ui/FieldProblem';
@@ -74,23 +73,5 @@ export function SketchLinkRow({
         </FieldProblem>
       </div>
     </form>
-  );
-}
-
-/**
- * The picture row.
- *
- * @param props.onJoin - keeps the sketch before the visitor leaves for the sign-up
- * @returns the row
- */
-export function SketchPictureRow({ onJoin }: { onJoin: () => void }) {
-  const { t } = useSketchTranslation();
-  return (
-    <div className={rowClassName} role="status">
-      <p className="m-0 flex-1 text-ink">{t('pictureNote')}</p>
-      <Link to="/sign-up" onClick={onJoin} className="font-semibold text-link">
-        {t('pictureJoin')}
-      </Link>
-    </div>
   );
 }

@@ -1879,6 +1879,10 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 /* ProseMirror's own needs: the placeholder-free empty paragraph still takes a line. */
 .tmc-chapter-text .ProseMirror {
   outline: none;
+  /* The global focus ring's 2 px halo (--focus-halo, white by day) drew a white frame across the
+     editor's prompt (Robert, 13 Dec 2026, home page try-it editor). The caret shows where the
+     focus is, as in the chapter editor. */
+  box-shadow: none;
   min-height: 320px;
 }
 .tmc-chapter-text .ProseMirror p.is-empty::before {

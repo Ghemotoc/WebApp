@@ -10,6 +10,7 @@
   },
   "titleLabel": "Titlul capitolului",
   "bodyLabel": "Textul capitolului",
+  "bodyPlaceholder": "Începe să scrii aici…",
   "toolbar": {
     "label": "Formatare",
     "bold": "Aldin",
@@ -479,11 +480,15 @@
   },
   "settingsBox": {
     "heading": "Setările capitolului",
+    "title": "Titlu",
     "comments": {
       "label": "Comentarii",
       "on": "Pornite",
       "off": "Oprite",
-      "paused": "În pauză"
+      "paused": "În pauză",
+      "hint": "Pentru toate capitolele acestei povești. În Setările poveștii alegi cine poate comenta.",
+      "pausedHint": "Comentariile sunt în pauză. Pauza se schimbă în Setările poveștii.",
+      "failed": "Setarea comentariilor nu s-a salvat. Încearcă din nou."
     },
     "rating": "Clasificarea poveștii"
   },

@@ -5,10 +5,11 @@
  * Every part works, so a visitor can try the editor before joining (BUGS, Robert, 12 Dec 2026,
  * and his note the same morning: "the mini writer did not copy all the features that we have in
  * the design canvas"):
- * - Prose, Poem and Play are a real radio group; the pick changes the story field's prompt.
+ * - Prose, Poem and Play are a real radio group; the pick changes the title's and the story
+ *   field's prompts and the story field's look (a poem's stanza lines, a play's spacing).
  * - Bold, Italic, Heading, Quote, List, Scene break, Link and Undo format the text as the chapter
- *   editor does (sketchEditor.ts). Picture says pictures need an account and links to Join free,
- *   because every picture goes through the picture check (CLAUDE.md rule 19). Under 600 px the
+ *   editor does (sketchEditor.ts). There is no Picture button until members can add pictures
+ *   (Robert, 13 Dec 2026). Under 600 px the
  *   bar keeps Bold, Italic, Heading and Undo and More shows the rest (LandingSketchToolbar).
  * - Aa steps the story field's text size through Medium, Large and Small.
  * - The title and the story take typing and the word count follows it.
@@ -29,6 +30,7 @@ import { keepFormattedSketch, SKETCH_TITLE_LIMIT } from '@/lib/keptSketch';
 
 import {
   sketchPlaceholderKeys,
+  sketchTitlePlaceholderKeys,
   sketchSizeStyles,
   type SketchKind,
   type SketchSize,
@@ -42,7 +44,7 @@ import {
 
 import { useSketchTranslation } from '../../registerSketchTranslations';
 import type { SketchSnapshot } from './LandingSketchEditor';
-import { SketchLinkRow, SketchPictureRow } from './LandingSketchRows';
+import { SketchLinkRow } from './LandingSketchRows';
 import { LandingSketchToolbar } from './LandingSketchToolbar';
 
 /** The story field, loaded on its own so TipTap stays out of the home page's first load. */
@@ -51,7 +53,7 @@ const LandingSketchEditor = lazy(() =>
 );
 
 /** The row open under the bar, if any. */
-type OpenRow = 'none' | 'link' | 'picture';
+type OpenRow = 'none' | 'link';
 
 /** The snapshot before the editor has loaded. */
 const emptySnapshot: SketchSnapshot = { words: 0, pressed: [], isEmpty: true };
@@ -80,12 +82,12 @@ function useSketchState() {
     editorRef.current = editor;
     setIsReady(true);
   }, []);
-  /** Runs a tool, or opens its row for Link and Picture. */
+  /** Runs a tool, or opens the Link row. */
   function onTool(tool: SketchTool) {
     const editor = editorRef.current;
     if (editor === null) return;
-    if (tool === 'link' || tool === 'picture') {
-      setOpenRow((open) => (open === tool ? 'none' : tool));
+    if (tool === 'link') {
+      setOpenRow((open) => (open === 'link' ? 'none' : 'link'));
       return;
     }
     runSketchTool(editor, tool);
@@ -173,7 +175,6 @@ export function LandingWriteSketch({ button }: { button: string }) {
       {sketch.openRow === 'link' ? (
         <SketchLinkRow onAdd={sketch.onAddLink} onClose={() => sketch.setOpenRow('none')} />
       ) : null}
-      {sketch.openRow === 'picture' ? <SketchPictureRow onJoin={keepIt} /> : null}
       <div className="flex flex-col gap-3 px-6 py-6 lg:px-8">
         <label htmlFor="landing-sketch-title" className="sr-only">
           {t('titleLabel')}
@@ -183,7 +184,7 @@ export function LandingWriteSketch({ button }: { button: string }) {
           value={title}
           maxLength={SKETCH_TITLE_LIMIT}
           onChange={(event) => setTitle(event.target.value)}
-          placeholder={t('titlePlaceholder')}
+          placeholder={t(sketchTitlePlaceholderKeys[kind])}
           className="w-full border-0 bg-transparent p-0 font-story type-h2 text-ink-heading placeholder:text-ink-muted"
         />
         <Suspense fallback={<LoadingField prompt={prompt} />}>
