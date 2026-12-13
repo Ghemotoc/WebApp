@@ -4,6 +4,8 @@
  * A10 of the website new look) the steps sit in one lilac box, centred, each under a big numbered
  * circle; cards are Isabelline boxes; a quote is the sky block in the reading font; the call to
  * action is a box. The Steps block carries the id the hero's "How it works" jumps to.
+ * LANDING-CTA (boards A10d to A10g, kit `.lpquote`): a quote with a note sits on a paper card
+ * with the raspberry bookmark, and the note beside it on the sky block.
  *
  * Every block is real HTML with an h2, like the other blocks (one heading order). Long text is the
  * CMS's safe Markdown subset (CmsMarkdown); card and step words are plain text. A call to action
@@ -137,19 +139,51 @@ function Entries(props: BuilderBlockProps) {
 }
 
 /**
- * A quote and, when given, who said it.
+ * The quote and who said it, inside a figure.
  *
- * @returns the figure
+ * @param props.isOnPaper - true when the quote sits on its paper card (a quote with a note)
+ * @returns the quote's words and source
  */
-function Quote({ block, language }: BuilderBlockProps) {
+function QuoteWords({ block, language, isOnPaper }: BuilderBlockProps & { isOnPaper: boolean }) {
   const source = wordsOf(block, language, 'source');
+  const textColour = isOnPaper ? 'text-ink-heading' : 'text-on-card';
   return (
-    <figure className="m-0 flex flex-col gap-3 rounded-card bg-card-sky p-6 text-on-card lg:p-10">
-      <blockquote className="m-0 font-story type-title text-on-card">
+    <>
+      <blockquote className={cn('m-0 font-story type-title', textColour)}>
         <p className="m-0 wrap-anywhere">{wordsOf(block, language, 'quote')}</p>
       </blockquote>
-      {source !== '' && <figcaption className="type-meta text-on-card">{source}</figcaption>}
-    </figure>
+      {source !== '' && <figcaption className={cn('type-meta', textColour)}>{source}</figcaption>}
+    </>
+  );
+}
+
+/**
+ * A quote and, when given, who said it. With a note (LANDING-CTA) the quote sits on a paper card
+ * with the raspberry bookmark and the note reads beside it, below it on a phone.
+ *
+ * @returns the figure, or the sky block holding the figure and its note
+ */
+function Quote(props: BuilderBlockProps) {
+  const note = wordsOf(props.block, props.language, 'note');
+  if (note === '') {
+    return (
+      <figure className="m-0 flex flex-col gap-3 rounded-card bg-card-sky p-6 text-on-card lg:p-10">
+        <QuoteWords {...props} isOnPaper={false} />
+      </figure>
+    );
+  }
+  return (
+    <div className="grid items-center gap-8 rounded-card bg-card-sky p-6 text-on-card lg:grid-cols-[minmax(0,1fr)_360px] lg:px-14 lg:py-12">
+      <figure className="relative m-0 flex flex-col gap-3 rounded-card border border-hairline bg-story-paper p-6 pr-12 lg:p-10 lg:pr-16">
+        {/* The bookmark on the card's top edge, as the home page's passage card draws it. */}
+        <span
+          aria-hidden="true"
+          className="absolute top-0 right-8 h-[43px] w-4 bg-link [clip-path:polygon(0_0,100%_0,100%_100%,50%_calc(100%-7px),0_100%)]"
+        />
+        <QuoteWords {...props} isOnPaper />
+      </figure>
+      <p className="m-0 type-lead text-on-card">{note}</p>
+    </div>
   );
 }
 

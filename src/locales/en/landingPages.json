@@ -22,7 +22,9 @@
     "cards": "Cards",
     "steps": "Steps",
     "quote": "Quote",
-    "call_to_action": "Call to action"
+    "call_to_action": "Call to action",
+    "try_editor": "Try the editor",
+    "first_chapter": "Read a first chapter"
   },
   "languages": {
     "ro": "Română",
@@ -145,7 +147,15 @@
       "search": "Search and sharing",
       "kicker": "Line above the title",
       "title_accent": "Title, second line (violet)",
-      "member_button_label": "Button text for members"
+      "member_button_label": "Button text for members",
+      "showcase": "Product picture",
+      "showcase_alt": "Picture description (alt text)",
+      "showcase_label": "Picture: where it is",
+      "showcase_status": "Picture: state at the top",
+      "showcase_title": "Picture: title",
+      "showcase_text": "Picture: main text (an empty line between paragraphs; > at the start highlights one)",
+      "showcase_lines": "Picture: people’s lines (one a line, name: words; > at the start for the writer)",
+      "showcase_meta": "Picture: last line"
     },
     "problems": {
       "empty": "fill this in",
@@ -180,7 +190,8 @@
       "one_remind_me": "a page can have one Remind me block",
       "remind_me_needs_dates": "a Remind me block needs a Key dates block on the page",
       "picture_empty": "Add a picture.",
-      "wrong_number": "the number of cards or steps is outside the limits, or differs between languages"
+      "wrong_number": "the number of cards or steps is outside the limits, or differs between languages",
+      "showcase_unknown": "Pick one of the four pictures, or none."
     },
     "failures": {
       "take_down_before_show_from": "The take-down date must come after the “show from” date.",
@@ -252,7 +263,15 @@
       "hidden": "Hide this page from search engines",
       "hiddenHint": "Visitors can still open it from a link."
     },
-    "liveCount": "Show the live count of words written this month"
+    "liveCount": "Show the live count of words written this month",
+    "showcase": {
+      "none": "No picture",
+      "editor": "The editor",
+      "reader": "The reader at night",
+      "forum": "A forum thread",
+      "class_space": "A class space"
+    },
+    "buttonDirect": "The button opens the link for visitors too, without Sign up first"
   },
   "picture": {
     "states": {
@@ -286,6 +305,7 @@
   "families": {
     "top": "Top of the page",
     "words": "Words and pictures",
+    "try": "Try before joining",
     "lists": "Lists",
     "contest": "Contest details",
     "stories": "Stories",
@@ -306,7 +326,9 @@
     "rules": "A short summary with a link to the full rules.",
     "featured": "Up to 12 stories, picked by hand or by tag.",
     "call_to_action": "A heading, a line of text and one button.",
-    "remind_me": "Lets readers ask for a reminder before entries close."
+    "remind_me": "Lets readers ask for a reminder before entries close.",
+    "try_editor": "The small editor visitors can type in before joining. Nothing is saved.",
+    "first_chapter": "A first chapter picked at random from the classics, with “Another one”."
   },
   "adminPage": {
     "documentTitle": "Page builder",
@@ -449,5 +471,20 @@
   },
   "questions": {
     "contact": "Anything else goes to {{email}}."
+  },
+  "showcase": {
+    "bold": "B",
+    "italic": "I",
+    "quote": "“ ”",
+    "textSize": "Aa",
+    "smaller": "A−",
+    "larger": "A+",
+    "publish": "Publish"
+  },
+  "firstChapter": {
+    "another": "Another one",
+    "loading": "Finding a first chapter…",
+    "none": "No first chapter to show right now. Try again later.",
+    "readLabel": "{{label}}: {{title}}"
   }
 }

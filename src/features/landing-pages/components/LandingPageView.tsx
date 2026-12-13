@@ -10,6 +10,8 @@
  * Who shows it: LandingPageScreen for visitors, and the editor's phone and desktop previews.
  * What it calls: LandingHero, then LandingBlockView for every block after it, handing each the
  * page's main button (LandingJoinButton), which the Steps block draws again under its steps.
+ * A page that ends in its own call to action (LANDING-CTA) leaves the steps without the button,
+ * so the main button isn't drawn three times on one page.
  */
 import { formatCalendarDate } from '@/lib/local-time';
 import type { LandingContent, LandingLanguage } from '@/schemas/landingPages';
@@ -100,6 +102,11 @@ export function LandingPageView({
   // Step 1: the hero is the first block; the checks before publishing make sure there is one.
   const hero = content.blocks.find((block) => block.kind === 'hero');
   const rest = content.blocks.filter((block) => block.kind !== 'hero');
+  // The steps repeat the main button only on a page with no call to action of its own.
+  const hasCallToAction = rest.some((block) => block.kind === 'call_to_action');
+  const joinButton = hasCallToAction ? undefined : (
+    <LandingJoinButton hero={hero} language={language} hasEnded={hasEnded} />
+  );
   return (
     <article {...languageAttributes(language)} className="flex flex-col gap-16">
       {hasEnded && <EndedLine pageType={pageType} takeDownOn={takeDownOn} language={language} />}
@@ -122,7 +129,7 @@ export function LandingPageView({
             language={language}
             extras={extras}
             isPreview={isPreview}
-            joinButton={<LandingJoinButton hero={hero} language={language} hasEnded={hasEnded} />}
+            joinButton={joinButton}
           />
         ))}
         {/* Step 4: a contest's published results (contests part b2b). */}
