@@ -67483,7 +67483,7 @@ COMMENT ON FUNCTION "public"."tag_name_problems"("target_tag_id" "uuid", "names"
 
 
 
-CREATE OR REPLACE FUNCTION "public"."tag_page_story_minimum"() RETURNS "integer"
+CREATE OR REPLACE FUNCTION "public"."tag_page_story_minimum"() RETURNS integer
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
@@ -69143,7 +69143,7 @@ COMMENT ON FUNCTION "public"."update_story_plan"("story_slug" "text", "changes" 
 CREATE OR REPLACE FUNCTION "public"."url_path_segment"("segment" "text") RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
-    AS $$
+    AS $_$
   select coalesce(string_agg(
     case
       -- Characters encodeURIComponent() leaves as they are stay one character.
@@ -69155,7 +69155,7 @@ CREATE OR REPLACE FUNCTION "public"."url_path_segment"("segment" "text") RETURNS
   from regexp_split_to_table(coalesce(segment, ''), '') with ordinality
     as characters (letter, position)
   where characters.letter <> '';
-$$;
+$_$;
 
 
 ALTER FUNCTION "public"."url_path_segment"("segment" "text") OWNER TO "postgres";
