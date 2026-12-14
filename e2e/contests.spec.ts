@@ -144,7 +144,7 @@ test.describe('Contests (S1-E11-15)', () => {
     await fillDetails(page);
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
-    await expect(page.getByText('Everything is in place.', { exact: false })).toBeVisible();
+    await expect(page.getByText('All set.', { exact: false })).toBeVisible();
     // Reduce motion ends every animation at once, so axe measures the colours the screen
     // settles on, not a fade half-way through (as in e2e/support/accessibility.ts; FINAL-1).
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -168,7 +168,7 @@ test.describe('Contests (S1-E11-15)', () => {
     const page = await openAs(browser, 'adult_writer', '/write/s/statia-meteo-seed01/settings');
     const card = page.getByRole('group', { name: 'Contests' });
     await expect(
-      card.getByText('It’s labelled fan fiction. Contests take original stories only.'),
+      card.getByText('Labelled fan fiction. Contests take original stories only.'),
     ).toBeVisible();
     await expect(card.getByRole('button', { name: 'Enter The trial contest' })).toHaveCount(0);
     await page.context().close();
@@ -196,7 +196,7 @@ test.describe('Contests (S1-E11-15)', () => {
 
     // Step 2: withdraw before entries close.
     await page.getByRole('button', { name: 'Withdraw from The trial contest' }).click();
-    await expect(page.getByText(/Your entry is withdrawn/)).toBeVisible();
+    await expect(page.getByText(/Entry withdrawn/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Enter The trial contest' })).toBeVisible();
     await page.context().close();
   });
@@ -238,7 +238,7 @@ test.describe('Contests (S1-E11-15)', () => {
     ).toEqual([]);
     await admin.getByRole('button', { name: 'Disqualify', exact: true }).click();
     await expect(
-      admin.getByText(/The entry is disqualified\. The writer has the statement/),
+      admin.getByText(/Entry disqualified\. The writer has statement of reasons/),
     ).toBeVisible();
     await expect(entries.getByRole('cell', { name: /^Disqualified \(S-\d{6}\)$/ })).toBeVisible();
     await admin.context().close();
@@ -268,7 +268,7 @@ test.describe('Contests (S1-E11-15)', () => {
     await admin.getByLabel(/^Placing for /).selectOption('winner');
     await expect(admin.getByText('Placing saved.')).toBeVisible();
     await admin.getByRole('button', { name: 'Publish results' }).click();
-    await expect(admin.getByText('The results are published on the landing page.')).toBeVisible();
+    await expect(admin.getByText('Results are live on the landing page.')).toBeVisible();
 
     // Step 3: the prize goes out; the adult winner needs no parent's consent box.
     await expect(admin.getByText(/consent for the delivery details is on file/)).toHaveCount(0);

@@ -2,10 +2,10 @@
   "pageName": "Contact us",
   "titleLine1": "Write",
   "titleLine2": "to us.",
-  "lead": "A question, a problem with the account or something about data: a person reads every message and answers by email.",
+  "lead": "Questions, account problems or data matters: a person reads every message and replies by email.",
   "notes": {
     "reportTitle": "Reporting something?",
-    "reportText": "Use Report beside it: it reaches the moderators straight away.",
+    "reportText": "Use Report beside it: it reaches moderators at once.",
     "timeTitle": "Within a month",
     "timeText": "Usually much sooner."
   },
@@ -21,23 +21,23 @@
     "message": "Message",
     "messageHint": "At most {{max}} characters.",
     "messageMissing": "Write the message first.",
-    "messageTooLong": "That’s too long. Keep it under 4,000 characters.",
+    "messageTooLong": "Too long. Keep it under 4,000 characters.",
     "email": "Email",
-    "emailHint": "We reply to this address and send you a reference.",
+    "emailHint": "We reply here and send a reference.",
     "emailInvalid": "Check the email address.",
-    "signedInAs": "The answer goes to {{email}}. The username and user ID go with the message, never the date of birth or the age check.",
+    "signedInAs": "The answer goes to {{email}}. Username and user ID go with the message; date of birth and age check never do.",
     "website": "Leave this field empty",
     "send": "Send message",
     "sending": "Sending…"
   },
   "sent": {
     "heading": "Message sent",
-    "body": "A receipt with reference {{reference}} is on its way. Keep it in case of writing again about the same thing.",
+    "body": "A receipt with reference {{reference}} is on its way. Keep it for follow-ups.",
     "again": "Send another message"
   },
   "failures": {
-    "invalid": "Something in the message was refused. Check the fields and try again.",
-    "unsent": "Couldn’t send the message right now. Try again in a few minutes, or email us directly at {{supportEmail}}.",
+    "invalid": "Something was refused. Check the fields and try again.",
+    "unsent": "Couldn’t send. Try again in a few minutes, or email {{supportEmail}}.",
     "unreachable": "Couldn’t reach our server. Try again."
   },
   "otherWays": {

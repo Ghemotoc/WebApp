@@ -110,7 +110,7 @@ test.describe('epic S1-E10, round two', () => {
       .getByLabel('Why is this decision wrong?')
       .fill('It is a story about a weather station.');
     await decision.getByRole('button', { name: 'Send the appeal' }).click();
-    await expect(decision.getByText(/A moderator is looking at it/)).toBeVisible();
+    await expect(decision.getByText(/A moderator is reviewing it/)).toBeVisible();
 
     // Step 5: an admin changes the decision; the story is visible again.
     const appealId = runSql(

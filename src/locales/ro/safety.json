@@ -1,12 +1,12 @@
 {
   "block": {
     "heading": "E cineva în pericol chiar acum?",
-    "intro": "Sună mai întâi aici. Noi citim raportările, dar nu putem ajuta într-o urgență.",
+    "intro": "Sună întâi aici. Citim raportările, dar nu putem ajuta într-o urgență.",
     "forCountry": "Contacte pentru {{country}}, din surse oficiale.",
     "loading": "Căutăm contactele pentru această țară…",
     "fallbackCall": "Sună la numărul local de urgență.",
-    "fallbackNoRow": "Nu avem încă date de contact verificate pentru țara ta. Alege altă țară mai jos sau folosește directoarele internaționale ca să găsești linia de ajutor și linia de raportare din țara ta.",
-    "fallbackUnknown": "Nu am putut afla în ce țară ești. Alege-o mai jos.",
+    "fallbackNoRow": "Nu avem încă contacte verificate pentru această țară. Alege alta mai jos sau găsește linia de ajutor și de raportare în directoarele internaționale.",
+    "fallbackUnknown": "Nu am putut afla țara. Alege-o mai jos.",
     "international": "Directoare internaționale, verificate pe {{date}}:",
     "notYourCountry": "Altă țară?",
     "chooseCountry": "Alege o țară",
@@ -24,13 +24,13 @@
   "admin": {
     "documentTitle": "Contacte de siguranță | Personal",
     "heading": "Contacte de siguranță",
-    "intro": "Aceste numere și linkuri apar în fiecare formular de raportare și în paginile de ajutor. Verifică-le lunar la sursa oficială, apoi confirmă-le sau schimbă-le.",
-    "introReadOnly": "Aceste numere și linkuri apar în fiecare formular de raportare și în paginile de ajutor. Echipa de suport le ține la zi; aici le poți citi.",
+    "intro": "Numerele și linkurile apar în fiecare formular de raportare și pagină de ajutor. Verifică-le lunar la sursa oficială, apoi confirmă-le sau schimbă-le.",
+    "introReadOnly": "Numerele și linkurile apar în fiecare formular de raportare și pagină de ajutor. Suportul le ține la zi; citește-le aici.",
     "loading": "Se încarcă contactele de siguranță…",
     "country": "Țara",
     "international": "Liste internaționale",
     "add": "Adaugă un contact",
-    "noContacts": "Țara aceasta nu are încă contacte de siguranță.",
+    "noContacts": "Nicio dată de contact de siguranță pentru această țară încă.",
     "listLabel": "Contactele de siguranță ale țării",
     "none": "Niciunul",
     "lastChecked": "Ultima verificare",
@@ -56,7 +56,7 @@
       "kind": "La ce folosește",
       "confidence": "Cât de sigură e sursa",
       "label": "Numele oficial",
-      "labelHint": "Scrie numele așa cum îl scrie serviciul. E același în ambele limbi.",
+      "labelHint": "Scrie numele cum îl scrie serviciul. Același în ambele limbi.",
       "phone": "Număr de telefon",
       "link": "Link oficial",
       "linkHint": "Trebuie să înceapă cu https://",
@@ -69,8 +69,8 @@
     },
     "checks": {
       "heading": "Verificările lunii",
-      "intro": "În fiecare lună, fiecare țară primește o verificare. Se închide când toate contactele sunt confirmate sau schimbate.",
-      "none": "Încă nu există verificări. Prima se deschide pe 1 luna viitoare.",
+      "intro": "Fiecare țară are o verificare lunară. Se închide când fiecare contact e confirmat sau schimbat.",
+      "none": "Nicio verificare încă. Prima începe pe 1 luna viitoare.",
       "line": "{{country}}, {{month}}",
       "toConfirm_one": "{{count}} din {{total}} de confirmat",
       "toConfirm_few": "{{count}} din {{total}} de confirmat",
@@ -80,13 +80,13 @@
     },
     "failures": {
       "not_allowed": "Acest rol nu poate schimba contactele de siguranță.",
-      "invalid": "Verifică contactul: are nevoie de numele oficial, un număr de telefon sau un link https și de un motiv ca să fie șters.",
+      "invalid": "Verifică contactul: trebuie nume oficial, telefon sau link https și un motiv de ștergere.",
       "not_found": "Contactul nu mai există. Reîncarcă pagina.",
       "unreachable": "Nu am putut ajunge la baza de date. Încearcă din nou."
     }
   },
   "rulesWalkthrough": {
-    "intro": "Înainte de primul comentariu sau prima postare, patru reguli scurte. Textul scris rămâne în casetă.",
+    "intro": "Patru reguli scurte înainte de primul comentariu sau prima postare. Textul scris rămâne în casetă.",
     "progress": "{{current}} din {{total}}",
     "back": "Înapoi",
     "next": "Mai departe",

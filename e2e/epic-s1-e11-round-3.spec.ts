@@ -144,7 +144,7 @@ test.describe('Epic S1-E11, round three: landing pages and contests', () => {
     await decision.getByRole('button', { name: 'Appeal this decision' }).click();
     await decision.getByLabel('Why is this decision wrong?').fill(appealText);
     await decision.getByRole('button', { name: 'Send the appeal' }).click();
-    await expect(decision.getByText(/A moderator is looking at it/)).toBeVisible();
+    await expect(decision.getByText(/A moderator is reviewing it/)).toBeVisible();
 
     // Step 4: a moderator, not the admin who decided, overturns it; the entry is back.
     const moderator = await openAs(browser, 'moderator', '/staff/appeals');
@@ -165,7 +165,7 @@ test.describe('Epic S1-E11, round three: landing pages and contests', () => {
     await judge.getByLabel(/^Placing for /).selectOption('winner');
     await expect(judge.getByText('Placing saved.')).toBeVisible();
     await judge.getByRole('button', { name: 'Publish results' }).click();
-    await expect(judge.getByText('The results are published on the landing page.')).toBeVisible();
+    await expect(judge.getByText('Results are live on the landing page.')).toBeVisible();
     await judge.getByRole('button', { name: 'Issue certificates' }).click();
     await expect(judge.getByText('1 certificate issued or updated.')).toBeVisible();
     await judge.context().close();

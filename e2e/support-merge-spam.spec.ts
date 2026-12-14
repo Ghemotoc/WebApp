@@ -66,7 +66,7 @@ test.describe('merging support tickets and spam (S1-E11-13, ADMIN-2h4a)', () => 
     await expect(history.getByText(`@support: Merged into #${first}`)).toBeVisible();
 
     const member = await openAs(browser, 'adult_writer', `/support/${second}`);
-    await member.getByRole('link', { name: `This request continues as #${first}` }).click();
+    await member.getByRole('link', { name: `Continues as #${first}` }).click();
     await expect(member.getByRole('heading', { name: `Drafts gone ${stamp}` })).toBeVisible();
   });
 
@@ -74,7 +74,7 @@ test.describe('merging support tickets and spam (S1-E11-13, ADMIN-2h4a)', () => 
     const number = addTicket(`Buy now ${stamp}`, 'spammer@example.test');
     const page = await openAs(browser, 'support', `/staff/support/${number}`);
     await page.getByRole('button', { name: 'Mark as spam' }).click();
-    await expect(page.getByText(/Marked as spam: it shows only in the Spam view/)).toBeVisible();
+    await expect(page.getByText(/Spam: shows only in the Spam view/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Send answer' })).toHaveCount(0);
 
     await page.getByRole('link', { name: 'Back to the inbox' }).click();

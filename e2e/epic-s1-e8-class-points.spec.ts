@@ -261,7 +261,7 @@ test.describe('epic S1-E8 class points journeys (S1-E8-QA2)', () => {
     await expect(section.getByLabel('What worked (optional)')).toBeFocused();
     await kid.keyboard.type('Frumos final.');
     await kid.keyboard.press('Enter');
-    await expect(section.getByText('Saved. This chapter has 3 points')).toBeVisible();
+    await expect(section.getByText('Saved. 3 points from this account')).toBeVisible();
 
     // Step 3: what is left is real text a screen reader reads, on the chapter and the class.
     await expect(section.getByText('7 of 10 left this week', { exact: true })).toBeVisible();
@@ -308,7 +308,7 @@ test.describe('epic S1-E8 class points journeys (S1-E8-QA2)', () => {
     await expect(section.getByText('Frumos final.')).toBeVisible();
     await expect(section.getByText(kidName)).toHaveCount(0);
     await teen.goto(`/spaces/${classSlug}/points`);
-    await expect(teen.getByText('Only the teacher of this class sees this page.')).toBeVisible();
+    await expect(teen.getByText('Only this class’s teacher sees this page.')).toBeVisible();
     await expect(teen.getByRole('table')).toHaveCount(0);
     await teen.context().close();
 
@@ -370,7 +370,7 @@ test.describe('epic S1-E8 class points journeys (S1-E8-QA2)', () => {
 
     // Step 2: the teacher ends it and scores each entrant.
     const teacher = await openAs(browser, 'teacher', `/spaces/${classSlug}`);
-    await expect(teacher.getByText(/^3 of \d+ pupils entered so far\./)).toBeVisible();
+    await expect(teacher.getByText(/^3 of \d+ pupils entered\./)).toBeVisible();
     await teacher.getByRole('button', { name: 'End the competition now' }).click();
     await teacher.getByRole('button', { name: 'End it' }).click();
     await teacher.getByRole('link', { name: 'Assess the entries' }).click();
@@ -388,7 +388,7 @@ test.describe('epic S1-E8 class points journeys (S1-E8-QA2)', () => {
     await pickResult(teacher, teenName, 'Finalist');
     await teacher.getByRole('button', { name: 'Publish results' }).click();
     await teacher.getByRole('button', { name: 'Publish', exact: true }).click();
-    await expect(teacher.getByText('Results are confirmed and locked.')).toBeVisible();
+    await expect(teacher.getByText('Results confirmed and locked')).toBeVisible();
     await teacher.context().close();
   });
 

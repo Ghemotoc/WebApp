@@ -85,11 +85,11 @@ test.describe('public report form (S1-E10-02)', () => {
 
     const form = page.getByRole('form', { name: 'Report illegal content' });
     await form.getByRole('button', { name: 'Send report' }).click();
-    await expect(form.getByText('Choose what kind of content it is.')).toBeVisible();
+    await expect(form.getByText('Pick the kind of content.')).toBeVisible();
     await expect(form.getByText('Paste the exact link to the content.')).toBeVisible();
     await expect(form.getByText('Say why you think it’s illegal.')).toBeVisible();
     await expect(form.getByText('Write a name.')).toBeVisible();
-    await expect(form.getByText('Tick the good-faith statement to send the report.')).toBeVisible();
+    await expect(form.getByText('Tick the good-faith statement to send.')).toBeVisible();
     // Focus goes to the first problem: the kind's drop-down (bundle 10, board J11).
     await expect(form.getByLabel('What kind of content is it? (required)')).toBeFocused();
   });
@@ -166,7 +166,7 @@ test.describe('public report form (S1-E10-02)', () => {
     await form.getByRole('button', { name: 'Send removal order' }).click();
 
     const received = page.getByRole('region', { name: 'Report received' });
-    await expect(received.getByText(/Time of receipt: .+\./)).toBeVisible();
+    await expect(received.getByText(/Received: .+\./)).toBeVisible();
     const reference = /TCO-\d{4,}/.exec(await received.innerText())?.[0] ?? '';
     expect(reference).toMatch(/^TCO-\d{4,}$/);
 
