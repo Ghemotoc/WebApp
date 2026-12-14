@@ -266,7 +266,7 @@
     },
     {
       "id": "no-real-names",
-      "promise": "No real (legal) names are stored for members or pupils; a pupil account holds a username, an email and a date of birth, and certificates with real names are typed by the teacher at printing and not kept.",
+      "promise": "No real (legal) names are stored for members or pupils; an account holds a username, an email and a date of birth (plus an optional pen name, the country from the connection and what the member writes), and certificates with real names are typed by the teacher at printing and not kept.",
       "legal": [
         {
           "document": "privacy",
