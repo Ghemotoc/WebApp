@@ -26,7 +26,12 @@
     "plan_cards": "Carduri de planuri",
     "plan_table": "Tabel de planuri",
     "try_editor": "Încearcă editorul",
-    "first_chapter": "Citește un prim capitol"
+    "first_chapter": "Citește un prim capitol",
+    "three_ways": "De la notițe la capitol",
+    "story_shelves": "Rafturi cu povești",
+    "noticeboard": "Avizier",
+    "timeline": "Cronologie",
+    "facts_table": "Tabel cu fapte"
   },
   "languages": {
     "ro": "Română",
@@ -160,7 +165,21 @@
       "showcase_title": "Imagine: titlu",
       "showcase_text": "Imagine: textul principal (un rând gol între paragrafe; > la început evidențiază unul)",
       "showcase_lines": "Imagine: replici (câte una pe rând, nume: cuvinte; > la început pentru autor)",
-      "showcase_meta": "Imagine: ultimul rând"
+      "showcase_meta": "Imagine: ultimul rând",
+      "facts": "Fapte",
+      "notes_label": "Eticheta aplicației de notițe",
+      "notes_meta": "Ora din notițe",
+      "editor_label": "Eticheta editorului",
+      "editor_title": "Titlul capitolului din editor",
+      "published_label": "Eticheta publicării",
+      "published_title": "Rândul cu titlul publicat",
+      "passage": "Paragraf",
+      "highlight": "Cuvinte evidențiate",
+      "note_by": "Notă de la (@nume)",
+      "forums_heading": "Rândul despre forumuri",
+      "forums": "Discuții din forumuri",
+      "spaces_heading": "Rândul despre spații",
+      "spaces": "Spații"
     },
     "problems": {
       "empty": "completează câmpul",
@@ -195,11 +214,12 @@
       "one_remind_me": "o pagină poate avea un singur bloc „Amintește-mi”",
       "remind_me_needs_dates": "un bloc „Amintește-mi” are nevoie de un bloc „Date importante” pe pagină",
       "picture_empty": "Adaugă o imagine.",
-      "wrong_number": "numărul de carduri sau pași nu e în limite ori diferă între limbi",
+      "wrong_number": "numărul de carduri, pași sau rânduri nu e în limite ori diferă între limbi",
       "bad_format": "rândurile nu urmează formatul din indicație",
       "plans_unequal": "ambele limbi au nevoie de același număr de carduri",
       "rows_unequal": "ambele limbi au nevoie de aceleași planuri și aceleași rânduri, în aceeași ordine",
-      "showcase_unknown": "Alege una dintre cele patru imagini sau niciuna."
+      "showcase_unknown": "Alege una dintre cele patru imagini sau niciuna.",
+      "lines_wrong_number": "numărul de rânduri e în afara limitelor din indicație sau diferă între limbi"
     },
     "failures": {
       "take_down_before_show_from": "Data scoaterii trebuie să fie după data „Afișează de la”.",
@@ -259,6 +279,18 @@
         "add": "Adaugă un pas",
         "remove": "Șterge pasul {{number}}",
         "howMany": "Adaugă între {{fewest}} și {{most}} pași, la fel în ambele limbi."
+      },
+      "timeline": {
+        "legend": "Pasul {{number}}, {{language}}",
+        "add": "Adaugă un pas",
+        "remove": "Șterge pasul {{number}}",
+        "howMany": "Adaugă între {{fewest}} și {{most}} pași, la fel în ambele limbi. Scrie titlul ca „Etichetă · Nume”."
+      },
+      "facts_table": {
+        "legend": "Rândul {{number}}, {{language}}",
+        "add": "Adaugă un rând",
+        "remove": "Șterge rândul {{number}}",
+        "howMany": "Adaugă între {{fewest}} și {{most}} rânduri, la fel în ambele limbi."
       }
     },
     "copyBlock": "Copiază {{name}}",
@@ -275,7 +307,10 @@
     "fieldHints": {
       "plans": "Începe fiecare card cu „## Nume | Stare | Rând de început” (rândul de început e opțional), apoi câte un rând pentru fiecare element. Între 2 și 4 carduri; ultimul iese în evidență.",
       "columns": "Câte un rând pentru fiecare plan: „Nume | Stare”. Între 2 și 4 planuri.",
-      "rows": "„# Grup” începe un grup. Fiecare alt rând este „Funcție | Beneficiu | câte o valoare pentru fiecare plan | indicație (opțional)”. ✓ desenează o bifă, ✗ un x gri; orice altceva apare ca text."
+      "rows": "„# Grup” începe un grup. Fiecare alt rând este „Funcție | Beneficiu | câte o valoare pentru fiecare plan | indicație (opțional)”. ✓ desenează o bifă, ✗ un x gri; orice altceva apare ca text.",
+      "forums": "Câte o discuție pe rând: „Titlu | unde este”. Între 1 și 6 rânduri, la fel de multe în ambele limbi.",
+      "spaces": "Câte un spațiu pe rând: „Nume | ce este”. Între 1 și 6 rânduri, la fel de multe în ambele limbi.",
+      "facts": "Câte un fapt pe rând: „Început îngroșat | restul”. Cel mult 4 rânduri, la fel de multe în ambele limbi."
     },
     "showcase": {
       "none": "Fără imagine",
@@ -344,7 +379,12 @@
     "plan_cards": "Între două și patru planuri, unul lângă altul, fiecare cu starea și o listă. Ultimul card iese în evidență.",
     "plan_table": "Planurile, unul lângă altul: un rând pentru fiecare funcție, o coloană pentru fiecare plan, pe grupuri.",
     "try_editor": "Editorul mic, în care vizitatorii scriu înainte de înscriere. Nu se salvează nimic.",
-    "first_chapter": "Un prim capitol ales la întâmplare dintre clasici, cu „Altul”."
+    "first_chapter": "Un prim capitol ales la întâmplare dintre clasici, cu „Altul”.",
+    "three_ways": "Un paragraf arătat în trei feluri: în aplicația de notițe, în editor și publicat, cu nota unui cititor.",
+    "story_shelves": "Rafturile În tendințe și Terminate, cu povești reale.",
+    "noticeboard": "Discuții din forumuri și spații prinse una lângă alta, apoi câteva fapte.",
+    "timeline": "Între doi și șase pași la rând, fiecare cu o etichetă scurtă, un nume și un rând.",
+    "facts_table": "Între două și opt întrebări cu răspunsuri scurte, într-un tabel."
   },
   "adminPage": {
     "documentTitle": "Constructorul de pagini",
@@ -506,6 +546,15 @@
     "another": "Altul",
     "loading": "Căutăm un prim capitol…",
     "none": "Acum nu e niciun prim capitol de arătat. Încearcă mai târziu.",
-    "readLabel": "{{label}}: {{title}}"
+    "readLabel": "{{label}}: {{title}}",
+    "night": "Noapte"
+  },
+  "threeWays": {
+    "tools": "B  I  H  „  •",
+    "saved": "Salvat"
+  },
+  "noticeboard": {
+    "thread": "Discuție",
+    "space": "Spațiu"
   }
 }

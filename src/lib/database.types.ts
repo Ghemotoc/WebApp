@@ -17170,6 +17170,10 @@ export type Database = {
         Returns: Json;
       };
       landing_json_list: { Args: { value: Json }; Returns: Json };
+      landing_lines_problem: {
+        Args: { block: Json; block_path: string; fewest: number; field_name: string; most: number };
+        Returns: string;
+      };
       landing_link_card: { Args: { page_slug: string; wanted_language?: string }; Returns: Json };
       landing_page: { Args: { page_slug: string }; Returns: Json };
       landing_page_live_version: {
@@ -17212,6 +17216,7 @@ export type Database = {
       landing_plan_row_shape: { Args: { column_count: number; words: string }; Returns: string };
       landing_reminder_json: { Args: { content: Json; target_page_id: string }; Returns: Json };
       landing_search_problems: { Args: { search: Json }; Returns: string[] };
+      landing_signature_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_text_problem: {
         Args: {
           block: Json;

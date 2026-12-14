@@ -35413,7 +35413,8 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_extra_problems"("block" "json
     AS $_$
 declare
   problems text[] := public.landing_block_extra_problems_before_hero(block, block_path)
-                     || public.landing_plan_problems(block, block_path);
+                     || public.landing_plan_problems(block, block_path)
+                     || public.landing_signature_problems(block, block_path);
   hero_link text := btrim(coalesce(block ->> 'link', ''));
   showcase_kind text := btrim(coalesce(block ->> 'showcase', ''));
   has_button boolean;
@@ -35456,7 +35457,7 @@ $_$;
 ALTER FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1).';
+COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan and signature blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b).';
 
 
 
@@ -35598,14 +35599,33 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_field_rules"() RETURNS TABLE(
     -- PLANS-1 (board A10b): the plan cards and the plans side by side.
     ('plan_cards', 'heading', 80, true), ('plan_cards', 'plans', 3000, true),
     ('plan_table', 'heading', 80, true), ('plan_table', 'columns', 400, true),
-    ('plan_table', 'rows', 8000, true), ('plan_table', 'note', 300, false);
+    ('plan_table', 'rows', 8000, true), ('plan_table', 'note', 300, false),
+    -- LANDING-FIX-1b: a hero's facts beside the title (Classes, board A10gp), one a line.
+    ('hero', 'facts', 400, false),
+    -- LANDING-FIX-1b: Write's one paragraph three ways (board A10dp).
+    ('three_ways', 'heading', 80, true), ('three_ways', 'body', 200, false),
+    ('three_ways', 'notes_label', 60, true), ('three_ways', 'notes_meta', 40, false),
+    ('three_ways', 'editor_label', 60, true), ('three_ways', 'editor_title', 120, true),
+    ('three_ways', 'published_label', 60, true), ('three_ways', 'published_title', 120, true),
+    ('three_ways', 'passage', 300, true), ('three_ways', 'highlight', 200, false),
+    ('three_ways', 'note_by', 40, false), ('three_ways', 'note', 200, false),
+    -- LANDING-FIX-1b: Read's Trending and Completed shelves (board A10ep), a heading at most.
+    ('story_shelves', 'heading', 80, false),
+    -- LANDING-FIX-1b: Together's noticeboard (board A10fp).
+    ('noticeboard', 'heading', 80, true),
+    ('noticeboard', 'forums_heading', 120, true), ('noticeboard', 'forums', 800, true),
+    ('noticeboard', 'spaces_heading', 120, true), ('noticeboard', 'spaces', 800, true),
+    ('noticeboard', 'facts', 400, false),
+    -- LANDING-FIX-1b: Classes' term on one line and the facts a head teacher asks (board A10gp).
+    ('timeline', 'heading', 80, true),
+    ('facts_table', 'heading', 80, true);
 $$;
 
 
 ALTER FUNCTION "public"."landing_block_field_rules"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA adds the product picture words, a quote''s note, try_editor and first_chapter; PLANS-1 adds Plan cards and Plan table).';
+COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA adds the product picture words, a quote''s note, try_editor and first_chapter; PLANS-1 adds Plan cards and Plan table; LANDING-FIX-1b adds the hero''s facts, three_ways, story_shelves, noticeboard, timeline and facts_table).';
 
 
 
@@ -35783,6 +35803,26 @@ ALTER FUNCTION "public"."landing_json_list"("value" "jsonb") OWNER TO "postgres"
 
 
 COMMENT ON FUNCTION "public"."landing_json_list"("value" "jsonb") IS 'A landing block''s list when it is one, otherwise []; keeps the publish checks from failing on a broken draft (S1-E11-34).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_lines_problem"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer) RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when cardinality(public.landing_plan_lines(block #>> array['ro', field_name])) not between fewest and most
+      or cardinality(public.landing_plan_lines(block #>> array['ro', field_name]))
+         <> cardinality(public.landing_plan_lines(block #>> array['en', field_name]))
+    then block_path || '.' || field_name || ':lines_wrong_number'
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."landing_lines_problem"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_lines_problem"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer) IS 'Internal: a landing block''s line-by-line field with too few or too many lines, or a different number per language (LANDING-FIX-1b).';
 
 
 
@@ -36390,6 +36430,59 @@ ALTER FUNCTION "public"."landing_search_problems"("search" "jsonb") OWNER TO "po
 
 
 COMMENT ON FUNCTION "public"."landing_search_problems"("search" "jsonb") IS 'Internal: S1-E11-38: a landing page''s search fields in each language: title up to 70 characters, description up to 200, hidden true or false.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_signature_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := '{}';
+  block_kind text := block ->> 'kind';
+  entry_counts int4range;
+  language_code text;
+  item jsonb;
+  item_number integer;
+begin
+  -- Step 1: the lists of entries of the Classes page's two blocks.
+  if block_kind in ('timeline', 'facts_table') then
+    entry_counts := case when block_kind = 'timeline' then int4range(2, 6, '[]') else int4range(2, 8, '[]') end;
+    if not (jsonb_array_length(public.landing_json_list(block #> '{ro,entries}')) <@ entry_counts)
+       or jsonb_array_length(public.landing_json_list(block #> '{ro,entries}'))
+          <> jsonb_array_length(public.landing_json_list(block #> '{en,entries}')) then
+      problems := problems || (block_path || '.entries:wrong_number');
+    end if;
+    foreach language_code in array array['ro', 'en'] loop
+      item_number := 0;
+      for item in select value from jsonb_array_elements(public.landing_json_list(block #> array[language_code, 'entries'])) loop
+        if not public.landing_entry_text_ok(item -> 'title', 80)
+           or not public.landing_entry_text_ok(item -> 'body', 300) then
+          problems := problems || (block_path || '.' || language_code || '.entries.' || item_number || ':empty');
+        end if;
+        item_number := item_number + 1;
+      end loop;
+    end loop;
+  -- Step 2: the noticeboard's pinned threads and spaces, and its facts.
+  elsif block_kind = 'noticeboard' then
+    problems := problems
+      || public.landing_lines_problem(block, block_path, 'forums', 1, 6)
+      || public.landing_lines_problem(block, block_path, 'spaces', 1, 6)
+      || public.landing_lines_problem(block, block_path, 'facts', 0, 4);
+  -- Step 3: a hero's facts beside the title.
+  elsif block_kind = 'hero' then
+    problems := problems || public.landing_lines_problem(block, block_path, 'facts', 0, 4);
+  end if;
+  -- A fine field gives null, which array_remove takes out.
+  return array_remove(problems, null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."landing_signature_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_signature_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the problems of LANDING-FIX-1b''s blocks beyond their text fields: the timeline''s and facts table''s entries, the noticeboard''s lines and a hero''s facts.';
 
 
 
@@ -90264,6 +90357,10 @@ GRANT ALL ON FUNCTION "public"."landing_json_list"("value" "jsonb") TO "authenti
 
 
 
+REVOKE ALL ON FUNCTION "public"."landing_lines_problem"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."landing_link_card"("page_slug" "text", "wanted_language" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."landing_link_card"("page_slug" "text", "wanted_language" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."landing_link_card"("page_slug" "text", "wanted_language" "text") TO "authenticated";
@@ -90338,6 +90435,10 @@ REVOKE ALL ON FUNCTION "public"."landing_reminder_json"("target_page_id" "uuid",
 
 
 REVOKE ALL ON FUNCTION "public"."landing_search_problems"("search" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_signature_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
 
 
 

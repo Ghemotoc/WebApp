@@ -11,7 +11,8 @@
  * builder's blocks (S1-E11-34) are drawn by BuilderBlocks. LANDING-CTA adds the two blocks a
  * visitor can use before joining: Try the editor (TryEditorBlock) and Read a first chapter now
  * (FirstChapterBlock). The Plans page's cards and table (PLANS-1, board A10b) are PlanCardsBlock
- * and PlanTableBlock.
+ * and PlanTableBlock. LANDING-FIX-1b adds each page's signature section (SignatureBlockView):
+ * three ways, story shelves, a noticeboard, a term timeline and a facts table.
  * Who shows it: LandingPageView. What it calls: CmsMarkdown and the shared formatters.
  */
 import type { ReactNode } from 'react';
@@ -24,6 +25,7 @@ import { safeLandingLink } from '@/schemas/landingPages';
 import type { LandingExtras } from '../api/landingPages';
 import { wordsOf } from '../lib/blocks';
 import { isBuilderKind } from '../lib/builderKinds';
+import { isSignatureKind } from '../lib/heroLook';
 import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 
 import { BuilderBlockView } from './BuilderBlocks';
@@ -34,6 +36,7 @@ import { LandingQuestions } from './LandingQuestions';
 import { PlanCardsBlock } from './PlanCardsBlock';
 import { PlanTableBlock } from './PlanTableBlock';
 import { RemindMeBlock } from './RemindMeBlock';
+import { SignatureBlockView } from './SignatureBlocks';
 import { TryEditorBlock } from './TryEditorBlock';
 
 /** What a block needs: the block and the language the visitor reads. */
@@ -201,5 +204,9 @@ export function LandingBlockView(props: LandingBlockViewProps) {
   if (block.kind === 'plan_table') return <PlanTableBlock block={block} language={language} />;
   // The page builder's blocks (S1-E11-34) live in BuilderBlocks.tsx.
   if (isBuilderKind(block.kind)) return <BuilderBlockView {...props} />;
+  // Each landing page's signature section (LANDING-FIX-1b) lives in SignatureBlocks.tsx.
+  if (isSignatureKind(block.kind)) {
+    return <SignatureBlockView block={block} language={language} isPreview={props.isPreview} />;
+  }
   return <ExtrasOrTextBlock {...props} />;
 }
