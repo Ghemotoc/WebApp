@@ -244,7 +244,7 @@ test.describe('the private reading streak (IDEAS-1 part b)', () => {
     const page = await openAs(browser, 'editor', '/settings#reading-days');
     const note = page.locator('#reading-days');
     await note.getByRole('button', { name: 'Turn off and delete the minutes' }).click();
-    await expect(note.getByText('This deletes your target, your reminder')).toBeVisible();
+    await expect(note.getByText('Deletes the target, the reminder')).toBeVisible();
     await note.getByRole('button', { name: 'Yes, turn it off' }).click();
     await expect(note.getByRole('button', { name: 'Turn it on' })).toBeVisible();
     expect(editorStreak()).toBe('');

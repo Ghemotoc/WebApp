@@ -172,7 +172,7 @@ test.describe('share a chapter and the quote card (S1-E4-05, S1-E4-07)', () => {
     expect(link).toMatch(new RegExp(`/s/${storySlug}/${chapterCode}$`));
     expect(new URL(link).search).toBe('');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(link);
-    await expect(dialog).toContainText('doesn’t include your name or any tracking code');
+    await expect(dialog).toContainText('No name or tracking code in the link');
     await expect.poll(sharesToday).toBe('1');
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
