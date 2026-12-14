@@ -46,7 +46,7 @@ test('Day, Month and Year sit in one labelled group with the false-date line', a
   await expect(group.getByLabel('Day', { exact: true })).toBeVisible();
   await expect(group.getByLabel('Month', { exact: true })).toBeVisible();
   await expect(group.getByLabel('Year', { exact: true })).toBeVisible();
-  await expect(group.getByText('A false date of birth closes the account.')).toBeVisible();
+  await expect(group.getByText('A false date closes the account.')).toBeVisible();
 });
 
 test('a missing part, then 30 February, is said beside the group and nothing is sent', async ({
@@ -58,10 +58,10 @@ test('a missing part, then 30 February, is said beside the group and nothing is 
   await page.getByLabel('Day', { exact: true }).fill('14');
   await page.getByLabel('Year', { exact: true }).fill('1990');
   await page.getByRole('button', { name: 'Join free' }).click();
-  await expect(page.getByText('Fill in the day, the month and the year of birth.')).toBeVisible();
+  await expect(page.getByText('Fill in day, month and year of birth.')).toBeVisible();
   await fillBirthDate(page, '1990-02-30');
   await page.getByRole('button', { name: 'Join free' }).click();
-  await expect(page.getByText(/This date doesn’t exist or is in the future/)).toBeVisible();
+  await expect(page.getByText(/That date doesn’t exist or is in the future/)).toBeVisible();
   expect(accountsWith(address)).toBe('0');
 });
 
@@ -81,9 +81,7 @@ test('an under-13 date is refused and nothing is stored', async ({ page }) => {
   await fillTheRest(page, address);
   await fillBirthDate(page, bornYearsAgo(10));
   await page.getByRole('button', { name: 'Join free' }).click();
-  await expect(
-    page.getByText('We don’t keep anything you typed. You can try again once you turn 13.'),
-  ).toBeVisible();
+  await expect(page.getByText('Nothing typed was kept. Try again from age 13.')).toBeVisible();
   expect(accountsWith(address)).toBe('0');
 });
 
@@ -95,7 +93,7 @@ test('while adults_only is on, an under-18 date is refused kindly and nothing is
   await fillTheRest(page, address);
   await fillBirthDate(page, bornYearsAgo(17));
   await page.getByRole('button', { name: 'Join free' }).click();
-  await expect(page.getByText(/Right now .* is for adults only/)).toBeVisible();
+  await expect(page.getByText(/Adults only for now/)).toBeVisible();
   expect(accountsWith(address)).toBe('0');
 });
 
@@ -104,7 +102,7 @@ for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await openForm(page);
     await page.getByRole('button', { name: 'Join free' }).click();
-    await expect(page.getByText('Fill in the day, the month and the year of birth.')).toBeVisible();
+    await expect(page.getByText('Fill in day, month and year of birth.')).toBeVisible();
     await page.getByRole('button', { name: 'Why the date of birth is asked' }).focus();
     await expect(page.getByRole('tooltip')).toBeVisible();
     // Let the page's entrance animation finish, so colours are measured at full strength.

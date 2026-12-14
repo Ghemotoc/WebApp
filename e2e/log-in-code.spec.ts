@@ -83,9 +83,7 @@ test.describe('log-in codes', () => {
       const code = await codeFromEmail(account.email);
       const wrongCode = code === '000000' ? '111111' : '000000';
       await page.getByLabel('6-digit code').fill(wrongCode);
-      await expect(
-        page.getByText('That code doesn’t match. Check the latest email and try again.'),
-      ).toBeVisible();
+      await expect(page.getByText('Wrong code. Check the latest email.')).toBeVisible();
 
       // The right code logs in as soon as the sixth digit is typed.
       await page.getByLabel('6-digit code').fill(code);

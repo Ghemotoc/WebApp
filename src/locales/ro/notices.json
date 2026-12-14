@@ -48,7 +48,7 @@
   "failures": {
     "invalid": "Ceva din raportare nu este în regulă. Verifică câmpurile și încearcă din nou.",
     "unavailable": "Nu am putut salva raportarea acum. Încearcă din nou peste un minut sau scrie la {{supportEmail}}.",
-    "unreachable": "Nu am putut ajunge la server. Verifică-ți conexiunea și încearcă din nou."
+    "unreachable": "Nu am putut ajunge la server. Încearcă din nou."
   },
   "received": {
     "heading": "Raportare primită",

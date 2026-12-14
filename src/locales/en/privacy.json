@@ -1,11 +1,11 @@
 {
   "settings": {
     "heading": "Privacy",
-    "intro": "Choose what other people can see about you. Changes save straight away.",
-    "under18": "You’re under 18, so every setting here started at its most private choice. You can change them any time.",
+    "intro": "Choose what others see. Saves at once.",
+    "under18": "Under 18, so everything starts at the most private choice. Change any of it.",
     "defaultForUnder18": "Default for under 18",
-    "loadFailed": "Your privacy settings can’t be read right now. Try again in a moment.",
-    "saveFailed": "That didn’t save. Check your connection and try again.",
+    "loadFailed": "Couldn’t load privacy settings. Try again shortly.",
+    "saveFailed": "That didn’t save. Try again.",
     "on": "On",
     "off": "Off"
   },
@@ -14,7 +14,7 @@
     "everyone": "Everyone, including people without an account",
     "members": "Only people with an account",
     "people_i_follow": "Only people I follow",
-    "hint": "Your pen name always shows on stories you publish. Your bio and the month you joined follow this choice."
+    "hint": "The pen name always shows on published stories. Bio and joining month follow this choice."
   },
   "messages": {
     "legend": "Who can message you",
@@ -23,7 +23,7 @@
   },
   "online": {
     "label": "Show when I’m online",
-    "hint": "Off unless you turn it on. When it’s on, people you follow see a small dot by your name while you’re using the app.",
+    "hint": "Off by default. On, people you follow see a dot by the name while you’re active.",
     "dot": "Online"
   },
   "library": {
@@ -31,7 +31,7 @@
     "only_me": "Only me",
     "people_i_follow": "People I follow",
     "everyone": "Everyone",
-    "hint": "Your library is the stories on your Reading, Saved for later and Finished shelves. When other people can see it, it shows on your profile.",
+    "hint": "The Reading, Saved for later and Finished shelves. Visible to others, they show on the profile.",
     "publicFrom18": "Everyone is possible from 18."
   },
   "libraryNote": {
@@ -41,18 +41,18 @@
     },
     "people_i_follow": {
       "lead": "Shared",
-      "body": "People you follow can see this library on your profile"
+      "body": "People you follow see this library on the profile"
     },
     "everyone": {
       "lead": "Public",
-      "body": "Everyone can see this library on your profile"
+      "body": "Everyone sees this library on the profile"
     },
     "change": "Change",
     "changeLabel": "Change who can see the library"
   },
   "keep": {
     "heading": "How long we keep things",
-    "intro": "Our clean-up jobs remove each kind of your data after these times. They run on their own, at least once a day.",
+    "intro": "Daily clean-ups delete each kind of data after these times.",
     "units": {
       "days_one": "{{count}} day",
       "days_few": "{{count}} days",
@@ -63,60 +63,60 @@
     },
     "kinds": {
       "notifications": "Notifications: {{length}} after the latest activity.",
-      "deleted_content": "Stories, chapters, comments and forum posts you delete: {{length}} after you delete them. Nobody else sees them in that time.",
-      "reported_messages": "A private message that was reported: {{length}} after the moderators decide.",
-      "moderator_mail": "Your messages with the moderation team: {{length}} after the last message.",
-      "support_tickets": "Your messages to support: {{length}} after the request is closed.",
-      "reading_minutes": "Minutes read each day, for your private reading streak: {{length}}.",
-      "scrambled_ip": "The scrambled form of the address you signed up from: {{length}}. We never keep the address itself.",
+      "deleted_content": "Deleted stories, chapters, comments and posts: {{length}} after deleting, seen by nobody else.",
+      "reported_messages": "A reported private message: {{length}} after the decision.",
+      "moderator_mail": "Messages with moderators: {{length}} after the last one.",
+      "support_tickets": "Messages to support: {{length}} after closing.",
+      "reading_minutes": "Daily minutes read, for the private streak: {{length}}.",
+      "scrambled_ip": "Scrambled sign-up address: {{length}}. Never the address itself.",
       "invites": "Invitations you made: {{length}} after they expire.",
-      "account_deletion": "Your account, after you ask to delete it: {{length}}, so you can change your mind."
+      "account_deletion": "The account after a deletion request: {{length}}, to allow a change of mind."
     },
     "messages": "Private messages: until both people delete the chat.",
-    "fullList": "The full list is in the privacy notice",
-    "loadFailed": "We couldn’t load this list. Try again in a minute."
+    "fullList": "Full list in the Privacy notice",
+    "loadFailed": "Couldn’t load this list. Try again in a minute."
   },
   "suggest": {
-    "label": "Suggest me and my stories to other people",
-    "hint": "Readers may then meet you in Writers to follow and New and rising writers. Turning it off takes you out of them at once. It starts on for adults and off for anyone under 18.",
-    "askParent": "You’re under 16, so we suggest you only if your parent or guardian also says yes. We’ll email them one question.",
+    "label": "Suggest me and my stories to others",
+    "hint": "Appear in Writers to follow and New and rising writers. Off removes you at once. On for adults, off under 18.",
+    "askParent": "Under 16: a parent or guardian must also say yes. We’ll email them one question.",
     "askButton": "Ask a parent",
-    "waiting": "Waiting for your parent. We don’t suggest you until they say yes.",
+    "waiting": "Waiting for the parent’s yes.",
     "askAgain": "Send the email again",
     "sent": "Sent. We emailed your parent or guardian.",
-    "parentAgreed": "Your parent or guardian agreed, so readers may see you among our suggestions.",
+    "parentAgreed": "Parent or guardian agreed. Readers may see you in suggestions.",
     "failures": {
       "signed_out": "Log in again, then try once more.",
-      "not_needed": "There’s nothing to ask your parent right now.",
-      "too_soon": "We emailed them less than an hour ago. Try again later.",
-      "unavailable": "We couldn’t send the email. Try again in a moment.",
-      "invalid": "Something went wrong. Try again in a moment.",
-      "own_email": "Something went wrong. Try again in a moment.",
-      "gone": "Something went wrong. Try again in a moment.",
+      "not_needed": "Nothing to ask right now.",
+      "too_soon": "Emailed under an hour ago. Try later.",
+      "unavailable": "Email not sent. Try again shortly.",
+      "invalid": "Something went wrong. Try again shortly.",
+      "own_email": "Something went wrong. Try again shortly.",
+      "gone": "Something went wrong. Try again shortly.",
       "already_answered": "Your parent or guardian has already answered."
     }
   },
   "readerLevel": {
     "legend": "Reading level",
-    "hint": "Your level comes from chapters read and stories finished. Hidden means only you see it on your profile.",
+    "hint": "Comes from chapters read and stories finished. Hidden: only you see it.",
     "hidden": "Hidden",
     "shown": "Show it on the profile"
   },
   "personalDetails": {
     "label": "Ask before I share contact details",
-    "hint": "Before a comment, post, message or bio goes out, we check in this browser for something that looks like a phone number, an email address, a street address or a school’s name, and ask first. Nothing is saved or sent to anyone.",
-    "hintUnder18": "On for everyone under 18. Before a comment, post, message or bio goes out, we check in this browser for something that looks like contact details, and ask first. Nothing is saved or sent to anyone.",
-    "question": "This looks like personal contact details. Post anyway?",
-    "explain": "A phone number, an email address, a street address or a school’s name lets people find you. Only you see this question.",
+    "hint": "Before a comment, post, message or bio goes out, this browser looks for a phone number, email, street address or school name, and asks first. Nothing is saved or sent.",
+    "hintUnder18": "On for everyone under 18. Before anything goes out, this browser looks for contact details and asks first. Nothing is saved or sent.",
+    "question": "Looks like contact details. Post anyway?",
+    "explain": "A phone number, email, street address or school name helps people find you. Only you see this.",
     "change": "Change it",
     "postAnyway": "Post anyway"
   },
   "readingSuggestions": {
     "label": "Suggestions from reading",
-    "hint": "Stories you finish count, as totals with no names, towards \"Stories like this\", and Read shows \"Because you read\". Starts off under 18."
+    "hint": "Finished stories feed “Stories like this” as nameless totals; Read shows “Because you read”. Off under 18."
   },
   "writingNow": {
     "label": "Show me in Writing right now",
-    "hint": "While writing, the avatar and name can show on the home page beside the number of people writing. From 18, with a profile open to everyone. What is written never shows."
+    "hint": "While writing, the avatar and name can show on the home page. From 18, with a public profile. The words never show."
   }
 }

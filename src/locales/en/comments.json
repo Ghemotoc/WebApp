@@ -12,10 +12,10 @@
     "followersOnly": "Only the writer’s followers can comment here.",
     "paused": "New comments are paused until {{when}}.",
     "resumeNow": "Resume now",
-    "resumeFailed": "We couldn’t open comments again. Check your connection and try again.",
+    "resumeFailed": "Couldn’t open comments again. Try again.",
     "resumeNotActive": "This account can’t change its stories right now.",
     "showMore": "Show more comments",
-    "loadFailed": "We couldn’t load the comments. Check your connection and try again.",
+    "loadFailed": "Couldn’t load the comments. Try again.",
     "logIn": "Log in to comment"
   },
   "composer": {
@@ -46,7 +46,7 @@
     "followers_only": "Only the writer’s followers can comment on this story. Follow the writer to join in.",
     "refused": "That can’t be posted. A comment needs some words, at most {{limit}} characters and no HTML.",
     "gone": "That comment isn’t there any more.",
-    "unreachable": "We couldn’t save that. Check your connection and try again.",
+    "unreachable": "Couldn’t save that. Try again.",
     "too_many_links": "New accounts can put one link in a comment for their first day. Take a link out and post again.",
     "too_long": "A comment on a paragraph can have at most {{limit}} characters. Shorten it and post again.",
     "quote_too_long": "Choose up to 1,000 characters to comment on.",
@@ -82,7 +82,7 @@
     },
     "failures": {
       "read_only": "This account can’t react yet.",
-      "other": "We couldn’t save your reaction. Check your connection and try again."
+      "other": "Couldn’t save your reaction. Try again."
     }
   },
   "downvote": {
@@ -91,7 +91,7 @@
     "sent": "Downvote sent. It’s private: nobody sees a count, not even the writer. Only moderators look at it.",
     "failures": {
       "read_only": "This account can’t downvote yet.",
-      "other": "We couldn’t save your downvote. Check your connection and try again."
+      "other": "Couldn’t save your downvote. Try again."
     }
   },
   "paragraph": {

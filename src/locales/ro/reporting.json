@@ -45,7 +45,7 @@
     "signed_out": "Conectează-te ca să raportezi.",
     "refused": "Nu am putut prelua această raportare. Nu îți poți raporta propriile lucruri, iar elementul poate să nu mai existe.",
     "too_many": "Ai trimis multe raportări în ultima oră. Încearcă mai târziu.",
-    "unreachable": "Nu am putut ajunge la serverul nostru. Verifică-ți conexiunea și încearcă din nou.",
+    "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou.",
     "paused": "Raportarea ta este suspendată deocamdată. Poți citi și scrie în continuare."
   },
   "reasons": {
@@ -121,7 +121,7 @@
     "send": "Trimite răspunsul",
     "thanks": "Mulțumim. Echipa de moderare a primit răspunsul tău.",
     "loadFailed": "Nu am putut încărca întrebările despre raportările tale. Încearcă din nou mai târziu.",
-    "answerFailed": "Nu am putut trimite răspunsul. Verifică-ți conexiunea și încearcă din nou.",
+    "answerFailed": "Nu am putut trimite răspunsul. Încearcă din nou.",
     "missing": "Scrie mai întâi un răspuns."
   }
 }

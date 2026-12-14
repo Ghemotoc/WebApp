@@ -16,7 +16,7 @@
     "failures": {
       "not_allowed": "Your account can’t change its profile right now.",
       "invalid": "That avatar couldn’t be saved. Try another choice.",
-      "unreachable": "We couldn’t reach our server. Check your connection and try again."
+      "unreachable": "Couldn’t reach our server. Try again."
     },
     "tabsLabel": "Avatar parts",
     "tabs": {

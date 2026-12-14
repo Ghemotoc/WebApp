@@ -5,7 +5,7 @@
     "intro": "Who on the team holds which role and permission. Every change needs a reason and goes to the audit log. Nobody can change their own role.",
     "notAllowed": "Only an owner or admin can see this page.",
     "signedOut": "Log in with a staff account to see this page.",
-    "loadFailed": "We couldn’t load the staff list. Check your connection and try again.",
+    "loadFailed": "Couldn’t load the staff list. Try again.",
     "grantHeading": "Give someone a role",
     "role": "Role",
     "reason": "Reason for this change",
@@ -28,7 +28,7 @@
       "last_owner": "The last owner can’t be removed. Give the owner role to someone else first.",
       "not_staff": "Permissions are only for staff. Give this account a role first.",
       "refused": "That wasn’t saved. Check the account and the reason, then try again.",
-      "unreachable": "We couldn’t reach our server. Check your connection and try again.",
+      "unreachable": "Couldn’t reach our server. Try again.",
       "picture_review_not_allowed": "Picture review is only for staff aged 18 or over who aren’t interns.",
       "no_workspace_account": "Staff roles now go only to accounts connected to a team Google Workspace account. Ask them to connect their work Google account in Settings › Ways to log in first."
     },
@@ -233,7 +233,7 @@
     "notAllowed": "Only an owner or admin can read the logs.",
     "failures": {
       "no_such_account": "There is no account with that username.",
-      "unreachable": "We couldn’t load the log. Check your connection and try again.",
+      "unreachable": "Couldn’t load the log. Try again.",
       "intro": "Failed calls of the last 7 days, grouped by what failed and how, the most frequent first. To see the calls, search Calls by the name with \"Only failures\" ticked.",
       "none": "No call failed in the last 7 days.",
       "columns": {
@@ -335,7 +335,7 @@
     },
     "failures": {
       "bad_filter": "Check the user ID and the dates: a user ID has 36 characters, a date is a day.",
-      "unreachable": "We couldn’t reach our server. Check your connection and try again.",
+      "unreachable": "Couldn’t reach our server. Try again.",
       "not_allowed": "Only an owner or admin can export the audit log."
     },
     "showAll": "Show all"
@@ -389,7 +389,7 @@
       "linkLabel": "Invite link",
       "copy": "Copy",
       "copied": "Copied",
-      "copyFailed": "We couldn’t copy it. Select the link and copy it yourself.",
+      "copyFailed": "Couldn’t copy it. Select the link and copy it yourself.",
       "copyLater": "You can copy it again from the list while it’s active.",
       "dismiss": "I’ve copied it"
     },
@@ -397,7 +397,7 @@
       "open": "Copy link",
       "openLabel": "Copy the link “{{note}}”",
       "copied": "Copied",
-      "failed": "We couldn’t copy it. Select the link and copy it yourself."
+      "failed": "Couldn’t copy it. Select the link and copy it yourself."
     },
     "revoke": {
       "open": "Revoke",
@@ -410,7 +410,7 @@
     "failures": {
       "not_allowed": "Only an owner or admin can make or revoke invite links.",
       "refused": "That wasn’t saved. A link admits 1 to 150 people, lasts 1 to 90 days, and the note is at most 80 characters with no email address.",
-      "unreachable": "We couldn’t reach our server. Check your connection and try again."
+      "unreachable": "Couldn’t reach our server. Try again."
     }
   },
   "users": {
@@ -491,7 +491,7 @@
       "email": "Email",
       "noEmail": "No email",
       "showEmail": "Show (logged)",
-      "emailFailed": "We couldn’t show the email. Try again.",
+      "emailFailed": "Couldn’t show the email. Try again.",
       "ageBand": "Age group",
       "ageCheck": "Age check",
       "roles": "Staff role",
@@ -575,7 +575,7 @@
       "failures": {
         "not_allowed": "Only an owner or admin can read the staff actions on an account.",
         "bad_filter": "This account’s history couldn’t be read. Reload the page to try again.",
-        "unreachable": "The staff actions couldn’t be loaded. Check your connection and try again."
+        "unreachable": "The staff actions couldn’t be loaded. Try again."
       }
     },
     "messages": {
@@ -589,7 +589,7 @@
       "no_such_account": "There is no such account. Search again.",
       "no_pen_name": "This account has no pen name.",
       "refused": "That wasn’t saved. The account may already have this sanction, or a field is missing.",
-      "unreachable": "We couldn’t reach our server. Check your connection and try again.",
+      "unreachable": "Couldn’t reach our server. Try again.",
       "no_consent": "This account has no parental consent to withdraw.",
       "no_spotlight": "This account has no yes to suggestions to withdraw."
     },
@@ -606,7 +606,7 @@
         "not_allowed": "Only staff who can open accounts can read or add notes.",
         "empty_or_long": "Write a note of up to 2,000 characters.",
         "no_such_account": "This account no longer exists.",
-        "unreachable": "The notes couldn’t be saved or loaded. Check your connection and try again."
+        "unreachable": "The notes couldn’t be saved or loaded. Try again."
       }
     },
     "pager": {
@@ -705,7 +705,7 @@
         "under_country_age": "The member’s age is below that country’s rule.",
         "unknown_language": "That language isn’t open yet.",
         "refused": "That wasn’t saved. It breaks a name rule, or a field is missing.",
-        "unreachable": "We couldn’t reach our server. Check your connection and try again.",
+        "unreachable": "Couldn’t reach our server. Try again.",
         "not_a_past_day": "Type a day in the past.",
         "birth_year_fixed": "The year can’t change here. Only the age check changes it, with proof."
       },
@@ -823,12 +823,12 @@
     "noneYet": "Nothing counted yet.",
     "notAllowed": "The March numbers are for the owner and admins. Your queue numbers are on the moderation page.",
     "queueLink": "Open the moderation queue",
-    "unreachable": "We couldn’t load the numbers. Check your connection and try again.",
+    "unreachable": "Couldn’t load the numbers. Try again.",
     "loading": "Loading the numbers…",
     "notCountedYet": "The numbers haven’t been counted yet. The count runs early each morning.",
     "countedOn": "Counted on {{date}}",
     "overview": {
-      "unreachable": "We couldn’t load these numbers. Check your connection and try again.",
+      "unreachable": "Couldn’t load these numbers. Try again.",
       "signUpsEyebrow": "Sign-ups",
       "signUpsHeading": "Sign-ups by age group",
       "signUpsIntro_one": "Counted from year of birth. {{count}} sign-up so far.",
@@ -903,7 +903,7 @@
       "intro": "Each entry keeps the authority, the date, the content, the action taken and the times. Removal orders from the public report form are added on their own.",
       "export": "Export DSA log (CSV)",
       "exporting": "Exporting…",
-      "exportFailed": "We couldn’t export the log. Try again.",
+      "exportFailed": "Couldn’t export the log. Try again.",
       "logRequest": "Log a request",
       "saved": "Saved as {{reference}}.",
       "columns": {
@@ -953,7 +953,7 @@
         "already_done": "Someone has already recorded this one. The log now shows it.",
         "badTime": "Give a date and a time.",
         "not_allowed": "The compliance log is for the owner and admins.",
-        "unreachable": "We couldn’t reach the log. Check your connection and try again."
+        "unreachable": "Couldn’t reach the log. Try again."
       }
     },
     "launch": {
@@ -968,7 +968,7 @@
       "dateLabel": "Launch date",
       "save": "Save the date",
       "saving": "Saving…",
-      "failed": "We couldn’t save the date. Try again."
+      "failed": "Couldn’t save the date. Try again."
     },
     "transparency": {
       "eyebrow": "Transparency reports",
@@ -1062,7 +1062,7 @@
         "correction": "Corrected spelling",
         "filters": "Filters read from words"
       },
-      "unreachable": "We couldn’t load the search numbers. Check your connection and try again."
+      "unreachable": "Couldn’t load the search numbers. Try again."
     }
   },
   "classics": {
@@ -1083,7 +1083,7 @@
       "not_free_in_romania": "This work isn’t in the public domain in Romania yet, so it can’t be published.",
       "reason_missing": "Write a reason first. It goes to the audit log.",
       "refused": "That wasn’t saved. Check the fields: the link must start with https://, and the text can’t contain HTML.",
-      "unreachable": "We couldn’t reach our server. Check your connection and try again.",
+      "unreachable": "Couldn’t reach our server. Try again.",
       "details_unchecked": "This work came from a research list. Check its details (rating, category and source) and save them before publishing.",
       "no_change": "Nothing changed. Correct the typo in the text first.",
       "too_big": "That is more than a typo fix, so it wasn’t saved. Staff correct typos from the source edition; they never rewrite or shorten a work.",
@@ -1320,7 +1320,7 @@
     "failures": {
       "not_allowed": "This role can’t do this.",
       "refused": "That didn’t work: the request may already be decided. Reload the page.",
-      "unreachable": "We couldn’t reach the database. Try again in a moment."
+      "unreachable": "Couldn’t reach the database. Try again in a moment."
     },
     "proof": {
       "heading": "Proof of age",
@@ -1375,7 +1375,7 @@
     "failures": {
       "not_allowed": "This role can’t do this.",
       "refused": "That didn’t work: maybe the request already has a decision. Reload the page.",
-      "unreachable": "We couldn’t reach the database. Try again in a moment."
+      "unreachable": "Couldn’t reach the database. Try again in a moment."
     },
     "teachersHeading": "Teachers",
     "teacherSince": "@{{handle}} · teacher since {{since}}",
@@ -1429,7 +1429,7 @@
       "name_taken": "Another space has this name.",
       "text": "Write a name and what the class is for.",
       "missing": "This class isn’t here any more.",
-      "unreachable": "We couldn’t reach the server. Try again."
+      "unreachable": "Couldn’t reach the server. Try again."
     }
   },
   "staffCertificates": {
@@ -1440,7 +1440,7 @@
     "find": "Find",
     "none": "No certificate has this code.",
     "notAllowed": "Only staff with access to Schools can look up certificates.",
-    "loadFailed": "We couldn’t look the code up. Try again.",
+    "loadFailed": "Couldn’t look the code up. Try again.",
     "status": "State",
     "states": {
       "valid": "Valid",
@@ -1463,13 +1463,13 @@
       "missing": "No certificate has this code.",
       "reason": "Say why, in 1 to 500 characters.",
       "revoked": "This certificate is already revoked.",
-      "teacher_only": "We couldn’t revoke it. Try again.",
-      "not_member": "We couldn’t revoke it. Try again.",
-      "result": "We couldn’t revoke it. Try again.",
-      "programme": "We couldn’t revoke it. Try again.",
-      "empty": "We couldn’t revoke it. Try again.",
-      "archived": "We couldn’t revoke it. Try again.",
-      "unreachable": "We couldn’t revoke it. Try again."
+      "teacher_only": "Couldn’t revoke it. Try again.",
+      "not_member": "Couldn’t revoke it. Try again.",
+      "result": "Couldn’t revoke it. Try again.",
+      "programme": "Couldn’t revoke it. Try again.",
+      "empty": "Couldn’t revoke it. Try again.",
+      "archived": "Couldn’t revoke it. Try again.",
+      "unreachable": "Couldn’t revoke it. Try again."
     }
   },
   "stories": {
@@ -1536,7 +1536,7 @@
     "nextPage": "Next",
     "pageOf": "Page {{page}} of {{count}}",
     "notAllowed": "Your role doesn’t include Stories. Owners, admins, moderators and support staff can use it.",
-    "loadFailed": "The stories didn’t load. Check your connection and try again.",
+    "loadFailed": "The stories didn’t load. Try again.",
     "page": {
       "documentTitle": "{{title}} · Stories",
       "back": "Back to stories",
@@ -1624,7 +1624,7 @@
         "no_cover": "The story already shows the automatic cover, so there is nothing to hide.",
         "removed_by_case": "A moderation case removed this. Only that case or an appeal can bring it back.",
         "not_valid": "The story can’t be saved like this. A story about abuse or coercion needs the 16+ or 18+ rating and the writer’s content note, and a story can have at most 10 tags.",
-        "unreachable": "The change wasn’t saved. Check your connection and try again.",
+        "unreachable": "The change wasn’t saved. Try again.",
         "text_changed": "Those words are no longer where they were: the writer has changed the chapter since. Open it again and select them afresh.",
         "no_such_case": "There is no case with that reference that you can see. Check it, or leave the field empty.",
         "cannot_restore": "These words are already back, so there is nothing to restore.",
@@ -1711,7 +1711,7 @@
       "open": "Remove a passage from chapter {{number}}",
       "heading": "Remove a passage from chapter {{number}}",
       "loading": "Loading the chapter…",
-      "loadFailed": "The chapter couldn’t be loaded. Check your connection and try again.",
+      "loadFailed": "The chapter couldn’t be loaded. Try again.",
       "textLabel": "Chapter {{number}}, read only",
       "textHint": "You can’t type here: only the writer edits their words. Select the exact words to remove with the mouse, or with Shift and the arrow keys, then press “Use the selected words”.",
       "useSelection": "Use the selected words",
@@ -1814,7 +1814,7 @@
     "failures": {
       "not_allowed": "Only admins and the owner can change Featured this week.",
       "refused": "That can’t be saved. A story may no longer be allowed, or the list is too long. Check the list and try again.",
-      "unreachable": "We couldn’t reach the database. Try again in a moment."
+      "unreachable": "Couldn’t reach the database. Try again in a moment."
     },
     "total_few": "{{count}} stories in this view.",
     "writers": {
@@ -1836,7 +1836,7 @@
         "unknown_writer": "One of the usernames doesn’t match an account. Check the spelling.",
         "duplicate": "A writer is in the list twice.",
         "may_not_show": "One of the writers can’t be suggested: the account isn’t active, suggestions are off, or the writer is under 16.",
-        "unreachable": "That didn’t save. Check your connection and try again."
+        "unreachable": "That didn’t save. Try again."
       }
     },
     "homeComment": {
@@ -1890,7 +1890,7 @@
     "signInAgain": "Sign in again",
     "signingOut": "Signing you out…",
     "goHome": "Go to Home",
-    "signOutFailed": "We couldn’t sign you out right now. Check the connection and try again."
+    "signOutFailed": "Couldn’t sign you out right now. Try again."
   },
   "dashboard": {
     "heading": "At a glance",
@@ -1962,7 +1962,7 @@
   "customRoles": {
     "heading": "Custom roles",
     "intro": "Make a role with exactly the access a job needs, then give it to people. You can only give what you hold yourself. Safeguarding, removal orders and opening a market never go in a custom role.",
-    "loadFailed": "We couldn’t load the custom roles. Check your connection and try again.",
+    "loadFailed": "Couldn’t load the custom roles. Try again.",
     "empty": "No custom roles yet.",
     "make": "Make a role",
     "formHeadingNew": "Make a role",

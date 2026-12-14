@@ -32,9 +32,7 @@ describe('the picture rule note', () => {
 
   it('says any picture is fine as long as it doesn’t show a real person', () => {
     renderWithProviders(<PictureRulesNote id="rules" />, 'en');
-    expect(
-      screen.getByText('Any picture, as long as it doesn’t show a real person.'),
-    ).toBeVisible();
+    expect(screen.getByText('Any picture without a real person in it.')).toBeVisible();
   });
 
   it('lists every allowed kind in its one tooltip, with no comma before “and”', () => {
@@ -54,13 +52,13 @@ describe('the picture rule note', () => {
       'en',
     );
     expect(screen.getByLabelText('Cover')).toHaveAccessibleDescription(
-      /^Any picture, as long as it doesn’t show a real person\. Allowed: .*Never a real person or a celebrity\.$/,
+      /^Any picture without a real person in it\. Allowed: .*Never a real person or a celebrity\.$/,
     );
   });
 
   it('says the same in Romanian, with ș and ț', () => {
     renderWithProviders(<PictureRulesNote id="rules" />);
-    expect(screen.getByText('Orice imagine, cât timp nu arată o persoană reală.')).toBeVisible();
+    expect(screen.getByText('Orice imagine fără o persoană reală în ea.')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Ce imagini sunt permise' })).toBeVisible();
   });
 });

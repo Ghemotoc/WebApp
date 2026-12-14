@@ -98,7 +98,7 @@ test.describe('the age check', () => {
     await expect(page.getByRole('heading', { level: 2, name: 'Confirm age' })).toBeVisible();
     await expect(page.getByText('Quick selfie')).toBeVisible();
     await expect(page.getByText('Use an ID document')).toBeVisible();
-    await expect(page.getByText('Never your photo or your document.')).toBeVisible();
+    await expect(page.getByText('Never the photo or document.')).toBeVisible();
     await openStandIn(page);
     await page.getByRole('link', { name: 'Pass with an ID document' }).click();
     await expect(page).toHaveURL(/\/age-check\/return$/);
@@ -116,7 +116,7 @@ test.describe('the age check', () => {
     const page = await openSignedIn(browser, '/age-check');
     await openStandIn(page);
     await page.getByRole('link', { name: 'Fail' }).click();
-    await expect(page.getByRole('heading', { name: 'We couldn’t confirm the age' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Couldn’t confirm the age' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
     expect(storedCheck()).toBe('failed|facial_estimation|true|0');
   });

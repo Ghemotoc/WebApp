@@ -168,9 +168,7 @@ describe('the language drop-downs', () => {
     chooseFooterLanguage('Limbă', 'English');
 
     expect(
-      await screen.findByText(
-        'We couldn’t save the language to your account. It’s kept on this device.',
-      ),
+      await screen.findByText('Saved on this device only. Try again to save it to the account.'),
     ).toBeVisible();
     expect(window.localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('en');
   });

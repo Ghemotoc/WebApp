@@ -90,7 +90,7 @@ test.describe('Download data', () => {
     // Step 2: ask; the browser builds the copy and the panel says it is ready.
     await panel.getByRole('button', { name: 'Request data' }).click();
     await expect(panel.getByText('The file is ready.')).toBeVisible({ timeout: 30_000 });
-    await expect(panel.getByText(/stops working on \d+ \w+ \d{4}/)).toBeVisible();
+    await expect(panel.getByText(/until \d+ \w+ \d{4}/)).toBeVisible();
     // Step 3: the notification was sent (criterion 3).
     expect(
       runSql(`select count(*) from public.notifications where kind = 'data_export_ready'

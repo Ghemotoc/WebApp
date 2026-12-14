@@ -8,7 +8,7 @@
     "intro": "The original and every translation of this story.",
     "signedOut": "Log in to manage the languages of a story.",
     "notFound": "That story isn’t among the stories of this account.",
-    "loadFailed": "The languages couldn’t be loaded. Check the connection and try again."
+    "loadFailed": "The languages couldn’t be loaded. Try again."
   },
   "table": {
     "caption": "Languages of this story",
@@ -43,7 +43,7 @@
       "languageTaken": "This story already has that language.",
       "tooMany": "A story can have up to {{max}} languages.",
       "notActive": "This account can’t publish yet.",
-      "failed": "The language wasn’t added. Check the connection and try again."
+      "failed": "The language wasn’t added. Try again."
     }
   },
   "side": {
@@ -69,7 +69,7 @@
     "startLabel": "Translate chapter {{number}}",
     "continue": "Continue",
     "continueLabel": "Continue chapter {{number}}",
-    "startFailed": "The translation couldn’t be started. Check the connection and try again.",
+    "startFailed": "The translation couldn’t be started. Try again.",
     "notAnEdition": "This is the original of the story. Pick a language to translate into.",
     "backToLanguages": "Languages",
     "seePage": "See story page"
@@ -82,7 +82,7 @@
     "saving": "Saving…",
     "saved": "Saved.",
     "titleMissing": "Add a title.",
-    "failed": "Not saved. Check the connection and try again."
+    "failed": "Not saved. Try again."
   },
   "remove": {
     "heading": "Remove this language",
@@ -91,7 +91,7 @@
     "confirm": "Remove {{language}}? It can be brought back for 30 days, under Recently deleted on the Write page.",
     "yes": "Yes, remove",
     "no": "Keep it",
-    "failed": "The language wasn’t removed. Check the connection and try again."
+    "failed": "The language wasn’t removed. Try again."
   },
   "editor": {
     "documentTitle": "Translate chapter {{number}} · {{story}}",
@@ -109,7 +109,7 @@
     "noParagraphs": "The original chapter has no text yet.",
     "unsaved": "Unsaved changes",
     "notFound": "That chapter isn’t among the translations of this account.",
-    "loadFailed": "The chapter couldn’t be loaded. Check the connection and try again.",
+    "loadFailed": "The chapter couldn’t be loaded. Try again.",
     "outcomes": {
       "saved": "Draft saved.",
       "published": "Published in {{language}}.",
@@ -118,7 +118,7 @@
       "empty": "Translate at least one paragraph before publishing.",
       "notActive": "This account can’t publish yet.",
       "tooLong": "The text is too long to save.",
-      "failed": "Not saved. Check the connection and try again."
+      "failed": "Not saved. Try again."
     },
     "originalHead": "Original",
     "translationHead": "Translation",

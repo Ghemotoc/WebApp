@@ -167,7 +167,7 @@ test('a password reset by email logs other devices out and sends a "password cha
     await expect(emailField).toHaveValue(account.email);
     await page.getByRole('button', { name: 'Send reset link' }).click();
     await expect(page.getByRole('heading', { name: 'Check email' })).toBeVisible();
-    await expect(page.getByText(`If there’s an account for ${account.email}`)).toBeVisible();
+    await expect(page.getByText(`If ${account.email} has an account`)).toBeVisible();
 
     // The link opens the new password form; a short password is refused first.
     const resetEmail = await waitForEmail(account.email, 15_000, 'Reset');

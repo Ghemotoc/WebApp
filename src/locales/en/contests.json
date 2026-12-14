@@ -27,7 +27,7 @@
       "already_entered": "You already have a story in this contest. Withdraw it first to enter another.",
       "closed": "Entries have closed, so the entry can’t be changed.",
       "no_contest": "This contest isn’t taking this entry any more.",
-      "no_story": "We couldn’t find this story.",
+      "no_story": "Couldn’t find this story.",
       "no_entry": "You have no entry in this contest.",
       "not_active": "Your account can’t take part in contests yet.",
       "not_readable": "Readers can’t open this story yet. Publish a chapter first.",
@@ -161,7 +161,7 @@
       "heading": "Entries",
       "intro": "Each entry shows the writer’s pen name and age group only, never their year of birth. Staff never change an entry’s words.",
       "empty": "No entries yet.",
-      "loadFailed": "We couldn’t load the entries. Try again in a moment.",
+      "loadFailed": "Couldn’t load the entries. Try again in a moment.",
       "unknownAge": "Not known",
       "columns": {
         "writer": "Writer",
@@ -198,7 +198,7 @@
       "failures": {
         "reason_needed": "Write why the entry breaks the rules.",
         "not_valid": "Only a valid entry can be disqualified.",
-        "no_entry": "We couldn’t find this entry.",
+        "no_entry": "Couldn’t find this entry.",
         "not_allowed": "Only the owner and admins can disqualify entries.",
         "failed": "That didn’t work. Try again in a moment."
       }

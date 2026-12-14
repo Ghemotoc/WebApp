@@ -37,7 +37,7 @@ describe('OfflineBanner', () => {
   it('says the reader is offline when the network drops', () => {
     renderWithProviders(<OfflineBanner />, 'en');
     setConnection(false);
-    expect(screen.getByRole('status').textContent).toMatch(/You’re offline/);
+    expect(screen.getByRole('status').textContent).toMatch(/Offline\. Pages load again/);
   });
 
   it('says "back online" when the network returns, then goes away', () => {
@@ -55,6 +55,6 @@ describe('OfflineBanner', () => {
   it('speaks Romanian too, with ș and ț', () => {
     renderWithProviders(<OfflineBanner />, 'ro');
     setConnection(false);
-    expect(screen.getByRole('status').textContent).toMatch(/Nu ești conectat la internet/);
+    expect(screen.getByRole('status').textContent).toMatch(/Fără internet/);
   });
 });

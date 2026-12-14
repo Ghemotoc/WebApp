@@ -130,7 +130,7 @@ test.describe('Downloads and privacy (IDEAS-2a)', () => {
     await expect(
       panel.getByText('Notifications: 90 days after the latest activity.'),
     ).toBeVisible();
-    await expect(panel.getByText(/Your messages to support: 2 years/)).toBeVisible();
+    await expect(panel.getByText(/Messages to support: 2 years/)).toBeVisible();
     await expect(
       panel.getByText('Private messages: until both people delete the chat.'),
     ).toBeVisible();

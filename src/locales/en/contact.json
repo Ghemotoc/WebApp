@@ -37,8 +37,8 @@
   },
   "failures": {
     "invalid": "Something in the message was refused. Check the fields and try again.",
-    "unsent": "We couldn’t send the message right now. Try again in a few minutes, or email us directly at {{supportEmail}}.",
-    "unreachable": "We couldn’t reach our server. Check your connection and try again."
+    "unsent": "Couldn’t send the message right now. Try again in a few minutes, or email us directly at {{supportEmail}}.",
+    "unreachable": "Couldn’t reach our server. Try again."
   },
   "otherWays": {
     "heading": "Other ways",

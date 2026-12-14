@@ -5,7 +5,7 @@
     "intro": "Ce s-a întâmplat cu raportările trimise de tine și deciziile echipei noastre despre postările tale. O persoană citește fiecare raportare.",
     "signedOut": "Intră în cont ca să vezi raportările și deciziile tale.",
     "logIn": "Intră în cont",
-    "loadFailed": "Nu am putut încărca raportările și deciziile tale. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca raportările și deciziile tale. Încearcă din nou.",
     "contactHeading": "Vrei să vorbești cu noi?",
     "contactBody": "Scrie echipei de moderare despre o raportare sau o decizie.",
     "contactLink": "Scrie moderatorilor",
@@ -136,7 +136,7 @@
       "refused": "Decizia nu poate fi contestată acum: există deja o contestație deschisă sau au trecut cele șase luni.",
       "too_many": "Ai trimis multe contestații în ultima oră. Încearcă din nou peste {{minutes}} minute.",
       "not_found": "Nu am găsit această decizie în contul tău.",
-      "unreachable": "Nu am putut trimite contestația. Verifică-ți conexiunea și încearcă din nou."
+      "unreachable": "Nu am putut trimite contestația. Încearcă din nou."
     },
     "missing": "Scrie mai întâi de ce decizia e greșită."
   }

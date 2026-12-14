@@ -135,12 +135,9 @@ test.describe('privacy settings (S1-E13-01)', () => {
     const page = await openAs(browser, 'teen_17', '/settings#privacy');
     const section = page.getByRole('region', { name: 'Privacy' });
     await expect(
-      section.getByText(
-        'You’re under 18, so every setting here started at its most private choice.',
-        {
-          exact: false,
-        },
-      ),
+      section.getByText('Under 18, so everything starts at the most private choice.', {
+        exact: false,
+      }),
     ).toBeVisible();
     await expect(section.getByRole('radio', { name: /Only people I follow/ })).toBeChecked();
     await expect(section.getByRole('radio', { name: /Only me/ })).toBeChecked();
@@ -156,7 +153,7 @@ test.describe('privacy settings (S1-E13-01)', () => {
     await expect(library.getByRole('radio', { name: 'Everyone' })).toBeChecked();
     // Step 2: the Library page says so.
     await page.goto('/library');
-    await expect(page.getByText('Everyone can see this library on your profile')).toBeVisible();
+    await expect(page.getByText('Everyone sees this library on the profile')).toBeVisible();
     // Step 3: a signed-out visitor sees the shelf on teacher's profile and its See all page.
     const visitor = await openAs(browser, null, '/u/teacher');
     await expect(visitor.getByRole('heading', { name: 'On the shelves' })).toBeVisible();

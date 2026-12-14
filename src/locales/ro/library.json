@@ -6,7 +6,7 @@
     "body": "Intră în cont ca să păstrezi povești pentru mai târziu și să continui de unde ai rămas, pe orice dispozitiv.",
     "logIn": "Intră în cont"
   },
-  "loadFailed": "Biblioteca nu s-a putut încărca. Verifică conexiunea și încearcă din nou.",
+  "loadFailed": "Biblioteca nu s-a putut încărca. Încearcă din nou.",
   "continue": {
     "heading": "Continuă lectura",
     "by": "de",
@@ -56,7 +56,7 @@
       "draft": "Ciornă",
       "ongoing": "În curs",
       "completed": "Terminată",
-      "loadFailed": "Nu ți-am putut încărca poveștile. Verifică-ți conexiunea și încearcă din nou.",
+      "loadFailed": "Nu ți-am putut încărca poveștile. Încearcă din nou.",
       "openWrite": "Deschide Scrie",
       "footer": "Doar tu vezi lista asta. Cifrele, notițele și toate uneltele poveștii sunt în Scrie."
     },
@@ -110,12 +110,12 @@
     "needsTarget": "Pune întâi o țintă zilnică, ca memento-ul să știe când mai ai de citit.",
     "needsTime": "Alege ora pentru memento.",
     "saved": "Salvat.",
-    "saveFailed": "Nu s-a salvat. Verifică conexiunea și încearcă din nou.",
+    "saveFailed": "Nu s-a salvat. Încearcă din nou.",
     "turnOff": "Oprește și șterge minutele",
     "turnOffConfirm": "Se șterg ținta, memento-ul și minutele numărate până acum.",
     "turnOffYes": "Da, oprește",
     "keepIt": "Păstrează",
-    "changeFailed": "N-a mers. Verifică conexiunea și încearcă din nou.",
+    "changeFailed": "N-a mers. Încearcă din nou.",
     "loadFailed": "Zilele de citit nu s-au putut încărca.",
     "offHeading": "Ține o serie privată de zile de citit",
     "chartLabel": "Minute citite în ultimele șapte zile",
@@ -141,7 +141,7 @@
   },
   "lists": {
     "heading": "Rafturi",
-    "loadFailed": "Rafturile nu au putut fi încărcate. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Rafturile nu au putut fi încărcate. Încearcă din nou.",
     "count_one": "{{count}} poveste",
     "count_few": "{{count}} povești",
     "count_other": "{{count}} de povești",

@@ -6,8 +6,8 @@
     "newSince_other": "{{count}} de notificări noi de când te-ai uitat ultima dată.",
     "caughtUp": "Le-ai văzut pe toate.",
     "markAllRead": "Marchează ca citite",
-    "markFailed": "Nu le-am putut marca drept citite. Verifică conexiunea și încearcă din nou.",
-    "loadFailed": "Nu am putut încărca notificările. Verifică conexiunea și încearcă din nou.",
+    "markFailed": "Nu le-am putut marca drept citite. Încearcă din nou.",
+    "loadFailed": "Nu am putut încărca notificările. Încearcă din nou.",
     "showOlder": "Arată mai vechi",
     "aboutLabel": "Despre notificări",
     "signedOut": "Intră în cont ca să vezi notificările.",
@@ -262,18 +262,18 @@
     "requiredLabel": "Cont, siguranță și aspecte legale",
     "requiredValue": "Trimise mereu",
     "saved": "Salvat.",
-    "saveFailed": "Nu am putut salva. Verifică-ți conexiunea și încearcă din nou.",
-    "loadFailed": "Nu am putut încărca alegerile tale pentru emailuri. Verifică-ți conexiunea și încearcă din nou.",
+    "saveFailed": "Nu am putut salva. Încearcă din nou.",
+    "loadFailed": "Nu am putut încărca alegerile tale pentru emailuri. Încearcă din nou.",
     "digestNote": "Rezumatul zilnic vine o dată pe zi, dimineața, și doar când s-a întâmplat ceva.",
     "noMarketingTitle": "Fără emailuri de marketing.",
     "noMarketing": "Nu trimitem emailuri promoționale nimănui sub 18 ani.",
     "unsubscribeNote": "Fiecare email, în afară de cele despre cont, siguranță și aspecte legale, are un link de dezabonare cu un singur clic.",
     "news": {
       "label": "Trimite-mi din când în când noutăți despre aplicație pe email. Doar pentru cei de 18 ani sau mai mult; le poți opri oricând de aici.",
-      "loadFailed": "Nu am putut încărca alegerea ta pentru emailurile cu noutăți. Verifică-ți conexiunea și încearcă din nou.",
+      "loadFailed": "Nu am putut încărca alegerea ta pentru emailurile cu noutăți. Încearcă din nou.",
       "failures": {
         "adults_only": "Emailurile cu noutăți sunt doar pentru cei de 18 ani sau mai mult.",
-        "unreachable": "Nu am putut salva. Verifică-ți conexiunea și încearcă din nou."
+        "unreachable": "Nu am putut salva. Încearcă din nou."
       }
     }
   },
@@ -291,7 +291,7 @@
     "done": "Nu mai vin emailuri de notificare. Se pot porni din nou în Setări.",
     "settingsLink": "Deschide Setările",
     "unknown": "Acest link nu mai merge. Conectează-te și schimbă emailurile din Setări.",
-    "failed": "Nu am putut face asta. Verifică-ți conexiunea și încearcă din nou.",
+    "failed": "Nu am putut face asta. Încearcă din nou.",
     "missingKey": "Linkului îi lipsește cheia. Deschide din nou linkul din email."
   },
   "staffChangeFields": {

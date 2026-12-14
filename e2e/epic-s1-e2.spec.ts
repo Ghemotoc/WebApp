@@ -79,7 +79,7 @@ test.describe('epic S1-E2 journeys', () => {
       await page.getByLabel('Password', { exact: true }).fill(firstPassword);
       await fillBirthDate(page, '1990-03-14');
       await page.getByRole('button', { name: 'Join free' }).click();
-      await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
+      await expect(page.getByRole('status').getByText(/Link sent/)).toBeVisible();
 
       // Confirm: the username came with the form, so the account is active at once (S1-E2-04).
       await page.goto(appPathFromEmail((await waitForEmail(address)).HTML));
@@ -200,7 +200,7 @@ test.describe('fixes from the staging check (17 Oct 2026)', () => {
     await expect(field).toHaveValue('not-a-real-code');
     await expect(field).toBeFocused();
     await expect(field).toHaveAttribute('aria-invalid', 'true');
-    await expect(field).toHaveAccessibleDescription(/We don’t recognise this invitation code/);
+    await expect(field).toHaveAccessibleDescription(/Unknown code/);
   });
 
   test('a refused legal read shows the error at once, without retrying', async ({ page }) => {
@@ -220,7 +220,7 @@ test.describe('fixes from the staging check (17 Oct 2026)', () => {
       });
     });
     await page.goto('/legal/terms');
-    await expect(page.getByText('We couldn’t load this page')).toBeVisible({
+    await expect(page.getByText('Couldn’t load this page')).toBeVisible({
       timeout: 3_000,
     });
     expect(requestCount).toBe(1);

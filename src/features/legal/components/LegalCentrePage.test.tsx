@@ -149,7 +149,7 @@ describe('LegalCentrePage', () => {
       refetch,
     } as unknown as ReturnType<typeof useLegalVersions>);
     openLegalCentre('/legal/terms');
-    expect(screen.getByRole('alert')).toHaveTextContent('We couldn’t load this page');
+    expect(screen.getByRole('alert')).toHaveTextContent('Couldn’t load this page');
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(refetch).toHaveBeenCalled();
   });

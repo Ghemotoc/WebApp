@@ -54,7 +54,7 @@ async function signUpWith(page: Page, link: string, email: string) {
   await page.getByLabel('Password', { exact: true }).fill('a long enough passphrase');
   await fillBirthDate(page, '1990-03-14');
   await page.getByRole('button', { name: 'Join free' }).click();
-  await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
+  await expect(page.getByRole('status').getByText(/Link sent/)).toBeVisible();
 }
 
 /** Removes every account this run made and the links it made. */
@@ -104,11 +104,7 @@ test.describe('invite links (S1-E11-17)', () => {
     const second = await (await browser.newContext()).newPage();
     await second.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
     await second.goto(localLink);
-    await expect(
-      second.getByText(
-        'This invitation link no longer works, but you don’t need one: create an account below.',
-      ),
-    ).toBeVisible();
+    await expect(second.getByText('No invitation needed. Create an account below.')).toBeVisible();
     await expect(second.getByLabel('Email', { exact: true })).toBeVisible();
 
     // The admin's list shows it used up, by note, uses and maker, never by who used it.

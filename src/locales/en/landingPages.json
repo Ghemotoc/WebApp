@@ -1,7 +1,7 @@
 {
   "documentTitle": "Landing page",
   "loading": "Loading the page…",
-  "loadFailed": "We couldn’t load this page. Check your connection and try again.",
+  "loadFailed": "Couldn’t load this page. Try again.",
   "types": {
     "contest": "Contest",
     "campaign": "Campaign",
@@ -67,7 +67,7 @@
       "taken": "Another page already uses that address.",
       "bad_type": "Pick contest, campaign or information.",
       "not_allowed": "Only the owner and admins can make landing pages.",
-      "unreachable": "We couldn’t reach the server. Try again.",
+      "unreachable": "Couldn’t reach the server. Try again.",
       "bad_layout": "Pick a layout from the list.",
       "too_big": "This page is too big to save. Remove some blocks or shorten the text."
     },
@@ -206,7 +206,7 @@
       "not_allowed": "Building landing pages isn’t part of your staff role.",
       "not_found": "This page or version no longer exists. Reload and try again.",
       "invalid": "Something on the page isn’t valid. Check it and try again.",
-      "unreachable": "We couldn’t reach the server. Try again.",
+      "unreachable": "Couldn’t reach the server. Try again.",
       "too_big": "This page is too big to save. Remove some blocks or shorten the text."
     },
     "outcomes": {
@@ -306,7 +306,7 @@
     "open": "Entries are open.",
     "signIn": "Entries open on {{date}}. Log in and we’ll remind you that day.",
     "signInLink": "Log in",
-    "failed": "We couldn’t save that. Try again.",
+    "failed": "Couldn’t save that. Try again.",
     "previewNote": "Signed-in readers can ask here for one notification on the day entries open."
   },
   "results": {

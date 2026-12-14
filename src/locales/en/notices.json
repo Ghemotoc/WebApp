@@ -47,8 +47,8 @@
   },
   "failures": {
     "invalid": "Something in the report isn’t right. Check the fields and try again.",
-    "unavailable": "We couldn’t save the report right now. Try again in a minute, or email {{supportEmail}}.",
-    "unreachable": "We couldn’t reach the server. Check your connection and try again."
+    "unavailable": "Couldn’t save the report right now. Try again in a minute, or email {{supportEmail}}.",
+    "unreachable": "Couldn’t reach the server. Try again."
   },
   "received": {
     "heading": "Report received",

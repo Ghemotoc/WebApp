@@ -41,7 +41,7 @@
   },
   "failures": {
     "not_allowed": "Only the moderation team can decide on tags.",
-    "unreachable": "We couldn’t reach the server. Try again.",
+    "unreachable": "Couldn’t reach the server. Try again.",
     "not_found": "This tag was already decided. The list is up to date now.",
     "invalid": "Fix the fields shown and try again."
   }

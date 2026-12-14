@@ -68,7 +68,7 @@ async function writerUploads(browser: Browser, characterId: string) {
     .getByRole('group', { name: 'Picture' })
     .getByLabel('Choose a picture')
     .setInputFiles({ name: 'portrait.png', mimeType: 'image/png', buffer: tinyPng });
-  await expect(page.getByText(/will look at your picture before others can see it/)).toBeVisible();
+  await expect(page.getByText(/checks this picture before others see it/)).toBeVisible();
   await page.context().close();
 }
 

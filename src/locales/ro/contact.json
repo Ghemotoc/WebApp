@@ -38,7 +38,7 @@
   "failures": {
     "invalid": "Ceva din mesaj a fost refuzat. Verifică câmpurile și încearcă din nou.",
     "unsent": "Nu am putut trimite mesajul acum. Încearcă din nou în câteva minute sau scrie-ne direct la {{supportEmail}}.",
-    "unreachable": "Nu am putut ajunge la serverul nostru. Verifică-ți conexiunea și încearcă din nou."
+    "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou."
   },
   "otherWays": {
     "heading": "Alte căi",

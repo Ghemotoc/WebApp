@@ -177,9 +177,7 @@ describe('SignUpPage while the test is invite only', () => {
   it('with an ended code, says the invitation has ended', () => {
     inviteAnswer('ended');
     openSignUp('/join/EXPIRED');
-    expect(
-      screen.getByText(/This invitation has ended, ask the person who invited you/),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/This invitation ended\. Ask for a new one/)).toBeInTheDocument();
   });
 
   it('with a working code, shows the form with only the fields the story allows', () => {
@@ -224,9 +222,7 @@ describe('the sign-up form', () => {
     openSignUp('/join/GOOD');
     fillForm();
     fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
-    expect(
-      await screen.findByText(/on a list of leaked passwords, so someone could guess it/),
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/appears in a leak, so it’s easy to guess/)).toBeInTheDocument();
     expect(signUp).not.toHaveBeenCalled();
   });
 
@@ -254,7 +250,7 @@ describe('the sign-up form', () => {
       birthMonth: '3',
       birthYear: '1990',
     });
-    expect(await screen.findByText(/We sent a link to new.writer@example.com/)).toBeInTheDocument();
+    expect(await screen.findByText(/Link sent to new.writer@example.com/)).toBeInTheDocument();
   });
 
   it('sends the chosen username with the account (S1-E2-04)', async () => {
@@ -270,7 +266,7 @@ describe('the sign-up form', () => {
     openSignUp('/join/GOOD');
     fillForm();
     fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
-    expect(await screen.findAllByText(/Someone already has this username/)).not.toHaveLength(0);
+    expect(await screen.findAllByText(/Username taken/)).not.toHaveLength(0);
     expect(signUp).not.toHaveBeenCalled();
   });
 
@@ -310,13 +306,13 @@ describe('the date of birth (DOB-1)', () => {
     expect(group).toContainElement(screen.getByLabelText('Day'));
     expect(group).toContainElement(screen.getByLabelText('Month'));
     expect(group).toContainElement(screen.getByLabelText('Year'));
-    expect(screen.getByText('A false date of birth closes the account.')).toBeInTheDocument();
+    expect(screen.getByText('A false date closes the account.')).toBeInTheDocument();
   });
 
   it('explains why in the "i", linked to each part of the date', () => {
     openSignUp('/join/GOOD');
     expect(screen.getByLabelText('Day')).toHaveAccessibleDescription(
-      'Ratings use it to show stories for the age. Nobody else sees it.',
+      'Only ratings use it, to match stories to the age. Nobody sees it.',
     );
   });
 
@@ -325,9 +321,7 @@ describe('the date of birth (DOB-1)', () => {
     fillForm();
     typeBirthDate('14', '', '1990');
     fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
-    expect(
-      await screen.findByText('Fill in the day, the month and the year of birth.'),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('Fill in day, month and year of birth.')).toBeInTheDocument();
     expect(screen.getByLabelText('Day')).toHaveAttribute('aria-invalid', 'true');
     expect(signUp).not.toHaveBeenCalled();
   });
@@ -338,7 +332,7 @@ describe('the date of birth (DOB-1)', () => {
     typeBirthDate('30', '2', '1990');
     fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     expect(
-      await screen.findByText(/This date doesn’t exist or is in the future/),
+      await screen.findByText(/That date doesn’t exist or is in the future/),
     ).toBeInTheDocument();
     expect(signUp).not.toHaveBeenCalled();
   });
@@ -347,14 +341,10 @@ describe('the date of birth (DOB-1)', () => {
     openSignUp('/join/GOOD');
     fillForm();
     bornYearsAgo(10);
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      'Sorry, you can’t create an account right now.',
-    );
+    expect(screen.getByRole('alert')).toHaveTextContent('Can’t create an account right now.');
     fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     expect(
-      await screen.findByText(
-        'We don’t keep anything you typed. You can try again once you turn 13.',
-      ),
+      await screen.findByText('Nothing typed was kept. Try again from age 13.'),
     ).toBeInTheDocument();
     expect(screen.queryByLabelText('Email')).not.toBeInTheDocument();
     expect(signUp).not.toHaveBeenCalled();
@@ -365,7 +355,7 @@ describe('the date of birth (DOB-1)', () => {
     fillForm();
     bornYearsAgo(17);
     fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
-    expect(await screen.findByText(/Right now .* is for adults only/)).toBeInTheDocument();
+    expect(await screen.findByText(/Adults only for now/)).toBeInTheDocument();
     expect(signUp).not.toHaveBeenCalled();
   });
 
@@ -438,9 +428,7 @@ describe('social sign-up (S1-E2-09)', () => {
     inviteAnswer('valid');
     openSignUp('/join/GOOD');
     expect(screen.getByText('or join with')).toBeInTheDocument();
-    expect(
-      screen.getByText('We’ll still ask you to confirm the date of birth.'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('You’ll still confirm the date of birth.')).toBeInTheDocument();
     expect(screen.queryByText(/year of birth/i)).not.toBeInTheDocument();
   });
 });
@@ -478,7 +466,7 @@ describe('SignUpPage with the waiting list (WAITLIST-1)', () => {
   it('says that we may ask the person to confirm their identity later (WAITLIST-2)', () => {
     waitlistFlags();
     openSignUp('/sign-up');
-    expect(screen.getByText('We may ask you to confirm your identity later.')).toBeInTheDocument();
+    expect(screen.getByText('We may ask to confirm identity later.')).toBeInTheDocument();
   });
 
   it('asks "write, read or both" before sending anything', async () => {
@@ -495,7 +483,7 @@ describe('SignUpPage with the waiting list (WAITLIST-1)', () => {
     openSignUp('/sign-up');
     fillWaitlistForm();
     fireEvent.click(screen.getByRole('radio', { name: 'Write' }));
-    fireEvent.click(screen.getByRole('checkbox', { name: /occasional news/ }));
+    fireEvent.click(screen.getByRole('checkbox', { name: /app news now and then/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     await waitFor(() => expect(signUp).toHaveBeenCalled());
     expect(vi.mocked(signUp).mock.calls[0]?.[1]).toMatchObject({

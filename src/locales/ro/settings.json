@@ -11,7 +11,7 @@
     "invalid": "Asta nu se poate salva.",
     "not_found": "Setarea nu mai există. Reîncarcă pagina.",
     "already_there": "E deja pe listă.",
-    "unreachable": "Nu am putut ajunge la baza de date. Verifică conexiunea și încearcă din nou."
+    "unreachable": "Nu am putut ajunge la baza de date. Încearcă din nou."
   },
   "reasons": {
     "wrong_kind": "Valoarea nouă trebuie să fie de același fel ca cea veche (un număr rămâne număr).",
