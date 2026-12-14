@@ -149,7 +149,7 @@ test.describe('sign-ups from a country outside the markets (MARKETS-2b; every co
     await useSessionInBrowser(page.context(), data.session);
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'You’re on the list' })).toBeVisible();
-    await expect(page.getByText(/We’re not open in Sweden yet/)).toHaveCount(0);
+    await expect(page.getByText(/Not open in Sweden yet/)).toHaveCount(0);
   });
 
   for (const view of everyView(['/'])) {

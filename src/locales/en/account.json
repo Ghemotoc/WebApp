@@ -28,7 +28,7 @@
   },
   "penName": {
     "label": "Pen name (optional)",
-    "hint": "Shows on stories instead of the username. Changes once every {{days}} days. Never a real name required.",
+    "hint": "Shows on stories instead of the username. Changes once every {{days}} days. We never ask for a real name.",
     "outcomes": {
       "too_long": "Use 50 characters or fewer.",
       "invisible_characters": "Remove the invisible characters; they fake names.",

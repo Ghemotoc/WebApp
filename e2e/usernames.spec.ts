@@ -124,7 +124,7 @@ test.describe('usernames and pen names (S1-E2-04)', () => {
     // A second change within 30 days is refused.
     await username.fill('ms.popescu.again');
     await page.getByRole('button', { name: 'Save' }).first().click();
-    await expect(page.getByText('You can change your username once every 30 days.')).toBeVisible();
+    await expect(page.getByText('Usernames change once every 30 days.')).toBeVisible();
 
     // The Legal centre is one click away (Q8), in the Account group (Help and support, board
     // J14; NEWLOOK-12a).
