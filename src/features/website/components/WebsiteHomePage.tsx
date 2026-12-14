@@ -23,6 +23,7 @@ import { Link } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { SplitHeadingWords } from '@/components/ui/SplitHeadingWords';
 import { brand } from '@/config/brand';
 import { useSession } from '@/features/auth/hooks/useSession';
 import {
@@ -118,7 +119,8 @@ function HomeQuestions({
       {/* The heading and where else to ask on one side, the questions on the other (board). */}
       <div className="flex flex-col gap-4">
         <h2 id="questions-heading" className="m-0 type-title text-ink-heading">
-          {withBrand(page.questionsHeading)}
+          {/* Beside the questions: at most three words a line (SPLIT-HEADINGS; Robert, 14 Dec 2026). */}
+          <SplitHeadingWords heading={withBrand(page.questionsHeading)} />
         </h2>
         <MoreHelpLinks />
       </div>
