@@ -150,9 +150,7 @@ test.describe('copied-work reports (S1-E10-08)', () => {
     await expect(section.getByText('Which page of the novel is it on?')).toBeVisible();
     await section.getByLabel('Answer').fill('Page 12, the first chapter.');
     await section.getByRole('button', { name: 'Send answer' }).click();
-    await expect(
-      settings.getByText('Thank you. The moderation team has your answer.'),
-    ).toBeVisible();
+    await expect(settings.getByText('Thanks. Moderators have the answer.')).toBeVisible();
 
     const casePage = await openAs(browser, 'moderator', `/staff/moderation/cases/${caseId()}`);
     await expect(casePage.getByText('Page 12, the first chapter.')).toBeVisible();

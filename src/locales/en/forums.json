@@ -3,7 +3,7 @@
   "eyebrow_few": "{{count, number}} threads",
   "eyebrow_other": "{{count, number}} threads",
   "title": "Together",
-  "intro": "Ask questions about writing, swap feedback and meet other writers. Anyone can read the forums. Posting needs an account.",
+  "intro": "Ask about writing, swap feedback, meet writers. Anyone can read; posting needs an account.",
   "loadFailed": "Couldn’t load the forums. Try again.",
   "empty": "There are no forums yet.",
   "forumCount_one": "{{count}} forum",
@@ -20,11 +20,11 @@
   "noPosts": "No posts yet",
   "staff": "Staff",
   "postedBy": "by {{name}}",
-  "neverClose": "Threads with the latest activity come first. They never close on their own, so you can reply to an old thread any time.",
+  "neverClose": "Latest activity first. Threads never close on their own, so reply to old ones any time.",
   "rules": {
     "title": "Forum rules in short",
     "first": "Comment on the writing, not the writer.",
-    "second": "Don’t message people who asked not to be messaged.",
+    "second": "Don’t message people who asked you not to.",
     "third": "Every post has Report. A person reads every report.",
     "guidelines": "Read the community guidelines"
   },
@@ -44,7 +44,7 @@
     "showMore": "Show more threads",
     "loadFailed": "Couldn’t load the threads. Try again.",
     "logInToStart": "Log in to start a thread",
-    "categoryNote": "Threads go in the forums inside this category.",
+    "categoryNote": "Threads live in the forums inside this category.",
     "replies_few": "{{count, number}} replies",
     "pinned": "Pinned",
     "locked": "Locked",
@@ -73,12 +73,12 @@
     "startedBy": "Started by <author>{{name}}</author> · {{date}}",
     "replies_one": "{{count, number}} reply",
     "replies_other": "{{count, number}} replies",
-    "notFound": "This thread isn’t here. It may have been deleted, or you can’t see it.",
+    "notFound": "Thread not available. It may be deleted or hidden from you.",
     "loadFailed": "Couldn’t load this thread. Try again.",
-    "hiddenNote": "Our moderation team hid this thread. Only you can see it.",
+    "hiddenNote": "Hidden by moderators. Only you see it.",
     "showMore": "Show more replies",
     "membersOnlyTitle": "Log in to read the rest",
-    "membersOnlyBody": "Visitors read the opening post and the first 2 replies. Log in to read the whole thread and reply.",
+    "membersOnlyBody": "Visitors see the first post and 2 replies. Log in to read it all and reply.",
     "membersOnlyLogIn": "Log in",
     "facts": {
       "title": "This thread",
@@ -89,7 +89,7 @@
     },
     "help": {
       "title": "Something wrong?",
-      "text": "Press Report on any post. A person on the team reads every report and says what was decided."
+      "text": "Press Report on any post. A person reads every report and tells you the decision."
     },
     "reportLabel": "the thread “{{title}}”",
     "replies_few": "{{count, number}} replies",
@@ -97,7 +97,7 @@
       "follow": "Follow thread",
       "following": "Following",
       "hintOff": "Get a notification when someone replies.",
-      "hintOn": "You get a notification when someone replies.",
+      "hintOn": "Get a notification on every reply.",
       "failed": "That didn’t work. Try again."
     },
     "due": "Due {{day}}",
@@ -114,7 +114,7 @@
     "edited": "Edited {{time}}",
     "deleted": "Post deleted",
     "removed": "[Removed by the moderation team]",
-    "hiddenNote": "Our moderation team hid this post. Only you can see it.",
+    "hiddenNote": "Hidden by moderators. Only you see it.",
     "edit": "Edit",
     "editLabel": "Edit post {{number}}",
     "delete": "Delete",
@@ -127,7 +127,7 @@
     "history": "Earlier versions",
     "historyLabel": "Earlier versions of post {{number}}",
     "historyHide": "Hide earlier versions",
-    "historyHeading": "Earlier versions, oldest first. Only moderators see these.",
+    "historyHeading": "Earlier versions, oldest first. Moderators only.",
     "historyWritten": "Written {{time}}",
     "historyTitle": "Title then: {{title}}",
     "historyFailed": "Couldn’t load the earlier versions.",
@@ -139,14 +139,14 @@
     "addedQuote": "Added to quotes",
     "addQuoteLabel": "Add to quotes: post {{number}}",
     "addedQuoteLabel": "Added to quotes: post {{number}}",
-    "hiddenBySpaceNote": "This space’s moderators hid this post. Only its writer and the moderators can see it.",
+    "hiddenBySpaceNote": "Hidden by space moderators. Only the writer and moderators see it.",
     "moved": "Moved here by a moderator"
   },
   "editor": {
     "title": "Title",
     "body": "Post",
     "reply": "Reply",
-    "help": "Simple formatting only: bold, italic, links, quotes and lists.",
+    "help": "Simple formatting: bold, italic, links, quotes and lists.",
     "counter": "{{count}} / {{limit}}",
     "counterLabel": "{{count}} of {{limit}} characters used",
     "format": {
@@ -171,10 +171,10 @@
     "removeQuotes": "Remove quotes",
     "quotesLabel": "The posts you’re quoting",
     "noBump": "Don’t bump",
-    "noBumpNote": "Your reply won’t move this thread to the top of the list.",
+    "noBumpNote": "This reply won’t move the thread to the top.",
     "joinSpace": "Join <space>{{space}}</space> to reply here.",
-    "pendingSpace": "You asked to join <space>{{space}}</space>. You can reply once the owner lets you in.",
-    "otherAgeGroup": "Only members of <space>{{space}}</space>’s age group can reply here.",
+    "pendingSpace": "Join request sent to <space>{{space}}</space>. Reply once the owner lets you in.",
+    "otherAgeGroup": "Only <space>{{space}}</space>’s age group can reply here.",
     "preview": "Preview",
     "previewHide": "Hide preview",
     "previewHeading": "Preview",
@@ -190,27 +190,27 @@
     "forum": "Forum",
     "pickForum": "Pick a forum",
     "missingForum": "Pick a forum.",
-    "titleHint": "Say what the thread is about in a few words.",
+    "titleHint": "What the thread is about, in a few words.",
     "missingTitle": "Add a title.",
     "missingBody": "Write the first post.",
     "firstPost": "First post",
     "leave": {
       "title": "Leave without posting?",
-      "body": "The title and the post stay on this device until you post them.",
+      "body": "Title and post stay on this device until posted.",
       "keep": "Keep writing",
       "leave": "Leave"
     },
-    "draftNote": "The draft stays on this device until it is posted."
+    "draftNote": "The draft stays on this device until posted."
   },
   "failures": {
     "signed_out": "Log in first.",
     "not_active": "This account can’t post right now.",
-    "not_mine": "Only its author can change a post.",
-    "too_many_one": "You’ve posted a lot in the last hour. Wait {{count}} minute and try again.",
-    "too_many_other": "You’ve posted a lot in the last hour. Wait {{count}} minutes and try again.",
-    "too_many_unknown": "You’ve posted a lot in the last hour. Wait a little and try again.",
-    "gone": "That isn’t there any more. It may have been deleted.",
-    "category": "Start your thread in one of the forums inside this category.",
+    "not_mine": "Only the author can change a post.",
+    "too_many_one": "Hourly post limit reached. Wait {{count}} minute.",
+    "too_many_other": "Hourly post limit reached. Wait {{count}} minutes.",
+    "too_many_unknown": "Hourly post limit reached. Wait a little.",
+    "gone": "No longer here. It may be deleted.",
+    "category": "Start the thread in a forum inside this category.",
     "unreachable": "Couldn’t save that. Try again.",
     "title": {
       "empty": "Give the thread a title.",
@@ -219,19 +219,19 @@
     },
     "body": {
       "empty": "Write something first.",
-      "too_long": "This post is too long. Split it into two posts.",
-      "html": "Posts can’t contain HTML tags. Use the simple formatting instead.",
-      "link": "Links must start with http, https or mailto.",
-      "too_many_words": "This post has more words than this forum takes. Split it into two posts."
+      "too_long": "Too long. Split it into two posts.",
+      "html": "No HTML tags. Use simple formatting.",
+      "link": "Links start with http, https or mailto.",
+      "too_many_words": "Too many words for this forum. Split it into two posts."
     },
-    "too_many_few": "You’ve posted a lot in the last hour. Wait {{count}} minutes and try again.",
-    "quote_missing": "A post you quoted isn’t there any more. Remove your quotes and try again.",
-    "quote_too_many": "You can quote up to 10 posts in one reply.",
-    "locked": "A moderator has locked this thread, so it takes no more replies.",
+    "too_many_few": "Hourly post limit reached. Wait {{count}} minutes.",
+    "quote_missing": "A quoted post is gone. Remove the quotes and try again.",
+    "quote_too_many": "Quote up to 10 posts a reply.",
+    "locked": "This thread is locked. No more replies.",
     "space_join": "Join this space to post here.",
-    "space_pending": "The owner hasn’t let you in yet. You can post once you’re in.",
-    "space_age": "This space takes posts from another age group.",
-    "space_locked": "This class is locked, so nobody can post or change posts here any more. You can still read everything."
+    "space_pending": "Post once the owner lets you in.",
+    "space_age": "This space is for another age group.",
+    "space_locked": "This class is locked: no new or changed posts. Reading still works."
   },
   "quote": {
     "wrote": "{{name}} wrote in",
@@ -246,40 +246,40 @@
     "markAll": "Mark all as read",
     "mark": "Mark as read",
     "markLabel": "Mark as read: {{name}}",
-    "markFailed": "Couldn’t mark that as read. Try again.",
+    "markFailed": "Couldn’t mark as read. Try again.",
     "newPosts": "New posts"
   },
   "newForYou": {
     "eyebrow": "since the last visit",
     "heading": "New for you",
-    "note": "Each link opens at the first post you haven’t read.",
+    "note": "Each link opens at the first unread post.",
     "count_one": "{{count}} new",
     "count_few": "{{count}} new",
     "count_other": "{{count}} new",
     "empty": "You’re up to date.",
-    "loadFailed": "Couldn’t load what’s new. Try again later."
+    "loadFailed": "Couldn’t load what’s new. Try again."
   },
   "locked": {
     "heading": "This thread is locked",
     "byTeam": "Locked by the moderation team on {{date}}. Reason: “{{reason}}”",
-    "stillRead": "You can still read every post, but nobody can reply.",
+    "stillRead": "Every post stays readable; nobody can reply.",
     "goTo": "Go to “{{title}}”"
   },
   "moderation": {
     "heading": "Moderator tools",
     "reason": "Reason",
-    "reasonHint": "Goes in the audit log. When you lock the thread, everyone sees the reason.",
+    "reasonHint": "Goes in the audit log. Everyone sees the reason on a lock.",
     "sticky": "Make sticky",
     "unsticky": "Remove sticky",
     "lock": "Lock thread",
     "unlock": "Unlock thread",
     "done": {
-      "sticky": "The thread is pinned to the top of its forum.",
-      "unsticky": "The thread is back in order of latest activity.",
-      "lock": "The thread is locked. Everyone can still read it.",
-      "unlock": "The thread is open for replies again.",
-      "rules": "This is the forum’s rules thread. It is pinned, and the forum’s other threads show it at the top.",
-      "unrules": "The forum has no rules thread now.",
+      "sticky": "Pinned to the top of the forum.",
+      "unsticky": "Back in order of latest activity.",
+      "lock": "Locked. Still readable by everyone.",
+      "unlock": "Open for replies again.",
+      "rules": "Now the forum’s pinned rules thread, shown atop every thread.",
+      "unrules": "No rules thread now.",
       "next": "The locked thread links to that thread.",
       "unnext": "The pointer is gone."
     },
@@ -293,12 +293,12 @@
       "next_missing": "That thread isn’t there.",
       "next_same": "A thread can’t point to itself."
     },
-    "reasonHintSpace": "Goes in the space’s moderation log, which its owner and our moderation team can read. When you lock the thread, everyone sees the reason.",
+    "reasonHintSpace": "Goes in the space’s moderation log, read by its owner and our team. Everyone sees the reason on a lock.",
     "rules": "Make rules thread",
     "unrules": "Stop being rules thread",
     "next": {
       "label": "Thread that carries on",
-      "hint": "A thread’s number or address. Readers of this locked thread get a link to it.",
+      "hint": "A thread number or address. Readers here get a link to it.",
       "set": "Point to that thread",
       "remove": "Remove pointer"
     }
@@ -328,7 +328,7 @@
     "resultsFor_few": "{{count, number}} results for “{{term}}”",
     "resultsFor_other": "{{count, number}} results for “{{term}}”",
     "orderNote": {
-      "best": "Thread titles first, then posts. Each opens the thread at that post.",
+      "best": "Thread titles first, then posts. Each opens at that post.",
       "newest": "Newest first",
       "replies": "Threads with the most replies first"
     },
@@ -343,48 +343,48 @@
   },
   "signature": {
     "eyebrow": "Forum signature",
-    "intro": "Shows under your forum posts on bigger screens and on your profile. Up to 300 characters, three lines and one still picture.",
+    "intro": "Shows under forum posts on bigger screens and on the profile. Up to 300 characters, three lines and one still picture.",
     "whereItShows": "Shows under {{handle}}’s forum posts on bigger screens. Up to 300 characters, three lines and one still picture.",
     "pictureAlt": "{{name}}’s signature picture",
     "previewAlt": "Signature picture",
     "wordsLabel": "Signature",
-    "wordsHint": "Plain text, up to {{max}} characters and {{maxLines}} lines. Links aren’t clickable here.",
+    "wordsHint": "Plain text, up to {{max}} characters and {{maxLines}} lines. Links aren’t clickable.",
     "count": "{{count}} of {{max}} characters, {{lines}} of {{maxLines}} lines",
-    "tooLong": "That’s {{count}} characters. A signature can have up to {{max}}.",
-    "tooManyLines": "That’s {{lines}} lines. A signature can have up to {{maxLines}}.",
+    "tooLong": "{{count}} characters. Signatures stop at {{max}}.",
+    "tooManyLines": "{{lines}} lines. Signatures stop at {{maxLines}}.",
     "save": "Save signature",
     "saving": "Saving…",
     "saved": "Signature saved.",
-    "loadFailed": "Couldn’t load your signature. Try again in a moment.",
+    "loadFailed": "Couldn’t load the signature. Try again.",
     "failed": {
-      "too_long": "A signature can have up to 300 characters.",
-      "too_many_lines": "A signature can have up to three lines.",
-      "read_only": "Your account can’t change its signature right now.",
+      "too_long": "Signatures stop at 300 characters.",
+      "too_many_lines": "Signatures stop at three lines.",
+      "read_only": "This account can’t change its signature right now.",
       "nothing_to_change": "There’s nothing to change.",
-      "already_asked": "A request to change this is already open.",
+      "already_asked": "A change request is already open.",
       "unreachable": "Couldn’t save that. Try again."
     },
     "pictureLabel": "Choose a signature picture",
-    "pictureHint": "One still JPEG, PNG or WebP, up to 1 MB. Moving pictures aren’t allowed. Others see it once it passes our picture check.",
+    "pictureHint": "One still JPEG, PNG or WebP, up to 1 MB. No moving pictures. Others see it after the picture check.",
     "pictureState": {
       "visible": "The picture passed the check.",
-      "checking": "Your picture is being checked. Until then only you can see it.",
-      "waiting_for_person": "A person on our moderation team will look at your picture before others can see it.",
-      "removed": "Your picture was removed by the moderation team."
+      "checking": "Being checked. Only you see it until then.",
+      "waiting_for_person": "A moderator checks it before others can see it.",
+      "removed": "Removed by moderators."
     },
     "removePicture": "Remove picture",
     "removePictureFailed": "Couldn’t remove the picture. Try again.",
-    "changeRequested": "A moderator asked you to change your signature by {{time}}: “{{reason}}” If it isn’t changed by then, it will be removed.",
-    "bannerChangeRequested": "A moderator asked for this banner picture to be changed by {{time}}: “{{reason}}” If it isn’t changed by then, it will be removed and the colour will show again.",
+    "changeRequested": "A moderator asked for a new signature by {{time}}: “{{reason}}” Otherwise it’s removed.",
+    "bannerChangeRequested": "A moderator asked for a new banner by {{time}}: “{{reason}}” Otherwise it’s removed and the colour returns.",
     "staff": {
       "title": "Ask for a change",
-      "signatureIntro": "Ask this person to change their forum signature. They are told why and have 24 hours; if nothing changes, it is removed and they get a statement of reasons.",
-      "bannerIntro": "Ask the space’s owner to change its banner picture. They are told why and have 24 hours; if nothing changes, it is removed and they get a statement of reasons.",
+      "signatureIntro": "Ask this person to change their forum signature. They see why and get 24 hours; if unchanged, it’s removed with a statement of reasons.",
+      "bannerIntro": "Ask the space owner to change the banner. They see why and get 24 hours; if unchanged, it’s removed with a statement of reasons.",
       "reasonLabel": "Why it needs changing",
       "reasonHint": "The person sees this. Up to 500 characters.",
       "send": "Send the request",
       "sending": "Sending…",
-      "sent": "Request sent. It is removed in 24 hours if nothing changes.",
+      "sent": "Request sent. Removed in 24 hours if unchanged.",
       "reasonMissing": "Write why it needs changing."
     }
   },
@@ -404,7 +404,7 @@
       "novelist": "100,000 words"
     },
     "eyebrow": "Rank",
-    "explainer": "Ranks come from published chapters and words. Forum posts don’t count.",
+    "explainer": "Ranks come from published chapters and words, not forum posts.",
     "ladderLabel": "The four ranks",
     "current": "current rank",
     "reached": "reached",
@@ -413,7 +413,7 @@
     "progressWords": "{{have}} of {{need}} words to {{rank}}",
     "progressLabel": "Progress to {{rank}}, {{percent}} per cent",
     "top": "{{name}} has reached the top rank.",
-    "loadFailed": "Couldn’t load the rank. Try again later."
+    "loadFailed": "Couldn’t load the rank. Try again."
   },
   "answer": {
     "pill": "Answer",
@@ -425,8 +425,8 @@
     "noteLead": "Answered:",
     "noteLink": "see reply #{{number}} by {{name}}",
     "failures": {
-      "not_starter": "Only the person who started the thread can mark the answer.",
-      "not_reply": "That reply can’t be the answer. Pick a reply by someone else.",
+      "not_starter": "Only the thread starter can mark the answer.",
+      "not_reply": "Pick a reply by someone else.",
       "gone": "This thread isn’t here any more.",
       "unreachable": "Couldn’t save that. Try again."
     }
@@ -439,24 +439,24 @@
     "toggle": "Moderate",
     "toggleLabel": "Moderate post {{number}}",
     "reason": "Reason",
-    "reasonHint": "Goes in the space’s moderation log, which its owner and our moderation team can read.",
+    "reasonHint": "Goes in the space’s moderation log, read by its owner and our team.",
     "hide": "Hide post",
     "show": "Show again",
     "moveLabel": "Thread that takes the post",
     "moveHint": "The number or address of another thread in this space.",
     "move": "Move post",
     "failures": {
-      "not_allowed": "Only this space’s moderators can do that.",
-      "owner": "A moderator can’t change the owner’s posts.",
+      "not_allowed": "Space moderators only.",
+      "owner": "Moderators can’t change the owner’s posts.",
       "first": "A thread’s first post can’t be hidden or moved.",
       "reason_empty": "Write a reason first.",
       "reason_too_long": "Keep the reason under 500 characters.",
       "gone": "This post isn’t there any more.",
       "already": "This post is already hidden.",
       "not_hidden": "This post isn’t hidden.",
-      "by_team": "Our moderation team hid or removed this post, so the space can’t change it.",
+      "by_team": "Our moderators acted on this post, so the space can’t change it.",
       "target_missing": "That thread isn’t in this space.",
-      "target_same": "The post is already in that thread.",
+      "target_same": "Already in that thread.",
       "target_locked": "That thread is locked.",
       "unreachable": "Couldn’t save that. Try again."
     }
@@ -474,12 +474,12 @@
     "failed": "That didn’t work. Try again.",
     "help": {
       "title": "How votes work",
-      "text": "Everyone sees upvotes. Downvotes are private: they never show as a score and only help moderators find posts to check."
+      "text": "Upvotes are public. Downvotes are private: no score, only a signal for moderators."
     }
   },
   "beforePost": {
     "title": "Before you post",
-    "text": "Comment on the writing, not the writer. Keep your address, school and phone number private. Every post has Report.",
+    "text": "Comment on the writing, not the writer. Keep addresses, schools and phone numbers private. Every post has Report.",
     "first": "Comment on the writing, not the writer.",
     "second": "Keep a home address, school and phone number private.",
     "third": "Every post has Report."

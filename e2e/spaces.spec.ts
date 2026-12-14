@@ -72,7 +72,7 @@ test.describe('spaces people create (FORUMS-2a, S1-E8-06)', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Create a space' })).toBeVisible();
     const name = page.getByLabel('Name', { exact: true });
     await name.fill('Fantasy writers’ circle');
-    await expect(page.getByText('Another space has this name. Try another.')).toBeVisible();
+    await expect(page.getByText('Name taken. Try another.')).toBeVisible();
     await name.fill(newSpaceName);
     await expect(page.getByText('This name is free.')).toBeVisible();
     await page.getByLabel('Description').fill('Short science fiction under 5,000 words.');
@@ -88,13 +88,13 @@ test.describe('spaces people create (FORUMS-2a, S1-E8-06)', () => {
   test('someone outside asks to join and can’t post yet', async ({ browser }) => {
     const page = await openAs(browser, 'blocker', fantasyAddress);
     await expect(page.getByText('The owner approves new members.')).toBeVisible();
-    await expect(page.getByText(/Only members can post here/)).toBeVisible();
+    await expect(page.getByText(/Members only/)).toBeVisible();
     await expect(page.getByRole('link', { name: 'New thread' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Join space' }).click();
     // A space that approves requests takes an optional note first (IDEAS-3d).
     await page.getByRole('button', { name: 'Send request' }).click();
     await expect(page.getByRole('button', { name: 'Take back request' })).toBeVisible();
-    await expect(page.getByText(/will see your request/)).toBeVisible();
+    await expect(page.getByText(/sees the request/)).toBeVisible();
     await page.context().close();
   });
 

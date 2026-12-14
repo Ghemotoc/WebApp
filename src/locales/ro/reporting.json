@@ -24,29 +24,29 @@
     "pickOne": "Alege motivul care se potrivește cel mai bine.",
     "reasonMissing": "Alege mai întâi un motiv.",
     "details": "Altceva? (opțional)",
-    "detailsHint": "Spune-ne orice ne ajută să verificăm. Cel mult {{max}} de caractere.",
-    "detailsTooLong": "E prea lung. Păstrează sub 2.000 de caractere.",
-    "aPersonReads": "Un om din echipă o citește și spune ce s-a decis.",
-    "messageContext": "Vom trimite acest mesaj și până la 20 de mesaje dinaintea lui, ca persoana care verifică să vadă ce s-a întâmplat.",
+    "detailsHint": "Orice ne ajută să verificăm. Cel mult {{max}} de caractere.",
+    "detailsTooLong": "Păstrează sub 2.000 de caractere.",
+    "aPersonReads": "Un om din echipă o citește și îți spune decizia.",
+    "messageContext": "Trimitem acest mesaj și până la 20 dinaintea lui, ca cine verifică să vadă ce s-a întâmplat.",
     "close": "Închide",
     "cancel": "Renunță",
     "send": "Trimite raportarea",
     "sending": "Se trimite…",
-    "signedOut": "Conectează-te ca să raportezi. Dacă nu ai cont, formularul public de raportare vine în curând.",
+    "signedOut": "Conectează-te ca să raportezi. Vine și un formular public de raportare.",
     "logIn": "Intră în cont"
   },
   "sent": {
     "heading": "Raportare trimisă",
-    "body": "Mulțumim. O persoană din echipa noastră o va citi și îți va spune ce am decis.",
+    "body": "Mulțumim. Un om din echipă o citește și îți spune decizia.",
     "reference": "Referința: {{reference}}, primită la {{receivedAt}}.",
     "back": "Înapoi"
   },
   "failures": {
     "signed_out": "Conectează-te ca să raportezi.",
-    "refused": "Nu am putut prelua această raportare. Nu îți poți raporta propriile lucruri, iar elementul poate să nu mai existe.",
-    "too_many": "Ai trimis multe raportări în ultima oră. Încearcă mai târziu.",
+    "refused": "Nu am putut prelua raportarea. Propriile lucruri nu se raportează sau elementul nu mai există.",
+    "too_many": "Limita de raportări pe oră atinsă. Încearcă mai târziu.",
     "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou.",
-    "paused": "Raportarea ta este suspendată deocamdată. Poți citi și scrie în continuare."
+    "paused": "Raportarea e suspendată pentru acest cont. Cititul și scrisul merg în continuare."
   },
   "reasons": {
     "illegal_content": {
@@ -87,11 +87,11 @@
     },
     "copyright": {
       "label": "Drepturi de autor",
-      "hint": "Folosește munca ta sau a altcuiva fără permisiune."
+      "hint": "Folosește munca cuiva, poate a ta, fără permisiune."
     },
     "copied_published_work": {
       "label": "Copiat dintr-o lucrare publicată",
-      "hint": "Text luat dintr-o carte sau dintr-un articol deja publicat."
+      "hint": "Text luat dintr-o carte sau un articol publicat."
     },
     "undisclosed_ai": {
       "label": "Fără eticheta AI",
@@ -104,23 +104,23 @@
   },
   "copied": {
     "legend": "De unde a fost copiat? (opțional)",
-    "titleHelps": "Ne ajută și titlul operei publicate.",
+    "titleHelps": "Ajută și titlul operei publicate.",
     "selected": "Fragmentul pe care l-ai selectat",
     "removeSelected": "Nu trimite fragmentul selectat",
     "title": "Titlul operei publicate (opțional)",
     "author": "Autorul (opțional)",
     "reference": "ISBN sau link (opțional)",
     "passage": "Fragmentul care se potrivește din opera publicată (opțional)",
-    "passageHint": "Lipește rândurile pe care povestea le copiază, ca un moderator să le poată compara."
+    "passageHint": "Lipește rândurile copiate, ca un moderator să compare."
   },
   "questions": {
     "heading": "Întrebări despre raportări",
-    "intro": "Echipa de moderare are nevoie de câteva detalii în plus ca să verifice ce ai raportat. Răspunsul tău ajunge doar la ei.",
+    "intro": "Moderatorii au nevoie de câteva detalii ca să verifice raportarea. Doar ei văd răspunsul.",
     "about": "Despre raportarea {{reference}} ({{reason}})",
     "answer": "Răspuns",
     "send": "Trimite răspunsul",
-    "thanks": "Mulțumim. Echipa de moderare a primit răspunsul tău.",
-    "loadFailed": "Nu am putut încărca întrebările despre raportările tale. Încearcă din nou mai târziu.",
+    "thanks": "Mulțumim. Moderatorii au primit răspunsul.",
+    "loadFailed": "Nu am putut încărca întrebările despre raportări. Încearcă mai târziu.",
     "answerFailed": "Nu am putut trimite răspunsul. Încearcă din nou.",
     "missing": "Scrie mai întâi un răspuns."
   }

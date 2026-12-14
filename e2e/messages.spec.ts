@@ -142,13 +142,11 @@ test.describe('private messages (S1-E9-01)', () => {
     const page = await openAs(browser, 'adult_writer', '/u/blocker');
     await page.getByRole('link', { name: 'Message blocker' }).click();
     await expect(page).toHaveURL(/\/inbox\?show=messages&chat=blocker$/);
-    await expect(page.getByText(/your first message goes to their requests/)).toBeVisible();
+    await expect(page.getByText(/the first message waits in their requests/)).toBeVisible();
     await page.getByLabel('Message to blocker').fill('Hi! Want to swap feedback?');
     await page.getByRole('button', { name: 'Send' }).click();
     // Step 2: it waits, and there is no box to send more.
-    await expect(
-      page.getByText('Your message is waiting in blocker’s requests.', { exact: false }),
-    ).toBeVisible();
+    await expect(page.getByText('Waiting in blocker’s requests.', { exact: false })).toBeVisible();
     await expect(page.getByLabel('Message to blocker')).toHaveCount(0);
     // Step 3: blocker finds it under Requests, opens it and accepts.
     const blocker = await openAs(browser, 'blocker', '/inbox?show=requests');
@@ -211,9 +209,7 @@ test.describe('private messages (S1-E9-01)', () => {
       `/messages?share=${encodeURIComponent(sharedPath)}`,
     );
     await expect(page).toHaveURL(/\/inbox\?show=messages&share=/);
-    await expect(
-      page.getByText('Pick a chat, or start a new one, to send this link.'),
-    ).toBeVisible();
+    await expect(page.getByText('Pick a chat, or start one, to send this link.')).toBeVisible();
     await page.locator('a[href^="/inbox?show=messages&chat=teacher&share="]').click();
     await expect(page).toHaveURL(/\/inbox\?show=messages&chat=teacher&share=/);
     // Step 2: the link sits in the box; a few words are added and it is sent.

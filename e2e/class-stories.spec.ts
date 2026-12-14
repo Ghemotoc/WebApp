@@ -201,9 +201,7 @@ test.describe('class stories (CLASSES-c, S1-E8-11)', () => {
       .getByRole('group', { name: 'Share with a class' })
       .filter({ hasText: 'one of your classes' });
     await card.getByRole('button', { name: 'Make it public' }).click();
-    await expect(
-      card.getByText('Right now everyone may read it, within its rating.'),
-    ).toBeVisible();
+    await expect(card.getByText('Anyone can read it now, within its rating.')).toBeVisible();
     await page.context().close();
 
     const outsider = await openAs(browser, 'adult_writer', `/s/${storySlug()}`);

@@ -92,7 +92,7 @@ test.describe('message settings and Delete chat (S1-E9-04)', () => {
     await section.getByRole('radio', { name: 'Nobody' }).check();
     await expect(section.getByRole('radio', { name: 'Nobody' })).toBeChecked();
     await page.goto('/inbox?show=messages');
-    await expect(page.getByText('Right now, nobody can start a new chat with you.')).toBeVisible();
+    await expect(page.getByText('Nobody can start a new chat with you.')).toBeVisible();
     // Step 3: another adult has no Message on adult_writer's profile.
     const other = await openAs(browser, 'blocker', '/u/adult_writer');
     await expect(other.getByText('Lia Scrie isn’t taking messages right now.')).toBeVisible();
@@ -128,7 +128,7 @@ test.describe('message settings and Delete chat (S1-E9-04)', () => {
     await openConfirmation();
     const dialog = page.getByRole('alertdialog', { name: 'Delete the chat with teacher?' });
     await expect(dialog).toContainText(
-      'It leaves the Inbox now. teacher keeps a copy until they delete it too; then the messages are gone for good.',
+      'Leaves the Inbox now. teacher keeps a copy until they delete it too; then it’s gone for good.',
     );
     await expect(dialog.getByRole('button', { name: 'Keep the chat' })).toBeFocused();
     await page.keyboard.press('Escape');

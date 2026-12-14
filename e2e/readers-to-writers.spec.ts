@@ -157,7 +157,7 @@ test.describe('readers to writers (IDEAS-1 part c)', () => {
   test('the writer’s notification names the reader and opens the story', async ({ browser }) => {
     const page = await openAs(browser, 'adult_writer', '/notifications');
     await expect(
-      page.getByText(`finished ${storyTitle} and says thank you for writing it.`),
+      page.getByText(`finished ${storyTitle} and says thanks for writing it.`),
     ).toBeVisible();
     await expect(page.getByText('teacher', { exact: true }).first()).toBeVisible();
     await page.getByRole('link', { name: 'Open the story' }).first().click();

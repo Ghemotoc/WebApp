@@ -107,7 +107,7 @@ test.describe('"No thanks" and what a parent agreed to (IDEAS-2c2)', () => {
         exact: false,
       }),
     ).toBeVisible();
-    await expect(sender.getByText(/You can send a new request from/)).toBeVisible();
+    await expect(sender.getByText(/New request possible from/)).toBeVisible();
     // The Inbox's row for the chat says it too (board E11).
     await expect(sender.getByText('Said no thanks', { exact: true })).toBeVisible();
     await sender.context().close();

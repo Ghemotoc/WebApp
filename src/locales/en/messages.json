@@ -2,7 +2,7 @@
   "documentTitle": "Messages",
   "chatDocumentTitle": "Messages with {{name}}",
   "title": "Messages",
-  "lead": "Private chats with other writers and readers. Text only.",
+  "lead": "Private chats with writers and readers. Text only.",
   "signedOut": "Log in to see messages.",
   "logIn": "Log in",
   "list": {
@@ -11,13 +11,13 @@
     "all": "Chats",
     "requests": "Requests",
     "requestsCount": "Requests · {{number}}",
-    "empty": "No chats yet. Open someone’s profile and choose Message, or start a new chat.",
+    "empty": "No chats yet. Choose Message on a profile, or start a new chat.",
     "requestsEmpty": "No message requests.",
-    "requestsHint": "First messages from people who don’t follow you show up here. They can’t send more until you accept.",
+    "requestsHint": "First messages from people who don’t follow you land here. They wait for you to accept.",
     "you": "You: {{text}}",
     "removed": "[Removed by the moderation team]",
     "waiting": "Waiting for them to accept",
-    "loadFailed": "Couldn’t load your chats. Try again in a moment.",
+    "loadFailed": "Couldn’t load chats. Try again.",
     "saidNoThanks": "Said no thanks for now",
     "yesterday": "yesterday",
     "new": "New"
@@ -26,31 +26,31 @@
     "minors": "Adults can never message anyone under 16. If you’re 16 or 17, messages from adults are off unless you turn them on.",
     "audience": {
       "everyone": "Right now, anyone can message you.",
-      "people_i_follow": "Right now, only people you follow can message you.",
-      "nobody": "Right now, nobody can start a new chat with you."
+      "people_i_follow": "Only people you follow can message you.",
+      "nobody": "Nobody can start a new chat with you."
     }
   },
   "chat": {
     "pickTitle": "Pick a chat",
-    "pick": "Choose someone on the left, or start a new chat with a writer you follow.",
+    "pick": "Choose someone on the left, or start a chat with a writer you follow.",
     "newChat": "New chat",
-    "notFound": "There’s nobody to message with that username.",
-    "loadFailed": "Couldn’t load this chat. Try again in a moment.",
+    "notFound": "Nobody to message with that username.",
+    "loadFailed": "Couldn’t load this chat. Try again.",
     "messagesLabel": "Messages with {{name}}",
     "you": "You",
     "removed": "[Removed by the moderation team]",
-    "startHint": "Say hello. If {{name}} doesn’t follow you, your first message goes to their requests and you can send more once they accept.",
-    "waiting": "Your message is waiting in {{name}}’s requests. You can send more once they accept.",
+    "startHint": "Say hello. If {{name}} doesn’t follow you, the first message waits in their requests until they accept.",
+    "waiting": "Waiting in {{name}}’s requests. Send more once they accept.",
     "notTaking": "{{name}} isn’t taking messages right now.",
     "composerLabel": "Message to {{name}}",
     "send": "Send",
     "reportLabel": "the message from {{name}} at {{time}}",
     "noThanksReply": "{{name}} replied: “Thanks for writing, but I’d rather not chat right now.”",
-    "noThanksAgain": "You can send a new request from {{date}}.",
+    "noThanksAgain": "New request possible from {{date}}.",
     "missing": "Write a message first.",
     "today": "Today",
     "moreFor": "More for the message from {{name}} at {{time}}",
-    "adultsOff": "Messages from adults are off in your settings, so you can’t write to {{name}}."
+    "adultsOff": "Messages from adults are off in settings, so you can’t write to {{name}}."
   },
   "bar": {
     "back": "Back to Messages",
@@ -68,25 +68,25 @@
     "story_other": "{{title}}, {{count}} chapters"
   },
   "share": {
-    "pick": "Pick a chat, or start a new one, to send this link.",
-    "ready": "The link is in the message box. Add a few words, then press Send.",
+    "pick": "Pick a chat, or start one, to send this link.",
+    "ready": "The link is in the message box. Add a few words, then Send.",
     "cancel": "Don’t send"
   },
   "request": {
     "title": "{{name}} wants to message you",
-    "explain": "They can’t send more until you accept. If you delete the request, they won’t be told.",
+    "explain": "They can’t send more until you accept. Deleting the request doesn’t tell them.",
     "accept": "Accept request",
     "delete": "Delete request",
     "deleted": "Request deleted. {{name}} won’t be told.",
     "noThanks": "No thanks",
-    "noThanksExplain": "“No thanks” sends them a short, kind reply for you, and they can’t ask again for 30 days."
+    "noThanksExplain": "“No thanks” sends a short, kind reply; they can’t ask again for 30 days."
   },
   "block": {
     "button": "Block",
     "open": "Block {{name}}",
     "eyebrow": "Block",
     "title": "Block {{name}}?",
-    "body": "You won’t be able to message, mention or follow each other. {{name}} won’t be told.",
+    "body": "Neither of you can message, mention or follow the other. {{name}} isn’t told.",
     "confirm": "Block {{name}}",
     "saving": "Blocking…",
     "cancel": "Don’t block",
@@ -110,7 +110,7 @@
     "on": "On",
     "off": "Off",
     "adultsHint": "Adults can never message anyone under 16. If you’re 16 or 17, messages from adults are off unless you turn them on. Only you can turn this on, in Settings.",
-    "privacy": "Messages aren’t end-to-end encrypted. Our team reads them only if someone reports them or the law requires it.",
+    "privacy": "Messages aren’t end-to-end encrypted. Our team reads them only when reported or required by law.",
     "profile": "Profile",
     "you": "You"
   },
@@ -118,16 +118,16 @@
     "eyebrow": "Messages",
     "title": "Start a new chat",
     "close": "Close",
-    "intro": "People you follow who can get messages from you. Open one to start a chat.",
+    "intro": "People you follow who can get messages. Open one to chat.",
     "listLabel": "People you follow",
-    "empty": "Nobody to write to yet. Follow writers, and the ones who can get messages from you show up here.",
-    "loadFailed": "Couldn’t load the people you follow. Try again in a moment."
+    "empty": "Nobody to write to yet. Follow writers; those you can message show here.",
+    "loadFailed": "Couldn’t load people you follow. Try again."
   },
   "failures": {
     "not_taking": "They aren’t taking messages right now.",
     "refused": "Write between 1 and 2,000 characters.",
     "not_found": "There’s nobody with that username.",
-    "too_many": "You’ve sent a lot of messages in the last hour. Try again in {{minutes}} minutes.",
+    "too_many": "Hourly message limit reached. Try again in {{minutes}} minutes.",
     "unreachable": "Couldn’t do that. Try again."
   },
   "settings": {
@@ -136,13 +136,13 @@
     "changeWho": "Change who can message you",
     "changeAdults": "Change messages from adults",
     "heading": "Who can message you",
-    "intro": "Choose who can start a new chat with you. Chats you already have carry on whatever you pick.",
+    "intro": "Choose who can start a new chat. Existing chats carry on.",
     "whoLegend": "Who can start a chat with you",
-    "adultHint": "Adults start on “Everyone”. With “Nobody”, nobody can start a new chat with you.",
-    "under18Hint": "Under 18, you start on “People you follow”. With “Nobody”, nobody can start a new chat with you.",
+    "adultHint": "Adults start on “Everyone”. “Nobody” stops new chats.",
+    "under18Hint": "Under 18, you start on “People you follow”. “Nobody” stops new chats.",
     "adultsLabel": "Let adults message me",
-    "deleteNote": "To delete a chat, open it and choose Delete chat in About this chat. When both of you delete it, the messages are deleted for good.",
-    "loadFailed": "Couldn’t load your message settings. Try again in a moment.",
+    "deleteNote": "Delete a chat from About this chat. Once both delete it, it’s gone for good.",
+    "loadFailed": "Couldn’t load message settings. Try again.",
     "saveFailed": "Couldn’t save that. Try again.",
     "on": "On",
     "off": "Off"
@@ -150,7 +150,7 @@
   "deleteChat": {
     "button": "Delete chat",
     "title": "Delete the chat with {{name}}?",
-    "body": "It leaves the Inbox now. {{name}} keeps a copy until they delete it too; then the messages are gone for good.",
+    "body": "Leaves the Inbox now. {{name}} keeps a copy until they delete it too; then it’s gone for good.",
     "confirm": "Delete chat",
     "deleting": "Deleting…",
     "cancel": "Keep the chat",
@@ -159,16 +159,16 @@
   },
   "emails": {
     "heading": "Emails about messages",
-    "intro": "We can email you when a message or a message request arrives. The email says who wrote, never what they wrote, and it waits 5 minutes, so you get none while you’re chatting here.",
+    "intro": "Get an email when a message or request arrives. It names the sender, never the text, and waits 5 minutes so none come mid-chat.",
     "emailsLabel": "Email me when a message arrives",
     "quietLabel": "Quiet hours: hold these emails until morning",
-    "quietHint": "During quiet hours, emails wait until the hours end. Times are Romanian time.",
-    "under18Hint": "Under 18, quiet hours stay on. You can move them, as long as they cover 22:00 to 07:00. Times are Romanian time.",
+    "quietHint": "Emails wait until quiet hours end. Romanian time.",
+    "under18Hint": "Under 18, quiet hours stay on. Move them, as long as they cover 22:00 to 07:00. Romanian time.",
     "quietFrom": "From",
     "quietUntil": "Until",
     "save": "Save email choices",
     "saved": "Saved.",
-    "saveFailed": "Couldn’t save that. Check that the hours start and end at different times, then try again.",
-    "under18Refused": "Couldn’t save that. Quiet hours need to start by 22:00 and end at 07:00 or later."
+    "saveFailed": "Couldn’t save. Start and end times must differ.",
+    "under18Refused": "Couldn’t save. Quiet hours must start by 22:00 and end at 07:00 or later."
   }
 }

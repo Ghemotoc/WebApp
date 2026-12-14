@@ -116,7 +116,7 @@ test.describe('epic S1-E10 journeys', () => {
     await dialog.getByText('Spam', { exact: true }).click();
     await dialog.getByRole('button', { name: 'Send report' }).click();
     await expect(
-      dialog.getByText('Your reporting is paused for now. You can still read and write.'),
+      dialog.getByText('Reporting is paused for this account. Reading and writing still work.'),
     ).toBeVisible();
 
     // Step 5: the suspension is lifted; the notice goes.

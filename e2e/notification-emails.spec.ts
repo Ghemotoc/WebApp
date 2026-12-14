@@ -164,7 +164,7 @@ test.describe('Notification emails', () => {
     const page = await context.newPage();
     await page.goto(`/unsubscribe?key=${link?.[1] ?? ''}`);
     await page.getByRole('button', { name: 'Stop these emails' }).click();
-    await expect(page.getByText('No more notification emails.', { exact: false })).toBeVisible();
+    await expect(page.getByText('Notification emails stopped.', { exact: false })).toBeVisible();
     expect(
       runSql(`select string_agg(distinct delivery::text, ',') from public.notification_email_settings
         where user_id = '${personaId}';`).trim(),

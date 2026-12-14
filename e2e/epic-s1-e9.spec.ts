@@ -141,7 +141,7 @@ test.describe('epic S1-E9 journeys', () => {
       .getByRole('button', { name: /^Report the message from Lia Scrie/ })
       .click();
     const dialog = teen.getByRole('dialog', { name: 'Report this message' });
-    await expect(dialog.getByText(/up to 20 messages before it/)).toBeVisible();
+    await expect(dialog.getByText(/up to 20 before it/)).toBeVisible();
     await dialog.getByText('Other', { exact: true }).click();
     await dialog.getByRole('button', { name: 'Send report' }).click();
     await expect(dialog.getByText('Report sent')).toBeVisible();

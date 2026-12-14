@@ -65,7 +65,7 @@ test.describe('report dialog (S1-E10-01)', () => {
     await page.keyboard.press('Enter');
     const dialog = page.getByRole('dialog', { name: 'Report this profile' });
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByText('@adult_writer. They won’t see who reported it.')).toBeVisible();
+    await expect(dialog.getByText('@adult_writer. They won’t see who reported.')).toBeVisible();
     await expect(dialog.getByRole('radio')).toHaveCount(13);
     const labels = await dialog
       .getByRole('group', { name: 'Why?' })

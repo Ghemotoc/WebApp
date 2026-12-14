@@ -131,7 +131,7 @@ test.describe('rules strip, a locked thread’s pointer and Preview (GAPS-9)', (
       moderator,
       'The September prompt has ended.',
       'Lock thread',
-      'Everyone can still read it',
+      'Still readable by everyone',
     );
     const tools = moderator.getByRole('region', { name: 'Moderator tools' });
     // Words that are no thread leave the button waiting.

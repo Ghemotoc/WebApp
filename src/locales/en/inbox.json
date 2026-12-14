@@ -3,10 +3,10 @@
   "documentTitle": "Inbox",
   "signedOut": "Log in to see the Inbox.",
   "logIn": "Log in",
-  "loadFailed": "The Inbox couldn't load. Try again in a moment.",
+  "loadFailed": "Couldn’t load the Inbox. Try again.",
   "listLabel": "Inbox list",
   "markAllRead": "Mark everything as read",
-  "markFailed": "The notes couldn't be marked as read. Try again.",
+  "markFailed": "Couldn’t mark as read. Try again.",
   "showOlder": "Show older notes",
   "filters": {
     "label": "Show",
@@ -42,10 +42,10 @@
     "accepted": "Accepted",
     "inMessages": "{{name}} is in Messages now",
     "declined": "Declined. {{name}} isn't told.",
-    "failed": "That didn't work. Try again in a moment."
+    "failed": "That didn’t work. Try again."
   },
   "panel": {
-    "pick": "Pick a message or a note to read it here.",
+    "pick": "Pick a message or note to read it here.",
     "back": "Back to the Inbox",
     "profile": "Profile",
     "chatLabel": "Chat with {{name}}",
@@ -56,11 +56,11 @@
     "openIn": "Open in chapter {{number}}",
     "openNote": "Open in the chapter",
     "replyLabel": "Reply to {{name}}",
-    "replyHint": "The reply goes into the chapter's notes, not into Messages.",
+    "replyHint": "Replies go to the chapter’s notes, not Messages.",
     "reply": "Reply",
     "missing": "Write a reply first.",
     "sent": "Reply posted in the chapter's notes.",
-    "failed": "The reply couldn't be posted. Try again in a moment."
+    "failed": "Couldn’t post the reply. Try again."
   },
   "decision": {
     "titles": {
@@ -82,7 +82,7 @@
     "decidedBy": "Decided by",
     "byPerson": "A person on the team, {{date}}",
     "wrong": "Think it's wrong?",
-    "howToAsk": "Ask within 6 months. A different moderator looks again.",
+    "howToAsk": "Ask within 6 months. Another moderator looks again.",
     "ask": "Ask for another look",
     "history": "Reports and decisions",
     "notFound": "The details of this decision are in",
@@ -93,9 +93,9 @@
     "title": "New chat",
     "close": "Close",
     "to": "To",
-    "toHint": "People you follow who can get a message from you. Type to narrow the list.",
+    "toHint": "People you follow who can get a message. Type to filter.",
     "peopleFound": "People found",
-    "nobodyFound": "Nobody with that name among the people you follow.",
+    "nobodyFound": "Nobody by that name among people you follow.",
     "pickSomeone": "Pick who the message is for.",
     "writeSomething": "Write a message first.",
     "cancel": "Cancel"
@@ -107,14 +107,14 @@
     "messages": "Messages",
     "emails": "Emails",
     "emailsTipLabel": "About emails that always go out",
-    "emailsTip": "Decisions about posts, and account, safety and legal emails, always go out. No marketing emails under 18.",
+    "emailsTip": "Post decisions and account, safety and legal emails always go out. No marketing emails under 18.",
     "newMessages": "New messages",
     "byEmail": "By email",
     "off": "Off",
     "emailFor": "Email for {{label}}",
     "everyOther": "Quiet hours and every other email:",
     "notificationsLink": "Settings › Notifications",
-    "loadFailed": "The settings couldn't load. Try again in a moment.",
+    "loadFailed": "Couldn’t load settings. Try again.",
     "saveFailed": "That couldn't be saved. Try again."
   }
 }

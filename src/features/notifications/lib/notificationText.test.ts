@@ -181,7 +181,7 @@ describe('notificationText', () => {
     const text = notificationText(englishT(), decision, null);
     expect(text.who).toBe('Moderation team:');
     expect(text.what).toBe(
-      'a moderator checked a report about your comment and took no action, so nothing changes.',
+      'a moderator checked a report about your comment and took no action.',
     );
     expect(text.href).toBe('/s/salt-mine-choir/abc123');
   });
@@ -216,7 +216,7 @@ describe('notificationText', () => {
       isRequired: true,
     };
     expect(notificationText(englishT(), decision, null).what).toBe(
-      'a moderator paused your account for a while.',
+      'a moderator paused the account for a while.',
     );
   });
 
@@ -233,7 +233,7 @@ describe('notificationText', () => {
       reportReference: 'R-000042',
     };
     const text = notificationText(englishT(), outcome, null);
-    expect(text.what).toBe('we checked your report R-000042 and took action.');
+    expect(text.what).toBe('we checked report R-000042 and took action.');
     expect(text.href).toBe('/my-reports');
   });
 
@@ -303,7 +303,7 @@ describe('notificationText', () => {
     };
     const text = notificationText(englishT(), approvedRow, null);
     expect(`${text.who} ${text.what}`).toBe(
-      `${brand.productName}: you’re in Fantasy writers’ circle. You can now post there.`,
+      `${brand.productName}: you’re in Fantasy writers’ circle. Post there now.`,
     );
     expect(text.href).toBe('/spaces/fantasy-writers-circle');
   });
@@ -418,7 +418,7 @@ describe('notificationText', () => {
     const text = notificationText(englishT(), changeRow, null);
     expect(text.who).toBe('Moderation team:');
     expect(text.what).toBe(
-      'we changed the category, the tags and the comments setting of your story “The Salt Mine Choir”.',
+      'we changed the category, the tags and the comments setting of “The Salt Mine Choir”.',
     );
     expect(text.quote).toBe('This is a short story, not a poem.');
     expect(text.href).toBe('/write/s/salt-mine-choir/settings');
@@ -458,7 +458,7 @@ describe('notificationText', () => {
       },
     };
     expect(notificationText(englishT(), putBackRow, null).what).toBe(
-      'we put back the passage we removed from chapter 15 of “The Salt Mine Choir”.',
+      'we restored the passage removed from chapter 15 of “The Salt Mine Choir”.',
     );
   });
 
@@ -473,10 +473,10 @@ describe('notificationText', () => {
       staffChange: { fields: [field], visibility: null, reasonCode: 'other', reasonText: 'Fine.' },
     });
     expect(notificationText(englishT(), shownAgain('title'), null).what).toBe(
-      'readers can see the title of your story “The Salt Mine Choir” again.',
+      'readers can see the title of “The Salt Mine Choir” again.',
     );
     expect(notificationText(englishT(), shownAgain('cover'), null).what).toBe(
-      'readers can see the cover of your story “The Salt Mine Choir” again.',
+      'readers can see the cover of “The Salt Mine Choir” again.',
     );
   });
 
@@ -725,7 +725,7 @@ describe('notificationText', () => {
     };
     const text = notificationText(englishT(), featuredRow, 'corbu');
     expect(text.who).toBe(`${brand.productName}:`);
-    expect(text.what).toBe('your story “The Salt Mine Choir” is in Featured this week on Read.');
+    expect(text.what).toBe('“The Salt Mine Choir” is in Featured this week on Read.');
     expect(text.actionLabel).toBe('Open the story');
     expect(text.href).toBe('/s/the-salt-mine-choir');
   });
@@ -777,7 +777,7 @@ describe('notificationText', () => {
     const agreed = notificationText(englishT(), spotlightRow, 'ana');
     expect(agreed.who).toBe(`${brand.productName}:`);
     expect(agreed.what).toBe(
-      'your parent or guardian agreed that we may suggest you and your stories to other readers.',
+      'a parent or guardian agreed we may suggest you and your stories to readers.',
     );
     expect(agreed.href).toBe('/settings#privacy');
     const withdrawn = notificationText(
@@ -785,7 +785,7 @@ describe('notificationText', () => {
       { ...spotlightRow, kind: 'spotlight_consent_withdrawn' },
       'ana',
     );
-    expect(withdrawn.what).toContain('we no longer suggest you');
+    expect(withdrawn.what).toContain('we stopped suggesting you');
     expect(withdrawn.actionLabel).toBe('See privacy settings');
   });
 });
