@@ -14,7 +14,6 @@
  */
 import { Link, useParams } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 
@@ -234,7 +233,6 @@ export function StaffSupportTicketPage() {
   return (
     <PageContainer className="flex flex-col gap-6 pt-12 pb-6">
       <title>{t('staff.documentTitle')}</title>
-      <Eyebrow>{t('staff.eyebrow')}</Eyebrow>
       <TicketBody state={state} />
       <Link to="/staff/support" className="w-fit type-body font-semibold text-link underline">
         {t('staff.back')}

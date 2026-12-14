@@ -10,7 +10,6 @@
  */
 import { Link } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 
@@ -59,7 +58,6 @@ export function StaffSponsorsPage() {
     <PageContainer className="flex flex-col gap-8 pt-12 pb-8">
       <title>{t('documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
-        <Eyebrow>{t('eyebrow')}</Eyebrow>
         <h1 className="m-0 type-title text-ink-heading">{t('heading')}</h1>
         <p className="m-0 text-ink-muted">{t('intro')}</p>
       </div>

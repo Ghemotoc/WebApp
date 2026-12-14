@@ -15,7 +15,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { useMyStaffAccess } from '@/features/staff/hooks/useMyStaffAccess';
@@ -106,7 +105,6 @@ function SettingsHeader() {
   return (
     <div className="flex max-w-[720px] flex-col gap-2">
       <title>{t('documentTitle')}</title>
-      <Eyebrow>{t('eyebrow')}</Eyebrow>
       <h1 className="m-0 font-heading type-title font-bold text-ink-heading">{t('heading')}</h1>
       <p className="m-0 text-ink-muted">{t('intro')}</p>
       <Link

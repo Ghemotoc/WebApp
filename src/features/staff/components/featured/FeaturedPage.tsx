@@ -19,7 +19,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ChoiceChips } from '@/components/ui/ChoiceChips';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { Select } from '@/components/ui/Select';
@@ -156,7 +155,6 @@ export function FeaturedPage() {
   return (
     <PageContainer className="flex flex-col gap-6 py-12">
       <header className="flex flex-col gap-2">
-        <Eyebrow>{t('nav.stories')}</Eyebrow>
         <h1 className="m-0 type-title text-ink-heading">{t('featured.heading')}</h1>
         <p className="m-0 max-w-[720px] text-ink-muted">{t('featured.intro')}</p>
       </header>

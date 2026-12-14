@@ -14,7 +14,6 @@
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { InfoPill } from '@/components/ui/InfoPill';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
@@ -123,7 +122,6 @@ export function StaffStoriesPage() {
     <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('stories.documentTitle')}</title>
       <div className="flex max-w-[760px] flex-col gap-2">
-        <Eyebrow>{t('stories.eyebrow')}</Eyebrow>
         <h1 className="m-0 type-title text-ink-heading">{t('stories.heading')}</h1>
         <p className="m-0 text-ink-muted">{t('stories.intro')}</p>
         <div className="flex flex-wrap gap-2">

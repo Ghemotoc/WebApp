@@ -12,7 +12,6 @@
 import { Link, useParams } from 'react-router';
 
 import { ChevronLeftIcon } from '@/components/icons/ChevronLeftIcon';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 
@@ -61,7 +60,6 @@ export function ContestEditorPage() {
         {t('staff.editor.back')}
       </Link>
       <div className="flex max-w-[720px] flex-col gap-2">
-        <Eyebrow>{t('staff.eyebrow')}</Eyebrow>
         <h1 className="m-0 type-title text-ink-heading">
           {name === '' ? t('staff.unnamed') : name}
         </h1>

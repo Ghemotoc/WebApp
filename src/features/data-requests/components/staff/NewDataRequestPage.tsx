@@ -9,7 +9,6 @@
  */
 import { Link } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { PageContainer } from '@/components/ui/PageContainer';
 
 import { useDataRequestsTranslation } from '../../registerDataRequestsTranslations';
@@ -30,7 +29,6 @@ export function NewDataRequestPage() {
         {t('new.back')}
       </Link>
       <div className="flex max-w-[720px] flex-col gap-2">
-        <Eyebrow>{t('staff.eyebrow')}</Eyebrow>
         <h1 className="m-0 type-title text-ink-heading">{t('new.heading')}</h1>
         <p className="m-0 text-ink-muted">{t('new.intro')}</p>
       </div>

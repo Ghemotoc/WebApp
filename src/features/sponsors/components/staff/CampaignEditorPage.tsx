@@ -11,7 +11,6 @@
  */
 import { Link, useNavigate, useParams } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 
@@ -116,7 +115,6 @@ export function CampaignEditorPage() {
         {t('editor.back')}
       </Link>
       <div className="flex max-w-[720px] flex-col gap-2">
-        <Eyebrow>{t('eyebrow')}</Eyebrow>
         <h1 className="m-0 type-title text-ink-heading">
           {campaignId === 'new' ? t('editor.newHeading') : t('editor.heading')}
         </h1>
