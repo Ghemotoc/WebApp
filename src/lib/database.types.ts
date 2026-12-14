@@ -21037,10 +21037,7 @@ export type Database = {
         Args: { list_kind: string; target_story_id: string };
         Returns: Json;
       };
-      story_list_search_head: {
-        Args: { list_key: string; list_kind: string };
-        Returns: Json;
-      };
+      story_list_search_head: { Args: { list_key: string; list_kind: string }; Returns: Json };
       story_listing_allows: {
         Args: {
           list_kind: string;
