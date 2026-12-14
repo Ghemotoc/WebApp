@@ -189,7 +189,7 @@
   "failures": {
     "not_allowed": "You can’t do this. Only moderation staff can, and safeguarding cases need the safeguarding permission.",
     "refused": "The database refused it: the note may be empty, the case may already be decided, or the story may already be restricted, hidden or removed.",
-    "unreachable": "We couldn’t reach our server. Check your connection and try again.",
+    "unreachable": "Couldn’t reach our server. Try again.",
     "not_built": "This isn’t built yet."
   },
   "reason": {
@@ -298,7 +298,7 @@
     "failures": {
       "not_allowed": "Only staff on call for removal orders can use Emergency disable.",
       "refused": "The database refused it: the case may already be decided, or the note is empty.",
-      "unreachable": "We couldn’t reach our server. Try again now: the one-hour clock is running.",
+      "unreachable": "Couldn’t reach our server. Try again now: the one-hour clock is running.",
       "not_built": "This isn’t built yet."
     }
   },
@@ -379,7 +379,7 @@
     "failures": {
       "not_allowed": "Only owners and admins can change the rota.",
       "refused": "The database refused it: the person may not have the on-call permission, or the shift overlaps another.",
-      "unreachable": "We couldn’t reach our server. Check your connection and try again.",
+      "unreachable": "Couldn’t reach our server. Try again.",
       "not_built": "This isn’t built yet."
     }
   },
@@ -404,7 +404,7 @@
     "show": "Show the picture",
     "hide": "Blur the picture",
     "matchHidden": "This picture matched known child sexual abuse material. It is never shown, and its file has been deleted. Follow the safeguarding steps; the evidence is kept in the safeguarding section.",
-    "unreadable": "We couldn’t open the picture. Try again in a moment.",
+    "unreadable": "Couldn’t open the picture. Try again in a moment.",
     "kind": "Kind",
     "kinds": {
       "cover": "Story cover",
@@ -513,7 +513,7 @@
     "listLabel": "Messages, oldest first",
     "reported": "Reported",
     "gone": "These messages have been deleted since the report.",
-    "loadFailed": "We couldn’t load the messages. Try again in a moment.",
+    "loadFailed": "Couldn’t load the messages. Try again in a moment.",
     "loggedHint": "Private messages are shown only in a case about one, and every time you open them it’s written in the audit log.",
     "decisionHint": "Removing the item takes away the reported message only; the chat and the other messages stay."
   },
@@ -626,7 +626,7 @@
     "handleMissing": "Write the other account’s username.",
     "reasonLabel": "Why do you think it is the same person? (required)",
     "linkConfirm": "Link account",
-    "refused": "We couldn’t change the link: check the username exists, isn’t this case’s own account and isn’t already linked, and that you wrote a reason.",
+    "refused": "Couldn’t change the link: check the username exists, isn’t this case’s own account and isn’t already linked, and that you wrote a reason.",
     "automaticReason": "Signed up from the same scrambled IP address as this account, banned in the last 30 days."
   },
   "panel": {

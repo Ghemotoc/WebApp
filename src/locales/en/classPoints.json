@@ -6,7 +6,7 @@
     "teacherTitle": "Class points are on",
     "teacherBody": "Pupils give points to classmates’ chapters. Only the teacher sees the totals.",
     "openTable": "Open class points",
-    "loadFailed": "We couldn’t load class points. Check the connection and try again.",
+    "loadFailed": "Couldn’t load class points. Try again.",
     "intro": "Give 1 to {{cap}} points at the end of a classmate’s chapter you liked. The writer sees the points and any note, never who gave them.",
     "meterLabel": "Points given this week",
     "meterText_one": "{{given}} of {{count}} point given this week",
@@ -133,7 +133,7 @@
     "not_class": "Only a class has class points.",
     "archived": "This class is archived.",
     "not_allowed": "Only the teacher changes this.",
-    "unreachable": "We couldn’t save that. Check the connection and try again.",
+    "unreachable": "Couldn’t save that. Try again.",
     "reason": "Pick why the points look odd."
   },
   "reply": {
@@ -177,7 +177,7 @@
     "reportSend": "Send report",
     "reportCancel": "Cancel",
     "reportSent": "Sent. The moderation team looks at these points.",
-    "loadFailed": "We couldn’t load the table. Check the connection and try again."
+    "loadFailed": "Couldn’t load the table. Try again."
   },
   "staff": {
     "title": "Class points",
@@ -216,7 +216,7 @@
       "reason_empty": "Say why.",
       "reason_too_long": "At most 500 characters.",
       "missing": "That is no longer there. Load the page again.",
-      "unreachable": "We couldn’t do that. Check the connection and try again."
+      "unreachable": "Couldn’t do that. Try again."
     }
   },
   "week": {

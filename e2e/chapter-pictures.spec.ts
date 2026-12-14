@@ -176,9 +176,7 @@ test.describe('pictures in chapters (S1-E3-09)', () => {
     await dialog.getByRole('button', { name: 'Add the picture' }).click();
     await expect(dialog.getByText('Choose a picture.')).toBeVisible();
     await expect(dialog.getByText('Write alt text for the picture.')).toBeVisible();
-    await expect(
-      dialog.getByText('Any picture, as long as it doesn’t show a real person.'),
-    ).toBeVisible();
+    await expect(dialog.getByText('Any picture without a real person in it.')).toBeVisible();
     // The one tooltip lists what is accepted: open on focus, close with Escape (DoD tooltip rule).
     const infoButton = dialog.getByRole('button', { name: 'Which pictures are allowed' });
     await infoButton.focus();
@@ -271,7 +269,7 @@ test.describe('pictures in chapters (S1-E3-09)', () => {
     await figure
       .getByLabel('New picture')
       .setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('x') });
-    await expect(figure.getByText('That file isn’t a JPEG, PNG or WebP picture.')).toBeVisible();
+    await expect(figure.getByText('Use a JPEG, PNG or WebP picture.')).toBeVisible();
 
     // Cancel closes the field and gives the focus back to the button.
     await figure.getByRole('button', { name: 'Cancel' }).click();

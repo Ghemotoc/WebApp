@@ -66,7 +66,7 @@
     "not_allowed": "Only the owner and admins can edit the website.",
     "invalid": "This can’t be saved like this.",
     "not_found": "That version no longer exists. Reload the page.",
-    "unreachable": "We couldn’t reach the database. Check your connection and try again.",
+    "unreachable": "Couldn’t reach the database. Try again.",
     "bad_address": "Use lower-case letters, numbers and hyphens only, up to 60.",
     "unknown_kind": "This kind of content doesn’t exist.",
     "unknown_market": "That market doesn’t exist.",
@@ -328,7 +328,7 @@
       "not_allowed": "Only the owner and admins can change the backgrounds.",
       "no_list": "There is no approved tag with that name. Check the spelling.",
       "no_market": "That market doesn’t exist any more. Reload the page.",
-      "unreachable": "We couldn’t reach the database. Check your connection and try again."
+      "unreachable": "Couldn’t reach the database. Try again."
     },
     "plainDefault": "Default: plain heading"
   },
@@ -353,7 +353,7 @@
       "no_list": "There is no genre or approved tag with that name. Check the spelling.",
       "no_language": "That language isn’t on the list any more. Reload the page.",
       "too_long": "The line is longer than 200 characters. Shorten it and save again.",
-      "unreachable": "We couldn’t reach the database. Check your connection and try again."
+      "unreachable": "Couldn’t reach the database. Try again."
     }
   },
   "search": {
@@ -398,7 +398,7 @@
     },
     "failures": {
       "not_allowed": "Only staff with the website area can see this.",
-      "unreachable": "We couldn’t reach the database. Check your connection and try again."
+      "unreachable": "Couldn’t reach the database. Try again."
     }
   },
   "joinPrompt": {

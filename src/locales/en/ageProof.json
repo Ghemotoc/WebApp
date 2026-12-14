@@ -11,7 +11,7 @@
     "nextTitle": "Next: one document",
     "nextText": "A person checks it, usually within 2 working days.",
     "send": "Send proof",
-    "readOnly": "Until then, read but don’t post. We never close the account for this.",
+    "readOnly": "Read-only until then. The account never closes for this.",
     "refusedTitle": "Not confirmed",
     "sendAnother": "Send another document"
   },
@@ -22,12 +22,12 @@
     "lead": "A person checks one document, then we delete it.",
     "guardianTitle1": "Ask a parent",
     "guardianTitle2": "or guardian.",
-    "guardianLead": "They send their ID and the birth certificate. We delete both after the check.",
+    "guardianLead": "They send their ID and the birth certificate. Both are deleted after the check.",
     "heading": "Send proof of age",
     "intro": "One photo or scan showing the date of birth.",
     "notNeeded": "No proof of age is needed now.",
     "backToCheck": "Age check",
-    "loadFailed": "The page couldn’t load. Try again in a moment."
+    "loadFailed": "Page didn’t load. Try again shortly."
   },
   "whose": {
     "legend": "Whose ID",
@@ -50,7 +50,7 @@
     "whole": "Show the whole document, nothing covered.",
     "wholeBoth": "Show both whole documents, nothing covered.",
     "deleted": "Deleted after the check",
-    "deletedTip": "We use it only for this check (GDPR). A person looks at it, and we delete it once they decide, within 30 days. We keep only the result, its date and the method.",
+    "deletedTip": "Used only for this check (GDPR) and deleted at the decision, within 30 days. Only the result, date and method stay.",
     "deletedTipButton": "What happens to the file"
   },
   "own": {
@@ -63,7 +63,7 @@
     "no_file": "Choose a file.",
     "unknown_kind": "Pick the kind of document.",
     "not_available": "Proof of age isn’t needed now.",
-    "unavailable": "It didn’t send. Try again in a moment."
+    "unavailable": "Not sent. Try again shortly."
   },
   "guardianLink": {
     "intro": "We email them a private link. No account needed.",
@@ -75,14 +75,14 @@
     "sentText": "The link works for 14 days.",
     "sendAgain": "Send again",
     "changeEmail": "Change email",
-    "declined": "The person at {{email}} chose “Not for me”. Send the link to someone else, or send a document.",
+    "declined": "{{email}} chose “Not for me”. Send the link to someone else, or send a document.",
     "failures": {
       "signed_out": "Log in again, then send the link.",
       "invalid": "Check the email.",
-      "own_email": "That’s the email of this account. Use the parent’s or guardian’s.",
+      "own_email": "That’s this account’s email. Use the parent’s or guardian’s.",
       "not_available": "Proof of age isn’t needed now.",
       "too_soon": "Wait a minute before sending again.",
-      "unavailable": "It didn’t send. Try again in a moment."
+      "unavailable": "Not sent. Try again shortly."
     }
   },
   "languages": {
@@ -96,9 +96,9 @@
     "lead": "Keep reading while we check.",
     "heading": "Sent",
     "receivedTitle": "Proof received",
-    "receivedText": "We usually check within 2 working days and reply in the Inbox and by email.",
+    "receivedText": "Checked within about 2 working days; the answer comes to the Inbox and email.",
     "fileTitle": "The file",
-    "fileText": "Only the team sees it. We delete it after the check, by {{date}} at the latest.",
+    "fileText": "Only the team sees it. Deleted after the check, by {{date}} at the latest.",
     "keepReading": "Keep reading",
     "sendAnother": "Send another document"
   },
@@ -106,7 +106,7 @@
     "documentTitle": "Proof of age",
     "title1": "A quick",
     "title2": "check.",
-    "lead": "{{name}} needs help with an age check on {{productName}}, where people read and write stories.",
+    "lead": "{{name}} needs help with an age check on {{productName}}, a site for reading and writing stories.",
     "whyTitle": "Why this email",
     "whyText": "{{name}} has no ID, so a parent or guardian helps.",
     "deletedTitle": "Deleted after",
@@ -121,16 +121,16 @@
     "sending": "Sending…",
     "notForMe": "Not for me",
     "doneHeading": "Sent",
-    "doneText": "A person on the team checks both files, usually within 2 working days. {{name}} gets the answer in the Inbox and by email.",
+    "doneText": "A team member checks both files, usually within 2 working days. {{name}} hears back in the Inbox and by email.",
     "declinedHeading": "Thank you",
-    "declinedText": "The link no longer works. We told the team.",
+    "declinedText": "The link no longer works. The team knows.",
     "usedHeading": "Already sent",
-    "usedText": "The files arrived. A person on the team checks them.",
+    "usedText": "Files received. A team member is checking them.",
     "expiredHeading": "The link ran out",
-    "expiredText": "It worked for 14 days. {{name}} can send a new one.",
+    "expiredText": "It lasted 14 days. {{name}} can send a new one.",
     "goneHeading": "This link doesn’t work",
-    "goneText": "It was replaced or the account no longer exists.",
-    "loadFailed": "The page couldn’t load. Try again in a moment.",
-    "noToken": "This page needs the whole link from the email."
+    "goneText": "Replaced, or the account is gone.",
+    "loadFailed": "Page didn’t load. Try again shortly.",
+    "noToken": "Open the full link from the email."
   }
 }

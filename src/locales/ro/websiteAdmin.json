@@ -66,7 +66,7 @@
     "not_allowed": "Doar proprietarul și administratorii pot edita site-ul.",
     "invalid": "Nu se poate salva așa.",
     "not_found": "Versiunea nu mai există. Reîncarcă pagina.",
-    "unreachable": "Nu am putut ajunge la baza de date. Verifică conexiunea și încearcă din nou.",
+    "unreachable": "Nu am putut ajunge la baza de date. Încearcă din nou.",
     "bad_address": "Folosește doar litere mici, cifre și cratime, cel mult 60.",
     "unknown_kind": "Acest tip de conținut nu există.",
     "unknown_market": "Piața nu există.",
@@ -328,7 +328,7 @@
       "not_allowed": "Doar proprietarul și administratorii pot schimba fundalurile.",
       "no_list": "Nu există o etichetă aprobată cu acest nume. Verifică ortografia.",
       "no_market": "Piața aceasta nu mai există. Reîncarcă pagina.",
-      "unreachable": "Nu am putut ajunge la baza de date. Verifică conexiunea și încearcă din nou."
+      "unreachable": "Nu am putut ajunge la baza de date. Încearcă din nou."
     },
     "plainDefault": "Implicit: titlu simplu"
   },
@@ -398,7 +398,7 @@
     },
     "failures": {
       "not_allowed": "Doar personalul cu acces la site poate vedea asta.",
-      "unreachable": "Nu am putut ajunge la baza de date. Verifică conexiunea și încearcă din nou."
+      "unreachable": "Nu am putut ajunge la baza de date. Încearcă din nou."
     }
   },
   "joinPrompt": {

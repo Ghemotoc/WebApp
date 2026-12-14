@@ -66,9 +66,7 @@ describe('FinishAccountCard', () => {
     const saveDate = openCard(dateOnly);
     fireEvent.change(screen.getByLabelText('Day'), { target: { value: '14' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
-    expect(
-      await screen.findByText('Fill in the day, the month and the year of birth.'),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('Fill in day, month and year of birth.')).toBeInTheDocument();
     expect(saveDate).not.toHaveBeenCalled();
   });
 

@@ -6,7 +6,7 @@
     "teacherTitle": "Punctele în clasă sunt pornite",
     "teacherBody": "Elevii dau puncte capitolelor colegilor. Doar profesorul vede totalurile.",
     "openTable": "Deschide punctele clasei",
-    "loadFailed": "Nu am putut încărca punctele clasei. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca punctele clasei. Încearcă din nou.",
     "intro": "Dă între 1 și {{cap}} puncte la finalul capitolului unui coleg care ți-a plăcut. Autorul vede punctele și nota, niciodată cine le-a dat.",
     "meterLabel": "Puncte date săptămâna aceasta",
     "meterText_one": "{{given}} din {{count}} punct dat săptămâna aceasta",
@@ -133,7 +133,7 @@
     "not_class": "Doar o clasă are puncte în clasă.",
     "archived": "Clasa este arhivată.",
     "not_allowed": "Doar profesorul schimbă asta.",
-    "unreachable": "Nu am putut salva. Verifică conexiunea și încearcă din nou.",
+    "unreachable": "Nu am putut salva. Încearcă din nou.",
     "reason": "Alege de ce par ciudate punctele."
   },
   "reply": {
@@ -177,7 +177,7 @@
     "reportSend": "Trimite raportul",
     "reportCancel": "Renunță",
     "reportSent": "Trimis. Echipa de moderare se uită la punctele acestea.",
-    "loadFailed": "Nu am putut încărca tabelul. Verifică conexiunea și încearcă din nou."
+    "loadFailed": "Nu am putut încărca tabelul. Încearcă din nou."
   },
   "staff": {
     "title": "Puncte în clasă",
@@ -216,7 +216,7 @@
       "reason_empty": "Spune de ce.",
       "reason_too_long": "Cel mult 500 de caractere.",
       "missing": "Nu mai există. Încarcă pagina din nou.",
-      "unreachable": "Nu am putut face asta. Verifică conexiunea și încearcă din nou."
+      "unreachable": "Nu am putut face asta. Încearcă din nou."
     }
   },
   "week": {

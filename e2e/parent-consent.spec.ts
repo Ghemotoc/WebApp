@@ -163,7 +163,7 @@ test.describe('parental consent (S1-E2-03)', () => {
     await page.getByRole('textbox', { name: 'Email' }).fill(writers.asking.email);
     await page.getByRole('button', { name: 'Send the email' }).click();
     // The writer's own email is refused, so a child can't agree for themselves.
-    await expect(page.getByText('That’s your own email.', { exact: false })).toBeVisible();
+    await expect(page.getByText('That’s your email.', { exact: false })).toBeVisible();
     await page.getByRole('textbox', { name: 'Email' }).fill(parentEmail);
     await page.getByRole('button', { name: 'Send the email' }).click();
     await expect(page.getByText('We emailed your parent or guardian')).toBeVisible();
@@ -180,7 +180,7 @@ test.describe('parental consent (S1-E2-03)', () => {
     // A yes needs the guardian box.
     await page.getByRole('button', { name: 'I agree' }).click();
     await expect(
-      page.getByText('Tick that you’re the parent or legal guardian first.'),
+      page.getByText('First tick that you’re the parent or legal guardian.'),
     ).toBeVisible();
     await page
       .getByRole('checkbox', { name: 'I’m this child’s parent or legal guardian.' })
@@ -220,7 +220,9 @@ test.describe('parental consent (S1-E2-03)', () => {
     ).trim();
     const page = await openAsParent(browser, `/parent-consent/answer#${refusedToken}`);
     await page.getByRole('button', { name: 'I don’t agree' }).click();
-    await expect(page.getByText('We won’t activate this account', { exact: false })).toBeVisible();
+    await expect(
+      page.getByText('The account and its data are deleted', { exact: false }),
+    ).toBeVisible();
     expect(
       runSql(`select deleted_at is not null from public.profiles where id = '${userId}';`).trim(),
     ).toBe('t');

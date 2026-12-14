@@ -76,14 +76,12 @@ test.describe('usernames and pen names (S1-E2-04)', () => {
     // username" notice is labelled with the word too, so ask for the text box by role.
     const username = page.getByRole('textbox', { name: 'Username' });
     await username.fill('\u0430dmin');
-    await expect(
-      page.getByText('This username looks like a staff name. Try another one.'),
-    ).toBeVisible();
+    await expect(page.getByText('Looks like a staff name. Try another.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Ask a moderator to check it' })).toBeVisible();
 
     // A look-alike of someone else's name is taken; spaces are refused at once.
     await username.fill('TEEN_I7');
-    await expect(page.getByText(/Someone already has this username/)).toBeVisible();
+    await expect(page.getByText(/Username taken/)).toBeVisible();
     await username.fill('ms teacher');
     await expect(page.getByText(/A username can’t have spaces/)).toBeVisible();
 

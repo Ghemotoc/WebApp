@@ -70,7 +70,7 @@
     "create": "Create and write chapter one",
     "creating": "Creating…",
     "notActive": "Your account can’t create stories yet. Confirm your email and choose a username, or wait until it opens to your age group.",
-    "createFailed": "We couldn’t save your story. Check your connection and try again.",
+    "createFailed": "Couldn’t save your story. Try again.",
     "tagWaiting": "(waiting for approval)",
     "suggestedTags": "Suggested tags",
     "addSuggestedTag": "Add the tag {{tag}}",
@@ -264,7 +264,7 @@
       "automaticNote": "An automatic cover always has a label. You can change its title font.",
       "saveCoverFirst": "Save the cover first, then pick its look.",
       "saved": "Look saved.",
-      "failed": "We couldn’t save the look. Try again.",
+      "failed": "Couldn’t save the look. Try again.",
       "doesNotFit": "That look doesn’t fit this cover. Save the cover first.",
       "needsForAutomatic": "Big title and Initial need a background picked below; Picture and Custom need an uploaded picture.",
       "needsForDrawn": "Picture and Custom need an uploaded picture.",
@@ -286,7 +286,7 @@
     "tagTooLong": "A tag can have at most 40 characters.",
     "tooManyTags": "A story can have at most 10 tags.",
     "duplicateTag": "Two of these tags are the same once we ignore capitals and diacritics.",
-    "loadFailed": "We couldn’t load this page. Check your connection and try again.",
+    "loadFailed": "Couldn’t load this page. Try again.",
     "storyIdInvalid": "The story could not be given an ID. Reload the page and try again.",
     "ratingRequired": "Pick a rating.",
     "aiRequired": "Say whether you used AI.",
@@ -399,7 +399,7 @@
     "save": "Save changes",
     "saving": "Saving…",
     "saved": "Saved.",
-    "saveFailed": "We couldn’t save the changes. Check your connection and try again.",
+    "saveFailed": "Couldn’t save the changes. Try again.",
     "notFound": "We can’t find this story on this account.",
     "intro": "{{title}}. Readers see the changes as soon as you save.",
     "unsaved": "You have unsaved changes.",
@@ -417,8 +417,8 @@
     "typeTitle": "Type the title to delete it",
     "titleMismatch": "The title doesn’t match yet. Type it as it is in the line above.",
     "confirm": "Delete the story",
-    "failed": "The story wasn’t deleted. Check the connection and try again.",
-    "undoFailed": "The story wasn’t brought back. Check the connection and try again.",
+    "failed": "The story wasn’t deleted. Try again.",
+    "undoFailed": "The story wasn’t brought back. Try again.",
     "dialogBody": "The story is hidden at once and waits 30 days in Recently deleted, with Undo. After that it is deleted for good.",
     "goesPublished_one": "{{count}} published chapter",
     "goesPublished_few": "{{count}} published chapters",
@@ -524,7 +524,7 @@
   "dashboard": {
     "fewerThanFive": "fewer than 5",
     "fewerShort": "< 5",
-    "loadFailed": "We couldn’t load your numbers. Refresh the page to try again.",
+    "loadFailed": "Couldn’t load your numbers. Refresh the page to try again.",
     "totals": {
       "heading": "How readers respond",
       "periodLabel": "Time period",
@@ -631,7 +631,7 @@
     "everyStory": "Every story",
     "listLabel": "Comments",
     "showOlder": "Show older",
-    "loadFailed": "The comments couldn’t load. Check your connection and try again."
+    "loadFailed": "The comments couldn’t load. Try again."
   },
   "whereItShows": {
     "heading": "Where it shows",
@@ -694,7 +694,7 @@
     "caption": "{{title}}, chapter {{number}} · loved by {{count}}",
     "captionFew": "{{title}}, chapter {{number}} · loved by fewer than 5",
     "empty": "No loved lines yet. A line shows here once readers share it or write a note on it.",
-    "loadFailed": "We couldn’t load these lines. Refresh the page to try again.",
+    "loadFailed": "Couldn’t load these lines. Refresh the page to try again.",
     "quote": "“{{text}}”"
   },
   "settingsNav": {

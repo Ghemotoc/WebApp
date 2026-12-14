@@ -127,7 +127,7 @@ test.describe('possible returning users (ADMIN-2f2)', () => {
     await page.goto(`/join/${workingInvite}`);
     await fillSignUp(page, address);
     await page.getByRole('button', { name: 'Join free' }).click();
-    await expect(page.getByRole('status').getByText(/We sent a link to/)).toBeVisible();
+    await expect(page.getByRole('status').getByText(/Link sent to/)).toBeVisible();
 
     // Step 2: never a block; only the scrambled values are kept, never the address.
     const newUser = `(select id from auth.users where email = '${address}')`;

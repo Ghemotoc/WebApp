@@ -91,7 +91,7 @@ async function signUpAndConfirm(page: Page) {
   await page.getByLabel('Password', { exact: true }).fill(password);
   await fillBirthDate(page, '1990-03-14');
   await page.getByRole('button', { name: 'Join free' }).click();
-  await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
+  await expect(page.getByRole('status').getByText(/Link sent/)).toBeVisible();
   await page.goto(appPathFromEmail((await waitForEmail(oldAddress)).HTML));
   await expect(page.getByRole('heading', { name: 'Email confirmed' })).toBeVisible();
 }
@@ -134,7 +134,7 @@ test.describe('email address in Settings (S1-E2-05)', () => {
     await expect(panel.getByText('That’s already the address on this account.')).toBeVisible();
     await panel.getByLabel('New email address').fill(newAddress);
     await panel.getByRole('button', { name: 'Change email' }).click();
-    await expect(panel.getByText(/Check both inboxes/)).toBeVisible();
+    await expect(panel.getByText(/Codes sent to/)).toBeVisible();
     await expect(
       panel.getByText(`Waiting to change to ${newAddress}`, { exact: false }),
     ).toBeVisible();
@@ -154,7 +154,7 @@ test.describe('email address in Settings (S1-E2-05)', () => {
     await panel.getByLabel('Code from the new address').fill(wrongCode(newCode));
     await panel.getByRole('button', { name: 'Confirm the change' }).click();
     await expect(panel.getByText('This code is right.')).toBeVisible();
-    await expect(panel.getByText(/This code is wrong or has expired/)).toBeVisible();
+    await expect(panel.getByText(/Wrong or expired code/)).toBeVisible();
     expect(runSql(`select count(*) from auth.users where email = '${oldAddress}'`)).toBe('1');
 
     // The right second code makes the change.

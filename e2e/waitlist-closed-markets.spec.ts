@@ -106,9 +106,7 @@ test.describe('sign-ups from a country outside the markets (MARKETS-2b; every co
     // The ordinary form shows: no "not open" page and no "not open in your country" line.
     await expect(page).toHaveURL(/\/sign-up$/);
     await expect(page.getByRole('heading', { name: 'Join the waiting list' })).toBeVisible();
-    await expect(
-      page.getByText('We’re not open in your country yet.', { exact: false }),
-    ).toHaveCount(0);
+    await expect(page.getByText('Not open in this country yet', { exact: false })).toHaveCount(0);
 
     await page.getByLabel('Email', { exact: true }).fill(email);
     await page.getByRole('textbox', { name: 'Username' }).fill(`joins.${stamp}`);

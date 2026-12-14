@@ -121,7 +121,7 @@ test.describe('"No thanks" and what a parent agreed to (IDEAS-2c2)', () => {
     const page = await openAs(browser, 'kid_14_ok', '/settings#parent-consent');
     const section = page.getByRole('region', { name: 'What your parent or guardian agreed to' });
     await expect(section.getByText(/Your parent or guardian agreed on/)).toBeVisible();
-    await expect(section.getByText(/You can publish stories, comment/)).toBeVisible();
+    await expect(section.getByText(/Publish stories, comment/)).toBeVisible();
     await page.context().close();
     // Step 2: withdrawn, while consent is needed: the notice on every page says so plainly.
     setFlag('parental_consent', 'true');
@@ -131,11 +131,11 @@ test.describe('"No thanks" and what a parent agreed to (IDEAS-2c2)', () => {
     await expect(
       after.getByRole('heading', { name: 'Your parent or guardian withdrew their consent' }),
     ).toBeVisible();
-    await expect(after.getByText(/Your account is read-only from now on/)).toBeVisible();
+    await expect(after.getByText(/Read-only from now/)).toBeVisible();
     await after.getByRole('link', { name: 'What you can still do' }).click();
     const summary = after.getByRole('region', { name: 'What your parent or guardian agreed to' });
-    await expect(summary.getByText(/withdrew their consent on/)).toBeVisible();
-    await expect(summary.getByText(/report anything that worries you/)).toBeVisible();
+    await expect(summary.getByText(/withdrew consent on/)).toBeVisible();
+    await expect(summary.getByText(/report anything worrying/)).toBeVisible();
     await after.context().close();
     setFlag('parental_consent', flagsBefore.parentalConsent);
     resetState();

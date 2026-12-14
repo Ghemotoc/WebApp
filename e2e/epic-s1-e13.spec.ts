@@ -129,12 +129,9 @@ test.describe('epic S1-E13 journeys', () => {
     const { context, page } = await openSettings(browser, 'kid_14_ok', 'privacy');
     const section = page.getByRole('region', { name: 'Privacy' });
     await expect(
-      section.getByText(
-        'You’re under 18, so every setting here started at its most private choice.',
-        {
-          exact: false,
-        },
-      ),
+      section.getByText('Under 18, so everything starts at the most private choice.', {
+        exact: false,
+      }),
     ).toBeVisible();
     await expect(section.getByRole('radio', { name: /Only people I follow/ })).toBeChecked();
     await expect(section.getByLabel('Show when I’m online')).not.toBeChecked();

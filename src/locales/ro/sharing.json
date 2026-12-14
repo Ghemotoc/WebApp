@@ -80,7 +80,7 @@
     "switchedOff": "Scriitorul a oprit cardurile cu citate pentru această poveste. Poți distribui în continuare linkul.",
     "notFound": "Acest capitol nu mai poate fi citat.",
     "rateLimited": "Ai făcut multe carduri cu citate în ultima oră. Încearcă din nou mai târziu.",
-    "failed": "Cardul nu a putut fi făcut. Verifică conexiunea și încearcă din nou.",
+    "failed": "Cardul nu a putut fi făcut. Încearcă din nou.",
     "close": "Închide"
   },
   "limit": {
@@ -110,7 +110,7 @@
     "savedImage": "Imaginea a fost salvată.",
     "fileName": "card-imagine",
     "loadFailed": "Imaginea nu s-a putut încărca pentru card. Poți copia totuși linkul.",
-    "failed": "Cardul nu a putut fi făcut. Verifică conexiunea și încearcă din nou.",
+    "failed": "Cardul nu a putut fi făcut. Încearcă din nou.",
     "close": "Închide"
   },
   "story": {

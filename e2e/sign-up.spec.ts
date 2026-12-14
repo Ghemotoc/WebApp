@@ -89,7 +89,7 @@ test('while invite_only is on, sign-up without a code explains it is by invitati
 
     await page.getByLabel('Invitation code').fill('not-a-real-code');
     await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(page.getByText(/We don’t recognise this invitation code/)).toBeVisible();
+    await expect(page.getByText(/Unknown code/)).toBeVisible();
   } finally {
     runSql(`update public.feature_flags set is_enabled = false where key = 'invite_only';`);
   }
@@ -99,11 +99,7 @@ test('an ended invitation says it is not needed, and the form still shows (OPEN-
   page,
 }) => {
   await openInEnglish(page, '/join/EXPIRED-TEST-INVITE');
-  await expect(
-    page.getByText(
-      'This invitation link no longer works, but you don’t need one: create an account below.',
-    ),
-  ).toBeVisible();
+  await expect(page.getByText('No invitation needed. Create an account below.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Join free' })).toBeVisible();
 });
 
@@ -175,7 +171,7 @@ test('a leaked password is refused (the check answers from a fixed list in tests
   await openInEnglish(page, `/join/${workingInvite}`);
   await fillSignUp(page, address, 'Password1234');
   await page.getByRole('button', { name: 'Join free' }).click();
-  await expect(page.getByText(/so someone could guess it/)).toBeVisible();
+  await expect(page.getByText(/so it’s easy to guess/)).toBeVisible();
   expect(runSql(`select count(*) from auth.users where email = '${address}'`)).toBe('0');
 });
 
@@ -184,7 +180,7 @@ test('a throwaway email address is refused in plain words (ADMIN-2f1)', async ({
   await openInEnglish(page, `/join/${workingInvite}`);
   await fillSignUp(page, address, 'a long and private passphrase');
   await page.getByRole('button', { name: 'Join free' }).click();
-  await expect(page.getByText(/hands out throwaway addresses/)).toBeVisible();
+  await expect(page.getByText(/Throwaway addresses can’t hold an account/)).toBeVisible();
   expect(runSql(`select count(*) from auth.users where email = '${address}'`)).toBe('0');
 });
 

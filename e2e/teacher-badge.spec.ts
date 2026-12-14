@@ -145,7 +145,7 @@ test.describe('the Teacher badge (S1-E2-11)', () => {
     // A personal address is refused before anything is sent (criterion 2).
     const field = section.getByRole('textbox', { name: 'School email address' });
     await field.fill('ana.pop@gmail.com');
-    await expect(section.getByText(/This looks like a personal address/).first()).toBeVisible();
+    await expect(section.getByText(/Personal address/).first()).toBeVisible();
     await field.fill(trustedAddress);
     await expect(section.getByText('Looks like a school address.')).toBeVisible();
     await section.getByRole('button', { name: 'Send link' }).click();
@@ -173,7 +173,7 @@ test.describe('the Teacher badge (S1-E2-11)', () => {
     const page = await openAs(browser, accounts.other, '/settings#teacher-badge');
     const section = page.getByRole('region', { name: 'Teacher badge' });
     await section.getByRole('textbox', { name: 'School email address' }).fill(otherAddress);
-    await expect(section.getByText('We’ll check this address belongs to a school.')).toBeVisible();
+    await expect(section.getByText('We’ll check it belongs to a school.')).toBeVisible();
     await section.getByRole('button', { name: 'Send link' }).click();
     const email = await waitForEmail(otherAddress, 15_000);
     const path = /\/teacher-check\/confirm#[A-Za-z0-9_-]+/.exec(email.Text)?.[0] ?? '';
@@ -194,7 +194,7 @@ test.describe('the Teacher badge (S1-E2-11)', () => {
 
     await page.goto('/settings#teacher-badge');
     await expect(page.getByText(/We couldn’t find this school/)).toBeVisible();
-    await expect(page.getByText('You can try again with another school address')).toBeVisible();
+    await expect(page.getByText('Try again with another school address')).toBeVisible();
   });
 
   test('a proof is opened by staff, approved, and then deleted', async ({ browser }) => {
@@ -205,7 +205,7 @@ test.describe('the Teacher badge (S1-E2-11)', () => {
       .getByLabel('Proof that you teach', { exact: true })
       .setInputFiles({ name: 'staff-card.png', mimeType: 'image/png', buffer: tinyPng });
     await section.getByRole('button', { name: 'Send proof' }).click();
-    await expect(section.getByText('Thanks, we’ve got it.', { exact: false })).toBeVisible();
+    await expect(section.getByText('Received.', { exact: false })).toBeVisible();
 
     const staff = await openAsModerator(browser);
     const card = requestCard(staff, accounts.proof);
@@ -250,7 +250,7 @@ test.describe('the Teacher badge (S1-E2-11)', () => {
     await expect(row).toHaveCount(0);
 
     const page = await openAs(browser, accounts.proof, '/settings#teacher-badge');
-    await expect(page.getByText('Your Teacher badge was removed.')).toBeVisible();
+    await expect(page.getByText('Teacher badge removed.')).toBeVisible();
     await page.goto(`/u/${accounts.proof.handle}`);
     await expect(page.getByText('Teacher', { exact: true })).toHaveCount(0);
   });

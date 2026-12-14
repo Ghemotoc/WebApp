@@ -6,7 +6,7 @@
  * What it proves:
  * - a visitor sees "New and rising writers" on Read with a new adult writer's card and a Follow
  *   link (board A04, NEWLOOK-4), and never a 14-year-old whose parent hasn't said yes;
- * - the writer turns "Suggest me and my stories to other people" off in Settings › Privacy and
+ * - the writer turns "Suggest me and my stories to others" off in Settings › Privacy and
  *   leaves the row at once;
  * - a parent opens the one-question page signed out, says yes, sees it confirmed, and can take it
  *   back from the same page (GDPR art. 7(3));
@@ -108,7 +108,7 @@ test.describe('Writers to follow and the parent’s separate yes (S1-E5-11, S1-E
 
   test('turning "Suggest me" off takes the writer out at once', async ({ browser }) => {
     const settings = await openAs(browser, 'adult_writer', '/settings#privacy');
-    const suggest = settings.getByLabel('Suggest me and my stories to other people');
+    const suggest = settings.getByLabel('Suggest me and my stories to others');
     await expect(suggest).toBeChecked();
     await suggest.uncheck();
     await expect

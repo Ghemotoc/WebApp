@@ -139,9 +139,9 @@ test.describe('comments on a chapter (S1-E6-01)', () => {
     await spoiler.getByRole('button', { name: 'Delete the comment by teacher' }).click();
     const note = writer.locator('[aria-live]').filter({ hasText: 'Comment deleted.' });
     await note.getByRole('button', { name: 'Undo' }).click();
-    await expect(
-      writer.locator('[aria-live]').filter({ hasText: 'couldn’t be undone' }),
-    ).toContainText('That couldn’t be undone. Try again from the page.');
+    await expect(writer.locator('[aria-live]').filter({ hasText: 'Couldn’t undo' })).toContainText(
+      'Couldn’t undo. Try again from the page.',
+    );
     await expect(writer.getByRole('heading', { name: '2 chapter comments' })).toBeVisible();
     await expect(writer.getByText('Marked as a spoiler.')).toHaveCount(0);
     await writer.context().close();

@@ -22,7 +22,7 @@
       "body": "Sponsors have no say over what we publish, rank or remove. Every sponsor contract says so."
     }
   },
-  "loadFailed": "We couldn’t load this part. Try again in a moment.",
+  "loadFailed": "Couldn’t load this part. Try again in a moment.",
   "campaigns": {
     "heading": "Campaigns",
     "new": "New campaign",
@@ -116,7 +116,7 @@
     "heading": "Campaign",
     "back": "Back to Sponsors",
     "intro": "It goes to the review queue when you send it. It can’t go live until someone approves the creative.",
-    "notFound": "We couldn’t find this campaign.",
+    "notFound": "Couldn’t find this campaign.",
     "noSponsors": "Add a sponsor on the Sponsors page first.",
     "basics": "The campaign",
     "sponsor": "Sponsor",

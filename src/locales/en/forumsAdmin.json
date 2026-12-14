@@ -69,6 +69,6 @@
     "not_allowed": "Only the owner and admins can change the forums.",
     "invalid": "Check the fields marked below.",
     "not_found": "That forum no longer exists. The list has been refreshed.",
-    "unreachable": "We couldn’t reach the server. Try again."
+    "unreachable": "Couldn’t reach the server. Try again."
   }
 }

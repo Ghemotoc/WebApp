@@ -12,7 +12,7 @@
     "intro": "Mesaje cu echipa de moderare. Ajung în căsuța comună a echipei, niciodată la un singur moderator, și răspunde un om.",
     "write": "Scrie moderatorilor",
     "empty": "Încă nu le-ai scris moderatorilor.",
-    "loadFailed": "Nu am putut încărca mesajele. Verifică-ți conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca mesajele. Încearcă din nou.",
     "noAccount": "Fără cont? Folosește <report>formularul public de raportare</report> sau <contact>Contactează-ne</contact>.",
     "linkedTo": "despre {{decision}}",
     "open": "Deschide",
@@ -47,7 +47,7 @@
     "replyLabel": "Răspuns",
     "send": "Trimite",
     "notFound": "Nu am găsit această conversație în contul tău.",
-    "loadFailed": "Nu am putut încărca conversația. Verifică-ți conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca conversația. Încearcă din nou.",
     "textOnly": "Doar text. Aici nu se pot trimite fișiere.",
     "reopens": "Un răspuns într-o conversație închisă o redeschide.",
     "aboutDecision": "despre decizia {{reference}}"
@@ -57,7 +57,7 @@
     "too_many": "Ai trimis multe mesaje în ultima oră. Încearcă din nou peste {{minutes}} minute.",
     "not_found": "Nu am găsit această conversație sau decizie în contul tău.",
     "not_allowed": "Nu poți face asta.",
-    "unreachable": "Nu am putut trimite. Verifică-ți conexiunea și încearcă din nou."
+    "unreachable": "Nu am putut trimite. Încearcă din nou."
   },
   "staff": {
     "documentTitle": "Mesaje pentru moderatori",

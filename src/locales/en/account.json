@@ -3,42 +3,42 @@
     "documentTitle": "Set up profile · {{productName}}",
     "eyebrow": "Welcome",
     "heading": "Set up profile",
-    "intro": "Only your username is required. You can change both names later in Settings.",
+    "intro": "Only the username is required. Change both later in Settings.",
     "save": "Save and continue",
     "saving": "Saving…",
-    "penNameNotSaved": "Your username is saved, but not the pen name. You can add it in Settings."
+    "penNameNotSaved": "Username saved, pen name not. Add it in Settings."
   },
   "handle": {
     "label": "Username",
-    "hint": "3 to 30 characters. Any characters work, but we block swearwords, names that look like our staff’s and look-alike letters that copy another name. People use it to find and mention you.",
+    "hint": "3 to 30 characters, for finding and mentioning you. Swearwords, staff look-alikes and copy-cat letters are blocked.",
     "checking": "Checking…",
     "free": "@{{handle}} is free.",
-    "checkFailed": "We couldn’t check this name right now. We’ll check again when you save.",
+    "checkFailed": "Couldn’t check now. We’ll check on save.",
     "outcomes": {
       "too_short": "Use 3 to 30 characters.",
       "too_long": "Use 3 to 30 characters.",
-      "invisible_characters": "Remove the invisible characters. They’re used to fake names.",
-      "spaces": "A username can’t have spaces. Try a dot or an underscore instead.",
-      "looks_like_staff": "This username looks like a staff name. Try another one.",
-      "reserved": "One of our pages uses this name. Try another one.",
+      "invisible_characters": "Remove the invisible characters; they fake names.",
+      "spaces": "No spaces. Use a dot or underscore.",
+      "looks_like_staff": "Looks like a staff name. Try another.",
+      "reserved": "One of our pages uses this. Try another.",
       "not_allowed": "This username isn’t allowed. Try another one.",
-      "taken": "Someone already has this username, or one that looks the same.",
-      "too_soon": "You can change your username once every {{days}} days."
+      "taken": "Username taken, or too close to one that is.",
+      "too_soon": "Usernames change once every {{days}} days."
     }
   },
   "penName": {
     "label": "Pen name (optional)",
-    "hint": "Shown on your stories instead of your username. You can change it once every {{days}} days. We never ask for your real name.",
+    "hint": "Shows on stories instead of the username. Changes once every {{days}} days. Never a real name required.",
     "outcomes": {
       "too_long": "Use 50 characters or fewer.",
-      "invisible_characters": "Remove the invisible characters. They’re used to fake names.",
-      "looks_like_staff": "This pen name looks like a staff name. Try another one.",
-      "not_allowed": "This pen name isn’t allowed. Try another one.",
-      "too_soon": "You can change your pen name once every {{days}} days."
+      "invisible_characters": "Remove the invisible characters; they fake names.",
+      "looks_like_staff": "Looks like a staff name. Try another.",
+      "not_allowed": "Not allowed. Try another.",
+      "too_soon": "Pen names change once every {{days}} days."
     }
   },
   "falseHit": {
-    "text": "Think we got this wrong, for example because it’s your surname?",
+    "text": "Wrong call, for example a surname?",
     "link": "Ask a moderator to check it",
     "emailSubject": "Check a username"
   },
@@ -47,14 +47,14 @@
     "heading": "Settings",
     "signedInAs": "Signed in as {{name}} · @{{handle}}",
     "accountHeading": "Account",
-    "usernameHint": "People find you by this. You can change it once every {{days}} days.",
-    "penNameHint": "Shown on your stories instead of your username. Leave it empty to show your username. You can change it once every {{days}} days.",
+    "usernameHint": "How people find you. Changes once every {{days}} days.",
+    "penNameHint": "Shows on stories instead of the username; empty shows the username. Changes once every {{days}} days.",
     "nextChange": "You can change it again on {{date}}.",
     "save": "Save",
     "saving": "Saving…",
     "saved": "Saved.",
     "legalHeading": "Legal",
-    "legalText": "The terms of use, the privacy notice and the community guidelines, with every earlier version.",
+    "legalText": "Terms, Privacy notice and Community guidelines, with every earlier version.",
     "legalLink": "Open the Legal centre",
     "noHandle": "Choose a username first.",
     "contactLink": "Contact and company details",
@@ -74,16 +74,16 @@
   },
   "notice": {
     "heading": "Choose a username",
-    "body": "You need a username before you can publish, comment or post. It only takes a moment.",
+    "body": "Pick a username to publish, comment and post. Takes a moment.",
     "action": "Set up profile"
   },
   "errors": {
-    "loadFailed": "We couldn’t load your account. Check your connection and try again.",
-    "saveFailed": "We couldn’t save that. Check your connection and try again."
+    "loadFailed": "Couldn’t load your account. Try again.",
+    "saveFailed": "Couldn’t save that. Try again."
   },
   "devices": {
     "heading": "Signed-in devices",
-    "body": "Where you’re logged in right now. If you don’t recognise a device, log it out and change your password.",
+    "body": "Logged in here now. Unknown device? Log it out and change the password.",
     "unknownBrowser": "A browser",
     "deviceName": "{{browser}} on {{system}}",
     "thisDevice": "This device",
@@ -92,36 +92,36 @@
     "signOutLabel": "Log out {{device}}",
     "signOutOthers": "Log out of other devices",
     "signedOutOthers": "Other devices are logged out.",
-    "privacy": "We show the browser and the kind of device only. We don’t keep your IP address or where you are.",
-    "loadFailed": "We couldn’t load your devices. Check your connection and try again.",
-    "actionFailed": "That didn’t work. Check your connection and try again.",
-    "lagNote": "A device you log out can’t renew its access; it may stay open for up to an hour."
+    "privacy": "Browser and device type only. No IP address, no location.",
+    "loadFailed": "Couldn’t load your devices. Try again.",
+    "actionFailed": "That didn’t work. Try again.",
+    "lagNote": "A logged-out device may stay open up to an hour."
   },
   "sanction": {
     "suspension": {
       "title": "Account suspended until {{until}}.",
-      "body": "You can read and download your data, but you can’t publish, comment or message until then."
+      "body": "Reading and data download still work. Publishing, comments and messages pause until then."
     },
     "reporting_pause": {
       "title": "Reporting paused until {{until}}.",
-      "body": "Reports you sent were found unfounded again and again, so reporting is paused for a while. You can still read and write."
+      "body": "Too many unfounded reports, so reporting is paused for a while. Reading and writing still work."
     }
   },
   "email": {
     "heading": "Email address",
     "current": "Email:",
-    "private": "Only you can see it. It’s never on your profile or shown to other people.",
-    "pending": "Waiting to change to {{email}}. Type the two codes we sent to finish.",
+    "private": "Only you see it. Never on the profile.",
+    "pending": "Changing to {{email}}. Type both codes to finish.",
     "newLabel": "New email address",
-    "newHint": "We’ll send a 6-digit code to your current address and another to the new one. The change happens once you type both.",
+    "newHint": "A 6-digit code goes to each address. Type both to switch.",
     "change": "Change email",
     "sending": "Sending…",
-    "sent": "Check both inboxes: we sent a code to {{email}} and another to your current address. Until you type both, your current address keeps working.",
+    "sent": "Codes sent to {{email}} and the current address. The current one works until both are typed.",
     "sameAddress": "That’s already the address on this account.",
-    "invalidAddress": "That doesn’t look like an email address. Check it and try again.",
+    "invalidAddress": "Not an email address. Check it.",
     "addressInUse": "Another account already uses this address.",
-    "tooManyAttempts": "Too many tries. Wait a few minutes, then try again.",
-    "changeFailed": "We couldn’t send the codes. Check your connection and try again.",
+    "tooManyAttempts": "Too many tries. Wait a few minutes.",
+    "changeFailed": "Couldn’t send the codes. Try again.",
     "codesHeading": "Type the two codes",
     "currentCodeLabel": "Code from the current address",
     "newCodeLabel": "Code from the new address",
@@ -129,56 +129,56 @@
     "confirmCodes": "Confirm the change",
     "checkingCodes": "Checking…",
     "codeAccepted": "This code is right.",
-    "wrongCode": "This code is wrong or has expired. Check it, or send new codes.",
+    "wrongCode": "Wrong or expired code. Check it, or send new ones.",
     "sendNewCodes": "Send new codes",
-    "codesCheckFailed": "We couldn’t check the codes. Check your connection and try again.",
+    "codesCheckFailed": "Couldn’t check the codes. Try again.",
     "changed": "Done. The email address is now {{email}}.",
     "missing": "Type the new email address first."
   },
   "birthday": {
     "heading": "Birthday",
-    "intro": "Add your birthday month if you’d like a greeting: we say happy birthday month all month. We ask for the month only, never the day, so it can’t make a full date of birth with your year of birth.",
-    "private": "Only you can see it. Your year of birth from sign-up stays as it is and can’t be changed.",
+    "intro": "Add a birthday month for a greeting all month. Month only, never the day.",
+    "private": "Only you see it. The year from sign-up can’t change.",
     "month": "Month",
     "noMonth": "Not set",
     "save": "Save birthday",
     "saving": "Saving…",
     "saved": "Saved.",
-    "saveFailed": "We couldn’t save your birthday. Check your connection and try again."
+    "saveFailed": "Couldn’t save your birthday. Try again."
   },
   "ageCheck": {
     "band": {
       "title1": "One quick",
       "title2": "check.",
-      "lead": "The age is confirmed once, so the right safety settings switch on. {{productName}} never sees the photo."
+      "lead": "Confirm the age once to get the right safety settings. We never see the photo."
     },
     "documentTitle": "Confirm age",
     "heading": "Confirm age",
-    "intro13": "We check that you’re 13 or over, and whether you’re under 18, so you get the right safety settings.",
-    "intro18": "We check that you’re 18 or over, so you get the settings for adults.",
+    "intro13": "Confirms 13 or over, and whether under 18, for the right safety settings.",
+    "intro18": "Confirms 18 or over, for the adult settings.",
     "methodsHeading": "Two ways to check",
     "methodsIntro": "You choose one on Yoti’s page.",
     "selfieTitle": "Quick selfie",
     "selfieNote": "(no ID needed)",
-    "selfieBody": "Yoti estimates your age from a photo, then deletes it.",
+    "selfieBody": "Yoti estimates age from a photo, then deletes it.",
     "documentTitleMethod": "Use an ID document",
-    "documentBody": "Use your ID card or passport. Use this if you’d rather not take a selfie, or if the selfie check didn’t work.",
+    "documentBody": "ID card or passport. For no selfie, or when the selfie failed.",
     "start": "Continue with Yoti",
     "starting": "Opening Yoti…",
-    "startHint": "Takes you to Yoti’s page. When you’re done, you come back here.",
+    "startHint": "Opens Yoti’s page, then brings you back.",
     "keptLabel": "What we keep:",
-    "keptBody": "the result (for example “13 or over”), the date and which method you used. Never your photo or your document.",
+    "keptBody": "the result (such as “13 or over”), the date and the method. Never the photo or document.",
     "howEyebrow": "How it works",
     "howHeading": "Three short steps",
     "step1": "Yoti’s page opens.",
-    "step2": "You take a selfie or scan your ID there.",
-    "step3": "You come back here and see your result.",
-    "readOnly": "Until the check is done, you can read but not post.",
+    "step2": "Take a selfie or scan an ID.",
+    "step3": "Come back and see the result.",
+    "readOnly": "Reading only until the check is done.",
     "byYoti": "Age check by Yoti",
     "signedOut": "Log in to check age.",
     "logIn": "Log in",
-    "loadFailed": "We couldn’t load your age check. Try again in a moment.",
-    "nothingToDo": "There’s no age check to do right now.",
+    "loadFailed": "Couldn’t load the age check. Try again shortly.",
+    "nothingToDo": "No age check needed now.",
     "birthYearInSettings": "Year of birth is in Settings.",
     "openSettings": "Open Settings",
     "confirmed": "Age confirmed: {{result}}",
@@ -195,82 +195,82 @@
       "manual": "Manual check"
     },
     "errors": {
-      "signed_out": "Your session ended. Log in again to check your age.",
-      "not_needed": "There’s no age check to do right now.",
-      "unavailable": "The age check isn’t available right now. Try again later.",
-      "unreachable": "We couldn’t reach the age check. Check your connection and try again."
+      "signed_out": "Session ended. Log in again to continue.",
+      "not_needed": "No age check needed now.",
+      "unavailable": "Age check unavailable. Try later.",
+      "unreachable": "Couldn’t reach the age check. Try again."
     },
     "return": {
       "band": {
         "title1": "Back from",
         "title2": "the check.",
-        "lead": "The result arrives here in a few seconds. Reading stays open while the last steps finish."
+        "lead": "The result lands here in seconds. Reading stays open meanwhile."
       },
       "documentTitle": "Age check",
       "checkingHeading": "Checking age",
-      "checkingBody": "We’re waiting for the result from Yoti. This can take a moment. Keep this page open.",
-      "adultYearBody": "Settings for adults need an “18 or over” result. You can get one with an ID document.",
+      "checkingBody": "Waiting for Yoti’s result. Keep this page open.",
+      "adultYearBody": "Adult settings need “18 or over”. Get it with an ID document.",
       "useDocument": "Use an ID document",
-      "failedHeading": "We couldn’t confirm the age",
-      "failedBody": "The check didn’t give a clear result. You can try again, or use an ID document instead.",
+      "failedHeading": "Couldn’t confirm the age",
+      "failedBody": "No clear result. Try again, or use an ID document.",
       "tryAgain": "Try again",
       "notFinishedHeading": "The check wasn’t finished",
-      "notFinishedBody": "The Yoti page was closed or ran out of time. Nothing from it was kept. Start a new check when you’re ready.",
+      "notFinishedBody": "Yoti’s page closed or timed out. Nothing was kept. Start again when ready.",
       "cancelledHeading": "You stopped the check",
-      "cancelledBody": "You left Yoti’s page before the check finished. Nothing from it was kept. Start a new check when you’re ready.",
+      "cancelledBody": "Left Yoti before the end. Nothing was kept. Start again when ready.",
       "startAgain": "Start again"
     },
     "notice": {
       "heading": "Confirm age",
-      "body": "Until your age is confirmed, you can read but not post.",
+      "body": "Reading only until the age is confirmed.",
       "action": "Check age"
     },
-    "fourteenDays": "If it isn’t done within 14 days of joining, we delete the account and your year (and month) of birth.",
+    "fourteenDays": "Not done within 14 days of joining? The account and birth year (and month) are deleted.",
     "manual": {
       "stillNotWorking": "Still not working?",
-      "askLine": "Ask for a manual check. A person checks it and replies within 5 working days. They never see a photo.",
+      "askLine": "Ask for a manual check. A person replies within 5 working days and never sees a photo.",
       "ask": "Ask for a manual check",
-      "askFailed": "We couldn’t send your request. Try again in a moment.",
+      "askFailed": "Request not sent. Try again shortly.",
       "openTitle": "A person is checking the age.",
-      "openBody": "They reply within 5 working days. Your account stays read-only until then.",
-      "refusedTitle": "We couldn’t confirm the age by hand.",
-      "refusedBody": "The reason: {{reason}} You can start a new check with Yoti."
+      "openBody": "Reply within 5 working days. Read-only until then.",
+      "refusedTitle": "Couldn’t confirm the age by hand.",
+      "refusedBody": "Reason: {{reason}} Start a new check with Yoti."
     }
   },
   "parentConsent": {
     "withdrawnHeading": "Your parent or guardian withdrew their consent",
     "notice": {
       "heading": "Ask a parent or guardian",
-      "body": "Because of your age and where you live, a parent or guardian needs to agree before you can publish, comment, post or send messages.",
+      "body": "A parent or guardian must agree before publishing, comments, posts and messages open. Age and country set this.",
       "action": "Ask them",
-      "withdrawnBody": "Your account is read-only from now on. You can still read stories, keep your library, report anything that worries you and download your data, and your own stories stay saved. You can’t publish, comment, post or send messages unless a parent or guardian agrees again.",
+      "withdrawnBody": "Read-only from now. Reading, the library, reports and data download still work, and stories stay saved. Publishing, comments, posts and messages need a parent or guardian to agree again.",
       "withdrawnAction": "What you can still do",
-      "graceBody": "The rules where you live now ask a parent or guardian to agree, because of your age. Ask them by {{date}}. Until then you can keep writing; after that your account is read-only until they agree."
+      "graceBody": "Local rules now need a parent or guardian to agree. Ask them by {{date}}. Writing works until then; after, read-only until they agree."
     }
   },
   "onboarding": {
     "documentTitle": "Set up profile · {{productName}}",
     "eyebrow": "Welcome to {{productName}}",
     "heading": "Set up profile",
-    "intro": "Three short steps. Only your username is required. You can skip the rest and change it later in Settings.",
+    "intro": "Three short steps. Only the username is required; skip the rest.",
     "stepOf": "Step {{step}} of {{total}}",
     "next": "Next",
     "skip": "Skip",
     "saving": "Saving…",
     "goToDiscover": "Go to Read",
-    "saveFailed": "We couldn’t save that. Try again in a moment.",
-    "loadFailed": "We couldn’t load your profile. Try again in a moment.",
+    "saveFailed": "Not saved. Try again shortly.",
+    "loadFailed": "Couldn’t load the profile. Try again shortly.",
     "name": {
       "heading": "Name and language",
       "languageLabel": "Interface language",
-      "languageHint": "The language of menus and buttons. {{productName}} opens in Romanian for everyone. If you’d rather use English, pick it here or from the language menu. It applies on every device you use.",
+      "languageHint": "Menus and buttons. Opens in Romanian; pick English here or in the language menu. Applies on every device.",
       "regionLabel": "County (optional)",
       "regionNone": "I’d rather not say",
-      "regionHint": "Only if you choose it. We use it only for the “Popular in your area” shelf. We never track where you are."
+      "regionHint": "Optional. Used only for the “Popular in your area” shelf. Never tracked."
     },
     "likes": {
       "heading": "What do you like?",
-      "intro": "Pick as many as you want. We use your picks only to fill your home screen, and you can change them in Settings.",
+      "intro": "Pick any. They fill the home screen. Change them in Settings.",
       "read": "I like to read",
       "write": "I want to write",
       "topics": "Topics",
@@ -283,101 +283,101 @@
       "heading": "Staying safe here",
       "stepLine": "Step {{step}} of {{total}} · for under-18s",
       "blockHeading": "Block someone",
-      "blockBody": "Open their profile or your chat, then press Block. They can’t message, mention or follow you, and they aren’t told.",
+      "blockBody": "Press Block on a profile or chat. They can’t message, mention or follow you, and aren’t told.",
       "reportHeading": "Report anything",
-      "reportBody": "Every story, comment, post and message has a Report button. A person reads every report.",
+      "reportBody": "Every story, comment, post and message has Report. A person reads each one.",
       "messagesHeading": "Who can message you",
-      "messagesUnder16": "Adults can never message anyone under 16. Nothing can change that.",
+      "messagesUnder16": "Adults can never message anyone under 16.",
       "messagesSwitch": "Let adults message me",
-      "messagesTeenBody": "If you’re 16 or 17, messages from adults are off unless you turn them on. Change this any time in Settings.",
+      "messagesTeenBody": "At 16 or 17, messages from adults stay off until you turn them on in Settings.",
       "guidelinesHeading": "The community guidelines, in short",
       "guidelineKind": "Be kind. No bullying, threats or hate.",
-      "guidelineOwnWork": "Post your own work. You’re responsible for what you publish.",
-      "guidelinePrivate": "Keep your address, school and phone number private.",
-      "guidelineRate": "Rate your stories: All ages, 13+, 16+ or 18+.",
+      "guidelineOwnWork": "Post only your own work. You answer for it.",
+      "guidelinePrivate": "Keep address, school and phone number private.",
+      "guidelineRate": "Rate each story: All ages, 13+, 16+ or 18+.",
       "fullGuidelines": "Read the guidelines"
     },
     "notice": {
       "heading": "Finish setting up your profile",
-      "body": "Pick your language and what you like, so Read shows you more of it. It takes a minute, and you can skip any step.",
+      "body": "Pick a language and favourite genres for a better Read page. One minute, every step optional.",
       "action": "Continue setting up"
     },
     "settings": {
       "heading": "What you like",
-      "intro": "Your county and the picks that fill “Picked for you” on Read. Only you see them.",
+      "intro": "County and picks behind “Picked for you” on Read. Only you see them.",
       "save": "Save",
       "saved": "Saved."
     }
   },
   "teacherBadge": {
-    "wayLegend": "How do you want to show you teach?",
+    "wayLegend": "How will you show you teach?",
     "ways": {
       "school_email": {
         "title": "Confirm a school email",
-        "text": "The quickest way. We send a link to your school address. Open it to get your badge."
+        "text": "Fastest. Open the link sent to the school address."
       },
       "proof": {
         "title": "Upload proof that you teach",
-        "text": "A letter from your school or your staff card. Our team checks it, usually within two working days."
+        "text": "A school letter or staff card. Checked in about two working days."
       }
     },
     "email": {
       "label": "School email address",
       "placeholder": "name@yourschool.edu.ro",
-      "hint": "Use the address your school gave you, for example one ending in .edu.ro or your school’s own website name. Personal addresses like Gmail don’t count.",
+      "hint": "The school-issued address, such as one ending in .edu.ro. Gmail and other personal addresses don’t count.",
       "send": "Send link",
       "sending": "Sending…",
       "status": {
-        "not_email": "This doesn’t look like an email address yet.",
-        "personal": "This looks like a personal address. Use your school one, or upload proof instead.",
+        "not_email": "Not an email address yet.",
+        "personal": "Personal address. Use the school one, or upload proof.",
         "school": "Looks like a school address.",
-        "other": "We’ll check this address belongs to a school."
+        "other": "We’ll check it belongs to a school."
       }
     },
     "proof": {
       "label": "Proof that you teach",
-      "hint": "A letter from your school or a photo of your staff card. JPG, PNG or PDF, up to 10 MB.",
+      "hint": "School letter or staff card photo. JPG, PNG or PDF, up to 10 MB.",
       "whatTitle": "What we do with it",
-      "whatText": "We only use it to check that you teach. Once the check is done, we delete it.",
-      "untilThen": "Until then your account works as normal and your badge shows as",
+      "whatText": "Used only to check you teach, then deleted.",
+      "untilThen": "Meanwhile the account works as normal and the badge shows as",
       "send": "Send proof",
       "sending": "Sending…"
     },
     "pending": "Teacher badge · pending",
-    "linkSent": "Link sent to {{email}}. Open it on any device to get your badge. Can’t find it? Check your spam folder.",
-    "proofSent": "Thanks, we’ve got it. Our team usually checks it within two working days. Your account works as normal while you wait, and we’ll notify you when it’s done.",
+    "linkSent": "Link sent to {{email}}. Open it on any device. Not there? Check spam.",
+    "proofSent": "Received. Checked in about two working days; we’ll notify you. The account works as normal.",
     "failures": {
       "signed_out": "Log in again, then try once more.",
-      "invalid": "This doesn’t look like an email address yet.",
-      "personal_address": "This looks like a personal address. Use your school one, or upload proof instead.",
-      "not_available": "You can’t ask for a Teacher badge right now.",
+      "invalid": "Not an email address yet.",
+      "personal_address": "Personal address. Use the school one, or upload proof.",
+      "not_available": "Teacher badge requests are closed right now.",
       "too_soon": "Wait a minute before sending another link.",
-      "unavailable": "We couldn’t send it. Try again in a few minutes.",
+      "unavailable": "Not sent. Try again in a few minutes.",
       "wrong_type": "Choose a JPG, PNG or PDF file.",
-      "too_big": "This file is bigger than 10 MB. Choose a smaller one.",
+      "too_big": "Over 10 MB. Choose a smaller file.",
       "no_file": "Choose a file first."
     },
     "settings": {
       "heading": "Teacher badge",
-      "intro": "With a Teacher badge you can create private class spaces for your students. It shows as “Teacher” on your profile.",
+      "intro": "Open private class spaces for students. The profile shows “Teacher”.",
       "have": "You’ve had the Teacher badge since {{date}}.",
-      "waitingForStaff": "Our team is checking your request. We’ll notify you when it’s done.",
-      "linkWaiting": "We sent a link to your address at {{domain}}. Open it to get your badge. It works until {{date}}.",
-      "rejected": "Your last request wasn’t approved. Our team said: “{{reason}}”",
-      "tryAgain": "You can try again with another school address or with proof.",
-      "removed": "Your Teacher badge was removed. You can ask for it again."
+      "waitingForStaff": "Being checked. We’ll notify you.",
+      "linkWaiting": "Open the link sent to the {{domain}} address by {{date}}.",
+      "rejected": "Last request not approved. The team said: “{{reason}}”",
+      "tryAgain": "Try again with another school address or proof.",
+      "removed": "Teacher badge removed. Ask for it again any time."
     },
     "confirm": {
       "band": {
         "title1": "Teacher",
         "title2": "badge.",
-        "lead": "Classes get private spaces with no adverts, and only the class sees them."
+        "lead": "Private class spaces, no ads, seen only by the class."
       },
       "documentTitle": "School address · {{productName}}",
-      "approved": "It shows on the profile, and class spaces can now be opened.",
-      "waiting_for_staff": "A moderator now checks that the address belongs to a school. The answer arrives in notifications.",
+      "approved": "It shows on the profile. Class spaces are open.",
+      "waiting_for_staff": "A moderator checks the address belongs to a school. The answer comes in notifications.",
       "expired": "Ask for a new one in Settings.",
-      "gone": "It may have been used already, or a newer one was sent.",
+      "gone": "Already used, or a newer one was sent.",
       "failed": "Try again in a few minutes.",
       "goToSettings": "Go to Settings",
       "headings": {
@@ -386,7 +386,7 @@
         "waiting_for_staff": "School address confirmed",
         "expired": "This link has expired",
         "gone": "This link doesn’t work any more",
-        "failed": "We couldn’t check the link"
+        "failed": "Couldn’t check the link"
       },
       "nextHeading": "What happens next",
       "steps": {
@@ -412,16 +412,16 @@
       "documentTitle": "You’re on the list · {{productName}}",
       "heading": "You’re on the list",
       "joined": "You joined on {{date}}",
-      "next": "We let people in a few at a time, writers first. When your place comes up, we’ll email you to say you’re in. Until then you can’t write, read or post yet, but you can get your profile ready in three short steps. Each one is optional.",
-      "nextClosed": "We’re not open in {{country}} yet. Once it opens, we’ll email you to say you’re in. Until then you can’t write, read or post yet, but you can get your profile ready in three short steps. Each one is optional.",
-      "nextClosedUnknown": "We’re not open in your country yet. Once it opens, we’ll email you to say you’re in. Until then you can’t write, read or post yet, but you can get your profile ready in three short steps. Each one is optional.",
+      "next": "Places open a few at a time, writers first; we’ll email when it’s yours. Meanwhile, set up the profile in three optional steps.",
+      "nextClosed": "Not open in {{country}} yet; we’ll email when it is. Meanwhile, set up the profile in three optional steps.",
+      "nextClosedUnknown": "Not open in this country yet; we’ll email when it is. Meanwhile, set up the profile in three optional steps.",
       "interestLabel": "What do you want to do here?",
       "saved": "Saved.",
-      "saveFailed": "We couldn’t save that. Check your connection and try again.",
+      "saveFailed": "Couldn’t save that. Try again.",
       "settingsLink": "Settings: emails, news and account",
       "logOut": "Log out",
-      "logOutFailed": "We couldn’t log you out. Check your connection and try again.",
-      "identityNote": "We may ask you to confirm your identity later."
+      "logOutFailed": "Couldn’t log you out. Try again.",
+      "identityNote": "We may ask to confirm identity later."
     },
     "steps": {
       "label": "Steps to get the profile ready",
@@ -429,7 +429,7 @@
       "avatar": "Your avatar",
       "likes": "What you like",
       "done": "Done",
-      "finished": "The profile is ready. Change any step here or in Settings.",
+      "finished": "Profile ready. Change any step here or in Settings.",
       "summary": {
         "avatarSaved": "Avatar saved",
         "initials": "Initials show for now",
@@ -439,7 +439,7 @@
   },
   "finishAccountNotice": {
     "heading": "Finish the account to post",
-    "body": "Reading stays open. Posting, comments, likes, follows and messages open once the account is finished.",
+    "body": "Reading is open. Finish the account to post, comment, like, follow and message.",
     "action": "Finish the account"
   }
 }

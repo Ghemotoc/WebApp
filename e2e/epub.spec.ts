@@ -100,7 +100,7 @@ test.describe('EPUB of a completed story', () => {
     await expect(dialog.getByLabel('Title')).toHaveValue('Stația meteo');
     await dialog.getByLabel('Name on the book').fill('');
     await dialog.getByRole('button', { name: 'Make EPUB' }).click();
-    await expect(dialog.getByText('Type the name to print on the book.')).toBeVisible();
+    await expect(dialog.getByText('Type the author name for the book.')).toBeVisible();
     await expect(dialog.getByLabel('Name on the book')).toHaveAttribute('aria-invalid', 'true');
     await context.close();
   });

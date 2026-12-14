@@ -17,7 +17,7 @@
     "you": "You: {{text}}",
     "removed": "[Removed by the moderation team]",
     "waiting": "Waiting for them to accept",
-    "loadFailed": "We couldn’t load your chats. Try again in a moment.",
+    "loadFailed": "Couldn’t load your chats. Try again in a moment.",
     "saidNoThanks": "Said no thanks for now",
     "yesterday": "yesterday",
     "new": "New"
@@ -35,7 +35,7 @@
     "pick": "Choose someone on the left, or start a new chat with a writer you follow.",
     "newChat": "New chat",
     "notFound": "There’s nobody to message with that username.",
-    "loadFailed": "We couldn’t load this chat. Try again in a moment.",
+    "loadFailed": "Couldn’t load this chat. Try again in a moment.",
     "messagesLabel": "Messages with {{name}}",
     "you": "You",
     "removed": "[Removed by the moderation team]",
@@ -91,7 +91,7 @@
     "saving": "Blocking…",
     "cancel": "Don’t block",
     "close": "Close",
-    "failed": "We couldn’t block them. Try again."
+    "failed": "Couldn’t block them. Try again."
   },
   "about": {
     "title": "About this chat",
@@ -121,14 +121,14 @@
     "intro": "People you follow who can get messages from you. Open one to start a chat.",
     "listLabel": "People you follow",
     "empty": "Nobody to write to yet. Follow writers, and the ones who can get messages from you show up here.",
-    "loadFailed": "We couldn’t load the people you follow. Try again in a moment."
+    "loadFailed": "Couldn’t load the people you follow. Try again in a moment."
   },
   "failures": {
     "not_taking": "They aren’t taking messages right now.",
     "refused": "Write between 1 and 2,000 characters.",
     "not_found": "There’s nobody with that username.",
     "too_many": "You’ve sent a lot of messages in the last hour. Try again in {{minutes}} minutes.",
-    "unreachable": "We couldn’t do that. Check your connection and try again."
+    "unreachable": "Couldn’t do that. Try again."
   },
   "settings": {
     "pageLink": "Message settings",
@@ -142,8 +142,8 @@
     "under18Hint": "Under 18, you start on “People you follow”. With “Nobody”, nobody can start a new chat with you.",
     "adultsLabel": "Let adults message me",
     "deleteNote": "To delete a chat, open it and choose Delete chat in About this chat. When both of you delete it, the messages are deleted for good.",
-    "loadFailed": "We couldn’t load your message settings. Try again in a moment.",
-    "saveFailed": "We couldn’t save that. Try again.",
+    "loadFailed": "Couldn’t load your message settings. Try again in a moment.",
+    "saveFailed": "Couldn’t save that. Try again.",
     "on": "On",
     "off": "Off"
   },
@@ -155,7 +155,7 @@
     "deleting": "Deleting…",
     "cancel": "Keep the chat",
     "close": "Close",
-    "failed": "We couldn’t delete the chat. Try again."
+    "failed": "Couldn’t delete the chat. Try again."
   },
   "emails": {
     "heading": "Emails about messages",
@@ -168,7 +168,7 @@
     "quietUntil": "Until",
     "save": "Save email choices",
     "saved": "Saved.",
-    "saveFailed": "We couldn’t save that. Check that the hours start and end at different times, then try again.",
-    "under18Refused": "We couldn’t save that. Quiet hours need to start by 22:00 and end at 07:00 or later."
+    "saveFailed": "Couldn’t save that. Check that the hours start and end at different times, then try again.",
+    "under18Refused": "Couldn’t save that. Quiet hours need to start by 22:00 and end at 07:00 or later."
   }
 }

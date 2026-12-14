@@ -83,7 +83,7 @@
       "not_allowed": "Acest rol nu poate schimba contactele de siguranță.",
       "invalid": "Verifică contactul: are nevoie de numele oficial, un număr de telefon sau un link https și de un motiv ca să fie șters.",
       "not_found": "Contactul nu mai există. Reîncarcă pagina.",
-      "unreachable": "Nu am putut ajunge la baza de date. Verifică conexiunea și încearcă din nou."
+      "unreachable": "Nu am putut ajunge la baza de date. Încearcă din nou."
     }
   },
   "rulesWalkthrough": {

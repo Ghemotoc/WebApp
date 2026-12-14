@@ -12,10 +12,10 @@
     "followersOnly": "Doar urmăritorii scriitorului pot comenta aici.",
     "paused": "Comentariile noi sunt oprite până {{when}}.",
     "resumeNow": "Pornește-le acum",
-    "resumeFailed": "Nu am putut porni din nou comentariile. Verifică conexiunea și încearcă din nou.",
+    "resumeFailed": "Nu am putut porni din nou comentariile. Încearcă din nou.",
     "resumeNotActive": "Contul acesta nu își poate schimba poveștile acum.",
     "showMore": "Arată mai multe comentarii",
-    "loadFailed": "Nu am putut încărca comentariile. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca comentariile. Încearcă din nou.",
     "logIn": "Intră în cont ca să comentezi"
   },
   "composer": {
@@ -46,7 +46,7 @@
     "followers_only": "Doar urmăritorii scriitorului pot comenta la această poveste. Urmărește scriitorul ca să participi.",
     "refused": "Nu se poate publica. Un comentariu are nevoie de câteva cuvinte, cel mult {{limit}} de caractere și fără HTML.",
     "gone": "Comentariul acela nu mai există.",
-    "unreachable": "Nu am putut salva. Verifică conexiunea și încearcă din nou.",
+    "unreachable": "Nu am putut salva. Încearcă din nou.",
     "too_many_links": "Conturile noi pot pune un singur link într-un comentariu în prima zi. Scoate un link și publică din nou.",
     "too_long": "Un comentariu la un paragraf poate avea cel mult {{limit}} de caractere. Scurtează-l și publică din nou.",
     "quote_too_long": "Alege cel mult 1.000 de caractere ca să comentezi.",
@@ -82,7 +82,7 @@
     },
     "failures": {
       "read_only": "Contul nu poate reacționa încă.",
-      "other": "Nu am putut salva reacția. Verifică conexiunea și încearcă din nou."
+      "other": "Nu am putut salva reacția. Încearcă din nou."
     }
   },
   "downvote": {
@@ -91,7 +91,7 @@
     "sent": "Vot negativ trimis. E privat: nimeni nu vede un număr, nici măcar scriitorul. Doar moderatorii se uită la el.",
     "failures": {
       "read_only": "Contul nu poate da încă vot negativ.",
-      "other": "Nu am putut salva votul negativ. Verifică conexiunea și încearcă din nou."
+      "other": "Nu am putut salva votul negativ. Încearcă din nou."
     }
   },
   "paragraph": {

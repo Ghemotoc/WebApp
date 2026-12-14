@@ -241,7 +241,7 @@
     },
     "documentTitle": "Cererea de date a copilului tău",
     "loading": "Se încarcă…",
-    "loadFailed": "Nu am putut încărca pagina. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca pagina. Încearcă din nou.",
     "goneHeading": "Linkul nu mai merge",
     "goneBody": "Poate l-a înlocuit un email mai nou sau cererea e închisă. Dacă ai nevoie de ajutor, scrie-ne.",
     "checkHeading": "Ai cerut datele contului @{{handle}}?",

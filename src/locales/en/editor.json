@@ -99,7 +99,7 @@
       "notActive": "This account can’t publish yet.",
       "originalNotPublished": "Publish the original chapter first.",
       "notLast": "A later chapter is already out or scheduled, so this one can’t be the last.",
-      "failed": "We couldn’t do that. Check your connection and try again."
+      "failed": "Couldn’t do that. Try again."
     },
     "webReadingNote": "Signed-in readers can read this chapter in the browser until the apps exist. Copying is made harder; screenshots still work on the web.",
     "lastSwitch": "This is the last chapter",
@@ -131,9 +131,9 @@
     "bodyTooLong": "A chapter can have at most {{max}} characters. Split it into two chapters.",
     "htmlNotAllowed": "Something in the text looks like HTML code, which isn’t allowed. Remove it and the chapter will save.",
     "linkNotAllowed": "Only http, https and mailto links are allowed.",
-    "saveFailed": "We couldn’t save the chapter.",
-    "loadFailed": "We couldn’t load this chapter. Check your connection and try again.",
-    "createFailed": "We couldn’t add a chapter. Check your connection and try again.",
+    "saveFailed": "Couldn’t save the chapter.",
+    "loadFailed": "Couldn’t load this chapter. Try again.",
+    "createFailed": "Couldn’t add a chapter. Try again.",
     "pictureNeedsAlt": "Every picture needs alt text. Write it under the picture and the chapter will save.",
     "altTooLong": "Alt text can have at most 300 characters. Shorten it under the picture.",
     "tooManyPictures": "A chapter can hold at most 30 pictures. Remove some, or split the chapter into two.",
@@ -154,7 +154,7 @@
     "keepThis": "Keep this one",
     "cancel": "Cancel",
     "loading": "Loading the other version…",
-    "loadFailed": "We couldn’t load the other version. Check your connection and try again."
+    "loadFailed": "Couldn’t load the other version. Try again."
   },
   "preview": {
     "heading": "Preview",
@@ -200,7 +200,7 @@
     "replaceHint": "JPEG, PNG or WebP, up to 5 MB. It goes through the picture check like a new one. The alt text stays; change it if the new picture shows something else.",
     "replaceCancel": "Cancel",
     "replaced": "Picture replaced.",
-    "notLoaded": "We couldn’t load this picture. Check your connection; it’s still in your chapter.",
+    "notLoaded": "Couldn’t load this picture. Check your connection; it’s still in your chapter.",
     "state": {
       "checking": "Being checked",
       "waiting_for_person": "Waiting for a person",
@@ -225,7 +225,7 @@
     "loading": "Loading the card…",
     "removed": "Removed by the moderation team",
     "removedNote": "Readers see “[Removed by the moderation team]” here. You can remove the card or leave it.",
-    "notLoaded": "We couldn’t load this card. Check your connection.",
+    "notLoaded": "Couldn’t load this card. Check your connection.",
     "eyebrow": {
       "music": "Music · {{service}}",
       "video": "Video · {{service}}"
@@ -265,9 +265,9 @@
       "not_found": "The service says there’s no song or video at that link, or it’s private. Check the link.",
       "switched_off": "Music and video cards are switched off right now.",
       "account": "Your account can’t add music or videos right now.",
-      "chapter_not_found": "We couldn’t find this chapter. Reload the page and try again.",
+      "chapter_not_found": "Couldn’t find this chapter. Reload the page and try again.",
       "too_many": "You’ve added a lot of music and videos in the last hour. Try again in {{minutes}} minutes.",
-      "unreachable": "We couldn’t reach the service. Check your connection and try again.",
+      "unreachable": "Couldn’t reach the service. Try again.",
       "signed_out": "Log in again, then add the link.",
       "invalid": "That link is too long or empty."
     }
@@ -309,7 +309,7 @@
       "play": "Play: acts and scenes, character names, lines and stage directions.",
       "poem": "Poem: Enter starts a new line and a second Enter a new stanza. Spaces at the start of a line stay, and readers see each line as you wrote it."
     },
-    "failed": "We couldn’t change the layout. Try again."
+    "failed": "Couldn’t change the layout. Try again."
   },
   "saveWord": {
     "saved": "Saved",
@@ -405,7 +405,7 @@
         "bad_name": "A name has 1 to 40 characters.",
         "bad_note": "A note has at most 80 characters.",
         "duplicate_name": "This character is already on the list.",
-        "failed": "We couldn’t save the characters. Try again."
+        "failed": "Couldn’t save the characters. Try again."
       },
       "keysLabel": "Keys",
       "keys": {
@@ -441,14 +441,14 @@
       "left": "Left",
       "centre": "Centre"
     },
-    "alignmentFailed": "We couldn’t change the alignment. Try again.",
+    "alignmentFailed": "Couldn’t change the alignment. Try again.",
     "lineNumbers": "Line numbers",
     "lineNumbersNote": "Readers see them only when this is on",
-    "lineNumbersFailed": "We couldn’t change the line numbers. Try again.",
+    "lineNumbersFailed": "Couldn’t change the line numbers. Try again.",
     "rating": "Rating",
     "ratingSame": "Same as the book · {{rating}}",
     "ratingNote": "A poem can be rated the same as the book or higher, never lower.",
-    "ratingFailed": "We couldn’t change the rating. Try again.",
+    "ratingFailed": "Couldn’t change the rating. Try again.",
     "lines_one": "{{count}} line",
     "lines_few": "{{count}} lines",
     "lines_other": "{{count}} lines",
@@ -476,7 +476,7 @@
   },
   "kind": {
     "label": "Kind",
-    "failed": "We couldn’t change the kind of chapter. Try again."
+    "failed": "Couldn’t change the kind of chapter. Try again."
   },
   "settingsBox": {
     "heading": "Chapter settings",

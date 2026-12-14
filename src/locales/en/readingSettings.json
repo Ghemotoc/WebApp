@@ -41,7 +41,7 @@
     "nightNextChapter": "Chapters you open between these times show on Black paper. A paper you pick yourself stays until the next chapter.",
     "ruler": "Reading ruler",
     "rulerHint": "A soft band follows the line you’re reading. Move the pointer over the text, or use the Up and Down arrow keys.",
-    "saveFailed": "We couldn’t save your reading settings. They still apply here; check your connection and change one again to retry.",
+    "saveFailed": "Couldn’t save your reading settings. They still apply here; check your connection and change one again to retry.",
     "timeLeft": "Time left",
     "timeLeftBar": "In the bar",
     "timeLeftPage": "On the page",
