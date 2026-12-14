@@ -192,7 +192,7 @@ describe('the notification email worker', () => {
     };
     const [email] = await sendOnce([claimed({ delivery: 'message', items: [message] })]);
     expect(email?.subject).toBe('Corbu sent you 2 private messages.');
-    expect(email?.text).toContain('We never put the words of a message in an email');
+    expect(email?.text).toContain('Emails never include a message’s words');
     expect(email?.text).toContain('Open the chat: https://site.test/messages/corbu');
     expect(email?.text).toContain('https://site.test/settings#messages');
     expect(email?.headers?.['List-Unsubscribe-Post']).toBe('List-Unsubscribe=One-Click');
@@ -226,7 +226,7 @@ describe('the notification email worker', () => {
       claimed({ delivery: 'required', unsubscribe_key: null, items: [decision] }),
     ]);
     expect(email?.subject).toBe('A moderation decision about something you posted');
-    expect(email?.text).toContain('we always send it');
+    expect(email?.text).toContain('so always sent');
     expect(email?.text).not.toContain('/unsubscribe');
     expect(email?.headers).toBeUndefined();
   });
@@ -242,9 +242,9 @@ describe('the notification email worker', () => {
       claimed({ delivery: 'required', unsubscribe_key: null, items: [loginMethod] }),
     ]);
     expect(email?.subject).toBe('A change to how you log in to Product');
-    expect(email?.text).toContain('A new way to log in was connected to your account.');
+    expect(email?.text).toContain('A new way to log in was connected to the account.');
     expect(email?.text).not.toMatch(/Google|Apple|Microsoft|passkey/);
-    expect(email?.text).toContain('we always send it');
+    expect(email?.text).toContain('so always sent');
     expect(email?.headers).toBeUndefined();
   });
 
@@ -261,7 +261,7 @@ describe('the notification email worker', () => {
     expect(email?.subject).toBe('You’re in: the Product account is open');
     expect(email?.text).toContain('Your place came up');
     expect(email?.text).toMatch(/Log in to start: \S+\/sign-in/);
-    expect(email?.text).toContain('we always send it');
+    expect(email?.text).toContain('so always sent');
     expect(email?.headers).toBeUndefined();
   });
 
@@ -280,7 +280,7 @@ describe('the notification email worker', () => {
   it('nudges an unused account with the rule and how to keep it, no date (INACTIVE-2)', async () => {
     const email = await sendUnusedAccountEmail('account_unused_nudge');
     expect(email?.subject).toBe('The Product account hasn’t been used for a while');
-    expect(email?.text).toContain('Accounts nobody uses for 5 years are closed');
+    expect(email?.text).toContain('Accounts unused for 5 years close');
     expect(email?.text).toMatch(/Log in to keep it: \S+\/sign-in/);
     expect(email?.headers).toBeUndefined();
   });
@@ -288,9 +288,9 @@ describe('the notification email worker', () => {
   it('warns an unused account 30 days before closing and promises the download link (INACTIVE-2)', async () => {
     const email = await sendUnusedAccountEmail('account_unused_month');
     expect(email?.subject).toBe('The Product account closes in 30 days');
-    expect(email?.text).toContain('we’ll email a link for downloading');
+    expect(email?.text).toContain('we email a download link');
     expect(email?.text).toMatch(/Log in to keep it: \S+\/sign-in/);
-    expect(email?.text).toContain('we always send it');
+    expect(email?.text).toContain('so always sent');
   });
 
   it('tells an unused account it closed, with a link that logs in and opens the download page (INACTIVE-2)', async () => {
@@ -355,7 +355,7 @@ describe('the notification email worker', () => {
     ]);
     expect(email?.subject).toBe('Did you send this data request?');
     expect(email?.text).toContain('(D-000008)');
-    expect(email?.text).toContain('Settings, under Data requests');
+    expect(email?.text).toContain('Settings › Data requests');
   });
 
   it('tells the person, always, that the copy of their data is ready, never sending it (S1-E11-09)', async () => {
@@ -372,7 +372,7 @@ describe('the notification email worker', () => {
     expect(email?.subject).toBe('The data copy is ready');
     expect(email?.text).toContain('(D-000009)');
     expect(email?.text).toContain('seven days');
-    expect(email?.text).toContain('We never send your data by email.');
+    expect(email?.text).toContain('We never email data.');
     expect(email?.headers).toBeUndefined();
   });
 
@@ -386,7 +386,7 @@ describe('the notification email worker', () => {
     expect(html).toContain('href="https://site.test/notifications"');
     expect(html).toContain('>See everything on Product</a>');
     expect(html).toContain(
-      `<a href="https://site.test/unsubscribe?key=${unsubscribeKey}" style="color:#CA064B">Stop these emails with one click</a>`,
+      `<a href="https://site.test/unsubscribe?key=${unsubscribeKey}" style="color:#CA064B">Stop these emails in one click</a>`,
     );
     expect(html).not.toContain('https://company.test');
     expect(html).toContain('src="https://site.test/brand/email-logo.png"');
@@ -403,7 +403,7 @@ describe('the notification email worker', () => {
     expect(html).toContain('>Rezumat zilnic de pe Product</h1>');
     expect(html).toContain('Ilinca, Corbu și încă o persoană au început să te urmărească.');
     expect(html).toContain('>Vezi totul pe Product</a>');
-    expect(html).toContain('Sau lipește acest link în browser:');
+    expect(html).toContain('Sau lipește linkul în browser:');
   });
 
   it('gives an email that is always sent no unsubscribe link in its HTML part either', async () => {
@@ -416,7 +416,7 @@ describe('the notification email worker', () => {
     const [email] = await sendOnce([
       claimed({ delivery: 'required', unsubscribe_key: null, items: [decision] }),
     ]);
-    expect(email?.html).toContain('we always send it');
+    expect(email?.html).toContain('so always sent');
     expect(email?.html).not.toContain('/unsubscribe');
   });
 
