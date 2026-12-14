@@ -12,6 +12,7 @@
  * Who shows it: LandingBlockView. What it calls: useLandingPassage and wordsOf.
  */
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { SplitHeadingWords } from '@/components/ui/SplitHeadingWords';
 import type { LandingPassage } from '@/features/website/api/landingPassage';
 import { useLandingPassage } from '@/features/website/hooks/useLandingPassage';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
@@ -124,8 +125,9 @@ export function FirstChapterBlock({ block, language }: FirstChapterBlockProps) {
       {/* Step 1: what the block offers, in the CMS's words. */}
       <div className="flex min-w-0 flex-col gap-3">
         {kicker !== '' && <p className="eyebrow-type m-0 text-on-card">{kicker}</p>}
+        {/* A heading beside the chapter: at most three words a line (SPLIT-HEADINGS). */}
         <h2 className="m-0 type-h2 text-on-card wrap-anywhere">
-          {wordsOf(block, language, 'heading')}
+          <SplitHeadingWords heading={wordsOf(block, language, 'heading')} />
         </h2>
         {body !== '' && <p className="m-0 type-long text-on-card">{body}</p>}
       </div>
