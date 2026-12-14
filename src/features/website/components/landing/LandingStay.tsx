@@ -4,12 +4,15 @@
  * shows three classic covers on pink; Kind notes, by the paragraph a reader's note and the
  * writer's answer on sky; Made for classes the class points figure on yellow (the same figure as
  * the Classes tab above). Every word comes from the CMS (stay, and storyParts for the figure);
- * the block stays away while staff leave it empty.
- * Who shows it: WebsiteHomePage. What it calls: LandingCovers.
+ * the block stays away while staff leave it empty. Since LANDING-FIX-1a the heading reads "What
+ * you get, free" and a card's words may hold {{classicsCount}}, filled with the real number.
+ * Who shows it: WebsiteHomePage. What it calls: LandingCovers and useLandingClassicsCount.
  */
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
+import { useLandingClassicsCount } from '@/features/landing-pages/hooks/useLandingClassicsCount';
+import { fillClassicsCount } from '@/features/landing-pages/lib/classicsCount';
 import { languageAttributes } from '@/lib/text-direction';
 import type { HomeStay, HomeStoryParts } from '@/schemas/websiteContent';
 
@@ -78,6 +81,8 @@ export function LandingStay({
   parts: HomeStoryParts | undefined;
   language: string;
 }) {
+  // The classics card says the real number ({{classicsCount}}, LANDING-FIX-1a).
+  const classicsCount = useLandingClassicsCount();
   const figure =
     parts === undefined || parts.classes.figure.trim() === ''
       ? null
@@ -107,7 +112,9 @@ export function LandingStay({
               </div>
               <div className="flex flex-1 flex-col gap-2 p-6">
                 <h3 className="m-0 type-subheading text-ink-heading">{withBrand(card.title)}</h3>
-                <p className="m-0 flex-1 text-ink">{withBrand(card.body)}</p>
+                <p className="m-0 flex-1 text-ink">
+                  {fillClassicsCount(withBrand(card.body), classicsCount, language)}
+                </p>
                 <Link to={look.address} className="mt-2 font-semibold text-link">
                   {withBrand(card.link)} <span aria-hidden="true">→</span>
                 </Link>

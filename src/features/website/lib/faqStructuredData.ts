@@ -2,7 +2,8 @@
  * faqStructuredData: turns the CMS questions into schema.org FAQPage data, so search engines can
  * show the questions and answers (G5b; the handoff's public pages list "FAQ JSON-LD").
  *
- * Who calls it: QuestionsStructuredData, on the home page and the Help centre.
+ * Who calls it: QuestionsStructuredData, on the home page and the Help centre, and LandingQuestions
+ * on landing pages (LANDING-FIX-1a).
  * What it calls: markdownAsPlainText to drop each answer's Markdown marks, and withBrand to fill
  * the product name. It only builds data; nothing here touches the page.
  */
@@ -27,6 +28,31 @@ export interface FaqStructuredData {
   mainEntity: FaqQuestion[];
 }
 
+/** One question and its answer, as any page holds them. */
+export interface QuestionAndAnswer {
+  question: string;
+  answer: string;
+}
+
+/**
+ * Builds the FAQPage data for questions and answers in the order shown (since LANDING-FIX-1a
+ * landing pages use it too, for their Questions block). The answers' Markdown marks are dropped.
+ *
+ * @param pairs - each question and its answer, with the brand already filled
+ * @returns the FAQPage object; its mainEntity is empty when there are none
+ */
+export function faqStructuredDataOf(pairs: QuestionAndAnswer[]): FaqStructuredData {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: pairs.map((pair) => ({
+      '@type': 'Question',
+      name: pair.question,
+      acceptedAnswer: { '@type': 'Answer', text: markdownAsPlainText(pair.answer) },
+    })),
+  };
+}
+
 /**
  * Builds the FAQPage data for a list of questions, in their order.
  *
@@ -38,19 +64,13 @@ export function faqStructuredData(questions: ParsedEntry<QuestionContent>[]): Fa
   const ordered = [...questions].sort(
     (first, second) => first.content.position - second.content.position,
   );
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: ordered.map((entry) => ({
-      '@type': 'Question',
-      name: withBrand(entry.content.question),
-      // The brand is filled first, because an email token becomes a Markdown link.
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: markdownAsPlainText(withBrand(entry.content.answer)),
-      },
+  // The brand is filled first, because an email token becomes a Markdown link.
+  return faqStructuredDataOf(
+    ordered.map((entry) => ({
+      question: withBrand(entry.content.question),
+      answer: withBrand(entry.content.answer),
     })),
-  };
+  );
 }
 
 /**

@@ -6,7 +6,8 @@
  * LANDING-CTA (boards A10d to A10g) adds the product picture on the right (LandingShowcase): the
  * editor, the reader, a forum thread or a class space, so the visitor sees the product working.
  * A page with a picture takes the inner landing page's hero size for its title (type-display-2,
- * 56/60) so the long title and the picture share the row.
+ * 56/60) so the long title and the picture share the row. LANDING-FIX-1a: when the title is a
+ * finished sentence, the raspberry line is a sentence of its own on its own line.
  *
  * The main button is LandingJoinButton (the visitor's or the member's words); "How it works"
  * jumps to the page's first Steps block. Under the buttons sits the hero's optional note, the
@@ -29,6 +30,7 @@ import { useLandingWordsThisMonth } from '../hooks/useLandingWordsThisMonth';
 import { useLandingWritersThisMonth } from '../hooks/useLandingWritersThisMonth';
 import { wordsOf } from '../lib/blocks';
 import { landingBlockAnchor } from '../lib/anchors';
+import { isAccentOwnSentence } from '../lib/heroTitle';
 import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 
 import { LandingJoinButton } from './LandingJoinButton';
@@ -174,6 +176,7 @@ function HeroAside(props: LandingHeroProps) {
 export function LandingHero(props: LandingHeroProps) {
   const { hero, language, extras, isPreview } = props;
   const kicker = hero === undefined ? '' : wordsOf(hero, language, 'kicker');
+  const title = hero === undefined ? '' : wordsOf(hero, language, 'title');
   const accent = hero === undefined ? '' : wordsOf(hero, language, 'title_accent');
   const intro = hero === undefined ? '' : wordsOf(hero, language, 'intro');
   const titleSize = titleSizeOf(hero);
@@ -184,9 +187,16 @@ export function LandingHero(props: LandingHeroProps) {
       <div className="flex min-w-0 flex-col gap-6">
         {kicker !== '' && <p className="eyebrow m-0">{kicker}</p>}
         <h1 className={`m-0 type-title break-words text-ink-heading ${titleSize}`}>
-          {hero === undefined ? '' : wordsOf(hero, language, 'title')}
-          {/* The title's end in raspberry, on the same line, as the board draws it. */}
-          {accent !== '' && <span className="text-link"> {accent}</span>}
+          {title}
+          {/* The title's end in raspberry: its own line when it is a sentence of its own
+              (LANDING-FIX-1a, finding F7), else on the same line, as the older boards draw it.
+              The space keeps the two apart for screen readers either way. */}
+          {accent !== '' && (
+            <span className={isAccentOwnSentence(title) ? 'block text-link' : 'text-link'}>
+              {' '}
+              {accent}
+            </span>
+          )}
         </h1>
         {intro !== '' && <p className="m-0 max-w-[500px] type-lead text-ink">{intro}</p>}
         <div className="flex flex-wrap items-center gap-4">

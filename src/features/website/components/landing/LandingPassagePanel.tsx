@@ -77,10 +77,13 @@ function PassageCard({ passage, onAnother }: { passage: LandingPassage; onAnothe
         aria-hidden="true"
         className="absolute top-0 right-8 h-[43px] w-4 bg-link [clip-path:polygon(0_0,100%_0,100%_100%,50%_calc(100%-7px),0_100%)]"
       />
-      <p id="landing-passage-label" className="eyebrow m-0 pr-12">
+      {/* The label names the card for screen readers only: no eyebrow on the page (Robert,
+          14 Dec 2026, 09:17 UTC; canvas V109 drops "A passage from…"). */}
+      <p id="landing-passage-label" className="sr-only">
         {t('website.landing.passageLabel')}
       </p>
-      <blockquote className="m-0 font-story type-reading text-ink-heading">
+      {/* The right padding keeps the first line clear of the bookmark. */}
+      <blockquote className="m-0 pr-10 font-story type-reading text-ink-heading">
         <p className="m-0">{passage.passage}</p>
       </blockquote>
       {passage.choices.length >= choicesForAGuess ? (

@@ -9,8 +9,8 @@
  *   2026, 04:51 UTC), then sees the answer with "Read from here" opening that chapter, and
  *   "Another passage" moving to another classic;
  * - the blocks come in Robert's order (4 Dec 2026, 12:52 UTC): "Everything a story needs",
- *   Trending, "Start in 3 steps", Completed, "Why readers and writers stay", then the questions;
- *   and the page shows no advert;
+ *   Trending, "Start in 3 steps", Completed, "What you get, free" (the stay block, renamed in
+ *   LANDING-FIX-1a), then the questions; and the page shows no advert;
  * - the faces strip shows members writing right now, each a link to the profile, while the flag
  *   writing_now_row is on (HERO-2);
  * - the four tabs answer the arrow keys, Home and End, and the small editor counts the words typed
@@ -151,13 +151,13 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
   test('the blocks come in Robert’s order and the page shows no advert', async ({ browser }) => {
     const page = await openLanding(browser, 'ro');
     const headings = page.getByRole('heading', { level: 2 });
-    await expect(headings.filter({ hasText: 'De ce rămân cititorii și scriitorii' })).toBeVisible();
+    await expect(headings.filter({ hasText: 'Ce primești, gratuit' })).toBeVisible();
     const expectedOrder = [
       'Tot ce îi trebuie unei povești, într-un singur loc',
       'Populare săptămâna asta',
       'Începe în 3 pași',
       'Povești terminate',
-      'De ce rămân cititorii și scriitorii',
+      'Ce primești, gratuit',
     ];
     /** Each expected heading's place on the page, or -1 while its shelf is still loading. */
     async function headingPositions(): Promise<number[]> {
@@ -170,7 +170,7 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
       .toBe(true);
     const positions = await headingPositions();
     expect([...positions].sort((first, second) => first - second)).toEqual(positions);
-    // The questions close the page, after "Why readers and writers stay".
+    // The questions close the page, after "What you get, free".
     const questionsTop = await page.locator('#questions').boundingBox();
     const stayTop = await page.locator('#landing-stay-heading').boundingBox();
     expect(questionsTop !== null && stayTop !== null && questionsTop.y > stayTop.y).toBe(true);

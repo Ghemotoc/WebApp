@@ -3,7 +3,8 @@
  * CMS-2b): picture and text, cards, steps, a quote and a call to action. Since NEWLOOK-3d (board
  * A10 of the website new look) the steps sit in one lilac box, centred, each under a big numbered
  * circle; cards are Isabelline boxes; a quote is the sky block in the reading font; the call to
- * action is a box. The Steps block carries the id the hero's "How it works" jumps to.
+ * action is a box, with the live offer line above its button when the block asks for it
+ * (offer_line, LANDING-FIX-1a). The Steps block carries the id the hero's "How it works" jumps to.
  * LANDING-CTA (boards A10d to A10g, kit `.lpquote`): a quote with a note sits on a paper card
  * with the raspberry bookmark, and the note beside it on the sky block.
  *
@@ -15,6 +16,7 @@
 import type { ReactNode } from 'react';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { OfferClosingLine } from '@/features/join-prompt/components/OfferClosingLine';
 import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
 import { cn } from '@/lib/utils';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
@@ -199,6 +201,8 @@ function CallToAction(props: BuilderBlockProps) {
     <section className="box-surface flex flex-col items-start gap-3 rounded-card border p-6 lg:p-10">
       <BlockHeading {...props} />
       {body !== '' && <p className="m-0 text-ink-muted">{body}</p>}
+      {/* The live offer line above the button, for visitors, when staff ticked it (LANDING-FIX-1a). */}
+      {block.offer_line === true && <OfferClosingLine language={language} />}
       <a href={safeLandingLink(block.link)} className={buttonClassName({ variant: 'primary' })}>
         {wordsOf(block, language, 'button_label')}
       </a>

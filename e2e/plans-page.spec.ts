@@ -59,7 +59,8 @@ test.describe('the Plans page (board A10b)', () => {
       .filter({ has: page.getByRole('heading', { level: 3, name: 'Premium' }) });
     await expect(premiumCard.getByText('Everything in Pro, plus:')).toBeVisible();
     await expect(premiumCard).toHaveClass(/border-chip-on/);
-    // The table: three plans, three groups and fifteen features; no price and no Buy button.
+    // The table: three plans, three groups and fourteen features (Read aloud left the table in
+    // LANDING-FIX-1a); no price and no Buy button.
     const table = page.getByRole('table');
     await expect(table.getByRole('columnheader')).toHaveCount(4);
     await expect(table.locator('th[scope="rowgroup"]')).toHaveText([
@@ -67,7 +68,7 @@ test.describe('the Plans page (board A10b)', () => {
       'Writing',
       'Readers and stats',
     ]);
-    await expect(table.getByRole('row')).toHaveCount(1 + 3 + 15);
+    await expect(table.getByRole('row')).toHaveCount(1 + 3 + 14);
     const noAds = table.getByRole('row', { name: /No ads/ });
     await expect(noAds.getByText('Not included')).toHaveCount(2);
     await expect(page.getByRole('button', { name: /buy/i })).toHaveCount(0);

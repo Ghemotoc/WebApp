@@ -2,12 +2,14 @@
  * LandingSteps: "Start in 3 steps" on the landing page (NEWLOOK-3b; board A02): a lilac box with
  * the heading, three numbered steps in plum circles and Join free under them. The same block
  * shows how a classic gets here on the Classics page (A18), so it takes its words as props.
- * Every word comes from the CMS (steps); the block stays away while staff leave it empty.
- * Who shows it: WebsiteHomePage. What it calls: nothing outside this file.
+ * Every word comes from the CMS (steps); the block stays away while staff leave it empty. Since
+ * LANDING-FIX-1a the live offer line sits above Join free for visitors.
+ * Who shows it: WebsiteHomePage. What it calls: OfferClosingLine.
  */
 import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { OfferClosingLine } from '@/features/join-prompt/components/OfferClosingLine';
 import { languageAttributes } from '@/lib/text-direction';
 import type { HomeSteps } from '@/schemas/websiteContent';
 
@@ -45,6 +47,8 @@ export function LandingSteps({ steps, language }: { steps: HomeSteps; language: 
           </li>
         ))}
       </ol>
+      {/* The one real deadline, above the last Join free, for visitors (LANDING-FIX-1a). */}
+      <OfferClosingLine language={language} className="-mb-4 text-center" />
       <Link to="/sign-up" className={buttonClassName({ size: 'hero' })}>
         {withBrand(steps.button)}
       </Link>

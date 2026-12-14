@@ -36,7 +36,7 @@ export function HeroPreview({ page, language }: HeroPreviewProps) {
         {...languageAttributes(language)}
         className="flex flex-col gap-4 rounded-card border border-border bg-paper p-6"
       >
-        <p className="m-0 eyebrow">{withBrand(page.eyebrow)}</p>
+        {page.eyebrow.trim() !== '' && <p className="m-0 eyebrow">{withBrand(page.eyebrow)}</p>}
         <p className="m-0 type-title break-words text-ink-heading lg:type-display">
           <HeadlineLines
             first={withBrand(page.headlineFirst)}
