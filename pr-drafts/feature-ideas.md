@@ -10,6 +10,10 @@ Format when sent: a user story (As a, I want, so that), Given/When/Then criteria
 
 ## Sent
 
+### Sent 14 Dec 2026 (doc "Product: feature ideas", Tracker rows plus category tabs; also sent to DESIGN to draw, Robert's 06:47 UTC rule)
+
+10 ideas, IDEA-20261214-1 to 10: minutes left in this chapter, a link preview card for a public bookshelf, letters and diary entries as a chapter template, what else my readers read by genre, show a reader's comment on my story page with their OK, a recipe swap or craft circle space template, a private writing target from the teacher, refuse passwords that have leaked elsewhere, title and writer under covers as an option, cups or grams recipe units. Top 3 to Robert: leaked passwords, bookshelf link card, teacher's private writing target.
+
 ### Sent 13 Dec 2026 (doc "Product: feature ideas", Tracker rows plus category tabs; also sent to DESIGN to draw, Robert's 06:47 UTC rule)
 
 11 ideas, IDEA-20261213-1 to 11: continue on my phone with a QR code, reading time that learns my own pace, tense-switch check in a draft, download a chapter in standard manuscript format, classics on screen (films and series made from them), comments I haven't answered yet, reading sprints together in spaces, a literary terms glossary with classic examples, report a wrong link preview, a private submission tracker for outside calls, an easy-read Terms and Privacy summary for teens. Top 3 to Robert: unanswered comments, manuscript format, report a wrong link preview.
