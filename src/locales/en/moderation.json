@@ -1,7 +1,6 @@
 {
   "queue": {
     "documentTitle": "Report queue · {{productName}}",
-    "eyebrow": "Staff · moderation",
     "heading": "Report queue",
     "intro": "Most urgent first. Our own moderators act on reports. The only automatic check is on pictures: it holds a flagged picture for a moderator and never decides on its own.",
     "grouped": "Reports about the same item are grouped into one case.",
@@ -350,7 +349,6 @@
   },
   "onCall": {
     "documentTitle": "On call · {{productName}}",
-    "eyebrow": "Staff · removal orders",
     "heading": "On call",
     "intro": "Who answers a removal order from an authority. The person on call is alerted first; if nobody acknowledges within 15 minutes, everyone with the on-call permission is alerted. With nobody on call, everyone is alerted at once.",
     "notAllowed": "Only staff can see the on-call rota.",

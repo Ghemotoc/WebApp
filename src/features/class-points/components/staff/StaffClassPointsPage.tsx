@@ -9,9 +9,7 @@
  * Moderation area, and the page says so to anyone else. What it calls: useClassPointFlags →
  * admin_class_point_flags(). Plain components, no doodles.
  */
-import { useTranslation } from 'react-i18next';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { SchoolsTabs } from '@/features/staff/components/schools/SchoolsTabs';
@@ -52,12 +50,10 @@ function FlagsBody() {
  */
 export function StaffClassPointsPage() {
   const { t } = useClassPointsTranslation();
-  const staff = useTranslation('staff');
   return (
     <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('staff.title')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
-        <Eyebrow>{staff.t('schoolsTabs.label')}</Eyebrow>
         <h1 className="m-0 type-title text-ink-heading">{t('staff.title')}</h1>
         <p className="m-0 text-ink-muted">{t('staff.intro')}</p>
       </div>

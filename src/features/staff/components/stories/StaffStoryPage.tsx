@@ -15,7 +15,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { InfoPill } from '@/components/ui/InfoPill';
 import { LabelRows } from '@/components/ui/LabelRows';
 import { Notice } from '@/components/ui/Notice';
@@ -149,7 +148,6 @@ export function StaffStoryPage() {
       <Link to="/staff/stories" className="text-link underline">
         {t('stories.page.back')}
       </Link>
-      <Eyebrow>{t('stories.eyebrow')}</Eyebrow>
       {failure === 'not_allowed' && <p className="m-0 text-ink-muted">{t('stories.notAllowed')}</p>}
       {failure === 'no_such_story' && (
         <p className="m-0 text-ink-muted">{t('stories.page.noSuchStory')}</p>

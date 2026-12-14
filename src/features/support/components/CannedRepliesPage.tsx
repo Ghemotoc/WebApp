@@ -12,7 +12,6 @@ import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 
@@ -81,7 +80,6 @@ export function CannedRepliesPage() {
     <PageContainer className="flex flex-col gap-6 pt-12 pb-6">
       <title>{t('staff.canned.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
-        <Eyebrow>{t('staff.eyebrow')}</Eyebrow>
         <h1 className="m-0 font-heading type-title font-bold text-ink-heading">
           {t('staff.canned.heading')}
         </h1>

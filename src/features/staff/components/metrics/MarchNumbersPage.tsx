@@ -17,7 +17,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { InfoPill } from '@/components/ui/InfoPill';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
@@ -122,7 +121,6 @@ export function MarchNumbersPage() {
     <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('metrics.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
-        <Eyebrow>{t('metrics.eyebrow')}</Eyebrow>
         <h1 className="m-0 type-title text-ink-heading">{t('metrics.heading')}</h1>
         <p className="m-0 text-ink-muted">{t('metrics.intro')}</p>
       </div>

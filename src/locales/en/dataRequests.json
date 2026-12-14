@@ -1,7 +1,6 @@
 {
   "staff": {
     "documentTitle": "Data requests · Admin",
-    "eyebrow": "Users and data",
     "heading": "Data requests",
     "intro": "Requests to see, move, correct or delete someone’s data. Each one must be answered within a month of the day it reached us; the list shows the nearest deadline first.",
     "logRequest": "Log a request",

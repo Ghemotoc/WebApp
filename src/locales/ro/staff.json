@@ -1,7 +1,6 @@
 {
   "roles": {
     "documentTitle": "Roluri în echipă · {{productName}}",
-    "eyebrow": "Echipă",
     "heading": "Roluri în echipă",
     "intro": "Cine din echipă are ce rol și ce permisiuni. Orice schimbare cere un motiv și ajunge în jurnalul de audit. Nimeni nu își poate schimba propriul rol.",
     "notAllowed": "Doar un proprietar sau un administrator poate vedea această pagină.",
@@ -227,7 +226,6 @@
   },
   "logs": {
     "documentTitle": "Jurnale · Echipa",
-    "eyebrow": "Echipa",
     "heading": "Jurnale",
     "intro": "Fiecare apel făcut de aplicație către server în ultimele 30 de zile, apelurile eșuate și erorile din browser. Nu păstrăm nimic din ce s-a trimis sau s-a primit. Când te uiți la apelurile unei persoane, se scrie în jurnalul de audit.",
     "viewsLabel": "Arată",
@@ -302,7 +300,6 @@
   },
   "auditLog": {
     "documentTitle": "Jurnal de audit · {{productName}}",
-    "eyebrow": "Echipă",
     "heading": "Jurnal de audit",
     "intro": "Cine a făcut ce, când și de ce, cu valorile dinainte și de după. Nimeni nu poate schimba sau șterge un rând, nici măcar un proprietar. Căutarea este liberă; exportul unui fișier este el însuși înregistrat.",
     "searchForm": "Caută în jurnalul de audit",
@@ -345,7 +342,6 @@
   },
   "invites": {
     "documentTitle": "Linkuri de invitație · {{productName}}",
-    "eyebrow": "Echipă",
     "heading": "Linkuri de invitație",
     "intro": "Fiecare link lasă un număr stabilit de persoane să își facă un cont, până expiră sau îl revoci. Crearea și revocarea linkurilor ajung în jurnalul de audit. Un link nu reține niciodată cine l-a folosit.",
     "open": "Fă un link de invitație",
@@ -419,7 +415,6 @@
   },
   "users": {
     "documentTitle": "Utilizatori · {{productName}}",
-    "eyebrow": "Echipă",
     "heading": "Utilizatori",
     "intro": "Găsește un cont după numele de utilizator, pseudonim, email sau ID-ul de utilizator. Contul arată starea, verificarea vârstei, sancțiunile și cazurile deschise. Fiecare acțiune și fiecare email afișat intră în jurnalul de audit.",
     "tabs": {
@@ -734,7 +729,6 @@
   },
   "waitlist": {
     "documentTitle": "Listă de așteptare · {{productName}}",
-    "eyebrow": "Echipă",
     "heading": "Listă de așteptare",
     "intro": "Aici așteaptă toți cei care s-au înscris fără invitație. Lasă oamenii să intre unul câte unul, bifându-i, sau în valuri: întâi scriitorii, pe țări dacă vrei. Fiecare primește un e-mail „Ai intrat” și o notificare în aplicație. Fiecare intrare ajunge în jurnalul de audit.",
     "notAllowed": "Doar proprietarii și administratorii pot vedea lista de așteptare.",
@@ -807,7 +801,6 @@
   },
   "metrics": {
     "documentTitle": "Cifre · {{productName}}",
-    "eyebrow": "Cifre și jurnale",
     "heading": "Cifrele testului din martie",
     "intro": "Totaluri numărate o dată pe noapte din baza de date. Nimic de aici nu numește o persoană.",
     "targetsLabel": "Țintele din martie",
@@ -1074,7 +1067,6 @@
   },
   "classics": {
     "documentTitle": "Clasice · Echipa",
-    "eyebrow": "Povești",
     "heading": "Clasice",
     "intro": "Adaugă cărți, povestiri, poezii și piese de teatru din domeniul public. O operă apare pe contul oficial de clasice, cu autorul ei real, și doar acolo unde e liberă.",
     "add": "Adaugă o operă clasică",
@@ -1295,7 +1287,6 @@
   },
   "manualChecks": {
     "documentTitle": "Verificări manuale ale vârstei",
-    "eyebrow": "Utilizatori",
     "heading": "Verificări manuale ale vârstei",
     "intro": "Persoane la care verificarea vârstei nu a mers și care au cerut să le verifice cineva. Răspunde în 5 zile lucrătoare. Vezi anul nașterii aici doar ca să decizi; fiecare cerere afișată e înregistrată. Dovada vârstei se șterge când decizi și cel târziu după 30 de zile.",
     "notAllowed": "Doar proprietarul, administratorii și moderatorii se ocupă de verificările manuale ale vârstei.",
@@ -1359,7 +1350,6 @@
   },
   "teacherChecks": {
     "documentTitle": "Verifică profesorii",
-    "eyebrow": "Profesori",
     "heading": "Verifică profesorii",
     "intro": "Un profesor moderează o clasă în care cei mai mulți au sub 18 ani, așa că școala trebuie să garanteze pentru el. După aprobare, profilul arată insigna „Profesor” și poate deține spații de clasă.",
     "footer": "Profesorii respectă aceeași regulă pentru mesaje ca orice adult: niciodată cu cei sub 16 ani, iar cu cei de 16 și 17 ani doar dacă adolescentul o activează. Munca la clasă se face în spațiul clasei, nu în mesaje private.",
@@ -1402,7 +1392,6 @@
   },
   "classSpaces": {
     "documentTitle": "Spații de clasă",
-    "eyebrow": "Școli",
     "heading": "Spații de clasă",
     "intro": "Creează o clasă pentru o școală din pilot, cu profesorul ca proprietar, apoi printează codul pe care profesorul îl dă elevilor. Profesorul are nevoie mai întâi de insigna de Profesor (Verifică profesorii).",
     "notAllowed": "Doar membrii echipei care se ocupă de școli pot deschide pagina aceasta.",
@@ -1445,7 +1434,6 @@
   },
   "staffCertificates": {
     "documentTitle": "Diplome · Echipa",
-    "eyebrow": "Școli",
     "heading": "Diplome",
     "intro": "Caută o diplomă după cod ca să vezi ce scrie pe ea și retrage-o dacă a fost emisă din greșeală sau după o încălcare a regulilor. Diplomele arată doar pseudonimul sau @numele de utilizator. Retragerea apare în jurnalul de audit, iar pagina de verificare arată apoi „retrasă”.",
     "codeLabel": "Codul diplomei",
@@ -1486,7 +1474,6 @@
   },
   "stories": {
     "documentTitle": "Povești · {{productName}}",
-    "eyebrow": "Echipă",
     "heading": "Povești",
     "intro": "Găsește orice poveste și deschide-o ca să-i vezi detaliile, capitolele și raportările. Echipa nu modifică niciodată cuvintele unei persoane care scrie. Fiecare schimbare are nevoie de un motiv, iar autorul sau autoarea află ce s-a schimbat și de ce.",
     "oneOwnerPill": "Fiecare poveste aparține unui singur ID de utilizator",

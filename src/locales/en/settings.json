@@ -1,6 +1,5 @@
 {
   "documentTitle": "Settings · Staff",
-  "eyebrow": "Staff",
   "heading": "Content settings",
   "intro": "Change how the platform works without a new release. Changes apply within a minute, and each one is logged with who, what, when and the before and after values.",
   "auditLink": "See every settings change in the audit log",

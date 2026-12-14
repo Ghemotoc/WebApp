@@ -11,7 +11,6 @@
  */
 import { Link } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { InfoPill } from '@/components/ui/InfoPill';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
@@ -177,7 +176,6 @@ export function StaffSupportInboxPage() {
     <PageContainer className="flex flex-col gap-6 pt-12 pb-6">
       <title>{t('staff.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
-        <Eyebrow>{t('staff.eyebrow')}</Eyebrow>
         <h1 className="m-0 font-heading type-title font-bold text-ink-heading">
           {t('staff.heading')}
         </h1>

@@ -1,7 +1,6 @@
 {
   "roles": {
     "documentTitle": "Staff roles · {{productName}}",
-    "eyebrow": "Staff",
     "heading": "Staff roles",
     "intro": "Who on the team holds which role and permission. Every change needs a reason and goes to the audit log. Nobody can change their own role.",
     "notAllowed": "Only an owner or admin can see this page.",
@@ -227,7 +226,6 @@
   },
   "logs": {
     "documentTitle": "Logs · Staff",
-    "eyebrow": "Staff",
     "heading": "Logs",
     "intro": "Every call the app made to the back end in the last 30 days, the calls that failed, and errors the browser hit. Nothing that was sent or came back is kept. Looking at one person’s calls is written in the audit log.",
     "viewsLabel": "Show",
@@ -302,7 +300,6 @@
   },
   "auditLog": {
     "documentTitle": "Audit log · {{productName}}",
-    "eyebrow": "Staff",
     "heading": "Audit log",
     "intro": "Who did what, when and why, with the values before and after. Nobody can change or delete a row, not even an owner. Searching is free; exporting a file is itself logged.",
     "searchForm": "Search the audit log",
@@ -345,7 +342,6 @@
   },
   "invites": {
     "documentTitle": "Invite links · {{productName}}",
-    "eyebrow": "Staff",
     "heading": "Invite links",
     "intro": "Each link lets a set number of people sign up, until it expires or you revoke it. Making and revoking links goes to the audit log. A link never records who used it.",
     "open": "Make an invite link",
@@ -419,7 +415,6 @@
   },
   "users": {
     "documentTitle": "Users · {{productName}}",
-    "eyebrow": "Staff",
     "heading": "Users",
     "intro": "Find an account by its username, pen name, email or user ID. Opening an account shows its status, age check, sanctions and open cases. Every action and every email shown goes to the audit log.",
     "tabs": {
@@ -734,7 +729,6 @@
   },
   "waitlist": {
     "documentTitle": "Waitlist · {{productName}}",
-    "eyebrow": "Staff",
     "heading": "Waitlist",
     "intro": "Everyone who signed up without an invite waits here. Let people in one by one with the ticks, or in a wave: writers first, by country if you like. Each person gets a \"You’re in\" email and a notice in the app. Every admission goes to the audit log.",
     "notAllowed": "Only owners and admins can see the waiting list.",
@@ -807,7 +801,6 @@
   },
   "metrics": {
     "documentTitle": "Metrics · {{productName}}",
-    "eyebrow": "Metrics and logs",
     "heading": "The March test numbers",
     "intro": "Totals counted once a night from the database. Nothing here names a person.",
     "targetsLabel": "The March targets",
@@ -1074,7 +1067,6 @@
   },
   "classics": {
     "documentTitle": "Classics · Staff",
-    "eyebrow": "Stories",
     "heading": "Classics",
     "intro": "Add public-domain books, stories, poems and plays. A work is published under the official classics account, with its real author as the byline, and only where it is free.",
     "add": "Add a classic work",
@@ -1295,7 +1287,6 @@
   },
   "manualChecks": {
     "documentTitle": "Manual age checks",
-    "eyebrow": "Users",
     "heading": "Manual age checks",
     "intro": "People whose age check didn’t work and who asked for a person to check. Answer within 5 working days. You see the year of birth here only to decide; every request shown is logged. A proof of age is deleted when you decide, and after 30 days at the latest.",
     "notAllowed": "Only the owner, admins and moderators handle manual age checks.",
@@ -1359,7 +1350,6 @@
   },
   "teacherChecks": {
     "documentTitle": "Verify teachers",
-    "eyebrow": "Teachers",
     "heading": "Verify teachers",
     "intro": "A teacher moderates a class of mostly under-18s, so the school must vouch for them. Once approved, their profile shows a “Teacher” badge and they can own class spaces.",
     "footer": "Teachers follow the same messaging rule as every adult: never with under-16s, and with 16 and 17-year-olds only if the teen turns it on. Class work happens in the class space, not in private messages.",
@@ -1402,7 +1392,6 @@
   },
   "classSpaces": {
     "documentTitle": "Class spaces",
-    "eyebrow": "Schools",
     "heading": "Class spaces",
     "intro": "Set up a class for a pilot school, with its teacher as the owner, then print the code for the teacher to give the students. The teacher needs the Teacher badge first (Verify teachers).",
     "notAllowed": "Only staff who look after schools can open this page.",
@@ -1445,7 +1434,6 @@
   },
   "staffCertificates": {
     "documentTitle": "Certificates · Staff",
-    "eyebrow": "Schools",
     "heading": "Certificates",
     "intro": "Find a certificate by its code to see what it says and revoke it if it was made in error or after a rule breach. Certificates show only the pen name or @username. Revoking is in the audit log and the check page then says “revoked”.",
     "codeLabel": "Certificate code",
@@ -1486,7 +1474,6 @@
   },
   "stories": {
     "documentTitle": "Stories · {{productName}}",
-    "eyebrow": "Staff",
     "heading": "Stories",
     "intro": "Find any story and open it to see its details, its chapters and its reports. Staff never edit a writer’s words. Every change needs a reason, and the writer is told what changed and why.",
     "oneOwnerPill": "Each story belongs to one user ID",

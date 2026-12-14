@@ -20,7 +20,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { Button } from '@/components/ui/Button';
 import { PageContainer } from '@/components/ui/PageContainer';
@@ -160,7 +159,6 @@ export function ModerationQueuePage() {
     <PageContainer className="flex flex-col gap-6 pt-12 pb-6">
       <title>{t('queue.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
-        <Eyebrow>{t('queue.eyebrow')}</Eyebrow>
         <h1 className="m-0 font-heading type-title font-bold text-ink-heading">
           {t('queue.heading')}
         </h1>

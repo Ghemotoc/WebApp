@@ -658,7 +658,6 @@
     "addSuggested": "Add the genre {{genre}}"
   },
   "writeEmpty": {
-    "kicker": "Write",
     "title": "Nothing written yet",
     "lead": "Stories, poems and plays show here once they are started, with how readers respond after the first chapter is out.",
     "newStory": "New story",

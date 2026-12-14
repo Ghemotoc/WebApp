@@ -11,7 +11,6 @@
  */
 import { useTranslation } from 'react-i18next';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { registerModerationTranslations } from '@/features/moderation/registerModerationTranslations';
@@ -76,7 +75,6 @@ export function ManualAgeChecksPage() {
     <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('manualChecks.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
-        <Eyebrow>{t('manualChecks.eyebrow')}</Eyebrow>
         <h1 className="m-0 type-title text-ink-heading">{t('manualChecks.heading')}</h1>
         <p className="m-0 text-ink-muted">{t('manualChecks.intro')}</p>
       </div>
