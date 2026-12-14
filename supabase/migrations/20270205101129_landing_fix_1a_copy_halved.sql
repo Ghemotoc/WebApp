@@ -21,10 +21,11 @@
 --    (until 31 Jan 2027) shows above Join free for visitors and hides itself after its end date.
 --    Plans gets a second version from 1 Feb 2027 without the offer sentence in its intro.
 --    Layouts stay as they are: each page's own hero and signature section is LANDING-FIX-1b.
--- 4. A new version of the home page in English and Romanian from today: no line above the title,
---    the facts line "Notes on any line · No AI training on stories · Free to join" (Robert canvas
---    comment, 14 Dec 2026, 09:06 UTC), the halved tab texts (the Write tab keeps the full
---    sentence with "today": Robert, 14 Dec 2026, 09:19 UTC), steps and "What you get, free".
+-- 4. The home page in English and Romanian (a seeded version is changed in place, as HEADLINE-1
+--    did): no line above the title, the facts line "Notes on any line · No AI training on
+--    stories · Free to join" (Robert canvas comment, 14 Dec 2026, 09:06 UTC), the halved tab
+--    texts (the Write tab keeps the full sentence with "today": Robert, 14 Dec 2026, 09:19 UTC),
+--    steps and "What you get, free".
 -- 5. New versions of eight questions, halved. "Who can join?" and "How do you check age?" now say
 --    the UK, Australia and Brazil "add an age check": since DIDIT-LIVE (#858) sign-up there is
 --    open, so "opens once the age check is ready" no longer holds. "Is it free?" keeps its
@@ -1155,8 +1156,9 @@ drop function pg_temp.publish_landing_copy(text, jsonb, date);
 /* ---------- 4. The home page ---------- */
 
 /**
- * pg_temp.publish_home_copy: publishes, from today, a new version of the live home page in one
- * language with the halved copy laid over it. A temporary function.
+ * pg_temp.publish_home_copy: lays the halved copy over the live home page in one language. A
+ * seeded version is changed where it stands; a version staff published gets a new version on top,
+ * live from today. A temporary function.
  * Inputs: the language and the changes as a list of (path, words) pairs.
  * Every other field of the live version stays as it is, so staff edits elsewhere on the page win.
  * Errors: raises check_violation when the result would not pass Publish in the editor.
@@ -1181,13 +1183,18 @@ begin
       new_content := jsonb_set(new_content,
         array(select jsonb_array_elements_text(change -> 'path')), change -> 'words', true);
     end loop;
-    -- Step 2: the same checks as Publish; then the version, live from today.
+    -- Step 2: the same checks as Publish.
     content_problems := public.cms_home_page_problems(new_content);
     if cardinality(content_problems) > 0 then
       raise exception 'The % home page has problems: %', wanted_language, content_problems
         using errcode = 'check_violation';
     end if;
-    if new_content is distinct from live_row.content then
+    -- Step 3: a seeded version (no staff author) is changed where it stands, the way earlier
+    -- copy migrations did (HEADLINE-1, OFFER-1), so the home page keeps one seeded version per
+    -- language; a version staff published stays in its history and a new one goes live on top.
+    if new_content is distinct from live_row.content and live_row.user_id is null then
+      update public.cms_versions set content = new_content where id = live_row.id;
+    elsif new_content is distinct from live_row.content then
       insert into public.cms_versions
         (content_kind, entry_key, market_code, language_code, content, status, show_from, published_at)
       values (live_row.content_kind, live_row.entry_key, live_row.market_code,

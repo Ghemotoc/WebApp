@@ -23,6 +23,8 @@ select plan(13);
 
 create temporary table counted on commit drop as
   select coalesce(public.landing_classics_count(), 0) as before_count;
+-- The visitor below reads it too.
+grant select on counted to anon;
 
 insert into public.classic_authors (name, died_year) values ('Landing Author 525', 1890);
 insert into public.stories (user_id, slug, title, blurb, language_code, category_id,
