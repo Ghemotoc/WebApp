@@ -167,7 +167,7 @@ test.describe('parental consent (S1-E2-03)', () => {
     await page.getByRole('textbox', { name: 'Email' }).fill(parentEmail);
     await page.getByRole('button', { name: 'Send the email' }).click();
     await expect(page.getByText('We emailed your parent or guardian')).toBeVisible();
-    await expect(page.getByText(/If nobody says yes by/)).toBeVisible();
+    await expect(page.getByText(/No yes by/)).toBeVisible();
   });
 
   test('the parent agrees from the emailed link', async ({ browser }) => {

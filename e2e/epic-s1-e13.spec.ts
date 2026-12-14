@@ -182,7 +182,7 @@ test.describe('epic S1-E13 journeys', () => {
     const epubStarted = page.waitForEvent('download');
     await dialog.getByRole('button', { name: 'Make EPUB' }).click();
     expect((await epubStarted).suggestedFilename()).toBe('statia-meteo-seed01.epub');
-    await expect(block.getByText(/Your EPUB is saved as statia-meteo-seed01\.epub/)).toBeVisible();
+    await expect(block.getByText(/Saved as statia-meteo-seed01\.epub/)).toBeVisible();
     // Step 3: seven days on, the nightly clean-up removes the Word copy (S1-E13-04).
     runSql(`update public.exports set ready_at = now() - interval '8 days',
         expires_at = now() - interval '1 day' where user_id = '${adultWriterId}';

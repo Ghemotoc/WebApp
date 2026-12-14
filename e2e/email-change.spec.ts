@@ -120,7 +120,7 @@ test.describe('email address in Settings (S1-E2-05)', () => {
     await page.goto('/settings#account');
     const panel = page.getByRole('region', { name: 'Email address' });
     await expect(panel.getByText(oldAddress)).toBeVisible();
-    await expect(panel.getByText(/Only you can see it/)).toBeVisible();
+    await expect(panel.getByText(/Only you see it\. Never on the profile/)).toBeVisible();
 
     // The public profile never shows it.
     await page.goto(`/u/${username}`);
@@ -135,9 +135,7 @@ test.describe('email address in Settings (S1-E2-05)', () => {
     await panel.getByLabel('New email address').fill(newAddress);
     await panel.getByRole('button', { name: 'Change email' }).click();
     await expect(panel.getByText(/Codes sent to/)).toBeVisible();
-    await expect(
-      panel.getByText(`Waiting to change to ${newAddress}`, { exact: false }),
-    ).toBeVisible();
+    await expect(panel.getByText(`Changing to ${newAddress}`, { exact: false })).toBeVisible();
 
     // The two code boxes pass axe at every width, theme and language while the change waits.
     for (const view of everyView(['/settings'])) {

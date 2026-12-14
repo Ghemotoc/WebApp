@@ -120,7 +120,7 @@ test.describe('"No thanks" and what a parent agreed to (IDEAS-2c2)', () => {
     // Step 1: agreed: the date and what it covers.
     const page = await openAs(browser, 'kid_14_ok', '/settings#parent-consent');
     const section = page.getByRole('region', { name: 'What your parent or guardian agreed to' });
-    await expect(section.getByText(/Your parent or guardian agreed on/)).toBeVisible();
+    await expect(section.getByText(/guardian agreed on/)).toBeVisible();
     await expect(section.getByText(/Publish stories, comment/)).toBeVisible();
     await page.context().close();
     // Step 2: withdrawn, while consent is needed: the notice on every page says so plainly.

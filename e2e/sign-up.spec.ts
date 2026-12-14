@@ -123,7 +123,7 @@ test('an invited adult signs up, confirms the email from Mailpit and is confirme
     await fillSignUp(page, address, 'a long and private passphrase');
     await page.getByRole('button', { name: 'Join free' }).click();
     await expect(
-      page.getByRole('status').getByText(new RegExp(`We sent a link to ${address}`)),
+      page.getByRole('status').getByText(new RegExp(`Link sent to ${address}`)),
     ).toBeVisible();
 
     // Until the link is opened the account can't write.

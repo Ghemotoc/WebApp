@@ -118,7 +118,7 @@ test.describe('EPUB of a completed story', () => {
     await dialog.getByRole('button', { name: 'Make EPUB' }).click();
     const download = await downloadStarted;
     expect(download.suggestedFilename()).toBe('statia-meteo-seed01.epub');
-    await expect(page.getByText('Your EPUB is saved as statia-meteo-seed01.epub.')).toBeVisible();
+    await expect(page.getByText(/Saved as statia-meteo-seed01\.epub/)).toBeVisible();
     // Step 2: read the book back.
     const bytes = await readFile((await download.path()) ?? '');
     expect(bytes.subarray(30, 38).toString()).toBe('mimetype');

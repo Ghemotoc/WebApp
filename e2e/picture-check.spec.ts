@@ -93,9 +93,7 @@ test.describe('the picture check (S1-E10-05)', () => {
     await page
       .getByLabel('Upload a picture')
       .setInputFiles({ name: 'me_fail.png', mimeType: 'image/png', buffer: tinyPng });
-    await expect(
-      page.getByText(/will look at your picture before others can see it/),
-    ).toBeVisible();
+    await expect(page.getByText(/checks this picture before others see it/)).toBeVisible();
     const caseId = runSql(
       `select case_id from public.picture_checks where user_id = '${writerId}' and status = 'held' order by created_at desc limit 1`,
     );

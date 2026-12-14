@@ -276,7 +276,7 @@ test.describe('ways to log in', () => {
     await expect(
       page.getByRole('heading', { name: 'An account already uses this email' }),
     ).toBeVisible();
-    await expect(page.getByText('Settings, under Ways to log in', { exact: false })).toBeVisible();
+    await expect(page.getByText('Settings › Ways to log in', { exact: false })).toBeVisible();
   });
 
   test('Settings lists the ways in and asks the database before connecting Google', async ({

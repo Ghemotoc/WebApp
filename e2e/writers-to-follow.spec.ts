@@ -134,7 +134,7 @@ test.describe('Writers to follow and the parent’s separate yes (S1-E5-11, S1-E
     ).toBeVisible();
     await page.getByRole('button', { name: 'Yes, you may suggest them' }).click();
     await expect(
-      page.getByText('You said yes, so readers may see @kid_14_ok among our suggestions.'),
+      page.getByText('You said yes. Readers may see @kid_14_ok in suggestions.'),
     ).toBeVisible();
     expect(
       runSql(`select count(*) from public.notifications

@@ -119,7 +119,7 @@ test.describe('suspected child abuse images (ADMIN-2e2b)', () => {
     browser,
   }) => {
     const page = await writerUploads(browser, matchCharacterId, 'portrait_match.png');
-    await expect(page.getByText(/before others can see it/)).toBeVisible();
+    await expect(page.getByText(/before others (can )?see it/)).toBeVisible();
     await page.context().close();
     await expect.poll(() => filesOf(matchCharacterId)).toBe('0');
     expect(
@@ -136,7 +136,7 @@ test.describe('suspected child abuse images (ADMIN-2e2b)', () => {
     browser,
   }) => {
     const writerPage = await writerUploads(browser, rejectCharacterId, 'portrait.png');
-    await expect(writerPage.getByText(/will look at your picture before others/)).toBeVisible();
+    await expect(writerPage.getByText(/before others (can )?see it/)).toBeVisible();
     await writerPage.context().close();
 
     const page = await openAs(browser, 'moderator', '/staff/pictures');

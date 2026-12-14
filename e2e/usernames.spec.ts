@@ -83,7 +83,7 @@ test.describe('usernames and pen names (S1-E2-04)', () => {
     await username.fill('TEEN_I7');
     await expect(page.getByText(/Username taken/)).toBeVisible();
     await username.fill('ms teacher');
-    await expect(page.getByText(/A username can’t have spaces/)).toBeVisible();
+    await expect(page.getByText(/No spaces\. Use a dot or underscore/)).toBeVisible();
 
     // A free name, a pen name, and the account can write.
     await username.fill('ms.popescu');
