@@ -8,6 +8,7 @@
  * text in the website namespace.
  * Who shows it: LandingBlockView. What it calls: LandingWriteSketch and wordsOf.
  */
+import { SplitHeadingWords } from '@/components/ui/SplitHeadingWords';
 import { LandingWriteSketch } from '@/features/website/components/landing/LandingWriteSketch';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
 
@@ -32,8 +33,9 @@ export function TryEditorBlock({ block, language }: TryEditorBlockProps) {
       {/* Step 1: what the block offers, in the CMS's words. */}
       <div className="flex min-w-0 flex-col gap-3">
         {kicker !== '' && <p className="eyebrow m-0">{kicker}</p>}
+        {/* A heading beside the editor: at most three words a line (SPLIT-HEADINGS). */}
         <h2 className="m-0 type-h2 text-ink-heading wrap-anywhere">
-          {wordsOf(block, language, 'heading')}
+          <SplitHeadingWords heading={wordsOf(block, language, 'heading')} />
         </h2>
         {body !== '' && <p className="m-0 type-long text-ink">{body}</p>}
       </div>

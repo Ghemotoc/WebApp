@@ -11,6 +11,7 @@
  * Who shows it: LandingBlockView. What it calls: CmsMarkdown, wordsOf and brand.
  */
 
+import { SplitHeadingWords } from '@/components/ui/SplitHeadingWords';
 import { brand } from '@/config/brand';
 import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
@@ -81,8 +82,9 @@ export function LandingQuestions({ block, language }: LandingQuestionsProps) {
   return (
     <section className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
       <div className="flex flex-col gap-3">
+        {/* A heading beside the questions: at most three words a line (SPLIT-HEADINGS). */}
         <h2 className="m-0 type-h2 text-ink-heading lg:type-display">
-          {wordsOf(block, language, 'heading')}
+          <SplitHeadingWords heading={wordsOf(block, language, 'heading')} />
         </h2>
         <ContactLine language={language} />
       </div>
