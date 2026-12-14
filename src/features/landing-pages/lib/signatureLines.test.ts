@@ -15,9 +15,11 @@ describe('parseFacts', () => {
   });
 
   it('keeps a line without a bar as plain words and skips empty lines', () => {
-    expect(parseFacts('Priced per school.\n\nNo ads. | Pupils’ data is never sold.')).toEqual([
+    expect(
+      parseFacts('Priced per school.\n\nNo real names stored. | Pupils’ data is never sold.'),
+    ).toEqual([
       { start: '', rest: 'Priced per school.' },
-      { start: 'No ads.', rest: 'Pupils’ data is never sold.' },
+      { start: 'No real names stored.', rest: 'Pupils’ data is never sold.' },
     ]);
   });
 });

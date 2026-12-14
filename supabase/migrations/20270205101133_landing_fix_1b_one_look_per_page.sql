@@ -424,10 +424,10 @@ select pg_temp.lay_out_page('teachers', $json$[
   "merge": "teachers-hero",
   "fields": {
    "en": {
-    "facts": "Priced per school. | Ask for a quote.\nPupils’ data stays in the EU. | Ireland, under a data agreement.\nNo ads. | Pupils’ data is never sold."
+    "facts": "Priced per school. | Ask for a quote.\nPupils’ data stays in the EU. | Ireland, under a data agreement.\nNo real names stored. | Pupils’ data is never sold."
    },
    "ro": {
-    "facts": "Preț pentru fiecare școală. | Cere o ofertă.\nDatele elevilor rămân în UE. | Irlanda, cu un acord de prelucrare a datelor.\nFără reclame. | Datele elevilor nu se vând niciodată."
+    "facts": "Preț pentru fiecare școală. | Cere o ofertă.\nDatele elevilor rămân în UE. | Irlanda, cu un acord de prelucrare a datelor.\nNu păstrăm nume reale. | Datele elevilor nu se vând niciodată."
    }
   }
  },
@@ -441,7 +441,7 @@ select pg_temp.lay_out_page('teachers', $json$[
     "heading": "What a head teacher asks first",
     "entries": [
      {"title": "Price", "body": "Priced per school. Ask for a quote."},
-     {"title": "Pupils’ data", "body": "In the EU (Ireland), under a data agreement."},
+     {"title": "Pupils’ data", "body": "We store no real names: only a username, an email and a date of birth. Kept in the EU (Ireland), under a data agreement."},
      {"title": "Ads", "body": "None. Every pupil gets Premium free."},
      {"title": "Age and consent", "body": "A date of birth; a parent agrees where the law asks."},
      {"title": "Countries", "body": "Schools in Sweden, Denmark, Norway, Romania and Moldova."}
@@ -451,7 +451,7 @@ select pg_temp.lay_out_page('teachers', $json$[
     "heading": "Ce întreabă întâi un director",
     "entries": [
      {"title": "Preț", "body": "Stabilit pentru fiecare școală. Cere o ofertă."},
-     {"title": "Datele elevilor", "body": "În UE (Irlanda), cu un acord de prelucrare a datelor."},
+     {"title": "Datele elevilor", "body": "Nu păstrăm nume reale: doar un nume de utilizator, un email și data nașterii. Stocate în UE (Irlanda), cu un acord de prelucrare a datelor."},
      {"title": "Reclame", "body": "Niciuna. Fiecare elev primește Premium gratuit."},
      {"title": "Vârstă și acord", "body": "Data nașterii; un părinte își dă acordul unde cere legea."},
      {"title": "Țări", "body": "Școli din Suedia, Danemarca, Norvegia, România și Moldova."}
