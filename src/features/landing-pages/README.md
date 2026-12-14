@@ -43,6 +43,11 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
 - `lib/classicsCount.ts`, `hooks/useLandingClassicsCount.ts` and `lib/heroTitle.ts`: the real
   classics count for `{{classicsCount}}` and the hero's raspberry line on its own line when the
   title is a finished sentence (bundle LANDING-FIX-1a).
+- `lib/heroLook.ts`, `components/HeroLooks.tsx`, `components/HeroText.tsx`,
+  `components/FirstChapterPaper.tsx`, `components/SignatureBlocks.tsx` (with
+  `ThreeWaysBlock.tsx`, `NoticeboardBlock.tsx` and `TermBlocks.tsx`) and `lib/signatureLines.ts`:
+  each landing page's own hero and signature section (bundle LANDING-FIX-1b, boards A10dp to
+  A10gp).
 - `lib/blocks.ts`: adding, moving and changing blocks without a server; `lib/problemLabels.ts`:
   names the fields the server says to fix.
 

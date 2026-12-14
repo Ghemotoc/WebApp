@@ -8,6 +8,8 @@
  * admin's own). From the take-down date the page says "Ended on 30 November" above
  * everything else (criterion 11; user story 1.10).
  * Who shows it: LandingPageScreen for visitors, and the editor's phone and desktop previews.
+ * LANDING-FIX-1b: each page's hero has its own look (lib/heroLook.ts); the Write and Read heroes
+ * take in the page's try_editor or first_chapter block (its "partner").
  * What it calls: LandingHero, then LandingBlockView for every block after it, handing each the
  * page's main button (LandingJoinButton), which the Steps block draws again under its steps.
  * A page that ends in its own call to action (LANDING-CTA) leaves the steps without the button,
@@ -23,6 +25,7 @@ import { ContestResultsBlock } from './ContestResultsBlock';
 import { LandingBlockView } from './LandingBlockView';
 import { LandingHero } from './LandingHero';
 import { LandingJoinButton } from './LandingJoinButton';
+import { heroPartnerOf } from '../lib/heroLook';
 import { languageAttributes } from '@/lib/text-direction';
 
 /** What the view needs. */
@@ -101,7 +104,10 @@ export function LandingPageView({
 }: LandingPageViewProps) {
   // Step 1: the hero is the first block; the checks before publishing make sure there is one.
   const hero = content.blocks.find((block) => block.kind === 'hero');
-  const rest = content.blocks.filter((block) => block.kind !== 'hero');
+  // LANDING-FIX-1b: the Write and Read heroes hold the page's try-it editor or first chapter
+  // themselves, so that block is drawn inside the hero and left out of the list below.
+  const partner = heroPartnerOf(hero, content.blocks);
+  const rest = content.blocks.filter((block) => block.kind !== 'hero' && block !== partner);
   // The steps repeat the main button only on a page with no call to action of its own.
   const hasCallToAction = rest.some((block) => block.kind === 'call_to_action');
   const joinButton = hasCallToAction ? undefined : (
@@ -113,6 +119,7 @@ export function LandingPageView({
       {/* Step 2: the hero box with the page's one h1 and the live count (board A10). */}
       <LandingHero
         hero={hero}
+        partner={partner}
         content={content}
         theme={content.theme}
         language={language}

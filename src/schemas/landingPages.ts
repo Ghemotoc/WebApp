@@ -50,6 +50,13 @@ export const landingBlockKinds = [
   // PLANS-1 (board A10b): the plan cards and the plans side by side, for the Plans page.
   'plan_cards',
   'plan_table',
+  // LANDING-FIX-1b (doc tab "Layout: one look per page", approved by Robert, 14 Dec 2026): each
+  // landing page's own signature section.
+  'three_ways',
+  'story_shelves',
+  'noticeboard',
+  'timeline',
+  'facts_table',
 ] as const;
 export type LandingBlockKind = (typeof landingBlockKinds)[number];
 
@@ -61,10 +68,13 @@ export const landingBlockFamilies = [
   { family: 'top', kinds: ['hero'] },
   { family: 'words', kinds: ['text', 'picture_text', 'quote'] },
   // LANDING-CTA: the two blocks a visitor can use before joining (boards A10d and A10e).
-  { family: 'try', kinds: ['try_editor', 'first_chapter'] },
-  { family: 'lists', kinds: ['cards', 'steps', 'questions'] },
+  { family: 'try', kinds: ['try_editor', 'first_chapter', 'three_ways'] },
+  {
+    family: 'lists',
+    kinds: ['cards', 'steps', 'questions', 'timeline', 'facts_table', 'noticeboard'],
+  },
   { family: 'contest', kinds: ['key_dates', 'who_can_enter', 'prize', 'how_to_enter', 'rules'] },
-  { family: 'stories', kinds: ['featured'] },
+  { family: 'stories', kinds: ['featured', 'story_shelves'] },
   { family: 'plans', kinds: ['plan_cards', 'plan_table'] },
   { family: 'ending', kinds: ['call_to_action', 'remind_me'] },
 ] as const satisfies readonly { family: string; kinds: readonly LandingBlockKind[] }[];
@@ -107,6 +117,8 @@ export const landingFieldRules: Record<
     { field: 'showcase_text', longest: 600, isRequired: false },
     { field: 'showcase_lines', longest: 600, isRequired: false },
     { field: 'showcase_meta', longest: 120, isRequired: false },
+    // LANDING-FIX-1b (board A10gp): the facts beside the title, one a line, up to four.
+    { field: 'facts', longest: 400, isRequired: false },
   ],
   text: [
     { field: 'heading', longest: 80, isRequired: true },
@@ -185,6 +197,37 @@ export const landingFieldRules: Record<
     { field: 'rows', longest: 8000, isRequired: true },
     { field: 'note', longest: 300, isRequired: false },
   ],
+  // LANDING-FIX-1b (board A10d): one paragraph shown three ways, in a notes app, in the editor and
+  // published with a reader's note on one line. lib/threeWays.ts reads the fields.
+  three_ways: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 200, isRequired: false },
+    { field: 'notes_label', longest: 60, isRequired: true },
+    { field: 'notes_meta', longest: 40, isRequired: false },
+    { field: 'editor_label', longest: 60, isRequired: true },
+    { field: 'editor_title', longest: 120, isRequired: true },
+    { field: 'published_label', longest: 60, isRequired: true },
+    { field: 'published_title', longest: 120, isRequired: true },
+    { field: 'passage', longest: 300, isRequired: true },
+    { field: 'highlight', longest: 200, isRequired: false },
+    { field: 'note_by', longest: 40, isRequired: false },
+    { field: 'note', longest: 200, isRequired: false },
+  ],
+  // LANDING-FIX-1b (board A10e): Trending and Completed, the real shelves Discover shows.
+  story_shelves: [{ field: 'heading', longest: 80, isRequired: false }],
+  // LANDING-FIX-1b (board A10f): forums and spaces pinned side by side, then a few facts. One line
+  // per pin ("Title | the line under it"); lib/noticeboard.ts reads them.
+  noticeboard: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'forums_heading', longest: 120, isRequired: true },
+    { field: 'forums', longest: 800, isRequired: true },
+    { field: 'spaces_heading', longest: 120, isRequired: true },
+    { field: 'spaces', longest: 800, isRequired: true },
+    { field: 'facts', longest: 400, isRequired: false },
+  ],
+  // LANDING-FIX-1b (board A10g): a term week by week, and the facts a head teacher asks first.
+  timeline: [{ field: 'heading', longest: 80, isRequired: true }],
+  facts_table: [{ field: 'heading', longest: 80, isRequired: true }],
 };
 
 /**
@@ -228,7 +271,20 @@ export const landingLinkKinds: readonly LandingBlockKind[] = ['rules', 'call_to_
 export const landingEntryCounts = {
   cards: { fewest: 2, most: 4 },
   steps: { fewest: 2, most: 6 },
+  // LANDING-FIX-1b: a term's weeks (board A10g) and a facts table's rows.
+  timeline: { fewest: 2, most: 6 },
+  facts_table: { fewest: 2, most: 8 },
 } as const;
+
+/**
+ * The line-by-line fields of LANDING-FIX-1b and how many lines each may hold: a hero's facts and
+ * a noticeboard's pins and facts. The same limits are in landing_signature_problems().
+ */
+export const landingLineCounts: Record<string, { fewest: number; most: number }> = {
+  forums: { fewest: 1, most: 6 },
+  spaces: { fewest: 1, most: 6 },
+  facts: { fewest: 0, most: 4 },
+};
 export type LandingEntryKind = keyof typeof landingEntryCounts;
 
 /** The limits of one card or step. */
