@@ -302,6 +302,11 @@ export const landingBlockSchema = z.object({
    * "Start reading" opens Discover and "Write to us" opens Contact us).
    */
   button_direct: z.boolean().optional(),
+  /**
+   * call_to_action only: the live early-member offer line (Staff › Website › Offer banner) shows
+   * above the button for visitors, and hides itself after its end date (LANDING-FIX-1a).
+   */
+  offer_line: z.boolean().optional(),
 });
 export type LandingBlock = z.infer<typeof landingBlockSchema>;
 

@@ -10,34 +10,20 @@
  * everywhere at once. The × ("Hide this notice") hides the line on this device until staff write a
  * new one.
  * Who shows it: AppLayout, above the header on every public page.
- * What it calls: useSession and useFeatureFlags (who is looking), useOfferBanner (the words) and
- * lib/hiddenOfferBanner.ts (the ×).
+ * What it calls: useVisitorOfferLine (who is looking and the words, shared with the closing line
+ * on landing pages) and lib/hiddenOfferBanner.ts (the ×).
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { CrossIcon } from '@/components/icons/CrossIcon';
-import { useSession } from '@/features/auth/hooks/useSession';
-import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 
-import { useOfferBanner } from '../hooks/useOfferBanner';
+import { useVisitorOfferLine } from '../hooks/useVisitorOfferLine';
 import { readHiddenOfferBanner, saveHiddenOfferBanner } from '../lib/hiddenOfferBanner';
 
 /** Where "See plans" goes: the Plans landing page (board A10b). */
 export const plansPageAddress = '/c/plans';
-
-/**
- * Whether the banner may show: a visitor who isn't logged in, once the session is known (so a
- * member never sees it flash), while staff have the flag on.
- *
- * @returns true for a visitor with the flag on
- */
-function useIsVisitorWithBanner(): boolean {
-  const { userId, isKnown } = useSession();
-  const { isOn } = useFeatureFlags();
-  return isKnown && userId === null && isOn('offer_banner', false);
-}
 
 /**
  * Renders the strip, or nothing for a member, while the flag is off, when no line is live or when
@@ -46,14 +32,12 @@ function useIsVisitorWithBanner(): boolean {
  * @returns the strip, or nothing
  */
 export function OfferBanner() {
-  const { t, i18n } = useTranslation();
-  const isWanted = useIsVisitorWithBanner();
+  const { t } = useTranslation();
   // Step 1: the line in the interface language ("ro", "en"), read only for a visitor.
-  const languageCode = (i18n.resolvedLanguage ?? 'en').split('-')[0] ?? 'en';
-  const words = useOfferBanner(isWanted, languageCode);
+  const words = useVisitorOfferLine();
   // Step 2: the line this device hid, if any; a new line from staff shows again.
   const [hiddenWords, setHiddenWords] = useState(readHiddenOfferBanner);
-  if (!isWanted || words === null || words === hiddenWords) return null;
+  if (words === null || words === hiddenWords) return null;
   return (
     <section
       aria-label={t('shell.offerBanner.label')}

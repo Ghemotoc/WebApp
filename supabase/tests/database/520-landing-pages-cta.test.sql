@@ -78,9 +78,9 @@ select is(
      and btrim(coalesce(public.landing_page(slugs.slug)->'content'->'blocks'->0->'ro'->>'showcase_alt', '')) <> ''),
   4, 'each page opens with a hero that shows the product, described in Romanian');
 select is(public.landing_page('write')->'content'->'blocks'->0->'en'->>'title',
-  'Write stories online, one chapter at a time', 'the Write page opens with its English title');
+  'Write stories online, one chapter at a time.', 'the Write page opens with its English title');
 select is(public.landing_page('read')->'content'->'blocks'->0->'ro'->>'title',
-  'Citește povești online, gratuit', 'the Read page has its Romanian title');
+  'Citește povești online, gratuit.', 'the Read page has its Romanian title');
 select is(public.landing_page('write')->'content'->'blocks'->1->>'kind', 'try_editor',
   'the Write page lets a visitor try the editor');
 select is(public.landing_page('read')->'content'->'blocks'->1->>'kind', 'first_chapter',

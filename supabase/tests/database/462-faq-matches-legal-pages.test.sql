@@ -8,7 +8,9 @@
 -- back a promise the legal pages dropped (Yoti, the waiting list, invitation-only joining, sponsors
 -- paying for the site, AI crawlers "blocked"). content/legal/promises.json lists those promises.
 -- The "Who can join?" answer names no fixed age since AGEFREE-1 (Robert, 10 Dec 2026), and since
--- OFFER-1 follows Terms 1.0 (under-18s join on their date of birth; UK, Australia, Brazil wait).
+-- OFFER-1 follows Terms 1.0 (under-18s join on their date of birth). LANDING-FIX-1a (Robert, 14 Dec
+-- 2026, 09:15 UTC) halved the answers; the UK, Australia and Brazil now "add an age check", since
+-- DIDIT-LIVE opened sign-up there.
 begin;
 
 create extension if not exists pgtap with schema extensions;
@@ -34,10 +36,10 @@ select is(
 select is(
   (select live.content ->> 'answer' from public.website_content('question', 'RO', 'en') as live
    where live.entry_key = 'who-can-join'),
-  'Anyone old enough for the country they live in, without an invitation. The minimum age depends on the country (Ages by country, in the Terms), and below your country''s age for consent a parent or guardian has to agree first. Sign-up from the UK, Australia and Brazil opens once the age check is ready there.',
-  'the answer to "Who can join?" matches Terms 1.0: the age depends on the country, no invitation (OFFER-1)');
+  'Anyone old enough in their country; the age differs by country. Below it, a parent or guardian agrees first. The UK, Australia and Brazil add an age check.',
+  'the answer to "Who can join?" matches Terms 1.0: the age depends on the country (OFFER-1, halved in LANDING-FIX-1a)');
 select ok(
-  (select live.content ->> 'answer' like 'At sign-up you give your full date of birth.%'
+  (select live.content ->> 'answer' like 'A full date of birth at joining.%'
      and live.content ->> 'answer' not like '%year of birth%'
    from public.website_content('question', 'RO', 'en') as live
    where live.entry_key = 'age-check'),

@@ -40,6 +40,9 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
   `components/staff/HeroShowcaseFields.tsx`: the menus' landing pages Write, Read, Together and
   Classes (bundle LANDING-CTA, boards A10d to A10g): a hero that shows the product, its direct
   button, Try the editor, Read a first chapter now and a quote with its note.
+- `lib/classicsCount.ts`, `hooks/useLandingClassicsCount.ts` and `lib/heroTitle.ts`: the real
+  classics count for `{{classicsCount}}` and the hero's raspberry line on its own line when the
+  title is a finished sentence (bundle LANDING-FIX-1a).
 - `lib/blocks.ts`: adding, moving and changing blocks without a server; `lib/problemLabels.ts`:
   names the fields the server says to fix.
 

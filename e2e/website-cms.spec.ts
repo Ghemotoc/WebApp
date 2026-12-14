@@ -65,10 +65,10 @@ test.describe('Website CMS (S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08)', () => {
     await expect(
       page.getByText('Vârsta minimă diferă de la o țară la alta.', { exact: false }).first(),
     ).toBeVisible();
-    // The questions open one at a time.
+    // The questions open one at a time. LANDING-FIX-1a (…101129) halved the answer.
     await page.getByText('Ce e un spațiu de clasă?').click();
     await expect(
-      page.getByText('Un spațiu privat pentru o singură clasă.', { exact: false }),
+      page.getByText('Un spațiu privat pentru o clasă, în care intri cu un cod.', { exact: false }),
     ).toBeVisible();
   });
 

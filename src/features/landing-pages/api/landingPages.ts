@@ -110,7 +110,12 @@ export async function fetchPublicLandingPage(
   client: AppSupabaseClient,
   slug: string,
 ): Promise<VisitorLandingPage | null> {
-  const { data, error } = await client.rpc('landing_page', { page_slug: slug });
+  // Step 1: the page and the classics count together; the count only fills {{classicsCount}}, so
+  // a count that can't be read leaves "thousands of" in its place instead of failing the page.
+  const [{ data, error }, classicsCount] = await Promise.all([
+    client.rpc('landing_page', { page_slug: slug }),
+    fetchLandingClassicsCount(client).catch(() => null),
+  ]);
   if (error) throw websiteErrorFrom(error);
   if (data === null) return null;
   // A page that doesn't parse is treated as missing rather than drawn half-broken.
@@ -118,8 +123,9 @@ export async function fetchPublicLandingPage(
   if (!parsed.success) return null;
   const pictures = await pictureViewsFromJson(client, parsed.data.pictures as unknown as Json);
   return {
-    // The brand tokens ({{productName}}) are filled here, so every block shows the brand's values.
-    page: { ...parsed.data, content: withBrandWords(parsed.data.content) },
+    // The brand tokens ({{productName}}) and {{classicsCount}} are filled here, so every block
+    // shows the brand's values and the real number.
+    page: { ...parsed.data, content: withBrandWords(parsed.data.content, classicsCount) },
     extras: {
       pictures,
       featured: featuredStoriesFrom(parsed.data.featured),
@@ -127,6 +133,19 @@ export async function fetchPublicLandingPage(
       results: parsed.data.results,
     },
   };
+}
+
+/**
+ * Reads how many classics a visitor can open, for {{classicsCount}} in copy (LANDING-FIX-1a).
+ *
+ * @param client - the Supabase client (signed in or not)
+ * @returns the count, or null when there are none yet
+ * @throws WebsiteContentError when the server can't be reached
+ */
+export async function fetchLandingClassicsCount(client: AppSupabaseClient): Promise<number | null> {
+  const { data, error } = await client.rpc('landing_classics_count');
+  if (error) throw websiteErrorFrom(error);
+  return data;
 }
 
 /**
