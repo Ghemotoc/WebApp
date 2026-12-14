@@ -24195,9 +24195,10 @@ declare
   problems text[] := array[]::text[];
   headline text := coalesce(page ->> 'headlineFirst', '') || ' ' || coalesce(page ->> 'headlineSecond', '');
 begin
-  -- Step 1: the hero. The two headline lines share 60 characters since the new look (the board's
-  -- headline has 45); the word once underlined is no longer checked, since nothing draws it.
-  problems := problems || public.cms_text_problem(page ->> 'eyebrow', 'eyebrow', 50)
+  -- Step 1: the hero. The line above the title is optional (LANDING-FIX-1a). The two headline
+  -- lines share 60 characters since the new look; the word once underlined is no longer checked.
+  if char_length(coalesce(page ->> 'eyebrow', '')) > 50 then problems := problems || 'eyebrow:too_long'::text; end if;
+  problems := problems
     || public.cms_text_problem(page ->> 'headlineFirst', 'headlineFirst', 60)
     || public.cms_text_problem(page ->> 'headlineSecond', 'headlineSecond', 60);
   if char_length(btrim(headline)) > 60 then problems := problems || 'headlineSecond:too_long'::text; end if;
@@ -24223,7 +24224,7 @@ $$;
 ALTER FUNCTION "public"."cms_home_page_problems"("page" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_home_page_problems"("page" "jsonb") IS 'Internal: the home page''s field checks (S1-E11-06) for the landing in the new look: the hero, the optional note and facts line, the tabs, three steps and why people stay (NEWLOOK-3b).';
+COMMENT ON FUNCTION "public"."cms_home_page_problems"("page" "jsonb") IS 'Internal: the home page''s field checks (S1-E11-06) for the landing in the new look: the hero (its line above the title optional since LANDING-FIX-1a), the optional note and facts line, the tabs, three steps and why people stay (NEWLOOK-3b).';
 
 
 
@@ -35605,6 +35606,27 @@ ALTER FUNCTION "public"."landing_block_field_rules"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA adds the product picture words, a quote''s note, try_editor and first_chapter; PLANS-1 adds Plan cards and Plan table).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_classics_count"() RETURNS bigint
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select nullif(count(*), 0)::bigint
+  from public.stories
+  where stories.classic_author_id is not null
+    and stories.deleted_at is null
+    and stories.visibility = 'public'
+    and stories.first_published_at is not null
+    and not public.is_moderated_away('story', stories.id);
+$$;
+
+
+ALTER FUNCTION "public"."landing_classics_count"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_classics_count"() IS 'How many classics a visitor can open, for {{classicsCount}} in landing and home page copy; null when there are none (LANDING-FIX-1a).';
 
 
 
@@ -90060,6 +90082,12 @@ REVOKE ALL ON FUNCTION "public"."landing_block_extra_problems_before_hero"("bloc
 
 
 REVOKE ALL ON FUNCTION "public"."landing_block_field_rules"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_classics_count"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."landing_classics_count"() TO "anon";
+GRANT ALL ON FUNCTION "public"."landing_classics_count"() TO "authenticated";
 
 
 

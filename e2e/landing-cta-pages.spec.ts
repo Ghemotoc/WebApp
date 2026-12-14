@@ -27,21 +27,21 @@ const pages = [
   {
     slug: 'write',
     title:
-      /^Write stories online, one chapter at a time\s*and find the people who want to read them$/,
+      /^Write stories online, one chapter at a time\.\s*Find the people who want to read them\.$/,
     picture: 'The editor, with a reader’s comment on a paragraph',
     button: 'Join free',
     href: '/sign-up?next=%2Fwrite%2Fnew',
   },
   {
     slug: 'read',
-    title: /^Read stories online, free\s*for the ride in and the ride home$/,
+    title: /^Read stories online, free\.\s*For the ride in and the ride home\.$/,
     picture: 'The reader at night, with the text size bar',
     button: 'Start reading',
     href: '/discover',
   },
   {
     slug: 'together',
-    title: /^Talk about stories, line by line\s*with the people reading them too$/,
+    title: /^Talk about stories, line by line\.\s*With everyone reading them\.$/,
     picture: 'A forum thread where the writer replies',
     button: 'Join free',
     href: '/sign-up?next=%2Fforums',
@@ -49,7 +49,7 @@ const pages = [
   {
     slug: 'teachers',
     title:
-      /^Creative writing for schools, in a private space\s*where pupils write and read each other$/,
+      /^Creative writing for schools, in a private space\.\s*Pupils write, read and note each other’s lines\.$/,
     picture: 'A private class space, teacher’s view',
     button: 'Write to us',
     href: '/contact',

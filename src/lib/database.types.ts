@@ -17160,6 +17160,7 @@ export type Database = {
           longest: number;
         }[];
       };
+      landing_classics_count: { Args: Record<PropertyKey, never>; Returns: number };
       landing_entries_open_on: { Args: { content: Json }; Returns: string };
       landing_entry_text_ok: { Args: { longest: number; value: Json }; Returns: boolean };
       landing_featured_cards: { Args: { content: Json }; Returns: Json };

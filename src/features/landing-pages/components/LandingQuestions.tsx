@@ -7,13 +7,16 @@
  * Each question is a native details and summary pair, so it opens with a click, Enter or Space
  * and screen readers announce it as expanded or collapsed without any script. The answer is the
  * CMS's safe Markdown subset (CmsMarkdown). The contact address comes from the brand settings
- * (names are settings, not code).
- * Who shows it: LandingBlockView. What it calls: CmsMarkdown, wordsOf and brand.
+ * (names are settings, not code). Since LANDING-FIX-1a the block also carries schema.org FAQPage
+ * data, so search engines can show its questions, as the home page and Help centre already do.
+ * Who shows it: LandingBlockView. What it calls: CmsMarkdown, wordsOf, brand and
+ * faqStructuredDataOf.
  */
 
 import { SplitHeadingWords } from '@/components/ui/SplitHeadingWords';
 import { brand } from '@/config/brand';
 import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
+import { faqStructuredDataOf, structuredDataText } from '@/features/website/lib/faqStructuredData';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
 
 import { wordsOf } from '../lib/blocks';
@@ -106,6 +109,10 @@ export function LandingQuestions({ block, language }: LandingQuestionsProps) {
           </details>
         ))}
       </div>
+      {/* The questions as data for search engines; a script of type JSON is never run. */}
+      {items.length > 0 && (
+        <script type="application/ld+json">{structuredDataText(faqStructuredDataOf(items))}</script>
+      )}
     </section>
   );
 }
