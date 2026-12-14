@@ -42,6 +42,17 @@ const thinTag: ListPageHead = {
   stories: [{ title: 'Ploi de mai', slug: 'ploi-de-mai' }],
 };
 
+/** A genre with enough listed stories (SEO-FIX-6): its name comes from the database. */
+const familySaga: ListPageHead = {
+  kind: 'genre',
+  key: 'family_saga',
+  name: 'Saga de familie',
+  storyCount: 6,
+  line: null,
+  isListed: true,
+  stories: [{ title: 'Ploi de mai', slug: 'ploi-de-mai' }],
+};
+
 /**
  * A host that hands out the small index.html and the given head.
  *
@@ -154,5 +165,49 @@ describe('handleListPage', () => {
       hostWith('down'),
     );
     expect(await response.text()).toBe(indexHtml);
+  });
+});
+
+describe('genre pages (SEO-FIX-6)', () => {
+  it('reads a genre slug and refuses anything a genre slug cannot be', () => {
+    expect(parseListPageAddress('/discover/g/family_saga')).toEqual({
+      kind: 'genre',
+      key: 'family_saga',
+    });
+    expect(parseListPageAddress('/discover/g/Family-Saga')).toBeNull();
+  });
+
+  it('names the page and writes its sentence from the database, with no hand-written words', () => {
+    expect(listPageName(familySaga)).toBe('Saga de familie');
+    expect(listPageName({ ...familySaga, name: null })).toBe('family saga');
+    expect(listPageDescription(familySaga, 'Brand')).toContain(
+      'Saga de familie: povești de citit gratuit pe Brand',
+    );
+    expect(listPagePath(familySaga)).toBe('/discover/g/family_saga');
+  });
+
+  it('gives a genre page a 50 to 60 character title, its canonical link and story links', async () => {
+    const response = await handleListPage(
+      new Request('https://example.test/discover/g/family_saga'),
+      hostWith(familySaga),
+    );
+    const html = await response.text();
+    const title = titleOf(html);
+    expect(title.startsWith('Saga de familie · ')).toBe(true);
+    expect(title.length).toBeGreaterThanOrEqual(50);
+    expect(title.length).toBeLessThanOrEqual(60);
+    expect(html).toContain(
+      '<link rel="canonical" href="https://example.test/discover/g/family_saga">',
+    );
+    expect(html).toContain('<a href="/s/ploi-de-mai">Ploi de mai</a>');
+    expect(html).not.toContain('noindex');
+  });
+
+  it('keeps a genre with too few stories out of search engines', async () => {
+    const response = await handleListPage(
+      new Request('https://example.test/discover/g/family_saga'),
+      hostWith({ ...familySaga, isListed: false, storyCount: 2 }),
+    );
+    expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
   });
 });

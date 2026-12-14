@@ -60356,6 +60356,15 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
     join public.legal_document_versions as versions
       on versions.document_id = documents.id and versions.published_at <= now()
     group by documents.slug
+    union all
+    -- Step 14 (SEO-FIX-6): each genre page for every age with at least tag_page_story_minimum()
+    -- listed stories, so a genre staff add later joins by itself once enough stories use it.
+    select '/discover/g/' || genres.slug, public.romania_today()
+    from public.genres
+    where genres.minimum_rating = 'all_ages'
+      and (select count(*) from public.stories
+           where stories.genre_slugs @> array[genres.slug] and public.story_is_searchable(stories.id))
+          >= public.tag_page_story_minimum()
   );
 $$;
 
@@ -65045,6 +65054,8 @@ declare
   found_category_slug text;
   found_tag_id uuid;
   found_tag_name text;
+  found_genre_slug text;
+  found_genre_name text;
   listed_ids uuid[];
 begin
   -- Step 1: find the list; anything else has no head.
@@ -65065,14 +65076,25 @@ begin
     select coalesce(array_agg(story_tags.story_id), '{}') into listed_ids
     from public.story_tags
     where story_tags.tag_id = found_tag_id and public.story_is_searchable(story_tags.story_id);
+  elsif list_kind = 'genre' then
+    -- SEO-FIX-6: a genre for every age only. An 18+ genre (Erotica) gets no page of its own for
+    -- search engines: visitors and under-18s can't open it, so it would be an empty page.
+    select genres.slug, genres.name_ro into found_genre_slug, found_genre_name
+    from public.genres
+    where genres.slug = list_key and genres.minimum_rating = 'all_ages';
+    if found_genre_slug is null then return null; end if;
+    -- The GIN index on genre_slugs finds the stories (S1-E3-01).
+    select coalesce(array_agg(stories.id), '{}') into listed_ids
+    from public.stories
+    where stories.genre_slugs @> array[found_genre_slug] and public.story_is_searchable(stories.id);
   else
     return null;
   end if;
   -- Step 2: the count, whether the page may be listed and the newest stories.
   return jsonb_build_object(
     'kind', list_kind,
-    'key', coalesce(found_category_slug, found_tag_name),
-    'name', found_tag_name,
+    'key', coalesce(found_category_slug, found_tag_name, found_genre_slug),
+    'name', coalesce(found_tag_name, found_genre_name),
     'story_count', cardinality(listed_ids),
     -- The line staff wrote under the page's title (BOOKS-A06, BOOKS-A09), in Romanian, the
     -- language the app opens in, or English; null when there is none.
@@ -65098,7 +65120,7 @@ $$;
 ALTER FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") IS 'Search words for a category or tag page: name, listed count, is_listed, newest 12 listed stories (SEO-FIX-5).';
+COMMENT ON FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") IS 'Search words for a category, tag or genre page: name, listed count, is_listed, newest 12 listed stories (SEO-FIX-5).';
 
 
 

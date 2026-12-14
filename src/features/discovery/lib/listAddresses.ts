@@ -6,6 +6,8 @@
  *   /discover/all/<popular|rising|shared|updated|new|completed|following|picked|classics>   the Discover shelves
  *   /discover/c/<category>                            a category page
  *   /discover/t/<tag>                                 a tag page
+ *   /discover/g/<genre>                               a genre page (SEO-FIX-6; the popular list,
+ *                                                     its genre fixed by the path)
  *   /u/<username>/stories                             a writer's stories (from the profile)
  *   /search/stories?q=<term>                          the stories a search finds (S1-E5-04)
  *   /library/<reading|saved|finished>                 one shelf of the reader's library (S1-E4-03)
@@ -365,6 +367,8 @@ export interface ListRouteParams {
   shelf?: string;
   /** The username on /u/:readerHandle/library (S1-E13-01). */
   readerHandle?: string;
+  /** The genre on /discover/g/:genreSlug (SEO-FIX-6): the popular list of one genre. */
+  genreSlug?: string;
 }
 
 /**
@@ -380,6 +384,8 @@ export function listFromParams(
 ): { kind: ListKind; key: string | null } | null {
   if (params.categorySlug !== undefined) return { kind: 'category', key: params.categorySlug };
   if (params.tag !== undefined) return { kind: 'tag', key: params.tag };
+  // SEO-FIX-6: a genre page is the popular list with that genre's filter fixed by the path.
+  if (params.genreSlug !== undefined) return { kind: 'popular', key: null };
   if (params.readerHandle !== undefined)
     return { kind: 'reader_library', key: params.readerHandle };
   if (params.searchTerm !== undefined) return { kind: 'search', key: params.searchTerm };
@@ -390,4 +396,16 @@ export function listFromParams(
   }
   const kind = discoverListKinds.find((known) => known === params.listKind);
   return kind === undefined ? null : { kind, key: null };
+}
+
+/**
+ * The address of one genre's page (SEO-FIX-6; Robert, 14 Dec 2026: every genre, and any added
+ * later, gets a page of its own for search engines). Genre slugs are plain a-z and "_", so they
+ * need no encoding; encodeURIComponent() keeps that true for anything else.
+ *
+ * @param genreSlug - the genre (genres.slug)
+ * @returns "/discover/g/<genre>"
+ */
+export function genrePageAddress(genreSlug: string): string {
+  return `/discover/g/${encodeURIComponent(genreSlug)}`;
 }

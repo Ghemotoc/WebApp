@@ -23,7 +23,7 @@ select is(public.url_path_segment('a_b.c!~*''()'), 'a_b.c!~*''()',
 
 -- 2. The minimum and unknown lists.
 select is(public.tag_page_story_minimum(), 5, 'a tag page needs 5 listed stories');
-select is(public.story_list_search_head('genre', 'poetry'), null, 'an unknown kind has no head');
+select is(public.story_list_search_head('writer', 'poetry'), null, 'an unknown kind has no head');
 select is(public.story_list_search_head('category', 'no_such_category'), null,
   'an unknown category has no head');
 

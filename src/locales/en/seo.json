@@ -12,9 +12,11 @@
     "tag": "Stories and poems to read free",
     "legal": "Rules, rights and privacy",
     "contact": "Questions about accounts and data",
-    "profile": "Stories, poems and reading lists"
+    "profile": "Stories, poems and reading lists",
+    "genre": "Free stories, one chapter at a time"
   },
   "titleExtrasShort": {
-    "category": "Free, one chapter at a time"
+    "category": "Free, one chapter at a time",
+    "genre": "Free, one chapter at a time"
   }
 }

@@ -1,6 +1,8 @@
 /**
- * Search and share words for category and tag pages: "/discover/c/<slug>" ("Poezie") and
- * "/discover/t/<tag>" ("#fantezie") (bundle SEO-FIX-5).
+ * Search and share words for category, tag and genre pages: "/discover/c/<slug>" ("Poezie"),
+ * "/discover/t/<tag>" ("#fantezie") (bundle SEO-FIX-5) and "/discover/g/<genre>" ("Fantasy",
+ * bundle SEO-FIX-6; Robert, 14 Dec 2026: every genre, and any added later, gets its own page,
+ * made by template from the database, no AI).
  *
  * Why it exists: Bing Webmaster Tools (14 Dec 2026) flagged titles under 50 characters and pages
  * with too few words. These pages went out as the bare app page: the product's name as the title
@@ -14,14 +16,15 @@
  * - the description: staff's line under the title when there is one (BOOKS-A06, BOOKS-A09),
  *   otherwise a sentence from src/locales/<language>/searchPages.json (listPages), with the newest titles;
  * - the canonical link, to the category's slug or the tag as first written;
- * - noindex while search engines may list too few stories on it: a category with none, a tag
- *   with fewer than tag_page_story_minimum() (5) (story_list_search_head(), migration
+ * - noindex while search engines may list too few stories on it: a category with none, a tag or
+ *   a genre with fewer than tag_page_story_minimum() (5) (story_list_search_head(), migration
  *   …_seo_fix_5_list_pages_in_search.sql). A thin tag page still opens for people;
  * - in the first HTML: the heading, the description and links to the newest 12 listed stories,
  *   so crawlers that never run JavaScript (Bing's, most AI crawlers) read real words and links.
  * Language: Romanian, as app-page-head.ts does: the interface opens in Romanian for everyone
  * (CLAUDE.md, decided 17 Oct 2026) and these addresses carry no language of their own.
- * Who calls it: functions/discover/c/[slug].ts and functions/discover/t/[tag].ts on Cloudflare
+ * Who calls it: functions/discover/c/[slug].ts, functions/discover/t/[tag].ts and
+ * functions/discover/g/[genre].ts on Cloudflare
  * Pages, and server/pages-functions-plugin.ts locally.
  * What it calls: the Supabase REST endpoint /rest/v1/rpc/story_list_search_head with the public
  * anon key, and the shared tag writers in server/website-head.ts and server/link-preview.ts.
@@ -30,7 +33,7 @@
  */
 import romanianSearchPages from '../src/locales/ro/searchPages.json';
 import romanianWriting from '../src/locales/ro/writing.json';
-import { searchTitleExtras } from '../src/lib/searchTitleWords';
+import { searchTitleExtras } from '../src/lib/searchTitleWords.ts';
 import {
   escapeHtml,
   injectIntoHead,
@@ -47,8 +50,8 @@ import {
   type WebsiteHead,
 } from './website-head.ts';
 
-/** The two kinds of list page with a head of their own. */
-export type ListPageKind = 'category' | 'tag';
+/** The kinds of list page with a head of their own. */
+export type ListPageKind = 'category' | 'tag' | 'genre';
 
 /** A list page's address: its kind and its key as the address spells it (decoded). */
 export interface ListPageAddress {
@@ -67,7 +70,7 @@ export interface ListPageHead {
   kind: ListPageKind;
   /** The category's slug, or the tag as first written: the page's canonical key. */
   key: string;
-  /** The tag as written; null for a category (its name is interface text). */
+  /** The tag as written, or the genre's Romanian name; null for a category (interface text). */
   name: string | null;
   /** How many stories on it search engines may list. */
   storyCount: number;
@@ -93,18 +96,21 @@ const DESCRIPTION_LIMIT = 155;
 /** A category slug as the database keeps them: lower-case letters, digits and "_". */
 const categorySlugPattern = /^[a-z0-9_]{1,60}$/;
 
+/** A genre slug as the genres table keeps them (genres_slug_is_a_key). */
+const genreSlugPattern = /^[a-z_]{2,40}$/;
+
 /** A tag as an address may carry it: 1 to 40 characters with no slash, quote or angle bracket. */
 const tagPattern = /^[^/<>"]{1,40}$/u;
 
 /**
  * Reads a category or tag address from a path.
  *
- * @param pathname - the request's path, for example "/discover/c/poetry" or
- *   "/discover/t/set%20in%20Romania"
+ * @param pathname - the request's path, for example "/discover/c/poetry",
+ *   "/discover/t/set%20in%20Romania" or "/discover/g/fantasy"
  * @returns the kind and the key (a tag decoded, "set in Romania"), or null for any other path
  */
 export function parseListPageAddress(pathname: string): ListPageAddress | null {
-  const match = /^\/discover\/([ct])\/([^/]+)\/?$/.exec(pathname);
+  const match = /^\/discover\/([ctg])\/([^/]+)\/?$/.exec(pathname);
   if (match === null) return null;
   // Step 1: the key as written in the address, decoded ("%20" is a space).
   let key: string;
@@ -115,6 +121,7 @@ export function parseListPageAddress(pathname: string): ListPageAddress | null {
   }
   // Step 2: only keys that could name a category or a tag; the database decides whether one does.
   if (match[1] === 'c') return categorySlugPattern.test(key) ? { kind: 'category', key } : null;
+  if (match[1] === 'g') return genreSlugPattern.test(key) ? { kind: 'genre', key } : null;
   return tagPattern.test(key) ? { kind: 'tag', key } : null;
 }
 
@@ -191,6 +198,8 @@ function listPageHeadFrom(row: ListHeadRow, kind: ListPageKind): ListPageHead {
  */
 export function listPageName(head: ListPageHead): string {
   if (head.kind === 'tag') return `#${head.name ?? head.key}`;
+  // SEO-FIX-6: a genre's name comes from the database, so a new genre needs no code change.
+  if (head.kind === 'genre') return head.name ?? head.key.replaceAll('_', ' ');
   const names: Record<string, string> = romanianWriting.categories;
   return names[head.key] ?? head.key.replaceAll('_', ' ');
 }
@@ -208,6 +217,7 @@ export function listPageDescription(head: ListPageHead, siteName: string): strin
   // Step 1: the sentence for the page's kind, with its name and the site's name.
   const words = romanianSearchPages.listPages;
   const name = head.kind === 'tag' ? (head.name ?? head.key) : listPageName(head);
+  // SEO-FIX-6: genres take their own sentence ("Fantasy: povești de citit gratuit…").
   const sentence = words[head.kind]
     .replaceAll('{{name}}', name)
     .replaceAll('{{productName}}', siteName);
@@ -281,12 +291,13 @@ export function visibleListWords(
  * @returns the path
  */
 export function listPagePath(head: ListPageHead): string {
-  const letter = head.kind === 'category' ? 'c' : 't';
+  const letters: Record<ListPageKind, string> = { category: 'c', tag: 't', genre: 'g' };
+  const letter = letters[head.kind];
   return `/discover/${letter}/${encodeURIComponent(head.key)}`;
 }
 
 /**
- * Answers a request for a category or tag page with the app's page and its head.
+ * Answers a request for a category, tag or genre page with the app's page and its head.
  *
  * @param request - the incoming GET request
  * @param host - how to read index.html and the head

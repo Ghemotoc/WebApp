@@ -38,8 +38,9 @@
  *   the space is fully public).
  * GET /discover and GET /forums (server/app-page-head.ts, SEO-FIX-2: the two pages' search and share
  *   tags, from the locale files).
- * GET /discover/c/<slug> and GET /discover/t/<tag> (server/list-page-head.ts, SEO-FIX-5: a
- *   category's or tag's search tags and first HTML, made from the database).
+ * GET /discover/c/<slug>, /discover/t/<tag> and /discover/g/<genre> (server/list-page-head.ts,
+ *   SEO-FIX-5 and SEO-FIX-6: a category's, tag's or genre's search tags and first HTML, made
+ *   from the database).
  * GET /contact (server/app-page-head.ts, SEO-FIX-5) and GET /legal/<document>
  *   (server/legal-head.ts, SEO-FIX-5).
  * GET / and GET /help/… (server/website-head.ts, S1-E11-37: the home page's and help pages' search
@@ -295,7 +296,7 @@ const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
  *
  * @param url - the request's address
  * @returns true for /s/…, /c/<name>, /u/<handle> (GROWTH-3), a space's page or thread (GROWTH-4),
- *   /discover, /forums and /contact (SEO-FIX-2, SEO-FIX-5), /discover/c/<slug>, /discover/t/<tag>
+ *   /discover, /forums and /contact (SEO-FIX-2, SEO-FIX-5), /discover/c/<slug>, /discover/t/<tag>, /discover/g/<genre>
  *   and /legal/<document> (SEO-FIX-5), /sign-up and /join/<code> (NEWLOOK-13b), /sign-in and
  *   /staff/sign-in (LINKCARDS-V88), / and /help/<address>, and for the
  *   home and help pages with a country and language in front ("/se/sv/help/<address>", LOCALISE-1)

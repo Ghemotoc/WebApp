@@ -5,7 +5,8 @@
  * Who shows it: the router, at /discover/all/:listKind (a Discover shelf's "View more"),
  * /discover/c/:categorySlug (a category page), /discover/t/:tag (a tag on the story page; titled
  * "#tag", user story 1.9, board A09), someone's library and /search/stories?q= (every story a
- * search finds, S1-E5-04). The address decides the list (listFromParams()). A writer's every
+ * search finds, S1-E5-04) and /discover/g/:genreSlug (one genre's popular list, its own address
+ * for search engines, SEO-FIX-6). The address decides the list (listFromParams()). A writer's every
  * story, /u/:handle/stories, is ProfileStoriesPage (board C05).
  * What it shows: StoryListHeader (the title, then a lead with the list's sentence, its count and
  * the rating line), the "Filter and sort" button and its panel, then the stories as a grid with
@@ -34,16 +35,12 @@ import { useSearchTitle } from '@/lib/useSearchTitle';
 
 import { everyLanguage, type ListRequest, type SortOrder } from '../api/storyLists';
 import { useWithPopularIn } from '../hooks/usePopularIn';
+import { useGenreTitle, useListChange } from '../hooks/useGenrePage';
 import { useListTitle } from '../hooks/useListTitle';
 import { useStoryList } from '../hooks/useStoryList';
-import {
-  listAddress,
-  listDefaultSort,
-  listFromParams,
-  requestFromAddress,
-} from '../lib/listAddresses';
+import { listDefaultSort, listFromParams, requestFromAddress } from '../lib/listAddresses';
 import { hasOtherLists } from '../lib/otherLists';
-import { rememberedSort, rememberSort } from '../lib/sortMemory';
+import { rememberedSort } from '../lib/sortMemory';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
 import { DiscoverShelf } from './DiscoverShelf';
@@ -330,7 +327,11 @@ function ListColumns({ kind, children }: { kind: ListRequest['kind']; children: 
  * @param kind - the list
  * @returns 'category', 'tag' or null
  */
-function searchTitleKindOf(kind: ListRequest['kind']): SearchTitleKind | null {
+function searchTitleKindOf(
+  kind: ListRequest['kind'],
+  pinnedGenre: string | null,
+): SearchTitleKind | null {
+  if (pinnedGenre !== null) return 'genre';
   if (kind === 'category' || kind === 'tag') return kind;
   return null;
 }
@@ -342,27 +343,35 @@ function searchTitleKindOf(kind: ListRequest['kind']): SearchTitleKind | null {
  * @param listKey - its category, tag or username
  * @returns the page
  */
-function KnownListPage({ kind, listKey }: { kind: ListRequest['kind']; listKey: string | null }) {
+function KnownListPage({
+  kind,
+  listKey,
+  pinnedGenre,
+}: {
+  kind: ListRequest['kind'];
+  listKey: string | null;
+  pinnedGenre: string | null;
+}) {
   const { t } = useDiscoveryTranslation();
   const { userId, isKnown } = useSession();
-  const [search, setSearch] = useSearchParams();
+  const [search] = useSearchParams();
   // Step 1: the list and its filters come from the address; the sort may come from this tab.
-  const addressRequest = requestFromAddress(kind, listKey, search);
+  // SEO-FIX-6: on a genre page the path fixes the genre, whatever the query string says.
+  const fromAddress = requestFromAddress(kind, listKey, search);
+  const addressRequest =
+    pinnedGenre === null ? fromAddress : { ...fromAddress, genreSlug: pinnedGenre };
   const sortOrder = sortInUse(addressRequest);
   // MARKETS-2d: Popular starts on the reader's country; the list waits until that is known.
   const withCountry = useWithPopularIn({ ...addressRequest, sortOrder });
   const request = withCountry ?? { ...addressRequest, sortOrder };
   const list = useStoryList(request, withCountry !== null);
-  const heading = useListTitle(request, list.stories);
+  const heading = useGenreTitle(useListTitle(request, list.stories), pinnedGenre);
   // SEO-FIX-5: a category or tag page's title gets words for its kind, 50 to 60 characters
   // ("Poezie · De citit gratuit, capitol cu capitol · SiteName"), as the server writes it.
-  const searchTitle = useSearchTitle(heading.title, searchTitleKindOf(kind));
-  // Step 2: a filter change rewrites the address in place (no new history entry per click).
-  // A new sort is kept for the next list in this tab (S1-E5-02, fourth criterion).
-  function changeRequest(next: ListRequest) {
-    if (next.sortOrder !== sortOrder) rememberSort(next.sortOrder);
-    setSearch(new URL(listAddress(next), window.location.origin).searchParams, { replace: true });
-  }
+  const searchTitle = useSearchTitle(heading.title, searchTitleKindOf(kind, pinnedGenre));
+  // Step 2: a filter change rewrites the address in place (no new history entry per click),
+  // or opens another genre's page (SEO-FIX-6).
+  const changeRequest = useListChange(sortOrder, pinnedGenre);
   if (heading.isUnknown) return <UnknownList />;
   // Step 3: the following list and "Picked for you" (S1-E2-06) belong to a signed-in reader.
   const isPersonal = kind === 'following' || kind === 'picked';
@@ -415,7 +424,12 @@ export function StoryListPage() {
       {list === null ? (
         <UnknownList />
       ) : (
-        <KnownListPage key={`${list.kind}:${list.key ?? ''}`} kind={list.kind} listKey={list.key} />
+        <KnownListPage
+          key={`${list.kind}:${list.key ?? ''}:${params.genreSlug ?? ''}`}
+          kind={list.kind}
+          listKey={list.key}
+          pinnedGenre={params.genreSlug ?? null}
+        />
       )}
     </PageContainer>
   );

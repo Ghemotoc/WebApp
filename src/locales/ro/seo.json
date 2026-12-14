@@ -12,9 +12,11 @@
     "tag": "Povești și poezii de citit gratuit",
     "legal": "Reguli, drepturi și date",
     "contact": "Întrebări despre cont și date",
-    "profile": "Povești, poezii și liste de lectură"
+    "profile": "Povești, poezii și liste de lectură",
+    "genre": "Povești gratuite, capitol cu capitol"
   },
   "titleExtrasShort": {
-    "category": "Gratuit, capitol cu capitol"
+    "category": "Gratuit, capitol cu capitol",
+    "genre": "Gratuit, capitol cu capitol"
   }
 }
