@@ -12,7 +12,7 @@
     "intro": "Messages with the moderation team. They go to the team’s shared inbox, never to one moderator, and a person answers.",
     "write": "Write to the moderators",
     "empty": "You haven’t written to the moderators yet.",
-    "loadFailed": "We couldn’t load your messages. Check your connection and try again.",
+    "loadFailed": "Couldn’t load your messages. Try again.",
     "noAccount": "Without an account? Use the <report>public report form</report> or <contact>Contact us</contact>.",
     "linkedTo": "about {{decision}}",
     "open": "Open",
@@ -46,8 +46,8 @@
     "note": "Internal note by @{{handle}} (only staff see this)",
     "replyLabel": "Reply",
     "send": "Send",
-    "notFound": "We couldn’t find this conversation on your account.",
-    "loadFailed": "We couldn’t load this conversation. Check your connection and try again.",
+    "notFound": "Couldn’t find this conversation on your account.",
+    "loadFailed": "Couldn’t load this conversation. Try again.",
     "textOnly": "Text only. Files can’t be sent here.",
     "reopens": "Answering a closed thread opens it again.",
     "aboutDecision": "about decision {{reference}}"
@@ -55,9 +55,9 @@
   "failures": {
     "refused": "Fill in every field.",
     "too_many": "You’ve sent a lot of messages in the last hour. Try again in {{minutes}} minutes.",
-    "not_found": "We couldn’t find this conversation or decision on your account.",
+    "not_found": "Couldn’t find this conversation or decision on your account.",
     "not_allowed": "You can’t do this.",
-    "unreachable": "We couldn’t send it. Check your connection and try again."
+    "unreachable": "Couldn’t send it. Try again."
   },
   "staff": {
     "documentTitle": "Moderator mail",
@@ -73,7 +73,7 @@
     "listLabel": "Threads",
     "empty": "No thread matches these filters.",
     "loading": "Loading the inbox…",
-    "loadFailed": "We couldn’t load moderator mail. Try again in a moment.",
+    "loadFailed": "Couldn’t load moderator mail. Try again in a moment.",
     "notAllowed": "Only moderation staff can read moderator mail.",
     "rowMeta": "{{reference}} · from @{{handle}} · {{count}} messages · {{date}}",
     "unassigned": "Not assigned",

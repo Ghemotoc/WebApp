@@ -26,7 +26,7 @@
     "intro": "Help with the account, writing, reading or anything else. A person answers every request.",
     "write": "Ask for help",
     "empty": "You haven’t asked for help yet.",
-    "loadFailed": "We couldn’t load your requests. Check your connection and try again.",
+    "loadFailed": "Couldn’t load your requests. Try again.",
     "requestNumber": "Request {{number}}",
     "states": {
       "answered": "We answered",
@@ -68,8 +68,8 @@
     "replyLabel": "Answer",
     "send": "Send",
     "closed": "This request is closed. If you need more help, ask again and mention #{{number}}.",
-    "notFound": "We couldn’t find this request on your account.",
-    "loadFailed": "We couldn’t load this request. Check your connection and try again.",
+    "notFound": "Couldn’t find this request on your account.",
+    "loadFailed": "Couldn’t load this request. Try again.",
     "mergedInto": "This request continues as #{{number}}: we joined it with another one about the same thing.",
     "reopenNote": "Answering a solved request opens it again.",
     "replyHint": "Text only. Files can’t be sent here."
@@ -77,9 +77,9 @@
   "failures": {
     "refused": "Fill in every field.",
     "too_many": "You’ve sent a lot of requests in the last hour. Try again in {{minutes}} minutes.",
-    "not_found": "We couldn’t find this request on your account.",
+    "not_found": "Couldn’t find this request on your account.",
     "not_allowed": "You can’t do this.",
-    "unreachable": "We couldn’t send it. Check your connection and try again."
+    "unreachable": "Couldn’t send it. Try again."
   },
   "settings": {
     "heading": "Support requests",
@@ -101,7 +101,7 @@
     "listLabel": "Tickets",
     "empty": "No ticket matches these filters.",
     "loading": "Loading the inbox…",
-    "loadFailed": "We couldn’t load the tickets. Try again in a moment.",
+    "loadFailed": "Couldn’t load the tickets. Try again in a moment.",
     "notAllowed": "Only support staff can read support tickets.",
     "notFound": "There is no ticket with this number.",
     "rowMeta": "#{{number}} · {{who}} · {{channel}} · {{count}} messages · {{date}}",
@@ -134,7 +134,7 @@
       "tagsHint": "Lower-case words, separated by commas: for example drafts, login.",
       "save": "Save changes",
       "saved": "Saved.",
-      "failed": "We couldn’t save this. Check the username and the tags, then try again."
+      "failed": "Couldn’t save this. Check the username and the tags, then try again."
     },
     "requester": {
       "heading": "Who is asking",
@@ -145,7 +145,7 @@
       "email": "Email",
       "showEmail": "Show email",
       "emailHint": "Showing the address is written in the audit log.",
-      "emailFailed": "We couldn’t show the email. Try again in a moment.",
+      "emailFailed": "Couldn’t show the email. Try again in a moment.",
       "ageGroups": {
         "under_13": "Under 13",
         "13_to_15": "13 to 15",
@@ -250,7 +250,7 @@
         "not_found": "There’s no ticket with that number.",
         "not_allowed": "Only support staff can do this.",
         "too_many": "Too many changes at once. Try again in a moment.",
-        "unreachable": "We couldn’t reach the server. Check your connection and try again."
+        "unreachable": "Couldn’t reach the server. Try again."
       }
     },
     "links": {
@@ -282,7 +282,7 @@
         "not_found": "This ticket no longer exists.",
         "not_allowed": "Only support staff can do this.",
         "too_many": "Too many changes at once. Try again in a moment.",
-        "unreachable": "We couldn’t reach the server. Check your connection and try again."
+        "unreachable": "Couldn’t reach the server. Try again."
       },
       "requestHeading": "Open data request",
       "requestType": "What the person asks for",
@@ -300,7 +300,7 @@
         "not_found": "This ticket no longer exists.",
         "not_allowed": "Only owner, admin and support staff handle data requests.",
         "too_many": "Too many changes at once. Try again in a moment.",
-        "unreachable": "We couldn’t reach the server. Check your connection and try again."
+        "unreachable": "Couldn’t reach the server. Try again."
       }
     }
   },

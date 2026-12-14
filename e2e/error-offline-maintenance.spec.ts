@@ -90,7 +90,7 @@ test.describe('offline banner (S1-E1-05)', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 
     await context.setOffline(true);
-    await expect(page.getByRole('status').filter({ hasText: /Nu ești conectat/ })).toBeVisible();
+    await expect(page.getByRole('status').filter({ hasText: /Fără internet/ })).toBeVisible();
 
     await context.setOffline(false);
     await expect(page.getByRole('status').filter({ hasText: /Ești din nou online/ })).toBeVisible();
@@ -104,7 +104,7 @@ test.describe('offline banner (S1-E1-05)', () => {
       // placeholder, whose shimmer runs on and never settles.
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await context.setOffline(true);
-      await expect(page.getByRole('status').filter({ hasText: /Nu ești conectat/ })).toBeVisible();
+      await expect(page.getByRole('status').filter({ hasText: /Fără internet/ })).toBeVisible();
       // The page is already loaded, so axe can check it with the banner showing. First let every
       // entrance animation finish: axe measures colours as they are, and a fading line reads paler.
       // An endless animation (a placeholder's shimmer) never finishes, so it is left out here and

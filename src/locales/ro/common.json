@@ -5,8 +5,8 @@
     "documentTitle": "{{productName}}",
     "eyebrow": "Pentru scriitori și cititori",
     "welcome": "Bun venit la {{productName}}",
-    "tagline": "Un loc pentru povești, poezii, piese de teatru și non-ficțiune.",
-    "comingSoon": "Construim platforma chiar acum. Revino curând."
+    "tagline": "Povești, poezii, piese de teatru și non-ficțiune.",
+    "comingSoon": "Aproape gata. Revino curând."
   },
   "shell": {
     "skipToContent": "Sari la conținut",
@@ -18,7 +18,7 @@
     "pageTitle": "{{title}} · {{productName}}",
     "mainNavigation": "Principal",
     "footer": {
-      "about": "Un site gratuit pentru a scrie și a citi povești, poezii, piese de teatru și non-ficțiune. Fără reclame care urmăresc cititorii.",
+      "about": "Scrie și citește povești, poezii, piese și non-ficțiune. Gratuit, fără reclame care urmăresc.",
       "read": "Citește",
       "trending": "În tendințe săptămâna aceasta",
       "writeAndTalk": "Scrie și discută",
@@ -90,7 +90,7 @@
     "resources": "Resurse",
     "accountWithInitials": "Cont și setări, {{initials}}",
     "logOut": "Deconectare",
-    "logOutFailed": "Nu te-am putut deconecta. Verifică-ți conexiunea și încearcă din nou.",
+    "logOutFailed": "Nu te-am putut deconecta. Încearcă din nou.",
     "contact": "Companie și contacte legale",
     "contactUs": "Contactează-ne",
     "reportContent": "Raportează conținut",
@@ -145,20 +145,20 @@
     "da": "Dansk",
     "nb": "Norsk bokmål",
     "savedToAccount": "Limba a fost salvată în cont.",
-    "keptOnDevice": "Nu am putut salva limba în cont. O păstrăm pe acest dispozitiv.",
+    "keptOnDevice": "Salvată doar pe acest dispozitiv. Încearcă din nou ca s-o salvezi în cont.",
     "settingsHeading": "Limbă",
-    "settingsIntro": "Limba butoanelor, meniurilor și e-mailurilor. Se salvează în cont, așa că se aplică pe orice dispozitiv.",
+    "settingsIntro": "Butoane, meniuri și e-mailuri. Se aplică pe orice dispozitiv.",
     "settingsLegend": "Limba interfeței",
-    "settingsNote": "Înainte de conectare, site-ul se deschide în limba țării din care este vizitat: română în România și în Republica Moldova, engleză în rest. Meniul de limbă este în josul paginii. Poveștile au limba lor, aleasă de autor.",
+    "settingsNote": "Fără cont, site-ul se deschide în limba țării: română în România și Republica Moldova, engleză în rest. Fiecare poveste are limba aleasă de autor.",
     "readingHeading": "Limbile în care citesc",
-    "readingIntro": "Listele de povești din Citește și de pe paginile de genuri arată povești în aceste limbi. Dacă nu alegi niciuna, citești în {{interface}} și în engleză.",
-    "readingIntroEnglish": "Listele de povești din Citește și de pe paginile de genuri arată povești în aceste limbi. Dacă nu alegi niciuna, citești în engleză.",
+    "readingIntro": "Citește și paginile de genuri arată povești în aceste limbi. Niciuna aleasă: {{interface}} și engleză.",
+    "readingIntroEnglish": "Citește și paginile de genuri arată povești în aceste limbi. Niciuna aleasă: engleză.",
     "readingLegend": "Limbile în care citesc",
     "readingSave": "Salvează",
     "readingSaving": "Se salvează…",
-    "readingSaved": "Salvat. Listele de povești urmează acum aceste limbi.",
-    "readingSaveFailed": "Nu am putut salva. Verifică conexiunea și încearcă din nou.",
-    "readingLoadFailed": "Nu am putut încărca limbile în care citești. Reîncarcă pagina ca să încerci din nou.",
+    "readingSaved": "Salvat. Listele de povești folosesc acum aceste limbi.",
+    "readingSaveFailed": "Nu am putut salva. Încearcă din nou.",
+    "readingLoadFailed": "Nu am putut încărca limbile de citit. Reîncarcă pagina.",
     "barLabel": "Limbă: {{language}}"
   },
   "shelf": {
@@ -197,9 +197,9 @@
     "documentTitle": "Pagina nu a fost găsită",
     "titleLine1": "Ai pierdut",
     "titleLine2": "firul.",
-    "lead": "Adresa nu duce nicăieri. Restul {{productName}} e la un clic distanță.",
+    "lead": "Nimic la această adresă. Restul e la un clic.",
     "heading": "Pagina asta nu e aici",
-    "body": "Poate a fost mutată sau povestea a devenit privată.",
+    "body": "S-a mutat sau povestea e acum privată.",
     "searchLabel": "Caută pe {{productName}}",
     "searchPlaceholder": "Caută povești, scriitori și Împreună",
     "goDiscover": "Mergi la Citește",
@@ -208,25 +208,25 @@
   "errorPage": {
     "documentTitle": "A apărut o problemă",
     "heading": "Ceva n-a mers bine la noi",
-    "body": "Nu e vina ta. Încearcă din nou. Dacă se repetă, scrie-ne și spune-ne codul erorii, dacă apare unul.",
+    "body": "Nu e vina ta. Încearcă din nou. Dacă se repetă, scrie-ne codul erorii.",
     "code": "Codul erorii {{code}}",
     "tryAgain": "Încearcă din nou",
     "goHome": "Mergi la prima pagină",
     "contactUs": "Scrie-ne",
     "whatWeSendLabel": "Ce trimitem în jurnalul de erori:",
-    "whatWeSend": "tipul erorii, pagina și versiunea aplicației. Niciodată adresa ta de email, adresa IP sau ceva ce ai scris."
+    "whatWeSend": "tipul erorii, pagina și versiunea aplicației. Niciodată e-mailul, adresa IP sau ce ai scris."
   },
   "maintenance": {
     "documentTitle": "{{productName}} se actualizează",
     "heading": "Actualizăm {{productName}}",
-    "body": "Pentru scurt timp nu poți citi sau publica. Tot ce ai salvat înainte este în siguranță.",
+    "body": "Cititul și publicatul fac o scurtă pauză. Tot ce ai salvat e în siguranță.",
     "checkAgain": "Verifică din nou",
     "checking": "Verificăm…",
     "staffLine": "Echipa se poate conecta în continuare.",
     "staffSignIn": "Conectare pentru echipă"
   },
   "offline": {
-    "offline": "Nu ești conectat la internet. Paginile care au nevoie de internet nu se încarcă până revii online.",
+    "offline": "Fără internet. Paginile se încarcă din nou când revii online.",
     "backOnline": "Ești din nou online."
   },
   "actions": {
@@ -239,29 +239,29 @@
     "waitingForPerson": "Așteaptă un om din echipă",
     "uploading": "Încărcăm și verificăm imaginea…",
     "passed": "Imaginea a trecut verificarea.",
-    "held": "O persoană din echipa de moderare se va uita la imagine înainte ca alții s-o vadă. Te anunțăm.",
-    "pending": "Imaginea e încărcată. O verificăm cât mai repede; până atunci o vezi doar tu.",
+    "held": "Un moderator verifică imaginea înainte s-o vadă alții. Te anunțăm.",
+    "pending": "Încărcată. O vezi doar tu până la verificare.",
     "failed": {
-      "wrong_type": "Fișierul nu e o imagine JPEG, PNG sau WebP.",
-      "too_big": "Imaginea e prea mare. Alege una mai mică.",
-      "too_many": "Ai încărcat multe imagini în ultima oră. Încearcă din nou peste {{minutes}} minute.",
+      "wrong_type": "Folosește o imagine JPEG, PNG sau WebP.",
+      "too_big": "Prea mare. Alege o imagine mai mică.",
+      "too_many": "Ai atins limita de încărcări. Încearcă din nou peste {{minutes}} minute.",
       "not_allowed": "Nu poți încărca această imagine acum.",
-      "unreachable": "Nu am putut încărca imaginea. Verifică-ți conexiunea și încearcă din nou.",
-      "animated": "Imaginea din semnătură nu se poate mișca. Alege o imagine statică."
+      "unreachable": "Nu am putut încărca imaginea. Încearcă din nou.",
+      "animated": "Imaginea din semnătură nu se poate mișca. Alege una statică."
     },
     "coverLabel": "Încarcă o imagine",
-    "coverHint": "JPEG, PNG sau WebP, până la 5 MB. Se potrivește cel mai bine o imagine înaltă (5 pe 8). Cititorii o văd după ce trece verificarea imaginilor.",
+    "coverHint": "JPEG, PNG sau WebP, până la 5 MB, înaltă (5 pe 8) e ideal. Cititorii o văd după verificare.",
     "coverPreview": "Coperta încărcată",
     "chapter": {
       "figureLabel": "Imagine din acest capitol",
       "beingChecked": "Imagine în verificare",
-      "beingCheckedNote": "Apare aici după ce se termină verificarea imaginilor.",
+      "beingCheckedNote": "Apare aici după verificare.",
       "removed": "[Eliminat de echipa de moderare]",
       "reportLabel": "imaginea „{{alt}}”",
-      "notLoaded": "Nu am putut încărca imaginea. Verifică-ți conexiunea și reîncarcă pagina."
+      "notLoaded": "Nu am putut încărca imaginea. Reîncarcă pagina."
     },
     "rules": {
-      "headline": "Orice imagine, cât timp nu arată o persoană reală.",
+      "headline": "Orice imagine fără o persoană reală în ea.",
       "infoLabel": "Ce imagini sunt permise",
       "allowed": "Sunt permise: {{kinds}}.",
       "never": "Niciodată o persoană reală sau o vedetă.",
@@ -269,14 +269,14 @@
         "drawing": "desene și personaje desenate",
         "illustration": "ilustrații și grafică vectorială",
         "photo_of_places_and_things": "fotografii cu locuri și obiecte",
-        "non_photographic_ai": "imagini făcute cu AI care nu arată ca o persoană reală"
+        "non_photographic_ai": "imagini AI care nu arată ca o persoană reală"
       }
     }
   },
   "website": {
     "trending": "Populare săptămâna asta",
     "completed": "Povești terminate",
-    "readFailed": "Nu am putut încărca textul acestei pagini. Verifică conexiunea și încearcă din nou.",
+    "readFailed": "Nu am putut încărca textul acestei pagini. Încearcă din nou.",
     "noticeLabel": "Anunț",
     "noticeMore": "Află mai multe",
     "noticeClose": "Închide anunțul",
@@ -284,18 +284,18 @@
       "documentTitle": "Ajutor · {{productName}}",
       "eyebrow": "Ajutor",
       "heading": "Cu ce te putem ajuta?",
-      "intro": "Ghiduri scurte despre scris, citit și siguranță aici, plus răspunsuri la întrebările puse cel mai des.",
+      "intro": "Ghiduri scurte despre scris, citit și siguranță, plus cele mai puse întrebări.",
       "questions": "Întrebări frecvente",
       "inThisPage": "Pe această pagină",
       "back": "Pagini de ajutor",
       "notFoundHeading": "Nu găsim această pagină de ajutor",
-      "notFound": "Poate a fost mutată sau scoasă. Toate paginile de ajutor sunt pe pagina Ajutor.",
+      "notFound": "Mutată sau scoasă. Toate paginile de ajutor sunt pe pagina Ajutor.",
       "searchLabel": "Caută în ajutor",
       "searchPlaceholder": "Caută în paginile de ajutor și în întrebări",
       "searchResults_one": "Se potrivește {{count}} pagină de ajutor sau întrebare.",
       "searchResults_few": "Se potrivesc {{count}} pagini de ajutor și întrebări.",
       "searchResults_other": "Se potrivesc {{count}} de pagini de ajutor și întrebări.",
-      "searchResults_zero": "Nu se potrivește nimic. Încearcă alte cuvinte sau scrie-ne mai jos.",
+      "searchResults_zero": "Nicio potrivire. Încearcă alte cuvinte sau scrie-ne mai jos.",
       "breadcrumb": "Firul de navigare",
       "updatedLine_one": "Actualizat pe {{date}} · {{count}} minut de citit",
       "updatedLine_few": "Actualizat pe {{date}} · {{count}} minute de citit",
@@ -306,7 +306,7 @@
         "askForHelp": "Cere ajutor",
         "contact": "Contactează-ne",
         "report": "Raportează ceva",
-        "safetyLink": "Cum îi ținem pe oameni în siguranță: regulile comunității"
+        "safetyLink": "Regulile comunității: cum rămân oamenii în siguranță"
       },
       "plans": {
         "heading": "Planuri",
@@ -341,7 +341,7 @@
     },
     "allGenres": "Orice gen",
     "genreChips": "Arată poveștile populare pe genuri",
-    "noTrending": "Încă nu e populară nicio poveste din acest gen. Încearcă altul.",
+    "noTrending": "Nimic popular în acest gen. Încearcă altul.",
     "noTrendingYet": "Încă nu e nicio poveste populară săptămâna asta."
   },
   "sheet": {
@@ -351,7 +351,7 @@
     "groupLabel": "Țări în care povestea e ascunsă",
     "addLabel": "Adaugă o țară",
     "choose": "Alege o țară",
-    "hint": "Cititorii din aceste țări nu pot găsi sau deschide povestea și nu li se spune de ce. Selectează din nou o țară ca povestea să apară acolo."
+    "hint": "Cititorii din aceste țări nu găsesc și nu deschid povestea și nu află de ce. Selectează din nou o țară ca să apară acolo."
   },
   "wizard": {
     "back": "Înapoi",

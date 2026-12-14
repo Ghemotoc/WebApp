@@ -6,7 +6,7 @@
     "loading": "Finding the contacts for this country…",
     "fallbackCall": "Call the local emergency number.",
     "fallbackNoRow": "We don’t have checked contacts for your country yet. Choose another country below, or use the international directories to find your country’s helpline and reporting line.",
-    "fallbackUnknown": "We couldn’t tell which country you’re in. Choose it below.",
+    "fallbackUnknown": "Couldn’t tell which country you’re in. Choose it below.",
     "international": "International directories, checked {{date}}:",
     "notYourCountry": "Wrong country?",
     "chooseCountry": "Choose a country",
@@ -82,7 +82,7 @@
       "not_allowed": "This role can’t change safety contacts.",
       "invalid": "Check the contact: it needs an official name, a phone number or an https link, and a reason to remove it.",
       "not_found": "That contact no longer exists. Reload the page.",
-      "unreachable": "We couldn’t reach the database. Check your connection and try again."
+      "unreachable": "Couldn’t reach the database. Try again."
     }
   },
   "rulesWalkthrough": {

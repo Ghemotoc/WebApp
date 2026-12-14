@@ -180,12 +180,12 @@ test.describe('ways to log in', () => {
     setFlags(true);
     await openSignedOut(page, `/join/${workingInvite}`);
     // The age line under the providers (Robert, 12 Dec 2026): the date of birth is still asked.
-    await expect(page.getByText('We’ll still ask you to confirm the date of birth.')).toBeVisible();
+    await expect(page.getByText('You’ll still confirm the date of birth.')).toBeVisible();
 
     // Nothing filled in: the form says what is missing and stays here.
     await page.getByRole('button', { name: 'Continue with Google' }).click();
     await expect(
-      page.getByText('Fill in the day, the month and the year of birth.', { exact: false }),
+      page.getByText('Fill in day, month and year of birth.', { exact: false }),
     ).toBeVisible();
     expect(new URL(page.url()).pathname).toBe(`/join/${workingInvite}`);
 
@@ -245,7 +245,7 @@ test.describe('ways to log in', () => {
     );
     await page.goto('/auth/social-return');
     await expect(
-      page.getByRole('heading', { name: 'Sorry, you can’t create an account right now' }),
+      page.getByRole('heading', { name: 'Can’t create an account right now' }),
     ).toBeVisible();
     expect(accountCount(email)).toBe('0');
     await page.context().close();
@@ -274,9 +274,9 @@ test.describe('ways to log in', () => {
       '/auth/social-return#error=server_error&error_description=Database+error+saving+identity%3A+identity_link_not_requested',
     );
     await expect(
-      page.getByRole('heading', { name: 'You already have an account with this email' }),
+      page.getByRole('heading', { name: 'An account already uses this email' }),
     ).toBeVisible();
-    await expect(page.getByText('Settings, under Ways to log in', { exact: false })).toBeVisible();
+    await expect(page.getByText('Settings › Ways to log in', { exact: false })).toBeVisible();
   });
 
   test('Settings lists the ways in and asks the database before connecting Google', async ({
@@ -298,7 +298,7 @@ test.describe('ways to log in', () => {
     const panel = page.locator('#ways-to-log-in');
     await expect(panel.getByRole('heading', { name: 'Ways to log in' })).toBeVisible();
     // While only adults may join there is no age check, so the line about it is hidden (WAITLIST-2).
-    await expect(panel.getByText('You still need the age check.', { exact: false })).toHaveCount(0);
+    await expect(panel.getByText('The age check still applies.', { exact: false })).toHaveCount(0);
     await expect(
       panel.getByRole('listitem').filter({ hasText: 'Email and password' }),
     ).toContainText('Connected');
@@ -333,7 +333,9 @@ test.describe('ways to log in', () => {
       'aria-describedby',
       'last-way-to-log-in',
     );
-    await expect(panel.getByText('You can’t disconnect your last way to log in.')).toBeVisible();
+    await expect(
+      panel.getByText('Connect another way before removing the last one.'),
+    ).toBeVisible();
     await expect(panel.getByRole('button', { name: 'Set a password' })).toBeVisible();
     await page.context().close();
   });

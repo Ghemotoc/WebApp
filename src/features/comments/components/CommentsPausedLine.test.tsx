@@ -78,9 +78,7 @@ describe('CommentsPausedLine', () => {
   it('says plainly when the comments could not be opened again', () => {
     resumeReports('other');
     renderWithProviders(<CommentsPausedLine address={address} end={end} canResume />, 'en');
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      'We couldn’t open comments again. Check your connection and try again.',
-    );
+    expect(screen.getByRole('alert')).toHaveTextContent('Couldn’t open comments again. Try again.');
   });
 
   it('says why when the account can’t change its stories now', () => {

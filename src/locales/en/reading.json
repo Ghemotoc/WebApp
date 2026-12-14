@@ -17,7 +17,7 @@
     "unavailableTitle": "This story isn’t available",
     "unavailableBody": "It may not be published yet, it may be rated for older readers, it may have been removed, or the link may be wrong.",
     "goHome": "Go to Home",
-    "loadFailed": "We couldn’t load this story. Check your connection and try again.",
+    "loadFailed": "Couldn’t load this story. Try again.",
     "ratingLabel": "Rating",
     "ratingHidden": "{{rating}} · hidden from readers under {{age}}",
     "aiLabel": "AI use",
@@ -198,7 +198,7 @@
     "signIn": "Log in",
     "unavailableTitle": "This chapter isn’t available",
     "unavailableBody": "It may not be published, it may be rated for older readers, it may have been removed, or the link may be wrong.",
-    "loadFailed": "We couldn’t load this chapter. Check your connection and try again.",
+    "loadFailed": "Couldn’t load this chapter. Try again.",
     "copyNotice": "On the web, right-click and copying are turned off for chapters. That makes copying harder, but it can’t stop screenshots. {{penName}} keeps all the rights to this story.",
     "reportLabel": "chapter {{number}} of {{story}}",
     "reportLabelNamed": "{{kind}} of {{story}}",
@@ -322,7 +322,7 @@
     "count_few": "{{count}} likes",
     "count_other": "{{count}} likes",
     "readOnly": "This account can’t like chapters yet.",
-    "failed": "We couldn’t save the like, so it’s back as it was. Try again."
+    "failed": "Couldn’t save the like, so it’s back as it was. Try again."
   },
   "storyLikes": {
     "like": "Like",

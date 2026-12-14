@@ -20,7 +20,7 @@
       "open": "See the contest",
       "openLabel": "See the contest: {{name}}",
       "none": "No contest is open for entries right now. New contests show here.",
-      "loadFailed": "We couldn’t load the contests. Check the connection and try again.",
+      "loadFailed": "Couldn’t load the contests. Try again.",
       "heading": "Open for entries now",
       "enter": "Enter the contest",
       "enterLabel": "Enter the contest: {{name}}",
@@ -49,7 +49,7 @@
       "write": "Write from this prompt",
       "another": "Another prompt",
       "writingFrom": "Writing from this prompt",
-      "loadFailed": "We couldn’t load the writing prompt. Check the connection and try again.",
+      "loadFailed": "Couldn’t load the writing prompt. Try again.",
       "empty": "A new prompt shows here soon.",
       "bestThree": "the best three go on Prompt picks",
       "bestThreeFirst": "The best three go on Prompt picks"
@@ -96,7 +96,7 @@
       "paid": "Paid",
       "openLabel": "{{title}} (opens the organiser’s page in a new tab)",
       "outsideNote": "These calls come from other organisers. Read their rules before sending work.",
-      "loadFailed": "We couldn’t load the calls for submissions. Check the connection and try again.",
+      "loadFailed": "Couldn’t load the calls for submissions. Try again.",
       "intro": "Magazines and anthologies looking for writers.",
       "empty": "No calls open right now."
     },
@@ -108,7 +108,7 @@
       "followers": "followers",
       "fewerThanFive": "fewer than 5",
       "seeStatistics": "Every number",
-      "loadFailed": "We couldn’t load this week’s numbers. Check the connection and try again.",
+      "loadFailed": "Couldn’t load this week’s numbers. Try again.",
       "commentsOnParagraphs": "notes, {{paragraphs}} on paragraphs",
       "followersInTotal": "followers, {{total}} in total"
     },
@@ -128,7 +128,7 @@
         "nonfiction_essays": "Non-fiction",
         "plays": "Plays"
       },
-      "loadFailed": "We couldn’t load the writer of the week. Check the connection and try again.",
+      "loadFailed": "Couldn’t load the writer of the week. Try again.",
       "empty": "No writer of the week yet. Staff pick one each week."
     },
     "writingDays": {
@@ -164,7 +164,7 @@
       "closesToday": "closes today",
       "wordsOfGoal": "{{words}} of {{goal}} words",
       "monthLine": "{{words}} of {{goal}} words · {{percent}}% of the goal",
-      "loadFailed": "The writing days could not be loaded. Check the connection and try again."
+      "loadFailed": "The writing days could not be loaded. Try again."
     },
     "milestones": {
       "heading": "Milestones this month",
@@ -190,7 +190,7 @@
       "decline": "Decline",
       "withdraw": "Take the card down",
       "agreeAfterAll": "Agree after all",
-      "failed": "We couldn’t save the answer. Try again."
+      "failed": "Couldn’t save the answer. Try again."
     },
     "path": {
       "eyebrow": "Learning path",
@@ -202,7 +202,7 @@
       "start": "Start day 1",
       "continue": "Continue day {{day}}",
       "readAgain": "Read the path again",
-      "loadFailed": "We couldn’t load the learning path. Check the connection and try again.",
+      "loadFailed": "Couldn’t load the learning path. Try again.",
       "next": "next",
       "notStarted": "not started"
     },
@@ -224,8 +224,8 @@
         "16_plus": "16+",
         "18_plus": "18+"
       },
-      "remindFailed": "We couldn’t change the reminder. The session may have started. Try again.",
-      "loadFailed": "We couldn’t load the live sessions. Check the connection and try again.",
+      "remindFailed": "Couldn’t change the reminder. The session may have started. Try again.",
+      "loadFailed": "Couldn’t load the live sessions. Try again.",
       "kind": "Session",
       "liveTitle": "Live: {{title}}",
       "empty": "No live sessions planned yet."
@@ -345,7 +345,7 @@
       "heading": "Talk this week",
       "together": "Together",
       "empty": "Nothing new in Together since the last visit.",
-      "loadFailed": "We couldn’t load Together. Check the connection and try again.",
+      "loadFailed": "Couldn’t load Together. Try again.",
       "meta_one": "{{forum}} · {{count}} new post",
       "meta_few": "{{forum}} · {{count}} new posts",
       "meta_other": "{{forum}} · {{count}} new posts"
@@ -368,7 +368,7 @@
       "resultsOn": "Results on {{day}}",
       "winner": "Winner: {{name}}",
       "resultsEmpty": "No results yet. Finished contests show here once the judges publish them.",
-      "resultsLoadFailed": "We couldn’t load the results. Check the connection and try again."
+      "resultsLoadFailed": "Couldn’t load the results. Try again."
     },
     "readingGoal": {
       "progress_one": "{{done}} of {{count}} story this month",
@@ -390,11 +390,11 @@
     "deleteConfirm": "Delete it",
     "keep": "Keep it",
     "loading": "Loading…",
-    "loadFailed": "We couldn’t load the list. Check the connection and try again.",
+    "loadFailed": "Couldn’t load the list. Try again.",
     "failures": {
       "not_allowed": "This account can’t change the Writers’ hub.",
       "day_taken": "Another prompt already starts on that day. Pick a different day.",
-      "failed": "We couldn’t save the change. Try again."
+      "failed": "Couldn’t save the change. Try again."
     },
     "prompts": {
       "heading": "Prompt of the week",
@@ -532,7 +532,7 @@
       "heading": "How-to guides",
       "intro": "Step-by-step help with using {{productName}}.",
       "none": "The guides are on their way. Meanwhile, the Help centre has the answers.",
-      "loadFailed": "We couldn’t load the guides. Check the connection and try again."
+      "loadFailed": "Couldn’t load the guides. Try again."
     },
     "more": {
       "heading": "More help",
@@ -555,7 +555,7 @@
     "markNotDone": "Mark as not done",
     "nextDay": "On to day {{day}}",
     "goWrite": "Open Writing",
-    "markFailed": "We couldn’t save that. Try again.",
+    "markFailed": "Couldn’t save that. Try again.",
     "loading": "Loading…",
     "daysLabel": "Days of the learning path",
     "signedOut": "Log in to follow the learning path."

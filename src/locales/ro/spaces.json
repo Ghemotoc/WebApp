@@ -791,7 +791,7 @@
     "shareWrite": "Începe una",
     "threads": "Discuții",
     "newThread": "Discuție nouă",
-    "threadsFailed": "Nu am putut încărca discuțiile. Verifică conexiunea și încearcă din nou.",
+    "threadsFailed": "Nu am putut încărca discuțiile. Încearcă din nou.",
     "noThreads": "Încă nu există discuții.",
     "due": "Termen {{day}}",
     "classOnly": "Doar clasa",

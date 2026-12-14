@@ -37,7 +37,7 @@
   "shortVersion": "In short",
   "fullText": "Full text",
   "loadFailed": {
-    "title": "We couldn’t load this page",
+    "title": "Couldn’t load this page",
     "body": "Check the connection and try again.",
     "retry": "Try again"
   },
@@ -55,7 +55,7 @@
     "read": "Read what changed",
     "accept": "Accept and continue",
     "accepting": "Saving…",
-    "failed": "That didn’t work. Check your connection and try again."
+    "failed": "That didn’t work. Try again."
   },
   "contactUs": {
     "text": "Have a question or a problem with your account?",

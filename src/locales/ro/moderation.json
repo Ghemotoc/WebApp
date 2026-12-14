@@ -188,7 +188,7 @@
   "failures": {
     "not_allowed": "Nu poți face asta. Doar echipa de moderare poate, iar cazurile de protecția copilului cer permisiunea de protecție.",
     "refused": "Baza de date a refuzat: nota poate fi goală, cazul poate fi deja decis sau povestea poate fi deja restricționată, ascunsă sau eliminată.",
-    "unreachable": "Nu am putut ajunge la serverul nostru. Verifică-ți conexiunea și încearcă din nou.",
+    "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou.",
     "not_built": "Încă nu este construit."
   },
   "reason": {
@@ -377,7 +377,7 @@
     "failures": {
       "not_allowed": "Doar proprietarii și administratorii pot schimba programul.",
       "refused": "Baza de date a refuzat: persoana poate să nu aibă permisiunea de gardă sau tura se suprapune cu alta.",
-      "unreachable": "Nu am putut ajunge la server. Verifică conexiunea și încearcă din nou.",
+      "unreachable": "Nu am putut ajunge la server. Încearcă din nou.",
       "not_built": "Încă nu este construit."
     }
   },

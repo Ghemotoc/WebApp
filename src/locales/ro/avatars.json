@@ -16,7 +16,7 @@
     "failures": {
       "not_allowed": "Contul tău nu își poate schimba profilul acum.",
       "invalid": "Avatarul nu a putut fi salvat. Încearcă altă alegere.",
-      "unreachable": "Nu am putut ajunge la server. Verifică-ți conexiunea și încearcă din nou."
+      "unreachable": "Nu am putut ajunge la server. Încearcă din nou."
     },
     "tabsLabel": "Părțile avatarului",
     "tabs": {

@@ -32,8 +32,8 @@
     "streakHint": "Two rest days a week. A missed week ends it, and the last streak stays on show.",
     "noStreakUnder18": "Under 18 there is no streak, only the days and the target.",
     "saved": "Saved.",
-    "saveFailed": "That change wasn’t saved. Check the connection and try again.",
-    "loadFailed": "The writing days could not be loaded. Check the connection and try again."
+    "saveFailed": "That change wasn’t saved. Try again.",
+    "loadFailed": "The writing days could not be loaded. Try again."
   },
   "offline": {
     "heading": "Offline reading",

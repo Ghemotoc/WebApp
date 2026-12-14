@@ -4,7 +4,7 @@
   "eyebrow_other": "{{count, number}} de discuții",
   "title": "Împreună",
   "intro": "Pune întrebări despre scris, fă schimb de păreri și cunoaște alți scriitori. Oricine poate citi forumurile. Ca să postezi, ai nevoie de un cont.",
-  "loadFailed": "Nu am putut încărca forumurile. Verifică-ți conexiunea și încearcă din nou.",
+  "loadFailed": "Nu am putut încărca forumurile. Încearcă din nou.",
   "empty": "Încă nu există forumuri.",
   "forumCount_one": "{{count}} forum",
   "forumCount_few": "{{count}} forumuri",
@@ -43,7 +43,7 @@
     "replies_few": "{{count, number}} răspunsuri",
     "replies_other": "{{count, number}} de răspunsuri",
     "showMore": "Arată mai multe discuții",
-    "loadFailed": "Nu am putut încărca discuțiile. Verifică-ți conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca discuțiile. Încearcă din nou.",
     "logInToStart": "Intră în cont ca să începi o discuție",
     "categoryNote": "Discuțiile se poartă în forumurile din această categorie.",
     "pinned": "Fixată",
@@ -75,7 +75,7 @@
     "replies_few": "{{count, number}} răspunsuri",
     "replies_other": "{{count, number}} de răspunsuri",
     "notFound": "Discuția nu e aici. Poate a fost ștearsă sau nu o poți vedea.",
-    "loadFailed": "Nu am putut încărca discuția. Verifică-ți conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca discuția. Încearcă din nou.",
     "hiddenNote": "Echipa de moderare a ascuns această discuție. Doar tu o poți vedea.",
     "showMore": "Arată mai multe răspunsuri",
     "membersOnlyTitle": "Intră în cont ca să citești restul",
@@ -212,7 +212,7 @@
     "too_many_unknown": "Ai scris mult în ultima oră. Așteaptă puțin și încearcă din nou.",
     "gone": "Nu mai e aici. Poate a fost șters.",
     "category": "Începe discuția într-unul dintre forumurile din această categorie.",
-    "unreachable": "Nu am putut salva. Verifică-ți conexiunea și încearcă din nou.",
+    "unreachable": "Nu am putut salva. Încearcă din nou.",
     "title": {
       "empty": "Dă-i discuției un titlu.",
       "too_long": "Titlul poate avea cel mult 120 de caractere.",
@@ -288,7 +288,7 @@
       "reason_empty": "Scrie mai întâi un motiv.",
       "reason_too_long": "Motivul trebuie să aibă sub 500 de caractere.",
       "gone": "Discuția nu mai există.",
-      "unreachable": "Nu am putut salva. Verifică-ți conexiunea și încearcă din nou.",
+      "unreachable": "Nu am putut salva. Încearcă din nou.",
       "not_locked": "Închide mai întâi discuția.",
       "next_missing": "Discuția aceea nu există.",
       "next_same": "O discuție nu poate trimite spre ea însăși."
@@ -313,7 +313,7 @@
     "title": "Caută în forumuri",
     "tooShort": "Scrie cel puțin 2 litere ca să cauți.",
     "none": "Nimic nu se potrivește cu „{{term}}”. Încearcă mai puține cuvinte sau Orice forum.",
-    "loadFailed": "Nu am putut căuta în forumuri. Verifică-ți conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut căuta în forumuri. Încearcă din nou.",
     "showMore": "Arată mai multe rezultate",
     "kindThread": "Discuție",
     "kindPost": "Mesajul {{number}}",
@@ -362,7 +362,7 @@
       "read_only": "Contul tău nu își poate schimba semnătura acum.",
       "nothing_to_change": "Nu e nimic de schimbat.",
       "already_asked": "Există deja o cerere deschisă pentru asta.",
-      "unreachable": "Nu am putut salva. Verifică-ți conexiunea și încearcă din nou."
+      "unreachable": "Nu am putut salva. Încearcă din nou."
     },
     "pictureLabel": "Alege o imagine pentru semnătură",
     "pictureHint": "O singură imagine statică JPEG, PNG sau WebP, până la 1 MB. Imaginile care se mișcă nu sunt permise. Ceilalți o văd după ce trece verificarea imaginilor.",
@@ -428,7 +428,7 @@
       "not_starter": "Doar cine a început discuția poate alege răspunsul.",
       "not_reply": "Acest mesaj nu poate fi răspunsul. Alege un răspuns scris de altcineva.",
       "gone": "Discuția nu mai e aici.",
-      "unreachable": "Nu am putut salva. Verifică conexiunea și încearcă din nou."
+      "unreachable": "Nu am putut salva. Încearcă din nou."
     }
   },
   "rulesStrip": {
@@ -458,7 +458,7 @@
       "target_missing": "Discuția aceea nu e în acest spațiu.",
       "target_same": "Mesajul e deja în acea discuție.",
       "target_locked": "Discuția aceea e închisă.",
-      "unreachable": "Nu am putut salva. Verifică-ți conexiunea și încearcă din nou."
+      "unreachable": "Nu am putut salva. Încearcă din nou."
     }
   },
   "votes": {

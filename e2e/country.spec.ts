@@ -89,7 +89,7 @@ test.describe('country from the connection (S1-E2-10)', () => {
       await openSignUpFrom(page, 'RO');
       await fillSignUp(page, address, '1990-03-14');
       await page.getByRole('button', { name: 'Join free' }).click();
-      await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
+      await expect(page.getByRole('status').getByText(/Link sent/)).toBeVisible();
       expect(
         runSql(
           `select country_code from public.profiles join auth.users on users.id = profiles.id where users.email = '${address}'`,
@@ -117,7 +117,7 @@ test.describe('country from the connection (S1-E2-10)', () => {
       await openSignUpFrom(page, 'GB');
       await fillSignUp(page, address, '1990-03-14');
       await page.getByRole('button', { name: 'Join free' }).click();
-      await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
+      await expect(page.getByRole('status').getByText(/Link sent/)).toBeVisible();
       expect(
         runSql(
           `select country_code from public.profiles join auth.users on users.id = profiles.id where users.email = '${address}'`,

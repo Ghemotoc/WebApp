@@ -24,7 +24,7 @@ const labels: WordLabels = {
   chapterNumber: (position) => `Chapter ${position}`,
   pictureMissing: (altText) => `Picture: ${altText}`,
   embedLine: (title) => `Music or video: ${title}`,
-  embedMissing: 'A music or video card that is no longer available',
+  embedMissing: 'A music or video card no longer available',
   characters: 'Characters',
 };
 

@@ -26,7 +26,7 @@
     "intro": "Ajutor pentru cont, scris, citit sau orice altceva. Un om răspunde la fiecare cerere.",
     "write": "Cere ajutor",
     "empty": "Încă nu ai cerut ajutor.",
-    "loadFailed": "Nu am putut încărca cererile tale. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca cererile tale. Încearcă din nou.",
     "requestNumber": "Cererea {{number}}",
     "states": {
       "answered": "Ți-am răspuns",
@@ -69,7 +69,7 @@
     "send": "Trimite",
     "closed": "Această cerere este închisă. Dacă mai ai nevoie de ajutor, cere din nou și pomenește #{{number}}.",
     "notFound": "Nu am găsit această cerere în contul tău.",
-    "loadFailed": "Nu am putut încărca această cerere. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca această cerere. Încearcă din nou.",
     "mergedInto": "Această cerere continuă ca #{{number}}: am unit-o cu alta despre același lucru.",
     "reopenNote": "Dacă răspunzi la o cerere rezolvată, se deschide din nou.",
     "replyHint": "Doar text. Aici nu se pot trimite fișiere."
@@ -79,7 +79,7 @@
     "too_many": "Ai trimis multe cereri în ultima oră. Încearcă din nou peste {{minutes}} minute.",
     "not_found": "Nu am găsit această cerere în contul tău.",
     "not_allowed": "Nu poți face asta.",
-    "unreachable": "Nu am putut trimite. Verifică conexiunea și încearcă din nou."
+    "unreachable": "Nu am putut trimite. Încearcă din nou."
   },
   "settings": {
     "heading": "Cereri de ajutor",
@@ -250,7 +250,7 @@
         "not_found": "Nu există niciun tichet cu acest număr.",
         "not_allowed": "Doar echipa de asistență poate face asta.",
         "too_many": "Prea multe modificări deodată. Încearcă din nou peste puțin timp.",
-        "unreachable": "Nu am putut ajunge la server. Verifică-ți conexiunea și încearcă din nou."
+        "unreachable": "Nu am putut ajunge la server. Încearcă din nou."
       }
     },
     "links": {
@@ -282,7 +282,7 @@
         "not_found": "Tichetul nu mai există.",
         "not_allowed": "Doar echipa de asistență poate face asta.",
         "too_many": "Prea multe modificări deodată. Încearcă din nou peste puțin timp.",
-        "unreachable": "Nu am putut ajunge la server. Verifică-ți conexiunea și încearcă din nou."
+        "unreachable": "Nu am putut ajunge la server. Încearcă din nou."
       },
       "requestHeading": "Deschide o cerere privind datele",
       "requestType": "Ce cere persoana",
@@ -300,7 +300,7 @@
         "not_found": "Tichetul nu mai există.",
         "not_allowed": "Doar proprietarul, administratorii și echipa de asistență se ocupă de cererile privind datele.",
         "too_many": "Prea multe modificări deodată. Încearcă din nou peste puțin timp.",
-        "unreachable": "Nu am putut ajunge la server. Verifică-ți conexiunea și încearcă din nou."
+        "unreachable": "Nu am putut ajunge la server. Încearcă din nou."
       }
     }
   },

@@ -113,7 +113,7 @@ test.describe('epic S1-E11 journeys', () => {
     await visitorPage.getByLabel('Password', { exact: true }).fill('a long enough passphrase');
     await fillBirthDate(visitorPage, '1990-03-14');
     await visitorPage.getByRole('button', { name: 'Join free' }).click();
-    await expect(visitorPage.getByRole('status').getByText(/We sent a link/)).toBeVisible();
+    await expect(visitorPage.getByRole('status').getByText(/Link sent/)).toBeVisible();
 
     // Step 3: the link is used up, and the list never shows who used it.
     await admin.reload();

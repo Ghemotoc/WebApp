@@ -141,7 +141,7 @@ test.describe('manual age checks (S1-E2-08b)', () => {
       page.getByRole('heading', { name: 'Yoti stand-in: are you 18 or over?' }),
     ).toBeVisible();
     await page.getByRole('link', { name: 'Fail' }).click();
-    await expect(page.getByRole('heading', { name: 'We couldn’t confirm the age' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Couldn’t confirm the age' })).toBeVisible();
     await page.getByRole('button', { name: 'Ask for a manual check' }).click();
     // An open manual check asks for one document (DIDIT-1b, board H10b).
     await expect(page.getByText('Next: one document')).toBeVisible();

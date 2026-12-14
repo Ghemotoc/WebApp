@@ -5,7 +5,7 @@
     "intro": "Cine din echipă are ce rol și ce permisiuni. Orice schimbare cere un motiv și ajunge în jurnalul de audit. Nimeni nu își poate schimba propriul rol.",
     "notAllowed": "Doar un proprietar sau un administrator poate vedea această pagină.",
     "signedOut": "Conectează-te cu un cont de echipă ca să vezi această pagină.",
-    "loadFailed": "Nu am putut încărca lista echipei. Verifică-ți conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca lista echipei. Încearcă din nou.",
     "grantHeading": "Dă cuiva un rol",
     "role": "Rol",
     "reason": "Motivul schimbării",
@@ -28,7 +28,7 @@
       "last_owner": "Ultimul proprietar nu poate fi eliminat. Dă mai întâi rolul de proprietar altcuiva.",
       "not_staff": "Permisiunile sunt doar pentru echipă. Dă mai întâi un rol acestui cont.",
       "refused": "Schimbarea nu a fost salvată. Verifică contul și motivul, apoi încearcă din nou.",
-      "unreachable": "Nu am putut ajunge la serverul nostru. Verifică-ți conexiunea și încearcă din nou.",
+      "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou.",
       "picture_review_not_allowed": "Verificarea imaginilor este doar pentru membrii echipei de 18 ani sau peste care nu sunt stagiari.",
       "no_workspace_account": "Rolurile din echipă merg acum doar la conturi legate de un cont Google Workspace al echipei. Roagă persoana să își lege mai întâi contul Google de serviciu din Setări › Moduri de autentificare."
     },
@@ -233,7 +233,7 @@
     "notAllowed": "Doar proprietarul sau un administrator pot citi jurnalele.",
     "failures": {
       "no_such_account": "Nu există niciun cont cu acest nume de utilizator.",
-      "unreachable": "Nu am putut încărca jurnalul. Verifică conexiunea și încearcă din nou.",
+      "unreachable": "Nu am putut încărca jurnalul. Încearcă din nou.",
       "intro": "Apelurile eșuate din ultimele 7 zile, grupate după ce a eșuat și cum, cele mai dese primele. Ca să vezi apelurile, caută în Apeluri după nume, cu „Doar eșecuri” bifat.",
       "none": "Niciun apel nu a eșuat în ultimele 7 zile.",
       "columns": {
@@ -335,7 +335,7 @@
     },
     "failures": {
       "bad_filter": "Verifică ID-ul de utilizator și datele: un ID are 36 de caractere, o dată este o zi.",
-      "unreachable": "Nu am putut ajunge la serverul nostru. Verifică-ți conexiunea și încearcă din nou.",
+      "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou.",
       "not_allowed": "Doar un proprietar sau un administrator poate exporta jurnalul de audit."
     },
     "showAll": "Arată tot"
@@ -410,7 +410,7 @@
     "failures": {
       "not_allowed": "Doar un proprietar sau un administrator poate face sau revoca linkuri de invitație.",
       "refused": "Nu s-a salvat. Un link primește între 1 și 150 de persoane, ține între 1 și 90 de zile, iar notița are cel mult 80 de caractere, fără adresă de email.",
-      "unreachable": "Nu am putut ajunge la serverul nostru. Verifică-ți conexiunea și încearcă din nou."
+      "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou."
     }
   },
   "users": {
@@ -575,7 +575,7 @@
       "failures": {
         "not_allowed": "Doar un proprietar sau un administrator poate citi acțiunile echipei pe un cont.",
         "bad_filter": "Istoricul acestui cont nu a putut fi citit. Reîncarcă pagina și încearcă din nou.",
-        "unreachable": "Acțiunile echipei nu s-au putut încărca. Verifică-ți conexiunea și încearcă din nou."
+        "unreachable": "Acțiunile echipei nu s-au putut încărca. Încearcă din nou."
       }
     },
     "messages": {
@@ -589,7 +589,7 @@
       "no_such_account": "Nu există un astfel de cont. Caută din nou.",
       "no_pen_name": "Contul nu are pseudonim.",
       "refused": "N-am salvat. Contul poate avea deja această sancțiune sau lipsește un câmp.",
-      "unreachable": "Nu am putut ajunge la server. Verifică conexiunea și încearcă din nou.",
+      "unreachable": "Nu am putut ajunge la server. Încearcă din nou.",
       "no_consent": "Contul nu are un acord al părintelui de retras.",
       "no_spotlight": "Acest cont nu are un acord pentru recomandări de retras."
     },
@@ -606,7 +606,7 @@
         "not_allowed": "Doar membrii echipei care pot deschide conturi pot citi sau adăuga notițe.",
         "empty_or_long": "Scrie o notiță de cel mult 2.000 de caractere.",
         "no_such_account": "Acest cont nu mai există.",
-        "unreachable": "Notițele nu s-au putut salva sau încărca. Verifică-ți conexiunea și încearcă din nou."
+        "unreachable": "Notițele nu s-au putut salva sau încărca. Încearcă din nou."
       }
     },
     "pager": {
@@ -705,7 +705,7 @@
         "under_country_age": "Vârsta membrului e sub regula acelei țări.",
         "unknown_language": "Limba aceasta nu e încă deschisă.",
         "refused": "Nu s-a salvat. Încalcă o regulă pentru nume sau lipsește un câmp.",
-        "unreachable": "Nu am putut ajunge la server. Verifică conexiunea și încearcă din nou.",
+        "unreachable": "Nu am putut ajunge la server. Încearcă din nou.",
         "not_a_past_day": "Scrie o zi din trecut.",
         "birth_year_fixed": "Anul nu se poate schimba aici. Doar verificarea vârstei îl schimbă, cu dovadă."
       },
@@ -823,12 +823,12 @@
     "noneYet": "Încă nu s-a numărat nimic.",
     "notAllowed": "Cifrele din martie sunt pentru proprietar și administratori. Cifrele cozii tale sunt pe pagina de moderare.",
     "queueLink": "Deschide coada de moderare",
-    "unreachable": "Nu am putut încărca cifrele. Verifică conexiunea și încearcă din nou.",
+    "unreachable": "Nu am putut încărca cifrele. Încearcă din nou.",
     "loading": "Se încarcă cifrele…",
     "notCountedYet": "Cifrele nu au fost numărate încă. Numărătoarea rulează devreme, în fiecare dimineață.",
     "countedOn": "Numărate pe {{date}}",
     "overview": {
-      "unreachable": "Nu am putut încărca aceste cifre. Verifică conexiunea și încearcă din nou.",
+      "unreachable": "Nu am putut încărca aceste cifre. Încearcă din nou.",
       "signUpsEyebrow": "Înscrieri",
       "signUpsHeading": "Înscrieri pe grupe de vârstă",
       "signUpsIntro_one": "Numărate după anul nașterii. {{count}} înscriere până acum.",
@@ -953,7 +953,7 @@
         "already_done": "Cineva a notat-o deja. Registrul o arată acum.",
         "badTime": "Scrie o dată și o oră.",
         "not_allowed": "Registrul de conformitate e pentru proprietar și administratori.",
-        "unreachable": "Nu am putut ajunge la registru. Verifică conexiunea și încearcă din nou."
+        "unreachable": "Nu am putut ajunge la registru. Încearcă din nou."
       }
     },
     "launch": {
@@ -1062,7 +1062,7 @@
         "correction": "Ortografie corectată",
         "filters": "Filtre citite din cuvinte"
       },
-      "unreachable": "Nu am putut încărca numerele căutării. Verifică conexiunea și încearcă din nou."
+      "unreachable": "Nu am putut încărca numerele căutării. Încearcă din nou."
     }
   },
   "classics": {
@@ -1083,7 +1083,7 @@
       "not_free_in_romania": "Opera nu e încă în domeniul public în România, așa că nu poate fi publicată.",
       "reason_missing": "Scrie întâi un motiv. Ajunge în jurnalul de audit.",
       "refused": "Nu s-a salvat. Verifică câmpurile: linkul trebuie să înceapă cu https://, iar textul nu poate conține HTML.",
-      "unreachable": "Nu am putut ajunge la serverul nostru. Verifică-ți conexiunea și încearcă din nou.",
+      "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou.",
       "details_unchecked": "Opera vine dintr-o listă de cercetare. Verifică detaliile (clasificarea, categoria și sursa) și salvează-le înainte de publicare.",
       "no_change": "Nu s-a schimbat nimic. Corectează întâi greșeala din text.",
       "too_big": "Asta e mai mult decât o greșeală de tipar, așa că nu s-a salvat. Echipa corectează greșelile din ediția-sursă; nu rescrie și nu scurtează niciodată o operă.",
@@ -1536,7 +1536,7 @@
     "nextPage": "Înainte",
     "pageOf": "Pagina {{page}} din {{count}}",
     "notAllowed": "Rolul tău nu include Poveștile. Le pot folosi proprietarii, administratorii, moderatorii și echipa de suport.",
-    "loadFailed": "Poveștile nu s-au încărcat. Verifică-ți conexiunea și încearcă din nou.",
+    "loadFailed": "Poveștile nu s-au încărcat. Încearcă din nou.",
     "page": {
       "documentTitle": "{{title}} · Povești",
       "back": "Înapoi la povești",
@@ -1624,7 +1624,7 @@
         "no_cover": "Povestea are deja coperta automată, așa că nu e nimic de ascuns.",
         "removed_by_case": "Un caz de moderare a eliminat asta. Doar acel caz sau o contestație o poate aduce înapoi.",
         "not_valid": "Povestea nu poate fi salvată așa. O poveste despre abuz sau constrângere are nevoie de clasificarea 16+ sau 18+ și de avertismentul de conținut al persoanei care scrie, iar o poveste poate avea cel mult 10 etichete.",
-        "unreachable": "Schimbarea nu s-a salvat. Verifică conexiunea și încearcă din nou.",
+        "unreachable": "Schimbarea nu s-a salvat. Încearcă din nou.",
         "text_changed": "Cuvintele acelea nu mai sunt unde erau: persoana care scrie a schimbat capitolul între timp. Deschide-l din nou și selectează-le iar.",
         "no_such_case": "Nu există un caz cu această referință pe care să-l poți vedea. Verific-o sau lasă câmpul gol.",
         "cannot_restore": "Cuvintele acestea sunt deja la loc, deci nu e nimic de restaurat.",
@@ -1711,7 +1711,7 @@
       "open": "Elimină un pasaj din capitolul {{number}}",
       "heading": "Elimină un pasaj din capitolul {{number}}",
       "loading": "Se încarcă capitolul…",
-      "loadFailed": "Capitolul nu s-a putut încărca. Verifică conexiunea și încearcă din nou.",
+      "loadFailed": "Capitolul nu s-a putut încărca. Încearcă din nou.",
       "textLabel": "Capitolul {{number}}, doar pentru citire",
       "textHint": "Nu poți scrie aici: doar persoana care scrie își editează cuvintele. Selectează exact cuvintele de eliminat cu mouse-ul sau cu Shift și săgețile, apoi apasă „Folosește cuvintele selectate”.",
       "useSelection": "Folosește cuvintele selectate",
@@ -1836,7 +1836,7 @@
         "unknown_writer": "Unul dintre numele de utilizator nu se potrivește cu niciun cont. Verifică ortografia.",
         "duplicate": "Un scriitor apare de două ori în listă.",
         "may_not_show": "Unul dintre scriitori nu poate fi sugerat: contul nu e activ, sugestiile sunt oprite sau scriitorul are sub 16 ani.",
-        "unreachable": "Nu s-a salvat. Verifică conexiunea și încearcă din nou."
+        "unreachable": "Nu s-a salvat. Încearcă din nou."
       }
     },
     "homeComment": {
@@ -1890,7 +1890,7 @@
     "signInAgain": "Conectează-te din nou",
     "signingOut": "Te deconectăm…",
     "goHome": "Mergi la Acasă",
-    "signOutFailed": "Nu te-am putut deconecta acum. Verifică conexiunea și încearcă din nou."
+    "signOutFailed": "Nu te-am putut deconecta acum. Încearcă din nou."
   },
   "dashboard": {
     "heading": "Pe scurt",
@@ -1962,7 +1962,7 @@
   "customRoles": {
     "heading": "Roluri personalizate",
     "intro": "Fă un rol cu exact accesul de care are nevoie o slujbă, apoi dă-l oamenilor. Poți da doar ce ai și tu. Protecția copiilor, ordinele de eliminare și deschiderea unei piețe nu intră niciodată într-un rol personalizat.",
-    "loadFailed": "Nu am putut încărca rolurile personalizate. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca rolurile personalizate. Încearcă din nou.",
     "empty": "Încă nu există roluri personalizate.",
     "make": "Fă un rol",
     "formHeadingNew": "Fă un rol",

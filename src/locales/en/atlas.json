@@ -19,7 +19,7 @@
     "heading": "Story Atlas",
     "lead": "Characters, places, connections and the order of things, kept beside each story. Only the writer sees a plan, until an area is shared with readers.",
     "privateNote": "Only you can see a plan, unless you choose what readers see.",
-    "loadFailed": "The plans didn’t load. Check the connection and try again.",
+    "loadFailed": "The plans didn’t load. Try again.",
     "wordsOnly_one": "{{formatted}} word",
     "wordsOnly_few": "{{formatted}} words",
     "wordsOnly_other": "{{formatted}} words",
@@ -53,8 +53,8 @@
     "linesOnly_other": "{{formatted}} lines"
   },
   "signedOut": "Sign in to plan stories.",
-  "notFound": "We couldn’t find that story on this account. It may have been deleted.",
-  "loadFailed": "Your plan didn’t load. Check your connection and try again.",
+  "notFound": "Couldn’t find that story on this account. It may have been deleted.",
+  "loadFailed": "Your plan didn’t load. Try again.",
   "privateNote": "Only the writer sees the plan, until an area is shared with readers.",
   "save": {
     "saving": "Saving…",
@@ -159,7 +159,7 @@
     "outline": "Outline",
     "readersOff": "off",
     "addAreas": "Add {{areas}}",
-    "addAreasFailed": "That wasn’t added. Check your connection and try again."
+    "addAreasFailed": "That wasn’t added. Try again."
   },
   "characters": {
     "heading": "Characters",
@@ -177,7 +177,7 @@
     "chooseNote": "Or add one with New character. The hint folds away after 3 visits.",
     "backToCast": "Characters",
     "notFound": "That character isn’t in this story any more.",
-    "createFailed": "The character wasn’t added. Check your connection and try again.",
+    "createFailed": "The character wasn’t added. Try again.",
     "name": "Name",
     "nameRequired": "Give the character a name.",
     "roleLabel": "Role",
@@ -252,17 +252,17 @@
       "cancel": "Cancel",
       "save": "Save",
       "nameRequired": "Give the detail a name.",
-      "failed": "That didn’t save. A story holds up to 40 details; check your connection and try again.",
+      "failed": "That didn’t save. A story holds up to 40 details; try again.",
       "addGroup": "Add a group of details",
       "groupName": "Group name",
       "groupNameHint": "Such as “Magic” or “School”.",
       "firstDetail": "First detail",
       "addGroupConfirm": "Add group",
       "groupNameRequired": "Give the group a name.",
-      "groupFailed": "That didn’t save. A story holds up to 40 details; check your connection and try again.",
+      "groupFailed": "That didn’t save. A story holds up to 40 details; try again.",
       "renameGroup": "Rename group",
       "renameGroupNamed": "Rename the group {{group}}",
-      "renameFailed": "That didn’t save. Check the connection and try again.",
+      "renameFailed": "That didn’t save. Try again.",
       "nameTaken": "A detail with that name is already here. A removed one comes back from the at-a-glance page.",
       "groupNameTaken": "Another group has that name. Try a different one."
     },
@@ -273,7 +273,7 @@
       "alt": "Describe the picture",
       "altHint": "For anyone who can’t see it.",
       "remove": "Remove picture",
-      "removeFailed": "The picture wasn’t removed. Check your connection and try again.",
+      "removeFailed": "The picture wasn’t removed. Try again.",
       "checking": "Your picture is being checked. It shows here once it passes.",
       "waiting_for_person": "A person on our team will look at this picture first.",
       "removed": "The moderation team removed this picture."
@@ -285,7 +285,7 @@
       "confirm": "Delete {{name}}? Their picture goes too, and this can’t be undone.",
       "yes": "Yes, delete",
       "keep": "Keep {{name}}",
-      "failed": "The character wasn’t deleted. Check your connection and try again."
+      "failed": "The character wasn’t deleted. Try again."
     },
     "glance": {
       "none": "No characters yet.",
@@ -305,7 +305,7 @@
     "restore": "Bring back",
     "removedNote": "Removed: hidden from the sheets, with what you wrote kept.",
     "nameRequired": "Give the field a name.",
-    "failed": "That didn’t save. Check your connection and try again."
+    "failed": "That didn’t save. Try again."
   },
   "connections": {
     "heading": "Relationships",
@@ -385,7 +385,7 @@
       "alreadyThere": "That relationship is already there.",
       "pickBoth": "Pick both characters.",
       "labelRequired": "Write your label for this relationship.",
-      "failed": "The relationship wasn’t saved. Check your connection and try again.",
+      "failed": "The relationship wasn’t saved. Try again.",
       "cousinDegree": "Which cousin",
       "cousinDegree1": "First cousin",
       "cousinDegree2": "Second cousin",
@@ -410,7 +410,7 @@
       "count_other": "{{count}} relationships",
       "delete": "Delete",
       "deletedUndo": "Removed.",
-      "failed": "The relationship wasn’t deleted. Check your connection and try again."
+      "failed": "The relationship wasn’t deleted. Try again."
     },
     "map": {
       "region": "Relationship map; scrolls sideways on small screens",
@@ -423,7 +423,7 @@
       "coloursButton": "Category colours",
       "coloursIntro": "Pick a colour for each category. The map and the list follow it.",
       "colourFor": "Colour for {{category}}",
-      "colourFailed": "The colour wasn’t saved. Check the connection and try again.",
+      "colourFailed": "The colour wasn’t saved. Try again.",
       "swatches": {
         "blue": "Blue",
         "pink": "Pink",
@@ -488,7 +488,7 @@
       "newEntryIn": "New entry in {{section}}",
       "newEntryName": "New entry",
       "noEntries": "No entries yet.",
-      "createFailed": "The entry wasn’t made. Check your connection and try again."
+      "createFailed": "The entry wasn’t made. Try again."
     },
     "pick": "Choose an entry to read it, or manage the sections here.",
     "entryNotFound": "That entry isn’t in this story world any more.",
@@ -502,7 +502,7 @@
       "moveUp": "Move {{name}} up",
       "moveDown": "Move {{name}} down",
       "drag": "Drag to reorder {{name}}",
-      "moveFailed": "The order wasn’t saved. Check your connection and try again.",
+      "moveFailed": "The order wasn’t saved. Try again.",
       "entries_one": "{{count}} entry",
       "entries_few": "{{count}} entries",
       "entries_other": "{{count}} entries",
@@ -512,12 +512,12 @@
       "yes": "Yes, delete",
       "keep": "Keep it",
       "notEmpty": "Move or delete its entries first: only an empty section can be deleted.",
-      "deleteFailed": "The section wasn’t deleted. Check your connection and try again.",
+      "deleteFailed": "The section wasn’t deleted. Try again.",
       "addHeading": "Add a section",
       "addName": "New section’s name",
       "add": "Add section",
       "nameRequired": "Give the section a name.",
-      "addFailed": "The section wasn’t added. Check your connection and try again."
+      "addFailed": "The section wasn’t added. Try again."
     },
     "entry": {
       "edit": "Edit",
@@ -536,7 +536,7 @@
         "confirm": "Delete “{{title}}”? This can’t be undone.",
         "yes": "Yes, delete",
         "keep": "Keep it",
-        "failed": "The entry wasn’t deleted. Check your connection and try again."
+        "failed": "The entry wasn’t deleted. Try again."
       }
     }
   },
@@ -544,7 +544,7 @@
     "heading": "Plan for this chapter",
     "privateNote": "Only you see this. Readers never do.",
     "openPlan": "Open the story’s plan",
-    "loadFailed": "We couldn’t load this chapter’s plan. Try again in a moment.",
+    "loadFailed": "Couldn’t load this chapter’s plan. Try again in a moment.",
     "none": "None",
     "kind": "Type",
     "kinds": {
@@ -575,7 +575,7 @@
     "present": "Characters present",
     "noCharacters": "This story has no characters yet.",
     "addCharacters": "Add characters",
-    "presentFailed": "We couldn’t save who is present. Try again.",
+    "presentFailed": "Couldn’t save who is present. Try again.",
     "scenes": {
       "heading": "Scenes",
       "none": "No scenes yet.",
@@ -583,18 +583,18 @@
       "titleRequired": "A scene needs a title.",
       "newTitle": "New scene’s title",
       "add": "Add scene",
-      "addFailed": "We couldn’t add the scene. Try again.",
+      "addFailed": "Couldn’t add the scene. Try again.",
       "up": "Earlier",
       "down": "Later",
       "moveUp": "Move {{title}} earlier",
       "moveDown": "Move {{title}} later",
-      "moveFailed": "We couldn’t move the scene. Try again.",
+      "moveFailed": "Couldn’t move the scene. Try again.",
       "delete": "Delete",
       "deleteNamed": "Delete {{title}}",
       "confirm": "Delete the scene “{{title}}”? This can’t be undone.",
       "yes": "Yes, delete",
       "keep": "Keep it",
-      "deleteFailed": "We couldn’t delete the scene. Try again."
+      "deleteFailed": "Couldn’t delete the scene. Try again."
     },
     "wordsOfTarget": "{{words}} / {{target}} words",
     "nearLimit": "This chapter is close to the most one chapter can hold. Think about splitting it into two.",
@@ -610,7 +610,7 @@
       "present": "present",
       "povAndPresent": "point of view, present",
       "chapter": "Chapter {{number}}: {{title}}",
-      "loadFailed": "We couldn’t load where this character appears."
+      "loadFailed": "Couldn’t load where this character appears."
     },
     "narrator": "Narrator",
     "narratorOption": "Narrator (outside the story)",
@@ -660,8 +660,8 @@
       "words_other": "{{words}} words",
       "addChapter": "Add chapter",
       "addChapterIn": "Add chapter to {{name}}",
-      "addFailed": "We couldn’t add the chapter. Try again in a moment.",
-      "moveFailed": "We couldn’t move the chapter, so the board shows the order as it is saved now.",
+      "addFailed": "Couldn’t add the chapter. Try again in a moment.",
+      "moveFailed": "Couldn’t move the chapter, so the board shows the order as it is saved now.",
       "becomesChapter": "Becomes chapter {{number}}",
       "landsHere": "Lands here",
       "acts": {
@@ -670,20 +670,20 @@
         "addSubmit": "Add",
         "cancel": "Cancel",
         "nameRequired": "Give the act a name.",
-        "addFailed": "Not added. Check the connection and try again.",
+        "addFailed": "Not added. Try again.",
         "tooMany": "A story holds up to 100 acts. Delete one to add another.",
         "nameTaken": "Another act has that name. Try a different one.",
         "edit": "Edit act",
         "editNamed": "Edit act: {{name}}",
         "save": "Save",
-        "saveFailed": "Not saved. Check the connection and try again.",
+        "saveFailed": "Not saved. Try again.",
         "delete": "Delete act",
         "deleteQuestion_one": "Delete {{name}}? {{count}} chapter stays in the book, under No act.",
         "deleteQuestion_few": "Delete {{name}}? {{count}} chapters stay in the book, under No act.",
         "deleteQuestion_other": "Delete {{name}}? {{count}} chapters stay in the book, under No act.",
         "deleteQuestionEmpty": "Delete {{name}}? It holds no chapters.",
         "keep": "Keep act",
-        "deleteFailed": "Not deleted. Check the connection and try again."
+        "deleteFailed": "Not deleted. Try again."
       },
       "moves": {
         "earlier": "Earlier",
@@ -740,7 +740,7 @@
         "button": "Add event",
         "titleRequired": "Give the event a title.",
         "sortRequired": "Give the event a number to sort by, such as 2055.3.",
-        "failed": "We couldn’t add the event. Try again in a moment.",
+        "failed": "Couldn’t add the event. Try again in a moment.",
         "titlePlaceholder": "What happens",
         "displayDatePlaceholder": "Spring 2055",
         "sortValuePlaceholder": "2055.3",
@@ -751,7 +751,7 @@
       "done": "Done",
       "sortValueInvalid": "Use a number, such as 2055.3.",
       "delete": "Delete",
-      "deleteFailed": "We couldn’t delete the event. Try again in a moment.",
+      "deleteFailed": "Couldn’t delete the event. Try again in a moment.",
       "undatedHeading": "Chapters without a date",
       "undatedHint": "Open a chapter and fill in its date and sort value to place it here.",
       "undatedNone": "Every chapter has a place on the timeline.",
@@ -793,7 +793,7 @@
       "lineHint": "Enter adds it too. Write [[a name]] to link it to a character or an entry.",
       "button": "Add",
       "empty": "Write something first.",
-      "failed": "We couldn’t add it. Check your connection and try again.",
+      "failed": "Couldn’t add it. Try again.",
       "linePlaceholder": "One line is enough"
     },
     "kinds": {
@@ -816,13 +816,13 @@
     },
     "doneNamed": "Done: {{body}}",
     "doneOn": "Done on {{date}}.",
-    "tickFailed": "We couldn’t save the tick. Try again.",
+    "tickFailed": "Couldn’t save the tick. Try again.",
     "body": "Note",
     "outcome": "Action or outcome",
     "outcomeHint": "What you decided or did about it.",
     "closeEditor": "Done",
     "removed": "Removed.",
-    "deleteFailed": "We couldn’t delete it. Try again.",
+    "deleteFailed": "Couldn’t delete it. Try again.",
     "about": "about",
     "moreNamed": "More for “{{body}}”",
     "edit": "Edit",
@@ -868,17 +868,17 @@
       "addSubmit": "Add",
       "cancel": "Cancel",
       "nameRequired": "Give the detail a name.",
-      "addFailed": "Not added. Check the connection and try again.",
+      "addFailed": "Not added. Try again.",
       "tooMany": "A story holds up to 12 details here. Delete one to add another.",
       "nameTaken": "Another note or detail has that name. Try a different one.",
       "edit": "Edit detail",
       "editNamed": "Edit detail: {{name}}",
       "save": "Save",
-      "saveFailed": "Not saved. Check the connection and try again.",
+      "saveFailed": "Not saved. Try again.",
       "delete": "Delete detail",
       "deleteQuestion": "Delete {{name}} and the text in it?",
       "keep": "Keep detail",
-      "deleteFailed": "Not deleted. Check the connection and try again."
+      "deleteFailed": "Not deleted. Try again."
     },
     "backCover": {
       "heading": "Back cover",
@@ -888,7 +888,7 @@
       "empty": "Write a logline, a blurb or comparable titles and they’ll show here.",
       "byline": "{{name}} · {{productName}}",
       "downloadPng": "Download PNG",
-      "downloadFailed": "We couldn’t draw the back cover. Try again."
+      "downloadFailed": "Couldn’t draw the back cover. Try again."
     },
     "qr": {
       "heading": "QR code",
@@ -903,7 +903,7 @@
       "downloadPng": "Download PNG",
       "downloadSvg": "Download SVG",
       "codeLabel": "QR code for {{path}}",
-      "failed": "We couldn’t make the picture. Try Download SVG.",
+      "failed": "Couldn’t make the picture. Try Download SVG.",
       "whoCanOpenLabel": "Who can open the link"
     },
     "placeholders": {
@@ -915,7 +915,7 @@
       "done": "The blurb is on the story page now.",
       "empty": "Write the back-cover blurb first.",
       "tooLong": "The story page takes up to {{count}} characters. Shorten the blurb.",
-      "failed": "We couldn’t copy the blurb. Try again."
+      "failed": "Couldn’t copy the blurb. Try again."
     }
   },
   "search": {
@@ -930,7 +930,7 @@
     "count_one": "{{count}} result for “{{query}}”",
     "count_few": "{{count}} results for “{{query}}”",
     "count_other": "{{count}} results for “{{query}}”",
-    "failed": "We couldn’t search the story. Check your connection and try again.",
+    "failed": "Couldn’t search the story. Try again.",
     "kinds": {
       "character": "Characters",
       "relationship": "Relationships",
@@ -964,7 +964,7 @@
     "mentionedIn": {
       "heading": "Mentioned in",
       "none": "No [[links]] to this character yet. Write [[their name]] in an entry, a chapter or a note.",
-      "loadFailed": "We couldn’t load where this character is mentioned.",
+      "loadFailed": "Couldn’t load where this character is mentioned.",
       "kinds": {
         "character": "character",
         "entry": "story world entry",
@@ -1010,7 +1010,7 @@
       "showFrom": "Readers see it from",
       "fromStart": "The start",
       "chapterOption": "Chapter {{number}}: {{title}}",
-      "saveFailed": "That wasn’t saved. Check your connection and try again."
+      "saveFailed": "That wasn’t saved. Try again."
     },
     "parts": {
       "label": "Parts of the sheet readers see",
@@ -1077,7 +1077,7 @@
     "eyebrow": "The story’s world",
     "navLabel": "Parts of the story’s world",
     "notFound": "This isn’t available. The writer may not share it, or the story isn’t available any more.",
-    "loadFailed": "This couldn’t load. Check your connection and try again.",
+    "loadFailed": "This couldn’t load. Try again.",
     "guard": "Shows from chapter {{number}}: {{title}}",
     "areas": {
       "characters": "Characters",
@@ -1145,7 +1145,7 @@
     "chapters_few": "{{count}} chapters",
     "chapters_other": "{{count}} chapters",
     "premiumNote": "Series are part of premium.",
-    "changeFailed": "That didn't save. Check your connection and try again.",
+    "changeFailed": "That didn't save. Try again.",
     "dialog": {
       "lead": "Books in a series share one Atlas: a character or place is written once and stays the same in every book.",
       "name": "Name of the series",
@@ -1162,7 +1162,7 @@
       "later": "Later: {{title}}",
       "next": "Next: what the books bring",
       "cancel": "Cancel",
-      "failed": "The series wasn't made. Check your connection and try again.",
+      "failed": "The series wasn't made. Try again.",
       "inAnotherSeries": "One of these stories is already in a series."
     },
     "atlas": {
@@ -1307,7 +1307,7 @@
       "move": {
         "button": "Move into the series",
         "note": "Every book in {{name}} can then use it.",
-        "failed": "That didn’t move. Check your connection and try again.",
+        "failed": "That didn’t move. Try again.",
         "moved": "Moved into {{name}}."
       },
       "deleteConfirm": "Delete {{name}}? It goes from every book in the series, and this can’t be undone.",
@@ -1321,8 +1321,8 @@
         "addLabel": "Add {{name}}",
         "madeIn": "Made in {{title}}",
         "close": "Close",
-        "failed": "That wasn’t added. Check your connection and try again.",
-        "loadFailed": "The series items didn’t load. Check your connection and try again."
+        "failed": "That wasn’t added. Try again.",
+        "loadFailed": "The series items didn’t load. Try again."
       },
       "switcherOption": "{{name}} (series)"
     },
@@ -1374,7 +1374,7 @@
       "add": "Add to the series",
       "back": "Back",
       "stays": "Storyline, chapter plans and the marketing page always stay with the book.",
-      "failed": "The book wasn't added. Check your connection and try again."
+      "failed": "The book wasn't added. Try again."
     }
   },
   "download": {

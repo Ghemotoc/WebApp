@@ -26,7 +26,7 @@ import { signInPersona, useSessionInBrowser } from './support/personas';
 const adultWriterId = '00000000-0000-4000-8000-000000000001';
 const storyId = '00000000-0000-4000-9000-000000000001';
 const chapterAddress = '/s/statia-meteo-seed01/detls001';
-const question = 'This looks like personal contact details. Post anyway?';
+const question = 'Looks like contact details. Post anyway?';
 
 /** Removes this spec's chapter and puts teacher's setting, bio and language back. */
 function cleanUp() {

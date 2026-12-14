@@ -100,7 +100,7 @@ test.describe('EPUB of a completed story', () => {
     await expect(dialog.getByLabel('Title')).toHaveValue('Stația meteo');
     await dialog.getByLabel('Name on the book').fill('');
     await dialog.getByRole('button', { name: 'Make EPUB' }).click();
-    await expect(dialog.getByText('Type the name to print on the book.')).toBeVisible();
+    await expect(dialog.getByText('Type the author name for the book.')).toBeVisible();
     await expect(dialog.getByLabel('Name on the book')).toHaveAttribute('aria-invalid', 'true');
     await context.close();
   });
@@ -118,7 +118,7 @@ test.describe('EPUB of a completed story', () => {
     await dialog.getByRole('button', { name: 'Make EPUB' }).click();
     const download = await downloadStarted;
     expect(download.suggestedFilename()).toBe('statia-meteo-seed01.epub');
-    await expect(page.getByText('Your EPUB is saved as statia-meteo-seed01.epub.')).toBeVisible();
+    await expect(page.getByText(/Saved as statia-meteo-seed01\.epub/)).toBeVisible();
     // Step 2: read the book back.
     const bytes = await readFile((await download.path()) ?? '');
     expect(bytes.subarray(30, 38).toString()).toBe('mimetype');

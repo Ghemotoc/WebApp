@@ -1,11 +1,11 @@
 {
   "settings": {
     "heading": "Confidențialitate",
-    "intro": "Alege ce pot vedea alții despre tine. Modificările se salvează pe loc.",
-    "under18": "Ai sub 18 ani, așa că fiecare setare de aici a pornit de la varianta cea mai privată. Le poți schimba oricând.",
+    "intro": "Alege ce văd alții. Se salvează imediat.",
+    "under18": "Sub 18 ani, deci totul pornește de la varianta cea mai privată. Poți schimba orice.",
     "defaultForUnder18": "Implicit sub 18 ani",
-    "loadFailed": "Nu putem citi acum setările de confidențialitate. Încearcă din nou peste puțin timp.",
-    "saveFailed": "Nu s-a salvat. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca setările de confidențialitate. Încearcă din nou curând.",
+    "saveFailed": "Nu s-a salvat. Încearcă din nou.",
     "on": "Pornit",
     "off": "Oprit"
   },
@@ -14,7 +14,7 @@
     "everyone": "Oricine, inclusiv cei fără cont",
     "members": "Doar cei care au cont",
     "people_i_follow": "Doar oamenii pe care îi urmăresc",
-    "hint": "Pseudonimul apare mereu pe poveștile pe care le publici. Descrierea și luna în care ți-ai făcut contul urmează această alegere."
+    "hint": "Pseudonimul apare mereu pe poveștile publicate. Descrierea și luna înscrierii urmează această alegere."
   },
   "messages": {
     "legend": "Cine îți poate trimite mesaje",
@@ -23,7 +23,7 @@
   },
   "online": {
     "label": "Arată când sunt online",
-    "hint": "Oprit, dacă nu îl pornești tu. Când e pornit, oamenii pe care îi urmărești văd un punct mic lângă numele tău cât timp folosești aplicația.",
+    "hint": "Oprit implicit. Pornit, cei pe care îi urmărești văd un punct lângă nume cât ești activ.",
     "dot": "Online"
   },
   "library": {
@@ -31,7 +31,7 @@
     "only_me": "Doar eu",
     "people_i_follow": "Oamenii pe care îi urmăresc",
     "everyone": "Oricine",
-    "hint": "Biblioteca ta sunt poveștile de pe rafturile Citesc acum, Păstrate pentru mai târziu și Terminate. Când o pot vedea și alții, apare pe profilul tău.",
+    "hint": "Rafturile Citesc acum, Păstrate pentru mai târziu și Terminate. Vizibile altora, apar pe profil.",
     "publicFrom18": "Toată lumea e posibil de la 18 ani."
   },
   "libraryNote": {
@@ -41,18 +41,18 @@
     },
     "people_i_follow": {
       "lead": "Împărtășit",
-      "body": "Oamenii pe care îi urmărești văd această bibliotecă pe profilul tău"
+      "body": "Cei pe care îi urmărești văd biblioteca pe profil"
     },
     "everyone": {
       "lead": "Public",
-      "body": "Oricine vede această bibliotecă pe profilul tău"
+      "body": "Oricine vede biblioteca pe profil"
     },
     "change": "Schimbă",
     "changeLabel": "Schimbă cine poate vedea biblioteca"
   },
   "keep": {
     "heading": "Cât timp păstrăm datele",
-    "intro": "Curățenia automată șterge fiecare tip de date după aceste perioade. Rulează singură, cel puțin o dată pe zi.",
+    "intro": "Curățenia zilnică șterge fiecare tip de date după aceste perioade.",
     "units": {
       "days_one": "{{count}} zi",
       "days_few": "{{count}} zile",
@@ -63,60 +63,60 @@
     },
     "kinds": {
       "notifications": "Notificările: {{length}} după ultima activitate.",
-      "deleted_content": "Poveștile, capitolele, comentariile și postările din forum pe care le ștergi: {{length}} de la ștergere. Nimeni altcineva nu le vede în acest timp.",
-      "reported_messages": "Un mesaj privat raportat: {{length}} după decizia moderatorilor.",
-      "moderator_mail": "Mesajele tale cu echipa de moderare: {{length}} după ultimul mesaj.",
-      "support_tickets": "Mesajele tale către asistență: {{length}} după ce cererea e închisă.",
-      "reading_minutes": "Minutele citite în fiecare zi, pentru seria ta privată de citit: {{length}}.",
-      "scrambled_ip": "Forma amestecată a adresei de la care te-ai înscris: {{length}}. Nu păstrăm niciodată adresa în sine.",
+      "deleted_content": "Povești, capitole, comentarii și postări șterse: {{length}} de la ștergere, nevăzute de altcineva.",
+      "reported_messages": "Un mesaj privat raportat: {{length}} după decizie.",
+      "moderator_mail": "Mesaje cu moderatorii: {{length}} după ultimul.",
+      "support_tickets": "Mesaje către asistență: {{length}} după închidere.",
+      "reading_minutes": "Minutele citite zilnic, pentru seria privată: {{length}}.",
+      "scrambled_ip": "Adresa de înscriere amestecată: {{length}}. Niciodată adresa în sine.",
       "invites": "Invitațiile create de tine: {{length}} după ce expiră.",
-      "account_deletion": "Contul tău, după ce ceri ștergerea: {{length}}, ca să te poți răzgândi."
+      "account_deletion": "Contul după cererea de ștergere: {{length}}, ca să te poți răzgândi."
     },
-    "messages": "Mesajele private: până când ambele persoane șterg conversația.",
-    "fullList": "Lista completă e în nota de confidențialitate",
+    "messages": "Mesaje private: până le șterg ambele persoane.",
+    "fullList": "Lista completă în Nota de confidențialitate",
     "loadFailed": "Nu am putut încărca lista. Încearcă din nou peste un minut."
   },
   "suggest": {
-    "label": "Recomandă-mă pe mine și poveștile mele altor oameni",
-    "hint": "Așa te pot găsi cititorii în Scriitori de urmărit și Scriitori noi în ascensiune. Dacă o oprești, ieși imediat din aceste liste. E pornită pentru adulți și oprită pentru cei sub 18 ani.",
-    "askParent": "Ai sub 16 ani, așa că te recomandăm doar dacă spune da și părintele sau tutorele tău. Îi trimitem o singură întrebare pe email.",
+    "label": "Recomandă-mă pe mine și poveștile mele altora",
+    "hint": "Apari în Scriitori de urmărit și Scriitori noi în ascensiune. Oprit, ieși imediat. Pornit pentru adulți, oprit sub 18 ani.",
+    "askParent": "Sub 16 ani: și un părinte sau tutore trebuie să spună da. Îi trimitem o întrebare pe email.",
     "askButton": "Întreabă un părinte",
-    "waiting": "Așteptăm răspunsul părintelui tău. Nu te recomandăm până nu spune da.",
+    "waiting": "Așteptăm acordul părintelui.",
     "askAgain": "Trimite emailul din nou",
     "sent": "Trimis. I-am scris părintelui sau tutorelui tău.",
-    "parentAgreed": "Părintele sau tutorele tău a fost de acord, așa că cititorii te pot vedea printre recomandările noastre.",
+    "parentAgreed": "Părintele sau tutorele a fost de acord. Cititorii te pot vedea în recomandări.",
     "failures": {
       "signed_out": "Conectează-te din nou, apoi mai încearcă.",
-      "not_needed": "Acum nu e nimic de întrebat.",
-      "too_soon": "I-am scris acum mai puțin de o oră. Mai încearcă mai târziu.",
-      "unavailable": "N-am putut trimite emailul. Mai încearcă puțin mai târziu.",
-      "invalid": "Ceva n-a mers. Mai încearcă puțin mai târziu.",
-      "own_email": "Ceva n-a mers. Mai încearcă puțin mai târziu.",
-      "gone": "Ceva n-a mers. Mai încearcă puțin mai târziu.",
+      "not_needed": "Nimic de întrebat acum.",
+      "too_soon": "Trimis acum mai puțin de o oră. Încearcă mai târziu.",
+      "unavailable": "Emailul nu a plecat. Încearcă din nou curând.",
+      "invalid": "Ceva n-a mers. Încearcă din nou curând.",
+      "own_email": "Ceva n-a mers. Încearcă din nou curând.",
+      "gone": "Ceva n-a mers. Încearcă din nou curând.",
       "already_answered": "Părintele sau tutorele tău a răspuns deja."
     }
   },
   "readerLevel": {
     "legend": "Nivel de cititor",
-    "hint": "Nivelul vine din capitolele citite și poveștile terminate. Ascuns înseamnă că doar tu îl vezi pe profil.",
+    "hint": "Vine din capitole citite și povești terminate. Ascuns: îl vezi doar tu.",
     "hidden": "Ascuns",
     "shown": "Arată-l pe profil"
   },
   "personalDetails": {
     "label": "Întreabă-mă înainte să dau date de contact",
-    "hint": "Înainte să trimiți un comentariu, o postare, un mesaj sau descrierea profilului, verificăm în acest browser dacă apare ceva ce seamănă cu un număr de telefon, o adresă de email, o adresă de stradă sau numele unei școli și te întrebăm întâi. Nu se salvează și nu se trimite nimic nimănui.",
-    "hintUnder18": "Pornit pentru toți cei sub 18 ani. Înainte să trimiți un comentariu, o postare, un mesaj sau descrierea profilului, verificăm în acest browser dacă apare ceva ce seamănă cu date de contact și te întrebăm întâi. Nu se salvează și nu se trimite nimic nimănui.",
-    "question": "Pare că sunt date de contact personale. Publici oricum?",
-    "explain": "Un număr de telefon, o adresă de email, o adresă de stradă sau numele unei școli îi ajută pe alții să te găsească. Doar tu vezi această întrebare.",
+    "hint": "Înainte de un comentariu, postare, mesaj sau descriere, browserul caută un telefon, email, adresă sau nume de școală și te întreabă. Nu se salvează și nu se trimite nimic.",
+    "hintUnder18": "Pornit pentru toți cei sub 18 ani. Înainte de trimitere, browserul caută date de contact și te întreabă. Nu se salvează și nu se trimite nimic.",
+    "question": "Par date de contact. Publici oricum?",
+    "explain": "Un telefon, email, adresă sau nume de școală ajută pe alții să te găsească. Doar tu vezi asta.",
     "change": "Modifică",
     "postAnyway": "Publică oricum"
   },
   "readingSuggestions": {
     "label": "Sugestii din lectură",
-    "hint": "Poveștile pe care le termini contează, ca totaluri fără nume, la „Povești asemănătoare”, iar în Citește apare „Pentru că ai citit”. Sub 18 ani pornește oprită."
+    "hint": "Poveștile terminate intră în „Povești asemănătoare” ca totaluri fără nume; Citește arată „Pentru că ai citit”. Oprit sub 18 ani."
   },
   "writingNow": {
     "label": "Arată-mă în Scriu acum",
-    "hint": "Cât timp scrii, avatarul și numele pot apărea pe prima pagină, lângă numărul celor care scriu. De la 18 ani, cu profilul deschis tuturor. Ce scrii nu apare niciodată."
+    "hint": "Cât scrii, avatarul și numele pot apărea pe prima pagină. De la 18 ani, cu profil public. Textul nu apare niciodată."
   }
 }

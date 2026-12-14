@@ -99,7 +99,7 @@
       "notActive": "Contul nu poate publica încă.",
       "originalNotPublished": "Publică mai întâi capitolul original.",
       "notLast": "Un capitol de după el e deja publicat sau programat, așa că acesta nu poate fi ultimul.",
-      "failed": "Nu am putut face asta. Verifică conexiunea și încearcă din nou."
+      "failed": "Nu am putut face asta. Încearcă din nou."
     },
     "webReadingNote": "Cititorii conectați pot citi capitolul în browser până apar aplicațiile. Copierea e mai grea, dar capturile de ecran funcționează în continuare pe web.",
     "lastSwitch": "Acesta e ultimul capitol",
@@ -132,8 +132,8 @@
     "htmlNotAllowed": "Ceva din text arată ca un cod HTML, care nu este permis. Elimină-l și capitolul se va salva.",
     "linkNotAllowed": "Sunt permise doar linkuri http, https și mailto.",
     "saveFailed": "Nu am putut salva capitolul.",
-    "loadFailed": "Nu am putut încărca acest capitol. Verifică conexiunea și încearcă din nou.",
-    "createFailed": "Nu am putut adăuga un capitol. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca acest capitol. Încearcă din nou.",
+    "createFailed": "Nu am putut adăuga un capitol. Încearcă din nou.",
     "pictureNeedsAlt": "Fiecare imagine are nevoie de un text alternativ. Scrie-l sub imagine și capitolul se va salva.",
     "altTooLong": "Textul alternativ poate avea cel mult 300 de caractere. Scurtează-l sub imagine.",
     "tooManyPictures": "Un capitol poate avea cel mult 30 de imagini. Scoate câteva sau împarte capitolul în două.",
@@ -154,7 +154,7 @@
     "keepThis": "Păstrează aceasta",
     "cancel": "Renunță",
     "loading": "Se încarcă cealaltă versiune…",
-    "loadFailed": "Nu am putut încărca cealaltă versiune. Verifică conexiunea și încearcă din nou."
+    "loadFailed": "Nu am putut încărca cealaltă versiune. Încearcă din nou."
   },
   "preview": {
     "heading": "Previzualizare",
@@ -267,7 +267,7 @@
       "account": "Contul tău nu poate adăuga muzică sau videoclipuri acum.",
       "chapter_not_found": "Nu am găsit acest capitol. Reîncarcă pagina și încearcă din nou.",
       "too_many": "Ai adăugat multă muzică și multe videoclipuri în ultima oră. Încearcă din nou peste {{minutes}} minute.",
-      "unreachable": "Nu am putut ajunge la serviciu. Verifică-ți conexiunea și încearcă din nou.",
+      "unreachable": "Nu am putut ajunge la serviciu. Încearcă din nou.",
       "signed_out": "Intră din nou în cont, apoi adaugă linkul.",
       "invalid": "Linkul e prea lung sau gol."
     }

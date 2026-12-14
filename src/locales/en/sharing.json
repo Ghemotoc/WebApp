@@ -80,7 +80,7 @@
     "switchedOff": "The writer has switched quote cards off for this story. You can still share the link.",
     "notFound": "This chapter can’t be quoted any more.",
     "rateLimited": "You’ve made a lot of quote cards in the last hour. Try again later.",
-    "failed": "The card couldn’t be made. Check your connection and try again.",
+    "failed": "The card couldn’t be made. Try again.",
     "close": "Close"
   },
   "limit": {
@@ -110,7 +110,7 @@
     "savedImage": "Image saved.",
     "fileName": "picture-card",
     "loadFailed": "The picture couldn’t be loaded for the card. You can still copy the link.",
-    "failed": "The card couldn’t be made. Check your connection and try again.",
+    "failed": "The card couldn’t be made. Try again.",
     "close": "Close"
   },
   "story": {

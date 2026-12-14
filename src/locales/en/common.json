@@ -5,8 +5,8 @@
     "documentTitle": "{{productName}}",
     "eyebrow": "For writers and readers",
     "welcome": "Welcome to {{productName}}",
-    "tagline": "A place for stories, poems, plays and non-fiction.",
-    "comingSoon": "We’re building the platform right now. Come back soon."
+    "tagline": "Stories, poems, plays and non-fiction.",
+    "comingSoon": "Almost ready. Come back soon."
   },
   "shell": {
     "skipToContent": "Skip to content",
@@ -18,7 +18,7 @@
     "pageTitle": "{{title}} · {{productName}}",
     "mainNavigation": "Main",
     "footer": {
-      "about": "A free website for writing and reading stories, poems, plays and non-fiction. No tracking ads.",
+      "about": "Write and read stories, poems, plays and non-fiction. Free, no tracking ads.",
       "read": "Read",
       "trending": "Trending this week",
       "writeAndTalk": "Write and talk",
@@ -90,7 +90,7 @@
     "resources": "Resources",
     "accountWithInitials": "Account and settings, {{initials}}",
     "logOut": "Log out",
-    "logOutFailed": "We couldn’t log you out. Check your connection and try again.",
+    "logOutFailed": "Couldn’t log you out. Try again.",
     "contact": "Company and legal contacts",
     "contactUs": "Contact us",
     "reportContent": "Report content",
@@ -145,20 +145,20 @@
     "da": "Dansk",
     "nb": "Norsk bokmål",
     "savedToAccount": "Language saved to the account.",
-    "keptOnDevice": "We couldn’t save the language to your account. It’s kept on this device.",
+    "keptOnDevice": "Saved on this device only. Try again to save it to the account.",
     "settingsHeading": "Language",
-    "settingsIntro": "The language of buttons, menus and emails. It is saved to the account, so it applies on every device.",
+    "settingsIntro": "Buttons, menus and emails. Applies on every device.",
     "settingsLegend": "Interface language",
-    "settingsNote": "Before signing in, the site opens in the language of the country it is visited from: Romanian in Romania and Moldova, English elsewhere. The language menu is at the bottom of the page. Stories have their own language, which the writer picks.",
+    "settingsNote": "Signed out, the site opens in the visitor's country language: Romanian in Romania and Moldova, English elsewhere. Each story keeps the language its writer picked.",
     "readingHeading": "Reading languages",
-    "readingIntro": "The story lists on Read and the genre pages show stories in these languages. With none chosen, you read {{interface}} and English.",
-    "readingIntroEnglish": "The story lists on Read and the genre pages show stories in these languages. With none chosen, you read English.",
+    "readingIntro": "Read and genre pages show stories in these languages. None chosen: {{interface}} and English.",
+    "readingIntroEnglish": "Read and genre pages show stories in these languages. None chosen: English.",
     "readingLegend": "Languages I read",
     "readingSave": "Save",
     "readingSaving": "Saving…",
-    "readingSaved": "Saved. The story lists follow these languages now.",
-    "readingSaveFailed": "We couldn’t save that. Check your connection and try again.",
-    "readingLoadFailed": "We couldn’t load the languages you read. Refresh the page to try again.",
+    "readingSaved": "Saved. Story lists now use these languages.",
+    "readingSaveFailed": "Couldn’t save that. Try again.",
+    "readingLoadFailed": "Couldn’t load reading languages. Refresh the page.",
     "barLabel": "Language: {{language}}"
   },
   "shelf": {
@@ -197,9 +197,9 @@
     "documentTitle": "Page not found",
     "titleLine1": "Lost the",
     "titleLine2": "thread.",
-    "lead": "The address doesn’t lead anywhere. The rest of {{productName}} is one click away.",
+    "lead": "Nothing at this address. Everything else is one click away.",
     "heading": "This page isn’t here",
-    "body": "It may have moved, or the story was made private.",
+    "body": "It moved, or the story is now private.",
     "searchLabel": "Search {{productName}}",
     "searchPlaceholder": "Search stories, writers and Together",
     "goDiscover": "Go to Read",
@@ -208,25 +208,25 @@
   "errorPage": {
     "documentTitle": "Something went wrong",
     "heading": "Something went wrong on our side",
-    "body": "It isn’t your fault. Try again. If it keeps happening, contact us and quote the error code if one is shown.",
+    "body": "Not your fault. Try again. If it keeps happening, write to us with the error code.",
     "code": "Error code {{code}}",
     "tryAgain": "Try again",
     "goHome": "Go to Home",
     "contactUs": "Contact us",
     "whatWeSendLabel": "What we send to the error log:",
-    "whatWeSend": "the type of error, the page and the app version. Never your email, your IP address or anything you wrote."
+    "whatWeSend": "the error type, the page and the app version. Never an email, IP address or anything written."
   },
   "maintenance": {
     "documentTitle": "{{productName}} is being updated",
     "heading": "We’re updating {{productName}}",
-    "body": "You can’t read or post for a short while. Everything you saved before is safe.",
+    "body": "Reading and posting pause for a short while. Everything saved is safe.",
     "checkAgain": "Check again",
     "checking": "Checking…",
     "staffLine": "Staff can still sign in.",
     "staffSignIn": "Staff sign-in"
   },
   "offline": {
-    "offline": "You’re offline. Pages that need the internet won’t load until you’re back online.",
+    "offline": "Offline. Pages load again once you’re back online.",
     "backOnline": "You’re back online."
   },
   "actions": {
@@ -239,29 +239,29 @@
     "waitingForPerson": "Waiting for a person",
     "uploading": "Uploading and checking the picture…",
     "passed": "The picture passed the check.",
-    "held": "A person on our moderation team will look at your picture before others can see it. We’ll let you know.",
-    "pending": "Your picture is uploaded. We’ll check it as soon as we can; until then only you can see it.",
+    "held": "A moderator checks this picture before others see it. We’ll let you know.",
+    "pending": "Uploaded. Only you see it until the check is done.",
     "failed": {
-      "wrong_type": "That file isn’t a JPEG, PNG or WebP picture.",
-      "too_big": "That picture is too big. Choose a smaller one.",
-      "too_many": "You’ve uploaded a lot of pictures in the last hour. Try again in {{minutes}} minutes.",
+      "wrong_type": "Use a JPEG, PNG or WebP picture.",
+      "too_big": "Too big. Choose a smaller picture.",
+      "too_many": "Upload limit reached. Try again in {{minutes}} minutes.",
       "not_allowed": "You can’t upload this picture right now.",
-      "unreachable": "We couldn’t upload your picture. Check your connection and try again.",
-      "animated": "A signature picture can’t move. Choose a still picture."
+      "unreachable": "Couldn’t upload your picture. Try again.",
+      "animated": "Signature pictures can’t move. Choose a still one."
     },
     "coverLabel": "Upload a picture",
-    "coverHint": "JPEG, PNG or WebP, up to 5 MB. A tall picture (5 by 8) fits best. Readers see it once it passes our picture check.",
+    "coverHint": "JPEG, PNG or WebP, up to 5 MB, tall (5 by 8) fits best. Readers see it after the picture check.",
     "coverPreview": "Uploaded cover",
     "chapter": {
       "figureLabel": "Picture in this chapter",
       "beingChecked": "Picture being checked",
-      "beingCheckedNote": "It shows here once our picture check is done.",
+      "beingCheckedNote": "Shows here after the picture check.",
       "removed": "[Removed by the moderation team]",
       "reportLabel": "the picture “{{alt}}”",
-      "notLoaded": "We couldn’t load this picture. Check your connection and refresh the page."
+      "notLoaded": "Couldn’t load this picture. Refresh the page."
     },
     "rules": {
-      "headline": "Any picture, as long as it doesn’t show a real person.",
+      "headline": "Any picture without a real person in it.",
       "infoLabel": "Which pictures are allowed",
       "allowed": "Allowed: {{kinds}}.",
       "never": "Never a real person or a celebrity.",
@@ -276,7 +276,7 @@
   "website": {
     "trending": "Trending this week",
     "completed": "Completed stories",
-    "readFailed": "We couldn’t load this page’s text. Check your connection and try again.",
+    "readFailed": "Couldn’t load this page’s text. Try again.",
     "noticeLabel": "Notice",
     "noticeMore": "Find out more",
     "noticeClose": "Close this notice",
@@ -284,18 +284,18 @@
       "documentTitle": "Help · {{productName}}",
       "eyebrow": "Help",
       "heading": "How can we help?",
-      "intro": "Short guides to writing, reading and staying safe here, and answers to the questions people ask most.",
+      "intro": "Short guides to writing, reading and staying safe, plus the most asked questions.",
       "questions": "Popular questions",
       "inThisPage": "In this page",
       "back": "Help pages",
       "notFoundHeading": "We can’t find that help page",
-      "notFound": "It may have moved or been taken down. All help pages are on the Help page.",
+      "notFound": "Moved or taken down. Every help page is on the Help page.",
       "searchLabel": "Search help",
       "searchPlaceholder": "Search help pages and questions",
       "searchResults_one": "{{count}} help page or question matches.",
       "searchResults_few": "{{count}} help pages and questions match.",
       "searchResults_other": "{{count}} help pages and questions match.",
-      "searchResults_zero": "Nothing matches. Try other words, or ask us below.",
+      "searchResults_zero": "No match. Try other words, or ask us below.",
       "breadcrumb": "Breadcrumb",
       "updatedLine_one": "Updated {{date}} · {{count}} min read",
       "updatedLine_few": "Updated {{date}} · {{count}} min read",
@@ -306,7 +306,7 @@
         "askForHelp": "Ask for help",
         "contact": "Contact us",
         "report": "Report something",
-        "safetyLink": "How people are kept safe: the community guidelines"
+        "safetyLink": "Community guidelines: how people stay safe"
       },
       "plans": {
         "heading": "Plans",
@@ -341,7 +341,7 @@
     },
     "allGenres": "Every genre",
     "genreChips": "Show trending stories by genre",
-    "noTrending": "No stories in this genre are trending yet. Try another one.",
+    "noTrending": "Nothing trending in this genre. Try another.",
     "noTrendingYet": "No stories are trending this week yet."
   },
   "sheet": {
@@ -351,7 +351,7 @@
     "groupLabel": "Countries where this story is hidden",
     "addLabel": "Add a country",
     "choose": "Choose a country",
-    "hint": "Readers in these countries can’t find or open this story, and aren’t told why. Select a country again to show the story there."
+    "hint": "Readers in these countries can’t find or open the story, and aren’t told why. Select a country again to show it there."
   },
   "wizard": {
     "back": "Back",
@@ -367,7 +367,7 @@
   },
   "undo": {
     "undo": "Undo",
-    "failed": "That couldn’t be undone. Try again from the page."
+    "failed": "Couldn’t undo. Try again from the page."
   },
   "chapterKinds": {
     "numbered": "Chapter {{number}}",
