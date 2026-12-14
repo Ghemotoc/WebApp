@@ -170,8 +170,9 @@ test.describe('landing pages for Write, Read, Together and Classes (LANDING-CTA)
     await expect(
       page.getByRole('heading', { level: 2, name: 'Where the talking happens' }),
     ).toBeVisible();
-    await expect(page.getByText('Who is the forty-first voice?')).toBeVisible();
-    await expect(page.getByText('Poetry Tuesday')).toBeVisible();
+    // exact: the hero's forum picture shows a longer thread title that starts the same way.
+    await expect(page.getByText('Who is the forty-first voice?', { exact: true })).toBeVisible();
+    await expect(page.getByText('Poetry Tuesday', { exact: true })).toBeVisible();
     await page.goto('/c/teachers');
     await expect(page.getByText('Priced per school.').first()).toBeVisible();
     await expect(page.getByRole('heading', { level: 3, name: 'Set up the space' })).toBeVisible();
