@@ -89,7 +89,7 @@ test.describe('writer of the week (GAPS-12e)', () => {
     await expect(invitation.getByText('Nimic nu apare până nu accepți.')).toBeVisible();
     await invitation.getByRole('button', { name: 'Accept', exact: true }).click();
     await expect(
-      invitation.getByText('Ai acceptat. Membrii văd cardul în zilele acelea.'),
+      invitation.getByText('Acceptat. Membrii văd cardul în zilele acelea.'),
     ).toBeVisible();
     // The writer's own hub shows the card too, without Follow.
     await page.goto('/hub');
