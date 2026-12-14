@@ -1,7 +1,7 @@
 {
   "documentTitle": "Setări · Echipă",
   "heading": "Setările conținutului",
-  "intro": "Schimbă felul în care funcționează platforma fără o versiune nouă. Schimbările se aplică în cel mult un minut și fiecare e înregistrată cu cine, ce, când și valorile de dinainte și de după.",
+  "intro": "Schimbă felul în care merge platforma fără o versiune nouă. Schimbările se aplică într-un minut; fiecare e înregistrată cu cine, ce, când și valorile dinainte și de după.",
   "auditLink": "Vezi toate schimbările de setări în jurnalul de audit",
   "loading": "Se încarcă setările…",
   "jumpTo": "Pe această pagină",
@@ -14,14 +14,14 @@
     "unreachable": "Nu am putut ajunge la baza de date. Încearcă din nou."
   },
   "reasons": {
-    "wrong_kind": "Valoarea nouă trebuie să fie de același fel ca cea veche (un număr rămâne număr).",
+    "wrong_kind": "Valoarea nouă trebuie să fie de același fel (un număr rămâne număr).",
     "below_zero": "Numerele nu pot fi sub zero.",
     "bad_item": "Fiecare element trebuie să fie un cuvânt sau un număr de cel puțin zero.",
     "repeated_item": "Fiecare element poate apărea o singură dată.",
     "changed_parts": "Valoarea trebuie să își păstreze toate părțile.",
-    "typed_invalid": "Scrie un număr de cel puțin zero sau o listă despărțită prin virgulă și spațiu.",
-    "no_moderator": "Încă nu e de serviciu niciun moderator care citește această limbă. Notează întâi limbile pe care le citește echipa în Echipă › Roluri.",
-    "interface_language": "Interfața e în această limbă, așa că rămâne deschisă.",
+    "typed_invalid": "Scrie un număr de cel puțin zero sau o listă separată prin virgulă și spațiu.",
+    "no_moderator": "Niciun moderator de serviciu nu citește această limbă. Notează întâi limbile echipei în Echipă › Roluri.",
+    "interface_language": "Interfața folosește această limbă, deci rămâne deschisă.",
     "legal_check_not_done": "Verificarea juridică a acestei piețe nu e gata.",
     "owner_only": "Doar proprietarul deschide o piață.",
     "no_open_language": "Încă nu e deschisă nicio limbă a acestei piețe.",
@@ -40,7 +40,7 @@
     "ageRules": "Reguli de vârstă pe țări"
   },
   "flags": {
-    "intro": "Comutatoarele ne lasă să pornim ceva mai târziu, fără cod nou. Fiecare comutator se salvează imediat.",
+    "intro": "Comutatoarele pornesc lucruri mai târziu, fără cod nou. Fiecare se salvează imediat.",
     "keyLabel": "Comutator",
     "on": "Pornit",
     "off": "Oprit",
@@ -61,16 +61,16 @@
       },
       "maintenance_mode": {
         "label": "Mod de mentenanță",
-        "description": "Când e pornit, toată lumea în afară de echipă vede pagina de mentenanță."
+        "description": "Când e pornit, toți în afară de echipă văd pagina de mentenanță."
       },
       "picture_uploads": {
         "label": "Încărcarea pozelor",
-        "description": "Coperți și poze de profil. Fiecare poză trece întâi prin verificarea pozelor. Lasă-l oprit până când sunt conectate serviciile de verificare."
+        "description": "Coperți și poze de profil. Fiecare poză trece întâi prin verificare. Lasă-l oprit până sunt conectate serviciile ei."
       }
     }
   },
   "values": {
-    "intro": "Numere, limite, ore și ponderi pe care platforma le citește de fiecare dată când are nevoie de ele.",
+    "intro": "Numere, limite, ore și ponderi pe care platforma le citește când are nevoie.",
     "keyLabel": "Setare",
     "save": "Salvează",
     "saveLabel": "Salvează {{name}}",
@@ -170,7 +170,7 @@
     }
   },
   "rateLimits": {
-    "intro": "De câte ori pe oră poate face un cont fiecare acțiune. Conturile noi au limite mai strânse în primele ore (vezi „Un cont e nou timp de” mai sus). Comentariile și raportările au limitele lor, mai sus.",
+    "intro": "De câte ori pe oră poate face un cont fiecare acțiune. Conturile noi au limite mai strânse la început (vezi „Un cont e nou timp de” mai sus). Comentariile și raportările au limite proprii mai sus.",
     "action": "Acțiune",
     "newAccount": "Cont nou, pe oră",
     "olderAccount": "După aceea, pe oră",
@@ -182,14 +182,14 @@
     }
   },
   "categories": {
-    "intro": "Ordinea pe care o văd cititorii în formularul de poveste nouă și în Descoperă. O categorie nouă vine într-o versiune nouă, cu numele în ambele limbi.",
+    "intro": "Ordinea văzută de cititori în formularul de poveste nouă și în Descoperă. Categoriile noi vin într-o versiune nouă, cu nume în ambele limbi.",
     "listLabel": "Categoriile, în ordine",
     "position": "{{position}} din {{total}}",
     "moveUp": "Mută {{name}} mai sus",
     "moveDown": "Mută {{name}} mai jos"
   },
   "names": {
-    "intro": "Nimeni nu le poate lua ca nume de utilizator sau pseudonim. Sunt blocate și variantele asemănătoare, de exemplu „adm1n”. Numele pe care le folosește platforma rămân rezervate.",
+    "intro": "Nimeni nu le poate folosi ca nume de utilizator sau pseudonim. Sunt blocate și variantele asemănătoare, ca „adm1n”, și numele folosite de platformă.",
     "listLabel": "Nume rezervate",
     "system": "Nume al platformei",
     "addLabel": "Numele de rezervat",
@@ -203,7 +203,7 @@
     }
   },
   "words": {
-    "intro": "Cuvinte pe care nu le poate conține un nume de utilizator sau un pseudonim, în fiecare limbă.",
+    "intro": "Cuvinte pe care nu le poate conține un nume de utilizator sau pseudonim, pe limbă.",
     "language": "Lista",
     "search": "Caută un cuvânt",
     "showing": "Se arată {{shown}} din {{total}}.",
@@ -225,11 +225,11 @@
     "addLabel": "Cuvânt sau expresie de adăugat (cel mult 60 de caractere)"
   },
   "markets": {
-    "intro": "România se deschide prima. Alte țări se deschid mai târziu, una câte una, fiecare după verificarea ei juridică. O limbă se deschide doar când sunt de serviciu moderatori care o citesc.",
+    "intro": "România se deschide prima; celelalte țări urmează una câte una, fiecare după verificarea juridică. O limbă se deschide doar când sunt de serviciu moderatori care o citesc.",
     "languagesHeading": "Limbi",
     "languagesNote": "Scriitorii aleg limba poveștii dintre cele deschise; celelalte apar ca „vine când avem moderatori care o citesc”. Interfața rămâne în engleză și română.",
     "marketsHeading": "Piețe",
-    "marketsNote": "O piață se deschide doar după ce verificarea ei juridică e gata și cel puțin una dintre limbile ei e deschisă. Doar proprietarul deschide o piață. Piața vine din țara conexiunii, păstrată doar ca cod de țară, niciodată ca adresă IP.",
+    "marketsNote": "O piață se deschide doar după verificarea juridică, cu cel puțin o limbă deschisă. Doar proprietarul deschide piețe. Piața vine din țara conexiunii, păstrată doar ca cod de țară, niciodată adresa IP.",
     "statusLabel": "Starea pentru {{name}}",
     "legalLabel": "Verificarea juridică pentru {{name}}",
     "statuses": {
@@ -310,11 +310,11 @@
       "countryCode": "Două litere, de exemplu RO sau GB.",
       "regionCode": "Lasă gol pentru toată țara; de exemplu QC pentru Quebec.",
       "blocked": "Lasă gol când înscrierea nu e blocată niciodată.",
-      "reason": "Rămâne în jurnalul de audit, cu valorile dinainte și de după."
+      "reason": "Intră în jurnalul de audit cu valorile dinainte și de după."
     },
     "save": "Salvează regula",
     "saving": "Se salvează…",
     "cancel": "Renunță",
-    "saved": "Salvat. Înscrierile noi urmează de acum noua regulă."
+    "saved": "Salvat. Înscrierile noi urmează noua regulă de acum."
   }
 }

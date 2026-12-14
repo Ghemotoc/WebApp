@@ -1,7 +1,7 @@
 {
   "documentTitle": "Ghiduri · Echipă",
   "heading": "Ghiduri de scriere",
-  "intro": "Scrie ghiduri, cere altcuiva din echipă să le verifice și publică-le. Editorii de conținut scriu și verifică; proprietarul și administratorii publică.",
+  "intro": "Scrie ghiduri, cere unui coleg să le verifice, apoi publică. Editorii de conținut scriu și verifică; proprietarul și administratorii publică.",
   "auditLink": "Vezi toate schimbările ghidurilor în jurnalul de audit",
   "notAllowed": "Doar editorii de conținut, administratorii și proprietarul lucrează la ghiduri.",
   "loading": "Se încarcă ghidurile…",
@@ -117,7 +117,7 @@
   },
   "takeDown": "Scoate de pe site",
   "takeDownLabel": "Scoate de pe site {{title}}",
-  "publishHint": "Doar proprietarul și administratorii publică. Un editor de conținut cere în schimb o verificare.",
+  "publishHint": "Doar proprietarul și administratorii publică. Editorii de conținut cer o verificare.",
   "areaIcons": {
     "auto": "Aleasă după temă",
     "spark": "Scânteie",

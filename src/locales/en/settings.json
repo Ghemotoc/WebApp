@@ -1,7 +1,7 @@
 {
   "documentTitle": "Settings · Staff",
   "heading": "Content settings",
-  "intro": "Change how the platform works without a new release. Changes apply within a minute, and each one is logged with who, what, when and the before and after values.",
+  "intro": "Change how the platform works without a release. Changes apply within a minute; each is logged with who, what, when and before and after values.",
   "auditLink": "See every settings change in the audit log",
   "loading": "Loading the settings…",
   "jumpTo": "On this page",
@@ -9,19 +9,19 @@
   "failures": {
     "not_allowed": "Only the owner and admins can change settings.",
     "invalid": "That can’t be saved.",
-    "not_found": "That setting no longer exists. Reload the page.",
+    "not_found": "Setting no longer exists. Reload the page.",
     "already_there": "That’s already on the list.",
     "unreachable": "Couldn’t reach the database. Try again."
   },
   "reasons": {
-    "wrong_kind": "The new value must be the same kind as the old one (a number stays a number).",
+    "wrong_kind": "The new value must match the old kind (a number stays a number).",
     "below_zero": "Numbers can’t go below zero.",
     "bad_item": "Each item must be a word or a number of zero or more.",
     "repeated_item": "Each item may appear only once.",
     "changed_parts": "The value must keep every part.",
-    "typed_invalid": "Type a number of zero or more, or a list separated by a comma and a space.",
-    "no_moderator": "No moderator who reads this language is on the rota yet. Record the languages staff read on Staff › Roles first.",
-    "interface_language": "The interface is in this language, so it stays open.",
+    "typed_invalid": "Type a number of zero or more, or a list separated by comma and space.",
+    "no_moderator": "No moderator who reads this language is on the rota. Record staff languages in Staff › Roles first.",
+    "interface_language": "The interface uses this language, so it stays open.",
     "legal_check_not_done": "This market’s legal check isn’t done yet.",
     "owner_only": "Only the owner opens a market.",
     "no_open_language": "None of this market’s languages is open yet.",
@@ -40,7 +40,7 @@
     "ageRules": "Age rules by country"
   },
   "flags": {
-    "intro": "Flags let us switch something on later without new code. Each switch saves at once.",
+    "intro": "Flags switch things on later without new code. Each saves at once.",
     "keyLabel": "Flag",
     "on": "On",
     "off": "Off",
@@ -61,16 +61,16 @@
       },
       "maintenance_mode": {
         "label": "Maintenance mode",
-        "description": "When on, everyone except staff sees the maintenance page."
+        "description": "When on, everyone but staff sees the maintenance page."
       },
       "picture_uploads": {
         "label": "Picture uploads",
-        "description": "Covers and profile pictures. Every picture goes through the picture check first. Leave it off until the picture check’s services are connected."
+        "description": "Covers and profile pictures. Every picture passes the picture check first. Keep off until its services are connected."
       }
     }
   },
   "values": {
-    "intro": "Counts, limits, hours and weights the platform reads each time it needs them.",
+    "intro": "Counts, limits, hours and weights the platform reads when needed.",
     "keyLabel": "Setting",
     "save": "Save",
     "saveLabel": "Save {{name}}",
@@ -170,7 +170,7 @@
     }
   },
   "rateLimits": {
-    "intro": "How many times an hour an account may do each action. New accounts get tighter limits for their first hours (see \"An account counts as new for\" above). Comments and reports have their own limits above.",
+    "intro": "How often an hour an account may do each action. New accounts get tighter limits at first (see “An account counts as new for” above). Comments and reports have their own limits above.",
     "action": "Action",
     "newAccount": "New account, an hour",
     "olderAccount": "After that, an hour",
@@ -182,14 +182,14 @@
     }
   },
   "categories": {
-    "intro": "The order readers see on the new story form and on Discover. A new category arrives in a release, with its name in both languages.",
+    "intro": "The order readers see on the new story form and Discover. New categories arrive in a release, named in both languages.",
     "listLabel": "Categories in order",
     "position": "{{position}} of {{total}}",
     "moveUp": "Move {{name}} up",
     "moveDown": "Move {{name}} down"
   },
   "names": {
-    "intro": "Nobody can take these as a username or pen name. Look-alikes such as \"adm1n\" are blocked too. Names the platform itself uses stay reserved.",
+    "intro": "Nobody can use these as a username or pen name. Look-alikes like \"adm1n\" are blocked too, as are names the platform uses.",
     "listLabel": "Reserved names",
     "system": "Platform name",
     "addLabel": "Name to reserve",
@@ -203,7 +203,7 @@
     }
   },
   "words": {
-    "intro": "Words a username or pen name may not contain, in each language.",
+    "intro": "Words a username or pen name can’t contain, per language.",
     "language": "List",
     "search": "Find a word",
     "showing": "Showing {{shown}} of {{total}}.",
@@ -225,11 +225,11 @@
     "addLabel": "Word or phrase to add (up to 60 characters)"
   },
   "markets": {
-    "intro": "Romania opens first. Other countries open later, one by one, each after its legal check. A language opens only when moderators who read it are on the rota.",
+    "intro": "Romania opens first; other countries follow one by one, each after its legal check. A language opens only once moderators who read it are on the rota.",
     "languagesHeading": "Languages",
     "languagesNote": "Writers pick a story’s language from the open ones; the others show as \"coming when we have moderators for it\". The interface stays in English and Română.",
     "marketsHeading": "Markets",
-    "marketsNote": "A market opens only when its legal check is done and at least one of its languages is open. Only the owner opens a market. The market comes from the country of the connection, kept as a country code only, never the IP address.",
+    "marketsNote": "A market opens only after its legal check, with at least one open language. Only the owner opens markets. The market comes from the connection’s country, kept as a country code only, never the IP address.",
     "statusLabel": "Status of {{name}}",
     "legalLabel": "Legal check for {{name}}",
     "statuses": {
@@ -310,7 +310,7 @@
       "countryCode": "Two letters, such as RO or GB.",
       "regionCode": "Leave empty for the whole country; for example QC for Quebec.",
       "blocked": "Leave empty when sign-up is never blocked.",
-      "reason": "Kept in the audit log with the values before and after."
+      "reason": "Logged in the audit log with before and after values."
     },
     "save": "Save rule",
     "saving": "Saving…",

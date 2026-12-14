@@ -8,7 +8,7 @@
     "missing": "Fără nume într-o limbă"
   },
   "empty": {
-    "waiting": "Nicio etichetă nu așteaptă. Etichetele noi apar aici pe măsură ce autorii le adaugă.",
+    "waiting": "Nicio etichetă nu așteaptă. Cele noi apar aici când autorii le adaugă.",
     "missing": "Fiecare etichetă are nume în toate limbile interfeței."
   },
   "storyCount_one": "Folosită la {{count}} poveste",
@@ -42,7 +42,7 @@
   "failures": {
     "not_allowed": "Doar echipa de moderare decide asupra etichetelor.",
     "unreachable": "Nu am putut ajunge la server. Încearcă din nou.",
-    "not_found": "Pentru această etichetă s-a decis deja. Lista e acum la zi.",
+    "not_found": "Deja decisă. Lista e acum la zi.",
     "invalid": "Corectează câmpurile arătate și încearcă din nou."
   }
 }

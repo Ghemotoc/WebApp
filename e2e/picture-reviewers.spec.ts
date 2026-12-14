@@ -102,7 +102,7 @@ test.describe('picture reviewers and the opening alert (ADMIN-2e2a)', () => {
     runSql(`insert into public.staff_roles (user_id, role) values ('${supportId}', 'moderator');`);
     const page = await openAs(browser, 'support', '/staff/pictures');
     await expect(
-      page.getByText('Only staff with the picture review permission can check pictures.'),
+      page.getByText('Only staff with picture review permission can check pictures.'),
     ).toBeVisible();
     await page.context().close();
   });
@@ -113,7 +113,9 @@ test.describe('picture reviewers and the opening alert (ADMIN-2e2a)', () => {
     const moderatorPage = await openAs(browser, 'moderator', '/staff/pictures');
     await expect(moderatorPage.getByRole('heading', { name: /@adult_writer/ })).toBeVisible();
     await expect(
-      moderatorPage.getByText('Opening a picture here is in the audit log, and the owner is told.'),
+      moderatorPage.getByText(
+        'Opening a picture here goes in the audit log, and the owner is told.',
+      ),
     ).toBeVisible();
     await moderatorPage.context().close();
     expect(

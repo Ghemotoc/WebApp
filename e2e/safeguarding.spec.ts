@@ -104,9 +104,7 @@ test.describe('safeguarding (S1-E10-10)', () => {
       .getByLabel('Why does it belong in safeguarding?')
       .fill('The messages are to a child.');
     await page.getByRole('button', { name: 'Move the case' }).click();
-    await expect(
-      page.getByText('There is no case here, or it is not one you can see.'),
-    ).toBeVisible();
+    await expect(page.getByText('No case here, or not one you can see.')).toBeVisible();
     expect(runSql(`select is_safeguarding from public.cases where id = '${caseId}'`)).toBe('t');
   });
 

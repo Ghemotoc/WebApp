@@ -31,7 +31,7 @@
     "languageHint": "Shows once every field is filled. Until then visitors read the English page.",
     "market": "Country wording",
     "everyCountry": "Every country",
-    "marketHint": "One page shows in every country. Pick a country only to write wording that country alone needs."
+    "marketHint": "One page shows in every country. Pick a country only for wording that country alone needs."
   },
   "languages": {
     "ro": "Română",
@@ -41,7 +41,7 @@
     "nb": "Norsk bokmål"
   },
   "showFrom": "Show from",
-  "showFromHint": "Today goes live within a minute. A later date goes live at 00:00 Romanian time that day, and the current version stays up until then. Save draft changes nothing on the website.",
+  "showFromHint": "Today goes live within a minute; a later date at 00:00 Romanian time that day, with the current version up until then. Saving a draft changes nothing on the site.",
   "saveDraft": "Save draft",
   "publish": "Publish",
   "schedule": "Schedule",
@@ -54,10 +54,10 @@
     "invalid": "This can’t be saved like this.",
     "bad_address": "Use lower-case letters, numbers and hyphens only, up to 60.",
     "before_show_from": "Pick a day after it goes live.",
-    "placeholders_changed": "Keep the same placeholders (the chips in the preview) as the default text.",
-    "brand_name": "Don’t type the product or company name: use the same placeholder as the default text, so a rename changes it everywhere.",
+    "placeholders_changed": "Keep the default text’s placeholders (the chips in the preview).",
+    "brand_name": "Don’t type the product or company name: use the default text’s placeholder, so a rename updates it everywhere.",
     "before_start": "Pick a last day on or after the first day.",
-    "longer_than_a_year": "Something that comes back every year can last a year at most.",
+    "longer_than_a_year": "Yearly items last a year at most.",
     "unknown": "Pick one that exists.",
     "too_many": "There are too many.",
     "bad_format": "The lines don’t follow the format in the hint."
@@ -75,12 +75,12 @@
     "bad_key": "That isn’t a text key.",
     "own_guide": "Someone else on the team reviews this guide.",
     "note_needed": "Say what to change before sending it back.",
-    "not_allowed_to_publish": "Only the owner and admins publish guides. Ask for a review, and an admin publishes it."
+    "not_allowed_to_publish": "Only the owner and admins publish guides. Ask for a review; an admin publishes."
   },
   "outcomes": {
     "save": "Draft saved. Nothing has changed for visitors yet.",
     "publish": "Published. It goes live on {{date}}.",
-    "restore": "The earlier version is back as a draft. Publish it to put it live.",
+    "restore": "The earlier version is back as a draft. Publish to put it live.",
     "remove": "Taken down. It no longer shows on the website.",
     "reset": "Back to the default text from today.",
     "occasionSaved": "Saved. Readers see the change within a minute.",
@@ -238,7 +238,7 @@
   },
   "legal": {
     "label": "Legal wording (age, consent, privacy, reporting, messaging or money)",
-    "reminder": "This must say the same as the legal documents. If they disagree, the legal documents win and this page is fixed the same day."
+    "reminder": "Must match the legal documents. If they differ, the legal documents win and this page is fixed the same day."
   },
   "emails": {
     "intro": "Every email the platform sends, in Romanian and English. Placeholders (shown as chips in the preview, such as the link or the code) are locked: you can move them in the text but not remove or change them, or the email can’t be sent. Edits reach the emails once the email sender is switched on for this site."
@@ -266,28 +266,28 @@
     "slots": {
       "logo_light": {
         "title": "Logo, light theme",
-        "where": "Replaces the name in the top bar on the light theme. Without one, the name shows as text."
+        "where": "Replaces the name in the top bar, light theme. Without it, the name shows as text."
       },
       "logo_dark": {
         "title": "Logo, night theme",
-        "where": "Replaces the name in the top bar on the night theme. Without one, the name shows as text."
+        "where": "Replaces the name in the top bar, night theme. Without it, the name shows as text."
       },
       "emblem_light": {
         "title": "Emblem, light theme",
-        "where": "Beside the name in the top bar on the light theme, and the browser tab icon when the browser is light."
+        "where": "Beside the name in the top bar (light theme), and the tab icon in light browsers."
       },
       "emblem_dark": {
         "title": "Emblem, night theme",
-        "where": "Beside the name in the top bar on the night theme, and the browser tab icon when the browser is dark."
+        "where": "Beside the name in the top bar (night theme), and the tab icon in dark browsers."
       }
     },
     "states": {
       "default": "The app shows the default.",
       "visible": "The app shows this picture.",
-      "checking_earlier": "This picture is being checked. The earlier picture shows until the check passes.",
-      "checking_default": "This picture is being checked. The default shows until the check passes.",
-      "waiting_for_person_earlier": "This picture is waiting for a moderator. The earlier picture shows until then.",
-      "waiting_for_person_default": "This picture is waiting for a moderator. The default shows until then.",
+      "checking_earlier": "Being checked. The earlier picture shows until it passes.",
+      "checking_default": "Being checked. The default shows until it passes.",
+      "waiting_for_person_earlier": "Waiting for a moderator. The earlier picture shows until then.",
+      "waiting_for_person_default": "Waiting for a moderator. The default shows until then.",
       "removed_earlier": "A moderator removed this picture. The earlier picture shows instead.",
       "removed_default": "A moderator removed this picture. The default shows instead."
     }
@@ -295,7 +295,7 @@
   "listBackgrounds": {
     "market": "Market",
     "everywhere": "Everywhere",
-    "marketNote": "A colour set for Everywhere shows in every market unless a market has its own.",
+    "marketNote": "An Everywhere colour shows in every market without its own.",
     "genresHeading": "Genre page backgrounds",
     "tagsHeading": "Tag page backgrounds",
     "tagsNote": "Tags without their own background keep the plain heading on the page.",
@@ -307,9 +307,9 @@
     "colourSetBy": "{{colour}} · set by @{{handle}}",
     "editing": "Editing {{name}}",
     "colour": "Colour",
-    "contrastNote": "Every colour carries white text at 4.5:1 or more, so the heading and small text stay readable.",
+    "contrastNote": "Every colour carries white text at 4.5:1 or more, so headings and small text stay readable.",
     "previewEyebrow": "Preview",
-    "liveNote": "Changes show on the website straight away and are kept in the audit log.",
+    "liveNote": "Changes show on the site at once and stay in the audit log.",
     "cancel": "Cancel",
     "useDefault": "Use the default",
     "save": "Save background",
@@ -334,7 +334,7 @@
   },
   "listLines": {
     "heading": "Lines under the title",
-    "note": "One short sentence under a genre or tag page’s title. A language without its own line shows the English one.",
+    "note": "One short sentence under a genre or tag page’s title. Languages without their own line show the English one.",
     "savedLabel": "Saved lines",
     "place": "{{name}} · {{language}}",
     "setBy": "Written by @{{handle}}",
@@ -350,9 +350,9 @@
     "cleared": "The line is off the page.",
     "failures": {
       "not_allowed": "Only the owner and admins can change the lines.",
-      "no_list": "There is no genre or approved tag with that name. Check the spelling.",
+      "no_list": "No genre or approved tag by that name. Check the spelling.",
       "no_language": "That language isn’t on the list any more. Reload the page.",
-      "too_long": "The line is longer than 200 characters. Shorten it and save again.",
+      "too_long": "Over 200 characters. Shorten and save again.",
       "unreachable": "Couldn’t reach the database. Try again."
     }
   },
@@ -366,7 +366,7 @@
   },
   "searchSharing": {
     "heading": "What search engines and share cards show",
-    "intro": "Every public page, with the words search results and share cards use. Fix a page where it is edited, in its Search and sharing box.",
+    "intro": "Every public page, with the words used in search results and share cards. Fix a page where it’s edited, in its Search and sharing box.",
     "summary_one": "{{count}} page, {{toFix}} to fix.",
     "summary_few": "{{count}} pages, {{toFix}} to fix.",
     "summary_other": "{{count}} pages, {{toFix}} to fix.",
@@ -385,13 +385,13 @@
     "shareCard": "Share card",
     "noDescription": "No description. Search engines pick words from the page themselves.",
     "allGood": "Nothing missing.",
-    "hidden": "Hidden from search engines. Visitors can still open it from a link.",
+    "hidden": "Hidden from search engines; still opens from a link.",
     "warnings": {
       "no_description": "No description: write one in the page's Search and sharing box.",
       "title_short": "The title is shorter than {{titleShortest}} characters.",
-      "title_long": "The title is longer than {{titleLongest}} characters, so search results cut it.",
+      "title_long": "Title over {{titleLongest}} characters, so search results cut it.",
       "description_short": "The description is shorter than {{descriptionShortest}} characters.",
-      "description_long": "The description is longer than {{descriptionLongest}} characters, so search results cut it.",
+      "description_long": "Description over {{descriptionLongest}} characters, so search results cut it.",
       "no_share_picture": "No share picture.",
       "picture_without_alt": "A picture has no alt text in one of the languages.",
       "main_heading_count": "The page needs exactly one main heading: fill in its title."
@@ -471,7 +471,7 @@
     "removed": "Line removed.",
     "failures": {
       "notAllowed": "Changing the join prompt needs the website area.",
-      "refused": "The line wasn't saved: check the language, the words and that it ends after it starts.",
+      "refused": "Not saved: check the language, the words and that the end is after the start.",
       "failed": "Something went wrong. Try again."
     }
   },

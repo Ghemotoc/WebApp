@@ -115,7 +115,7 @@ test.describe('Staff › Sponsors › Placements (S1-E12-05)', () => {
     // Step 2: the second campaign on the same days is refused, naming the first.
     await bookDiscoverBanner(page, 'Slot second');
     await expect(
-      page.getByText(/That slot is already booked on some of those days: Slot first/),
+      page.getByText(/Slot already booked on some of those days: Slot first/),
     ).toBeVisible();
     await page.context().close();
 

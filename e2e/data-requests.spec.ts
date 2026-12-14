@@ -193,7 +193,7 @@ test.describe('data requests (S1-E11-09)', () => {
     const copy = staff.getByRole('region', { name: 'The copy' });
     await copy.getByRole('radio', { name: 'One ZIP of everything' }).check();
     await copy.getByRole('button', { name: 'Build and send the copy' }).click();
-    await expect(copy.getByText(/The copy is sent/)).toBeVisible({ timeout: 30_000 });
+    await expect(copy.getByText(/Copy sent/)).toBeVisible({ timeout: 30_000 });
     const zipName = copy.getByText(/^D-\d{6}-copy\.zip$/).first();
     await expect(zipName).toBeVisible();
 

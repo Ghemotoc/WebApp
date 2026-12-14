@@ -2,7 +2,7 @@
   "roles": {
     "documentTitle": "Roluri în echipă · {{productName}}",
     "heading": "Roluri în echipă",
-    "intro": "Cine din echipă are ce rol și ce permisiuni. Orice schimbare cere un motiv și ajunge în jurnalul de audit. Nimeni nu își poate schimba propriul rol.",
+    "intro": "Cine are ce rol și ce permisiune. Fiecare schimbare cere un motiv și se trece în jurnal. Nimeni nu își schimbă propriul rol.",
     "notAllowed": "Doar un proprietar sau un administrator poate vedea această pagină.",
     "signedOut": "Conectează-te cu un cont de echipă ca să vezi această pagină.",
     "loadFailed": "Nu am putut încărca lista echipei. Încearcă din nou.",
@@ -20,17 +20,17 @@
     "changed": "Salvat. Apare în jurnalul de audit.",
     "failures": {
       "not_allowed": "Doar un proprietar sau un administrator poate schimba rolurile din echipă.",
-      "sign_in_again": "Conectează-te din nou ca să schimbi un rol din echipă. Schimbarea unui rol cere o conectare din ultimele 15 minute.",
+      "sign_in_again": "Schimbarea unui rol cere o conectare din ultimele 15 minute. Conectează-te din nou.",
       "own_role": "Nimeni nu își poate schimba propriul rol, nici proprietarii.",
       "owner_only_role": "Doar un proprietar poate da sau lua rolurile de proprietar și administrator.",
       "reason_missing": "Scrie un motiv pentru această schimbare. Ajunge în jurnalul de audit.",
-      "no_such_account": "Contul nu mai există. Caută din nou și alege-l din rezultate.",
+      "no_such_account": "Contul nu mai există. Caută din nou și alege din rezultate.",
       "last_owner": "Ultimul proprietar nu poate fi eliminat. Dă mai întâi rolul de proprietar altcuiva.",
       "not_staff": "Permisiunile sunt doar pentru echipă. Dă mai întâi un rol acestui cont.",
-      "refused": "Schimbarea nu a fost salvată. Verifică contul și motivul, apoi încearcă din nou.",
+      "refused": "Nu s-a salvat. Verifică contul și motivul, apoi încearcă din nou.",
       "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou.",
       "picture_review_not_allowed": "Verificarea imaginilor este doar pentru membrii echipei de 18 ani sau peste care nu sunt stagiari.",
-      "no_workspace_account": "Rolurile din echipă merg acum doar la conturi legate de un cont Google Workspace al echipei. Roagă persoana să își lege mai întâi contul Google de serviciu din Setări › Moduri de autentificare."
+      "no_workspace_account": "Rolurile din echipă merg doar la conturi legate de un cont Google Workspace al echipei. Roagă persoana să-și lege întâi contul Google de serviciu din Setări › Moduri de autentificare."
     },
     "reasonMissing": "Scrie mai întâi un motiv.",
     "staffAccountNote": "Un cont de echipă nu poate publica, comenta, posta sau trimite mesaje ca membru. Folosește un cont separat de scriitor pentru asta.",
@@ -40,7 +40,7 @@
     "search": "Caută",
     "searching": "Se caută…",
     "searchTooShort": "Scrie cel puțin 2 caractere.",
-    "noAccounts": "Niciun cont nu se potrivește. Verifică scrierea sau folosește adresa de email întreagă.",
+    "noAccounts": "Nicio potrivire. Verifică scrierea sau folosește emailul întreg.",
     "accountsFound": "Conturi găsite: {{count}}",
     "pickAccount": "Alege contul",
     "alreadyStaff": "are deja: {{roles}}",
@@ -99,7 +99,7 @@
   "refused": {
     "documentTitle": "Doar pentru echipă · {{productName}}",
     "heading": "Această parte este pentru echipă",
-    "not_staff": "Contul tău nu are un rol în echipă, așa că site-ul de administrare rămâne închis. Dacă lucrezi în echipă, cere unui proprietar sau administrator să dea un rol contului tău de echipă.",
+    "not_staff": "Contul nu are rol în echipă, deci site-ul de administrare rămâne închis. Ești în echipă? Cere un rol unui proprietar sau administrator.",
     "goHome": "Mergi la Acasă"
   },
   "signIn": {
@@ -115,7 +115,7 @@
     "wrongAccountTitle": "Acesta nu e un cont {{domain}}",
     "wrongAccountText": "Conectează-te cu contul de serviciu sau folosește conectarea pentru membri.",
     "continueWithGoogle": "Continuă cu Google",
-    "googleFailed": "Conectarea cu Google nu a putut porni. Încearcă din nou peste puțin timp; dacă se repetă, cere unui proprietar să verifice dacă e configurată conectarea cu Google.",
+    "googleFailed": "Conectarea cu Google nu a pornit. Încearcă din nou; dacă se repetă, roagă un proprietar să verifice configurarea.",
     "sessionLength": "Rămâi conectat 12 ore pe acest dispozitiv, apoi Google întreabă din nou.",
     "stuckTitle": "Te-ai blocat?",
     "stuckSummary": "Telefon pierdut · prima conectare",
@@ -133,14 +133,14 @@
     "stepConnect": "Mai întâi leagă contul Google @{{domain}} de acest cont. Google te trimite înapoi aici; apoi continuă încă o dată cu Google ca să te conectezi.",
     "stepSignIn": "Contul Google @{{domain}} e legat. Continuă cu Google ca să te conectezi cu el, apoi deschide din nou zona echipei.",
     "buttonGroup": "Conectare la zona echipei",
-    "failed": "Conectarea cu Google nu a pornit. Încearcă din nou peste câteva momente; dacă se repetă, roagă un proprietar să verifice dacă e configurată conectarea cu Google."
+    "failed": "Conectarea cu Google nu a pornit. Încearcă din nou; dacă se repetă, roagă un proprietar să verifice configurarea."
   },
   "home": {
     "documentTitle": "Site de administrare · {{productName}}",
     "heading": "Site de administrare",
-    "intro": "Zonele pe care rolul tău le poate folosi. Fiecare acțiune și fiecare citire sensibilă se scrie în jurnalul de audit; serverul îți verifică rolul la fiecare, nu doar acest meniu.",
+    "intro": "Zonele permise rolului tău. Fiecare acțiune și citire sensibilă intră în jurnal; serverul verifică rolul de fiecare dată, nu doar meniul.",
     "areasHeading": "Zone",
-    "noAreas": "Rolul tău nu are încă nicio zonă deschisă. Cere unui proprietar sau administrator dacă ai nevoie de una.",
+    "noAreas": "Rolul tău nu are încă zone deschise. Cere unui proprietar sau administrator.",
     "areas": {
       "roles": "Cine din echipă are ce rol și ce permisiuni.",
       "call_log": "Fiecare apel făcut de aplicație, unde a eșuat și erorile din browser, pentru 30 de zile.",
@@ -227,7 +227,7 @@
   "logs": {
     "documentTitle": "Jurnale · Echipa",
     "heading": "Jurnale",
-    "intro": "Fiecare apel făcut de aplicație către server în ultimele 30 de zile, apelurile eșuate și erorile din browser. Nu păstrăm nimic din ce s-a trimis sau s-a primit. Când te uiți la apelurile unei persoane, se scrie în jurnalul de audit.",
+    "intro": "Fiecare apel al aplicației către server din ultimele 30 de zile, apelurile eșuate și erorile din browser. Nu păstrăm nimic din ce s-a trimis sau primit. Vizualizarea apelurilor unei persoane intră în jurnal.",
     "viewsLabel": "Arată",
     "loading": "Se încarcă…",
     "notAllowed": "Doar proprietarul sau un administrator pot citi jurnalele.",
@@ -301,7 +301,7 @@
   "auditLog": {
     "documentTitle": "Jurnal de audit · {{productName}}",
     "heading": "Jurnal de audit",
-    "intro": "Cine a făcut ce, când și de ce, cu valorile dinainte și de după. Nimeni nu poate schimba sau șterge un rând, nici măcar un proprietar. Căutarea este liberă; exportul unui fișier este el însuși înregistrat.",
+    "intro": "Cine a făcut ce, când și de ce, cu valorile dinainte și de după. Nimeni nu poate schimba sau șterge un rând, nici proprietarul. Căutarea e liberă; exporturile se înregistrează.",
     "searchForm": "Caută în jurnalul de audit",
     "action": "Acțiunea începe cu",
     "actionHint": "De exemplu staff. sau sensitive_read.",
@@ -343,7 +343,7 @@
   "invites": {
     "documentTitle": "Linkuri de invitație · {{productName}}",
     "heading": "Linkuri de invitație",
-    "intro": "Fiecare link lasă un număr stabilit de persoane să își facă un cont, până expiră sau îl revoci. Crearea și revocarea linkurilor ajung în jurnalul de audit. Un link nu reține niciodată cine l-a folosit.",
+    "intro": "Fiecare link primește un număr stabilit de persoane până expiră sau e revocat. Crearea și revocarea se trec în jurnal. Linkurile nu rețin cine le-a folosit.",
     "open": "Fă un link de invitație",
     "notAllowed": "Doar un proprietar sau un administrator poate face linkuri de invitație.",
     "listHeading": "Linkuri făcute",
@@ -409,14 +409,14 @@
     },
     "failures": {
       "not_allowed": "Doar un proprietar sau un administrator poate face sau revoca linkuri de invitație.",
-      "refused": "Nu s-a salvat. Un link primește între 1 și 150 de persoane, ține între 1 și 90 de zile, iar notița are cel mult 80 de caractere, fără adresă de email.",
+      "refused": "Nu s-a salvat. Un link primește 1–150 de persoane, ține 1–90 de zile, iar notița are cel mult 80 de caractere, fără email.",
       "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou."
     }
   },
   "users": {
     "documentTitle": "Utilizatori · {{productName}}",
     "heading": "Utilizatori",
-    "intro": "Găsește un cont după numele de utilizator, pseudonim, email sau ID-ul de utilizator. Contul arată starea, verificarea vârstei, sancțiunile și cazurile deschise. Fiecare acțiune și fiecare email afișat intră în jurnalul de audit.",
+    "intro": "Găsește un cont după nume de utilizator, pseudonim, email sau ID. Arată starea, verificarea vârstei, sancțiunile și cazurile deschise. Fiecare acțiune și email afișat intră în jurnal.",
     "tabs": {
       "label": "Utilizatori",
       "accounts": "Conturi",
@@ -434,7 +434,7 @@
     "found_one": "Am găsit {{count}} cont.",
     "found_few": "Am găsit {{count}} conturi.",
     "found_other": "Am găsit {{count}} de conturi.",
-    "ageNote": "Coloana verificării vârstei arată doar rezultatul și data. Nu păstrăm și nu arătăm fotografii sau documente, iar echipa nu vede aici anul nașterii.",
+    "ageNote": "Coloana verificării vârstei arată doar rezultatul și data. Nu păstrăm și nu arătăm fotografii sau documente, iar anul nașterii nu apare aici.",
     "notForYourRole": "Nu se arată acestui rol",
     "noSanctions": "Niciuna",
     "openAccount": "Deschide contul {{name}}",
@@ -499,7 +499,7 @@
     },
     "actions": {
       "heading": "Acțiuni",
-      "staffAccount": "Acesta e un cont al echipei: nu poate primi avertisment, suspendare sau interdicție. Scoate-i întâi rolul din Roluri.",
+      "staffAccount": "Cont de echipă: nu poate primi avertisment, suspendare sau interdicție. Scoate-i întâi rolul din Roluri.",
       "labels": {
         "warning": "Avertizează",
         "suspension": "Suspendă",
@@ -516,7 +516,7 @@
         "suspension": "Contul devine doar pentru citit până se termină suspendarea.",
         "ban": "Contul se închide definitiv: persoana nu se mai poate conecta, toate sesiunile se închid, iar emailul ei nu mai poate fi folosit la înscriere. Profilul, poveștile, comentariile și postările ei de pe forum se ascund pentru toți, în afară de echipă, și se păstrează ca dovezi, nu se șterg. Ridicarea interdicției le aduce înapoi.",
         "reset_pen_name": "Pseudonimul e șters și se vede numele de utilizator. Persoana poate alege imediat alt pseudonim; cel vechi rămâne în jurnalul de audit.",
-        "sign_out_everywhere": "Toate dispozitivele conectate la acest cont sunt deconectate. O pagină deja deschisă mai merge până la o oră.",
+        "sign_out_everywhere": "Deconectează toate dispozitivele contului. Paginile deschise mai merg până la o oră.",
         "approve_username": "Folosește asta când verificarea cuvintelor a refuzat din greșeală un nume nevinovat. Persoana salvează apoi singură numele.",
         "correct_birthday": "Folosește asta doar când persoana a cerut-o. Alege ziua de naștere pe care ți-a dat-o; „Nesetată” o șterge. Anul nașterii nu se schimbă niciodată.",
         "withdraw_parental_consent": "Folosește asta doar când părintele sau tutorele ne-a cerut. Contul devine doar pentru citit imediat, iar autorul e anunțat; nu se șterge nimic.",
@@ -555,9 +555,9 @@
         "withdraw_parental_consent": "Gata. Acordul e retras, iar contul e doar pentru citit.",
         "withdraw_spotlight_consent": "Gata. Nu mai recomandăm acest autor altor cititori."
       },
-      "dataRequests": "Exportul și ștergerea datelor: în timpul testului pe bază de invitație, oamenii cer prin email și răspundem de mână. Zona Cereri de date vine mai târziu.",
+      "dataRequests": "Exportul și ștergerea datelor: deschide o cerere în Cereri privind datele.",
       "message": "Ce îi spunem persoanei",
-      "messageHint": "Motivarea deciziei: ce s-a întâmplat și de ce, în cuvinte simple. Dacă lași gol, persoana citește că moderatorul nu a adăugat alte detalii."
+      "messageHint": "Motivarea deciziei: ce s-a întâmplat și de ce, în cuvinte simple. Dacă rămâne gol, scrie că moderatorul nu a adăugat detalii."
     },
     "cases": {
       "heading": "Cazuri deschise",
@@ -574,7 +574,7 @@
       "pages": "Paginile cu acțiunile echipei",
       "failures": {
         "not_allowed": "Doar un proprietar sau un administrator poate citi acțiunile echipei pe un cont.",
-        "bad_filter": "Istoricul acestui cont nu a putut fi citit. Reîncarcă pagina și încearcă din nou.",
+        "bad_filter": "Nu am putut citi istoricul contului. Reîncarcă pagina.",
         "unreachable": "Acțiunile echipei nu s-au putut încărca. Încearcă din nou."
       }
     },
@@ -588,7 +588,7 @@
       "reason_missing": "Scrie întâi un motiv. Intră în jurnalul de audit.",
       "no_such_account": "Nu există un astfel de cont. Caută din nou.",
       "no_pen_name": "Contul nu are pseudonim.",
-      "refused": "N-am salvat. Contul poate avea deja această sancțiune sau lipsește un câmp.",
+      "refused": "Nu s-a salvat. Sancțiunea poate exista deja sau lipsește un câmp.",
       "unreachable": "Nu am putut ajunge la server. Încearcă din nou.",
       "no_consent": "Contul nu are un acord al părintelui de retras.",
       "no_spotlight": "Acest cont nu are un acord pentru recomandări de retras."
@@ -614,7 +614,7 @@
     },
     "list": {
       "heading": "Membri",
-      "intro": "Conturile, cele mai noi primele. Conturile șterse apar doar la starea Șters. Doar proprietarii și administratorii văd această listă, iar fiecare pagină deschisă ajunge în jurnalul de audit.",
+      "intro": "Conturile, cele mai noi primele. Cele șterse apar doar la Șters. Doar pentru proprietari și administratori; fiecare pagină deschisă intră în jurnal.",
       "statusLabel": "Stare",
       "anyStatus": "Orice stare",
       "perPageLabel": "Pe pagină",
@@ -732,7 +732,7 @@
     "heading": "Listă de așteptare",
     "intro": "Aici așteaptă toți cei care s-au înscris fără invitație. Lasă oamenii să intre unul câte unul, bifându-i, sau în valuri: întâi scriitorii, pe țări dacă vrei. Fiecare primește un e-mail „Ai intrat” și o notificare în aplicație. Fiecare intrare ajunge în jurnalul de audit.",
     "notAllowed": "Doar proprietarii și administratorii pot vedea lista de așteptare.",
-    "loadFailed": "Lista de așteptare nu s-a putut încărca acum. Încearcă din nou peste puțin timp.",
+    "loadFailed": "Nu am putut încărca lista de așteptare. Încearcă din nou.",
     "loading": "Se încarcă lista de așteptare…",
     "unknownCountry": "Țară necunoscută",
     "noName": "Încă fără nume",
@@ -821,11 +821,11 @@
     "readsEyebrow": "Lectură",
     "readsHeading": "Citiri de capitole pe zi",
     "noneYet": "Încă nu s-a numărat nimic.",
-    "notAllowed": "Cifrele din martie sunt pentru proprietar și administratori. Cifrele cozii tale sunt pe pagina de moderare.",
+    "notAllowed": "Cifrele din martie sunt pentru proprietar și administratori. Cifrele cozii sunt pe pagina de moderare.",
     "queueLink": "Deschide coada de moderare",
     "unreachable": "Nu am putut încărca cifrele. Încearcă din nou.",
     "loading": "Se încarcă cifrele…",
-    "notCountedYet": "Cifrele nu au fost numărate încă. Numărătoarea rulează devreme, în fiecare dimineață.",
+    "notCountedYet": "Încă nenumărate. Numărătoarea rulează devreme în fiecare dimineață.",
     "countedOn": "Numărate pe {{date}}",
     "overview": {
       "unreachable": "Nu am putut încărca aceste cifre. Încearcă din nou.",
@@ -1082,11 +1082,11 @@
       "no_chapters": "Adaugă întâi textul.",
       "not_free_in_romania": "Opera nu e încă în domeniul public în România, așa că nu poate fi publicată.",
       "reason_missing": "Scrie întâi un motiv. Ajunge în jurnalul de audit.",
-      "refused": "Nu s-a salvat. Verifică câmpurile: linkul trebuie să înceapă cu https://, iar textul nu poate conține HTML.",
+      "refused": "Nu s-a salvat. Linkul trebuie să înceapă cu https://, iar textul nu poate conține HTML.",
       "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou.",
-      "details_unchecked": "Opera vine dintr-o listă de cercetare. Verifică detaliile (clasificarea, categoria și sursa) și salvează-le înainte de publicare.",
+      "details_unchecked": "Vine dintr-o listă de cercetare: verifică clasificarea, categoria și sursa și salvează-le înainte de publicare.",
       "no_change": "Nu s-a schimbat nimic. Corectează întâi greșeala din text.",
-      "too_big": "Asta e mai mult decât o greșeală de tipar, așa că nu s-a salvat. Echipa corectează greșelile din ediția-sursă; nu rescrie și nu scurtează niciodată o operă.",
+      "too_big": "Mai mult decât o greșeală de tipar, deci nu s-a salvat. Echipa corectează greșelile din ediția-sursă; nu rescrie și nu scurtează niciodată o operă.",
       "too_many_rows": "Lista e prea lungă. Importă cel mult 500 de rânduri odată.",
       "translation_rights_missing": "Alege mai întâi drepturile asupra traducerii. O traducere are propriile drepturi de autor.",
       "translator_year_missing": "Adaugă anul în care a murit traducătorul sau alege alte drepturi asupra traducerii.",
@@ -1156,7 +1156,7 @@
       "label": "Textul",
       "hint": "Lipește-l din ediția sursă sau deschide un fișier. Rândurile care încep cu # pornesc un capitol nou. Lasă deoparte introducerile și notele moderne, dacă nu sunt și ele libere.",
       "file": "Sau deschide un fișier text simplu sau Markdown",
-      "fileFailed": "Fișierul nu a putut fi citit. Încearcă un fișier text simplu (.txt) sau Markdown (.md).",
+      "fileFailed": "Nu am putut citi fișierul. Încearcă un fișier .txt sau .md.",
       "split": "Arată capitolele",
       "empty": "Încă nu există text.",
       "previewHeading": "Capitole",
@@ -1196,7 +1196,7 @@
       "summary_other": "Am adăugat {{count}} de ciorne. Erau deja în listă: {{already}}. Neimportate: {{refused}}.",
       "refusedHeading": "Rânduri neimportate",
       "refusedRow": "Rândul {{line}}, „{{title}}”: {{reason}}",
-      "unreadable": "Fișierul nu a putut fi citit. Deschide un fișier .csv salvat dintr-un tabel.",
+      "unreadable": "Nu am putut citi fișierul. Deschide un .csv salvat dintr-un tabel.",
       "missingColumns": "Listei îi lipsesc coloanele: {{columns}}. Folosește coloanele listelor de cercetare.",
       "reasons": {
         "row_incomplete": "lipsește titlul, autorul, anul morții sau linkul https://",
@@ -1324,7 +1324,7 @@
     "save": "Salvează decizia",
     "failures": {
       "not_allowed": "Acest rol nu poate face asta.",
-      "refused": "Nu a mers: poate cererea are deja o decizie. Reîncarcă pagina.",
+      "refused": "Nu a mers: cererea poate fi deja decisă. Reîncarcă pagina.",
       "unreachable": "Nu am putut ajunge la baza de date. Încearcă din nou peste puțin timp."
     },
     "proof": {
@@ -1379,7 +1379,7 @@
     },
     "failures": {
       "not_allowed": "Acest rol nu poate face asta.",
-      "refused": "Nu a mers: poate cererea are deja o decizie. Reîncarcă pagina.",
+      "refused": "Nu a mers: cererea poate fi deja decisă. Reîncarcă pagina.",
       "unreachable": "Nu am putut ajunge la baza de date. Încearcă din nou peste puțin timp."
     },
     "teachersHeading": "Profesori",
@@ -1480,7 +1480,7 @@
   "stories": {
     "documentTitle": "Povești · {{productName}}",
     "heading": "Povești",
-    "intro": "Găsește orice poveste și deschide-o ca să-i vezi detaliile, capitolele și raportările. Echipa nu modifică niciodată cuvintele unei persoane care scrie. Fiecare schimbare are nevoie de un motiv, iar autorul sau autoarea află ce s-a schimbat și de ce.",
+    "intro": "Găsește orice poveste ca să-i vezi detaliile, capitolele și raportările. Echipa nu modifică niciodată cuvintele persoanei care scrie. Fiecare schimbare cere un motiv, iar persoana care scrie află ce s-a schimbat și de ce.",
     "oneOwnerPill": "Fiecare poveste aparține unui singur ID de utilizator",
     "auditPill": "Fiecare acțiune de aici ajunge în jurnalul de audit",
     "searchFormLabel": "Caută povești",
@@ -1516,7 +1516,7 @@
     "found_one": "S-a găsit {{count}} poveste.",
     "found_few": "S-au găsit {{count}} povești.",
     "found_other": "S-au găsit {{count}} de povești.",
-    "noneMatch": "Nicio poveste nu se potrivește. Scoate un filtru sau caută după ID-ul de utilizator.",
+    "noneMatch": "Nicio potrivire. Scoate un filtru sau caută după ID-ul de utilizator.",
     "openCount_one": "{{count}} deschisă",
     "openCount_few": "{{count}} deschise",
     "openCount_other": "{{count}} deschise",
@@ -1535,7 +1535,7 @@
       "updated": "Actualizată",
       "reports": "Raportări"
     },
-    "listNote": "Deschide o poveste ca să-i vezi detaliile și capitolele. Nu există acțiuni în bloc: fiecare schimbare se face pe o singură poveste, cu un motiv pe care îl vede persoana care a scris-o.",
+    "listNote": "Deschide o poveste pentru detalii și capitole. Fără acțiuni în bloc: fiecare schimbare e pe o singură poveste, cu un motiv văzut de persoana care scrie.",
     "pagesLabel": "Paginile cu povești",
     "previousPage": "Înapoi",
     "nextPage": "Înainte",
@@ -1546,8 +1546,8 @@
       "documentTitle": "{{title}} · Povești",
       "back": "Înapoi la povești",
       "loading": "Se încarcă povestea…",
-      "noSuchStory": "Nu există nicio poveste la această adresă. Poate a fost scrisă greșit.",
-      "deletedByWriter": "Persoana care a scris povestea a șters-o. Nu mai apare în listă, dar echipa o poate deschide pentru un caz sau o cerere privind datele.",
+      "noSuchStory": "Nicio poveste la această adresă. Verifică scrierea.",
+      "deletedByWriter": "Persoana care scrie a șters povestea. Nu mai e în listă, dar echipa o poate deschide pentru un caz sau o cerere privind datele.",
       "viewOnly": "Rolul tău poate vedea poveștile, dar nu le poate schimba.",
       "writer": "Autor sau autoare",
       "comments": "Comentarii",
@@ -1591,7 +1591,7 @@
       "removedByCase": "Un caz de moderare a eliminat această poveste. Doar acel caz sau o contestație o poate aduce înapoi.",
       "saveVisibility": "Salvează cine o poate găsi",
       "settingsHeading": "Setări și detalii",
-      "settingsIntro": "Corectează o setare greșită. Nu poți schimba titlul, descrierea, avertismentul de conținut sau vreun cuvânt: doar persoana care scrie poate. O clasificare ridicată îi trimite persoanei care scrie o motivare a deciziei; orice altă schimbare îi trimite o notificare cu ce s-a schimbat și de ce.",
+      "settingsIntro": "Corectează o setare greșită. Titlul, descrierea, avertismentul de conținut și textul rămân ale persoanei care scrie. O clasificare ridicată trimite o motivare; alte schimbări trimit o notificare cu ce și de ce.",
       "commentsOn": "Comentarii permise",
       "commentsHint": "Cititorii pot comenta capitolele.",
       "abuseHint": "Atunci are nevoie de clasificarea 16+ sau 18+ și de avertismentul de conținut scris de persoana care scrie. Dacă nu există, cere-i să-l adauge.",
@@ -1601,7 +1601,7 @@
       "reasonLabel": "Motiv",
       "pickReason": "Alege un motiv",
       "reasonText": "De ce, în câteva cuvinte",
-      "reasonHint": "Persoana care scrie citește asta în notificare, așa că scrie pentru ea. Ajunge și în jurnalul de audit.",
+      "reasonHint": "Persoana care scrie citește asta în notificare, deci scrie pentru ea. Intră și în jurnal.",
       "reasonMissing": "Alege un motiv și spune de ce în câteva cuvinte.",
       "reasons": {
         "rating_rules": "Clasificarea e greșită",
@@ -1623,15 +1623,15 @@
       "saved": "Salvat. Persoana care scrie a aflat ce s-a schimbat și de ce.",
       "failures": {
         "not_allowed": "Rolul tău nu poate schimba povești. Pot proprietarii, administratorii și moderatorii.",
-        "no_such_story": "Povestea sau capitolul nu mai există. Poate că persoana care scrie l-a șters.",
+        "no_such_story": "Povestea sau capitolul nu mai există; poate persoana care scrie l-a șters.",
         "reason_needed": "Alege un motiv și spune de ce în câteva cuvinte.",
         "nothing_changed": "Nu s-a schimbat nimic: povestea are deja aceste setări.",
-        "no_cover": "Povestea are deja coperta automată, așa că nu e nimic de ascuns.",
+        "no_cover": "Are deja coperta automată; nimic de ascuns.",
         "removed_by_case": "Un caz de moderare a eliminat asta. Doar acel caz sau o contestație o poate aduce înapoi.",
         "not_valid": "Povestea nu poate fi salvată așa. O poveste despre abuz sau constrângere are nevoie de clasificarea 16+ sau 18+ și de avertismentul de conținut al persoanei care scrie, iar o poveste poate avea cel mult 10 etichete.",
         "unreachable": "Schimbarea nu s-a salvat. Încearcă din nou.",
-        "text_changed": "Cuvintele acelea nu mai sunt unde erau: persoana care scrie a schimbat capitolul între timp. Deschide-l din nou și selectează-le iar.",
-        "no_such_case": "Nu există un caz cu această referință pe care să-l poți vedea. Verific-o sau lasă câmpul gol.",
+        "text_changed": "Cuvintele s-au mutat: persoana care scrie a schimbat capitolul. Redeschide-l și selectează-le din nou.",
+        "no_such_case": "Niciun caz vizibil pentru tine nu are această referință. Verific-o sau las-o goală.",
         "cannot_restore": "Cuvintele acestea sunt deja la loc, deci nu e nimic de restaurat.",
         "not_published": "Capitolul nu a fost publicat niciodată, deci nu are cuvinte de eliminat.",
         "passage_too_long": "Selectează cel mult 20.000 de caractere o dată.",
@@ -1819,7 +1819,7 @@
     },
     "failures": {
       "not_allowed": "Doar administratorii și proprietarul pot schimba Recomandatele săptămânii.",
-      "refused": "Nu se poate salva. Poate o poveste nu mai e permisă sau lista e prea lungă. Verifică lista și încearcă din nou.",
+      "refused": "Nu se poate salva. O poveste poate să nu mai fie permisă sau lista e prea lungă.",
       "unreachable": "Nu am putut ajunge la baza de date. Încearcă din nou peste puțin timp."
     },
     "writers": {
@@ -1866,7 +1866,7 @@
       "cannotShow": "Nu mai poate fi arătat",
       "failures": {
         "not_allowed": "Doar administratorii și proprietarul pot alege comentariul de pe pagina principală.",
-        "cannot_show": "Comentariul nu mai poate fi arătat sau este deja ales. Listele sunt acum la zi.",
+        "cannot_show": "Comentariul nu mai poate apărea sau e deja ales. Listele sunt acum la zi.",
         "failed": "Ceva nu a mers. Încearcă din nou."
       }
     }
@@ -1891,7 +1891,7 @@
   "sessionEnded": {
     "documentTitle": "Conectează-te din nou · {{productName}}",
     "heading": "Sesiunea de echipă s-a încheiat",
-    "body": "Sesiunile de echipă se încheie după 12 ore, ca să rămână conturile echipei în siguranță. Conectează-te din nou ca să deschizi site-ul de administrare.",
+    "body": "Sesiunile de echipă se încheie după 12 ore, ca să protejăm conturile echipei. Conectează-te din nou.",
     "signInAgain": "Conectează-te din nou",
     "signingOut": "Te deconectăm…",
     "goHome": "Mergi la Acasă",
@@ -2091,7 +2091,7 @@
       "cancel": "Renunță",
       "nameLabel": "Numele vizualizării",
       "nameMissing": "Dă un nume vizualizării.",
-      "saveFailed": "Nu am putut salva vizualizările, așa că au revenit cum erau. Încearcă din nou peste puțin timp.",
+      "saveFailed": "Nu am putut salva vizualizările, deci au revenit. Încearcă din nou.",
       "open": "Deschise",
       "claimedByMe": "Preluate de mine"
     }
@@ -2100,6 +2100,6 @@
     "openAll": "Deschide tot",
     "closeAll": "Închide tot",
     "whatYouCanDo": "Ce poți face",
-    "saveFailed": "Nu am putut salva, așa că secțiunea a revenit cum era. Încearcă din nou peste puțin timp."
+    "saveFailed": "Nu am putut salva, deci secțiunea a revenit. Încearcă din nou."
   }
 }

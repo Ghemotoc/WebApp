@@ -86,7 +86,9 @@ test.describe('epic S1-E10, round two', () => {
     await modPage.getByLabel('Search cases').fill(caseReference);
     await modPage.getByRole('link', { name: new RegExp(caseReference) }).click();
     await modPage.getByRole('button', { name: 'Claim this case' }).click();
-    await expect(modPage.getByText('You have claimed this case.', { exact: false })).toBeVisible();
+    await expect(
+      modPage.getByText('Claimed. Others see it’s yours', { exact: false }),
+    ).toBeVisible();
 
     // Step 3: the moderator hides the story, with the words the writer will read.
     const form = modPage.getByRole('form', { name: 'Decision' });
