@@ -1,6 +1,5 @@
 {
   "profile": {
-    "documentTitle": "{{name}} (@{{handle}}) · {{productName}}",
     "eyebrow": "Writer",
     "handleAndJoined": "@{{handle}} · Joined {{date}}",
     "noBio": "No bio yet.",

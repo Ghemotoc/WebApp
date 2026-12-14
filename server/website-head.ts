@@ -60,7 +60,8 @@ import {
 } from './guide-head.ts';
 import { helpHomeHead } from './help-home-head.ts';
 import { plainWordsOf, textOf, websitePageWords } from '../src/lib/searchWords';
-import { fitSearchTitle, searchTitleExtras } from '../src/lib/searchTitle';
+import { fitSearchTitle } from '../src/lib/searchTitle';
+import { searchTitleExtras } from '../src/lib/searchTitleWords';
 import {
   isKnownPlace,
   pathAtPlace,

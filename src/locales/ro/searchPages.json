@@ -1,0 +1,8 @@
+{
+  "listPages": {
+    "category": "{{name}} de citit gratuit pe {{productName}}, capitol cu capitol.",
+    "tag": "Povești și poezii cu eticheta #{{name}} pe {{productName}}, de citit gratuit capitol cu capitol.",
+    "newest": "Cele mai noi: {{titles}}.",
+    "storiesHeading": "Cele mai noi"
+  }
+}

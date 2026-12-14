@@ -15,7 +15,8 @@
  * What it calls: src/lib/searchWords.ts and the link preview colours (server/link-preview-palette.ts).
  */
 import { brand } from '@/config/brand';
-import { fitSearchTitle, searchTitleExtras } from '@/lib/searchTitle';
+import { fitSearchTitle } from '@/lib/searchTitle';
+import { searchTitleExtras } from '@/lib/searchTitleWords';
 import {
   landingBlocksOf,
   landingPageWords,

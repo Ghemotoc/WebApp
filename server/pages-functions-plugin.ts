@@ -38,6 +38,10 @@
  *   the space is fully public).
  * GET /discover and GET /forums (server/app-page-head.ts, SEO-FIX-2: the two pages' search and share
  *   tags, from the locale files).
+ * GET /discover/c/<slug> and GET /discover/t/<tag> (server/list-page-head.ts, SEO-FIX-5: a
+ *   category's or tag's search tags and first HTML, made from the database).
+ * GET /contact (server/app-page-head.ts, SEO-FIX-5) and GET /legal/<document>
+ *   (server/legal-head.ts, SEO-FIX-5).
  * GET / and GET /help/… (server/website-head.ts, S1-E11-37: the home page's and help pages' search
  * and share tags, the same way; the country is LOCAL_FAKE_COUNTRY or the X-Fake-Country header).
  * GET /sitemap.xml and GET /robots.txt (server/sitemap.ts, S1-E11-38), from the local Supabase.
@@ -72,11 +76,18 @@ import { oembedLookup } from './embeds/oembed.ts';
 import { fetchLandingPreview, handleLandingLink, parseLandingAddress } from './landing-preview.ts';
 import { fetchProfileHead, handleProfilePage, parseProfileAddress } from './profile-head.ts';
 import { handleAppPage, parseAppPageAddress } from './app-page-head.ts';
+import { fetchListPageHead, handleListPage, parseListPageAddress } from './list-page-head.ts';
+import { fetchLegalHead, handleLegalPage, parseLegalAddress } from './legal-head.ts';
 import { fetchBookContents } from './book-contents-html.ts';
 import { fetchChapterBody } from './chapter-text-html.ts';
 import { fetchSpaceHead, handleSpacePage, parseSpaceAddress } from './space-head.ts';
 import { handleJoinPage, joinHeadHostFor, parseJoinAddress } from './join-head.ts';
-import { fetchLinkPreview, handleSharedLink, parseSharedAddress } from './link-preview.ts';
+import {
+  fetchLinkPreview,
+  handleSharedLink,
+  parseSharedAddress,
+  type DatabaseSettings,
+} from './link-preview.ts';
 import { databaseSitemapHost, handleSitemapFiles, sitemapPageFrom } from './sitemap.ts';
 import {
   fetchWebsiteHead,
@@ -190,10 +201,10 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
           request.headers.get('X-Fake-Country') ?? process.env.LOCAL_FAKE_COUNTRY ?? 'RO',
       });
     }
-    // Discover and the forums' list have search and share tags of their own (SEO-FIX-2).
-    if (parseAppPageAddress(new URL(request.url).pathname) !== null) {
-      return handleAppPage(request, { fetchIndexHtml });
-    }
+    // Read, Together and Contact (from the locale files), category and tag pages and legal
+    // pages (from the database) have search words of their own (SEO-FIX-2, SEO-FIX-5).
+    const appPage = appOrListOrLegalAnswer(request, settings, fetchIndexHtml);
+    if (appPage !== null) return appPage;
     // A member's profile at /u/<handle> has search and share tags of its own (GROWTH-3).
     if (parseProfileAddress(new URL(request.url).pathname) !== null) {
       return handleProfilePage(request, {
@@ -233,27 +244,65 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
 }
 
 /**
+ * The answer for Discover, the forums' list or the contact page (server/app-page-head.ts), a
+ * category or tag page (server/list-page-head.ts) or a legal page (server/legal-head.ts), as on
+ * Cloudflare (SEO-FIX-2, SEO-FIX-5).
+ *
+ * @param request - the incoming GET request
+ * @param settings - the local Supabase's address and anon key
+ * @param fetchIndexHtml - how this server reads index.html
+ * @returns the answer, or null for any other address
+ */
+function appOrListOrLegalAnswer(
+  request: Request,
+  settings: DatabaseSettings,
+  fetchIndexHtml: () => Promise<Response>,
+): Promise<Response> | null {
+  const pathname = new URL(request.url).pathname;
+  if (parseAppPageAddress(pathname) !== null) return handleAppPage(request, { fetchIndexHtml });
+  if (parseListPageAddress(pathname) !== null) {
+    return handleListPage(request, {
+      fetchIndexHtml,
+      findHead: (address) => fetchListPageHead(settings, address),
+    });
+  }
+  if (parseLegalAddress(pathname) !== null) {
+    return handleLegalPage(request, {
+      fetchIndexHtml,
+      findHead: (slug) => fetchLegalHead(settings, slug),
+    });
+  }
+  return null;
+}
+
+/** Every address reader that gives an address a head of its own (isPreviewAddress). */
+const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
+  parseSharedAddress,
+  parseLandingAddress,
+  parseProfileAddress,
+  parseSpaceAddress,
+  parseAppPageAddress,
+  parseListPageAddress,
+  parseLegalAddress,
+  parseJoinAddress,
+  parseWebsiteAddress,
+];
+
+/**
  * Whether an address gets a link preview: a shared story or chapter (S1-E4-04), a landing page
  * (S1-E11-14), or the home page or a help page (S1-E11-37). The query, if any, is ignored as on
  * Cloudflare.
  *
  * @param url - the request's address
  * @returns true for /s/…, /c/<name>, /u/<handle> (GROWTH-3), a space's page or thread (GROWTH-4),
- *   /discover and /forums (SEO-FIX-2), /sign-up and /join/<code> (NEWLOOK-13b), /sign-in and
+ *   /discover, /forums and /contact (SEO-FIX-2, SEO-FIX-5), /discover/c/<slug>, /discover/t/<tag>
+ *   and /legal/<document> (SEO-FIX-5), /sign-up and /join/<code> (NEWLOOK-13b), /sign-in and
  *   /staff/sign-in (LINKCARDS-V88), / and /help/<address>, and for the
  *   home and help pages with a country and language in front ("/se/sv/help/<address>", LOCALISE-1)
  */
 function isPreviewAddress(url: string | undefined): boolean {
   const pathname = (url ?? '').split('?')[0] ?? '';
-  return (
-    parseSharedAddress(pathname) !== null ||
-    parseLandingAddress(pathname) !== null ||
-    parseProfileAddress(pathname) !== null ||
-    parseSpaceAddress(pathname) !== null ||
-    parseAppPageAddress(pathname) !== null ||
-    parseJoinAddress(pathname) !== null ||
-    parseWebsiteAddress(pathname) !== null
-  );
+  return previewAddressReaders.some((read) => read(pathname) !== null);
 }
 
 /** A handler that answers one function's address. */

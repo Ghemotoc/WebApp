@@ -1,6 +1,7 @@
 /**
- * Search and share words for two of the app's own pages, Discover ("/discover") and the forums'
- * list ("/forums") (bundle SEO-FIX-2; Search Console, 4 Dec 2026).
+ * Search and share words for some of the app's own pages: Discover ("/discover") and the forums'
+ * list ("/forums") (bundle SEO-FIX-2; Search Console, 4 Dec 2026), and the contact page
+ * ("/contact", SEO-FIX-5; Bing Webmaster Tools, 14 Dec 2026: no title of its own, no words).
  *
  * Why it exists: both pages are open to search engines (GROWTH-4, Robert, 26 Nov 2026: "Google
  * and Bing may index Discover ... public forum threads") and both are in the sitemap, but they went
@@ -15,7 +16,8 @@
  * carry no language of their own and the words are the Romanian ones, as the app shows them to a
  * visitor (and to Google's crawler) who hasn't picked a language. Staff overrides of interface text
  * (S1-E11-18) aren't read: the app lays them over these words as soon as it starts.
- * Who calls it: functions/discover/index.ts and functions/forums/[[path]].ts on Cloudflare Pages,
+ * Who calls it: functions/discover/index.ts, functions/forums/[[path]].ts and functions/contact.ts
+ * on Cloudflare Pages,
  * and server/pages-functions-plugin.ts locally.
  * What it calls: nothing outside the page; it reuses the tag writers in server/website-head.ts and
  * server/link-preview.ts. It needs no database, so it can't fail on one.
@@ -23,7 +25,8 @@
  */
 import romanianDiscovery from '../src/locales/ro/discovery.json';
 import romanianForums from '../src/locales/ro/forums.json';
-import { searchTitleExtras } from '../src/lib/searchTitle';
+import romanianContact from '../src/locales/ro/contact.json';
+import { searchTitleExtras } from '../src/lib/searchTitleWords';
 import { injectIntoHead, injectIntoRoot, siteNameOf } from './link-preview.ts';
 import {
   documentTitleOf,
@@ -34,13 +37,14 @@ import {
   type WebsiteHead,
 } from './website-head.ts';
 
-/** The app pages this file writes a head for. */
-export type AppPage = 'discover' | 'forums';
+/** The app pages this file writes a head for (contact since SEO-FIX-5). */
+export type AppPage = 'discover' | 'forums' | 'contact';
 
 /** Each page's own address: the canonical link always points here, never at a copy with a query. */
 const appPagePaths: Record<AppPage, string> = {
   discover: '/discover',
   forums: '/forums',
+  contact: '/contact',
 };
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
@@ -61,6 +65,7 @@ export function parseAppPageAddress(pathname: string): AppPage | null {
   const trimmed = pathname.replace(/\/+$/, '');
   if (trimmed === appPagePaths.discover) return 'discover';
   if (trimmed === appPagePaths.forums) return 'forums';
+  if (trimmed === appPagePaths.contact) return 'contact';
   return null;
 }
 
@@ -79,15 +84,8 @@ export function appPageHead(page: AppPage): WebsiteHead {
   // Step 1: the words the page's own screen shows. Read's tab title is its name ("Citește");
   // since NEWLOOK-4 (board A04) its heading is "Povești, poezii, piese și eseuri." and its lead
   // line the introduction, here without the classics count, which only the live page knows.
-  const words =
-    page === 'discover'
-      ? {
-          title: romanianDiscovery.discover.title,
-          heading: romanianDiscovery.discover.heading,
-          intro: romanianDiscovery.discover.introNoClassics,
-        }
-      : { title: romanianForums.title, heading: romanianForums.title, intro: romanianForums.intro };
-  // Step 2: the head. Both pages are always listed: there is no switch that hides them.
+  const words = appPageWords(page);
+  // Step 2: the head. The pages are always listed: there is no switch that hides them.
   return {
     title: words.title,
     tabTitle: words.title,
@@ -95,7 +93,42 @@ export function appPageHead(page: AppPage): WebsiteHead {
     language: 'ro',
     isHidden: false,
     homeExtras: null,
-    visible: { heading: words.heading, paragraphs: [words.intro] },
+    visible: { heading: words.heading, paragraphs: [words.intro, ...words.more] },
+  };
+}
+
+/**
+ * The words one app page's own screen shows, from the Romanian locale files.
+ *
+ * @param page - the app page
+ * @returns its title, heading, introduction and any more paragraphs the screen shows
+ */
+function appPageWords(page: AppPage): {
+  title: string;
+  heading: string;
+  intro: string;
+  more: string[];
+} {
+  if (page === 'discover') {
+    return {
+      title: romanianDiscovery.discover.title,
+      heading: romanianDiscovery.discover.heading,
+      intro: romanianDiscovery.discover.introNoClassics,
+      more: [],
+    };
+  }
+  if (page === 'forums') {
+    const { title, intro } = romanianForums;
+    return { title, heading: title, intro, more: [] };
+  }
+  // SEO-FIX-5: the contact page's name, its two-line heading as one and
+  // its two notes (reporting and how long a reply takes), as ContactPage shows them.
+  const notes = romanianContact.notes;
+  return {
+    title: romanianContact.pageName,
+    heading: `${romanianContact.titleLine1} ${romanianContact.titleLine2}`,
+    intro: romanianContact.lead,
+    more: [`${notes.reportTitle} ${notes.reportText}`, `${notes.timeTitle}. ${notes.timeText}`],
   };
 }
 

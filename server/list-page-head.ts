@@ -1,0 +1,357 @@
+/**
+ * Search and share words for category and tag pages: "/discover/c/<slug>" ("Poezie") and
+ * "/discover/t/<tag>" ("#fantezie") (bundle SEO-FIX-5).
+ *
+ * Why it exists: Bing Webmaster Tools (14 Dec 2026) flagged titles under 50 characters and pages
+ * with too few words. These pages went out as the bare app page: the product's name as the title
+ * and no words before the app starts. Robert asked (14 Dec 2026, thread "SEO · Fix short titles
+ * and thin homepage") for their words to be made automatically, so every new category or tag gets
+ * them the moment it exists, with nobody writing them by hand.
+ * What it writes, all from one template and the database:
+ * - the title: the page's name, words for its kind and the site's name, about 50 to 60
+ *   characters (src/lib/searchTitle.ts, SEO-FIX-4): "Poezie · De citit gratuit, capitol cu
+ *   capitol · ghemotoc";
+ * - the description: staff's line under the title when there is one (BOOKS-A06, BOOKS-A09),
+ *   otherwise a sentence from src/locales/<language>/searchPages.json (listPages), with the newest titles;
+ * - the canonical link, to the category's slug or the tag as first written;
+ * - noindex while search engines may list too few stories on it: a category with none, a tag
+ *   with fewer than tag_page_story_minimum() (5) (story_list_search_head(), migration
+ *   …_seo_fix_5_list_pages_in_search.sql). A thin tag page still opens for people;
+ * - in the first HTML: the heading, the description and links to the newest 12 listed stories,
+ *   so crawlers that never run JavaScript (Bing's, most AI crawlers) read real words and links.
+ * Language: Romanian, as app-page-head.ts does: the interface opens in Romanian for everyone
+ * (CLAUDE.md, decided 17 Oct 2026) and these addresses carry no language of their own.
+ * Who calls it: functions/discover/c/[slug].ts and functions/discover/t/[tag].ts on Cloudflare
+ * Pages, and server/pages-functions-plugin.ts locally.
+ * What it calls: the Supabase REST endpoint /rest/v1/rpc/story_list_search_head with the public
+ * anon key, and the shared tag writers in server/website-head.ts and server/link-preview.ts.
+ * If the database can't be reached the page still goes out, unchanged: it always loads.
+ * Never logged: the request or the visitor (CLAUDE.md rule 12).
+ */
+import romanianSearchPages from '../src/locales/ro/searchPages.json';
+import romanianWriting from '../src/locales/ro/writing.json';
+import { searchTitleExtras } from '../src/lib/searchTitleWords';
+import {
+  escapeHtml,
+  injectIntoHead,
+  injectIntoRoot,
+  siteNameOf,
+  type DatabaseSettings,
+} from './link-preview.ts';
+import {
+  documentTitleOf,
+  visibleWordsHtml,
+  websiteHeadTags,
+  withLanguage,
+  withMarkedTitle,
+  type WebsiteHead,
+} from './website-head.ts';
+
+/** The two kinds of list page with a head of their own. */
+export type ListPageKind = 'category' | 'tag';
+
+/** A list page's address: its kind and its key as the address spells it (decoded). */
+export interface ListPageAddress {
+  kind: ListPageKind;
+  key: string;
+}
+
+/** One story the first HTML links to. */
+export interface ListPageStory {
+  title: string;
+  slug: string;
+}
+
+/** What the database says a list page may show. */
+export interface ListPageHead {
+  kind: ListPageKind;
+  /** The category's slug, or the tag as first written: the page's canonical key. */
+  key: string;
+  /** The tag as written; null for a category (its name is interface text). */
+  name: string | null;
+  /** How many stories on it search engines may list. */
+  storyCount: number;
+  /** Staff's line under the title, or null. */
+  line: string | null;
+  /** True when the page may be listed (enough listed stories). */
+  isListed: boolean;
+  /** The newest listed stories, at most 12. */
+  stories: ListPageStory[];
+}
+
+/** What the handler needs from its host (Cloudflare or the local plugin). */
+export interface ListPageHeadHost {
+  /** The app's index.html as the host would serve it. */
+  fetchIndexHtml: () => Promise<Response>;
+  /** The head for a list, or null when there is no such category or tag. */
+  findHead: (address: ListPageAddress) => Promise<ListPageHead | null>;
+}
+
+/** The longest description search results show in full (about 155 characters). */
+const DESCRIPTION_LIMIT = 155;
+
+/** A category slug as the database keeps them: lower-case letters, digits and "_". */
+const categorySlugPattern = /^[a-z0-9_]{1,60}$/;
+
+/** A tag as an address may carry it: 1 to 40 characters with no slash, quote or angle bracket. */
+const tagPattern = /^[^/<>"]{1,40}$/u;
+
+/**
+ * Reads a category or tag address from a path.
+ *
+ * @param pathname - the request's path, for example "/discover/c/poetry" or
+ *   "/discover/t/set%20in%20Romania"
+ * @returns the kind and the key (a tag decoded, "set in Romania"), or null for any other path
+ */
+export function parseListPageAddress(pathname: string): ListPageAddress | null {
+  const match = /^\/discover\/([ct])\/([^/]+)\/?$/.exec(pathname);
+  if (match === null) return null;
+  // Step 1: the key as written in the address, decoded ("%20" is a space).
+  let key: string;
+  try {
+    key = decodeURIComponent(match[2] ?? '').trim();
+  } catch {
+    return null;
+  }
+  // Step 2: only keys that could name a category or a tag; the database decides whether one does.
+  if (match[1] === 'c') return categorySlugPattern.test(key) ? { kind: 'category', key } : null;
+  return tagPattern.test(key) ? { kind: 'tag', key } : null;
+}
+
+/** The shape story_list_search_head() answers with. */
+interface ListHeadRow {
+  kind?: string;
+  key?: string;
+  name?: string | null;
+  story_count?: number;
+  line?: string | null;
+  is_listed?: boolean;
+  stories?: { title?: string; slug?: string }[];
+}
+
+/**
+ * Asks the database what a category or tag page may say.
+ *
+ * @param settings - the Supabase address and public anon key
+ * @param address - the page's kind and key
+ * @returns the head, or null when there is no such category or tag
+ * Errors: throws when the database answers with an error or can't be reached.
+ */
+export async function fetchListPageHead(
+  settings: DatabaseSettings,
+  address: ListPageAddress,
+): Promise<ListPageHead | null> {
+  // Step 1: the public read, as a visitor (the anon key).
+  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/story_list_search_head`, {
+    method: 'POST',
+    headers: {
+      apikey: settings.anonKey,
+      Authorization: `Bearer ${settings.anonKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ list_kind: address.kind, list_key: address.key }),
+  });
+  if (!response.ok) throw new Error(`story_list_search_head answered ${response.status}`);
+  // Step 2: no such list has no head.
+  const row = (await response.json()) as ListHeadRow | null;
+  if (row === null || typeof row.key !== 'string' || row.key === '') return null;
+  return listPageHeadFrom(row, address.kind);
+}
+
+/**
+ * Turns the database's answer into a head, keeping only well-formed stories.
+ *
+ * @param row - the answer
+ * @param kind - the page's kind
+ * @returns the head
+ */
+function listPageHeadFrom(row: ListHeadRow, kind: ListPageKind): ListPageHead {
+  const stories = (row.stories ?? []).flatMap((story) =>
+    typeof story.title === 'string' && typeof story.slug === 'string'
+      ? [{ title: story.title, slug: story.slug }]
+      : [],
+  );
+  return {
+    kind,
+    key: row.key ?? '',
+    name: typeof row.name === 'string' ? row.name : null,
+    storyCount: typeof row.story_count === 'number' ? row.story_count : 0,
+    line: typeof row.line === 'string' && row.line.trim() !== '' ? row.line.trim() : null,
+    isListed: row.is_listed === true,
+    stories,
+  };
+}
+
+/**
+ * The page's name as its screen shows it: the category's Romanian name from the writing locale
+ * file (its slug, spaced, for a category added before its name was), or "#" and the tag.
+ *
+ * @param head - the list's head
+ * @returns the name
+ */
+export function listPageName(head: ListPageHead): string {
+  if (head.kind === 'tag') return `#${head.name ?? head.key}`;
+  const names: Record<string, string> = romanianWriting.categories;
+  return names[head.key] ?? head.key.replaceAll('_', ' ');
+}
+
+/**
+ * The description: staff's line when there is one, otherwise the template sentence, with as many
+ * of the newest titles as fit in about 155 characters.
+ *
+ * @param head - the list's head
+ * @param siteName - the site's name
+ * @returns the description
+ */
+export function listPageDescription(head: ListPageHead, siteName: string): string {
+  if (head.line !== null) return head.line;
+  // Step 1: the sentence for the page's kind, with its name and the site's name.
+  const words = romanianSearchPages.listPages;
+  const name = head.kind === 'tag' ? (head.name ?? head.key) : listPageName(head);
+  const sentence = words[head.kind]
+    .replaceAll('{{name}}', name)
+    .replaceAll('{{productName}}', siteName);
+  // Step 2: the newest titles, one at a time while the whole still fits.
+  let titles: string[] = [];
+  for (const story of head.stories) {
+    const tried = [...titles, story.title];
+    const longer = `${sentence} ${words.newest.replace('{{titles}}', tried.join(', '))}`;
+    if (longer.length > DESCRIPTION_LIMIT) break;
+    titles = tried;
+  }
+  if (titles.length === 0) return sentence;
+  return `${sentence} ${words.newest.replace('{{titles}}', titles.join(', '))}`;
+}
+
+/**
+ * The website head for a list page: titles, description, language and visible words.
+ *
+ * @param head - the list's head
+ * @param siteName - the site's name
+ * @returns the head the shared tag writers take
+ */
+export function listWebsiteHead(head: ListPageHead, siteName: string): WebsiteHead {
+  const name = listPageName(head);
+  const description = listPageDescription(head, siteName);
+  return {
+    title: name,
+    tabTitle: name,
+    description,
+    language: 'ro',
+    // A thin page (too few listed stories) says noindex; people can still open it.
+    isHidden: !head.isListed,
+    homeExtras: null,
+    visible: { heading: name, paragraphs: [description] },
+  };
+}
+
+/**
+ * The first HTML's words: the heading and description, then links to the newest listed stories.
+ * Only for a page search engines may list, so a thin tag page adds nothing.
+ *
+ * @param head - the list's head
+ * @param website - its website head
+ * @param siteName - the site's name
+ * @returns the HTML, or an empty text
+ */
+export function visibleListWords(
+  head: ListPageHead,
+  website: WebsiteHead,
+  siteName: string,
+): string {
+  if (!head.isListed) return '';
+  const words = visibleWordsHtml(website.visible, siteName);
+  if (head.stories.length === 0) return words;
+  // Each story is a link to its book page, so crawlers find the books from the list.
+  const links = head.stories
+    .map(
+      (story) =>
+        `<li><a href="/s/${encodeURIComponent(story.slug)}">${escapeHtml(story.title)}</a></li>`,
+    )
+    .join('');
+  const heading = `<h2>${escapeHtml(romanianSearchPages.listPages.storiesHeading)}</h2>`;
+  return words.replace('</main>', `${heading}<ul>${links}</ul></main>`);
+}
+
+/**
+ * The page's own address: the category's slug, or the tag as first written, encoded as the app's
+ * links encode it (src/features/discovery/lib/listAddresses.ts).
+ *
+ * @param head - the list's head
+ * @returns the path
+ */
+export function listPagePath(head: ListPageHead): string {
+  const letter = head.kind === 'category' ? 'c' : 't';
+  return `/discover/${letter}/${encodeURIComponent(head.key)}`;
+}
+
+/**
+ * Answers a request for a category or tag page with the app's page and its head.
+ *
+ * @param request - the incoming GET request
+ * @param host - how to read index.html and the head
+ * @returns the page with its tags and words; noindex for an unknown or thin list; unchanged when
+ *   the database can't be reached or for any other address
+ */
+export async function handleListPage(request: Request, host: ListPageHeadHost): Promise<Response> {
+  // Step 1: the page itself; anything but a list address goes out as it is.
+  const page = await host.fetchIndexHtml();
+  const url = new URL(request.url);
+  const address = parseListPageAddress(url.pathname);
+  if (address === null || !page.ok) return page;
+  const html = await page.text();
+  const headers = new Headers(page.headers);
+  headers.set('Content-Type', 'text/html; charset=utf-8');
+  // The page's text changes, so the static file's length and version tag no longer apply.
+  headers.delete('Content-Length');
+  headers.delete('ETag');
+  // Step 2: the head; when the database can't be reached, the page still loads, unchanged.
+  let head: ListPageHead | null;
+  try {
+    head = await host.findHead(address);
+  } catch {
+    console.warn(
+      'List page head: the database could not be reached; the page went out without tags.',
+    );
+    return new Response(html, { status: page.status, headers });
+  }
+  // Step 3: no such category or tag: nothing to list.
+  if (head === null) {
+    headers.set('X-Robots-Tag', 'noindex');
+    return new Response(injectIntoHead(html, null, '<meta name="robots" content="noindex">'), {
+      status: page.status,
+      headers,
+    });
+  }
+  // Step 4: the tags, the title and the words.
+  return listPageResponse(html, head, { origin: url.origin, status: page.status, headers });
+}
+
+/**
+ * Writes a list page's head and words into index.html.
+ *
+ * @param html - the app's index.html
+ * @param head - the list's head
+ * @param page - the site's origin, the answer's status and its headers
+ * @returns the answer
+ */
+function listPageResponse(
+  html: string,
+  head: ListPageHead,
+  page: { origin: string; status: number; headers: Headers },
+): Response {
+  const siteName = siteNameOf(html);
+  const website = listWebsiteHead(head, siteName);
+  if (website.isHidden) page.headers.set('X-Robots-Tag', 'noindex');
+  const tags = websiteHeadTags(website, {
+    url: `${page.origin}${listPagePath(head)}`,
+    siteName,
+    origin: page.origin,
+  });
+  // "Poezie · De citit gratuit, capitol cu capitol · ghemotoc" (SEO-FIX-4's 50 to 60 rule).
+  const title = documentTitleOf(website, siteName, searchTitleExtras(head.kind, website.language));
+  const titled = withMarkedTitle(withLanguage(html, website.language), title, siteName);
+  const changed = injectIntoHead(titled, null, tags);
+  const withWords = injectIntoRoot(changed, visibleListWords(head, website, siteName));
+  return new Response(withWords, { status: page.status, headers: page.headers });
+}

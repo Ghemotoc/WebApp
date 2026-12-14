@@ -7,6 +7,14 @@
     "guide": "Ghiduri de scris",
     "guide_author": "Autor de ghiduri de scris",
     "discover": "Povești, poezii și clasici gratuite",
-    "forums": "Forumuri pentru scriitori și cititori"
+    "forums": "Forumuri pentru scriitori și cititori",
+    "category": "De citit gratuit, capitol cu capitol",
+    "tag": "Povești și poezii de citit gratuit",
+    "legal": "Reguli, drepturi și date",
+    "contact": "Întrebări despre cont și date",
+    "profile": "Povești, poezii și liste de lectură"
+  },
+  "titleExtrasShort": {
+    "category": "Gratuit, capitol cu capitol"
   }
 }

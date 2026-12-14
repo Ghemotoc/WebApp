@@ -27,9 +27,10 @@ import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
-import { brand } from '@/config/brand';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
+import type { SearchTitleKind } from '@/lib/searchTitleWords';
+import { useSearchTitle } from '@/lib/useSearchTitle';
 
 import { everyLanguage, type ListRequest, type SortOrder } from '../api/storyLists';
 import { useWithPopularIn } from '../hooks/usePopularIn';
@@ -323,6 +324,18 @@ function ListColumns({ kind, children }: { kind: ListRequest['kind']; children: 
 }
 
 /**
+ * The kind of search title a list gets (SEO-FIX-5): a category or tag page gets words for its
+ * kind; every other list keeps its name and the site's name.
+ *
+ * @param kind - the list
+ * @returns 'category', 'tag' or null
+ */
+function searchTitleKindOf(kind: ListRequest['kind']): SearchTitleKind | null {
+  if (kind === 'category' || kind === 'tag') return kind;
+  return null;
+}
+
+/**
  * The page for one list, once the address names a real one.
  *
  * @param kind - the list
@@ -341,6 +354,9 @@ function KnownListPage({ kind, listKey }: { kind: ListRequest['kind']; listKey: 
   const request = withCountry ?? { ...addressRequest, sortOrder };
   const list = useStoryList(request, withCountry !== null);
   const heading = useListTitle(request, list.stories);
+  // SEO-FIX-5: a category or tag page's title gets words for its kind, 50 to 60 characters
+  // ("Poezie · De citit gratuit, capitol cu capitol · ghemotoc"), as the server writes it.
+  const searchTitle = useSearchTitle(heading.title, searchTitleKindOf(kind));
   // Step 2: a filter change rewrites the address in place (no new history entry per click).
   // A new sort is kept for the next list in this tab (S1-E5-02, fourth criterion).
   function changeRequest(next: ListRequest) {
@@ -353,9 +369,7 @@ function KnownListPage({ kind, listKey }: { kind: ListRequest['kind']; listKey: 
   const needsLogIn = isPersonal && isKnown && userId === null;
   return (
     <>
-      <title>
-        {t('seeAll.documentTitle', { title: heading.title, productName: brand.productName })}
-      </title>
+      <title>{searchTitle}</title>
       <ListColumns kind={kind}>
         <StoryListHeader
           request={request}

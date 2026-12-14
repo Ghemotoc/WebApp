@@ -6,7 +6,7 @@
  * Who shows it: the public screens (Help, guides, landing pages, the chapter reader). What it
  * calls: useSearchTitle. React puts the <title> into the page's <head>.
  */
-import type { SearchTitleKind } from '@/lib/searchTitle';
+import type { SearchTitleKind } from '@/lib/searchTitleWords';
 import { useSearchTitle } from '@/lib/useSearchTitle';
 
 /** What the title is made of. */

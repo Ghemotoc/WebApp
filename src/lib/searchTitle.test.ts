@@ -4,7 +4,8 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { fitSearchTitle, searchTitleExtras, searchTitleLength } from './searchTitle';
+import { fitSearchTitle, searchTitleLength } from './searchTitle';
+import { searchTitleExtras } from './searchTitleWords';
 
 describe('fitSearchTitle', () => {
   it('adds the kind of page and the site name to a short title', () => {
@@ -66,5 +67,17 @@ describe('searchTitleExtras', () => {
       expect(title.length).toBeGreaterThanOrEqual(searchTitleLength.shortest);
       expect(title.length).toBeLessThanOrEqual(searchTitleLength.longest);
     }
+  });
+});
+
+describe('the short form for categories (SEO-FIX-5)', () => {
+  it('uses the full words when they fit and the short form for a long name', () => {
+    const extras = searchTitleExtras('category', 'ro');
+    expect(fitSearchTitle('Poezie', extras, 'ghemotoc')).toBe(
+      'Poezie · De citit gratuit, capitol cu capitol · ghemotoc',
+    );
+    expect(fitSearchTitle('Non-ficțiune', extras, 'ghemotoc')).toBe(
+      'Non-ficțiune · Gratuit, capitol cu capitol · ghemotoc',
+    );
   });
 });

@@ -9,7 +9,8 @@ import { useTranslation } from 'react-i18next';
 
 import { brand } from '@/config/brand';
 
-import { fitSearchTitle, searchTitleExtras, type SearchTitleKind } from './searchTitle';
+import { fitSearchTitle } from './searchTitle';
+import { searchTitleExtras, type SearchTitleKind } from './searchTitleWords';
 
 /**
  * Builds a screen's search title in the language the visitor reads the interface in.
