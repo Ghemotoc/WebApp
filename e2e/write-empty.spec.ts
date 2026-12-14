@@ -87,7 +87,7 @@ test.describe('Write with no story yet (board D04)', () => {
       'href',
       '/class',
     );
-    await expect(main.getByText('The first story starts with one chapter')).toBeVisible();
+    await expect(main.getByText('Every story starts with one chapter')).toBeVisible();
     // The side column's three steps.
     const steps = main.getByRole('complementary', { name: 'What happens next' });
     await expect(steps.getByRole('listitem')).toHaveCount(3);

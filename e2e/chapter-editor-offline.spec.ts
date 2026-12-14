@@ -117,7 +117,7 @@ test.describe('the chapter editor offline, in a conflict and on paste (S1-E3-02b
       route.fulfill({ status: 500, body: '{"message":"broken on purpose"}' }),
     );
     await typeAndLeave(page, ' Din nou.');
-    await expect(saveStatus(page)).toHaveText(/^Not saved yet\. Trying again/);
+    await expect(saveStatus(page)).toHaveText(/^Not saved yet\. Retrying/);
     // The editor's bar says it (board D05 keeps the save words in the bar only, NEWLOOK-7b).
     await expect(page.locator('[data-save-word="failed"]').filter({ visible: true })).toHaveText([
       'Not saved yet. Trying again',

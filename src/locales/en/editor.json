@@ -45,8 +45,8 @@
   "wordCount_one": "{{count}} word",
   "wordCount_few": "{{count}} words",
   "wordCount_other": "{{count}} words",
-  "pasteNote": "Pasting from Word or Google Docs keeps headings, bold, italic, quotes, lists, scene breaks and links. Other formatting is removed.",
-  "rights": "Your work stays yours. You can publish it anywhere, any time.",
+  "pasteNote": "Paste from Word or Google Docs: headings, bold, italic, quotes, lists, scene breaks and links stay.",
+  "rights": "The work stays yours. Publish it anywhere, any time.",
   "rightsLink": "How rights work here",
   "saving": {
     "idle": "Nothing to save yet.",
@@ -54,17 +54,17 @@
     "saving": "Saving…",
     "savedJustNow": "Saved now.",
     "savedAt": "Saved at {{time}}.",
-    "conflict": "This chapter was changed on another device. Saving has stopped so nothing is overwritten. Choose which version to keep.",
-    "failed": "Not saved yet. Trying again in 10 seconds; the text stays on this device.",
+    "conflict": "Changed on another device. Saving paused so nothing is lost. Choose a version to keep.",
+    "failed": "Not saved yet. Retrying in 10 seconds; the text stays on this device.",
     "notActive": "This account can’t save chapters yet.",
-    "offline": "Saved on this device. It saves online when the connection is back.",
+    "offline": "Saved on this device. Syncs when back online.",
     "retry": "Retry"
   },
   "link": {
     "heading": "Add a link",
     "urlLabel": "Web address",
     "urlHint": "Starts with http://, https:// or mailto:.",
-    "invalid": "Enter a full address that starts with http://, https:// or mailto:.",
+    "invalid": "Enter a full address starting with http://, https:// or mailto:.",
     "add": "Add link",
     "remove": "Remove link",
     "cancel": "Cancel"
@@ -76,8 +76,8 @@
     "later": "Later",
     "date": "Day",
     "time": "Time, your local time",
-    "zoneNote": "It goes live within 5 minutes of this time.",
-    "skippedHourNote": "That time does not exist on that day because the clocks go forward. It will run at {{time}}.",
+    "zoneNote": "Goes live within 5 minutes of this time.",
+    "skippedHourNote": "The clocks skip that hour, so it runs at {{time}}.",
     "preview": "Preview",
     "publishButton": "Publish chapter",
     "scheduleButton": "Schedule chapter",
@@ -87,32 +87,32 @@
     "cancelSchedule": "Cancel schedule",
     "published": "Published {{when}}.",
     "updateButton": "Update chapter",
-    "updateNote": "Your changes save as a draft. Readers see them after you press Update chapter.",
+    "updateNote": "Changes save as a draft. Readers see them after Update chapter.",
     "unpublish": "Unpublish chapter",
-    "unpublishNotePublished": "Readers can’t open this chapter any more. Its comments are hidden but kept.",
-    "unpublishNoteDraft": "Available once the chapter is published. Readers then can’t open it. Its comments are hidden but kept.",
+    "unpublishNotePublished": "Readers can’t open it any more. Comments are hidden, not deleted.",
+    "unpublishNoteDraft": "Available once published. Then readers can’t open it, and comments are hidden, not deleted.",
     "working": "Working…",
     "problems": {
-      "notSaved": "Your latest changes aren’t saved yet. Wait for “Saved”, then try again.",
+      "notSaved": "Not saved yet. Wait for “Saved”, then try again.",
       "empty": "Write something before you publish.",
-      "badTime": "Pick a date and time in the future, at most a year ahead.",
+      "badTime": "Pick a future time, within a year.",
       "notActive": "This account can’t publish yet.",
       "originalNotPublished": "Publish the original chapter first.",
-      "notLast": "A later chapter is already out or scheduled, so this one can’t be the last.",
+      "notLast": "A later chapter is out or scheduled, so this can’t be the last.",
       "failed": "Couldn’t do that. Try again."
     },
-    "webReadingNote": "Signed-in readers can read this chapter in the browser until the apps exist. Copying is made harder; screenshots still work on the web.",
+    "webReadingNote": "Logged-in readers read it in the browser until the apps arrive. Copying is harder; screenshots still work.",
     "lastSwitch": "This is the last chapter",
-    "lastHint": "Readers see “of {{number}}”, and the story turns Completed when this chapter is out.",
+    "lastHint": "Readers see “of {{number}}”, and the story turns Completed once it’s out.",
     "lastMarked": "This is the last chapter.",
-    "markedBefore": "Chapter {{number}} is marked as the last. Publishing this one takes that mark off.",
+    "markedBefore": "Chapter {{number}} is marked last. Publishing this removes the mark.",
     "tellSwitch": "Tell followers",
-    "tellHint_one": "{{formatted}} follower gets a notification when it goes out.",
-    "tellHint_few": "{{formatted}} followers get a notification when it goes out.",
-    "tellHint_other": "{{formatted}} followers get a notification when it goes out.",
-    "tellHintNone": "No followers yet, so nobody gets a notification.",
-    "staysCompleted": "Readers see “Chapter {{number}} of {{number}}”, and the story stays Completed.",
-    "backToOngoing": "The story goes back to Ongoing, and readers see “Chapter {{number}}”.",
+    "tellHint_one": "{{formatted}} follower gets a notification.",
+    "tellHint_few": "{{formatted}} followers get a notification.",
+    "tellHint_other": "{{formatted}} followers get a notification.",
+    "tellHintNone": "No followers yet, so no notifications.",
+    "staysCompleted": "Readers see “Chapter {{number}} of {{number}}”; the story stays Completed.",
+    "backToOngoing": "The story returns to Ongoing; readers see “Chapter {{number}}”.",
     "saveDraft": "Save draft",
     "lastHintOngoing": "Readers see chapter {{number}} of an ongoing story.",
     "headingNumbered": "Publish chapter {{number}}"
@@ -125,20 +125,20 @@
       "completed": "Completed"
     }
   },
-  "notFound": "We can’t find this chapter on this account.",
+  "notFound": "Chapter not found on this account.",
   "errors": {
-    "titleTooLong": "A chapter title can have at most {{max}} characters.",
-    "bodyTooLong": "A chapter can have at most {{max}} characters. Split it into two chapters.",
-    "htmlNotAllowed": "Something in the text looks like HTML code, which isn’t allowed. Remove it and the chapter will save.",
-    "linkNotAllowed": "Only http, https and mailto links are allowed.",
+    "titleTooLong": "Chapter titles stop at {{max}} characters.",
+    "bodyTooLong": "Chapters stop at {{max}} characters. Split it in two.",
+    "htmlNotAllowed": "Remove the HTML code to save the chapter.",
+    "linkNotAllowed": "Only http, https and mailto links.",
     "saveFailed": "Couldn’t save the chapter.",
     "loadFailed": "Couldn’t load this chapter. Try again.",
     "createFailed": "Couldn’t add a chapter. Try again.",
-    "pictureNeedsAlt": "Every picture needs alt text. Write it under the picture and the chapter will save.",
-    "altTooLong": "Alt text can have at most 300 characters. Shorten it under the picture.",
-    "tooManyPictures": "A chapter can hold at most 30 pictures. Remove some, or split the chapter into two.",
-    "tooManyEmbeds": "A chapter can hold at most 10 music and video cards. Remove some, or split the chapter into two.",
-    "footnoteTooLong": "A footnote can have at most 600 characters. Shorten it in its note."
+    "pictureNeedsAlt": "Add alt text under each picture to save.",
+    "altTooLong": "Alt text stops at 300 characters. Shorten it under the picture.",
+    "tooManyPictures": "Up to 30 pictures a chapter. Remove some or split it.",
+    "tooManyEmbeds": "Up to 10 music and video cards a chapter. Remove some or split it.",
+    "footnoteTooLong": "Footnotes stop at 600 characters."
   },
   "conflict": {
     "keepMine": "Keep this version",
@@ -146,7 +146,7 @@
   },
   "compare": {
     "heading": "Compare versions",
-    "intro": "Pick the version to keep. The other one is replaced.",
+    "intro": "Pick the version to keep. The other is replaced.",
     "thisDevice": "This device",
     "otherDevice": "The other device",
     "savedAt": "Saved {{time}}",
@@ -158,31 +158,31 @@
   },
   "preview": {
     "heading": "Preview",
-    "note": "This is how readers will see the chapter.",
+    "note": "How readers see the chapter.",
     "close": "Close"
   },
   "insert": {
     "button": "Insert a picture, video link or scene break",
     "menuLabel": "Insert",
     "picture": "Picture",
-    "pictureNote": "A drawing, checked before readers see it",
+    "pictureNote": "Checked before readers see it",
     "drawing": "Drawing",
-    "drawingNote": "Draw a sketch. Saved as a picture.",
+    "drawingNote": "Draw a sketch, saved as a picture.",
     "music": "Music",
-    "musicNote": "A link from Spotify or Apple Music.",
+    "musicNote": "A Spotify or Apple Music link.",
     "video": "Video link",
     "videoNote": "YouTube, Vimeo or Loom",
-    "embedFootnote": "Links from approved services only. Nothing loads from them until a reader presses play.",
+    "embedFootnote": "Approved services only. Nothing loads until a reader presses play.",
     "sceneBreak": "Scene break",
     "sceneBreakNote": "A small diamond between scenes"
   },
   "pictureDialog": {
     "heading": "Add a picture",
     "fileLabel": "Picture",
-    "fileHint": "JPEG, PNG or WebP, up to 5 MB. We remove the location and camera data and make it the right size for reading.",
+    "fileHint": "JPEG, PNG or WebP, up to 5 MB. We strip location and camera data and resize it.",
     "altLabel": "Alt text",
-    "altHint": "Describe the picture for readers who use a screen reader.",
-    "checkNote": "Every picture goes through our picture check before readers see it.",
+    "altHint": "Describe the picture for screen reader users.",
+    "checkNote": "Every picture is checked before readers see it.",
     "add": "Add the picture",
     "cancel": "Cancel",
     "uploading": "Uploading and checking the picture…",
@@ -192,15 +192,15 @@
   "picture": {
     "label": "Picture in this chapter",
     "altLabel": "Alt text (required)",
-    "altHint": "Describe the picture for readers who use a screen reader.",
-    "altMissing": "Write alt text so readers who can’t see the picture know what it shows.",
+    "altHint": "Describe the picture for screen reader users.",
+    "altMissing": "Add alt text so readers who can’t see the picture know what it shows.",
     "remove": "Remove picture",
     "replace": "Replace picture",
     "replaceFileLabel": "New picture",
-    "replaceHint": "JPEG, PNG or WebP, up to 5 MB. It goes through the picture check like a new one. The alt text stays; change it if the new picture shows something else.",
+    "replaceHint": "JPEG, PNG or WebP, up to 5 MB, checked like a new one. Update the alt text if the picture changes.",
     "replaceCancel": "Cancel",
     "replaced": "Picture replaced.",
-    "notLoaded": "Couldn’t load this picture. Check your connection; it’s still in your chapter.",
+    "notLoaded": "Couldn’t load this picture. It’s still in the chapter.",
     "state": {
       "checking": "Being checked",
       "waiting_for_person": "Waiting for a person",
@@ -214,27 +214,27 @@
       "removed": "A moderator removed it."
     },
     "note": {
-      "checking": "Readers see this picture once our picture check passes. We removed the location data from the file.",
-      "waiting_for_person": "Our picture check flagged it, so someone on our moderation team will decide. Until then readers see “Picture being checked”.",
-      "visible": "It passed our picture check. We removed the location data from the file.",
-      "removed": "Readers see “[Removed by the moderation team]” in its place. You can remove it from the chapter."
+      "checking": "Readers see it once the check passes. Location data removed.",
+      "waiting_for_person": "Flagged by the check, so a moderator decides. Until then readers see “Picture being checked”.",
+      "visible": "Passed the check. Location data removed.",
+      "removed": "Readers see “[Removed by the moderation team]” instead. Remove it from the chapter if you like."
     }
   },
   "embed": {
     "label": "Music or video card",
     "loading": "Loading the card…",
     "removed": "Removed by the moderation team",
-    "removedNote": "Readers see “[Removed by the moderation team]” here. You can remove the card or leave it.",
-    "notLoaded": "Couldn’t load this card. Check your connection.",
+    "removedNote": "Readers see “[Removed by the moderation team]” here. Remove the card or leave it.",
+    "notLoaded": "Couldn’t load this card. Try again.",
     "eyebrow": {
       "music": "Music · {{service}}",
       "video": "Video · {{service}}"
     },
     "readersSee": {
-      "music": "Readers see this card. The music plays from {{service}}, which may use cookies.",
-      "video": "Readers see this card. The video plays from {{service}}, which may use cookies."
+      "music": "Readers see this card. Music plays from {{service}}, which may use cookies.",
+      "video": "Readers see this card. Video plays from {{service}}, which may use cookies."
     },
-    "nothingLoads": "Nothing loads from {{service}} until the reader presses play.",
+    "nothingLoads": "Nothing loads from {{service}} until play is pressed.",
     "remove": {
       "music": "Remove music",
       "video": "Remove video"
@@ -252,21 +252,21 @@
     },
     "linkLabel": "Link",
     "linkHint": {
-      "music": "Paste a link to a song, album or playlist on Spotify or Apple Music. Videos from YouTube, Vimeo and Loom work too.",
-      "video": "Paste a link to a video on YouTube, Vimeo or Loom. Music from Spotify and Apple Music works too."
+      "music": "Paste a Spotify or Apple Music song, album or playlist. YouTube, Vimeo and Loom videos work too.",
+      "video": "Paste a YouTube, Vimeo or Loom video. Spotify and Apple Music work too."
     },
-    "privacyNote": "Readers see a card with the title. Nothing loads from the other service until a reader presses play.",
+    "privacyNote": "Readers see a card with the title. Nothing loads until play is pressed.",
     "missingLink": "Paste a link.",
     "adding": "Finding it…",
     "add": "Add",
     "cancel": "Cancel",
     "failed": {
-      "not_allowed": "That link isn’t from Spotify, Apple Music, YouTube, Vimeo or Loom, or it doesn’t point to one song or video.",
-      "not_found": "The service says there’s no song or video at that link, or it’s private. Check the link.",
-      "switched_off": "Music and video cards are switched off right now.",
-      "account": "Your account can’t add music or videos right now.",
-      "chapter_not_found": "Couldn’t find this chapter. Reload the page and try again.",
-      "too_many": "You’ve added a lot of music and videos in the last hour. Try again in {{minutes}} minutes.",
+      "not_allowed": "Use a link to one song or video on Spotify, Apple Music, YouTube, Vimeo or Loom.",
+      "not_found": "Nothing found at that link, or it’s private. Check the link.",
+      "switched_off": "Music and video cards are off for now.",
+      "account": "This account can’t add music or videos right now.",
+      "chapter_not_found": "Chapter not found. Reload and try again.",
+      "too_many": "Hourly limit reached. Try again in {{minutes}} minutes.",
       "unreachable": "Couldn’t reach the service. Try again.",
       "signed_out": "Log in again, then add the link.",
       "invalid": "That link is too long or empty."
@@ -286,12 +286,12 @@
     "clear": "Clear",
     "sheetRole": "sketch pad",
     "sheetLabel": "Drawing",
-    "sheetHint": "Draw with a mouse, a finger or a pen. With the keyboard, the arrow keys draw a line and Shift with an arrow moves without drawing.",
+    "sheetHint": "Draw with a mouse, finger or pen. Keyboard: arrows draw, Shift with an arrow moves.",
     "lineCount_one": "{{count}} line drawn",
     "lineCount_few": "{{count}} lines drawn",
     "lineCount_other": "{{count}} lines drawn",
-    "altHint": "Describe the drawing for readers who use a screen reader.",
-    "savedNote": "Saved into the chapter as a picture. It goes through our picture check before readers see it.",
+    "altHint": "Describe the drawing for screen reader users.",
+    "savedNote": "Saved as a picture and checked before readers see it.",
     "missingInk": "Draw something first.",
     "uploading": "Saving and checking the drawing…",
     "insert": "Insert drawing",
@@ -307,7 +307,7 @@
     "hints": {
       "prose": "Prose: paragraphs, as in a story.",
       "play": "Play: acts and scenes, character names, lines and stage directions.",
-      "poem": "Poem: Enter starts a new line and a second Enter a new stanza. Spaces at the start of a line stay, and readers see each line as you wrote it."
+      "poem": "Poem: Enter for a new line, twice for a new stanza. Leading spaces stay as written."
     },
     "failed": "Couldn’t change the layout. Try again."
   },
@@ -387,7 +387,7 @@
       "heading": "Cast",
       "add": "Add to the cast",
       "intro": "Readers see the cast on the story page.",
-      "empty": "No characters yet. Add them here, or type a name and a colon in the text.",
+      "empty": "No characters yet. Add them here, or type a name and a colon.",
       "newHeading": "New character",
       "changeHeading": "Change {{name}}",
       "name": "Name",
@@ -401,10 +401,10 @@
       "renamed_few": "{{count}} lines in this chapter now say {{name}}.",
       "renamed_other": "{{count}} lines in this chapter now say {{name}}.",
       "problems": {
-        "too_many": "A play has at most 60 characters.",
+        "too_many": "Up to 60 characters a play.",
         "bad_name": "A name has 1 to 40 characters.",
         "bad_note": "A note has at most 80 characters.",
-        "duplicate_name": "This character is already on the list.",
+        "duplicate_name": "Already on the list.",
         "failed": "Couldn’t save the characters. Try again."
       },
       "keysLabel": "Keys",
@@ -443,11 +443,11 @@
     },
     "alignmentFailed": "Couldn’t change the alignment. Try again.",
     "lineNumbers": "Line numbers",
-    "lineNumbersNote": "Readers see them only when this is on",
-    "lineNumbersFailed": "Couldn’t change the line numbers. Try again.",
+    "lineNumbersNote": "Readers see them only when on",
+    "lineNumbersFailed": "Couldn’t change line numbers. Try again.",
     "rating": "Rating",
     "ratingSame": "Same as the book · {{rating}}",
-    "ratingNote": "A poem can be rated the same as the book or higher, never lower.",
+    "ratingNote": "A poem’s rating can match the book’s or go higher, never lower.",
     "ratingFailed": "Couldn’t change the rating. Try again.",
     "lines_one": "{{count}} line",
     "lines_few": "{{count}} lines",
@@ -476,7 +476,7 @@
   },
   "kind": {
     "label": "Kind",
-    "failed": "Couldn’t change the kind of chapter. Try again."
+    "failed": "Couldn’t change the chapter kind. Try again."
   },
   "settingsBox": {
     "heading": "Chapter settings",
@@ -486,9 +486,9 @@
       "on": "On",
       "off": "Off",
       "paused": "Paused",
-      "hint": "For every chapter of this story. Story settings decides who can comment.",
-      "pausedHint": "Paused for now. Story settings changes the pause.",
-      "failed": "The comments setting wasn't saved. Try again."
+      "hint": "Applies to every chapter. Story settings decide who comments.",
+      "pausedHint": "Paused. Change it in story settings.",
+      "failed": "Couldn’t save the comments setting. Try again."
     },
     "rating": "Story rating"
   },
@@ -496,7 +496,7 @@
     "heading_one": "{{count}} reader waiting",
     "heading_few": "{{count}} readers waiting",
     "heading_other": "{{count}} readers waiting",
-    "ping": "They get a ping the moment {{chapter}} goes up."
+    "ping": "They get a ping when {{chapter}} goes up."
   },
   "today": {
     "heading": "Today",
@@ -528,8 +528,8 @@
     },
     "kept": "Kept for 90 days.",
     "loading": "Loading the versions…",
-    "failed": "The versions couldn’t load. Try again in a moment.",
-    "empty": "No earlier versions yet. While you write, a version is kept every 10 minutes.",
+    "failed": "Couldn’t load versions. Try again.",
+    "empty": "No earlier versions yet. One is kept every 10 minutes while writing.",
     "describe": {
       "publishedUntil": "Published · what readers saw until {{day}}",
       "publishedNow": "Published · what readers see now",
@@ -540,20 +540,20 @@
       "publishedLast": "Published · the last text readers saw",
       "editedLast": "Updated · the last text readers saw"
     },
-    "nowBox": "The text as it is now. Pick a version to compare it with.",
+    "nowBox": "The current text. Pick a version to compare.",
     "showOnly": "Show this version only",
     "restore": "Restore this version",
     "copy": "Copy its text",
     "copied": "Copied.",
-    "copyFailed": "Couldn’t copy. Turn on “Show this version only”, then select the text and copy it.",
-    "restoreNote": "Now stays as a version, so nothing is lost. Readers see a restored version only after Publish.",
-    "restoredNotice": "The version from {{moment}} is back in the draft. Readers see it after Publish.",
+    "copyFailed": "Couldn’t copy. Turn on “Show this version only”, then select and copy.",
+    "restoreNote": "The current text stays as a version. Readers see a restored one only after Publish.",
+    "restoredNotice": "The {{moment}} version is back in the draft. Readers see it after Publish.",
     "problems": {
-      "conflict": "This chapter changed on another device. Go back to writing to see it, then try again.",
+      "conflict": "Changed on another device. Go back to writing to see it, then try again.",
       "notActive": "This account can’t save chapters yet.",
-      "notFound": "This version is gone. Versions are kept for 90 days.",
-      "notSaved": "The latest words aren’t saved yet. Try again once the draft says Saved.",
-      "failed": "The version couldn’t be restored. Try again in a moment."
+      "notFound": "Version gone. Versions are kept 90 days.",
+      "notSaved": "Not saved yet. Try again once the draft says Saved.",
+      "failed": "Couldn’t restore the version. Try again."
     },
     "barMeta": "{{heading}} · comparing with {{moment}}",
     "barMetaNow": "{{heading}} · History",
@@ -562,7 +562,7 @@
     "removed": "Removed",
     "comparing": "Comparing {{moment}} with Now",
     "textLoading": "Loading the version…",
-    "textFailed": "This version couldn’t load. Try again in a moment.",
+    "textFailed": "Couldn’t load this version. Try again.",
     "paperLabel": "Chapter text compared"
   }
 }

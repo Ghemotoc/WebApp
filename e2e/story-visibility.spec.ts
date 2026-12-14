@@ -67,7 +67,7 @@ async function chooseWhoCanRead(browser: Browser, choice: 'Unlisted' | 'Private'
     .getByRole('combobox', { name: 'Who can read it' })
     .selectOption(choice === 'Unlisted' ? 'unlisted' : 'private');
   await page.getByRole('button', { name: 'Save changes' }).click();
-  // Exact: the preview's "Changes show here before they are saved." would match at once (D07).
+  // Exact: the preview's "Changes preview here before saving." would match at once (D07).
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.context().close();
 }

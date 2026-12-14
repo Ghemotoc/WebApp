@@ -76,17 +76,15 @@ test.describe('ratings and labels (S1-E3-06)', () => {
     await page.getByRole('radio', { name: '13+', exact: true }).click();
     await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
     await page.getByRole('button', { name: 'Create and write chapter one' }).click();
-    await expect(
-      page.getByText('A story about abuse or coercion must be rated 16+ or 18+.'),
-    ).toBeVisible();
+    await expect(page.getByText('Stories about abuse or coercion need 16+ or 18+.')).toBeVisible();
     await page.getByRole('radio', { name: '16+', exact: true }).click();
     await expect(page.getByText('Hidden from anyone under 16', { exact: false })).toBeVisible();
     await page.getByRole('button', { name: 'Create and write chapter one' }).click();
     await expect(
-      page.getByText('Add a content note for a story about abuse or coercion.'),
+      page.getByText('Stories about abuse or coercion need a content note.'),
     ).toBeVisible();
     // 16+ also asks why (SPONSORS-f).
-    await expect(page.getByText('Tick at least one reason why it is 16+ or 18+.')).toBeVisible();
+    await expect(page.getByText('Tick at least one reason for 16+ or 18+.')).toBeVisible();
     await page.getByRole('checkbox', { name: 'Dark themes' }).check();
     await page
       .getByRole('textbox', { name: 'Content note' })

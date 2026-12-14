@@ -135,7 +135,7 @@ test.describe('design a cover in Canva (S1-E3-12)', () => {
     await expect(tab.getByRole('heading', { level: 1, name: 'The cover is saved' })).toBeVisible();
     await expect(tab.getByText('Waiting for a check')).toBeVisible();
     // The seed story is All ages, so the cover waits for a moderator (ADMIN-2e1b).
-    await expect(tab.getByText(/up to two days when a person/)).toBeVisible();
+    await expect(tab.getByText(/up to two days if a moderator/)).toBeVisible();
     expect(
       runSql(
         `select cover_kind || ' ' || (cover_tall_path like '${storyId}/%')::text from public.stories where id = '${storyId}'`,

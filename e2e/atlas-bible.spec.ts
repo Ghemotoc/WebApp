@@ -207,9 +207,7 @@ test.describe('Story Atlas story world, once the bible (S1-E17-17 and S1-E17-18)
   test('only an empty section can be deleted, and each delete asks twice', async ({ browser }) => {
     const page = await openAs(browser, 'adult_writer', bibleAddress);
     await page.getByRole('button', { name: 'Delete Creatures' }).click();
-    await expect(
-      page.getByText('Delete the section “Creatures”? This can’t be undone.'),
-    ).toBeFocused();
+    await expect(page.getByText('Delete “Creatures”? No undo.')).toBeFocused();
     await page.getByRole('button', { name: 'Yes, delete' }).click();
     await expect(
       page.getByText('Move or delete its entries first', { exact: false }),
