@@ -1,10 +1,12 @@
 /** Tests for one page as Staff › Website › Search and sharing shows it (S1-E11-39). */
 import { describe, expect, it } from 'vitest';
 
+import { brand } from '@/config/brand';
+
 import { searchPageReportOf } from './searchPageReport';
 
 describe('a page on the Search and sharing screen', () => {
-  it('shows the home page with the site’s share picture and its name alone as the result title', () => {
+  it('shows the home page with the site’s share picture and its headline as the result title', () => {
     const report = searchPageReportOf({
       page_kind: 'home_page',
       market_code: 'RO',
@@ -13,7 +15,8 @@ describe('a page on the Search and sharing screen', () => {
       content: { headlineFirst: 'Scrie.', headlineSecond: 'Citește.', lede: '' },
     });
     expect(report?.sharePicture).toBe('/link-previews/share.png');
-    expect(report?.resultTitle).toEqual({ lead: '', withSiteName: true });
+    // SEO-FIX-4: the headline, never the site's name alone.
+    expect(report?.resultTitle).toBe(`Scrie. Citește. · ${brand.productName}`);
     expect(report?.warnings).toEqual(['title_short', 'no_description']);
   });
 
@@ -29,10 +32,7 @@ describe('a page on the Search and sharing screen', () => {
         search: { title: 'How to report a story or a comment' },
       },
     });
-    expect(report?.resultTitle).toEqual({
-      lead: 'How to report a story or a comment',
-      withSiteName: true,
-    });
+    expect(report?.resultTitle).toBe(`How to report a story or a comment · ${brand.productName}`);
     // The page still shows its own title as its one main heading.
     expect(report?.warnings).not.toContain('main_heading_count');
   });
@@ -56,7 +56,7 @@ describe('a page on the Search and sharing screen', () => {
       },
     });
     expect(report?.sharePicture).toBe('/link-previews/sage.png');
-    expect(report?.resultTitle.withSiteName).toBe(false);
+    expect(report?.resultTitle).toBe(`Concursul de toamnă · ${brand.productName}`);
     expect(report?.warnings).toContain('picture_without_alt');
   });
 

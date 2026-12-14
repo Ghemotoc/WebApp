@@ -21038,6 +21038,7 @@ export type Database = {
         Args: { list_kind: string; target_story_id: string };
         Returns: Json;
       };
+      story_list_search_head: { Args: { list_key: string; list_kind: string }; Returns: Json };
       story_listing_allows: {
         Args: {
           list_kind: string;
@@ -21294,6 +21295,7 @@ export type Database = {
         Returns: string;
       };
       tag_name_problems: { Args: { names: Json; target_tag_id: string }; Returns: string[] };
+      tag_page_story_minimum: { Args: Record<PropertyKey, never>; Returns: number };
       take_book_details: {
         Args: { item_id: string; item_kind: string; new_home_id: string };
         Returns: Json;
@@ -21438,6 +21440,7 @@ export type Database = {
       };
       update_story_marketing: { Args: { changes: Json; story_slug: string }; Returns: Json };
       update_story_plan: { Args: { changes: Json; story_slug: string }; Returns: Json };
+      url_path_segment: { Args: { segment: string }; Returns: string };
       use_platform_invite: { Args: { code: string; new_user_id: string }; Returns: undefined };
       use_series_item: {
         Args: { item_id: string; item_kind: string; story_slug: string };

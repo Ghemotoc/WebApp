@@ -16,13 +16,13 @@
  * Who shows it: the router for "/". What it calls: useWebsiteContent for the home page and the
  * questions, the Landing* blocks and the two shelves; the shared footer follows (NIGHT-2).
  */
-import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { lazy, Suspense } from 'react';
 import { Link } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { SearchTitle } from '@/components/ui/SearchTitle';
 import { SplitHeadingWords } from '@/components/ui/SplitHeadingWords';
 import { brand } from '@/config/brand';
 import { useSession } from '@/features/auth/hooks/useSession';
@@ -168,16 +168,17 @@ function HomeSections({ entry }: { entry: ParsedEntry<HomePageContent> }) {
 }
 
 /**
- * The tab's title: the site's name, or the search title staff gave the home page before it
- * (S1-E11-37). server/website-head.ts writes the same text, so the tab and search results agree.
+ * The tab's title: the search title staff gave the home page (S1-E11-37), or its headline, with
+ * the site's name after it (SEO-FIX-4: never the site's name alone, which Bing found too short).
+ * server/website-head.ts writes the same text, so the tab and search results agree.
  *
- * @param searchTitle - the home page's search title, or an empty text
- * @param t - the translation function
- * @returns the text for <title>
+ * @param content - the live home page, or undefined while it loads
+ * @returns the title element
  */
-function homeDocumentTitle(searchTitle: string, t: TFunction): string {
-  const title = searchTitle.trim();
-  return title === '' ? t('home.documentTitle') : t('shell.pageTitle', { title });
+function HomeSearchTitle({ content }: { content: HomePageContent | undefined }) {
+  const searchTitle = content?.search?.title.trim() ?? '';
+  const headline = `${content?.headlineFirst ?? ''} ${content?.headlineSecond ?? ''}`.trim();
+  return <SearchTitle title={withBrand(searchTitle || headline)} />;
 }
 
 /**
@@ -218,7 +219,7 @@ function PublicHomePage() {
   const homePage = entries.find((entry) => entry.entryKey === 'home');
   return (
     <PageContainer className="tmc-rise flex flex-col gap-16 pb-16">
-      <title>{homeDocumentTitle(homePage?.content.search?.title ?? '', t)}</title>
+      <HomeSearchTitle content={homePage?.content} />
       {homePage !== undefined && <HomeSections entry={homePage} />}
       {homePage === undefined && readFailed && (
         <>

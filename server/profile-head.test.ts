@@ -71,7 +71,9 @@ describe('profileHeadTags', () => {
       { url: 'https://example.test/u/lia', siteName: 'Brand' },
     );
     expect(tags).not.toContain('name="description"');
-    expect(tags).toContain('<meta property="og:title" content="Lia Scrie · Brand">');
+    expect(tags).toContain(
+      '<meta property="og:title" content="Lia Scrie · Povești, poezii și liste de lectură · Brand">',
+    );
   });
 
   it('an adult’s open profile with a drawn writer card shows it as a large picture (NEWLOOK-13b)', () => {
@@ -105,7 +107,9 @@ describe('profileHeadTags', () => {
 describe('handleProfilePage', () => {
   it('an adult’s open profile gets its name, bio, canonical link and visible words, all escaped', async () => {
     const { html, robots, response } = await open('/u/lia', adultHead);
-    expect(html).toContain('<title>Lia Scrie · Brand</title>');
+    expect(html).toContain(
+      '<title>Lia Scrie · Povești, poezii și liste de lectură · Brand</title>',
+    );
     expect(html).toContain('<link rel="canonical" href="https://example.test/u/lia">');
     expect(html).toContain(
       '<meta name="description" content="Scriu povești cu &quot;vreme&quot; &amp; ploi.">',

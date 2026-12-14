@@ -20,6 +20,8 @@
  * key, and the shared helpers in server/link-preview.ts.
  * Never logged: the request, the visitor or any profile text (CLAUDE.md rule 12).
  */
+import { fitSearchTitle } from '../src/lib/searchTitle';
+import { searchTitleExtras } from '../src/lib/searchTitleWords';
 import {
   escapeHtml,
   injectIntoHead,
@@ -137,14 +139,16 @@ export async function fetchProfileHead(
 }
 
 /**
- * The page's <title>: the name, then the site's name, with no words to translate.
+ * The page's <title>: the name, the words for a profile when they fit, then the site's name,
+ * about 50 to 60 characters (SEO-FIX-5, src/lib/searchTitle.ts): "lia · Povești, poezii și liste
+ * de lectură · SiteName". Romanian words, as the interface opens in Romanian for everyone.
  *
  * @param head - the profile's head
  * @param siteName - the product's name, from index.html
  * @returns the title
  */
 export function profileTitle(head: ProfileHead, siteName: string): string {
-  return siteName === '' ? head.displayName : `${head.displayName} · ${siteName}`;
+  return fitSearchTitle(head.displayName, searchTitleExtras('profile', 'ro'), siteName);
 }
 
 /**

@@ -29,6 +29,7 @@ import { useParams } from 'react-router';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { SearchTitle } from '@/components/ui/SearchTitle';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { ProfileSignatureCard } from '@/features/forums/components/ProfileSignatureCard';
 import { useProfileSignature } from '@/features/forums/hooks/useForumSignatures';
@@ -119,9 +120,9 @@ export function WriterProfilePage() {
   }
   return (
     <div className="tmc-rise">
-      <title>
-        {t('profile.documentTitle', { name: profile.displayName, handle: profile.handle })}
-      </title>
+      {/* SEO-FIX-5: the name and username, then words for a profile while they fit 60
+          characters, then the site's name (src/lib/searchTitle.ts). */}
+      <SearchTitle title={`${profile.displayName} (@${profile.handle})`} kind="profile" />
       <ProfileBand profile={profile} />
       {!profile.iBlocked && <ProfileOverview profile={profile} />}
     </div>

@@ -1,0 +1,213 @@
+/**
+ * Tests for the category and tag pages' search words (bundle SEO-FIX-5): made from the database,
+ * so a new category or tag gets them by itself, with noindex while a tag has too few stories.
+ */
+import { describe, expect, it } from 'vitest';
+
+import {
+  handleListPage,
+  listPageDescription,
+  listPageName,
+  listPagePath,
+  parseListPageAddress,
+  type ListPageHead,
+} from './list-page-head';
+
+/** A small index.html like the one the build makes, with the product name as its title. */
+const indexHtml =
+  '<!doctype html><html lang="en"><head><title>Brand</title></head><body><div id="root"></div></body></html>';
+
+/** A category with listed stories, as story_list_search_head() would describe it. */
+const poetry: ListPageHead = {
+  kind: 'category',
+  key: 'poetry',
+  name: null,
+  storyCount: 2,
+  line: null,
+  isListed: true,
+  stories: [
+    { title: 'Ploi de mai', slug: 'ploi-de-mai' },
+    { title: 'Luceafărul <1>', slug: 'luceafarul' },
+  ],
+};
+
+/** A tag with fewer stories than the minimum. */
+const thinTag: ListPageHead = {
+  kind: 'tag',
+  key: 'set in Romania',
+  name: 'set in Romania',
+  storyCount: 2,
+  line: null,
+  isListed: false,
+  stories: [{ title: 'Ploi de mai', slug: 'ploi-de-mai' }],
+};
+
+/** A genre with enough listed stories (SEO-FIX-6): its name comes from the database. */
+const familySaga: ListPageHead = {
+  kind: 'genre',
+  key: 'family_saga',
+  name: 'Saga de familie',
+  storyCount: 6,
+  line: null,
+  isListed: true,
+  stories: [{ title: 'Ploi de mai', slug: 'ploi-de-mai' }],
+};
+
+/**
+ * A host that hands out the small index.html and the given head.
+ *
+ * @param head - what the database answers, or 'down' for a database that can't be reached
+ * @returns the host
+ */
+function hostWith(head: ListPageHead | null | 'down') {
+  return {
+    fetchIndexHtml: async () =>
+      new Response(indexHtml, { headers: { 'Content-Type': 'text/html' } }),
+    findHead: async () => {
+      if (head === 'down') throw new Error('offline');
+      return head;
+    },
+  };
+}
+
+/**
+ * The <title> text of a page.
+ *
+ * @param html - the page
+ * @returns the title's text
+ */
+function titleOf(html: string): string {
+  return /<title[^>]*>([^<]*)<\/title>/.exec(html)?.[1] ?? '';
+}
+
+describe('parseListPageAddress', () => {
+  it('reads a category slug and a decoded tag', () => {
+    expect(parseListPageAddress('/discover/c/poetry')).toEqual({ kind: 'category', key: 'poetry' });
+    expect(parseListPageAddress('/discover/t/set%20in%20Romania/')).toEqual({
+      kind: 'tag',
+      key: 'set in Romania',
+    });
+  });
+
+  it('leaves every other address alone', () => {
+    expect(parseListPageAddress('/discover')).toBeNull();
+    expect(parseListPageAddress('/discover/all/popular')).toBeNull();
+    expect(parseListPageAddress('/discover/c/Poe<try')).toBeNull();
+    expect(parseListPageAddress('/discover/t/%E0%A4%A')).toBeNull();
+  });
+});
+
+describe('the words', () => {
+  it('names a category in Romanian and a tag with its "#"', () => {
+    expect(listPageName(poetry)).toBe('Poezie');
+    expect(listPageName(thinTag)).toBe('#set in Romania');
+  });
+
+  it('gives a new category with no name yet its slug, spaced', () => {
+    expect(listPageName({ ...poetry, key: 'short_stories' })).toBe('short stories');
+  });
+
+  it('adds the newest titles to the sentence while it stays within 155 characters', () => {
+    const description = listPageDescription(poetry, 'Brand');
+    expect(description).toContain('Poezie de citit gratuit pe Brand');
+    expect(description).toContain('Ploi de mai, Luceafărul <1>');
+    expect(description.length).toBeLessThanOrEqual(155);
+  });
+
+  it("uses staff's line when there is one", () => {
+    expect(listPageDescription({ ...poetry, line: 'Versuri scurte.' }, 'Brand')).toBe(
+      'Versuri scurte.',
+    );
+  });
+
+  it('points the canonical link at the tag as first written, encoded like the app', () => {
+    expect(listPagePath(thinTag)).toBe('/discover/t/set%20in%20Romania');
+  });
+});
+
+describe('handleListPage', () => {
+  it('gives a category page a 50 to 60 character title, its words and its story links', async () => {
+    const response = await handleListPage(
+      new Request('https://example.test/discover/c/poetry?utm_source=x'),
+      hostWith(poetry),
+    );
+    const html = await response.text();
+    expect(titleOf(html)).toBe('Poezie · De citit gratuit, capitol cu capitol · Brand');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/discover/c/poetry">');
+    expect(html).toContain('<h1>Poezie</h1>');
+    expect(html).toContain('<a href="/s/ploi-de-mai">Ploi de mai</a>');
+    expect(html).toContain('Luceafărul &lt;1&gt;');
+    expect(html).not.toContain('noindex');
+  });
+
+  it('keeps a thin tag page out of search engines and adds no words', async () => {
+    const response = await handleListPage(
+      new Request('https://example.test/discover/t/set%20in%20Romania'),
+      hostWith(thinTag),
+    );
+    const html = await response.text();
+    expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
+    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(html).toContain('<div id="root"></div>');
+  });
+
+  it('says noindex for a category or tag that does not exist', async () => {
+    const response = await handleListPage(
+      new Request('https://example.test/discover/t/nimic'),
+      hostWith(null),
+    );
+    expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
+  });
+
+  it('still sends the page, unchanged, when the database cannot be reached', async () => {
+    const response = await handleListPage(
+      new Request('https://example.test/discover/c/poetry'),
+      hostWith('down'),
+    );
+    expect(await response.text()).toBe(indexHtml);
+  });
+});
+
+describe('genre pages (SEO-FIX-6)', () => {
+  it('reads a genre slug and refuses anything a genre slug cannot be', () => {
+    expect(parseListPageAddress('/discover/g/family_saga')).toEqual({
+      kind: 'genre',
+      key: 'family_saga',
+    });
+    expect(parseListPageAddress('/discover/g/Family-Saga')).toBeNull();
+  });
+
+  it('names the page and writes its sentence from the database, with no hand-written words', () => {
+    expect(listPageName(familySaga)).toBe('Saga de familie');
+    expect(listPageName({ ...familySaga, name: null })).toBe('family saga');
+    expect(listPageDescription(familySaga, 'Brand')).toContain(
+      'Saga de familie: povești de citit gratuit pe Brand',
+    );
+    expect(listPagePath(familySaga)).toBe('/discover/g/family_saga');
+  });
+
+  it('gives a genre page a 50 to 60 character title, its canonical link and story links', async () => {
+    const response = await handleListPage(
+      new Request('https://example.test/discover/g/family_saga'),
+      hostWith(familySaga),
+    );
+    const html = await response.text();
+    const title = titleOf(html);
+    expect(title.startsWith('Saga de familie · ')).toBe(true);
+    expect(title.length).toBeGreaterThanOrEqual(50);
+    expect(title.length).toBeLessThanOrEqual(60);
+    expect(html).toContain(
+      '<link rel="canonical" href="https://example.test/discover/g/family_saga">',
+    );
+    expect(html).toContain('<a href="/s/ploi-de-mai">Ploi de mai</a>');
+    expect(html).not.toContain('noindex');
+  });
+
+  it('keeps a genre with too few stories out of search engines', async () => {
+    const response = await handleListPage(
+      new Request('https://example.test/discover/g/family_saga'),
+      hostWith({ ...familySaga, isListed: false, storyCount: 2 }),
+    );
+    expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
+  });
+});

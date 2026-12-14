@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { appPageHead, handleAppPage, parseAppPageAddress } from './app-page-head';
 import romanianDiscovery from '../src/locales/ro/discovery.json';
 import romanianForums from '../src/locales/ro/forums.json';
+import romanianContact from '../src/locales/ro/contact.json';
 
 /** A small index.html like the one the build makes, with the product name as its title. */
 const indexHtml =
@@ -24,6 +25,7 @@ describe('parseAppPageAddress', () => {
     expect(parseAppPageAddress('/discover/')).toBe('discover');
     expect(parseAppPageAddress('/forums')).toBe('forums');
     expect(parseAppPageAddress('/forums/')).toBe('forums');
+    expect(parseAppPageAddress('/contact')).toBe('contact');
   });
 
   it('leaves every address below them alone', () => {
@@ -60,7 +62,9 @@ describe('the Discover page', () => {
     const html = await response.text();
     // The canonical link is the page's own address, without the tracking query.
     expect(html).toContain('<link rel="canonical" href="https://example.test/discover">');
-    expect(html).toContain(`>${romanianDiscovery.discover.title} · Brand</title>`);
+    expect(html).toContain(
+      `>${romanianDiscovery.discover.title} · Povești, poezii și clasici gratuite · Brand</title>`,
+    );
     expect(html).toContain('<html lang="ro">');
     // "{{productName}}" in the introduction becomes the site's name.
     const description = romanianDiscovery.discover.introNoClassics.replaceAll(
@@ -79,7 +83,9 @@ describe('the forums list page', () => {
     const response = await handleAppPage(new Request('https://example.test/forums/'), host);
     const html = await response.text();
     expect(html).toContain('<link rel="canonical" href="https://example.test/forums">');
-    expect(html).toContain(`>${romanianForums.title} · Brand</title>`);
+    expect(html).toContain(
+      `>${romanianForums.title} · Forumuri pentru scriitori și cititori · Brand</title>`,
+    );
     expect(html).toContain(`<h1>${romanianForums.title}</h1>`);
   });
 });
@@ -88,5 +94,18 @@ describe('any other address', () => {
   it('goes out exactly as index.html', async () => {
     const response = await handleAppPage(new Request('https://example.test/discover/c/x'), host);
     expect(await response.text()).toBe(indexHtml);
+  });
+});
+
+describe('the contact page (SEO-FIX-5)', () => {
+  it('goes out with a title of 50 to 60 characters, its lead and its notes as words', async () => {
+    const response = await handleAppPage(new Request('https://example.test/contact'), host);
+    const html = await response.text();
+    const title = /<title[^>]*>([^<]*)<\/title>/.exec(html)?.[1] ?? '';
+    expect(title).toBe(`${romanianContact.pageName} · Întrebări despre cont și date · Brand`);
+    expect(title.length).toBeGreaterThanOrEqual(45);
+    expect(html).toContain('<link rel="canonical" href="https://example.test/contact">');
+    expect(html).toContain(`<p>${romanianContact.lead}</p>`);
+    expect(html).toContain(romanianContact.notes.reportText);
   });
 });

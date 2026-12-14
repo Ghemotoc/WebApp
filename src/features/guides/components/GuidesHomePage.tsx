@@ -16,6 +16,7 @@
  */
 import { useTranslation } from 'react-i18next';
 
+import { SearchTitle } from '@/components/ui/SearchTitle';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { useSession } from '@/features/auth/hooks/useSession';
@@ -80,9 +81,8 @@ export function GuidesHomePage() {
         hasSideColumn && 'min-[1200px]:grid-cols-[minmax(0,1fr)_400px]',
       )}
     >
-      <title>
-        {tCommon('shell.pageTitle', { title: home?.content.search?.title.trim() || title })}
-      </title>
+      {/* SEO-FIX-4: the search title with the words for the guides and the site's name. */}
+      <SearchTitle title={home?.content.search?.title.trim() || title} kind="guides_home" />
       <div className="flex min-w-0 flex-col gap-10">
         <GuidesHomeHeader home={home} title={title} />
         {readFailed && <Notice tone="error">{tCommon('website.readFailed')}</Notice>}

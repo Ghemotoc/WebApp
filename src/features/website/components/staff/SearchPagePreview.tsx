@@ -23,25 +23,14 @@ interface SearchPagePreviewProps {
 }
 
 /**
- * The <title> search results show, the way the server writes it.
- *
- * @param page - the page
- * @returns the title text
- */
-function resultTitleOf(page: SearchPageReport): string {
-  const { lead, withSiteName } = page.resultTitle;
-  if (!withSiteName) return lead;
-  return lead === '' ? brand.productName : `${lead} · ${brand.productName}`;
-}
-
-/**
  * The search result: address, title and description.
  *
  * @returns the drawn result
  */
 function SearchResult({ page }: SearchPagePreviewProps) {
   const { t } = useTranslation('websiteAdmin');
-  const title = resultTitleOf(page);
+  // The title by the server's own rule (SEO-FIX-4), worked out in searchPageReport.ts.
+  const title = page.resultTitle;
   const description = shortenedAtWord(page.words.description, searchLengthGuide.descriptionLongest);
   return (
     <figure className="m-0 flex flex-col gap-2">

@@ -984,6 +984,8 @@ const writeRoutes: RouteObject[] = [
     '/discover/all/:listKind',
     '/discover/c/:categorySlug',
     '/discover/t/:tag',
+    // SEO-FIX-6: one genre's page, its own address for search engines.
+    '/discover/g/:genreSlug',
     // Someone's library, from their profile, when they let the reader see it (S1-E13-01).
     '/u/:readerHandle/library',
     // Every story a search finds (S1-E5-04): the term is in ?q=.
