@@ -5,6 +5,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  genrePageAddress,
   listAddress,
   listDefaultSort,
   listFromParams,
@@ -126,6 +127,9 @@ describe('listFromParams', () => {
     expect(listFromParams({ listKind: 'completed' })).toEqual({ kind: 'completed', key: null });
     expect(listFromParams({ categorySlug: 'poetry' })).toEqual({ kind: 'category', key: 'poetry' });
     expect(listFromParams({ tag: 'bunici' })).toEqual({ kind: 'tag', key: 'bunici' });
+    // SEO-FIX-6: a genre page is the popular list, its genre fixed by the path.
+    expect(listFromParams({ genreSlug: 'family_saga' })).toEqual({ kind: 'popular', key: null });
+    expect(genrePageAddress('family_saga')).toBe('/discover/g/family_saga');
     expect(listFromParams({ readerHandle: 'adult_writer' })).toEqual({
       kind: 'reader_library',
       key: 'adult_writer',

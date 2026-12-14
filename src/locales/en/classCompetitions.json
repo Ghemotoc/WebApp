@@ -1,6 +1,6 @@
 {
   "card": {
-    "loadFailed": "We couldn’t load the class competition. Check the connection and try again.",
+    "loadFailed": "Couldn’t load the class competition. Try again.",
     "startTitle": "Class competition",
     "startBody": "Set grading criteria, let pupils join and assess the entries. The teacher confirms one Winner. Nobody is ranked.",
     "needsGrade": "Set the school year in the class settings first.",
@@ -166,7 +166,7 @@
     "titlePublished": "Results",
     "intro": "Score each entry against the criteria, then pick one Winner and any Finalists. Everyone else who entered is a Contestant.",
     "teacherOnly": "Only the teacher of this class sees this page.",
-    "loadFailed": "We couldn’t load the entries. Check the connection and try again.",
+    "loadFailed": "Couldn’t load the entries. Try again.",
     "notYet": "Scores open once the competition ends.",
     "noEntrants": "Nobody joined this competition, so there are no results. It can be deleted from the class page.",
     "checklistHint": "Tick the outcomes the work shows, then give a score. Ticks guide the score; they don’t set it.",
@@ -228,7 +228,7 @@
     "title": "Criteria templates",
     "intro": "Saved sets of criteria, private to this account. Changing or deleting a template leaves competitions made from it as they are.",
     "empty": "No templates yet.",
-    "loadFailed": "We couldn’t load the templates. Check the connection and try again.",
+    "loadFailed": "Couldn’t load the templates. Try again.",
     "criteriaCount_one": "{{count}} criterion",
     "criteriaCount_few": "{{count}} criteria",
     "criteriaCount_other": "{{count}} criteria",
@@ -277,7 +277,7 @@
     "signed_out": "Log in again to continue.",
     "archived": "This class is archived.",
     "not_allowed": "Only the teacher of this class does this.",
-    "unreachable": "We couldn’t save that. Check the connection and try again."
+    "unreachable": "Couldn’t save that. Try again."
   },
   "notice": {
     "title": "You’re the winner",

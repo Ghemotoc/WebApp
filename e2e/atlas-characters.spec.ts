@@ -339,7 +339,7 @@ test.describe('Story Atlas characters (S1-E17-08 to S1-E17-13)', () => {
       buffer: tinyPng,
     });
     // The seed story is All ages, so the portrait waits for a moderator (ADMIN-2e1b).
-    await expect(pictureCard.getByText(/will look at your picture before others/)).toBeVisible();
+    await expect(pictureCard.getByText(/before others (can )?see it/)).toBeVisible();
     expect(approveWaitingPictures("kind = 'atlas_image'")).toBe('1');
     await pictureCard
       .getByRole('textbox', { name: 'Describe the picture' })

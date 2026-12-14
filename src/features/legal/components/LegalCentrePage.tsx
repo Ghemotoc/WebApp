@@ -21,6 +21,7 @@ import { SafetyContactsBlock } from '@/features/safety/components/SafetyContacts
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { SettingsColumns } from '@/components/ui/SettingsColumns';
+import { useSearchTitle } from '@/lib/useSearchTitle';
 
 import { useLegalVersions } from '../hooks/useLegalVersions';
 import { chooseLegalVersion } from '../lib/chooseLegalVersion';
@@ -96,10 +97,12 @@ export function LegalCentrePage() {
   const { documentSlug } = useParams();
   const knownSlug = isLegalDocumentSlug(documentSlug) ? documentSlug : null;
   const documentTitle = knownSlug === null ? t('centreName') : t(`documents.${knownSlug}.name`);
+  // SEO-FIX-5: "Termeni și condiții · Reguli, drepturi și date · SiteName", 50 to 60 characters.
+  const searchTitle = useSearchTitle(documentTitle, 'legal');
 
   return (
     <PageContainer className="tmc-rise pt-10 pb-12">
-      <title>{t('documentTitle', { documentTitle })}</title>
+      <title>{searchTitle}</title>
       <SettingsColumns side={<LegalSide />}>
         {knownSlug === null ? (
           <EmptyState title={t('notFound.title')} description={t('notFound.body')} />

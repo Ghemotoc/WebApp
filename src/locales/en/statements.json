@@ -5,7 +5,7 @@
     "intro": "What happened to the reports you sent, and any decisions our team made about your posts. A person reads every report.",
     "signedOut": "Log in to see your reports and decisions.",
     "logIn": "Log in",
-    "loadFailed": "We couldn’t load your reports and decisions. Check your connection and try again.",
+    "loadFailed": "Couldn’t load your reports and decisions. Try again.",
     "contactHeading": "Need to talk to us?",
     "contactBody": "Write to the moderation team about a report or a decision.",
     "contactLink": "Contact the moderators",
@@ -135,8 +135,8 @@
     "failures": {
       "refused": "This decision can’t be appealed right now: an appeal is already open, or the six months have ended.",
       "too_many": "You’ve sent a lot of appeals in the last hour. Try again in {{minutes}} minutes.",
-      "not_found": "We couldn’t find this decision on your account.",
-      "unreachable": "We couldn’t send your appeal. Check your connection and try again."
+      "not_found": "Couldn’t find this decision on your account.",
+      "unreachable": "Couldn’t send your appeal. Try again."
     },
     "missing": "Say why the decision is wrong first."
   }

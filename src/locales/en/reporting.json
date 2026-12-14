@@ -43,9 +43,9 @@
   },
   "failures": {
     "signed_out": "Log in to report this.",
-    "refused": "We couldn’t take this report. You can’t report your own things, and the item may no longer exist.",
+    "refused": "Couldn’t take this report. You can’t report your own things, and the item may no longer exist.",
     "too_many": "You’ve sent a lot of reports in the last hour. Try again later.",
-    "unreachable": "We couldn’t reach our server. Check your connection and try again.",
+    "unreachable": "Couldn’t reach our server. Try again.",
     "paused": "Your reporting is paused for now. You can still read and write."
   },
   "reasons": {
@@ -120,8 +120,8 @@
     "answer": "Answer",
     "send": "Send answer",
     "thanks": "Thank you. The moderation team has your answer.",
-    "loadFailed": "We couldn’t load the questions about your reports. Try again later.",
-    "answerFailed": "We couldn’t send your answer. Check your connection and try again.",
+    "loadFailed": "Couldn’t load the questions about your reports. Try again later.",
+    "answerFailed": "Couldn’t send your answer. Try again.",
     "missing": "Write an answer first."
   }
 }

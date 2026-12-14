@@ -3,42 +3,42 @@
     "documentTitle": "Configurează profilul · {{productName}}",
     "eyebrow": "Bine ai venit",
     "heading": "Configurează profilul",
-    "intro": "Doar numele de utilizator e obligatoriu. Poți schimba ambele nume mai târziu, în Setări.",
+    "intro": "Doar numele de utilizator e obligatoriu. Le schimbi pe amândouă în Setări.",
     "save": "Salvează și continuă",
     "saving": "Se salvează…",
-    "penNameNotSaved": "Numele de utilizator e salvat, dar pseudonimul nu. Îl poți adăuga în Setări."
+    "penNameNotSaved": "Numele de utilizator e salvat, pseudonimul nu. Adaugă-l în Setări."
   },
   "handle": {
     "label": "Nume de utilizator",
-    "hint": "Între 3 și 30 de caractere. Merge orice caracter, dar blocăm înjurăturile, numele care seamănă cu ale echipei noastre și literele care imită alt nume. Ceilalți te găsesc și te menționează după el.",
+    "hint": "3–30 de caractere, ca să te găsească și să te menționeze lumea. Blocăm înjurăturile, imitațiile echipei și literele care copiază alt nume.",
     "checking": "Verificăm…",
     "free": "@{{handle}} e liber.",
-    "checkFailed": "Nu am putut verifica numele acum. Îl verificăm din nou când salvezi.",
+    "checkFailed": "Nu am putut verifica acum. Verificăm la salvare.",
     "outcomes": {
       "too_short": "Folosește între 3 și 30 de caractere.",
       "too_long": "Folosește între 3 și 30 de caractere.",
-      "invisible_characters": "Șterge caracterele invizibile. Sunt folosite ca să falsifice nume.",
-      "spaces": "Numele de utilizator nu poate avea spații. Încearcă un punct sau o liniuță jos.",
-      "looks_like_staff": "Numele seamănă cu al cuiva din echipă. Încearcă altul.",
-      "reserved": "Una dintre paginile noastre folosește acest nume. Încearcă altul.",
+      "invisible_characters": "Șterge caracterele invizibile; falsifică nume.",
+      "spaces": "Fără spații. Folosește punct sau liniuță jos.",
+      "looks_like_staff": "Seamănă cu un nume din echipă. Încearcă altul.",
+      "reserved": "O pagină de-a noastră îl folosește. Încearcă altul.",
       "not_allowed": "Acest nume de utilizator nu e permis. Încearcă altul.",
-      "taken": "Cineva are deja acest nume sau unul care arată la fel.",
-      "too_soon": "Poți schimba numele de utilizator o dată la {{days}} de zile."
+      "taken": "Nume de utilizator luat sau prea asemănător cu unul existent.",
+      "too_soon": "Numele de utilizator se schimbă o dată la {{days}} de zile."
     }
   },
   "penName": {
     "label": "Pseudonim (opțional)",
-    "hint": "Apare pe poveștile tale în locul numelui de utilizator. Îl poți schimba o dată la {{days}} de zile. Nu îți cerem niciodată numele real.",
+    "hint": "Apare pe povești în locul numelui de utilizator. Se schimbă o dată la {{days}} de zile. Nu cerem niciodată numele real.",
     "outcomes": {
       "too_long": "Folosește cel mult 50 de caractere.",
-      "invisible_characters": "Șterge caracterele invizibile. Sunt folosite ca să falsifice nume.",
-      "looks_like_staff": "Pseudonimul seamănă cu numele cuiva din echipă. Încearcă altul.",
-      "not_allowed": "Acest pseudonim nu e permis. Încearcă altul.",
-      "too_soon": "Poți schimba pseudonimul o dată la {{days}} de zile."
+      "invisible_characters": "Șterge caracterele invizibile; falsifică nume.",
+      "looks_like_staff": "Seamănă cu un nume din echipă. Încearcă altul.",
+      "not_allowed": "Nu e permis. Încearcă altul.",
+      "too_soon": "Pseudonimul se schimbă o dată la {{days}} de zile."
     }
   },
   "falseHit": {
-    "text": "Crezi că am greșit, de exemplu pentru că e numele tău de familie?",
+    "text": "Am greșit, de exemplu e un nume de familie?",
     "link": "Cere unui moderator să verifice",
     "emailSubject": "Verificați un nume de utilizator"
   },
@@ -47,14 +47,14 @@
     "heading": "Setări",
     "signedInAs": "Contul conectat: {{name}} · @{{handle}}",
     "accountHeading": "Cont",
-    "usernameHint": "Ceilalți te găsesc după el. Îl poți schimba o dată la {{days}} de zile.",
-    "penNameHint": "Apare pe poveștile tale în locul numelui de utilizator. Lasă-l gol ca să apară numele de utilizator. Îl poți schimba o dată la {{days}} de zile.",
+    "usernameHint": "După el te găsește lumea. Se schimbă o dată la {{days}} de zile.",
+    "penNameHint": "Apare pe povești în locul numelui de utilizator; gol, apare numele de utilizator. Se schimbă o dată la {{days}} de zile.",
     "nextChange": "Îl poți schimba din nou pe {{date}}.",
     "save": "Salvează",
     "saving": "Se salvează…",
     "saved": "Salvat.",
     "legalHeading": "Informații legale",
-    "legalText": "Termenii de utilizare, nota de informare privind confidențialitatea și regulile comunității, cu toate versiunile anterioare.",
+    "legalText": "Termenii, Nota de confidențialitate și Regulile comunității, cu toate versiunile anterioare.",
     "legalLink": "Deschide Centrul legal",
     "noHandle": "Alege mai întâi un nume de utilizator.",
     "contactLink": "Contact și datele companiei",
@@ -74,16 +74,16 @@
   },
   "notice": {
     "heading": "Alege un nume de utilizator",
-    "body": "Ai nevoie de un nume de utilizator înainte să publici, să comentezi sau să postezi. Durează doar un moment.",
+    "body": "Alege un nume de utilizator ca să publici, comentezi și postezi. Durează un moment.",
     "action": "Configurează profilul"
   },
   "errors": {
-    "loadFailed": "Nu am putut încărca contul. Verifică-ți conexiunea și încearcă din nou.",
-    "saveFailed": "Nu am putut salva. Verifică-ți conexiunea și încearcă din nou."
+    "loadFailed": "Nu am putut încărca contul. Încearcă din nou.",
+    "saveFailed": "Nu am putut salva. Încearcă din nou."
   },
   "devices": {
     "heading": "Dispozitive conectate",
-    "body": "Unde e deschis contul tău acum. Dacă nu recunoști un dispozitiv, deconectează-l și schimbă-ți parola.",
+    "body": "Conectat aici acum. Dispozitiv necunoscut? Deconectează-l și schimbă parola.",
     "unknownBrowser": "Un browser",
     "deviceName": "{{browser}} pe {{system}}",
     "thisDevice": "Acest dispozitiv",
@@ -92,36 +92,36 @@
     "signOutLabel": "Deconectează {{device}}",
     "signOutOthers": "Deconectează celelalte dispozitive",
     "signedOutOthers": "Celelalte dispozitive sunt deconectate.",
-    "privacy": "Arătăm doar browserul și tipul de dispozitiv. Nu păstrăm adresa IP și nici locul în care ești.",
-    "loadFailed": "Nu am putut încărca dispozitivele. Verifică-ți conexiunea și încearcă din nou.",
-    "actionFailed": "Nu a mers. Verifică-ți conexiunea și încearcă din nou.",
-    "lagNote": "Un dispozitiv deconectat nu își mai poate reînnoi accesul; poate rămâne deschis cel mult o oră."
+    "privacy": "Doar browserul și tipul de dispozitiv. Fără adresă IP, fără locație.",
+    "loadFailed": "Nu am putut încărca dispozitivele. Încearcă din nou.",
+    "actionFailed": "Nu a mers. Încearcă din nou.",
+    "lagNote": "Un dispozitiv deconectat poate rămâne deschis cel mult o oră."
   },
   "sanction": {
     "suspension": {
       "title": "Cont suspendat până la {{until}}.",
-      "body": "Poți citi și îți poți descărca datele, dar nu poți publica, comenta sau trimite mesaje până atunci."
+      "body": "Cititul și descărcarea datelor merg. Publicarea, comentariile și mesajele sunt oprite până atunci."
     },
     "reporting_pause": {
       "title": "Raportarea e suspendată până la {{until}}.",
-      "body": "Raportările tale au fost găsite nefondate de mai multe ori, așa că raportarea este suspendată o vreme. Poți citi și scrie în continuare."
+      "body": "Prea multe raportări nefondate, deci raportarea e oprită o vreme. Cititul și scrisul merg."
     }
   },
   "email": {
     "heading": "Adresa de email",
     "current": "Email:",
-    "private": "Doar tu o vezi. Nu apare niciodată pe profilul tău și nu le este arătată altor oameni.",
-    "pending": "Așteaptă să se schimbe în {{email}}. Scrie cele două coduri trimise ca să termini.",
+    "private": "O vezi doar tu. Niciodată pe profil.",
+    "pending": "Se schimbă în {{email}}. Scrie ambele coduri ca să termini.",
     "newLabel": "Adresa de email nouă",
-    "newHint": "Trimitem un cod de 6 cifre la adresa ta actuală și altul la cea nouă. Schimbarea se face după ce le scrii pe amândouă.",
+    "newHint": "Fiecare adresă primește un cod din 6 cifre. Scrie-le pe amândouă ca să schimbi.",
     "change": "Schimbă emailul",
     "sending": "Se trimite…",
-    "sent": "Verifică ambele căsuțe: am trimis un cod la {{email}} și altul la adresa ta actuală. Până le scrii pe amândouă, adresa actuală merge în continuare.",
+    "sent": "Coduri trimise la {{email}} și la adresa actuală. Cea actuală merge până le scrii pe amândouă.",
     "sameAddress": "Aceasta este deja adresa contului.",
-    "invalidAddress": "Nu pare o adresă de email. Verific-o și încearcă din nou.",
+    "invalidAddress": "Nu e o adresă de email. Verific-o.",
     "addressInUse": "Un alt cont folosește deja această adresă.",
-    "tooManyAttempts": "Prea multe încercări. Așteaptă câteva minute, apoi încearcă din nou.",
-    "changeFailed": "Nu am putut trimite codurile. Verifică-ți conexiunea și încearcă din nou.",
+    "tooManyAttempts": "Prea multe încercări. Așteaptă câteva minute.",
+    "changeFailed": "Nu am putut trimite codurile. Încearcă din nou.",
     "codesHeading": "Scrie cele două coduri",
     "currentCodeLabel": "Codul de la adresa actuală",
     "newCodeLabel": "Codul de la adresa nouă",
@@ -129,56 +129,56 @@
     "confirmCodes": "Confirmă schimbarea",
     "checkingCodes": "Verificăm…",
     "codeAccepted": "Codul acesta este corect.",
-    "wrongCode": "Codul acesta este greșit sau a expirat. Verifică-l sau trimite coduri noi.",
+    "wrongCode": "Cod greșit sau expirat. Verifică-l sau trimite coduri noi.",
     "sendNewCodes": "Trimite coduri noi",
-    "codesCheckFailed": "Nu am putut verifica codurile. Verifică-ți conexiunea și încearcă din nou.",
+    "codesCheckFailed": "Nu am putut verifica codurile. Încearcă din nou.",
     "changed": "Gata. Adresa de email este acum {{email}}.",
     "missing": "Scrie mai întâi noua adresă de email."
   },
   "birthday": {
     "heading": "Ziua de naștere",
-    "intro": "Adaugă-ți luna de naștere dacă vrei să te felicităm: îți urăm la mulți ani toată luna. Îți cerem doar luna, niciodată ziua, ca împreună cu anul nașterii să nu formeze o dată de naștere completă.",
-    "private": "O vezi doar tu. Anul nașterii de la înscriere rămâne cum e și nu poate fi schimbat.",
+    "intro": "Adaugă luna nașterii pentru o urare toată luna. Doar luna, niciodată ziua.",
+    "private": "O vezi doar tu. Anul de la înscriere nu se schimbă.",
     "month": "Luna",
     "noMonth": "Nesetată",
     "save": "Salvează ziua de naștere",
     "saving": "Se salvează…",
     "saved": "Salvat.",
-    "saveFailed": "Nu am putut salva ziua de naștere. Verifică-ți conexiunea și încearcă din nou."
+    "saveFailed": "Nu am putut salva ziua de naștere. Încearcă din nou."
   },
   "ageCheck": {
     "band": {
       "title1": "O verificare",
       "title2": "rapidă.",
-      "lead": "Vârsta se confirmă o singură dată, ca să se pornească setările de siguranță potrivite. {{productName}} nu vede niciodată fotografia."
+      "lead": "Confirmă vârsta o dată pentru setările de siguranță potrivite. Nu vedem niciodată fotografia."
     },
     "documentTitle": "Confirmă vârsta",
     "heading": "Confirmă vârsta",
-    "intro13": "Verificăm că ai cel puțin 13 ani și dacă ai sub 18 ani, ca să primești setările de siguranță potrivite.",
-    "intro18": "Verificăm că ai cel puțin 18 ani, ca să primești setările pentru adulți.",
+    "intro13": "Confirmă 13 ani sau peste și dacă ai sub 18, pentru setările de siguranță potrivite.",
+    "intro18": "Confirmă 18 ani sau peste, pentru setările de adult.",
     "methodsHeading": "Două feluri de a verifica",
     "methodsIntro": "Alegi unul pe pagina Yoti.",
     "selfieTitle": "Un selfie rapid",
     "selfieNote": "(fără act de identitate)",
-    "selfieBody": "Yoti îți estimează vârsta dintr-o fotografie, apoi o șterge.",
+    "selfieBody": "Yoti estimează vârsta dintr-o fotografie, apoi o șterge.",
     "documentTitleMethod": "Folosește un act de identitate",
-    "documentBody": "Folosește buletinul sau pașaportul. Alege asta dacă nu vrei să faci un selfie sau dacă verificarea cu selfie nu a mers.",
+    "documentBody": "Buletin sau pașaport. Fără selfie sau când selfie-ul n-a mers.",
     "start": "Continuă cu Yoti",
     "starting": "Se deschide Yoti…",
-    "startHint": "Te duce pe pagina Yoti. Când termini, te întorci aici.",
+    "startHint": "Deschide pagina Yoti, apoi te aduce înapoi.",
     "keptLabel": "Ce păstrăm:",
-    "keptBody": "rezultatul (de exemplu „13 ani sau mai mult”), data și metoda folosită. Niciodată fotografia sau actul tău.",
+    "keptBody": "rezultatul (de pildă „13 ani sau mai mult”), data și metoda. Niciodată fotografia sau actul.",
     "howEyebrow": "Cum funcționează",
     "howHeading": "Trei pași scurți",
     "step1": "Se deschide pagina Yoti.",
-    "step2": "Acolo faci un selfie sau scanezi actul de identitate.",
-    "step3": "Te întorci aici și vezi rezultatul.",
-    "readOnly": "Până se termină verificarea, poți citi, dar nu poți posta.",
+    "step2": "Fă un selfie sau scanează actul.",
+    "step3": "Revii și vezi rezultatul.",
+    "readOnly": "Doar citit până la verificare.",
     "byYoti": "Verificarea vârstei prin Yoti",
     "signedOut": "Intră în cont ca să verifici vârsta.",
     "logIn": "Intră în cont",
-    "loadFailed": "Nu am putut încărca verificarea vârstei. Încearcă din nou peste puțin timp.",
-    "nothingToDo": "Acum nu e nicio verificare a vârstei de făcut.",
+    "loadFailed": "Nu am putut încărca verificarea vârstei. Încearcă din nou curând.",
+    "nothingToDo": "Nicio verificare a vârstei necesară acum.",
     "birthYearInSettings": "Anul nașterii e în Setări.",
     "openSettings": "Deschide Setările",
     "confirmed": "Vârstă confirmată: {{result}}",
@@ -195,82 +195,82 @@
       "manual": "Verificare manuală"
     },
     "errors": {
-      "signed_out": "Sesiunea ta s-a încheiat. Intră din nou în cont ca să îți verifici vârsta.",
-      "not_needed": "Acum nu e nicio verificare a vârstei de făcut.",
-      "unavailable": "Verificarea vârstei nu e disponibilă acum. Încearcă mai târziu.",
-      "unreachable": "Nu am putut ajunge la verificarea vârstei. Verifică-ți conexiunea și încearcă din nou."
+      "signed_out": "Sesiunea s-a încheiat. Intră din nou ca să continui.",
+      "not_needed": "Nicio verificare a vârstei necesară acum.",
+      "unavailable": "Verificarea vârstei nu e disponibilă. Încearcă mai târziu.",
+      "unreachable": "Nu am putut ajunge la verificarea vârstei. Încearcă din nou."
     },
     "return": {
       "band": {
         "title1": "Înapoi de la",
         "title2": "verificare.",
-        "lead": "Rezultatul ajunge aici în câteva secunde. Cititul rămâne deschis cât se termină ultimii pași."
+        "lead": "Rezultatul vine aici în câteva secunde. Cititul rămâne deschis."
       },
       "documentTitle": "Verificarea vârstei",
       "checkingHeading": "Verificăm vârsta",
-      "checkingBody": "Așteptăm rezultatul de la Yoti. Poate dura puțin. Ține pagina deschisă.",
-      "adultYearBody": "Setările pentru adulți cer rezultatul „18 ani sau mai mult”. Îl poți obține cu un act de identitate.",
+      "checkingBody": "Așteptăm rezultatul de la Yoti. Ține pagina deschisă.",
+      "adultYearBody": "Setările de adult cer „18 ani sau mai mult”. Îl obții cu un act de identitate.",
       "useDocument": "Folosește un act de identitate",
       "failedHeading": "Nu am putut confirma vârsta",
-      "failedBody": "Verificarea nu a dat un rezultat clar. Poți încerca din nou sau poți folosi un act de identitate.",
+      "failedBody": "Niciun rezultat clar. Încearcă din nou sau folosește un act.",
       "tryAgain": "Încearcă din nou",
       "notFinishedHeading": "Verificarea nu s-a terminat",
-      "notFinishedBody": "Pagina Yoti a fost închisă sau timpul a expirat. Nu am păstrat nimic de acolo. Începe o verificare nouă când ești gata.",
+      "notFinishedBody": "Pagina Yoti s-a închis sau a expirat. Nu am păstrat nimic. Reîncepe când ești gata.",
       "cancelledHeading": "Ai oprit verificarea",
-      "cancelledBody": "Ai ieșit de pe pagina Yoti înainte să se termine verificarea. Nu am păstrat nimic de acolo. Începe o verificare nouă când ești gata.",
+      "cancelledBody": "Ai ieșit din Yoti înainte de final. Nu am păstrat nimic. Reîncepe când ești gata.",
       "startAgain": "Începe din nou"
     },
     "notice": {
       "heading": "Confirmă vârsta",
-      "body": "Până îți confirmăm vârsta, poți citi, dar nu poți posta.",
+      "body": "Doar citit până se confirmă vârsta.",
       "action": "Verifică vârsta"
     },
-    "fourteenDays": "Dacă nu o termini în 14 zile de la înscriere, ștergem contul și anul (și luna) nașterii.",
+    "fourteenDays": "Nefăcută în 14 zile de la înscriere? Ștergem contul și anul (și luna) nașterii.",
     "manual": {
       "stillNotWorking": "Tot nu merge?",
-      "askLine": "Cere o verificare manuală. O persoană o face și îți răspunde în 5 zile lucrătoare. Nu vede nicio fotografie.",
+      "askLine": "Cere o verificare manuală. Un om răspunde în 5 zile lucrătoare și nu vede nicio fotografie.",
       "ask": "Cere o verificare manuală",
-      "askFailed": "Nu am putut trimite cererea. Încearcă din nou peste puțin timp.",
+      "askFailed": "Cererea nu a plecat. Încearcă din nou curând.",
       "openTitle": "O persoană verifică vârsta.",
-      "openBody": "Îți răspunde în 5 zile lucrătoare. Până atunci, contul tău rămâne doar pentru citit.",
+      "openBody": "Răspuns în 5 zile lucrătoare. Doar citit până atunci.",
       "refusedTitle": "Nu am putut confirma vârsta manual.",
-      "refusedBody": "Motivul: {{reason}} Poți începe o verificare nouă cu Yoti."
+      "refusedBody": "Motiv: {{reason}} Începe o verificare nouă cu Yoti."
     }
   },
   "parentConsent": {
     "withdrawnHeading": "Părintele sau tutorele tău și-a retras acordul",
     "notice": {
       "heading": "Roagă un părinte sau tutore",
-      "body": "Din cauza vârstei tale și a locului în care trăiești, un părinte sau tutore trebuie să fie de acord înainte să poți publica, comenta, posta sau trimite mesaje.",
+      "body": "Un părinte sau tutore trebuie să fie de acord înainte de publicare, comentarii, postări și mesaje. Vârsta și țara decid asta.",
       "action": "Roagă-l",
-      "withdrawnBody": "De acum contul tău poate doar citi. Poți în continuare să citești povești, să-ți păstrezi biblioteca, să raportezi orice te îngrijorează și să-ți descarci datele, iar poveștile tale rămân salvate. Nu poți publica, comenta, posta sau trimite mesaje decât dacă un părinte sau tutore își dă din nou acordul.",
+      "withdrawnBody": "De acum doar citit. Cititul, biblioteca, raportarea și descărcarea datelor merg, iar poveștile rămân salvate. Publicarea, comentariile, postările și mesajele cer din nou acordul unui părinte sau tutore.",
       "withdrawnAction": "Ce poți face în continuare",
-      "graceBody": "Regulile locului în care trăiești cer acum, din cauza vârstei tale, acordul unui părinte sau tutore. Roagă-l până pe {{date}}. Până atunci poți scrie în continuare; după aceea contul tău devine doar pentru citit până când este de acord."
+      "graceBody": "Regulile locale cer acum acordul unui părinte sau tutore. Roagă-l până pe {{date}}. Până atunci poți scrie; apoi, doar citit până e de acord."
     }
   },
   "onboarding": {
     "documentTitle": "Configurează profilul · {{productName}}",
     "eyebrow": "Bun venit pe {{productName}}",
     "heading": "Configurează profilul",
-    "intro": "Trei pași scurți. Doar numele de utilizator e obligatoriu. Poți sări peste restul și îl poți schimba mai târziu din Setări.",
+    "intro": "Trei pași scurți. Doar numele de utilizator e obligatoriu; restul e opțional.",
     "stepOf": "Pasul {{step}} din {{total}}",
     "next": "Mai departe",
     "skip": "Sari peste",
     "saving": "Se salvează…",
     "goToDiscover": "Mergi la Citește",
-    "saveFailed": "Nu am putut salva. Încearcă din nou peste puțin timp.",
-    "loadFailed": "Nu am putut încărca profilul. Încearcă din nou peste puțin timp.",
+    "saveFailed": "Nu s-a salvat. Încearcă din nou curând.",
+    "loadFailed": "Nu am putut încărca profilul. Încearcă din nou curând.",
     "name": {
       "heading": "Nume și limbă",
       "languageLabel": "Limba interfeței",
-      "languageHint": "Limba meniurilor și a butoanelor. {{productName}} se deschide în română pentru toată lumea. Dacă preferi engleza, alege-o aici sau din meniul de limbă. Se aplică pe toate dispozitivele tale.",
+      "languageHint": "Meniuri și butoane. Pornește în română; alege engleza aici sau din meniul de limbă. Se aplică pe orice dispozitiv.",
       "regionLabel": "Județul (opțional)",
       "regionNone": "Prefer să nu spun",
-      "regionHint": "Doar dacă îl alegi. Îl folosim numai pentru raftul „Populare în zona ta”. Nu urmărim niciodată unde ești."
+      "regionHint": "Opțional. Folosit doar pentru raftul „Populare în zona ta”. Nu urmărim locația."
     },
     "likes": {
       "heading": "Ce îți place?",
-      "intro": "Alege oricâte vrei. Le folosim doar ca să-ți umplem ecranul principal și le poți schimba din Setări.",
+      "intro": "Alege oricâte. Umplu ecranul principal. Le schimbi din Setări.",
       "read": "Îmi place să citesc",
       "write": "Vreau să scriu",
       "topics": "Teme",
@@ -283,101 +283,101 @@
       "heading": "Ca să fii în siguranță aici",
       "stepLine": "Pasul {{step}} din {{total}} · pentru cei sub 18 ani",
       "blockHeading": "Blochează pe cineva",
-      "blockBody": "Deschide-i profilul sau conversația, apoi apasă Blochează. Nu-ți mai poate scrie, nu te mai poate menționa sau urmări și nu află.",
+      "blockBody": "Apasă Blochează pe profil sau în conversație. Nu-ți mai scrie, nu te menționează, nu te urmărește și nu află.",
       "reportHeading": "Raportează orice",
-      "reportBody": "Fiecare poveste, comentariu, postare și mesaj are un buton Raportează. Fiecare raportare e citită de un om.",
+      "reportBody": "Orice poveste, comentariu, postare și mesaj are Raportează. Un om citește fiecare raport.",
       "messagesHeading": "Cine îți poate scrie",
-      "messagesUnder16": "Adulții nu pot scrie niciodată cuiva sub 16 ani. Nimic nu poate schimba asta.",
+      "messagesUnder16": "Adulții nu pot scrie niciodată cuiva sub 16 ani.",
       "messagesSwitch": "Lasă adulții să-mi scrie",
-      "messagesTeenBody": "La 16 sau 17 ani, mesajele de la adulți sunt oprite, dacă nu le pornești tu. Poți schimba asta oricând din Setări.",
+      "messagesTeenBody": "La 16 sau 17 ani, mesajele de la adulți sunt oprite până le pornești din Setări.",
       "guidelinesHeading": "Regulile comunității, pe scurt",
       "guidelineKind": "Fii amabil. Fără bullying, amenințări sau ură.",
-      "guidelineOwnWork": "Publică doar ce ai scris tu. Răspunzi de ce publici.",
-      "guidelinePrivate": "Nu-ți spune adresa, școala sau numărul de telefon.",
-      "guidelineRate": "Clasifică-ți poveștile: Toate vârstele, 13+, 16+ sau 18+.",
+      "guidelineOwnWork": "Publică doar ce ai scris. Răspunzi de ce publici.",
+      "guidelinePrivate": "Nu spune adresa, școala sau telefonul.",
+      "guidelineRate": "Clasifică fiecare poveste: Toate vârstele, 13+, 16+ sau 18+.",
       "fullGuidelines": "Citește regulile"
     },
     "notice": {
       "heading": "Termină de configurat profilul",
-      "body": "Alege-ți limba și ce îți place, ca Citește să-ți arate mai mult din asta. Durează un minut și poți sări peste orice pas.",
+      "body": "Alege limba și genurile preferate pentru o pagină Citește mai bună. Un minut, orice pas e opțional.",
       "action": "Continuă configurarea"
     },
     "settings": {
       "heading": "Ce îți place",
-      "intro": "Județul tău și alegerile care umplu „Alese pentru tine” în Citește. Doar tu le vezi.",
+      "intro": "Județul și alegerile din „Alese pentru tine” în Citește. Doar tu le vezi.",
       "save": "Salvează",
       "saved": "Salvat."
     }
   },
   "teacherBadge": {
-    "wayLegend": "Cum vrei să arăți că predai?",
+    "wayLegend": "Cum arăți că predai?",
     "ways": {
       "school_email": {
         "title": "Confirmă adresa de la școală",
-        "text": "Cea mai rapidă cale. Îți trimitem un link pe adresa de la școală. Deschide-l ca să primești insigna."
+        "text": "Cel mai rapid. Deschide linkul trimis pe adresa școlii."
       },
       "proof": {
         "title": "Încarcă o dovadă că predai",
-        "text": "O scrisoare de la școală sau legitimația de cadru didactic. Echipa noastră o verifică, de obicei în două zile lucrătoare."
+        "text": "O scrisoare a școlii sau legitimația. Verificată în circa două zile lucrătoare."
       }
     },
     "email": {
       "label": "Adresa de email de la școală",
       "placeholder": "nume@scoalata.edu.ro",
-      "hint": "Folosește adresa primită de la școală, de exemplu una care se termină în .edu.ro sau în numele site-ului școlii. Adresele personale, ca Gmail, nu se iau în calcul.",
+      "hint": "Adresa dată de școală, de pildă una în .edu.ro. Gmail și alte adrese personale nu contează.",
       "send": "Trimite linkul",
       "sending": "Se trimite…",
       "status": {
-        "not_email": "Încă nu arată ca o adresă de email.",
-        "personal": "Pare o adresă personală. Folosește-o pe cea de la școală sau încarcă o dovadă.",
+        "not_email": "Încă nu e o adresă de email.",
+        "personal": "Adresă personală. Folosește-o pe cea de la școală sau încarcă o dovadă.",
         "school": "Pare o adresă de școală.",
-        "other": "Vom verifica dacă adresa aparține unei școli."
+        "other": "Verificăm că aparține unei școli."
       }
     },
     "proof": {
       "label": "Dovada că predai",
-      "hint": "O scrisoare de la școală sau o fotografie a legitimației. JPG, PNG sau PDF, de cel mult 10 MB.",
+      "hint": "Scrisoarea școlii sau poza legitimației. JPG, PNG sau PDF, până la 10 MB.",
       "whatTitle": "Ce facem cu ea",
-      "whatText": "O folosim doar ca să verificăm că predai. După verificare, o ștergem.",
-      "untilThen": "Până atunci contul tău funcționează normal, iar insigna apare ca",
+      "whatText": "Folosită doar ca să verificăm că predai, apoi ștearsă.",
+      "untilThen": "Între timp contul merge normal, iar insigna apare ca",
       "send": "Trimite dovada",
       "sending": "Se trimite…"
     },
     "pending": "Insignă de Profesor · în așteptare",
-    "linkSent": "Am trimis linkul la {{email}}. Deschide-l pe orice dispozitiv ca să primești insigna. Nu-l găsești? Uită-te și în dosarul Spam.",
-    "proofSent": "Mulțumim, am primit-o. Echipa noastră o verifică, de obicei în două zile lucrătoare. Contul tău funcționează normal până atunci și te anunțăm când e gata.",
+    "linkSent": "Link trimis la {{email}}. Deschide-l pe orice dispozitiv. Nu e acolo? Verifică spamul.",
+    "proofSent": "Primită. O verificăm în circa două zile lucrătoare și te anunțăm. Contul merge normal.",
     "failures": {
       "signed_out": "Conectează-te din nou, apoi încearcă iar.",
-      "invalid": "Încă nu arată ca o adresă de email.",
-      "personal_address": "Pare o adresă personală. Folosește-o pe cea de la școală sau încarcă o dovadă.",
-      "not_available": "Acum nu poți cere o insignă de Profesor.",
+      "invalid": "Încă nu e o adresă de email.",
+      "personal_address": "Adresă personală. Folosește-o pe cea de la școală sau încarcă o dovadă.",
+      "not_available": "Cererile de insignă de Profesor sunt închise acum.",
       "too_soon": "Așteaptă un minut înainte să trimiți alt link.",
-      "unavailable": "Nu am reușit să trimitem. Încearcă din nou peste câteva minute.",
+      "unavailable": "Nu s-a trimis. Încearcă din nou peste câteva minute.",
       "wrong_type": "Alege un fișier JPG, PNG sau PDF.",
-      "too_big": "Fișierul are peste 10 MB. Alege unul mai mic.",
+      "too_big": "Peste 10 MB. Alege un fișier mai mic.",
       "no_file": "Alege mai întâi un fișier."
     },
     "settings": {
       "heading": "Insigna de Profesor",
-      "intro": "Cu o insignă de Profesor poți crea spații private de clasă pentru elevii tăi. Pe profilul tău apare „Profesor”.",
+      "intro": "Deschide spații private de clasă pentru elevi. Profilul arată „Profesor”.",
       "have": "Ai insigna de Profesor din {{date}}.",
-      "waitingForStaff": "Echipa noastră îți verifică cererea. Te anunțăm când e gata.",
-      "linkWaiting": "Am trimis un link la adresa ta de la {{domain}}. Deschide-l ca să primești insigna. Funcționează până pe {{date}}.",
-      "rejected": "Ultima ta cerere nu a fost aprobată. Echipa noastră a spus: „{{reason}}”",
-      "tryAgain": "Poți încerca din nou cu altă adresă de la școală sau cu o dovadă.",
-      "removed": "Insigna ta de Profesor a fost retrasă. O poți cere din nou."
+      "waitingForStaff": "Se verifică. Te anunțăm.",
+      "linkWaiting": "Deschide linkul trimis la adresa {{domain}} până pe {{date}}.",
+      "rejected": "Ultima cerere nu a fost aprobată. Echipa a spus: „{{reason}}”",
+      "tryAgain": "Încearcă din nou cu altă adresă de școală sau o dovadă.",
+      "removed": "Insigna de Profesor a fost retrasă. O poți cere din nou."
     },
     "confirm": {
       "band": {
         "title1": "Insigna de",
         "title2": "profesor.",
-        "lead": "Clasele primesc spații private, fără reclame, pe care le vede doar clasa."
+        "lead": "Spații private de clasă, fără reclame, văzute doar de clasă."
       },
       "documentTitle": "Adresa de la școală · {{productName}}",
-      "approved": "Apare pe profil și acum poți deschide spații de clasă.",
-      "waiting_for_staff": "Un moderator verifică acum dacă adresa aparține unei școli. Răspunsul vine în notificări.",
+      "approved": "Apare pe profil. Spațiile de clasă sunt deschise.",
+      "waiting_for_staff": "Un moderator verifică dacă adresa e a unei școli. Răspunsul vine în notificări.",
       "expired": "Cere unul nou din Setări.",
-      "gone": "Poate a fost deja folosit sau s-a trimis unul mai nou.",
+      "gone": "Deja folosit sau s-a trimis unul mai nou.",
       "failed": "Încearcă din nou peste câteva minute.",
       "goToSettings": "Mergi la Setări",
       "headings": {
@@ -412,16 +412,16 @@
       "documentTitle": "Ești pe listă · {{productName}}",
       "heading": "Ești pe listă",
       "joined": "Te-ai înscris pe {{date}}",
-      "next": "Primim oamenii câte puțin, scriitorii mai întâi. Când îți vine rândul, îți scriem pe email că ai intrat. Până atunci nu poți încă scrie, citi sau posta, dar îți poți pregăti profilul în trei pași scurți. Fiecare e opțional.",
-      "nextClosed": "Încă nu suntem deschiși în {{country}}. Când se deschide, îți scriem pe e-mail că ai intrat. Până atunci nu poți scrie, citi sau posta, dar îți poți pregăti profilul în trei pași scurți. Fiecare e opțional.",
-      "nextClosedUnknown": "Încă nu suntem deschiși în țara ta. Când se deschide, îți scriem pe e-mail că ai intrat. Până atunci nu poți scrie, citi sau posta, dar îți poți pregăti profilul în trei pași scurți. Fiecare e opțional.",
+      "next": "Locurile se deschid treptat, scriitorii întâi; îți scriem când vine rândul. Până atunci, pregătește profilul în trei pași opționali.",
+      "nextClosed": "Încă nu suntem deschiși în {{country}}; îți scriem când deschidem. Până atunci, pregătește profilul în trei pași opționali.",
+      "nextClosedUnknown": "Încă nu suntem deschiși în această țară; îți scriem când deschidem. Până atunci, pregătește profilul în trei pași opționali.",
       "interestLabel": "Ce vrei să faci aici?",
       "saved": "Salvat.",
-      "saveFailed": "Nu am putut salva. Verifică-ți conexiunea și încearcă din nou.",
+      "saveFailed": "Nu am putut salva. Încearcă din nou.",
       "settingsLink": "Setări: emailuri, noutăți și cont",
       "logOut": "Deconectează-te",
-      "logOutFailed": "Nu te-am putut deconecta. Verifică-ți conexiunea și încearcă din nou.",
-      "identityNote": "Este posibil să îți cerem mai târziu să îți confirmi identitatea."
+      "logOutFailed": "Nu te-am putut deconecta. Încearcă din nou.",
+      "identityNote": "Putem cere mai târziu confirmarea identității."
     },
     "steps": {
       "label": "Pașii pentru profil",
@@ -429,7 +429,7 @@
       "avatar": "Avatarul tău",
       "likes": "Ce îți place",
       "done": "Gata",
-      "finished": "Profilul e gata. Poți schimba orice pas aici sau în Setări.",
+      "finished": "Profil gata. Schimbă orice pas aici sau în Setări.",
       "summary": {
         "avatarSaved": "Avatar salvat",
         "initials": "Deocamdată se văd inițialele",
@@ -439,7 +439,7 @@
   },
   "finishAccountNotice": {
     "heading": "Finalizează contul ca să postezi",
-    "body": "Cititul rămâne deschis. Postările, comentariile, aprecierile, urmăririle și mesajele se deschid după finalizarea contului.",
+    "body": "Cititul e deschis. Termină contul ca să postezi, comentezi, apreciezi, urmărești și trimiți mesaje.",
     "action": "Finalizează contul"
   }
 }

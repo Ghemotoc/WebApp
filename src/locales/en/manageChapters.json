@@ -64,7 +64,7 @@
     "notActive": "Your account can’t change chapters yet. Confirm your email and choose a username first.",
     "empty": "This chapter has no words yet, so it can’t be published. Open it and write something first.",
     "outOfDate": "Something changed on another device or tab. The list is up to date now; try again.",
-    "failed": "That didn’t work. Check your connection and try again."
+    "failed": "That didn’t work. Try again."
   },
   "drag": {
     "pickedUp": "Picked up chapter {{position}}, {{title}}.",

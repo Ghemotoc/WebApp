@@ -1,6 +1,6 @@
 {
   "card": {
-    "loadFailed": "Nu am putut încărca concursul clasei. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca concursul clasei. Încearcă din nou.",
     "startTitle": "Concursul clasei",
     "startBody": "Stabilește criterii de notare, lasă elevii să se înscrie și evaluează lucrările. Profesorul confirmă un singur Câștigător. Nu există clasament.",
     "needsGrade": "Alege mai întâi anul școlar în setările clasei.",
@@ -166,7 +166,7 @@
     "titlePublished": "Rezultate",
     "intro": "Notează fiecare lucrare după criterii, apoi alege un Câștigător și oricâți Finaliști. Toți ceilalți înscriși sunt Concurenți.",
     "teacherOnly": "Doar profesorul acestei clase vede pagina.",
-    "loadFailed": "Nu am putut încărca lucrările. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca lucrările. Încearcă din nou.",
     "notYet": "Punctajele se deschid după ce concursul se încheie.",
     "noEntrants": "Nimeni nu s-a înscris în acest concurs, așa că nu există rezultate. Poate fi șters din pagina clasei.",
     "checklistHint": "Bifează rezultatele învățării pe care le arată lucrarea, apoi dă un punctaj. Bifele te ghidează; nu stabilesc punctajul.",
@@ -228,7 +228,7 @@
     "title": "Șabloane de criterii",
     "intro": "Seturi de criterii salvate, private pentru acest cont. Schimbarea sau ștergerea unui șablon lasă neatinse concursurile făcute din el.",
     "empty": "Încă nu există șabloane.",
-    "loadFailed": "Nu am putut încărca șabloanele. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca șabloanele. Încearcă din nou.",
     "criteriaCount_one": "{{count}} criteriu",
     "criteriaCount_few": "{{count}} criterii",
     "criteriaCount_other": "{{count}} de criterii",
@@ -277,7 +277,7 @@
     "signed_out": "Autentifică-te din nou ca să continui.",
     "archived": "Clasa este arhivată.",
     "not_allowed": "Doar profesorul acestei clase face asta.",
-    "unreachable": "Nu am putut salva. Verifică conexiunea și încearcă din nou."
+    "unreachable": "Nu am putut salva. Încearcă din nou."
   },
   "notice": {
     "title": "Ai câștigat",

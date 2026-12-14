@@ -145,7 +145,8 @@ describe('handleLandingLink', () => {
       }),
     );
     const html = await response.text();
-    expect(html).toContain('<title>Poezie &lt;script&gt;</title>');
+    // SEO-FIX-4: the site's name follows a short title.
+    expect(html).toContain('<title>Poezie &lt;script&gt; · Brand</title>');
     // SEO-FIX-1: the older address names the page with its place, for visitors from anywhere.
     expect(html).toContain(
       '<meta property="og:url" content="https://example.test/ro/en/c/poezie">',

@@ -21,6 +21,7 @@ import { brand } from '@/config/brand';
 import { fillBrandTokens } from '@/features/legal/lib/fillBrandTokens';
 import { formatCalendarDate } from '@/lib/local-time';
 import { languageAttributes } from '@/lib/text-direction';
+import { useSearchTitle } from '@/lib/useSearchTitle';
 import type { HelpPageContent } from '@/schemas/websiteContent';
 import { helpPageContentSchema } from '@/schemas/websiteContent';
 
@@ -126,10 +127,12 @@ function HelpArticle({ page }: { page: ParsedEntry<HelpPageContent> }) {
   // "Updated 4 November 2026 · 3 min read": the date this version went live (its "show from").
   const updated = formatCalendarDate(page.showFrom, i18n.language);
   const minutes = readingMinutes(page.content.body);
+  // The search title when staff gave one (S1-E11-37), with the words for a help page and the
+  // site's name where they fit (SEO-FIX-4), as server/website-head.ts writes it.
+  const searchTitle = useSearchTitle(page.content.search?.title.trim() || title, 'help_page');
   return (
     <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
-      {/* The search title when staff gave one (S1-E11-37), as server/website-head.ts writes it. */}
-      <title>{t('shell.pageTitle', { title: page.content.search?.title.trim() || title })}</title>
+      <title>{searchTitle}</title>
       <article
         {...languageAttributes(page.languageCode)}
         className="flex min-w-0 max-w-[720px] flex-col gap-4"

@@ -5,8 +5,8 @@
     "newSince_other": "{{count}} new since you last looked.",
     "caughtUp": "You’re caught up.",
     "markAllRead": "Mark as read",
-    "markFailed": "We couldn’t mark them as read. Check your connection and try again.",
-    "loadFailed": "We couldn’t load your notifications. Check your connection and try again.",
+    "markFailed": "Couldn’t mark them as read. Try again.",
+    "loadFailed": "Couldn’t load your notifications. Try again.",
     "showOlder": "Show older",
     "aboutLabel": "About notifications",
     "signedOut": "Log in to see notifications.",
@@ -262,18 +262,18 @@
     "requiredLabel": "Account, safety and legal",
     "requiredValue": "Always sent",
     "saved": "Saved.",
-    "saveFailed": "We couldn’t save that. Check your connection and try again.",
-    "loadFailed": "We couldn’t load your email choices. Check your connection and try again.",
+    "saveFailed": "Couldn’t save that. Try again.",
+    "loadFailed": "Couldn’t load your email choices. Try again.",
     "digestNote": "The daily digest arrives once a day, in the morning, and only when something happened.",
     "noMarketingTitle": "No marketing emails.",
     "noMarketing": "We don’t send promotional emails to anyone under 18.",
     "unsubscribeNote": "Every email except account, safety and legal ones has a one-click unsubscribe link.",
     "news": {
       "label": "Send me occasional news about the app by email. Only for people 18 or over; stop any time here.",
-      "loadFailed": "We couldn’t load your news email choice. Check your connection and try again.",
+      "loadFailed": "Couldn’t load your news email choice. Try again.",
       "failures": {
         "adults_only": "News emails are only for people 18 or over.",
-        "unreachable": "We couldn’t save that. Check your connection and try again."
+        "unreachable": "Couldn’t save that. Try again."
       }
     }
   },
@@ -291,7 +291,7 @@
     "done": "No more notification emails. They can be turned back on in Settings.",
     "settingsLink": "Open Settings",
     "unknown": "This link doesn’t work any more. Log in and change your emails in Settings.",
-    "failed": "We couldn’t do that. Check your connection and try again.",
+    "failed": "Couldn’t do that. Try again.",
     "missingKey": "This link is missing its key. Open the link from the email again."
   },
   "staffChangeFields": {

@@ -20,10 +20,13 @@ test('the home page carries its description, canonical link and share tags for s
   // names that place, with one alternate per open language of each open market.
   expect(html).toMatch(/<link rel="canonical" href="http:\/\/[^"]+\/ro\/ro">/);
   expect(html).toMatch(/<link rel="alternate" hreflang="en-RO" href="http:\/\/[^"]+\/ro\/en">/);
+  // SEO-FIX-4: the seed's search title is the share title and leads the <title>.
   expect(html).toContain(
-    '<meta property="og:title" content="Citește mai mult. Scrie mai mult. Discută cu lumea.">',
+    '<meta property="og:title" content="Citește și scrie povești, poezii și clasici">',
   );
-  expect(html).toContain('<title data-page-head');
+  expect(html).toMatch(/<title data-page-head[^>]*>Citește și scrie povești, poezii și clasici · /);
+  // SEO-FIX-4: the home page's questions go into the first HTML with their answers.
+  expect(html).toMatch(/<h3>[^<]+\?<\/h3><p>[^<]+<\/p>/);
 });
 
 test('a help page carries its own title and first lines, and an unknown one is noindex', async ({

@@ -119,7 +119,7 @@ test.describe('forum signatures (FORUMS-2d, S1-E8-08)', () => {
       buffer: movingWebp,
     });
     await expect(
-      section.getByText('A signature picture can’t move. Choose a still picture.'),
+      section.getByText('Signature pictures can’t move. Choose a still one.'),
     ).toBeVisible();
     await chooser.setInputFiles({ name: 'moon.png', mimeType: 'image/png', buffer: tinyPng });
     await expect(section.getByText('The picture passed the check.').first()).toBeVisible();

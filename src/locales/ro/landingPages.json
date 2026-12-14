@@ -1,7 +1,7 @@
 {
   "documentTitle": "Pagină de prezentare",
   "loading": "Se încarcă pagina…",
-  "loadFailed": "Nu am putut încărca pagina. Verifică conexiunea și încearcă din nou.",
+  "loadFailed": "Nu am putut încărca pagina. Încearcă din nou.",
   "types": {
     "contest": "Concurs",
     "campaign": "Campanie",

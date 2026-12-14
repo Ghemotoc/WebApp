@@ -4,7 +4,7 @@
   "eyebrow_other": "{{count, number}} threads",
   "title": "Together",
   "intro": "Ask questions about writing, swap feedback and meet other writers. Anyone can read the forums. Posting needs an account.",
-  "loadFailed": "We couldn’t load the forums. Check your connection and try again.",
+  "loadFailed": "Couldn’t load the forums. Try again.",
   "empty": "There are no forums yet.",
   "forumCount_one": "{{count}} forum",
   "forumCount_few": "{{count}} forums",
@@ -42,7 +42,7 @@
     "replies_one": "{{count, number}} reply",
     "replies_other": "{{count, number}} replies",
     "showMore": "Show more threads",
-    "loadFailed": "We couldn’t load the threads. Check your connection and try again.",
+    "loadFailed": "Couldn’t load the threads. Try again.",
     "logInToStart": "Log in to start a thread",
     "categoryNote": "Threads go in the forums inside this category.",
     "replies_few": "{{count, number}} replies",
@@ -74,7 +74,7 @@
     "replies_one": "{{count, number}} reply",
     "replies_other": "{{count, number}} replies",
     "notFound": "This thread isn’t here. It may have been deleted, or you can’t see it.",
-    "loadFailed": "We couldn’t load this thread. Check your connection and try again.",
+    "loadFailed": "Couldn’t load this thread. Try again.",
     "hiddenNote": "Our moderation team hid this thread. Only you can see it.",
     "showMore": "Show more replies",
     "membersOnlyTitle": "Log in to read the rest",
@@ -130,7 +130,7 @@
     "historyHeading": "Earlier versions, oldest first. Only moderators see these.",
     "historyWritten": "Written {{time}}",
     "historyTitle": "Title then: {{title}}",
-    "historyFailed": "We couldn’t load the earlier versions.",
+    "historyFailed": "Couldn’t load the earlier versions.",
     "linkCopied": "Link copied",
     "permalinkPrefix": "Link to post",
     "quote": "Quote",
@@ -211,7 +211,7 @@
     "too_many_unknown": "You’ve posted a lot in the last hour. Wait a little and try again.",
     "gone": "That isn’t there any more. It may have been deleted.",
     "category": "Start your thread in one of the forums inside this category.",
-    "unreachable": "We couldn’t save that. Check your connection and try again.",
+    "unreachable": "Couldn’t save that. Try again.",
     "title": {
       "empty": "Give the thread a title.",
       "too_long": "Keep the title under 120 characters.",
@@ -246,7 +246,7 @@
     "markAll": "Mark all as read",
     "mark": "Mark as read",
     "markLabel": "Mark as read: {{name}}",
-    "markFailed": "We couldn’t mark that as read. Try again.",
+    "markFailed": "Couldn’t mark that as read. Try again.",
     "newPosts": "New posts"
   },
   "newForYou": {
@@ -257,7 +257,7 @@
     "count_few": "{{count}} new",
     "count_other": "{{count}} new",
     "empty": "You’re up to date.",
-    "loadFailed": "We couldn’t load what’s new. Try again later."
+    "loadFailed": "Couldn’t load what’s new. Try again later."
   },
   "locked": {
     "heading": "This thread is locked",
@@ -288,7 +288,7 @@
       "reason_empty": "Write a reason first.",
       "reason_too_long": "Keep the reason under 500 characters.",
       "gone": "This thread isn’t there any more.",
-      "unreachable": "We couldn’t save that. Check your connection and try again.",
+      "unreachable": "Couldn’t save that. Try again.",
       "not_locked": "Lock the thread first.",
       "next_missing": "That thread isn’t there.",
       "next_same": "A thread can’t point to itself."
@@ -313,7 +313,7 @@
     "title": "Search the forums",
     "tooShort": "Type at least 2 letters to search.",
     "none": "Nothing matches “{{term}}”. Try fewer words or Any forum.",
-    "loadFailed": "We couldn’t search the forums. Check your connection and try again.",
+    "loadFailed": "Couldn’t search the forums. Try again.",
     "showMore": "Show more results",
     "kindThread": "Thread",
     "kindPost": "Post {{number}}",
@@ -355,14 +355,14 @@
     "save": "Save signature",
     "saving": "Saving…",
     "saved": "Signature saved.",
-    "loadFailed": "We couldn’t load your signature. Try again in a moment.",
+    "loadFailed": "Couldn’t load your signature. Try again in a moment.",
     "failed": {
       "too_long": "A signature can have up to 300 characters.",
       "too_many_lines": "A signature can have up to three lines.",
       "read_only": "Your account can’t change its signature right now.",
       "nothing_to_change": "There’s nothing to change.",
       "already_asked": "A request to change this is already open.",
-      "unreachable": "We couldn’t save that. Check your connection and try again."
+      "unreachable": "Couldn’t save that. Try again."
     },
     "pictureLabel": "Choose a signature picture",
     "pictureHint": "One still JPEG, PNG or WebP, up to 1 MB. Moving pictures aren’t allowed. Others see it once it passes our picture check.",
@@ -373,7 +373,7 @@
       "removed": "Your picture was removed by the moderation team."
     },
     "removePicture": "Remove picture",
-    "removePictureFailed": "We couldn’t remove the picture. Try again.",
+    "removePictureFailed": "Couldn’t remove the picture. Try again.",
     "changeRequested": "A moderator asked you to change your signature by {{time}}: “{{reason}}” If it isn’t changed by then, it will be removed.",
     "bannerChangeRequested": "A moderator asked for this banner picture to be changed by {{time}}: “{{reason}}” If it isn’t changed by then, it will be removed and the colour will show again.",
     "staff": {
@@ -413,7 +413,7 @@
     "progressWords": "{{have}} of {{need}} words to {{rank}}",
     "progressLabel": "Progress to {{rank}}, {{percent}} per cent",
     "top": "{{name}} has reached the top rank.",
-    "loadFailed": "We couldn’t load the rank. Try again later."
+    "loadFailed": "Couldn’t load the rank. Try again later."
   },
   "answer": {
     "pill": "Answer",
@@ -428,7 +428,7 @@
       "not_starter": "Only the person who started the thread can mark the answer.",
       "not_reply": "That reply can’t be the answer. Pick a reply by someone else.",
       "gone": "This thread isn’t here any more.",
-      "unreachable": "We couldn’t save that. Check your connection and try again."
+      "unreachable": "Couldn’t save that. Try again."
     }
   },
   "rulesStrip": {
@@ -458,7 +458,7 @@
       "target_missing": "That thread isn’t in this space.",
       "target_same": "The post is already in that thread.",
       "target_locked": "That thread is locked.",
-      "unreachable": "We couldn’t save that. Check your connection and try again."
+      "unreachable": "Couldn’t save that. Try again."
     }
   },
   "votes": {

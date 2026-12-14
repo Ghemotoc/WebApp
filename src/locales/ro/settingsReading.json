@@ -32,8 +32,8 @@
     "streakHint": "Două zile de pauză pe săptămână. O săptămână ratată o încheie, iar ultima serie rămâne la vedere.",
     "noStreakUnder18": "Sub 18 ani nu există serie, doar zilele și ținta.",
     "saved": "Salvat.",
-    "saveFailed": "Schimbarea nu s-a salvat. Verifică conexiunea și încearcă din nou.",
-    "loadFailed": "Nu am putut încărca zilele de scris. Verifică conexiunea și încearcă din nou."
+    "saveFailed": "Schimbarea nu s-a salvat. Încearcă din nou.",
+    "loadFailed": "Nu am putut încărca zilele de scris. Încearcă din nou."
   },
   "offline": {
     "heading": "Citit offline",

@@ -7,7 +7,7 @@
   "seeAll_few": "See {{count, number}} spaces",
   "seeAll_other": "See {{count, number}} spaces",
   "empty": "No spaces yet. Start the first one.",
-  "loadFailed": "We couldn’t load the spaces. Try again in a moment.",
+  "loadFailed": "Couldn’t load the spaces. Try again in a moment.",
   "showMore": "Show more spaces",
   "row": {
     "members_one": "{{count, number}} member · run by {{owner}}",
@@ -38,7 +38,7 @@
     "notFound": "This space isn’t here",
     "notFoundNote": "It may have been removed, or it isn’t open to your account.",
     "back": "Back to the spaces",
-    "loadFailed": "We couldn’t load this space. Try again in a moment.",
+    "loadFailed": "Couldn’t load this space. Try again in a moment.",
     "membersLink": "Members",
     "logLink": "Moderation log",
     "ownerLine": "owner"
@@ -93,7 +93,7 @@
     "approved": "{{name}} is in.",
     "declined": "Request declined.",
     "ageChanged": "{{name}} is no longer in this space’s age group, so the request was removed.",
-    "loadFailed": "We couldn’t load the requests.",
+    "loadFailed": "Couldn’t load the requests.",
     "noteLabel": "Note from {{name}}",
     "noteReportLabel": "the note from {{name}}",
     "waitingTitle": "Waiting to join",
@@ -200,7 +200,7 @@
     "too_many_few": "You’ve done this a lot in the last hour. Try again in {{count, number}} minutes.",
     "too_many_other": "You’ve done this a lot in the last hour. Try again in {{count, number}} minutes.",
     "too_many_unknown": "You’ve done this a lot in the last hour. Try again later.",
-    "unreachable": "We couldn’t reach the server. Try again.",
+    "unreachable": "Couldn’t reach the server. Try again.",
     "invalid": "Check the form and try again.",
     "name": {
       "empty": "Give the space a name.",
@@ -248,7 +248,7 @@
     "title": "Moderators",
     "intro": "Moderators help you run the space. Choose what each one can do. Only you can add or remove moderators, and our moderation team can still act in any space.",
     "none": "No moderators yet.",
-    "loadFailed": "We couldn’t load the moderators.",
+    "loadFailed": "Couldn’t load the moderators.",
     "changed": "{{name}}’s powers are saved.",
     "removed": "{{name}} is no longer a moderator, but stays in the space.",
     "powersOf": "What {{name}} can do",
@@ -294,7 +294,7 @@
     "confirm": "Yes, remove",
     "confirmLabel": "Yes, remove {{name}}",
     "removed": "{{name}} is no longer in the space.",
-    "loadFailed": "We couldn’t load the members.",
+    "loadFailed": "Couldn’t load the members.",
     "notAllowed": "You can’t manage this space’s members.",
     "introCount_one": "{{count}} member: the owner first, then moderators with their powers, then members by when they joined.",
     "introCount_few": "{{count}} members: the owner first, then moderators with their powers, then members by when they joined.",
@@ -332,7 +332,7 @@
     "title": "Moderation log",
     "intro": "Approvals, removals, hidden posts with the reason, rule changes, pins and powers.",
     "empty": "Nothing has happened yet.",
-    "loadFailed": "We couldn’t load the log.",
+    "loadFailed": "Couldn’t load the log.",
     "showMore": "Show 50 older",
     "notAllowed": "Only the space’s owner can read its moderation log.",
     "team": "The moderation team",
@@ -413,7 +413,7 @@
     "upload": "Choose a banner picture",
     "hint": "2800 × 400 px (7 to 1). JPEG, PNG or WebP, up to 5 MB.",
     "remove": "Use the colour instead",
-    "removeFailed": "We couldn’t take the picture off. Try again.",
+    "removeFailed": "Couldn’t take the picture off. Try again.",
     "removedNotice": "The space uses its colour again."
   },
   "classInvite": {
@@ -438,7 +438,7 @@
     "linkLabel": "Joining link",
     "copy": "Copy the link",
     "copied": "Copied",
-    "copyFailed": "We couldn’t copy it. Select the link and copy it yourself.",
+    "copyFailed": "Couldn’t copy it. Select the link and copy it yourself.",
     "copyNow": "Copy or print it now.",
     "notAgain": "We keep only a scrambled copy, so we can’t show this code again.",
     "print": "Print",
@@ -450,7 +450,7 @@
     "make": "Make a code",
     "makeNew": "Make a new code",
     "stop": "Stop the code",
-    "loadFailed": "We couldn’t load the invite. Try again.",
+    "loadFailed": "Couldn’t load the invite. Try again.",
     "failures": {
       "signed_out": "Log in first.",
       "not_allowed": "Only the teacher and the people who run this class can do this.",
@@ -459,7 +459,7 @@
       "days": "Choose how long the code works.",
       "admits": "Choose between 1 and 200 places.",
       "too_many": "You’ve done this a lot in the last hour. Try again later.",
-      "unreachable": "We couldn’t reach the server. Try again.",
+      "unreachable": "Couldn’t reach the server. Try again.",
       "locked": "This class is locked, so the code doesn’t work any more."
     },
     "qrLabel": "QR code to join the class",
@@ -476,7 +476,7 @@
     "unknown": "No class has this code. Check it with the teacher.",
     "joinedWaiting": "You’re in. You can read the class once a parent or guardian says yes.",
     "openClass": "Open the class",
-    "loadFailed": "We couldn’t check the code. Try again.",
+    "loadFailed": "Couldn’t check the code. Try again.",
     "code": "Class code",
     "codeHint": "Letters and numbers. Capitals and dashes don’t matter.",
     "codeEmpty": "Type the code from the teacher.",
@@ -519,7 +519,7 @@
       "not_allowed": "Only the teacher and the people who run this class can do this.",
       "missing": "This class isn’t here any more.",
       "lock_date": "Choose a day within the next two years.",
-      "unreachable": "We couldn’t reach the server. Try again.",
+      "unreachable": "Couldn’t reach the server. Try again.",
       "archived": "This class is archived, so it stays locked.",
       "school_length": "Give the school’s name, up to 120 characters."
     },
@@ -529,7 +529,7 @@
     "title": "Waiting to join",
     "intro": "Students can see and post once their account is fully active. That means the age check is done and, for under-16s, a parent or guardian has given consent.",
     "empty": "Nobody is waiting.",
-    "loadFailed": "We couldn’t load who is waiting.",
+    "loadFailed": "Couldn’t load who is waiting.",
     "reasons": {
       "age_check": "Age check not finished",
       "parental_consent": "Waiting for parent or guardian consent",
@@ -557,7 +557,7 @@
     "title": "Stories shared with the class",
     "note": "Only {{name}} can read these until the writer makes them public. A teacher can never make a story public for a pupil.",
     "empty": "No stories shared yet. Share one, or wait for homework.",
-    "loadFailed": "We couldn’t load the class’s stories. Try again in a moment.",
+    "loadFailed": "Couldn’t load the class’s stories. Try again in a moment.",
     "documentTitle": "Stories shared with {{name}}",
     "crumb": "Stories",
     "count_one": "{{count}} story",
@@ -582,9 +582,9 @@
     "makePublic": "Make it public",
     "saved": "Saved.",
     "failures": {
-      "missing": "We couldn’t find this story on this account.",
+      "missing": "Couldn’t find this story on this account.",
       "not_yours": "You can only share with a class you are in that isn’t locked.",
-      "unreachable": "We couldn’t reach the server. Try again in a moment."
+      "unreachable": "Couldn’t reach the server. Try again in a moment."
     }
   },
   "classArchive": {
@@ -611,7 +611,7 @@
     "notYet_other": "Not yet ({{count, number}})",
     "nobodyYet": "Nobody has replied yet.",
     "everyone": "Everyone in the class has replied.",
-    "loadFailed": "We couldn’t load who has replied. Refresh the page to try again.",
+    "loadFailed": "Couldn’t load who has replied. Refresh the page to try again.",
     "late": "after the due date",
     "due": {
       "label": "Due date",
@@ -625,7 +625,7 @@
         "due_in_past": "Choose a moment that hasn’t passed yet.",
         "class_locked": "The class is locked, so its dates stay as they are.",
         "not_teacher": "Only the class’s teacher can set a due date.",
-        "unknown": "We couldn’t save the date. Try again."
+        "unknown": "Couldn’t save the date. Try again."
       },
       "missing": "Pick a date first."
     }
@@ -677,7 +677,7 @@
     "upload": "Choose a logo",
     "hint": "Square, 512 × 512 px or bigger. JPEG, PNG or WebP, up to 5 MB.",
     "remove": "Remove",
-    "removeFailed": "We couldn’t take the logo off. Try again.",
+    "removeFailed": "Couldn’t take the logo off. Try again.",
     "removedNotice": "The logo is off. The space shows no picture now."
   },
   "card": {
@@ -702,7 +702,7 @@
     "title": "Assignments",
     "due": "Due {{day}}",
     "replied": "Replied",
-    "loadFailed": "We couldn’t load the assignments. Refresh the page to try again."
+    "loadFailed": "Couldn’t load the assignments. Refresh the page to try again."
   },
   "cover": {
     "kindOpen": "Open space",
@@ -791,7 +791,7 @@
     "shareWrite": "Start one",
     "threads": "Threads",
     "newThread": "New thread",
-    "threadsFailed": "We couldn’t load the threads. Check the connection and try again.",
+    "threadsFailed": "Couldn’t load the threads. Try again.",
     "noThreads": "No threads yet.",
     "due": "Due {{day}}",
     "classOnly": "Class only",

@@ -60454,6 +60454,32 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
     union all
     -- Step 11 (GUIDES-3): the writing guides, with the Guides home, their areas and their authors.
     select listed.path, listed.changed_on from public.sitemap_guide_entries() as listed
+    union all
+    -- Step 12 (SEO-FIX-5): each tag page with at least tag_page_story_minimum() listed stories,
+    -- under the tag as first written, so a new tag joins by itself once enough stories use it.
+    select '/discover/t/' || public.url_path_segment(tags.name), public.romania_today()
+    from public.tags
+    where tags.status = 'approved'
+      and (select count(*) from public.story_tags
+           where story_tags.tag_id = tags.id and public.story_is_searchable(story_tags.story_id))
+          >= public.tag_page_story_minimum()
+    union all
+    -- Step 13 (SEO-FIX-5): each legal document with a live version (terms, privacy notice,
+    -- community guidelines and the rest), at /legal/<document>, dated by its newest version.
+    select '/legal/' || documents.slug, max(versions.published_at)::date
+    from public.legal_documents as documents
+    join public.legal_document_versions as versions
+      on versions.document_id = documents.id and versions.published_at <= now()
+    group by documents.slug
+    union all
+    -- Step 14 (SEO-FIX-6): each genre page for every age with at least tag_page_story_minimum()
+    -- listed stories, so a genre staff add later joins by itself once enough stories use it.
+    select '/discover/g/' || genres.slug, public.romania_today()
+    from public.genres
+    where genres.minimum_rating = 'all_ages'
+      and (select count(*) from public.stories
+           where stories.genre_slugs @> array[genres.slug] and public.story_is_searchable(stories.id))
+          >= public.tag_page_story_minimum()
   );
 $$;
 
@@ -65134,6 +65160,85 @@ COMMENT ON FUNCTION "public"."story_list_row_extras"("list_kind" "text", "target
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  found_category_id uuid;
+  found_category_slug text;
+  found_tag_id uuid;
+  found_tag_name text;
+  found_genre_slug text;
+  found_genre_name text;
+  listed_ids uuid[];
+begin
+  -- Step 1: find the list; anything else has no head.
+  if list_kind = 'category' then
+    select categories.id, categories.slug into found_category_id, found_category_slug
+    from public.categories where categories.slug = list_key;
+    if found_category_id is null then return null; end if;
+    select coalesce(array_agg(stories.id), '{}') into listed_ids
+    from public.stories
+    where stories.category_id = found_category_id and public.story_is_searchable(stories.id);
+  elsif list_kind = 'tag' then
+    select tags.id, tags.name into found_tag_id, found_tag_name
+    from public.tags
+    -- Only an approved tag: a waiting one is seen by its writer alone, a rejected one by nobody
+    -- (CMS-1e).
+    where tags.normalised_name = public.normalise_tag(list_key) and tags.status = 'approved';
+    if found_tag_id is null then return null; end if;
+    select coalesce(array_agg(story_tags.story_id), '{}') into listed_ids
+    from public.story_tags
+    where story_tags.tag_id = found_tag_id and public.story_is_searchable(story_tags.story_id);
+  elsif list_kind = 'genre' then
+    -- SEO-FIX-6: a genre for every age only. An 18+ genre (Erotica) gets no page of its own for
+    -- search engines: visitors and under-18s can't open it, so it would be an empty page.
+    select genres.slug, genres.name_ro into found_genre_slug, found_genre_name
+    from public.genres
+    where genres.slug = list_key and genres.minimum_rating = 'all_ages';
+    if found_genre_slug is null then return null; end if;
+    -- The GIN index on genre_slugs finds the stories (S1-E3-01).
+    select coalesce(array_agg(stories.id), '{}') into listed_ids
+    from public.stories
+    where stories.genre_slugs @> array[found_genre_slug] and public.story_is_searchable(stories.id);
+  else
+    return null;
+  end if;
+  -- Step 2: the count, whether the page may be listed and the newest stories.
+  return jsonb_build_object(
+    'kind', list_kind,
+    'key', coalesce(found_category_slug, found_tag_name, found_genre_slug),
+    'name', coalesce(found_tag_name, found_genre_name),
+    'story_count', cardinality(listed_ids),
+    -- The line staff wrote under the page's title (BOOKS-A06, BOOKS-A09), in Romanian, the
+    -- language the app opens in, or English; null when there is none.
+    'line', public.list_page_line(list_kind, list_key, 'ro') ->> 'line',
+    'is_listed', case when list_kind = 'category' then cardinality(listed_ids) >= 1
+                      else cardinality(listed_ids) >= public.tag_page_story_minimum() end,
+    'stories', coalesce((
+      select jsonb_agg(jsonb_build_object('title', newest.title, 'slug', newest.slug)
+                       order by newest.first_published_at desc)
+      from (
+        select stories.title, stories.slug, stories.first_published_at
+        from public.stories
+        where stories.id = any (listed_ids)
+        order by stories.first_published_at desc nulls last
+        limit 12
+      ) as newest
+    ), '[]'::jsonb)
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") IS 'Search words for a category, tag or genre page: name, listed count, is_listed, newest 12 listed stories (SEO-FIX-5).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_listing_allows"("target" "public"."stories", "list_kind" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -67471,6 +67576,21 @@ COMMENT ON FUNCTION "public"."tag_name_problems"("target_tag_id" "uuid", "names"
 
 
 
+CREATE OR REPLACE FUNCTION "public"."tag_page_story_minimum"() RETURNS integer
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select 5;
+$$;
+
+
+ALTER FUNCTION "public"."tag_page_story_minimum"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."tag_page_story_minimum"() IS 'Fewest searchable stories before a tag page is listed for search engines (SEO-FIX-5).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."take_book_details"("item_kind" "text", "item_id" "uuid", "new_home_id" "uuid") RETURNS "jsonb"
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -69110,6 +69230,31 @@ ALTER FUNCTION "public"."update_story_plan"("story_slug" "text", "changes" "json
 
 
 COMMENT ON FUNCTION "public"."update_story_plan"("story_slug" "text", "changes" "jsonb") IS 'Changes the plan''s own fields of one of the caller''s stories: logline, series, target and what it counts, kind of poems, added areas, writing status, publishing route and linked project (S1-E17-03, S1-E17-04, NEWLOOK-8a-2).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."url_path_segment"("segment" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select coalesce(string_agg(
+    case
+      -- Characters encodeURIComponent() leaves as they are stay one character.
+      when characters.letter ~ '^[A-Za-z0-9_.!~*''()-]$' then characters.letter
+      -- Every other character becomes %XX for each byte of its UTF-8 form.
+      else upper(regexp_replace(encode(convert_to(characters.letter, 'UTF8'), 'hex'),
+                                '(..)', '%\1', 'g'))
+    end, '' order by characters.position), '')
+  from regexp_split_to_table(coalesce(segment, ''), '') with ordinality
+    as characters (letter, position)
+  where characters.letter <> '';
+$_$;
+
+
+ALTER FUNCTION "public"."url_path_segment"("segment" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."url_path_segment"("segment" "text") IS 'One address part percent-encoded like encodeURIComponent(), for sitemap tag addresses (SEO-FIX-5).';
 
 
 
@@ -94195,6 +94340,12 @@ GRANT ALL ON FUNCTION "public"."story_list_genres"() TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."story_list_row_extras"("list_kind" "text", "target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") TO "authenticated";
 
 
 

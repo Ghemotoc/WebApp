@@ -61,7 +61,9 @@ describe('the help centre page', () => {
     expect(html).toContain(
       '<link rel="alternate" hreflang="en-RO" href="https://example.test/ro/en/help">',
     );
-    expect(html).toContain(`<title data-page-head data-site-name="Brand">Ajutor · Brand</title>`);
+    expect(html).toContain(
+      `<title data-page-head data-site-name="Brand">Ajutor · Cont, scris, citit și siguranță · Brand</title>`,
+    );
     expect(html).toContain(`<h1>${romanianCommon.website.help.heading}</h1>`);
     expect(html).not.toContain('noindex');
   });

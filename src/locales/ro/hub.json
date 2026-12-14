@@ -20,7 +20,7 @@
       "open": "Vezi concursul",
       "openLabel": "Vezi concursul: {{name}}",
       "none": "Niciun concurs nu primește înscrieri acum. Concursurile noi apar aici.",
-      "loadFailed": "Nu am putut încărca concursurile. Verifică conexiunea și încearcă din nou.",
+      "loadFailed": "Nu am putut încărca concursurile. Încearcă din nou.",
       "heading": "Deschise acum pentru înscrieri",
       "enter": "Intră în concurs",
       "enterLabel": "Intră în concurs: {{name}}",
@@ -49,7 +49,7 @@
       "write": "Scrie pornind de la temă",
       "another": "Altă temă",
       "writingFrom": "Scrii pornind de la tema aceasta",
-      "loadFailed": "Nu am putut încărca tema de scris. Verifică conexiunea și încearcă din nou.",
+      "loadFailed": "Nu am putut încărca tema de scris. Încearcă din nou.",
       "empty": "Aici apare în curând o nouă temă.",
       "bestThree": "cele mai bune trei ajung în Alese din tema săptămânii",
       "bestThreeFirst": "Cele mai bune trei ajung în Alese din tema săptămânii"
@@ -96,7 +96,7 @@
       "paid": "Plătit",
       "openLabel": "{{title}} (deschide pagina organizatorului într-o filă nouă)",
       "outsideNote": "Apelurile vin de la alți organizatori. Citește regulile lor înainte să trimiți texte.",
-      "loadFailed": "Nu am putut încărca apelurile de texte. Verifică conexiunea și încearcă din nou.",
+      "loadFailed": "Nu am putut încărca apelurile de texte. Încearcă din nou.",
       "intro": "Reviste și antologii care caută scriitori.",
       "empty": "Niciun apel nu e deschis acum."
     },
@@ -108,7 +108,7 @@
       "followers": "urmăritori",
       "fewerThanFive": "mai puțin de 5",
       "seeStatistics": "Toate cifrele",
-      "loadFailed": "Nu am putut încărca cifrele săptămânii. Verifică conexiunea și încearcă din nou.",
+      "loadFailed": "Nu am putut încărca cifrele săptămânii. Încearcă din nou.",
       "commentsOnParagraphs": "comentarii, {{paragraphs}} pe paragrafe",
       "followersInTotal": "urmăritori, {{total}} în total"
     },
@@ -128,7 +128,7 @@
         "nonfiction_essays": "Non-ficțiune",
         "plays": "Teatru"
       },
-      "loadFailed": "Nu am putut încărca scriitorul săptămânii. Verifică conexiunea și încearcă din nou.",
+      "loadFailed": "Nu am putut încărca scriitorul săptămânii. Încearcă din nou.",
       "empty": "Încă nu avem un scriitor al săptămânii. Echipa alege unul în fiecare săptămână."
     },
     "writingDays": {
@@ -164,7 +164,7 @@
       "closesToday": "se încheie azi",
       "wordsOfGoal": "{{words}} din {{goal}} de cuvinte",
       "monthLine": "{{words}} din {{goal}} de cuvinte · {{percent}}% din obiectiv",
-      "loadFailed": "Nu am putut încărca zilele de scris. Verifică conexiunea și încearcă din nou."
+      "loadFailed": "Nu am putut încărca zilele de scris. Încearcă din nou."
     },
     "milestones": {
       "heading": "Repere luna aceasta",
@@ -202,7 +202,7 @@
       "start": "Începe ziua 1",
       "continue": "Continuă ziua {{day}}",
       "readAgain": "Citește din nou traseul",
-      "loadFailed": "Nu am putut încărca traseul de învățare. Verifică conexiunea și încearcă din nou.",
+      "loadFailed": "Nu am putut încărca traseul de învățare. Încearcă din nou.",
       "next": "următoarea",
       "notStarted": "neînceput"
     },
@@ -225,7 +225,7 @@
         "18_plus": "18+"
       },
       "remindFailed": "Nu am putut schimba mementoul. Poate că sesiunea a început. Încearcă din nou.",
-      "loadFailed": "Nu am putut încărca sesiunile live. Verifică conexiunea și încearcă din nou.",
+      "loadFailed": "Nu am putut încărca sesiunile live. Încearcă din nou.",
       "kind": "Sesiune",
       "liveTitle": "În direct: {{title}}",
       "empty": "Încă nu sunt sesiuni live programate."
@@ -345,7 +345,7 @@
       "heading": "Discuții săptămâna aceasta",
       "together": "Împreună",
       "empty": "Nimic nou în Împreună de la ultima vizită.",
-      "loadFailed": "Nu am putut încărca Împreună. Verifică conexiunea și încearcă din nou.",
+      "loadFailed": "Nu am putut încărca Împreună. Încearcă din nou.",
       "meta_one": "{{forum}} · {{count}} mesaj nou",
       "meta_few": "{{forum}} · {{count}} mesaje noi",
       "meta_other": "{{forum}} · {{count}} de mesaje noi"
@@ -368,7 +368,7 @@
       "resultsOn": "Rezultate pe {{day}}",
       "winner": "Premiul I: {{name}}",
       "resultsEmpty": "Încă nu sunt rezultate. Concursurile încheiate apar aici după ce juriul le publică.",
-      "resultsLoadFailed": "Nu am putut încărca rezultatele. Verifică conexiunea și încearcă din nou."
+      "resultsLoadFailed": "Nu am putut încărca rezultatele. Încearcă din nou."
     },
     "readingGoal": {
       "progress_one": "{{done}} din {{count}} poveste luna aceasta",
@@ -390,7 +390,7 @@
     "deleteConfirm": "Șterge",
     "keep": "Păstrează",
     "loading": "Se încarcă…",
-    "loadFailed": "Nu am putut încărca lista. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca lista. Încearcă din nou.",
     "failures": {
       "not_allowed": "Contul acesta nu poate schimba Spațiul scriitorilor.",
       "day_taken": "O altă temă începe deja în ziua aceea. Alege altă zi.",
@@ -532,7 +532,7 @@
       "heading": "Ghiduri pas cu pas",
       "intro": "Ajutor pas cu pas pentru folosirea {{productName}}.",
       "none": "Ghidurile sunt pe drum. Până atunci, Centrul de ajutor are răspunsurile.",
-      "loadFailed": "Nu am putut încărca ghidurile. Verifică conexiunea și încearcă din nou."
+      "loadFailed": "Nu am putut încărca ghidurile. Încearcă din nou."
     },
     "more": {
       "heading": "Mai mult ajutor",

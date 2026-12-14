@@ -43,9 +43,7 @@ describe('the undo note', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
     });
-    expect(
-      screen.getByText('That couldn’t be undone. Try again from the page.'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Couldn’t undo. Try again from the page.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Undo' })).not.toBeInTheDocument();
   });
 

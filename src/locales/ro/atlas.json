@@ -19,7 +19,7 @@
     "heading": "Atlasul poveștii",
     "lead": "Personaje, locuri, legături și ordinea lucrurilor, ținute lângă fiecare poveste. Doar scriitorul vede un plan, până când o parte e arătată cititorilor.",
     "privateNote": "Doar tu vezi un plan, dacă nu alegi ce văd cititorii.",
-    "loadFailed": "Planurile nu s-au încărcat. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Planurile nu s-au încărcat. Încearcă din nou.",
     "wordsOnly_one": "{{formatted}} cuvânt",
     "wordsOnly_few": "{{formatted}} cuvinte",
     "wordsOnly_other": "{{formatted}} de cuvinte",
@@ -54,7 +54,7 @@
   },
   "signedOut": "Intră în cont ca să plănuiești povești.",
   "notFound": "Nu am găsit povestea în cont. Poate a fost ștearsă.",
-  "loadFailed": "Planul nu s-a încărcat. Verifică-ți conexiunea și încearcă din nou.",
+  "loadFailed": "Planul nu s-a încărcat. Încearcă din nou.",
   "privateNote": "Doar scriitorul vede planul, până când o parte e arătată cititorilor.",
   "save": {
     "saving": "Se salvează…",
@@ -177,7 +177,7 @@
     "chooseNote": "Sau adaugă unul cu Personaj nou. Indiciul dispare după 3 vizite.",
     "backToCast": "Personaje",
     "notFound": "Personajul acesta nu mai este în poveste.",
-    "createFailed": "Personajul nu a fost adăugat. Verifică-ți conexiunea și încearcă din nou.",
+    "createFailed": "Personajul nu a fost adăugat. Încearcă din nou.",
     "name": "Nume",
     "nameRequired": "Dă-i personajului un nume.",
     "roleLabel": "Rol",
@@ -252,17 +252,17 @@
       "cancel": "Renunță",
       "save": "Salvează",
       "nameRequired": "Dă un nume detaliului.",
-      "failed": "Nu s-a salvat. O poveste are cel mult 40 de detalii; verifică conexiunea și încearcă din nou.",
+      "failed": "Nu s-a salvat. O poveste are cel mult 40 de detalii; încearcă din nou.",
       "addGroup": "Adaugă un grup de detalii",
       "groupName": "Numele grupului",
       "groupNameHint": "De exemplu „Magie” sau „Școală”.",
       "firstDetail": "Primul detaliu",
       "addGroupConfirm": "Adaugă grupul",
       "groupNameRequired": "Dă un nume grupului.",
-      "groupFailed": "Nu s-a salvat. O poveste are cel mult 40 de detalii; verifică conexiunea și încearcă din nou.",
+      "groupFailed": "Nu s-a salvat. O poveste are cel mult 40 de detalii; încearcă din nou.",
       "renameGroup": "Redenumește grupul",
       "renameGroupNamed": "Redenumește grupul {{group}}",
-      "renameFailed": "Nu s-a salvat. Verifică conexiunea și încearcă din nou.",
+      "renameFailed": "Nu s-a salvat. Încearcă din nou.",
       "nameTaken": "Există deja aici un detaliu cu acest nume. Unul scos se aduce înapoi din pagina Pe scurt.",
       "groupNameTaken": "Alt grup are acest nume. Încearcă altul."
     },
@@ -273,7 +273,7 @@
       "alt": "Descrie imaginea",
       "altHint": "Pentru cine nu o poate vedea.",
       "remove": "Scoate imaginea",
-      "removeFailed": "Imaginea nu a fost scoasă. Verifică-ți conexiunea și încearcă din nou.",
+      "removeFailed": "Imaginea nu a fost scoasă. Încearcă din nou.",
       "checking": "Imaginea ta este verificată. Apare aici după ce trece verificarea.",
       "waiting_for_person": "Un om din echipa noastră se va uita mai întâi la imagine.",
       "removed": "Echipa de moderare a scos imaginea aceasta."
@@ -285,7 +285,7 @@
       "confirm": "Ștergi personajul {{name}}? Pleacă și imaginea lui, iar asta nu se poate anula.",
       "yes": "Da, șterge",
       "keep": "Păstrează-l pe {{name}}",
-      "failed": "Personajul nu a fost șters. Verifică-ți conexiunea și încearcă din nou."
+      "failed": "Personajul nu a fost șters. Încearcă din nou."
     },
     "glance": {
       "none": "Încă nu ai personaje.",
@@ -305,7 +305,7 @@
     "restore": "Adu-l înapoi",
     "removedNote": "Scos: ascuns de pe fișe, cu tot ce ai scris păstrat.",
     "nameRequired": "Dă-i câmpului un nume.",
-    "failed": "Nu s-a salvat. Verifică-ți conexiunea și încearcă din nou."
+    "failed": "Nu s-a salvat. Încearcă din nou."
   },
   "connections": {
     "heading": "Relații",
@@ -385,7 +385,7 @@
       "alreadyThere": "Legătura aceasta există deja.",
       "pickBoth": "Alege ambele personaje.",
       "labelRequired": "Scrie eticheta ta pentru această legătură.",
-      "failed": "Legătura nu a fost salvată. Verifică-ți conexiunea și încearcă din nou.",
+      "failed": "Legătura nu a fost salvată. Încearcă din nou.",
       "cousinDegree": "Ce fel de veri",
       "cousinDegree1": "Veri primari",
       "cousinDegree2": "Veri de-al doilea",
@@ -410,7 +410,7 @@
       "count_other": "{{count}} de legături",
       "delete": "Șterge",
       "deletedUndo": "Ștearsă.",
-      "failed": "Legătura nu a fost ștearsă. Verifică-ți conexiunea și încearcă din nou."
+      "failed": "Legătura nu a fost ștearsă. Încearcă din nou."
     },
     "map": {
       "region": "Harta legăturilor; pe ecrane mici se derulează în lateral",
@@ -423,7 +423,7 @@
       "coloursButton": "Culorile categoriilor",
       "coloursIntro": "Alege o culoare pentru fiecare categorie. Harta și lista o urmează.",
       "colourFor": "Culoarea pentru {{category}}",
-      "colourFailed": "Culoarea nu a fost salvată. Verifică conexiunea și încearcă din nou.",
+      "colourFailed": "Culoarea nu a fost salvată. Încearcă din nou.",
       "swatches": {
         "blue": "Albastru",
         "pink": "Roz",
@@ -488,7 +488,7 @@
       "newEntryIn": "Intrare nouă în {{section}}",
       "newEntryName": "Intrare nouă",
       "noEntries": "Încă nu ai intrări.",
-      "createFailed": "Intrarea nu a fost creată. Verifică-ți conexiunea și încearcă din nou."
+      "createFailed": "Intrarea nu a fost creată. Încearcă din nou."
     },
     "pick": "Alege o intrare ca s-o citești sau organizează secțiunile aici.",
     "entryNotFound": "Intrarea aceasta nu mai e în lumea poveștii.",
@@ -502,7 +502,7 @@
       "moveUp": "Mută {{name}} mai sus",
       "moveDown": "Mută {{name}} mai jos",
       "drag": "Trage ca să muți {{name}}",
-      "moveFailed": "Ordinea nu a fost salvată. Verifică-ți conexiunea și încearcă din nou.",
+      "moveFailed": "Ordinea nu a fost salvată. Încearcă din nou.",
       "entries_one": "{{count}} intrare",
       "entries_few": "{{count}} intrări",
       "entries_other": "{{count}} de intrări",
@@ -512,12 +512,12 @@
       "yes": "Da, șterge",
       "keep": "Păstreaz-o",
       "notEmpty": "Mută sau șterge mai întâi intrările: doar o secțiune goală poate fi ștearsă.",
-      "deleteFailed": "Secțiunea nu a fost ștearsă. Verifică-ți conexiunea și încearcă din nou.",
+      "deleteFailed": "Secțiunea nu a fost ștearsă. Încearcă din nou.",
       "addHeading": "Adaugă o secțiune",
       "addName": "Numele secțiunii noi",
       "add": "Adaugă secțiunea",
       "nameRequired": "Dă-i un nume secțiunii.",
-      "addFailed": "Secțiunea nu a fost adăugată. Verifică-ți conexiunea și încearcă din nou."
+      "addFailed": "Secțiunea nu a fost adăugată. Încearcă din nou."
     },
     "entry": {
       "edit": "Editează",
@@ -536,7 +536,7 @@
         "confirm": "Ștergi „{{title}}”? Asta nu se poate anula.",
         "yes": "Da, șterge",
         "keep": "Păstreaz-o",
-        "failed": "Intrarea nu a fost ștearsă. Verifică-ți conexiunea și încearcă din nou."
+        "failed": "Intrarea nu a fost ștearsă. Încearcă din nou."
       }
     }
   },
@@ -670,20 +670,20 @@
         "addSubmit": "Adaugă",
         "cancel": "Renunță",
         "nameRequired": "Dă un nume actului.",
-        "addFailed": "Nu s-a adăugat. Verifică conexiunea și încearcă din nou.",
+        "addFailed": "Nu s-a adăugat. Încearcă din nou.",
         "tooMany": "O poveste are cel mult 100 de acte. Șterge unul ca să adaugi altul.",
         "nameTaken": "Alt act are acest nume. Încearcă altul.",
         "edit": "Editează actul",
         "editNamed": "Editează actul: {{name}}",
         "save": "Salvează",
-        "saveFailed": "Nu s-a salvat. Verifică conexiunea și încearcă din nou.",
+        "saveFailed": "Nu s-a salvat. Încearcă din nou.",
         "delete": "Șterge actul",
         "deleteQuestion_one": "Ștergi {{name}}? {{count}} capitol rămâne în carte, la Fără act.",
         "deleteQuestion_few": "Ștergi {{name}}? {{count}} capitole rămân în carte, la Fără act.",
         "deleteQuestion_other": "Ștergi {{name}}? {{count}} de capitole rămân în carte, la Fără act.",
         "deleteQuestionEmpty": "Ștergi {{name}}? Nu are capitole.",
         "keep": "Păstrează actul",
-        "deleteFailed": "Nu s-a șters. Verifică conexiunea și încearcă din nou."
+        "deleteFailed": "Nu s-a șters. Încearcă din nou."
       },
       "moves": {
         "earlier": "Mai devreme",
@@ -793,7 +793,7 @@
       "lineHint": "Și Enter o adaugă. Scrie [[un nume]] ca s-o legi de un personaj sau o intrare.",
       "button": "Adaugă",
       "empty": "Scrie ceva mai întâi.",
-      "failed": "N-am putut s-o adăugăm. Verifică conexiunea și încearcă din nou.",
+      "failed": "N-am putut s-o adăugăm. Încearcă din nou.",
       "linePlaceholder": "Ajunge un rând"
     },
     "kinds": {
@@ -868,17 +868,17 @@
       "addSubmit": "Adaugă",
       "cancel": "Renunță",
       "nameRequired": "Dă un nume detaliului.",
-      "addFailed": "Nu s-a adăugat. Verifică conexiunea și încearcă din nou.",
+      "addFailed": "Nu s-a adăugat. Încearcă din nou.",
       "tooMany": "O poveste are aici cel mult 12 detalii. Șterge unul ca să adaugi altul.",
       "nameTaken": "Altă notă sau alt detaliu are acest nume. Încearcă altul.",
       "edit": "Editează detaliul",
       "editNamed": "Editează detaliul: {{name}}",
       "save": "Salvează",
-      "saveFailed": "Nu s-a salvat. Verifică conexiunea și încearcă din nou.",
+      "saveFailed": "Nu s-a salvat. Încearcă din nou.",
       "delete": "Șterge detaliul",
       "deleteQuestion": "Ștergi {{name}} și textul din el?",
       "keep": "Păstrează detaliul",
-      "deleteFailed": "Nu s-a șters. Verifică conexiunea și încearcă din nou."
+      "deleteFailed": "Nu s-a șters. Încearcă din nou."
     },
     "backCover": {
       "heading": "Coperta a patra",
@@ -930,7 +930,7 @@
     "count_one": "{{count}} rezultat pentru „{{query}}”",
     "count_few": "{{count}} rezultate pentru „{{query}}”",
     "count_other": "{{count}} de rezultate pentru „{{query}}”",
-    "failed": "N-am putut căuta în poveste. Verifică conexiunea și încearcă din nou.",
+    "failed": "N-am putut căuta în poveste. Încearcă din nou.",
     "kinds": {
       "character": "Personaje",
       "relationship": "Relații",
@@ -1010,7 +1010,7 @@
       "showFrom": "Cititorii văd de la",
       "fromStart": "Început",
       "chapterOption": "Capitolul {{number}}: {{title}}",
-      "saveFailed": "Nu s-a salvat. Verifică-ți conexiunea și încearcă din nou."
+      "saveFailed": "Nu s-a salvat. Încearcă din nou."
     },
     "parts": {
       "label": "Părți din fișă pe care le văd cititorii",
@@ -1077,7 +1077,7 @@
     "eyebrow": "Lumea poveștii",
     "navLabel": "Părți din lumea poveștii",
     "notFound": "Asta nu e disponibilă. Poate autorul n-o împărtășește sau povestea nu mai e disponibilă.",
-    "loadFailed": "Nu s-a putut încărca. Verifică-ți conexiunea și încearcă din nou.",
+    "loadFailed": "Nu s-a putut încărca. Încearcă din nou.",
     "guard": "Apare de la capitolul {{number}}: {{title}}",
     "areas": {
       "characters": "Personaje",
@@ -1145,7 +1145,7 @@
     "chapters_few": "{{count}} capitole",
     "chapters_other": "{{count}} de capitole",
     "premiumNote": "Seriile fac parte din premium.",
-    "changeFailed": "Nu s-a salvat. Verifică conexiunea și încearcă din nou.",
+    "changeFailed": "Nu s-a salvat. Încearcă din nou.",
     "dialog": {
       "lead": "Cărțile dintr-o serie au un singur Atlas: un personaj sau un loc se scrie o dată și rămâne la fel în fiecare carte.",
       "name": "Numele seriei",
@@ -1162,7 +1162,7 @@
       "later": "Mai târziu: {{title}}",
       "next": "Mai departe: ce aduc cărțile",
       "cancel": "Renunță",
-      "failed": "Seria nu s-a făcut. Verifică conexiunea și încearcă din nou.",
+      "failed": "Seria nu s-a făcut. Încearcă din nou.",
       "inAnotherSeries": "Una dintre aceste povești e deja într-o serie."
     },
     "atlas": {
@@ -1307,7 +1307,7 @@
       "move": {
         "button": "Mută în serie",
         "note": "Apoi fiecare carte din {{name}} îl poate folosi.",
-        "failed": "Nu s-a mutat. Verifică-ți conexiunea și încearcă din nou.",
+        "failed": "Nu s-a mutat. Încearcă din nou.",
         "moved": "Mutat în {{name}}."
       },
       "deleteConfirm": "Ștergi {{name}}? Dispare din fiecare carte a seriei, iar asta nu se poate anula.",
@@ -1321,8 +1321,8 @@
         "addLabel": "Adaugă {{name}}",
         "madeIn": "Creat în {{title}}",
         "close": "Închide",
-        "failed": "Nu s-a adăugat. Verifică-ți conexiunea și încearcă din nou.",
-        "loadFailed": "Elementele din serie nu s-au încărcat. Verifică-ți conexiunea și încearcă din nou."
+        "failed": "Nu s-a adăugat. Încearcă din nou.",
+        "loadFailed": "Elementele din serie nu s-au încărcat. Încearcă din nou."
       },
       "switcherOption": "{{name}} (serie)"
     },
@@ -1374,7 +1374,7 @@
       "add": "Adaugă în serie",
       "back": "Înapoi",
       "stays": "Firul poveștii, planurile capitolelor și pagina de marketing rămân mereu la carte.",
-      "failed": "Cartea nu a fost adăugată. Verifică-ți conexiunea și încearcă din nou."
+      "failed": "Cartea nu a fost adăugată. Încearcă din nou."
     }
   },
   "download": {

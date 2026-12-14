@@ -92,7 +92,7 @@ async function signUpAndConfirm(page: Page, address: string) {
   // The join form (JOIN-1, LEGAL 12 Dec) asks for the password once and has no tick-box.
   await fillBirthDate(page, '1990-03-14');
   await page.getByRole('button', { name: 'Join free' }).click();
-  await expect(page.getByRole('status').getByText(/We sent a link to/)).toBeVisible();
+  await expect(page.getByRole('status').getByText(/Link sent to/)).toBeVisible();
   const email = await waitForEmail(address);
   await page.goto(appPathFromEmail(email.HTML));
   await expect(page.getByRole('heading', { name: 'Email confirmed' })).toBeVisible();

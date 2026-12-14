@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { SearchInput } from '@/components/ui/SearchInput';
+import { useSearchTitle } from '@/lib/useSearchTitle';
 import {
   helpPageContentSchema,
   questionContentSchema,
@@ -104,6 +105,7 @@ function PopularQuestions({ questions }: { questions: ParsedEntry<QuestionConten
  */
 export function HelpCentrePage() {
   const { t } = useTranslation();
+  const searchTitle = useSearchTitle(t('website.help.eyebrow'), 'help_home');
   const [query, setQuery] = useState('');
   const pages = useWebsiteContent('help_page', helpPageContentSchema);
   const questions = useWebsiteContent('question', questionContentSchema);
@@ -118,7 +120,8 @@ export function HelpCentrePage() {
   const matchCount = shownPages.length + shownQuestions.length;
   return (
     <>
-      <title>{t('website.help.documentTitle')}</title>
+      {/* SEO-FIX-4: "Help · Accounts, writing, reading and safety · SiteName", as the server. */}
+      <title>{searchTitle}</title>
       <HelpHeader query={query} onQueryChange={setQuery} />
       <PageContainer className="flex flex-col gap-12 pt-12 pb-16 lg:gap-14">
         {(pages.readFailed || questions.readFailed) && (

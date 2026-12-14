@@ -95,7 +95,7 @@ test.describe('Download stories', () => {
     );
     // Step 3: the same choice again, unchanged, offers the files already made (criterion 4).
     await block.getByRole('button', { name: 'Get files' }).click();
-    await expect(block.getByText(/Nothing has changed since you made these/)).toBeVisible();
+    await expect(block.getByText(/Nothing changed since the last copy/)).toBeVisible();
     expect(runSql(`select count(*) from public.exports where kind = 'my_stories';`).trim()).toBe(
       '1',
     );
@@ -141,9 +141,7 @@ test.describe('Download stories', () => {
     await block.getByLabel('The plan from Story Atlas', { exact: true }).uncheck();
     await block.getByLabel('Chosen chapters only').check();
     await block.getByRole('button', { name: 'Get files' }).click();
-    await expect(
-      block.getByText('Choose at least one chapter, or pick All chapters.'),
-    ).toBeVisible();
+    await expect(block.getByText('Choose a chapter, or All chapters.')).toBeVisible();
     await block.getByLabel('Chapter 2: The second station (draft)').check();
     await block.getByRole('button', { name: 'Get files' }).click();
     await expect(block.getByText(/1 chosen chapter as a Word file/)).toBeVisible({
@@ -210,7 +208,7 @@ test.describe('Download stories', () => {
 
   test('a reader with no stories is told there is nothing to download yet', async ({ browser }) => {
     const { context, block } = await openBlock(browser, 'kid_14_ok');
-    await expect(block.getByText(/You haven’t started a story yet/)).toBeVisible();
+    await expect(block.getByText(/No stories yet/)).toBeVisible();
     await expect(block.getByRole('button', { name: 'Get files' })).toHaveCount(0);
     await context.close();
   });

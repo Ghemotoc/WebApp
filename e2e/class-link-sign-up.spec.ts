@@ -104,7 +104,7 @@ test.describe('the class link as the invitation (IDEAS-3c)', () => {
     await page.getByLabel('Password', { exact: true }).fill('a long enough passphrase');
     await fillBirthDate(page, '1990-03-14');
     await page.getByRole('button', { name: 'Join free' }).click();
-    await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
+    await expect(page.getByRole('status').getByText(/Link sent/)).toBeVisible();
     // Criterion 1: the account is a member of the class from the start.
     const status = runSql(`select space_members.status from public.space_members
       join auth.users on users.id = space_members.user_id
@@ -115,11 +115,7 @@ test.describe('the class link as the invitation (IDEAS-3c)', () => {
 
   test('a used-up class code is dropped, and sign-up stays open', async ({ page }) => {
     await openSignedOut(page, `/join/${onePlace}`);
-    await expect(
-      page.getByText(
-        'This invitation link no longer works, but you don’t need one: create an account below.',
-      ),
-    ).toBeVisible();
+    await expect(page.getByText('No invitation needed. Create an account below.')).toBeVisible();
     await expect(page.getByLabel('Invitation code')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Join free' })).toBeVisible();
     // A new code for the accessibility views. Only now: a new code stops the old one at once.

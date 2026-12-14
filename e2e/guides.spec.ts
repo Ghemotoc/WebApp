@@ -54,8 +54,9 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
   }) => {
     const html = await (await request.get(guideAddress)).text();
     // The seeded guide has a search title, and staff's search title wins in the tab (S1-E11-37).
+    // It is already past 60 characters, so the site's name stays off (SEO-FIX-4, fitSearchTitle).
     expect(html).toMatch(
-      /<title[^>]*>How to start a story: 5 steps for a first page readers keep reading · [^<]+<\/title>/,
+      /<title[^>]*>How to start a story: 5 steps for a first page readers keep reading<\/title>/,
     );
     expect(html).toContain(`<link rel="canonical" href="`);
     expect(html).toContain(`${guideAddress}">`);

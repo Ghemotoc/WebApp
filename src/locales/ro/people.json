@@ -1,6 +1,5 @@
 {
   "profile": {
-    "documentTitle": "{{name}} (@{{handle}}) · {{productName}}",
     "eyebrow": "Scriitor",
     "handleAndJoined": "@{{handle}} · Aici din {{date}}",
     "noBio": "Încă nu are o descriere.",
@@ -29,7 +28,7 @@
     "unavailableTitle": "Profilul nu este disponibil",
     "unavailableBody": "Numele de utilizator poate fi greșit sau profilul a fost eliminat.",
     "goHome": "Mergi la Acasă",
-    "loadFailed": "Nu am putut încărca profilul. Verifică-ți conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca profilul. Încearcă din nou.",
     "youBlockTitle": "Ai blocat contul @{{handle}}",
     "youBlockBody": "Nu vă vedeți poveștile unul altuia, iar persoana nu îți poate găsi profilul și nu te poate urmări. Nu i se spune nimic.",
     "limitedNote": "{{name}} arată restul profilului doar unor oameni anume.",
@@ -172,7 +171,7 @@
   "bookshelves": {
     "documentTitle": "Rafturile lui {{name}} · {{productName}}",
     "none": "{{name}} nu are încă niciun raft public.",
-    "loadFailed": "Nu am putut încărca rafturile. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca rafturile. Încearcă din nou.",
     "readingLists": "Liste de lectură",
     "publicHeading": "Rafturi publice",
     "books_one": "{{count}} carte",
@@ -193,7 +192,7 @@
     "noneCompleted": "{{name}} nu are încă nicio poveste terminată.",
     "loadMore": "Arată încă {{count}}",
     "loadingMore": "Se încarcă…",
-    "loadFailed": "Nu am putut încărca poveștile. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca poveștile. Încearcă din nou.",
     "order": "Cele actualizate recent primele",
     "reads_one": "{{shown}} citire",
     "reads_few": "{{shown}} citiri",

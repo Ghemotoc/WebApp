@@ -153,9 +153,7 @@ test.describe('Website CMS (S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08)', () => {
     await expect(page.getByRole('link', { name: 'Reporting and safety' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Getting started' })).toHaveCount(0);
     await page.getByRole('searchbox', { name: 'Search help' }).fill('zzzz nothing');
-    await expect(
-      page.getByText('Nothing matches. Try other words, or ask us below.'),
-    ).toBeVisible();
+    await expect(page.getByText('No match. Try other words, or ask us below.')).toBeVisible();
   });
 
   test('a moderator is told the page is not theirs', async ({ browser }) => {

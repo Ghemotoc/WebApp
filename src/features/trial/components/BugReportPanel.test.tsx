@@ -75,7 +75,7 @@ describe('the Report a bug panel', () => {
     const box = await openPanel();
     fireEvent.change(box, { target: { value: 'The page went blank.' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
-    expect((await screen.findByRole('alert')).textContent).toContain('couldn’t send the report');
+    expect((await screen.findByRole('alert')).textContent).toContain('Couldn’t send the report');
     await waitFor(() =>
       expect(
         (screen.getByRole('textbox', { name: 'What happened?' }) as HTMLTextAreaElement).value,
