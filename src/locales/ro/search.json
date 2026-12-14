@@ -2,11 +2,11 @@
   "page": {
     "documentTitle": "Căutare · {{productName}}",
     "heading": "Căutare",
-    "tooShort": "Scrie cel puțin 2 litere ca să cauți.",
-    "loadFailed": "Căutarea nu merge acum. Încearcă din nou peste puțin timp.",
+    "tooShort": "Scrie cel puțin 2 litere.",
+    "loadFailed": "Căutarea nu merge. Încearcă din nou curând.",
     "writersToTry": "Scriitori de încercat",
     "sideLabel": "Scriitori de încercat",
-    "start": "Găsește o poveste după titlu, după o etichetă sau după numele scriitorului."
+    "start": "Caută după titlu, etichetă sau scriitor."
   },
   "form": {
     "label": "Caută povești, scriitori și în Împreună",
@@ -49,7 +49,7 @@
     "heading": "Căutări recente",
     "clear": "Șterge",
     "remove": "Scoate „{{term}}” din căutările recente",
-    "note": "Păstrate doar în acest browser. Doar tu le vezi."
+    "note": "Păstrate în acest browser. Doar tu le vezi."
   },
   "tabs": {
     "label": "Rezultate",
@@ -96,7 +96,7 @@
     "none": "Nicio poveste nu se potrivește cu „{{term}}”",
     "tipSpelling": "Verifică scrierea.",
     "tipFewer": "Folosește mai puține cuvinte sau mai scurte.",
-    "tipTag": "Caută o etichetă, de exemplu „fantasy”.",
+    "tipTag": "Încearcă o etichetă, de exemplu „fantasy”.",
     "headingFiltered_one": "{{count}} poveste",
     "headingFiltered_few": "{{count}} povești",
     "headingFiltered_other": "{{count}} de povești",

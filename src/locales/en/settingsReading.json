@@ -1,7 +1,7 @@
 {
   "chapters": {
     "heading": "How chapters look",
-    "intro": "The same choices as Aa in the reader. A change in either place shows in both, on every device.",
+    "intro": "Same choices as Aa in the reader, synced on every device.",
     "preview": "Preview",
     "previewText": "Every Thursday, 14 teenagers take the lift 200 metres down into an old salt mine to rehearse. Their choir director counts them on the way down."
   },
@@ -10,17 +10,17 @@
     "sidePanel": "Side panel when a chapter opens",
     "shown": "Shown",
     "hidden": "Hidden",
-    "hint": "Hidden gives the chapter the whole width. The reader remembers the last choice."
+    "hint": "Hidden gives the chapter full width. The reader remembers the last choice."
   },
   "days": {
     "heading": "Reading days",
-    "intro": "Only you see this. We keep the minutes for each day, for two weeks. The chart is in Library.",
-    "targetHint": "Any number from 1 to 600, or leave it empty for no target.",
-    "remindHint": "One notification that day, at the time you pick. Never about a missed day. Not between 22:00 and 07:00: those are quiet hours for under-18s."
+    "intro": "Only you see this. Daily minutes are kept for two weeks. The chart is in Library.",
+    "targetHint": "1 to 600, or empty for no target.",
+    "remindHint": "One notification that day at the chosen time, never about a missed day. Not between 22:00 and 07:00, quiet hours for under-18s."
   },
   "writing": {
     "heading": "Writing days",
-    "intro": "Only you see this. A day counts when new words are saved in the editor. Home and the Writers’ hub show the week.",
+    "intro": "Only you see this. A day counts when new words are saved. Home and the Writers’ hub show the week.",
     "target": "Writing days a week",
     "noTarget": "No target",
     "daysOption_one": "{{count}} day",
@@ -29,15 +29,15 @@
     "goal": "Writing month goal",
     "goalOption": "{{words}} words",
     "streak": "Keep a streak",
-    "streakHint": "Two rest days a week. A missed week ends it, and the last streak stays on show.",
-    "noStreakUnder18": "Under 18 there is no streak, only the days and the target.",
+    "streakHint": "Two rest days a week. A missed week ends it; the last streak stays on show.",
+    "noStreakUnder18": "Under 18: days and target only, no streak.",
     "saved": "Saved.",
     "saveFailed": "That change wasn’t saved. Try again.",
-    "loadFailed": "The writing days could not be loaded. Try again."
+    "loadFailed": "Couldn’t load writing days. Try again."
   },
   "offline": {
     "heading": "Offline reading",
     "label": "Comes with the apps",
-    "body": "Downloads, how much space they may use and Wi-Fi only will be here once the apps for computers and phones arrive, after the March 2027 test."
+    "body": "Downloads, storage and Wi-Fi only arrive here with the apps for computers and phones."
   }
 }

@@ -97,9 +97,7 @@ test.describe('liking a chapter (S1-E6-03)', () => {
     await page.getByRole('button', { name: 'Like this chapter 0 likes' }).click();
     // Within the held second the button already says Liked (design books 13: within 100 ms).
     await expect(page.getByRole('button', { name: 'Liked 1 like' })).toBeVisible({ timeout: 500 });
-    await expect(page.getByRole('alert')).toHaveText(
-      'Couldn’t save the like, so it’s back as it was. Try again.',
-    );
+    await expect(page.getByRole('alert')).toHaveText('Couldn’t save the like. Try again.');
     await expect(page.getByRole('button', { name: 'Like this chapter 0 likes' })).toBeVisible();
     await page.context().close();
   });

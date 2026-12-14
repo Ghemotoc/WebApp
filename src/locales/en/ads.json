@@ -7,9 +7,9 @@
     "category": "category {{name}}",
     "tag": "tag {{name}}",
     "language": "language {{name}}",
-    "promise": "Ads are never personalised, for anyone. We don’t use your age, what you read before or your device.",
-    "sponsored": "A sponsor, {{name}}, paid for this ad, and a person on our team checked it is suitable for every reader.",
-    "network": "This ad comes from Google’s ad network, which we set to never personalise ads and to leave out the categories we block, such as alcohol and gambling."
+    "promise": "Ads are never personalised, for anyone: not by age, reading history or device.",
+    "sponsored": "{{name}} paid for this ad, and our team checked it suits every reader.",
+    "network": "From Google’s ad network, set to never personalise and to block categories such as alcohol and gambling."
   },
   "house": {
     "from": "From {{productName}}",
@@ -40,7 +40,7 @@
     "copy": "Copy",
     "copyLabel": "Copy the code {{code}}",
     "copied": "Copied.",
-    "copyFailed": "Your browser didn’t allow copying. Select the code to copy it.",
+    "copyFailed": "The browser blocked copying. Select the code to copy it.",
     "by": "Sponsored by"
   }
 }

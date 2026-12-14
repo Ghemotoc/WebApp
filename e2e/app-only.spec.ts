@@ -99,7 +99,7 @@ test.describe('app only stories behind their switch (GAPS-15)', () => {
     ).toBeVisible();
     await expect(page.getByText(chapterText)).toHaveCount(0);
     await page.getByRole('link', { name: 'Back to the story' }).click();
-    await expect(page.getByText('publishes this story in the app only')).toBeVisible();
+    await expect(page.getByText('publishes this in the app only')).toBeVisible();
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );

@@ -262,7 +262,7 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
     // The interface opens in Romanian for everyone (decided 17 Oct 2026, 11:48).
     await page.goto('/hub');
     await expect(
-      page.getByText('Conectează-te ca să vezi concursurile, ghidurile și instrumentele de scris.'),
+      page.getByText('Intră în cont pentru concursuri, ghiduri și unelte de scris.'),
     ).toBeVisible();
   });
 
@@ -301,9 +301,7 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
     page,
   }) => {
     await page.goto('/hub/contests');
-    await expect(
-      page.getByText('Conectează-te ca să vezi concursurile deschise pentru înscrieri.'),
-    ).toBeVisible();
+    await expect(page.getByText('Intră în cont să vezi concursurile deschise.')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Rezultate', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Deschise pentru înscrieri' })).toHaveCount(0);
   });

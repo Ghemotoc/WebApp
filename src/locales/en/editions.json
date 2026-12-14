@@ -1,13 +1,13 @@
 {
   "readIn": "Read in: {{language}}",
   "readInList": "Read in",
-  "staysOnChapter": "You stay on chapter {{number}}. Your choice is remembered for this story.",
-  "staysOnChapterNamed": "You stay on {{kindInSentence}}. Your choice is remembered for this story.",
-  "chapterStays": "The chapter stays the same. The choice is remembered for this story.",
+  "staysOnChapter": "Still on chapter {{number}}. Remembered for this story.",
+  "staysOnChapterNamed": "Still on {{kindInSentence}}. Remembered for this story.",
+  "chapterStays": "Same chapter. Remembered for this story.",
   "original": "Original",
   "translatedBy": "Translated by {{name}}",
-  "shownForPage": "Shown in {{language}} because this page is in {{language}}. Also in {{others}}. The choice is remembered for this story.",
-  "shown": "Shown in {{language}}. Also in {{others}}. The choice is remembered for this story.",
+  "shownForPage": "In {{language}} to match this page. Also in {{others}}. Remembered for this story.",
+  "shown": "In {{language}}. Also in {{others}}. Remembered for this story.",
   "theOriginal": "{{language}}, the original",
   "alsoInOriginal": "{{language}} (original)",
   "chaptersIn": "{{count}} of {{total}} in {{language}}",
@@ -26,19 +26,19 @@
     "alsoIn": "Also in"
   },
   "countedOnceTitle": "One story, counted once",
-  "countedOnceBody": "Likes, saves and reads from every language add up on the same story. Bookshelves and search show it once.",
+  "countedOnceBody": "Likes, saves and reads from every language add up on one story, shown once in bookshelves and search.",
   "missing": {
     "documentTitle": "{{title}} · {{story}}",
     "chapter": "Chapter {{number}}",
     "title": "This chapter isn’t in {{language}} yet",
     "translatedFirst": "{{translator}} has translated chapter 1.",
     "translatedThrough": "{{translator}} has translated chapters 1 to {{through}}.",
-    "body": "Read chapter {{number}} in {{original}}, the original, and come back to {{language}} for the next one.",
-    "bodyNamed": "Read {{kindInSentence}} in {{original}}, the original, and come back to {{language}} for the next one.",
+    "body": "Read chapter {{number}} in the original {{original}}, then come back to {{language}}.",
+    "bodyNamed": "Read {{kindInSentence}} in the original {{original}}, then come back to {{language}}.",
     "readOriginal": "Read chapter {{number}} in {{original}}",
     "readOriginalNamed": "Read {{kindInSentence}} in {{original}}",
     "back": "Back to chapter {{number}}",
-    "follow": "Following the story? A notification comes when chapter {{number}} is out in {{language}}.",
-    "followNamed": "Following the story? A notification comes when {{kindInSentence}} is out in {{language}}."
+    "follow": "Follow the story to hear when chapter {{number}} is out in {{language}}.",
+    "followNamed": "Follow the story to hear when {{kindInSentence}} is out in {{language}}."
   }
 }

@@ -93,7 +93,7 @@ describe('AppearanceSettingsSection', () => {
     renderWithProviders(<AppearanceSettingsSection />, 'en');
     const highContrast = screen.getByRole('switch', { name: 'High contrast' });
     expect(highContrast).toHaveAttribute('aria-checked', 'false');
-    expect(highContrast).toHaveAccessibleDescription(/Plain white pages, black at night/);
+    expect(highContrast).toHaveAccessibleDescription(/Plain white pages \(black at night\)/);
     fireEvent.click(highContrast);
     expect(highContrast).toHaveAttribute('aria-checked', 'true');
     expect(getAppearance().isHighContrastOn).toBe(true);

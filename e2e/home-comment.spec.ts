@@ -109,9 +109,7 @@ test.describe('reader comment on the home page (GAPS-13)', () => {
     await expect(invitation.getByText(comment)).toBeVisible();
     await expect(invitation.getByText('Nimic nu apare până nu accepți.')).toBeVisible();
     await invitation.getByRole('button', { name: 'Accept', exact: true }).click();
-    await expect(
-      invitation.getByText('Ai acceptat. Pagina principală poate arăta comentariul.'),
-    ).toBeVisible();
+    await expect(invitation.getByText('Acceptat. Prima pagină îl poate arăta.')).toBeVisible();
     await page.context().close();
   });
 

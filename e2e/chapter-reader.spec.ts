@@ -149,7 +149,7 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await expect(page.locator('header').getByText('Chapter 2', { exact: true })).toBeVisible();
     // WIDE-6: no "End of chapter" line, only the row of Like, Comment and the way on.
     await expect(page.getByText(/^End of chapter/)).toHaveCount(0);
-    await expect(page.getByText('That’s the latest chapter so far.')).toBeVisible();
+    await expect(page.getByText('That’s the latest chapter.')).toBeVisible();
     // The latest chapter so far: the navigation's right side says "Latest" (board B02).
     await expect(chapterNav(page).getByText('Latest', { exact: true })).toBeVisible();
     await expect(chapterNav(page).getByRole('link')).toHaveCount(1);

@@ -124,12 +124,12 @@ test.describe('epic check: reading (S1-E4-QA)', () => {
     // Copying is off on the text, and the notice says what it can and can't do.
     expect(await copyFirstParagraph(page)).toBe('before');
     await expect(
-      page.getByText(/That makes copying harder, but it can’t stop screenshots\./),
+      page.getByText(/That makes copying harder but can’t stop screenshots\./),
     ).toBeVisible();
     // On to chapter two, the last one, and back to the story from the chapter bar (CALM-5).
     await page.getByRole('link', { name: 'Next: chapter 2' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Vântul' })).toBeVisible();
-    await expect(page.getByText('That’s the latest chapter so far.')).toBeVisible();
+    await expect(page.getByText('That’s the latest chapter.')).toBeVisible();
     await page
       .getByTestId('chapter-bar')
       .getByRole('link', { name: /^Back to / })
@@ -191,7 +191,7 @@ test.describe('epic check: reading (S1-E4-QA)', () => {
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
     await page.goto(firstChapter);
     await expect(page.getByRole('heading', { name: 'No preview for this story' })).toBeVisible();
-    await expect(page.getByText('The writer rated it 16+.')).toBeVisible();
+    await expect(page.getByText('Rated 16+.', { exact: false })).toBeVisible();
   });
 
   test('journey 4: the reader, the teaser and the notice at three widths, at night, in Romanian', async ({

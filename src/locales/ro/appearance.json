@@ -18,15 +18,15 @@
     "device": "Ca pe dispozitiv"
   },
   "lessMotionLabel": "Mai puțină mișcare",
-  "lessMotionHint": "Oprește animațiile și glisările. Paginile se schimbă pe loc.",
-  "lessMotionDeviceHint": "Dispozitivul cere deja mai puțină mișcare, așa că rămâne pornit aici.",
+  "lessMotionHint": "Oprește animațiile; paginile se schimbă pe loc.",
+  "lessMotionDeviceHint": "Dispozitivul cere deja mai puțină mișcare, deci rămâne pornit.",
   "highContrastLabel": "Contrast ridicat",
-  "highContrastHint": "Pagini albe simple, negre noaptea, cu text și margini mai închise. Tema rămâne în butoane și linkuri.",
-  "highContrastDeviceHint": "Dispozitivul cere deja mai mult contrast, așa că rămâne pornit aici.",
+  "highContrastHint": "Pagini albe simple (negre noaptea), cu text și margini mai închise. Butoanele și linkurile păstrează tema.",
+  "highContrastDeviceHint": "Dispozitivul cere deja mai mult contrast, deci rămâne pornit.",
   "on": "Pornit",
   "off": "Oprit",
   "nightNote": "Modul de noapte păstrează culoarea temei pe negru.",
   "saving": "Se salvează…",
-  "saved": "Salvat. Îl vezi pe fiecare dispozitiv pe care te conectezi.",
-  "saveFailed": "Nu am putut salva asta în contul tău, așa că doar acest dispozitiv o arată. Încearcă din nou mai târziu."
+  "saved": "Salvat pe orice dispozitiv pe care intri în cont.",
+  "saveFailed": "Salvat doar pe acest dispozitiv. Încearcă mai târziu să-l salvezi în cont."
 }

@@ -270,7 +270,7 @@ test.describe('share a chapter and the quote card (S1-E4-05, S1-E4-07)', () => {
     await expect(pressed('Story cover')).toHaveAttribute('aria-pressed', 'true');
     await expect(pressed('Purple')).toHaveAttribute('aria-pressed', 'false');
     await expect(
-      dialog.getByText('Pictures are blurred so the words stay easy to read.'),
+      dialog.getByText('Pictures are blurred so the words stay readable.'),
     ).toBeVisible();
 
     // No picture of their own yet: no chip, only the upload field.
@@ -289,7 +289,7 @@ test.describe('share a chapter and the quote card (S1-E4-05, S1-E4-07)', () => {
       .getByLabel('Change picture')
       .setInputFiles({ name: 'sky_fail.png', mimeType: 'image/png', buffer: tinyPng });
     await expect(
-      dialog.getByText('A person on the moderation team is looking at the picture.', {
+      dialog.getByText('A moderator is checking the picture.', {
         exact: false,
       }),
     ).toBeVisible();

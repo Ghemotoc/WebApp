@@ -1,7 +1,7 @@
 {
   "heading": "Archived stories",
-  "intro": "Stories from a closed account with this email address are in the archive until {{date}}. Enter the details of that account to bring them back as private drafts.",
-  "pictures": "Pictures aren’t in the archive: covers and character pictures need adding again.",
+  "intro": "A closed account with this email has stories in the archive until {{date}}. Enter its details to bring them back as private drafts.",
+  "pictures": "Pictures aren’t archived: add covers and character pictures again.",
   "birthYear": "Year of birth",
   "birthYearHint": "The year given when that account was made.",
   "knownName": "Pen name, username or a story’s title",
@@ -11,9 +11,9 @@
   "restored_one": "{{count}} story is back as a private draft.",
   "restored_few": "{{count}} stories are back as private drafts.",
   "restored_other": "{{count}} stories are back as private drafts.",
-  "notRestored_one": "{{count}} story couldn’t be brought back. Contact us and we’ll look at it.",
-  "notRestored_few": "{{count}} stories couldn’t be brought back. Contact us and we’ll look at them.",
-  "notRestored_other": "{{count}} stories couldn’t be brought back. Contact us and we’ll look at them.",
+  "notRestored_one": "{{count}} story couldn’t come back. Contact us and we’ll check.",
+  "notRestored_few": "{{count}} stories couldn’t come back. Contact us and we’ll check.",
+  "notRestored_other": "{{count}} stories couldn’t come back. Contact us and we’ll check.",
   "openStories": "See the stories",
   "noMatch_one": "These details don’t match. {{count}} try left today.",
   "noMatch_few": "These details don’t match. {{count}} tries left today.",
@@ -22,7 +22,7 @@
   "locked": "Too many wrong tries. Try again tomorrow.",
   "notAllowed": "This account can’t bring stories back yet.",
   "unavailable": "Bringing stories back is switched off for now.",
-  "failed": "The stories couldn’t be brought back. Try again.",
+  "failed": "Couldn’t bring the stories back. Try again.",
   "yearInvalid": "Enter the year as four digits.",
   "nameMissing": "Enter a pen name, a username or a story’s title."
 }

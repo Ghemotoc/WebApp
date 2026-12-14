@@ -15,7 +15,7 @@
     "commentsOff": "Oprite",
     "commentsPaused": "Oprite până {{when}}",
     "unavailableTitle": "Povestea nu este disponibilă",
-    "unavailableBody": "Poate nu e publicată încă, poate e clasificată pentru cititori mai mari, poate a fost eliminată sau linkul e greșit.",
+    "unavailableBody": "Nepublicată încă, clasificată pentru cititori mai mari, eliminată sau un link greșit.",
     "goHome": "Mergi la Acasă",
     "loadFailed": "Nu am putut încărca povestea. Încearcă din nou.",
     "ratingLabel": "Clasificare",
@@ -33,9 +33,9 @@
     "noChaptersOwner": "Niciun capitol încă. Scrie capitolul unu din Scrieri.",
     "draftChapter": "Ciornă",
     "scheduledChapter": "Programat",
-    "notPublicYet": "Doar tu vezi această poveste până publici un capitol. Așa o vor vedea cititorii.",
+    "notPublicYet": "Doar tu o vezi până apare capitolul unu. Cititorii o vor vedea așa.",
     "seeProfile": "Vezi profilul",
-    "copiedWorkNote": "Moderatorii au constatat că unele părți ale acestei povești copiază o operă publicată.",
+    "copiedWorkNote": "Moderatorii au găsit părți copiate dintr-o operă publicată.",
     "statsLabel": "Cifrele poveștii",
     "reads_one": "{{value}} citire",
     "reads_few": "{{value}} citiri",
@@ -73,12 +73,12 @@
       "fromAtlas": "Din Atlasul poveștii, de la scriitor."
     },
     "youAreHere": "Ești aici, {{percent}}%",
-    "youAreHereLink": "Ești aici, {{percent}}% din capitolul {{number}}. Mergi înapoi acolo",
-    "youAreHereLinkNamed": "Ești aici, {{percent}}% din {{kindInSentence}}. Mergi înapoi acolo",
-    "appOnly": "{{writer}} publică această poveste doar în aplicație. Lista capitolelor e aici, iar capitolele se deschid în aplicație.",
+    "youAreHereLink": "Ești la {{percent}}% din capitolul {{number}}. Mergi înapoi acolo",
+    "youAreHereLinkNamed": "Ești la {{percent}}% din {{kindInSentence}}. Mergi înapoi acolo",
+    "appOnly": "{{writer}} o publică doar în aplicație. Capitolele de aici se deschid în aplicație.",
     "appOnlyPill": "Doar în aplicație",
     "rankingPlace": "Locul {{place}} în {{category}}",
-    "followNote": "Primești o notificare când apare un capitol nou. Poți renunța oricând.",
+    "followNote": "Primești o notificare la fiecare capitol nou. Renunți oricând.",
     "words_one": "{{value}} cuvânt",
     "words_few": "{{value}} cuvinte",
     "words_other": "{{value}} de cuvinte",
@@ -90,7 +90,7 @@
     "fanFictionLabel": "Fan fiction",
     "parodyLabel": "Parodie",
     "whereToReadLabel": "Unde se citește",
-    "followersPublicNote": "Numărul de urmăritori este public. Doar {{name}} vede cine sunt.",
+    "followersPublicNote": "Numărul de urmăritori e public. Doar {{name}} vede cine sunt.",
     "sideColumnLabel": "Despre această poveste",
     "showAllChapters_one": "Arată {{count}} capitol",
     "showAllChapters_few": "Arată toate cele {{count}} capitole",
@@ -118,9 +118,9 @@
     "ratingTipLabel": "Ce înseamnă {{rating}}",
     "ratingTip": {
       "all_ages": "Toate vârstele: o poate citi oricine.",
-      "13_plus": "13+: pentru cititori de la 13 ani. Pericol și emoții puternice, fără scene explicite.",
-      "16_plus": "16+: pentru cititori de la 16 ani. Teme mai grele; scriitorul spune de ce în nota despre conținut.",
-      "18_plus": "18+: doar pentru adulți. Ascunsă de oricine are sub 18 ani."
+      "13_plus": "13+: pericol și emoții puternice, fără scene explicite.",
+      "16_plus": "16+: teme mai grele, explicate în nota despre conținut.",
+      "18_plus": "18+: doar adulți. Ascunsă de oricine are sub 18 ani."
     },
     "chapterRead": "Citit",
     "placePercent": "{{percent}}%",
@@ -182,10 +182,10 @@
     "readNext": "Următorul: capitolul {{number}}",
     "readNext_poem": "Următoarea: poezia {{number}}",
     "readNextNamed": "Următorul: {{kind}}",
-    "latestChapter": "Acesta e cel mai nou capitol de până acum.",
+    "latestChapter": "Acesta e cel mai nou capitol.",
     "moreBy": "Mai multe de {{name}}",
     "whatNext": "Ce urmează",
-    "storyComplete": "{{story}} trece la Terminate în Bibliotecă, iar cei care o urmăresc primesc o ultimă notificare.",
+    "storyComplete": "{{story}} trece la Terminate în Bibliotecă. Urmăritorii primesc o ultimă notificare.",
     "nextChapterDay": "Următorul capitol {{day}}",
     "lastChapterDay": "Ultimul capitol {{day}}",
     "chapterDay": {
@@ -197,17 +197,17 @@
     "backToStory": "Înapoi la poveste",
     "signIn": "Intră în cont",
     "unavailableTitle": "Capitolul nu este disponibil",
-    "unavailableBody": "Poate nu e publicat, poate e clasificat pentru cititori mai mari, poate a fost eliminat sau linkul e greșit.",
+    "unavailableBody": "Nepublicat, clasificat pentru cititori mai mari, eliminat sau un link greșit.",
     "loadFailed": "Nu am putut încărca capitolul. Încearcă din nou.",
-    "copyNotice": "Pe web, clicul dreapta și copierea sunt oprite pentru capitole. Asta face copierea mai grea, dar nu poate opri capturile de ecran. {{penName}} păstrează toate drepturile asupra acestei povești.",
+    "copyNotice": "Clicul dreapta și copierea sunt oprite pe web pentru capitole. Asta îngreunează copierea, dar nu oprește capturile de ecran. {{penName}} păstrează toate drepturile asupra poveștii.",
     "reportLabel": "capitolul {{number}} din {{story}}",
     "reportLabelNamed": "{{kind}} din {{story}}",
-    "savedPlace": "Te-ai oprit la {{percent}}% din acest capitol.",
-    "savedPlace_poem": "Te-ai oprit la {{percent}}% din această poezie.",
+    "savedPlace": "Te-ai oprit la {{percent}}% din capitol.",
+    "savedPlace_poem": "Te-ai oprit la {{percent}}% din poezie.",
     "goToSavedPlace": "Mergi acolo",
     "sharedPassage": {
-      "found": "Ai deschis un link către un pasaj. E evidențiat mai jos.",
-      "notFound": "Ai deschis un link către un pasaj care nu mai e în acest capitol. Poate autorul l-a schimbat.",
+      "found": "Pasajul trimis e evidențiat mai jos.",
+      "notFound": "Pasajul trimis nu mai e în capitol. Poate autorul l-a schimbat.",
       "fromStart": "Citește de la început"
     },
     "paragraphComments": {
@@ -215,9 +215,9 @@
       "count_one": "{{count}} comentariu la acest paragraf",
       "count_few": "{{count}} comentarii la acest paragraf",
       "count_other": "{{count}} de comentarii la acest paragraf",
-      "earlier_one": "{{count}} comentariu la o versiune mai veche a capitolului",
-      "earlier_few": "{{count}} comentarii la o versiune mai veche a capitolului",
-      "earlier_other": "{{count}} de comentarii la o versiune mai veche a capitolului",
+      "earlier_one": "{{count}} comentariu la o versiune mai veche",
+      "earlier_few": "{{count}} comentarii la o versiune mai veche",
+      "earlier_other": "{{count}} de comentarii la o versiune mai veche",
       "sheetLabel": "Comentarii la acest paragraf",
       "earlierSheetLabel": "Comentarii la o versiune mai veche",
       "writerAnswered": "{{name}}, scriitorul a răspuns"
@@ -250,7 +250,7 @@
       "button_other": "{{count}} de comentarii la: {{words}}",
       "comment": "Adaugă o notă",
       "tooLong": "Alege mai puțin ca să comentezi",
-      "tooLongHint": "Cel mult {{limit}} de caractere. Cuvintele alese au {{count}}.",
+      "tooLongHint": "Cel mult {{limit}} de caractere. Aici sunt {{count}}.",
       "barLabel": "Comentează cuvintele alese"
     },
     "storyButton": "Povestea",
@@ -295,11 +295,11 @@
     "moreChapters_other": "Încă {{count}} de capitole",
     "promptTitle": "Conectează-te ca să citești mai departe",
     "promptBody": "Cititul și scrisul pe {{productName}} sunt gratuite, fără reclame care te urmăresc. Conectează-te sau înscrie-te: oricine are 18 ani sau peste se poate înscrie, din orice țară.",
-    "appsNote": "Deocamdată {{productName}} este pe web. Aplicațiile pentru calculator și telefon vin după lansarea pe web.",
+    "appsNote": "Deocamdată {{productName}} e pe web. Aplicațiile pentru calculator și telefon vin mai târziu.",
     "noPreviewTitle": "Nicio previzualizare pentru această poveste",
-    "noPreviewBody_16_plus": "Autorul a clasificat-o 16+. Nu știm vârsta vizitatorilor care nu sunt conectați, așa că ei văd titlul, dar nimic din text.",
-    "noPreviewBody_18_plus": "Autorul a clasificat-o 18+. Nu știm vârsta vizitatorilor care nu sunt conectați, așa că ei văd titlul, dar nimic din text.",
-    "noPreviewLogIn": "Intră în cont ca să vezi dacă o poți citi"
+    "noPreviewBody_16_plus": "Clasificată 16+. Vizitatorii neconectați văd detaliile, nu textul.",
+    "noPreviewBody_18_plus": "Clasificată 18+. Vizitatorii neconectați văd detaliile, nu textul.",
+    "noPreviewLogIn": "Intră în cont să vezi dacă o poți citi"
   },
   "linkPreview": {
     "byWriter": "de {{name}}",
@@ -322,7 +322,7 @@
     "count_few": "{{count}} aprecieri",
     "count_other": "{{count}} de aprecieri",
     "readOnly": "Contul nu poate aprecia capitole încă.",
-    "failed": "Nu am putut salva aprecierea, așa că a revenit cum era. Încearcă din nou."
+    "failed": "Nu am putut salva aprecierea. Încearcă din nou."
   },
   "storyLikes": {
     "like": "Apreciază",
@@ -336,7 +336,7 @@
   },
   "embed": {
     "removed": "[Scos de echipa de moderare]",
-    "notLoaded": "Muzica sau videoclipul nu a putut fi încărcat.",
+    "notLoaded": "Nu am putut încărca muzica sau videoclipul.",
     "groupLabel": {
       "music": "Muzică de pe {{service}}",
       "video": "Video de pe {{service}}"
@@ -351,7 +351,7 @@
       "video": "Video · {{service}}"
     },
     "cookies": "Pornește de pe {{service}}. {{service}} poate folosi cookie-uri.",
-    "terms": "După ce apeși pe play, se aplică termenii și regulile de vârstă ale serviciului {{service}}.",
+    "terms": "Când pornește, se aplică termenii și regulile de vârstă ale {{service}}.",
     "stop": "Oprește",
     "addedBy": "Adăugat de {{name}}",
     "reportLabel": {
@@ -361,12 +361,12 @@
   },
   "appOnly": {
     "title": "Povestea e doar în aplicație",
-    "body": "{{writer}} a ales să publice această poveste doar în aplicația {{productName}}. Aplicația le oferă scriitorilor mai multă intimitate și mai mult control asupra textelor și face capitolele mai greu de copiat.",
+    "body": "{{writer}} o publică doar în aplicația {{productName}}, pentru mai multă intimitate, mai mult control și capitole mai greu de copiat.",
     "backToStory": "Înapoi la poveste"
   },
   "adultQuestion": {
     "title": "Pentru cititori maturi",
-    "body": "{{writer}} a scris această poveste pentru cititori de 18 ani sau mai mult. Confirmă că ai cel puțin 18 ani ca s-o citești. Răspunsul rămâne doar în acest browser.",
+    "body": "{{writer}} a scris-o pentru cititori de 18 ani sau peste. Confirmă că ai cel puțin 18 ani ca s-o citești. Răspunsul rămâne în acest browser.",
     "confirm": "Am 18 ani sau mai mult, arată-mi",
     "logIn": "Intră în cont",
     "backToStory": "Înapoi la poveste"
@@ -385,8 +385,8 @@
     "translatedFromBy": "Tradus din {{language}} de {{name}}"
   },
   "unavailableHere": {
-    "title": "Ne pare rău, cartea nu este disponibilă în țara ta",
-    "body": "Caută altă poveste sau mergi la pagina principală.",
+    "title": "Cartea nu e disponibilă în această țară",
+    "body": "Caută altă poveste sau mergi la prima pagină.",
     "goHome": "Mergi la pagina principală",
     "search": "Caută povești"
   },
@@ -437,9 +437,9 @@
   },
   "missingParts": {
     "heading": "Părți",
-    "summary_one": "{{have}} din {{count}} parte e în bibliotecă. Celelalte apar la locul lor, cu gri.",
-    "summary_few": "{{have}} din {{count}} părți sunt în bibliotecă. Celelalte apar la locul lor, cu gri.",
-    "summary_other": "{{have}} din {{count}} de părți sunt în bibliotecă. Celelalte apar la locul lor, cu gri.",
+    "summary_one": "{{have}} din {{count}} parte e în bibliotecă. Restul apar cu gri.",
+    "summary_few": "{{have}} din {{count}} părți sunt în bibliotecă. Restul apar cu gri.",
+    "summary_other": "{{have}} din {{count}} de părți sunt în bibliotecă. Restul apar cu gri.",
     "readerSummary_one": "{{have}} din {{count}} parte e în bibliotecă.",
     "readerSummary_few": "{{have}} din {{count}} părți sunt în bibliotecă.",
     "readerSummary_other": "{{have}} din {{count}} de părți sunt în bibliotecă.",
@@ -458,7 +458,7 @@
     "listRange": "Părțile 1–{{shown}} din {{count}}",
     "showNext": "Arată următoarele {{count}}",
     "whyHeading": "De ce lipsesc unele",
-    "whyText": "Ediția aceasta are {{have}} din cele {{count}} de părți. Celelalte nu au încă o ediție liberă în bibliotecă.",
+    "whyText": "Ediția are {{have}} din {{count}} de părți. Restul nu au încă o ediție liberă aici.",
     "tellUs": "Spune-ne de o ediție liberă",
     "reading": "Citești",
     "minutes_one": "{{count}} min",

@@ -86,7 +86,7 @@ test.describe('writer profile and blocks (S1-E5-05)', () => {
     // "In numbers" is the description list with Chapters published.
     const numbers = page.locator('dl').filter({ hasText: 'Chapter published' });
     await expect(numbers).toContainText('Following');
-    await expect(page.getByText(/only Lia Scrie sees who they are/)).toBeVisible();
+    await expect(page.getByText(/only Lia Scrie sees who\./)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Stories', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: /Stația meteo/ })).toBeVisible();
     // The year of birth (30 years ago by the seed), the email and the user ID appear nowhere.
@@ -177,7 +177,7 @@ test.describe('writer profile and blocks (S1-E5-05)', () => {
     // Anything that isn't a web address is refused beside the field, in plain words.
     await website.fill('not a website');
     await page.getByRole('button', { name: 'Save headline and website' }).click();
-    await expect(website).toHaveAccessibleDescription(/isn’t a web address/);
+    await expect(website).toHaveAccessibleDescription(/Can’t link to that/);
     // An address typed without https:// is saved with it.
     await website.fill('teacher.example');
     await page.getByRole('button', { name: 'Save headline and website' }).click();

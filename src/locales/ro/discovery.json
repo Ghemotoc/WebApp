@@ -2,7 +2,7 @@
   "discover": {
     "documentTitle": "Citește · {{productName}}",
     "loadFailed": "Nu am putut încărca poveștile. Încearcă din nou.",
-    "empty": "Încă nu e publicată nicio poveste. Fii primul: începe să scrii.",
+    "empty": "Încă nicio poveste. Scrie-o pe prima.",
     "writeLink": "Începe să scrii",
     "howRanking": "Cum facem clasamentul",
     "eyebrow": "Citește · {{date}}",
@@ -51,15 +51,15 @@
     "readerLibraryEyebrow": "Bibliotecă",
     "shared": "Cele mai distribuite săptămâna asta",
     "sharedEyebrow": "Recomandate de cititori",
-    "followingLead": "Capitole și povești noi de la scriitorii pe care îi urmărești, cele mai noi primele.",
+    "followingLead": "Capitole și povești noi de la scriitorii urmăriți, cele mai noi primele.",
     "pickedLead": "Povești din genurile alese la înscriere.",
     "updatedLead": "Povești cu un capitol nou, cele mai recente primele.",
     "newLead": "Poveștile începute cel mai recent.",
-    "completedLead": "Povești cu toate capitolele publicate, gata de citit până la capăt.",
-    "popularLead": "Poveștile cele mai citite și apreciate în ultima vreme.",
-    "risingLead": "Povești de la scriitori care au început să publice de curând.",
-    "classicsLead": "Opere din domeniul public, libere de citit pentru totdeauna.",
-    "sharedLead": "Poveștile pe care cititorii le-au dat mai departe cel mai des în ultimele 7 zile."
+    "completedLead": "Toate capitolele publicate, gata de citit până la capăt.",
+    "popularLead": "Cele mai citite și apreciate în ultima vreme.",
+    "risingLead": "De la scriitori care publică de curând.",
+    "classicsLead": "Opere din domeniul public, gratuite pentru totdeauna.",
+    "sharedLead": "Cel mai des trimise mai departe în ultimele 7 zile."
   },
   "card": {
     "meta_one": "{{writer}} · {{count}} capitol",
@@ -107,10 +107,10 @@
     "loadingMore": "Se încarcă…",
     "empty": "Încă nu sunt povești aici.",
     "clearFilters": "Șterge filtrele",
-    "followingSignedOut": "Intră în cont ca să vezi poveștile noi ale scriitorilor pe care îi urmărești.",
+    "followingSignedOut": "Intră în cont să vezi poveștile noi ale scriitorilor urmăriți.",
     "logIn": "Intră în cont",
     "unknownList": "Nu există o astfel de listă.",
-    "pickedSignedOut": "Intră în cont ca să vezi povești alese după ce ai spus că îți place.",
+    "pickedSignedOut": "Intră în cont pentru povești alese după ce îți place.",
     "filterAndSort": "Filtrează și ordonează",
     "bothStatuses": "În curs și încheiate",
     "sortedBy": "Ordonate după: {{sort}}",
@@ -133,7 +133,7 @@
       "long": "10 capitole sau mai multe"
     },
     "leaveOut": "Lasă deoparte",
-    "leaveOutHint": "Poveștile cu 16+ sau 18+ pentru aceste motive nu apar în listă.",
+    "leaveOutHint": "Poveștile cu 16+ sau 18+ pentru aceste motive nu apar.",
     "leavingOut_one": "Fără {{count}} etichetă",
     "leavingOut_few": "Fără {{count}} etichete",
     "leavingOut_other": "Fără {{count}} de etichete",
@@ -199,14 +199,14 @@
     "words_other": "{{formatted}} de cuvinte",
     "openDraft": "Deschide ciorna",
     "newStoryTitle": "Începe o poveste nouă",
-    "newStoryText": "O poezie, un eseu sau primul capitol al unei povești noi. Nimeni nu vede nimic până nu publici.",
+    "newStoryText": "O poezie, un eseu sau capitolul unu. Nimeni nu vede nimic până publici.",
     "labelFor": "Pentru {{name}}",
     "continueLabel": "Continuă {{title}}",
     "savedWhen": "salvată {{when}}"
   },
   "risingWriters": {
     "title": "Scriitori noi și în ascensiune",
-    "bandTitle": "Inspiră-te de la scriitori noi și în ascensiune",
+    "bandTitle": "Scriitori noi și în ascensiune",
     "writes": "Scrie {{category}}",
     "stories_one": "{{formatted}} poveste",
     "stories_few": "{{formatted}} povești",
@@ -218,16 +218,16 @@
   "popularIn": {
     "label": "Populare în",
     "everywhere": "Peste tot",
-    "fallbackNote": "{{country}}: sunt încă prea puține povești în clasament acolo, așa că aici vezi clasamentul general."
+    "fallbackNote": "{{country}}: încă prea puține povești în clasament, deci acesta e clasamentul general."
   },
   "suggestions": {
     "moreBy": "Mai multe de {{writer}}",
     "likeThis": "Povești asemănătoare",
     "becauseYouRead": "Pentru că ai citit {{title}}",
     "why": "De ce văd asta?",
-    "whyMoreBy": "Alte povești ale autorului acesteia, pe care le poți citi.",
-    "whyLikeThis": "Cel puțin 5 cititori care au terminat povestea asta le-au terminat și pe acestea. Se numără doar totalurile, niciodată cine.",
-    "whyBecause": "Ai terminat {{title}}, iar cel puțin 5 cititori care au terminat-o le-au terminat și pe acestea. Poți opri asta din Setări › Confidențialitate, la Sugestii din lectură.",
+    "whyMoreBy": "Alte povești ale acestui scriitor.",
+    "whyLikeThis": "Cel puțin 5 cititori care au terminat povestea le-au terminat și pe acestea. Contează doar totalurile, niciodată cine.",
+    "whyBecause": "Ai terminat {{title}}; cel puțin 5 cititori care au terminat-o le-au terminat și pe acestea. Oprești din Setări › Confidențialitate › Sugestii din lectură.",
     "whyRow": "De ce acest rând?"
   },
   "topicTags": {
@@ -241,7 +241,7 @@
     "title_few": "{{formatted}} cărți, gratuite și complete",
     "title_other": "{{formatted}} de cărți, gratuite și complete",
     "titleNoCount": "Cărți gratuite și complete",
-    "lead": "Fiecare cuvânt verificat cu sursa. Fiecare carte spune de unde provine și sub ce licență.",
+    "lead": "Fiecare cuvânt verificat cu sursa, cu sursa și licența numite.",
     "howLink": "Cum alegem și verificăm clasicii",
     "passageLabel": "Un fragment din clasici",
     "readFromHere": "Citește de aici",
@@ -266,15 +266,15 @@
       "heading": "Cum ajunge aici un clasic",
       "found": {
         "title": "Găsit într-o sursă publică",
-        "body": "Wikisource, Project Gutenberg sau o bibliotecă națională, și doar când autorul a murit în 1955 sau mai devreme, iar cartea a apărut înainte de 1931."
+        "body": "Wikisource, Project Gutenberg sau o bibliotecă națională; autorul a murit în 1955 sau mai devreme, iar cartea a apărut înainte de 1931."
       },
       "checked": {
         "title": "Verificat cuvânt cu cuvânt",
-        "body": "Fiecare rând, cu sursa. Se schimbă doar așezarea: capitolele, paragrafele și aspectul de citire."
+        "body": "Fiecare rând, cu sursa. Se schimbă doar așezarea."
       },
       "credited": {
         "title": "Cu sursa numită",
-        "body": "Fiecare carte își numește sursa și licența, cu linkuri. Câteva sunt ascunse în țările unde au încă drepturi de autor."
+        "body": "Sursa și licența cu link la fiecare carte. Câteva sunt ascunse unde încă au drepturi de autor."
       }
     },
     "endTitle": "Acestea sunt toate rafturile",

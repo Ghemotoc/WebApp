@@ -2,7 +2,7 @@
   "hub": {
     "documentTitle": "Writers’ hub · {{productName}}",
     "heading": "Everything for the next chapter.",
-    "signedOut": "Log in to see contests, guides and writing tools.",
+    "signedOut": "Log in for contests, guides and writing tools.",
     "logIn": "Log in",
     "contests": {
       "closesToday": "Closes today",
@@ -16,10 +16,10 @@
       "entries_one": "{{count}} entry",
       "entries_few": "{{count}} entries",
       "entries_other": "{{count}} entries",
-      "howToEnter": "Enter a story from its story settings, under Contests.",
+      "howToEnter": "Enter from a story’s settings, under Contests.",
       "open": "See the contest",
       "openLabel": "See the contest: {{name}}",
-      "none": "No contest is open for entries right now. New contests show here.",
+      "none": "No contest open for entries. New ones show here.",
       "loadFailed": "Couldn’t load the contests. Try again.",
       "heading": "Open for entries now",
       "enter": "Enter the contest",
@@ -27,7 +27,7 @@
       "rules": "Rules and prizes",
       "more": "More contests",
       "emptyHeading": "Contests",
-      "empty": "No contest is open right now. New ones show here.",
+      "empty": "No contest open. New ones show here.",
       "moreEmpty": "No other contests open right now.",
       "andResults": "Contests and results",
       "ourContest": "{{productName}} contest",
@@ -95,8 +95,8 @@
       "closesIn_other": "Closes in {{count}} days",
       "paid": "Paid",
       "openLabel": "{{title}} (opens the organiser’s page in a new tab)",
-      "outsideNote": "These calls come from other organisers. Read their rules before sending work.",
-      "loadFailed": "Couldn’t load the calls for submissions. Try again.",
+      "outsideNote": "From outside organisers. Read their rules before sending work.",
+      "loadFailed": "Couldn’t load calls for submissions. Try again.",
       "intro": "Magazines and anthologies looking for writers.",
       "empty": "No calls open right now."
     },
@@ -129,7 +129,7 @@
         "plays": "Plays"
       },
       "loadFailed": "Couldn’t load the writer of the week. Try again.",
-      "empty": "No writer of the week yet. Staff pick one each week."
+      "empty": "No writer of the week yet. The team picks one weekly."
     },
     "writingDays": {
       "heading": "Writing days",
@@ -149,8 +149,8 @@
         "today": "{{weekday}}, today",
         "rest": "{{weekday}}, rest day"
       },
-      "missedDay": "Missed a day? Don’t beat yourself up. You can start again today.",
-      "homeNote": "Missed a day? Don’t beat yourself up. You can start again today.",
+      "missedDay": "Missed a day? Start again today.",
+      "homeNote": "Missed a day? Start again today.",
       "streak_one": "{{count}}-day streak, with two rest days a week",
       "streak_few": "{{count}}-day streak, with two rest days a week",
       "streak_other": "{{count}}-day streak, with two rest days a week",
@@ -164,7 +164,7 @@
       "closesToday": "closes today",
       "wordsOfGoal": "{{words}} of {{goal}} words",
       "monthLine": "{{words}} of {{goal}} words · {{percent}}% of the goal",
-      "loadFailed": "The writing days could not be loaded. Try again."
+      "loadFailed": "Couldn’t load writing days. Try again."
     },
     "milestones": {
       "heading": "Milestones this month",
@@ -180,10 +180,10 @@
     "invitation": {
       "eyebrow": "Invitation",
       "heading": "The team picked you as writer of the week",
-      "body": "From {{from}} to {{to}}, the Writers’ hub would show members your name, avatar and profile link, with this line:",
+      "body": "From {{from}} to {{to}}, the Writers’ hub would show members your name, avatar and profile link with this line:",
       "status": {
         "waiting": "Nothing shows until you agree.",
-        "agreed": "You agreed. Members see the card on those days.",
+        "agreed": "Agreed. Members see the card on those days.",
         "declined": "You declined. Nothing shows."
       },
       "agree": "Agree",
@@ -210,7 +210,7 @@
       "eyebrow": "Live sessions",
       "remind": "Remind me",
       "remindLabel": "Remind me: {{title}}",
-      "reminderSet": "Reminder set. A notification arrives in the hour before the start.",
+      "reminderSet": "Reminder set for the hour before the start.",
       "open": "Open the session",
       "openLabel": "Open the session: {{title}} (opens in a new tab)",
       "timeNote": "Times are on this device’s clock.",
@@ -224,19 +224,19 @@
         "16_plus": "16+",
         "18_plus": "18+"
       },
-      "remindFailed": "Couldn’t change the reminder. The session may have started. Try again.",
-      "loadFailed": "Couldn’t load the live sessions. Try again.",
+      "remindFailed": "Couldn’t change the reminder; the session may have started. Try again.",
+      "loadFailed": "Couldn’t load live sessions. Try again.",
       "kind": "Session",
       "liveTitle": "Live: {{title}}",
       "empty": "No live sessions planned yet."
     },
     "homeComment": {
-      "heading": "The team would like to show this comment on the home page",
-      "body": "Visitors would see your name and avatar, the comment and the story it is on:",
+      "heading": "The team would like this comment on the home page",
+      "body": "Visitors would see your name, avatar, the comment and its story:",
       "place": "{{story}} · Chapter {{position}}",
       "status": {
         "waiting": "Nothing shows until you agree.",
-        "agreed": "You agreed. The home page can show the comment.",
+        "agreed": "Agreed. The home page can show it.",
         "declined": "You declined. Nothing shows."
       },
       "withdraw": "Take the comment down"
@@ -302,7 +302,7 @@
         "readersWaitingFew": "fewer than 5 readers waiting",
         "keepWriting": "Keep writing",
         "noneHeading": "Nothing in progress",
-        "none": "A story, a poem or an essay. Nobody sees it until it is published.",
+        "none": "A story, poem or essay. Nobody sees it until published.",
         "newStory": "Start a story",
         "also": "Also in drafts:",
         "and": "and",
@@ -360,14 +360,14 @@
     "contestsPage": {
       "documentTitle": "Contests and results · {{productName}}",
       "backToHub": "Back to the Writers’ hub",
-      "intro": "Contests open for entries, the ones in classes and the results so far. Each contest’s page has its rules and every placing.",
-      "signedOut": "Log in to see the contests open for entries.",
+      "intro": "Open contests, class contests and results. Each contest page has its rules and full placings.",
+      "signedOut": "Log in to see open contests.",
       "openHeading": "Open for entries",
       "classesHeading": "In classes",
       "resultsHeading": "Results",
       "resultsOn": "Results on {{day}}",
       "winner": "Winner: {{name}}",
-      "resultsEmpty": "No results yet. Finished contests show here once the judges publish them.",
+      "resultsEmpty": "No results yet. They show here once judges publish them.",
       "resultsLoadFailed": "Couldn’t load the results. Try again."
     },
     "readingGoal": {
@@ -522,16 +522,16 @@
   "resources": {
     "documentTitle": "Resources · {{productName}}",
     "heading": "Resources",
-    "intro": "Know the way around: writers’ rights, step-by-step guides and where to get help.",
+    "intro": "Writers’ rights, step-by-step guides and where to get help.",
     "rights": {
       "heading": "Writers’ rights",
-      "body": "Stories stay with the people who write them. Writers keep every right to their work. We show it only where the writer chooses, and every story can be downloaded at any time.",
+      "body": "Writers keep every right to their work. Stories show only where the writer chooses, and can be downloaded any time.",
       "link": "Read writers’ rights in full"
     },
     "guides": {
       "heading": "How-to guides",
       "intro": "Step-by-step help with using {{productName}}.",
-      "none": "The guides are on their way. Meanwhile, the Help centre has the answers.",
+      "none": "Guides are on their way. The Help centre has answers meanwhile.",
       "loadFailed": "Couldn’t load the guides. Try again."
     },
     "more": {

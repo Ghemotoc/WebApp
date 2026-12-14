@@ -1,7 +1,7 @@
 {
   "heading": "Povești arhivate",
-  "intro": "Poveștile unui cont închis cu această adresă de e-mail sunt în arhivă până la {{date}}. Introdu datele acelui cont ca să le aduci înapoi ca ciorne private.",
-  "pictures": "Imaginile nu sunt în arhivă: copertele și imaginile personajelor trebuie adăugate din nou.",
+  "intro": "Un cont închis cu acest e-mail are povești în arhivă până la {{date}}. Introdu datele lui ca să le aduci înapoi ca ciorne private.",
+  "pictures": "Imaginile nu sunt arhivate: adaugă din nou copertele și imaginile personajelor.",
   "birthYear": "Anul nașterii",
   "birthYearHint": "Anul dat la crearea acelui cont.",
   "knownName": "Pseudonim, nume de utilizator sau titlul unei povești",
@@ -11,9 +11,9 @@
   "restored_one": "{{count}} poveste e înapoi, ca ciornă privată.",
   "restored_few": "{{count}} povești sunt înapoi, ca ciorne private.",
   "restored_other": "{{count}} de povești sunt înapoi, ca ciorne private.",
-  "notRestored_one": "{{count}} poveste n-a putut fi adusă înapoi. Scrie-ne și ne uităm.",
-  "notRestored_few": "{{count}} povești n-au putut fi aduse înapoi. Scrie-ne și ne uităm.",
-  "notRestored_other": "{{count}} de povești n-au putut fi aduse înapoi. Scrie-ne și ne uităm.",
+  "notRestored_one": "{{count}} poveste n-a putut fi adusă înapoi. Scrie-ne și verificăm.",
+  "notRestored_few": "{{count}} povești n-au putut fi aduse înapoi. Scrie-ne și verificăm.",
+  "notRestored_other": "{{count}} de povești n-au putut fi aduse înapoi. Scrie-ne și verificăm.",
   "openStories": "Vezi poveștile",
   "noMatch_one": "Datele nu se potrivesc. Mai e {{count}} încercare azi.",
   "noMatch_few": "Datele nu se potrivesc. Mai sunt {{count}} încercări azi.",
@@ -22,7 +22,7 @@
   "locked": "Prea multe încercări greșite. Încearcă din nou mâine.",
   "notAllowed": "Acest cont nu poate aduce povești înapoi deocamdată.",
   "unavailable": "Aducerea poveștilor înapoi e oprită deocamdată.",
-  "failed": "Poveștile n-au putut fi aduse înapoi. Încearcă din nou.",
+  "failed": "Nu am putut aduce poveștile înapoi. Încearcă din nou.",
   "yearInvalid": "Scrie anul cu patru cifre.",
   "nameMissing": "Scrie un pseudonim, un nume de utilizator sau titlul unei povești."
 }

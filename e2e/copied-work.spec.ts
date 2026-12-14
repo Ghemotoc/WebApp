@@ -175,7 +175,7 @@ test.describe('copied-work reports (S1-E10-08)', () => {
 
     const visitor = await openAs(browser, null, storyAddress);
     await expect(
-      visitor.getByText('Moderators found that parts of this story copy a published work.'),
+      visitor.getByText('Moderators found parts copied from a published work.'),
     ).toBeVisible();
   });
 

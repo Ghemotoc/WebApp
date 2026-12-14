@@ -55,7 +55,7 @@ test.describe('the reading goal', () => {
     const form = box.getByRole('group', { name: 'Ținta de citit' });
     await form.getByLabel('Povești pe lună').fill('');
     await form.getByRole('button', { name: 'Salvează ținta' }).click();
-    await expect(form.getByText('Scrie câte povești pe lună, între 1 și 50.')).toBeVisible();
+    await expect(form.getByText('Scrie între 1 și 50 de povești pe lună.')).toBeVisible();
     await form.getByLabel('Povești pe lună').fill('4');
     await form.getByRole('button', { name: 'Salvează ținta' }).click();
     await expect(form).toHaveCount(0);

@@ -222,7 +222,7 @@ test.describe('comments on a paragraph (S1-E6-06)', () => {
     const after = await openAs(browser, 'teacher');
     await expect(markerOf(after, 3)).toHaveAccessibleName('Comment on this paragraph');
     const earlier = after.getByRole('button', {
-      name: '1 comment on an earlier version of this chapter',
+      name: '1 comment on an earlier version',
     });
     await earlier.click();
     const thread = after.getByRole('region', { name: 'Comments on an earlier version' });
