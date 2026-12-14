@@ -37,6 +37,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } 
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
+import { SearchTitle } from '@/components/ui/SearchTitle';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { LazyRailAd } from '@/features/ads/components/LazyRailAd';
 import { useReadingMinutes } from '@/features/reading-habit/hooks/useReadingMinutes';
@@ -535,9 +536,11 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
     <ReaderUnitContext.Provider value={chapterUnitOf(story?.categorySlug ?? '')}>
       {/* A chapter not translated yet names the page itself (MissingTranslationNotice). */}
       {chapter.missingTranslation === null && (
-        <title>
-          {t('reader.documentTitle', { chapter: chapter.title, story: chapter.story.title })}
-        </title>
+        // SEO-FIX-4: the writer and the site's name follow when they fit in about 60 characters.
+        <SearchTitle
+          title={t('reader.documentTitle', { chapter: chapter.title, story: chapter.story.title })}
+          extraParts={[chapter.story.writer.displayName]}
+        />
       )}
       <ChapterBar
         chapter={chapter}

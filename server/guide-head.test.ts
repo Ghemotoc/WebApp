@@ -202,7 +202,7 @@ describe('a guide page’s first HTML', () => {
     );
     const html = await response.text();
     // An empty search title falls back to the heading plus the site's title pattern, brand last.
-    expect(html).toContain('>How to start a story · Brand</title>');
+    expect(html).toContain('>How to start a story · Writing guides · Brand</title>');
     expect(html).toContain(
       '<meta name="description" content="Start when something changes, and end the first scene on a question.">',
     );
@@ -239,7 +239,7 @@ describe('a guide page’s first HTML', () => {
       guideHost(),
     );
     const html = await response.text();
-    expect(html).toContain('>Robert · Brand</title>');
+    expect(html).toContain('>Robert · Author of writing guides · Brand</title>');
     expect(html).toContain('<meta name="description" content="Wrote the first guides.">');
     expect(html).toContain('<meta property="og:type" content="website">');
   });

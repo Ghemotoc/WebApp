@@ -41,6 +41,7 @@
 // Plain JSON imports, without `with { type: 'json' }`: Cloudflare's Pages build bundles
 // functions/ with an older esbuild that can't read import attributes ("Expected ';' but found
 // 'with'"), and every bundler that loads this file (Wrangler, Vite, Vitest) inlines the JSON anyway.
+import { fitSearchTitle } from '../src/lib/searchTitle';
 import englishReading from '../src/locales/en/reading.json';
 import englishWriting from '../src/locales/en/writing.json';
 import romanianReading from '../src/locales/ro/reading.json';
@@ -589,14 +590,25 @@ export function cardDescription(preview: LinkPreview, siteName: string): string 
 
 /**
  * The page's <title>: "Title by pen name, genre, site" for a story page that carries the
- * statement (CALM-9s); the link preview's title otherwise.
+ * statement (CALM-9s); otherwise the link preview's title ("Story · Chapter"), with the writer and
+ * the site's name where they fit (SEO-FIX-4).
  *
  * @param preview - the story's preview
  * @param siteName - the product's name
  * @returns the title
  */
 export function pageTitle(preview: LinkPreview, siteName: string): string {
-  if (preview.isChapter || !carriesStatement(preview)) return previewText(preview).title;
+  // SEO-FIX-4: a chapter's "Story · Chapter" adds the writer, then the site's name, while the
+  // title stays within about 60 characters (src/lib/searchTitle.ts); Bing found most chapter
+  // titles too short (14 Dec 2026).
+  if (preview.isChapter || !carriesStatement(preview)) {
+    const writerName = cardWriterName(preview);
+    return fitSearchTitle(
+      previewText(preview).title,
+      writerName === null ? [] : [writerName],
+      siteName,
+    );
+  }
   const words = statementWords(preview.languageCode);
   return statementPageTitle(statementFacts(preview), words, siteName, categoryName(preview));
 }

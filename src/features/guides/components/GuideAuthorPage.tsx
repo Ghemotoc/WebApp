@@ -11,8 +11,8 @@
  * Who shows it: GuidesRoutes (the router's "guides/*"). What it calls: useGuides,
  * GuidesBreadcrumb, GuideCardGrid.
  */
-import { useTranslation } from 'react-i18next';
 
+import { SearchTitle } from '@/components/ui/SearchTitle';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { withBrand } from '@/features/website/lib/brandText';
 import { formatCalendarDate } from '@/lib/local-time';
@@ -95,7 +95,6 @@ function AuthorBand({ author, guides }: { author: GuideAuthorEntry; guides: Guid
  * @returns the page's content
  */
 function AuthorContent({ author, state }: { author: GuideAuthorEntry; state: GuidesState }) {
-  const { t: tCommon } = useTranslation();
   const { t } = useGuidesTranslation();
   const name = withBrand(author.content.name);
   // Step 1: their live guides, in the Guides home's order, each with its area's name.
@@ -104,7 +103,8 @@ function AuthorContent({ author, state }: { author: GuideAuthorEntry; state: Gui
   // Step 2: the band, then the cards.
   return (
     <>
-      <title>{tCommon('shell.pageTitle', { title: name })}</title>
+      {/* SEO-FIX-4: "Robert · Author of writing guides · ghemotoc". */}
+      <SearchTitle title={name} kind="guide_author" />
       <AuthorBand author={author} guides={guides} />
       {guides.length > 0 && (
         <PageContainer className="pt-12 pb-16">

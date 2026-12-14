@@ -14,17 +14,20 @@
  * Who calls it: api/staff/searchPages.ts, for each row admin_search_pages() answers.
  * What it calls: src/lib/searchWords.ts and the link preview colours (server/link-preview-palette.ts).
  */
+import { brand } from '@/config/brand';
+import { fitSearchTitle, searchTitleExtras } from '@/lib/searchTitle';
 import {
   landingBlocksOf,
   landingPageWords,
   searchWarnings,
-  textOf,
   websitePageWords,
   type PageSearchWords,
   type SearchWarning,
 } from '@/lib/searchWords';
 
 import { linkPreviewPalette } from '../../../../server/link-preview-palette';
+
+import { withBrand } from './brandText';
 
 /** The kinds of page the screen lists. */
 export type SearchPageKind = 'home_page' | 'help_page' | 'landing_page';
@@ -48,11 +51,11 @@ export interface SearchPageReport {
   address: string;
   words: PageSearchWords;
   /**
-   * The <title> search results show, before the site's name: the server's own rule
-   * (server/website-head.ts, server/landing-preview.ts). The home page shows the site's name
-   * alone unless staff gave it a search title; a landing page's title has no site name after it.
+   * The <title> search results show, by the server's own rule (src/lib/searchTitle.ts, used by
+   * server/website-head.ts and server/landing-preview.ts; SEO-FIX-4): the search title or the
+   * page's own, the words for a help page, then the site's name where it fits in 60 characters.
    */
-  resultTitle: { lead: string; withSiteName: boolean };
+  resultTitle: string;
   /** The share card's picture, as a path on the site. */
   sharePicture: string;
   warnings: SearchWarning[];
@@ -98,16 +101,19 @@ function isBlank(value: unknown): boolean {
  *
  * @param kind - which of the two it is
  * @param content - the live version's content
+ * @param language - the version's language, for a help page's title words
  * @returns the words, the picture and the warnings
  */
 function websiteReport(
   kind: 'home_page' | 'help_page',
   content: Record<string, unknown>,
+  language: string,
 ): Pick<SearchPageReport, 'words' | 'resultTitle' | 'sharePicture' | 'warnings'> {
   const words = websitePageWords(kind, content);
-  // The home page's tab keeps the site's name alone unless staff wrote a search title.
-  const searchFields = objectOf(content.search);
-  const lead = kind === 'home_page' ? textOf(searchFields.title) : words.title;
+  // The title search results show: the search title or the page's own (the home page's
+  // headline), the words for a help page, then the site's name (SEO-FIX-4).
+  const extras = kind === 'help_page' ? searchTitleExtras('help_page', language) : [];
+  const resultTitle = fitSearchTitle(withBrand(words.title), extras, brand.productName);
   // The main heading is the page's own title, whatever staff wrote for search engines.
   const ownTitle = websitePageWords(kind, { ...content, search: undefined }).title;
   const warnings = searchWarnings({
@@ -118,7 +124,7 @@ function websiteReport(
   });
   return {
     words,
-    resultTitle: { lead, withSiteName: true },
+    resultTitle,
     sharePicture: SITE_SHARE_PICTURE,
     warnings,
   };
@@ -152,7 +158,7 @@ function landingReport(
   });
   return {
     words,
-    resultTitle: { lead: words.title, withSiteName: false },
+    resultTitle: fitSearchTitle(words.title, [], brand.productName),
     sharePicture: `/link-previews/${colour}.png`,
     warnings,
   };
@@ -174,7 +180,7 @@ export function searchPageReportOf(row: SearchPageRow): SearchPageReport | null 
     return {
       kind: row.page_kind,
       ...place,
-      ...websiteReport(row.page_kind, objectOf(row.content)),
+      ...websiteReport(row.page_kind, objectOf(row.content), row.language_code),
     };
   }
   if (row.page_kind === 'landing_page') {

@@ -182,7 +182,8 @@ describe('the preview card', () => {
 describe('the page a shared link serves', () => {
   it("puts the Open Graph tags into a chapter page and keeps a writer's chapter out of search engines (GROWTH-4)", async () => {
     const { response, html } = await open('/s/statia-meteo/ab12cd34?utm_source=x', chapterPreview);
-    expect(html).toContain('<title>Stația meteo · Caietele bunicii</title>');
+    // SEO-FIX-4: the writer and the site's name follow a short chapter title.
+    expect(html).toContain('<title>Stația meteo · Caietele bunicii · Lia Scrie · Brand</title>');
     expect(html).toContain('<meta property="og:title" content="Stația meteo · Caietele bunicii">');
     expect(html).toContain('<meta property="og:site_name" content="Brand">');
     expect(html).toContain(

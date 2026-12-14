@@ -23,6 +23,7 @@
  */
 import romanianDiscovery from '../src/locales/ro/discovery.json';
 import romanianForums from '../src/locales/ro/forums.json';
+import { searchTitleExtras } from '../src/lib/searchTitle';
 import { injectIntoHead, injectIntoRoot, siteNameOf } from './link-preview.ts';
 import {
   documentTitleOf,
@@ -141,7 +142,9 @@ export async function handleAppPage(request: Request, host: AppPageHeadHost): Pr
   });
   const titled = withMarkedTitle(
     withLanguage(html, head.language),
-    documentTitleOf(head, siteName),
+    // SEO-FIX-4: "Citește · Povești, poezii și clasici gratuite · ghemotoc", about 50 to 60
+    // characters, instead of the page's name alone.
+    documentTitleOf(head, siteName, searchTitleExtras(appPage, head.language)),
     siteName,
   );
   const changed = injectIntoHead(titled, null, tags);

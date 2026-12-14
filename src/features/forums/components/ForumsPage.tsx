@@ -28,6 +28,7 @@ import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { SpacesCard } from '@/features/spaces/components/SpacesCard';
+import { useSearchTitle } from '@/lib/useSearchTitle';
 
 import type { ForumEntry } from '../api/forumIndex';
 import { useForumIndex } from '../hooks/useForumIndex';
@@ -60,10 +61,13 @@ function useCountLine(entries: ForumEntry[] | null): string {
 function ForumsHeader({ entries }: { entries: ForumEntry[] | null }) {
   const { t } = useForumsTranslation();
   const countLine = useCountLine(entries);
+  const searchTitle = useSearchTitle(t('title'), 'forums');
   return (
     <header className="flex flex-col items-start gap-3">
       {/* The line waits for the index, so it never reads "0 threads" for a moment. */}
       {entries !== null && <p className="eyebrow m-0">{countLine}</p>}
+      {/* SEO-FIX-4: the tab's title, as the server writes it for /forums. */}
+      <title>{searchTitle}</title>
       <h1 className="m-0 type-display">{t('title')}</h1>
       <p className="m-0 type-lead">{t('intro')}</p>
       <div className="mt-1 flex flex-wrap items-center gap-3">

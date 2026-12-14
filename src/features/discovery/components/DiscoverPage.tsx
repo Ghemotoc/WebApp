@@ -34,7 +34,6 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Notice } from '@/components/ui/Notice';
 import { PlaceholderShelf } from '@/components/ui/PlaceholderShelf';
 import { PageContainer } from '@/components/ui/PageContainer';
-import { brand } from '@/config/brand';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { usePublicSettings } from '@/features/flags/hooks/usePublicSettings';
@@ -42,6 +41,7 @@ import { BecauseYouReadShelf } from '@/features/suggestions/components/BecauseYo
 import { HintSlot } from '@/features/tips/components/HintSlot';
 import { useStopHint } from '@/features/tips/hooks/useStopHint';
 import { useStoryCategories } from '@/features/writing/hooks/useStoryCategories';
+import { useSearchTitle } from '@/lib/useSearchTitle';
 
 import { everyLanguage, type ListKind } from '../api/storyLists';
 import { useStoryShelf } from '../hooks/useStoryShelf';
@@ -288,9 +288,11 @@ function DiscoverShelves() {
  */
 export function DiscoverPage() {
   const { t } = useDiscoveryTranslation();
+  // SEO-FIX-4: "Read · Stories, poems and free classics · ghemotoc", as the server writes it.
+  const searchTitle = useSearchTitle(t('discover.title'), 'discover');
   return (
     <PageContainer className="tmc-rise pt-8 pb-16">
-      <title>{t('discover.documentTitle', { productName: brand.productName })}</title>
+      <title>{searchTitle}</title>
       {/* No search field of its own (bundle G4 SHELL: the top bar and the tab bar open Search)
           and no genre chips (Robert, 20 Nov 2026: Read has no genre chip bar). */}
       <div className="grid grid-cols-1 gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">

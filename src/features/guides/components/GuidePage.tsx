@@ -15,8 +15,8 @@
  * the Guide* parts.
  */
 import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
 
+import { SearchTitle } from '@/components/ui/SearchTitle';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { WebsiteLink } from '@/features/website/components/WebsiteLink';
 import { withBrand } from '@/features/website/lib/brandText';
@@ -108,7 +108,6 @@ function GuideHeader({ guide, state }: { guide: GuideEntry; state: GuidesState }
  * @returns the two columns
  */
 function GuideArticle({ guide, state }: { guide: GuideEntry; state: GuidesState }) {
-  const { t: tCommon } = useTranslation();
   const { t } = useGuidesTranslation();
   const { content } = guide;
   // Step 1: count the opening once for each guide shown (a daily total, no person).
@@ -118,11 +117,8 @@ function GuideArticle({ guide, state }: { guide: GuideEntry; state: GuidesState 
   // Step 2: the article column, then the side column.
   return (
     <>
-      <title>
-        {tCommon('shell.pageTitle', {
-          title: content.search?.title.trim() || withBrand(content.title),
-        })}
-      </title>
+      {/* SEO-FIX-4: the search title with "Writing guides" and the site's name where they fit. */}
+      <SearchTitle title={content.search?.title.trim() || withBrand(content.title)} kind="guide" />
       <div className="flex min-w-0 flex-col gap-12">
         <article {...languageAttributes(guide.languageCode)} className="flex flex-col gap-12">
           <GuideHeader guide={guide} state={state} />

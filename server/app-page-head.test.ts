@@ -60,7 +60,9 @@ describe('the Discover page', () => {
     const html = await response.text();
     // The canonical link is the page's own address, without the tracking query.
     expect(html).toContain('<link rel="canonical" href="https://example.test/discover">');
-    expect(html).toContain(`>${romanianDiscovery.discover.title} · Brand</title>`);
+    expect(html).toContain(
+      `>${romanianDiscovery.discover.title} · Povești, poezii și clasici gratuite · Brand</title>`,
+    );
     expect(html).toContain('<html lang="ro">');
     // "{{productName}}" in the introduction becomes the site's name.
     const description = romanianDiscovery.discover.introNoClassics.replaceAll(
@@ -79,7 +81,9 @@ describe('the forums list page', () => {
     const response = await handleAppPage(new Request('https://example.test/forums/'), host);
     const html = await response.text();
     expect(html).toContain('<link rel="canonical" href="https://example.test/forums">');
-    expect(html).toContain(`>${romanianForums.title} · Brand</title>`);
+    expect(html).toContain(
+      `>${romanianForums.title} · Forumuri pentru scriitori și cititori · Brand</title>`,
+    );
     expect(html).toContain(`<h1>${romanianForums.title}</h1>`);
   });
 });
