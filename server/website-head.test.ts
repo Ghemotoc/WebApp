@@ -311,8 +311,8 @@ describe('documentTitleOf', () => {
 
   it('adds the words for the kind of page while the title stays within 60 characters', () => {
     const helpPage = { ...romanianHome, tabTitle: 'Primii pași' };
-    expect(documentTitleOf(helpPage, 'ghemotoc', ['Ajutor pentru scriitori și cititori'])).toBe(
-      'Primii pași · Ajutor pentru scriitori și cititori · ghemotoc',
+    expect(documentTitleOf(helpPage, 'SiteName', ['Ajutor pentru scriitori și cititori'])).toBe(
+      'Primii pași · Ajutor pentru scriitori și cititori · SiteName',
     );
   });
 });

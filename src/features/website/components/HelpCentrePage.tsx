@@ -120,7 +120,7 @@ export function HelpCentrePage() {
   const matchCount = shownPages.length + shownQuestions.length;
   return (
     <>
-      {/* SEO-FIX-4: "Help · Accounts, writing, reading and safety · ghemotoc", as the server. */}
+      {/* SEO-FIX-4: "Help · Accounts, writing, reading and safety · SiteName", as the server. */}
       <title>{searchTitle}</title>
       <HelpHeader query={query} onQueryChange={setQuery} />
       <PageContainer className="flex flex-col gap-12 pt-12 pb-16 lg:gap-14">

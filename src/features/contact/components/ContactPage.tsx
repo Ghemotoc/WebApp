@@ -114,7 +114,7 @@ export function ContactPage() {
   const { i18n } = useTranslation();
   registerContactTranslations(i18n);
   const { t } = useTranslation('contact');
-  // SEO-FIX-5: "Contactează-ne · Întrebări despre cont și date · ghemotoc", 50 to 60 characters.
+  // SEO-FIX-5: "Contactează-ne · Întrebări despre cont și date · SiteName", 50 to 60 characters.
   const searchTitle = useSearchTitle(t('pageName'), 'contact');
   return (
     <>

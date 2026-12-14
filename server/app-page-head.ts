@@ -175,7 +175,7 @@ export async function handleAppPage(request: Request, host: AppPageHeadHost): Pr
   });
   const titled = withMarkedTitle(
     withLanguage(html, head.language),
-    // SEO-FIX-4: "Citește · Povești, poezii și clasici gratuite · ghemotoc", about 50 to 60
+    // SEO-FIX-4: "Citește · Povești, poezii și clasici gratuite · SiteName", about 50 to 60
     // characters, instead of the page's name alone.
     documentTitleOf(head, siteName, searchTitleExtras(appPage, head.language)),
     siteName,

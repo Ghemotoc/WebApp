@@ -3,8 +3,8 @@
  * about 50 to 60 characters (bundle SEO-FIX-4; Bing Webmaster Tools, 14 Dec 2026: "title tags too
  * short", aim for about 50 to 60 characters).
  *
- * Why it exists: most public pages had titles of 8 to 30 characters ("ghemotoc", "Help ·
- * ghemotoc", "Getting started · ghemotoc"), which tell a search engine and a reader very little.
+ * Why it exists: most public pages had titles of 8 to 30 characters ("SiteName", "Help ·
+ * SiteName", "Getting started · SiteName"), which tell a search engine and a reader very little.
  * The rule is the same on the server (the first HTML, server/website-head.ts and friends) and in
  * the browser (each screen's own <title>), so both live here, once:
  * - the page's own title always comes first (Robert, 24 Nov 2026: "page title first, brand last");
@@ -31,7 +31,7 @@ const SEPARATOR = ' · ';
  * @param pageTitle - the page's own title ("Getting started"); may be empty
  * @param extras - words that describe the kind of page, most useful first; each is added only
  *   while the whole title stays within 60 characters
- * @param siteName - the site's name from the brand settings ("ghemotoc"); may be empty
+ * @param siteName - the site's name from the brand settings ("SiteName"); may be empty
  * @returns the title; the site's name alone when the page has no title of its own
  * Errors: none.
  */

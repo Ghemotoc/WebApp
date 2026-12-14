@@ -97,7 +97,7 @@ export function LegalCentrePage() {
   const { documentSlug } = useParams();
   const knownSlug = isLegalDocumentSlug(documentSlug) ? documentSlug : null;
   const documentTitle = knownSlug === null ? t('centreName') : t(`documents.${knownSlug}.name`);
-  // SEO-FIX-5: "Termeni și condiții · Reguli, drepturi și date · ghemotoc", 50 to 60 characters.
+  // SEO-FIX-5: "Termeni și condiții · Reguli, drepturi și date · SiteName", 50 to 60 characters.
   const searchTitle = useSearchTitle(documentTitle, 'legal');
 
   return (

@@ -9,8 +9,8 @@ import { searchTitleExtras } from './searchTitleWords';
 
 describe('fitSearchTitle', () => {
   it('adds the kind of page and the site name to a short title', () => {
-    const title = fitSearchTitle('Getting started', ['Help for writers and readers'], 'ghemotoc');
-    expect(title).toBe('Getting started · Help for writers and readers · ghemotoc');
+    const title = fitSearchTitle('Getting started', ['Help for writers and readers'], 'SiteName');
+    expect(title).toBe('Getting started · Help for writers and readers · SiteName');
     expect(title.length).toBeLessThanOrEqual(searchTitleLength.longest);
   });
 
@@ -18,27 +18,27 @@ describe('fitSearchTitle', () => {
     const title = fitSearchTitle(
       'How to keep a reader turning pages',
       ['Help for writers and readers'],
-      'ghemotoc',
+      'SiteName',
     );
-    expect(title).toBe('How to keep a reader turning pages · ghemotoc');
+    expect(title).toBe('How to keep a reader turning pages · SiteName');
   });
 
   it('keeps a long title whole and leaves the site name off when it would not fit', () => {
     const longTitle = 'I Marmi · Al signor Bernardino Argentino canonico del Duomo di Padova';
-    expect(fitSearchTitle(longTitle, ['Pietro Aretino'], 'ghemotoc')).toBe(longTitle);
+    expect(fitSearchTitle(longTitle, ['Pietro Aretino'], 'SiteName')).toBe(longTitle);
   });
 
   it('always names the site after a title shorter than 50 characters', () => {
-    expect(fitSearchTitle('Robert', [], 'ghemotoc')).toBe('Robert · ghemotoc');
+    expect(fitSearchTitle('Robert', [], 'SiteName')).toBe('Robert · SiteName');
   });
 
   it('shows the site name alone for a page with no title of its own', () => {
-    expect(fitSearchTitle('  ', ['Writing guides'], 'ghemotoc')).toBe('ghemotoc');
+    expect(fitSearchTitle('  ', ['Writing guides'], 'SiteName')).toBe('SiteName');
   });
 
   it('skips an extra part the title already says', () => {
-    expect(fitSearchTitle('Writing guides', ['Writing guides'], 'ghemotoc')).toBe(
-      'Writing guides · ghemotoc',
+    expect(fitSearchTitle('Writing guides', ['Writing guides'], 'SiteName')).toBe(
+      'Writing guides · SiteName',
     );
   });
 });
@@ -63,7 +63,7 @@ describe('searchTitleExtras', () => {
     ] as const;
     for (const [kind, name] of pages) {
       const language = /[ăâîșț]|Citește|Ajutor|Ghiduri/.test(name) ? 'ro' : 'en';
-      const title = fitSearchTitle(name, searchTitleExtras(kind, language), 'ghemotoc');
+      const title = fitSearchTitle(name, searchTitleExtras(kind, language), 'SiteName');
       expect(title.length).toBeGreaterThanOrEqual(searchTitleLength.shortest);
       expect(title.length).toBeLessThanOrEqual(searchTitleLength.longest);
     }
@@ -73,11 +73,11 @@ describe('searchTitleExtras', () => {
 describe('the short form for categories (SEO-FIX-5)', () => {
   it('uses the full words when they fit and the short form for a long name', () => {
     const extras = searchTitleExtras('category', 'ro');
-    expect(fitSearchTitle('Poezie', extras, 'ghemotoc')).toBe(
-      'Poezie · De citit gratuit, capitol cu capitol · ghemotoc',
+    expect(fitSearchTitle('Poezie', extras, 'SiteName')).toBe(
+      'Poezie · De citit gratuit, capitol cu capitol · SiteName',
     );
-    expect(fitSearchTitle('Non-ficțiune', extras, 'ghemotoc')).toBe(
-      'Non-ficțiune · Gratuit, capitol cu capitol · ghemotoc',
+    expect(fitSearchTitle('Non-ficțiune', extras, 'SiteName')).toBe(
+      'Non-ficțiune · Gratuit, capitol cu capitol · SiteName',
     );
   });
 });

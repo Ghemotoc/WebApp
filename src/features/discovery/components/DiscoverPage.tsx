@@ -288,7 +288,7 @@ function DiscoverShelves() {
  */
 export function DiscoverPage() {
   const { t } = useDiscoveryTranslation();
-  // SEO-FIX-4: "Read · Stories, poems and free classics · ghemotoc", as the server writes it.
+  // SEO-FIX-4: "Read · Stories, poems and free classics · SiteName", as the server writes it.
   const searchTitle = useSearchTitle(t('discover.title'), 'discover');
   return (
     <PageContainer className="tmc-rise pt-8 pb-16">

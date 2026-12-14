@@ -3,7 +3,7 @@
 --
 -- Story: SEO-FIX-4 (Bing Webmaster Tools, 14 Dec 2026: "title tags too short", aim for about 50 to
 -- 60 characters; Robert asked to fix it the same day).
--- Why: the home page's <title> was "ghemotoc" (8 characters) because its search title was empty
+-- Why: the home page's <title> was "SiteName" (8 characters) because its search title was empty
 -- (S1-E11-37: the tab shows the site's name alone without one). The code now falls back to the
 -- headline, but the headline says little about what the site is, so staff's own field, the search
 -- title, gets words that do: "Read and write stories, poems and free classics" (with " · " and
@@ -71,10 +71,10 @@ begin
 end;
 $$;
 
--- English: 47 characters, 58 with " · ghemotoc". British English; no possessives or filler.
+-- English: 47 characters, 58 with " · SiteName". British English; no possessives or filler.
 select pg_temp.set_home_search_title('en', 'Read and write stories, poems and free classics');
 
--- Romanian: 43 characters, 54 with " · ghemotoc".
+-- Romanian: 43 characters, 54 with " · SiteName".
 select pg_temp.set_home_search_title('ro', 'Citește și scrie povești, poezii și clasici');
 
 drop function pg_temp.set_home_search_title(text, text);

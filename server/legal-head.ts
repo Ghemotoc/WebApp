@@ -9,7 +9,7 @@
  * What it writes:
  * - the title: the document's title, words for the legal pages and the site's name, about 50 to
  *   60 characters (src/lib/searchTitle.ts, SEO-FIX-4): "Termeni și condiții · Reguli, drepturi
- *   și date · ghemotoc";
+ *   și date · SiteName";
  * - the description: the document's opening words, shortened at a word to about 155 characters;
  * - the canonical link, <html lang> and the share tags;
  * - in the first HTML: the title and every paragraph of the text as plain words (no Markdown,

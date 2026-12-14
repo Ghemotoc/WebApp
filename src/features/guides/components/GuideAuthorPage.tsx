@@ -103,7 +103,7 @@ function AuthorContent({ author, state }: { author: GuideAuthorEntry; state: Gui
   // Step 2: the band, then the cards.
   return (
     <>
-      {/* SEO-FIX-4: "Robert · Author of writing guides · ghemotoc". */}
+      {/* SEO-FIX-4: "Robert · Author of writing guides · SiteName". */}
       <SearchTitle title={name} kind="guide_author" />
       <AuthorBand author={author} guides={guides} />
       {guides.length > 0 && (

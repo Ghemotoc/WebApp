@@ -10,7 +10,7 @@
  * What it writes, all from one template and the database:
  * - the title: the page's name, words for its kind and the site's name, about 50 to 60
  *   characters (src/lib/searchTitle.ts, SEO-FIX-4): "Poezie · De citit gratuit, capitol cu
- *   capitol · ghemotoc";
+ *   capitol · SiteName";
  * - the description: staff's line under the title when there is one (BOOKS-A06, BOOKS-A09),
  *   otherwise a sentence from src/locales/<language>/searchPages.json (listPages), with the newest titles;
  * - the canonical link, to the category's slug or the tag as first written;
@@ -348,7 +348,7 @@ function listPageResponse(
     siteName,
     origin: page.origin,
   });
-  // "Poezie · De citit gratuit, capitol cu capitol · ghemotoc" (SEO-FIX-4's 50 to 60 rule).
+  // "Poezie · De citit gratuit, capitol cu capitol · SiteName" (SEO-FIX-4's 50 to 60 rule).
   const title = documentTitleOf(website, siteName, searchTitleExtras(head.kind, website.language));
   const titled = withMarkedTitle(withLanguage(html, website.language), title, siteName);
   const changed = injectIntoHead(titled, null, tags);

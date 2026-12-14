@@ -24,7 +24,7 @@ select is(
   'Citește și scrie povești, poezii și clasici',
   'the Romanian home page has its own search title');
 
--- " · " and the longest site name the brand settings allow today ("ghemotoc", 8) take 11.
+-- " · " and the longest site name the brand settings allow today ("SiteName", 8) take 11.
 select ok(
   (select bool_and(char_length(content #>> '{search,title}') + 11 <= 60)
    from (select content from public.website_content('home_page', 'RO', 'en')

@@ -355,7 +355,7 @@ function KnownListPage({ kind, listKey }: { kind: ListRequest['kind']; listKey: 
   const list = useStoryList(request, withCountry !== null);
   const heading = useListTitle(request, list.stories);
   // SEO-FIX-5: a category or tag page's title gets words for its kind, 50 to 60 characters
-  // ("Poezie · De citit gratuit, capitol cu capitol · ghemotoc"), as the server writes it.
+  // ("Poezie · De citit gratuit, capitol cu capitol · SiteName"), as the server writes it.
   const searchTitle = useSearchTitle(heading.title, searchTitleKindOf(kind));
   // Step 2: a filter change rewrites the address in place (no new history entry per click).
   // A new sort is kept for the next list in this tab (S1-E5-02, fourth criterion).
