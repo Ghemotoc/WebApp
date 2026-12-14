@@ -424,10 +424,10 @@ select pg_temp.lay_out_page('teachers', $json$[
   "merge": "teachers-hero",
   "fields": {
    "en": {
-    "facts": "Priced per school. | Ask for a quote.\nPupils’ data stays in the EU. | Ireland, under a data agreement.\nNo ads. | Every pupil gets Premium free."
+    "facts": "Priced per school. | Ask for a quote.\nPupils’ data stays in the EU. | Ireland, under a data agreement.\nNo ads. | Pupils’ data is never sold."
    },
    "ro": {
-    "facts": "Preț pentru fiecare școală. | Cere o ofertă.\nDatele elevilor rămân în UE. | Irlanda, cu un acord de prelucrare a datelor.\nFără reclame. | Fiecare elev primește Premium gratuit."
+    "facts": "Preț pentru fiecare școală. | Cere o ofertă.\nDatele elevilor rămân în UE. | Irlanda, cu un acord de prelucrare a datelor.\nFără reclame. | Datele elevilor nu se vând niciodată."
    }
   }
  },

@@ -6,7 +6,7 @@
  * Why plain lines: staff edit these blocks in the landing page editor's ordinary text boxes, so
  * the counters, limits and side-by-side languages work as for every other block (the same choice
  * as the Plans page, lib/planBlocks.ts). The format is the one landing_signature_problems()
- * checks before publishing (…101131_landing_fix_1b_one_look_per_page.sql):
+ * checks before publishing (…101133_landing_fix_1b_one_look_per_page.sql):
  *   hero "facts" and noticeboard "facts": one fact a line, "Bold start | the rest" (the bold
  *                                         start is optional: a line without "|" is all plain).
  *   noticeboard "forums" and "spaces":    one pin a line, "Title | the line under it".

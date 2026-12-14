@@ -2,7 +2,7 @@
  * The four landing pages behind the top bar's menus in a real browser (bundle LANDING-CTA; boards
  * A10d Write, A10e Read, A10f Together and A10g Classes; migration
  * 20270205101123_landing_pages_write_read_together_classes). Since LANDING-FIX-1b (boards A10dp
- * to A10gp, migration …101131_landing_fix_1b_one_look_per_page) each page has its own hero: the
+ * to A10gp, migration …101133_landing_fix_1b_one_look_per_page) each page has its own hero: the
  * Write hero is the try-it editor, the Read hero a page of a first chapter with a Night switch,
  * and Together and Classes keep their product picture beside the words.
  *
