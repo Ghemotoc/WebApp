@@ -4,7 +4,7 @@
  *
  * Two columns from 1200 px (the main column and a 400 px side column, like Home and the Writers'
  * hub), one column below:
- * - the page top: the "Write" kicker, "Nothing written yet" in display type, the lead line, then
+ * - the page top: "Nothing written yet" in display type, the lead line, then
  *   New story (the page's one raspberry button), Plan before you write (the Story Atlas) and Join
  *   a class (the class code page), each with its line icon;
  * - the draft from the home page's small editor, while there is one (KeptSketchCard, KEEPIT-1);
@@ -27,12 +27,14 @@ import { FirstReaderSteps } from './FirstReaderSteps';
 import { KeptSketchCard } from './KeptSketchCard';
 import { FirstStoryGuides } from './FirstStoryGuides';
 
-/** The page top: kicker, title, lead and the three ways in. */
+/**
+ * The page top: title, lead and the three ways in. No kicker: "Write" only repeated the menu
+ * (EYEBROWS-1; Robert, 14 Dec 2026, 09:17 UTC: no eyebrows unless they add something valuable).
+ */
 function EmptyPageTop() {
   const { t } = useTranslation('writing');
   return (
     <header className="flex flex-col items-start gap-3">
-      <p className="m-0 type-kicker">{t('writeEmpty.kicker')}</p>
       <h1 id="write-heading" className="m-0 type-display text-ink-heading">
         {t('writeEmpty.title')}
       </h1>

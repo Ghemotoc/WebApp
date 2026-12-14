@@ -9,7 +9,6 @@
  * Who shows it: the router, inside StaffLayout. What it calls: LandingPagesTab and
  * useMyStaffAccess.
  */
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { useMyStaffAccess } from '@/features/staff/hooks/useMyStaffAccess';
@@ -35,7 +34,6 @@ export function LandingPagesAdminPage() {
     <PageContainer className="flex flex-col gap-6 pt-12 pb-12">
       <title>{t('adminPage.documentTitle')}</title>
       <div className="flex max-w-[760px] flex-col gap-2">
-        <Eyebrow>{t('adminPage.eyebrow')}</Eyebrow>
         <h1 className="m-0 type-title text-ink-heading">{t('adminPage.heading')}</h1>
       </div>
       {isKnown && !mayEdit && <Notice tone="error">{t('adminPage.notAllowed')}</Notice>}

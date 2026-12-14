@@ -1,7 +1,6 @@
 {
   "queue": {
     "documentTitle": "Coada de raportări · {{productName}}",
-    "eyebrow": "Echipă · moderare",
     "heading": "Coada de raportări",
     "intro": "Cele mai urgente primele. Moderatorii noștri acționează pe baza raportărilor. Singura verificare automată este pentru imagini: reține o imagine semnalată pentru un moderator și nu decide niciodată singură.",
     "grouped": "Raportările despre același lucru sunt grupate într-un singur caz.",
@@ -350,7 +349,6 @@
   },
   "onCall": {
     "documentTitle": "De gardă · {{productName}}",
-    "eyebrow": "Echipă · ordine de eliminare",
     "heading": "De gardă",
     "intro": "Cine răspunde la un ordin de eliminare de la o autoritate. Cel de gardă primește primul alerta; dacă nimeni nu confirmă în 15 minute, o primesc toți cei cu permisiunea de gardă. Dacă nu e nimeni de gardă, o primesc toți deodată.",
     "notAllowed": "Doar echipa poate vedea programul de gardă.",

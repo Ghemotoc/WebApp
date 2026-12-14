@@ -13,7 +13,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 
@@ -108,7 +107,6 @@ export function InvitesPage() {
     <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('invites.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
-        <Eyebrow>{t('invites.eyebrow')}</Eyebrow>
         <h1 className="m-0 type-title text-ink-heading">{t('invites.heading')}</h1>
         <p className="m-0 text-ink-muted">{t('invites.intro')}</p>
       </div>

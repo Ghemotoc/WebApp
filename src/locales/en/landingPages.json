@@ -348,7 +348,6 @@
   },
   "adminPage": {
     "documentTitle": "Page builder",
-    "eyebrow": "Website",
     "heading": "Page builder",
     "notAllowed": "Building landing pages isn’t part of your staff role."
   },

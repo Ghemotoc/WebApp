@@ -61,7 +61,6 @@
   },
   "staff": {
     "documentTitle": "Moderator mail",
-    "eyebrow": "Staff · moderation",
     "heading": "Moderator mail",
     "intro": "Messages from members to the moderation team. Answers go out as \"The moderation team\"; internal notes stay with staff.",
     "filtersLabel": "Narrow the inbox",

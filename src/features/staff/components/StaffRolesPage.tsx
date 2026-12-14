@@ -11,7 +11,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 
@@ -84,7 +83,6 @@ export function StaffRolesPage() {
     <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('roles.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
-        <Eyebrow>{t('roles.eyebrow')}</Eyebrow>
         <h1 className="m-0 type-title text-ink-heading">{t('roles.heading')}</h1>
         <p className="m-0 text-ink-muted">{t('roles.intro')}</p>
         <p className="m-0 type-body text-ink-muted">{t('roles.staffAccountNote')}</p>

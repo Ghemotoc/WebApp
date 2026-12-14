@@ -11,7 +11,6 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { Select } from '@/components/ui/Select';
@@ -136,7 +135,6 @@ export function StaffMailThreadPage() {
   return (
     <PageContainer className="flex flex-col gap-6 pt-12 pb-6">
       <title>{t('thread.documentTitle', { reference })}</title>
-      <Eyebrow>{t('staff.eyebrow')}</Eyebrow>
       <StaffThreadBody state={state} />
       <Link
         to="/staff/moderator-mail"

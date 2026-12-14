@@ -10,7 +10,6 @@
  */
 import { Link, useParams } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 
@@ -120,7 +119,6 @@ export function StaffDataRequestPage() {
         {t('page.back')}
       </Link>
       <div className="flex max-w-[720px] flex-col gap-2">
-        <Eyebrow>{t('staff.eyebrow')}</Eyebrow>
         <h1 className="m-0 type-title text-ink-heading">{t('page.heading', { reference })}</h1>
       </div>
       <div className="flex max-w-[720px] flex-col gap-6">

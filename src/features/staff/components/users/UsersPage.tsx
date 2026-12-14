@@ -17,7 +17,6 @@ import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { TextInput } from '@/components/ui/TextInput';
@@ -125,7 +124,6 @@ export function UsersPage() {
     <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('users.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
-        <Eyebrow>{t('users.eyebrow')}</Eyebrow>
         <h1 className="m-0 type-title text-ink-heading">{t('users.heading')}</h1>
         <p className="m-0 text-ink-muted">{t('users.intro')}</p>
       </div>

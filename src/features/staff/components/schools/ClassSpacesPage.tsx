@@ -13,7 +13,6 @@
  */
 import { useTranslation } from 'react-i18next';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 
@@ -70,7 +69,6 @@ export function ClassSpacesPage() {
     <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('classSpaces.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
-        <Eyebrow>{t('classSpaces.eyebrow')}</Eyebrow>
         <h1 className="m-0 type-title text-ink-heading">{t('classSpaces.heading')}</h1>
         <p className="m-0 text-ink-muted">{t('classSpaces.intro')}</p>
       </div>
