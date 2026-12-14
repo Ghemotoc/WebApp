@@ -411,7 +411,7 @@ select pg_temp.lay_out_page('together', $json$[
     "forums_heading": "Forumuri pentru genuri, sfaturi și discuții despre cărți.",
     "forums": "Cine e al patruzeci și unulea glas? | Mister · spoilere din capitolul 3\nUn răufăcător convins că are dreptate | Sfaturi de scris\nSchimb: două capitole pentru două capitole | Schimburi\nCe citești în drum spre școală sau serviciu? | Discuții despre cărți",
     "spaces_heading": "Spații pentru o carte, o serie sau un grup.",
-    "spaces": "Cititorii Corului din salină | O carte · oricine citește, membrii scriu\nPoezie de marți | Un grup · doar cu invitație\nSeria Păstrătorul hărților | O serie · oricine citește\nClubul de scris al clasei a VIII-a | Un spațiu de clasă · privat",
+    "spaces": "Cititorii Corului din salină | O carte · oricine citește, membrii scriu\nPoezie de marți | Un grup · intri cu o invitație\nSeria Păstrătorul hărților | O serie · oricine citește\nClubul de scris al clasei a VIII-a | Un spațiu de clasă · privat",
     "facts": "Comentezi exact rândul. | Scriitorul vede ce a mers.\nUn om citește fiecare raportare. | Raportezi orice, fără cont."
    }
   }
