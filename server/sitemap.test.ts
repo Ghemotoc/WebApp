@@ -8,6 +8,7 @@ import {
   handleSitemapFiles,
   isPreviewHost,
   robotsTxt,
+  ROBOTS_LONGEST_BYTES,
   sitemapIndexXml,
   sitemapPageFrom,
   sitemapXml,
@@ -66,23 +67,33 @@ describe('robotsTxt', () => {
     expect(general).not.toContain('Disallow: /forums');
   });
 
-  it('lets AI search crawlers read story pages, Discover, the forums and the guides, and nothing else (GROWTH-4, GUIDES-3)', () => {
+  it('lets AI search crawlers read every page search engines read but writers’ chapters and profiles (GEO-1)', () => {
     const text = robotsTxt('https://example.test', 'example.test');
     for (const crawler of ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot']) {
       const group = groupFor(text, crawler);
-      expect(group).toContain('Allow: /s/');
+      // Closed: a writer's chapters, profiles, private screens and a space's member-only tools.
       expect(group).toContain('Disallow: /s/*/');
-      expect(group).toContain('Allow: /discover');
-      expect(group).toContain('Allow: /forums');
-      expect(group).toContain('Allow: /spaces/');
-      expect(group).toContain('Allow: /*/*/guides');
+      expect(group).toContain('Disallow: /u/');
       expect(group).toContain('Disallow: /staff');
+      expect(group).toContain('Disallow: /library');
       expect(group).toContain('Disallow: /spaces/new');
-      expect(group.at(-1)).toBe('Disallow: /');
+      // Open: no catch-all, so the home page, landing pages, help, guides, story pages, Discover
+      // and the forums are readable; reading lists aren't opened again for them.
+      expect(group).not.toContain('Disallow: /');
+      expect(group).not.toContain('Allow: /library/lists/');
     }
   });
 
-  it('keeps crawlers that only collect AI training data out of everything (LEGAL-1)', () => {
+  it('opens every classic’s chapters to AI search and training crawlers alike (GEO-1)', () => {
+    const text = robotsTxt('https://example.test', 'example.test', ['amintiri-din-copilarie']);
+    expect(groupFor(text, 'OAI-SearchBot')).toContain('Allow: /s/amintiri-din-copilarie/');
+    for (const crawler of ['GPTBot', 'ClaudeBot', 'CCBot']) {
+      const rules = groupFor(text, crawler).filter((line) => !line.startsWith('User-agent:'));
+      expect(rules).toEqual(['Allow: /s/amintiri-din-copilarie/', 'Disallow: /']);
+    }
+  });
+
+  it('keeps crawlers that only collect AI training data out of everything but the classics (LEGAL-1, GEO-1)', () => {
     const text = robotsTxt('https://example.test', 'example.test');
     for (const crawler of [
       'GPTBot',
@@ -96,10 +107,22 @@ describe('robotsTxt', () => {
     }
   });
 
+  it('drops the training crawlers’ classic lines before the file grows past what crawlers read', () => {
+    // 7,000 long names would pass the limit with both groups' lines.
+    const slugs = Array.from({ length: 7000 }, (_, index) => `a-classic-with-a-long-name-${index}`);
+    const text = robotsTxt('https://example.test', 'example.test', slugs);
+    expect(new TextEncoder().encode(text).length).toBeLessThanOrEqual(ROBOTS_LONGEST_BYTES);
+    expect(groupFor(text, 'OAI-SearchBot')).toContain(`Allow: /s/${slugs[6999]}/`);
+    const training = groupFor(text, 'GPTBot').filter((line) => !line.startsWith('User-agent:'));
+    expect(training).toEqual(['Disallow: /']);
+    expect(text).toContain('Sitemap: https://example.test/sitemap.xml');
+  });
+
   it('says at the top that text and data mining rights are reserved (EU directive 2019/790, art. 4(3))', () => {
     const text = robotsTxt('https://example.test', 'example.test');
     expect(text.startsWith('# Text and data mining: all rights reserved')).toBe(true);
     expect(text).toContain('/.well-known/tdmrep.json');
+    expect(text).toContain('/llms.txt');
   });
 
   it('keeps every crawler out of a pull request’s preview copy', () => {

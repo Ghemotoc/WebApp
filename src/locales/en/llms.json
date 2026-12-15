@@ -1,0 +1,36 @@
+{
+  "summaryFallback": "Post stories, poems and essays one chapter at a time and find the people who want to read them.",
+  "facts": {
+    "chapters": "Writers post stories, poems, essays and plays one chapter at a time. Readers follow writers, like chapters and comment on a single line.",
+    "classics": "{{count}} public-domain classics are free to read in full, each with its source and licence on the book's page.",
+    "community": "Forums and public spaces are where members talk about writing and reading.",
+    "ratings": "Every story has a rating, and readers never see a story rated above their age.",
+    "languages": "The interface is in Romanian and English."
+  },
+  "sections": {
+    "pages": "Main pages",
+    "about": "About the platform",
+    "guides": "Writing guides",
+    "help": "Help",
+    "questions": "Questions",
+    "aiUse": "Use by AI tools"
+  },
+  "pages": {
+    "home": "Home",
+    "discover": "Discover",
+    "discoverLine": "Stories, poems and free classics by category, genre and tag.",
+    "forums": "Forums",
+    "forumsLine": "Threads about writing and reading, open to read.",
+    "guides": "Writing guides",
+    "guidesLine": "Free guides on plot, characters and voice.",
+    "help": "Help centre",
+    "helpLine": "Answers about accounts, writing, reading and safety.",
+    "contact": "Contact",
+    "contactLine": "Questions about accounts and data."
+  },
+  "aiUse": {
+    "open": "AI assistants and AI search may read and quote the pages listed here, story pages (title, writer, blurb and tags), Discover, the forums and public spaces. Link to the page you quote.",
+    "chapters": "Writers' chapters are closed to AI tools, and members' writing may not be used to train AI.",
+    "classics": "Public-domain classics, every chapter included, are open to every crawler."
+  }
+}

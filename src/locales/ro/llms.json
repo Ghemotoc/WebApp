@@ -1,0 +1,36 @@
+{
+  "summaryFallback": "Publică povești, poezii și eseuri capitol cu capitol și găsește oamenii care vor să le citească.",
+  "facts": {
+    "chapters": "Scriitorii publică povești, poezii, eseuri și piese de teatru capitol cu capitol. Cititorii urmăresc scriitori, apreciază capitole și comentează pe un singur rând.",
+    "classics": "{{count}} de clasici din domeniul public se pot citi gratuit integral, fiecare cu sursa și licența pe pagina cărții.",
+    "community": "Pe forumuri și în spațiile publice membrii vorbesc despre scris și citit.",
+    "ratings": "Fiecare poveste are o clasificare, iar cititorii nu văd niciodată o poveste clasificată peste vârsta lor.",
+    "languages": "Interfața este în română și engleză."
+  },
+  "sections": {
+    "pages": "Pagini principale",
+    "about": "Despre platformă",
+    "guides": "Ghiduri de scris",
+    "help": "Ajutor",
+    "questions": "Întrebări",
+    "aiUse": "Folosirea de către instrumentele AI"
+  },
+  "pages": {
+    "home": "Acasă",
+    "discover": "Descoperă",
+    "discoverLine": "Povești, poezii și clasici gratuiți, după categorie, gen și etichetă.",
+    "forums": "Forumuri",
+    "forumsLine": "Discuții despre scris și citit, deschise la citit.",
+    "guides": "Ghiduri de scris",
+    "guidesLine": "Ghiduri gratuite despre intrigă, personaje și voce.",
+    "help": "Centrul de ajutor",
+    "helpLine": "Răspunsuri despre conturi, scris, citit și siguranță.",
+    "contact": "Contact",
+    "contactLine": "Întrebări despre conturi și date."
+  },
+  "aiUse": {
+    "open": "Asistenții AI și căutarea AI pot citi și cita paginile de aici, paginile poveștilor (titlu, scriitor, descriere și etichete), Descoperă, forumurile și spațiile publice. Pune un link spre pagina citată.",
+    "chapters": "Capitolele scriitorilor sunt închise instrumentelor AI, iar textele membrilor nu pot fi folosite la antrenarea AI.",
+    "classics": "Clasicii din domeniul public, cu toate capitolele, sunt deschiși oricărui crawler."
+  }
+}

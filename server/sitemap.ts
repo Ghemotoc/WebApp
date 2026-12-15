@@ -14,10 +14,10 @@
  *   engines by staff. The database keeps a copy rebuilt every hour (sitemap_rows), so an answer
  *   never waits for a walk through the whole site.
  * - /robots.txt points to the sitemap and keeps crawlers out of the staff site, the writing
- *   screens and every member's own screens. AI crawlers get a shorter list (GROWTH-4, Robert,
- *   26 Nov 2026, 19:45 to 19:48 UTC): story pages, a classic's chapters but no writer's (20:01
- *   UTC: "Ai crawlers maybe should read all classics chapters"), Discover and its lists, and the
- *   open forums, threads and public spaces, nothing else. A Cloudflare preview copy of the site
+ *   screens and every member's own screens. AI search crawlers read what search engines read
+ *   except writers' chapters and members' profiles (GEO-1, Robert, 15 Dec 2026, widening
+ *   GROWTH-4 of 26 Nov 2026); crawlers that only gather AI training data read the public-domain
+ *   classics' chapters and nothing else (GEO-1, narrowing LEGAL-1). A Cloudflare preview copy of the site
  *   (<preview>.<project>.pages.dev) tells every crawler to stay out, so a pull request's preview is
  *   never listed next to the real site.
  * Who calls it: functions/sitemap.xml.ts and functions/robots.txt.ts on Cloudflare Pages, and
@@ -94,9 +94,14 @@ export const memberOnlySpacePaths = [
 
 /**
  * The crawlers that gather text for AI tools that answer people (AI search and assistants), by the
- * name each one gives in robots.txt. They may read only the pages in aiCrawlerOpenPaths (GROWTH-4;
- * Robert, 26 Nov 2026, 19:45 to 19:48 UTC). A crawler obeys the most specific group that names it,
- * so their group repeats the private list.
+ * name each one gives in robots.txt. Since GEO-1 (Robert, 15 Dec 2026, 06:24 UTC: "the main story
+ * pages are accessible to all, so yes + all classics are available to AI tools, robots, all") they
+ * may read every page search engines may read, except what aiCrawlerClosedPaths keeps from them:
+ * the platform's own pages (home, landing pages, help, guides, legal), story pages with their
+ * blurbs, Discover, forums and public spaces, and every classic's chapters. Before GEO-1 they could
+ * read only story pages, Discover, forums, spaces and guides (GROWTH-4; Robert, 26 Nov 2026), so
+ * AI tools couldn't read what the platform itself is. A crawler obeys the most specific group that
+ * names it, so their group repeats the private list.
  */
 export const aiCrawlerNames = [
   'ChatGPT-User',
@@ -111,9 +116,11 @@ export const aiCrawlerNames = [
 ] as const;
 
 /**
- * The crawlers that only collect text to train AI models. They may read nothing: the Terms promise
- * that writing on the site is not used to train AI, and this group backs that promise up (LEGAL-1;
- * Robert, 1 Dec 2026, 01:32 UTC; narrows GROWTH-4, which let them read story pages and forums).
+ * The crawlers that only collect text to train AI models. They may read only the public-domain
+ * classics' chapters (GEO-1; Robert, 15 Dec 2026, 06:24 UTC: classics "are available to AI tools,
+ * robots, all"): a classic has no living author's rights to protect. Everything else stays closed:
+ * the Terms promise that writing on the site is not used to train AI, and this group backs that
+ * promise up (LEGAL-1; Robert, 1 Dec 2026, 01:32 UTC).
  */
 export const aiTrainingCrawlerNames = [
   'GPTBot',
@@ -131,21 +138,24 @@ export const aiTrainingCrawlerNames = [
 ] as const;
 
 /**
- * What AI crawlers may read: a story's own page but none of its chapters ("/s/<story>/" and
- * anything after it), except a classic's (robotsTxt() adds one Allow line per classic), Discover and its lists, and the forums, threads and spaces. Each forum
- * thread or space page still says noindex when it is not fully public (server/space-head.ts).
- * The writing guides are open to them too, at every country and language ("/ro/en/guides/…") and
- * at the older "/guides" (GUIDES-3; spec "Guides": open to the AI crawler group, like Discover).
+ * What AI search crawlers may not read, on top of the private screens every crawler is kept out
+ * of: a writer's chapters ("/s/<story>/" and anything after it; robotsTxt() opens each classic's
+ * with a longer, winning rule) and members' profiles (a member's own words, never opened to AI
+ * tools; GROWTH-4 kept them out and GEO-1 doesn't change that). Public reading lists stay closed
+ * too: they sit under /library, which is private for every crawler, and only the everyone group
+ * opens them again. Each forum thread or space page still says noindex when it is not fully public
+ * (server/space-head.ts).
  */
-export const aiCrawlerRules = [
-  'Allow: /s/',
-  'Disallow: /s/*/',
-  'Allow: /discover',
-  'Allow: /forums',
-  'Allow: /spaces/',
-  'Allow: /guides',
-  'Allow: /*/*/guides',
-] as const;
+export const aiCrawlerClosedPaths = ['/s/*/', '/u/'] as const;
+
+/**
+ * The most robots.txt may weigh, in bytes. Google reads the first 500 KiB and ignores the rest;
+ * this leaves room under it. Each classic adds one line to the AI search group and one to the
+ * training group (about 36 bytes each, about 108 KB for 3,100 classics in December 2026); past
+ * this size the training group's classic lines are left out first, so the AI search group, the
+ * private rules and the sitemap line are never cut off.
+ */
+export const ROBOTS_LONGEST_BYTES = 450_000;
 
 /** One file in the sitemap index, as sitemap_files() answers it. */
 export interface SitemapFile {
@@ -279,7 +289,9 @@ export function isPreviewHost(hostname: string): boolean {
  */
 export const tdmReservationLines = [
   '# Text and data mining: all rights reserved under Article 4(3) of Directive (EU) 2019/790.',
-  '# The writing on this site may not be mined or used to train AI. See /.well-known/tdmrep.json.',
+  "# Members' writing on this site may not be mined or used to train AI. See /.well-known/tdmrep.json.",
+  '# Public-domain classics (the chapters opened below) are free for any crawler.',
+  '# A summary of the site for AI tools: /llms.txt',
   '',
 ];
 
@@ -288,8 +300,9 @@ export const tdmReservationLines = [
  *
  * @param origin - the site's origin
  * @param hostname - the request's host name, to spot a preview copy
- * @param classicSlugs - the classics whose chapters AI crawlers may read (sitemap_classic_slugs());
- *   none when the database can't be reached, so only a classic's own page stays open to them
+ * @param classicSlugs - the classics whose chapters every crawler may read
+ *   (sitemap_classic_slugs()); none when the database can't be reached, so a classic's chapters
+ *   then stay closed to AI crawlers until the next read
  * @returns the text of robots.txt
  */
 export function robotsTxt(origin: string, hostname: string, classicSlugs: string[] = []): string {
@@ -301,36 +314,36 @@ export function robotsTxt(origin: string, hostname: string, classicSlugs: string
   const disallowed = [...privatePathPrefixes, ...memberOnlySpacePaths].map(
     (prefix) => `Disallow: ${prefix}`,
   );
-  // Step 3: AI crawlers: the same private rules, the few pages they may read, each classic's
-  // chapters (a longer rule than "Disallow: /s/*/", so it wins), and nothing else.
+  // Step 3: AI search crawlers: everything but the private screens, writers' chapters, profiles
+  // and reading lists, with each classic's chapters opened again ("Allow: /s/<classic>/" is a
+  // longer rule than "Disallow: /s/*/", so it wins).
   const classicChapters = classicSlugs.map((slug) => `Allow: /s/${slug}/`);
   const aiGroup = [
     ...aiCrawlerNames.map((name) => `User-agent: ${name}`),
-    ...aiCrawlerRules,
     ...classicChapters,
+    ...aiCrawlerClosedPaths.map((path) => `Disallow: ${path}`),
     ...disallowed,
-    'Disallow: /',
   ];
-  // Step 4: crawlers that only collect training data: nothing at all (LEGAL-1).
-  const trainingGroup = [
-    ...aiTrainingCrawlerNames.map((name) => `User-agent: ${name}`),
-    'Disallow: /',
-  ];
-  // Step 5: every other crawler (Google, Bing and the rest): everything but the private screens,
+  // Step 4: every other crawler (Google, Bing and the rest): everything but the private screens,
   // and where the sitemap is.
-  return [
-    ...tdmReservationLines,
-    ...aiGroup,
-    '',
-    ...trainingGroup,
-    '',
+  const everyoneGroup = [
     'User-agent: *',
     ...allowed,
     ...disallowed,
     '',
     `Sitemap: ${origin}/sitemap.xml`,
     '',
-  ].join('\n');
+  ];
+  // Step 5: crawlers that only collect training data: the classics' chapters and nothing else
+  // (GEO-1, narrowing LEGAL-1), unless the file would grow past what crawlers read.
+  const trainingNames = aiTrainingCrawlerNames.map((name) => `User-agent: ${name}`);
+  const withClassics = [...trainingNames, ...classicChapters, 'Disallow: /'];
+  const parts = (trainingGroup: string[]) =>
+    [...tdmReservationLines, ...aiGroup, '', ...trainingGroup, '', ...everyoneGroup].join('\n');
+  const full = parts(withClassics);
+  if (new TextEncoder().encode(full).length <= ROBOTS_LONGEST_BYTES) return full;
+  console.warn('Robots: too many classics for the file; training crawlers got no classic lines.');
+  return parts([...trainingNames, 'Disallow: /']);
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */

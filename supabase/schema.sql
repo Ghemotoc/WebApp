@@ -38352,6 +38352,27 @@ Sponsor campaigns: creative, link, placement, page targeting and dates, reviewed
 
 
 
+CREATE OR REPLACE FUNCTION "public"."llms_landing_slugs"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(pages.slug order by pages.slug), '[]'::jsonb)
+  from public.landing_pages as pages
+  cross join lateral public.landing_page_live_version(pages.id) as live
+  -- The sitemap's step 3: live, not archived, not hidden from search engines by staff.
+  where pages.archived_at is null
+    and live.id is not null
+    and (live.content -> 'search' -> 'hidden') is distinct from 'true'::jsonb;
+$$;
+
+
+ALTER FUNCTION "public"."llms_landing_slugs"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."llms_landing_slugs"() IS 'The landing pages /llms.txt lists: live, not archived, not hidden from search (GEO-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."locked_sponsor_campaign"("target_campaign_id" "uuid", "allowed_states" "public"."sponsor_campaign_state"[]) RETURNS "public"."sponsor_campaigns"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -90713,6 +90734,12 @@ REVOKE ALL ON FUNCTION "public"."list_page_target"("list_kind" "text", "list_key
 
 
 REVOKE ALL ON FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."llms_landing_slugs"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."llms_landing_slugs"() TO "anon";
+GRANT ALL ON FUNCTION "public"."llms_landing_slugs"() TO "authenticated";
 
 
 

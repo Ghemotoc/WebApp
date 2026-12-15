@@ -438,18 +438,29 @@ describe('handleWebsitePage', () => {
     // The large share picture, shown large on every card (S1-E11-38).
     expect(html).toContain('og:image" content="https://example.test/link-previews/share.png"');
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
-    // The organisation and website data, named from index.html (S1-E11-38).
+    // The organisation and website data, named from index.html (S1-E11-38), linked as one
+    // entity with the home page's description and the interface's languages (GEO-1).
     const json = /<script type="application\/ld\+json">(.*)<\/script>/.exec(html)?.[1] ?? '{}';
     expect(JSON.parse(json)).toEqual({
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Organization',
+          '@id': 'https://example.test/#organization',
           name: 'Brand',
           url: 'https://example.test/',
           logo: 'https://example.test/brand/apple-touch-icon.png',
+          description: 'Publică povești și poezii.',
         },
-        { '@type': 'WebSite', name: 'Brand', url: 'https://example.test/' },
+        {
+          '@type': 'WebSite',
+          '@id': 'https://example.test/#website',
+          name: 'Brand',
+          url: 'https://example.test/',
+          inLanguage: ['ro', 'en'],
+          publisher: { '@id': 'https://example.test/#organization' },
+          description: 'Publică povești și poezii.',
+        },
       ],
     });
     expect(html).not.toContain('noindex');

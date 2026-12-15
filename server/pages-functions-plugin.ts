@@ -90,6 +90,7 @@ import {
   type DatabaseSettings,
 } from './link-preview.ts';
 import { databaseSitemapHost, handleSitemapFiles, sitemapPageFrom } from './sitemap.ts';
+import { databaseLlmsHost, handleLlmsTxt } from './llms-txt.ts';
 import {
   fetchWebsiteHead,
   fetchWebsiteMarkets,
@@ -169,6 +170,28 @@ async function sendWebResponse(response: Response, nodeResponse: ServerResponse)
 type ReadIndexHtml = (url: string) => Promise<string>;
 
 /**
+ * The answers that come before any page's head, as on Cloudflare: the map of the site for AI tools
+ * at /llms.txt (GEO-1, server/llms-txt.ts, functions/llms.txt.ts) and the 301 from a help page that
+ * became a writing guide (GUIDES-6).
+ *
+ * @param request - the request
+ * @param settings - the local Supabase's address and anon key
+ * @param fetchIndexHtml - how this server reads index.html
+ * @returns the answer, or null when the request is for anything else
+ */
+function earlyAnswer(
+  request: Request,
+  settings: { supabaseUrl: string; anonKey: string },
+  fetchIndexHtml: () => Promise<Response>,
+): Promise<Response> | null {
+  if (new URL(request.url).pathname === '/llms.txt') {
+    return handleLlmsTxt(request, databaseLlmsHost(settings, fetchIndexHtml));
+  }
+  const forward = movedHelpPageForward(request);
+  return forward === null ? null : Promise.resolve(forward);
+}
+
+/**
  * The handler for a shared story or chapter address, a landing page at /c/<name> (part
  * CONTESTS-13a2c), or the home page or a help page (S1-E11-37), with the local Supabase as the
  * database.
@@ -187,10 +210,9 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
       new Response(await readIndexHtml(new URL(request.url).pathname), {
         headers: { 'Content-Type': 'text/html' },
       });
-    // A help page that became a writing guide forwards to it with a 301, as on Cloudflare
-    // (GUIDES-6).
-    const forward = movedHelpPageForward(request);
-    if (forward !== null) return Promise.resolve(forward);
+    // /llms.txt (GEO-1) and a help page that became a writing guide (GUIDES-6) are answered first.
+    const early = earlyAnswer(request, settings, fetchIndexHtml);
+    if (early !== null) return early;
     // The home page, the help pages and the writing guides have search and share tags of their
     // own (S1-E11-37; GUIDES-2).
     if (parseWebsiteAddress(new URL(request.url).pathname) !== null) {
@@ -287,6 +309,8 @@ const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
   parseLegalAddress,
   parseJoinAddress,
   parseWebsiteAddress,
+  // GEO-1: /llms.txt reads index.html for the site's name, so it shares this handler.
+  (pathname: string) => (pathname === '/llms.txt' ? pathname : null),
 ];
 
 /**
