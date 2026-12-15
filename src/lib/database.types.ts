@@ -17506,6 +17506,7 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      llms_landing_slugs: { Args: Record<PropertyKey, never>; Returns: Json };
       locked_sponsor_campaign: {
         Args: {
           allowed_states: Database['public']['Enums']['sponsor_campaign_state'][];

@@ -679,12 +679,13 @@ export async function fetchVerificationCodes(
  * use for the site's name and logo, with the name read from index.html (names are settings).
  *
  * @param extras - the verification codes
- * @param page - the site's name and origin
+ * @param page - the site's name and origin, and the home page's description (GEO-1; left out of
+ *   the data when empty)
  * @returns the tags
  */
 export function homeExtraTags(
   extras: { googleCode: string; bingCode: string },
-  page: { siteName: string; origin: string },
+  page: { siteName: string; origin: string; description?: string },
 ): string[] {
   const tags: string[] = [];
   // Step 1: a code goes in only when it looks like one, so a typo can't break the page.
@@ -694,18 +695,34 @@ export function homeExtraTags(
   if (verificationCodePattern.test(extras.bingCode)) {
     tags.push(`<meta name="msvalidate.01" content="${extras.bingCode}">`);
   }
-  // Step 2: the organisation and the website (schema.org), in one block.
+  // Step 2: the organisation and the website (schema.org), in one block. GEO-1: both carry an
+  // @id so AI search and search engines read them as one entity (the website is published by the
+  // organisation), the home page's description says what the site is, and the website names the
+  // interface's two languages (CLAUDE.md: Romanian and English).
   const home = `${page.origin}/`;
+  const organisationId = `${home}#organization`;
+  const description = page.description ?? '';
+  const describedAs = description === '' ? {} : { description };
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Organization',
+        '@id': organisationId,
         name: page.siteName,
         url: home,
         logo: `${page.origin}${LOGO_PICTURE}`,
+        ...describedAs,
       },
-      { '@type': 'WebSite', name: page.siteName, url: home },
+      {
+        '@type': 'WebSite',
+        '@id': `${home}#website`,
+        name: page.siteName,
+        url: home,
+        inLanguage: ['ro', 'en'],
+        publisher: { '@id': organisationId },
+        ...describedAs,
+      },
     ],
   };
   // "<" is written as \u003c, so nothing in a name can close the script element.
@@ -788,7 +805,9 @@ export function websiteHeadTags(
     );
   }
   // Step 3: the home page's verification codes and organisation data (S1-E11-38).
-  if (head.homeExtras !== null) tags.push(...homeExtraTags(head.homeExtras, page));
+  if (head.homeExtras !== null) {
+    tags.push(...homeExtraTags(head.homeExtras, { ...page, description: head.description }));
+  }
   // Step 4: a guide's Article and BreadcrumbList data (GUIDES-3).
   if (head.article !== undefined) {
     tags.push(
