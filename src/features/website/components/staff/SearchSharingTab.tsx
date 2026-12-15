@@ -7,8 +7,10 @@
  * to fix" hides the pages with nothing missing. The words come from the same functions the real
  * tags use, so what staff see here is what search engines get. Fixing a page happens where it is
  * edited (Home page, Help and questions, Landing pages), in its Search and sharing box.
- * Who shows it: WebsiteAdminPage at /staff/website/search. What it calls: useSearchPages and
- * SearchPagePreview.
+ * Above the list, "Page titles and descriptions" (SEO-META-1) lets staff write the title and
+ * description of every page that has no editor of its own.
+ * Who shows it: WebsiteAdminPage at /staff/website/search. What it calls: PageSearchWordsSection,
+ * useSearchPages and SearchPagePreview.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -20,6 +22,7 @@ import { SearchPagesError } from '../../api/staff/searchPages';
 import { useSearchPages } from '../../hooks/useSearchPages';
 import type { SearchPageReport } from '../../lib/searchPageReport';
 
+import { PageSearchWordsSection } from './PageSearchWordsSection';
 import { SearchPagePreview } from './SearchPagePreview';
 
 /**
@@ -63,11 +66,25 @@ function PageRow({ page }: { page: SearchPageReport }) {
 }
 
 /**
- * Renders the tab.
+ * Renders the tab: the pages' own titles and descriptions, then what every page shows.
+ *
+ * @returns the two sections
+ */
+export function SearchSharingTab() {
+  return (
+    <div className="flex flex-col gap-6">
+      <PageSearchWordsSection />
+      <PageReports />
+    </div>
+  );
+}
+
+/**
+ * The list of every public page with what search and share cards show.
  *
  * @returns the intro, the filter and the list of pages
  */
-export function SearchSharingTab() {
+function PageReports() {
   const { t } = useTranslation('websiteAdmin');
   const pages = useSearchPages();
   const [onlyToFix, setOnlyToFix] = useState(false);

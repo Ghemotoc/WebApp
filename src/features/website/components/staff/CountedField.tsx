@@ -5,6 +5,9 @@
  * The counter sits under the field and is linked with aria-describedby, so a screen reader reads
  * "12 of 50 characters" with the field. Over the limit, or empty when required, the counter turns
  * red and the field is marked invalid; a problem the server named shows the same way.
+ * A field may also carry an aim, the length search results show best (SEO-META-1: titles 50 to 60
+ * characters, descriptions 150 to 160): the counter then says so, and turns bold outside it as a
+ * guide, never a block.
  * Who uses it: every website editor.
  */
 import { useTranslation } from 'react-i18next';
@@ -27,6 +30,31 @@ export interface CountedFieldProps {
   lang?: string;
   hint?: string;
   rows?: number;
+  /** The length that reads best, as a guide; outside it the counter turns bold. */
+  aim?: { shortest: number; longest: number };
+}
+
+/**
+ * The counter's words and colour: the limit, or the aim when the field has one.
+ *
+ * @returns the words and the colour class
+ */
+function counterOf(
+  t: (key: string, values: Record<string, number>) => string,
+  field: { value: string; limit: number; problem: string | null; aim: CountedFieldProps['aim'] },
+): { words: string; colour: string } {
+  const { value, limit, problem, aim } = field;
+  if (problem !== null)
+    return { words: t('counter', { used: value.length, limit }), colour: 'text-destructive' };
+  if (aim === undefined)
+    return { words: t('counter', { used: value.length, limit }), colour: 'text-ink-muted' };
+  // An empty field keeps the automatic words, so it is never off the aim.
+  const isOnAim =
+    value.length === 0 || (value.length >= aim.shortest && value.length <= aim.longest);
+  return {
+    words: t('counterAim', { used: value.length, shortest: aim.shortest, longest: aim.longest }),
+    colour: isOnAim ? 'text-ink-muted' : 'font-bold text-ink-heading',
+  };
 }
 
 /**
@@ -70,6 +98,7 @@ export function CountedField({
   lang,
   hint,
   rows = 4,
+  aim,
 }: CountedFieldProps) {
   const { t } = useTranslation('websiteAdmin');
   // Step 1: the server's problem wins; otherwise the field is only wrong when it is too long.
@@ -80,6 +109,8 @@ export function CountedField({
       : t(`problems.${problem}`, { defaultValue: t('problems.invalid') });
   // Step 2: the field's description is its hint, its error and its counter.
   const describedBy = describedByOf(id, hint !== undefined, errorMessage !== undefined);
+  // Step 3: the counter: the limit, or the aim when the field has one.
+  const counter = counterOf(t, { value, limit, problem, aim });
   const shared = {
     id,
     label,
@@ -107,11 +138,8 @@ export function CountedField({
           onChange={(event) => onChange(event.target.value)}
         />
       )}
-      <span
-        id={`${id}-counter`}
-        className={cn('type-meta', problem === null ? 'text-ink-muted' : 'text-destructive')}
-      >
-        {t('counter', { used: value.length, limit })}
+      <span id={`${id}-counter`} className={cn('type-meta', counter.colour)}>
+        {counter.words}
       </span>
     </div>
   );
