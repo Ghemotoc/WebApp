@@ -422,6 +422,7 @@
     "titleHint": "Exactly as search results show it.",
     "descriptionLabel": "Meta description",
     "descriptionHint": "The line under the title in search results and share cards.",
+    "prefilled": "Filled in with the words the page shows today. Save stores only what you change.",
     "save": "Save {{language}}",
     "saved": "Saved. Search engines see it the next time they visit the page.",
     "addLabel": "Add a page",

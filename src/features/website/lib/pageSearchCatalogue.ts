@@ -77,3 +77,46 @@ export function addressFromTyped(typed: string): string {
   const path = /^https?:\/\//i.test(text) ? new URL(text).pathname : text;
   return pageSearchAddressOf(path.startsWith('/') ? path : `/${path}`);
 }
+
+/** One field's two possible texts: staff's saved words and the page's automatic words. */
+export interface PageSearchFieldWords {
+  /** Staff's saved words, or an empty string. */
+  saved: string;
+  /** The page's automatic words in this language, or an empty string. */
+  automatic: string;
+}
+
+/**
+ * The text a field opens with: staff's saved words, else the page's automatic words
+ * (SEO-META-1b; Robert, 15 Dec 2026: the fields should be prefilled).
+ *
+ * @param words - the field's saved and automatic words
+ * @returns the starting text
+ */
+export function startingText(words: PageSearchFieldWords): string {
+  return words.saved !== '' ? words.saved : words.automatic;
+}
+
+/**
+ * Whether a field opens with the automatic words rather than saved ones.
+ *
+ * @param words - the field's saved and automatic words
+ * @returns true when the automatic words fill it
+ */
+export function opensWithAutomatic(words: PageSearchFieldWords): boolean {
+  return words.saved === '' && words.automatic !== '';
+}
+
+/**
+ * What Save sends for one field: an automatic text staff left as it was goes out empty, so the
+ * page keeps following its automatic words (a renamed genre, a new count) instead of freezing
+ * them; anything else is stored as typed.
+ *
+ * @param typed - the field's text now
+ * @param words - the field's saved and automatic words
+ * @returns the text to store ("" keeps the automatic words)
+ */
+export function wordsToStore(typed: string, words: PageSearchFieldWords): string {
+  if (words.saved === '' && typed.trim() === words.automatic.trim()) return '';
+  return typed;
+}

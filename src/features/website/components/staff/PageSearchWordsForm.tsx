@@ -6,12 +6,13 @@
  * name. The counters show the length that reads best (title 50 to 60 characters, description 150
  * to 160), as a guide: anything up to the database's limit saves. Empty fields keep the page's
  * automatic words, so clearing both and saving takes the page back to them.
- * Who shows it: PageSearchWordsRow, once per language. What it calls: CountedField and onSave.
+ * A field with no saved words opens with the page's automatic words (SEO-META-1b; Robert, 15 Dec
+ * 2026), and Save stores only a field staff actually changed (wordsToStore).
+ * Who shows it: PageSearchWordsLanguage. What it calls: CountedField, PageSearchSaveButton, onSave.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@/components/ui/Button';
 import { languageNameIn } from '@/lib/language-names';
 
 import {
@@ -19,16 +20,24 @@ import {
   pageSearchWordLimits,
   type PageSearchWordsChange,
 } from '../../api/staff/pageSearchWords';
+import {
+  opensWithAutomatic,
+  startingText,
+  wordsToStore,
+  type PageSearchFieldWords,
+} from '../../lib/pageSearchCatalogue';
 
 import { CountedField } from './CountedField';
+import { PageSearchSaveButton } from './PageSearchSaveButton';
 
 /** What the form needs. */
 interface PageSearchWordsFormProps {
   path: string;
   language: string;
-  /** The saved words, or empty strings when there are none. */
-  savedTitle: string;
-  savedDescription: string;
+  /** The title's saved and automatic words. */
+  titleWords: PageSearchFieldWords;
+  /** The description's saved and automatic words. */
+  descriptionWords: PageSearchFieldWords;
   isBusy: boolean;
   onSave: (change: PageSearchWordsChange) => void;
 }
@@ -41,22 +50,31 @@ interface PageSearchWordsFormProps {
 export function PageSearchWordsForm({
   path,
   language,
-  savedTitle,
-  savedDescription,
+  titleWords,
+  descriptionWords,
   isBusy,
   onSave,
 }: PageSearchWordsFormProps) {
   const { t, i18n } = useTranslation('websiteAdmin');
-  const [title, setTitle] = useState(savedTitle);
-  const [description, setDescription] = useState(savedDescription);
-  // Ids from the address and language, so two forms on the screen never share one.
+  // Step 1: each field opens with staff's saved words, else with the page's automatic words.
+  const [title, setTitle] = useState(() => startingText(titleWords));
+  const [description, setDescription] = useState(() => startingText(descriptionWords));
+  // Step 2: ids from the address and language, so two forms on the screen never share one.
   const idStart = `page-search-${path.replace(/[^a-z0-9]+/g, '-')}-${language}`;
-  const isUnchanged = title === savedTitle && description === savedDescription;
+  const isUnchanged =
+    title === startingText(titleWords) && description === startingText(descriptionWords);
+  const languageName = languageNameIn(language, i18n.language);
+  // Step 3: Save sends an untouched automatic text empty, so the page keeps following it.
+  const save = () =>
+    onSave({
+      path,
+      language,
+      title: wordsToStore(title, titleWords),
+      description: wordsToStore(description, descriptionWords),
+    });
   return (
     <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
-      <legend className="mb-2 type-label font-bold text-ink-heading">
-        {languageNameIn(language, i18n.language)}
-      </legend>
+      <legend className="mb-2 type-label font-bold text-ink-heading">{languageName}</legend>
       <CountedField
         id={`${idStart}-title`}
         label={t('pageSearch.titleLabel')}
@@ -79,18 +97,15 @@ export function PageSearchWordsForm({
         rows={3}
         onChange={setDescription}
       />
-      <div className="flex flex-wrap items-center gap-3">
-        {/* Save waits only for a change: there is nothing to save before one (design books item 9). */}
-        <Button
-          type="button"
-          variant="primary"
-          isLoading={isBusy}
-          disabled={isBusy || isUnchanged}
-          onClick={() => onSave({ path, language, title, description })}
-        >
-          {t('pageSearch.save', { language: languageNameIn(language, i18n.language) })}
-        </Button>
-      </div>
+      {(opensWithAutomatic(titleWords) || opensWithAutomatic(descriptionWords)) && (
+        <p className="m-0 type-meta text-ink-muted">{t('pageSearch.prefilled')}</p>
+      )}
+      <PageSearchSaveButton
+        languageName={languageName}
+        isBusy={isBusy}
+        isUnchanged={isUnchanged}
+        onSave={save}
+      />
     </fieldset>
   );
 }
