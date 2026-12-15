@@ -7,6 +7,7 @@
  * fetchWebsiteHead() in server/website-head.ts, with the site's own index.html from ASSETS.
  */
 import { fetchWebsiteHead, fetchWebsiteMarkets, handleWebsitePage } from './website-head.ts';
+import { withPageSearchOverride } from './page-search-override.ts';
 
 /** What Cloudflare passes to a Pages Function; only these parts are used. */
 export interface WebsitePagesContext {
@@ -30,7 +31,8 @@ export function websitePageAnswer(context: WebsitePagesContext): Promise<Respons
     supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
     anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
   };
-  return handleWebsitePage(context.request, {
+  // SEO-META-1: staff's own search words for the help centre, read while the page is built.
+  const answer = handleWebsitePage(context.request, {
     // The app's index.html, the page every address of the single-page app starts from. ASSETS
     // serves only the static files, so asking it for "/" never runs this function again (and
     // "/index.html" would answer with Cloudflare's redirect to "/").
@@ -39,4 +41,5 @@ export function websitePageAnswer(context: WebsitePagesContext): Promise<Respons
     findMarkets: () => fetchWebsiteMarkets(settings),
     cloudflareCountry: context.request.cf?.country,
   });
+  return withPageSearchOverride(context.request, settings, answer);
 }

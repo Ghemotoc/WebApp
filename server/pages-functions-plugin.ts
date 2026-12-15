@@ -77,6 +77,7 @@ import { oembedLookup } from './embeds/oembed.ts';
 import { fetchLandingPreview, handleLandingLink, parseLandingAddress } from './landing-preview.ts';
 import { fetchProfileHead, handleProfilePage, parseProfileAddress } from './profile-head.ts';
 import { handleAppPage, parseAppPageAddress } from './app-page-head.ts';
+import { withPageSearchOverride } from './page-search-override.ts';
 import { fetchListPageHead, handleListPage, parseListPageAddress } from './list-page-head.ts';
 import { fetchLegalHead, handleLegalPage, parseLegalAddress } from './legal-head.ts';
 import { fetchBookContents } from './book-contents-html.ts';
@@ -182,7 +183,22 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
     supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
     anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
   };
+  // SEO-META-1: staff's own search words go over every page's automatic ones, as on Cloudflare
+  // (server/page-search-override.ts reads only for the addresses that take them). The joining
+  // pages' words are English, so staff's English words are the ones used there.
   return (request: Request) => {
+    const pathname = new URL(request.url).pathname;
+    const pageLanguage = parseJoinAddress(pathname) !== null ? 'en' : undefined;
+    return withPageSearchOverride(request, settings, pageAnswer(request), pageLanguage);
+  };
+
+  /**
+   * The page's answer from its own head handler, before staff's search words.
+   *
+   * @param request - the incoming GET request
+   * @returns the answer
+   */
+  function pageAnswer(request: Request): Promise<Response> {
     const fetchIndexHtml = async () =>
       new Response(await readIndexHtml(new URL(request.url).pathname), {
         headers: { 'Content-Type': 'text/html' },
@@ -241,7 +257,7 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
       // A book page's title and contents, with links to a classic's chapters (SEO-FIX-3).
       findBookContents: (storySlug) => fetchBookContents(settings, storySlug),
     });
-  };
+  }
 }
 
 /**
