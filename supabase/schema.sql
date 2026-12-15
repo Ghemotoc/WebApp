@@ -38308,6 +38308,27 @@ COMMENT ON FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "te
 
 
 
+CREATE OR REPLACE FUNCTION "public"."llms_landing_slugs"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(pages.slug order by pages.slug), '[]'::jsonb)
+  from public.landing_pages as pages
+  cross join lateral public.landing_page_live_version(pages.id) as live
+  -- The sitemap's step 3: live, not archived, not hidden from search engines by staff.
+  where pages.archived_at is null
+    and live.id is not null
+    and (live.content -> 'search' -> 'hidden') is distinct from 'true'::jsonb;
+$$;
+
+
+ALTER FUNCTION "public"."llms_landing_slugs"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."llms_landing_slugs"() IS 'The landing pages /llms.txt lists: live, not archived, not hidden from search (GEO-1).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."sponsor_campaigns" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "sponsor_id" "uuid" NOT NULL,
@@ -38349,27 +38370,6 @@ ALTER TABLE "public"."sponsor_campaigns" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."sponsor_campaigns" IS 'kind: platform
 Sponsor campaigns: creative, link, placement, page targeting and dates, reviewed before going live (S1-E12-02). No personal data; user_id is the admin who created it.';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."llms_landing_slugs"() RETURNS "jsonb"
-    LANGUAGE "sql" STABLE SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-  select coalesce(jsonb_agg(pages.slug order by pages.slug), '[]'::jsonb)
-  from public.landing_pages as pages
-  cross join lateral public.landing_page_live_version(pages.id) as live
-  -- The sitemap's step 3: live, not archived, not hidden from search engines by staff.
-  where pages.archived_at is null
-    and live.id is not null
-    and (live.content -> 'search' -> 'hidden') is distinct from 'true'::jsonb;
-$$;
-
-
-ALTER FUNCTION "public"."llms_landing_slugs"() OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."llms_landing_slugs"() IS 'The landing pages /llms.txt lists: live, not archived, not hidden from search (GEO-1).';
 
 
 
