@@ -8734,6 +8734,34 @@ COMMENT ON FUNCTION "public"."admin_order_timeline"("target_case_id" "uuid") IS 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_page_search_overrides"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.require_website_staff();
+  return coalesce((
+    select jsonb_agg(jsonb_build_object(
+        'path', overrides.page_path,
+        'language', overrides.language,
+        'title', overrides.title,
+        'description', overrides.description,
+        'set_by', profiles.handle,
+        'updated_at', overrides.updated_at)
+      order by overrides.page_path, overrides.language)
+    from public.page_search_overrides as overrides
+    left join public.profiles on profiles.id = overrides.user_id), '[]'::jsonb);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_page_search_overrides"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_page_search_overrides"() IS 'Staff: every page''s search title and description with who saved it; owner and admin only (SEO-META-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_passage_case"("case_reference" "text") RETURNS "public"."cases"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -12942,6 +12970,63 @@ ALTER FUNCTION "public"."admin_set_on_call_shift"("on_call_user_id" "uuid", "shi
 
 
 COMMENT ON FUNCTION "public"."admin_set_on_call_shift"("on_call_user_id" "uuid", "shift_starts_at" timestamp with time zone, "shift_ends_at" timestamp with time zone, "reason_given" "text") IS 'Owners and admins put someone with the on-call permission on call; no overlaps; logged (S1-E10-09).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_set_page_search_override"("page_path" "text", "words_language" "text", "new_title" "text", "new_description" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  address_problem text := public.page_search_address_problem(page_path);
+  cleaned_title text := nullif(btrim(coalesce(new_title, '')), '');
+  cleaned_description text := nullif(btrim(coalesce(new_description, '')), '');
+  earlier public.page_search_overrides;
+begin
+  -- Step 1: owner or admin (website content is admin-only, decided 17 Oct 2026, 19:19).
+  perform public.require_website_staff();
+  -- Step 2: an address that takes words, a real language and lengths the table takes.
+  if address_problem is not null then
+    raise exception 'This address can''t take search words here.' using errcode = 'check_violation', hint = address_problem;
+  end if;
+  if not exists (select 1 from public.languages where languages.code = words_language) then
+    raise exception 'There is no such language.' using errcode = 'check_violation', hint = 'no_language';
+  end if;
+  if char_length(cleaned_title) > 70 then
+    raise exception 'The title is longer than 70 characters.' using errcode = 'check_violation', hint = 'title_too_long';
+  end if;
+  if char_length(cleaned_description) > 200 then
+    raise exception 'The description is longer than 200 characters.' using errcode = 'check_violation', hint = 'description_too_long';
+  end if;
+  -- Step 3: the earlier words, for the audit log.
+  select * into earlier from public.page_search_overrides as overrides
+  where overrides.page_path = admin_set_page_search_override.page_path and overrides.language = words_language;
+  -- Step 4: both empty takes the row away; otherwise write over any earlier words.
+  if cleaned_title is null and cleaned_description is null then
+    delete from public.page_search_overrides as overrides
+    where overrides.page_path = admin_set_page_search_override.page_path and overrides.language = words_language;
+  else
+    insert into public.page_search_overrides (page_path, language, title, description, user_id)
+    values (page_path, words_language, cleaned_title, cleaned_description, (select auth.uid()))
+    on conflict on constraint page_search_overrides_one_per_language do update
+      set title = excluded.title, description = excluded.description,
+          user_id = excluded.user_id, updated_at = now();
+  end if;
+  -- Step 5: the audit log, in the same transaction (architecture 1.8.1), only when it changed.
+  if earlier.title is distinct from cleaned_title or earlier.description is distinct from cleaned_description then
+    perform public.log_staff_action('website.page_search_set', 'page_search_overrides',
+      page_path || ':' || words_language, null, null,
+      jsonb_build_object('title', earlier.title, 'description', earlier.description),
+      jsonb_build_object('title', cleaned_title, 'description', cleaned_description));
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_set_page_search_override"("page_path" "text", "words_language" "text", "new_title" "text", "new_description" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_set_page_search_override"("page_path" "text", "words_language" "text", "new_title" "text", "new_description" "text") IS 'Writes or clears a public page''s search title and description in one language; owner and admin only; logged (SEO-META-1).';
 
 
 
@@ -26969,6 +27054,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_held_tables"() RETURNS TABLE("t
     ('list_page_lines', false, 'user_id is the admin who wrote the line under a genre or tag page''s title, not data about their account'),
     ('moderated_items', true, null),
     ('on_call_rota', true, null),
+    ('page_search_overrides', false, 'user_id is the admin who wrote a page''s search title and description, not data about their account'),
     ('profile_staff_changes', false, 'each change staff made to the member''s details reaches them as a notification naming the detail and quoting the reason, which is in their export; the record itself also holds the staff member''s user ID and the old value, which the audit log keeps too'),
     ('prompt_picks', false, 'user_id is the staff member who chose a story for Prompt picks, not data about their account; the pick itself shows on the Writers'' hub, and the writer''s story is in their own export'),
     ('removed_passages', false, 'the exact words staff removed, which may be someone else''s personal data removed to protect them; the removal itself is in story_revisions'),
@@ -26991,7 +27077,7 @@ $$;
 ALTER FUNCTION "public"."data_export_held_tables"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."data_export_held_tables"() IS 'Internal: every staff table with a user_id and whether Download my data''s "held_about_you" includes it, or why not (QA-7, LOGS-1a, LOOK-4a, S1-E11-33, S1-E11-42, NEWLOOK-3c, user stories 1.4, 1.6 and 1.9; GDPR art. 15).';
+COMMENT ON FUNCTION "public"."data_export_held_tables"() IS 'Internal: every staff table with a user_id and whether Download my data''s "held_about_you" includes it, or why not (QA-7, LOGS-1a, LOOK-4a, S1-E11-33, S1-E11-42, NEWLOOK-3c, SEO-META-1, user stories 1.4, 1.6 and 1.9; GDPR art. 15).';
 
 
 
@@ -45037,6 +45123,52 @@ COMMENT ON FUNCTION "public"."page_language"() IS 'Internal: the two-letter lang
 
 
 
+CREATE OR REPLACE FUNCTION "public"."page_search_address_problem"("page_path" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select case
+    -- The one form both the server and the app look up: lower case, a leading slash, no
+    -- trailing slash, no spaces, query or fragment.
+    when page_path is null or page_path <> lower(page_path) or page_path !~ '^/[^\s?#]+$'
+      or page_path ~ '/$' then 'not_normalised'
+    -- The fixed pages with automatic words and no editor of their own.
+    when page_path in ('/discover', '/forums', '/contact', '/help', '/sign-up', '/sign-in') then null
+    -- Every genre, tag and category page, and every legal document.
+    when page_path ~ '^/discover/(c|t|g)/[^/]+$' then null
+    when page_path ~ '^/legal/[a-z0-9-]+$' then null
+    else 'has_editor'
+  end;
+$_$;
+
+
+ALTER FUNCTION "public"."page_search_address_problem"("page_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."page_search_address_problem"("page_path" "text") IS 'Null when staff may write search words for this address, else why not (SEO-META-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."page_search_override"("page_path" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'language', overrides.language,
+      'title', overrides.title,
+      'description', overrides.description) order by overrides.language), '[]'::jsonb)
+  from public.page_search_overrides as overrides
+  where overrides.page_path = lower(page_search_override.page_path);
+$$;
+
+
+ALTER FUNCTION "public"."page_search_override"("page_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."page_search_override"("page_path" "text") IS 'The search title and description staff wrote for one public address, per language (SEO-META-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."paired_cards"("source_story_id" "uuid", "left_out" "uuid"[]) RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -46883,6 +47015,26 @@ ALTER FUNCTION "public"."public_notice_payload_is_signed"("payload" "text", "sig
 
 
 COMMENT ON FUNCTION "public"."public_notice_payload_is_signed"("payload" "text", "signature" "text") IS 'Internal: checks a public notice''s signature against the Vault secret public_notice_secret (S1-E10-02).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."public_page_search_overrides"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'path', overrides.page_path,
+      'language', overrides.language,
+      'title', overrides.title) order by overrides.page_path, overrides.language), '[]'::jsonb)
+  from public.page_search_overrides as overrides
+  where overrides.title is not null;
+$$;
+
+
+ALTER FUNCTION "public"."public_page_search_overrides"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."public_page_search_overrides"() IS 'Every search title staff wrote, by address and language, for the app''s <title> (SEO-META-1).';
 
 
 
@@ -74411,6 +74563,29 @@ Who in the founding team is on call for removal orders, shift by shift; shifts n
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."page_search_overrides" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "page_path" "text" NOT NULL,
+    "language" "text" NOT NULL,
+    "title" "text",
+    "description" "text",
+    "user_id" "uuid" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "page_search_overrides_address" CHECK (("public"."page_search_address_problem"("page_path") IS NULL)),
+    CONSTRAINT "page_search_overrides_description_length" CHECK ((("char_length"("description") >= 1) AND ("char_length"("description") <= 200))),
+    CONSTRAINT "page_search_overrides_something" CHECK (("num_nonnulls"("title", "description") > 0)),
+    CONSTRAINT "page_search_overrides_title_length" CHECK ((("char_length"("title") >= 1) AND ("char_length"("title") <= 70)))
+);
+
+
+ALTER TABLE "public"."page_search_overrides" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."page_search_overrides" IS 'kind: staff; the search title and description an admin wrote for a public page without its own editor, per language (SEO-META-1).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."paragraph_shares" (
     "chapter_id" "uuid" NOT NULL,
     "paragraph_key" "text" NOT NULL,
@@ -77244,6 +77419,16 @@ ALTER TABLE ONLY "public"."on_call_rota"
 
 
 
+ALTER TABLE ONLY "public"."page_search_overrides"
+    ADD CONSTRAINT "page_search_overrides_one_per_language" UNIQUE ("page_path", "language");
+
+
+
+ALTER TABLE ONLY "public"."page_search_overrides"
+    ADD CONSTRAINT "page_search_overrides_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."paragraph_shares"
     ADD CONSTRAINT "paragraph_shares_pkey" PRIMARY KEY ("chapter_id", "paragraph_key", "shared_on");
 
@@ -78895,6 +79080,14 @@ CREATE INDEX "on_call_alerts_created_at_idx" ON "public"."on_call_alerts" USING 
 
 
 
+CREATE INDEX "page_search_overrides_language_idx" ON "public"."page_search_overrides" USING "btree" ("language");
+
+
+
+CREATE INDEX "page_search_overrides_user_id_idx" ON "public"."page_search_overrides" USING "btree" ("user_id");
+
+
+
 CREATE UNIQUE INDEX "parental_consents_one_live" ON "public"."parental_consents" USING "btree" ("user_id") WHERE ("status" = ANY (ARRAY['waiting'::"text", 'agreed'::"text"]));
 
 
@@ -80372,6 +80565,10 @@ CREATE OR REPLACE TRIGGER "on_call_rota_refuse_user_id_change" BEFORE UPDATE ON 
 
 
 CREATE OR REPLACE TRIGGER "on_call_rota_set_updated_at" BEFORE UPDATE ON "public"."on_call_rota" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "page_search_overrides_set_updated_at" BEFORE UPDATE ON "public"."page_search_overrides" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -82397,6 +82594,16 @@ ALTER TABLE ONLY "public"."on_call_rota"
 
 ALTER TABLE ONLY "public"."on_call_rota"
     ADD CONSTRAINT "on_call_rota_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."page_search_overrides"
+    ADD CONSTRAINT "page_search_overrides_language_fkey" FOREIGN KEY ("language") REFERENCES "public"."languages"("code");
+
+
+
+ALTER TABLE ONLY "public"."page_search_overrides"
+    ADD CONSTRAINT "page_search_overrides_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
 
 
 
@@ -84778,6 +84985,17 @@ CREATE POLICY "on_call_rota_select_staff" ON "public"."on_call_rota" FOR SELECT 
 
 
 
+ALTER TABLE "public"."page_search_overrides" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "page_search_overrides_select_website_staff" ON "public"."page_search_overrides" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('website_cms'::"text", 'act'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "page_search_overrides_select_website_staff" ON "public"."page_search_overrides" IS 'Allows owner and admin to read the pages'' search words; changes go only through admin_* functions (SEO-META-1).';
+
+
+
 ALTER TABLE "public"."paragraph_shares" ENABLE ROW LEVEL SECURITY;
 
 
@@ -86818,6 +87036,11 @@ GRANT ALL ON FUNCTION "public"."admin_order_timeline"("target_case_id" "uuid") T
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_page_search_overrides"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_page_search_overrides"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_passage_case"("case_reference" "text") FROM PUBLIC;
 
 
@@ -87331,6 +87554,11 @@ GRANT ALL ON FUNCTION "public"."admin_set_member_detail"("target_user_id" "uuid"
 
 REVOKE ALL ON FUNCTION "public"."admin_set_on_call_shift"("on_call_user_id" "uuid", "shift_starts_at" timestamp with time zone, "shift_ends_at" timestamp with time zone, "reason_given" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_set_on_call_shift"("on_call_user_id" "uuid", "shift_starts_at" timestamp with time zone, "shift_ends_at" timestamp with time zone, "reason_given" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_set_page_search_override"("page_path" "text", "words_language" "text", "new_title" "text", "new_description" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_page_search_override"("page_path" "text", "words_language" "text", "new_title" "text", "new_description" "text") TO "authenticated";
 
 
 
@@ -91679,6 +91907,16 @@ REVOKE ALL ON FUNCTION "public"."page_language"() FROM PUBLIC;
 
 
 
+GRANT ALL ON FUNCTION "public"."page_search_address_problem"("page_path" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."page_search_override"("page_path" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."page_search_override"("page_path" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."page_search_override"("page_path" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."paired_cards"("source_story_id" "uuid", "left_out" "uuid"[]) FROM PUBLIC;
 
 
@@ -91965,6 +92203,12 @@ GRANT ALL ON FUNCTION "public"."public_forum_highlights"("wanted_language" "text
 
 
 REVOKE ALL ON FUNCTION "public"."public_notice_payload_is_signed"("payload" "text", "signature" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."public_page_search_overrides"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."public_page_search_overrides"() TO "anon";
+GRANT ALL ON FUNCTION "public"."public_page_search_overrides"() TO "authenticated";
 
 
 
@@ -95665,6 +95909,11 @@ GRANT SELECT ON TABLE "public"."on_call_alerts" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."on_call_rota" TO "service_role";
 GRANT SELECT ON TABLE "public"."on_call_rota" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."page_search_overrides" TO "service_role";
+GRANT SELECT ON TABLE "public"."page_search_overrides" TO "authenticated";
 
 
 
