@@ -1,6 +1,6 @@
 # Termeni de utilizare
 
-**Versiunea 1.3, 12 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.4, 15 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -105,7 +105,7 @@ Permisiunea pe care ne-o dai. Când salvezi sau publici ceva pe ghemotoc, ne dai
 - Cât durează: până ștergi textul sau până e șters odată cu contul tău. Copiile pot rămâne în cache cel mult 7 zile și în copiile de siguranță cel mult 30 de zile. Păstrăm o copie mai mult doar când legea o cere sau când e nevoie pentru o raportare deschisă, un caz juridic ori un ordin al unei autorități, și doar cât durează acestea.
 - Cine o deține: operatorul numit pe pagina Contact și datele companiei. Trece la companie când aceasta preia, în aceleași condiții.
 
-IA și extragerea automată. Ne rezervăm drepturile asupra conținutului de pe ghemotoc împotriva extragerii de text și date, în forma care poate fi citită automat și pe care o recunoaște legea UE, și blocăm crawlerele de IA pe care le cunoaștem. Fiecare companie care se ocupă de textele tale pentru noi este obligată prin contract să nu le folosească pentru a antrena IA.
+IA și extragerea automată. Ne rezervăm drepturile asupra textelor membrilor împotriva extragerii de text și date, în forma care poate fi citită automat și pe care o recunoaște legea UE. Textul poveștilor membrilor (capitolele lor) este închis tuturor crawlerelor de IA pe care le cunoaștem și nu este folosit niciodată pentru a antrena IA. Pagina de prezentare a unei povești (titlul, pseudonimul scriitorului, descrierea și etichetele) și profilurile membrilor adulți sunt deschise motoarelor de căutare și instrumentelor de IA, ca oamenii să le poată găsi. Clasicii din domeniul public sunt deschiși tuturor. Fiecare companie care se ocupă de textele tale pentru noi este obligată prin contract să nu le folosească pentru a antrena IA.
 
 Postările de pe forum. Când îți ștergi contul, postările tale de pe forum rămân, ca discuțiile să aibă în continuare sens, și apar sub „Utilizator șters”. Licența pentru aceste postări durează cât timp rămân publicate. Șterge o postare înainte să pleci dacă vrei să dispară sau cere-ne să scoatem din ea informațiile tale personale.
 

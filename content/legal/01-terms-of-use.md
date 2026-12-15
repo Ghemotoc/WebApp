@@ -1,6 +1,6 @@
 # Terms of use
 
-**Version 1.3, 12 December 2026. A lawyer reviews it before launch.**
+**Version 1.4, 15 December 2026. A lawyer reviews it before launch.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -107,7 +107,7 @@ The permission you give us. When you save or publish anything on ghemotoc, you g
 - How long it lasts: until you delete the work, or it is deleted with your account. Copies can stay in caches for up to 7 days and in backups for up to 30 days. We keep a copy longer only where the law requires it or where it is needed for an open report, a legal case or an order from an authority, and only for as long as that lasts.
 - Who holds it: the operator named on the Contact and company details page. It passes to the company when it takes over, on the same terms.
 
-AI and scraping. We reserve the rights in ghemotoc’s content against text and data mining, in the machine-readable form EU law recognises, and we block the AI crawlers we know. Every company that handles your work for us is bound by contract not to use it to train AI.
+AI and scraping. We reserve the rights in members' writing against text and data mining, in the machine-readable form EU law recognises. The text of members' stories (their chapters) is closed to every AI crawler we know and is never used to train AI. A story's front page (its title, the writer's pen name, its blurb and tags) and adult members' profiles are open to search engines and AI tools, so people can find them. Public-domain classics are open to everyone. Every company that handles your work for us is bound by contract not to use it to train AI.
 
 Forum posts. When you delete your account, your forum posts stay so that conversations still make sense, shown under “Deleted user”. The licence for those posts lasts as long as they stay up. Delete a post before you leave if you want it gone, or ask us to remove your personal information from it.
 
@@ -348,6 +348,7 @@ If a court finds part of these terms invalid, the rest still applies. If we don�
 ## Drafting notes for the lawyer
 
 - Version 1.0 (10 December 2026) rewrites the whole text. Robert asked on 9 December 2026 for best-in-class terms built on 22 platforms' terms (20 were read; Reddit and one Instagram page could not be opened). It is an important change (section 14): build it with --material, 30 days' notice and acceptance before posting again.
+- Version 1.4 (15 December 2026): section 4 "AI and scraping" says which parts are open to AI tools (Robert, 15 Dec 2026, 06:50 UTC: "the content of their stories will not be given to AI, but the front pages yes - we should make that clear"; "adult profiles should be open"). Story text (chapters) stays closed to every known AI crawler and is never used for training; story front pages and adult profiles are open to search engines and AI tools; public-domain classics are open to every crawler (GEO-1, PR 888). The reservation against text and data mining (DSM Directive art. 4(3)) now names members' writing, not the classics. Not an important change: nothing members rely on for their story text changes. Lawyer question: Copyright table.
 - Section 2 (Who can join): full date of birth for everyone, self-declared, account closed if false (Robert, 9 Dec 2026). It replaces year of birth plus month (Q16) and changes CLAUDE.md rule 5 in the same release. Under-18s join on date of birth alone outside the UK, Australia and Brazil, with the parent or guardian step below the country's consent age (Robert, 10 Dec 2026, 10:20 UTC). The UK, Australia and Brazil stay closed until Didit is live (same decision): the "Joining from the UK, Australia or Brazil" lines are visible now and are deleted in the version that switches the age check on, when the age_check group in after-the-invited-test.json is removed. No public text names a fixed joining age; it points to "Ages by country" (Robert, 10 Dec 2026, 10:41 UTC).
 - Section 2: GDPR art. 5(1)(c) proportionality of a full date (lawyer question); GDPR art. 8 for the consent ages; DSA art. 28 and Commission guidelines C/2025/5519 on age assurance; UK Online Safety Act, Australia's social media minimum age law and Brazil's Law 15.211/2025 for the three Didit countries (lawyer questions).
 - Section 2, false date of birth: closure after a chance to confirm within 14 days. Fairness under Directive 93/13 and Swedish consumer law is a lawyer question.

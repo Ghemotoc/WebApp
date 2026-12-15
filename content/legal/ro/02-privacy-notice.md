@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.3, 12 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.4, 15 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -167,6 +167,8 @@ Ce nu facem niciodată. Nu îți vindem datele. Nu le folosim ca să alegem recl
 **Text complet**
 
 Alți oameni de pe ghemotoc. Ce publici apare sub pseudonimul sau numele tău de utilizator pentru cititorii pe care îi permit setările și clasificările tale. Oamenii cărora le trimiți mesaje îți văd mesajele. Membrii spațiilor și ai claselor văd ce postezi în acel spațiu, iar profesorul tău vede ce împarți cu clasa. Dacă ești adult și nu ai oprit opțiunea, vizitatorii pot vedea că scrii acum (secțiunea 3), niciodată ce scrii. Scriitorii își văd cititorii doar ca totaluri; sub cinci cititori văd „mai puțin de 5”. Nimeni altcineva nu îți vede adresa de email, vârsta, data nașterii sau rezultatul verificării vârstei.
+
+Motoare de căutare și instrumente de IA. Paginile de prezentare ale poveștilor publicate (titlul, pseudonimul, descrierea și etichetele) și profilurile membrilor de 18 ani sau peste sunt deschise motoarelor de căutare și instrumentelor de IA, cum ar fi căutarea cu IA, ca oamenii să le poată găsi. Aceste companii păstrează și folosesc ce citesc după propriile reguli. Textul capitolelor tale, profilurile membrilor sub 18 ani, mesajele și listele tale de lectură le rămân închise, iar textele tale nu le dăm nimănui pentru a antrena IA. Temeiul legal: interesul nostru legitim de a-i ajuta pe cititori să găsească povești și scriitori (art. 6 alin. (1) lit. (f) din RGPD).
 
 Echipa noastră. Doar cei din echipă care au nevoie pentru munca lor, iar fiecare consultare este înregistrată. Citesc mesajele private doar când mesajele fac parte dintr-o raportare sau când legea o cere. În timpul unei verificări a vârstei făcute de un om, persoana din echipă care se ocupă de ea îți vede data nașterii și dovada vârstei pe care o trimiți. Nimeni altcineva din echipă nu o vede, iar fiecare consultare este înregistrată.
 
