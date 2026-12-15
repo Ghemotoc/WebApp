@@ -10,6 +10,10 @@ Format when sent: a user story (As a, I want, so that), Given/When/Then criteria
 
 ## Sent
 
+### Sent 15 Dec 2026 (doc "Product: feature ideas", Tracker rows plus category tabs; also sent to DESIGN to draw, Robert's 06:47 UTC rule)
+
+IDEA-20261215-1 to 10: Where I am in a series (Reading); Stories that started from the same prompt (Discovery); A bin for deleted chapters, kept 30 days (Writing tools); A writing buddy who sees my writing days (Writer growth); A 'Read to the end' mark on comments, if the reader agrees (Comments); A critique rotation in a space (Spaces); A timed writing session for the whole class (Schools); Remove a follower without blocking them (Safety); Skip links to comments and the next chapter (Accessibility); Words break the right way in the story's language (Languages). Top 3 for Robert: chapter bin, remove a follower, timed class writing session. Totals: 463 ideas, 409 waiting.
+
 ### Sent 14 Dec 2026 (doc "Product: feature ideas", Tracker rows plus category tabs; also sent to DESIGN to draw, Robert's 06:47 UTC rule)
 
 10 ideas, IDEA-20261214-1 to 10: minutes left in this chapter, a link preview card for a public bookshelf, letters and diary entries as a chapter template, what else my readers read by genre, show a reader's comment on my story page with their OK, a recipe swap or craft circle space template, a private writing target from the teacher, refuse passwords that have leaked elsewhere, title and writer under covers as an option, cups or grams recipe units. Top 3 to Robert: leaked passwords, bookshelf link card, teacher's private writing target.
