@@ -351,7 +351,7 @@ These terms are governed by Swedish law. If you live in the EU or elsewhere, you
 
 If a court finds part of these terms invalid, the rest still applies. If we don’t enforce a term straight away, we can still enforce it later.
 $legal_text$,
-  false, false, '2026-12-15T08:00:00Z'
+  false, false, '2026-12-15T06:00:00Z'
 from public.legal_documents where legal_documents.slug = 'terms';
 
 insert into public.legal_document_versions (
@@ -699,7 +699,7 @@ Acești termeni sunt guvernați de legea suedeză. Dacă locuiești în UE sau �
 
 Dacă o instanță găsește nevalidă o parte din acești termeni, restul se aplică în continuare. Dacă nu aplicăm imediat o prevedere, o putem aplica mai târziu.
 $legal_text$,
-  false, false, '2026-12-15T08:00:00Z'
+  false, false, '2026-12-15T06:00:00Z'
 from public.legal_documents where legal_documents.slug = 'terms';
 
 insert into public.legal_document_versions (
@@ -1029,7 +1029,7 @@ Because everything we store is needed for {{productName}} to work, the law doesn
 
 Every new script or stored item is checked before it goes live, so this list stays true.
 $legal_text$,
-  false, false, '2026-12-15T08:00:00Z'
+  false, false, '2026-12-15T06:00:00Z'
 from public.legal_documents where legal_documents.slug = 'privacy';
 
 insert into public.legal_document_versions (
@@ -1359,5 +1359,5 @@ Pentru că tot ce păstrăm este necesar ca {{productName}} să funcționeze, le
 
 Fiecare script nou sau element păstrat nou este verificat înainte să apară, ca această listă să rămână adevărată.
 $legal_text$,
-  false, false, '2026-12-15T08:00:00Z'
+  false, false, '2026-12-15T06:00:00Z'
 from public.legal_documents where legal_documents.slug = 'privacy';
