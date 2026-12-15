@@ -422,6 +422,7 @@
     "titleHint": "Exact cum apare în rezultatele căutării.",
     "descriptionLabel": "Meta descriere",
     "descriptionHint": "Rândul de sub titlu în rezultatele căutării și pe cardurile de distribuire.",
+    "prefilled": "Completat cu cuvintele pe care pagina le arată acum. Salvarea păstrează doar ce schimbi.",
     "save": "Salvează {{language}}",
     "saved": "Salvat. Motoarele de căutare îl văd la următoarea vizită a paginii.",
     "addLabel": "Adaugă o pagină",

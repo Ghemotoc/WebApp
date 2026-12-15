@@ -3,7 +3,8 @@
  * Staff › Website › Search and sharing (bundle SEO-META-1).
  *
  * Who calls them: PageSearchWordsSection.
- * What they call: api/staff/pageSearchWords.ts. After a change the staff list is read again.
+ * What they call: api/staff/pageSearchWords.ts. After a change the staff list and that page's
+ * automatic words are read again.
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -41,8 +42,13 @@ export function useSavePageSearchWords() {
   return useMutation({
     mutationFn: async (change: PageSearchWordsChange) =>
       savePageSearchWords(await requireClient(), change),
-    onSuccess: async () => {
+    onSuccess: async (_result, change) => {
       await queryClient.invalidateQueries({ queryKey: pageSearchWordsKey });
+      // The page's first HTML changed with the save, so its prefilled words are read again
+      // (SEO-META-1b).
+      await queryClient.invalidateQueries({
+        queryKey: ['staff-automatic-page-search-words', change.path],
+      });
     },
   });
 }

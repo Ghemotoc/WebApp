@@ -3,15 +3,18 @@
  * Search and sharing (bundle SEO-META-1).
  *
  * The summary line names the page, its address and whether it shows staff's own words or the
- * automatic ones; opening it shows one form per language (English, then Romanian).
- * Who shows it: PageSearchWordsSection. What it calls: PageSearchWordsForm.
+ * automatic ones; opening it shows one form per language (English, then Romanian). The forms are
+ * drawn only while the row is open, so each page is read for its automatic words only when staff
+ * look at it (SEO-META-1b).
+ * Who shows it: PageSearchWordsSection. What it calls: PageSearchWordsLanguage.
  */
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { PageSearchWordsChange, SavedPageSearchWords } from '../../api/staff/pageSearchWords';
 import { catalogueNameKeyOf, pageSearchLanguages } from '../../lib/pageSearchCatalogue';
 
-import { PageSearchWordsForm } from './PageSearchWordsForm';
+import { PageSearchWordsLanguage } from './PageSearchWordsLanguage';
 
 /** What a row needs. */
 interface PageSearchWordsRowProps {
@@ -37,12 +40,18 @@ export function PageSearchWordsRow({
   onSave,
 }: PageSearchWordsRowProps) {
   const { t } = useTranslation('websiteAdmin');
+  // Whether the row is open now: the forms (and their page reads) exist only then.
+  const [isShown, setIsShown] = useState(isOpen);
   const nameKey = catalogueNameKeyOf(path);
   // The languages with staff's own words, for the summary ("Own words: EN, RO").
   const ownLanguages = saved.map((row) => row.language.toUpperCase()).join(', ');
   return (
     <li className="border-b border-border last:border-b-0">
-      <details className="py-3" open={isOpen}>
+      <details
+        className="py-3"
+        open={isOpen}
+        onToggle={(event) => setIsShown(event.currentTarget.open)}
+      >
         <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-3 gap-y-1">
           {nameKey !== null && (
             <span className="font-bold text-ink-heading">{t(`pageSearch.pages.${nameKey}`)}</span>
@@ -54,23 +63,20 @@ export function PageSearchWordsRow({
               : t('pageSearch.ownWords', { languages: ownLanguages })}
           </span>
         </summary>
-        <div className="grid gap-6 pt-4 lg:grid-cols-2">
-          {pageSearchLanguages.map((language) => {
-            const row = saved.find((entry) => entry.language === language);
-            return (
-              <PageSearchWordsForm
-                // A new key after a save, so the form starts from what was saved.
-                key={`${language}:${row?.title ?? ''}:${row?.description ?? ''}`}
+        {isShown && (
+          <div className="grid gap-6 pt-4 lg:grid-cols-2">
+            {pageSearchLanguages.map((language) => (
+              <PageSearchWordsLanguage
+                key={language}
                 path={path}
                 language={language}
-                savedTitle={row?.title ?? ''}
-                savedDescription={row?.description ?? ''}
+                saved={saved.find((entry) => entry.language === language)}
                 isBusy={isBusy}
                 onSave={onSave}
               />
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        )}
       </details>
     </li>
   );
