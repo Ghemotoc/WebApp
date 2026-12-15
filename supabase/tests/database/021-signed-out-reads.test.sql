@@ -235,6 +235,7 @@ select results_eq(
        ('notifications', 0::bigint),
        ('on_call_alerts', 0::bigint),
        ('on_call_rota', 0::bigint),
+       ('page_search_overrides', 0::bigint),
        ('paragraph_shares', 0::bigint),
        ('parental_consents', 0::bigint),
        ('picture_checks', 0::bigint),
