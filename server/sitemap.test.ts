@@ -67,13 +67,14 @@ describe('robotsTxt', () => {
     expect(general).not.toContain('Disallow: /forums');
   });
 
-  it('lets AI search crawlers read every page search engines read but writers’ chapters and profiles (GEO-1)', () => {
+  it('lets AI search crawlers read every page search engines read but writers’ chapters (GEO-1, GEO-1b)', () => {
     const text = robotsTxt('https://example.test', 'example.test');
     for (const crawler of ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot']) {
       const group = groupFor(text, crawler);
-      // Closed: a writer's chapters, profiles, private screens and a space's member-only tools.
+      // Closed: a writer's chapters, private screens and a space's member-only tools. Adult
+      // profiles are open (an under-18's answers noindex on its own).
       expect(group).toContain('Disallow: /s/*/');
-      expect(group).toContain('Disallow: /u/');
+      expect(group).not.toContain('Disallow: /u/');
       expect(group).toContain('Disallow: /staff');
       expect(group).toContain('Disallow: /library');
       expect(group).toContain('Disallow: /spaces/new');
@@ -89,11 +90,16 @@ describe('robotsTxt', () => {
     expect(groupFor(text, 'OAI-SearchBot')).toContain('Allow: /s/amintiri-din-copilarie/');
     for (const crawler of ['GPTBot', 'ClaudeBot', 'CCBot']) {
       const rules = groupFor(text, crawler).filter((line) => !line.startsWith('User-agent:'));
-      expect(rules).toEqual(['Allow: /s/amintiri-din-copilarie/', 'Disallow: /']);
+      expect(rules).toEqual([
+        'Allow: /s/amintiri-din-copilarie/',
+        'Disallow: /s/*/',
+        'Allow: /s/',
+        'Disallow: /',
+      ]);
     }
   });
 
-  it('keeps crawlers that only collect AI training data out of everything but the classics (LEGAL-1, GEO-1)', () => {
+  it('keeps crawlers that only collect AI training data to story front pages and the classics (LEGAL-1, GEO-1b)', () => {
     const text = robotsTxt('https://example.test', 'example.test');
     for (const crawler of [
       'GPTBot',
@@ -103,7 +109,9 @@ describe('robotsTxt', () => {
       'Applebot-Extended',
     ]) {
       const rules = groupFor(text, crawler).filter((line) => !line.startsWith('User-agent:'));
-      expect(rules).toEqual(['Disallow: /']);
+      // /s/<story> is open (Allow: /s/ beats Disallow: /); its chapters are closed (the longer
+      // Disallow: /s/*/ wins); everything else, profiles included, is closed.
+      expect(rules).toEqual(['Disallow: /s/*/', 'Allow: /s/', 'Disallow: /']);
     }
   });
 
@@ -114,7 +122,7 @@ describe('robotsTxt', () => {
     expect(new TextEncoder().encode(text).length).toBeLessThanOrEqual(ROBOTS_LONGEST_BYTES);
     expect(groupFor(text, 'OAI-SearchBot')).toContain(`Allow: /s/${slugs[6999]}/`);
     const training = groupFor(text, 'GPTBot').filter((line) => !line.startsWith('User-agent:'));
-    expect(training).toEqual(['Disallow: /']);
+    expect(training).toEqual(['Disallow: /s/*/', 'Allow: /s/', 'Disallow: /']);
     expect(text).toContain('Sitemap: https://example.test/sitemap.xml');
   });
 

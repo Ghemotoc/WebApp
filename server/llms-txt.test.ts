@@ -57,7 +57,9 @@ describe('buildLlmsTxt', () => {
 
   it('says how AI tools may use the site: no writers’ chapters, classics open to all', () => {
     expect(text).toContain('## Use by AI tools');
-    expect(text).toContain("Writers' chapters are closed to AI tools");
+    expect(text).toContain(
+      "The text of members' stories (their chapters) is never given to AI tools",
+    );
     expect(text).toContain(
       'Public-domain classics, every chapter included, are open to every crawler.',
     );

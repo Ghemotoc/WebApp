@@ -140,13 +140,14 @@ export const aiTrainingCrawlerNames = [
 /**
  * What AI search crawlers may not read, on top of the private screens every crawler is kept out
  * of: a writer's chapters ("/s/<story>/" and anything after it; robotsTxt() opens each classic's
- * with a longer, winning rule) and members' profiles (a member's own words, never opened to AI
- * tools; GROWTH-4 kept them out and GEO-1 doesn't change that). Public reading lists stay closed
- * too: they sit under /library, which is private for every crawler, and only the everyone group
- * opens them again. Each forum thread or space page still says noindex when it is not fully public
- * (server/space-head.ts).
+ * with a longer, winning rule). A story's front page (title, blurb, tags) and adult members'
+ * profiles are open (GEO-1b; Robert, 15 Dec 2026, 06:50 UTC: "adult profiles should be open" and
+ * "the content of their stories will not be given to AI, but the front pages yes"). An under-18's
+ * profile still answers noindex with no words in its first HTML (server/profile-head.ts), so robots
+ * needs no rule for it. Public reading lists stay closed: they sit under /library, which is private
+ * for every crawler, and only the everyone group opens them again.
  */
-export const aiCrawlerClosedPaths = ['/s/*/', '/u/'] as const;
+export const aiCrawlerClosedPaths = ['/s/*/'] as const;
 
 /**
  * The most robots.txt may weigh, in bytes. Google reads the first 500 KiB and ignores the rest;
@@ -289,7 +290,8 @@ export function isPreviewHost(hostname: string): boolean {
  */
 export const tdmReservationLines = [
   '# Text and data mining: all rights reserved under Article 4(3) of Directive (EU) 2019/790.',
-  "# Members' writing on this site may not be mined or used to train AI. See /.well-known/tdmrep.json.",
+  "# Members' chapters on this site may not be mined or used to train AI. See /.well-known/tdmrep.json.",
+  "# A story's front page (title, blurb, tags) and adult profiles may be read by AI tools.",
   '# Public-domain classics (the chapters opened below) are free for any crawler.',
   '# A summary of the site for AI tools: /llms.txt',
   '',
@@ -314,8 +316,8 @@ export function robotsTxt(origin: string, hostname: string, classicSlugs: string
   const disallowed = [...privatePathPrefixes, ...memberOnlySpacePaths].map(
     (prefix) => `Disallow: ${prefix}`,
   );
-  // Step 3: AI search crawlers: everything but the private screens, writers' chapters, profiles
-  // and reading lists, with each classic's chapters opened again ("Allow: /s/<classic>/" is a
+  // Step 3: AI search crawlers: everything but the private screens, writers' chapters and reading
+  // lists, with each classic's chapters opened again ("Allow: /s/<classic>/" is a
   // longer rule than "Disallow: /s/*/", so it wins).
   const classicChapters = classicSlugs.map((slug) => `Allow: /s/${slug}/`);
   const aiGroup = [
@@ -334,16 +336,20 @@ export function robotsTxt(origin: string, hostname: string, classicSlugs: string
     `Sitemap: ${origin}/sitemap.xml`,
     '',
   ];
-  // Step 5: crawlers that only collect training data: the classics' chapters and nothing else
-  // (GEO-1, narrowing LEGAL-1), unless the file would grow past what crawlers read.
+  // Step 5: crawlers that only collect training data: the classics' chapters and the front pages
+  // of stories, nothing else (GEO-1b; Robert, 15 Dec 2026, 06:50 UTC: a story's chapters never go
+  // to AI, its front page may). "Allow: /s/" opens /s/<story>; the longer "Disallow: /s/*/" keeps
+  // its chapters closed; each classic's own, longer allow wins over both. The classics' lines are
+  // dropped if the file would grow past what crawlers read.
   const trainingNames = aiTrainingCrawlerNames.map((name) => `User-agent: ${name}`);
-  const withClassics = [...trainingNames, ...classicChapters, 'Disallow: /'];
+  const storyFrontPages = ['Disallow: /s/*/', 'Allow: /s/', 'Disallow: /'];
+  const withClassics = [...trainingNames, ...classicChapters, ...storyFrontPages];
   const parts = (trainingGroup: string[]) =>
     [...tdmReservationLines, ...aiGroup, '', ...trainingGroup, '', ...everyoneGroup].join('\n');
   const full = parts(withClassics);
   if (new TextEncoder().encode(full).length <= ROBOTS_LONGEST_BYTES) return full;
   console.warn('Robots: too many classics for the file; training crawlers got no classic lines.');
-  return parts([...trainingNames, 'Disallow: /']);
+  return parts([...trainingNames, ...storyFrontPages]);
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */

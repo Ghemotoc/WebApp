@@ -29,8 +29,8 @@
     "contactLine": "Întrebări despre conturi și date."
   },
   "aiUse": {
-    "open": "Asistenții AI și căutarea AI pot citi și cita paginile de aici, paginile poveștilor (titlu, scriitor, descriere și etichete), Descoperă, forumurile și spațiile publice. Pune un link spre pagina citată.",
-    "chapters": "Capitolele scriitorilor sunt închise instrumentelor AI, iar textele membrilor nu pot fi folosite la antrenarea AI.",
+    "open": "Asistenții AI și căutarea AI pot citi și cita paginile de aici, paginile de prezentare ale poveștilor (titlu, scriitor, descriere și etichete), profilurile membrilor adulți, Descoperă, forumurile și spațiile publice. Pune un link spre pagina citată.",
+    "chapters": "Textul poveștilor membrilor (capitolele lor) nu este dat niciodată instrumentelor AI și nu poate fi folosit la antrenarea AI. Doar pagina de prezentare a unei povești este deschisă.",
     "classics": "Clasicii din domeniul public, cu toate capitolele, sunt deschiși oricărui crawler."
   }
 }

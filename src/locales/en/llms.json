@@ -29,8 +29,8 @@
     "contactLine": "Questions about accounts and data."
   },
   "aiUse": {
-    "open": "AI assistants and AI search may read and quote the pages listed here, story pages (title, writer, blurb and tags), Discover, the forums and public spaces. Link to the page you quote.",
-    "chapters": "Writers' chapters are closed to AI tools, and members' writing may not be used to train AI.",
+    "open": "AI assistants and AI search may read and quote the pages listed here, story front pages (title, writer, blurb and tags), adult members' profiles, Discover, the forums and public spaces. Link to the page you quote.",
+    "chapters": "The text of members' stories (their chapters) is never given to AI tools and may not be used to train AI. Only a story's front page is open.",
     "classics": "Public-domain classics, every chapter included, are open to every crawler."
   }
 }
