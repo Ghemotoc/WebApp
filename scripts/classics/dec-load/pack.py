@@ -180,7 +180,7 @@ def main(work_dir, pack):
         rows = [r for r in csv.DictReader(open(dropped_path, encoding="utf-8")) if r["group"] not in groups]
     rows += [dict(zip(header, row)) for row in dropped]
     with open(dropped_path, "w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=header)
+        writer = csv.DictWriter(handle, fieldnames=header, lineterminator="\n")
         writer.writeheader(); writer.writerows(rows)
     # load-report.csv: one row per group.
     report_path = os.path.join(PLAN, "load-report.csv")
@@ -197,7 +197,7 @@ def main(work_dir, pack):
                                 dropped=len([d for d in dropped if d[1] == group]),
                                 waiting=len([w for w in waiting if w[1] == group])))
     with open(report_path, "w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=rheader)
+        writer = csv.DictWriter(handle, fieldnames=rheader, lineterminator="\n")
         writer.writeheader(); writer.writerows(report_rows)
     json.dump(waiting, open(os.path.join(folder, "_waiting.json"), "w"), ensure_ascii=False, indent=1)
     print(f"{pack}: {len(packed)} packed in {', '.join('works-' + n for n in names)}; "
