@@ -34,3 +34,7 @@ build_dashboard.py). The inputs live outside the repository; these copies are a 
 ## Anthems to re-check (16 Dec 2026)
 
 `anthems-recheck.csv`: the 393 anthems outside Brazil that were removed for "no free text". Status A (lyricist died by 1955) and B (anonymous, published by 1955) are free: find the words in the original language (the Wikipedia pages listed, then any Wikisource) and load them. Take the original-language text only, never an English translation unless the translator died by 1955. C and D wait for Robert's decision on modern anthems.
+
+## Modern anthems: load everywhere (Robert, 16 Dec 2026, 19:38 UTC, decision card)
+
+Anthems with a living or recent lyricist load and show worldwide (no hidden countries); if a lyricist or heirs claim, the anthem comes down. This covers status C and D in `anthems-recheck.csv` and the 3,865 Brazilian town and state anthems in `anthems-modern-pt.csv` (each with its pt Wikisource page). Leave out songs of micronations and private groups (not a country, region, town or institution), and anthems of banned regimes (Horst-Wessel-Lied stays out).
