@@ -76,7 +76,9 @@ select is(pg_temp.reader_titles(), 'Dimineața,Seara', 'teen_17 (16 to 17) sees 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000003');
 select is(public.get_story_page(pg_temp.slug()), null, 'kid_14_ok (13 to 15) can''t see the 16+ story');
 select pg_temp.sign_out();
-select is(public.get_story_page(pg_temp.slug()), null, 'a signed-out visitor counts as under 16 and can''t see it');
+-- INDEX-16 (Robert, 16 Dec 2026, 18:10 UTC): a 16+ story's page opens for a signed-out visitor,
+-- like an 18+ one, so search engines can index it; its text waits for the visitor's answer.
+select isnt(public.get_story_page(pg_temp.slug()), null, 'a signed-out visitor opens the 16+ story''s page (INDEX-16)');
 
 -- 5. Manage chapters and the story's status (S1-E3-04, S1-E3-05).
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');

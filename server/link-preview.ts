@@ -102,7 +102,8 @@ export interface LinkPreview {
   tags: string[];
   /**
    * True for a public story; an unlisted story (NEW-1) still previews from its link but carries
-   * noindex, as a chapter does (S1-E11-36).
+   * noindex, as a chapter does (S1-E11-36). False too for a story by a writer under 16, whatever
+   * its visibility (INDEX-16; Robert, 3 Dec 2026, kept on 16 Dec 2026).
    */
   isListed: boolean;
   /** "In the app only" while it applies (GAPS-15): kept out of search engines (CALM-9s). */
@@ -765,14 +766,16 @@ function keywordTagsFor(preview: LinkPreview): string[] {
 
 /**
  * Whether search engines may list the page: a public story's own page (Q36; S1-E11-36), read on
- * the web and shown in every country (CALM-9s), and a classic's chapters (GROWTH-2). A writer's
+ * the web and shown in every country (CALM-9s), whatever its rating, Young Adult and Adult
+ * included, unless its writer is under 16 (INDEX-16; Robert, 16 Dec 2026, 18:10 UTC; the
+ * database says so through isListed), and a classic's chapters (GROWTH-2). A writer's
  * chapters stay out (GROWTH-4, Robert, 26 Nov 2026, 19:45 UTC): only the story's page, with its
  * details, is listed for them.
  *
  * @param preview - the story's preview
  * @returns true for such a story's page or a classic's chapter; false for a writer's chapter, a
  *   shared passage, a 16+ or 18+ chapter (visitors get no text), or an unlisted, app-only or
- *   country-hidden story
+ *   country-hidden story, or one by a writer under 16
  */
 export function isIndexable(preview: LinkPreview): boolean {
   // CALM-9s: an app-only story stays out too.

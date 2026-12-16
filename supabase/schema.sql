@@ -32373,7 +32373,7 @@ begin
   -- only once they have said in this browser that they are 18 or over.
   -- NEWLOOK-7b (board D15): a poem rated above its book counts with its own rating.
   awaits_adult_answer := caller_id is null
-    and greatest(story.rating, coalesce(chapter.own_rating, story.rating)) = '18_plus'
+    and greatest(story.rating, coalesce(chapter.own_rating, story.rating)) in ('16_plus', '18_plus')
     and not public.visitor_said_adult();
   -- GROWTH-2 (Robert, 26 Nov 2026, 15:11 UTC): a public-domain classic is read whole by
   -- visitors too, so search engines can list its chapters; a writer's own story keeps the teaser.
@@ -32499,7 +32499,9 @@ begin
     'language_code', story.language_code,
     'hides_text', story.rating in ('16_plus', '18_plus'),
     -- Only a public story is for search engines; an unlisted one is shared by its link only.
-    'is_listed', story.visibility = 'public',
+    -- INDEX-16: and never a story by a writer under 16 (Robert, 3 Dec 2026).
+    'is_listed', story.visibility = 'public'
+      and public.story_writer_old_enough_for_search(story.classic_author_id, story.user_id),
     'is_app_only', public.story_app_only_applies(story.is_app_only),
     'is_hidden_somewhere', cardinality(story.hidden_in_countries) > 0,
     'blurb', story.blurb,
@@ -60565,6 +60567,9 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
       and stories.visibility = 'public' and not stories.class_only
       and not public.story_app_only_applies(stories.is_app_only)
       and not public.is_moderated_away('story', stories.id)
+      -- INDEX-16: every rating, Young Adult and Adult included (Robert, 16 Dec 2026, 18:10 UTC),
+      -- but never a story by a writer under 16 (Robert, 3 Dec 2026).
+      and public.story_writer_old_enough_for_search(stories.classic_author_id, stories.user_id)
       -- COUNTRY-2: a story hidden in some countries keeps its book page here; readers there see
       -- "Sorry, this book isn't available in your country" (Robert, 27 Nov 2026, 22:17 UTC).
     union all
@@ -65030,6 +65035,8 @@ CREATE OR REPLACE FUNCTION "public"."story_is_searchable"("target_story_id" "uui
       and stories.visibility = 'public' and not stories.class_only
       and not public.story_app_only_applies(stories.is_app_only)
       and not public.is_moderated_away('story', stories.id)
+      -- INDEX-16: never a story by a writer under 16 (Robert, 3 Dec 2026, kept 16 Dec 2026).
+      and public.story_writer_old_enough_for_search(stories.classic_author_id, stories.user_id)
     from public.stories where stories.id = target_story_id), false);
 $$;
 
@@ -65037,7 +65044,7 @@ $$;
 ALTER FUNCTION "public"."story_is_searchable"("target_story_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_is_searchable"("target_story_id" "uuid") IS 'Internal: a story whose book page search engines may list: published, public, web, not moderated; a country block keeps only its chapters out (GROWTH-3, COUNTRY-2).';
+COMMENT ON FUNCTION "public"."story_is_searchable"("target_story_id" "uuid") IS 'Internal: a story whose book page search engines may list: published, public, web, not moderated, by a writer aged 16 or over or a classic; a country block keeps only its chapters out (GROWTH-3, COUNTRY-2, INDEX-16).';
 
 
 
@@ -66946,6 +66953,22 @@ ALTER FUNCTION "public"."story_writer_name"("target_story_id" "uuid", "writer_ha
 
 
 COMMENT ON FUNCTION "public"."story_writer_name"("target_story_id" "uuid", "writer_handle" "text", "writer_pen_name" "text") IS 'Internal: a story''s byline, the real author of a classic or the writer''s name (S1-E5-06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_writer_old_enough_for_search"("story_classic_author_id" "uuid", "writer_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select story_classic_author_id is not null
+    or public.age_band_of(writer_id) in ('16_to_17', '18_plus');
+$$;
+
+
+ALTER FUNCTION "public"."story_writer_old_enough_for_search"("story_classic_author_id" "uuid", "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_writer_old_enough_for_search"("story_classic_author_id" "uuid", "writer_id" "uuid") IS 'Internal: a classic, or a writer aged 16 or over, whose story front page search engines may list (INDEX-16).';
 
 
 
@@ -69813,14 +69836,14 @@ CREATE OR REPLACE FUNCTION "public"."visitor_may_open_rating"("story_rating" "pu
     SET "search_path" TO ''
     AS $$
   select public.rating_allows(story_rating)
-    or (story_rating = '18_plus' and (select auth.uid()) is null);
+    or (story_rating in ('16_plus', '18_plus') and (select auth.uid()) is null);
 $$;
 
 
 ALTER FUNCTION "public"."visitor_may_open_rating"("story_rating" "public"."story_rating") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."visitor_may_open_rating"("story_rating" "public"."story_rating") IS 'Internal: rating_allows(), plus 18+ story pages for visitors who aren''t logged in (CALM-9m).';
+COMMENT ON FUNCTION "public"."visitor_may_open_rating"("story_rating" "public"."story_rating") IS 'Internal: rating_allows(), plus 16+ and 18+ story pages for visitors who aren''t logged in (CALM-9m, INDEX-16).';
 
 
 
@@ -94831,6 +94854,10 @@ REVOKE ALL ON FUNCTION "public"."story_visibility_allows"("story_visibility" "pu
 
 
 REVOKE ALL ON FUNCTION "public"."story_writer_name"("target_story_id" "uuid", "writer_handle" "text", "writer_pen_name" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_writer_old_enough_for_search"("story_classic_author_id" "uuid", "writer_id" "uuid") FROM PUBLIC;
 
 
 

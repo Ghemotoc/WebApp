@@ -366,7 +366,7 @@
   },
   "adultQuestion": {
     "title": "For mature readers",
-    "body": "{{writer}} wrote this story for readers 18 or over. Say you are 18 or over to read it. Your answer stays in this browser only.",
+    "body": "{{writer}} wrote this story for older readers. Say you are 18 or over to read it. Your answer stays in this browser only.",
     "confirm": "I’m 18 or over, show it",
     "logIn": "Log in instead",
     "backToStory": "Back to the story"

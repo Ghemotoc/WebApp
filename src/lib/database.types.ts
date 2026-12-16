@@ -21264,6 +21264,10 @@ export type Database = {
         Args: { target_story_id: string; writer_handle: string; writer_pen_name: string };
         Returns: string;
       };
+      story_writer_old_enough_for_search: {
+        Args: { story_classic_author_id: string; writer_id: string };
+        Returns: boolean;
+      };
       storyline_chapters_json: { Args: { target_story_id: string }; Returns: Json };
       strip_combining_marks: { Args: { name: string }; Returns: string };
       submit_age_proof: { Args: { document_kind: string; object_name: string }; Returns: Json };
