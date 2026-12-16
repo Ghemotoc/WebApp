@@ -90,7 +90,7 @@ export function useClassics() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: classicsKey }),
   });
   const author = useMutation({
-    mutationFn: async (wanted: { name: string; diedYear: number }) =>
+    mutationFn: async (wanted: { name: string; diedYear: number | null }) =>
       addClassicAuthor(await requireClient(), wanted.name, wanted.diedYear),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: authorsKey }),
   });
@@ -105,7 +105,7 @@ export function useClassics() {
     changeFailure: failureOf(change.isError, change.error),
     lastChange: change.isSuccess ? (change.variables?.kind ?? null) : null,
     resetChange: () => change.reset(),
-    addAuthor: (name: string, diedYear: number) => author.mutateAsync({ name, diedYear }),
+    addAuthor: (name: string, diedYear: number | null) => author.mutateAsync({ name, diedYear }),
     authorFailure: failureOf(author.isError, author.error),
   };
 }

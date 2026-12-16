@@ -3145,10 +3145,11 @@ declare
   new_id uuid;
 begin
   perform public.require_classics_staff();
-  -- Step 1: the same name (ignoring case) is the same author, if the year agrees.
+  -- Step 1: the same name (ignoring case) is the same author, if the year agrees. "No year"
+  -- agrees only with "no year" (LIVING-1), so is distinct from, not <>.
   select * into existing from public.classic_authors where lower(classic_authors.name) = lower(clean_name);
   if found then
-    if existing.died_year <> died then
+    if existing.died_year is distinct from died then
       raise exception 'This author is already listed with another year of death.'
         using errcode = 'check_violation', hint = 'author_died_year_differs';
     end if;
@@ -73146,7 +73147,7 @@ Points one pupil gave to a classmate''s chapter in one week, with an optional on
 CREATE TABLE IF NOT EXISTS "public"."classic_authors" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "name" "text" NOT NULL,
-    "died_year" integer NOT NULL,
+    "died_year" integer,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     CONSTRAINT "classic_authors_died_year_check" CHECK (((("died_year" >= '-3000'::integer) AND ("died_year" <= 2100)) AND ("died_year" <> 0))),
@@ -73158,6 +73159,10 @@ ALTER TABLE "public"."classic_authors" OWNER TO "postgres";
 
 
 COMMENT ON TABLE "public"."classic_authors" IS 'kind: platform. Real authors of public-domain classics, shown as the byline of their works (S1-E5-06, 25 Oct 2026). Not accounts.';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."died_year" IS 'The year the author died, negative before Christ; null for a living or unknown author, such as a modern anthem''s lyricist (LIVING-1, Robert, 16 Dec 2026).';
 
 
 

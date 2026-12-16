@@ -195,7 +195,8 @@ interface StoryPageRow {
 /** A classic's real author and, since S1-E11-16, the edition its text comes from. */
 export interface ClassicAuthor {
   name: string;
-  diedYear: number;
+  /** Null for a living or unknown author, such as a modern anthem's lyricist (LIVING-1). */
+  diedYear: number | null;
   /** The source edition and its link; null for classics added before S1-E11-16. */
   sourceTitle: string | null;
   sourceUrl: string | null;
@@ -208,7 +209,7 @@ export interface ClassicAuthor {
 /** The database's classic_author (story_classic_author()). */
 interface ClassicAuthorRow {
   name: string;
-  died_year: number;
+  died_year: number | null;
   source_title?: string | null;
   source_url?: string | null;
   translator_name?: string | null;

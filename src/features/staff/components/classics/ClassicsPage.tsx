@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { yearFromField } from '@/lib/historicalYear';
 
 import { emptyClassicDetails, type ClassicDetails } from '../../api/classics';
 import { useClassics } from '../../hooks/useClassics';
@@ -41,7 +42,8 @@ function saverFor(classics: Classics) {
     const authorId =
       newAuthor === null
         ? details.authorId
-        : await classics.addAuthor(newAuthor.name, Number(newAuthor.diedYear));
+        : // An empty year saves a living or unknown author (LIVING-1).
+          await classics.addAuthor(newAuthor.name, yearFromField(newAuthor.diedYear));
     return classics.change({ kind: 'save', storyId, details: { ...details, authorId } });
   };
 }
