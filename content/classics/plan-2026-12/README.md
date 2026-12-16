@@ -38,3 +38,7 @@ build_dashboard.py). The inputs live outside the repository; these copies are a 
 ## Modern anthems: load everywhere (Robert, 16 Dec 2026, 19:38 UTC, decision card)
 
 Anthems with a living or recent lyricist load and show worldwide (no hidden countries); if a lyricist or heirs claim, the anthem comes down. This covers status C and D in `anthems-recheck.csv` and the 3,865 Brazilian town and state anthems in `anthems-modern-pt.csv` (each with its pt Wikisource page). Leave out songs of micronations and private groups (not a country, region, town or institution), and anthems of banned regimes (Horst-Wessel-Lied stays out).
+
+## Spain (16 Dec 2026, Robert: "Spanish works are still a bit low")
+
+`spain.csv`: 664 rows of works from Spanish authors (born in Spain or Spanish citizens) who died by 1955, from Spanish Wikisource via Wikidata, not already live or listed. Authors with more than 10 pieces become "<author>: obras escogidas" (53 anthologies, members in `anthology-members-spain.csv`, 3,293 pieces). Hidden in: MX for deaths 1926 and later; ES and CO for deaths 1946 and later. One author label came back as a Wikidata id (Q185085): look up the name before packing.
