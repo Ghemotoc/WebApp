@@ -130,12 +130,16 @@ test.describe('report dialog (S1-E10-01)', () => {
     runSql(`update public.profiles set locale = 'en' where handle = 'teen_17';`);
   });
 
-  test('a signed-out visitor is told to log in', async ({ page }) => {
+  test('a signed-out visitor is told to log in or use the public report form', async ({ page }) => {
     await openPanel(page, null);
     await page.getByRole('button', { name: 'Report @adult_writer' }).click();
     const dialog = page.getByRole('dialog', { name: 'Report this profile' });
-    await expect(dialog.getByText('Log in to report this.')).toBeVisible();
-    await expect(dialog.getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/sign-in');
+    await expect(dialog.getByText(/To report this,/)).toBeVisible();
+    await expect(dialog.getByRole('link', { name: 'log in' })).toHaveAttribute('href', '/sign-in');
+    await expect(dialog.getByRole('link', { name: 'the public report form.' })).toHaveAttribute(
+      'href',
+      '/report',
+    );
     await expect(dialog.getByRole('radio')).toHaveCount(0);
   });
 

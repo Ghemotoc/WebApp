@@ -3,7 +3,7 @@
   "eyebrow_few": "{{count, number}} threads",
   "eyebrow_other": "{{count, number}} threads",
   "title": "Together",
-  "intro": "Ask about writing, swap feedback, meet writers. Anyone can read; posting needs an account.",
+  "intro": "Ask about writing, swap feedback and meet writers. Free to read; posting needs an account.",
   "loadFailed": "Couldn’t load the forums. Try again.",
   "empty": "There are no forums yet.",
   "forumCount_one": "{{count}} forum",
@@ -73,12 +73,12 @@
     "startedBy": "Started by <author>{{name}}</author> · {{date}}",
     "replies_one": "{{count, number}} reply",
     "replies_other": "{{count, number}} replies",
-    "notFound": "Thread not available. It may be deleted or hidden from you.",
+    "notFound": "Thread not available. It may be deleted or hidden.",
     "loadFailed": "Couldn’t load this thread. Try again.",
     "hiddenNote": "Hidden by moderators. Only you see it.",
     "showMore": "Show more replies",
     "membersOnlyTitle": "Log in to read the rest",
-    "membersOnlyBody": "Visitors see the first post and 2 replies. Log in to read it all and reply.",
+    "membersOnlyBody": "Visitors see the first post and 2 replies. Log in to read the rest and reply.",
     "membersOnlyLogIn": "Log in",
     "facts": {
       "title": "This thread",
@@ -278,7 +278,7 @@
       "unsticky": "Back in order of latest activity.",
       "lock": "Locked. Still readable by everyone.",
       "unlock": "Open for replies again.",
-      "rules": "Now the forum’s pinned rules thread, shown atop every thread.",
+      "rules": "Now the forum’s pinned rules, shown atop every thread.",
       "unrules": "No rules thread now.",
       "next": "The locked thread links to that thread.",
       "unnext": "The pointer is gone."
@@ -365,7 +365,7 @@
       "unreachable": "Couldn’t save that. Try again."
     },
     "pictureLabel": "Choose a signature picture",
-    "pictureHint": "One still JPEG, PNG or WebP, up to 1 MB. No moving pictures. Others see it after the picture check.",
+    "pictureHint": "One still JPEG, PNG or WebP, up to 1 MB. Others see it after the picture check.",
     "pictureState": {
       "visible": "The picture passed the check.",
       "checking": "Being checked. Only you see it until then.",

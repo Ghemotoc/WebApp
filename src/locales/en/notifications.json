@@ -106,7 +106,7 @@
     "spotlightAgreed": "a parent or guardian agreed we may suggest you and your stories to readers.",
     "spotlightWithdrawn": "we stopped suggesting you and your stories, because the parent or guardian withdrew their yes.",
     "waitlistAdmitted": "your place on the waiting list came up and your account is open. Welcome!",
-    "accountUnused": "the account was due to close after a long time unused. Logging in kept it; nothing else needed.",
+    "accountUnused": "the account was due to close after a long time unused. Logging in kept it open.",
     "accountUnusedClosed": "the account closed after 5 years without a log-in. It’s open again now.",
     "forumReply_one": "replied in “{{title}}”.",
     "forumReply_few": "replied in “{{title}}”.",

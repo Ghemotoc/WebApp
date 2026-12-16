@@ -128,7 +128,7 @@ test.describe('message settings and Delete chat (S1-E9-04)', () => {
     await openConfirmation();
     const dialog = page.getByRole('alertdialog', { name: 'Delete the chat with teacher?' });
     await expect(dialog).toContainText(
-      'Leaves the Inbox now. teacher keeps a copy until they delete it too; then it’s gone for good.',
+      'Leaves the Inbox now. teacher keeps a copy until they delete it too.',
     );
     await expect(dialog.getByRole('button', { name: 'Keep the chat' })).toBeFocused();
     await page.keyboard.press('Escape');

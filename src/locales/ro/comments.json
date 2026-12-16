@@ -47,8 +47,8 @@
     "refused": "Nu se poate publica. Folosește câteva cuvinte, cel mult {{limit}} de caractere, fără HTML.",
     "gone": "Comentariul acela nu mai există.",
     "unreachable": "Nu am putut salva. Încearcă din nou.",
-    "too_many_links": "Conturile noi au un link pe comentariu în prima zi. Scoate un link și publică din nou.",
-    "too_long": "Comentariul la paragraf are cel mult {{limit}} de caractere. Scurtează-l și publică din nou.",
+    "too_many_links": "În prima zi, conturile noi au un link pe comentariu. Scoate unul și publică din nou.",
+    "too_long": "Comentariul la paragraf are cel mult {{limit}} de caractere. Scurtează și publică din nou.",
     "quote_too_long": "Alege cel mult 1.000 de caractere.",
     "quote_gone": "Cuvintele s-au schimbat. Alege-le din nou."
   },
@@ -88,7 +88,7 @@
   "downvote": {
     "label": "Vot negativ",
     "onlyModerators": "doar moderatorii îl văd",
-    "sent": "Vot negativ trimis. Privat: nu apare niciun număr, nici scriitorului. Doar moderatorii îl văd.",
+    "sent": "Vot negativ trimis. Privat: îl văd doar moderatorii, nici scriitorul.",
     "failures": {
       "read_only": "Contul nu poate da încă vot negativ.",
       "other": "Nu am putut salva votul negativ. Încearcă din nou."
@@ -102,7 +102,7 @@
     "earlierTitle_one": "{{count}} comentariu la o versiune mai veche",
     "earlierTitle_few": "{{count}} comentarii la o versiune mai veche",
     "earlierTitle_other": "{{count}} de comentarii la o versiune mai veche",
-    "earlierNote": "Scriitorul a schimbat aceste paragrafe după comentarii.",
+    "earlierNote": "Scriitorul a schimbat paragrafele de atunci.",
     "close": "Închide",
     "notesTitle_one": "{{count}} notă",
     "notesTitle_few": "{{count}} note",
@@ -114,7 +114,7 @@
     "quotedWords": "„{{words}}”"
   },
   "nudge": {
-    "question": "Aici ne susținem unii pe alții. Vrei totuși să trimiți asta?",
+    "question": "Aici ne susținem unii pe alții. Trimiți totuși?",
     "explain": "Unele cuvinte pot răni. Schimbă-le sau trimite așa.",
     "edit": "Modifică",
     "sendAnyway": "Trimite oricum"

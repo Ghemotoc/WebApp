@@ -13,7 +13,7 @@
     "requestsCount": "Cereri · {{number}}",
     "empty": "Nicio conversație încă. Alege Mesaj pe un profil sau începe o conversație nouă.",
     "requestsEmpty": "Nicio cerere de mesaj.",
-    "requestsHint": "Primele mesaje de la cei care nu te urmăresc ajung aici. Așteaptă să accepți.",
+    "requestsHint": "Primele mesaje de la cei care nu te urmăresc așteaptă aici până accepți.",
     "you": "Tu: {{text}}",
     "removed": "[Eliminat de echipa de moderare]",
     "waiting": "Așteaptă să accepte",
@@ -39,7 +39,7 @@
     "messagesLabel": "Mesaje cu {{name}}",
     "you": "Tu",
     "removed": "[Eliminat de echipa de moderare]",
-    "startHint": "Salută. Dacă {{name}} nu te urmărește, primul mesaj așteaptă la cererile sale până acceptă.",
+    "startHint": "Salută. Dacă {{name}} nu te urmărește, primul mesaj așteaptă la cererile sale.",
     "waiting": "Așteaptă la cererile lui {{name}}. Trimiți altele după ce acceptă.",
     "notTaking": "{{name}} nu primește mesaje acum.",
     "composerLabel": "Mesaj pentru {{name}}",
@@ -69,12 +69,12 @@
   },
   "share": {
     "pick": "Alege o conversație sau începe una ca să trimiți linkul.",
-    "ready": "Linkul e în caseta de mesaj. Adaugă câteva cuvinte, apoi Trimite.",
+    "ready": "Linkul e adăugat. Scrie câteva cuvinte, apoi Trimite.",
     "cancel": "Nu trimite"
   },
   "request": {
     "title": "{{name}} vrea să-ți scrie",
-    "explain": "Nu poate trimite altele până nu accepți. Ștergerea cererii nu îi spune nimic.",
+    "explain": "Nu poate trimite altele până nu accepți. Ștergerea nu îi spune nimic.",
     "accept": "Acceptă cererea",
     "delete": "Șterge cererea",
     "deleted": "Cerere ștearsă. {{name}} nu va afla.",
@@ -120,14 +120,14 @@
     "close": "Închide",
     "intro": "Persoane urmărite care pot primi mesaje. Deschide una ca să scrii.",
     "listLabel": "Oameni pe care îi urmărești",
-    "empty": "Încă nu ai cui să scrii. Urmărește scriitori; cei cărora le poți scrie apar aici.",
+    "empty": "Încă nu ai cui să scrii. Scriitorii urmăriți cărora le poți scrie apar aici.",
     "loadFailed": "Nu am putut încărca persoanele urmărite. Încearcă din nou."
   },
   "failures": {
     "not_taking": "Această persoană nu primește mesaje acum.",
     "refused": "Scrie între 1 și 2.000 de caractere.",
     "not_found": "Nu există nimeni cu acest nume de utilizator.",
-    "too_many": "Limita de mesaje pe oră atinsă. Încearcă din nou peste {{minutes}} minute.",
+    "too_many": "Limita pe oră atinsă. Încearcă din nou peste {{minutes}} minute.",
     "unreachable": "Nu am putut face asta. Încearcă din nou."
   },
   "settings": {
@@ -150,7 +150,7 @@
   "deleteChat": {
     "button": "Șterge conversația",
     "title": "Ștergi conversația cu {{name}}?",
-    "body": "Dispare acum din Inbox. {{name}} păstrează o copie până o șterge și el; apoi dispare definitiv.",
+    "body": "Dispare acum din Inbox. {{name}} păstrează o copie până o șterge și el.",
     "confirm": "Șterge conversația",
     "deleting": "Se șterge…",
     "cancel": "Păstrează conversația",

@@ -47,8 +47,8 @@
     "refused": "Can’t post that. Use some words, up to {{limit}} characters, no HTML.",
     "gone": "That comment isn’t there any more.",
     "unreachable": "Couldn’t save that. Try again.",
-    "too_many_links": "New accounts get one link a comment on day one. Remove a link and post again.",
-    "too_long": "Paragraph comments stop at {{limit}} characters. Shorten it and post again.",
+    "too_many_links": "On day one, new accounts get one link a comment. Remove one and post again.",
+    "too_long": "Paragraph comments stop at {{limit}} characters. Shorten and post again.",
     "quote_too_long": "Choose up to 1,000 characters.",
     "quote_gone": "Those words changed. Choose them again."
   },
@@ -88,7 +88,7 @@
   "downvote": {
     "label": "Downvote",
     "onlyModerators": "only moderators see it",
-    "sent": "Downvote sent. Private: no count shows, not even to the writer. Only moderators see it.",
+    "sent": "Downvote sent. Private: only moderators see it, not even the writer.",
     "failures": {
       "read_only": "This account can’t downvote yet.",
       "other": "Couldn’t save your downvote. Try again."
@@ -102,7 +102,7 @@
     "earlierTitle_one": "{{count}} comment on an earlier version",
     "earlierTitle_few": "{{count}} comments on an earlier version",
     "earlierTitle_other": "{{count}} comments on an earlier version",
-    "earlierNote": "The writer changed these paragraphs after these comments.",
+    "earlierNote": "The writer changed these paragraphs since.",
     "close": "Close",
     "notesTitle_one": "{{count}} note",
     "notesTitle_few": "{{count}} notes",
@@ -114,7 +114,7 @@
     "quotedWords": "“{{words}}”"
   },
   "nudge": {
-    "question": "We’re a supportive place. Still want to send this?",
+    "question": "We support each other here. Send this anyway?",
     "explain": "Some of these words can hurt. Change them, or send as it is.",
     "edit": "Edit",
     "sendAnyway": "Send anyway"

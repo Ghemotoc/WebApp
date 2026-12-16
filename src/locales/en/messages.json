@@ -13,7 +13,7 @@
     "requestsCount": "Requests · {{number}}",
     "empty": "No chats yet. Choose Message on a profile, or start a new chat.",
     "requestsEmpty": "No message requests.",
-    "requestsHint": "First messages from people who don’t follow you land here. They wait for you to accept.",
+    "requestsHint": "First messages from people who don’t follow you wait here until you accept.",
     "you": "You: {{text}}",
     "removed": "[Removed by the moderation team]",
     "waiting": "Waiting for them to accept",
@@ -39,7 +39,7 @@
     "messagesLabel": "Messages with {{name}}",
     "you": "You",
     "removed": "[Removed by the moderation team]",
-    "startHint": "Say hello. If {{name}} doesn’t follow you, the first message waits in their requests until they accept.",
+    "startHint": "Say hello. If {{name}} doesn’t follow you, the first message waits in their requests.",
     "waiting": "Waiting in {{name}}’s requests. Send more once they accept.",
     "notTaking": "{{name}} isn’t taking messages right now.",
     "composerLabel": "Message to {{name}}",
@@ -69,12 +69,12 @@
   },
   "share": {
     "pick": "Pick a chat, or start one, to send this link.",
-    "ready": "The link is in the message box. Add a few words, then Send.",
+    "ready": "Link added. Write a few words, then Send.",
     "cancel": "Don’t send"
   },
   "request": {
     "title": "{{name}} wants to message you",
-    "explain": "They can’t send more until you accept. Deleting the request doesn’t tell them.",
+    "explain": "They can’t send more until you accept. Deleting it doesn’t tell them.",
     "accept": "Accept request",
     "delete": "Delete request",
     "deleted": "Request deleted. {{name}} won’t be told.",
@@ -120,14 +120,14 @@
     "close": "Close",
     "intro": "People you follow who can get messages. Open one to chat.",
     "listLabel": "People you follow",
-    "empty": "Nobody to write to yet. Follow writers; those you can message show here.",
+    "empty": "Nobody to write to yet. Writers you follow and can message show here.",
     "loadFailed": "Couldn’t load people you follow. Try again."
   },
   "failures": {
     "not_taking": "They aren’t taking messages right now.",
     "refused": "Write between 1 and 2,000 characters.",
     "not_found": "There’s nobody with that username.",
-    "too_many": "Hourly message limit reached. Try again in {{minutes}} minutes.",
+    "too_many": "Hourly limit reached. Try again in {{minutes}} minutes.",
     "unreachable": "Couldn’t do that. Try again."
   },
   "settings": {
@@ -150,7 +150,7 @@
   "deleteChat": {
     "button": "Delete chat",
     "title": "Delete the chat with {{name}}?",
-    "body": "Leaves the Inbox now. {{name}} keeps a copy until they delete it too; then it’s gone for good.",
+    "body": "Leaves the Inbox now. {{name}} keeps a copy until they delete it too.",
     "confirm": "Delete chat",
     "deleting": "Deleting…",
     "cancel": "Keep the chat",

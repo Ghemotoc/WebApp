@@ -3,7 +3,7 @@
   "eyebrow_few": "{{count, number}} discuții",
   "eyebrow_other": "{{count, number}} de discuții",
   "title": "Împreună",
-  "intro": "Întreabă despre scris, fă schimb de păreri, cunoaște scriitori. Oricine citește; postarea cere un cont.",
+  "intro": "Întreabă despre scris, fă schimb de păreri și cunoaște scriitori. Gratuit de citit; ca să postezi, ai nevoie de cont.",
   "loadFailed": "Nu am putut încărca forumurile. Încearcă din nou.",
   "empty": "Încă nu există forumuri.",
   "forumCount_one": "{{count}} forum",
@@ -74,12 +74,12 @@
     "replies_one": "{{count, number}} răspuns",
     "replies_few": "{{count, number}} răspunsuri",
     "replies_other": "{{count, number}} de răspunsuri",
-    "notFound": "Discuția nu e disponibilă. Poate a fost ștearsă sau nu o poți vedea.",
+    "notFound": "Discuția nu e disponibilă. Poate a fost ștearsă sau ascunsă.",
     "loadFailed": "Nu am putut încărca discuția. Încearcă din nou.",
     "hiddenNote": "Ascunsă de moderatori. Doar tu o vezi.",
     "showMore": "Arată mai multe răspunsuri",
     "membersOnlyTitle": "Intră în cont ca să citești restul",
-    "membersOnlyBody": "Vizitatorii văd prima postare și 2 răspunsuri. Conectează-te ca să citești tot și să răspunzi.",
+    "membersOnlyBody": "Vizitatorii văd prima postare și 2 răspunsuri. Conectează-te ca să citești restul și să răspunzi.",
     "membersOnlyLogIn": "Intră în cont",
     "facts": {
       "title": "Despre discuție",
@@ -278,7 +278,7 @@
       "unsticky": "Din nou în ordinea ultimei activități.",
       "lock": "Închisă. Toți o pot citi în continuare.",
       "unlock": "Primește din nou răspunsuri.",
-      "rules": "Acum e discuția fixată cu regulile forumului, arătată sus în fiecare discuție.",
+      "rules": "Acum sunt regulile fixate ale forumului, arătate sus în fiecare discuție.",
       "unrules": "Forumul nu mai are discuție cu reguli.",
       "next": "Discuția închisă trimite spre acea discuție.",
       "unnext": "Trimiterea a fost scoasă."
@@ -365,7 +365,7 @@
       "unreachable": "Nu am putut salva. Încearcă din nou."
     },
     "pictureLabel": "Alege o imagine pentru semnătură",
-    "pictureHint": "O imagine statică JPEG, PNG sau WebP, până la 1 MB. Fără imagini animate. Ceilalți o văd după verificare.",
+    "pictureHint": "O imagine statică JPEG, PNG sau WebP, până la 1 MB. Ceilalți o văd după verificare.",
     "pictureState": {
       "visible": "Imaginea a trecut verificarea.",
       "checking": "În verificare. Până atunci doar tu o vezi.",

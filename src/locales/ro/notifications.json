@@ -106,7 +106,7 @@
     "spotlightAgreed": "un părinte sau tutore a fost de acord să te recomandăm, cu poveștile tale, cititorilor.",
     "spotlightWithdrawn": "nu te mai recomandăm, nici poveștile tale, pentru că părintele sau tutorele și-a retras acordul.",
     "waitlistAdmitted": "ți-a venit rândul pe lista de așteptare și contul tău e deschis. Bine ai venit!",
-    "accountUnused": "contul urma să se închidă după mult timp nefolosit. Conectarea l-a păstrat; nu mai trebuie nimic.",
+    "accountUnused": "contul urma să se închidă după mult timp nefolosit. Conectarea l-a păstrat deschis.",
     "accountUnusedClosed": "contul s-a închis după 5 ani fără conectare. Acum e din nou deschis.",
     "forumReply_one": "a răspuns în „{{title}}”.",
     "forumReply_few": "au răspuns în „{{title}}”.",

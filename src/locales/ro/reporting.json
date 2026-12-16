@@ -32,8 +32,10 @@
     "cancel": "Renunță",
     "send": "Trimite raportarea",
     "sending": "Se trimite…",
-    "signedOut": "Conectează-te ca să raportezi. Vine și un formular public de raportare.",
-    "logIn": "Intră în cont"
+    "signedOut": "Ca să raportezi,",
+    "logIn": "intră în cont",
+    "orPublicForm": "sau folosește",
+    "publicForm": "formularul public de raportare."
   },
   "sent": {
     "heading": "Raportare trimisă",
@@ -120,7 +122,7 @@
     "answer": "Răspuns",
     "send": "Trimite răspunsul",
     "thanks": "Mulțumim. Moderatorii au primit răspunsul.",
-    "loadFailed": "Nu am putut încărca întrebările despre raportări. Încearcă mai târziu.",
+    "loadFailed": "Nu am putut încărca întrebările. Încearcă mai târziu.",
     "answerFailed": "Nu am putut trimite răspunsul. Încearcă din nou.",
     "missing": "Scrie mai întâi un răspuns."
   }
