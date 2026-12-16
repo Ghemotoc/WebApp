@@ -16005,13 +16005,13 @@ export type Database = {
       compute_story_country_scores: { Args: Record<PropertyKey, never>; Returns: number };
       compute_story_pairs: { Args: Record<PropertyKey, never>; Returns: number };
       compute_story_scores: { Args: Record<PropertyKey, never>; Returns: number };
+      confirm_mature_content: { Args: Record<PropertyKey, never>; Returns: undefined };
       confirm_reminder_claim: { Args: { batch_size?: number; worker_key: string }; Returns: Json };
       confirm_reminder_is_due: { Args: { profile_id: string }; Returns: boolean };
       confirm_reminder_mark_sent: {
         Args: { profile_ids: string[]; worker_key: string };
         Returns: number;
       };
-      confirm_mature_content: { Args: Record<PropertyKey, never>; Returns: undefined };
       confirm_teacher_email: { Args: { token: string }; Returns: Json };
       contact_topic_subject: { Args: { language: string; topic: string }; Returns: string };
       content_is_held_for_moderation: {
