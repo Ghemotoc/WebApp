@@ -6,13 +6,23 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { anthemFlagAddress, anthemFlagRatio, hasAnthemFlag } from '@/lib/anthemFlags';
+import {
+  anthemCoverColour,
+  anthemFlagAddress,
+  anthemFlagRatio,
+  anthemFlagRatios,
+  hasAnthemFlag,
+} from '@/lib/anthemFlags';
 import { coverFlagRoom } from '@/lib/cover-title';
 
 import { resolveCoverChoice, designsForRow, coverLookOf } from './automaticCover';
 import { DrawnCover } from './DrawnCover';
 
-const anthem = { id: '00000000-0000-0000-0000-000000000536', coverKind: 'automatic' as const };
+const anthem = {
+  id: '00000000-0000-0000-0000-000000000536',
+  coverKind: 'automatic' as const,
+  drawnCover: null,
+};
 
 describe('anthem flags', () => {
   it('knows the flags we hold, Kosovo and Palestine included', () => {
@@ -30,6 +40,32 @@ describe('anthem flags', () => {
 
   it('serves the flag from this site, never from Wikimedia Commons', () => {
     expect(anthemFlagAddress('RO')).toBe('/flags/ro.svg');
+  });
+
+  it('gives every flag a cover colour, the one nearest its main colour', () => {
+    // Robert, 16 Dec 2026, 20:15 UTC, with DESIGN's examples: Romania blue, Sweden sky, Ireland
+    // and Brazil green, Uganda yellow, Switzerland coral; Afghanistan's Republic flag is ink.
+    expect(anthemCoverColour('RO')).toBe('blue');
+    expect(anthemCoverColour('se')).toBe('sky');
+    expect(anthemCoverColour('IE')).toBe('green');
+    expect(anthemCoverColour('BR')).toBe('green');
+    expect(anthemCoverColour('UG')).toBe('yellow');
+    expect(anthemCoverColour('CH')).toBe('coral');
+    expect(anthemCoverColour('AF')).toBe('ink');
+    expect(anthemCoverColour('ZZ')).toBeNull();
+    // Every flag file has its colour, and no code matches across two codes ("OA" in "AOAM").
+    for (const code of Object.keys(anthemFlagRatios))
+      expect(anthemCoverColour(code)).not.toBeNull();
+    expect(anthemCoverColour('OA')).toBeNull();
+  });
+
+  it('draws an anthem cover in its flag’s colour instead of the colour from its ID', () => {
+    const look = coverLookOf({ ...anthem, anthemFlag: 'ro' });
+    expect(look.background).toBe('blue');
+    expect(look.design).toBe('blue');
+    expect(resolveCoverChoice({ ...anthem, anthemFlag: 'ro' }).background).toBe('blue');
+    expect(designsForRow([{ ...anthem, anthemFlag: 'se' }])[0]?.background).toBe('sky');
+    expect(coverLookOf(anthem).background).toBeUndefined();
   });
 
   it('keeps each flag’s own shape', () => {

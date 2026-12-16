@@ -5,14 +5,16 @@
  *
  * From 1200 px it is the third column, right of the labels and "Shared by the writer"; from
  * 1024 px to 1199 px it spreads under the other two as two columns of its own; narrower, it stacks
- * last. In the board's order: the writer's box (StoryWriterCard), "About this edition" for a
- * member's story in several languages (TRANSLATE-1b), and "Why some are missing" for a classic we
- * only partly have (MissingPartsBox, board B21). The board's "First readers" box comes with its
+ * last. In the board's order: the writer's box (StoryWriterCard) and "About this edition" for a
+ * member's story in several languages (TRANSLATE-1b). A classic's "About this edition" and "Why
+ * some are missing" (MissingPartsBox, board B21) open the left column instead (StoryPage; Robert,
+ * 16 Dec 2026, 20:16 UTC). The board's "First readers" box comes with its
  * database part (docs/board-fixes.md). Since V83 the advert is no longer here: one bigger advert
  * sits in the middle column (StoryMiddleColumn), and the right-hand column has none.
  * A public-domain classic has no writer's box (board B21): its author and translator are in the
- * hero, its source and licence under the blurb (S1-E5-06, S1-E11-16, CLASSIC-CREDIT), and its
- * "About this edition" in the middle column, where the Story Atlas would be (V83, board B09).
+ * hero and its source and licence under the blurb (S1-E5-06, S1-E11-16, CLASSIC-CREDIT). The
+ * boards' author card for a classic (life years, a short bio, the count in the library) waits for
+ * that data: classic_authors holds only the name and the year of death.
  * Report moved to the links under the numbers (StoryAtGlance), where board B01 puts it.
  * Who uses it: StoryPage.
  */
@@ -20,7 +22,6 @@ import { useTranslation } from 'react-i18next';
 
 import type { StoryPageData } from '../api/storyPage';
 
-import { MissingPartsBox } from './MissingPartsBox';
 import { AboutEditionCard } from './StoryLanguageNote';
 import { StoryWriterCard } from './StoryWriterCard';
 
@@ -44,10 +45,8 @@ export function StorySideColumn({ story }: { story: StoryPageData }) {
           the blurb (ClassicCredit). */}
       {!isClassic && <StoryWriterCard writer={story.writer} isOwner={story.isOwner} />}
       {/* Step 2: TRANSLATE-1b, only for a member's story in several languages; a classic shows
-          it in the middle column instead (V83). */}
+          it at the top of the left column instead (boards B09, B24). */}
       {!isClassic && <AboutEditionCard story={story} />}
-      {/* Step 3: B21, why a classic collection lists parts that aren't in the library. */}
-      <MissingPartsBox story={story} />
     </aside>
   );
 }
