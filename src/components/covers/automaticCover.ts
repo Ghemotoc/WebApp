@@ -20,7 +20,7 @@
  * StorySettingsSide, StoryCard rows through designsForRow(), the story page and the teaser);
  * the form's "Right now: Sky, picked for you automatically" line.
  */
-import { hasAnthemFlag } from '@/lib/anthemFlags';
+import { anthemCoverColour, hasAnthemFlag } from '@/lib/anthemFlags';
 
 import {
   coverDesigns,
@@ -62,6 +62,13 @@ export interface CoverSource {
   anthemFlag?: string | null;
 }
 
+/**
+ * What coverLookOf() lays over a cover: the look and font, and for an official national anthem
+ * its flag and the flag's colour (design, background and accent of one plain colour).
+ */
+type CoverLook = Pick<DrawnCoverChoice, 'style' | 'titleFont' | 'flag'> &
+  Partial<Pick<DrawnCoverChoice, 'design' | 'background' | 'accent'>>;
+
 const drawnStyles: readonly string[] = ['label', 'big_title', 'initial'];
 const titleFonts: readonly string[] = ['reading', 'display', 'sans', 'hand'];
 
@@ -73,9 +80,7 @@ const titleFonts: readonly string[] = ['reading', 'display', 'sans', 'hand'];
  * @param story - the story's cover kind, style and font
  * @returns the style and font to set on the drawn choice
  */
-export function coverLookOf(
-  story: CoverSource,
-): Pick<DrawnCoverChoice, 'style' | 'titleFont' | 'flag'> {
+export function coverLookOf(story: CoverSource): CoverLook {
   const isDrawn = story.coverKind === 'drawn';
   const style =
     isDrawn && drawnStyles.includes(story.coverStyle ?? '')
@@ -84,9 +89,13 @@ export function coverLookOf(
   const titleFont = titleFonts.includes(story.titleFont ?? '')
     ? (story.titleFont as CoverTitleFont)
     : 'reading';
-  // ANTHEM-FLAGS-1: an official national anthem carries its flag, only when we hold the file.
+  // ANTHEM-FLAGS-1: an official national anthem carries its flag, only when we hold the file,
+  // and takes the cover colour nearest the flag's main colour (Robert, 16 Dec 2026, 20:15 UTC).
   if (hasAnthemFlag(story.anthemFlag)) {
-    return { style, titleFont, flag: story.anthemFlag.toUpperCase() };
+    const flag = story.anthemFlag.toUpperCase();
+    const colour = anthemCoverColour(flag);
+    if (colour === null) return { style, titleFont, flag };
+    return { ...defaultChoiceFor(colour), style, titleFont, flag };
   }
   return { style, titleFont };
 }
