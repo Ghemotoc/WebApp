@@ -136,7 +136,7 @@ test.describe('Settings › Appearance (G2 THEMES)', () => {
     await expect(page.locator('html')).toHaveAttribute('data-motion', 'less');
     expect(await knob.evaluate((el) => getComputedStyle(el).transitionProperty)).toBe('none');
     await expect(
-      page.locator('#appearance').getByText('Saved. Every device you sign in on shows it.'),
+      page.locator('#appearance').getByText('Saved on every device you log in on.'),
     ).toBeVisible();
     expect(
       runSql(`select less_motion::text from public.profiles where handle = 'adult_writer'`),

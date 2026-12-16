@@ -127,11 +127,11 @@ test.describe('reading place and comfort (IDEAS-1 part a)', () => {
     // Step 2: the mark sits on chapter 2 only. Board B01 (NEWLOOK-5a): the row's title is the
     // link back to the place, named in words for screen readers, and the right column shows how
     // far ("42%", the board's "93%").
-    const mark = page.getByRole('link', { name: /You are here, 42% through chapter 2/ });
+    const mark = page.getByRole('link', { name: /You’re 42% through chapter 2/ });
     await expect(mark).toBeVisible();
     await expect(mark).toHaveText('A doua oră');
     await expect(page.getByRole('listitem').filter({ has: mark })).toContainText('42%');
-    await expect(page.getByRole('link', { name: /You are here/ })).toHaveCount(1);
+    await expect(page.getByRole('link', { name: /Go back there/ })).toHaveCount(1);
     // Step 3: it opens chapter 2 at the place, not the top, and the address loses "#resume".
     await mark.click();
     await expect(page.getByRole('heading', { level: 1, name: 'A doua oră' })).toBeVisible();
@@ -184,7 +184,7 @@ test.describe('reading place and comfort (IDEAS-1 part a)', () => {
     // The fields start empty: nothing is chosen for the reader.
     await expect(page.getByLabel('From')).toHaveValue('');
     await expect(page.getByLabel('Until')).toHaveValue('');
-    await expect(page.getByText('Pick both times. Nothing changes until you do.')).toBeVisible();
+    await expect(page.getByText('Pick both times to start.')).toBeVisible();
     await page.getByLabel('From').fill('22:30');
     await page.getByLabel('Until').fill('06:00');
     await expect

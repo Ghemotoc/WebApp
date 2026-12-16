@@ -93,15 +93,13 @@ describe('ReadInSwitch', () => {
     fireEvent.click(button);
     // The link's name keeps the middot a screen reader hears; the note sits on a line of its own.
     expect(screen.getByRole('link', { name: /^Română\s*·\s*Original$/ })).toBeInTheDocument();
-    expect(
-      screen.getByText('The chapter stays the same. The choice is remembered for this story.'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Same chapter. Remembered for this story.')).toBeInTheDocument();
   });
 
   it('says nothing about the chapter outside the reader', () => {
     renderSwitch(editions, null);
     fireEvent.click(screen.getByRole('button', { name: 'Read in: English' }));
-    expect(screen.queryByText(/The chapter stays the same/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Same chapter/)).not.toBeInTheDocument();
   });
 
   it('in the reader, opens the same chapter and carries the paragraph on screen (BOOKS B07)', () => {

@@ -2,7 +2,7 @@
   "discover": {
     "documentTitle": "Read · {{productName}}",
     "loadFailed": "Couldn’t load the stories. Try again.",
-    "empty": "No stories are published yet. Be the first: start writing.",
+    "empty": "No stories yet. Write the first one.",
     "writeLink": "Start writing",
     "howRanking": "How ranking works",
     "eyebrow": "Read · {{date}}",
@@ -51,15 +51,15 @@
     "readerLibraryEyebrow": "Library",
     "shared": "Most shared this week",
     "sharedEyebrow": "Passed on by readers",
-    "followingLead": "New chapters and stories from writers you follow, the newest first.",
+    "followingLead": "New chapters and stories from writers you follow, newest first.",
     "pickedLead": "Stories in the genres picked when joining.",
-    "updatedLead": "Stories with a new chapter, the latest first.",
+    "updatedLead": "Stories with a new chapter, latest first.",
     "newLead": "Stories that started most recently.",
-    "completedLead": "Stories with every chapter out, ready to read to the end.",
-    "popularLead": "Stories readers read and liked most lately.",
-    "risingLead": "Stories by writers who started publishing recently.",
-    "classicsLead": "Public-domain works, free to read for good.",
-    "sharedLead": "Stories readers passed on most in the last 7 days."
+    "completedLead": "Every chapter out, ready to read to the end.",
+    "popularLead": "Read and liked most lately.",
+    "risingLead": "From writers who started publishing recently.",
+    "classicsLead": "Public-domain works, free for good.",
+    "sharedLead": "Passed on most in the last 7 days."
   },
   "card": {
     "meta_one": "{{writer}} · {{count}} chapter",
@@ -109,7 +109,7 @@
     "followingSignedOut": "Log in to see new stories from writers you follow.",
     "logIn": "Log in",
     "unknownList": "There is no such list.",
-    "pickedSignedOut": "Log in to see stories picked from what you said you like.",
+    "pickedSignedOut": "Log in for stories picked from what you like.",
     "filterAndSort": "Filter and sort",
     "bothStatuses": "Ongoing and completed",
     "sortedBy": "Sorted by: {{sort}}",
@@ -198,14 +198,14 @@
     "words_other": "{{formatted}} words",
     "openDraft": "Open draft",
     "newStoryTitle": "Start a new story",
-    "newStoryText": "A poem, an essay or chapter one of something new. Nobody sees it until you publish.",
+    "newStoryText": "A poem, an essay or chapter one. Nobody sees it until you publish.",
     "labelFor": "For {{name}}",
     "continueLabel": "Continue {{title}}",
     "savedWhen": "saved {{when}}"
   },
   "risingWriters": {
     "title": "New and rising writers",
-    "bandTitle": "Draw inspiration from new and rising writers",
+    "bandTitle": "New and rising writers",
     "writes": "Writes {{category}}",
     "stories_one": "{{formatted}} story",
     "stories_few": "{{formatted}} stories",
@@ -217,16 +217,16 @@
   "popularIn": {
     "label": "Popular in",
     "everywhere": "Everywhere",
-    "fallbackNote": "{{country}}: too few stories are ranked there yet, so this is the overall ranking."
+    "fallbackNote": "{{country}}: too few ranked stories yet, so this is the overall ranking."
   },
   "suggestions": {
     "moreBy": "More by {{writer}}",
     "likeThis": "Stories like this",
     "becauseYouRead": "Because you read {{title}}",
     "why": "Why am I seeing this?",
-    "whyMoreBy": "Other stories by the writer of this one that you can read.",
-    "whyLikeThis": "At least 5 readers who finished this story also finished these. Only totals are counted, never who.",
-    "whyBecause": "You finished {{title}}, and at least 5 readers who finished it also finished these. Turn this off in Settings › Privacy, under Suggestions from reading.",
+    "whyMoreBy": "More stories by this writer.",
+    "whyLikeThis": "At least 5 readers who finished this story finished these too. Only totals count, never who.",
+    "whyBecause": "You finished {{title}}; at least 5 readers who did finished these too. Turn off in Settings › Privacy › Suggestions from reading.",
     "whyRow": "Why this row?"
   },
   "topicTags": {
@@ -240,7 +240,7 @@
     "title_few": "{{formatted}} books, free and complete",
     "title_other": "{{formatted}} books, free and complete",
     "titleNoCount": "Books free and complete",
-    "lead": "Every word checked against its source. Each book names where it came from and its licence.",
+    "lead": "Every word checked against its source, with source and licence named.",
     "howLink": "How classics are chosen and checked",
     "passageLabel": "A passage from the classics",
     "readFromHere": "Read from here",
@@ -265,15 +265,15 @@
       "heading": "How a classic gets here",
       "found": {
         "title": "Found in a public source",
-        "body": "Wikisource, Project Gutenberg or a national library, and only when the writer died in 1955 or earlier and the book came out before 1931."
+        "body": "Wikisource, Project Gutenberg or a national library; the writer died in 1955 or earlier and the book came out before 1931."
       },
       "checked": {
         "title": "Checked word for word",
-        "body": "Every line against the source. Only the layout changes: chapters, paragraphs and the reading look."
+        "body": "Every line against the source. Only the layout changes."
       },
       "credited": {
         "title": "Credited",
-        "body": "Each book names its source and licence, with links. A few are hidden in countries where they are still under copyright."
+        "body": "Source and licence linked on each book. A few are hidden where copyright still applies."
       }
     },
     "endTitle": "That’s every shelf",

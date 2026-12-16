@@ -6,9 +6,9 @@
     "documentTitle": "Limbi · {{story}}",
     "heading": "Limbi",
     "intro": "Originalul și fiecare traducere a acestei povești.",
-    "signedOut": "Intră în cont pentru a gestiona limbile unei povești.",
-    "notFound": "Povestea nu se află printre poveștile acestui cont.",
-    "loadFailed": "Limbile nu au putut fi încărcate. Încearcă din nou."
+    "signedOut": "Intră în cont ca să gestionezi limbile unei povești.",
+    "notFound": "Contul nu are această poveste.",
+    "loadFailed": "Nu am putut încărca limbile. Încearcă din nou."
   },
   "table": {
     "caption": "Limbile acestei povești",
@@ -33,7 +33,7 @@
     "chooseLanguage": "Alege o limbă",
     "title": "Titlul în acea limbă",
     "blurb": "Descrierea scurtă în acea limbă",
-    "note": "O traduci chiar tu, cu originalul alături; alți membri nu pot traduce povestea. Capitolele apar în această limbă pe măsură ce le publici; până atunci, cititorii primesc un link către original.",
+    "note": "Doar tu o traduci, cu originalul alături. Capitolele apar pe măsură ce le publici; până atunci cititorii primesc un link către original.",
     "cancel": "Renunță",
     "submit": "Adaugă limba",
     "adding": "Se adaugă…",
@@ -48,12 +48,12 @@
   },
   "side": {
     "heading": "O poveste, mai multe limbi",
-    "body": "Fiecare limbă este o ediție a aceleiași povești: aprecierile și citirile se adună într-un singur total, iar cititorii pot schimba limba la orice capitol. Comutatorul de limbă apare doar după ce povestea are două limbi."
+    "body": "Fiecare limbă e o ediție a aceleiași povești: aprecierile și citirile se adună, iar cititorii schimbă limba la orice capitol. Comutatorul apare când sunt două limbi."
   },
   "chapters": {
     "documentTitle": "Tradu · {{story}}",
     "eyebrow": "Traducere · {{language}}",
-    "intro": "Tradu câte un capitol, cu originalul alături. Un capitol poate fi publicat aici după ce originalul este publicat.",
+    "intro": "Tradu câte un capitol, lângă original. Îl publici după ce apare originalul.",
     "listHeading": "Capitole",
     "chapterNumber": "Capitolul {{number}}",
     "untitled": "Capitol fără titlu",
@@ -69,8 +69,8 @@
     "startLabel": "Tradu capitolul {{number}}",
     "continue": "Continuă",
     "continueLabel": "Continuă capitolul {{number}}",
-    "startFailed": "Traducerea nu a putut fi începută. Încearcă din nou.",
-    "notAnEdition": "Acesta este originalul poveștii. Alege o limbă în care să traduci.",
+    "startFailed": "Nu am putut începe traducerea. Încearcă din nou.",
+    "notAnEdition": "Acesta e originalul. Alege limba în care traduci.",
     "backToLanguages": "Limbi",
     "seePage": "Vezi pagina poveștii"
   },
@@ -86,9 +86,9 @@
   },
   "remove": {
     "heading": "Elimină această limbă",
-    "body": "Ediția în {{language}} și capitolele ei sunt șterse. Originalul și celelalte limbi rămân.",
+    "body": "Se șterg ediția în {{language}} și capitolele ei. Originalul și celelalte limbi rămân.",
     "button": "Elimină {{language}}",
-    "confirm": "Elimini {{language}}? Poate fi adusă înapoi timp de 30 de zile, la Șterse recent, pe pagina Scrie.",
+    "confirm": "Elimini {{language}}? O poți readuce în 30 de zile din Șterse recent, în Scrie.",
     "yes": "Da, elimină",
     "no": "Păstreaz-o",
     "failed": "Limba nu a fost eliminată. Încearcă din nou."
@@ -103,21 +103,21 @@
     "progress": "{{count}} din {{total}} cuvinte până acum",
     "chapterTitle": "Titlul capitolului în {{language}}",
     "translateParagraph": "Tradu paragraful {{number}}",
-    "tip": "Tradu cu propriile cuvinte; nu trebuie să se potrivească paragraf cu paragraf. Cititorii văd originalul până când publici.",
+    "tip": "Tradu cu propriile cuvinte, nu paragraf cu paragraf. Cititorii văd originalul până publici.",
     "fullEditor": "Deschide în editorul complet",
     "fullEditorHint": "Pentru titluri, imagini, note de subsol și alte formatări.",
     "noParagraphs": "Capitolul original nu are încă text.",
     "unsaved": "Modificări nesalvate",
-    "notFound": "Capitolul nu se află printre traducerile acestui cont.",
-    "loadFailed": "Capitolul nu a putut fi încărcat. Încearcă din nou.",
+    "notFound": "Contul nu are acest capitol tradus.",
+    "loadFailed": "Nu am putut încărca capitolul. Încearcă din nou.",
     "outcomes": {
       "saved": "Ciorna a fost salvată.",
       "published": "Publicat în {{language}}.",
-      "conflict": "Capitolul a fost salvat în altă parte de când a fost deschis. Reîncarcă pagina pentru textul cel mai nou.",
-      "originalNotPublished": "Publică mai întâi capitolul original. Traducerea este salvată ca ciornă.",
-      "empty": "Tradu cel puțin un paragraf înainte de a publica.",
+      "conflict": "Salvat în altă parte între timp. Reîncarcă pentru textul cel mai nou.",
+      "originalNotPublished": "Publică întâi capitolul original. Traducerea e salvată ca ciornă.",
+      "empty": "Tradu cel puțin un paragraf ca să publici.",
       "notActive": "Acest cont nu poate publica încă.",
-      "tooLong": "Textul este prea lung pentru a fi salvat.",
+      "tooLong": "Prea lung pentru a fi salvat.",
       "failed": "Nu s-a salvat. Încearcă din nou."
     },
     "originalHead": "Original",
@@ -128,7 +128,7 @@
     "scrollTogether": "Derulează ambele părți împreună",
     "phone": {
       "heading": "Tradu pe un ecran mai mare",
-      "line": "Traducerea unui capitol merge pe tabletă sau calculator, unde originalul și traducerea încap una lângă alta. Ciorna capitolului {{number}} în {{language}} este salvată.",
+      "line": "Traducerea cere tabletă sau calculator, ca originalul să încapă alături. Ciorna capitolului {{number}} în {{language}} e salvată.",
       "back": "Înapoi la limbi"
     }
   }

@@ -126,7 +126,7 @@ test.describe('privacy settings (S1-E13-01)', () => {
     const visitor = await openAs(browser, null, '/u/adult_writer');
     await expect(visitor.getByRole('heading', { name: 'Lia Scrie', level: 1 })).toBeVisible();
     await expect(
-      visitor.getByText('Lia Scrie shares the rest of their profile with fewer people.'),
+      visitor.getByText('Lia Scrie shares the rest of the profile with fewer people.'),
     ).toBeVisible();
     await expect(visitor.getByText(/Scriu povești scurte/)).toHaveCount(0);
   });

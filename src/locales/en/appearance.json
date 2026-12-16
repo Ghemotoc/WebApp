@@ -18,15 +18,15 @@
     "device": "Match the device"
   },
   "lessMotionLabel": "Less motion",
-  "lessMotionHint": "Stops animations and sliding. Pages change at once instead.",
-  "lessMotionDeviceHint": "This device already asks for less motion, so it stays on here.",
+  "lessMotionHint": "Stops animations; pages change at once.",
+  "lessMotionDeviceHint": "This device already asks for less motion, so it stays on.",
   "highContrastLabel": "High contrast",
-  "highContrastHint": "Plain white pages, black at night, with darker text and edges. The theme stays in buttons and links.",
-  "highContrastDeviceHint": "This device already asks for more contrast, so it stays on here.",
+  "highContrastHint": "Plain white pages (black at night) with darker text and edges. Buttons and links keep the theme.",
+  "highContrastDeviceHint": "This device already asks for more contrast, so it stays on.",
   "on": "On",
   "off": "Off",
   "nightNote": "Night mode keeps the theme colour on black.",
   "saving": "Saving…",
-  "saved": "Saved. Every device you sign in on shows it.",
-  "saveFailed": "Couldn’t save this on your account, so only this device shows it. Try again later."
+  "saved": "Saved on every device you log in on.",
+  "saveFailed": "Saved on this device only. Try again later to save it to the account."
 }

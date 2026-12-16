@@ -203,9 +203,7 @@ test.describe('reading lists (GAPS-6)', () => {
     await page.getByRole('button', { name: 'New bookshelf' }).click();
     await page.getByLabel('Bookshelf name').fill(listName.toUpperCase());
     await page.getByRole('button', { name: 'Create bookshelf' }).click();
-    await expect(
-      page.getByText('Another bookshelf has that name. Choose a different one.'),
-    ).toBeVisible();
+    await expect(page.getByText('Another bookshelf has that name. Choose another.')).toBeVisible();
     await page.getByRole('button', { name: 'Cancel' }).click();
     // Step 2: on the list's page, "Remove" takes the story out at once and Undo puts it back
     // (design books item 14); a second Remove keeps it out.
