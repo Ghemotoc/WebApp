@@ -14,7 +14,8 @@ blurb, source_title, source_url, chapters: [{title, body, kind?}], and for a tra
 original_language, translator_name, translator_died_year, translation_rights}. "author_died" may be
 null for a living or unknown author (LIVING-1). An anthem adds "anthem_kind" (national_official,
 regional, town or historic) and "flag_country" (ISO 3166); only an official national anthem
-shows its flag (ANTHEM-FLAGS-1). A work with
+shows its flag (ANTHEM-FLAGS-1). A line {"author_fix": {name, died_year, rename_to, merge_into}}
+is not a work: it corrects an author (pg_temp.fix_classic_author). A work with
 "details_only": true carries no chapters: the loader saves its details (its source, kind and year,
 and a classic_works row when it has none) and leaves its text alone. A chapter's kind is
 "prologue", "epilogue" or another of chapter_kinds(); "chapter" when left out (CHAPTER-KINDS).
@@ -181,6 +182,13 @@ def main(arguments):
     # Step 2: one SQL call per piece of every work.
     calls = []
     for work in read_works(paths):
+        # An author fix ({"author_fix": {...}}) is one call of its own, not a work
+        # (pg_temp.fix_classic_author in load-classic.sql; classics loader thread, 16 Dec 2026).
+        if "author_fix" in work:
+            payload = json.dumps(work["author_fix"], ensure_ascii=False)
+            calls.append((work["author_fix"].get("name", "author fix"),
+                          f"select pg_temp.fix_classic_author({dollar_quote(payload)}::jsonb);\n"))
+            continue
         for piece in pieces(work):
             payload = json.dumps(piece, ensure_ascii=False)
             calls.append((work["title"], f"select pg_temp.load_classic({dollar_quote(payload)}::jsonb);\n"))
