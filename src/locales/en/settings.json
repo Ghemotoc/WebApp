@@ -218,7 +218,7 @@
     }
   },
   "nudge": {
-    "intro": "When a comment holds one of these words or phrases, the comment box asks “We’re a supportive place. Still want to send this?” before sending. It is only a nudge, in the commenter’s own browser: nothing is blocked, kept, logged or reported. Phrases match as whole words, ignoring capitals and accents, and both lists are checked whatever the comment’s language.",
+    "intro": "When a comment holds one of these words or phrases, the comment box asks “We support each other here. Send this anyway?” before sending. Only a nudge, in the commenter’s browser: nothing is blocked, kept, logged or reported. Phrases match as whole words, ignoring capitals and accents, and both lists apply in every language.",
     "search": "Find a phrase",
     "empty": "No phrase on this list matches.",
     "listLabel": "Phrases on the list",

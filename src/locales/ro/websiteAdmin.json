@@ -1,7 +1,7 @@
 {
   "documentTitle": "Site · Echipă",
   "heading": "Site",
-  "intro": "Editează pagina principală a site-ului, anunțurile, paginile de ajutor și întrebările. O pagină apare în fiecare țară: alege limba în lateral, iar o traducere apare după ce fiecare câmp e completat. Până atunci vizitatorii citesc pagina în engleză. O versiune apare la 00:00, ora României, în data de la care se afișează, iar fiecare publicare e în jurnalul de audit.",
+  "intro": "Editează pagina principală, anunțurile, paginile de ajutor și întrebările. O pagină servește fiecare țară: alege limba în lateral. O traducere apare după ce fiecare câmp e completat; până atunci vizitatorii citesc în engleză. O versiune apare la 00:00, ora României, în data de la care se afișează, iar fiecare publicare e înregistrată.",
   "auditLink": "Vezi toate schimbările site-ului în jurnalul de audit",
   "loading": "Se încarcă…",
   "counter": "{{used}} din {{limit}} caractere",
@@ -241,7 +241,7 @@
     "reminder": "Trebuie să spună același lucru ca documentele juridice. Dacă diferă, documentele juridice au întâietate, iar pagina se corectează în aceeași zi."
   },
   "emails": {
-    "intro": "Fiecare email trimis de platformă, în română și engleză. Variabilele (bulinele din previzualizare, de exemplu linkul sau codul) sunt blocate: le poți muta în text, dar nu le poți șterge sau schimba, altfel emailul nu poate fi trimis. Modificările ajung în emailuri după ce expeditorul de emailuri e pornit pentru acest site."
+    "intro": "Fiecare email trimis de platformă, în română și engleză. Variabilele (bulinele din previzualizare, de exemplu linkul sau codul) sunt blocate: le poți muta, dar nu le șterge sau schimba, altfel emailul nu pleacă. Modificările ajung în emailuri după ce expeditorul e pornit pentru acest site."
   },
   "interfaceText": {
     "default": "Textul implicit (din fișierul de limbă)",
@@ -257,7 +257,7 @@
   },
   "branding": {
     "heading": "Logo și emblemă",
-    "intro": "Încarcă logoul și emblema pentru tema luminoasă și pentru tema de noapte. Emblema stă lângă nume în bara de sus și este iconița din fila browserului. Fiecare imagine este verificată înainte să o vadă altcineva; până atunci, aplicația arată ce arată acum. Fiecare schimbare apare în jurnalul de audit.",
+    "intro": "Încarcă logoul și emblema pentru tema luminoasă și cea de noapte. Emblema stă lângă nume în bara de sus și e iconița din fila browserului. Fiecare imagine e verificată întâi; până atunci rămâne cea actuală. Fiecare schimbare e înregistrată.",
     "upload": "Încarcă o imagine",
     "hint": "Cel mai bine merge PNG sau WebP cu fundal transparent, de cel mult 2 MB. Latura cea mai lungă este redusă la 1.024 px.",
     "useDefault": "Folosește varianta implicită",
@@ -477,7 +477,7 @@
   },
   "offerBanner": {
     "heading": "Banda cu oferta pentru vizitatori",
-    "intro": "Banda subțire de deasupra barei de sus, pe care vizitatorii o văd pe fiecare pagină, cu linkul Vezi planurile spre /c/plans. Membrii nu o văd niciodată. O limbă fără un rând activ arată rândul în engleză; după data de sfârșit, banda se ascunde singură. Comutatorul offer_banner din Setări o oprește peste tot.",
+    "intro": "Banda subțire de deasupra barei de sus, pe care vizitatorii o văd pe fiecare pagină, cu Vezi planurile spre /c/plans. Membrii nu o văd. O limbă fără rând activ arată rândul în engleză; după data de sfârșit se ascunde singură. Comutatorul offer_banner din Setări o oprește peste tot.",
     "savedLabel": "Rândurile benzii cu oferta",
     "failures": {
       "notAllowed": "Pentru a schimba banda cu oferta e nevoie de zona website."

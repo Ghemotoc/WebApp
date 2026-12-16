@@ -111,11 +111,11 @@
     "heading": "Conectare",
     "withAccount": "Cu contul Google {{domain}}",
     "whyOnlyGoogle": "De ce doar Google",
-    "whyOnlyGoogleText": "Echipa se conectează doar cu contul Google {{domain}} primit de la companie. Google cere de fiecare dată propria verificare în doi pași, așa că aici nu există un cod separat. Un cont Gmail personal este refuzat, chiar și al unui membru al echipei.",
+    "whyOnlyGoogleText": "Echipa intră doar cu contul Google {{domain}} primit de la companie. Google face de fiecare dată propria verificare în doi pași, deci aici nu e niciun cod. Conturile Gmail personale sunt refuzate, chiar și ale echipei.",
     "wrongAccountTitle": "Acesta nu e un cont {{domain}}",
     "wrongAccountText": "Conectează-te cu contul de serviciu sau folosește conectarea pentru membri.",
     "continueWithGoogle": "Continuă cu Google",
-    "googleFailed": "Conectarea cu Google nu a pornit. Încearcă din nou; dacă se repetă, roagă un proprietar să verifice configurarea.",
+    "googleFailed": "Conectarea cu Google nu a pornit. Încearcă din nou; dacă tot nu merge, roagă un proprietar să verifice configurarea.",
     "sessionLength": "Rămâi conectat 12 ore pe acest dispozitiv, apoi Google întreabă din nou.",
     "stuckTitle": "Te-ai blocat?",
     "stuckSummary": "Telefon pierdut · prima conectare",
@@ -133,7 +133,7 @@
     "stepConnect": "Mai întâi leagă contul Google @{{domain}} de acest cont. Google te trimite înapoi aici; apoi continuă încă o dată cu Google ca să te conectezi.",
     "stepSignIn": "Contul Google @{{domain}} e legat. Continuă cu Google ca să te conectezi cu el, apoi deschide din nou zona echipei.",
     "buttonGroup": "Conectare la zona echipei",
-    "failed": "Conectarea cu Google nu a pornit. Încearcă din nou; dacă se repetă, roagă un proprietar să verifice configurarea."
+    "failed": "Conectarea cu Google nu a pornit. Încearcă din nou; dacă tot nu merge, roagă un proprietar să verifice configurarea."
   },
   "home": {
     "documentTitle": "Site de administrare · {{productName}}",
@@ -234,7 +234,7 @@
     "failures": {
       "no_such_account": "Nu există niciun cont cu acest nume de utilizator.",
       "unreachable": "Nu am putut încărca jurnalul. Încearcă din nou.",
-      "intro": "Apelurile eșuate din ultimele 7 zile, grupate după ce a eșuat și cum, cele mai dese primele. Ca să vezi apelurile, caută în Apeluri după nume, cu „Doar eșecuri” bifat.",
+      "intro": "Apelurile eșuate din ultimele 7 zile, grupate după cauză, cele mai dese primele. Ca să le vezi, caută în Apeluri după nume, cu „Doar eșecuri” bifat.",
       "none": "Niciun apel nu a eșuat în ultimele 7 zile.",
       "columns": {
         "call": "Apel",
@@ -514,7 +514,7 @@
       "explain": {
         "warning": "Avertismentul rămâne în istoricul contului. Nu oprește persoana să facă ceva.",
         "suspension": "Contul devine doar pentru citit până se termină suspendarea.",
-        "ban": "Contul se închide definitiv: persoana nu se mai poate conecta, toate sesiunile se închid, iar emailul ei nu mai poate fi folosit la înscriere. Profilul, poveștile, comentariile și postările ei de pe forum se ascund pentru toți, în afară de echipă, și se păstrează ca dovezi, nu se șterg. Ridicarea interdicției le aduce înapoi.",
+        "ban": "Închide contul definitiv: fără conectare, toate sesiunile se închid, iar emailul nu se mai poate înscrie. Profilul, poveștile, comentariile și postările se ascund pentru toți, în afară de echipă, și se păstrează ca dovezi, nu se șterg. Ridicarea interdicției le aduce înapoi.",
         "reset_pen_name": "Pseudonimul e șters și se vede numele de utilizator. Persoana poate alege imediat alt pseudonim; cel vechi rămâne în jurnalul de audit.",
         "sign_out_everywhere": "Deconectează toate dispozitivele contului. Paginile deschise mai merg până la o oră.",
         "approve_username": "Folosește asta când verificarea cuvintelor a refuzat din greșeală un nume nevinovat. Persoana salvează apoi singură numele.",
@@ -596,7 +596,7 @@
     "notes": {
       "heading": "Notițele echipei",
       "fieldLabel": "Adaugă o notiță pentru echipă",
-      "fieldHint": "Cel mult {{count}} de caractere. Notițele rămân pentru totdeauna și nu pot fi modificate. Scrie fapte, nu păreri: persoana poate cere să vadă ce date avem despre ea.",
+      "fieldHint": "Cel mult {{count}} de caractere. Notițele rămân pentru totdeauna și nu pot fi modificate. Scrie fapte, nu păreri: persoana poate cere să vadă ce avem despre ea.",
       "add": "Adaugă notița",
       "adding": "Se adaugă…",
       "none": "Încă nu sunt notițe pe acest cont.",
@@ -854,9 +854,9 @@
       "ageChecksNote": "La contestate se numără cererile de verificare manuală a vârstei. Verificările contestate fac parte dintre cele picate.",
       "tiersEyebrow": "Moderare",
       "tiersHeading": "Raportări pe niveluri",
-      "tiersIntro_one": "Cazurile din ultima zi: raportări, ordine de eliminare și imagini oprite la verificare. Moderatorii noștri le citesc pe fiecare. Un caz se numără după ce e decis sau după ce i-a trecut termenul.",
-      "tiersIntro_few": "Cazurile din ultimele {{count}} zile: raportări, ordine de eliminare și imagini oprite la verificare. Moderatorii noștri le citesc pe fiecare. Un caz se numără după ce e decis sau după ce i-a trecut termenul.",
-      "tiersIntro_other": "Cazurile din ultimele {{count}} de zile: raportări, ordine de eliminare și imagini oprite la verificare. Moderatorii noștri le citesc pe fiecare. Un caz se numără după ce e decis sau după ce i-a trecut termenul.",
+      "tiersIntro_one": "Cazurile din ultima zi: raportări, ordine de eliminare și imagini oprite la verificare, fiecare citit de moderatorii noștri. Un caz se numără după ce e decis sau după ce i-a trecut termenul.",
+      "tiersIntro_few": "Cazurile din ultimele {{count}} zile: raportări, ordine de eliminare și imagini oprite la verificare, fiecare citit de moderatorii noștri. Un caz se numără după ce e decis sau după ce i-a trecut termenul.",
+      "tiersIntro_other": "Cazurile din ultimele {{count}} de zile: raportări, ordine de eliminare și imagini oprite la verificare, fiecare citit de moderatorii noștri. Un caz se numără după ce e decis sau după ce i-a trecut termenul.",
       "tiersTotal": "{{share}}% rezolvate la timp · {{inTime}} din {{measured}}",
       "nothingToMeasure": "Încă nimic de măsurat",
       "tierColumns": {
@@ -1188,7 +1188,7 @@
     },
     "import": {
       "heading": "Importă o listă de cercetare",
-      "intro": "Deschide una dintre listele CSV din cercetare (content/classics). Fiecare rând devine o ciornă cu autorul, tipul, limba și sursa completate. Apoi adaugă textul fiecărei opere, verifică-i detaliile și public-o acolo unde e liberă de drepturi.",
+      "intro": "Deschide o listă CSV din cercetare (content/classics). Fiecare rând devine o ciornă cu autorul, tipul, limba și sursa completate. Apoi adaugă textul, verifică detaliile și publică acolo unde e liberă de drepturi.",
       "file": "Deschide o listă CSV",
       "busy": "Se importă…",
       "summary_one": "Am adăugat {{count}} ciornă. Erau deja în listă: {{already}}. Neimportate: {{refused}}.",
@@ -1736,7 +1736,7 @@
   },
   "featured": {
     "heading": "Recomandatele săptămânii",
-    "intro": "Toate poveștile active acum, cu locul lor în clasament și cum le primesc cititorii. Alege cel mult cinci pentru banda din capul paginii Descoperă. Amestecă povești cunoscute cu unele promițătoare. Ordonarea de aici schimbă doar lista aceasta: locurile din clasament sunt aceleași pentru toți.",
+    "intro": "Toate poveștile active, cu locul în clasament și cum le primesc cititorii. Alege cel mult cinci pentru banda din capul paginii Descoperă, amestecând povești cunoscute cu unele promițătoare. Ordonarea de aici schimbă doar lista aceasta.",
     "loading": "Se încarcă clasamentul…",
     "notAllowed": "Doar administratorii și proprietarul pot alege Recomandatele săptămânii.",
     "viewLabel": "Vedere",

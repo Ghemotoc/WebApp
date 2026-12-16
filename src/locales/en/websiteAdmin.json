@@ -1,7 +1,7 @@
 {
   "documentTitle": "Website · Staff",
   "heading": "Website",
-  "intro": "Edit the website’s home page, notice banners, help pages and questions. One page shows in every country: pick its language at the side, and a translation shows once every field is filled. Until then visitors read the English page. A version goes live at 00:00 Romanian time on its show-from date, and every publish is in the audit log.",
+  "intro": "Edit the home page, notice banners, help pages and questions. One page serves every country: pick its language at the side. A translation shows once every field is filled; until then visitors read English. A version goes live at 00:00 Romanian time on its show-from date, and every publish is logged.",
   "auditLink": "See every website change in the audit log",
   "loading": "Loading…",
   "counter": "{{used}} of {{limit}} characters",
@@ -241,7 +241,7 @@
     "reminder": "Must match the legal documents. If they differ, the legal documents win and this page is fixed the same day."
   },
   "emails": {
-    "intro": "Every email the platform sends, in Romanian and English. Placeholders (shown as chips in the preview, such as the link or the code) are locked: you can move them in the text but not remove or change them, or the email can’t be sent. Edits reach the emails once the email sender is switched on for this site."
+    "intro": "Every email the platform sends, in Romanian and English. Placeholders (chips in the preview, such as the link or code) are locked: move them, but don’t remove or change them, or the email can’t send. Edits reach emails once the sender is on for this site."
   },
   "interfaceText": {
     "default": "Default (from the language file)",
@@ -257,7 +257,7 @@
   },
   "branding": {
     "heading": "Logo and emblem",
-    "intro": "Upload the logo and the emblem for the light and the night theme. The emblem sits beside the name in the top bar and is the icon in the browser tab. Every picture is checked before anyone else sees it; until then the app keeps showing what it shows now. Every change is in the audit log.",
+    "intro": "Upload the logo and emblem for the light and night themes. The emblem sits beside the name in the top bar and is the browser tab icon. Each picture is checked first; until then the current one stays. Every change is logged.",
     "upload": "Upload a picture",
     "hint": "PNG or WebP with a transparent background works best, up to 2 MB. It is resized to 1,024 px on its longest side.",
     "useDefault": "Use the default",
@@ -477,7 +477,7 @@
   },
   "offerBanner": {
     "heading": "Offer banner for visitors",
-    "intro": "The slim strip above the top bar that visitors see on every page, with a See plans link to /c/plans. Members never see it. A language with no line live shows the English one; after its end date the banner hides itself. The offer_banner flag in Settings switches it off everywhere.",
+    "intro": "The slim strip above the top bar that visitors see on every page, with See plans linking to /c/plans. Members never see it. A language with no live line shows the English one; after its end date it hides itself. The offer_banner flag in Settings turns it off everywhere.",
     "savedLabel": "Offer banner lines",
     "failures": {
       "notAllowed": "Changing the offer banner needs the website area."

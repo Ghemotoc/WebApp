@@ -192,7 +192,7 @@
   },
   "copy": {
     "heading": "The copy",
-    "intro": "The copy holds everything the person put here and their account data as a machine-readable file (data.json), every story and every story’s plan as a Word file and a PDF, and their library as a spreadsheet. It is built in this tab, in the person’s language, then the person downloads it from Settings while signed in, for seven days. Nothing goes to any other address.",
+    "intro": "The copy holds everything the person put here and their account data as a machine-readable file (data.json), every story and its plan as Word and PDF, and their library as a spreadsheet. Built here in the person’s language, it downloads from Settings while signed in, for seven days. Nothing goes to any other address.",
     "introParent": "The copy holds everything the person put here and their account data as a machine-readable file (data.json), every story and every story’s plan as a Word file and a PDF, and their library as a spreadsheet. It is built in this tab, in the person’s language. On this request it goes to the parent or guardian who agreed to the account: we email them a one-time link at the address from that agreement, for seven days. The person isn’t told and doesn’t see the files.",
     "formatLabel": "How to send it",
     "formats": {

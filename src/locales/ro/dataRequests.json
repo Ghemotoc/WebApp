@@ -192,7 +192,7 @@
   },
   "copy": {
     "heading": "Copia",
-    "intro": "Copia cuprinde tot ce a pus persoana aici și datele contului său, într-un fișier citibil de calculator (data.json), fiecare poveste și planul fiecărei povești ca fișier Word și PDF, plus biblioteca sa ca tabel. Se face în această filă, în limba persoanei, apoi persoana o descarcă din Setări, cu contul deschis, timp de șapte zile. Nu se trimite nimic la nicio altă adresă.",
+    "intro": "Copia cuprinde tot ce a pus persoana aici și datele contului, într-un fișier citibil de calculator (data.json), fiecare poveste și planul ei ca Word și PDF, plus biblioteca ca tabel. Se face aici, în limba persoanei, și se descarcă din Setări, cu contul deschis, timp de șapte zile. Nu se trimite nimic la nicio altă adresă.",
     "introParent": "Copia cuprinde tot ce a pus persoana aici și datele contului său, ca fișier citibil de calculator (data.json), fiecare poveste și planul fiecărei povești ca fișier Word și PDF și biblioteca sa ca tabel. Se face în această filă, în limba persoanei. La această cerere merge la părintele sau tutorele care a fost de acord cu contul: îi trimitem un link de unică folosință la adresa din acel acord, valabil șapte zile. Persoana nu e anunțată și nu vede fișierele.",
     "formatLabel": "Cum o trimiți",
     "formats": {
