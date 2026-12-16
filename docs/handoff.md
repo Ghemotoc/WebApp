@@ -67,7 +67,7 @@ Read @docs/architecture.md and @docs/definition-of-done.md before planning.
 13. If a story depends on a decision marked OPEN, stop and ask. Do not choose for the founder.
 14. Contract first: migration, RLS tests and generated types before any screen. Never hand-write a type that mirrors the database.
 15. Every table for user content or user actions has a not-null user_id referencing profiles.id. Never show the user ID publicly.
-16. Doodles and icons are SVG files. Screens never import Tauri directly; use src/lib/platform/.
+16. Doodles and icons are SVG files. The apps are Kotlin Multiplatform in apps/kotlin/ (ADR 0017).
 17. Mocks are listed in docs/mocks.md. A story is not done while its mock is still on for staging.
 18. Ratings (All ages, 13+, 16+, 18+) hide a story from anyone younger, enforced in RLS through age_band(). Staff never edit a writer's words.
 19. Every uploaded picture goes through the picture check (S1-E10-05) before anyone else sees it. No automated text moderation.
