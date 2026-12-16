@@ -67,7 +67,7 @@ def source_words(work_dir, work):
             text = pg_text.strip_catalogue(raw)
             found += words(text)
         elif kind == "bible":
-            found += words(open(os.path.join(work_dir, "raw", "other", source[1] + ".txt"), encoding="utf-8").read())
+            found += words(pg_text.repair(open(os.path.join(work_dir, "raw", "other", source[1] + ".txt"), encoding="utf-8").read(), source[1]))
         else:
             base = os.path.join(work_dir, "raw", "other", source[1])
             if os.path.exists(base + ".html"):
@@ -75,7 +75,8 @@ def source_words(work_dir, work):
                 text = BeautifulSoup(open(base + ".html", encoding="utf-8").read(), "lxml").get_text(" ")
             else:
                 text = open(base + ".txt", encoding="utf-8", errors="replace").read()
-            found += words(re.sub(r"(\w)[-¬]\n\s*(\w)", r"\1\2", text))
+            # The same page-number and running-head removal as the converter (formatting only).
+            found += words("\n\n".join(pg_text.ocr_text(text)))
     return found
 
 
@@ -112,12 +113,11 @@ def compare(pack_words, source):
                 cursor = places[at] + 1
                 continue
             # The work may skip a long editor's section: look further on, then before.
-            if at < len(places):
-                follow = pack_words[index + 1:index + 6]
-                candidate = places[at]
-                if source[candidate + 1:candidate + 1 + len(follow)] == follow:
-                    cursor = candidate + 1
-                    continue
+            follow = pack_words[index + 1:index + 6]
+            ahead = next((p for p in places[at:at + 400] if source[p + 1:p + 1 + len(follow)] == follow), None)
+            if ahead is not None:
+                cursor = ahead + 1
+                continue
             earlier = [p for p in places if p < cursor]
             follow = pack_words[index + 1:index + 6]
             match = next((p for p in reversed(earlier) if source[p + 1:p + 1 + len(follow)] == follow), None)
