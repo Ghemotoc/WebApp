@@ -111,7 +111,10 @@ def quick_batch(host, batch, out_dir):
         got = wsapi_eu.parse_batch(host, [title for _, _, title, _ in chunk])
         for page, author, title, revid in chunk:
             html = got.get(title)
-            if html is None or DISAMBIGUATION.search(html) or wsapi_eu.children(host, title, html):
+            # Relative links ([[/Part]]) in a batch resolve against the placeholder title and come
+            # out as red links to "Ghemotoc_batch/Part": such a page has subpages, so fetch it whole.
+            if html is None or DISAMBIGUATION.search(html) or wsapi_eu.children(host, title, html) \
+                    or "Ghemotoc_batch/" in html:
                 left.append((page, author))
                 continue
             record = {"host": host, "title": title, "revid": revid, "html": html, "subpages": [], "capped": False}

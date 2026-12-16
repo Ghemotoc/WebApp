@@ -48,8 +48,13 @@ def parse_page(host, title):
 
 def remap(html, page_title, placeholder):
     """Point links made relative to the placeholder back at the page that holds them."""
+    target = "/wiki/" + urllib.parse.quote(page_title.replace(" ", "_")) + "/"
     for form in (urllib.parse.quote(placeholder.replace(" ", "_")), placeholder.replace(" ", "_")):
-        html = html.replace(f"/wiki/{form}/", "/wiki/" + urllib.parse.quote(page_title.replace(" ", "_")) + "/")
+        html = html.replace(f"/wiki/{form}/", target)
+        # A relative link to a subpage that "does not exist" under the placeholder is a red link:
+        # point it at the real subpage (16 Dec 2026: these subpages were being missed).
+        html = re.sub(r'/w/index\.php\?title=' + re.escape(form) + r'/([^"&]+)&amp;action=edit&amp;redlink=1',
+                      lambda m: target + m.group(1), html)
     return html
 
 def parse_batch(host, titles, placeholder=None):

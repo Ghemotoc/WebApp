@@ -20,7 +20,7 @@ EDITOR_WORDS = re.compile(
 FOOTNOTE_LEFT = re.compile(r"\[\d{1,3}\]|\[note \d+\]|↑")
 WIKI_LEFT = re.compile(r"\{\{|\}\}|\[\[|\]\]|<ref|</?(?:div|span|table|br)\b", re.I)
 CATALOGUE = re.compile(r"gutenberg|this e-?book|\be-?text\b|ebooksgratuits|books\.google|google books|transcriber", re.I)
-OCR_NOISE = re.compile(r"\w*[\^{}\\|]\w*|\b[a-zà-ÿ]+\d+[a-zà-ÿ]+\b", re.I)
+OCR_NOISE = re.compile(r"(?!\\[\d#*_.-])\w*[\^{}\\|]\w*|\b[a-zà-ÿ]+\d+[a-zà-ÿ]+\b", re.I)
 
 # Main script expected per language code (first letters of the Unicode name).
 SCRIPTS = {

@@ -115,6 +115,7 @@ def main(work_dir, pack):
     reviews = optional("_review.json")
     verified = optional("_verified.json")  # checked another way, line by line (reason recorded)
     readthrough = optional("_readthrough.json")
+    complete = optional("_complete.json")  # complete.py: nothing cut short at the source
     vocabulary = {line.split("\t")[0] for line in open(os.path.join(ROOT, "content", "classics", "tags", "vocabulary.txt"), encoding="utf-8") if line.strip()}
     shelf = on_the_shelf()
     packed, tag_lines, dropped, waiting = [], [], [], []
@@ -148,6 +149,13 @@ def main(work_dir, pack):
         if verdict == "bad":
             waiting.append([work["id"], group, work["title"], work["author"],
                             "read-through: " + reviews[work["id"]].get("why", "")])
+            continue
+        if work["id"] not in complete:
+            waiting.append([work["id"], group, work["title"], work["author"], "completeness check not run yet"])
+            continue
+        if complete[work["id"]]["flags"]:
+            waiting.append([work["id"], group, work["title"], work["author"],
+                            "incomplete: " + "; ".join(complete[work["id"]]["flags"])])
             continue
         # A reader's cuts leave source words out on purpose; a reader also clears heading and wording alarms.
         alarms = [f for f in readthrough.get(work["id"], {}).get("flags", [])
