@@ -138,7 +138,7 @@ test.describe('public report form (S1-E10-02)', () => {
     await form.getByLabel(/I believe, in good faith/).check();
     await form.getByRole('button', { name: 'Send report' }).click();
     const received = page.getByRole('region', { name: 'Report received' });
-    await expect(received.getByText(/You didn’t give an email/)).toBeVisible();
+    await expect(received.getByText(/No email given, so we can’t write back/)).toBeVisible();
   });
 
   test('an authority’s removal order is acknowledged at once and the on-call alert is logged', async ({
