@@ -194,6 +194,22 @@ begin
       'Hidden where still under copyright (Robert, 27 Nov 2026)',
       jsonb_build_object('hidden_in_countries', work -> 'hidden_in_countries'));
   end if;
+  -- Step 3e: an anthem says what kind it is and whose it is (ANTHEM-FLAGS; Robert, 16 Dec 2026,
+  -- 19:39 UTC): "anthem_kind" (national_official, regional, town or historic) and "flag_country"
+  -- (ISO 3166, two letters). Only a national_official anthem shows its country's flag. A second
+  -- run corrects them; a work without the fields is left as it is.
+  if work ? 'anthem_kind' and exists (select 1 from public.classic_works
+       where classic_works.story_id = saved_story_id
+         and (classic_works.anthem_kind, classic_works.flag_country) is distinct from
+             (nullif(work ->> 'anthem_kind', ''), upper(nullif(work ->> 'flag_country', ''))))) then
+    update public.classic_works
+    set anthem_kind = nullif(work ->> 'anthem_kind', ''), flag_country = upper(nullif(work ->> 'flag_country', ''))
+    where classic_works.story_id = saved_story_id;
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+    values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
+      'Anthem kind and country (Robert, 16 Dec 2026)',
+      jsonb_build_object('anthem_kind', work -> 'anthem_kind', 'flag_country', work -> 'flag_country'));
+  end if;
   -- Step 3d: a work that only needed its details (Step 3c) keeps its text as it is.
   if coalesce((work ->> 'details_only')::boolean, false) then
     return clean_title || ': details saved';

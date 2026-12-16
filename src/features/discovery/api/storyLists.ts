@@ -251,6 +251,11 @@ export interface ListedStory {
   languages: { code: string; isOriginal: boolean }[];
   /** A classic's translator, for "Translated by" under the author; null otherwise. */
   translatorName: string | null;
+  /**
+   * An official national anthem's country code, whose flag the cover draws (ANTHEM-FLAGS-1);
+   * null or left out for every other story.
+   */
+  anthemFlag?: string | null;
 }
 
 /** One page of a list. */
@@ -275,8 +280,11 @@ export interface ListedStoryRow {
     handle: string;
     display_name: string;
     rank?: WriterRank | null;
-    /** A classic's record (story_classic_author()); only the translator is used on a card. */
-    classic_author?: { translator_name?: string | null } | null;
+    /**
+     * A classic's record (story_classic_author()); a card uses the translator and, for an
+     * official national anthem, its flag (ANTHEM-FLAGS-1).
+     */
+    classic_author?: { translator_name?: string | null; anthem_flag?: string | null } | null;
   };
   category_slug: string;
   language_code: string;
@@ -351,6 +359,7 @@ export function toListedStory(row: ListedStoryRow): ListedStory {
       isOriginal: language.is_original,
     })),
     translatorName: row.writer.classic_author?.translator_name ?? null,
+    anthemFlag: row.writer.classic_author?.anthem_flag ?? null,
   };
 }
 

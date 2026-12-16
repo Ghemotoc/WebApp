@@ -130,6 +130,8 @@ const CLASSIC_AUTHOR = {
   sourceUrl: null,
   translatorName: null,
   firstPublishedYear: 1881,
+  anthemKind: null,
+  anthemFlag: null,
 };
 
 describe('StoryLabels, a classic', () => {

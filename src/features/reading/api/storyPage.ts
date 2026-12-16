@@ -72,6 +72,8 @@ export interface StoryPageData {
   /** The cover's look and title font (cover.style, cover.title_font; bundle CALM-4). */
   coverStyle?: string | null;
   titleFont?: string | null;
+  /** An official national anthem's country code, for the cover's flag (ANTHEM-FLAGS-1). */
+  anthemFlag?: string | null;
   /**
    * The writer's public name, username and bio (S1-E5-05). For a public-domain classic the name
    * is its real author and classicAuthor says who (S1-E5-06, 25 Oct 2026); null otherwise.
@@ -204,6 +206,13 @@ export interface ClassicAuthor {
   translatorName: string | null;
   /** The year the work was first published anywhere, when staff saved it (6 Nov 2026). */
   firstPublishedYear: number | null;
+  /**
+   * For an anthem: national_official, regional, town or historic; null for any other work
+   * (ANTHEM-FLAGS-1).
+   */
+  anthemKind: string | null;
+  /** An official national anthem's country code (ISO 3166); null otherwise (ANTHEM-FLAGS-1). */
+  anthemFlag: string | null;
 }
 
 /** The database's classic_author (story_classic_author()). */
@@ -214,6 +223,8 @@ interface ClassicAuthorRow {
   source_url?: string | null;
   translator_name?: string | null;
   first_published_year?: number | null;
+  anthem_kind?: string | null;
+  anthem_flag?: string | null;
 }
 
 /**
@@ -231,6 +242,8 @@ function classicAuthorFrom(author: ClassicAuthorRow | null | undefined): Classic
     sourceUrl: author.source_url ?? null,
     translatorName: author.translator_name ?? null,
     firstPublishedYear: author.first_published_year ?? null,
+    anthemKind: author.anthem_kind ?? null,
+    anthemFlag: author.anthem_flag ?? null,
   };
 }
 
@@ -332,6 +345,8 @@ export async function fetchStoryPage(
     drawnCover: drawnCoverFrom(cover),
     coverStyle: cover.style ?? null,
     titleFont: cover.title_font ?? null,
+    // ANTHEM-FLAGS-1: the cover draws an official national anthem's flag.
+    anthemFlag: row.writer.classic_author?.anthem_flag ?? null,
     writer: {
       displayName: row.writer.display_name,
       handle: row.writer.handle,

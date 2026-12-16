@@ -20,6 +20,8 @@
  * StorySettingsSide, StoryCard rows through designsForRow(), the story page and the teaser);
  * the form's "Right now: Sky, picked for you automatically" line.
  */
+import { hasAnthemFlag } from '@/lib/anthemFlags';
+
 import {
   coverDesigns,
   defaultChoiceFor,
@@ -53,6 +55,11 @@ export interface CoverSource {
    */
   coverStyle?: string | null;
   titleFont?: string | null;
+  /**
+   * An official national anthem's country code (classic_author.anthem_flag, ANTHEM-FLAGS-1); the
+   * cover draws its flag when public/flags holds one. Left out or null on every other story.
+   */
+  anthemFlag?: string | null;
 }
 
 const drawnStyles: readonly string[] = ['label', 'big_title', 'initial'];
@@ -66,7 +73,9 @@ const titleFonts: readonly string[] = ['reading', 'display', 'sans', 'hand'];
  * @param story - the story's cover kind, style and font
  * @returns the style and font to set on the drawn choice
  */
-export function coverLookOf(story: CoverSource): Pick<DrawnCoverChoice, 'style' | 'titleFont'> {
+export function coverLookOf(
+  story: CoverSource,
+): Pick<DrawnCoverChoice, 'style' | 'titleFont' | 'flag'> {
   const isDrawn = story.coverKind === 'drawn';
   const style =
     isDrawn && drawnStyles.includes(story.coverStyle ?? '')
@@ -75,6 +84,10 @@ export function coverLookOf(story: CoverSource): Pick<DrawnCoverChoice, 'style' 
   const titleFont = titleFonts.includes(story.titleFont ?? '')
     ? (story.titleFont as CoverTitleFont)
     : 'reading';
+  // ANTHEM-FLAGS-1: an official national anthem carries its flag, only when we hold the file.
+  if (hasAnthemFlag(story.anthemFlag)) {
+    return { style, titleFont, flag: story.anthemFlag.toUpperCase() };
+  }
   return { style, titleFont };
 }
 

@@ -11,7 +11,10 @@ it once per piece of a work. psql or the SQL Editor runs the parts in order.
 Input files are gzip-compressed JSON lines (content/classics/bulk-2026-11/works-*.jsonl.gz), one
 work per line: {id, title, author, author_died, language, kind, category, rating, first_published,
 blurb, source_title, source_url, chapters: [{title, body, kind?}], and for a translation
-original_language, translator_name, translator_died_year, translation_rights}. A work with
+original_language, translator_name, translator_died_year, translation_rights}. "author_died" may be
+null for a living or unknown author (LIVING-1). An anthem adds "anthem_kind" (national_official,
+regional, town or historic) and "flag_country" (ISO 3166); only an official national anthem
+shows its flag (ANTHEM-FLAGS-1). A work with
 "details_only": true carries no chapters: the loader saves its details (its source, kind and year,
 and a classic_works row when it has none) and leaves its text alone. A chapter's kind is
 "prologue", "epilogue" or another of chapter_kinds(); "chapter" when left out (CHAPTER-KINDS).

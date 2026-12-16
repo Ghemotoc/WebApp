@@ -36,7 +36,8 @@
  */
 import type { CSSProperties } from 'react';
 
-import { coverTitleFit } from '@/lib/cover-title';
+import { anthemFlagAddress, anthemFlagRatio } from '@/lib/anthemFlags';
+import { coverFlagRoom, coverTitleFit, type CoverFlagRoom } from '@/lib/cover-title';
 import { cn } from '@/lib/utils';
 
 import {
@@ -173,6 +174,51 @@ function InitialWords({ title, penName }: CoverWordsProps) {
 }
 
 /**
+ * An official national anthem's flag under the words (ANTHEM-FLAGS-1; Robert's thread, 16 Dec
+ * 2026, board B24): our own copy of the flag in its own shape, inside a box 40% of the cover wide
+ * and 26.7cqi tall, 15% of the height from the foot, with 2 px corners and a hairline (--flag-edge).
+ * From 64 to 95 px it is a third of the width, 7% from the foot; under 64 px it sits alone in the
+ * middle (index.css .cover-flag). A long title wins: the flag narrows to 28% or is left out
+ * (coverFlagRoom; room "none" hides it in index.css except under 64 px, where no words show). It
+ * is decoration, hidden from screen readers: the story page says the country in words.
+ *
+ * @returns the flag
+ */
+function CoverFlag({ countryCode, room }: { countryCode: string; room: CoverFlagRoom }) {
+  const flagStyle = { '--flag-ratio': String(anthemFlagRatio(countryCode)) } as CSSProperties;
+  return (
+    <span className="cover-flag" data-flag-room={room} style={flagStyle} aria-hidden="true">
+      <img src={anthemFlagAddress(countryCode)} alt="" loading="lazy" decoding="async" />
+    </span>
+  );
+}
+
+/**
+ * The flag an official national anthem's cover draws, sized by the room its words leave (a long
+ * title wins; ANTHEM-FLAGS-1).
+ *
+ * @returns the flag, or nothing for a cover with no flag
+ */
+function AnthemFlagOf({
+  choice,
+  title,
+  penName,
+}: {
+  choice: DrawnCoverChoice;
+  title: string;
+  penName?: string;
+}) {
+  if (choice.flag === undefined) return null;
+  const room = coverFlagRoom(
+    title,
+    choice.style ?? 'label',
+    choice.titleFont ?? 'reading',
+    penName,
+  );
+  return <CoverFlag countryCode={choice.flag} room={room} />;
+}
+
+/**
  * The background colour the cover paints. Ink is the one colour that changes at night (board
  * Q01n, NEWLOOK-1b): the night-only --cover-ink token draws it, falling back to the day value; the
  * day value still picks the words' colour, which is white on both.
@@ -222,6 +268,7 @@ export function DrawnCover({
       data-cover-style={style}
       data-cover-size={size}
       data-title-font={choice.titleFont ?? 'reading'}
+      data-cover-flag={choice.flag}
       className={cn(
         'cover-book relative box-border block aspect-[2/3] overflow-hidden rounded-cover shadow-cover',
         className,
@@ -232,6 +279,7 @@ export function DrawnCover({
       {style === 'label' && <LabelWords title={title} penName={penName} />}
       {style === 'big_title' && <BigTitleWords title={title} penName={penName} />}
       {style === 'initial' && <InitialWords title={title} penName={penName} />}
+      <AnthemFlagOf choice={choice} title={title} penName={penName} />
     </span>
   );
 }
