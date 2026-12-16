@@ -116,6 +116,18 @@ describe('the story card (board P02)', () => {
     expect(coverColourFor(automatic)).toBe(linkPreviewPalette.pink);
   });
 
+  it('draws an official national anthem’s cover in its flag’s colour (ANTHEM-FLAGS-1)', () => {
+    const anthem = (flag: string | null) =>
+      story({ cover: { kind: 'automatic', background: 'pink', style: null, anthem_flag: flag } });
+    // Afghanistan's Republic flag reads green, France's ink and Japan's raspberry (DESIGN's map).
+    expect(coverColourFor(anthem('AF'))).toBe(linkPreviewPalette.green);
+    expect(coverColourFor(anthem('FR'))).toBe(linkPreviewPalette.ink);
+    expect(coverColourFor(anthem('JP'))).toBe(linkPreviewPalette.raspberry);
+    // No flag, or a country with no flag file, keeps the cover's own colour.
+    expect(coverColourFor(anthem(null))).toBe(linkPreviewPalette.pink);
+    expect(coverColourFor(anthem('ZZ'))).toBe(linkPreviewPalette.pink);
+  });
+
   it('falls back to ink when the details carry no colour the palette knows', () => {
     expect(coverColourFor(story({ cover: { kind: 'upload', background: null, style: null } }))).toBe(
       linkPreviewPalette.ink,

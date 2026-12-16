@@ -11,10 +11,10 @@
  * 16 Dec 2026, 20:16 UTC). The board's "First readers" box comes with its
  * database part (docs/board-fixes.md). Since V83 the advert is no longer here: one bigger advert
  * sits in the middle column (StoryMiddleColumn), and the right-hand column has none.
- * A public-domain classic has no writer's box (board B21): its author and translator are in the
- * hero and its source and licence under the blurb (S1-E5-06, S1-E11-16, CLASSIC-CREDIT). The
- * boards' author card for a classic (life years, a short bio, the count in the library) waits for
- * that data: classic_authors holds only the name and the year of death.
+ * A public-domain classic has no writer's box: its author's lighter box (ClassicAuthorCard: the
+ * name, "Died 1889" and "12 classics in the library", no bio or Follow; DESIGN, 16 Dec 2026,
+ * 20:37 UTC, boards B09, B21 and B24) takes its place, and its translator stays in the hero and
+ * its source and licence under the blurb (S1-E5-06, S1-E11-16, CLASSIC-CREDIT).
  * Report moved to the links under the numbers (StoryAtGlance), where board B01 puts it.
  * Who uses it: StoryPage.
  */
@@ -22,6 +22,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { StoryPageData } from '../api/storyPage';
 
+import { ClassicAuthorCard } from './ClassicAuthorCard';
 import { AboutEditionCard } from './StoryLanguageNote';
 import { StoryWriterCard } from './StoryWriterCard';
 
@@ -32,18 +33,22 @@ import { StoryWriterCard } from './StoryWriterCard';
  */
 export function StorySideColumn({ story }: { story: StoryPageData }) {
   const { t } = useTranslation('reading');
-  const isClassic = story.writer.classicAuthor !== null;
+  const classicAuthor = story.writer.classicAuthor;
+  const isClassic = classicAuthor !== null;
   return (
     // From 1024 px to 1199 px the board spreads this column under the other two, as two columns
-    // of its own (kit `.w1024 .srows>aside`). A classic with nothing to show here hides it.
+    // of its own (kit `.w1024 .srows>aside`).
     <aside
       aria-label={t('storyPage.sideColumnLabel')}
       className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-6 empty:hidden min-[1024px]:col-span-2 min-[1024px]:grid-cols-2 min-[1200px]:col-span-1 min-[1200px]:grid-cols-1"
     >
-      {/* Step 1: the writer's box. A classic's author has no account: board B21 has no author
-          box, and the author's name and translator sit in the hero (StoryHero), the source under
-          the blurb (ClassicCredit). */}
-      {!isClassic && <StoryWriterCard writer={story.writer} isOwner={story.isOwner} />}
+      {/* Step 1: the writer's box, or for a classic its author's lighter box (no account, so no
+          face, bio or Follow). */}
+      {classicAuthor === null ? (
+        <StoryWriterCard writer={story.writer} isOwner={story.isOwner} />
+      ) : (
+        <ClassicAuthorCard author={classicAuthor} />
+      )}
       {/* Step 2: TRANSLATE-1b, only for a member's story in several languages; a classic shows
           it at the top of the left column instead (boards B09, B24). */}
       {!isClassic && <AboutEditionCard story={story} />}

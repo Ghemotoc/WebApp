@@ -44,14 +44,14 @@ describe('anthem flags', () => {
 
   it('gives every flag a cover colour, the one nearest its main colour', () => {
     // Robert, 16 Dec 2026, 20:15 UTC, with DESIGN's examples: Romania blue, Sweden sky, Ireland
-    // and Brazil green, Uganda yellow, Switzerland coral; Afghanistan's Republic flag is ink.
+    // and Brazil green, Uganda yellow, Switzerland coral; Afghanistan's Republic flag green.
     expect(anthemCoverColour('RO')).toBe('blue');
     expect(anthemCoverColour('se')).toBe('sky');
     expect(anthemCoverColour('IE')).toBe('green');
     expect(anthemCoverColour('BR')).toBe('green');
     expect(anthemCoverColour('UG')).toBe('yellow');
     expect(anthemCoverColour('CH')).toBe('coral');
-    expect(anthemCoverColour('AF')).toBe('ink');
+    expect(anthemCoverColour('AF')).toBe('green');
     expect(anthemCoverColour('ZZ')).toBeNull();
     // Every flag file has its colour, and no code matches across two codes ("OA" in "AOAM").
     for (const code of Object.keys(anthemFlagRatios))
