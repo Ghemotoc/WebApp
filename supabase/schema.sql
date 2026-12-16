@@ -32504,7 +32504,7 @@ begin
     'language_code', story.language_code,
     'hides_text', story.rating in ('16_plus', '18_plus'),
     -- Only a public story is for search engines; an unlisted one is shared by its link only.
-    -- INDEX-16: and never a story by a writer under 16 (Robert, 3 Dec 2026).
+    -- INDEX-16: and only when the writer's switch allows it, never under 16 (Robert, 3 and 16 Dec 2026).
     'is_listed', story.visibility = 'public'
       and public.story_writer_allows_search(story.classic_author_id, story.user_id),
     'is_app_only', public.story_app_only_applies(story.is_app_only),
@@ -60601,7 +60601,7 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
       and not public.story_app_only_applies(stories.is_app_only)
       and not public.is_moderated_away('story', stories.id)
       -- INDEX-16: every rating, Young Adult and Adult included (Robert, 16 Dec 2026, 18:10 UTC),
-      -- but never a story by a writer under 16 (Robert, 3 Dec 2026).
+      -- and only when the writer's switch allows it, never under 16 (Robert, 3 and 16 Dec 2026).
       and public.story_writer_allows_search(stories.classic_author_id, stories.user_id)
       -- COUNTRY-2: a story hidden in some countries keeps its book page here; readers there see
       -- "Sorry, this book isn't available in your country" (Robert, 27 Nov 2026, 22:17 UTC).
@@ -65068,7 +65068,8 @@ CREATE OR REPLACE FUNCTION "public"."story_is_searchable"("target_story_id" "uui
       and stories.visibility = 'public' and not stories.class_only
       and not public.story_app_only_applies(stories.is_app_only)
       and not public.is_moderated_away('story', stories.id)
-      -- INDEX-16: never a story by a writer under 16 (Robert, 3 Dec 2026, kept 16 Dec 2026).
+      -- INDEX-16: never a story by a writer under 16 (Robert, 3 Dec 2026); from 16 the writer's
+      -- switch decides, off by default until 18 (Robert, 16 Dec 2026, 18:27 UTC).
       and public.story_writer_allows_search(stories.classic_author_id, stories.user_id)
     from public.stories where stories.id = target_story_id), false);
 $$;
@@ -65077,7 +65078,7 @@ $$;
 ALTER FUNCTION "public"."story_is_searchable"("target_story_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_is_searchable"("target_story_id" "uuid") IS 'Internal: a story whose book page search engines may list: published, public, web, not moderated, by a writer aged 16 or over or a classic; a country block keeps only its chapters out (GROWTH-3, COUNTRY-2, INDEX-16).';
+COMMENT ON FUNCTION "public"."story_is_searchable"("target_story_id" "uuid") IS 'Internal: a story whose book page search engines may list: published, public, web, not moderated, by a classic or a writer aged 16 or over whose search switch is on; a country block keeps only its chapters out (GROWTH-3, COUNTRY-2, INDEX-16).';
 
 
 
