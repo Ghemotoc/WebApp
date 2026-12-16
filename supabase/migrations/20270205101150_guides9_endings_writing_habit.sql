@@ -19,6 +19,8 @@
  * search description, related guides and a review day 12 months on (GUIDES-4 "Due for review").
  * Neither is a staff pick; staff choose picks in Staff › Website › Guides.
  * Every published guide joins the sitemap by itself (sitemap_guide_entries(), GUIDES-3).
+ * The brand in "Keep count" is the {{productName}} token, filled from the brand settings like every
+ * guide (CLAUDE.md, names are settings).
  * Safe to run twice: a guide is added only when it has no version in that language yet, so a guide
  * staff already wrote at the same address keeps their text; the related link is added only while
  * the live "Story structure" does not have it.
@@ -130,7 +132,7 @@ select pg_temp.seed_guide_version('guide', 'keeping-a-writing-habit', 'en', $jso
     },
     {
       "heading": "Keep count.",
-      "body": "Note the date and how many words or minutes after each session. Watching the list grow is a reason to keep going, and on ghemotoc each chapter you publish shows readers you are still writing."
+      "body": "Note the date and how many words or minutes after each session. Watching the list grow is a reason to keep going, and on {{productName}} each chapter you publish shows readers you are still writing."
     }
   ],
   "tryIt": {
