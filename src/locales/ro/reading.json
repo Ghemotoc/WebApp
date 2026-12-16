@@ -78,7 +78,7 @@
     "appOnly": "{{writer}} o publică doar în aplicație. Capitolele de aici se deschid în aplicație.",
     "appOnlyPill": "Doar în aplicație",
     "rankingPlace": "Locul {{place}} în {{category}}",
-    "followNote": "Primești o notificare la fiecare capitol nou. Renunți oricând.",
+    "followNote": "O notificare la fiecare capitol nou. Renunți oricând.",
     "words_one": "{{value}} cuvânt",
     "words_few": "{{value}} cuvinte",
     "words_other": "{{value}} de cuvinte",
@@ -302,7 +302,7 @@
     "moreChapters_few": "Încă {{count}} capitole",
     "moreChapters_other": "Încă {{count}} de capitole",
     "promptTitle": "Conectează-te ca să citești mai departe",
-    "promptBody": "Cititul și scrisul pe {{productName}} sunt gratuite, fără reclame care te urmăresc. Conectează-te sau înscrie-te: oricine are 18 ani sau peste se poate înscrie, din orice țară.",
+    "promptBody": "Cititul și scrisul pe {{productName}} sunt gratuite, fără reclame care te urmăresc. Intră în cont sau înscrie-te gratuit.",
     "appsNote": "Deocamdată {{productName}} e pe web. Aplicațiile pentru calculator și telefon vin mai târziu.",
     "noPreviewTitle": "Nicio previzualizare pentru această poveste",
     "noPreviewBody_16_plus": "Clasificată 16+. Vizitatorii neconectați văd detaliile, nu textul.",
@@ -369,7 +369,7 @@
   },
   "appOnly": {
     "title": "Povestea e doar în aplicație",
-    "body": "{{writer}} o publică doar în aplicația {{productName}}, pentru mai multă intimitate, mai mult control și capitole mai greu de copiat.",
+    "body": "{{writer}} o publică doar în aplicația {{productName}}: mai multă intimitate, mai mult control, capitole mai greu de copiat.",
     "backToStory": "Înapoi la poveste"
   },
   "adultQuestion": {

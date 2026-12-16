@@ -81,10 +81,10 @@
     "withdrawnHeading": "You withdrew your consent",
     "withdrawnBody": "@{{handle}}’s account is read-only. Questions? Write to us.",
     "goneHeading": "This link no longer works",
-    "goneBody": "Replaced by a newer email, or the account was deleted. Think it’s wrong? Write to us.",
+    "goneBody": "Replaced by a newer email, or the account was deleted. A mistake? Write to us.",
     "loading": "Loading…",
     "spotlightBox": "Optional: also suggest my child and their stories to other readers.",
-    "spotlightHint": "Such as in New and rising writers. Unticked changes nothing. Say yes later or take it back any time."
+    "spotlightHint": "Such as in New and rising writers. Leaving it unticked changes nothing. Say yes later, or take it back any time."
   },
   "summary": {
     "heading": "What your parent or guardian agreed to",

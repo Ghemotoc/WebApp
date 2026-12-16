@@ -235,7 +235,7 @@ test.describe('share a chapter and the quote card (S1-E4-05, S1-E4-07)', () => {
     await selectParagraph(page, 0);
     await page.getByRole('button', { name: 'Quote card', exact: true }).click();
     const limit = page.getByRole('alertdialog', { name: 'One quote card per chapter' });
-    await expect(limit).toContainText('can’t be shared bit by bit');
+    await expect(limit).toContainText('nobody shares a chapter bit by bit');
     await limit.getByRole('button', { name: 'Copy the link instead' }).click();
     await expect(limit.getByRole('status')).toHaveText('Link copied.');
   });
