@@ -60,6 +60,8 @@ import {
 } from './guide-head.ts';
 import { helpHomeHead } from './help-home-head.ts';
 import { plainWordsOf, textOf, websitePageWords } from '../src/lib/searchWords';
+import { fitSearchTitle } from '../src/lib/searchTitle';
+import { searchTitleExtras } from '../src/lib/searchTitleWords';
 import {
   isKnownPlace,
   pathAtPlace,
@@ -136,6 +138,17 @@ export interface WebsiteHead {
 export interface VisibleWords {
   heading: string;
   paragraphs: string[];
+  /**
+   * The home page's "Before you join" questions with their answers (SEO-FIX-4): the page shows
+   * them as a list that opens one at a time, so they are the page's own words. Missing elsewhere.
+   */
+  questions?: { heading: string; items: VisibleQuestion[] };
+}
+
+/** One question and its answer as plain words, for the first HTML (SEO-FIX-4). */
+export interface VisibleQuestion {
+  question: string;
+  answer: string;
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
@@ -237,12 +250,12 @@ export function websiteHeadFrom(
   // Step 1: staff's search fields first, the page's own words when a field is empty
   // (src/lib/searchWords.ts, shared with Staff › Website › Search and sharing, S1-E11-39).
   const words = websitePageWords(address.kind, row.content);
-  const searchTitle = textOf(row.content.search?.title);
   return {
     title: words.title,
-    // The home page's tab shows the site's name alone unless staff gave it a search title; a help
-    // page's tab shows its title (S1-E11-12), or its search title.
-    tabTitle: address.kind === 'home_page' ? searchTitle : words.title,
+    // The tab shows staff's search title, or the page's own title: a help page's title
+    // (S1-E11-12), the home page's headline. Before SEO-FIX-4 the home page showed the site's
+    // name alone without a search title, which Bing marked as too short (14 Dec 2026).
+    tabTitle: words.title,
     description: words.description,
     language: row.language_code,
     isHidden: words.isHidden,
@@ -282,8 +295,12 @@ export function visibleWordsOf(
   const paragraphs = [
     textOf(content.lede),
     textOf(content.heroNote),
+    textOf(content.factsLine),
     textOf(parts.heading),
     textOf(parts.lede),
+    // SEO-FIX-4: each of the four tabs' heading and words (Write, Read, Together, Classes); the
+    // page shows one tab at a time, and every tab is one press away, so they are its own words.
+    ...storyPartNames.map((name) => storyPartLineOf(parts[name])),
     textOf(steps.heading),
     ...listOf(steps.items).map(titledLineOf),
     textOf(stay.heading),
@@ -302,6 +319,47 @@ function recordOf(value: unknown): Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : {};
+}
+
+/** The four tabs of "Everything a story needs", in the order the page shows them. */
+const storyPartNames = ['write', 'read', 'together', 'classes'] as const;
+
+/** One tab of "Everything a story needs" as one sentence pair: its heading, then its words. */
+function storyPartLineOf(part: unknown): string {
+  const { heading, body } = recordOf(part);
+  return [textOf(heading), textOf(body)].filter((piece) => piece !== '').join('. ');
+}
+
+/**
+ * The home page's questions as plain words (SEO-FIX-4), from website_content('question'): the
+ * ones marked for the home page or both, in their order, with each answer's Markdown as words.
+ *
+ * @param heading - the home page's questions heading ("Before you join")
+ * @param rows - the live questions
+ * @returns the questions block, or undefined when there is no heading or no question
+ */
+export function homeQuestionsOf(
+  heading: string,
+  rows: { content: Record<string, unknown> }[],
+): VisibleWords['questions'] {
+  // Step 1: only the questions the home page shows, in staff's order.
+  const shown = rows
+    .filter((row) => row.content.showOn !== 'help')
+    .sort((first, second) => positionOf(first.content) - positionOf(second.content));
+  // Step 2: each as its question and its answer's plain words; a half-empty one is left out.
+  const items = shown
+    .map((row) => ({
+      question: textOf(row.content.question),
+      answer: plainWordsOf(textOf(row.content.answer)),
+    }))
+    .filter((item) => item.question !== '' && item.answer !== '');
+  if (heading === '' || items.length === 0) return undefined;
+  return { heading, items };
+}
+
+/** A question's place in the list; one without a number goes last. */
+function positionOf(content: Record<string, unknown>): number {
+  return typeof content.position === 'number' ? content.position : Number.MAX_SAFE_INTEGER;
 }
 
 /** One step or card as one sentence pair: "Join free. An email and a pen name …". */
@@ -323,9 +381,33 @@ function titledLineOf(card: unknown): string {
  */
 export function visibleWordsHtml(words: VisibleWords | undefined, siteName: string): string {
   if (words === undefined) return '';
-  const named = (text: string) => escapeHtml(text.replaceAll('{{productName}}', siteName));
+  const named = (text: string) => escapeHtml(withoutTokens(text, siteName));
   const paragraphs = words.paragraphs.map((paragraph) => `<p>${named(paragraph)}</p>`).join('');
-  return `<main><h1>${named(words.heading)}</h1>${paragraphs}</main>`;
+  // SEO-FIX-4: the home page's questions, each a heading and its answer, under their own heading.
+  const questions =
+    words.questions === undefined
+      ? ''
+      : `<h2>${named(words.questions.heading)}</h2>` +
+        words.questions.items
+          .map((item) => `<h3>${named(item.question)}</h3><p>${named(item.answer)}</p>`)
+          .join('');
+  return `<main><h1>${named(words.heading)}</h1>${paragraphs}${questions}</main>`;
+}
+
+/**
+ * CMS text with its tokens filled in: "{{productName}}" becomes the site's name, and any other
+ * token only the live page knows ("{{classicsCount}}", LANDING-FIX-1a) is left out with the space
+ * after it, so the first HTML never shows a raw token ("4,475 classics" reads "classics").
+ *
+ * @param text - the stored words
+ * @param siteName - the site's name
+ * @returns the words
+ */
+export function withoutTokens(text: string, siteName: string): string {
+  return text
+    .replaceAll('{{productName}}', siteName)
+    .replace(/\{\{\w+\}\}\s?/g, '')
+    .trim();
 }
 
 /**
@@ -391,9 +473,52 @@ async function fetchPageHead(
   const row = rows.find((candidate) => candidate.entry_key === wantedKey);
   if (row === undefined) return null;
   const head = websiteHeadFrom(address, row);
-  // Step 3: the home page also carries the search engines' verification codes (S1-E11-38).
-  if (head.homeExtras !== null) head.homeExtras = await fetchVerificationCodes(settings);
+  // Step 3: the home page also carries the search engines' verification codes (S1-E11-38) and,
+  // in its first HTML, the questions under "Before you join" (SEO-FIX-4).
+  if (head.homeExtras !== null) {
+    head.homeExtras = await fetchVerificationCodes(settings);
+    if (head.visible !== undefined) {
+      const heading = textOf(row.content.questionsHeading);
+      head.visible.questions = await fetchHomeQuestions(settings, place, heading);
+    }
+  }
   return head;
+}
+
+/**
+ * Reads the home page's questions for its first HTML (SEO-FIX-4).
+ *
+ * @param settings - the Supabase address and public anon key
+ * @param place - the country and language the home page is read at
+ * @param heading - the home page's questions heading
+ * @returns the questions block, or undefined when there are none or they can't be read (the
+ *   page's other words still go out: the questions are a nicety, never a reason to fail)
+ */
+async function fetchHomeQuestions(
+  settings: DatabaseSettings,
+  place: WebsitePlace,
+  heading: string,
+): Promise<VisibleWords['questions']> {
+  try {
+    const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/website_content`, {
+      method: 'POST',
+      headers: {
+        apikey: settings.anonKey,
+        Authorization: `Bearer ${settings.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        wanted_kind: 'question',
+        visitor_country: place.country.toUpperCase(),
+        wanted_language: place.language,
+      }),
+    });
+    if (!response.ok) throw new Error(`website_content answered ${response.status}`);
+    return homeQuestionsOf(heading, (await response.json()) as WebsiteContentRow[]);
+  } catch {
+    console.warn('Website head: the home questions could not be read; the page went out without.');
+    return undefined;
+  }
 }
 
 /**
@@ -554,12 +679,13 @@ export async function fetchVerificationCodes(
  * use for the site's name and logo, with the name read from index.html (names are settings).
  *
  * @param extras - the verification codes
- * @param page - the site's name and origin
+ * @param page - the site's name and origin, and the home page's description (GEO-1; left out of
+ *   the data when empty)
  * @returns the tags
  */
 export function homeExtraTags(
   extras: { googleCode: string; bingCode: string },
-  page: { siteName: string; origin: string },
+  page: { siteName: string; origin: string; description?: string },
 ): string[] {
   const tags: string[] = [];
   // Step 1: a code goes in only when it looks like one, so a typo can't break the page.
@@ -569,18 +695,34 @@ export function homeExtraTags(
   if (verificationCodePattern.test(extras.bingCode)) {
     tags.push(`<meta name="msvalidate.01" content="${extras.bingCode}">`);
   }
-  // Step 2: the organisation and the website (schema.org), in one block.
+  // Step 2: the organisation and the website (schema.org), in one block. GEO-1: both carry an
+  // @id so AI search and search engines read them as one entity (the website is published by the
+  // organisation), the home page's description says what the site is, and the website names the
+  // interface's two languages (CLAUDE.md: Romanian and English).
   const home = `${page.origin}/`;
+  const organisationId = `${home}#organization`;
+  const description = page.description ?? '';
+  const describedAs = description === '' ? {} : { description };
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Organization',
+        '@id': organisationId,
         name: page.siteName,
         url: home,
         logo: `${page.origin}${LOGO_PICTURE}`,
+        ...describedAs,
       },
-      { '@type': 'WebSite', name: page.siteName, url: home },
+      {
+        '@type': 'WebSite',
+        '@id': `${home}#website`,
+        name: page.siteName,
+        url: home,
+        inLanguage: ['ro', 'en'],
+        publisher: { '@id': organisationId },
+        ...describedAs,
+      },
     ],
   };
   // "<" is written as \u003c, so nothing in a name can close the script element.
@@ -663,7 +805,9 @@ export function websiteHeadTags(
     );
   }
   // Step 3: the home page's verification codes and organisation data (S1-E11-38).
-  if (head.homeExtras !== null) tags.push(...homeExtraTags(head.homeExtras, page));
+  if (head.homeExtras !== null) {
+    tags.push(...homeExtraTags(head.homeExtras, { ...page, description: head.description }));
+  }
   // Step 4: a guide's Article and BreadcrumbList data (GUIDES-3).
   if (head.article !== undefined) {
     tags.push(
@@ -674,18 +818,35 @@ export function websiteHeadTags(
 }
 
 /**
- * The <title> text: the page's tab title, then the site's name after a separator (Google's
- * advice: the brand at the start or the end). The site's name alone when there is no tab title.
+ * The <title> text: the page's tab title, the words for its kind of page that fit, then the
+ * site's name (src/lib/searchTitle.ts, SEO-FIX-4: about 50 to 60 characters; Google's advice: the
+ * brand at the start or the end). The site's name alone when there is no tab title.
  *
  * @param head - the page's head
  * @param siteName - the site's name from index.html
+ * @param extras - the words for the page's kind ("Help for writers and readers"), most useful
+ *   first; none by default
  * @returns the text
  */
-export function documentTitleOf(head: WebsiteHead, siteName: string): string {
-  if (head.tabTitle === '' || siteName === '') {
-    return head.tabTitle === '' ? siteName : head.tabTitle;
-  }
-  return `${head.tabTitle} · ${siteName}`;
+export function documentTitleOf(
+  head: WebsiteHead,
+  siteName: string,
+  extras: readonly string[] = [],
+): string {
+  return fitSearchTitle(withoutTokens(head.tabTitle, siteName), extras, siteName);
+}
+
+/**
+ * The extra title words for a website address's kind of page (SEO-FIX-4). The home page has none:
+ * its title is the headline or staff's search title.
+ *
+ * @param address - the website address
+ * @param language - the page's language
+ * @returns the extra parts, most useful first
+ */
+export function titleExtrasOf(address: WebsiteAddress, language: string): string[] {
+  if (address.kind === 'home_page') return [];
+  return searchTitleExtras(address.kind, language);
 }
 
 /**
@@ -803,7 +964,7 @@ export async function handleWebsitePage(
   if (read.head.isHidden) headers.set('X-Robots-Tag', 'noindex');
   const titled = withMarkedTitle(
     withLanguage(html, read.head.language),
-    documentTitleOf(read.head, siteName),
+    documentTitleOf(read.head, siteName, titleExtrasOf(address, read.head.language)),
     siteName,
   );
   const changed = injectIntoHead(titled, null, tags);

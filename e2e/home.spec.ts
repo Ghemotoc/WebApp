@@ -19,7 +19,7 @@ const screenSizes = [
   { name: 'desktop', width: 1440, height: 900 },
 ];
 
-test('the home page opens in Romanian with the CMS headline and the product name in the tab', async ({
+test('the home page opens in Romanian with the CMS headline and its search title in the tab', async ({
   page,
 }) => {
   await page.goto('/');
@@ -28,7 +28,10 @@ test('the home page opens in Romanian with the CMS headline and the product name
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Citește mai mult. Scrie mai mult. Discută cu lumea.',
   );
-  await expect(page).toHaveTitle(brand.productName);
+  // SEO-FIX-4: the search title, then the product's name, within 60 characters.
+  await expect(page).toHaveTitle(
+    `Citește și scrie povești, poezii și clasici · ${brand.productName}`,
+  );
 });
 
 for (const size of screenSizes) {

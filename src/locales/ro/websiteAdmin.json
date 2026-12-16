@@ -5,6 +5,7 @@
   "auditLink": "Vezi toate schimbările site-ului în jurnalul de audit",
   "loading": "Se încarcă…",
   "counter": "{{used}} din {{limit}} caractere",
+  "counterAim": "{{used}} caractere, ideal între {{shortest}} și {{longest}}",
   "markdownHint": "Folosește **aldin**, *cursiv*, ## titluri, liste și [linkuri](/help). Linkurile spre paginile noastre încep cu /.",
   "edit": "Editează",
   "editLabel": "Editează {{name}}",
@@ -398,6 +399,48 @@
     "failures": {
       "not_allowed": "Doar personalul cu acces la site poate vedea asta.",
       "unreachable": "Nu am putut ajunge la baza de date. Încearcă din nou."
+    }
+  },
+  "pageSearch": {
+    "heading": "Titluri și descrieri de pagină",
+    "intro": "Titlul și descrierea din rezultatele căutării pentru paginile fără editor propriu. Lasă un câmp gol ca să rămână cuvintele automate. Scrie {{placeholder}} pentru numele site-ului.",
+    "listLabel": "Pagini",
+    "pages": {
+      "discover": "Citește",
+      "forums": "Împreună",
+      "help": "Centrul de ajutor",
+      "contact": "Contact",
+      "signUp": "Alătură-te",
+      "signIn": "Conectare",
+      "terms": "Termeni",
+      "privacy": "Notă de confidențialitate",
+      "guidelines": "Reguli ale comunității"
+    },
+    "automatic": "Cuvinte automate",
+    "ownWords": "Cuvinte proprii: {{languages}}",
+    "titleLabel": "Meta titlu",
+    "titleHint": "Exact cum apare în rezultatele căutării.",
+    "descriptionLabel": "Meta descriere",
+    "descriptionHint": "Rândul de sub titlu în rezultatele căutării și pe cardurile de distribuire.",
+    "prefilled": "Completat cu cuvintele pe care pagina le arată acum. Salvarea păstrează doar ce schimbi.",
+    "save": "Salvează {{language}}",
+    "saved": "Salvat. Motoarele de căutare îl văd la următoarea vizită a paginii.",
+    "addLabel": "Adaugă o pagină",
+    "addHint": "Linkul unei pagini de gen, etichetă, categorie sau document legal, de exemplu /discover/g/fantasy.",
+    "add": "Adaugă",
+    "addProblems": {
+      "empty": "Scrie linkul paginii.",
+      "not_open": "Pagina are propria casetă Căutare și distribuire sau nu primește cuvinte aici. Merg paginile de gen, etichetă, categorie și documentele legale.",
+      "listed": "Pagina e deja în listă."
+    },
+    "failures": {
+      "not_allowed": "Doar proprietarul și administratorii le pot schimba.",
+      "not_normalised": "Linkul nu e într-o formă pe care site-ul o găsește.",
+      "has_editor": "Pagina are propria casetă Căutare și distribuire.",
+      "no_language": "Limba nu există pe site.",
+      "title_too_long": "Titlul are peste 70 de caractere.",
+      "description_too_long": "Descrierea are peste 200 de caractere.",
+      "unreachable": "Baza de date nu răspunde. Încearcă din nou."
     }
   },
   "joinPrompt": {

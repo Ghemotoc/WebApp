@@ -20,6 +20,7 @@ import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
 import { JoinNotes } from '@/components/ui/JoinNotes';
 import { JoinState } from '@/components/ui/JoinState';
 import { writtenLanguageFor } from '@/schemas/interfaceLanguages';
+import { useSearchTitle } from '@/lib/useSearchTitle';
 
 import { useContactForm } from '../hooks/useContactForm';
 import { registerContactTranslations } from '../registerContactTranslations';
@@ -113,9 +114,11 @@ export function ContactPage() {
   const { i18n } = useTranslation();
   registerContactTranslations(i18n);
   const { t } = useTranslation('contact');
+  // SEO-FIX-5: "Contactează-ne · Întrebări despre cont și date · SiteName", 50 to 60 characters.
+  const searchTitle = useSearchTitle(t('pageName'), 'contact');
   return (
     <>
-      <title>{t('documentTitle')}</title>
+      <title>{searchTitle}</title>
       <JoinBand intro={<ContactIntro />} card={<ContactCard />} cardLabel={t('form.heading')} />
     </>
   );

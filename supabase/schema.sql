@@ -8734,6 +8734,34 @@ COMMENT ON FUNCTION "public"."admin_order_timeline"("target_case_id" "uuid") IS 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_page_search_overrides"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.require_website_staff();
+  return coalesce((
+    select jsonb_agg(jsonb_build_object(
+        'path', overrides.page_path,
+        'language', overrides.language,
+        'title', overrides.title,
+        'description', overrides.description,
+        'set_by', profiles.handle,
+        'updated_at', overrides.updated_at)
+      order by overrides.page_path, overrides.language)
+    from public.page_search_overrides as overrides
+    left join public.profiles on profiles.id = overrides.user_id), '[]'::jsonb);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_page_search_overrides"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_page_search_overrides"() IS 'Staff: every page''s search title and description with who saved it; owner and admin only (SEO-META-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_passage_case"("case_reference" "text") RETURNS "public"."cases"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -12942,6 +12970,63 @@ ALTER FUNCTION "public"."admin_set_on_call_shift"("on_call_user_id" "uuid", "shi
 
 
 COMMENT ON FUNCTION "public"."admin_set_on_call_shift"("on_call_user_id" "uuid", "shift_starts_at" timestamp with time zone, "shift_ends_at" timestamp with time zone, "reason_given" "text") IS 'Owners and admins put someone with the on-call permission on call; no overlaps; logged (S1-E10-09).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_set_page_search_override"("page_path" "text", "words_language" "text", "new_title" "text", "new_description" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  address_problem text := public.page_search_address_problem(page_path);
+  cleaned_title text := nullif(btrim(coalesce(new_title, '')), '');
+  cleaned_description text := nullif(btrim(coalesce(new_description, '')), '');
+  earlier public.page_search_overrides;
+begin
+  -- Step 1: owner or admin (website content is admin-only, decided 17 Oct 2026, 19:19).
+  perform public.require_website_staff();
+  -- Step 2: an address that takes words, a real language and lengths the table takes.
+  if address_problem is not null then
+    raise exception 'This address can''t take search words here.' using errcode = 'check_violation', hint = address_problem;
+  end if;
+  if not exists (select 1 from public.languages where languages.code = words_language) then
+    raise exception 'There is no such language.' using errcode = 'check_violation', hint = 'no_language';
+  end if;
+  if char_length(cleaned_title) > 70 then
+    raise exception 'The title is longer than 70 characters.' using errcode = 'check_violation', hint = 'title_too_long';
+  end if;
+  if char_length(cleaned_description) > 200 then
+    raise exception 'The description is longer than 200 characters.' using errcode = 'check_violation', hint = 'description_too_long';
+  end if;
+  -- Step 3: the earlier words, for the audit log.
+  select * into earlier from public.page_search_overrides as overrides
+  where overrides.page_path = admin_set_page_search_override.page_path and overrides.language = words_language;
+  -- Step 4: both empty takes the row away; otherwise write over any earlier words.
+  if cleaned_title is null and cleaned_description is null then
+    delete from public.page_search_overrides as overrides
+    where overrides.page_path = admin_set_page_search_override.page_path and overrides.language = words_language;
+  else
+    insert into public.page_search_overrides (page_path, language, title, description, user_id)
+    values (page_path, words_language, cleaned_title, cleaned_description, (select auth.uid()))
+    on conflict on constraint page_search_overrides_one_per_language do update
+      set title = excluded.title, description = excluded.description,
+          user_id = excluded.user_id, updated_at = now();
+  end if;
+  -- Step 5: the audit log, in the same transaction (architecture 1.8.1), only when it changed.
+  if earlier.title is distinct from cleaned_title or earlier.description is distinct from cleaned_description then
+    perform public.log_staff_action('website.page_search_set', 'page_search_overrides',
+      page_path || ':' || words_language, null, null,
+      jsonb_build_object('title', earlier.title, 'description', earlier.description),
+      jsonb_build_object('title', cleaned_title, 'description', cleaned_description));
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_set_page_search_override"("page_path" "text", "words_language" "text", "new_title" "text", "new_description" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_set_page_search_override"("page_path" "text", "words_language" "text", "new_title" "text", "new_description" "text") IS 'Writes or clears a public page''s search title and description in one language; owner and admin only; logged (SEO-META-1).';
 
 
 
@@ -26969,6 +27054,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_held_tables"() RETURNS TABLE("t
     ('list_page_lines', false, 'user_id is the admin who wrote the line under a genre or tag page''s title, not data about their account'),
     ('moderated_items', true, null),
     ('on_call_rota', true, null),
+    ('page_search_overrides', false, 'user_id is the admin who wrote a page''s search title and description, not data about their account'),
     ('profile_staff_changes', false, 'each change staff made to the member''s details reaches them as a notification naming the detail and quoting the reason, which is in their export; the record itself also holds the staff member''s user ID and the old value, which the audit log keeps too'),
     ('prompt_picks', false, 'user_id is the staff member who chose a story for Prompt picks, not data about their account; the pick itself shows on the Writers'' hub, and the writer''s story is in their own export'),
     ('removed_passages', false, 'the exact words staff removed, which may be someone else''s personal data removed to protect them; the removal itself is in story_revisions'),
@@ -26991,7 +27077,7 @@ $$;
 ALTER FUNCTION "public"."data_export_held_tables"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."data_export_held_tables"() IS 'Internal: every staff table with a user_id and whether Download my data''s "held_about_you" includes it, or why not (QA-7, LOGS-1a, LOOK-4a, S1-E11-33, S1-E11-42, NEWLOOK-3c, user stories 1.4, 1.6 and 1.9; GDPR art. 15).';
+COMMENT ON FUNCTION "public"."data_export_held_tables"() IS 'Internal: every staff table with a user_id and whether Download my data''s "held_about_you" includes it, or why not (QA-7, LOGS-1a, LOOK-4a, S1-E11-33, S1-E11-42, NEWLOOK-3c, SEO-META-1, user stories 1.4, 1.6 and 1.9; GDPR art. 15).';
 
 
 
@@ -35413,7 +35499,8 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_extra_problems"("block" "json
     AS $_$
 declare
   problems text[] := public.landing_block_extra_problems_before_hero(block, block_path)
-                     || public.landing_plan_problems(block, block_path);
+                     || public.landing_plan_problems(block, block_path)
+                     || public.landing_signature_problems(block, block_path);
   hero_link text := btrim(coalesce(block ->> 'link', ''));
   showcase_kind text := btrim(coalesce(block ->> 'showcase', ''));
   has_button boolean;
@@ -35456,7 +35543,7 @@ $_$;
 ALTER FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1).';
+COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan and signature blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b).';
 
 
 
@@ -35598,14 +35685,33 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_field_rules"() RETURNS TABLE(
     -- PLANS-1 (board A10b): the plan cards and the plans side by side.
     ('plan_cards', 'heading', 80, true), ('plan_cards', 'plans', 3000, true),
     ('plan_table', 'heading', 80, true), ('plan_table', 'columns', 400, true),
-    ('plan_table', 'rows', 8000, true), ('plan_table', 'note', 300, false);
+    ('plan_table', 'rows', 8000, true), ('plan_table', 'note', 300, false),
+    -- LANDING-FIX-1b: a hero's facts beside the title (Classes, board A10gp), one a line.
+    ('hero', 'facts', 400, false),
+    -- LANDING-FIX-1b: Write's one paragraph three ways (board A10dp).
+    ('three_ways', 'heading', 80, true), ('three_ways', 'body', 200, false),
+    ('three_ways', 'notes_label', 60, true), ('three_ways', 'notes_meta', 40, false),
+    ('three_ways', 'editor_label', 60, true), ('three_ways', 'editor_title', 120, true),
+    ('three_ways', 'published_label', 60, true), ('three_ways', 'published_title', 120, true),
+    ('three_ways', 'passage', 300, true), ('three_ways', 'highlight', 200, false),
+    ('three_ways', 'note_by', 40, false), ('three_ways', 'note', 200, false),
+    -- LANDING-FIX-1b: Read's Trending and Completed shelves (board A10ep), a heading at most.
+    ('story_shelves', 'heading', 80, false),
+    -- LANDING-FIX-1b: Together's noticeboard (board A10fp).
+    ('noticeboard', 'heading', 80, true),
+    ('noticeboard', 'forums_heading', 120, true), ('noticeboard', 'forums', 800, true),
+    ('noticeboard', 'spaces_heading', 120, true), ('noticeboard', 'spaces', 800, true),
+    ('noticeboard', 'facts', 400, false),
+    -- LANDING-FIX-1b: Classes' term on one line and the facts a head teacher asks (board A10gp).
+    ('timeline', 'heading', 80, true),
+    ('facts_table', 'heading', 80, true);
 $$;
 
 
 ALTER FUNCTION "public"."landing_block_field_rules"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA adds the product picture words, a quote''s note, try_editor and first_chapter; PLANS-1 adds Plan cards and Plan table).';
+COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA adds the product picture words, a quote''s note, try_editor and first_chapter; PLANS-1 adds Plan cards and Plan table; LANDING-FIX-1b adds the hero''s facts, three_ways, story_shelves, noticeboard, timeline and facts_table).';
 
 
 
@@ -35783,6 +35889,26 @@ ALTER FUNCTION "public"."landing_json_list"("value" "jsonb") OWNER TO "postgres"
 
 
 COMMENT ON FUNCTION "public"."landing_json_list"("value" "jsonb") IS 'A landing block''s list when it is one, otherwise []; keeps the publish checks from failing on a broken draft (S1-E11-34).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_lines_problem"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer) RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when cardinality(public.landing_plan_lines(block #>> array['ro', field_name])) not between fewest and most
+      or cardinality(public.landing_plan_lines(block #>> array['ro', field_name]))
+         <> cardinality(public.landing_plan_lines(block #>> array['en', field_name]))
+    then block_path || '.' || field_name || ':lines_wrong_number'
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."landing_lines_problem"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_lines_problem"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer) IS 'Internal: a landing block''s line-by-line field with too few or too many lines, or a different number per language (LANDING-FIX-1b).';
 
 
 
@@ -36390,6 +36516,59 @@ ALTER FUNCTION "public"."landing_search_problems"("search" "jsonb") OWNER TO "po
 
 
 COMMENT ON FUNCTION "public"."landing_search_problems"("search" "jsonb") IS 'Internal: S1-E11-38: a landing page''s search fields in each language: title up to 70 characters, description up to 200, hidden true or false.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_signature_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := '{}';
+  block_kind text := block ->> 'kind';
+  entry_counts int4range;
+  language_code text;
+  item jsonb;
+  item_number integer;
+begin
+  -- Step 1: the lists of entries of the Classes page's two blocks.
+  if block_kind in ('timeline', 'facts_table') then
+    entry_counts := case when block_kind = 'timeline' then int4range(2, 6, '[]') else int4range(2, 8, '[]') end;
+    if not (jsonb_array_length(public.landing_json_list(block #> '{ro,entries}')) <@ entry_counts)
+       or jsonb_array_length(public.landing_json_list(block #> '{ro,entries}'))
+          <> jsonb_array_length(public.landing_json_list(block #> '{en,entries}')) then
+      problems := problems || (block_path || '.entries:wrong_number');
+    end if;
+    foreach language_code in array array['ro', 'en'] loop
+      item_number := 0;
+      for item in select value from jsonb_array_elements(public.landing_json_list(block #> array[language_code, 'entries'])) loop
+        if not public.landing_entry_text_ok(item -> 'title', 80)
+           or not public.landing_entry_text_ok(item -> 'body', 300) then
+          problems := problems || (block_path || '.' || language_code || '.entries.' || item_number || ':empty');
+        end if;
+        item_number := item_number + 1;
+      end loop;
+    end loop;
+  -- Step 2: the noticeboard's pinned threads and spaces, and its facts.
+  elsif block_kind = 'noticeboard' then
+    problems := problems
+      || public.landing_lines_problem(block, block_path, 'forums', 1, 6)
+      || public.landing_lines_problem(block, block_path, 'spaces', 1, 6)
+      || public.landing_lines_problem(block, block_path, 'facts', 0, 4);
+  -- Step 3: a hero's facts beside the title.
+  elsif block_kind = 'hero' then
+    problems := problems || public.landing_lines_problem(block, block_path, 'facts', 0, 4);
+  end if;
+  -- A fine field gives null, which array_remove takes out.
+  return array_remove(problems, null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."landing_signature_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_signature_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the problems of LANDING-FIX-1b''s blocks beyond their text fields: the timeline''s and facts table''s entries, the noticeboard''s lines and a hero''s facts.';
 
 
 
@@ -38212,6 +38391,27 @@ ALTER FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", 
 
 
 COMMENT ON FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[]) IS 'Internal: the stories in a list this reader may see, after the filters; a search also takes the stories found by meaning (S1-E5-01, GAPS-6, COUNTRY-1, SEARCH-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."llms_landing_slugs"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(pages.slug order by pages.slug), '[]'::jsonb)
+  from public.landing_pages as pages
+  cross join lateral public.landing_page_live_version(pages.id) as live
+  -- The sitemap's step 3: live, not archived, not hidden from search engines by staff.
+  where pages.archived_at is null
+    and live.id is not null
+    and (live.content -> 'search' -> 'hidden') is distinct from 'true'::jsonb;
+$$;
+
+
+ALTER FUNCTION "public"."llms_landing_slugs"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."llms_landing_slugs"() IS 'The landing pages /llms.txt lists: live, not archived, not hidden from search (GEO-1).';
 
 
 
@@ -44944,6 +45144,52 @@ COMMENT ON FUNCTION "public"."page_language"() IS 'Internal: the two-letter lang
 
 
 
+CREATE OR REPLACE FUNCTION "public"."page_search_address_problem"("page_path" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select case
+    -- The one form both the server and the app look up: lower case, a leading slash, no
+    -- trailing slash, no spaces, query or fragment.
+    when page_path is null or page_path <> lower(page_path) or page_path !~ '^/[^\s?#]+$'
+      or page_path ~ '/$' then 'not_normalised'
+    -- The fixed pages with automatic words and no editor of their own.
+    when page_path in ('/discover', '/forums', '/contact', '/help', '/sign-up', '/sign-in') then null
+    -- Every genre, tag and category page, and every legal document.
+    when page_path ~ '^/discover/(c|t|g)/[^/]+$' then null
+    when page_path ~ '^/legal/[a-z0-9-]+$' then null
+    else 'has_editor'
+  end;
+$_$;
+
+
+ALTER FUNCTION "public"."page_search_address_problem"("page_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."page_search_address_problem"("page_path" "text") IS 'Null when staff may write search words for this address, else why not (SEO-META-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."page_search_override"("page_path" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'language', overrides.language,
+      'title', overrides.title,
+      'description', overrides.description) order by overrides.language), '[]'::jsonb)
+  from public.page_search_overrides as overrides
+  where overrides.page_path = lower(page_search_override.page_path);
+$$;
+
+
+ALTER FUNCTION "public"."page_search_override"("page_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."page_search_override"("page_path" "text") IS 'The search title and description staff wrote for one public address, per language (SEO-META-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."paired_cards"("source_story_id" "uuid", "left_out" "uuid"[]) RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -46790,6 +47036,26 @@ ALTER FUNCTION "public"."public_notice_payload_is_signed"("payload" "text", "sig
 
 
 COMMENT ON FUNCTION "public"."public_notice_payload_is_signed"("payload" "text", "signature" "text") IS 'Internal: checks a public notice''s signature against the Vault secret public_notice_secret (S1-E10-02).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."public_page_search_overrides"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'path', overrides.page_path,
+      'language', overrides.language,
+      'title', overrides.title) order by overrides.page_path, overrides.language), '[]'::jsonb)
+  from public.page_search_overrides as overrides
+  where overrides.title is not null;
+$$;
+
+
+ALTER FUNCTION "public"."public_page_search_overrides"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."public_page_search_overrides"() IS 'Every search title staff wrote, by address and language, for the app''s <title> (SEO-META-1).';
 
 
 
@@ -60361,6 +60627,32 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
     union all
     -- Step 11 (GUIDES-3): the writing guides, with the Guides home, their areas and their authors.
     select listed.path, listed.changed_on from public.sitemap_guide_entries() as listed
+    union all
+    -- Step 12 (SEO-FIX-5): each tag page with at least tag_page_story_minimum() listed stories,
+    -- under the tag as first written, so a new tag joins by itself once enough stories use it.
+    select '/discover/t/' || public.url_path_segment(tags.name), public.romania_today()
+    from public.tags
+    where tags.status = 'approved'
+      and (select count(*) from public.story_tags
+           where story_tags.tag_id = tags.id and public.story_is_searchable(story_tags.story_id))
+          >= public.tag_page_story_minimum()
+    union all
+    -- Step 13 (SEO-FIX-5): each legal document with a live version (terms, privacy notice,
+    -- community guidelines and the rest), at /legal/<document>, dated by its newest version.
+    select '/legal/' || documents.slug, max(versions.published_at)::date
+    from public.legal_documents as documents
+    join public.legal_document_versions as versions
+      on versions.document_id = documents.id and versions.published_at <= now()
+    group by documents.slug
+    union all
+    -- Step 14 (SEO-FIX-6): each genre page for every age with at least tag_page_story_minimum()
+    -- listed stories, so a genre staff add later joins by itself once enough stories use it.
+    select '/discover/g/' || genres.slug, public.romania_today()
+    from public.genres
+    where genres.minimum_rating = 'all_ages'
+      and (select count(*) from public.stories
+           where stories.genre_slugs @> array[genres.slug] and public.story_is_searchable(stories.id))
+          >= public.tag_page_story_minimum()
   );
 $$;
 
@@ -65041,6 +65333,85 @@ COMMENT ON FUNCTION "public"."story_list_row_extras"("list_kind" "text", "target
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  found_category_id uuid;
+  found_category_slug text;
+  found_tag_id uuid;
+  found_tag_name text;
+  found_genre_slug text;
+  found_genre_name text;
+  listed_ids uuid[];
+begin
+  -- Step 1: find the list; anything else has no head.
+  if list_kind = 'category' then
+    select categories.id, categories.slug into found_category_id, found_category_slug
+    from public.categories where categories.slug = list_key;
+    if found_category_id is null then return null; end if;
+    select coalesce(array_agg(stories.id), '{}') into listed_ids
+    from public.stories
+    where stories.category_id = found_category_id and public.story_is_searchable(stories.id);
+  elsif list_kind = 'tag' then
+    select tags.id, tags.name into found_tag_id, found_tag_name
+    from public.tags
+    -- Only an approved tag: a waiting one is seen by its writer alone, a rejected one by nobody
+    -- (CMS-1e).
+    where tags.normalised_name = public.normalise_tag(list_key) and tags.status = 'approved';
+    if found_tag_id is null then return null; end if;
+    select coalesce(array_agg(story_tags.story_id), '{}') into listed_ids
+    from public.story_tags
+    where story_tags.tag_id = found_tag_id and public.story_is_searchable(story_tags.story_id);
+  elsif list_kind = 'genre' then
+    -- SEO-FIX-6: a genre for every age only. An 18+ genre (Erotica) gets no page of its own for
+    -- search engines: visitors and under-18s can't open it, so it would be an empty page.
+    select genres.slug, genres.name_ro into found_genre_slug, found_genre_name
+    from public.genres
+    where genres.slug = list_key and genres.minimum_rating = 'all_ages';
+    if found_genre_slug is null then return null; end if;
+    -- The GIN index on genre_slugs finds the stories (S1-E3-01).
+    select coalesce(array_agg(stories.id), '{}') into listed_ids
+    from public.stories
+    where stories.genre_slugs @> array[found_genre_slug] and public.story_is_searchable(stories.id);
+  else
+    return null;
+  end if;
+  -- Step 2: the count, whether the page may be listed and the newest stories.
+  return jsonb_build_object(
+    'kind', list_kind,
+    'key', coalesce(found_category_slug, found_tag_name, found_genre_slug),
+    'name', coalesce(found_tag_name, found_genre_name),
+    'story_count', cardinality(listed_ids),
+    -- The line staff wrote under the page's title (BOOKS-A06, BOOKS-A09), in Romanian, the
+    -- language the app opens in, or English; null when there is none.
+    'line', public.list_page_line(list_kind, list_key, 'ro') ->> 'line',
+    'is_listed', case when list_kind = 'category' then cardinality(listed_ids) >= 1
+                      else cardinality(listed_ids) >= public.tag_page_story_minimum() end,
+    'stories', coalesce((
+      select jsonb_agg(jsonb_build_object('title', newest.title, 'slug', newest.slug)
+                       order by newest.first_published_at desc)
+      from (
+        select stories.title, stories.slug, stories.first_published_at
+        from public.stories
+        where stories.id = any (listed_ids)
+        order by stories.first_published_at desc nulls last
+        limit 12
+      ) as newest
+    ), '[]'::jsonb)
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") IS 'Search words for a category, tag or genre page: name, listed count, is_listed, newest 12 listed stories (SEO-FIX-5).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_listing_allows"("target" "public"."stories", "list_kind" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -67378,6 +67749,21 @@ COMMENT ON FUNCTION "public"."tag_name_problems"("target_tag_id" "uuid", "names"
 
 
 
+CREATE OR REPLACE FUNCTION "public"."tag_page_story_minimum"() RETURNS integer
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select 5;
+$$;
+
+
+ALTER FUNCTION "public"."tag_page_story_minimum"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."tag_page_story_minimum"() IS 'Fewest searchable stories before a tag page is listed for search engines (SEO-FIX-5).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."take_book_details"("item_kind" "text", "item_id" "uuid", "new_home_id" "uuid") RETURNS "jsonb"
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -69017,6 +69403,31 @@ ALTER FUNCTION "public"."update_story_plan"("story_slug" "text", "changes" "json
 
 
 COMMENT ON FUNCTION "public"."update_story_plan"("story_slug" "text", "changes" "jsonb") IS 'Changes the plan''s own fields of one of the caller''s stories: logline, series, target and what it counts, kind of poems, added areas, writing status, publishing route and linked project (S1-E17-03, S1-E17-04, NEWLOOK-8a-2).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."url_path_segment"("segment" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select coalesce(string_agg(
+    case
+      -- Characters encodeURIComponent() leaves as they are stay one character.
+      when characters.letter ~ '^[A-Za-z0-9_.!~*''()-]$' then characters.letter
+      -- Every other character becomes %XX for each byte of its UTF-8 form.
+      else upper(regexp_replace(encode(convert_to(characters.letter, 'UTF8'), 'hex'),
+                                '(..)', '%\1', 'g'))
+    end, '' order by characters.position), '')
+  from regexp_split_to_table(coalesce(segment, ''), '') with ordinality
+    as characters (letter, position)
+  where characters.letter <> '';
+$_$;
+
+
+ALTER FUNCTION "public"."url_path_segment"("segment" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."url_path_segment"("segment" "text") IS 'One address part percent-encoded like encodeURIComponent(), for sitemap tag addresses (SEO-FIX-5).';
 
 
 
@@ -74173,6 +74584,29 @@ Who in the founding team is on call for removal orders, shift by shift; shifts n
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."page_search_overrides" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "page_path" "text" NOT NULL,
+    "language" "text" NOT NULL,
+    "title" "text",
+    "description" "text",
+    "user_id" "uuid" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "page_search_overrides_address" CHECK (("public"."page_search_address_problem"("page_path") IS NULL)),
+    CONSTRAINT "page_search_overrides_description_length" CHECK ((("char_length"("description") >= 1) AND ("char_length"("description") <= 200))),
+    CONSTRAINT "page_search_overrides_something" CHECK (("num_nonnulls"("title", "description") > 0)),
+    CONSTRAINT "page_search_overrides_title_length" CHECK ((("char_length"("title") >= 1) AND ("char_length"("title") <= 70)))
+);
+
+
+ALTER TABLE "public"."page_search_overrides" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."page_search_overrides" IS 'kind: staff; the search title and description an admin wrote for a public page without its own editor, per language (SEO-META-1).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."paragraph_shares" (
     "chapter_id" "uuid" NOT NULL,
     "paragraph_key" "text" NOT NULL,
@@ -77006,6 +77440,16 @@ ALTER TABLE ONLY "public"."on_call_rota"
 
 
 
+ALTER TABLE ONLY "public"."page_search_overrides"
+    ADD CONSTRAINT "page_search_overrides_one_per_language" UNIQUE ("page_path", "language");
+
+
+
+ALTER TABLE ONLY "public"."page_search_overrides"
+    ADD CONSTRAINT "page_search_overrides_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."paragraph_shares"
     ADD CONSTRAINT "paragraph_shares_pkey" PRIMARY KEY ("chapter_id", "paragraph_key", "shared_on");
 
@@ -78657,6 +79101,14 @@ CREATE INDEX "on_call_alerts_created_at_idx" ON "public"."on_call_alerts" USING 
 
 
 
+CREATE INDEX "page_search_overrides_language_idx" ON "public"."page_search_overrides" USING "btree" ("language");
+
+
+
+CREATE INDEX "page_search_overrides_user_id_idx" ON "public"."page_search_overrides" USING "btree" ("user_id");
+
+
+
 CREATE UNIQUE INDEX "parental_consents_one_live" ON "public"."parental_consents" USING "btree" ("user_id") WHERE ("status" = ANY (ARRAY['waiting'::"text", 'agreed'::"text"]));
 
 
@@ -80134,6 +80586,10 @@ CREATE OR REPLACE TRIGGER "on_call_rota_refuse_user_id_change" BEFORE UPDATE ON 
 
 
 CREATE OR REPLACE TRIGGER "on_call_rota_set_updated_at" BEFORE UPDATE ON "public"."on_call_rota" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "page_search_overrides_set_updated_at" BEFORE UPDATE ON "public"."page_search_overrides" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -82159,6 +82615,16 @@ ALTER TABLE ONLY "public"."on_call_rota"
 
 ALTER TABLE ONLY "public"."on_call_rota"
     ADD CONSTRAINT "on_call_rota_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."page_search_overrides"
+    ADD CONSTRAINT "page_search_overrides_language_fkey" FOREIGN KEY ("language") REFERENCES "public"."languages"("code");
+
+
+
+ALTER TABLE ONLY "public"."page_search_overrides"
+    ADD CONSTRAINT "page_search_overrides_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
 
 
 
@@ -84540,6 +85006,17 @@ CREATE POLICY "on_call_rota_select_staff" ON "public"."on_call_rota" FOR SELECT 
 
 
 
+ALTER TABLE "public"."page_search_overrides" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "page_search_overrides_select_website_staff" ON "public"."page_search_overrides" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('website_cms'::"text", 'act'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "page_search_overrides_select_website_staff" ON "public"."page_search_overrides" IS 'Allows owner and admin to read the pages'' search words; changes go only through admin_* functions (SEO-META-1).';
+
+
+
 ALTER TABLE "public"."paragraph_shares" ENABLE ROW LEVEL SECURITY;
 
 
@@ -86580,6 +87057,11 @@ GRANT ALL ON FUNCTION "public"."admin_order_timeline"("target_case_id" "uuid") T
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_page_search_overrides"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_page_search_overrides"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_passage_case"("case_reference" "text") FROM PUBLIC;
 
 
@@ -87093,6 +87575,11 @@ GRANT ALL ON FUNCTION "public"."admin_set_member_detail"("target_user_id" "uuid"
 
 REVOKE ALL ON FUNCTION "public"."admin_set_on_call_shift"("on_call_user_id" "uuid", "shift_starts_at" timestamp with time zone, "shift_ends_at" timestamp with time zone, "reason_given" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_set_on_call_shift"("on_call_user_id" "uuid", "shift_starts_at" timestamp with time zone, "shift_ends_at" timestamp with time zone, "reason_given" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_set_page_search_override"("page_path" "text", "words_language" "text", "new_title" "text", "new_description" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_page_search_override"("page_path" "text", "words_language" "text", "new_title" "text", "new_description" "text") TO "authenticated";
 
 
 
@@ -90119,6 +90606,10 @@ GRANT ALL ON FUNCTION "public"."landing_json_list"("value" "jsonb") TO "authenti
 
 
 
+REVOKE ALL ON FUNCTION "public"."landing_lines_problem"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."landing_link_card"("page_slug" "text", "wanted_language" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."landing_link_card"("page_slug" "text", "wanted_language" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."landing_link_card"("page_slug" "text", "wanted_language" "text") TO "authenticated";
@@ -90193,6 +90684,10 @@ REVOKE ALL ON FUNCTION "public"."landing_reminder_json"("target_page_id" "uuid",
 
 
 REVOKE ALL ON FUNCTION "public"."landing_search_problems"("search" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_signature_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
 
 
 
@@ -90467,6 +90962,12 @@ REVOKE ALL ON FUNCTION "public"."list_page_target"("list_kind" "text", "list_key
 
 
 REVOKE ALL ON FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."llms_landing_slugs"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."llms_landing_slugs"() TO "anon";
+GRANT ALL ON FUNCTION "public"."llms_landing_slugs"() TO "authenticated";
 
 
 
@@ -91433,6 +91934,16 @@ REVOKE ALL ON FUNCTION "public"."page_language"() FROM PUBLIC;
 
 
 
+GRANT ALL ON FUNCTION "public"."page_search_address_problem"("page_path" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."page_search_override"("page_path" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."page_search_override"("page_path" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."page_search_override"("page_path" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."paired_cards"("source_story_id" "uuid", "left_out" "uuid"[]) FROM PUBLIC;
 
 
@@ -91719,6 +92230,12 @@ GRANT ALL ON FUNCTION "public"."public_forum_highlights"("wanted_language" "text
 
 
 REVOKE ALL ON FUNCTION "public"."public_notice_payload_is_signed"("payload" "text", "signature" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."public_page_search_overrides"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."public_page_search_overrides"() TO "anon";
+GRANT ALL ON FUNCTION "public"."public_page_search_overrides"() TO "authenticated";
 
 
 
@@ -94097,6 +94614,12 @@ REVOKE ALL ON FUNCTION "public"."story_list_row_extras"("list_kind" "text", "tar
 
 
 
+REVOKE ALL ON FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."story_listing_allows"("target" "public"."stories", "list_kind" "text") FROM PUBLIC;
 
 
@@ -95413,6 +95936,11 @@ GRANT SELECT ON TABLE "public"."on_call_alerts" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."on_call_rota" TO "service_role";
 GRANT SELECT ON TABLE "public"."on_call_rota" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."page_search_overrides" TO "service_role";
+GRANT SELECT ON TABLE "public"."page_search_overrides" TO "authenticated";
 
 
 

@@ -11,6 +11,7 @@
  * with (see functions/s/[[path]].ts). Without them the page goes out with its words but without the card.
  */
 import { handleJoinPage, joinHeadHostFor } from '../server/join-head';
+import { withPageSearchOverride } from '../server/page-search-override';
 import { withSecurityHeaders } from '../server/security-headers';
 
 /** What Cloudflare passes to a Pages Function; only these parts are used. */
@@ -38,7 +39,14 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
   // The app's index.html, the page every address of the single-page app starts from.
   const fetchIndexHtml = () =>
     context.env.ASSETS.fetch(new Request(new URL('/', context.request.url)));
-  const answer = await handleJoinPage(context.request, joinHeadHostFor(settings, fetchIndexHtml));
+  // SEO-META-1: staff's own search words over the automatic ones. The page's words are English
+  // (Robert, 12 Dec 2026: previews are in English), so staff's English words are the ones used.
+  const answer = await withPageSearchOverride(
+    context.request,
+    settings,
+    handleJoinPage(context.request, joinHeadHostFor(settings, fetchIndexHtml)),
+    'en',
+  );
   // The security headers (QA-1c): Cloudflare's _headers file doesn't reach a function's answer.
   return withSecurityHeaders(answer, context.env.VITE_SUPABASE_URL ?? '');
 };

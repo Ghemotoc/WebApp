@@ -14,10 +14,12 @@
  * words staff write for today's rules (board A10: "Free. From 13 with the age check…"). The live
  * count reads again every minute, is rounded to one decimal ("21.6M") and names how many writers
  * wrote this month ("3,412 writers · updated every minute"); the writer line hides under five.
- * Who shows it: LandingPageView. What it calls: LandingJoinButton, useLandingWordsThisMonth,
- * useLandingWritersThisMonth, LandingPicture and LandingShowcase.
+ * LANDING-FIX-1b: each landing page has its own hero look (lib/heroLook.ts, HeroLooks.tsx): the
+ * Write editor on pink, the Read paper on sky, the Together conversation on yellow and the
+ * Classes laptop on Isabelline. Any other page keeps this open hero. The words side is HeroText.
+ * Who shows it: LandingPageView. What it calls: HeroText, the looks in HeroLooks.tsx,
+ * useLandingWordsThisMonth, useLandingWritersThisMonth and LandingShowcase.
  */
-import { buttonClassName } from '@/components/ui/buttonStyles';
 import type {
   LandingBlock,
   LandingContent,
@@ -28,13 +30,11 @@ import type {
 import type { LandingExtras } from '../api/landingPages';
 import { useLandingWordsThisMonth } from '../hooks/useLandingWordsThisMonth';
 import { useLandingWritersThisMonth } from '../hooks/useLandingWritersThisMonth';
-import { wordsOf } from '../lib/blocks';
-import { landingBlockAnchor } from '../lib/anchors';
-import { isAccentOwnSentence } from '../lib/heroTitle';
+import { heroLookOf } from '../lib/heroLook';
 import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 
-import { LandingJoinButton } from './LandingJoinButton';
-import { LandingPicture } from './LandingPicture';
+import { EditorHero, ReaderHero, TintedHero } from './HeroLooks';
+import { HeroText } from './HeroText';
 import { LandingShowcase } from './showcase/LandingShowcase';
 
 /** What the hero needs. */
@@ -46,6 +46,8 @@ interface LandingHeroProps {
   hasEnded: boolean;
   extras: LandingExtras;
   isPreview: boolean;
+  /** The block the hero draws inside itself (lib/heroLook.ts heroPartnerOf), if any. */
+  partner: LandingBlock | undefined;
 }
 
 /**
@@ -59,25 +61,6 @@ const themeBoxes: Record<LandingTheme, string> = {
   sage: 'rounded-card border border-(--pill-sage-border) bg-(--pill-sage-bg) p-6 sm:p-12',
   sky: 'rounded-card border border-(--pill-sky-border) bg-(--pill-sky-bg) p-6 sm:p-12',
 };
-
-/**
- * "How it works": a quiet button-shaped link to the page's first Steps block, when it has one.
- *
- * @returns the link, or null
- */
-function HowItWorks({ content }: Pick<LandingHeroProps, 'content'>) {
-  const { t } = useLandingPageTranslation();
-  const steps = content.blocks.find((block) => block.kind === 'steps');
-  if (steps === undefined) return null;
-  return (
-    <a
-      href={`#${landingBlockAnchor(steps)}`}
-      className={buttonClassName({ variant: 'secondary', size: 'hero' })}
-    >
-      {t('hero.howItWorks')}
-    </a>
-  );
-}
 
 /**
  * The writers line under the live count: "3,412 writers · updated every minute" (board A10).
@@ -131,17 +114,6 @@ function LiveCount({ hero, language, isPreview }: LandingHeroProps) {
 }
 
 /**
- * The note under the buttons, in the meta type (board A10), when staff wrote one.
- *
- * @returns the note, or null
- */
-function HeroNote({ hero, language }: Pick<LandingHeroProps, 'hero' | 'language'>) {
-  const note = hero === undefined ? '' : wordsOf(hero, language, 'note');
-  if (note === '') return null;
-  return <p className="m-0 mt-2 type-meta text-ink-muted">{note}</p>;
-}
-
-/**
  * The title's size from 1024 px: a hero with a product picture takes the inner landing page's
  * size (type-display-2), so the long title and the picture share the row (LANDING-CTA).
  *
@@ -169,51 +141,31 @@ function HeroAside(props: LandingHeroProps) {
 }
 
 /**
- * Renders the hero: the open hero for plum, a tinted box for the other themes.
+ * The open hero of board A10 (contests, campaigns and any page without a look of its own): the
+ * words, and beside them the product picture and the live count.
  *
  * @returns the header
  */
-export function LandingHero(props: LandingHeroProps) {
-  const { hero, language, extras, isPreview } = props;
-  const kicker = hero === undefined ? '' : wordsOf(hero, language, 'kicker');
-  const title = hero === undefined ? '' : wordsOf(hero, language, 'title');
-  const accent = hero === undefined ? '' : wordsOf(hero, language, 'title_accent');
-  const intro = hero === undefined ? '' : wordsOf(hero, language, 'intro');
-  const titleSize = titleSizeOf(hero);
+function OpenHero(props: LandingHeroProps) {
   return (
     <header
       className={`grid gap-10 lg:grid-cols-[minmax(0,600px)_minmax(0,1fr)] lg:items-center lg:gap-16 ${themeBoxes[props.theme]}`}
     >
-      <div className="flex min-w-0 flex-col gap-6">
-        {kicker !== '' && <p className="eyebrow m-0">{kicker}</p>}
-        <h1 className={`m-0 type-title break-words text-ink-heading ${titleSize}`}>
-          {title}
-          {/* The title's end in raspberry: its own line when it is a sentence of its own
-              (LANDING-FIX-1a, finding F7), else on the same line, as the older boards draw it.
-              The space keeps the two apart for screen readers either way. */}
-          {accent !== '' && (
-            <span className={isAccentOwnSentence(title) ? 'block text-link' : 'text-link'}>
-              {' '}
-              {accent}
-            </span>
-          )}
-        </h1>
-        {intro !== '' && <p className="m-0 max-w-[500px] type-lead text-ink">{intro}</p>}
-        <div className="flex flex-wrap items-center gap-4">
-          <LandingJoinButton hero={hero} language={language} hasEnded={props.hasEnded} />
-          <HowItWorks content={props.content} />
-        </div>
-        <HeroNote hero={hero} language={language} />
-        {hero !== undefined && (
-          <LandingPicture
-            block={hero}
-            language={language}
-            pictures={extras.pictures}
-            isPreview={isPreview}
-          />
-        )}
-      </div>
+      <HeroText {...props} titleSize={titleSizeOf(props.hero)} />
       <HeroAside {...props} />
     </header>
   );
+}
+
+/**
+ * Renders the hero in its page's look (LANDING-FIX-1b), or the open hero.
+ *
+ * @returns the header
+ */
+export function LandingHero(props: LandingHeroProps) {
+  const look = heroLookOf(props.hero);
+  if (look === 'editor') return <EditorHero {...props} />;
+  if (look === 'reader') return <ReaderHero {...props} />;
+  if (look === 'forum' || look === 'class_space') return <TintedHero {...props} look={look} />;
+  return <OpenHero {...props} />;
 }

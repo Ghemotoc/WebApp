@@ -82,7 +82,6 @@
     "reads_other": "{{formatted}} reads"
   },
   "seeAll": {
-    "documentTitle": "{{title}} · {{productName}}",
     "eyebrow": "See all",
     "breadcrumb": "Where you are",
     "discover": "Read",

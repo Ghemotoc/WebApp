@@ -28,6 +28,7 @@
  * with Staff › Website › Search and sharing, S1-E11-39).
  * Never logged: the request, the visitor or any page text (CLAUDE.md rule 12).
  */
+import { fitSearchTitle } from '../src/lib/searchTitle';
 import {
   escapeHtml,
   injectIntoHead,
@@ -371,7 +372,9 @@ export async function handleLandingLink(
   });
   // Step 5: the page's language and the hero's words as real text in the first HTML (SEO-FIX-1).
   const withLanguage = html.replace(/<html lang="[^"]*">/, `<html lang="${language}">`);
-  const withTags = injectIntoHead(withLanguage, preview.title, tags);
+  // SEO-FIX-4: the site's name after the title when it fits in 60 characters (src/lib/searchTitle.ts).
+  const searchTitle = fitSearchTitle(preview.title, [], siteNameOf(html));
+  const withTags = injectIntoHead(withLanguage, searchTitle, tags);
   const withWords = injectIntoRoot(withTags, landingVisibleHtml(preview));
   return new Response(withWords, { status: page.status, headers });
 }

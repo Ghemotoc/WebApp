@@ -26,7 +26,12 @@
     "plan_cards": "Plan cards",
     "plan_table": "Plan table",
     "try_editor": "Try the editor",
-    "first_chapter": "Read a first chapter"
+    "first_chapter": "Read a first chapter",
+    "three_ways": "From notes to chapter",
+    "story_shelves": "Story shelves",
+    "noticeboard": "Noticeboard",
+    "timeline": "Timeline",
+    "facts_table": "Facts table"
   },
   "languages": {
     "ro": "Română",
@@ -160,7 +165,21 @@
       "showcase_title": "Picture: title",
       "showcase_text": "Picture: main text (an empty line between paragraphs; > at the start highlights one)",
       "showcase_lines": "Picture: people’s lines (one a line, name: words; > at the start for the writer)",
-      "showcase_meta": "Picture: last line"
+      "showcase_meta": "Picture: last line",
+      "facts": "Facts",
+      "notes_label": "Notes app label",
+      "notes_meta": "Notes app time",
+      "editor_label": "Editor label",
+      "editor_title": "Editor chapter title",
+      "published_label": "Published label",
+      "published_title": "Published title line",
+      "passage": "Paragraph",
+      "highlight": "Highlighted words",
+      "note_by": "Note by (@username)",
+      "forums_heading": "Forums line",
+      "forums": "Forum threads",
+      "spaces_heading": "Spaces line",
+      "spaces": "Spaces"
     },
     "problems": {
       "empty": "fill this in",
@@ -195,11 +214,12 @@
       "one_remind_me": "a page can have one Remind me block",
       "remind_me_needs_dates": "a Remind me block needs a Key dates block on the page",
       "picture_empty": "Add a picture.",
-      "wrong_number": "the number of cards or steps is outside the limits, or differs between languages",
+      "wrong_number": "the number of cards, steps or rows is outside the limits, or differs between languages",
       "bad_format": "the lines don’t follow the format in the hint",
       "plans_unequal": "both languages need the same number of cards",
       "rows_unequal": "both languages need the same plans and the same rows, in the same order",
-      "showcase_unknown": "Pick one of the four pictures, or none."
+      "showcase_unknown": "Pick one of the four pictures, or none.",
+      "lines_wrong_number": "the number of lines is outside the limits in the hint, or differs between languages"
     },
     "failures": {
       "take_down_before_show_from": "The take-down date must come after the “show from” date.",
@@ -259,6 +279,18 @@
         "add": "Add a step",
         "remove": "Remove step {{number}}",
         "howMany": "Add between {{fewest}} and {{most}} steps, the same in both languages."
+      },
+      "timeline": {
+        "legend": "Step {{number}}, {{language}}",
+        "add": "Add a step",
+        "remove": "Remove step {{number}}",
+        "howMany": "Add between {{fewest}} and {{most}} steps, the same in both languages. Write the title as “Tag · Name”."
+      },
+      "facts_table": {
+        "legend": "Row {{number}}, {{language}}",
+        "add": "Add a row",
+        "remove": "Remove row {{number}}",
+        "howMany": "Add between {{fewest}} and {{most}} rows, the same in both languages."
       }
     },
     "copyBlock": "Copy {{name}}",
@@ -275,7 +307,10 @@
     "fieldHints": {
       "plans": "Start each card with “## Name | State | Opening line” (the opening line is optional), then one line per item. 2 to 4 cards; the last one stands out.",
       "columns": "One line per plan: “Name | State”. 2 to 4 plans.",
-      "rows": "“# Group” starts a group. Every other line is “Feature | Benefit | one value per plan | tip (optional)”. ✓ draws a tick, ✗ a grey cross; anything else shows as words."
+      "rows": "“# Group” starts a group. Every other line is “Feature | Benefit | one value per plan | tip (optional)”. ✓ draws a tick, ✗ a grey cross; anything else shows as words.",
+      "forums": "One thread a line: “Title | where it is”. 1 to 6 lines, the same number in both languages.",
+      "spaces": "One space a line: “Name | what it is”. 1 to 6 lines, the same number in both languages.",
+      "facts": "One fact a line: “Bold start | the rest”. Up to 4 lines, the same number in both languages."
     },
     "showcase": {
       "none": "No picture",
@@ -344,7 +379,12 @@
     "plan_cards": "Two to four plans side by side, each with its state and a list. The last card stands out.",
     "plan_table": "Plans side by side: one row per feature, one column per plan, in groups.",
     "try_editor": "The small editor visitors can type in before joining. Nothing is saved.",
-    "first_chapter": "A first chapter picked at random from the classics, with “Another one”."
+    "first_chapter": "A first chapter picked at random from the classics, with “Another one”.",
+    "three_ways": "One paragraph shown three ways: in a notes app, in the editor and published with a reader’s note.",
+    "story_shelves": "The Trending and Completed shelves, with real stories.",
+    "noticeboard": "Forum threads and spaces pinned side by side, then a few facts.",
+    "timeline": "Two to six steps in a row, each with a short tag, a name and a line.",
+    "facts_table": "Two to eight questions and short answers in a table."
   },
   "adminPage": {
     "documentTitle": "Page builder",
@@ -506,6 +546,15 @@
     "another": "Another one",
     "loading": "Finding a first chapter…",
     "none": "No first chapter to show right now. Try again later.",
-    "readLabel": "{{label}}: {{title}}"
+    "readLabel": "{{label}}: {{title}}",
+    "night": "Night"
+  },
+  "threeWays": {
+    "tools": "B  I  H  “  •",
+    "saved": "Saved"
+  },
+  "noticeboard": {
+    "thread": "Thread",
+    "space": "Space"
   }
 }

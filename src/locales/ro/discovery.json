@@ -82,7 +82,6 @@
     "reads_other": "{{formatted}} de citiri"
   },
   "seeAll": {
-    "documentTitle": "{{title}} · {{productName}}",
     "eyebrow": "Vezi tot",
     "breadcrumb": "Unde ești",
     "discover": "Citește",

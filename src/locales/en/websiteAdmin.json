@@ -5,6 +5,7 @@
   "auditLink": "See every website change in the audit log",
   "loading": "Loading…",
   "counter": "{{used}} of {{limit}} characters",
+  "counterAim": "{{used}} characters, best {{shortest}} to {{longest}}",
   "markdownHint": "Use **bold**, *italics*, ## headings, lists and [links](/help). Links to our own pages start with /.",
   "edit": "Edit",
   "editLabel": "Edit {{name}}",
@@ -397,6 +398,48 @@
     },
     "failures": {
       "not_allowed": "Only staff with the website area can see this.",
+      "unreachable": "Couldn’t reach the database. Try again."
+    }
+  },
+  "pageSearch": {
+    "heading": "Page titles and descriptions",
+    "intro": "The title and description search results show for pages with no editor of their own. Leave a field empty to keep the automatic words. Write {{placeholder}} for the site's name.",
+    "listLabel": "Pages",
+    "pages": {
+      "discover": "Read",
+      "forums": "Together",
+      "help": "Help centre",
+      "contact": "Contact us",
+      "signUp": "Join",
+      "signIn": "Log in",
+      "terms": "Terms",
+      "privacy": "Privacy notice",
+      "guidelines": "Community guidelines"
+    },
+    "automatic": "Automatic words",
+    "ownWords": "Own words: {{languages}}",
+    "titleLabel": "Meta title",
+    "titleHint": "Exactly as search results show it.",
+    "descriptionLabel": "Meta description",
+    "descriptionHint": "The line under the title in search results and share cards.",
+    "prefilled": "Filled in with the words the page shows today. Save stores only what you change.",
+    "save": "Save {{language}}",
+    "saved": "Saved. Search engines see it the next time they visit the page.",
+    "addLabel": "Add a page",
+    "addHint": "A genre, tag, category or legal page's link, for example /discover/g/fantasy.",
+    "add": "Add",
+    "addProblems": {
+      "empty": "Type the page's link.",
+      "not_open": "This page has its own Search and sharing box, or takes no words here. Genre, tag, category and legal pages work.",
+      "listed": "This page is already in the list."
+    },
+    "failures": {
+      "not_allowed": "Only the owner and admins can change these.",
+      "not_normalised": "That link isn't in a form the site can find.",
+      "has_editor": "This page has its own Search and sharing box.",
+      "no_language": "That language isn't on the site.",
+      "title_too_long": "The title is longer than 70 characters.",
+      "description_too_long": "The description is longer than 200 characters.",
       "unreachable": "Couldn’t reach the database. Try again."
     }
   },

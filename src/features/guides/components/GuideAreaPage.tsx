@@ -11,9 +11,9 @@
  * opens the guide at its full address.
  * Who shows it: GuidesRoutes (the router's "guides/*"). What it calls: useGuides, GuidesBreadcrumb.
  */
-import { useTranslation } from 'react-i18next';
 import { Navigate } from 'react-router';
 
+import { SearchTitle } from '@/components/ui/SearchTitle';
 import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { WebsiteLink } from '@/features/website/components/WebsiteLink';
@@ -129,15 +129,13 @@ function AreaContent(props: {
   guides: GuideEntry[];
   otherAreas: OtherArea[];
 }) {
-  const { t: tCommon } = useTranslation();
   const { t } = useGuidesTranslation();
   const { area, guides } = props;
   const title = withBrand(area.content.title);
   return (
     <>
-      <title>
-        {tCommon('shell.pageTitle', { title: area.content.search?.title.trim() || title })}
-      </title>
+      {/* SEO-FIX-4: the search title with "Writing guides" and the site's name where they fit. */}
+      <SearchTitle title={area.content.search?.title.trim() || title} kind="guide_area" />
       <div className="flex min-w-0 flex-col gap-10">
         <header {...languageAttributes(area.languageCode)} className="flex flex-col gap-3">
           <GuidesBreadcrumb steps={[{ label: title }]} isFromHub />

@@ -40,10 +40,10 @@ function isFieldShown(block: LandingBlock, field: string): boolean {
 }
 
 /**
- * The Plans page's line-by-line fields (PLANS-1): each gets a hint with its format and a taller
+ * The line-by-line fields (Plans page, PLANS-1; noticeboard and facts lines, LANDING-FIX-1b): each gets a hint with its format and a taller
  * box, because one line is one card item, plan or row.
  */
-const lineFormatFields = new Set(['plans', 'columns', 'rows']);
+const lineFormatFields = new Set(['plans', 'columns', 'rows', 'forums', 'spaces', 'facts']);
 
 /** What the column needs. */
 interface BlockLanguageColumnProps {

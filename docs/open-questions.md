@@ -30,7 +30,7 @@ Grouped by when the answer is needed. "Blocks" lists the stories that can't be f
 
 | # | Question | Answer, or my recommendation | Status | Blocks |
 | --- | --- | --- | --- | --- |
-| 12 | **Mobile wrapper** | Decided with a programmer at that point (recommendation stays Capacitor) | OPEN, deferred (16 Oct 2026, Q40) | S1-E16-03, S1-E4-06 |
+| 12 | **Mobile wrapper** | Kotlin Multiplatform and Compose Multiplatform for every app, with Apple's own navigation on iPhone and iPad (ADR 0017) | **Decided** by Robert, 1 Dec 2026 (replaces Capacitor) | APPS-0 to APPS-9 |
 | 13 | **Copy protection** | Web: right-click and copy off. Apps: each platform's capture protection, so screenshots and recordings show blank where the platform allows. Per-reader watermark still open | Decided 16 Oct 2026, Q35 and Q41; watermark OPEN | S1-E4-06 |
 | 14 | **Moderation vendors and the picture check** | In-house moderators only, acting on reports. Every picture checked on upload by Sightengine (nudity, gore) and Arachnid Shield (known CSAM); flagged pictures held for a moderator; both need DPAs | Decided 16 Oct 2026, Q42 and 22:59 | S1-E10-05, S1-E3-01 |
 | 15 | **Hold chapters before they go public?** | No. Moderation acts on reports | Decided 16 Oct 2026, Q43 | S1-E3-03 |

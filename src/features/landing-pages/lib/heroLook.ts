@@ -1,0 +1,74 @@
+/**
+ * heroLook: which look a landing page's hero takes, and which block it draws inside itself
+ * (bundle LANDING-FIX-1b; doc tab "Layout: one look per page", approved by Robert, 14 Dec 2026:
+ * "the pages looked the same").
+ *
+ * Each landing page has its own hero, chosen by the product picture staff picked for it:
+ *   editor       Write: the pink card tint, a narrow text column and the working try-it editor
+ *                filling two thirds (board A10dp). The page's Try the editor block moves into it.
+ *   reader       Read: the sky card tint, the text on top and a full-width page of reading paper
+ *                with a random classic and a Night switch (board A10ep). The page's Read a first
+ *                chapter block moves into it.
+ *   forum        Together: the yellow card tint and the conversation drawn large (board A10fp).
+ *   class_space  Classes: Isabelline, the class space in a laptop frame and the facts a head
+ *                teacher needs beside the title (board A10gp).
+ *   plain        Any other page (contests, campaigns): the older open hero of board A10.
+ * Who calls it: LandingPageView (to leave the moved block out of the list) and LandingHero (to
+ * draw it). What it calls: nothing.
+ */
+import type { LandingBlock, LandingBlockKind } from '@/schemas/landingPages';
+
+/** The five hero looks. */
+export type HeroLook = 'editor' | 'reader' | 'forum' | 'class_space' | 'plain';
+
+/**
+ * The look a hero takes from its product picture.
+ *
+ * @param hero - the hero block, or undefined
+ * @returns the look
+ */
+export function heroLookOf(hero: LandingBlock | undefined): HeroLook {
+  return hero?.showcase ?? 'plain';
+}
+
+/** The block kind each look draws inside the hero, when the page has one. */
+const partnerKinds: Partial<Record<HeroLook, LandingBlockKind>> = {
+  editor: 'try_editor',
+  reader: 'first_chapter',
+};
+
+/**
+ * The block the hero draws inside itself: the page's first Try the editor block for the editor
+ * look, its first Read a first chapter block for the reader look, nothing otherwise.
+ *
+ * @param hero - the hero block, or undefined
+ * @param blocks - every block of the page
+ * @returns the block, or undefined
+ */
+export function heroPartnerOf(
+  hero: LandingBlock | undefined,
+  blocks: readonly LandingBlock[],
+): LandingBlock | undefined {
+  const wanted = partnerKinds[heroLookOf(hero)];
+  if (wanted === undefined) return undefined;
+  return blocks.find((block) => block.kind === wanted);
+}
+
+/** The signature sections of LANDING-FIX-1b, drawn by SignatureBlocks.tsx. */
+export const signatureKinds: readonly LandingBlockKind[] = [
+  'three_ways',
+  'story_shelves',
+  'noticeboard',
+  'timeline',
+  'facts_table',
+];
+
+/**
+ * Says whether a block kind is one of the signature sections.
+ *
+ * @param kind - the block's kind
+ * @returns true for three ways, story shelves, noticeboard, timeline and facts table
+ */
+export function isSignatureKind(kind: LandingBlockKind): boolean {
+  return signatureKinds.includes(kind);
+}

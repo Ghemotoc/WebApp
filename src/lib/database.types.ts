@@ -6895,6 +6895,55 @@ export type Database = {
           },
         ];
       };
+      page_search_overrides: {
+        Row: {
+          created_at: string;
+          description: string | null;
+          id: string;
+          language: string;
+          page_path: string;
+          title: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          description?: string | null;
+          id?: string;
+          language: string;
+          page_path: string;
+          title?: string | null;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          description?: string | null;
+          id?: string;
+          language?: string;
+          page_path?: string;
+          title?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'page_search_overrides_language_fkey';
+            columns: ['language'];
+            isOneToOne: false;
+            referencedRelation: 'languages';
+            referencedColumns: ['code'];
+          },
+          {
+            foreignKeyName: 'page_search_overrides_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       paragraph_shares: {
         Row: {
           chapter_id: string;
@@ -13593,6 +13642,7 @@ export type Database = {
         Returns: Json;
       };
       admin_order_timeline: { Args: { target_case_id: string }; Returns: Json };
+      admin_page_search_overrides: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_passage_case: {
         Args: { case_reference: string };
         Returns: {
@@ -14092,6 +14142,15 @@ export type Database = {
           shift_starts_at: string;
         };
         Returns: string;
+      };
+      admin_set_page_search_override: {
+        Args: {
+          new_description: string;
+          new_title: string;
+          page_path: string;
+          words_language: string;
+        };
+        Returns: undefined;
       };
       admin_set_permission: {
         Args: {
@@ -17170,6 +17229,10 @@ export type Database = {
         Returns: Json;
       };
       landing_json_list: { Args: { value: Json }; Returns: Json };
+      landing_lines_problem: {
+        Args: { block: Json; block_path: string; fewest: number; field_name: string; most: number };
+        Returns: string;
+      };
       landing_link_card: { Args: { page_slug: string; wanted_language?: string }; Returns: Json };
       landing_page: { Args: { page_slug: string }; Returns: Json };
       landing_page_live_version: {
@@ -17212,6 +17275,7 @@ export type Database = {
       landing_plan_row_shape: { Args: { column_count: number; words: string }; Returns: string };
       landing_reminder_json: { Args: { content: Json; target_page_id: string }; Returns: Json };
       landing_search_problems: { Args: { search: Json }; Returns: string[] };
+      landing_signature_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_text_problem: {
         Args: {
           block: Json;
@@ -17442,6 +17506,7 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      llms_landing_slugs: { Args: Record<PropertyKey, never>; Returns: Json };
       locked_sponsor_campaign: {
         Args: {
           allowed_states: Database['public']['Enums']['sponsor_campaign_state'][];
@@ -18403,6 +18468,8 @@ export type Database = {
       };
       page_ads: { Args: { context?: Json; page_key: string }; Returns: Json };
       page_language: { Args: Record<PropertyKey, never>; Returns: string };
+      page_search_address_problem: { Args: { page_path: string }; Returns: string };
+      page_search_override: { Args: { page_path: string }; Returns: Json };
       paired_cards: { Args: { left_out: string[]; source_story_id: string }; Returns: Json };
       paragraph_comment_counts: {
         Args: { chapter_code: string; story_slug: string };
@@ -18751,6 +18818,7 @@ export type Database = {
         Args: { payload: string; signature: string };
         Returns: boolean;
       };
+      public_page_search_overrides: { Args: Record<PropertyKey, never>; Returns: Json };
       public_plan_bible: {
         Args: { areas: string[]; as_preview: boolean; target_story_id: string };
         Returns: Json;
@@ -21038,6 +21106,7 @@ export type Database = {
         Args: { list_kind: string; target_story_id: string };
         Returns: Json;
       };
+      story_list_search_head: { Args: { list_key: string; list_kind: string }; Returns: Json };
       story_listing_allows: {
         Args: {
           list_kind: string;
@@ -21294,6 +21363,7 @@ export type Database = {
         Returns: string;
       };
       tag_name_problems: { Args: { names: Json; target_tag_id: string }; Returns: string[] };
+      tag_page_story_minimum: { Args: Record<PropertyKey, never>; Returns: number };
       take_book_details: {
         Args: { item_id: string; item_kind: string; new_home_id: string };
         Returns: Json;
@@ -21438,6 +21508,7 @@ export type Database = {
       };
       update_story_marketing: { Args: { changes: Json; story_slug: string }; Returns: Json };
       update_story_plan: { Args: { changes: Json; story_slug: string }; Returns: Json };
+      url_path_segment: { Args: { segment: string }; Returns: string };
       use_platform_invite: { Args: { code: string; new_user_id: string }; Returns: undefined };
       use_series_item: {
         Args: { item_id: string; item_kind: string; story_slug: string };

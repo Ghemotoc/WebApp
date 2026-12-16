@@ -16,6 +16,7 @@ import { useParams } from 'react-router';
 import { NotFoundPage } from '@/app/shell/NotFoundPage';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { SearchTitle } from '@/components/ui/SearchTitle';
 import { SponsoredByLine } from '@/features/ads/components/SponsoredByLine';
 
 import { usePublicLandingPage } from '../hooks/usePublicLandingPage';
@@ -55,7 +56,17 @@ export function LandingPageScreen() {
   const hero = published.content.blocks.find((block) => block.kind === 'hero');
   return (
     <PageContainer className="flex flex-col gap-4 pt-8 pb-12">
-      <title>{hero === undefined ? t('documentTitle') : wordsOf(hero, language, 'title')}</title>
+      {/* SEO-FIX-4: staff's search title or the hero's, then the site's name where it fits, the
+          same text server/landing-preview.ts writes. */}
+      {hero === undefined ? (
+        <title>{t('documentTitle')}</title>
+      ) : (
+        <SearchTitle
+          title={
+            published.content.search?.[language].title.trim() || wordsOf(hero, language, 'title')
+          }
+        />
+      )}
       {/* A contest's sponsor, if it has one today; other page types never have a credit. */}
       {published.type === 'contest' && <SponsoredByLine kind="contest_page" slug={slug} />}
       <LandingPageView

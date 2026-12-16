@@ -8,6 +8,7 @@ import {
   documentTitleOf,
   handleWebsitePage,
   homeExtraTags,
+  homeQuestionsOf,
   linkCardRequestOf,
   parseWebsiteAddress,
   pictureTagsOf,
@@ -15,6 +16,7 @@ import {
   visibleWordsHtml,
   visibleWordsOf,
   websiteHeadFrom,
+  withoutTokens,
   type WebsiteAddress,
   type WebsiteHead,
   type WebsiteHeadHost,
@@ -140,8 +142,8 @@ describe('websiteHeadFrom', () => {
       },
     );
     expect(head.title).toBe('Scrie aici, capitol cu capitol');
-    // With no search title, the tab keeps the site's name alone, as the app's home screen does.
-    expect(head.tabTitle).toBe('');
+    // With no search title, the tab shows the headline (SEO-FIX-4: never the site's name alone).
+    expect(head.tabTitle).toBe('Scrie aici, capitol cu capitol');
     expect(head.description).toBe('Publică povești.');
     expect(head.isHidden).toBe(true);
   });
@@ -214,6 +216,85 @@ describe('visibleWordsOf', () => {
   });
 });
 
+describe('the home page’s first HTML (SEO-FIX-4)', () => {
+  it('carries the facts line and each tab of “Everything a story needs”', () => {
+    const words = visibleWordsOf('home_page', {
+      headlineFirst: 'Read more.',
+      headlineSecond: 'Write more.',
+      factsLine: 'Free to join',
+      storyParts: {
+        heading: 'Everything a story needs',
+        lede: '',
+        write: { heading: 'Write in a calm editor', body: 'Chapters save as you type.' },
+        read: { heading: 'Read anywhere', body: '' },
+        together: 'not a tab',
+        classes: { heading: '', body: 'A private space for each class.' },
+      },
+    });
+    expect(words?.paragraphs).toEqual([
+      'Free to join',
+      'Everything a story needs',
+      'Write in a calm editor. Chapters save as you type.',
+      'Read anywhere',
+      'A private space for each class.',
+    ]);
+  });
+
+  it('lists the home page’s questions with their answers, in order, leaving out Help-only ones', () => {
+    const questions = homeQuestionsOf('Before you join', [
+      {
+        content: {
+          question: 'Are there ads?',
+          answer: 'Not **now**.',
+          position: 2,
+          showOn: 'both',
+        },
+      },
+      { content: { question: 'Is it free?', answer: 'Yes.', position: 1, showOn: 'home' } },
+      {
+        content: {
+          question: 'How do I report?',
+          answer: 'Press Report.',
+          position: 0,
+          showOn: 'help',
+        },
+      },
+      { content: { question: 'Empty answer', answer: '', position: 3, showOn: 'home' } },
+    ]);
+    expect(questions).toEqual({
+      heading: 'Before you join',
+      items: [
+        { question: 'Is it free?', answer: 'Yes.' },
+        { question: 'Are there ads?', answer: 'Not now.' },
+      ],
+    });
+    expect(homeQuestionsOf('', [{ content: { question: 'Q', answer: 'A' } }])).toBeUndefined();
+  });
+
+  it('writes the questions as headings with their answers after the page’s words', () => {
+    const html = visibleWordsHtml(
+      {
+        heading: 'Read more.',
+        paragraphs: [],
+        questions: {
+          heading: 'Before you join',
+          items: [{ question: 'Free?', answer: 'Yes & no.' }],
+        },
+      },
+      'Brand',
+    );
+    expect(html).toBe(
+      '<main><h1>Read more.</h1><h2>Before you join</h2><h3>Free?</h3><p>Yes &amp; no.</p></main>',
+    );
+  });
+
+  it('never shows a raw token only the live page fills in', () => {
+    expect(withoutTokens('{{classicsCount}} classics on {{productName}}.', 'Brand')).toBe(
+      'classics on Brand.',
+    );
+  });
+});
+
 describe('plainWordsOf', () => {
   it('drops Markdown marks and keeps link text', () => {
     expect(plainWordsOf('# Title\n\n- one *two*\n> quote [link](/x) `code`')).toBe(
@@ -226,6 +307,13 @@ describe('documentTitleOf', () => {
   it('puts the site’s name after the page’s title, or uses it alone', () => {
     expect(documentTitleOf(romanianHome, 'Brand')).toBe('Scrie aici, capitol cu capitol · Brand');
     expect(documentTitleOf({ ...romanianHome, tabTitle: '' }, 'Brand')).toBe('Brand');
+  });
+
+  it('adds the words for the kind of page while the title stays within 60 characters', () => {
+    const helpPage = { ...romanianHome, tabTitle: 'Primii pași' };
+    expect(documentTitleOf(helpPage, 'SiteName', ['Ajutor pentru scriitori și cititori'])).toBe(
+      'Primii pași · Ajutor pentru scriitori și cititori · SiteName',
+    );
   });
 });
 
@@ -350,18 +438,29 @@ describe('handleWebsitePage', () => {
     // The large share picture, shown large on every card (S1-E11-38).
     expect(html).toContain('og:image" content="https://example.test/link-previews/share.png"');
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
-    // The organisation and website data, named from index.html (S1-E11-38).
+    // The organisation and website data, named from index.html (S1-E11-38), linked as one
+    // entity with the home page's description and the interface's languages (GEO-1).
     const json = /<script type="application\/ld\+json">(.*)<\/script>/.exec(html)?.[1] ?? '{}';
     expect(JSON.parse(json)).toEqual({
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Organization',
+          '@id': 'https://example.test/#organization',
           name: 'Brand',
           url: 'https://example.test/',
           logo: 'https://example.test/brand/apple-touch-icon.png',
+          description: 'Publică povești și poezii.',
         },
-        { '@type': 'WebSite', name: 'Brand', url: 'https://example.test/' },
+        {
+          '@type': 'WebSite',
+          '@id': 'https://example.test/#website',
+          name: 'Brand',
+          url: 'https://example.test/',
+          inLanguage: ['ro', 'en'],
+          publisher: { '@id': 'https://example.test/#organization' },
+          description: 'Publică povești și poezii.',
+        },
       ],
     });
     expect(html).not.toContain('noindex');
