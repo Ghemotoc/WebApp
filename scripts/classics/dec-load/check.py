@@ -67,7 +67,7 @@ def source_words(work_dir, work):
             text = pg_text.strip_catalogue(raw)
             found += words(text)
         elif kind == "bible":
-            found += words(open(os.path.join(work_dir, "raw", "other", source[1] + ".txt"), encoding="utf-8").read())
+            found += words(pg_text.repair(open(os.path.join(work_dir, "raw", "other", source[1] + ".txt"), encoding="utf-8").read(), source[1]))
         else:
             base = os.path.join(work_dir, "raw", "other", source[1])
             if os.path.exists(base + ".html"):

@@ -24,7 +24,7 @@ OCR_NOISE = re.compile(r"\w*[\^{}\\|]\w*|\b[a-zà-ÿ]+\d+[a-zà-ÿ]+\b", re.I)
 
 # Main script expected per language code (first letters of the Unicode name).
 SCRIPTS = {
-    "ru": "CYRILLIC", "uk": "CYRILLIC", "be": "CYRILLIC", "bg": "CYRILLIC", "sr": "CYRILLIC", "mk": "CYRILLIC",
+    "ru": "CYRILLIC", "uk": "CYRILLIC", "be": "CYRILLIC", "bg": "CYRILLIC", "sr": "CYRILLIC|LATIN", "mk": "CYRILLIC",
     "el": "GREEK", "ar": "ARABIC", "fa": "ARABIC", "ur": "ARABIC", "he": "HEBREW", "yi": "HEBREW",
     "hi": "DEVANAGARI", "mr": "DEVANAGARI", "sa": "DEVANAGARI", "ne": "DEVANAGARI", "bn": "BENGALI",
     "ta": "TAMIL", "te": "TELUGU", "kn": "KANNADA", "ml": "MALAYALAM", "gu": "GUJARATI", "pa": "GURMUKHI",
@@ -39,6 +39,7 @@ THREE = {"rus": "ru", "ukr": "uk", "bel": "be", "bul": "bg", "srp": "sr", "mkd":
          "jpn": "ja", "kor": "ko", "amh": "am", "khm": "km", "lao": "lo", "sin": "si", "bod": "bo", "mar": "mr",
          "npi": "ne", "guj": "gu", "pan": "pa", "kan": "kn", "mal": "ml"}
 SCRIPTS["cop"] = "COPTIC|GREEK"
+SCRIPTS["ron"] = SCRIPTS["ro"] = "LATIN|CYRILLIC"  # Romanian and Moldovan were printed in Cyrillic too
 SCRIPTS["syc"] = "SYRIAC"
 SCRIPTS["got"] = "GOTHIC"
 

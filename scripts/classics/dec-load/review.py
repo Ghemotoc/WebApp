@@ -112,8 +112,41 @@ def apply(work_dir, pack):
               open(os.path.join(folder, "_review.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
+
+
+def auto(work_dir, pack, limit=5000):
+    """Books that need no reader: a Wikisource or verse-corpus text under <limit> words whose
+    automatic read-through is clean (a poem, a story, an anthem). Their verdict is "ok"."""
+    folder = os.path.join(work_dir, "works", pack)
+    readthrough = json.load(open(os.path.join(folder, "_readthrough.json"), encoding="utf-8"))
+    out_dir = os.path.join(work_dir, "review", pack)
+    os.makedirs(out_dir, exist_ok=True)
+    taken = set()
+    for path in glob.glob(os.path.join(out_dir, "out-*.jsonl")):
+        taken |= {json.loads(l)["id"] for l in open(path, encoding="utf-8") if l.strip()}
+    need, done = [], 0
+    with open(os.path.join(out_dir, "out-auto.jsonl"), "a", encoding="utf-8") as handle:
+        for work_id, result in sorted(readthrough.items()):
+            if work_id in taken:
+                continue
+            work = json.load(open(os.path.join(folder, work_id + ".json"), encoding="utf-8"))
+            kinds = {source[0] for source in work.get("_source", [])}
+            if result["ok"] and result["words"] < limit and kinds <= {"ws", "bible"}:
+                handle.write(json.dumps({"id": work_id, "verdict": "ok",
+                                         "why": "short transcribed text, automatic read-through clean"}) + "\n")
+                done += 1
+            else:
+                need.append(work_id)
+    print(f"{pack}: {done} passed automatically, {len(need)} need the reader")
+    return need
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "export":
         export(sys.argv[2], sys.argv[3], set(sys.argv[4:]))
+    elif sys.argv[1] == "auto":
+        need = auto(sys.argv[2], sys.argv[3])
+        if need:
+            export(sys.argv[2], sys.argv[3], set(need))
     else:
         apply(sys.argv[2], sys.argv[3])

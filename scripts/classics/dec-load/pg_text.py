@@ -452,12 +452,21 @@ REP	Reproof
 LAO	Laodiceans""".split("\n"))
 
 
+# Serbian Latin texts read as Latin-1 instead of Windows-1250 (č shown as è); these letters
+# never occur in Serbian, so the repair is exact (encoding only, no words change).
+SERBIAN_REPAIR = str.maketrans({"è": "č", "È": "Č", "æ": "ć", "Æ": "Ć", "ð": "đ", "Ð": "Đ"})
+
+
+def repair(text, work_id):
+    return text.translate(SERBIAN_REPAIR) if work_id.startswith(("srp-", "sr-", "hbs-", "hrv-", "bos-")) else text
+
+
 def bible(work_dir, work_id):
     """An eBible corpus file: one chapter per book, verses numbered, in the corpus's order."""
     path = os.path.join(work_dir, "raw", "other", work_id + ".txt")
     if not os.path.exists(path):
         raise Dropped("not downloaded")
-    verses = open(path, encoding="utf-8").read().split("\n")
+    verses = repair(open(path, encoding="utf-8").read(), work_id).split("\n")
     references = open(os.path.join(work_dir, "vref.txt"), encoding="utf-8").read().split("\n")
     books = collections.OrderedDict()
     for reference, verse in zip(references, verses):

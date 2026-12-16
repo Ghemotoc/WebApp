@@ -30,7 +30,7 @@ CATEGORY_OF_KIND = {"poem": "poetry", "essay": "nonfiction_essays", "play": "pla
 KINDS = {"novel", "short_story", "fairy_tale", "poem", "play", "essay"}
 RATINGS = {"all_ages", "13_plus", "16_plus", "18_plus"}
 PACK_LIMIT_BYTES = 45_000_000
-INTERNAL = ("_source", "group", "pack", "anthology", "anthology_of", "missing_pieces")
+INTERNAL = ("_source", "_reviewed", "group", "pack", "anthology", "anthology_of", "missing_pieces")
 EDITED_BY = {
     "ro": "Antologie îngrijită de Robert Stănescu.", "en": "Edited by Robert Stănescu.",
     "pt": "Antologia organizada por Robert Stănescu.", "es": "Antología a cargo de Robert Stănescu.",
@@ -108,6 +108,7 @@ def main(work_dir, pack):
         path = os.path.join(folder, name)
         return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     reviews = optional("_review.json")
+    verified = optional("_verified.json")  # checked another way, line by line (reason recorded)
     readthrough = optional("_readthrough.json")
     vocabulary = {line.split("\t")[0] for line in open(os.path.join(ROOT, "content", "classics", "tags", "vocabulary.txt"), encoding="utf-8") if line.strip()}
     shelf = on_the_shelf()
@@ -127,7 +128,7 @@ def main(work_dir, pack):
         if (work["author"].lower(), work["title"].lower()) in shelf:
             dropped.append([work["id"], group, work["title"], work["author"], "already on the shelf"])
             continue
-        if result["added"] != 0:
+        if result["added"] != 0 and work["id"] not in verified:
             waiting.append([work["id"], group, work["title"], work["author"],
                             f"word-for-word check: {result.get('added')} words not in the source " + "; ".join(result.get("sample", [])[:3])])
             continue
@@ -166,8 +167,20 @@ def main(work_dir, pack):
         if work.get("anthology"):
             blurb = f"{EDITED_BY.get(work['language'], 'Edited by Robert Stănescu.')} {blurb}"
         out = {key: value for key, value in work.items() if key not in INTERNAL}
-        out.update(kind=kind, category=CATEGORY_OF_KIND.get(kind, "fiction"), rating=rating, blurb=blurb[:300],
+        if len(blurb) > 300:  # never cut a sentence in half
+            blurb = blurb[:300].rsplit(". ", 1)[0].rstrip(".") + "."
+        out.update(kind=kind, category=CATEGORY_OF_KIND.get(kind, "fiction"), rating=rating, blurb=blurb,
                    chapters=chapters)
+        # The meta writer's check of the author's name and death year (only certain corrections).
+        check = details.get("author_check")
+        if isinstance(check, dict):
+            with open(os.path.join(work_dir, "author-fixes.jsonl"), "a", encoding="utf-8") as fixes:
+                fixes.write(json.dumps({"id": work["id"], "author": work["author"], "died": work.get("author_died"),
+                                        "fix": check}, ensure_ascii=False) + "\n")
+            if isinstance(check.get("died"), int) and -3000 < check["died"] < 2100 and check["died"] != 0:
+                out["author_died"] = check["died"]
+            if isinstance(check.get("name"), str) and check["name"].strip():
+                out["author"] = check["name"].strip()
         if out.get("first_published") is not None and not (-3000 <= out["first_published"] <= 2100 and out["first_published"] != 0):
             out["first_published"] = None
         if not out["source_url"].startswith("https://"):
