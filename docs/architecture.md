@@ -52,6 +52,8 @@ The plan says to decide the mobile approach in iteration 2. These are the realis
 
 **Recommendation:** Option A. It keeps the Lovable decision intact (Lovable's role is now OPEN pending a two-screen trial, section 1.2), reuses everything for desktop through Tauri (already decided) and is the best-documented path for a non-specialist working with Claude Code. Revisit Option C after the March test if mobile readers dominate and the apps feel second-rate. The decision itself stays **OPEN** until iteration 2, as the plan says.
 
+**Decided 1 Dec 2026 (Robert): none of the four.** Every app, phones, tablets and desktops, is built with Kotlin Multiplatform and Compose Multiplatform in `apps/kotlin/`, with Apple's own tab bar and navigation (SwiftUI shell) on iPhone and iPad so the apps feel native; the website stays React. This replaces Capacitor (Option A) and Tauri (section 1.5). The comparison is in ADR 0017; the build plan is section 1.14.
+
 ### 1.4 The March 2027 constraint (read this before committing to scope)
 
 - **Today to March is about 19 weeks.** Business Model Innovation and Startup Essentials take four evenings a week in November and December; Execution runs January to March. The developer and community manager are planned from launch, not before.
@@ -101,8 +103,8 @@ The plan says to decide the mobile approach in iteration 2. These are the realis
 | Scheduled jobs | `pg_cron` | Ranking, age rule changes on 1 January, retention purges, scheduled chapters |
 | Age check | Yoti Age Verification Service: hosted page opened in the system browser, result by signed webhook to an edge function | Decided 16 Oct 2026; price, buffer and contract **OPEN** (S1-E2-08) |
 | Teaser and link previews | An edge function that renders a small HTML page with Open Graph tags for `/s/:story/:chapter` | A single-page app alone can't give WhatsApp or TikTok a preview |
-| Desktop | Tauri 2 with content protection, the updater and signed builds | After March: March 2027 is web only (decided 17 Oct 2026, 34o). Tauri 2 is the plan's route (master-plan/01), not a logged decision |
-| Mobile | Capacitor with push, privacy screen and deep link plugins | **OPEN** until iteration 2 |
+| Desktop | Compose Multiplatform desktop app for Mac, Windows and Linux in `apps/kotlin/desktopApp/` (Robert, 1 Dec 2026; replaces Tauri 2) | Milestone 3 of the apps (section 1.14) |
+| Mobile | Kotlin Multiplatform and Compose Multiplatform for iPhone, iPad and Android phones and tablets, with the Supabase Kotlin client (supabase-kt) and a SwiftUI shell on iPhone and iPad (Robert, 1 Dec 2026; replaces Capacitor) | Building from 16 Dec 2026; in the stores for the March 2027 launch (section 1.14) |
 | Email | A transactional provider with an EU region | Choice **OPEN** (Q49). Recommendation: Brevo (French, EU); needs a data processing agreement |
 | Moderation | In-house moderators, acting on reports; no text moderation vendor and no hold before publishing | Decided 16 Oct 2026, late evening (Q42, Q43) |
 | Picture check | Every uploaded picture goes to Sightengine (nudity, gore) and Arachnid Shield (hash matching against known child abuse images) on upload; a flagged picture is held for an in-house moderator | Decided 16 Oct 2026, late evening (S1-E10-05); both need data processing agreements |
@@ -229,7 +231,7 @@ Each piece has an ID (B01 and so on) so the screen tables below can point to it.
 | B30 | Seasonal looks: retired. The seasonal themes and their dates (`seasonal_look_dates`, `profiles.seasonal_looks`) were removed in the flat themes bundle (Robert's brand answers, 23 Nov 2026). The seasonal doodle schedule (`seasonal_occasions`, S1-E11-11) was retired in bundle NO-DOODLES (Robert, 9 Nov 2026: no doodles anywhere) | G2, removed in the flat themes bundle (S1-E11-11 retired) | nothing to mock |
 | B31 | **Website content store (CMS):** pages and page versions by market and language (the home page first), notice banners, help pages and questions, behind one `WebsiteContentStore` contract, plus `public-shelves`, a read-only list of public stories for the website. For March the store lives in the app's database and is written through `admin_*` functions (decided 17 Oct 2026, 19:16); once the website database exists (set-up OPEN), a `website-cms` bridge writes there instead and only the storage changes | S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08 | nothing to mock for March: the store is real in the app's database. The website database adapter comes later (a new CMS built from scratch, decided 16 Oct 2026, Q54) |
 | B32 | Cookieless analytics and error tracking | S1-E15-01, S1-E1-05 | switched off locally |
-| B33 | Desktop shell: Tauri deep link, opener, single instance, updater, content protection | S1-E16-02 | build on the web first; the desktop parts are tested when S1-E16-02 lands |
+| B33 | The apps: Kotlin Multiplatform shared code, generated contracts, the iPhone, iPad and Android frames and later the desktop app (section 1.14; replaces the Tauri shell) | APPS-0 to APPS-9 | the apps call the real staging database; nothing to mock beyond what the website mocks |
 | B34 | **Interface text overrides:** `interface_text_overrides` in the app's database, `admin_*` functions to save, publish, restore and reset, and a read of the published overrides for one locale that the app lays over the ro and en locale files (decided 17 Oct 2026, 19:16). Email templates use the same overrides, read by the `send-email` function (decided 25 Oct 2026, 09:19) | S1-E11-18, S1-E11-19 | nothing to mock; if the read fails the app uses the file text |
 
 #### 1.7.4 What each screen group needs
@@ -347,11 +349,11 @@ The website never reads the app's tables directly. It reads only its own databas
 | Realtime | a fake channel | real | real |
 | `pg_cron` jobs | call the job function directly | call it, or let cron run | cron |
 | Push | stub | stub | stub until S1-E16-03 |
-| Tauri plugins (deep link, opener, updater, content protection) | a `platform` adapter with a web version | web version in the browser, real in `tauri dev` | real desktop builds |
+| App platform features (deep links, screen-capture protection, push) | Kotlin tests with fakes in `apps/kotlin/shared/` | the iOS simulator and Android emulator | TestFlight and Google Play internal testing |
 | Analytics and error tracking | off | off | on, with scrubbing |
 | Canva | not in the March slice | | |
 
-The `platform` adapter is the one piece of front-end architecture this needs: every call that differs between web and desktop (open a URL in the system browser, read the deep link, list device fonts, protect the window) goes through `src/lib/platform/`, with a web version and a Tauri version. Screens never import Tauri directly, so every screen can be built and tested in a browser.
+Since the Kotlin decision (1 Dec 2026) the website needs no platform adapter: the apps are their own Kotlin code, and each app's platform features sit in its own frame folder (`iosApp/`, `androidApp/`, later `desktopApp/`), behind interfaces in `apps/kotlin/shared/`.
 
 #### 1.7.6 Build order
 
@@ -844,3 +846,22 @@ Added since the old slice: S1-E1-06 (12, dropped again on 17 Oct 2026), S1-E2-03
 **Decided 17 Oct 2026, 19:22 (Robert):** March 2027 is a target, not a deadline. The MVP scope stays as planned and the test date moves if the work needs it (replaces 34m, "hours a week or the test date are decided in November"). My recommendation as CTO: log the real hours for the first four stories, re-forecast the test date in early December, and keep forums as the first story to add back if hours allow.
 
 ---
+
+### 1.14 The apps: one source of truth (decided 1 Dec 2026; building from 16 Dec 2026)
+
+Every app is Kotlin Multiplatform with Compose Multiplatform (ADR 0017). The website stays React at the repository root; the apps live in `apps/kotlin/`. Both are built from the same sources, so a change in one place reaches every platform:
+
+| Source | Website reads it as | Apps get it as | Drift check |
+| --- | --- | --- | --- |
+| The database (tables, views, enums, functions, RLS) | `src/lib/database.types.ts` (`types:gen`) | generated Kotlin classes for members' tables, views and functions only (APPS-2a) | `types:check` and a Kotlin contracts check in the database CI job |
+| ro and en locale files in `src/locales/` | i18next | generated Compose string resources, staff files left out (APPS-2b); admin overrides read at run time like the website | `i18n:check` |
+| `src/styles/tokens.css` and the brand config | Tailwind and `src/config/brand.ts` | a generated Kotlin theme and brand settings, staff colours left out (APPS-2c) | regenerated in CI and compared |
+| zod schemas in `src/schemas/` for `/api` calls | zod | JSON Schema, then Kotlin classes (APPS-2d) | regenerated in CI and compared |
+| Rules kept in TypeScript (age rules, chapter blocks, cover titles) | `src/lib/` | Kotlin ports tested against the same JSON cases (APPS-2d) | both test suites run the cases |
+
+**Staff stay on the website (Robert, 1 Dec 2026).** The generators work from a member allowlist, so no `admin_*` function, staff table, staff text or staff colour reaches the apps; a CI guard fails on any staff reference under `apps/`; staff accounts cannot sign in to any app (APPS-2f); and the database still refuses every staff action without a staff role and session, whatever the client.
+
+**Milestones.** 1: iPhone, iPad and Android phones and tablets with sign-in, Home, the story page, the reader, Library and Report and Block, in the stores for March 2027. 2: writing and Together in the apps. 3: the desktop app for Mac, Windows and Linux with the free Story Atlas. 4: paid extras once payments exist.
+
+**Builders.** APPS Core builds the conversion (APPS-0 to APPS-2f) first; APPS Apple and APPS Android build their frames once the skeleton (APPS-1) is merged; area builders follow; at most three run at once. Folder owners are listed in `CLAUDE.md`, section Apps.
+
