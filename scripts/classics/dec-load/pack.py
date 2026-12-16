@@ -42,6 +42,11 @@ EDITED_BY = {
 }
 
 
+def accepted(entry):
+    """Read-through flags a person checked and accepted for one book (_verified.json {"accept": [...]})."""
+    return entry.get("accept", []) if isinstance(entry, dict) else []
+
+
 def period_tag(work):
     """tags/README.md: from the earlier of first publication and the author's death."""
     years = [year for year in (work.get("first_published"), work.get("author_died")) if year is not None]
@@ -128,7 +133,10 @@ def main(work_dir, pack):
         if (work["author"].lower(), work["title"].lower()) in shelf:
             dropped.append([work["id"], group, work["title"], work["author"], "already on the shelf"])
             continue
-        if result["added"] != 0 and work["id"] not in verified:
+        # A reader's cut joins the text on either side of what it removed, so the word check sees a
+        # phrase or two that "is not in the source"; up to three such joins pass for a cut book.
+        joined = reviews.get(work["id"], {}).get("verdict") == "cut" and result["added"] <= 3
+        if result["added"] != 0 and work["id"] not in verified and not joined:
             waiting.append([work["id"], group, work["title"], work["author"],
                             f"word-for-word check: {result.get('added')} words not in the source " + "; ".join(result.get("sample", [])[:3])])
             continue
@@ -144,7 +152,9 @@ def main(work_dir, pack):
         # A reader's cuts leave source words out on purpose; a reader also clears heading and wording alarms.
         alarms = [f for f in readthrough.get(work["id"], {}).get("flags", [])
                  if not f.startswith(("editor heading", "catalogue wording"))
-                 and not (verdict == "cut" and "source words left out" in f)]
+                 and not (verdict == "cut" and "source words left out" in f)
+                 and not (verdict == "cut" and re.match(r"[123] words? not in the source", f))
+                 and not any(f.startswith(a) for a in accepted(verified.get(work["id"])))]
         if alarms:
             waiting.append([work["id"], group, work["title"], work["author"], "read-through: " + "; ".join(alarms)])
             continue

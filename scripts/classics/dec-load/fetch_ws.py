@@ -51,7 +51,8 @@ def jobs(work_dir, list_dir):
     for row in rows:
         source = resolved.get(row["id"], {}).get("source") or row["source"]
         if source["type"] == "ws":
-            found.append((row["group"], source["host"], source["page"], row["author"]))
+            for page in source.get("pages") or [source["page"]]:
+                found.append((row["group"], source["host"], page, row["author"]))
     for row in csv.DictReader(open(os.path.join(list_dir, "anthology-members-ro.csv"), encoding="utf-8")):
         where = address(row["source"])
         if where:

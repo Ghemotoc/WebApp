@@ -25,7 +25,8 @@ import re  # noqa: E402
 # Paragraphs inside middle chapters that look like an editor's or translator's material.
 SUSPECT = re.compile(r"(?i)^\W*(\[?footnote|footnotes|notes?\b|argument\b|the argument|summary|"
                      r"editor|translator|introduction|appendix|index\b|contents\b|\[\d+\]|\d+\.\s+[A-Z][^.]{0,40}\.\s—|"
-                     r"page \d|p\. \d|vol\. [ivx]+|transcriber|\(note|\[note)")  # paragraphs shown in full (first 200 characters) for the opening and closing chapters
+                     r"page \d|p\. \d|vol\. [ivx]+|transcriber|\(note|\[note|commentary|remarks?\b|cf\. |see note|"
+                     r"\(\d{1,3}\)\s|\d{1,3}\]\s|\*\s|_[A-Z][^_]{20,}_\s*$|[A-Z]{4,}\.?\s*$)")  # paragraphs shown in full (first 200 characters) for the opening and closing chapters
 
 
 def paragraphs(body):
@@ -98,7 +99,8 @@ def apply(work_dir, pack):
             work_path = os.path.join(folder, item["id"] + ".json")
             final = verdicts.get(item["id"])
             # The latest pass decides the verdict; "bad" from any pass stays bad.
-            if not final or final.get("verdict") != "bad":
+            rank = {"ok": 0, "cut": 1, "bad": 2}
+            if not final or rank.get(item.get("verdict"), 0) >= rank.get(final.get("verdict"), 0):
                 verdicts[item["id"]] = item
             if not os.path.exists(work_path):
                 continue
@@ -121,7 +123,7 @@ def apply(work_dir, pack):
                 if chapter["body"].strip():
                     kept.append(chapter)
             work["chapters"] = kept
-            work["_reviewed"] = item.get("verdict", "ok")
+            work["_reviewed"] = verdicts[item["id"]].get("verdict", "ok")
             work["_reviewed_from"] = [a for a in applied if a != "(first pass)"] + [name]
             json.dump(work, open(work_path, "w", encoding="utf-8"), ensure_ascii=False)
             print(f"{item['id']}: {item.get('verdict')} ({len(drop_chapters)} chapters, "

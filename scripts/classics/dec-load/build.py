@@ -154,9 +154,15 @@ class Builder:
         if translator:
             work.update(translator)
         if source["type"] == "ws":
-            chapters, record = ws_chapters(self.work_dir, source["host"], source["page"], row["title"], row["language"])
+            # "pages": a work spread over pages that are not subpages of one title (volumes).
+            pages = source.get("pages") or [source["page"]]
+            chapters, record = [], None
+            for page in pages:
+                part, part_record = ws_chapters(self.work_dir, source["host"], page, row["title"], row["language"])
+                chapters += part
+                record = record or part_record
             work["source_title"], work["source_url"] = ws_credit(row["language"], record)
-            work["_source"] = [("ws", source["host"], source["page"])]
+            work["_source"] = [("ws", source["host"], page) for page in pages]
         elif source["type"] == "pg":
             chapters, year = pg_text.book(self.work_dir, source["ids"], row["language"])
             work["source_title"] = f"Source edition: {year}" if year else "Source edition: public domain"
@@ -256,7 +262,8 @@ class Builder:
 def main(work_dir, list_dir, groups):
     builder = Builder(work_dir, list_dir)
     for group in groups:
-        rows = [row for row in builder.rows if row["group"] == group]
+        only = set(filter(None, os.environ.get("ONLY", "").split(",")))  # rebuild just these ids
+        rows = [row for row in builder.rows if row["group"] == group and (not only or row["id"] in only)]
         if not rows:
             print(f"{group}: no rows"); continue
         out_dir = os.path.join(work_dir, "works", rows[0]["pack"])
@@ -271,6 +278,8 @@ def main(work_dir, list_dir, groups):
                 report["dropped"].append([row["id"], row["title"], row["author"], str(reason)])
             except Exception as error:  # a converter crash on one work is reported, not fatal
                 report["dropped"].append([row["id"], row["title"], row["author"], f"build error: {error!r}"[:300]])
+        if only:
+            print(report["dropped"]); print(f"{group}: {len(report['built'])} rebuilt"); continue
         json.dump(report, open(os.path.join(out_dir, f"_report_{re.sub(r'[^a-z]+', '-', group.lower())}.json"), "w"),
                   ensure_ascii=False, indent=1)
         print(f"{group}: {len(report['built'])} built, {len(report['dropped'])} dropped", flush=True)
