@@ -9,8 +9,8 @@
  *   part up to 40 words (TRIAL-WALL, 23 Nov 2026; 600 before) and never the rest, then the
  *   prompt to log in; a signed-in
  *   reader gets the whole chapter;
- * - on a 16+ story a visitor sees the title and "No preview for this story" naming the rating,
- *   never any text, on the chapter and the story page;
+ * - on a 16+ story (INDEX-16; Robert, 16 Dec 2026, 18:10 UTC) a visitor opens the story page,
+ *   and a chapter asks "I'm 18 or over" first, as on an 18+ story, with no text before the answer;
  * - on an 18+ story (CALM-9m; Robert, 23 Nov 2026, 09:04 UTC) a visitor opens the story page,
  *   and a chapter asks "I'm 18 or over" first: no text before the answer, the teaser after it,
  *   and the answer stays in the browser for the next chapter;
@@ -130,19 +130,20 @@ test.describe('the web teaser and link previews (S1-E4-04)', () => {
     await expect(page.getByRole('heading', { name: 'Log in to read on' })).toHaveCount(0);
   });
 
-  test('16+: a visitor sees the story’s details and why, never the text', async ({ page }) => {
+  test('16+: the story page opens for a visitor, and a chapter asks first (INDEX-16)', async ({
+    page,
+  }) => {
     rateStory('16_plus');
-    for (const address of [chapterAddress, `/s/${slug}`]) {
-      await openAsVisitor(page, address);
-      await expect(page.getByRole('heading', { level: 1, name: 'Stația meteo' })).toBeVisible();
-      await expect(page.getByRole('heading', { name: 'No preview for this story' })).toBeVisible();
-      await expect(page.getByText('Rated 16+.', { exact: false })).toBeVisible();
-      await expect(
-        page.getByRole('link', { name: 'Log in to see if you can read it' }),
-      ).toBeVisible();
-      // S1-E11-36: the blurb shows like any story's; the chapter text never does (Q6).
-      expect(await page.content()).not.toContain('ultimul ultimul');
-    }
+    // INDEX-16 (Robert, 16 Dec 2026, 18:10 UTC): a 16+ story's page opens like any story's, so
+    // search engines can list it.
+    await openAsVisitor(page, `/s/${slug}`);
+    await expect(page.getByRole('heading', { level: 1, name: 'Stația meteo' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'No preview for this story' })).toHaveCount(0);
+    // A visitor counts as under 16, so a chapter asks the 18+ question and holds no text (Q6).
+    await page.goto(chapterAddress);
+    await expect(page.getByRole('heading', { name: 'For mature readers' })).toBeVisible();
+    await expect(page.locator('.tmc-chapter-text')).toHaveCount(0);
+    expect(await page.content()).not.toContain('ultimul ultimul');
   });
 
   test('18+: a visitor says they are 18 or over before the text shows (CALM-9m)', async ({
@@ -247,11 +248,9 @@ test.describe('the web teaser and link previews (S1-E4-04)', () => {
     rateStory('16_plus');
     for (const width of screenWidths) {
       const page = await context.newPage();
-      await test.step(`notice at ${width} px`, async () => {
+      await test.step(`16+ question at ${width} px`, async () => {
         await checkScreen(page, { address: chapterAddress, width, theme: 'light', language: 'en' });
-        await expect(
-          page.getByRole('heading', { name: 'No preview for this story' }),
-        ).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'For mature readers' })).toBeVisible();
       });
       await page.close();
     }

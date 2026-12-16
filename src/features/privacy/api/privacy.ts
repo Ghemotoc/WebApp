@@ -8,7 +8,8 @@
  * and my stories to other people" (…_look4c_02_rising_writers.sql, story S1-E5-11), and
  * set_shows_reader_level() for "Your reading level" (…_g7a_reader_levels.sql, bundle G7a), and
  * set_checks_personal_details() for the personal details heads-up (…_must1b_personal_details_check.sql,
- * MUST-1b). The database fills in each setting's
+ * MUST-1b), and set_shows_stories_in_search() for "Show my stories in search engines"
+ * (…_index16_teen_adult_front_pages.sql, INDEX-16). The database fills in each setting's
  * default for the person's age group, so an under-18 starts on the most private value.
  */
 import type { Database } from '@/lib/database.types';
@@ -67,6 +68,13 @@ export interface PrivacySettings {
    * where the switch isn't offered.
    */
   showsInWritingNow: boolean;
+  /** True from 16: "Show my stories in search engines" is offered (INDEX-16). */
+  canShowStoriesInSearch: boolean;
+  /**
+   * "Show my stories in search engines" (INDEX-16): off until chosen from 16 to 17, on until
+   * chosen from 18; always false under 16, where the switch isn't offered.
+   */
+  showsStoriesInSearch: boolean;
 }
 
 /** not_needed (16 and over), agreed, asked (email sent, no answer yet) or none. */
@@ -86,6 +94,8 @@ interface PrivacySettingsRow {
   checks_personal_details: boolean;
   suggests_from_reading: boolean;
   shows_in_writing_now: boolean;
+  can_show_stories_in_search: boolean;
+  shows_stories_in_search: boolean;
 }
 
 /**
@@ -112,6 +122,8 @@ export async function fetchPrivacySettings(client: AppSupabaseClient): Promise<P
     checksPersonalDetails: row.checks_personal_details,
     suggestsFromReading: row.suggests_from_reading,
     showsInWritingNow: row.shows_in_writing_now,
+    canShowStoriesInSearch: row.can_show_stories_in_search,
+    showsStoriesInSearch: row.shows_stories_in_search,
   };
 }
 
@@ -273,6 +285,22 @@ export async function saveShowsInWritingNow(
   const { error } = await client.rpc('set_shows_in_writing_now', { should_show: shouldShow });
   if (error !== null)
     throw new Error(`Could not save Show me in Writing right now: ${error.message}`);
+}
+
+/**
+ * Turns "Show my stories in search engines" on or off (INDEX-16; Robert, 16 Dec 2026, 18:27 UTC:
+ * 16 and 17-year-olds choose, off by default). Search engines, the sitemap and link previews
+ * follow it from the next time they read a story page.
+ *
+ * @throws Error with Supabase's message when the save is refused (signed out, or under 16)
+ */
+export async function saveShowsStoriesInSearch(
+  client: AppSupabaseClient,
+  shouldShow: boolean,
+): Promise<void> {
+  const { error } = await client.rpc('set_shows_stories_in_search', { should_show: shouldShow });
+  if (error !== null)
+    throw new Error(`Could not save Show my stories in search engines: ${error.message}`);
 }
 
 export async function saveChecksPersonalDetails(

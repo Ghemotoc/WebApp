@@ -9,10 +9,10 @@
  *   - ChapterReading for a reader who may read the chapter: the chapter bar, the paper, the
  *     chapter navigation, the adverts, the comments and the side column (see that file);
  *   - TeaserPage for a signed-out visitor: the first part of the chapter and a prompt to log in
- *     (S1-E4-04, board 3.8); on a 16+ story, which visitors can't open, NoPreviewNotice
- *     explains why (useStoryPreview → get_link_preview(), only when the chapter answered nothing);
- *   - AdultQuestionNotice for a visitor on an 18+ story who hasn't yet said they are 18 or over
- *     (CALM-9m);
+ *     (S1-E4-04, board 3.8); NoPreviewNotice stays as a fallback when the chapter answered
+ *     nothing but the preview says the story is hidden (useStoryPreview → get_link_preview());
+ *   - AdultQuestionNotice for a visitor on a 16+ or 18+ story (INDEX-16) who hasn't yet said
+ *     they are 18 or over (CALM-9m);
  *   - ChapterReading too for a chapter this language edition doesn't have yet (TRANSLATE-1b,
  *     board B08: the bar and the navigation around MissingTranslationNotice), and AppOnlyNotice
  *     when the writer chose "In the app only" (S1-E4-09);
