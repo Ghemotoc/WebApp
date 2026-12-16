@@ -135,7 +135,7 @@ test.describe('create a story (S1-E3-01)', () => {
     await expect(
       page.getByRole('button', { name: 'Remove tag Fantezie', exact: true }),
     ).toHaveCount(0);
-    await expect(page.getByText('1 of 10 tags.', { exact: false })).toBeVisible();
+    await expect(page.getByText('1 of 10 tags,', { exact: false })).toBeVisible();
 
     // Step 3: the cover.
     await goToNewStoryStep(page, 'Cover');

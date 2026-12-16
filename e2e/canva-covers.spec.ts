@@ -151,7 +151,7 @@ test.describe('design a cover in Canva (S1-E3-12)', () => {
     await page.evaluate(() =>
       document.dispatchEvent(new Event('visibilitychange', { bubbles: true })),
     );
-    const arrived = page.getByRole('status').filter({ hasText: 'Your new cover from Canva' });
+    const arrived = page.getByRole('status').filter({ hasText: 'The new Canva cover is here' });
     await expect(arrived).toBeVisible();
     await expect(arrived.getByText(/Waiting for a/)).toBeVisible();
     expect(approveWaitingPictures(`story_id = '${storyId}'`)).toBe('1');
