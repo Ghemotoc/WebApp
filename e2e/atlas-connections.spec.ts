@@ -576,7 +576,7 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     await dialog.getByLabel('Other character', { exact: true }).selectOption({ label: 'Ana' });
     await dialog.getByRole('button', { name: 'Add relationship' }).click();
     await expect(dialog.getByText('This clashes with one already there')).toBeVisible();
-    await expect(dialog.getByText(/Already there: “Ana is the parent of Vali”/)).toBeVisible();
+    await expect(dialog.getByText(/“Ana is the parent of Vali” is already there/)).toBeVisible();
     // Go back closes the warning and saves nothing.
     await dialog.getByRole('button', { name: 'Go back' }).click();
     await expect(dialog.getByLabel('Relationship', { exact: true })).toBeFocused();

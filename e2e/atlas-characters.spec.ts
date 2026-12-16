@@ -362,7 +362,7 @@ test.describe('Story Atlas characters (S1-E17-08 to S1-E17-13)', () => {
     const deleteSection = page.getByRole('region', { name: 'Delete this character' });
     await deleteSection.getByRole('button', { name: 'Delete character' }).click();
     await expect(
-      deleteSection.getByText('Delete Ștefan the Keeper?', { exact: false }),
+      deleteSection.getByText('Delete Ștefan the Keeper and their picture?', { exact: false }),
     ).toBeFocused();
     await deleteSection.getByRole('button', { name: 'Keep Ștefan the Keeper' }).click();
     await deleteSection.getByRole('button', { name: 'Delete character' }).click();

@@ -146,7 +146,7 @@ test.describe('the chapter editor offline, in a conflict and on paste (S1-E3-02b
     await typeAndLeave(laptopPage, ' De pe laptop.');
     await expect(saveStatus(laptopPage)).toHaveText(/Saved at \d/);
     await typeAndLeave(phonePage, ' De pe telefon.');
-    await expect(saveStatus(phonePage)).toHaveText(/changed on another device/);
+    await expect(saveStatus(phonePage)).toHaveText(/changed on another device/i);
     // Under the save line: Keep this version and Compare versions (the bar shows Compare too).
     await expect(phonePage.getByRole('button', { name: 'Keep this version' })).toBeVisible();
     await phonePage
@@ -204,7 +204,7 @@ test.describe('the chapter editor offline, in a conflict and on paste (S1-E3-02b
     await typeAndLeave(laptopPage, ' De pe laptop.');
     await expect(saveStatus(laptopPage)).toHaveText(/Saved at \d/);
     await typeAndLeave(phonePage, ' De pe telefon.');
-    await expect(saveStatus(phonePage)).toHaveText(/changed on another device/);
+    await expect(saveStatus(phonePage)).toHaveText(/changed on another device/i);
 
     await phonePage.getByRole('button', { name: 'Keep this version' }).click();
     await expect(saveStatus(phonePage)).toHaveText(/Saved at \d/);

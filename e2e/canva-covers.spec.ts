@@ -107,13 +107,13 @@ test.describe('design a cover in Canva (S1-E3-12)', () => {
 
   test('saying no on the consent page shares nothing', async ({ browser }) => {
     const page = await openAsWriter(browser, settingsAddress);
-    await expect(page.getByText('Canva’s rules apply there')).toBeVisible();
+    await expect(page.getByText('under Canva’s rules')).toBeVisible();
     const tab = await pressDesignInCanva(page);
     await expect(tab.getByRole('heading', { name: /connect your account/ })).toBeVisible();
     await tab.getByRole('link', { name: 'Cancel' }).click();
     // Board D11: the heading says it, the line under it says why.
     await expect(tab.getByRole('heading', { level: 1, name: 'Nothing was shared' })).toBeVisible();
-    await expect(tab.getByText('nothing was shared with Canva')).toBeVisible();
+    await expect(tab.getByText('so nothing was shared')).toBeVisible();
     await expect(tab.getByRole('link', { name: 'Back to story settings' })).toBeVisible();
     expect(
       runSql(`select count(*) from public.canva_connections where user_id = '${writerId}'`),

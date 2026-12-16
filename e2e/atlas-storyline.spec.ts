@@ -401,7 +401,9 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     await expect
       .poll(() => columnTitles(page, 'Act I'), { timeout: 500 })
       .toEqual(['Furtuna', 'Calmul']);
-    await expect(page.getByText('Couldn’t move the chapter, so the board shows')).toBeVisible();
+    await expect(
+      page.getByText('Couldn’t move the chapter. The board shows the saved order'),
+    ).toBeVisible();
     await expect.poll(() => columnTitles(page, 'Act II')).toContain('Calmul');
     await expect.poll(bookOrder).toBe('Furtuna,Calmul,Zorii');
     await page.context().close();
