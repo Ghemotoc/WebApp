@@ -127,7 +127,7 @@ test.describe('Download the Atlas (PREMIUM-3)', () => {
     const page = await openGlance(browser);
     const dialog = await openDialog(page);
     await expect(dialog.getByRole('radio', { name: 'Whole series' })).toBeChecked();
-    await expect(dialog.getByText(/A PDF named “Cărțile minei Atlas /)).toBeVisible();
+    await expect(dialog.getByText(/A PDF, “Cărțile minei Atlas /)).toBeVisible();
     const saving = page.waitForEvent('download');
     await dialog.getByRole('button', { name: 'Download PDF' }).click();
     await expectPdf(await saving);
