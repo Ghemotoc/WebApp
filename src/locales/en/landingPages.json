@@ -334,12 +334,12 @@
     "none": "No stories to show yet."
   },
   "remindMe": {
-    "offer": "Entries open on {{date}}. We’ll send you one notification that day, nothing else.",
+    "offer": "Entries open on {{date}}. Get one notification that day, nothing else.",
     "isSet": "We’ll remind you on {{date}}, with one notification.",
     "ask": "Remind me",
     "cancel": "Don’t remind me",
     "open": "Entries are open.",
-    "signIn": "Entries open on {{date}}. Log in and we’ll remind you that day.",
+    "signIn": "Entries open on {{date}}. Log in for a reminder that day.",
     "signInLink": "Log in",
     "failed": "Couldn’t save that. Try again.",
     "previewNote": "Signed-in readers can ask here for one notification on the day entries open."

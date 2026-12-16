@@ -48,8 +48,8 @@
     "added": "adăugat pe {{date}}",
     "sideLabel": "Parcurs de învățare",
     "orderLine_one": "{{count}} ghid.",
-    "orderLine_few": "{{count}} ghiduri, în ordinea în care echipa îți sugerează să le citești.",
-    "orderLine_other": "{{count}} de ghiduri, în ordinea în care echipa îți sugerează să le citești.",
+    "orderLine_few": "{{count}} ghiduri, în ordinea sugerată de citit.",
+    "orderLine_other": "{{count}} de ghiduri, în ordinea sugerată de citit.",
     "inThisGuide": "În acest ghid",
     "asideLabel": "Despre acest ghid"
   }
