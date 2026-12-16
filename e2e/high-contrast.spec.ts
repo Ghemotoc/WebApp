@@ -112,7 +112,7 @@ test.describe('Settings › Appearance: High contrast (CONTRAST-1)', () => {
 
     // Step 3: it is saved on the account.
     await expect(
-      page.locator('#appearance').getByText('Saved. Every device you sign in on shows it.'),
+      page.locator('#appearance').getByText('Saved on every device you log in on.'),
     ).toBeVisible();
     expect(
       runSql(`select high_contrast::text from public.profiles where handle = 'adult_writer'`),

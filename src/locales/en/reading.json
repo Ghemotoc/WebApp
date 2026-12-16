@@ -15,7 +15,7 @@
     "commentsOff": "Off",
     "commentsPaused": "Paused until {{when}}",
     "unavailableTitle": "This story isn’t available",
-    "unavailableBody": "It may not be published yet, it may be rated for older readers, it may have been removed, or the link may be wrong.",
+    "unavailableBody": "Not published yet, rated for older readers, removed, or a wrong link.",
     "goHome": "Go to Home",
     "loadFailed": "Couldn’t load this story. Try again.",
     "ratingLabel": "Rating",
@@ -33,9 +33,9 @@
     "noChaptersOwner": "No chapters yet. Write chapter one from Writing.",
     "draftChapter": "Draft",
     "scheduledChapter": "Scheduled",
-    "notPublicYet": "Only you can see this story until you publish a chapter. This is how readers will see it.",
+    "notPublicYet": "Only you see this until chapter one is out. Readers will see it like this.",
     "seeProfile": "See profile",
-    "copiedWorkNote": "Moderators found that parts of this story copy a published work.",
+    "copiedWorkNote": "Moderators found parts copied from a published work.",
     "statsLabel": "Story numbers",
     "reads_one": "{{value}} read",
     "reads_few": "{{value}} reads",
@@ -73,12 +73,12 @@
       "fromAtlas": "From the writer’s Story Atlas."
     },
     "youAreHere": "You are here, {{percent}}%",
-    "youAreHereLink": "You are here, {{percent}}% through chapter {{number}}. Go back to that place",
-    "youAreHereLinkNamed": "You are here, {{percent}}% through {{kindInSentence}}. Go back to that place",
-    "appOnly": "{{writer}} publishes this story in the app only. The chapter list is here, and the chapters open in the app.",
+    "youAreHereLink": "You’re {{percent}}% through chapter {{number}}. Go back there",
+    "youAreHereLinkNamed": "You’re {{percent}}% through {{kindInSentence}}. Go back there",
+    "appOnly": "{{writer}} publishes this in the app only. Chapters listed here open in the app.",
     "appOnlyPill": "In the app only",
     "rankingPlace": "#{{place}} in {{category}}",
-    "followNote": "A notification comes when a new chapter is out. Unfollow any time.",
+    "followNote": "Get a notification for each new chapter. Unfollow any time.",
     "words_one": "{{value}} word",
     "words_few": "{{value}} words",
     "words_other": "{{value}} words",
@@ -90,7 +90,7 @@
     "fanFictionLabel": "Fan fiction",
     "parodyLabel": "Parody",
     "whereToReadLabel": "Where to read",
-    "followersPublicNote": "The number of followers is public. Only {{name}} can see who they are.",
+    "followersPublicNote": "The follower count is public. Only {{name}} sees who they are.",
     "sideColumnLabel": "About this story",
     "showAllChapters_one": "Show {{count}} chapter",
     "showAllChapters_few": "Show all {{count}} chapters",
@@ -118,9 +118,9 @@
     "ratingTipLabel": "What {{rating}} means",
     "ratingTip": {
       "all_ages": "All ages: anyone can read it.",
-      "13_plus": "13+: for readers 13 and over. Peril and strong feelings, no explicit scenes.",
-      "16_plus": "16+: for readers 16 and over. Stronger themes; the writer says why in the content note.",
-      "18_plus": "18+: for adults only. Hidden from anyone under 18."
+      "13_plus": "13+: peril and strong feelings, no explicit scenes.",
+      "16_plus": "16+: stronger themes, explained in the content note.",
+      "18_plus": "18+: adults only. Hidden from anyone under 18."
     },
     "chapterRead": "Read",
     "placePercent": "{{percent}}%",
@@ -182,10 +182,10 @@
     "readNext": "Next: chapter {{number}}",
     "readNext_poem": "Next: poem {{number}}",
     "readNextNamed": "Next: {{kind}}",
-    "latestChapter": "That’s the latest chapter so far.",
+    "latestChapter": "That’s the latest chapter.",
     "moreBy": "More by {{name}}",
     "whatNext": "What next",
-    "storyComplete": "{{story}} moves to Finished in the Library, and followers get one last notification.",
+    "storyComplete": "{{story}} moves to Finished in the Library. Followers get one last notification.",
     "nextChapterDay": "Next chapter {{day}}",
     "lastChapterDay": "Last chapter {{day}}",
     "chapterDay": {
@@ -197,17 +197,17 @@
     "backToStory": "Back to the story",
     "signIn": "Log in",
     "unavailableTitle": "This chapter isn’t available",
-    "unavailableBody": "It may not be published, it may be rated for older readers, it may have been removed, or the link may be wrong.",
+    "unavailableBody": "Not published, rated for older readers, removed, or a wrong link.",
     "loadFailed": "Couldn’t load this chapter. Try again.",
-    "copyNotice": "On the web, right-click and copying are turned off for chapters. That makes copying harder, but it can’t stop screenshots. {{penName}} keeps all the rights to this story.",
+    "copyNotice": "Right-click and copying are off for chapters on the web. That makes copying harder but can’t stop screenshots. {{penName}} keeps every right to this story.",
     "reportLabel": "chapter {{number}} of {{story}}",
     "reportLabelNamed": "{{kind}} of {{story}}",
-    "savedPlace": "You stopped {{percent}}% of the way through this chapter.",
-    "savedPlace_poem": "You stopped {{percent}}% of the way through this poem.",
+    "savedPlace": "You stopped {{percent}}% through this chapter.",
+    "savedPlace_poem": "You stopped {{percent}}% through this poem.",
     "goToSavedPlace": "Go back there",
     "sharedPassage": {
-      "found": "You opened a link to a passage. It’s highlighted below.",
-      "notFound": "You opened a link to a passage that isn’t in this chapter any more. The writer may have changed it.",
+      "found": "The shared passage is highlighted below.",
+      "notFound": "The shared passage isn’t in this chapter any more. The writer may have changed it.",
       "fromStart": "Read from the start"
     },
     "paragraphComments": {
@@ -215,9 +215,9 @@
       "count_one": "{{count}} comment on this paragraph",
       "count_few": "{{count}} comments on this paragraph",
       "count_other": "{{count}} comments on this paragraph",
-      "earlier_one": "{{count}} comment on an earlier version of this chapter",
-      "earlier_few": "{{count}} comments on an earlier version of this chapter",
-      "earlier_other": "{{count}} comments on an earlier version of this chapter",
+      "earlier_one": "{{count}} comment on an earlier version",
+      "earlier_few": "{{count}} comments on an earlier version",
+      "earlier_other": "{{count}} comments on an earlier version",
       "sheetLabel": "Comments on this paragraph",
       "earlierSheetLabel": "Comments on an earlier version",
       "writerAnswered": "{{name}}, the writer answered"
@@ -250,7 +250,7 @@
       "button_other": "{{count}} comments on: {{words}}",
       "comment": "Add a note",
       "tooLong": "Select less to comment",
-      "tooLongHint": "Up to {{limit}} characters. These words have {{count}}.",
+      "tooLongHint": "Up to {{limit}} characters. This has {{count}}.",
       "barLabel": "Comment on the chosen words"
     },
     "storyButton": "Story",
@@ -295,11 +295,11 @@
     "moreChapters_other": "{{count}} more chapters",
     "promptTitle": "Log in to read on",
     "promptBody": "Reading and writing on {{productName}} are free, with no tracking ads. Log in, or join: anyone 18 or over can, from any country.",
-    "appsNote": "{{productName}} is on the web for now. The desktop and phone apps come after the web launch.",
+    "appsNote": "{{productName}} is on the web for now. Desktop and phone apps come later.",
     "noPreviewTitle": "No preview for this story",
-    "noPreviewBody_16_plus": "The writer rated it 16+. We don’t know the age of visitors who aren’t logged in, so they see the story’s details but none of the text.",
-    "noPreviewBody_18_plus": "The writer rated it 18+. We don’t know the age of visitors who aren’t logged in, so they see the story’s details but none of the text.",
-    "noPreviewLogIn": "Log in to check if you can read it"
+    "noPreviewBody_16_plus": "Rated 16+. Visitors who aren’t logged in see the details, not the text.",
+    "noPreviewBody_18_plus": "Rated 18+. Visitors who aren’t logged in see the details, not the text.",
+    "noPreviewLogIn": "Log in to see if you can read it"
   },
   "linkPreview": {
     "byWriter": "by {{name}}",
@@ -322,7 +322,7 @@
     "count_few": "{{count}} likes",
     "count_other": "{{count}} likes",
     "readOnly": "This account can’t like chapters yet.",
-    "failed": "Couldn’t save the like, so it’s back as it was. Try again."
+    "failed": "Couldn’t save the like. Try again."
   },
   "storyLikes": {
     "like": "Like",
@@ -336,7 +336,7 @@
   },
   "embed": {
     "removed": "[Removed by the moderation team]",
-    "notLoaded": "This music or video couldn’t be loaded.",
+    "notLoaded": "Couldn’t load this music or video.",
     "groupLabel": {
       "music": "Music from {{service}}",
       "video": "Video from {{service}}"
@@ -351,7 +351,7 @@
       "video": "Video · {{service}}"
     },
     "cookies": "Plays from {{service}}. {{service}} may use cookies.",
-    "terms": "Once you press play, {{service}}’s own terms and age rules apply.",
+    "terms": "Once it plays, {{service}}’s terms and age rules apply.",
     "stop": "Stop",
     "addedBy": "Added by {{name}}",
     "reportLabel": {
@@ -361,12 +361,12 @@
   },
   "appOnly": {
     "title": "This story is only in the app",
-    "body": "{{writer}} chose to publish this story in the {{productName}} app only. The app gives writers more privacy and more control over their work, and makes chapters harder to copy.",
+    "body": "{{writer}} publishes this in the {{productName}} app only, for more privacy, more control and chapters that are harder to copy.",
     "backToStory": "Back to the story"
   },
   "adultQuestion": {
     "title": "For mature readers",
-    "body": "{{writer}} wrote this story for older readers. Say you are 18 or over to read it. Your answer stays in this browser only.",
+    "body": "{{writer}} wrote this for older readers. Confirm you’re 18 or over to read it. The answer stays in this browser.",
     "confirm": "I’m 18 or over, show it",
     "logIn": "Log in instead",
     "backToStory": "Back to the story"
@@ -385,8 +385,8 @@
     "translatedFromBy": "Translated from {{language}} by {{name}}"
   },
   "unavailableHere": {
-    "title": "Sorry, this book isn’t available in your country",
-    "body": "Search for another story, or go to the home page.",
+    "title": "This book isn’t available in this country",
+    "body": "Search for another story or go home.",
     "goHome": "Go to the home page",
     "search": "Search stories"
   },
@@ -437,9 +437,9 @@
   },
   "missingParts": {
     "heading": "Parts",
-    "summary_one": "{{have}} of {{count}} part is in the library. The others are listed in their place, greyed out.",
-    "summary_few": "{{have}} of {{count}} parts are in the library. The others are listed in their place, greyed out.",
-    "summary_other": "{{have}} of {{count}} parts are in the library. The others are listed in their place, greyed out.",
+    "summary_one": "{{have}} of {{count}} part is in the library. The rest show greyed out.",
+    "summary_few": "{{have}} of {{count}} parts are in the library. The rest show greyed out.",
+    "summary_other": "{{have}} of {{count}} parts are in the library. The rest show greyed out.",
     "readerSummary_one": "{{have}} of {{count}} part is in the library.",
     "readerSummary_few": "{{have}} of {{count}} parts are in the library.",
     "readerSummary_other": "{{have}} of {{count}} parts are in the library.",
@@ -458,7 +458,7 @@
     "listRange": "Parts 1 to {{shown}} of {{count}}",
     "showNext": "Show the next {{count}}",
     "whyHeading": "Why some are missing",
-    "whyText": "This edition has {{have}} of the {{count}} parts. The others have no free edition in the library yet.",
+    "whyText": "This edition has {{have}} of {{count}} parts. The rest have no free edition here yet.",
     "tellUs": "Tell us about a free edition",
     "reading": "Reading",
     "minutes_one": "{{count}} min",

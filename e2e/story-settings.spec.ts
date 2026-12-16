@@ -114,7 +114,7 @@ test.describe('story status, settings and deletion (S1-E3-05)', () => {
     const page = await openAsPersona(browser, 'adult_writer', `/s/${slug}`);
     await expect(page.getByRole('heading', { level: 1, name: 'Stația meteo' })).toBeVisible();
     await expect(
-      page.getByText('Only you can see this story until you publish', { exact: false }),
+      page.getByText('Only you see this until chapter one is out', { exact: false }),
     ).toBeVisible();
     await expect(page.getByText('Lia Scrie').first()).toBeVisible();
     // The owner can't report their own story, so the shared Report button isn't shown to them

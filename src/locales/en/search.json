@@ -2,11 +2,11 @@
   "page": {
     "documentTitle": "Search · {{productName}}",
     "heading": "Search",
-    "tooShort": "Type at least 2 letters to search.",
-    "loadFailed": "Search isn’t working right now. Try again in a moment.",
+    "tooShort": "Type at least 2 letters.",
+    "loadFailed": "Search isn’t working. Try again shortly.",
     "writersToTry": "Writers to try",
     "sideLabel": "Writers to try",
-    "start": "Find a story by its title, a tag or its writer’s name."
+    "start": "Search by title, tag or writer."
   },
   "form": {
     "label": "Search stories, writers and Together",
@@ -49,7 +49,7 @@
     "heading": "Recent searches",
     "clear": "Clear",
     "remove": "Remove “{{term}}” from recent searches",
-    "note": "Kept in this browser only. Only you see them."
+    "note": "Kept in this browser. Only you see them."
   },
   "tabs": {
     "label": "Results",
@@ -96,7 +96,7 @@
     "none": "No stories match “{{term}}”",
     "tipSpelling": "Check the spelling.",
     "tipFewer": "Use fewer or shorter words.",
-    "tipTag": "Search for a tag, such as “fantasy”.",
+    "tipTag": "Try a tag, such as “fantasy”.",
     "headingFiltered_one": "{{count}} story",
     "headingFiltered_few": "{{count}} stories",
     "headingFiltered_other": "{{count}} stories",

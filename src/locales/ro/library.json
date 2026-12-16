@@ -3,10 +3,10 @@
   "title": "Bibliotecă",
   "signedOut": {
     "title": "Păstrează o bibliotecă",
-    "body": "Intră în cont ca să păstrezi povești pentru mai târziu și să continui de unde ai rămas, pe orice dispozitiv.",
+    "body": "Intră în cont să păstrezi povești și să continui de unde ai rămas, pe orice dispozitiv.",
     "logIn": "Intră în cont"
   },
-  "loadFailed": "Biblioteca nu s-a putut încărca. Încearcă din nou.",
+  "loadFailed": "Nu am putut încărca biblioteca. Încearcă din nou.",
   "continue": {
     "heading": "Continuă lectura",
     "by": "de",
@@ -31,7 +31,7 @@
     "completed": "Poveste încheiată",
     "button": "Continuă",
     "buttonLabel": "Continuă {{title}}",
-    "empty": "Poveștile pe care începi să le citești apar aici, cu locul unde ai rămas.",
+    "empty": "Poveștile începute apar aici, cu locul unde ai rămas.",
     "findStory": "Găsește o poveste"
   },
   "shelves": {
@@ -47,8 +47,8 @@
     "chapterNamed": "{{kindInSentence}}",
     "notStarted": "neîncepută",
     "empty": {
-      "reading": "Încă nimic aici. Deschide orice capitol și povestea ajunge pe acest raft.",
-      "saved": "Nimic păstrat pentru mai târziu. Folosește „Bibliotecă” pe pagina unei povești ca s-o păstrezi.",
+      "reading": "Încă nimic. Deschide orice capitol și povestea ajunge aici.",
+      "saved": "Nimic păstrat. Apasă „Bibliotecă” pe pagina unei povești.",
       "finished": "Poveștile citite până la capăt ajung aici."
     },
     "mine": {
@@ -56,9 +56,9 @@
       "draft": "Ciornă",
       "ongoing": "În curs",
       "completed": "Terminată",
-      "loadFailed": "Nu ți-am putut încărca poveștile. Încearcă din nou.",
+      "loadFailed": "Nu am putut încărca poveștile. Încearcă din nou.",
       "openWrite": "Deschide Scrie",
-      "footer": "Doar tu vezi lista asta. Cifrele, notițele și toate uneltele poveștii sunt în Scrie."
+      "footer": "Doar tu vezi lista. Cifrele, notițele și uneltele poveștii sunt în Scrie."
     },
     "tabs": {
       "reading": "Citesc acum",
@@ -69,13 +69,13 @@
   },
   "following": {
     "heading": "Ce urmărești",
-    "intro": "Primești o notificare când publică ceva nou.",
+    "intro": "Primești o notificare când publică.",
     "writers": "Scriitori · {{count}}",
     "stories": "Povești · {{count}}",
     "lastUpdate": "ultima actualizare {{when}}",
     "nothingYet": "nimic publicat încă",
-    "noWriters": "Încă nu urmărești niciun scriitor. Folosește „Urmărește” pe profilul unui scriitor.",
-    "noStories": "Încă nu urmărești nicio poveste. Folosește „Urmărește povestea” pe pagina unei povești.",
+    "noWriters": "Încă niciun scriitor urmărit. Apasă „Urmărește” pe un profil.",
+    "noStories": "Încă nicio poveste urmărită. Apasă „Urmărește povestea” pe pagina unei povești.",
     "new": "Nou",
     "notificationSettings": "Setări pentru notificări",
     "empty": "Urmărește scriitori și povești ca să afli când apare ceva nou.",
@@ -84,7 +84,7 @@
   "button": {
     "label": "Bibliotecă",
     "none": "Nu e în bibliotecă",
-    "saveFailed": "Nu s-a salvat, așa că raftul a revenit cum era. Încearcă din nou.",
+    "saveFailed": "Nu am putut salva raftul. Încearcă din nou.",
     "logIn": "Intră în cont ca s-o păstrezi",
     "addToLibrary": "Adaugă în bibliotecă",
     "inLibrary": "În bibliotecă",
@@ -97,22 +97,22 @@
   "continueChapterNamed": "Continuă {{kindInSentence}}",
   "habit": {
     "heading": "Zile de citit",
-    "offBody": "Numără zilele în care citești și pune-ți o țintă zilnică. Doar tu o vezi.",
+    "offBody": "Numără zilele de citit și pune o țintă zilnică. Doar tu o vezi.",
     "turnOn": "Pornește",
     "privateFact": "Privat",
-    "privateTip": "Nimeni altcineva nu vede zilele de citit. Păstrăm minutele din fiecare zi, timp de două săptămâni.",
+    "privateTip": "Doar tu vezi zilele de citit. Minutele zilnice se păstrează două săptămâni.",
     "privateTipLabel": "Despre zilele de citit",
     "target": "Ținta zilnică, în minute",
     "remindMe": "Amintește-mi dacă n-am atins-o",
     "reminderTime": "Ora",
-    "quietHoursError": "Alege o oră între 07:00 și 22:00. Doar atunci pot primi memento-uri cei sub 18 ani.",
-    "targetOutOfRange": "Alege un număr de minute de la 1 la 600.",
+    "quietHoursError": "Alege o oră între 07:00 și 22:00, când memento-urile pot ajunge la cei sub 18 ani.",
+    "targetOutOfRange": "Alege între 1 și 600 de minute.",
     "needsTarget": "Pune întâi o țintă zilnică, ca memento-ul să știe când mai ai de citit.",
     "needsTime": "Alege ora pentru memento.",
     "saved": "Salvat.",
     "saveFailed": "Nu s-a salvat. Încearcă din nou.",
     "turnOff": "Oprește și șterge minutele",
-    "turnOffConfirm": "Se șterg ținta, memento-ul și minutele numărate până acum.",
+    "turnOffConfirm": "Se șterg ținta, memento-ul și minutele de până acum.",
     "turnOffYes": "Da, oprește",
     "keepIt": "Păstrează",
     "changeFailed": "N-a mers. Încearcă din nou.",
@@ -134,14 +134,14 @@
   "thanks": {
     "button": "Spune că ai terminat povestea",
     "sent": "Trimis",
-    "hint": "Persoana care a scris-o vede numele tău și că ai terminat povestea. Fără mesaj, doar un mulțumesc.",
-    "sentNote": "Trimis. Persoana care a scris povestea va vedea că ai terminat-o.",
+    "hint": "Autorul vede numele tău și că ai terminat. Fără mesaj, doar mulțumiri.",
+    "sentNote": "Trimis. Autorul va vedea că ai terminat.",
     "failed": "Nu am putut trimite. Încearcă din nou.",
-    "notActive": "Poți trimite asta după ce contul tău e gata să participe."
+    "notActive": "Disponibil când contul poate participa."
   },
   "lists": {
     "heading": "Rafturi",
-    "loadFailed": "Rafturile nu au putut fi încărcate. Încearcă din nou.",
+    "loadFailed": "Nu am putut încărca rafturile. Încearcă din nou.",
     "count_one": "{{count}} poveste",
     "count_few": "{{count}} povești",
     "count_other": "{{count}} de povești",
@@ -163,21 +163,21 @@
       "removeLabel": "Scoate de pe {{name}}",
       "close": "Închide",
       "rowOn": "{{stories}} · povestea e pe el",
-      "inHistory": "Povestea e deja în Istoric. Rafturile sunt în plus."
+      "inHistory": "E deja în Istoric. Rafturile sunt în plus."
     },
     "errors": {
-      "nameLength": "Numele unui raft are între 1 și 60 de caractere.",
-      "nameHtml": "Numele unui raft este text simplu, fără HTML.",
+      "nameLength": "Folosește între 1 și 60 de caractere.",
+      "nameHtml": "Doar text simplu, fără HTML.",
       "nameTaken": "Alt raft are acest nume. Alege altul.",
-      "tooManyStories": "Raftul e plin. Scoate o poveste ca să faci loc.",
-      "notActive": "Acest cont nu poate face public un raft acum.",
+      "tooManyStories": "Raft plin. Scoate o poveste ca să faci loc.",
+      "notActive": "Contul nu poate face rafturi publice acum.",
       "saveFailed": "Nu s-a salvat. Încearcă din nou."
     },
     "page": {
       "documentTitle": "{{name}} · {{productName}}",
       "breadcrumb": "Unde se află acest raft",
       "unknown": "Nu există un astfel de raft",
-      "unknownBody": "Poate este privat sau a fost șters.",
+      "unknownBody": "Privat sau șters.",
       "backToLibrary": "Înapoi la Bibliotecă",
       "madeBy": "Un raft de la",
       "reportLabel": "raftul „{{name}}”",
@@ -185,7 +185,7 @@
       "saveName": "Salvează numele",
       "saved": "Salvat",
       "audienceLabel": "Cine îl vede",
-      "audienceHint": "Un raft public își arată numele, poveștile de pe el și numele de utilizator al celui care l-a făcut.",
+      "audienceHint": "Public arată numele, poveștile și numele de utilizator al celui care l-a făcut.",
       "remove": "Scoate",
       "removeLabel": "Scoate {{title}} de pe acest raft",
       "delete": "Șterge raftul",
@@ -193,11 +193,11 @@
       "deleteYes": "Da, șterge",
       "deleteKeep": "Păstrează",
       "emptyTitle": "Nicio poveste încă",
-      "emptyOther": "Nimic de pe acest raft nu îți este deschis acum.",
+      "emptyOther": "Nimic de aici nu îți e deschis acum.",
       "discover": "Caută povești",
       "removedUndo": "Ai scos „{{title}}” de pe raft.",
       "rename": "Redenumește",
-      "orderNote": "Cărțile rămân în ordinea în care au fost adăugate. Până la 18 ani, doar tu vezi un raft.",
+      "orderNote": "Cărțile rămân în ordinea adăugării. Rafturile rămân private până la 18 ani.",
       "chapterOf": "Capitolul {{number}} din {{total}}",
       "chapterNumberOnly": "Capitolul {{number}}",
       "chapterNamed": "{{kind}}"
@@ -211,8 +211,8 @@
   "offline": {
     "heading": "Descărcate pentru citit offline",
     "state": "Vine cu aplicațiile",
-    "body": "Cititul offline vine cu aplicațiile {{productName}} pentru calculatoare și telefoane, după testul din martie 2027. Descărcările rămân încuiate în aplicație, așa că nu pot fi deschise ca fișiere în altă parte, și sunt șterse după 30 de zile sau imediat ce ieși din cont.",
-    "website": "Pe site nu ai nimic de descărcat. Până apar aplicațiile, citești online aici, pe orice dispozitiv pe care intri în cont."
+    "body": "Cititul offline vine cu aplicațiile {{productName}} pentru calculatoare și telefoane. Descărcările rămân încuiate în aplicație și se șterg după 30 de zile sau imediat la ieșirea din cont.",
+    "website": "Pe site nu ai nimic de descărcat. Citești online pe orice dispozitiv pe care intri în cont."
   },
   "goal": {
     "heading": "Doar tu vezi asta",
@@ -225,7 +225,7 @@
     "noneBody": "Opțional. Alege ce citești și cât.",
     "set": "Alege o țintă",
     "formHeading": "Ținta de citit",
-    "formIntro": "O poveste se numără când ajunge pe raftul Terminate. Doar tu vezi ținta.",
+    "formIntro": "O poveste contează când ajunge la Terminate. Doar tu vezi ținta.",
     "form": "Ce citești",
     "forms": {
       "any": "Orice poveste",
@@ -236,12 +236,12 @@
     },
     "count": "Povești pe lună",
     "countHint": "Între 1 și 50.",
-    "countMissing": "Scrie câte povești pe lună, între 1 și 50.",
+    "countMissing": "Scrie între 1 și 50 de povești pe lună.",
     "save": "Salvează ținta",
     "cancel": "Renunță",
     "remove": "Șterge ținta",
-    "saveFailed": "Ținta nu s-a salvat. Încearcă din nou.",
-    "loadFailed": "Ținta de citit nu se poate citi acum."
+    "saveFailed": "Nu am putut salva ținta. Încearcă din nou.",
+    "loadFailed": "Nu am putut încărca ținta de citit."
   },
   "tabs": {
     "label": "Bibliotecă",

@@ -141,7 +141,7 @@ test.describe('the last chapter (CALM-6)', () => {
     const reader = await openAsReader(browser);
     const whatNext = reader.getByRole('region', { name: 'What next' });
     await expect(whatNext).toContainText(
-      'Stația meteo moves to Finished in the Library, and followers get one last notification.',
+      'Stația meteo moves to Finished in the Library. Followers get one last notification.',
     );
     const about = reader.getByTestId('chapter-end-about');
     await about.scrollIntoViewIfNeeded();

@@ -99,18 +99,16 @@ test.describe('hide a story in chosen countries (COUNTRY-1)', () => {
       width: 390,
     });
     await expect(
-      page.getByRole('heading', { name: 'Sorry, this book isn’t available in your country' }),
+      page.getByRole('heading', { name: 'This book isn’t available in this country' }),
     ).toBeVisible();
-    await expect(page.getByText('Search for another story, or go to the home page.')).toBeVisible();
+    await expect(page.getByText('Search for another story or go home.')).toBeVisible();
     await expect(page.getByText(chapterText)).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Search stories' })).toBeVisible();
     // COUNTRY-3: the book page opens, with the notice where the read button was.
     await page.goto(`/s/${storySlug}`);
     await expect(page.getByRole('heading', { name: 'Stația meteo', level: 1 })).toBeVisible();
     await expect(
-      page
-        .getByRole('status')
-        .filter({ hasText: 'Sorry, this book isn’t available in your country' }),
+      page.getByRole('status').filter({ hasText: 'This book isn’t available in this country' }),
     ).toBeVisible();
     await expect(page.getByRole('link', { name: 'Start reading' })).toHaveCount(0);
     const overflow = await page.evaluate(
@@ -140,7 +138,7 @@ test.describe('hide a story in chosen countries (COUNTRY-1)', () => {
       const page = await context.newPage();
       await checkScreen(page, { ...view, language: 'en' });
       await expect(
-        page.getByText('Sorry, this book isn’t available in your country').first(),
+        page.getByText('This book isn’t available in this country').first(),
       ).toBeVisible();
       await context.close();
     });

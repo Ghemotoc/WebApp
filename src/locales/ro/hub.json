@@ -2,7 +2,7 @@
   "hub": {
     "documentTitle": "Spațiul scriitorilor · {{productName}}",
     "heading": "Tot ce trebuie pentru următorul capitol.",
-    "signedOut": "Conectează-te ca să vezi concursurile, ghidurile și instrumentele de scris.",
+    "signedOut": "Intră în cont pentru concursuri, ghiduri și unelte de scris.",
     "logIn": "Intră în cont",
     "contests": {
       "closesToday": "Se închide azi",
@@ -16,10 +16,10 @@
       "entries_one": "{{count}} înscriere",
       "entries_few": "{{count}} înscrieri",
       "entries_other": "{{count}} de înscrieri",
-      "howToEnter": "Înscrie o poveste din setările ei, la Concursuri.",
+      "howToEnter": "Te înscrii din setările poveștii, la Concursuri.",
       "open": "Vezi concursul",
       "openLabel": "Vezi concursul: {{name}}",
-      "none": "Niciun concurs nu primește înscrieri acum. Concursurile noi apar aici.",
+      "none": "Niciun concurs deschis pentru înscrieri. Cele noi apar aici.",
       "loadFailed": "Nu am putut încărca concursurile. Încearcă din nou.",
       "heading": "Deschise acum pentru înscrieri",
       "enter": "Intră în concurs",
@@ -27,7 +27,7 @@
       "rules": "Reguli și premii",
       "more": "Mai multe concursuri",
       "emptyHeading": "Concursuri",
-      "empty": "Niciun concurs nu e deschis acum. Cele noi apar aici.",
+      "empty": "Niciun concurs deschis. Cele noi apar aici.",
       "moreEmpty": "Niciun alt concurs nu e deschis acum.",
       "andResults": "Concursuri și rezultate",
       "ourContest": "Concurs {{productName}}",
@@ -95,7 +95,7 @@
       "closesIn_other": "Se închide în {{count}} de zile",
       "paid": "Plătit",
       "openLabel": "{{title}} (deschide pagina organizatorului într-o filă nouă)",
-      "outsideNote": "Apelurile vin de la alți organizatori. Citește regulile lor înainte să trimiți texte.",
+      "outsideNote": "De la organizatori externi. Citește regulile lor înainte să trimiți.",
       "loadFailed": "Nu am putut încărca apelurile de texte. Încearcă din nou.",
       "intro": "Reviste și antologii care caută scriitori.",
       "empty": "Niciun apel nu e deschis acum."
@@ -129,7 +129,7 @@
         "plays": "Teatru"
       },
       "loadFailed": "Nu am putut încărca scriitorul săptămânii. Încearcă din nou.",
-      "empty": "Încă nu avem un scriitor al săptămânii. Echipa alege unul în fiecare săptămână."
+      "empty": "Încă niciun scriitor al săptămânii. Echipa alege unul săptămânal."
     },
     "writingDays": {
       "heading": "Zile de scris",
@@ -149,8 +149,8 @@
         "today": "{{weekday}}, azi",
         "rest": "{{weekday}}, zi de pauză"
       },
-      "missedDay": "Ai ratat o zi? Nu te învinovăți. Poți începe din nou azi.",
-      "homeNote": "Ai ratat o zi? Nu te învinovăți. Poți începe din nou azi.",
+      "missedDay": "Ai ratat o zi? Reîncepe azi.",
+      "homeNote": "Ai ratat o zi? Reîncepe azi.",
       "streak_one": "Serie de {{count}} zi, cu două zile de pauză pe săptămână",
       "streak_few": "Serie de {{count}} zile, cu două zile de pauză pe săptămână",
       "streak_other": "Serie de {{count}} de zile, cu două zile de pauză pe săptămână",
@@ -180,10 +180,10 @@
     "invitation": {
       "eyebrow": "Invitație",
       "heading": "Echipa te-a ales scriitorul săptămânii",
-      "body": "Între {{from}} și {{to}}, Spațiul scriitorilor le-ar arăta membrilor numele, avatarul și un link către profilul tău, cu acest rând:",
+      "body": "Între {{from}} și {{to}}, Spațiul scriitorilor le-ar arăta membrilor numele, avatarul și linkul profilului tău, cu acest rând:",
       "status": {
         "waiting": "Nimic nu apare până nu accepți.",
-        "agreed": "Ai acceptat. Membrii văd cardul în zilele acelea.",
+        "agreed": "Acceptat. Membrii văd cardul în zilele acelea.",
         "declined": "Ai refuzat. Nimic nu apare."
       },
       "agree": "Accept",
@@ -210,7 +210,7 @@
       "eyebrow": "Sesiuni live",
       "remind": "Amintește-mi",
       "remindLabel": "Amintește-mi: {{title}}",
-      "reminderSet": "Memento setat. O notificare sosește în ora dinaintea începerii.",
+      "reminderSet": "Memento setat pentru ora dinaintea începerii.",
       "open": "Deschide sesiunea",
       "openLabel": "Deschide sesiunea: {{title}} (se deschide într-o filă nouă)",
       "timeNote": "Orele sunt cele de pe ceasul acestui dispozitiv.",
@@ -224,19 +224,19 @@
         "16_plus": "16+",
         "18_plus": "18+"
       },
-      "remindFailed": "Nu am putut schimba mementoul. Poate că sesiunea a început. Încearcă din nou.",
+      "remindFailed": "Nu am putut schimba mementoul; poate sesiunea a început. Încearcă din nou.",
       "loadFailed": "Nu am putut încărca sesiunile live. Încearcă din nou.",
       "kind": "Sesiune",
       "liveTitle": "În direct: {{title}}",
       "empty": "Încă nu sunt sesiuni live programate."
     },
     "homeComment": {
-      "heading": "Echipa ar vrea să arate acest comentariu pe pagina principală",
-      "body": "Vizitatorii ar vedea numele și avatarul tău, comentariul și povestea la care a fost scris:",
+      "heading": "Echipa ar vrea acest comentariu pe prima pagină",
+      "body": "Vizitatorii ar vedea numele, avatarul, comentariul și povestea lui:",
       "place": "{{story}} · Capitolul {{position}}",
       "status": {
         "waiting": "Nimic nu apare până nu accepți.",
-        "agreed": "Ai acceptat. Pagina principală poate arăta comentariul.",
+        "agreed": "Acceptat. Prima pagină îl poate arăta.",
         "declined": "Ai refuzat. Nimic nu apare."
       },
       "withdraw": "Scoate comentariul"
@@ -302,7 +302,7 @@
         "readersWaitingFew": "mai puțin de 5 cititori așteaptă",
         "keepWriting": "Scrie mai departe",
         "noneHeading": "Nimic în lucru",
-        "none": "O poveste, o poezie sau un eseu. Nimeni nu le vede până nu sunt publicate.",
+        "none": "O poveste, o poezie sau un eseu. Nimeni nu le vede până la publicare.",
         "newStory": "Începe o poveste",
         "also": "Tot în ciorne:",
         "and": "și",
@@ -360,14 +360,14 @@
     "contestsPage": {
       "documentTitle": "Concursuri și rezultate · {{productName}}",
       "backToHub": "Înapoi la Spațiul scriitorilor",
-      "intro": "Concursurile deschise pentru înscrieri, cele din clase și rezultatele de până acum. Pagina fiecărui concurs are regulile și clasamentul complet.",
-      "signedOut": "Conectează-te ca să vezi concursurile deschise pentru înscrieri.",
+      "intro": "Concursuri deschise, concursuri din clase și rezultate. Fiecare pagină de concurs are regulile și clasamentul complet.",
+      "signedOut": "Intră în cont să vezi concursurile deschise.",
       "openHeading": "Deschise pentru înscrieri",
       "classesHeading": "În clase",
       "resultsHeading": "Rezultate",
       "resultsOn": "Rezultate pe {{day}}",
       "winner": "Premiul I: {{name}}",
-      "resultsEmpty": "Încă nu sunt rezultate. Concursurile încheiate apar aici după ce juriul le publică.",
+      "resultsEmpty": "Încă niciun rezultat. Apar aici după ce juriul le publică.",
       "resultsLoadFailed": "Nu am putut încărca rezultatele. Încearcă din nou."
     },
     "readingGoal": {
@@ -522,16 +522,16 @@
   "resources": {
     "documentTitle": "Resurse · {{productName}}",
     "heading": "Resurse",
-    "intro": "Află cum să te descurci: drepturile scriitorilor, ghiduri pas cu pas și unde găsești ajutor.",
+    "intro": "Drepturile scriitorilor, ghiduri pas cu pas și unde găsești ajutor.",
     "rights": {
       "heading": "Drepturile scriitorilor",
-      "body": "Poveștile rămân ale celor care le scriu. Scriitorii păstrează toate drepturile asupra operei lor. O arătăm doar acolo unde alege scriitorul, iar orice poveste poate fi descărcată oricând.",
+      "body": "Scriitorii păstrează toate drepturile asupra operei. Poveștile apar doar unde alege autorul și se pot descărca oricând.",
       "link": "Citește pe larg drepturile scriitorilor"
     },
     "guides": {
       "heading": "Ghiduri pas cu pas",
       "intro": "Ajutor pas cu pas pentru folosirea {{productName}}.",
-      "none": "Ghidurile sunt pe drum. Până atunci, Centrul de ajutor are răspunsurile.",
+      "none": "Ghidurile sunt pe drum. Până atunci, Centrul de ajutor are răspunsuri.",
       "loadFailed": "Nu am putut încărca ghidurile. Încearcă din nou."
     },
     "more": {

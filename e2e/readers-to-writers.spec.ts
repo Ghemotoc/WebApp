@@ -140,7 +140,7 @@ test.describe('readers to writers (IDEAS-1 part c)', () => {
     const page = await openAs(browser, 'teacher', `/s/${storySlug}`);
     const button = page.getByRole('button', { name: 'Tell the writer you finished it' });
     await expect(button).toBeVisible();
-    await expect(button).toHaveAccessibleDescription(/No message, only thanks/);
+    await expect(button).toHaveAccessibleDescription(/No message, just thanks/);
     // Step 2: it goes once and the button reads "Sent", also after a reload.
     await button.click();
     await expect(page.getByRole('status').filter({ hasText: 'Sent. The writer' })).toHaveCount(1);
@@ -198,7 +198,7 @@ test.describe('readers to writers (IDEAS-1 part c)', () => {
     expect(link).toMatch(new RegExp(`/s/${storySlug}$`));
     expect(new URL(link).search).toBe('');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(link);
-    await expect(dialog).toContainText('doesn’t include your name or any tracking code');
+    await expect(dialog).toContainText('No name or tracking code in the link');
     await expect(dialog).toContainText(`${storyTitle} · by Lia Scrie`);
     await expect(dialog).toContainText(blurb);
     await expectNoSeriousProblems(page);
@@ -214,7 +214,7 @@ test.describe('readers to writers (IDEAS-1 part c)', () => {
     });
     await page.getByRole('button', { name: `Share the story ${storyTitle}` }).click();
     const dialog = page.getByRole('dialog', { name: 'Share this story' });
-    await expect(dialog).toContainText('the preview shows only its title and rating');
+    await expect(dialog).toContainText('the preview shows only title and rating');
     await expect(dialog).toContainText('16+');
     await expect(dialog).not.toContainText(blurb);
     await expect(dialog).not.toContainText('Lia Scrie');

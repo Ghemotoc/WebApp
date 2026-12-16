@@ -170,9 +170,7 @@ test.describe('"Popular in" a country (MARKETS-2d)', () => {
       .selectOption({ label: 'United Kingdom' });
     await expect(page).toHaveURL(/country=GB/);
     await expect(
-      page.getByText(
-        'United Kingdom: too few stories are ranked there yet, so this is the overall ranking.',
-      ),
+      page.getByText('United Kingdom: too few ranked stories yet, so this is the overall ranking.'),
     ).toBeVisible();
     await page.context().close();
   });

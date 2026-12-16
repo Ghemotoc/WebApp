@@ -3,17 +3,17 @@
   "whatPremiumAdds": "Ce aduce premium",
   "label": "Premium",
   "limitMet": {
-    "characters": "Planul gratuit păstrează {{limit}} personaje pe poveste. Premium nu are limită.",
-    "world_entries": "Planul gratuit păstrează {{limit}} intrări în Lumea poveștii pe poveste. Premium nu are limită.",
-    "ideas": "Planul gratuit păstrează {{limit}} idei pe poveste. Premium nu are limită.",
-    "detail_groups": "Planul gratuit păstrează {{limit}} grupuri de detalii proprii pe poveste. Premium nu are limită.",
-    "acts": "Planul gratuit păstrează {{limit}} acte pe poveste. Premium nu are limită."
+    "characters": "Gratuit păstrează {{limit}} personaje pe poveste. Premium nu are limită.",
+    "world_entries": "Gratuit păstrează {{limit}} intrări în Lumea poveștii pe poveste. Premium nu are limită.",
+    "ideas": "Gratuit păstrează {{limit}} idei pe poveste. Premium nu are limită.",
+    "detail_groups": "Gratuit păstrează {{limit}} grupuri de detalii proprii pe poveste. Premium nu are limită.",
+    "acts": "Gratuit păstrează {{limit}} acte pe poveste. Premium nu are limită."
   },
-  "nothingLost": "Tot ce ai făcut rămâne și poți modifica în continuare.",
+  "nothingLost": "Tot ce ai făcut rămâne și se poate modifica.",
   "plan": {
     "heading": "Plan",
     "hint": "Prețurile arată cât va costa fiecare plan după ce încep plățile.",
-    "loadFailed": "Planul nu s-a încărcat. Reîncarcă pagina ca să încerci din nou.",
+    "loadFailed": "Nu am putut încărca planul. Reîncarcă pentru a reîncerca.",
     "free": "Gratuit",
     "pro": {
       "invite_link": "Pro, gratuit 24 de luni",
@@ -23,7 +23,7 @@
       "invite_link": "Intrat printr-o invitație · până la {{date}}",
       "early_member": "Oricine se alătură până la 31 ianuarie 2027 · până la {{date}}"
     },
-    "openToAll": "Fiecare funcție Premium e deschisă tuturor până încep plățile. Nimic de plătit.",
+    "openToAll": "Toate funcțiile Premium sunt gratuite pentru toți până încep plățile.",
     "compareTitle": "Compară planurile",
     "compareHint": "Gratuit, Pro și Premium, fiecare pentru cititori, scriitori sau ambele",
     "compare": "Compară planurile",

@@ -114,7 +114,7 @@ test.describe('library and continue reading (S1-E4-03)', () => {
     await page.context().close();
     // Step 2: another device finds the place in the chapter.
     const again = await openAs(browser, 'teen_17', `/s/${storySlug}/libre2e1`);
-    await expect(again.getByText(/You stopped \d+% of the way through this chapter/)).toBeVisible();
+    await expect(again.getByText(/You stopped \d+% through this chapter/)).toBeVisible();
     await again.getByRole('button', { name: 'Go back there' }).click();
     await expect(again.getByRole('button', { name: 'Go back there' })).toBeHidden();
     // Step 3: the Library and the story page offer it too.

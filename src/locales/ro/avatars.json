@@ -1,7 +1,7 @@
 {
   "builder": {
     "heading": "Avatar",
-    "intro": "Construiește un avatar desenat pentru profil și mesaje: alege o filă, apoi atinge o imagine sau o culoare. Nu se încarcă nimic. Până salvezi unul, se văd inițialele tale.",
+    "intro": "Construiește un avatar desenat: alege o filă, apoi atinge o imagine sau o culoare. Nu se încarcă nimic. Până salvezi, apar inițialele.",
     "previewAlt": "Previzualizarea avatarului pe care îl construiești",
     "showingInitials": "Ceilalți văd inițialele.",
     "showingAvatar": "Ceilalți văd avatarul salvat.",
@@ -10,12 +10,12 @@
     "save": "Salvează avatarul",
     "useInitials": "Folosește inițialele",
     "outcomes": {
-      "saved": "Salvat. Avatarul tău apare acum pe profil și în mesaje.",
+      "saved": "Salvat. Avatarul apare acum pe profil și în mesaje.",
       "initials": "Gata. Se văd din nou inițialele."
     },
     "failures": {
-      "not_allowed": "Contul tău nu își poate schimba profilul acum.",
-      "invalid": "Avatarul nu a putut fi salvat. Încearcă altă alegere.",
+      "not_allowed": "Contul nu își poate schimba profilul acum.",
+      "invalid": "Nu am putut salva avatarul. Încearcă altă alegere.",
       "unreachable": "Nu am putut ajunge la server. Încearcă din nou."
     },
     "tabsLabel": "Părțile avatarului",
@@ -159,7 +159,7 @@
   },
   "initials": {
     "heading": "Culoarea inițialelor",
-    "intro": "Culoarea cercului din spatele inițialelor. Apare pe profil, lângă comentarii și postări și în mesaje până când salvezi un avatar.",
+    "intro": "Cercul din spatele inițialelor, pe profil, comentarii, postări și mesaje până salvezi un avatar.",
     "preview": "Ceilalți văd aceste inițiale.",
     "choicesLabel": "Culoarea cercului",
     "save": "Salvează culoarea",

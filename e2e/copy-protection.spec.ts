@@ -120,7 +120,7 @@ test.describe('copy protection on the web (S1-E4-06a)', () => {
     );
     await expect(
       page.getByText(
-        'On the web, right-click and copying are turned off for chapters. That makes copying harder, but it can’t stop screenshots. Lia Scrie keeps all the rights to this story.',
+        'Right-click and copying are off for chapters on the web. That makes copying harder but can’t stop screenshots. Lia Scrie keeps every right to this story.',
       ),
     ).toBeVisible();
     for (const width of [390, 1440]) {
