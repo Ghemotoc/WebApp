@@ -9,7 +9,7 @@
   "list": {
     "documentTitle": "Mesaje către moderatori",
     "title": "Mesaje către moderatori",
-    "intro": "Mesaje cu echipa de moderare. Ajung în inboxul comun al echipei, niciodată la un singur moderator, și răspunde un om.",
+    "intro": "Mesaje către inboxul comun al echipei de moderare. Răspunde un om.",
     "write": "Scrie moderatorilor",
     "empty": "Niciun mesaj către moderatori încă.",
     "loadFailed": "Nu am putut încărca mesajele. Încearcă din nou.",

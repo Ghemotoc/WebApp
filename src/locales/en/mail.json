@@ -9,7 +9,7 @@
   "list": {
     "documentTitle": "Moderator mail",
     "title": "Moderator mail",
-    "intro": "Messages with the moderation team. They reach the team’s shared inbox, never one moderator, and a person answers.",
+    "intro": "Messages to the moderation team’s shared inbox. A person answers.",
     "write": "Write to the moderators",
     "empty": "No messages to the moderators yet.",
     "loadFailed": "Couldn’t load your messages. Try again.",

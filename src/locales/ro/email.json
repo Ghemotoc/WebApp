@@ -6,14 +6,14 @@
   "confirmation": {
     "subject": "Confirmă adresa de email",
     "heading": "Confirmă adresa de email",
-    "body": "Mulțumim că te-ai alăturat {{productName}}. Apasă butonul ca să confirmi emailul. Până atunci poți citi, dar nu publica, comenta, posta sau trimite mesaje.",
+    "body": "Mulțumim că te-ai alăturat {{productName}}. Confirmă emailul ca să publici, să comentezi, să postezi și să trimiți mesaje. Cititul merge deja.",
     "button": "Confirmă adresa de email",
     "linkNote": "Linkul merge o singură dată, timp de o oră."
   },
   "confirmationReminder": {
     "subject": "Contul te așteaptă: confirmă emailul",
     "heading": "Confirmă adresa de email",
-    "body": "Emailul contului {{productName}} nu e încă confirmat. Apasă butonul ca să-l confirmi și să păstrezi contul. Conturile neconfirmate se închid la 30 de zile după înscriere.",
+    "body": "Emailul contului {{productName}} nu e încă confirmat. Confirmă-l ca să păstrezi contul: conturile neconfirmate se închid la 30 de zile după înscriere.",
     "button": "Confirmă adresa de email",
     "linkNote": "Linkul merge o singură dată, timp de o oră."
   },
@@ -49,7 +49,7 @@
   "emailChange": {
     "subject": "Codul pentru schimbarea emailului",
     "heading": "Codul pentru schimbarea adresei de email",
-    "body": "Cineva a cerut schimbarea emailului unui cont {{productName}}. Un cod merge la adresa actuală, altul la cea nouă. Scrie-le pe amândouă în Setări; schimbarea are loc doar când ambele sunt corecte. Până atunci, adresa actuală funcționează.",
+    "body": "Cineva a cerut schimbarea emailului unui cont {{productName}}. Câte un cod merge la fiecare adresă. Scrie-le pe amândouă în Setări; până atunci, adresa actuală funcționează.",
     "codeLabel": "Codul pentru această adresă:",
     "linkNote": "Codul merge o singură dată, timp de o oră."
   },
@@ -90,16 +90,16 @@
     "unsubscribe": "Oprește aceste emailuri cu un clic: {{link}}",
     "required": "Despre siguranța contului, deci se trimite mereu.",
     "subjectLoginMethod": "O schimbare la felul în care intri pe {{productName}}",
-    "loginMethodAdded": "Un nou mod de autentificare a fost conectat la cont. Le vezi pe toate în Setări › Moduri de autentificare. Nu ai fost tu? Schimbă parola și scrie-ne.",
-    "loginMethodRemoved": "Un mod de autentificare a fost deconectat de la cont. Le vezi pe celelalte în Setări › Moduri de autentificare. Nu ai fost tu? Schimbă parola și scrie-ne.",
+    "loginMethodAdded": "Un nou mod de autentificare a fost conectat la cont. Nu ai fost tu? Schimbă parola și scrie-ne. Toate modurile sunt în Setări › Moduri de autentificare.",
+    "loginMethodRemoved": "Un mod de autentificare a fost deconectat de la cont. Nu ai fost tu? Schimbă parola și scrie-ne. Celelalte sunt în Setări › Moduri de autentificare.",
     "subjectClassArchived": "Spațiul clasei a fost arhivat: diplomele rămân",
     "classArchived": "Spațiul clasei „{{space}}” a fost arhivat. Diplomele rămân în Diplome și se pot exporta în continuare cu numele reale, pentru tipărit.",
     "subjectDataRequestConfirm": "Tu ai trimis această cerere privind datele?",
-    "dataRequestConfirm": "Am primit o cerere despre datele acestui cont ({{reference}}) prin email sau poștă, nu din cont. Intră în cont și deschide Setări › Cereri privind datele ca să ne spui dacă ai fost tu. Dacă nu, spune-ne acolo și nu facem nimic.",
+    "dataRequestConfirm": "Am primit prin email sau poștă o cerere despre datele acestui cont ({{reference}}). Ai fost tu? Spune-ne în Setări › Cereri privind datele; dacă nu, nu facem nimic.",
     "subjectDataRequestExtended": "Avem nevoie de mai mult timp pentru cererea ta privind datele",
     "dataRequestExtended": "Avem nevoie de mai mult timp pentru cererea {{reference}}. Răspundem până pe {{deadline}}. Motiv: {{reason}}",
     "subjectDataRequestCopyReady": "Copia datelor e gata",
-    "dataRequestCopyReady": "Copia datelor cerută ({{reference}}) e gata. Intră în cont și deschide Setări › Cereri privind datele ca s-o descarci în șapte zile; apoi se șterge. Nu trimitem niciodată date prin email.",
+    "dataRequestCopyReady": "Copia datelor cerută ({{reference}}) e gata. Descarc-o din Setări › Cereri privind datele în șapte zile; apoi se șterge. Nu trimitem niciodată date prin email.",
     "pictureOpenedByStaff": "{{who}} a deschis fișierul original al unei imagini încărcate. Fiecare imagine deschisă e în jurnalul de audit al echipei.",
     "subjectPictureOpenedByStaff": "Un membru al echipei a deschis o imagine încărcată",
     "newMessage": "{{who}} ți-a trimis un mesaj privat.",
@@ -111,7 +111,7 @@
     "waitlistAdmitted": "Ți-a venit rândul: contul tău {{productName}} e deschis. Acum poți scrie, citi, comenta și posta.",
     "subjectWaitlistAdmitted": "Ai intrat: contul {{productName}} e deschis",
     "waitlistSignIn": "Conectează-te ca să începi: {{link}}",
-    "accountUnusedNudge": "Nimeni nu s-a mai conectat de mult la acest cont {{productName}}. Conturile nefolosite 5 ani se închid și apoi se șterg, cu povești, comentarii și postări. Ca să-l păstrezi, doar conectează-te.",
+    "accountUnusedNudge": "Nimeni nu s-a mai conectat de mult la acest cont {{productName}}. Ca să-l păstrezi, conectează-te. Conturile nefolosite 5 ani se închid și apoi se șterg, cu povești, comentarii și postări.",
     "accountUnusedMonth": "Nimeni nu s-a conectat la acest cont {{productName}} de 5 ani, deci se închide în 30 de zile. Ca să-l păstrezi, conectează-te până atunci. În ziua închiderii trimitem un link de descărcare pentru povești și celelalte date; merge 14 zile și cere conectare.",
     "accountUnusedClosed": "Am închis azi acest cont {{productName}}: nimeni nu s-a conectat de 5 ani. Timp de 14 zile te poți conecta ca să descarci poveștile și celelalte date. Descărcarea nu păstrează contul; după 14 zile se șterge definitiv. Ca să-l păstrezi, conectează-te și deschide orice altă pagină sau alege Păstrez contul. Dacă e șters, poveștile și Atlasul lor rămân 5 ani într-o arhivă privată: deschide un cont nou cu acest email și adu-le înapoi din Setări.",
     "subjectAccountUnusedNudge": "Contul {{productName}} n-a mai fost folosit de ceva vreme",
@@ -168,17 +168,17 @@
   },
   "supportTickets": {
     "acknowledgementSubject": "Cerere primită [#{{number}}] · {{productName}}",
-    "acknowledgementBody": "Îți mulțumim că ne-ai scris. Cererea ta este #{{number}}: „{{subject}}”.\n\nO persoană din echipa de asistență citește fiecare cerere. De obicei răspundem într-o zi lucrătoare și întotdeauna în cel mult o lună.\n\nCa să adaugi ceva, răspunde la acest email și păstrează [#{{number}}] în subiect.",
+    "acknowledgementBody": "Mulțumim că ne-ai scris. Cererea ta este #{{number}}: „{{subject}}”.\n\nUn om citește fiecare cerere. De obicei răspundem într-o zi lucrătoare, mereu în cel mult o lună.\n\nCa să adaugi ceva, răspunde și păstrează [#{{number}}] în subiect.",
     "acknowledgementInApp": "O poți citi și răspunde și la Cereri de ajutor: {{link}}",
     "replySubject": "Re: {{subject}} [#{{number}}]",
     "replyHowToAnswer": "Ca să răspunzi, răspunde la email și păstrează [#{{number}}] în subiect.",
     "replyInApp": "Citește toată conversația la Cereri de ajutor: {{link}}",
     "safetyLine": "Cineva e în pericol? Sună la 112. Ca să raportezi ceva pe {{productName}}, folosește Raportează pe el, nu acest email.",
     "signOff": "Echipa de asistență {{productName}}",
-    "autoSolvedSubject": "Am marcat cererea ta ca rezolvată [#{{number}}] · {{productName}}",
-    "autoSolvedBody": "Nu am mai primit vești de la tine despre #{{number}}: „{{subject}}”, așa că am marcat-o ca rezolvată.\n\nDacă mai ai nevoie de ajutor, răspunde la acest email și păstrează [#{{number}}] în subiect. Cererea se redeschide și echipa noastră o preia din nou.",
-    "mergedSubject": "Cererea ta #{{number}} continuă ca #{{mergedInto}} [#{{mergedInto}}] · {{productName}}",
-    "mergedBody": "Cererea ta #{{number}}: „{{subject}}” era despre același lucru ca #{{mergedInto}}, așa că le-am unit. Tot ce ai scris se află acum în #{{mergedInto}} și acolo îți vom răspunde.\n\nCa să adaugi ceva, răspunde la acest email sau scrie-ne cu [#{{mergedInto}}] în subiect."
+    "autoSolvedSubject": "Cerere marcată ca rezolvată [#{{number}}] · {{productName}}",
+    "autoSolvedBody": "Nu am primit răspuns despre #{{number}}: „{{subject}}”, așa că am marcat-o ca rezolvată.\n\nMai ai nevoie de ajutor? Răspunde și păstrează [#{{number}}] în subiect; cererea se redeschide.",
+    "mergedSubject": "Cererea #{{number}} continuă ca #{{mergedInto}} [#{{mergedInto}}] · {{productName}}",
+    "mergedBody": "Cererea #{{number}}: „{{subject}}” era despre același lucru ca #{{mergedInto}}, așa că le-am unit. Îți răspundem în #{{mergedInto}}.\n\nCa să adaugi ceva, răspunde cu [#{{mergedInto}}] în subiect."
   },
   "waitlistAlert": {
     "subject": "Nou pe lista de așteptare: @{{handle}} · {{productName}}",
