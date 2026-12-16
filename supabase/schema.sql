@@ -37887,6 +37887,11 @@ begin
       'background', case when story.cover_kind = 'drawn' then story.cover_background
                          else public.automatic_cover_background(story.id) end,
       'style', story.cover_style,
+      -- ANTHEM-FLAGS-1 (DESIGN, 16 Dec 2026, 20:37 UTC, board P02 follows the cover): an official
+      -- national anthem's card draws its cover in the flag's colour, as the site does; the card's
+      -- details change, so its stored picture is redrawn on its own.
+      'anthem_flag', (select works.flag_country from public.classic_works as works
+                      where works.story_id = story.id and works.anthem_kind = 'national_official'),
       'plain', story.rating = '18_plus' and (
         story.rating_reasons && array['sexual_content', 'nudity']::public.story_rating_reason[]
         or exists (select 1 from public.genres
@@ -64743,7 +64748,12 @@ CREATE OR REPLACE FUNCTION "public"."story_classic_author"("target_story_id" "uu
     'first_published_year', stories.first_published_year,
     -- ANTHEM-FLAGS-1: only an official national anthem carries its flag.
     'anthem_kind', works.anthem_kind,
-    'anthem_flag', case when works.anthem_kind = 'national_official' then works.flag_country end)
+    'anthem_flag', case when works.anthem_kind = 'national_official' then works.flag_country end,
+    -- ANTHEM-FLAGS-1 (DESIGN, 16 Dec 2026, 20:37 UTC, boards B09, B21, B24): the author card's
+    -- "N classics in the library": this author's published works, one indexed count.
+    'classics_count', (select count(*) from public.stories as same_author
+      where same_author.classic_author_id = stories.classic_author_id
+        and same_author.deleted_at is null and same_author.first_published_at is not null))
   from public.stories
   join public.classic_authors on classic_authors.id = stories.classic_author_id
   left join public.classic_works as works on works.story_id = stories.id
@@ -64754,7 +64764,7 @@ $$;
 ALTER FUNCTION "public"."story_classic_author"("target_story_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_classic_author"("target_story_id" "uuid") IS 'Internal: a classic''s real author {name, died_year, source, first_published_year, anthem_kind, anthem_flag}, or null (S1-E5-06; ANTHEM-FLAGS-1).';
+COMMENT ON FUNCTION "public"."story_classic_author"("target_story_id" "uuid") IS 'Internal: a classic''s real author {name, died_year, source, first_published_year, anthem_kind, anthem_flag, classics_count}, or null (S1-E5-06; ANTHEM-FLAGS-1).';
 
 
 

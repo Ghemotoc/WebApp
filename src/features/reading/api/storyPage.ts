@@ -223,6 +223,11 @@ export interface ClassicAuthor {
   anthemKind: string | null;
   /** An official national anthem's country code (ISO 3166); null otherwise (ANTHEM-FLAGS-1). */
   anthemFlag: string | null;
+  /**
+   * How many of this author's works are published in the library, for the author card; null in
+   * answers saved before it (ANTHEM-FLAGS-1).
+   */
+  classicsCount?: number | null;
 }
 
 /** The database's classic_author (story_classic_author()). */
@@ -235,6 +240,7 @@ interface ClassicAuthorRow {
   first_published_year?: number | null;
   anthem_kind?: string | null;
   anthem_flag?: string | null;
+  classics_count?: number | null;
 }
 
 /**
@@ -254,6 +260,7 @@ function classicAuthorFrom(author: ClassicAuthorRow | null | undefined): Classic
     firstPublishedYear: author.first_published_year ?? null,
     anthemKind: author.anthem_kind ?? null,
     anthemFlag: author.anthem_flag ?? null,
+    classicsCount: author.classics_count ?? null,
   };
 }
 

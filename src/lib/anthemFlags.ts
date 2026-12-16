@@ -12,6 +12,7 @@
  * story page (StoryHero, the About this edition rows) for the line under the author.
  */
 import type { NewLookColourKey } from '@/components/covers/coverDesigns';
+import { anthemCoverColourName } from '../../server/anthem-cover-colours';
 
 /**
  * Each flag's own shape, width divided by height, read from its Commons file, so the cover keeps
@@ -256,48 +257,13 @@ export function anthemFlagRatio(countryCode: string): number {
 }
 
 /**
- * An official national anthem's cover takes the one of the twelve cover colours nearest its
- * flag's main colour (the largest area that isn't white), instead of the colour from its ID
- * (Robert, 16 Dec 2026, 20:15 to 20:16 UTC, relayed by DESIGN with boards B24, B24b and B24c,
- * canvas V1797452805-d7a9). Nearest is measured in Lab with hue weighted most, then chroma, then
- * lightness: a navy field reads as blue, a crimson one as raspberry. The map is DESIGN's,
- * 05_design/board-refresh/2026-12-16_anthem-flags/anthem-cover-colours.json (pick-anthem-colour.py
- * beside it); Afghanistan's Republic flag was added here with the same script (ink).
- * Each colour lists its countries' two-letter codes run together, which keeps the first load
- * small (a lookup object of 204 keys would cost about a kilobyte more).
- */
-const anthemColourCodes: Readonly<Record<NewLookColourKey, string>> = {
-  ink: 'AFAOBEDEEGFRKEKRLYPAPGSD',
-  violet: '',
-  raspberry: 'JPLRLVNPPLQATHUS',
-  coral:
-    'AGALAMATBHBYCACHCLCNCZDKDOERESFOGBGDGEGIGLGNHRIDIQKGKIKPLALBLILUMAMCMDMEMGMKMNMTMUMVMWMXMYNENLNOOMPEPYRSSCSGSISKSXTLTNTOTRTTTWVNWSYE',
-  orange: 'CICY',
-  yellow: 'ADBNBOBTCFCMCOECGWLKLTMMMZNUTDUAUGVAVCVE',
-  green:
-    'AEBDBFBGBIBJBRCGDJDMDZETGAGHGMGQGYHUIEINIRITJMJOKMKNKWLSMLMRNANGPKPSSASBSLSNSRSSSTSYTGTJTMTZUZVUZAZMZW',
-  turquoise: '',
-  sky: 'ARAWAZBSBWEEFJFMGTKZLCPWRWSESMSOTV',
-  blue: 'AUBABBBZCDCKCRCUCVCWFIGRHNHTILKHMHNINRNZPHRORUSVSZUYXK',
-  lilac: 'IS',
-  pink: '',
-};
-
-/**
- * The cover colour of an official national anthem, from its flag's main colour.
+ * The cover colour of an official national anthem, from its flag's main colour; the map itself is
+ * in server/anthem-cover-colours.ts, shared with the link-preview pictures.
  *
  * @param countryCode - an ISO 3166 code, any case
  * @returns one of the twelve, or null for a country with no flag file (its cover keeps the colour
  *   from its ID)
  */
 export function anthemCoverColour(countryCode: string): NewLookColourKey | null {
-  const code = countryCode.toUpperCase();
-  // Step 1: each list holds whole two-letter codes, so only an even place counts as a match.
-  for (const [colour, codes] of Object.entries(anthemColourCodes)) {
-    for (let place = 0; place < codes.length; place += 2) {
-      if (codes.slice(place, place + 2) === code) return colour as NewLookColourKey;
-    }
-  }
-  // Step 2: not in the map: the ordinary colour stays.
-  return null;
+  return anthemCoverColourName(countryCode) as NewLookColourKey | null;
 }
