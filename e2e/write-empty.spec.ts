@@ -71,7 +71,7 @@ test.describe('Write with no story yet (board D04)', () => {
     await expect(
       main.getByRole('heading', { level: 1, name: 'Nothing written yet' }),
     ).toBeVisible();
-    await expect(main).toContainText('Stories, poems and plays show here once they are started');
+    await expect(main).toContainText('Stories, poems and plays show here, with readers’ responses');
     await expect(main.getByRole('link', { name: 'New story' })).toHaveAttribute(
       'href',
       '/write/new',
