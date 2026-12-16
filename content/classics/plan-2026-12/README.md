@@ -1,0 +1,25 @@
+# Classics to load, December 2026
+
+What it is: the work list for the December 2026 bulk load of classics, exported from the Claude
+Sheet "Classics: works to load" (the one source of truth for every classic, Robert, 16 Dec 2026).
+
+- `to-load.csv`: every row with status "To add" (20,567 works: 18,318 free worldwide and 2,249
+  free only in the US, hidden elsewhere). Columns: Status, Group, Language, Title, Author,
+  Author died, Kind, First published, Source, Hidden in, Id, Note. Source is a Wikisource or
+  archive.org URL, or "Catalogue <ids>" for the plain-text catalogue (never name that catalogue
+  in a credit: credit "Source edition: <year>").
+- `removed-not-found.csv`: 4,696 rows taken off the list because no free text or no proof that
+  the author died by 1955 was found (Robert, 16 Dec 2026, 19:01 UTC: "If you don't find, remove
+  and say so").
+
+Rules every pack follows (content/classics/README.md and the classics memory):
+- Word for word: only formatting may change. Each work is compared with its source before it is
+  packed; a work that fails is fixed, not skipped.
+- Only the author's own notes; never an editor's or translator's.
+- Author (and translator) died by 1955, or an open licence. Free somewhere means it loads, with
+  `hidden_in_countries` where it is still protected (the Hidden in column).
+- A religious book's writer is the tradition's name; anthologies are edited by Robert Stănescu.
+- Sade's two works and other Adult works load as Adult only with the 18+ box; hidden in CA and AU.
+
+How it was built: `scripts/classics/list-2026-12/` (build_library.py, resolve.py, build_tabs.py,
+build_dashboard.py). The inputs live outside the repository; these copies are a record.
