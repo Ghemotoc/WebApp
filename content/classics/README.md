@@ -35,4 +35,6 @@ Decided 24 Oct 2026 by the CTO, from a check of each site's terms. Only the sour
 | BCU Cluj digital library | Rights reserved |
 | Wolne Lektury | Its terms bar platforms that restrict readers' copying, and our reader makes copying harder (S1-E4-06a) |
 
+**Exception (Robert, 16 Dec 2026, 18:06 UTC, decision card):** Gallica, DBNL and the Biblioteca Virtual Miguel de Cervantes may be used for the works listed only there (the "Only on Gallica DBNL Cervantes" rows of `plan-2026-12/to-load.csv`, about 95 works). Robert accepted the risk of their reuse terms. Take the public-domain text only, never their notes, layout or images, and credit "Source edition: [year]" with the library's page as the source link. The rest of the table still applies.
+
 The demo top-up (24 Oct 2026) uses Wikisource (14 Romanian texts) and Project Gutenberg (6 English texts) only; the other sources are for later Classics work (S1-E5-06, S1-E11-16).

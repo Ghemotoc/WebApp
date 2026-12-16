@@ -23,3 +23,10 @@ Rules every pack follows (content/classics/README.md and the classics memory):
 
 How it was built: `scripts/classics/list-2026-12/` (build_library.py, resolve.py, build_tabs.py,
 build_dashboard.py). The inputs live outside the repository; these copies are a record.
+
+## Anthology contents
+
+- `anthology-members-ro.csv`: every piece in the 151 Romanian anthologies (6,824 pieces), one row each, with its ro Wikisource page.
+- `anthology-members-regions.csv`: every piece in the 648 regional "selected works" anthologies (Asia, Latin America, Caribbean, Arabic and Persian, Sub-Saharan Africa), with its source page and Wikidata id.
+- `carol-members.csv`: the carols that make up the 14 "Under the Same Star" volumes, one volume per language.
+- Each `anthology` value matches a `Title` in `to-load.csv`.
