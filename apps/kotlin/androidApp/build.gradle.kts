@@ -6,7 +6,6 @@
  */
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
 
@@ -36,12 +35,7 @@ android {
     }
 }
 
-kotlin {
-    // Bytecode for Java 17, whatever JDK runs the build (IntelliJ's own JDK or CI's).
-    compilerOptions {
-        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
-    }
-}
+// Kotlin is built into the Android Gradle plugin since AGP 9; it compiles for Java 17 like compileOptions.
 
 dependencies {
     implementation(project(":shared:ui"))
