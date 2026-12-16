@@ -31,7 +31,15 @@ KINDS = {"novel", "short_story", "fairy_tale", "poem", "play", "essay"}
 RATINGS = {"all_ages", "13_plus", "16_plus", "18_plus"}
 PACK_LIMIT_BYTES = 45_000_000
 INTERNAL = ("_source", "group", "pack", "anthology", "anthology_of", "missing_pieces")
-EDITED_BY = {"ro": "Antologie îngrijită de Robert Stănescu."}
+EDITED_BY = {
+    "ro": "Antologie îngrijită de Robert Stănescu.", "en": "Edited by Robert Stănescu.",
+    "pt": "Antologia organizada por Robert Stănescu.", "es": "Antología a cargo de Robert Stănescu.",
+    "fr": "Anthologie établie par Robert Stănescu.", "it": "Antologia a cura di Robert Stănescu.",
+    "de": "Herausgegeben von Robert Stănescu.", "nl": "Samengesteld door Robert Stănescu.",
+    "sv": "Sammanställd av Robert Stănescu.", "da": "Udvalgt af Robert Stănescu.",
+    "nb": "Utvalgt av Robert Stănescu.", "af": "Saamgestel deur Robert Stănescu.",
+    "ru": "Составитель: Robert Stănescu.", "pl": "Wybór: Robert Stănescu.",
+}
 
 
 def period_tag(work):
@@ -96,6 +104,11 @@ def main(work_dir, pack):
     flag_of = flags()
     checks = json.load(open(os.path.join(folder, "_check.json"), encoding="utf-8"))
     meta = read_meta(work_dir, pack)
+    def optional(name):
+        path = os.path.join(folder, name)
+        return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    reviews = optional("_review.json")
+    readthrough = optional("_readthrough.json")
     vocabulary = {line.split("\t")[0] for line in open(os.path.join(ROOT, "content", "classics", "tags", "vocabulary.txt"), encoding="utf-8") if line.strip()}
     shelf = on_the_shelf()
     packed, tag_lines, dropped, waiting = [], [], [], []
@@ -118,8 +131,27 @@ def main(work_dir, pack):
             waiting.append([work["id"], group, work["title"], work["author"],
                             f"word-for-word check: {result.get('added')} words not in the source " + "; ".join(result.get("sample", [])[:3])])
             continue
+        # The read-through: a reader's verdict (review.py) and the automatic look (readthrough.py).
+        verdict = reviews.get(work["id"], {}).get("verdict")
+        if verdict is None:
+            waiting.append([work["id"], group, work["title"], work["author"], "read-through not done yet"])
+            continue
+        if verdict == "bad":
+            waiting.append([work["id"], group, work["title"], work["author"],
+                            "read-through: " + reviews[work["id"]].get("why", "")])
+            continue
+        # A reader's cuts leave source words out on purpose; a reader also clears heading and wording alarms.
+        alarms = [f for f in readthrough.get(work["id"], {}).get("flags", [])
+                 if not f.startswith(("editor heading", "catalogue wording"))
+                 and not (verdict == "cut" and "source words left out" in f)]
+        if alarms:
+            waiting.append([work["id"], group, work["title"], work["author"], "read-through: " + "; ".join(alarms)])
+            continue
         if not details:
             waiting.append([work["id"], group, work["title"], work["author"], "details (blurb, tags) not written yet"])
+            continue
+        if not (details.get("blurb") or "").strip() or not details.get("genres") or not details.get("tags"):
+            waiting.append([work["id"], group, work["title"], work["author"], "blurb, genres or tags missing"])
             continue
         if not details.get("ok", True):
             dropped.append([work["id"], group, work["title"], work["author"], "not the work: " + details.get("why", "")])

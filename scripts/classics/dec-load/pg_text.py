@@ -22,10 +22,11 @@ from mdtools import escape_text  # noqa: E402
 from authors import Dropped  # noqa: E402
 
 START = re.compile(r"^\*{3}\s*START OF (THE|THIS) PROJECT GUTENBERG.*$|^\*END\*THE SMALL PRINT.*$", re.M | re.I)
-END = re.compile(r"^\*{3}\s*END OF (THE|THIS) PROJECT GUTENBERG.*$|^End of (the )?Project Gutenberg.*$", re.M | re.I)
+END = re.compile(r"^\*{3}\s*END OF (THE|THIS) PROJECT GUTENBERG.*$|^End of (the )?Project Gutenberg.*$|"
+                 r"^End of (the |this )?(Project Gutenberg )?E-?text\b.*$|^\*{3}\s*x-header", re.M | re.I)
 PRODUCER = re.compile(r"(?i)^(produced by|e-?text prepared by|transcribed (from|by)|this (e-?book|etext) was|"
                       r"html version by|proofread|updated editions|distributed proofread|online distributed|"
-                      r"\[?transcriber'?s'? notes?|note:? (the )?project gutenberg|the project gutenberg|"
+                      r"\[?transcriber['’]?s['’]? notes?|note:? (the )?project gutenberg|the project gutenberg|"
                       r"this file was produced|scanned (and|by)|digitized by|\[?editor'?s note:?\]?\s*this e)")
 NOT_AUTHORS_NOTE = re.compile(r"(?i)transcriber|translator'?s note|\btr\.\]|\bed\.\]|editor'?s note|—ed\.|--ed\.|—tr\.|--tr\.|\[ed\.|\(ed\.\)|\bnote by the (editor|translator)")
 SECTION_HEADING = re.compile(
@@ -36,7 +37,7 @@ SECTION_HEADING = re.compile(
 ROMAN_HEADING = re.compile(r"^([IVXLCDM]{1,7}|\d{1,3})\.?\s*(\.|—|-|:)?\s*[A-Z\"'(]?.{0,70}$")
 DROP_SECTION = re.compile(r"(?i)^(contents|table of contents|list of illustrations|illustrations|index|"
                           r"translator'?s (preface|introduction|note)|editor'?s (preface|introduction|note)|"
-                          r"introduction by|publisher'?s note|transcriber'?s note|footnotes? to the translation|"
+                          r"introduction by|publisher'?s note|transcriber['’]?s notes?|footnotes? to the translation|"
                           r"inhalt|table des matières|índice|indice|sommaire|contenido)\b")
 YEAR = re.compile(r"\b(1[4-9]\d\d)\b")
 
@@ -111,6 +112,40 @@ def heading_kind(lines):
     return None
 
 
+TRANSCRIBER = re.compile(r"(?i)^\W*transcriber['’]?s['’]? (notes?|annotations)")
+IMPRINT = re.compile(r"(?i)\b(edited by|clarendon press|university press|printer to the university|printed in|"
+                     r"all rights reserved|first published|london:|new york:|oxford:)")
+INDEX_HEAD = re.compile(r"(?i)^\W*(index|general index|index of names|register|índice alfabético)\W*$")
+
+
+def notes_and_tail(blocks):
+    """The transcriber's notes, a closing index and short imprint blocks (title page of the
+    edition, printer's lines) go. A transcriber's note near the end takes the rest with it;
+    near the start it runs to the first block that looks like a heading or long prose."""
+    total = sum(len(" ".join(b)) for b in blocks) or 1
+    out, done, skipping = [], 0, False
+    for lines in blocks:
+        text = " ".join(lines).strip()
+        size = len(text)
+        if (TRANSCRIBER.match(text) or INDEX_HEAD.match(text)) and done > 0.85 * total:
+            break
+        if TRANSCRIBER.match(text):
+            skipping = True
+            done += size
+            continue
+        if skipping:
+            if size > 400 or heading_kind(lines):
+                skipping = False
+            else:
+                done += size
+                continue
+        done += size
+        if size < 300 and IMPRINT.search(text):
+            continue
+        out.append(lines)
+    return out
+
+
 def clean_blocks(blocks):
     """Drop the catalogue's own lines, illustration markers and notes that aren't the author's."""
     out = []
@@ -183,7 +218,7 @@ EDITORS_SECTION = re.compile(r"(?i)^(introduction|preface|prefatory note|notes|g
 
 
 def one_book(text, title):
-    blocks = clean_blocks(paragraphs(text))
+    blocks = notes_and_tail(clean_blocks(paragraphs(text)))
     # Lines in capitals count as headings only when there are a sensible number of them.
     total = sum(len(" ".join(b)) for b in blocks) or 1
     caps = sum(1 for b in blocks if is_caps_line(b))
@@ -255,6 +290,42 @@ def ocr_text(text):
     return [(" ".join(line.strip() for line in block)) for block in blocks]
 
 
+SCAN_NOTICE = re.compile(r"(?i)(digiti[sz]ed by|internet archive|archive\.org|books\.google|google|"
+                         r"https?://|www\.|funding from|library services|this is a digital copy|"
+                         r"du kan søge|public domain book|usage guidelines|ebooksgratuits|groupe :|"
+                         r"bibliothèque nationale|gallica|source gallica|bnf\b|dbnl|cervantesvirtual)")
+CONTENTS_HEAD = re.compile(r"(?i)^\W*(contents|table of contents|table des matières|inhalt|inhaltsverzeichnis|"
+                           r"índice|indice|sommaire|cuprins|indhold|innhold|innehåll)\W*$")
+BACK_HEAD = re.compile(r"(?i)^\W*(index|general index|bibliography|bibliographie|bibliografía|bibliografia|"
+                       r"register|literaturverzeichnis|table des matières|inhalt|cuprins|"
+                       r"notes|anmerkungen|notas)\W*$")
+
+
+def scan_front_and_back(paras):
+    """A scan's library notices, its contents list and its closing index or bibliography go."""
+    total = sum(len(p) for p in paras) or 1
+    out, done, in_contents = [], 0, False
+    for p in paras:
+        size = len(p)
+        early = done < 0.05 * total
+        late = done > 0.85 * total
+        done += size
+        if late and BACK_HEAD.match(p):
+            break
+        if early and size < 1500 and SCAN_NOTICE.search(p):
+            continue
+        if early and CONTENTS_HEAD.match(p):
+            in_contents = True
+            continue
+        if in_contents:
+            if size > 300 or not re.search(r"(\d+|[ivxlc]+)\s*\.?$", p.strip(), re.I) and size > 120:
+                in_contents = False
+            else:
+                continue
+        out.append(p)
+    return out
+
+
 def other(work_dir, work_id, kind, language):
     """Chapters from archive.org, Gallica, DBNL or Cervantes downloads (one long text, cut by size)."""
     base = os.path.join(work_dir, "raw", "other", work_id)
@@ -272,7 +343,7 @@ def other(work_dir, work_id, kind, language):
         text = open(base + ".txt", encoding="utf-8", errors="replace").read()
     else:
         raise Dropped("not downloaded")
-    paragraphs_ = [escape_text(p) for p in ocr_text(text) if p.strip()]
+    paragraphs_ = [escape_text(p) for p in scan_front_and_back(ocr_text(text)) if p.strip()]
     if not paragraphs_:
         raise Dropped("no text in the download")
     return [("Text", "\n\n".join(re.sub(r"^(#+|\d+\.|[-+>])(\s)", r"\\\1\2", p) for p in paragraphs_))]
