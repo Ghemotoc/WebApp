@@ -15,12 +15,15 @@ import { DrawnCover } from './DrawnCover';
 const anthem = { id: '00000000-0000-0000-0000-000000000536', coverKind: 'automatic' as const };
 
 describe('anthem flags', () => {
-  it('knows the flags we hold and leaves out the disputed one', () => {
+  it('knows the flags we hold, Kosovo and Palestine included', () => {
     expect(hasAnthemFlag('RO')).toBe(true);
     expect(hasAnthemFlag('ro')).toBe(true);
     expect(hasAnthemFlag('GB')).toBe(true);
-    // Afghanistan's flag is disputed: Robert, 16 Dec 2026, "only the ones that are fully official".
-    expect(hasAnthemFlag('AF')).toBe(false);
+    // Robert, 16 Dec 2026, 19:42 UTC: Palestine and Kosovo go in; Afghanistan takes the Republic's
+    // anthem and flag, never the Taliban's.
+    expect(hasAnthemFlag('PS')).toBe(true);
+    expect(hasAnthemFlag('XK')).toBe(true);
+    expect(hasAnthemFlag('AF')).toBe(true);
     expect(hasAnthemFlag('ZZ')).toBe(false);
     expect(hasAnthemFlag(null)).toBe(false);
   });
@@ -38,7 +41,7 @@ describe('anthem flags', () => {
   it('gives an official national anthem’s cover its flag, and no other story one', () => {
     expect(coverLookOf({ ...anthem, drawnCover: null, anthemFlag: 'ro' }).flag).toBe('RO');
     expect(coverLookOf({ ...anthem, drawnCover: null, anthemFlag: null }).flag).toBeUndefined();
-    expect(coverLookOf({ ...anthem, drawnCover: null, anthemFlag: 'AF' }).flag).toBeUndefined();
+    expect(coverLookOf({ ...anthem, drawnCover: null, anthemFlag: 'ZZ' }).flag).toBeUndefined();
     expect(resolveCoverChoice({ ...anthem, drawnCover: null, anthemFlag: 'FR' }).flag).toBe('FR');
     const [row] = designsForRow([{ ...anthem, drawnCover: null, anthemFlag: 'SE' }]);
     expect(row?.flag).toBe('SE');

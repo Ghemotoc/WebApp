@@ -72,7 +72,7 @@ describe('AnthemLine', () => {
 
   it('shows nothing for a country whose flag we don’t hold', () => {
     const { container } = renderWithProviders(
-      <AnthemLine story={anthemStory({ anthemFlag: 'AF' })} />,
+      <AnthemLine story={anthemStory({ anthemFlag: 'ZZ' })} />,
       'en',
     );
     expect(container).toBeEmptyDOMElement();

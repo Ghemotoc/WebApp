@@ -6,8 +6,8 @@
  * The files are our own copies in public/flags/<code>.svg, never hotlinked from Wikimedia Commons;
  * each file's Commons page and licence are in public/flags/credits.json. A country is here only
  * when its file is: a country without one draws the ordinary cover, never a guessed flag.
- * Disputed flags are left out on purpose (Afghanistan: Robert, 16 Dec 2026, "only the ones that are
- * fully official").
+ * Afghanistan shows the Islamic Republic's flag (2013 to 2021), never the Taliban's: Robert, 16 Dec
+ * 2026, 19:42 UTC, chose the Republic's anthem, Milli Surood ("I want this political stance").
  * Who calls it: coverLookOf() (src/components/covers/automaticCover.ts) for the cover, and the
  * story page (StoryHero, the About this edition rows) for the line under the author.
  */
@@ -19,6 +19,7 @@
 export const anthemFlagRatios: Readonly<Record<string, number>> = {
   AD: 1.429,
   AE: 2.0,
+  AF: 1.5,
   AG: 1.5,
   AL: 1.4,
   AM: 2.0,
