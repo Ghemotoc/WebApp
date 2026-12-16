@@ -88,7 +88,9 @@ select is(public.get_chapter('statia-meteo-seed01', 'epice4aa'), null, 'kid_14_o
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000004');
 select is(public.get_chapter('statia-meteo-seed01', 'epice4aa'), null, 'nor does kid_14_waiting');
 select pg_temp.sign_out();
-select is(public.get_chapter('statia-meteo-seed01', 'epice4aa'), null, 'nor a visitor, who gets no teaser');
+-- INDEX-16: a visitor now opens a 16+ page too, but gets no text until they answer the 18+ question.
+select is(public.get_chapter('statia-meteo-seed01', 'epice4aa') ->> 'body', '',
+  'nor a visitor, who gets no text before the 18+ answer');
 select ok(public.get_link_preview('statia-meteo-seed01', 'epice4aa') ->> 'hides_text' = 'true'
   and public.get_link_preview('statia-meteo-seed01', 'epice4aa') ->> 'blurb' is not null,
   'and the link preview keeps the story''s details but says the text is hidden (S1-E11-36)');
