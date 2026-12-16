@@ -2,10 +2,10 @@
   "pageName": "Contact us",
   "titleLine1": "Write",
   "titleLine2": "to us.",
-  "lead": "Questions, account problems or data matters: a person reads every message and replies by email.",
+  "lead": "Questions about an account or data? A person reads every message and replies by email.",
   "notes": {
     "reportTitle": "Reporting something?",
-    "reportText": "Use Report beside it: it reaches moderators at once.",
+    "reportText": "Use Report beside it. It goes straight to the moderators.",
     "timeTitle": "Within a month",
     "timeText": "Usually much sooner."
   },
@@ -23,7 +23,7 @@
     "messageMissing": "Write the message first.",
     "messageTooLong": "Too long. Keep it under 4,000 characters.",
     "email": "Email",
-    "emailHint": "We reply here and send a reference.",
+    "emailHint": "The reply and a reference go to this address.",
     "emailInvalid": "Check the email address.",
     "signedInAs": "The answer goes to {{email}}. Username and user ID go with the message; date of birth and age check never do.",
     "website": "Leave this field empty",
@@ -36,14 +36,14 @@
     "again": "Send another message"
   },
   "failures": {
-    "invalid": "Something was refused. Check the fields and try again.",
-    "unsent": "Couldn’t send. Try again in a few minutes, or email {{supportEmail}}.",
+    "invalid": "The message was refused. Check the fields and try again.",
+    "unsent": "Couldn’t send. Try again in a few minutes or email {{supportEmail}}.",
     "unreachable": "Couldn’t reach our server. Try again."
   },
   "otherWays": {
     "heading": "Other ways",
     "report": "Report something, no account needed",
     "help": "Help: answers to common questions",
-    "bug": "Report a bug: something not working? Tell us in a minute"
+    "bug": "Report a bug: tell us what isn’t working"
   }
 }

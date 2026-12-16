@@ -61,7 +61,7 @@
     "home": "Back to {{productName}}"
   },
   "details": {
-    "body": "We use your name and email only to handle this report. We keep them for 3 years after your report is closed, then delete them.",
+    "body": "We use the name and email only to handle this report, keep them for 3 years after it closes, then delete them.",
     "privacy": "Read the Privacy notice"
   }
 }

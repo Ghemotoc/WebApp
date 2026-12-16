@@ -76,7 +76,7 @@
       "teacherPoints": "Teacher points",
       "outOf": "out of {{max}}",
       "noneYet": "None yet",
-      "footnote": "Classmates’ notes come without names. Classmates never see points or notes on chapters; only the teacher sees totals.",
+      "footnote": "Classmates’ notes come without names. Classmates never see points or notes; only the teacher sees totals.",
       "teacherSquares": "{{points}} of {{max}} teacher points"
     },
     "teacher": {
@@ -110,7 +110,7 @@
     },
     "quoted": "“{{text}}”",
     "how": {
-      "line": "Class points: everyone gets {{budget}} a week and can give up to {{cap}} per chapter. A quiet thank you: pupils see no totals, lists or ranks."
+      "line": "Class points: {{budget}} a week each, up to {{cap}} per chapter. A quiet thank you: pupils see no totals, lists or ranks."
     },
     "about": {
       "title": "About these points",

@@ -9,7 +9,7 @@
     "documentTitle": "Diplome",
     "title": "Diplome",
     "intro": "Diplomele primite, cele mai noi primele. Oricine verifică una după cod.",
-    "empty": "Nicio diplomă încă. Profesorii și concursurile {{productName}} le dau pentru programele și concursurile la care participi.",
+    "empty": "Nicio diplomă încă. Le dau profesorii și concursurile {{productName}}.",
     "loadFailed": "Nu am putut încărca diplomele. Încearcă din nou.",
     "revoked": "Retrasă",
     "checkLink": "Verifică un cod",

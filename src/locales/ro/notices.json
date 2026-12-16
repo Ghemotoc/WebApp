@@ -61,7 +61,7 @@
     "home": "Înapoi la {{productName}}"
   },
   "details": {
-    "body": "Folosim numele și adresa ta de email doar ca să ne ocupăm de această raportare. Le păstrăm 3 ani după închiderea raportării, apoi le ștergem.",
+    "body": "Folosim numele și emailul doar pentru această raportare, le păstrăm 3 ani după închiderea ei, apoi le ștergem.",
     "privacy": "Citește Nota de informare privind datele"
   }
 }

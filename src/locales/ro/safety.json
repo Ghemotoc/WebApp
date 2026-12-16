@@ -5,7 +5,7 @@
     "forCountry": "Contacte pentru {{country}}, din surse oficiale.",
     "loading": "Căutăm contactele pentru această țară…",
     "fallbackCall": "Sună la numărul local de urgență.",
-    "fallbackNoRow": "Nu avem încă contacte verificate pentru această țară. Alege alta mai jos sau găsește linia de ajutor și de raportare în directoarele internaționale.",
+    "fallbackNoRow": "Nu avem încă contacte verificate pentru această țară. Alege alta mai jos sau folosește directoarele internaționale.",
     "fallbackUnknown": "Nu am putut afla țara. Alege-o mai jos.",
     "international": "Directoare internaționale, verificate pe {{date}}:",
     "notYourCountry": "Altă țară?",

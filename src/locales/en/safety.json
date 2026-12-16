@@ -5,7 +5,7 @@
     "forCountry": "Contacts for {{country}}, from official sources.",
     "loading": "Finding the contacts for this country…",
     "fallbackCall": "Call the local emergency number.",
-    "fallbackNoRow": "No checked contacts for this country yet. Pick another country below, or find the helpline and reporting line in the international directories.",
+    "fallbackNoRow": "No checked contacts for this country yet. Pick another country below or use the international directories.",
     "fallbackUnknown": "Couldn’t tell the country. Pick it below.",
     "international": "International directories, checked {{date}}:",
     "notYourCountry": "Wrong country?",

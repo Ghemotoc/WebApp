@@ -9,7 +9,7 @@
     "documentTitle": "Certificates",
     "title": "Certificates",
     "intro": "Certificates given to you, newest first. Anyone can check one with its code.",
-    "empty": "No certificates yet. Teachers and {{productName}} contests give them for programmes and contests you join.",
+    "empty": "No certificates yet. Teachers and {{productName}} contests give them.",
     "loadFailed": "Couldn’t load certificates. Try again.",
     "revoked": "Revoked",
     "checkLink": "Check a code",

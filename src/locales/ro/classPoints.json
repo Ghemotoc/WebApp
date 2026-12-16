@@ -76,7 +76,7 @@
       "teacherPoints": "Puncte de la profesor",
       "outOf": "din {{max}}",
       "noneYet": "Încă niciunul",
-      "footnote": "Notele colegilor vin fără nume. Colegii nu văd punctele sau notele capitolelor; doar profesorul vede totalurile.",
+      "footnote": "Notele colegilor vin fără nume. Colegii nu văd punctele sau notele; doar profesorul vede totalurile.",
       "teacherSquares": "{{points}} din {{max}} puncte de la profesor"
     },
     "teacher": {
@@ -110,7 +110,7 @@
     },
     "quoted": "„{{text}}”",
     "how": {
-      "line": "Punctele de clasă: fiecare primește {{budget}} pe săptămână și poate da cel mult {{cap}} pe capitol. Un mulțumesc discret: elevii nu văd totaluri, liste sau clasamente."
+      "line": "Punctele de clasă: {{budget}} pe săptămână fiecare, cel mult {{cap}} pe capitol. Un mulțumesc discret: elevii nu văd totaluri, liste sau clasamente."
     },
     "about": {
       "title": "Despre aceste puncte",
