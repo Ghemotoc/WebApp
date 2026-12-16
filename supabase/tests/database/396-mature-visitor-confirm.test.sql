@@ -2,14 +2,15 @@
 -- What it proves:
 -- - a visitor opens an 18+ story's page and its reader, but gets no chapter text until the app
 --   says they answered "I'm 18 or over" (the X-Visitor-Adult header), and then the usual teaser;
--- - 16+ stays closed to visitors, header or not (visitors count as under 16, Q6);
+-- - a 16+ story's page opens for a visitor too, and its text waits for the same answer, since
+--   visitors count as under 16 (INDEX-16, Robert, 16 Dec 2026, 18:10 UTC);
 -- - a signed-in under-18 account never opens an 18+ story, even with the header;
 -- - lists still leave 18+ out for visitors (the usual mature filter).
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(11);
+select plan(13);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -49,12 +50,20 @@ select is(public.get_chapter('statia-meteo-seed01', 'matur396') ->> 'body', 'Pri
 select is(public.rating_allows('18_plus'), false,
   'lists still leave 18+ out for visitors: their rating filter (rating_allows) is unchanged');
 
--- 3. 16+ stays closed to visitors, answer or not.
+-- 3. INDEX-16 (Robert, 16 Dec 2026, 18:10 UTC): a 16+ story's page opens for a visitor too, so
+-- search engines can index it. A visitor counts as under 16, so its text waits for the same
+-- "I'm 18 or over" answer as an 18+ story's.
 reset role;
 update public.stories set rating = '16_plus' where id = '00000000-0000-4000-9000-000000000001';
+select pg_temp.visitor(false);
+select isnt(public.get_story_page('statia-meteo-seed01'), null, 'a visitor opens a 16+ story''s page');
+select is(public.get_chapter('statia-meteo-seed01', 'matur396') ->> 'needs_adult_answer', 'true',
+  'the reader asks a visitor first on a 16+ chapter');
+select is(public.get_chapter('statia-meteo-seed01', 'matur396') ->> 'body', '',
+  'and sends no 16+ chapter text before the answer');
 select pg_temp.visitor(true);
-select is(public.get_story_page('statia-meteo-seed01'), null, 'a visitor still can''t open a 16+ story');
-select is(public.get_chapter('statia-meteo-seed01', 'matur396'), null, 'nor its chapters');
+select is(public.get_chapter('statia-meteo-seed01', 'matur396') ->> 'body', 'Primul rând…',
+  'after the answer, the usual teaser');
 
 -- 4. A signed-in under-18 account never opens an 18+ story, whatever its browser sends.
 reset role;

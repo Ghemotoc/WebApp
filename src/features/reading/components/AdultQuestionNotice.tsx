@@ -1,6 +1,8 @@
 /**
- * AdultQuestionNotice: what the reader shows a visitor who isn't logged in on an 18+ story's
- * chapter, before they say they are 18 or over (bundle CALM-9m; Robert, 23 Nov 2026, 09:04 UTC;
+ * AdultQuestionNotice: what the reader shows a visitor who isn't logged in on a 16+ or 18+
+ * story's chapter, before they say they are 18 or over (a visitor counts as under 16, so a 16+
+ * chapter asks the same one question since INDEX-16, Robert, 16 Dec 2026, 18:10 UTC; the words
+ * say "older readers" so they fit both ratings) (bundle CALM-9m; Robert, 23 Nov 2026, 09:04 UTC;
  * build doc "Build: CALM-9 page by page", part 1, section 2).
  *
  * The rule: an 18+ story stays showable and findable, and its chapter text waits behind one

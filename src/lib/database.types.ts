@@ -7287,6 +7287,7 @@ export type Database = {
           shows_in_writing_now: boolean | null;
           shows_online_status: boolean;
           shows_reader_level: boolean;
+          shows_stories_in_search: boolean | null;
           signature: string | null;
           signature_picture_id: string | null;
           suggest_me: boolean | null;
@@ -7382,6 +7383,7 @@ export type Database = {
           shows_in_writing_now?: boolean | null;
           shows_online_status?: boolean;
           shows_reader_level?: boolean;
+          shows_stories_in_search?: boolean | null;
           signature?: string | null;
           signature_picture_id?: string | null;
           suggest_me?: boolean | null;
@@ -7448,6 +7450,7 @@ export type Database = {
           shows_in_writing_now?: boolean | null;
           shows_online_status?: boolean;
           shows_reader_level?: boolean;
+          shows_stories_in_search?: boolean | null;
           signature?: string | null;
           signature_picture_id?: string | null;
           suggest_me?: boolean | null;
@@ -15063,6 +15066,7 @@ export type Database = {
           shows_in_writing_now: boolean | null;
           shows_online_status: boolean;
           shows_reader_level: boolean;
+          shows_stories_in_search: boolean | null;
           signature: string | null;
           signature_picture_id: string | null;
           suggest_me: boolean | null;
@@ -17814,6 +17818,7 @@ export type Database = {
           shows_in_writing_now: boolean | null;
           shows_online_status: boolean;
           shows_reader_level: boolean;
+          shows_stories_in_search: boolean | null;
           signature: string | null;
           signature_picture_id: string | null;
           suggest_me: boolean | null;
@@ -18752,6 +18757,7 @@ export type Database = {
           shows_in_writing_now: boolean | null;
           shows_online_status: boolean;
           shows_reader_level: boolean;
+          shows_stories_in_search: boolean | null;
           signature: string | null;
           signature_picture_id: string | null;
           suggest_me: boolean | null;
@@ -20091,6 +20097,7 @@ export type Database = {
       set_shows_in_writing_now: { Args: { should_show: boolean }; Returns: undefined };
       set_shows_online_status: { Args: { should_show: boolean }; Returns: undefined };
       set_shows_reader_level: { Args: { should_show: boolean }; Returns: undefined };
+      set_shows_stories_in_search: { Args: { should_show: boolean }; Returns: undefined };
       set_space_banner_picture: { Args: { picture_id?: string; slug: string }; Returns: Json };
       set_space_logo_picture: { Args: { picture_id?: string; slug: string }; Returns: Json };
       set_space_moderator: {
@@ -21264,6 +21271,10 @@ export type Database = {
           story_visibility: Database['public']['Enums']['story_visibility'];
           writer_id: string;
         };
+        Returns: boolean;
+      };
+      story_writer_allows_search: {
+        Args: { story_classic_author_id: string; writer_id: string };
         Returns: boolean;
       };
       story_writer_name: {

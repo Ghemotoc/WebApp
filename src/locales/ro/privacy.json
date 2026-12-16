@@ -118,5 +118,9 @@
   "writingNow": {
     "label": "Arată-mă în Scriu acum",
     "hint": "Cât scrii, avatarul și numele pot apărea pe prima pagină. De la 18 ani, cu profil public. Textul nu apare niciodată."
+  },
+  "storiesInSearch": {
+    "label": "Arată poveștile mele în motoarele de căutare",
+    "hint": "Prima pagină a poveștii (titlul, descrierea și numele) poate apărea în Google și alte motoare de căutare. Capitolele nu apar niciodată. Sub 18 ani rămâne oprit până îl pornești."
   }
 }
