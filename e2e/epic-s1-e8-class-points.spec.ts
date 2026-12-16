@@ -411,7 +411,7 @@ test.describe('epic S1-E8 class points journeys (S1-E8-QA2)', () => {
 
     // The Winner is told; the Contestant reads "Contestant" and nobody else's result.
     const kid = await openAs(browser, 'kid_14_ok', '/notifications');
-    await expect(kid.getByText('you are the Winner of the class competition')).toBeVisible();
+    await expect(kid.getByText('you won the class competition')).toBeVisible();
     await kid.context().close();
     const adult = await openAs(browser, 'adult_writer', `/spaces/${classSlug}`);
     const adultCard = adult.getByRole('region', { name: competitionName });

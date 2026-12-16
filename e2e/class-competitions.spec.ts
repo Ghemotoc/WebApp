@@ -514,7 +514,7 @@ test.describe('class competitions (CLASS-POINTS, S1-E8-15, 17 and 19)', () => {
     ).toBeVisible();
     await expect(winner.getByRole('dialog', { name: 'You’re the winner' })).toHaveCount(0);
     await winner.goto('/notifications');
-    await expect(winner.getByText('you are the Winner of the class competition')).toBeVisible();
+    await expect(winner.getByText('you won the class competition')).toBeVisible();
     await winner.context().close();
   });
 
