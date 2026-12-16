@@ -30,7 +30,7 @@ CATEGORY_OF_KIND = {"poem": "poetry", "essay": "nonfiction_essays", "play": "pla
 KINDS = {"novel", "short_story", "fairy_tale", "poem", "play", "essay"}
 RATINGS = {"all_ages", "13_plus", "16_plus", "18_plus"}
 PACK_LIMIT_BYTES = 45_000_000
-INTERNAL = ("_source", "_reviewed", "group", "pack", "anthology", "anthology_of", "missing_pieces")
+INTERNAL = ("_source", "_reviewed", "_reviewed_from", "group", "pack", "anthology", "anthology_of", "missing_pieces")
 EDITED_BY = {
     "ro": "Antologie îngrijită de Robert Stănescu.", "en": "Edited by Robert Stănescu.",
     "pt": "Antologia organizada por Robert Stănescu.", "es": "Antología a cargo de Robert Stănescu.",

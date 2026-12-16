@@ -12,6 +12,8 @@ Rules: only formatting changes (check.py compares every work's words with its so
 author's own notes; a work that can't be built is dropped with a plain reason, never guessed.
 """
 import csv
+import glob
+import gzip
 import hashlib
 import json
 import os
@@ -22,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "eu-download", "tools"))
 from fetch_ws import page_key, address  # noqa: E402
-from authors import AuthorYears, Dropped  # noqa: E402
+from authors import AuthorYears, Dropped, ROOT  # noqa: E402
 import pg_text  # noqa: E402
 
 CATEGORY_OF_KIND = {"poem": "poetry", "essay": "nonfiction_essays", "play": "plays"}
@@ -75,6 +77,47 @@ def finish(chapters, language):
         out.extend(split_long(title or "Text", body, PART_WORD.get(language, "part")))
     return [(t[:120] or "Text", b) for t, b in group_small(out)]
 
+
+
+# Collection pages that repeat pieces listed on their own (an edition's index of the whole works).
+SPAIN_COLLECTION = re.compile(r"(?i)^(obras( de| completas|$)|comedias( y entremeses)?$|novelas ejemplares|"
+                              r"episodios nacionales$|novelas españolas contemporáneas$|ocho comedias)")
+
+
+def normal_title(title):
+    title = re.sub(r"\s*\((\d{4}(-\d{4})?|primera|segunda|tercera)[^)]*\)\s*$", "", title.strip(), flags=re.I)
+    return re.sub(r"\W+", " ", title.lower().replace("quixote", "quijote")).strip()
+
+
+_LIVE_SPANISH = None
+
+
+def live_spanish():
+    """(author, normalised title) of every Spanish work already in a pack, so a piece loads once."""
+    global _LIVE_SPANISH
+    if _LIVE_SPANISH is None:
+        _LIVE_SPANISH = set()
+        for pack in glob.glob(os.path.join(ROOT, "content", "classics", "bulk-2026-11", "works-*.jsonl.gz")):
+            for line in gzip.open(pack, "rt", encoding="utf-8"):
+                work = json.loads(line)
+                if work.get("language") == "es":
+                    _LIVE_SPANISH.add(normal_title(work["title"]))
+    return _LIVE_SPANISH
+
+
+def spain_members(list_dir, title):
+    """The Spain anthology's pieces: one copy of each title, no whole-works index pages, nothing live."""
+    rows = [m for m in csv.DictReader(open(os.path.join(list_dir, "anthology-members-spain.csv"), encoding="utf-8"))
+            if m["anthology"] == title and address(m["source"])]
+    seen, found = set(live_spanish()), []
+    for member in rows:
+        key = normal_title(member["piece_title"])
+        if key in seen or (len(rows) > 10 and SPAIN_COLLECTION.match(member["piece_title"])):
+            continue
+        seen.add(key)
+        died = int(member["author_died"]) if re.fullmatch(r"-?\d+", member["author_died"] or "") else None
+        found.append((*address(member["source"]), member["piece_title"], member["author"], died))
+    return found
 
 class Builder:
     def __init__(self, work_dir, list_dir):
@@ -155,6 +198,8 @@ class Builder:
                 if member["language"] == language and address(member["source"]):
                     died = int(member["author_died"]) if re.fullmatch(r"-?\d+", member["author_died"] or "") else None
                     found.append((*address(member["source"]), member["title"], member["author"], died))
+        elif row["group"] == "Spain":
+            found = spain_members(self.list_dir, title)
         else:
             for member in csv.DictReader(open(os.path.join(self.list_dir, "anthology-members-regions.csv"), encoding="utf-8")):
                 if member["anthology"] == title and address(member["source"]):

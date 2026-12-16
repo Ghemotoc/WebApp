@@ -25,6 +25,18 @@ class Dropped(Exception):
 
 # Placeholder years for names that stand for a tradition, not a person (the year the tradition's
 # text was closed, or the year the collection was made). One name, one year, every time.
+# Works with no named author (or an author with no recorded death): the year stands for the
+# approximate date of the oldest surviving text, so the period tag and the one-name-one-year rule
+# both hold. Approximate by nature; the site shows it as the work's era, not a death.
+APPROXIMATE_YEARS = {
+    "Anonymous (Egyptian)": -1550, "Anonymous (Mesopotamian)": -1200, "Anonymous (Old English)": 1000,
+    "Anonymous (Old Norse)": 1270, "Anonymous (Middle High German)": 1200, "Anonymous (Welsh)": 1350,
+    "Anonymous (Irish)": 1100, "Anonymous (Arabic)": 1400, "Anonymous (Sanskrit)": 400,
+    "Anonymous (Quechua)": 1770, "Anonymous (Spanish)": 1554, "Anonymous (Finnish)": 1840, "Kalidasa": 450, "Hesiod": -650,
+    "Pseudo-Apollodorus": 150,
+}
+RENAME = {"Apollodorus": "Pseudo-Apollodorus"}  # the Bibliotheca's author is not Apollodorus of Athens
+
 TRADITIONS = {"Christian scripture": 100, "Jewish scripture": -400, "Islamic scripture": 632,
               "Hindu scripture": -500, "Buddhist scripture": -100, "Sikh scripture": 1708,
               "Zoroastrian scripture": 600, "Taoist scripture": -300, "Confucian scripture": -200}
@@ -78,6 +90,9 @@ class AuthorYears:
         for member in csv.DictReader(open(regions, encoding="utf-8")):
             if re.fullmatch(r"-?\d+", member["author_died"] or ""):
                 self.known.setdefault(member["author"], int(member["author_died"]))
+        for member in csv.DictReader(open(os.path.join(list_dir, "anthology-members-spain.csv"), encoding="utf-8")):
+            if re.fullmatch(r"-?\d+", member["author_died"] or ""):
+                self.known.setdefault(member["author"], int(member["author_died"]))
         for row in csv.DictReader(open(os.path.join(work_dir, "pg_catalog.csv"), encoding="utf-8")):
             self.catalogue[row["Text#"]] = row
         cache = os.path.join(work_dir, "wikidata_years.json")
@@ -125,6 +140,9 @@ class AuthorYears:
             died = died if died is not None else people[0][1]
         if author in TRADITIONS:
             return author, TRADITIONS[author], translator
+        author = RENAME.get(author, author)
+        if died is None and author in APPROXIMATE_YEARS:
+            return author, APPROXIMATE_YEARS[author], translator
         if not author or author in ("Anonymous", "Unknown", "Various"):
             # No author: the work's own tradition stands in, so one name keeps one year.
             if re.search(r"(?i)bible|testament|gospel|evangel|biblia|vanzeli|psalm", row["title"]):

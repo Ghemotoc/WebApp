@@ -4,7 +4,7 @@ GROUPS = [
     "Sub-Saharan Africa", "Caribbean", "Gaiman's sources", "Also to find", "Scripture", "Ancient",
     "Myths and legends", "Fairy tales and folklore", "Science", "Women writers and pen names",
     "African American women writers", "Christmas carols", "Hymns", "Anthems",
-    "Only on Gallica DBNL Cervantes", "Arabic and Persian", "Latin America", "World non-fiction",
+    "Only on Gallica DBNL Cervantes", "Arabic and Persian", "Latin America", "Spain", "World non-fiction",
     "Religious other works", "Russian classics", "Science fiction", "Romanian", "Romanian interwar",
     "Romanian anthologies", "Asia", "Anthems recheck", "Brazilian anthems",
 ]

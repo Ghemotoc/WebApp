@@ -20,7 +20,12 @@ import json
 import os
 import sys
 
-EDGE = 40  # paragraphs shown in full (first 200 characters) for the opening and closing chapters
+EDGE = 25
+import re  # noqa: E402
+# Paragraphs inside middle chapters that look like an editor's or translator's material.
+SUSPECT = re.compile(r"(?i)^\W*(\[?footnote|footnotes|notes?\b|argument\b|the argument|summary|"
+                     r"editor|translator|introduction|appendix|index\b|contents\b|\[\d+\]|\d+\.\s+[A-Z][^.]{0,40}\.\s—|"
+                     r"page \d|p\. \d|vol\. [ivx]+|transcriber|\(note|\[note)")  # paragraphs shown in full (first 200 characters) for the opening and closing chapters
 
 
 def paragraphs(body):
@@ -36,10 +41,15 @@ def outline(work):
                  "paragraphs": len(paras)}
         if number in (0, 1) or number >= len(chapters) - 2:
             shown = paras if len(paras) <= 2 * EDGE else paras[:EDGE] + ["[…]"] + paras[-EDGE:]
-            entry["text"] = [p[:160] for p in shown]
+            entry["text"] = [p[:120] for p in shown]
         else:
-            entry["start"] = chapter["body"][:120]
-            entry["end"] = chapter["body"][-80:]
+            if len(chapters) <= 40:
+                entry["start"] = chapter["body"][:100]
+            flagged = [p[:120] for p in paras if SUSPECT.match(p)]
+            if flagged:
+                entry["suspect_paragraphs"] = flagged[:30]
+        # In a long book the middle chapters show their titles only: editors' material
+        # there (notes, appendices, indexes) shows in the title.
         out.append(entry)
     return {"id": work["id"], "title": work["title"], "author": work["author"],
             "language": work["language"], "source_url": work.get("source_url"), "chapters": out}
@@ -56,7 +66,8 @@ def export(work_dir, pack, ids, limit=90000):
         if ids and work["id"] not in ids:
             continue
         works.append(outline(work))
-    for old in glob.glob(os.path.join(out_dir, "in-*.jsonl")):
+    prefix = os.environ.get("REVIEW_PREFIX", "in-")  # in-p2- for a second pass
+    for old in glob.glob(os.path.join(out_dir, prefix + "[0-9]*.jsonl")):
         os.remove(old)
     files, current, size = [], [], 0
     for item in works:
@@ -69,49 +80,54 @@ def export(work_dir, pack, ids, limit=90000):
     if current:
         files.append(current)
     for number, lines in enumerate(files, 1):
-        path = os.path.join(out_dir, f"in-{number:03d}.jsonl")
+        path = os.path.join(out_dir, f"{prefix}{number:03d}.jsonl")
         open(path, "w", encoding="utf-8").write("".join(lines))
         print(path, len(lines), sum(len(l) for l in lines))
 
 
 def apply(work_dir, pack):
+    """Apply every reader's line once (a book may get a second pass from another out file)."""
     folder = os.path.join(work_dir, "works", pack)
     verdicts = {}
     for path in sorted(glob.glob(os.path.join(work_dir, "review", pack, "out-*.jsonl"))):
+        name = os.path.basename(path)
         for line in open(path, encoding="utf-8"):
-            if line.strip():
-                item = json.loads(line)
-                verdicts[item["id"]] = item
-    for work_id, item in verdicts.items():
-        path = os.path.join(folder, work_id + ".json")
-        if not os.path.exists(path):
-            continue
-        work = json.load(open(path, encoding="utf-8"))
-        if work.get("_reviewed"):
-            continue  # cuts already applied to this build
-        drop_chapters = set(item.get("drop_chapters") or [])
-        starts = {}
-        for number, start in item.get("drop_paragraphs") or []:
-            starts.setdefault(number, []).append(start.strip()[:60])
-        kept = []
-        for number, chapter in enumerate(work["chapters"]):
-            if number in drop_chapters:
+            if not line.strip():
                 continue
-            if number in starts:
-                paras = [p for p in paragraphs(chapter["body"])
-                         if not any(p.strip().startswith(s) or p.strip()[:200].startswith(s) for s in starts[number])]
-                chapter = dict(chapter, body="\n\n".join(paras))
-            if chapter["body"].strip():
-                kept.append(chapter)
-        work["chapters"] = kept
-        work["_reviewed"] = item.get("verdict", "ok")
-        json.dump(work, open(path, "w", encoding="utf-8"), ensure_ascii=False)
-        print(f"{work_id}: {item.get('verdict')} ({len(drop_chapters)} chapters, "
-              f"{sum(len(v) for v in starts.values())} paragraphs cut) {item.get('why', '')}")
+            item = json.loads(line)
+            work_path = os.path.join(folder, item["id"] + ".json")
+            final = verdicts.get(item["id"])
+            # The latest pass decides the verdict; "bad" from any pass stays bad.
+            if not final or final.get("verdict") != "bad":
+                verdicts[item["id"]] = item
+            if not os.path.exists(work_path):
+                continue
+            work = json.load(open(work_path, encoding="utf-8"))
+            applied = work.get("_reviewed_from") or ([] if not work.get("_reviewed") else ["(first pass)"])
+            if name in applied or (applied == ["(first pass)"] and not name.startswith("out-p")):
+                continue
+            drop_chapters = set(item.get("drop_chapters") or [])
+            starts = {}
+            for number, start in item.get("drop_paragraphs") or []:
+                starts.setdefault(number, []).append(start.strip()[:60])
+            kept = []
+            for number, chapter in enumerate(work["chapters"]):
+                if number in drop_chapters:
+                    continue
+                if number in starts:
+                    paras = [p for p in paragraphs(chapter["body"])
+                             if not any(p.strip().startswith(s) for s in starts[number])]
+                    chapter = dict(chapter, body="\n\n".join(paras))
+                if chapter["body"].strip():
+                    kept.append(chapter)
+            work["chapters"] = kept
+            work["_reviewed"] = item.get("verdict", "ok")
+            work["_reviewed_from"] = [a for a in applied if a != "(first pass)"] + [name]
+            json.dump(work, open(work_path, "w", encoding="utf-8"), ensure_ascii=False)
+            print(f"{item['id']}: {item.get('verdict')} ({len(drop_chapters)} chapters, "
+                  f"{sum(len(v) for v in starts.values())} paragraphs cut) {item.get('why', '')[:90]}")
     json.dump({k: {"verdict": v.get("verdict"), "why": v.get("why", "")} for k, v in verdicts.items()},
               open(os.path.join(folder, "_review.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-
-
 
 
 def auto(work_dir, pack, limit=5000):

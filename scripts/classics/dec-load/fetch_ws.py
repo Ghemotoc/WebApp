@@ -60,6 +60,10 @@ def jobs(work_dir, list_dir):
         where = address(row["source"])
         if where:
             found.append((row["group"], *where, row["author"]))
+    for row in csv.DictReader(open(os.path.join(list_dir, "anthology-members-spain.csv"), encoding="utf-8")):
+        where = address(row["source"])
+        if where:
+            found.append(("Spain", *where, row["author"]))
     for row in csv.DictReader(open(os.path.join(list_dir, "carol-members.csv"), encoding="utf-8")):
         where = address(row["source"])
         if where:

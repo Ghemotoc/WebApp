@@ -26,7 +26,7 @@ PACK_OF_GROUP = {
     "Women writers and pen names": "decwomen", "African American women writers": "decaawomen",
     "Christmas carols": "deccarols", "Hymns": "dechymns", "Anthems": "decanthems",
     "Only on Gallica DBNL Cervantes": "decgallica", "Arabic and Persian": "decarabic",
-    "Latin America": "declatam", "World non-fiction": "decnonfiction",
+    "Latin America": "declatam", "Spain": "decspain", "World non-fiction": "decnonfiction",
     "Religious other works": "decreligious", "Russian classics": "decrussian",
     "Science fiction": "decscifi", "Romanian": "decromanian", "Romanian anthologies": "decroanth",
     "Romanian interwar": "decromanian", "Asia": "decasia",
@@ -177,6 +177,20 @@ def main(list_path, work_dir):
             first_published=int(year.group()) if year else None, first_published_text=row["First published"],
             source=source_of(row), source_text=row["Source"], hidden_in_countries=hidden,
             us_only=row["Status"] == "To add (US only)", adult=adult, note=row["Note"]))
+    # Spain (16 Dec 2026, Robert: "Spanish works are still a bit low"): the Wikidata list plus
+    # famous titles added by hand; same columns as to-load.csv, without Id.
+    list_dir = os.path.dirname(os.path.abspath(list_path))
+    for number, row in enumerate(csv.DictReader(open(os.path.join(list_dir, "spain.csv"), encoding="utf-8")), 2):
+        died = row["Author died"].strip()
+        year = re.search(r"-?\d{3,4}", row["First published"] or "")
+        rows.append(dict(
+            line=number, id=work_id("es", row["Title"], row["Author"], taken), group="Spain", pack="decspain",
+            language="es", title=row["Title"].strip(), author=row["Author"].strip(),
+            author_died=int(died) if re.fullmatch(r"-?\d{1,4}", died) else None,
+            kind_raw=row["Kind"], kind=KIND_OF_ROW.get(row["Kind"], ""),
+            first_published=int(year.group()) if year else None, first_published_text=row["First published"],
+            source=source_of(row), source_text=row["Source"], hidden_in_countries=hidden_countries(row["Hidden in"]),
+            us_only=False, adult=False, note=row["Note"]))
     # The anthems added on 16 Dec 2026: the recheck list (words found by resolve step, from
     # Wikipedia or Wikisource) and the Brazilian town and state anthems on pt Wikisource.
     list_dir = os.path.dirname(os.path.abspath(list_path))
