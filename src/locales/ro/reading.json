@@ -366,7 +366,7 @@
   },
   "adultQuestion": {
     "title": "Pentru cititori maturi",
-    "body": "{{writer}} a scris-o pentru cititori de 18 ani sau peste. Confirmă că ai cel puțin 18 ani ca s-o citești. Răspunsul rămâne în acest browser.",
+    "body": "{{writer}} a scris-o pentru cititori mai mari. Confirmă că ai cel puțin 18 ani ca s-o citești. Răspunsul rămâne în acest browser.",
     "confirm": "Am 18 ani sau mai mult, arată-mi",
     "logIn": "Intră în cont",
     "backToStory": "Înapoi la poveste"
