@@ -1,0 +1,407 @@
+"""Plain text to chapters, for the December classics that don't come from Wikisource (CLASSICS-BULK-DEC).
+
+- book(): the plain-text catalogue. Its header, licence and footer go (no mention of the catalogue
+  may stay), with the transcribers' and producers' lines, the contents list, illustrations
+  markers and notes marked as a translator's, editor's or transcriber's. The rest is the book's
+  text: chapters are cut at its own headings (CHAPTER, BOOK, ACT, roman numerals...), verse keeps
+  its lines, _italic_ becomes *italic*. Several numbers that are volumes of one work are joined;
+  several that are the same work twice (two editions) keep the first.
+- other(): archive.org OCR, DBNL plain text, Gallica and Cervantes HTML: paragraphs only, page
+  numbers and running heads dropped, words broken at a line end joined again.
+- bible(): an eBible corpus file, one verse a line, lined up with vref.txt: a chapter per book.
+Formatting is all that changes: check.py compares the words with the downloaded file.
+"""
+import collections
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "eu-download", "tools"))
+from mdtools import escape_text  # noqa: E402
+from authors import Dropped  # noqa: E402
+
+START = re.compile(r"^\*{3}\s*START OF (THE|THIS) PROJECT GUTENBERG.*$|^\*END\*THE SMALL PRINT.*$", re.M | re.I)
+END = re.compile(r"^\*{3}\s*END OF (THE|THIS) PROJECT GUTENBERG.*$|^End of (the )?Project Gutenberg.*$", re.M | re.I)
+PRODUCER = re.compile(r"(?i)^(produced by|e-?text prepared by|transcribed (from|by)|this (e-?book|etext) was|"
+                      r"html version by|proofread|updated editions|distributed proofread|online distributed|"
+                      r"\[?transcriber'?s'? notes?|note:? (the )?project gutenberg|the project gutenberg|"
+                      r"this file was produced|scanned (and|by)|digitized by|\[?editor'?s note:?\]?\s*this e)")
+NOT_AUTHORS_NOTE = re.compile(r"(?i)transcriber|translator'?s note|\btr\.\]|\bed\.\]|editor'?s note|—ed\.|--ed\.|—tr\.|--tr\.|\[ed\.|\(ed\.\)|\bnote by the (editor|translator)")
+SECTION_HEADING = re.compile(
+    r"^(CHAPTER|Chapter|CHAP\.|Chap\.|BOOK|Book|PART|Part|CANTO|Canto|ACT|Act|STAVE|Stave|LETTER|Letter|"
+    r"LECTURE|Lecture|SECTION|Section|ESSAY|Essay|SERMON|Sermon|ADVENTURE|Adventure|TALE|Tale|"
+    r"CHAPITRE|Chapitre|LIVRE|Livre|KAPITEL|Kapitel|CAPÍTULO|Capítulo|CAPITOLO|Capitolo|HOOFDSTUK|Hoofdstuk|"
+    r"ГЛАВА|Глава|KAPITTEL|KAPITEL|LUKU)\b[\s.]*([IVXLCDM]+|\d+|[A-Z][A-Za-z-]+)?\b.{0,70}$")
+ROMAN_HEADING = re.compile(r"^([IVXLCDM]{1,7}|\d{1,3})\.?\s*(\.|—|-|:)?\s*[A-Z\"'(]?.{0,70}$")
+DROP_SECTION = re.compile(r"(?i)^(contents|table of contents|list of illustrations|illustrations|index|"
+                          r"translator'?s (preface|introduction|note)|editor'?s (preface|introduction|note)|"
+                          r"introduction by|publisher'?s note|transcriber'?s note|footnotes? to the translation|"
+                          r"inhalt|table des matières|índice|indice|sommaire|contenido)\b")
+YEAR = re.compile(r"\b(1[4-9]\d\d)\b")
+
+
+def italics(text):
+    """Escape the text for Markdown, keeping the catalogue's _italic_ marks as *italic*."""
+    pieces = re.split(r"(?<![\w_])_([^_\n]{1,300}?)_(?![\w_])", text)
+    out = []
+    for position, piece in enumerate(pieces):
+        out.append(f"*{escape_text(piece).strip()}*" if position % 2 else escape_text(piece))
+    return "".join(out)
+
+
+def strip_catalogue(text):
+    """The book's own text between the catalogue's header and footer."""
+    text = text.replace("﻿", "").replace("\r\n", "\n").replace("\r", "\n")
+    start = START.search(text)
+    if start:
+        text = text[start.end():]
+    end = END.search(text)
+    if end:
+        text = text[:end.start()]
+    return text
+
+
+def paragraphs(text):
+    """Blank-line separated blocks, each a list of its lines (right-stripped)."""
+    blocks = re.split(r"\n\s*\n", text)
+    return [[line.rstrip() for line in block.split("\n") if line.strip()] for block in blocks if block.strip()]
+
+
+def is_verse(lines):
+    if len(lines) < 2:
+        return False
+    lengths = [len(line.strip()) for line in lines]
+    return max(lengths) < 62 and sum(lengths) / len(lengths) < 48 or any(line.startswith(("  ", "\t")) for line in lines[1:])
+
+
+def block_markdown(lines):
+    """One block as Markdown: verse keeps its lines, prose is joined into one paragraph."""
+    if is_verse(lines):
+        return "  \n".join(italics(line.strip()) for line in lines)
+    joined = " ".join(line.strip() for line in lines)
+    joined = re.sub(r"(\w)- (\w)", r"\1-\2", joined)
+    return re.sub(r"^(#+|\d+\.|[-+>])(\s)", r"\\\1\2", italics(joined))
+
+
+CAPS_HEADINGS = [True]
+
+
+def is_caps_line(lines):
+    """A one-line block in capitals ("THE KNIGHTES TALE"): a heading in many catalogue books."""
+    first = lines[0].strip()
+    letters = [c for c in first if c.isalpha()]
+    return (len(lines) == 1 and 3 <= len(first) <= 60 and len(letters) >= 3
+            and all(c.isupper() for c in letters) and not first.endswith((",", ";")))
+
+
+def heading_kind(lines):
+    """'section' for a chapter heading, None otherwise."""
+    if len(lines) > 3:
+        return None
+    first = lines[0].strip()
+    if len(first) > 80:
+        return None
+    if SECTION_HEADING.match(first):
+        return "section"
+    if ROMAN_HEADING.match(first) and len(lines) <= 2 and (first.isupper() or len(first) <= 6):
+        return "section"
+    if CAPS_HEADINGS[0] and is_caps_line(lines):
+        return "section"
+    return None
+
+
+def clean_blocks(blocks):
+    """Drop the catalogue's own lines, illustration markers and notes that aren't the author's."""
+    out = []
+    for lines in blocks:
+        text = " ".join(lines).strip()
+        if PRODUCER.match(text) or re.match(r"(?i)^\[?(illustration|picture|portrait)\b[^\]]*\]?$", text):
+            continue
+        if re.match(r"(?i)^\[(footnote|note)\b", text) and NOT_AUTHORS_NOTE.search(text):
+            continue
+        if re.search(r"(?i)gutenberg", text):
+            continue
+        lines = [re.sub(r"\[(Illustration|Picture)[^\]]*\]", "", line) for line in lines]
+        lines = [line for line in lines if line.strip()]
+        if lines:
+            out.append(lines)
+    return out
+
+
+def split_sections(blocks, fallback_title):
+    """Cut the blocks into (title, body) chapters at the book's own headings."""
+    chapters, title, current, front = [], None, [], True
+    for position, lines in enumerate(blocks):
+        if heading_kind(lines):
+            if current and (title or not front or sum(len(" ".join(b)) for b in current) > 0):
+                chapters.append((title, current))
+            title = " ".join(line.strip() for line in lines)
+            # A short subtitle line right after ("CHAPTER I" then "THE ARRIVAL") joins the title.
+            current, front = [], False
+            continue
+        if current == [] and title and len(lines) == 1 and len(lines[0]) < 70 and lines[0].strip().isupper() \
+                and not chapters_title_has_subtitle(title):
+            title = f"{title}: {lines[0].strip().title()}"
+            continue
+        current.append(lines)
+    if current:
+        chapters.append((title, current))
+    return chapters
+
+
+def chapters_title_has_subtitle(title):
+    return ":" in title
+
+
+def front_matter(blocks):
+    """Of the opening before the first chapter, keep only prose paragraphs (an author's preface):
+    title pages, imprints, dedications to printers and the contents list go."""
+    kept = []
+    for lines in blocks:
+        text = " ".join(lines)
+        if len(text) < 200 or re.search(r"(?i)\b(copyright|translated (into english )?by|edited (with|by)|"
+                                         r"printed (by|for|at)|publishers?\b|all rights reserved|"
+                                         r"introduction by|illustrated by|london:|new york:)", text):
+            continue
+        kept.append(lines)
+    return kept
+
+
+def edition_year(text):
+    """The source edition's year, from its title page (the first year between 1450 and 1955)."""
+    for match in YEAR.finditer(text[:6000]):
+        if 1450 <= int(match.group()) <= 1955:
+            return int(match.group())
+    return None
+
+
+EDITED = re.compile(r"(?i)\b(edited|with (an )?introductions?( and notes)? by|introduction and notes by|"
+                    r"notes by|annotated by|with notes|critical (introduction|edition))\b")
+EDITORS_SECTION = re.compile(r"(?i)^(introduction|preface|prefatory note|notes|glossary|appendix|bibliography|"
+                             r"index|critical|editorial|textual notes|explanatory notes|chronolog)")
+
+
+def one_book(text, title):
+    blocks = clean_blocks(paragraphs(text))
+    # Lines in capitals count as headings only when there are a sensible number of them.
+    total = sum(len(" ".join(b)) for b in blocks) or 1
+    caps = sum(1 for b in blocks if is_caps_line(b))
+    CAPS_HEADINGS[0] = 3 <= caps <= 400 and total / max(caps, 1) > 2500
+    sections = split_sections(blocks, title)
+    # An edition made by an editor ("edited by", "with introduction and notes by"): the
+    # editor's introduction, notes, glossary and appendices go; the work stays.
+    if EDITED.search(text[:4000]):
+        sections = [(h, b) for h, b in sections if not EDITORS_SECTION.match(h or "")]
+    chapters = []
+    for number, (heading, body) in enumerate(sections):
+        if heading is None:
+            body = front_matter(body)
+            heading = "Preface" if chapters or len(sections) > 1 else title
+            if not body:
+                continue
+        if DROP_SECTION.match(heading or ""):
+            continue
+        chapters.append((heading[:120], "\n\n".join(block_markdown(lines) for lines in body)))
+    # Advertisements and the publisher's list after "THE END" go.
+    for position, (heading, body) in enumerate(chapters):
+        if re.search(r"(?m)^\\?(THE END|FINIS)\.?$", body) and position < len(chapters) - 1:
+            tail = sum(len(b) for _, b in chapters[position + 1:])
+            if tail < 0.15 * sum(len(b) for _, b in chapters):
+                chapters = chapters[:position + 1]
+            break
+    return [(t, b) for t, b in chapters if b.strip()]
+
+
+def shingles(text):
+    words = re.findall(r"\w+", text.lower())
+    return {" ".join(words[i:i + 6]) for i in range(0, max(0, len(words) - 6), 7)}
+
+
+def book(work_dir, numbers, language):
+    """Chapters and the edition year for one work made of one or more catalogue numbers."""
+    texts = []
+    for number in numbers:
+        path = os.path.join(work_dir, "raw", "pg", f"{number}.txt")
+        if not os.path.exists(path):
+            raise Dropped(f"catalogue text {number} not downloaded" if not os.path.exists(path[:-4] + ".missing")
+                          else f"catalogue text {number} not on the mirrors")
+        texts.append((number, strip_catalogue(open(path, encoding="utf-8", errors="replace").read())))
+    # Two numbers that hold the same work (two editions) keep the first; volumes are joined.
+    kept = [texts[0]]
+    for number, text in texts[1:]:
+        if len(shingles(text) & shingles(kept[0][1])) > 0.3 * max(1, len(shingles(text))):
+            continue
+        kept.append((number, text))
+    year = edition_year(kept[0][1])
+    chapters = []
+    for volume, (number, text) in enumerate(kept, 1):
+        part = one_book(text, "Text")
+        chapters += part
+    if not chapters:
+        raise Dropped("no text came out of the catalogue file")
+    return chapters, year
+
+
+def ocr_text(text):
+    """OCR or library text to paragraphs: page numbers and running heads dropped, broken words joined."""
+    lines = [line.rstrip() for line in text.replace("\r", "").split("\n")]
+    counts = collections.Counter(line.strip() for line in lines if 0 < len(line.strip()) < 60)
+    running = {line for line, count in counts.items() if count >= 6 and not re.search(r"[.!?]$", line)}
+    kept = [line for line in lines if not re.fullmatch(r"\s*[\divxlcIVXLC.\-—]{1,8}\s*", line) and line.strip() not in running]
+    text = "\n".join(kept)
+    text = re.sub(r"(\w)[-¬]\n\s*(\w)", r"\1\2", text)
+    blocks = paragraphs(text)
+    return [(" ".join(line.strip() for line in block)) for block in blocks]
+
+
+def other(work_dir, work_id, kind, language):
+    """Chapters from archive.org, Gallica, DBNL or Cervantes downloads (one long text, cut by size)."""
+    base = os.path.join(work_dir, "raw", "other", work_id)
+    if os.path.exists(base + ".missing"):
+        raise Dropped(open(base + ".missing").read().strip())
+    if os.path.exists(base + ".html"):
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup(open(base + ".html", encoding="utf-8").read(), "lxml")
+        for junk in soup.select("script, style, nav, header, footer, .note, .nota, sup, .footnote, #menu, .menu"):
+            junk.decompose()
+        root = soup.select_one("#texteBrut, .texteBrut, #obra, .obra, #contenido, main, body") or soup
+        text = "\n\n".join(p.get_text(" ", strip=True) for p in root.find_all(["p", "h1", "h2", "h3", "div"])
+                           if not p.find(["p", "div"]))
+    elif os.path.exists(base + ".txt"):
+        text = open(base + ".txt", encoding="utf-8", errors="replace").read()
+    else:
+        raise Dropped("not downloaded")
+    paragraphs_ = [escape_text(p) for p in ocr_text(text) if p.strip()]
+    if not paragraphs_:
+        raise Dropped("no text in the download")
+    return [("Text", "\n\n".join(re.sub(r"^(#+|\d+\.|[-+>])(\s)", r"\\\1\2", p) for p in paragraphs_))]
+
+
+BOOKS = dict(line.split("\t") for line in """GEN	Genesis
+EXO	Exodus
+LEV	Leviticus
+NUM	Numbers
+DEU	Deuteronomy
+JOS	Joshua
+JDG	Judges
+RUT	Ruth
+1SA	1 Samuel
+2SA	2 Samuel
+1KI	1 Kings
+2KI	2 Kings
+1CH	1 Chronicles
+2CH	2 Chronicles
+EZR	Ezra
+NEH	Nehemiah
+EST	Esther
+JOB	Job
+PSA	Psalms
+PRO	Proverbs
+ECC	Ecclesiastes
+SNG	Song of Songs
+ISA	Isaiah
+JER	Jeremiah
+LAM	Lamentations
+EZK	Ezekiel
+DAN	Daniel
+HOS	Hosea
+JOL	Joel
+AMO	Amos
+OBA	Obadiah
+JON	Jonah
+MIC	Micah
+NAM	Nahum
+HAB	Habakkuk
+ZEP	Zephaniah
+HAG	Haggai
+ZEC	Zechariah
+MAL	Malachi
+MAT	Matthew
+MRK	Mark
+LUK	Luke
+JHN	John
+ACT	Acts
+ROM	Romans
+1CO	1 Corinthians
+2CO	2 Corinthians
+GAL	Galatians
+EPH	Ephesians
+PHP	Philippians
+COL	Colossians
+1TH	1 Thessalonians
+2TH	2 Thessalonians
+1TI	1 Timothy
+2TI	2 Timothy
+TIT	Titus
+PHM	Philemon
+HEB	Hebrews
+JAS	James
+1PE	1 Peter
+2PE	2 Peter
+1JN	1 John
+2JN	2 John
+3JN	3 John
+JUD	Jude
+REV	Revelation
+TOB	Tobit
+JDT	Judith
+ESG	Esther (Greek)
+WIS	Wisdom
+SIR	Sirach
+BAR	Baruch
+LJE	Letter of Jeremiah
+S3Y	Song of the Three Young Men
+SUS	Susanna
+BEL	Bel and the Dragon
+1MA	1 Maccabees
+2MA	2 Maccabees
+3MA	3 Maccabees
+4MA	4 Maccabees
+1ES	1 Esdras
+2ES	2 Esdras
+MAN	Prayer of Manasseh
+PS2	Psalm 151
+ODA	Odes
+PSS	Psalms of Solomon
+EZA	Ezra (Apocalypse)
+5EZ	5 Ezra
+6EZ	6 Ezra
+DAG	Daniel (Greek)
+PS3	Psalms 152-155
+2BA	2 Baruch
+LBA	Letter of Baruch
+JUB	Jubilees
+ENO	Enoch
+1MQ	1 Meqabyan
+2MQ	2 Meqabyan
+3MQ	3 Meqabyan
+REP	Reproof
+4BA	4 Baruch
+LAO	Laodiceans""".split("\n"))
+
+
+def bible(work_dir, work_id):
+    """An eBible corpus file: one chapter per book, verses numbered, in the corpus's order."""
+    path = os.path.join(work_dir, "raw", "other", work_id + ".txt")
+    if not os.path.exists(path):
+        raise Dropped("not downloaded")
+    verses = open(path, encoding="utf-8").read().split("\n")
+    references = open(os.path.join(work_dir, "vref.txt"), encoding="utf-8").read().split("\n")
+    books = collections.OrderedDict()
+    for reference, verse in zip(references, verses):
+        verse = verse.strip()
+        if not verse or verse == "<range>" or not reference.strip():
+            continue
+        code, _, place = reference.partition(" ")
+        chapter, _, number = place.partition(":")
+        books.setdefault(code, collections.OrderedDict()).setdefault(chapter, []).append((number, verse))
+    chapters = []
+    for code, book_chapters in books.items():
+        parts = []
+        for chapter, lines in book_chapters.items():
+            parts.append(f"### {chapter}\n\n" + "  \n".join(f"{number} {escape_text(verse)}" for number, verse in lines))
+        chapters.append((BOOKS.get(code, code), "\n\n".join(parts)))
+    if not chapters:
+        raise Dropped("the corpus file is empty")
+    return chapters
