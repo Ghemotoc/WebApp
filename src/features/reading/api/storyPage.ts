@@ -25,6 +25,8 @@ import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
 
 import { nextChapterFrom, type NextChapter, type NextChapterRow } from './chapter';
 
+import { matureGateOf, type MatureGateAsk } from './matureGate';
+
 /** One chapter in the story page's list (S1-E3-03). */
 export interface StoryPageChapter {
   code: string;
@@ -123,7 +125,11 @@ export interface StoryPageData {
     contentNote: string;
     aiDisclosure: AiDisclosure;
     aiUndisclosedLabelled: boolean;
+    /** MATURE-1: an Adult work staff flagged as mature content (boards B23, B23b). */
+    matureContent: boolean;
   };
+  /** MATURE-1: what the frosted mature gate asks first; null when the page opens straight away. */
+  matureGate: MatureGateAsk;
 }
 
 /** The shape get_story_page() answers, as JSON. */
@@ -191,7 +197,11 @@ interface StoryPageRow {
     content_note: string;
     ai_disclosure: AiDisclosure;
     ai_undisclosed_labelled: boolean;
+    /** MATURE-1: missing from answers saved before it. */
+    mature_content?: boolean;
   };
+  /** MATURE-1: missing from answers saved before it. */
+  mature_gate?: string | null;
 }
 
 /** A classic's real author and, since S1-E11-16, the edition its text comes from. */
@@ -371,6 +381,8 @@ export async function fetchStoryPage(
       contentNote: row.labels.content_note,
       aiDisclosure: row.labels.ai_disclosure,
       aiUndisclosedLabelled: row.labels.ai_undisclosed_labelled,
+      matureContent: row.labels.mature_content === true,
     },
+    matureGate: matureGateOf(row.mature_gate),
   };
 }

@@ -27,6 +27,7 @@ import type { Database } from './database.types';
 import { requestAddress, waitForReaderTurn } from './readerFirst';
 import { fetchWithViewerCountry, startViewerCountry } from './viewerCountry';
 import { fetchWithVisitorAdult } from './visitorAdult';
+import { fetchWithVisitorMature } from './visitorMature';
 
 /** The client type, typed from the generated database types (CLAUDE.md rule 14). */
 export type AppSupabaseClient = SupabaseClient<Database>;
@@ -70,14 +71,17 @@ async function makeClient(): Promise<AppSupabaseClient | null> {
 
   // Step 5: fetch the library, then make the client. It keeps the session in this browser under
   // a fixed name and refreshes it before it expires. Every request carries the page's language,
-  // the connection's country and, once given, a visitor's "I'm 18 or over" answer (CALM-9m).
+  // the connection's country and, once given, a visitor's "I'm 18 or over" answer (CALM-9m) and
+  // their answer to the mature-content question for this visit (MATURE-1).
   const { createClient } = await import('@supabase/supabase-js');
   const client = createClient<Database>(supabaseUrl, anonKey, {
     auth: { storageKey: AUTH_SESSION_STORAGE_KEY, persistSession: true, autoRefreshToken: true },
     global: {
       fetch: (input: RequestInfo | URL, init?: RequestInit) =>
         fetchWithViewerCountry(input, init, (nextInput, nextInit) =>
-          fetchWithVisitorAdult(nextInput, nextInit, fetchWithPageLanguage),
+          fetchWithVisitorAdult(nextInput, nextInit, (adultInput, adultInit) =>
+            fetchWithVisitorMature(adultInput, adultInit, fetchWithPageLanguage),
+          ),
         ),
     },
   });
