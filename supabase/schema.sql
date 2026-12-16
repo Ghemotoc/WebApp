@@ -15333,6 +15333,7 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "pro_reason" "text",
     "birth_date" "date",
     "shows_in_writing_now" boolean,
+    "shows_stories_in_search" boolean,
     CONSTRAINT "profiles_avatar_recipe_shape" CHECK ("public"."avatar_recipe_valid"("avatar_recipe")),
     CONSTRAINT "profiles_bio_length" CHECK (("char_length"("bio") <= 300)),
     CONSTRAINT "profiles_birth_date_is_plausible" CHECK (("birth_date" >= '1900-01-01'::"date")),
@@ -15584,6 +15585,10 @@ COMMENT ON COLUMN "public"."profiles"."birth_date" IS 'The full date of birth (D
 
 
 COMMENT ON COLUMN "public"."profiles"."shows_in_writing_now" IS 'Show me in Writing right now (HERO-2): null until chosen, which counts as on for adults; never shown under 18. Private to the member.';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."shows_stories_in_search" IS 'Show my stories in search engines (INDEX-16): null until chosen, which counts as off for 16 and 17-year-olds and on for adults; never under 16. Private to the member.';
 
 
 
@@ -32501,7 +32506,7 @@ begin
     -- Only a public story is for search engines; an unlisted one is shared by its link only.
     -- INDEX-16: and never a story by a writer under 16 (Robert, 3 Dec 2026).
     'is_listed', story.visibility = 'public'
-      and public.story_writer_old_enough_for_search(story.classic_author_id, story.user_id),
+      and public.story_writer_allows_search(story.classic_author_id, story.user_id),
     'is_app_only', public.story_app_only_applies(story.is_app_only),
     'is_hidden_somewhere', cardinality(story.hidden_in_countries) > 0,
     'blurb', story.blurb,
@@ -41908,7 +41913,10 @@ CREATE OR REPLACE FUNCTION "public"."my_privacy_settings"() RETURNS "jsonb"
     -- S1-E15-06: "Suggestions from my reading".
     'suggests_from_reading', coalesce(public.suggests_from_reading_of(profiles.id), false),
     -- HERO-2: "Show me in Writing right now" (false under 18, where it isn't offered).
-    'shows_in_writing_now', coalesce(public.shows_in_writing_now_of(profiles.id), false))
+    'shows_in_writing_now', coalesce(public.shows_in_writing_now_of(profiles.id), false),
+    -- INDEX-16: "Show my stories in search engines", offered from 16 (off until chosen to 17).
+    'can_show_stories_in_search', public.age_band_of(profiles.id) in ('16_to_17', '18_plus'),
+    'shows_stories_in_search', public.story_writer_allows_search(null, profiles.id))
   from public.profiles where profiles.id = public.require_live_profile();
 $$;
 
@@ -41916,7 +41924,7 @@ $$;
 ALTER FUNCTION "public"."my_privacy_settings"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."my_privacy_settings"() IS 'The signed-in member''s privacy settings, with Suggest me, the parent''s separate yes, the reading level switch, the personal details heads-up, Suggestions from my reading and Show me in Writing right now (S1-E13-01, S1-E5-11, S1-E2-03b, G7a, MUST-1b, S1-E15-06, HERO-2).';
+COMMENT ON FUNCTION "public"."my_privacy_settings"() IS 'The signed-in member''s privacy settings, with Suggest me, the parent''s separate yes, the reading level switch, the personal details heads-up, Suggestions from my reading, Show me in Writing right now and Show my stories in search engines (S1-E13-01, S1-E5-11, S1-E2-03b, G7a, MUST-1b, S1-E15-06, HERO-2, INDEX-16).';
 
 
 
@@ -59222,6 +59230,31 @@ COMMENT ON FUNCTION "public"."set_shows_reader_level"("should_show" boolean) IS 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."set_shows_stories_in_search"("should_show" boolean) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  member_id uuid := public.require_live_profile();
+begin
+  -- Under 16 the switch isn't offered: their works are never indexed (Robert, 3 Dec 2026).
+  if public.age_band_of(member_id) not in ('16_to_17', '18_plus') then
+    raise exception 'Search engines never list stories by members under 16'
+      using errcode = 'insufficient_privilege';
+  end if;
+  update public.profiles set shows_stories_in_search = coalesce(should_show, false), updated_at = now()
+  where profiles.id = member_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_shows_stories_in_search"("should_show" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_shows_stories_in_search"("should_show" boolean) IS 'The signed-in member aged 16 or over turns Show my stories in search engines on or off (INDEX-16).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."set_space_banner_picture"("slug" "text", "picture_id" "uuid" DEFAULT NULL::"uuid") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -60569,7 +60602,7 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
       and not public.is_moderated_away('story', stories.id)
       -- INDEX-16: every rating, Young Adult and Adult included (Robert, 16 Dec 2026, 18:10 UTC),
       -- but never a story by a writer under 16 (Robert, 3 Dec 2026).
-      and public.story_writer_old_enough_for_search(stories.classic_author_id, stories.user_id)
+      and public.story_writer_allows_search(stories.classic_author_id, stories.user_id)
       -- COUNTRY-2: a story hidden in some countries keeps its book page here; readers there see
       -- "Sorry, this book isn't available in your country" (Robert, 27 Nov 2026, 22:17 UTC).
     union all
@@ -65036,7 +65069,7 @@ CREATE OR REPLACE FUNCTION "public"."story_is_searchable"("target_story_id" "uui
       and not public.story_app_only_applies(stories.is_app_only)
       and not public.is_moderated_away('story', stories.id)
       -- INDEX-16: never a story by a writer under 16 (Robert, 3 Dec 2026, kept 16 Dec 2026).
-      and public.story_writer_old_enough_for_search(stories.classic_author_id, stories.user_id)
+      and public.story_writer_allows_search(stories.classic_author_id, stories.user_id)
     from public.stories where stories.id = target_story_id), false);
 $$;
 
@@ -66936,6 +66969,28 @@ COMMENT ON FUNCTION "public"."story_visibility_allows"("story_visibility" "publi
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_writer_allows_search"("story_classic_author_id" "uuid", "writer_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select story_classic_author_id is not null
+    or coalesce((
+      select case public.age_band_of(profiles.id)
+        when '18_plus' then coalesce(profiles.shows_stories_in_search, true)
+        when '16_to_17' then coalesce(profiles.shows_stories_in_search, false)
+        else false
+      end
+      from public.profiles where profiles.id = writer_id), false);
+$$;
+
+
+ALTER FUNCTION "public"."story_writer_allows_search"("story_classic_author_id" "uuid", "writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_writer_allows_search"("story_classic_author_id" "uuid", "writer_id" "uuid") IS 'Internal: a classic, or a member aged 16 or over whose search switch is on (off by default from 16 to 17, on from 18), whose story front page search engines may list (INDEX-16).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_writer_name"("target_story_id" "uuid", "writer_handle" "text", "writer_pen_name" "text") RETURNS "text"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -66953,22 +67008,6 @@ ALTER FUNCTION "public"."story_writer_name"("target_story_id" "uuid", "writer_ha
 
 
 COMMENT ON FUNCTION "public"."story_writer_name"("target_story_id" "uuid", "writer_handle" "text", "writer_pen_name" "text") IS 'Internal: a story''s byline, the real author of a classic or the writer''s name (S1-E5-06).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."story_writer_old_enough_for_search"("story_classic_author_id" "uuid", "writer_id" "uuid") RETURNS boolean
-    LANGUAGE "sql" STABLE SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-  select story_classic_author_id is not null
-    or public.age_band_of(writer_id) in ('16_to_17', '18_plus');
-$$;
-
-
-ALTER FUNCTION "public"."story_writer_old_enough_for_search"("story_classic_author_id" "uuid", "writer_id" "uuid") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."story_writer_old_enough_for_search"("story_classic_author_id" "uuid", "writer_id" "uuid") IS 'Internal: a classic, or a writer aged 16 or over, whose story front page search engines may list (INDEX-16).';
 
 
 
@@ -93787,6 +93826,11 @@ GRANT ALL ON FUNCTION "public"."set_shows_reader_level"("should_show" boolean) T
 
 
 
+REVOKE ALL ON FUNCTION "public"."set_shows_stories_in_search"("should_show" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_shows_stories_in_search"("should_show" boolean) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."set_space_banner_picture"("slug" "text", "picture_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_space_banner_picture"("slug" "text", "picture_id" "uuid") TO "authenticated";
 
@@ -94853,11 +94897,11 @@ REVOKE ALL ON FUNCTION "public"."story_visibility_allows"("story_visibility" "pu
 
 
 
+REVOKE ALL ON FUNCTION "public"."story_writer_allows_search"("story_classic_author_id" "uuid", "writer_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."story_writer_name"("target_story_id" "uuid", "writer_handle" "text", "writer_pen_name" "text") FROM PUBLIC;
-
-
-
-REVOKE ALL ON FUNCTION "public"."story_writer_old_enough_for_search"("story_classic_author_id" "uuid", "writer_id" "uuid") FROM PUBLIC;
 
 
 

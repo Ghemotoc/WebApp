@@ -1,5 +1,5 @@
 /*
- * INDEX-16: story front pages of every rating in search; writers under 16 never in search.
+ * INDEX-16: story front pages of every rating in search; the writer chooses from 16, never under 16.
  *
  * Decisions:
  * - Robert, 16 Dec 2026, 18:10 UTC (project chat): Young Adult (16+) and Adult (18+) stories,
@@ -10,9 +10,15 @@
  *   comes before an Adult chapter's text for visitors who aren't logged in (CALM-9m).
  * - Robert, 3 Dec 2026 (master plan, "Search indexing, final"), built here for the first time:
  *   works by members under 16 are never indexed.
+ * - Robert, 16 Dec 2026, 18:27 UTC (this thread): 16 and 17-year-olds "can choose if they want it
+ *   to be indexed. By default, they are not indexed." Adults stay listed by default (3 Dec) and
+ *   get the same switch.
  *
  * What changes:
- * 1. story_writer_old_enough_for_search(): new. A classic, or a writer aged 16 or over today.
+ * 1. profiles.shows_stories_in_search, set_shows_stories_in_search() and
+ *    story_writer_allows_search(): new. "Show my stories in search engines" in Settings › Privacy,
+ *    offered from 16: off until chosen from 16 to 17, on until chosen from 18. A classic is
+ *    always listed.
  * 2. visitor_may_open_rating(): a visitor who isn't logged in now opens a 16+ story's page as well
  *    as an 18+ one, so search engines and visitors find the front page they list. Signed-in
  *    members are unchanged: their own age decides (rule 18), so a 13 to 15 account still never
@@ -20,24 +26,35 @@
  * 3. get_chapter(): a 16+ chapter, like an 18+ one, sends a visitor no text until they answer the
  *    "18 or over" question (AdultQuestionNotice). Visitors count as under 16 (Q6), so the text
  *    of a 16+ story never reaches one by default.
- * 4. story_is_searchable(), sitemap_entries() step 4 and get_link_preview()'s is_listed leave out
- *    stories by writers under 16, so their pages carry noindex, no story statement and no
- *    structured data, and the sitemap skips them.
+ * 4. story_is_searchable(), sitemap_entries() step 4 and get_link_preview()'s is_listed follow
+ *    story_writer_allows_search(), so a story by a writer under 16, or by one whose switch is off,
+ *    carries noindex, no story statement and no structured data, and the sitemap skips it.
+ * 5. my_privacy_settings() adds shows_stories_in_search and can_show_stories_in_search.
  * Lists, shelves and site search keep their mature filter for visitors (rating_allows()).
  * Who calls them: server/link-preview.ts (/s/ pages), functions/sitemap.xml.ts, the story page
  * (get_story_page) and the reader (get_chapter).
  */
 
+/* ---------- 1. The writer's search switch ---------- */
+
+alter table public.profiles
+  add column shows_stories_in_search boolean;
+comment on column public.profiles.shows_stories_in_search is
+  'Show my stories in search engines (INDEX-16): null until chosen, which counts as off for 16 and 17-year-olds and on for adults; never under 16. Private to the member.';
+
 /**
- * story_writer_old_enough_for_search: whether a story's writer is old enough for its front page
- * to be listed by search engines.
+ * story_writer_allows_search: whether search engines may list a story's front page, as far as its
+ * writer goes.
  * Inputs: the story's classic author (null for a member's story) and the writer's ID.
- * Returns: true for a classic, or for a writer aged 16 or over today (age_band_of()); false for a
- *   writer under 16 or of unknown age. Raises nothing.
- * Rule: Robert, 3 Dec 2026 ("works by members under 16 are never indexed"), kept on 16 Dec 2026.
+ * Returns: true for a classic; for a member, their own switch (profiles.shows_stories_in_search),
+ *   or until they choose, off from 16 to 17 and on from 18; always false under 16 or of unknown
+ *   age. Raises nothing.
+ * Rule: Robert, 3 Dec 2026 ("works by members under 16 are never indexed"); Robert, 16 Dec 2026,
+ *   18:27 UTC: 16 and 17-year-olds "can choose if they want it to be indexed. By default, they are
+ *   not indexed."
  * Where it fits: story_is_searchable(), sitemap_entries() and get_link_preview().
  */
-create or replace function public.story_writer_old_enough_for_search(
+create or replace function public.story_writer_allows_search(
   story_classic_author_id uuid, writer_id uuid)
 returns boolean
 language sql
@@ -46,12 +63,48 @@ security definer
 set search_path = ''
 as $$
   select story_classic_author_id is not null
-    or public.age_band_of(writer_id) in ('16_to_17', '18_plus');
+    or coalesce((
+      select case public.age_band_of(profiles.id)
+        when '18_plus' then coalesce(profiles.shows_stories_in_search, true)
+        when '16_to_17' then coalesce(profiles.shows_stories_in_search, false)
+        else false
+      end
+      from public.profiles where profiles.id = writer_id), false);
 $$;
 
-comment on function public.story_writer_old_enough_for_search(uuid, uuid) is
-  'Internal: a classic, or a writer aged 16 or over, whose story front page search engines may list (INDEX-16).';
-revoke all on function public.story_writer_old_enough_for_search(uuid, uuid) from public, anon, authenticated;
+comment on function public.story_writer_allows_search(uuid, uuid) is
+  'Internal: a classic, or a member aged 16 or over whose search switch is on (off by default from 16 to 17, on from 18), whose story front page search engines may list (INDEX-16).';
+revoke all on function public.story_writer_allows_search(uuid, uuid) from public, anon, authenticated;
+
+/**
+ * set_shows_stories_in_search: the signed-in member turns "Show my stories in search engines" on
+ * or off.
+ * Input: should_show (null counts as off). Returns nothing.
+ * Errors: insufficient_privilege when signed out (require_live_profile()) or under 16, where the
+ *   switch isn't offered (works by members under 16 are never indexed).
+ * Where it fits: Settings › Privacy → this → profiles.shows_stories_in_search. The story pages,
+ *   sitemap and link previews follow it the next time they are read.
+ */
+create function public.set_shows_stories_in_search(should_show boolean)
+returns void
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  member_id uuid := public.require_live_profile();
+begin
+  -- Under 16 the switch isn't offered: their works are never indexed (Robert, 3 Dec 2026).
+  if public.age_band_of(member_id) not in ('16_to_17', '18_plus') then
+    raise exception 'Search engines never list stories by members under 16'
+      using errcode = 'insufficient_privilege';
+  end if;
+  update public.profiles set shows_stories_in_search = coalesce(should_show, false), updated_at = now()
+  where profiles.id = member_id;
+end;
+$$;
+comment on function public.set_shows_stories_in_search(boolean) is
+  'The signed-in member aged 16 or over turns Show my stories in search engines on or off (INDEX-16).';
+revoke execute on function public.set_shows_stories_in_search(boolean) from public, anon;
+grant execute on function public.set_shows_stories_in_search(boolean) to authenticated;
 
 -- 2. visitor_may_open_rating(): 16+ story pages open for visitors too (INDEX-16).
 CREATE OR REPLACE FUNCTION "public"."visitor_may_open_rating"("story_rating" "public"."story_rating") RETURNS boolean
@@ -276,7 +329,7 @@ begin
 end;
 $$;
 
--- 4. Writers under 16 stay out of search (INDEX-16).
+-- 4. Search follows the writer's switch; writers under 16 stay out (INDEX-16).
 CREATE OR REPLACE FUNCTION "public"."story_is_searchable"("target_story_id" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -286,8 +339,9 @@ CREATE OR REPLACE FUNCTION "public"."story_is_searchable"("target_story_id" "uui
       and stories.visibility = 'public' and not stories.class_only
       and not public.story_app_only_applies(stories.is_app_only)
       and not public.is_moderated_away('story', stories.id)
-      -- INDEX-16: never a story by a writer under 16 (Robert, 3 Dec 2026, kept 16 Dec 2026).
-      and public.story_writer_old_enough_for_search(stories.classic_author_id, stories.user_id)
+      -- INDEX-16: never a story by a writer under 16 (Robert, 3 Dec 2026); from 16 the writer's
+      -- switch decides, off by default until 18 (Robert, 16 Dec 2026, 18:27 UTC).
+      and public.story_writer_allows_search(stories.classic_author_id, stories.user_id)
     from public.stories where stories.id = target_story_id), false);
 $$;
 
@@ -338,8 +392,8 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
       and not public.story_app_only_applies(stories.is_app_only)
       and not public.is_moderated_away('story', stories.id)
       -- INDEX-16: every rating, Young Adult and Adult included (Robert, 16 Dec 2026, 18:10 UTC),
-      -- but never a story by a writer under 16 (Robert, 3 Dec 2026).
-      and public.story_writer_old_enough_for_search(stories.classic_author_id, stories.user_id)
+      -- and only when the writer's switch allows it, never under 16 (Robert, 3 and 16 Dec 2026).
+      and public.story_writer_allows_search(stories.classic_author_id, stories.user_id)
       -- COUNTRY-2: a story hidden in some countries keeps its book page here; readers there see
       -- "Sorry, this book isn't available in your country" (Robert, 27 Nov 2026, 22:17 UTC).
     union all
@@ -469,9 +523,9 @@ begin
     'language_code', story.language_code,
     'hides_text', story.rating in ('16_plus', '18_plus'),
     -- Only a public story is for search engines; an unlisted one is shared by its link only.
-    -- INDEX-16: and never a story by a writer under 16 (Robert, 3 Dec 2026).
+    -- INDEX-16: and only when the writer's switch allows it, never under 16 (Robert, 3 and 16 Dec 2026).
     'is_listed', story.visibility = 'public'
-      and public.story_writer_old_enough_for_search(story.classic_author_id, story.user_id),
+      and public.story_writer_allows_search(story.classic_author_id, story.user_id),
     'is_app_only', public.story_app_only_applies(story.is_app_only),
     'is_hidden_somewhere', cardinality(story.hidden_in_countries) > 0,
     'blurb', story.blurb,
@@ -504,4 +558,43 @@ $$;
 comment on function public.visitor_may_open_rating(public.story_rating) is
   'Internal: rating_allows(), plus 16+ and 18+ story pages for visitors who aren''t logged in (CALM-9m, INDEX-16).';
 comment on function public.story_is_searchable(uuid) is
-  'Internal: a story whose book page search engines may list: published, public, web, not moderated, by a writer aged 16 or over or a classic; a country block keeps only its chapters out (GROWTH-3, COUNTRY-2, INDEX-16).';
+  'Internal: a story whose book page search engines may list: published, public, web, not moderated, by a classic or a writer aged 16 or over whose search switch is on; a country block keeps only its chapters out (GROWTH-3, COUNTRY-2, INDEX-16).';
+
+-- 5. my_privacy_settings(): as in HERO-2, plus the search switch (INDEX-16).
+CREATE OR REPLACE FUNCTION "public"."my_privacy_settings"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'profile_audience', public.profile_audience_of(profiles),
+    'library_audience', profiles.library_visible_to,
+    'shows_online_status', profiles.shows_online_status,
+    'message_audience', public.message_audience_of(profiles),
+    'is_under_18', public.message_age_group(profiles) <> 'adult',
+    'suggest_me', coalesce(public.suggests_me(profiles.id), false),
+    'parent_spotlight', case
+      when public.age_band_of(profiles.id) <> '13_to_15' then 'not_needed'
+      when public.has_spotlight_consent(profiles.id) then 'agreed'
+      when exists (select 1 from public.parental_consents
+                   where parental_consents.user_id = profiles.id and parental_consents.status = 'agreed'
+                     and parental_consents.spotlight_requested_at is not null
+                     and parental_consents.spotlight_requested_at
+                         > coalesce(parental_consents.spotlight_withdrawn_at, '-infinity')) then 'asked'
+      else 'none'
+    end,
+    'can_ask_parent', public.age_band_of(profiles.id) = '13_to_15' and public.has_parental_consent(profiles.id),
+    'shows_reader_level', profiles.shows_reader_level,
+    -- MUST-1b: whether the browser asks "Post anyway?" before sending what looks like contact details.
+    'checks_personal_details', public.checks_personal_details_of(profiles),
+    -- S1-E15-06: "Suggestions from my reading".
+    'suggests_from_reading', coalesce(public.suggests_from_reading_of(profiles.id), false),
+    -- HERO-2: "Show me in Writing right now" (false under 18, where it isn't offered).
+    'shows_in_writing_now', coalesce(public.shows_in_writing_now_of(profiles.id), false),
+    -- INDEX-16: "Show my stories in search engines", offered from 16 (off until chosen to 17).
+    'can_show_stories_in_search', public.age_band_of(profiles.id) in ('16_to_17', '18_plus'),
+    'shows_stories_in_search', public.story_writer_allows_search(null, profiles.id))
+  from public.profiles where profiles.id = public.require_live_profile();
+$$;
+
+comment on function public.my_privacy_settings() is
+  'The signed-in member''s privacy settings, with Suggest me, the parent''s separate yes, the reading level switch, the personal details heads-up, Suggestions from my reading, Show me in Writing right now and Show my stories in search engines (S1-E13-01, S1-E5-11, S1-E2-03b, G7a, MUST-1b, S1-E15-06, HERO-2, INDEX-16).';

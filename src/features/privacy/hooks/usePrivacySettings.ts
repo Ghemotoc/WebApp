@@ -24,6 +24,7 @@ import {
   saveProfileAudience,
   saveChecksPersonalDetails,
   saveShowsInWritingNow,
+  saveShowsStoriesInSearch,
   saveSuggestsFromReading,
   saveReaderLevelVisibility,
   saveShowsOnlineStatus,
@@ -97,7 +98,7 @@ function usePrivacyRefresh() {
  * @returns saveProfile(audience), saveLibrary(audience), saveOnline(shouldShow),
  *   saveSuggest(shouldSuggest), saveReaderLevel(visibility, G7a), savePersonalDetails(shouldCheck,
  *   MUST-1b), saveReadingSuggestions(shouldSuggest, S1-E15-06), saveWritingNow(shouldShow, HERO-2),
- *   isSaving and hasFailed
+ *   saveStoriesInSearch(shouldShow, INDEX-16), isSaving and hasFailed
  */
 export function useSavePrivacySettings() {
   const refresh = usePrivacyRefresh();
@@ -109,6 +110,7 @@ export function useSavePrivacySettings() {
   const personalDetails = usePrivacySave<boolean>(saveChecksPersonalDetails, refresh);
   const readingSuggestions = usePrivacySave<boolean>(saveSuggestsFromReading, refresh);
   const writingNow = usePrivacySave<boolean>(saveShowsInWritingNow, refresh);
+  const storiesInSearch = usePrivacySave<boolean>(saveShowsStoriesInSearch, refresh);
   const mutations = [
     profile,
     library,
@@ -118,12 +120,14 @@ export function useSavePrivacySettings() {
     personalDetails,
     readingSuggestions,
     writingNow,
+    storiesInSearch,
   ];
   return {
     savePersonalDetails: (shouldCheck: boolean) => personalDetails.mutateAsync(shouldCheck),
     saveReadingSuggestions: (shouldSuggest: boolean) =>
       readingSuggestions.mutateAsync(shouldSuggest),
     saveWritingNow: (shouldShow: boolean) => writingNow.mutateAsync(shouldShow),
+    saveStoriesInSearch: (shouldShow: boolean) => storiesInSearch.mutateAsync(shouldShow),
     saveReaderLevel: (visibility: ReaderLevelVisibility) => readerLevel.mutateAsync(visibility),
     saveSuggest: (shouldSuggest: boolean) => suggest.mutateAsync(shouldSuggest),
     saveProfile: (audience: ProfileAudience) => profile.mutateAsync(audience),
