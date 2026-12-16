@@ -12,7 +12,7 @@
   },
   "empty": {
     "title": "Plan your first story",
-    "description": "Story Atlas keeps each story’s plan beside its chapters: the idea, the target length and progress. Only you see it.",
+    "description": "Story Atlas keeps each story’s plan beside its chapters: the idea, target length and progress. Only you see it.",
     "action": "New story"
   },
   "home": {
@@ -263,7 +263,7 @@
       "renameGroup": "Rename group",
       "renameGroupNamed": "Rename the group {{group}}",
       "renameFailed": "That didn’t save. Try again.",
-      "nameTaken": "That name is taken. Bring a removed one back from At a glance.",
+      "nameTaken": "That name is taken. Bring back a removed one from At a glance.",
       "groupNameTaken": "Another group has that name."
     },
     "picture": {
@@ -978,7 +978,7 @@
   "readers": {
     "documentTitle": "What readers see in {{title}}: Story Atlas",
     "heading": "What readers see",
-    "intro": "The plan is private until an area is on. Hold back a single character, relationship or entry with Keep private on its page.",
+    "intro": "The plan stays private until an area is on. Keep one character, relationship or entry back with Keep private on its page.",
     "notPublished": "Not published yet, so readers see none of this.",
     "previewLink": "Preview as a reader",
     "areas": {
