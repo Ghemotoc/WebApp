@@ -401,7 +401,9 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     await expect
       .poll(() => columnTitles(page, 'Act I'), { timeout: 500 })
       .toEqual(['Furtuna', 'Calmul']);
-    await expect(page.getByText('Couldn’t move the chapter, so the board shows')).toBeVisible();
+    await expect(
+      page.getByText('Couldn’t move the chapter. The board shows the saved order'),
+    ).toBeVisible();
     await expect.poll(() => columnTitles(page, 'Act II')).toContain('Calmul');
     await expect.poll(bookOrder).toBe('Furtuna,Calmul,Zorii');
     await page.context().close();
@@ -467,9 +469,7 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     await page.getByRole('button', { name: 'Add event' }).click();
     const sortBox = page.getByRole('textbox', { name: 'Sort value' });
     await expect(sortBox).toBeFocused();
-    await expect(sortBox).toHaveAccessibleDescription(
-      /Give the event a number to sort by, such as 2055\.3\./,
-    );
+    await expect(sortBox).toHaveAccessibleDescription(/Give it a sort number, like 2055\.3\./);
     await sortBox.fill('2054');
     await page.getByRole('textbox', { name: 'Date as it shows' }).fill('2054');
     await page.getByRole('button', { name: 'Add event' }).click();
@@ -646,7 +646,7 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     // and a double click on "Add" adds one act.
     await page.getByRole('textbox', { name: 'Act name' }).fill('act ii');
     await page.getByRole('button', { name: 'Add', exact: true }).click();
-    await expect(page.getByText('Another act has that name. Try a different one.')).toBeVisible();
+    await expect(page.getByText('Another act has that name.')).toBeVisible();
     await page.getByRole('textbox', { name: 'Act name' }).fill('Epilogue');
     await page.getByRole('button', { name: 'Add', exact: true }).dblclick();
     // The new act is a column after the others, before "No act".
@@ -665,7 +665,7 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     await page.getByRole('button', { name: 'Edit act: Epilogue', exact: true }).click();
     await page.getByRole('textbox', { name: 'Act name' }).fill('Act I');
     await page.getByRole('button', { name: 'Save', exact: true }).click();
-    await expect(page.getByText('Another act has that name. Try a different one.')).toBeVisible();
+    await expect(page.getByText('Another act has that name.')).toBeVisible();
     await page.getByRole('textbox', { name: 'Act name' }).fill('Aftermath');
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     const aftermath = actColumn(page, 'Aftermath');

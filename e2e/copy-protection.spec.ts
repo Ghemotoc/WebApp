@@ -152,7 +152,7 @@ test.describe('copy protection on the web (S1-E4-06a)', () => {
     const publishSheet = await openPublishSheet(page);
     await expect(
       publishSheet.getByText(
-        'Signed-in readers can read this chapter in the browser until the apps exist. Copying is made harder; screenshots still work on the web.',
+        'Logged-in readers read it in the browser until the apps arrive. Copying is harder; screenshots still work.',
       ),
     ).toBeVisible();
   });

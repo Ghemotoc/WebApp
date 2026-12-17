@@ -12,13 +12,13 @@
   },
   "empty": {
     "title": "Plan your first story",
-    "description": "Story Atlas keeps each story’s plan beside its chapters: what it’s about, how long it should be and where you are with it. Only you see it.",
+    "description": "Story Atlas keeps each story’s plan beside its chapters: the idea, the target length and progress. Only you see it.",
     "action": "New story"
   },
   "home": {
     "heading": "Story Atlas",
-    "lead": "Characters, places, connections and the order of things, kept beside each story. Only the writer sees a plan, until an area is shared with readers.",
-    "privateNote": "Only you can see a plan, unless you choose what readers see.",
+    "lead": "Characters, places, connections and order, kept beside each story. Private until an area is shared with readers.",
+    "privateNote": "Only you see a plan, unless you share parts.",
     "loadFailed": "The plans didn’t load. Try again.",
     "wordsOnly_one": "{{formatted}} word",
     "wordsOnly_few": "{{formatted}} words",
@@ -44,7 +44,7 @@
     "shelfCount_few": "{{count}} plans",
     "shelfCount_other": "{{count}} plans",
     "newestFirst": "newest edit first",
-    "onHoldNote": "A plan on hold keeps everything. Change its writing status on At a glance to bring it back.",
+    "onHoldNote": "On-hold plans keep everything. Change the writing status on At a glance to resume.",
     "poemsOnly_one": "{{formatted}} poem",
     "poemsOnly_few": "{{formatted}} poems",
     "poemsOnly_other": "{{formatted}} poems",
@@ -53,27 +53,27 @@
     "linesOnly_other": "{{formatted}} lines"
   },
   "signedOut": "Sign in to plan stories.",
-  "notFound": "Couldn’t find that story on this account. It may have been deleted.",
+  "notFound": "Story not found on this account. It may be deleted.",
   "loadFailed": "Your plan didn’t load. Try again.",
-  "privateNote": "Only the writer sees the plan, until an area is shared with readers.",
+  "privateNote": "Private until an area is shared with readers.",
   "save": {
     "saving": "Saving…",
     "saved": "Saved",
-    "failed": "Not saved. What you typed is still here, and we’ll try again when you next change it."
+    "failed": "Not saved. The text is still here; we retry on the next change."
   },
   "details": {
     "heading": "Story details",
-    "sharedHint": "Title, genre and rating are the story’s own: changing them here changes them on the story page too. Everything else on this page is private.",
+    "sharedHint": "Title, genre and rating also change on the story page. The rest stays private.",
     "title": "Title",
     "titleRequired": "Give the story a title.",
     "genre": "Genre",
     "audience": "Rating",
     "logline": "Logline",
-    "loglineHint": "The story in a sentence or two, to remember what it is about.",
+    "loglineHint": "The story in a sentence or two.",
     "seriesName": "Series name",
     "seriesNameHint": "Make a series from the Atlas home to share one Atlas.",
     "wordTarget": "Word target",
-    "wordTargetInvalid": "Use a whole number of words, from 1 to 5,000,000.",
+    "wordTargetInvalid": "Use a whole number from 1 to 5,000,000.",
     "writingStatus": "Writing status",
     "publishingRoute": "Publishing route"
   },
@@ -129,17 +129,17 @@
   },
   "linked": {
     "heading": "Linked project",
-    "hint": "A project of yours outside {{productName}}, such as a shared folder or a mood board.",
+    "hint": "A project outside {{productName}}, like a shared folder or mood board.",
     "label": "Name",
     "address": "Web address",
     "addressHint": "The full address, starting with https://",
-    "invalid": "Use a full web address that starts with http:// or https://.",
+    "invalid": "Use a full address starting with http:// or https://.",
     "open": "Open {{label}}",
     "newTab": "(opens in a new tab)"
   },
   "delete": {
     "heading": "Delete this story",
-    "note": "Its whole plan goes with it. Asks for the title first."
+    "note": "The whole plan goes too. Asks for the title first."
   },
   "nav": {
     "label": "The plan",
@@ -171,12 +171,12 @@
     "count_other": "{{count}} characters",
     "filter": "Filter characters",
     "filterHint": "By name, or by what they’re also known as",
-    "none": "No characters yet. Add the first with New character.",
+    "none": "No characters yet. Add one with New character.",
     "noMatch": "No one matches “{{filter}}”.",
     "choose": "Choose a character to open their sheet",
-    "chooseNote": "Or add one with New character. The hint folds away after 3 visits.",
+    "chooseNote": "Or add one with New character. This hint hides after 3 visits.",
     "backToCast": "Characters",
-    "notFound": "That character isn’t in this story any more.",
+    "notFound": "That character is no longer in this story.",
     "createFailed": "The character wasn’t added. Try again.",
     "name": "Name",
     "nameRequired": "Give the character a name.",
@@ -227,7 +227,7 @@
       "notes": "Notes"
     },
     "hints": {
-      "summary": "The character in a few words, shown under the name.",
+      "summary": "A few words, shown under the name.",
       "also_known_as": "Other names and nicknames, separated by commas.",
       "age_or_born": "An age, or the year they were born.",
       "life_status": "For example alive, dead or undead."
@@ -247,42 +247,42 @@
       "add": "Add detail",
       "addTo": "Add detail to {{group}}",
       "name": "Detail name",
-      "nameHint": "Shows on every character’s sheet in this story.",
+      "nameHint": "Shows on every character sheet in this story.",
       "addConfirm": "Add",
       "cancel": "Cancel",
       "save": "Save",
       "nameRequired": "Give the detail a name.",
-      "failed": "That didn’t save. A story holds up to 40 details; try again.",
+      "failed": "Didn’t save. Up to 40 details a story; try again.",
       "addGroup": "Add a group of details",
       "groupName": "Group name",
       "groupNameHint": "Such as “Magic” or “School”.",
       "firstDetail": "First detail",
       "addGroupConfirm": "Add group",
       "groupNameRequired": "Give the group a name.",
-      "groupFailed": "That didn’t save. A story holds up to 40 details; try again.",
+      "groupFailed": "Didn’t save. Up to 40 details a story; try again.",
       "renameGroup": "Rename group",
       "renameGroupNamed": "Rename the group {{group}}",
       "renameFailed": "That didn’t save. Try again.",
-      "nameTaken": "A detail with that name is already here. A removed one comes back from the at-a-glance page.",
-      "groupNameTaken": "Another group has that name. Try a different one."
+      "nameTaken": "That name is taken. Bring a removed one back from At a glance.",
+      "groupNameTaken": "Another group has that name."
     },
     "picture": {
       "heading": "Picture",
       "upload": "Choose a picture",
-      "hint": "A drawing, never a photo of a real person. JPEG, PNG or WebP, up to 5 MB. It’s checked before it shows.",
+      "hint": "A drawing, never a photo of a real person. JPEG, PNG or WebP, up to 5 MB, checked first.",
       "alt": "Describe the picture",
       "altHint": "For anyone who can’t see it.",
       "remove": "Remove picture",
       "removeFailed": "The picture wasn’t removed. Try again.",
-      "checking": "Your picture is being checked. It shows here once it passes.",
-      "waiting_for_person": "A person on our team will look at this picture first.",
+      "checking": "Being checked. Shows here once it passes.",
+      "waiting_for_person": "A person on our team checks this picture first.",
       "removed": "The moderation team removed this picture."
     },
     "delete": {
       "heading": "Delete this character",
       "button": "Delete character",
-      "note": "Asks first: the picture goes too, and this can’t be undone.",
-      "confirm": "Delete {{name}}? Their picture goes too, and this can’t be undone.",
+      "note": "Asks first. The picture goes too; no undo.",
+      "confirm": "Delete {{name}} and their picture? No undo.",
       "yes": "Yes, delete",
       "keep": "Keep {{name}}",
       "failed": "The character wasn’t deleted. Try again."
@@ -296,21 +296,21 @@
   },
   "fieldsSection": {
     "heading": "Character fields",
-    "hint": "A field added here shows on every character’s sheet in this story.",
+    "hint": "Fields added here show on every character sheet in this story.",
     "none": "No custom fields yet.",
     "name": "New field",
     "placeholder": "New field, such as “Locker number”",
     "add": "Add field",
     "remove": "Remove",
     "restore": "Bring back",
-    "removedNote": "Removed: hidden from the sheets, with what you wrote kept.",
+    "removedNote": "Removed: hidden from sheets, text kept.",
     "nameRequired": "Give the field a name.",
     "failed": "That didn’t save. Try again."
   },
   "connections": {
     "heading": "Relationships",
     "documentTitle": "Relationships in {{title}}: Story Atlas",
-    "noCharacters": "Add at least two characters first, then connect them here.",
+    "noCharacters": "Add two characters first, then connect them here.",
     "openCharacters": "Open the characters",
     "kinds": {
       "parent_of": "Parent of",
@@ -380,7 +380,7 @@
       "note": "Note (optional)",
       "notePlaceholder": "A line only the writer sees",
       "button": "Add relationship",
-      "sheetNote": "Each one shows on both characters’ sheets and fills in the map and the family tree.",
+      "sheetNote": "Shows on both sheets and fills the map and family tree.",
       "added": "Relationship added.",
       "alreadyThere": "That relationship is already there.",
       "pickBoth": "Pick both characters.",
@@ -418,10 +418,10 @@
       "none": "No relationships to draw yet.",
       "born": "b. {{year}}",
       "offMap": "Not on the map yet: {{names}}",
-      "key": "Solid lines: family and allies. Dotted: love and other. Dashed: conflict. Fine dots: lineage. Choose a person to open their sheet; the same relationships are listed under the map.",
-      "readerKey": "Each category has its own colour. Solid lines: family and allies. Dotted: love and other. Dashed: conflict. Fine dots: lineage.",
+      "key": "Solid: family and allies. Dotted: love and other. Dashed: conflict. Fine dots: lineage. Choose a person to open their sheet; the list below shows the same links.",
+      "readerKey": "Each category has its colour. Solid: family and allies. Dotted: love and other. Dashed: conflict. Fine dots: lineage.",
       "coloursButton": "Category colours",
-      "coloursIntro": "Pick a colour for each category. The map and the list follow it.",
+      "coloursIntro": "Pick a colour per category. The map and list follow.",
       "colourFor": "Colour for {{category}}",
       "colourFailed": "The colour wasn’t saved. Try again.",
       "swatches": {
@@ -437,10 +437,10 @@
     },
     "tree": {
       "heading": "Family tree",
-      "hint": "Built from “Parent of”, “Partner or spouse of” and “Sibling of”. Older generations at the top.",
+      "hint": "Built from “Parent of”, “Partner or spouse of” and “Sibling of”. Oldest at the top.",
       "includeMade": "Include turned or made",
       "region": "Family tree; scrolls sideways on small screens",
-      "swipe": "Swipe sideways to see the whole tree.",
+      "swipe": "Swipe sideways for the whole tree.",
       "none": "No family links yet. Add “Parent of” or “Partner or spouse of” to draw the tree.",
       "leftOff_one": "{{count}} character with no family links is left off: {{names}}.",
       "leftOff_few": "{{count}} characters with no family links are left off: {{names}}.",
@@ -453,7 +453,7 @@
     },
     "clash": {
       "title": "This clashes with one already there",
-      "explain": "Already there: “{{existing}}”. Saving adds “{{proposed}}” as well, and both show on the sheets, the map and the family tree.",
+      "explain": "“{{existing}}” is already there. Saving adds “{{proposed}}” too; both show everywhere.",
       "back": "Go back",
       "save": "Save anyway"
     },
@@ -490,13 +490,13 @@
       "noEntries": "No entries yet.",
       "createFailed": "The entry wasn’t made. Try again."
     },
-    "pick": "Choose an entry to read it, or manage the sections here.",
-    "entryNotFound": "That entry isn’t in this story world any more.",
+    "pick": "Choose an entry to read, or manage sections here.",
+    "entryNotFound": "That entry is no longer in this story world.",
     "sections": {
       "heading": "Manage sections",
-      "hint": "Drag a section, or use its Up and Down buttons, to change the order. Only an empty section can be deleted.",
+      "hint": "Drag a section or use Up and Down to reorder. Only empty sections can be deleted.",
       "name": "Name of section {{number}}",
-      "defaultHint": "Leave it empty to keep the name “{{name}}”.",
+      "defaultHint": "Leave empty to keep “{{name}}”.",
       "up": "Up",
       "down": "Down",
       "moveUp": "Move {{name}} up",
@@ -508,10 +508,10 @@
       "entries_other": "{{count}} entries",
       "delete": "Delete",
       "deleteNamed": "Delete {{name}}",
-      "confirm": "Delete the section “{{name}}”? This can’t be undone.",
+      "confirm": "Delete “{{name}}”? No undo.",
       "yes": "Yes, delete",
       "keep": "Keep it",
-      "notEmpty": "Move or delete its entries first: only an empty section can be deleted.",
+      "notEmpty": "Move or delete its entries first.",
       "deleteFailed": "The section wasn’t deleted. Try again.",
       "addHeading": "Add a section",
       "addName": "New section’s name",
@@ -527,8 +527,8 @@
       "tagsHint": "Separate tags with commas.",
       "section": "Section",
       "body": "Text",
-      "bodyHint": "You can use **bold**, *italic*, lists, headings and links such as [a map](https://example.com).",
-      "empty": "No text yet. Choose Edit to write it.",
+      "bodyHint": "Use **bold**, *italic*, lists, headings and links like [a map](https://example.com).",
+      "empty": "No text yet. Choose Edit to write.",
       "inSection": "In {{section}}",
       "more": "More for {{title}}",
       "delete": {
@@ -542,9 +542,9 @@
   },
   "chapterPlan": {
     "heading": "Plan for this chapter",
-    "privateNote": "Only you see this. Readers never do.",
+    "privateNote": "Only you see this.",
     "openPlan": "Open the story’s plan",
-    "loadFailed": "Couldn’t load this chapter’s plan. Try again in a moment.",
+    "loadFailed": "Couldn’t load the chapter plan. Try again.",
     "none": "None",
     "kind": "Type",
     "kinds": {
@@ -564,12 +564,12 @@
     "pov": "Point of view",
     "act": "Act",
     "wordTarget": "Word target",
-    "wordTargetInvalid": "Type a whole number from 1 to 1,000,000, or leave it empty.",
+    "wordTargetInvalid": "Use a whole number from 1 to 1,000,000, or leave empty.",
     "worldDate": "In-world date",
-    "worldDateHint": "As you write it, for example “Spring, year 3”.",
+    "worldDateHint": "In your words, like “Spring, year 3”.",
     "worldSort": "Sort value",
-    "worldSortHint": "A number that puts the in-world dates in order, for example 3 or 3.5.",
-    "worldSortInvalid": "Type a number, or leave it empty.",
+    "worldSortHint": "A number that orders in-world dates, like 3 or 3.5.",
+    "worldSortInvalid": "Use a number, or leave empty.",
     "location": "Location",
     "summary": "Summary",
     "present": "Characters present",
@@ -591,13 +591,13 @@
       "moveFailed": "Couldn’t move the scene. Try again.",
       "delete": "Delete",
       "deleteNamed": "Delete {{title}}",
-      "confirm": "Delete the scene “{{title}}”? This can’t be undone.",
+      "confirm": "Delete “{{title}}”? No undo.",
       "yes": "Yes, delete",
       "keep": "Keep it",
       "deleteFailed": "Couldn’t delete the scene. Try again."
     },
     "wordsOfTarget": "{{words}} / {{target}} words",
-    "nearLimit": "This chapter is close to the most one chapter can hold. Think about splitting it into two.",
+    "nearLimit": "Nearly full. Consider splitting it in two.",
     "focusMode": "Focus mode",
     "listHeading": "Chapters",
     "listHeading_poem": "Poems",
@@ -605,7 +605,7 @@
     "untitled": "Untitled",
     "appearsIn": {
       "heading": "Appears in",
-      "none": "Not in any chapter yet. Pick this character as the point of view or mark them present in a chapter’s plan.",
+      "none": "In no chapter yet. Set them as point of view or mark them present in a chapter plan.",
       "pov": "point of view",
       "present": "present",
       "povAndPresent": "point of view, present",
@@ -646,7 +646,7 @@
     },
     "board": {
       "heading": "Chapter board",
-      "hint": "Acts group the chapters in book order. Moving a published chapter asks first.",
+      "hint": "Acts group chapters in book order. Moving a published chapter asks first.",
       "regionLabel": "Chapter board; scrolls sideways on small screens",
       "noAct": "No act",
       "empty": "No chapters here yet.",
@@ -660,8 +660,8 @@
       "words_other": "{{words}} words",
       "addChapter": "Add chapter",
       "addChapterIn": "Add chapter to {{name}}",
-      "addFailed": "Couldn’t add the chapter. Try again in a moment.",
-      "moveFailed": "Couldn’t move the chapter, so the board shows the order as it is saved now.",
+      "addFailed": "Couldn’t add the chapter. Try again.",
+      "moveFailed": "Couldn’t move the chapter. The board shows the saved order.",
       "becomesChapter": "Becomes chapter {{number}}",
       "landsHere": "Lands here",
       "acts": {
@@ -671,8 +671,8 @@
         "cancel": "Cancel",
         "nameRequired": "Give the act a name.",
         "addFailed": "Not added. Try again.",
-        "tooMany": "A story holds up to 100 acts. Delete one to add another.",
-        "nameTaken": "Another act has that name. Try a different one.",
+        "tooMany": "Up to 100 acts. Delete one to add another.",
+        "nameTaken": "Another act has that name.",
         "edit": "Edit act",
         "editNamed": "Edit act: {{name}}",
         "save": "Save",
@@ -694,7 +694,7 @@
       },
       "confirm": {
         "heading": "Move a published chapter?",
-        "body": "This move puts published chapters in a new order. Readers will see the new order and the new chapter numbers straight away.",
+        "body": "This reorders published chapters. Readers see the new order and numbers at once.",
         "keep": "Put it back",
         "move": "Move it",
         "was": "{{title}} is published as chapter {{from}}.",
@@ -707,7 +707,7 @@
         "othersNone": ".",
         "readersKeep": "Readers keep their place and their comments."
       },
-      "moveHint": "Drag a card by its dots, or use its More menu: Earlier, Later, Previous act, Next act. With a keyboard, Space picks a card up, the arrow keys move it and Space puts it down.",
+      "moveHint": "Drag a card by its dots or use More: Earlier, Later, Previous act, Next act. Keyboard: Space picks up, arrows move, Space drops.",
       "toldBy": "Told by {{name}}",
       "scheduled": "Scheduled",
       "actNumber": "Act {{number}}",
@@ -717,18 +717,18 @@
       "chapters_other": "{{count}} chapters",
       "cardName": "{{label}}: {{title}}",
       "keyboard": {
-        "pickedUp": "{{label}}: picked up. The arrow keys move it: up and down within the act, left and right to another act. Space puts it down.",
+        "pickedUp": "{{label}} picked up. Up and down move within the act, left and right to another act. Space drops it.",
         "putDown": "{{label}}: put down.",
         "gripName": "Pick up {{name}}"
       }
     },
     "timeline": {
       "heading": "Timeline",
-      "hint": "Events and dated chapters, earliest first. A chapter takes its place from the date and sort value in its plan.",
+      "hint": "Events and dated chapters, earliest first. Chapters place by the date and sort value in their plan.",
       "listLabel": "Events and chapters in story order",
       "event": "Event",
       "chapter": "Chapter",
-      "empty": "Nothing on the timeline yet. Add an event, or give a chapter a sort value in its plan.",
+      "empty": "Timeline empty. Add an event or give a chapter a sort value.",
       "add": {
         "heading": "Add an event",
         "title": "Title",
@@ -739,8 +739,8 @@
         "description": "Description",
         "button": "Add event",
         "titleRequired": "Give the event a title.",
-        "sortRequired": "Give the event a number to sort by, such as 2055.3.",
-        "failed": "Couldn’t add the event. Try again in a moment.",
+        "sortRequired": "Give it a sort number, like 2055.3.",
+        "failed": "Couldn’t add the event. Try again.",
         "titlePlaceholder": "What happens",
         "displayDatePlaceholder": "Spring 2055",
         "sortValuePlaceholder": "2055.3",
@@ -751,9 +751,9 @@
       "done": "Done",
       "sortValueInvalid": "Use a number, such as 2055.3.",
       "delete": "Delete",
-      "deleteFailed": "Couldn’t delete the event. Try again in a moment.",
+      "deleteFailed": "Couldn’t delete the event. Try again.",
       "undatedHeading": "Chapters without a date",
-      "undatedHint": "Open a chapter and fill in its date and sort value to place it here.",
+      "undatedHint": "Give a chapter a date and sort value in its plan to place it here.",
       "undatedNone": "Every chapter has a place on the timeline.",
       "sortLine": "sort {{value}}",
       "sideLabel": "Add an event and undated chapters",
@@ -770,9 +770,9 @@
     },
     "lanes": {
       "heading": "Point-of-view lanes",
-      "hint": "One lane for each character who tells a chapter, in book order.",
+      "hint": "One lane per narrating character, in book order.",
       "caption": "Chapters by point-of-view character",
-      "none": "No chapter has a point of view yet. Pick one in each chapter’s plan.",
+      "none": "No chapter has a point of view yet. Set one in each chapter plan.",
       "noChapters": "This story has no chapters yet.",
       "countsLabel": "Chapters told by each character",
       "tellsIt": "tells it",
@@ -790,7 +790,7 @@
       "heading": "Jot it down",
       "kind": "Kind",
       "line": "Question or idea",
-      "lineHint": "Enter adds it too. Write [[a name]] to link it to a character or an entry.",
+      "lineHint": "Enter adds it. Write [[a name]] to link a character or entry.",
       "button": "Add",
       "empty": "Write something first.",
       "failed": "Couldn’t add it. Try again.",
@@ -810,16 +810,16 @@
       "all": "Both ({{count}})"
     },
     "empty": {
-      "open": "Nothing open. Everything is ticked off, or there’s nothing yet.",
+      "open": "Nothing open.",
       "done": "Nothing ticked off yet.",
-      "all": "No notes yet. Add the first above."
+      "all": "No notes yet. Add one above."
     },
     "doneNamed": "Done: {{body}}",
     "doneOn": "Done on {{date}}.",
     "tickFailed": "Couldn’t save the tick. Try again.",
     "body": "Note",
     "outcome": "Action or outcome",
-    "outcomeHint": "What you decided or did about it.",
+    "outcomeHint": "What you decided or did.",
     "closeEditor": "Done",
     "removed": "Removed.",
     "deleteFailed": "Couldn’t delete it. Try again.",
@@ -838,7 +838,7 @@
     },
     "whereNotesShow": {
       "heading": "Where notes show",
-      "body": "A note about a character or an entry also shows on that page, under Mentioned in."
+      "body": "Notes about a character or entry also show on its page, under Mentioned in."
     }
   },
   "marketing": {
@@ -846,7 +846,7 @@
     "heading": "Marketing",
     "pitchHeading": "The pitch",
     "launchHeading": "Getting it out",
-    "sharedHint": "The logline and publishing route are the same as on At a glance; the genre and audience come from the story.",
+    "sharedHint": "Logline and publishing route match At a glance; genre and audience come from the story.",
     "fields": {
       "back_cover_blurb": "Back-cover blurb",
       "comparable_titles": "Comparable titles",
@@ -855,22 +855,22 @@
       "launch_notes": "Launch notes"
     },
     "hints": {
-      "back_cover_blurb": "What a reader turning the book over would read. {{countText}} of {{max}} characters.",
+      "back_cover_blurb": "What a reader sees on the back. {{countText}} of {{max}} characters.",
       "comparable_titles": "Books or stories like this one.",
-      "hooks_keywords": "What makes it stand out, and the words a reader might search for.",
-      "query_pitch": "The pitch you’d send to an agent or a publisher.",
-      "launch_notes": "Dates, places to share it and who to tell."
+      "hooks_keywords": "What makes it stand out, and words readers search for.",
+      "query_pitch": "The pitch for an agent or publisher.",
+      "launch_notes": "Dates, places to share and who to tell."
     },
     "details": {
       "add": "Add detail",
       "name": "Detail name",
-      "nameHint": "Such as Newsletter, Reading dates or Agents to query.",
+      "nameHint": "Like Newsletter, Reading dates or Agents to query.",
       "addSubmit": "Add",
       "cancel": "Cancel",
       "nameRequired": "Give the detail a name.",
       "addFailed": "Not added. Try again.",
-      "tooMany": "A story holds up to 12 details here. Delete one to add another.",
-      "nameTaken": "Another note or detail has that name. Try a different one.",
+      "tooMany": "Up to 12 details here. Delete one to add another.",
+      "nameTaken": "Another note or detail has that name.",
       "edit": "Edit detail",
       "editNamed": "Edit detail: {{name}}",
       "save": "Save",
@@ -882,10 +882,10 @@
     },
     "backCover": {
       "heading": "Back cover",
-      "hint": "The title, logline, blurb and comparable titles laid out like the back of a book.",
+      "hint": "Title, logline, blurb and comparable titles, laid out like a back cover.",
       "toggle": "Back cover",
       "forReadersOf": "For readers of",
-      "empty": "Write a logline, a blurb or comparable titles and they’ll show here.",
+      "empty": "Add a logline, blurb or comparable titles to fill this.",
       "byline": "{{name}} · {{productName}}",
       "downloadPng": "Download PNG",
       "downloadFailed": "Couldn’t draw the back cover. Try again."
@@ -899,7 +899,7 @@
         "world": "The story world",
         "profile": "The profile"
       },
-      "whoCanOpen": "The link opens for readers who can see that page. Nothing counts the scans.",
+      "whoCanOpen": "Opens for readers who can see the page. Scans aren’t counted.",
       "downloadPng": "Download PNG",
       "downloadSvg": "Download SVG",
       "codeLabel": "QR code for {{path}}",
@@ -911,10 +911,10 @@
     },
     "useOnStoryPage": {
       "button": "Use on the story page",
-      "hint": "The story page keeps its own blurb until then.",
-      "done": "The blurb is on the story page now.",
+      "hint": "The story page keeps its blurb until then.",
+      "done": "Blurb now on the story page.",
       "empty": "Write the back-cover blurb first.",
-      "tooLong": "The story page takes up to {{count}} characters. Shorten the blurb.",
+      "tooLong": "The story page takes up to {{count}} characters. Shorten it.",
       "failed": "Couldn’t copy the blurb. Try again."
     }
   },
@@ -953,7 +953,7 @@
         "timeline": "Timeline",
         "marketing": "Marketing"
       },
-      "noneTicked": "Tick a part of the plan to see its results."
+      "noneTicked": "Tick a part of the plan to see results."
     }
   },
   "links": {
@@ -963,8 +963,8 @@
     "lineNotFound": "{{name}} (not found yet)",
     "mentionedIn": {
       "heading": "Mentioned in",
-      "none": "No [[links]] to this character yet. Write [[their name]] in an entry, a chapter or a note.",
-      "loadFailed": "Couldn’t load where this character is mentioned.",
+      "none": "No [[links]] here yet. Write [[their name]] in an entry, chapter or note.",
+      "loadFailed": "Couldn’t load mentions. Try again.",
       "kinds": {
         "character": "character",
         "entry": "story world entry",
@@ -978,12 +978,12 @@
   "readers": {
     "documentTitle": "What readers see in {{title}}: Story Atlas",
     "heading": "What readers see",
-    "intro": "The plan is private until an area is on. To hold one thing back, use Keep private on its own page: a character, a relationship or an entry.",
-    "notPublished": "Your story isn’t published yet, so readers can’t see any of this yet.",
+    "intro": "The plan is private until an area is on. Hold back a single character, relationship or entry with Keep private on its page.",
+    "notPublished": "Not published yet, so readers see none of this.",
     "previewLink": "Preview as a reader",
     "areas": {
       "legend": "Areas readers see",
-      "hint": "An area that is on shows on the story page, under Shared by the writer.",
+      "hint": "Areas switched on show on the story page under Shared by the writer.",
       "names": {
         "characters": "Characters",
         "relationship_map": "Relationship map",
@@ -992,7 +992,7 @@
         "timeline": "Timeline"
       },
       "hints": {
-        "characters": "Each character’s page, with only the parts of the sheet the writer opens.",
+        "characters": "Each character page, with only the sheet parts you open.",
         "relationship_map": "How the characters are connected, with the list in words.",
         "family_tree": "The family tree, with the generations in words.",
         "bible": "The story world, in reading mode.",
@@ -1001,7 +1001,7 @@
     },
     "item": {
       "heading": "What readers see",
-      "characterHint": "Readers see this character while Characters, the map or the family tree is public, and only the parts of the sheet you open below.",
+      "characterHint": "Readers see this character while Characters, the map or tree is public, with only the parts opened below.",
       "entryHint": "Readers see this entry while the story world is shared.",
       "settingsLink": "Choose what readers can see",
       "keepPrivate": "Keep private",
@@ -1022,13 +1022,13 @@
     },
     "preview": {
       "documentTitle": "Preview of {{title}} as a reader: Story Atlas",
-      "note": "This is what readers see. Anything marked with a chapter shows only once a reader has reached it.",
-      "notPublished": "This is what readers will see once the story is published. Anything marked with a chapter shows only once a reader has reached it.",
+      "note": "What readers see. Chapter-marked parts show once a reader gets there.",
+      "notPublished": "What readers will see once published. Chapter-marked parts show once a reader gets there.",
       "nothing": "Nothing is public yet."
     },
     "characters": {
       "heading": "Characters",
-      "hint": "The chapter each one shows from, and the parts of the sheet. Readers who haven’t reached that chapter don’t see it.",
+      "hint": "The chapter each shows from, and the sheet parts. Readers before that chapter don’t see it.",
       "listLabel": "What readers see of each character",
       "none": "No characters yet.",
       "keptPrivate": "Kept private",
@@ -1054,8 +1054,8 @@
     "side": {
       "heading": "On the story page",
       "lead": "Under Shared by the writer, readers get:",
-      "none": "No area is on yet, so the story page shows nothing from the plan.",
-      "note": "Each reader sees only what starts at or before the chapter they reached.",
+      "none": "No area on yet, so the story page shows nothing from the plan.",
+      "note": "Readers see only what starts at or before their chapter.",
       "characters_one": "{{count}} character",
       "characters_few": "{{count}} characters",
       "characters_other": "{{count}} characters",
@@ -1076,7 +1076,7 @@
     "documentTitle": "{{area}}: {{title}}",
     "eyebrow": "The story’s world",
     "navLabel": "Parts of the story’s world",
-    "notFound": "This isn’t available. The writer may not share it, or the story isn’t available any more.",
+    "notFound": "Not available. The writer may not share it, or the story is gone.",
     "loadFailed": "This couldn’t load. Try again.",
     "guard": "Shows from chapter {{number}}: {{title}}",
     "areas": {
@@ -1101,7 +1101,7 @@
       "notShown": "This character isn’t shown here."
     },
     "world": {
-      "none": "Nothing from the story’s world to show yet.",
+      "none": "Nothing from the story world yet.",
       "more": "More from the world",
       "notShown": "This entry isn’t shown here."
     },
@@ -1109,8 +1109,8 @@
       "none": "No events to show yet."
     },
     "breadcrumbRead": "Read",
-    "lead": "{{title}} by {{name}}, shared by the writer. Only what the writer shares, and only up to the chapter reached.",
-    "leadLinked": "{{title}} by <writer>{{name}}</writer>, shared by the writer. Only what the writer shares, and only up to the chapter reached.",
+    "lead": "{{title}} by {{name}}. What the writer shares, up to the chapter reached.",
+    "leadLinked": "{{title}} by <writer>{{name}}</writer>. What the writer shares, up to the chapter reached.",
     "storyCard": {
       "label": "The story",
       "chapters_one": "{{count}} chapter",
@@ -1147,15 +1147,15 @@
     "premiumNote": "Series are part of premium.",
     "changeFailed": "That didn't save. Try again.",
     "dialog": {
-      "lead": "Books in a series share one Atlas: a character or place is written once and stays the same in every book.",
+      "lead": "Books in a series share one Atlas: write a character or place once, use it in every book.",
       "name": "Name of the series",
-      "nameHint": "Up to 120 characters. Readers see it on each book and on the series page.",
+      "nameHint": "Up to 120 characters. Shows on each book and the series page.",
       "nameRequired": "Give the series a name.",
-      "nameTooLong": "A series name has up to 120 characters.",
-      "suggestionTwo": "Two plans already call this series “{{name}}”. Both books are ticked below.",
-      "suggestion": "{{count}} plans already call this series “{{name}}”. Their books are ticked below.",
+      "nameTooLong": "Series names stop at 120 characters.",
+      "suggestionTwo": "Two plans already name this series “{{name}}”. Both books are ticked below.",
+      "suggestion": "{{count}} plans already name this series “{{name}}”. Their books are ticked below.",
       "books": "Stories in the series, in order",
-      "booksNote": "Stories written on this account. A story can be in one series.",
+      "booksNote": "Stories on this account. Each fits one series.",
       "booksRequired": "Tick at least one story.",
       "inOther": "In “{{name}}”",
       "earlier": "Earlier: {{title}}",
@@ -1168,12 +1168,12 @@
     "atlas": {
       "documentTitle": "{{name}} · Story Atlas",
       "eyebrow": "Series",
-      "lead": "One Atlas for every book in the series. A change to a series character shows in every book.",
+      "lead": "One Atlas for every book. Series character changes show in each book.",
       "addStory": "Add a story",
       "seriesPage": "Series page",
       "settings": "Series settings",
       "books": "Books, in order",
-      "notFound": "There is no such series in your Atlas.",
+      "notFound": "Series not found in this Atlas.",
       "earlier": "Earlier: {{title}}",
       "later": "Later: {{title}}",
       "sharedHeading": "Shared by the series",
@@ -1195,21 +1195,21 @@
         "worldLine": "Places and things every book uses",
         "ideasLine": "Kept for later books"
       },
-      "sharedNote": "Storyline, chapter plans and the marketing page stay with each book.",
+      "sharedNote": "Storyline, chapter plans and marketing stay with each book.",
       "bookCharacters_one": "{{count}} series character, {{own}} only in this book",
       "bookCharacters_few": "{{count}} series characters, {{own}} only in this book",
       "bookCharacters_other": "{{count}} series characters, {{own}} only in this book",
       "side": {
         "pageHeading": "On the series page",
-        "pageText": "Readers see the books in order. Every book shows the cast the writer shares from here.",
+        "pageText": "Readers see the books in order, each with the cast shared from here.",
         "pageLink": "See the series page",
         "howHeading": "How it works",
-        "howText": "A character written once stays the same in every book. Each book can still add its own."
+        "howText": "Write a character once, the same in every book. Each book can add its own."
       }
     },
     "add": {
-      "lead": "Choose one of your stories that is in no series yet. It joins at the end.",
-      "none": "None of your stories is free to add: each is in a series already.",
+      "lead": "Choose a story not in a series yet. It joins at the end.",
+      "none": "Every story is already in a series.",
       "add": "Add",
       "close": "Close"
     },
@@ -1219,9 +1219,9 @@
       "showToReaders": "Show the series page to readers",
       "remove": "Take out",
       "removeLabel": "Take {{title}} out of the series",
-      "removeNote": "A story taken out keeps its own Atlas.",
+      "removeNote": "Removed stories keep their own Atlas.",
       "delete": "Delete the series",
-      "deleteConfirm": "Delete “{{name}}”? The books stay, each a story of its own.",
+      "deleteConfirm": "Delete “{{name}}”? The books stay as separate stories.",
       "deleteYes": "Delete",
       "deleteNo": "Keep it"
     },
@@ -1230,7 +1230,7 @@
       "books_one": "{{count}} book",
       "books_few": "{{count}} books",
       "books_other": "{{count}} books",
-      "notFound": "This series isn't here. It may be hidden, or its books may not be open to you.",
+      "notFound": "Series not available. It may be hidden, or its books closed to you.",
       "line": "Book {{number}} of",
       "booksHeading": "Books, in order",
       "share": {
@@ -1250,9 +1250,9 @@
       "ratingTipLabel": "What {{rating}} means",
       "ratingTip": {
         "all_ages": "All ages: anyone can read it.",
-        "13_plus": "13+: for readers 13 and over. Peril and strong feelings, no explicit scenes.",
-        "16_plus": "16+: for readers 16 and over. Stronger themes; the writer says why in the content note.",
-        "18_plus": "18+: for adults only. Hidden from anyone under 18."
+        "13_plus": "13+: readers 13 and over. Peril and strong feelings, nothing explicit.",
+        "16_plus": "16+: readers 16 and over. Stronger themes, explained in the content note.",
+        "18_plus": "18+: adults only. Hidden from anyone under 18."
       },
       "startReading": "Start reading",
       "startBook": "Start book {{book}}",
@@ -1296,25 +1296,25 @@
       "summaryIdeas_one": "{{count}} idea: {{fromSeries}} from {{name}}, {{own}} only in this book.",
       "summaryIdeas_few": "{{count}} ideas: {{fromSeries}} from {{name}}, {{own}} only in this book.",
       "summaryIdeas_other": "{{count}} ideas: {{fromSeries}} from {{name}}, {{own}} only in this book.",
-      "noteCharacters": "A change to a series character shows in every book. Readers see “From the series · {{name}}” beside these characters on the book’s shared pages.",
-      "noteEntries": "A change to a series entry shows in every book. Readers see “From the series · {{name}}” beside these entries on the book’s shared pages.",
+      "noteCharacters": "Series character changes show in every book. Readers see “From the series · {{name}}” beside them.",
+      "noteEntries": "Series entry changes show in every book. Readers see “From the series · {{name}}” beside them.",
       "noteIdeas": "Series ideas show in every book.",
       "noMatch": "Nothing here matches this choice.",
       "shared_one": "Shared with {{count}} book",
       "shared_few": "Shared with {{count}} books",
       "shared_other": "Shared with {{count}} books",
-      "sharedNote": "A change here shows in every book that uses it.",
+      "sharedNote": "Changes here show in every book using it.",
       "move": {
         "button": "Move into the series",
-        "note": "Every book in {{name}} can then use it.",
+        "note": "Then every book in {{name}} can use it.",
         "failed": "That didn’t move. Try again.",
         "moved": "Moved into {{name}}."
       },
-      "deleteConfirm": "Delete {{name}}? It goes from every book in the series, and this can’t be undone.",
+      "deleteConfirm": "Delete {{name}} from every book in the series? No undo.",
       "add": {
         "button": "Add from the series",
-        "lead": "Series items this book doesn’t use yet. Once added, they show here and change with the series.",
-        "none": "This book already uses every series character and Story world entry.",
+        "lead": "Series items this book doesn’t use yet. Added ones change with the series.",
+        "none": "This book already uses every series character and entry.",
         "characters": "Characters",
         "entries": "Story world",
         "add": "Add",
@@ -1322,7 +1322,7 @@
         "madeIn": "Made in {{title}}",
         "close": "Close",
         "failed": "That wasn’t added. Try again.",
-        "loadFailed": "The series items didn’t load. Try again."
+        "loadFailed": "Couldn’t load series items. Try again."
       },
       "switcherOption": "{{name}} (series)"
     },
@@ -1330,21 +1330,21 @@
       "documentTitle": "What {{title}} brings · Story Atlas",
       "eyebrow": "Adding book {{number}} to {{name}}",
       "heading": "What {{title}} brings",
-      "lead": "For each item: move it into the series Atlas, where every book can use it, or keep it in this book only.",
-      "notFound": "This book isn't in that series, or there is no such series in your Atlas.",
-      "nothing": "{{title}} has no characters, Story world entries or ideas of its own to bring.",
+      "lead": "For each item, move it to the series Atlas for every book, or keep it here only.",
+      "notFound": "This book isn’t in that series, or the series doesn’t exist.",
+      "nothing": "{{title}} has nothing of its own to bring.",
       "pair": {
         "heading": "Same name: {{name}}",
-        "lead": "The series has a {{name}}, and so does this book.",
+        "lead": "Both the series and this book have a {{name}}.",
         "seriesSide": "In the series, from book {{number}}",
         "bookSide": "In {{title}}",
         "choiceLegend": "What to do",
         "merge": "Merge into one",
-        "mergeHint": "One {{name}} in the series. Where the two differ, each line is picked next.",
+        "mergeHint": "One {{name}} stays in the series. Pick each differing line next.",
         "keepBoth": "Keep both",
         "keepBothHint": "The series {{name}} stays. The one from this book becomes “{{newName}}”.",
         "useSeries": "Use the series one here",
-        "useSeriesHint": "The notes on {{name}} from this book move to Ideas, so nothing is lost.",
+        "useSeriesHint": "This book’s notes on {{name}} move to Ideas, so nothing is lost.",
         "pickLegend": "{{line}}: which one stays",
         "pickSeries": "Series: {{value}}",
         "pickBook": "This book: {{value}}",
@@ -1373,7 +1373,7 @@
       },
       "add": "Add to the series",
       "back": "Back",
-      "stays": "Storyline, chapter plans and the marketing page always stay with the book.",
+      "stays": "Storyline, chapter plans and marketing always stay with the book.",
       "failed": "The book wasn't added. Try again."
     }
   },
@@ -1405,16 +1405,16 @@
     },
     "partsRequired": "Tick at least one part.",
     "pictures": "Pictures",
-    "picturesNote": "Only pictures that passed the picture check. Others show initials.",
+    "picturesNote": "Only checked pictures. Others show initials.",
     "private": "Private notes",
-    "privateNote": "Notes only the writer sees. Off before sending it to an editor.",
-    "premiumNote": "Downloading the Atlas is part of premium.",
-    "fileLine": "A PDF named “{{fileName}}”, made on this device. {{brand}} keeps no copy.",
+    "privateNote": "Writer-only notes. Turn off before sending to an editor.",
+    "premiumNote": "Atlas downloads come with Premium.",
+    "fileLine": "A PDF, “{{fileName}}”, made on this device. {{brand}} keeps no copy.",
     "submit": "Download PDF",
     "making": "Making the PDF…",
     "cancel": "Cancel",
     "saved": "Saved as “{{fileName}}”.",
-    "failed": "The PDF couldn’t be made. Try again in a moment.",
+    "failed": "Couldn’t make the PDF. Try again.",
     "atlasWord": "Atlas"
   },
   "paper": {
@@ -1469,7 +1469,7 @@
       "heading": "Parts of the book",
       "add": "Add a part",
       "name": "Part name",
-      "note": "Private to the writer. Readers see parts only if they show as headings.",
+      "note": "Private. Readers see parts only as headings.",
       "poems_one": "{{count}} poem",
       "poems_few": "{{count}} poems",
       "poems_other": "{{count}} poems",
@@ -1486,7 +1486,7 @@
     },
     "startsWith": {
       "heading": "What a plan starts with",
-      "note": "Set by the category picked in New story. Any section can be added later.",
+      "note": "Set by the New story category. Add any section later.",
       "fiction": "Fiction",
       "fictionAreas": "Characters, Relationships, Story world and Storyline",
       "poetry": "Poetry",
@@ -1498,7 +1498,7 @@
     },
     "shared": {
       "heading": "Shared with readers",
-      "none": "Nothing yet. Turn an area on under Readers to show it on the book’s page.",
+      "none": "Nothing yet. Turn an area on under Readers to show it on the book page.",
       "some_one": "{{count}} area is on the book’s page. Change it under Readers.",
       "some_few": "{{count}} areas are on the book’s page. Change them under Readers.",
       "some_other": "{{count}} areas are on the book’s page. Change them under Readers."

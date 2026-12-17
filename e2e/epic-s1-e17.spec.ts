@@ -115,12 +115,12 @@ test.describe('Epic check: Story Atlas (S1-E17-QA)', () => {
       // The writer's own planning pages are the writer's alone, staff included.
       const page = await openAs(browser, persona, `/plan/s/${firstStory.slug}/characters`);
       await expect(
-        page.getByText('Couldn’t find that story on this account.', { exact: false }),
+        page.getByText('Story not found on this account.', { exact: false }),
       ).toBeVisible();
       await expect(page.getByText('Maria Pădurăreasa')).toHaveCount(0);
       // Nothing is public until an area is on.
       await page.goto(`/s/${firstStory.slug}/atlas/characters`);
-      await expect(page.getByText('This isn’t available.', { exact: false })).toBeVisible();
+      await expect(page.getByText('Not available.', { exact: false })).toBeVisible();
       await page.context().close();
     }
     runSql(`insert into public.story_plans (story_id, user_id, public_areas)

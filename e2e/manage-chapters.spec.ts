@@ -563,7 +563,7 @@ test.describe('Manage chapters (S1-E3-04)', () => {
     const page = await openManageChapters(browser);
     await pickFromMore(page, 1, 'Delete');
     const dialog = page.getByRole('alertdialog', { name: 'Delete “Caietele bunicii”?' });
-    await expect(dialog).toContainText('delete it for good after 30 days');
+    await expect(dialog).toContainText('deleted for good after 30 days');
     await expect(dialog.getByRole('button', { name: 'Keep chapter' })).toBeFocused();
 
     // "Keep chapter" (and Escape) change nothing.
