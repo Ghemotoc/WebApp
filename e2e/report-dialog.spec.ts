@@ -104,7 +104,7 @@ test.describe('report dialog (S1-E10-01)', () => {
     await dialog.getByText('Spam', { exact: true }).click();
     await expect(dialog.getByRole('radio', { name: 'Spam' })).toBeChecked();
     await dialog.getByRole('button', { name: 'Send report' }).click();
-    await expect(dialog.getByRole('alert')).toContainText('You can’t report your own things');
+    await expect(dialog.getByRole('alert')).toContainText('Own items can’t be reported');
   });
 
   test('the corner × closes the dialog by keyboard and gives focus back, in both languages', async ({
