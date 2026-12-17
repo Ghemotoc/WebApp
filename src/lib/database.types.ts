@@ -6544,6 +6544,37 @@ export type Database = {
           },
         ];
       };
+      moods: {
+        Row: {
+          created_at: string;
+          id: string;
+          name_en: string;
+          name_ro: string;
+          position: number;
+          slug: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          name_en: string;
+          name_ro: string;
+          position: number;
+          slug: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          name_en?: string;
+          name_ro?: string;
+          position?: number;
+          slug?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       notification_email_settings: {
         Row: {
           created_at: string;
@@ -10049,6 +10080,7 @@ export type Database = {
           language_code: string;
           last_chapter_published_at: string | null;
           mature_content: boolean;
+          mood_slugs: string[];
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -10110,6 +10142,7 @@ export type Database = {
             language_code: string;
             last_chapter_published_at: string | null;
             mature_content: boolean;
+            mood_slugs: string[];
             picture_sharing_enabled: boolean;
             play_cast: NonNullable<Json>;
             quote_cards_enabled: boolean;
@@ -10179,6 +10212,7 @@ export type Database = {
           language_code: string;
           last_chapter_published_at?: string | null;
           mature_content?: boolean;
+          mood_slugs?: string[];
           picture_sharing_enabled?: boolean;
           play_cast?: NonNullable<Json>;
           quote_cards_enabled?: boolean;
@@ -10232,6 +10266,7 @@ export type Database = {
           language_code?: string;
           last_chapter_published_at?: string | null;
           mature_content?: boolean;
+          mood_slugs?: string[];
           picture_sharing_enabled?: boolean;
           play_cast?: NonNullable<Json>;
           quote_cards_enabled?: boolean;
@@ -14287,6 +14322,7 @@ export type Database = {
           language_code: string;
           last_chapter_published_at: string | null;
           mature_content: boolean;
+          mood_slugs: string[];
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -15804,6 +15840,7 @@ export type Database = {
       clean_genre_slugs: { Args: { wanted: string[] }; Returns: string[] };
       clean_mail_text: { Args: { longest: number; raw_text: string }; Returns: string };
       clean_member_detail: { Args: { detail_name: string; typed_value: string }; Returns: string };
+      clean_mood_slugs: { Args: { wanted: string[] }; Returns: string[] };
       clean_reading_list_name: { Args: { typed_name: string }; Returns: string };
       clean_series_name: { Args: { wanted: string }; Returns: string };
       clear_map_positions: { Args: { story_slug: string }; Returns: Json };
@@ -17507,6 +17544,7 @@ export type Database = {
           language_code: string;
           last_chapter_published_at: string | null;
           mature_content: boolean;
+          mood_slugs: string[];
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -19136,6 +19174,7 @@ export type Database = {
           language_code: string;
           last_chapter_published_at: string | null;
           mature_content: boolean;
+          mood_slugs: string[];
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -19198,6 +19237,7 @@ export type Database = {
           language_code: string;
           last_chapter_published_at: string | null;
           mature_content: boolean;
+          mood_slugs: string[];
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -20088,6 +20128,7 @@ export type Database = {
         Args: { countries: string[]; story_slug: string };
         Returns: Json;
       };
+      set_my_story_moods: { Args: { story_slug: string; wanted_moods: string[] }; Returns: Json };
       set_my_story_set_in_countries: {
         Args: { countries: string[]; story_slug: string };
         Returns: Json;
@@ -21030,6 +21071,7 @@ export type Database = {
           language_code: string;
           last_chapter_published_at: string | null;
           mature_content: boolean;
+          mood_slugs: string[];
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -21141,6 +21183,15 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: {
           group_key: string;
+          name_en: string;
+          name_ro: string;
+          slug: string;
+          story_count: number;
+        }[];
+      };
+      story_list_moods: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
           name_en: string;
           name_ro: string;
           slug: string;

@@ -75,6 +75,7 @@ function answersFrom(story: MyStory): StoryAnswers {
     hiddenInCountries: story.hiddenInCountries,
     setInCountries: story.setInCountries,
     genreSlugs: story.genreSlugs,
+    moodSlugs: story.moodSlugs,
     commentsEnabled: story.commentsEnabled,
     commentAudience: story.commentAudience,
     // CALM-8: nothing asked yet; the pause that runs is read from the story.

@@ -27,6 +27,7 @@ const answersWithComments: StoryAnswers = {
   hiddenInCountries: [],
   setInCountries: [],
   genreSlugs: [],
+  moodSlugs: [],
   commentsEnabled: true,
   commentAudience: 'everyone',
   commentPause: null,
