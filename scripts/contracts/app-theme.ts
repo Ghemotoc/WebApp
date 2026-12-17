@@ -14,6 +14,7 @@
  * - GhemotocRadii.kt: the corner radii in dp.
  * - tech/ghemotoc/core/GhemotocBrand.kt in shared/core: the product name, site and addresses.
  * - GhemotocIcons.kt and the iPhone tab image sets (app-icons.ts).
+ * - The iPhone shell's colour sets (AccentColor, ghemotoc.topBar, ghemotoc.page) with day and night.
  * Staff stay on the website (Robert, 1 Dec 2026): the staff and high-contrast blocks are never
  * read, and a token whose name mentions staff is dropped.
  */
@@ -32,6 +33,20 @@ export const themeFolder = 'apps/kotlin/shared/ui/src/commonMain/kotlin/tech/ghe
 /** Where the generated brand file goes. */
 export const brandFile =
   'apps/kotlin/shared/core/src/commonMain/kotlin/tech/ghemotoc/core/GhemotocBrand.kt';
+
+/**
+ * The iPhone shell's colour sets (SwiftUI draws them before Compose), each with a day ("Any") and
+ * a night ("Dark") value from the same token. AccentColor tints the selected tab and native
+ * controls: the link colour, raspberry by day and the lighter pink at night for contrast on black.
+ */
+export const iosColourSets: Readonly<Record<string, string>> = {
+  AccentColor: 'link',
+  'ghemotoc.topBar': 'nav-glass',
+  'ghemotoc.page': 'paper',
+};
+
+/** Where the iPhone shell's asset catalogue lives. */
+export const iosAssetCatalogFolder = 'apps/kotlin/iosApp/iosApp/Assets.xcassets';
 
 /** The brand values the apps use. The operator's name and address stay on the website's legal pages. */
 export const appBrandKeys = [
@@ -279,6 +294,54 @@ export function kotlinBrandSource(): string {
 }
 
 /**
+ * Writes one colour of an Xcode colour set, in sRGB with hex components as Xcode writes them.
+ *
+ * @returns the colour object for Contents.json.
+ */
+function xcodeColour(colour: Rgba): object {
+  const hex = (value: number) =>
+    `0x${Math.round(value).toString(16).padStart(2, '0').toUpperCase()}`;
+  const components = {
+    alpha: colour.alpha.toFixed(3),
+    blue: hex(colour.blue),
+    green: hex(colour.green),
+    red: hex(colour.red),
+  };
+  return { 'color-space': 'srgb', components };
+}
+
+/**
+ * Writes the iPhone shell's colour sets, day and night, from the tokens.
+ *
+ * @param css the tokens file.
+ * @returns a map from path to Contents.json text.
+ * @throws Error when a token named in iosColourSets is not a colour.
+ */
+export function iosColourSetFiles(css: string): Map<string, string> {
+  const { day, night } = dayAndNightColours(css);
+  const files = new Map<string, string>();
+  for (const [setName, token] of Object.entries(iosColourSets)) {
+    const dayColour = day.get(token);
+    const nightColour = night.get(token);
+    if (!dayColour || !nightColour)
+      throw new Error(`The iPhone colour ${setName} needs the colour token --${token}.`);
+    const dark = [{ appearance: 'luminosity', value: 'dark' }];
+    const contents = {
+      colors: [
+        { color: xcodeColour(dayColour), idiom: 'universal' },
+        { appearances: dark, color: xcodeColour(nightColour), idiom: 'universal' },
+      ],
+      info: { author: 'xcode', version: 1 },
+    };
+    files.set(
+      `${iosAssetCatalogFolder}/${setName}.colorset/Contents.json`,
+      `${JSON.stringify(contents, null, 2)}\n`,
+    );
+  }
+  return files;
+}
+
+/**
  * Works out every generated theme file.
  *
  * @param root the repository root.
@@ -291,6 +354,7 @@ export function buildThemeFiles(root: string): Map<string, string> {
     [`${themeFolder}/GhemotocRadii.kt`, kotlinRadiiSource(css)],
     [brandFile, kotlinBrandSource()],
   ]);
+  for (const [path, contents] of iosColourSetFiles(css)) files.set(path, contents);
   for (const [path, contents] of buildIconFiles(root)) files.set(path, contents);
   return files;
 }
