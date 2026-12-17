@@ -22,6 +22,7 @@ const poetry: ListPageHead = {
   kind: 'category',
   key: 'poetry',
   name: null,
+  language: 'ro',
   storyCount: 2,
   line: null,
   isListed: true,
@@ -36,6 +37,7 @@ const thinTag: ListPageHead = {
   kind: 'tag',
   key: 'set in Romania',
   name: 'set in Romania',
+  language: 'ro',
   storyCount: 2,
   line: null,
   isListed: false,
@@ -47,6 +49,7 @@ const familySaga: ListPageHead = {
   kind: 'genre',
   key: 'family_saga',
   name: 'Saga de familie',
+  language: 'ro',
   storyCount: 6,
   line: null,
   isListed: true,
@@ -82,10 +85,21 @@ function titleOf(html: string): string {
 
 describe('parseListPageAddress', () => {
   it('reads a category slug and a decoded tag', () => {
-    expect(parseListPageAddress('/discover/c/poetry')).toEqual({ kind: 'category', key: 'poetry' });
+    expect(parseListPageAddress('/discover/c/poetry')).toEqual({
+      kind: 'category',
+      key: 'poetry',
+      language: 'en',
+    });
+    expect(parseListPageAddress('/ro/discover/c/poetry')).toEqual({
+      kind: 'category',
+      key: 'poetry',
+      language: 'ro',
+    });
+    expect(parseListPageAddress('/sv/discover/c/poetry')).toBeNull();
     expect(parseListPageAddress('/discover/t/set%20in%20Romania/')).toEqual({
       kind: 'tag',
       key: 'set in Romania',
+      language: 'en',
     });
   });
 
@@ -128,12 +142,12 @@ describe('the words', () => {
 describe('handleListPage', () => {
   it('gives a category page a 50 to 60 character title, its words and its story links', async () => {
     const response = await handleListPage(
-      new Request('https://example.test/discover/c/poetry?utm_source=x'),
+      new Request('https://example.test/ro/discover/c/poetry?utm_source=x'),
       hostWith(poetry),
     );
     const html = await response.text();
     expect(titleOf(html)).toBe('Poezie · De citit gratuit, capitol cu capitol · Brand');
-    expect(html).toContain('<link rel="canonical" href="https://example.test/discover/c/poetry">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/ro/discover/c/poetry">');
     expect(html).toContain('<h1>Poezie</h1>');
     expect(html).toContain('<a href="/s/ploi-de-mai">Ploi de mai</a>');
     expect(html).toContain('Luceafărul &lt;1&gt;');
@@ -142,7 +156,7 @@ describe('handleListPage', () => {
 
   it('keeps a thin tag page out of search engines and adds no words', async () => {
     const response = await handleListPage(
-      new Request('https://example.test/discover/t/set%20in%20Romania'),
+      new Request('https://example.test/ro/discover/t/set%20in%20Romania'),
       hostWith(thinTag),
     );
     const html = await response.text();
@@ -153,7 +167,7 @@ describe('handleListPage', () => {
 
   it('says noindex for a category or tag that does not exist', async () => {
     const response = await handleListPage(
-      new Request('https://example.test/discover/t/nimic'),
+      new Request('https://example.test/ro/discover/t/nimic'),
       hostWith(null),
     );
     expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
@@ -161,7 +175,7 @@ describe('handleListPage', () => {
 
   it('still sends the page, unchanged, when the database cannot be reached', async () => {
     const response = await handleListPage(
-      new Request('https://example.test/discover/c/poetry'),
+      new Request('https://example.test/ro/discover/c/poetry'),
       hostWith('down'),
     );
     expect(await response.text()).toBe(indexHtml);
@@ -173,6 +187,7 @@ describe('genre pages (SEO-FIX-6)', () => {
     expect(parseListPageAddress('/discover/g/family_saga')).toEqual({
       kind: 'genre',
       key: 'family_saga',
+      language: 'en',
     });
     expect(parseListPageAddress('/discover/g/Family-Saga')).toBeNull();
   });
@@ -188,7 +203,7 @@ describe('genre pages (SEO-FIX-6)', () => {
 
   it('gives a genre page a 50 to 60 character title, its canonical link and story links', async () => {
     const response = await handleListPage(
-      new Request('https://example.test/discover/g/family_saga'),
+      new Request('https://example.test/ro/discover/g/family_saga'),
       hostWith(familySaga),
     );
     const html = await response.text();
@@ -197,7 +212,7 @@ describe('genre pages (SEO-FIX-6)', () => {
     expect(title.length).toBeGreaterThanOrEqual(50);
     expect(title.length).toBeLessThanOrEqual(60);
     expect(html).toContain(
-      '<link rel="canonical" href="https://example.test/discover/g/family_saga">',
+      '<link rel="canonical" href="https://example.test/ro/discover/g/family_saga">',
     );
     expect(html).toContain('<a href="/s/ploi-de-mai">Ploi de mai</a>');
     expect(html).not.toContain('noindex');
@@ -205,9 +220,29 @@ describe('genre pages (SEO-FIX-6)', () => {
 
   it('keeps a genre with too few stories out of search engines', async () => {
     const response = await handleListPage(
-      new Request('https://example.test/discover/g/family_saga'),
+      new Request('https://example.test/ro/discover/g/family_saga'),
       hostWith({ ...familySaga, isListed: false, storyCount: 2 }),
     );
     expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
+  });
+});
+
+describe('list pages by language (LANG-2)', () => {
+  it('writes the English page at the plain address with the words people search for', async () => {
+    const english: ListPageHead = { ...poetry, language: 'en' };
+    const response = await handleListPage(
+      new Request('https://example.test/discover/c/poetry'),
+      hostWith(english),
+    );
+    const html = await response.text();
+    expect(html).toContain('<html lang="en">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/discover/c/poetry">');
+    expect(html).toContain(
+      '<link rel="alternate" hreflang="ro" href="https://example.test/ro/discover/c/poetry">',
+    );
+    expect(html).toContain(
+      '<link rel="alternate" hreflang="x-default" href="https://example.test/discover/c/poetry">',
+    );
+    expect(listPageDescription(english, 'Brand')).toContain('Poetry to read free online on Brand');
   });
 });
