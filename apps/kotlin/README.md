@@ -9,7 +9,7 @@ desktop app in phase 3 (Robert, 16 Dec 2026).
 | `shared/core/` | Plain Kotlin rules every app shares, such as `layoutForWidth()` | APPS Core |
 | `shared/ui/` | The Compose screens, starting from `App()`; the tabs in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`) | area builders |
 | `androidApp/` | The Android frame: `MainActivity` hosts `PhoneFrame` (Material 3 bottom bar, one history per tab, predictive back, edge to edge) | APPS Android |
-| `iosApp/` | The iPhone frame: SwiftUI hosts `App()` through the `SharedUi` framework | APPS Apple |
+| `iosApp/` | The iPhone frame: Apple's own tab bar in SwiftUI (`Shell/RootTabView.swift`) hosts each tab's `TabRoot()` and `SearchRoot()` through the `SharedUi` framework | APPS Apple |
 
 ## Run it
 
