@@ -180,9 +180,7 @@ describe('notificationText', () => {
     };
     const text = notificationText(englishT(), decision, null);
     expect(text.who).toBe('Moderation team:');
-    expect(text.what).toBe(
-      'a moderator checked a report about your comment and took no action.',
-    );
+    expect(text.what).toBe('a moderator checked a report about your comment and took no action.');
     expect(text.href).toBe('/s/salt-mine-choir/abc123');
   });
 
