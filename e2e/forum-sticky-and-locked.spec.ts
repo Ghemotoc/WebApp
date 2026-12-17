@@ -104,7 +104,11 @@ async function moderate(page: Page, reason: string, button: string) {
   const tools = page.getByRole('region', { name: 'Moderator tools' });
   await tools.getByLabel('Reason').fill(reason);
   await tools.getByRole('button', { name: button }).click();
-  await expect(tools.getByText(/^(Pinned to the top|Back in order|Locked\. Still readable|Open for replies again)/)).toBeVisible();
+  await expect(
+    tools.getByText(
+      /^(Pinned to the top|Back in order|Locked\. Still readable|Open for replies again)/,
+    ),
+  ).toBeVisible();
 }
 
 test.describe('sticky and locked threads, and Don’t bump (FORUMS-1e, S1-E8-05)', () => {
