@@ -9,6 +9,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 
 class TabRoutesTest {
@@ -69,5 +70,36 @@ class TabLabelResourceTest {
             val expectedName = destination.labelKey.replace(":", "__").replace(".", "__")
             assertEquals(expectedName, tabLabelResource(destination).key)
         }
+    }
+}
+
+/** Shared screens pushed with AppNavigator (APPS-ANDROID-2). */
+class PushedScreenTest {
+    private val sampleRoutes = listOf(
+        AppRoute.Story(storyId = "8f0c2b1e-1111-4a2b-9c3d-000000000001"),
+        AppRoute.Chapter(storyId = "8f0c2b1e-1111-4a2b-9c3d-000000000001", chapterId = "c-2"),
+        AppRoute.Writer(handle = "inkwolf"),
+        AppRoute.Settings,
+    )
+
+    @Test
+    fun everyRouteComesBackFromItsKey() {
+        sampleRoutes.forEach { route -> assertEquals(route, AppRoute.fromKey(route.key)) }
+    }
+
+    @Test
+    fun anUnknownOrIncompleteKeyGivesNoRoute() {
+        assertNull(AppRoute.fromKey("poem/1"))
+        assertNull(AppRoute.fromKey("chapter/only-one-part"))
+        assertNull(AppRoute.fromKey("story/"))
+        assertNull(AppRoute.fromKey(""))
+    }
+
+    @Test
+    fun aPushedScreenBelongsToItsTabAndKeepsTheBar() {
+        val screenRoute = pushedScreenRoute(TopLevelDestination.Library, AppRoute.Writer(handle = "inkwolf"))
+        assertEquals("library/screen/writer%2Finkwolf", screenRoute)
+        assertEquals(TopLevelDestination.Library, tabForScreen(screenRoute))
+        assertTrue(showsBottomBar(TopLevelDestination.Library.pushedScreenPattern))
     }
 }
