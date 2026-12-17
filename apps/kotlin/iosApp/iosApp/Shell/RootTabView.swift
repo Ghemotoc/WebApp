@@ -2,7 +2,8 @@
 // apart at the trailing end of the bar (APPS-IOS-1, APPS Apple).
 // Who calls it: ContentView.swift.
 // What it calls next: PhoneShellBridgeKt in the SharedUi framework, for the list of tabs and the
-// Compose screen of each tab and of Search; TabLabel for each tab's name and icon.
+// Compose screen of each tab and of Search; NavigationHost for each one's stack of screens; TabLabel
+// for each tab's name and icon.
 //
 // Sources: Robert, 1 Dec 2026 (ADR 0017): Apple's own tab bar and navigation (Liquid Glass) on
 // iPhone. Robert, 4 Dec 2026, native design canvas: four tabs Home, Library, Write, Profile, with
@@ -17,6 +18,10 @@ struct RootTabView: View {
     /// it can't clash with a tab's route because no tab is called "search" (TopLevelDestination).
     static let searchSelection = "search"
 
+    /// Search's name in the generated Localizable.xcstrings (APPS-2b), for VoiceOver and the back
+    /// button of screens opened from Search.
+    static let searchTitleKey = "common:nav.search"
+
     /// The tabs, in order, from the shared Kotlin list, so iPhone and Android always agree.
     private let tabs: [TopLevelDestination] = PhoneShellBridgeKt.phoneTabs()
 
@@ -27,10 +32,16 @@ struct RootTabView: View {
 
     var body: some View {
         TabView(selection: $selectedRoute) {
-            // Step 1: the four tabs, each with its own navigation stack (TabRootView).
+            // Step 1: the four tabs, each with its own navigation stack (NavigationHost).
             ForEach(tabs, id: \.route) { destination in
                 Tab(value: destination.route) {
-                    TabRootView(destination: destination)
+                    NavigationHost(storageKey: destination.route, titleKey: destination.labelKey) { open, back in
+                        PhoneShellBridgeKt.TabRootViewController(
+                            destination: destination,
+                            openRouteKey: open,
+                            goBack: back
+                        )
+                    }
                 } label: {
                     TabLabel(destination: destination)
                 }
@@ -39,7 +50,9 @@ struct RootTabView: View {
             // Step 2: Search, drawn by iOS as the separate round button at the end of the bar.
             // iOS gives it its own name ("Search", in the phone's language) and magnifying glass.
             Tab(value: Self.searchSelection, role: .search) {
-                SearchRootView()
+                NavigationHost(storageKey: Self.searchSelection, titleKey: Self.searchTitleKey) { open, back in
+                    PhoneShellBridgeKt.SearchRootViewController(openRouteKey: open, goBack: back)
+                }
             }
         }
         // Step 3: a route saved by an older version may name a tab that no longer exists; fall
