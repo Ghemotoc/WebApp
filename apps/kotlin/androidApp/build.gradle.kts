@@ -43,6 +43,8 @@ dependencies {
     // The Material 3 bottom bar and the back stack with predictive back (APPS-ANDROID-1).
     implementation(libs.compose.material3)
     implementation(libs.navigation.compose)
+    // Reads the generated texts in :shared:ui (APPS-2b) with stringResource(Res.string.…).
+    implementation(libs.compose.components.resources)
     // Plain JVM tests of the frame's rules (which tab a route belongs to, what a tab tap does).
     // kotlin-test with its JUnit 4 binding, so kotlin.test.Test runs under the Android unit-test runner.
     testImplementation(kotlin("test-junit"))

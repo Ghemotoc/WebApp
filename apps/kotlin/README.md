@@ -30,6 +30,21 @@ with APPS-2 and the builders.
 - `./gradlew :androidApp:assembleDebug` builds the Android app.
 - CI runs both, plus the iPhone build on a Mac, in `.github/workflows/apps.yml`.
 
+## Texts (APPS-2b)
+
+`npm run apps:texts` (from the repository root) writes the texts from `src/locales`:
+
+- `shared/ui/src/commonMain/composeResources/values/` holds Romanian, the default, and `values-en/`
+  holds English, one `text_<file>.xml` per locale file. Screens read them with
+  `stringResource(Res.string.common__nav__home)` (package `tech.ghemotoc.ui.resources`): the name is
+  the locale file and the key path joined by two underscores. Plurals are `Res.plurals.<name>` with
+  `pluralStringResource`; an i18next `_zero` text is also its own string, `<name>_zero`, for a count of 0.
+- `iosApp/iosApp/Localizable.xcstrings` holds the few texts SwiftUI draws itself (the tab bar),
+  listed in `iosShellKeys`, so iOS offers the app's own language setting.
+
+Staff and website-only locale files never reach the apps, and every locale file must be listed in
+`scripts/contracts/app-texts.ts`. CI (`npm run apps:texts:check`) fails when the generated files drift.
+
 ## Rules
 
 - Layouts follow the window width (`layoutForWidth()`), never the device name. Safe areas stay on.

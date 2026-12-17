@@ -59,3 +59,15 @@ class TabRoutesTest {
         assertEquals(TopLevelDestination.Home, TopLevelDestination.start)
     }
 }
+
+/** Each tab's name comes from the generated resource named after its locale key. */
+class TabLabelResourceTest {
+    @Test
+    fun everyTabsNameResourceMatchesItsLocaleKey() {
+        TopLevelDestination.entries.forEach { destination ->
+            // The generated name is the key with ":" and "." turned into "__" (APPS-2b).
+            val expectedName = destination.labelKey.replace(":", "__").replace(".", "__")
+            assertEquals(expectedName, tabLabelResource(destination).key)
+        }
+    }
+}

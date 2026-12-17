@@ -23,6 +23,9 @@
 -- classic_works row gets one from the pack, and a row with an empty source takes the pack's source;
 -- a source staff already saved is never overwritten. A work with "details_only": true only has its
 -- details saved this way: it is never created and its chapters are left as they are.
+-- A work with "cover_colour" (one of the twelve new-look keys, such as "ink" for scripture) gives
+-- its Label cover that colour instead of the one from its ID (CLASSIC-COLOUR-1), also on a
+-- details_only re-run.
 -- pg_temp.repair_classic_chapter(saved, new_title, new_body, owner): gives a loaded classic chapter
 -- the pack's text and title. A live chapter changes at once and keeps the earlier text among its
 -- versions (chapter_revisions), the way admin_fix_classic_typo() does; a draft changes in place.
@@ -209,6 +212,18 @@ begin
     values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
       'Anthem kind and country (Robert, 16 Dec 2026)',
       jsonb_build_object('anthem_kind', work -> 'anthem_kind', 'flag_country', work -> 'flag_country'));
+  end if;
+  -- Step 3f: a pack may choose the Label cover's colour, one of the twelve new-look keys
+  -- (CLASSIC-COLOUR-1; Robert, 17 Dec 2026: scripture takes the darkest colour, "ink"). It
+  -- replaces the colour the story's ID gave it, on a first load and on a details_only re-run;
+  -- a work without the field keeps its colour, and a cover staff changed away from the drawn
+  -- Label is left alone. public.set_classic_cover_colour() refuses a key outside the twelve.
+  if work ? 'cover_colour'
+     and public.set_classic_cover_colour(saved_story_id, lower(btrim(work ->> 'cover_colour'))) then
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+    values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
+      'Cover colour from the pack (Robert, 17 Dec 2026)',
+      jsonb_build_object('cover_colour', work -> 'cover_colour'));
   end if;
   -- Step 3d: a work that only needed its details (Step 3c) keeps its text as it is.
   if coalesce((work ->> 'details_only')::boolean, false) then
