@@ -120,6 +120,17 @@ describe('app icons', () => {
     });
   });
 
+  it('writes the iPhone colour sets with a day and a night value', () => {
+    const files = buildThemeFiles(root);
+    const accent = JSON.parse(
+      files.get('apps/kotlin/iosApp/iosApp/Assets.xcassets/AccentColor.colorset/Contents.json') ??
+        '{}',
+    );
+    expect(accent.colors[0].color.components.red).toBe('0xCA');
+    expect(accent.colors[1].appearances).toEqual([{ appearance: 'luminosity', value: 'dark' }]);
+    expect(accent.colors[1].color.components.red).toBe('0xFF');
+  });
+
   it('never writes a staff icon or token', () => {
     const files = buildThemeFiles(root);
     for (const [path, text] of files) {

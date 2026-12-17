@@ -57,7 +57,7 @@ website's line icons (`NavIcon`, `ActionIcon`):
   `GhemotocIcons.Home`; `Profile` is the person icon). Draw them with `Icon(...)` so they take the
   content colour.
 - `shared/core/.../GhemotocBrand.kt`: the product name, site and support address.
-- `iosApp/iosApp/Assets.xcassets/ghemotoc.<name>.imageset`: the iPhone tab bar's icons (home,
+- `iosApp/iosApp/Assets.xcassets`: the colour sets `AccentColor`, `ghemotoc.topBar` and `ghemotoc.page` (day and night), and `ghemotoc.<name>.imageset`, the iPhone tab bar's icons (home,
   library, write, profile, search) as template vectors.
 
 CI (`npm run apps:theme:check`) fails when they drift.
