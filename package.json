@@ -23,6 +23,8 @@
     "schema:gen": "bash scripts/check-schema.sh gen",
     "schema:check": "bash scripts/check-schema.sh check",
     "i18n:check": "tsx scripts/check-i18n-keys.ts",
+    "apps:texts": "tsx scripts/contracts/app-texts.ts",
+    "apps:texts:check": "tsx scripts/contracts/app-texts.ts --check",
     "migrations:check": "tsx scripts/check-migration-versions.ts",
     "migration:new": "tsx scripts/new-migration.ts",
     "scan:bundle": "tsx scripts/scan-bundle-for-secrets.ts",

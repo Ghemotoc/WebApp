@@ -318,6 +318,8 @@ The iPhone, iPad and Android apps (and later the desktop app) are Kotlin Multipl
 
 Start reading at `apps/kotlin/README.md` (APPS-1): `settings.gradle.kts` lists the modules, `shared/ui/.../App.kt` is the root of every screen, `shared/core/.../AppLayout.kt` picks the phone or tablet layout from the window width, `androidApp/.../MainActivity.kt` and `iosApp/iosApp/ContentView.swift` host `App()`, and `.github/workflows/apps.yml` builds both apps on every pull request.
 
+The apps' texts come from `scripts/contracts/app-texts.ts` (APPS-2b): it turns the member locale files into Compose resources (`shared/ui/src/commonMain/composeResources/`, Romanian as the default) and the iPhone tab bar's string catalog, leaves staff and website-only files out, and `npm run apps:texts:check` fails CI when they drift.
+
 ## The database baseline (S1-E1-02)
 
 Five tables exist, each with row-level security and only read policies; every write will go through a function a later story adds:
