@@ -4,7 +4,7 @@
  * Who shows it: the router, at /sign-up and at /join/<code> (an invite link, S1-E11-17); the top
  * bar's "Join for free" links here.
  * Layout (board H01, NEWLOOK-11): the lilac joining band (JoinBand): at the left the big title
- * "Read more. Write more. Talk about it." (canvas V78), the lead line and two speech bubbles;
+ * "Say hi. Stay up. Read on." (its own heading, so it differs from the home page; Robert, 17 Dec 2026), the lead line and two speech bubbles;
  * beside it the 480 px card. One
  * column under 1024 px, the card after the words.
  * What the card shows, in order of priority:
