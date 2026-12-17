@@ -8,6 +8,7 @@
  *   /discover/t/<tag>                                 a tag page
  *   /discover/g/<genre>                               a genre page (SEO-FIX-6; the popular list,
  *                                                     its genre fixed by the path)
+ *   /discover/m/<mood>                                a mood page (MOODS-3; the same, for a mood)
  *   /u/<username>/stories                             a writer's stories (from the profile)
  *   /search/stories?q=<term>                          the stories a search finds (S1-E5-04)
  *   /library/<reading|saved|finished>                 one shelf of the reader's library (S1-E4-03)
@@ -384,6 +385,8 @@ export interface ListRouteParams {
   readerHandle?: string;
   /** The genre on /discover/g/:genreSlug (SEO-FIX-6): the popular list of one genre. */
   genreSlug?: string;
+  /** The mood on /discover/m/:moodSlug (MOODS-3): the popular list of one mood. */
+  moodSlug?: string;
 }
 
 /**
@@ -401,6 +404,8 @@ export function listFromParams(
   if (params.tag !== undefined) return { kind: 'tag', key: params.tag };
   // SEO-FIX-6: a genre page is the popular list with that genre's filter fixed by the path.
   if (params.genreSlug !== undefined) return { kind: 'popular', key: null };
+  // MOODS-3: a mood page, the same way.
+  if (params.moodSlug !== undefined) return { kind: 'popular', key: null };
   if (params.readerHandle !== undefined)
     return { kind: 'reader_library', key: params.readerHandle };
   if (params.searchTerm !== undefined) return { kind: 'search', key: params.searchTerm };
@@ -423,4 +428,15 @@ export function listFromParams(
  */
 export function genrePageAddress(genreSlug: string): string {
   return `/discover/g/${encodeURIComponent(genreSlug)}`;
+}
+
+/**
+ * The address of one mood's page (MOODS-3; Robert, 17 Dec 2026: people search by feeling, "sad
+ * poems"). Mood slugs are plain a-z and "_", like genre slugs.
+ *
+ * @param moodSlug - the mood (moods.slug)
+ * @returns "/discover/m/<mood>"
+ */
+export function moodPageAddress(moodSlug: string): string {
+  return `/discover/m/${encodeURIComponent(moodSlug)}`;
 }

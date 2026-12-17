@@ -1,5 +1,5 @@
 /**
- * The name a category or genre list page shows in search results and the browser tab, with its
+ * The name a category, genre or mood list page shows in search results and the browser tab, with its
  * form's search words ("Romance: stories and novels"; SEARCHWORDS-1), the same as the server's
  * first HTML (server/list-page-head.ts), so the title doesn't change once the app runs.
  *
@@ -7,9 +7,17 @@
  * What it calls: src/lib/listFormWords.ts and useGenres (each genre's group).
  */
 import { useGenres } from '@/features/writing/hooks/useGenres';
-import { categoryForm, genreForm, listSearchName, type ListPageForm } from '@/lib/listFormWords';
+import {
+  categoryForm,
+  genreForm,
+  listSearchName,
+  moodSearchName,
+  type ListPageForm,
+} from '@/lib/listFormWords';
 
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
+
+import { pinnedGenreOf, type PinnedLabel } from './useGenrePage';
 
 /**
  * Picks the list page's form.
@@ -37,17 +45,20 @@ function listForm(
  * @param name - the page's name as the screen shows it
  * @param kind - the list's kind
  * @param listKey - its category slug, tag or username
- * @param pinnedGenre - the genre the path fixes, or null
+ * @param pinned - the genre or mood the path fixes, or null
  * @returns the name with its form words, or the name alone
  */
 export function useListSearchName(
   name: string,
   kind: string,
   listKey: string | null,
-  pinnedGenre: string | null,
+  pinned: PinnedLabel,
 ): string {
   const { i18n } = useDiscoveryTranslation();
   const { genres } = useGenres();
+  // MOODS-3: a mood page says "Sad: stories and poems", as the server's first HTML does.
+  if (pinned?.field === 'moodSlug') return moodSearchName(name, i18n.language);
+  const pinnedGenre = pinnedGenreOf(pinned);
   const genre = genres.find((known) => known.slug === pinnedGenre);
   const form = listForm(kind, listKey, genre?.groupKey ?? null, pinnedGenre !== null);
   return listSearchName(name, form, i18n.language);

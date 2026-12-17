@@ -35,7 +35,12 @@ import { useSearchTitle } from '@/lib/useSearchTitle';
 
 import { everyLanguage, type ListRequest, type SortOrder } from '../api/storyLists';
 import { useWithPopularIn } from '../hooks/usePopularIn';
-import { useGenreTitle, useListChange } from '../hooks/useGenrePage';
+import {
+  pinnedLabelOf,
+  useListChange,
+  usePinnedLabelTitle,
+  type PinnedLabel,
+} from '../hooks/useGenrePage';
 import { useListSearchName } from '../hooks/useListSearchName';
 import { useListTitle } from '../hooks/useListTitle';
 import { useStoryList } from '../hooks/useStoryList';
@@ -339,11 +344,9 @@ function ListColumns({ kind, children }: { kind: ListRequest['kind']; children: 
  * @param kind - the list
  * @returns 'category', 'tag' or null
  */
-function searchTitleKindOf(
-  kind: ListRequest['kind'],
-  pinnedGenre: string | null,
-): SearchTitleKind | null {
-  if (pinnedGenre !== null) return 'genre';
+function searchTitleKindOf(kind: ListRequest['kind'], pinned: PinnedLabel): SearchTitleKind | null {
+  // SEO-FIX-6 and MOODS-3: a genre or mood page gets its own words.
+  if (pinned !== null) return pinned.field === 'genreSlug' ? 'genre' : 'mood';
   if (kind === 'category' || kind === 'tag') return kind;
   return null;
 }
@@ -358,34 +361,34 @@ function searchTitleKindOf(
 function KnownListPage({
   kind,
   listKey,
-  pinnedGenre,
+  pinned,
 }: {
   kind: ListRequest['kind'];
   listKey: string | null;
-  pinnedGenre: string | null;
+  pinned: PinnedLabel;
 }) {
   const { t } = useDiscoveryTranslation();
   const { userId, isKnown } = useSession();
   const [search] = useSearchParams();
   // Step 1: the list and its filters come from the address; the sort may come from this tab.
-  // SEO-FIX-6: on a genre page the path fixes the genre, whatever the query string says.
+  // SEO-FIX-6 and MOODS-3: on a genre or mood page the path fixes it, whatever the query says.
   const fromAddress = requestFromAddress(kind, listKey, search);
   const addressRequest =
-    pinnedGenre === null ? fromAddress : { ...fromAddress, genreSlug: pinnedGenre };
+    pinned === null ? fromAddress : { ...fromAddress, [pinned.field]: pinned.slug };
   const sortOrder = sortInUse(addressRequest);
   // MARKETS-2d: Popular starts on the reader's country; the list waits until that is known.
   const withCountry = useWithPopularIn({ ...addressRequest, sortOrder });
   const request = withCountry ?? { ...addressRequest, sortOrder };
   const list = useStoryList(request, withCountry !== null);
-  const heading = useGenreTitle(useListTitle(request, list.stories), pinnedGenre);
+  const heading = usePinnedLabelTitle(useListTitle(request, list.stories), pinned);
   // SEO-FIX-5: a category or tag page's title gets words for its kind, 50 to 60 characters, as
   // the server writes it; SEARCHWORDS-1 adds the form's words ("Poezie: poezii și versuri ·
   // De citit gratuit · SiteName").
-  const searchName = useListSearchName(heading.title, kind, listKey, pinnedGenre);
-  const searchTitle = useSearchTitle(searchName, searchTitleKindOf(kind, pinnedGenre));
+  const searchName = useListSearchName(heading.title, kind, listKey, pinned);
+  const searchTitle = useSearchTitle(searchName, searchTitleKindOf(kind, pinned));
   // Step 2: a filter change rewrites the address in place (no new history entry per click),
   // or opens another genre's page (SEO-FIX-6).
-  const changeRequest = useListChange(sortOrder, pinnedGenre);
+  const changeRequest = useListChange(sortOrder, pinned);
   if (heading.isUnknown) return <UnknownList />;
   // Step 3: the following list and "Picked for you" (S1-E2-06) belong to a signed-in reader.
   const isPersonal = kind === 'following' || kind === 'picked';
@@ -439,10 +442,10 @@ export function StoryListPage() {
         <UnknownList />
       ) : (
         <KnownListPage
-          key={`${list.kind}:${list.key ?? ''}:${params.genreSlug ?? ''}`}
+          key={`${list.kind}:${list.key ?? ''}:${params.genreSlug ?? ''}:${params.moodSlug ?? ''}`}
           kind={list.kind}
           listKey={list.key}
-          pinnedGenre={params.genreSlug ?? null}
+          pinned={pinnedLabelOf(params)}
         />
       )}
     </PageContainer>

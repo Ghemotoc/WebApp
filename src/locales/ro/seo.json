@@ -14,10 +14,12 @@
     "contact": "Întrebări despre cont și date",
     "profile": "Povești, poezii și liste de lectură",
     "classics": "Cărți clasice gratuite, complete",
-    "genre": "De citit gratuit"
+    "genre": "De citit gratuit",
+    "mood": "De citit gratuit"
   },
   "titleExtrasShort": {
     "category": "Gratuit",
-    "genre": "Gratuit"
+    "genre": "Gratuit",
+    "mood": "Gratuit"
   }
 }

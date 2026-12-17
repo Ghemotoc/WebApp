@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   genrePageAddress,
+  moodPageAddress,
   listAddress,
   listDefaultSort,
   listFromParams,
@@ -143,6 +144,9 @@ describe('listFromParams', () => {
     // SEO-FIX-6: a genre page is the popular list, its genre fixed by the path.
     expect(listFromParams({ genreSlug: 'family_saga' })).toEqual({ kind: 'popular', key: null });
     expect(genrePageAddress('family_saga')).toBe('/discover/g/family_saga');
+    // MOODS-3: a mood page is the same, for a mood.
+    expect(listFromParams({ moodSlug: 'sad' })).toEqual({ kind: 'popular', key: null });
+    expect(moodPageAddress('feel_good')).toBe('/discover/m/feel_good');
     expect(listFromParams({ readerHandle: 'adult_writer' })).toEqual({
       kind: 'reader_library',
       key: 'adult_writer',

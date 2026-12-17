@@ -3,6 +3,7 @@
     "category": "{{name}}: {{forms}} de citit gratuit pe {{productName}}, capitol cu capitol.",
     "tag": "Povești și poezii cu eticheta #{{name}} pe {{productName}}, de citit gratuit capitol cu capitol.",
     "genre": "{{name}}: {{forms}} de citit gratuit pe {{productName}}, capitol cu capitol.",
+    "mood": "{{name}}: {{forms}}, de citit gratuit pe {{productName}}, capitol cu capitol.",
     "newest": "Cele mai noi: {{titles}}.",
     "storiesHeading": "Cele mai noi",
     "formWords": {
@@ -69,6 +70,21 @@
       "ya_fantasy": "romane și povești fantasy YA",
       "ya_romance": "romane de dragoste YA și povești de iubire pentru adolescenți",
       "young_adult": "povești YA, romane pentru tineri și cărți pentru adolescenți"
+    },
+    "moodFormShort": "povești și poezii",
+    "moodWords": {
+      "feel_good": "povești care te binedispun, cărți optimiste și poezii vesele",
+      "sad": "povești triste, poezii triste, cărți care te fac să plângi și poezii despre pierdere",
+      "scary": "povești înfricoșătoare, povești de groază, povestiri horror și povești cu fantome",
+      "raw": "povești și poezii crude, sincere, despre viața reală",
+      "twisty": "povești cu răsturnări de situație, mistere și thrillere pe care nu le ghicești",
+      "dark": "povești întunecate, fantasy întunecat, romance întunecat și poezii întunecate",
+      "hopeful": "povești pline de speranță, poezii optimiste și cărți despre noi începuturi",
+      "cosy": "povești liniștitoare, mistere cozy, lecturi relaxante și cărți blânde",
+      "funny": "povești amuzante, povestiri cu umor și poezii amuzante",
+      "romantic": "povești romantice, povești de dragoste, romane de dragoste și poezii de dragoste",
+      "tense": "povești tensionate, thrillere și suspans de care nu te poți desprinde",
+      "nostalgic": "povești nostalgice, poezii despre amintiri și cărți despre maturizare"
     }
   }
 }

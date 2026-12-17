@@ -1,8 +1,9 @@
 /**
- * Search and share words for category, tag and genre pages: "/discover/c/<slug>" ("Poezie"),
- * "/discover/t/<tag>" ("#fantezie") (bundle SEO-FIX-5) and "/discover/g/<genre>" ("Fantasy",
- * bundle SEO-FIX-6; Robert, 14 Dec 2026: every genre, and any added later, gets its own page,
- * made by template from the database, no AI).
+ * Search and share words for category, tag, genre and mood pages: "/discover/c/<slug>"
+ * ("Poezie"), "/discover/t/<tag>" ("#fantezie") (bundle SEO-FIX-5), "/discover/g/<genre>"
+ * ("Fantasy", bundle SEO-FIX-6; Robert, 14 Dec 2026: every genre, and any added later, gets its
+ * own page, made by template from the database, no AI) and "/discover/m/<mood>" ("Sad", MOODS-3;
+ * Robert, 17 Dec 2026: people search by feeling, "sad poems").
  *
  * Why it exists: Bing Webmaster Tools (14 Dec 2026) flagged titles under 50 characters and pages
  * with too few words. These pages went out as the bare app page: the product's name as the title
@@ -26,8 +27,8 @@
  * words, canonical link and hreflang links to the other (server/app-page-language.ts). The
  * English words use what people search for ("read free online", Robert, 17 Dec 2026: the
  * keyword research's words).
- * Who calls it: functions/discover/c/[slug].ts, functions/discover/t/[tag].ts and
- * functions/discover/g/[genre].ts on Cloudflare
+ * Who calls it: functions/discover/c/[slug].ts, functions/discover/t/[tag].ts,
+ * functions/discover/g/[genre].ts and functions/discover/m/[mood].ts on Cloudflare
  * Pages, and server/pages-functions-plugin.ts locally.
  * What it calls: the Supabase REST endpoint /rest/v1/rpc/story_list_search_head with the public
  * anon key, and the shared tag writers in server/website-head.ts and server/link-preview.ts.
@@ -43,6 +44,7 @@ import {
   categoryForm,
   genreForm,
   listSearchName,
+  moodSearchName,
   type ListPageForm,
 } from '../src/lib/listFormWords.ts';
 
@@ -70,7 +72,7 @@ import {
 } from './app-page-language.ts';
 
 /** The kinds of list page with a head of their own. */
-export type ListPageKind = 'category' | 'tag' | 'genre';
+export type ListPageKind = 'category' | 'tag' | 'genre' | 'mood';
 
 /** A list page's address: its kind, its key as the address spells it (decoded) and language. */
 export interface ListPageAddress {
@@ -91,7 +93,10 @@ export interface ListPageHead {
   kind: ListPageKind;
   /** The category's slug, or the tag as first written: the page's canonical key. */
   key: string;
-  /** The tag as written, or the genre's name in the page's language; null for a category. */
+  /**
+   * The tag as written, or the genre's or mood's name in the page's language; null for a
+   * category.
+   */
   name: string | null;
   /** The page's language (LANG-2). */
   language: AppPageLanguage;
@@ -128,14 +133,27 @@ const categorySlugPattern = /^[a-z0-9_]{1,60}$/;
 /** A genre slug as the genres table keeps them (genres_slug_is_a_key). */
 const genreSlugPattern = /^[a-z_]{2,40}$/;
 
+/** A mood slug as the moods table keeps them (moods_slug_is_a_key, MOODS-1). */
+const moodSlugPattern = /^[a-z_]{2,40}$/;
+
 /** A tag as an address may carry it: 1 to 40 characters with no slash, quote or angle bracket. */
 const tagPattern = /^[^/<>"]{1,40}$/u;
 
+/** Each list page's letter in the address, its kind and the keys it may carry. */
+const listPageKinds: Record<string, { kind: ListPageKind; keyPattern: RegExp }> = {
+  c: { kind: 'category', keyPattern: categorySlugPattern },
+  t: { kind: 'tag', keyPattern: tagPattern },
+  g: { kind: 'genre', keyPattern: genreSlugPattern },
+  // MOODS-3: a mood page.
+  m: { kind: 'mood', keyPattern: moodSlugPattern },
+};
+
 /**
- * Reads a category or tag address from a path.
+ * Reads a category, tag, genre or mood address from a path.
  *
  * @param pathname - the request's path, for example "/discover/c/poetry",
- *   "/discover/t/set%20in%20Romania", "/discover/g/fantasy" or "/ro/discover/g/fantasy"
+ *   "/discover/t/set%20in%20Romania", "/discover/g/fantasy", "/discover/m/sad" or
+ *   "/ro/discover/g/fantasy"
  * @returns the kind, the key (a tag decoded, "set in Romania") and the language, or null for any
  *   other path
  */
@@ -143,9 +161,9 @@ export function parseListPageAddress(pathname: string): ListPageAddress | null {
   // Step 0: the language in front, if any (LANG-2); a language with no app pages has none.
   const address = appPageAddressOf(pathname);
   if (address === null) return null;
-  const { language } = address;
-  const match = /^\/discover\/([ctg])\/([^/]+)\/?$/.exec(address.path);
-  if (match === null) return null;
+  const match = /^\/discover\/([ctgm])\/([^/]+)\/?$/.exec(address.path);
+  const page = listPageKinds[match?.[1] ?? ''];
+  if (match === null || page === undefined) return null;
   // Step 1: the key as written in the address, decoded ("%20" is a space).
   let key: string;
   try {
@@ -153,12 +171,9 @@ export function parseListPageAddress(pathname: string): ListPageAddress | null {
   } catch {
     return null;
   }
-  // Step 2: only keys that could name a category or a tag; the database decides whether one does.
-  if (match[1] === 'c') {
-    return categorySlugPattern.test(key) ? { kind: 'category', key, language } : null;
-  }
-  if (match[1] === 'g') return genreSlugPattern.test(key) ? { kind: 'genre', key, language } : null;
-  return tagPattern.test(key) ? { kind: 'tag', key, language } : null;
+  // Step 2: only keys that could name such a list; the database decides whether one does.
+  if (!page.keyPattern.test(key)) return null;
+  return { kind: page.kind, key, language: address.language };
 }
 
 /** The shape story_list_search_head() answers with. */
@@ -202,7 +217,33 @@ export async function fetchListPageHead(
   // Step 3: a genre page takes its group's form words and, in English, the genre's English name
   // (the function answers the Romanian one).
   if (address.kind === 'genre') await addGenreDetails(settings, head);
+  // MOODS-3: a mood page in English takes the mood's English name.
+  if (address.kind === 'mood' && head.language === 'en') {
+    head.name = (await fetchMoodEnglishName(settings, head.key)) ?? head.name;
+  }
   return head;
+}
+
+/**
+ * Reads a mood's English name from the public moods table (MOODS-3).
+ *
+ * @param settings - the Supabase address and public anon key
+ * @param slug - the mood's slug
+ * @returns the English name, or null when it can't be read (the Romanian name then stands)
+ * Errors: none; a failed read returns null.
+ */
+async function fetchMoodEnglishName(
+  settings: DatabaseSettings,
+  slug: string,
+): Promise<string | null> {
+  const query = `slug=eq.${encodeURIComponent(slug)}&select=name_en`;
+  const response = await fetch(`${settings.supabaseUrl}/rest/v1/moods?${query}`, {
+    headers: { apikey: settings.anonKey, Authorization: `Bearer ${settings.anonKey}` },
+  });
+  if (!response.ok) return null;
+  const rows = (await response.json()) as { name_en?: unknown }[];
+  const name = rows[0]?.name_en;
+  return typeof name === 'string' && name !== '' ? name : null;
 }
 
 /**
@@ -291,8 +332,10 @@ function listPageHeadFrom(row: ListHeadRow, address: ListPageAddress): ListPageH
  */
 export function listPageName(head: ListPageHead): string {
   if (head.kind === 'tag') return `#${head.name ?? head.key}`;
-  // SEO-FIX-6: a genre's name comes from the database, so a new genre needs no code change.
-  if (head.kind === 'genre') return head.name ?? head.key.replaceAll('_', ' ');
+  // SEO-FIX-6: a genre's name comes from the database, so a new genre needs no code change; a
+  // mood's too (MOODS-3).
+  if (head.kind === 'genre' || head.kind === 'mood')
+    return head.name ?? head.key.replaceAll('_', ' ');
   const names: Record<string, string> = listWordsIn(head.language).writing.categories;
   return names[head.key] ?? head.key.replaceAll('_', ' ');
 }
@@ -308,13 +351,15 @@ export function listPageName(head: ListPageHead): string {
  */
 export function listPageSearchName(head: ListPageHead): string {
   if (head.kind === 'tag') return listPageName(head);
+  // MOODS-3: "Sad: stories and poems", whatever form the stories take.
+  if (head.kind === 'mood') return moodSearchName(listPageName(head), head.language);
   return listSearchName(listPageName(head), head.form, head.language);
 }
 
 /**
- * The words people search with for the page (SEARCHWORDS-2): a genre with words of its own
- * ("romance novels, love stories…", "elegies, sad poems…") takes them, any other page its form's
- * words ("stories, short stories, novellas, novels and books").
+ * The words people search with for the page (SEARCHWORDS-2): a genre or a mood with words of its
+ * own ("romance novels, love stories…", "sad stories, sad poems…"; MOODS-3) takes them, any other
+ * page its form's words ("stories, short stories, novellas, novels and books").
  *
  * @param head - the list's head
  * @param words - the listPages words in the page's language
@@ -325,9 +370,10 @@ function formWordsOf(
   words: ReturnType<typeof listWordsIn>['searchPages']['listPages'],
 ): string {
   const genreWords: Record<string, string | undefined> = words.genreWords;
+  const moodWords: Record<string, string | undefined> = words.moodWords;
   const ownWords = head.kind === 'genre' ? genreWords[head.key] : undefined;
-  if (ownWords !== undefined) return ownWords;
-  return words.formWords[head.form];
+  const moodOwnWords = head.kind === 'mood' ? moodWords[head.key] : undefined;
+  return ownWords ?? moodOwnWords ?? words.formWords[head.form];
 }
 
 /**
@@ -422,13 +468,13 @@ export function visibleListWords(
  * @returns the path in no language ("/discover/g/romance"); appPagePathIn() puts the language in
  */
 export function listPagePath(head: ListPageHead): string {
-  const letters: Record<ListPageKind, string> = { category: 'c', tag: 't', genre: 'g' };
+  const letters: Record<ListPageKind, string> = { category: 'c', tag: 't', genre: 'g', mood: 'm' };
   const letter = letters[head.kind];
   return `/discover/${letter}/${encodeURIComponent(head.key)}`;
 }
 
 /**
- * Answers a request for a category, tag or genre page with the app's page and its head.
+ * Answers a request for a category, tag, genre or mood page with the app's page and its head.
  *
  * @param request - the incoming GET request
  * @param host - how to read index.html and the head

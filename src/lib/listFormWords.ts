@@ -76,3 +76,17 @@ export function listSearchName(name: string, form: ListPageForm, language: strin
   if (form === 'any' || name === '') return name;
   return `${name}: ${listPageWordsIn(language).formWordsShort[form]}`;
 }
+
+/**
+ * A mood page's name for search results (MOODS-3): "Sad: stories and poems", "Trist: povești și
+ * poezii", whatever form its stories take. The server's head (server/list-page-head.ts) and the
+ * screen's title (useListSearchName) both use it, so they always agree.
+ *
+ * @param name - the mood's name in the page's language ("Sad")
+ * @param language - the page's language
+ * @returns the name with the mood words, or the name alone while it is still unknown
+ */
+export function moodSearchName(name: string, language: string): string {
+  if (name === '') return name;
+  return `${name}: ${listPageWordsIn(language).moodFormShort}`;
+}

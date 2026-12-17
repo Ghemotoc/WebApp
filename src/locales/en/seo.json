@@ -14,10 +14,12 @@
     "contact": "Questions about accounts and data",
     "profile": "Stories, poems and reading lists",
     "classics": "Free public-domain books, complete",
-    "genre": "Read free online"
+    "genre": "Read free online",
+    "mood": "Read free online"
   },
   "titleExtrasShort": {
     "category": "Free online",
-    "genre": "Free online"
+    "genre": "Free online",
+    "mood": "Free online"
   }
 }

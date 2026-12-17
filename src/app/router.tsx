@@ -698,6 +698,8 @@ const appPageRoutes: RouteObject[] = [
         '/discover/t/:tag',
         // SEO-FIX-6: one genre's page, its own address for search engines.
         '/discover/g/:genreSlug',
+        // MOODS-3: one mood's page, its own address for search engines.
+        '/discover/m/:moodSlug',
       ].map((path): RouteObject => ({
         path,
         HydrateFallback: PageFallback,

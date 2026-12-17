@@ -3,6 +3,7 @@
     "category": "{{name}}: {{forms}} to read free online on {{productName}}, one chapter at a time, no download.",
     "tag": "Stories and poems tagged #{{name}}: read free online on {{productName}}, one chapter at a time.",
     "genre": "{{name}}: {{forms}} to read free online on {{productName}}, one chapter at a time, no download.",
+    "mood": "{{name}}: {{forms}}, to read free online on {{productName}}, one chapter at a time.",
     "newest": "Newest: {{titles}}.",
     "storiesHeading": "Newest",
     "formWords": {
@@ -69,6 +70,21 @@
       "ya_fantasy": "YA fantasy novels and stories",
       "ya_romance": "YA romance novels and teen love stories",
       "young_adult": "YA stories, young adult novels and teen fiction"
+    },
+    "moodFormShort": "stories and poems",
+    "moodWords": {
+      "feel_good": "feel-good stories, uplifting books and happy poems",
+      "sad": "sad stories, sad poems, books that make you cry and poems about loss",
+      "scary": "scary stories, horror stories, creepy short stories and ghost stories",
+      "raw": "raw, honest stories and poems about real life",
+      "twisty": "stories with plot twists, mysteries and thrillers you won’t see coming",
+      "dark": "dark stories, dark fantasy, dark romance and dark poems",
+      "hopeful": "hopeful stories, uplifting poems and books about new beginnings",
+      "cosy": "cosy stories, cosy mysteries, comfort reads and gentle books",
+      "funny": "funny stories, humorous short stories and funny poems",
+      "romantic": "romantic stories, love stories, romance novels and love poems",
+      "tense": "tense stories, thrillers and suspense you can’t put down",
+      "nostalgic": "nostalgic stories, poems about memories and coming-of-age books"
     }
   }
 }

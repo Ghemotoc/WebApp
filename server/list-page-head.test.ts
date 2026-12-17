@@ -311,3 +311,47 @@ describe('genre words (SEARCHWORDS-2)', () => {
     expect(listPageDescription(familySaga, 'Brand')).not.toContain('{{forms}}');
   });
 });
+
+describe('mood pages (MOODS-3)', () => {
+  /** A mood page in English with one listed story. */
+  const sad: ListPageHead = {
+    ...familySaga,
+    kind: 'mood',
+    key: 'sad',
+    name: 'Sad',
+    language: 'en',
+    form: 'any',
+    isListed: true,
+  };
+
+  it('reads a mood address in both languages and refuses a key that is no mood key', () => {
+    expect(parseListPageAddress('/discover/m/sad')).toEqual({
+      kind: 'mood',
+      key: 'sad',
+      language: 'en',
+    });
+    expect(parseListPageAddress('/ro/discover/m/feel_good')).toEqual({
+      kind: 'mood',
+      key: 'feel_good',
+      language: 'ro',
+    });
+    expect(parseListPageAddress('/discover/m/Sad!')).toBeNull();
+  });
+
+  it('names the page "Sad: stories and poems" and links it at /discover/m/sad', () => {
+    expect(listPageSearchName(sad)).toBe('Sad: stories and poems');
+    expect(listPageSearchName({ ...sad, name: 'Trist', language: 'ro' })).toBe(
+      'Trist: povești și poezii',
+    );
+    expect(listPagePath(sad)).toBe('/discover/m/sad');
+  });
+
+  it('describes the sad page with the words people search with: sad stories and sad poems', () => {
+    const description = listPageDescription(sad, 'Brand');
+    expect(description).toContain('sad stories, sad poems');
+    expect(description).toContain('read free online');
+    expect(listPageDescription({ ...sad, name: 'Trist', language: 'ro' }, 'Brand')).toContain(
+      'poezii triste',
+    );
+  });
+});
