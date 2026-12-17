@@ -507,6 +507,67 @@
 }
 
 /*
+ * An official national anthem's flag (ANTHEM-FLAGS-1; Robert's thread, 16 Dec 2026, board B24;
+ * DrawnCover's CoverFlag). The flag keeps its own shape (--flag-ratio, width / height, from
+ * src/lib/anthemFlags.ts) inside a box 40cqi wide and 26.7cqi tall (3:2), centred, its foot 15% of
+ * the height (22.5cqi) above the cover's foot. 2 px corners and a 1 px hairline just inside
+ * (--flag-edge: Revolver at 18% by day, white at 22% at night). data-flag-room="narrow" (a long
+ * title) shrinks the box to 28% wide. From 64 to 95 px the box is a third of the width, 7% from the
+ * foot; under 64 px the words are hidden and the flag sits alone in the middle.
+ */
+.cover-flag {
+  --flag-box-width: 40cqi;
+  --flag-box-height: 26.7cqi;
+  position: absolute;
+  left: 50%;
+  bottom: 22.5cqi;
+  z-index: 3;
+  translate: -50% 0;
+  width: min(var(--flag-box-width), calc(var(--flag-box-height) * var(--flag-ratio, 1.5)));
+  aspect-ratio: var(--flag-ratio, 1.5);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.cover-flag[data-flag-room='narrow'] {
+  --flag-box-width: 28cqi;
+  --flag-box-height: 18.7cqi;
+}
+.cover-flag[data-flag-room='none'] {
+  display: none;
+}
+.cover-flag img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover-flag::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--flag-edge);
+  pointer-events: none;
+}
+@container (max-width: 95px) {
+  .cover-flag,
+  .cover-flag[data-flag-room='narrow'] {
+    --flag-box-width: 33.3cqi;
+    --flag-box-height: 22.2cqi;
+    bottom: 10.5cqi;
+  }
+}
+
+/* The 24 px flag beside "Official national anthem of …" on the story page (AnthemLine,
+   ANTHEM-FLAGS-1): the flag's own shape, 2 px corners and the same hairline as on the cover. */
+.anthem-line-flag {
+  flex: none;
+  border-radius: 2px;
+  outline: 1px solid var(--flag-edge);
+  outline-offset: -1px;
+}
+
+/*
  * Hit areas for small text actions (the design books, item 10; WCAG 2.2, 2.5.8). An invisible box
  * of at least 44 by 32 px, centred on the link or button, takes the tap; nothing changes on screen.
  * Used on commenter names, the story's writer and tag links and the breadcrumb.
@@ -541,6 +602,19 @@
     clip-path: inset(50%);
     white-space: nowrap;
     outline: none;
+  }
+}
+/* Under 64 px an anthem's flag sits alone in the middle of the cover (ANTHEM-FLAGS-1, board B24). */
+@container (max-width: 63px) {
+  .cover-flag,
+  .cover-flag[data-flag-room='narrow'],
+  .cover-flag[data-flag-room='none'] {
+    display: block;
+    --flag-box-width: 60cqi;
+    --flag-box-height: 40cqi;
+    bottom: auto;
+    top: 50%;
+    translate: -50% -50%;
   }
 }
 

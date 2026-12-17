@@ -67,6 +67,10 @@ export function StoryFactChips({ story }: { story: StoryPageData }) {
   return (
     <ul aria-label={t('storyPage.factsLabel')} className="m-0 flex list-none flex-wrap gap-2 p-0">
       {isClassic && <li className={factClassName}>{t('storyPage.classicFact')}</li>}
+      {/* ANTHEM-FLAGS-1: an official national anthem says so (board B24). */}
+      {story.writer.classicAuthor?.anthemKind === 'national_official' && (
+        <li className={factClassName}>{t('storyPage.anthemFact')}</li>
+      )}
       <li>
         <Link
           to={listAddress(plainList('category', story.categorySlug))}
