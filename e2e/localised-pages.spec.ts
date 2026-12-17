@@ -126,6 +126,31 @@ test.describe('Website pages by language (LANG-1)', () => {
     expect(stored).toBeNull();
   });
 
+  test('a first-time visitor whose browser reads English stays on the English page (LANG-3)', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ locale: 'en-GB' });
+    const page = await context.newPage();
+    await page.goto('/help');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page).toHaveURL(/\/help$/);
+    await context.close();
+  });
+
+  test('a first-time visitor whose browser reads Romanian moves to the Romanian page (LANG-3)', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ locale: 'ro-RO' });
+    const page = await context.newPage();
+    await page.goto('/help');
+    await expect(page).toHaveURL(/\/ro\/help$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
+    // Following the browser is not a choice either: nothing is saved.
+    const stored = await page.evaluate((key) => localStorage.getItem(key), LANGUAGE_STORAGE_KEY);
+    expect(stored).toBeNull();
+    await context.close();
+  });
+
   test('a visitor who chose a language keeps it, and the address follows', async ({ browser }) => {
     const page = await openWithChoice(browser, '/help', 'ro');
     await expect(page).toHaveURL(/\/ro\/help$/);

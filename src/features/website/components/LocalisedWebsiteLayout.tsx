@@ -8,8 +8,11 @@
  *    language no market offers yet) shows the "page not found" page.
  * 2. Keeps the address and the interface in the same language. A signed-out visitor who has not
  *    chosen a language in this browser gets the interface in the address's language for this
- *    visit when that language is open (nothing is saved: a link is not a choice). That happens
- *    once, on arrival: picking a language from the menu afterwards moves the address instead. Anyone who has chosen a language, or is
+ *    visit when the address names one ("/ro/help") and it is open (nothing is saved: a link is
+ *    not a choice). That happens once, on arrival: picking a language from the menu afterwards
+ *    moves the address instead. At a plain address the browser's language wins (LANG-3; it
+ *    chose the interface language when the app started), so a visitor reading in Romanian moves
+ *    to "/ro/help"; one reading in English stays. Anyone who has chosen a language, or is
  *    signed in (the account's language), keeps it: the address moves to their language when the
  *    market offers it, so the language menu changes the address too. When the market doesn't
  *    offer their language the page stays as addressed.
@@ -29,6 +32,7 @@ import { hasDeviceLanguage } from '@/lib/language-preference';
 import {
   isKnownPlace,
   pathAtPlace,
+  plainAddressLanguage,
   pathWithoutPlace,
   pageLanguageOf,
   type WebsiteMarket,
@@ -77,17 +81,21 @@ function languageStepAt(
     notes.adoptingAt = null;
     return 'stay';
   }
-  // Step 2: a signed-out visitor with no language chosen, arriving: the interface takes the
-  // address's language, when the language menu offers it (a closed language has no interface
-  // text to show yet). This happens on arrival only, and the menu saves a choice before it
-  // switches the screen, so a choice made while the page arrives is never switched back.
-  if (isArrival && visitor.hasNoChoice && visitor.openLanguages.includes(place.language)) {
+  // A plain address names no language of its own: it is the English page, and the default.
+  const namesLanguage = place.language !== plainAddressLanguage;
+  // Step 2: a signed-out visitor with no language chosen, arriving at an address that names its
+  // language: the interface takes it, when the language menu offers it (a closed language has no
+  // interface text to show yet). This happens on arrival only, and the menu saves a choice before
+  // it switches the screen, so a choice made while the page arrives is never switched back.
+  const isOpen = visitor.openLanguages.includes(place.language);
+  if (isArrival && visitor.hasNoChoice && namesLanguage && isOpen) {
     notes.adoptingAt = placeKey;
     return 'adopt';
   }
-  // Step 3: a visitor with no language chosen stays on the address they opened (a language the
-  // menu doesn't offer yet still shows its page, in English where it has no words of its own).
-  if (visitor.hasNoChoice) return 'stay';
+  // Step 3: a visitor with no language chosen stays on an address that names its language (a
+  // language the menu doesn't offer yet still shows its page, in English where it has no words of
+  // its own). At a plain address their browser's language wins (LANG-3): step 4 moves them.
+  if (visitor.hasNoChoice && namesLanguage) return 'stay';
   // Step 4: while that switch is under way the address stays; otherwise it follows the interface.
   return notes.adoptingAt === placeKey ? 'stay' : 'move';
 }

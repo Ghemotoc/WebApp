@@ -18,7 +18,7 @@ import { installGlobalErrorHandlers } from '@/features/errors/lib/installGlobalE
 import { createI18n, syncDocumentLanguage, type SupportedLanguage } from '@/lib/i18n';
 import { loadInterfaceLanguage } from '@/lib/i18n-loading';
 import { installInterfaceTextOverrides } from '@/lib/interface-text-overrides';
-import { readDeviceLanguage } from '@/lib/language-preference';
+import { startingLanguageOf } from '@/lib/language-preference';
 import '@/styles/index.css';
 
 // Step 1: find the empty <div id="root"> in index.html that React draws into.
@@ -63,19 +63,20 @@ function startApp(startingLanguage: SupportedLanguage): void {
   );
 }
 
-// Step 3: start in the language this browser last chose (Romanian on a first visit, whatever the
-// browser's own language; S1-E1-04). Romanian is bundled, so it starts at once, with no await:
-// a top-level await here held up the whole first screen, even when nothing had to download
-// (e2e/reader-performance.spec.ts went from about 1.6 to 2.5 seconds). English downloads first
-// when this browser last chose it (the reader speed fix, 21 Nov 2026), so the first screen is
-// never half one language; if that download fails, the app starts in Romanian rather than show
-// nothing, and the language menu can try again.
-const deviceLanguage = readDeviceLanguage();
-if (deviceLanguage === 'ro') {
+// Step 3: start in the visitor's language (LANG-3; src/lib/language-preference.ts): the choice saved
+// in this browser, else the language the address names ("/ro/help"), else the browser's own
+// language when it is English or Romanian, else English. Romanian is bundled, so it starts at once,
+// with no await: a top-level await here held up the whole first screen, even when nothing had to
+// download (e2e/reader-performance.spec.ts went from about 1.6 to 2.5 seconds). English downloads
+// first (the reader speed fix, 21 Nov 2026), so the first screen is never half one language; if
+// that download fails, the app starts in Romanian rather than show nothing, and the language menu
+// can try again.
+const firstLanguage = startingLanguageOf(window.location.pathname, navigator.languages);
+if (firstLanguage === 'ro') {
   startApp('ro');
 } else {
-  loadInterfaceLanguage(deviceLanguage).then(
-    () => startApp(deviceLanguage),
+  loadInterfaceLanguage(firstLanguage).then(
+    () => startApp(firstLanguage),
     (error: unknown) => {
       console.error('The English text could not load, so the app starts in Romanian.', error);
       startApp('ro');

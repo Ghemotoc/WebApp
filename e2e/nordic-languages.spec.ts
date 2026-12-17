@@ -1,13 +1,14 @@
 /**
- * The Nordic interface languages and the first-visit language by country, in a real browser
- * (bundle MARKETS-2, part a; story S1-E11-31).
+ * The Nordic interface languages and the first-visit language from the browser's own language,
+ * in a real browser (bundle MARKETS-2, part a; story S1-E11-31; by browser language since LANG-3,
+ * Robert, 17 Dec 2026, which replaced the language from the visitor's country).
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
  * - a closed language shows in no menu: the footer offers English and Română only;
- * - a first-time visitor from Sweden reads in English while Swedish is closed, one from Moldova in
- *   Romanian, and a choice made in this browser wins over the country (checked on the page's
- *   lang: the home page's own words come from the website content, per market, not the interface);
+ * - a first-time visitor whose browser prefers Swedish reads in English while Swedish is closed,
+ *   one whose browser prefers Romanian in Romanian, and a choice made in this browser wins over
+ *   the browser (checked on the page's lang);
  * - once staff open Swedish, the footer offers Svenska, and picking it keeps every text readable:
  *   keys not translated yet read in English, never as raw keys;
  * - axe finds nothing serious, and nothing scrolls sideways at 390, 768 and 1440 px.
@@ -15,7 +16,7 @@
  * one at a time, playwright.config.ts, so no other spec sees it open).
  */
 import AxeBuilder from '@axe-core/playwright';
-import { type Page } from '@playwright/test';
+import { type Browser, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
 
 import { LANGUAGE_STORAGE_KEY, screenWidths } from './support/accessibility';
@@ -35,14 +36,23 @@ async function footerLanguageChoices(page: Page) {
 }
 
 /**
- * Opens the home page as a first-time visitor from a country.
+ * Opens the home page as a first-time visitor whose browser prefers one language.
  *
- * @param page - the browser page
- * @param country - the connection's country, faked by the local server (never on Cloudflare)
+ * @param browser - the test's browser
+ * @param locale - the browser's language, such as "sv-SE"
+ * @param setUp - anything to do on the page before it opens (a saved choice)
+ * @returns the open page
  */
-async function visitFrom(page: Page, country: string) {
-  await page.setExtraHTTPHeaders({ 'X-Fake-Country': country });
+async function visitWithBrowserLanguage(
+  browser: Browser,
+  locale: string,
+  setUp?: (page: Page) => Promise<unknown>,
+): Promise<Page> {
+  const context = await browser.newContext({ locale });
+  const page = await context.newPage();
+  if (setUp !== undefined) await setUp(page);
   await page.goto('/');
+  return page;
 }
 
 test.describe('Nordic languages (MARKETS-2a)', () => {
@@ -56,29 +66,32 @@ test.describe('Nordic languages (MARKETS-2a)', () => {
     await expect(options).toHaveText(['English', 'Română']);
   });
 
-  test('a first-time visitor from Sweden reads in English while Swedish is closed', async ({
-    page,
+  test('a first-time visitor whose browser prefers Swedish reads in English while it is closed', async ({
+    browser,
   }) => {
-    await visitFrom(page, 'SE');
+    const page = await visitWithBrowserLanguage(browser, 'sv-SE');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 
-  test('a first-time visitor from Moldova reads in Romanian', async ({ page }) => {
-    await visitFrom(page, 'MD');
+  test('a first-time visitor whose browser prefers Romanian reads in Romanian', async ({
+    browser,
+  }) => {
+    const page = await visitWithBrowserLanguage(browser, 'ro-MD');
     await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
   });
 
-  test('a language chosen in this browser wins over the country', async ({ page }) => {
-    await page.addInitScript((key) => localStorage.setItem(key, 'ro'), LANGUAGE_STORAGE_KEY);
-    await visitFrom(page, 'GB');
+  test('a language chosen in this browser wins over the browser language', async ({ browser }) => {
+    const page = await visitWithBrowserLanguage(browser, 'en-GB', (newPage) =>
+      newPage.addInitScript((key) => localStorage.setItem(key, 'ro'), LANGUAGE_STORAGE_KEY),
+    );
     await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
   });
 
-  test('once Swedish is open, a Swedish visitor gets it, with English for what is not translated', async ({
-    page,
+  test('once Swedish is open, a Swedish browser gets it, with English for what is not translated', async ({
+    browser,
   }) => {
     runSql(`update public.languages set status = 'open' where code = 'sv';`);
-    await visitFrom(page, 'SE');
+    const page = await visitWithBrowserLanguage(browser, 'sv-SE');
 
     // The page says it is Swedish, and the footer offers Svenska as the choice made.
     await expect(page.locator('html')).toHaveAttribute('lang', 'sv');

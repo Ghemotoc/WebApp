@@ -5,6 +5,7 @@
  * sees the page in English; arriving at "/ro/discover", in Romanian. That way the page a search
  * engine renders says the same as the first HTML the server sent (server/app-page-head.ts and
  * server/list-page-head.ts).
+ * At a plain address a visitor whose browser reads Romanian moves to the Romanian page (LANG-3).
  * This happens only on the page the visit starts on (opened from a search result or a link): a
  * visitor who reached Discover through the site's own links keeps the language they were reading
  * in. A member, or a visitor who picked a language from the menu, keeps their own language
@@ -12,49 +13,68 @@
  * for a Romanian reader.
  *
  * Who calls it: src/app/router.tsx, as a layout route around the app pages and their "/ro" copies.
- * What it calls: useSession, useOpenInterfaceLanguagesState, hasDeviceLanguage and i18next.
+ * What it calls: useSession, useOpenInterfaceLanguagesState, hasDeviceLanguage, lib/arrivalStep.ts
+ * (the decision) and i18next.
  */
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Outlet, useLocation } from 'react-router';
+import { Outlet, useLocation, useNavigate } from 'react-router';
 
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useOpenInterfaceLanguagesState } from '@/features/language/hooks/useOpenInterfaceLanguages';
-import { isAppPageLanguage } from '@/lib/appPageLanguages';
 import { hasDeviceLanguage } from '@/lib/language-preference';
 import { pageLanguageOf } from '@/lib/websitePlace';
 
+import { arrivalStep } from '../lib/arrivalStep';
+
 /**
- * Switches the interface to the address's language once, on arrival, for a visitor with no
- * language of their own.
+ * On the page the visit started on, keeps a visitor with no language of their own and the
+ * address in the same language: an address that names its language ("/ro/discover") gives the
+ * interface that language; at a plain address the browser's language, which chose the interface
+ * when the app started (LANG-3), moves the address ("/discover" → "/ro/discover").
  *
- * @param language - the address's language ("en" or "ro")
+ * @param pathname - the address
  * @param isFirstPage - true when this is the page the visit started on
  */
-function useAddressLanguageOnArrival(language: string, isFirstPage: boolean): void {
+function useAddressLanguageOnArrival(pathname: string, isFirstPage: boolean): void {
   const { i18n } = useTranslation();
+  const navigate = useNavigate();
+  const { search, hash } = useLocation();
   const { userId, isKnown: isSessionKnown } = useSession();
   const { languages: openLanguages, isKnown: areLanguagesKnown } = useOpenInterfaceLanguagesState();
-  // The language last arrived at: the switch happens once per arrival, never again after the
-  // visitor picks another language from the menu while on the page.
-  const arrivedIn = useRef<string | null>(null);
+  // The address last arrived at: the step happens once per arrival, never again after the visitor
+  // picks another language from the menu while on the page.
+  const arrivedAt = useRef<string | null>(null);
   useEffect(() => {
     // Step 1: wait until we know who is visiting and which languages the menu offers.
     if (!isSessionKnown || !areLanguagesKnown) return;
     // Step 2: only a new arrival on the page the visit started on counts.
-    if (!isFirstPage || arrivedIn.current === language) return;
-    arrivedIn.current = language;
-    // Step 3: only a signed-out visitor with no language chosen, and only to a language the
-    // menu offers and app pages exist in.
-    const hasNoChoice = userId === null && !hasDeviceLanguage();
-    if (!hasNoChoice || !isAppPageLanguage(language) || !openLanguages.includes(language)) return;
-    if (i18n.resolvedLanguage === language) return;
-    void i18n.changeLanguage(language);
-  }, [language, isFirstPage, isSessionKnown, areLanguagesKnown, userId, openLanguages, i18n]);
+    if (!isFirstPage || arrivedAt.current === pathname) return;
+    arrivedAt.current = pathname;
+    // Step 3: only a signed-out visitor with no language chosen.
+    if (userId !== null || hasDeviceLanguage()) return;
+    const step = arrivalStep(pageLanguageOf(pathname), i18n.resolvedLanguage ?? '', openLanguages);
+    // Step 4: the interface takes the address's language, or the address the interface's.
+    if (step.kind === 'adopt') void i18n.changeLanguage(step.language);
+    if (step.kind === 'move') {
+      void navigate(`/${step.language}${pathname}${search}${hash}`, { replace: true });
+    }
+  }, [
+    pathname,
+    search,
+    hash,
+    isFirstPage,
+    isSessionKnown,
+    areLanguagesKnown,
+    userId,
+    openLanguages,
+    i18n,
+    navigate,
+  ]);
 }
 
 /**
- * The layout: sets the language on arrival, then shows the page itself.
+ * The layout: keeps the language and the address in step on arrival, then shows the page itself.
  *
  * @returns the child route
  */
@@ -62,6 +82,6 @@ export function AppPageLanguageLayout() {
   const { pathname, key } = useLocation();
   // React Router gives the location the visit opened on the key "default"; every in-app
   // navigation gets a new one.
-  useAddressLanguageOnArrival(pageLanguageOf(pathname), key === 'default');
+  useAddressLanguageOnArrival(pathname, key === 'default');
   return <Outlet />;
 }
