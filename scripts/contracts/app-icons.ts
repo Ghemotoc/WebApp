@@ -1,0 +1,305 @@
+/**
+ * Turns the website's line icons into the apps' icons (APPS-2c, ADR 0017; CLAUDE.md rule 16: the
+ * apps draw the same line icons, generated from the same SVG drawings).
+ *
+ * Who runs it: scripts/contracts/app-theme.ts, which `npm run apps:theme` and
+ * `npm run apps:theme:check` (CI, job "checks") call, so the apps never drift from the website.
+ * What it reads: the `drawings` of src/components/icons/NavIcon.tsx and ActionIcon.tsx (24 px
+ * grid, 1.8 px round strokes; a `<g fill="currentColor" stroke="none">` group is filled dots).
+ * What it gives back: the Kotlin file `GhemotocIcons.kt` (one ImageVector per icon, drawn in the
+ * colour Compose's Icon tints it with) and the iPhone tab bar's vector image sets
+ * (`ghemotoc.<name>.imageset`, template rendering, so iOS colours them like system symbols).
+ * StaffMenuIcon is never read: staff stay on the website (Robert, 1 Dec 2026).
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+/** The icon files the apps share, in order: on a name clash the first file wins (the nav set). */
+export const iconSources: readonly string[] = [
+  'src/components/icons/NavIcon.tsx',
+  'src/components/icons/ActionIcon.tsx',
+];
+
+/** App names for website icons, where the apps use another word (the Profile tab is a person). */
+export const iconAliases: Readonly<Record<string, string>> = { profile: 'person' };
+
+/** The icons the iPhone's SwiftUI tab bar draws itself, written as image sets (board X38). */
+export const iosTabIcons: readonly string[] = ['home', 'library', 'write', 'profile', 'search'];
+
+/** Where the iPhone shell's asset catalogue lives. */
+export const iosAssetCatalog = 'apps/kotlin/iosApp/iosApp/Assets.xcassets';
+
+/** Where the generated Kotlin icons go. */
+export const kotlinIconsFile =
+  'apps/kotlin/shared/ui/src/commonMain/kotlin/tech/ghemotoc/ui/theme/GhemotocIcons.kt';
+
+/** One shape of an icon as SVG path data: a line (stroked) or a dot (filled). */
+export type IconShape = { pathData: string; filled: boolean };
+
+/**
+ * Reads one attribute of an SVG element written in JSX.
+ *
+ * @param element the element's source, such as `<circle cx="9" cy="6" r="1.3" />`.
+ * @param name the attribute's name.
+ * @returns its number value, or 0 when it is missing.
+ */
+function numberAttribute(element: string, name: string): number {
+  const match = new RegExp(`\\s${name}="([^"]*)"`).exec(element);
+  return match ? Number(match[1]) : 0;
+}
+
+/**
+ * Turns a circle into path data: two half-circle arcs.
+ *
+ * @returns path data for the circle.
+ */
+export function circlePath(centreX: number, centreY: number, radius: number): string {
+  const diameter = radius * 2;
+  return `M${centreX - radius} ${centreY}a${radius} ${radius} 0 1 0 ${diameter} 0a${radius} ${radius} 0 1 0 ${-diameter} 0z`;
+}
+
+/**
+ * Turns a rectangle with optional round corners into path data.
+ *
+ * @param element the `<rect … />` source.
+ * @returns path data for the rectangle.
+ */
+export function rectanglePath(element: string): string {
+  const x = numberAttribute(element, 'x');
+  const y = numberAttribute(element, 'y');
+  const width = numberAttribute(element, 'width');
+  const height = numberAttribute(element, 'height');
+  const corner = numberAttribute(element, 'rx');
+  if (corner === 0) return `M${x} ${y}h${width}v${height}h${-width}z`;
+  // Straight sides shortened by the corner, each corner a quarter arc.
+  const arc = (dx: number, dy: number) => `a${corner} ${corner} 0 0 1 ${dx} ${dy}`;
+  return [
+    `M${x + corner} ${y}h${width - 2 * corner}`,
+    arc(corner, corner),
+    `v${height - 2 * corner}`,
+    arc(-corner, corner),
+    `h${-(width - 2 * corner)}`,
+    arc(-corner, -corner),
+    `v${-(height - 2 * corner)}`,
+    arc(corner, -corner),
+    'z',
+  ].join('');
+}
+
+/**
+ * Turns one SVG element into path data.
+ *
+ * @param element the element's source.
+ * @returns path data, or undefined for an element that draws nothing (a group's tags).
+ * @throws Error for a kind of element the generator doesn't know yet.
+ */
+export function elementPath(element: string): string | undefined {
+  const kind = /^<(\w+)/.exec(element)?.[1] ?? '';
+  if (kind === 'path') return /\sd="([^"]*)"/.exec(element)?.[1];
+  if (kind === 'circle') {
+    return circlePath(
+      numberAttribute(element, 'cx'),
+      numberAttribute(element, 'cy'),
+      numberAttribute(element, 'r'),
+    );
+  }
+  if (kind === 'rect') return rectanglePath(element);
+  if (kind === 'g') return undefined;
+  throw new Error(
+    `The icon generator can't draw <${kind}> yet: add it to scripts/contracts/app-icons.ts.`,
+  );
+}
+
+/**
+ * Reads the shapes of one icon's drawing.
+ *
+ * @param drawing the JSX between `name: (` and the next icon.
+ * @returns the shapes in drawing order.
+ */
+export function drawingShapes(drawing: string): IconShape[] {
+  const shapes: IconShape[] = [];
+  let filled = false;
+  // Step 1: walk the tags in order; a `<g fill="currentColor">` group fills what is inside it.
+  for (const tag of drawing.match(/<\/?\w+[^>]*>/g) ?? []) {
+    if (tag.startsWith('<g')) filled = /fill="currentColor"/.test(tag);
+    if (tag === '</g>') filled = false;
+    if (tag.startsWith('</')) continue;
+    // Step 2: every drawing element becomes path data.
+    const pathData = elementPath(tag);
+    if (pathData) shapes.push({ pathData, filled });
+  }
+  return shapes;
+}
+
+/**
+ * Reads every icon of one icon file.
+ *
+ * @param source the TSX file's text.
+ * @returns each icon's name and shapes, in file order.
+ */
+export function iconsOfFile(source: string): Map<string, IconShape[]> {
+  const start = source.indexOf('const drawings = {');
+  const end = source.indexOf('} as const;', start);
+  const body = source.slice(start, end);
+  const icons = new Map<string, IconShape[]>();
+  // Each icon starts on a line `  name: ` at two spaces; its drawing runs to the next one.
+  const parts = body.split(/^ {2}(?=\w+: )/m).slice(1);
+  for (const part of parts) {
+    const name = /^(\w+): /.exec(part)?.[1] ?? '';
+    const drawing = part.replace(/^\s*\/\/.*$/gm, '');
+    icons.set(name, drawingShapes(drawing));
+  }
+  return icons;
+}
+
+/**
+ * Reads every app icon from the icon files, with the aliases added.
+ *
+ * @param root the repository root.
+ * @returns icon names, sorted, and their shapes.
+ */
+export function readAppIcons(root: string): Map<string, IconShape[]> {
+  const icons = new Map<string, IconShape[]>();
+  for (const file of iconSources) {
+    for (const [name, shapes] of iconsOfFile(readFileSync(join(root, file), 'utf8'))) {
+      if (!icons.has(name)) icons.set(name, shapes);
+    }
+  }
+  for (const [alias, original] of Object.entries(iconAliases)) {
+    const shapes = icons.get(original);
+    if (!shapes)
+      throw new Error(`The icon alias ${alias} points at ${original}, which no icon file draws.`);
+    icons.set(alias, shapes);
+  }
+  return new Map([...icons].sort(([first], [second]) => first.localeCompare(second)));
+}
+
+/**
+ * Makes a Kotlin property name from an icon name: openBook becomes OpenBook.
+ *
+ * @returns the name with a capital first letter.
+ */
+export function kotlinIconName(name: string): string {
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
+/** The start of GhemotocIcons.kt: imports and the helper that builds one icon. */
+const kotlinIconsHeader: readonly string[] = [
+  "// Generated by scripts/contracts/app-icons.ts from src/components/icons (APPS-2c). Don't edit:",
+  "// change the website's icon and run npm run apps:theme.",
+  'package tech.ghemotoc.ui.theme',
+  '',
+  'import androidx.compose.ui.graphics.Color',
+  'import androidx.compose.ui.graphics.SolidColor',
+  'import androidx.compose.ui.graphics.StrokeCap',
+  'import androidx.compose.ui.graphics.StrokeJoin',
+  'import androidx.compose.ui.graphics.vector.ImageVector',
+  'import androidx.compose.ui.graphics.vector.addPathNodes',
+  'import androidx.compose.ui.unit.dp',
+  '',
+  '/** One shape of an icon: a 1.8 px round line, or a filled dot. */',
+  'private sealed class IconShape(val pathData: String)',
+  'private class Line(pathData: String) : IconShape(pathData)',
+  'private class Dot(pathData: String) : IconShape(pathData)',
+  '',
+  '/**',
+  ' * Builds one 24 dp line icon. It draws in black; Icon() tints it with the content colour, so',
+  " * every icon follows the text colour by day and at night, like the website's currentColor.",
+  ' */',
+  'private fun lineIcon(name: String, shapes: List<IconShape>): ImageVector {',
+  '    val builder = ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f)',
+  '    for (shape in shapes) {',
+  '        val ink = SolidColor(Color.Black)',
+  '        if (shape is Dot) {',
+  '            builder.addPath(addPathNodes(shape.pathData), fill = ink)',
+  '        } else {',
+  '            builder.addPath(',
+  '                addPathNodes(shape.pathData),',
+  '                stroke = ink,',
+  '                strokeLineWidth = 1.8f,',
+  '                strokeLineCap = StrokeCap.Round,',
+  '                strokeLineJoin = StrokeJoin.Round,',
+  '            )',
+  '        }',
+  '    }',
+  '    return builder.build()',
+  '}',
+  '',
+];
+
+/**
+ * Writes the Kotlin icons file.
+ *
+ * @param icons the icons from readAppIcons.
+ * @returns the file's contents.
+ */
+export function kotlinIconsSource(icons: Map<string, IconShape[]>): string {
+  const properties = [...icons].map(([name, shapes]) => {
+    const shapeLines = shapes.map(
+      (shape) => `            ${shape.filled ? 'Dot' : 'Line'}("${shape.pathData}"),`,
+    );
+    return [
+      `    val ${kotlinIconName(name)}: ImageVector by lazy {`,
+      `        lineIcon("${name}", listOf(`,
+      ...shapeLines,
+      '        ))',
+      '    }',
+    ].join('\n');
+  });
+  return [
+    ...kotlinIconsHeader,
+    "/** The website's line icons for the apps: Icon(GhemotocIcons.Home, contentDescription = …). */",
+    'object GhemotocIcons {',
+    properties.join('\n\n'),
+    '}',
+    '',
+  ].join('\n');
+}
+
+/**
+ * Writes one icon as an SVG file for Xcode's asset catalogue.
+ *
+ * @param shapes the icon's shapes.
+ * @returns the SVG text.
+ */
+export function svgSource(shapes: IconShape[]): string {
+  const paths = shapes.map((shape) =>
+    shape.filled
+      ? `  <path d="${shape.pathData}" fill="#000000" stroke="none"/>`
+      : `  <path d="${shape.pathData}"/>`,
+  );
+  return [
+    '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">',
+    ...paths,
+    '</svg>',
+    '',
+  ].join('\n');
+}
+
+/**
+ * Works out every generated icon file: the Kotlin icons and the iPhone tab image sets.
+ *
+ * @param root the repository root.
+ * @returns a map from path (relative to the root) to contents.
+ * @throws Error when a tab icon is missing.
+ */
+export function buildIconFiles(root: string): Map<string, string> {
+  const icons = readAppIcons(root);
+  const files = new Map<string, string>([[kotlinIconsFile, kotlinIconsSource(icons)]]);
+  for (const name of iosTabIcons) {
+    const shapes = icons.get(name);
+    if (!shapes) throw new Error(`The iPhone tab icon ${name} is in no icon file.`);
+    const folder = `${iosAssetCatalog}/ghemotoc.${name}.imageset`;
+    const contents = {
+      images: [{ filename: `${name}.svg`, idiom: 'universal' }],
+      info: { author: 'xcode', version: 1 },
+      properties: {
+        'preserves-vector-representation': true,
+        'template-rendering-intent': 'template',
+      },
+    };
+    files.set(`${folder}/Contents.json`, `${JSON.stringify(contents, null, 2)}\n`);
+    files.set(`${folder}/${name}.svg`, svgSource(shapes));
+  }
+  return files;
+}
