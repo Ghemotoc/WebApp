@@ -40,4 +40,9 @@ android {
 dependencies {
     implementation(project(":shared:ui"))
     implementation(libs.androidx.activity.compose)
+    // The Material 3 bottom bar and the back stack with predictive back (APPS-ANDROID-1).
+    implementation(libs.compose.material3)
+    implementation(libs.navigation.compose)
+    // Plain JVM tests of the frame's rules (which tab a route belongs to, what a tab tap does).
+    testImplementation(kotlin("test"))
 }

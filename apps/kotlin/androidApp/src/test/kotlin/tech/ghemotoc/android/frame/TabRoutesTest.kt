@@ -1,0 +1,61 @@
+/*
+ * Tests for the Android frame's routing rules (APPS-ANDROID-1).
+ * Run with `./gradlew :androidApp:testDebugUnitTest`; CI runs it in apps.yml.
+ */
+package tech.ghemotoc.android.frame
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import tech.ghemotoc.ui.navigation.TopLevelDestination
+
+class TabRoutesTest {
+    @Test
+    fun aTabsFirstScreenBelongsToThatTab() {
+        TopLevelDestination.entries.forEach { destination ->
+            assertEquals(destination, tabForScreen(destination.rootRoute))
+        }
+    }
+
+    @Test
+    fun aDeeperScreenBelongsToTheTabNamedBeforeTheSlash() {
+        assertEquals(TopLevelDestination.Library, tabForScreen("library/shelf"))
+    }
+
+    @Test
+    fun searchBelongsToNoTabAndHidesTheBottomBar() {
+        assertNull(tabForScreen(SEARCH_ROUTE))
+        assertFalse(showsBottomBar(SEARCH_ROUTE))
+    }
+
+    @Test
+    fun theBottomBarShowsOnEveryTabScreen() {
+        TopLevelDestination.entries.forEach { destination ->
+            assertTrue(showsBottomBar(destination.rootRoute))
+        }
+    }
+
+    @Test
+    fun noScreenYetMeansNoTabAndNoBar() {
+        assertNull(tabForScreen(null))
+        assertFalse(showsBottomBar(null))
+    }
+
+    @Test
+    fun tappingTheOpenTabGoesBackToItsFirstScreen() {
+        assertEquals(TabTap.BackToTabRoot, tabTapFor(TopLevelDestination.Write, TopLevelDestination.Write))
+    }
+
+    @Test
+    fun tappingAnotherTabSwitchesTabs() {
+        assertEquals(TabTap.SwitchTab, tabTapFor(TopLevelDestination.Profile, TopLevelDestination.Home))
+        assertEquals(TabTap.SwitchTab, tabTapFor(TopLevelDestination.Home, null))
+    }
+
+    @Test
+    fun theAppOpensOnHome() {
+        assertEquals(TopLevelDestination.Home, TopLevelDestination.start)
+    }
+}
