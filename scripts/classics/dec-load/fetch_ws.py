@@ -108,7 +108,10 @@ def quick_batch(host, batch, out_dir):
         present.append((page, author, final[page], info["revisions"][0]["revid"]))
     for start in range(0, len(present), 10):
         chunk = present[start:start + 10]
-        got = wsapi_eu.parse_batch(host, [title for _, _, title, _ in chunk])
+        try:
+            got = wsapi_eu.parse_batch(host, [title for _, _, title, _ in chunk])
+        except RuntimeError:
+            got = {}  # the ten together were too much to render: each goes the slow way
         for page, author, title, revid in chunk:
             html = got.get(title)
             # Relative links ([[/Part]]) in a batch resolve against the placeholder title and come

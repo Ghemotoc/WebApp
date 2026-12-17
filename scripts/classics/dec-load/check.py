@@ -30,7 +30,14 @@ from check_word_for_word import words as base_words, source_text  # noqa: E402
 def words(text):
     """check_word_for_word's words, with underscores (the catalogue's italic marks) as spaces."""
     # Apostrophes go too: "Swinburne's" and a source read as "swinburne s" then join below.
-    return [word.replace("'", "") for word in base_words(text.replace("_", " ").replace("’", "'"))]
+    # A superscript ordinal ("1<sup>o</sup>", "4<sup>e</sup>") comes out as "1o" from the builder and as
+    # "1 o" from the source reader, whose word list leaves bare numbers out: both become "o".
+    out = []
+    for word in base_words(text.replace("_", " ").replace("’", "'")):
+        word = word.replace("'", "")
+        ordinal = re.fullmatch(r"(\d+)(o|e|er|re|me|a|os|as|st|nd|rd|th)", word)
+        out.append(ordinal.group(2) if ordinal else word)
+    return out
 from fetch_ws import page_key  # noqa: E402
 import pg_text  # noqa: E402
 

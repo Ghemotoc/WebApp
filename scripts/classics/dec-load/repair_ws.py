@@ -98,7 +98,10 @@ def repair(host, title):
 def main(work_dir):
     fixed = failed = 0
     for path in sorted(glob.glob(os.path.join(work_dir, "raw", "ws", "*.json"))):
-        text = open(path, encoding="utf-8").read()
+        try:
+            text = open(path, encoding="utf-8").read()
+        except FileNotFoundError:
+            continue  # moved by the refetch while this ran
         if WARNING not in text:
             continue
         record = json.loads(text)

@@ -35,6 +35,13 @@ def api(host, params):
                 wait = min(300, int(error.headers.get("retry-after") or 5) + 10 * attempt)
                 print(f"  {error.code}, waiting {wait}s", file=sys.stderr, flush=True); time.sleep(wait); continue
             raise
+        except json.JSONDecodeError as error:
+            # Not JSON: usually a server error page for a render too large or too slow. Retrying the
+            # same call for hours never helps (16 Dec 2026), so give up after three tries.
+            print(f"  error {error}", file=sys.stderr, flush=True)
+            bad_json = locals().get("bad_json", 0) + 1
+            if bad_json >= 3: raise RuntimeError("the API did not answer with JSON three times")
+            time.sleep(10 * bad_json)
         except Exception as error:
             print(f"  error {error}", file=sys.stderr, flush=True); time.sleep(10 * (attempt + 1))
     raise RuntimeError("gave up")
