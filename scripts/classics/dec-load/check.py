@@ -50,6 +50,14 @@ def page_words(work_dir, host, page, language):
     for html in [record.get("html", "")] + [sub["html"] for sub in record.get("subpages", [])]:
         if not html:
             continue
+        # Licence banners and editors' notice boxes are the site's, not the text: the builder leaves
+        # them out, so the source side drops them too (carols and hymns, 17 Dec 2026).
+        from bs4 import BeautifulSoup
+        if "ambox" in html or "licenseContainer" in html:
+            soup = BeautifulSoup(html, "html.parser")
+            for box in soup.select(".licenseContainer, table.ambox, table.metadata, .mbox-text"):
+                box.decompose()
+            html = str(soup)
         with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as handle:
             handle.write(html)
         try:

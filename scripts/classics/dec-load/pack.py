@@ -162,7 +162,7 @@ def main(work_dir, pack):
                  if not f.startswith(("editor heading", "catalogue wording"))
                  and not (verdict == "cut" and "source words left out" in f)
                  and not (verdict == "cut" and re.match(r"[123] words? not in the source", f))
-                 and not any(f.startswith(a) for a in accepted(verified.get(work["id"])))]
+                 and not any((f.startswith(a) or a in f) for a in accepted(verified.get(work["id"])))]
         if alarms:
             waiting.append([work["id"], group, work["title"], work["author"], "read-through: " + "; ".join(alarms)])
             continue
@@ -189,6 +189,12 @@ def main(work_dir, pack):
             blurb = blurb[:300].rsplit(". ", 1)[0].rstrip(".") + "."
         out.update(kind=kind, category=CATEGORY_OF_KIND.get(kind, "fiction"), rating=rating, blurb=blurb,
                    chapters=chapters)
+        # The language the text is in, where the meta writer found it differs from the row's
+        # (Braj and Hindi pads printed in Gujarati script, 17 Dec 2026): the code names the language, not the script.
+        language = (details.get("language") or "").strip().lower()
+        language = {"hin": "hi", "guj": "gu", "eng": "en"}.get(language, language)
+        if re.fullmatch(r"[a-z]{2,3}", language):
+            out["language"] = language
         # The meta writer's check of the author's name and death year (only certain corrections).
         check = details.get("author_check")
         if isinstance(check, dict):
