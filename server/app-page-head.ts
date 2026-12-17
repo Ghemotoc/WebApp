@@ -16,9 +16,8 @@
  * carry no language of their own and the words are the Romanian ones, as the app shows them to a
  * visitor (and to Google's crawler) who hasn't picked a language. Staff overrides of interface text
  * (S1-E11-18) aren't read: the app lays them over these words as soon as it starts.
- * Who calls it: functions/discover/index.ts, functions/forums/[[path]].ts and functions/contact.ts
- * on Cloudflare Pages,
- * and server/pages-functions-plugin.ts locally.
+ * Who calls it: functions/discover/index.ts, functions/forums/[[path]].ts, functions/contact.ts and
+ * functions/classics.ts on Cloudflare Pages, and server/pages-functions-plugin.ts locally.
  * What it calls: nothing outside the page; it reuses the tag writers in server/website-head.ts and
  * server/link-preview.ts. It needs no database, so it can't fail on one.
  * Never logged: the request or the visitor (CLAUDE.md rule 12).
@@ -37,14 +36,15 @@ import {
   type WebsiteHead,
 } from './website-head.ts';
 
-/** The app pages this file writes a head for (contact since SEO-FIX-5). */
-export type AppPage = 'discover' | 'forums' | 'contact';
+/** The app pages this file writes a head for (contact since SEO-FIX-5, classics since H1-1). */
+export type AppPage = 'discover' | 'forums' | 'contact' | 'classics';
 
 /** Each page's own address: the canonical link always points here, never at a copy with a query. */
 const appPagePaths: Record<AppPage, string> = {
   discover: '/discover',
   forums: '/forums',
   contact: '/contact',
+  classics: '/classics',
 };
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
@@ -66,6 +66,7 @@ export function parseAppPageAddress(pathname: string): AppPage | null {
   if (trimmed === appPagePaths.discover) return 'discover';
   if (trimmed === appPagePaths.forums) return 'forums';
   if (trimmed === appPagePaths.contact) return 'contact';
+  if (trimmed === appPagePaths.classics) return 'classics';
   return null;
 }
 
@@ -120,6 +121,13 @@ function appPageWords(page: AppPage): {
   if (page === 'forums') {
     const { title, intro } = romanianForums;
     return { title, heading: title, intro, more: [] };
+  }
+  // H1-1: the classics page had no first HTML at all, so crawlers saw no title words and no
+  // <h1>. Its heading here is the one ClassicsHero shows without the count, which only the live
+  // page knows ("Cărți gratuite și complete"), and its lead line.
+  if (page === 'classics') {
+    const words = romanianDiscovery.classicsPage;
+    return { title: words.kicker, heading: words.titleNoCount, intro: words.lead, more: [] };
   }
   // SEO-FIX-5: the contact page's name, its two-line heading as one and
   // its two notes (reporting and how long a reply takes), as ContactPage shows them.

@@ -9,6 +9,7 @@ import {
   parseSharedAddress,
   previewColour,
   previewText,
+  storyHeadingHtml,
   type LinkPreview,
   type SharedLinkHost,
 } from './link-preview';
@@ -255,10 +256,24 @@ describe('the page a shared link serves', () => {
     });
   });
 
+  it('gives a listed story page its title as the one h1 before the app starts (H1-1)', async () => {
+    const { html } = await open('/s/statia-meteo', storyPage);
+    expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
+    expect(html).toContain('<h1 lang="ro">Stația meteo</h1>');
+  });
+
+  it('adds no h1 to a chapter, a passage or a story that already has one (H1-1)', () => {
+    expect(storyHeadingHtml({ ...storyPage, isChapter: true }, '')).toBe('');
+    expect(storyHeadingHtml({ ...storyPage, passage: 'Bunica.' }, '')).toBe('');
+    expect(storyHeadingHtml({ ...storyPage, isListed: false }, '')).toBe('');
+    expect(storyHeadingHtml(storyPage, '<section><h1>Contents</h1></section>')).toBe('');
+    expect(storyHeadingHtml({ ...storyPage, title: '<b>' }, '')).toContain('&lt;b&gt;');
+  });
+
   it('shows the statement as real text before the app starts, never hidden (CALM-9s)', async () => {
     const { html } = await open('/s/statia-meteo', storyPage);
     expect(html).toContain(
-      '<div id="root"><footer lang="ro"><p>Citește gratuit <cite>Stația meteo</cite>, o poveste din genul mister de <a href="/u/adult_writer">Lia Scrie</a>, pe Brand.</p><p>Bunica notează vremea.</p><p>Brand este un site gratuit pentru a scrie și a citi povești, poezii, piese de teatru și non-ficțiune.</p></footer></div>',
+      '<div id="root"><main><h1 lang="ro">Stația meteo</h1></main><footer lang="ro"><p>Citește gratuit <cite>Stația meteo</cite>, o poveste din genul mister de <a href="/u/adult_writer">Lia Scrie</a>, pe Brand.</p><p>Bunica notează vremea.</p><p>Brand este un site gratuit pentru a scrie și a citi povești, poezii, piese de teatru și non-ficțiune.</p></footer></div>',
     );
   });
 
