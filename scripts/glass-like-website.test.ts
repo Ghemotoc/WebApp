@@ -6,8 +6,9 @@
  * It reads the two style files as text and checks the rules a later change could quietly drop:
  * the main look's raspberry main button #CA064B with white words and its pressed #9C0239, a hover
  * and press colour in every look, the quiet button white with the control edge, nothing blurred
- * anywhere (the nav bars lost their frosting in the new look), the coloured bands flat, and the
- * staff area kept flat. Colour contrast itself is tested in token-contrast.test.ts.
+ * but the mature-content gate's backdrop (MATURE-1; the nav bars lost their frosting in the new
+ * look), the coloured bands flat, and the staff area kept flat. Colour contrast itself is tested
+ * in token-contrast.test.ts.
  * Who runs it: Vitest (npm test). What it reads: src/styles/tokens.css, src/styles/index.css and
  * every component file under src/ (for a blur of its own).
  */
@@ -108,12 +109,19 @@ describe('the main website glass on this app (GLASS-2)', () => {
     expect(tokensCss).toContain('--nav-bar-bg: linear-gradient(#f6f1fb, #f6f1fb);');
   });
 
-  it('blurs nothing at all: the nav bars lost their frosting in the new look', () => {
+  it('blurs nothing but the mature-content gate: the nav bars lost their frosting', () => {
     // Every blur in the style sheet is none or the nav blur, and the nav blur is none.
     const blurs = [...indexCss.matchAll(/(?<!-)backdrop-filter:\s*([^;]+);/g)].map(
       (match) => match[1],
     );
-    expect(blurs.filter((value) => value !== 'none' && value !== 'var(--nav-blur)')).toEqual([]);
+    // One exception: the mature-content gate frosts the page behind its box (MATURE-1, boards
+    // B23 and B23b, approved by Robert, 16 Dec 2026, 18:15 UTC), and only that backdrop.
+    const gateBackdrop = blockAfter(indexCss, '.tmc-mature-gate::backdrop {');
+    expect(gateBackdrop).toContain('backdrop-filter: blur(18px);');
+    const gateBlurs = indexCss.match(/(?<!-)backdrop-filter: blur\(18px\);/g) ?? [];
+    expect(gateBlurs).toHaveLength(1);
+    const otherBlurs = blurs.filter((value) => value !== 'none' && value !== 'var(--nav-blur)');
+    expect(otherBlurs).toEqual(['blur(18px)']);
     const dayBlock = blockAfter(tokensCss, "[data-theme='light'] {");
     expect(dayBlock).toContain('--lg-blur: none;');
     expect(dayBlock).toContain('--nav-blur: none;');

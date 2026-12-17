@@ -62,6 +62,11 @@ const AppOnlyNotice = lazy(async () => {
 });
 
 /** "For mature readers": a visitor on an 18+ story, before their answer (CALM-9m); rare. */
+// MATURE-1: the gate before an Adult work flagged as mature content (boards B23 and B23b).
+const MatureGate = lazy(async () => {
+  const module = await import('./MatureGate');
+  return { default: module.MatureGate };
+});
 const AdultQuestionNotice = lazy(async () => {
   const module = await import('./AdultQuestionNotice');
   return { default: module.AdultQuestionNotice };
@@ -91,6 +96,20 @@ function ChapterShown(props: {
     return (
       <Suspense fallback={null}>
         <AppOnlyNotice chapter={props.chapter} />
+      </Suspense>
+    );
+  }
+  // MATURE-1: a mature work's chapter waits behind the gate; get_chapter() sent no text.
+  if (props.chapter.matureGate !== null) {
+    return (
+      <Suspense fallback={null}>
+        <title>{props.chapter.story.title}</title>
+        <MatureGate
+          gate={props.chapter.matureGate}
+          title={props.chapter.story.title}
+          author={props.chapter.story.writer.displayName}
+          contentNote=""
+        />
       </Suspense>
     );
   }
@@ -126,6 +145,7 @@ function ChapterShown(props: {
 function showsText(chapter: ReaderChapter | null): boolean {
   if (chapter === null || chapter.body === null) return false;
   if (chapter.missingTranslation !== null || chapter.appOnly) return false;
+  if (chapter.matureGate !== null) return false;
   return !chapter.needsAdultAnswer && !chapter.isTeaser;
 }
 

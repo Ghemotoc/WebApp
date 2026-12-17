@@ -174,7 +174,13 @@ test.describe('private messages (S1-E9-01)', () => {
     await teacher.getByRole('button', { name: 'Send' }).click();
     await expect(teacher.getByText(/is waiting in blocker’s requests/)).toBeVisible();
     const blocker = await openAs(browser, 'blocker', '/inbox?show=requests&chat=teacher');
+    // Wait for the delete to reach the database before leaving the page: going to the list while
+    // answer_message_request() is still on its way showed the request again (a race on main).
+    const deleted = blocker.waitForResponse(
+      (response) => response.url().includes('/rpc/answer_message_request') && response.ok(),
+    );
     await blocker.getByRole('button', { name: 'Delete request' }).click();
+    await deleted;
     await expect(blocker.getByText('teacher isn’t taking messages right now.')).toHaveCount(0);
     await blocker.goto('/inbox?show=requests');
     await expect(blocker.getByText('No requests waiting.')).toBeVisible();

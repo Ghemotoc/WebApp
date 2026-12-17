@@ -1868,6 +1868,11 @@ Someone pastes `/s/<story>/<chapter>` into WhatsApp. Two things read it:
        show it" keeps the answer in this browser (src/lib/visitorAdult.ts), every request then
        carries X-Visitor-Adult: yes, visitor_said_adult() reads it and the teaser comes as usual
      → nothing (a 16+ story)? → useStoryPreview → get_link_preview() → NoPreviewNotice
+   StoryPage and ChapterReaderPage → mature_gate (MATURE-1) set? → MatureGate, a modal <dialog>
+       over the frosted page: 'answer' → confirm_mature_content() for a member, or
+       src/lib/visitorMature.ts (X-Visitor-Mature: yes, read by visitor_said_mature()) for a
+       visitor; 'age_check' → StartAgeCheckButton (Didit); 'log_in' → Log in or Join free.
+       mature_gate_for() decides; get_chapter() sends no text while it is set
 ```
 
 An 18+ story's page opens for visitors (visitor_may_open_rating() in
@@ -1876,7 +1881,8 @@ signed-in member's own age still decides (rating_allows()).
 
 Tests: `142-teaser.test.sql`, `395-story-footer-seo.test.sql`, `396-mature-visitor-confirm.test.sql`,
 `server/link-preview.test.ts`, `src/lib/story-statement.test.ts`, `src/lib/visitorAdult.test.ts`,
-`e2e/teaser.spec.ts`.
+`e2e/teaser.spec.ts`, `537-mature1-mature-content-gate.test.sql`,
+`src/features/reading/components/MatureGate.test.tsx`.
 
 ## A writer's profile, blocks and follows (S1-E5-05, S1-E6-05)
 

@@ -7270,6 +7270,7 @@ export type Database = {
           locale: string;
           look: string;
           marketing_email_opt_in: boolean;
+          mature_content_ok_at: string | null;
           message_emails_on: boolean | null;
           message_quiet_from: string | null;
           message_quiet_hours_on: boolean | null;
@@ -7366,6 +7367,7 @@ export type Database = {
           locale?: string;
           look?: string;
           marketing_email_opt_in?: boolean;
+          mature_content_ok_at?: string | null;
           message_emails_on?: boolean | null;
           message_quiet_from?: string | null;
           message_quiet_hours_on?: boolean | null;
@@ -7433,6 +7435,7 @@ export type Database = {
           locale?: string;
           look?: string;
           marketing_email_opt_in?: boolean;
+          mature_content_ok_at?: string | null;
           message_emails_on?: boolean | null;
           message_quiet_from?: string | null;
           message_quiet_hours_on?: boolean | null;
@@ -10045,6 +10048,7 @@ export type Database = {
           is_parody: boolean;
           language_code: string;
           last_chapter_published_at: string | null;
+          mature_content: boolean;
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -10066,6 +10070,7 @@ export type Database = {
           comment_pause_json: Json | null;
           edition_is_original: boolean | null;
           edition_is_readable: boolean | null;
+          mature_gate_for: string | null;
           running_comment_pause: string | null;
           story_as_shown: {
             ai_disclosure: Database['public']['Enums']['ai_disclosure'];
@@ -10104,6 +10109,7 @@ export type Database = {
             is_parody: boolean;
             language_code: string;
             last_chapter_published_at: string | null;
+            mature_content: boolean;
             picture_sharing_enabled: boolean;
             play_cast: NonNullable<Json>;
             quote_cards_enabled: boolean;
@@ -10130,6 +10136,7 @@ export type Database = {
           | 'comment_pause_json'
           | 'edition_is_original'
           | 'edition_is_readable'
+          | 'mature_gate_for'
           | 'running_comment_pause'
           | 'story_as_shown'
           | 'story_edition_json'
@@ -10171,6 +10178,7 @@ export type Database = {
           is_parody?: boolean;
           language_code: string;
           last_chapter_published_at?: string | null;
+          mature_content?: boolean;
           picture_sharing_enabled?: boolean;
           play_cast?: NonNullable<Json>;
           quote_cards_enabled?: boolean;
@@ -10223,6 +10231,7 @@ export type Database = {
           is_parody?: boolean;
           language_code?: string;
           last_chapter_published_at?: string | null;
+          mature_content?: boolean;
           picture_sharing_enabled?: boolean;
           play_cast?: NonNullable<Json>;
           quote_cards_enabled?: boolean;
@@ -14277,6 +14286,7 @@ export type Database = {
           is_parody: boolean;
           language_code: string;
           last_chapter_published_at: string | null;
+          mature_content: boolean;
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -15049,6 +15059,7 @@ export type Database = {
           locale: string;
           look: string;
           marketing_email_opt_in: boolean;
+          mature_content_ok_at: string | null;
           message_emails_on: boolean | null;
           message_quiet_from: string | null;
           message_quiet_hours_on: boolean | null;
@@ -15994,6 +16005,7 @@ export type Database = {
       compute_story_country_scores: { Args: Record<PropertyKey, never>; Returns: number };
       compute_story_pairs: { Args: Record<PropertyKey, never>; Returns: number };
       compute_story_scores: { Args: Record<PropertyKey, never>; Returns: number };
+      confirm_mature_content: { Args: Record<PropertyKey, never>; Returns: undefined };
       confirm_reminder_claim: { Args: { batch_size?: number; worker_key: string }; Returns: Json };
       confirm_reminder_is_due: { Args: { profile_id: string }; Returns: boolean };
       confirm_reminder_mark_sent: {
@@ -17494,6 +17506,7 @@ export type Database = {
           is_parody: boolean;
           language_code: string;
           last_chapter_published_at: string | null;
+          mature_content: boolean;
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -17686,6 +17699,16 @@ export type Database = {
         Args: { given_birth_year: number; given_name: string };
         Returns: string;
       };
+      mature_check_needed_here: { Args: Record<PropertyKey, never>; Returns: boolean };
+      mature_gate_for: {
+        Args: {
+          story: Omit<
+            Database['public']['Tables']['stories']['Row'],
+            Database['public']['Tables']['stories']['ComputedFields']
+          >;
+        };
+        Returns: string;
+      };
       may_change_own_avatar: { Args: Record<PropertyKey, never>; Returns: boolean };
       may_feature_writer: { Args: { person_id: string }; Returns: boolean };
       may_keep_writing: { Args: { other_id: string; writer_id: string }; Returns: boolean };
@@ -17801,6 +17824,7 @@ export type Database = {
           locale: string;
           look: string;
           marketing_email_opt_in: boolean;
+          mature_content_ok_at: string | null;
           message_emails_on: boolean | null;
           message_quiet_from: string | null;
           message_quiet_hours_on: boolean | null;
@@ -18740,6 +18764,7 @@ export type Database = {
           locale: string;
           look: string;
           marketing_email_opt_in: boolean;
+          mature_content_ok_at: string | null;
           message_emails_on: boolean | null;
           message_quiet_from: string | null;
           message_quiet_hours_on: boolean | null;
@@ -19110,6 +19135,7 @@ export type Database = {
           is_parody: boolean;
           language_code: string;
           last_chapter_published_at: string | null;
+          mature_content: boolean;
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -19171,6 +19197,7 @@ export type Database = {
           is_parody: boolean;
           language_code: string;
           last_chapter_published_at: string | null;
+          mature_content: boolean;
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -20998,6 +21025,7 @@ export type Database = {
           is_parody: boolean;
           language_code: string;
           last_chapter_published_at: string | null;
+          mature_content: boolean;
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -21561,6 +21589,7 @@ export type Database = {
         Returns: boolean;
       };
       visitor_said_adult: { Args: Record<PropertyKey, never>; Returns: boolean };
+      visitor_said_mature: { Args: Record<PropertyKey, never>; Returns: boolean };
       vote_forum_post: { Args: { post_id: string; vote: string }; Returns: string };
       wait_minutes_until_free: { Args: { oldest_in_window: string }; Returns: number };
       waitlist_alert_worker_claim: {
