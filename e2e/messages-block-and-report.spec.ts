@@ -109,7 +109,7 @@ test.describe('block and report inside messages (S1-E9-02)', () => {
     await page.getByRole('button', { name: 'Block Lia Scrie' }).click();
     const dialog = page.getByRole('dialog', { name: 'Block Lia Scrie?' });
     await expect(dialog).toContainText('Neither of you can message, mention or follow the other.');
-    await expect(dialog).toContainText('Lia Scrie won’t be told.');
+    await expect(dialog).toContainText('Lia Scrie isn’t told.');
     // Step 2: "Don't block" changes nothing; the second time it blocks.
     await dialog.getByRole('button', { name: 'Don’t block' }).click();
     await expect(dialog).toBeHidden();
