@@ -9,6 +9,7 @@ import {
   listPageDescription,
   listPageName,
   listPagePath,
+  listPageSearchName,
   parseListPageAddress,
   type ListPageHead,
 } from './list-page-head';
@@ -23,6 +24,7 @@ const poetry: ListPageHead = {
   key: 'poetry',
   name: null,
   language: 'ro',
+  form: 'poetry',
   storyCount: 2,
   line: null,
   isListed: true,
@@ -38,6 +40,7 @@ const thinTag: ListPageHead = {
   key: 'set in Romania',
   name: 'set in Romania',
   language: 'ro',
+  form: 'any',
   storyCount: 2,
   line: null,
   isListed: false,
@@ -50,6 +53,7 @@ const familySaga: ListPageHead = {
   key: 'family_saga',
   name: 'Saga de familie',
   language: 'ro',
+  form: 'fiction',
   storyCount: 6,
   line: null,
   isListed: true,
@@ -123,7 +127,10 @@ describe('the words', () => {
 
   it('adds the newest titles to the sentence while it stays within 155 characters', () => {
     const description = listPageDescription(poetry, 'Brand');
-    expect(description).toContain('Poezie de citit gratuit pe Brand');
+    // SEARCHWORDS-1: every word people search poetry with.
+    expect(description).toContain(
+      'Poezie: poezii, versuri, poezie și volume de poezie de citit gratuit pe Brand',
+    );
     expect(description).toContain('Ploi de mai, Luceafărul <1>');
     expect(description.length).toBeLessThanOrEqual(155);
   });
@@ -146,7 +153,7 @@ describe('handleListPage', () => {
       hostWith(poetry),
     );
     const html = await response.text();
-    expect(titleOf(html)).toBe('Poezie · De citit gratuit, capitol cu capitol · Brand');
+    expect(titleOf(html)).toBe('Poezie: poezii și versuri · De citit gratuit · Brand');
     expect(html).toContain(
       '<link rel="canonical" href="https://example.test/ro/discover/c/poetry">',
     );
@@ -198,7 +205,7 @@ describe('genre pages (SEO-FIX-6)', () => {
     expect(listPageName(familySaga)).toBe('Saga de familie');
     expect(listPageName({ ...familySaga, name: null })).toBe('family saga');
     expect(listPageDescription(familySaga, 'Brand')).toContain(
-      'Saga de familie: povești de citit gratuit pe Brand',
+      'Saga de familie: povești, proză scurtă, nuvele, romane și cărți de citit gratuit pe Brand',
     );
     expect(listPagePath(familySaga)).toBe('/discover/g/family_saga');
   });
@@ -210,7 +217,7 @@ describe('genre pages (SEO-FIX-6)', () => {
     );
     const html = await response.text();
     const title = titleOf(html);
-    expect(title.startsWith('Saga de familie · ')).toBe(true);
+    expect(title.startsWith('Saga de familie: povești și romane · ')).toBe(true);
     expect(title.length).toBeGreaterThanOrEqual(50);
     expect(title.length).toBeLessThanOrEqual(60);
     expect(html).toContain(
@@ -245,6 +252,33 @@ describe('list pages by language (LANG-2)', () => {
     expect(html).toContain(
       '<link rel="alternate" hreflang="x-default" href="https://example.test/discover/c/poetry">',
     );
-    expect(listPageDescription(english, 'Brand')).toContain('Poetry to read free online on Brand');
+    expect(listPageDescription(english, 'Brand')).toContain(
+      'Poetry: poems, verse, poetry and poetry collections to read free online on Brand',
+    );
+    expect(titleOf(html)).toBe('Poetry: poems and verse · Read free online · Brand');
+  });
+});
+
+describe('form words (SEARCHWORDS-1)', () => {
+  it('names a fiction genre with every prose word, whatever length its stories reach', () => {
+    const romance: ListPageHead = { ...familySaga, name: 'Romance', language: 'en' };
+    expect(listPageSearchName(romance)).toBe('Romance: stories and novels');
+    expect(listPageDescription(romance, 'Brand')).toContain(
+      'Romance: stories, short stories, novellas, novels and books to read free online',
+    );
+  });
+
+  it('names a play and a non-fiction page with their own words', () => {
+    expect(
+      listPageSearchName({ ...familySaga, name: 'Comedy', form: 'drama', language: 'en' }),
+    ).toBe('Comedy: plays and scripts');
+    expect(
+      listPageSearchName({ ...familySaga, name: 'Memoir', form: 'nonfiction', language: 'en' }),
+    ).toBe('Memoir: essays and memoirs');
+  });
+
+  it('leaves a tag page and a genre of unknown form with the name alone', () => {
+    expect(listPageSearchName(thinTag)).toBe('#set in Romania');
+    expect(listPageSearchName({ ...familySaga, form: 'any' })).toBe('Saga de familie');
   });
 });

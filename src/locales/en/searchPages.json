@@ -1,9 +1,23 @@
 {
   "listPages": {
-    "category": "{{name}} to read free online on {{productName}}, one chapter at a time, no download.",
+    "category": "{{name}}: {{forms}} to read free online on {{productName}}, one chapter at a time, no download.",
     "tag": "Stories and poems tagged #{{name}}: read free online on {{productName}}, one chapter at a time.",
-    "genre": "{{name}}: read free online on {{productName}}, one chapter at a time, no download.",
+    "genre": "{{name}}: {{forms}} to read free online on {{productName}}, one chapter at a time, no download.",
     "newest": "Newest: {{titles}}.",
-    "storiesHeading": "Newest"
+    "storiesHeading": "Newest",
+    "formWords": {
+      "fiction": "stories, short stories, novellas, novels and books",
+      "poetry": "poems, verse, poetry and poetry collections",
+      "drama": "plays, scripts, screenplays and monologues",
+      "nonfiction": "essays, memoirs, personal essays, true stories, articles and journals",
+      "any": "stories and poems"
+    },
+    "formWordsShort": {
+      "fiction": "stories and novels",
+      "poetry": "poems and verse",
+      "drama": "plays and scripts",
+      "nonfiction": "essays and memoirs",
+      "any": "stories and poems"
+    }
   }
 }

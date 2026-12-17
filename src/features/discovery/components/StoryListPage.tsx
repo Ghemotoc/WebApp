@@ -36,6 +36,7 @@ import { useSearchTitle } from '@/lib/useSearchTitle';
 import { everyLanguage, type ListRequest, type SortOrder } from '../api/storyLists';
 import { useWithPopularIn } from '../hooks/usePopularIn';
 import { useGenreTitle, useListChange } from '../hooks/useGenrePage';
+import { useListSearchName } from '../hooks/useListSearchName';
 import { useListTitle } from '../hooks/useListTitle';
 import { useStoryList } from '../hooks/useStoryList';
 import { listDefaultSort, listFromParams, requestFromAddress } from '../lib/listAddresses';
@@ -366,9 +367,11 @@ function KnownListPage({
   const request = withCountry ?? { ...addressRequest, sortOrder };
   const list = useStoryList(request, withCountry !== null);
   const heading = useGenreTitle(useListTitle(request, list.stories), pinnedGenre);
-  // SEO-FIX-5: a category or tag page's title gets words for its kind, 50 to 60 characters
-  // ("Poezie · De citit gratuit, capitol cu capitol · SiteName"), as the server writes it.
-  const searchTitle = useSearchTitle(heading.title, searchTitleKindOf(kind, pinnedGenre));
+  // SEO-FIX-5: a category or tag page's title gets words for its kind, 50 to 60 characters, as
+  // the server writes it; SEARCHWORDS-1 adds the form's words ("Poezie: poezii și versuri ·
+  // De citit gratuit · SiteName").
+  const searchName = useListSearchName(heading.title, kind, listKey, pinnedGenre);
+  const searchTitle = useSearchTitle(searchName, searchTitleKindOf(kind, pinnedGenre));
   // Step 2: a filter change rewrites the address in place (no new history entry per click),
   // or opens another genre's page (SEO-FIX-6).
   const changeRequest = useListChange(sortOrder, pinnedGenre);

@@ -48,7 +48,9 @@ export function fitSearchTitle(
   let title = main;
   for (const extra of extras) {
     const words = extra.trim();
-    if (words === '' || title.includes(words)) continue;
+    // A part already in the title, whatever its capitals, is not repeated: the short form of a
+    // kind's words ("Gratuit") sits inside its full form ("De citit gratuit").
+    if (words === '' || title.toLowerCase().includes(words.toLowerCase())) continue;
     const longer = `${title}${SEPARATOR}${words}`;
     if (longer.length + brandRoom <= searchTitleLength.longest) title = longer;
   }

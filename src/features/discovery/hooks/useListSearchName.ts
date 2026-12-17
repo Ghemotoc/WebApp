@@ -1,0 +1,54 @@
+/**
+ * The name a category or genre list page shows in search results and the browser tab, with its
+ * form's search words ("Romance: stories and novels"; SEARCHWORDS-1), the same as the server's
+ * first HTML (server/list-page-head.ts), so the title doesn't change once the app runs.
+ *
+ * Who calls it: StoryListPage, for its <title>.
+ * What it calls: src/lib/listFormWords.ts and useGenres (each genre's group).
+ */
+import { useGenres } from '@/features/writing/hooks/useGenres';
+import { categoryForm, genreForm, listSearchName, type ListPageForm } from '@/lib/listFormWords';
+
+import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
+
+/**
+ * Picks the list page's form.
+ *
+ * @param kind - the list's kind
+ * @param listKey - its category slug, tag or username
+ * @param genreGroup - the pinned genre's group, or null on any other list
+ * @param isGenrePage - true on a genre's own page
+ * @returns the form, or "any" for every other list
+ */
+function listForm(
+  kind: string,
+  listKey: string | null,
+  genreGroup: string | null,
+  isGenrePage: boolean,
+): ListPageForm {
+  if (isGenrePage) return genreForm(genreGroup);
+  if (kind === 'category' && listKey !== null) return categoryForm(listKey);
+  return 'any';
+}
+
+/**
+ * The list page's name for search results.
+ *
+ * @param name - the page's name as the screen shows it
+ * @param kind - the list's kind
+ * @param listKey - its category slug, tag or username
+ * @param pinnedGenre - the genre the path fixes, or null
+ * @returns the name with its form words, or the name alone
+ */
+export function useListSearchName(
+  name: string,
+  kind: string,
+  listKey: string | null,
+  pinnedGenre: string | null,
+): string {
+  const { i18n } = useDiscoveryTranslation();
+  const { genres } = useGenres();
+  const genre = genres.find((known) => known.slug === pinnedGenre);
+  const form = listForm(kind, listKey, genre?.groupKey ?? null, pinnedGenre !== null);
+  return listSearchName(name, form, i18n.language);
+}

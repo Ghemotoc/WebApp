@@ -40,6 +40,14 @@ import romanianSearchPages from '../src/locales/ro/searchPages.json';
 import romanianWriting from '../src/locales/ro/writing.json';
 import { searchTitleExtras } from '../src/lib/searchTitleWords.ts';
 import {
+  categoryForm,
+  genreForm,
+  listSearchName,
+  type ListPageForm,
+} from '../src/lib/listFormWords.ts';
+
+export type { ListPageForm };
+import {
   escapeHtml,
   injectIntoHead,
   injectIntoRoot,
@@ -87,6 +95,12 @@ export interface ListPageHead {
   name: string | null;
   /** The page's language (LANG-2). */
   language: AppPageLanguage;
+  /**
+   * The form the page's stories take, for the words people search with ("Romance: stories and
+   * novels", SEARCHWORDS-1): from the category, or the genre's group; "any" for a tag or when
+   * unknown.
+   */
+  form: ListPageForm;
   /** How many stories on it search engines may list. */
   storyCount: number;
   /** Staff's line under the title, or null. */
@@ -185,34 +199,47 @@ export async function fetchListPageHead(
   const row = (await response.json()) as ListHeadRow | null;
   if (row === null || typeof row.key !== 'string' || row.key === '') return null;
   const head = listPageHeadFrom(row, address);
-  // Step 3: an English genre page takes the genre's English name (the function answers the
-  // Romanian one).
-  if (address.kind === 'genre' && address.language === 'en') {
-    head.name = (await fetchEnglishGenreName(settings, head.key)) ?? head.name;
-  }
+  // Step 3: a genre page takes its group's form words and, in English, the genre's English name
+  // (the function answers the Romanian one).
+  if (address.kind === 'genre') await addGenreDetails(settings, head);
   return head;
 }
 
 /**
- * Reads a genre's English name from the public genres table.
+ * Gives a genre page its group's form and, in English, the genre's English name.
+ *
+ * @param settings - the Supabase address and public anon key
+ * @param head - the genre page's head, changed in place
+ */
+async function addGenreDetails(settings: DatabaseSettings, head: ListPageHead): Promise<void> {
+  const genre = await fetchGenreDetails(settings, head.key);
+  head.form = genreForm(genre?.groupKey ?? null);
+  if (head.language === 'en') head.name = genre?.nameEnglish ?? head.name;
+}
+
+/**
+ * Reads a genre's English name and group from the public genres table.
  *
  * @param settings - the Supabase address and public anon key
  * @param slug - the genre's slug
- * @returns the name, or null when the genre can't be read (the Romanian name then stands)
+ * @returns the name and group, or null when the genre can't be read (the Romanian name and the
+ *   general form words then stand)
  * Errors: none; a failed read returns null.
  */
-async function fetchEnglishGenreName(
+async function fetchGenreDetails(
   settings: DatabaseSettings,
   slug: string,
-): Promise<string | null> {
-  const query = `slug=eq.${encodeURIComponent(slug)}&select=name_en`;
+): Promise<{ nameEnglish: string | null; groupKey: string | null } | null> {
+  const query = `slug=eq.${encodeURIComponent(slug)}&select=name_en,group_key`;
   const response = await fetch(`${settings.supabaseUrl}/rest/v1/genres?${query}`, {
     headers: { apikey: settings.anonKey, Authorization: `Bearer ${settings.anonKey}` },
   });
   if (!response.ok) return null;
-  const rows = (await response.json()) as { name_en?: unknown }[];
-  const name = rows[0]?.name_en;
-  return typeof name === 'string' && name !== '' ? name : null;
+  const rows = (await response.json()) as { name_en?: unknown; group_key?: unknown }[];
+  const row = rows[0];
+  if (row === undefined) return null;
+  const textOrNull = (value: unknown) => (typeof value === 'string' && value !== '' ? value : null);
+  return { nameEnglish: textOrNull(row.name_en), groupKey: textOrNull(row.group_key) };
 }
 
 /**
@@ -246,6 +273,8 @@ function listPageHeadFrom(row: ListHeadRow, address: ListPageAddress): ListPageH
     key: row.key ?? '',
     name: typeof row.name === 'string' ? row.name : null,
     language,
+    // A category names its form; a genre's comes from its group (fetchListPageHead); a tag mixes.
+    form: kind === 'category' ? categoryForm(row.key ?? '') : 'any',
     storyCount: typeof row.story_count === 'number' ? row.story_count : 0,
     line: typeof row.line === 'string' && row.line.trim() !== '' ? row.line.trim() : null,
     isListed: row.is_listed === true,
@@ -269,6 +298,20 @@ export function listPageName(head: ListPageHead): string {
 }
 
 /**
+ * The page's name for search results: a category or genre adds its form's short search words
+ * ("Romance: stories and novels", "Poezie: poezii și versuri"; SEARCHWORDS-1), so a search for
+ * "romance novels" or "sad poems" finds the words on the page. The visible heading stays the
+ * name alone, as the screen shows it.
+ *
+ * @param head - the list's head
+ * @returns the name for the title and share title
+ */
+export function listPageSearchName(head: ListPageHead): string {
+  if (head.kind === 'tag') return listPageName(head);
+  return listSearchName(listPageName(head), head.form, head.language);
+}
+
+/**
  * The description: staff's line when there is one, otherwise the template sentence, with as many
  * of the newest titles as fit in about 155 characters.
  *
@@ -282,8 +325,11 @@ export function listPageDescription(head: ListPageHead, siteName: string): strin
   const words = listWordsIn(head.language).searchPages.listPages;
   const name = head.kind === 'tag' ? (head.name ?? head.key) : listPageName(head);
   // SEO-FIX-6: genres take their own sentence ("Fantasy: povești de citit gratuit…").
+  // SEARCHWORDS-1: every word people search with for the page's form ("stories, novellas and
+  // novels"), whatever length its stories reach (Robert, 17 Dec 2026: no word count rule).
   const sentence = words[head.kind]
     .replaceAll('{{name}}', name)
+    .replaceAll('{{forms}}', words.formWords[head.form])
     .replaceAll('{{productName}}', siteName);
   // Step 2: the newest titles, one at a time while the whole still fits.
   let titles: string[] = [];
@@ -307,9 +353,10 @@ export function listPageDescription(head: ListPageHead, siteName: string): strin
 export function listWebsiteHead(head: ListPageHead, siteName: string): WebsiteHead {
   const name = listPageName(head);
   const description = listPageDescription(head, siteName);
+  const searchName = listPageSearchName(head);
   return {
-    title: name,
-    tabTitle: name,
+    title: searchName,
+    tabTitle: searchName,
     description,
     language: head.language,
     // A thin page (too few listed stories) says noindex; people can still open it.
