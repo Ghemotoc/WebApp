@@ -236,7 +236,7 @@
     <string name="common__pictures__failed__unreachable">Nu am putut încărca imaginea. Încearcă din nou.</string>
     <string name="common__pictures__failed__animated">Imaginea din semnătură nu se poate mișca. Alege una statică.</string>
     <string name="common__pictures__coverLabel">Încarcă o imagine</string>
-    <string name="common__pictures__coverHint">JPEG, PNG sau WebP, până la 5 MB, înaltă (5 pe 8) e ideal. Cititorii o văd după verificare.</string>
+    <string name="common__pictures__coverHint">JPEG, PNG sau WebP de cel mult 5 MB; înaltă (5 pe 8) e ideal. Cititorii o văd după verificare.</string>
     <string name="common__pictures__coverPreview">Coperta încărcată</string>
     <string name="common__pictures__chapter__figureLabel">Imagine din acest capitol</string>
     <string name="common__pictures__chapter__beingChecked">Imagine în verificare</string>

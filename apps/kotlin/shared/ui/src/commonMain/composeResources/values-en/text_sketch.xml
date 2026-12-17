@@ -5,8 +5,8 @@
     <string name="sketch__poem">Poem</string>
     <string name="sketch__play">Play</string>
     <string name="sketch__layoutLabel">Layout</string>
-    <string name="sketch__poemPlaceholder">Write a line, then press Enter for the next one. Nothing is saved until you join.</string>
-    <string name="sketch__playPlaceholder">MARA: a character's name, then what they say. Nothing is saved until you join.</string>
+    <string name="sketch__poemPlaceholder">Write a line, then Enter for the next. Join to keep it.</string>
+    <string name="sketch__playPlaceholder">MARA: a character’s name, then their line. Join to keep it.</string>
     <!-- %1 = size -->
     <string name="sketch__textSize">Text size: %1$s</string>
     <string name="sketch__sizes__small">Small</string>
@@ -17,7 +17,7 @@
     <string name="sketch__poemTitlePlaceholder">Poem title</string>
     <string name="sketch__playTitlePlaceholder">Play title</string>
     <string name="sketch__textLabel">Story text</string>
-    <string name="sketch__textPlaceholder">Start writing here. Nothing is saved until you join.</string>
+    <string name="sketch__textPlaceholder">Start writing here. Join to keep it.</string>
     <string name="sketch__toolbarLabel">Formatting</string>
     <string name="sketch__more">More formatting</string>
     <string name="sketch__tools__bold">Bold</string>

@@ -63,7 +63,7 @@
     <string name="writing__newStory__category">Category</string>
     <string name="writing__newStory__tags">Tags</string>
     <!-- %1 = count, %2 = max -->
-    <string name="writing__newStory__tagsHint">%1$s of %2$s tags, separated by commas. Capitals and diacritics don’t matter. New tags show once our team approves them.</string>
+    <string name="writing__newStory__tagsHint">%1$s of %2$s tags, separated by commas. Capitals and diacritics don’t matter. New tags show once staff approve them.</string>
     <!-- %1 = max -->
     <string name="writing__newStory__tagsFull">%1$s of %1$s tags. Remove one to add another.</string>
     <string name="writing__newStory__tagPlaceholder">Add a tag</string>
@@ -122,7 +122,7 @@
     <string name="writing__newStory__preview__noBlurb">The blurb shows here.</string>
     <string name="writing__newStory__preview__coverNote">The automatic cover is a Label. Step 3 has four more looks; rating comes in step 5.</string>
     <string name="writing__newStory__preview__changesTitle">What each pick changes</string>
-    <string name="writing__newStory__preview__changesText">Plays use scenes and a cast list. Poetry uses the poem layout. Change the category later; the text stays.</string>
+    <string name="writing__newStory__preview__changesText">Plays use scenes and a cast list. Poetry uses the poem layout. Changing the category later keeps the text.</string>
     <!-- %1 = count -->
     <plurals name="writing__newStory__preview__poems">
         <item quantity="one">%1$s poem</item>

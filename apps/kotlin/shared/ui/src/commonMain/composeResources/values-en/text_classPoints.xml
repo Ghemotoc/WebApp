@@ -6,7 +6,7 @@
     <string name="classPoints__card__openTable">Open class points</string>
     <string name="classPoints__card__loadFailed">Couldn’t load class points. Try again.</string>
     <!-- %1 = cap -->
-    <string name="classPoints__card__intro">Give 1 to %1$s points at the end of a classmate’s chapter you liked. The writer sees the points and any note, never who gave them.</string>
+    <string name="classPoints__card__intro">Give 1 to %1$s points at the end of a classmate’s chapter you liked. The writer sees points and note, never who gave them.</string>
     <string name="classPoints__card__meterLabel">Points given this week</string>
     <!-- %1 = day -->
     <string name="classPoints__card__resetsShort">new points on %1$s</string>
@@ -16,7 +16,7 @@
     <string name="classPoints__card__move">Move</string>
     <!-- %1 = title -->
     <string name="classPoints__card__moveLabel">Move the points given to %1$s</string>
-    <string name="classPoints__card__moveNote">Unspent points don’t carry over. Points given can be moved until Sunday at 23:59.</string>
+    <string name="classPoints__card__moveNote">Unspent points don’t carry over. Move given points until Sunday 23:59.</string>
     <!-- %1 = count -->
     <plurals name="classPoints__card__pupilTitle">
         <item quantity="one">%1$s point to give this week</item>
@@ -43,23 +43,23 @@
     </plurals>
     <string name="classPoints__settings__title">Points from classmates and the teacher</string>
     <!-- %1 = budget, %2 = cap -->
-    <string name="classPoints__settings__intro">Each pupil gets %1$s points a week to give to classmates’ chapters, at most %2$s to one chapter. The teacher gives points too. Totals stay with the teacher, and nobody sees a ranking.</string>
+    <string name="classPoints__settings__intro">Each pupil gets %1$s points a week for classmates’ chapters, up to %2$s per chapter. The teacher gives points too. Only the teacher sees totals; nobody sees a ranking.</string>
     <string name="classPoints__settings__isOn">Class points are on.</string>
     <string name="classPoints__settings__isOff">Class points are off.</string>
     <string name="classPoints__settings__turnOn">Turn class points on</string>
     <string name="classPoints__settings__turnOff">Turn class points off</string>
     <string name="classPoints__settings__saved">Saved.</string>
-    <string name="classPoints__settings__archived">This class is archived, so class points stay as they are.</string>
+    <string name="classPoints__settings__archived">Archived class: points stay as they are.</string>
     <string name="classPoints__chapter__give__label">Points</string>
     <string name="classPoints__chapter__give__none">None</string>
     <string name="classPoints__chapter__give__noteLabel">What worked (optional)</string>
     <!-- %1 = max, %2 = used -->
     <string name="classPoints__chapter__give__noteHint">One line, up to %1$s characters. The writer can report it, like a comment. %2$s of %1$s used.</string>
     <string name="classPoints__chapter__give__takenBack">Points taken back.</string>
-    <string name="classPoints__chapter__give__notOffered">Points can’t be given to this chapter now.</string>
-    <string name="classPoints__chapter__give__locked">This class is locked, so points stay as they are.</string>
+    <string name="classPoints__chapter__give__notOffered">This chapter can’t get points now.</string>
+    <string name="classPoints__chapter__give__locked">Locked class: points stay as they are.</string>
     <string name="classPoints__chapter__give__title">Give class points</string>
-    <string name="classPoints__chapter__give__intro">The writer sees the points and the note, never who gave them. Classmates never see points on a chapter.</string>
+    <string name="classPoints__chapter__give__intro">The writer sees points and note, never who gave them. Classmates never see a chapter’s points.</string>
     <string name="classPoints__chapter__give__pickFirst">Pick how many points to give.</string>
     <!-- %1 = date -->
     <string name="classPoints__chapter__give__until">points can move until %1$s</string>
@@ -73,9 +73,9 @@
     </plurals>
     <!-- %1 = count -->
     <plurals name="classPoints__chapter__give__saved">
-        <item quantity="one">Saved. This chapter has %1$s point from this account this week.</item>
-        <item quantity="few">Saved. This chapter has %1$s points from this account this week.</item>
-        <item quantity="other">Saved. This chapter has %1$s points from this account this week.</item>
+        <item quantity="one">Saved. %1$s point from this account this week.</item>
+        <item quantity="few">Saved. %1$s points from this account this week.</item>
+        <item quantity="other">Saved. %1$s points from this account this week.</item>
     </plurals>
     <!-- %1 = left, %2 = count -->
     <plurals name="classPoints__chapter__give__leftBig">
@@ -105,18 +105,18 @@
     <!-- %1 = max -->
     <string name="classPoints__chapter__received__outOf">out of %1$s</string>
     <string name="classPoints__chapter__received__noneYet">None yet</string>
-    <string name="classPoints__chapter__received__footnote">Notes from classmates come without names. Classmates never see points or notes on chapters, and only the teacher sees totals.</string>
+    <string name="classPoints__chapter__received__footnote">Classmates’ notes come without names. Classmates never see points or notes; only the teacher sees totals.</string>
     <!-- %1 = points, %2 = max -->
     <string name="classPoints__chapter__received__teacherSquares">%1$s of %2$s teacher points</string>
     <!-- %1 = points -->
     <string name="classPoints__chapter__teacher__shown">Teacher points: %1$s</string>
     <string name="classPoints__chapter__teacher__noteHeading">Teacher’s note</string>
-    <string name="classPoints__chapter__teacher__noteAudience">Only the pupil, the teacher and the moderation team read this note.</string>
+    <string name="classPoints__chapter__teacher__noteAudience">Only the pupil, the teacher and moderators read this note.</string>
     <string name="classPoints__chapter__teacher__reportNote">the teacher’s note</string>
     <!-- %1 = max -->
     <string name="classPoints__chapter__teacher__pointsLabel">Teacher points (0 to %1$s)</string>
     <string name="classPoints__chapter__teacher__noteLabel">Private note (optional)</string>
-    <string name="classPoints__chapter__teacher__noteHint">Only the writer, you and the moderation team read it, like feedback on a school submission. No replies. Classmates never see it.</string>
+    <string name="classPoints__chapter__teacher__noteHint">Only the writer, you and moderators read it, like feedback on schoolwork. No replies; classmates never see it.</string>
     <string name="classPoints__chapter__teacher__save">Save teacher points</string>
     <string name="classPoints__chapter__teacher__remove">Remove teacher points</string>
     <string name="classPoints__chapter__teacher__saved">Teacher points saved.</string>
@@ -129,9 +129,9 @@
     <!-- %1 = max -->
     <string name="classPoints__chapter__teacher__outOf">out of %1$s</string>
     <!-- %1 = points -->
-    <string name="classPoints__chapter__teacher__writerSees">The writer sees Teacher points: %1$s and the note. You can change both until the competition this chapter is entered in is published.</string>
+    <string name="classPoints__chapter__teacher__writerSees">The writer sees Teacher points: %1$s and the note. Both can change until this chapter’s competition is published.</string>
     <string name="classPoints__chapter__teacher__saveBoth">Save points and note</string>
-    <string name="classPoints__chapter__teacher__lockedLine">These teacher points are locked: a competition the writer entered is published, so everyone stays judged the same way.</string>
+    <string name="classPoints__chapter__teacher__lockedLine">Teacher points locked: the writer’s competition is published, so everyone stays judged the same way.</string>
     <string name="classPoints__chapter__teacher__onChapterTitle">Class points on this chapter</string>
     <!-- %1 = count -->
     <plurals name="classPoints__chapter__teacher__onChapterPoints">
@@ -141,27 +141,27 @@
     </plurals>
     <!-- %1 = count -->
     <plurals name="classPoints__chapter__teacher__onChapterNotes">
-        <item quantity="one">%1$s note. Who gave them stays private; only the moderation team can check that.</item>
-        <item quantity="few">%1$s notes. Who gave them stays private; only the moderation team can check that.</item>
-        <item quantity="other">%1$s notes. Who gave them stays private; only the moderation team can check that.</item>
+        <item quantity="one">%1$s note. Givers stay private; only moderators can check.</item>
+        <item quantity="few">%1$s notes. Givers stay private; only moderators can check.</item>
+        <item quantity="other">%1$s notes. Givers stay private; only moderators can check.</item>
     </plurals>
     <!-- %1 = text -->
     <string name="classPoints__chapter__quoted">“%1$s”</string>
     <!-- %1 = budget, %2 = cap -->
-    <string name="classPoints__chapter__how__line">How class points work: everyone in the class gets %1$s points a week and can give up to %2$s to one chapter. Points are a quiet thank you: there are no totals, no lists and no ranks for pupils.</string>
+    <string name="classPoints__chapter__how__line">Class points: %1$s a week each, up to %2$s per chapter. A quiet thank you: pupils see no totals, lists or ranks.</string>
     <string name="classPoints__chapter__about__title">About these points</string>
-    <string name="classPoints__chapter__about__body">Teacher points and the note from the teacher work like marks on a school submission: only you and the teacher see them, and the moderation team if one is reported. There is no reply box; ask questions in the class threads.</string>
+    <string name="classPoints__chapter__about__body">Teacher points and notes work like marks on schoolwork: only you and the teacher see them, plus moderators if reported. No replies here; ask in the class threads.</string>
     <string name="classPoints__chapter__about__openThreads">Open the threads</string>
     <string name="classPoints__failures__not_offered">Points can’t be given here.</string>
     <string name="classPoints__failures__not_opened">Open the chapter first.</string>
-    <string name="classPoints__failures__cap">That is more than one chapter can get in a week.</string>
+    <string name="classPoints__failures__cap">More than one chapter can get in a week.</string>
     <string name="classPoints__failures__budget">Not enough points left this week.</string>
     <string name="classPoints__failures__range">Type a whole number in the range shown.</string>
-    <string name="classPoints__failures__not_teacher">Only the teacher of this class gives teacher points.</string>
-    <string name="classPoints__failures__note_off">Teacher notes are switched off for now. Save the points without a note.</string>
+    <string name="classPoints__failures__not_teacher">Only this class’s teacher gives teacher points.</string>
+    <string name="classPoints__failures__note_off">Teacher notes are off for now. Save the points without one.</string>
     <string name="classPoints__failures__note_too_long">That note is too long.</string>
     <string name="classPoints__failures__note_html">Notes are plain text, without HTML.</string>
-    <string name="classPoints__failures__note_link">Notes hold no links and no email addresses.</string>
+    <string name="classPoints__failures__note_link">No links or email addresses in notes.</string>
     <string name="classPoints__failures__signed_out">Log in first.</string>
     <string name="classPoints__failures__not_class">Only a class has class points.</string>
     <string name="classPoints__failures__archived">This class is archived.</string>
@@ -174,9 +174,9 @@
     <!-- %1 = name -->
     <string name="classPoints__table__documentTitle">Class points · %1$s</string>
     <string name="classPoints__table__title">Class points</string>
-    <string name="classPoints__table__intro">Each pupil’s points from classmates and from the teacher, side by side. There is no ranking, and nobody here sees who gave points.</string>
-    <string name="classPoints__table__teacherOnly">Only the teacher of this class sees this page.</string>
-    <string name="classPoints__table__off">Class points are off for this class. Turn them on in the class settings.</string>
+    <string name="classPoints__table__intro">Each pupil’s points from classmates and teacher, side by side. No ranking; nobody here sees who gave points.</string>
+    <string name="classPoints__table__teacherOnly">Only this class’s teacher sees this page.</string>
+    <string name="classPoints__table__off">Class points are off. Turn them on in class settings.</string>
     <string name="classPoints__table__openSettings">Open class settings</string>
     <string name="classPoints__table__empty">No pupils in this class yet.</string>
     <string name="classPoints__table__caption">Points by pupil</string>
@@ -200,10 +200,10 @@
     <string name="classPoints__table__reportFor">Report points as suspicious: %1$s</string>
     <string name="classPoints__table__reported">Reported to the moderation team</string>
     <string name="classPoints__table__reportWhyLabel">What looks wrong (optional)</string>
-    <string name="classPoints__table__reportWhyHint">The moderation team reads it. The teacher is never told who gave points.</string>
+    <string name="classPoints__table__reportWhyHint">Moderators read it. The teacher never learns who gave points.</string>
     <string name="classPoints__table__reportSend">Send report</string>
     <string name="classPoints__table__reportCancel">Cancel</string>
-    <string name="classPoints__table__reportSent">Sent. The moderation team looks at these points.</string>
+    <string name="classPoints__table__reportSent">Sent. Moderators will check these points.</string>
     <string name="classPoints__table__loadFailed">Couldn’t load the table. Try again.</string>
     <!-- %1 = count -->
     <plurals name="classPoints__table__chapterClass">
@@ -250,22 +250,22 @@
     <!-- %1 = name -->
     <string name="classPoints__pupils__reportButtonFor">Report points: %1$s</string>
     <!-- %1 = shown, %2 = count -->
-    <string name="classPoints__pupils__shown__name">Sorted by pen name. No rank numbers: the table is a guide, not a ranking. %1$s of %2$s pupils shown.</string>
+    <string name="classPoints__pupils__shown__name">By pen name. No rank numbers: a guide, not a ranking. %1$s of %2$s pupils.</string>
     <!-- %1 = shown, %2 = count -->
-    <string name="classPoints__pupils__shown__teacher">Sorted by teacher points. No rank numbers: the table is a guide, not a ranking. %1$s of %2$s pupils shown.</string>
+    <string name="classPoints__pupils__shown__teacher">By teacher points. No rank numbers: a guide, not a ranking. %1$s of %2$s pupils.</string>
     <!-- %1 = shown, %2 = count -->
-    <string name="classPoints__pupils__shown__class">Sorted by class points. No rank numbers: the table is a guide, not a ranking. %1$s of %2$s pupils shown.</string>
+    <string name="classPoints__pupils__shown__class">By class points. No rank numbers: a guide, not a ranking. %1$s of %2$s pupils.</string>
     <!-- %1 = count -->
     <string name="classPoints__pupils__showMore">Show %1$s more</string>
     <string name="classPoints__pupils__onlyYou">Only you see this page</string>
-    <string name="classPoints__pupils__boxHint">This term. No rank numbers: the table is a guide, not a ranking.</string>
+    <string name="classPoints__pupils__boxHint">This term. No rank numbers: a guide, not a ranking.</string>
     <string name="classPoints__pupils__whoTitle">Who sees what</string>
-    <string name="classPoints__pupils__whoPupils">A pupil sees only the points on the chapters they wrote.</string>
-    <string name="classPoints__pupils__whoGivers">Who gave class points stays private; the moderation team can check it after a report.</string>
-    <string name="classPoints__pupils__whoModerators">A moderator can remove gifts and tells the teacher what was decided.</string>
+    <string name="classPoints__pupils__whoPupils">Pupils see only points on their own chapters.</string>
+    <string name="classPoints__pupils__whoGivers">Who gave class points stays private; moderators can check after a report.</string>
+    <string name="classPoints__pupils__whoModerators">Moderators can remove gifts and tell the teacher the decision.</string>
     <!-- %1 = name -->
     <string name="classPoints__pupilReport__title">Report points · %1$s</string>
-    <string name="classPoints__pupilReport__intro">You don’t see who gave points. If a pupil’s class points look odd, report them: a moderator checks who gave them and can remove gifts. The report goes to the class log.</string>
+    <string name="classPoints__pupilReport__intro">You don’t see who gave points. If a pupil’s class points look odd, report them: a moderator checks the givers and can remove gifts. The report goes in the class log.</string>
     <string name="classPoints__pupilReport__why">Why</string>
     <string name="classPoints__pupilReport__reasons__swapped">Swapped between friends</string>
     <string name="classPoints__pupilReport__reasons__not_writing">Given for something other than the writing</string>
@@ -275,9 +275,9 @@
     <string name="classPoints__pupilReport__send">Send report</string>
     <string name="classPoints__pupilReport__cancel">Cancel</string>
     <!-- %1 = name -->
-    <string name="classPoints__pupilReport__sent">Sent. A moderator checks the points %1$s received.</string>
+    <string name="classPoints__pupilReport__sent">Sent. A moderator will check points %1$s received.</string>
     <!-- %1 = name -->
-    <string name="classPoints__pupilReport__nothing">%1$s hasn’t received class points, so there is nothing to report.</string>
+    <string name="classPoints__pupilReport__nothing">%1$s has no class points, so nothing to report.</string>
     <string name="classPoints__pointsSettings__title">Settings</string>
     <string name="classPoints__pointsSettings__switchLabel">Class points</string>
     <string name="classPoints__pointsSettings__switchHint">Off for every new class until the teacher turns it on.</string>

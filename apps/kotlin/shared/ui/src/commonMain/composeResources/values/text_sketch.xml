@@ -5,8 +5,8 @@
     <string name="sketch__poem">Poezie</string>
     <string name="sketch__play">Piesă</string>
     <string name="sketch__layoutLabel">Așezare</string>
-    <string name="sketch__poemPlaceholder">Scrie un vers, apoi apasă Enter pentru următorul. Nimic nu se salvează până nu te înscrii.</string>
-    <string name="sketch__playPlaceholder">MARA: numele personajului, apoi ce spune. Nimic nu se salvează până nu te înscrii.</string>
+    <string name="sketch__poemPlaceholder">Scrie un vers, apoi Enter pentru următorul. Înscrie-te ca să-l păstrezi.</string>
+    <string name="sketch__playPlaceholder">MARA: numele personajului, apoi replica. Înscrie-te ca să o păstrezi.</string>
     <!-- %1 = size -->
     <string name="sketch__textSize">Mărimea textului: %1$s</string>
     <string name="sketch__sizes__small">Mică</string>
@@ -17,7 +17,7 @@
     <string name="sketch__poemTitlePlaceholder">Titlul poeziei</string>
     <string name="sketch__playTitlePlaceholder">Titlul piesei</string>
     <string name="sketch__textLabel">Textul poveștii</string>
-    <string name="sketch__textPlaceholder">Începe să scrii aici. Nimic nu se salvează până nu te înscrii.</string>
+    <string name="sketch__textPlaceholder">Începe să scrii aici. Înscrie-te ca să-l păstrezi.</string>
     <string name="sketch__toolbarLabel">Formatare</string>
     <string name="sketch__more">Mai multă formatare</string>
     <string name="sketch__tools__bold">Aldin</string>

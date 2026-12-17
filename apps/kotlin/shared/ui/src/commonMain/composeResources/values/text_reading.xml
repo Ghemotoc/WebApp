@@ -70,7 +70,7 @@
     <string name="reading__storyPage__appOnlyPill">Doar în aplicație</string>
     <!-- %1 = place, %2 = category -->
     <string name="reading__storyPage__rankingPlace">Locul %1$s în %2$s</string>
-    <string name="reading__storyPage__followNote">Primești o notificare la fiecare capitol nou. Renunți oricând.</string>
+    <string name="reading__storyPage__followNote">O notificare la fiecare capitol nou. Renunți oricând.</string>
     <string name="reading__storyPage__newChapter">Nou</string>
     <string name="reading__storyPage__yes">Da</string>
     <string name="reading__storyPage__no">Nu</string>
@@ -406,7 +406,7 @@
     <string name="reading__teaser__firstPart">Citești prima parte</string>
     <string name="reading__teaser__promptTitle">Conectează-te ca să citești mai departe</string>
     <!-- %1 = productName -->
-    <string name="reading__teaser__promptBody">Cititul și scrisul pe %1$s sunt gratuite, fără reclame care te urmăresc. Conectează-te sau înscrie-te: oricine are 18 ani sau peste se poate înscrie, din orice țară.</string>
+    <string name="reading__teaser__promptBody">Cititul și scrisul pe %1$s sunt gratuite, fără reclame care te urmăresc. Intră în cont sau înscrie-te gratuit.</string>
     <!-- %1 = productName -->
     <string name="reading__teaser__appsNote">Deocamdată %1$s e pe web. Aplicațiile pentru calculator și telefon vin mai târziu.</string>
     <string name="reading__teaser__noPreviewTitle">Nicio previzualizare pentru această poveste</string>
@@ -483,7 +483,7 @@
     <string name="reading__embed__reportLabel__video">videoclipul „%1$s”</string>
     <string name="reading__appOnly__title">Povestea e doar în aplicație</string>
     <!-- %1 = writer, %2 = productName -->
-    <string name="reading__appOnly__body">%1$s o publică doar în aplicația %2$s, pentru mai multă intimitate, mai mult control și capitole mai greu de copiat.</string>
+    <string name="reading__appOnly__body">%1$s o publică doar în aplicația %2$s: mai multă intimitate, mai mult control, capitole mai greu de copiat.</string>
     <string name="reading__appOnly__backToStory">Înapoi la poveste</string>
     <string name="reading__adultQuestion__title">Pentru cititori maturi</string>
     <!-- %1 = writer -->

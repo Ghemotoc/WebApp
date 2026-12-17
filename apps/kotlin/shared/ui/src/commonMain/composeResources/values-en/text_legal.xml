@@ -3,7 +3,7 @@
 <resources>
     <string name="legal__sideHeading">Legal</string>
     <string name="legal__sideMeta">The rules, in plain words</string>
-    <string name="legal__lead">Every part starts with a short version that anyone can follow. If the two ever seem to disagree, ask us.</string>
+    <string name="legal__lead">Each part starts with a short version. If the two seem to disagree, ask us.</string>
     <string name="legal__documentsNavLabel">Legal documents</string>
     <string name="legal__documents__terms__tab">Terms</string>
     <string name="legal__documents__terms__name">Terms</string>
@@ -21,7 +21,7 @@
     <!-- %1 = date -->
     <string name="legal__status__updated">Last updated %1$s</string>
     <string name="legal__status__bothLanguages">In Romanian and English</string>
-    <string name="legal__fallbackLanguage">This text isn’t available in your language yet, so it is shown in English.</string>
+    <string name="legal__fallbackLanguage">Not translated yet, so shown in English.</string>
     <string name="legal__summaryHeading">In short</string>
     <string name="legal__shortVersion">In short</string>
     <string name="legal__fullText">Full text</string>
@@ -37,12 +37,12 @@
     <string name="legal__update__titleMany">We’ve updated our rules</string>
     <!-- %1 = version, %2 = document, %3 = summary -->
     <string name="legal__update__change">Version %1$s of the %2$s: %3$s</string>
-    <string name="legal__update__body">Read the new version and accept it before you post again. You can keep reading meanwhile.</string>
+    <string name="legal__update__body">Read and accept the new version before posting again. Reading carries on meanwhile.</string>
     <string name="legal__update__read">Read what changed</string>
     <string name="legal__update__accept">Accept and continue</string>
     <string name="legal__update__accepting">Saving…</string>
     <string name="legal__update__failed">That didn’t work. Try again.</string>
-    <string name="legal__contactUs__text">Have a question or a problem with your account?</string>
+    <string name="legal__contactUs__text">A question or a problem with an account?</string>
     <string name="legal__contactUs__link">Write to us</string>
     <string name="legal__reportForm__orderLink">Authorities: send a removal order</string>
     <!-- %1 = place -->
@@ -57,7 +57,7 @@
     <string name="legal__country__blockedBelow">Below %1$s, sign-up isn’t possible there, even with a parent’s or guardian’s agreement.</string>
     <string name="legal__country__toVerify">A lawyer is still checking this rule.</string>
     <string name="legal__country__agesHeading">Ages by country</string>
-    <string name="legal__country__agesIntro">The age to join and the age below which a parent or guardian has to agree, wherever you live. A region with its own law has its own row. Any country not listed follows the strictest rule.</string>
+    <string name="legal__country__agesIntro">The age to join and the age below which a parent or guardian agrees first, by country. A region with its own law has its own row. Countries not listed follow the strictest rule.</string>
     <string name="legal__country__defaultName">Any other country</string>
     <string name="legal__country__never">Never</string>
     <string name="legal__country__columns__place">Country or region</string>

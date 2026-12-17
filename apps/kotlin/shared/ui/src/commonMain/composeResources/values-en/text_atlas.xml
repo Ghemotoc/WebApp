@@ -12,7 +12,7 @@
     <string name="atlas__switcher__write">Write</string>
     <string name="atlas__switcher__storyPage">Story page</string>
     <string name="atlas__empty__title">Plan your first story</string>
-    <string name="atlas__empty__description">Story Atlas keeps each story’s plan beside its chapters: the idea, the target length and progress. Only you see it.</string>
+    <string name="atlas__empty__description">Story Atlas keeps each story’s plan beside its chapters: the idea, target length and progress. Only you see it.</string>
     <string name="atlas__empty__action">New story</string>
     <string name="atlas__home__heading">Story Atlas</string>
     <string name="atlas__home__lead">Characters, places, connections and order, kept beside each story. Private until an area is shared with readers.</string>
@@ -269,7 +269,7 @@
     <!-- %1 = group -->
     <string name="atlas__characters__details__renameGroupNamed">Rename the group %1$s</string>
     <string name="atlas__characters__details__renameFailed">That didn’t save. Try again.</string>
-    <string name="atlas__characters__details__nameTaken">That name is taken. Bring a removed one back from At a glance.</string>
+    <string name="atlas__characters__details__nameTaken">That name is taken. Bring back a removed one from At a glance.</string>
     <string name="atlas__characters__details__groupNameTaken">Another group has that name.</string>
     <string name="atlas__characters__picture__heading">Picture</string>
     <string name="atlas__characters__picture__upload">Choose a picture</string>
@@ -999,7 +999,7 @@
     <!-- %1 = title -->
     <string name="atlas__readers__documentTitle">What readers see in %1$s: Story Atlas</string>
     <string name="atlas__readers__heading">What readers see</string>
-    <string name="atlas__readers__intro">The plan is private until an area is on. Hold back a single character, relationship or entry with Keep private on its page.</string>
+    <string name="atlas__readers__intro">The plan stays private until an area is on. Keep one character, relationship or entry back with Keep private on its page.</string>
     <string name="atlas__readers__notPublished">Not published yet, so readers see none of this.</string>
     <string name="atlas__readers__previewLink">Preview as a reader</string>
     <string name="atlas__readers__areas__legend">Areas readers see</string>

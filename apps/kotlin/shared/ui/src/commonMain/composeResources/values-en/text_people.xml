@@ -148,7 +148,7 @@
     <string name="people__readerLevel__rules__bookworm">10 stories finished</string>
     <string name="people__readerLevel__rules__story_devourer">40 stories finished</string>
     <string name="people__readerLevel__noLevelYet">No reading level yet</string>
-    <string name="people__readerLevel__explainer">For people who mostly read. Levels come from chapters read and stories finished, never time spent. Private until turned on.</string>
+    <string name="people__readerLevel__explainer">For readers. Levels grow with chapters read and stories finished, never time spent. Private until turned on.</string>
     <string name="people__readerLevel__ladderLabel">The four reading levels</string>
     <string name="people__readerLevel__current">current level</string>
     <string name="people__readerLevel__reached">reached</string>

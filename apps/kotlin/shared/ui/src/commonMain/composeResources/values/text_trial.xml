@@ -14,7 +14,7 @@
     <string name="trial__bugReport__sentTitle">Mulțumim, raportul a ajuns</string>
     <string name="trial__bugReport__sentBody">A ajuns la echipă ca tichet. Fila revine când se închide panoul.</string>
     <string name="trial__bugReport__close">Închide</string>
-    <string name="trial__bugReport__unsent">Nu am putut trimite raportul. Textul tău a rămas aici. Încearcă din nou peste câteva minute.</string>
+    <string name="trial__bugReport__unsent">Nu am putut trimite raportul. Textul a rămas aici. Încearcă din nou peste câteva minute.</string>
     <string name="trial__bugReport__missing">Scrie mai întâi ce s-a întâmplat.</string>
     <!-- %1 = productName -->
     <string name="trial__computerOnly__documentTitle">Aplicațiile sunt pe drum · %1$s</string>

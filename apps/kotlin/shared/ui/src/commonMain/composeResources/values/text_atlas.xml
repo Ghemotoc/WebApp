@@ -269,7 +269,7 @@
     <!-- %1 = group -->
     <string name="atlas__characters__details__renameGroupNamed">Redenumește grupul %1$s</string>
     <string name="atlas__characters__details__renameFailed">Nu s-a salvat. Încearcă din nou.</string>
-    <string name="atlas__characters__details__nameTaken">Numele e deja folosit. Unul scos revine din Pe scurt.</string>
+    <string name="atlas__characters__details__nameTaken">Numele e deja folosit. Readu unul scos din Pe scurt.</string>
     <string name="atlas__characters__details__groupNameTaken">Alt grup are acest nume.</string>
     <string name="atlas__characters__picture__heading">Imagine</string>
     <string name="atlas__characters__picture__upload">Alege o imagine</string>
@@ -999,7 +999,7 @@
     <!-- %1 = title -->
     <string name="atlas__readers__documentTitle">Ce văd cititorii în %1$s: Story Atlas</string>
     <string name="atlas__readers__heading">Ce văd cititorii</string>
-    <string name="atlas__readers__intro">Planul e privat până pornești o zonă. Păstrează privat un personaj, o relație sau o intrare cu Păstrează privat pe pagina lui.</string>
+    <string name="atlas__readers__intro">Planul rămâne privat până pornești o zonă. Ține deoparte un personaj, o relație sau o intrare cu Păstrează privat pe pagina lui.</string>
     <string name="atlas__readers__notPublished">Nepublicată încă, deci cititorii nu văd nimic din toate acestea.</string>
     <string name="atlas__readers__previewLink">Vezi ca un cititor</string>
     <string name="atlas__readers__areas__legend">Zone pe care le văd cititorii</string>

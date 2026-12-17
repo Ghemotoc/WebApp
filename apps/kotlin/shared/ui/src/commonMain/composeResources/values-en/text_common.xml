@@ -151,7 +151,7 @@
     <string name="common__language__settingsHeading">Language</string>
     <string name="common__language__settingsIntro">Buttons, menus and emails. Applies on every device.</string>
     <string name="common__language__settingsLegend">Interface language</string>
-    <string name="common__language__settingsNote">Signed out, the site opens in the visitor's country language: Romanian in Romania and Moldova, English elsewhere. Each story keeps the language its writer picked.</string>
+    <string name="common__language__settingsNote">Logged out, the site opens in the country’s language: Romanian in Romania and Moldova, English elsewhere. Each story keeps the language its writer picked.</string>
     <string name="common__language__readingHeading">Reading languages</string>
     <!-- %1 = interface -->
     <string name="common__language__readingIntro">Read and genre pages show stories in these languages. None chosen: %1$s and English.</string>
@@ -211,7 +211,7 @@
     <string name="common__maintenance__documentTitle">%1$s is being updated</string>
     <!-- %1 = productName -->
     <string name="common__maintenance__heading">We’re updating %1$s</string>
-    <string name="common__maintenance__body">Reading and posting pause for a short while. Everything saved is safe.</string>
+    <string name="common__maintenance__body">Reading and posting pause briefly. Everything saved is safe.</string>
     <string name="common__maintenance__checkAgain">Check again</string>
     <string name="common__maintenance__checking">Checking…</string>
     <string name="common__maintenance__staffLine">Staff can still sign in.</string>
@@ -236,7 +236,7 @@
     <string name="common__pictures__failed__unreachable">Couldn’t upload your picture. Try again.</string>
     <string name="common__pictures__failed__animated">Signature pictures can’t move. Choose a still one.</string>
     <string name="common__pictures__coverLabel">Upload a picture</string>
-    <string name="common__pictures__coverHint">JPEG, PNG or WebP, up to 5 MB, tall (5 by 8) fits best. Readers see it after the picture check.</string>
+    <string name="common__pictures__coverHint">JPEG, PNG or WebP up to 5 MB; tall (5 by 8) fits best. Readers see it after the picture check.</string>
     <string name="common__pictures__coverPreview">Uploaded cover</string>
     <string name="common__pictures__chapter__figureLabel">Picture in this chapter</string>
     <string name="common__pictures__chapter__beingChecked">Picture being checked</string>

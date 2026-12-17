@@ -19,9 +19,9 @@
     <string name="discovery__discover__title">Read</string>
     <!-- %1 = productName, %2 = formatted -->
     <plurals name="discovery__discover__introClassics">
-        <item quantity="one">New chapters from writers on %1$s and %2$s classic, by genre and tag.</item>
-        <item quantity="few">New chapters from writers on %1$s and %2$s classics, by genre and tag.</item>
-        <item quantity="other">New chapters from writers on %1$s and %2$s classics, by genre and tag.</item>
+        <item quantity="one">New chapters from writers on %1$s and %2$s free classic, by genre and tag.</item>
+        <item quantity="few">New chapters from writers on %1$s and %2$s free classics, by genre and tag.</item>
+        <item quantity="other">New chapters from writers on %1$s and %2$s free classics, by genre and tag.</item>
     </plurals>
     <string name="discovery__lists__following">New from writers you follow</string>
     <string name="discovery__lists__followingEyebrow">Following</string>
@@ -58,15 +58,15 @@
     <string name="discovery__lists__readerLibraryEyebrow">Library</string>
     <string name="discovery__lists__shared">Most shared this week</string>
     <string name="discovery__lists__sharedEyebrow">Passed on by readers</string>
-    <string name="discovery__lists__followingLead">New chapters and stories from writers you follow, newest first.</string>
+    <string name="discovery__lists__followingLead">New from writers you follow, newest first.</string>
     <string name="discovery__lists__pickedLead">Stories in the genres picked when joining.</string>
     <string name="discovery__lists__updatedLead">Stories with a new chapter, latest first.</string>
     <string name="discovery__lists__newLead">Stories that started most recently.</string>
-    <string name="discovery__lists__completedLead">Every chapter out, ready to read to the end.</string>
+    <string name="discovery__lists__completedLead">Every chapter out. Read to the end.</string>
     <string name="discovery__lists__popularLead">Read and liked most lately.</string>
     <string name="discovery__lists__risingLead">From writers who started publishing recently.</string>
     <string name="discovery__lists__classicsLead">Public-domain works, free for good.</string>
-    <string name="discovery__lists__sharedLead">Passed on most in the last 7 days.</string>
+    <string name="discovery__lists__sharedLead">Shared most in the last 7 days.</string>
     <!-- %1 = translator -->
     <string name="discovery__card__translatedBy">Translated by %1$s</string>
     <string name="discovery__card__appOnly">In the app only</string>
@@ -120,7 +120,7 @@
     <string name="discovery__seeAll__loadingMore">Loading…</string>
     <string name="discovery__seeAll__empty">No stories here yet.</string>
     <string name="discovery__seeAll__clearFilters">Clear filters</string>
-    <string name="discovery__seeAll__followingSignedOut">Log in to see new stories from writers you follow.</string>
+    <string name="discovery__seeAll__followingSignedOut">Log in for new stories from writers you follow.</string>
     <string name="discovery__seeAll__logIn">Log in</string>
     <string name="discovery__seeAll__unknownList">There is no such list.</string>
     <string name="discovery__seeAll__pickedSignedOut">Log in for stories picked from what you like.</string>
@@ -149,7 +149,7 @@
     <string name="discovery__seeAll__lengths__short">Under 10 chapters</string>
     <string name="discovery__seeAll__lengths__long">10 chapters or more</string>
     <string name="discovery__seeAll__leaveOut">Leave out</string>
-    <string name="discovery__seeAll__leaveOutHint">Stories rated 16+ or 18+ for these reasons stay off the list.</string>
+    <string name="discovery__seeAll__leaveOutHint">Hides 16+ and 18+ stories rated for these reasons.</string>
     <string name="discovery__seeAll__ratingSentence">Ratings above the reader’s age never show.</string>
     <string name="discovery__seeAll__otherLists">Other lists</string>
     <string name="discovery__seeAll__sideLabel">More lists</string>
@@ -233,7 +233,7 @@
     <string name="discovery__cards__untitledNamed">%1$s, untitled</string>
     <string name="discovery__cards__openDraft">Open draft</string>
     <string name="discovery__cards__newStoryTitle">Start a new story</string>
-    <string name="discovery__cards__newStoryText">A poem, an essay or chapter one. Nobody sees it until you publish.</string>
+    <string name="discovery__cards__newStoryText">A poem, an essay or chapter one. Private until you publish.</string>
     <!-- %1 = name -->
     <string name="discovery__cards__labelFor">For %1$s</string>
     <!-- %1 = title -->
@@ -265,7 +265,7 @@
     <string name="discovery__popularIn__label">Popular in</string>
     <string name="discovery__popularIn__everywhere">Everywhere</string>
     <!-- %1 = country -->
-    <string name="discovery__popularIn__fallbackNote">%1$s: too few ranked stories yet, so this is the overall ranking.</string>
+    <string name="discovery__popularIn__fallbackNote">%1$s has too few ranked stories yet. Showing the overall ranking.</string>
     <!-- %1 = writer -->
     <string name="discovery__suggestions__moreBy">More by %1$s</string>
     <string name="discovery__suggestions__likeThis">Stories like this</string>
@@ -283,7 +283,7 @@
     <string name="discovery__classicsPage__documentTitle">Classics · %1$s</string>
     <string name="discovery__classicsPage__kicker">Classics</string>
     <string name="discovery__classicsPage__titleNoCount">Books free and complete</string>
-    <string name="discovery__classicsPage__lead">Every word checked against its source, with source and licence named.</string>
+    <string name="discovery__classicsPage__lead">Free to read in full. Every word checked against its source, with source and licence named.</string>
     <string name="discovery__classicsPage__howLink">How classics are chosen and checked</string>
     <string name="discovery__classicsPage__passageLabel">A passage from the classics</string>
     <string name="discovery__classicsPage__readFromHere">Read from here</string>

@@ -3,7 +3,7 @@
 <resources>
     <string name="settings__documentTitle">Setări · Echipă</string>
     <string name="settings__heading">Setările conținutului</string>
-    <string name="settings__intro">Schimbă felul în care funcționează platforma fără o versiune nouă. Schimbările se aplică în cel mult un minut și fiecare e înregistrată cu cine, ce, când și valorile de dinainte și de după.</string>
+    <string name="settings__intro">Schimbă felul în care merge platforma fără o versiune nouă. Schimbările se aplică într-un minut; fiecare e înregistrată cu cine, ce, când și valorile dinainte și de după.</string>
     <string name="settings__auditLink">Vezi toate schimbările de setări în jurnalul de audit</string>
     <string name="settings__loading">Se încarcă setările…</string>
     <string name="settings__jumpTo">Pe această pagină</string>
@@ -13,14 +13,14 @@
     <string name="settings__failures__not_found">Setarea nu mai există. Reîncarcă pagina.</string>
     <string name="settings__failures__already_there">E deja pe listă.</string>
     <string name="settings__failures__unreachable">Nu am putut ajunge la baza de date. Încearcă din nou.</string>
-    <string name="settings__reasons__wrong_kind">Valoarea nouă trebuie să fie de același fel ca cea veche (un număr rămâne număr).</string>
+    <string name="settings__reasons__wrong_kind">Valoarea nouă trebuie să fie de același fel (un număr rămâne număr).</string>
     <string name="settings__reasons__below_zero">Numerele nu pot fi sub zero.</string>
     <string name="settings__reasons__bad_item">Fiecare element trebuie să fie un cuvânt sau un număr de cel puțin zero.</string>
     <string name="settings__reasons__repeated_item">Fiecare element poate apărea o singură dată.</string>
     <string name="settings__reasons__changed_parts">Valoarea trebuie să își păstreze toate părțile.</string>
-    <string name="settings__reasons__typed_invalid">Scrie un număr de cel puțin zero sau o listă despărțită prin virgulă și spațiu.</string>
-    <string name="settings__reasons__no_moderator">Încă nu e de serviciu niciun moderator care citește această limbă. Notează întâi limbile pe care le citește echipa în Echipă › Roluri.</string>
-    <string name="settings__reasons__interface_language">Interfața e în această limbă, așa că rămâne deschisă.</string>
+    <string name="settings__reasons__typed_invalid">Scrie un număr de cel puțin zero sau o listă separată prin virgulă și spațiu.</string>
+    <string name="settings__reasons__no_moderator">Niciun moderator de serviciu nu citește această limbă. Notează întâi limbile echipei în Echipă › Roluri.</string>
+    <string name="settings__reasons__interface_language">Interfața folosește această limbă, deci rămâne deschisă.</string>
     <string name="settings__reasons__legal_check_not_done">Verificarea juridică a acestei piețe nu e gata.</string>
     <string name="settings__reasons__owner_only">Doar proprietarul deschide o piață.</string>
     <string name="settings__reasons__no_open_language">Încă nu e deschisă nicio limbă a acestei piețe.</string>
@@ -35,7 +35,7 @@
     <string name="settings__sections__nudge">Îndemn la cuvinte blânde</string>
     <string name="settings__sections__markets">Piețe și limbi</string>
     <string name="settings__sections__ageRules">Reguli de vârstă pe țări</string>
-    <string name="settings__flags__intro">Comutatoarele ne lasă să pornim ceva mai târziu, fără cod nou. Fiecare comutator se salvează imediat.</string>
+    <string name="settings__flags__intro">Comutatoarele pornesc lucruri mai târziu, fără cod nou. Fiecare se salvează imediat.</string>
     <string name="settings__flags__keyLabel">Comutator</string>
     <string name="settings__flags__on">Pornit</string>
     <string name="settings__flags__off">Oprit</string>
@@ -50,10 +50,10 @@
     <string name="settings__flags__names__social_login__label">Conectare cu Google, Apple sau Microsoft</string>
     <string name="settings__flags__names__social_login__description">Arată cele trei butoane de conectare. Lasă-l oprit până când e configurat fiecare furnizor.</string>
     <string name="settings__flags__names__maintenance_mode__label">Mod de mentenanță</string>
-    <string name="settings__flags__names__maintenance_mode__description">Când e pornit, toată lumea în afară de echipă vede pagina de mentenanță.</string>
+    <string name="settings__flags__names__maintenance_mode__description">Când e pornit, toți în afară de echipă văd pagina de mentenanță.</string>
     <string name="settings__flags__names__picture_uploads__label">Încărcarea pozelor</string>
-    <string name="settings__flags__names__picture_uploads__description">Coperți și poze de profil. Fiecare poză trece întâi prin verificarea pozelor. Lasă-l oprit până când sunt conectate serviciile de verificare.</string>
-    <string name="settings__values__intro">Numere, limite, ore și ponderi pe care platforma le citește de fiecare dată când are nevoie de ele.</string>
+    <string name="settings__flags__names__picture_uploads__description">Coperți și poze de profil. Fiecare poză trece întâi prin verificare. Lasă-l oprit până sunt conectate serviciile ei.</string>
+    <string name="settings__values__intro">Numere, limite, ore și ponderi pe care platforma le citește când are nevoie.</string>
     <string name="settings__values__keyLabel">Setare</string>
     <string name="settings__values__save">Salvează</string>
     <!-- %1 = name -->
@@ -148,7 +148,7 @@
     <string name="settings__discover__shelves__updated">Actualizate recent</string>
     <string name="settings__discover__shelves__classics">Clasici din domeniul public</string>
     <string name="settings__discover__shelves__categories">Câte un raft pentru fiecare categorie</string>
-    <string name="settings__rateLimits__intro">De câte ori pe oră poate face un cont fiecare acțiune. Conturile noi au limite mai strânse în primele ore (vezi „Un cont e nou timp de” mai sus). Comentariile și raportările au limitele lor, mai sus.</string>
+    <string name="settings__rateLimits__intro">De câte ori pe oră poate face un cont fiecare acțiune. Conturile noi au limite mai strânse la început (vezi „Un cont e nou timp de” mai sus). Comentariile și raportările au limite proprii mai sus.</string>
     <string name="settings__rateLimits__action">Acțiune</string>
     <string name="settings__rateLimits__newAccount">Cont nou, pe oră</string>
     <string name="settings__rateLimits__olderAccount">După aceea, pe oră</string>
@@ -156,7 +156,7 @@
     <string name="settings__rateLimits__actions__appeal">Contestații</string>
     <string name="settings__rateLimits__actions__moderator_mail">Mesaje către moderatori</string>
     <string name="settings__rateLimits__actions__picture_upload">Încărcări de poze</string>
-    <string name="settings__categories__intro">Ordinea pe care o văd cititorii în formularul de poveste nouă și în Descoperă. O categorie nouă vine într-o versiune nouă, cu numele în ambele limbi.</string>
+    <string name="settings__categories__intro">Ordinea văzută de cititori în formularul de poveste nouă și în Descoperă. Categoriile noi vin într-o versiune nouă, cu nume în ambele limbi.</string>
     <string name="settings__categories__listLabel">Categoriile, în ordine</string>
     <!-- %1 = position, %2 = total -->
     <string name="settings__categories__position">%1$s din %2$s</string>
@@ -164,7 +164,7 @@
     <string name="settings__categories__moveUp">Mută %1$s mai sus</string>
     <!-- %1 = name -->
     <string name="settings__categories__moveDown">Mută %1$s mai jos</string>
-    <string name="settings__names__intro">Nimeni nu le poate lua ca nume de utilizator sau pseudonim. Sunt blocate și variantele asemănătoare, de exemplu „adm1n”. Numele pe care le folosește platforma rămân rezervate.</string>
+    <string name="settings__names__intro">Nimeni nu le poate folosi ca nume de utilizator sau pseudonim. Sunt blocate și variantele asemănătoare, ca „adm1n”, și numele folosite de platformă.</string>
     <string name="settings__names__listLabel">Nume rezervate</string>
     <string name="settings__names__system">Nume al platformei</string>
     <string name="settings__names__addLabel">Numele de rezervat</string>
@@ -175,7 +175,7 @@
     <string name="settings__names__rules__anywhere">Oriunde într-un nume</string>
     <string name="settings__names__rules__whole_word">Ca cuvânt întreg</string>
     <string name="settings__names__rules__whole_name">Doar ca nume întreg</string>
-    <string name="settings__words__intro">Cuvinte pe care nu le poate conține un nume de utilizator sau un pseudonim, în fiecare limbă.</string>
+    <string name="settings__words__intro">Cuvinte pe care nu le poate conține un nume de utilizator sau pseudonim, pe limbă.</string>
     <string name="settings__words__language">Lista</string>
     <string name="settings__words__search">Caută un cuvânt</string>
     <!-- %1 = shown, %2 = total -->
@@ -188,16 +188,16 @@
     <string name="settings__words__remove">Elimină %1$s</string>
     <string name="settings__words__languages__ro">Română</string>
     <string name="settings__words__languages__en">English</string>
-    <string name="settings__nudge__intro">Când un comentariu conține unul dintre aceste cuvinte sau expresii, caseta de comentariu întreabă „Aici ne susținem unii pe alții. Vrei totuși să trimiți asta?” înainte de trimitere. E doar un îndemn, în browserul celui care scrie: nimic nu e blocat, păstrat, înregistrat sau raportat. Expresiile se potrivesc ca vorbe întregi, fără să conteze majusculele și diacriticele, și ambele liste sunt verificate oricare ar fi limba comentariului.</string>
+    <string name="settings__nudge__intro">Când un comentariu conține unul dintre aceste cuvinte sau expresii, caseta întreabă „Aici ne susținem unii pe alții. Trimiți totuși?” înainte de trimitere. E doar un îndemn, în browserul celui care scrie: nimic nu e blocat, păstrat, înregistrat sau raportat. Expresiile se potrivesc ca vorbe întregi, fără majuscule și diacritice, iar ambele liste se aplică în orice limbă.</string>
     <string name="settings__nudge__search">Caută o expresie</string>
     <string name="settings__nudge__empty">Nicio expresie de pe listă nu se potrivește.</string>
     <string name="settings__nudge__listLabel">Expresii de pe listă</string>
     <string name="settings__nudge__addLabel">Cuvânt sau expresie de adăugat (cel mult 60 de caractere)</string>
-    <string name="settings__markets__intro">România se deschide prima. Alte țări se deschid mai târziu, una câte una, fiecare după verificarea ei juridică. O limbă se deschide doar când sunt de serviciu moderatori care o citesc.</string>
+    <string name="settings__markets__intro">România se deschide prima; celelalte țări urmează una câte una, fiecare după verificarea juridică. O limbă se deschide doar când sunt de serviciu moderatori care o citesc.</string>
     <string name="settings__markets__languagesHeading">Limbi</string>
     <string name="settings__markets__languagesNote">Scriitorii aleg limba poveștii dintre cele deschise; celelalte apar ca „vine când avem moderatori care o citesc”. Interfața rămâne în engleză și română.</string>
     <string name="settings__markets__marketsHeading">Piețe</string>
-    <string name="settings__markets__marketsNote">O piață se deschide doar după ce verificarea ei juridică e gata și cel puțin una dintre limbile ei e deschisă. Doar proprietarul deschide o piață. Piața vine din țara conexiunii, păstrată doar ca cod de țară, niciodată ca adresă IP.</string>
+    <string name="settings__markets__marketsNote">O piață se deschide doar după verificarea juridică, cu cel puțin o limbă deschisă. Doar proprietarul deschide piețe. Piața vine din țara conexiunii, păstrată doar ca cod de țară, niciodată adresa IP.</string>
     <!-- %1 = name -->
     <string name="settings__markets__statusLabel">Starea pentru %1$s</string>
     <!-- %1 = name -->
@@ -270,9 +270,9 @@
     <string name="settings__ageRules__hints__countryCode">Două litere, de exemplu RO sau GB.</string>
     <string name="settings__ageRules__hints__regionCode">Lasă gol pentru toată țara; de exemplu QC pentru Quebec.</string>
     <string name="settings__ageRules__hints__blocked">Lasă gol când înscrierea nu e blocată niciodată.</string>
-    <string name="settings__ageRules__hints__reason">Rămâne în jurnalul de audit, cu valorile dinainte și de după.</string>
+    <string name="settings__ageRules__hints__reason">Intră în jurnalul de audit cu valorile dinainte și de după.</string>
     <string name="settings__ageRules__save">Salvează regula</string>
     <string name="settings__ageRules__saving">Se salvează…</string>
     <string name="settings__ageRules__cancel">Renunță</string>
-    <string name="settings__ageRules__saved">Salvat. Înscrierile noi urmează de acum noua regulă.</string>
+    <string name="settings__ageRules__saved">Salvat. Înscrierile noi urmează noua regulă de acum.</string>
 </resources>

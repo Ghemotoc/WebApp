@@ -63,7 +63,7 @@
     <string name="writing__newStory__category">Categorie</string>
     <string name="writing__newStory__tags">Etichete</string>
     <!-- %1 = count, %2 = max -->
-    <string name="writing__newStory__tagsHint">%1$s din %2$s etichete, despărțite prin virgulă. Majusculele și diacriticele nu contează. Etichetele noi apar după ce le aprobă echipa noastră.</string>
+    <string name="writing__newStory__tagsHint">%1$s din %2$s etichete, despărțite prin virgulă. Majusculele și diacriticele nu contează. Etichetele noi apar după ce le aprobă echipa.</string>
     <!-- %1 = max -->
     <string name="writing__newStory__tagsFull">%1$s din %1$s etichete. Scoate una ca să adaugi alta.</string>
     <string name="writing__newStory__tagPlaceholder">Adaugă o etichetă</string>
@@ -122,7 +122,7 @@
     <string name="writing__newStory__preview__noBlurb">Descrierea apare aici.</string>
     <string name="writing__newStory__preview__coverNote">Coperta automată e o Etichetă. Pasul 3 are încă patru variante; clasificarea vine la pasul 5.</string>
     <string name="writing__newStory__preview__changesTitle">Ce schimbă fiecare alegere</string>
-    <string name="writing__newStory__preview__changesText">Teatrul folosește scene și o listă de personaje. Poezia folosește așezarea pentru poezie. Categoria se schimbă și mai târziu; textul rămâne.</string>
+    <string name="writing__newStory__preview__changesText">Teatrul folosește scene și o listă de personaje. Poezia folosește așezarea pentru poezie. Dacă schimbi categoria mai târziu, textul rămâne.</string>
     <!-- %1 = count -->
     <plurals name="writing__newStory__preview__poems">
         <item quantity="one">%1$s poezie</item>

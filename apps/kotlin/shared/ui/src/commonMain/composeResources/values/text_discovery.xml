@@ -19,9 +19,9 @@
     <string name="discovery__discover__title">Citește</string>
     <!-- %1 = productName, %2 = formatted -->
     <plurals name="discovery__discover__introClassics">
-        <item quantity="one">Capitole noi de la scriitorii de pe %1$s și %2$s clasic, pe genuri și etichete.</item>
-        <item quantity="few">Capitole noi de la scriitorii de pe %1$s și %2$s clasice, pe genuri și etichete.</item>
-        <item quantity="other">Capitole noi de la scriitorii de pe %1$s și %2$s de clasice, pe genuri și etichete.</item>
+        <item quantity="one">Capitole noi de la scriitorii de pe %1$s și %2$s clasic gratuit, pe genuri și etichete.</item>
+        <item quantity="few">Capitole noi de la scriitorii de pe %1$s și %2$s clasice gratuite, pe genuri și etichete.</item>
+        <item quantity="other">Capitole noi de la scriitorii de pe %1$s și %2$s de clasice gratuite, pe genuri și etichete.</item>
     </plurals>
     <string name="discovery__lists__following">Noutăți de la scriitorii pe care îi urmărești</string>
     <string name="discovery__lists__followingEyebrow">Urmărești</string>
@@ -58,15 +58,15 @@
     <string name="discovery__lists__readerLibraryEyebrow">Bibliotecă</string>
     <string name="discovery__lists__shared">Cele mai distribuite săptămâna asta</string>
     <string name="discovery__lists__sharedEyebrow">Recomandate de cititori</string>
-    <string name="discovery__lists__followingLead">Capitole și povești noi de la scriitorii urmăriți, cele mai noi primele.</string>
+    <string name="discovery__lists__followingLead">Noutăți de la scriitorii urmăriți, cele mai noi primele.</string>
     <string name="discovery__lists__pickedLead">Povești din genurile alese la înscriere.</string>
     <string name="discovery__lists__updatedLead">Povești cu un capitol nou, cele mai recente primele.</string>
     <string name="discovery__lists__newLead">Poveștile începute cel mai recent.</string>
-    <string name="discovery__lists__completedLead">Toate capitolele publicate, gata de citit până la capăt.</string>
+    <string name="discovery__lists__completedLead">Toate capitolele publicate. Citește până la capăt.</string>
     <string name="discovery__lists__popularLead">Cele mai citite și apreciate în ultima vreme.</string>
     <string name="discovery__lists__risingLead">De la scriitori care publică de curând.</string>
     <string name="discovery__lists__classicsLead">Opere din domeniul public, gratuite pentru totdeauna.</string>
-    <string name="discovery__lists__sharedLead">Cel mai des trimise mai departe în ultimele 7 zile.</string>
+    <string name="discovery__lists__sharedLead">Cele mai trimise în ultimele 7 zile.</string>
     <!-- %1 = translator -->
     <string name="discovery__card__translatedBy">Tradus de %1$s</string>
     <string name="discovery__card__appOnly">Doar în aplicație</string>
@@ -120,7 +120,7 @@
     <string name="discovery__seeAll__loadingMore">Se încarcă…</string>
     <string name="discovery__seeAll__empty">Încă nu sunt povești aici.</string>
     <string name="discovery__seeAll__clearFilters">Șterge filtrele</string>
-    <string name="discovery__seeAll__followingSignedOut">Intră în cont să vezi poveștile noi ale scriitorilor urmăriți.</string>
+    <string name="discovery__seeAll__followingSignedOut">Intră în cont pentru poveștile noi ale scriitorilor urmăriți.</string>
     <string name="discovery__seeAll__logIn">Intră în cont</string>
     <string name="discovery__seeAll__unknownList">Nu există o astfel de listă.</string>
     <string name="discovery__seeAll__pickedSignedOut">Intră în cont pentru povești alese după ce îți place.</string>
@@ -149,7 +149,7 @@
     <string name="discovery__seeAll__lengths__short">Sub 10 capitole</string>
     <string name="discovery__seeAll__lengths__long">10 capitole sau mai multe</string>
     <string name="discovery__seeAll__leaveOut">Lasă deoparte</string>
-    <string name="discovery__seeAll__leaveOutHint">Poveștile cu 16+ sau 18+ pentru aceste motive nu apar.</string>
+    <string name="discovery__seeAll__leaveOutHint">Ascunde poveștile 16+ și 18+ clasificate pentru aceste motive.</string>
     <string name="discovery__seeAll__ratingSentence">Clasificările peste vârsta cititorului nu apar niciodată.</string>
     <string name="discovery__seeAll__otherLists">Alte liste</string>
     <string name="discovery__seeAll__sideLabel">Mai multe liste</string>
@@ -233,7 +233,7 @@
     <string name="discovery__cards__untitledNamed">%1$s, fără titlu</string>
     <string name="discovery__cards__openDraft">Deschide ciorna</string>
     <string name="discovery__cards__newStoryTitle">Începe o poveste nouă</string>
-    <string name="discovery__cards__newStoryText">O poezie, un eseu sau capitolul unu. Nimeni nu vede nimic până publici.</string>
+    <string name="discovery__cards__newStoryText">O poezie, un eseu sau capitolul unu. Privat până publici.</string>
     <!-- %1 = name -->
     <string name="discovery__cards__labelFor">Pentru %1$s</string>
     <!-- %1 = title -->
@@ -265,7 +265,7 @@
     <string name="discovery__popularIn__label">Populare în</string>
     <string name="discovery__popularIn__everywhere">Peste tot</string>
     <!-- %1 = country -->
-    <string name="discovery__popularIn__fallbackNote">%1$s: încă prea puține povești în clasament, deci acesta e clasamentul general.</string>
+    <string name="discovery__popularIn__fallbackNote">%1$s are încă prea puține povești în clasament. Arătăm clasamentul general.</string>
     <!-- %1 = writer -->
     <string name="discovery__suggestions__moreBy">Mai multe de %1$s</string>
     <string name="discovery__suggestions__likeThis">Povești asemănătoare</string>
@@ -283,7 +283,7 @@
     <string name="discovery__classicsPage__documentTitle">Clasici · %1$s</string>
     <string name="discovery__classicsPage__kicker">Clasici</string>
     <string name="discovery__classicsPage__titleNoCount">Cărți gratuite și complete</string>
-    <string name="discovery__classicsPage__lead">Fiecare cuvânt verificat cu sursa, cu sursa și licența numite.</string>
+    <string name="discovery__classicsPage__lead">Gratuite, integral. Fiecare cuvânt verificat cu sursa, cu sursa și licența numite.</string>
     <string name="discovery__classicsPage__howLink">Cum alegem și verificăm clasicii</string>
     <string name="discovery__classicsPage__passageLabel">Un fragment din clasici</string>
     <string name="discovery__classicsPage__readFromHere">Citește de aici</string>

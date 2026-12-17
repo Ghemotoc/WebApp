@@ -148,7 +148,7 @@
     <string name="people__readerLevel__rules__bookworm">10 povești terminate</string>
     <string name="people__readerLevel__rules__story_devourer">40 de povești terminate</string>
     <string name="people__readerLevel__noLevelYet">Încă niciun nivel de cititor</string>
-    <string name="people__readerLevel__explainer">Pentru cei care mai ales citesc. Nivelurile vin din capitole citite și povești terminate, niciodată din timp. Private până le pornești.</string>
+    <string name="people__readerLevel__explainer">Pentru cititori. Nivelurile cresc cu capitolele citite și poveștile terminate, niciodată cu timpul. Private până le pornești.</string>
     <string name="people__readerLevel__ladderLabel">Cele patru niveluri de cititor</string>
     <string name="people__readerLevel__current">nivelul actual</string>
     <string name="people__readerLevel__reached">atins</string>

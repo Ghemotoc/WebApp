@@ -50,7 +50,7 @@
     <string name="accountDeletion__closing__logOut">Deconectează-te</string>
     <string name="accountDeletion__closing__keepFailed">Nu am putut păstra contul. Încearcă din nou peste un minut.</string>
     <string name="accountDeletion__closing__kept">Bine ai revenit. Contul e din nou deschis.</string>
-    <string name="accountDeletion__closing__unusedChoices">Descarcă mai jos o copie a datelor; asta singură nu păstrează contul. Ca să-l păstrezi, alege Păstrez contul sau deschide orice altă pagină. După ștergere, poveștile și Atlasul lor stau 5 ani într-o arhivă privată; un cont nou cu același email le poate aduce înapoi din Setări.</string>
+    <string name="accountDeletion__closing__unusedChoices">Descărcarea unei copii a datelor de mai jos nu păstrează contul. Ca să-l păstrezi, alege Păstrez contul sau deschide orice altă pagină. După ștergere, poveștile și Atlasul lor stau 5 ani într-o arhivă privată; un cont nou cu același email le poate aduce înapoi din Setări.</string>
     <string name="accountDeletion__closing__keeping">Redeschidem contul…</string>
     <string name="accountDeletion__closing__title">Se închide.</string>
     <!-- %1 = date -->

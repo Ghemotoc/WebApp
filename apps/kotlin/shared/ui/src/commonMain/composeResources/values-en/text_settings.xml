@@ -3,24 +3,24 @@
 <resources>
     <string name="settings__documentTitle">Settings · Staff</string>
     <string name="settings__heading">Content settings</string>
-    <string name="settings__intro">Change how the platform works without a new release. Changes apply within a minute, and each one is logged with who, what, when and the before and after values.</string>
+    <string name="settings__intro">Change how the platform works without a release. Changes apply within a minute; each is logged with who, what, when and before and after values.</string>
     <string name="settings__auditLink">See every settings change in the audit log</string>
     <string name="settings__loading">Loading the settings…</string>
     <string name="settings__jumpTo">On this page</string>
     <string name="settings__saved">Saved. It applies within a minute.</string>
     <string name="settings__failures__not_allowed">Only the owner and admins can change settings.</string>
     <string name="settings__failures__invalid">That can’t be saved.</string>
-    <string name="settings__failures__not_found">That setting no longer exists. Reload the page.</string>
+    <string name="settings__failures__not_found">Setting no longer exists. Reload the page.</string>
     <string name="settings__failures__already_there">That’s already on the list.</string>
     <string name="settings__failures__unreachable">Couldn’t reach the database. Try again.</string>
-    <string name="settings__reasons__wrong_kind">The new value must be the same kind as the old one (a number stays a number).</string>
+    <string name="settings__reasons__wrong_kind">The new value must match the old kind (a number stays a number).</string>
     <string name="settings__reasons__below_zero">Numbers can’t go below zero.</string>
     <string name="settings__reasons__bad_item">Each item must be a word or a number of zero or more.</string>
     <string name="settings__reasons__repeated_item">Each item may appear only once.</string>
     <string name="settings__reasons__changed_parts">The value must keep every part.</string>
-    <string name="settings__reasons__typed_invalid">Type a number of zero or more, or a list separated by a comma and a space.</string>
-    <string name="settings__reasons__no_moderator">No moderator who reads this language is on the rota yet. Record the languages staff read on Staff › Roles first.</string>
-    <string name="settings__reasons__interface_language">The interface is in this language, so it stays open.</string>
+    <string name="settings__reasons__typed_invalid">Type a number of zero or more, or a list separated by comma and space.</string>
+    <string name="settings__reasons__no_moderator">No moderator who reads this language is on the rota. Record staff languages in Staff › Roles first.</string>
+    <string name="settings__reasons__interface_language">The interface uses this language, so it stays open.</string>
     <string name="settings__reasons__legal_check_not_done">This market’s legal check isn’t done yet.</string>
     <string name="settings__reasons__owner_only">Only the owner opens a market.</string>
     <string name="settings__reasons__no_open_language">None of this market’s languages is open yet.</string>
@@ -35,7 +35,7 @@
     <string name="settings__sections__nudge">Kind-words nudge</string>
     <string name="settings__sections__markets">Markets and languages</string>
     <string name="settings__sections__ageRules">Age rules by country</string>
-    <string name="settings__flags__intro">Flags let us switch something on later without new code. Each switch saves at once.</string>
+    <string name="settings__flags__intro">Flags switch things on later without new code. Each saves at once.</string>
     <string name="settings__flags__keyLabel">Flag</string>
     <string name="settings__flags__on">On</string>
     <string name="settings__flags__off">Off</string>
@@ -50,10 +50,10 @@
     <string name="settings__flags__names__social_login__label">Sign in with Google, Apple or Microsoft</string>
     <string name="settings__flags__names__social_login__description">Shows the three sign-in buttons. Leave it off until each provider is set up.</string>
     <string name="settings__flags__names__maintenance_mode__label">Maintenance mode</string>
-    <string name="settings__flags__names__maintenance_mode__description">When on, everyone except staff sees the maintenance page.</string>
+    <string name="settings__flags__names__maintenance_mode__description">When on, everyone but staff sees the maintenance page.</string>
     <string name="settings__flags__names__picture_uploads__label">Picture uploads</string>
-    <string name="settings__flags__names__picture_uploads__description">Covers and profile pictures. Every picture goes through the picture check first. Leave it off until the picture check’s services are connected.</string>
-    <string name="settings__values__intro">Counts, limits, hours and weights the platform reads each time it needs them.</string>
+    <string name="settings__flags__names__picture_uploads__description">Covers and profile pictures. Every picture passes the picture check first. Keep off until its services are connected.</string>
+    <string name="settings__values__intro">Counts, limits, hours and weights the platform reads when needed.</string>
     <string name="settings__values__keyLabel">Setting</string>
     <string name="settings__values__save">Save</string>
     <!-- %1 = name -->
@@ -148,7 +148,7 @@
     <string name="settings__discover__shelves__updated">Recently updated</string>
     <string name="settings__discover__shelves__classics">Public-domain classics</string>
     <string name="settings__discover__shelves__categories">One shelf for each category</string>
-    <string name="settings__rateLimits__intro">How many times an hour an account may do each action. New accounts get tighter limits for their first hours (see "An account counts as new for" above). Comments and reports have their own limits above.</string>
+    <string name="settings__rateLimits__intro">How often an hour an account may do each action. New accounts get tighter limits at first (see “An account counts as new for” above). Comments and reports have their own limits above.</string>
     <string name="settings__rateLimits__action">Action</string>
     <string name="settings__rateLimits__newAccount">New account, an hour</string>
     <string name="settings__rateLimits__olderAccount">After that, an hour</string>
@@ -156,7 +156,7 @@
     <string name="settings__rateLimits__actions__appeal">Appeals</string>
     <string name="settings__rateLimits__actions__moderator_mail">Messages to the moderators</string>
     <string name="settings__rateLimits__actions__picture_upload">Picture uploads</string>
-    <string name="settings__categories__intro">The order readers see on the new story form and on Discover. A new category arrives in a release, with its name in both languages.</string>
+    <string name="settings__categories__intro">The order readers see on the new story form and Discover. New categories arrive in a release, named in both languages.</string>
     <string name="settings__categories__listLabel">Categories in order</string>
     <!-- %1 = position, %2 = total -->
     <string name="settings__categories__position">%1$s of %2$s</string>
@@ -164,7 +164,7 @@
     <string name="settings__categories__moveUp">Move %1$s up</string>
     <!-- %1 = name -->
     <string name="settings__categories__moveDown">Move %1$s down</string>
-    <string name="settings__names__intro">Nobody can take these as a username or pen name. Look-alikes such as "adm1n" are blocked too. Names the platform itself uses stay reserved.</string>
+    <string name="settings__names__intro">Nobody can use these as a username or pen name. Look-alikes like "adm1n" are blocked too, as are names the platform uses.</string>
     <string name="settings__names__listLabel">Reserved names</string>
     <string name="settings__names__system">Platform name</string>
     <string name="settings__names__addLabel">Name to reserve</string>
@@ -175,7 +175,7 @@
     <string name="settings__names__rules__anywhere">Anywhere in a name</string>
     <string name="settings__names__rules__whole_word">As a whole word</string>
     <string name="settings__names__rules__whole_name">Only as the whole name</string>
-    <string name="settings__words__intro">Words a username or pen name may not contain, in each language.</string>
+    <string name="settings__words__intro">Words a username or pen name can’t contain, per language.</string>
     <string name="settings__words__language">List</string>
     <string name="settings__words__search">Find a word</string>
     <!-- %1 = shown, %2 = total -->
@@ -188,16 +188,16 @@
     <string name="settings__words__remove">Remove %1$s</string>
     <string name="settings__words__languages__ro">Română</string>
     <string name="settings__words__languages__en">English</string>
-    <string name="settings__nudge__intro">When a comment holds one of these words or phrases, the comment box asks “We’re a supportive place. Still want to send this?” before sending. It is only a nudge, in the commenter’s own browser: nothing is blocked, kept, logged or reported. Phrases match as whole words, ignoring capitals and accents, and both lists are checked whatever the comment’s language.</string>
+    <string name="settings__nudge__intro">When a comment holds one of these words or phrases, the comment box asks “We support each other here. Send this anyway?” before sending. Only a nudge, in the commenter’s browser: nothing is blocked, kept, logged or reported. Phrases match as whole words, ignoring capitals and accents, and both lists apply in every language.</string>
     <string name="settings__nudge__search">Find a phrase</string>
     <string name="settings__nudge__empty">No phrase on this list matches.</string>
     <string name="settings__nudge__listLabel">Phrases on the list</string>
     <string name="settings__nudge__addLabel">Word or phrase to add (up to 60 characters)</string>
-    <string name="settings__markets__intro">Romania opens first. Other countries open later, one by one, each after its legal check. A language opens only when moderators who read it are on the rota.</string>
+    <string name="settings__markets__intro">Romania opens first; other countries follow one by one, each after its legal check. A language opens only once moderators who read it are on the rota.</string>
     <string name="settings__markets__languagesHeading">Languages</string>
     <string name="settings__markets__languagesNote">Writers pick a story’s language from the open ones; the others show as "coming when we have moderators for it". The interface stays in English and Română.</string>
     <string name="settings__markets__marketsHeading">Markets</string>
-    <string name="settings__markets__marketsNote">A market opens only when its legal check is done and at least one of its languages is open. Only the owner opens a market. The market comes from the country of the connection, kept as a country code only, never the IP address.</string>
+    <string name="settings__markets__marketsNote">A market opens only after its legal check, with at least one open language. Only the owner opens markets. The market comes from the connection’s country, kept as a country code only, never the IP address.</string>
     <!-- %1 = name -->
     <string name="settings__markets__statusLabel">Status of %1$s</string>
     <!-- %1 = name -->
@@ -270,7 +270,7 @@
     <string name="settings__ageRules__hints__countryCode">Two letters, such as RO or GB.</string>
     <string name="settings__ageRules__hints__regionCode">Leave empty for the whole country; for example QC for Quebec.</string>
     <string name="settings__ageRules__hints__blocked">Leave empty when sign-up is never blocked.</string>
-    <string name="settings__ageRules__hints__reason">Kept in the audit log with the values before and after.</string>
+    <string name="settings__ageRules__hints__reason">Logged in the audit log with before and after values.</string>
     <string name="settings__ageRules__save">Save rule</string>
     <string name="settings__ageRules__saving">Saving…</string>
     <string name="settings__ageRules__cancel">Cancel</string>

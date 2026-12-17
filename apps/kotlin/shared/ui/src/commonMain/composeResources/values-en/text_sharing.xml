@@ -30,7 +30,7 @@
     <string name="sharing__dialog__copy">Copy link</string>
     <string name="sharing__dialog__copied">Link copied.</string>
     <string name="sharing__dialog__copyFailed">The browser blocked copying. Select the link and copy it.</string>
-    <string name="sharing__dialog__privacy">No name or tracking code in the link. Only total shares per chapter are counted, to help popular stories get found.</string>
+    <string name="sharing__dialog__privacy">No name or tracking code in the link. We count only total shares per chapter, to help popular stories get found.</string>
     <string name="sharing__dialog__otherWays">Other ways</string>
     <string name="sharing__dialog__sendInMessages">Send in Messages</string>
     <string name="sharing__dialog__quoteHint">Select up to 280 characters in the chapter, then press Share quote.</string>
@@ -55,7 +55,7 @@
     <string name="sharing__quote__own">Own picture</string>
     <string name="sharing__quote__ownUpload">Upload picture</string>
     <string name="sharing__quote__ownChange">Change picture</string>
-    <string name="sharing__quote__ownHint">JPEG, PNG or WebP, up to 5 MB, that you have the right to use. It’s checked first. Only you see it here.</string>
+    <string name="sharing__quote__ownHint">JPEG, PNG or WebP up to 5 MB that you have the right to use. It’s checked first. Only you see it here.</string>
     <string name="sharing__quote__picturesBlurred">Pictures are blurred so the words stay readable.</string>
     <string name="sharing__quote__ownChecking">Checking the picture. Use it once the check is done.</string>
     <string name="sharing__quote__ownWaiting">A moderator is checking the picture. Use it once approved.</string>
@@ -73,7 +73,7 @@
     <string name="sharing__quote__colours__sage">Sage</string>
     <string name="sharing__quote__colours__paper">Paper</string>
     <string name="sharing__quote__altLabel">Alt text for the image</string>
-    <string name="sharing__quote__altHint">Ready-made description for screen readers. Paste it as the picture’s description when posting.</string>
+    <string name="sharing__quote__altHint">A ready-made description for screen readers. Paste it as the picture’s description when posting.</string>
     <!-- %1 = story, %2 = writer, %3 = passage -->
     <string name="sharing__quote__altText">A quote card from %1$s by %2$s: “%3$s”</string>
     <!-- %1 = writer -->
@@ -92,7 +92,7 @@
     <string name="sharing__quote__failed">Couldn’t make the card. Try again.</string>
     <string name="sharing__quote__close">Close</string>
     <string name="sharing__limit__title">One quote card per chapter</string>
-    <string name="sharing__limit__body">One quote card per chapter, so chapters can’t be shared bit by bit. The link still works.</string>
+    <string name="sharing__limit__body">One quote card per chapter, so nobody shares a chapter bit by bit. The link still works.</string>
     <string name="sharing__limit__close">Close</string>
     <string name="sharing__limit__copyLink">Copy the link instead</string>
     <string name="sharing__limit__copied">Link copied.</string>
@@ -103,7 +103,7 @@
     <string name="sharing__picture__title">Picture card</string>
     <string name="sharing__picture__description">The picture with the story title, writer and a link to this spot.</string>
     <string name="sharing__picture__altLabel">Alt text for the image</string>
-    <string name="sharing__picture__altHint">Ready-made description for screen readers. Paste it as the picture’s description when posting.</string>
+    <string name="sharing__picture__altHint">A ready-made description for screen readers. Paste it as the picture’s description when posting.</string>
     <!-- %1 = story, %2 = writer, %3 = alt -->
     <string name="sharing__picture__altText">A picture from %1$s by %2$s: %3$s</string>
     <string name="sharing__picture__linkLabel">Link:</string>

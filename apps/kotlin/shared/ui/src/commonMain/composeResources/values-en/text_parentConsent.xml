@@ -86,10 +86,10 @@
     <!-- %1 = handle -->
     <string name="parentConsent__parent__withdrawnBody">@%1$s’s account is read-only. Questions? Write to us.</string>
     <string name="parentConsent__parent__goneHeading">This link no longer works</string>
-    <string name="parentConsent__parent__goneBody">Replaced by a newer email, or the account was deleted. Think it’s wrong? Write to us.</string>
+    <string name="parentConsent__parent__goneBody">Replaced by a newer email, or the account was deleted. A mistake? Write to us.</string>
     <string name="parentConsent__parent__loading">Loading…</string>
     <string name="parentConsent__parent__spotlightBox">Optional: also suggest my child and their stories to other readers.</string>
-    <string name="parentConsent__parent__spotlightHint">Such as in New and rising writers. Unticked changes nothing. Say yes later or take it back any time.</string>
+    <string name="parentConsent__parent__spotlightHint">Such as in New and rising writers. Leaving it unticked changes nothing. Say yes later, or take it back any time.</string>
     <string name="parentConsent__summary__heading">What your parent or guardian agreed to</string>
     <!-- %1 = date -->
     <string name="parentConsent__summary__agreedOn">Your parent or guardian agreed on %1$s.</string>

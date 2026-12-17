@@ -70,7 +70,7 @@
     <string name="reading__storyPage__appOnlyPill">In the app only</string>
     <!-- %1 = place, %2 = category -->
     <string name="reading__storyPage__rankingPlace">#%1$s in %2$s</string>
-    <string name="reading__storyPage__followNote">Get a notification for each new chapter. Unfollow any time.</string>
+    <string name="reading__storyPage__followNote">A notification for each new chapter. Unfollow any time.</string>
     <string name="reading__storyPage__newChapter">New</string>
     <string name="reading__storyPage__yes">Yes</string>
     <string name="reading__storyPage__no">No</string>
@@ -406,12 +406,12 @@
     <string name="reading__teaser__firstPart">You’re reading the first part</string>
     <string name="reading__teaser__promptTitle">Log in to read on</string>
     <!-- %1 = productName -->
-    <string name="reading__teaser__promptBody">Reading and writing on %1$s are free, with no tracking ads. Log in, or join: anyone 18 or over can, from any country.</string>
+    <string name="reading__teaser__promptBody">Reading and writing on %1$s are free, with no tracking ads. Log in, or join free.</string>
     <!-- %1 = productName -->
     <string name="reading__teaser__appsNote">%1$s is on the web for now. Desktop and phone apps come later.</string>
     <string name="reading__teaser__noPreviewTitle">No preview for this story</string>
-    <string name="reading__teaser__noPreviewBody_16_plus">Rated 16+. Visitors who aren’t logged in see the details, not the text.</string>
-    <string name="reading__teaser__noPreviewBody_18_plus">Rated 18+. Visitors who aren’t logged in see the details, not the text.</string>
+    <string name="reading__teaser__noPreviewBody_16_plus">Rated 16+. Visitors not logged in see the details, not the text.</string>
+    <string name="reading__teaser__noPreviewBody_18_plus">Rated 18+. Visitors not logged in see the details, not the text.</string>
     <string name="reading__teaser__noPreviewLogIn">Log in to see if you can read it</string>
     <!-- %1 = count -->
     <plurals name="reading__teaser__moreChapters">
@@ -483,7 +483,7 @@
     <string name="reading__embed__reportLabel__video">the video “%1$s”</string>
     <string name="reading__appOnly__title">This story is only in the app</string>
     <!-- %1 = writer, %2 = productName -->
-    <string name="reading__appOnly__body">%1$s publishes this in the %2$s app only, for more privacy, more control and chapters that are harder to copy.</string>
+    <string name="reading__appOnly__body">%1$s publishes this in the %2$s app only: more privacy, more control, chapters harder to copy.</string>
     <string name="reading__appOnly__backToStory">Back to the story</string>
     <string name="reading__adultQuestion__title">For mature readers</string>
     <!-- %1 = writer -->
