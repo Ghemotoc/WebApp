@@ -58,7 +58,8 @@ import { StoryChapterList, type ChapterListEdition } from './StoryChapterList';
 import { CopiedWorkNote } from './CopiedWorkNote';
 import { StoryAtGlance } from './StoryAtGlance';
 import { StoryHero } from './StoryHero';
-import { StoryLanguageNote } from './StoryLanguageNote';
+import { AboutEditionCard, StoryLanguageNote } from './StoryLanguageNote';
+import { MissingPartsBox } from './MissingPartsBox';
 import { StoryMiddleColumn } from './StoryMiddleColumn';
 import { StoryTagChips } from './StoryTagChips';
 import { StoryLabels } from './StoryLabels';
@@ -205,15 +206,21 @@ const lowerBandGrid =
 /**
  * The lower band (kit `.srows`, design version V83, board B01): on the left Tags, Ranked and the
  * labels with the content note; in the middle "Shared by the writer" and the advert; on the right
- * the writer's box. Under 1024 px the three stack in that order.
+ * the writer's box. Under 1024 px the three stack in that order. A classic opens the left column
+ * with "About this edition" (and "Why some are missing" for a collection we only partly have),
+ * above its tags, and its middle holds only the advert (boards B09, B21 and B24; Robert, 16 Dec
+ * 2026, 20:16 UTC: "about this edition ... is gonna go on the left side").
  *
  * @returns the band
  */
 function StoryLowerRow({ story }: { story: StoryPageData }) {
   return (
     <div className={`${lowerBandGrid} items-start pt-16 min-[1024px]:pt-18`}>
-      {/* Left (kit `.col-48`): Tags, Ranked, then the labels and the content note, 48 px apart. */}
+      {/* Left (kit `.col-48`): Tags, Ranked, then the labels and the content note, 48 px apart;
+          a classic's edition box and missing parts come first. */}
       <div className="grid min-w-0 content-start gap-12">
+        {story.writer.classicAuthor !== null && <AboutEditionCard story={story} />}
+        {story.writer.classicAuthor !== null && <MissingPartsBox story={story} />}
         <StoryTagChips tags={story.tags} />
         <RankBadges slug={story.slug} />
         <StoryLabels story={story} />

@@ -18,6 +18,7 @@ import { Button } from '@/components/ui/Button';
 import { InfoPill } from '@/components/ui/InfoPill';
 import { countryName } from '@/features/discovery/lib/countryNames';
 import { ReasonForm } from '@/features/moderation/components/ReasonForm';
+import { historicalYear } from '@/lib/historicalYear';
 
 import type { ClassicDetails, ClassicWork } from '../../api/classics';
 import type { ClassicChange } from '../../hooks/useClassics';
@@ -191,11 +192,17 @@ function CardFacts({ work, headingId }: { work: ClassicWork; headingId: string }
         {!work.detailsChecked && <InfoPill tone="gold">{t('classics.card.checkDetails')}</InfoPill>}
       </div>
       <p className="m-0 text-ink-muted">
-        {t('classics.card.byline', {
-          name: work.authorName,
-          year: work.authorDiedYear,
-          count: work.chapters.length,
-        })}
+        {work.authorDiedYear === null
+          ? // A living or unknown author (LIVING-1): no "(died …)".
+            t('classics.card.bylineNoYear', {
+              name: work.authorName,
+              count: work.chapters.length,
+            })
+          : t('classics.card.byline', {
+              name: work.authorName,
+              year: historicalYear(work.authorDiedYear, t),
+              count: work.chapters.length,
+            })}
       </p>
       <FreeMarketsList freeMarkets={work.freeMarkets} />
       <HiddenCountriesLine codes={work.hiddenInCountries} />

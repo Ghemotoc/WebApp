@@ -1122,6 +1122,7 @@
       "newAuthorName": "Author’s name, as the byline shows it",
       "newAuthorDied": "Year they died",
       "yearBeforeChristHint": "For a year before Christ, start with a minus: -428 is 428 BC.",
+      "newAuthorDiedHint": "Leave it empty for a living or unknown author. For a year before Christ, start with a minus: -428 is 428 BC.",
       "storyLegend": "The story",
       "title": "Title",
       "blurb": "Short description (optional)",
@@ -1179,6 +1180,9 @@
       "byline_one": "By {{name}} (died {{year}}) · {{count}} chapter",
       "byline_few": "By {{name}} (died {{year}}) · {{count}} chapters",
       "byline_other": "By {{name}} (died {{year}}) · {{count}} chapters",
+      "bylineNoYear_one": "By {{name}} · {{count}} chapter",
+      "bylineNoYear_few": "By {{name}} · {{count}} chapters",
+      "bylineNoYear_other": "By {{name}} · {{count}} chapters",
       "checkDetails": "Check the details before publishing",
       "fixTypo": "Fix a typo"
     },
@@ -1244,6 +1248,7 @@
       "noTranslator": "No translator",
       "chaptersOf": "{{count}} of {{total}}",
       "rightsOriginal": "Public domain (author died {{year}})",
+      "rightsNoYear": "Original text, no year of death listed",
       "rightsValues": {
         "public_domain": "Public domain",
         "signed_licence": "Signed licence",

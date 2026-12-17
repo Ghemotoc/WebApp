@@ -2765,7 +2765,7 @@ export type Database = {
       classic_authors: {
         Row: {
           created_at: string;
-          died_year: number;
+          died_year: number | null;
           id: string;
           name: string;
           updated_at: string;
@@ -2773,14 +2773,14 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           created_at?: string;
-          died_year: number;
+          died_year?: number | null;
           id?: string;
           name: string;
           updated_at?: string;
         };
         Update: {
           created_at?: string;
-          died_year?: number;
+          died_year?: number | null;
           id?: string;
           name?: string;
           updated_at?: string;
@@ -2790,9 +2790,11 @@ export type Database = {
       classic_works: {
         Row: {
           added_by_user_id: string;
+          anthem_kind: string | null;
           created_at: string;
           details_checked: boolean;
           first_published_year: number | null;
+          flag_country: string | null;
           kind: Database['public']['Enums']['classic_kind'];
           original_language: string;
           source_title: string;
@@ -2806,9 +2808,11 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           added_by_user_id: string;
+          anthem_kind?: string | null;
           created_at?: string;
           details_checked?: boolean;
           first_published_year?: number | null;
+          flag_country?: string | null;
           kind: Database['public']['Enums']['classic_kind'];
           original_language: string;
           source_title: string;
@@ -2821,9 +2825,11 @@ export type Database = {
         };
         Update: {
           added_by_user_id?: string;
+          anthem_kind?: string | null;
           created_at?: string;
           details_checked?: boolean;
           first_published_year?: number | null;
+          flag_country?: string | null;
           kind?: Database['public']['Enums']['classic_kind'];
           original_language?: string;
           source_title?: string;

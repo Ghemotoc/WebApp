@@ -225,3 +225,68 @@ export function coverWriterFit(name: string, look: CoverTitleLook): number {
   }
   return 0.3;
 }
+
+/** How much room an anthem's flag gets on a cover (ANTHEM-FLAGS-1, board B24). */
+export type CoverFlagRoom = 'full' | 'narrow' | 'none';
+
+/**
+ * Where the words end, in cqi from the cover's top: the title at its fitted size and the
+ * writer's line under it. It mirrors index.css (cover-label, cover-big, cover-words-by).
+ *
+ * @param title - the full title
+ * @param look - where the cover sets its title
+ * @param font - the title font
+ * @param writerName - the name under the title, if the place passes one
+ * @returns the height of the words' bottom edge, in cqi (the cover is 150 tall)
+ */
+function wordsBottomInCqi(
+  title: string,
+  look: CoverTitleLook,
+  font: CoverTitleFontKey,
+  writerName: string | undefined,
+): number {
+  const room = roomForTitle[look];
+  const fit = coverTitleFit(title, look, font);
+  const size = room.baseSize * fit;
+  const wordWidths = title
+    .trim()
+    .split(/\s+/)
+    .map((word) => wordWidthInEm(word, font));
+  const lines = linesFor(wordWidths, room.width / size, letterWidths[font].lower * 0.5);
+  // The label starts 18 down with 5 padding above and below; Big title and Initial start 13.5 down.
+  const top = look === 'label' ? 18 + 5 : 13.5;
+  const bottomPadding = look === 'label' ? 5 : 0;
+  let writerHeight = 0;
+  if (writerName !== undefined && writerName.trim() !== '') {
+    // 1em gap, the raspberry line with 0.9em under it, then one or two lines 1.3 tall.
+    const writerSize = roomForWriter[look].baseSize * coverWriterFit(writerName, look);
+    writerHeight = writerSize * (1 + 0.9 + 1.3 * MOST_WRITER_LINES) + 1;
+  }
+  return top + lines * room.lineHeight * size + writerHeight + bottomPadding;
+}
+
+/**
+ * Whether an anthem's flag fits under the words on a cover of 96 px or more (Robert's thread,
+ * 16 Dec 2026, board B24: "a long title wins"). The flag box is 40 wide and 26.7 tall, 15% of the
+ * height (22.5) from the foot, so its top sits at 100.8; narrowed to 28 wide it is 18.7 tall and
+ * its top sits at 108.8. The words need a 4 gap above the flag; when even the narrow flag would
+ * touch them, the cover draws no flag. Smaller covers show the title only or nothing (index.css),
+ * so they always have room.
+ *
+ * @param title - the full title
+ * @param look - where the cover sets its title
+ * @param font - the title font
+ * @param writerName - the name under the title, if the place passes one
+ * @returns full, narrow or none
+ */
+export function coverFlagRoom(
+  title: string,
+  look: CoverTitleLook,
+  font: CoverTitleFontKey,
+  writerName?: string,
+): CoverFlagRoom {
+  const wordsBottom = wordsBottomInCqi(title, look, font, writerName) + 4;
+  if (wordsBottom <= 100.8) return 'full';
+  if (wordsBottom <= 108.8) return 'narrow';
+  return 'none';
+}

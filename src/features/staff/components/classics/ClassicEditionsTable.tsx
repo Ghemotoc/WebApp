@@ -56,6 +56,8 @@ function Cell({ label, children }: { label: string; children: ReactNode }) {
 function RightsText({ edition }: { edition: ClassicWork }) {
   const { t } = useTranslation('staff');
   if (edition.languageCode === edition.originalLanguage) {
+    // A living or unknown author (LIVING-1) has no year to count from.
+    if (edition.authorDiedYear === null) return t('classics.editions.rightsNoYear');
     return t('classics.editions.rightsOriginal', {
       year: historicalYear(edition.authorDiedYear, t),
     });

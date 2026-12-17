@@ -98,7 +98,8 @@ begin
     end if;
     return clean_title || ': withdrawn (' || removed || ' chapters unpublished)';
   end if;
-  -- Step 2: the author (one row per name).
+  -- Step 2: the author (one row per name). "author_died": null (a living or unknown author, such as
+  -- a modern anthem's lyricist, LIVING-1) saves an author with no year of death.
   insert into public.classic_authors (name, died_year) values (work ->> 'author', (work ->> 'author_died')::integer)
   on conflict (name) do nothing;
   select classic_authors.id into author_id from public.classic_authors where classic_authors.name = work ->> 'author';
@@ -193,6 +194,22 @@ begin
       'Hidden where still under copyright (Robert, 27 Nov 2026)',
       jsonb_build_object('hidden_in_countries', work -> 'hidden_in_countries'));
   end if;
+  -- Step 3e: an anthem says what kind it is and whose it is (ANTHEM-FLAGS; Robert, 16 Dec 2026,
+  -- 19:39 UTC): "anthem_kind" (national_official, regional, town or historic) and "flag_country"
+  -- (ISO 3166, two letters). Only a national_official anthem shows its country's flag. A second
+  -- run corrects them; a work without the fields is left as it is.
+  if work ? 'anthem_kind' and exists (select 1 from public.classic_works
+       where classic_works.story_id = saved_story_id
+         and (classic_works.anthem_kind, classic_works.flag_country) is distinct from
+             (nullif(work ->> 'anthem_kind', ''), upper(nullif(work ->> 'flag_country', '')))) then
+    update public.classic_works
+    set anthem_kind = nullif(work ->> 'anthem_kind', ''), flag_country = upper(nullif(work ->> 'flag_country', ''))
+    where classic_works.story_id = saved_story_id;
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+    values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
+      'Anthem kind and country (Robert, 16 Dec 2026)',
+      jsonb_build_object('anthem_kind', work -> 'anthem_kind', 'flag_country', work -> 'flag_country'));
+  end if;
   -- Step 3d: a work that only needed its details (Step 3c) keeps its text as it is.
   if coalesce((work ->> 'details_only')::boolean, false) then
     return clean_title || ': details saved';
@@ -282,3 +299,82 @@ begin
     clean_title, added, published, repaired, removed);
 end;
 $loader$;
+
+-- An author fix (the classics loader thread's ask, 16 Dec 2026): a pack line
+-- {"author_fix": {"name": "...", "died_year": 1780, "rename_to": "...", "merge_into": "..."}}
+-- corrects a classic author through Load classics, never through hand-written staging SQL. Each
+-- key is optional: merge_into moves every story of "name" to that author and deletes the empty
+-- row (or renames "name" to it when no such author exists yet); rename_to renames, refusing a
+-- name another author already has; died_year sets the year ("died_year": null for a living or
+-- unknown author, LIVING-1). Every change goes to the audit log. A second run changes nothing.
+create or replace function pg_temp.fix_classic_author(fix jsonb) returns text
+language plpgsql as $fixer$
+declare
+  owner_id uuid;
+  classics_id uuid := public.classics_account_id();
+  author public.classic_authors;
+  target public.classic_authors;
+  wanted_name text := btrim(fix ->> 'name');
+  new_name text;
+  moved integer := 0;
+  done text[] := '{}';
+begin
+  -- Step 1: the owner account stands in as the staff member, as in load_classic().
+  select staff_roles.user_id into owner_id from public.staff_roles
+  where staff_roles.role = 'owner' order by staff_roles.created_at limit 1;
+  if owner_id is null then
+    raise exception 'No owner account was found in staff_roles; give your account the owner role first.';
+  end if;
+  select * into author from public.classic_authors where classic_authors.name = wanted_name;
+  if not found then
+    return wanted_name || ': no such author, nothing fixed';
+  end if;
+  -- Step 2: merge into another author, or take its name when it doesn't exist yet.
+  new_name := btrim(fix ->> 'merge_into');
+  if new_name is not null and new_name <> author.name then
+    select * into target from public.classic_authors where classic_authors.name = new_name;
+    if found then
+      update public.stories set classic_author_id = target.id where stories.classic_author_id = author.id;
+      get diagnostics moved = row_count;
+      delete from public.classic_authors where classic_authors.id = author.id;
+      done := done || format('merged into %s (%s stories moved)', new_name, moved);
+      insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
+      values (owner_id, 'classics.author_fixed', 'classic_authors', target.id::text, classics_id,
+        'Author merged (classics loader thread, 16 Dec 2026)',
+        jsonb_build_object('author_id', author.id, 'name', author.name, 'died_year', author.died_year),
+        jsonb_build_object('author_id', target.id, 'name', target.name, 'stories_moved', moved));
+      author := target;
+    else
+      fix := fix || jsonb_build_object('rename_to', new_name);
+    end if;
+  end if;
+  -- Step 3: a new name, kept unique (classic_authors.name is unique).
+  new_name := btrim(fix ->> 'rename_to');
+  if new_name is not null and new_name <> author.name then
+    if exists (select 1 from public.classic_authors where classic_authors.name = new_name) then
+      raise exception '%: "%" is already an author; use merge_into to join them', author.name, new_name;
+    end if;
+    update public.classic_authors set name = new_name, updated_at = now() where classic_authors.id = author.id;
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
+    values (owner_id, 'classics.author_fixed', 'classic_authors', author.id::text, classics_id,
+      'Author renamed (classics loader thread, 16 Dec 2026)',
+      jsonb_build_object('name', author.name), jsonb_build_object('name', new_name));
+    done := done || format('renamed to %s', new_name);
+    author.name := new_name;
+  end if;
+  -- Step 4: the year of death; null is a value of its own (LIVING-1).
+  if fix ? 'died_year' and (fix ->> 'died_year')::integer is distinct from author.died_year then
+    update public.classic_authors set died_year = (fix ->> 'died_year')::integer, updated_at = now()
+    where classic_authors.id = author.id;
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
+    values (owner_id, 'classics.author_fixed', 'classic_authors', author.id::text, classics_id,
+      'Author year of death corrected (classics loader thread, 16 Dec 2026)',
+      jsonb_build_object('died_year', author.died_year), jsonb_build_object('died_year', fix -> 'died_year'));
+    done := done || format('died_year %s', coalesce(fix ->> 'died_year', 'none'));
+  end if;
+  if cardinality(done) = 0 then
+    return wanted_name || ': nothing to fix';
+  end if;
+  return wanted_name || ': ' || array_to_string(done, ', ');
+end;
+$fixer$;
