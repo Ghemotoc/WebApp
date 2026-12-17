@@ -132,10 +132,11 @@ test.describe('Website pages by language (LANG-1)', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
   });
 
-  test('a language no market offers, or an unknown page, is "page not found"', async ({
-    browser,
-  }) => {
-    for (const address of ['/da', '/nb/help', '/ro/no-such-page']) {
+  test('an unknown page is "page not found", in any language', async ({ browser }) => {
+    // Every prefixed language has a market listing it (MARKETS-2a seeds the Nordic ones, closed),
+    // so a language address itself is never "not found"; a page that doesn't exist is. A visitor
+    // who chose English follows to the plain address first (LANG-1).
+    for (const address of ['/no-such-page', '/ro/no-such-page', '/sv/no-such-page']) {
       const page = await openWithChoice(browser, address, 'en');
       await expect(
         page.getByRole('heading', { level: 2, name: 'This page isn’t here' }),
@@ -191,7 +192,7 @@ test.describe('Website pages by language (LANG-1)', () => {
     // Swedish is not listed yet: no alternate points there.
     expect(html).not.toContain('hreflang="sv"');
     expect(html).toContain('<meta property="og:title" content="Getting started">');
-    // A language no market offers is not for search engines.
+    // A language no market lists yet (Danish, closed) is not for search engines.
     const unknown = await request.get('/da');
     expect(unknown.headers()['x-robots-tag']).toBe('noindex');
   });

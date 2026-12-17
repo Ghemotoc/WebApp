@@ -26,7 +26,7 @@
  * canonical link names the address with the place, so search engines list one address per page.
  * Each page also names its other languages and countries (hreflang) for every open market, plus
  * x-default for visitors from anywhere else (Romania's English page). An
- * address whose place isn't a market gets noindex.
+ * address whose language no open market lists gets noindex.
  * The page's own words (the home page's headline, introduction and reasons, or a help page's
  * title and body) also go into the app's root as real HTML text (GROWTH-1, the SEO review of
  * 26 Nov 2026): Bing and most AI crawlers never run JavaScript, so without it they read an empty
@@ -896,9 +896,12 @@ async function readPage(request: Request, address: WebsiteAddress, host: Website
   // The language comes only from the address (LANG-1): English when it names none. A language
   // no market offers has no page.
   const language = address.place?.language ?? plainAddressLanguage;
-  if (!isKnownPlace(markets, { country: '', language })) {
-    return { markets, place: null, head: null };
-  }
+  // A language a market offers but doesn't list yet (a closed Nordic language) still opens in
+  // the app, but is not for search engines until staff list it (LANG-1: hreflang names listed
+  // languages only), so it is read as no place here too.
+  const isForSearch =
+    isKnownPlace(markets, { country: '', language }) && isListedForSearch(markets, language);
+  if (!isForSearch) return { markets, place: null, head: null };
   // The visitor's country only picks a country's own wording where one exists (legal, prices);
   // with none, the shared page answers.
   const country = countryOfConnection(request, host.cloudflareCountry) ?? '';
@@ -907,12 +910,25 @@ async function readPage(request: Request, address: WebsiteAddress, host: Website
 }
 
 /**
+ * Whether search engines may index a page in this language: English always, any other language
+ * only once an open market lists it (the same list the hreflang links come from).
+ *
+ * @param markets - the markets list
+ * @param language - the page's language
+ * @returns true when the language is English or listed
+ */
+function isListedForSearch(markets: WebsiteMarket[], language: string): boolean {
+  if (language === plainAddressLanguage) return true;
+  return listedLanguagesOf(markets).includes(language);
+}
+
+/**
  * Answers a request for a website page with the app's page and its head tags.
  *
  * @param request - the incoming request
  * @param host - how to get index.html, the markets and the page's head
- * @returns the page with its tags; noindex for an unknown help address, a place that isn't a
- *   market or a hidden page; unchanged for any other address or when the database can't be reached
+ * @returns the page with its tags; noindex for an unknown help address, a language no open
+ *   market lists or a hidden page; unchanged for any other address or when the database can't be reached
  */
 export async function handleWebsitePage(
   request: Request,
