@@ -149,7 +149,7 @@ test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
 
   test('nothing is public until the writer turns an area on', async ({ browser }) => {
     const visitor = await openAs(browser, null, `${readerBase}/characters`);
-    await expect(visitor.getByText('This isn’t available.', { exact: false })).toBeVisible();
+    await expect(visitor.getByText('Not available.', { exact: false })).toBeVisible();
     await visitor.goto(`/s/${storySlug}`);
     await expect(visitor.getByRole('heading', { name: 'The story’s world' })).toHaveCount(0);
     await visitor.context().close();
@@ -190,7 +190,7 @@ test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
     await expectLowerBandOrder(visitor, false);
     // An area that is off says so, the same way as a story the reader can't read.
     await visitor.goto(`${readerBase}/world`);
-    await expect(visitor.getByText('This isn’t available.', { exact: false })).toBeVisible();
+    await expect(visitor.getByText('Not available.', { exact: false })).toBeVisible();
     await visitor.context().close();
     expect(await publicCharacterNames(browser, null)).toEqual(['Ana', 'Cezar']);
   });
@@ -321,7 +321,7 @@ test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
     await expect(areas.getByRole('switch', { name: 'Timeline' })).not.toBeChecked();
     await page.context().close();
     const visitor = await openAs(browser, null, `${readerBase}/timeline`);
-    await expect(visitor.getByText('This isn’t available.', { exact: false })).toBeVisible();
+    await expect(visitor.getByText('Not available.', { exact: false })).toBeVisible();
     await visitor.context().close();
   });
   test('the band shows the cover and the writer, and a world entry has its own page', async ({
@@ -343,7 +343,7 @@ test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
     await visitor.emulateMedia({ reducedMotion: 'reduce' });
     await expect(visitor.getByTestId('atlas-public-cover')).toBeVisible();
     await expect(visitor.getByTestId('atlas-public-byline')).toHaveText(
-      /^.+ by .+, shared by the writer\. Only what the writer shares/,
+      /^.+ by .+\. What the writer shares/,
     );
     await expect(
       visitor.getByRole('heading', { level: 1, name: 'The story’s world' }),

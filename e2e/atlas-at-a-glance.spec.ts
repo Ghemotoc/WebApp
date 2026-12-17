@@ -118,7 +118,9 @@ test.describe('Story Atlas at a glance (S1-E17-01 to S1-E17-06)', () => {
     await expect(page.locator('#atlas-logline-save')).toHaveText('Saved');
     // A word target the database wouldn't take waits with a plain message.
     await page.getByRole('textbox', { name: 'Word target' }).fill('0');
-    await expect(page.locator('#atlas-word-target-save')).toHaveText(/whole number of words/);
+    await expect(page.locator('#atlas-word-target-save')).toHaveText(
+      /whole number from 1 to 5,000,000/,
+    );
     await page.getByRole('textbox', { name: 'Word target' }).fill('60000');
     await expect(page.locator('#atlas-word-target-save')).toHaveText('Saved');
 
@@ -152,7 +154,7 @@ test.describe('Story Atlas at a glance (S1-E17-01 to S1-E17-06)', () => {
     await expect(page.locator('#atlas-linked-label-save')).toHaveText('Saved');
     const address = page.getByRole('textbox', { name: 'Web address' });
     await address.fill('ftp://example.com/board');
-    await expect(page.locator('#atlas-linked-address-save')).toHaveText(/starts with http/);
+    await expect(page.locator('#atlas-linked-address-save')).toHaveText(/starting with http/);
     await address.fill('https://example.com/board');
     await expect(page.locator('#atlas-linked-address-save')).toHaveText('Saved');
     const open = page.getByRole('link', { name: /Open Mood board/ });
@@ -195,7 +197,7 @@ test.describe('Story Atlas at a glance (S1-E17-01 to S1-E17-06)', () => {
 
   test('another writer can’t open someone else’s plan', async ({ browser }) => {
     const page = await openAs(browser, 'teacher', '/plan/s/statia-meteo-seed01');
-    await expect(page.getByText('Couldn’t find that story on this account.')).toBeVisible();
+    await expect(page.getByText('Story not found on this account.')).toBeVisible();
     await expect(page.getByText('Story details')).toHaveCount(0);
     await page.context().close();
   });

@@ -46,7 +46,7 @@ describe('CommentPauseField', () => {
     renderWithProviders(<FieldWithAnswer pausedUntil={null} />, 'en');
     expect(pauseSwitch()).toHaveAttribute('aria-checked', 'false');
     expect(pauseSwitch()).toHaveAccessibleDescription(
-      'Comments already posted stay, and reporting still works.',
+      'Posted comments stay; reporting still works.',
     );
     expect(screen.queryByRole('group', { name: 'For how long' })).toBeNull();
   });
@@ -57,7 +57,7 @@ describe('CommentPauseField', () => {
     expect(pauseSwitch()).toHaveAttribute('aria-checked', 'true');
     expect(screen.getByRole('radio', { name: '24 hours' })).toBeChecked();
     expect(pauseSwitch()).toHaveAccessibleDescription(
-      'Comments already posted stay, and reporting still works. Paused until Saturday 21 November, 17:40.',
+      'Posted comments stay; reporting still works. Paused until Saturday 21 November, 17:40.',
     );
     expect(screen.getByTestId('answer')).toHaveTextContent('24h');
   });
@@ -67,7 +67,7 @@ describe('CommentPauseField', () => {
     fireEvent.click(pauseSwitch());
     fireEvent.click(screen.getByRole('radio', { name: '7 days' }));
     expect(pauseSwitch()).toHaveAccessibleDescription(
-      'Comments already posted stay, and reporting still works. Paused until Friday 27 November, 17:40.',
+      'Posted comments stay; reporting still works. Paused until Friday 27 November, 17:40.',
     );
     expect(screen.getByTestId('answer')).toHaveTextContent('7d');
   });
@@ -84,7 +84,7 @@ describe('CommentPauseField', () => {
     renderWithProviders(<FieldWithAnswer pausedUntil="2026-11-23T10:15:00Z" />, 'en');
     expect(pauseSwitch()).toHaveAttribute('aria-checked', 'true');
     expect(pauseSwitch()).toHaveAccessibleDescription(
-      'Comments already posted stay, and reporting still works. Paused until Monday 23 November, 11:15.',
+      'Posted comments stay; reporting still works. Paused until Monday 23 November, 11:15.',
     );
     expect(screen.queryByRole('group', { name: 'For how long' })).toBeNull();
     fireEvent.click(pauseSwitch());
@@ -104,7 +104,7 @@ describe('CommentPauseField', () => {
     expect(
       screen.getByRole('switch', { name: 'Oprește comentariile noi' }),
     ).toHaveAccessibleDescription(
-      'Comentariile deja scrise rămân, iar raportarea funcționează în continuare. Oprite până sâmbătă, 21 noiembrie, 17:40.',
+      'Comentariile scrise rămân; raportarea merge în continuare. Oprite până sâmbătă, 21 noiembrie, 17:40.',
     );
   });
 });

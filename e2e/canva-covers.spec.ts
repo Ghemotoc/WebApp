@@ -107,13 +107,13 @@ test.describe('design a cover in Canva (S1-E3-12)', () => {
 
   test('saying no on the consent page shares nothing', async ({ browser }) => {
     const page = await openAsWriter(browser, settingsAddress);
-    await expect(page.getByText('Canva’s rules apply there')).toBeVisible();
+    await expect(page.getByText('under Canva’s rules')).toBeVisible();
     const tab = await pressDesignInCanva(page);
     await expect(tab.getByRole('heading', { name: /connect your account/ })).toBeVisible();
     await tab.getByRole('link', { name: 'Cancel' }).click();
     // Board D11: the heading says it, the line under it says why.
     await expect(tab.getByRole('heading', { level: 1, name: 'Nothing was shared' })).toBeVisible();
-    await expect(tab.getByText('nothing was shared with Canva')).toBeVisible();
+    await expect(tab.getByText('so nothing was shared')).toBeVisible();
     await expect(tab.getByRole('link', { name: 'Back to story settings' })).toBeVisible();
     expect(
       runSql(`select count(*) from public.canva_connections where user_id = '${writerId}'`),
@@ -135,7 +135,7 @@ test.describe('design a cover in Canva (S1-E3-12)', () => {
     await expect(tab.getByRole('heading', { level: 1, name: 'The cover is saved' })).toBeVisible();
     await expect(tab.getByText('Waiting for a check')).toBeVisible();
     // The seed story is All ages, so the cover waits for a moderator (ADMIN-2e1b).
-    await expect(tab.getByText(/up to two days when a person/)).toBeVisible();
+    await expect(tab.getByText(/up to two days if a moderator/)).toBeVisible();
     expect(
       runSql(
         `select cover_kind || ' ' || (cover_tall_path like '${storyId}/%')::text from public.stories where id = '${storyId}'`,
@@ -151,7 +151,7 @@ test.describe('design a cover in Canva (S1-E3-12)', () => {
     await page.evaluate(() =>
       document.dispatchEvent(new Event('visibilitychange', { bubbles: true })),
     );
-    const arrived = page.getByRole('status').filter({ hasText: 'Your new cover from Canva' });
+    const arrived = page.getByRole('status').filter({ hasText: 'The new Canva cover is here' });
     await expect(arrived).toBeVisible();
     await expect(arrived.getByText(/Waiting for a/)).toBeVisible();
     expect(approveWaitingPictures(`story_id = '${storyId}'`)).toBe('1');

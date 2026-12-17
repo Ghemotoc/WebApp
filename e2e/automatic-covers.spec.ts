@@ -57,13 +57,13 @@ test.describe('automatic covers (S1-E3-13)', () => {
 
     // The automatic-cover box, with the design the story would get.
     await expect(
-      page.getByText('Skip this and we’ll give your story one of these covers automatically.', {
+      page.getByText('Skip this and we pick one of these covers.', {
         exact: false,
       }),
     ).toBeVisible();
-    const rightNow = page.getByText(/Right now: .+, picked for you automatically\./);
+    const rightNow = page.getByText(/Now: .+, picked automatically\./);
     await expect(rightNow).toBeVisible();
-    const namedDesign = (await rightNow.textContent())?.match(/Right now: (.+), picked/)?.[1];
+    const namedDesign = (await rightNow.textContent())?.match(/Now: (.+), picked/)?.[1];
     expect(namedDesign).toBeTruthy();
 
     // The preview already draws that design (its data attribute is the design key).
@@ -83,9 +83,7 @@ test.describe('automatic covers (S1-E3-13)', () => {
     await page.getByRole('button', { name: 'Back', exact: true }).click();
     await page.getByRole('textbox', { name: 'Title' }).fill(title);
     await goToNewStoryStep(page, 'Cover');
-    await expect(
-      page.getByText(`Right now: ${namedDesign ?? ''}, picked for you automatically.`),
-    ).toBeVisible();
+    await expect(page.getByText(`Now: ${namedDesign ?? ''}, picked automatically.`)).toBeVisible();
 
     // Create with the automatic cover: the card on Your writing draws the same design, with the
     // full title, and the database stores nothing for the cover.

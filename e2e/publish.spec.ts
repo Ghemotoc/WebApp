@@ -131,7 +131,7 @@ test.describe('publish, update, unpublish and schedule (S1-E3-03)', () => {
     await expect(tellSwitch).toBeChecked();
     // The number comes from the database (chapter_followers_to_tell()), read through the API.
     await expect(tellSwitch).toHaveAccessibleDescription(
-      /^(\d[\d,]* followers? gets? a notification when it goes out\.|No followers yet, so nobody gets a notification\.)$/,
+      /^(\d[\d,]* followers? gets? a notification\.|No followers yet, so no notifications\.)$/,
     );
     // From 1024 px Preview is in the editor's bar, not the dialog (board D06).
     await page.keyboard.press('Escape');
@@ -234,14 +234,12 @@ test.describe('publish, update, unpublish and schedule (S1-E3-03)', () => {
     const page = await openEditor(browser, 'publish1', { timezoneId: 'Europe/Stockholm' });
     const panel = publishPanel(page);
     await pickLater(panel);
-    await expect(panel.getByText('It goes live within 5 minutes of this time.')).toBeVisible();
+    await expect(panel.getByText('Goes live within 5 minutes of this time.')).toBeVisible();
 
     // A date in the past is refused.
     await panel.getByLabel('Day', { exact: true }).fill('2020-01-01');
     await panel.getByRole('button', { name: 'Schedule chapter' }).click();
-    await expect(panel.getByRole('alert')).toHaveText(
-      'Pick a date and time in the future, at most a year ahead.',
-    );
+    await expect(panel.getByRole('alert')).toHaveText('Pick a future time, within a year.');
 
     // 1 January next year at 09:30 on the writer's clock in Stockholm (UTC+1 in winter).
     const nextYear = new Date().getUTCFullYear() + 1;

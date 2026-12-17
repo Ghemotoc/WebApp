@@ -74,7 +74,7 @@ describe('PublishPanel: the last chapter (CALM-6)', () => {
     expect(lastSwitch()).toHaveAccessibleDescription('Readers see chapter 15 of an ongoing story.');
     fireEvent.click(lastSwitch());
     expect(lastSwitch()).toHaveAccessibleDescription(
-      'Readers see “of 15”, and the story turns Completed when this chapter is out.',
+      'Readers see “of 15”, and the story turns Completed once it’s out.',
     );
     fireEvent.click(screen.getByRole('button', { name: 'Publish chapter 15' }));
     expect(onAction).toHaveBeenCalledWith({ kind: 'publish', asLast: true, tellFollowers: true });
@@ -94,17 +94,15 @@ describe('PublishPanel: the last chapter (CALM-6)', () => {
   it('a draft after a marked chapter says publishing it takes the mark off', () => {
     renderPanel('draft', lastStateWith({ markedNumber: 14 }));
     expect(
-      screen.getByText(
-        'Chapter 14 is marked as the last. Publishing this one takes that mark off.',
-      ),
+      screen.getByText('Chapter 14 is marked last. Publishing this removes the mark.'),
     ).toBeInTheDocument();
     // Board D06: and what happens to the story either way.
     expect(
-      screen.getByText('The story goes back to Ongoing, and readers see “Chapter 15”.'),
+      screen.getByText('The story returns to Ongoing; readers see “Chapter 15”.'),
     ).toBeInTheDocument();
     fireEvent.click(lastSwitch());
     expect(
-      screen.getByText('Readers see “Chapter 15 of 15”, and the story stays Completed.'),
+      screen.getByText('Readers see “Chapter 15 of 15”; the story stays Completed.'),
     ).toBeInTheDocument();
   });
 
@@ -138,15 +136,13 @@ describe('PublishPanel: the Publish dialog (board D06)', () => {
     renderPanel('draft', lastStateWith());
     const tellSwitch = screen.getByRole('switch', { name: 'Tell followers' });
     expect(tellSwitch).toHaveAttribute('aria-checked', 'true');
-    expect(tellSwitch).toHaveAccessibleDescription(
-      '1,284 followers get a notification when it goes out.',
-    );
+    expect(tellSwitch).toHaveAccessibleDescription('1,284 followers get a notification.');
   });
 
   it('a writer with no followers is told nobody gets a notification', () => {
     renderPanel('draft', lastStateWith(), { followersToTell: 0 });
     expect(screen.getByRole('switch', { name: 'Tell followers' })).toHaveAccessibleDescription(
-      'No followers yet, so nobody gets a notification.',
+      'No followers yet, so no notifications.',
     );
   });
 

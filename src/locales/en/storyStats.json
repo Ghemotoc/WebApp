@@ -1,13 +1,13 @@
 {
   "title": "Story stats",
-  "intro": "Every number is a total. No reader is ever named, and anything under 5 shows as fewer than 5.",
+  "intro": "Totals only. Readers are never named; under 5 shows as fewer than 5.",
   "breadcrumbLabel": "Where you are",
   "writing": "Writing",
   "everyStory": "Every story",
   "download": "Download CSV",
   "fileName": "{{title}} stats {{first}} to {{last}}.csv",
-  "loadFailed": "The stats didn't load. Try again in a moment.",
-  "notFound": "This story can't be found among the stories you write.",
+  "loadFailed": "Couldn’t load stats. Try again.",
+  "notFound": "Story not found among the stories you write.",
   "fewerThanFive": "fewer than 5",
   "filters": {
     "story": "Story",
@@ -25,7 +25,7 @@
     "compare": "Compare with the period before",
     "range": "{{first}} to {{last}}",
     "rangeCompared": "{{first}} to {{last}}, compared with {{beforeFirst}} to {{beforeLast}}",
-    "datesMissing": "Choose both dates, the first on or before the second."
+    "datesMissing": "Choose both dates, the first no later than the second."
   },
   "totals": {
     "heading": "Totals",
@@ -43,7 +43,7 @@
   },
   "chapters": {
     "heading": "Chapters",
-    "note": "The same numbers as on the writer dashboard, free for every writer.",
+    "note": "Same numbers as the writer dashboard, free for every writer.",
     "chapter": "Chapter",
     "chapterNumber": "Chapter {{position}}",
     "reads": "Reads",
@@ -60,9 +60,9 @@
   },
   "readThrough": {
     "heading": "Read-through",
-    "note": "Of the readers who started chapter 1, the share who reached each chapter.",
+    "note": "Share of chapter 1 readers who reached each chapter.",
     "oneStory": "Pick one story to see its read-through.",
-    "starters": "Readers who started chapter 1 in the period: {{value}}",
+    "starters": "Started chapter 1 in the period: {{value}}",
     "reached": "Readers who reached it",
     "percent": "Share",
     "endLabel": "{{percent}} reached chapter {{position}}",
@@ -92,13 +92,13 @@
   },
   "rates": {
     "heading": "Likes and comments per 100 reads",
-    "note": "Chapter by chapter, so a short chapter and a long one compare fairly.",
+    "note": "Per chapter, so short and long chapters compare fairly.",
     "likes": "Likes per 100 reads",
     "comments": "Comments per 100 reads"
   },
   "sources": {
     "heading": "Where reads come from",
-    "note": "Counted when a read starts. No web address is kept.",
+    "note": "Counted when a read starts. No web address kept.",
     "item": "Started from",
     "names": {
       "discover": "Read and Home",
@@ -120,7 +120,7 @@
   "supporters": {
     "heading": "Supporters and earnings",
     "title": "Starts with writer pay",
-    "body": "Supporters, reads by premium members and the share of ad money show here once writer pay begins."
+    "body": "Supporters, premium reads and ad share show here once writer pay starts."
   },
   "listEmpty": "No reads in this period yet.",
   "reads": "Reads",
@@ -135,5 +135,5 @@
     "sources": "Where reads come from",
     "saves": "Saves and shares"
   },
-  "signedOut": "Sign in to see the stats of the stories you write."
+  "signedOut": "Log in to see stats for the stories you write."
 }
