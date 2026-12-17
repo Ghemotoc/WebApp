@@ -6,11 +6,15 @@
  *
  * How the back stack is laid out: each tab is its own nested graph named by the tab's route
  * ("home"), whose first screen is "<tab>/root" ("home/root"). Area builders add more screens
- * inside a tab as "<tab>/<screen>" ("library/shelf"). Screens outside every tab, such as Search,
- * have a route with no tab prefix and show without the bottom bar.
+ * inside a tab as "<tab>/<screen>" ("library/shelf"). A shared screen opened with AppNavigator
+ * (a story, a chapter, a writer) is "<tab>/screen/<encoded AppRoute key>", pushed on the open
+ * tab's own history (APPS-ANDROID-2). Screens outside every tab, such as Search, have a route with
+ * no tab prefix and show without the bottom bar.
  */
 package tech.ghemotoc.android.frame
 
+import java.net.URLEncoder
+import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 
 /** The route of Search, which sits apart from the four tabs (opened from Home's search button). */
@@ -64,3 +68,23 @@ enum class TabTap {
  */
 fun tabTapFor(tapped: TopLevelDestination, current: TopLevelDestination?): TabTap =
     if (tapped == current) TabTap.BackToTabRoot else TabTap.SwitchTab
+
+/** The name of the argument that carries an [AppRoute.key] in a pushed screen's route. */
+const val ROUTE_KEY_ARGUMENT: String = "key"
+
+/** The route pattern of the shared screens pushed inside a tab, for example "home/screen/{key}". */
+val TopLevelDestination.pushedScreenPattern: String
+    get() = "$route/screen/{$ROUTE_KEY_ARGUMENT}"
+
+/**
+ * The concrete route that opens a shared screen inside a tab.
+ *
+ * @param tab the tab whose history the screen joins.
+ * @param appRoute the screen to open.
+ * @return for example "library/screen/story%2F123"; the key is URL-encoded so its "/" stays one
+ *   argument. The navigation library decodes it before the screen reads it.
+ */
+fun pushedScreenRoute(tab: TopLevelDestination, appRoute: AppRoute): String {
+    val encodedKey = URLEncoder.encode(appRoute.key, "UTF-8") // the String overload: the Charset one needs Android 13
+    return "${tab.route}/screen/$encodedKey"
+}
