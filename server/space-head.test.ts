@@ -11,6 +11,7 @@ import {
   parseSpaceAddress,
   parseThreadNumber,
   threadDescription,
+  threadHeadingHtml,
   type SpaceHead,
   type SpaceHeadHost,
 } from './space-head';
@@ -179,6 +180,19 @@ describe('handleSpacePage', () => {
     expect(page.html).toContain(
       '<meta property="og:description" content="Which town would you set a winter story in? Join the talk in Set in Romania on Brand.">',
     );
+  });
+
+  it('gives a public thread its title as the one h1, and a private one none (H1-1)', async () => {
+    const thread = {
+      title: 'Winter <towns>',
+      spaceName: 'Set in Romania',
+      language: 'en' as const,
+    };
+    const head = { indexable: true, card: null, description: null, thread };
+    const page = await open('/forums/space-set-in-romania/4', head);
+    expect(page.html).toContain('<main lang="en"><h1>Winter &lt;towns&gt;</h1></main>');
+    expect(threadHeadingHtml({ ...head, indexable: false })).toBe('');
+    expect(threadHeadingHtml({ ...head, thread: null })).toBe('');
   });
 
   it('closes a thread title without a mark, and words it in Romanian for a Romanian space', () => {

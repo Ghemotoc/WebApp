@@ -889,6 +889,28 @@ export function visibleStatementFor(preview: LinkPreview, siteName: string): str
 }
 
 /**
+ * The story page's title as the first HTML's one <h1> (H1-1; Robert, 17 Dec 2026: search tools
+ * reported pages with no H1). A classic's story page already carries one above its contents list,
+ * and a chapter has its own; a writer's story page had only the footer statement, so a crawler
+ * that doesn't run the app saw no main heading. The story page itself shows the same title as its
+ * <h1> (StoryHero), so nothing is said here that the page doesn't show.
+ *
+ * @param preview - the story's preview
+ * @param otherWords - the chapter text and contents list already going into the root
+ * @returns a <main> with the title as an <h1>, or an empty text when the page isn't listed, is a
+ *   chapter or a shared passage, or already has an <h1>
+ */
+export function storyHeadingHtml(preview: LinkPreview, otherWords: string): string {
+  // Step 1: only a listed story's own page; chapters, passages and hidden stories stay as they are.
+  if (preview.isChapter || preview.passage !== null || !carriesStatement(preview)) return '';
+  // Step 2: never a second <h1> (a classic's contents list has one).
+  if (otherWords.includes('<h1')) return '';
+  // Step 3: the title, marked with the story's language so screen readers say it right.
+  const language = preview.languageCode === '' ? '' : ` lang="${escapeHtml(preview.languageCode)}"`;
+  return `<main><h1${language}>${escapeHtml(preview.title)}</h1></main>`;
+}
+
+/**
  * Puts HTML inside the app's root element, where it shows until the app starts. The content must be
  * a <main>, <footer> or <article>, never a <div>: src/styles/index.css (`#root > :not(div)`) keeps
  * it out of sight (search engines and screen readers still read it) while index.html's start-up
@@ -966,7 +988,9 @@ export async function handleSharedLink(request: Request, host: SharedLinkHost): 
   const withHead = injectIntoHead(html, pageTitle(preview, siteName), tags);
   const chapterText = await indexableChapterText(address, preview, host);
   const bookContents = await indexableBookContents(address, preview, host);
-  const rootContent = `${chapterText}${bookContents}${visibleStatementFor(preview, siteName)}`;
+  const firstWords = `${chapterText}${bookContents}`;
+  // H1-1: a writer's story page has no contents list, so its title becomes the page's one <h1>.
+  const rootContent = `${storyHeadingHtml(preview, firstWords)}${firstWords}${visibleStatementFor(preview, siteName)}`;
   return new Response(injectIntoRoot(withHead, rootContent), {
     status: page.status,
     headers,

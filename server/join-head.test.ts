@@ -9,10 +9,13 @@ import { describe, expect, it } from 'vitest';
 
 import englishPageHeads from '../src/locales/en/pageHeads.json';
 import romanianPageHeads from '../src/locales/ro/pageHeads.json';
+import englishAuth from '../src/locales/en/auth.json';
+import romanianAuth from '../src/locales/ro/auth.json';
 import {
   handleJoinPage,
   joinHeadTags,
   joinPageWords,
+  joinVisibleHtml,
   parseJoinAddress,
   type HeadLanguage,
   type JoinCardKind,
@@ -179,6 +182,24 @@ describe('joinHeadTags', () => {
 });
 
 describe('handleJoinPage', () => {
+  it('gives the sign-up and log-in pages the heading they show as the one h1 (H1-1)', async () => {
+    const response = await handleJoinPage(
+      new Request('https://example.test/sign-up'),
+      fakeHost(null),
+    );
+    const html = await response.text();
+    expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
+    const { title1, title2, title3 } = englishAuth.signUp.band;
+    expect(html).toContain(`<h1>${title1} ${title2} ${title3}</h1>`);
+    const signIn = romanianAuth.signIn.band;
+    expect(joinVisibleHtml('signIn', 'ro')).toContain(`<h1>${signIn.title1} ${signIn.title2}</h1>`);
+  });
+
+  it('adds no words to an invite link or the staff log-in, which search engines skip (H1-1)', () => {
+    expect(joinVisibleHtml('invite', 'en')).toBe('');
+    expect(joinVisibleHtml('staffSignIn', 'en')).toBe('');
+  });
+
   it('writes the title and the English join card into the sign-up page', async () => {
     const asked: Asked = { cards: [], inviteCodes: [] };
     const response = await handleJoinPage(

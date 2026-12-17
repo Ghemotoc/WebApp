@@ -109,3 +109,15 @@ describe('the contact page (SEO-FIX-5)', () => {
     expect(html).toContain(romanianContact.notes.reportText);
   });
 });
+
+describe('the classics page (H1-1)', () => {
+  it('goes out with its own title and its heading as the one h1, before the app starts', async () => {
+    const response = await handleAppPage(new Request('https://example.test/classics/'), host);
+    const html = await response.text();
+    const words = romanianDiscovery.classicsPage;
+    expect(parseAppPageAddress('/classics')).toBe('classics');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/classics">');
+    expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
+    expect(html).toContain(`<h1>${words.titleNoCount}</h1><p>${words.lead}</p>`);
+  });
+});
