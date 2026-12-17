@@ -199,7 +199,7 @@ describe('SignUpPage while the test is invite only', () => {
   it('shows the join band beside the form, with no steps and no age check step', () => {
     inviteAnswer('valid');
     openSignUp('/join/GOOD');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Read more.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Say hi.');
     expect(screen.queryByText('Age check')).not.toBeInTheDocument();
     expect(screen.queryByText('Profile')).not.toBeInTheDocument();
   });
