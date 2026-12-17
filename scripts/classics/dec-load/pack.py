@@ -195,6 +195,9 @@ def main(work_dir, pack):
         language = {"hin": "hi", "guj": "gu", "eng": "en"}.get(language, language)
         if re.fullmatch(r"[a-z]{2,3}", language):
             out["language"] = language
+        # Every scripture book has an Ink cover, the darkest of the twelve (Robert, 17 Dec 2026, 17:15 UTC).
+        if group == "Scripture" or details.get("scripture") is True:
+            out["cover_colour"] = "ink"
         # The meta writer's check of the author's name and death year (only certain corrections).
         check = details.get("author_check")
         if isinstance(check, dict):
