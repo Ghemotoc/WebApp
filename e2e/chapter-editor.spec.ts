@@ -203,7 +203,7 @@ test.describe('chapter editor (S1-E3-02a)', () => {
   }) => {
     const code = firstChapterCode();
     const teenPage = await openAsPersona(browser, 'teen_17', `/write/s/${slug}/c/${code}`);
-    await expect(teenPage.getByText('We can’t find this chapter on this account.')).toBeVisible();
+    await expect(teenPage.getByText('Chapter not found on this account.')).toBeVisible();
     // JOIN-FIX (Robert, 12 Dec 2026): a visitor goes straight to log in, which comes back here.
     await page.goto(`/write/s/${slug}/c/${code}`);
     const backHere = encodeURIComponent(`/write/s/${slug}/c/${code}`);

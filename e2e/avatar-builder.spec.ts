@@ -114,7 +114,7 @@ test.describe('the avatar builder (ADMIN-2g)', () => {
 
     // Save keeps it; the profile draws it.
     await section.getByRole('button', { name: 'Save avatar' }).click();
-    await expect(section.getByText(/Saved. Your avatar now shows/)).toBeVisible();
+    await expect(section.getByText(/Saved\. The avatar now shows/)).toBeVisible();
     expect(savedPart('hair')).toBe('pixie');
     expect(savedPart('glasses')).toBe('round');
     expect(savedPart('style')).toBe('micah');

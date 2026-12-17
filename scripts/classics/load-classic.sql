@@ -98,7 +98,8 @@ begin
     end if;
     return clean_title || ': withdrawn (' || removed || ' chapters unpublished)';
   end if;
-  -- Step 2: the author (one row per name).
+  -- Step 2: the author (one row per name). "author_died": null (a living or unknown author, such as
+  -- a modern anthem's lyricist, LIVING-1) saves an author with no year of death.
   insert into public.classic_authors (name, died_year) values (work ->> 'author', (work ->> 'author_died')::integer)
   on conflict (name) do nothing;
   select classic_authors.id into author_id from public.classic_authors where classic_authors.name = work ->> 'author';

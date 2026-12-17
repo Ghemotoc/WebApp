@@ -75,9 +75,7 @@ test.describe('missing parts of a classic (B21, B22)', () => {
     await openInEnglish(page, `/s/${slug}`);
     const contents = page.getByRole('region', { name: 'Parts' });
     await expect(
-      contents.getByText(
-        '2 of 8 parts are in the library. The others are listed in their place, greyed out.',
-      ),
+      contents.getByText('2 of 8 parts are in the library. The rest show greyed out.'),
     ).toBeVisible();
     // The parts we have are links; Ghazal 2 is greyed out text, never a link.
     await expect(contents.getByRole('link', { name: 'Ghazal 1' })).toBeVisible();

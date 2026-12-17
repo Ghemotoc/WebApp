@@ -49,10 +49,14 @@ export function ClassicAuthorFields({
     { value: '', label: t('classics.form.pickAuthor') },
     ...authors.map((author) => ({
       value: author.id,
-      label: t('classics.form.authorOption', {
-        name: author.name,
-        year: historicalYear(author.diedYear, t),
-      }),
+      // A living or unknown author (LIVING-1) shows the name alone.
+      label:
+        author.diedYear === null
+          ? author.name
+          : t('classics.form.authorOption', {
+              name: author.name,
+              year: historicalYear(author.diedYear, t),
+            }),
     })),
     { value: newAuthorChoice, label: t('classics.form.newAuthor') },
   ];
@@ -82,7 +86,7 @@ export function ClassicAuthorFields({
           <TextInput
             id="classic-new-author-died"
             label={t('classics.form.newAuthorDied')}
-            hint={t('classics.form.yearBeforeChristHint')}
+            hint={t('classics.form.newAuthorDiedHint')}
             maxLength={5}
             value={newAuthor.diedYear}
             onChange={(event) =>

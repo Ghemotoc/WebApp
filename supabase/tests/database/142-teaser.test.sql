@@ -113,7 +113,8 @@ select is(public.get_link_preview('nu-exista'), null, 'an unknown story has none
 reset role;
 update public.stories set rating = '16_plus' where id = '00000000-0000-4000-9000-000000000001';
 select pg_temp.sign_out();
-select is(public.get_chapter('statia-meteo-seed01', 'teasera1'), null, 'a visitor gets no teaser of a 16+ story');
+select is(public.get_chapter('statia-meteo-seed01', 'teasera1') ->> 'body', '',
+  'a visitor gets no teaser of a 16+ story before answering "I''m 18 or over" (INDEX-16)');
 select is(public.get_link_preview('statia-meteo-seed01', 'teasera1') ->> 'hides_text', 'true',
   'its preview says the text is hidden');
 select ok(public.get_link_preview('statia-meteo-seed01', 'teasera1') ->> 'blurb' is not null

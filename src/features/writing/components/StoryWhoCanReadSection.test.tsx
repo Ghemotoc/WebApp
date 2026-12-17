@@ -25,7 +25,7 @@ describe('StoryWhoCanReadSection (board D07)', () => {
     const choice = screen.getByRole('combobox', { name: 'Who can read it' });
     expect(choice).toHaveValue('public');
     expect(choice).toHaveAccessibleDescription(
-      'Public: anyone can find it in Read, search, tags and on your profile.',
+      'Public: found in Read, search, tags and on the profile.',
     );
     expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
       'Public',

@@ -438,7 +438,7 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     // The key says what the tree is built from, in words (board E26).
     await expect(
       page.getByText(
-        'Built from “Parent of”, “Partner or spouse of” and “Sibling of”. Older generations at the top.',
+        'Built from “Parent of”, “Partner or spouse of” and “Sibling of”. Oldest at the top.',
       ),
     ).toBeVisible();
     // A maker counts as lineage once the box is ticked (S1-E17-16).
@@ -464,7 +464,7 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     const page = await openAs(browser, 'adult_writer', `${planAddress}/connections?view=tree`);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByLabel('Whose tree', { exact: true }).selectOption({ label: 'Vali' });
-    const swipe = page.getByText('Swipe sideways to see the whole tree.');
+    const swipe = page.getByText('Swipe sideways for the whole tree.');
     await expect(swipe).toBeVisible();
     // The chosen character's card sits inside the scrolling box's visible width.
     const drawing = page.getByTestId('atlas-family-tree');
@@ -576,7 +576,7 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     await dialog.getByLabel('Other character', { exact: true }).selectOption({ label: 'Ana' });
     await dialog.getByRole('button', { name: 'Add relationship' }).click();
     await expect(dialog.getByText('This clashes with one already there')).toBeVisible();
-    await expect(dialog.getByText(/Already there: “Ana is the parent of Vali”/)).toBeVisible();
+    await expect(dialog.getByText(/“Ana is the parent of Vali” is already there/)).toBeVisible();
     // Go back closes the warning and saves nothing.
     await dialog.getByRole('button', { name: 'Go back' }).click();
     await expect(dialog.getByLabel('Relationship', { exact: true })).toBeFocused();

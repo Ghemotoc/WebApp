@@ -118,5 +118,9 @@
   "writingNow": {
     "label": "Show me in Writing right now",
     "hint": "While writing, the avatar and name can show on the home page. From 18, with a public profile. The words never show."
+  },
+  "storiesInSearch": {
+    "label": "Show my stories in search engines",
+    "hint": "Story front pages (title, blurb and name) can show in Google and other search engines. Chapters never do. Under 18 it stays off until turned on."
   }
 }

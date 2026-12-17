@@ -1122,6 +1122,7 @@
       "newAuthorName": "Numele autorului, așa cum apare pe operă",
       "newAuthorDied": "Anul morții",
       "yearBeforeChristHint": "Pentru un an înainte de Hristos, începe cu minus: -428 înseamnă 428 î.Hr.",
+      "newAuthorDiedHint": "Lasă gol pentru un autor în viață sau necunoscut. Pentru un an înainte de Hristos, începe cu minus: -428 înseamnă 428 î.Hr.",
       "storyLegend": "Povestea",
       "title": "Titlu",
       "blurb": "Scurtă descriere (opțional)",
@@ -1179,6 +1180,9 @@
       "byline_one": "De {{name}} (m. {{year}}) · {{count}} capitol",
       "byline_few": "De {{name}} (m. {{year}}) · {{count}} capitole",
       "byline_other": "De {{name}} (m. {{year}}) · {{count}} de capitole",
+      "bylineNoYear_one": "De {{name}} · {{count}} capitol",
+      "bylineNoYear_few": "De {{name}} · {{count}} capitole",
+      "bylineNoYear_other": "De {{name}} · {{count}} de capitole",
       "checkDetails": "Verifică detaliile înainte de publicare",
       "fixTypo": "Corectează o greșeală"
     },
@@ -1244,6 +1248,7 @@
       "noTranslator": "Fără traducător",
       "chaptersOf": "{{count}} din {{total}}",
       "rightsOriginal": "Domeniu public (autor decedat în {{year}})",
+      "rightsNoYear": "Text original, fără an al morții",
       "rightsValues": {
         "public_domain": "Domeniu public",
         "signed_licence": "Licență semnată",

@@ -11,7 +11,7 @@
     "empty": {
       "filteredTitle": "No stories with this status"
     },
-    "created": "Your story is saved. Only you can see it until you publish its first chapter.",
+    "created": "Story saved. Only you see it until chapter one is out.",
     "lead": {
       "stories_one": "One story.",
       "stories_few": "{{words}} stories.",
@@ -45,13 +45,13 @@
     "back": "Back",
     "crumb": "New story",
     "heading": "Start a new story",
-    "intro": "Five short steps, then chapter one. Everything can change later in story settings.",
+    "intro": "Five quick steps, then chapter one. Change anything later in story settings.",
     "basics": "The basics",
     "title": "Title",
     "blurb": "Blurb",
-    "blurbHint": "One or two sentences: who the story is about and what happens. {{count}} of {{max}} characters.",
+    "blurbHint": "One or two sentences: who it’s about and what happens. {{count}} of {{max}} characters.",
     "language": "Language of the story",
-    "languageHint": "The language you write it in. Other languages can be added later, as editions of the same story.",
+    "languageHint": "The language it’s written in. Add other languages later as editions.",
     "languageSearch": "Find a language",
     "languageMatches_one": "{{count}} language",
     "languageMatches_few": "{{count}} languages",
@@ -61,7 +61,7 @@
     "categoryAndTags": "Category, tags and setting",
     "category": "Category",
     "tags": "Tags",
-    "tagsHint": "{{count}} of {{max}} tags. Separate them with commas. Capital letters and diacritics don’t matter, and a tag typed in another language becomes its name in yours. A new tag shows to readers once our team approves it.",
+    "tagsHint": "{{count}} of {{max}} tags, separated by commas. Capitals and diacritics don’t matter. New tags show once our team approves them.",
     "tagsFull": "{{max}} of {{max}} tags. Remove one to add another.",
     "tagPlaceholder": "Add a tag",
     "removeTag": "Remove tag {{tag}}",
@@ -69,7 +69,7 @@
     "cancel": "Cancel",
     "create": "Create and write chapter one",
     "creating": "Creating…",
-    "notActive": "Your account can’t create stories yet. Confirm your email and choose a username, or wait until it opens to your age group.",
+    "notActive": "Confirm the email and choose a username to start a story.",
     "createFailed": "Couldn’t save your story. Try again.",
     "tagWaiting": "(waiting for approval)",
     "suggestedTags": "Suggested tags",
@@ -95,7 +95,7 @@
       "coverUpload": "Your picture"
     },
     "whatAreYouWriting": "What are you writing?",
-    "languageStartsHint": "Starts as the language of the site. Other languages come later, as editions of the same story.",
+    "languageStartsHint": "Starts in the site’s language. Add other languages later as editions.",
     "blurbPlaceholder": "Who is it about, and what happens?",
     "categoryCards": {
       "fiction": "Chapters, Set in and the full plan in the Story Atlas",
@@ -109,28 +109,28 @@
       "done": "Step {{number}} · {{summary}}"
     },
     "next": "Next",
-    "nothingPublic": "Nothing is public until the first chapter is published.",
+    "nothingPublic": "Nothing is public until chapter one is out.",
     "createPoem": "Create and write poem one",
     "poetry": {
       "title": "Title of the book",
       "blurb": "About the poems",
       "blurbHint": "One or two sentences. {{count}} of {{max}} characters.",
-      "note": "Every part of this book is a poem: Poem 1, Poem 2, each in the poem layout."
+      "note": "Every part is a poem, in the poem layout."
     },
     "preview": {
       "kicker": "Preview",
       "untitled": "Untitled story",
       "noFacts": "Category and rating show here",
-      "fillsIn": "The cover and the card fill in as the steps go.",
+      "fillsIn": "The cover and card fill in as you go.",
       "noBlurb": "The blurb shows here.",
-      "coverNote": "The automatic cover is a Label; step 3 offers four more looks. Rating and labels come in step 5.",
+      "coverNote": "The automatic cover is a Label. Step 3 has four more looks; rating comes in step 5.",
       "poems_one": "{{count}} poem",
       "poems_few": "{{count}} poems",
       "poems_other": "{{count}} poems",
       "changesTitle": "What each pick changes",
-      "changesText": "Plays write in scenes with a cast list. Poetry calls every part a poem and opens the poem layout. The category can change later in story settings, and what was typed stays."
+      "changesText": "Plays use scenes and a cast list. Poetry uses the poem layout. Change the category later; the text stays."
     },
-    "categoryRowHint": "{{category}}. Changing it keeps what was typed.",
+    "categoryRowHint": "{{category}}. Changing it keeps the text.",
     "optional": "optional"
   },
   "categories": {
@@ -156,7 +156,7 @@
     "partBand": "band",
     "partPattern": "pattern",
     "untitled": "Untitled story",
-    "pickBackground": "Pick a background. We add your title and pen name.",
+    "pickBackground": "Pick a background. We add the title and pen name.",
     "designs": "Backgrounds",
     "tileTitle": "Title",
     "changeColours": "Change the colours",
@@ -164,14 +164,14 @@
     "accent": "Pattern or accent",
     "backgroundChoice": "Background: {{colour}}",
     "accentChoice": "Pattern or accent: {{colour}}",
-    "accentNotePlain": "On a plain background this colours the line under the title.",
-    "accentNoteTwotone": "On Two-tone this colours the bottom band with the title.",
+    "accentNotePlain": "Colours the line under the title.",
+    "accentNoteTwotone": "Colours the bottom band with the title.",
     "accentNotePattern": "This colours the pattern.",
-    "autoContrast": "We choose dark or light text for you, so your title is always easy to read.",
-    "drawnNote": "A drawn cover needs no picture rights and shows straight away.",
+    "autoContrast": "We pick dark or light text so the title always reads clearly.",
+    "drawnNote": "Drawn covers need no picture rights and show at once.",
     "automatic": {
-      "intro": "Skip this and we’ll give your story one of these covers automatically. You can change it any time.",
-      "current": "Right now: {{design}}, picked for you automatically.",
+      "intro": "Skip this and we pick one of these covers. Change it any time.",
+      "current": "Now: {{design}}, picked automatically.",
       "chosen": "You chose a cover.",
       "use": "Use the automatic cover"
     },
@@ -241,8 +241,8 @@
       "candy": "Candy",
       "linkblue": "Indigo"
     },
-    "uploadLater": "Want to use your own picture? Save the story first, then upload it in the story’s settings.",
-    "uploadChosen": "Your uploaded picture is the cover. Pick a drawn design below to use that instead.",
+    "uploadLater": "Own picture? Save the story, then upload it in story settings.",
+    "uploadChosen": "The uploaded picture is the cover. Pick a design below to switch.",
     "newDesign": "New",
     "designNameNew": "{{name}}, new",
     "look": {
@@ -261,46 +261,46 @@
         "sans": "Inter",
         "hand": "Playwrite Cuba"
       },
-      "automaticNote": "An automatic cover always has a label. You can change its title font.",
+      "automaticNote": "Automatic covers always have a label. The title font can change.",
       "saveCoverFirst": "Save the cover first, then pick its look.",
       "saved": "Look saved.",
       "failed": "Couldn’t save the look. Try again.",
       "doesNotFit": "That look doesn’t fit this cover. Save the cover first.",
-      "needsForAutomatic": "Big title and Initial need a background picked below; Picture and Custom need an uploaded picture.",
-      "needsForDrawn": "Picture and Custom need an uploaded picture.",
-      "needsForUpload": "Label, Big title and Initial need a background picked below."
+      "needsForAutomatic": "Big title and Initial need a background below; Picture and Custom need an upload.",
+      "needsForDrawn": "Picture and Custom need an upload.",
+      "needsForUpload": "Label, Big title and Initial need a background below."
     }
   },
   "preview": {
     "eyebrow": "How readers will see it",
     "onlyYou": "Only you",
     "noBlurb": "The blurb shows here.",
-    "deleteLater": "You can also delete the story later in story settings. We ask twice, hide it straight away and delete it for good after 30 days. Until then you can undo it."
+    "deleteLater": "Delete it later in story settings. It hides at once and goes for good after 30 days; undo until then."
   },
   "errors": {
     "titleMissing": "Give the story a title.",
-    "titleTooLong": "A title can have at most 200 characters.",
-    "blurbTooLong": "A blurb can have at most 500 characters.",
-    "languageMissing": "Choose the language your story is written in.",
+    "titleTooLong": "Titles stop at 200 characters.",
+    "blurbTooLong": "Blurbs stop at 500 characters.",
+    "languageMissing": "Choose the story’s language.",
     "categoryMissing": "Choose a category.",
-    "tagTooLong": "A tag can have at most 40 characters.",
-    "tooManyTags": "A story can have at most 10 tags.",
-    "duplicateTag": "Two of these tags are the same once we ignore capitals and diacritics.",
+    "tagTooLong": "Tags stop at 40 characters.",
+    "tooManyTags": "Up to 10 tags.",
+    "duplicateTag": "Two tags are the same, ignoring capitals and diacritics.",
     "loadFailed": "Couldn’t load this page. Try again.",
-    "storyIdInvalid": "The story could not be given an ID. Reload the page and try again.",
+    "storyIdInvalid": "Couldn’t create the story. Reload and try again.",
     "ratingRequired": "Pick a rating.",
     "aiRequired": "Say whether you used AI.",
-    "abuseNeedsRating": "A story about abuse or coercion must be rated 16+ or 18+.",
-    "abuseNeedsNote": "Add a content note for a story about abuse or coercion.",
-    "contentNoteTooLong": "A content note can have at most {{max}} characters.",
-    "chapterCreateFailed": "The story was saved, but we couldn’t open chapter one. Open it from Writing.",
-    "ratingReasonsMissing": "Tick at least one reason why it is 16+ or 18+.",
+    "abuseNeedsRating": "Stories about abuse or coercion need 16+ or 18+.",
+    "abuseNeedsNote": "Stories about abuse or coercion need a content note.",
+    "contentNoteTooLong": "Content notes stop at {{max}} characters.",
+    "chapterCreateFailed": "Story saved, but chapter one didn’t open. Open it from Writing.",
+    "ratingReasonsMissing": "Tick at least one reason for 16+ or 18+.",
     "setInInvalid": "Choose a country from the list.",
-    "setInTooMany": "A story can be set in at most 5 countries.",
+    "setInTooMany": "Up to 5 countries.",
     "genreInvalid": "Choose a genre from the list.",
-    "genresTooMany": "A story can have at most 3 genres.",
+    "genresTooMany": "Up to 3 genres.",
     "pickCategory": "Pick one to go on.",
-    "blurbMissing": "Write a blurb to go on: one or two sentences."
+    "blurbMissing": "Write a one or two sentence blurb to go on."
   },
   "storyCard": {
     "settings": "Story settings",
@@ -327,7 +327,7 @@
     "label": "Status",
     "ongoing": "Ongoing",
     "completed": "Completed",
-    "hint": "Shown on your story card. Readers can filter by it. Setting it back to Ongoing takes the last-chapter mark off.",
+    "hint": "Shows on the story card; readers filter by it. Back to Ongoing removes the last-chapter mark.",
     "filterLabel": "Show",
     "all": "Every story"
   },
@@ -340,18 +340,18 @@
       "private": "Private"
     },
     "hints": {
-      "public": "Anyone can find it in Read, search, tags and on your profile.",
-      "unlisted": "Only people with the link can read it. It isn’t in Read, search, tags or on your profile. People who saved or follow it keep it.",
-      "private": "Only you can read it, even after you publish chapters. Nobody is told about new chapters."
+      "public": "Found in Read, search, tags and on the profile.",
+      "unlisted": "Only people with the link can read it. Hidden from Read, search, tags and the profile. Saves and follows stay.",
+      "private": "Only you can read it, even with chapters out. Nobody hears about new chapters."
     },
     "chosenHint": "{{name}}: {{hint}}"
   },
   "readOn": {
     "hints": {
-      "web_and_app": "Readers open the chapters on the web and in the app.",
-      "app_only": "On the web readers see the cover, blurb and chapter list. The chapters open in the app, where they are harder to copy."
+      "web_and_app": "Chapters open on the web and in the app.",
+      "app_only": "The web shows the cover, blurb and chapter list. Chapters open in the app, where copying is harder."
     },
-    "notYet": "The {{productName}} apps aren’t out yet. Until they are, everyone who’s logged in reads every chapter on the web, and we’ll tell you before “In the app only” starts to apply."
+    "notYet": "The {{productName}} apps aren’t out yet, so logged-in readers read every chapter on the web. We’ll tell you before “In the app only” applies."
   },
   "whoCanReadCard": {
     "heading": "Who can read this story?",
@@ -364,12 +364,12 @@
     "followers": "Followers only",
     "nobody": "Nobody",
     "everyoneNote": "Readers can comment on every chapter.",
-    "followersNote": "Only people who follow you can add comments. Comments already posted stay.",
-    "nobodyNote": "Existing comments are hidden and nobody can add new ones."
+    "followersNote": "Only followers can comment. Posted comments stay.",
+    "nobodyNote": "Hides existing comments and stops new ones."
   },
   "commentPause": {
     "label": "Pause new comments",
-    "offNote": "Comments already posted stay, and reporting still works.",
+    "offNote": "Posted comments stay; reporting still works.",
     "until": "Paused until {{when}}.",
     "lengthLabel": "For how long",
     "lengths": {
@@ -380,18 +380,18 @@
   },
   "quoteCards": {
     "label": "Quote cards and passage links",
-    "on": "On. Readers can turn a short passage into a picture to share, one per chapter, and share a link that opens the chapter at a passage.",
-    "off": "Off. Readers can still share a link to a chapter, but not a quote card or a link to a passage."
+    "on": "On. Readers can share one passage per chapter as a picture, plus links that open at a passage.",
+    "off": "Off. Readers share chapter links only, no quote cards or passage links."
   },
   "pictureSharing": {
     "label": "Sharing pictures",
-    "on": "On. Readers can share a picture from your chapters as a card with your name and a link to it. Only pictures that passed the check.",
-    "off": "Off. Readers can’t share the chapters’ pictures."
+    "on": "On. Readers can share checked chapter pictures as a card with the pen name and a link.",
+    "off": "Off. Readers can’t share chapter pictures."
   },
   "cardColour": {
     "label": "Colour for quote and picture cards",
     "ourDefault": "Default",
-    "hint": "New cards readers make from your story start in this colour. Each reader can still pick another for their own card."
+    "hint": "Readers’ new cards start in this colour. Each reader can pick another."
   },
   "settings": {
     "documentTitle": "Story settings · {{productName}}",
@@ -400,26 +400,26 @@
     "saving": "Saving…",
     "saved": "Saved.",
     "saveFailed": "Couldn’t save the changes. Try again.",
-    "notFound": "We can’t find this story on this account.",
-    "intro": "{{title}}. Readers see the changes as soon as you save.",
+    "notFound": "Story not found on this account.",
+    "intro": "{{title}}. Readers see changes once saved.",
     "unsaved": "You have unsaved changes.",
     "cancel": "Cancel",
-    "applyNote": "Changes apply when Save changes is pressed."
+    "applyNote": "Changes apply on Save changes."
   },
   "deleteStory": {
     "heading": "Delete this story",
-    "intro": "The story and its chapters are hidden straight away and deleted for good after 30 days.",
+    "intro": "The story and chapters hide at once and go for good after 30 days.",
     "button": "Delete story",
     "keep": "Keep the story",
-    "deleted": "Story deleted. It’s hidden from readers and will be gone for good on {{date}}.",
+    "deleted": "Story deleted. Hidden now, gone for good on {{date}}.",
     "undo": "Undo",
     "dialogTitle": "Delete {{title}}?",
     "typeTitle": "Type the title to delete it",
-    "titleMismatch": "The title doesn’t match yet. Type it as it is in the line above.",
+    "titleMismatch": "Type the title exactly as above.",
     "confirm": "Delete the story",
     "failed": "The story wasn’t deleted. Try again.",
-    "undoFailed": "The story wasn’t brought back. Try again.",
-    "dialogBody": "The story is hidden at once and waits 30 days in Recently deleted, with Undo. After that it is deleted for good.",
+    "undoFailed": "Couldn’t bring the story back. Try again.",
+    "dialogBody": "Hidden at once, kept 30 days in Recently deleted with Undo, then deleted for good.",
     "goesPublished_one": "{{count}} published chapter",
     "goesPublished_few": "{{count}} published chapters",
     "goesPublished_other": "{{count}} published chapters",
@@ -428,7 +428,7 @@
     "goesDrafts_other": "{{count}} drafts",
     "goesComments": "their comments and notes",
     "goesWith": "{{list}} go with it.",
-    "goesNothing": "It has no chapters yet, so nothing else goes with it."
+    "goesNothing": "No chapters yet, so nothing else goes."
   },
   "recentlyDeleted": {
     "heading": "Recently deleted",
@@ -437,20 +437,20 @@
   },
   "labels": {
     "heading": "Labels",
-    "intro": "Labels show on your story card and story page. If your story is fan fiction or a parody, you must tick it.",
+    "intro": "Labels show on the story card and page. Fan fiction and parody must be ticked.",
     "fanFiction": "Fan fiction",
-    "fanFictionHint": "It uses characters or a world from someone else’s book, film, game or show.",
+    "fanFictionHint": "Uses characters or a world from someone else’s book, film, game or show.",
     "parody": "Parody",
-    "parodyHint": "It copies another work on purpose to make fun of it or comment on it.",
+    "parodyHint": "Copies another work on purpose to mock or comment on it.",
     "abuse": "Deals with abuse or coercion",
-    "abuseHint": "Abuse, coercion or grooming is a theme of the story. It then needs the 16+ or 18+ rating and a content note.",
+    "abuseHint": "Abuse, coercion or grooming is a theme. Needs 16+ or 18+ and a content note.",
     "contentNote": "Content note",
-    "contentNoteHint": "A short warning readers see before they open the story. {{count}} of {{max}} characters.",
+    "contentNoteHint": "A short warning readers see first. {{count}} of {{max}} characters.",
     "rating": "Rating",
     "required": "(required)",
-    "ratingNoteAllAges": "Anyone can find and read it. Pick 13+, 16+ or 18+ if your story isn’t right for younger readers; it’s then hidden from anyone younger.",
-    "ratingNoteHidden": "Hidden from anyone under {{age}}, in search, on Read and on your profile. Readers see the rating before they open the story.",
-    "ratingUnderSixteen": "Writers under 16 can rate a story All ages or 13+.",
+    "ratingNoteAllAges": "Anyone can find and read it. Pick 13+, 16+ or 18+ to hide it from younger readers.",
+    "ratingNoteHidden": "Hidden from anyone under {{age}} in search, Read and the profile. Readers see the rating first.",
+    "ratingUnderSixteen": "Writers under 16 can pick All ages or 13+.",
     "guide": {
       "all_ages": {
         "who": "For everyone, children included: written like a children’s book",
@@ -482,7 +482,7 @@
       "dark_themes": "Dark themes"
     },
     "ai": "Did you use AI?",
-    "aiHint": "Shown as a label on your story. If someone reports a missing label, a person on our team decides. We never use AI detectors to judge your writing.",
+    "aiHint": "Shows as a label. If one is reported missing, a person on our team decides. We never use AI detectors.",
     "previewBanner": "{{rating}}: hidden from readers under {{age}}",
     "ratingsLink": "What the ratings mean",
     "abuseWithNeeds": "Deals with abuse or coercion (needs 16+ or 18+ and a content note)",
@@ -507,7 +507,7 @@
   },
   "rankBadges": {
     "legend": "Badges on the cover",
-    "intro": "Your cover shows where the story stands in its tags, like “#4 in Fantasy”, counted the same way as the tag pages. It shows the 3 best ranks unless you pick up to 3 tags here. A tag shows a rank once the story has readers and the tag holds a few stories.",
+    "intro": "The cover shows the story’s best ranks in its tags, like “#4 in Fantasy”. We show the top 3, or pick up to 3 tags here. Ranks appear once the story has readers.",
     "pickLabel": "Tags to show as badges",
     "rankOf": "{{tag}} · #{{rank}} of {{count}}",
     "noRank": "{{tag}} · no rank yet",
@@ -516,15 +516,15 @@
     "picked_few": "Showing the {{count}} tags you picked.",
     "picked_other": "Showing the {{count}} tags you picked.",
     "useBest": "Show the 3 best ranks instead",
-    "full": "You’ve picked 3. Switch one off to pick another.",
-    "noTags": "Approved tags appear here once you save the story with tags.",
-    "saved": "Saved. Readers see the new badges within a few minutes.",
-    "saveFailed": "The badges couldn’t be saved. Try again in a moment."
+    "full": "3 picked. Switch one off to pick another.",
+    "noTags": "Approved tags show here once the story is saved with tags.",
+    "saved": "Saved. Readers see the badges within minutes.",
+    "saveFailed": "Couldn’t save the badges. Try again."
   },
   "dashboard": {
     "fewerThanFive": "fewer than 5",
     "fewerShort": "< 5",
-    "loadFailed": "Couldn’t load your numbers. Refresh the page to try again.",
+    "loadFailed": "Couldn’t load the numbers. Try again.",
     "totals": {
       "heading": "How readers respond",
       "periodLabel": "Time period",
@@ -539,7 +539,7 @@
       "up": "up {{value}}%",
       "down": "down {{value}}%",
       "same": "same as the month before",
-      "privacyLine": "Writers never see who read. A number from fewer than 5 readers shows as “fewer than 5”.",
+      "privacyLine": "Writers never see who read. Under 5 readers shows as “fewer than 5”.",
       "privacyFact": "Totals only",
       "privacyTipLabel": "About totals only"
     },
@@ -579,7 +579,7 @@
       },
       "tipGained": "+{{value}}",
       "tipGainedFew": "fewer than 5 new",
-      "loadFailed": "The followers line couldn't load. Try again in a moment.",
+      "loadFailed": "Couldn’t load followers. Try again.",
       "boxHeading": "Followers over time",
       "rangesShort": {
         "7": "7 days",
@@ -613,7 +613,7 @@
       "onChapter": "on chapter {{number}} · {{when}}",
       "reply": "Reply",
       "replyLabel": "Reply to {{name}} on chapter {{number}}",
-      "empty": "No comments yet. They appear here when readers write under your chapters.",
+      "empty": "No comments yet. Readers’ comments on chapters show here.",
       "onChapterOf": "on chapter {{number}} of {{title}} · {{when}}",
       "boxHeading": "Latest notes and comments",
       "inbox": "Inbox",
@@ -626,7 +626,7 @@
     "back": "Write",
     "eyebrow": "Write · comments",
     "heading": "Comments on the chapters",
-    "lead": "What readers wrote under each published chapter, newest first.",
+    "lead": "Readers’ comments on each chapter, newest first.",
     "storyLabel": "Story",
     "everyStory": "Every story",
     "listLabel": "Comments",
@@ -635,12 +635,12 @@
   },
   "whereItShows": {
     "heading": "Where it shows",
-    "intro": "Hide this story’s chapters in countries you choose: readers there see the book page but can’t read it. A reader’s connection decides it, so it works as a block, not a lock: a VPN can get around it. Search engines still list the book page, but never its chapters."
+    "intro": "Hide the chapters in chosen countries; readers there see only the book page. It goes by connection, so a VPN can get round it. Search engines list the book page, never the chapters."
   },
   "setIn": {
     "label": "Set in",
     "search": "Search for a country",
-    "hint": "Where the story takes place. {{count}} of {{max}} countries.",
+    "hint": "Where it takes place. {{count}} of {{max}} countries.",
     "full": "{{max}} of {{max}} countries. Remove one to add another.",
     "remove": "Remove {{country}}",
     "groupLabel": "Countries the story is set in",
@@ -649,23 +649,23 @@
   "genres": {
     "label": "Genres",
     "search": "Search for a genre",
-    "hint": "Type a few letters and pick from the list. {{count}} of {{max}} genres.",
+    "hint": "Type a few letters, then pick. {{count}} of {{max}} genres.",
     "full": "{{max}} of {{max}} genres. Remove one to add another.",
     "remove": "Remove {{genre}}",
     "groupLabel": "Genres of the story",
-    "needsAdultRating": "This genre needs the 18+ rating. Choose 18+ under Labels, rating and AI.",
+    "needsAdultRating": "This genre needs 18+. Set it under Labels, rating and AI.",
     "suggested": "Suggested genres",
     "addSuggested": "Add the genre {{genre}}"
   },
   "writeEmpty": {
     "title": "Nothing written yet",
-    "lead": "Stories, poems and plays show here once they are started, with how readers respond after the first chapter is out.",
+    "lead": "Stories, poems and plays show here, with readers’ responses once chapter one is out.",
     "newStory": "New story",
     "plan": "Plan before you write",
     "joinClass": "Join a class",
     "box": {
-      "title": "The first story starts with one chapter",
-      "line": "Write it, publish it when it is ready, and readers who follow you hear about it."
+      "title": "Every story starts with one chapter",
+      "line": "Write it, publish when ready, and followers hear about it."
     },
     "guides": {
       "heading": "Guides for a first story",
@@ -676,15 +676,15 @@
       "kicker": "Three steps to a first reader",
       "write": {
         "title": "Write chapter 1",
-        "line": "Drafts save as you type and only you see them."
+        "line": "Drafts save as you type. Only you see them."
       },
       "publish": {
-        "title": "Publish it now or on a day you pick",
-        "line": "Rating and comments are set once, on the story."
+        "title": "Publish now or on a chosen day",
+        "line": "Set rating and comments once, on the story."
       },
       "readers": {
         "title": "Readers find it",
-        "line": "Followers get a ping, and their notes and likes show here."
+        "line": "Followers get a ping; their notes and likes show here."
       }
     }
   },
@@ -692,8 +692,8 @@
     "heading": "Lines readers loved",
     "caption": "{{title}}, chapter {{number}} · loved by {{count}}",
     "captionFew": "{{title}}, chapter {{number}} · loved by fewer than 5",
-    "empty": "No loved lines yet. A line shows here once readers share it or write a note on it.",
-    "loadFailed": "Couldn’t load these lines. Refresh the page to try again.",
+    "empty": "No loved lines yet. Lines readers share or note show here.",
+    "loadFailed": "Couldn’t load these lines. Try again.",
     "quote": "“{{text}}”"
   },
   "settingsNav": {
@@ -706,10 +706,10 @@
     "where": "Where it shows",
     "languages": "Languages and class",
     "delete": "Delete story",
-    "ratingHint": "Readers see the rating before they open the story.",
-    "deleteHint": "Hidden at once, kept 30 days in Recently deleted with Undo, then deleted for good.",
+    "ratingHint": "Readers see the rating first.",
+    "deleteHint": "Hidden at once, 30 days in Recently deleted with Undo, then gone.",
     "preview": "Preview",
-    "previewNote": "Changes show here before they are saved.",
+    "previewNote": "Changes preview here before saving.",
     "chapterCount_one": "{{count}} chapter",
     "chapterCount_few": "{{count}} chapters",
     "chapterCount_other": "{{count}} chapters",
@@ -732,7 +732,7 @@
     "words_few": "{{count}} words",
     "words_other": "{{count}} words",
     "savedWhenJoined": "saved when you joined",
-    "line": "It becomes chapter 1 of a new story once the story has its category, rating and language.",
+    "line": "Becomes chapter 1 of a new story once it has a category, rating and language.",
     "makeChapter": "Make it chapter 1",
     "delete": "Delete",
     "confirmQuestion": "Delete the draft for good?",
@@ -740,6 +740,6 @@
     "deleteForGood": "Delete for good",
     "keep": "Keep it",
     "deleteFailed": "The draft wasn't deleted. Try again.",
-    "newStoryNote": "The draft from the home page becomes chapter 1 of this story."
+    "newStoryNote": "The home page draft becomes chapter 1."
   }
 }

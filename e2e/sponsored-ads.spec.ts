@@ -108,9 +108,7 @@ test.describe('Sponsored ads (S1-E12-02)', () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('CITESTE10');
     // "Why this ad?" names who paid.
     await ad.getByRole('button', { name: 'Why this ad?' }).click();
-    await expect(
-      ad.getByText(new RegExp(`A sponsor, ${sponsorName}, paid for this ad`)),
-    ).toBeVisible();
+    await expect(ad.getByText(new RegExp(`${sponsorName} paid for this ad`))).toBeVisible();
   });
 
   test('showing and following the ad are counted, and an admin downloads the daily totals', async ({

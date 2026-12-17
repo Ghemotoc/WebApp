@@ -85,7 +85,7 @@ test.describe('reader levels (G7a)', () => {
     const page = await openPage(browser, '/u/support', true);
     const card = page.getByRole('region', { name: 'Writing rank and reading level' });
     await expect(card.getByText('New reader · 1 of 4')).toBeVisible();
-    await expect(card.getByText('Only you can see this.', { exact: false })).toBeVisible();
+    await expect(card.getByText('Only you see this.', { exact: false })).toBeVisible();
     await expect(card.getByRole('link', { name: 'Open Privacy settings' })).toHaveAttribute(
       'href',
       '/settings#privacy',
@@ -121,7 +121,7 @@ test.describe('reader levels (G7a)', () => {
     await expect(card.getByText('New reader · 1 of 4')).toBeVisible();
     await expect(card.getByText(/^Shown because .+ turned it on\.$/)).toBeVisible();
     await expect(card.getByText('3 of 50 chapters read to Reader')).toBeVisible();
-    await expect(card.getByText('Only you can see this.', { exact: false })).toHaveCount(0);
+    await expect(card.getByText('Only you see this.', { exact: false })).toHaveCount(0);
     await page.context().close();
   });
 

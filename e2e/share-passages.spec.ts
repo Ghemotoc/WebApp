@@ -196,9 +196,7 @@ test.describe('share a passage or a picture (S1-E4-11)', () => {
     // Reduce motion, as the other axe checks do: otherwise axe can measure the page while its
     // entrance fade (tmc-rise) is still running and read the half-faded text as low contrast.
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await expect(
-      page.getByText('You opened a link to a passage. It’s highlighted below.'),
-    ).toBeVisible();
+    await expect(page.getByText('The shared passage is highlighted below.')).toBeVisible();
     const passage = page.locator('.tmc-shared-passage');
     await expect(passage).toHaveCount(1);
     await expect(passage).toHaveText(paragraphs[1] ?? '');

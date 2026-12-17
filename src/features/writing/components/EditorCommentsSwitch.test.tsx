@@ -36,7 +36,7 @@ describe('EditorCommentsSwitch', () => {
     renderWithProviders(<EditorCommentsSwitch story={storyWith(true)} />, 'en');
     const commentsSwitch = screen.getByRole('switch', { name: 'Comments' });
     expect(commentsSwitch).toHaveAttribute('aria-checked', 'true');
-    expect(commentsSwitch).toHaveAccessibleDescription(/For every chapter of this story/);
+    expect(commentsSwitch).toHaveAccessibleDescription(/Applies to every chapter/);
   });
 
   it('turns comments off by saving only that one setting', async () => {
@@ -55,7 +55,9 @@ describe('EditorCommentsSwitch', () => {
     rpc.mockResolvedValue({ data: null, error: { message: 'offline' } });
     renderWithProviders(<EditorCommentsSwitch story={storyWith(false)} />, 'en');
     fireEvent.click(screen.getByRole('switch', { name: 'Comments' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent("wasn't saved");
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Couldn’t save the comments setting',
+    );
     expect(screen.getByRole('switch', { name: 'Comments' })).toHaveAttribute(
       'aria-checked',
       'false',

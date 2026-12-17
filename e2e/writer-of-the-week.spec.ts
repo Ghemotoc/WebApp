@@ -74,7 +74,7 @@ test.describe('writer of the week (GAPS-12e)', () => {
     await expect(
       page
         .getByRole('region', { name: 'Scriitorul săptămânii' })
-        .getByText('Încă nu avem un scriitor al săptămânii.', { exact: false }),
+        .getByText('Încă niciun scriitor al săptămânii.', { exact: false }),
     ).toBeVisible();
     await expect(page.getByText(reason.ro)).toHaveCount(0);
     await page.context().close();
@@ -89,7 +89,7 @@ test.describe('writer of the week (GAPS-12e)', () => {
     await expect(invitation.getByText('Nimic nu apare până nu accepți.')).toBeVisible();
     await invitation.getByRole('button', { name: 'Accept', exact: true }).click();
     await expect(
-      invitation.getByText('Ai acceptat. Membrii văd cardul în zilele acelea.'),
+      invitation.getByText('Acceptat. Membrii văd cardul în zilele acelea.'),
     ).toBeVisible();
     // The writer's own hub shows the card too, without Follow.
     await page.goto('/hub');
@@ -149,7 +149,7 @@ test.describe('writer of the week (GAPS-12e)', () => {
     await expect(
       writerPage
         .getByRole('region', { name: 'Scriitorul săptămânii' })
-        .getByText('Încă nu avem un scriitor al săptămânii.', { exact: false }),
+        .getByText('Încă niciun scriitor al săptămânii.', { exact: false }),
     ).toBeVisible();
     await writerPage.context().close();
     const memberPage = await openAs(browser, 'teacher', '/hub');
@@ -158,7 +158,7 @@ test.describe('writer of the week (GAPS-12e)', () => {
     await expect(
       memberPage
         .getByRole('region', { name: 'Scriitorul săptămânii' })
-        .getByText('Încă nu avem un scriitor al săptămânii.', { exact: false }),
+        .getByText('Încă niciun scriitor al săptămânii.', { exact: false }),
     ).toBeVisible();
     await memberPage.context().close();
   });

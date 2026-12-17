@@ -3,17 +3,17 @@
   "whatPremiumAdds": "What premium adds",
   "label": "Premium",
   "limitMet": {
-    "characters": "The free plan keeps {{limit}} characters per story. Premium has no limit.",
-    "world_entries": "The free plan keeps {{limit}} Story world entries per story. Premium has no limit.",
-    "ideas": "The free plan keeps {{limit}} ideas per story. Premium has no limit.",
-    "detail_groups": "The free plan keeps {{limit}} groups of your own details per story. Premium has no limit.",
-    "acts": "The free plan keeps {{limit}} acts per story. Premium has no limit."
+    "characters": "Free keeps {{limit}} characters per story. Premium has no limit.",
+    "world_entries": "Free keeps {{limit}} Story world entries per story. Premium has no limit.",
+    "ideas": "Free keeps {{limit}} ideas per story. Premium has no limit.",
+    "detail_groups": "Free keeps {{limit}} groups of own details per story. Premium has no limit.",
+    "acts": "Free keeps {{limit}} acts per story. Premium has no limit."
   },
-  "nothingLost": "Everything you already made stays, and you can still edit it.",
+  "nothingLost": "Everything made so far stays editable.",
   "plan": {
     "heading": "Plan",
     "hint": "Prices show what each plan will cost once payments start.",
-    "loadFailed": "The plan could not be loaded. Reload the page to try again.",
+    "loadFailed": "Couldn’t load the plan. Reload to try again.",
     "free": "Free",
     "pro": {
       "invite_link": "Pro, free for 24 months",
@@ -23,7 +23,7 @@
       "invite_link": "Joined through an invitation · until {{date}}",
       "early_member": "Everyone who joins by 31 January 2027 · until {{date}}"
     },
-    "openToAll": "Every Premium feature is open to everyone until payments start. Nothing to pay.",
+    "openToAll": "Every Premium feature is free for everyone until payments start.",
     "compareTitle": "Compare the plans",
     "compareHint": "Free, Pro and Premium, each for readers, writers or both",
     "compare": "Compare plans",

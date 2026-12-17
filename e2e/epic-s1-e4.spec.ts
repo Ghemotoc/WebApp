@@ -11,8 +11,8 @@
  *   preview; a signed-out visitor gets the story card and the teaser, can't copy it either, and
  *   presses "Log in"; signed in as teen_17, the same address gives the whole chapter.
  * - Journey 3, ages and ratings (S1-E3-06 × S1-E4-01a × S1-E4-04): at 16+ teen_17 still reads,
- *   kid_14_ok and kid_14_waiting are told the chapter isn't available, and a visitor sees the
- *   title with "No preview for this story".
+ *   kid_14_ok and kid_14_waiting are told the chapter isn't available, and a visitor is asked
+ *   "I'm 18 or over" first (INDEX-16).
  * - Journey 4, the epic's screens at 390, 768 and 1440 px, at night and in Romanian (each
  *   story's own spec covers the other views): the reader with the copy notice, the teaser and
  *   the "For mature readers" question on an 18+ chapter (CALM-9m); axe finds nothing serious, nothing scrolls sideways and no doodle
@@ -124,12 +124,12 @@ test.describe('epic check: reading (S1-E4-QA)', () => {
     // Copying is off on the text, and the notice says what it can and can't do.
     expect(await copyFirstParagraph(page)).toBe('before');
     await expect(
-      page.getByText(/That makes copying harder, but it can’t stop screenshots\./),
+      page.getByText(/That makes copying harder but can’t stop screenshots\./),
     ).toBeVisible();
     // On to chapter two, the last one, and back to the story from the chapter bar (CALM-5).
     await page.getByRole('link', { name: 'Next: chapter 2' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Vântul' })).toBeVisible();
-    await expect(page.getByText('That’s the latest chapter so far.')).toBeVisible();
+    await expect(page.getByText('That’s the latest chapter.')).toBeVisible();
     await page
       .getByTestId('chapter-bar')
       .getByRole('link', { name: /^Back to / })
@@ -172,7 +172,7 @@ test.describe('epic check: reading (S1-E4-QA)', () => {
     await expect(reader.getByRole('navigation', { name: 'Chapter navigation' })).toBeVisible();
   });
 
-  test('journey 3: at 16+, teen_17 reads; the under-16s and the visitor don’t', async ({
+  test('journey 3: at 16+, teen_17 reads; the under-16s don’t and the visitor is asked first', async ({
     browser,
     page,
   }) => {
@@ -190,8 +190,10 @@ test.describe('epic check: reading (S1-E4-QA)', () => {
     }
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
     await page.goto(firstChapter);
-    await expect(page.getByRole('heading', { name: 'No preview for this story' })).toBeVisible();
-    await expect(page.getByText('The writer rated it 16+.')).toBeVisible();
+    // INDEX-16 (Robert, 16 Dec 2026, 18:10 UTC): a visitor counts as under 16, so a 16+ chapter
+    // asks the same "I'm 18 or over" question as an 18+ one and holds no text until then.
+    await expect(page.getByRole('heading', { name: 'For mature readers' })).toBeVisible();
+    await expect(page.locator('.tmc-chapter-text')).toHaveCount(0);
   });
 
   test('journey 4: the reader, the teaser and the notice at three widths, at night, in Romanian', async ({

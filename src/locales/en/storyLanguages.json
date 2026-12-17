@@ -6,9 +6,9 @@
     "documentTitle": "Languages · {{story}}",
     "heading": "Languages",
     "intro": "The original and every translation of this story.",
-    "signedOut": "Log in to manage the languages of a story.",
-    "notFound": "That story isn’t among the stories of this account.",
-    "loadFailed": "The languages couldn’t be loaded. Try again."
+    "signedOut": "Log in to manage a story’s languages.",
+    "notFound": "This account has no such story.",
+    "loadFailed": "Couldn’t load the languages. Try again."
   },
   "table": {
     "caption": "Languages of this story",
@@ -33,7 +33,7 @@
     "chooseLanguage": "Choose a language",
     "title": "Title in that language",
     "blurb": "Blurb in that language",
-    "note": "You translate it yourself, with the original beside you; other members can’t translate the story. Chapters appear in this language as you publish them; until then readers get a link to the original.",
+    "note": "Only you translate it, with the original alongside. Chapters appear as you publish them; until then readers get a link to the original.",
     "cancel": "Cancel",
     "submit": "Add the language",
     "adding": "Adding…",
@@ -48,12 +48,12 @@
   },
   "side": {
     "heading": "One story, many languages",
-    "body": "Every language is an edition of the same story: likes and reads add up into one total, and readers can switch language at any chapter. The language switch shows only once a story has two languages."
+    "body": "Each language is an edition of the same story: likes and reads add up, and readers switch language at any chapter. The switch shows once there are two languages."
   },
   "chapters": {
     "documentTitle": "Translate · {{story}}",
     "eyebrow": "Translation · {{language}}",
-    "intro": "Translate one chapter at a time, with the original beside it. A chapter can be published here once the original is published.",
+    "intro": "Translate a chapter at a time, beside the original. Publish it once the original is out.",
     "listHeading": "Chapters",
     "chapterNumber": "Chapter {{number}}",
     "untitled": "Untitled chapter",
@@ -69,8 +69,8 @@
     "startLabel": "Translate chapter {{number}}",
     "continue": "Continue",
     "continueLabel": "Continue chapter {{number}}",
-    "startFailed": "The translation couldn’t be started. Try again.",
-    "notAnEdition": "This is the original of the story. Pick a language to translate into.",
+    "startFailed": "Couldn’t start the translation. Try again.",
+    "notAnEdition": "This is the original. Pick a language to translate into.",
     "backToLanguages": "Languages",
     "seePage": "See story page"
   },
@@ -86,9 +86,9 @@
   },
   "remove": {
     "heading": "Remove this language",
-    "body": "The {{language}} edition and its chapters are deleted. The original and the other languages stay.",
+    "body": "Deletes the {{language}} edition and its chapters. The original and other languages stay.",
     "button": "Remove {{language}}",
-    "confirm": "Remove {{language}}? It can be brought back for 30 days, under Recently deleted on the Write page.",
+    "confirm": "Remove {{language}}? Restore it within 30 days from Recently deleted in Write.",
     "yes": "Yes, remove",
     "no": "Keep it",
     "failed": "The language wasn’t removed. Try again."
@@ -103,21 +103,21 @@
     "progress": "{{count}} of {{total}} words so far",
     "chapterTitle": "Chapter title in {{language}}",
     "translateParagraph": "Translate paragraph {{number}}",
-    "tip": "Translate in your own words; it doesn’t have to match paragraph for paragraph. Readers keep seeing the original until you publish.",
+    "tip": "Translate in your own words, not paragraph for paragraph. Readers see the original until you publish.",
     "fullEditor": "Open in the full editor",
     "fullEditorHint": "For headings, pictures, footnotes and other formatting.",
     "noParagraphs": "The original chapter has no text yet.",
     "unsaved": "Unsaved changes",
-    "notFound": "That chapter isn’t among the translations of this account.",
-    "loadFailed": "The chapter couldn’t be loaded. Try again.",
+    "notFound": "This account has no such translated chapter.",
+    "loadFailed": "Couldn’t load the chapter. Try again.",
     "outcomes": {
       "saved": "Draft saved.",
       "published": "Published in {{language}}.",
-      "conflict": "This chapter was saved somewhere else since it was opened. Reload the page to get the latest text.",
+      "conflict": "Saved elsewhere since you opened it. Reload for the latest text.",
       "originalNotPublished": "Publish the original chapter first. The translation is saved as a draft.",
-      "empty": "Translate at least one paragraph before publishing.",
+      "empty": "Translate at least one paragraph to publish.",
       "notActive": "This account can’t publish yet.",
-      "tooLong": "The text is too long to save.",
+      "tooLong": "Too long to save.",
       "failed": "Not saved. Try again."
     },
     "originalHead": "Original",
@@ -128,7 +128,7 @@
     "scrollTogether": "Scroll both sides together",
     "phone": {
       "heading": "Translate on a bigger screen",
-      "line": "Translating a chapter works on a tablet or computer, where the original and your translation fit side by side. Your draft of Chapter {{number}} in {{language}} is saved.",
+      "line": "Translating needs a tablet or computer, so the original fits alongside. The Chapter {{number}} draft in {{language}} is saved.",
       "back": "Back to languages"
     }
   }

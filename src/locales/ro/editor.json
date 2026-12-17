@@ -45,8 +45,8 @@
   "wordCount_one": "{{count}} cuvânt",
   "wordCount_few": "{{count}} cuvinte",
   "wordCount_other": "{{count}} de cuvinte",
-  "pasteNote": "Lipirea din Word sau Google Docs păstrează titlurile, aldinul, cursivul, citatele, listele, pauzele de scenă și linkurile. Restul formatării este eliminat.",
-  "rights": "Ce scrii rămâne al tău. Poți publica oriunde, oricând.",
+  "pasteNote": "Lipește din Word sau Google Docs: titlurile, aldinul, cursivul, citatele, listele, pauzele de scenă și linkurile rămân.",
+  "rights": "Ce scrii rămâne al tău. Publică oriunde, oricând.",
   "rightsLink": "Cum funcționează drepturile aici",
   "saving": {
     "idle": "Nimic de salvat încă.",
@@ -54,10 +54,10 @@
     "saving": "Se salvează…",
     "savedJustNow": "Salvat acum.",
     "savedAt": "Salvat la {{time}}.",
-    "conflict": "Acest capitol a fost modificat pe alt dispozitiv. Salvarea s-a oprit ca să nu se suprascrie nimic. Alege ce versiune păstrezi.",
-    "failed": "Nesalvat încă. Încercăm din nou peste 10 secunde; textul rămâne pe acest dispozitiv.",
+    "conflict": "Modificat pe alt dispozitiv. Salvarea e oprită ca să nu se piardă nimic. Alege versiunea de păstrat.",
+    "failed": "Nesalvat încă. Reîncercăm peste 10 secunde; textul rămâne pe acest dispozitiv.",
     "notActive": "Contul nu poate salva capitole încă.",
-    "offline": "Salvat pe acest dispozitiv. Se salvează online când revine conexiunea.",
+    "offline": "Salvat pe acest dispozitiv. Se sincronizează când revine conexiunea.",
     "retry": "Reîncearcă"
   },
   "link": {
@@ -77,7 +77,7 @@
     "date": "Ziua",
     "time": "Ora, după ceasul tău",
     "zoneNote": "Apare în cel mult 5 minute după această oră.",
-    "skippedHourNote": "Ora aceasta nu există în ziua respectivă, pentru că ceasurile se dau înainte. Se publică la {{time}}.",
+    "skippedHourNote": "Ceasurile sar peste ora aceasta, deci se publică la {{time}}.",
     "preview": "Previzualizare",
     "publishButton": "Publică capitolul",
     "scheduleButton": "Programează capitolul",
@@ -87,34 +87,34 @@
     "cancelSchedule": "Anulează programarea",
     "published": "Publicat {{when}}.",
     "updateButton": "Actualizează capitolul",
-    "updateNote": "Modificările se salvează ca ciornă. Cititorii le văd după ce apeși Actualizează capitolul.",
+    "updateNote": "Modificările se salvează ca ciornă. Cititorii le văd după Actualizează capitolul.",
     "unpublish": "Retrage capitolul",
-    "unpublishNotePublished": "Cititorii nu mai pot deschide acest capitol. Comentariile lui sunt ascunse, dar păstrate.",
-    "unpublishNoteDraft": "Disponibil după ce capitolul este publicat. Atunci cititorii nu îl mai pot deschide. Comentariile lui sunt ascunse, dar păstrate.",
+    "unpublishNotePublished": "Cititorii nu-l mai pot deschide. Comentariile sunt ascunse, nu șterse.",
+    "unpublishNoteDraft": "Disponibil după publicare. Atunci cititorii nu-l mai pot deschide, iar comentariile sunt ascunse, nu șterse.",
     "working": "Se lucrează…",
     "problems": {
-      "notSaved": "Ultimele modificări nu sunt salvate încă. Așteaptă „Salvat”, apoi încearcă din nou.",
+      "notSaved": "Nesalvat încă. Așteaptă „Salvat”, apoi încearcă din nou.",
       "empty": "Scrie ceva înainte să publici.",
-      "badTime": "Alege o dată și o oră din viitor, cel mult peste un an.",
+      "badTime": "Alege o oră din viitor, în cel mult un an.",
       "notActive": "Contul nu poate publica încă.",
       "originalNotPublished": "Publică mai întâi capitolul original.",
-      "notLast": "Un capitol de după el e deja publicat sau programat, așa că acesta nu poate fi ultimul.",
+      "notLast": "Un capitol de după e publicat sau programat, deci acesta nu poate fi ultimul.",
       "failed": "Nu am putut face asta. Încearcă din nou."
     },
-    "webReadingNote": "Cititorii conectați pot citi capitolul în browser până apar aplicațiile. Copierea e mai grea, dar capturile de ecran funcționează în continuare pe web.",
+    "webReadingNote": "Cititorii conectați îl citesc în browser până apar aplicațiile. Copierea e mai grea; capturile de ecran merg.",
     "lastSwitch": "Acesta e ultimul capitol",
-    "lastHint": "Cititorii văd „din {{number}}”, iar povestea devine Terminată când apare acest capitol.",
+    "lastHint": "Cititorii văd „din {{number}}”, iar povestea devine Terminată când apare.",
     "lastMarked": "Acesta e ultimul capitol.",
-    "markedBefore": "Capitolul {{number}} e marcat ca ultimul. Dacă îl publici pe acesta, marcajul se scoate.",
+    "markedBefore": "Capitolul {{number}} e marcat ultimul. Publicarea acestuia scoate marcajul.",
     "tellSwitch": "Anunță urmăritorii",
-    "tellHint_one": "{{formatted}} urmăritor primește o notificare când apare.",
-    "tellHint_few": "{{formatted}} urmăritori primesc o notificare când apare.",
-    "tellHint_other": "{{formatted}} de urmăritori primesc o notificare când apare.",
-    "tellHintNone": "Încă nu ai urmăritori, deci nu primește nimeni o notificare.",
-    "staysCompleted": "Cititorii văd „Capitolul {{number}} din {{number}}”, iar povestea rămâne Încheiată.",
-    "backToOngoing": "Povestea redevine În curs, iar cititorii văd „Capitolul {{number}}”.",
+    "tellHint_one": "{{formatted}} urmăritor primește o notificare.",
+    "tellHint_few": "{{formatted}} urmăritori primesc o notificare.",
+    "tellHint_other": "{{formatted}} de urmăritori primesc o notificare.",
+    "tellHintNone": "Încă nu ai urmăritori, deci nicio notificare.",
+    "staysCompleted": "Cititorii văd „Capitolul {{number}} din {{number}}”; povestea rămâne Încheiată.",
+    "backToOngoing": "Povestea redevine În curs; cititorii văd „Capitolul {{number}}”.",
     "saveDraft": "Salvează ciorna",
-    "lastHintOngoing": "Cititorii văd capitolul {{number}} dintr-o poveste în desfășurare.",
+    "lastHintOngoing": "Cititorii văd capitolul {{number}} dintr-o poveste în curs.",
     "headingNumbered": "Publică capitolul {{number}}"
   },
   "details": {
@@ -125,20 +125,20 @@
       "completed": "Încheiată"
     }
   },
-  "notFound": "Nu găsim acest capitol în cont.",
+  "notFound": "Capitolul nu e în acest cont.",
   "errors": {
-    "titleTooLong": "Titlul unui capitol poate avea cel mult {{max}} de caractere.",
-    "bodyTooLong": "Un capitol poate avea cel mult {{max}} de caractere. Împarte-l în două capitole.",
-    "htmlNotAllowed": "Ceva din text arată ca un cod HTML, care nu este permis. Elimină-l și capitolul se va salva.",
-    "linkNotAllowed": "Sunt permise doar linkuri http, https și mailto.",
+    "titleTooLong": "Titlul capitolului are cel mult {{max}} de caractere.",
+    "bodyTooLong": "Capitolul are cel mult {{max}} de caractere. Împarte-l în două.",
+    "htmlNotAllowed": "Scoate codul HTML ca să salvezi capitolul.",
+    "linkNotAllowed": "Doar linkuri http, https și mailto.",
     "saveFailed": "Nu am putut salva capitolul.",
     "loadFailed": "Nu am putut încărca acest capitol. Încearcă din nou.",
     "createFailed": "Nu am putut adăuga un capitol. Încearcă din nou.",
-    "pictureNeedsAlt": "Fiecare imagine are nevoie de un text alternativ. Scrie-l sub imagine și capitolul se va salva.",
-    "altTooLong": "Textul alternativ poate avea cel mult 300 de caractere. Scurtează-l sub imagine.",
-    "tooManyPictures": "Un capitol poate avea cel mult 30 de imagini. Scoate câteva sau împarte capitolul în două.",
-    "tooManyEmbeds": "Un capitol poate avea cel mult 10 carduri cu muzică și video. Scoate câteva sau împarte capitolul în două.",
-    "footnoteTooLong": "O notă de subsol poate avea cel mult 600 de caractere. Scurteaz-o în notă."
+    "pictureNeedsAlt": "Adaugă text alternativ sub fiecare imagine ca să salvezi.",
+    "altTooLong": "Textul alternativ are cel mult 300 de caractere. Scurtează-l sub imagine.",
+    "tooManyPictures": "Cel mult 30 de imagini pe capitol. Scoate câteva sau împarte-l.",
+    "tooManyEmbeds": "Cel mult 10 carduri cu muzică și video pe capitol. Scoate câteva sau împarte-l.",
+    "footnoteTooLong": "Nota de subsol are cel mult 600 de caractere."
   },
   "conflict": {
     "keepMine": "Păstrează această versiune",
@@ -146,7 +146,7 @@
   },
   "compare": {
     "heading": "Compară versiunile",
-    "intro": "Alege versiunea pe care o păstrezi. Cealaltă este înlocuită.",
+    "intro": "Alege versiunea de păstrat. Cealaltă se înlocuiește.",
     "thisDevice": "Acest dispozitiv",
     "otherDevice": "Celălalt dispozitiv",
     "savedAt": "Salvat {{time}}",
@@ -158,31 +158,31 @@
   },
   "preview": {
     "heading": "Previzualizare",
-    "note": "Așa vor vedea cititorii capitolul.",
+    "note": "Cum văd cititorii capitolul.",
     "close": "Închide"
   },
   "insert": {
     "button": "Inserează o imagine, un link video sau o pauză de scenă",
     "menuLabel": "Inserează",
     "picture": "Imagine",
-    "pictureNote": "Un desen, verificat înainte să-l vadă cititorii",
+    "pictureNote": "Verificată înainte s-o vadă cititorii",
     "drawing": "Desen",
-    "drawingNote": "Desenează o schiță. Se salvează ca imagine.",
+    "drawingNote": "Desenează o schiță, salvată ca imagine.",
     "music": "Muzică",
     "musicNote": "Un link de pe Spotify sau Apple Music.",
     "video": "Link video",
     "videoNote": "YouTube, Vimeo sau Loom",
-    "embedFootnote": "Doar linkuri de la servicii aprobate. Nu se încarcă nimic de la ele până când cititorul apasă play.",
+    "embedFootnote": "Doar servicii aprobate. Nimic nu se încarcă până nu apasă cititorul play.",
     "sceneBreak": "Pauză de scenă",
     "sceneBreakNote": "Un mic romb între scene"
   },
   "pictureDialog": {
     "heading": "Adaugă o imagine",
     "fileLabel": "Imagine",
-    "fileHint": "JPEG, PNG sau WebP, până la 5 MB. Scoatem datele despre locație și cameră și o aducem la mărimea potrivită pentru citit.",
+    "fileHint": "JPEG, PNG sau WebP, până la 5 MB. Scoatem datele de locație și cameră și o redimensionăm.",
     "altLabel": "Text alternativ",
-    "altHint": "Descrie imaginea pentru cititorii care folosesc un cititor de ecran.",
-    "checkNote": "Fiecare imagine trece prin verificarea imaginilor înainte s-o vadă cititorii.",
+    "altHint": "Descrie imaginea pentru cei care folosesc un cititor de ecran.",
+    "checkNote": "Fiecare imagine e verificată înainte s-o vadă cititorii.",
     "add": "Adaugă imaginea",
     "cancel": "Renunță",
     "uploading": "Încărcăm și verificăm imaginea…",
@@ -192,15 +192,15 @@
   "picture": {
     "label": "Imagine din acest capitol",
     "altLabel": "Text alternativ (obligatoriu)",
-    "altHint": "Descrie imaginea pentru cititorii care folosesc un cititor de ecran.",
-    "altMissing": "Scrie un text alternativ, ca cititorii care nu văd imaginea să știe ce arată.",
+    "altHint": "Descrie imaginea pentru cei care folosesc un cititor de ecran.",
+    "altMissing": "Adaugă text alternativ, ca cei care nu văd imaginea să știe ce arată.",
     "remove": "Scoate imaginea",
     "replace": "Înlocuiește imaginea",
     "replaceFileLabel": "Imagine nouă",
-    "replaceHint": "JPEG, PNG sau WebP, până la 5 MB. Trece prin verificarea imaginilor ca una nouă. Textul alternativ rămâne; schimbă-l dacă imaginea nouă arată altceva.",
+    "replaceHint": "JPEG, PNG sau WebP, până la 5 MB, verificată ca una nouă. Actualizează textul alternativ dacă imaginea se schimbă.",
     "replaceCancel": "Renunță",
     "replaced": "Imagine înlocuită.",
-    "notLoaded": "Nu am putut încărca imaginea. Verifică-ți conexiunea; imaginea e tot în capitol.",
+    "notLoaded": "Nu am putut încărca imaginea. E tot în capitol.",
     "state": {
       "checking": "În verificare",
       "waiting_for_person": "Așteaptă un om din echipă",
@@ -214,9 +214,9 @@
       "removed": "Un moderator a eliminat-o."
     },
     "note": {
-      "checking": "Cititorii văd imaginea după ce trece verificarea imaginilor. Am scos datele despre locație din fișier.",
-      "waiting_for_person": "Verificarea imaginilor a semnalat-o, așa că decide cineva din echipa de moderare. Până atunci cititorii văd „Imagine în verificare”.",
-      "visible": "A trecut verificarea imaginilor. Am scos datele despre locație din fișier.",
+      "checking": "Cititorii o văd după verificare. Datele de locație au fost scoase.",
+      "waiting_for_person": "Semnalată la verificare, deci decide un moderator. Până atunci cititorii văd „Imagine în verificare”.",
+      "visible": "A trecut verificarea. Datele de locație au fost scoase.",
       "removed": "Cititorii văd „[Eliminat de echipa de moderare]” în locul ei. O poți scoate din capitol."
     }
   },
@@ -224,8 +224,8 @@
     "label": "Card cu muzică sau video",
     "loading": "Se încarcă cardul…",
     "removed": "Scos de echipa de moderare",
-    "removedNote": "Cititorii văd aici „[Scos de echipa de moderare]”. Poți scoate cardul sau îl poți lăsa.",
-    "notLoaded": "Nu am putut încărca acest card. Verifică-ți conexiunea.",
+    "removedNote": "Cititorii văd aici „[Scos de echipa de moderare]”. Scoate cardul sau lasă-l.",
+    "notLoaded": "Nu am putut încărca acest card. Încearcă din nou.",
     "eyebrow": {
       "music": "Muzică · {{service}}",
       "video": "Video · {{service}}"
@@ -234,7 +234,7 @@
       "music": "Cititorii văd acest card. Muzica pornește de pe {{service}}, care poate folosi cookie-uri.",
       "video": "Cititorii văd acest card. Videoclipul pornește de pe {{service}}, care poate folosi cookie-uri."
     },
-    "nothingLoads": "Nu se încarcă nimic de pe {{service}} până când cititorul apasă play.",
+    "nothingLoads": "Nimic nu se încarcă de pe {{service}} până la play.",
     "remove": {
       "music": "Scoate muzica",
       "video": "Scoate videoclipul"
@@ -252,21 +252,21 @@
     },
     "linkLabel": "Link",
     "linkHint": {
-      "music": "Lipește linkul unei melodii, al unui album sau al unui playlist de pe Spotify sau Apple Music. Merg și videoclipuri de pe YouTube, Vimeo și Loom.",
-      "video": "Lipește linkul unui videoclip de pe YouTube, Vimeo sau Loom. Merge și muzică de pe Spotify și Apple Music."
+      "music": "Lipește o melodie, un album sau un playlist de pe Spotify sau Apple Music. Merg și videoclipuri de pe YouTube, Vimeo și Loom.",
+      "video": "Lipește un videoclip de pe YouTube, Vimeo sau Loom. Merg și Spotify și Apple Music."
     },
-    "privacyNote": "Cititorii văd un card cu titlul. Nu se încarcă nimic de pe celălalt serviciu până când cititorul apasă play.",
+    "privacyNote": "Cititorii văd un card cu titlul. Nimic nu se încarcă până la play.",
     "missingLink": "Lipește un link.",
     "adding": "Îl căutăm…",
     "add": "Adaugă",
     "cancel": "Renunță",
     "failed": {
-      "not_allowed": "Linkul nu e de pe Spotify, Apple Music, YouTube, Vimeo sau Loom ori nu duce la o singură melodie sau un singur videoclip.",
-      "not_found": "Serviciul spune că nu există nicio melodie sau niciun videoclip la acest link ori că e privat. Verifică linkul.",
-      "switched_off": "Cardurile cu muzică și video sunt oprite acum.",
-      "account": "Contul tău nu poate adăuga muzică sau videoclipuri acum.",
-      "chapter_not_found": "Nu am găsit acest capitol. Reîncarcă pagina și încearcă din nou.",
-      "too_many": "Ai adăugat multă muzică și multe videoclipuri în ultima oră. Încearcă din nou peste {{minutes}} minute.",
+      "not_allowed": "Folosește linkul unei singure melodii sau al unui videoclip de pe Spotify, Apple Music, YouTube, Vimeo sau Loom.",
+      "not_found": "Nimic la acest link sau e privat. Verifică linkul.",
+      "switched_off": "Cardurile cu muzică și video sunt oprite deocamdată.",
+      "account": "Acest cont nu poate adăuga muzică sau videoclipuri acum.",
+      "chapter_not_found": "Capitolul nu a fost găsit. Reîncarcă și încearcă din nou.",
+      "too_many": "Limita pe oră a fost atinsă. Încearcă din nou peste {{minutes}} minute.",
       "unreachable": "Nu am putut ajunge la serviciu. Încearcă din nou.",
       "signed_out": "Intră din nou în cont, apoi adaugă linkul.",
       "invalid": "Linkul e prea lung sau gol."
@@ -286,12 +286,12 @@
     "clear": "Golește",
     "sheetRole": "planșă de desen",
     "sheetLabel": "Desen",
-    "sheetHint": "Desenează cu mouse-ul, cu degetul sau cu un creion digital. De la tastatură, săgețile trasează o linie, iar Shift cu o săgeată mută fără să deseneze.",
+    "sheetHint": "Desenează cu mouse-ul, degetul sau creionul. Tastatură: săgețile desenează, Shift cu săgeată mută.",
     "lineCount_one": "{{count}} linie desenată",
     "lineCount_few": "{{count}} linii desenate",
     "lineCount_other": "{{count}} de linii desenate",
-    "altHint": "Descrie desenul pentru cititorii care folosesc un cititor de ecran.",
-    "savedNote": "Se salvează în capitol ca imagine. Trece prin verificarea noastră a imaginilor înainte să-l vadă cititorii.",
+    "altHint": "Descrie desenul pentru cei care folosesc un cititor de ecran.",
+    "savedNote": "Se salvează ca imagine și e verificat înainte să-l vadă cititorii.",
     "missingInk": "Desenează ceva mai întâi.",
     "uploading": "Salvăm și verificăm desenul…",
     "insert": "Inserează desenul",
@@ -307,7 +307,7 @@
     "hints": {
       "prose": "Proză: paragrafe, ca într-o poveste.",
       "play": "Teatru: acte și scene, numele personajelor, replici și indicații de scenă.",
-      "poem": "Poezie: Enter începe un vers nou, iar un al doilea Enter o strofă nouă. Spațiile de la începutul unui vers rămân, iar cititorii văd fiecare vers așa cum l-ai scris."
+      "poem": "Poezie: Enter pentru vers nou, de două ori pentru strofă nouă. Spațiile de la început rămân."
     },
     "failed": "Nu am putut schimba așezarea. Încearcă din nou."
   },
@@ -387,7 +387,7 @@
       "heading": "Distribuția",
       "add": "Adaugă în distribuție",
       "intro": "Cititorii văd distribuția pe pagina poveștii.",
-      "empty": "Încă nu sunt personaje. Adaugă-le aici sau scrie în text un nume urmat de două puncte.",
+      "empty": "Încă nu sunt personaje. Adaugă-le aici sau scrie un nume urmat de două puncte.",
       "newHeading": "Personaj nou",
       "changeHeading": "Schimbă {{name}}",
       "name": "Nume",
@@ -401,10 +401,10 @@
       "renamed_few": "{{count}} replici din capitol spun acum {{name}}.",
       "renamed_other": "{{count}} de replici din capitol spun acum {{name}}.",
       "problems": {
-        "too_many": "O piesă are cel mult 60 de personaje.",
+        "too_many": "Cel mult 60 de personaje pe piesă.",
         "bad_name": "Un nume are între 1 și 40 de caractere.",
         "bad_note": "Descrierea are cel mult 80 de caractere.",
-        "duplicate_name": "Personajul acesta e deja în listă.",
+        "duplicate_name": "E deja în listă.",
         "failed": "Nu am putut salva personajele. Încearcă din nou."
       },
       "keysLabel": "Taste",
@@ -443,11 +443,11 @@
     },
     "alignmentFailed": "Nu am putut schimba alinierea. Încearcă din nou.",
     "lineNumbers": "Numerotarea versurilor",
-    "lineNumbersNote": "Cititorii o văd doar când e pornită",
-    "lineNumbersFailed": "Nu am putut schimba numerotarea versurilor. Încearcă din nou.",
+    "lineNumbersNote": "Cititorii le văd doar când e pornită",
+    "lineNumbersFailed": "Nu am putut schimba numerotarea. Încearcă din nou.",
     "rating": "Clasificare",
     "ratingSame": "Ca volumul · {{rating}}",
-    "ratingNote": "O poezie poate avea aceeași clasificare ca volumul sau una mai mare, niciodată mai mică.",
+    "ratingNote": "Clasificarea unei poezii poate fi ca a volumului sau mai mare, niciodată mai mică.",
     "ratingFailed": "Nu am putut schimba clasificarea. Încearcă din nou.",
     "lines_one": "{{count}} vers",
     "lines_few": "{{count}} versuri",
@@ -486,9 +486,9 @@
       "on": "Pornite",
       "off": "Oprite",
       "paused": "În pauză",
-      "hint": "Pentru toate capitolele acestei povești. În Setările poveștii alegi cine poate comenta.",
-      "pausedHint": "Comentariile sunt în pauză. Pauza se schimbă în Setările poveștii.",
-      "failed": "Setarea comentariilor nu s-a salvat. Încearcă din nou."
+      "hint": "Se aplică tuturor capitolelor. Setările poveștii decid cine comentează.",
+      "pausedHint": "În pauză. Schimbi din setările poveștii.",
+      "failed": "Nu am putut salva setarea comentariilor. Încearcă din nou."
     },
     "rating": "Clasificarea poveștii"
   },
@@ -496,7 +496,7 @@
     "heading_one": "{{count}} cititor așteaptă",
     "heading_few": "{{count}} cititori așteaptă",
     "heading_other": "{{count}} de cititori așteaptă",
-    "ping": "Primesc o notificare în clipa în care apare {{chapter}}."
+    "ping": "Primesc o notificare când apare {{chapter}}."
   },
   "today": {
     "heading": "Azi",
@@ -528,8 +528,8 @@
     },
     "kept": "Păstrate 90 de zile.",
     "loading": "Se încarcă versiunile…",
-    "failed": "Versiunile nu s-au putut încărca. Încearcă din nou peste puțin timp.",
-    "empty": "Nicio versiune anterioară încă. Cât scrii, o versiune se păstrează la fiecare 10 minute.",
+    "failed": "Nu am putut încărca versiunile. Încearcă din nou.",
+    "empty": "Nicio versiune anterioară încă. Se păstrează una la fiecare 10 minute de scris.",
     "describe": {
       "publishedUntil": "Publicat · ce au citit cititorii până {{day}}",
       "publishedNow": "Publicat · ce citesc cititorii acum",
@@ -537,23 +537,23 @@
       "editedNow": "Actualizat · ce citesc cititorii acum",
       "autosave": "Salvare automată · ciorna așa cum era atunci",
       "restored": "Restaurat · o versiune adusă înapoi",
-      "publishedLast": "Publicat · ultimul text pe care l-au citit cititorii",
-      "editedLast": "Actualizat · ultimul text pe care l-au citit cititorii"
+      "publishedLast": "Publicat · ultimul text văzut de cititori",
+      "editedLast": "Actualizat · ultimul text văzut de cititori"
     },
-    "nowBox": "Textul așa cum este acum. Alege o versiune cu care să-l compari.",
+    "nowBox": "Textul de acum. Alege o versiune de comparat.",
     "showOnly": "Arată doar această versiune",
     "restore": "Restaurează această versiune",
     "copy": "Copiază textul",
     "copied": "Copiat.",
-    "copyFailed": "Nu s-a putut copia. Pornește „Arată doar această versiune”, apoi selectează textul și copiază-l.",
-    "restoreNote": "Textul de acum rămâne ca versiune, așa că nu se pierde nimic. Cititorii văd o versiune restaurată doar după Publică.",
-    "restoredNotice": "Versiunea din {{moment}} este din nou în ciornă. Cititorii o văd după Publică.",
+    "copyFailed": "Nu s-a putut copia. Pornește „Arată doar această versiune”, apoi selectează și copiază.",
+    "restoreNote": "Textul de acum rămâne ca versiune. Cititorii văd una restaurată doar după Publică.",
+    "restoredNotice": "Versiunea din {{moment}} e din nou în ciornă. Cititorii o văd după Publică.",
     "problems": {
-      "conflict": "Capitolul s-a schimbat pe alt dispozitiv. Întoarce-te la scris ca să-l vezi, apoi încearcă din nou.",
+      "conflict": "Schimbat pe alt dispozitiv. Revino la scris ca să-l vezi, apoi încearcă din nou.",
       "notActive": "Contul nu poate salva capitole încă.",
       "notFound": "Versiunea nu mai există. Versiunile se păstrează 90 de zile.",
-      "notSaved": "Ultimele cuvinte nu sunt salvate încă. Încearcă din nou când ciorna arată Salvat.",
-      "failed": "Versiunea nu s-a putut restaura. Încearcă din nou peste puțin timp."
+      "notSaved": "Nesalvat încă. Încearcă din nou când ciorna arată Salvat.",
+      "failed": "Nu am putut restaura versiunea. Încearcă din nou."
     },
     "barMeta": "{{heading}} · comparat cu {{moment}}",
     "barMetaNow": "{{heading}} · Istoric",
@@ -562,7 +562,7 @@
     "removed": "Șters",
     "comparing": "Comparăm {{moment}} cu Acum",
     "textLoading": "Se încarcă versiunea…",
-    "textFailed": "Versiunea nu s-a putut încărca. Încearcă din nou peste puțin timp.",
+    "textFailed": "Nu am putut încărca versiunea. Încearcă din nou.",
     "paperLabel": "Textul capitolului comparat"
   }
 }

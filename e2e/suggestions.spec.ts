@@ -102,7 +102,7 @@ test.describe('suggestions from reading (S1-E15-06)', () => {
   test('the end of the latest chapter shows the same rows', async ({ browser }) => {
     const { context, page } = await openInEnglish(browser, true);
     await page.goto('/s/sugg-e2e-harbour/sugge2e1');
-    await expect(page.getByText(/latest chapter so far/)).toBeVisible();
+    await expect(page.getByText(/That’s the latest chapter\./)).toBeVisible();
     await expect(
       page.locator('#stories-like-this').getByRole('link', { name: /The Lighthouse Clock/ }),
     ).toBeVisible();

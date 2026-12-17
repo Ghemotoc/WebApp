@@ -79,9 +79,7 @@ test.describe('story status, settings and deletion (S1-E3-05)', () => {
     const whoCanComment = page.getByRole('combobox', { name: 'Who can comment' });
     await expect(whoCanComment).toHaveValue('everyone');
     await whoCanComment.selectOption('nobody');
-    await expect(
-      page.getByText('Existing comments are hidden and nobody can add new ones.'),
-    ).toBeVisible();
+    await expect(page.getByText('Hides existing comments and stops new ones.')).toBeVisible();
     await page.getByRole('button', { name: 'Save changes' }).click();
     await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
     expect(
@@ -114,7 +112,7 @@ test.describe('story status, settings and deletion (S1-E3-05)', () => {
     const page = await openAsPersona(browser, 'adult_writer', `/s/${slug}`);
     await expect(page.getByRole('heading', { level: 1, name: 'Stația meteo' })).toBeVisible();
     await expect(
-      page.getByText('Only you can see this story until you publish', { exact: false }),
+      page.getByText('Only you see this until chapter one is out', { exact: false }),
     ).toBeVisible();
     await expect(page.getByText('Lia Scrie').first()).toBeVisible();
     // The owner can't report their own story, so the shared Report button isn't shown to them
@@ -140,13 +138,13 @@ test.describe('story status, settings and deletion (S1-E3-05)', () => {
     await page.getByRole('button', { name: 'Delete story' }).click();
     // Board D12: the dialog says what goes and asks for the title before it deletes.
     const dialog = page.getByRole('dialog', { name: 'Delete Stația meteo?' });
-    await expect(dialog.getByText(/waits 30 days in Recently deleted, with Undo/)).toBeVisible();
+    await expect(dialog.getByText(/kept 30 days in Recently deleted with Undo/)).toBeVisible();
     // This story has no chapters, so the dialog says nothing else goes with it.
-    await expect(
-      dialog.getByText('It has no chapters yet, so nothing else goes with it.'),
-    ).toBeVisible();
+    await expect(dialog.getByText('No chapters yet, so nothing else goes.')).toBeVisible();
     await dialog.getByRole('button', { name: 'Delete the story' }).click();
-    await expect(dialog.getByText('The title doesn’t match yet.', { exact: false })).toBeVisible();
+    await expect(
+      dialog.getByText('Type the title exactly as above.', { exact: false }),
+    ).toBeVisible();
     await expect(dialog.getByLabel('Type the title to delete it')).toBeFocused();
     await dialog.getByLabel('Type the title to delete it').fill('Stația meteo');
     await dialog.getByRole('button', { name: 'Delete the story' }).click();

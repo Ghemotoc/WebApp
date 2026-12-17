@@ -216,7 +216,7 @@ test.describe('Story Atlas characters (S1-E17-08 to S1-E17-13)', () => {
     await page.getByRole('textbox', { name: 'Turned by' }).blur();
     await page.goto('/plan/s/statia-meteo-seed01');
     await fields.getByRole('button', { name: 'Remove Turned by' }).click();
-    await expect(fields.getByText(/Removed: hidden from the sheets/)).toBeVisible();
+    await expect(fields.getByText(/Removed: hidden from sheets/)).toBeVisible();
 
     await page.getByRole('link', { name: 'Ana Mureșan' }).click();
     await expect(page.getByRole('textbox', { name: 'Turned by' })).toHaveCount(0);
@@ -286,14 +286,12 @@ test.describe('Story Atlas characters (S1-E17-08 to S1-E17-13)', () => {
     await basics.getByRole('button', { name: 'Add detail to Basics' }).click();
     await basics.getByRole('textbox', { name: 'Detail name' }).fill('blood TYPE');
     await basics.getByRole('button', { name: 'Add', exact: true }).click();
-    await expect(basics.getByText(/A detail with that name is already here/)).toBeVisible();
+    await expect(basics.getByText(/That name is taken/)).toBeVisible();
     await basics.getByRole('button', { name: 'Cancel' }).click();
     await spellwork.getByRole('button', { name: 'Rename the group Spellwork' }).click();
     await spellwork.getByRole('textbox', { name: 'Group name' }).fill('basics');
     await spellwork.getByRole('button', { name: 'Save' }).click();
-    await expect(
-      spellwork.getByText('Another group has that name. Try a different one.'),
-    ).toBeVisible();
+    await expect(spellwork.getByText('Another group has that name.')).toBeVisible();
     await spellwork.getByRole('button', { name: 'Cancel' }).click();
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(basics.getByRole('textbox', { name: longName })).toBeVisible();
@@ -364,7 +362,7 @@ test.describe('Story Atlas characters (S1-E17-08 to S1-E17-13)', () => {
     const deleteSection = page.getByRole('region', { name: 'Delete this character' });
     await deleteSection.getByRole('button', { name: 'Delete character' }).click();
     await expect(
-      deleteSection.getByText('Delete Ștefan the Keeper?', { exact: false }),
+      deleteSection.getByText('Delete Ștefan the Keeper and their picture?', { exact: false }),
     ).toBeFocused();
     await deleteSection.getByRole('button', { name: 'Keep Ștefan the Keeper' }).click();
     await deleteSection.getByRole('button', { name: 'Delete character' }).click();

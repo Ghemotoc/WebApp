@@ -34,6 +34,7 @@ import { HowLongWeKeep } from './HowLongWeKeep';
 import { OnlineStatusSwitch } from './OnlineStatusSwitch';
 import { PersonalDetailsSwitch } from './PersonalDetailsSwitch';
 import { ReadingSuggestionsSwitch } from './ReadingSuggestionsSwitch';
+import { StoriesInSearchSwitch } from './StoriesInSearchSwitch';
 import { SuggestMeSwitch } from './SuggestMeSwitch';
 import { WritingNowSwitch } from './WritingNowSwitch';
 
@@ -61,7 +62,8 @@ function MessageAudienceLine({ settings }: { settings: PrivacySettings }) {
 
 /**
  * The on and off switches: online status, Suggest me, Suggestions from reading (S1-E15-06),
- * Show me in Writing right now (HERO-2, adults only) and the personal details heads-up (MUST-1b).
+ * Show me in Writing right now (HERO-2, adults only), Show my stories in search engines (INDEX-16,
+ * from 16) and the personal details heads-up (MUST-1b).
  *
  * @param props.settings - the saved settings
  * @param props.saving - the saves, from useSavePrivacySettings()
@@ -92,6 +94,13 @@ function PrivacySwitches({
           saved={settings.showsInWritingNow}
           isSaving={saving.isSaving}
           onSave={saving.saveWritingNow}
+        />
+      )}
+      {settings.canShowStoriesInSearch && (
+        <StoriesInSearchSwitch
+          saved={settings.showsStoriesInSearch}
+          isSaving={saving.isSaving}
+          onSave={saving.saveStoriesInSearch}
         />
       )}
       <PersonalDetailsSwitch

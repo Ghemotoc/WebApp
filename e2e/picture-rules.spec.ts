@@ -57,9 +57,7 @@ test.describe('ratings a writer may give, by age (ADMIN-2e1)', () => {
     await expect(page.getByRole('radio', { name: 'All ages', exact: true })).toBeVisible();
     await expect(page.getByRole('radio', { name: '16+', exact: true })).toHaveCount(0);
     await expect(page.getByRole('radio', { name: '18+', exact: true })).toHaveCount(0);
-    await expect(
-      page.getByText('Writers under 16 can rate a story All ages or 13+.'),
-    ).toBeVisible();
+    await expect(page.getByText('Writers under 16 can pick All ages or 13+.')).toBeVisible();
     await page.context().close();
   });
 
@@ -67,9 +65,7 @@ test.describe('ratings a writer may give, by age (ADMIN-2e1)', () => {
     const page = await openNewStoryAs(browser, 'teen_17');
     await expect(page.getByRole('radio', { name: '18+', exact: true })).toBeVisible();
     await expect(page.getByRole('radio', { name: '16+', exact: true })).toBeVisible();
-    await expect(page.getByText('Writers under 16 can rate a story All ages or 13+.')).toHaveCount(
-      0,
-    );
+    await expect(page.getByText('Writers under 16 can pick All ages or 13+.')).toHaveCount(0);
     await page.context().close();
   });
 });

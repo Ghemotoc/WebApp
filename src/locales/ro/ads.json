@@ -7,9 +7,9 @@
     "category": "categoria {{name}}",
     "tag": "eticheta {{name}}",
     "language": "limba {{name}}",
-    "promise": "Reclamele nu sunt niciodată personalizate, pentru nimeni. Nu folosim vârsta ta, ce ai citit înainte sau dispozitivul tău.",
-    "sponsored": "Un sponsor, {{name}}, a plătit pentru această reclamă, iar cineva din echipa noastră a verificat că e potrivită pentru toți cititorii.",
-    "network": "Această reclamă vine din rețeaua de reclame Google, pe care am setat-o să nu personalizeze niciodată reclamele și să lase deoparte categoriile pe care le blocăm, cum ar fi alcoolul și jocurile de noroc."
+    "promise": "Reclamele nu sunt niciodată personalizate, pentru nimeni: nici după vârstă, istoric de citit sau dispozitiv.",
+    "sponsored": "{{name}} a plătit această reclamă, iar echipa noastră a verificat că e potrivită pentru toți cititorii.",
+    "network": "Din rețeaua de reclame Google, setată să nu personalizeze niciodată și să blocheze categorii ca alcoolul și jocurile de noroc."
   },
   "house": {
     "from": "De la {{productName}}",
@@ -40,7 +40,7 @@
     "copy": "Copiază",
     "copyLabel": "Copiază codul {{code}}",
     "copied": "Copiat.",
-    "copyFailed": "Browserul nu a permis copierea. Selectează codul ca să-l copiezi.",
+    "copyFailed": "Browserul a blocat copierea. Selectează codul ca să-l copiezi.",
     "by": "Sponsorizat de"
   }
 }
