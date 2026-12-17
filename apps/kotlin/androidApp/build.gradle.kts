@@ -44,5 +44,6 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.navigation.compose)
     // Plain JVM tests of the frame's rules (which tab a route belongs to, what a tab tap does).
-    testImplementation(kotlin("test"))
+    // kotlin-test with its JUnit 4 binding, so kotlin.test.Test runs under the Android unit-test runner.
+    testImplementation(kotlin("test-junit"))
 }
