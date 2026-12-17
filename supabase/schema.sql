@@ -57950,6 +57950,43 @@ COMMENT ON FUNCTION "public"."set_class_school"("slug" "text", "school_name" "te
 
 
 
+CREATE OR REPLACE FUNCTION "public"."set_classic_cover_colour"("target_story_id" "uuid", "colour" "text") RETURNS boolean
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  changed_rows integer;
+begin
+  -- Step 1: only the twelve new-look colours (the same list as stories_cover_colours_are_in_the_palette).
+  if colour is null or colour <> all (array['ink', 'violet', 'raspberry', 'coral', 'orange', 'yellow',
+       'green', 'turquoise', 'sky', 'blue', 'lilac', 'pink']) then
+    raise exception 'A classic cover colour must be one of the twelve new-look colours, not %', colour
+      using errcode = '22023';
+  end if;
+
+  -- Step 2: only a classic's first edition with a drawn Label cover, and only when the colour differs,
+  -- so a second run changes nothing (and doesn't touch updated_at).
+  update public.stories
+  set cover_design = colour, cover_background = colour
+  where stories.id = target_story_id
+    and stories.classic_author_id is not null
+    and stories.edition_of_story_id is null
+    and stories.cover_kind = 'drawn'
+    and stories.cover_style = 'label'
+    and (stories.cover_background is distinct from colour or stories.cover_design is distinct from colour);
+  get diagnostics changed_rows = row_count;
+  return changed_rows > 0;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_classic_cover_colour"("target_story_id" "uuid", "colour" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_classic_cover_colour"("target_story_id" "uuid", "colour" "text") IS 'Internal: gives a classic''s Label cover a colour chosen in its load pack, such as Ink for scripture (CLASSIC-COLOUR-1; Robert, 17 Dec 2026). Called by the classics loader only.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."set_forum_thread_due_date"("target_thread_id" "uuid", "due" timestamp with time zone) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -93815,6 +93852,10 @@ GRANT ALL ON FUNCTION "public"."set_class_points"("slug" "text", "turn_on" boole
 
 REVOKE ALL ON FUNCTION "public"."set_class_school"("slug" "text", "school_name" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_class_school"("slug" "text", "school_name" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."set_classic_cover_colour"("target_story_id" "uuid", "colour" "text") FROM PUBLIC;
 
 
 

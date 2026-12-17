@@ -14,7 +14,9 @@ blurb, source_title, source_url, chapters: [{title, body, kind?}], and for a tra
 original_language, translator_name, translator_died_year, translation_rights}. "author_died" may be
 null for a living or unknown author (LIVING-1). An anthem adds "anthem_kind" (national_official,
 regional, town or historic) and "flag_country" (ISO 3166); only an official national anthem
-shows its flag (ANTHEM-FLAGS-1). A line {"author_fix": {name, died_year, rename_to, merge_into}}
+shows its flag (ANTHEM-FLAGS-1). A work may carry "cover_colour", one of the twelve new-look
+cover colours ("ink" for scripture), which replaces the colour its ID gives its Label cover
+(CLASSIC-COLOUR-1). A line {"author_fix": {name, died_year, rename_to, merge_into}}
 is not a work: it corrects an author (pg_temp.fix_classic_author). A work with
 "details_only": true carries no chapters: the loader saves its details (its source, kind and year,
 and a classic_works row when it has none) and leaves its text alone. A chapter's kind is

@@ -110,7 +110,7 @@
 				};
 			};
 			buildConfigurationList = A10000000000000000008001 /* Build configuration list for PBXProject "iosApp" */;
-			developmentRegion = en;
+			developmentRegion = ro;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
