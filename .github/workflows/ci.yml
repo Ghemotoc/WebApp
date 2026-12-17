@@ -61,6 +61,8 @@ jobs:
       - run: npm run i18n:check
       # The apps' texts are generated from the locale files (APPS-2b, ADR 0017): fail when they drift.
       - run: npm run apps:texts:check
+      # The apps' colours, radii, brand values and icons too (APPS-2c).
+      - run: npm run apps:theme:check
       # No two migrations may share a version number: Supabase keys them by it (24 Oct 2026).
       # A new migration must also come after the newest one on main (QA-4), so main's file list
       # is fetched first (the checkout is shallow and has no origin/main of its own).

@@ -318,7 +318,7 @@ The iPhone, iPad and Android apps (and later the desktop app) are Kotlin Multipl
 
 Start reading at `apps/kotlin/README.md` (APPS-1): `settings.gradle.kts` lists the modules, `shared/ui/.../App.kt` is the root of every screen, `shared/core/.../AppLayout.kt` picks the phone or tablet layout from the window width, `androidApp/.../MainActivity.kt` and `iosApp/iosApp/ContentView.swift` host `App()`, and `.github/workflows/apps.yml` builds both apps on every pull request. The four bottom tabs (Home, Library, Write, Profile) are `shared/ui/.../navigation/TopLevelDestination.kt`; each tab's first screen is `TabRoot()` and Search's is `SearchRoot()` in `TabRoot.kt`, shared by the Android and iPhone frames.
 
-The apps' texts come from `scripts/contracts/app-texts.ts` (APPS-2b): it turns the member locale files into Compose resources (`shared/ui/src/commonMain/composeResources/`, Romanian as the default) and the iPhone tab bar's string catalog, leaves staff and website-only files out, and `npm run apps:texts:check` fails CI when they drift.
+The apps' texts come from `scripts/contracts/app-texts.ts` (APPS-2b): it turns the member locale files into Compose resources (`shared/ui/src/commonMain/composeResources/`, Romanian as the default) and the iPhone tab bar's string catalog, leaves staff and website-only files out, and `npm run apps:texts:check` fails CI when they drift. `scripts/contracts/app-theme.ts` and `app-icons.ts` (APPS-2c) do the same for the colours, radii, brand values and line icons (`GhemotocColors`, `GhemotocRadii`, `GhemotocIcons`, `GhemotocBrand`, the iPhone tab icons); `GhemotocTheme.kt` maps the colours to Material 3 roles, and `npm run apps:theme:check` guards them.
 
 ## The database baseline (S1-E1-02)
 
