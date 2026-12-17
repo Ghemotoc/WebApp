@@ -48,7 +48,7 @@ async function logInWithScreen(page: Page, email: string, password: string) {
   await page.locator('#sign-in-email').fill(email);
   await page.locator('#sign-in-password').fill(password);
   await page.locator('form button[type="submit"]').click();
-  // Signing in goes to "/", which forwards to the member's Home at their place ("/ro/ro"). Wait
+  // Signing in goes to "/", which forwards to the member's Home at their place ("/ro"). Wait
   // for it: a click made while that forward is pending is overtaken by it (24 Nov 2026).
   await expect(page).toHaveURL(forwardedHomeAddressPattern);
   await expect(page.getByRole('button', { name: accountButton })).toBeVisible();

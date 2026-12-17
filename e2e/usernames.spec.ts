@@ -63,7 +63,7 @@ test.describe('usernames and pen names (S1-E2-04)', () => {
   }) => {
     runSql(`update public.profiles set handle = null where id = '${personaId}';`);
     expect(runSql(`select account_state('${personaId}')`)).toBe('handle_missing');
-    // Open a signed-in page that stays put: "/" forwards to /ro/ro, and a click made during
+    // Open a signed-in page that stays put: "/" forwards to /ro, and a click made during
     // that forward is lost (it made this test flaky in CI, 24 Nov 2026).
     const page = await openAsPersona(browser, '/hub');
 
@@ -100,7 +100,7 @@ test.describe('usernames and pen names (S1-E2-04)', () => {
 
   test('Settings changes the username once, then asks to wait 30 days', async ({ browser }) => {
     const page = await openAsPersona(browser, '/');
-    // "/" forwards a signed-in member to their Home at "/ro/ro"; a click made before that
+    // "/" forwards a signed-in member to their Home at "/ro"; a click made before that
     // forward lands is overtaken by it (the same race as the setup test above, 24 Nov 2026), so
     // wait for it. (memberHomeAddressPattern also matches "/" itself, so it can't tell.)
     await expect(page).toHaveURL(forwardedHomeAddressPattern);

@@ -181,7 +181,7 @@ test.describe('onboarding (S1-E2-06)', () => {
     browser,
   }) => {
     const page = await openAs(browser, accounts.adult, '/');
-    // "/" forwards to the member's Home at their place ("/ro/ro"). Wait for that first: a click
+    // "/" forwards to the member's Home at their place ("/ro"). Wait for that first: a click
     // on the notice while the forward is still pending is overtaken by it, and the page stays on
     // Home instead of opening /setup.
     await expect(page).toHaveURL(forwardedHomeAddressPattern);

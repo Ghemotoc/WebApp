@@ -20,13 +20,8 @@ import { expect, test } from './support/test';
 import { checkScreen, screenWidths } from './support/accessibility';
 import { expectLookRules } from './support/lookCheck';
 
-const guideAddress = '/ro/en/guides/start/how-to-start-a-story';
-const guidePages = [
-  guideAddress,
-  '/ro/en/guides',
-  '/ro/en/guides/start',
-  '/ro/en/guides/authors/robert',
-];
+const guideAddress = '/guides/start/how-to-start-a-story';
+const guidePages = [guideAddress, '/guides', '/guides/start', '/guides/authors/robert'];
 
 test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
   test('a visitor reads a guide with its byline, steps, Try it, Next and the sign-up band', async ({
@@ -38,7 +33,7 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
     ).toBeVisible();
     await expect(page.getByRole('link', { name: 'Robert' })).toHaveAttribute(
       'href',
-      '/ro/en/guides/authors/robert',
+      '/guides/authors/robert',
     );
     await expect(
       page.getByRole('heading', { level: 2, name: 'Start when something changes.' }),
@@ -69,15 +64,15 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
   test('the Guides home, the area and the author page show; an unknown guide isn’t here', async ({
     page,
   }) => {
-    await page.goto('/ro/en/guides');
+    await page.goto('/guides');
     await expect(page.getByRole('heading', { level: 1, name: 'Writing guides' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Start here' })).toBeVisible();
-    await page.goto('/ro/en/guides/start');
+    await page.goto('/guides/start');
     await expect(page.getByRole('heading', { level: 1, name: 'Start' })).toBeVisible();
     await expect(page.getByText('First steps').first()).toBeVisible();
-    await page.goto('/ro/en/guides/authors/robert');
+    await page.goto('/guides/authors/robert');
     await expect(page.getByRole('heading', { level: 1, name: 'Robert' })).toBeVisible();
-    await page.goto('/ro/en/guides/start/no-such-guide');
+    await page.goto('/guides/start/no-such-guide');
     await expect(page.getByRole('heading', { name: 'This guide isn’t here' })).toBeVisible();
   });
 
@@ -86,14 +81,14 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
     request,
   }) => {
     // Step 1: the server answers the old address with a permanent forward, at the same place.
-    const answer = await request.get('/ro/en/help/first-story-1-first-chapter', {
+    const answer = await request.get('/help/first-story-1-first-chapter', {
       maxRedirects: 0,
     });
     expect(answer.status()).toBe(301);
-    expect(answer.headers()['location']).toBe('/ro/en/guides/start/your-first-chapter');
+    expect(answer.headers()['location']).toBe('/guides/start/your-first-chapter');
     // Step 2: a visitor following the older address lands on the guide, with its Romanian text
     // kept for a Romanian reader.
-    await page.goto('/ro/ro/help/first-story-1-first-chapter');
+    await page.goto('/ro/help/first-story-1-first-chapter');
     await expect(page).toHaveURL(/\/ro\/ro\/guides\/start\/your-first-chapter$/);
     await expect(
       page.getByRole('heading', { level: 1, name: 'Primul capitol în 5 pași' }),

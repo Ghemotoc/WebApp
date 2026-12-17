@@ -1,6 +1,6 @@
 /**
  * Tests for the help centre's search and share words (bundle SEO-FIX-1): Google listed
- * "/ro/ro/help" as a duplicate because it went out with no title, canonical link or words.
+ * "/ro/ro/help" (now "/ro/help", LANG-1) as a duplicate because it went out with no title, canonical link or words.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -53,14 +53,12 @@ describe('helpHomeHead', () => {
 describe('the help centre page', () => {
   it('goes out with its own title, canonical link, other languages and words', async () => {
     const response = await handleWebsitePage(
-      new Request('https://example.test/ro/ro/help'),
+      new Request('https://example.test/ro/help'),
       helpCentreHost(),
     );
     const html = await response.text();
-    expect(html).toContain('<link rel="canonical" href="https://example.test/ro/ro/help">');
-    expect(html).toContain(
-      '<link rel="alternate" hreflang="en-RO" href="https://example.test/ro/en/help">',
-    );
+    expect(html).toContain('<link rel="canonical" href="https://example.test/ro/help">');
+    expect(html).toContain('<link rel="alternate" hreflang="en" href="https://example.test/help">');
     expect(html).toContain(
       `<title data-page-head data-site-name="Brand">Ajutor · Cont, scris, citit și siguranță · Brand</title>`,
     );
@@ -68,14 +66,12 @@ describe('the help centre page', () => {
     expect(html).not.toContain('noindex');
   });
 
-  it('points the older address at the one with the country and language', async () => {
+  it('reads the plain address as the English page, wherever the visitor is (LANG-1)', async () => {
     const response = await handleWebsitePage(
       new Request('https://example.test/help', { headers: { 'CF-IPCountry': 'RO' } }),
       helpCentreHost(),
     );
     const html = await response.text();
-    expect(html).toMatch(
-      /<link rel="canonical" href="https:\/\/example\.test\/ro\/(ro|en)\/help">/,
-    );
+    expect(html).toContain('<link rel="canonical" href="https://example.test/help">');
   });
 });

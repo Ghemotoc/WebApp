@@ -1,21 +1,23 @@
 /**
- * Website pages at "/<country>/<language>/…" in a real browser (bundle LOCALISE-1; Robert,
- * 11 Nov 2026: one page per item, translated in the admin, at addresses with the country and the
- * language).
+ * Website pages by language in a real browser (LANG-1; Robert, 17 Dec 2026: English at the plain
+ * address, other languages with their code in front; replacing LOCALISE-1's
+ * "/<country>/<language>/…").
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - an address without a place ("/", "/help") forwards to the visitor's place, and links inside
- *   the website keep it;
+ * - a first-time visitor reads "/" and "/help" in English, and links inside the website keep the
+ *   language;
  * - the footer's language menu moves the address to the same page in the new language;
  * - a first-time visitor reads an address in its language, and nothing is saved in the browser;
  *   a visitor who has chosen a language keeps it and the address follows;
- * - a place that isn't a market, or a language the market doesn't offer, is "page not found";
+ * - an older "/<country>/<language>/…" address forwards to its new one;
+ * - a language no market offers is "page not found";
  * - an admin picks Svenska at the side, publishes a page with one field filled, and a visitor at
- *   "/se/sv" still reads the whole English page, because the translation is not finished
+ *   "/sv" still reads the whole English page, because the translation is not finished
  *   (LOCALISE-2, Robert, 12 Nov 2026);
  * - before any JavaScript runs, a page names its own address as canonical with one alternate
- *   per open language, and a place that isn't a market is noindex.
+ *   per listed language plus x-default (English), an older address answers 301, and a language
+ *   no market offers is noindex.
  * Test data: the seeded version 1 (Romania open, in ro and en; Sweden a market, not open yet).
  * What this spec publishes is deleted afterwards.
  */
@@ -50,7 +52,7 @@ async function openWithChoice(browser: Browser, address: string, language: strin
   return page;
 }
 
-test.describe('Website pages by country and language (LOCALISE-1)', () => {
+test.describe('Website pages by language (LANG-1)', () => {
   test.describe.configure({ mode: 'serial' });
   test.afterAll(() => {
     runSql(`
@@ -58,18 +60,23 @@ test.describe('Website pages by country and language (LOCALISE-1)', () => {
       update public.profiles set locale = 'ro' where handle = 'admin';`);
   });
 
-  test('an address without a place forwards to the visitor’s place, and links keep it', async ({
-    page,
-  }) => {
+  test('the plain address is the English page, and links keep the language', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveURL(/\/ro\/ro$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(romanianHeading);
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(englishHeading);
 
-    await page.goto('/help');
-    await expect(page).toHaveURL(/\/ro\/ro\/help$/);
+    await page.goto('/ro/help');
+    await expect(page).toHaveURL(/\/ro\/help$/);
     await page.getByRole('link', { name: 'Raportări și siguranță' }).first().click();
-    await expect(page).toHaveURL(/\/ro\/ro\/help\/[a-z-]+$/);
+    await expect(page).toHaveURL(/\/ro\/help\/[a-z-]+$/);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+
+  test('an older country-and-language address forwards to its new one', async ({ page }) => {
+    await page.goto('/ro/ro/help');
+    await expect(page).toHaveURL(/\/ro\/help$/);
+    await page.goto('/ro/en');
+    await expect(page).toHaveURL(/\/$/);
   });
 
   test('a link clicked while the address is still forwarding opens its page, not the home page', async ({
@@ -95,13 +102,13 @@ test.describe('Website pages by country and language (LOCALISE-1)', () => {
   test('the language menu moves the address to the same page in that language', async ({
     page,
   }) => {
-    await page.goto('/ro/ro');
+    await page.goto('/ro');
     // Wait for the page's own words first: the address and the language settle as the page loads,
     // and a pick made before that is undone by it (24 Nov 2026).
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
     await chooseFooterLanguage(page, 'English');
-    await expect(page).toHaveURL(/\/ro\/en$/);
+    await expect(page).toHaveURL(/\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(englishHeading);
   });
@@ -109,25 +116,25 @@ test.describe('Website pages by country and language (LOCALISE-1)', () => {
   test('a first-time visitor reads an address in its language, and nothing is saved', async ({
     page,
   }) => {
-    await page.goto('/ro/en');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(englishHeading);
-    await expect(page).toHaveURL(/\/ro\/en$/);
+    await page.goto('/ro');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(romanianHeading);
+    await expect(page).toHaveURL(/\/ro$/);
     // A link is not a choice: this browser still has no language of its own.
     const stored = await page.evaluate((key) => localStorage.getItem(key), LANGUAGE_STORAGE_KEY);
     expect(stored).toBeNull();
   });
 
   test('a visitor who chose a language keeps it, and the address follows', async ({ browser }) => {
-    const page = await openWithChoice(browser, '/ro/en/help', 'ro');
-    await expect(page).toHaveURL(/\/ro\/ro\/help$/);
+    const page = await openWithChoice(browser, '/help', 'ro');
+    await expect(page).toHaveURL(/\/ro\/help$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
   });
 
-  test('a place that is not a market, or not one of its languages, is "page not found"', async ({
+  test('a language no market offers, or an unknown page, is "page not found"', async ({
     browser,
   }) => {
-    for (const address of ['/fr/en', '/se/ro', '/ro/en/no-such-page']) {
+    for (const address of ['/da', '/nb/help', '/ro/no-such-page']) {
       const page = await openWithChoice(browser, address, 'en');
       await expect(
         page.getByRole('heading', { level: 2, name: 'This page isn’t here' }),
@@ -160,30 +167,31 @@ test.describe('Website pages by country and language (LOCALISE-1)', () => {
     // mixed in, until every field of the translation is filled.
     const visitorContext = await browser.newContext();
     const visitor = await visitorContext.newPage();
-    await visitor.goto('/se/sv');
+    await visitor.goto('/sv');
     await expect(visitor.getByRole('heading', { level: 1 })).toHaveText(englishHeading);
     await expect(visitor.getByRole('heading', { level: 1 })).not.toContainText(
       'Skriv berättelser.',
     );
     await expect(visitor.getByText(/Post your stories/)).toBeVisible();
-    await expect(visitor).toHaveURL(/\/se\/sv$/);
+    await expect(visitor).toHaveURL(/\/sv$/);
   });
 
   test('a page names its own address for search engines, with one alternate per open language', async ({
     request,
   }) => {
-    const html = await (await request.get('/ro/en/help/getting-started')).text();
+    const html = await (await request.get('/help/getting-started')).text();
+    expect(html).toMatch(/<link rel="canonical" href="http:\/\/[^"]+\/help\/getting-started">/);
     expect(html).toMatch(
-      /<link rel="canonical" href="http:\/\/[^"]+\/ro\/en\/help\/getting-started">/,
+      /<link rel="alternate" hreflang="ro" href="http:\/\/[^"]+\/ro\/help\/getting-started">/,
     );
     expect(html).toMatch(
-      /<link rel="alternate" hreflang="ro-RO" href="http:\/\/[^"]+\/ro\/ro\/help\/getting-started">/,
+      /<link rel="alternate" hreflang="x-default" href="http:\/\/[^"]+\/help\/getting-started">/,
     );
-    // Sweden is not open yet: no alternate points there.
-    expect(html).not.toContain('hreflang="sv-SE"');
+    // Swedish is not listed yet: no alternate points there.
+    expect(html).not.toContain('hreflang="sv"');
     expect(html).toContain('<meta property="og:title" content="Getting started">');
-    // A place that isn't a market is not for search engines.
-    const unknown = await request.get('/fr/en');
+    // A language no market offers is not for search engines.
+    const unknown = await request.get('/da');
     expect(unknown.headers()['x-robots-tag']).toBe('noindex');
   });
 });

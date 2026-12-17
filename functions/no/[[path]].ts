@@ -1,8 +1,9 @@
 /**
- * Cloudflare Pages Function for every address under /no/: the website pages of this market, such
- * as "/no/en/help" (bundle LOCALISE-1).
+ * Cloudflare Pages Function for every address under /no/: the older country-and-language
+ * addresses (LOCALISE-1), such as "/no/en/help", which now forward for good to the address that
+ * names only its language (LANG-1).
  *
  * The file's name is what makes Cloudflare run it for this country's addresses only; the work is
- * in server/localised-page-function.ts, shared by every market's file.
+ * in server/localised-page-function.ts, shared by every language's and country's file.
  */
 export { onRequestGet } from '../../server/localised-page-function';

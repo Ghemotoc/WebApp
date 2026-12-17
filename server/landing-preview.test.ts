@@ -121,7 +121,7 @@ describe('handleLandingLink', () => {
   it('a page with a drawn card shows the card, large, with its own alt text (NEWLOOK-13b)', async () => {
     const card = { url: 'https://db.example.test/landing-ro.png', alt: 'Poezie pe Example.' };
     const response = await handleLandingLink(
-      new Request('https://example.test/ro/ro/c/poezie'),
+      new Request('https://example.test/ro/c/poezie'),
       fakeHost({ title: 'Poezie', description: '', colour: 'gold', isHidden: false, card }),
     );
     const html = await response.text();
@@ -148,16 +148,14 @@ describe('handleLandingLink', () => {
     // SEO-FIX-4: the site's name follows a short title.
     expect(html).toContain('<title>Poezie &lt;script&gt; · Brand</title>');
     // SEO-FIX-1: the older address names the page with its place, for visitors from anywhere.
-    expect(html).toContain(
-      '<meta property="og:url" content="https://example.test/ro/en/c/poezie">',
-    );
+    expect(html).toContain('<meta property="og:url" content="https://example.test/c/poezie">');
     expect(html).toContain('/link-previews/gold.png');
     // S1-E11-39: the colour card's alt text names the page it stands for.
     expect(html).toContain('<meta property="og:image:alt" content="Poezie &lt;script&gt;">');
     expect(html).toContain('content="Scrie &quot;azi&quot;."');
     expect(html).toContain('<meta property="og:site_name" content="Brand">');
     // The page's one address, without the tracking query (S1-E11-38).
-    expect(html).toContain('<link rel="canonical" href="https://example.test/ro/en/c/poezie">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/c/poezie">');
     expect(response.headers.get('X-Robots-Tag')).toBeNull();
     expect(response.headers.get('ETag')).toBeNull();
   });
@@ -205,14 +203,11 @@ describe('handleLandingLink', () => {
         };
       },
     };
-    const response = await handleLandingLink(
-      new Request('https://example.test/ro/ro/c/apps/'),
-      host,
-    );
+    const response = await handleLandingLink(new Request('https://example.test/ro/c/apps/'), host);
     const html = await response.text();
     expect(asked).toEqual(['ro']);
     expect(html).toContain('<html lang="ro">');
-    expect(html).toContain('<link rel="canonical" href="https://example.test/ro/ro/c/apps">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/ro/c/apps">');
     expect(html).toContain(
       '<div id="root"><main><h1>Aplicațiile</h1><p>Pe telefon &lt;azi&gt;.</p></main></div>',
     );
@@ -227,12 +222,12 @@ describe('handleLandingLink', () => {
         return { title: 'The apps', description: '', colour: 'plum', isHidden: false };
       },
     };
-    const english = await handleLandingLink(new Request('https://example.test/ro/en/c/apps'), host);
-    const swedish = await handleLandingLink(new Request('https://example.test/se/sv/c/apps'), host);
+    const english = await handleLandingLink(new Request('https://example.test/c/apps'), host);
+    const swedish = await handleLandingLink(new Request('https://example.test/sv/c/apps'), host);
     expect(asked).toEqual(['en', 'en']);
     expect(await english.text()).toContain('<html lang="en">');
     expect(await swedish.text()).toContain(
-      '<link rel="canonical" href="https://example.test/se/sv/c/apps">',
+      '<link rel="canonical" href="https://example.test/sv/c/apps">',
     );
   });
 });

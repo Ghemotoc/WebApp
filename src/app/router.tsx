@@ -12,6 +12,7 @@ import { Navigate, type RouteObject } from 'react-router';
 import { ErrorPage } from '@/features/errors/components/ErrorPage';
 import { prefetchChapter } from '@/features/reading/api/chapterPrefetch';
 import { ACCOUNT_CLOSING_PATH } from '@/lib/account-closing-path';
+import { prefixedAddressLanguages } from '@/lib/websitePlace';
 
 import { AppLayout } from './shell/AppLayout';
 import { NotFoundPage } from './shell/NotFoundPage';
@@ -1308,48 +1309,49 @@ const websitePages: RouteObject[] = [
     async () =>
       (await import('@/features/landing-pages/components/LandingPageScreen')).LandingPageScreen,
   ),
-  // Anything else under a place ("/ro/en/nothing-here").
-  { path: '*', element: <NotFoundPage /> },
 ];
 
 /**
- * Loads the forwarder for an older website address.
+ * The website pages under one address language, as the router lists them.
  *
- * @param path - the older address ("/", "/help")
- * @returns the route
+ * @param path - "/" for English at the plain address, or "/ro" and the like for another language
+ * @returns the route: LocalisedWebsiteLayout around the home page, Help, the guides and landing
+ *   pages. Only a language's own tree ends in "page not found" for anything else ("/ro/nothing");
+ *   at the plain address the app's own catch-all answers instead.
  */
-function forwardedPage(path: string): RouteObject {
-  return lazyPage(
+function websiteLanguageRoute(path: string): RouteObject {
+  const isPlainAddress = path === '/';
+  return {
     path,
-    async () => (await import('@/features/website/components/WebsiteForward')).WebsiteForward,
-  );
-}
-
-/**
- * The public website: the home page, Help, landing pages and the Legal centre.
- *
- * LOCALISE-1 (Robert, 11 Nov 2026): the CMS pages live at "/<country>/<language>/…", such as
- * "/se/sv/help", one page translated per language. The older addresses ("/", "/help",
- * "/help/<name>", "/guides…", "/c/<name>") forward to the visitor's country and language. The Legal centre
- * keeps its one address: its texts are documents, not CMS pages, and the gates that keep it open
- * during maintenance and account closing match on "/legal".
- */
-const websiteRoutes: RouteObject[] = [
-  {
-    path: '/:country/:language',
     HydrateFallback: PageFallback,
     lazy: async () => ({
       Component: (await import('@/features/website/components/LocalisedWebsiteLayout'))
         .LocalisedWebsiteLayout,
     }),
-    children: websitePages,
-  },
-  forwardedPage('/'),
-  forwardedPage('/help'),
-  forwardedPage('/help/:slug'),
-  // "/guides/*" also matches "/guides" itself.
-  forwardedPage('/guides/*'),
-  forwardedPage('/c/:slug'),
+    children: isPlainAddress
+      ? websitePages
+      : [...websitePages, { path: '*', element: <NotFoundPage /> }],
+  };
+}
+
+/**
+ * The public website: the home page, Help, landing pages and the Legal centre.
+ *
+ * LANG-1 (Robert, 17 Dec 2026): English lives at the plain address ("/help"); every other
+ * language puts its code in front ("/ro/help"), one static route per language so no app address
+ * is ever read as a language. The older LOCALISE-1 addresses ("/<country>/<language>/…", such as
+ * "/se/sv/help") forward to the new ones (OlderAddressForward; the server answers them with a 301
+ * first). The Legal centre keeps its one address: its texts are documents, not CMS pages, and the
+ * gates that keep it open during maintenance and account closing match on "/legal".
+ */
+const websiteRoutes: RouteObject[] = [
+  websiteLanguageRoute('/'),
+  ...prefixedAddressLanguages.map((language) => websiteLanguageRoute(`/${language}`)),
+  lazyPage(
+    '/:country/:language/*',
+    async () =>
+      (await import('@/features/website/components/OlderAddressForward')).OlderAddressForward,
+  ),
   // About us (bundle ABOUT-1): a landing page staff edit in Website › Landing pages, at /c/about;
   // the short address forwards there (public/_redirects does the same for a first visit).
   { path: '/about', element: <Navigate to="/c/about" replace /> },
