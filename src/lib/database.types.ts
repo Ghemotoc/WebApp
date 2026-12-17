@@ -20015,6 +20015,10 @@ export type Database = {
       set_class_lock: { Args: { new_locks_at?: string; slug: string }; Returns: Json };
       set_class_points: { Args: { slug: string; turn_on: boolean }; Returns: Json };
       set_class_school: { Args: { school_name: string; slug: string }; Returns: Json };
+      set_classic_cover_colour: {
+        Args: { colour: string; target_story_id: string };
+        Returns: boolean;
+      };
       set_forum_thread_due_date: {
         Args: { due: string; target_thread_id: string };
         Returns: undefined;
