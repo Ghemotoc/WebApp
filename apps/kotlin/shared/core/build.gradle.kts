@@ -1,0 +1,35 @@
+/*
+ * :shared:core, the plain Kotlin rules every app shares (APPS-1; owner APPS Core).
+ * Who calls it: :shared:ui (the screens) and, through it, the Android and iPhone frames.
+ * What it calls next: nothing yet. APPS-2a to 2d add the generated database types,
+ * texts, theme and schemas here, generated from the website's sources.
+ *
+ * Targets: Android, iPhone (device and Apple-silicon simulator) and the JVM. The JVM target
+ * is for the desktop app later (milestone 3) and gives fast tests on any machine today.
+ */
+plugins {
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.android.kmp.library)
+}
+
+kotlin {
+    // Android: a Kotlin Multiplatform library module (the AGP plugin for KMP libraries).
+    androidLibrary {
+        namespace = "tech.ghemotoc.core"
+        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        minSdk = libs.versions.android.minSdk.get().toInt()
+    }
+
+    // iPhone: real devices and the simulator on Apple-silicon Macs.
+    iosArm64()
+    iosSimulatorArm64()
+
+    // Desktop later; fast tests now.
+    jvm()
+
+    sourceSets {
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+        }
+    }
+}

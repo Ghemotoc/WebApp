@@ -33,6 +33,8 @@ import {
   type StoryEdition,
 } from './editions';
 
+import { matureGateOf, type MatureGateAsk } from './matureGate';
+
 /** A chapter this language edition doesn't have yet (TRANSLATE-1b; board TrMissing). */
 export interface MissingTranslation {
   /** The chapter in the language the reader can read it in now. */
@@ -147,6 +149,11 @@ export interface ReaderChapter {
    * body is empty and the reader asks the question instead (AdultQuestionNotice).
    */
   needsAdultAnswer: boolean;
+  /**
+   * MATURE-1 (boards B23, B23b): what the frosted mature gate asks first, for an Adult work staff
+   * flagged as mature content; while it isn't null the body is empty. Null when nothing is asked.
+   */
+  matureGate: MatureGateAsk;
   /** True when the chapter is a poem: drawn line by line, stanza by stanza (MUST-2). */
   isPoem: boolean;
   /** How the chapter is drawn: prose, a play (names column, LAYOUTS-3) or a poem. */
@@ -215,6 +222,8 @@ interface ChapterRow {
   app_only?: boolean;
   /** CALM-9m: missing from answers saved before it. */
   needs_adult_answer?: boolean;
+  /** MATURE-1: missing from answers saved before it. */
+  mature_gate?: string | null;
   is_poem?: boolean;
   /** LAYOUTS-3: missing from answers saved before it. */
   layout?: string;
@@ -329,6 +338,7 @@ function missingChapterFrom(row: MissingChapterRow): ReaderChapter {
     textContinues: false,
     appOnly: false,
     needsAdultAnswer: false,
+    matureGate: null,
     isPoem: false,
     layout: 'prose',
     playCast: [],
@@ -433,6 +443,7 @@ function chapterFactsFrom(
     isTeaser: row.is_teaser,
     appOnly: row.app_only === true,
     needsAdultAnswer: row.needs_adult_answer === true,
+    matureGate: matureGateOf(row.mature_gate),
     isPoem: row.is_poem === true,
     layout: chapterLayoutOf(row.layout),
     playCast: readStoredCast(row.play_cast),

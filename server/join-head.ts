@@ -30,9 +30,12 @@
  */
 import englishPageHeads from '../src/locales/en/pageHeads.json';
 import romanianPageHeads from '../src/locales/ro/pageHeads.json';
+import englishAuth from '../src/locales/en/auth.json';
+import romanianAuth from '../src/locales/ro/auth.json';
 import {
   escapeHtml,
   injectIntoHead,
+  injectIntoRoot,
   linkCardFrom,
   linkCardTags,
   siteNameOf,
@@ -374,8 +377,35 @@ export async function handleJoinPage(request: Request, host: JoinHeadHost): Prom
   const tags = joinHeadTags({ ...input, pathname: url.pathname.replace(/\/+$/, '') });
   const title = joinPageWords(address.page, language, siteName).title;
   const titled = withMarkedTitle(html, title, siteName);
-  return new Response(injectIntoHead(titled, null, tags.join('\n    ')), {
+  // Step 4: the page's own heading and lead line as real text (H1-1), on the listed pages only.
+  const withHead = injectIntoHead(titled, null, tags.join('\n    '));
+  return new Response(injectIntoRoot(withHead, joinVisibleHtml(address.page, language)), {
     status: page.status,
     headers,
   });
+}
+
+/**
+ * The joining page's heading and lead line for the first HTML (H1-1; Robert, 17 Dec 2026: search
+ * tools reported pages with no H1). The words are the ones the screen itself shows as its <h1>
+ * and the line under it (SignUpPage's JoinHeroWithBubbles, SignInPage's SignInIntro), so a
+ * crawler that doesn't run the app reads the same heading people see.
+ *
+ * @param page - the joining page
+ * @param language - the words' language
+ * @returns a <main> with an <h1> and a <p>, or an empty text for a page search engines don't list
+ *   (an invite link, the staff log-in)
+ */
+export function joinVisibleHtml(page: JoinPage, language: HeadLanguage): string {
+  // Step 1: only the sign-up and log-in pages; the others say noindex anyway.
+  if (!isListedPage(page)) return '';
+  // Step 2: the screen's own heading lines and lead, in the page's language.
+  const auth = language === 'ro' ? romanianAuth : englishAuth;
+  const band = page === 'join' ? auth.signUp.band : auth.signIn.band;
+  const lines =
+    page === 'join'
+      ? [band.title1, band.title2, auth.signUp.band.title3]
+      : [band.title1, band.title2];
+  const heading = lines.filter((line) => line !== '').join(' ');
+  return `<main><h1>${escapeHtml(heading)}</h1><p>${escapeHtml(band.lead)}</p></main>`;
 }

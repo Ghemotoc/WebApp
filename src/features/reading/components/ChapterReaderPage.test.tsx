@@ -47,6 +47,7 @@ const publishedChapter: ReaderChapter = {
   isTeaser: false,
   appOnly: false,
   needsAdultAnswer: false,
+  matureGate: null,
   isPoem: false,
   layout: 'prose',
   playCast: [],
@@ -299,7 +300,9 @@ const storyWithWords: StoryPageData = {
     contentNote: '',
     aiDisclosure: 'no_ai',
     aiUndisclosedLabelled: false,
+    matureContent: false,
   },
+  matureGate: null,
 };
 
 describe('the chapter words (V85; boards B04 and B05)', () => {

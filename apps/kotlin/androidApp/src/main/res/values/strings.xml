@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app's name on the home screen. A brand setting: APPS-2c generates it from src/config/brand.ts. -->
+<resources>
+    <string name="app_name" translatable="false">Ghemotoc</string>
+</resources>

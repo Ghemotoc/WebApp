@@ -2337,6 +2337,18 @@ html:has(.tmc-chapter-bar) {
 :root[data-theme='night'] .tmc-reader-sheet::backdrop {
   background: rgb(0 0 0 / 0.5);
 }
+/* The mature-content gate (MATURE-1, boards B23 and B23b): the page behind the box is frosted so
+   none of it can be read (Robert, 16 Dec 2026, 18:15 UTC: "blur in a frosted way the page"). This
+   is the one blur the new look keeps; scripts/glass-like-website.test.ts names it as the only
+   exception. Day: the hero lilac at half strength; night: black at 60%. */
+.tmc-mature-gate::backdrop {
+  background: rgb(246 241 251 / 0.5);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+:root[data-theme='night'] .tmc-mature-gate::backdrop {
+  background: rgb(14 14 16 / 0.6);
+}
 /* Two classes, so this also beats the quote and list margins above. */
 .tmc-chapter-text.tmc-chapter-text--reader > * + * {
   margin-top: 24px;

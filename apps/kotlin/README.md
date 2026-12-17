@@ -1,0 +1,37 @@
+# Ghemotoc apps (Kotlin Multiplatform)
+
+Built in APPS-1 (ADR 0017). The iPhone and Android phone apps share their screens and rules here;
+the website stays at the repository root. Phase 1 is phones; tablets come in phase 2 and the
+desktop app in phase 3 (Robert, 16 Dec 2026).
+
+| Folder | What it holds | Owner |
+| --- | --- | --- |
+| `shared/core/` | Plain Kotlin rules every app shares, such as `layoutForWidth()` | APPS Core |
+| `shared/ui/` | The Compose screens, starting from `App()`; the tabs in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`) | area builders |
+| `androidApp/` | The Android frame: `MainActivity` hosts `App()` | APPS Android |
+| `iosApp/` | The iPhone frame: SwiftUI hosts `App()` through the `SharedUi` framework | APPS Apple |
+
+## Run it
+
+You need IntelliJ IDEA with the Kotlin Multiplatform plugin, and Xcode installed (IntelliJ uses it
+to build the iPhone app; you don't need to open it).
+
+1. In IntelliJ: File, Open, and pick the `apps/kotlin` folder (not the repository root).
+2. Wait for the progress bar at the bottom to finish ("Gradle sync"). The first time takes a few minutes.
+3. At the top, pick `androidApp` or `iosApp` in the run list, a phone, and press the green Run button.
+
+The skeleton shows an empty white page. That means it works: words, colours and screens arrive
+with APPS-2 and the builders.
+
+## Check it from the command line
+
+- `./gradlew :shared:core:jvmTest` runs the shared rules' tests.
+- `./gradlew :androidApp:assembleDebug` builds the Android app.
+- CI runs both, plus the iPhone build on a Mac, in `.github/workflows/apps.yml`.
+
+## Rules
+
+- Layouts follow the window width (`layoutForWidth()`), never the device name. Safe areas stay on.
+- No hand-typed interface text, colours or database types: they are generated (APPS-2a to 2d).
+- Nothing staff: no staff screens, functions, texts or colours (CLAUDE.md, section Apps).
+- No signing keys or secrets in this folder; signing comes with the store accounts.

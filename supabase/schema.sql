@@ -3524,6 +3524,7 @@ CREATE TABLE IF NOT EXISTS "public"."stories" (
     "set_in_countries" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
     "genre_slugs" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
     "play_cast" "jsonb" DEFAULT '[]'::"jsonb" NOT NULL,
+    "mature_content" boolean DEFAULT false NOT NULL,
     CONSTRAINT "stories_abuse_needs_rating_and_note" CHECK (((NOT "deals_with_abuse_or_coercion") OR (("rating" = ANY (ARRAY['16_plus'::"public"."story_rating", '18_plus'::"public"."story_rating"])) AND ("btrim"("content_note") <> ''::"text")))),
     CONSTRAINT "stories_blurb_length" CHECK (("char_length"("blurb") <= 500)),
     CONSTRAINT "stories_card_colour_on_palette" CHECK ((("card_colour" IS NULL) OR ("card_colour" = ANY (ARRAY['plum'::"text", 'violet'::"text", 'gold'::"text", 'ink'::"text", 'lilac'::"text", 'blush'::"text", 'sky'::"text", 'sage'::"text", 'paper'::"text"])))),
@@ -3691,6 +3692,10 @@ COMMENT ON COLUMN "public"."stories"."play_cast" IS 'The cast of a story written
 
 
 
+COMMENT ON COLUMN "public"."stories"."mature_content" IS 'Mature content (MATURE-1, boards B23 and B23b): set by staff or the classics loader; while the story is Adult (18+) its pages open behind the frosted mature question.';
+
+
+
 COMMENT ON CONSTRAINT "stories_cover_colours_are_in_the_palette" ON "public"."stories" IS 'A drawn cover uses the twelve new-look colours (Robert, 4 Dec 2026; NEWLOOK-1b).';
 
 
@@ -3740,7 +3745,9 @@ begin
     is_parody = (new_labels ->> 'is_parody')::boolean,
     deals_with_abuse_or_coercion = (new_labels ->> 'deals_with_abuse_or_coercion')::boolean,
     -- Staff may add a reason; sexual content, nudity or graphic violence turn network ads off.
-    rating_reasons = public.story_rating_reasons_from(new_labels)
+    rating_reasons = public.story_rating_reasons_from(new_labels),
+    -- MATURE-1: staff flag an Adult work as mature content; the gate asks only while it is Adult.
+    mature_content = coalesce((changes ->> 'mature_content')::boolean, mature_content)
   where stories.id = story_row.id;
   -- Step 4: the tags, when given, through the writer's own tag rules (new names wait for staff).
   if changes ? 'tag_names' then
@@ -13936,6 +13943,8 @@ CREATE OR REPLACE FUNCTION "public"."admin_story_settings_json"("target" "public
     'is_parody', target.is_parody,
     'deals_with_abuse_or_coercion', target.deals_with_abuse_or_coercion,
     'rating_reasons', to_jsonb(target.rating_reasons),
+    -- MATURE-1: the mature-content gate (boards B23, B23b).
+    'mature_content', target.mature_content,
     'tag_names', coalesce((
       select jsonb_agg(tags.name order by tags.name)
       from public.story_tags join public.tags on tags.id = story_tags.tag_id
@@ -15335,6 +15344,7 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "birth_date" "date",
     "shows_in_writing_now" boolean,
     "shows_stories_in_search" boolean,
+    "mature_content_ok_at" timestamp with time zone,
     CONSTRAINT "profiles_avatar_recipe_shape" CHECK ("public"."avatar_recipe_valid"("avatar_recipe")),
     CONSTRAINT "profiles_bio_length" CHECK (("char_length"("bio") <= 300)),
     CONSTRAINT "profiles_birth_date_is_plausible" CHECK (("birth_date" >= '1900-01-01'::"date")),
@@ -15590,6 +15600,10 @@ COMMENT ON COLUMN "public"."profiles"."shows_in_writing_now" IS 'Show me in Writ
 
 
 COMMENT ON COLUMN "public"."profiles"."shows_stories_in_search" IS 'Show my stories in search engines (INDEX-16): null until chosen, which counts as off for 16 and 17-year-olds and on for adults; never under 16. Private to the member.';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."mature_content_ok_at" IS 'When this adult account answered "I''m 18 or over, open it" on a mature work (MATURE-1); asked once per account. Private to the member.';
 
 
 
@@ -25295,6 +25309,43 @@ COMMENT ON FUNCTION "public"."compute_story_scores"() IS 'Hourly: each story''s 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."confirm_mature_content"() RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  -- Step 1: a signed-in adult only (rule 18: an Adult work never opens under 18).
+  if caller_id is null then
+    raise exception 'Log in to answer for this account.'
+      using errcode = 'insufficient_privilege', hint = 'signed_out';
+  end if;
+  if public.age_band() is distinct from '18_plus' then
+    raise exception 'Mature works are for adults only.'
+      using errcode = 'insufficient_privilege', hint = 'under_18';
+  end if;
+  -- Step 2: where the law asks for the age check first, the click alone isn't enough (B23b).
+  if public.mature_check_needed_here() and exists (select 1 from public.profiles
+       where profiles.id = caller_id and profiles.age_check_result is distinct from '18_or_over') then
+    raise exception 'Check your age first.'
+      using errcode = 'insufficient_privilege', hint = 'age_check_needed';
+  end if;
+  -- Step 3: keep the first answer; a second click changes nothing.
+  update public.profiles
+  set mature_content_ok_at = coalesce(mature_content_ok_at, now()), updated_at = now()
+  where profiles.id = caller_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."confirm_mature_content"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."confirm_mature_content"() IS 'The signed-in adult answers the mature question once for the account (MATURE-1, board B23).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."confirm_reminder_claim"("worker_key" "text", "batch_size" integer DEFAULT 20) RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -32267,6 +32318,7 @@ declare
   app_only boolean;
   open_to_visitors boolean;
   awaits_adult_answer boolean;
+  mature_gate text;
 begin
   -- Step 1: the story, if this caller may read it (age, blocks, deleted, moderated).
   select * into story from public.reader_visible_story(story_slug);
@@ -32383,8 +32435,12 @@ begin
     and not public.visitor_said_adult();
   -- GROWTH-2 (Robert, 26 Nov 2026, 15:11 UTC): a public-domain classic is read whole by
   -- visitors too, so search engines can list its chapters; a writer's own story keeps the teaser.
+  -- MATURE-1 (boards B23, B23b; Robert, 16 Dec 2026, 18:15 UTC): an Adult work staff flagged
+  -- as mature content sends no text until the reader answers the mature question (once a
+  -- signed-in account, each visit a visitor), or passes the age check where the law asks for it.
+  mature_gate := public.mature_gate_for(story);
   open_to_visitors := story.classic_author_id is not null;
-  if app_only or awaits_adult_answer then
+  if app_only or awaits_adult_answer or mature_gate is not null then
     text_to_send := '';
   elsif caller_id is not null or open_to_visitors then
     text_to_send := chapter.published_body;
@@ -32431,10 +32487,12 @@ begin
     'is_owner', story.user_id = caller_id,
     'needs_sign_in', caller_id is null and not app_only and not open_to_visitors,
     'is_teaser', caller_id is null and not app_only and not awaits_adult_answer
-      and not open_to_visitors,
+      and mature_gate is null and not open_to_visitors,
     'app_only', app_only,
     -- CALM-9m: true while a visitor hasn't yet said they are 18 or over (no text is sent).
     'needs_adult_answer', awaits_adult_answer,
+    -- MATURE-1: null, or what the mature gate asks first: answer, age_check or log_in.
+    'mature_gate', mature_gate,
     -- MUST-2: a poem's lines and stanzas are drawn as written.
     'is_poem', chapter.is_poem,
     -- LAYOUTS-3: how the chapter is drawn (prose, play or poem), and for a play the story's list
@@ -32445,7 +32503,7 @@ begin
     'poem_alignment', chapter.poem_alignment,
     -- NEWLOOK-7b (board D15): readers see a poem's line numbers only when its writer turned them on.
     'show_line_numbers', chapter.show_line_numbers,
-    'text_continues', not app_only and not awaits_adult_answer
+    'text_continues', not app_only and not awaits_adult_answer and mature_gate is null
       and public.word_total(text_to_send) < public.word_total(chapter.published_body),
     'body', text_to_send,
     'pictures', public.chapter_picture_states(text_to_send, story.user_id),
@@ -32728,7 +32786,12 @@ begin
     'labels', jsonb_build_object('rating', story.rating, 'is_fan_fiction', story.is_fan_fiction,
       'is_parody', story.is_parody, 'deals_with_abuse_or_coercion', story.deals_with_abuse_or_coercion,
       'content_note', story.content_note, 'ai_disclosure', story.ai_disclosure,
-      'ai_undisclosed_labelled', story.ai_undisclosed_labelled_at is not null),
+      'ai_undisclosed_labelled', story.ai_undisclosed_labelled_at is not null,
+      -- MATURE-1: an Adult work staff flagged as mature content (boards B23, B23b).
+      'mature_content', story.mature_content and story.rating = '18_plus'),
+    -- MATURE-1: null, or what the frosted mature gate asks first: answer, age_check or log_in.
+    -- Never for the owner; the chapters' text waits in get_chapter() as well.
+    'mature_gate', public.mature_gate_for(story),
     'writer', (select jsonb_build_object(
         'display_name', public.story_writer_name(story.id, profiles.handle, profiles.pen_name),
         'handle', profiles.handle, 'bio', public.bio_for_caller(profiles),
@@ -39324,6 +39387,63 @@ ALTER FUNCTION "public"."matching_story_archive_owner"("given_birth_year" intege
 
 
 COMMENT ON FUNCTION "public"."matching_story_archive_owner"("given_birth_year" integer, "given_name" "text") IS 'Internal: the closed account whose archived stories the caller''s email, year of birth and name match (ARCHIVE-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."mature_check_needed_here"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(public.setting_value('mature_check_countries'), '[]'::jsonb)
+    ? upper(coalesce(public.viewer_country(), ''));
+$$;
+
+
+ALTER FUNCTION "public"."mature_check_needed_here"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."mature_check_needed_here"() IS 'Internal: the reader''s country asks for the age check before a mature work opens (MATURE-1, board B23b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."mature_gate_for"("story" "public"."stories") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  needs_check boolean;
+  member public.profiles;
+begin
+  -- Step 1: only a mature work rated Adult asks, and never its own writer.
+  if not story.mature_content or story.rating is distinct from '18_plus' then
+    return null;
+  end if;
+  if caller_id is not null and caller_id = story.user_id then
+    return null;
+  end if;
+  needs_check := public.mature_check_needed_here();
+  -- Step 2: a visitor answers on each visit; where the check is needed, they log in first.
+  if caller_id is null then
+    if needs_check then
+      return 'log_in';
+    end if;
+    return case when public.visitor_said_mature() then null else 'answer' end;
+  end if;
+  -- Step 3: a member passes the age check where it is needed, then answers once for the account.
+  select * into member from public.profiles where profiles.id = caller_id;
+  if needs_check and member.age_check_result is distinct from '18_or_over' then
+    return 'age_check';
+  end if;
+  return case when member.mature_content_ok_at is null then 'answer' end;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."mature_gate_for"("story" "public"."stories") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."mature_gate_for"("story" "public"."stories") IS 'Internal: null, answer, age_check or log_in: what the frosted mature gate asks this caller first (MATURE-1, boards B23 and B23b).';
 
 
 
@@ -57830,6 +57950,43 @@ COMMENT ON FUNCTION "public"."set_class_school"("slug" "text", "school_name" "te
 
 
 
+CREATE OR REPLACE FUNCTION "public"."set_classic_cover_colour"("target_story_id" "uuid", "colour" "text") RETURNS boolean
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  changed_rows integer;
+begin
+  -- Step 1: only the twelve new-look colours (the same list as stories_cover_colours_are_in_the_palette).
+  if colour is null or colour <> all (array['ink', 'violet', 'raspberry', 'coral', 'orange', 'yellow',
+       'green', 'turquoise', 'sky', 'blue', 'lilac', 'pink']) then
+    raise exception 'A classic cover colour must be one of the twelve new-look colours, not %', colour
+      using errcode = '22023';
+  end if;
+
+  -- Step 2: only a classic's first edition with a drawn Label cover, and only when the colour differs,
+  -- so a second run changes nothing (and doesn't touch updated_at).
+  update public.stories
+  set cover_design = colour, cover_background = colour
+  where stories.id = target_story_id
+    and stories.classic_author_id is not null
+    and stories.edition_of_story_id is null
+    and stories.cover_kind = 'drawn'
+    and stories.cover_style = 'label'
+    and (stories.cover_background is distinct from colour or stories.cover_design is distinct from colour);
+  get diagnostics changed_rows = row_count;
+  return changed_rows > 0;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_classic_cover_colour"("target_story_id" "uuid", "colour" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_classic_cover_colour"("target_story_id" "uuid", "colour" "text") IS 'Internal: gives a classic''s Label cover a colour chosen in its load pack, such as Ink for scripture (CLASSIC-COLOUR-1; Robert, 17 Dec 2026). Called by the classics loader only.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."set_forum_thread_due_date"("target_thread_id" "uuid", "due" timestamp with time zone) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -69915,6 +70072,23 @@ ALTER FUNCTION "public"."visitor_said_adult"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."visitor_said_adult"() IS 'Internal: a visitor said in this browser they are 18 or over (X-Visitor-Adult header; CALM-9m).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."visitor_said_mature"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select (select auth.uid()) is null
+    and coalesce(
+      nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-visitor-mature', '') = 'yes';
+$$;
+
+
+ALTER FUNCTION "public"."visitor_said_mature"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."visitor_said_mature"() IS 'Internal: a visitor answered the mature question during this visit (X-Visitor-Mature header; MATURE-1).';
 
 
 
@@ -89270,6 +89444,11 @@ REVOKE ALL ON FUNCTION "public"."compute_story_scores"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."confirm_mature_content"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."confirm_mature_content"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."confirm_reminder_claim"("worker_key" "text", "batch_size" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."confirm_reminder_claim"("worker_key" "text", "batch_size" integer) TO "anon";
 GRANT ALL ON FUNCTION "public"."confirm_reminder_claim"("worker_key" "text", "batch_size" integer) TO "authenticated";
@@ -91205,6 +91384,14 @@ REVOKE ALL ON FUNCTION "public"."matching_bible_section"("target_story_id" "uuid
 
 
 REVOKE ALL ON FUNCTION "public"."matching_story_archive_owner"("given_birth_year" integer, "given_name" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."mature_check_needed_here"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."mature_gate_for"("story" "public"."stories") FROM PUBLIC;
 
 
 
@@ -93668,6 +93855,10 @@ GRANT ALL ON FUNCTION "public"."set_class_school"("slug" "text", "school_name" "
 
 
 
+REVOKE ALL ON FUNCTION "public"."set_classic_cover_colour"("target_story_id" "uuid", "colour" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."set_forum_thread_due_date"("target_thread_id" "uuid", "due" timestamp with time zone) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_forum_thread_due_date"("target_thread_id" "uuid", "due" timestamp with time zone) TO "authenticated";
 
@@ -95291,6 +95482,10 @@ REVOKE ALL ON FUNCTION "public"."visitor_may_open_rating"("story_rating" "public
 
 
 REVOKE ALL ON FUNCTION "public"."visitor_said_adult"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."visitor_said_mature"() FROM PUBLIC;
 
 
 
