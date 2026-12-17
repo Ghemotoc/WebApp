@@ -342,6 +342,11 @@ export interface DrawnCoverChoice {
   style?: DrawnCoverStyle;
   /** The title's font (CALM-4); Literata when left out. */
   titleFont?: CoverTitleFont;
+  /**
+   * An official national anthem's country (ISO 3166, capitals), whose flag the cover draws under
+   * the words (ANTHEM-FLAGS-1, board B24); left out on every other cover.
+   */
+  flag?: string;
 }
 
 /**

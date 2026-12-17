@@ -16,6 +16,7 @@
  * Who calls it: worker.ts (cardTreeFor, cardAltText). What it calls: the cover palette in
  * server/link-preview-palette.ts and the website cards' words in website-words.ts.
  */
+import { anthemCoverColourName } from '../../../server/anthem-cover-colours.ts';
 import { linkPreviewPalette } from '../../../server/link-preview-palette.ts';
 
 import { websiteCardTexts } from './website-words.ts';
@@ -57,7 +58,14 @@ export interface StoryCardDetails {
    * plain: the cover is drawn plain, never in its colour (an Adult story with sexual content or
    * nudity, or an Erotica genre; Robert, 11 Dec 2026). Older details leave it out.
    */
-  cover: { kind: string; background: string | null; style: string | null; plain?: boolean };
+  cover: {
+    kind: string;
+    background: string | null;
+    style: string | null;
+    plain?: boolean;
+    /** An official national anthem's country code (ANTHEM-FLAGS-1); missing on older details. */
+    anthem_flag?: string | null;
+  };
 }
 
 /** A writer's details as link_card_writer_details() gives them. */
@@ -414,7 +422,8 @@ export function isLightColour(hex: string): boolean {
  * an Adult story with sexual content or nudity, or an Erotica genre, draws the plain cover, as
  * link_card_story_details() marks it ('plain'); a card from before that flag keeps the plain cover
  * for any Adult story, so nothing older shows more than it did. A drawn cover shows the writer's
- * colour, an automatic or uploaded one the automatic design's colour (automatic_cover_background()).
+ * colour, an automatic or uploaded one the automatic design's colour (automatic_cover_background()),
+ * and an official national anthem its flag's colour (ANTHEM-FLAGS-1).
  * Uploaded pictures are not drawn yet, on the site or here (docs/board-fixes.md).
  *
  * @param details - the story's details
@@ -423,7 +432,12 @@ export function isLightColour(hex: string): boolean {
 export function coverColourFor(details: Pick<StoryCardDetails, 'rating' | 'cover'>): string | null {
   const isPlain = details.cover.plain ?? details.rating === '18_plus';
   if (isPlain) return null;
-  const background = details.cover.background ?? '';
+  // ANTHEM-FLAGS-1 (DESIGN, 16 Dec 2026, 20:37 UTC): an official national anthem takes its flag's
+  // colour, the same one the site's cover shows; any other story keeps its own.
+  const anthemColour = details.cover.anthem_flag
+    ? anthemCoverColourName(details.cover.anthem_flag)
+    : null;
+  const background = anthemColour ?? details.cover.background ?? '';
   const palette: Record<string, string> = linkPreviewPalette;
   // Ink only when the database sent no colour the palette knows (an older card's details).
   return palette[background] ?? cardColours.ink;

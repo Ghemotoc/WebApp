@@ -37824,6 +37824,11 @@ begin
       'background', case when story.cover_kind = 'drawn' then story.cover_background
                          else public.automatic_cover_background(story.id) end,
       'style', story.cover_style,
+      -- ANTHEM-FLAGS-1 (DESIGN, 16 Dec 2026, 20:37 UTC, board P02 follows the cover): an official
+      -- national anthem's card draws its cover in the flag's colour, as the site does; the card's
+      -- details change, so its stored picture is redrawn on its own.
+      'anthem_flag', (select works.flag_country from public.classic_works as works
+                      where works.story_id = story.id and works.anthem_kind = 'national_official'),
       'plain', story.rating = '18_plus' and (
         story.rating_reasons && array['sexual_content', 'nudity']::public.story_rating_reason[]
         or exists (select 1 from public.genres
@@ -64620,7 +64625,15 @@ CREATE OR REPLACE FUNCTION "public"."story_classic_author"("target_story_id" "uu
   select jsonb_build_object('name', classic_authors.name, 'died_year', classic_authors.died_year,
     'source_title', works.source_title, 'source_url', works.source_url,
     'translator_name', works.translator_name,
-    'first_published_year', stories.first_published_year)
+    'first_published_year', stories.first_published_year,
+    -- ANTHEM-FLAGS-1: only an official national anthem carries its flag.
+    'anthem_kind', works.anthem_kind,
+    'anthem_flag', case when works.anthem_kind = 'national_official' then works.flag_country end,
+    -- ANTHEM-FLAGS-1 (DESIGN, 16 Dec 2026, 20:37 UTC, boards B09, B21, B24): the author card's
+    -- "N classics in the library": this author's published works, one indexed count.
+    'classics_count', (select count(*) from public.stories as same_author
+      where same_author.classic_author_id = stories.classic_author_id
+        and same_author.deleted_at is null and same_author.first_published_at is not null))
   from public.stories
   join public.classic_authors on classic_authors.id = stories.classic_author_id
   left join public.classic_works as works on works.story_id = stories.id
@@ -64631,7 +64644,7 @@ $$;
 ALTER FUNCTION "public"."story_classic_author"("target_story_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_classic_author"("target_story_id" "uuid") IS 'Internal: a classic''s real author {name, died_year, source, first_published_year}, or null (S1-E5-06; 6 Nov 2026).';
+COMMENT ON FUNCTION "public"."story_classic_author"("target_story_id" "uuid") IS 'Internal: a classic''s real author {name, died_year, source, first_published_year, anthem_kind, anthem_flag, classics_count}, or null (S1-E5-06; ANTHEM-FLAGS-1).';
 
 
 
@@ -73243,7 +73256,11 @@ CREATE TABLE IF NOT EXISTS "public"."classic_works" (
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "details_checked" boolean DEFAULT true NOT NULL,
     "translation_rights" "text",
+    "anthem_kind" "text",
+    "flag_country" "text",
+    CONSTRAINT "classic_works_anthem_kind_check" CHECK (("anthem_kind" = ANY (ARRAY['national_official'::"text", 'regional'::"text", 'town'::"text", 'historic'::"text"]))),
     CONSTRAINT "classic_works_first_published_year_check" CHECK (((("first_published_year" >= '-3000'::integer) AND ("first_published_year" <= 2100)) AND ("first_published_year" <> 0))),
+    CONSTRAINT "classic_works_flag_country_check" CHECK (("flag_country" ~ '^[A-Z]{2}$'::"text")),
     CONSTRAINT "classic_works_original_language_check" CHECK (("original_language" ~ '^[a-z]{2,3}$'::"text")),
     CONSTRAINT "classic_works_source_title_check" CHECK ((("btrim"("source_title") <> ''::"text") AND ("char_length"("source_title") <= 200))),
     CONSTRAINT "classic_works_source_url_check" CHECK ((("source_url" ~ '^https://'::"text") AND ("char_length"("source_url") <= 500))),
@@ -73266,6 +73283,14 @@ COMMENT ON COLUMN "public"."classic_works"."details_checked" IS 'False for a wor
 
 
 COMMENT ON COLUMN "public"."classic_works"."translation_rights" IS 'Why a translated classic may be shown: public_domain (the translator''s rights have run out), signed_licence, or made_for_platform. Null until staff choose; a translation can''t be published without it (TRANSLATE-1d).';
+
+
+
+COMMENT ON COLUMN "public"."classic_works"."anthem_kind" IS 'For an anthem: national_official, regional, town or historic; null for any other work. Only national_official shows a flag (ANTHEM-FLAGS-1, Robert, 16 Dec 2026).';
+
+
+
+COMMENT ON COLUMN "public"."classic_works"."flag_country" IS 'For an anthem: its country as an ISO 3166 code, the flag drawn on an official national anthem (ANTHEM-FLAGS-1).';
 
 
 

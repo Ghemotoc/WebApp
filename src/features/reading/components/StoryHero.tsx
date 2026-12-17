@@ -30,6 +30,7 @@ import { languageAttributes } from '@/lib/text-direction';
 
 import type { StoryPageData } from '../api/storyPage';
 
+import { AnthemLine } from './AnthemLine';
 import { ReadInSwitch } from './ReadInSwitch';
 import { StoryFactChips } from './StoryFactChips';
 import { StoryHeroActions } from './StoryHeroActions';
@@ -157,6 +158,7 @@ export function StoryHero({ story }: { story: StoryPageData }) {
             {story.title}
           </h1>
           <WriterRow story={story} />
+          <AnthemLine story={story} />
           <TranslationCredit story={story} />
           <StorySeriesLine storySlug={story.slug} />
           <ReadInSwitch editions={story.editions} chapterNumber={null} look="field" />
