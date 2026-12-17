@@ -104,7 +104,8 @@ test.describe('reader comment on the home page (GAPS-13)', () => {
   test('the reader follows the notification and agrees on their Home', async ({ browser }) => {
     const page = await openAs(browser, 'teacher', '/notifications');
     await page.getByRole('link', { name: 'Vezi invitația' }).first().click();
-    await expect(page).toHaveURL(/\/[a-z]{2}\/[a-z]{2}#home-comment-invitation$/);
+    // Home sits at the plain address in English and at /ro etc. in other languages (LANG-1).
+    await expect(page).toHaveURL(/\/([a-z]{2})?#home-comment-invitation$/);
     const invitation = page.locator('#home-comment-invitation');
     await expect(invitation.getByText(comment)).toBeVisible();
     await expect(invitation.getByText('Nimic nu apare până nu accepți.')).toBeVisible();

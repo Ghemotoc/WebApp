@@ -55,7 +55,7 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
     );
     expect(html).toContain(`<link rel="canonical" href="`);
     expect(html).toContain(`${guideAddress}">`);
-    expect(html).toContain('hreflang="ro-RO"');
+    expect(html).toContain('hreflang="ro"');
     expect(html).toContain('"@type":"Article"');
     expect(html).toContain('"@type":"BreadcrumbList"');
     expect(html).not.toContain('noindex');
@@ -89,7 +89,7 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
     // Step 2: a visitor following the older address lands on the guide, with its Romanian text
     // kept for a Romanian reader.
     await page.goto('/ro/help/first-story-1-first-chapter');
-    await expect(page).toHaveURL(/\/ro\/ro\/guides\/start\/your-first-chapter$/);
+    await expect(page).toHaveURL(/\/ro\/guides\/start\/your-first-chapter$/);
     await expect(
       page.getByRole('heading', { level: 1, name: 'Primul capitol în 5 pași' }),
     ).toBeVisible();

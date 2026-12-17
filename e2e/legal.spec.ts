@@ -24,7 +24,8 @@ import { signInPersona, useSessionInBrowser } from './support/personas';
 test('a signed-out visitor opens the terms from the footer, in Romanian, with no draft label', async ({
   page,
 }) => {
-  await page.goto('/');
+  // LANG-1: the plain address is English, so the Romanian journey starts at /ro.
+  await page.goto('/ro');
   // NEWLOOK-2: the footer's Legal column starts with Terms, which opens the Legal centre.
   await page.getByRole('contentinfo').getByRole('link', { name: 'Termeni', exact: true }).click();
 

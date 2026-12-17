@@ -1312,11 +1312,24 @@ const websitePages: RouteObject[] = [
 ];
 
 /**
+ * The last child of a language's own tree ("/ro/…"): an older address whose country shares its
+ * code with a language ("/ro/en", "/ro/ro/help") lands here, not on the "/:country/:language/*"
+ * route, because the static "/ro" wins. OlderAddressForward sends it on, and shows "page not
+ * found" for anything else ("/ro/nothing"; LANG-1).
+ */
+const olderAddressInLanguageTree: RouteObject = lazyPage(
+  '*',
+  async () =>
+    (await import('@/features/website/components/OlderAddressForward')).OlderAddressForward,
+);
+
+/**
  * The website pages under one address language, as the router lists them.
  *
  * @param path - "/" for English at the plain address, or "/ro" and the like for another language
  * @returns the route: LocalisedWebsiteLayout around the home page, Help, the guides and landing
- *   pages. Only a language's own tree ends in "page not found" for anything else ("/ro/nothing");
+ *   pages. Only a language's own tree ends in its own catch-all (older addresses forward, anything
+ *   else is "page not found", "/ro/nothing");
  *   at the plain address the app's own catch-all answers instead.
  */
 function websiteLanguageRoute(path: string): RouteObject {
@@ -1328,9 +1341,7 @@ function websiteLanguageRoute(path: string): RouteObject {
       Component: (await import('@/features/website/components/LocalisedWebsiteLayout'))
         .LocalisedWebsiteLayout,
     }),
-    children: isPlainAddress
-      ? websitePages
-      : [...websitePages, { path: '*', element: <NotFoundPage /> }],
+    children: isPlainAddress ? websitePages : [...websitePages, olderAddressInLanguageTree],
   };
 }
 
