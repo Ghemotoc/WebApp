@@ -15,7 +15,7 @@
  * a seeded version that still holds the old words. Staff edits win: a version written by staff
  * (user_id not null) is left alone, and running the migration twice changes nothing.
  * Who reads the result: Help through website_content('help_page', ...), /about through the
- * landing page reads. Guarded by supabase/tests/database/534-copy-half-8-help-and-about.test.sql.
+ * landing page reads. Guarded by supabase/tests/database/538-copy-half-8-help-and-about.test.sql.
  */
 
 /**
