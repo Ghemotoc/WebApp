@@ -7,7 +7,7 @@ desktop app in phase 3 (Robert, 16 Dec 2026).
 | Folder | What it holds | Owner |
 | --- | --- | --- |
 | `shared/core/` | Plain Kotlin rules every app shares, such as `layoutForWidth()` | APPS Core |
-| `shared/ui/` | The Compose screens, starting from `App()` | area builders |
+| `shared/ui/` | The Compose screens, starting from `App()`; the tabs in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`) | area builders |
 | `androidApp/` | The Android frame: `MainActivity` hosts `App()` | APPS Android |
 | `iosApp/` | The iPhone frame: SwiftUI hosts `App()` through the `SharedUi` framework | APPS Apple |
 
