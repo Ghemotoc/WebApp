@@ -282,3 +282,32 @@ describe('form words (SEARCHWORDS-1)', () => {
     expect(listPageSearchName({ ...familySaga, form: 'any' })).toBe('Saga de familie');
   });
 });
+
+describe('genre words (SEARCHWORDS-2)', () => {
+  it('gives romance the words people search with: romance novels and love stories', () => {
+    const romance: ListPageHead = {
+      ...familySaga,
+      key: 'romance',
+      name: 'Romance',
+      language: 'en',
+    };
+    expect(listPageDescription(romance, 'Brand')).toContain(
+      'Romance: romance novels, love stories, short romance stories and books to read free online',
+    );
+  });
+
+  it('finds "sad poems" on the elegies page, in both languages', () => {
+    const elegies: ListPageHead = { ...familySaga, key: 'elegies', form: 'poetry' };
+    expect(listPageDescription({ ...elegies, name: 'Elegies', language: 'en' }, 'Brand')).toContain(
+      'sad poems',
+    );
+    expect(listPageDescription({ ...elegies, name: 'Elegii', language: 'ro' }, 'Brand')).toContain(
+      'poezii triste',
+    );
+  });
+
+  it('falls back to the form words for a genre without words of its own', () => {
+    expect(listPageDescription(familySaga, 'Brand')).toContain('povești');
+    expect(listPageDescription(familySaga, 'Brand')).not.toContain('{{forms}}');
+  });
+});

@@ -312,6 +312,25 @@ export function listPageSearchName(head: ListPageHead): string {
 }
 
 /**
+ * The words people search with for the page (SEARCHWORDS-2): a genre with words of its own
+ * ("romance novels, love stories…", "elegies, sad poems…") takes them, any other page its form's
+ * words ("stories, short stories, novellas, novels and books").
+ *
+ * @param head - the list's head
+ * @param words - the listPages words in the page's language
+ * @returns the words that fill {{forms}} in the description's sentence
+ */
+function formWordsOf(
+  head: ListPageHead,
+  words: ReturnType<typeof listWordsIn>['searchPages']['listPages'],
+): string {
+  const genreWords: Record<string, string | undefined> = words.genreWords;
+  const ownWords = head.kind === 'genre' ? genreWords[head.key] : undefined;
+  if (ownWords !== undefined) return ownWords;
+  return words.formWords[head.form];
+}
+
+/**
  * The description: staff's line when there is one, otherwise the template sentence, with as many
  * of the newest titles as fit in about 155 characters.
  *
@@ -329,7 +348,7 @@ export function listPageDescription(head: ListPageHead, siteName: string): strin
   // novels"), whatever length its stories reach (Robert, 17 Dec 2026: no word count rule).
   const sentence = words[head.kind]
     .replaceAll('{{name}}', name)
-    .replaceAll('{{forms}}', words.formWords[head.form])
+    .replaceAll('{{forms}}', formWordsOf(head, words))
     .replaceAll('{{productName}}', siteName);
   // Step 2: the newest titles, one at a time while the whole still fits.
   let titles: string[] = [];
