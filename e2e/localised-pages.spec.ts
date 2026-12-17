@@ -92,7 +92,8 @@ test.describe('Website pages by language (LANG-1)', () => {
       await new Promise((resolve) => setTimeout(resolve, 3000));
       await route.continue();
     });
-    await page.goto('/');
+    // LANG-1: the Romanian home waits for the list of places too; the plain address is English.
+    await page.goto('/ro');
     // NEWLOOK-2: the footer's Terms opens the Legal centre.
     await page.getByRole('contentinfo').getByRole('link', { name: 'Termeni', exact: true }).click();
     await expect(page).toHaveURL(/\/legal\/terms$/);

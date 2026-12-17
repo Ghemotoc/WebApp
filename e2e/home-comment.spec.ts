@@ -63,7 +63,8 @@ async function openAs(browser: Browser, persona: SignInPersonaName, path: string
 async function openHomeAsVisitor(browser: Browser, width: number) {
   const context = await browser.newContext({ viewport: { width, height: 900 } });
   const page = await context.newPage();
-  await page.goto('/');
+  // LANG-1: the Romanian home is at /ro (English is at the plain address).
+  await page.goto('/ro');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   return page;
 }
