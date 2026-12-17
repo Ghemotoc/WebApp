@@ -407,6 +407,11 @@ def without_second_copy(items):
 def page_items(html, author_notes=False):
     soup = clean(html)
     root = soup.select_one(".mw-parser-output") or soup.body
+    # A page re-rendered in pieces (repair_ws.py) can close its first block early in the parser:
+    # then the block holds a sliver of the page (Juliette vol. 4, 1,700 of 70,000 words, 17 Dec 2026).
+    if root is not soup.body and soup.body is not None and \
+            len(root.get_text(" ").split()) < 0.5 * len(soup.body.get_text(" ").split()):
+        root = soup.body
     items = without_second_copy(split_marked_paragraphs(merge_loose(walk(root, []))))
     # German Wikisource opens a work with its editors' introduction and editing notes, then a
     # heading "Text" where the author's words begin (Emilia Galotti, 1 Dec 2026): everything

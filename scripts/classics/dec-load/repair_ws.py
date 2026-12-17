@@ -63,7 +63,18 @@ def by_scans(host, source):
         batch = titles[begin:begin + wsapi_eu.BATCH]
         got = wsapi_eu.parse_batch(host, batch, placeholder=wsapi_eu.PLACEHOLDER)
         parts += [got[title] for title in batch if title in got]
-    return "".join(parts) if parts else None
+    return one_block(parts) if parts else None
+
+
+def one_block(parts):
+    """The pieces' html as one well-formed mw-parser-output block. Joining raw pieces left blocks that
+    the parser closed early, so build and check read a sliver (Juliette vol. 4: 1,700 of 70,000
+    words, 17 Dec 2026). lxml balances the tags; every inner wrapper is unwrapped."""
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup("".join(parts), "lxml")
+    for block in soup.body.select("div.mw-parser-output"):
+        block.unwrap()
+    return '<div class="mw-parser-output">' + soup.body.decode_contents() + "</div>"
 
 
 def by_chunks(host, title, source):
@@ -81,7 +92,7 @@ def by_chunks(host, title, source):
         data = wsapi_eu.api(host, {"action": "parse", "title": title, "text": piece, "contentmodel": "wikitext",
                                    "prop": "text", "disablelimitreport": "1"})
         parts.append(data.get("parse", {}).get("text", ""))
-    return "".join(parts)
+    return one_block(parts)
 
 
 def repair(host, title):
