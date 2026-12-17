@@ -87,7 +87,8 @@ export interface ClassicWork extends ClassicDetails {
   storyId: string;
   slug: string;
   authorName: string;
-  authorDiedYear: number;
+  /** Null for a living or unknown author, such as a modern anthem's lyricist (LIVING-1). */
+  authorDiedYear: number | null;
   freeMarkets: FreeMarkets;
   chapters: ClassicChapterSummary[];
   /** True once any chapter has been live: the text can then no longer be replaced. */
@@ -103,7 +104,8 @@ export interface ClassicWork extends ClassicDetails {
 export interface ClassicAuthorChoice {
   id: string;
   name: string;
-  diedYear: number;
+  /** Null for a living or unknown author (LIVING-1). */
+  diedYear: number | null;
 }
 
 /** One chapter to save, from the text preview (a type, so it fits the database's Json). */
@@ -165,7 +167,7 @@ interface ClassicWorkRow {
   rating: Enums<'story_rating'>;
   content_note: string;
   category_slug: string;
-  author: { id: string; name: string; died_year: number };
+  author: { id: string; name: string; died_year: number | null };
   kind: ClassicKind;
   original_language: string;
   source_title: string;
@@ -273,16 +275,19 @@ export async function listClassicAuthors(
  *
  * @param client - the shared Supabase client
  * @param name - the name as the byline shows it
- * @param diedYear - the year they died
+ * @param diedYear - the year they died, or null for a living or unknown author (LIVING-1)
  * @returns the author's id
  * Errors: throws ClassicsError (author_died_year_differs when the name is listed with another year).
  */
 export async function addClassicAuthor(
   client: AppSupabaseClient,
   name: string,
-  diedYear: number,
+  diedYear: number | null,
 ): Promise<string> {
-  return answerOf(client.rpc('admin_add_classic_author', { author_name: name, died: diedYear }));
+  // The function takes null for "no year" (LIVING-1); generated argument types are never
+  // nullable, so the type is widened here on purpose.
+  const died = diedYear as number;
+  return answerOf(client.rpc('admin_add_classic_author', { author_name: name, died }));
 }
 
 /**

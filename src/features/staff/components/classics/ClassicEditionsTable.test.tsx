@@ -84,6 +84,18 @@ describe('ClassicEditionsTable', () => {
     expect(within(row).queryByRole('button')).toBeNull();
   });
 
+  it('shows an original whose author has no year of death without a year (LIVING-1)', () => {
+    const anthem: ClassicWork = {
+      ...original,
+      authorName: 'Unknown lyricist',
+      authorDiedYear: null,
+    };
+    renderStaff(<ClassicEditionsTable work={anthem} editions={[]} onEdit={vi.fn()} />);
+    const row = screen.getByRole('row', { name: /Română/ });
+    expect(within(row).getByText('Original text, no year of death listed')).toBeInTheDocument();
+    expect(within(row).queryByText(/died/)).toBeNull();
+  });
+
   it('shows a translation’s translator, rights and how many chapters are live', () => {
     const onEdit = vi.fn();
     renderStaff(<ClassicEditionsTable work={original} editions={[english]} onEdit={onEdit} />);

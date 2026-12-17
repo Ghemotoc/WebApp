@@ -2765,7 +2765,7 @@ export type Database = {
       classic_authors: {
         Row: {
           created_at: string;
-          died_year: number;
+          died_year: number | null;
           id: string;
           name: string;
           updated_at: string;
@@ -2773,14 +2773,14 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           created_at?: string;
-          died_year: number;
+          died_year?: number | null;
           id?: string;
           name: string;
           updated_at?: string;
         };
         Update: {
           created_at?: string;
-          died_year?: number;
+          died_year?: number | null;
           id?: string;
           name?: string;
           updated_at?: string;
