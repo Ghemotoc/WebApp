@@ -245,7 +245,7 @@ test.describe('Contests (S1-E11-15)', () => {
 
     // Step 3: the writer's card says so and points to the decision.
     await writer.reload();
-    await expect(writer.getByText(/was disqualified (decision/)).toBeVisible();
+    await expect(writer.getByText(/was disqualified \(decision/)).toBeVisible();
     await expect(writer.getByRole('link', { name: 'Read the decision and appeal' })).toBeVisible();
     await writer.context().close();
   });
