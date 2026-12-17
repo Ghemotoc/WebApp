@@ -31,7 +31,7 @@ describe('SaveStatus', () => {
   it('shows a refused save in the danger colour, so the writer can press Retry', () => {
     renderStatus({ kind: 'failed' });
     const status = screen.getByRole('status');
-    expect(status).toHaveTextContent(/^Not saved yet\. Trying again/);
+    expect(status).toHaveTextContent(/^Not saved yet\. Retrying/);
     expect(status).not.toHaveClass('sr-only');
     expect(status).toHaveClass('text-(--error-text)');
   });

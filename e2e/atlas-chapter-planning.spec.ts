@@ -123,7 +123,7 @@ test.describe('Story Atlas chapter planning (S1-E17-23 to S1-E17-26)', () => {
     await expect(chapters.getByRole('link', { name: /Calmul/ })).toBeVisible();
     // Board D05 (NEWLOOK-7b): the plan starts folded to its button.
     const plan = await openChapterPlan(page);
-    await expect(plan.getByText('Only you see this. Readers never do.')).toBeVisible();
+    await expect(plan.getByText('Only you see this.')).toBeVisible();
     // CALM-9, D05: the status and goal sit on top; type, point of view, act, date and place
     // fold under "More details".
     await pick(page, 'atlas-chapter-status', 'Drafting');
@@ -148,7 +148,7 @@ test.describe('Story Atlas chapter planning (S1-E17-23 to S1-E17-26)', () => {
     // A word that isn't a number waits with a plain message.
     await page.locator('#atlas-chapter-target').fill('many');
     await expect(page.locator('#atlas-chapter-target-save')).toHaveText(
-      'Type a whole number from 1 to 1,000,000, or leave it empty.',
+      'Use a whole number from 1 to 1,000,000, or leave empty.',
     );
     // After a reload, everything that saved is still there. The plan starts folded again (board
     // D05), so it and its "More details" fold are opened first.
@@ -241,7 +241,7 @@ test.describe('Story Atlas chapter planning (S1-E17-23 to S1-E17-26)', () => {
     );
     const page = await openAs(browser, 'adult_writer', `/write/s/${slug}/c/e2eplan2`);
     await expect(
-      page.getByText('This chapter is close to the most one chapter can hold.', { exact: false }),
+      page.getByText('Nearly full. Consider splitting it in two.', { exact: false }),
     ).toBeVisible();
     const chapters = page.getByRole('navigation', { name: 'Chapters of this story' });
     await chapters.getByRole('button', { name: 'Add chapter' }).click();

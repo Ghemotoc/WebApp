@@ -144,7 +144,7 @@ test.describe('Story Atlas questions and ideas, and marketing (S1-E17-27 to S1-E
     browser,
   }) => {
     const page = await openAs(browser, 'adult_writer', ideasAddress);
-    await expect(page.getByText('No notes yet. Add the first above.')).toBeVisible();
+    await expect(page.getByText('No notes yet. Add one above.')).toBeVisible();
     const line = page.getByRole('textbox', { name: 'Question or idea' });
     await line.fill('Who put the light out?');
     await line.press('Enter');
@@ -257,9 +257,7 @@ test.describe('Story Atlas questions and ideas, and marketing (S1-E17-27 to S1-E
     // they are written.
     await expect(page.getByRole('textbox', { name: 'Logline' })).toHaveCount(0);
     await expect(page.getByLabel('Genre')).toHaveCount(0);
-    await expect(
-      page.getByText('The logline and publishing route are the same as on At a glance'),
-    ).toBeVisible();
+    await expect(page.getByText('Logline and publishing route match At a glance')).toBeVisible();
     const notes = [
       ['back_cover_blurb', 'Back-cover blurb', 'A dark lighthouse and a quiet island.'],
       ['comparable_titles', 'Comparable titles', 'The Shadow of the Wind'],
@@ -317,9 +315,9 @@ test.describe('Story Atlas questions and ideas, and marketing (S1-E17-27 to S1-E
       page.getByRole('textbox', { name: 'Back-cover blurb' }),
     ).toHaveAccessibleDescription(/37 of 500 characters\./);
     const button = page.getByRole('button', { name: 'Use on the story page' });
-    await expect(page.getByText('The story page keeps its own blurb until then.')).toBeVisible();
+    await expect(page.getByText('The story page keeps its blurb until then.')).toBeVisible();
     await button.click();
-    await expect(page.getByText('The blurb is on the story page now.')).toBeVisible();
+    await expect(page.getByText('Blurb now on the story page.')).toBeVisible();
     await expect
       .poll(() => runSql(`select blurb from public.stories where slug = '${slug}'`))
       .toBe('A dark lighthouse and a quiet island.');
@@ -343,9 +341,7 @@ test.describe('Story Atlas questions and ideas, and marketing (S1-E17-27 to S1-E
     // and a double click on "Add" adds one detail.
     await page.getByRole('textbox', { name: 'Detail name' }).fill('launch NOTES');
     await page.getByRole('button', { name: 'Add', exact: true }).click();
-    await expect(
-      page.getByText('Another note or detail has that name. Try a different one.'),
-    ).toBeVisible();
+    await expect(page.getByText('Another note or detail has that name.')).toBeVisible();
     await page.getByRole('textbox', { name: 'Detail name' }).fill('Newsletter');
     await page.getByRole('button', { name: 'Add', exact: true }).dblclick();
     // The detail is a box of its own that saves by itself.

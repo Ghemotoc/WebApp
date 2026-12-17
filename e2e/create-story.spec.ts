@@ -98,7 +98,7 @@ test.describe('create a story (S1-E3-01)', () => {
     });
     await expect(page.getByText('Step 1 · Fiction, Romanian')).toBeVisible();
     await page.getByRole('button', { name: 'Next', exact: true }).click();
-    await expect(page.getByText('Write a blurb to go on: one or two sentences.')).toBeVisible();
+    await expect(page.getByText('Write a one or two sentence blurb to go on.')).toBeVisible();
     await expect(openNewStoryStep(page)).toHaveText('The basics');
     await page.getByLabel('Blurb').fill('O vară în atelierul bunicului din Ploiești.');
 
@@ -135,7 +135,7 @@ test.describe('create a story (S1-E3-01)', () => {
     await expect(
       page.getByRole('button', { name: 'Remove tag Fantezie', exact: true }),
     ).toHaveCount(0);
-    await expect(page.getByText('1 of 10 tags.', { exact: false })).toBeVisible();
+    await expect(page.getByText('1 of 10 tags,', { exact: false })).toBeVisible();
 
     // Step 3: the cover.
     await goToNewStoryStep(page, 'Cover');
@@ -228,7 +228,7 @@ test.describe('create a story (S1-E3-01)', () => {
     await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
     await page.getByRole('button', { name: 'Create and write chapter one' }).click();
     await expect(
-      page.getByText('Your account can’t create stories yet.', { exact: false }),
+      page.getByText('Confirm the email and choose a username to start a story.', { exact: false }),
     ).toBeVisible();
     expect(runSql(`select count(*) from public.stories where title like '%(teen)'`)).toBe('0');
   });

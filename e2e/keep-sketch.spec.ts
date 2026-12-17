@@ -165,9 +165,7 @@ test('a sketch kept on the home page is a draft in the new account on another de
     // "Make it chapter 1": the story gets its category, language and rating, then the editor
     // opens on chapter 1 holding the sketch.
     await card.getByRole('link', { name: 'Make it chapter 1' }).click();
-    await expect(
-      second.getByText('The draft from the home page becomes chapter 1 of this story.'),
-    ).toBeVisible();
+    await expect(second.getByText('The home page draft becomes chapter 1.')).toBeVisible();
     await startNewStory(second, { title: 'Weather' });
     await goToNewStoryStep(second, 'Labels, rating and AI');
     await second.getByRole('radio', { name: 'All ages', exact: true }).click();

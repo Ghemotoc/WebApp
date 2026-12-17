@@ -3,7 +3,7 @@
   "newChapter": "Capitol nou",
   "noChapters": "Niciun capitol încă",
   "note": "Trage un rând sau folosește Mai devreme și Mai târziu",
-  "noteTip": "Când muți un capitol publicat, te întrebăm înainte, pentru că cititorii văd noua ordine.",
+  "noteTip": "Mutarea unui capitol publicat cere confirmare: cititorii văd noua ordine.",
   "noteTipLabel": "Despre mutarea capitolelor",
   "listLabel": "Capitolele în ordinea lecturii",
   "moveUp": "Mută capitolul {{number}} mai devreme",
@@ -45,7 +45,7 @@
   },
   "deleteDialog": {
     "title": "Ștergi „{{title}}”?",
-    "body": "Îl ascundem imediat de cititori și îl ștergem definitiv după 30 de zile. Până atunci poți anula ștergerea la Șterse recent.",
+    "body": "Ascuns imediat de cititori, șters definitiv după 30 de zile. Până atunci poți anula la Șterse recent.",
     "keep": "Păstrează capitolul",
     "confirm": "Șterge capitolul"
   },
@@ -61,21 +61,21 @@
     "daysLeft_other": "{{count}} de zile rămase"
   },
   "problems": {
-    "notActive": "Contul tău nu poate schimba capitole încă. Confirmă-ți adresa de e-mail și alege mai întâi un nume de utilizator.",
-    "empty": "Capitolul nu are încă niciun cuvânt, așa că nu poate fi publicat. Deschide-l și scrie ceva mai întâi.",
-    "outOfDate": "S-a schimbat ceva pe alt dispozitiv sau în altă filă. Lista e acum la zi; încearcă din nou.",
+    "notActive": "Confirmă adresa de e-mail și alege un nume de utilizator ca să schimbi capitolele.",
+    "empty": "Scrie ceva întâi; capitolele goale nu se pot publica.",
+    "outOfDate": "Schimbat în altă filă sau pe alt dispozitiv. Lista e la zi; încearcă din nou.",
     "failed": "Nu a mers. Încearcă din nou."
   },
   "drag": {
     "pickedUp": "Ai ridicat capitolul {{position}}, {{title}}.",
-    "over": "{{title}} este acum pe locul {{position}} din {{total}}.",
-    "dropped": "Ai lăsat {{title}} pe locul {{position}} din {{total}}.",
-    "cancelled": "Mutare anulată. {{title}} rămâne unde era."
+    "over": "{{title}} e acum pe locul {{position}} din {{total}}.",
+    "dropped": "{{title}} lăsat pe locul {{position}} din {{total}}.",
+    "cancelled": "Mutare anulată. {{title}} rămâne pe loc."
   },
   "namedRowTitle": "{{kind}}: {{title}}",
   "moveDialog": {
     "title": "Schimbi ordinea pe care o văd cititorii?",
-    "body": "„{{title}}” devine capitolul {{number}}. Cititorii văd imediat numerele noi, iar locurile salvate rămân la capitolele lor.",
+    "body": "„{{title}}” devine capitolul {{number}}. Cititorii văd numerele noi imediat; locurile salvate rămân.",
     "keep": "Păstrează ordinea",
     "confirm": "Mută-l"
   },
@@ -87,7 +87,7 @@
   "changeSchedule": "Schimbă programarea",
   "copyLink": "Copiază linkul",
   "linkCopied": "Linkul către capitolul {{number}} a fost copiat.",
-  "copyFailed": "Linkul nu a putut fi copiat. Deschide capitolul ca cititor și copiază-l din bara de adrese.",
+  "copyFailed": "Nu am putut copia linkul. Deschide capitolul ca cititor și copiază adresa.",
   "showEarlier": "Arată capitolele de la 1 la {{last}}",
   "row": {
     "today": "azi",
@@ -124,9 +124,9 @@
     "waiting_one": "{{count}} cititor așteaptă",
     "waiting_few": "{{count}} cititori așteaptă",
     "waiting_other": "{{count}} de cititori așteaptă",
-    "ping": "Primesc o notificare în clipa în care apare capitolul {{number}}.",
+    "ping": "Primesc o notificare când apare capitolul {{number}}.",
     "planHeading": "Planul",
-    "planText": "Personajele, locurile și scenele acestei povești în Atlasul poveștii."
+    "planText": "Personajele, locurile și scenele poveștii în Atlasul poveștii."
   },
   "bookOfPoems": "O carte de poezii",
   "newPoem": "Poezie nouă",

@@ -87,7 +87,7 @@ test.describe('Download the Atlas (PREMIUM-3)', () => {
     );
     // V87: the dialog names no plan while premium is open to everyone.
     await expect(dialog.getByText('Free while we test.')).toHaveCount(0);
-    await expect(dialog.getByText(/part of premium/)).toHaveCount(0);
+    await expect(dialog.getByText(/come with Premium/)).toHaveCount(0);
     // A story in no series has no "What" choice.
     await expect(dialog.getByRole('radio')).toHaveCount(0);
     await page.context().close();
@@ -127,7 +127,7 @@ test.describe('Download the Atlas (PREMIUM-3)', () => {
     const page = await openGlance(browser);
     const dialog = await openDialog(page);
     await expect(dialog.getByRole('radio', { name: 'Whole series' })).toBeChecked();
-    await expect(dialog.getByText(/A PDF named “Cărțile minei Atlas /)).toBeVisible();
+    await expect(dialog.getByText(/A PDF, “Cărțile minei Atlas /)).toBeVisible();
     const saving = page.waitForEvent('download');
     await dialog.getByRole('button', { name: 'Download PDF' }).click();
     await expectPdf(await saving);

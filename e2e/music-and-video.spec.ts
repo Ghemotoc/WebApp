@@ -106,10 +106,10 @@ test.describe('music and video in chapters (S1-E3-10)', () => {
   }) => {
     const page = await openAs(browser, 'adult_writer', editorAddress);
     const dialog = await pasteVideoLink(page, 'https://example.org/watch?v=dQw4w9WgXcQ');
-    await expect(dialog.getByText(/That link isn’t from Spotify, Apple Music/)).toBeVisible();
+    await expect(dialog.getByText(/one song or video on Spotify, Apple Music/)).toBeVisible();
     await dialog.getByRole('textbox', { name: 'Link' }).fill('https://youtu.be/notfound123');
     await dialog.getByRole('button', { name: 'Add' }).click();
-    await expect(dialog.getByText(/there’s no song or video at that link/)).toBeVisible();
+    await expect(dialog.getByText(/Nothing found at that link/)).toBeVisible();
     await dialog.getByRole('button', { name: 'Cancel' }).click();
     expect(
       runSql(`select count(*) from public.chapter_embeds where chapter_id = '${chapterId}'`),
@@ -152,10 +152,10 @@ test.describe('music and video in chapters (S1-E3-10)', () => {
     // A link from another site and a missing video are explained; the card stays as it was.
     await field.fill('https://example.org/watch?v=dQw4w9WgXcQ');
     await card.getByRole('button', { name: 'Save link' }).click();
-    await expect(card.getByText(/That link isn’t from Spotify, Apple Music/)).toBeVisible();
+    await expect(card.getByText(/one song or video on Spotify, Apple Music/)).toBeVisible();
     await field.fill('https://youtu.be/notfound123');
     await field.press('Enter');
-    await expect(card.getByText(/there’s no song or video at that link/)).toBeVisible();
+    await expect(card.getByText(/Nothing found at that link/)).toBeVisible();
     await expect(card.getByText('Test YouTube title')).toBeVisible();
 
     // A Vimeo link: the same card, now from Vimeo, and the field closes.

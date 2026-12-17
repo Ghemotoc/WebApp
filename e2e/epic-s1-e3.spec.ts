@@ -253,7 +253,9 @@ test.describe('epic S1-E3 journeys', () => {
       await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
       await page.getByRole('button', { name: 'Create and write chapter one' }).click();
       await expect(
-        page.getByText('Your account can’t create stories yet.', { exact: false }),
+        page.getByText('Confirm the email and choose a username to start a story.', {
+          exact: false,
+        }),
       ).toBeVisible();
       await page.context().close();
     }

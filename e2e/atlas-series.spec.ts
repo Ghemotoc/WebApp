@@ -83,7 +83,7 @@ test.describe('A writer’s series (PREMIUM-2a)', () => {
     const dialog = page.getByRole('dialog', { name: 'Make a series' });
     await expect(
       dialog.getByText(
-        'Two plans already call this series “Salt Mine”. Both books are ticked below.',
+        'Two plans already name this series “Salt Mine”. Both books are ticked below.',
       ),
     ).toBeVisible();
     await expect(dialog.getByRole('checkbox', { name: 'Corul din mină' })).toBeChecked();
@@ -93,7 +93,7 @@ test.describe('A writer’s series (PREMIUM-2a)', () => {
     await expect(page).toHaveURL(new RegExp(`${seriesAddress}$`));
     await expect(page.getByRole('heading', { level: 1, name: 'Cărțile minei e2e' })).toBeVisible();
     await expect(page.getByText('Free while we test.')).toHaveCount(0);
-    await expect(page.getByText(/part of premium/)).toHaveCount(0);
+    await expect(page.getByText(/come with Premium/)).toHaveCount(0);
     expect(bookOrder()).toBe('series-e2e-one,series-e2e-two');
     await page.context().close();
   });

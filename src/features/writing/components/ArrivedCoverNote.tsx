@@ -1,5 +1,5 @@
 /**
- * ArrivedCoverNote: "Your new cover from Canva is here", with the cover, in Story settings
+ * ArrivedCoverNote: "The new Canva cover is here", with the cover, in Story settings
  * (bundle IDEAS-2, part d; idea IDEA-20261101-11).
  *
  * Shown once a cover saved in another tab has come into the form (useArrivingCover). The cover is
