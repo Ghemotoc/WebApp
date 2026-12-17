@@ -5,17 +5,15 @@
  * Romanian by default and English in values-en, following the app language.
  *
  * The words are generated from src/locales, never typed here (CLAUDE.md rule 4); each tab's
- * resource is the one named by TopLevelDestination.labelKey (file__key path). The icons come with
- * APPS-2c: until then each tab shows an empty 24 dp space. When APPS-2c merges, TabIcon draws
- * Icon(GhemotocIcons.<Tab>, contentDescription = null) and nothing else changes.
+ * resource is the one named by TopLevelDestination.labelKey (file__key path). The icons are the
+ * line icons generated from the website's SVG files (APPS-2c, GhemotocIcons; CLAUDE.md rule 16),
+ * drawn in the bar's content colour.
  */
 package tech.ghemotoc.android.frame
 
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.vector.ImageVector
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.navigation.TopLevelDestination
@@ -24,6 +22,7 @@ import tech.ghemotoc.ui.resources.account__settings__groups__profile
 import tech.ghemotoc.ui.resources.common__nav__home
 import tech.ghemotoc.ui.resources.common__nav__library
 import tech.ghemotoc.ui.resources.common__nav__write
+import tech.ghemotoc.ui.theme.GhemotocIcons
 
 /**
  * The generated text resource for a tab's name.
@@ -54,6 +53,19 @@ fun tabLabel(destination: TopLevelDestination): String = stringResource(tabLabel
  */
 @Composable
 fun TabIcon(destination: TopLevelDestination) {
-    // Until APPS-2c: an empty space the size of a Material icon, keyed by destination.iconName later.
-    Spacer(modifier = Modifier.size(24.dp))
+    // contentDescription is null on purpose: TalkBack reads the label, not the picture.
+    Icon(imageVector = tabIconVector(destination), contentDescription = null)
+}
+
+/**
+ * The generated line icon for a tab (the one named by TopLevelDestination.iconName).
+ *
+ * @param destination the tab.
+ * @return the icon drawing.
+ */
+fun tabIconVector(destination: TopLevelDestination): ImageVector = when (destination) {
+    TopLevelDestination.Home -> GhemotocIcons.Home
+    TopLevelDestination.Library -> GhemotocIcons.Library
+    TopLevelDestination.Write -> GhemotocIcons.Write
+    TopLevelDestination.Profile -> GhemotocIcons.Profile
 }

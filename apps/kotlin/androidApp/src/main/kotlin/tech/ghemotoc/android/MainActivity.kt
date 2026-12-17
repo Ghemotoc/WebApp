@@ -10,8 +10,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.material3.MaterialTheme
 import tech.ghemotoc.android.frame.PhoneFrame
+import tech.ghemotoc.ui.theme.GhemotocTheme
 
 /** Hosts the phone frame, drawn edge to edge with the system bars kept clear. */
 class MainActivity : ComponentActivity() {
@@ -20,10 +20,10 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
-        // Step 2: show the frame. MaterialTheme is a stand-in: APPS-2c's generated GhemotocTheme
-        // (colours from src/styles/tokens.css, day and night) replaces it here, with no other change.
+        // Step 2: show the frame in the generated theme (APPS-2c: colours from src/styles/tokens.css),
+        // by day or at night following the phone's dark theme setting.
         setContent {
-            MaterialTheme {
+            GhemotocTheme {
                 PhoneFrame()
             }
         }

@@ -45,6 +45,24 @@ with APPS-2 and the builders.
 Staff and website-only locale files never reach the apps, and every locale file must be listed in
 `scripts/contracts/app-texts.ts`. CI (`npm run apps:texts:check`) fails when the generated files drift.
 
+## Theme, brand and icons (APPS-2c)
+
+`npm run apps:theme` writes them from `src/styles/tokens.css`, `src/config/brand.ts` and the
+website's line icons (`NavIcon`, `ActionIcon`):
+
+- `shared/ui/.../theme/GhemotocColors.kt`: every colour token by day (`GhemotocLightColors`) and at
+  night (`GhemotocNightColors`), named like the CSS token in camel case (`--surface-box` is
+  `surfaceBox`). `GhemotocTheme { }` (hand-written, `GhemotocTheme.kt`) fills Material 3 from them;
+  tokens Material has no role for are `GhemotocTokens.colors.<name>`.
+- `GhemotocRadii` (corners in dp) and `GhemotocIcons` (one ImageVector per website icon, such as
+  `GhemotocIcons.Home`; `Profile` is the person icon). Draw them with `Icon(...)` so they take the
+  content colour.
+- `shared/core/.../GhemotocBrand.kt`: the product name, site and support address.
+- `iosApp/iosApp/Assets.xcassets/ghemotoc.<name>.imageset`: the iPhone tab bar's icons (home,
+  library, write, profile, search) as template vectors.
+
+CI (`npm run apps:theme:check`) fails when they drift.
+
 ## Rules
 
 - Layouts follow the window width (`layoutForWidth()`), never the device name. Safe areas stay on.
