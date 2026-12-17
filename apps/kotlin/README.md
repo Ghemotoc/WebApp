@@ -8,7 +8,7 @@ desktop app in phase 3 (Robert, 16 Dec 2026).
 | --- | --- | --- |
 | `shared/core/` | Plain Kotlin rules every app shares, such as `layoutForWidth()` | APPS Core |
 | `shared/ui/` | The Compose screens, starting from `App()`; the tabs in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`) | area builders |
-| `androidApp/` | The Android frame: `MainActivity` hosts `App()` | APPS Android |
+| `androidApp/` | The Android frame: `MainActivity` hosts `PhoneFrame` (Material 3 bottom bar, one history per tab, predictive back, edge to edge) | APPS Android |
 | `iosApp/` | The iPhone frame: Apple's own tab bar in SwiftUI (`Shell/RootTabView.swift`) hosts each tab's `TabRoot()` and `SearchRoot()` through the `SharedUi` framework | APPS Apple |
 
 ## Run it
@@ -26,6 +26,7 @@ with APPS-2 and the builders.
 ## Check it from the command line
 
 - `./gradlew :shared:core:jvmTest` runs the shared rules' tests.
+- `./gradlew :androidApp:testDebugUnitTest` runs the Android frame's routing tests.
 - `./gradlew :androidApp:assembleDebug` builds the Android app.
 - CI runs both, plus the iPhone build on a Mac, in `.github/workflows/apps.yml`.
 
