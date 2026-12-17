@@ -220,7 +220,7 @@ test.describe('the Inbox (NEWLOOK-9a)', () => {
     const teacher = await openAs(browser, 'teacher', '/inbox?show=messages&chat=blocker');
     await teacher.getByLabel('Message to blocker').fill('Would your class like a visit?');
     await teacher.getByRole('button', { name: 'Send' }).click();
-    await expect(teacher.getByText(/is waiting in blocker’s requests/)).toBeVisible();
+    await expect(teacher.getByText(/Waiting in blocker’s requests/)).toBeVisible();
     // Step 2: blocker accepts it straight from the Requests list.
     const blocker = await openAs(browser, 'blocker', '/inbox?show=requests');
     await expect(

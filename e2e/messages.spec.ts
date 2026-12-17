@@ -170,14 +170,14 @@ test.describe('private messages (S1-E9-01)', () => {
     await expect(teacher).toHaveURL(/\/inbox\?show=messages&chat=blocker$/);
     await teacher.getByLabel('Message to blocker').fill('Would your class like a visit?');
     await teacher.getByRole('button', { name: 'Send' }).click();
-    await expect(teacher.getByText(/is waiting in blocker’s requests/)).toBeVisible();
+    await expect(teacher.getByText(/Waiting in blocker’s requests/)).toBeVisible();
     const blocker = await openAs(browser, 'blocker', '/inbox?show=requests&chat=teacher');
     await blocker.getByRole('button', { name: 'Delete request' }).click();
     await expect(blocker.getByText('teacher isn’t taking messages right now.')).toHaveCount(0);
     await blocker.goto('/inbox?show=requests');
     await expect(blocker.getByText('No requests waiting.')).toBeVisible();
     await teacher.reload();
-    await expect(teacher.getByText(/is waiting in blocker’s requests/)).toBeVisible();
+    await expect(teacher.getByText(/Waiting in blocker’s requests/)).toBeVisible();
   });
 
   test('a double click on Send sends the message once', async ({ browser }) => {
