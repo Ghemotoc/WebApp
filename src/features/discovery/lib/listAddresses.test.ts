@@ -90,6 +90,19 @@ describe('requestFromAddress', () => {
     expect(requestFromAddress('updated', null, search)).toEqual(plainList('updated'));
   });
 
+  it('reads back the Mood filter of a list (MOODS-2)', () => {
+    const request = { ...plainList('updated'), moodSlug: 'sad' };
+    const address = listAddress(request);
+    expect(address).toContain('mood=sad');
+    const search = new URL(address, 'https://example.test').searchParams;
+    expect(requestFromAddress('updated', null, search)).toEqual(request);
+  });
+
+  it('ignores a mood that isn’t a mood key', () => {
+    const search = new URLSearchParams('mood=Sad!');
+    expect(requestFromAddress('updated', null, search)).toEqual(plainList('updated'));
+  });
+
   it('reads back "Ratings up to" and "Leave out" of a list (user story 1.5)', () => {
     const request = {
       ...plainList('updated'),

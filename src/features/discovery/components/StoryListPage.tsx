@@ -64,17 +64,27 @@ function UnknownList() {
 }
 
 /**
+ * Whether a genre or a mood narrows the list (S1-E3-01, MOODS-2).
+ *
+ * @param request - the list
+ * @returns true when either is set
+ */
+function hasLabelFilters(request: ListRequest): boolean {
+  return request.genreSlug != null || request.moodSlug != null;
+}
+
+/**
  * Whether any filter is set, so an empty list can offer to clear them.
  *
  * @param request - the list
- * @returns true when category, status, language, genre, a rating cap, length or a label left out
- *   narrows it (the last three from user story 1.5)
+ * @returns true when category, status, language, genre, mood, a rating cap, length or a label
+ *   left out narrows it (the last three from user story 1.5)
  */
 function hasFilters(request: ListRequest): boolean {
   const narrowsBasics =
     request.categorySlug !== null || request.completion !== null || request.languageCode !== null;
   const narrowsChoices =
-    request.genreSlug != null ||
+    hasLabelFilters(request) ||
     request.highestRating != null ||
     request.storyLength != null ||
     (request.leftOutLabels?.length ?? 0) > 0;
@@ -94,6 +104,7 @@ function withoutFilters(request: ListRequest): ListRequest {
     completion: null,
     languageCode: null,
     genreSlug: null,
+    moodSlug: null,
     highestRating: null,
     storyLength: null,
     leftOutLabels: [],

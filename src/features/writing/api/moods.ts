@@ -2,10 +2,11 @@
  * Moods: the twelve moods a writer can tick on a story, at most two (MOODS-1; Robert, 17 Dec
  * 2026, proposal 3 of the genres and tags doc: people search by feeling, "sad poems").
  *
- * Who calls it: hooks/useMoods.ts (story settings and the new story wizard) and
- * api/stories.ts (the save, after the other settings).
+ * Who calls it: hooks/useMoods.ts (story settings and the new story wizard),
+ * api/stories.ts (the save, after the other settings) and Discover's mood filter
+ * (src/features/discovery/hooks/useStoryListMoods.ts, MOODS-2).
  * What it calls next: Supabase: the moods table (moods_select_public, anyone may read) and
- * set_my_story_moods() (supabase/migrations/20270205101200_moods1_story_moods.sql).
+ * set_my_story_moods() and story_list_moods() (supabase/migrations/20270205101200_moods1_story_moods.sql).
  * The list lives in the database, not the locale files, like genres, so it never travels with
  * the app's first pages.
  */
@@ -46,6 +47,20 @@ export async function fetchMoods(client: AppSupabaseClient): Promise<Mood[]> {
     .select('slug, name_en, name_ro')
     .order('position');
   if (error !== null) throw new Error(`Could not read the moods: ${error.message}`);
+  return data.map((row) => ({ slug: row.slug, names: { en: row.name_en, ro: row.name_ro } }));
+}
+
+/**
+ * Reads the moods Discover's filter offers: only those on stories this reader may see (MOODS-2;
+ * story_list_moods() applies every reader rule), so no choice leads to an empty page.
+ *
+ * @param client - the shared Supabase client
+ * @returns the moods in use, in the list's order
+ * Errors: throws with Supabase's message when the database can't be reached.
+ */
+export async function fetchStoryListMoods(client: AppSupabaseClient): Promise<Mood[]> {
+  const { data, error } = await client.rpc('story_list_moods');
+  if (error !== null) throw new Error(`Could not read the moods in use: ${error.message}`);
   return data.map((row) => ({ slug: row.slug, names: { en: row.name_en, ro: row.name_ro } }));
 }
 

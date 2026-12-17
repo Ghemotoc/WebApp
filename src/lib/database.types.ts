@@ -15038,6 +15038,7 @@ export type Database = {
           left_out_labels?: Database['public']['Enums']['story_rating_reason'][];
           list_key?: string;
           list_kind: string;
+          mood_slug?: string;
           page_offset?: number;
           page_size?: number;
           popular_in?: string;

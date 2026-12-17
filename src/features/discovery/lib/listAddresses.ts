@@ -14,7 +14,7 @@
  *   /u/<username>/library                             someone's library, from their profile (S1-E13-01)
  *   /library/lists/<list ID>                          one reading list (GAPS-6; its own page, ReadingListPage)
  * and ?category=…&status=…&language=…&sort=… for the filters, plus ?rating=… and ?length=… on the
- * search results (user story 1.8).
+ * search results (user story 1.8), ?genre=… (S1-E3-01) and ?mood=… (MOODS-2).
  * Who uses it: DiscoverPage (each shelf's "View more"), StoryListPage, StoryFactChips (the category box), the story
  * page's tags.
  */
@@ -79,8 +79,8 @@ export function sortChoicesFor(kind: ListKind): readonly SortOrder[] {
 }
 
 /**
- * Writes the Rating, Length and Genre filters into a list's query string, when set (user story
- * 1.8, board A08; the genre from S1-E3-01).
+ * Writes the Rating, Length, Genre and Mood filters into a list's query string, when set (user
+ * story 1.8, board A08; the genre from S1-E3-01; the mood from MOODS-2).
  *
  * @param query - the query string being built; changed in place
  * @param request - the list
@@ -90,6 +90,8 @@ function setRangeFilters(query: URLSearchParams, request: ListRequest): void {
   if (request.storyLength != null) query.set('length', request.storyLength);
   // S1-E3-01: the Genre filter.
   if (request.genreSlug != null) query.set('genre', request.genreSlug);
+  // MOODS-2: the Mood filter.
+  if (request.moodSlug != null) query.set('mood', request.moodSlug);
   setReaderChoices(query, request);
 }
 
@@ -266,6 +268,17 @@ function genreFrom(value: string | null): string | null {
 }
 
 /**
+ * The Mood filter from the address (MOODS-2): a mood key, read like a genre key; a key that names
+ * no mood simply finds no story.
+ *
+ * @param value - ?mood=
+ * @returns the mood slug or null
+ */
+function moodFrom(value: string | null): string | null {
+  return genreFrom(value);
+}
+
+/**
  * The sort from the address; anything else counts as the list's own order.
  *
  * @param value - ?sort=
@@ -337,7 +350,7 @@ export function requestFromAddress(
 }
 
 /**
- * The Rating, Length and Genre filters from the address, left out entirely when none is set, so
+ * The Rating, Length, Genre and Mood filters from the address, left out entirely when none is set, so
  * a list without them keeps the same request (and the same cached page) as before.
  *
  * @param search - the query string
@@ -345,14 +358,16 @@ export function requestFromAddress(
  */
 function rangeFiltersFrom(
   search: URLSearchParams,
-): Pick<ListRequest, 'storyRating' | 'storyLength' | 'genreSlug'> {
+): Pick<ListRequest, 'storyRating' | 'storyLength' | 'genreSlug' | 'moodSlug'> {
   const storyRating = ratingFrom(search.get('rating'));
   const storyLength = lengthFrom(search.get('length'));
   const genreSlug = genreFrom(search.get('genre'));
+  const moodSlug = moodFrom(search.get('mood'));
   return {
     ...(storyRating === null ? {} : { storyRating }),
     ...(storyLength === null ? {} : { storyLength }),
     ...(genreSlug === null ? {} : { genreSlug }),
+    ...(moodSlug === null ? {} : { moodSlug }),
   };
 }
 

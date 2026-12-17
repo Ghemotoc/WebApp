@@ -93,6 +93,8 @@
     "anyCategory": "Any category",
     "genre": "Genre",
     "anyGenre": "Any genre",
+    "mood": "Mood",
+    "anyMood": "Any mood",
     "status": "Status",
     "anyStatus": "Both",
     "ongoing": "Ongoing",
