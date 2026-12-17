@@ -1,6 +1,7 @@
 /*
  * The root of every app screen (APPS-1).
- * Who calls it: MainActivity on Android and MainViewController() on iPhone.
+ * Who calls it: MainActivity on Android. The iPhone frame hosts each tab's TabRoot() instead
+ * (iosApp, PhoneShellBridge.kt), because Apple's own tab bar is drawn in SwiftUI (ADR 0017).
  * What it calls next: layoutForWidth() in :shared:core, then the screen for that layout.
  *
  * The skeleton draws an empty page in the day page colour. Words, colours and screens come
