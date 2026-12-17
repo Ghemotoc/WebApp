@@ -1,0 +1,11 @@
+# Build output and local machine files for the Kotlin apps (APPS-1).
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+# Xcode: per-person state and build output
+iosApp/iosApp.xcodeproj/xcuserdata/
+iosApp/iosApp.xcodeproj/project.xcworkspace/xcuserdata/
+DerivedData/

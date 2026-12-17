@@ -1,0 +1,24 @@
+# Versions for every Kotlin app module (APPS-1). Change a version here only;
+# the modules read it through the `libs` catalogue.
+[versions]
+kotlin = "2.5.0"
+compose-multiplatform = "1.13.0"
+android-gradle-plugin = "9.1.0"
+androidx-activity = "1.10.1"
+# Android levels: minSdk 26 is Android 8.0; compile and target the newest level.
+android-minSdk = "26"
+android-compileSdk = "37"
+android-targetSdk = "36"
+
+[libraries]
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
+
+[plugins]
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+android-application = { id = "com.android.application", version.ref = "android-gradle-plugin" }
+android-kmp-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "android-gradle-plugin" }

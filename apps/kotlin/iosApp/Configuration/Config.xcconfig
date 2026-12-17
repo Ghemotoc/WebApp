@@ -1,0 +1,7 @@
+// Settings for the iPhone app (APPS-1). The app ID is the same as on Android (master plan, 1 Dec 2026).
+// TEAM_ID stays empty until Robert's Apple developer account exists; builds are unsigned until then.
+TEAM_ID=
+PRODUCT_NAME=Ghemotoc
+PRODUCT_BUNDLE_IDENTIFIER=tech.ghemotoc.app
+CURRENT_PROJECT_VERSION=1
+MARKETING_VERSION=0.1.0
