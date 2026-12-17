@@ -31,6 +31,7 @@ import { shortenForDescription } from '../src/lib/story-statement.ts';
 import {
   escapeHtml,
   injectIntoHead,
+  injectIntoRoot,
   linkCardFrom,
   linkCardTags,
   siteNameOf,
@@ -203,10 +204,25 @@ export async function handleSpacePage(request: Request, host: SpaceHeadHost): Pr
   headers.delete('Content-Length');
   headers.delete('ETag');
   if (!head.indexable) headers.set('X-Robots-Tag', 'noindex');
-  return new Response(injectIntoHead(html, null, tags.join('\n    ')), {
+  const withHead = injectIntoHead(html, null, tags.join('\n    '));
+  return new Response(injectIntoRoot(withHead, threadHeadingHtml(head)), {
     status: page.status,
     headers,
   });
+}
+
+/**
+ * A public thread's title as the first HTML's one <h1> (H1-1; Robert, 17 Dec 2026: search tools
+ * reported pages with no H1). The thread page shows the same title as its <h1> (ThreadHeader).
+ * Only for a fully public space: a class or a private space says noindex and shows nothing.
+ *
+ * @param head - what the database says about the address
+ * @returns a <main> with the title as an <h1>, or an empty text
+ */
+export function threadHeadingHtml(head: SpaceHead): string {
+  if (!head.indexable || head.thread === null) return '';
+  const { title, language } = head.thread;
+  return `<main lang="${language}"><h1>${escapeHtml(title)}</h1></main>`;
 }
 
 /**

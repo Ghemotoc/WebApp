@@ -31,6 +31,7 @@
  * What it calls: useStoryPage → get_story_page() (ADR 0004: never the tables); useStoryPreview →
  * get_link_preview() only when that answered nothing; useOpeningEdition → story_opening_edition().
  */
+import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 
@@ -65,6 +66,12 @@ import { StoryTagChips } from './StoryTagChips';
 import { StoryLabels } from './StoryLabels';
 import { StorySideColumn } from './StorySideColumn';
 import { useStoryStatement } from '../hooks/useStoryStatement';
+
+/** MATURE-1: the gate (boards B23 and B23b), loaded only for a mature work. */
+const MatureGate = lazy(async () => {
+  const module = await import('./MatureGate');
+  return { default: module.MatureGate };
+});
 
 /** "This story isn't available", with the way home. */
 function StoryUnavailable() {
@@ -277,6 +284,17 @@ export function StoryPage() {
           <StorySuggestions storySlug={story.slug} />
         </div>
       </PageContainer>
+      {/* MATURE-1: a mature work's page stays behind the frosted gate until the reader goes on. */}
+      {story.matureGate !== null ? (
+        <Suspense fallback={null}>
+          <MatureGate
+            gate={story.matureGate}
+            title={story.title}
+            author={story.writer.displayName}
+            contentNote={story.labels.contentNote}
+          />
+        </Suspense>
+      ) : null}
     </div>
   );
 }

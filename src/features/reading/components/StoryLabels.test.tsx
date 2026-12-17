@@ -57,7 +57,9 @@ function storyWith(changes: Partial<StoryPageData>): StoryPageData {
       contentNote: '',
       aiDisclosure: 'no_ai',
       aiUndisclosedLabelled: false,
+      matureContent: false,
     },
+    matureGate: null,
     ...changes,
   };
 }
