@@ -15,6 +15,7 @@
  * - tech/ghemotoc/core/GhemotocBrand.kt in shared/core: the product name, site and addresses.
  * - GhemotocIcons.kt and the iPhone tab image sets (app-icons.ts).
  * - The iPhone shell's colour sets (AccentColor, ghemotoc.topBar, ghemotoc.page) with day and night.
+ * - The Android launcher icon layers and launch colours (app-launcher.ts).
  * Staff stay on the website (Robert, 1 Dec 2026): the staff and high-contrast blocks are never
  * read, and a token whose name mentions staff is dropped.
  */
@@ -23,6 +24,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brandDefaults } from '../../src/config/brand';
 import { buildIconFiles } from './app-icons';
+import { buildLauncherFiles } from './app-launcher';
 
 /** The tokens file. */
 export const tokensFile = 'src/styles/tokens.css';
@@ -356,6 +358,8 @@ export function buildThemeFiles(root: string): Map<string, string> {
   ]);
   for (const [path, contents] of iosColourSetFiles(css)) files.set(path, contents);
   for (const [path, contents] of buildIconFiles(root)) files.set(path, contents);
+  const { day, night } = dayAndNightColours(css);
+  for (const [path, contents] of buildLauncherFiles(root, day, night)) files.set(path, contents);
   return files;
 }
 
