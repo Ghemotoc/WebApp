@@ -23,6 +23,9 @@ struct TabRootView: View {
             // side camera) itself and keeps content clear of them (Robert, 16 Dec 2026), while
             // its page colour runs under the glass bars as in Apple's own apps.
             .ignoresSafeArea()
+            // The page colour (white by day, black at night, generated from tokens.css by APPS-2c)
+            // shows behind the Compose screen while it starts, so there is no flash of another colour.
+            .background(Color("ghemotoc.page").ignoresSafeArea())
             // The tab's name is the screen title VoiceOver reads; the screen draws its own heading,
             // so the bar hides until a screen is pushed.
             .navigationTitle(Text(LocalizedStringKey(destination.labelKey)))
@@ -39,6 +42,7 @@ struct SearchRootView: View {
                 PhoneShellBridgeKt.SearchRootViewController()
             }
             .ignoresSafeArea()
+            .background(Color("ghemotoc.page").ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
         }
     }
