@@ -106,6 +106,7 @@ object BrowseStoriesRpc {
         @SerialName("left_out_labels") val leftOutLabels: List<StoryRatingReason>? = null,
         @SerialName("list_key") val listKey: String? = null,
         @SerialName("list_kind") val listKind: String,
+        @SerialName("mood_slug") val moodSlug: String? = null,
         @SerialName("page_offset") val pageOffset: Double? = null,
         @SerialName("page_size") val pageSize: Double? = null,
         @SerialName("popular_in") val popularIn: String? = null,
