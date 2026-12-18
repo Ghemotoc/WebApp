@@ -10114,6 +10114,7 @@ export type Database = {
           comment_pause_json: Json | null;
           edition_is_original: boolean | null;
           edition_is_readable: boolean | null;
+          historical_document_json: Json | null;
           mature_gate_for: string | null;
           running_comment_pause: string | null;
           story_as_shown: {
@@ -10182,6 +10183,7 @@ export type Database = {
           | 'comment_pause_json'
           | 'edition_is_original'
           | 'edition_is_readable'
+          | 'historical_document_json'
           | 'mature_gate_for'
           | 'running_comment_pause'
           | 'story_as_shown'

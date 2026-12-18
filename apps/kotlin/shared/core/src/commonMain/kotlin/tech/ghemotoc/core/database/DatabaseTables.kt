@@ -448,6 +448,7 @@ data class StoriesRow(
     @SerialName("comment_pause_json") val commentPauseJson: JsonElement? = null,
     @SerialName("edition_is_original") val editionIsOriginal: Boolean? = null,
     @SerialName("edition_is_readable") val editionIsReadable: Boolean? = null,
+    @SerialName("historical_document_json") val historicalDocumentJson: JsonElement? = null,
     @SerialName("mature_gate_for") val matureGateFor: String? = null,
     @SerialName("running_comment_pause") val runningCommentPause: String? = null,
     @SerialName("story_as_shown") val storyAsShown: StoriesRowStoryAsShown? = null,
