@@ -142,7 +142,7 @@ describe('the mature-content gate', () => {
 const historicalWork: Omit<MatureGateProps, 'gate'> = {
   title: 'A Pamphlet',
   author: 'An Author',
-  contentNote: null,
+  contentNote: '',
   historical: {
     kind: 'extremist_historical',
     year: 1925,
