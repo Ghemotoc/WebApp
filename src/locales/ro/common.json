@@ -365,6 +365,22 @@
     "page": "Se încarcă pagina…",
     "shelf": "Se încarcă poveștile…"
   },
+  "screenState": {
+    "loading": "Se încarcă {{page}}",
+    "headingPage": "Pagina nu s-a putut încărca",
+    "headingPart": "Partea aceasta nu s-a putut încărca",
+    "problems": {
+      "offline": "Nu există conexiune. Se încarcă din nou când telefonul revine online. Nimic din ce ai scris nu se pierde.",
+      "signedOut": "Sesiunea s-a încheiat. Conectează-te din nou ca să vezi asta.",
+      "notAllowed": "Asta nu e deschisă pentru acest cont.",
+      "notFound": "S-a mutat sau acum e privată.",
+      "refused": "{{productName}} a refuzat cererea. Încearcă din nou peste câteva clipe.",
+      "tooMany": "Prea multe încercări într-un timp scurt. Așteaptă un minut, apoi încearcă din nou.",
+      "serverError": "Conexiunea s-a întrerupt sau {{productName}} nu a răspuns. Nimic din ce ai scris nu se pierde."
+    },
+    "tryAgain": "Încearcă din nou",
+    "reportBug": "Raportează o eroare"
+  },
   "undo": {
     "undo": "Anulează",
     "failed": "Nu s-a putut anula. Încearcă din nou din pagină."

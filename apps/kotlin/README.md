@@ -8,7 +8,7 @@ desktop app in phase 3 (Robert, 16 Dec 2026).
 | --- | --- | --- |
 | `shared/core/` | Plain Kotlin rules every app shares, such as `layoutForWidth()` | APPS Core |
 | `shared/data/` | The data layer (APPS-3): `GhemotocBackend` (one Supabase client), the repositories, `ScreenState` and the view models | APPS Core |
-| `shared/ui/` | The Compose screens, starting from `App()`; the tabs and pushed screens in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`, `AppRoute`, `AppNavigator`, `RouteScreen()`) | area builders |
+| `shared/ui/` | The Compose screens, starting from `App()`; the tabs and pushed screens in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`, `AppRoute`, `AppNavigator`, `RouteScreen()`); the shared Loading and Could not load states in `state/` (`ScreenStateContent()`, `LoadingPlaceholder()`, `SkeletonBlock()`, `CouldNotLoad()`) | area builders |
 | `androidApp/` | The Android frame: `MainActivity` hosts `PhoneFrame` (Material 3 bottom bar, one history per tab, predictive back, edge to edge; status and button bars in the lilac bar colour; the emblem app icon in `res/mipmap-anydpi/` and the opening screen in `res/values*/themes.xml`; bottom bar clear of the camera cut-out sideways; a double tap opens a screen once; no Google backup or phone-to-phone copy of app data, `res/xml/data_extraction_rules.xml`) | APPS Android |
 | `iosApp/` | The iPhone frame: Apple's own tab bar in SwiftUI (`Shell/RootTabView.swift`) hosts each tab's `TabRoot()` and `SearchRoot()` through the `SharedUi` framework, and `Shell/NavigationHost.swift` gives each tab its own `NavigationStack` for pushed `RouteScreen()`s | APPS Apple |
 
@@ -171,6 +171,12 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
   SignedOut, NotAllowed, NotFound, Refused, TooMany, ServerError or Unknown. It never throws.
 - A view model holds a `ScreenStateLoader` on its `viewModelScope`; the screen draws one view for each
   `ScreenState`: Loading, Ready, Empty and Problem. `StoryPageViewModel` is the pattern to copy.
+- `ScreenStateContent()` in `shared/ui/.../state/` draws those views (APPS-ANDROID-8): Loading is
+  `LoadingPlaceholder()` with `SkeletonBlock`s in the page's shape (board X39: shown after 0.4 s, a
+  wave reversed right to left, still when the phone reduces motion, "Loading <page>" for screen
+  readers); Problem is `CouldNotLoad()` in place of the failed part (board X40: Try again where it
+  can help, Report a bug from the third failed try); the screen supplies Empty and Ready. The rules
+  are in `ScreenStateRules.kt`, tested in `androidApp/src/test/.../state/`.
 - Ready today: `session` (sign in with email and password, sign out, the sign-in state), `stories`
   (story page, chapter), `reports` (`report_item`) and `blocks` (`set_block`). Add a repository next to
   them for a new area, and add its database functions to `contracts/app-database-allowlist.json` first.
