@@ -18238,6 +18238,7 @@ export type Database = {
           created_at: string;
           deleted_at: string | null;
           draft_body: string;
+          draft_layout_fields: Json | null;
           draft_saved_at: string | null;
           draft_title: string;
           draft_version: number;
@@ -18253,6 +18254,7 @@ export type Database = {
           poem_alignment: string;
           position: number;
           published_body: string | null;
+          published_layout_fields: Json | null;
           published_title: string | null;
           published_word_count: number | null;
           scheduled_for: string | null;
@@ -19161,6 +19163,7 @@ export type Database = {
           created_at: string;
           deleted_at: string | null;
           draft_body: string;
+          draft_layout_fields: Json | null;
           draft_saved_at: string | null;
           draft_title: string;
           draft_version: number;
@@ -19176,6 +19179,7 @@ export type Database = {
           poem_alignment: string;
           position: number;
           published_body: string | null;
+          published_layout_fields: Json | null;
           published_title: string | null;
           published_word_count: number | null;
           scheduled_for: string | null;
@@ -19203,6 +19207,7 @@ export type Database = {
           created_at: string;
           deleted_at: string | null;
           draft_body: string;
+          draft_layout_fields: Json | null;
           draft_saved_at: string | null;
           draft_title: string;
           draft_version: number;
@@ -19218,6 +19223,7 @@ export type Database = {
           poem_alignment: string;
           position: number;
           published_body: string | null;
+          published_layout_fields: Json | null;
           published_title: string | null;
           published_word_count: number | null;
           scheduled_for: string | null;
