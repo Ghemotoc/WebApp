@@ -112,3 +112,11 @@ Robert, 21:50 UTC: "Yes, merge checked pairs, but choose the spelling that looks
 - 21 names had two death years. 18 were one person and are settled from Wikidata and the usual reference date where it lists two. Three were two people sharing a name (Robert Grant, Richard Wilson, 崔敦禮) and are now separate.
 - The Lectures on Faith now names Joseph Smith, and two bylines that showed a Wikidata number name José Amador de los Ríos and Ігнат Панкевіч.
 - The packs carry the final names. Authors already on staging are corrected by 87 author_fix lines run after the main load.
+
+### The Book of Documents (18 Dec 2026)
+
+尚書 is packed: the preface (書序) and all 58 chapters in the received order, compared character by character with a second, independent copy (Kanripo KR1b0001).
+- The source page mixes in twelve chapters that aren't part of the received text: versions from the Tsinghua bamboo slips and similar finds, in modern scholarly editions. They are left out.
+- It prints 舜典 and 益稷 twice, once joined to the chapter before. Each is kept once, under its own heading.
+- The editor's variant readings and corrections are removed, and the received wording kept.
+- Where the two copies spell a character differently, the source's own spelling stands.
