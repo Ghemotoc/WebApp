@@ -231,7 +231,7 @@
     <!-- %1 = minutes -->
     <string name="common__pictures__failed__too_many">Upload limit reached. Try again in %1$s minutes.</string>
     <string name="common__pictures__failed__not_allowed">You can’t upload this picture right now.</string>
-    <string name="common__pictures__failed__unreachable">Couldn’t upload your picture. Try again.</string>
+    <string name="common__pictures__failed__unreachable">Couldn’t upload the picture. Try again.</string>
     <string name="common__pictures__failed__animated">Signature pictures can’t move. Choose a still one.</string>
     <string name="common__pictures__coverLabel">Upload a picture</string>
     <string name="common__pictures__coverHint">JPEG, PNG or WebP up to 5 MB; tall (5 by 8) fits best. Readers see it after the picture check.</string>

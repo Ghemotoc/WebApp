@@ -2,7 +2,7 @@
  * StoryListReaderChoices: "Ratings up to", Length and "Leave out" in the Filter and sort panel of
  * a See all, category or tag page (user story 1.5, board A05-ReadList; a follow-up of BOOKS-A05).
  *
- * - "Ratings up to" keeps stories no higher than the rating picked; "Up to my age" keeps every
+ * - "Ratings up to" keeps stories no higher than the rating picked; "Suitable for age" keeps every
  *   rating the reader's age allows. A rating above their age never shows whatever is picked,
  *   because the database applies that rule first (CLAUDE.md rule 18), which the hint says.
  * - Length keeps stories under 10 readable chapters or with 10 or more (as on the search, user
@@ -64,7 +64,7 @@ function HighestRatingSelect({ request, onChange }: StoryListReaderChoicesProps)
         value={request.highestRating ?? anyValue}
         descriptionId={hintId}
         onChange={(value) => {
-          // Step 1: only a known rating becomes a cap; "Up to my age" clears it.
+          // Step 1: only a known rating becomes a cap; "Suitable for age" clears it.
           const highestRating = cappableRatings.find((rating) => rating === value) ?? null;
           onChange({ ...request, highestRating });
         }}

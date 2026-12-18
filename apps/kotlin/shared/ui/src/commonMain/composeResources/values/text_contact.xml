@@ -13,7 +13,7 @@
     <string name="contact__form__topic">Despre ce este vorba?</string>
     <string name="contact__form__topics__question">O întrebare</string>
     <string name="contact__form__topics__account">O problemă cu contul</string>
-    <string name="contact__form__topics__data_request">Datele mele (să le văd, corectez, descarc sau șterg)</string>
+    <string name="contact__form__topics__data_request">Date personale (vezi, corectezi, descarci sau ștergi)</string>
     <string name="contact__form__topics__other">Altceva</string>
     <string name="contact__form__message">Mesaj</string>
     <!-- %1 = max -->

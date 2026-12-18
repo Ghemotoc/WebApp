@@ -143,7 +143,7 @@
     <string name="discovery__seeAll__ratingUpTo">Clasificări până la</string>
     <string name="discovery__seeAll__ratingHiddenFact">Ascunse după vârstă</string>
     <string name="discovery__seeAll__ratingHiddenTipLabel">Despre clasificările ascunse</string>
-    <string name="discovery__seeAll__upToMyAge">Până la vârsta mea</string>
+    <string name="discovery__seeAll__upToMyAge">Potrivite vârstei</string>
     <!-- %1 = rating -->
     <string name="discovery__seeAll__upToRating">Până la %1$s</string>
     <string name="discovery__seeAll__length">Lungime</string>
