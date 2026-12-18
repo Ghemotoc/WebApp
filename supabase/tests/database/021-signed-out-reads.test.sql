@@ -233,6 +233,8 @@ select results_eq(
        ('moderated_items', 0::bigint),
        ('moderator_mail_messages', 0::bigint),
        ('moderator_mail_threads', 0::bigint),
+       -- The twelve moods a writer can tick, for story settings and the filters (MOODS-1).
+       ('moods', (select count(*) from public.moods)),
        ('notification_email_settings', 0::bigint),
        ('notifications', 0::bigint),
        ('on_call_alerts', 0::bigint),
@@ -374,7 +376,7 @@ select results_eq(
        ('writing_habits', 0::bigint),
        ('writing_prompts', 0::bigint)
      ) as expected (table_name, visible_rows) order by 1 $$,
-  'a signed-out visitor sees only public flags, settings, markets, published legal documents, languages, categories, genres, tags, counties and age rules by country, nothing else'
+  'a signed-out visitor sees only public flags, settings, markets, published legal documents, languages, categories, genres, moods, tags, counties and age rules by country, nothing else'
 );
 
 select * from finish();

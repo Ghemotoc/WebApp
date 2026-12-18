@@ -70,14 +70,20 @@ describe('searchTitleExtras', () => {
   });
 });
 
-describe('the short form for categories (SEO-FIX-5)', () => {
+describe('the short form for categories (SEO-FIX-5; form words since SEARCHWORDS-1)', () => {
   it('uses the full words when they fit and the short form for a long name', () => {
     const extras = searchTitleExtras('category', 'ro');
-    expect(fitSearchTitle('Poezie', extras, 'SiteName')).toBe(
-      'Poezie · De citit gratuit, capitol cu capitol · SiteName',
+    expect(fitSearchTitle('Poezie: poezii și versuri', extras, 'SiteName')).toBe(
+      'Poezie: poezii și versuri · De citit gratuit · SiteName',
     );
-    expect(fitSearchTitle('Non-ficțiune', extras, 'SiteName')).toBe(
-      'Non-ficțiune · Gratuit, capitol cu capitol · SiteName',
+    expect(fitSearchTitle('Non-ficțiune: eseuri și memorii', extras, 'SiteName')).toBe(
+      'Non-ficțiune: eseuri și memorii · Gratuit · SiteName',
+    );
+  });
+
+  it('never repeats words the title already holds, whatever their capitals', () => {
+    expect(fitSearchTitle('Free stories', ['free stories'], 'SiteName')).toBe(
+      'Free stories · SiteName',
     );
   });
 });

@@ -3,12 +3,12 @@
  * for a book of poems (board D17).
  *
  * In order: the title, the blurb (required since NEWLOOK-7a: "Write a blurb to go on"), the
- * genres with five suggestions, the tags with their suggestions, then "Set in". A book of poems
+ * genres with five suggestions, the moods (MOODS-1), the tags with their suggestions, then "Set in". A book of poems
  * names its fields for a book ("Title of the book", "About the poems"), has no genres and no "Set
  * in", and ends with the line saying every part of it is a poem. The category and the language
  * were step 1 (NewStoryCategoryStep).
  * Who shows it: useNewStorySteps, as the wizard's second step. What it calls: TextInput, Textarea,
- * GenrePickerField, TagInput and SetInCountriesField, the same fields story settings uses.
+ * GenrePickerField, MoodPickerField, TagInput and SetInCountriesField, the same fields story settings uses.
  */
 import { useTranslation } from 'react-i18next';
 
@@ -20,6 +20,7 @@ import { MAXIMUM_BLURB_LENGTH, MAXIMUM_TITLE_LENGTH } from '@/schemas/story';
 import type { SetStoryAnswer, StoryAnswers, StoryFieldErrors } from '../hooks/storyAnswers';
 
 import { GenrePickerField } from './GenrePickerField';
+import { MoodPickerField } from './MoodPickerField';
 import { SetInCountriesField } from './SetInCountriesField';
 import { TagInput } from './TagInput';
 import { useTitleLimitHint } from '@/components/ui/titleLimit';
@@ -86,6 +87,12 @@ export function NewStoryBasicsStep({ answers, errors, set }: NewStoryBasicsStepP
           errorMessage={errors.genreSlugs === undefined ? undefined : t(errors.genreSlugs)}
         />
       )}
+      {/* MOODS-1: every form has moods, poems too ("sad poems"). */}
+      <MoodPickerField
+        moodSlugs={answers.moodSlugs}
+        onChange={(moodSlugs) => set('moodSlugs', moodSlugs)}
+        errorMessage={errors.moodSlugs === undefined ? undefined : t(errors.moodSlugs)}
+      />
       <TagInput
         tags={answers.tags}
         onChange={(tags) => set('tags', tags)}

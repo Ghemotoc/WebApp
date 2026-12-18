@@ -6586,6 +6586,37 @@ export type Database = {
           },
         ];
       };
+      moods: {
+        Row: {
+          created_at: string;
+          id: string;
+          name_en: string;
+          name_ro: string;
+          position: number;
+          slug: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          name_en: string;
+          name_ro: string;
+          position: number;
+          slug: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          name_en?: string;
+          name_ro?: string;
+          position?: number;
+          slug?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       notification_email_settings: {
         Row: {
           created_at: string;
@@ -10093,6 +10124,7 @@ export type Database = {
           language_code: string;
           last_chapter_published_at: string | null;
           mature_content: boolean;
+          mood_slugs: string[];
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -10157,6 +10189,7 @@ export type Database = {
             language_code: string;
             last_chapter_published_at: string | null;
             mature_content: boolean;
+            mood_slugs: string[];
             picture_sharing_enabled: boolean;
             play_cast: NonNullable<Json>;
             quote_cards_enabled: boolean;
@@ -10229,6 +10262,7 @@ export type Database = {
           language_code: string;
           last_chapter_published_at?: string | null;
           mature_content?: boolean;
+          mood_slugs?: string[];
           picture_sharing_enabled?: boolean;
           play_cast?: NonNullable<Json>;
           quote_cards_enabled?: boolean;
@@ -10284,6 +10318,7 @@ export type Database = {
           language_code?: string;
           last_chapter_published_at?: string | null;
           mature_content?: boolean;
+          mood_slugs?: string[];
           picture_sharing_enabled?: boolean;
           play_cast?: NonNullable<Json>;
           quote_cards_enabled?: boolean;
@@ -12189,8 +12224,10 @@ export type Database = {
           decided_at: string | null;
           decided_by_user_id: string | null;
           decision_reason: string | null;
+          genre_slug: string | null;
           id: string;
           is_recommended: boolean;
+          mood_slug: string | null;
           name: string;
           normalised_name: string;
           status: Database['public']['Enums']['tag_status'];
@@ -12202,8 +12239,10 @@ export type Database = {
           decided_at?: string | null;
           decided_by_user_id?: string | null;
           decision_reason?: string | null;
+          genre_slug?: string | null;
           id?: string;
           is_recommended?: boolean;
+          mood_slug?: string | null;
           name: string;
           normalised_name: string;
           status?: Database['public']['Enums']['tag_status'];
@@ -12214,8 +12253,10 @@ export type Database = {
           decided_at?: string | null;
           decided_by_user_id?: string | null;
           decision_reason?: string | null;
+          genre_slug?: string | null;
           id?: string;
           is_recommended?: boolean;
+          mood_slug?: string | null;
           name?: string;
           normalised_name?: string;
           status?: Database['public']['Enums']['tag_status'];
@@ -12228,6 +12269,20 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tags_genre_slug_fkey';
+            columns: ['genre_slug'];
+            isOneToOne: false;
+            referencedRelation: 'genres';
+            referencedColumns: ['slug'];
+          },
+          {
+            foreignKeyName: 'tags_mood_slug_fkey';
+            columns: ['mood_slug'];
+            isOneToOne: false;
+            referencedRelation: 'moods';
+            referencedColumns: ['slug'];
           },
         ];
       };
@@ -13437,6 +13492,10 @@ export type Database = {
         Args: { other_handle: string; reason_given: string; target_case_id: string };
         Returns: string;
       };
+      admin_link_tag: {
+        Args: { genre_slug: string; mood_slug: string; tag_id: string };
+        Returns: undefined;
+      };
       admin_list_accounts: {
         Args: {
           age_band_filter?: Database['public']['Enums']['age_band'];
@@ -13555,12 +13614,16 @@ export type Database = {
         Args: { which_tags: string };
         Returns: {
           created_at: string;
+          genre_slug: string;
           is_recommended: boolean;
           missing_languages: string[];
+          mood_slug: string;
           name: string;
           names: Json;
           status: Database['public']['Enums']['tag_status'];
           story_count: number;
+          suggested_genre_slug: string;
+          suggested_mood_slug: string;
           tag_id: string;
         }[];
       };
@@ -14341,6 +14404,7 @@ export type Database = {
           language_code: string;
           last_chapter_published_at: string | null;
           mature_content: boolean;
+          mood_slugs: string[];
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -15056,6 +15120,7 @@ export type Database = {
           left_out_labels?: Database['public']['Enums']['story_rating_reason'][];
           list_key?: string;
           list_kind: string;
+          mood_slug?: string;
           page_offset?: number;
           page_size?: number;
           popular_in?: string;
@@ -15858,6 +15923,7 @@ export type Database = {
       clean_genre_slugs: { Args: { wanted: string[] }; Returns: string[] };
       clean_mail_text: { Args: { longest: number; raw_text: string }; Returns: string };
       clean_member_detail: { Args: { detail_name: string; typed_value: string }; Returns: string };
+      clean_mood_slugs: { Args: { wanted: string[] }; Returns: string[] };
       clean_reading_list_name: { Args: { typed_name: string }; Returns: string };
       clean_series_name: { Args: { wanted: string }; Returns: string };
       clear_map_positions: { Args: { story_slug: string }; Returns: Json };
@@ -17578,6 +17644,7 @@ export type Database = {
           language_code: string;
           last_chapter_published_at: string | null;
           mature_content: boolean;
+          mood_slugs: string[];
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -19209,6 +19276,7 @@ export type Database = {
           language_code: string;
           last_chapter_published_at: string | null;
           mature_content: boolean;
+          mood_slugs: string[];
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -19273,6 +19341,7 @@ export type Database = {
           language_code: string;
           last_chapter_published_at: string | null;
           mature_content: boolean;
+          mood_slugs: string[];
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -19953,6 +20022,21 @@ export type Database = {
         };
         Returns: undefined;
       };
+      saved_search_head: { Args: { list_key: string }; Returns: Json };
+      saved_search_parts: {
+        Args: { list_key: string };
+        Returns: {
+          category_slug: string;
+          genre_slug: string;
+          mood_slug: string;
+        }[];
+      };
+      saved_search_paths: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          path: string;
+        }[];
+      };
       saved_views_are_valid: { Args: { views: Json }; Returns: boolean };
       say_no_thanks_to_request: { Args: { sender_handle: string }; Returns: Json };
       schedule_chapter: {
@@ -20163,6 +20247,7 @@ export type Database = {
         Args: { countries: string[]; story_slug: string };
         Returns: Json;
       };
+      set_my_story_moods: { Args: { story_slug: string; wanted_moods: string[] }; Returns: Json };
       set_my_story_set_in_countries: {
         Args: { countries: string[]; story_slug: string };
         Returns: Json;
@@ -21107,6 +21192,7 @@ export type Database = {
           language_code: string;
           last_chapter_published_at: string | null;
           mature_content: boolean;
+          mood_slugs: string[];
           picture_sharing_enabled: boolean;
           play_cast: NonNullable<Json>;
           quote_cards_enabled: boolean;
@@ -21224,6 +21310,15 @@ export type Database = {
           story_count: number;
         }[];
       };
+      story_list_moods: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          name_en: string;
+          name_ro: string;
+          slug: string;
+          story_count: number;
+        }[];
+      };
       story_list_row_extras: {
         Args: { list_kind: string; target_story_id: string };
         Returns: Json;
@@ -21270,6 +21365,7 @@ export type Database = {
           story_id: string;
         }[];
       };
+      story_names_in_romanian: { Args: { story_language: string }; Returns: boolean };
       story_opening_edition: { Args: { story_slug: string }; Returns: Json };
       story_page_chapters: { Args: { is_owner: boolean; target_story_id: string }; Returns: Json };
       story_passes_reader_choices: {
@@ -21487,6 +21583,13 @@ export type Database = {
       tag_for_name: {
         Args: { include_waiting?: boolean; preferred_language?: string; typed_name: string };
         Returns: string;
+      };
+      tag_link_suggestion: {
+        Args: { target_tag_id: string };
+        Returns: {
+          suggested_genre_slug: string;
+          suggested_mood_slug: string;
+        }[];
       };
       tag_name_problems: { Args: { names: Json; target_tag_id: string }; Returns: string[] };
       tag_page_story_minimum: { Args: Record<PropertyKey, never>; Returns: number };

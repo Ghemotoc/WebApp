@@ -5,11 +5,13 @@
   "views": {
     "label": "Which tags",
     "waiting": "Waiting for approval",
-    "missing": "Missing a name"
+    "missing": "Missing a name",
+    "approved": "Approved"
   },
   "empty": {
     "waiting": "No tags waiting. New ones appear here as writers add them.",
-    "missing": "Every tag has a name in every interface language."
+    "missing": "Every tag has a name in every interface language.",
+    "approved": "No tag is approved yet."
   },
   "storyCount_one": "Used on {{count}} story",
   "storyCount_few": "Used on {{count}} stories",
@@ -44,5 +46,15 @@
     "unreachable": "Couldn’t reach the server. Try again.",
     "not_found": "Already decided. The list is up to date now.",
     "invalid": "Fix the fields shown and try again."
+  },
+  "links": {
+    "genre": "Genre",
+    "mood": "Mood",
+    "none": "None",
+    "hint": "Stories with this tag count on the genre’s and mood’s pages, and search engines read those words too. The choice opens on the database’s suggestion.",
+    "problems": {
+      "adult": "Pick a genre open to every age.",
+      "unknown": "This one no longer exists. Pick another."
+    }
   }
 }

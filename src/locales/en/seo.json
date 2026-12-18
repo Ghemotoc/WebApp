@@ -8,16 +8,20 @@
     "guide_author": "Author of writing guides",
     "discover": "Free stories, poems and classics online",
     "forums": "Online writing community and forums",
-    "category": "Read free online, one chapter at a time",
+    "category": "Read free online",
     "tag": "Stories and poems to read free online",
     "legal": "Rules, rights and privacy",
     "contact": "Questions about accounts and data",
     "profile": "Stories, poems and reading lists",
     "classics": "Free public-domain books, complete",
-    "genre": "Read free online, one chapter at a time"
+    "genre": "Read free online",
+    "mood": "Read free online",
+    "saved": "Read free online"
   },
   "titleExtrasShort": {
-    "category": "Read free online",
-    "genre": "Read free online"
+    "category": "Free online",
+    "genre": "Free online",
+    "mood": "Free online",
+    "saved": "Free online"
   }
 }

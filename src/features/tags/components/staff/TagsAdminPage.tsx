@@ -2,8 +2,9 @@
  * TagsAdminPage: Staff › Tags, where the moderation team approves, renames or rejects the tags
  * writers add, and names tags in a newly opened language (CMS-1e; Robert, 30 Oct 2026).
  *
- * Two views, each with its own address: Waiting for approval (/staff/tags) and Missing a name
- * (/staff/tags/missing). Plain staff components, no doodles. Owner, admin and moderator act; the
+ * Three views, each with its own address: Waiting for approval (/staff/tags), Missing a name
+ * (/staff/tags/missing) and Approved (/staff/tags/approved, TAGLINKS-1, where staff link older
+ * tags to a genre and mood). Plain staff components, no doodles. Owner, admin and moderator act; the
  * database refuses everyone else anyway.
  * Who shows it: the router, inside StaffLayout. What it calls: useTagQueue().
  */
@@ -20,11 +21,23 @@ import { registerTagsAdminTranslations } from '../../registerTagsAdminTranslatio
 
 import { TagDecisionRow } from './TagDecisionRow';
 
-/** The two views: their address and label key. */
+/** The three views: their address and label key (Approved: TAGLINKS-1, to link older tags). */
 const views = [
   { view: 'waiting', href: '/staff/tags', labelKey: 'views.waiting' },
   { view: 'missing', href: '/staff/tags/missing', labelKey: 'views.missing' },
+  { view: 'approved', href: '/staff/tags/approved', labelKey: 'views.approved' },
 ] as const;
+
+/**
+ * The view an address names; anything else is the waiting queue.
+ *
+ * @param viewPart - the part after /staff/tags/, if any
+ * @returns the view
+ */
+function viewOf(viewPart: string | undefined): TagQueueView {
+  if (viewPart === 'missing' || viewPart === 'approved') return viewPart;
+  return 'waiting';
+}
 
 /**
  * The view links.
@@ -83,7 +96,7 @@ export function TagsAdminPage() {
   registerTagsAdminTranslations(i18n);
   const { t } = useTranslation('tagsAdmin');
   const { view: viewPart } = useParams();
-  const view: TagQueueView = viewPart === 'missing' ? 'missing' : 'waiting';
+  const view = viewOf(viewPart);
   const queue = useTagQueue(view);
   const isEmpty = !queue.isLoading && queue.loadFailure === null && queue.tags.length === 0;
   return (

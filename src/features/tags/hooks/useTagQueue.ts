@@ -1,6 +1,6 @@
 /**
- * useTagQueue: one view of the staff tag queue, and the two decisions: name (approve or rename)
- * and reject (CMS-1e).
+ * useTagQueue: one view of the staff tag queue, and the two decisions: name (approve or rename,
+ * with the genre and mood the tag stands for, TAGLINKS-1) and reject (CMS-1e).
  *
  * Who calls it: components/staff/TagsAdminPage.tsx.
  * What it calls: api/tagStore.ts. After a decision it reads the queue again and drops the cached
@@ -14,16 +14,18 @@ import { requireClient } from '@/features/account/hooks/useMyNames';
 import { WebsiteContentError } from '@/features/website/api/websiteContentStore';
 
 import {
+  linkTag,
   listQueuedTags,
   nameTag,
   rejectTag,
   type QueuedTag,
+  type TagLinks,
   type TagQueueView,
 } from '../api/tagStore';
 
 /** One decision on one tag. */
 export type TagDecision =
-  | { kind: 'name'; tagId: string; names: Record<string, string> }
+  | { kind: 'name'; tagId: string; names: Record<string, string>; links: TagLinks }
   | { kind: 'reject'; tagId: string; reason: string };
 
 /** What the queue screen gets. */
@@ -46,8 +48,13 @@ export interface TagQueue {
  */
 async function runDecision(decision: TagDecision): Promise<void> {
   const client = await requireClient();
-  if (decision.kind === 'name') await nameTag(client, decision.tagId, decision.names);
-  else await rejectTag(client, decision.tagId, decision.reason);
+  if (decision.kind === 'reject') {
+    await rejectTag(client, decision.tagId, decision.reason);
+    return;
+  }
+  // Approve or rename first, then the genre and mood links (TAGLINKS-1) in the same step.
+  await nameTag(client, decision.tagId, decision.names);
+  await linkTag(client, decision.tagId, decision.links);
 }
 
 /**

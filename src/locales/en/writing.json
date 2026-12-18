@@ -300,7 +300,9 @@
     "genreInvalid": "Choose a genre from the list.",
     "genresTooMany": "Up to 3 genres.",
     "pickCategory": "Pick one to go on.",
-    "blurbMissing": "Write a one or two sentence blurb to go on."
+    "blurbMissing": "Write a one or two sentence blurb to go on.",
+    "moodInvalid": "Choose a mood from the list.",
+    "moodsTooMany": "Up to 2 moods."
   },
   "storyCard": {
     "settings": "Story settings",
@@ -656,6 +658,13 @@
     "needsAdultRating": "This genre needs 18+. Set it under Labels, rating and AI.",
     "suggested": "Suggested genres",
     "addSuggested": "Add the genre {{genre}}"
+  },
+  "moods": {
+    "label": "Moods",
+    "hint": "How it feels to read. Pick up to {{max}}.",
+    "full": "{{max}} of {{max}} moods. Untick one to pick another.",
+    "groupLabel": "Moods of the story",
+    "loadFailed": "Couldn't load the moods. Try again."
   },
   "writeEmpty": {
     "title": "Nothing written yet",

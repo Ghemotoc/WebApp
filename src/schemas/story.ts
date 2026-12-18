@@ -163,6 +163,9 @@ export const MAXIMUM_SET_IN_COUNTRIES = 5;
 /** At most this many genres per story (S1-E3-01; stories_genre_slugs_are_keys). */
 export const MAXIMUM_GENRES = 3;
 
+/** At most this many moods per story (MOODS-1; stories_mood_slugs_are_keys). */
+export const MAXIMUM_STORY_MOODS = 2;
+
 /** The answers on the new story form, before the rules that span fields. */
 const newStoryShape = z.object({
   // The form makes the story's ID (crypto.randomUUID()) so the automatic cover is known before
@@ -197,6 +200,13 @@ const newStoryShape = z.object({
   genreSlugs: z
     .array(z.string().regex(/^[a-z_]{2,40}$/, 'errors.genreInvalid'))
     .max(MAXIMUM_GENRES, 'errors.genresTooMany'),
+  /**
+   * The story's moods (MOODS-1; Robert, 17 Dec 2026): moods.slug keys, at most two; saved
+   * through set_my_story_moods(), which checks each against the list again.
+   */
+  moodSlugs: z
+    .array(z.string().regex(/^[a-z_]{2,40}$/, 'errors.moodInvalid'))
+    .max(MAXIMUM_STORY_MOODS, 'errors.moodsTooMany'),
   /** Who can read it (NEW-1); the wizard's step 4, saved through its own function. */
   visibility: z.enum(storyVisibilities),
   ...storyLabelsShape,

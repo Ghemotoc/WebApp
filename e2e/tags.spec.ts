@@ -121,8 +121,17 @@ test.describe('tags (CMS-1e)', () => {
       .filter({ has: page.getByRole('heading', { name: newTag }) });
     await expect(row.getByText('Used on 1 story')).toBeVisible();
     await row.getByLabel('Name in English').fill(`Grandma's world e2e${stamp}`);
+    // TAGLINKS-1: staff link the tag to a genre and a mood in the same step.
+    await row.getByLabel('Genre', { exact: true }).selectOption('fantasy');
+    await row.getByLabel('Mood', { exact: true }).selectOption('hopeful');
     await row.getByRole('button', { name: `Approve ${newTag}` }).click();
     await expect(page.getByText('Approved. Readers see it now.')).toBeVisible();
+    const approved = await openAs(browser, 'moderator', '/staff/tags/approved');
+    const approvedRow = approved
+      .getByRole('listitem')
+      .filter({ has: approved.getByRole('heading', { name: newTag }) });
+    await expect(approvedRow.getByLabel('Genre', { exact: true })).toHaveValue('fantasy');
+    await expect(approvedRow.getByLabel('Mood', { exact: true })).toHaveValue('hopeful');
     const reader = await openAs(browser, null, `/s/${slug}`, 'en');
     await expect(
       storyTags(reader).getByRole('link', { name: `Grandma's world e2e${stamp}` }),
@@ -145,7 +154,7 @@ test.describe('tags (CMS-1e)', () => {
     ).toBeVisible();
   });
 
-  for (const view of everyView(['/staff/tags', '/staff/tags/missing'])) {
+  for (const view of everyView(['/staff/tags', '/staff/tags/missing', '/staff/tags/approved'])) {
     test(`axe: ${view.address} at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       page,
     }) => {

@@ -20,6 +20,7 @@ import { settingsRowHintId } from '../lib/settingsRowIds';
 
 import { FormSection } from './FormSection';
 import { GenrePickerField } from './GenrePickerField';
+import { MoodPickerField } from './MoodPickerField';
 import { SetInCountriesField } from './SetInCountriesField';
 import { SettingsRow } from './SettingsRow';
 import { TagInput } from './TagInput';
@@ -66,7 +67,7 @@ function CategoryRow({ answers, errors, categories, set }: CategoryTagsSectionPr
 }
 
 /**
- * Renders the section: Category, Genres, Tags and Set in, the board's order.
+ * Renders the section: Category, Genres, Moods (MOODS-1), Tags and Set in.
  *
  * @returns the fieldset
  */
@@ -85,6 +86,11 @@ export function CategoryTagsSection({
         onChange={(genreSlugs) => set('genreSlugs', genreSlugs)}
         rating={answers.rating}
         errorMessage={errors.genreSlugs === undefined ? undefined : t(errors.genreSlugs)}
+      />
+      <MoodPickerField
+        moodSlugs={answers.moodSlugs}
+        onChange={(moodSlugs) => set('moodSlugs', moodSlugs)}
+        errorMessage={errors.moodSlugs === undefined ? undefined : t(errors.moodSlugs)}
       />
       <TagInput
         tags={answers.tags}
