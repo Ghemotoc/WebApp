@@ -26,6 +26,11 @@ $$;
 create function pg_temp.sign_out() returns void language sql as $$
   select set_config('role', 'anon', true), set_config('request.jwt.claims', '{"role": "anon"}', true);
 $$;
+-- Back to the test's own role, for set-up only staff or the database may do (flags, a story's
+-- category) and for the internal helpers, which no client role may call.
+create function pg_temp.as_owner() returns void language sql as $$
+  select set_config('request.jwt.claims', '', true), set_config('role', 'none', true);
+$$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
 -- A chapter of the first seed story, as the editor's "New chapter" makes it.
@@ -35,25 +40,30 @@ values ('00000000-0000-4000-9000-000000000001', '00000000-0000-4000-8000-0000000
 
 /* ---------- 1. Where the two layouts are offered ---------- */
 
-select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 update public.feature_flags set is_enabled = false where key = 'recipe_templates';
 update public.stories set category_id = (select id from public.categories where slug = 'nonfiction_essays')
 where id = '00000000-0000-4000-9000-000000000001';
+select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 select is(public.set_chapter_layout('cookrec1', 'recipe'), 'not_allowed',
   'while recipe_templates is off, a recipe isn''t offered');
+select pg_temp.as_owner();
 update public.feature_flags set is_enabled = true where key = 'recipe_templates';
 update public.stories set category_id = (select id from public.categories where slug = 'fiction')
 where id = '00000000-0000-4000-9000-000000000001';
+select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 select is(public.set_chapter_layout('cookrec1', 'how_to'), 'not_allowed',
   'a Fiction story gets no how-to');
 select is(public.set_chapter_layout('cookrec1', 'poem'), 'ok', 'the old layouts still work on any story');
+select pg_temp.as_owner();
 update public.stories set category_id = (select id from public.categories where slug = 'nonfiction_essays')
 where id = '00000000-0000-4000-9000-000000000001';
+select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 select is(public.set_chapter_layout('cookrec1', 'recipe'), 'ok',
   'a Non-fiction story''s chapter becomes a recipe while the flag is on');
 
 /* ---------- 2. Tidying and the required fields ---------- */
 
+select pg_temp.as_owner();
 select is(public.clean_layout_fields('recipe',
     '{"serves": {"amount": 4, "unit": " people "}, "ingredients": [{"heading": "For the dough"}, {}], "junk": 1}'),
   '{"serves": {"amount": 4, "unit": "people"}, "ingredients": [{"heading": "For the dough"}], "steps": [], "tips": [], "allergens": [], "diet": []}'::jsonb,
@@ -73,6 +83,7 @@ select is(public.layout_fields_missing('how_to',
 
 /* ---------- 3. Saving the fields ---------- */
 
+select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 select is(public.save_chapter_layout_fields('cookrec1', '{"serves": {"amount": 4}}',
     (select draft_version from public.chapters where code = 'cookrec1')) ->> 'status', 'saved',
   'the writer saves part of the recipe');
