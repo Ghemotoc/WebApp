@@ -5,12 +5,13 @@
  *
  * Who shows it: NewStoryBasicsStep (the wizard's step 2, poems included: "sad poems" is a
  * search) and CategoryTagsSection (story settings). What it calls: useMoods for the list.
- * The chips are toggle buttons (Chip: aria-pressed and a tick, never colour alone). While two are
+ * Each chip shows the mood's line icon (MoodIcon) before its name. The chips are toggle buttons (Chip: aria-pressed and a tick, never colour alone). While two are
  * ticked, the others stay pressable but say how to pick another (DoD: no greyed-out choices).
  */
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { MoodIcon } from '@/components/icons/MoodIcon';
 import { Chip } from '@/components/ui/Chip';
 import { FieldProblem } from '@/components/ui/FieldProblem';
 import { MAXIMUM_STORY_MOODS } from '@/schemas/story';
@@ -64,7 +65,11 @@ export function MoodPickerField({ moodSlugs, onChange, errorMessage }: MoodPicke
                 if (next !== null) onChange(next);
               }}
             >
-              {moodName(mood, i18n.language)}
+              {/* The mood's 14 px line icon beside its name (DESIGN, 18 Dec 2026). */}
+              <span className="inline-flex items-center gap-2">
+                <MoodIcon moodSlug={mood.slug} size={14} />
+                {moodName(mood, i18n.language)}
+              </span>
             </Chip>
           </li>
         ))}

@@ -38,6 +38,7 @@ import { everyLanguage, type ListRequest, type SortOrder } from '../api/storyLis
 import { useWithPopularIn } from '../hooks/usePopularIn';
 import {
   pinnedLabelOf,
+  pinnedPartsOf,
   withPinnedFilters,
   useListChange,
   usePinnedLabelTitle,
@@ -405,6 +406,7 @@ function KnownListPage({
           request={request}
           heading={heading}
           total={needsLogIn ? null : list.total}
+          moodIconSlug={pinnedPartsOf(pinned).moodSlug}
         />
         {needsLogIn ? (
           <Notice tone="info">
