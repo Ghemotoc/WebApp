@@ -259,6 +259,9 @@ describe('the shell on a narrow window (bundle G4 SHELL)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));
 
-    await waitFor(() => expect(router.state.location.pathname).toBe('/'));
+    // The home page is a lazy route, so the router changes the address only
+    // once its code has loaded; on a busy CI runner that can take longer than
+    // waitFor's one-second default (it failed at 1,080 ms on PR #932).
+    await waitFor(() => expect(router.state.location.pathname).toBe('/'), { timeout: 5000 });
   });
 });
