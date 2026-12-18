@@ -664,7 +664,9 @@
     "hint": "How it feels to read. Pick up to {{max}}.",
     "full": "{{max}} of {{max}} moods. Untick one to pick another.",
     "groupLabel": "Moods of the story",
-    "loadFailed": "Couldn't load the moods. Try again."
+    "loadFailed": "Couldn't load the moods. Try again.",
+    "fromTag": "#{{tag}} sounds like the mood {{mood}}.",
+    "tickFromTag": "Tick {{mood}}"
   },
   "writeEmpty": {
     "title": "Nothing written yet",

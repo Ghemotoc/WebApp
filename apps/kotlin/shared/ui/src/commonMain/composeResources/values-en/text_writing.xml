@@ -638,6 +638,10 @@
     <string name="writing__moods__full">%1$s of %1$s moods. Untick one to pick another.</string>
     <string name="writing__moods__groupLabel">Moods of the story</string>
     <string name="writing__moods__loadFailed">Couldn't load the moods. Try again.</string>
+    <!-- %1 = tag, %2 = mood -->
+    <string name="writing__moods__fromTag">#%1$s sounds like the mood %2$s.</string>
+    <!-- %1 = mood -->
+    <string name="writing__moods__tickFromTag">Tick %1$s</string>
     <string name="writing__writeEmpty__title">Nothing written yet</string>
     <string name="writing__writeEmpty__lead">Stories, poems and plays show here, with readers’ responses once chapter one is out.</string>
     <string name="writing__writeEmpty__newStory">New story</string>

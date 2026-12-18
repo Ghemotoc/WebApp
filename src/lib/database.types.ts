@@ -21310,6 +21310,14 @@ export type Database = {
           story_count: number;
         }[];
       };
+      story_list_links: {
+        Args: { story_slug: string };
+        Returns: {
+          category_slug: string;
+          genre_slug: string;
+          mood_slug: string;
+        }[];
+      };
       story_list_moods: {
         Args: Record<PropertyKey, never>;
         Returns: {

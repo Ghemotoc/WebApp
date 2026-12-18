@@ -638,6 +638,10 @@
     <string name="writing__moods__full">%1$s din %1$s stări. Debifează una ca să alegi alta.</string>
     <string name="writing__moods__groupLabel">Stările poveștii</string>
     <string name="writing__moods__loadFailed">Stările nu s-au încărcat. Încearcă din nou.</string>
+    <!-- %1 = tag, %2 = mood -->
+    <string name="writing__moods__fromTag">#%1$s se potrivește cu starea %2$s.</string>
+    <!-- %1 = mood -->
+    <string name="writing__moods__tickFromTag">Bifează %1$s</string>
     <string name="writing__writeEmpty__title">Nimic scris încă</string>
     <string name="writing__writeEmpty__lead">Poveștile, poeziile și piesele apar aici, cu reacțiile cititorilor după primul capitol.</string>
     <string name="writing__writeEmpty__newStory">Poveste nouă</string>
