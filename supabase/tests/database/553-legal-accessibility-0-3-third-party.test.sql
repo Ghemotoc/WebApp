@@ -2,7 +2,7 @@
 -- paragraph shows and names the live sign-in services and Didit (the age check is live where it is
 -- used); the music and video sentence (media_embeds) stays hidden until players switch on.
 -- Who runs it: CI's database job. What it checks: the rows written by
--- 20270205101215_legal_accessibility_0_3_third_party_paragraph.sql.
+-- 20270205101230_legal_accessibility_0_3_third_party_paragraph.sql.
 begin;
 select plan(4);
 
