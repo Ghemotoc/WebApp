@@ -2,7 +2,7 @@
 // Who calls it: the tab roots in RootTabView and, later, every screen pushed onto a tab's
 // NavigationStack.
 // What it calls next: the factory it is given, which returns a Kotlin view controller from the
-// SharedUi framework (for example TabRootViewControllerKt.TabRootViewController).
+// SharedUi framework (for example PhoneShellBridgeKt.TabRootViewController).
 //
 // Why a factory and not a fixed screen: SwiftUI rebuilds views often, but each Compose screen must
 // be created once and then kept, or it would lose its scroll position and state. SwiftUI calls
