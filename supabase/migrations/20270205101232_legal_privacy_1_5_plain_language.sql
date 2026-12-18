@@ -68,7 +68,7 @@ What we get from others:
 
 - Didit: the result of your age check (“13 or over”, “18 or over” or failed), how it was done (selfie estimate, ID document or a check by a person) and the date. Never the photo, the document or an estimated age.
 - Your parent or guardian, if you’re under your country’s age for consent: their email address and their answer, with the date and the version of this notice they saw.
-- Google, Apple, Microsoft or Discord, if you sign in with them: your email address and, only if you allow it, your name (from Discord, your username). They don’t tell us your age.
+- Google, Microsoft or Discord, if you sign in with them: your email address and, only if you allow it, your name (from Discord, your username). They don’t tell us your age.
 - Your connection: when you sign up, we read your country from your internet connection to suggest it, and keep only the country code. For security we keep your IP address only in a scrambled form, for 30 days. If a new account signs up from the same scrambled address as an account banned in the last 30 days, a moderator looks at it; nobody is blocked because of it, since schools and families share connections.
 - How the app works for you: each time the app asks our servers for something, we note what kind of request it was, whether it worked, its error code, how long it took, the page you were on and the app version, with your account’s ID if you’re signed in. Never what you sent or what you saw. Only the owner and administrators can look, each look at one person’s requests is logged, and we delete it all after 30 days.
 - Other people: reports about you or your content, and, in a class space, what your teacher adds.
@@ -183,7 +183,7 @@ Companies that work for us. These companies handle data only on our instructions
 
 - Cloudflare Workers AI (smart search). When you search, Cloudflare turns your search words, and the public titles, blurbs and tags of stories, into numbers so we can find stories that mean the same thing even when the words differ or are misspelt. It processes them only for us, keeps nothing and never trains on them. We never send chapter text, private messages or anything about you. Cloudflare is covered by the EU–US Data Privacy Framework.
 
-Services you choose to use. When you sign in with Google, Apple, Microsoft or Discord, that company gets data under its own privacy rules. Nothing loads from them until you press their button.
+Services you choose to use. When you sign in with Google, Microsoft or Discord, that company gets data under its own privacy rules. Nothing loads from them until you press their button.
 
 Schools. If you’re in a class space, the school receives the information the teacher handles for the class, such as grades and feedback.
 
@@ -397,7 +397,7 @@ Ce primim de la alții:
 
 - Didit: rezultatul verificării vârstei („13 ani sau peste”, „18 ani sau peste” sau nereușită), cum s-a făcut (estimare din selfie, act de identitate sau verificare făcută de un om) și data. Niciodată fotografia, actul sau o vârstă estimată.
 - Părintele sau tutorele tău, dacă ai sub vârsta de acord din țara ta: adresa lui de email și răspunsul lui, cu data și versiunea acestei note pe care a văzut-o.
-- Google, Apple, Microsoft sau Discord, dacă te conectezi cu ele: adresa ta de email și, doar dacă permiți, numele tău (de la Discord, numele de utilizator). Ele nu ne spun vârsta ta.
+- Google, Microsoft sau Discord, dacă te conectezi cu ele: adresa ta de email și, doar dacă permiți, numele tău (de la Discord, numele de utilizator). Ele nu ne spun vârsta ta.
 - Conexiunea ta: când te înscrii, îți citim țara din conexiunea la internet ca să ți-o propunem și păstrăm doar codul țării. Pentru siguranță îți păstrăm adresa IP doar într-o formă amestecată, timp de 30 de zile. Dacă un cont nou se înscrie de pe aceeași adresă amestecată ca un cont interzis în ultimele 30 de zile, un moderator se uită la el; nimeni nu este blocat din cauza asta, pentru că școlile și familiile folosesc aceeași conexiune.
 - Cum funcționează aplicația pentru tine: de fiecare dată când aplicația cere ceva serverelor noastre, notăm ce fel de cerere a fost, dacă a mers, codul erorii, cât a durat, pagina pe care erai și versiunea aplicației, cu ID-ul contului tău dacă ești conectat. Niciodată ce ai trimis sau ce ai văzut. Doar proprietarul și administratorii se pot uita, fiecare privire la cererile unei persoane se notează, iar după 30 de zile ștergem totul.
 - Alți oameni: raportări despre tine sau conținutul tău și, într-un spațiu de clasă, ce adaugă profesorul tău.
@@ -512,7 +512,7 @@ Companiile care lucrează pentru noi. Aceste companii folosesc datele doar după
 
 - Cloudflare Workers AI (căutarea inteligentă). Când cauți, Cloudflare transformă cuvintele căutate, precum și titlurile, descrierile și etichetele publice ale poveștilor, în numere, ca să găsim povești care înseamnă același lucru chiar și când cuvintele diferă sau sunt scrise greșit. Le prelucrează doar pentru noi, nu păstrează nimic și nu se antrenează niciodată pe ele. Nu trimitem niciodată textul capitolelor, mesaje private sau ceva despre tine. Cloudflare este acoperită de Cadrul UE–SUA privind protecția datelor.
 
-Servicii pe care alegi să le folosești. Când te conectezi cu Google, Apple, Microsoft sau Discord, acea companie primește date după propriile ei reguli de confidențialitate. Nimic nu se încarcă de la ele până nu apeși butonul lor.
+Servicii pe care alegi să le folosești. Când te conectezi cu Google, Microsoft sau Discord, acea companie primește date după propriile ei reguli de confidențialitate. Nimic nu se încarcă de la ele până nu apeși butonul lor.
 
 Școli. Dacă ești într-un spațiu de clasă, școala primește informațiile de care se ocupă profesorul pentru clasă, cum ar fi notele și observațiile.
 

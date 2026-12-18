@@ -68,7 +68,7 @@ If you’re below your country’s age for consent. Where you live sets the age 
 
 Members who joined before 1.0. The next time you sign in, we ask you to confirm your email address if you haven’t, and to give your full date of birth. You can keep reading meanwhile, but you can’t post, comment or message until both are done.
 
-Signing in with Google, Apple, Microsoft or Discord. These services don’t tell us how old you are, so the date of birth and, where it applies, the age check still apply.
+Signing in with Google, Microsoft or Discord. These services don’t tell us how old you are, so the date of birth and, where it applies, the age check still apply.
 
 Teachers. Adults can ask for a Teacher badge by confirming a school email address or sending proof that they teach. Our staff check it and then delete the proof. The badge lets you create class spaces. It is not a background check.
 
@@ -421,7 +421,7 @@ Dacă ai sub vârsta de acord din țara ta. Locul în care trăiești stabileșt
 
 Membrii înscriși înainte de 1.0. Data viitoare când te conectezi, îți cerem să-ți confirmi adresa de email, dacă nu ai făcut-o, și să ne dai data completă a nașterii. Între timp poți citi în continuare, dar nu poți publica, comenta sau trimite mesaje până nu le faci pe amândouă.
 
-Conectarea cu Google, Apple, Microsoft sau Discord. Aceste servicii nu ne spun câți ani ai, așa că data nașterii și, acolo unde se aplică, verificarea vârstei rămân valabile.
+Conectarea cu Google, Microsoft sau Discord. Aceste servicii nu ne spun câți ani ai, așa că data nașterii și, acolo unde se aplică, verificarea vârstei rămân valabile.
 
 Profesori. Adulții pot cere o insignă de Profesor confirmând o adresă de email a școlii sau trimițând o dovadă că predau. Echipa noastră o verifică și apoi șterge dovada. Insigna îți permite să creezi spații de clasă. Nu este o verificare a trecutului unei persoane.
 

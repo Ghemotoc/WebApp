@@ -55,7 +55,7 @@ Această declarație a fost pregătită pe 31 octombrie 2026 și revizuită ulti
 
 Încă nu avem o listă completă. Dacă găsești un obstacol, spune-ne și îl trecem aici, cu data planificată a reparării.
 
-Părți pe care nu le controlăm pe deplin. Unele părți din ghemotoc vin de la alte companii, de exemplu conectarea cu Google, Apple, Microsoft sau Discord. Alegem servicii care iau accesibilitatea în serios și transmitem mai departe orice problemă ne semnalezi.
+Părți pe care nu le controlăm pe deplin. Unele părți din ghemotoc vin de la alte companii, de exemplu conectarea cu Google, Microsoft sau Discord. Alegem servicii care iau accesibilitatea în serios și transmitem mai departe orice problemă ne semnalezi.
 
 Pagina Didit pentru verificarea vârstei, folosită doar unde se aplică verificarea vârstei, vine tot de la altă companie.
 
