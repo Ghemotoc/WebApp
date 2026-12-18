@@ -55,18 +55,19 @@ works-decscriptured holds 25 books:
 Russian Wikisource's typo-fix template keeps the misprint in a tooltip. The converter now drops it (`.errortiptext`). works-decrufix reloads the 5 Russian books that carried it.
 
 ### Sacred texts, first batch (18 Dec)
-works-decsacred holds 26 sacred texts from the sacred-texts list:
+works-decsacred holds 27 sacred texts from the sacred-texts list:
 - Griffith's Rigveda, Ganguli's Mahabharata, Paramananda's Upanishads, Chamberlain's Kojiki, the Pearl of Great Price (1851), the Kybalion and Liber AL;
 - Sahih Muslim, the Homeric and Orphic hymns, the Theogony, Snorra Edda and the Tabula Smaragdina;
 - the Lotus, Diamond, Avatamsaka and Lankavatara sutras, the Liezi, the Taishang Ganying Pian, the Great Learning, the Book of Rites and the Zuozhuan;
 - the Kogo Shui, the Ofudesaki and the Donggyeong Daejeon;
-- the Kitáb-i-Aqdas in Bahá'u'lláh's Arabic (1873, public domain), with printed page numbers removed.
+- the Kitáb-i-Aqdas in Bahá'u'lláh's Arabic (1873, public domain), with printed page numbers removed;
+- the Analects (論語), all twenty books once and in order. The Wikisource page holds partial single-book copies and a complete copy that lacks books 10 and 16, so it is built from the complete copy plus those two books' own pages. Zhu Xi's preface and the collation notes are left out.
 
 Each was read through (editors' prefaces, notes and commentary cut) and checked word for word. Scripture has ink covers, and the author is the tradition.
 
-28 more are held back. They will be done one at a time after the load:
+27 more are held back. They will be done one at a time after the load:
 - downloads that missed linked pages (the Sanskrit Vedas, Griffith's Atharva-Veda, Rodkinson's Talmud);
-- editors' notes left inside paragraphs (Shijing, Lunyu, Nihon Shoki, Griffith's Ramayan, the Thorpe Eddas);
+- editors' notes left inside paragraphs (Shijing, Nihon Shoki, Griffith's Ramayan, the Thorpe Eddas);
 - stubs or the wrong work on the page (Mishnah, Zohar, Upanishads index, Griffith's Samaveda, Budge's Book of the Dead booklet);
 - incomplete hadith collections (Tirmidhi, Nasa'i, Ibn Majah);
 - small word-check differences in three Sanskrit texts.
@@ -87,3 +88,5 @@ The first texts load stopped at part 959 of 8,821 because the database refuses a
 - one French Shakespeare poem.
 
 They are now split at paragraph breaks into numbered parts, with the same words in the same order (checked). The Persian Íqán and one Chinese book have paragraphs with no line breaks or full stops, so they are cut at the last space before the limit. build-load-sql.py now refuses a chapter over 100,000 characters, so this stops before a load instead of hours into one.
+
+scripts/classics/dec-load/deepen_ws.py downloads linked subpages that the first download left out below three levels. It completed the Sanskrit Samaveda's song books, but the Samaveda is still held (see dec-raw/review/decsacred/HELD.md).
