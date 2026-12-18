@@ -147,7 +147,7 @@ const historicalWork: Omit<MatureGateProps, 'gate'> = {
     kind: 'extremist_historical',
     year: 1925,
     views: { en: 'It argues for a one-party state.', ro: 'Susține un stat cu partid unic.' },
-    textVersion: '2026-12-18',
+    text_version: '2026-12-18',
   },
 };
 

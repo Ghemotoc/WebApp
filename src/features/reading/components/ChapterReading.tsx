@@ -116,16 +116,9 @@ const ChapterNavigation = lazy(async () => {
 });
 
 /** Contents' place, fetched when Contents is first pressed (the same budget). */
-// HISTDOC-1 (board B25): the context note and the left-rail note of a historical document, lazy
-// so a reader of every other book loads nothing for them (chapterReader budget).
-const HistoricalContextNote = lazy(async () => {
-  const historicalModule = await import('./HistoricalContextNote');
-  return { default: historicalModule.HistoricalContextNote };
-});
-const HistoricalSideNote = lazy(async () => {
-  const historicalModule = await import('./HistoricalSideNote');
-  return { default: historicalModule.HistoricalSideNote };
-});
+// HISTDOC-1 (board B25): the context note and the left-rail note of a historical document, one
+// lazy chunk so a reader of every other book loads nothing for them (chapterReader budget).
+const HistoricalReaderNote = lazy(() => import('./HistoricalReaderNote'));
 const ChapterContentsPlace = lazy(async () => {
   const module = await import('./ChapterContentsPlace');
   return { default: module.ChapterContentsPlace };
@@ -321,7 +314,7 @@ function ReaderRow(props: {
   // chapter instead of an advert; the right rail keeps its advert.
   const leftRail = props.isHistorical ? (
     <Suspense fallback={null}>
-      <HistoricalSideNote />
+      <HistoricalReaderNote place="rail" />
     </Suspense>
   ) : (
     railContext !== null && <LazyRailAd context={railContext} side="left" />
@@ -524,9 +517,9 @@ function RowText(props: {
   return (
     <>
       <AfterLanguageSwitch chapter={chapter} />
-      {chapter.story.historicalDocument && hasText && (
+      {Boolean(chapter.story.historicalDocument) && hasText && (
         <Suspense fallback={null}>
-          <HistoricalContextNote isFirstChapter={chapter.number === 1} />
+          <HistoricalReaderNote place="text" isFirstChapter={chapter.number === 1} />
         </Suspense>
       )}
       <PaperWithText

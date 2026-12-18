@@ -25,7 +25,6 @@ import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
 
 import { nextChapterFrom, type NextChapter, type NextChapterRow } from './chapter';
 
-import { historicalDocumentOf, type HistoricalDocument } from './historicalDocument';
 import { matureGateOf, type MatureGateAsk } from './matureGate';
 
 /** One chapter in the story page's list (S1-E3-03). */
@@ -133,9 +132,10 @@ export interface StoryPageData {
   matureGate: MatureGateAsk;
   /**
    * HISTDOC-1 (board B25): a classic published as a historical document (the gate then asks for
-   * the acceptance); null or missing for every other work.
+   * the acceptance); null or missing for every other work. As the database sent it: the lazy gate
+   * reads it with historicalDocumentOf().
    */
-  historicalDocument?: HistoricalDocument | null;
+  historicalDocument?: unknown;
 }
 
 /** The shape get_story_page() answers, as JSON. */
@@ -399,6 +399,6 @@ export async function fetchStoryPage(
       matureContent: row.labels.mature_content === true,
     },
     matureGate: matureGateOf(row.mature_gate),
-    historicalDocument: historicalDocumentOf(row.historical_document),
+    historicalDocument: row.historical_document ?? null,
   };
 }

@@ -34,7 +34,7 @@ import { useSession } from '@/features/auth/hooks/useSession';
 import { rememberVisitorSaidAdult } from '@/lib/visitorAdult';
 import { rememberVisitorSaidMature } from '@/lib/visitorMature';
 
-import type { HistoricalDocument } from '../api/historicalDocument';
+import { historicalDocumentOf } from '../api/historicalDocument';
 import { confirmMatureContent, type MatureGateAsk } from '../api/matureGate';
 
 import { HistoricalAnswerActions, HistoricalGateSentence } from './HistoricalGateParts';
@@ -47,8 +47,11 @@ export interface MatureGateProps {
   author: string;
   /** The writer's own content note, or an empty text when there is none. */
   contentNote: string;
-  /** HISTDOC-1: set when the work is a historical document; the gate then says so (board B25). */
-  historical?: HistoricalDocument | null;
+  /**
+   * HISTDOC-1: the story's historical_document as the database sent it, set when the work is a
+   * historical document; the gate then says so (board B25). Read with historicalDocumentOf().
+   */
+  historical?: unknown;
 }
 
 /**
@@ -240,8 +243,8 @@ function GateSentence({ gate, title, author, contentNote }: MatureGateProps) {
  */
 function GateWords(props: MatureGateProps) {
   const { t } = useTranslation('reading');
-  const { historical } = props;
-  if (historical === null || historical === undefined) return <GateSentence {...props} />;
+  const historical = historicalDocumentOf(props.historical ?? null);
+  if (historical === null) return <GateSentence {...props} />;
   // Where the law asks for an age check first (B23b), the reader is told so after the B25 words.
   const ageCheckLines = [t('matureGate.lawAsks')];
   if (props.gate === 'log_in') ageCheckLines.push(t('matureGate.logInFirst'));
@@ -264,7 +267,7 @@ export function MatureGate(props: MatureGateProps) {
   const { t } = useTranslation('reading');
   const dialogRef = useOpenOnDraw();
   const goBack = useGoBack();
-  const historical = props.historical ?? null;
+  const historical = historicalDocumentOf(props.historical ?? null);
   const asksAcceptance = historical !== null && props.gate === 'answer';
 
   return (
