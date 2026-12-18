@@ -147,7 +147,9 @@ describe('handleListPage', () => {
     );
     const html = await response.text();
     expect(titleOf(html)).toBe('Poezie · De citit gratuit, capitol cu capitol · Brand');
-    expect(html).toContain('<link rel="canonical" href="https://example.test/ro/discover/c/poetry">');
+    expect(html).toContain(
+      '<link rel="canonical" href="https://example.test/ro/discover/c/poetry">',
+    );
     expect(html).toContain('<h1>Poezie</h1>');
     expect(html).toContain('<a href="/s/ploi-de-mai">Ploi de mai</a>');
     expect(html).toContain('Luceafărul &lt;1&gt;');
