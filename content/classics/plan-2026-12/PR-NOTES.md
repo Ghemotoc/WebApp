@@ -124,3 +124,8 @@ Robert, 21:50 UTC: "Yes, merge checked pairs, but choose the spelling that looks
 ### The Hitachi Fudoki (18 Dec 2026)
 
 常陸國風土記 is packed whole, with the abridgement marks of the old manuscript (以下略之) kept. Seven 〓 stand where the edition itself has a gap; they aren't filled in.
+
+### The Laws of Manu in Sanskrit (18 Dec 2026)
+
+मनुस्मृतिः is packed: 12 chapters, every line found whole in the source, and no passage missing against a second copy (GRETIL, used only to compare). Editors' cross-reference numbers and one variant reading are removed. A few verse numbers repeat because the edition numbers verses found in only some manuscripts that way.
+The Vishnu Purana is complete too but held: many chapters carry scanning mistakes, so it goes to the proofreading phase.
