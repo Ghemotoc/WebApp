@@ -54,6 +54,12 @@ website's line icons (`NavIcon`, `ActionIcon`) and the emblem (`public/brand/emb
   night (`GhemotocNightColors`), named like the CSS token in camel case (`--surface-box` is
   `surfaceBox`). `GhemotocTheme { }` (hand-written, `GhemotocTheme.kt`) fills Material 3 from them;
   tokens Material has no role for are `GhemotocTokens.colors.<name>`.
+- `GhemotocTypeScale` (APPS-2g): every website `type-*` style in sp, so text follows the phone's
+  text size setting; `GhemotocTypography.kt` maps them to Material roles. Use
+  `MaterialTheme.typography` or `GhemotocTypeScale.<name>.toTextStyle()`, never a typed size. Fonts
+  are the system serif and sans until Literata and Inter are bundled.
+- The app name under the icon, from `brand.ts`: Android `@string/ghemotoc_app_name`
+  (`values/ghemotoc_brand.xml`), iPhone `APP_DISPLAY_NAME` (`Configuration/Brand.xcconfig`).
 - `GhemotocRadii` (corners in dp) and `GhemotocIcons` (one ImageVector per website icon, such as
   `GhemotocIcons.Home`; `Profile` is the person icon). Draw them with `Icon(...)` so they take the
   content colour.
