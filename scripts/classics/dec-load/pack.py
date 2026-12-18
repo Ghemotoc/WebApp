@@ -191,9 +191,12 @@ def main(work_dir, pack):
         if work["id"] not in complete:
             waiting.append([work["id"], group, work["title"], work["author"], "completeness check not run yet"])
             continue
-        if complete[work["id"]]["flags"]:
-            waiting.append([work["id"], group, work["title"], work["author"],
-                            "incomplete: " + "; ".join(complete[work["id"]]["flags"])])
+        # A checked exception for one book (_verified.json "accept") clears its own flag only, such as
+        # linked pages that hold a different work (the Rigveda's Aranyaka, 18 Dec 2026).
+        gaps = [f for f in complete[work["id"]]["flags"]
+                if not any(a in f for a in accepted(verified.get(work["id"])))]
+        if gaps:
+            waiting.append([work["id"], group, work["title"], work["author"], "incomplete: " + "; ".join(gaps)])
             continue
         # A reader's cuts leave source words out on purpose; a reader also clears heading and wording alarms.
         alarms = [f for f in readthrough.get(work["id"], {}).get("flags", [])

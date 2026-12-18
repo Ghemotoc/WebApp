@@ -24690,3 +24690,4 @@
 {"id": "ar-dec-al-kitab-al-aqdas", "author": "Bahá'í scripture", "title": "الكتاب الأقدس", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "justice", "19th century"]}
 {"id": "zh-dec-lunyu", "author": "Confucian scripture", "title": "論語", "genres": ["philosophy"], "tags": ["morality", "education", "friendship", "ancient world"]}
 {"id": "zh-dec-shijing", "author": "Confucian scripture", "title": "詩經", "genres": ["lyric_poetry", "folklore"], "tags": ["love", "rural life", "war", "folk tradition", "ancient world"]}
+{"id": "sa-dec-rigveda", "author": "Hindu scripture", "title": "ऋग्वेदः", "genres": ["spiritual_poetry", "religion_and_spirituality"], "tags": ["faith", "myth", "nature", "ancient world"]}
