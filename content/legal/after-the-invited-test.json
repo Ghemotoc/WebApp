@@ -113,6 +113,24 @@
             "Citatele de pe paginile noastre: scoase"
           ]
         }
+      },
+      {
+        "feature": "picture_check",
+        "sections": [],
+        "passages": {
+          "en": [
+            "The picture check. A flagged picture is only held back. A moderator decides what happens to it.",
+            "Arachnid Shield, which checks every picture when it’s uploaded.",
+            "Arachnid Shield, run by the Canadian Centre for Child Protection (picture check against known child sexual abuse images). Pictures are checked in Canada.",
+            "Pictures in Canada. Arachnid Shield checks pictures in Canada, which the European Commission has decided protects data properly."
+          ],
+          "ro": [
+            "Verificarea imaginilor. O imagine semnalată este doar oprită. Un moderator decide ce se întâmplă cu ea.",
+            "Arachnid Shield, care verifică fiecare imagine când este încărcată.",
+            "Arachnid Shield, administrat de Canadian Centre for Child Protection (verificarea imaginilor față de imagini cunoscute cu abuz sexual asupra copiilor). Imaginile sunt verificate în Canada.",
+            "Imaginile în Canada. Arachnid Shield verifică imaginile în Canada, despre care Comisia Europeană a decis că protejează datele cum trebuie."
+          ]
+        }
       }
     ]
   },

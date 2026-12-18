@@ -133,7 +133,7 @@ Clasificări. Clasifică fiecare poveste Pentru toți, Young Adult sau Adulți, 
 
 Scrisul cu IA. Când publici, alege „Fără IA”, „IA pentru idei sau schiță” sau „Scris parțial cu IA”. Dacă mai mulți cititori raportează o poveste ca fiind scrisă cu IA fără să spună asta și moderatorii noștri confirmă, povestea primește eticheta „Scris cu IA, nedeclarat” și tu primești un avertisment. Nu folosim niciodată scorurile detectoarelor de IA ca să decidem, pentru că greșesc des.
 
-Imagini. Orice imagine e în regulă, cât timp nu arată niciodată o persoană reală și nu e niciodată nudă sau sexuală, inclusiv la poveștile pentru Adulți. Fiecare imagine e verificată când e încărcată. O imagine sexuală cu cineva sub 18 ani e ștearsă pe loc, contul e închis definitiv și o raportăm acolo unde legea o cere.
+Imagini. Orice imagine e în regulă, cât timp nu arată niciodată o persoană reală și nu e niciodată nudă sau sexuală, inclusiv la poveștile pentru Adulți. Putem verifica imaginile când sunt încărcate, iar un om se uită la fiecare imagine raportată. O imagine sexuală cu cineva sub 18 ani e ștearsă pe loc, contul e închis definitiv și o raportăm acolo unde legea o cere.
 
 ## 6. Ce nu are voie nimeni să facă pe ghemotoc
 
