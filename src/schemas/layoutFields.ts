@@ -30,8 +30,8 @@ export const ALLERGENS = [
   'sulphites',
 ] as const;
 
-/** The diet ticks. */
-export const DIETS = ['vegetarian', 'vegan'] as const;
+/** The diet ticks (board K04). */
+export const DIETS = ['vegetarian', 'vegan', 'gluten_free'] as const;
 
 /** A how-to's three levels: Easy, Some practice, Advanced. */
 export const DIFFICULTIES = ['easy', 'some_practice', 'advanced'] as const;
@@ -97,6 +97,8 @@ export type RecipeFields = z.infer<typeof recipeFieldsSchema>;
 export const howToFieldsSchema = z.object({
   difficulty: z.enum(DIFFICULTIES).optional(),
   total_minutes: minutesSchema(MAXIMUM_HOW_TO_MINUTES).optional(),
+  makes: z.string().max(120).optional(),
+  risky_work: z.boolean().optional(),
   waiting_minutes: minutesSchema(MAXIMUM_HOW_TO_MINUTES).optional(),
   materials: z.array(amountRowSchema).max(100).default([]),
   tools: z.array(z.string().max(120)).max(40).default([]),
@@ -127,13 +129,15 @@ function missingRecipeFields(recipe: RecipeFields): string[] {
   return missing;
 }
 
-/** The how-to fields still empty: difficulty, time, materials, steps. */
+/** The how-to fields still empty: difficulty, time, materials, steps, safety notes for risky work. */
 function missingHowToFields(howTo: HowToFields): string[] {
   const missing: string[] = [];
   if (howTo.difficulty === undefined) missing.push('difficulty');
   if (howTo.total_minutes === undefined) missing.push('time');
   if (!hasItem(howTo.materials)) missing.push('materials');
   if (howTo.steps.length === 0) missing.push('steps');
+  // Sharp or power tools, heat or chemicals: the safety notes box is required (board K02).
+  if (howTo.risky_work === true && !howTo.safety_notes) missing.push('safety_notes');
   return missing;
 }
 

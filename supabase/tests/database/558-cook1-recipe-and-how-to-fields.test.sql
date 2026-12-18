@@ -17,7 +17,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(18);
+select plan(19);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -66,6 +66,10 @@ select is(public.layout_fields_missing('recipe', '{"serves": {"amount": 4}, "ing
   array['time', 'ingredients', 'steps'], 'a heading alone isn''t an ingredient; time and steps are missing too');
 select is(public.layout_fields_missing('how_to', '{}'), array['difficulty', 'time', 'materials', 'steps'],
   'a how-to needs difficulty, time, materials and steps');
+select is(public.layout_fields_missing('how_to',
+    public.clean_layout_fields('how_to', '{"difficulty": "easy", "total_minutes": 60, "risky_work": true,
+      "materials": [{"item": "pine batten"}], "steps": [{"text": "Saw it."}]}')),
+  array['safety_notes'], 'a how-to with sharp or power tools, heat or chemicals needs safety notes');
 
 /* ---------- 3. Saving the fields ---------- */
 

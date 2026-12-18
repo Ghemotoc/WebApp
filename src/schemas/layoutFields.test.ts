@@ -47,5 +47,7 @@ describe('the recipe and how-to fields', () => {
       steps: [{ text: 'Loop the yarn.', check: 'tight' }],
     });
     expect(missingLayoutFields('how_to', filled)).toEqual([]);
+    const risky = howToFieldsSchema.parse({ ...filled, risky_work: true });
+    expect(missingLayoutFields('how_to', risky)).toEqual(['safety_notes']);
   });
 });

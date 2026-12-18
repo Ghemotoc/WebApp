@@ -23663,15 +23663,20 @@ begin
       'allergens', public.layout_ticks(sent -> 'allergens', 'Allergens',
         array['celery', 'gluten', 'crustaceans', 'eggs', 'fish', 'lupin', 'milk', 'molluscs', 'mustard',
               'nuts', 'peanuts', 'sesame', 'soya', 'sulphites']),
-      'diet', public.layout_ticks(sent -> 'diet', 'Diet', array['vegetarian', 'vegan'])));
+      'diet', public.layout_ticks(sent -> 'diet', 'Diet', array['vegetarian', 'vegan', 'gluten_free'])));
   end if;
   -- Step 3: a how-to.
   difficulty := public.layout_text(sent -> 'difficulty', 'Difficulty', 20);
   if difficulty is not null and difficulty not in ('easy', 'some_practice', 'advanced') then
     raise exception 'Difficulty is easy, some_practice or advanced.' using errcode = 'check_violation', hint = 'invalid_layout_fields';
   end if;
+  if coalesce(jsonb_typeof(sent -> 'risky_work'), 'null') not in ('boolean', 'null') then
+    raise exception 'Risky work is true or false.' using errcode = 'check_violation', hint = 'invalid_layout_fields';
+  end if;
   return jsonb_strip_nulls(jsonb_build_object(
     'difficulty', difficulty,
+    'makes', public.layout_text(sent -> 'makes', 'Makes', 120),
+    'risky_work', case when (sent -> 'risky_work') = 'true'::jsonb then true end,
     'total_minutes', public.layout_number(sent -> 'total_minutes', 'Time', 0, 525600, true),
     'waiting_minutes', public.layout_number(sent -> 'waiting_minutes', 'Drying or waiting time', 0, 525600, true),
     'materials', public.layout_amount_rows(sent -> 'materials', 'Materials', false),
@@ -37310,7 +37315,8 @@ CREATE OR REPLACE FUNCTION "public"."layout_fields_missing"("layout" "text", "fi
       case when fields -> 'difficulty' is null then 'difficulty' end,
       case when fields -> 'total_minutes' is null then 'time' end,
       case when not jsonb_path_exists(coalesce(fields -> 'materials', '[]'), '$[*].item') then 'materials' end,
-      case when coalesce(jsonb_array_length(fields -> 'steps'), 0) = 0 then 'steps' end], null)
+      case when coalesce(jsonb_array_length(fields -> 'steps'), 0) = 0 then 'steps' end,
+      case when (fields -> 'risky_work') = 'true'::jsonb and fields -> 'safety_notes' is null then 'safety_notes' end], null)
     else '{}'::text[]
   end;
 $_$;
