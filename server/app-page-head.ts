@@ -11,10 +11,10 @@
  * same way.
  * What it writes: the same title, introduction and heading the app's own screens show
  * (DiscoverPage's ReadHeader reads discovery:discover.title and discover.intro; ForumsPage reads
- * forums:title and intro). They are interface text, so they come from the locale files. The
- * interface opens in Romanian for everyone (CLAUDE.md, decided 17 Oct 2026), so these addresses
- * carry no language of their own and the words are the Romanian ones, as the app shows them to a
- * visitor (and to Google's crawler) who hasn't picked a language. Staff overrides of interface text
+ * forums:title and intro). They are interface text, so they come from the locale files. LANG-2
+ * (Robert, 17 Dec 2026: English is the default, other languages on top): the plain address is the
+ * English page ("/discover") and "/ro/discover" the Romanian one, each naming itself canonical
+ * with hreflang links to the other (server/app-page-language.ts). Staff overrides of interface text
  * (S1-E11-18) aren't read: the app lays them over these words as soon as it starts.
  * Who calls it: functions/discover/index.ts, functions/forums/[[path]].ts, functions/contact.ts and
  * functions/classics.ts on Cloudflare Pages, and server/pages-functions-plugin.ts locally.
@@ -22,9 +22,18 @@
  * server/link-preview.ts. It needs no database, so it can't fail on one.
  * Never logged: the request or the visitor (CLAUDE.md rule 12).
  */
+import englishDiscovery from '../src/locales/en/discovery.json';
+import englishForums from '../src/locales/en/forums.json';
+import englishContact from '../src/locales/en/contact.json';
 import romanianDiscovery from '../src/locales/ro/discovery.json';
 import romanianForums from '../src/locales/ro/forums.json';
 import romanianContact from '../src/locales/ro/contact.json';
+import {
+  appPageAddressOf,
+  appPageAlternates,
+  appPagePathIn,
+  type AppPageLanguage,
+} from './app-page-language.ts';
 import { searchTitleExtras } from '../src/lib/searchTitleWords';
 import { injectIntoHead, injectIntoRoot, siteNameOf } from './link-preview.ts';
 import {
@@ -56,13 +65,17 @@ export interface AppPageHeadHost {
 /**
  * Reads which app page a path is.
  *
- * @param pathname - the request's path, for example "/discover" or "/forums/"
- * @returns "discover" or "forums" for those two addresses exactly, or null for anything else (a
- *   forum, a thread, a category list: they keep their own handling or none)
+ * @param pathname - the request's path, for example "/discover", "/ro/discover" or "/forums/"
+ * @returns "discover", "forums" or "contact" for those addresses exactly (in English or under
+ *   "/ro", LANG-2), or null for anything else (a forum, a thread, a category list: they keep
+ *   their own handling or none)
  */
 export function parseAppPageAddress(pathname: string): AppPage | null {
+  // The language in front, if any; a language with no app pages of its own has none.
+  const address = appPageAddressOf(pathname);
+  if (address === null) return null;
   // A trailing slash is the same page.
-  const trimmed = pathname.replace(/\/+$/, '');
+  const trimmed = address.path.replace(/\/+$/, '');
   if (trimmed === appPagePaths.discover) return 'discover';
   if (trimmed === appPagePaths.forums) return 'forums';
   if (trimmed === appPagePaths.contact) return 'contact';
@@ -71,9 +84,10 @@ export function parseAppPageAddress(pathname: string): AppPage | null {
 }
 
 /**
- * Builds the head for one app page from the Romanian locale files.
+ * Builds the head for one app page from the locale files of its language.
  *
- * @param page - Discover or the forums' list
+ * @param page - Discover, the forums' list or Contact us
+ * @param language - the page's language ("en" at the plain address, "ro" under "/ro")
  * @returns the head: the tab title and share title are the page's name ("Citește",
  *   "Împreună"), the description is its introduction and the visible heading the screen's own;
  *   the heading and introduction also go into the first HTML as
@@ -81,17 +95,17 @@ export function parseAppPageAddress(pathname: string): AppPage | null {
  *   the tag writers put the site's name in.
  * Errors: none.
  */
-export function appPageHead(page: AppPage): WebsiteHead {
+export function appPageHead(page: AppPage, language: AppPageLanguage): WebsiteHead {
   // Step 1: the words the page's own screen shows. Read's tab title is its name ("Citește");
   // since NEWLOOK-4 (board A04) its heading is "Povești, poezii, piese și eseuri." and its lead
   // line the introduction, here without the classics count, which only the live page knows.
-  const words = appPageWords(page);
+  const words = appPageWords(page, language);
   // Step 2: the head. The pages are always listed: there is no switch that hides them.
   return {
     title: words.title,
     tabTitle: words.title,
     description: words.intro,
-    language: 'ro',
+    language,
     isHidden: false,
     homeExtras: null,
     visible: { heading: words.heading, paragraphs: [words.intro, ...words.more] },
@@ -99,43 +113,52 @@ export function appPageHead(page: AppPage): WebsiteHead {
 }
 
 /**
- * The words one app page's own screen shows, from the Romanian locale files.
+ * The words one app page's own screen shows, from the locale files of its language.
  *
  * @param page - the app page
+ * @param language - the page's language
  * @returns its title, heading, introduction and any more paragraphs the screen shows
  */
-function appPageWords(page: AppPage): {
+function appPageWords(
+  page: AppPage,
+  language: AppPageLanguage,
+): {
   title: string;
   heading: string;
   intro: string;
   more: string[];
 } {
+  const isRomanian = language === 'ro';
+  const discovery = isRomanian ? romanianDiscovery : englishDiscovery;
+  const forums = isRomanian ? romanianForums : englishForums;
+  const contact = isRomanian ? romanianContact : englishContact;
   if (page === 'discover') {
     return {
-      title: romanianDiscovery.discover.title,
-      heading: romanianDiscovery.discover.heading,
-      intro: romanianDiscovery.discover.introNoClassics,
+      title: discovery.discover.title,
+      heading: discovery.discover.heading,
+      intro: discovery.discover.introNoClassics,
       more: [],
     };
   }
   if (page === 'forums') {
-    const { title, intro } = romanianForums;
+    const { title, intro } = forums;
     return { title, heading: title, intro, more: [] };
   }
   // H1-1: the classics page had no first HTML at all, so crawlers saw no title words and no
   // <h1>. Its heading here is the one ClassicsHero shows without the count, which only the live
-  // page knows ("Cărți gratuite și complete"), and its lead line.
+  // page knows ("Books free and complete"), and its lead line, in the page's language (English
+  // at the plain address since LANG-1).
   if (page === 'classics') {
-    const words = romanianDiscovery.classicsPage;
+    const words = discovery.classicsPage;
     return { title: words.kicker, heading: words.titleNoCount, intro: words.lead, more: [] };
   }
   // SEO-FIX-5: the contact page's name, its two-line heading as one and
   // its two notes (reporting and how long a reply takes), as ContactPage shows them.
-  const notes = romanianContact.notes;
+  const notes = contact.notes;
   return {
-    title: romanianContact.pageName,
-    heading: `${romanianContact.titleLine1} ${romanianContact.titleLine2}`,
-    intro: romanianContact.lead,
+    title: contact.pageName,
+    heading: `${contact.titleLine1} ${contact.titleLine2}`,
+    intro: contact.lead,
     more: [`${notes.reportTitle} ${notes.reportText}`, `${notes.timeTitle}. ${notes.timeText}`],
   };
 }
@@ -166,6 +189,7 @@ export async function handleAppPage(request: Request, host: AppPageHeadHost): Pr
   const page = await host.fetchIndexHtml();
   const url = new URL(request.url);
   const appPage = parseAppPageAddress(url.pathname);
+  const language = appPageAddressOf(url.pathname)?.language ?? 'en';
   if (appPage === null || !page.ok) return page;
   const html = await page.text();
   const headers = new Headers(page.headers);
@@ -175,11 +199,14 @@ export async function handleAppPage(request: Request, host: AppPageHeadHost): Pr
   headers.delete('ETag');
   // Step 2: the tags. The canonical address carries no query (no tracking codes, S1-E4-05).
   const siteName = siteNameOf(html);
-  const head = withSiteName(appPageHead(appPage), siteName);
+  const head = withSiteName(appPageHead(appPage, language), siteName);
+  // LANG-2: canonical in the page's own language, with hreflang links to the other.
+  const path = appPagePaths[appPage];
   const tags = websiteHeadTags(head, {
-    url: `${url.origin}${appPagePaths[appPage]}`,
+    url: `${url.origin}${appPagePathIn(language, path)}`,
     siteName,
     origin: url.origin,
+    alternates: appPageAlternates(url.origin, path),
   });
   const titled = withMarkedTitle(
     withLanguage(html, head.language),
