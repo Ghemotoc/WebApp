@@ -94,6 +94,7 @@ export const appFiles: readonly string[] = [
   'loginMethods',
   'mail',
   'manageChapters',
+  'matureGate',
   'messages',
   'notices',
   'notifications',

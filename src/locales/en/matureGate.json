@@ -1,0 +1,18 @@
+{
+  "matureGate": {
+    "title": "This work has mature content",
+    "work": "<work>{{title}}</work> by {{author}}.",
+    "adultsOnly": "It is for adults only.",
+    "confirm": "I’m 18 or over, open it",
+    "goBack": "Go back",
+    "askedOnce": "We ask once on this account.",
+    "askedEachVisit": "We ask again on each visit.",
+    "lawAsks": "Where you are, the law asks us to check your age before it opens.",
+    "logInFirst": "Log in or join to check your age.",
+    "checkAge": "Check my age",
+    "checkAgeMeta": "With Didit, about a minute: an ID or a face scan. We keep only the result, never the picture.",
+    "logIn": "Log in",
+    "join": "Join free",
+    "saveFailed": "The answer couldn’t be saved. Try again in a moment."
+  }
+}

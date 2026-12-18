@@ -6,7 +6,8 @@
  * What it does next: compiles src/main.tsx and everything it imports into dist/, fills the page
  * title in index.html from src/config/brand.ts, adds a preload link for the Supabase library, writes dist/_headers (server/security-headers.ts,
  * QA-1c), shrinks dist/theme-init.js (CONTRAST-1), and serves our Cloudflare Pages Functions
- * (functions/) during development and preview (server/pages-functions-plugin.ts, S1-E2-01).
+ * (functions/) during development and preview (server/pages-functions-plugin.ts, S1-E2-01). Drops the
+ * Noto story fonts' Latin copies from the stylesheet (server/script-font-faces.ts, FONTS-SCRIPTS).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -18,6 +19,7 @@ import { loadEnv, minifySync, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 import { pagesFunctionsPlugin } from './server/pages-functions-plugin.ts';
+import { dropRedundantStoryFaces } from './server/script-font-faces.ts';
 import { cloudflareHeadersFile, securityHeaders } from './server/security-headers.ts';
 import { readBrand } from './src/config/brand.ts';
 
@@ -173,6 +175,9 @@ export default defineConfig(({ mode }) => {
       pagesFunctionsPlugin(),
       shrinkThemeInitPlugin(),
     ],
+    // The Noto story fonts keep only their own script's faces; Literata draws the Latin letters
+    // (server/script-font-faces.ts, FONTS-SCRIPTS).
+    css: { postcss: { plugins: [dropRedundantStoryFaces()] } },
     // The build's version, read by src/config/appVersion.ts for error reports (S1-E1-05).
     define: { 'import.meta.env.VITE_APP_VERSION': JSON.stringify(appVersion()) },
     resolve: {

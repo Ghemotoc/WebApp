@@ -2098,6 +2098,14 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   line-height: var(--reading-line-height, 1.7);
   letter-spacing: var(--reading-letter-spacing, 0);
 }
+
+/* FONTS-SCRIPTS: the story font is worked out on the text itself, not on the paper. A variable
+   that names another (--reading-font-family: var(--font-story)) is filled in where it is set, on
+   the paper, which has no language, so a Chinese, Japanese or Korean chapter would get the
+   Simplified Chinese order; here --font-story comes from the text's own :lang rule (fonts.css). */
+[data-reading-font='serif'] .tmc-chapter-text--reader {
+  font-family: var(--font-story);
+}
 /* Right-to-left story text (RTL-1) keeps its letters close whatever the reading font: Arabic and
    Persian letters join each other, and any letter spacing (the dyslexia-friendly font's 0.04em)
    pulls them apart and breaks the word. */

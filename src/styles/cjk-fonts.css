@@ -1,0 +1,18 @@
+/*
+ * Story fonts for Chinese, Japanese and Korean (FONTS-SCRIPTS; Robert, 18 Dec 2026: the Asian
+ * classics need a font of their own, not the device's).
+ *
+ * Why a file of its own: each of these four faces is split into about a hundred small files by
+ * letter range, and the @font-face list that names them is about 100 KB per face. Kept in
+ * fonts.css it would grow the stylesheet every page waits for. Instead src/lib/scriptFonts.ts
+ * imports this file the first time a page shows words in one of these languages, and the browser
+ * then fetches only the slices of a face that the page's letters need (unicode-range).
+ *
+ * Who loads it: languageAttributes() in src/lib/text-direction.ts, through loadFontsForLanguage().
+ * Which face draws first is set per language in fonts.css (:lang rules on --font-story).
+ * All four are Noto Serif, variable, OFL licence.
+ */
+@import '@fontsource-variable/noto-serif-sc';
+@import '@fontsource-variable/noto-serif-tc';
+@import '@fontsource-variable/noto-serif-jp';
+@import '@fontsource-variable/noto-serif-kr';
