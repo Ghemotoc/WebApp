@@ -58,7 +58,7 @@ Dacă ai sub vârsta de acord din țara ta. Locul în care trăiești stabileșt
 
 Membrii înscriși înainte de 1.0. Data viitoare când te conectezi, îți cerem să-ți confirmi adresa de email, dacă nu ai făcut-o, și să ne dai data completă a nașterii. Între timp poți citi în continuare, dar nu poți publica, comenta sau trimite mesaje până nu le faci pe amândouă.
 
-Conectarea cu Google, Apple, Microsoft sau Discord. Aceste servicii nu ne spun câți ani ai, așa că data nașterii și, acolo unde se aplică, verificarea vârstei rămân valabile.
+Conectarea cu Google, Microsoft sau Discord. Aceste servicii nu ne spun câți ani ai, așa că data nașterii și, acolo unde se aplică, verificarea vârstei rămân valabile.
 
 Profesori. Adulții pot cere o insignă de Profesor confirmând o adresă de email a școlii sau trimițând o dovadă că predau. Echipa noastră o verifică și apoi șterge dovada. Insigna îți permite să creezi spații de clasă. Nu este o verificare a trecutului unei persoane.
 
@@ -271,7 +271,7 @@ Azi nu primim plăți. Până atunci, fiecare membru primește gratuit toate fun
 
 ## 13. Alte servicii și linkuri
 
-Unele lucruri de pe ghemotoc vin de la alte servicii, cum ar fi muzica și videoclipurile pe care alegi să le pornești sau conectarea cu Google, Apple ori Microsoft. Când le folosești, se aplică termenii și regulile lor de vârstă și nu răspundem pentru ce fac ele.
+Unele lucruri de pe ghemotoc vin de la alte servicii, cum ar fi muzica și videoclipurile pe care alegi să le pornești sau conectarea cu Google, Microsoft ori Discord. Când le folosești, se aplică termenii și regulile lor de vârstă și nu răspundem pentru ce fac ele.
 
 Linkurile din povești și postări duc la site-uri pe care nu le controlăm.
 
