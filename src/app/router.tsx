@@ -9,9 +9,11 @@
 import type { ComponentType } from 'react';
 import { Navigate, type RouteObject } from 'react-router';
 
+import { AppPageLanguageLayout } from '@/features/discovery/components/AppPageLanguageLayout';
 import { ErrorPage } from '@/features/errors/components/ErrorPage';
 import { prefetchChapter } from '@/features/reading/api/chapterPrefetch';
 import { ACCOUNT_CLOSING_PATH } from '@/lib/account-closing-path';
+import { prefixedAppPageLanguages } from '@/lib/appPageLanguages';
 import { prefixedAddressLanguages } from '@/lib/websitePlace';
 
 import { AppLayout } from './shell/AppLayout';
@@ -658,6 +660,77 @@ const moderatorMailRoutes: RouteObject[] = [
 ];
 
 /**
+ * Copies routes into every app page language (LANG-2; Robert, 17 Dec 2026): the English page at
+ * its plain address ("/discover") and the same page under each prefix ("/ro/discover"). The
+ * screens read their words from the interface language, so both addresses show the same screen.
+ *
+ * @param routes - routes with absolute paths at their plain (English) address
+ * @returns those routes followed by their copies under each prefixed language
+ */
+function inEveryAppPageLanguage(routes: RouteObject[]): RouteObject[] {
+  const copies = prefixedAppPageLanguages.flatMap((language) =>
+    routes.map((route): RouteObject => ({ ...route, path: `/${language}${route.path ?? ''}` })),
+  );
+  return [...routes, ...copies];
+}
+
+/**
+ * Discover (S1-E5-01), every list's See all page (S1-E5-09) and the forums list (FORUMS-1a),
+ * inside AppPageLanguageLayout, which gives a first visit the address's language (LANG-2).
+ */
+const appPageRoutes: RouteObject[] = [
+  {
+    Component: AppPageLanguageLayout,
+    children: inEveryAppPageLanguage([
+      // Discover (S1-E5-01) and every list's See all page (S1-E5-09): the Discover shelves, a
+      // category, a tag, someone's library and a search share one page; the address decides the list.
+      {
+        path: '/discover',
+        HydrateFallback: PageFallback,
+        lazy: async () => {
+          const { DiscoverPage } = await import('@/features/discovery/components/DiscoverPage');
+          return { Component: DiscoverPage };
+        },
+      },
+      ...[
+        '/discover/all/:listKind',
+        '/discover/c/:categorySlug',
+        '/discover/t/:tag',
+        // SEO-FIX-6: one genre's page, its own address for search engines.
+        '/discover/g/:genreSlug',
+      ].map((path): RouteObject => ({
+        path,
+        HydrateFallback: PageFallback,
+        lazy: async () => {
+          const { StoryListPage } = await import('@/features/discovery/components/StoryListPage');
+          return { Component: StoryListPage };
+        },
+      })),
+      // The forums (FORUMS-1a, S1-E8-01): the index and one forum or subforum. Anyone can read them.
+      {
+        path: '/forums',
+        HydrateFallback: PageFallback,
+        lazy: async () => {
+          const { ForumsPage } = await import('@/features/forums/components/ForumsPage');
+          return { Component: ForumsPage };
+        },
+      },
+    ]),
+  },
+  // Someone's library, from their profile, when they let the reader see it (S1-E13-01), and every
+  // story a search finds (S1-E5-04, the term in ?q=): the same list page, but member pages with
+  // no search-engine copy, so they keep one address.
+  ...['/u/:readerHandle/library', '/search/stories'].map((path): RouteObject => ({
+    path,
+    HydrateFallback: PageFallback,
+    lazy: async () => {
+      const { StoryListPage } = await import('@/features/discovery/components/StoryListPage');
+      return { Component: StoryListPage };
+    },
+  })),
+];
+
+/**
  * Lane A: writing and reading (S1-E3, S1-E4). The writer screens are loaded only when someone
  * opens them, so readers never download the form or (S1-E3-02a) the editor.
  */
@@ -971,43 +1044,9 @@ const writeRoutes: RouteObject[] = [
       return { Component: ClassicsPage };
     },
   },
-  // Discover (S1-E5-01) and every list's See all page (S1-E5-09): the Discover shelves, a
-  // category, a tag, someone's library and a search share one page; the address decides the list.
-  {
-    path: '/discover',
-    HydrateFallback: PageFallback,
-    lazy: async () => {
-      const { DiscoverPage } = await import('@/features/discovery/components/DiscoverPage');
-      return { Component: DiscoverPage };
-    },
-  },
-  ...[
-    '/discover/all/:listKind',
-    '/discover/c/:categorySlug',
-    '/discover/t/:tag',
-    // SEO-FIX-6: one genre's page, its own address for search engines.
-    '/discover/g/:genreSlug',
-    // Someone's library, from their profile, when they let the reader see it (S1-E13-01).
-    '/u/:readerHandle/library',
-    // Every story a search finds (S1-E5-04): the term is in ?q=.
-    '/search/stories',
-  ].map((path): RouteObject => ({
-    path,
-    HydrateFallback: PageFallback,
-    lazy: async () => {
-      const { StoryListPage } = await import('@/features/discovery/components/StoryListPage');
-      return { Component: StoryListPage };
-    },
-  })),
-  // The forums (FORUMS-1a, S1-E8-01): the index and one forum or subforum. Anyone can read them.
-  {
-    path: '/forums',
-    HydrateFallback: PageFallback,
-    lazy: async () => {
-      const { ForumsPage } = await import('@/features/forums/components/ForumsPage');
-      return { Component: ForumsPage };
-    },
-  },
+  // Discover, its lists and the forums list, in English at the plain address and in Romanian
+  // under "/ro" (LANG-2, appPageRoutes).
+  ...appPageRoutes,
   // Forum search (FORUMS-1f, S1-E8-10). A static path wins over /forums/:forumSlug, and no forum
   // may take "search" as its address (the forums_slug_not_reserved constraint).
   {
@@ -1499,13 +1538,19 @@ function pageRoutes(): RouteObject[] {
     ...messagesRoutes,
     // Lane A: writing and reading (S1-E3, S1-E4).
     ...writeRoutes,
-    // Contact us: the form for users and visitors (S1-E14-04; Lane C), loaded when opened.
+    // Contact us: the form for users and visitors (S1-E14-04; Lane C), loaded when opened; in
+    // English at "/contact" and in Romanian at "/ro/contact" (LANG-2).
     {
-      path: '/contact',
-      lazy: async () => {
-        const { ContactPage } = await import('@/features/contact/components/ContactPage');
-        return { Component: ContactPage };
-      },
+      Component: AppPageLanguageLayout,
+      children: inEveryAppPageLanguage([
+        {
+          path: '/contact',
+          lazy: async () => {
+            const { ContactPage } = await import('@/features/contact/components/ContactPage');
+            return { Component: ContactPage };
+          },
+        },
+      ]),
     },
     // Report illegal content: the public report form and the authorities' contact point
     // (S1-E10-02; Lane C), loaded when opened.

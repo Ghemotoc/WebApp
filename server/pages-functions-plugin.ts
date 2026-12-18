@@ -337,7 +337,7 @@ const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
  * @param url - the request's address
  * @returns true for /s/…, /c/<name>, /u/<handle> (GROWTH-3), a space's page or thread (GROWTH-4),
  *   /discover, /forums and /contact (SEO-FIX-2, SEO-FIX-5), /discover/c/<slug>, /discover/t/<tag>, /discover/g/<genre>
- *   and /legal/<document> (SEO-FIX-5), /sign-up and /join/<code> (NEWLOOK-13b), /sign-in and
+ *   (each also under /ro, LANG-2) and /legal/<document> (SEO-FIX-5), /sign-up and /join/<code> (NEWLOOK-13b), /sign-in and
  *   /staff/sign-in (LINKCARDS-V88), / and /help/<address>, and for the
  *   home and help pages with a language in front ("/ro/help/<address>", LANG-1)
  */

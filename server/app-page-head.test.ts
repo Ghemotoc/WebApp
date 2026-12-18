@@ -9,6 +9,8 @@ import { appPageHead, handleAppPage, parseAppPageAddress } from './app-page-head
 import romanianDiscovery from '../src/locales/ro/discovery.json';
 import romanianForums from '../src/locales/ro/forums.json';
 import romanianContact from '../src/locales/ro/contact.json';
+import englishDiscovery from '../src/locales/en/discovery.json';
+import englishSeo from '../src/locales/en/seo.json';
 
 /** A small index.html like the one the build makes, with the product name as its title. */
 const indexHtml =
@@ -28,6 +30,12 @@ describe('parseAppPageAddress', () => {
     expect(parseAppPageAddress('/contact')).toBe('contact');
   });
 
+  it('knows the same pages under /ro, and none under a language without app pages', () => {
+    expect(parseAppPageAddress('/ro/discover')).toBe('discover');
+    expect(parseAppPageAddress('/ro/forums/')).toBe('forums');
+    expect(parseAppPageAddress('/sv/discover')).toBeNull();
+  });
+
   it('leaves every address below them alone', () => {
     expect(parseAppPageAddress('/discover/c/poezie')).toBeNull();
     expect(parseAppPageAddress('/forums/space-cercul/12')).toBeNull();
@@ -38,7 +46,7 @@ describe('parseAppPageAddress', () => {
 
 describe('appPageHead', () => {
   it('uses the Romanian words the Discover screen shows', () => {
-    const head = appPageHead('discover');
+    const head = appPageHead('discover', 'ro');
     expect(head.title).toBe(romanianDiscovery.discover.title);
     expect(head.description).toBe(romanianDiscovery.discover.introNoClassics);
     expect(head.visible?.heading).toBe(romanianDiscovery.discover.heading);
@@ -47,21 +55,21 @@ describe('appPageHead', () => {
   });
 
   it('uses the Romanian words the forums screen shows', () => {
-    const head = appPageHead('forums');
+    const head = appPageHead('forums', 'ro');
     expect(head.title).toBe(romanianForums.title);
     expect(head.description).toBe(romanianForums.intro);
   });
 });
 
-describe('the Discover page', () => {
+describe('the Romanian Discover page (LANG-2: under /ro)', () => {
   it('goes out with its own title, description, canonical link, language and words', async () => {
     const response = await handleAppPage(
-      new Request('https://example.test/discover?utm_source=x'),
+      new Request('https://example.test/ro/discover?utm_source=x'),
       host,
     );
     const html = await response.text();
     // The canonical link is the page's own address, without the tracking query.
-    expect(html).toContain('<link rel="canonical" href="https://example.test/discover">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/ro/discover">');
     expect(html).toContain(
       `>${romanianDiscovery.discover.title} · Povești, poezii și clasici gratuite · Brand</title>`,
     );
@@ -78,11 +86,11 @@ describe('the Discover page', () => {
   });
 });
 
-describe('the forums list page', () => {
+describe('the Romanian forums list page', () => {
   it('goes out with its own title, canonical link and words', async () => {
-    const response = await handleAppPage(new Request('https://example.test/forums/'), host);
+    const response = await handleAppPage(new Request('https://example.test/ro/forums/'), host);
     const html = await response.text();
-    expect(html).toContain('<link rel="canonical" href="https://example.test/forums">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/ro/forums">');
     expect(html).toContain(
       `>${romanianForums.title} · Forumuri pentru scriitori și cititori · Brand</title>`,
     );
@@ -97,14 +105,14 @@ describe('any other address', () => {
   });
 });
 
-describe('the contact page (SEO-FIX-5)', () => {
+describe('the Romanian contact page (SEO-FIX-5)', () => {
   it('goes out with a title of 50 to 60 characters, its lead and its notes as words', async () => {
-    const response = await handleAppPage(new Request('https://example.test/contact'), host);
+    const response = await handleAppPage(new Request('https://example.test/ro/contact'), host);
     const html = await response.text();
     const title = /<title[^>]*>([^<]*)<\/title>/.exec(html)?.[1] ?? '';
     expect(title).toBe(`${romanianContact.pageName} · Întrebări despre cont și date · Brand`);
     expect(title.length).toBeGreaterThanOrEqual(45);
-    expect(html).toContain('<link rel="canonical" href="https://example.test/contact">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/ro/contact">');
     expect(html).toContain(`<p>${romanianContact.lead}</p>`);
     expect(html).toContain(romanianContact.notes.reportText);
   });
@@ -114,10 +122,25 @@ describe('the classics page (H1-1)', () => {
   it('goes out with its own title and its heading as the one h1, before the app starts', async () => {
     const response = await handleAppPage(new Request('https://example.test/classics/'), host);
     const html = await response.text();
-    const words = romanianDiscovery.classicsPage;
+    const words = englishDiscovery.classicsPage;
     expect(parseAppPageAddress('/classics')).toBe('classics');
     expect(html).toContain('<link rel="canonical" href="https://example.test/classics">');
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
     expect(html).toContain(`<h1>${words.titleNoCount}</h1><p>${words.lead}</p>`);
+  });
+});
+
+describe('the English Discover page (LANG-2: English at the plain address)', () => {
+  it('goes out in English with the researched search words and links to the Romanian page', async () => {
+    const response = await handleAppPage(new Request('https://example.test/discover'), host);
+    const html = await response.text();
+    expect(html).toContain('<html lang="en">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/discover">');
+    expect(html).toContain(
+      `>${englishDiscovery.discover.title} · ${englishSeo.titleExtras.discover} · Brand</title>`,
+    );
+    expect(html).toContain('hreflang="ro" href="https://example.test/ro/discover"');
+    expect(html).toContain('hreflang="x-default" href="https://example.test/discover"');
+    expect(html).toContain(`<h1>${englishDiscovery.discover.heading}</h1>`);
   });
 });

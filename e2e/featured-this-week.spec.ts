@@ -109,7 +109,8 @@ test.describe('Featured this week (S1-E5-10)', () => {
   });
 
   test('a visitor sees the band in the staff’s order and steps through it', async ({ page }) => {
-    await page.goto('/discover');
+    // LANG-2: the Romanian Discover lives at /ro/discover; the plain address is English.
+    await page.goto('/ro/discover');
     const band = page.getByTestId('featured-band');
     await expect(band).toBeVisible();
     await expect(

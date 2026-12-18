@@ -16,9 +16,15 @@ const romanianPage =
   '<meta name="description" content="Povești noi pe SiteName în fiecare zi."></head></html>';
 
 describe('automaticWordsAddress', () => {
-  it('puts the language in a help page address and leaves other pages alone', () => {
-    expect(automaticWordsAddress('/help', 'en')).toBe('/ro/en/help');
+  it('reads English at the plain address and other languages under their prefix (LANG-1, LANG-2)', () => {
+    expect(automaticWordsAddress('/help', 'en')).toBe('/help');
+    expect(automaticWordsAddress('/help/getting-started', 'ro')).toBe('/ro/help/getting-started');
     expect(automaticWordsAddress('/discover', 'en')).toBe('/discover');
+    expect(automaticWordsAddress('/discover/g/fantasy', 'ro')).toBe('/ro/discover/g/fantasy');
+  });
+
+  it('leaves a page with one address alone in every language', () => {
+    expect(automaticWordsAddress('/sign-up', 'ro')).toBe('/sign-up');
   });
 });
 
@@ -49,7 +55,7 @@ describe('fetchAutomaticPageSearchWords', () => {
     const answering = vi.fn().mockResolvedValue(new Response(romanianPage, { status: 200 }));
     const words = await fetchAutomaticPageSearchWords('/discover', 'ro', 'SiteName', answering);
     expect(words?.title).toBe('Citește povești · {{productName}}');
-    expect(answering).toHaveBeenCalledWith('/discover', { headers: { Accept: 'text/html' } });
+    expect(answering).toHaveBeenCalledWith('/ro/discover', { headers: { Accept: 'text/html' } });
   });
 });
 

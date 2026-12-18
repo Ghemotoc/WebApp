@@ -1,6 +1,6 @@
 # Community guidelines
 
-**Version 1.1, 12 December 2026. A lawyer reviews it before launch.**
+**Version 1.2, 18 December 2026. A lawyer reviews it before launch.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -29,11 +29,14 @@ They apply everywhere: stories, chapters, comments, forums, spaces, profiles, us
 
 A villain can be hateful. A narrator can do terrible things. A poem can sit with despair. That’s literature, and it’s welcome here when it is rated and labelled honestly.
 
+Political ideas of every kind are welcome too. You can discuss them, criticise them or show them in a story, including through characters who believe them. The same rule applies to every side: what we don’t allow is using a story, a poem or a post to spread hate or push people towards it.
+
 We ask one question of dark content: is it there to tell a story, or to harm? Content is not allowed, whatever its rating, when it:
 
 - sexualises anyone under 18, in any way (section 3);
 - gives real, usable instructions for serious harm: making weapons or explosives, suicide or self-harm methods, or hiding abuse;
 - praises or recruits for terrorist or violent extremist groups or real attacks;
+- promotes extremism for its own sake, from any side, or encourages hatred, discrimination or violence against people for who they are, hate crimes included;
 - attacks, threatens or sexualises a real person, or shares their private information;
 - exists only to shock or degrade, with no story around it.
 
@@ -160,6 +163,7 @@ We always tell you what we did, why, and whether an automatic tool was involved.
 - Version 1.0 (10 December 2026) keeps every rule in version 0.3 and adds a values opening, a test for dark themes in fiction, what each rating allows, real-person fiction, AI-made content, platform manipulation, reporter anonymity and a step-by-step enforcement ladder. Ratings use the names Everyone, Young Adult and Adult (Robert, 3 Dec 2026); the age rules behind them don't change. The ratings are a list, not a table, because the Legal centre shows no tables.
 - No public text names a fixed joining age (Robert, 10 Dec 2026, 10:41 UTC): "Everyone" is for anyone old enough to join.
 - Section 6: reporter anonymity and anonymous child-safety reports (DSA art. 16); unfounded reports (DSA art. 23(2), good practice).
+- Section 1 (version 1.2, Robert, 18 Dec 2026): no extremism for its own sake and no encouragement of hate or hate crime, from any side; political ideas of every kind are welcome when discussed, criticised or shown in a story without encouraging hate. Legal anchors for the lawyer to confirm: Romanian Criminal Code art. 369 (incitement to hatred or discrimination); OUG 31/2002 (fascist, racist, xenophobic and legionary organisations and symbols, Holocaust denial); OUG 137/2000 (discrimination); Council Framework Decision 2008/913/JHA (racism and xenophobia by criminal law); Regulation (EU) 2021/784 (terrorist content online); DSA art. 14(1) and (4) (restrictions set out in the terms and applied objectively and proportionately, with due regard to freedom of expression under Charter art. 11). The lawyer checks that the line between depicting and promoting is clear enough for moderators and that it treats every political side alike.
 - Section 7 (version 1.1, Robert, 12 Dec 2026): any breach may close an account at once; breaking the law or the safety and compliance rules always does; other guideline breaches get three strikes (warning; warning and 7-day limit; warning and 30-day suspension), each kept 12 months, then closure. The lawyer checks this against DSA art. 14(4) proportionality and art. 23.
 
 ### Notes from versions 0.1 to 0.3 (old section numbers)

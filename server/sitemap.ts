@@ -27,6 +27,7 @@
  * limit of 1,000 rows per answer never cuts the list short.
  * Never logged: the request or the visitor (CLAUDE.md rule 12).
  */
+import { isAppPagePath, prefixedAppPageLanguages } from '../src/lib/appPageLanguages.ts';
 import { escapeHtml, type DatabaseSettings } from './link-preview.ts';
 
 /** One address in the sitemap, as sitemap_file() answers it. */
@@ -213,6 +214,26 @@ export function databaseSitemapHost(settings: DatabaseSettings): SitemapHost {
 }
 
 /**
+ * Adds the Romanian copy of every app page right after its English one (LANG-2; Robert, 17 Dec
+ * 2026: English at the plain address, Romanian under "/ro"). The database lists each page once,
+ * at its plain address; the copies follow the same rule as the pages' hreflang links
+ * (server/app-page-language.ts).
+ *
+ * @param entries - the addresses the database listed
+ * @returns the same addresses, each app page followed by its copy in every prefixed language
+ */
+export function withAppPageLanguageCopies(entries: readonly SitemapEntry[]): SitemapEntry[] {
+  return entries.flatMap((entry) => {
+    if (!isAppPagePath(entry.path)) return [entry];
+    const copies = prefixedAppPageLanguages.map((language) => ({
+      ...entry,
+      path: `/${language}${entry.path}`,
+    }));
+    return [entry, ...copies];
+  });
+}
+
+/**
  * Writes the sitemap file (the sitemaps.org format search engines read).
  *
  * @param entries - the addresses
@@ -220,7 +241,7 @@ export function databaseSitemapHost(settings: DatabaseSettings): SitemapHost {
  * @returns the XML text
  */
 export function sitemapXml(entries: readonly SitemapEntry[], origin: string): string {
-  const urls = entries.map((entry) => {
+  const urls = withAppPageLanguageCopies(entries).map((entry) => {
     // Every address is escaped: a path is checked by the database, but an "&" must still be
     // written "&amp;" in XML.
     const lastModified =
