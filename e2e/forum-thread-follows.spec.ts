@@ -91,7 +91,7 @@ test.describe('following a forum thread (GAPS-16a)', () => {
     await follow.click();
     const following = page.getByRole('button', { name: 'Following' });
     await expect(following).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByText('You get a notification when someone replies.')).toBeAttached();
+    await expect(page.getByText('Get a notification on every reply.')).toBeAttached();
     await page.reload();
     await expect(page.getByRole('button', { name: 'Following' })).toBeVisible();
     await page.context().close();

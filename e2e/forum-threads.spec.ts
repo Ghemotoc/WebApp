@@ -102,7 +102,7 @@ test.describe('forum threads and posts (FORUMS-1b, S1-E8-02)', () => {
     await page.getByLabel('Title').fill('Too long a chapter e2e');
     await firstPost.fill(Array.from({ length: 2001 }, () => 'ab').join(' '));
     await page.getByRole('button', { name: 'Post the thread' }).click();
-    await expect(page.getByText('This post has more words than this forum takes.')).toBeVisible();
+    await expect(page.getByText('Too many words for this forum.')).toBeVisible();
     await expect(page).toHaveURL(/\/forums\/first-chapters\/new$/);
     await page.context().close();
   });
@@ -112,7 +112,7 @@ test.describe('forum threads and posts (FORUMS-1b, S1-E8-02)', () => {
     // HTML is refused with plain words (criterion 1).
     await page.getByRole('textbox', { name: 'Reply' }).fill('Try this <script>alert(1)</script>');
     await page.getByRole('button', { name: 'Post reply' }).click();
-    await expect(page.getByText('Posts can’t contain HTML tags.', { exact: false })).toBeVisible();
+    await expect(page.getByText('No HTML tags.', { exact: false })).toBeVisible();
     // A reply with a link posts as #2, and the link is safe (criterion 2).
     await page
       .getByRole('textbox', { name: 'Reply' })
@@ -152,7 +152,7 @@ test.describe('forum threads and posts (FORUMS-1b, S1-E8-02)', () => {
     const moderator = await openAs(browser, 'moderator', threadAddress());
     await postCard(moderator, 1).getByRole('button', { name: 'Earlier versions' }).click();
     await expect(
-      postCard(moderator, 1).getByText('Only moderators see these.', { exact: false }),
+      postCard(moderator, 1).getByText('Moderators only.', { exact: false }),
     ).toBeVisible();
     await expect(postCard(moderator, 1).locator('strong')).toHaveText('two pages');
     await moderator.context().close();

@@ -86,7 +86,7 @@
     <!-- %1 = handle -->
     <string name="parentConsent__parent__withdrawnBody">Contul lui @%1$s e doar pentru citit. Întrebări? Scrie-ne.</string>
     <string name="parentConsent__parent__goneHeading">Linkul nu mai funcționează</string>
-    <string name="parentConsent__parent__goneBody">Înlocuit de un email mai nou sau contul a fost șters. Crezi că e o greșeală? Scrie-ne.</string>
+    <string name="parentConsent__parent__goneBody">Înlocuit de un email mai nou sau contul a fost șters. E o greșeală? Scrie-ne.</string>
     <string name="parentConsent__parent__loading">Se încarcă…</string>
     <string name="parentConsent__parent__spotlightBox">Opțional: recomandați copilul meu și poveștile sale altor cititori.</string>
     <string name="parentConsent__parent__spotlightHint">De pildă în Scriitori noi în ascensiune. Nebifat, nu se schimbă nimic. Puteți spune da mai târziu sau retrage oricând.</string>

@@ -248,9 +248,7 @@ test.describe('class competitions (CLASS-POINTS, S1-E8-15, 17 and 19)', () => {
   test('the teacher sets the school year in the class settings', async ({ browser }) => {
     const teacher = await openAs(browser, 'teacher', `/spaces/${classSlug}`);
     // No school year yet: the card sends the teacher to the settings.
-    await expect(
-      teacher.getByText('Set the school year in the class settings first.'),
-    ).toBeVisible();
+    await expect(teacher.getByText('Set the school year in class settings first.')).toBeVisible();
     await teacher.getByRole('link', { name: 'Open class settings' }).click();
     await teacher.getByRole('combobox', { name: 'School year' }).selectOption('9');
     await teacher.getByRole('button', { name: 'Save school year' }).click();
@@ -309,7 +307,7 @@ test.describe('class competitions (CLASS-POINTS, S1-E8-15, 17 and 19)', () => {
     await teacher.getByRole('button', { name: 'Open the competition' }).click();
     await expect(teacher).toHaveURL(new RegExp(`/spaces/${classSlug}$`));
     await expect(teacher.getByRole('heading', { name: competitionName })).toBeVisible();
-    await expect(teacher.getByText(/^0 of 2 pupils entered so far\./)).toBeVisible();
+    await expect(teacher.getByText(/^0 of 2 pupils entered\./)).toBeVisible();
 
     // The template is on the teacher's templates page.
     await teacher.goto(`/spaces/${classSlug}/competition/templates`);
@@ -357,7 +355,7 @@ test.describe('class competitions (CLASS-POINTS, S1-E8-15, 17 and 19)', () => {
     browser,
   }) => {
     const teacher = await openAs(browser, 'teacher', `/spaces/${classSlug}`);
-    await expect(teacher.getByText(/^2 of 2 pupils entered so far\./)).toBeVisible();
+    await expect(teacher.getByText(/^2 of 2 pupils entered\./)).toBeVisible();
     await teacher.getByRole('button', { name: 'End the competition now' }).click();
     await teacher.getByRole('button', { name: 'End it' }).click();
     await expect(teacher.getByText('The teacher is assessing the entries.')).toBeVisible();
@@ -457,7 +455,7 @@ test.describe('class competitions (CLASS-POINTS, S1-E8-15, 17 and 19)', () => {
     await expect(teacher.getByText('Results can’t change after this.')).toBeVisible();
     await teacher.getByRole('button', { name: 'Publish', exact: true }).click();
 
-    await expect(teacher.getByText('Results are confirmed and locked.')).toBeVisible();
+    await expect(teacher.getByText('Results confirmed and locked')).toBeVisible();
     const table = teacher.getByRole('table', { name: 'Results by entrant' });
     const winnerRow = table.getByRole('row').filter({ hasText: classmateName });
     await expect(winnerRow.getByRole('cell').nth(0)).toHaveText('Winner');
@@ -514,7 +512,7 @@ test.describe('class competitions (CLASS-POINTS, S1-E8-15, 17 and 19)', () => {
     ).toBeVisible();
     await expect(winner.getByRole('dialog', { name: 'You’re the winner' })).toHaveCount(0);
     await winner.goto('/notifications');
-    await expect(winner.getByText('you are the Winner of the class competition')).toBeVisible();
+    await expect(winner.getByText('you won the class competition')).toBeVisible();
     await winner.context().close();
   });
 

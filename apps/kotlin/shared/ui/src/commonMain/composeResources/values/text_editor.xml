@@ -229,7 +229,7 @@
     <string name="editor__embedDialog__linkLabel">Link</string>
     <string name="editor__embedDialog__linkHint__music">Lipește o melodie, un album sau un playlist de pe Spotify sau Apple Music. Merg și videoclipuri de pe YouTube, Vimeo și Loom.</string>
     <string name="editor__embedDialog__linkHint__video">Lipește un videoclip de pe YouTube, Vimeo sau Loom. Merg și Spotify și Apple Music.</string>
-    <string name="editor__embedDialog__privacyNote">Cititorii văd un card cu titlul. Nimic nu se încarcă până la play.</string>
+    <string name="editor__embedDialog__privacyNote">Cititorii văd un card cu titlul. Nimic nu se încarcă până nu apasă play.</string>
     <string name="editor__embedDialog__missingLink">Lipește un link.</string>
     <string name="editor__embedDialog__adding">Îl căutăm…</string>
     <string name="editor__embedDialog__add">Adaugă</string>

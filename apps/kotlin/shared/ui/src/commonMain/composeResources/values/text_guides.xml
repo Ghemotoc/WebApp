@@ -67,7 +67,7 @@
     <!-- %1 = count -->
     <plurals name="guides__guides__orderLine">
         <item quantity="one">%1$s ghid.</item>
-        <item quantity="few">%1$s ghiduri, în ordinea în care echipa îți sugerează să le citești.</item>
-        <item quantity="other">%1$s de ghiduri, în ordinea în care echipa îți sugerează să le citești.</item>
+        <item quantity="few">%1$s ghiduri, în ordinea sugerată de citit.</item>
+        <item quantity="other">%1$s de ghiduri, în ordinea sugerată de citit.</item>
     </plurals>
 </resources>

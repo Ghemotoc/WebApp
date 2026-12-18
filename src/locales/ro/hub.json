@@ -19,7 +19,7 @@
       "howToEnter": "Te înscrii din setările poveștii, la Concursuri.",
       "open": "Vezi concursul",
       "openLabel": "Vezi concursul: {{name}}",
-      "none": "Niciun concurs deschis pentru înscrieri. Cele noi apar aici.",
+      "none": "Niciun concurs deschis. Cele noi apar aici.",
       "loadFailed": "Nu am putut încărca concursurile. Încearcă din nou.",
       "heading": "Deschise acum pentru înscrieri",
       "enter": "Intră în concurs",
@@ -210,7 +210,7 @@
       "eyebrow": "Sesiuni live",
       "remind": "Amintește-mi",
       "remindLabel": "Amintește-mi: {{title}}",
-      "reminderSet": "Memento setat pentru ora dinaintea începerii.",
+      "reminderSet": "Memento setat cu o oră înainte.",
       "open": "Deschide sesiunea",
       "openLabel": "Deschide sesiunea: {{title}} (se deschide într-o filă nouă)",
       "timeNote": "Orele sunt cele de pe ceasul acestui dispozitiv.",
@@ -224,7 +224,7 @@
         "16_plus": "16+",
         "18_plus": "18+"
       },
-      "remindFailed": "Nu am putut schimba mementoul; poate sesiunea a început. Încearcă din nou.",
+      "remindFailed": "Nu am putut schimba mementoul. Poate sesiunea a început.",
       "loadFailed": "Nu am putut încărca sesiunile live. Încearcă din nou.",
       "kind": "Sesiune",
       "liveTitle": "În direct: {{title}}",
@@ -360,14 +360,14 @@
     "contestsPage": {
       "documentTitle": "Concursuri și rezultate · {{productName}}",
       "backToHub": "Înapoi la Spațiul scriitorilor",
-      "intro": "Concursuri deschise, concursuri din clase și rezultate. Fiecare pagină de concurs are regulile și clasamentul complet.",
+      "intro": "Concursuri deschise, concursuri din clase și rezultate, fiecare cu regulile și clasamentul complet.",
       "signedOut": "Intră în cont să vezi concursurile deschise.",
       "openHeading": "Deschise pentru înscrieri",
       "classesHeading": "În clase",
       "resultsHeading": "Rezultate",
       "resultsOn": "Rezultate pe {{day}}",
       "winner": "Premiul I: {{name}}",
-      "resultsEmpty": "Încă niciun rezultat. Apar aici după ce juriul le publică.",
+      "resultsEmpty": "Încă niciun rezultat. Apar aici după publicare.",
       "resultsLoadFailed": "Nu am putut încărca rezultatele. Încearcă din nou."
     },
     "readingGoal": {
@@ -531,7 +531,7 @@
     "guides": {
       "heading": "Ghiduri pas cu pas",
       "intro": "Ajutor pas cu pas pentru folosirea {{productName}}.",
-      "none": "Ghidurile sunt pe drum. Până atunci, Centrul de ajutor are răspunsuri.",
+      "none": "Ghidurile vin curând. Până atunci, Centrul de ajutor are răspunsuri.",
       "loadFailed": "Nu am putut încărca ghidurile. Încearcă din nou."
     },
     "more": {

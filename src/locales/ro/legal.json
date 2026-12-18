@@ -1,7 +1,7 @@
 {
   "sideHeading": "Informații legale",
   "sideMeta": "Regulile, pe înțelesul tuturor",
-  "lead": "Fiecare parte începe cu o versiune scurtă pe care o poate urmări oricine. Dacă vreodată cele două par să nu se potrivească, întreabă-ne.",
+  "lead": "Fiecare parte începe cu o versiune scurtă. Dacă cele două par să nu se potrivească, întreabă-ne.",
   "documentsNavLabel": "Documente legale",
   "documents": {
     "terms": {
@@ -31,7 +31,7 @@
     "updated": "Actualizat la {{date}}",
     "bothLanguages": "În română și engleză"
   },
-  "fallbackLanguage": "Acest text nu este încă disponibil în limba ta, așa că îl arătăm în engleză.",
+  "fallbackLanguage": "Încă netradus, așa că apare în engleză.",
   "summaryHeading": "Pe scurt",
   "shortVersion": "Pe scurt",
   "fullText": "Text complet",
@@ -50,14 +50,14 @@
     "titleOne": "Am actualizat {{document}}",
     "titleMany": "Am actualizat regulile",
     "change": "Versiunea {{version}} pentru {{document}}: {{summary}}",
-    "body": "Citește noua versiune și accept-o înainte să publici din nou. Între timp poți citi în continuare.",
+    "body": "Citește și acceptă noua versiune înainte să publici din nou. Între timp poți citi.",
     "read": "Citește ce s-a schimbat",
     "accept": "Accept și continui",
     "accepting": "Se salvează…",
     "failed": "Nu a mers. Încearcă din nou."
   },
   "contactUs": {
-    "text": "Ai o întrebare sau o problemă cu contul tău?",
+    "text": "O întrebare sau o problemă cu contul?",
     "link": "Scrie-ne"
   },
   "reportForm": {
@@ -72,7 +72,7 @@
     "blockedBelow": "Sub {{age}} ani, înscrierea nu e posibilă acolo, nici cu acordul unui părinte sau tutore.",
     "toVerify": "Un avocat verifică încă această regulă.",
     "agesHeading": "Vârste pe țări",
-    "agesIntro": "Vârsta de la care te poți înscrie și vârsta sub care trebuie să fie de acord un părinte sau tutore, oriunde ai locui. O regiune cu lege proprie are rândul ei. Orice țară care nu e pe listă urmează regula cea mai strictă.",
+    "agesIntro": "Vârsta de înscriere și vârsta sub care un părinte sau tutore își dă întâi acordul, pe țări. O regiune cu lege proprie are rândul ei. Țările nelistate urmează regula cea mai strictă.",
     "defaultName": "Orice altă țară",
     "never": "Niciodată",
     "columns": {

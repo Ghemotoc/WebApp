@@ -70,7 +70,7 @@
     <string name="privacy__keep__fullList">Full list in the Privacy notice</string>
     <string name="privacy__keep__loadFailed">Couldn’t load this list. Try again in a minute.</string>
     <string name="privacy__suggest__label">Suggest me and my stories to others</string>
-    <string name="privacy__suggest__hint">Appear in Writers to follow and New and rising writers. Off removes you at once. On for adults, off under 18.</string>
+    <string name="privacy__suggest__hint">Appear in Writers to follow and New and rising writers. Turning it off removes you at once. On for adults, off under 18.</string>
     <string name="privacy__suggest__askParent">Under 16: a parent or guardian must also say yes. We’ll email them one question.</string>
     <string name="privacy__suggest__askButton">Ask a parent</string>
     <string name="privacy__suggest__waiting">Waiting for the parent’s yes.</string>
@@ -90,14 +90,14 @@
     <string name="privacy__readerLevel__hidden">Hidden</string>
     <string name="privacy__readerLevel__shown">Show it on the profile</string>
     <string name="privacy__personalDetails__label">Ask before I share contact details</string>
-    <string name="privacy__personalDetails__hint">Before a comment, post, message or bio goes out, this browser looks for a phone number, email, street address or school name, and asks first. Nothing is saved or sent.</string>
+    <string name="privacy__personalDetails__hint">Before a comment, post, message or bio goes out, this browser checks for a phone number, email, street address or school name, and asks first. Nothing is saved or sent.</string>
     <string name="privacy__personalDetails__hintUnder18">On for everyone under 18. Before anything goes out, this browser looks for contact details and asks first. Nothing is saved or sent.</string>
     <string name="privacy__personalDetails__question">Looks like contact details. Post anyway?</string>
     <string name="privacy__personalDetails__explain">A phone number, email, street address or school name helps people find you. Only you see this.</string>
     <string name="privacy__personalDetails__change">Change it</string>
     <string name="privacy__personalDetails__postAnyway">Post anyway</string>
     <string name="privacy__readingSuggestions__label">Suggestions from reading</string>
-    <string name="privacy__readingSuggestions__hint">Finished stories feed “Stories like this” as nameless totals; Read shows “Because you read”. Off under 18.</string>
+    <string name="privacy__readingSuggestions__hint">Finished stories feed “Stories like this” as nameless totals, and Read shows “Because you read”. Off under 18.</string>
     <string name="privacy__writingNow__label">Show me in Writing right now</string>
     <string name="privacy__writingNow__hint">While writing, the avatar and name can show on the home page. From 18, with a public profile. The words never show.</string>
     <string name="privacy__storiesInSearch__label">Show my stories in search engines</string>

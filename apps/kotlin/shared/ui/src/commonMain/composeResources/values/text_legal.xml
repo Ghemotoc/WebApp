@@ -3,7 +3,7 @@
 <resources>
     <string name="legal__sideHeading">Informații legale</string>
     <string name="legal__sideMeta">Regulile, pe înțelesul tuturor</string>
-    <string name="legal__lead">Fiecare parte începe cu o versiune scurtă pe care o poate urmări oricine. Dacă vreodată cele două par să nu se potrivească, întreabă-ne.</string>
+    <string name="legal__lead">Fiecare parte începe cu o versiune scurtă. Dacă cele două par să nu se potrivească, întreabă-ne.</string>
     <string name="legal__documentsNavLabel">Documente legale</string>
     <string name="legal__documents__terms__tab">Termeni</string>
     <string name="legal__documents__terms__name">Termenii</string>
@@ -21,7 +21,7 @@
     <!-- %1 = date -->
     <string name="legal__status__updated">Actualizat la %1$s</string>
     <string name="legal__status__bothLanguages">În română și engleză</string>
-    <string name="legal__fallbackLanguage">Acest text nu este încă disponibil în limba ta, așa că îl arătăm în engleză.</string>
+    <string name="legal__fallbackLanguage">Încă netradus, așa că apare în engleză.</string>
     <string name="legal__summaryHeading">Pe scurt</string>
     <string name="legal__shortVersion">Pe scurt</string>
     <string name="legal__fullText">Text complet</string>
@@ -37,12 +37,12 @@
     <string name="legal__update__titleMany">Am actualizat regulile</string>
     <!-- %1 = version, %2 = document, %3 = summary -->
     <string name="legal__update__change">Versiunea %1$s pentru %2$s: %3$s</string>
-    <string name="legal__update__body">Citește noua versiune și accept-o înainte să publici din nou. Între timp poți citi în continuare.</string>
+    <string name="legal__update__body">Citește și acceptă noua versiune înainte să publici din nou. Între timp poți citi.</string>
     <string name="legal__update__read">Citește ce s-a schimbat</string>
     <string name="legal__update__accept">Accept și continui</string>
     <string name="legal__update__accepting">Se salvează…</string>
     <string name="legal__update__failed">Nu a mers. Încearcă din nou.</string>
-    <string name="legal__contactUs__text">Ai o întrebare sau o problemă cu contul tău?</string>
+    <string name="legal__contactUs__text">O întrebare sau o problemă cu contul?</string>
     <string name="legal__contactUs__link">Scrie-ne</string>
     <string name="legal__reportForm__orderLink">Autorități: trimiteți un ordin de eliminare</string>
     <!-- %1 = place -->
@@ -57,7 +57,7 @@
     <string name="legal__country__blockedBelow">Sub %1$s ani, înscrierea nu e posibilă acolo, nici cu acordul unui părinte sau tutore.</string>
     <string name="legal__country__toVerify">Un avocat verifică încă această regulă.</string>
     <string name="legal__country__agesHeading">Vârste pe țări</string>
-    <string name="legal__country__agesIntro">Vârsta de la care te poți înscrie și vârsta sub care trebuie să fie de acord un părinte sau tutore, oriunde ai locui. O regiune cu lege proprie are rândul ei. Orice țară care nu e pe listă urmează regula cea mai strictă.</string>
+    <string name="legal__country__agesIntro">Vârsta de înscriere și vârsta sub care un părinte sau tutore își dă întâi acordul, pe țări. O regiune cu lege proprie are rândul ei. Țările nelistate urmează regula cea mai strictă.</string>
     <string name="legal__country__defaultName">Orice altă țară</string>
     <string name="legal__country__never">Niciodată</string>
     <string name="legal__country__columns__place">Țara sau regiunea</string>

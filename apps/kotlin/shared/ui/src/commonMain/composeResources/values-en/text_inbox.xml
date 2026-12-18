@@ -5,10 +5,10 @@
     <string name="inbox__documentTitle">Inbox</string>
     <string name="inbox__signedOut">Log in to see the Inbox.</string>
     <string name="inbox__logIn">Log in</string>
-    <string name="inbox__loadFailed">The Inbox couldn't load. Try again in a moment.</string>
+    <string name="inbox__loadFailed">Couldn’t load the Inbox. Try again.</string>
     <string name="inbox__listLabel">Inbox list</string>
     <string name="inbox__markAllRead">Mark everything as read</string>
-    <string name="inbox__markFailed">The notes couldn't be marked as read. Try again.</string>
+    <string name="inbox__markFailed">Couldn’t mark as read. Try again.</string>
     <string name="inbox__showOlder">Show older notes</string>
     <string name="inbox__filters__label">Show</string>
     <string name="inbox__filters__everything">Everything</string>
@@ -44,8 +44,8 @@
     <string name="inbox__request__inMessages">%1$s is in Messages now</string>
     <!-- %1 = name -->
     <string name="inbox__request__declined">Declined. %1$s isn't told.</string>
-    <string name="inbox__request__failed">That didn't work. Try again in a moment.</string>
-    <string name="inbox__panel__pick">Pick a message or a note to read it here.</string>
+    <string name="inbox__request__failed">That didn’t work. Try again.</string>
+    <string name="inbox__panel__pick">Pick a message or note to read it here.</string>
     <string name="inbox__panel__back">Back to the Inbox</string>
     <string name="inbox__panel__profile">Profile</string>
     <!-- %1 = name -->
@@ -59,11 +59,11 @@
     <string name="inbox__note__openNote">Open in the chapter</string>
     <!-- %1 = name -->
     <string name="inbox__note__replyLabel">Reply to %1$s</string>
-    <string name="inbox__note__replyHint">The reply goes into the chapter's notes, not into Messages.</string>
+    <string name="inbox__note__replyHint">Replies go to the chapter’s notes, not Messages.</string>
     <string name="inbox__note__reply">Reply</string>
     <string name="inbox__note__missing">Write a reply first.</string>
     <string name="inbox__note__sent">Reply posted in the chapter's notes.</string>
-    <string name="inbox__note__failed">The reply couldn't be posted. Try again in a moment.</string>
+    <string name="inbox__note__failed">Couldn’t post the reply. Try again.</string>
     <string name="inbox__decision__titles__comment">Decision about a comment</string>
     <string name="inbox__decision__titles__story">Decision about a story</string>
     <string name="inbox__decision__titles__chapter">Decision about a chapter</string>
@@ -82,7 +82,7 @@
     <!-- %1 = date -->
     <string name="inbox__decision__byPerson">A person on the team, %1$s</string>
     <string name="inbox__decision__wrong">Think it's wrong?</string>
-    <string name="inbox__decision__howToAsk">Ask within 6 months. A different moderator looks again.</string>
+    <string name="inbox__decision__howToAsk">Ask within 6 months. Another moderator looks again.</string>
     <string name="inbox__decision__ask">Ask for another look</string>
     <string name="inbox__decision__history">Reports and decisions</string>
     <string name="inbox__decision__notFound">The details of this decision are in</string>
@@ -91,9 +91,9 @@
     <string name="inbox__newChat__title">New chat</string>
     <string name="inbox__newChat__close">Close</string>
     <string name="inbox__newChat__to">To</string>
-    <string name="inbox__newChat__toHint">People you follow who can get a message from you. Type to narrow the list.</string>
+    <string name="inbox__newChat__toHint">People you follow who can get a message. Type to filter.</string>
     <string name="inbox__newChat__peopleFound">People found</string>
-    <string name="inbox__newChat__nobodyFound">Nobody with that name among the people you follow.</string>
+    <string name="inbox__newChat__nobodyFound">Nobody by that name among people you follow.</string>
     <string name="inbox__newChat__pickSomeone">Pick who the message is for.</string>
     <string name="inbox__newChat__writeSomething">Write a message first.</string>
     <string name="inbox__newChat__cancel">Cancel</string>
@@ -103,7 +103,7 @@
     <string name="inbox__settings__messages">Messages</string>
     <string name="inbox__settings__emails">Emails</string>
     <string name="inbox__settings__emailsTipLabel">About emails that always go out</string>
-    <string name="inbox__settings__emailsTip">Decisions about posts, and account, safety and legal emails, always go out. No marketing emails under 18.</string>
+    <string name="inbox__settings__emailsTip">Post decisions and account, safety and legal emails always go out. No marketing emails under 18.</string>
     <string name="inbox__settings__newMessages">New messages</string>
     <string name="inbox__settings__byEmail">By email</string>
     <string name="inbox__settings__off">Off</string>
@@ -111,6 +111,6 @@
     <string name="inbox__settings__emailFor">Email for %1$s</string>
     <string name="inbox__settings__everyOther">Quiet hours and every other email:</string>
     <string name="inbox__settings__notificationsLink">Settings › Notifications</string>
-    <string name="inbox__settings__loadFailed">The settings couldn't load. Try again in a moment.</string>
+    <string name="inbox__settings__loadFailed">Couldn’t load settings. Try again.</string>
     <string name="inbox__settings__saveFailed">That couldn't be saved. Try again.</string>
 </resources>

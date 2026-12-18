@@ -201,7 +201,7 @@
     <string name="editor__picture__note__checking">Readers see it once the check passes. Location data removed.</string>
     <string name="editor__picture__note__waiting_for_person">Flagged by the check, so a moderator decides. Until then readers see “Picture being checked”.</string>
     <string name="editor__picture__note__visible">Passed the check. Location data removed.</string>
-    <string name="editor__picture__note__removed">Readers see “[Removed by the moderation team]” instead. Remove it from the chapter if you like.</string>
+    <string name="editor__picture__note__removed">Readers see “[Removed by the moderation team]” instead. Take it out of the chapter if you like.</string>
     <string name="editor__embed__label">Music or video card</string>
     <string name="editor__embed__loading">Loading the card…</string>
     <string name="editor__embed__removed">Removed by the moderation team</string>
@@ -229,7 +229,7 @@
     <string name="editor__embedDialog__linkLabel">Link</string>
     <string name="editor__embedDialog__linkHint__music">Paste a Spotify or Apple Music song, album or playlist. YouTube, Vimeo and Loom videos work too.</string>
     <string name="editor__embedDialog__linkHint__video">Paste a YouTube, Vimeo or Loom video. Spotify and Apple Music work too.</string>
-    <string name="editor__embedDialog__privacyNote">Readers see a card with the title. Nothing loads until play is pressed.</string>
+    <string name="editor__embedDialog__privacyNote">Readers see a card with the title. Nothing loads until they press play.</string>
     <string name="editor__embedDialog__missingLink">Paste a link.</string>
     <string name="editor__embedDialog__adding">Finding it…</string>
     <string name="editor__embedDialog__add">Add</string>

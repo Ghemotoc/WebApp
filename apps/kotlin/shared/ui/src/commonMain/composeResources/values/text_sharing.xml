@@ -55,7 +55,7 @@
     <string name="sharing__quote__own">Imagine proprie</string>
     <string name="sharing__quote__ownUpload">Încarcă o imagine</string>
     <string name="sharing__quote__ownChange">Schimbă imaginea</string>
-    <string name="sharing__quote__ownHint">JPEG, PNG sau WebP, cel mult 5 MB, pe care ai dreptul s-o folosești. E verificată întâi. Doar tu o vezi aici.</string>
+    <string name="sharing__quote__ownHint">JPEG, PNG sau WebP de cel mult 5 MB, pe care ai dreptul s-o folosești. E verificată întâi. Doar tu o vezi aici.</string>
     <string name="sharing__quote__picturesBlurred">Imaginile sunt estompate ca textul să rămână lizibil.</string>
     <string name="sharing__quote__ownChecking">Verificăm imaginea. O folosești după verificare.</string>
     <string name="sharing__quote__ownWaiting">Un moderator verifică imaginea. O folosești după aprobare.</string>
@@ -73,7 +73,7 @@
     <string name="sharing__quote__colours__sage">Salvie</string>
     <string name="sharing__quote__colours__paper">Hârtie</string>
     <string name="sharing__quote__altLabel">Text alternativ pentru imagine</string>
-    <string name="sharing__quote__altHint">Descriere gata făcută pentru cititoarele de ecran. Lipește-o ca descriere a imaginii când postezi.</string>
+    <string name="sharing__quote__altHint">O descriere gata făcută pentru cititoarele de ecran. Lipește-o ca descriere a imaginii când postezi.</string>
     <!-- %1 = story, %2 = writer, %3 = passage -->
     <string name="sharing__quote__altText">Card cu un citat din %1$s de %2$s: „%3$s”</string>
     <!-- %1 = writer -->
@@ -92,7 +92,7 @@
     <string name="sharing__quote__failed">Nu am putut face cardul. Încearcă din nou.</string>
     <string name="sharing__quote__close">Închide</string>
     <string name="sharing__limit__title">Un singur card cu citat pe capitol</string>
-    <string name="sharing__limit__body">Un card cu citat pe capitol, ca un capitol să nu fie distribuit bucată cu bucată. Linkul merge în continuare.</string>
+    <string name="sharing__limit__body">Un card cu citat pe capitol, ca nimeni să nu distribuie un capitol bucată cu bucată. Linkul merge în continuare.</string>
     <string name="sharing__limit__close">Închide</string>
     <string name="sharing__limit__copyLink">Copiază linkul în schimb</string>
     <string name="sharing__limit__copied">Linkul a fost copiat.</string>
@@ -103,7 +103,7 @@
     <string name="sharing__picture__title">Card cu imagine</string>
     <string name="sharing__picture__description">Imaginea cu titlul poveștii, autorul și un link către acest loc.</string>
     <string name="sharing__picture__altLabel">Text alternativ pentru imagine</string>
-    <string name="sharing__picture__altHint">Descriere gata făcută pentru cititoarele de ecran. Lipește-o ca descriere a imaginii când postezi.</string>
+    <string name="sharing__picture__altHint">O descriere gata făcută pentru cititoarele de ecran. Lipește-o ca descriere a imaginii când postezi.</string>
     <!-- %1 = story, %2 = writer, %3 = alt -->
     <string name="sharing__picture__altText">O imagine din %1$s de %2$s: %3$s</string>
     <string name="sharing__picture__linkLabel">Link:</string>

@@ -34,7 +34,7 @@ const joinBoard: JoinBubbleBoard = {
 
 /** What the column takes. */
 export interface JoinHeroWithBubblesProps {
-  /** The title's lines, each on a line of its own ("Read more.", "Write more.", "Talk about it."). */
+  /** The title's lines, each on a line of its own ("Say hi.", "Stay up.", "Read on."). */
   titleLines: readonly string[];
   /** The line under the title. */
   lead: string;

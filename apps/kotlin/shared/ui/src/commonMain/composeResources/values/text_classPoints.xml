@@ -6,7 +6,7 @@
     <string name="classPoints__card__openTable">Deschide punctele clasei</string>
     <string name="classPoints__card__loadFailed">Nu am putut încărca punctele clasei. Încearcă din nou.</string>
     <!-- %1 = cap -->
-    <string name="classPoints__card__intro">Dă între 1 și %1$s puncte la finalul capitolului unui coleg care ți-a plăcut. Autorul vede punctele și nota, niciodată cine le-a dat.</string>
+    <string name="classPoints__card__intro">Dă 1–%1$s puncte la finalul capitolului unui coleg care ți-a plăcut. Autorul vede punctele și nota, niciodată cine le-a dat.</string>
     <string name="classPoints__card__meterLabel">Puncte date săptămâna aceasta</string>
     <!-- %1 = day -->
     <string name="classPoints__card__resetsShort">puncte noi %1$s</string>
@@ -16,7 +16,7 @@
     <string name="classPoints__card__move">Mută</string>
     <!-- %1 = title -->
     <string name="classPoints__card__moveLabel">Mută punctele date poveștii %1$s</string>
-    <string name="classPoints__card__moveNote">Punctele nedate nu se reportează. Punctele date pot fi mutate până duminică la 23:59.</string>
+    <string name="classPoints__card__moveNote">Punctele nedate nu se reportează. Mută punctele date până duminică la 23:59.</string>
     <!-- %1 = count -->
     <plurals name="classPoints__card__pupilTitle">
         <item quantity="one">%1$s punct de dat săptămâna aceasta</item>
@@ -43,23 +43,23 @@
     </plurals>
     <string name="classPoints__settings__title">Puncte de la colegi și de la profesor</string>
     <!-- %1 = budget, %2 = cap -->
-    <string name="classPoints__settings__intro">Fiecare elev primește %1$s puncte pe săptămână ca să le dea capitolelor colegilor, cel mult %2$s unui capitol. Și profesorul dă puncte. Totalurile rămân la profesor și nimeni nu vede un clasament.</string>
+    <string name="classPoints__settings__intro">Fiecare elev primește %1$s puncte pe săptămână pentru capitolele colegilor, cel mult %2$s pe capitol. Și profesorul dă puncte. Doar profesorul vede totalurile; nimeni nu vede clasament.</string>
     <string name="classPoints__settings__isOn">Punctele în clasă sunt pornite.</string>
     <string name="classPoints__settings__isOff">Punctele în clasă sunt oprite.</string>
     <string name="classPoints__settings__turnOn">Pornește punctele în clasă</string>
     <string name="classPoints__settings__turnOff">Oprește punctele în clasă</string>
     <string name="classPoints__settings__saved">Salvat.</string>
-    <string name="classPoints__settings__archived">Clasa este arhivată, așa că punctele rămân cum sunt.</string>
+    <string name="classPoints__settings__archived">Clasă arhivată: punctele rămân neschimbate.</string>
     <string name="classPoints__chapter__give__label">Puncte</string>
     <string name="classPoints__chapter__give__none">Niciunul</string>
     <string name="classPoints__chapter__give__noteLabel">Ce ți-a plăcut (opțional)</string>
     <!-- %1 = max, %2 = used -->
-    <string name="classPoints__chapter__give__noteHint">Un rând, cel mult %1$s de caractere. Autorul îl poate raporta, ca pe un comentariu. Ai folosit %2$s din %1$s.</string>
+    <string name="classPoints__chapter__give__noteHint">Un rând, cel mult %1$s de caractere. Autorul îl poate raporta, ca pe un comentariu. %2$s din %1$s.</string>
     <string name="classPoints__chapter__give__takenBack">Puncte luate înapoi.</string>
-    <string name="classPoints__chapter__give__notOffered">Capitolul acesta nu poate primi puncte acum.</string>
-    <string name="classPoints__chapter__give__locked">Clasa este blocată, așa că punctele rămân cum sunt.</string>
+    <string name="classPoints__chapter__give__notOffered">Capitolul nu poate primi puncte acum.</string>
+    <string name="classPoints__chapter__give__locked">Clasă blocată: punctele rămân neschimbate.</string>
     <string name="classPoints__chapter__give__title">Dă puncte de clasă</string>
-    <string name="classPoints__chapter__give__intro">Autorul vede punctele și nota, dar niciodată cine le-a dat. Colegii nu văd niciodată punctele unui capitol.</string>
+    <string name="classPoints__chapter__give__intro">Autorul vede punctele și nota, niciodată cine le-a dat. Colegii nu văd punctele unui capitol.</string>
     <string name="classPoints__chapter__give__pickFirst">Alege câte puncte dai.</string>
     <!-- %1 = date -->
     <string name="classPoints__chapter__give__until">punctele se pot muta până %1$s</string>
@@ -73,9 +73,9 @@
     </plurals>
     <!-- %1 = count -->
     <plurals name="classPoints__chapter__give__saved">
-        <item quantity="one">Salvat. Capitolul are %1$s punct de la contul acesta săptămâna aceasta.</item>
-        <item quantity="few">Salvat. Capitolul are %1$s puncte de la contul acesta săptămâna aceasta.</item>
-        <item quantity="other">Salvat. Capitolul are %1$s de puncte de la contul acesta săptămâna aceasta.</item>
+        <item quantity="one">Salvat. %1$s punct de la acest cont săptămâna aceasta.</item>
+        <item quantity="few">Salvat. %1$s puncte de la acest cont săptămâna aceasta.</item>
+        <item quantity="other">Salvat. %1$s de puncte de la acest cont săptămâna aceasta.</item>
     </plurals>
     <!-- %1 = left, %2 = count -->
     <plurals name="classPoints__chapter__give__leftBig">
@@ -105,18 +105,18 @@
     <!-- %1 = max -->
     <string name="classPoints__chapter__received__outOf">din %1$s</string>
     <string name="classPoints__chapter__received__noneYet">Încă niciunul</string>
-    <string name="classPoints__chapter__received__footnote">Notele de la colegi vin fără nume. Colegii nu văd niciodată punctele sau notele de pe capitole și doar profesorul vede totalurile.</string>
+    <string name="classPoints__chapter__received__footnote">Notele colegilor vin fără nume. Colegii nu văd punctele sau notele; doar profesorul vede totalurile.</string>
     <!-- %1 = points, %2 = max -->
     <string name="classPoints__chapter__received__teacherSquares">%1$s din %2$s puncte de la profesor</string>
     <!-- %1 = points -->
     <string name="classPoints__chapter__teacher__shown">Puncte de la profesor: %1$s</string>
     <string name="classPoints__chapter__teacher__noteHeading">Notița profesorului</string>
-    <string name="classPoints__chapter__teacher__noteAudience">Doar elevul, profesorul și echipa de moderare citesc notița aceasta.</string>
+    <string name="classPoints__chapter__teacher__noteAudience">Doar elevul, profesorul și moderatorii citesc notița.</string>
     <string name="classPoints__chapter__teacher__reportNote">notița profesorului</string>
     <!-- %1 = max -->
     <string name="classPoints__chapter__teacher__pointsLabel">Puncte de la profesor (0 până la %1$s)</string>
     <string name="classPoints__chapter__teacher__noteLabel">Notiță privată (opțional)</string>
-    <string name="classPoints__chapter__teacher__noteHint">Doar autorul, tu și echipa de moderare o citiți, ca pe o observație la o lucrare de școală. Fără răspunsuri. Colegii nu o văd niciodată.</string>
+    <string name="classPoints__chapter__teacher__noteHint">Doar autorul, tu și moderatorii o citiți, ca pe o observație la o lucrare. Fără răspunsuri; colegii nu o văd.</string>
     <string name="classPoints__chapter__teacher__save">Salvează punctele profesorului</string>
     <string name="classPoints__chapter__teacher__remove">Șterge punctele profesorului</string>
     <string name="classPoints__chapter__teacher__saved">Punctele profesorului au fost salvate.</string>
@@ -129,9 +129,9 @@
     <!-- %1 = max -->
     <string name="classPoints__chapter__teacher__outOf">din %1$s</string>
     <!-- %1 = points -->
-    <string name="classPoints__chapter__teacher__writerSees">Autorul vede Puncte de la profesor: %1$s și notița. Poți schimba amândouă până se publică concursul în care e înscris capitolul.</string>
+    <string name="classPoints__chapter__teacher__writerSees">Autorul vede Puncte de la profesor: %1$s și notița. Le poți schimba până se publică concursul capitolului.</string>
     <string name="classPoints__chapter__teacher__saveBoth">Salvează punctele și notița</string>
-    <string name="classPoints__chapter__teacher__lockedLine">Aceste puncte de la profesor sunt blocate: un concurs la care s-a înscris autorul a fost publicat, ca toți să fie judecați la fel.</string>
+    <string name="classPoints__chapter__teacher__lockedLine">Punctele de la profesor sunt blocate: concursul autorului e publicat, ca toți să fie judecați la fel.</string>
     <string name="classPoints__chapter__teacher__onChapterTitle">Puncte în clasă la acest capitol</string>
     <!-- %1 = count -->
     <plurals name="classPoints__chapter__teacher__onChapterPoints">
@@ -141,27 +141,27 @@
     </plurals>
     <!-- %1 = count -->
     <plurals name="classPoints__chapter__teacher__onChapterNotes">
-        <item quantity="one">%1$s notă. Cine le-a dat rămâne privat; doar echipa de moderare poate verifica.</item>
-        <item quantity="few">%1$s note. Cine le-a dat rămâne privat; doar echipa de moderare poate verifica.</item>
-        <item quantity="other">%1$s de note. Cine le-a dat rămâne privat; doar echipa de moderare poate verifica.</item>
+        <item quantity="one">%1$s notă. Cine a dat-o rămâne privat; doar moderatorii pot verifica.</item>
+        <item quantity="few">%1$s note. Cine le-a dat rămâne privat; doar moderatorii pot verifica.</item>
+        <item quantity="other">%1$s de note. Cine le-a dat rămâne privat; doar moderatorii pot verifica.</item>
     </plurals>
     <!-- %1 = text -->
     <string name="classPoints__chapter__quoted">„%1$s”</string>
     <!-- %1 = budget, %2 = cap -->
-    <string name="classPoints__chapter__how__line">Cum funcționează punctele de clasă: fiecare elev din clasă primește %1$s puncte pe săptămână și poate da cel mult %2$s unui capitol. Punctele sunt un mulțumesc discret: elevii nu văd totaluri, liste sau clasamente.</string>
+    <string name="classPoints__chapter__how__line">Punctele de clasă: %1$s pe săptămână fiecare, cel mult %2$s pe capitol. Un mulțumesc discret: elevii nu văd totaluri, liste sau clasamente.</string>
     <string name="classPoints__chapter__about__title">Despre aceste puncte</string>
-    <string name="classPoints__chapter__about__body">Punctele și nota profesorului sunt ca notele pe o lucrare la școală: doar tu și profesorul le vedeți, plus echipa de moderare dacă una e raportată. Nu poți răspunde aici; pune întrebări în discuțiile clasei.</string>
+    <string name="classPoints__chapter__about__body">Punctele și notița profesorului sunt ca notele la o lucrare: doar tu și profesorul le vedeți, plus moderatorii dacă sunt raportate. Fără răspunsuri aici; întreabă în discuțiile clasei.</string>
     <string name="classPoints__chapter__about__openThreads">Deschide discuțiile</string>
     <string name="classPoints__failures__not_offered">Aici nu se pot da puncte.</string>
     <string name="classPoints__failures__not_opened">Deschide mai întâi capitolul.</string>
-    <string name="classPoints__failures__cap">Sunt mai multe puncte decât poate primi un capitol într-o săptămână.</string>
+    <string name="classPoints__failures__cap">Mai mult decât poate primi un capitol într-o săptămână.</string>
     <string name="classPoints__failures__budget">Nu mai sunt destule puncte săptămâna aceasta.</string>
     <string name="classPoints__failures__range">Scrie un număr întreg din intervalul arătat.</string>
     <string name="classPoints__failures__not_teacher">Doar profesorul clasei dă puncte de la profesor.</string>
     <string name="classPoints__failures__note_off">Notițele profesorului sunt oprite deocamdată. Salvează punctele fără notiță.</string>
     <string name="classPoints__failures__note_too_long">Notița este prea lungă.</string>
     <string name="classPoints__failures__note_html">Notițele sunt text simplu, fără HTML.</string>
-    <string name="classPoints__failures__note_link">Notițele nu conțin linkuri sau adrese de email.</string>
+    <string name="classPoints__failures__note_link">Fără linkuri sau adrese de email în notițe.</string>
     <string name="classPoints__failures__signed_out">Intră mai întâi în cont.</string>
     <string name="classPoints__failures__not_class">Doar o clasă are puncte în clasă.</string>
     <string name="classPoints__failures__archived">Clasa este arhivată.</string>
@@ -174,9 +174,9 @@
     <!-- %1 = name -->
     <string name="classPoints__table__documentTitle">Puncte în clasă · %1$s</string>
     <string name="classPoints__table__title">Puncte în clasă</string>
-    <string name="classPoints__table__intro">Punctele fiecărui elev de la colegi și de la profesor, alăturate. Nu există clasament și nimeni de aici nu vede cine a dat puncte.</string>
-    <string name="classPoints__table__teacherOnly">Doar profesorul clasei vede pagina aceasta.</string>
-    <string name="classPoints__table__off">Punctele în clasă sunt oprite pentru clasa aceasta. Pornește-le din setările clasei.</string>
+    <string name="classPoints__table__intro">Punctele fiecărui elev de la colegi și de la profesor, alăturate. Fără clasament; nimeni nu vede aici cine a dat puncte.</string>
+    <string name="classPoints__table__teacherOnly">Doar profesorul clasei vede pagina.</string>
+    <string name="classPoints__table__off">Punctele de clasă sunt oprite. Pornește-le din setările clasei.</string>
     <string name="classPoints__table__openSettings">Deschide setările clasei</string>
     <string name="classPoints__table__empty">Încă niciun elev în clasa aceasta.</string>
     <string name="classPoints__table__caption">Puncte pe elev</string>
@@ -200,10 +200,10 @@
     <string name="classPoints__table__reportFor">Raportează punctele ca suspecte: %1$s</string>
     <string name="classPoints__table__reported">Raportat echipei de moderare</string>
     <string name="classPoints__table__reportWhyLabel">Ce pare în neregulă (opțional)</string>
-    <string name="classPoints__table__reportWhyHint">Echipa de moderare citește. Profesorul nu află niciodată cine a dat puncte.</string>
+    <string name="classPoints__table__reportWhyHint">Moderatorii o citesc. Profesorul nu află niciodată cine a dat puncte.</string>
     <string name="classPoints__table__reportSend">Trimite raportul</string>
     <string name="classPoints__table__reportCancel">Renunță</string>
-    <string name="classPoints__table__reportSent">Trimis. Echipa de moderare se uită la punctele acestea.</string>
+    <string name="classPoints__table__reportSent">Trimis. Moderatorii vor verifica punctele.</string>
     <string name="classPoints__table__loadFailed">Nu am putut încărca tabelul. Încearcă din nou.</string>
     <!-- %1 = count -->
     <plurals name="classPoints__table__chapterClass">
@@ -235,7 +235,7 @@
         <item quantity="few">%1$s, în verificare</item>
         <item quantity="other">%1$s, în verificare</item>
     </plurals>
-    <string name="classPoints__pupils__intro">Punctele de la profesor și punctele de clasă, una lângă alta. Cine a dat puncte de clasă rămâne privat, chiar și față de profesor.</string>
+    <string name="classPoints__pupils__intro">Punctele de la profesor și cele de clasă, alăturate. Cine a dat puncte de clasă rămâne privat, chiar și față de profesor.</string>
     <string name="classPoints__pupils__sortLabel">Sortează</string>
     <string name="classPoints__pupils__sort__name">Pseudonim, de la A la Z</string>
     <string name="classPoints__pupils__sort__teacher">Puncte de la profesor</string>
@@ -250,22 +250,22 @@
     <!-- %1 = name -->
     <string name="classPoints__pupils__reportButtonFor">Raportează punctele: %1$s</string>
     <!-- %1 = shown, %2 = count -->
-    <string name="classPoints__pupils__shown__name">Sortat după pseudonim. Fără numere de loc: tabelul e un ghid, nu un clasament. Se văd %1$s din %2$s elevi.</string>
+    <string name="classPoints__pupils__shown__name">După pseudonim. Fără locuri: un ghid, nu un clasament. %1$s din %2$s elevi.</string>
     <!-- %1 = shown, %2 = count -->
-    <string name="classPoints__pupils__shown__teacher">Sortat după punctele de la profesor. Fără numere de loc: tabelul e un ghid, nu un clasament. Se văd %1$s din %2$s elevi.</string>
+    <string name="classPoints__pupils__shown__teacher">După punctele de la profesor. Fără locuri: un ghid, nu un clasament. %1$s din %2$s elevi.</string>
     <!-- %1 = shown, %2 = count -->
-    <string name="classPoints__pupils__shown__class">Sortat după punctele în clasă. Fără numere de loc: tabelul e un ghid, nu un clasament. Se văd %1$s din %2$s elevi.</string>
+    <string name="classPoints__pupils__shown__class">După punctele de clasă. Fără locuri: un ghid, nu un clasament. %1$s din %2$s elevi.</string>
     <!-- %1 = count -->
     <string name="classPoints__pupils__showMore">Arată încă %1$s</string>
     <string name="classPoints__pupils__onlyYou">Doar tu vezi pagina aceasta</string>
-    <string name="classPoints__pupils__boxHint">Semestrul acesta. Fără numere de clasament: tabelul e un ghid, nu un clasament.</string>
+    <string name="classPoints__pupils__boxHint">Semestrul acesta. Fără locuri: un ghid, nu un clasament.</string>
     <string name="classPoints__pupils__whoTitle">Cine ce vede</string>
-    <string name="classPoints__pupils__whoPupils">Un elev vede doar punctele de pe capitolele scrise de el.</string>
-    <string name="classPoints__pupils__whoGivers">Cine a dat puncte de clasă rămâne privat; echipa de moderare poate verifica după o raportare.</string>
-    <string name="classPoints__pupils__whoModerators">Un moderator poate șterge puncte date și îi spune profesorului ce a hotărât.</string>
+    <string name="classPoints__pupils__whoPupils">Elevii văd doar punctele capitolelor proprii.</string>
+    <string name="classPoints__pupils__whoGivers">Cine a dat puncte de clasă rămâne privat; moderatorii pot verifica după o raportare.</string>
+    <string name="classPoints__pupils__whoModerators">Moderatorii pot șterge puncte date și îi spun profesorului decizia.</string>
     <!-- %1 = name -->
     <string name="classPoints__pupilReport__title">Raportează punctele · %1$s</string>
-    <string name="classPoints__pupilReport__intro">Nu vezi cine a dat puncte. Dacă punctele în clasă ale unui elev par ciudate, raportează-le: un moderator verifică cine le-a dat și poate șterge darurile. Raportul apare în jurnalul clasei.</string>
+    <string name="classPoints__pupilReport__intro">Nu vezi cine a dat puncte. Dacă punctele de clasă ale unui elev par ciudate, raportează-le: un moderator verifică cine le-a dat și poate șterge darurile. Raportul intră în jurnalul clasei.</string>
     <string name="classPoints__pupilReport__why">De ce</string>
     <string name="classPoints__pupilReport__reasons__swapped">Schimbate între prieteni</string>
     <string name="classPoints__pupilReport__reasons__not_writing">Date pentru altceva decât scrisul</string>
@@ -275,9 +275,9 @@
     <string name="classPoints__pupilReport__send">Trimite raportul</string>
     <string name="classPoints__pupilReport__cancel">Renunță</string>
     <!-- %1 = name -->
-    <string name="classPoints__pupilReport__sent">Trimis. Un moderator verifică punctele primite de %1$s.</string>
+    <string name="classPoints__pupilReport__sent">Trimis. Un moderator va verifica punctele primite de %1$s.</string>
     <!-- %1 = name -->
-    <string name="classPoints__pupilReport__nothing">%1$s n-a primit puncte în clasă, deci nu ai ce raporta.</string>
+    <string name="classPoints__pupilReport__nothing">%1$s nu are puncte de clasă, deci nimic de raportat.</string>
     <string name="classPoints__pointsSettings__title">Setări</string>
     <string name="classPoints__pointsSettings__switchLabel">Puncte în clasă</string>
     <string name="classPoints__pointsSettings__switchHint">Oprite pentru fiecare clasă nouă până le pornește profesorul.</string>

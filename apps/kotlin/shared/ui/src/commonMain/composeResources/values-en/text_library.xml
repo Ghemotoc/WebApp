@@ -108,7 +108,7 @@
     <string name="library__habit__reminderTime">Time</string>
     <string name="library__habit__quietHoursError">Pick a time between 07:00 and 22:00, when reminders can reach under-18s.</string>
     <string name="library__habit__targetOutOfRange">Pick 1 to 600 minutes.</string>
-    <string name="library__habit__needsTarget">Set a daily target first, so the reminder knows when you’re short.</string>
+    <string name="library__habit__needsTarget">Set a daily target first, so the reminder knows when you’re behind.</string>
     <string name="library__habit__needsTime">Pick a time for the reminder.</string>
     <string name="library__habit__saved">Saved.</string>
     <string name="library__habit__saveFailed">That didn’t save. Try again.</string>
@@ -141,7 +141,7 @@
     </plurals>
     <string name="library__thanks__button">Tell the writer you finished it</string>
     <string name="library__thanks__sent">Sent</string>
-    <string name="library__thanks__hint">The writer sees your name and that you finished. No message, just thanks.</string>
+    <string name="library__thanks__hint">The writer sees your name and that you finished. No message, only thanks.</string>
     <string name="library__thanks__sentNote">Sent. The writer will see you finished.</string>
     <string name="library__thanks__failed">Couldn’t send it. Try again.</string>
     <string name="library__thanks__notActive">Available once the account can take part.</string>
@@ -222,7 +222,7 @@
     <string name="library__offline__heading">Downloaded to read offline</string>
     <string name="library__offline__state">Comes with the apps</string>
     <!-- %1 = productName -->
-    <string name="library__offline__body">Offline reading comes with the %1$s apps for computers and phones. Downloads stay locked in the app and are removed after 30 days, or at once on logging out.</string>
+    <string name="library__offline__body">Offline reading comes with the %1$s apps for computers and phones. Downloads stay locked in the app and go after 30 days, or at once on logging out.</string>
     <string name="library__offline__website">Nothing to download on the website. Read online on any device you log in on.</string>
     <string name="library__goal__heading">Only you see this</string>
     <string name="library__goal__label">Reading goal</string>

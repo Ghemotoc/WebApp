@@ -15,7 +15,7 @@
     "sentTitle": "Thank you, the report is in",
     "sentBody": "It reached the team as a ticket. The tab comes back when this closes.",
     "close": "Close",
-    "unsent": "Couldn’t send the report. Your text is still here. Try again in a few minutes.",
+    "unsent": "Couldn’t send the report. The text is still here. Try again in a few minutes.",
     "missing": "Say what happened first."
   },
   "computerOnly": {

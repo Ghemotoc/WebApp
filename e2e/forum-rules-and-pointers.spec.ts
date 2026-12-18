@@ -117,7 +117,7 @@ test.describe('rules strip, a locked thread’s pointer and Preview (GAPS-9)', (
     await strip.getByRole('link', { name: rulesTitle }).click();
     await expect(member.getByRole('heading', { level: 1, name: rulesTitle })).toBeVisible();
     // Taking the mark away empties the strip.
-    await moderate(moderator, 'Trying another', 'Stop being rules thread', 'no rules thread');
+    await moderate(moderator, 'Trying another', 'Stop being rules thread', 'No rules thread');
     await member.goto(threadAddress(septemberTitle));
     await expect(member.getByRole('heading', { level: 1, name: septemberTitle })).toBeVisible();
     await expect(member.getByRole('complementary', { name: 'Forum rules' })).toHaveCount(0);
@@ -131,7 +131,7 @@ test.describe('rules strip, a locked thread’s pointer and Preview (GAPS-9)', (
       moderator,
       'The September prompt has ended.',
       'Lock thread',
-      'Everyone can still read it',
+      'Still readable by everyone',
     );
     const tools = moderator.getByRole('region', { name: 'Moderator tools' });
     // Words that are no thread leave the button waiting.

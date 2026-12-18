@@ -95,7 +95,7 @@ test.describe('Staff › Sponsors (S1-E12-02)', () => {
     ).toBeVisible();
     for (const check of await card.getByRole('checkbox').all()) await check.check();
     await card.getByRole('button', { name: 'Approve' }).click();
-    await expect(page.getByText(/^Approved\. It goes live on its start date/)).toBeVisible();
+    await expect(page.getByText(/^Approved\. Goes live on its start date/)).toBeVisible();
     const row = page.getByRole('row').filter({ hasText: 'Poetry, sponsored' });
     await expect(row.getByText('Live')).toBeVisible();
     await page.context().close();

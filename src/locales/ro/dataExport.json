@@ -1,7 +1,7 @@
 {
   "settings": {
     "heading": "Descarcă datele",
-    "intro": "Tot ce ține de cont într-un ZIP: un fișier de date JSON pe care îl citesc alte aplicații, plus fiecare poveste ca Word (.docx) și PDF.",
+    "intro": "Tot contul într-un ZIP: un fișier de date JSON citit de alte aplicații, plus fiecare poveste ca Word (.docx) și PDF.",
     "includesLabel": "Ce conține",
     "includes": {
       "stories": "Povești și capitole, inclusiv ciornele",
@@ -11,10 +11,10 @@
       "account": "Contul: nume de utilizator, pseudonim, data nașterii, email și verificarea vârstei",
       "settings": "Setările, acordurile și raportările făcute"
     },
-    "everythingNote": "Totul e în fișierul de date. Poveștile vin și ca Word și PDF, de deschis, editat, tipărit sau trimis.",
+    "everythingNote": "Fișierul de date le cuprinde pe toate. Poveștile vin și ca Word și PDF, de deschis, editat, tipărit sau trimis.",
     "request": "Cere datele",
     "requestHint": "Îți spunem când e gata. Legea ne dă cel mult o lună.",
-    "preparing": "Pregătim fișierul pe acest dispozitiv. Ține fila deschisă; primești o notificare când e gata.",
+    "preparing": "Pregătim fișierul pe acest dispozitiv. Ține fila deschisă; o notificare îți spune când e gata.",
     "readyTitle": "Fișierul e gata.",
     "readyBody": "Linkul merge doar cu contul conectat, până pe {{date}}.",
     "readySize_one": "{{count}} poveste ca fișier Word și PDF · {{size}}",
@@ -31,7 +31,7 @@
   },
   "stories": {
     "heading": "Descarcă poveștile",
-    "intro": "Poveștile ca fișiere Word (.docx) editabile sau PDF-uri gata de tipar: toate capitolele, și ciornele, cu datele. Adaugă planul din Story Atlas și o copie pentru programe.",
+    "intro": "Poveștile ca Word (.docx) editabil sau PDF gata de tipar: toate capitolele, și ciornele, cu datele. Adaugă, dacă vrei, planul din Story Atlas și o copie pentru programe.",
     "storyLabel": "Poveste",
     "allOption_one": "Toate poveștile ({{count}})",
     "allOption_few": "Toate poveștile ({{count}})",
@@ -40,7 +40,7 @@
     "get": "Primește fișierele",
     "hint": "Îți spunem când sunt gata. Linkul merge cu contul conectat, șapte zile. Mai multe fișiere vin într-un ZIP.",
     "none": "Nicio poveste încă. Începe una ca s-o descarci aici ca Word sau PDF.",
-    "preparing": "Facem fișierele pe acest dispozitiv. Ține fila deschisă; primești o notificare când sunt gata.",
+    "preparing": "Facem fișierele pe acest dispozitiv. Ține fila deschisă; o notificare îți spune când sunt gata.",
     "readyTitle": "Fișierele sunt gata.",
     "reused": "Nimic schimbat de la ultima copie, așa că o ai din nou aici.",
     "downloadNameAll": "povestile-mele-{{date}}.zip",
@@ -137,7 +137,7 @@
     "dialogHeading": "Fă un EPUB din „{{title}}”",
     "dialogIntro": "Verifică ce apare în carte. Datele rămân pe acest dispozitiv, nesalvate.",
     "nameLabel": "Numele de pe carte",
-    "nameHint": "Orice nume de autor de tipărit, inclusiv cel real. Nu îl păstrăm, așa că scrie-l de fiecare dată.",
+    "nameHint": "Orice nume de autor de tipărit, inclusiv cel real. Nu îl păstrăm: scrie-l de fiecare dată.",
     "titleLabel": "Titlul",
     "coverLegend": "Coperta",
     "coverStory": "Coperta poveștii",

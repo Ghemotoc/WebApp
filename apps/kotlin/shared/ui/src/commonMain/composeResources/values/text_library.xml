@@ -108,7 +108,7 @@
     <string name="library__habit__reminderTime">Ora</string>
     <string name="library__habit__quietHoursError">Alege o oră între 07:00 și 22:00, când memento-urile pot ajunge la cei sub 18 ani.</string>
     <string name="library__habit__targetOutOfRange">Alege între 1 și 600 de minute.</string>
-    <string name="library__habit__needsTarget">Pune întâi o țintă zilnică, ca memento-ul să știe când mai ai de citit.</string>
+    <string name="library__habit__needsTarget">Pune întâi o țintă zilnică, ca memento-ul să știe când ai rămas în urmă.</string>
     <string name="library__habit__needsTime">Alege ora pentru memento.</string>
     <string name="library__habit__saved">Salvat.</string>
     <string name="library__habit__saveFailed">Nu s-a salvat. Încearcă din nou.</string>

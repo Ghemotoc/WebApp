@@ -84,7 +84,7 @@ test.describe('canned replies (S1-E11-13, ADMIN-2h3b)', () => {
     const box = page.getByLabel('Answer the person, or add a note');
     await expect(box).toHaveValue(new RegExp(`^Bună, ${name},[\\s\\S]*#${number}`));
     await expect(box).toBeFocused();
-    await expect(page.getByText(/is in the box: check it and edit it/)).toBeVisible();
+    await expect(page.getByText(/is in the box. Check and edit before sending/)).toBeVisible();
     // Nothing was sent: the ticket has no answer yet.
     expect(
       runSql(`select count(*) from public.support_ticket_messages as messages

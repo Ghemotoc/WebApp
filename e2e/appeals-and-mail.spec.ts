@@ -93,7 +93,7 @@ test.describe('appeals and moderator mail (S1-E10-07, S1-E10-11)', () => {
       .getByLabel('Why is this decision wrong?')
       .fill('The link in my bio is to a free school club.');
     await decision.getByRole('button', { name: 'Send the appeal' }).click();
-    await expect(decision.getByText(/A moderator is looking at it/)).toBeVisible();
+    await expect(decision.getByText(/A moderator is reviewing it/)).toBeVisible();
 
     // Step 2: an admin (not the moderator who decided) changes the decision.
     const staffPage = await openAs(browser, 'admin', '/staff/appeals');
@@ -119,7 +119,7 @@ test.describe('appeals and moderator mail (S1-E10-07, S1-E10-11)', () => {
     await teacherPage.getByLabel('Subject').fill('About my warning');
     await teacherPage.getByLabel('Message', { exact: true }).fill('Is my bio fine now?');
     await teacherPage.getByRole('button', { name: 'Send' }).click();
-    await expect(teacherPage.getByText(/Your reference is M-\d{6}/)).toBeVisible();
+    await expect(teacherPage.getByText(/Sent with reference M-\d{6}/)).toBeVisible();
     const reference = runSql(
       `select reference from public.moderator_mail_threads where user_id = '${teacherId}' order by created_at desc limit 1`,
     );

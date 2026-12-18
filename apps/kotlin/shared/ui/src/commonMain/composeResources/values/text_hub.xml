@@ -13,7 +13,7 @@
     <string name="hub__hub__contests__open">Vezi concursul</string>
     <!-- %1 = name -->
     <string name="hub__hub__contests__openLabel">Vezi concursul: %1$s</string>
-    <string name="hub__hub__contests__none">Niciun concurs deschis pentru înscrieri. Cele noi apar aici.</string>
+    <string name="hub__hub__contests__none">Niciun concurs deschis. Cele noi apar aici.</string>
     <string name="hub__hub__contests__loadFailed">Nu am putut încărca concursurile. Încearcă din nou.</string>
     <string name="hub__hub__contests__heading">Deschise acum pentru înscrieri</string>
     <string name="hub__hub__contests__enter">Intră în concurs</string>
@@ -252,7 +252,7 @@
     <string name="hub__hub__sessions__remind">Amintește-mi</string>
     <!-- %1 = title -->
     <string name="hub__hub__sessions__remindLabel">Amintește-mi: %1$s</string>
-    <string name="hub__hub__sessions__reminderSet">Memento setat pentru ora dinaintea începerii.</string>
+    <string name="hub__hub__sessions__reminderSet">Memento setat cu o oră înainte.</string>
     <string name="hub__hub__sessions__open">Deschide sesiunea</string>
     <!-- %1 = title -->
     <string name="hub__hub__sessions__openLabel">Deschide sesiunea: %1$s (se deschide într-o filă nouă)</string>
@@ -263,7 +263,7 @@
     <string name="hub__hub__sessions__rating__13_plus">13+</string>
     <string name="hub__hub__sessions__rating__16_plus">16+</string>
     <string name="hub__hub__sessions__rating__18_plus">18+</string>
-    <string name="hub__hub__sessions__remindFailed">Nu am putut schimba mementoul; poate sesiunea a început. Încearcă din nou.</string>
+    <string name="hub__hub__sessions__remindFailed">Nu am putut schimba mementoul. Poate sesiunea a început.</string>
     <string name="hub__hub__sessions__loadFailed">Nu am putut încărca sesiunile live. Încearcă din nou.</string>
     <string name="hub__hub__sessions__kind">Sesiune</string>
     <!-- %1 = title -->
@@ -421,7 +421,7 @@
     <!-- %1 = productName -->
     <string name="hub__hub__contestsPage__documentTitle">Concursuri și rezultate · %1$s</string>
     <string name="hub__hub__contestsPage__backToHub">Înapoi la Spațiul scriitorilor</string>
-    <string name="hub__hub__contestsPage__intro">Concursuri deschise, concursuri din clase și rezultate. Fiecare pagină de concurs are regulile și clasamentul complet.</string>
+    <string name="hub__hub__contestsPage__intro">Concursuri deschise, concursuri din clase și rezultate, fiecare cu regulile și clasamentul complet.</string>
     <string name="hub__hub__contestsPage__signedOut">Intră în cont să vezi concursurile deschise.</string>
     <string name="hub__hub__contestsPage__openHeading">Deschise pentru înscrieri</string>
     <string name="hub__hub__contestsPage__classesHeading">În clase</string>
@@ -430,7 +430,7 @@
     <string name="hub__hub__contestsPage__resultsOn">Rezultate pe %1$s</string>
     <!-- %1 = name -->
     <string name="hub__hub__contestsPage__winner">Premiul I: %1$s</string>
-    <string name="hub__hub__contestsPage__resultsEmpty">Încă niciun rezultat. Apar aici după ce juriul le publică.</string>
+    <string name="hub__hub__contestsPage__resultsEmpty">Încă niciun rezultat. Apar aici după publicare.</string>
     <string name="hub__hub__contestsPage__resultsLoadFailed">Nu am putut încărca rezultatele. Încearcă din nou.</string>
     <string name="hub__hub__readingGoal__note">Ținta de citit · doar tu o vezi</string>
     <!-- %1 = done, %2 = count -->
@@ -575,7 +575,7 @@
     <string name="hub__resources__guides__heading">Ghiduri pas cu pas</string>
     <!-- %1 = productName -->
     <string name="hub__resources__guides__intro">Ajutor pas cu pas pentru folosirea %1$s.</string>
-    <string name="hub__resources__guides__none">Ghidurile sunt pe drum. Până atunci, Centrul de ajutor are răspunsuri.</string>
+    <string name="hub__resources__guides__none">Ghidurile vin curând. Până atunci, Centrul de ajutor are răspunsuri.</string>
     <string name="hub__resources__guides__loadFailed">Nu am putut încărca ghidurile. Încearcă din nou.</string>
     <string name="hub__resources__more__heading">Mai mult ajutor</string>
     <string name="hub__resources__more__helpTitle">Centrul de ajutor</string>

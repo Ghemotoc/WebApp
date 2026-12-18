@@ -5,8 +5,8 @@
  * Who runs it: `npm run test:e2e` (Supabase started first).
  * What it proves:
  * - the chapter's comment box counts to 3,000 and a paragraph's to 500, and the box takes no more;
- * - a comment with a word from the lists asks "We’re a supportive place. Still want to send
- *   this?": Edit goes back to the box with nothing sent; Send anyway posts it exactly as typed;
+ * - a comment with a word from the lists asks "We support each other here. Send this anyway?":
+ *   Edit goes back to the box with nothing sent; Send anyway posts it exactly as typed;
  *   a kind comment posts straight away. The nudge passes axe;
  * - an admin adds a phrase on Staff › Settings, and the comment box nudges on it at once.
  * Test data: one published chapter on adult_writer's "Stația meteo"; its comments go with it, and
@@ -111,7 +111,7 @@ test.describe('comment lengths and the kind-words nudge', () => {
     // Step 2: a hurtful word asks first, and the question takes the focus.
     await text.fill('What an IDIOT of a lift.');
     await box.getByRole('button', { name: 'Post comment' }).click();
-    const question = box.getByText('We’re a supportive place. Still want to send this?');
+    const question = box.getByText('We support each other here. Send this anyway?');
     await expect(question).toBeFocused();
     // Reduce motion ends every animation at once, so axe measures the colours the screen
     // settles on, not a fade half-way through (as in e2e/support/accessibility.ts; FINAL-1).
@@ -151,7 +151,7 @@ test.describe('comment lengths and the kind-words nudge', () => {
     const box = chapterBox(page);
     await box.getByRole('textbox').fill('Such Grumpy   Pants.');
     await box.getByRole('button', { name: 'Post comment' }).click();
-    await expect(box.getByText('We’re a supportive place. Still want to send this?')).toBeVisible();
+    await expect(box.getByText('We support each other here. Send this anyway?')).toBeVisible();
     await page.context().close();
   });
 });

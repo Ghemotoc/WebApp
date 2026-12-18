@@ -1,12 +1,12 @@
 {
   "block": {
     "heading": "Is someone in danger right now?",
-    "intro": "Call these first. We read reports, but we can’t help in an emergency.",
+    "intro": "Call these first. We read reports but can’t help in an emergency.",
     "forCountry": "Contacts for {{country}}, from official sources.",
     "loading": "Finding the contacts for this country…",
     "fallbackCall": "Call the local emergency number.",
-    "fallbackNoRow": "We don’t have checked contacts for your country yet. Choose another country below, or use the international directories to find your country’s helpline and reporting line.",
-    "fallbackUnknown": "Couldn’t tell which country you’re in. Choose it below.",
+    "fallbackNoRow": "No checked contacts for this country yet. Pick another country below or use the international directories.",
+    "fallbackUnknown": "Couldn’t tell the country. Pick it below.",
     "international": "International directories, checked {{date}}:",
     "notYourCountry": "Wrong country?",
     "chooseCountry": "Choose a country",
@@ -24,13 +24,13 @@
   "admin": {
     "documentTitle": "Safety contacts | Staff",
     "heading": "Safety contacts",
-    "intro": "These numbers and links show in every report form and on the help pages. Check each one against its official source every month, then confirm it or change it.",
-    "introReadOnly": "These numbers and links show in every report form and on the help pages. Support keeps them up to date; you can read them here.",
+    "intro": "These numbers and links show in every report form and help page. Check each against its official source monthly, then confirm or change it.",
+    "introReadOnly": "These numbers and links show in every report form and help page. Support keeps them current; read them here.",
     "loading": "Loading the safety contacts…",
     "country": "Country",
     "international": "International directories",
     "add": "Add a contact",
-    "noContacts": "This country has no safety contacts yet.",
+    "noContacts": "No safety contacts for this country yet.",
     "listLabel": "Safety contacts for this country",
     "none": "None",
     "lastChecked": "Last checked",
@@ -56,7 +56,7 @@
       "kind": "What it is for",
       "confidence": "How sure the source is",
       "label": "Official name",
-      "labelHint": "Write the name as the service writes it. It is the same in both languages.",
+      "labelHint": "Write the name as the service does. Same in both languages.",
       "phone": "Phone number",
       "link": "Official link",
       "linkHint": "Must start with https://",
@@ -69,7 +69,7 @@
     },
     "checks": {
       "heading": "This month’s checks",
-      "intro": "Each month every country gets a check. It closes once every contact is confirmed or changed.",
+      "intro": "Every country gets a monthly check. It closes once each contact is confirmed or changed.",
       "none": "No checks yet. The first opens on the 1st of next month.",
       "line": "{{country}}, {{month}}",
       "toConfirm_one": "{{count}} of {{total}} to confirm",
@@ -80,13 +80,13 @@
     },
     "failures": {
       "not_allowed": "This role can’t change safety contacts.",
-      "invalid": "Check the contact: it needs an official name, a phone number or an https link, and a reason to remove it.",
-      "not_found": "That contact no longer exists. Reload the page.",
+      "invalid": "Check the contact: it needs an official name, a phone number or https link, and a reason to remove it.",
+      "not_found": "Contact no longer exists. Reload the page.",
       "unreachable": "Couldn’t reach the database. Try again."
     }
   },
   "rulesWalkthrough": {
-    "intro": "Before a first comment or post, four short rules. The words in the box stay as typed.",
+    "intro": "Four short rules before a first comment or post. Typed words stay in the box.",
     "progress": "{{current}} of {{total}}",
     "back": "Back",
     "next": "Next",

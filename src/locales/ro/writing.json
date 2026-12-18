@@ -61,7 +61,7 @@
     "categoryAndTags": "Categorie, etichete și loc",
     "category": "Categorie",
     "tags": "Etichete",
-    "tagsHint": "{{count}} din {{max}} etichete, despărțite prin virgulă. Majusculele și diacriticele nu contează. Etichetele noi apar după ce le aprobă echipa noastră.",
+    "tagsHint": "{{count}} din {{max}} etichete, despărțite prin virgulă. Majusculele și diacriticele nu contează. Etichetele noi apar după ce le aprobă echipa.",
     "tagsFull": "{{max}} din {{max}} etichete. Scoate una ca să adaugi alta.",
     "tagPlaceholder": "Adaugă o etichetă",
     "removeTag": "Scoate eticheta {{tag}}",
@@ -128,7 +128,7 @@
       "poems_few": "{{count}} poezii",
       "poems_other": "{{count}} de poezii",
       "changesTitle": "Ce schimbă fiecare alegere",
-      "changesText": "Teatrul folosește scene și o listă de personaje. Poezia folosește așezarea pentru poezie. Categoria se schimbă și mai târziu; textul rămâne."
+      "changesText": "Teatrul folosește scene și o listă de personaje. Poezia folosește așezarea pentru poezie. Dacă schimbi categoria mai târziu, textul rămâne."
     },
     "categoryRowHint": "{{category}}. Dacă o schimbi, textul rămâne.",
     "optional": "opțional"

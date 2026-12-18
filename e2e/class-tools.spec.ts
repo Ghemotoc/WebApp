@@ -173,7 +173,7 @@ test.describe('class tools (CLASSES-b, S1-E8-11)', () => {
     const student = await openAs(browser, 'kid_14_waiting', `/class/${code}`);
     await student.getByRole('button', { name: 'Join the class' }).click();
     await expect(
-      student.getByText('You’re in. You can read the class once a parent or guardian says yes.'),
+      student.getByText('You’re in. Read the class once a parent or guardian says yes.'),
     ).toBeVisible();
     await student.context().close();
 
@@ -204,7 +204,7 @@ test.describe('class tools (CLASSES-b, S1-E8-11)', () => {
     );
     expect(lockMoment).toMatch(/^\d{4}-06-30T21:00:00\.000Z$/);
     await card.getByRole('button', { name: 'Lock the space now' }).click();
-    await expect(card.getByText('The space is locked.', { exact: false })).toBeVisible();
+    await expect(card.getByText('Locked. No posts', { exact: false })).toBeVisible();
 
     const student = await openAs(browser, 'pending_check', classAddress);
     await expect(student.getByText('This space is locked.', { exact: false })).toBeVisible();
@@ -212,9 +212,7 @@ test.describe('class tools (CLASSES-b, S1-E8-11)', () => {
     await expect(student.getByRole('link', { name: 'New thread' })).toHaveCount(0);
     // The code stops working while the class is locked.
     await student.goto(`/class/${code}`);
-    await expect(
-      student.getByText('This code doesn’t work any more.', { exact: false }),
-    ).toBeVisible();
+    await expect(student.getByText('This code has ended.', { exact: false })).toBeVisible();
 
     await card.getByRole('button', { name: 'Unlock the space' }).click();
     await expect(card.getByText('The space has no lock date.')).toBeVisible();

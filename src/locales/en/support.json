@@ -1,5 +1,5 @@
 {
-  "signedOut": "Log in to see your support requests. Without an account, use the Contact us form.",
+  "signedOut": "Log in to see support requests. No account? Use the Contact us form.",
   "logIn": "Log in",
   "contactUs": "Contact us",
   "back": "Back to support requests",
@@ -37,7 +37,7 @@
       "solved": "Solved",
       "closed": "Closed"
     },
-    "reportText": "To report a story, a comment or something illegal, use Report on it instead: it goes straight to the moderators.",
+    "reportText": "To report a story, comment or something illegal, use Report on it: it goes straight to moderators.",
     "reportLink": "Report something",
     "open": "Open",
     "openRequest": "Open {{subject}}"
@@ -46,14 +46,14 @@
     "documentTitle": "Ask for help",
     "title": "Ask for help",
     "intro": "Say what happened. No passwords or other people’s private details.",
-    "safety": "Call 112. To report something seen here, use Report on it instead.",
+    "safety": "Call 112. To report something seen here, use Report on it.",
     "category": "What is it about?",
     "subject": "Subject",
     "body": "Message",
     "bodyHint": "Up to 4,000 characters.",
     "send": "Send",
     "sending": "Sending…",
-    "sent": "Sent. Your request is #{{number}}. We’ll answer you here.",
+    "sent": "Sent as request #{{number}}. We’ll answer here.",
     "open": "Open a request",
     "cancel": "Cancel",
     "safetyHeading": "In danger right now?",
@@ -67,29 +67,29 @@
     "team": "The support team",
     "replyLabel": "Answer",
     "send": "Send",
-    "closed": "This request is closed. If you need more help, ask again and mention #{{number}}.",
-    "notFound": "Couldn’t find this request on your account.",
+    "closed": "Closed. Need more help? Ask again and mention #{{number}}.",
+    "notFound": "Couldn’t find this request on the account.",
     "loadFailed": "Couldn’t load this request. Try again.",
-    "mergedInto": "This request continues as #{{number}}: we joined it with another one about the same thing.",
-    "reopenNote": "Answering a solved request opens it again.",
-    "replyHint": "Text only. Files can’t be sent here."
+    "mergedInto": "Continues as #{{number}}: joined with another on the same topic.",
+    "reopenNote": "Answering a solved request reopens it.",
+    "replyHint": "Text only; no files."
   },
   "failures": {
     "refused": "Fill in every field.",
-    "too_many": "You’ve sent a lot of requests in the last hour. Try again in {{minutes}} minutes.",
-    "not_found": "Couldn’t find this request on your account.",
+    "too_many": "Too many requests this hour. Try again in {{minutes}} minutes.",
+    "not_found": "Couldn’t find this request on the account.",
     "not_allowed": "You can’t do this.",
     "unreachable": "Couldn’t send it. Try again."
   },
   "settings": {
     "heading": "Support requests",
-    "intro": "Ask our support team for help and read their answers in one place.",
+    "intro": "Ask support for help and read answers in one place.",
     "open": "See support requests"
   },
   "staff": {
     "documentTitle": "Support tickets",
     "heading": "Support tickets",
-    "intro": "Every request from email, Contact us and the app, as one numbered ticket. Answers go out from the support team; internal notes stay with staff.",
+    "intro": "Every request from email, Contact us and the app, as one numbered ticket. Answers go out from support; internal notes stay with staff.",
     "filtersLabel": "Narrow the inbox",
     "status": "Status",
     "openStatuses": "Not yet solved",
@@ -101,9 +101,9 @@
     "listLabel": "Tickets",
     "empty": "No ticket matches these filters.",
     "loading": "Loading the inbox…",
-    "loadFailed": "Couldn’t load the tickets. Try again in a moment.",
+    "loadFailed": "Couldn’t load tickets. Try again.",
     "notAllowed": "Only support staff can read support tickets.",
-    "notFound": "There is no ticket with this number.",
+    "notFound": "No ticket with this number.",
     "rowMeta": "#{{number}} · {{who}} · {{channel}} · {{count}} messages · {{date}}",
     "fromHandle": "from @{{handle}}",
     "fromEmail": "email only",
@@ -129,12 +129,12 @@
       "priority": "Priority",
       "category": "Category",
       "assignee": "Assigned to",
-      "assigneeHint": "A support team member’s username, or empty for nobody.",
+      "assigneeHint": "A support member’s username, or empty for nobody.",
       "tags": "Tags",
-      "tagsHint": "Lower-case words, separated by commas: for example drafts, login.",
+      "tagsHint": "Lower-case words, comma-separated: for example drafts, login.",
       "save": "Save changes",
       "saved": "Saved.",
-      "failed": "Couldn’t save this. Check the username and the tags, then try again."
+      "failed": "Couldn’t save. Check the username and tags, then try again."
     },
     "requester": {
       "heading": "Who is asking",
@@ -144,8 +144,8 @@
       "ageGroup": "Age group",
       "email": "Email",
       "showEmail": "Show email",
-      "emailHint": "Showing the address is written in the audit log.",
-      "emailFailed": "Couldn’t show the email. Try again in a moment.",
+      "emailHint": "Showing the address is logged in the audit log.",
+      "emailFailed": "Couldn’t show the email. Try again.",
       "ageGroups": {
         "under_13": "Under 13",
         "13_to_15": "13 to 15",
@@ -156,7 +156,7 @@
     },
     "under16": {
       "title": "This person is under 16",
-      "body": "Answer only in this ticket, never by private message. Keep your words simple and kind, and ask for no more personal details than you need. If they might be at risk, tell the safeguarding team straight away."
+      "body": "Answer only in this ticket, never by private message. Keep words simple and kind; ask only for details you need. If they might be at risk, tell the safeguarding team at once."
     },
     "messages": {
       "label": "Messages",
@@ -172,8 +172,8 @@
       "label": "Answer the person, or add a note",
       "send": "Send answer",
       "addNote": "Add an internal note",
-      "closed": "This ticket is closed: you can add notes, not answers.",
-      "spam": "This ticket is marked as spam: you can add notes, not answers."
+      "closed": "Closed ticket: notes only, no answers.",
+      "spam": "Marked as spam: notes only, no answers."
     },
     "history": {
       "heading": "History",
@@ -213,7 +213,7 @@
     "canned": {
       "documentTitle": "Canned replies",
       "heading": "Canned replies",
-      "intro": "Ready answers to insert into a ticket and edit before sending. {{name}} becomes the person’s name and {{number}} the ticket’s number, in the ticket’s language.",
+      "intro": "Ready answers to insert and edit before sending. {{name}} becomes the person’s name and {{number}} the ticket number, in the ticket’s language.",
       "listLabel": "Canned replies",
       "empty": "No canned replies yet.",
       "add": "Add a canned reply",
@@ -233,23 +233,23 @@
       "pickerLabel": "Canned reply",
       "pickerNone": "Choose one",
       "insert": "Insert",
-      "inserted": "“{{title}}” is in the box: check it and edit it before sending.",
+      "inserted": "“{{title}}” is in the box. Check and edit before sending.",
       "manageLink": "Manage canned replies"
     },
-    "isSpam": "Marked as spam: it shows only in the Spam view, nothing is emailed, and later emails from this sender come here too.",
-    "mergedInto": "Merged into #{{number}}: the messages are there now.",
+    "isSpam": "Spam: shows only in the Spam view, nothing is emailed, and later emails from this sender land here too.",
+    "mergedInto": "Merged into #{{number}}; messages are there now.",
     "actions": {
       "heading": "Actions",
       "mergeLabel": "Merge into ticket number",
-      "mergeHint": "Every message of #{{number}} moves to that ticket, from the same person; they get an email with the new number.",
+      "mergeHint": "Every message of #{{number}} moves to that ticket from the same person, who gets an email with the new number.",
       "merge": "Merge",
       "markSpam": "Mark as spam",
       "notSpam": "Not spam",
       "failures": {
-        "refused": "That didn’t work: only open tickets from the same person can be merged.",
+        "refused": "Only open tickets from the same person can be merged.",
         "not_found": "There’s no ticket with that number.",
         "not_allowed": "Only support staff can do this.",
-        "too_many": "Too many changes at once. Try again in a moment.",
+        "too_many": "Too many changes at once. Try again shortly.",
         "unreachable": "Couldn’t reach the server. Try again."
       }
     },
@@ -260,12 +260,12 @@
       "requestLine": "Data request {{reference}} ({{type}}), due {{due}}",
       "convertHeading": "Convert to report",
       "address": "Address of what is reported (optional)",
-      "addressHint": "A story, chapter or profile on our site. Leave it empty for a worry with no address, such as a child’s safety.",
+      "addressHint": "A story, chapter or profile on our site. Leave empty for a worry with no address, like a child’s safety.",
       "reason": "Reason",
       "explanation": "What the ticket says is wrong",
       "convert": "Convert to report",
-      "convertedToCase": "Sent as {{reference}}: it’s in the moderation queue.",
-      "convertedUnmatched": "Sent as {{reference}}: the moderation team checks it by hand, because the address points to nothing we host.",
+      "convertedToCase": "Sent as {{reference}}; it’s in the moderation queue.",
+      "convertedUnmatched": "Sent as {{reference}}. Moderators check it by hand: the address points to nothing we host.",
       "reasons": {
         "threat_to_minor": "A child may be in danger",
         "child_sexual_content": "Child sexual abuse material",
@@ -278,10 +278,10 @@
         "other": "Something else harmful"
       },
       "convertFailures": {
-        "refused": "That didn’t work: write what the ticket says is wrong. A spam ticket can’t become a report.",
+        "refused": "Write what the ticket says is wrong. Spam tickets can’t become reports.",
         "not_found": "This ticket no longer exists.",
         "not_allowed": "Only support staff can do this.",
-        "too_many": "Too many changes at once. Try again in a moment.",
+        "too_many": "Too many changes at once. Try again shortly.",
         "unreachable": "Couldn’t reach the server. Try again."
       },
       "requestHeading": "Open data request",
@@ -294,12 +294,12 @@
         "delete": "Deletion",
         "other": "Something else"
       },
-      "noAccount": "This person has no account, so a data request can’t be opened here: answer it by email.",
+      "noAccount": "No account, so no data request here: answer by email.",
       "requestFailures": {
-        "refused": "That didn’t work: this person has no account, so answer by email.",
+        "refused": "No account: answer by email.",
         "not_found": "This ticket no longer exists.",
         "not_allowed": "Only owner, admin and support staff handle data requests.",
-        "too_many": "Too many changes at once. Try again in a moment.",
+        "too_many": "Too many changes at once. Try again shortly.",
         "unreachable": "Couldn’t reach the server. Try again."
       }
     }

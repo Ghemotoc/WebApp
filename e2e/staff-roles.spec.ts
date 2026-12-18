@@ -99,7 +99,7 @@ test.describe('staff roles (S1-E2-07a)', () => {
     await search.fill('writer@personas.test');
     await grantForm.getByRole('button', { name: 'Search' }).click();
     await expect(grantForm.getByRole('status')).toHaveText(
-      'No account matches. Check the spelling, or use the whole email address.',
+      'No match. Check the spelling, or use the whole email.',
     );
     await search.fill('adult_writer@personas.test');
     await grantForm.getByRole('button', { name: 'Search' }).click();

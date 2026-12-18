@@ -97,7 +97,7 @@
     <string name="privacy__personalDetails__change">Modifică</string>
     <string name="privacy__personalDetails__postAnyway">Publică oricum</string>
     <string name="privacy__readingSuggestions__label">Sugestii din lectură</string>
-    <string name="privacy__readingSuggestions__hint">Poveștile terminate intră în „Povești asemănătoare” ca totaluri fără nume; Citește arată „Pentru că ai citit”. Oprit sub 18 ani.</string>
+    <string name="privacy__readingSuggestions__hint">Poveștile terminate intră în „Povești asemănătoare” ca totaluri fără nume, iar Citește arată „Pentru că ai citit”. Oprit sub 18 ani.</string>
     <string name="privacy__writingNow__label">Arată-mă în Scriu acum</string>
     <string name="privacy__writingNow__hint">Cât scrii, avatarul și numele pot apărea pe prima pagină. De la 18 ani, cu profil public. Textul nu apare niciodată.</string>
     <string name="privacy__storiesInSearch__label">Arată poveștile mele în motoarele de căutare</string>

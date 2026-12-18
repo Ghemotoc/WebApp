@@ -13,7 +13,7 @@
     <string name="hub__hub__contests__open">See the contest</string>
     <!-- %1 = name -->
     <string name="hub__hub__contests__openLabel">See the contest: %1$s</string>
-    <string name="hub__hub__contests__none">No contest open for entries. New ones show here.</string>
+    <string name="hub__hub__contests__none">No open contests. New ones show here.</string>
     <string name="hub__hub__contests__loadFailed">Couldn’t load the contests. Try again.</string>
     <string name="hub__hub__contests__heading">Open for entries now</string>
     <string name="hub__hub__contests__enter">Enter the contest</string>
@@ -117,7 +117,7 @@
     <string name="hub__hub__calls__paid">Paid</string>
     <!-- %1 = title -->
     <string name="hub__hub__calls__openLabel">%1$s (opens the organiser’s page in a new tab)</string>
-    <string name="hub__hub__calls__outsideNote">From outside organisers. Read their rules before sending work.</string>
+    <string name="hub__hub__calls__outsideNote">From outside organisers. Read their rules before sending.</string>
     <string name="hub__hub__calls__loadFailed">Couldn’t load calls for submissions. Try again.</string>
     <string name="hub__hub__calls__intro">Magazines and anthologies looking for writers.</string>
     <string name="hub__hub__calls__empty">No calls open right now.</string>
@@ -252,7 +252,7 @@
     <string name="hub__hub__sessions__remind">Remind me</string>
     <!-- %1 = title -->
     <string name="hub__hub__sessions__remindLabel">Remind me: %1$s</string>
-    <string name="hub__hub__sessions__reminderSet">Reminder set for the hour before the start.</string>
+    <string name="hub__hub__sessions__reminderSet">Reminder set for an hour before.</string>
     <string name="hub__hub__sessions__open">Open the session</string>
     <!-- %1 = title -->
     <string name="hub__hub__sessions__openLabel">Open the session: %1$s (opens in a new tab)</string>
@@ -263,7 +263,7 @@
     <string name="hub__hub__sessions__rating__13_plus">13+</string>
     <string name="hub__hub__sessions__rating__16_plus">16+</string>
     <string name="hub__hub__sessions__rating__18_plus">18+</string>
-    <string name="hub__hub__sessions__remindFailed">Couldn’t change the reminder; the session may have started. Try again.</string>
+    <string name="hub__hub__sessions__remindFailed">Couldn’t change the reminder. The session may have started.</string>
     <string name="hub__hub__sessions__loadFailed">Couldn’t load live sessions. Try again.</string>
     <string name="hub__hub__sessions__kind">Session</string>
     <!-- %1 = title -->
@@ -421,7 +421,7 @@
     <!-- %1 = productName -->
     <string name="hub__hub__contestsPage__documentTitle">Contests and results · %1$s</string>
     <string name="hub__hub__contestsPage__backToHub">Back to the Writers’ hub</string>
-    <string name="hub__hub__contestsPage__intro">Open contests, class contests and results. Each contest page has its rules and full placings.</string>
+    <string name="hub__hub__contestsPage__intro">Open contests, class contests and results, each with its rules and full placings.</string>
     <string name="hub__hub__contestsPage__signedOut">Log in to see open contests.</string>
     <string name="hub__hub__contestsPage__openHeading">Open for entries</string>
     <string name="hub__hub__contestsPage__classesHeading">In classes</string>
@@ -430,7 +430,7 @@
     <string name="hub__hub__contestsPage__resultsOn">Results on %1$s</string>
     <!-- %1 = name -->
     <string name="hub__hub__contestsPage__winner">Winner: %1$s</string>
-    <string name="hub__hub__contestsPage__resultsEmpty">No results yet. They show here once judges publish them.</string>
+    <string name="hub__hub__contestsPage__resultsEmpty">No results yet. They show here once published.</string>
     <string name="hub__hub__contestsPage__resultsLoadFailed">Couldn’t load the results. Try again.</string>
     <string name="hub__hub__readingGoal__note">Reading goal · only you see it</string>
     <!-- %1 = done, %2 = count -->
@@ -575,7 +575,7 @@
     <string name="hub__resources__guides__heading">How-to guides</string>
     <!-- %1 = productName -->
     <string name="hub__resources__guides__intro">Step-by-step help with using %1$s.</string>
-    <string name="hub__resources__guides__none">Guides are on their way. The Help centre has answers meanwhile.</string>
+    <string name="hub__resources__guides__none">Guides are coming. The Help centre has answers meanwhile.</string>
     <string name="hub__resources__guides__loadFailed">Couldn’t load the guides. Try again.</string>
     <string name="hub__resources__more__heading">More help</string>
     <string name="hub__resources__more__helpTitle">Help centre</string>

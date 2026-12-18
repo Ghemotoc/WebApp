@@ -17,7 +17,7 @@
     <string name="guides__guides__startDraft">Start a draft</string>
     <string name="guides__guides__startDraftNote">Opens a new private draft with the exercise at the top.</string>
     <string name="guides__guides__joinToTry">Join to try it</string>
-    <string name="guides__guides__joinToTryNote">Joining is free. The exercise waits in a new draft.</string>
+    <string name="guides__guides__joinToTryNote">Free to join. The exercise waits in a new draft.</string>
     <string name="guides__guides__next">Next</string>
     <string name="guides__guides__report">Something wrong in this guide?</string>
     <string name="guides__guides__joinHeading">Write the next chapter here</string>
@@ -67,7 +67,7 @@
     <!-- %1 = count -->
     <plurals name="guides__guides__orderLine">
         <item quantity="one">%1$s guide.</item>
-        <item quantity="few">%1$s guides, in the order the team suggests reading them.</item>
-        <item quantity="other">%1$s guides, in the order the team suggests reading them.</item>
+        <item quantity="few">%1$s guides, in the suggested reading order.</item>
+        <item quantity="other">%1$s guides, in the suggested reading order.</item>
     </plurals>
 </resources>

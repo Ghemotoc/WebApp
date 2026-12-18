@@ -101,7 +101,7 @@ describe('the parent or guardian link', () => {
     const sent: OutgoingEmail[] = [];
     await handleAgeProof(linkRequest(goodBody), options(sent));
     expect(sent[0]?.subject).toBe('@maya.reads asks you to confirm their age on Example');
-    expect(sent[0]?.text).toContain('@maya.reads gave your email');
+    expect(sent[0]?.text).toContain('@maya.reads gave this email');
   });
 
   it('asks for both documents whole, with nothing covered', async () => {

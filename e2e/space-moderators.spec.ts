@@ -90,9 +90,7 @@ test.describe('space moderators (FORUMS-2b, S1-E8-07)', () => {
     await expect(choices.getByRole('checkbox', { name: 'Threads' })).toBeChecked();
     await choices.getByRole('checkbox', { name: 'Members' }).check();
     await owner.getByRole('button', { name: 'Invite as moderator' }).click();
-    await expect(
-      owner.getByText('@teacher is invited. Their powers start when they accept.'),
-    ).toBeVisible();
+    await expect(owner.getByText('@teacher invited. Powers start on accepting.')).toBeVisible();
     await expect(
       owner.getByText('Invited: threads and members. Waiting for them to accept.'),
     ).toBeVisible();
@@ -128,9 +126,7 @@ test.describe('space moderators (FORUMS-2b, S1-E8-07)', () => {
     await expect(page.getByRole('button', { name: 'More for blocker' })).toHaveCount(0);
 
     await page.goto(`${fantasyAddress}/log`);
-    await expect(
-      page.getByText('Only the space’s owner can read its moderation log.'),
-    ).toBeVisible();
+    await expect(page.getByText('Only the owner reads the moderation log.')).toBeVisible();
     await page.context().close();
   });
 

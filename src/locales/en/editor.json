@@ -217,7 +217,7 @@
       "checking": "Readers see it once the check passes. Location data removed.",
       "waiting_for_person": "Flagged by the check, so a moderator decides. Until then readers see “Picture being checked”.",
       "visible": "Passed the check. Location data removed.",
-      "removed": "Readers see “[Removed by the moderation team]” instead. Remove it from the chapter if you like."
+      "removed": "Readers see “[Removed by the moderation team]” instead. Take it out of the chapter if you like."
     }
   },
   "embed": {
@@ -255,7 +255,7 @@
       "music": "Paste a Spotify or Apple Music song, album or playlist. YouTube, Vimeo and Loom videos work too.",
       "video": "Paste a YouTube, Vimeo or Loom video. Spotify and Apple Music work too."
     },
-    "privacyNote": "Readers see a card with the title. Nothing loads until play is pressed.",
+    "privacyNote": "Readers see a card with the title. Nothing loads until they press play.",
     "missingLink": "Paste a link.",
     "adding": "Finding it…",
     "add": "Add",

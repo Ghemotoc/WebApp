@@ -95,7 +95,7 @@ test.describe('staff change a story (S1-E11-08)', () => {
     ).toBeVisible();
 
     const writer = await openAs(browser, 'teen_17', '/notifications');
-    await expect(writer.getByText(/we changed the category of your story/)).toBeVisible();
+    await expect(writer.getByText(/we changed the category of “/)).toBeVisible();
     await expect(
       writer.getByText('This is a short story, not a poem.', { exact: false }),
     ).toBeVisible();

@@ -107,7 +107,7 @@
     "reminderTime": "Ora",
     "quietHoursError": "Alege o oră între 07:00 și 22:00, când memento-urile pot ajunge la cei sub 18 ani.",
     "targetOutOfRange": "Alege între 1 și 600 de minute.",
-    "needsTarget": "Pune întâi o țintă zilnică, ca memento-ul să știe când mai ai de citit.",
+    "needsTarget": "Pune întâi o țintă zilnică, ca memento-ul să știe când ai rămas în urmă.",
     "needsTime": "Alege ora pentru memento.",
     "saved": "Salvat.",
     "saveFailed": "Nu s-a salvat. Încearcă din nou.",

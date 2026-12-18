@@ -98,7 +98,7 @@ test.describe('Staff › Safety contacts (S1-E10-13b)', () => {
     await expect(ownerPage).toHaveURL(/\/staff\/safety-contacts$/);
 
     const moderatorPage = await openAs(browser, 'moderator', '/staff/safety-contacts');
-    await expect(moderatorPage.getByText(/Support keeps them up to date/)).toBeVisible();
+    await expect(moderatorPage.getByText(/Support keeps them current/)).toBeVisible();
     await expect(moderatorPage.getByRole('button', { name: 'Still right' })).toHaveCount(0);
   });
 

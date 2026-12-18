@@ -255,7 +255,7 @@
       "music": "Lipește o melodie, un album sau un playlist de pe Spotify sau Apple Music. Merg și videoclipuri de pe YouTube, Vimeo și Loom.",
       "video": "Lipește un videoclip de pe YouTube, Vimeo sau Loom. Merg și Spotify și Apple Music."
     },
-    "privacyNote": "Cititorii văd un card cu titlul. Nimic nu se încarcă până la play.",
+    "privacyNote": "Cititorii văd un card cu titlul. Nimic nu se încarcă până nu apasă play.",
     "missingLink": "Lipește un link.",
     "adding": "Îl căutăm…",
     "add": "Adaugă",

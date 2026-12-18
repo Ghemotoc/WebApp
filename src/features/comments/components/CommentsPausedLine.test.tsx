@@ -85,7 +85,7 @@ describe('CommentsPausedLine', () => {
     resumeReports('not_active');
     renderWithProviders(<CommentsPausedLine address={address} end={end} canResume />, 'en');
     expect(screen.getByRole('alert')).toHaveTextContent(
-      'This account can’t change its stories right now.',
+      'This account can’t change stories right now.',
     );
   });
 });

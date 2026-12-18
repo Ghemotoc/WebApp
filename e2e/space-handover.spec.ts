@@ -82,7 +82,7 @@ test.describe('handing a space over (IDEAS-3e)', () => {
     const card = page.getByRole('region', { name: 'Hand over this space' });
     await expect(card.getByLabel('The moderator to offer it to')).toBeVisible();
     await card.getByRole('button', { name: 'Offer the space' }).click();
-    await expect(card.getByText(/You offered this space to/)).toBeVisible();
+    await expect(card.getByText(/Offered to/)).toBeVisible();
     await expect(card.getByRole('button', { name: 'Take back the offer' })).toBeVisible();
     await page.context().close();
   });
@@ -120,7 +120,7 @@ test.describe('handing a space over (IDEAS-3e)', () => {
 
   test('the log says who handed the space to whom', async ({ browser }) => {
     const page = await openAs(browser, 'teacher', `/spaces/${slug}/log`);
-    await expect(page.getByText(/accepted the space from .* and is now its owner/)).toBeVisible();
+    await expect(page.getByText(/took over the space from .* who stays a moderator/)).toBeVisible();
     await expect(page.getByText(/offered the space to/)).toBeVisible();
     await page.context().close();
   });

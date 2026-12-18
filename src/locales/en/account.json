@@ -10,7 +10,7 @@
   },
   "handle": {
     "label": "Username",
-    "hint": "3 to 30 characters, for finding and mentioning you. Swearwords, staff look-alikes and copy-cat letters are blocked.",
+    "hint": "3 to 30 characters, used to find and mention you. Swearwords, staff look-alikes and copy-cat letters are blocked.",
     "checking": "Checking…",
     "free": "@{{handle}} is free.",
     "checkFailed": "Couldn’t check now. We’ll check on save.",
@@ -48,13 +48,13 @@
     "signedInAs": "Signed in as {{name}} · @{{handle}}",
     "accountHeading": "Account",
     "usernameHint": "How people find you. Changes once every {{days}} days.",
-    "penNameHint": "Shows on stories instead of the username; empty shows the username. Changes once every {{days}} days.",
+    "penNameHint": "Shows on stories instead of the username. Left empty, the username shows. Changes once every {{days}} days.",
     "nextChange": "You can change it again on {{date}}.",
     "save": "Save",
     "saving": "Saving…",
     "saved": "Saved.",
     "legalHeading": "Legal",
-    "legalText": "Terms, Privacy notice and Community guidelines, with every earlier version.",
+    "legalText": "Terms, Privacy notice and Community guidelines, with earlier versions.",
     "legalLink": "Open the Legal centre",
     "noHandle": "Choose a username first.",
     "contactLink": "Contact and company details",
@@ -74,7 +74,7 @@
   },
   "notice": {
     "heading": "Choose a username",
-    "body": "Pick a username to publish, comment and post. Takes a moment.",
+    "body": "Pick a username to publish, comment and post. It takes a moment.",
     "action": "Set up profile"
   },
   "errors": {
@@ -83,7 +83,7 @@
   },
   "devices": {
     "heading": "Signed-in devices",
-    "body": "Logged in here now. Unknown device? Log it out and change the password.",
+    "body": "Logged in here now. Don’t know a device? Log it out and change the password.",
     "unknownBrowser": "A browser",
     "deviceName": "{{browser}} on {{system}}",
     "thisDevice": "This device",
@@ -104,7 +104,7 @@
     },
     "reporting_pause": {
       "title": "Reporting paused until {{until}}.",
-      "body": "Too many unfounded reports, so reporting is paused for a while. Reading and writing still work."
+      "body": "Too many unfounded reports, so reporting pauses for a while. Reading and writing still work."
     }
   },
   "email": {
@@ -113,7 +113,7 @@
     "private": "Only you see it. Never on the profile.",
     "pending": "Changing to {{email}}. Type both codes to finish.",
     "newLabel": "New email address",
-    "newHint": "A 6-digit code goes to each address. Type both to switch.",
+    "newHint": "Each address gets a 6-digit code. Type both to switch.",
     "change": "Change email",
     "sending": "Sending…",
     "sent": "Codes sent to {{email}} and the current address. The current one works until both are typed.",
@@ -129,7 +129,7 @@
     "confirmCodes": "Confirm the change",
     "checkingCodes": "Checking…",
     "codeAccepted": "This code is right.",
-    "wrongCode": "Wrong or expired code. Check it, or send new ones.",
+    "wrongCode": "Wrong or expired code. Check it, or send new codes.",
     "sendNewCodes": "Send new codes",
     "codesCheckFailed": "Couldn’t check the codes. Try again.",
     "changed": "Done. The email address is now {{email}}.",
@@ -252,7 +252,7 @@
     "documentTitle": "Set up profile · {{productName}}",
     "eyebrow": "Welcome to {{productName}}",
     "heading": "Set up profile",
-    "intro": "Three short steps. Only the username is required; skip the rest.",
+    "intro": "Three short steps. Only the username is required.",
     "stepOf": "Step {{step}} of {{total}}",
     "next": "Next",
     "skip": "Skip",
@@ -263,14 +263,14 @@
     "name": {
       "heading": "Name and language",
       "languageLabel": "Interface language",
-      "languageHint": "Menus and buttons. Opens in Romanian; pick English here or in the language menu. Applies on every device.",
+      "languageHint": "Menus and buttons, on every device. Change it here or in the language menu.",
       "regionLabel": "County (optional)",
       "regionNone": "I’d rather not say",
       "regionHint": "Optional. Used only for the “Popular in your area” shelf. Never tracked."
     },
     "likes": {
       "heading": "What do you like?",
-      "intro": "Pick any. They fill the home screen. Change them in Settings.",
+      "intro": "Pick any. They fill the home page. Change them in Settings.",
       "read": "I like to read",
       "write": "I want to write",
       "topics": "Topics",
@@ -324,7 +324,7 @@
     "email": {
       "label": "School email address",
       "placeholder": "name@yourschool.edu.ro",
-      "hint": "The school-issued address, such as one ending in .edu.ro. Gmail and other personal addresses don’t count.",
+      "hint": "The address the school gave, such as one ending in .edu.ro. Gmail and other personal addresses don’t count.",
       "send": "Send link",
       "sending": "Sending…",
       "status": {
@@ -345,7 +345,7 @@
     },
     "pending": "Teacher badge · pending",
     "linkSent": "Link sent to {{email}}. Open it on any device. Not there? Check spam.",
-    "proofSent": "Received. Checked in about two working days; we’ll notify you. The account works as normal.",
+    "proofSent": "Received. We check it in about two working days and send a notification. The account works as normal.",
     "failures": {
       "signed_out": "Log in again, then try once more.",
       "invalid": "Not an email address yet.",
@@ -359,7 +359,7 @@
     },
     "settings": {
       "heading": "Teacher badge",
-      "intro": "Open private class spaces for students. The profile shows “Teacher”.",
+      "intro": "Open private class spaces for pupils. The profile shows “Teacher”.",
       "have": "You’ve had the Teacher badge since {{date}}.",
       "waitingForStaff": "Being checked. We’ll notify you.",
       "linkWaiting": "Open the link sent to the {{domain}} address by {{date}}.",
@@ -375,7 +375,7 @@
       },
       "documentTitle": "School address · {{productName}}",
       "approved": "It shows on the profile. Class spaces are open.",
-      "waiting_for_staff": "A moderator checks the address belongs to a school. The answer comes in notifications.",
+      "waiting_for_staff": "A moderator checks the address belongs to a school. The answer arrives in notifications.",
       "expired": "Ask for a new one in Settings.",
       "gone": "Already used, or a newer one was sent.",
       "failed": "Try again in a few minutes.",

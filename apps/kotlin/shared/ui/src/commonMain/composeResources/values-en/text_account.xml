@@ -10,7 +10,7 @@
     <string name="account__setup__saving">Saving…</string>
     <string name="account__setup__penNameNotSaved">Username saved, pen name not. Add it in Settings.</string>
     <string name="account__handle__label">Username</string>
-    <string name="account__handle__hint">3 to 30 characters, for finding and mentioning you. Swearwords, staff look-alikes and copy-cat letters are blocked.</string>
+    <string name="account__handle__hint">3 to 30 characters, used to find and mention you. Swearwords, staff look-alikes and copy-cat letters are blocked.</string>
     <string name="account__handle__checking">Checking…</string>
     <!-- %1 = handle -->
     <string name="account__handle__free">@%1$s is free.</string>
@@ -46,14 +46,14 @@
     <!-- %1 = days -->
     <string name="account__settings__usernameHint">How people find you. Changes once every %1$s days.</string>
     <!-- %1 = days -->
-    <string name="account__settings__penNameHint">Shows on stories instead of the username; empty shows the username. Changes once every %1$s days.</string>
+    <string name="account__settings__penNameHint">Shows on stories instead of the username. Left empty, the username shows. Changes once every %1$s days.</string>
     <!-- %1 = date -->
     <string name="account__settings__nextChange">You can change it again on %1$s.</string>
     <string name="account__settings__save">Save</string>
     <string name="account__settings__saving">Saving…</string>
     <string name="account__settings__saved">Saved.</string>
     <string name="account__settings__legalHeading">Legal</string>
-    <string name="account__settings__legalText">Terms, Privacy notice and Community guidelines, with every earlier version.</string>
+    <string name="account__settings__legalText">Terms, Privacy notice and Community guidelines, with earlier versions.</string>
     <string name="account__settings__legalLink">Open the Legal centre</string>
     <string name="account__settings__noHandle">Choose a username first.</string>
     <string name="account__settings__contactLink">Contact and company details</string>
@@ -69,12 +69,12 @@
     <string name="account__settings__groups__download_my_data">Data and downloads</string>
     <string name="account__settings__certificatesLink">Certificates</string>
     <string name="account__notice__heading">Choose a username</string>
-    <string name="account__notice__body">Pick a username to publish, comment and post. Takes a moment.</string>
+    <string name="account__notice__body">Pick a username to publish, comment and post. It takes a moment.</string>
     <string name="account__notice__action">Set up profile</string>
     <string name="account__errors__loadFailed">Couldn’t load your account. Try again.</string>
     <string name="account__errors__saveFailed">Couldn’t save that. Try again.</string>
     <string name="account__devices__heading">Signed-in devices</string>
-    <string name="account__devices__body">Logged in here now. Unknown device? Log it out and change the password.</string>
+    <string name="account__devices__body">Logged in here now. Don’t know a device? Log it out and change the password.</string>
     <string name="account__devices__unknownBrowser">A browser</string>
     <!-- %1 = browser, %2 = system -->
     <string name="account__devices__deviceName">%1$s on %2$s</string>
@@ -95,14 +95,14 @@
     <string name="account__sanction__suspension__body">Reading and data download still work. Publishing, comments and messages pause until then.</string>
     <!-- %1 = until -->
     <string name="account__sanction__reporting_pause__title">Reporting paused until %1$s.</string>
-    <string name="account__sanction__reporting_pause__body">Too many unfounded reports, so reporting is paused for a while. Reading and writing still work.</string>
+    <string name="account__sanction__reporting_pause__body">Too many unfounded reports, so reporting pauses for a while. Reading and writing still work.</string>
     <string name="account__email__heading">Email address</string>
     <string name="account__email__current">Email:</string>
     <string name="account__email__private">Only you see it. Never on the profile.</string>
     <!-- %1 = email -->
     <string name="account__email__pending">Changing to %1$s. Type both codes to finish.</string>
     <string name="account__email__newLabel">New email address</string>
-    <string name="account__email__newHint">A 6-digit code goes to each address. Type both to switch.</string>
+    <string name="account__email__newHint">Each address gets a 6-digit code. Type both to switch.</string>
     <string name="account__email__change">Change email</string>
     <string name="account__email__sending">Sending…</string>
     <!-- %1 = email -->
@@ -120,7 +120,7 @@
     <string name="account__email__confirmCodes">Confirm the change</string>
     <string name="account__email__checkingCodes">Checking…</string>
     <string name="account__email__codeAccepted">This code is right.</string>
-    <string name="account__email__wrongCode">Wrong or expired code. Check it, or send new ones.</string>
+    <string name="account__email__wrongCode">Wrong or expired code. Check it, or send new codes.</string>
     <string name="account__email__sendNewCodes">Send new codes</string>
     <string name="account__email__codesCheckFailed">Couldn’t check the codes. Try again.</string>
     <!-- %1 = email -->
@@ -224,7 +224,7 @@
     <!-- %1 = productName -->
     <string name="account__onboarding__eyebrow">Welcome to %1$s</string>
     <string name="account__onboarding__heading">Set up profile</string>
-    <string name="account__onboarding__intro">Three short steps. Only the username is required; skip the rest.</string>
+    <string name="account__onboarding__intro">Three short steps. Only the username is required.</string>
     <!-- %1 = step, %2 = total -->
     <string name="account__onboarding__stepOf">Step %1$s of %2$s</string>
     <string name="account__onboarding__next">Next</string>
@@ -235,12 +235,12 @@
     <string name="account__onboarding__loadFailed">Couldn’t load the profile. Try again shortly.</string>
     <string name="account__onboarding__name__heading">Name and language</string>
     <string name="account__onboarding__name__languageLabel">Interface language</string>
-    <string name="account__onboarding__name__languageHint">Menus and buttons. Opens in Romanian; pick English here or in the language menu. Applies on every device.</string>
+    <string name="account__onboarding__name__languageHint">Menus and buttons, on every device. Change it here or in the language menu.</string>
     <string name="account__onboarding__name__regionLabel">County (optional)</string>
     <string name="account__onboarding__name__regionNone">I’d rather not say</string>
     <string name="account__onboarding__name__regionHint">Optional. Used only for the “Popular in your area” shelf. Never tracked.</string>
     <string name="account__onboarding__likes__heading">What do you like?</string>
-    <string name="account__onboarding__likes__intro">Pick any. They fill the home screen. Change them in Settings.</string>
+    <string name="account__onboarding__likes__intro">Pick any. They fill the home page. Change them in Settings.</string>
     <string name="account__onboarding__likes__read">I like to read</string>
     <string name="account__onboarding__likes__write">I want to write</string>
     <string name="account__onboarding__likes__topics">Topics</string>
@@ -282,7 +282,7 @@
     <string name="account__teacherBadge__ways__proof__text">A school letter or staff card. Checked in about two working days.</string>
     <string name="account__teacherBadge__email__label">School email address</string>
     <string name="account__teacherBadge__email__placeholder">name@yourschool.edu.ro</string>
-    <string name="account__teacherBadge__email__hint">The school-issued address, such as one ending in .edu.ro. Gmail and other personal addresses don’t count.</string>
+    <string name="account__teacherBadge__email__hint">The address the school gave, such as one ending in .edu.ro. Gmail and other personal addresses don’t count.</string>
     <string name="account__teacherBadge__email__send">Send link</string>
     <string name="account__teacherBadge__email__sending">Sending…</string>
     <string name="account__teacherBadge__email__status__not_email">Not an email address yet.</string>
@@ -299,7 +299,7 @@
     <string name="account__teacherBadge__pending">Teacher badge · pending</string>
     <!-- %1 = email -->
     <string name="account__teacherBadge__linkSent">Link sent to %1$s. Open it on any device. Not there? Check spam.</string>
-    <string name="account__teacherBadge__proofSent">Received. Checked in about two working days; we’ll notify you. The account works as normal.</string>
+    <string name="account__teacherBadge__proofSent">Received. We check it in about two working days and send a notification. The account works as normal.</string>
     <string name="account__teacherBadge__failures__signed_out">Log in again, then try once more.</string>
     <string name="account__teacherBadge__failures__invalid">Not an email address yet.</string>
     <string name="account__teacherBadge__failures__personal_address">Personal address. Use the school one, or upload proof.</string>
@@ -310,7 +310,7 @@
     <string name="account__teacherBadge__failures__too_big">Over 10 MB. Choose a smaller file.</string>
     <string name="account__teacherBadge__failures__no_file">Choose a file first.</string>
     <string name="account__teacherBadge__settings__heading">Teacher badge</string>
-    <string name="account__teacherBadge__settings__intro">Open private class spaces for students. The profile shows “Teacher”.</string>
+    <string name="account__teacherBadge__settings__intro">Open private class spaces for pupils. The profile shows “Teacher”.</string>
     <!-- %1 = date -->
     <string name="account__teacherBadge__settings__have">You’ve had the Teacher badge since %1$s.</string>
     <string name="account__teacherBadge__settings__waitingForStaff">Being checked. We’ll notify you.</string>
@@ -326,7 +326,7 @@
     <!-- %1 = productName -->
     <string name="account__teacherBadge__confirm__documentTitle">School address · %1$s</string>
     <string name="account__teacherBadge__confirm__approved">It shows on the profile. Class spaces are open.</string>
-    <string name="account__teacherBadge__confirm__waiting_for_staff">A moderator checks the address belongs to a school. The answer comes in notifications.</string>
+    <string name="account__teacherBadge__confirm__waiting_for_staff">A moderator checks the address belongs to a school. The answer arrives in notifications.</string>
     <string name="account__teacherBadge__confirm__expired">Ask for a new one in Settings.</string>
     <string name="account__teacherBadge__confirm__gone">Already used, or a newer one was sent.</string>
     <string name="account__teacherBadge__confirm__failed">Try again in a few minutes.</string>

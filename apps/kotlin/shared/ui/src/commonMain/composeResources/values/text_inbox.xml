@@ -5,10 +5,10 @@
     <string name="inbox__documentTitle">Inbox</string>
     <string name="inbox__signedOut">Conectează-te ca să vezi Inbox-ul.</string>
     <string name="inbox__logIn">Conectează-te</string>
-    <string name="inbox__loadFailed">Inbox-ul nu s-a putut încărca. Încearcă din nou peste puțin timp.</string>
+    <string name="inbox__loadFailed">Nu am putut încărca Inbox-ul. Încearcă din nou.</string>
     <string name="inbox__listLabel">Lista din Inbox</string>
     <string name="inbox__markAllRead">Marchează tot ca citit</string>
-    <string name="inbox__markFailed">Notele nu au putut fi marcate ca citite. Încearcă din nou.</string>
+    <string name="inbox__markFailed">Nu am putut marca drept citite. Încearcă din nou.</string>
     <string name="inbox__showOlder">Arată note mai vechi</string>
     <string name="inbox__filters__label">Arată</string>
     <string name="inbox__filters__everything">Tot</string>
@@ -44,8 +44,8 @@
     <string name="inbox__request__inMessages">%1$s e acum în Mesaje</string>
     <!-- %1 = name -->
     <string name="inbox__request__declined">Refuzat. %1$s nu află.</string>
-    <string name="inbox__request__failed">Nu a mers. Încearcă din nou peste puțin timp.</string>
-    <string name="inbox__panel__pick">Alege un mesaj sau o notă ca să o citești aici.</string>
+    <string name="inbox__request__failed">Nu a mers. Încearcă din nou.</string>
+    <string name="inbox__panel__pick">Alege un mesaj sau o notă ca s-o citești aici.</string>
     <string name="inbox__panel__back">Înapoi la Inbox</string>
     <string name="inbox__panel__profile">Profil</string>
     <!-- %1 = name -->
@@ -59,11 +59,11 @@
     <string name="inbox__note__openNote">Deschide în capitol</string>
     <!-- %1 = name -->
     <string name="inbox__note__replyLabel">Răspunde-i lui %1$s</string>
-    <string name="inbox__note__replyHint">Răspunsul ajunge în notele capitolului, nu în Mesaje.</string>
+    <string name="inbox__note__replyHint">Răspunsurile ajung în notele capitolului, nu în Mesaje.</string>
     <string name="inbox__note__reply">Răspunde</string>
     <string name="inbox__note__missing">Scrie mai întâi un răspuns.</string>
     <string name="inbox__note__sent">Răspunsul a fost publicat în notele capitolului.</string>
-    <string name="inbox__note__failed">Răspunsul nu a putut fi publicat. Încearcă din nou peste puțin timp.</string>
+    <string name="inbox__note__failed">Nu am putut publica răspunsul. Încearcă din nou.</string>
     <string name="inbox__decision__titles__comment">Decizie despre un comentariu</string>
     <string name="inbox__decision__titles__story">Decizie despre o poveste</string>
     <string name="inbox__decision__titles__chapter">Decizie despre un capitol</string>
@@ -82,7 +82,7 @@
     <!-- %1 = date -->
     <string name="inbox__decision__byPerson">O persoană din echipă, %1$s</string>
     <string name="inbox__decision__wrong">Crezi că e o greșeală?</string>
-    <string name="inbox__decision__howToAsk">Cere în cel mult 6 luni. Un alt moderator verifică din nou.</string>
+    <string name="inbox__decision__howToAsk">Cere în cel mult 6 luni. Alt moderator verifică din nou.</string>
     <string name="inbox__decision__ask">Cere o nouă verificare</string>
     <string name="inbox__decision__history">Rapoarte și decizii</string>
     <string name="inbox__decision__notFound">Detaliile acestei decizii sunt în</string>
@@ -91,9 +91,9 @@
     <string name="inbox__newChat__title">Chat nou</string>
     <string name="inbox__newChat__close">Închide</string>
     <string name="inbox__newChat__to">Către</string>
-    <string name="inbox__newChat__toHint">Persoanele pe care le urmărești și care pot primi un mesaj de la tine. Scrie ca să restrângi lista.</string>
+    <string name="inbox__newChat__toHint">Persoane urmărite care pot primi un mesaj. Scrie ca să filtrezi.</string>
     <string name="inbox__newChat__peopleFound">Persoane găsite</string>
-    <string name="inbox__newChat__nobodyFound">Nimeni cu acest nume printre persoanele pe care le urmărești.</string>
+    <string name="inbox__newChat__nobodyFound">Nimeni cu acest nume printre cei urmăriți.</string>
     <string name="inbox__newChat__pickSomeone">Alege cui îi scrii.</string>
     <string name="inbox__newChat__writeSomething">Scrie mai întâi un mesaj.</string>
     <string name="inbox__newChat__cancel">Anulează</string>
@@ -103,7 +103,7 @@
     <string name="inbox__settings__messages">Mesaje</string>
     <string name="inbox__settings__emails">Emailuri</string>
     <string name="inbox__settings__emailsTipLabel">Despre emailurile care pleacă mereu</string>
-    <string name="inbox__settings__emailsTip">Deciziile despre postări și emailurile despre cont, siguranță și cele legale pleacă mereu. Fără emailuri de marketing sub 18 ani.</string>
+    <string name="inbox__settings__emailsTip">Deciziile despre postări și emailurile de cont, siguranță și legale pleacă mereu. Fără emailuri de marketing sub 18 ani.</string>
     <string name="inbox__settings__newMessages">Mesaje noi</string>
     <string name="inbox__settings__byEmail">Pe email</string>
     <string name="inbox__settings__off">Oprit</string>
@@ -111,6 +111,6 @@
     <string name="inbox__settings__emailFor">Email pentru %1$s</string>
     <string name="inbox__settings__everyOther">Orele de liniște și celelalte emailuri:</string>
     <string name="inbox__settings__notificationsLink">Setări › Notificări</string>
-    <string name="inbox__settings__loadFailed">Setările nu s-au putut încărca. Încearcă din nou peste puțin timp.</string>
+    <string name="inbox__settings__loadFailed">Nu am putut încărca setările. Încearcă din nou.</string>
     <string name="inbox__settings__saveFailed">Nu s-a putut salva. Încearcă din nou.</string>
 </resources>

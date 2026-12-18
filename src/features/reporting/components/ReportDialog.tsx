@@ -279,6 +279,11 @@ export function ReportDialog(props: ReportDialogProps) {
               {t('dialog.signedOut')}{' '}
               <Link to="/sign-in" className="font-semibold text-link underline">
                 {t('dialog.logIn')}
+              </Link>{' '}
+              {/* The public notice form (S1-E10-02) takes reports from anyone, account or not. */}
+              {t('dialog.orPublicForm')}{' '}
+              <Link to="/report" className="font-semibold text-link underline">
+                {t('dialog.publicForm')}
               </Link>
             </p>
           )}

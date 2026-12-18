@@ -155,7 +155,7 @@ test.describe('comments on a chapter (S1-E6-01)', () => {
     const teacher = await openAs(browser, 'teacher');
     await postComment(teacher, 'One more thought.');
     await expect(teacher.getByRole('alert')).toHaveText(
-      /^You’ve posted a lot of comments\. Wait \d+ minutes? before the next one\.$/,
+      /^Comment limit reached\. Wait \d+ minutes?\.$/,
     );
     await teacher.context().close();
     runSql(
