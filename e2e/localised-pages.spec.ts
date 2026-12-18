@@ -76,7 +76,9 @@ test.describe('Website pages by language (LANG-1)', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
-  test('an older country-and-language address forwards to its new one', async ({ page }) => {
+  test('an older country-and-language address forwards to its new one', async ({ browser }) => {
+    // An English browser, so the plain address stays English after the forward (LANG-3).
+    const page = await (await browser.newContext({ locale: 'en-GB' })).newPage();
     await page.goto('/ro/ro/help');
     await expect(page).toHaveURL(/\/ro\/help$/);
     await page.goto('/ro/en');
