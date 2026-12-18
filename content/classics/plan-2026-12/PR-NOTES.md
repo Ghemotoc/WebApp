@@ -94,4 +94,12 @@ scripts/classics/dec-load/deepen_ws.py downloads linked subpages that the first 
 
 convert_ws.py skipped any table styled "toccolours" because the name contains "toc". Fixed 18 Dec 2026. A scan of the 19,908 packed December books found no other book that lost text to it: the other such tables are edition boxes and page furniture.
 
-US-only short stories stay as separate books, not author collections (Robert, 18 Dec 2026, 20:41 UTC). Their hidden countries stay as they are unless Robert decides to open Canada and New Zealand.
+US-only short stories stay as separate books, not author collections (Robert, 18 Dec 2026, 20:41 UTC).
+
+### US-only books in Canada and New Zealand (18 Dec 2026)
+
+Robert chose "Yes, after a law check" (card, 20:42 UTC). Rule used: the death year of the last person the catalogue names as a writer of the text, introductions included; any contributor without a death year keeps the book hidden.
+- Canada: 271 books, last writer died by 1971. Life + 70 since 30 Dec 2022; Bill C-19 (S.C. 2022, c. 10) clause 280, "No revival of copyright". Read in the bill text on parl.ca; laws-lois.justice.gc.ca refused the automated read.
+- New Zealand: 415 books (the same 271 and 144 more), last writer died by 1975. Life + 50 still applies by the latest reports found (Newsroom, 27 May 2026; H. Stephens, 29 Jun 2026); the Act itself could not be opened. Life + 70 is due by 1 May 2028 under the EU trade agreement (chapter 18), and whether expired works come back is not settled: re-check when the bill is published.
+- Nine books stay US-only because a co-writer or contributor died later or is living.
+- The packs are updated; staging changes in the details_only run after the main load.
