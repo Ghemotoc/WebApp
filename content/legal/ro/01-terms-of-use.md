@@ -1,6 +1,6 @@
 # Termeni de utilizare
 
-**Versiunea 1.4, 15 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.5, 18 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -321,12 +321,15 @@ Ce rămâne după încheiere. Secțiunile 4 (pentru postările de pe forum care 
 
 - Muncim ca ghemotoc să fie sigur și să funcționeze, dar uneori se poate strica.
 - Răspundem pentru răul pe care îl provocăm, cum spune legea. Drepturile tale de consumator rămân.
+- Unii clasici sunt documente istorice pe care nu le susținem. Îi deschizi prin alegerea ta și răspunzi pentru ce faci cu ei.
 
 **Text complet**
 
 Muncim ca ghemotoc să fie sigur, privat și funcțional și să respectăm acești termeni. Nu putem promite că va fi mereu disponibil sau fără greșeli și putem schimba sau scoate funcții; dacă scoatem una pe care te bazezi, îți spunem din timp. Păstrezi garanția legală pe care legea o dă consumatorilor pentru serviciile digitale: dacă ghemotoc nu funcționează cum descriu acești termeni, îl reparăm, iar tu ai remediile prevăzute de lege.
 
 Răspundem pentru răul previzibil pe care îl provocăm încălcând acești termeni sau legea. Nimic din acești termeni nu ne limitează răspunderea pentru deces sau vătămare corporală, pentru răul făcut intenționat sau din neglijență gravă și nici vreun drept pe care îl ai ca consumator și pe care legea nu ne lasă să-l limităm. Nu răspundem pentru ce publică alți oameni, dar acționăm la raportări cum explică acești termeni.
+
+Documente istorice în bibliotecă. Unii clasici din bibliotecă sunt documente istorice ale căror opinii le respingem, de exemplu scrieri politice extremiste de extremă dreaptă sau de extremă stângă. Îi găzduim doar ca oamenii să poată studia și înțelege istoria, iar faptul că găzduim unul nu înseamnă că suntem de acord cu el sau că îl recomandăm. Fiecare e clasificat Adulți, stă în spatele unei note pe care o confirmi înainte de a citi și e ascuns în țările unde legea îl interzice. Deschiderea unuia e alegerea ta. Tu răspunzi pentru ce faci cu ce citești și, în măsura în care legea permite, nu răspundem pentru opiniile, alegerile sau faptele nimănui care îl citește. Asta nu limitează nicio răspundere din paragraful de mai sus pe care legea nu ne lasă să o limităm.
 
 ## 17. Reclamații, legea și instanțele
 
