@@ -10,7 +10,7 @@ desktop app in phase 3 (Robert, 16 Dec 2026).
 | `shared/data/` | The data layer (APPS-3): `GhemotocBackend` (one Supabase client), the repositories, `ScreenState` and the view models | APPS Core |
 | `shared/ui/` | The Compose screens, starting from `App()`; the tabs and pushed screens in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`, `AppRoute`, `AppNavigator`, `RouteScreen()`) | area builders |
 | `androidApp/` | The Android frame: `MainActivity` hosts `PhoneFrame` (Material 3 bottom bar, one history per tab, predictive back, edge to edge; status and button bars in the lilac bar colour; the emblem app icon in `res/mipmap-anydpi/` and the opening screen in `res/values*/themes.xml`; bottom bar clear of the camera cut-out sideways; a double tap opens a screen once; no Google backup or phone-to-phone copy of app data, `res/xml/data_extraction_rules.xml`) | APPS Android |
-| `iosApp/` | The iPhone frame: Apple's own tab bar in SwiftUI (`Shell/RootTabView.swift`) hosts each tab's `TabRoot()` and `SearchRoot()` through the `SharedUi` framework, and `Shell/NavigationHost.swift` gives each tab its own `NavigationStack` for pushed `RouteScreen()`s | APPS Apple |
+| `iosApp/` | The iPhone frame: Apple's own tab bar in SwiftUI (`Shell/RootTabView.swift`) hosts each tab's `TabRoot()` and `SearchRoot()` through the `SharedUi` framework, and `Shell/NavigationHost.swift` gives each tab its own `NavigationStack` for pushed `RouteScreen()`s; `Shell/AppDatabase.swift` builds the one `GhemotocBackend` at launch (APPS-IOS-8) | APPS Apple |
 
 ## Run it
 
@@ -174,6 +174,12 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
 - Ready today: `session` (sign in with email and password, sign out, the sign-in state), `stories`
   (story page, chapter), `reports` (`report_item`) and `blocks` (`set_block`). Add a repository next to
   them for a new area, and add its database functions to `contracts/app-database-allowlist.json` first.
+- iPhone (APPS-IOS-8): `iosApp/Configuration/Config.xcconfig` has `DATABASE_HOST` (the host without
+  `https://`, because `//` starts an xcconfig comment) and `DATABASE_PUBLIC_KEY`, both empty in the repository.
+  Copy `Database.example.xcconfig` to `Database.xcconfig` (git-ignored) to fill them in. At launch
+  `Shell/AppDatabase.swift` reads them from Info.plist and calls `connectPhoneBackend()` in
+  `shared/ui/src/iosMain/.../data/PhoneBackend.kt`, which keeps the backend in `phoneBackend`. With no
+  host the app still opens and screens show their could-not-load state.
 - Logging is off in the client, so no email, token or user text reaches a log (CLAUDE.md rule 12).
 
 ## Rules

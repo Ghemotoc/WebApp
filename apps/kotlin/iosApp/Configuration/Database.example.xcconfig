@@ -1,0 +1,8 @@
+// Example database settings for the iPhone app (APPS-IOS-8). Copy this file to Database.xcconfig
+// in the same folder (that copy is git-ignored, so it never reaches the repository) and fill in:
+//   DATABASE_HOST: the Supabase project's host, without "https://" ("//" starts a comment here).
+//                  For the local Supabase in Docker use localhost:54321.
+//   DATABASE_PUBLIC_KEY: the project's public (publishable or anon) key. Never the secret key:
+//                  the app refuses it (CLAUDE.md rule 2).
+DATABASE_HOST=your-project.supabase.co
+DATABASE_PUBLIC_KEY=sb_publishable_replace_me
