@@ -6,6 +6,7 @@
  */
 package tech.ghemotoc.android
 
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -17,8 +18,17 @@ import tech.ghemotoc.ui.theme.GhemotocTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // Step 1: draw behind the status and navigation bars; the frame keeps content in the safe area.
+        // The bar icons (clock, battery, the three buttons) turn dark by day and light at night,
+        // following the phone's dark theme setting, as the theme below does.
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+
+        // Step 1b: no grey veil behind the three buttons. Android adds one by default so the
+        // buttons stay readable over any app; the frame paints the bar in the lilac bar colour
+        // instead (SystemBarBackdrop), which the dark buttons read well on (APPS-ANDROID-3).
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = false
+        }
 
         // Step 2: show the frame in the generated theme (APPS-2c: colours from src/styles/tokens.css),
         // by day or at night following the phone's dark theme setting.

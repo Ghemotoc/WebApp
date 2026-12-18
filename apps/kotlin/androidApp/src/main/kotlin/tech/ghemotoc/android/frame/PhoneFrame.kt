@@ -15,6 +15,7 @@
  *     back, switched on in AndroidManifest.xml; the navigation library draws the preview).
  *   - The app draws behind the status and navigation bars; the bar and every screen keep their
  *     content inside the safe area (camera cut-out included), never under it (Robert, 16 Dec 2026).
+ *   - The status bar and the button bar are the lilac bar colour on every screen (SystemBarBackdrop).
  */
 package tech.ghemotoc.android.frame
 
@@ -62,25 +63,28 @@ fun PhoneFrame(navController: NavHostController = rememberNavController()) {
     val appNavigator = remember(navController) { NavHostAppNavigator(navController) }
 
     // Step 2: lay out the bar and the screen. safeDrawing keeps content clear of the status bar,
-    // the navigation bar and the camera cut-out in every orientation.
-    Scaffold(
-        contentWindowInsets = WindowInsets.safeDrawing,
-        bottomBar = {
-            if (showsBottomBar(screenRoute)) {
-                PhoneBottomBar(openTab = openTab, onTabTapped = { tapped -> navController.openTab(tapped, openTab) })
-            }
-        },
-    ) { innerPadding ->
-        // Step 3: the screens, with the space the bars leave and those insets marked as used.
-        // Shared screens open others through LocalAppNavigator, never through Android directly.
-        CompositionLocalProvider(LocalAppNavigator provides appNavigator) {
-            NavHost(
-                navController = navController,
-                startDestination = TopLevelDestination.start.route,
-                modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding),
-            ) {
-                TopLevelDestination.entries.forEach { destination -> tabGraph(destination) }
-                composable(SEARCH_ROUTE) { SearchRoot() }
+    // the navigation bar and the camera cut-out in every orientation; SystemBarBackdrop paints
+    // the system bars themselves in the lilac bar colour (APPS-ANDROID-3).
+    SystemBarBackdrop {
+        Scaffold(
+            contentWindowInsets = WindowInsets.safeDrawing,
+            bottomBar = {
+                if (showsBottomBar(screenRoute)) {
+                    PhoneBottomBar(openTab = openTab, onTabTapped = { tapped -> navController.openTab(tapped, openTab) })
+                }
+            },
+        ) { innerPadding ->
+            // Step 3: the screens, with the space the bars leave and those insets marked as used.
+            // Shared screens open others through LocalAppNavigator, never through Android directly.
+            CompositionLocalProvider(LocalAppNavigator provides appNavigator) {
+                NavHost(
+                    navController = navController,
+                    startDestination = TopLevelDestination.start.route,
+                    modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding),
+                ) {
+                    TopLevelDestination.entries.forEach { destination -> tabGraph(destination) }
+                    composable(SEARCH_ROUTE) { SearchRoot() }
+                }
             }
         }
     }
