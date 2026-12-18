@@ -259,6 +259,24 @@ begin
       jsonb_build_object('context_note', work -> 'context_note', 'context_note_views', work -> 'context_note_views',
         'mature_content', work -> 'mature_content'));
   end if;
+  -- Step 3h: a Chinese classic's language tag picks its font face (FONTS-SCRIPTS, PR 932): lzh,
+  -- zh-TW, zh-HK and yue get the Traditional face, plain zh the Simplified one. A classic loaded
+  -- before its pack was retagged (18 Dec 2026) takes the pack's tag on a first load or a
+  -- details_only re-run. Only a move inside the Chinese family is made, so no other classic's
+  -- language can change here; the story is a classic, found by its classic author above.
+  if work ? 'language' and (work ->> 'language') in ('zh', 'lzh', 'zh-TW', 'zh-HK', 'yue', 'cmn')
+     and exists (select 1 from public.stories where stories.id = saved_story_id
+       and stories.classic_author_id is not null
+       and stories.language_code in ('zh', 'lzh', 'zh-TW', 'zh-HK', 'yue', 'cmn')
+       and stories.language_code is distinct from (work ->> 'language')) then
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
+    select owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
+      'Chinese language tag from the pack, for the right font (18 Dec 2026)',
+      jsonb_build_object('language_code', stories.language_code),
+      jsonb_build_object('language_code', work ->> 'language')
+    from public.stories where stories.id = saved_story_id;
+    update public.stories set language_code = work ->> 'language' where stories.id = saved_story_id;
+  end if;
   -- Step 3d: a work that only needed its details (Step 3c) keeps its text as it is.
   if coalesce((work ->> 'details_only')::boolean, false) then
     return clean_title || ': details saved';
