@@ -78,12 +78,12 @@ select lives_ok($$ select public.confirm_historical_document(
 select is(public.get_chapter('statia-meteo-seed01', 'histdoc1') ->> 'body', repeat('cuvânt ', 20),
   'then reads the whole chapter');
 select is((select count(*)::integer from public.historical_document_acceptances), 1,
-  'the member reads their one acceptance (select_own, allowed)');
+  'allowed: historical_document_acceptances_select_own: the member reads their one acceptance');
 select hasnt_column('public', 'historical_document_acceptances', 'story_id',
   'the acceptance names no work (GDPR art. 9)');
 select pg_temp.sign_in_as('00000000-0000-4000-8000-000000000015');
 select is((select count(*)::integer from public.historical_document_acceptances), 0,
-  'another member reads nobody else''s acceptance (select_own, denied)');
+  'denied: historical_document_acceptances_select_own: another member reads nobody else''s acceptance');
 select pg_temp.sign_in_as('00000000-0000-4000-8000-000000000002');
 select throws_ok($$ select public.confirm_historical_document('2026-12-18', 'en', 'I accept.') $$,
   '42501', null, 'an account under 18 can''t accept');
