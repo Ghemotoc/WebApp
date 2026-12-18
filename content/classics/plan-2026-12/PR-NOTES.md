@@ -53,3 +53,19 @@ works-decscriptured holds 25 books:
 - Ink covers.
 
 Russian Wikisource's typo-fix template keeps the misprint in a tooltip. The converter now drops it (`.errortiptext`). works-decrufix reloads the 5 Russian books that carried it.
+
+### Sacred texts, first batch (18 Dec)
+works-decsacred holds 25 sacred texts from the sacred-texts list:
+- Griffith's Rigveda, Ganguli's Mahabharata, Paramananda's Upanishads, Chamberlain's Kojiki, the Pearl of Great Price (1851), the Kybalion and Liber AL;
+- Sahih Muslim, the Homeric and Orphic hymns, the Theogony, Snorra Edda and the Tabula Smaragdina;
+- the Lotus, Diamond, Avatamsaka and Lankavatara sutras, the Liezi, the Taishang Ganying Pian, the Great Learning, the Book of Rites and the Zuozhuan;
+- the Kogo Shui, the Ofudesaki and the Donggyeong Daejeon.
+
+Each was read through (editors' prefaces, notes and commentary cut) and checked word for word. Scripture has ink covers, and the author is the tradition.
+
+29 more are held back. They will be done one at a time after the load:
+- downloads that missed linked pages (the Sanskrit Vedas, Griffith's Atharva-Veda, Rodkinson's Talmud);
+- editors' notes left inside paragraphs (Shijing, Lunyu, Aqdas, Nihon Shoki, Griffith's Ramayan, the Thorpe Eddas);
+- stubs or the wrong work on the page (Mishnah, Zohar, Upanishads index, Griffith's Samaveda, Budge's Book of the Dead booklet);
+- incomplete hadith collections (Tirmidhi, Nasa'i, Ibn Majah);
+- small word-check differences in three Sanskrit texts.

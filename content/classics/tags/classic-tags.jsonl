@@ -24662,3 +24662,28 @@
 {"id": "pon-dec-pohnpeian-bible", "author": "Christian scripture", "title": "Pohnpeian Bible (Parts)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "history", "ancient world"]}
 {"id": "rus-dec-sinodalnyi-perevod-bible", "author": "Christian scripture", "title": "Синодальный перевод (Библия)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "history", "ancient world"]}
 {"id": "spa-dec-reina-valera-1909-bible", "author": "Christian scripture", "title": "Reina-Valera 1909 (Biblia)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "history", "ancient world"]}
+{"id": "ar-dec-sahih-muslim", "author": "Muslim ibn al-Hajjaj", "title": "صحيح مسلم", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "justice", "middle ages"]}
+{"id": "en-dec-kojiki-chamberlain", "author": "Shinto scripture", "title": "Kojiki (Chamberlain)", "genres": ["religion_and_spirituality", "history", "folklore"], "tags": ["myth", "legend", "history", "national identity", "middle ages"]}
+{"id": "en-dec-liber-al-vel-legis", "author": "Aleister Crowley", "title": "Liber AL vel Legis (The Book of the Law)", "genres": ["religion_and_spirituality", "philosophy"], "tags": ["mysticism", "freedom", "the supernatural", "20th century"]}
+{"id": "en-dec-the-hymns-of-the-rigveda-griffith", "author": "Hindu scripture", "title": "The Hymns of the Rigveda (Griffith)", "genres": ["spiritual_poetry", "religion_and_spirituality"], "tags": ["faith", "myth", "nature", "ancient world"]}
+{"id": "en-dec-the-kybalion", "author": "Three Initiates", "title": "The Kybalion", "genres": ["philosophy", "religion_and_spirituality"], "tags": ["mysticism", "20th century"]}
+{"id": "en-dec-the-mahabharata-ganguli", "author": "Hindu scripture", "title": "The Mahabharata (Ganguli)", "genres": ["religion_and_spirituality", "folklore", "philosophy"], "tags": ["war", "myth", "heroes", "morality", "family", "ancient world"]}
+{"id": "en-dec-the-pearl-of-great-price-1851", "author": "Latter Day Saint scripture", "title": "The Pearl of Great Price (1851)", "genres": ["religion_and_spirituality"], "tags": ["faith", "history", "19th century"]}
+{"id": "en-dec-the-upanishads-paramananda", "author": "Hindu scripture", "title": "The Upanishads (Paramananda)", "genres": ["philosophy", "religion_and_spirituality"], "tags": ["mysticism", "death", "faith", "ancient world"]}
+{"id": "grc-dec-homerikoi-hymnoi", "author": "Homer", "title": "Ὁμηρικοὶ ὕμνοι", "genres": ["spiritual_poetry", "narrative_poetry"], "tags": ["myth", "legend", "ancient world"]}
+{"id": "grc-dec-orphikoi-hymnoi", "author": "Orphic tradition", "title": "Ὀρφικοὶ ὕμνοι", "genres": ["spiritual_poetry"], "tags": ["myth", "mysticism", "nature", "ancient world"]}
+{"id": "grc-dec-theogonia", "author": "Hesiod", "title": "Θεογονία", "genres": ["epic_poetry"], "tags": ["myth", "power", "ancient world"]}
+{"id": "ja-dec-kogo-shui", "author": "Inbe no Hironari", "title": "古語拾遺", "genres": ["history", "religion_and_spirituality"], "tags": ["myth", "history", "faith", "middle ages"]}
+{"id": "ja-dec-ofudesaki", "author": "Nakayama Miki", "title": "おふでさき", "genres": ["spiritual_poetry", "religion_and_spirituality"], "tags": ["faith", "mysticism", "19th century"]}
+{"id": "ko-dec-donggyeong-daejeon", "author": "Choe Je-u", "title": "東經大全", "genres": ["religion_and_spirituality", "philosophy"], "tags": ["faith", "morality", "mysticism", "19th century"]}
+{"id": "la-dec-tabula-smaragdina", "author": "Hermetic writings", "title": "Tabula Smaragdina", "genres": ["philosophy", "religion_and_spirituality"], "tags": ["mysticism", "magic", "ancient world"]}
+{"id": "non-dec-snorra-edda", "author": "Snorri Sturluson", "title": "Snorra Edda", "genres": ["folklore", "writing_and_craft"], "tags": ["myth", "legend", "middle ages"]}
+{"id": "zh-dec-chunqiu-zuozhuan", "author": "Confucian scripture", "title": "春秋左氏傳", "genres": ["history"], "tags": ["war", "politics", "history", "power", "ancient world"]}
+{"id": "zh-dec-daxue", "author": "Confucian scripture", "title": "大學", "genres": ["philosophy"], "tags": ["morality", "education", "politics", "ancient world"]}
+{"id": "zh-dec-huayan-jing", "author": "Buddhist scripture", "title": "大方廣佛華嚴經", "genres": ["religion_and_spirituality", "philosophy"], "tags": ["faith", "mysticism", "ancient world"]}
+{"id": "zh-dec-jingang-jing", "author": "Buddhist scripture", "title": "金剛般若波羅蜜經", "genres": ["religion_and_spirituality", "philosophy"], "tags": ["faith", "mysticism", "ancient world"]}
+{"id": "zh-dec-lengqie-jing", "author": "Buddhist scripture", "title": "楞伽阿跋多羅寶經", "genres": ["religion_and_spirituality", "philosophy"], "tags": ["faith", "mysticism", "ancient world"]}
+{"id": "zh-dec-liezi", "author": "Taoist scripture", "title": "列子", "genres": ["philosophy", "religion_and_spirituality"], "tags": ["mysticism", "death", "dreams", "ancient world"]}
+{"id": "zh-dec-liji", "author": "Confucian scripture", "title": "禮記", "genres": ["philosophy", "religion_and_spirituality"], "tags": ["morality", "family", "education", "ancient world"]}
+{"id": "zh-dec-miaofa-lianhua-jing", "author": "Buddhist scripture", "title": "妙法蓮華經", "genres": ["religion_and_spirituality", "philosophy"], "tags": ["faith", "mysticism", "ancient world"]}
+{"id": "zh-dec-taishang-ganying-pian", "author": "Taoist scripture", "title": "太上感應篇", "genres": ["religion_and_spirituality", "philosophy"], "tags": ["morality", "faith", "ancient world"]}
