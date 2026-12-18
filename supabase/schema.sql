@@ -97473,13 +97473,13 @@ GRANT SELECT ON TABLE "public"."class_point_gifts" TO "authenticated";
 
 
 
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."classic_authors" TO "service_role";
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."classic_author_old_slugs" TO "service_role";
 GRANT SELECT ON TABLE "public"."classic_author_old_slugs" TO "anon";
 GRANT SELECT ON TABLE "public"."classic_author_old_slugs" TO "authenticated";
 
 
 
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."classic_authors" TO "service_role";
 GRANT SELECT ON TABLE "public"."classic_authors" TO "anon";
 GRANT SELECT ON TABLE "public"."classic_authors" TO "authenticated";
 
