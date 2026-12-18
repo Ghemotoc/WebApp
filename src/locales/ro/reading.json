@@ -395,19 +395,6 @@
     "join": "Înscrie-te gratuit",
     "saveFailed": "Răspunsul nu a putut fi salvat. Încearcă din nou peste puțin timp."
   },
-  "historicalGate": {
-    "title": "Un document istoric",
-    "work": "<work>{{title}}</work> de {{author}} ({{year}}) este un document istoric.",
-    "workNoYear": "<work>{{title}}</work> de {{author}} este un document istoric.",
-    "why": "Mulți cititori îi vor găsi opiniile jignitoare sau periculoase. O publicăm needitată, cuvânt cu cuvânt, ca cititorii să poată studia istoria și înțelege cum s-au răspândit aceste idei. Nu împărtășim, nu sprijinim și nu susținem opiniile ei.",
-    "acceptance": "Citirea ei e alegerea ta. Deschizând-o, accepți că o citești pe propria răspundere și că, în măsura în care legea permite, nu răspundem pentru ce faci tu sau altcineva ca urmare (<terms>Termeni de utilizare, secțiunea 16</terms>).",
-    "confirm": "Înțeleg și accept, deschide",
-    "saveFailed": "Acceptarea nu a putut fi salvată. Încearcă din nou peste puțin timp.",
-    "noteTitle": "Notă de context",
-    "noteBody": "Acesta este un document istoric, publicat needitat pentru studiu și înțelegere. Conține idei care promovează violența sau ura. Nu le împărtășim, nu le sprijinim și nu le susținem. Îl citești pe propria răspundere.",
-    "whyWePublish": "De ce îl publicăm",
-    "side": "Document istoric. Nu îi aprobăm ideile. Îl citești pe propria răspundere."
-  },
   "poem": {
     "stanza": "Strofa {{number}}",
     "layout": "o poezie"

@@ -7,14 +7,15 @@
  * every other chapter, below 1280 px, where the reader has no left rail for HistoricalSideNote,
  * it is the short side note in the same place, so no chapter goes without it (B25 frame 3 draws
  * the rail only; a builder's reading for narrower screens, noted in the pull request).
- * The words come from the reading locale files (historicalGate.*), which staff can edit in
+ * The words come from the historicalDocument locale files (historicalGate.*), which staff can edit in
  * Staff › Website › Interface text without a release (S1-E11-18): one fixed text per interface
  * language, never written per book and never in the blurb.
  * Who shows it: ChapterReading (RowText), lazily, only for a historical document.
  * What it calls next: nothing; "Why we publish it" links to Terms of use section 16.
  */
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+
+import { useHistoricalTranslation } from '../registerHistoricalTranslations';
 
 import { HISTORICAL_TERMS_ADDRESS } from './HistoricalGateParts';
 
@@ -25,7 +26,7 @@ import { HISTORICAL_TERMS_ADDRESS } from './HistoricalGateParts';
  * @returns the note
  */
 export function HistoricalContextNote(props: { isFirstChapter: boolean }) {
-  const { t } = useTranslation('reading');
+  const { t } = useHistoricalTranslation();
   // Step 1: the full note opens the first chapter at every width; elsewhere the short note shows
   // only where there is no left rail (under 1280 px, `xl:hidden`).
   const where = props.isFirstChapter ? '' : 'xl:hidden';

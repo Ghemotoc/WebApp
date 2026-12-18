@@ -37,6 +37,7 @@ import { rememberVisitorSaidMature } from '@/lib/visitorMature';
 import { historicalDocumentOf } from '../api/historicalDocument';
 import { confirmMatureContent, type MatureGateAsk } from '../api/matureGate';
 
+import { useHistoricalTranslation } from '../registerHistoricalTranslations';
 import { HistoricalAnswerActions, HistoricalGateSentence } from './HistoricalGateParts';
 
 /** What the gate needs to say which work it stands in front of. */
@@ -265,6 +266,7 @@ function GateWords(props: MatureGateProps) {
  */
 export function MatureGate(props: MatureGateProps) {
   const { t } = useTranslation('reading');
+  const { t: historicalT } = useHistoricalTranslation();
   const dialogRef = useOpenOnDraw();
   const goBack = useGoBack();
   const historical = historicalDocumentOf(props.historical ?? null);
@@ -284,7 +286,7 @@ export function MatureGate(props: MatureGateProps) {
       <div className="flex flex-col items-center gap-4">
         <ActionIcon name="shield" size={32} className="text-ink-heading" />
         <h2 id="mature-gate-title" className="m-0 font-heading type-title text-ink-heading">
-          {historical !== null ? t('historicalGate.title') : t('matureGate.title')}
+          {historical !== null ? historicalT('historicalGate.title') : t('matureGate.title')}
         </h2>
         <GateWords {...props} />
         {asksAcceptance ? (

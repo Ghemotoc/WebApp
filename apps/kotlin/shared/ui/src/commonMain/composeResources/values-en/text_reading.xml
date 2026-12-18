@@ -506,19 +506,6 @@
     <string name="reading__matureGate__logIn">Log in</string>
     <string name="reading__matureGate__join">Join free</string>
     <string name="reading__matureGate__saveFailed">The answer couldn’t be saved. Try again in a moment.</string>
-    <string name="reading__historicalGate__title">A historical document</string>
-    <!-- %1 = title, %2 = author, %3 = year -->
-    <string name="reading__historicalGate__work">&lt;work&gt;%1$s&lt;/work&gt; by %2$s (%3$s) is a historical document.</string>
-    <!-- %1 = title, %2 = author -->
-    <string name="reading__historicalGate__workNoYear">&lt;work&gt;%1$s&lt;/work&gt; by %2$s is a historical document.</string>
-    <string name="reading__historicalGate__why">Many readers will find its views offensive or dangerous. We publish it unedited, word for word, so readers can study history and understand how these ideas spread. We don’t share, support or endorse its views.</string>
-    <string name="reading__historicalGate__acceptance">Reading it is your own choice. By opening it, you accept that you read it on your own responsibility and that, as far as the law allows, we aren’t responsible for what you or anyone else does as a result (&lt;terms&gt;Terms of use, section 16&lt;/terms&gt;).</string>
-    <string name="reading__historicalGate__confirm">I understand and accept, open it</string>
-    <string name="reading__historicalGate__saveFailed">The acceptance couldn’t be saved. Try again in a moment.</string>
-    <string name="reading__historicalGate__noteTitle">Context note</string>
-    <string name="reading__historicalGate__noteBody">This is a historical document, published unedited for study and understanding. It holds views that promote violence or hatred. We don’t share, support or endorse them. You read it on your own responsibility.</string>
-    <string name="reading__historicalGate__whyWePublish">Why we publish it</string>
-    <string name="reading__historicalGate__side">Historical document. We do not endorse its views. You read it on your own responsibility.</string>
     <!-- %1 = number -->
     <string name="reading__poem__stanza">Stanza %1$s</string>
     <string name="reading__poem__layout">a poem</string>

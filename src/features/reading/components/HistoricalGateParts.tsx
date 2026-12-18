@@ -35,6 +35,7 @@ import {
   historicalViewLine,
   type HistoricalDocument,
 } from '../api/historicalDocument';
+import { useHistoricalTranslation } from '../registerHistoricalTranslations';
 
 /** Where the acceptance line points: Terms of use, section 16 (the waiver; LEGAL, 18 Dec 2026). */
 export const HISTORICAL_TERMS_ADDRESS = '/legal/terms#section-16';
@@ -52,7 +53,7 @@ export interface HistoricalGateWork {
  * @returns the paragraph
  */
 function AcceptanceLine() {
-  const { t } = useTranslation('reading');
+  const { t } = useHistoricalTranslation();
   return (
     <p className="m-0 type-body text-ink">
       <Trans
@@ -73,7 +74,7 @@ function AcceptanceLine() {
  * @returns the two paragraphs
  */
 export function HistoricalGateSentence({ title, author, historical }: HistoricalGateWork) {
-  const { t, i18n } = useTranslation('reading');
+  const { t, i18n } = useHistoricalTranslation();
   // Board B25: the page follows the interface language, whatever the work's own language.
   const viewLine = historicalViewLine(historical, i18n.language);
   const workKey = historical.year === null ? 'historicalGate.workNoYear' : 'historicalGate.work';
@@ -116,7 +117,7 @@ function shownWords(t: (key: string) => string): string {
  */
 function useAcceptAndOpen(historical: HistoricalDocument, isMember: boolean) {
   const queryClient = useQueryClient();
-  const { t, i18n } = useTranslation('reading');
+  const { t, i18n } = useHistoricalTranslation();
   return useMutation({
     mutationFn: async () => {
       if (isMember) {
@@ -148,6 +149,7 @@ export function HistoricalAnswerActions(props: {
   goBackButton: ReactNode;
 }) {
   const { t } = useTranslation('reading');
+  const { t: historicalT } = useHistoricalTranslation();
   const { userId } = useSession();
   const acceptAndOpen = useAcceptAndOpen(props.historical, userId !== null);
   return (
@@ -160,12 +162,12 @@ export function HistoricalAnswerActions(props: {
           onClick={() => acceptAndOpen.mutate()}
           className={buttonClassName({ variant: 'primary', size: 'lg' })}
         >
-          {t('historicalGate.confirm')}
+          {historicalT('historicalGate.confirm')}
         </button>
         {props.goBackButton}
       </div>
       {acceptAndOpen.isError ? (
-        <Notice tone="error">{t('historicalGate.saveFailed')}</Notice>
+        <Notice tone="error">{historicalT('historicalGate.saveFailed')}</Notice>
       ) : null}
       <p className="m-0 type-meta text-ink-muted">
         {userId !== null ? t('matureGate.askedOnce') : t('matureGate.askedEachVisit')}

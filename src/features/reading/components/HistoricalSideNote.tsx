@@ -6,12 +6,13 @@
  * It takes the left advert's place (the right rail keeps its advert) and stays in view as the
  * page scrolls: the `.tmc-reader-rail--left` classes in styles/index.css draw it from 1280 px,
  * sticky under the chapter bar. Under 1280 px HistoricalContextNote shows the same words above
- * the text instead. Words from the reading locale files (historicalGate.*), editable by staff.
+ * the text instead. Words from the historicalDocument locale files (historicalGate.*), editable by staff.
  * Who shows it: ChapterReading (ReaderRow), lazily, only for a historical document.
  * What it calls next: nothing; "Why we publish it" links to Terms of use section 16.
  */
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+
+import { useHistoricalTranslation } from '../registerHistoricalTranslations';
 
 import { HISTORICAL_TERMS_ADDRESS } from './HistoricalGateParts';
 
@@ -21,7 +22,7 @@ import { HISTORICAL_TERMS_ADDRESS } from './HistoricalGateParts';
  * @returns the note in the left rail
  */
 export function HistoricalSideNote() {
-  const { t } = useTranslation('reading');
+  const { t } = useHistoricalTranslation();
   return (
     <aside
       role="note"
