@@ -128,6 +128,27 @@ When a rule changes in `src/lib/`, change its port, add a case, and run `npm run
 the cases into `RuleCases.kt` (the phone test runs can't read repository files). CI
 (`npm run apps:rules:check`) fails when the copy drifts.
 
+## Google Play build (APPS-ANDROID-5)
+
+`./gradlew :androidApp:bundleRelease` builds the Android App Bundle (`.aab`) that Google Play
+takes, shrunk by R8 (rules in `androidApp/proguard-rules.pro`). CI builds it unsigned on every
+pull request, so a change that breaks the release build is caught early.
+
+Signing uses an upload key that never goes in the repository (`*.jks` and `*.keystore` are
+ignored). Once the Play account exists:
+
+1. Make the upload key once, on the Mac: `keytool -genkeypair -v -keystore ~/ghemotoc-upload.jks -keyalg RSA -keysize 4096 -validity 10000 -alias upload`.
+   Keep the file and both passwords in the password manager.
+2. Put four lines in `~/.gradle/gradle.properties` (outside the repository):
+   `GHEMOTOC_UPLOAD_STORE_FILE`, `GHEMOTOC_UPLOAD_STORE_PASSWORD`, `GHEMOTOC_UPLOAD_KEY_ALIAS`
+   (`upload`) and `GHEMOTOC_UPLOAD_KEY_PASSWORD`. Environment variables with the same names work too.
+3. Run `./gradlew :androidApp:bundleRelease`; the signed bundle is
+   `androidApp/build/outputs/bundle/release/androidApp-release.aab`.
+4. In the Play Console, turn on Play App Signing (Google keeps the real app key) and upload the bundle.
+
+Raise `versionCode` (and `versionName`) in `androidApp/build.gradle.kts` before every upload:
+Play refuses a number it has seen before.
+
 ## Rules
 
 - Layouts follow the window width (`layoutForWidth()`), never the device name. Safe areas stay on.
