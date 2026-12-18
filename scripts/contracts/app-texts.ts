@@ -34,6 +34,7 @@ export const staffFiles: readonly string[] = [
   'forumsAdmin',
   'guidesAdmin',
   'moderation',
+  'settings',
   'sponsors',
   'staff',
   'tagsAdmin',
@@ -104,7 +105,6 @@ export const appFiles: readonly string[] = [
   'reporting',
   'safety',
   'search',
-  'settings',
   'settingsReading',
   'sharing',
   'sketch',
@@ -150,6 +150,20 @@ export type AppText =
 const pluralEndings = ['zero', 'one', 'two', 'few', 'many', 'other'] as const;
 
 /**
+ * Staff parts of member locale files that a staff key alone doesn't catch (APPS-2e): the staff
+ * data request pages, the staff side of the Writers' hub, and the maintenance page's staff
+ * sign-in, which no app offers because staff can't sign in to an app (Robert, 1 Dec 2026).
+ * Each is a file name and key path.
+ */
+export const staffKeyPaths: readonly string[] = [
+  'common.maintenance.staffLine',
+  'common.maintenance.staffSignIn',
+  'dataRequests.new',
+  'dataRequests.page',
+  'hub.hubStaff',
+];
+
+/**
  * Says whether a key belongs to staff and must be dropped from the apps.
  *
  * @param key one key from a locale file.
@@ -157,6 +171,19 @@ const pluralEndings = ['zero', 'one', 'two', 'few', 'many', 'other'] as const;
  */
 export function isStaffKey(key: string): boolean {
   return key === 'staff' || key.startsWith('admin');
+}
+
+/**
+ * Says whether a text belongs to staff: one of its keys is a staff key, or it sits under one
+ * of the staff parts listed in `staffKeyPaths`.
+ *
+ * @param path the file name and the keys leading to the text.
+ * @returns true when the text must stay out of the apps.
+ */
+export function isStaffPath(path: readonly string[]): boolean {
+  if (path.slice(1).some(isStaffKey)) return true;
+  const dotted = path.join('.');
+  return staffKeyPaths.some((part) => dotted === part || dotted.startsWith(`${part}.`));
 }
 
 /**
@@ -217,8 +244,8 @@ export function flattenGroup(
   const pluralTexts = new Map<string, Record<string, string>>();
 
   for (const [key, value] of Object.entries(node)) {
-    // Step 2: staff keys never reach an app.
-    if (isStaffKey(key)) continue;
+    // Step 2: staff texts never reach an app.
+    if (isStaffPath([...path, key])) continue;
 
     // Step 3: lists, plural forms, plain texts and nested groups each go their own way.
     const plural = typeof value === 'string' ? pluralPart(key, bases) : undefined;

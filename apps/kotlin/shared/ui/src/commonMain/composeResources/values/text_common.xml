@@ -214,8 +214,6 @@
     <string name="common__maintenance__body">Cititul și publicatul fac o scurtă pauză. Tot ce ai salvat e în siguranță.</string>
     <string name="common__maintenance__checkAgain">Verifică din nou</string>
     <string name="common__maintenance__checking">Verificăm…</string>
-    <string name="common__maintenance__staffLine">Echipa se poate conecta în continuare.</string>
-    <string name="common__maintenance__staffSignIn">Conectare pentru echipă</string>
     <string name="common__offline__offline">Fără internet. Paginile se încarcă din nou când revii online.</string>
     <string name="common__offline__backOnline">Ești din nou online.</string>
     <string name="common__actions__report">Raportează</string>
