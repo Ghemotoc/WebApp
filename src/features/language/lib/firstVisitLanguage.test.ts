@@ -1,40 +1,34 @@
 /**
- * Tests for firstVisitLanguage (bundle MARKETS-2, part a; story S1-E11-31): the language a visitor
- * sees on a first visit, from their connection's country.
+ * Tests for the first-visit language (LANG-3): the browser's own language when the site offers
+ * it, English otherwise, and never a language from the visitor's location.
  */
 import { describe, expect, it } from 'vitest';
 
 import { firstVisitLanguage } from './firstVisitLanguage';
 
 describe('firstVisitLanguage', () => {
-  it('a Swedish visitor reads in English while Swedish is closed', () => {
-    expect(firstVisitLanguage('SE', ['en', 'ro'])).toBe('en');
+  it('reads a Romanian browser in Romanian and an English one in English', () => {
+    expect(firstVisitLanguage('/', ['ro-RO', 'en'], ['en', 'ro'])).toBe('ro');
+    expect(firstVisitLanguage('/help', ['en-GB'], ['en', 'ro'])).toBe('en');
   });
 
-  it('a Swedish visitor reads in Swedish once staff open it', () => {
-    expect(firstVisitLanguage('SE', ['en', 'ro', 'sv'])).toBe('sv');
+  it('gives English when the browser prefers no language the site offers', () => {
+    expect(firstVisitLanguage('/', ['fr-FR', 'de'], ['en', 'ro'])).toBe('en');
+    expect(firstVisitLanguage('/', [], ['en', 'ro'])).toBe('en');
   });
 
-  it('Danish and Norwegian visitors get their own open language', () => {
-    expect(firstVisitLanguage('DK', ['en', 'ro', 'da'])).toBe('da');
-    expect(firstVisitLanguage('NO', ['en', 'ro', 'nb'])).toBe('nb');
+  it('takes the first preferred language the site offers', () => {
+    expect(firstVisitLanguage('/', ['fr', 'ro', 'en'], ['en', 'ro'])).toBe('ro');
   });
 
-  it('a Norwegian visitor doesn’t get Swedish just because Swedish is open', () => {
-    expect(firstVisitLanguage('NO', ['en', 'ro', 'sv'])).toBe('en');
+  it('gives a Nordic language only once staff opened it, Norwegian included', () => {
+    expect(firstVisitLanguage('/', ['sv-SE'], ['en', 'ro'])).toBe('en');
+    expect(firstVisitLanguage('/', ['sv-SE'], ['en', 'ro', 'sv'])).toBe('sv');
+    expect(firstVisitLanguage('/', ['no'], ['en', 'ro', 'nb'])).toBe('nb');
   });
 
-  it('visitors from Romania and Moldova keep Romanian first', () => {
-    expect(firstVisitLanguage('RO', ['en', 'ro', 'sv'])).toBe('ro');
-    expect(firstVisitLanguage('MD', ['en', 'ro'])).toBe('ro');
-  });
-
-  it('a visitor from an English-speaking country reads in English', () => {
-    expect(firstVisitLanguage('GB', ['en', 'ro'])).toBe('en');
-    expect(firstVisitLanguage('US', ['en', 'ro'])).toBe('en');
-  });
-
-  it('an unknown country changes nothing, so the default stays', () => {
-    expect(firstVisitLanguage(null, ['en', 'ro'])).toBeNull();
+  it('leaves an address that names its own language to the page', () => {
+    expect(firstVisitLanguage('/ro/help', ['en-GB'], ['en', 'ro'])).toBeNull();
+    expect(firstVisitLanguage('/sv', ['ro'], ['en', 'ro', 'sv'])).toBeNull();
   });
 });

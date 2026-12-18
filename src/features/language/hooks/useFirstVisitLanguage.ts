@@ -1,19 +1,19 @@
 /**
- * useFirstVisitLanguage: on a first visit, shows the site in the language for the visitor's
- * country (bundle MARKETS-2, part a; story S1-E11-31; the rule is in ../lib/firstVisitLanguage.ts).
+ * useFirstVisitLanguage: on a first visit, shows the site in the browser's own language once the
+ * open languages are known (LANG-3, replacing the country rule of MARKETS-2a; the rule is in
+ * ../lib/firstVisitLanguage.ts). main.tsx already started in English or Romanian by the same rule;
+ * this adds a language staff opened later (Swedish, Danish, Norwegian).
  *
  * It runs once per page load and only while this browser holds no language choice: a language the
  * visitor picked, or their account's language (useAccountLanguage saves it to this browser), always
  * wins. It doesn't save its own answer, so when staff later open Swedish, a Swedish visitor who
  * never picked a language gets Swedish on their next visit.
- * Who calls it: AppLayout, once for the whole app. What it calls: /api/signup-context for the
- * connection's country (the country is never stored here), the languages table for the open
- * languages, then i18next to switch the screen.
+ * Who calls it: AppLayout, once for the whole app. What it calls: the languages table for the open
+ * languages, then i18next to switch the screen. The browser's language is read, never stored.
  */
 import { useContext, useEffect } from 'react';
 import { I18nContext } from 'react-i18next';
 
-import { fetchSignupCountry } from '@/features/auth/api/signupContext';
 import { hasDeviceLanguage } from '@/lib/language-preference';
 import type { InterfaceLanguage } from '@/schemas/interfaceLanguages';
 
@@ -34,7 +34,7 @@ async function readOpenLanguages(): Promise<readonly InterfaceLanguage[]> {
   }
 }
 
-/** Shows a first-time visitor the language for their country. */
+/** Shows a first-time visitor the browser's own language, when the site offers it. */
 export function useFirstVisitLanguage(): void {
   // The one translation instance, as in useAccountLanguage (a stable object across changes).
   const { i18n } = useContext(I18nContext);
@@ -44,15 +44,19 @@ export function useFirstVisitLanguage(): void {
     if (hasDeviceLanguage()) return undefined;
     const choicesBefore = languageChoiceCount();
     async function applyHint() {
-      // Step 2: the country and the open languages, side by side.
-      const [{ country }, openLanguages] = await Promise.all([
-        fetchSignupCountry(),
-        readOpenLanguages(),
-      ]);
+      // Step 2: the open languages.
+      const openLanguages = await readOpenLanguages();
       // Step 3: the visitor (or their account) may have chosen while we asked; that choice wins.
       if (!isMounted || hasDeviceLanguage() || languageChoiceCount() !== choicesBefore) return;
-      const hinted = firstVisitLanguage(country, openLanguages);
-      if (hinted !== null && i18n.language !== hinted) await i18n.changeLanguage(hinted);
+      const hinted = firstVisitLanguage(
+        window.location.pathname,
+        navigator.languages,
+        openLanguages,
+      );
+      // English and Romanian were already settled by the same rule when the app started
+      // (main.tsx); only a language staff opened later is new here.
+      if (hinted === null || alwaysOpenLanguages.includes(hinted)) return;
+      if (i18n.language !== hinted) await i18n.changeLanguage(hinted);
     }
     // A failed hint is not worth telling anyone about: the page simply stays in the default.
     void applyHint().catch(() => undefined);

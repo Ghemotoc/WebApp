@@ -4,7 +4,7 @@
 A writer-first social platform for stories, poems, essays and discussion. Stage 1 only:
 writing, reading, comments, follows, forums with user-created spaces, private
 messages, reporting and moderation, contextual banners, admin site.
-Launch: Romania first (decided 17 Oct 2026); English-speaking countries open later, one by one. The website is English at its plain addresses and every other language adds its code in front (`/ro/help`); Discover, its lists, the forums list and Contact us follow the same rule in English and Romanian (`/ro/discover`, LANG-2); no address carries a country, and the language menu switches (Robert, 17 Dec 2026, LANG-1; replaces "the interface opens in Romanian for everyone" and the `/<country>/<language>/` addresses).
+Launch: Romania first (decided 17 Oct 2026); English-speaking countries open later, one by one. The website is English at its plain addresses and every other language adds its code in front (`/ro/help`); Discover, its lists, the forums list and Contact us follow the same rule in English and Romanian (`/ro/discover`, LANG-2); no address carries a country, and the language menu switches. A first visit opens in the browser's own language when the site offers it (else English), never one from the visitor's location, and the menu's choice is remembered (LANG-3) (Robert, 17 Dec 2026, LANG-1; replaces "the interface opens in Romanian for everyone" and the `/<country>/<language>/` addresses).
 Users include minors (13+) once the platform goes live. The March 2027 MVP is for invited adults only (decided 17 Oct 2026, 12:44): the Yoti age check, parental consent, data-rights screens and Google staff sign-in come after March, so stories that build them are not in the March order. Keep the database ready for them (birth_year, age_band(), is_staff_session() stubs) so they slot in later. Design rules (covers, doodles, rows) are in the DoD.
 Read @docs/architecture.md and @docs/definition-of-done.md before planning.
 Decisions with dates and sources are in docs/decisions.md. Stories are in docs/stories/.
@@ -12,7 +12,7 @@ Decisions with dates and sources are in docs/decisions.md. Stories are in docs/s
 ## Stack
 - React + Vite + TypeScript (strict) + Tailwind + shadcn/ui + React Router + TanStack Query
 - Supabase (EU region): Postgres with row-level security, Auth, Storage, Edge Functions (Deno), pg_cron
-- i18next with locales in src/locales/ro and src/locales/en
+- i18next with locales in src/locales/ro and src/locales/en (first visit: the browser's language, LANG-3)
 - Apps: every app (iPhone, iPad, Android phones and tablets; Mac, Windows and Linux later) is Kotlin Multiplatform with Compose Multiplatform in `apps/kotlin/`, with Apple's own tab bar and navigation on iPhone and iPad (Robert, 1 Dec 2026; ADR 0017; replaces Tauri and Capacitor). The website stays React at the repository root. Building started 16 Dec 2026. See "Apps" below.
 - Web hosting: Cloudflare Pages (decided 17 Oct 2026, 12:57), project `ghemotoc`, connected to this repository through Cloudflare's GitHub app: it builds `main` (`npm run build`, output `dist`) and gives every pull request a preview link. No GitHub Actions deploy job. The visitor's country comes from `CF-IPCountry` / `request.cf.country` in a Pages Function.
 - Node.js 24 LTS everywhere: `.nvmrc`, `engines` in package.json, CI and Cloudflare (decided 17 Oct 2026, 13:18).
