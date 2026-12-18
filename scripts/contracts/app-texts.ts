@@ -84,6 +84,7 @@ export const appFiles: readonly string[] = [
   'editor',
   'forums',
   'guides',
+  'historicalDocument',
   'hub',
   'inbox',
   'joinPrompt',

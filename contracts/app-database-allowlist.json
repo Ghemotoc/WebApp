@@ -39,6 +39,7 @@
     "check_invite",
     "clear_my_sign_in_failures",
     "close_member_hint",
+    "confirm_historical_document",
     "confirm_mature_content",
     "count_search",
     "create_reading_list",

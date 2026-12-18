@@ -13,6 +13,8 @@
  *     together with the 18 or over answer the 18+ rating asks of visitors (visitorAdult.ts).
  *   - 'age_check' (B23b): where the law asks for a real age check, "Check my age" opens Didit.
  *   - 'log_in' (B23b, visitor): log in or join first, then the check.
+ * A classic published as a historical document (HISTDOC-1, board B25) uses the same gate with its
+ * own title, sentence and "I understand and accept, open it" (HistoricalGateParts).
  * The work's text is never loaded while the gate stands: get_chapter() sends none.
  * Who shows it: StoryPage and ChapterReaderPage, when the answer carries `matureGate`.
  * What it calls next: confirmMatureContent() or the visitor helpers, then TanStack Query asks
@@ -32,7 +34,11 @@ import { useSession } from '@/features/auth/hooks/useSession';
 import { rememberVisitorSaidAdult } from '@/lib/visitorAdult';
 import { rememberVisitorSaidMature } from '@/lib/visitorMature';
 
+import { historicalDocumentOf } from '../api/historicalDocument';
 import { confirmMatureContent, type MatureGateAsk } from '../api/matureGate';
+
+import { useHistoricalTranslation } from '../registerHistoricalTranslations';
+import { HistoricalAnswerActions, HistoricalGateSentence } from './HistoricalGateParts';
 
 /** What the gate needs to say which work it stands in front of. */
 export interface MatureGateProps {
@@ -42,6 +48,11 @@ export interface MatureGateProps {
   author: string;
   /** The writer's own content note, or an empty text when there is none. */
   contentNote: string;
+  /**
+   * HISTDOC-1: the story's historical_document as the database sent it, set when the work is a
+   * historical document; the gate then says so (board B25). Read with historicalDocumentOf().
+   */
+  historical?: unknown;
 }
 
 /**
@@ -226,14 +237,40 @@ function GateSentence({ gate, title, author, contentNote }: MatureGateProps) {
 }
 
 /**
+ * What the gate says under its title: the historical document's sentence (B25) or the mature one.
+ *
+ * @param props - the gate's props
+ * @returns the sentence
+ */
+function GateWords(props: MatureGateProps) {
+  const { t } = useTranslation('reading');
+  const historical = historicalDocumentOf(props.historical ?? null);
+  if (historical === null) return <GateSentence {...props} />;
+  // Where the law asks for an age check first (B23b), the reader is told so after the B25 words.
+  const ageCheckLines = [t('matureGate.lawAsks')];
+  if (props.gate === 'log_in') ageCheckLines.push(t('matureGate.logInFirst'));
+  return (
+    <>
+      <HistoricalGateSentence title={props.title} author={props.author} historical={historical} />
+      {props.gate !== 'answer' ? (
+        <p className="m-0 type-body text-ink">{ageCheckLines.join(' ')}</p>
+      ) : null}
+    </>
+  );
+}
+
+/**
  * Renders the gate.
  *
  * @returns the open modal dialog over the page
  */
 export function MatureGate(props: MatureGateProps) {
   const { t } = useTranslation('reading');
+  const { t: historicalT } = useHistoricalTranslation();
   const dialogRef = useOpenOnDraw();
   const goBack = useGoBack();
+  const historical = historicalDocumentOf(props.historical ?? null);
+  const asksAcceptance = historical !== null && props.gate === 'answer';
 
   return (
     <dialog
@@ -249,10 +286,16 @@ export function MatureGate(props: MatureGateProps) {
       <div className="flex flex-col items-center gap-4">
         <ActionIcon name="shield" size={32} className="text-ink-heading" />
         <h2 id="mature-gate-title" className="m-0 font-heading type-title text-ink-heading">
-          {t('matureGate.title')}
+          {historical !== null ? historicalT('historicalGate.title') : t('matureGate.title')}
         </h2>
-        <GateSentence {...props} />
-        {props.gate === 'answer' ? <AnswerActions onGoBack={goBack} /> : null}
+        <GateWords {...props} />
+        {asksAcceptance ? (
+          <HistoricalAnswerActions
+            historical={historical}
+            goBackButton={<GoBackButton onGoBack={goBack} />}
+          />
+        ) : null}
+        {props.gate === 'answer' && !asksAcceptance ? <AnswerActions onGoBack={goBack} /> : null}
         {props.gate === 'age_check' ? <AgeCheckActions onGoBack={goBack} /> : null}
         {props.gate === 'log_in' ? <LogInActions onGoBack={goBack} /> : null}
       </div>

@@ -45,12 +45,29 @@ import { websiteCardAltText, websiteCardTree } from './website-drawings.ts';
 /**
  * The kicker of a story's card (board P02, Version 48): its genre (or category), then
  * "For mature readers" on an Adult story, or the story's state otherwise ("Mystery · Ongoing").
+ * A historical document says only "Historical text" and "Adult" (HISTDOC-1, board B25).
  *
  * @param details - the story's details
  * @param cardWords - the card's words
+ * @param columnWidth - the room beside the cover
  * @returns the kicker's words
  */
 function storyKicker(details: StoryCardDetails, cardWords: CardWords, columnWidth: number): string {
+  // HISTDOC-1 (board B25): a historical document names what it is, never its genre or state.
+  if (details.historical_document === true) return historicalKicker(cardWords, columnWidth).kicker;
+  return genreAndStateKicker(details, cardWords, columnWidth);
+}
+
+/**
+ * The kicker of every story that is not a historical document: genre (or category), then the
+ * state, or "For mature readers" on an Adult story (board P02, Version 48).
+ *
+ * @param details - the story's details
+ * @param cardWords - the card's words
+ * @param columnWidth - the room beside the cover
+ * @returns the kicker's words
+ */
+function genreAndStateKicker(details: StoryCardDetails, cardWords: CardWords, columnWidth: number): string {
   const category = details.category_slug === null ? null : (cardWords.card.categories[details.category_slug] ?? null);
   const kind = details.genre !== null && details.genre !== '' ? details.genre : category;
   const isAdult = details.rating === '18_plus';
@@ -61,6 +78,22 @@ function storyKicker(details: StoryCardDetails, cardWords: CardWords, columnWidt
   // keeps "For mature readers", which must never be lost; any other keeps its genre.
   if (isAdult || kind === null || kind === '') return state;
   return kind;
+}
+
+/**
+ * A historical document's kicker (HISTDOC-1, board B25): "Historical text · Adult" when the
+ * line holds it all; otherwise "Historical text", and "Adult" moves to the foot so it is never
+ * lost. ("Historical document" in capitals is wider than the 522 px kicker line, so the card says
+ * "Historical text"; the reader's gate keeps the board's words.)
+ *
+ * @param cardWords - the card's words
+ * @param columnWidth - the room beside the cover
+ * @returns the kicker and whether "Adult" goes in the foot instead
+ */
+function historicalKicker(cardWords: CardWords, columnWidth: number): { kicker: string; adultInFoot: boolean } {
+  const both = `${cardWords.card.historicalDocument} · ${cardWords.card.adult}`;
+  if (kickerFits(both, columnWidth)) return { kicker: both, adultInFoot: false };
+  return { kicker: cardWords.card.historicalDocument, adultInFoot: true };
 }
 
 /**
@@ -86,7 +119,12 @@ export function storyCard(details: StoryCardDetails, cardWords: CardWords, brand
   const isAdult = details.rating === '18_plus';
   // No "0 chapters" on a story whose chapters were all taken down again.
   const footFacts = details.chapter_count > 0 ? [chaptersPhrase(details, cardWords)] : [];
-  if (isAdult) footFacts.push(cardWords.card[details.completion]);
+  // HISTDOC-1: "Adult" leads the foot when the kicker had no room for it.
+  if (details.historical_document === true && historicalKicker(cardWords, width).adultInFoot) {
+    footFacts.unshift(cardWords.card.adult);
+  } else if (isAdult) {
+    footFacts.push(cardWords.card[details.completion]);
+  }
   const foot = cardFoot(cardWords.card.actions.startReading, footFacts.join(' · '), false, width);
   // P02: an Adult story's card sits on the Isabelline box colour, the others on lilac.
   const background = isAdult ? cardColours.box : cardColours.lilac;
@@ -205,7 +243,9 @@ export function cardTreeFor(details: CardDetails, cardWords: CardWords, brand: C
   if (details.kind === 'writer') return writerCard(details, cardWords, brand);
   if (isWebsiteCard(details)) return websiteCardTree(details, cardWords, brand);
   if (!isStoryCard(details)) return moreCardTree(details, cardWords, brand);
-  if (details.kind === 'classic') return classicCard(details, cardWords, brand);
+  // HISTDOC-1 (board B25): a historical document gets the story card (plain cover, title,
+  // "Historical document · Adult"), never the classic card's quote.
+  if (details.kind === 'classic' && details.historical_document !== true) return classicCard(details, cardWords, brand);
   return storyCard(details, cardWords, brand);
 }
 

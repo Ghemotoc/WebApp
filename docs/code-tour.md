@@ -1877,6 +1877,12 @@ Someone pastes `/s/<story>/<chapter>` into WhatsApp. Two things read it:
        src/lib/visitorMature.ts (X-Visitor-Mature: yes, read by visitor_said_mature()) for a
        visitor; 'age_check' → StartAgeCheckButton (Didit); 'log_in' → Log in or Join free.
        mature_gate_for() decides; get_chapter() sends no text while it is set
+     → historical_document set (HISTDOC-1, board B25)? → the same MatureGate says "A historical
+       document", the work's line on what it argues for and Terms s16, with "I understand and
+       accept, open it": confirm_historical_document() keeps one acceptance per account per
+       wording version (historical_document_acceptances, no work named), a visitor's lives in
+       src/lib/visitorHistorical.ts (X-Visitor-Historical). In the reader, HistoricalContextNote
+       opens chapter 1 and HistoricalSideNote takes the left rail on every chapter (both lazy)
 ```
 
 An 18+ story's page opens for visitors (visitor_may_open_rating() in
