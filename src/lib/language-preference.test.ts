@@ -7,6 +7,7 @@ import {
   LANGUAGE_STORAGE_KEY,
   readDeviceLanguage,
   saveDeviceLanguage,
+  startingLanguageOf,
 } from './language-preference';
 
 afterEach(() => {
@@ -15,7 +16,7 @@ afterEach(() => {
 });
 
 describe('the language kept in this browser', () => {
-  it('is Romanian on a first visit, whatever the browser language is', () => {
+  it('reads Romanian when nothing is saved (the first visit is startingLanguageOf, LANG-3)', () => {
     vi.spyOn(navigator, 'language', 'get').mockReturnValue('en-GB');
 
     expect(readDeviceLanguage()).toBe('ro');
@@ -44,5 +45,33 @@ describe('the language kept in this browser', () => {
 
     expect(readDeviceLanguage()).toBe('ro');
     expect(saveDeviceLanguage('en')).toBe(false);
+  });
+});
+
+describe('the language the app starts in (LANG-3)', () => {
+  it('follows the browser on a first visit to a plain address', () => {
+    expect(startingLanguageOf('/', ['ro-RO', 'en'])).toBe('ro');
+    expect(startingLanguageOf('/discover', ['en-US'])).toBe('en');
+  });
+
+  it('is English when the browser prefers a language the site does not offer yet', () => {
+    expect(startingLanguageOf('/', ['fr-FR'])).toBe('en');
+    expect(startingLanguageOf('/', ['sv-SE'])).toBe('en');
+  });
+
+  it('follows the address when it names its language', () => {
+    expect(startingLanguageOf('/ro/help', ['en-GB'])).toBe('ro');
+    expect(startingLanguageOf('/ro', ['en-GB'])).toBe('ro');
+  });
+
+  it('reads an older country-and-language address by the language it forwards to', () => {
+    expect(startingLanguageOf('/ro/en', ['en-GB'])).toBe('en');
+    expect(startingLanguageOf('/ro/en/help', ['en-GB'])).toBe('en');
+    expect(startingLanguageOf('/ro/ro/help', ['en-GB'])).toBe('ro');
+  });
+
+  it('keeps the choice made in this browser over the address and the browser', () => {
+    saveDeviceLanguage('en');
+    expect(startingLanguageOf('/ro/help', ['ro-RO'])).toBe('en');
   });
 });

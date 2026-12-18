@@ -2,10 +2,11 @@
  * Sets up translations: Romanian and English, Romanian first for everyone (story S1-E1-01), plus
  * Swedish, Danish and Norwegian Bokmål once their files land (bundle MARKETS-2, part a).
  *
- * Rule: the interface opens in Romanian whatever the device language, and English is one choice away
- * (decided 17 Oct 2026, 11:48). So there is no browser-language detection here, ever. The language
- * drop-downs and saving the choice to the account live in src/features/language/ (S1-E1-04); main.tsx
- * starts this instance in the language this browser last chose (src/lib/language-preference.ts).
+ * Rule: a first visit opens in the browser's own language when the site offers it, else English
+ * (LANG-3; Robert, 17 Dec 2026, replacing "Romanian whatever the device language" of 17 Oct 2026).
+ * That choice is made in src/lib/language-preference.ts (startingLanguageOf), not here: main.tsx
+ * starts this instance in it. The language drop-downs and saving the choice to the account live in
+ * src/features/language/ (S1-E1-04).
  *
  * Romanian is bundled; English downloads only when someone reads in English, or in a Nordic language
  * whose missing keys fall back to it (src/lib/i18n-loading.ts; the reader speed fix, 21 Nov 2026).
@@ -58,7 +59,10 @@ export const supportedLanguages = interfaceLanguages;
 /** One of the supported language codes. */
 export type SupportedLanguage = InterfaceLanguage;
 
-/** Romanian for everyone on the first visit (decided 17 Oct 2026, 11:48). */
+/**
+ * The bundled language and the last fallback for a missing key. Not the first-visit language any
+ * more: that is the browser's (LANG-3, startingLanguageOf in src/lib/language-preference.ts).
+ */
 export const defaultLanguage: SupportedLanguage = 'ro';
 
 /**

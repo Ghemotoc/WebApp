@@ -60,7 +60,11 @@ test.describe('Website pages by language (LANG-1)', () => {
       update public.profiles set locale = 'ro' where handle = 'admin';`);
   });
 
-  test('the plain address is the English page, and links keep the language', async ({ page }) => {
+  test('the plain address is the English page, and links keep the language', async ({
+    browser,
+  }) => {
+    // An English browser stays at the plain address (a Romanian one moves to /ro, LANG-3).
+    const page = await (await browser.newContext({ locale: 'en-GB' })).newPage();
     await page.goto('/');
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(englishHeading);
@@ -72,7 +76,9 @@ test.describe('Website pages by language (LANG-1)', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
-  test('an older country-and-language address forwards to its new one', async ({ page }) => {
+  test('an older country-and-language address forwards to its new one', async ({ browser }) => {
+    // An English browser, so the plain address stays English after the forward (LANG-3).
+    const page = await (await browser.newContext({ locale: 'en-GB' })).newPage();
     await page.goto('/ro/ro/help');
     await expect(page).toHaveURL(/\/ro\/help$/);
     await page.goto('/ro/en');
@@ -124,6 +130,31 @@ test.describe('Website pages by language (LANG-1)', () => {
     // A link is not a choice: this browser still has no language of its own.
     const stored = await page.evaluate((key) => localStorage.getItem(key), LANGUAGE_STORAGE_KEY);
     expect(stored).toBeNull();
+  });
+
+  test('a first-time visitor whose browser reads English stays on the English page (LANG-3)', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ locale: 'en-GB' });
+    const page = await context.newPage();
+    await page.goto('/help');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page).toHaveURL(/\/help$/);
+    await context.close();
+  });
+
+  test('a first-time visitor whose browser reads Romanian moves to the Romanian page (LANG-3)', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ locale: 'ro-RO' });
+    const page = await context.newPage();
+    await page.goto('/help');
+    await expect(page).toHaveURL(/\/ro\/help$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
+    // Following the browser is not a choice either: nothing is saved.
+    const stored = await page.evaluate((key) => localStorage.getItem(key), LANGUAGE_STORAGE_KEY);
+    expect(stored).toBeNull();
+    await context.close();
   });
 
   test('a visitor who chose a language keeps it, and the address follows', async ({ browser }) => {

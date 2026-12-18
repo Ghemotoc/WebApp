@@ -82,6 +82,10 @@ export default defineConfig({
     // for 700-odd tests, the traces' resources pile up until the worker ends (ENOSPC, 11 Nov 2026;
     // CI-2). Locally there is no retry, so run a failing test again with --trace on to debug it.
     trace: 'on-first-retry',
+    // The browser's language decides a first visit (LANG-3): the tests read as a visitor from
+    // the launch market, whose browser prefers Romanian. A test about another browser language
+    // opens its own context with that locale (e2e/nordic-languages.spec.ts).
+    locale: 'ro-RO',
   },
   projects: [
     {
