@@ -25343,43 +25343,6 @@ COMMENT ON FUNCTION "public"."compute_story_scores"() IS 'Hourly: each story''s 
 
 
 
-CREATE OR REPLACE FUNCTION "public"."confirm_mature_content"() RETURNS "void"
-    LANGUAGE "plpgsql" SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-declare
-  caller_id uuid := (select auth.uid());
-begin
-  -- Step 1: a signed-in adult only (rule 18: an Adult work never opens under 18).
-  if caller_id is null then
-    raise exception 'Log in to answer for this account.'
-      using errcode = 'insufficient_privilege', hint = 'signed_out';
-  end if;
-  if public.age_band() is distinct from '18_plus' then
-    raise exception 'Mature works are for adults only.'
-      using errcode = 'insufficient_privilege', hint = 'under_18';
-  end if;
-  -- Step 2: where the law asks for the age check first, the click alone isn't enough (B23b).
-  if public.mature_check_needed_here() and exists (select 1 from public.profiles
-       where profiles.id = caller_id and profiles.age_check_result is distinct from '18_or_over') then
-    raise exception 'Check your age first.'
-      using errcode = 'insufficient_privilege', hint = 'age_check_needed';
-  end if;
-  -- Step 3: keep the first answer; a second click changes nothing.
-  update public.profiles
-  set mature_content_ok_at = coalesce(mature_content_ok_at, now()), updated_at = now()
-  where profiles.id = caller_id;
-end;
-$$;
-
-
-ALTER FUNCTION "public"."confirm_mature_content"() OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."confirm_mature_content"() IS 'The signed-in adult answers the mature question once for the account (MATURE-1, board B23).';
-
-
-
 CREATE OR REPLACE FUNCTION "public"."confirm_historical_document"("text_version" "text", "locale" "text", "shown_text" "text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -25424,6 +25387,43 @@ ALTER FUNCTION "public"."confirm_historical_document"("text_version" "text", "lo
 
 
 COMMENT ON FUNCTION "public"."confirm_historical_document"("text_version" "text", "locale" "text", "shown_text" "text") IS 'The signed-in adult accepts the historical-document wording once per account per text version, with no work named (HISTDOC-1, board B25).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."confirm_mature_content"() RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  -- Step 1: a signed-in adult only (rule 18: an Adult work never opens under 18).
+  if caller_id is null then
+    raise exception 'Log in to answer for this account.'
+      using errcode = 'insufficient_privilege', hint = 'signed_out';
+  end if;
+  if public.age_band() is distinct from '18_plus' then
+    raise exception 'Mature works are for adults only.'
+      using errcode = 'insufficient_privilege', hint = 'under_18';
+  end if;
+  -- Step 2: where the law asks for the age check first, the click alone isn't enough (B23b).
+  if public.mature_check_needed_here() and exists (select 1 from public.profiles
+       where profiles.id = caller_id and profiles.age_check_result is distinct from '18_or_over') then
+    raise exception 'Check your age first.'
+      using errcode = 'insufficient_privilege', hint = 'age_check_needed';
+  end if;
+  -- Step 3: keep the first answer; a second click changes nothing.
+  update public.profiles
+  set mature_content_ok_at = coalesce(mature_content_ok_at, now()), updated_at = now()
+  where profiles.id = caller_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."confirm_mature_content"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."confirm_mature_content"() IS 'The signed-in adult answers the mature question once for the account (MATURE-1, board B23).';
 
 
 
@@ -39528,47 +39528,6 @@ ALTER FUNCTION "public"."mature_check_needed_here"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."mature_check_needed_here"() IS 'Internal: the reader''s country asks for the age check before a mature work opens (MATURE-1, board B23b).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."mature_gate_for"("story" "public"."stories") RETURNS "text"
-    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-declare
-  caller_id uuid := (select auth.uid());
-  needs_check boolean;
-  member public.profiles;
-begin
-  -- Step 1: only a mature work rated Adult asks, and never its own writer.
-  if not story.mature_content or story.rating is distinct from '18_plus' then
-    return null;
-  end if;
-  if caller_id is not null and caller_id = story.user_id then
-    return null;
-  end if;
-  needs_check := public.mature_check_needed_here();
-  -- Step 2: a visitor answers on each visit; where the check is needed, they log in first.
-  if caller_id is null then
-    if needs_check then
-      return 'log_in';
-    end if;
-    return case when public.visitor_said_mature() then null else 'answer' end;
-  end if;
-  -- Step 3: a member passes the age check where it is needed, then answers once for the account.
-  select * into member from public.profiles where profiles.id = caller_id;
-  if needs_check and member.age_check_result is distinct from '18_or_over' then
-    return 'age_check';
-  end if;
-  return case when member.mature_content_ok_at is null then 'answer' end;
-end;
-$$;
-
-
-ALTER FUNCTION "public"."mature_gate_for"("story" "public"."stories") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."mature_gate_for"("story" "public"."stories") IS 'Internal: null, answer, age_check or log_in: what the frosted mature gate asks this caller first (MATURE-1, boards B23 and B23b).';
 
 
 
@@ -70252,23 +70211,6 @@ COMMENT ON FUNCTION "public"."visitor_said_adult"() IS 'Internal: a visitor said
 
 
 
-CREATE OR REPLACE FUNCTION "public"."visitor_said_mature"() RETURNS boolean
-    LANGUAGE "sql" STABLE SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-  select (select auth.uid()) is null
-    and coalesce(
-      nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-visitor-mature', '') = 'yes';
-$$;
-
-
-ALTER FUNCTION "public"."visitor_said_mature"() OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."visitor_said_mature"() IS 'Internal: a visitor answered the mature question during this visit (X-Visitor-Mature header; MATURE-1).';
-
-
-
 CREATE OR REPLACE FUNCTION "public"."visitor_said_historical"() RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -70283,6 +70225,23 @@ ALTER FUNCTION "public"."visitor_said_historical"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."visitor_said_historical"() IS 'Internal: a visitor accepted the historical-document wording during this visit (X-Visitor-Historical header; HISTDOC-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."visitor_said_mature"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select (select auth.uid()) is null
+    and coalesce(
+      nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-visitor-mature', '') = 'yes';
+$$;
+
+
+ALTER FUNCTION "public"."visitor_said_mature"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."visitor_said_mature"() IS 'Internal: a visitor answered the mature question during this visit (X-Visitor-Mature header; MATURE-1).';
 
 
 
@@ -89687,13 +89646,13 @@ REVOKE ALL ON FUNCTION "public"."compute_story_scores"() FROM PUBLIC;
 
 
 
-REVOKE ALL ON FUNCTION "public"."confirm_mature_content"() FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."confirm_mature_content"() TO "authenticated";
-
-
-
 REVOKE ALL ON FUNCTION "public"."confirm_historical_document"("text_version" "text", "locale" "text", "shown_text" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."confirm_historical_document"("text_version" "text", "locale" "text", "shown_text" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."confirm_mature_content"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."confirm_mature_content"() TO "authenticated";
 
 
 
@@ -95741,11 +95700,11 @@ REVOKE ALL ON FUNCTION "public"."visitor_said_adult"() FROM PUBLIC;
 
 
 
-REVOKE ALL ON FUNCTION "public"."visitor_said_mature"() FROM PUBLIC;
-
-
-
 REVOKE ALL ON FUNCTION "public"."visitor_said_historical"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."visitor_said_mature"() FROM PUBLIC;
 
 
 
@@ -96356,6 +96315,7 @@ GRANT SELECT ON TABLE "public"."guide_reviews" TO "authenticated";
 
 
 
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."historical_document_acceptances" TO "service_role";
 GRANT SELECT ON TABLE "public"."historical_document_acceptances" TO "authenticated";
 
 
