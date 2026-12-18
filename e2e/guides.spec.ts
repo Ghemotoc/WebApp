@@ -24,6 +24,9 @@ const guideAddress = '/guides/start/how-to-start-a-story';
 const guidePages = [guideAddress, '/guides', '/guides/start', '/guides/authors/robert'];
 
 test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
+  // English pages at their plain addresses: an English browser stays there (LANG-3).
+  test.use({ locale: 'en-GB' });
+
   test('a visitor reads a guide with its byline, steps, Try it, Next and the sign-up band', async ({
     page,
   }) => {

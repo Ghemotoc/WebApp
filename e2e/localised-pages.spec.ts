@@ -60,7 +60,11 @@ test.describe('Website pages by language (LANG-1)', () => {
       update public.profiles set locale = 'ro' where handle = 'admin';`);
   });
 
-  test('the plain address is the English page, and links keep the language', async ({ page }) => {
+  test('the plain address is the English page, and links keep the language', async ({
+    browser,
+  }) => {
+    // An English browser stays at the plain address (a Romanian one moves to /ro, LANG-3).
+    const page = await (await browser.newContext({ locale: 'en-GB' })).newPage();
     await page.goto('/');
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(englishHeading);
