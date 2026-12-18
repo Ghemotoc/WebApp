@@ -63,7 +63,8 @@ export function readingPageFor(paper: ReadingPaper): ReadingPage {
  * Works out the look.
  *
  * @param chapterCode - the open chapter, whose paper may come from the clock or a pick by hand
- * @returns textVariables (a style with the CSS variables), columnWidth (px), page (the paper's
+ * @returns textVariables (a style with the CSS variables), font (the reader's font), columnWidth
+ *   (px), page (the paper's
  *   classes), deviceSize (the size that follows the device), isSignedIn and hasRuler (the reading
  *   ruler is on), timeLeft (where the minutes left show, CALM-5) and sidePanel (whether the side
  *   column shows from 1280 px, WIDE-1)
@@ -83,6 +84,9 @@ export function useReadingLook(chapterCode: string) {
   } as CSSProperties;
   return {
     textVariables,
+    // FONTS-SCRIPTS: the paper names the font, so the story font can be worked out on the text
+    // itself, where its language is (index.css, [data-reading-font='serif']).
+    font: settings.font,
     columnWidth: readingColumnWidth(settings.lineWidth),
     page: readingPageFor(paper),
     deviceSize,

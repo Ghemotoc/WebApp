@@ -78,7 +78,10 @@
  * differently. --font-story (tokens.css) puts Simplified Chinese first; words marked as
  * Traditional or Classical Chinese, Cantonese, Japanese or Korean put their own face first, so a
  * Tang poem reads in Traditional shapes and a haiku in Japanese ones. The reader, the story page
- * and the editor mark the words with the story's language (languageAttributes()).
+ * and the editor mark the words with the story's language (languageAttributes()). The reader's
+ * text reads --font-story on itself, where its language is ([data-reading-font] in index.css).
+ * Each Noto package's Latin, Cyrillic, Greek and Vietnamese faces are dropped at build time
+ * (server/script-font-faces.ts): Literata draws those letters.
  */
 :lang(zh-Hant),
 :lang(zh-TW),
