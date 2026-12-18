@@ -14299,11 +14299,14 @@ CREATE TABLE IF NOT EXISTS "public"."chapters" (
     "kind" "text" DEFAULT 'chapter'::"text" NOT NULL,
     "show_line_numbers" boolean DEFAULT false NOT NULL,
     "own_rating" "public"."story_rating",
+    "draft_layout_fields" "jsonb",
+    "published_layout_fields" "jsonb",
     CONSTRAINT "chapters_code_shape" CHECK (("code" ~ '^[a-z0-9]{8}$'::"text")),
     CONSTRAINT "chapters_draft_title_length" CHECK (("char_length"("draft_title") <= 200)),
     CONSTRAINT "chapters_draft_version_positive" CHECK (("draft_version" >= 1)),
     CONSTRAINT "chapters_kind_known" CHECK (("kind" = ANY ("public"."chapter_kinds"()))),
-    CONSTRAINT "chapters_layout_known" CHECK (("layout" = ANY (ARRAY['prose'::"text", 'play'::"text", 'poem'::"text"]))),
+    CONSTRAINT "chapters_layout_fields_are_objects" CHECK (((("draft_layout_fields" IS NULL) OR ("jsonb_typeof"("draft_layout_fields") = 'object'::"text")) AND (("published_layout_fields" IS NULL) OR ("jsonb_typeof"("published_layout_fields") = 'object'::"text")))),
+    CONSTRAINT "chapters_layout_known" CHECK (("layout" = ANY (ARRAY['prose'::"text", 'play'::"text", 'poem'::"text", 'recipe'::"text", 'how_to'::"text"]))),
     CONSTRAINT "chapters_poem_alignment_known" CHECK (("poem_alignment" = ANY (ARRAY['left'::"text", 'centre'::"text"]))),
     CONSTRAINT "chapters_position_positive" CHECK (("position" >= 1)),
     CONSTRAINT "chapters_published_has_copy" CHECK ((("status" <> 'published'::"public"."chapter_status") OR ("published_body" IS NOT NULL))),
@@ -14356,7 +14359,7 @@ COMMENT ON COLUMN "public"."chapters"."tell_followers" IS 'Whether followers hea
 
 
 
-COMMENT ON COLUMN "public"."chapters"."layout" IS 'How the chapter is written and drawn: prose, play or poem (LAYOUTS-1). A new chapter takes it from the story''s form; the writer changes it with set_chapter_layout(). is_poem follows it.';
+COMMENT ON COLUMN "public"."chapters"."layout" IS 'How the chapter is written and drawn: prose, play, poem, recipe or how_to (LAYOUTS-1, COOK-1). A new chapter takes it from the story''s form; the writer changes it with set_chapter_layout(). is_poem follows it.';
 
 
 
@@ -14373,6 +14376,14 @@ COMMENT ON COLUMN "public"."chapters"."show_line_numbers" IS 'Readers see a poem
 
 
 COMMENT ON COLUMN "public"."chapters"."own_rating" IS 'A poem''s own rating, never lower than its book''s; null means the same as the book (board D15, NEWLOOK-7b). Checked by chapter_is_readable(). Set with set_chapter_rating().';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."draft_layout_fields" IS 'A recipe''s or how-to''s fields in the writer''s draft (serves, times, ingredients or materials, steps…), checked by clean_layout_fields(); null for other layouts (COOK-1).';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."published_layout_fields" IS 'The fields readers get, copied from the draft when the chapter is published or updated (COOK-1).';
 
 
 
@@ -20422,6 +20433,40 @@ COMMENT ON FUNCTION "public"."chapters_keep_layout_in_step"() IS 'Trigger: is_po
 
 
 
+CREATE OR REPLACE FUNCTION "public"."chapters_publish_layout_fields"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  is_publishing boolean := new.last_published_at is distinct from old.last_published_at
+                           or new.edited_at is distinct from old.edited_at;
+  is_scheduling boolean := new.scheduled_for is not null and new.scheduled_for is distinct from old.scheduled_for;
+begin
+  if not is_publishing and not is_scheduling then
+    return new;
+  end if;
+  -- Step 1: a writer can't publish or schedule a recipe or how-to with a required field empty.
+  if new.layout in ('recipe', 'how_to') and (select auth.uid()) is not null
+     and cardinality(public.layout_fields_missing(new.layout, new.draft_layout_fields)) > 0 then
+    raise exception 'Fill in %, then publish.', array_to_string(public.layout_fields_missing(new.layout, new.draft_layout_fields), ', ')
+      using errcode = 'check_violation', hint = 'layout_fields_missing';
+  end if;
+  -- Step 2: on publishing, readers get the draft's fields (none for the other layouts).
+  if is_publishing then
+    new.published_layout_fields := case when new.layout in ('recipe', 'how_to') then new.draft_layout_fields end;
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."chapters_publish_layout_fields"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapters_publish_layout_fields"() IS 'Trigger: a recipe''s or how-to''s draft fields go to readers when it is published or updated; a writer can''t publish one with a required field empty (COOK-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."chapters_refresh_writer_rank"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -23578,6 +23623,70 @@ ALTER FUNCTION "public"."clean_genre_slugs"("wanted" "text"[]) OWNER TO "postgre
 
 
 COMMENT ON FUNCTION "public"."clean_genre_slugs"("wanted" "text"[]) IS 'Internal: a story''s genre list tidied and checked against the genres the caller may read (S1-E3-01).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."clean_layout_fields"("layout" "text", "fields" "jsonb") RETURNS "jsonb"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  sent jsonb := coalesce(fields, '{}'::jsonb);
+  serves_amount numeric;
+  serves_unit text;
+  difficulty text;
+begin
+  -- Step 1: an object, for one of the two layouts.
+  if layout not in ('recipe', 'how_to') then
+    raise exception 'Only recipe and how-to chapters have fields.' using errcode = 'check_violation', hint = 'wrong_layout';
+  end if;
+  if jsonb_typeof(sent) <> 'object' then
+    raise exception 'The fields must be an object.' using errcode = 'check_violation', hint = 'invalid_layout_fields';
+  end if;
+  -- Step 2: a recipe.
+  if layout = 'recipe' then
+    if sent -> 'serves' is not null and jsonb_typeof(sent -> 'serves') not in ('object', 'null') then
+      raise exception 'Serves must be an amount and a unit.' using errcode = 'check_violation', hint = 'invalid_layout_fields';
+    end if;
+    serves_amount := public.layout_number(sent #> '{serves,amount}', 'Serves', 0.25, 1000, false);
+    serves_unit := public.layout_text(sent #> '{serves,unit}', 'Serves unit', 40);
+    return jsonb_strip_nulls(jsonb_build_object(
+      'serves', case when serves_amount is not null or serves_unit is not null
+                     then jsonb_strip_nulls(jsonb_build_object('amount', serves_amount, 'unit', serves_unit)) end,
+      'prep_minutes', public.layout_number(sent -> 'prep_minutes', 'Prep time', 0, 43200, true),
+      'cook_minutes', public.layout_number(sent -> 'cook_minutes', 'Cook time', 0, 43200, true),
+      'rest_minutes', public.layout_number(sent -> 'rest_minutes', 'Resting time', 0, 43200, true),
+      'ingredients', public.layout_amount_rows(sent -> 'ingredients', 'Ingredients', true),
+      'steps', public.layout_steps(sent -> 'steps', 'recipe'),
+      'tips', public.layout_short_list(sent -> 'tips', 'Tips and swaps', 20, 300),
+      'story_behind', public.layout_text(sent -> 'story_behind', 'The story behind it', 4000, true),
+      'allergens', public.layout_ticks(sent -> 'allergens', 'Allergens',
+        array['celery', 'gluten', 'crustaceans', 'eggs', 'fish', 'lupin', 'milk', 'molluscs', 'mustard',
+              'nuts', 'peanuts', 'sesame', 'soya', 'sulphites']),
+      'diet', public.layout_ticks(sent -> 'diet', 'Diet', array['vegetarian', 'vegan'])));
+  end if;
+  -- Step 3: a how-to.
+  difficulty := public.layout_text(sent -> 'difficulty', 'Difficulty', 20);
+  if difficulty is not null and difficulty not in ('easy', 'some_practice', 'advanced') then
+    raise exception 'Difficulty is easy, some_practice or advanced.' using errcode = 'check_violation', hint = 'invalid_layout_fields';
+  end if;
+  return jsonb_strip_nulls(jsonb_build_object(
+    'difficulty', difficulty,
+    'total_minutes', public.layout_number(sent -> 'total_minutes', 'Time', 0, 525600, true),
+    'waiting_minutes', public.layout_number(sent -> 'waiting_minutes', 'Drying or waiting time', 0, 525600, true),
+    'materials', public.layout_amount_rows(sent -> 'materials', 'Materials', false),
+    'tools', public.layout_short_list(sent -> 'tools', 'Tools', 40, 120),
+    'safety_notes', public.layout_text(sent -> 'safety_notes', 'Safety notes', 1000, true),
+    'steps', public.layout_steps(sent -> 'steps', 'how_to'),
+    'story_behind', public.layout_text(sent -> 'story_behind', 'The story behind it', 4000, true)));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."clean_layout_fields"("layout" "text", "fields" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."clean_layout_fields"("layout" "text", "fields" "jsonb") IS 'Checks and tidies a recipe''s or how-to''s fields; partial drafts allowed, unknown keys left out (COOK-1).';
 
 
 
@@ -32685,6 +32794,10 @@ begin
     'poem_alignment', chapter.poem_alignment,
     -- NEWLOOK-7b (board D15): readers see a poem's line numbers only when its writer turned them on.
     'show_line_numbers', chapter.show_line_numbers,
+    -- COOK-1: a recipe's or how-to's fields (serves, times, ingredients, steps…), only with the
+    -- whole text: a visitor's teaser and a gated chapter carry none.
+    'layout_fields', case when chapter.layout in ('recipe', 'how_to') and text_to_send = chapter.published_body
+                          and text_to_send <> '' then chapter.published_layout_fields end,
     'text_continues', not app_only and not awaits_adult_answer and mature_gate is null
       and public.word_total(text_to_send) < public.word_total(chapter.published_body),
     'body', text_to_send,
@@ -32703,7 +32816,7 @@ $$;
 ALTER FUNCTION "public"."get_chapter"("story_slug" "text", "chapter_code" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."get_chapter"("story_slug" "text", "chapter_code" "text") IS 'A chapter as readers see it, the teaser for signed-out visitors; null when the reader may not (rating, blocks, deleted, moderated, unpublished). A play also carries its layout and the story''s cast, a poem its alignment (S1-E4-01a, S1-E4-04, S1-E6-03, LAYOUTS-3, LAYOUTS-4).';
+COMMENT ON FUNCTION "public"."get_chapter"("story_slug" "text", "chapter_code" "text") IS 'A chapter as readers see it, the teaser for signed-out visitors; null when the reader may not (rating, blocks, deleted, moderated, unpublished). A play also carries its layout and the story''s cast, a poem its alignment, a recipe or how-to its fields with the whole text (S1-E4-01a, S1-E4-04, S1-E6-03, LAYOUTS-3, LAYOUTS-4, COOK-1).';
 
 
 
@@ -37130,6 +37243,265 @@ ALTER FUNCTION "public"."launch_task"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."launch_task"() IS 'Internal: the ANCOM launch notice task (S1-E11-04; Law 50/2024).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."layout_amount_rows"("value" "jsonb", "field_name" "text", "allow_headings" boolean) RETURNS "jsonb"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  row_value jsonb;
+  clean_rows jsonb := '[]'::jsonb;
+  heading text;
+  item text;
+  quantity numeric;
+  unit text;
+  note text;
+begin
+  for row_value in select * from jsonb_array_elements(public.layout_list(value, field_name, 100)) loop
+    if jsonb_typeof(row_value) <> 'object' then
+      raise exception 'Each row of % must be an object.', field_name
+        using errcode = 'check_violation', hint = 'invalid_layout_fields';
+    end if;
+    -- Step 1: a group heading ("For the dough"), where the field takes them.
+    heading := public.layout_text(row_value -> 'heading', field_name || ' heading', 80);
+    if heading is not null then
+      if not allow_headings then
+        raise exception '% has no group headings.', field_name using errcode = 'check_violation', hint = 'invalid_layout_fields';
+      end if;
+      clean_rows := clean_rows || jsonb_build_array(jsonb_build_object('heading', heading));
+      continue;
+    end if;
+    -- Step 2: an amount row; the reader scales the quantity, the unit stays as written.
+    quantity := public.layout_number(row_value -> 'quantity', field_name || ' quantity', 0.0001, 100000, false);
+    unit := public.layout_text(row_value -> 'unit', field_name || ' unit', 30);
+    item := public.layout_text(row_value -> 'item', field_name || ' item', 120);
+    note := public.layout_text(row_value -> 'note', field_name || ' note', 120);
+    if item is null and quantity is null and unit is null and note is null then
+      continue;
+    end if;
+    clean_rows := clean_rows || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
+      'quantity', quantity, 'unit', unit, 'item', item, 'note', note)));
+  end loop;
+  return clean_rows;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."layout_amount_rows"("value" "jsonb", "field_name" "text", "allow_headings" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."layout_amount_rows"("value" "jsonb", "field_name" "text", "allow_headings" boolean) IS 'Internal: tidied ingredient or material rows (quantity, unit, item, note; headings for ingredients) (COOK-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."layout_fields_missing"("layout" "text", "fields" "jsonb") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select case layout
+    when 'recipe' then array_remove(array[
+      case when fields #> '{serves,amount}' is null then 'serves' end,
+      case when fields -> 'prep_minutes' is null and fields -> 'cook_minutes' is null then 'time' end,
+      case when not jsonb_path_exists(coalesce(fields -> 'ingredients', '[]'), '$[*].item') then 'ingredients' end,
+      case when coalesce(jsonb_array_length(fields -> 'steps'), 0) = 0 then 'steps' end], null)
+    when 'how_to' then array_remove(array[
+      case when fields -> 'difficulty' is null then 'difficulty' end,
+      case when fields -> 'total_minutes' is null then 'time' end,
+      case when not jsonb_path_exists(coalesce(fields -> 'materials', '[]'), '$[*].item') then 'materials' end,
+      case when coalesce(jsonb_array_length(fields -> 'steps'), 0) = 0 then 'steps' end], null)
+    else '{}'::text[]
+  end;
+$_$;
+
+
+ALTER FUNCTION "public"."layout_fields_missing"("layout" "text", "fields" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."layout_fields_missing"("layout" "text", "fields" "jsonb") IS 'The required recipe or how-to fields still empty, in form order; empty for other layouts (COOK-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."layout_list"("value" "jsonb", "field_name" "text", "max_items" integer) RETURNS "jsonb"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+begin
+  if value is null or jsonb_typeof(value) = 'null' then
+    return '[]'::jsonb;
+  end if;
+  if jsonb_typeof(value) <> 'array' or jsonb_array_length(value) > max_items then
+    raise exception '% must be a list of at most % entries.', field_name, max_items
+      using errcode = 'check_violation', hint = 'invalid_layout_fields';
+  end if;
+  return value;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."layout_list"("value" "jsonb", "field_name" "text", "max_items" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."layout_list"("value" "jsonb", "field_name" "text", "max_items" integer) IS 'Internal: a list field of a recipe or how-to, at most so many entries (COOK-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."layout_number"("value" "jsonb", "field_name" "text", "lowest" numeric, "highest" numeric, "whole" boolean) RETURNS numeric
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  number_value numeric;
+begin
+  if value is null or jsonb_typeof(value) = 'null' then
+    return null;
+  end if;
+  if jsonb_typeof(value) <> 'number' then
+    raise exception '% must be a number.', field_name using errcode = 'check_violation', hint = 'invalid_layout_fields';
+  end if;
+  number_value := (value #>> '{}')::numeric;
+  if number_value < lowest or number_value > highest or (whole and number_value <> trunc(number_value)) then
+    raise exception '% must be between % and %.', field_name, lowest, highest
+      using errcode = 'check_violation', hint = 'invalid_layout_fields';
+  end if;
+  return number_value;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."layout_number"("value" "jsonb", "field_name" "text", "lowest" numeric, "highest" numeric, "whole" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."layout_number"("value" "jsonb", "field_name" "text", "lowest" numeric, "highest" numeric, "whole" boolean) IS 'Internal: one number field of a recipe or how-to within its limits, or null (COOK-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."layout_short_list"("value" "jsonb", "field_name" "text", "max_items" integer, "max_length" integer) RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(to_jsonb(cleaned.entry) order by cleaned.place), '[]'::jsonb)
+  from (
+    select public.layout_text(entries.value, field_name, max_length) as entry, entries.place
+    from jsonb_array_elements(public.layout_list(value, field_name, max_items)) with ordinality as entries (value, place)
+  ) as cleaned
+  where cleaned.entry is not null;
+$$;
+
+
+ALTER FUNCTION "public"."layout_short_list"("value" "jsonb", "field_name" "text", "max_items" integer, "max_length" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."layout_short_list"("value" "jsonb", "field_name" "text", "max_items" integer, "max_length" integer) IS 'Internal: a tidied list of short texts (tips, tools) (COOK-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."layout_steps"("value" "jsonb", "layout" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  step_value jsonb;
+  clean_steps jsonb := '[]'::jsonb;
+  step_text text;
+begin
+  for step_value in select * from jsonb_array_elements(public.layout_list(value, 'steps', 100)) loop
+    if jsonb_typeof(step_value) <> 'object' then
+      raise exception 'Each step must be an object.' using errcode = 'check_violation', hint = 'invalid_layout_fields';
+    end if;
+    step_text := public.layout_text(step_value -> 'text', 'A step', 2000, true);
+    if step_text is null then
+      continue;
+    end if;
+    if layout = 'recipe' then
+      clean_steps := clean_steps || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object('text', step_text,
+        'timer_minutes', public.layout_number(step_value -> 'timer_minutes', 'A step''s timer', 1, 43200, true))));
+    else
+      clean_steps := clean_steps || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object('text', step_text,
+        'check', public.layout_text(step_value -> 'check', 'A step''s check line', 300))));
+    end if;
+  end loop;
+  return clean_steps;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."layout_steps"("value" "jsonb", "layout" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."layout_steps"("value" "jsonb", "layout" "text") IS 'Internal: tidied numbered steps, with a timer (recipe) or a check line (how-to) (COOK-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."layout_text"("value" "jsonb", "field_name" "text", "max_length" integer, "many_lines" boolean DEFAULT false) RETURNS "text"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  clean text;
+begin
+  -- Step 1: nothing there is null.
+  if value is null or jsonb_typeof(value) = 'null' then
+    return null;
+  end if;
+  if jsonb_typeof(value) <> 'string' then
+    raise exception '% must be text.', field_name using errcode = 'check_violation', hint = 'invalid_layout_fields';
+  end if;
+  -- Step 2: no control characters; new lines only where the field takes paragraphs.
+  clean := value #>> '{}';
+  if many_lines then
+    clean := regexp_replace(replace(clean, E'\r', ''), E'[\\x00-\\x09\\x0B-\\x1F\\x7F]', '', 'g');
+    clean := regexp_replace(clean, E'\n{3,}', E'\n\n', 'g');
+  else
+    clean := regexp_replace(clean, E'[\\x00-\\x1F\\x7F]+', ' ', 'g');
+    clean := regexp_replace(clean, '\s+', ' ', 'g');
+  end if;
+  clean := btrim(clean, E' \n\t');
+  if clean = '' then
+    return null;
+  end if;
+  -- Step 3: the limit.
+  if char_length(clean) > max_length then
+    raise exception '% can have at most % characters.', field_name, max_length
+      using errcode = 'check_violation', hint = 'invalid_layout_fields';
+  end if;
+  return clean;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."layout_text"("value" "jsonb", "field_name" "text", "max_length" integer, "many_lines" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."layout_text"("value" "jsonb", "field_name" "text", "max_length" integer, "many_lines" boolean) IS 'Internal: one tidied plain-text field of a recipe or how-to, or null (COOK-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."layout_ticks"("value" "jsonb", "field_name" "text", "allowed" "text"[]) RETURNS "jsonb"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  ticked text[];
+begin
+  select coalesce(array_agg(entries.value #>> '{}'), '{}') into ticked
+  from jsonb_array_elements(public.layout_list(value, field_name, 40)) as entries (value);
+  if not ticked <@ allowed then
+    raise exception '% has a tick that isn''t on its list.', field_name
+      using errcode = 'check_violation', hint = 'invalid_layout_fields';
+  end if;
+  return coalesce((select jsonb_agg(to_jsonb(key) order by place)
+                   from unnest(allowed) with ordinality as keys (key, place)
+                   where key = any (ticked)), '[]'::jsonb);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."layout_ticks"("value" "jsonb", "field_name" "text", "allowed" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."layout_ticks"("value" "jsonb", "field_name" "text", "allowed" "text"[]) IS 'Internal: ticks from a fixed list in list order (COOK-1).';
 
 
 
@@ -55263,6 +55635,57 @@ COMMENT ON FUNCTION "public"."save_chapter_draft"("chapter_code" "text", "title"
 
 
 
+CREATE OR REPLACE FUNCTION "public"."save_chapter_layout_fields"("chapter_code" "text", "fields" "jsonb", "expected_version" integer) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  chapter public.chapters;
+  clean_fields jsonb;
+  saved_time timestamptz := now();
+begin
+  -- Step 1: a signed-in writer who may write.
+  if caller_id is null then
+    raise exception 'Sign in to save a chapter.' using errcode = 'insufficient_privilege';
+  end if;
+  if not public.is_active_member() then
+    return jsonb_build_object('status', 'not_active');
+  end if;
+  -- Step 2: their own live chapter, locked, in one of the two layouts.
+  select * into chapter from public.chapters
+  where chapters.code = chapter_code and chapters.user_id = caller_id and chapters.deleted_at is null
+  for update;
+  if not found then
+    return jsonb_build_object('status', 'not_found');
+  end if;
+  if chapter.layout not in ('recipe', 'how_to') then
+    return jsonb_build_object('status', 'wrong_layout');
+  end if;
+  -- Step 3: another device saved first: tell the editor, change nothing.
+  if chapter.draft_version <> expected_version then
+    return jsonb_build_object('status', 'conflict', 'version', chapter.draft_version, 'saved_at', chapter.draft_saved_at);
+  end if;
+  -- Step 4: the rules, then save and move the version on.
+  clean_fields := public.clean_layout_fields(chapter.layout, fields);
+  update public.chapters set
+    draft_layout_fields = clean_fields,
+    draft_version = chapter.draft_version + 1,
+    draft_saved_at = saved_time
+  where chapters.id = chapter.id;
+  return jsonb_build_object('status', 'saved', 'version', chapter.draft_version + 1, 'saved_at', saved_time,
+    'missing', to_jsonb(public.layout_fields_missing(chapter.layout, clean_fields)));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."save_chapter_layout_fields"("chapter_code" "text", "fields" "jsonb", "expected_version" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."save_chapter_layout_fields"("chapter_code" "text", "fields" "jsonb", "expected_version" integer) IS 'Saves the caller''s own recipe or how-to draft fields with the draft version check (COOK-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."save_class_competition"("slug" "text", "details" "jsonb", "target_competition_id" "uuid" DEFAULT NULL::"uuid") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -57750,22 +58173,29 @@ CREATE OR REPLACE FUNCTION "public"."set_chapter_layout"("chapter_code" "text", 
     AS $$
 declare
   caller_id uuid := (select auth.uid());
+  chapter public.chapters;
 begin
-  -- Step 1: a signed-in writer, and one of the three layouts.
+  -- Step 1: a signed-in writer, and one of the five layouts.
   if caller_id is null then
     raise exception 'Sign in to change a chapter.' using errcode = 'insufficient_privilege';
   end if;
-  if chapter_layout is null or chapter_layout not in ('prose', 'play', 'poem') then
+  if chapter_layout is null or chapter_layout not in ('prose', 'play', 'poem', 'recipe', 'how_to') then
     return 'unknown_layout';
   end if;
   -- Step 2: only their own live chapter.
-  update public.chapters set layout = chapter_layout, updated_at = now()
-  where chapters.code = chapter_code
-    and chapters.user_id = caller_id
-    and chapters.deleted_at is null;
+  select * into chapter from public.chapters
+  where chapters.code = chapter_code and chapters.user_id = caller_id and chapters.deleted_at is null;
   if not found then
     return 'not_found';
   end if;
+  -- Step 3: recipes and how-tos are for Non-fiction stories, while the flag is on (COOK-1).
+  if chapter_layout in ('recipe', 'how_to') and (
+       not public.is_feature_enabled('recipe_templates')
+       or not exists (select 1 from public.stories join public.categories on categories.id = stories.category_id
+                      where stories.id = chapter.story_id and categories.slug = 'nonfiction_essays')) then
+    return 'not_allowed';
+  end if;
+  update public.chapters set layout = chapter_layout, updated_at = now() where chapters.id = chapter.id;
   return 'ok';
 end;
 $$;
@@ -57774,7 +58204,7 @@ $$;
 ALTER FUNCTION "public"."set_chapter_layout"("chapter_code" "text", "chapter_layout" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."set_chapter_layout"("chapter_code" "text", "chapter_layout" "text") IS 'Changes the caller''s own chapter''s layout: prose, play or poem (LAYOUTS-1).';
+COMMENT ON FUNCTION "public"."set_chapter_layout"("chapter_code" "text", "chapter_layout" "text") IS 'Changes the caller''s own chapter''s layout: prose, play or poem; recipe or how_to on Non-fiction stories while recipe_templates is on (LAYOUTS-1, COOK-1).';
 
 
 
@@ -80999,6 +81429,10 @@ CREATE OR REPLACE TRIGGER "chapters_make_chapter_plan" AFTER INSERT ON "public".
 
 
 
+CREATE OR REPLACE TRIGGER "chapters_publish_layout_fields" BEFORE UPDATE OF "last_published_at", "edited_at", "scheduled_for" ON "public"."chapters" FOR EACH ROW EXECUTE FUNCTION "public"."chapters_publish_layout_fields"();
+
+
+
 CREATE OR REPLACE TRIGGER "chapters_refresh_writer_rank" AFTER INSERT OR DELETE OR UPDATE OF "status", "deleted_at", "published_word_count" ON "public"."chapters" FOR EACH ROW EXECUTE FUNCTION "public"."chapters_refresh_writer_rank"();
 
 
@@ -89570,6 +90004,10 @@ REVOKE ALL ON FUNCTION "public"."chapters_keep_layout_in_step"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."chapters_publish_layout_fields"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."chapters_refresh_writer_rank"() FROM PUBLIC;
 
 
@@ -89996,6 +90434,10 @@ REVOKE ALL ON FUNCTION "public"."clean_country_codes"("codes" "text"[]) FROM PUB
 
 
 REVOKE ALL ON FUNCTION "public"."clean_genre_slugs"("wanted" "text"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."clean_layout_fields"("layout" "text", "fields" "jsonb") FROM PUBLIC;
 
 
 
@@ -91799,6 +92241,38 @@ REVOKE ALL ON FUNCTION "public"."latest_place_json"("target_story_id" "uuid") FR
 
 
 REVOKE ALL ON FUNCTION "public"."launch_task"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."layout_amount_rows"("value" "jsonb", "field_name" "text", "allow_headings" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."layout_fields_missing"("layout" "text", "fields" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."layout_list"("value" "jsonb", "field_name" "text", "max_items" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."layout_number"("value" "jsonb", "field_name" "text", "lowest" numeric, "highest" numeric, "whole" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."layout_short_list"("value" "jsonb", "field_name" "text", "max_items" integer, "max_length" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."layout_steps"("value" "jsonb", "layout" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."layout_text"("value" "jsonb", "field_name" "text", "max_length" integer, "many_lines" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."layout_ticks"("value" "jsonb", "field_name" "text", "allowed" "text"[]) FROM PUBLIC;
 
 
 
@@ -94309,6 +94783,11 @@ GRANT ALL ON FUNCTION "public"."save_canva_connection"("access_ciphertext" "text
 
 REVOKE ALL ON FUNCTION "public"."save_chapter_draft"("chapter_code" "text", "title" "text", "body" "text", "expected_version" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."save_chapter_draft"("chapter_code" "text", "title" "text", "body" "text", "expected_version" integer) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."save_chapter_layout_fields"("chapter_code" "text", "fields" "jsonb", "expected_version" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."save_chapter_layout_fields"("chapter_code" "text", "fields" "jsonb", "expected_version" integer) TO "authenticated";
 
 
 

@@ -2008,6 +2008,7 @@ export type Database = {
           created_at: string;
           deleted_at: string | null;
           draft_body: string;
+          draft_layout_fields: Json | null;
           draft_saved_at: string | null;
           draft_title: string;
           draft_version: number;
@@ -2023,6 +2024,7 @@ export type Database = {
           poem_alignment: string;
           position: number;
           published_body: string | null;
+          published_layout_fields: Json | null;
           published_title: string | null;
           published_word_count: number | null;
           scheduled_for: string | null;
@@ -2045,6 +2047,7 @@ export type Database = {
           created_at?: string;
           deleted_at?: string | null;
           draft_body?: string;
+          draft_layout_fields?: Json | null;
           draft_saved_at?: string | null;
           draft_title?: string;
           draft_version?: number;
@@ -2060,6 +2063,7 @@ export type Database = {
           poem_alignment?: string;
           position: number;
           published_body?: string | null;
+          published_layout_fields?: Json | null;
           published_title?: string | null;
           published_word_count?: number | null;
           scheduled_for?: string | null;
@@ -2078,6 +2082,7 @@ export type Database = {
           created_at?: string;
           deleted_at?: string | null;
           draft_body?: string;
+          draft_layout_fields?: Json | null;
           draft_saved_at?: string | null;
           draft_title?: string;
           draft_version?: number;
@@ -2093,6 +2098,7 @@ export type Database = {
           poem_alignment?: string;
           position?: number;
           published_body?: string | null;
+          published_layout_fields?: Json | null;
           published_title?: string | null;
           published_word_count?: number | null;
           scheduled_for?: string | null;
@@ -15921,6 +15927,7 @@ export type Database = {
       clean_certificate_code: { Args: { typed: string }; Returns: string };
       clean_country_codes: { Args: { codes: string[] }; Returns: string[] };
       clean_genre_slugs: { Args: { wanted: string[] }; Returns: string[] };
+      clean_layout_fields: { Args: { fields: Json; layout: string }; Returns: Json };
       clean_mail_text: { Args: { longest: number; raw_text: string }; Returns: string };
       clean_member_detail: { Args: { detail_name: string; typed_value: string }; Returns: string };
       clean_mood_slugs: { Args: { wanted: string[] }; Returns: string[] };
@@ -17476,6 +17483,26 @@ export type Database = {
       latest_material_legal_version: { Args: { target_document_id: string }; Returns: string };
       latest_place_json: { Args: { target_story_id: string }; Returns: Json };
       launch_task: { Args: Record<PropertyKey, never>; Returns: Json };
+      layout_amount_rows: {
+        Args: { allow_headings: boolean; field_name: string; value: Json };
+        Returns: Json;
+      };
+      layout_fields_missing: { Args: { fields: Json; layout: string }; Returns: string[] };
+      layout_list: { Args: { field_name: string; max_items: number; value: Json }; Returns: Json };
+      layout_number: {
+        Args: { field_name: string; highest: number; lowest: number; value: Json; whole: boolean };
+        Returns: number;
+      };
+      layout_short_list: {
+        Args: { field_name: string; max_items: number; max_length: number; value: Json };
+        Returns: Json;
+      };
+      layout_steps: { Args: { layout: string; value: Json }; Returns: Json };
+      layout_text: {
+        Args: { field_name: string; many_lines?: boolean; max_length: number; value: Json };
+        Returns: string;
+      };
+      layout_ticks: { Args: { allowed: string[]; field_name: string; value: Json }; Returns: Json };
       leave_class_competition: { Args: { target_competition_id: string }; Returns: Json };
       leave_space: { Args: { slug: string }; Returns: undefined };
       legal_documents_to_accept: {
@@ -19957,6 +19984,10 @@ export type Database = {
       };
       save_chapter_draft: {
         Args: { body: string; chapter_code: string; expected_version: number; title: string };
+        Returns: Json;
+      };
+      save_chapter_layout_fields: {
+        Args: { chapter_code: string; expected_version: number; fields: Json };
         Returns: Json;
       };
       save_class_competition: {
