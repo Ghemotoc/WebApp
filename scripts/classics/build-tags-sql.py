@@ -3,14 +3,15 @@
 What it is for: CLASSICS-TAGS (Robert, 12 Dec 2026: "add tags to every classic book that we
 currently have"). The list is content/classics/tags/classic-tags.jsonl, one work per line:
 {id, author, title, genres: [slug, ...], tags: [name, ...]}. The rules are in
-content/classics/tags/README.md.
+content/classics/tags/README.md. Each work also gets up to two moods, worked out from its genres and
+tags by content/classics/tags/mood-rules.tsv (CLASSICMOODS-1), never chosen by hand or by AI.
 Who calls it: the "Load classics" GitHub workflow when its mode is "tags"
 (.github/workflows/load-classics.yml), or a person by hand:
 python3 scripts/classics/build-tags-sql.py <out_dir> [<tag list .jsonl>].
 What it calls next: nothing; it writes part-001.sql, part-002.sql, ... into <out_dir>. Each part is
 one transaction: it defines the functions in scripts/classics/tag-classic.sql, calls
 pg_temp.name_classic_tags once (every tag with its English and Romanian names, from vocabulary.txt)
-and pg_temp.tag_classic once per work. It never writes chapter text: the SQL it builds only touches genres and tags.
+and pg_temp.tag_classic once per work. It never writes chapter text: the SQL it builds only touches genres, moods and tags.
 Before writing anything it checks every line against vocabulary.txt and the seeded genres, and
 stops with a plain message at the first problem, so a typo never reaches the database.
 """
@@ -24,6 +25,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 DEFAULT_LIST = os.path.join(ROOT, "content", "classics", "tags", "classic-tags.jsonl")
 VOCABULARY = os.path.join(ROOT, "content", "classics", "tags", "vocabulary.txt")
+# CLASSICMOODS-1: which genre or tag gives which mood (one rule a line).
+MOOD_RULES = os.path.join(ROOT, "content", "classics", "tags", "mood-rules.tsv")
+# The twelve moods MOODS-1 seeds (public.moods); a rule naming any other mood stops the build.
+MOOD_SLUGS = {"feel_good", "sad", "scary", "raw", "twisty", "dark", "hopeful", "cosy", "funny",
+              "romantic", "tense", "nostalgic"}
+# A story carries at most two moods (MOODS-1).
+MAXIMUM_MOODS = 2
 # The migration that seeds public.genres (S1-E3-01, Robert 26 Nov 2026).
 GENRES_MIGRATION = os.path.join(ROOT, "supabase", "migrations", "20270205100814_s1_e3_01_genres.sql")
 # Genres only an 18+ story may carry (rule 18; the stories_keep_genres_within_rating trigger).
@@ -76,6 +84,42 @@ def read_genre_slugs():
     return slugs
 
 
+def read_mood_rules(vocabulary, genre_slugs):
+    """The mood rules, from mood-rules.tsv.
+
+    Each line is "kind<TAB>key<TAB>mood" ("genre", "elegies", "sad"); lines starting with "#" are notes.
+    Returns: {"genre": {slug: mood}, "tag": {key: mood}}.
+    Raises: ValueError naming a line with the wrong shape, an unknown genre, tag or mood, or a key
+    listed twice.
+    """
+    rules = {"genre": {}, "tag": {}}
+    with open(MOOD_RULES, encoding="utf-8") as lines:
+        for number, line in enumerate(lines, 1):
+            if not line.strip() or line.startswith("#"):
+                continue
+            columns = line.rstrip("\n").split("\t")
+            known = genre_slugs if columns[0] == "genre" else vocabulary
+            if (len(columns) != 3 or columns[0] not in rules or columns[1] not in known
+                    or columns[2] not in MOOD_SLUGS or columns[1] in rules[columns[0]]):
+                raise ValueError(f"{MOOD_RULES} line {number}: needs genre or tag, a known key once, and a mood")
+            rules[columns[0]][columns[1]] = columns[2]
+    return rules
+
+
+def moods_for(work, mood_rules):
+    """A work's moods: its genres' first, then its tags', in its own order, each once, at most two.
+
+    Returns: a list of mood slugs, possibly empty (no rule fits).
+    """
+    moods = []
+    found = [mood_rules["genre"].get(genre) for genre in work.get("genres") or []]
+    found += [mood_rules["tag"].get(tag) for tag in work.get("tags") or []]
+    for mood in found:
+        if mood is not None and mood not in moods and len(moods) < MAXIMUM_MOODS:
+            moods.append(mood)
+    return moods
+
+
 def problems_in(work, vocabulary, genre_slugs):
     """Every rule one line breaks, as plain sentences. Returns: a list (empty when the line is fine)."""
     found = []
@@ -117,7 +161,7 @@ def read_list(path, vocabulary, genre_slugs):
     return works
 
 
-def part_text(number, total, works, tagger, vocabulary):
+def part_text(number, total, works, tagger, vocabulary, mood_rules):
     """The full SQL of one part: a header comment, the functions, the tag names and one call per work."""
     head = (
         f"-- Classics tags: part {number} of {total} ({len(works)} works).\n"
@@ -126,7 +170,8 @@ def part_text(number, total, works, tagger, vocabulary):
     )
     calls = "".join(
         "select pg_temp.tag_classic("
-        + dollar_quote(json.dumps({key: work[key] for key in ("author", "title", "genres", "tags")},
+        + dollar_quote(json.dumps({**{key: work[key] for key in ("author", "title", "genres", "tags")},
+                                   "moods": moods_for(work, mood_rules)},
                                   ensure_ascii=False))
         + "::jsonb);\n"
         for work in works
@@ -147,7 +192,9 @@ def main(arguments):
     # Step 1: check the whole list before writing anything.
     try:
         vocabulary = read_vocabulary()
-        works = read_list(path, vocabulary, read_genre_slugs())
+        genre_slugs = read_genre_slugs()
+        works = read_list(path, vocabulary, genre_slugs)
+        mood_rules = read_mood_rules(vocabulary, genre_slugs)
     except (OSError, ValueError) as error:
         print(f"The tag list can't be loaded: {error}", file=sys.stderr)
         return 1
@@ -159,7 +206,7 @@ def main(arguments):
     groups = [works[start:start + WORKS_PER_PART] for start in range(0, len(works), WORKS_PER_PART)]
     for number, group in enumerate(groups, 1):
         with open(os.path.join(out_dir, f"part-{number:03d}.sql"), "w", encoding="utf-8") as out:
-            out.write(part_text(number, len(groups), group, tagger, vocabulary))
+            out.write(part_text(number, len(groups), group, tagger, vocabulary, mood_rules))
     print(f"{len(works)} works in {len(groups)} parts, written to {out_dir}")
     return 0
 

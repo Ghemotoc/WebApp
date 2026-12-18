@@ -6,7 +6,8 @@
  * /discover/c/:categorySlug (a category page), /discover/t/:tag (a tag on the story page; titled
  * "#tag", user story 1.9, board A09), someone's library and /search/stories?q= (every story a
  * search finds, S1-E5-04) and /discover/g/:genreSlug (one genre's popular list, its own address
- * for search engines, SEO-FIX-6). The address decides the list (listFromParams()). A writer's every
+ * for search engines, SEO-FIX-6), /discover/m/:moodSlug (MOODS-3) and the saved searches
+ * /discover/:first/:second[/:third] ("/discover/poetry/sad", SAVED-1). The address decides the list (listFromParams()). A writer's every
  * story, /u/:handle/stories, is ProfileStoriesPage (board C05).
  * What it shows: StoryListHeader (the title, then a lead with the list's sentence, its count and
  * the rating line), the "Filter and sort" button and its panel, then the stories as a grid with
@@ -35,8 +36,17 @@ import { useSearchTitle } from '@/lib/useSearchTitle';
 
 import { everyLanguage, type ListRequest, type SortOrder } from '../api/storyLists';
 import { useWithPopularIn } from '../hooks/usePopularIn';
-import { useGenreTitle, useListChange } from '../hooks/useGenrePage';
+import {
+  pinnedLabelOf,
+  pinnedPartsOf,
+  withPinnedFilters,
+  useListChange,
+  usePinnedLabelTitle,
+  type PinnedLabel,
+} from '../hooks/useGenrePage';
+import { useListSearchName } from '../hooks/useListSearchName';
 import { useListTitle } from '../hooks/useListTitle';
+import { useSavedSearchRoute } from '../hooks/useSavedSearchPage';
 import { useStoryList } from '../hooks/useStoryList';
 import { listDefaultSort, listFromParams, requestFromAddress } from '../lib/listAddresses';
 import { hasOtherLists } from '../lib/otherLists';
@@ -63,17 +73,27 @@ function UnknownList() {
 }
 
 /**
+ * Whether a genre or a mood narrows the list (S1-E3-01, MOODS-2).
+ *
+ * @param request - the list
+ * @returns true when either is set
+ */
+function hasLabelFilters(request: ListRequest): boolean {
+  return request.genreSlug != null || request.moodSlug != null;
+}
+
+/**
  * Whether any filter is set, so an empty list can offer to clear them.
  *
  * @param request - the list
- * @returns true when category, status, language, genre, a rating cap, length or a label left out
- *   narrows it (the last three from user story 1.5)
+ * @returns true when category, status, language, genre, mood, a rating cap, length or a label
+ *   left out narrows it (the last three from user story 1.5)
  */
 function hasFilters(request: ListRequest): boolean {
   const narrowsBasics =
     request.categorySlug !== null || request.completion !== null || request.languageCode !== null;
   const narrowsChoices =
-    request.genreSlug != null ||
+    hasLabelFilters(request) ||
     request.highestRating != null ||
     request.storyLength != null ||
     (request.leftOutLabels?.length ?? 0) > 0;
@@ -93,6 +113,7 @@ function withoutFilters(request: ListRequest): ListRequest {
     completion: null,
     languageCode: null,
     genreSlug: null,
+    moodSlug: null,
     highestRating: null,
     storyLength: null,
     leftOutLabels: [],
@@ -327,11 +348,10 @@ function ListColumns({ kind, children }: { kind: ListRequest['kind']; children: 
  * @param kind - the list
  * @returns 'category', 'tag' or null
  */
-function searchTitleKindOf(
-  kind: ListRequest['kind'],
-  pinnedGenre: string | null,
-): SearchTitleKind | null {
-  if (pinnedGenre !== null) return 'genre';
+function searchTitleKindOf(kind: ListRequest['kind'], pinned: PinnedLabel): SearchTitleKind | null {
+  // SEO-FIX-6 and MOODS-3: a genre or mood page gets its own words.
+  if (pinned?.field === 'saved') return 'saved';
+  if (pinned !== null) return pinned.field === 'genreSlug' ? 'genre' : 'mood';
   if (kind === 'category' || kind === 'tag') return kind;
   return null;
 }
@@ -346,32 +366,34 @@ function searchTitleKindOf(
 function KnownListPage({
   kind,
   listKey,
-  pinnedGenre,
+  pinned,
 }: {
   kind: ListRequest['kind'];
   listKey: string | null;
-  pinnedGenre: string | null;
+  pinned: PinnedLabel;
 }) {
   const { t } = useDiscoveryTranslation();
   const { userId, isKnown } = useSession();
   const [search] = useSearchParams();
   // Step 1: the list and its filters come from the address; the sort may come from this tab.
-  // SEO-FIX-6: on a genre page the path fixes the genre, whatever the query string says.
+  // SEO-FIX-6 and MOODS-3: on a genre or mood page the path fixes it, whatever the query says.
   const fromAddress = requestFromAddress(kind, listKey, search);
-  const addressRequest =
-    pinnedGenre === null ? fromAddress : { ...fromAddress, genreSlug: pinnedGenre };
+  // SAVED-1: a saved search fixes its form, genre and mood the same way.
+  const addressRequest = withPinnedFilters(fromAddress, pinned);
   const sortOrder = sortInUse(addressRequest);
   // MARKETS-2d: Popular starts on the reader's country; the list waits until that is known.
   const withCountry = useWithPopularIn({ ...addressRequest, sortOrder });
   const request = withCountry ?? { ...addressRequest, sortOrder };
   const list = useStoryList(request, withCountry !== null);
-  const heading = useGenreTitle(useListTitle(request, list.stories), pinnedGenre);
-  // SEO-FIX-5: a category or tag page's title gets words for its kind, 50 to 60 characters
-  // ("Poezie · De citit gratuit, capitol cu capitol · SiteName"), as the server writes it.
-  const searchTitle = useSearchTitle(heading.title, searchTitleKindOf(kind, pinnedGenre));
+  const heading = usePinnedLabelTitle(useListTitle(request, list.stories), pinned);
+  // SEO-FIX-5: a category or tag page's title gets words for its kind, 50 to 60 characters, as
+  // the server writes it; SEARCHWORDS-1 adds the form's words ("Poezie: poezii și versuri ·
+  // De citit gratuit · SiteName").
+  const searchName = useListSearchName(heading.title, kind, listKey, pinned);
+  const searchTitle = useSearchTitle(searchName, searchTitleKindOf(kind, pinned));
   // Step 2: a filter change rewrites the address in place (no new history entry per click),
   // or opens another genre's page (SEO-FIX-6).
-  const changeRequest = useListChange(sortOrder, pinnedGenre);
+  const changeRequest = useListChange(sortOrder, pinned);
   if (heading.isUnknown) return <UnknownList />;
   // Step 3: the following list and "Picked for you" (S1-E2-06) belong to a signed-in reader.
   const isPersonal = kind === 'following' || kind === 'picked';
@@ -384,6 +406,7 @@ function KnownListPage({
           request={request}
           heading={heading}
           total={needsLogIn ? null : list.total}
+          moodIconSlug={pinnedPartsOf(pinned).moodSlug}
         />
         {needsLogIn ? (
           <Notice tone="info">
@@ -405,6 +428,40 @@ function KnownListPage({
 }
 
 /**
+ * A saved-search page, "/discover/poetry/sad" (SAVED-1): the popular list with the form, genre and
+ * mood the path fixes, once the moods have loaded to tell a genre from a mood.
+ *
+ * @param segments - the parts after "/discover/", two or three
+ * @returns the list page, nothing while loading, or "There is no such list"
+ */
+function SavedSearchListPage({ segments }: { segments: readonly string[] }) {
+  const route = useSavedSearchRoute(segments);
+  if (route.state === 'loading') return null;
+  if (route.state === 'unknown') return <UnknownList />;
+  return (
+    <KnownListPage
+      key={segments.join('/')}
+      kind="popular"
+      listKey={null}
+      pinned={{ field: 'saved', parts: route.parts }}
+    />
+  );
+}
+
+/**
+ * The parts of a saved-search address ("/discover/:first/:second/:third"), or null on any other.
+ *
+ * @param params - the route's parts
+ * @returns the two or three parts, or null
+ */
+function savedSearchSegments(params: Record<string, string | undefined>): string[] | null {
+  if (params.first === undefined || params.second === undefined) return null;
+  return [params.first, params.second, params.third].filter(
+    (segment): segment is string => segment !== undefined,
+  );
+}
+
+/**
  * Renders the page for the list the address names.
  *
  * @returns the list page, or "There is no such list"
@@ -419,16 +476,25 @@ export function StoryListPage() {
     ...params,
     searchTerm: isSearch ? (search.get('q') ?? '') : undefined,
   });
+  // SAVED-1: "/discover/poetry/sad" names its list by its two or three filters.
+  const segments = savedSearchSegments(params);
+  if (segments !== null) {
+    return (
+      <PageContainer className="tmc-rise flex flex-col gap-8 pt-8 pb-12">
+        <SavedSearchListPage segments={segments} />
+      </PageContainer>
+    );
+  }
   return (
     <PageContainer className="tmc-rise flex flex-col gap-8 pt-8 pb-12">
       {list === null ? (
         <UnknownList />
       ) : (
         <KnownListPage
-          key={`${list.kind}:${list.key ?? ''}:${params.genreSlug ?? ''}`}
+          key={`${list.kind}:${list.key ?? ''}:${params.genreSlug ?? ''}:${params.moodSlug ?? ''}`}
           kind={list.kind}
           listKey={list.key}
-          pinnedGenre={params.genreSlug ?? null}
+          pinned={pinnedLabelOf(params)}
         />
       )}
     </PageContainer>

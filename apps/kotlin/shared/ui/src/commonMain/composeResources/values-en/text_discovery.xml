@@ -106,6 +106,8 @@
     <string name="discovery__seeAll__anyCategory">Any category</string>
     <string name="discovery__seeAll__genre">Genre</string>
     <string name="discovery__seeAll__anyGenre">Any genre</string>
+    <string name="discovery__seeAll__mood">Mood</string>
+    <string name="discovery__seeAll__anyMood">Any mood</string>
     <string name="discovery__seeAll__status">Status</string>
     <string name="discovery__seeAll__anyStatus">Both</string>
     <string name="discovery__seeAll__ongoing">Ongoing</string>

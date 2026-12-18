@@ -4,7 +4,7 @@
  *
  * Who runs it: scripts/contracts/app-theme.ts, which `npm run apps:theme` and
  * `npm run apps:theme:check` (CI, job "checks") call, so the apps never drift from the website.
- * What it reads: the `drawings` of src/components/icons/NavIcon.tsx and ActionIcon.tsx (24 px
+ * What it reads: the `drawings` of src/components/icons/NavIcon.tsx, ActionIcon.tsx and MoodIcon.tsx (24 px
  * grid, 1.8 px round strokes; a `<g fill="currentColor" stroke="none">` group is filled dots).
  * What it gives back: the Kotlin file `GhemotocIcons.kt` (one ImageVector per icon, drawn in the
  * colour Compose's Icon tints it with) and the iPhone tab bar's vector image sets
@@ -18,6 +18,8 @@ import { join } from 'node:path';
 export const iconSources: readonly string[] = [
   'src/components/icons/NavIcon.tsx',
   'src/components/icons/ActionIcon.tsx',
+  // MOODS-1: the twelve moods' line icons (moodSad, moodCosy…), for the apps' mood chips.
+  'src/components/icons/MoodIcon.tsx',
 ];
 
 /** App names for website icons, where the apps use another word (the Profile tab is a person). */

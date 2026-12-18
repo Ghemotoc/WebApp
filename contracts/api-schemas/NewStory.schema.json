@@ -116,6 +116,11 @@
       "type": "array",
       "items": { "type": "string", "pattern": "^[a-z_]{2,40}$" }
     },
+    "moodSlugs": {
+      "maxItems": 2,
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z_]{2,40}$" }
+    },
     "visibility": { "type": "string", "enum": ["public", "unlisted", "private"] },
     "rating": { "type": "string", "enum": ["all_ages", "13_plus", "16_plus", "18_plus"] },
     "isFanFiction": { "type": "boolean" },
@@ -152,6 +157,7 @@
     "cover",
     "setInCountries",
     "genreSlugs",
+    "moodSlugs",
     "visibility",
     "rating",
     "isFanFiction",

@@ -172,7 +172,7 @@ select is(public.run_meaning_worker(), false,
 /* ---------- 6. Who may call what ---------- */
 
 select ok(has_function_privilege('anon',
-    'public.browse_stories(text, text, text, public.completion_status, text, text, integer, integer, text, public.story_rating, text, text, text, public.story_rating, public.story_rating_reason[], text)',
+    'public.browse_stories(text, text, text, public.completion_status, text, text, integer, integer, text, public.story_rating, text, text, text, public.story_rating, public.story_rating_reason[], text, text)',
     'execute'),
   'allowed: a visitor may list and search stories, by meaning too');
 select ok(not has_function_privilege('anon', 'public.stories_closest_in_meaning(text)', 'execute')

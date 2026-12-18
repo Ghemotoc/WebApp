@@ -1,0 +1,67 @@
+# Moods for classics (CLASSICMOODS-1; Robert, 17 Dec 2026, proposal 6 of the genres and tags doc:
+# "Label the classics first"). One rule a line: kind<TAB>key<TAB>mood. kind is "genre" (a slug of
+# public.genres) or "tag" (a key of vocabulary.txt); mood is a slug of public.moods (MOODS-1).
+# A work takes the moods of its genres first, then of its tags, in the order it lists them,
+# at most two and each once. Only clear matches are listed; a work no rule fits gets no mood.
+genre	elegies	sad
+genre	love_poetry	romantic
+genre	romance	romantic
+genre	historical_romance	romantic
+genre	regency_romance	romantic
+genre	contemporary_romance	romantic
+genre	romantic_comedy	funny
+genre	humorous_fiction	funny
+genre	humorous_poetry	funny
+genre	humorous_essays	funny
+genre	satire	funny
+genre	funny_stories_for_children	funny
+genre	horror	scary
+genre	gothic	scary
+genre	ghost_stories	scary
+genre	cosmic_horror	scary
+genre	folk_horror	scary
+genre	psychological_horror	scary
+genre	thriller	tense
+genre	suspense	tense
+genre	psychological_thriller	tense
+genre	espionage	tense
+genre	romantic_suspense	tense
+genre	mystery	twisty
+genre	detective_fiction	twisty
+genre	historical_mystery	twisty
+genre	crime	twisty
+genre	noir	dark
+genre	dark_fantasy	dark
+genre	dystopian	dark
+genre	post_apocalyptic	dark
+genre	war_fiction	raw
+genre	fairy_tales	cosy
+genre	fables	cosy
+genre	bedtime_stories	cosy
+genre	holiday_stories	cosy
+genre	cosy_mystery	cosy
+genre	cosy_fantasy	cosy
+genre	utopian	hopeful
+genre	coming_of_age	hopeful
+tag	grief	sad
+tag	melancholy	sad
+tag	loneliness	sad
+tag	love	romantic
+tag	desire	romantic
+tag	humour	funny
+tag	the supernatural	scary
+tag	madness	dark
+tag	revenge	dark
+tag	guilt	dark
+tag	war	raw
+tag	injustice	raw
+tag	slavery	raw
+tag	poverty	raw
+tag	faith	hopeful
+tag	freedom	hopeful
+tag	memory	nostalgic
+tag	exile	nostalgic
+tag	homeland	nostalgic
+tag	childhood	nostalgic
+tag	friendship	feel_good
+tag	adventure	feel_good

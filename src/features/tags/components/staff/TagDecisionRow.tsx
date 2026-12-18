@@ -1,7 +1,7 @@
 /**
  * TagDecisionRow: one tag in the staff queue: how many stories use it, its name in each interface
  * language, and Approve (or Save the names) and Reject (CMS-1e; Robert, 30 Oct 2026: "Staff
- * approve, rename or reject").
+ * approve, rename or reject"), plus the genre and mood the tag stands for (TAGLINKS-1).
  *
  * A waiting tag starts with the writer's spelling in every language, for staff to translate. When
  * the database refuses the names, each field says why ("ro:taken").
@@ -13,10 +13,11 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { TextInput } from '@/components/ui/TextInput';
 
-import type { QueuedTag, TagQueueView } from '../../api/tagStore';
+import type { QueuedTag, TagLinks, TagQueueView } from '../../api/tagStore';
 import type { TagQueue } from '../../hooks/useTagQueue';
 
 import { RejectTagForm } from './RejectTagForm';
+import { TagLinkFields } from './TagLinkFields';
 import { languageAttributes } from '@/lib/text-direction';
 
 /** What a row needs. */
@@ -52,6 +53,56 @@ function startingNames(tag: QueuedTag): Record<string, string> {
 }
 
 /**
+ * The genre and mood to start from: the saved links, else the database's suggestion
+ * (TAGLINKS-1).
+ *
+ * @param tag - the tag
+ * @returns the links the drop-downs open on
+ */
+function startingLinks(tag: QueuedTag): TagLinks {
+  return {
+    genreSlug: tag.links.genreSlug ?? tag.suggestedLinks.genreSlug,
+    moodSlug: tag.links.moodSlug ?? tag.suggestedLinks.moodSlug,
+  };
+}
+
+/** What the name fields need. */
+interface TagNameFieldsProps {
+  tag: QueuedTag;
+  names: Record<string, string>;
+  onChange: (names: Record<string, string>) => void;
+  problemOf: (field: string) => string | undefined;
+}
+
+/**
+ * The tag's name in each interface language, each field saying why the database refused it.
+ *
+ * @returns the grid of name fields
+ */
+function TagNameFields({ tag, names, onChange, problemOf }: TagNameFieldsProps) {
+  const { t } = useTranslation('tagsAdmin');
+  return (
+    <div className="grid gap-4 sm:grid-cols-2">
+      {languagesOf(tag).map((code) => {
+        const problem = problemOf(code);
+        return (
+          <TextInput
+            key={code}
+            id={`tag-${tag.id}-${code}`}
+            label={t('nameIn', { language: t(`languages.${code}`, { defaultValue: code }) })}
+            {...languageAttributes(code)}
+            value={names[code] ?? ''}
+            maxLength={40}
+            errorMessage={problem === undefined ? undefined : t(`problems.${problem}`)}
+            onChange={(event) => onChange({ ...names, [code]: event.target.value })}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+/**
  * Renders the row.
  *
  * @returns the list item with its form
@@ -59,6 +110,7 @@ function startingNames(tag: QueuedTag): Record<string, string> {
 export function TagDecisionRow({ tag, view, queue }: TagDecisionRowProps) {
   const { t } = useTranslation('tagsAdmin');
   const [names, setNames] = useState(() => startingNames(tag));
+  const [links, setLinks] = useState(() => startingLinks(tag));
   const [isRejecting, setIsRejecting] = useState(false);
   // The database's problems for this row only: "ro:taken" → {ro: "taken"}.
   const problems = queue.failure?.tagId === tag.id ? queue.failure.error.problems : [];
@@ -70,28 +122,19 @@ export function TagDecisionRow({ tag, view, queue }: TagDecisionRowProps) {
         <h2 className="m-0 type-subheading text-ink-heading">{tag.storedName}</h2>
         <span className="type-meta">{t('storyCount', { count: tag.storyCount })}</span>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {languagesOf(tag).map((code) => {
-          const problem = problemOf(code);
-          return (
-            <TextInput
-              key={code}
-              id={`tag-${tag.id}-${code}`}
-              label={t('nameIn', { language: t(`languages.${code}`, { defaultValue: code }) })}
-              {...languageAttributes(code)}
-              value={names[code] ?? ''}
-              maxLength={40}
-              errorMessage={problem === undefined ? undefined : t(`problems.${problem}`)}
-              onChange={(event) => setNames({ ...names, [code]: event.target.value })}
-            />
-          );
-        })}
-      </div>
+      <TagNameFields tag={tag} names={names} onChange={setNames} problemOf={problemOf} />
+      <TagLinkFields
+        tagId={tag.id}
+        links={links}
+        onChange={setLinks}
+        genreProblem={problemOf('genre')}
+        moodProblem={problemOf('mood')}
+      />
       <div className="flex flex-wrap gap-3">
         <Button
           aria-label={view === 'waiting' ? t('approveLabel', { name: tag.storedName }) : undefined}
           disabled={queue.isBusy}
-          onClick={() => void queue.decide({ kind: 'name', tagId: tag.id, names })}
+          onClick={() => void queue.decide({ kind: 'name', tagId: tag.id, names, links })}
         >
           {view === 'waiting' ? t('approve') : t('saveNames')}
         </Button>

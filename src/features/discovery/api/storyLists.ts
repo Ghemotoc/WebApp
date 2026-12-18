@@ -100,6 +100,8 @@ export interface ListRequest {
   storyLength?: StoryLength | null;
   /** The Genre filter (S1-E3-01): one genre slug, or null/absent for any. */
   genreSlug?: string | null;
+  /** The Mood filter (MOODS-2): one mood slug, or null/absent for any. */
+  moodSlug?: string | null;
   /**
    * "Ratings up to" (user story 1.5, board A05): the highest rating to show, or null/absent for
    * every rating the reader's age allows. It never lets in a rating above their age (rule 18).
@@ -368,23 +370,26 @@ interface OptionalFilterArguments {
   story_rating?: StoryRating;
   story_length?: StoryLength;
   genre_slug?: string;
+  mood_slug?: string;
   highest_rating?: StoryRating;
   left_out_labels?: StoryRatingReason[];
 }
 
 /**
- * The Rating, Length and Genre filters as the database's inputs, only those that are set (user
- * story 1.8, board A08; the genre from S1-E3-01; "Ratings up to" and "Leave out" from user
- * story 1.5, board A05).
+ * The Rating, Length, Genre and Mood filters as the database's inputs, only those that are set
+ * (user story 1.8, board A08; the genre from S1-E3-01; the mood from MOODS-2; "Ratings up to"
+ * and "Leave out" from user story 1.5, board A05).
  *
  * @param request - the list and its filters
- * @returns story_rating, story_length, genre_slug, highest_rating and left_out_labels when set
+ * @returns story_rating, story_length, genre_slug, mood_slug, highest_rating and left_out_labels
+ *   when set
  */
 function rangeFilterArguments(request: ListRequest): OptionalFilterArguments {
   const inputs: OptionalFilterArguments = {};
   if (request.storyRating != null) inputs.story_rating = request.storyRating;
   if (request.storyLength != null) inputs.story_length = request.storyLength;
   if (request.genreSlug != null) inputs.genre_slug = request.genreSlug;
+  if (request.moodSlug != null) inputs.mood_slug = request.moodSlug;
   if (request.highestRating != null) inputs.highest_rating = request.highestRating;
   if (request.leftOutLabels !== undefined && request.leftOutLabels.length > 0) {
     inputs.left_out_labels = [...request.leftOutLabels];

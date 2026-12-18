@@ -300,7 +300,9 @@
     "genreInvalid": "Alege un gen din listă.",
     "genresTooMany": "Cel mult 3 genuri.",
     "pickCategory": "Alege una ca să mergi mai departe.",
-    "blurbMissing": "Scrie o descriere de una sau două propoziții ca să mergi mai departe."
+    "blurbMissing": "Scrie o descriere de una sau două propoziții ca să mergi mai departe.",
+    "moodInvalid": "Alege o stare din listă.",
+    "moodsTooMany": "Cel mult 2 stări."
   },
   "storyCard": {
     "settings": "Setările poveștii",
@@ -656,6 +658,15 @@
     "needsAdultRating": "Acest gen cere 18+. Setează-l la Etichete, clasificare și AI.",
     "suggested": "Genuri sugerate",
     "addSuggested": "Adaugă genul {{genre}}"
+  },
+  "moods": {
+    "label": "Stări",
+    "hint": "Ce simți când o citești. Alege până la {{max}}.",
+    "full": "{{max}} din {{max}} stări. Debifează una ca să alegi alta.",
+    "groupLabel": "Stările poveștii",
+    "loadFailed": "Stările nu s-au încărcat. Încearcă din nou.",
+    "fromTag": "#{{tag}} se potrivește cu starea {{mood}}.",
+    "tickFromTag": "Bifează {{mood}}"
   },
   "writeEmpty": {
     "title": "Nimic scris încă",

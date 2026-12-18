@@ -106,6 +106,8 @@
     <string name="discovery__seeAll__anyCategory">Orice categorie</string>
     <string name="discovery__seeAll__genre">Gen</string>
     <string name="discovery__seeAll__anyGenre">Orice gen</string>
+    <string name="discovery__seeAll__mood">Stare</string>
+    <string name="discovery__seeAll__anyMood">Orice stare</string>
     <string name="discovery__seeAll__status">Stadiu</string>
     <string name="discovery__seeAll__anyStatus">Ambele</string>
     <string name="discovery__seeAll__ongoing">În curs</string>

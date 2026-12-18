@@ -5,7 +5,8 @@
  * What it calls next: the tags and tag_names tables (tags_select_public and
  * tag_names_select_public let anyone read approved tags), and admin_list_tags(), admin_name_tag()
  * and admin_reject_tag(), which check the moderation area and write the audit log
- * (…_cms_1e_tags.sql). Staff errors become the website editors' error, so the shared feedback
+ * (…_cms_1e_tags.sql), and admin_link_tag(), which links a tag to a genre and a mood so story
+ * pages borrow their search words (TAGLINKS-1, …_taglinks1_tag_genre_mood_links.sql). Staff errors become the website editors' error, so the shared feedback
  * names the fields to fix ("ro:taken").
  */
 import { websiteErrorFrom } from '@/features/website/api/websiteContentStore';
@@ -13,8 +14,8 @@ import type { AppSupabaseClient } from '@/lib/supabase';
 
 import type { CatalogueTag } from '../lib/tagCatalogue';
 
-/** Which tags the staff queue lists. */
-export type TagQueueView = 'waiting' | 'missing';
+/** Which tags the staff queue lists (TAGLINKS-1 adds every approved tag, to link them). */
+export type TagQueueView = 'waiting' | 'missing' | 'approved';
 
 /** One tag in the staff queue. */
 export interface QueuedTag {
@@ -23,6 +24,16 @@ export interface QueuedTag {
   storyCount: number;
   names: Record<string, string>;
   missingLanguages: string[];
+  /** TAGLINKS-1: the genre and mood staff linked the tag to, or null. */
+  links: TagLinks;
+  /** TAGLINKS-1: what the database suggests (the genre most of its stories carry, the mood its word names). */
+  suggestedLinks: TagLinks;
+}
+
+/** The genre and mood a tag stands for (TAGLINKS-1); null for none. */
+export interface TagLinks {
+  genreSlug: string | null;
+  moodSlug: string | null;
 }
 
 /**
@@ -81,6 +92,8 @@ export async function listQueuedTags(
     storyCount: row.story_count,
     names: namesFrom(row.names),
     missingLanguages: row.missing_languages,
+    links: { genreSlug: row.genre_slug, moodSlug: row.mood_slug },
+    suggestedLinks: { genreSlug: row.suggested_genre_slug, moodSlug: row.suggested_mood_slug },
   }));
 }
 
@@ -115,5 +128,26 @@ export async function rejectTag(
   reason: string,
 ): Promise<void> {
   const { error } = await client.rpc('admin_reject_tag', { tag_id: tagId, reason });
+  if (error !== null) throw websiteErrorFrom(error);
+}
+
+/**
+ * Links a tag to a genre and a mood, or clears them (TAGLINKS-1).
+ *
+ * @param client - the shared client
+ * @param tagId - the tag
+ * @param links - the genre (open to every age) and mood it stands for; null for none
+ * Errors: a WebsiteContentError ("genre:adult", "genre:unknown", "mood:unknown").
+ */
+export async function linkTag(
+  client: AppSupabaseClient,
+  tagId: string,
+  links: TagLinks,
+): Promise<void> {
+  const { error } = await client.rpc('admin_link_tag', {
+    tag_id: tagId,
+    genre_slug: links.genreSlug ?? '',
+    mood_slug: links.moodSlug ?? '',
+  });
   if (error !== null) throw websiteErrorFrom(error);
 }

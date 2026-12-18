@@ -22,6 +22,7 @@ const good = {
   aiDisclosure: 'no_ai',
   setInCountries: ['RO'],
   genreSlugs: ['cosy_mystery'],
+  moodSlugs: ['hopeful'],
   visibility: 'public',
 } as const;
 
@@ -199,6 +200,16 @@ describe('newStorySchema: genres (S1-E3-01)', () => {
     ]);
     expect(issuesOf({ ...good, genreSlugs: ['Epic fantasy'] })).toEqual([
       ['genreSlugs.0', 'errors.genreInvalid'],
+    ]);
+  });
+
+  it('takes up to two moods and refuses a third (MOODS-1)', () => {
+    expect(issuesOf({ ...good, moodSlugs: ['sad', 'hopeful'] })).toEqual([]);
+    expect(issuesOf({ ...good, moodSlugs: ['sad', 'hopeful', 'cosy'] })).toEqual([
+      ['moodSlugs', 'errors.moodsTooMany'],
+    ]);
+    expect(issuesOf({ ...good, moodSlugs: ['Not a mood'] })).toEqual([
+      ['moodSlugs.0', 'errors.moodInvalid'],
     ]);
   });
 });

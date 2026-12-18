@@ -6,7 +6,8 @@
  * ("Ongoing and completed · Sorted by: Popular"). The button opens one panel, as on a shop (user
  * story 1.5, which replaces the G7c choice of keeping the filters on the page): the sort first,
  * then Ongoing, Completed or Both, the language, "Popular in" on the Popular list, the genre
- * (S1-E3-01: only genres in use, GenreFilterSelect), the category chips, then "Ratings up to",
+ * (S1-E3-01: only genres in use, GenreFilterSelect), the mood (MOODS-2: only moods in use,
+ * MoodFilterSelect), the category chips, then "Ratings up to",
  * Length and "Leave out" (StoryListReaderChoices, the follow-up of user story 1.5). A filter the
  * page already is (the category on a category page, the status on Completed) isn't offered.
  * Every change applies at once and goes into the address, so the filtered list can be shared
@@ -40,6 +41,7 @@ import { sortChoicesFor } from '../lib/listAddresses';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
 import { GenreFilterSelect } from './GenreFilterSelect';
+import { MoodFilterSelect } from './MoodFilterSelect';
 import { PopularInSelect } from './PopularInSelect';
 import { StoryListReaderChoices } from './StoryListReaderChoices';
 
@@ -192,6 +194,7 @@ function FilterFields({
         />
       )}
       <GenreFilterSelect request={request} onChange={onChange} isPanelOpen={isPanelOpen} />
+      <MoodFilterSelect request={request} onChange={onChange} isPanelOpen={isPanelOpen} />
       {request.kind !== 'category' && categoryOptions.length > 1 && (
         <ChoiceChips
           label={t('seeAll.category')}

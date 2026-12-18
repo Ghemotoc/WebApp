@@ -5,11 +5,13 @@
   "views": {
     "label": "Ce etichete",
     "waiting": "Așteaptă aprobarea",
-    "missing": "Fără nume într-o limbă"
+    "missing": "Fără nume într-o limbă",
+    "approved": "Aprobate"
   },
   "empty": {
     "waiting": "Nicio etichetă nu așteaptă. Cele noi apar aici când autorii le adaugă.",
-    "missing": "Fiecare etichetă are nume în toate limbile interfeței."
+    "missing": "Fiecare etichetă are nume în toate limbile interfeței.",
+    "approved": "Nicio etichetă aprobată încă."
   },
   "storyCount_one": "Folosită la {{count}} poveste",
   "storyCount_few": "Folosită la {{count}} povești",
@@ -44,5 +46,15 @@
     "unreachable": "Nu am putut ajunge la server. Încearcă din nou.",
     "not_found": "Deja decisă. Lista e acum la zi.",
     "invalid": "Corectează câmpurile arătate și încearcă din nou."
+  },
+  "links": {
+    "genre": "Gen",
+    "mood": "Stare",
+    "none": "Niciunul",
+    "hint": "Poveștile cu această etichetă apar pe paginile genului și ale stării, iar motoarele de căutare citesc și aceste cuvinte. Alegerea pornește de la sugestia bazei de date.",
+    "problems": {
+      "adult": "Alege un gen deschis tuturor vârstelor.",
+      "unknown": "Nu mai există. Alege altul."
+    }
   }
 }

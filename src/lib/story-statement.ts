@@ -13,7 +13,8 @@
  * description, its Open Graph description and its JSON-LD, so every reader of the page, human or
  * machine, gets one consistent statement. The type comes from the category (Fiction is a story,
  * Poetry a poem, Non-fiction a non-fiction book (the "essay" keys; Robert, 27 Nov 2026), Plays a play;
- * FORMS-1, 27 Nov 2026); the genre is the story's first recommended tag, when it has one.
+ * FORMS-1, 27 Nov 2026); the genre is the story's first genre (STORYLABELS-1), else its first
+ * recommended tag, when it has one.
  * The words live in the reading namespace's `storyFooter` keys of the locale files (CLAUDE.md
  * rule 4); the callers pass them in, in the story's own language.
  * Never a real name, an age, the rating (18+ adds only "For mature readers") or chapter text.
@@ -56,7 +57,7 @@ export interface StoryStatementFacts {
   title: string;
   /** The category's key, for example "poetry". */
   categorySlug: string | null;
-  /** The story's genre (its first recommended tag), or null. */
+  /** The story's genre (its first genre, else its first recommended tag), or null. */
   genre: string | null;
   /** The pen name, or the username when there is none. */
   writerName: string;

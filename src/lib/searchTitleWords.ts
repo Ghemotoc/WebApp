@@ -1,7 +1,7 @@
 /**
  * The extra title words for each kind of public page, in the page's language (bundles SEO-FIX-4
- * and SEO-FIX-5): "Help for writers and readers" after a help page's title, "De citit gratuit,
- * capitol cu capitol" after a category's name.
+ * and SEO-FIX-5): "Help for writers and readers" after a help page's title, "De citit gratuit"
+ * after a category's name and its form words (SEARCHWORDS-1).
  *
  * Why it is its own file: the words come from the two locale files, and keeping them apart from
  * fitSearchTitle() (src/lib/searchTitle.ts) means a screen that only needs the rule, the chapter

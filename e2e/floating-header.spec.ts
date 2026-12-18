@@ -57,9 +57,17 @@ for (const width of [1440, 390]) {
     const page = await context.newPage();
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    // Scroll to the very foot of the page.
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(400);
+    // Scroll to the very foot of the page. The rows below the heading can still be loading, so
+    // the page may grow after the first scroll: scroll again on every check until it has gone
+    // well down (CI on PR 928 showed the page still too short at the first and only scroll).
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          window.scrollTo(0, document.documentElement.scrollHeight);
+          return window.scrollY;
+        }),
+      )
+      .toBeGreaterThan(400);
     // The header is still at the top of the screen, drawn above the page.
     const top = await headerTop(page);
     expect(top).toBeGreaterThanOrEqual(0);

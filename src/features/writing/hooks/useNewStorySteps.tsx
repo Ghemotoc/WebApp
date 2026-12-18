@@ -34,7 +34,7 @@ import { StoryVisibilitySection } from '../components/StoryVisibilitySection';
 /** Which answers each step asks for, in step order; every other answer belongs to the last step. */
 export const newStoryStepFields: readonly (readonly (keyof StoryAnswers)[])[] = [
   ['categorySlug', 'languageCode'],
-  ['storyId', 'title', 'blurb', 'genreSlugs', 'tags', 'setInCountries'],
+  ['storyId', 'title', 'blurb', 'genreSlugs', 'moodSlugs', 'tags', 'setInCountries'],
   ['cover'],
   ['visibility'],
 ];

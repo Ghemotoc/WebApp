@@ -163,6 +163,7 @@
     <string name="reading__storyPage__anthemOf">Official national anthem of %1$s</string>
     <string name="reading__storyPage__anthemFlagCredit">Flag:</string>
     <string name="reading__storyPage__visitorPrompt">Log in to follow, like or save.</string>
+    <string name="reading__storyPage__moreLikeThis">More like this</string>
     <!-- %1 = count -->
     <plurals name="reading__storyPage__poemCountFact">
         <item quantity="other">%1$s poems</item>
