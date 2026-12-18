@@ -25,7 +25,8 @@
 -- details saved this way: it is never created and its chapters are left as they are.
 -- A work with "cover_colour" (one of the twelve new-look keys, such as "ink" for scripture) gives
 -- its Label cover that colour instead of the one from its ID (CLASSIC-COLOUR-1), also on a
--- details_only re-run.
+-- details_only re-run. A work with "mature_content": true (and "rating": "18_plus") opens behind
+-- the frosted mature gate (MATURE-1; Robert, 18 Dec 2026).
 -- pg_temp.repair_classic_chapter(saved, new_title, new_body, owner): gives a loaded classic chapter
 -- the pack's text and title. A live chapter changes at once and keeps the earlier text among its
 -- versions (chapter_revisions), the way admin_fix_classic_typo() does; a draft changes in place.
@@ -224,6 +225,21 @@ begin
     values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
       'Cover colour from the pack (Robert, 17 Dec 2026)',
       jsonb_build_object('cover_colour', work -> 'cover_colour'));
+  end if;
+  -- Step 3g: a pack may mark a work as mature content (MATURE-1; Robert, 18 Dec 2026, 07:02 UTC:
+  -- extremist political works of any side open behind the same frosted gate as explicit
+  -- stories). The gate only asks while the story is rated Adult (18+), so such works also
+  -- carry "rating": "18_plus". A second run corrects the flag; a work without the field is left
+  -- as it is.
+  if work ? 'mature_content' and exists (select 1 from public.stories where stories.id = saved_story_id
+       and stories.mature_content is distinct from coalesce((work ->> 'mature_content')::boolean, false)) then
+    update public.stories
+    set mature_content = coalesce((work ->> 'mature_content')::boolean, false)
+    where stories.id = saved_story_id;
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+    values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
+      'Mature content gate from the pack (Robert, 18 Dec 2026)',
+      jsonb_build_object('mature_content', work -> 'mature_content'));
   end if;
   -- Step 3d: a work that only needed its details (Step 3c) keeps its text as it is.
   if coalesce((work ->> 'details_only')::boolean, false) then
