@@ -9,3 +9,6 @@ local.properties
 iosApp/iosApp.xcodeproj/xcuserdata/
 iosApp/iosApp.xcodeproj/project.xcworkspace/xcuserdata/
 DerivedData/
+# The Google Play upload key and its settings never go in the repository (APPS-ANDROID-5).
+*.jks
+*.keystore
