@@ -9,6 +9,10 @@
 --
 -- What it changes, and nothing else:
 --   stories.genre_slugs   the work's 1 to 3 genres, from content/classics/tags/classic-tags.jsonl;
+--   stories.mood_slugs    the work's 0 to 2 moods, worked out from its genres and tags by
+--                         content/classics/tags/mood-rules.tsv (CLASSICMOODS-1), on the work and
+--                         every language edition of it (MOODS-1: editions are one story); a call
+--                         without "moods" leaves them as they are;
 --   tags                  each tag the work names, added once and approved by the owner account
 --                         (a classic's tags are staff-chosen, from vocabulary.txt), or the tag
 --                         already there under the same English or Romanian name (Love, War...);
@@ -104,6 +108,7 @@ declare
   tag_row public.tags;
   skipped text[] := '{}';
   genres_changed boolean := false;
+  moods_changed boolean := false;
   tags_added integer := 0;
   tags_removed integer := 0;
 begin
@@ -139,6 +144,18 @@ begin
   update public.stories set genre_slugs = wanted_genres
   where stories.id = saved_story_id and stories.genre_slugs is distinct from wanted_genres;
   genres_changed := found;
+  -- Step 4b (CLASSICMOODS-1): the moods the build worked out, on the work and its editions, when
+  -- the call carries them and they differ. Every mood must be one of public.moods.
+  if work ? 'moods' then
+    if exists (select 1 from jsonb_array_elements_text(work -> 'moods') as wanted (slug)
+               where not exists (select 1 from public.moods where moods.slug = wanted.slug)) then
+      raise exception '%: a mood in % is not in public.moods', clean_title, work -> 'moods';
+    end if;
+    update public.stories set mood_slugs = array(select jsonb_array_elements_text(work -> 'moods'))
+    where (stories.id = saved_story_id or stories.edition_of_story_id = saved_story_id)
+      and stories.mood_slugs is distinct from array(select jsonb_array_elements_text(work -> 'moods'));
+    moods_changed := found;
+  end if;
   -- Step 5: each tag as name_classic_tags left it (approved, with its names). A tag staff once
   -- rejected stays rejected and is skipped; a tag that wasn't prepared stops the part.
   foreach tag_name in array array(select jsonb_array_elements_text(work -> 'tags')) loop
@@ -161,14 +178,15 @@ begin
   on conflict (story_id, tag_id) do nothing;
   get diagnostics tags_added = row_count;
   -- Step 7: one audit row for a work that changed, with what it now carries.
-  if genres_changed or tags_added > 0 or tags_removed > 0 then
+  if genres_changed or moods_changed or tags_added > 0 or tags_removed > 0 then
     insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
     values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
       'Genres and tags for every classic (CLASSICS-TAGS, Robert, 12 Dec 2026)',
-      jsonb_build_object('genres', to_jsonb(wanted_genres), 'tags', work -> 'tags'));
+      jsonb_build_object('genres', to_jsonb(wanted_genres), 'moods', work -> 'moods', 'tags', work -> 'tags'));
   end if;
-  return format('%s: genres %s, %s tags added, %s removed%s', clean_title,
-    case when genres_changed then 'saved' else 'unchanged' end, tags_added, tags_removed,
+  return format('%s: genres %s, moods %s, %s tags added, %s removed%s', clean_title,
+    case when genres_changed then 'saved' else 'unchanged' end,
+    case when moods_changed then 'saved' else 'unchanged' end, tags_added, tags_removed,
     case when cardinality(skipped) > 0 then ', skipped rejected ' || array_to_string(skipped, ', ') else '' end);
 end;
 $tagger$;

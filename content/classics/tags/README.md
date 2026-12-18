@@ -35,6 +35,16 @@ century ("16th century" to "20th century"). Works with neither year get no perio
 
 Add a new tag here before any pack uses it; the loader refuses a tag that isn't listed.
 
+## Moods (CLASSICMOODS-1)
+
+Each classic also gets up to two of the twelve moods (MOODS-1: Sad, Funny, Romantic...), so the
+classics fill the mood pages and "sad poems" searches before members' stories arrive (Robert,
+17 Dec 2026, proposal 6 of the genres and tags doc). Nobody picks them by hand: `mood-rules.tsv`
+says which genre or tag gives which mood ("genre elegies sad", "tag humour funny"), and the build
+takes the work's genres first, then its tags, in their order, each mood once, at most two. A work
+no rule fits gets no mood. Add or change a rule there; the test checks that each one names a
+seeded genre or a vocabulary tag and a real mood.
+
 ## The tag list and how it reaches the platform
 
 `classic-tags.jsonl` holds the genres and tags for every live classic, one work per line:
@@ -49,7 +59,7 @@ call `pg_temp.name_classic_tags` once and `pg_temp.tag_classic` once per work
 (`scripts/classics/tag-classic.sql`). The first makes sure every vocabulary tag exists, approved
 by the owner account, with its English and Romanian names; a tag already on the platform under
 either name (Love, War) is reused rather than copied, and a name staff already gave is kept. The
-second sets `stories.genre_slugs`, makes the
+second sets `stories.genre_slugs` and `stories.mood_slugs` (the moods on every language edition too), makes the
 work's `story_tags` exactly the listed ones and writes one audit row per changed work. It never
 reads or writes chapter text. Running it twice changes nothing the second time; a work that isn't
 on the platform is skipped.

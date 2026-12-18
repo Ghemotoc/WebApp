@@ -21,6 +21,7 @@ import type { SetStoryAnswer, StoryAnswers, StoryFieldErrors } from '../hooks/st
 
 import { GenrePickerField } from './GenrePickerField';
 import { MoodPickerField } from './MoodPickerField';
+import { MoodTagHint } from './MoodTagHint';
 import { SetInCountriesField } from './SetInCountriesField';
 import { TagInput } from './TagInput';
 import { useTitleLimitHint } from '@/components/ui/titleLimit';
@@ -97,6 +98,12 @@ export function NewStoryBasicsStep({ answers, errors, set }: NewStoryBasicsStepP
         tags={answers.tags}
         onChange={(tags) => set('tags', tags)}
         errorMessage={errors.tags === undefined ? undefined : t(errors.tags)}
+      />
+      {/* MOODHINT-1: a tag that names a mood ("#trist") offers to tick it. */}
+      <MoodTagHint
+        tags={answers.tags}
+        moodSlugs={answers.moodSlugs}
+        onChange={(moodSlugs) => set('moodSlugs', moodSlugs)}
       />
       {!isPoetry && (
         <SetInCountriesField

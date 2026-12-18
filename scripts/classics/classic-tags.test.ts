@@ -166,4 +166,34 @@ describe('the classics tag list (CLASSICS-TAGS)', () => {
     expect(workflow).toContain('if [ "$MODE" = "tags" ]; then');
     expect(workflow).toContain('python3 scripts/classics/build-tags-sql.py');
   });
+
+  it('gives moods only from known genres and tags, each to one of the twelve moods (CLASSICMOODS-1)', () => {
+    // Robert, 17 Dec 2026 (proposal 6 of the genres and tags doc): classics are labelled first.
+    // The moods come from fixed rules, never by hand or by AI, so every rule must name a seeded
+    // genre or a vocabulary tag and one of the moods MOODS-1 seeds.
+    const moodsMigration = readRepositoryFile(
+      'supabase/migrations/20270205101220_moods1_story_moods.sql',
+    );
+    const moodSlugs = new Set(
+      [...moodsMigration.matchAll(/\(\d+, '([a-z_]+)', '[^']+', '[^']+'\)/g)].map(
+        (match) => match[1],
+      ),
+    );
+    expect(moodSlugs.size).toBe(12);
+    const genres = seededGenreSlugs();
+    const allowedTags = vocabulary();
+    const seen = new Set<string>();
+    const rules = readRepositoryFile('content/classics/tags/mood-rules.tsv')
+      .split('\n')
+      .filter((line) => line.trim() !== '' && !line.startsWith('#'));
+    expect(rules.length).toBeGreaterThan(0);
+    for (const rule of rules) {
+      const [kind = '', key = '', mood = ''] = rule.split('\t');
+      expect(['genre', 'tag']).toContain(kind);
+      expect(kind === 'genre' ? genres.has(key) : allowedTags.has(key)).toBe(true);
+      expect(moodSlugs.has(mood)).toBe(true);
+      expect(seen.has(`${kind}:${key}`)).toBe(false);
+      seen.add(`${kind}:${key}`);
+    }
+  });
 });

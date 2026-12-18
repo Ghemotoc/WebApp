@@ -65976,6 +65976,58 @@ COMMENT ON FUNCTION "public"."story_list_genres"() IS 'The genres used by storie
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_list_links"("story_slug" "text") RETURNS TABLE("category_slug" "text", "genre_slug" "text", "mood_slug" "text")
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  story_form text;
+  story_genre text;
+  story_moods text[];
+begin
+  -- Step 1: the story's form, first genre open to every age and moods, only for a story search engines may list.
+  select categories.slug,
+         (select genres.slug from unnest(stories.genre_slugs) with ordinality as picked (slug, place)
+          join public.genres on genres.slug = picked.slug and genres.minimum_rating = 'all_ages'
+          order by picked.place limit 1),
+         coalesce(stories.mood_slugs, '{}')
+  into story_form, story_genre, story_moods
+  from public.stories
+  join public.categories on categories.id = stories.category_id
+  where stories.slug = story_slug
+    and public.story_is_searchable(stories.id)
+  order by stories.created_at
+  limit 1;
+  if story_form is null then return; end if;
+
+  -- Step 2: the candidates in the page's order, each kept only where its page is listed.
+  return query
+  with candidates (place, category_slug, genre_slug, mood_slug) as (
+    select picked.place, story_form, null::text, picked.slug
+    from unnest(story_moods) with ordinality as picked (slug, place)
+    union all
+    select 10, story_form, story_genre, null::text where story_genre is not null
+    union all
+    select 11, story_form, story_genre, story_moods[1]
+    where story_genre is not null and cardinality(story_moods) >= 1
+  )
+  select candidates.category_slug, candidates.genre_slug, candidates.mood_slug
+  from candidates
+  where coalesce((public.saved_search_head(
+          concat_ws('/', candidates.category_slug, candidates.genre_slug, candidates.mood_slug))
+          ->> 'is_listed')::boolean, false)
+  order by candidates.place;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."story_list_links"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_list_links"("story_slug" "text") IS 'The listed saved-search pages a story''s form, first genre and moods lead to, for its "More like this" links (MORELINKS-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_list_moods"() RETURNS TABLE("slug" "text", "name_en" "text", "name_ro" "text", "story_count" bigint)
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -95655,6 +95707,12 @@ GRANT ALL ON FUNCTION "public"."story_link_targets"("story_slug" "text") TO "aut
 REVOKE ALL ON FUNCTION "public"."story_list_genres"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."story_list_genres"() TO "anon";
 GRANT ALL ON FUNCTION "public"."story_list_genres"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_list_links"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."story_list_links"("story_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."story_list_links"("story_slug" "text") TO "authenticated";
 
 
 

@@ -21,6 +21,7 @@ import { settingsRowHintId } from '../lib/settingsRowIds';
 import { FormSection } from './FormSection';
 import { GenrePickerField } from './GenrePickerField';
 import { MoodPickerField } from './MoodPickerField';
+import { MoodTagHint } from './MoodTagHint';
 import { SetInCountriesField } from './SetInCountriesField';
 import { SettingsRow } from './SettingsRow';
 import { TagInput } from './TagInput';
@@ -96,6 +97,12 @@ export function CategoryTagsSection({
         tags={answers.tags}
         onChange={(tags) => set('tags', tags)}
         errorMessage={errors.tags === undefined ? undefined : t(errors.tags)}
+      />
+      {/* MOODHINT-1: a tag that names a mood ("#trist") offers to tick it. */}
+      <MoodTagHint
+        tags={answers.tags}
+        moodSlugs={answers.moodSlugs}
+        onChange={(moodSlugs) => set('moodSlugs', moodSlugs)}
       />
       <SetInCountriesField
         countries={answers.setInCountries}
