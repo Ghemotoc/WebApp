@@ -146,9 +146,10 @@ function appPageWords(
   }
   // H1-1: the classics page had no first HTML at all, so crawlers saw no title words and no
   // <h1>. Its heading here is the one ClassicsHero shows without the count, which only the live
-  // page knows ("Cărți gratuite și complete"), and its lead line.
+  // page knows ("Books free and complete"), and its lead line, in the page's language (English
+  // at the plain address since LANG-1).
   if (page === 'classics') {
-    const words = romanianDiscovery.classicsPage;
+    const words = discovery.classicsPage;
     return { title: words.kicker, heading: words.titleNoCount, intro: words.lead, more: [] };
   }
   // SEO-FIX-5: the contact page's name, its two-line heading as one and
