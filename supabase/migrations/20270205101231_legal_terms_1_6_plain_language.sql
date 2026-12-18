@@ -143,7 +143,7 @@ Ratings. Rate every story Everyone, Young Adult or Adult, by its strongest part.
 
 Writing with AI. When you publish, choose “No AI”, “AI for brainstorming or outlining” or “Partly AI-written”. If several readers report a story as AI-written without saying so and our moderators confirm it, the story gets an “AI-written, not disclosed” label and you get a warning. We never use AI-detector scores to decide, because they are often wrong.
 
-Pictures. Any picture is fine, as long as it never shows a real person and is never nude or sexual, Adult stories included. Every picture is checked when it’s uploaded. A sexual picture of anyone under 18 is removed at once, the account is closed for good and we report it where the law requires.
+Pictures. Any picture is fine, as long as it never shows a real person and is never nude or sexual, Adult stories included. We may check pictures when they’re uploaded, and a person looks at every picture that’s reported. A sexual picture of anyone under 18 is removed at once, the account is closed for good and we report it where the law requires.
 
 ## 6. Things nobody may do on {{productName}}
 
@@ -496,7 +496,7 @@ Clasificări. Clasifică fiecare poveste Pentru toți, Young Adult sau Adulți, 
 
 Scrisul cu IA. Când publici, alege „Fără IA”, „IA pentru idei sau schiță” sau „Scris parțial cu IA”. Dacă mai mulți cititori raportează o poveste ca fiind scrisă cu IA fără să spună asta și moderatorii noștri confirmă, povestea primește eticheta „Scris cu IA, nedeclarat” și tu primești un avertisment. Nu folosim niciodată scorurile detectoarelor de IA ca să decidem, pentru că greșesc des.
 
-Imagini. Orice imagine e în regulă, cât timp nu arată niciodată o persoană reală și nu e niciodată nudă sau sexuală, inclusiv la poveștile pentru Adulți. Fiecare imagine e verificată când e încărcată. O imagine sexuală cu cineva sub 18 ani e ștearsă pe loc, contul e închis definitiv și o raportăm acolo unde legea o cere.
+Imagini. Orice imagine e în regulă, cât timp nu arată niciodată o persoană reală și nu e niciodată nudă sau sexuală, inclusiv la poveștile pentru Adulți. Putem verifica imaginile când sunt încărcate, iar un om se uită la fiecare imagine raportată. O imagine sexuală cu cineva sub 18 ani e ștearsă pe loc, contul e închis definitiv și o raportăm acolo unde legea o cere.
 
 ## 6. Ce nu are voie nimeni să facă pe {{productName}}
 

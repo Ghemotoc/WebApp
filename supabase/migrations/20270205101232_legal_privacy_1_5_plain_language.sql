@@ -88,7 +88,7 @@ Age check in the UK, Australia and Brazil. If you join from one of these countri
 **In short**
 
 - To run your account and show your work to readers.
-- To keep people safe, through age checks, parental consent, moderation and picture checks.
+- To keep people safe, through age checks, parental consent and moderation, which can include checking pictures.
 - We use your data to give you the service you signed up for, because the law requires it, or to keep {{productName}} safe. A few optional extras need your consent. Each use and its reason is listed below.
 
 **Full text**
@@ -109,7 +109,7 @@ Parent or guardian consent below your country’s age for consent. Asking for it
 
 Suggesting writers to other readers. Showing your username or pen name, avatar and published stories in lists such as New and rising writers and Writers to follow, only while “Suggest me and my stories to other people” is on in Settings › Privacy. It starts on for adults and off for anyone under 18. If you’re under your country’s age for consent, your parent or guardian must also say yes, separately from the account’s consent, and can take it back at any time. Legal basis: your consent and, below your country’s age for consent, your parent’s or guardian’s.
 
-Keeping people safe. Reading reports, checking every picture on upload, moderating, warnings and suspensions, statements of reasons and appeals. Legal basis: our legal duties under EU platform law, and our legitimate interest in keeping {{productName}} safe, especially for young people.
+Keeping people safe. Reading reports, checking pictures when they’re uploaded while that check is on, moderating, warnings and suspensions, statements of reasons and appeals. Legal basis: our legal duties under EU platform law, and our legitimate interest in keeping {{productName}} safe, especially for young people.
 
 Protecting someone in danger. If someone’s life or safety is at risk, we may share what’s needed with the police or emergency services. Legal basis: our legal duty to report threats to life or safety, and protecting someone’s vital interests.
 
@@ -152,7 +152,6 @@ Protections for under-18s. If you’re under 18, your settings start at the most
 Automatic decisions. We don’t make decisions about you based only on automatic processing that have legal or similarly serious effects. Some things are partly automatic, and a person is always available:
 
 - The age check. Didit’s selfie estimate decides which age group you’re in. If you disagree, you can use an ID document instead or ask for a check by one of our staff.
-- The picture check. A flagged picture is only held back. A moderator decides what happens to it.
 
 What we never do. We don’t sell your data. We don’t use it to choose ads, for anyone. We don’t build a profile of you to decide what you see.
 
@@ -161,8 +160,7 @@ What we never do. We don’t sell your data. We don’t use it to choose ads, fo
 **In short**
 
 - Didit, for the age check.
-- Arachnid Shield, which checks every picture when it’s uploaded.
-- The companies that host {{productName}}, send our emails and check pictures, each under a contract with us. Most are in the EU.
+- The companies that host {{productName}} and send our emails, each under a contract with us. Most are in the EU.
 - We don’t use your data to choose ads.
 
 **Full text**
@@ -176,7 +174,6 @@ Our staff. Only staff who need it for their job, and each look is logged. They r
 Companies that work for us. These companies handle data only on our instructions, under a contract that protects it (a data processing agreement):
 
 - Didit (age check), in the EU (Ireland). Didit processes the selfie or document to check your age and keeps only what our contract with it allows.
-- Arachnid Shield, run by the Canadian Centre for Child Protection (picture check against known child sexual abuse images). Pictures are checked in Canada.
 - Supabase (our database, sign-in and file storage), in the EU (Ireland).
 - Cloudflare (hosting for the website, through Cloudflare Pages), a US company covered by the EU–US Data Privacy Framework.
 - Brevo (sending our emails), in the EU.
@@ -193,7 +190,7 @@ Authorities. We share data with the police, prosecutors, courts, Post- och teles
 
 Advisers. Our lawyers and accountants, when they need it to advise us, under a duty of confidentiality.
 
-Data outside the EU. Most of your data stays in the EU. Arachnid Shield checks pictures in Canada, which the European Commission has decided protects data properly. Cloudflare is covered by the EU–US Data Privacy Framework. We only send data outside the EU where the European Commission has decided the country protects data properly, or under the Commission’s standard contract clauses. You can ask us for a copy of these safeguards at {{privacyEmail}}.
+Data outside the EU. Most of your data stays in the EU. Cloudflare is covered by the EU–US Data Privacy Framework. We only send data outside the EU where the European Commission has decided the country protects data properly, or under the Commission’s standard contract clauses. You can ask us for a copy of these safeguards at {{privacyEmail}}.
 
 Age checks outside the EU. Didit runs the age check in the EU (Ireland). A few of Didit’s own suppliers, for example for email and error reports, are in the United States. Where they handle personal data, Didit uses the EU–US Data Privacy Framework or the Commission’s standard contract clauses.
 
@@ -288,7 +285,7 @@ You have these rights over your data. Using them is free.
 - Limit how we use it, for example while we check a complaint you’ve made.
 - Object to how we use it, where we rely on our legitimate interest. We’ll stop, unless we have strong reasons the law accepts.
 - Withdraw your consent at any time. See “Why we use it”.
-- Ask for a person to look again at a decision made with an automatic tool, such as the picture check.
+- Ask for a person to look again at any decision made with an automatic tool.
 
 How to ask. Use Settings, Contact us or {{privacyEmail}}. We answer within one month. If a request is complicated, we may need up to two more months, and we’ll tell you within the first month. If you don’t ask from inside your signed-in account, we first check that you are who you say you are, by a link to your account’s email address or by asking you to sign in. We never send your data to any other address.
 
@@ -417,7 +414,7 @@ Verificarea vârstei în Regatul Unit, Australia și Brazilia. Dacă te înscrii
 **Pe scurt**
 
 - Ca să-ți administrăm contul și să-ți arătăm textele cititorilor.
-- Ca să-i ținem pe oameni în siguranță, prin verificarea vârstei, acordul părinților, moderare și verificarea imaginilor.
+- Ca să-i ținem pe oameni în siguranță, prin verificarea vârstei, acordul părinților și moderare, care poate include verificarea imaginilor.
 - Îți folosim datele ca să-ți oferim serviciul pentru care te-ai înscris, pentru că legea o cere sau ca să ținem {{productName}} în siguranță. Câteva extra opționale au nevoie de acordul tău. Fiecare folosire și motivul ei sunt enumerate mai jos.
 
 **Text complet**
@@ -438,7 +435,7 @@ Acordul părintelui sau tutorelui sub vârsta de acord din țara ta. Cererea lui
 
 Recomandarea scriitorilor altor cititori. Afișarea numelui de utilizator sau a pseudonimului, a avatarului și a poveștilor publicate în liste precum Scriitori noi în ascensiune și Scriitori de urmărit, doar cât timp opțiunea „Recomandă-mă pe mine și poveștile mele altor oameni” e pornită în Setări › Confidențialitate. E pornită pentru adulți și oprită pentru cei sub 18 ani. Dacă ai sub vârsta de acord din țara ta, trebuie să spună da și părintele sau tutorele tău, separat de acordul pentru cont, iar acesta își poate retrage acordul oricând. Temei legal: consimțământul tău și, sub vârsta de acord din țara ta, al părintelui sau tutorelui tău.
 
-Siguranța oamenilor. Citirea raportărilor, verificarea fiecărei imagini la încărcare, moderarea, avertismentele și suspendările, motivările și contestațiile. Temei legal: obligațiile noastre legale din legislația UE privind platformele și interesul nostru legitim de a ține {{productName}} în siguranță, mai ales pentru tineri.
+Siguranța oamenilor. Citirea raportărilor, verificarea imaginilor la încărcare cât timp această verificare e pornită, moderarea, avertismentele și suspendările, motivările și contestațiile. Temei legal: obligațiile noastre legale din legislația UE privind platformele și interesul nostru legitim de a ține {{productName}} în siguranță, mai ales pentru tineri.
 
 Protejarea cuiva aflat în pericol. Dacă viața sau siguranța cuiva este în pericol, putem împărtăși ce este necesar cu poliția sau serviciile de urgență. Temei legal: obligația noastră legală de a raporta amenințările la adresa vieții sau siguranței și protejarea intereselor vitale ale cuiva.
 
@@ -481,7 +478,6 @@ Protecții pentru cei sub 18 ani. Dacă ai sub 18 ani, setările tale pornesc de
 Decizii automate. Nu luăm despre tine decizii bazate doar pe prelucrare automată care au efecte juridice sau la fel de serioase. Unele lucruri sunt parțial automate și un om este mereu disponibil:
 
 - Verificarea vârstei. Estimarea din selfie a Didit decide în ce grupă de vârstă ești. Dacă nu ești de acord, poți folosi în schimb un act de identitate sau poți cere o verificare făcută de cineva din echipa noastră.
-- Verificarea imaginilor. O imagine semnalată este doar oprită. Un moderator decide ce se întâmplă cu ea.
 
 Ce nu facem niciodată. Nu îți vindem datele. Nu le folosim ca să alegem reclame, pentru nimeni. Nu îți facem un profil ca să decidem ce vezi.
 
@@ -490,8 +486,7 @@ Ce nu facem niciodată. Nu îți vindem datele. Nu le folosim ca să alegem recl
 **Pe scurt**
 
 - Didit, pentru verificarea vârstei.
-- Arachnid Shield, care verifică fiecare imagine când este încărcată.
-- Companiile care găzduiesc {{productName}}, ne trimit emailurile și verifică imaginile, fiecare cu un contract cu noi. Cele mai multe sunt în UE.
+- Companiile care găzduiesc {{productName}} și ne trimit emailurile, fiecare cu un contract cu noi. Cele mai multe sunt în UE.
 - Nu îți folosim datele ca să alegem reclame.
 
 **Text complet**
@@ -505,7 +500,6 @@ Echipa noastră. Doar cei din echipă care au nevoie pentru munca lor, iar fieca
 Companiile care lucrează pentru noi. Aceste companii folosesc datele doar după instrucțiunile noastre, cu un contract care le protejează (un acord de prelucrare a datelor):
 
 - Didit (verificarea vârstei), în UE (Irlanda). Didit prelucrează selfie-ul sau actul ca să-ți verifice vârsta și păstrează doar ce îi permite contractul cu noi.
-- Arachnid Shield, administrat de Canadian Centre for Child Protection (verificarea imaginilor față de imagini cunoscute cu abuz sexual asupra copiilor). Imaginile sunt verificate în Canada.
 - Supabase (baza noastră de date, conectarea și stocarea fișierelor), în UE (Irlanda).
 - Cloudflare (găzduirea site-ului, prin Cloudflare Pages), o companie americană acoperită de Cadrul UE-SUA privind protecția datelor (Data Privacy Framework).
 - Brevo (trimiterea emailurilor noastre), în UE.
@@ -522,7 +516,7 @@ Autorități. Împărtășim date cu poliția, procurorii, instanțele, Post- oc
 
 Consilieri. Avocații și contabilii noștri, când au nevoie ca să ne sfătuiască, cu obligația de a păstra confidențialitatea.
 
-Date în afara UE. Cele mai multe date ale tale rămân în UE. Arachnid Shield verifică imaginile în Canada, despre care Comisia Europeană a decis că protejează datele cum trebuie. Cloudflare este acoperită de Cadrul UE-SUA privind protecția datelor. Trimitem date în afara UE doar unde Comisia Europeană a decis că țara protejează datele cum trebuie sau pe baza clauzelor contractuale standard ale Comisiei. Ne poți cere o copie a acestor garanții la {{privacyEmail}}.
+Date în afara UE. Cele mai multe date ale tale rămân în UE. Cloudflare este acoperită de Cadrul UE-SUA privind protecția datelor. Trimitem date în afara UE doar unde Comisia Europeană a decis că țara protejează datele cum trebuie sau pe baza clauzelor contractuale standard ale Comisiei. Ne poți cere o copie a acestor garanții la {{privacyEmail}}.
 
 Verificarea vârstei în afara UE. Didit face verificarea vârstei în UE (Irlanda). Câțiva dintre furnizorii lui Didit, de exemplu pentru email și rapoarte de erori, sunt în Statele Unite. Acolo unde aceștia prelucrează date personale, Didit folosește Cadrul UE–SUA privind protecția datelor sau clauzele contractuale standard ale Comisiei.
 
@@ -617,7 +611,7 @@ Ai aceste drepturi asupra datelor tale. Folosirea lor este gratuită.
 - Să limitezi cum le folosim, de exemplu cât timp verificăm o plângere făcută de tine.
 - Să te opui felului în care le folosim, acolo unde ne bazăm pe interesul nostru legitim. Ne oprim, dacă nu avem motive puternice pe care legea le acceptă.
 - Să-ți retragi acordul oricând. Vezi „De ce le folosim”.
-- Să ceri ca un om să se uite din nou la o decizie luată cu un instrument automat, cum ar fi verificarea imaginilor.
+- Să ceri ca un om să se uite din nou la orice decizie luată cu un instrument automat.
 
 Cum ceri. Folosește Setări, Contactează-ne sau {{privacyEmail}}. Răspundem în cel mult o lună. Dacă o cerere este complicată, s-ar putea să avem nevoie de încă până la două luni și îți spunem în prima lună. Dacă nu ceri din contul tău conectat, verificăm mai întâi că ești cine spui că ești, printr-un link trimis la adresa de email a contului tău sau cerându-ți să te conectezi. Nu îți trimitem niciodată datele la altă adresă.
 
