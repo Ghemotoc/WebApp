@@ -124,7 +124,7 @@ revoke all on function public.story_list_search_head(text, text) from public;
 grant execute on function public.story_list_search_head(text, text) to anon, authenticated;
 
 -- 2. -------------------------------------------------------------------------------------------
--- The same rules as …_seo_fix_6_genre_pages.sql, plus step 15.
+-- The same rules as …_index16_teen_adult_front_pages.sql, plus step 15.
 -- Inputs: none. Returns: every address search engines may list, with the day it last changed.
 -- Flow: refresh_sitemap_rows() every hour; the database tests.
 create or replace function public.sitemap_entries()
@@ -176,6 +176,9 @@ as $$
       and stories.visibility = 'public' and not stories.class_only
       and not public.story_app_only_applies(stories.is_app_only)
       and not public.is_moderated_away('story', stories.id)
+      -- INDEX-16: every rating, Young Adult and Adult included (Robert, 16 Dec 2026, 18:10 UTC),
+      -- and only when the writer's switch allows it, never under 16 (Robert, 3 and 16 Dec 2026).
+      and public.story_writer_allows_search(stories.classic_author_id, stories.user_id)
       -- COUNTRY-2: a story hidden in some countries keeps its book page here; readers there see
       -- "Sorry, this book isn't available in your country" (Robert, 27 Nov 2026, 22:17 UTC).
     union all

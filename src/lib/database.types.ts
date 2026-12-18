@@ -21245,6 +21245,7 @@ export type Database = {
           story_id: string;
         }[];
       };
+      story_names_in_romanian: { Args: { story_language: string }; Returns: boolean };
       story_opening_edition: { Args: { story_slug: string }; Returns: Json };
       story_page_chapters: { Args: { is_owner: boolean; target_story_id: string }; Returns: Json };
       story_passes_reader_choices: {

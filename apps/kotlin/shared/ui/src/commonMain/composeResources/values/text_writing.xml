@@ -297,6 +297,8 @@
     <string name="writing__errors__genresTooMany">Cel mult 3 genuri.</string>
     <string name="writing__errors__pickCategory">Alege una ca să mergi mai departe.</string>
     <string name="writing__errors__blurbMissing">Scrie o descriere de una sau două propoziții ca să mergi mai departe.</string>
+    <string name="writing__errors__moodInvalid">Alege o stare din listă.</string>
+    <string name="writing__errors__moodsTooMany">Cel mult 2 stări.</string>
     <string name="writing__storyCard__settings">Setările poveștii</string>
     <string name="writing__storyCard__seePage">Vezi pagina poveștii</string>
     <string name="writing__storyCard__writeChapterOne">Scrie capitolul unu</string>
@@ -629,6 +631,13 @@
     <string name="writing__genres__suggested">Genuri sugerate</string>
     <!-- %1 = genre -->
     <string name="writing__genres__addSuggested">Adaugă genul %1$s</string>
+    <string name="writing__moods__label">Stări</string>
+    <!-- %1 = max -->
+    <string name="writing__moods__hint">Ce simți când o citești. Alege până la %1$s.</string>
+    <!-- %1 = max -->
+    <string name="writing__moods__full">%1$s din %1$s stări. Debifează una ca să alegi alta.</string>
+    <string name="writing__moods__groupLabel">Stările poveștii</string>
+    <string name="writing__moods__loadFailed">Stările nu s-au încărcat. Încearcă din nou.</string>
     <string name="writing__writeEmpty__title">Nimic scris încă</string>
     <string name="writing__writeEmpty__lead">Poveștile, poeziile și piesele apar aici, cu reacțiile cititorilor după primul capitol.</string>
     <string name="writing__writeEmpty__newStory">Poveste nouă</string>

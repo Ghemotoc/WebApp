@@ -6,7 +6,7 @@
  * api/stories.ts (the save, after the other settings) and Discover's mood filter
  * (src/features/discovery/hooks/useStoryListMoods.ts, MOODS-2).
  * What it calls next: Supabase: the moods table (moods_select_public, anyone may read) and
- * set_my_story_moods() and story_list_moods() (supabase/migrations/20270205101200_moods1_story_moods.sql).
+ * set_my_story_moods() and story_list_moods() (supabase/migrations/20270205101210_moods1_story_moods.sql).
  * The list lives in the database, not the locale files, like genres, so it never travels with
  * the app's first pages.
  */

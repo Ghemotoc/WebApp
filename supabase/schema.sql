@@ -3525,6 +3525,7 @@ CREATE TABLE IF NOT EXISTS "public"."stories" (
     "genre_slugs" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
     "play_cast" "jsonb" DEFAULT '[]'::"jsonb" NOT NULL,
     "mature_content" boolean DEFAULT false NOT NULL,
+    "mood_slugs" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
     CONSTRAINT "stories_abuse_needs_rating_and_note" CHECK (((NOT "deals_with_abuse_or_coercion") OR (("rating" = ANY (ARRAY['16_plus'::"public"."story_rating", '18_plus'::"public"."story_rating"])) AND ("btrim"("content_note") <> ''::"text")))),
     CONSTRAINT "stories_blurb_length" CHECK (("char_length"("blurb") <= 500)),
     CONSTRAINT "stories_card_colour_on_palette" CHECK ((("card_colour" IS NULL) OR ("card_colour" = ANY (ARRAY['plum'::"text", 'violet'::"text", 'gold'::"text", 'ink'::"text", 'lilac'::"text", 'blush'::"text", 'sky'::"text", 'sage'::"text", 'paper'::"text"])))),
@@ -3552,6 +3553,7 @@ END),
     CONSTRAINT "stories_genre_slugs_are_keys" CHECK ((("cardinality"("genre_slugs") <= 3) AND ("array_to_string"("genre_slugs", ','::"text") ~ '^([a-z_]{2,40}(,[a-z_]{2,40})*)?$'::"text"))),
     CONSTRAINT "stories_hidden_in_countries_are_codes" CHECK ((("cardinality"("hidden_in_countries") <= 60) AND ("array_to_string"("hidden_in_countries", ','::"text") ~ '^([A-Z]{2}(,[A-Z]{2})*)?$'::"text"))),
     CONSTRAINT "stories_language_code_shape" CHECK (("language_code" ~ '^[a-z]{2,3}(-[A-Z]{2})?$'::"text")),
+    CONSTRAINT "stories_mood_slugs_are_keys" CHECK ((("cardinality"("mood_slugs") <= 2) AND ("array_to_string"("mood_slugs", ','::"text") ~ '^([a-z_]{2,40}(,[a-z_]{2,40})*)?$'::"text"))),
     CONSTRAINT "stories_play_cast_is_list" CHECK (("jsonb_typeof"("play_cast") = 'array'::"text")),
     CONSTRAINT "stories_rank_badge_tag_ids_check" CHECK ((("rank_badge_tag_ids" IS NULL) OR ("cardinality"("rank_badge_tag_ids") <= 3))),
     CONSTRAINT "stories_set_in_countries_are_codes" CHECK ((("cardinality"("set_in_countries") <= 5) AND ("array_to_string"("set_in_countries", ','::"text") ~ '^([A-Z]{2}(,[A-Z]{2})*)?$'::"text"))),
@@ -3693,6 +3695,10 @@ COMMENT ON COLUMN "public"."stories"."play_cast" IS 'The cast of a story written
 
 
 COMMENT ON COLUMN "public"."stories"."mature_content" IS 'Mature content (MATURE-1, boards B23 and B23b): set by staff or the classics loader; while the story is Adult (18+) its pages open behind the frosted mature question.';
+
+
+
+COMMENT ON COLUMN "public"."stories"."mood_slugs" IS 'The story''s moods (moods.slug), at most two, set by the writer through set_my_story_moods() (MOODS-1).';
 
 
 
@@ -18537,7 +18543,7 @@ COMMENT ON FUNCTION "public"."brand_slot_json"("brand_row" "public"."brand_asset
 
 
 
-CREATE OR REPLACE FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text" DEFAULT NULL::"text", "category_slug" "text" DEFAULT NULL::"text", "completion" "public"."completion_status" DEFAULT NULL::"public"."completion_status", "language" "text" DEFAULT NULL::"text", "sort_order" "text" DEFAULT NULL::"text", "page_size" integer DEFAULT 21, "page_offset" integer DEFAULT 0, "popular_in" "text" DEFAULT NULL::"text", "story_rating" "public"."story_rating" DEFAULT NULL::"public"."story_rating", "story_length" "text" DEFAULT NULL::"text", "genre_slug" "text" DEFAULT NULL::"text", "languages_first" "text" DEFAULT NULL::"text", "highest_rating" "public"."story_rating" DEFAULT NULL::"public"."story_rating", "left_out_labels" "public"."story_rating_reason"[] DEFAULT NULL::"public"."story_rating_reason"[], "query_meaning" "text" DEFAULT NULL::"text") RETURNS "jsonb"
+CREATE OR REPLACE FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text" DEFAULT NULL::"text", "category_slug" "text" DEFAULT NULL::"text", "completion" "public"."completion_status" DEFAULT NULL::"public"."completion_status", "language" "text" DEFAULT NULL::"text", "sort_order" "text" DEFAULT NULL::"text", "page_size" integer DEFAULT 21, "page_offset" integer DEFAULT 0, "popular_in" "text" DEFAULT NULL::"text", "story_rating" "public"."story_rating" DEFAULT NULL::"public"."story_rating", "story_length" "text" DEFAULT NULL::"text", "genre_slug" "text" DEFAULT NULL::"text", "languages_first" "text" DEFAULT NULL::"text", "highest_rating" "public"."story_rating" DEFAULT NULL::"public"."story_rating", "left_out_labels" "public"."story_rating_reason"[] DEFAULT NULL::"public"."story_rating_reason"[], "query_meaning" "text" DEFAULT NULL::"text", "mood_slug" "text" DEFAULT NULL::"text") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $_$
@@ -18611,6 +18617,8 @@ begin
     where public.story_matches_list_filters(listed_rows.id, listed_rows.rating, story_rating, story_length)
       -- S1-E3-01 (Robert, 26 Nov 2026): one genre, through the GIN index on genre_slugs.
       and (genre_slug is null or listed_rows.genre_slugs @> array[genre_slug])
+      -- MOODS-2 (Robert, 17 Dec 2026): one mood, through the GIN index on mood_slugs.
+      and (mood_slug is null or listed_rows.mood_slugs @> array[mood_slug])
       -- User story 1.5 (board A05): a rating no higher than the one picked, and none of the labels
       -- the reader leaves out.
       and public.story_passes_reader_choices(listed_rows.rating, listed_rows.rating_reasons,
@@ -18698,6 +18706,7 @@ begin
                                               meaning_ids) as listed_rows
     where public.story_matches_list_filters(listed_rows.id, listed_rows.rating, story_rating, story_length)
       and (genre_slug is null or listed_rows.genre_slugs @> array[genre_slug])
+      and (mood_slug is null or listed_rows.mood_slugs @> array[mood_slug])
       and public.story_passes_reader_choices(listed_rows.rating, listed_rows.rating_reasons,
                                              highest_rating, left_out_labels);
   end if;
@@ -18706,10 +18715,10 @@ end;
 $_$;
 
 
-ALTER FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[], "query_meaning" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[], "query_meaning" "text", "mood_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[], "query_meaning" "text") IS 'One page of a story list (Discover shelves, category, tag and See all pages, search) with its total, in the reader''s sort; popular by default, optionally by one country''s ranking, one rating or ratings up to one, one length, one genre and without some labels, optionally with some languages first, two- or three-letter codes, and for a search the stories closest in meaning (S1-E5-01, S1-E5-02, S1-E5-03, MARKETS-2d, user stories 1.5 and 1.8, S1-E3-01, CLASSICS-ORDER, RTL-2, SEARCH-2d).';
+COMMENT ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[], "query_meaning" "text", "mood_slug" "text") IS 'One page of a story list (Discover shelves, category, tag and See all pages, search) with its total, in the reader''s sort; popular by default, optionally by one country''s ranking, one rating or ratings up to one, one length, one genre, one mood and without some labels, optionally with some languages first, two- or three-letter codes, and for a search the stories closest in meaning (S1-E5-01, S1-E5-02, S1-E5-03, MARKETS-2d, user stories 1.5 and 1.8, S1-E3-01, CLASSICS-ORDER, RTL-2, SEARCH-2d, MOODS-2).';
 
 
 
@@ -23529,6 +23538,43 @@ ALTER FUNCTION "public"."clean_member_detail"("detail_name" "text", "typed_value
 
 
 COMMENT ON FUNCTION "public"."clean_member_detail"("detail_name" "text", "typed_value" "text") IS 'Internal: cleans a detail staff typed the way the member''s own forms do (ADMIN-EDIT).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."clean_mood_slugs"("wanted" "text"[]) RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  cleaned text[];
+begin
+  -- Step 1: lower case, without blanks or repeats, keeping the writer's order.
+  cleaned := array(
+    select picked.slug
+    from (select distinct on (lower(trim(raw.slug))) lower(trim(raw.slug)) as slug, raw.place
+          from unnest(coalesce(wanted, '{}')) with ordinality as raw (slug, place)
+          where trim(raw.slug) <> ''
+          order by lower(trim(raw.slug)), raw.place) as picked
+    order by picked.place);
+  -- Step 2: at most two, so a story keeps a clear feeling (proposal 3).
+  if cardinality(cleaned) > 2 then
+    raise exception 'Choose at most 2 moods.' using errcode = 'check_violation', hint = 'too_many_moods';
+  end if;
+  -- Step 3: every one must be on the list.
+  if exists (
+    select 1 from unnest(cleaned) as picked (slug)
+    where not exists (select 1 from public.moods where moods.slug = picked.slug)) then
+    raise exception 'That mood isn''t on the list.' using errcode = 'check_violation', hint = 'unknown_mood';
+  end if;
+  return cleaned;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."clean_mood_slugs"("wanted" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."clean_mood_slugs"("wanted" "text"[]) IS 'Internal: a story''s mood list tidied and checked against the twelve moods (MOODS-1).';
 
 
 
@@ -58975,6 +59021,45 @@ COMMENT ON FUNCTION "public"."set_my_story_hidden_countries"("story_slug" "text"
 
 
 
+CREATE OR REPLACE FUNCTION "public"."set_my_story_moods"("story_slug" "text", "wanted_moods" "text"[]) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target_story_id uuid;
+  family_story_id uuid;
+  cleaned text[];
+begin
+  -- Step 1: a signed-in writer who may write.
+  if (select auth.uid()) is null then
+    raise exception 'Sign in to change a story.' using errcode = 'insufficient_privilege';
+  end if;
+  cleaned := public.clean_mood_slugs(wanted_moods);
+  if not public.is_active_member() then
+    return jsonb_build_object('outcome', 'not_active');
+  end if;
+  -- Step 2: their own live story.
+  target_story_id := public.my_live_story_id(story_slug);
+  if target_story_id is null then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  select coalesce(stories.edition_of_story_id, stories.id) into family_story_id
+  from public.stories where stories.id = target_story_id;
+  -- Step 3: save it on the original and every edition.
+  update public.stories set mood_slugs = cleaned
+  where stories.id = family_story_id or stories.edition_of_story_id = family_story_id;
+  return jsonb_build_object('outcome', 'ok');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_my_story_moods"("story_slug" "text", "wanted_moods" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_my_story_moods"("story_slug" "text", "wanted_moods" "text"[]) IS 'The writer sets their story''s moods, at most two, on every edition (MOODS-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."set_my_story_set_in_countries"("story_slug" "text", "countries" "text"[]) RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -60854,6 +60939,14 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
       and (select count(*) from public.stories
            where stories.genre_slugs @> array[genres.slug] and public.story_is_searchable(stories.id))
           >= public.tag_page_story_minimum()
+    union all
+    -- Step 15 (MOODS-3): each mood page with at least one listed story (Robert, 17 Dec 2026:
+    -- "Google lists them when Google wants").
+    select '/discover/m/' || moods.slug, public.romania_today()
+    from public.moods
+    where exists (select 1 from public.stories
+                  where stories.mood_slugs @> array[moods.slug]
+                    and public.story_is_searchable(stories.id))
   );
 $$;
 
@@ -65104,23 +65197,31 @@ CREATE OR REPLACE FUNCTION "public"."story_genre_name"("target_story_id" "uuid",
     SET "search_path" TO ''
     AS $$
   select coalesce(
-           (select tag_names.name from public.tag_names
-            where tag_names.tag_id = tags.id and tag_names.language_code = story_language
-            limit 1),
-           tags.name)
-  from public.story_tags
-  join public.tags on tags.id = story_tags.tag_id
-  where story_tags.story_id = target_story_id
-    and tags.status = 'approved' and tags.is_recommended
-  order by story_tags.created_at, tags.name
-  limit 1;
+    -- Step 1: the writer's first genre (S1-E3-01), the words people search with.
+    (select case when public.story_names_in_romanian(story_language) then genres.name_ro
+                 else genres.name_en end
+     from public.stories
+     join public.genres on genres.slug = stories.genre_slugs[1]
+     where stories.id = target_story_id),
+    -- Step 2: otherwise the first recommended tag, as before (CALM-9s).
+    (select coalesce(
+              (select tag_names.name from public.tag_names
+               where tag_names.tag_id = tags.id and tag_names.language_code = story_language
+               limit 1),
+              tags.name)
+     from public.story_tags
+     join public.tags on tags.id = story_tags.tag_id
+     where story_tags.story_id = target_story_id
+       and tags.status = 'approved' and tags.is_recommended
+     order by story_tags.created_at, tags.name
+     limit 1));
 $$;
 
 
 ALTER FUNCTION "public"."story_genre_name"("target_story_id" "uuid", "story_language" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_genre_name"("target_story_id" "uuid", "story_language" "text") IS 'CALM-9s: a story''s first approved recommended tag in its language, the genre in its footer sentence.';
+COMMENT ON FUNCTION "public"."story_genre_name"("target_story_id" "uuid", "story_language" "text") IS 'CALM-9s, STORYLABELS-1: a story''s first genre in its language, else its first approved recommended tag: the genre in its footer sentence, page title and JSON-LD.';
 
 
 
@@ -65530,6 +65631,34 @@ COMMENT ON FUNCTION "public"."story_list_genres"() IS 'The genres used by storie
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_list_moods"() RETURNS TABLE("slug" "text", "name_en" "text", "name_ro" "text", "story_count" bigint)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with visible as (
+    select listed.mood_slugs
+    from public.listed_stories('updated', null, null, null, null) as listed
+    where cardinality(listed.mood_slugs) > 0
+  ),
+  used as (
+    select used_slug, count(*) as story_count
+    from visible cross join unnest(visible.mood_slugs) as used_slug
+    group by used_slug
+  )
+  select moods.slug, moods.name_en, moods.name_ro, used.story_count
+  from used
+  join public.moods on moods.slug = used.used_slug
+  order by moods.position;
+$$;
+
+
+ALTER FUNCTION "public"."story_list_moods"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_list_moods"() IS 'The moods used by stories this reader may see, for Discover''s mood filter (MOODS-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_list_row_extras"("list_kind" "text", "target_story_id" "uuid") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -65556,6 +65685,8 @@ declare
   found_tag_name text;
   found_genre_slug text;
   found_genre_name text;
+  found_mood_slug text;
+  found_mood_name text;
   listed_ids uuid[];
 begin
   -- Step 1: find the list; anything else has no head.
@@ -65587,19 +65718,29 @@ begin
     select coalesce(array_agg(stories.id), '{}') into listed_ids
     from public.stories
     where stories.genre_slugs @> array[found_genre_slug] and public.story_is_searchable(stories.id);
+  elsif list_kind = 'mood' then
+    -- MOODS-3: a mood page, "/discover/m/<mood>", one of the twelve moods (MOODS-1).
+    select moods.slug, moods.name_ro into found_mood_slug, found_mood_name
+    from public.moods where moods.slug = list_key;
+    if found_mood_slug is null then return null; end if;
+    -- The GIN index on mood_slugs finds the stories (MOODS-1).
+    select coalesce(array_agg(stories.id), '{}') into listed_ids
+    from public.stories
+    where stories.mood_slugs @> array[found_mood_slug] and public.story_is_searchable(stories.id);
   else
     return null;
   end if;
   -- Step 2: the count, whether the page may be listed and the newest stories.
   return jsonb_build_object(
     'kind', list_kind,
-    'key', coalesce(found_category_slug, found_tag_name, found_genre_slug),
-    'name', coalesce(found_tag_name, found_genre_name),
+    'key', coalesce(found_category_slug, found_tag_name, found_genre_slug, found_mood_slug),
+    'name', coalesce(found_tag_name, found_genre_name, found_mood_name),
     'story_count', cardinality(listed_ids),
     -- The line staff wrote under the page's title (BOOKS-A06, BOOKS-A09), in Romanian, the
     -- language the app opens in, or English; null when there is none.
     'line', public.list_page_line(list_kind, list_key, 'ro') ->> 'line',
-    'is_listed', case when list_kind = 'category' then cardinality(listed_ids) >= 1
+    -- MOODS-3 (Robert, 17 Dec 2026: a page may be listed from one story): a mood page too.
+    'is_listed', case when list_kind in ('category', 'mood') then cardinality(listed_ids) >= 1
                       else cardinality(listed_ids) >= public.tag_page_story_minimum() end,
     'stories', coalesce((
       select jsonb_agg(jsonb_build_object('title', newest.title, 'slug', newest.slug)
@@ -65620,7 +65761,7 @@ $$;
 ALTER FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") IS 'Search words for a category, tag or genre page: name, listed count, is_listed, newest 12 listed stories (SEO-FIX-5).';
+COMMENT ON FUNCTION "public"."story_list_search_head"("list_kind" "text", "list_key" "text") IS 'Search words for a category, tag, genre or mood page: name, listed count, is_listed, newest 12 listed stories (SEO-FIX-5, SEO-FIX-6, MOODS-3).';
 
 
 
@@ -65859,6 +66000,21 @@ ALTER FUNCTION "public"."story_more_signals"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."story_more_signals"() IS 'Internal: each readable story''s decayed follows, finished-chapter points and 7-day growth (S1-E15-05).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_names_in_romanian"("story_language" "text") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select lower(coalesce(story_language, '')) in ('ro', 'ron', 'rum', 'mo', 'mol');
+$$;
+
+
+ALTER FUNCTION "public"."story_names_in_romanian"("story_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_names_in_romanian"("story_language" "text") IS 'STORYLABELS-1: true when a story''s genres and moods are named in Romanian (its language is Romanian).';
 
 
 
@@ -66475,27 +66631,52 @@ CREATE OR REPLACE FUNCTION "public"."story_search_tags"("target_story_id" "uuid"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select coalesce(jsonb_agg(chosen.name order by chosen.added_at), '[]'::jsonb)
-  from (
+  with labels as (
+    -- Step 1: the genres, in the order the writer picked them.
+    select case when public.story_names_in_romanian(story_language) then genres.name_ro
+                else genres.name_en end as name,
+           1 as source, picked.position as place
+    from public.stories
+    cross join lateral unnest(stories.genre_slugs) with ordinality as picked (slug, position)
+    join public.genres on genres.slug = picked.slug
+    where stories.id = target_story_id
+    union all
+    -- Step 2: the moods (MOODS-1), in the writer's order.
+    select case when public.story_names_in_romanian(story_language) then moods.name_ro
+                else moods.name_en end,
+           2, picked.position
+    from public.stories
+    cross join lateral unnest(stories.mood_slugs) with ordinality as picked (slug, position)
+    join public.moods on moods.slug = picked.slug
+    where stories.id = target_story_id
+    union all
+    -- Step 3: the approved tags, as before (in the story's language when the tag has a name in it).
     select coalesce(
              (select tag_names.name from public.tag_names
               where tag_names.tag_id = tags.id and tag_names.language_code = story_language
               limit 1),
-             tags.name) as name,
-           story_tags.created_at as added_at
+             tags.name),
+           3, row_number() over (order by story_tags.created_at)
     from public.story_tags
     join public.tags on tags.id = story_tags.tag_id
     where story_tags.story_id = target_story_id and tags.status = 'approved'
-    order by story_tags.created_at
-    limit 10
-  ) as chosen;
+  ),
+  -- Step 4: each name once (a tag that repeats a genre's name is left out), in order.
+  first_of_each as (
+    select distinct on (lower(labels.name)) labels.name, labels.source, labels.place
+    from labels
+    where labels.name is not null and btrim(labels.name) <> ''
+    order by lower(labels.name), labels.source, labels.place
+  )
+  select coalesce(jsonb_agg(chosen.name order by chosen.source, chosen.place), '[]'::jsonb)
+  from (select * from first_of_each order by source, place limit 10) as chosen;
 $$;
 
 
 ALTER FUNCTION "public"."story_search_tags"("target_story_id" "uuid", "story_language" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_search_tags"("target_story_id" "uuid", "story_language" "text") IS 'S1-E11-36: a story''s approved tags in its language, at most ten, for link previews and search tags.';
+COMMENT ON FUNCTION "public"."story_search_tags"("target_story_id" "uuid", "story_language" "text") IS 'S1-E11-36, STORYLABELS-1: a story''s genres, moods and approved tags in its language, at most ten, for link previews and search keywords.';
 
 
 
@@ -74766,6 +74947,27 @@ COMMENT ON SEQUENCE "public"."moderator_mail_reference_seq" IS 'Numbers moderato
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."moods" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "slug" "text" NOT NULL,
+    "name_en" "text" NOT NULL,
+    "name_ro" "text" NOT NULL,
+    "position" smallint NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "moods_names_length" CHECK (((("char_length"("name_en") >= 2) AND ("char_length"("name_en") <= 40)) AND (("char_length"("name_ro") >= 2) AND ("char_length"("name_ro") <= 40)))),
+    CONSTRAINT "moods_slug_is_a_key" CHECK (("slug" ~ '^[a-z_]{2,40}$'::"text"))
+);
+
+
+ALTER TABLE "public"."moods" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."moods" IS 'kind: platform
+The twelve moods a writer can tick on a story, at most two, with English and Romanian names (MOODS-1, Robert 17 Dec 2026).';
+
+
+
 CREATE SEQUENCE IF NOT EXISTS "public"."notice_reference_seq"
     START WITH 1
     INCREMENT BY 1
@@ -77677,6 +77879,16 @@ ALTER TABLE ONLY "public"."moderator_mail_threads"
 
 
 
+ALTER TABLE ONLY "public"."moods"
+    ADD CONSTRAINT "moods_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."moods"
+    ADD CONSTRAINT "moods_slug_key" UNIQUE ("slug");
+
+
+
 ALTER TABLE ONLY "public"."notification_email_settings"
     ADD CONSTRAINT "notification_email_settings_one_per_kind" UNIQUE ("user_id", "kind");
 
@@ -79720,6 +79932,10 @@ CREATE INDEX "stories_hidden_cover_paths" ON "public"."stories" USING "btree" ("
 
 
 
+CREATE INDEX "stories_mood_slugs" ON "public"."stories" USING "gin" ("mood_slugs");
+
+
+
 CREATE UNIQUE INDEX "stories_one_edition_per_language" ON "public"."stories" USING "btree" ("edition_of_story_id", "language_code") WHERE (("edition_of_story_id" IS NOT NULL) AND ("deleted_at" IS NULL));
 
 
@@ -80829,6 +81045,10 @@ CREATE OR REPLACE TRIGGER "moderator_mail_threads_refuse_user_id_change" BEFORE 
 
 
 CREATE OR REPLACE TRIGGER "moderator_mail_threads_set_updated_at" BEFORE UPDATE ON "public"."moderator_mail_threads" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "moods_set_updated_at" BEFORE UPDATE ON "public"."moods" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -85245,6 +85465,17 @@ COMMENT ON POLICY "moderator_mail_threads_select_moderation" ON "public"."modera
 
 
 
+ALTER TABLE "public"."moods" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "moods_select_public" ON "public"."moods" FOR SELECT TO "authenticated", "anon" USING (true);
+
+
+
+COMMENT ON POLICY "moods_select_public" ON "public"."moods" IS 'Allows anyone to read the moods: a fixed list that describes stories, never people.';
+
+
+
 ALTER TABLE "public"."notification_email_settings" ENABLE ROW LEVEL SECURITY;
 
 
@@ -88560,9 +88791,9 @@ REVOKE ALL ON FUNCTION "public"."brand_slot_json"("brand_row" "public"."brand_as
 
 
 
-REVOKE ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[], "query_meaning" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[], "query_meaning" "text") TO "anon";
-GRANT ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[], "query_meaning" "text") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[], "query_meaning" "text", "mood_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[], "query_meaning" "text", "mood_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[], "query_meaning" "text", "mood_slug" "text") TO "authenticated";
 
 
 
@@ -89231,6 +89462,10 @@ REVOKE ALL ON FUNCTION "public"."clean_mail_text"("raw_text" "text", "longest" i
 
 
 REVOKE ALL ON FUNCTION "public"."clean_member_detail"("detail_name" "text", "typed_value" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."clean_mood_slugs"("wanted" "text"[]) FROM PUBLIC;
 
 
 
@@ -93983,6 +94218,11 @@ GRANT ALL ON FUNCTION "public"."set_my_story_hidden_countries"("story_slug" "tex
 
 
 
+REVOKE ALL ON FUNCTION "public"."set_my_story_moods"("story_slug" "text", "wanted_moods" "text"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_my_story_moods"("story_slug" "text", "wanted_moods" "text"[]) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."set_my_story_set_in_countries"("story_slug" "text", "countries" "text"[]) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_my_story_set_in_countries"("story_slug" "text", "countries" "text"[]) TO "authenticated";
 
@@ -94899,6 +95139,12 @@ GRANT ALL ON FUNCTION "public"."story_list_genres"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."story_list_moods"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."story_list_moods"() TO "anon";
+GRANT ALL ON FUNCTION "public"."story_list_moods"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."story_list_row_extras"("list_kind" "text", "target_story_id" "uuid") FROM PUBLIC;
 
 
@@ -94941,6 +95187,10 @@ GRANT ALL ON FUNCTION "public"."story_missing_parts"("story_slug" "text") TO "au
 
 
 REVOKE ALL ON FUNCTION "public"."story_more_signals"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_names_in_romanian"("story_language" "text") FROM PUBLIC;
 
 
 
@@ -96214,6 +96464,12 @@ GRANT SELECT ON TABLE "public"."moderator_mail_messages" TO "authenticated";
 
 
 GRANT UPDATE ON SEQUENCE "public"."moderator_mail_reference_seq" TO "service_role";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."moods" TO "service_role";
+GRANT SELECT ON TABLE "public"."moods" TO "anon";
+GRANT SELECT ON TABLE "public"."moods" TO "authenticated";
 
 
 
