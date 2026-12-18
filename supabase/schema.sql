@@ -3577,7 +3577,7 @@ END),
     CONSTRAINT "stories_edition_not_of_itself" CHECK ((("edition_of_story_id" IS NULL) OR ("edition_of_story_id" <> "id"))),
     CONSTRAINT "stories_first_published_year_range" CHECK (((("first_published_year" >= '-3000'::integer) AND ("first_published_year" <= 2100)) AND ("first_published_year" <> 0))),
     CONSTRAINT "stories_genre_slugs_are_keys" CHECK ((("cardinality"("genre_slugs") <= 3) AND ("array_to_string"("genre_slugs", ','::"text") ~ '^([a-z_]{2,40}(,[a-z_]{2,40})*)?$'::"text"))),
-    CONSTRAINT "stories_hidden_in_countries_are_codes" CHECK ((("cardinality"("hidden_in_countries") <= 60) AND ("array_to_string"("hidden_in_countries", ','::"text") ~ '^([A-Z]{2}(,[A-Z]{2})*)?$'::"text"))),
+    CONSTRAINT "stories_hidden_in_countries_are_codes" CHECK ((("cardinality"("hidden_in_countries") <= 250) AND ("array_to_string"("hidden_in_countries", ','::"text") ~ '^([A-Z]{2}(,[A-Z]{2})*)?$'::"text"))),
     CONSTRAINT "stories_language_code_shape" CHECK (("language_code" ~ '^[a-z]{2,3}(-[A-Z]{2})?$'::"text")),
     CONSTRAINT "stories_mood_slugs_are_keys" CHECK ((("cardinality"("mood_slugs") <= 2) AND ("array_to_string"("mood_slugs", ','::"text") ~ '^([a-z_]{2,40}(,[a-z_]{2,40})*)?$'::"text"))),
     CONSTRAINT "stories_play_cast_is_list" CHECK (("jsonb_typeof"("play_cast") = 'array'::"text")),
@@ -23526,8 +23526,8 @@ begin
   if exists (select 1 from unnest(cleaned) as code where code !~ '^[A-Z]{2}$') then
     raise exception 'That isn''t a country code.' using errcode = 'check_violation', hint = 'invalid_country';
   end if;
-  if cardinality(cleaned) > 60 then
-    raise exception 'Choose at most 60 countries.' using errcode = 'check_violation', hint = 'too_many_countries';
+  if cardinality(cleaned) > 250 then
+    raise exception 'Choose at most 250 countries.' using errcode = 'check_violation', hint = 'too_many_countries';
   end if;
   return cleaned;
 end;
