@@ -31,6 +31,7 @@ import { useOpenInterfaceLanguagesState } from '@/features/language/hooks/useOpe
 import { hasDeviceLanguage } from '@/lib/language-preference';
 import {
   isKnownPlace,
+  olderAddressForward,
   pathAtPlace,
   plainAddressLanguage,
   pathWithoutPlace,
@@ -167,7 +168,10 @@ export function LocalisedWebsiteLayout() {
   // When the markets can't be read, the page opens anyway: it then shows its last saved copy
   // rather than "not found".
   const isReal = readFailed || isKnownPlace(markets, place);
-  useSameLanguage(markets, isKnown && isReal ? place : null);
+  // An older "/<country>/<language>/…" address ("/ro/en") is about to forward to its new one: the
+  // language it spells first ("ro") is a country, so the interface must not take it on arrival.
+  const isOlderAddress = olderAddressForward(pathname) !== null;
+  useSameLanguage(markets, isKnown && isReal && !isOlderAddress ? place : null);
   if (!isKnown) return null;
   return isReal ? <Outlet /> : <NotFoundPage />;
 }

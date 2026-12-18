@@ -64,6 +64,12 @@ describe('the language the app starts in (LANG-3)', () => {
     expect(startingLanguageOf('/ro', ['en-GB'])).toBe('ro');
   });
 
+  it('reads an older country-and-language address by the language it forwards to', () => {
+    expect(startingLanguageOf('/ro/en', ['en-GB'])).toBe('en');
+    expect(startingLanguageOf('/ro/en/help', ['en-GB'])).toBe('en');
+    expect(startingLanguageOf('/ro/ro/help', ['en-GB'])).toBe('ro');
+  });
+
   it('keeps the choice made in this browser over the address and the browser', () => {
     saveDeviceLanguage('en');
     expect(startingLanguageOf('/ro/help', ['ro-RO'])).toBe('en');

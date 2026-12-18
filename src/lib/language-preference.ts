@@ -19,7 +19,7 @@
  * settings), so every read and write is wrapped and fails quietly to the safe default.
  */
 import { defaultLanguage, isSupportedLanguage, type SupportedLanguage } from './i18n';
-import { pageLanguageOf } from './websitePlace';
+import { olderAddressForward, pageLanguageOf } from './websitePlace';
 
 /** The localStorage key for the language chosen in this browser. */
 export const LANGUAGE_STORAGE_KEY = 'interface-language';
@@ -111,10 +111,12 @@ export function startingLanguageOf(
   // Step 1: a choice made in this browser.
   if (hasDeviceLanguage()) return readDeviceLanguage();
   // Step 2: an address that names its language ("/ro/discover"); a plain address names none, it
-  // is just the English page.
-  const addressLanguage = pageLanguageOf(pathname);
+  // is just the English page. An older "/<country>/<language>/…" address is read as the address it
+  // forwards to, so "/ro/en" starts in English, not in the "ro" its country happens to spell.
+  const pagePath = olderAddressForward(pathname) ?? pathname;
+  const addressLanguage = pageLanguageOf(pagePath);
   const namesLanguage =
-    pathname === `/${addressLanguage}` || pathname.startsWith(`/${addressLanguage}/`);
+    pagePath === `/${addressLanguage}` || pagePath.startsWith(`/${addressLanguage}/`);
   if (namesLanguage && isSupportedLanguage(addressLanguage)) {
     if (alwaysReadableLanguages.includes(addressLanguage)) return addressLanguage;
   }
