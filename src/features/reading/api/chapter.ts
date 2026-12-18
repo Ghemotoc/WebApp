@@ -33,6 +33,7 @@ import {
   type StoryEdition,
 } from './editions';
 
+import { historicalDocumentOf, type HistoricalDocument } from './historicalDocument';
 import { matureGateOf, type MatureGateAsk } from './matureGate';
 
 /** A chapter this language edition doesn't have yet (TRANSLATE-1b; board TrMissing). */
@@ -100,6 +101,11 @@ export interface ReaderChapter {
      * drops the copy protection, since the text is free to copy (CLASSIC-COPY; Robert, 28 Nov 2026).
      */
     isClassic: boolean;
+    /**
+     * HISTDOC-1 (board B25): a classic published as a historical document, for the gate, the
+     * context note above chapter 1 and the side note on every chapter; null or missing otherwise.
+     */
+    historicalDocument?: HistoricalDocument | null;
   };
   /** The chapter's row ID, which the Report button sends (S1-E10-01); never a user ID. */
   id: string;
@@ -194,6 +200,8 @@ interface ChapterRow {
     title: string;
     language_code: string;
     writer: { display_name: string; handle: string; classic_author?: unknown };
+    /** HISTDOC-1: missing from answers saved before it. */
+    historical_document?: unknown;
   };
   id: string;
   code: string;
@@ -304,6 +312,7 @@ function storyFrom(story: ChapterRow['story']): ReaderChapter['story'] {
     writer: { displayName: story.writer.display_name, handle: story.writer.handle },
     // A classic's record is null for a member's story, and missing from older cached answers.
     isClassic: story.writer.classic_author !== null && story.writer.classic_author !== undefined,
+    historicalDocument: historicalDocumentOf(story.historical_document),
   };
 }
 

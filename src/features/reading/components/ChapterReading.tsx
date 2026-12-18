@@ -116,6 +116,16 @@ const ChapterNavigation = lazy(async () => {
 });
 
 /** Contents' place, fetched when Contents is first pressed (the same budget). */
+// HISTDOC-1 (board B25): the context note and the left-rail note of a historical document, lazy
+// so a reader of every other book loads nothing for them (chapterReader budget).
+const HistoricalContextNote = lazy(async () => {
+  const historicalModule = await import('./HistoricalContextNote');
+  return { default: historicalModule.HistoricalContextNote };
+});
+const HistoricalSideNote = lazy(async () => {
+  const historicalModule = await import('./HistoricalSideNote');
+  return { default: historicalModule.HistoricalSideNote };
+});
 const ChapterContentsPlace = lazy(async () => {
   const module = await import('./ChapterContentsPlace');
   return { default: module.ChapterContentsPlace };
@@ -295,15 +305,27 @@ function useRailContext(chapter: ReaderChapter): AdPageContext | null {
  * @param props.side - the panel column, or null where there is none
  * @param props.railContext - the page for the rails' advert, or null for no rails
  * @param props.page - the paper's classes (useReadingLook): the area's class and data-theme
+ * @param props.isHistorical - true for a historical document (HISTDOC-1): its side note takes the
+ *   left rail
  * @returns the row
  */
 function ReaderRow(props: {
   side: ReactNode;
   railContext: AdPageContext | null;
   page: ReadingLook['page'];
+  isHistorical: boolean;
   children: ReactNode;
 }) {
   const { side, railContext, page } = props;
+  // HISTDOC-1 (board B25 frame 3): a historical document's left rail holds the side note on every
+  // chapter instead of an advert; the right rail keeps its advert.
+  const leftRail = props.isHistorical ? (
+    <Suspense fallback={null}>
+      <HistoricalSideNote />
+    </Suspense>
+  ) : (
+    railContext !== null && <LazyRailAd context={railContext} side="left" />
+  );
   return (
     <div
       data-testid="reading-area"
@@ -312,7 +334,7 @@ function ReaderRow(props: {
     >
       <div className="tmc-reader-text flex min-w-0 flex-col">{props.children}</div>
       {side}
-      {railContext !== null && <LazyRailAd context={railContext} side="left" />}
+      {leftRail}
       {railContext !== null && <LazyRailAd context={railContext} side="right" />}
     </div>
   );
@@ -502,6 +524,11 @@ function RowText(props: {
   return (
     <>
       <AfterLanguageSwitch chapter={chapter} />
+      {chapter.story.historicalDocument && hasText && (
+        <Suspense fallback={null}>
+          <HistoricalContextNote isFirstChapter={chapter.number === 1} />
+        </Suspense>
+      )}
       <PaperWithText
         chapter={chapter}
         story={story}
@@ -552,7 +579,12 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
       {/* WIDE-1: with the panel column switched off, panels open as a small panel under the bar. */}
       {isWide && !hasSideColumn && <div className="tmc-reader-popover">{panel}</div>}
       <ParagraphCommentsContext.Provider value={tools.paragraphComments}>
-        <ReaderRow side={side} railContext={railContext} page={look.page}>
+        <ReaderRow
+          side={side}
+          railContext={railContext}
+          page={look.page}
+          isHistorical={Boolean(chapter.story.historicalDocument)}
+        >
           <RowText chapter={chapter} spot={props.spot} screen={screen} />
         </ReaderRow>
       </ParagraphCommentsContext.Provider>

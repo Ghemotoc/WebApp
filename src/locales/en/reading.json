@@ -395,6 +395,19 @@
     "join": "Join free",
     "saveFailed": "The answer couldn’t be saved. Try again in a moment."
   },
+  "historicalGate": {
+    "title": "A historical document",
+    "work": "<work>{{title}}</work> by {{author}} ({{year}}) is a historical document.",
+    "workNoYear": "<work>{{title}}</work> by {{author}} is a historical document.",
+    "why": "Many readers will find its views offensive or dangerous. We publish it unedited, word for word, so readers can study history and understand how these ideas spread. We don’t share, support or endorse its views.",
+    "acceptance": "Reading it is your own choice. By opening it, you accept that you read it on your own responsibility and that, as far as the law allows, we aren’t responsible for what you or anyone else does as a result (<terms>Terms of use, section 16</terms>).",
+    "confirm": "I understand and accept, open it",
+    "saveFailed": "The acceptance couldn’t be saved. Try again in a moment.",
+    "noteTitle": "Context note",
+    "noteBody": "This is a historical document, published unedited for study and understanding. It holds views that promote violence or hatred. We don’t share, support or endorse them. You read it on your own responsibility.",
+    "whyWePublish": "Why we publish it",
+    "side": "Historical document. We do not endorse its views. You read it on your own responsibility."
+  },
   "poem": {
     "stanza": "Stanza {{number}}",
     "layout": "a poem"

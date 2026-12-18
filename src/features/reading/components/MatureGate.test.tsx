@@ -12,6 +12,7 @@ import { useSession } from '@/features/auth/hooks/useSession';
 import { createI18n } from '@/lib/i18n';
 import type { AppSupabaseClient } from '@/lib/supabase';
 import { hasVisitorSaidAdult, resetVisitorAdultForTests } from '@/lib/visitorAdult';
+import { hasVisitorSaidHistorical, resetVisitorHistoricalForTests } from '@/lib/visitorHistorical';
 import { hasVisitorSaidMature, resetVisitorMatureForTests } from '@/lib/visitorMature';
 
 import { MatureGate, type MatureGateProps } from './MatureGate';
@@ -30,13 +31,14 @@ const justine: Omit<MatureGateProps, 'gate'> = {
  * Draws the gate on a work's page, opened from a list page so "Go back" has somewhere to go.
  *
  * @param gate - what the gate asks
+ * @param work - the work behind the gate (Justine unless a test gives another)
  * @returns the router, to read where "Go back" went
  */
-function renderGate(gate: MatureGateProps['gate']) {
+function renderGate(gate: MatureGateProps['gate'], work: Omit<MatureGateProps, 'gate'> = justine) {
   const router = createMemoryRouter(
     [
       { path: '/discover', element: <p>Discover page</p> },
-      { path: '/c/justine', element: <MatureGate gate={gate} {...justine} /> },
+      { path: '/c/justine', element: <MatureGate gate={gate} {...work} /> },
     ],
     { initialEntries: ['/discover', '/c/justine'], initialIndex: 1 },
   );
@@ -53,6 +55,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  resetVisitorHistoricalForTests();
   resetVisitorMatureForTests();
   resetVisitorAdultForTests();
   window.sessionStorage.clear();
@@ -132,5 +135,61 @@ describe('the mature-content gate', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Go back' }));
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/discover'));
+  });
+});
+
+/** A historical document behind the same gate (HISTDOC-1, board B25). */
+const historicalWork: Omit<MatureGateProps, 'gate'> = {
+  title: 'A Pamphlet',
+  author: 'An Author',
+  contentNote: null,
+  historical: {
+    kind: 'extremist_historical',
+    year: 1925,
+    views: { en: 'It argues for a one-party state.', ro: 'Susține un stat cu partid unic.' },
+    textVersion: '2026-12-18',
+  },
+};
+
+describe('the gate in front of a historical document (HISTDOC-1, board B25)', () => {
+  it('says what the work is, what it argues for and links Terms section 16', () => {
+    renderGate('answer', historicalWork);
+
+    expect(screen.getByRole('heading', { name: 'A historical document' })).toBeVisible();
+    expect(screen.getByText(/is a historical document\./)).toHaveTextContent(
+      'A Pamphlet by An Author (1925) is a historical document. It argues for a one-party state.',
+    );
+    expect(screen.getByRole('link', { name: 'Terms of use, section 16' })).toHaveAttribute(
+      'href',
+      '/legal/terms#section-16',
+    );
+    expect(screen.queryByRole('button', { name: 'I’m 18 or over, open it' })).toBeNull();
+  });
+
+  it('keeps a visitor’s acceptance for this visit only, together with the 18+ answer', async () => {
+    renderGate('answer', historicalWork);
+
+    fireEvent.click(screen.getByRole('button', { name: 'I understand and accept, open it' }));
+
+    await waitFor(() => expect(hasVisitorSaidHistorical()).toBe(true));
+    expect(hasVisitorSaidAdult()).toBe(true);
+  });
+
+  it('saves a member’s acceptance with the wording version and no work named', async () => {
+    vi.mocked(useSession).mockReturnValue({ userId: 'member-1', isKnown: true });
+    const rpc = vi.fn().mockResolvedValue({ data: null, error: null });
+    vi.mocked(requireClient).mockResolvedValue({ rpc } as unknown as AppSupabaseClient);
+    renderGate('answer', historicalWork);
+
+    fireEvent.click(screen.getByRole('button', { name: 'I understand and accept, open it' }));
+
+    await waitFor(() => expect(rpc).toHaveBeenCalledTimes(1));
+    const [name, args] = rpc.mock.calls[0] as [string, Record<string, string>];
+    expect(name).toBe('confirm_historical_document');
+    expect(args.text_version).toBe('2026-12-18');
+    expect(args.locale).toBe('en');
+    expect(args.shown_text).toContain('I understand and accept, open it');
+    expect(args.shown_text).not.toContain('A Pamphlet');
+    expect(args.shown_text).not.toContain('<terms>');
   });
 });

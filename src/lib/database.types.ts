@@ -5096,6 +5096,48 @@ export type Database = {
           },
         ];
       };
+      historical_document_acceptances: {
+        Row: {
+          accepted_at: string;
+          created_at: string;
+          id: string;
+          locale: string;
+          shown_text: string;
+          text_version: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          accepted_at?: string;
+          created_at?: string;
+          id?: string;
+          locale: string;
+          shown_text: string;
+          text_version: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          accepted_at?: string;
+          created_at?: string;
+          id?: string;
+          locale?: string;
+          shown_text?: string;
+          text_version?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'historical_document_acceptances_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       home_comment_picks: {
         Row: {
           agreed_at: string | null;
@@ -10025,6 +10067,8 @@ export type Database = {
           comments_paused_until: string | null;
           completion_status: Database['public']['Enums']['completion_status'];
           content_note: string;
+          context_note: string | null;
+          context_note_views: NonNullable<Json>;
           cover_accent: string | null;
           cover_background: string | null;
           cover_design: string | null;
@@ -10086,6 +10130,8 @@ export type Database = {
             comments_paused_until: string | null;
             completion_status: Database['public']['Enums']['completion_status'];
             content_note: string;
+            context_note: string | null;
+            context_note_views: NonNullable<Json>;
             cover_accent: string | null;
             cover_background: string | null;
             cover_design: string | null;
@@ -10155,6 +10201,8 @@ export type Database = {
           comments_paused_until?: string | null;
           completion_status?: Database['public']['Enums']['completion_status'];
           content_note?: string;
+          context_note?: string | null;
+          context_note_views?: NonNullable<Json>;
           cover_accent?: string | null;
           cover_background?: string | null;
           cover_design?: string | null;
@@ -10208,6 +10256,8 @@ export type Database = {
           comments_paused_until?: string | null;
           completion_status?: Database['public']['Enums']['completion_status'];
           content_note?: string;
+          context_note?: string | null;
+          context_note_views?: NonNullable<Json>;
           cover_accent?: string | null;
           cover_background?: string | null;
           cover_design?: string | null;
@@ -14263,6 +14313,8 @@ export type Database = {
           comments_paused_until: string | null;
           completion_status: Database['public']['Enums']['completion_status'];
           content_note: string;
+          context_note: string | null;
+          context_note_views: NonNullable<Json>;
           cover_accent: string | null;
           cover_background: string | null;
           cover_design: string | null;
@@ -16005,6 +16057,10 @@ export type Database = {
       compute_story_country_scores: { Args: Record<PropertyKey, never>; Returns: number };
       compute_story_pairs: { Args: Record<PropertyKey, never>; Returns: number };
       compute_story_scores: { Args: Record<PropertyKey, never>; Returns: number };
+      confirm_historical_document: {
+        Args: { locale: string; shown_text: string; text_version: string };
+        Returns: undefined;
+      };
       confirm_mature_content: { Args: Record<PropertyKey, never>; Returns: undefined };
       confirm_reminder_claim: { Args: { batch_size?: number; worker_key: string }; Returns: Json };
       confirm_reminder_is_due: { Args: { profile_id: string }; Returns: boolean };
@@ -16150,6 +16206,7 @@ export type Database = {
           winner_name: string;
         }[];
       };
+      context_note_views_ok: { Args: { views: Json }; Returns: boolean };
       conversation_between: {
         Args: { first_user_id: string; second_user_id: string };
         Returns: {
@@ -16989,6 +17046,16 @@ export type Database = {
         Returns: number;
       };
       hide_closing_account: { Args: { target_user_id: string }; Returns: undefined };
+      historical_document_json: {
+        Args: {
+          story: Omit<
+            Database['public']['Tables']['stories']['Row'],
+            Database['public']['Tables']['stories']['ComputedFields']
+          >;
+        };
+        Returns: Json;
+      };
+      historical_document_text_version: { Args: Record<PropertyKey, never>; Returns: string };
       home_comment_can_show: { Args: { target_comment: string }; Returns: boolean };
       home_comment_card: {
         Args: Record<PropertyKey, never>;
@@ -17483,6 +17550,8 @@ export type Database = {
           comments_paused_until: string | null;
           completion_status: Database['public']['Enums']['completion_status'];
           content_note: string;
+          context_note: string | null;
+          context_note_views: NonNullable<Json>;
           cover_accent: string | null;
           cover_background: string | null;
           cover_design: string | null;
@@ -19112,6 +19181,8 @@ export type Database = {
           comments_paused_until: string | null;
           completion_status: Database['public']['Enums']['completion_status'];
           content_note: string;
+          context_note: string | null;
+          context_note_views: NonNullable<Json>;
           cover_accent: string | null;
           cover_background: string | null;
           cover_design: string | null;
@@ -19174,6 +19245,8 @@ export type Database = {
           comments_paused_until: string | null;
           completion_status: Database['public']['Enums']['completion_status'];
           content_note: string;
+          context_note: string | null;
+          context_note_views: NonNullable<Json>;
           cover_accent: string | null;
           cover_background: string | null;
           cover_design: string | null;
@@ -21006,6 +21079,8 @@ export type Database = {
           comments_paused_until: string | null;
           completion_status: Database['public']['Enums']['completion_status'];
           content_note: string;
+          context_note: string | null;
+          context_note_views: NonNullable<Json>;
           cover_accent: string | null;
           cover_background: string | null;
           cover_design: string | null;
@@ -21593,6 +21668,7 @@ export type Database = {
         Returns: boolean;
       };
       visitor_said_adult: { Args: Record<PropertyKey, never>; Returns: boolean };
+      visitor_said_historical: { Args: Record<PropertyKey, never>; Returns: boolean };
       visitor_said_mature: { Args: Record<PropertyKey, never>; Returns: boolean };
       vote_forum_post: { Args: { post_id: string; vote: string }; Returns: string };
       wait_minutes_until_free: { Args: { oldest_in_window: string }; Returns: number };
