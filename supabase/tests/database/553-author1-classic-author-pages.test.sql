@@ -1,5 +1,5 @@
 -- Database tests: a page for every classic author (bundle AUTHOR-1a; Robert, 18 Dec 2026, 20:43 to
--- 20:45 UTC; board A20). Migration 20270205101228_author1_classic_author_pages.
+-- 20:45 UTC; board A20). Migration 20270205101238_author1_classic_author_pages.
 -- What it proves:
 -- - a new author gets an address from the name, diacritics taken off; a second person with the
 --   same name gets the year of death added; a rename keeps the old address for a redirect;
