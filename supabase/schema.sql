@@ -1522,6 +1522,7 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('forum_thread_follows', 'delete', 1, null),
     ('forum_thread_reads', 'delete', 1, null),
     ('forum_threads', 'own_step', 0, 'deleted when nobody else posted in it; otherwise kept for the other people''s replies, its starter shown as a deleted account'),
+    ('historical_document_acceptances', 'delete', 1, null),
     ('home_comment_picks', 'delete', 1, null),
     ('identity_link_requests', 'delete', 1, null),
     ('invites', 'kept', 0, 'invites staff made; purged 90 days after they expire (docs/retention.md)'),
@@ -3473,6 +3474,26 @@ COMMENT ON FUNCTION "public"."admin_apply_sanction"("target_user_id" "uuid", "wa
 
 
 
+CREATE OR REPLACE FUNCTION "public"."context_note_views_ok"("views" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select jsonb_typeof(views) = 'object'
+    and not exists (
+      select 1 from jsonb_each(views) as lines (language_code, line)
+      where lines.language_code !~ '^[a-z]{2,3}$'
+         or jsonb_typeof(lines.line) <> 'string'
+         or char_length(btrim(lines.line #>> '{}')) not between 1 and 300);
+$_$;
+
+
+ALTER FUNCTION "public"."context_note_views_ok"("views" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."context_note_views_ok"("views" "jsonb") IS 'Internal: a historical document''s per-work line object has the right shape (HISTDOC-1).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."stories" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -3525,6 +3546,8 @@ CREATE TABLE IF NOT EXISTS "public"."stories" (
     "genre_slugs" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
     "play_cast" "jsonb" DEFAULT '[]'::"jsonb" NOT NULL,
     "mature_content" boolean DEFAULT false NOT NULL,
+    "context_note" "text",
+    "context_note_views" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
     "mood_slugs" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
     CONSTRAINT "stories_abuse_needs_rating_and_note" CHECK (((NOT "deals_with_abuse_or_coercion") OR (("rating" = ANY (ARRAY['16_plus'::"public"."story_rating", '18_plus'::"public"."story_rating"])) AND ("btrim"("content_note") <> ''::"text")))),
     CONSTRAINT "stories_blurb_length" CHECK (("char_length"("blurb") <= 500)),
@@ -3532,6 +3555,9 @@ CREATE TABLE IF NOT EXISTS "public"."stories" (
     CONSTRAINT "stories_class_link_only_when_class_only" CHECK (("class_only" OR ("class_space_id" IS NULL))),
     CONSTRAINT "stories_comment_audience_known" CHECK (("comment_audience" = ANY (ARRAY['everyone'::"text", 'followers'::"text"]))),
     CONSTRAINT "stories_content_note_length" CHECK (("char_length"("content_note") <= 300)),
+    CONSTRAINT "stories_context_note_is_adult" CHECK ((("context_note" IS NULL) OR ("rating" = '18_plus'::"public"."story_rating"))),
+    CONSTRAINT "stories_context_note_known" CHECK ((("context_note" IS NULL) OR ("context_note" = 'extremist_historical'::"text"))),
+    CONSTRAINT "stories_context_note_views_shape" CHECK ("public"."context_note_views_ok"("context_note_views")),
     CONSTRAINT "stories_cover_colours_are_in_the_palette" CHECK (((("cover_background" IS NULL) OR ("cover_background" = ANY (ARRAY['ink'::"text", 'violet'::"text", 'raspberry'::"text", 'coral'::"text", 'orange'::"text", 'yellow'::"text", 'green'::"text", 'turquoise'::"text", 'sky'::"text", 'blue'::"text", 'lilac'::"text", 'pink'::"text"]))) AND (("cover_accent" IS NULL) OR ("cover_accent" = ANY (ARRAY['ink'::"text", 'violet'::"text", 'raspberry'::"text", 'coral'::"text", 'orange'::"text", 'yellow'::"text", 'green'::"text", 'turquoise'::"text", 'sky'::"text", 'blue'::"text", 'lilac'::"text", 'pink'::"text"]))))),
     CONSTRAINT "stories_cover_columns_match_kind" CHECK (
 CASE "cover_kind"
@@ -3695,6 +3721,14 @@ COMMENT ON COLUMN "public"."stories"."play_cast" IS 'The cast of a story written
 
 
 COMMENT ON COLUMN "public"."stories"."mature_content" IS 'Mature content (MATURE-1, boards B23 and B23b): set by staff or the classics loader; while the story is Adult (18+) its pages open behind the frosted mature question.';
+
+
+
+COMMENT ON COLUMN "public"."stories"."context_note" IS 'A context note the work opens with (HISTDOC-1, board B25): extremist_historical for a classic published as a historical document; set by the classics loader or staff. The gate, the note above chapter 1 and the side note follow it.';
+
+
+
+COMMENT ON COLUMN "public"."stories"."context_note_views" IS 'Staff-written line on what a historical document argues for, per interface language ({"en": "...", "ro": "..."}; HISTDOC-1). Never the blurb.';
 
 
 
@@ -25407,6 +25441,53 @@ COMMENT ON FUNCTION "public"."compute_story_scores"() IS 'Hourly: each story''s 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."confirm_historical_document"("text_version" "text", "locale" "text", "shown_text" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  -- Step 1: a signed-in adult only (rule 18: an Adult work never opens under 18).
+  if caller_id is null then
+    raise exception 'Log in to answer for this account.'
+      using errcode = 'insufficient_privilege', hint = 'signed_out';
+  end if;
+  if public.age_band() is distinct from '18_plus' then
+    raise exception 'Historical documents are for adults only.'
+      using errcode = 'insufficient_privilege', hint = 'under_18';
+  end if;
+  -- Step 2: where the law asks for the age check first, the click alone isn't enough (B23b).
+  if public.mature_check_needed_here() and exists (select 1 from public.profiles
+       where profiles.id = caller_id and profiles.age_check_result is distinct from '18_or_over') then
+    raise exception 'Check your age first.'
+      using errcode = 'insufficient_privilege', hint = 'age_check_needed';
+  end if;
+  -- Step 3: the member accepts the wording in force now, never an older one.
+  if text_version is distinct from public.historical_document_text_version() then
+    raise exception 'The wording has changed. Read it again.'
+      using errcode = 'invalid_parameter_value', hint = 'text_changed';
+  end if;
+  if coalesce(locale, '') !~ '^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$'
+     or char_length(btrim(coalesce(shown_text, ''))) not between 1 and 2000 then
+    raise exception 'The language or the words shown are missing or too long.'
+      using errcode = 'invalid_parameter_value';
+  end if;
+  -- Step 4: one row per account per version; a second click keeps the first.
+  insert into public.historical_document_acceptances (user_id, text_version, locale, shown_text)
+  values (caller_id, text_version, locale, btrim(shown_text))
+  on conflict on constraint historical_document_acceptances_one_per_version do nothing;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."confirm_historical_document"("text_version" "text", "locale" "text", "shown_text" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."confirm_historical_document"("text_version" "text", "locale" "text", "shown_text" "text") IS 'The signed-in adult accepts the historical-document wording once per account per text version, with no work named (HISTDOC-1, board B25).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."confirm_mature_content"() RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -27289,6 +27370,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     ('forum_thread_follows', true, null),
     ('forum_thread_reads', true, null),
     ('forum_threads', true, null),
+    ('historical_document_acceptances', true, null),
     ('home_comment_picks', true, null),
     ('identity_link_requests', false, 'a ten-minute step while connecting a way to log in; the ways to log in are in the account part'),
     ('invites', true, null),
@@ -32470,6 +32552,8 @@ begin
     'slug', story.slug,
     'title', story.title,
     'language_code', story.language_code,
+    -- HISTDOC-1 (board B25): the context note above chapter 1 and the side note on every chapter.
+    'historical_document', public.historical_document_json(story),
     'writer', (select jsonb_build_object(
         'display_name', public.story_writer_name(story.id, profiles.handle, profiles.pen_name),
         'handle', profiles.handle,
@@ -32890,6 +32974,9 @@ begin
     -- MATURE-1: null, or what the frosted mature gate asks first: answer, age_check or log_in.
     -- Never for the owner; the chapters' text waits in get_chapter() as well.
     'mature_gate', public.mature_gate_for(story),
+    -- HISTDOC-1 (board B25): null, or the historical document's year, per-work line and the
+    -- acceptance text version, for the gate, the context note and the side note.
+    'historical_document', public.historical_document_json(story),
     'writer', (select jsonb_build_object(
         'display_name', public.story_writer_name(story.id, profiles.handle, profiles.pen_name),
         'handle', profiles.handle, 'bio', public.bio_for_caller(profiles),
@@ -33633,6 +33720,40 @@ ALTER FUNCTION "public"."hide_closing_account"("target_user_id" "uuid") OWNER TO
 
 
 COMMENT ON FUNCTION "public"."hide_closing_account"("target_user_id" "uuid") IS 'Internal: hides a closing account and what it published, with one time so a cancel brings back exactly that (S1-E13-03, INACTIVE-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."historical_document_json"("story" "public"."stories") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case when story.context_note is not null then jsonb_build_object(
+    'kind', story.context_note,
+    'year', story.first_published_year,
+    'views', story.context_note_views,
+    'text_version', public.historical_document_text_version()) end;
+$$;
+
+
+ALTER FUNCTION "public"."historical_document_json"("story" "public"."stories") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."historical_document_json"("story" "public"."stories") IS 'Internal: a historical document''s kind, year, per-work line and the acceptance wording''s version, or null (HISTDOC-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."historical_document_text_version"() RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(public.setting_value('historical_document_text_version') #>> '{}', '1');
+$$;
+
+
+ALTER FUNCTION "public"."historical_document_text_version"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."historical_document_text_version"() IS 'Internal: the current version of the historical-document acceptance wording (HISTDOC-1).';
 
 
 
@@ -37973,9 +38094,12 @@ begin
                       where chapters.story_id = story.id and chapters.status = 'published'
                         and chapters.deleted_at is null),
     'year', case when story.classic_author_id is not null then story.first_published_year end,
+    -- HISTDOC-1 (board B25): the card says "Historical text" and "Adult", never its genre.
+    'historical_document', story.context_note is not null,
     -- Canvas Version 49 (Robert, 11 Dec 2026): a classic's card quotes its opening line, so the
     -- start of its first published chapter goes along; the drawing finds the first sentence.
-    'opening', case when story.classic_author_id is not null then
+    -- HISTDOC-1 (board B25): a historical document's card quotes nothing.
+    'opening', case when story.classic_author_id is not null and story.context_note is null then
       (select left(chapters.published_body, 1200) from public.chapters
        where chapters.story_id = story.id and chapters.status = 'published' and chapters.deleted_at is null
          and not public.is_moderated_away('chapter', chapters.id)
@@ -37990,7 +38114,8 @@ begin
       -- details change, so its stored picture is redrawn on its own.
       'anthem_flag', (select works.flag_country from public.classic_works as works
                       where works.story_id = story.id and works.anthem_kind = 'national_official'),
-      'plain', story.rating = '18_plus' and (
+      -- HISTDOC-1 (board B25): a historical document always draws the plain cover.
+      'plain', story.context_note is not null or story.rating = '18_plus' and (
         story.rating_reasons && array['sexual_content', 'nudity']::public.story_rating_reason[]
         or exists (select 1 from public.genres
                    where genres.slug = any(story.genre_slugs) and genres.minimum_rating = '18_plus'))));
@@ -39510,11 +39635,12 @@ CREATE OR REPLACE FUNCTION "public"."mature_gate_for"("story" "public"."stories"
     AS $$
 declare
   caller_id uuid := (select auth.uid());
+  is_historical boolean := story.context_note is not null;
   needs_check boolean;
   member public.profiles;
 begin
-  -- Step 1: only a mature work rated Adult asks, and never its own writer.
-  if not story.mature_content or story.rating is distinct from '18_plus' then
+  -- Step 1: only a mature or historical work rated Adult asks, and never its own writer.
+  if not (story.mature_content or is_historical) or story.rating is distinct from '18_plus' then
     return null;
   end if;
   if caller_id is not null and caller_id = story.user_id then
@@ -39526,12 +39652,22 @@ begin
     if needs_check then
       return 'log_in';
     end if;
+    if is_historical then
+      return case when public.visitor_said_historical() then null else 'answer' end;
+    end if;
     return case when public.visitor_said_mature() then null else 'answer' end;
   end if;
-  -- Step 3: a member passes the age check where it is needed, then answers once for the account.
+  -- Step 3: a member passes the age check where it is needed, then answers once for the account
+  -- (a historical document: once per version of its wording).
   select * into member from public.profiles where profiles.id = caller_id;
   if needs_check and member.age_check_result is distinct from '18_or_over' then
     return 'age_check';
+  end if;
+  if is_historical then
+    return case when exists (
+      select 1 from public.historical_document_acceptances as accepted
+      where accepted.user_id = caller_id
+        and accepted.text_version = public.historical_document_text_version()) then null else 'answer' end;
   end if;
   return case when member.mature_content_ok_at is null then 'answer' end;
 end;
@@ -39541,7 +39677,7 @@ $$;
 ALTER FUNCTION "public"."mature_gate_for"("story" "public"."stories") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."mature_gate_for"("story" "public"."stories") IS 'Internal: null, answer, age_check or log_in: what the frosted mature gate asks this caller first (MATURE-1, boards B23 and B23b).';
+COMMENT ON FUNCTION "public"."mature_gate_for"("story" "public"."stories") IS 'Internal: null, answer, age_check or log_in: what the frosted gate asks this caller first, for mature works and historical documents (MATURE-1, boards B23 and B23b; HISTDOC-1, board B25).';
 
 
 
@@ -70519,6 +70655,23 @@ COMMENT ON FUNCTION "public"."visitor_said_adult"() IS 'Internal: a visitor said
 
 
 
+CREATE OR REPLACE FUNCTION "public"."visitor_said_historical"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select (select auth.uid()) is null
+    and coalesce(
+      nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-visitor-historical', '') = 'yes';
+$$;
+
+
+ALTER FUNCTION "public"."visitor_said_historical"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."visitor_said_historical"() IS 'Internal: a visitor accepted the historical-document wording during this visit (X-Visitor-Historical header; HISTDOC-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."visitor_said_mature"() RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -74587,6 +74740,29 @@ The review of one guide draft: who asked, who approved it or sent it back with a
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."historical_document_acceptances" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "text_version" "text" NOT NULL,
+    "locale" "text" NOT NULL,
+    "shown_text" "text" NOT NULL,
+    "accepted_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "historical_document_acceptances_locale_shape" CHECK (("locale" ~ '^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$'::"text")),
+    CONSTRAINT "historical_document_acceptances_text_length" CHECK ((("char_length"("btrim"("shown_text")) >= 1) AND ("char_length"("btrim"("shown_text")) <= 2000))),
+    CONSTRAINT "historical_document_acceptances_version_length" CHECK ((("char_length"("text_version") >= 1) AND ("char_length"("text_version") <= 40)))
+);
+
+
+ALTER TABLE "public"."historical_document_acceptances" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."historical_document_acceptances" IS 'kind: user_action
+A member accepted the historical-document wording (HISTDOC-1, board B25): one row per account per text version, covering every historical document, with no work named (GDPR art. 9). Private to the member.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."home_comment_picks" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -77914,6 +78090,16 @@ ALTER TABLE ONLY "public"."genres"
 
 ALTER TABLE ONLY "public"."guide_reviews"
     ADD CONSTRAINT "guide_reviews_pkey" PRIMARY KEY ("version_id");
+
+
+
+ALTER TABLE ONLY "public"."historical_document_acceptances"
+    ADD CONSTRAINT "historical_document_acceptances_one_per_version" UNIQUE ("user_id", "text_version");
+
+
+
+ALTER TABLE ONLY "public"."historical_document_acceptances"
+    ADD CONSTRAINT "historical_document_acceptances_pkey" PRIMARY KEY ("id");
 
 
 
@@ -83028,6 +83214,11 @@ ALTER TABLE ONLY "public"."guide_reviews"
 
 
 
+ALTER TABLE ONLY "public"."historical_document_acceptances"
+    ADD CONSTRAINT "historical_document_acceptances_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."home_comment_picks"
     ADD CONSTRAINT "home_comment_picks_comment_id_fkey" FOREIGN KEY ("comment_id") REFERENCES "public"."comments"("id") ON DELETE CASCADE;
 
@@ -85405,6 +85596,17 @@ CREATE POLICY "guide_reviews_select_staff" ON "public"."guide_reviews" FOR SELEC
 
 
 COMMENT ON POLICY "guide_reviews_select_staff" ON "public"."guide_reviews" IS 'Allows owner, admin and content editor, in a staff session, to read guide reviews; nobody else (GUIDES-1).';
+
+
+
+ALTER TABLE "public"."historical_document_acceptances" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "historical_document_acceptances_select_own" ON "public"."historical_document_acceptances" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
+COMMENT ON POLICY "historical_document_acceptances_select_own" ON "public"."historical_document_acceptances" IS 'A member reads only their own acceptances: the record is theirs and says nothing to anyone else (HISTDOC-1).';
 
 
 
@@ -89967,6 +90169,11 @@ REVOKE ALL ON FUNCTION "public"."compute_story_scores"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."confirm_historical_document"("text_version" "text", "locale" "text", "shown_text" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."confirm_historical_document"("text_version" "text", "locale" "text", "shown_text" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."confirm_mature_content"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."confirm_mature_content"() TO "authenticated";
 
@@ -91051,6 +91258,14 @@ REVOKE ALL ON FUNCTION "public"."hide_banned_account"("ban" "public"."sanctions"
 
 
 REVOKE ALL ON FUNCTION "public"."hide_closing_account"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."historical_document_json"("story" "public"."stories") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."historical_document_text_version"() FROM PUBLIC;
 
 
 
@@ -96043,6 +96258,10 @@ REVOKE ALL ON FUNCTION "public"."visitor_said_adult"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."visitor_said_historical"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."visitor_said_mature"() FROM PUBLIC;
 
 
@@ -96651,6 +96870,11 @@ GRANT SELECT ON TABLE "public"."genres" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."guide_reviews" TO "service_role";
 GRANT SELECT ON TABLE "public"."guide_reviews" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."historical_document_acceptances" TO "service_role";
+GRANT SELECT ON TABLE "public"."historical_document_acceptances" TO "authenticated";
 
 
 

@@ -1,6 +1,7 @@
 /*
  * :androidApp, the Android phone frame (APPS-1; owner APPS Android).
- * Who calls it: Android starts MainActivity; CI builds it with `./gradlew :androidApp:assembleDebug`.
+ * Who calls it: Android starts MainActivity; CI builds it with `./gradlew :androidApp:assembleDebug`
+ * and checks the Google Play build with `./gradlew :androidApp:bundleRelease` (APPS-ANDROID-5).
  * What it calls next: App() in :shared:ui.
  * Phase 1 is phones (Robert, 16 Dec 2026); tablets and the opened layout come in phase 2.
  */
@@ -8,6 +9,24 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+
+/**
+ * Reads one setting of the Google Play upload key (APPS-ANDROID-5). The key itself never lives in
+ * the repository (CLAUDE.md, Safety while building): it comes from an environment variable (a CI
+ * secret, later) or from ~/.gradle/gradle.properties on Robert's Mac, under the same name.
+ *
+ * @param name the setting, such as GHEMOTOC_UPLOAD_STORE_FILE.
+ * @returns its value, or null when it isn't set (then the release build stays unsigned).
+ */
+fun uploadKeySetting(name: String): String? =
+    System.getenv(name) ?: providers.gradleProperty(name).orNull
+
+// The four upload key settings; all four must be set for the release build to be signed.
+val uploadStoreFile = uploadKeySetting("GHEMOTOC_UPLOAD_STORE_FILE")
+val uploadStorePassword = uploadKeySetting("GHEMOTOC_UPLOAD_STORE_PASSWORD")
+val uploadKeyAlias = uploadKeySetting("GHEMOTOC_UPLOAD_KEY_ALIAS")
+val uploadKeyPassword = uploadKeySetting("GHEMOTOC_UPLOAD_KEY_PASSWORD")
+val hasUploadKey = listOf(uploadStoreFile, uploadStorePassword, uploadKeyAlias, uploadKeyPassword).all { it != null }
 
 android {
     // The app ID decided on 1 Dec 2026 (master plan): the same on Android and iPhone.
@@ -18,14 +37,40 @@ android {
         applicationId = "tech.ghemotoc.app"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
+        // Google Play refuses an upload whose versionCode isn't higher than the last one:
+        // raise both by hand with each upload until a release job numbers them (APPS-ANDROID-5).
         versionCode = 1
         versionName = "0.1.0"
     }
 
+    // The upload key, only when every setting is there (see uploadKeySetting above). Google Play
+    // App Signing then re-signs the app with Google's own key, so losing the upload key can be fixed.
+    if (hasUploadKey) {
+        signingConfigs {
+            create("upload") {
+                storeFile = file(uploadStoreFile!!)
+                storePassword = uploadStorePassword
+                keyAlias = uploadKeyAlias
+                keyPassword = uploadKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         getByName("release") {
-            // Signing and shrinking arrive with the Play account; no keys live in the repository.
-            isMinifyEnabled = false
+            // R8 shrinks and optimises the code, and unused resources are dropped, so the download
+            // is smaller and starts faster. The rules for what R8 must keep are in proguard-rules.pro.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
+            // Signed with the upload key when it is set; otherwise an unsigned bundle, which CI
+            // builds on every pull request only to prove the Play build still works.
+            if (hasUploadKey) {
+                signingConfig = signingConfigs.getByName("upload")
+            }
         }
     }
 

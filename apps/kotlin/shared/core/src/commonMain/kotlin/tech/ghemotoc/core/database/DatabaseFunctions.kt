@@ -241,6 +241,23 @@ object CloseMemberHintRpc {
     val result: KSerializer<Unit> = Unit.serializer()
 }
 
+/** The database function confirm_historical_document(). */
+object ConfirmHistoricalDocumentRpc {
+    /** The name to call it by. */
+    const val NAME = "confirm_historical_document"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("locale") val locale: String,
+        @SerialName("shown_text") val shownText: String,
+        @SerialName("text_version") val textVersion: String,
+    )
+
+    /** Reads what it returns: Unit. */
+    val result: KSerializer<Unit> = Unit.serializer()
+}
+
 /** The database function confirm_mature_content(). */
 object ConfirmMatureContentRpc {
     /** The name to call it by. */

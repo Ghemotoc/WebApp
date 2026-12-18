@@ -130,6 +130,12 @@ export interface StoryPageData {
   };
   /** MATURE-1: what the frosted mature gate asks first; null when the page opens straight away. */
   matureGate: MatureGateAsk;
+  /**
+   * HISTDOC-1 (board B25): a classic published as a historical document (the gate then asks for
+   * the acceptance); null or missing for every other work. As the database sent it: the lazy gate
+   * reads it with historicalDocumentOf().
+   */
+  historicalDocument?: unknown;
 }
 
 /** The shape get_story_page() answers, as JSON. */
@@ -202,6 +208,8 @@ interface StoryPageRow {
   };
   /** MATURE-1: missing from answers saved before it. */
   mature_gate?: string | null;
+  /** HISTDOC-1: missing from answers saved before it. */
+  historical_document?: unknown;
 }
 
 /** A classic's real author and, since S1-E11-16, the edition its text comes from. */
@@ -391,5 +399,6 @@ export async function fetchStoryPage(
       matureContent: row.labels.mature_content === true,
     },
     matureGate: matureGateOf(row.mature_gate),
+    historicalDocument: row.historical_document ?? null,
   };
 }
