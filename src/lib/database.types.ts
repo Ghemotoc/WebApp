@@ -2792,15 +2792,15 @@ export type Database = {
       classic_authors: {
         Row: {
           best_story_id: string | null;
-          bio_views: Json;
+          bio_views: NonNullable<Json>;
           birth_year: number | null;
           created_at: string;
           died_year: number | null;
-          fun_fact_views: Json;
-          hook_views: Json;
+          fun_fact_views: NonNullable<Json>;
+          hook_views: NonNullable<Json>;
           id: string;
           is_collection: boolean;
-          lede_views: Json;
+          lede_views: NonNullable<Json>;
           name: string;
           portrait_credit: string | null;
           portrait_licence: string | null;
@@ -2808,7 +2808,7 @@ export type Database = {
           portrait_source_url: string | null;
           pronoun: string | null;
           slug: string;
-          source_links: Json;
+          source_links: NonNullable<Json>;
           staff_edited_fields: string[];
           updated_at: string;
           wikidata_id: string | null;
@@ -2816,38 +2816,38 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           best_story_id?: string | null;
-          bio_views?: Json;
+          bio_views?: NonNullable<Json>;
           birth_year?: number | null;
           created_at?: string;
           died_year?: number | null;
-          fun_fact_views?: Json;
-          hook_views?: Json;
+          fun_fact_views?: NonNullable<Json>;
+          hook_views?: NonNullable<Json>;
           id?: string;
           is_collection?: boolean;
-          lede_views?: Json;
+          lede_views?: NonNullable<Json>;
           name: string;
           portrait_credit?: string | null;
           portrait_licence?: string | null;
           portrait_path?: string | null;
           portrait_source_url?: string | null;
           pronoun?: string | null;
-          slug?: string;
-          source_links?: Json;
+          slug: string;
+          source_links?: NonNullable<Json>;
           staff_edited_fields?: string[];
           updated_at?: string;
           wikidata_id?: string | null;
         };
         Update: {
           best_story_id?: string | null;
-          bio_views?: Json;
+          bio_views?: NonNullable<Json>;
           birth_year?: number | null;
           created_at?: string;
           died_year?: number | null;
-          fun_fact_views?: Json;
-          hook_views?: Json;
+          fun_fact_views?: NonNullable<Json>;
+          hook_views?: NonNullable<Json>;
           id?: string;
           is_collection?: boolean;
-          lede_views?: Json;
+          lede_views?: NonNullable<Json>;
           name?: string;
           portrait_credit?: string | null;
           portrait_licence?: string | null;
@@ -2855,7 +2855,7 @@ export type Database = {
           portrait_source_url?: string | null;
           pronoun?: string | null;
           slug?: string;
-          source_links?: Json;
+          source_links?: NonNullable<Json>;
           staff_edited_fields?: string[];
           updated_at?: string;
           wikidata_id?: string | null;
