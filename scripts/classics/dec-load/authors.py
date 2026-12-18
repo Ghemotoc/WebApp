@@ -39,7 +39,13 @@ RENAME = {"Apollodorus": "Pseudo-Apollodorus"}  # the Bibliotheca's author is no
 
 TRADITIONS = {"Christian scripture": 100, "Jewish scripture": -400, "Islamic scripture": 632,
               "Hindu scripture": -500, "Buddhist scripture": -100, "Sikh scripture": 1708,
-              "Zoroastrian scripture": 600, "Taoist scripture": -300, "Confucian scripture": -200}
+              "Zoroastrian scripture": 600, "Taoist scripture": -300, "Confucian scripture": -200,
+              # Sacred texts list (Robert, 18 Dec 2026): the author of a sacred text is its tradition.
+              "Jain scripture": -300, "Shinto scripture": 720, "Bahá'í scripture": 1892,
+              "Latter Day Saint scripture": 1844, "Ayyavazhi scripture": 1851, "Ancient Egyptian religion": -1500,
+              "Hermetic writings": 300, "Norse tradition": 1270, "Maya tradition": 1550, "Orphic tradition": 200,
+              "Mandaean scripture": 700, "Mesopotamian tradition": -1200,
+              "Urantia Foundation": 1955}  # an anonymous 1955 book: free in the EU from 2026
 LANGUAGE_NAMES = {"pl": "Polish", "ro": "Romanian", "uk": "Ukrainian", "en": "English", "ca": "Catalan",
                   "hr": "Croatian", "sv": "Swedish", "da": "Danish", "be": "Belarusian", "de": "German",
                   "no": "Norwegian", "nb": "Norwegian", "cs": "Czech", "it": "Italian", "pt": "Portuguese",

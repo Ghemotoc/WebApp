@@ -36,3 +36,20 @@ scripts/classics/dec-load/layout.py runs on every book as it is packed, and was 
 
 ### Pali Canon (18 Dec)
 works-decpali (scripts/classics/dec-load/pali.py) holds the whole Pali Canon from SuttaCentral's bilara-data (CC0): 37 Pali books (the four Nikāyas, every Khuddaka book, the Vinaya and the seven Abhidhamma books) and 20 English books (Bhikkhu Sujato, Bhikkhu Brahmali, John Kelly; CC0, loaded as public-domain translations). One chapter per SuttaCentral text, in its order. Every book's words are rebuilt from the e-text segments and must match exactly or the build stops. The Jātaka verses (83 of 547) and the Milindapañha (118 of 248) are only partly translated so far, so their English books say "(Parts)". Ink covers.
+
+### Scripture books freed and added (18 Dec)
+works-decscriptured holds 25 books:
+- Seven books that were waiting are now proven word for word against their sources in full, with an alignment of the whole text:
+  - the Arabic Quran (only the 114 sura headings differ, as chapter titles);
+  - the Hebrew and Leeser Torahs (identical to Genesis to Deuteronomy of their corpora);
+  - the Polish Quran (Buczacki, translator's footnotes left out);
+  - the Russian Quran (Sablukov). Wikisource's typo-fix tooltips are dropped. Sura 109 exists on Wikisource only in the 1894 old-spelling copy, so it comes from there;
+  - the 1911 Korean Bible (5 broken template marks removed);
+  - the Burmese Common Language Bible.
+- 18 public-domain Bibles from eBible's own licence table were missing from the list. They were checked word for word against the corpus:
+  - Douay-Rheims 1899, ASV 1901, Young's Literal, Reina-Valera 1909, Twentieth Century NT;
+  - Kralická 1613, Chinese Union (traditional), Siyin, Thaiphum and Matu Chin, Danish 1931/1907, Luther 1912, Louis Segond 1910;
+  - Textus Receptus, Delitzsch Hebrew, Vulgata Clementina, Pohnpeian, Russian Synodal.
+- Ink covers.
+
+Russian Wikisource's typo-fix template keeps the misprint in a tooltip. The converter now drops it (`.errortiptext`). works-decrufix reloads the 5 Russian books that carried it.
