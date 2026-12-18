@@ -19,8 +19,9 @@ create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
          set_config('request.jwt.claims', '{"sub": "' || persona_id || '", "role": "authenticated"}', true);
 $$;
+-- Back to the test's own role (not anon), so the checks below can read picture_checks directly.
 create function pg_temp.sign_out() returns void language sql as $$
-  select set_config('request.jwt.claims', '', true), set_config('role', 'anon', true);
+  select set_config('request.jwt.claims', '', true), set_config('role', 'none', true);
 $$;
 grant execute on all functions in schema pg_temp to anon, authenticated;
 
@@ -51,8 +52,10 @@ select is((select provider from public.picture_checks where id = (select id from
   'none', 'and no checking service is named');
 select is((select avatar_picture_id from public.profiles where id = '00000000-0000-4000-8000-000000000001'),
   (select id from named where label = 'avatar'), 'a profile picture becomes the profile''s straight away');
+set local role anon;
 select ok(public.picture_is_visible('avatars', '55555555-5555-4555-8555-555555555555.png'),
   'and a visitor can see it');
+reset role;
 
 /* ---------- 3. Sponsor creatives keep their staff review ---------- */
 
