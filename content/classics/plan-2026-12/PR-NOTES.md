@@ -135,5 +135,14 @@ The Vishnu Purana is complete too but held: many chapters carry scanning mistake
 Every downloaded page was searched for a non-commercial notice, in seven languages.
 - The Sanskrit Mahanirvana Tantra (Muktabodha, CC BY-NC 4.0) is dropped until there is a clean copy.
 - Dostoevsky's "Петербургская летопись" had such a notice on its Wikisource page. The library that wrote it, ilibrary.ru, now states the work is in the public domain and free for anyone to use, so the text comes from there. It is word for word the same.
-- Seven Danish, French, German and Spanish downloads are Google scans whose cover page asks for non-commercial use. None of them is packed, and no packed book contains that page.
+- Seven Danish, French, German and Spanish downloads are Google scans whose cover page asks for non-commercial use. None of them is packed now, and no packed book contains that page. Two had been packed until 19 Dec: De l'amour (since rebuilt from a clean copy) and Le Livre des médiums (taken out).
 - "Advance Australia Fair" now has the current official words first (2021 wording) and McCormick's 1879 original second. Robert, 16 Dec, 19:40 UTC: "I still want all national anthems on the platform. If anybody complains and wants to take it down, they can come to me, but we only put the ones that are fully official". The government's own page refuses automated reads, so the words come from Wikipedia. decanthems loads once more after the main batches.
+
+### Raw scans and layout (19 Dec 2026)
+
+- Twelve French and Spanish books in decgallica were raw machine-read scans, never proofread. The word check compares a book with its own source, so it could not see the misreadings. None had loaded.
+  - Five are rebuilt from proofread copies: La Lozana andaluza, Les Caves du Vatican, Les Compagnons de Jéhu, La verdad sospechosa and De l'amour. Editors' essays, notes and contents pages are left out.
+  - Seven are out of the pack until they are proofread (see dropped-on-load.csv): Mariana Pineda, Dogme et rituel de la haute magie, Farces et moralités, Le Livre des médiums, Le Maître de forges, Les Rois thaumaturges and Voyage en Icarie.
+- The 57 Pali books were rebuilt with the edition's own verse lines and paragraphs (pali.py). The words are the same.
+- 104 Bibles and Bible books had raw verse codes ("001:002") and hard line breaks. They now have a heading for each chapter, a line for each verse and story chapters named after the Bible's books (verses.py, relayout.py). Every word was compared before and after. Left out: the e-text's credit line, the World English Bible translators' footnotes in braces, the note numbers in the Spanish gospels (their notes were not in the book) and two notes in the Swedish Bible. Verses an edition doesn't print, such as Acts 8:37, have no number.
+- Five King James editions from different e-texts stay as separate books. They differ only in small details.

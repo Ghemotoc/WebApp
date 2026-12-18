@@ -17,7 +17,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from order import groups_in_order  # noqa: E402
 
-USER_AGENT = "GhemotocBot/0.1 (hello@ghemotoc.tech)"
+USER_AGENT = "classics-text-checker/1.0"
 MIRRORS = ["https://ftp.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg",
            "https://mirror.csclub.uwaterloo.ca/gutenberg", "https://gutenberg.nabasny.com"]
 TURN = [0]

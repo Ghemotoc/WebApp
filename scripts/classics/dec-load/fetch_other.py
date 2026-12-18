@@ -17,7 +17,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-USER_AGENT = "GhemotocBot/0.1 (hello@ghemotoc.tech)"
+USER_AGENT = "classics-text-checker/1.0"
 
 
 def get(url, wait=2):

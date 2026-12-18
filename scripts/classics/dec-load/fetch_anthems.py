@@ -16,7 +16,7 @@ import time
 import urllib.parse
 import urllib.request
 
-USER_AGENT = "GhemotocBot/0.1 (hello@ghemotoc.tech)"
+USER_AGENT = "classics-text-checker/1.0"
 # Not a country, region, town or institution, or a banned regime (README, 16 Dec 2026).
 LEAVE_OUT = re.compile(r"(?i)aerica|asgardia|esperant|outremeuse|sealand|seborga|hutt river|molossia|ladonia|"
                        r"liberland|horst.wessel|islamic emirate|taliban|kosovo")

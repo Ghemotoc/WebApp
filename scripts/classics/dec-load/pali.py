@@ -1,7 +1,7 @@
 """The Pali Canon from SuttaCentral's bilara-data (CC0): the Pali root text (Mahāsaṅgīti edition) and
 the English translations by Bhikkhu Sujato, Bhikkhu Brahmali and Kelly (Robert, 18 Dec 2026: the whole
 canon, since it is fully in English). One book per collection, one chapter per text file in
-SuttaCentral's own order, one paragraph per section of segments. Every segment is the e-text word for
+SuttaCentral's own order, with the paragraphs, headings and verse lines of its layout files. Every segment is the e-text word for
 word; check() rebuilds each book's words from the segments and compares.
 
 Usage: pali.py <bilara-data folder> <out works .jsonl.gz> <out tags .jsonl>
@@ -94,50 +94,84 @@ def text_id(path):
     return os.path.basename(path).split("_")[0]
 
 
-def chapter(segments):
-    """(title, body) from one file's segments: the 0.x segments are the title lines, a segment whose
-    number ends in .0 is a section heading, and the others make paragraphs by their section number."""
-    title_lines, paras, current, key = [], [], [], None
-    for seg, text in segments.items():
-        text = text.strip()
-        if not text:
-            continue
+BLOCK = re.compile(r"</?(?:p|h\d|li|ul|ol|dl|dt|dd|blockquote|article|section|header|footer|div|table|tr|td|hr)\b", re.I)
+
+
+def layout_files(base):
+    """text id -> SuttaCentral's layout file (html/pli/ms), which marks each verse line, paragraph and heading."""
+    return {text_id(p): p for p in glob.glob(os.path.join(base, "html", "pli", "ms", "**", "*.json"), recursive=True)}
+
+
+def chapter(segments, layout):
+    """(title, body, title lines) from one file's segments. The opening 0.x segments are the title
+    lines. After them the layout decides: a block tag starts a new paragraph, a verse-line or <br>
+    starts a new line inside it, a heading tag makes a heading, and anything else runs on."""
+    title_lines, paras, current, gap, heading, section = [], [], "", "para", False, None
+    for seg in list(layout) + [s for s in segments if s not in layout]:
+        text = (segments.get(seg) or "").strip()
+        before, _, after = layout.get(seg, "{}").partition("{}")
         ref = seg.split(":", 1)[1] if ":" in seg else seg
-        parts = ref.split(".")
-        if parts[0] == "0" and not paras and not current:
+        if not layout:  # the two codes of rules have no layout file: go by the segment numbers
+            parts = ref.split(".")
+            if parts[-1] == "0" or parts[0] == "0":
+                before, after = "<h2>", "</h2>"
+            elif parts[:-1] != section:
+                before = "<p>"
+            section = parts[:-1]
+        if BLOCK.search(before):
+            gap = "para"
+        elif gap != "para" and re.search(r"verse-line|<br", before):
+            gap = "line"
+        if re.search(r"<h\d", before):
+            heading = True
+        if text and ref.split(".")[0] == "0" and not paras and not current:
             title_lines.append(text)  # the file's opening title lines name the chapter
-            continue
-        if parts[-1] == "0" or parts[0] == "0":  # a heading: a section, or a verse's story in the Dhammapada
-            if current:
-                paras.append(" ".join(current)); current = []
-            paras.append(f"**{text}**")
-            key = None
-            continue
-        section = ".".join(parts[:-1]) or parts[0]
-        if section != key and current:
-            paras.append(" ".join(current)); current = []
-        key = section
-        current.append(text)
+        elif text:
+            text = text.replace("*", "\\*")
+            if gap == "para" or not current:
+                if current:
+                    paras.append(current)
+                current = f"**{text}**" if heading else text
+            else:
+                current += ("  \n" if gap == "line" else " ") + text
+            gap = "run"
+        if re.search(r"</h\d", after):
+            heading = False
+        if BLOCK.search(after):
+            gap = "para"
+        elif gap != "para" and "<br" in after:
+            gap = "line"
     if current:
-        paras.append(" ".join(current))
-    title = title_lines[-1] if title_lines else ""
-    return title, "\n\n".join(p.replace("*", "\\*") if not p.startswith("**") else p for p in paras), len(title_lines)
+        paras.append(current)
+    return (title_lines[-1] if title_lines else ""), "\n\n".join(paras), len(title_lines)
+
+
+def split_long(title, body, limit=95000):
+    """A chapter over the loader's limit, cut between paragraphs into "(part n)" chapters."""
+    if len(body) <= limit:
+        return [{"title": title, "body": body}]
+    parts = [""]
+    for para in body.split("\n\n"):
+        if parts[-1] and len(parts[-1]) + 2 + len(para) > limit:
+            parts.append("")
+        parts[-1] += ("\n\n" if parts[-1] else "") + para
+    return [{"title": f"{title} (part {n})", "body": part} for n, part in enumerate(parts, 1)]
 
 
 def words(text):
     return re.findall(r"\w+", text.lower())
 
 
-def book(paths, read):
+def book(paths, read, layouts):
     chapters, source_words = [], []
     for path in paths:
         segments = read(path)
         if not segments:
             continue
-        title, body, skipped = chapter(segments)
+        title, body, skipped = chapter(segments, read(layouts[text_id(path)]) if text_id(path) in layouts else {})
         if not body:
             continue
-        chapters.append({"title": title or text_id(path), "body": body})
+        chapters += split_long(title or text_id(path), body)
         kept = [v for v in segments.values() if v.strip()][skipped:]
         source_words += words(" ".join(kept))
     return chapters, source_words
@@ -146,10 +180,11 @@ def book(paths, read):
 def main(base, out_path, tags_path):
     load = lambda p: json.load(open(p, encoding="utf-8"))
     root = os.path.join(base, "root", "pli", "ms")
+    layouts = layout_files(base)
     works, tags, report = [], [], []
     for prefix, slug, pali_title, english_title, blurb in PALI:
         root_files = files(root, prefix)
-        chapters, src = book(root_files, load)
+        chapters, src = book(root_files, load, layouts)
         got = words(" ".join(c["body"] for c in chapters))
         assert got == src, f"{slug}: Pali words differ from the e-text"
         works.append({"id": f"pi-dec-{slug}", "title": pali_title, "author": "Buddhist scripture (Pali Canon)",
@@ -166,7 +201,7 @@ def main(base, out_path, tags_path):
             matched = [by_id[text_id(p)] for p in root_files if text_id(p) in by_id]
             if not matched:
                 continue
-            chapters, src = book(matched, load)
+            chapters, src = book(matched, load, layouts)
             got = words(" ".join(c["body"] for c in chapters))
             assert got == src, f"{slug}/{who}: English words differ from the e-text"
             whole = len(matched) == len(root_files)
