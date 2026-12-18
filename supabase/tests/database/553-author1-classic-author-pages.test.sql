@@ -124,10 +124,10 @@ select pg_temp.visitor();
 select is(public.classic_author_page('ion-creanga-testul'), '{"moved_to": "ion-creanga-testul-nou"}'::jsonb,
   'an old address answers with the author''s address today');
 select ok(exists (select 1 from public.classic_author_old_slugs where slug = 'ion-creanga-testul'),
-  'a visitor can read the old addresses');
+  'allowed: classic_author_old_slugs_select_everyone (a visitor can read the old addresses)');
 select throws_ok($$ insert into public.classic_author_old_slugs (slug, author_id)
     values ('made-up', (select twin_id from saved)) $$,
-  '42501', null, 'a visitor can''t add an old address');
+  '42501', null, 'denied: classic_author_old_slugs_select_everyone (a visitor can''t add an old address)');
 select pg_temp.as_owner();
 
 -- COUNTRY-1: hidden in the reader's country, the only work is gone, and so is the page.
