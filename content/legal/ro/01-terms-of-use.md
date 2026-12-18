@@ -329,7 +329,12 @@ Muncim ca ghemotoc să fie sigur, privat și funcțional și să respectăm ace�
 
 Răspundem pentru răul previzibil pe care îl provocăm încălcând acești termeni sau legea. Nimic din acești termeni nu ne limitează răspunderea pentru deces sau vătămare corporală, pentru răul făcut intenționat sau din neglijență gravă și nici vreun drept pe care îl ai ca consumator și pe care legea nu ne lasă să-l limităm. Nu răspundem pentru ce publică alți oameni, dar acționăm la raportări cum explică acești termeni.
 
-Documente istorice în bibliotecă. Unii clasici din bibliotecă sunt documente istorice ale căror opinii le respingem, de exemplu scrieri politice extremiste de extremă dreaptă sau de extremă stângă. Îi găzduim doar ca oamenii să poată studia și înțelege istoria, iar faptul că găzduim unul nu înseamnă că suntem de acord cu el sau că îl recomandăm. Fiecare e clasificat Adulți, stă în spatele unei note pe care o confirmi înainte de a citi și e ascuns în țările unde legea îl interzice. Deschiderea unuia e alegerea ta. Tu răspunzi pentru ce faci cu ce citești și, în măsura în care legea permite, nu răspundem pentru opiniile, alegerile sau faptele nimănui care îl citește. Asta nu limitează nicio răspundere din paragraful de mai sus pe care legea nu ne lasă să o limităm.
+Documente istorice în bibliotecă. Unii clasici din bibliotecă sunt documente istorice care exprimă opinii pe care le respingem, de exemplu scrieri politice extremiste de extremă dreaptă sau de extremă stângă. Îi găzduim doar ca oamenii să poată studia și înțelege istoria. Faptul că îi găzduim nu înseamnă că suntem de acord cu ei sau că îi recomandăm.
+
+- Clasificarea Adulți: aceste opere sunt clasificate Adulți.
+- Confirmare obligatorie: trebuie să confirmi o notă înainte să le citești.
+- Limite legale: sunt ascunse în țările unde legea le interzice.
+- Răspunderea ta: citirea lor e alegerea ta și tu răspunzi pentru ce faci cu ce citești. În măsura în care legea permite, nu răspundem pentru opiniile, alegerile sau faptele niciunui cititor. Asta nu limitează nicio răspundere din paragraful de mai sus pe care legea nu ne lasă să o limităm.
 
 ## 17. Reclamații, legea și instanțele
 

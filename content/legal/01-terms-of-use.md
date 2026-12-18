@@ -331,7 +331,12 @@ We work to keep ghemotoc safe, private and running and to follow these terms. We
 
 We’re responsible for foreseeable harm we cause by breaking these terms or the law. Nothing in these terms limits our responsibility for death or personal injury, for harm caused on purpose or through gross negligence, or any right you have as a consumer that the law doesn’t let us limit. We aren’t responsible for what other people post, but we act on reports as these terms explain.
 
-Historical documents in the library. Some classics in the library are historical documents whose views we reject, such as extremist political writing from the far right or the far left. We host them only so people can study and understand history, and hosting one doesn’t mean we agree with it or recommend it. Each is rated Adult, sits behind a note you confirm before reading and is hidden in countries where the law bans it. Opening one is your own choice. You’re responsible for what you do with what you read, and, as far as the law allows, we aren’t responsible for the views, choices or actions of anyone who reads it. This doesn’t limit any responsibility in the paragraph above that the law doesn’t let us limit.
+Historical documents in the library. Some classics in the library are historical documents that express views we reject, such as extremist political writing from the far right or far left. We host them only so people can study and understand history. Hosting them doesn’t mean we agree with or recommend them.
+
+- Adult rating: these works are rated Adult.
+- Confirmation required: you must confirm a notice before reading them.
+- Legal limits: they are hidden in countries where the law bans them.
+- Your responsibility: reading them is your choice, and you’re responsible for what you do with what you read. As far as the law allows, we aren’t responsible for any reader’s views, choices or actions. This doesn’t limit any responsibility in the paragraph above that the law doesn’t let us limit.
 
 ## 17. Complaints, the law and courts
 
