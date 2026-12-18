@@ -70,3 +70,11 @@ Each was read through (editors' prefaces, notes and commentary cut) and checked 
 - stubs or the wrong work on the page (Mishnah, Zohar, Upanishads index, Griffith's Samaveda, Budge's Book of the Dead booklet);
 - incomplete hadith collections (Tirmidhi, Nasa'i, Ibn Majah);
 - small word-check differences in three Sanskrit texts.
+
+### Chinese language tags (18 Dec)
+FONTS-SCRIPTS (PR 932) picks the Traditional Chinese face for lzh and zh-TW and Simplified for plain zh. Most of the December Chinese books are in traditional characters, so they are retagged:
+- **lzh (Literary Chinese), 3,175 books:** first published by 1911 and not in simplified characters.
+- **zh-TW, 127 books:** later books in traditional characters, plus the Chinese Union Version Bible.
+- **zh kept, 80 books:** in simplified characters, or too short to tell.
+
+The database refuses zh-Hant (its language-code rule allows only a region in capitals), so zh-TW stands in for it. The loader keeps an already loaded story's settings, so the books loaded before this change keep "zh" on staging until a loader change or a staff update moves them.
