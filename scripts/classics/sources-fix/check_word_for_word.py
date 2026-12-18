@@ -57,7 +57,7 @@ def source_text(path):
     blocks = soup.select(".mw-parser-output") or [soup.select_one("#mw-content-text")]
     best = max(blocks, key=lambda block: len(block.get_text()))
     for junk in best.select(".ws-noexport, .wst-header, #headertemplate, style, sup.reference, "
-                            ".mw-references-wrap, .ws-pagenum, .pagenum"):
+                            ".mw-references-wrap, .ws-pagenum, .pagenum, .errortiptext"):
         junk.decompose()
     return best.get_text(" ")
 

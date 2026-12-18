@@ -24580,3 +24580,67 @@
 {"id": "ro-dec-zig-zag", "author": "Ion Luca Caragiale", "title": "Zig-zag!...", "genres": ["humorous_fiction", "satire"], "tags": ["city life", "humour", "20th century"]}
 {"id": "ro-dec-zile-traite", "author": "Nicolae Gane", "title": "Zile trăite", "genres": ["memoir", "history"], "tags": ["history", "politics", "20th century"]}
 {"id": "ro-dec-zopira", "author": "Cincinat Pavelescu", "title": "Zopira", "genres": ["narrative_poetry"], "tags": ["love", "the sea", "20th century"]}
+{"id": "pi-dec-digha-nikaya", "author": "Buddhist scripture (Pali Canon)", "title": "Dīgha Nikāya", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-digha-nikaya-sujato", "author": "Buddhist scripture (Pali Canon)", "title": "Long Discourses (Dīgha Nikāya)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-majjhima-nikaya", "author": "Buddhist scripture (Pali Canon)", "title": "Majjhima Nikāya", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-majjhima-nikaya-sujato", "author": "Buddhist scripture (Pali Canon)", "title": "Middle Discourses (Majjhima Nikāya)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-samyutta-nikaya", "author": "Buddhist scripture (Pali Canon)", "title": "Saṁyutta Nikāya", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-samyutta-nikaya-sujato", "author": "Buddhist scripture (Pali Canon)", "title": "Linked Discourses (Saṁyutta Nikāya)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-anguttara-nikaya", "author": "Buddhist scripture (Pali Canon)", "title": "Aṅguttara Nikāya", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-anguttara-nikaya-sujato", "author": "Buddhist scripture (Pali Canon)", "title": "Numbered Discourses (Aṅguttara Nikāya)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-khuddakapatha", "author": "Buddhist scripture (Pali Canon)", "title": "Khuddakapāṭha", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-khuddakapatha-sujato", "author": "Buddhist scripture (Pali Canon)", "title": "The Short Passages (Khuddakapāṭha)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-dhammapada", "author": "Buddhist scripture (Pali Canon)", "title": "Dhammapada", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-dhammapada-sujato", "author": "Buddhist scripture (Pali Canon)", "title": "The Dhammapada (Dhammapada)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-udana", "author": "Buddhist scripture (Pali Canon)", "title": "Udāna", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-udana-sujato", "author": "Buddhist scripture (Pali Canon)", "title": "Heartfelt Sayings (Udāna)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-itivuttaka", "author": "Buddhist scripture (Pali Canon)", "title": "Itivuttaka", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-itivuttaka-sujato", "author": "Buddhist scripture (Pali Canon)", "title": "So It Was Said (Itivuttaka)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-sutta-nipata", "author": "Buddhist scripture (Pali Canon)", "title": "Suttanipāta", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-sutta-nipata-sujato", "author": "Buddhist scripture (Pali Canon)", "title": "The Anthology of Discourses (Suttanipāta)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-vimanavatthu", "author": "Buddhist scripture (Pali Canon)", "title": "Vimānavatthu", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-petavatthu", "author": "Buddhist scripture (Pali Canon)", "title": "Petavatthu", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-theragatha", "author": "Buddhist scripture (Pali Canon)", "title": "Theragāthā", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-theragatha-sujato", "author": "Buddhist scripture (Pali Canon)", "title": "Verses of the Senior Monks (Theragāthā)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-therigatha", "author": "Buddhist scripture (Pali Canon)", "title": "Therīgāthā", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-therigatha-sujato", "author": "Buddhist scripture (Pali Canon)", "title": "Verses of the Senior Nuns (Therīgāthā)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-thera-apadana", "author": "Buddhist scripture (Pali Canon)", "title": "Thera-apadāna", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-theri-apadana", "author": "Buddhist scripture (Pali Canon)", "title": "Therī-apadāna", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-buddhavamsa", "author": "Buddhist scripture (Pali Canon)", "title": "Buddhavaṁsa", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-cariyapitaka", "author": "Buddhist scripture (Pali Canon)", "title": "Cariyāpiṭaka", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-cariyapitaka-sujato", "author": "Buddhist scripture (Pali Canon)", "title": "The Basket of Conduct (Cariyāpiṭaka)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-jataka", "author": "Buddhist scripture (Pali Canon)", "title": "Jātaka", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-jataka-sujato", "author": "Buddhist scripture (Pali Canon)", "title": "Jātaka Verses (Jātaka) (Parts)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-mahaniddesa", "author": "Buddhist scripture (Pali Canon)", "title": "Mahāniddesa", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-culaniddesa", "author": "Buddhist scripture (Pali Canon)", "title": "Cūḷaniddesa", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-patisambhidamagga", "author": "Buddhist scripture (Pali Canon)", "title": "Paṭisambhidāmagga", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-milindapanha", "author": "Buddhist scripture (Pali Canon)", "title": "Milindapañha", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-milindapanha-kelly", "author": "Buddhist scripture (Pali Canon)", "title": "The Questions of King Milinda (Milindapañha) (Parts)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-nettippakarana", "author": "Buddhist scripture (Pali Canon)", "title": "Nettippakaraṇa", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-petakopadesa", "author": "Buddhist scripture (Pali Canon)", "title": "Peṭakopadesa", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-bhikkhu-patimokkha", "author": "Buddhist scripture (Pali Canon)", "title": "Bhikkhupātimokkha", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-bhikkhu-patimokkha-brahmali", "author": "Buddhist scripture (Pali Canon)", "title": "The Monks' Code (Bhikkhupātimokkha)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-bhikkhuni-patimokkha", "author": "Buddhist scripture (Pali Canon)", "title": "Bhikkhunīpātimokkha", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-bhikkhuni-patimokkha-brahmali", "author": "Buddhist scripture (Pali Canon)", "title": "The Nuns' Code (Bhikkhunīpātimokkha)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-bhikkhu-vibhanga", "author": "Buddhist scripture (Pali Canon)", "title": "Bhikkhuvibhaṅga", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-bhikkhu-vibhanga-brahmali", "author": "Buddhist scripture (Pali Canon)", "title": "The Monks' Rules and Their Analysis (Bhikkhuvibhaṅga)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-bhikkhuni-vibhanga", "author": "Buddhist scripture (Pali Canon)", "title": "Bhikkhunīvibhaṅga", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-bhikkhuni-vibhanga-brahmali", "author": "Buddhist scripture (Pali Canon)", "title": "The Nuns' Rules and Their Analysis (Bhikkhunīvibhaṅga)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-khandhaka", "author": "Buddhist scripture (Pali Canon)", "title": "Khandhaka", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-khandhaka-brahmali", "author": "Buddhist scripture (Pali Canon)", "title": "The Chapters on Legal Topics (Khandhaka)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-parivara", "author": "Buddhist scripture (Pali Canon)", "title": "Parivāra", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "en-dec-parivara-brahmali", "author": "Buddhist scripture (Pali Canon)", "title": "The Compendium (Parivāra)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-dhammasangani", "author": "Buddhist scripture (Pali Canon)", "title": "Dhammasaṅgaṇī", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-vibhanga", "author": "Buddhist scripture (Pali Canon)", "title": "Vibhaṅga", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-dhatukatha", "author": "Buddhist scripture (Pali Canon)", "title": "Dhātukathā", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-puggalapannatti", "author": "Buddhist scripture (Pali Canon)", "title": "Puggalapaññatti", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-kathavatthu", "author": "Buddhist scripture (Pali Canon)", "title": "Kathāvatthu", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-yamaka", "author": "Buddhist scripture (Pali Canon)", "title": "Yamaka", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "pi-dec-patthana", "author": "Buddhist scripture (Pali Canon)", "title": "Paṭṭhāna", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "ancient world"]}
+{"id": "ar-dec-al-quran-al-karim", "author": "Islamic scripture", "title": "القرآن الكريم", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "middle ages"]}
+{"id": "en-dec-the-law-of-god-leeser-torah", "author": "Jewish scripture", "title": "The Law of God (Leeser Torah)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "history", "ancient world"]}
+{"id": "he-dec-torah-the-five-books-of-moses", "author": "Jewish scripture", "title": "תורה (Torah, the Five Books of Moses)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "history", "ancient world"]}
+{"id": "ko-dec-1911", "author": "Christian scripture", "title": "성경전서 (1911)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "history", "ancient world"]}
+{"id": "mya-dec-common-language-bible-bible", "author": "Christian scripture", "title": "Common Language Bible (Bible)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "history", "ancient world"]}
+{"id": "pl-dec-koran-buczacki", "author": "Islamic scripture", "title": "Koran (Buczacki)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "middle ages"]}
+{"id": "ru-dec-9b462618c0", "author": "Islamic scripture", "title": "Коран (Саблуков)", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "middle ages"]}

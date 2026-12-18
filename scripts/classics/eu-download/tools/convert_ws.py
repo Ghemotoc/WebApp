@@ -15,7 +15,10 @@ DROP_SELECTORS = ["#interProject", ".interProject", ".ws-noexport", ".wst-header
     "link", "sup.reference", ".reference", "ol.references", ".mw-references-wrap", "#textquality",
     ".noprint", ".mw-editsection", "#ws-data", ".ws-pagenum", ".pagenum", ".PageNumber", ".numeropagina", "figure", "img", ".mw-empty-elt",
     ".thumb", ".gallery", ".navbox", ".metadata", ".licenseContainer", ".licence", ".mw-heading .mw-editsection",
-    "script", ".catlinks", "#toc", ".toc", ".ws-summary", ".prp-pages-output > .pagetext-link", ".mw-cite-backlink"]
+    "script", ".catlinks", "#toc", ".toc", ".ws-summary", ".prp-pages-output > .pagetext-link", ".mw-cite-backlink",
+    # Russian Wikisource's typo-fix template keeps the misprint in a tooltip ("Исправлена опечатка: …"):
+    # the corrected word is the text (18 Dec 2026).
+    ".errortiptext"]
 NOTE_HEADINGS = re.compile(r"^(note|note de subsol|referințe|referinte|bibliografie|notes|references|footnotes|"
                            r"fodnoter|noter|anmärkningar|noter och kommentarer|kilder|källor|vezi și|примечания|комментарии|сноски|"
                            r"przypisy|uwagi|altri progetti|voci correlate|autres projets|articles connexes|andere projekte|otros proyectos|outros projetos|andere projecten|anmerkungen|fußnoten|fussnoten|einzelnachweise|notas|nota|noten|voetnoten|"

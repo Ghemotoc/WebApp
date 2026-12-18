@@ -33,3 +33,6 @@ scripts/classics/dec-load/layout.py runs on every book as it is packed, and was 
 - Denmark's two official anthems are now one book; God Save the King carries the United Kingdom's flag (it had Antigua's); "Preamble" (Micronesia's constitution) is not an anthem and is held out.
 - 2,193 books are hidden in more than 60 countries (most of the science fiction, public domain in the United States only). The database allows at most 60 (COUNTRY-1), so they sit in works-decwidea and works-decwideb and wait for that limit to be raised; nothing else changes for them.
 - The extremist works' own pack (works-histdoc) holds 20 books; Spitalul, Coranul, Talmudul… is held out because its author's footnotes did not come through.
+
+### Pali Canon (18 Dec)
+works-decpali (scripts/classics/dec-load/pali.py) holds the whole Pali Canon from SuttaCentral's bilara-data (CC0): 37 Pali books (the four Nikāyas, every Khuddaka book, the Vinaya and the seven Abhidhamma books) and 20 English books (Bhikkhu Sujato, Bhikkhu Brahmali, John Kelly; CC0, loaded as public-domain translations). One chapter per SuttaCentral text, in its order. Every book's words are rebuilt from the e-text segments and must match exactly or the build stops. The Jātaka verses (83 of 547) and the Milindapañha (118 of 248) are only partly translated so far, so their English books say "(Parts)". Ink covers.
