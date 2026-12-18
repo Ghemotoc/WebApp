@@ -1,0 +1,36 @@
+/*
+ * Draws the screen for a pushed route (APPS-ANDROID-2; agreed with APPS Apple, 17 Dec 2026).
+ * Who calls it: the Android frame (one NavHost destination per route key) and the iPhone bridge
+ * (one hosted view controller per pushed route).
+ * What it calls next: each area's screen, as the area builders add them. Until then a route
+ * draws an empty page; opening and going back already work on both phones.
+ */
+package tech.ghemotoc.ui.navigation
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+
+/**
+ * Draws one pushed screen.
+ *
+ * @param route which screen.
+ * @param modifier size and padding from the frame.
+ */
+@Composable
+fun RouteScreen(route: AppRoute, modifier: Modifier = Modifier) {
+    // Each branch is the entry point an area builder replaces with its screen.
+    when (route) {
+        is AppRoute.Story -> EmptyRouteScreen(modifier)
+        is AppRoute.Chapter -> EmptyRouteScreen(modifier)
+        is AppRoute.Writer -> EmptyRouteScreen(modifier)
+        AppRoute.Settings -> EmptyRouteScreen(modifier)
+    }
+}
+
+/** A blank screen that takes the space it is given, until an area builder adds the real one. */
+@Composable
+private fun EmptyRouteScreen(modifier: Modifier) {
+    Box(modifier = modifier.fillMaxSize())
+}

@@ -22,7 +22,7 @@ import { expect, test } from './support/test';
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
-import { forwardedHomeAddressPattern } from './support/homeAddress';
+import { waitForHomeInItsLanguage } from './support/homeAddress';
 import { makeTestClient, useSessionInBrowser } from './support/personas';
 import { createTestAccount } from './support/testAccounts';
 
@@ -181,10 +181,10 @@ test.describe('onboarding (S1-E2-06)', () => {
     browser,
   }) => {
     const page = await openAs(browser, accounts.adult, '/');
-    // "/" forwards to the member's Home at their place ("/ro/ro"). Wait for that first: a click
-    // on the notice while the forward is still pending is overtaken by it, and the page stays on
-    // Home instead of opening /setup.
-    await expect(page).toHaveURL(forwardedHomeAddressPattern);
+    // "/" moves a member whose interface isn't English to their language's Home ("/ro"); an
+    // English one stays (LANG-1). Wait for that first: a click made while the move is pending is
+    // overtaken by it (24 Nov 2026).
+    await waitForHomeInItsLanguage(page);
 
     // The notice is on every page until setup is finished.
     await expect(

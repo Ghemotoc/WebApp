@@ -1,0 +1,105 @@
+/*
+ * Tests for the Android frame's routing rules (APPS-ANDROID-1).
+ * Run with `./gradlew :androidApp:testDebugUnitTest`; CI runs it in apps.yml.
+ */
+package tech.ghemotoc.android.frame
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.TopLevelDestination
+
+class TabRoutesTest {
+    @Test
+    fun aTabsFirstScreenBelongsToThatTab() {
+        TopLevelDestination.entries.forEach { destination ->
+            assertEquals(destination, tabForScreen(destination.rootRoute))
+        }
+    }
+
+    @Test
+    fun aDeeperScreenBelongsToTheTabNamedBeforeTheSlash() {
+        assertEquals(TopLevelDestination.Library, tabForScreen("library/shelf"))
+    }
+
+    @Test
+    fun searchBelongsToNoTabAndHidesTheBottomBar() {
+        assertNull(tabForScreen(SEARCH_ROUTE))
+        assertFalse(showsBottomBar(SEARCH_ROUTE))
+    }
+
+    @Test
+    fun theBottomBarShowsOnEveryTabScreen() {
+        TopLevelDestination.entries.forEach { destination ->
+            assertTrue(showsBottomBar(destination.rootRoute))
+        }
+    }
+
+    @Test
+    fun noScreenYetMeansNoTabAndNoBar() {
+        assertNull(tabForScreen(null))
+        assertFalse(showsBottomBar(null))
+    }
+
+    @Test
+    fun tappingTheOpenTabGoesBackToItsFirstScreen() {
+        assertEquals(TabTap.BackToTabRoot, tabTapFor(TopLevelDestination.Write, TopLevelDestination.Write))
+    }
+
+    @Test
+    fun tappingAnotherTabSwitchesTabs() {
+        assertEquals(TabTap.SwitchTab, tabTapFor(TopLevelDestination.Profile, TopLevelDestination.Home))
+        assertEquals(TabTap.SwitchTab, tabTapFor(TopLevelDestination.Home, null))
+    }
+
+    @Test
+    fun theAppOpensOnHome() {
+        assertEquals(TopLevelDestination.Home, TopLevelDestination.start)
+    }
+}
+
+/** Each tab's name comes from the generated resource named after its locale key. */
+class TabLabelResourceTest {
+    @Test
+    fun everyTabsNameResourceMatchesItsLocaleKey() {
+        TopLevelDestination.entries.forEach { destination ->
+            // The generated name is the key with ":" and "." turned into "__" (APPS-2b).
+            val expectedName = destination.labelKey.replace(":", "__").replace(".", "__")
+            assertEquals(expectedName, tabLabelResource(destination).key)
+        }
+    }
+}
+
+/** Shared screens pushed with AppNavigator (APPS-ANDROID-2). */
+class PushedScreenTest {
+    private val sampleRoutes = listOf(
+        AppRoute.Story(storyId = "8f0c2b1e-1111-4a2b-9c3d-000000000001"),
+        AppRoute.Chapter(storyId = "8f0c2b1e-1111-4a2b-9c3d-000000000001", chapterId = "c-2"),
+        AppRoute.Writer(handle = "inkwolf"),
+        AppRoute.Settings,
+    )
+
+    @Test
+    fun everyRouteComesBackFromItsKey() {
+        sampleRoutes.forEach { route -> assertEquals(route, AppRoute.fromKey(route.key)) }
+    }
+
+    @Test
+    fun anUnknownOrIncompleteKeyGivesNoRoute() {
+        assertNull(AppRoute.fromKey("poem/1"))
+        assertNull(AppRoute.fromKey("chapter/only-one-part"))
+        assertNull(AppRoute.fromKey("story/"))
+        assertNull(AppRoute.fromKey(""))
+    }
+
+    @Test
+    fun aPushedScreenBelongsToItsTabAndKeepsTheBar() {
+        val screenRoute = pushedScreenRoute(TopLevelDestination.Library, AppRoute.Writer(handle = "inkwolf"))
+        assertEquals("library/screen/writer%2Finkwolf", screenRoute)
+        assertEquals(TopLevelDestination.Library, tabForScreen(screenRoute))
+        assertTrue(showsBottomBar(TopLevelDestination.Library.pushedScreenPattern))
+    }
+}

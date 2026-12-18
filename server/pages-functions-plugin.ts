@@ -339,7 +339,7 @@ const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
  *   /discover, /forums and /contact (SEO-FIX-2, SEO-FIX-5), /discover/c/<slug>, /discover/t/<tag>, /discover/g/<genre>
  *   and /legal/<document> (SEO-FIX-5), /sign-up and /join/<code> (NEWLOOK-13b), /sign-in and
  *   /staff/sign-in (LINKCARDS-V88), / and /help/<address>, and for the
- *   home and help pages with a country and language in front ("/se/sv/help/<address>", LOCALISE-1)
+ *   home and help pages with a language in front ("/ro/help/<address>", LANG-1)
  */
 function isPreviewAddress(url: string | undefined): boolean {
   const pathname = (url ?? '').split('?')[0] ?? '';

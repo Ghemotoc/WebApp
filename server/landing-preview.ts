@@ -12,12 +12,10 @@
  * in the page's theme colour. Staff's search title and description (S1-E11-38) win over the hero's words,
  * and a canonical link names the page's one address. A live page is indexable unless staff hid it
  * from search engines; an unknown, archived or not yet live address gets noindex. If the database can't be reached, the page goes out unchanged.
- * SEO-FIX-1 (Search Console, 4 Dec 2026: Google picked "/c/apps" over "/ro/ro/c/apps" as the same
- * page): an address with a country and language uses that language's words ("/ro/en/c/…" the
- * English hero, any language but Romanian the English one, as the page itself does), sets
- * <html lang> and names itself as canonical; the older "/c/<name>" names the page for visitors from
- * anywhere ("/ro/en/c/<name>", the x-default place of the website pages) as canonical, so search
- * engines list one address per language. The hero's title and introduction also go into the first
+ * LANG-1 (Robert, 17 Dec 2026): the address names only its language. "/c/<name>" is the English
+ * page and "/ro/c/<name>" the Romanian one (any other language shows the English hero, as the page
+ * itself does); each sets <html lang> and names itself as canonical, so search engines list one
+ * address per language. The hero's title and introduction also go into the first
  * HTML as real text (as GROWTH-1 does for the home and help pages), so a crawler that never runs
  * JavaScript doesn't see an empty page.
  * Who calls it: functions/c/[[path]].ts on Cloudflare Pages, and server/pages-functions-plugin.ts
@@ -85,8 +83,8 @@ const landingSlugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /**
  * Reads a landing page's name from a path.
  *
- * @param pathname - the request's path, for example "/ro/ro/c/concursul-de-toamna" (with the
- *   country and language, LOCALISE-1) or the older "/c/concursul-de-toamna"
+ * @param pathname - the request's path, for example "/c/concursul-de-toamna" (English) or
+ *   "/ro/c/concursul-de-toamna" (the language in front, LANG-1)
  * @returns the name, or null for any other path
  */
 export function parseLandingAddress(pathname: string): string | null {
@@ -148,9 +146,8 @@ export function landingPreviewFrom(
 }
 
 /**
- * Which of a landing page's two languages an address reads: Romanian at a Romanian address,
- * English at any other address with a place (the page has no Swedish words, and shows English),
- * and the canonical place's language at an older address without one.
+ * Which of a landing page's two languages an address reads: Romanian at a Romanian address and
+ * English at any other (a plain address is English, LANG-1; the page has no Swedish words).
  *
  * @param pathname - the request's path
  * @returns "ro" or "en"
@@ -161,9 +158,8 @@ export function landingLanguageOf(pathname: string): LandingLanguage {
 }
 
 /**
- * The address search engines should list for a landing page: the address itself when it has a
- * country and language, and the x-default place's ("/ro/en/c/<name>") for the older "/c/<name>",
- * which the app forwards on to the visitor's own place (SEO-FIX-1).
+ * The address search engines should list for a landing page: the address itself, which names
+ * its language ("/ro/c/<name>") or is English at the plain address ("/c/<name>", LANG-1).
  *
  * @param url - the request's address
  * @returns the canonical address, without any query (no tracking codes, S1-E4-05)

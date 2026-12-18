@@ -44,8 +44,9 @@ export function guidePathOfMovedHelpPage(helpKey: string): string | null {
  *   when the address isn't a moved help page
  */
 export function forwardOfMovedHelpPage(pathname: string): string | null {
-  // Step 1: an optional "/<country>/<language>" (two letters, then two or three), then the page.
-  const match = /^((?:\/[a-z]{2}\/[a-z]{2,3})?)\/help\/([^/]+)\/?$/.exec(pathname);
+  // Step 1: an optional language in front ("/ro", LANG-1) or an older "/<country>/<language>"
+  // (two letters, then two or three), then the page.
+  const match = /^((?:\/[a-z]{2}(?:\/[a-z]{2,3})?)?)\/help\/([^/]+)\/?$/.exec(pathname);
   if (match === null) return null;
   const [, place, helpKey] = match;
   // Step 2: only a moved page forwards; every other help page stays where it is.

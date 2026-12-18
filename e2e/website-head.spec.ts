@@ -11,15 +11,15 @@ import { expect, test } from './support/test';
 test('the home page carries its description, canonical link and share tags for search engines', async ({
   request,
 }) => {
-  const html = await (await request.get('/')).text();
+  const html = await (await request.get('/ro')).text();
   // The seed's search description (HEADLINE-1, canvas Version 57).
   expect(html).toContain(
     '<meta name="description" content="Citește mai mult. Scrie mai mult. Discută cu lumea. Povești gratuite, de la clasici la scriitori noi.">',
   );
-  // LOCALISE-1: the address without a place is read at the visitor's place, and the canonical link
-  // names that place, with one alternate per open language of each open market.
-  expect(html).toMatch(/<link rel="canonical" href="http:\/\/[^"]+\/ro\/ro">/);
-  expect(html).toMatch(/<link rel="alternate" hreflang="en-RO" href="http:\/\/[^"]+\/ro\/en">/);
+  // LANG-1: the Romanian page names itself canonical, with one alternate per listed language and
+  // English at the plain address.
+  expect(html).toMatch(/<link rel="canonical" href="http:\/\/[^"]+\/ro">/);
+  expect(html).toMatch(/<link rel="alternate" hreflang="en" href="http:\/\/[^"]+\/">/);
   // SEO-FIX-4: the seed's search title is the share title and leads the <title>.
   expect(html).toContain(
     '<meta property="og:title" content="Citește și scrie povești, poezii și clasici">',
@@ -32,7 +32,7 @@ test('the home page carries its description, canonical link and share tags for s
 test('a help page carries its own title and first lines, and an unknown one is noindex', async ({
   request,
 }) => {
-  const helpPage = await request.get('/help/getting-started');
+  const helpPage = await request.get('/ro/help/getting-started');
   expect(await helpPage.text()).toContain('<meta property="og:title" content="Primii pași">');
   expect(helpPage.headers()['x-robots-tag']).toBeUndefined();
   const unknown = await request.get('/help/no-such-page');

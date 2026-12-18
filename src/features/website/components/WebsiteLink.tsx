@@ -1,7 +1,7 @@
 /**
- * WebsiteLink: a link that keeps the reader's country and language (bundle LOCALISE-1).
+ * WebsiteLink: a link that keeps the reader's language (LANG-1).
  *
- * On a website page at "/se/sv/…", a link to "/help/reporting" goes to "/se/sv/help/reporting".
+ * On a website page at "/ro/…", a link to "/help/reporting" goes to "/ro/help/reporting".
  * Links to app pages (Discover, Settings, the Legal centre) and links shown on app pages are left
  * as written; an older website address written there forwards to the reader's place.
  * Who uses it: the help centre and help pages, the home page's bands and footer, and CmsMarkdown

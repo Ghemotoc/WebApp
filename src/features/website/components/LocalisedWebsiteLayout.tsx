@@ -1,10 +1,11 @@
 /**
- * LocalisedWebsiteLayout: the frame of every website page with a country and language in its
- * address, "/<country>/<language>/…" (bundle LOCALISE-1; Robert, 11 Nov 2026).
+ * LocalisedWebsiteLayout: the frame of every website page (bundle LOCALISE-1; addresses by
+ * language only since LANG-1, Robert, 17 Dec 2026): English at the plain address ("/help"), any
+ * other language with its code in front ("/ro/help").
  *
  * What it does, in order:
- * 1. Checks the place is real: a market, in one of its languages. Anything else ("/fr/en",
- *    "/se/ro", or an unknown address that only looks like a place) shows the "page not found" page.
+ * 1. Checks the language is real: English, or a language some market offers. Anything else (a
+ *    language no market offers yet) shows the "page not found" page.
  * 2. Keeps the address and the interface in the same language. A signed-out visitor who has not
  *    chosen a language in this browser gets the interface in the address's language for this
  *    visit when that language is open (nothing is saved: a link is not a choice). That happens
@@ -29,8 +30,7 @@ import {
   isKnownPlace,
   pathAtPlace,
   pathWithoutPlace,
-  placeInInterfaceLanguage,
-  placeOfPath,
+  pageLanguageOf,
   type WebsiteMarket,
   type WebsitePlace,
 } from '@/lib/websitePlace';
@@ -70,7 +70,7 @@ function languageStepAt(
   notes: ArrivalNotes,
 ): 'adopt' | 'move' | 'stay' {
   // Step 1: note the arrival at this place, before anything else can return.
-  const placeKey = `${place.country}/${place.language}`;
+  const placeKey = place.language;
   const isArrival = notes.arrivedAt !== placeKey;
   notes.arrivedAt = placeKey;
   if (place.language === visitor.interfaceLanguage) {
@@ -85,7 +85,10 @@ function languageStepAt(
     notes.adoptingAt = placeKey;
     return 'adopt';
   }
-  // Step 3: while that switch is under way the address stays; otherwise it follows the interface.
+  // Step 3: a visitor with no language chosen stays on the address they opened (a language the
+  // menu doesn't offer yet still shows its page, in English where it has no words of its own).
+  if (visitor.hasNoChoice) return 'stay';
+  // Step 4: while that switch is under way the address stays; otherwise it follows the interface.
   return notes.adoptingAt === placeKey ? 'stay' : 'move';
 }
 
@@ -122,8 +125,9 @@ function useSameLanguage(markets: WebsiteMarket[], place: WebsitePlace | null): 
       return;
     }
     // The address follows the interface language when the market offers it.
-    const moved = placeInInterfaceLanguage(markets, { country, language }, interfaceLanguage);
-    if (moved === null) return;
+    // Move only to a language the website offers; otherwise the page stays as addressed.
+    const moved = { country, language: interfaceLanguage };
+    if (!isKnownPlace(markets, moved)) return;
     const page = pathWithoutPlace(location.pathname);
     void navigate(`${pathAtPlace(moved, page)}${location.search}${location.hash}`, {
       replace: true,
@@ -150,10 +154,11 @@ function useSameLanguage(markets: WebsiteMarket[], place: WebsitePlace | null): 
 export function LocalisedWebsiteLayout() {
   const { pathname } = useLocation();
   const { markets, isKnown, readFailed } = useWebsiteMarkets();
-  const place = placeOfPath(pathname);
-  // When the markets can't be read, a place that is shaped like one opens anyway: the page then
-  // shows its last saved copy rather than "not found".
-  const isReal = place !== null && (readFailed || isKnownPlace(markets, place));
+  // LANG-1: the address names only the language (none = English), never a country.
+  const place: WebsitePlace = { country: '', language: pageLanguageOf(pathname) };
+  // When the markets can't be read, the page opens anyway: it then shows its last saved copy
+  // rather than "not found".
+  const isReal = readFailed || isKnownPlace(markets, place);
   useSameLanguage(markets, isKnown && isReal ? place : null);
   if (!isKnown) return null;
   return isReal ? <Outlet /> : <NotFoundPage />;

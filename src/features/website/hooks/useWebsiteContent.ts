@@ -3,9 +3,9 @@
  * S1-E11-10, S1-E11-12 and S1-E5-08).
  *
  * Who calls it: the public home page, the notice strip and Help.
- * Whose content: on a website page the country and language in the address ("/se/sv/help",
- * LOCALISE-1); on any other page (the notice strip on Discover, the rules walkthrough) the
- * visitor's country and the interface language.
+ * Whose content: on a website page the language in the address ("/ro/help"; a plain address is
+ * English, LANG-1); on any other page (the notice strip on Discover, the rules walkthrough) the
+ * interface language. The visitor's country only picks a country's own wording where one exists.
  * What it calls: useWebsitePlace, useVisitorCountry (the country from the connection, S1-E2-10) and the
  * WebsiteContentStore's readLive(), then parses each entry with its zod schema from
  * src/schemas/websiteContent.ts and leaves out anything that doesn't fit (a draft can't reach
@@ -50,8 +50,9 @@ function parseEntries<Content>(entries: unknown, schema: ZodType<Content>): Pars
 }
 
 /**
- * Says whose content to read: the address decides on a website page ("/se/sv/help", LOCALISE-1);
- * the visitor's country and the interface language decide everywhere else.
+ * Says whose content to read: the language comes from the address on a website page ("/ro/help",
+ * English at a plain address, LANG-1) and from the interface everywhere else; the country is
+ * always the visitor's, which only picks a country's own wording where one exists.
  *
  * @returns the country (upper case, or null when unknown), the language and whether both are known
  */
@@ -59,12 +60,9 @@ function useContentVisitor() {
   const { i18n } = useTranslation();
   const place = useWebsitePlace();
   const visitor = useVisitorCountry();
-  if (place !== null) {
-    return { countryCode: place.country.toUpperCase(), language: place.language, isKnown: true };
-  }
   return {
     countryCode: visitor.countryCode,
-    language: i18n.resolvedLanguage ?? 'ro',
+    language: place?.language ?? i18n.resolvedLanguage ?? 'en',
     isKnown: visitor.isKnown,
   };
 }

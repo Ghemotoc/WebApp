@@ -4,7 +4,7 @@
 A writer-first social platform for stories, poems, essays and discussion. Stage 1 only:
 writing, reading, comments, follows, forums with user-created spaces, private
 messages, reporting and moderation, contextual banners, admin site.
-Launch: Romania first (decided 17 Oct 2026); English-speaking countries open later, one by one. The interface opens in Romanian for everyone; English is available in the language menu.
+Launch: Romania first (decided 17 Oct 2026); English-speaking countries open later, one by one. The website is English at its plain addresses and every other language adds its code in front (`/ro/help`); no address carries a country, and the language menu switches (Robert, 17 Dec 2026, LANG-1; replaces "the interface opens in Romanian for everyone" and the `/<country>/<language>/` addresses).
 Users include minors (13+) once the platform goes live. The March 2027 MVP is for invited adults only (decided 17 Oct 2026, 12:44): the Yoti age check, parental consent, data-rights screens and Google staff sign-in come after March, so stories that build them are not in the March order. Keep the database ready for them (birth_year, age_band(), is_staff_session() stubs) so they slot in later. Design rules (covers, doodles, rows) are in the DoD.
 Read @docs/architecture.md and @docs/definition-of-done.md before planning.
 Decisions with dates and sources are in docs/decisions.md. Stories are in docs/stories/.
@@ -24,7 +24,7 @@ Decisions with dates and sources are in docs/decisions.md. Stories are in docs/s
 - Dev: npx supabase start && npm run dev
 - Checks (CI runs them all on every pull request; locally run what your change touches): `npm run checks`, which runs npm run lint && npm run typecheck && npm run types:check && npm test && npx supabase db reset && npx supabase test db && npm run test:e2e && npm run i18n:check && npm run migrations:check. The reset before the database tests makes them independent of what ran before (CTO, 24 Oct 2026).
 - Regenerate database types and the current-schema file after a migration: npm run types:gen && npm run schema:gen (supabase/schema.sql shows what is live; QA-4)
-- Apps (APPS-1): from `apps/kotlin/`, `./gradlew :shared:core:jvmTest :androidApp:assembleDebug`; the iPhone build runs in CI (`.github/workflows/apps.yml`) or in IntelliJ on a Mac with Xcode. After changing a locale file, run `npm run apps:texts` and commit the generated app texts (APPS-2b; CI runs `npm run apps:texts:check`).
+- Apps (APPS-1): from `apps/kotlin/`, `./gradlew :shared:core:jvmTest :androidApp:assembleDebug`; the iPhone build runs in CI (`.github/workflows/apps.yml`) or in IntelliJ on a Mac with Xcode. After changing a locale file, run `npm run apps:texts` and commit the generated app texts (APPS-2b; CI runs `npm run apps:texts:check`); after changing `src/styles/tokens.css`, `src/config/brand.ts`, an icon in `src/components/icons/` or `public/brand/emblem-light.svg`, run `npm run apps:theme` and commit the result (APPS-2c; CI runs `npm run apps:theme:check`).
 - New migration: npm run migration:new -- <story_id>_<slug> (never `npx supabase migration new`: versions run ahead of the calendar, and migrations:check refuses a version older than main's newest; QA-4)
 
 ## Non-negotiable rules

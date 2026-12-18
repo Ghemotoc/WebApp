@@ -85,37 +85,40 @@ async function resetLanguage(persona: PersonaName) {
 test.describe('journey 1: a visitor switches language and theme (S1-E1-01, 03, 04)', () => {
   test.use({ locale: 'en-GB', colorScheme: 'light' });
 
-  test('Romanian and light first; English and night after switching; both kept after a reload', async ({
+  test('English and light first; Romanian and night after switching; both kept after a reload', async ({
     page,
   }) => {
-    // First visit: Romanian whatever the browser language, light tokens on a light device.
+    // First visit: English at the plain address (LANG-1, Robert, 17 Dec 2026), light tokens on
+    // a light device.
     await page.goto('/');
     await waitForAnimations(page);
-    await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(homeHeading.ro);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(homeHeading.en);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     expect(await pageBackground(page)).toBe(paperColour.light);
 
-    // English and Night, both from the footer (its Language menu and Night button, NEWLOOK-2).
-    await page.getByRole('contentinfo').getByRole('button', { name: 'Limbă' }).click();
-    await page.getByRole('contentinfo').getByRole('menuitemradio', { name: 'English' }).click();
+    // Night and Romanian, both from the footer (its Night button and Language menu, NEWLOOK-2).
+    // Picking Romanian moves the address to /ro (LANG-1).
     await page.getByRole('contentinfo').getByRole('button', { name: 'Night', exact: true }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(homeHeading.en);
+    await page.getByRole('contentinfo').getByRole('button', { name: 'Language' }).click();
+    await page.getByRole('contentinfo').getByRole('menuitemradio', { name: 'Română' }).click();
+    await expect(page).toHaveURL(/\/ro$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(homeHeading.ro);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
     expect(await pageBackground(page)).toBe(paperColour.night);
 
     // Both choices are kept in this browser and survive a reload, on every screen of the epic.
     await page.reload();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(homeHeading.en);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(homeHeading.ro);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
     expect(await page.evaluate((key) => localStorage.getItem(key), LANGUAGE_STORAGE_KEY)).toBe(
-      'en',
+      'ro',
     );
     expect(await page.evaluate((key) => localStorage.getItem(key), THEME_STORAGE_KEY)).toBe(
       'night',
     );
     await page.goto('/design');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
   });
 });

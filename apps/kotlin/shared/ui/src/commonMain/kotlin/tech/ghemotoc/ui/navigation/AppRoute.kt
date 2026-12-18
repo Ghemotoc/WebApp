@@ -1,0 +1,73 @@
+/*
+ * The screens a member can open on top of a tab: a story, a chapter, a writer, settings
+ * (APPS-ANDROID-2; agreed with APPS Apple, 17 Dec 2026).
+ * Who calls it: screens, through LocalAppNavigator.current.open(AppRoute...); the Android frame
+ * (PhoneFrame) and the iPhone bridge, which push the route on their own native back stack.
+ * What it calls next: nothing. RouteScreen() draws the screen for a route.
+ *
+ * Adding a screen (area builders): add a data class here with its key, one branch in fromKey()
+ * and one branch in RouteScreen(). Never put a user ID in a route: writers are found by handle
+ * (CLAUDE.md rule 15).
+ */
+package tech.ghemotoc.ui.navigation
+
+/**
+ * One screen that opens on top of a tab.
+ *
+ * @property key a stable text form of the route, saved by the platforms' back stacks so the
+ *   screen comes back after the app is closed in the background. [AppRoute.fromKey] reads it back.
+ */
+sealed interface AppRoute {
+    val key: String
+
+    /** A story's page. @property storyId the story's ID (a uuid). */
+    data class Story(val storyId: String) : AppRoute {
+        override val key: String get() = "$STORY/$storyId"
+    }
+
+    /** One chapter in the reader. @property storyId the story; @property chapterId the chapter. */
+    data class Chapter(val storyId: String, val chapterId: String) : AppRoute {
+        override val key: String get() = "$CHAPTER/$storyId/$chapterId"
+    }
+
+    /** A writer's public profile. @property handle the writer's username, never their user ID. */
+    data class Writer(val handle: String) : AppRoute {
+        override val key: String get() = "$WRITER/$handle"
+    }
+
+    /** The member's settings. */
+    data object Settings : AppRoute {
+        override val key: String get() = SETTINGS
+    }
+
+    companion object {
+        private const val STORY = "story"
+        private const val CHAPTER = "chapter"
+        private const val WRITER = "writer"
+        private const val SETTINGS = "settings"
+
+        /**
+         * Rebuilds a route from its [AppRoute.key].
+         *
+         * @param key a key made by a route's `key`.
+         * @return the route, or null when the key is unknown or incomplete (an old saved state
+         *   from an earlier version of the app, for example). The caller then shows the tab's root.
+         */
+        fun fromKey(key: String): AppRoute? {
+            // Step 1: split "kind/part/part" into its kind and the parts after it.
+            val parts = key.split('/')
+            val kind = parts.first()
+            val values = parts.drop(1)
+
+            // Step 2: each kind needs exactly its own number of non-empty parts.
+            if (values.any { it.isEmpty() }) return null
+            return when {
+                kind == STORY && values.size == 1 -> Story(storyId = values[0])
+                kind == CHAPTER && values.size == 2 -> Chapter(storyId = values[0], chapterId = values[1])
+                kind == WRITER && values.size == 1 -> Writer(handle = values[0])
+                kind == SETTINGS && values.isEmpty() -> Settings
+                else -> null
+            }
+        }
+    }
+}

@@ -5,6 +5,9 @@ kotlin = "2.5.0"
 compose-multiplatform = "1.13.0"
 android-gradle-plugin = "9.1.0"
 androidx-activity = "1.10.1"
+# Material 3 and navigation for Compose Multiplatform (JetBrains builds; on Android they resolve to androidx).
+compose-material3 = "1.13.0"
+jetbrains-navigation = "2.10.0"
 # Android levels: minSdk 26 is Android 8.0; compile and target the newest level.
 android-minSdk = "26"
 android-compileSdk = "37"
@@ -14,7 +17,9 @@ android-targetSdk = "36"
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-material3" }
 compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-multiplatform" }
+navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "jetbrains-navigation" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
 
 [plugins]

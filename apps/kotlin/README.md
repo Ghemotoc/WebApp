@@ -7,9 +7,9 @@ desktop app in phase 3 (Robert, 16 Dec 2026).
 | Folder | What it holds | Owner |
 | --- | --- | --- |
 | `shared/core/` | Plain Kotlin rules every app shares, such as `layoutForWidth()` | APPS Core |
-| `shared/ui/` | The Compose screens, starting from `App()`; the tabs in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`) | area builders |
-| `androidApp/` | The Android frame: `MainActivity` hosts `App()` | APPS Android |
-| `iosApp/` | The iPhone frame: SwiftUI hosts `App()` through the `SharedUi` framework | APPS Apple |
+| `shared/ui/` | The Compose screens, starting from `App()`; the tabs and pushed screens in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`, `AppRoute`, `AppNavigator`, `RouteScreen()`) | area builders |
+| `androidApp/` | The Android frame: `MainActivity` hosts `PhoneFrame` (Material 3 bottom bar, one history per tab, predictive back, edge to edge) | APPS Android |
+| `iosApp/` | The iPhone frame: Apple's own tab bar in SwiftUI (`Shell/RootTabView.swift`) hosts each tab's `TabRoot()` and `SearchRoot()` through the `SharedUi` framework, and `Shell/NavigationHost.swift` gives each tab its own `NavigationStack` for pushed `RouteScreen()`s | APPS Apple |
 
 ## Run it
 
@@ -26,6 +26,7 @@ with APPS-2 and the builders.
 ## Check it from the command line
 
 - `./gradlew :shared:core:jvmTest` runs the shared rules' tests.
+- `./gradlew :androidApp:testDebugUnitTest` runs the Android frame's routing tests.
 - `./gradlew :androidApp:assembleDebug` builds the Android app.
 - CI runs both, plus the iPhone build on a Mac, in `.github/workflows/apps.yml`.
 
@@ -43,6 +44,29 @@ with APPS-2 and the builders.
 
 Staff and website-only locale files never reach the apps, and every locale file must be listed in
 `scripts/contracts/app-texts.ts`. CI (`npm run apps:texts:check`) fails when the generated files drift.
+
+## Theme, brand and icons (APPS-2c)
+
+`npm run apps:theme` writes them from `src/styles/tokens.css`, `src/config/brand.ts`, the
+website's line icons (`NavIcon`, `ActionIcon`) and the emblem (`public/brand/emblem-light.svg`):
+
+- `shared/ui/.../theme/GhemotocColors.kt`: every colour token by day (`GhemotocLightColors`) and at
+  night (`GhemotocNightColors`), named like the CSS token in camel case (`--surface-box` is
+  `surfaceBox`). `GhemotocTheme { }` (hand-written, `GhemotocTheme.kt`) fills Material 3 from them;
+  tokens Material has no role for are `GhemotocTokens.colors.<name>`.
+- `GhemotocRadii` (corners in dp) and `GhemotocIcons` (one ImageVector per website icon, such as
+  `GhemotocIcons.Home`; `Profile` is the person icon). Draw them with `Icon(...)` so they take the
+  content colour.
+- `shared/core/.../GhemotocBrand.kt`: the product name, site and support address.
+- `iosApp/iosApp/Assets.xcassets`: the colour sets `AccentColor`, `ghemotoc.topBar` and `ghemotoc.page` (day and night), and `ghemotoc.<name>.imageset`, the iPhone tab bar's icons (home,
+  library, write, profile, search) as template vectors.
+- `androidApp/src/main/res/`: `drawable/ic_launcher_foreground.xml` (the emblem in the day logo
+  colour, every point inside the adaptive icon's 66 dp safe circle), `drawable/ic_launcher_monochrome.xml`
+  (the same shape for themed icons) and `values[-night]/ghemotoc_launch_colors.xml`
+  (`ghemotoc_launch_background` = `--paper` by day and at night, `ghemotoc_icon_background` = the
+  day `--nav-glass`), from `scripts/contracts/app-launcher.ts`.
+
+CI (`npm run apps:theme:check`) fails when they drift.
 
 ## Rules
 
