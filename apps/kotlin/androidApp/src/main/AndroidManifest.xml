@@ -8,11 +8,14 @@
   lists the app's languages for Android 13's per-app language setting (res/xml/locales_config.xml).
   The icon is the adaptive emblem icon (res/mipmap-anydpi) and Theme.Ghemotoc paints the page
   colour and the opening screen while the app starts (res/values*/themes.xml; APPS-ANDROID-4).
+  allowBackup="false" with dataExtractionRules keeps the app's data out of Google backups and
+  phone-to-phone transfers on every Android version (res/xml/data_extraction_rules.xml).
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
