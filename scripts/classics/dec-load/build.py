@@ -170,7 +170,9 @@ class Builder:
             work["_source"] = [("pg", number) for number in source["ids"]]
         elif source["type"] in ("ia", "gallica", "dbnl", "cervantes"):
             chapters = pg_text.other(self.work_dir, row["id"], source["type"], row["language"])
-            year = row["first_published"]
+            # The year of the edition copied, where the source search recorded it (Gallica, DBNL,
+            # Cervantes Virtual); otherwise the work's first publication.
+            year = source.get("edition_year") or row["first_published"]
             work["source_title"] = f"Source edition: {year}" if year else "Source edition: public domain"
             work["source_url"] = source["url"] if source.get("url", "").startswith("https://") else \
                 f"https://archive.org/details/{source.get('item')}"

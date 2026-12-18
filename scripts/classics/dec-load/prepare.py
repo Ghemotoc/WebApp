@@ -112,8 +112,12 @@ def source_of(row):
     text = row["Source"].strip()
     if row["Kind"] == "anthology" or text.startswith("Anthology edited"):
         return {"type": "anthology"}
+    # Gallica, DBNL and Cervantes Virtual: allowed for the "Only on Gallica DBNL Cervantes" rows
+    # (Robert, decision card 16 Dec 2026, 18:06 UTC; the exception under the README's "Do not use"
+    # table). Each work's page is found by title and saved in resolved.jsonl; the text only is used.
     if row["Group"] == "Only on Gallica DBNL Cervantes" or text in ("Gallica", "DBNL", "Cervantes Virtual"):
-        return {"type": "banned", "why": f"{text}: content/classics/README.md lists it as Do not use (24 Oct 2026)"}
+        site = {"Gallica": "gallica", "DBNL": "dbnl", "Cervantes Virtual": "cervantes"}.get(text, "other")
+        return {"type": "search", "site": site}
     url = re.search(r"https?://\S+", text)
     if url:
         address = url.group().rstrip(".,;")

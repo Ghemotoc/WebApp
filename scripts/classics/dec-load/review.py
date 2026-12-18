@@ -122,6 +122,8 @@ def apply(work_dir, pack):
                     chapter = dict(chapter, body="\n\n".join(paras))
                 if chapter["body"].strip():
                     kept.append(chapter)
+            before = sum(len(c["body"].split()) for c in work["chapters"])
+            work["_cut_words"] = work.get("_cut_words", 0) + before - sum(len(c["body"].split()) for c in kept)
             work["chapters"] = kept
             work["_reviewed"] = verdicts[item["id"]].get("verdict", "ok")
             work["_reviewed_from"] = [a for a in applied if a != "(first pass)"] + [name]

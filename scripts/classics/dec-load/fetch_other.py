@@ -60,7 +60,15 @@ def fetch(row, source, out_dir):
         return
     kind, text, why, ending = source["type"], None, None, ".txt"
     if kind == "ia":
-        text, why = archive_text(source["item"])
+        # Several volumes held as separate items: their texts in order, one volume after another.
+        parts = []
+        for item in source.get("items") or [source["item"]]:
+            part, why = archive_text(item)
+            if part is None:
+                parts = None
+                break
+            parts.append(part)
+        text = "\n\n".join(parts) if parts else None
     elif kind == "bible":
         data = get(source["url"], wait=1)
         text, why = (data.decode("utf-8"), None) if data else (None, "corpus file not found")

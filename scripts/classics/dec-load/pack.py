@@ -42,6 +42,16 @@ EDITED_BY = {
 }
 
 
+
+def cuts_explain(work, check):
+    """The words a cut book leaves out of its source are the reader's cuts (within a margin),
+    not text the extractor lost (within a margin). Books cut before the count was kept are judged as before."""
+    if "_cut_words" not in work or not check:
+        return True
+    # The extractor also leaves out on purpose an editor's introduction, notes and title pages, so a
+    # margin is allowed; a book missing a quarter of its source beyond the reader's cuts waits.
+    return check.get("left_out", 0) - work["_cut_words"] <= 0.25 * check.get("source_words", 0) + 40
+
 def accepted(entry):
     """Read-through flags a person checked and accepted for one book (_verified.json {"accept": [...]})."""
     return entry.get("accept", []) if isinstance(entry, dict) else []
@@ -160,7 +170,7 @@ def main(work_dir, pack):
         # A reader's cuts leave source words out on purpose; a reader also clears heading and wording alarms.
         alarms = [f for f in readthrough.get(work["id"], {}).get("flags", [])
                  if not f.startswith(("editor heading", "catalogue wording"))
-                 and not (verdict == "cut" and "source words left out" in f)
+                 and not (verdict == "cut" and "source words left out" in f and cuts_explain(work, checks.get(work["id"])))
                  and not (verdict == "cut" and re.match(r"[123] words? not in the source", f))
                  and not any((f.startswith(a) or a in f) for a in accepted(verified.get(work["id"])))]
         if alarms:
@@ -204,6 +214,9 @@ def main(work_dir, pack):
             with open(os.path.join(work_dir, "author-fixes.jsonl"), "a", encoding="utf-8") as fixes:
                 fixes.write(json.dumps({"id": work["id"], "author": work["author"], "died": work.get("author_died"),
                                         "fix": check}, ensure_ascii=False) + "\n")
+            if "died" in check and check["died"] is None:
+                # A different person, whose year is not known: the old year was someone else's.
+                out["author_died"] = None
             if isinstance(check.get("died"), int) and -3000 < check["died"] < 2100 and check["died"] != 0:
                 out["author_died"] = check["died"]
             if isinstance(check.get("name"), str) and check["name"].strip():

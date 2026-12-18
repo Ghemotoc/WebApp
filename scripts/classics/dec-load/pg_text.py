@@ -105,7 +105,9 @@ def heading_kind(lines):
         return None
     if SECTION_HEADING.match(first):
         return "section"
-    if ROMAN_HEADING.match(first) and len(lines) <= 2 and (first.isupper() or len(first) <= 6):
+    # "IV" or "IV." alone, or a heading in capitals; "I nod." (a one-line paragraph) is not one.
+    if ROMAN_HEADING.match(first) and len(lines) <= 2 and (
+            first.isupper() or re.fullmatch(r"([IVXLCDM]{1,7}|\d{1,3})\.?", first)):
         return "section"
     if CAPS_HEADINGS[0] and is_caps_line(lines):
         return "section"
@@ -113,7 +115,7 @@ def heading_kind(lines):
 
 
 TRANSCRIBER = re.compile(r"(?i)^\W*transcriber['’]?s['’]? (notes?|annotations)")
-IMPRINT = re.compile(r"(?i)\b(edited by|clarendon press|university press|printer to the university|printed in|"
+IMPRINT = re.compile(r"(?i)\b(edited by|clarendon press|university press|printer to the university|printed in\b|"
                      r"all rights reserved|first published|london:|new york:|oxford:)")
 INDEX_HEAD = re.compile(r"(?i)^\W*(index|general index|index of names|register|índice alfabético)\W*$")
 
@@ -123,24 +125,34 @@ def notes_and_tail(blocks):
     edition, printer's lines) go. A transcriber's note near the end takes the rest with it;
     near the start it runs to the first block that looks like a heading or long prose."""
     total = sum(len(" ".join(b)) for b in blocks) or 1
-    out, done, skipping = [], 0, False
+    out, done, skipping, bracketed = [], 0, False, False
     for lines in blocks:
         text = " ".join(lines).strip()
         size = len(text)
         if (TRANSCRIBER.match(text) or INDEX_HEAD.match(text)) and done > 0.85 * total:
             break
         if TRANSCRIBER.match(text):
-            skipping = True
+            # A note closed in its own block ("[Transcriber's Note: ...]") ends there; an open
+            # one runs on to the first heading or long prose.
+            skipping = not text.rstrip().endswith("]")
+            bracketed = text.lstrip().startswith("[")
             done += size
             continue
         if skipping:
+            if bracketed and text.rstrip().endswith("]"):
+                # The closing block of a bracketed note: the note ends here.
+                skipping = False
+                done += size
+                continue
             if size > 400 or heading_kind(lines):
                 skipping = False
             else:
                 done += size
                 continue
         done += size
-        if size < 300 and IMPRINT.search(text):
+        # Imprint lines sit on the title page or after the end: inside the work, a short paragraph
+        # that says "printed in" or "New York:" is the author's.
+        if size < 300 and IMPRINT.search(text) and not 0.05 * total < done < 0.95 * total:
             continue
         out.append(lines)
     return out
@@ -151,7 +163,8 @@ def clean_blocks(blocks):
     out = []
     for lines in blocks:
         text = " ".join(lines).strip()
-        if PRODUCER.match(text) or re.match(r"(?i)^\[?(illustration|picture|portrait)\b[^\]]*\]?$", text):
+        if PRODUCER.match(text) or (re.match(r"(?i)^\[(illustration|picture|portrait)\b", text)
+                                      or re.match(r"(?i)^illustration\s*([:.\]]|$)", text)):
             continue
         if re.match(r"(?i)^\[(footnote|note)\b", text) and NOT_AUTHORS_NOTE.search(text):
             continue
@@ -189,12 +202,35 @@ def chapters_title_has_subtitle(title):
     return ":" in title
 
 
+
+FRONT_IMPRINT = re.compile(r"(?i)\b(copyright|translated (into english )?by|edited (with|by)|printed (by|for|at)|"
+                     r"publishers?\b|all rights reserved|introduction by|illustrated by|london:|new york:)")
+
+
+def light_front(blocks):
+    """The opening lines of a one-story text that are not the story: within the first ten blocks,
+    an imprint line, a "By ..." byline and a short line in capitals (the title) go."""
+    kept = []
+    for number, lines in enumerate(blocks):
+        text = " ".join(lines).strip()
+        if number < 10 and len(text) < 300 and (
+                FRONT_IMPRINT.search(text) or re.match(r"(?i)^_?by\s+[A-Z]", text) and len(text.split()) <= 8
+                or (text.upper() == text and len(text.split()) <= 12 and re.search(r"[A-Z]", text))):
+            continue
+        kept.append(lines)
+    return kept
+
 def front_matter(blocks):
     """Of the opening before the first chapter, keep only prose paragraphs (an author's preface):
     title pages, imprints, dedications to printers and the contents list go."""
     kept = []
     for lines in blocks:
         text = " ".join(lines)
+        # Once the prose has begun, every block is the author's: a story with no chapter
+        # headings is all "opening", and its short lines (dialogue) must stay.
+        if kept:
+            kept.append(lines)
+            continue
         if len(text) < 200 or re.search(r"(?i)\b(copyright|translated (into english )?by|edited (with|by)|"
                                          r"printed (by|for|at)|publishers?\b|all rights reserved|"
                                          r"introduction by|illustrated by|london:|new york:)", text):
@@ -231,7 +267,9 @@ def one_book(text, title):
     chapters = []
     for number, (heading, body) in enumerate(sections):
         if heading is None:
-            body = front_matter(body)
+            # A text with no headings at all is one story: only its title, byline and imprint
+            # lines go (the reader drops a magazine teaser); every line of the story stays.
+            body = light_front(body) if len(sections) == 1 else front_matter(body)
             heading = "Preface" if chapters or len(sections) > 1 else title
             if not body:
                 continue
