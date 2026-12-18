@@ -152,7 +152,7 @@ begin
       first_published_year, added_by_user_id, details_checked,
       translator_name, translator_died_year, translation_rights)
     values (saved_story_id, (work ->> 'kind')::public.classic_kind,
-      coalesce(work ->> 'original_language', work ->> 'language'),
+      split_part(coalesce(work ->> 'original_language', work ->> 'language'), '-', 1), -- 'zh' for zh-TW
       work ->> 'source_title', work ->> 'source_url', (work ->> 'first_published')::integer, owner_id, true,
       work ->> 'translator_name', (work ->> 'translator_died_year')::integer, work ->> 'translation_rights');
     insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
@@ -168,7 +168,7 @@ begin
       first_published_year, added_by_user_id, details_checked,
       translator_name, translator_died_year, translation_rights)
     values (saved_story_id, (work ->> 'kind')::public.classic_kind,
-      coalesce(work ->> 'original_language', work ->> 'language'),
+      split_part(coalesce(work ->> 'original_language', work ->> 'language'), '-', 1), -- 'zh' for zh-TW
       work ->> 'source_title', work ->> 'source_url', (work ->> 'first_published')::integer, owner_id, true,
       work ->> 'translator_name', (work ->> 'translator_died_year')::integer, work ->> 'translation_rights');
     insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
@@ -276,6 +276,20 @@ begin
       jsonb_build_object('language_code', work ->> 'language')
     from public.stories where stories.id = saved_story_id;
     update public.stories set language_code = work ->> 'language' where stories.id = saved_story_id;
+  end if;
+  -- Step 3i: two December classics loaded with a code no reader can pick ('xx', and 'ron' for
+  -- Romanian) take the pack's own (19 Dec 2026).
+  if length(work ->> 'language') = 2 and exists (select 1 from public.stories where stories.id = saved_story_id
+       and stories.classic_author_id is not null and stories.language_code in ('xx', 'ron')) then
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
+    select owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
+      'Language code corrected from the pack (19 Dec 2026)',
+      jsonb_build_object('language_code', stories.language_code),
+      jsonb_build_object('language_code', work ->> 'language')
+    from public.stories where stories.id = saved_story_id;
+    update public.stories set language_code = work ->> 'language' where stories.id = saved_story_id;
+    update public.classic_works set original_language = work ->> 'language'
+    where classic_works.story_id = saved_story_id and classic_works.original_language in ('xx', 'ron');
   end if;
   -- Step 3d: a work that only needed its details (Step 3c) keeps its text as it is.
   if coalesce((work ->> 'details_only')::boolean, false) then

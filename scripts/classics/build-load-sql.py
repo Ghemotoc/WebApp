@@ -29,6 +29,7 @@ import glob
 import gzip
 import json
 import os
+import re
 import secrets
 import sys
 
@@ -94,12 +95,31 @@ def missing_parts(contents):
     return placed
 
 
+def story_languages():
+    """Every language code a story may have: two letters where there is one, else three (RTL-2)."""
+    table = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../src/lib/world-language-table.ts")
+    with open(table, encoding="utf-8") as lines:
+        return set(re.findall(r"^(?:export const worldLanguageTable = `)?([a-z]{2,3})\t", lines.read(), re.M))
+
+
+STORY_LANGUAGES = story_languages()
+
+
+def check_language(work):
+    """Refuse a code the database refuses, or keeps but no reader can pick ("eng", "en; la")."""
+    # 19 Dec 2026: "zh-TW" stopped a load hours in, and "eng" Bibles would have missed the English list.
+    code = work.get("language")
+    if code and not (code.split("-")[0] in STORY_LANGUAGES and re.fullmatch(r"[a-z]{2,3}(-[A-Z]{2})?", code)):
+        raise ValueError(f"{work.get('id') or work.get('title')}: no story can have the language {code!r}")
+
+
 def pieces(work):
     """Cut one work into payloads that each fit in a part; a chapter is never cut here.
 
     Input: one work dict. Yields: the work's details plus some of its numbered chapters, with
     chapter_total so the loader knows when every chapter has arrived and the work can go live.
     """
+    check_language(work)
     header = {key: value for key, value in work.items() if key not in ("chapters", "id", "contents")}
     header["chapter_total"] = len(work["chapters"])
     # B21, B22: every piece carries the missing parts; the loader adds each only once.

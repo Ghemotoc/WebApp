@@ -7370,7 +7370,6 @@
 {"id": "es-dec-amistad-funesta", "author": "José Martí", "title": "Amistad funesta", "genres": ["literary_fiction", "romance"], "tags": ["love", "jealousy", "social class", "19th century"]}
 {"id": "es-dec-amor", "author": "Manuel Acuña", "title": "Amor", "genres": ["love_poetry"], "tags": ["love", "desire", "19th century"]}
 {"id": "es-dec-amparo", "author": "Manuel Fernández y González", "title": "Amparo", "genres": ["short_stories", "romance"], "tags": ["love", "city life", "19th century"]}
-{"id": "es-dec-anales-del-museo-nacional", "author": "Rudolf Amandus Philippi", "title": "Anales del Museo Nacional", "genres": ["nature_writing", "popular_science"], "tags": ["animals", "science", "nature", "19th century"]}
 {"id": "es-dec-antonio-lussich-selected-works", "author": "Antonio Lussich", "title": "Antonio Lussich: selected works", "genres": ["narrative_poetry", "political_poetry"], "tags": ["politics", "rural life", "humour", "20th century"]}
 {"id": "es-dec-apuntes-relativos-a-la-historia-de-zacatlan", "author": "Ángel Wenceslao Cabrera", "title": "Apuntes relativos a la historia de Zacatlán", "genres": ["history"], "tags": ["history", "colonialism", "20th century"]}
 {"id": "es-dec-aquellos-ojos", "author": "Andrés Héctor Lerena Acevedo", "title": "Aquellos ojos", "genres": ["love_poetry", "lyric_poetry"], "tags": ["love", "beauty", "memory", "20th century"]}
@@ -7416,7 +7415,6 @@
 {"id": "es-dec-delmira-agustini-selected-works", "author": "Delmira Agustini", "title": "Delmira Agustini: selected works", "genres": ["love_poetry", "lyric_poetry"], "tags": ["love", "desire", "dreams", "20th century"]}
 {"id": "es-dec-desde-jupiter", "author": "Francisco Miralles", "title": "Desde Júpiter", "genres": ["science_fiction", "satire"], "tags": ["journey", "dreams", "politics", "19th century"]}
 {"id": "es-dec-desolacion", "author": "Julio Flórez", "title": "Desolación", "genres": ["elegies", "lyric_poetry"], "tags": ["grief", "death", "family", "20th century"]}
-{"id": "es-dec-diccionario-biografico-de-chile", "author": "Pedro Pablo Figueroa", "title": "Diccionario biográfico de Chile", "genres": ["biography", "history"], "tags": ["history", "national identity", "19th century"]}
 {"id": "es-dec-diccionario-geografico-de-la-republica-de-chile-1899", "author": "Francisco Astaburuaga Cienfuegos", "title": "Diccionario geográfico de la República de Chile (1899)", "genres": ["travel_writing", "history"], "tags": ["national identity", "nature", "mountains", "19th century"]}
 {"id": "es-dec-discurso-de-arturo-alessandri-al-regresar-a-la-presidencia", "author": "Arturo Alessandri", "title": "Discurso de Arturo Alessandri al regresar a la presidencia", "genres": ["politics_and_society"], "tags": ["politics", "homeland", "20th century"]}
 {"id": "es-dec-discurso-de-arturo-alessandri-en-la-convencion-liberal", "author": "Arturo Alessandri", "title": "Discurso de Arturo Alessandri en la Convencion Liberal", "genres": ["politics_and_society"], "tags": ["politics", "social class", "ambition", "20th century"]}
@@ -7495,7 +7493,6 @@
 {"id": "es-dec-junto-a-un-sepulcro", "author": "Miguel Ángel Corral", "title": "Junto a un sepulcro", "genres": ["sonnets", "elegies"], "tags": ["death", "grief", "19th century"]}
 {"id": "es-dec-la-abeja", "author": "Enrique Álvarez Henao", "title": "La abeja", "genres": ["sonnets", "nature_poetry"], "tags": ["nature", "animals", "20th century"]}
 {"id": "es-dec-la-alimentacion-de-los-ninos-pobres-en-las-escuelas-publicas", "author": "Eloísa Díaz", "title": "La alimentación de los niños pobres en las Escuelas Públicas", "genres": ["politics_and_society", "health_and_wellbeing"], "tags": ["poverty", "childhood", "education", "20th century"]}
-{"id": "es-dec-la-antigua-ciudad-de-quilmes", "author": "Juan Bautista Ambrosetti", "title": "La antigua ciudad de Quilmes", "genres": ["history"], "tags": ["history", "mountains", "19th century"]}
 {"id": "es-dec-la-calavera", "author": "José Asunción Silva", "title": "La calavera", "genres": ["lyric_poetry", "gothic"], "tags": ["death", "time", "19th century"]}
 {"id": "es-dec-la-campana-feminista-en-la-argentina", "author": "Elvira Rawson", "title": "La Campaña Feminista en la Argentina", "genres": ["politics_and_society"], "tags": ["women's lives", "freedom", "justice", "20th century"]}
 {"id": "es-dec-la-creacion", "author": "Olegario Víctor Andrade", "title": "La Creación", "genres": ["spiritual_poetry", "nature_poetry"], "tags": ["faith", "nature", "19th century"]}
@@ -7529,7 +7526,6 @@
 {"id": "es-dec-leyenda", "author": "Ricardo Güiraldes", "title": "Leyenda", "genres": ["fables", "prose_poetry"], "tags": ["nature", "art and artists", "20th century"]}
 {"id": "es-dec-leyendas-de-los-indios-quichuas", "author": "Filiberto de Oliveira Cézar", "title": "Leyendas de los indios quichuas", "genres": ["folklore", "myth_retellings"], "tags": ["legend", "myth", "folk tradition", "19th century"]}
 {"id": "es-dec-linda-morenita", "author": "Felipe Pinglo Alva", "title": "Linda morenita", "genres": ["love_poetry"], "tags": ["love", "desire", "20th century"]}
-{"id": "es-dec-liniers", "author": "Santiago Estrada", "title": "Liniers", "genres": ["biography", "history"], "tags": ["history", "war", "heroes", "19th century"]}
 {"id": "es-dec-literatura-argentina", "author": "Juan Antonio Argerich Elizalde", "title": "Literatura argentina", "genres": ["literary_criticism"], "tags": ["national identity", "art and artists", "19th century"]}
 {"id": "es-dec-llego-el-invierno", "author": "Felipe Pinglo Alva", "title": "Llegó el invierno", "genres": ["lyric_poetry", "love_poetry"], "tags": ["seasons", "melancholy", "love", "20th century"]}
 {"id": "es-dec-lo-desconocido", "author": "Rafael Pombo", "title": "Lo desconocido", "genres": ["lyric_poetry"], "tags": ["desire", "beauty", "dreams", "20th century"]}
@@ -7539,7 +7535,6 @@
 {"id": "es-dec-los-anos-han-pasado", "author": "Felipe Pinglo Alva", "title": "Los años han pasado", "genres": ["love_poetry"], "tags": ["love", "time", "grief", "20th century"]}
 {"id": "es-dec-los-arqueros-negros", "author": "Numa Pompilio Llona", "title": "Los arqueros negros", "genres": ["sonnets"], "tags": ["war", "beauty", "20th century"]}
 {"id": "es-dec-los-bibliofagos", "author": "Bartolomé Mitre", "title": "Los bibliófagos", "genres": ["literary_essays", "history"], "tags": ["art and artists", "history", "19th century"]}
-{"id": "es-dec-los-caudillos-cuestiones-historicas", "author": "Carlos A. Aldao", "title": "Los caudillos: cuestiones históricas", "genres": ["history", "politics_and_society"], "tags": ["power", "history", "politics", "20th century"]}
 {"id": "es-dec-los-elementos-indios-del-castellano-de-chile", "author": "Rudolf Lenz", "title": "Los elementos indios del castellano de Chile", "genres": ["history"], "tags": ["national identity", "folk tradition", "20th century"]}
 {"id": "es-dec-los-invalidos", "author": "Baldomero Lillo", "title": "Los inválidos", "genres": ["short_stories", "literary_fiction"], "tags": ["animals", "poverty", "injustice", "old age", "20th century"]}
 {"id": "es-dec-los-ninos", "author": "Rafael Barrett", "title": "Los niños", "genres": ["literary_essays", "parenting_and_family"], "tags": ["childhood", "beauty", "20th century"]}
@@ -12991,7 +12986,6 @@
 {"id": "es-dec-benito-perez-galdos-obras-escogidas", "author": "Benito Pérez Galdós", "title": "Benito Pérez Galdós: obras escogidas", "genres": ["short_stories", "literary_fiction", "plays"], "tags": ["social class", "family", "poverty", "20th century"]}
 {"id": "es-dec-biografias-aragonesas-don-ponciano-ponzano", "author": "Mariano de Cavia", "title": "Biografías aragonesas. Don Ponciano Ponzano", "genres": ["biography"], "tags": ["art and artists", "19th century"]}
 {"id": "es-dec-blanca-de-borbon", "author": "Antonio Gil y Zárate", "title": "Blanca de Borbón", "genres": ["narrative_poetry"], "tags": ["history", "women's lives", "legend", "19th century"]}
-{"id": "es-dec-boca-de-fraile", "author": "José Feliú y Codina", "title": "Boca de fraile", "genres": ["plays"], "tags": ["humour", "19th century"]}
 {"id": "es-dec-breve-discurso-sobre-francisco-de-figueroa", "author": "Luis Tribaldos de Toledo", "title": "Breve discurso sobre Francisco de Figueroa", "genres": ["biography", "literary_criticism"], "tags": ["art and artists", "17th century"]}
 {"id": "es-dec-brihuega", "author": "Celso Gomis", "title": "Brihuega", "genres": ["travel_writing"], "tags": ["journey", "rural life", "history", "20th century"]}
 {"id": "es-dec-caminos-de-la-sierra-el-escorial-robledondo-santa-maria-de-l", "author": "Javier Bueno", "title": "Caminos de la sierra. El Escorial-Robledondo-Santa María de la Alameda", "genres": ["travel_writing"], "tags": ["mountains", "journey", "rural life", "20th century"]}
@@ -13167,7 +13161,6 @@
 {"id": "es-dec-gloria-y-amor", "author": "Q2699511", "title": "Gloria y amor", "genres": ["sonnets", "lyric_poetry"], "tags": ["love", "ambition", "melancholy", "19th century"]}
 {"id": "es-dec-glosario-etimologico-de-las-palabras-espanolas-de-origen-ori", "author": "Leopoldo Eguílaz y Yanguas", "title": "Glosario etimológico de las palabras españolas de origen oriental", "genres": ["history"], "tags": ["history", "education", "national identity", "19th century"]}
 {"id": "es-dec-golondrina-de-otono", "author": "Vicente Wenceslao Querol", "title": "Golondrina de otoño", "genres": ["sonnets", "lyric_poetry"], "tags": ["grief", "seasons", "animals", "19th century"]}
-{"id": "es-dec-gramatica-italiana", "author": "Luis Bordás Munt", "title": "Gramática italiana", "genres": ["writing_and_craft"], "tags": ["education", "19th century"]}
 {"id": "es-dec-guarda-mundo-tu-flaca-fortaleza", "author": "Juan Díaz Rengifo", "title": "Guarda mundo tu flaca fortaleza", "genres": ["sonnets", "spiritual_poetry", "experimental_poetry"], "tags": ["faith", "honour", "17th century"]}
 {"id": "es-dec-guia-espiritual", "author": "Miguel de Molinos", "title": "Guía espiritual", "genres": ["religion_and_spirituality", "philosophy"], "tags": ["faith", "mysticism", "17th century"]}
 {"id": "es-dec-guimera-y-su-tragedia-mar-y-cielo", "author": "Luis Alfonso y Casanovas", "title": "Guimerá y su tragedia «Mar y Cielo»", "genres": ["literary_criticism", "plays"], "tags": ["art and artists", "19th century"]}
@@ -13245,7 +13238,6 @@
 {"id": "es-dec-la-perla", "author": "Manuel Reina Montilla", "title": "La Perla", "genres": ["lyric_poetry", "sonnets"], "tags": ["poverty", "beauty", "morality", "20th century"]}
 {"id": "es-dec-la-pintura", "author": "Diego Antonio Rejón de Silva", "title": "La Pintura", "genres": ["arts_and_music"], "tags": ["art and artists", "beauty", "education", "18th century"]}
 {"id": "es-dec-la-reaccion-contra-la-anarquia", "author": "Álvaro Alcalá-Galiano y Osma", "title": "La reacción contra la anarquía", "genres": ["politics_and_society"], "tags": ["politics", "revolution", "power", "20th century"]}
-{"id": "es-dec-la-relijion-demostrada-al-alcance-de-los-ninos", "author": "Jaime Balmes", "title": "La relijion demostrada al alcance de los niños", "genres": ["religion_and_spirituality"], "tags": ["faith", "education", "childhood", "19th century"]}
 {"id": "es-dec-la-revolucion-en-austria-es-una-realidad-porque-es-una-neces", "author": "Eduardo Torralba Beci", "title": "La revolución en Austria es una realidad porque es una necesidad histórica", "genres": ["politics_and_society", "history"], "tags": ["revolution", "war", "national identity", "20th century"]}
 {"id": "es-dec-la-rosa-blanca", "author": "Carolina Coronado", "title": "La rosa blanca", "genres": ["nature_poetry", "sonnets"], "tags": ["nature", "beauty", "seasons", "20th century"]}
 {"id": "es-dec-la-significacion-de-una-tendencia", "author": "Práxedes Zancada", "title": "La significación de una tendencia", "genres": ["politics_and_society", "history"], "tags": ["national identity", "politics", "justice", "20th century"]}
@@ -18403,7 +18395,6 @@
 {"id": "as-dec-banhi", "author": "Benudhar Rajkhowa", "title": "Banhi", "genres": ["lyric_poetry", "arts_and_music"], "tags": ["love", "nature", "melancholy", "20th century"]}
 {"id": "as-dec-bcd0dd55d0", "author": "গণেশচন্দ্ৰ গগৈ", "title": "পাপৰি, স্বপ্নভঙ্গ আৰু গীতিমালা", "genres": ["lyric_poetry", "love_poetry"], "tags": ["love", "homeland", "melancholy", "20th century"]}
 {"id": "as-dec-bd7d82715f", "author": "গুণাভিৰাম বৰুৱা", "title": "আনন্দৰাম ঢেকিয়াল ফুকনৰ জীৱন-চৰিত্ৰ", "genres": ["biography", "history"], "tags": ["history", "education", "national identity", "19th century"]}
-{"id": "as-dec-befafd695d", "author": "হিতেশ্বৰ বৰবৰুৱা", "title": "যুদ্ধক্ষেত্ৰত আহোম ৰমণী", "genres": ["narrative_poetry"], "tags": ["war", "women's lives", "history", "honour", "20th century"]}
 {"id": "as-dec-bezbarua-banshavali-ed-1", "author": "Dinanath Bezbarua", "title": "Bezbarua Banshavali (Ed. 1)", "genres": ["history", "biography"], "tags": ["family", "history", "19th century"]}
 {"id": "as-dec-bilator-chithi", "author": "Jnanadabhiram Barua", "title": "Bilator Chithi", "genres": ["travel_writing", "letters_and_diaries"], "tags": ["journey", "city life", "20th century"]}
 {"id": "as-dec-buddhadev", "author": "Gopinath Bordoloi", "title": "Buddhadev", "genres": ["biography", "religion_and_spirituality"], "tags": ["faith", "morality", "20th century"]}
@@ -19151,7 +19142,6 @@
 {"id": "id-dec-kabesarannja-khong-hoe-tjoe", "author": "Kwee Tek Hoay", "title": "Kabesarannja Khong Hoe Tjoe", "genres": ["philosophy", "religion_and_spirituality"], "tags": ["faith", "morality", "history", "20th century"]}
 {"id": "id-dec-kerikil-tadjam-dan-jang-terampas-dan-jang-putus", "author": "Chairil Anwar", "title": "Kerikil Tadjam Dan Jang Terampas Dan Jang Putus", "genres": ["lyric_poetry"], "tags": ["death", "love", "loneliness", "freedom", "20th century"]}
 {"id": "id-dec-landru", "author": "William Le Queux", "title": "Landru", "genres": ["true_crime", "crime"], "tags": ["crime", "death", "justice", "20th century"]}
-{"id": "id-dec-mahabhiniskramana", "author": "Kwee Tek Hoay", "title": "Mahabhiniskramana", "genres": ["plays", "religious_fiction"], "tags": ["faith", "family", "freedom", "20th century"]}
 {"id": "id-dec-malay-english-vocabulary", "author": "William Shellabear", "title": "Malay-English vocabulary", "genres": ["writing_and_craft"], "tags": ["education", "20th century"]}
 {"id": "id-dec-memutuskan-pertalian", "author": "Tulis Sutan Sati", "title": "Memutuskan Pertalian", "genres": ["literary_fiction"], "tags": ["marriage", "family", "folk tradition", "20th century"]}
 {"id": "id-dec-mengelilingi-doenia-dalam-80-hari", "author": "Jules Verne", "title": "Mengelilingi Doenia Dalam 80 Hari", "genres": ["action_adventure"], "tags": ["adventure", "journey", "20th century"]}
@@ -19341,7 +19331,6 @@
 {"id": "ml-dec-096d71a14f", "author": "ശേഷഗിരിപ്രഭു", "title": "ബാലവ്യാകരണം", "genres": ["writing_and_craft"], "tags": ["education", "20th century"]}
 {"id": "ml-dec-0e616a571d", "author": "കൊടുങ്ങല്ലൂർ കുഞ്ഞിക്കുട്ടൻ തമ്പുരാൻ", "title": "കവിഭാരതം(മണിപ്രവാളം)", "genres": ["humorous_poetry"], "tags": ["humour", "art and artists", "19th century"]}
 {"id": "ml-dec-0f7bfeb694", "author": "സി. വി. രാമൻപിള്ള", "title": "രാമരാജാബഹദൂർ", "genres": ["historical_fiction"], "tags": ["history", "war", "power", "20th century"]}
-{"id": "ml-dec-0fe39700bc", "author": "കേരളവർമ്മ വലിയ കോയിത്തമ്പുരാൻ", "title": "അന്യാപദേശശതകം", "genres": ["epigrams", "lyric_poetry"], "tags": ["morality", "nature", "20th century"]}
 {"id": "ml-dec-1857", "author": "ജെ.ജി. ബ്യൂട്ട്ലർ", "title": "ഇന്ദുമാർഗ്ഗത്തിന്നും റോമമാർഗ്ഗത്തിന്നും തമ്മിലുള്ള സംബന്ധം (1857)", "genres": ["religion_and_spirituality"], "tags": ["faith", "19th century"]}
 {"id": "ml-dec-21f5da599e", "author": "ഉള്ളൂർ എസ്. പരമേശ്വരയ്യർ", "title": "പിങ്ഗള", "genres": ["narrative_poetry", "spiritual_poetry"], "tags": ["faith", "desire", "women's lives", "20th century"]}
 {"id": "ml-dec-24a4d29192", "author": "ചങ്ങമ്പുഴ കൃഷ്ണപിള്ള", "title": "കല്ലോലമാല", "genres": ["lyric_poetry"], "tags": ["love", "melancholy", "nature", "20th century"]}
@@ -19353,7 +19342,6 @@
 {"id": "ml-dec-57e57ff1bd", "author": "ചട്ടമ്പിസ്വാമികൾ", "title": "പ്രാചീനമലയാളം 2", "genres": ["history", "politics_and_society"], "tags": ["social class", "history", "folk tradition", "20th century"]}
 {"id": "ml-dec-597b87e3ed", "author": "ബെഞ്ചമിൻ ബെയ്ലി", "title": "ചെറുപൈതങ്ങൾക്ക ഉപകാരാർത്ഥം ഇംക്ലീശിൽനിന്ന പരിഭാഷപ്പെടുത്തിയ കഥകൾ", "genres": ["childrens_fiction", "short_stories"], "tags": ["childhood", "morality", "education", "19th century"]}
 {"id": "ml-dec-5bf85d067c", "author": "വെൺമണി മഹൻ നമ്പൂതിരിപ്പാട്", "title": "കവിപുഷ്പമാല", "genres": ["lyric_poetry"], "tags": ["friendship", "art and artists", "19th century"]}
-{"id": "ml-dec-5d8d9cd1ba", "author": "ജ്യേഷ്ഠദേവൻ", "title": "യുക്തിഭാഷ", "genres": ["popular_science"], "tags": ["science", "education", "16th century"]}
 {"id": "ml-dec-61d8b998c5", "author": "ഉള്ളൂർ എസ്. പരമേശ്വരയ്യർ", "title": "ശരണോപഹാരം", "genres": ["spiritual_poetry"], "tags": ["faith", "mysticism", "20th century"]}
 {"id": "ml-dec-6fd1d4f76b", "author": "ജർഹാർട്ട് ഹോപ്റ്റ്മാൻ", "title": "ഹനേലെ (ഒരു ജൎമ്മൻ സ്വപ്നകാവ്യം)", "genres": ["plays"], "tags": ["dreams", "death", "poverty", "faith", "20th century"]}
 {"id": "ml-dec-73e668d1ee", "author": "ഹന കാതറീൻ മുള്ളൻസ്", "title": "ഫുൽമോനി എന്നും കോരുണ എന്നും പേരായ രണ്ട സ്ത്രീകളുടെ കഥ", "genres": ["religious_fiction"], "tags": ["faith", "women's lives", "family", "19th century"]}
@@ -19409,15 +19397,10 @@
 {"id": "mr-dec-pandurang-sadashiv-sane-selected-works-637a7c0b", "author": "Pandurang Sadashiv Sane", "title": "Puratatvabhushan kai. Itihasacharya Rajwade yanche Charitra", "genres": ["biography", "history"], "tags": ["history", "education", "20th century"]}
 {"id": "mr-dec-pandurang-sadashiv-sane-selected-works-a57baa3e", "author": "Pandurang Sadashiv Sane", "title": "Islami Sanskruti Khand Pahila Muhammad Paigambar Charitra", "genres": ["biography", "religion_and_spirituality", "history"], "tags": ["faith", "history", "20th century"]}
 {"id": "mr-dec-pandurang-sadashiv-sane-selected-works-f13f7875", "author": "Pandurang Sadashiv Sane", "title": "Na. Gokhale Charitra", "genres": ["biography", "history"], "tags": ["politics", "education", "national identity", "20th century"]}
-{"id": "ms-dec-a-malay-english-dictionary", "author": "Richard James Wilkinson", "title": "A Malay-English dictionary", "genres": ["writing_and_craft"], "tags": ["education", "20th century"]}
 {"id": "ms-dec-asrar-al-arifin", "author": "Hamzah Fansuri", "title": "Asrar al-'Arifin", "genres": ["religion_and_spirituality", "philosophy"], "tags": ["mysticism", "faith", "16th century"]}
-{"id": "ms-dec-hikayat-bayan-budiman", "author": "Jan Laurens Andries Brandes", "title": "Hikayat Bayan Budiman", "genres": ["folklore", "short_stories"], "tags": ["folk tradition", "marriage", "animals", "19th century"]}
-{"id": "ms-dec-inilah-aqidah-bagi-sanusiyah-matan-umm-al-barahin", "author": "Muhammad ibn Yusuf al‐Sanusi", "title": "Inilah Aqidah bagi Sanusiyah Matan Umm al-Barahin", "genres": ["religion_and_spirituality"], "tags": ["faith", "education", "middle ages"]}
 {"id": "ms-dec-inilah-kitab-al-mantiq-isaghuji", "author": "Athīr al-Dīn al-Abharī", "title": "Inilah Kitab al-Mantiq Isaghuji", "genres": ["philosophy"], "tags": ["education", "faith", "middle ages"]}
-{"id": "ms-dec-kisah-pelayaran-abdullah-ke-mekah", "author": "Munsyi Abdullah", "title": "Kisah Pelayaran Abdullah ke Mekah", "genres": ["travel_writing", "memoir"], "tags": ["journey", "faith", "the sea", "19th century"]}
 {"id": "ms-dec-syair-kampung-gelam-terbakar", "author": "Munsyi Abdullah", "title": "Syair Kampung Gelam Terbakar", "genres": ["narrative_poetry", "history"], "tags": ["history", "city life", "19th century"]}
 {"id": "ms-dec-syair-rakis", "author": "Pengiran Indera Makhota", "title": "Syair Rakis", "genres": ["narrative_poetry", "political_poetry"], "tags": ["politics", "power", "homeland", "morality", "19th century"]}
-{"id": "ms-dec-syair-sultan-abdul-muluk-or-1740", "author": "Raja Ali Haji bin Raja Haji Ahmad", "title": "Syair Sultan Abdul Muluk Or. 1740", "genres": ["epic_poetry", "narrative_poetry"], "tags": ["heroes", "marriage", "adventure", "19th century"]}
 {"id": "my-dec-3ab2ab199e", "author": "မဟာဗုဒ္ဓဃောသ၊ ရှင်", "title": "ဝိသုဒ္ဓိမဂ်", "genres": ["religion_and_spirituality", "philosophy"], "tags": ["faith", "mysticism", "morality", "middle ages"]}
 {"id": "or-dec-3aae474cc2", "author": "ବଳରାମ ଦାସ", "title": "ଲକ୍ଷ୍ମୀ ପୁରାଣ", "genres": ["spiritual_poetry", "narrative_poetry"], "tags": ["faith", "social class", "women's lives", "myth", "16th century"]}
 {"id": "or-dec-583f4f2c47", "author": "ଫକୀର ମୋହନ ସେନାପତି", "title": "ଛ ମାଣ ଆଠ ଗୁଣ୍ଠ", "genres": ["literary_fiction", "satire"], "tags": ["injustice", "wealth", "rural life", "19th century"]}
@@ -19567,7 +19550,6 @@
 {"id": "te-dec-akkanna-madannala-charitra", "author": "Vedam Venkataraya Sastry", "title": "Akkanna Madannala Charitra", "genres": ["historical_fiction"], "tags": ["history", "power", "ambition", "20th century"]}
 {"id": "te-dec-amsumathi", "author": "Adivi Bapiraju", "title": "Amsumathi", "genres": ["historical_fiction", "historical_romance"], "tags": ["love", "history", "power", "20th century"]}
 {"id": "te-dec-andhrula-sanghika-charitra", "author": "Suravaram Pratapaareddy", "title": "Andhrula Sanghika Charitra", "genres": ["history", "cultural_criticism"], "tags": ["history", "folk tradition", "social class", "20th century"]}
-{"id": "te-dec-b0b6ba0b42", "author": "కందుకూరి వీరేశలింగం", "title": "అతిబాల్యవివాహము", "genres": ["politics_and_society"], "tags": ["marriage", "childhood", "injustice", "20th century"]}
 {"id": "te-dec-b112fff45a", "author": "తిరుపతి వేంకట కవులు", "title": "శతావధానసారము", "genres": ["lyric_poetry"], "tags": ["art and artists", "20th century"]}
 {"id": "te-dec-b1d67d09ce", "author": "బులుసు సీతారామశాస్త్రి", "title": "సంపూర్ణ నీతిచంద్రిక (ప్రథమ భాగము)", "genres": ["fables"], "tags": ["animals", "friendship", "morality", "20th century"]}
 {"id": "te-dec-b437f1685f", "author": "చిలుకూరి వీరభద్రరావు", "title": "తిమ్మరుసు మంత్రి", "genres": ["biography", "history"], "tags": ["power", "history", "war", "20th century"]}
@@ -21478,7 +21460,6 @@
 {"id": "zh-dec-90cc4dc546", "author": "劉仁軌", "title": "吏兵部選人議", "genres": ["politics_and_society"], "tags": ["power", "justice", "middle ages"]}
 {"id": "zh-dec-90e0de7d4c", "author": "程德全", "title": "寒山子詩集跋", "genres": ["literary_essays"], "tags": ["faith", "art and artists", "20th century"]}
 {"id": "zh-dec-90ebe7b7a1", "author": "侯喜", "title": "唐玄宗明皇帝封泰山玉牒文", "genres": ["religion_and_spirituality", "history"], "tags": ["power", "faith", "middle ages"]}
-{"id": "zh-dec-910ee7aa27", "author": "陳祥道", "title": "禮書", "genres": ["history", "religion_and_spirituality"], "tags": ["history", "folk tradition", "faith", "middle ages"]}
 {"id": "zh-dec-9110fa0c08", "author": "楊光先", "title": "闢邪論", "genres": ["religion_and_spirituality", "politics_and_society"], "tags": ["faith", "colonialism", "politics", "17th century"]}
 {"id": "zh-dec-911477ae1a", "author": "何承天", "title": "宋鼓吹鐃歌", "genres": ["lyric_poetry", "odes"], "tags": ["war", "history", "power", "ancient world"]}
 {"id": "zh-dec-912176ee39", "author": "達奚珣", "title": "宴濟瀆序", "genres": ["literary_essays"], "tags": ["friendship", "nature", "middle ages"]}
@@ -24321,7 +24302,6 @@
 {"id": "ro-dec-omul-de-piatra", "author": "Nicolae Filimon", "title": "Omul de piatră", "genres": ["fairy_tales"], "tags": ["magic", "family", "19th century"]}
 {"id": "ro-dec-omul-enigmatic", "author": "Constantin Stamati-Ciurea", "title": "Omul enigmatic", "genres": ["mystery"], "tags": ["city life", "19th century"]}
 {"id": "ro-dec-omul-mic-si-oamenii-mari", "author": "Liviu Rebreanu", "title": "Omul mic și oamenii mari", "genres": ["satire"], "tags": ["power", "social class", "20th century"]}
-{"id": "ro-dec-opere-filosofice-conta", "author": "Vasile Conta", "title": "Opere filosofice (Conta)", "genres": ["philosophy"], "tags": ["science", "19th century"]}
 {"id": "ro-dec-ora-bunului-ramas", "author": "Gib Mihăescu", "title": "Ora bunului rămas", "genres": ["psychological_fiction"], "tags": ["love", "20th century"]}
 {"id": "ro-dec-orasul-cu-salcami", "author": "Mihail Sebastian", "title": "Orașul cu salcâmi", "genres": ["coming_of_age", "romance"], "tags": ["youth", "love", "20th century"]}
 {"id": "ro-dec-originea-firea-si-destinul-neamului-romanesc", "author": "Nicolae Iorga", "title": "Originea, firea și destinul neamului românesc", "genres": ["history"], "tags": ["national identity", "history", "20th century"]}
