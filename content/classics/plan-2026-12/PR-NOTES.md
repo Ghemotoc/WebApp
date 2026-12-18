@@ -55,19 +55,20 @@ works-decscriptured holds 25 books:
 Russian Wikisource's typo-fix template keeps the misprint in a tooltip. The converter now drops it (`.errortiptext`). works-decrufix reloads the 5 Russian books that carried it.
 
 ### Sacred texts, first batch (18 Dec)
-works-decsacred holds 27 sacred texts from the sacred-texts list:
+works-decsacred holds 28 sacred texts from the sacred-texts list:
 - Griffith's Rigveda, Ganguli's Mahabharata, Paramananda's Upanishads, Chamberlain's Kojiki, the Pearl of Great Price (1851), the Kybalion and Liber AL;
 - Sahih Muslim, the Homeric and Orphic hymns, the Theogony, Snorra Edda and the Tabula Smaragdina;
 - the Lotus, Diamond, Avatamsaka and Lankavatara sutras, the Liezi, the Taishang Ganying Pian, the Great Learning, the Book of Rites and the Zuozhuan;
 - the Kogo Shui, the Ofudesaki and the Donggyeong Daejeon;
 - the Kitáb-i-Aqdas in Bahá'u'lláh's Arabic (1873, public domain), with printed page numbers removed;
-- the Analects (論語), all twenty books once and in order. The Wikisource page holds partial single-book copies and a complete copy that lacks books 10 and 16, so it is built from the complete copy plus those two books' own pages. Zhu Xi's preface and the collation notes are left out.
+- the Analects (論語), all twenty books once and in order. The Wikisource page holds partial single-book copies and a complete copy that lacks books 10 and 16, so it is built from the complete copy plus those two books' own pages. Zhu Xi's preface and the collation notes are left out;
+- the Book of Odes (詩經), 311 titles in order including the six whose words are lost. Prefaces, school readings, word notes and inline variant readings are left out. 鳲鳩 sat in a table the converter skipped and comes from its own Wikisource page.
 
 Each was read through (editors' prefaces, notes and commentary cut) and checked word for word. Scripture has ink covers, and the author is the tradition.
 
-27 more are held back. They will be done one at a time after the load:
+26 more are held back. They will be done one at a time after the load:
 - downloads that missed linked pages (the Sanskrit Vedas, Griffith's Atharva-Veda, Rodkinson's Talmud);
-- editors' notes left inside paragraphs (Shijing, Nihon Shoki, Griffith's Ramayan, the Thorpe Eddas);
+- editors' notes left inside paragraphs (Nihon Shoki, Griffith's Ramayan, the Thorpe Eddas);
 - stubs or the wrong work on the page (Mishnah, Zohar, Upanishads index, Griffith's Samaveda, Budge's Book of the Dead booklet);
 - incomplete hadith collections (Tirmidhi, Nasa'i, Ibn Majah);
 - small word-check differences in three Sanskrit texts.
