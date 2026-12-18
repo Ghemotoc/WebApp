@@ -17,6 +17,7 @@ import gzip
 import hashlib
 import json
 import os
+import signal
 import re
 import sys
 
@@ -26,6 +27,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "eu-download", "tools"))
 from fetch_ws import page_key, address  # noqa: E402
 from authors import AuthorYears, Dropped, ROOT  # noqa: E402
 import pg_text  # noqa: E402
+from pg_text import escape_text  # noqa: E402
 
 CATEGORY_OF_KIND = {"poem": "poetry", "essay": "nonfiction_essays", "play": "plays"}
 # "Formatting adapted" after the Wikisource credit, in the work's language where earlier packs had it.
@@ -144,6 +146,62 @@ class Builder:
         return work
 
     def build(self, row):
+        record = self.anthem_record(row)
+        if record and record.get("force"):
+            # The Wikisource page was a list of versions; the words come from the fetched record.
+            return self.anthem(row, record)
+        try:
+            return self.build_source(row)
+        except Dropped:
+            if record:
+                return self.anthem(row, record)
+            raise
+
+    def anthem_record(self, row):
+        """The words fetched for an anthem (fetch_anthems.py, fetch_national.py), if any."""
+        if row.get("kind_raw") != "anthem":
+            return None
+        path = os.path.join(self.work_dir, "raw", "anthem", row["id"] + ".json")
+        if not os.path.exists(path):
+            return None
+        record = json.load(open(path, encoding="utf-8"))
+        return record if record.get("blocks") and not record.get("reject") else None
+
+    def anthem(self, row, record):
+        # The blocks a reader picked as the original words ("pick"); the first block otherwise.
+        picked = [record["blocks"][i] for i in record.get("pick", [0]) if i < len(record["blocks"])]
+        stanzas = []
+        for block in picked:
+            # Leftover wiki markup (templates, indents, categories, refs) is formatting, not words.
+            block = re.sub(r"(?s)<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", block)
+            for _ in range(3):
+                block = re.sub(r"\{\{(?:lang|lang-[a-z]+|transl|nowrap|small)\|(?:[^{}|]*\|)*([^{}|]*)\}\}", r"\1", block)
+                block = re.sub(r"\{\{[^{}]*\}\}", "", block)
+            block = re.sub(r"(?m)^\s*[:;]+\s*", "", block)
+            block = re.sub(r"^\s*\d=\s*", "", block)
+            block = re.sub(r"(?m)^\s*\[\[[a-z-]+:[^\]]*\]\]\s*$", "", block)
+            block = re.sub(r"(?m)^\s*(?:\{\||\|\}|\|-|!).*$", "", block)
+            for stanza in re.split(r"\n\s*\n", block):
+                lines = [escape_text(line.strip()) for line in stanza.split("\n") if line.strip()]
+                if lines:
+                    stanzas.append("  \n".join(lines))
+        row = dict(row, language=record.get("language_fixed") or row["language"],
+                   title=record.get("title_fixed") or row["title"])
+        author, died, _ = self.years.author_of(row)
+        work = self.base(row, author, died)
+        host = record["host"]
+        site = "Wikisource" if "wikisource" in host else "Wikipedia"
+        work["source_title"] = f"{site}, CC BY-SA 4.0; formatting adapted"
+        work["source_url"] = record["url"]
+        work["_source"] = [("anthem", row["id"])]
+        body = "\n\n".join(stanzas)
+        cjk = sum(1 for ch in body if "\u3040" <= ch <= "\u9fff")
+        if len(body) < (24 if cjk * 2 > len(body) else 80):  # a CJK anthem such as Kimigayo is short
+            raise Dropped(f"only {len(body)} characters of anthem words came out")
+        work["chapters"] = [{"title": row["title"][:120], "body": body}]
+        return [work]
+
+    def build_source(self, row):
         source = self.resolved.get(row["id"]) or row["source"]
         if source["type"] in ("none", "search", "banned"):
             raise Dropped(source.get("why") or f"no source found for \"{row['source_text']}\"")
@@ -168,7 +226,7 @@ class Builder:
             work["source_title"] = f"Source edition: {year}" if year else "Source edition: public domain"
             work["source_url"] = f"https://www.gutenberg.org/ebooks/{source['ids'][0]}"
             work["_source"] = [("pg", number) for number in source["ids"]]
-        elif source["type"] in ("ia", "gallica", "dbnl", "cervantes"):
+        elif source["type"] in ("ia", "gallica", "dbnl", "cervantes", "runeberg"):
             chapters = pg_text.other(self.work_dir, row["id"], source["type"], row["language"])
             # The year of the edition copied, where the source search recorded it (Gallica, DBNL,
             # Cervantes Virtual); otherwise the work's first publication.
@@ -186,7 +244,12 @@ class Builder:
             raise Dropped(f"source type {source['type']} not handled")
         chapters = finish(chapters, row["language"])
         length = sum(len(b) for _, b in chapters)
-        if length < (200 if row["kind"] in ("poem", "") else 800):
+        # The floor counts characters: one Chinese or Japanese character carries about a word, so a whole
+        # jueju is 20 to 28 of them (18 Dec 2026). Short poems elsewhere go to the readers, who judge them.
+        text = "".join(b for _, b in chapters)
+        cjk = len(re.findall(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]", text)) > length / 2
+        floor = 16 if cjk else (80 if row["kind"] in ("poem", "") else 800)
+        if length < floor:
             raise Dropped(f"only {length} characters of text came out")
         work["chapters"] = [{"title": t, "body": b} for t, b in chapters]
         return [work]
@@ -261,7 +324,16 @@ class Builder:
         return works
 
 
+class TookTooLong(Exception):
+    pass
+
+
+def _too_long(signum, frame):
+    raise TookTooLong("build took over 15 minutes")
+
+
 def main(work_dir, list_dir, groups):
+    signal.signal(signal.SIGALRM, _too_long)
     builder = Builder(work_dir, list_dir)
     for group in groups:
         only = set(filter(None, os.environ.get("ONLY", "").split(",")))  # rebuild just these ids
@@ -271,7 +343,14 @@ def main(work_dir, list_dir, groups):
         out_dir = os.path.join(work_dir, "works", rows[0]["pack"])
         os.makedirs(out_dir, exist_ok=True)
         report = {"group": group, "rows": len(rows), "built": [], "dropped": []}
+        resume = os.environ.get("RESUME") == "1"  # keep works already built in this folder
         for row in rows:
+            done = os.path.join(out_dir, row["id"] + ".json")
+            if resume and os.path.exists(done):
+                work = json.load(open(done))
+                report["built"].append([work["id"], len(work["chapters"]), sum(len(c["body"]) for c in work["chapters"])])
+                continue
+            signal.alarm(900)  # one work may not take more than 15 minutes (a runaway pattern on odd markup)
             try:
                 for work in builder.build(row):
                     json.dump(work, open(os.path.join(out_dir, work["id"] + ".json"), "w"), ensure_ascii=False)
@@ -280,6 +359,8 @@ def main(work_dir, list_dir, groups):
                 report["dropped"].append([row["id"], row["title"], row["author"], str(reason)])
             except Exception as error:  # a converter crash on one work is reported, not fatal
                 report["dropped"].append([row["id"], row["title"], row["author"], f"build error: {error!r}"[:300]])
+            finally:
+                signal.alarm(0)
         if only:
             print(report["dropped"]); print(f"{group}: {len(report['built'])} rebuilt"); continue
         json.dump(report, open(os.path.join(out_dir, f"_report_{re.sub(r'[^a-z]+', '-', group.lower())}.json"), "w"),

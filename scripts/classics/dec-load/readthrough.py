@@ -6,6 +6,7 @@ Books with flags wait (pack.py skips them) until they are fixed or dropped.
 
 Usage: python3 readthrough.py <work dir> <pack> [<pack> ...]
 """
+import check as check_mod
 import json
 import os
 import re
@@ -39,9 +40,13 @@ THREE = {"rus": "ru", "ukr": "uk", "bel": "be", "bul": "bg", "srp": "sr", "mkd":
          "jpn": "ja", "kor": "ko", "amh": "am", "khm": "km", "lao": "lo", "sin": "si", "bod": "bo", "mar": "mr",
          "npi": "ne", "guj": "gu", "pan": "pa", "kan": "kn", "mal": "ml"}
 SCRIPTS["cop"] = "COPTIC|GREEK"
+# Assamese is written in the Bengali script, Odia in its own, Malay and Javanese in Latin or Jawi (18 Dec 2026).
+SCRIPTS.update({"as": "BENGALI", "or": "ORIYA", "ms": "LATIN|ARABIC", "jv": "LATIN|JAVANESE|ARABIC"})
 SCRIPTS["ron"] = SCRIPTS["ro"] = "LATIN|CYRILLIC"  # Romanian and Moldovan were printed in Cyrillic too
 SCRIPTS["syc"] = "SYRIAC"
 SCRIPTS["got"] = "GOTHIC"
+SCRIPTS.update({"dz": "TIBETAN", "dv": "THAANA", "ti": "ETHIOPIC", "tg": "CYRILLIC", "mn": "CYRILLIC",
+                "kk": "CYRILLIC", "ky": "CYRILLIC"})
 
 SHORT_KINDS = {"poem", "fairy_tale", "short_story", ""}
 
@@ -62,6 +67,10 @@ def look(work, check):
     flags = []
     body = "\n\n".join(c["body"] for c in work["chapters"])
     words = len(body.split())
+    if (work.get("language") or "") in check_mod.UNSPACED:
+        # No spaces between words: count characters, two to a word (a classical Chinese quatrain
+        # of 20 characters is a whole poem, not "one word").
+        words = len(check_mod.by_character(body.split())) // 2
     title = (work.get("title") or "").strip()
     author = (work.get("author") or "").strip()
     lang = work.get("language") or ""
@@ -83,7 +92,11 @@ def look(work, check):
 
     # Completeness.
     kind = work.get("kind") or ""
-    if words < 40:
+    anthem = any(source[0] == "anthem" for source in work.get("_source", []))
+    unspaced = (work.get("language") or "") in check_mod.UNSPACED
+    # A Tang quatrain is 20 characters, a memorial to the throne a few dozen: complete, not a stub.
+    # Without spaces the floor is the builder's own 16 characters (8 "words").
+    if words < (8 if unspaced else 40) and not anthem:  # an anthem is short by nature; the build already refuses an empty one
         flags.append(f"only {words} words")
     elif words < 400 and kind not in SHORT_KINDS:
         flags.append(f"only {words} words for a {kind}")
@@ -91,7 +104,9 @@ def look(work, check):
         src = check.get("source_words") or 0
         if check.get("added"):
             flags.append(f"{check['added']} words not in the source")
-        if src and check.get("left_out", 0) / src > 0.10:
+        # An anthem's source is a whole page (notes, translations, other versions) from which the
+        # official stanzas were picked, so words left out of it are expected.
+        if src and check.get("left_out", 0) / src > 0.10 and not anthem:
             flags.append(f"{check['left_out']} of {src} source words left out")
     last = body.rstrip()[-200:]
     if re.search(r"(?i)(to be continued|continua|à suivre|fortsetzung folgt|va urma)\W*$", last):

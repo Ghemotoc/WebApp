@@ -121,6 +121,25 @@ class AuthorYears:
 
     def author_of(self, row):
         """(author name, death year, translator fields or None) for one row; raises Dropped."""
+        if row.get("kind_raw") != "anthem":
+            return self._author_of(row)
+        # Anthems (Robert, 16 Dec 2026: anthem words are free knowledge, modern anthems show
+        # everywhere, the real lyricist is the author): a lyricist with no year of death keeps
+        # the name with no year, and no lyricist is the shared "Unknown lyricist" (ANTHEM-NOTES 1).
+        try:
+            return self._author_of(row)
+        except Dropped as reason:
+            name = row["author"].strip()
+            if str(reason).startswith(("no author", "anonymous work")) or name in ("", "Unknown", "Anonymous", "Traditional"):
+                return "Unknown lyricist", None, None
+            match = re.match(r"(.+) died in (\d{4}):", str(reason))
+            if match:
+                return match.group(1), int(match.group(2)), None
+            if str(reason).startswith("no year of death found for "):
+                return str(reason)[len("no year of death found for "):], None, None
+            raise
+
+    def _author_of(self, row):
         author, died, translator = row["author"].strip(), row["author_died"], None
         source = row["source"]
         if source.get("type") == "pg" and source["ids"][0] in self.catalogue:

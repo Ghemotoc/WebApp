@@ -499,13 +499,32 @@ def repair(text, work_id):
     return text.translate(SERBIAN_REPAIR) if work_id.startswith(("srp-", "sr-", "hbs-", "hrv-", "bos-")) else text
 
 
+VPL_CODES = {"EZE": "EZK", "JOH": "JHN", "MAR": "MRK", "SOL": "SNG", "JAM": "JAS", "1JO": "1JN", "2JO": "2JN",
+             "3JO": "3JN", "PHI": "PHP", "JOE": "JOL", "NAH": "NAM"}
+
+
+TORAH_BOOKS = ("GEN", "EXO", "LEV", "NUM", "DEU")
+TORAH_ONLY = {"en-dec-the-law-of-god-leeser-torah", "he-dec-torah-the-five-books-of-moses"}
+
+
 def bible(work_dir, work_id):
     """An eBible corpus file: one chapter per book, verses numbered, in the corpus's order."""
     path = os.path.join(work_dir, "raw", "other", work_id + ".txt")
-    if not os.path.exists(path):
+    vpl = os.path.join(work_dir, "raw", "other", work_id + ".vpl")
+    if os.path.exists(vpl):
+        # eBible's own verse-per-line file ("GEN 1:1 text"), kept in its own versification.
+        references, verses = [], []
+        for line in open(vpl, encoding="utf-8"):
+            found = re.match(r"(\S+) (\d+:\d+) (.*)", line.rstrip("\n"))
+            if found:
+                references.append(VPL_CODES.get(found.group(1), found.group(1)) + " " + found.group(2))
+                verses.append(found.group(3))
+        verses = repair("\n".join(verses), work_id).split("\n")
+    elif not os.path.exists(path):
         raise Dropped("not downloaded")
-    verses = repair(open(path, encoding="utf-8").read(), work_id).split("\n")
-    references = open(os.path.join(work_dir, "vref.txt"), encoding="utf-8").read().split("\n")
+    else:
+        verses = repair(open(path, encoding="utf-8").read(), work_id).split("\n")
+        references = open(os.path.join(work_dir, "vref.txt"), encoding="utf-8").read().split("\n")
     books = collections.OrderedDict()
     for reference, verse in zip(references, verses):
         verse = verse.strip()
@@ -514,6 +533,9 @@ def bible(work_dir, work_id):
         code, _, place = reference.partition(" ")
         chapter, _, number = place.partition(":")
         books.setdefault(code, collections.OrderedDict()).setdefault(chapter, []).append((number, verse))
+    if work_id in TORAH_ONLY:
+        # A Torah row is the first five books of the same corpus, word for word.
+        books = collections.OrderedDict((code, books[code]) for code in TORAH_BOOKS if code in books)
     chapters = []
     for code, book_chapters in books.items():
         parts = []

@@ -44,6 +44,9 @@ import pg_text  # noqa: E402
 WINDOW = 4000
 
 
+CREDIT_LINE = re.compile(r"(?im)^[ \t]*(letra|melodia|m[úu]sica|arranjo|harmoniza[çc][ãa]o|composi[çc][ãa]o|instrumenta[çc][ãa]o)(\s+e\s+m[úu]sica)?\s*(por|de)?\s*[:\-–]?[^\n]{0,90}$")
+
+
 def page_words(work_dir, host, page, language):
     record = json.load(open(os.path.join(work_dir, "raw", "ws", page_key(host, page) + ".json"), encoding="utf-8"))
     found = []
@@ -58,12 +61,25 @@ def page_words(work_dir, host, page, language):
             for box in soup.select(".licenseContainer, table.ambox, table.metadata, .mbox-text"):
                 box.decompose()
             html = str(soup)
+        if language == "pt" and "Letra" in html:
+            # The page header's credits ("Letra por …", "Melodia por …") sit in <i> tags next to
+            # the title: they name the authors, so the source side leaves them out (18 Dec 2026).
+            from bs4 import BeautifulSoup
+            soup = BeautifulSoup(html, "html.parser")
+            for tag in soup.find_all("i"):
+                if CREDIT_LINE.match(tag.get_text(" ").strip()):
+                    tag.decompose()
+            html = str(soup)
         with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as handle:
             handle.write(html)
         try:
             text = source_text(handle.name)
         finally:
             os.unlink(handle.name)
+        if language == "pt":
+            # A hymn page opens with its credits ("Letra por …", "Melodia por …"): they name the
+            # authors and are not part of the hymn, so the source side drops them too (18 Dec 2026).
+            text = CREDIT_LINE.sub("", text)
         if language == "ru":
             import build_eu
             text = build_eu.modern_russian(text)[0]
@@ -81,8 +97,16 @@ def source_words(work_dir, work):
             raw = open(os.path.join(work_dir, "raw", "pg", f"{source[1]}.txt"), encoding="utf-8", errors="replace").read()
             text = pg_text.strip_catalogue(raw)
             found += words(text)
+        elif kind == "anthem":
+            record = json.load(open(os.path.join(work_dir, "raw", "anthem", source[1] + ".json"), encoding="utf-8"))
+            found += words("\n\n".join(record["blocks"]))
         elif kind == "bible":
-            found += words(pg_text.repair(open(os.path.join(work_dir, "raw", "other", source[1] + ".txt"), encoding="utf-8").read(), source[1]))
+            base = os.path.join(work_dir, "raw", "other", source[1])
+            if os.path.exists(base + ".vpl"):
+                lines = [re.sub(r"^\S+ \d+:\d+ ", "", line) for line in open(base + ".vpl", encoding="utf-8")]
+                found += words(pg_text.repair("".join(lines), source[1]))
+            else:
+                found += words(pg_text.repair(open(base + ".txt", encoding="utf-8").read(), source[1]))
         else:
             base = os.path.join(work_dir, "raw", "other", source[1])
             if os.path.exists(base + ".html"):
@@ -90,8 +114,13 @@ def source_words(work_dir, work):
                 text = BeautifulSoup(open(base + ".html", encoding="utf-8").read(), "lxml").get_text(" ")
             else:
                 text = open(base + ".txt", encoding="utf-8", errors="replace").read()
-            # The same page-number and running-head removal as the converter (formatting only).
-            found += words("\n\n".join(pg_text.ocr_text(text)))
+            if kind == "runeberg":
+                # A clean digital text saved locally (runeberg.org, an assembled Wikisource text): no
+                # page numbers or running heads to remove, and a refrain repeated in every chapter stays.
+                found += words(text)
+            else:
+                # The same page-number and running-head removal as the converter (formatting only).
+                found += scan_words("\n\n".join(pg_text.ocr_text(text)))
     return found
 
 
@@ -145,11 +174,59 @@ def compare(pack_words, source):
     return added, sample
 
 
+LETTER = r"[^\W\d_]"
+
+
+def scan_words(text):
+    """Words of a scanned (OCR) text, read the same way on both sides of the check (18 Dec 2026).
+    Two print and scan habits are formatting, not wording: letter-spaced emphasis ("G l e i c h e s"),
+    read as one word, and the digit 1 read for the letter l inside a word ("Selbsterha1tung")."""
+    text = re.sub(rf"(?<={LETTER})1|1(?={LETTER})", "l", text)
+    out, run = [], []
+    tokens = re.split(r"\s+", text)
+    for at, word in enumerate(tokens):
+        bare = re.sub(r"\W", "", word)
+        single = len(bare) == 1 and re.match(rf"{LETTER}", word)
+        # Inside a spaced run: a lone "1" or "11" is the letter l, and two letters can sit together.
+        inside = run and at + 1 < len(tokens) and len(re.sub(r"\W", "", tokens[at + 1])) == 1 and (
+            re.fullmatch(r"1{1,2}", bare) or re.fullmatch(rf"{LETTER}{{2}}", bare))
+        if single or inside or (run and re.fullmatch(r"1{1,2}", bare)):
+            run.append(word.replace("1", "l"))
+            continue
+        if len(run) >= 3:
+            out.append("".join(run))
+        else:
+            out.extend(run)
+        run = []
+        out.append(word)
+    out.append("".join(run) if len(run) >= 3 else " ".join(run))
+    return words(" ".join(out))
+
+
+UNSPACED = {"zh", "ja", "th", "lo", "my", "km", "bo", "dz", "lzh", "wuu", "yue", "zh-classical"}
+UNSPACED_CHAR = re.compile(r"[\u0e00-\u0eff\u0f00-\u0fff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U0002ffff]")
+
+
+def by_character(tokens):
+    out = []
+    for token in tokens:
+        if UNSPACED_CHAR.search(token):
+            out.extend(token)
+        else:
+            out.append(token)
+    return out
+
+
 def check_work(work_dir, work):
     # "### " lines are piece and section titles placed inside a chapter, not the text itself.
     bodies = [re.sub(r"(?m)^### .*$", "", chapter["body"]) for chapter in work["chapters"]]
-    pack_words = words(" ".join(bodies))
+    scanned = any(source[0] in ("ia", "gallica") for source in work.get("_source", []))
+    pack_words = (scan_words if scanned else words)(" ".join(bodies))
     source = source_words(work_dir, work)
+    if work.get("language") in UNSPACED:
+        # Chinese, Japanese, Thai and the like have no spaces: a "word" is a whole clause, and an
+        # inline link or note in the source page splits it. Compare them character by character.
+        pack_words, source = by_character(pack_words), by_character(source)
     added, sample = compare(pack_words, source)
     return {"words": len(pack_words), "source_words": len(source), "added": added,
             "left_out": max(0, len(source) - len(pack_words) + added), "sample": sample}

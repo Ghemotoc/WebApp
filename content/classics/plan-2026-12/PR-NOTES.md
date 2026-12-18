@@ -1,0 +1,28 @@
+
+### Anthems, second pass (18 Dec)
+- Official words recovered for 57 of the 62 anthems that had none (Wikipedia/Wikisource, CC BY-SA). Five have no official words and are dropped: Bosnia and Herzegovina, San Marino, the Mexican bugle call, the 1960–2000 Somali anthem, and the second (Tumbuka) Malawi row.
+- Real lyricists set where the list said "Traditional"; Kimigayo is "Unknown lyricist" with no death year.
+- The read-through no longer flags anthems as too short or for words left out of their source page (the stanzas are picked from a page of notes and translations), and knows Tibetan, Thaana, Ethiopic and Cyrillic for dz, dv, ti, tg, mn, kk, ky.
+- Brazil, Armenia and Italy: the words left out of the Wikisource page were checked by hand (headings, credits, a template error) and accepted in _verified.json.
+- Azerbaijan stays out: the only text found is in Arabic script, not the official Latin text.
+
+### Romanian anthologies and the completeness check (18 Dec)
+- 49 anthologies recovered once the missing death years were found (151 on the list; 141 built). The completeness check made 30 of them wait as "under 2,000 words for an anthology". An anthology of a minor poet holds every poem Wikisource has, so for this group the floor is 500 words; each was read in full by a reader first.
+- The completeness check now asks Wikisource for page sizes 50 at a time before the book-by-book pass (an anthology of a hundred single pages had cost a hundred calls, about two hours for the Arabic pack).
+- The word check compares Chinese, Japanese, Thai, Lao, Burmese, Khmer and Tibetan character by character: with no spaces, a "word" was a whole clause, and any inline link in the source page split it.
+
+### Brazilian hymns (18 Dec)
+- 261 rows were the same hymn twice (the same Wikisource page, or the same text under a second id): one copy is kept and the other held out as a duplicate.
+- 3,067 hymns now carry their real lyricist, read from the page's own "Letra por …" line, with no death year (modern anthems load everywhere); 527 with no credit on the page stay "Unknown lyricist". They had been "Traditional (Portuguese)", died 1900, which was wrong.
+- The word check now leaves the credit lines ("Letra por", "Melodia por") out of the source side: 1,775 hymns had waited only because those credits were not in the hymn text.
+- Both Belo Horizonte rows hold a modern tram song, not the city's hymn: held out.
+
+### Layout checks in the packer (18 Dec)
+scripts/classics/dec-load/layout.py runs on every book as it is packed, and was run over every December pack already written:
+- Prose paragraphs split mid-sentence at a scan page or Wikisource subpage break are joined: 3,499 in 384 books.
+- Words broken at a line end ("vesti- dos") are joined only when the joined word appears elsewhere in the same book: 1,101 in 156 books. Dialogue dashes ("-dijo don Quijote-") and shared compounds ("berg- och lågland") stay.
+- Hard-wrapped prose paragraphs are joined; verse keeps its Markdown line breaks.
+- Mangled quotes and dashes (â€™, &quot;): 46 in 19 books.
+- Running heads and folios inside sentences of scan-made books ("couverLE MAITRE DE FORGES 319 sation"): removed when they carry a page number or are glued to the word before and repeat the book's or a chapter's title. 65 in 8 books. The word check's scan side already drops running heads, so it is unchanged.
+- Chapter numbering that goes backwards (345 books): every one was compared with its source's own order, by finding each chapter's opening words in the source text. All follow the source: the numbering restarts by Part or Book. Two apparent exceptions were a match on a contents list and on a passage printed twice in the source, not a misplaced chapter.
+- The read-through counts Chinese, Japanese and similar texts by characters (two to a word): complete Tang quatrains had waited as "only 1 word". Assamese, Odia, Malay and Javanese scripts were added.

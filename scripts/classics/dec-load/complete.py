@@ -77,6 +77,29 @@ def check_record(record, cache):
     return flags
 
 
+def prefetch(work_dir, folder, cache):
+    """Ask Wikisource for every page size the pack needs, 50 titles per call, before the book-by-book
+    pass: an anthology of a hundred single pages otherwise costs a hundred calls."""
+    need = {}
+    for path in glob.glob(os.path.join(folder, "*.json")):
+        if os.path.basename(path).startswith("_"):
+            continue
+        for source in json.load(open(path, encoding="utf-8")).get("_source", []):
+            if source[0] != "ws":
+                continue
+            record_path = os.path.join(work_dir, "raw", "ws", page_key(source[1], source[2]) + ".json")
+            if not os.path.exists(record_path):
+                continue
+            record = json.load(open(record_path, encoding="utf-8"))
+            if record.get("missing") or record.get("from_scans"):
+                continue
+            titles = [record["title"]] + [sub["title"] for sub in record.get("subpages", [])]
+            need.setdefault(record["host"], set()).update(t for t in titles if (record["host"], t) not in cache)
+    for host, titles in need.items():
+        if titles:
+            wikitext_sizes(host, sorted(titles), cache)
+
+
 def main(work_dir, packs):
     cache_path = os.path.join(work_dir, "wikitext_sizes.json")
     cache = {}
@@ -88,6 +111,8 @@ def main(work_dir, packs):
         rows[row["id"]] = row
     for pack in packs:
         folder = os.path.join(work_dir, "works", pack)
+        prefetch(work_dir, folder, cache)
+        json.dump({"\t".join(k): v for k, v in cache.items()}, open(cache_path, "w", encoding="utf-8"))
         result = {}
         for path in sorted(glob.glob(os.path.join(folder, "*.json"))):
             if os.path.basename(path).startswith("_"):
@@ -97,7 +122,10 @@ def main(work_dir, packs):
             words = sum(len(c["body"].split()) for c in work["chapters"])
             row = rows.get(work["id"]) or rows.get(work["id"].rsplit("-", 1)[0]) or {}
             kind = " ".join([work.get("kind") or "", row.get("kind_raw") or "", "anthology" if work.get("anthology") else ""]).lower()
-            if words < SHORT_WORDS and any(k in kind for k in LONG_KINDS):
+            # A Romanian anthology gathers every poem of a minor poet that Wikisource holds: a
+            # handful of poems is the whole of it, so only a near-empty one waits (PR-NOTES, 18 Dec).
+            floor = 500 if work.get("group") == "Romanian anthologies" else SHORT_WORDS
+            if words < floor and any(k in kind for k in LONG_KINDS):
                 flags.append(f"only {words:,} words for a {kind.strip()}")
             for source in work.get("_source", []):
                 if source[0] != "ws":

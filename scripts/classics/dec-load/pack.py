@@ -21,6 +21,8 @@ import os
 import re
 import sys
 
+import layout
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 BULK = os.path.join(ROOT, "content", "classics", "bulk-2026-11")
@@ -75,7 +77,9 @@ def on_the_shelf():
     """(author, title) of every classic in an earlier pack or the tag list, lower case."""
     seen = set()
     for path in glob.glob(os.path.join(BULK, "works-*.jsonl.gz")):
-        if os.path.basename(path).startswith("works-dec"):
+        # The December packs and the extremist works' own pack are this job's, not the shelf: a work
+        # repacked into works-histdoc must not count as "already on the shelf" (18 Dec 2026).
+        if os.path.basename(path).startswith(("works-dec", "works-histdoc")):
             continue
         for line in gzip.open(path, "rt", encoding="utf-8"):
             work = json.loads(line)
@@ -95,6 +99,10 @@ def read_meta(work_dir, pack):
                 entry = json.loads(line)
                 meta[entry["id"]] = entry
     return meta
+
+
+NEVER_ANTHEM = {"Q108167408": "the Taliban's anthem: Afghanistan has Milli Surood (Robert, 16 Dec 2026)",
+                "Q579160": "Kosovo's anthem has no words, so there is no work (Robert, 16 Dec 2026)"}
 
 
 def flags():
@@ -117,6 +125,23 @@ def main(work_dir, pack):
         if found:
             notes[row["id"]] = found.group()
     flag_of = flags()
+    # Robert, 18 Dec 2026 05:50 UTC: fascist and extremist political writing stays out of the library.
+    extremist_path = os.path.join(work_dir, "EXTREMIST.json")
+    extremist = json.load(open(extremist_path, encoding="utf-8")) if os.path.exists(extremist_path) else {}
+    out_path = os.path.join(work_dir, "OUT-POLITICAL.txt")
+    out_political = {line.strip() for line in open(out_path, encoding="utf-8")
+                     if line.strip() and not line.startswith("#")} if os.path.exists(out_path) else set()
+    anthem_rows, official, country_codes, brazil_seen = {}, {}, {}, {}
+    for line in open(os.path.join(work_dir, "rows.jsonl"), encoding="utf-8"):
+        row = json.loads(line)
+        if row.get("kind_raw") == "anthem" and row["pack"] == pack:
+            anthem_rows[row["id"]] = row
+    flag_list = os.path.join(PLAN, "national-anthem-flags.csv")
+    for row in (csv.DictReader(open(flag_list, encoding="utf-8")) if os.path.exists(flag_list) else []):
+        if row["iso"]:
+            country_codes.setdefault(row["country"], row["iso"])
+            if row["anthem_wikidata"] not in NEVER_ANTHEM:
+                official.setdefault(row["anthem_wikidata"], (row["iso"], row["flag_file_on_commons"]))
     checks = json.load(open(os.path.join(folder, "_check.json"), encoding="utf-8"))
     meta = read_meta(work_dir, pack)
     def optional(name):
@@ -141,6 +166,9 @@ def main(work_dir, pack):
         group = work["group"]
         result = checks.get(work["id"], {"added": -1})
         details = meta.get(work["id"])
+        if work["id"] in out_political:
+            dropped.append([work["id"], group, work["title"], work["author"], "Out: fascist/extremist tract (Robert 18 Dec)"])
+            continue
         if (work["author"].lower(), work["title"].lower()) in shelf:
             dropped.append([work["id"], group, work["title"], work["author"], "already on the shelf"])
             continue
@@ -198,13 +226,24 @@ def main(work_dir, pack):
         if len(blurb) > 300:  # never cut a sentence in half
             blurb = blurb[:300].rsplit(". ", 1)[0].rstrip(".") + "."
         out.update(kind=kind, category=CATEGORY_OF_KIND.get(kind, "fiction"), rating=rating, blurb=blurb,
-                   chapters=chapters)
+                   chapters=[dict(c) for c in chapters])
+        # Layout repairs (layout.py): words broken at a line end, prose paragraphs split at a page
+        # or subpage break, hard-wrapped prose and mangled quotes. Formatting only: no word changes.
+        layout.fix_work(out)
         # The language the text is in, where the meta writer found it differs from the row's
         # (Braj and Hindi pads printed in Gujarati script, 17 Dec 2026): the code names the language, not the script.
         language = (details.get("language") or "").strip().lower()
         language = {"hin": "hi", "guj": "gu", "eng": "en"}.get(language, language)
         if re.fullmatch(r"[a-z]{2,3}", language):
             out["language"] = language
+        # Extremist political works that load (EXTREMIST.json, Robert 18 Dec 2026): 18+, behind the
+        # MATURE-1 gate, a context note before reading, and hidden where the country bans them.
+        if work["id"] in extremist:
+            out["rating"] = "18_plus"
+            out["mature_content"] = True
+            out["context_note"] = "extremist_historical"
+            hidden = set(out.get("hidden_in_countries") or []) | set(extremist[work["id"]].get("hidden", []))
+            out["hidden_in_countries"] = sorted(hidden)
         # Every scripture book has an Ink cover, the darkest of the twelve (Robert, 17 Dec 2026, 17:15 UTC).
         if group == "Scripture" or details.get("scripture") is True:
             out["cover_colour"] = "ink"
@@ -229,6 +268,40 @@ def main(work_dir, pack):
         # Official national anthems carry their flag's file, for later (coordinator, 16 Dec 2026).
         if kind == "poem" and notes.get(work["id"]) in flag_of:
             out["flag_commons_file"] = flag_of[notes[work["id"]]]
+        # Anthems: what kind each is and its country (ANTHEM-NOTES 3 and 6; Robert, 16 Dec 2026:
+        # flags only on fully official national anthems; Afghanistan is Milli Surood, never the
+        # Taliban's anthem; Kosovo's anthem has no words, so no work).
+        if anthem_rows.get(work["id"]):
+            row = anthem_rows[work["id"]]
+            qid = notes.get(work["id"])
+            if qid in NEVER_ANTHEM:
+                dropped.append([work["id"], group, work["title"], work["author"], NEVER_ANTHEM[qid]])
+                continue
+            out.pop("flag_commons_file", None)
+            if qid == "Q179968":
+                out.update(anthem_kind="national_official", flag_country="AF",
+                           flag_commons_file="Flag of Afghanistan (2013–2021).svg")
+            elif qid in official:
+                out.update(anthem_kind="national_official", flag_country=official[qid][0],
+                           flag_commons_file=official[qid][1])
+            elif row["group"] == "Brazilian anthems":
+                page = row["source"].get("page") or row["title"]
+                if page in brazil_seen:
+                    dropped.append([work["id"], group, work["title"], work["author"], f"same Wikisource page as {brazil_seen[page]}"])
+                    continue
+                brazil_seen[page] = work["id"]
+                if out["title"].startswith("Anthem"):  # an English list title: the page's own Portuguese title
+                    out["title"] = page
+                out.update(anthem_kind="town" if "munic" in page.lower() else "regional", flag_country="BR")
+            else:
+                note = row.get("note") or ""
+                out["anthem_kind"] = "historic" if re.search(r"(?i)national anthem|anthem of the (?:empire|kingdom|soviet)|imperial", note + " " + row["title"]) else "regional"
+                code = re.search(r"\(([A-Z]{2})\)", note)
+                country = next((c for c in country_codes if c and c.lower() in note.lower()), None)
+                if code:
+                    out["flag_country"] = code.group(1)
+                elif country:
+                    out["flag_country"] = country_codes[country]
         packed.append(out)
         genres = [g for g in (details.get("genres") or []) if g][:3] or ["literary_fiction"]
         themes = [t for t in (details.get("tags") or []) if t in vocabulary and not t.endswith("century")
@@ -236,6 +309,27 @@ def main(work_dir, pack):
         period = period_tag(out)
         tags = list(dict.fromkeys(themes + ([period] if period else []))) or ["memory"]
         tag_lines.append({"id": out["id"], "author": out["author"], "title": out["title"], "genres": genres, "tags": tags})
+    # Extremist works go to their own pack, works-histdoc, loaded only once the context-note gate is on
+    # main (coordinator, 18 Dec 2026 07:27): this pack's ones replace any earlier lines for the same ids.
+    hist = [work for work in packed if work["id"] in extremist]
+    packed = [work for work in packed if work["id"] not in extremist]
+    hist_ids = {work["id"] for work in hist}
+    tag_lines, hist_tags = ([line for line in tag_lines if line["id"] not in hist_ids],
+                            [line for line in tag_lines if line["id"] in hist_ids])
+    hist_path = os.path.join(BULK, "works-histdoc.jsonl.gz")
+    mine = {w["id"] for w in packed} | hist_ids | {row[0] for row in dropped + waiting}
+    earlier = [json.loads(l) for l in gzip.open(hist_path, "rt", encoding="utf-8")] if os.path.exists(hist_path) else []
+    earlier = [w for w in earlier if w["id"] not in mine and (w.get("_pack") != pack)]
+    for work in hist:
+        work["context_note_views"] = extremist[work["id"]]["views"]
+    if earlier or hist:
+        with gzip.open(hist_path, "wt", encoding="utf-8") as handle:
+            handle.writelines(json.dumps(w, ensure_ascii=False) + "\n" for w in earlier + hist)
+    hist_tags_path = os.path.join(os.path.dirname(TAGS), "classic-tags-histdoc.jsonl")
+    kept_hist = [l for l in (open(hist_tags_path, encoding="utf-8") if os.path.exists(hist_tags_path) else [])
+                 if l.strip() and json.loads(l)["id"] not in mine]
+    with open(hist_tags_path, "w", encoding="utf-8") as handle:
+        handle.writelines(kept_hist + [json.dumps(l, ensure_ascii=False) + "\n" for l in hist_tags])
     # The pack files: one, or several with a letter each when large.
     for old in glob.glob(os.path.join(BULK, f"works-{pack}*.jsonl.gz")):
         if re.fullmatch(rf"works-{pack}[a-z]?\.jsonl\.gz", os.path.basename(old)):
@@ -248,7 +342,9 @@ def main(work_dir, pack):
         current.append(line); size += len(line.encode())
     if current:
         parts.append(current)
-    names = [pack] if len(parts) == 1 else [pack + chr(ord("a") + n) for n in range(len(parts))]
+    if not parts:
+        parts = []
+    names = [] if not parts else [pack] if len(parts) == 1 else [pack + chr(ord("a") + n) for n in range(len(parts))]
     for name, lines in zip(names, parts):
         with gzip.open(os.path.join(BULK, f"works-{name}.jsonl.gz"), "wt", encoding="utf-8") as handle:
             handle.writelines(lines)
