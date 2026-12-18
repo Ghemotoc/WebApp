@@ -24692,3 +24692,4 @@
 {"id": "zh-dec-shijing", "author": "Confucian scripture", "title": "詩經", "genres": ["lyric_poetry", "folklore"], "tags": ["love", "rural life", "war", "folk tradition", "ancient world"]}
 {"id": "sa-dec-rigveda", "author": "Hindu scripture", "title": "ऋग्वेदः", "genres": ["spiritual_poetry", "religion_and_spirituality"], "tags": ["faith", "myth", "nature", "ancient world"]}
 {"id": "zh-dec-shangshu", "author": "Confucian scripture", "title": "尚書", "genres": ["history", "philosophy"], "tags": ["history", "power", "politics", "ancient world"]}
+{"id": "ja-dec-hitachi-fudoki", "author": "Shinto scripture", "title": "常陸國風土記", "genres": ["history", "folklore"], "tags": ["legend", "myth", "history", "folk tradition", "middle ages"]}

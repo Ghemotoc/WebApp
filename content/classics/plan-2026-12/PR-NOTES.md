@@ -120,3 +120,7 @@ Robert, 21:50 UTC: "Yes, merge checked pairs, but choose the spelling that looks
 - It prints 舜典 and 益稷 twice, once joined to the chapter before. Each is kept once, under its own heading.
 - The editor's variant readings and corrections are removed, and the received wording kept.
 - Where the two copies spell a character differently, the source's own spelling stands.
+
+### The Hitachi Fudoki (18 Dec 2026)
+
+常陸國風土記 is packed whole, with the abridgement marks of the old manuscript (以下略之) kept. Seven 〓 stand where the edition itself has a gap; they aren't filled in.
