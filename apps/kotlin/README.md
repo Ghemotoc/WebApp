@@ -68,6 +68,28 @@ website's line icons (`NavIcon`, `ActionIcon`) and the emblem (`public/brand/emb
 
 CI (`npm run apps:theme:check`) fails when they drift.
 
+## Database types (APPS-2a)
+
+`npm run apps:database` writes `shared/core/.../tech/ghemotoc/core/database/` from
+`src/lib/database.types.ts`, for the tables and functions listed in
+`contracts/app-database-allowlist.json` (plus the enums and tables they point at):
+
+- `DatabaseTables.kt`: one `<Table>Row` per table, such as `StoriesRow`; staff columns are left out.
+- `DatabaseEnums.kt`: one enum class per database enum, such as `ReportableType.PROFILE`.
+- `DatabaseFunctions.kt`: one object per database function, such as `ReportItemRpc`, with `NAME`,
+  `Args` (when it takes any), any `Row` classes its result needs and `result`, the serializer that
+  reads what it returns.
+
+Property names are camel case, each with the database name as `@SerialName`. Decode with
+`Json { ignoreUnknownKeys = true }`, so a column added later doesn't break an older app. Every
+number is a `Double` (TypeScript can't tell whole numbers from others). Many functions return
+`JsonElement` (Postgres `json`); their shapes come with APPS-2d.
+
+To use a table or function the list doesn't have yet, add its name to the allowlist and run
+`npm run apps:database`. An `admin_` or staff name is refused: staff stay on the website. After a
+migration, `npm run types:gen` then `npm run apps:database`. CI (`npm run apps:database:check`)
+fails when they drift.
+
 ## Rules
 
 - Layouts follow the window width (`layoutForWidth()`), never the device name. Safe areas stay on.
