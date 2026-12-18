@@ -120,6 +120,7 @@ sealed interface StoryCover {
  * @property tags at most 10 items.
  * @property setInCountries at most 5 items.
  * @property genreSlugs at most 3 items.
+ * @property moodSlugs at most 2 items.
  * @property contentNote at most 300 characters.
  */
 @Serializable
@@ -133,6 +134,7 @@ data class NewStory(
     val cover: StoryCover,
     val setInCountries: List<String>,
     val genreSlugs: List<String>,
+    val moodSlugs: List<String>,
     val visibility: Visibility,
     val rating: Rating,
     val isFanFiction: Boolean,
@@ -190,6 +192,7 @@ data class NewStory(
  * @property tags at most 10 items.
  * @property setInCountries at most 5 items.
  * @property genreSlugs at most 3 items.
+ * @property moodSlugs at most 2 items.
  * @property contentNote at most 300 characters.
  * @property hiddenInCountries at most 60 items.
  */
@@ -203,6 +206,7 @@ data class StorySettings(
     val cover: StoryCover,
     val setInCountries: List<String>,
     val genreSlugs: List<String>,
+    val moodSlugs: List<String>,
     val visibility: Visibility,
     val rating: Rating,
     val isFanFiction: Boolean,
