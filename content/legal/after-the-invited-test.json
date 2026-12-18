@@ -132,18 +132,6 @@
     },
     "hidden": [
       {
-        "feature": "age_check",
-        "sections": [],
-        "passages": {
-          "en": [
-            "The Didit age check page, used only where the age check applies, comes from another company too."
-          ],
-          "ro": [
-            "Pagina Didit pentru verificarea vârstei, folosită doar unde se aplică verificarea vârstei, vine tot de la altă companie."
-          ]
-        }
-      },
-      {
         "feature": "media_embeds",
         "sections": [],
         "passages": {
