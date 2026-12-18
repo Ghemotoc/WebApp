@@ -133,6 +133,7 @@ The Vishnu Purana is complete too but held: many chapters carry scanning mistake
 ### Non-commercial sources (18 Dec 2026)
 
 Every downloaded page was searched for a non-commercial notice, in seven languages.
-- Two e-texts carry one and are dropped: the Sanskrit Mahanirvana Tantra (Muktabodha, CC BY-NC 4.0) and Dostoevsky's "Петербургская летопись" (Komarov library). Either can come back from a clean copy.
+- The Sanskrit Mahanirvana Tantra (Muktabodha, CC BY-NC 4.0) is dropped until there is a clean copy.
+- Dostoevsky's "Петербургская летопись" had such a notice on its Wikisource page. The library that wrote it, ilibrary.ru, now states the work is in the public domain and free for anyone to use, so the text comes from there. It is word for word the same.
 - Seven Danish, French, German and Spanish downloads are Google scans whose cover page asks for non-commercial use. None of them is packed, and no packed book contains that page.
-- "Advance Australia Fair" is McCormick's original 1879 wording. The current official words need the Australian government's permission for commercial use, so they aren't loaded; the blurb now says which version this is.
+- "Advance Australia Fair" now has the current official words first (2021 wording) and McCormick's 1879 original second. Robert, 16 Dec, 19:40 UTC: "I still want all national anthems on the platform. If anybody complains and wants to take it down, they can come to me, but we only put the ones that are fully official". The government's own page refuses automated reads, so the words come from Wikipedia. decanthems loads once more after the main batches.
