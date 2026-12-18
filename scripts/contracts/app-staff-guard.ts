@@ -105,7 +105,7 @@ export function isAllowedName(name: string): boolean {
   // Generated text names join the file name and keys with two underscores.
   const parts = name.split('__');
   if (parts.length < 2) return false;
-  return !isStaffPath(parts) && !staffFiles.includes(parts[0]);
+  return !isStaffPath(parts) && !staffFiles.includes(parts[0] ?? '');
 }
 
 /**
@@ -142,7 +142,7 @@ export function checkTextFile(file: string, text: string): StaffFinding[] {
   }
   // Step 2: each text's name must pass the staff check, and no title may be a staff page's.
   const entries = text.matchAll(/<(?:string|plurals|string-array) name="([^"]+)"[^>]*>([^<]*)/g);
-  for (const [, name, value] of entries) {
+  for (const [, name = '', value = ''] of entries) {
     if (isStaffPath(name.split('__'))) {
       findings.push({ file, name, reason: 'a staff text in the apps' });
     } else if (name.endsWith('documentTitle') && staffPageTitle.test(value.trim())) {
