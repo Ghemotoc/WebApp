@@ -8,7 +8,7 @@ desktop app in phase 3 (Robert, 16 Dec 2026).
 | --- | --- | --- |
 | `shared/core/` | Plain Kotlin rules every app shares, such as `layoutForWidth()` | APPS Core |
 | `shared/ui/` | The Compose screens, starting from `App()`; the tabs and pushed screens in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`, `AppRoute`, `AppNavigator`, `RouteScreen()`) | area builders |
-| `androidApp/` | The Android frame: `MainActivity` hosts `PhoneFrame` (Material 3 bottom bar, one history per tab, predictive back, edge to edge; status and button bars in the lilac bar colour) | APPS Android |
+| `androidApp/` | The Android frame: `MainActivity` hosts `PhoneFrame` (Material 3 bottom bar, one history per tab, predictive back, edge to edge; status and button bars in the lilac bar colour; the emblem app icon in `res/mipmap-anydpi/` and the opening screen in `res/values*/themes.xml`) | APPS Android |
 | `iosApp/` | The iPhone frame: Apple's own tab bar in SwiftUI (`Shell/RootTabView.swift`) hosts each tab's `TabRoot()` and `SearchRoot()` through the `SharedUi` framework, and `Shell/NavigationHost.swift` gives each tab its own `NavigationStack` for pushed `RouteScreen()`s | APPS Apple |
 
 ## Run it
