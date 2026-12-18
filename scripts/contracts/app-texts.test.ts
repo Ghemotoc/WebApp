@@ -13,6 +13,7 @@ import {
   escapeResourceText,
   flattenGroup,
   iosStringCatalog,
+  isStaffPath,
   positionalPlaceholders,
   resourceName,
   staffFiles,
@@ -113,5 +114,23 @@ describe('app texts', () => {
 
   it('matches the committed files', () => {
     expect(staleAppTextFiles(root)).toEqual([]);
+  });
+
+  it('drops staff texts inside member files by their key path (APPS-2e)', () => {
+    expect(isStaffPath(['hub', 'hubStaff', 'title'])).toBe(true);
+    expect(isStaffPath(['dataRequests', 'page', 'title'])).toBe(true);
+    expect(isStaffPath(['common', 'maintenance', 'staffSignIn'])).toBe(true);
+    expect(isStaffPath(['common', 'admin', 'title'])).toBe(true);
+  });
+
+  it('keeps member texts that only mention staff (APPS-2e)', () => {
+    expect(isStaffPath(['notifications', 'what', 'pictureOpenedByStaff'])).toBe(false);
+    expect(isStaffPath(['account', 'teacherBadge', 'settings', 'waitingForStaff'])).toBe(false);
+    expect(isStaffPath(['dataRequests', 'pageTitle'])).toBe(false);
+  });
+
+  it('treats the staff Settings page as a staff file (APPS-2e)', () => {
+    expect(staffFiles).toContain('settings');
+    expect(appFiles).not.toContain('settings');
   });
 });

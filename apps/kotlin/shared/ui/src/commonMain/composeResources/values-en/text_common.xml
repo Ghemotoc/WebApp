@@ -214,8 +214,6 @@
     <string name="common__maintenance__body">Reading and posting pause briefly. Everything saved is safe.</string>
     <string name="common__maintenance__checkAgain">Check again</string>
     <string name="common__maintenance__checking">Checking…</string>
-    <string name="common__maintenance__staffLine">Staff can still sign in.</string>
-    <string name="common__maintenance__staffSignIn">Staff sign-in</string>
     <string name="common__offline__offline">Offline. Pages load again once you’re back online.</string>
     <string name="common__offline__backOnline">You’re back online.</string>
     <string name="common__actions__report">Report</string>

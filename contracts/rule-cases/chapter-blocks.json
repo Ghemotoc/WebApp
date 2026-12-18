@@ -1,0 +1,64 @@
+{
+  "$comment": "Shared cases for src/lib/chapter-blocks.ts and its Kotlin port (APPS-2d). start counts UTF-16 code units, as both languages index strings.",
+  "blocks": [
+    {
+      "markdown": "One.\n\nTwo.\n\nThree.",
+      "expected": [
+        { "number": 1, "start": 0, "text": "One." },
+        { "number": 2, "start": 6, "text": "Two." },
+        { "number": 3, "start": 12, "text": "Three." }
+      ]
+    },
+    {
+      "markdown": "\n\nLead.\n \t\nNext line\nsame block.\n\n\n\nLast.\n",
+      "expected": [
+        { "number": 1, "start": 2, "text": "Lead." },
+        { "number": 2, "start": 11, "text": "Next line\nsame block." },
+        { "number": 3, "start": 36, "text": "Last." }
+      ]
+    },
+    { "markdown": "", "expected": [] },
+    { "markdown": "   \n\n  ", "expected": [] },
+    {
+      "markdown": "Only one block",
+      "expected": [{ "number": 1, "start": 0, "text": "Only one block" }]
+    },
+    { "markdown": "A\r\n\r\nB", "expected": [{ "number": 1, "start": 0, "text": "A\r\n\r\nB" }] },
+    {
+      "markdown": "Ș și ț.\n\nDoi 🙂 ok.\n\nTrei.",
+      "expected": [
+        { "number": 1, "start": 0, "text": "Ș și ț." },
+        { "number": 2, "start": 9, "text": "Doi 🙂 ok." },
+        { "number": 3, "start": 21, "text": "Trei." }
+      ]
+    }
+  ],
+  "blockAt": [
+    { "markdown": "One.\n\nTwo.\n\nThree.", "offset": 0, "expected": 1 },
+    { "markdown": "One.\n\nTwo.\n\nThree.", "offset": 6, "expected": 2 },
+    { "markdown": "One.\n\nTwo.\n\nThree.", "offset": 12, "expected": 3 },
+    { "markdown": "One.\n\nTwo.\n\nThree.", "offset": 100, "expected": 3 },
+    { "markdown": "\n\nLead.\n\nNext.", "offset": 0, "expected": 1 }
+  ],
+  "parseSpot": [
+    { "spot": "p3", "expected": { "first": 3, "last": 3 } },
+    { "spot": "p3-5", "expected": { "first": 3, "last": 5 } },
+    { "spot": "p3-7", "expected": { "first": 3, "last": 7 } },
+    { "spot": "p3-8", "expected": null },
+    { "spot": "p5-3", "expected": null },
+    { "spot": "p0", "expected": null },
+    { "spot": "p01", "expected": null },
+    { "spot": "p123456", "expected": null },
+    { "spot": "p12345", "expected": { "first": 12345, "last": 12345 } },
+    { "spot": "x3", "expected": null },
+    { "spot": "", "expected": null },
+    { "spot": null, "expected": null },
+    { "spot": "p3-3", "expected": { "first": 3, "last": 3 } },
+    { "spot": "p1-5", "expected": { "first": 1, "last": 5 } }
+  ],
+  "spotFor": [
+    { "first": 3, "last": 3, "expected": "p3" },
+    { "first": 3, "last": 5, "expected": "p3-5" },
+    { "first": 1, "last": 1, "expected": "p1" }
+  ]
+}
