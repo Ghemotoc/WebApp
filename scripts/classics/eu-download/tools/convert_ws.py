@@ -31,7 +31,7 @@ CAST_LIST = re.compile(r"^(personaj|persoane|persoanele|personajele|personer|per
 HEADINGS = ["h1", "h2", "h3", "h4", "h5", "h6"]
 
 # Tables that are the site's own furniture, never the work's text.
-FURNITURE_TABLE = re.compile(r"nav|header|infobox|metadata|toc|footer|ws-|prettytable|wikitable|sisterproject", re.I)
+FURNITURE_TABLE = re.compile(r"nav|header|infobox|metadata|toc(?!colours)|footer|ws-|prettytable|wikitable|sisterproject", re.I)
 
 
 def is_layout_table(table):
