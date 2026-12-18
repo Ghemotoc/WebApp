@@ -1,0 +1,110 @@
+{
+  "$comment": "Shared cases for src/lib/age-rules.ts and its Kotlin port (APPS-2d). Each rule id is \"<country>-<region>\". The same examples as pgTAP 308.",
+  "rules": [
+    {
+      "id": "ZZ-",
+      "countryCode": "ZZ",
+      "regionCode": "",
+      "minimumAge": 13,
+      "parentalConsentBelow": 16,
+      "signupBlockedBelow": null
+    },
+    {
+      "id": "RO-",
+      "countryCode": "RO",
+      "regionCode": "",
+      "minimumAge": 13,
+      "parentalConsentBelow": 16,
+      "signupBlockedBelow": null
+    },
+    {
+      "id": "GB-",
+      "countryCode": "GB",
+      "regionCode": "",
+      "minimumAge": 13,
+      "parentalConsentBelow": 13,
+      "signupBlockedBelow": null
+    },
+    {
+      "id": "CA-",
+      "countryCode": "CA",
+      "regionCode": "",
+      "minimumAge": 13,
+      "parentalConsentBelow": 13,
+      "signupBlockedBelow": null
+    },
+    {
+      "id": "CA-QC",
+      "countryCode": "CA",
+      "regionCode": "QC",
+      "minimumAge": 13,
+      "parentalConsentBelow": 14,
+      "signupBlockedBelow": null
+    },
+    {
+      "id": "AU-",
+      "countryCode": "AU",
+      "regionCode": "",
+      "minimumAge": 13,
+      "parentalConsentBelow": 15,
+      "signupBlockedBelow": 16
+    }
+  ],
+  "ruleFor": [
+    { "country": "CA", "region": "QC", "expected": "CA-QC" },
+    { "country": "CA", "region": "ON", "expected": "CA-" },
+    { "country": "CA", "region": "", "expected": "CA-" },
+    { "country": "BR", "region": "", "expected": "ZZ-" },
+    { "country": null, "region": "", "expected": "ZZ-" },
+    { "country": "RO", "region": "", "expected": "RO-" },
+    { "country": "GB", "region": "ENG", "expected": "GB-" }
+  ],
+  "outcome": [
+    { "country": "RO", "age": null, "expected": "unknown" },
+    { "country": "RO", "age": 12, "expected": "under_minimum" },
+    { "country": "RO", "age": 13, "expected": "consent_needed" },
+    { "country": "RO", "age": 14, "expected": "consent_needed" },
+    { "country": "RO", "age": 15, "expected": "consent_needed" },
+    { "country": "RO", "age": 16, "expected": "ok" },
+    { "country": "RO", "age": 17, "expected": "ok" },
+    { "country": "RO", "age": 18, "expected": "ok" },
+    { "country": "GB", "age": null, "expected": "unknown" },
+    { "country": "GB", "age": 12, "expected": "under_minimum" },
+    { "country": "GB", "age": 13, "expected": "ok" },
+    { "country": "GB", "age": 14, "expected": "ok" },
+    { "country": "GB", "age": 15, "expected": "ok" },
+    { "country": "GB", "age": 16, "expected": "ok" },
+    { "country": "GB", "age": 17, "expected": "ok" },
+    { "country": "GB", "age": 18, "expected": "ok" },
+    { "country": "AU", "age": null, "expected": "unknown" },
+    { "country": "AU", "age": 12, "expected": "blocked" },
+    { "country": "AU", "age": 13, "expected": "blocked" },
+    { "country": "AU", "age": 14, "expected": "blocked" },
+    { "country": "AU", "age": 15, "expected": "blocked" },
+    { "country": "AU", "age": 16, "expected": "ok" },
+    { "country": "AU", "age": 17, "expected": "ok" },
+    { "country": "AU", "age": 18, "expected": "ok" },
+    { "country": "ZZ", "age": null, "expected": "unknown" },
+    { "country": "ZZ", "age": 12, "expected": "under_minimum" },
+    { "country": "ZZ", "age": 13, "expected": "consent_needed" },
+    { "country": "ZZ", "age": 14, "expected": "consent_needed" },
+    { "country": "ZZ", "age": 15, "expected": "consent_needed" },
+    { "country": "ZZ", "age": 16, "expected": "ok" },
+    { "country": "ZZ", "age": 17, "expected": "ok" },
+    { "country": "ZZ", "age": 18, "expected": "ok" },
+    { "country": "CA", "age": null, "expected": "unknown" },
+    { "country": "CA", "age": 12, "expected": "under_minimum" },
+    { "country": "CA", "age": 13, "expected": "ok" },
+    { "country": "CA", "age": 14, "expected": "ok" },
+    { "country": "CA", "age": 15, "expected": "ok" },
+    { "country": "CA", "age": 16, "expected": "ok" },
+    { "country": "CA", "age": 17, "expected": "ok" },
+    { "country": "CA", "age": 18, "expected": "ok" }
+  ],
+  "joiningAge": [
+    { "country": "RO", "expected": 13 },
+    { "country": "GB", "expected": 13 },
+    { "country": "AU", "expected": 16 },
+    { "country": "ZZ", "expected": 13 }
+  ]
+}

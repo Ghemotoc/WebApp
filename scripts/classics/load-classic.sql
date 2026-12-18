@@ -26,6 +26,9 @@
 -- A work with "cover_colour" (one of the twelve new-look keys, such as "ink" for scripture) gives
 -- its Label cover that colour instead of the one from its ID (CLASSIC-COLOUR-1), also on a
 -- details_only re-run.
+-- A work with "context_note": "extremist_historical" (and "context_note_views", its per-work line
+-- per interface language) loads as a historical document, rated Adult, behind its gate; a work
+-- with "mature_content" gets the mature flag (HISTDOC-1, MATURE-1), also on a details_only re-run.
 -- pg_temp.repair_classic_chapter(saved, new_title, new_body, owner): gives a loaded classic chapter
 -- the pack's text and title. A live chapter changes at once and keeps the earlier text among its
 -- versions (chapter_revisions), the way admin_fix_classic_typo() does; a draft changes in place.
@@ -224,6 +227,37 @@ begin
     values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
       'Cover colour from the pack (Robert, 17 Dec 2026)',
       jsonb_build_object('cover_colour', work -> 'cover_colour'));
+  end if;
+  -- Step 3g: a historical document (HISTDOC-1, board B25; Robert, 18 Dec 2026, 07:02 UTC). A pack
+  -- with "context_note": "extremist_historical" makes the work Adult and puts it behind the
+  -- historical-document gate; "context_note_views" is the staff-written line on what it argues for,
+  -- one per interface language ({"en": "...", "ro": "..."}); "mature_content" sets the mature flag
+  -- (MATURE-1). On a first load and on a details_only re-run; an empty context_note takes the
+  -- work out from behind the gate (its rating stays). A work without the fields is left as it is.
+  if (work ? 'context_note' or work ? 'context_note_views' or work ? 'mature_content')
+     and exists (select 1 from public.stories where stories.id = saved_story_id
+       and (stories.context_note, stories.context_note_views, stories.mature_content, stories.rating)
+           is distinct from (
+             case when work ? 'context_note' then nullif(btrim(coalesce(work ->> 'context_note', '')), '')
+                  else stories.context_note end,
+             coalesce(work -> 'context_note_views', stories.context_note_views),
+             coalesce((work ->> 'mature_content')::boolean, stories.mature_content),
+             case when nullif(btrim(coalesce(work ->> 'context_note', '')), '') is not null
+                  then '18_plus'::public.story_rating else stories.rating end)) then
+    update public.stories
+    set rating = case when nullif(btrim(coalesce(work ->> 'context_note', '')), '') is not null
+                      then '18_plus'::public.story_rating else stories.rating end,
+        context_note = case when work ? 'context_note'
+                            then nullif(btrim(coalesce(work ->> 'context_note', '')), '')
+                            else stories.context_note end,
+        context_note_views = coalesce(work -> 'context_note_views', stories.context_note_views),
+        mature_content = coalesce((work ->> 'mature_content')::boolean, stories.mature_content)
+    where stories.id = saved_story_id;
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+    values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
+      'Historical document or mature flag from the pack (Robert, 18 Dec 2026)',
+      jsonb_build_object('context_note', work -> 'context_note', 'context_note_views', work -> 'context_note_views',
+        'mature_content', work -> 'mature_content'));
   end if;
   -- Step 3d: a work that only needed its details (Step 3c) keeps its text as it is.
   if coalesce((work ->> 'details_only')::boolean, false) then

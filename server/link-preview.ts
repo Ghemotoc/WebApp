@@ -11,8 +11,9 @@
  *   og:site_name), the Twitter card and a canonical link, so every app shows the same card: the
  *   title, one line on what the link is and what to do (cardDescription(), NEWLOOK-13b) and the
  *   drawn link card (or a plain picture in the cover's colour while it isn't drawn yet);
- * - for story pages, JSON-LD (schema.org CreativeWork) with the title, blurb, pen name, category
- *   (`genre`) and tags (`keywords`), and a keywords meta tag with the category and tags;
+ * - for story pages, JSON-LD (schema.org CreativeWork) with the title, blurb, pen name, genre
+ *   (`genre`: the story's first genre, else its category) and keywords (`keywords`: its genres,
+ *   moods and tags, STORYLABELS-1), and a keywords meta tag with the category and those words;
  * - for unknown addresses, shared passages and chapters visitors get no text from (16+ and 18+),
  *   <meta name="robots" content="noindex"> and the same rule in an X-Robots-Tag header. Story pages
  *   are indexable (Q36), and so are a classic's chapters, read whole; a writer's chapters are not
@@ -98,7 +99,7 @@ export interface LinkPreview {
   chapterTitle: string | null;
   /** The story's category (genre) key, for example "fiction", or null. */
   categorySlug: string | null;
-  /** The story's approved tags in its language, at most ten. */
+  /** The story's genres, moods and approved tags in its language, at most ten (STORYLABELS-1). */
   tags: string[];
   /**
    * True for a public story; an unlisted story (NEW-1) still previews from its link but carries
@@ -114,7 +115,10 @@ export interface LinkPreview {
    * engines, its book page stays in (COUNTRY-2, Robert, 27 Nov 2026).
    */
   isHiddenSomewhere: boolean;
-  /** The story's genre, its first recommended tag in its language, or null (CALM-9s). */
+  /**
+   * The story's genre in its language: its first genre (STORYLABELS-1), else its first
+   * recommended tag (CALM-9s), or null.
+   */
   genre: string | null;
   /** The writer's username for the profile link; null for a classic, whose author has none. */
   writerHandle: string | null;

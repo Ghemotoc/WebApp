@@ -45,6 +45,8 @@ export interface StoryAnswers {
   setInCountries: string[];
   /** The story's bookshop genres (S1-E3-01): up to three genre slugs; none to start. */
   genreSlugs: string[];
+  /** The story's moods (MOODS-1): up to two mood slugs; none to start. */
+  moodSlugs: string[];
   /** Whether readers may comment (S1-E3-05; enforced by S1-E6-01); on for a new story. */
   commentsEnabled: boolean;
   /**

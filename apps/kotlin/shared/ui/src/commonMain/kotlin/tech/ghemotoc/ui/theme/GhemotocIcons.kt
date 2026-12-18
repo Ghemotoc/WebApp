@@ -340,6 +340,99 @@ object GhemotocIcons {
         ))
     }
 
+    val MoodCosy: ImageVector by lazy {
+        lineIcon("moodCosy", listOf(
+            Line("M4.5 10.5h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"),
+            Line("M16.5 12h1.3a2.5 2.5 0 0 1 0 5h-1.8"),
+            Line("M8.5 3.5c-.8 1 .8 2-.1 3M12.5 3.5c-.8 1 .8 2-.1 3"),
+        ))
+    }
+
+    val MoodDark: ImageVector by lazy {
+        lineIcon("moodDark", listOf(
+            Line("M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"),
+        ))
+    }
+
+    val MoodFeelGood: ImageVector by lazy {
+        lineIcon("moodFeelGood", listOf(
+            Line("M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z"),
+            Line("M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"),
+        ))
+    }
+
+    val MoodFunny: ImageVector by lazy {
+        lineIcon("moodFunny", listOf(
+            Line("M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z"),
+            Line("m7.8 9.6 1.5-1.1 1.5 1.1M13.2 9.6l1.5-1.1 1.5 1.1"),
+            Line("M7.5 13.5h9a4.5 4.5 0 0 1-9 0z"),
+        ))
+    }
+
+    val MoodHopeful: ImageVector by lazy {
+        lineIcon("moodHopeful", listOf(
+            Line("M12 21v-9"),
+            Line("M12 12c0-3.5-2.5-6-7-6 0 3.5 2.5 6 7 6z"),
+            Line("M12 14.5c0-3.5 2.3-6 6.5-6 0 3.5-2.3 6-6.5 6z"),
+            Line("M7.5 21h9"),
+        ))
+    }
+
+    val MoodNostalgic: ImageVector by lazy {
+        lineIcon("moodNostalgic", listOf(
+            Line("M3.5 12A8.5 8.5 0 1 0 6 6"),
+            Line("M3 3.5V8h4.5"),
+            Line("M12 7.5V12l3 2"),
+        ))
+    }
+
+    val MoodRaw: ImageVector by lazy {
+        lineIcon("moodRaw", listOf(
+            Line("M13.5 2.5 5 13.5h6l-1.5 8 8.5-11h-6z"),
+        ))
+    }
+
+    val MoodRomantic: ImageVector by lazy {
+        lineIcon("moodRomantic", listOf(
+            Line("M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.9-8 10.6-8 10.6z"),
+        ))
+    }
+
+    val MoodSad: ImageVector by lazy {
+        lineIcon("moodSad", listOf(
+            Line("M7 15.5a4 4 0 0 1-.6-8 5.5 5.5 0 0 1 10.6 1.4A3.3 3.3 0 0 1 17 15.5z"),
+            Line("M8.5 18.5l-.8 2M12.5 18.5l-.8 2M16.5 18.5l-.8 2"),
+        ))
+    }
+
+    val MoodScary: ImageVector by lazy {
+        lineIcon("moodScary", listOf(
+            Line("M5 21V10a7 7 0 0 1 14 0v11l-2.3-1.8L14.3 21 12 19.2 9.7 21l-2.4-1.8z"),
+            Line("M10.8 14.5h2.4"),
+            Dot("M8.6 10.5a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0z"),
+            Dot("M13.6 10.5a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0z"),
+        ))
+    }
+
+    val MoodTense: ImageVector by lazy {
+        lineIcon("moodTense", listOf(
+            Line("M3.5 17a8.5 8.5 0 1 1 17 0"),
+            Line("M12 17l5.5-4.5"),
+            Line("M10.8 17a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z"),
+            Line("M6.2 11.2l1.1.9M12 8.5v1.4"),
+            Line("M3.5 20.5h17"),
+        ))
+    }
+
+    val MoodTwisty: ImageVector by lazy {
+        lineIcon("moodTwisty", listOf(
+            Line("M3 18c4 0 5-3 6.5-6.5S12.5 5 16 5c2.5 0 4 1.8 4 4s-1.7 4-4 4c-3 0-4-2.5-5.5-5"),
+            Line("M3 6c2.5 0 3.8 1.3 5 3.2"),
+            Line("M13 15.5c1.2 1.6 2.6 2.5 5 2.5h3"),
+            Line("m18.5 15.5 2.5 2.5-2.5 2.5"),
+        ))
+    }
+
     val Moon: ImageVector by lazy {
         lineIcon("moon", listOf(
             Line("M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"),

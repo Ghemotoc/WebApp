@@ -1646,12 +1646,22 @@
   --font-eyebrow: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --font-hand: 'Playwrite CU Variable', 'Playwrite CU', cursive;
   /* Story text in the reader and the editor (handoff: --font-story Literata; bundle G1). Literata
-     has no Hebrew or Arabic letters, so a Hebrew, Yiddish, Arabic or Persian story falls through to
-     Noto Serif Hebrew and Noto Naskh Arabic (RTL-1); a browser fetches those files only for the
-     letters Literata lacks, so a Latin page downloads nothing more. */
-  --font-story:
-    'Literata Variable', 'Literata', 'Noto Serif Hebrew Variable', 'Noto Naskh Arabic Variable',
-    Georgia, serif;
+     draws Latin, Greek and Cyrillic. A story in another script falls through to its Noto face:
+     Hebrew and Arabic (RTL-1), the scripts of South and South-East Asia, Tibetan, Ethiopic,
+     Armenian and Georgian, then Chinese, Japanese and Korean (FONTS-SCRIPTS, fonts.css and
+     cjk-fonts.css). A browser fetches a face only for the letters Literata lacks, so a Latin page
+     downloads nothing more. --font-story-scripts is the list behind Literata; the :lang rules in
+     fonts.css put the right Chinese, Japanese or Korean face first and reuse it. */
+  --font-story-scripts:
+    'Noto Serif Hebrew Variable', 'Noto Naskh Arabic Variable', 'Noto Serif Devanagari Variable',
+    'Noto Serif Bengali Variable', 'Noto Serif Gujarati Variable', 'Noto Serif Gurmukhi Variable',
+    'Noto Serif Oriya Variable', 'Noto Serif Tamil Variable', 'Noto Serif Telugu Variable',
+    'Noto Serif Kannada Variable', 'Noto Serif Malayalam Variable', 'Noto Serif Sinhala Variable',
+    'Noto Serif Tibetan Variable', 'Noto Serif Thai Variable', 'Noto Serif Lao Variable',
+    'Noto Serif Khmer Variable', 'Noto Serif Myanmar', 'Noto Serif Ethiopic Variable',
+    'Noto Serif Armenian Variable', 'Noto Serif Georgian Variable', 'Noto Serif SC Variable',
+    'Noto Serif TC Variable', 'Noto Serif JP Variable', 'Noto Serif KR Variable', Georgia, serif;
+  --font-story: 'Literata Variable', 'Literata', var(--font-story-scripts);
   /* The dyslexia-friendly reading font (Robert, 7 Nov 2026, 18:16); its files load only when
      a reader picks it, because a browser fetches a font only once text uses it. */
   --font-dyslexia: 'OpenDyslexic', 'Comic Sans MS', sans-serif;

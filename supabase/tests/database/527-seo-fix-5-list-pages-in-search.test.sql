@@ -1,7 +1,7 @@
 -- Database test: category and tag pages' search words and the sitemap's tag and legal steps
 -- (bundle SEO-FIX-5; migration 20270205101131_seo_fix_5_list_pages_in_search).
 -- Covers: url_path_segment() encodes a tag like encodeURIComponent(); a tag page counts as
--- listed only from tag_page_story_minimum() (5) searchable stories and a category from one;
+-- listed only from tag_page_story_minimum() (1 since SAVED-1) searchable stories and a category from one;
 -- an unknown list has no head; a visitor (anon) may ask for a head; the sitemap lists exactly
 -- the tags with enough stories and every legal document with a live version.
 -- No policy or table is added, so there is no allowed and denied pair; the reads go through the
@@ -22,7 +22,7 @@ select is(public.url_path_segment('a_b.c!~*''()'), 'a_b.c!~*''()',
   'the characters encodeURIComponent() keeps stay as they are');
 
 -- 2. The minimum and unknown lists.
-select is(public.tag_page_story_minimum(), 5, 'a tag page needs 5 listed stories');
+select is(public.tag_page_story_minimum(), 1, 'a tag page needs 1 listed story (SAVED-1; it was 5)');
 select is(public.story_list_search_head('writer', 'poetry'), null, 'an unknown kind has no head');
 select is(public.story_list_search_head('category', 'no_such_category'), null,
   'an unknown category has no head');

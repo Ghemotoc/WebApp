@@ -106,6 +106,7 @@ object BrowseStoriesRpc {
         @SerialName("left_out_labels") val leftOutLabels: List<StoryRatingReason>? = null,
         @SerialName("list_key") val listKey: String? = null,
         @SerialName("list_kind") val listKind: String,
+        @SerialName("mood_slug") val moodSlug: String? = null,
         @SerialName("page_offset") val pageOffset: Double? = null,
         @SerialName("page_size") val pageSize: Double? = null,
         @SerialName("popular_in") val popularIn: String? = null,
@@ -234,6 +235,23 @@ object CloseMemberHintRpc {
     @Serializable
     data class Args(
         @SerialName("wanted_key") val wantedKey: String,
+    )
+
+    /** Reads what it returns: Unit. */
+    val result: KSerializer<Unit> = Unit.serializer()
+}
+
+/** The database function confirm_historical_document(). */
+object ConfirmHistoricalDocumentRpc {
+    /** The name to call it by. */
+    const val NAME = "confirm_historical_document"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("locale") val locale: String,
+        @SerialName("shown_text") val shownText: String,
+        @SerialName("text_version") val textVersion: String,
     )
 
     /** Reads what it returns: Unit. */

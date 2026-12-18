@@ -297,6 +297,8 @@
     <string name="writing__errors__genresTooMany">Up to 3 genres.</string>
     <string name="writing__errors__pickCategory">Pick one to go on.</string>
     <string name="writing__errors__blurbMissing">Write a one or two sentence blurb to go on.</string>
+    <string name="writing__errors__moodInvalid">Choose a mood from the list.</string>
+    <string name="writing__errors__moodsTooMany">Up to 2 moods.</string>
     <string name="writing__storyCard__settings">Story settings</string>
     <string name="writing__storyCard__seePage">See story page</string>
     <string name="writing__storyCard__writeChapterOne">Write chapter one</string>
@@ -629,6 +631,17 @@
     <string name="writing__genres__suggested">Suggested genres</string>
     <!-- %1 = genre -->
     <string name="writing__genres__addSuggested">Add the genre %1$s</string>
+    <string name="writing__moods__label">Moods</string>
+    <!-- %1 = max -->
+    <string name="writing__moods__hint">How it feels to read. Pick up to %1$s.</string>
+    <!-- %1 = max -->
+    <string name="writing__moods__full">%1$s of %1$s moods. Untick one to pick another.</string>
+    <string name="writing__moods__groupLabel">Moods of the story</string>
+    <string name="writing__moods__loadFailed">Couldn't load the moods. Try again.</string>
+    <!-- %1 = tag, %2 = mood -->
+    <string name="writing__moods__fromTag">#%1$s sounds like the mood %2$s.</string>
+    <!-- %1 = mood -->
+    <string name="writing__moods__tickFromTag">Tick %1$s</string>
     <string name="writing__writeEmpty__title">Nothing written yet</string>
     <string name="writing__writeEmpty__lead">Stories, poems and plays show here, with readers’ responses once chapter one is out.</string>
     <string name="writing__writeEmpty__newStory">New story</string>

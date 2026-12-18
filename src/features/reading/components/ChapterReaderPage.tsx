@@ -109,6 +109,7 @@ function ChapterShown(props: {
           title={props.chapter.story.title}
           author={props.chapter.story.writer.displayName}
           contentNote=""
+          historical={props.chapter.story.historicalDocument ?? null}
         />
       </Suspense>
     );

@@ -2,7 +2,7 @@
 -- migration 20270205101132_seo_fix_6_genre_pages; Robert, 14 Dec 2026: every genre, and any
 -- added later, gets its own page, made from the database with no AI).
 -- Covers: a genre for every age has a head with its Romanian name; it is listed only from
--- tag_page_story_minimum() (5) searchable stories; an 18+ genre and an unknown slug have no head;
+-- tag_page_story_minimum() (1 since SAVED-1) searchable stories; an 18+ genre and an unknown slug have no head;
 -- a visitor (anon) may ask for a head; the sitemap lists exactly the genre pages with enough
 -- stories, so a new genre joins by itself.
 -- No policy or table is added, so there is no allowed and denied pair; the reads go through the

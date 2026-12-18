@@ -169,7 +169,8 @@
     "partsInLibraryFact_one": "{{have}} of {{count}} part",
     "partsInLibraryFact_few": "{{have}} of {{count}} parts",
     "partsInLibraryFact_other": "{{have}} of {{count}} parts",
-    "visitorPrompt": "Log in to follow, like or save."
+    "visitorPrompt": "Log in to follow, like or save.",
+    "moreLikeThis": "More like this"
   },
   "reader": {
     "documentTitle": "{{chapter}} · {{story}}",
@@ -378,22 +379,6 @@
     "confirm": "I’m 18 or over, show it",
     "logIn": "Log in instead",
     "backToStory": "Back to the story"
-  },
-  "matureGate": {
-    "title": "This work has mature content",
-    "work": "<work>{{title}}</work> by {{author}}.",
-    "adultsOnly": "It is for adults only.",
-    "confirm": "I’m 18 or over, open it",
-    "goBack": "Go back",
-    "askedOnce": "We ask once on this account.",
-    "askedEachVisit": "We ask again on each visit.",
-    "lawAsks": "Where you are, the law asks us to check your age before it opens.",
-    "logInFirst": "Log in or join to check your age.",
-    "checkAge": "Check my age",
-    "checkAgeMeta": "With Didit, about a minute: an ID or a face scan. We keep only the result, never the picture.",
-    "logIn": "Log in",
-    "join": "Join free",
-    "saveFailed": "The answer couldn’t be saved. Try again in a moment."
   },
   "poem": {
     "stanza": "Stanza {{number}}",

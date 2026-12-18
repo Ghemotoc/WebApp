@@ -8,16 +8,20 @@
     "guide_author": "Autor de ghiduri de scris",
     "discover": "Povești, poezii și clasici gratuite",
     "forums": "Forumuri pentru scriitori și cititori",
-    "category": "De citit gratuit, capitol cu capitol",
+    "category": "De citit gratuit",
     "tag": "Povești și poezii de citit gratuit",
     "legal": "Reguli, drepturi și date",
     "contact": "Întrebări despre cont și date",
     "profile": "Povești, poezii și liste de lectură",
     "classics": "Cărți clasice gratuite, complete",
-    "genre": "Povești gratuite, capitol cu capitol"
+    "genre": "De citit gratuit",
+    "mood": "De citit gratuit",
+    "saved": "De citit gratuit"
   },
   "titleExtrasShort": {
-    "category": "Gratuit, capitol cu capitol",
-    "genre": "Gratuit, capitol cu capitol"
+    "category": "Gratuit",
+    "genre": "Gratuit",
+    "mood": "Gratuit",
+    "saved": "Gratuit"
   }
 }

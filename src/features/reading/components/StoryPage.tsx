@@ -62,6 +62,7 @@ import { StoryHero } from './StoryHero';
 import { AboutEditionCard, StoryLanguageNote } from './StoryLanguageNote';
 import { MissingPartsBox } from './MissingPartsBox';
 import { StoryMiddleColumn } from './StoryMiddleColumn';
+import { StoryMoreLinks } from './StoryMoreLinks';
 import { StoryTagChips } from './StoryTagChips';
 import { StoryLabels } from './StoryLabels';
 import { StorySideColumn } from './StorySideColumn';
@@ -229,6 +230,8 @@ function StoryLowerRow({ story }: { story: StoryPageData }) {
         {story.writer.classicAuthor !== null && <AboutEditionCard story={story} />}
         {story.writer.classicAuthor !== null && <MissingPartsBox story={story} />}
         <StoryTagChips tags={story.tags} />
+        {/* MORELINKS-1: the saved-search pages the story's labels lead to ("Sad poems"). */}
+        <StoryMoreLinks storySlug={story.slug} />
         <RankBadges slug={story.slug} />
         <StoryLabels story={story} />
       </div>
@@ -292,6 +295,7 @@ export function StoryPage() {
             title={story.title}
             author={story.writer.displayName}
             contentNote={story.labels.contentNote}
+            historical={story.historicalDocument ?? null}
           />
         </Suspense>
       ) : null}

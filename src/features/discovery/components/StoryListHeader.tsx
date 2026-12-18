@@ -32,6 +32,7 @@ import { accentDeepBandClasses } from '../lib/categoryAccents';
 import { TopicFollowBar } from './TopicFollowBar';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 import { languageAttributes } from '@/lib/text-direction';
+import { MoodIcon } from '@/components/icons/MoodIcon';
 
 /** What the header needs. */
 export interface StoryListHeaderProps {
@@ -39,6 +40,8 @@ export interface StoryListHeaderProps {
   heading: ListTitle;
   /** How many stories the list holds, or null while it loads. */
   total: number | null;
+  /** The mood a mood or saved-search page fixes, drawn as its line icon by the heading (MOODS-1). */
+  moodIconSlug?: string | null;
 }
 
 /**
@@ -110,6 +113,10 @@ function ListHeading(props: StoryListHeaderProps) {
   return (
     <div className="flex flex-col gap-3">
       <h1 className="m-0 type-title lg:type-display break-words text-ink-heading">
+        {/* MOODS-1: a mood page's line icon, 24 px, beside its name (hidden from screen readers). */}
+        {props.moodIconSlug != null && (
+          <MoodIcon moodSlug={props.moodIconSlug} className="mr-3 inline-block align-middle" />
+        )}
         {props.heading.title}
       </h1>
       <ListLead {...props} />
@@ -134,7 +141,7 @@ function TopicBar({ request, title }: { request: ListRequest; title: string }) {
  *
  * @returns the header
  */
-export function StoryListHeader({ request, heading, total }: StoryListHeaderProps) {
+export function StoryListHeader({ request, heading, total, moodIconSlug }: StoryListHeaderProps) {
   // Step 1: the band colour an admin chose for this genre or tag, if any (G12b).
   const chosenTone = useListPageBackground(request);
   // Step 2: with no chosen band, every list keeps the plain heading; a genre page too since
@@ -144,7 +151,12 @@ export function StoryListHeader({ request, heading, total }: StoryListHeaderProp
     return (
       <header className="flex flex-col gap-3">
         <ListBreadcrumb title={heading.title} />
-        <ListHeading request={request} heading={heading} total={total} />
+        <ListHeading
+          request={request}
+          heading={heading}
+          total={total}
+          moodIconSlug={moodIconSlug}
+        />
         {isCategory && <SponsoredByLine kind="category" slug={request.key ?? ''} />}
         <TopicBar request={request} title={heading.title} />
       </header>
@@ -164,7 +176,12 @@ export function StoryListHeader({ request, heading, total }: StoryListHeaderProp
       {/* No soft light in the corner: the band is one flat colour (no gradients, 23 Nov 2026). */}
       <div className="relative flex flex-col gap-4">
         <ListBreadcrumb title={heading.title} />
-        <ListHeading request={request} heading={heading} total={total} />
+        <ListHeading
+          request={request}
+          heading={heading}
+          total={total}
+          moodIconSlug={moodIconSlug}
+        />
         {isCategory && <SponsoredByLine kind="category" slug={listKey} />}
         <TopicBar request={request} title={heading.title} />
       </div>

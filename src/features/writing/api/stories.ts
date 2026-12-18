@@ -33,6 +33,8 @@ import {
   type StoryVisibility,
 } from '@/schemas/story';
 
+import { setMyStoryMoods } from './moods';
+
 /** A category as the form shows it: its key (translated by the screen) and its order. */
 export interface StoryCategory {
   slug: string;
@@ -79,6 +81,8 @@ export interface MyStory {
   setInCountries: string[];
   /** The story's genres as genre slugs, at most three (S1-E3-01); empty when none is picked. */
   genreSlugs: string[];
+  /** The story's moods as mood slugs, at most two (MOODS-1); empty when none is ticked. */
+  moodSlugs: string[];
   commentsEnabled: boolean;
   /** Who may comment while comments are on (MUST-1a). */
   commentAudience: CommentAudience;
@@ -229,7 +233,7 @@ export async function fetchMyStories(client: AppSupabaseClient): Promise<MyStory
   const { data, error } = await client
     .from('stories')
     .select(
-      'id, slug, title, blurb, language_code, cover_kind, cover_design, cover_background, cover_accent, cover_style, cover_title_font, cover_tall_path, first_published_at, created_at, completion_status, visibility, is_app_only, hidden_in_countries, set_in_countries, genre_slugs, comments_enabled, comment_audience, comments_paused_until, quote_cards_enabled, picture_sharing_enabled, card_colour, deleted_at, rating, is_fan_fiction, is_parody, deals_with_abuse_or_coercion, content_note, ai_disclosure, rating_reasons, ai_undisclosed_labelled_at, categories(slug), story_tags(tags(name)), chapters(code, position, status)',
+      'id, slug, title, blurb, language_code, cover_kind, cover_design, cover_background, cover_accent, cover_style, cover_title_font, cover_tall_path, first_published_at, created_at, completion_status, visibility, is_app_only, hidden_in_countries, set_in_countries, genre_slugs, mood_slugs, comments_enabled, comment_audience, comments_paused_until, quote_cards_enabled, picture_sharing_enabled, card_colour, deleted_at, rating, is_fan_fiction, is_parody, deals_with_abuse_or_coercion, content_note, ai_disclosure, rating_reasons, ai_undisclosed_labelled_at, categories(slug), story_tags(tags(name)), chapters(code, position, status)',
     )
     // A story in several languages shows once, as its original; its other languages are on its
     // Languages page (TRANSLATE-1c). A removed language still comes back, so "Recently deleted"
@@ -261,6 +265,7 @@ export async function fetchMyStories(client: AppSupabaseClient): Promise<MyStory
     hiddenInCountries: row.hidden_in_countries,
     setInCountries: row.set_in_countries,
     genreSlugs: row.genre_slugs,
+    moodSlugs: row.mood_slugs,
     commentsEnabled: row.comments_enabled,
     commentAudience: row.comment_audience === 'followers' ? 'followers' : 'everyone',
     commentsPausedUntil: row.comments_paused_until,
@@ -347,7 +352,10 @@ export async function updateMyStory(
   const setInOutcome = await setMyStorySetInCountries(client, slug, settings.setInCountries);
   // S1-E3-01: then the genres, after the rating, because an 18+ genre needs an 18+ story.
   if (setInOutcome !== 'ok') return setInOutcome;
-  return setMyStoryGenres(client, slug, settings.genreSlugs);
+  const genresOutcome = await setMyStoryGenres(client, slug, settings.genreSlugs);
+  // MOODS-1: then the moods, the last of the labels.
+  if (genresOutcome !== 'ok') return genresOutcome;
+  return setMyStoryMoods(client, slug, settings.moodSlugs);
 }
 
 /**
@@ -438,7 +446,7 @@ export async function setMyStoryGenres(
 export async function saveNewStoryExtras(
   client: AppSupabaseClient,
   slug: string,
-  input: Pick<NewStoryInput, 'visibility' | 'setInCountries' | 'genreSlugs'>,
+  input: Pick<NewStoryInput, 'visibility' | 'setInCountries' | 'genreSlugs' | 'moodSlugs'>,
 ): Promise<SettingsOutcome> {
   if (input.visibility !== 'public') {
     const visibilityOutcome = await setMyStoryVisibility(client, slug, input.visibility);
@@ -448,8 +456,13 @@ export async function saveNewStoryExtras(
     const setInOutcome = await setMyStorySetInCountries(client, slug, input.setInCountries);
     if (setInOutcome !== 'ok') return setInOutcome;
   }
-  if (input.genreSlugs.length === 0) return 'ok';
-  return setMyStoryGenres(client, slug, input.genreSlugs);
+  if (input.genreSlugs.length > 0) {
+    const genresOutcome = await setMyStoryGenres(client, slug, input.genreSlugs);
+    if (genresOutcome !== 'ok') return genresOutcome;
+  }
+  // MOODS-1: the moods last, only when the writer ticked one.
+  if (input.moodSlugs.length === 0) return 'ok';
+  return setMyStoryMoods(client, slug, input.moodSlugs);
 }
 
 /**

@@ -9,8 +9,12 @@
  * The interface itself (Romanian and English) stays left to right, so only the story's own words
  * turn: menus and buttons around them keep the interface's direction.
  * Who calls it: every component that sets a story or edition language on its words (the reader,
- * the story page, cards, the editor, the Atlas). What it calls: nothing.
+ * the story page, cards, the editor, the Atlas). What it calls: loadFontsForLanguage()
+ * (src/lib/scriptFonts.ts), which fetches the Chinese, Japanese and Korean story fonts the first
+ * time a page shows those languages (FONTS-SCRIPTS).
  */
+
+import { loadFontsForLanguage } from './scriptFonts';
 
 /**
  * The languages written right to left, by their primary language subtag: two letters where
@@ -81,7 +85,9 @@ export interface LanguageAttributes {
  * @returns lang (the tag, or undefined) and dir ("rtl" only for a right-to-left language)
  */
 export function languageAttributes(languageTag: string | null | undefined): LanguageAttributes {
-  // lang stays exactly what the element had before; dir is added only for right-to-left text.
+  // Step 1: words in Chinese, Japanese or Korean start their fonts' download (once a page).
+  loadFontsForLanguage(languageTag);
+  // Step 2: lang stays exactly what the element had before; dir is added only for right-to-left text.
   return {
     lang: languageTag ?? undefined,
     dir: textDirectionOf(languageTag) === 'rtl' ? 'rtl' : undefined,

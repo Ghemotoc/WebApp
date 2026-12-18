@@ -1,0 +1,45 @@
+{
+  "$comment": "Shared cases for src/lib/birthDate.ts and its Kotlin port (APPS-2d). Days are written YYYY-MM-DD; null means the boxes do not make a date of birth.",
+  "read": [
+    { "day": "14", "month": "3", "year": "2012", "today": "2026-12-18", "expected": "2012-03-14" },
+    { "day": "31", "month": "2", "year": "2012", "today": "2026-12-18", "expected": null },
+    { "day": "29", "month": "2", "year": "2012", "today": "2026-12-18", "expected": "2012-02-29" },
+    { "day": "29", "month": "2", "year": "2013", "today": "2026-12-18", "expected": null },
+    { "day": "1", "month": "1", "year": "1899", "today": "2026-12-18", "expected": null },
+    { "day": "1", "month": "1", "year": "1900", "today": "2026-12-18", "expected": "1900-01-01" },
+    { "day": "18", "month": "12", "year": "2026", "today": "2026-12-18", "expected": null },
+    { "day": "17", "month": "12", "year": "2026", "today": "2026-12-18", "expected": "2026-12-17" },
+    { "day": "", "month": "3", "year": "2012", "today": "2026-12-18", "expected": null },
+    { "day": "14", "month": "", "year": "2012", "today": "2026-12-18", "expected": null },
+    { "day": "14", "month": "3", "year": "12", "today": "2026-12-18", "expected": null },
+    {
+      "day": " 7 ",
+      "month": "11",
+      "year": " 2000 ",
+      "today": "2026-12-18",
+      "expected": "2000-11-07"
+    },
+    { "day": "a", "month": "1", "year": "2000", "today": "2026-12-18", "expected": null },
+    { "day": "0", "month": "1", "year": "2000", "today": "2026-12-18", "expected": null },
+    { "day": "1", "month": "13", "year": "2000", "today": "2026-12-18", "expected": null }
+  ],
+  "age": [
+    { "birth": "2012-03-14", "today": "2026-12-18", "expected": 14 },
+    { "birth": "2008-12-18", "today": "2026-12-18", "expected": 18 },
+    { "birth": "2008-12-19", "today": "2026-12-18", "expected": 17 },
+    { "birth": "2008-02-29", "today": "2026-02-28", "expected": 17 },
+    { "birth": "2008-02-29", "today": "2026-03-01", "expected": 18 },
+    { "birth": "2008-02-29", "today": "2028-02-29", "expected": 20 },
+    { "birth": "1990-06-30", "today": "2026-12-18", "expected": 36 }
+  ],
+  "outcome": [
+    { "birth": null, "adultsOnly": false, "today": "2026-12-18", "expected": "date_needed" },
+    { "birth": "2014-01-01", "adultsOnly": false, "today": "2026-12-18", "expected": "under_13" },
+    { "birth": "2013-12-18", "adultsOnly": false, "today": "2026-12-18", "expected": "ok" },
+    { "birth": "2013-12-19", "adultsOnly": false, "today": "2026-12-18", "expected": "under_13" },
+    { "birth": "2010-01-01", "adultsOnly": true, "today": "2026-12-18", "expected": "adults_only" },
+    { "birth": "2010-01-01", "adultsOnly": false, "today": "2026-12-18", "expected": "ok" },
+    { "birth": "2008-12-18", "adultsOnly": true, "today": "2026-12-18", "expected": "ok" },
+    { "birth": "2008-12-19", "adultsOnly": true, "today": "2026-12-18", "expected": "adults_only" }
+  ]
+}
