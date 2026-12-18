@@ -83,12 +83,35 @@ CI (`npm run apps:theme:check`) fails when they drift.
 Property names are camel case, each with the database name as `@SerialName`. Decode with
 `Json { ignoreUnknownKeys = true }`, so a column added later doesn't break an older app. Every
 number is a `Double` (TypeScript can't tell whole numbers from others). Many functions return
-`JsonElement` (Postgres `json`); their shapes come with APPS-2d.
+`JsonElement` (Postgres `json`); the JSON kept in a column, such as a story's cover or an avatar,
+has its class in the API types below (decode the `JsonElement` with `StoryCover.serializer()`).
 
 To use a table or function the list doesn't have yet, add its name to the allowlist and run
 `npm run apps:database`. An `admin_` or staff name is refused: staff stay on the website. After a
 migration, `npm run types:gen` then `npm run apps:database`. CI (`npm run apps:database:check`)
 fails when they drift.
+
+## API types (APPS-2d)
+
+`npm run apps:api` writes `shared/core/.../tech/ghemotoc/core/api/` from the zod schemas in
+`src/schemas/` that `contracts/app-api-allowlist.json` names: the bodies and answers of the
+website's `/api` calls (contact, embeds, picture check, age check) and the JSON kept in the
+database (a story's cover and settings, an avatar recipe, a play's cast). It also writes each one
+as JSON Schema in `contracts/api-schemas/`.
+
+- One `<File>Api.kt` per schema file, such as `ContactApi.kt`, with one class per schema, such as
+  `ContactRequest`. Property names are the JSON names; a field that takes a few values is a
+  nested enum (`ContactRequest.Topic.BUG_REPORT`).
+- A choice of shapes is a sealed interface told apart by its `kind`, such as `StoryCover.Drawn`.
+- A field that must hold one value (an avatar's `style`) is filled in and always sent; a field
+  with a default may be left out; an optional field is null and left out.
+- Lengths, patterns and ranges are in each class's doc comment (`@property title at most 200
+  characters.`), for the screens' counters. The server checks them again whatever an app sends.
+
+Decode with `Json { ignoreUnknownKeys = true }`. A failure answer (`EmbedFailure`) lists the
+`error` values the server sends today; read it with a fallback, because a newer server may add one.
+To use another schema, add its name to the allowlist and run `npm run apps:api`; a staff schema
+is refused. CI (`npm run apps:api:check`) fails when they drift.
 
 ## Rules
 

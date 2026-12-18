@@ -29,6 +29,8 @@
     "apps:theme:check": "tsx scripts/contracts/app-theme.ts --check",
     "apps:database": "tsx scripts/contracts/app-database.ts",
     "apps:database:check": "tsx scripts/contracts/app-database.ts --check",
+    "apps:api": "tsx --tsconfig tsconfig.app.json scripts/contracts/app-api.ts",
+    "apps:api:check": "tsx --tsconfig tsconfig.app.json scripts/contracts/app-api.ts --check",
     "migrations:check": "tsx scripts/check-migration-versions.ts",
     "migration:new": "tsx scripts/new-migration.ts",
     "scan:bundle": "tsx scripts/scan-bundle-for-secrets.ts",
