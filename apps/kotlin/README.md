@@ -47,8 +47,8 @@ Staff and website-only locale files never reach the apps, and every locale file 
 
 ## Theme, brand and icons (APPS-2c)
 
-`npm run apps:theme` writes them from `src/styles/tokens.css`, `src/config/brand.ts` and the
-website's line icons (`NavIcon`, `ActionIcon`):
+`npm run apps:theme` writes them from `src/styles/tokens.css`, `src/config/brand.ts`, the
+website's line icons (`NavIcon`, `ActionIcon`) and the emblem (`public/brand/emblem-light.svg`):
 
 - `shared/ui/.../theme/GhemotocColors.kt`: every colour token by day (`GhemotocLightColors`) and at
   night (`GhemotocNightColors`), named like the CSS token in camel case (`--surface-box` is
@@ -60,6 +60,11 @@ website's line icons (`NavIcon`, `ActionIcon`):
 - `shared/core/.../GhemotocBrand.kt`: the product name, site and support address.
 - `iosApp/iosApp/Assets.xcassets`: the colour sets `AccentColor`, `ghemotoc.topBar` and `ghemotoc.page` (day and night), and `ghemotoc.<name>.imageset`, the iPhone tab bar's icons (home,
   library, write, profile, search) as template vectors.
+- `androidApp/src/main/res/`: `drawable/ic_launcher_foreground.xml` (the emblem in the day logo
+  colour, every point inside the adaptive icon's 66 dp safe circle), `drawable/ic_launcher_monochrome.xml`
+  (the same shape for themed icons) and `values[-night]/ghemotoc_launch_colors.xml`
+  (`ghemotoc_launch_background` = `--paper` by day and at night, `ghemotoc_icon_background` = the
+  day `--nav-glass`), from `scripts/contracts/app-launcher.ts`.
 
 CI (`npm run apps:theme:check`) fails when they drift.
 
