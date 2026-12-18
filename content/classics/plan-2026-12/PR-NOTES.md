@@ -26,3 +26,10 @@ scripts/classics/dec-load/layout.py runs on every book as it is packed, and was 
 - Running heads and folios inside sentences of scan-made books ("couverLE MAITRE DE FORGES 319 sation"): removed when they carry a page number or are glued to the word before and repeat the book's or a chapter's title. 65 in 8 books. The word check's scan side already drops running heads, so it is unchanged.
 - Chapter numbering that goes backwards (345 books): every one was compared with its source's own order, by finding each chapter's opening words in the source text. All follow the source: the numbering restarts by Part or Book. Two apparent exceptions were a match on a contents list and on a passage printed twice in the source, not a misplaced chapter.
 - The read-through counts Chinese, Japanese and similar texts by characters (two to a word): complete Tang quatrains had waited as "only 1 word". Assamese, Odia, Malay and Javanese scripts were added.
+
+### Before the load (18 Dec)
+- 154 books were the same text from the same source as another book (a live one or another December row): the December copy is held out. Five official anthems are kept although an older live copy exists, because the flag belongs on the new one; the older live copies go to the live re-check.
+- 25 Bahá'í books came from Gutenberg files marked copyrighted (non-commercial use only, no changes): held out as not free.
+- Denmark's two official anthems are now one book; God Save the King carries the United Kingdom's flag (it had Antigua's); "Preamble" (Micronesia's constitution) is not an anthem and is held out.
+- 2,193 books are hidden in more than 60 countries (most of the science fiction, public domain in the United States only). The database allows at most 60 (COUNTRY-1), so they sit in works-decwidea and works-decwideb and wait for that limit to be raised; nothing else changes for them.
+- The extremist works' own pack (works-histdoc) holds 20 books; Spitalul, Coranul, Talmudul… is held out because its author's footnotes did not come through.
