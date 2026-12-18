@@ -2,7 +2,7 @@
 
 Tags as one idea with a name in each language, the recommended tags, and the staff queue where
 the moderation team approves, renames or rejects the tags writers add (CMS-1e; Robert's tag task,
-30 Oct 2026), and the rank badges a story's cover shows for its tags (CMS-1g). The tag box itself stays in `src/features/writing/components/TagInput.tsx`.
+30 Oct 2026) and links each tag to a genre and a mood (TAGLINKS-1), and the rank badges a story's cover shows for its tags (CMS-1g). The tag box itself stays in `src/features/writing/components/TagInput.tsx`.
 
 - `lib/tagCatalogue.ts`: shows a tag in the interface language and recognises a name typed in
   another language ("fantezie" is Fantasy in English), with the same rule as the database's

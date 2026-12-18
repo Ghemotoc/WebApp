@@ -7245,6 +7245,55 @@ COMMENT ON FUNCTION "public"."admin_link_returning_user"("target_case_id" "uuid"
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_link_tag"("tag_id" "uuid", "genre_slug" "text", "mood_slug" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  before_tag public.tags;
+  chosen_genre text := nullif(btrim(coalesce(admin_link_tag.genre_slug, '')), '');
+  chosen_mood text := nullif(btrim(coalesce(admin_link_tag.mood_slug, '')), '');
+  genre_rating public.story_rating;
+begin
+  perform public.require_tag_staff();
+  -- Step 1: the tag, which must not be rejected.
+  select * into before_tag from public.tags where tags.id = admin_link_tag.tag_id for update;
+  if before_tag.id is null or before_tag.status = 'rejected' then
+    raise exception 'There is no tag to link with that id.' using errcode = 'no_data_found';
+  end if;
+  -- Step 2: the genre must exist and be open to every age (a tag can sit on any story).
+  if chosen_genre is not null then
+    select genres.minimum_rating into genre_rating from public.genres where genres.slug = chosen_genre;
+    if genre_rating is null then
+      raise exception 'There is no genre with that key.' using errcode = 'check_violation', hint = 'genre:unknown';
+    end if;
+    if genre_rating <> 'all_ages' then
+      raise exception 'Only a genre open to every age can be linked to a tag.'
+        using errcode = 'check_violation', hint = 'genre:adult';
+    end if;
+  end if;
+  -- Step 3: the mood must exist.
+  if chosen_mood is not null and not exists (select 1 from public.moods where moods.slug = chosen_mood) then
+    raise exception 'There is no mood with that key.' using errcode = 'check_violation', hint = 'mood:unknown';
+  end if;
+  -- Step 4: save, then the audit log.
+  update public.tags set genre_slug = chosen_genre, mood_slug = chosen_mood
+  where tags.id = before_tag.id;
+  perform public.log_staff_action(
+    'tag.linked', 'tags', before_tag.id::text, null, null,
+    jsonb_build_object('name', before_tag.name, 'genre', before_tag.genre_slug, 'mood', before_tag.mood_slug),
+    jsonb_build_object('name', before_tag.name, 'genre', chosen_genre, 'mood', chosen_mood));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_link_tag"("tag_id" "uuid", "genre_slug" "text", "mood_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_link_tag"("tag_id" "uuid", "genre_slug" "text", "mood_slug" "text") IS 'TAGLINKS-1: links a tag to a genre (open to every age) and a mood, or clears them; tag staff; logged as tag.linked.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_list_accounts"("page_number" integer DEFAULT 1, "page_size" integer DEFAULT 5, "status_filter" "public"."account_status" DEFAULT NULL::"public"."account_status", "country_filter" "text" DEFAULT NULL::"text", "age_band_filter" "public"."age_band" DEFAULT NULL::"public"."age_band", "joined_since" "date" DEFAULT NULL::"date", "seen_since" "date" DEFAULT NULL::"date", "sort_order" "text" DEFAULT 'newest'::"text") RETURNS TABLE("user_id" "uuid", "handle" "text", "pen_name" "text", "email_masked" "text", "country_code" "text", "age_band" "public"."age_band", "joined_at" timestamp with time zone, "last_used_on" "date", "account_status" "public"."account_status", "sanction_kinds" "public"."sanction_kind"[], "open_case_count" integer, "total_count" bigint)
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -7616,7 +7665,7 @@ COMMENT ON FUNCTION "public"."admin_list_staff"() IS 'Everyone with a staff role
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_list_tags"("which_tags" "text") RETURNS TABLE("tag_id" "uuid", "name" "text", "status" "public"."tag_status", "is_recommended" boolean, "story_count" bigint, "names" "jsonb", "missing_languages" "text"[], "created_at" timestamp with time zone)
+CREATE OR REPLACE FUNCTION "public"."admin_list_tags"("which_tags" "text") RETURNS TABLE("tag_id" "uuid", "name" "text", "status" "public"."tag_status", "is_recommended" boolean, "story_count" bigint, "names" "jsonb", "missing_languages" "text"[], "created_at" timestamp with time zone, "genre_slug" "text", "mood_slug" "text", "suggested_genre_slug" "text", "suggested_mood_slug" "text")
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -7625,6 +7674,7 @@ begin
   return query
   with named as (
     select tags.id, tags.name, tags.status, tags.is_recommended, tags.created_at,
+      tags.genre_slug, tags.mood_slug,
       (select count(*) from public.story_tags where story_tags.tag_id = tags.id) as story_count,
       coalesce((select jsonb_object_agg(tag_names.language_code, tag_names.name)
         from public.tag_names where tag_names.tag_id = tags.id), '{}'::jsonb) as names,
@@ -7636,8 +7686,10 @@ begin
     from public.tags
   )
   select named.id, named.name, named.status, named.is_recommended, named.story_count, named.names,
-    named.missing_languages, named.created_at
+    named.missing_languages, named.created_at, named.genre_slug, named.mood_slug,
+    suggestion.suggested_genre_slug, suggestion.suggested_mood_slug
   from named
+  cross join lateral public.tag_link_suggestion(named.id) as suggestion
   where case which_tags
       when 'waiting' then named.status = 'waiting'
       when 'missing' then named.status = 'approved' and cardinality(named.missing_languages) > 0
@@ -7653,7 +7705,7 @@ $$;
 ALTER FUNCTION "public"."admin_list_tags"("which_tags" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_list_tags"("which_tags" "text") IS 'The tags waiting for staff, missing a name, or approved, with story counts and names; moderation staff only (CMS-1e).';
+COMMENT ON FUNCTION "public"."admin_list_tags"("which_tags" "text") IS 'The tags waiting for staff, missing a name, or approved, with story counts, names, genre and mood links and the suggested links; tag staff only (CMS-1e, TAGLINKS-1).';
 
 
 
@@ -65197,13 +65249,22 @@ CREATE OR REPLACE FUNCTION "public"."story_genre_name"("target_story_id" "uuid",
     SET "search_path" TO ''
     AS $$
   select coalesce(
-    -- Step 1: the writer's first genre (S1-E3-01), the words people search with.
+    -- Step 1: the writer's first genre (S1-E3-01).
     (select case when public.story_names_in_romanian(story_language) then genres.name_ro
                  else genres.name_en end
      from public.stories
      join public.genres on genres.slug = stories.genre_slugs[1]
      where stories.id = target_story_id),
-    -- Step 2: otherwise the first recommended tag, as before (CALM-9s).
+    -- Step 2: the genre staff linked to one of its tags (TAGLINKS-1), first tag first.
+    (select case when public.story_names_in_romanian(story_language) then genres.name_ro
+                 else genres.name_en end
+     from public.story_tags
+     join public.tags on tags.id = story_tags.tag_id
+     join public.genres on genres.slug = tags.genre_slug
+     where story_tags.story_id = target_story_id and tags.status = 'approved'
+     order by story_tags.created_at, tags.name
+     limit 1),
+    -- Step 3: otherwise the first recommended tag, as before (CALM-9s).
     (select coalesce(
               (select tag_names.name from public.tag_names
                where tag_names.tag_id = tags.id and tag_names.language_code = story_language
@@ -65221,7 +65282,7 @@ $$;
 ALTER FUNCTION "public"."story_genre_name"("target_story_id" "uuid", "story_language" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_genre_name"("target_story_id" "uuid", "story_language" "text") IS 'CALM-9s, STORYLABELS-1: a story''s first genre in its language, else its first approved recommended tag: the genre in its footer sentence, page title and JSON-LD.';
+COMMENT ON FUNCTION "public"."story_genre_name"("target_story_id" "uuid", "story_language" "text") IS 'CALM-9s, STORYLABELS-1, TAGLINKS-1: a story''s first genre in its language, else its first tag''s linked genre, else its first approved recommended tag.';
 
 
 
@@ -66650,18 +66711,36 @@ CREATE OR REPLACE FUNCTION "public"."story_search_tags"("target_story_id" "uuid"
     join public.moods on moods.slug = picked.slug
     where stories.id = target_story_id
     union all
-    -- Step 3: the approved tags, as before (in the story's language when the tag has a name in it).
+    -- Step 3: the genres and moods staff linked to its approved tags (TAGLINKS-1).
+    select case when public.story_names_in_romanian(story_language) then linked.name_ro
+                else linked.name_en end,
+           3, row_number() over (order by linked.added_at, linked.kind)
+    from (
+      select genres.name_en, genres.name_ro, story_tags.created_at as added_at, 1 as kind
+      from public.story_tags
+      join public.tags on tags.id = story_tags.tag_id
+      join public.genres on genres.slug = tags.genre_slug
+      where story_tags.story_id = target_story_id and tags.status = 'approved'
+      union all
+      select moods.name_en, moods.name_ro, story_tags.created_at, 2
+      from public.story_tags
+      join public.tags on tags.id = story_tags.tag_id
+      join public.moods on moods.slug = tags.mood_slug
+      where story_tags.story_id = target_story_id and tags.status = 'approved'
+    ) as linked
+    union all
+    -- Step 4: the approved tags, as before (in the story's language when the tag has a name in it).
     select coalesce(
              (select tag_names.name from public.tag_names
               where tag_names.tag_id = tags.id and tag_names.language_code = story_language
               limit 1),
              tags.name),
-           3, row_number() over (order by story_tags.created_at)
+           4, row_number() over (order by story_tags.created_at)
     from public.story_tags
     join public.tags on tags.id = story_tags.tag_id
     where story_tags.story_id = target_story_id and tags.status = 'approved'
   ),
-  -- Step 4: each name once (a tag that repeats a genre's name is left out), in order.
+  -- Step 5: each name once, in order.
   first_of_each as (
     select distinct on (lower(labels.name)) labels.name, labels.source, labels.place
     from labels
@@ -66676,7 +66755,7 @@ $$;
 ALTER FUNCTION "public"."story_search_tags"("target_story_id" "uuid", "story_language" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_search_tags"("target_story_id" "uuid", "story_language" "text") IS 'S1-E11-36, STORYLABELS-1: a story''s genres, moods and approved tags in its language, at most ten, for link previews and search keywords.';
+COMMENT ON FUNCTION "public"."story_search_tags"("target_story_id" "uuid", "story_language" "text") IS 'S1-E11-36, STORYLABELS-1, TAGLINKS-1: a story''s genres, moods, its tags'' linked genres and moods, then its approved tags, in its language, at most ten.';
 
 
 
@@ -68130,6 +68209,42 @@ ALTER FUNCTION "public"."tag_for_name"("typed_name" "text", "preferred_language"
 
 
 COMMENT ON FUNCTION "public"."tag_for_name"("typed_name" "text", "preferred_language" "text", "include_waiting" boolean) IS 'The approved (or, for writers, waiting) tag a typed name stands for, in any language (CMS-1e).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."tag_link_suggestion"("target_tag_id" "uuid") RETURNS TABLE("suggested_genre_slug" "text", "suggested_mood_slug" "text")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select
+    -- Step 1: the genre the tag's stories carry most often.
+    (select genres.slug
+     from public.story_tags
+     join public.stories on stories.id = story_tags.story_id
+     cross join lateral unnest(stories.genre_slugs) as picked (slug)
+     join public.genres on genres.slug = picked.slug
+     where story_tags.tag_id = target_tag_id and genres.minimum_rating = 'all_ages'
+     group by genres.slug, genres.position
+     order by count(*) desc, genres.position
+     limit 1),
+    -- Step 2: the mood the tag names in so many words (#sad, #trist, #feel_good).
+    (select moods.slug
+     from public.tags
+     join public.moods
+       on public.normalise_tag(moods.name_en) = tags.normalised_name
+       or public.normalise_tag(moods.name_ro) = tags.normalised_name
+       or public.normalise_tag(replace(moods.slug, '_', ' ')) = tags.normalised_name
+       or moods.slug = tags.normalised_name
+     where tags.id = target_tag_id
+     order by moods.position
+     limit 1);
+$$;
+
+
+ALTER FUNCTION "public"."tag_link_suggestion"("target_tag_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."tag_link_suggestion"("target_tag_id" "uuid") IS 'TAGLINKS-1: the genre most of a tag''s stories carry and the mood its word names, suggested to staff.';
 
 
 
@@ -76633,6 +76748,8 @@ CREATE TABLE IF NOT EXISTS "public"."tags" (
     "decided_by_user_id" "uuid",
     "decided_at" timestamp with time zone,
     "decision_reason" "text",
+    "genre_slug" "text",
+    "mood_slug" "text",
     CONSTRAINT "tags_decision_reason_length" CHECK ((("decision_reason" IS NULL) OR ("char_length"("decision_reason") <= 300))),
     CONSTRAINT "tags_name_length" CHECK ((("char_length"("name") >= 1) AND ("char_length"("name") <= 40))),
     CONSTRAINT "tags_normalised_name_matches" CHECK (("normalised_name" = "public"."normalise_tag"("name")))
@@ -76648,6 +76765,14 @@ Every tag writers have used, once per normalised form; written only by create_st
 
 
 COMMENT ON COLUMN "public"."tags"."status" IS 'waiting (only the writer sees it), approved (everyone) or rejected (taken off every story) (CMS-1e).';
+
+
+
+COMMENT ON COLUMN "public"."tags"."genre_slug" IS 'TAGLINKS-1: the genre an approved tag stands for (open to every age), or null; staff set it with admin_link_tag().';
+
+
+
+COMMENT ON COLUMN "public"."tags"."mood_slug" IS 'TAGLINKS-1: the mood an approved tag stands for, or null; staff set it with admin_link_tag().';
 
 
 
@@ -84065,6 +84190,16 @@ ALTER TABLE ONLY "public"."tags"
 
 
 
+ALTER TABLE ONLY "public"."tags"
+    ADD CONSTRAINT "tags_genre_slug_fkey" FOREIGN KEY ("genre_slug") REFERENCES "public"."genres"("slug") ON UPDATE CASCADE ON DELETE SET NULL;
+
+
+
+ALTER TABLE ONLY "public"."tags"
+    ADD CONSTRAINT "tags_mood_slug_fkey" FOREIGN KEY ("mood_slug") REFERENCES "public"."moods"("slug") ON UPDATE CASCADE ON DELETE SET NULL;
+
+
+
 ALTER TABLE ONLY "public"."teacher_checks"
     ADD CONSTRAINT "teacher_checks_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
@@ -87352,6 +87487,11 @@ GRANT ALL ON FUNCTION "public"."admin_lift_sanction"("target_sanction_id" "uuid"
 
 REVOKE ALL ON FUNCTION "public"."admin_link_returning_user"("target_case_id" "uuid", "other_handle" "text", "reason_given" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_link_returning_user"("target_case_id" "uuid", "other_handle" "text", "reason_given" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_link_tag"("tag_id" "uuid", "genre_slug" "text", "mood_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_link_tag"("tag_id" "uuid", "genre_slug" "text", "mood_slug" "text") TO "authenticated";
 
 
 
@@ -95484,6 +95624,10 @@ REVOKE ALL ON FUNCTION "public"."support_ticket_history"("target_ticket_id" "uui
 
 
 REVOKE ALL ON FUNCTION "public"."tag_for_name"("typed_name" "text", "preferred_language" "text", "include_waiting" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."tag_link_suggestion"("target_tag_id" "uuid") FROM PUBLIC;
 
 
 

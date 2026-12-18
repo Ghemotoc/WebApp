@@ -12172,8 +12172,10 @@ export type Database = {
           decided_at: string | null;
           decided_by_user_id: string | null;
           decision_reason: string | null;
+          genre_slug: string | null;
           id: string;
           is_recommended: boolean;
+          mood_slug: string | null;
           name: string;
           normalised_name: string;
           status: Database['public']['Enums']['tag_status'];
@@ -12185,8 +12187,10 @@ export type Database = {
           decided_at?: string | null;
           decided_by_user_id?: string | null;
           decision_reason?: string | null;
+          genre_slug?: string | null;
           id?: string;
           is_recommended?: boolean;
+          mood_slug?: string | null;
           name: string;
           normalised_name: string;
           status?: Database['public']['Enums']['tag_status'];
@@ -12197,8 +12201,10 @@ export type Database = {
           decided_at?: string | null;
           decided_by_user_id?: string | null;
           decision_reason?: string | null;
+          genre_slug?: string | null;
           id?: string;
           is_recommended?: boolean;
+          mood_slug?: string | null;
           name?: string;
           normalised_name?: string;
           status?: Database['public']['Enums']['tag_status'];
@@ -12211,6 +12217,20 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tags_genre_slug_fkey';
+            columns: ['genre_slug'];
+            isOneToOne: false;
+            referencedRelation: 'genres';
+            referencedColumns: ['slug'];
+          },
+          {
+            foreignKeyName: 'tags_mood_slug_fkey';
+            columns: ['mood_slug'];
+            isOneToOne: false;
+            referencedRelation: 'moods';
+            referencedColumns: ['slug'];
           },
         ];
       };
@@ -13420,6 +13440,10 @@ export type Database = {
         Args: { other_handle: string; reason_given: string; target_case_id: string };
         Returns: string;
       };
+      admin_link_tag: {
+        Args: { genre_slug: string; mood_slug: string; tag_id: string };
+        Returns: undefined;
+      };
       admin_list_accounts: {
         Args: {
           age_band_filter?: Database['public']['Enums']['age_band'];
@@ -13538,12 +13562,16 @@ export type Database = {
         Args: { which_tags: string };
         Returns: {
           created_at: string;
+          genre_slug: string;
           is_recommended: boolean;
           missing_languages: string[];
+          mood_slug: string;
           name: string;
           names: Json;
           status: Database['public']['Enums']['tag_status'];
           story_count: number;
+          suggested_genre_slug: string;
+          suggested_mood_slug: string;
           tag_id: string;
         }[];
       };
@@ -21463,6 +21491,13 @@ export type Database = {
       tag_for_name: {
         Args: { include_waiting?: boolean; preferred_language?: string; typed_name: string };
         Returns: string;
+      };
+      tag_link_suggestion: {
+        Args: { target_tag_id: string };
+        Returns: {
+          suggested_genre_slug: string;
+          suggested_mood_slug: string;
+        }[];
       };
       tag_name_problems: { Args: { names: Json; target_tag_id: string }; Returns: string[] };
       tag_page_story_minimum: { Args: Record<PropertyKey, never>; Returns: number };
