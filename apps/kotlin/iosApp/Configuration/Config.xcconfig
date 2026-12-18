@@ -1,4 +1,8 @@
 // Settings for the iPhone app (APPS-1). The app ID is the same as on Android (master plan, 1 Dec 2026).
+// The name under the app icon (APP_DISPLAY_NAME) comes from Brand.xcconfig, generated from
+// src/config/brand.ts (APPS-2g), so renaming the product never needs an edit here.
+#include "Brand.xcconfig"
+
 // TEAM_ID stays empty until Robert's Apple developer account exists; builds are unsigned until then.
 TEAM_ID=
 PRODUCT_NAME=Ghemotoc
