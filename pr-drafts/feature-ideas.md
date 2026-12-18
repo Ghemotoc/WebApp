@@ -10,6 +10,10 @@ Format when sent: a user story (As a, I want, so that), Given/When/Then criteria
 
 ## Sent
 
+### Sent 18 Dec 2026 (doc "Product: feature ideas", Tracker rows plus category tabs; also sent to DESIGN to draw, Robert's 06:47 UTC rule)
+
+IDEA-20261218-1 to 10: A sleep timer for read-aloud (Reading); "If you liked this, try" picked by the writer (Discovery); Find and replace across every chapter (Writing tools); Where readers stop reading in a chapter (Writer growth); Keep a comment I was writing if I leave the page (Comments); A shared word goal for a space (Spaces); A checklist the teacher adds to an assignment (Schools); Hide comments and posts with words I choose (Safety); A list of keyboard shortcuts on the ? key (Accessibility); Read a classic side by side with its translation (Languages). Top 3 for Robert: hidden words, find and replace, writer-picked "If you liked this, try". Totals: 494 ideas, 440 waiting.
+
 ### Sent 17 Dec 2026 (doc "Product: feature ideas", Tracker rows plus category tabs; also sent to DESIGN to draw, Robert's 06:47 UTC rule; ran late, about 16:30 Stockholm)
 
 IDEA-20261217-1 to 10: Share a link that opens at one line (Reading); A story trailer card for Stories and Reels (Discovery); Words per point of view in the Atlas (Writing tools); One question for readers at the end of a chapter (Writer growth); Reply by quoting part of a comment (Comments); A space's book of the month (Spaces); A class launch day where every story goes out together (Schools); Tell me when my account signs in on a new device (Safety); Say invented names right in read-aloud (Accessibility); "I'd read this in my language" for writers (Languages). Top 3 for Robert: new-device sign-in alert, story trailer card, one question for readers. Totals: 484 ideas, 430 waiting.
