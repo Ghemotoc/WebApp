@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.4, 15 December 2026. A lawyer reviews it before launch.**
+**Version 1.5, 18 December 2026. A lawyer reviews it before launch.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -82,8 +82,7 @@ Age check in the UK, Australia and Brazil. If you join from one of these countri
 **In short**
 
 - To run your account and show your work to readers.
-- To keep people safe: moderation and picture checks.
-- To keep people safe: age checks, parental consent and moderation.
+- To keep people safe, through age checks, parental consent, moderation and picture checks.
 - We use your data to give you the service you signed up for, because the law requires it, or to keep ghemotoc safe. A few optional extras need your consent. Each use and its reason is listed below.
 
 **Full text**
@@ -283,7 +282,7 @@ Records the law makes us keep
 
 **In short**
 
-- See your data and download it from Settings: a full copy you can open in other apps, plus your stories as Word files.
+- See your data and download it from Settings, as a full copy you can open in other apps plus your stories as Word files.
 - Correct it, delete it or object to how we use it.
 - Complain to IMY, the Swedish data protection authority, or the one where you live.
 
@@ -350,6 +349,7 @@ Every new script or stored item is checked before it goes live, so this list sta
 
 - Version 1.0 (10 December 2026): full date of birth instead of year of birth (Robert, 9 Dec 2026), with the reason given for minimisation (GDPR art. 5(1)(c)); Didit only in the UK, Australia and Brazil, its lines hidden until it is live and those countries stay closed until then (Robert, 10 Dec 2026); parent or guardian consent and the under-18 protections shown, because under-18s join from this release (Robert, 10 Dec 2026), with the consent age taken from the member's country (GDPR art. 8) instead of a fixed 16; existing members asked at their next sign-in; Cloudflare Workers AI named as processor for smart search, which stays off until this version is live. Proof of age (Robert, 11 Dec 2026): when an age check doesn't match the date of birth, the member sends proof of age through a support ticket; staff check it and the file is deleted at the decision, 30 days at most (GDPR art. 5(1)(c) and (e)); the old "never any ID document" promise is replaced. Certificates (Robert, 11 Dec 2026): pupils get certificates with their pen name or username only; a teacher may export class certificates with real names. Read here (DESIGN's reading, not Robert's words) as names typed by the teacher at export and never stored, which removes the 17 Oct 2026 exception that stored a pupil's real name for 30 days; if the names are ever stored or generated on our servers, this notice must say so (lawyer question). The whole, unredacted document is asked for (Robert, 11 Dec 2026) so staff can spot a fake; minimisation rests on looking only at the date of birth and authenticity, copying nothing else and deleting the file at the decision (lawyer question on national ID numbers). Update the record of processing, the retention schedule and the DPIA in the same release. Lawyer questions: docs/for-the-lawyer.md, "Terms and Community guidelines 1.0".
 - Version 1.4 (15 December 2026): section 4 says search engines and AI tools can read story front pages and the profiles of members 18 and over (Robert, 15 Dec 2026, 06:50 UTC: "adult profiles should be open"), on legitimate interest (GDPR art. 6(1)(f)); under-18 profiles, chapters, messages and reading lists stay closed. Lawyer question: whether opening adult profiles to AI tools needs a balancing test on file and an objection route (art. 21) beyond the profile's own visibility setting.
+- Version 1.5 (18 December 2026): Plain-language pass (18 Dec 2026, skill plain-cause-and-effect): short versions only, colons and semicolons turned into plain sentences, duplicate lines merged; the full text and its meaning are unchanged. Not an important change.
 - Version 1.3 (12 December 2026): the Didit age check goes live in the UK, Australia and Brazil (Robert, 12 Dec 2026, 11:58 UTC: no lawyer budget yet, so it goes live before the lawyer's answers, which stay on the list). The age_check lines are shown; Didit's region (AWS Ireland, eu-west-1, from Didit's DPA and data residency page) and its US sub-processors (Didit's sub-processor list, safeguards per section 8 of its DPA) are named; retention: we delete each Didit session through its API once the result arrives, with Didit's retention set to its 1-month minimum as a backstop (GDPR art. 5(1)(e)). Didit's DPA is Annex 2 of its Business Terms, accepted in the Didit console before didit_live goes on (art. 28).
 - Version 1.2 (12 December 2026, approved by Robert at 07:30 UTC): "Remind me next term" and reader quotes on consent (GDPR art. 6(1)(a)), quotes asked only of members at or over their country's consent age (art. 8); sign-in lines shown, now that Google sign-in and passkeys are live, with Discord added (Facebook dropped by Robert, 12 Dec 2026); passkeys and sign-in links and codes named. The music and video sentence moves to its own paragraph so it stays hidden while players are off. The teacher reminder and reader quote lines stay hidden (groups remind_next_term and reader_quotes) until those features are built; social_login_discord goes on with this version. Lawyer questions: docs/for-the-lawyer.md, "Privacy 1.2".
 

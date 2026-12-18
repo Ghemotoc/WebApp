@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.4, 15 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.5, 18 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -80,8 +80,7 @@ Verificarea vârstei în Regatul Unit, Australia și Brazilia. Dacă te înscrii
 **Pe scurt**
 
 - Ca să-ți administrăm contul și să-ți arătăm textele cititorilor.
-- Ca să-i ținem pe oameni în siguranță: moderarea și verificarea imaginilor.
-- Ca să-i ținem pe oameni în siguranță: verificarea vârstei, acordul părinților și moderarea.
+- Ca să-i ținem pe oameni în siguranță, prin verificarea vârstei, acordul părinților, moderare și verificarea imaginilor.
 - Îți folosim datele ca să-ți oferim serviciul pentru care te-ai înscris, pentru că legea o cere sau ca să ținem ghemotoc în siguranță. Câteva extra opționale au nevoie de acordul tău. Fiecare folosire și motivul ei sunt enumerate mai jos.
 
 **Text complet**
@@ -281,7 +280,7 @@ Evidențe pe care legea ne obligă să le păstrăm
 
 **Pe scurt**
 
-- Îți vezi datele și le descarci din Setări: o copie completă pe care o poți deschide în alte aplicații, plus poveștile tale ca fișiere Word.
+- Îți vezi datele și le descarci din Setări, ca o copie completă pe care o poți deschide în alte aplicații, plus poveștile tale ca fișiere Word.
 - Le corectezi, le ștergi sau te opui felului în care le folosim.
 - Faci o plângere la IMY, autoritatea suedeză pentru protecția datelor, sau la cea din țara ta.
 

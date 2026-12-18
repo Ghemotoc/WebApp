@@ -1,6 +1,6 @@
 # Termeni de utilizare
 
-**Versiunea 1.5, 18 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.6, 18 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -34,10 +34,9 @@ Dacă citești ghemotoc fără cont, secțiunile 6, 7, 8 și 16 se aplică și �
 
 **Pe scurt**
 
-- Vârsta minimă de înscriere depinde de țara în care locuiești. „Vârste pe țări”, sub acești termeni, o arată.
+- Vârsta minimă de înscriere depinde de țara în care locuiești. Lista „Vârste pe țări” de sub acești termeni o arată.
 - Îți cerem data completă a nașterii. Trebuie să fie adevărată. Nimeni altcineva de pe ghemotoc nu o vede.
 - În Regatul Unit, Australia și Brazilia, Didit îți verifică și vârsta când te înscrii. Noi primim doar rezultatul.
-- Încă nu te poți înscrie din Regatul Unit, Australia sau Brazilia.
 - Dacă data nașterii se dovedește falsă, închidem contul.
 - Dacă ai sub vârsta de acord din țara ta (16 ani în România), e nevoie și de acordul unui părinte sau tutore.
 
@@ -52,8 +51,6 @@ Vârsta. Vârsta minimă de înscriere depinde de țara în care locuiești. „
 Data nașterii. Când te înscrii, îți cerem data completă a nașterii. O folosim ca să aplicăm regulile de vârstă în ziua potrivită: ce povești poți vedea, protecțiile pentru cei sub 18 ani și pasul cu părintele sau tutorele acolo unde țara ta îl cere. Nimeni altcineva de pe ghemotoc nu îți poate vedea data nașterii, vârsta sau vreun rezultat al verificării. Nu îți poți schimba singur data nașterii; dacă ai greșit, scrie-ne și o corectăm după ce ne convingem că noua dată e corectă.
 
 Data nașterii trebuie să fie adevărată. O dată a nașterii falsă încalcă acești termeni. Dacă avem motive serioase să credem că o dată a nașterii e falsă, de exemplu din cauza unei raportări, a ceva ce ai publicat sau a ceva ce ne-ai spus, îți putem cere să-ți confirmi vârsta cu Didit sau cu un om din echipa noastră. Cât timp verificăm, contul tău poate doar să citească. Dacă data nașterii era falsă sau nu îți confirmi vârsta în 14 zile, închidem contul și se aplică regulile de închidere din secțiunea 15. Dacă ești părinte sau tutore și crezi că copilul tău s-a înscris cu o dată a nașterii falsă, scrie-ne și ne ocupăm.
-
-Înscrierea din Regatul Unit, Australia sau Brazilia. Legea din aceste țări cere platformelor să verifice vârsta cum trebuie, iar verificarea noastră de acolo nu e încă gata, așa că deocamdată nu te poți înscrie din aceste țări.
 
 Verificarea vârstei în Regatul Unit, Australia și Brazilia. Legea din aceste țări cere platformelor să verifice vârsta cum trebuie, așa că, dacă te înscrii din una dintre ele, Didit îți verifică vârsta ca parte a înscrierii. Tu alegi cum: un selfie rapid care îți estimează vârsta sau un act de identitate. Didit ne spune doar rezultatul (de exemplu „18 ani sau peste”), cum s-a făcut verificarea și când. Nu primim niciodată fotografia sau actul. Până trece o verificare, contul tău poate doar să citească. Dacă estimarea nu se potrivește cu data nașterii pe care ai dat-o, nu închidem niciodată contul doar pe baza estimării: deschidem un tichet de asistență și îți cerem o dovadă a vârstei (documentul întreg, nu o copie acoperită sau tăiată), pe care o verifică un om din echipa noastră (Nota de confidențialitate, „Dovada vârstei”). Dacă nicio verificare nu trece în 14 zile și nu ai trimis o dovadă a vârstei, ștergem contul. Putem adăuga verificarea și în alte țări când legea lor o cere și le spunem întâi membrilor de acolo.
 
@@ -181,7 +178,7 @@ Fiecare încălcare confirmată a drepturilor de autor înseamnă o abatere. O a
 
 - Un om citește fiecare raportare. Cele mai grave vin primele.
 - Orice încălcare poate închide un cont imediat. Încălcarea legii sau a regulilor de siguranță îl închide mereu.
-- Pentru Regulile comunității de obicei avertizăm întâi: trei avertismente, apoi contul se închide.
+- Pentru Regulile comunității de obicei avertizăm întâi, iar după trei avertismente contul se închide.
 - Nu îți edităm niciodată cuvintele și afli mereu de ce.
 
 **Text complet**
@@ -282,7 +279,7 @@ Linkurile din povești și postări duc la site-uri pe care nu le controlăm.
 
 **Pe scurt**
 
-- Schimbări importante: anunț cu cel puțin 30 de zile înainte, iar tu le accepți înainte să publici din nou.
+- Anunțăm o schimbare importantă cu cel puțin 30 de zile înainte, iar tu o accepți înainte să publici din nou.
 - O schimbare nu se aplică niciodată trecutului.
 
 **Text complet**

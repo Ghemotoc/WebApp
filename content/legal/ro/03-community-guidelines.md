@@ -1,6 +1,6 @@
 # Regulile comunității
 
-**Versiunea 1.2, 18 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.3, 18 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -21,7 +21,7 @@ Se aplică peste tot: povești, capitole, comentarii, forumuri, spații, profilu
 **Pe scurt**
 
 - Poveștile pot explora violența, cruzimea, doliul, abuzul și crima.
-- Ce nu poate face o poveste: să sexualizeze copii, să învețe cum se face rău în realitate sau să țintească oameni reali.
+- O poveste nu poate sexualiza copii, nu poate învăța cum se face rău în realitate și nu poate ținti oameni reali.
 
 **Text complet**
 
@@ -92,7 +92,7 @@ Autovătămarea și sinuciderea. Poveștile le pot explora cu grijă și cu clas
 
 - Nu copia scrisul altora.
 - Fan fiction-ul, parodia și ficțiunea despre persoane reale au regulile lor.
-- Clasifică după partea cea mai puternică; o clasificare nu face niciodată permis un conținut interzis.
+- Clasifică după partea cea mai puternică. O clasificare nu face niciodată permis un conținut interzis.
 
 **Text complet**
 
@@ -138,7 +138,7 @@ Raportează, nu face dreptate pe cont propriu: nu numi, nu face de rușine și n
 
 - Încălcarea regulilor poate închide un cont imediat, fără avertisment.
 - Încălcarea legii sau a regulilor de siguranță îl închide mereu.
-- Pentru restul, de obicei avertizăm întâi: trei avertismente, apoi contul se închide.
+- Pentru restul, de obicei avertizăm întâi, iar după trei avertismente contul se închide.
 - Îți spunem mereu de ce și poți contesta.
 
 **Text complet**
