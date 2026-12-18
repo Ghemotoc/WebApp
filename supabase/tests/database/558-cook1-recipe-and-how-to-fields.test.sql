@@ -17,7 +17,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(19);
+select plan(20);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -108,13 +108,27 @@ select is(public.save_chapter_layout_fields('cookrec1',
     (select draft_version from public.chapters where code = 'cookrec1')) -> 'missing', '[]'::jsonb,
   'once filled in, nothing is missing');
 select lives_ok($$ select public.publish_chapter('cookrec1') $$, 'and the recipe is published');
+select pg_temp.as_owner();
+select is((select published_layout_fields #> '{ingredients,0,item}' from public.chapters where code = 'cookrec1'),
+  '"plums"'::jsonb, 'publishing copies the draft fields to the published ones');
+
+-- A published recipe and a published prose chapter on the second seed story, as the play reader
+-- test (429) lays them out, for what readers get.
+insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count,
+  status, published_title, published_body, published_word_count, first_published_at, layout,
+  draft_layout_fields, published_layout_fields)
+values
+  ('00000000-0000-4000-9000-000000000002', '00000000-0000-4000-8000-000000000001', 'cookrd01', 1,
+   'Dumplings', 'x', 2, 'published', 'Dumplings', 'Boil them.', 2, now(), 'recipe',
+   '{}', '{"ingredients": [{"quantity": 12, "item": "plums"}]}'),
+  ('00000000-0000-4000-9000-000000000002', '00000000-0000-4000-8000-000000000001', 'cookrd02', 2,
+   'After', 'x', 3, 'published', 'After', 'The lift stopped.', 3, now(), 'prose', null, null);
+update public.stories set first_published_at = now(), last_chapter_published_at = now()
+where id = '00000000-0000-4000-9000-000000000002';
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000007');
-select is(public.get_chapter((select slug from public.stories where id = '00000000-0000-4000-9000-000000000001'),
-    'cookrec1') #> '{layout_fields,ingredients,0,item}', '"plums"'::jsonb,
-  'a reader gets the recipe''s fields with the chapter');
-select is(public.get_chapter((select slug from public.stories where id = '00000000-0000-4000-9000-000000000001'),
-    (select code from public.chapters where story_id = '00000000-0000-4000-9000-000000000001'
-       and status = 'published' and layout = 'prose' order by position limit 1)) -> 'layout_fields', 'null'::jsonb,
+select is(public.get_chapter('the-girl-who-fixed-radios-seed02', 'cookrd01') #> '{layout_fields,ingredients,0,item}',
+  '"plums"'::jsonb, 'a reader gets the recipe''s fields with the chapter');
+select is(public.get_chapter('the-girl-who-fixed-radios-seed02', 'cookrd02') -> 'layout_fields', 'null'::jsonb,
   'a prose chapter carries no fields');
 
 select * from finish();
