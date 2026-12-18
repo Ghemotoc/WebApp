@@ -104,3 +104,11 @@ Robert chose "Yes, after a law check" (card, 20:42 UTC). Rule used: the death ye
 - New Zealand: 415 books (the same 271 and 144 more), last writer died by 1975. Life + 50 still applies by the latest reports found (Newsroom, 27 May 2026; H. Stephens, 29 Jun 2026); the Act itself could not be opened. Life + 70 is due by 1 May 2028 under the EU trade agreement (chapter 18), and whether expired works come back is not settled: re-check when the bill is published.
 - Nine books stay US-only because a co-writer or contributor died later or is living.
 - The packs are updated; staging changes in the details_only run after the main load.
+
+### One name per author (18 Dec 2026)
+
+Robert, 21:50 UTC: "Yes, merge checked pairs, but choose the spelling that looks better." Each of the 70 groups was checked by hand.
+- 63 names kept, 65 other spellings folded in (author-names.csv). Seven groups were left apart because they aren't one person or one credit.
+- 21 names had two death years. 18 were one person and are settled from Wikidata and the usual reference date where it lists two. Three were two people sharing a name (Robert Grant, Richard Wilson, 崔敦禮) and are now separate.
+- The Lectures on Faith now names Joseph Smith, and two bylines that showed a Wikidata number name José Amador de los Ríos and Ігнат Панкевіч.
+- The packs carry the final names. Authors already on staging are corrected by 87 author_fix lines run after the main load.
