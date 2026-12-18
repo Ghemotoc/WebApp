@@ -1,5 +1,5 @@
 -- Database test: staff link a tag to a genre and a mood, and story pages use the links
--- (TAGLINKS-1; migration 20270205101214_taglinks1_tag_genre_mood_links; Robert, 17 Dec 2026,
+-- (TAGLINKS-1; migration 20270205101224_taglinks1_tag_genre_mood_links; Robert, 17 Dec 2026,
 -- proposal 5 of the genres and tags doc).
 -- Covers: the suggestion (the genre most of the tag's stories carry, the mood the tag's word
 -- names); only tag staff link, with checks on the genre and mood; the link is logged; a story's

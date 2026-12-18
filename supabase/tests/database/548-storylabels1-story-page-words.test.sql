@@ -1,5 +1,5 @@
 -- Database test: a story page's search words come from its labels (STORYLABELS-1; migration
--- 20270205101213_storylabels1_story_page_words; Robert, 17 Dec 2026, proposal 5 of the genres and
+-- 20270205101223_storylabels1_story_page_words; Robert, 17 Dec 2026, proposal 5 of the genres and
 -- tags doc).
 -- Covers: the page names the story's first genre in the story's language (Romanian for a
 -- Romanian story, English otherwise), and falls back to a recommended tag without one; the

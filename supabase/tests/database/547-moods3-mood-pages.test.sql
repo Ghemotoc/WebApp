@@ -1,5 +1,5 @@
 -- Database test: mood pages' search words and the sitemap's mood step (MOODS-3; migration
--- 20270205101212_moods3_mood_pages; Robert, 17 Dec 2026: every mood gets a page, listed from one
+-- 20270205101222_moods3_mood_pages; Robert, 17 Dec 2026: every mood gets a page, listed from one
 -- story).
 -- Covers: a mood has a head with its Romanian name; an unknown slug has none; the page is listed
 -- from one searchable story; a visitor (anon) may ask for a head; the sitemap lists exactly the
