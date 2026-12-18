@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The iPhone app's Info.plist (APPS-1; App Store keys APPS-IOS-5, APPS Apple).
+  ITSAppUsesNonExemptEncryption: the app only uses Apple's own HTTPS (URLSession) and no encryption
+  of its own, which is exempt, so App Store Connect asks no export compliance question per build.
+  UILaunchScreen: the launch screen is the generated page colour (white by day, black at night,
+  APPS-2c), so the app opens without a white flash in dark mode before the first screen draws.
+-->
 <plist version="1.0">
 <dict>
 	<key>CFBundleLocalizations</key>
@@ -9,7 +16,12 @@
 	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>UILaunchScreen</key>
-	<dict/>
+	<dict>
+		<key>UIColorName</key>
+		<string>ghemotoc.page</string>
+	</dict>
 </dict>
 </plist>
