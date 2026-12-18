@@ -5,6 +5,7 @@
  *
  * Modules and their owners (CLAUDE.md, section Apps):
  *   :shared:core  plain Kotlin rules shared by every app (APPS Core)
+ *   :shared:data  the Supabase client, repositories and screen states (APPS Core, APPS-3)
  *   :shared:ui    the Compose screens every app shows (area builders)
  *   :androidApp   the Android frame (APPS Android)
  * The iPhone frame is the Xcode project in iosApp/ (APPS Apple); it builds :shared:ui itself.
@@ -29,5 +30,6 @@ dependencyResolutionManagement {
 rootProject.name = "ghemotoc-apps"
 
 include(":shared:core")
+include(":shared:data")
 include(":shared:ui")
 include(":androidApp")

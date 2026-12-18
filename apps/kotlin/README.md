@@ -7,6 +7,7 @@ desktop app in phase 3 (Robert, 16 Dec 2026).
 | Folder | What it holds | Owner |
 | --- | --- | --- |
 | `shared/core/` | Plain Kotlin rules every app shares, such as `layoutForWidth()` | APPS Core |
+| `shared/data/` | The data layer (APPS-3): `GhemotocBackend` (one Supabase client), the repositories, `ScreenState` and the view models | APPS Core |
 | `shared/ui/` | The Compose screens, starting from `App()`; the tabs and pushed screens in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`, `AppRoute`, `AppNavigator`, `RouteScreen()`) | area builders |
 | `androidApp/` | The Android frame: `MainActivity` hosts `PhoneFrame` (Material 3 bottom bar, one history per tab, predictive back, edge to edge; status and button bars in the lilac bar colour; the emblem app icon in `res/mipmap-anydpi/` and the opening screen in `res/values*/themes.xml`; bottom bar clear of the camera cut-out sideways; a double tap opens a screen once; no Google backup or phone-to-phone copy of app data, `res/xml/data_extraction_rules.xml`) | APPS Android |
 | `iosApp/` | The iPhone frame: Apple's own tab bar in SwiftUI (`Shell/RootTabView.swift`) hosts each tab's `TabRoot()` and `SearchRoot()` through the `SharedUi` framework, and `Shell/NavigationHost.swift` gives each tab its own `NavigationStack` for pushed `RouteScreen()`s | APPS Apple |
@@ -26,6 +27,7 @@ with APPS-2 and the builders.
 ## Check it from the command line
 
 - `./gradlew :shared:core:jvmTest` runs the shared rules' tests.
+- `./gradlew :shared:data:jvmTest` runs the data layer's tests (no network: a fake stands in for the database).
 - `./gradlew :androidApp:testDebugUnitTest` runs the Android frame's routing tests.
 - `./gradlew :androidApp:assembleDebug` builds the Android app.
 - CI runs both, plus the iPhone build on a Mac, in `.github/workflows/apps.yml`.
@@ -154,6 +156,25 @@ ignored). Once the Play account exists:
 
 Raise `versionCode` (and `versionName`) in `androidApp/build.gradle.kts` before every upload:
 Play refuses a number it has seen before.
+
+## Data (APPS-3)
+
+`shared/data/` is how every screen reads and changes data. It calls the same database functions as the
+website, so row-level security, ratings and blocks apply in the apps exactly as on the website.
+
+- Each frame builds one backend at start-up from its build settings:
+  `GhemotocBackend.connect(BackendConfig.of(databaseUrl, publicKey))`. Only the public key goes in an
+  app; `BackendConfig` refuses the secret service key (CLAUDE.md rule 2) and any address that isn't https
+  (plain http only for the local database).
+- A repository calls a database function through `DatabaseCalls` with its generated `…Rpc` object and
+  returns `DataResult`: `Success(value)` or `Failure(DataProblem)`, where the problem is one of Offline,
+  SignedOut, NotAllowed, NotFound, Refused, TooMany, ServerError or Unknown. It never throws.
+- A view model holds a `ScreenStateLoader` on its `viewModelScope`; the screen draws one view for each
+  `ScreenState`: Loading, Ready, Empty and Problem. `StoryPageViewModel` is the pattern to copy.
+- Ready today: `session` (sign in with email and password, sign out, the sign-in state), `stories`
+  (story page, chapter), `reports` (`report_item`) and `blocks` (`set_block`). Add a repository next to
+  them for a new area, and add its database functions to `contracts/app-database-allowlist.json` first.
+- Logging is off in the client, so no email, token or user text reaches a log (CLAUDE.md rule 12).
 
 ## Rules
 
