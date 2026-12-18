@@ -1,5 +1,5 @@
 /**
- * GuidesRoutes: every Guides page under one address, "/<country>/<language>/guides/…" (stories
+ * GuidesRoutes: every Guides page under one address, "/guides/…" (English) or "/<language>/guides/…" (LANG-1) (stories
  * GUIDES-2 and GUIDES-3; boards A11 to A15).
  *
  * Why one route: the router's list of pages ships in the first script every reader downloads,

@@ -96,7 +96,7 @@ test.describe('forum signatures (FORUMS-2d, S1-E8-08)', () => {
     const section = signatureSection(page);
     const field = section.getByLabel('Signature');
     await field.fill('one\ntwo\nthree\nfour');
-    await expect(section.getByText('That’s 4 lines. A signature can have up to 3.')).toBeVisible();
+    await expect(section.getByText('4 lines. Signatures stop at 3.')).toBeVisible();
     await field.fill(signatureText);
     await expect(section.getByText('54 of 300 characters, 2 of 3 lines')).toBeVisible();
     await section.getByRole('button', { name: 'Save signature' }).click();
@@ -155,7 +155,7 @@ test.describe('forum signatures (FORUMS-2d, S1-E8-08)', () => {
     await row.getByRole('link').click();
     await expect(writer).toHaveURL(/\/settings#forum-signature$/);
     await expect(
-      signatureSection(writer).getByText(/A moderator asked you to change your signature/),
+      signatureSection(writer).getByText(/A moderator asked for a new signature/),
     ).toBeVisible();
     await writer.context().close();
   });

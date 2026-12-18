@@ -1,7 +1,7 @@
 {
   "settings": {
     "heading": "Download data",
-    "intro": "Everything about the account in one ZIP: a JSON data file other apps read, plus every story as Word (.docx) and PDF.",
+    "intro": "The whole account in one ZIP: a JSON data file other apps read, plus every story as Word (.docx) and PDF.",
     "includesLabel": "What’s in it",
     "includes": {
       "stories": "Stories and chapters, drafts included",
@@ -11,10 +11,10 @@
       "account": "Account: username, pen name, date of birth, email and the age check",
       "settings": "Settings, consents and reports made"
     },
-    "everythingNote": "All of it is in the data file. Stories also come as Word and PDF, to open, edit, print or share.",
+    "everythingNote": "The data file holds all of it. Stories also come as Word and PDF, to open, edit, print or share.",
     "request": "Request data",
     "requestHint": "We’ll say when it’s ready. The law gives us up to a month.",
-    "preparing": "Building the file on this device. Keep this tab open; a notification comes when it’s ready.",
+    "preparing": "Building the file on this device. Keep this tab open; a notification says when it’s ready.",
     "readyTitle": "The file is ready.",
     "readyBody": "The link works only while logged in, until {{date}}.",
     "readySize_one": "{{count}} story as a Word file and a PDF · {{size}}",
@@ -31,7 +31,7 @@
   },
   "stories": {
     "heading": "Download stories",
-    "intro": "Stories as editable Word (.docx) files or print-ready PDFs: every chapter, drafts too, with dates. Add each story’s Story Atlas plan and a machine-readable copy.",
+    "intro": "Stories as editable Word (.docx) or print-ready PDF: every chapter, drafts too, with dates. Add the Story Atlas plan and a machine-readable copy if wanted.",
     "storyLabel": "Story",
     "allOption_one": "Every story ({{count}})",
     "allOption_few": "Every story ({{count}})",
@@ -40,7 +40,7 @@
     "get": "Get files",
     "hint": "We’ll say when they’re ready. The link works while logged in, for seven days. Several files come as one ZIP.",
     "none": "No stories yet. Start one to download it here as Word or PDF.",
-    "preparing": "Making the files on this device. Keep this tab open; a notification comes when they’re ready.",
+    "preparing": "Making the files on this device. Keep this tab open; a notification says when they’re ready.",
     "readyTitle": "The files are ready.",
     "reused": "Nothing changed since the last copy, so here it is again.",
     "downloadNameAll": "my-stories-{{date}}.zip",
@@ -60,7 +60,7 @@
       "word": "Word (.docx)",
       "pdf": "PDF",
       "both": "Both",
-      "hint": "Word to edit, easiest for screen readers. PDF looks the same everywhere, ready to print or send."
+      "hint": "Word to edit, and easiest for screen readers. PDF looks the same everywhere, ready to print or send."
     },
     "chapters": {
       "legend": "Chapters",
@@ -137,7 +137,7 @@
     "dialogHeading": "Make an EPUB of “{{title}}”",
     "dialogIntro": "Check what the book prints. These details stay on this device, unsaved.",
     "nameLabel": "Name on the book",
-    "nameHint": "Any author name to print, a real one included. Not kept, so type it each time.",
+    "nameHint": "Any author name to print, a real one included. Not kept: type it each time.",
     "titleLabel": "Title",
     "coverLegend": "Cover",
     "coverStory": "The story’s cover",

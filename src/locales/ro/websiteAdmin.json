@@ -1,7 +1,7 @@
 {
   "documentTitle": "Site · Echipă",
   "heading": "Site",
-  "intro": "Editează pagina principală a site-ului, anunțurile, paginile de ajutor și întrebările. O pagină apare în fiecare țară: alege limba în lateral, iar o traducere apare după ce fiecare câmp e completat. Până atunci vizitatorii citesc pagina în engleză. O versiune apare la 00:00, ora României, în data de la care se afișează, iar fiecare publicare e în jurnalul de audit.",
+  "intro": "Editează pagina principală, anunțurile, paginile de ajutor și întrebările. O pagină servește fiecare țară: alege limba în lateral. O traducere apare după ce fiecare câmp e completat; până atunci vizitatorii citesc în engleză. O versiune apare la 00:00, ora României, în data de la care se afișează, iar fiecare publicare e înregistrată.",
   "auditLink": "Vezi toate schimbările site-ului în jurnalul de audit",
   "loading": "Se încarcă…",
   "counter": "{{used}} din {{limit}} caractere",
@@ -31,7 +31,7 @@
     "languageHint": "Apare după ce fiecare câmp e completat. Până atunci vizitatorii citesc pagina în engleză.",
     "market": "Text pentru o țară",
     "everyCountry": "Fiecare țară",
-    "marketHint": "O pagină apare în fiecare țară. Alege o țară numai ca să scrii un text de care are nevoie doar țara aceea."
+    "marketHint": "O pagină apare în fiecare țară. Alege o țară doar pentru textul de care are nevoie doar ea."
   },
   "languages": {
     "ro": "Română",
@@ -41,7 +41,7 @@
     "nb": "Norsk bokmål"
   },
   "showFrom": "Se afișează de la",
-  "showFromHint": "Data de azi apare în cel mult un minut. O dată mai târzie apare la 00:00, ora României, în ziua aceea, iar versiunea de acum rămâne până atunci. Salvarea ciornei nu schimbă nimic pe site.",
+  "showFromHint": "Azi apare într-un minut; o dată ulterioară la 00:00, ora României, în acea zi, iar versiunea actuală rămâne până atunci. Salvarea ciornei nu schimbă nimic pe site.",
   "saveDraft": "Salvează ciorna",
   "publish": "Publică",
   "schedule": "Programează",
@@ -54,10 +54,10 @@
     "invalid": "Nu se poate salva așa.",
     "bad_address": "Folosește doar litere mici, cifre și cratime, cel mult 60.",
     "before_show_from": "Alege o zi după cea în care apare.",
-    "placeholders_changed": "Păstrează aceleași variabile (bulinele din previzualizare) ca textul implicit.",
-    "brand_name": "Nu scrie numele produsului sau al companiei: folosește aceeași variabilă ca textul implicit, ca o redenumire să-l schimbe peste tot.",
+    "placeholders_changed": "Păstrează variabilele textului implicit (bulinele din previzualizare).",
+    "brand_name": "Nu scrie numele produsului sau al companiei: folosește variabila textului implicit, ca o redenumire să-l schimbe peste tot.",
     "before_start": "Alege o ultimă zi egală cu prima sau după ea.",
-    "longer_than_a_year": "Ce revine în fiecare an poate dura cel mult un an.",
+    "longer_than_a_year": "Ce revine anual durează cel mult un an.",
     "unknown": "Alege una care există.",
     "too_many": "Sunt prea multe.",
     "bad_format": "Rândurile nu urmează formatul din indicație."
@@ -75,12 +75,12 @@
     "bad_key": "Aceasta nu e o cheie de text.",
     "own_guide": "Ghidul îl verifică altcineva din echipă.",
     "note_needed": "Scrie ce trebuie schimbat înainte să-l trimiți înapoi.",
-    "not_allowed_to_publish": "Doar proprietarul și administratorii publică ghiduri. Cere o verificare, iar un administrator îl publică."
+    "not_allowed_to_publish": "Doar proprietarul și administratorii publică ghiduri. Cere o verificare; publică un administrator."
   },
   "outcomes": {
     "save": "Ciorna e salvată. Pe site nu s-a schimbat nimic.",
     "publish": "Publicat. Apare pe {{date}}.",
-    "restore": "Versiunea mai veche e din nou ciornă. Public-o ca să apară pe site.",
+    "restore": "Versiunea veche e din nou ciornă. Public-o ca să apară.",
     "remove": "Scos. Nu mai apare pe site.",
     "reset": "De azi apare din nou textul implicit.",
     "occasionSaved": "Salvat. Cititorii văd schimbarea în cel mult un minut.",
@@ -238,10 +238,10 @@
   },
   "legal": {
     "label": "Text cu greutate juridică (vârstă, acord, confidențialitate, raportări, mesaje sau bani)",
-    "reminder": "Textul trebuie să spună același lucru ca documentele juridice. Dacă nu se potrivesc, documentele juridice au întâietate, iar pagina se corectează în aceeași zi."
+    "reminder": "Trebuie să spună același lucru ca documentele juridice. Dacă diferă, documentele juridice au întâietate, iar pagina se corectează în aceeași zi."
   },
   "emails": {
-    "intro": "Fiecare email trimis de platformă, în română și engleză. Variabilele (bulinele din previzualizare, de exemplu linkul sau codul) sunt blocate: le poți muta în text, dar nu le poți șterge sau schimba, altfel emailul nu poate fi trimis. Modificările ajung în emailuri după ce expeditorul de emailuri e pornit pentru acest site."
+    "intro": "Fiecare email trimis de platformă, în română și engleză. Variabilele (bulinele din previzualizare, de exemplu linkul sau codul) sunt blocate: le poți muta, dar nu le șterge sau schimba, altfel emailul nu pleacă. Modificările ajung în emailuri după ce expeditorul e pornit pentru acest site."
   },
   "interfaceText": {
     "default": "Textul implicit (din fișierul de limbă)",
@@ -257,7 +257,7 @@
   },
   "branding": {
     "heading": "Logo și emblemă",
-    "intro": "Încarcă logoul și emblema pentru tema luminoasă și pentru tema de noapte. Emblema stă lângă nume în bara de sus și este iconița din fila browserului. Fiecare imagine este verificată înainte să o vadă altcineva; până atunci, aplicația arată ce arată acum. Fiecare schimbare apare în jurnalul de audit.",
+    "intro": "Încarcă logoul și emblema pentru tema luminoasă și cea de noapte. Emblema stă lângă nume în bara de sus și e iconița din fila browserului. Fiecare imagine e verificată întâi; până atunci rămâne cea actuală. Fiecare schimbare e înregistrată.",
     "upload": "Încarcă o imagine",
     "hint": "Cel mai bine merge PNG sau WebP cu fundal transparent, de cel mult 2 MB. Latura cea mai lungă este redusă la 1.024 px.",
     "useDefault": "Folosește varianta implicită",
@@ -266,28 +266,28 @@
     "slots": {
       "logo_light": {
         "title": "Logo, tema luminoasă",
-        "where": "Înlocuiește numele din bara de sus în tema luminoasă. Fără logo, numele apare ca text."
+        "where": "Înlocuiește numele din bara de sus, tema luminoasă. Fără el, numele apare ca text."
       },
       "logo_dark": {
         "title": "Logo, tema de noapte",
-        "where": "Înlocuiește numele din bara de sus în tema de noapte. Fără logo, numele apare ca text."
+        "where": "Înlocuiește numele din bara de sus, tema de noapte. Fără el, numele apare ca text."
       },
       "emblem_light": {
         "title": "Emblemă, tema luminoasă",
-        "where": "Lângă nume în bara de sus în tema luminoasă și iconița din fila browserului când browserul este luminos."
+        "where": "Lângă nume în bara de sus (tema luminoasă) și iconița filei în browserele luminoase."
       },
       "emblem_dark": {
         "title": "Emblemă, tema de noapte",
-        "where": "Lângă nume în bara de sus în tema de noapte și iconița din fila browserului când browserul este întunecat."
+        "where": "Lângă nume în bara de sus (tema de noapte) și iconița filei în browserele întunecate."
       }
     },
     "states": {
       "default": "Aplicația arată varianta implicită.",
       "visible": "Aplicația arată această imagine.",
-      "checking_earlier": "Imaginea este în verificare. Până trece verificarea, apare imaginea de dinainte.",
-      "checking_default": "Imaginea este în verificare. Până trece verificarea, apare varianta implicită.",
-      "waiting_for_person_earlier": "Imaginea așteaptă un moderator. Până atunci apare imaginea de dinainte.",
-      "waiting_for_person_default": "Imaginea așteaptă un moderator. Până atunci apare varianta implicită.",
+      "checking_earlier": "Se verifică. Până trece, apare imaginea de dinainte.",
+      "checking_default": "Se verifică. Până trece, apare varianta implicită.",
+      "waiting_for_person_earlier": "Așteaptă un moderator. Până atunci, imaginea de dinainte.",
+      "waiting_for_person_default": "Așteaptă un moderator. Până atunci, varianta implicită.",
       "removed_earlier": "Un moderator a scos imaginea. În locul ei apare imaginea de dinainte.",
       "removed_default": "Un moderator a scos imaginea. În locul ei apare varianta implicită."
     }
@@ -295,7 +295,7 @@
   "listBackgrounds": {
     "market": "Piața",
     "everywhere": "Peste tot",
-    "marketNote": "O culoare aleasă pentru Peste tot apare în fiecare piață, dacă piața nu are una a ei.",
+    "marketNote": "O culoare pentru Peste tot apare în fiecare piață fără culoare proprie.",
     "genresHeading": "Fundalurile paginilor de gen",
     "tagsHeading": "Fundalurile paginilor de etichetă",
     "tagsNote": "Etichetele fără fundal propriu păstrează titlul simplu pe pagină.",
@@ -307,9 +307,9 @@
     "colourSetBy": "{{colour}} · ales de @{{handle}}",
     "editing": "Editezi {{name}}",
     "colour": "Culoare",
-    "contrastNote": "Fiecare culoare are text alb la un contrast de cel puțin 4,5:1, așa că titlul și textul mic rămân ușor de citit.",
+    "contrastNote": "Fiecare culoare are text alb la contrast de cel puțin 4,5:1, deci titlurile și textul mic rămân lizibile.",
     "previewEyebrow": "Previzualizare",
-    "liveNote": "Schimbările apar pe site imediat și rămân în jurnalul de audit.",
+    "liveNote": "Schimbările apar imediat pe site și rămân în jurnalul de audit.",
     "cancel": "Renunță",
     "useDefault": "Folosește varianta implicită",
     "save": "Salvează fundalul",
@@ -334,7 +334,7 @@
   },
   "listLines": {
     "heading": "Rândul de sub titlu",
-    "note": "O propoziție scurtă sub titlul paginii unui gen sau al unei etichete. O limbă fără rândul ei arată rândul în engleză.",
+    "note": "O propoziție scurtă sub titlul paginii unui gen sau al unei etichete. Limbile fără rând propriu arată rândul în engleză.",
     "savedLabel": "Rânduri salvate",
     "place": "{{name}} · {{language}}",
     "setBy": "Scris de @{{handle}}",
@@ -350,9 +350,9 @@
     "cleared": "Rândul nu mai apare pe pagină.",
     "failures": {
       "not_allowed": "Doar proprietarul și administratorii pot schimba rândurile.",
-      "no_list": "Nu există un gen sau o etichetă aprobată cu acest nume. Verifică scrierea.",
+      "no_list": "Niciun gen sau etichetă aprobată cu acest nume. Verifică scrierea.",
       "no_language": "Limba nu mai este în listă. Reîncarcă pagina.",
-      "too_long": "Rândul are peste 200 de caractere. Scurtează-l și salvează din nou.",
+      "too_long": "Peste 200 de caractere. Scurtează și salvează din nou.",
       "unreachable": "Nu am putut ajunge la baza de date. Verifică legătura și încearcă din nou."
     }
   },
@@ -366,7 +366,7 @@
   },
   "searchSharing": {
     "heading": "Ce arată motoarele de căutare și cardurile de distribuire",
-    "intro": "Fiecare pagină publică, cu cuvintele folosite în rezultatele căutării și pe cardurile de distribuire. O pagină se repară acolo unde se editează, în caseta ei Căutare și distribuire.",
+    "intro": "Fiecare pagină publică, cu textul folosit în rezultatele căutării și pe cardurile de distribuire. Repară o pagină acolo unde se editează, în caseta Căutare și distribuire.",
     "summary_one": "{{count}} pagină, {{toFix}} de reparat.",
     "summary_few": "{{count}} pagini, {{toFix}} de reparat.",
     "summary_other": "{{count}} de pagini, {{toFix}} de reparat.",
@@ -385,13 +385,13 @@
     "shareCard": "Card de distribuire",
     "noDescription": "Fără descriere. Motoarele de căutare aleg singure cuvinte din pagină.",
     "allGood": "Nu lipsește nimic.",
-    "hidden": "Ascunsă de motoarele de căutare. Vizitatorii o pot deschide în continuare dintr-un link.",
+    "hidden": "Ascunsă de motoarele de căutare; se deschide în continuare dintr-un link.",
     "warnings": {
       "no_description": "Fără descriere: scrie una în caseta Căutare și distribuire a paginii.",
       "title_short": "Titlul are mai puțin de {{titleShortest}} de caractere.",
-      "title_long": "Titlul are mai mult de {{titleLongest}} de caractere, așa că rezultatele căutării îl taie.",
+      "title_long": "Titlul are peste {{titleLongest}} de caractere, deci căutarea îl taie.",
       "description_short": "Descrierea are mai puțin de {{descriptionShortest}} de caractere.",
-      "description_long": "Descrierea are mai mult de {{descriptionLongest}} de caractere, așa că rezultatele căutării o taie.",
+      "description_long": "Descrierea are peste {{descriptionLongest}} de caractere, deci căutarea o taie.",
       "no_share_picture": "Fără imagine pentru distribuire.",
       "picture_without_alt": "O imagine nu are text alternativ într-una dintre limbi.",
       "main_heading_count": "Pagina are nevoie de exact un titlu principal: completează-i titlul."
@@ -471,13 +471,13 @@
     "removed": "Rând șters.",
     "failures": {
       "notAllowed": "Pentru a schimba invitația e nevoie de zona website.",
-      "refused": "Rândul nu a fost salvat: verifică limba, textul și ca sfârșitul să fie după început.",
+      "refused": "Nu s-a salvat: verifică limba, textul și ca sfârșitul să fie după început.",
       "failed": "Ceva nu a mers. Încearcă din nou."
     }
   },
   "offerBanner": {
     "heading": "Banda cu oferta pentru vizitatori",
-    "intro": "Banda subțire de deasupra barei de sus, pe care vizitatorii o văd pe fiecare pagină, cu linkul Vezi planurile spre /c/plans. Membrii nu o văd niciodată. O limbă fără un rând activ arată rândul în engleză; după data de sfârșit, banda se ascunde singură. Comutatorul offer_banner din Setări o oprește peste tot.",
+    "intro": "Banda subțire de deasupra barei de sus, pe care vizitatorii o văd pe fiecare pagină, cu Vezi planurile spre /c/plans. Membrii nu o văd. O limbă fără rând activ arată rândul în engleză; după data de sfârșit se ascunde singură. Comutatorul offer_banner din Setări o oprește peste tot.",
     "savedLabel": "Rândurile benzii cu oferta",
     "failures": {
       "notAllowed": "Pentru a schimba banda cu oferta e nevoie de zona website."

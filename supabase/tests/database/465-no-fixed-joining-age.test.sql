@@ -32,7 +32,7 @@ select is(
   (select split_part(live.content ->> 'body', E'\n', 1)
    from public.website_content('help_page', 'RO', 'en') as live
    where live.entry_key = 'how-to-download-data'),
-  'You can take everything with you at any time.',
+  'Take everything with you, any time.',
   'Help › Download data and stories names no age');
 select ok(
   (select live.content ->> 'title' = 'Download data and stories'

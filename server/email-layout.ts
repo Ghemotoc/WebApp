@@ -75,7 +75,7 @@ export interface EmailContent {
   action?: EmailAction;
   /** A code Supabase made, shown large instead of a button (a change of email). */
   code?: { label: string; value: string };
-  /** "The link works once and expires after an hour." */
+  /** "The link works once, for an hour." */
   linkNote?: string;
   /**
    * Words that come after the button in the email's own order ("The link works for 7 days"),

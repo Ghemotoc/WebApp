@@ -96,7 +96,7 @@ test.describe('class pilot set-up (CLASSES-d, S1-E8-11)', () => {
     const card = page.getByRole('region', { name: 'Archive the class' });
     await card.getByRole('button', { name: 'Archive the class' }).click();
     await card.getByRole('button', { name: 'Yes, archive it' }).click();
-    await expect(card.getByText('This class is archived.', { exact: false })).toBeVisible();
+    await expect(card.getByText('Archived. Members can read it', { exact: false })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Unlock the space' })).toHaveCount(0);
 
     await page.goto(`/spaces/${classSlug}`);

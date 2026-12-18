@@ -235,7 +235,7 @@ test.describe('share a chapter and the quote card (S1-E4-05, S1-E4-07)', () => {
     await selectParagraph(page, 0);
     await page.getByRole('button', { name: 'Quote card', exact: true }).click();
     const limit = page.getByRole('alertdialog', { name: 'One quote card per chapter' });
-    await expect(limit).toContainText('can’t be shared bit by bit');
+    await expect(limit).toContainText('nobody shares a chapter bit by bit');
     await limit.getByRole('button', { name: 'Copy the link instead' }).click();
     await expect(limit.getByRole('status')).toHaveText('Link copied.');
   });
@@ -384,17 +384,13 @@ test.describe('share a chapter and the quote card (S1-E4-05, S1-E4-07)', () => {
     // Step 2: the Inbox's Messages shows the link and asks for a chat (NEWLOOK-9a); the share is
     // counted once.
     await expect(page).toHaveURL(/\/inbox\?show=messages&share=/);
-    await expect(
-      page.getByText('Pick a chat, or start a new one, to send this link.'),
-    ).toBeVisible();
+    await expect(page.getByText('Pick a chat, or start one, to send this link.')).toBeVisible();
     await expect(page.getByText(new RegExp(`${chapterPath}$`))).toBeVisible();
     await expect.poll(() => Number(sharesToday())).toBe(sharesBefore + 1);
     // Step 3: "Don't send" drops the link from the address.
     await page.getByRole('button', { name: 'Don’t send' }).click();
     await expect(page).toHaveURL(/\/inbox\?show=messages$/);
-    await expect(page.getByText('Pick a chat, or start a new one, to send this link.')).toHaveCount(
-      0,
-    );
+    await expect(page.getByText('Pick a chat, or start one, to send this link.')).toHaveCount(0);
   });
 
   test('a visitor sees no Send in Messages in the share dialog (GAPS-7a)', async ({ browser }) => {

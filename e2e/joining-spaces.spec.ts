@@ -78,7 +78,7 @@ test.describe('joining spaces (IDEAS-3d)', () => {
     const field = card.getByLabel('Welcome note');
     await field.fill('<b>Salut</b>');
     await card.getByRole('button', { name: 'Save welcome note' }).click();
-    await expect(card.getByText('A welcome note can’t hold HTML tags.')).toBeVisible();
+    await expect(card.getByText('No HTML in welcome notes.')).toBeVisible();
     await field.fill(welcomeNote);
     await card.getByRole('button', { name: 'Save welcome note' }).click();
     await expect(card.getByText('Welcome note saved.')).toBeVisible();

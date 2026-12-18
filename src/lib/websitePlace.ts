@@ -1,18 +1,33 @@
 /**
- * websitePlace: the country and language at the start of a website page's address, such as
- * "/se/sv/help" (bundle LOCALISE-1; Robert, 11 Nov 2026: "Country and language always").
+ * websitePlace: the language at the start of a website page's address (bundle LANG-1; Robert,
+ * 17 Dec 2026: "English should be the default! and other languages are on top", and the
+ * language rule of the genres and tags doc, proposal 8, agreed the same day).
  *
- * One page is translated into each language; the address says which country and language a visitor
- * is reading it in: /<country>/<language>, then the page ("/help", "/help/<name>", "/c/<name>").
- * The older addresses without the two parts still work and forward here.
+ * The rule: English lives at the plain address ("/help", "/c/about", "/" for the home page);
+ * every other language puts its code in front ("/ro/help", "/sv/c/about", "/ro" for the home
+ * page). No address carries a country: one page is translated into each language, and the few
+ * words that differ by country ("country wording", LOCALISE-1) come from the visitor's
+ * connection, never from the address. This replaces LOCALISE-1's "/<country>/<language>/…"
+ * (Robert, 11 Nov 2026); those older addresses forward here for good (olderAddressForward()).
+ *
  * Who calls it: the website routes and links (src/features/website/), the gates that keep some
- * pages open, and the server's head tags and sitemap (server/website-head.ts,
- * server/landing-preview.ts). It is plain text handling with no imports, so both sides share it.
+ * pages open, and the server's head tags, sitemap and llms.txt (server/website-head.ts,
+ * server/landing-preview.ts, server/guide-head.ts, server/llms-txt.ts). It is plain text handling
+ * with one import of plain data, so both sides share it.
  */
+import { interfaceLanguages } from '../schemas/interfaceLanguages';
 
-/** A country and language as the address writes them: lower-case, such as "se" and "sv". */
+/**
+ * Whose words a website page is read in: its language, and the country whose own wording (if
+ * staff wrote any) replaces the shared page's. The address only ever carries the language.
+ */
 export interface WebsitePlace {
+  /**
+   * Lower-case country code ("se") whose wording to prefer, or "" for the shared page that every
+   * country reads. Addresses never say it, so the server always reads the shared page.
+   */
   country: string;
+  /** Lower-case language code, such as "sv"; "en" for the plain address. */
   language: string;
 }
 
@@ -27,62 +42,92 @@ export interface WebsiteMarket {
   listedLanguages: string[];
 }
 
+/** The language of the plain address (Robert, 17 Dec 2026: English is the default). */
+export const plainAddressLanguage = 'en';
+
 /**
- * Where a visitor lands when their country has no market: Romania's pages in English (decided
- * 17 Oct 2026, 19:16).
+ * The languages that put their code in front of an address: every interface language except
+ * English. Kept to this fixed list, so an app address can never be mistaken for a language
+ * ("/api", "/me" and the like are not on it).
  */
-export const fallbackPlace: WebsitePlace = { country: 'ro', language: 'en' };
+export const prefixedAddressLanguages: readonly string[] = interfaceLanguages.filter(
+  (language) => language !== plainAddressLanguage,
+);
 
-/** "/se/sv" at the start of a path: two letters, then a language code, then the end or a slash. */
-const placePattern = /^\/([a-z]{2})\/([a-z]{2,3})(?=\/|$)/;
+/** The place of the plain address: English, the shared page. */
+export const fallbackPlace: WebsitePlace = { country: '', language: plainAddressLanguage };
 
 /**
- * Reads the country and language from the start of a path.
+ * Reads the language code a path starts with, when it starts with one of the prefixed languages.
  *
- * @param pathname - for example "/se/sv/help"
- * @returns the place, or null when the path doesn't start with one. The place is only shaped
- *   like one: whether the country is a market is for isKnownPlace() to say.
+ * @param pathname - for example "/sv/help" or "/discover"
+ * @returns "sv", or null when the path has no language in front
  */
-export function placeOfPath(pathname: string): WebsitePlace | null {
-  const match = placePattern.exec(pathname);
-  if (match === null) return null;
-  return { country: match[1] ?? '', language: match[2] ?? '' };
+function prefixOf(pathname: string): string | null {
+  // The first part of the path, between the first and second slash.
+  const firstPart = pathname.split('/')[1] ?? '';
+  return prefixedAddressLanguages.includes(firstPart) ? firstPart : null;
 }
 
 /**
- * Takes the country and language off the start of a path.
+ * Reads the language from the start of a path.
  *
- * @param pathname - for example "/se/sv/help" or "/discover"
- * @returns the page's own path ("/help"; "/" for the home page); unchanged when there is no place
+ * @param pathname - for example "/sv/help"
+ * @returns the place (shared wording) when the path starts with a language; null for a plain
+ *   address, which is English (see pageLanguageOf())
+ */
+export function placeOfPath(pathname: string): WebsitePlace | null {
+  const language = prefixOf(pathname);
+  return language === null ? null : { country: '', language };
+}
+
+/**
+ * Says which language a website page's address is in.
+ *
+ * @param pathname - for example "/ro/help" or "/help"
+ * @returns the language in front, or English for a plain address
+ */
+export function pageLanguageOf(pathname: string): string {
+  return prefixOf(pathname) ?? plainAddressLanguage;
+}
+
+/**
+ * Takes the language off the start of a path.
+ *
+ * @param pathname - for example "/sv/help" or "/discover"
+ * @returns the page's own path ("/help"; "/" for the home page); unchanged when there is no
+ *   language in front
  */
 export function pathWithoutPlace(pathname: string): string {
-  const rest = pathname.replace(placePattern, '');
-  if (rest === pathname) return pathname;
+  const language = prefixOf(pathname);
+  if (language === null) return pathname;
+  const rest = pathname.slice(language.length + 1);
   return rest === '' ? '/' : rest;
 }
 
 /**
- * Puts a country and language at the start of a page's path.
+ * Puts a language at the start of a page's path.
  *
- * @param place - the country and language
+ * @param place - the place; only its language counts
  * @param path - the page's own path, starting with "/" ("/help", "/"); may end in "?…" or "#…"
- * @returns for example "/se/sv/help"; "/se/sv" for the home page
+ * @returns "/sv/help" ("/sv" for the home page); the plain path for English
  */
 export function pathAtPlace(place: WebsitePlace, path: string): string {
-  const prefix = `/${place.country}/${place.language}`;
+  if (place.language === plainAddressLanguage) return path;
+  const prefix = `/${place.language}`;
   return path === '/' ? prefix : `${prefix}${path.replace(/^\/(?=[?#])/, '')}`;
 }
 
 /**
- * The pages that live at a place: the home page, the help centre and pages, landing pages and the
- * writing guides (GUIDES-2).
+ * The pages that have a language in their address: the home page, the help centre and pages,
+ * landing pages and the writing guides (GUIDES-2).
  */
 const websitePagePattern = /^\/($|[?#]|help(\/|$|[?#])|guides(\/|$|[?#])|c\/)/;
 
 /**
- * Says whether a path is one of the website's pages (the ones with a country and language).
+ * Says whether a path is one of the website's pages (the ones with a language in the address).
  *
- * @param path - a path without a place, such as "/help/reporting" or "/discover"
+ * @param path - a path without a language, such as "/help/reporting" or "/discover"
  * @returns true for "/", "/help", "/help/<name>", "/guides" and below it, and "/c/<name>"
  */
 export function isWebsitePagePath(path: string): boolean {
@@ -90,71 +135,63 @@ export function isWebsitePagePath(path: string): boolean {
 }
 
 /**
- * Says whether a place is real: a market, in one of its languages.
+ * Says whether a language can be read on the website: English always, any other language once a
+ * market offers it.
  *
  * @param markets - the markets list
- * @param place - the country and language from an address
- * @returns true when the country is a market that offers the language
+ * @param place - the place from an address
+ * @returns true when some market offers the language (or it is English)
  */
 export function isKnownPlace(markets: WebsiteMarket[], place: WebsitePlace): boolean {
-  const market = markets.find((candidate) => candidate.countryCode.toLowerCase() === place.country);
-  return market !== undefined && market.languages.includes(place.language);
+  if (place.language === plainAddressLanguage) return true;
+  return markets.some((market) => market.languages.includes(place.language));
 }
 
 /**
- * Picks the language a market shows a visitor in.
- *
- * @param market - the market
- * @param language - the language the visitor reads in, or null when unknown (the server)
- * @returns their language when the market offers it; with no language known, the market's first;
- *   else English when the market offers it, else its first language
- */
-function languageAt(market: WebsiteMarket, language: string | null): string {
-  const first = market.languages[0] ?? fallbackPlace.language;
-  if (language === null) return first;
-  if (market.languages.includes(language)) return language;
-  return market.languages.includes('en') ? 'en' : first;
-}
-
-/**
- * Picks the place for a visitor who came without one in the address.
+ * The languages search engines are told about: every language an open market lists, each once,
+ * English first.
  *
  * @param markets - the markets list
- * @param countryCode - the visitor's country ("SE"), or null when unknown
- * @param language - the language the visitor reads in, or null when unknown (the server)
- * @returns their country's market in the language languageAt() picks; when their country has no
- *   market, the fallback market, in their language when it offers it
+ * @returns for example ["en", "ro"]; empty while no market is open
  */
-export function placeForVisitor(
-  markets: WebsiteMarket[],
-  countryCode: string | null,
-  language: string | null,
-): WebsitePlace {
-  // Step 1: the visitor's own market, when there is one.
-  const market = markets.find((candidate) => candidate.countryCode === countryCode?.toUpperCase());
-  if (market !== undefined) {
-    return { country: market.countryCode.toLowerCase(), language: languageAt(market, language) };
+export function listedLanguagesOf(markets: WebsiteMarket[]): string[] {
+  const listed = new Set<string>();
+  for (const market of markets) {
+    for (const language of market.listedLanguages) listed.add(language);
   }
-  // Step 2: otherwise the fallback market, in their language when it offers it.
-  const wanted = { country: fallbackPlace.country, language: language ?? fallbackPlace.language };
-  return isKnownPlace(markets, wanted) ? wanted : fallbackPlace;
+  const ordered = [...listed].sort();
+  return ordered.includes(plainAddressLanguage)
+    ? [plainAddressLanguage, ...ordered.filter((language) => language !== plainAddressLanguage)]
+    : ordered;
+}
+
+/** An older LOCALISE-1 address: "/<country>/<language>", then the page or nothing. */
+const olderAddressPattern = /^\/([a-z]{2})\/([a-z]{2,3})(?=\/|$)/;
+
+/**
+ * Says where an older "/<country>/<language>/…" address (LOCALISE-1, 11 Nov 2026) now lives.
+ *
+ * @param pathname - for example "/se/sv/help" or "/ro/en/c/about"
+ * @returns the new path ("/sv/help", "/c/about"), or null when the path isn't an older address.
+ *   The language must be an interface language, so a new address such as "/ro/help" is never
+ *   read as an older one.
+ */
+export function olderAddressForward(pathname: string): string | null {
+  const match = olderAddressPattern.exec(pathname);
+  if (match === null) return null;
+  const language = match[2] ?? '';
+  if (!(interfaceLanguages as readonly string[]).includes(language)) return null;
+  const rest = pathname.slice(match[0].length);
+  return pathAtPlace({ country: '', language }, rest === '' ? '/' : rest);
 }
 
 /**
- * Says where an address should move so it matches the interface language, if anywhere.
+ * The page's own path, whatever language (or older country and language) is in front of it.
  *
- * @param markets - the markets list
- * @param place - the place in the address
- * @param interfaceLanguage - the language the interface shows
- * @returns the same country in the interface language when the market offers it; null when the
- *   address already matches or the market doesn't offer that language
+ * @param pathname - for example "/ro/help", "/se/sv/help" (older) or "/discover"
+ * @returns "/help", "/help" or "/discover": what a gate reads to know which page this is, so an
+ *   older address is treated as its page before it forwards
  */
-export function placeInInterfaceLanguage(
-  markets: WebsiteMarket[],
-  place: WebsitePlace,
-  interfaceLanguage: string,
-): WebsitePlace | null {
-  if (place.language === interfaceLanguage) return null;
-  const wanted = { country: place.country, language: interfaceLanguage };
-  return isKnownPlace(markets, wanted) ? wanted : null;
+export function pagePathOf(pathname: string): string {
+  return pathWithoutPlace(olderAddressForward(pathname) ?? pathname);
 }

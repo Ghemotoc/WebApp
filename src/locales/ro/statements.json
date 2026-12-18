@@ -2,10 +2,10 @@
   "page": {
     "documentTitle": "Raportări și decizii",
     "title": "Raportări și decizii",
-    "intro": "Ce s-a întâmplat cu raportările trimise de tine și deciziile echipei noastre despre postările tale. O persoană citește fiecare raportare.",
-    "signedOut": "Intră în cont ca să vezi raportările și deciziile tale.",
+    "intro": "Ce s-a întâmplat cu raportările trimise și deciziile echipei despre postările tale. Un om citește fiecare raportare.",
+    "signedOut": "Intră în cont ca să vezi raportările și deciziile.",
     "logIn": "Intră în cont",
-    "loadFailed": "Nu am putut încărca raportările și deciziile tale. Încearcă din nou.",
+    "loadFailed": "Nu am putut încărca raportările și deciziile. Încearcă din nou.",
     "contactHeading": "Vrei să vorbești cu noi?",
     "contactBody": "Scrie echipei de moderare despre o raportare sau o decizie.",
     "contactLink": "Scrie moderatorilor",
@@ -17,7 +17,7 @@
   },
   "decisions": {
     "heading": "Decizii despre postări",
-    "empty": "Echipa noastră nu a luat nicio decizie despre postările tale.",
+    "empty": "Nicio decizie despre postările tale.",
     "titles": {
       "hide": "Am ascuns ceva ce ai postat",
       "remove": "Am eliminat ceva ce ai postat",
@@ -37,24 +37,24 @@
     "about": "Despre",
     "whatWeDid": "Ce am făcut",
     "did": {
-      "hide": "Am ascuns-o pentru toată lumea în afară de tine. Tu încă o vezi. Contul tău nu e afectat.",
-      "remove": "Am eliminat-o. O notă arată unde era. Contul tău nu e afectat.",
+      "hide": "Am ascuns-o pentru toți în afară de tine. Contul nu e afectat.",
+      "remove": "Am eliminat-o; o notă arată unde era. Contul nu e afectat.",
       "restrict": "Am limitat cine o poate vedea.",
-      "warn": "Este un avertisment pe contul tău. Nimic din ce ai postat nu s-a schimbat și poți posta în continuare.",
-      "suspend": "Contul tău poate doar citi până pe {{date}}. Până atunci nu poți posta, comenta sau trimite mesaje.",
+      "warn": "Un avertisment pe cont. Nimic postat nu s-a schimbat; poți posta în continuare.",
+      "suspend": "Doar citire până pe {{date}}: poți citi, dar nu posta, comenta sau trimite mesaje până atunci.",
       "suspendNoDate": "Deocamdată contul poate doar citi.",
-      "ban": "Contul tău este închis definitiv, iar adresa de email nu mai poate fi folosită pentru un cont nou.",
-      "public_note": "Am adăugat la poveste o notă care spune că o copiază dintr-o lucrare publicată.",
-      "reporting_pause": "Nu poți trimite raportări până pe {{date}}. Restul funcționează ca înainte.",
-      "reporting_pauseNoDate": "Deocamdată nu poți trimite raportări. Restul funcționează ca înainte.",
-      "rating_raised": "Am ridicat clasificarea poveștii, așa că cititorii mai tineri nu o mai văd. Textul nu s-a schimbat.",
-      "ai_label_added": "Am adăugat la poveste eticheta „Scrisă cu AI, nedeclarat”. Textul nu s-a schimbat.",
-      "title_hidden": "Cititorii văd „Titlu ascuns de echipa de moderare” în locul titlului până când îl schimbi. Povestea se poate citi în continuare, iar textul nu s-a schimbat.",
-      "cover_hidden": "Cititorii văd coperta automată în locul copertei tale până când alegi alta. Povestea se poate citi în continuare, iar textul nu s-a schimbat.",
-      "contest_disqualified": "Povestea ta nu mai participă la concurs. Povestea în sine nu s-a schimbat, iar cititorii o pot deschide în continuare."
+      "ban": "Contul e închis definitiv; adresa de email nu mai poate crea alt cont.",
+      "public_note": "Am adăugat la poveste o notă că o copiază dintr-o lucrare publicată.",
+      "reporting_pause": "Fără raportări până pe {{date}}. Restul funcționează.",
+      "reporting_pauseNoDate": "Deocamdată fără raportări. Restul funcționează.",
+      "rating_raised": "Am ridicat clasificarea, deci cititorii mai tineri nu o mai văd. Textul e neschimbat.",
+      "ai_label_added": "Am adăugat eticheta „Scrisă cu AI, nedeclarat”. Textul e neschimbat.",
+      "title_hidden": "Cititorii văd „Titlu ascuns de echipa de moderare” până schimbi titlul. Povestea rămâne de citit, textul e neschimbat.",
+      "cover_hidden": "Cititorii văd coperta automată până alegi alta. Povestea rămâne de citit, textul e neschimbat.",
+      "contest_disqualified": "Povestea a ieșit din concurs. E neschimbată și se poate citi în continuare."
     },
     "why": "De ce",
-    "noFacts": "Moderatorul nu a adăugat alte detalii. Scrie-ne dacă vrei să afli mai multe.",
+    "noFacts": "Moderatorul nu a adăugat detalii. Scrie-ne ca să afli mai multe.",
     "rule": "Regula",
     "ruleTerms": "Regulile comunității: {{rule}}",
     "ruleLaw": "Legea: {{rule}}",
@@ -79,8 +79,8 @@
       "contest_rules": "regulamentul concursului"
     },
     "howFound": "Cum am aflat",
-    "foundByPerson": "Cineva a raportat-o sau a văzut-o echipa noastră. Un moderator a citit-o și a decis. Niciun instrument automat nu a luat această decizie.",
-    "foundAutomatically": "Verificarea automată a imaginilor a semnalat-o. Un moderator s-a uitat și a decis. Niciun instrument automat nu a luat această decizie."
+    "foundByPerson": "Cineva a raportat-o sau a văzut-o echipa. Un moderator a citit-o și a decis; niciun instrument automat nu a luat decizia.",
+    "foundAutomatically": "Verificarea automată a imaginilor a semnalat-o. Un moderator s-a uitat și a decis; niciun instrument automat nu a luat decizia."
   },
   "reports": {
     "heading": "Raportările trimise de tine",
@@ -92,10 +92,10 @@
       "no_action": "Decis: nicio măsură"
     },
     "explain": {
-      "waiting": "Am primit raportarea ta. Nimic nu se schimbă până nu verificăm.",
-      "removed": "Încălca regulile noastre sau legea, așa că am eliminat-o.",
+      "waiting": "Raportare primită. Nimic nu se schimbă până o verificăm.",
+      "removed": "Încălca regulile noastre sau legea, deci am eliminat-o.",
       "acted": "Am luat măsuri.",
-      "no_action": "Am verificat și nu încalcă regulile noastre sau legea, așa că am lăsat-o."
+      "no_action": "Verificat: nu încalcă regulile sau legea, deci rămâne."
     },
     "unknownItem": "Ceva ce ai raportat",
     "reasons": {
@@ -117,15 +117,15 @@
     "decided": "Decisă pe {{date}}"
   },
   "appeals": {
-    "until": "Poți contesta această decizie până pe {{date}} (șase luni). Contestația e gratuită.",
-    "how": "Spune-ne de ce decizia e greșită. Un alt moderator o analizează, când se poate; în echipa noastră mică nu se poate mereu, iar atunci verifică decizia și proprietarul serviciului. Îți scriem cu rezultatul.",
+    "until": "Poți contesta până pe {{date}} (șase luni). Contestația e gratuită.",
+    "how": "Spune-ne de ce decizia e greșită. Un alt moderator o analizează când se poate; când echipa mică nu poate, o verifică și proprietarul serviciului. Îți scriem rezultatul.",
     "open_form": "Contestă decizia",
     "label": "De ce e greșită decizia?",
-    "hint": "Spune ce am greșit. Poți adăuga orice ajută, de exemplu context pe care nu l-am avut.",
+    "hint": "Spune ce am greșit și orice ajută, de exemplu context pe care nu l-am avut.",
     "send": "Trimite contestația",
     "sending": "Se trimite…",
     "cancel": "Renunță",
-    "open": "Contestația ta {{reference}} a fost trimisă pe {{date}}. Un moderator o analizează; îți scriem cu rezultatul.",
+    "open": "Contestația {{reference}} a fost trimisă pe {{date}}. Un moderator o analizează; îți scriem rezultatul.",
     "outcomes": {
       "upheld": "Am analizat din nou ({{reference}}): decizia rămâne.",
       "overturned": "Am analizat din nou ({{reference}}) și am schimbat decizia."
@@ -133,11 +133,11 @@
     "ended": "Termenul de contestare s-a încheiat pe {{date}}.",
     "askModerators": "Pune o întrebare moderatorilor",
     "failures": {
-      "refused": "Decizia nu poate fi contestată acum: există deja o contestație deschisă sau au trecut cele șase luni.",
-      "too_many": "Ai trimis multe contestații în ultima oră. Încearcă din nou peste {{minutes}} minute.",
-      "not_found": "Nu am găsit această decizie în contul tău.",
+      "refused": "Nu poți contesta acum: există deja o contestație sau au trecut șase luni.",
+      "too_many": "Prea multe contestații în ultima oră. Încearcă din nou peste {{minutes}} minute.",
+      "not_found": "Nu am găsit decizia în cont.",
       "unreachable": "Nu am putut trimite contestația. Încearcă din nou."
     },
-    "missing": "Scrie mai întâi de ce decizia e greșită."
+    "missing": "Scrie întâi de ce decizia e greșită."
   }
 }

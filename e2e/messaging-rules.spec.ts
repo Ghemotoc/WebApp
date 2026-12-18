@@ -93,9 +93,7 @@ test.describe('who may message whom (S1-E9-03)', () => {
     // User story 4.3: the box gives way to a line saying why, for the member who can change it.
     const teen = await openAs(browser, 'teen_17', '/messages/adult_writer');
     await expect(
-      teen.getByText(
-        'Messages from adults are off in your settings, so you can’t write to Lia Scrie.',
-      ),
+      teen.getByText('Messages from adults are off in settings, so you can’t write to Lia Scrie.'),
     ).toBeVisible();
     await expect(teen.getByLabel('Message to Lia Scrie')).toHaveCount(0);
     await teen.getByRole('link', { name: 'Change messages from adults' }).click();

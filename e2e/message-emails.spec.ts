@@ -125,7 +125,7 @@ test.describe('Message emails with quiet hours (IDEAS-2c1)', () => {
     // Step 2: starting them at 23:00 is refused in plain words.
     await page.locator('#message-quiet-from').fill('23:00');
     await page.getByRole('button', { name: 'Save email choices' }).click();
-    await expect(page.getByText(/Quiet hours need to start by 22:00/)).toBeVisible();
+    await expect(page.getByText(/Quiet hours must start by 22:00/)).toBeVisible();
     await page.context().close();
   });
 

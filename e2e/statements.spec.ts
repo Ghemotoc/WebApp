@@ -95,7 +95,7 @@ test.describe('statements of reasons (S1-E10-04)', () => {
     const decision = teacherPage.getByRole('article').filter({ hasText: 'Account warned' });
     await expect(decision).toContainText('Your bio advertises a paid service.');
     await expect(decision).toContainText('Community guidelines: spam');
-    await expect(decision).toContainText('No automated tools made this decision.');
+    await expect(decision).toContainText('no automated tools made this decision.');
     await expect(decision.getByRole('button', { name: 'Appeal this decision' })).toBeVisible();
 
     // Step 4: the reporter sees the outcome only.

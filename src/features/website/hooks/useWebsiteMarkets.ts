@@ -1,8 +1,8 @@
 /**
- * useWebsiteMarkets: the markets and their languages, for the website's addresses (bundle
- * LOCALISE-1): which "/<country>/<language>" places exist and where a visitor without one goes.
+ * useWebsiteMarkets: the markets and their languages, for the website's addresses (LANG-1):
+ * which languages a "/<language>/…" address may name (English, at the plain address, always).
  *
- * Who calls it: LocalisedWebsiteLayout and WebsiteForward. What it calls: website_places()
+ * Who calls it: LocalisedWebsiteLayout. What it calls: website_places()
  * (anyone may read which countries there are, their languages and which of those are open and so
  * listed for search engines; nothing in it is personal).
  */

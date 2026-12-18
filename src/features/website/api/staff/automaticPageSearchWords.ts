@@ -12,6 +12,8 @@
  * What it calls next: the page's own address on this site (a plain GET, no sign-in needed).
  */
 
+import { isAppPagePath } from '@/lib/appPageLanguages';
+
 /** A page's automatic words in one language. */
 export interface AutomaticPageSearchWords {
   title: string;
@@ -21,16 +23,19 @@ export interface AutomaticPageSearchWords {
 /**
  * The address to ask for one page in one language.
  *
- * Help pages are written per market and language ("/ro/en/help"), so the language goes in the
- * address; the app's other pages have one first HTML whatever the language.
+ * Help pages (LANG-1) and the app pages with a copy per language (LANG-2: Discover, its lists,
+ * the forums list, Contact us) have one address per language: English at the plain address,
+ * other languages with their code in front ("/ro/help", "/ro/discover"). Other pages have one
+ * first HTML whatever the language.
  *
  * @param path - the page's saved address ("/help", "/discover/g/fantasy")
  * @param language - "en" or "ro"
  * @returns the address on this site to read
  */
 export function automaticWordsAddress(path: string, language: string): string {
-  if (path === '/help' || path.startsWith('/help/')) return `/ro/${language}${path}`;
-  return path;
+  const isHelpPage = path === '/help' || path.startsWith('/help/');
+  if (language === 'en' || !(isHelpPage || isAppPagePath(path))) return path;
+  return `/${language}${path}`;
 }
 
 /**
@@ -48,8 +53,8 @@ function withNamePlaceholder(text: string, siteName: string): string {
 
 /**
  * Reads the title and description from a page's HTML, only when it is written in the language
- * asked for (the app's pages are first written in Romanian; English words for them come only
- * from staff).
+ * asked for (a page with one address is written in one language; the other language's words
+ * come only from staff).
  *
  * @param html - the page's first HTML
  * @param language - "en" or "ro"

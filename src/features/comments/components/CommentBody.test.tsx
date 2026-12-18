@@ -65,7 +65,7 @@ describe('a comment’s words', () => {
       'en',
     );
     expect(screen.getByText('Am pus telefonul jos.')).toBeInTheDocument();
-    expect(screen.getByText(/Only you can see it/)).toBeInTheDocument();
+    expect(screen.getByText(/Only you see it/)).toBeInTheDocument();
   });
 
   it('gives links rel="nofollow ugc noopener" and drops script links and HTML', () => {

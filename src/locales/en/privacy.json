@@ -78,7 +78,7 @@
   },
   "suggest": {
     "label": "Suggest me and my stories to others",
-    "hint": "Appear in Writers to follow and New and rising writers. Off removes you at once. On for adults, off under 18.",
+    "hint": "Appear in Writers to follow and New and rising writers. Turning it off removes you at once. On for adults, off under 18.",
     "askParent": "Under 16: a parent or guardian must also say yes. We’ll email them one question.",
     "askButton": "Ask a parent",
     "waiting": "Waiting for the parent’s yes.",
@@ -104,7 +104,7 @@
   },
   "personalDetails": {
     "label": "Ask before I share contact details",
-    "hint": "Before a comment, post, message or bio goes out, this browser looks for a phone number, email, street address or school name, and asks first. Nothing is saved or sent.",
+    "hint": "Before a comment, post, message or bio goes out, this browser checks for a phone number, email, street address or school name, and asks first. Nothing is saved or sent.",
     "hintUnder18": "On for everyone under 18. Before anything goes out, this browser looks for contact details and asks first. Nothing is saved or sent.",
     "question": "Looks like contact details. Post anyway?",
     "explain": "A phone number, email, street address or school name helps people find you. Only you see this.",
@@ -113,7 +113,7 @@
   },
   "readingSuggestions": {
     "label": "Suggestions from reading",
-    "hint": "Finished stories feed “Stories like this” as nameless totals; Read shows “Because you read”. Off under 18."
+    "hint": "Finished stories feed “Stories like this” as nameless totals, and Read shows “Because you read”. Off under 18."
   },
   "writingNow": {
     "label": "Show me in Writing right now",

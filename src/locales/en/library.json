@@ -107,7 +107,7 @@
     "reminderTime": "Time",
     "quietHoursError": "Pick a time between 07:00 and 22:00, when reminders can reach under-18s.",
     "targetOutOfRange": "Pick 1 to 600 minutes.",
-    "needsTarget": "Set a daily target first, so the reminder knows when you’re short.",
+    "needsTarget": "Set a daily target first, so the reminder knows when you’re behind.",
     "needsTime": "Pick a time for the reminder.",
     "saved": "Saved.",
     "saveFailed": "That didn’t save. Try again.",
@@ -134,7 +134,7 @@
   "thanks": {
     "button": "Tell the writer you finished it",
     "sent": "Sent",
-    "hint": "The writer sees your name and that you finished. No message, just thanks.",
+    "hint": "The writer sees your name and that you finished. No message, only thanks.",
     "sentNote": "Sent. The writer will see you finished.",
     "failed": "Couldn’t send it. Try again.",
     "notActive": "Available once the account can take part."
@@ -211,7 +211,7 @@
   "offline": {
     "heading": "Downloaded to read offline",
     "state": "Comes with the apps",
-    "body": "Offline reading comes with the {{productName}} apps for computers and phones. Downloads stay locked in the app and are removed after 30 days, or at once on logging out.",
+    "body": "Offline reading comes with the {{productName}} apps for computers and phones. Downloads stay locked in the app and go after 30 days, or at once on logging out.",
     "website": "Nothing to download on the website. Read online on any device you log in on."
   },
   "goal": {

@@ -15,7 +15,7 @@
     "sentTitle": "Mulțumim, raportul a ajuns",
     "sentBody": "A ajuns la echipă ca tichet. Fila revine când se închide panoul.",
     "close": "Închide",
-    "unsent": "Nu am putut trimite raportul. Textul tău a rămas aici. Încearcă din nou peste câteva minute.",
+    "unsent": "Nu am putut trimite raportul. Textul a rămas aici. Încearcă din nou peste câteva minute.",
     "missing": "Scrie mai întâi ce s-a întâmplat."
   },
   "computerOnly": {

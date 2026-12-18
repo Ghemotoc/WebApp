@@ -1,16 +1,16 @@
 {
   "documentTitle": "Sponsors · {{productName}}",
   "heading": "Sponsors and banners",
-  "intro": "Set up sponsor campaigns and check every creative before it goes live. A banner matches the page, not the person reading it, so everyone on the same page sees the same banner.",
+  "intro": "Set up sponsor campaigns and check every creative before it goes live. Banners match the page, not the reader, so everyone on a page sees the same one.",
   "principles": {
     "heading": "How sponsors work",
     "context": {
       "title": "Page context only",
-      "body": "A banner is picked by the page’s category, tag and language. Nothing about the reader is used."
+      "body": "Picked by the page’s category, tag and language. Nothing about the reader is used."
     },
     "person": {
       "title": "A person approves every creative",
-      "body": "Nothing goes live until a member of staff checks it is suitable for under-18s."
+      "body": "Nothing goes live until staff confirm it suits under-18s."
     },
     "text": {
       "title": "Never inside the text",
@@ -18,7 +18,7 @@
     },
     "rankings": {
       "title": "Sponsors don’t change rankings",
-      "body": "Sponsors have no say over what we publish, rank or remove. Every sponsor contract says so."
+      "body": "Sponsors have no say in what we publish, rank or remove. Every contract says so."
     }
   },
   "loadFailed": "Couldn’t load this part. Try again in a moment.",
@@ -57,7 +57,7 @@
   },
   "sponsors": {
     "heading": "Sponsors",
-    "intro": "The companies and public bodies that sponsor a campaign. Their name shows on every sponsored item.",
+    "intro": "Companies and public bodies sponsoring a campaign. Their name shows on every sponsored item.",
     "empty": "No sponsors yet.",
     "name": "Sponsor’s name",
     "website": "Website (optional, starts with https://)",
@@ -66,7 +66,7 @@
   },
   "review": {
     "heading": "Review queue",
-    "intro": "Tick every check before you approve. Your name and the time go on the campaign.",
+    "intro": "Tick every check before approving. Your name and the time go on the campaign.",
     "empty": "Nothing is waiting for review.",
     "summary": "{{sponsor}} · {{placement}} · {{dates}}",
     "checksLegend": "Checks",
@@ -84,9 +84,9 @@
     "note": "Note for the sponsor (needed to send it back)",
     "approve": "Approve",
     "sendBack": "Send back",
-    "approved": "Approved. It goes live on its start date. Logged in the audit log.",
-    "sentBack": "Sent back with your note. It stays off until a new version is approved.",
-    "lawNote": "Some advertising to minors is restricted by Romanian law. When you’re unsure, send it back and ask."
+    "approved": "Approved. Goes live on its start date; logged in the audit log.",
+    "sentBack": "Sent back with your note. Off until a new version is approved.",
+    "lawNote": "Romanian law restricts some advertising to minors. Unsure? Send it back and ask."
   },
   "picture": {
     "visible": "Picture checked and approved.",
@@ -97,7 +97,7 @@
   },
   "blocked": {
     "heading": "Never advertised",
-    "intro": "No sponsor or ad may promote these, for any age. The fixed ones can never be removed.",
+    "intro": "No sponsor or ad may promote these, for any age. Fixed ones can’t be removed.",
     "fixed": "Fixed",
     "key": "Key (lower case letters and underscores)",
     "labelRo": "Name in Romanian",
@@ -114,7 +114,7 @@
     "newHeading": "Set up a campaign",
     "heading": "Campaign",
     "back": "Back to Sponsors",
-    "intro": "It goes to the review queue when you send it. It can’t go live until someone approves the creative.",
+    "intro": "Sending puts it in the review queue. It stays off until someone approves the creative.",
     "notFound": "Couldn’t find this campaign.",
     "noSponsors": "Add a sponsor on the Sponsors page first.",
     "basics": "The campaign",
@@ -137,7 +137,7 @@
       "location": "Exact location",
       "device": "Device or cookies"
     },
-    "neverNote": "No personal targeting. Many readers are under 18, and we don’t show profiling ads to anyone.",
+    "neverNote": "No personal targeting. Many readers are under 18, and we show nobody profiling ads.",
     "creative": "The creative",
     "pictureLabel": "Picture (JPEG, PNG or WebP, up to 5 MB)",
     "pictureFirstSave": "Save the draft first, then add the picture.",
@@ -154,7 +154,7 @@
     "discountHint": "Shown as text with a copy button, never as a tracking link.",
     "startsOn": "Starts",
     "endsOn": "Ends",
-    "datesHint": "Both days included, Romanian time. A flat fee for the period, with no promised number of views.",
+    "datesHint": "Both days included, Romanian time. A flat fee for the period; no promised views.",
     "save": "Save draft",
     "saved": "Draft saved. Logged in the audit log.",
     "submit": "Send for review",
@@ -162,8 +162,8 @@
     "sentBackNote": "Sent back: {{note}}",
     "problemsHeading": "Before it can be sent for review",
     "readOnly": "This campaign has ended and can’t change.",
-    "inReviewNote": "This campaign is waiting for review. Saving a change puts it back in draft.",
-    "approvedNote": "This campaign is approved. Saving a change takes it off the pages until it is approved again.",
+    "inReviewNote": "Waiting for review. Saving a change returns it to draft.",
+    "approvedNote": "Approved. Saving a change takes it off pages until approved again.",
     "end": "End campaign",
     "endReason": "Why end it?",
     "confirmEnd": "End it now",
@@ -183,7 +183,7 @@
     "en_text_too_long": "The English text is longer than 140 characters.",
     "link_empty": "Add the link to the sponsor’s page.",
     "link_not_https": "The link must start with https:// and have no user name in it.",
-    "link_tracking": "The link has tracking or affiliate parts. Use the plain address of the page.",
+    "link_tracking": "The link has tracking or affiliate parts. Use the plain page address.",
     "discount_code_bad": "A discount code is 3 to 40 letters, digits or hyphens.",
     "dates_missing": "Set both dates.",
     "dates_past": "The end date has passed.",
@@ -191,23 +191,23 @@
     "other": "Something else needs fixing ({{code}})."
   },
   "errors": {
-    "not_allowed": "Only the owner and admins can manage sponsors. Sign in again if your staff session is older than 12 hours.",
+    "not_allowed": "Only the owner and admins manage sponsors. Sign in again if the staff session is over 12 hours old.",
     "not_valid": "Something isn’t filled in correctly. Check the fields and try again.",
     "already_listed": "That is already on the list.",
     "incomplete": "The campaign isn’t complete yet. Fix the points below.",
     "checks_missing": "Tick every check before you approve.",
     "picture_not_checked": "The picture hasn’t been approved by a moderator yet.",
-    "state": "The campaign has changed since you opened it. The page now shows where it stands.",
+    "state": "The campaign changed since you opened it. The page now shows its current state.",
     "wrong_type": "Choose a JPEG, PNG or WebP picture.",
     "too_big": "The picture is larger than 5 MB.",
     "too_many": "Too many uploads in the last hour. Try again later.",
     "unreachable": "The picture check couldn’t be reached. Try again in a moment.",
     "failed": "That didn’t work. Try again in a moment.",
-    "clash": "That slot is already booked on some of those days: {{clash}}. Pick other days or another slot."
+    "clash": "Slot already booked on some of those days: {{clash}}. Pick other days or another slot."
   },
   "report": {
     "heading": "Report",
-    "intro": "Impressions and clicks per day, counted on our server without cookies or user IDs. Totals only: nobody who saw or clicked is recorded.",
+    "intro": "Daily impressions and clicks, counted on our server without cookies or user IDs. Totals only: nobody who saw or clicked is recorded.",
     "caption": "Impressions and clicks per day, newest first, with the totals in the last row",
     "day": "Day",
     "impressions": "Impressions",
@@ -218,7 +218,7 @@
   },
   "inventory": {
     "heading": "Placements",
-    "intro": "Book a sponsor into a slot here. Ad-network ads need no booking: they fill whatever is left, automatically. Every public page has at most 2 ad slots, and class spaces have none.",
+    "intro": "Book sponsors into slots here. Ad-network ads need no booking; they fill what’s left. Every public page has at most 2 ad slots; class spaces have none.",
     "orderHeading": "How each slot is filled, every time a page loads",
     "order": {
       "booked": "A direct sponsor booked for that slot and those dates, when the page matches the booking’s category, tag and language. Labelled “Sponsored” with the sponsor’s name.",
@@ -246,9 +246,9 @@
       "free": "A house ad fills it"
     },
     "slotOff": "Switched off",
-    "freeNote": "“Free” means nobody has booked it: the ad network fills it if it’s on, otherwise a house ad does.",
-    "classNote": "Class spaces have no slots at all: no ads, no sponsored items and no sponsor credits.",
-    "contestOpen": "Contest landing page banner: whether a sponsored contest’s page shows another sponsor or an ad-network ad is still to be decided, so it has no slot yet.",
+    "freeNote": "“Free” means unbooked: the ad network fills it if on, otherwise a house ad.",
+    "classNote": "Class spaces have no slots: no ads, sponsored items or sponsor credits.",
+    "contestOpen": "Contest landing page banner: undecided whether a sponsored contest’s page shows another sponsor or a network ad, so no slot yet.",
     "slots": {
       "chapter_end": "Chapter end banner",
       "story_wide": "Story page wide banner",
@@ -289,7 +289,7 @@
   "booking": {
     "heading": "Book a slot for a campaign",
     "campaign": "Campaign (approved only)",
-    "noCampaigns": "No approved campaign can be booked yet. Campaigns waiting for review, sent back or giving “Sponsored by” credits can’t be booked.",
+    "noCampaigns": "No approved campaign to book yet. Campaigns in review, sent back or giving “Sponsored by” credits can’t be booked.",
     "campaignDates": "This campaign runs {{dates}}. Book days inside those dates.",
     "slot": "Slot",
     "from": "From",
@@ -298,7 +298,7 @@
     "categories": "Category",
     "tags": "Tags, separated by commas",
     "languages": "Language",
-    "anyNote": "Nothing ticked in a row means any. On pages that don’t match, the slot moves on to step 2.",
+    "anyNote": "Nothing ticked in a row means any. On pages that don’t match, the slot moves to step 2.",
     "submit": "Check and book",
     "rule": "One sponsor per slot per date.",
     "done": "Booked. The grid shows it now.",
@@ -317,13 +317,13 @@
   "houseAds": {
     "eyebrow": "House ads",
     "heading": "House promos",
-    "intro": "A house ad shows our own name, with no “Ad” or “Sponsored” label, and links only to a page on our own site.",
+    "intro": "House ads show our own name, no “Ad” or “Sponsored” label, and link only to our own pages.",
     "new": "New house ad",
     "edit": "Change",
     "editNamed": "Change house ad: {{title}}",
     "archive": "Take it down",
     "archiveNamed": "Take down house ad: {{title}}",
-    "empty": "No house ads yet. Until there are, our built-in ads fill the slots.",
+    "empty": "No house ads yet. Built-in ads fill the slots until then.",
     "titleRo": "Title in Română",
     "titleEn": "Title in English",
     "textRo": "Line in Română (optional)",

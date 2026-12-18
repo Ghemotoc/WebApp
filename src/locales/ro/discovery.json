@@ -7,9 +7,9 @@
     "howRanking": "Cum facem clasamentul",
     "eyebrow": "Citește · {{date}}",
     "heading": "Povești, poezii, piese și eseuri.",
-    "introClassics_one": "Capitole noi de la scriitorii de pe {{productName}} și {{formatted}} clasic, pe genuri și etichete.",
-    "introClassics_few": "Capitole noi de la scriitorii de pe {{productName}} și {{formatted}} clasice, pe genuri și etichete.",
-    "introClassics_other": "Capitole noi de la scriitorii de pe {{productName}} și {{formatted}} de clasice, pe genuri și etichete.",
+    "introClassics_one": "Capitole noi de la scriitorii de pe {{productName}} și {{formatted}} clasic gratuit, pe genuri și etichete.",
+    "introClassics_few": "Capitole noi de la scriitorii de pe {{productName}} și {{formatted}} clasice gratuite, pe genuri și etichete.",
+    "introClassics_other": "Capitole noi de la scriitorii de pe {{productName}} și {{formatted}} de clasice gratuite, pe genuri și etichete.",
     "introNoClassics": "Capitole noi de la scriitorii de pe {{productName}}, pe genuri și etichete.",
     "everyShelf": "Acestea sunt toate rafturile",
     "everyShelfMore": "Mai multe în",
@@ -51,15 +51,15 @@
     "readerLibraryEyebrow": "Bibliotecă",
     "shared": "Cele mai distribuite săptămâna asta",
     "sharedEyebrow": "Recomandate de cititori",
-    "followingLead": "Capitole și povești noi de la scriitorii urmăriți, cele mai noi primele.",
+    "followingLead": "Noutăți de la scriitorii urmăriți, cele mai noi primele.",
     "pickedLead": "Povești din genurile alese la înscriere.",
     "updatedLead": "Povești cu un capitol nou, cele mai recente primele.",
     "newLead": "Poveștile începute cel mai recent.",
-    "completedLead": "Toate capitolele publicate, gata de citit până la capăt.",
+    "completedLead": "Toate capitolele publicate. Citește până la capăt.",
     "popularLead": "Cele mai citite și apreciate în ultima vreme.",
     "risingLead": "De la scriitori care publică de curând.",
     "classicsLead": "Opere din domeniul public, gratuite pentru totdeauna.",
-    "sharedLead": "Cel mai des trimise mai departe în ultimele 7 zile."
+    "sharedLead": "Cele mai trimise în ultimele 7 zile."
   },
   "card": {
     "meta_one": "{{writer}} · {{count}} capitol",
@@ -106,7 +106,7 @@
     "loadingMore": "Se încarcă…",
     "empty": "Încă nu sunt povești aici.",
     "clearFilters": "Șterge filtrele",
-    "followingSignedOut": "Intră în cont să vezi poveștile noi ale scriitorilor urmăriți.",
+    "followingSignedOut": "Intră în cont pentru poveștile noi ale scriitorilor urmăriți.",
     "logIn": "Intră în cont",
     "unknownList": "Nu există o astfel de listă.",
     "pickedSignedOut": "Intră în cont pentru povești alese după ce îți place.",
@@ -132,7 +132,7 @@
       "long": "10 capitole sau mai multe"
     },
     "leaveOut": "Lasă deoparte",
-    "leaveOutHint": "Poveștile cu 16+ sau 18+ pentru aceste motive nu apar.",
+    "leaveOutHint": "Ascunde poveștile 16+ și 18+ clasificate pentru aceste motive.",
     "leavingOut_one": "Fără {{count}} etichetă",
     "leavingOut_few": "Fără {{count}} etichete",
     "leavingOut_other": "Fără {{count}} de etichete",
@@ -198,7 +198,7 @@
     "words_other": "{{formatted}} de cuvinte",
     "openDraft": "Deschide ciorna",
     "newStoryTitle": "Începe o poveste nouă",
-    "newStoryText": "O poezie, un eseu sau capitolul unu. Nimeni nu vede nimic până publici.",
+    "newStoryText": "O poezie, un eseu sau capitolul unu. Privat până publici.",
     "labelFor": "Pentru {{name}}",
     "continueLabel": "Continuă {{title}}",
     "savedWhen": "salvată {{when}}"
@@ -217,7 +217,7 @@
   "popularIn": {
     "label": "Populare în",
     "everywhere": "Peste tot",
-    "fallbackNote": "{{country}}: încă prea puține povești în clasament, deci acesta e clasamentul general."
+    "fallbackNote": "{{country}} are încă prea puține povești în clasament. Arătăm clasamentul general."
   },
   "suggestions": {
     "moreBy": "Mai multe de {{writer}}",
@@ -240,7 +240,7 @@
     "title_few": "{{formatted}} cărți, gratuite și complete",
     "title_other": "{{formatted}} de cărți, gratuite și complete",
     "titleNoCount": "Cărți gratuite și complete",
-    "lead": "Fiecare cuvânt verificat cu sursa, cu sursa și licența numite.",
+    "lead": "Gratuite, integral. Fiecare cuvânt verificat cu sursa, cu sursa și licența numite.",
     "howLink": "Cum alegem și verificăm clasicii",
     "passageLabel": "Un fragment din clasici",
     "readFromHere": "Citește de aici",

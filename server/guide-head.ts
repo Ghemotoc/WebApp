@@ -7,7 +7,7 @@
  * BreadcrumbList structured data naming its real author and linking their author page; no HowTo or
  * FAQPage, because Google no longer shows those (spec "Guides", 28 Nov 2026).
  * Who calls it: server/website-head.ts (parseWebsiteAddress and fetchWebsiteHead) for any address
- * under "/<country>/<language>/guides" or the older "/guides".
+ * under "/guides" (English) or "/<language>/guides" (LANG-1).
  * What it calls: the Supabase REST endpoint /rest/v1/rpc/website_content with the public anon key,
  * which returns only live versions and never a guide's review date (GUIDES-1).
  * Never logged: the request, the visitor or any page text (CLAUDE.md rule 12).

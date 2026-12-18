@@ -8,7 +8,7 @@
     "missing": "Missing a name"
   },
   "empty": {
-    "waiting": "No tag is waiting. New tags appear here as writers add them.",
+    "waiting": "No tags waiting. New ones appear here as writers add them.",
     "missing": "Every tag has a name in every interface language."
   },
   "storyCount_one": "Used on {{count}} story",
@@ -26,7 +26,7 @@
   "rejectLabel": "Reject {{name}}",
   "approveLabel": "Approve {{name}}",
   "reason": "Why it is rejected",
-  "reasonHint": "For the audit log. Writers are told the tag was not approved, never the reason.",
+  "reasonHint": "For the audit log. Writers hear the tag wasn’t approved, never why.",
   "confirmReject": "Reject the tag",
   "cancel": "Cancel",
   "problems": {
@@ -42,7 +42,7 @@
   "failures": {
     "not_allowed": "Only the moderation team can decide on tags.",
     "unreachable": "Couldn’t reach the server. Try again.",
-    "not_found": "This tag was already decided. The list is up to date now.",
+    "not_found": "Already decided. The list is up to date now.",
     "invalid": "Fix the fields shown and try again."
   }
 }

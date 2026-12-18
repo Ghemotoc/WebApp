@@ -61,7 +61,7 @@
     "categoryAndTags": "Category, tags and setting",
     "category": "Category",
     "tags": "Tags",
-    "tagsHint": "{{count}} of {{max}} tags, separated by commas. Capitals and diacritics don’t matter. New tags show once our team approves them.",
+    "tagsHint": "{{count}} of {{max}} tags, separated by commas. Capitals and diacritics don’t matter. New tags show once staff approve them.",
     "tagsFull": "{{max}} of {{max}} tags. Remove one to add another.",
     "tagPlaceholder": "Add a tag",
     "removeTag": "Remove tag {{tag}}",
@@ -128,7 +128,7 @@
       "poems_few": "{{count}} poems",
       "poems_other": "{{count}} poems",
       "changesTitle": "What each pick changes",
-      "changesText": "Plays use scenes and a cast list. Poetry uses the poem layout. Change the category later; the text stays."
+      "changesText": "Plays use scenes and a cast list. Poetry uses the poem layout. Changing the category later keeps the text."
     },
     "categoryRowHint": "{{category}}. Changing it keeps the text.",
     "optional": "optional"

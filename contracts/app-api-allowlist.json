@@ -1,0 +1,21 @@
+{
+  "$comment": "The zod schemas of the /api calls and stored JSON the apps use (APPS-2d, ADR 0017). Keys are file names in src/schemas/, values the exported schema names. npm run apps:api turns each into a JSON Schema in contracts/api-schemas/ and a Kotlin class in tech.ghemotoc.core.api. Staff never reach an app (Robert, 1 Dec 2026): no staff schema may go here. Add a schema when an app screen needs it, then run npm run apps:api.",
+  "schemas": {
+    "ageCheck": ["ageCheckStartResponseSchema", "ageCheckFailureSchema"],
+    "ageProof": [
+      "guardianLinkRequestSchema",
+      "guardianLinkSentSchema",
+      "guardianLinkFailureSchema"
+    ],
+    "avatarRecipe": ["avatarRecipeSchema"],
+    "chapter": ["chapterDraftSchema"],
+    "contact": ["pageContextSchema", "contactRequestSchema", "contactResponseSchema"],
+    "embed": ["embedRequestSchema", "embedResponseSchema", "embedFailureSchema"],
+    "parentConsent": ["consentRequestSchema", "consentFailureSchema"],
+    "pictureCheck": ["pictureCheckRequestSchema", "pictureCheckResponseSchema"],
+    "playCast": ["castMemberSchema", "playCastSchema"],
+    "report": ["reportSchema"],
+    "signUp": ["signUpSchema"],
+    "story": ["storyCoverSchema", "newStorySchema", "storySettingsSchema"]
+  }
+}

@@ -1,11 +1,16 @@
 // The iPhone app's entry point (APPS-1, ADR 0017).
 // Who calls it: iOS, when someone opens the app.
-// What it calls next: ContentView, which hosts the shared Kotlin screens.
-// Apple's own tab bar and navigation will live in this SwiftUI layer (APPS Apple).
+// What it calls next: AppLanguage, so the shared screens speak the tab bar's language (APPS-IOS-2),
+// then ContentView, which draws Apple's tab bar hosting the shared Kotlin screens (APPS-IOS-1).
 import SwiftUI
 
 @main
 struct iOSApp: App {
+    /// Runs once at launch, before any Compose screen exists and reads a text.
+    init() {
+        AppLanguage.applyToSharedScreens()
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()

@@ -129,7 +129,7 @@ test.describe('moderation queue (S1-E10-03a)', () => {
       .fill('Your bio advertises a paid essay service, which our rules don’t allow.');
     await form.getByRole('button', { name: 'Send decision' }).click();
     await expect(page.getByRole('status').getByText('Decision saved')).toBeVisible();
-    await expect(page.getByText(/This case is decided: Warn/)).toBeVisible();
+    await expect(page.getByText(/Decided: Warn/)).toBeVisible();
     await expect(page.getByText(/Warn · @moderator · /)).toBeVisible();
 
     // The case has left the open queue, and the decision is in the audit log.
@@ -158,9 +158,7 @@ test.describe('moderation queue (S1-E10-03a)', () => {
     // Opening a safeguarding case by its address gives the admin nothing either.
     const safeguardingId = runSql(`select id from public.cases where reference = 'P-0001'`);
     await adminPage.goto(`/staff/moderation/cases/${safeguardingId}`);
-    await expect(
-      adminPage.getByText('There is no case here, or it is not one you can see.'),
-    ).toBeVisible();
+    await expect(adminPage.getByText('No case here, or not one you can see.')).toBeVisible();
   });
 
   test('support, the content editor and a member are refused', async ({ browser }) => {

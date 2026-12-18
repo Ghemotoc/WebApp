@@ -81,17 +81,17 @@ describe('parseWebsiteAddress', () => {
     });
   });
 
-  it('reads the country and language an address starts with', () => {
-    const place = { country: 'se', language: 'sv' };
-    expect(parseWebsiteAddress('/se/sv')).toEqual({ kind: 'home_page', place });
-    expect(parseWebsiteAddress('/se/sv/')).toEqual({ kind: 'home_page', place });
-    expect(parseWebsiteAddress('/se/sv/help/rapportera')).toEqual({
+  it('reads the language an address starts with (LANG-1)', () => {
+    const place = { country: '', language: 'sv' };
+    expect(parseWebsiteAddress('/sv')).toEqual({ kind: 'home_page', place });
+    expect(parseWebsiteAddress('/sv/')).toEqual({ kind: 'home_page', place });
+    expect(parseWebsiteAddress('/sv/help/rapportera')).toEqual({
       kind: 'help_page',
       entryKey: 'rapportera',
       place,
     });
-    expect(parseWebsiteAddress('/se/sv/help')).toEqual({ kind: 'help_home', place });
-    expect(parseWebsiteAddress('/se/sv/discover')).toBeNull();
+    expect(parseWebsiteAddress('/sv/help')).toEqual({ kind: 'help_home', place });
+    expect(parseWebsiteAddress('/sv/discover')).toBeNull();
   });
 
   it('reads the help centre on its own, and leaves other pages and odd addresses alone', () => {
@@ -390,7 +390,7 @@ describe('link cards (NEWLOOK-13b, board P05)', () => {
   it('writes the drawn card into the page the handler sends', async () => {
     const card = { url: 'https://db.example.test/site-ro.png', alt: 'Example: scrie aici.' };
     const response = await handleWebsitePage(
-      new Request('https://example.test/ro/ro'),
+      new Request('https://example.test/ro'),
       fakeHost({ ...romanianHome, card }),
     );
     const html = await response.text();
@@ -407,11 +407,11 @@ describe('handleWebsitePage', () => {
       fakeHost({ ...romanianHome, language: 'en' }, asked),
     );
     const html = await response.text();
-    // An older address is read at the visitor's place: the country from Cloudflare, in that
-    // market's first language.
+    // A plain address is English (LANG-1); the visitor's country only picks a country's own
+    // wording where there is one.
     expect(asked).toEqual({
       address: { kind: 'home_page', place: null },
-      place: { country: 'se', language: 'sv' },
+      place: { country: 'se', language: 'en' },
     });
     // The title is marked, so the app puts the site's name back on the next screen.
     expect(html).toContain(
@@ -419,20 +419,16 @@ describe('handleWebsitePage', () => {
     );
     expect(html).toContain('<html lang="en">');
     expect(html).toContain('<meta name="description" content="Publică povești și poezii.">');
-    // The canonical address is the one with the place, so search engines list one address per
+    // The canonical address names only the language, so search engines list one address per
     // page; it carries no query, so tracking codes never spread (S1-E4-05).
-    expect(html).toContain('<link rel="canonical" href="https://example.test/se/sv">');
-    // The page's other places: each language of each open market (Sweden isn't open yet).
+    expect(html).toContain('<link rel="canonical" href="https://example.test/">');
+    // The page's other languages: each listed language once (Swedish isn't listed yet).
+    expect(html).toContain('<link rel="alternate" hreflang="ro" href="https://example.test/ro">');
+    expect(html).toContain('<link rel="alternate" hreflang="en" href="https://example.test/">');
+    expect(html).not.toContain('hreflang="sv"');
+    // Everyone else reads English at the plain address.
     expect(html).toContain(
-      '<link rel="alternate" hreflang="ro-RO" href="https://example.test/ro/ro">',
-    );
-    expect(html).toContain(
-      '<link rel="alternate" hreflang="en-RO" href="https://example.test/ro/en">',
-    );
-    expect(html).not.toContain('hreflang="sv-SE"');
-    // Visitors from a country with no market get Romania's English page.
-    expect(html).toContain(
-      '<link rel="alternate" hreflang="x-default" href="https://example.test/ro/en">',
+      '<link rel="alternate" hreflang="x-default" href="https://example.test/">',
     );
     expect(html).toContain('<meta property="og:site_name" content="Brand">');
     // The large share picture, shown large on every card (S1-E11-38).
@@ -469,7 +465,7 @@ describe('handleWebsitePage', () => {
 
   it('writes the page’s own words into the first HTML, for crawlers that never run JavaScript', async () => {
     const response = await handleWebsitePage(
-      new Request('https://example.test/ro/ro'),
+      new Request('https://example.test/ro'),
       fakeHost({
         ...romanianHome,
         visible: { heading: 'Scrie povești.', paragraphs: ['Publică.'] },
@@ -503,29 +499,27 @@ describe('handleWebsitePage', () => {
     const html = await response.text();
     expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
     expect(html).toContain('<meta name="robots" content="noindex">');
-    expect(html).toContain('<link rel="canonical" href="https://example.test/se/sv/help/ajutor">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/help/ajutor">');
   });
 
-  it('reads a page at the country and language in its address', async () => {
+  it('reads a page in the language in its address', async () => {
     const asked: Asked = { address: null, place: null };
     const response = await handleWebsitePage(
-      new Request('https://example.test/ro/en/help/reporting?utm_source=x'),
-      fakeHost({ ...romanianHome, language: 'en', homeExtras: null }, asked),
+      new Request('https://example.test/ro/help/raportare?utm_source=x'),
+      fakeHost({ ...romanianHome, homeExtras: null }, asked),
     );
     const html = await response.text();
-    expect(asked.place).toEqual({ country: 'ro', language: 'en' });
+    expect(asked.place).toEqual({ country: 'se', language: 'ro' });
+    expect(html).toContain('<link rel="canonical" href="https://example.test/ro/help/raportare">');
     expect(html).toContain(
-      '<link rel="canonical" href="https://example.test/ro/en/help/reporting">',
+      '<link rel="alternate" hreflang="en" href="https://example.test/help/raportare">',
     );
-    expect(html).toContain(
-      '<link rel="alternate" hreflang="ro-RO" href="https://example.test/ro/ro/help/reporting">',
-    );
-    expect(html).toContain('<html lang="en">');
+    expect(html).toContain('<html lang="ro">');
   });
 
-  it('marks an address whose place isn’t a market noindex, without reading the page', async () => {
+  it('marks an address in a language no market offers noindex, without reading the page', async () => {
     const asked: Asked = { address: null, place: null };
-    for (const address of ['/fr/en', '/se/ro/help/ajutor']) {
+    for (const address of ['/da', '/nb/help/ajutor']) {
       const response = await handleWebsitePage(
         new Request(`https://example.test${address}`),
         fakeHost(romanianHome, asked),

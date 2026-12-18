@@ -242,6 +242,39 @@ describe('the classic card (board P03, Version 49)', () => {
   });
 });
 
+describe('the card of a historical document (HISTDOC-1, board B25)', () => {
+  const historical = story({
+    kind: 'classic',
+    title: 'The Communist Manifesto',
+    writer: 'Karl Marx',
+    year: 1848,
+    rating: '18_plus',
+    historical_document: true,
+    opening: null,
+    cover: { kind: 'automatic', background: 'raspberry', style: 'label', plain: true },
+  });
+
+  it('says "Historical text" and "Adult" with the title and "by Author", and quotes nothing', () => {
+    const texts = textsOf(cardTreeFor(historical, english, brand)).join(' ');
+    expect(texts).toContain('Historical text');
+    expect(texts).toMatch(/Adult/);
+    expect(texts).toContain('The Communist Manifesto');
+    expect(texts).toContain('by Karl Marx');
+    expect(texts).not.toContain('\u201C');
+    expect(texts).not.toContain('For mature readers');
+  });
+
+  it('draws the plain cover, never its colour', () => {
+    expect(coverColourFor(historical)).toBeNull();
+  });
+
+  it('says "Document istoric" and "Adult" in Romanian', () => {
+    const texts = textsOf(cardTreeFor(historical, romanian, brand)).join(' ');
+    expect(texts).toContain('Document istoric');
+    expect(texts).toMatch(/Adult/);
+  });
+});
+
 describe('the writer card (board P03)', () => {
   it('shows the first letter of an @username in the circle, not the "@" (Version 94)', () => {
     const texts = textsOf(cardTreeFor(writer({ name: '@inkwolf' }), english, brand));

@@ -129,7 +129,7 @@ describe('LegalCentrePage', () => {
       'lang',
       'en',
     );
-    expect(screen.getByText(/îl arătăm în engleză/)).toBeInTheDocument();
+    expect(screen.getByText(/apare în engleză/)).toBeInTheDocument();
   });
 
   it('marks the open document in the row of documents', () => {

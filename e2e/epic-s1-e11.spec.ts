@@ -243,9 +243,9 @@ test.describe('epic S1-E11 journeys', () => {
     await expect(reader.getByRole('region', { name: 'Notice' })).toContainText(
       `Epic notice ${String(stamp)}.`,
     );
-    // Step 5: a visitor from a country with no page of its own gets Romania's English page,
-    // whatever their interface language (decided 17 Oct 2026, 19:16).
-    const american = await openAsVisitor(browser, '/', 'ro', 'US');
+    // Step 5: a visitor from the US gets the English page at the plain address; the country no
+    // longer picks a language (LANG-1, Robert, 17 Dec 2026).
+    const american = await openAsVisitor(browser, '/', 'en', 'US');
     await expect(american.getByRole('heading', { level: 1 })).toHaveText(
       'Read more. Write more. Talk about it.',
     );

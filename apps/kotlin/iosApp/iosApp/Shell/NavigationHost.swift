@@ -1,0 +1,100 @@
+// The navigation stack of one tab or of Search: a shared Compose root screen, with the screens it
+// opens pushed on top by Apple's own NavigationStack (APPS-IOS-1; pushed screens since APPS-IOS-4).
+// Who calls it: RootTabView, once for each tab and once for Search.
+// What it calls next: ComposeScreen with PhoneShellBridgeKt.RouteViewController for pushed screens,
+// and the root view controller it is given.
+//
+// Each tab keeps its own stack, so moving to another tab and back keeps where the member was, and the
+// back swipe from the left edge is Apple's own (Apple HIG, Tab bars). The stack is saved with
+// SceneStorage, so the app reopens on the same screen after iOS closed it in the background.
+import SwiftUI
+import SharedUi
+
+/// One tab's (or Search's) navigation stack.
+struct NavigationHost: View {
+    /// Where SceneStorage keeps this stack; one per tab, so stacks don't mix.
+    let storageKey: String
+
+    /// The root screen's name: read by VoiceOver and shown on the back button of pushed screens.
+    /// A key from the generated Localizable.xcstrings (APPS-2b), never a typed word.
+    let titleKey: String
+
+    /// Makes the root's Kotlin view controller, given this stack's open and back actions.
+    let makeRoot: (_ open: @escaping (String) -> Void, _ back: @escaping () -> Void) -> UIViewController
+
+    @State private var stack = RouteStack()
+    @SceneStorage private var savedStack: String
+
+    init(
+        storageKey: String,
+        titleKey: String,
+        makeRoot: @escaping (_ open: @escaping (String) -> Void, _ back: @escaping () -> Void) -> UIViewController
+    ) {
+        self.storageKey = storageKey
+        self.titleKey = titleKey
+        self.makeRoot = makeRoot
+        self._savedStack = SceneStorage(wrappedValue: "", "navigation.\(storageKey)")
+    }
+
+    var body: some View {
+        // Step 1: the stack's path is the list of route keys; pushing a key shows its screen.
+        NavigationStack(path: Bindable(stack).routeKeys) {
+            rootScreen
+                .navigationDestination(for: String.self) { routeKey in
+                    PushedScreen(routeKey: routeKey, stack: stack)
+                }
+        }
+        // Step 2: bring back the stack iOS saved, then keep saving it as it changes.
+        .onAppear { stack.restore(from: savedStack) }
+        .onChange(of: stack.routeKeys) { savedStack = stack.savedForm }
+    }
+
+    /// The root screen. It draws its own heading, so the navigation bar stays hidden here.
+    private var rootScreen: some View {
+        let routeStack = stack
+        return ComposeScreen {
+            makeRoot({ routeStack.open(routeKey: $0) }, { routeStack.back() })
+        }
+        .sharedScreenLayout()
+        .navigationTitle(Text(LocalizedStringKey(titleKey)))
+        .toolbar(.hidden, for: .navigationBar)
+    }
+}
+
+/// A screen pushed onto a stack: Apple's navigation bar in the lilac top bar colour with the back
+/// button, above the shared Compose screen for the route.
+private struct PushedScreen: View {
+    let routeKey: String
+    let stack: RouteStack
+
+    var body: some View {
+        ComposeScreen {
+            PhoneShellBridgeKt.RouteViewController(
+                routeKey: routeKey,
+                openRouteKey: { stack.open(routeKey: $0) },
+                goBack: { stack.back() }
+            )
+        }
+        .sharedScreenLayout()
+        // The light plum bar of the design canvas ("pushed screens: light plum bar with the status
+        // area"), generated from tokens.css (--nav-glass, APPS-2c): #F6F1FB by day, #141416 at night.
+        .toolbar(.visible, for: .navigationBar)
+        .toolbarBackground(Color("ghemotoc.topBar"), for: .navigationBar)
+        .toolbarBackgroundVisibility(.visible, for: .navigationBar)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+private extension View {
+    /// What every hosted Compose screen needs around it in SwiftUI.
+    func sharedScreenLayout() -> some View {
+        self
+            // The Compose screen reads the safe areas (status bar, bars, home bar, the Duo's side
+            // camera) itself and keeps content clear of them (Robert, 16 Dec 2026), while its page
+            // colour runs under the glass bars as in Apple's own apps.
+            .ignoresSafeArea()
+            // The page colour (white by day, black at night, APPS-2c) shows behind the Compose
+            // screen while it starts, so there is no flash of another colour.
+            .background(Color("ghemotoc.page").ignoresSafeArea())
+    }
+}

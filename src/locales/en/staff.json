@@ -2,7 +2,7 @@
   "roles": {
     "documentTitle": "Staff roles · {{productName}}",
     "heading": "Staff roles",
-    "intro": "Who on the team holds which role and permission. Every change needs a reason and goes to the audit log. Nobody can change their own role.",
+    "intro": "Who holds which role and permission. Every change needs a reason and is logged. Nobody changes their own role.",
     "notAllowed": "Only an owner or admin can see this page.",
     "signedOut": "Log in with a staff account to see this page.",
     "loadFailed": "Couldn’t load the staff list. Try again.",
@@ -20,17 +20,17 @@
     "changed": "Saved. It’s in the audit log.",
     "failures": {
       "not_allowed": "Only an owner or admin can change staff roles.",
-      "sign_in_again": "Sign in again to change a staff role. Changing a role needs a sign-in from the last 15 minutes.",
+      "sign_in_again": "Changing a role needs a sign-in from the last 15 minutes. Sign in again.",
       "own_role": "Nobody can change their own role, owners included.",
       "owner_only_role": "Only an owner can give or remove the owner and admin roles.",
       "reason_missing": "Write a reason for this change. It goes to the audit log.",
-      "no_such_account": "There is no such account any more. Search again and pick it from the results.",
+      "no_such_account": "Account no longer exists. Search again and pick from the results.",
       "last_owner": "The last owner can’t be removed. Give the owner role to someone else first.",
       "not_staff": "Permissions are only for staff. Give this account a role first.",
-      "refused": "That wasn’t saved. Check the account and the reason, then try again.",
+      "refused": "Not saved. Check the account and reason, then try again.",
       "unreachable": "Couldn’t reach our server. Try again.",
       "picture_review_not_allowed": "Picture review is only for staff aged 18 or over who aren’t interns.",
-      "no_workspace_account": "Staff roles now go only to accounts connected to a team Google Workspace account. Ask them to connect their work Google account in Settings › Ways to log in first."
+      "no_workspace_account": "Staff roles go only to accounts linked to a team Google Workspace account. Ask them to connect their work Google account in Settings › Ways to log in first."
     },
     "reasonMissing": "Write a reason first.",
     "staffAccountNote": "A staff account can’t publish, comment, post or message as a member. Use a separate writer account for that.",
@@ -40,7 +40,7 @@
     "search": "Search",
     "searching": "Searching…",
     "searchTooShort": "Type at least 2 characters.",
-    "noAccounts": "No account matches. Check the spelling, or use the whole email address.",
+    "noAccounts": "No match. Check the spelling, or use the whole email.",
     "accountsFound": "Accounts found: {{count}}",
     "pickAccount": "Pick the account",
     "alreadyStaff": "already: {{roles}}",
@@ -99,7 +99,7 @@
   "refused": {
     "documentTitle": "Staff only · {{productName}}",
     "heading": "This part is for staff",
-    "not_staff": "Your account has no staff role, so the admin site stays closed. If you work on the team, ask an owner or admin to give your staff account a role.",
+    "not_staff": "This account has no staff role, so the admin site stays closed. On the team? Ask an owner or admin for a role.",
     "goHome": "Go to Home"
   },
   "signIn": {
@@ -111,11 +111,11 @@
     "heading": "Sign in",
     "withAccount": "With the {{domain}} Google account",
     "whyOnlyGoogle": "Why only Google",
-    "whyOnlyGoogleText": "Staff sign in only with the {{domain}} Google account the company gave them. Google asks for its own two-step check every time, so there is no separate code here. A personal Gmail account is refused, even a staff member’s.",
+    "whyOnlyGoogleText": "Staff sign in only with the company’s {{domain}} Google account. Google runs its own two-step check each time, so there is no code here. Personal Gmail accounts are refused, even a staff member’s.",
     "wrongAccountTitle": "That isn’t a {{domain}} account",
     "wrongAccountText": "Sign in with the work account, or use the member log-in.",
     "continueWithGoogle": "Continue with Google",
-    "googleFailed": "Google sign-in couldn’t start. Try again in a moment; if it keeps happening, ask an owner to check that Google sign-in is set up.",
+    "googleFailed": "Google sign-in didn’t start. Try again; if it keeps failing, ask an owner to check the setup.",
     "sessionLength": "Signed in for 12 hours on this device, then Google asks again.",
     "stuckTitle": "Stuck?",
     "stuckSummary": "Lost phone · first sign-in",
@@ -133,14 +133,14 @@
     "stepConnect": "First connect your @{{domain}} Google account to this account. Google sends you back here; then continue with Google once more to sign in.",
     "stepSignIn": "Your @{{domain}} Google account is connected. Continue with Google to sign in with it, then open the admin site again.",
     "buttonGroup": "Sign in to the admin site",
-    "failed": "Google sign-in couldn’t start. Try again in a moment; if it keeps happening, ask an owner to check that Google sign-in is set up."
+    "failed": "Google sign-in didn’t start. Try again; if it keeps failing, ask an owner to check the setup."
   },
   "home": {
     "documentTitle": "Admin site · {{productName}}",
     "heading": "Admin site",
-    "intro": "The areas your role can use. Every action and every sensitive read is written to the audit log; the server checks your role on each one, not just this menu.",
+    "intro": "Areas your role can use. Every action and sensitive read is logged; the server checks the role each time, not just this menu.",
     "areasHeading": "Areas",
-    "noAreas": "No area is open to your role yet. Ask an owner or admin if you need one.",
+    "noAreas": "No areas open to your role yet. Ask an owner or admin.",
     "areas": {
       "roles": "Who on the team holds which role and permission.",
       "call_log": "Every call the app made, where it failed, and the browser’s crashes, for 30 days.",
@@ -227,14 +227,14 @@
   "logs": {
     "documentTitle": "Logs · Staff",
     "heading": "Logs",
-    "intro": "Every call the app made to the back end in the last 30 days, the calls that failed, and errors the browser hit. Nothing that was sent or came back is kept. Looking at one person’s calls is written in the audit log.",
+    "intro": "Every back-end call the app made in the last 30 days, failed calls and browser errors. Nothing sent or returned is kept. Viewing one person’s calls is logged.",
     "viewsLabel": "Show",
     "loading": "Loading…",
     "notAllowed": "Only an owner or admin can read the logs.",
     "failures": {
       "no_such_account": "There is no account with that username.",
       "unreachable": "Couldn’t load the log. Try again.",
-      "intro": "Failed calls of the last 7 days, grouped by what failed and how, the most frequent first. To see the calls, search Calls by the name with \"Only failures\" ticked.",
+      "intro": "Failed calls of the last 7 days, grouped by cause, most frequent first. To see them, search Calls by name with \"Only failures\" ticked.",
       "none": "No call failed in the last 7 days.",
       "columns": {
         "call": "Call",
@@ -301,7 +301,7 @@
   "auditLog": {
     "documentTitle": "Audit log · {{productName}}",
     "heading": "Audit log",
-    "intro": "Who did what, when and why, with the values before and after. Nobody can change or delete a row, not even an owner. Searching is free; exporting a file is itself logged.",
+    "intro": "Who did what, when and why, with before and after values. Nobody can change or delete a row, owners included. Searching is free; exports are logged.",
     "searchForm": "Search the audit log",
     "action": "Action starts with",
     "actionHint": "For example staff. or sensitive_read.",
@@ -343,7 +343,7 @@
   "invites": {
     "documentTitle": "Invite links · {{productName}}",
     "heading": "Invite links",
-    "intro": "Each link lets a set number of people sign up, until it expires or you revoke it. Making and revoking links goes to the audit log. A link never records who used it.",
+    "intro": "Each link admits a set number of people until it expires or is revoked. Making and revoking links is logged. Links never record who used them.",
     "open": "Make an invite link",
     "notAllowed": "Only an owner or admin can make invite links.",
     "listHeading": "Links made",
@@ -409,14 +409,14 @@
     },
     "failures": {
       "not_allowed": "Only an owner or admin can make or revoke invite links.",
-      "refused": "That wasn’t saved. A link admits 1 to 150 people, lasts 1 to 90 days, and the note is at most 80 characters with no email address.",
+      "refused": "Not saved. A link admits 1 to 150 people, lasts 1 to 90 days, and its note is up to 80 characters, no email.",
       "unreachable": "Couldn’t reach our server. Try again."
     }
   },
   "users": {
     "documentTitle": "Users · {{productName}}",
     "heading": "Users",
-    "intro": "Find an account by its username, pen name, email or user ID. Opening an account shows its status, age check, sanctions and open cases. Every action and every email shown goes to the audit log.",
+    "intro": "Find an account by username, pen name, email or user ID. It shows status, age check, sanctions and open cases. Every action and email shown is logged.",
     "tabs": {
       "label": "Users",
       "accounts": "Accounts",
@@ -434,7 +434,7 @@
     "found_one": "{{count}} account found.",
     "found_few": "{{count}} accounts found.",
     "found_other": "{{count}} accounts found.",
-    "ageNote": "The age check column shows the result and date only. We never keep or show photos or documents, and staff never see the year of birth here.",
+    "ageNote": "The age check column shows result and date only. We never keep or show photos or documents, and the birth year never shows here.",
     "notForYourRole": "Not shown to this role",
     "noSanctions": "None",
     "openAccount": "Open the account {{name}}",
@@ -499,7 +499,7 @@
     },
     "actions": {
       "heading": "Actions",
-      "staffAccount": "This is a staff account: it can’t be warned, suspended or banned. Remove its role in Roles first.",
+      "staffAccount": "Staff account: can’t be warned, suspended or banned. Remove its role in Roles first.",
       "labels": {
         "warning": "Warn",
         "suspension": "Suspend",
@@ -514,9 +514,9 @@
       "explain": {
         "warning": "A warning is a record on the account. It doesn’t stop the person doing anything.",
         "suspension": "The account becomes read-only until the suspension ends.",
-        "ban": "The account is closed for good: the person can’t sign in again, every session ends, and their email can’t be used to sign up again. Their profile, stories, comments and forum posts are hidden from everyone but staff and kept as evidence, never deleted. Lifting the ban brings them back.",
+        "ban": "Closes the account for good: no sign-in, every session ends and the email can’t sign up again. Profile, stories, comments and posts are hidden from all but staff and kept as evidence, never deleted. Lifting the ban brings them back.",
         "reset_pen_name": "The pen name is removed and the username shows instead. The person can choose a new pen name straight away; the old one stays in the audit log.",
-        "sign_out_everywhere": "Every device signed in to this account is signed out. A page already open keeps working for up to an hour.",
+        "sign_out_everywhere": "Signs out every device on this account. Open pages keep working for up to an hour.",
         "approve_username": "Use this when the word checks refused a harmless name by mistake. The person then saves the name themselves.",
         "correct_birthday": "Use this only when the person asked for it. Pick the birthday they gave you; \"Not set\" removes it. The year of birth never changes.",
         "withdraw_parental_consent": "Use this only when the parent or guardian asked us to. The account becomes read-only straight away and the writer is told; nothing is deleted.",
@@ -555,9 +555,9 @@
         "withdraw_parental_consent": "Done. The consent is withdrawn and the account is read-only.",
         "withdraw_spotlight_consent": "Done. We no longer suggest this writer to other readers."
       },
-      "dataRequests": "Data export and deletion: during the invited test, people ask by email and we answer by hand. The Data requests area comes later.",
+      "dataRequests": "Data export and deletion: open a request in Data requests.",
       "message": "What we tell the person",
-      "messageHint": "Their statement of reasons: what happened and why, in plain words. If you leave it empty, they read that the moderator added no more details."
+      "messageHint": "Their statement of reasons: what happened and why, in plain words. Left empty, it says the moderator added no details."
     },
     "cases": {
       "heading": "Open cases",
@@ -574,7 +574,7 @@
       "pages": "Pages of staff actions",
       "failures": {
         "not_allowed": "Only an owner or admin can read the staff actions on an account.",
-        "bad_filter": "This account’s history couldn’t be read. Reload the page to try again.",
+        "bad_filter": "Couldn’t read this account’s history. Reload the page.",
         "unreachable": "The staff actions couldn’t be loaded. Try again."
       }
     },
@@ -588,7 +588,7 @@
       "reason_missing": "Write a reason first. It goes to the audit log.",
       "no_such_account": "There is no such account. Search again.",
       "no_pen_name": "This account has no pen name.",
-      "refused": "That wasn’t saved. The account may already have this sanction, or a field is missing.",
+      "refused": "Not saved. The sanction may already exist, or a field is missing.",
       "unreachable": "Couldn’t reach our server. Try again.",
       "no_consent": "This account has no parental consent to withdraw.",
       "no_spotlight": "This account has no yes to suggestions to withdraw."
@@ -596,7 +596,7 @@
     "notes": {
       "heading": "Staff notes",
       "fieldLabel": "Add a note for the team",
-      "fieldHint": "Up to {{count}} characters. Notes stay for good and can’t be changed. Write facts, not opinions: the person can ask to see what we hold about them.",
+      "fieldHint": "Up to {{count}} characters. Notes stay for good and can’t be changed. Write facts, not opinions: the person can ask to see what we hold.",
       "add": "Add note",
       "adding": "Adding…",
       "none": "No notes on this account yet.",
@@ -614,7 +614,7 @@
     },
     "list": {
       "heading": "Members",
-      "intro": "Accounts, newest first. Deleted accounts show only under the Deleted status. Only owners and admins see this list, and each page opened goes to the audit log.",
+      "intro": "Accounts, newest first. Deleted accounts show only under Deleted. Owners and admins only; each page opened is logged.",
       "statusLabel": "Status",
       "anyStatus": "Any status",
       "perPageLabel": "Per page",
@@ -704,7 +704,7 @@
         "unknown_country": "Pick a country from the list.",
         "under_country_age": "The member’s age is below that country’s rule.",
         "unknown_language": "That language isn’t open yet.",
-        "refused": "That wasn’t saved. It breaks a name rule, or a field is missing.",
+        "refused": "Not saved. It breaks a name rule, or a field is missing.",
         "unreachable": "Couldn’t reach our server. Try again.",
         "not_a_past_day": "Type a day in the past.",
         "birth_year_fixed": "The year can’t change here. Only the age check changes it, with proof."
@@ -732,7 +732,7 @@
     "heading": "Waitlist",
     "intro": "Everyone who signed up without an invite waits here. Let people in one by one with the ticks, or in a wave: writers first, by country if you like. Each person gets a \"You’re in\" email and a notice in the app. Every admission goes to the audit log.",
     "notAllowed": "Only owners and admins can see the waiting list.",
-    "loadFailed": "The waiting list couldn’t load right now. Try again in a moment.",
+    "loadFailed": "Couldn’t load the waiting list. Try again.",
     "loading": "Loading the waiting list…",
     "unknownCountry": "Unknown country",
     "noName": "No name yet",
@@ -821,11 +821,11 @@
     "readsEyebrow": "Reading",
     "readsHeading": "Chapter reads per day",
     "noneYet": "Nothing counted yet.",
-    "notAllowed": "The March numbers are for the owner and admins. Your queue numbers are on the moderation page.",
+    "notAllowed": "The March numbers are for the owner and admins. Queue numbers are on the moderation page.",
     "queueLink": "Open the moderation queue",
     "unreachable": "Couldn’t load the numbers. Try again.",
     "loading": "Loading the numbers…",
-    "notCountedYet": "The numbers haven’t been counted yet. The count runs early each morning.",
+    "notCountedYet": "Not counted yet. The count runs early each morning.",
     "countedOn": "Counted on {{date}}",
     "overview": {
       "unreachable": "Couldn’t load these numbers. Try again.",
@@ -854,9 +854,9 @@
       "ageChecksNote": "Appealed counts the requests for a manual age check. Appealed checks are part of the failed ones.",
       "tiersEyebrow": "Moderation",
       "tiersHeading": "Reports by tier",
-      "tiersIntro_one": "Cases from the last day: reports, removal orders and pictures held by the picture check. Our own moderators read every one. A case counts once it is decided or its time limit has passed.",
-      "tiersIntro_few": "Cases from the last {{count}} days: reports, removal orders and pictures held by the picture check. Our own moderators read every one. A case counts once it is decided or its time limit has passed.",
-      "tiersIntro_other": "Cases from the last {{count}} days: reports, removal orders and pictures held by the picture check. Our own moderators read every one. A case counts once it is decided or its time limit has passed.",
+      "tiersIntro_one": "Cases from the last day: reports, removal orders and pictures held by the picture check, each read by our own moderators. A case counts once decided or past its time limit.",
+      "tiersIntro_few": "Cases from the last {{count}} days: reports, removal orders and pictures held by the picture check, each read by our own moderators. A case counts once decided or past its time limit.",
+      "tiersIntro_other": "Cases from the last {{count}} days: reports, removal orders and pictures held by the picture check, each read by our own moderators. A case counts once decided or past its time limit.",
       "tiersTotal": "{{share}}% handled in time · {{inTime}} of {{measured}}",
       "nothingToMeasure": "Nothing to measure yet",
       "tierColumns": {
@@ -1082,11 +1082,11 @@
       "no_chapters": "Add the text first.",
       "not_free_in_romania": "This work isn’t in the public domain in Romania yet, so it can’t be published.",
       "reason_missing": "Write a reason first. It goes to the audit log.",
-      "refused": "That wasn’t saved. Check the fields: the link must start with https://, and the text can’t contain HTML.",
+      "refused": "Not saved. The link must start with https://, and the text can’t contain HTML.",
       "unreachable": "Couldn’t reach our server. Try again.",
-      "details_unchecked": "This work came from a research list. Check its details (rating, category and source) and save them before publishing.",
+      "details_unchecked": "From a research list: check its rating, category and source and save them before publishing.",
       "no_change": "Nothing changed. Correct the typo in the text first.",
-      "too_big": "That is more than a typo fix, so it wasn’t saved. Staff correct typos from the source edition; they never rewrite or shorten a work.",
+      "too_big": "More than a typo fix, so not saved. Staff fix typos from the source edition; they never rewrite or shorten a work.",
       "too_many_rows": "That list is too long. Import at most 500 rows at a time.",
       "translation_rights_missing": "Choose the translation rights first. A translation has its own copyright.",
       "translator_year_missing": "Add the year the translator died, or choose other translation rights.",
@@ -1156,7 +1156,7 @@
       "label": "The text",
       "hint": "Paste it from the source edition, or open a file. Lines starting with # start a new chapter. Leave out modern introductions and notes unless they are free too.",
       "file": "Or open a plain text or Markdown file",
-      "fileFailed": "That file couldn’t be read. Try a plain text (.txt) or Markdown (.md) file.",
+      "fileFailed": "Couldn’t read that file. Try a .txt or .md file.",
       "split": "Show the chapters",
       "empty": "There is no text yet.",
       "previewHeading": "Chapters",
@@ -1188,7 +1188,7 @@
     },
     "import": {
       "heading": "Import a research list",
-      "intro": "Open one of the CSV lists from the research (content/classics). Every row becomes a draft with its author, kind, language and source filled in. Then add each work’s text, check its details and publish it where it is free.",
+      "intro": "Open a CSV list from the research (content/classics). Each row becomes a draft with author, kind, language and source filled in. Then add the text, check the details and publish where it is free.",
       "file": "Open a CSV list",
       "busy": "Importing…",
       "summary_one": "Added {{count}} draft. Already listed: {{already}}. Not imported: {{refused}}.",
@@ -1196,7 +1196,7 @@
       "summary_other": "Added {{count}} drafts. Already listed: {{already}}. Not imported: {{refused}}.",
       "refusedHeading": "Rows not imported",
       "refusedRow": "Line {{line}}, “{{title}}”: {{reason}}",
-      "unreadable": "That file couldn’t be read. Open a .csv file saved from a spreadsheet.",
+      "unreadable": "Couldn’t read that file. Open a .csv saved from a spreadsheet.",
       "missingColumns": "This list lacks the columns: {{columns}}. Use the columns of the research lists.",
       "reasons": {
         "row_incomplete": "a title, author, year of death or https:// link is missing",
@@ -1379,7 +1379,7 @@
     },
     "failures": {
       "not_allowed": "This role can’t do this.",
-      "refused": "That didn’t work: maybe the request already has a decision. Reload the page.",
+      "refused": "That didn’t work: the request may already be decided. Reload the page.",
       "unreachable": "Couldn’t reach the database. Try again in a moment."
     },
     "teachersHeading": "Teachers",
@@ -1480,7 +1480,7 @@
   "stories": {
     "documentTitle": "Stories · {{productName}}",
     "heading": "Stories",
-    "intro": "Find any story and open it to see its details, its chapters and its reports. Staff never edit a writer’s words. Every change needs a reason, and the writer is told what changed and why.",
+    "intro": "Find any story to see its details, chapters and reports. Staff never edit a writer’s words. Every change needs a reason, and the writer hears what changed and why.",
     "oneOwnerPill": "Each story belongs to one user ID",
     "auditPill": "Every action here goes to the audit log",
     "searchFormLabel": "Search stories",
@@ -1516,7 +1516,7 @@
     "found_one": "{{count}} story found.",
     "found_few": "{{count}} stories found.",
     "found_other": "{{count}} stories found.",
-    "noneMatch": "No stories match. Clear a filter or search for a user ID.",
+    "noneMatch": "No match. Clear a filter or search by user ID.",
     "openCount_one": "{{count}} open",
     "openCount_few": "{{count}} open",
     "openCount_other": "{{count}} open",
@@ -1535,7 +1535,7 @@
       "updated": "Updated",
       "reports": "Reports"
     },
-    "listNote": "Open a story to see its details and chapters. There is no bulk action: each change is made on one story, with a reason the writer sees.",
+    "listNote": "Open a story for its details and chapters. No bulk actions: each change is on one story, with a reason the writer sees.",
     "pagesLabel": "Pages of stories",
     "previousPage": "Previous",
     "nextPage": "Next",
@@ -1546,8 +1546,8 @@
       "documentTitle": "{{title}} · Stories",
       "back": "Back to stories",
       "loading": "Loading the story…",
-      "noSuchStory": "There is no story at this address. It may have been typed wrongly.",
-      "deletedByWriter": "The writer deleted this story. It no longer shows in the list, and staff can still open it for a case or a data request.",
+      "noSuchStory": "No story at this address. Check for typos.",
+      "deletedByWriter": "The writer deleted this story. It’s off the list, but staff can open it for a case or data request.",
       "viewOnly": "Your role can look at stories but not change them.",
       "writer": "Writer",
       "comments": "Comments",
@@ -1591,7 +1591,7 @@
       "removedByCase": "A moderation case removed this story. Only that case or an appeal can bring it back.",
       "saveVisibility": "Save who can find it",
       "settingsHeading": "Settings and details",
-      "settingsIntro": "Fix a setting the writer got wrong. You can’t change the title, the blurb, the content note or any words: only the writer can. A raised rating sends the writer a statement of reasons; any other change sends them a notification saying what changed and why.",
+      "settingsIntro": "Fix a setting the writer got wrong. Title, blurb, content note and words stay the writer’s. A raised rating sends a statement of reasons; other changes send a notification saying what and why.",
       "commentsOn": "Comments on",
       "commentsHint": "Readers can comment on the chapters.",
       "abuseHint": "It then needs the 16+ or 18+ rating and the writer’s own content note. If there is no note, ask the writer to add one.",
@@ -1601,7 +1601,7 @@
       "reasonLabel": "Reason",
       "pickReason": "Pick a reason",
       "reasonText": "Why, in a few words",
-      "reasonHint": "The writer reads this in their notice, so write it for them. It also goes to the audit log.",
+      "reasonHint": "The writer reads this in their notice, so write it for them. It’s logged too.",
       "reasonMissing": "Pick a reason and say why in a few words.",
       "reasons": {
         "rating_rules": "The rating is wrong",
@@ -1623,15 +1623,15 @@
       "saved": "Saved. The writer has been told what changed and why.",
       "failures": {
         "not_allowed": "Your role can’t change stories. Owners, admins and moderators can.",
-        "no_such_story": "This story or chapter no longer exists. The writer may have deleted it.",
+        "no_such_story": "Story or chapter no longer exists; the writer may have deleted it.",
         "reason_needed": "Pick a reason and say why in a few words.",
         "nothing_changed": "Nothing changed: the story already has these settings.",
-        "no_cover": "The story already shows the automatic cover, so there is nothing to hide.",
+        "no_cover": "Already showing the automatic cover; nothing to hide.",
         "removed_by_case": "A moderation case removed this. Only that case or an appeal can bring it back.",
         "not_valid": "The story can’t be saved like this. A story about abuse or coercion needs the 16+ or 18+ rating and the writer’s content note, and a story can have at most 10 tags.",
         "unreachable": "The change wasn’t saved. Try again.",
-        "text_changed": "Those words are no longer where they were: the writer has changed the chapter since. Open it again and select them afresh.",
-        "no_such_case": "There is no case with that reference that you can see. Check it, or leave the field empty.",
+        "text_changed": "Those words moved: the writer changed the chapter since. Reopen it and select them again.",
+        "no_such_case": "No case you can see has that reference. Check it, or leave it empty.",
         "cannot_restore": "These words are already back, so there is nothing to restore.",
         "not_published": "This chapter has never been published, so it has no words to remove.",
         "passage_too_long": "Select at most 20,000 characters at once.",
@@ -1718,7 +1718,7 @@
       "loading": "Loading the chapter…",
       "loadFailed": "The chapter couldn’t be loaded. Try again.",
       "textLabel": "Chapter {{number}}, read only",
-      "textHint": "You can’t type here: only the writer edits their words. Select the exact words to remove with the mouse, or with Shift and the arrow keys, then press “Use the selected words”.",
+      "textHint": "You can’t type here: only the writer edits their words. Select the exact words to remove with the mouse, or Shift and the arrow keys, then press “Use the selected words”.",
       "useSelection": "Use the selected words",
       "nothingSelected": "Select some words in the chapter first.",
       "selected": "Selected words",
@@ -1736,7 +1736,7 @@
   },
   "featured": {
     "heading": "Featured this week",
-    "intro": "Every current active story, with its rank and how readers are taking to it. Pick up to five for the band at the top of Discover. Mix well-known stories with promising ones. Sorting here only changes this list: ranks are the same for everyone.",
+    "intro": "Every active story, with its rank and how readers take to it. Pick up to five for the band atop Discover, mixing well-known and promising stories. Sorting here changes only this list.",
     "loading": "Loading the ranking…",
     "notAllowed": "Only admins and the owner can pick Featured this week.",
     "viewLabel": "View",
@@ -1818,7 +1818,7 @@
     },
     "failures": {
       "not_allowed": "Only admins and the owner can change Featured this week.",
-      "refused": "That can’t be saved. A story may no longer be allowed, or the list is too long. Check the list and try again.",
+      "refused": "Can’t save. A story may no longer be allowed, or the list is too long.",
       "unreachable": "Couldn’t reach the database. Try again in a moment."
     },
     "total_few": "{{count}} stories in this view.",
@@ -1866,7 +1866,7 @@
       "cannotShow": "Can no longer be shown",
       "failures": {
         "not_allowed": "Only admins and the owner can pick the home page comment.",
-        "cannot_show": "That comment can no longer be shown, or it is already picked. The lists are up to date now.",
+        "cannot_show": "That comment can’t show any more, or is already picked. Lists are up to date now.",
         "failed": "Something went wrong. Try again."
       }
     }
@@ -1891,7 +1891,7 @@
   "sessionEnded": {
     "documentTitle": "Sign in again · {{productName}}",
     "heading": "Staff session ended",
-    "body": "Staff sessions end after 12 hours, to keep staff accounts safe. Sign in again to open the admin site.",
+    "body": "Staff sessions end after 12 hours, to keep staff accounts safe. Sign in again.",
     "signInAgain": "Sign in again",
     "signingOut": "Signing you out…",
     "goHome": "Go to Home",
@@ -2091,7 +2091,7 @@
       "cancel": "Cancel",
       "nameLabel": "Name of the view",
       "nameMissing": "Give the view a name.",
-      "saveFailed": "Couldn't save the views, so they went back as they were. Try again in a moment.",
+      "saveFailed": "Couldn’t save the views, so they reverted. Try again.",
       "open": "Open",
       "claimedByMe": "Claimed by me"
     }
@@ -2100,6 +2100,6 @@
     "openAll": "Open all",
     "closeAll": "Close all",
     "whatYouCanDo": "What you can do",
-    "saveFailed": "Couldn't save that, so the section went back as it was. Try again in a moment."
+    "saveFailed": "Couldn’t save, so the section reverted. Try again."
   }
 }

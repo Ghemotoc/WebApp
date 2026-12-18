@@ -171,7 +171,7 @@ test('a leaked password is refused (the check answers from a fixed list in tests
   await openInEnglish(page, `/join/${workingInvite}`);
   await fillSignUp(page, address, 'Password1234');
   await page.getByRole('button', { name: 'Join free' }).click();
-  await expect(page.getByText(/so it’s easy to guess/)).toBeVisible();
+  await expect(page.getByText(/was in a data leak/)).toBeVisible();
   expect(runSql(`select count(*) from auth.users where email = '${address}'`)).toBe('0');
 });
 
@@ -180,7 +180,7 @@ test('a throwaway email address is refused in plain words (ADMIN-2f1)', async ({
   await openInEnglish(page, `/join/${workingInvite}`);
   await fillSignUp(page, address, 'a long and private passphrase');
   await page.getByRole('button', { name: 'Join free' }).click();
-  await expect(page.getByText(/Throwaway addresses can’t hold an account/)).toBeVisible();
+  await expect(page.getByText(/Throwaway addresses can’t join/)).toBeVisible();
   expect(runSql(`select count(*) from auth.users where email = '${address}'`)).toBe('0');
 });
 

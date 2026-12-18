@@ -93,7 +93,7 @@ test.describe('votes on forum posts (GAPS-16c)', () => {
     // Leave one upvote for the next test.
     await page.getByRole('button', { name: '0 upvotes. Upvote post 1' }).click();
     await expect(upvoted).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByText('Everyone sees upvotes.', { exact: false })).toBeVisible();
+    await expect(page.getByText('Upvotes are public.', { exact: false })).toBeVisible();
     await page.context().close();
   });
 

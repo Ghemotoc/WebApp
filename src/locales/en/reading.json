@@ -78,7 +78,7 @@
     "appOnly": "{{writer}} publishes this in the app only. Chapters listed here open in the app.",
     "appOnlyPill": "In the app only",
     "rankingPlace": "#{{place}} in {{category}}",
-    "followNote": "Get a notification for each new chapter. Unfollow any time.",
+    "followNote": "A notification for each new chapter. Unfollow any time.",
     "words_one": "{{value}} word",
     "words_few": "{{value}} words",
     "words_other": "{{value}} words",
@@ -302,11 +302,11 @@
     "moreChapters_few": "{{count}} more chapters",
     "moreChapters_other": "{{count}} more chapters",
     "promptTitle": "Log in to read on",
-    "promptBody": "Reading and writing on {{productName}} are free, with no tracking ads. Log in, or join: anyone 18 or over can, from any country.",
+    "promptBody": "Reading and writing on {{productName}} are free, with no tracking ads. Log in, or join free.",
     "appsNote": "{{productName}} is on the web for now. Desktop and phone apps come later.",
     "noPreviewTitle": "No preview for this story",
-    "noPreviewBody_16_plus": "Rated 16+. Visitors who aren’t logged in see the details, not the text.",
-    "noPreviewBody_18_plus": "Rated 18+. Visitors who aren’t logged in see the details, not the text.",
+    "noPreviewBody_16_plus": "Rated 16+. Visitors not logged in see the details, not the text.",
+    "noPreviewBody_18_plus": "Rated 18+. Visitors not logged in see the details, not the text.",
     "noPreviewLogIn": "Log in to see if you can read it"
   },
   "linkPreview": {
@@ -369,7 +369,7 @@
   },
   "appOnly": {
     "title": "This story is only in the app",
-    "body": "{{writer}} publishes this in the {{productName}} app only, for more privacy, more control and chapters that are harder to copy.",
+    "body": "{{writer}} publishes this in the {{productName}} app only: more privacy, more control, chapters harder to copy.",
     "backToStory": "Back to the story"
   },
   "adultQuestion": {

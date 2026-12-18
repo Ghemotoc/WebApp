@@ -24,7 +24,7 @@ import { expect, test } from './support/test';
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
-import { forwardedHomeAddressPattern, memberHomeAddressPattern } from './support/homeAddress';
+import { memberHomeAddressPattern, waitForHomeInItsLanguage } from './support/homeAddress';
 import { appPathFromEmail, waitForEmail } from './support/mailpit';
 import { fillBirthDate } from './support/birthDate';
 
@@ -48,9 +48,10 @@ async function logInWithScreen(page: Page, email: string, password: string) {
   await page.locator('#sign-in-email').fill(email);
   await page.locator('#sign-in-password').fill(password);
   await page.locator('form button[type="submit"]').click();
-  // Signing in goes to "/", which forwards to the member's Home at their place ("/ro/ro"). Wait
-  // for it: a click made while that forward is pending is overtaken by it (24 Nov 2026).
-  await expect(page).toHaveURL(forwardedHomeAddressPattern);
+  // "/" moves a member whose interface isn't English to their language's Home ("/ro"); an
+  // English one stays (LANG-1). Wait for that first: a click made while the move is pending is
+  // overtaken by it (24 Nov 2026).
+  await waitForHomeInItsLanguage(page);
   await expect(page.getByRole('button', { name: accountButton })).toBeVisible();
 }
 

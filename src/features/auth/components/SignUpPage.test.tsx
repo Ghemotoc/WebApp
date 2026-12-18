@@ -199,7 +199,7 @@ describe('SignUpPage while the test is invite only', () => {
   it('shows the join band beside the form, with no steps and no age check step', () => {
     inviteAnswer('valid');
     openSignUp('/join/GOOD');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Read more.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Say hi.');
     expect(screen.queryByText('Age check')).not.toBeInTheDocument();
     expect(screen.queryByText('Profile')).not.toBeInTheDocument();
   });
@@ -222,7 +222,7 @@ describe('the sign-up form', () => {
     openSignUp('/join/GOOD');
     fillForm();
     fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
-    expect(await screen.findByText(/appears in a leak, so it’s easy to guess/)).toBeInTheDocument();
+    expect(await screen.findByText(/was in a data leak/)).toBeInTheDocument();
     expect(signUp).not.toHaveBeenCalled();
   });
 
@@ -312,7 +312,7 @@ describe('the date of birth (DOB-1)', () => {
   it('explains why in the "i", linked to each part of the date', () => {
     openSignUp('/join/GOOD');
     expect(screen.getByLabelText('Day')).toHaveAccessibleDescription(
-      'Only ratings use it, to match stories to the age. Nobody sees it.',
+      'Used only to match stories to age. Nobody sees it.',
     );
   });
 

@@ -45,7 +45,7 @@
     "logOut": "Deconectează-te",
     "keepFailed": "Nu am putut păstra contul. Încearcă din nou peste un minut.",
     "kept": "Bine ai revenit. Contul e din nou deschis.",
-    "unusedChoices": "Descarcă mai jos o copie a datelor; asta singură nu păstrează contul. Ca să-l păstrezi, alege Păstrez contul sau deschide orice altă pagină. După ștergere, poveștile și Atlasul lor stau 5 ani într-o arhivă privată; un cont nou cu același email le poate aduce înapoi din Setări.",
+    "unusedChoices": "Descărcarea unei copii a datelor de mai jos nu păstrează contul. Ca să-l păstrezi, alege Păstrez contul sau deschide orice altă pagină. După ștergere, poveștile și Atlasul lor stau 5 ani într-o arhivă privată; un cont nou cu același email le poate aduce înapoi din Setări.",
     "keeping": "Redeschidem contul…",
     "title": "Se închide.",
     "lead": "Cont închis. Conectează-te până pe {{date}} ca să-l păstrezi.",

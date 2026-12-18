@@ -89,7 +89,7 @@ test.describe('the line under a genre or tag title (BOOKS-A06, BOOKS-A09)', () =
     // Step 3: a tag that doesn't exist is refused in words.
     await card.getByRole('textbox', { name: 'Tag' }).fill('Nosuchtag');
     await saveLine(card, 'A line.');
-    await expect(card.getByText(/no genre or approved tag with that name/)).toBeVisible();
+    await expect(card.getByText(/No genre or approved tag by that name/)).toBeVisible();
     await page.context().close();
 
     // Step 4: each page shows its own line under the title.

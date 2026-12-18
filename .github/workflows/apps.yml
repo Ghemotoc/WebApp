@@ -4,7 +4,10 @@
 # while building): a workflow that doesn't run leaves its checks pending.
 # What it runs:
 #   - "apps-android" on Linux: the shared rules' tests on the JVM and the Android phone app's
-#     debug build (./gradlew :shared:core:jvmTest :androidApp:assembleDebug).
+#     debug build, plus the Android frame's own tests (APPS-ANDROID-1)
+#     (./gradlew :shared:core:jvmTest :androidApp:testDebugUnitTest :androidApp:assembleDebug), and
+#     the Google Play bundle, unsigned, so the shrunk release build is proven on every pull request
+#     (:androidApp:bundleRelease, APPS-ANDROID-5).
 #   - "apps-ios" on an Apple-silicon Mac: the shared rules' tests on the iPhone simulator, then the
 #     iPhone app built with Xcode, unsigned (Robert's Apple developer account comes later).
 # What it never does: sign, upload or publish an app, or read a secret.
@@ -39,8 +42,8 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v5
-      - name: Shared rules tests (JVM) and Android debug build
-        run: ./gradlew --stacktrace :shared:core:jvmTest :androidApp:assembleDebug
+      - name: Shared rules tests (JVM), Android frame tests, debug build and unsigned Play bundle
+        run: ./gradlew --stacktrace :shared:core:jvmTest :androidApp:testDebugUnitTest :androidApp:assembleDebug :androidApp:bundleRelease
 
   apps-ios:
     name: iPhone app and shared rules

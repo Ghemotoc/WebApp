@@ -19,11 +19,9 @@ const input: LlmsInput = {
   siteName: 'SiteName',
   summary: 'Read and write stories, poems and free classics.',
   classicsCount: 4475,
-  landingPages: [{ title: 'Write', path: '/ro/en/c/write', line: 'Post one chapter at a time.' }],
-  guides: [
-    { title: 'Point of view', path: '/ro/en/guides/craft/point-of-view', line: 'Whose eyes?' },
-  ],
-  helpPages: [{ title: 'Your account', path: '/ro/en/help/account', line: '' }],
+  landingPages: [{ title: 'Write', path: '/c/write', line: 'Post one chapter at a time.' }],
+  guides: [{ title: 'Point of view', path: '/guides/craft/point-of-view', line: 'Whose eyes?' }],
+  helpPages: [{ title: 'Your account', path: '/help/account', line: '' }],
   questions: [{ question: 'Is it free?', answer: 'Yes, joining is free.' }],
 };
 
@@ -44,11 +42,9 @@ describe('buildLlmsTxt', () => {
   it('lists the main pages, landing pages, guides and help on the request’s own origin', () => {
     expect(text).toContain('## Main pages');
     expect(text).toContain('- [Discover](https://example.test/discover): ');
-    expect(text).toContain(
-      '- [Write](https://example.test/ro/en/c/write): Post one chapter at a time.',
-    );
-    expect(text).toContain('(https://example.test/ro/en/guides/craft/point-of-view): Whose eyes?');
-    expect(text).toContain('- [Your account](https://example.test/ro/en/help/account)\n');
+    expect(text).toContain('- [Write](https://example.test/c/write): Post one chapter at a time.');
+    expect(text).toContain('(https://example.test/guides/craft/point-of-view): Whose eyes?');
+    expect(text).toContain('- [Your account](https://example.test/help/account)\n');
   });
 
   it('gives each question its answer, as the home page shows them', () => {
@@ -102,7 +98,7 @@ describe('the database rows', () => {
       { entry_key: 'hidden', content: { title: 'Hidden', body: 'x', search: { hidden: true } } },
     ]);
     expect(help).toEqual([
-      { title: 'Your account', path: '/ro/en/help/account', line: 'How to sign in.' },
+      { title: 'Your account', path: '/help/account', line: 'How to sign in.' },
     ]);
     const guides = guideLinksOf([
       {
@@ -112,7 +108,7 @@ describe('the database rows', () => {
       { entry_key: 'no-area', content: { title: 'Lost', summary: 'x' } },
       { entry_key: 'off', content: { title: 'Off', area: 'craft', search: { hidden: true } } },
     ]);
-    expect(guides.map((link) => link.path)).toEqual(['/ro/en/guides/craft/pov']);
+    expect(guides.map((link) => link.path)).toEqual(['/guides/craft/pov']);
   });
 
   it('keeps the home page’s questions in staff’s order and leaves out help-only ones', () => {
@@ -154,7 +150,7 @@ describe('handleLlmsTxt', () => {
     expect(response.headers.get('Cache-Control')).toBe('public, max-age=86400');
     const text = await response.text();
     expect(text.startsWith('# SiteName\n')).toBe(true);
-    expect(text).toContain('- [Write here](https://example.test/ro/en/c/write): Post it.');
+    expect(text).toContain('- [Write here](https://example.test/c/write): Post it.');
     expect(text).toContain('- 12 public-domain classics');
   });
 

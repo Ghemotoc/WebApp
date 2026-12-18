@@ -10,10 +10,12 @@ the locale files; the buttons and labels around it are interface text in `common
 - `hooks/useWebsiteContent.ts`: what a visitor sees of one kind, parsed and with the last known copy
   as a fallback. `hooks/useWebsiteEditor.ts`: one kind for the editors, the shared pages or one
   country's own wording. `hooks/useMarkets.ts`: the markets and their languages.
-- Addresses (bundle LOCALISE-1): every page here lives at `/<country>/<language>/…`.
-  `components/LocalisedWebsiteLayout.tsx` checks the place and keeps the address and interface in
-  one language; `components/WebsiteForward.tsx` sends the older addresses there;
-  `components/WebsiteLink.tsx` and `hooks/useWebsitePlace.ts` keep a reader's place in links;
+- Addresses (LANG-1, replacing LOCALISE-1): every page here is English at its plain address
+  (`/help`) and at `/<language>/…` in another language (`/ro/help`).
+  `components/LocalisedWebsiteLayout.tsx` checks the language and keeps the address and interface in
+  one language; `components/OlderAddressForward.tsx` sends the older `/<country>/<language>/…`
+  addresses to their new ones; `components/WebsiteLink.tsx` and `hooks/useWebsitePlace.ts` keep a
+  reader's language in links;
   `hooks/useWebsiteMarkets.ts` reads which places exist. The text handling is in
   `src/lib/websitePlace.ts`, shared with the server.
 - Public pages: `components/WebsiteHomePage.tsx` (with the landing's blocks in

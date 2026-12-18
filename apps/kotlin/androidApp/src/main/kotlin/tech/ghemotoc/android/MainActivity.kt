@@ -1,24 +1,41 @@
 /*
- * The Android app's only activity (APPS-1).
+ * The Android app's only activity (APPS-1; the frame since APPS-ANDROID-1).
  * Who calls it: Android, when someone opens the app (AndroidManifest.xml).
- * What it calls next: App() in :shared:ui, which draws every screen.
+ * What it calls next: PhoneFrame, the Material 3 frame with the bottom bar, which draws the
+ * shared screens from :shared:ui.
  */
 package tech.ghemotoc.android
 
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import tech.ghemotoc.ui.App
+import tech.ghemotoc.android.frame.PhoneFrame
+import tech.ghemotoc.ui.theme.GhemotocTheme
 
-/** Hosts the shared Compose screens, drawn edge to edge with the system bars kept clear. */
+/** Hosts the phone frame, drawn edge to edge with the system bars kept clear. */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Step 1: draw behind the status and navigation bars; screens keep content in the safe area.
+        // Step 1: draw behind the status and navigation bars; the frame keeps content in the safe area.
+        // The bar icons (clock, battery, the three buttons) turn dark by day and light at night,
+        // following the phone's dark theme setting, as the theme below does.
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
-        // Step 2: show the shared app.
-        setContent { App() }
+        // Step 1b: no grey veil behind the three buttons. Android adds one by default so the
+        // buttons stay readable over any app; the frame paints the bar in the lilac bar colour
+        // instead (SystemBarBackdrop), which the dark buttons read well on (APPS-ANDROID-3).
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = false
+        }
+
+        // Step 2: show the frame in the generated theme (APPS-2c: colours from src/styles/tokens.css),
+        // by day or at night following the phone's dark theme setting.
+        setContent {
+            GhemotocTheme {
+                PhoneFrame()
+            }
+        }
     }
 }

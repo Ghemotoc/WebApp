@@ -23,7 +23,7 @@ const teacherId = '00000000-0000-4000-8000-000000000007';
 const blockerId = '00000000-0000-4000-8000-000000000015';
 const storyId = '00000000-0000-4000-9000-000000000001';
 const chapterAddress = '/s/statia-meteo-seed01/audce001';
-const followersOnlyLine = 'Only the writer’s followers can comment here.';
+const followersOnlyLine = 'Only the writer’s followers can comment.';
 
 /** Removes this spec's chapter and follow, and puts the setting and languages back. */
 function cleanUp() {

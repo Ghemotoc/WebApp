@@ -263,7 +263,7 @@
       "renameGroup": "Redenumește grupul",
       "renameGroupNamed": "Redenumește grupul {{group}}",
       "renameFailed": "Nu s-a salvat. Încearcă din nou.",
-      "nameTaken": "Numele e deja folosit. Unul scos revine din Pe scurt.",
+      "nameTaken": "Numele e deja folosit. Readu unul scos din Pe scurt.",
       "groupNameTaken": "Alt grup are acest nume."
     },
     "picture": {
@@ -978,7 +978,7 @@
   "readers": {
     "documentTitle": "Ce văd cititorii în {{title}}: Story Atlas",
     "heading": "Ce văd cititorii",
-    "intro": "Planul e privat până pornești o zonă. Păstrează privat un personaj, o relație sau o intrare cu Păstrează privat pe pagina lui.",
+    "intro": "Planul rămâne privat până pornești o zonă. Ține deoparte un personaj, o relație sau o intrare cu Păstrează privat pe pagina lui.",
     "notPublished": "Nepublicată încă, deci cititorii nu văd nimic din toate acestea.",
     "previewLink": "Vezi ca un cititor",
     "areas": {

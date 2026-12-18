@@ -1,16 +1,16 @@
 {
   "documentTitle": "Sponsori · {{productName}}",
   "heading": "Sponsori și bannere",
-  "intro": "Configurează campaniile sponsorilor și verifică fiecare material înainte să apară. Un banner se potrivește cu pagina, nu cu persoana care citește, așa că toți cei de pe aceeași pagină văd același banner.",
+  "intro": "Configurează campaniile sponsorilor și verifică fiecare material înainte să apară. Bannerele se potrivesc cu pagina, nu cu cititorul, deci toți de pe o pagină îl văd pe același.",
   "principles": {
     "heading": "Cum funcționează sponsorii",
     "context": {
       "title": "Doar contextul paginii",
-      "body": "Un banner se alege după categoria, eticheta și limba paginii. Nu se folosește nimic despre persoana care citește."
+      "body": "Ales după categoria, eticheta și limba paginii. Nu folosim nimic despre cititor."
     },
     "person": {
       "title": "O persoană aprobă fiecare material",
-      "body": "Nimic nu apare până când cineva din echipă nu verifică că e potrivit pentru persoanele sub 18 ani."
+      "body": "Nimic nu apare până nu confirmă echipa că e potrivit pentru sub 18 ani."
     },
     "text": {
       "title": "Niciodată în text",
@@ -18,7 +18,7 @@
     },
     "rankings": {
       "title": "Sponsorii nu schimbă clasamentele",
-      "body": "Sponsorii nu au niciun cuvânt de spus despre ce publicăm, cum ordonăm sau ce scoatem. Fiecare contract de sponsorizare spune asta."
+      "body": "Sponsorii nu influențează ce publicăm, ordonăm sau scoatem. Fiecare contract spune asta."
     }
   },
   "loadFailed": "Nu am putut încărca această parte. Încearcă din nou peste puțin timp.",
@@ -57,7 +57,7 @@
   },
   "sponsors": {
     "heading": "Sponsori",
-    "intro": "Firmele și instituțiile publice care sponsorizează o campanie. Numele lor apare pe fiecare element sponsorizat.",
+    "intro": "Firmele și instituțiile care sponsorizează o campanie. Numele lor apare pe fiecare element sponsorizat.",
     "empty": "Niciun sponsor încă.",
     "name": "Numele sponsorului",
     "website": "Site (opțional, începe cu https://)",
@@ -84,9 +84,9 @@
     "note": "Notă pentru sponsor (necesară ca să o trimiți înapoi)",
     "approve": "Aprobă",
     "sendBack": "Trimite înapoi",
-    "approved": "Aprobată. Apare de la data de început. Acțiunea e trecută în jurnalul de audit.",
-    "sentBack": "Trimisă înapoi cu nota ta. Nu apare până când o versiune nouă nu e aprobată.",
-    "lawNote": "Legea din România restrânge unele reclame adresate minorilor. Dacă ai dubii, trimite-o înapoi și întreabă."
+    "approved": "Aprobată. Apare la data de început; trecută în jurnalul de audit.",
+    "sentBack": "Trimisă înapoi cu nota ta. Nu apare până e aprobată o versiune nouă.",
+    "lawNote": "Legea română restrânge unele reclame pentru minori. Ai dubii? Trimite-o înapoi și întreabă."
   },
   "picture": {
     "visible": "Imagine verificată și aprobată.",
@@ -97,7 +97,7 @@
   },
   "blocked": {
     "heading": "Nu facem niciodată reclamă",
-    "intro": "Niciun sponsor și nicio reclamă nu pot promova acestea, pentru nicio vârstă. Cele fixe nu pot fi scoase niciodată.",
+    "intro": "Niciun sponsor sau reclamă nu poate promova acestea, pentru nicio vârstă. Cele fixe nu se pot scoate.",
     "fixed": "Fix",
     "key": "Cheie (litere mici și liniuțe jos)",
     "labelRo": "Numele în română",
@@ -114,7 +114,7 @@
     "newHeading": "Configurează o campanie",
     "heading": "Campanie",
     "back": "Înapoi la Sponsori",
-    "intro": "Ajunge la verificare când o trimiți. Nu poate apărea până când cineva nu aprobă materialul.",
+    "intro": "La trimitere intră la verificare. Nu apare până nu aprobă cineva materialul.",
     "notFound": "Nu am găsit această campanie.",
     "noSponsors": "Adaugă mai întâi un sponsor pe pagina Sponsori.",
     "basics": "Campania",
@@ -137,12 +137,12 @@
       "location": "Locația exactă",
       "device": "Dispozitiv sau cookie-uri"
     },
-    "neverNote": "Fără țintire personală. Multe persoane care citesc au sub 18 ani și nu arătăm nimănui reclame bazate pe profil.",
+    "neverNote": "Fără țintire personală. Mulți cititori au sub 18 ani și nu arătăm nimănui reclame pe profil.",
     "creative": "Materialul",
     "pictureLabel": "Imagine (JPEG, PNG sau WebP, până la 5 MB)",
     "pictureFirstSave": "Salvează mai întâi ciorna, apoi adaugă imaginea.",
     "uploading": "Se încarcă și se verifică imaginea…",
-    "uploaded": "Imagine încărcată. Un moderator o aprobă înainte ca această campanie să poată apărea.",
+    "uploaded": "Imagine încărcată. Un moderator o aprobă înainte să poată apărea campania.",
     "altRo": "Text alternativ în română",
     "altEn": "Text alternativ în engleză",
     "textRo": "Text în română",
@@ -154,7 +154,7 @@
     "discountHint": "Apare ca text cu un buton de copiere, niciodată ca link de urmărire.",
     "startsOn": "Începe",
     "endsOn": "Se încheie",
-    "datesHint": "Ambele zile incluse, ora României. O sumă fixă pentru perioadă, fără un număr promis de afișări.",
+    "datesHint": "Ambele zile incluse, ora României. Sumă fixă pentru perioadă; fără afișări promise.",
     "save": "Salvează ciorna",
     "saved": "Ciornă salvată. Acțiunea e trecută în jurnalul de audit.",
     "submit": "Trimite la verificare",
@@ -162,8 +162,8 @@
     "sentBackNote": "Trimisă înapoi: {{note}}",
     "problemsHeading": "Înainte să poată fi trimisă la verificare",
     "readOnly": "Această campanie s-a încheiat și nu se mai poate schimba.",
-    "inReviewNote": "Această campanie așteaptă verificarea. Dacă salvezi o schimbare, redevine ciornă.",
-    "approvedNote": "Această campanie e aprobată. Dacă salvezi o schimbare, dispare de pe pagini până e aprobată din nou.",
+    "inReviewNote": "Așteaptă verificarea. O schimbare salvată o readuce la ciornă.",
+    "approvedNote": "Aprobată. O schimbare salvată o scoate de pe pagini până e aprobată din nou.",
     "end": "Încheie campania",
     "endReason": "De ce o închei?",
     "confirmEnd": "Încheie-o acum",
@@ -183,7 +183,7 @@
     "en_text_too_long": "Textul în engleză are peste 140 de caractere.",
     "link_empty": "Adaugă linkul către pagina sponsorului.",
     "link_not_https": "Linkul trebuie să înceapă cu https:// și să nu conțină un nume de utilizator.",
-    "link_tracking": "Linkul are părți de urmărire sau de afiliere. Folosește adresa simplă a paginii.",
+    "link_tracking": "Linkul are părți de urmărire sau afiliere. Folosește adresa simplă a paginii.",
     "discount_code_bad": "Un cod de reducere are între 3 și 40 de litere, cifre sau cratime.",
     "dates_missing": "Stabilește ambele date.",
     "dates_past": "Data de încheiere a trecut.",
@@ -191,23 +191,23 @@
     "other": "Mai trebuie reparat ceva ({{code}})."
   },
   "errors": {
-    "not_allowed": "Doar proprietarul și administratorii pot gestiona sponsorii. Conectează-te din nou dacă sesiunea ta de echipă are peste 12 ore.",
+    "not_allowed": "Doar proprietarul și administratorii gestionează sponsorii. Conectează-te din nou dacă sesiunea de echipă are peste 12 ore.",
     "not_valid": "Ceva nu e completat corect. Verifică câmpurile și încearcă din nou.",
     "already_listed": "Este deja pe listă.",
     "incomplete": "Campania nu e încă gata. Rezolvă punctele de mai jos.",
     "checks_missing": "Bifează fiecare verificare înainte să aprobi.",
     "picture_not_checked": "Imaginea nu a fost încă aprobată de un moderator.",
-    "state": "Campania s-a schimbat de când ai deschis-o. Pagina arată acum unde a ajuns.",
+    "state": "Campania s-a schimbat de când ai deschis-o. Pagina arată acum starea ei.",
     "wrong_type": "Alege o imagine JPEG, PNG sau WebP.",
     "too_big": "Imaginea are peste 5 MB.",
     "too_many": "Prea multe încărcări în ultima oră. Încearcă mai târziu.",
     "unreachable": "Verificarea imaginii nu a răspuns. Încearcă din nou peste puțin timp.",
     "failed": "Nu a mers. Încearcă din nou peste puțin timp.",
-    "clash": "Spațiul e deja rezervat în unele dintre aceste zile: {{clash}}. Alege alte zile sau alt spațiu."
+    "clash": "Spațiul e deja rezervat în unele zile: {{clash}}. Alege alte zile sau alt spațiu."
   },
   "report": {
     "heading": "Raport",
-    "intro": "Afișări și clicuri pe zi, numărate pe serverul nostru fără cookie-uri și fără ID-uri de utilizator. Doar totaluri: nu se înregistrează cine a văzut sau a dat clic.",
+    "intro": "Afișări și clicuri pe zi, numărate pe serverul nostru fără cookie-uri sau ID-uri de utilizator. Doar totaluri: nu se înregistrează cine a văzut sau a dat clic.",
     "caption": "Afișări și clicuri pe zi, de la cea mai nouă zi, cu totalurile pe ultimul rând",
     "day": "Ziua",
     "impressions": "Afișări",
@@ -218,7 +218,7 @@
   },
   "inventory": {
     "heading": "Plasări",
-    "intro": "Aici rezervi un spațiu pentru un sponsor. Reclamele din rețeaua de reclame nu au nevoie de rezervare: umplu automat ce rămâne liber. Fiecare pagină publică are cel mult 2 spații de reclamă, iar spațiile pentru clase nu au niciunul.",
+    "intro": "Aici rezervi spații pentru sponsori. Reclamele din rețea nu au nevoie de rezervare; umplu ce rămâne. Fiecare pagină publică are cel mult 2 spații; spațiile claselor nu au niciunul.",
     "orderHeading": "Cum se umple fiecare spațiu, de fiecare dată când se încarcă o pagină",
     "order": {
       "booked": "Un sponsor direct rezervat pentru acel spațiu și acele zile, când pagina se potrivește cu categoria, eticheta și limba rezervării. Marcat „Sponsorizat”, cu numele sponsorului.",
@@ -246,9 +246,9 @@
       "free": "Îl umple o reclamă proprie"
     },
     "slotOff": "Oprit",
-    "freeNote": "„Liber” înseamnă că nu l-a rezervat nimeni: îl umple rețeaua de reclame dacă e pornită, altfel o reclamă proprie.",
-    "classNote": "Spațiile pentru clase nu au deloc spații de reclamă: nici reclame, nici conținut sponsorizat, nici mențiuni ale sponsorilor.",
-    "contestOpen": "Bannerul de pe pagina unui concurs: încă nu s-a hotărât dacă pagina unui concurs sponsorizat arată alt sponsor sau o reclamă din rețea, așa că nu are încă un spațiu.",
+    "freeNote": "„Liber” înseamnă nerezervat: îl umple rețeaua de reclame dacă e pornită, altfel o reclamă proprie.",
+    "classNote": "Spațiile claselor nu au spații: fără reclame, conținut sponsorizat sau mențiuni ale sponsorilor.",
+    "contestOpen": "Bannerul paginii unui concurs: nu s-a decis dacă pagina unui concurs sponsorizat arată alt sponsor sau o reclamă din rețea, deci încă nu are spațiu.",
     "slots": {
       "chapter_end": "Banner la finalul capitolului",
       "story_wide": "Banner lat pe pagina poveștii",
@@ -289,7 +289,7 @@
   "booking": {
     "heading": "Rezervă un spațiu pentru o campanie",
     "campaign": "Campanie (doar aprobate)",
-    "noCampaigns": "Nicio campanie aprobată nu poate fi rezervată încă. Campaniile care așteaptă verificarea, cele trimise înapoi și mențiunile „Sponsorizat de” nu se pot rezerva.",
+    "noCampaigns": "Nicio campanie aprobată de rezervat încă. Campaniile la verificare, trimise înapoi sau cu mențiuni „Sponsorizat de” nu se pot rezerva.",
     "campaignDates": "Campania rulează {{dates}}. Rezervă zile din acest interval.",
     "slot": "Spațiu",
     "from": "De la",
@@ -298,7 +298,7 @@
     "categories": "Categorie",
     "tags": "Etichete, separate prin virgulă",
     "languages": "Limbă",
-    "anyNote": "Dacă nu bifezi nimic pe un rând, merge orice. Pe paginile care nu se potrivesc, spațiul trece la pasul 2.",
+    "anyNote": "Nimic bifat pe un rând înseamnă orice. Pe paginile care nu se potrivesc, spațiul trece la pasul 2.",
     "submit": "Verifică și rezervă",
     "rule": "Un singur sponsor pe spațiu pe zi.",
     "done": "Rezervat. Apare acum în tabel.",
@@ -317,13 +317,13 @@
   "houseAds": {
     "eyebrow": "Reclame proprii",
     "heading": "Promoții proprii",
-    "intro": "O reclamă proprie arată numele nostru, fără eticheta „Reclamă” sau „Sponsorizat”, și duce doar la o pagină de pe site-ul nostru.",
+    "intro": "Reclamele proprii arată numele nostru, fără eticheta „Reclamă” sau „Sponsorizat”, și duc doar la paginile noastre.",
     "new": "Reclamă proprie nouă",
     "edit": "Modifică",
     "editNamed": "Modifică reclama proprie: {{title}}",
     "archive": "Retrage",
     "archiveNamed": "Retrage reclama proprie: {{title}}",
-    "empty": "Nu există încă reclame proprii. Până atunci, spațiile le umplu reclamele noastre de bază.",
+    "empty": "Nicio reclamă proprie încă. Până atunci, spațiile le umplu reclamele de bază.",
     "titleRo": "Titlul în română",
     "titleEn": "Titlul în engleză",
     "textRo": "Rândul în română (opțional)",

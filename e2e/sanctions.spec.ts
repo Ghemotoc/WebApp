@@ -137,7 +137,7 @@ test.describe('sanctions (S1-E10-06)', () => {
     await dialog.getByText('Spam', { exact: true }).click();
     await dialog.getByRole('button', { name: 'Send report' }).click();
     await expect(
-      dialog.getByText('Your reporting is paused for now. You can still read and write.'),
+      dialog.getByText('Reporting is paused for this account. Reading and writing still work.'),
     ).toBeVisible();
   });
 

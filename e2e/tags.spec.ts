@@ -141,7 +141,7 @@ test.describe('tags (CMS-1e)', () => {
     await expect(page.getByText('Rejected. It left every story', { exact: false })).toBeVisible();
     const writer = await openAs(browser, 'adult_writer', '/notifications');
     await expect(
-      writer.getByText('took a new tag off your story “Tagged orchard”', { exact: false }),
+      writer.getByText('took a new tag off “Tagged orchard”', { exact: false }),
     ).toBeVisible();
   });
 

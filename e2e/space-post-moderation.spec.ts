@@ -128,7 +128,7 @@ test.describe('a space hides and moves replies, and is shared by link (GAPS-10)'
     const owner = await openAs(browser, 'adult_writer', threadAddress(promptTitle));
     const tools = await openTools(owner, 2, 'Advertising');
     await tools.getByRole('button', { name: 'Hide post' }).click();
-    const note = 'This space’s moderators hid this post.';
+    const note = 'Hidden by space moderators.';
     await expect(owner.locator('#post-2')).toContainText(note);
     // Its writer still reads it, with the same note; another reader doesn't get it at all.
     const writer = await openAs(browser, 'teacher', threadAddress(promptTitle));

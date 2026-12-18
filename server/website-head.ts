@@ -26,7 +26,7 @@
  * canonical link names the address with the place, so search engines list one address per page.
  * Each page also names its other languages and countries (hreflang) for every open market, plus
  * x-default for visitors from anywhere else (Romania's English page). An
- * address whose place isn't a market gets noindex.
+ * address whose language no open market lists gets noindex.
  * The page's own words (the home page's headline, introduction and reasons, or a help page's
  * title and body) also go into the app's root as real HTML text (GROWTH-1, the SEO review of
  * 26 Nov 2026): Bing and most AI crawlers never run JavaScript, so without it they read an empty
@@ -66,8 +66,9 @@ import {
   isKnownPlace,
   pathAtPlace,
   pathWithoutPlace,
-  placeForVisitor,
   placeOfPath,
+  listedLanguagesOf,
+  plainAddressLanguage,
   type WebsiteMarket,
   type WebsitePlace,
 } from '../src/lib/websitePlace';
@@ -182,13 +183,13 @@ const verificationCodePattern = /^[A-Za-z0-9_-]{1,100}$/;
 /**
  * Reads a website address from a path.
  *
- * @param pathname - the request's path, for example "/se/sv", "/se/sv/help/reporting" or the
- *   older "/" and "/help/raportare"
+ * @param pathname - the request's path, for example "/", "/help/reporting" (English) or
+ *   "/sv", "/ro/help/raportare" (LANG-1: the language in front, never a country)
  * @returns the address, or null for any other path; every address under "guides" goes to
  *   parseGuideAddress (server/guide-head.ts)
  */
 export function parseWebsiteAddress(pathname: string): WebsiteAddress | null {
-  // Step 1: the country and language, when the path starts with them.
+  // Step 1: the language, when the path starts with one (none means English).
   const trimmed = pathname.replace(/\/+$/, '');
   const place = placeOfPath(trimmed);
   const page = pathWithoutPlace(trimmed);
@@ -610,36 +611,28 @@ export async function fetchWebsiteMarkets(settings: DatabaseSettings): Promise<W
 }
 
 /**
- * Lists the other places a page can be read at: each open language of each open market (hreflang).
+ * Lists the other languages a page can be read in (hreflang), LANG-1.
  *
- * @param markets - the markets list
+ * @param markets - the markets list; every language an open market lists counts once
  * @param origin - the site's origin
  * @param page - the page's own path ("/", "/help/reporting")
- * @returns one alternate per place, the page's own included (as search engines ask), then
- *   "x-default": the place a visitor from a country with no market of its own is sent to
- *   (placeForVisitor(), Romania's English page; decided 17 Oct 2026, 19:16), so search engines
- *   show that page to everyone else (Robert, 28 Nov 2026: many readers come from countries not
- *   yet open)
+ * @returns one alternate per language, the page's own included (as search engines ask), then
+ *   "x-default": the plain English address, which every visitor without a page in their own
+ *   language reads (Robert, 17 Dec 2026: English is the default, other languages sit on top)
  */
 export function pageAlternates(
   markets: WebsiteMarket[],
   origin: string,
   page: string,
 ): PageAlternate[] {
-  const alternates: PageAlternate[] = [];
-  for (const market of markets) {
-    for (const language of market.listedLanguages) {
-      const place = { country: market.countryCode.toLowerCase(), language };
-      alternates.push({
-        hreflang: `${language}-${market.countryCode}`,
-        url: `${origin}${pathAtPlace(place, page)}`,
-      });
-    }
-  }
-  // The page for everyone else, only when there is a market to send them to.
+  const alternates: PageAlternate[] = listedLanguagesOf(markets).map((language) => ({
+    hreflang: language,
+    url: `${origin}${pathAtPlace({ country: '', language }, page)}`,
+  }));
+  // The page for everyone else: English at the plain address, only when languages are listed.
   if (alternates.length > 0) {
-    const everyoneElse = placeForVisitor(markets, null, null);
-    alternates.push({ hreflang: 'x-default', url: `${origin}${pathAtPlace(everyoneElse, page)}` });
+    const english = { country: '', language: plainAddressLanguage };
+    alternates.push({ hreflang: 'x-default', url: `${origin}${pathAtPlace(english, page)}` });
   }
   return alternates;
 }
@@ -900,13 +893,33 @@ function notIndexable(html: string, status: number, headers: Headers): Response 
  */
 async function readPage(request: Request, address: WebsiteAddress, host: WebsiteHeadHost) {
   const markets = await host.findMarkets();
-  // An address with a place must name a real one; an older address takes the visitor's.
-  if (address.place !== null && !isKnownPlace(markets, address.place)) {
-    return { markets, place: null, head: null };
-  }
-  const country = countryOfConnection(request, host.cloudflareCountry);
-  const place = address.place ?? placeForVisitor(markets, country, null);
+  // The language comes only from the address (LANG-1): English when it names none. A language
+  // no market offers has no page.
+  const language = address.place?.language ?? plainAddressLanguage;
+  // A language a market offers but doesn't list yet (a closed Nordic language) still opens in
+  // the app, but is not for search engines until staff list it (LANG-1: hreflang names listed
+  // languages only), so it is read as no place here too.
+  const isForSearch =
+    isKnownPlace(markets, { country: '', language }) && isListedForSearch(markets, language);
+  if (!isForSearch) return { markets, place: null, head: null };
+  // The visitor's country only picks a country's own wording where one exists (legal, prices);
+  // with none, the shared page answers.
+  const country = countryOfConnection(request, host.cloudflareCountry) ?? '';
+  const place: WebsitePlace = { country: country.toLowerCase(), language };
   return { markets, place, head: await host.findHead(address, place) };
+}
+
+/**
+ * Whether search engines may index a page in this language: English always, any other language
+ * only once an open market lists it (the same list the hreflang links come from).
+ *
+ * @param markets - the markets list
+ * @param language - the page's language
+ * @returns true when the language is English or listed
+ */
+function isListedForSearch(markets: WebsiteMarket[], language: string): boolean {
+  if (language === plainAddressLanguage) return true;
+  return listedLanguagesOf(markets).includes(language);
 }
 
 /**
@@ -914,8 +927,8 @@ async function readPage(request: Request, address: WebsiteAddress, host: Website
  *
  * @param request - the incoming request
  * @param host - how to get index.html, the markets and the page's head
- * @returns the page with its tags; noindex for an unknown help address, a place that isn't a
- *   market or a hidden page; unchanged for any other address or when the database can't be reached
+ * @returns the page with its tags; noindex for an unknown help address, a language no open
+ *   market lists or a hidden page; unchanged for any other address or when the database can't be reached
  */
 export async function handleWebsitePage(
   request: Request,
@@ -951,8 +964,8 @@ export async function handleWebsitePage(
     if (isHomeOfItsKind) return new Response(html, { status: page.status, headers });
     return notIndexable(html, page.status, headers);
   }
-  // Step 4: the tags. The canonical address is the one with the place and carries no query (no
-  // tracking codes, S1-E4-05), so an older address points search engines at the new one.
+  // Step 4: the tags. The canonical address names only the language and carries no query (no
+  // tracking codes, S1-E4-05).
   const ownPath = pathWithoutPlace(url.pathname.replace(/\/+$/, '')) || '/';
   const siteName = siteNameOf(html);
   const tags = websiteHeadTags(read.head, {

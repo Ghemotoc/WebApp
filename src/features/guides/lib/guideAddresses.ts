@@ -1,9 +1,9 @@
 /**
- * The writing guides' addresses, without the country and language in front (story GUIDES-2).
+ * The writing guides' addresses, without the language in front (story GUIDES-2).
  *
  * Who calls it: the Guides pages, the cards that link to a guide, and (GUIDES-5) the hub and the
- * home page. WebsiteLink (or useWebsiteLink) puts the visitor's "/<country>/<language>" in front,
- * as for Help (LOCALISE-1). The same shapes are read on the server by server/guide-head.ts and
+ * home page. WebsiteLink (or useWebsiteLink) puts the page's "/<language>" in front
+ * (none for English), as for Help (LANG-1). The same shapes are read on the server by server/guide-head.ts and
  * listed in the sitemap by sitemap_entries().
  */
 

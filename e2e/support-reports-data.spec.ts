@@ -59,7 +59,7 @@ test.describe('support tickets to reports and data requests (S1-E11-13, ADMIN-2h
     await page.getByLabel('Reason').selectOption('threat_to_minor');
     await page.getByLabel('What the ticket says is wrong').fill('A friend may be in danger.');
     await page.getByRole('button', { name: 'Convert to report' }).click();
-    await expect(page.getByText(/the moderation team checks it by hand/)).toBeVisible();
+    await expect(page.getByText(/Moderators check it by hand/)).toBeVisible();
 
     const started = page.getByRole('list', { name: 'Started from this ticket' });
     await expect(started.getByText(/Report N-\d{6} sent to the moderation team/)).toBeVisible();
@@ -82,7 +82,7 @@ test.describe('support tickets to reports and data requests (S1-E11-13, ADMIN-2h
   test('a ticket from someone without an account is answered by email', async ({ browser }) => {
     const number = addTicket(`Delete me ${stamp}`, 'stranger@example.test');
     const page = await openAsSupport(browser, `/staff/support/${number}`);
-    await expect(page.getByText(/This person has no account/)).toBeVisible();
+    await expect(page.getByText(/No account, so no data request here/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Open data request' })).toHaveCount(0);
   });
 });
