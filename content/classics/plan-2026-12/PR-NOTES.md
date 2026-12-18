@@ -129,3 +129,10 @@ Robert, 21:50 UTC: "Yes, merge checked pairs, but choose the spelling that looks
 
 मनुस्मृतिः is packed: 12 chapters, every line found whole in the source, and no passage missing against a second copy (GRETIL, used only to compare). Editors' cross-reference numbers and one variant reading are removed. A few verse numbers repeat because the edition numbers verses found in only some manuscripts that way.
 The Vishnu Purana is complete too but held: many chapters carry scanning mistakes, so it goes to the proofreading phase.
+
+### Non-commercial sources (18 Dec 2026)
+
+Every downloaded page was searched for a non-commercial notice, in seven languages.
+- Two e-texts carry one and are dropped: the Sanskrit Mahanirvana Tantra (Muktabodha, CC BY-NC 4.0) and Dostoevsky's "Петербургская летопись" (Komarov library). Either can come back from a clean copy.
+- Seven Danish, French, German and Spanish downloads are Google scans whose cover page asks for non-commercial use. None of them is packed, and no packed book contains that page.
+- "Advance Australia Fair" is McCormick's original 1879 wording. The current official words need the Australian government's permission for commercial use, so they aren't loaded; the blurb now says which version this is.
