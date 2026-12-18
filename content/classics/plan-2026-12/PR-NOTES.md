@@ -93,3 +93,5 @@ They are now split at paragraph breaks into numbered parts, with the same words 
 scripts/classics/dec-load/deepen_ws.py downloads linked subpages that the first download left out below three levels. It completed the Sanskrit Samaveda's song books, but the Samaveda is still held (see dec-raw/review/decsacred/HELD.md).
 
 convert_ws.py skipped any table styled "toccolours" because the name contains "toc". Fixed 18 Dec 2026. A scan of the 19,908 packed December books found no other book that lost text to it: the other such tables are edition boxes and page furniture.
+
+US-only short stories stay as separate books, not author collections (Robert, 18 Dec 2026, 20:41 UTC). Their hidden countries stay as they are unless Robert decides to open Canada and New Zealand.
