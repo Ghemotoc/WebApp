@@ -60,7 +60,7 @@ Ce primim de la alții:
 
 - Didit: rezultatul verificării vârstei („13 ani sau peste”, „18 ani sau peste” sau nereușită), cum s-a făcut (estimare din selfie, act de identitate sau verificare făcută de un om) și data. Niciodată fotografia, actul sau o vârstă estimată.
 - Părintele sau tutorele tău, dacă ai sub vârsta de acord din țara ta: adresa lui de email și răspunsul lui, cu data și versiunea acestei note pe care a văzut-o.
-- Google, Apple, Microsoft sau Discord, dacă te conectezi cu ele: adresa ta de email și, doar dacă permiți, numele tău (de la Discord, numele de utilizator). Ele nu ne spun vârsta ta.
+- Google, Microsoft sau Discord, dacă te conectezi cu ele: adresa ta de email și, doar dacă permiți, numele tău (de la Discord, numele de utilizator). Ele nu ne spun vârsta ta.
 - Conexiunea ta: când te înscrii, îți citim țara din conexiunea la internet ca să ți-o propunem și păstrăm doar codul țării. Pentru siguranță îți păstrăm adresa IP doar într-o formă amestecată, timp de 30 de zile. Dacă un cont nou se înscrie de pe aceeași adresă amestecată ca un cont interzis în ultimele 30 de zile, un moderator se uită la el; nimeni nu este blocat din cauza asta, pentru că școlile și familiile folosesc aceeași conexiune.
 - Cum funcționează aplicația pentru tine: de fiecare dată când aplicația cere ceva serverelor noastre, notăm ce fel de cerere a fost, dacă a mers, codul erorii, cât a durat, pagina pe care erai și versiunea aplicației, cu ID-ul contului tău dacă ești conectat. Niciodată ce ai trimis sau ce ai văzut. Doar proprietarul și administratorii se pot uita, fiecare privire la cererile unei persoane se notează, iar după 30 de zile ștergem totul.
 - Alți oameni: raportări despre tine sau conținutul tău și, într-un spațiu de clasă, ce adaugă profesorul tău.
@@ -181,7 +181,7 @@ Companiile care lucrează pentru noi. Aceste companii folosesc datele doar după
 
 - Cloudflare Workers AI (căutarea inteligentă). Când cauți, Cloudflare transformă cuvintele căutate, precum și titlurile, descrierile și etichetele publice ale poveștilor, în numere, ca să găsim povești care înseamnă același lucru chiar și când cuvintele diferă sau sunt scrise greșit. Le prelucrează doar pentru noi, nu păstrează nimic și nu se antrenează niciodată pe ele. Nu trimitem niciodată textul capitolelor, mesaje private sau ceva despre tine. Cloudflare este acoperită de Cadrul UE–SUA privind protecția datelor.
 
-Servicii pe care alegi să le folosești. Când te conectezi cu Google, Apple, Microsoft sau Discord, acea companie primește date după propriile ei reguli de confidențialitate. Nimic nu se încarcă de la ele până nu apeși butonul lor.
+Servicii pe care alegi să le folosești. Când te conectezi cu Google, Microsoft sau Discord, acea companie primește date după propriile ei reguli de confidențialitate. Nimic nu se încarcă de la ele până nu apeși butonul lor.
 
 Playere de muzică și video. Când apeși play pe muzică sau un videoclip de pe Spotify, Apple Music, YouTube, Vimeo sau Loom, acea companie primește date după propriile ei reguli de confidențialitate. Nimic nu se încarcă de la aceste servicii până nu apeși play.
 
