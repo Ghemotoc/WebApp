@@ -401,11 +401,67 @@ describe('saved-search pages (SAVED-1)', () => {
     expect(listPagePath(sadPoems)).toBe('/discover/poetry/sad');
   });
 
+  it('heads the page with the search words, not the labels joined by a dot (SEO-PASS-1)', async () => {
+    const response = await handleListPage(
+      new Request('https://example.test/discover/poetry/sad'),
+      hostWith(sadPoems),
+    );
+    const html = await response.text();
+    expect(html).toContain('<h1>Sad poems and verse</h1>');
+    expect(html).not.toContain('·</h1>');
+  });
+
   it('lists a page from one story but keeps an empty one out of search engines', async () => {
     const response = await handleListPage(
       new Request('https://example.test/discover/poetry/sad'),
       hostWith({ ...sadPoems, storyCount: 0, isListed: false, stories: [] }),
     );
     expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
+  });
+});
+
+describe('structured data on list pages (SEO-PASS-1)', () => {
+  /** Reads the page's one JSON-LD block, or null when it has none. */
+  function dataOf(html: string): Record<string, unknown> | null {
+    const match = /<script type="application\/ld\+json">(.*?)<\/script>/.exec(html);
+    return match === null ? null : (JSON.parse(match[1] ?? 'null') as Record<string, unknown>);
+  }
+
+  it('says a listed page is a collection of its stories, under Read, on the one website', async () => {
+    const response = await handleListPage(
+      new Request('https://example.test/ro/discover/c/poetry'),
+      hostWith(poetry),
+    );
+    const data = dataOf(await response.text());
+    expect(data).toMatchObject({
+      '@type': 'CollectionPage',
+      url: 'https://example.test/ro/discover/c/poetry',
+      inLanguage: 'ro',
+      isPartOf: { '@id': 'https://example.test/#website' },
+      mainEntity: { '@type': 'ItemList' },
+    });
+    const items = (data?.mainEntity as { itemListElement: { url: string }[] }).itemListElement;
+    expect(items[0]?.url).toBe('https://example.test/s/ploi-de-mai');
+    const crumbs = (data?.breadcrumb as { itemListElement: { name: string }[] }).itemListElement;
+    expect(crumbs.map((crumb) => crumb.name)).toEqual(['Brand', 'Citește', 'Poezie']);
+  });
+
+  it('keeps a page search engines may not list free of structured data', async () => {
+    const response = await handleListPage(
+      new Request('https://example.test/ro/discover/t/set%20in%20Romania'),
+      hostWith(thinTag),
+    );
+    expect(dataOf(await response.text())).toBeNull();
+  });
+
+  it('writes no "<" a title could use to close the script', async () => {
+    const response = await handleListPage(
+      new Request('https://example.test/ro/discover/c/poetry'),
+      hostWith(poetry),
+    );
+    const html = await response.text();
+    const block = /<script type="application\/ld\+json">(.*?)<\/script>/.exec(html)?.[1] ?? '';
+    expect(block).not.toContain('<');
+    expect(block).toContain('\\u003c1>');
   });
 });

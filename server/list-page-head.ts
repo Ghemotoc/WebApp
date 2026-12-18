@@ -64,6 +64,7 @@ import {
   withMarkedTitle,
   type WebsiteHead,
 } from './website-head.ts';
+import { listPageDataTag } from './list-page-data.ts';
 import { fetchSavedSearchAnswer } from './saved-search-head.ts';
 import {
   appPageAddressOf,
@@ -502,7 +503,11 @@ export function listWebsiteHead(head: ListPageHead, siteName: string): WebsiteHe
     // A thin page (too few listed stories) says noindex; people can still open it.
     isHidden: !head.isListed,
     homeExtras: null,
-    visible: { heading: name, paragraphs: [description] },
+    // SEO-PASS-1: a saved search's heading is the words people search with ("Sad poems and
+    // verse"), the same as its title, so the page's one heading matches the search (Enge,
+    // Spencer and Stricchiola, 2023: the title and the heading carry the query); other lists
+    // keep their name ("Romance").
+    visible: { heading: head.kind === 'saved' ? searchName : name, paragraphs: [description] },
   };
 }
 
@@ -624,7 +629,20 @@ function listPageResponse(
   // "Poezie · De citit gratuit, capitol cu capitol · SiteName" (SEO-FIX-4's 50 to 60 rule).
   const title = documentTitleOf(website, siteName, searchTitleExtras(head.kind, website.language));
   const titled = withMarkedTitle(withLanguage(html, website.language), title, siteName);
-  const changed = injectIntoHead(titled, null, tags);
+  // SEO-PASS-1: a page search engines may list also says what it is in schema.org.
+  const dataTag = website.isHidden
+    ? ''
+    : listPageDataTag(
+        {
+          heading: website.visible?.heading ?? listPageName(head),
+          description: website.description,
+          language: head.language,
+          path,
+          stories: head.stories,
+        },
+        { siteName, origin: page.origin },
+      );
+  const changed = injectIntoHead(titled, null, dataTag === '' ? tags : `${tags}\n    ${dataTag}`);
   const withWords = injectIntoRoot(changed, visibleListWords(head, website, siteName));
   return new Response(withWords, { status: page.status, headers: page.headers });
 }

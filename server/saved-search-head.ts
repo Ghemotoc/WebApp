@@ -43,7 +43,7 @@ interface SavedSearchRow {
 export interface SavedSearchAnswer {
   /** The address after "/discover/" in its one order ("poetry/sad"). */
   key: string;
-  /** The heading the screen shows ("Poetry · Sad"). */
+  /** The labels in their one order ("Poetry · Sad"): the page's short name (SEO-PASS-1 moved the screen's heading to searchName). */
   heading: string;
   /** The name for search results ("Sad poems and verse"). */
   searchName: string;
