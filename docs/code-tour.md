@@ -3485,6 +3485,8 @@ A writer (or staff, for a classic) hides a story in countries; readers connectin
 
 Search engines (COUNTRY-2, Robert, 27 Nov 2026): the book page of a story hidden in some countries stays indexable and in the sitemap everywhere (`story_is_searchable()`, `sitemap_entries()` step 4); its chapters never are (step 5, and `isIndexable()` in `server/link-preview.ts`). A reader or crawler connecting from a hidden country still gets the book page (COUNTRY-3, Robert, 28 Nov 2026: `get_story_page()` answers with `unavailable_here`, and `StoryHeroActions` puts "Sorry, this book isn't available in your country" in place of the read button, with only Share left), but every chapter path (reader, teaser, a visitor's full classic chapter) goes through `reader_visible_story()` with the signed country and shows `UnavailableHereNotice` instead of the text. Keeping a book page off search engines altogether is a future premium feature.
 
+How many: a story may be hidden in up to 250 countries (COUNTRY-4, migration `20270205101227_country4_hide_in_more_countries.sql`: the `stories_hidden_in_countries_are_codes` check and `clean_country_codes()`; 60 before), so a classic free only in one country, such as the US science fiction of the December classics, can hide everywhere else.
+
 ```
 every Supabase request (src/lib/supabase.ts)
   │  src/lib/viewerCountry.ts: GET /api/signup-context every 20 minutes → the signed country token
