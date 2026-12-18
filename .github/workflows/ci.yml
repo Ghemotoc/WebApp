@@ -67,6 +67,7 @@ jobs:
       - run: npm run apps:database:check
       - run: npm run apps:api:check
       - run: npm run apps:rules:check
+      - run: npm run apps:staff-guard
       # No two migrations may share a version number: Supabase keys them by it (24 Oct 2026).
       # A new migration must also come after the newest one on main (QA-4), so main's file list
       # is fetched first (the checkout is shallow and has no origin/main of its own).

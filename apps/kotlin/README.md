@@ -133,5 +133,7 @@ the cases into `RuleCases.kt` (the phone test runs can't read repository files).
 - Layouts follow the window width (`layoutForWidth()`), never the device name. Safe areas stay on.
 - No hand-typed interface text, colours or database types: they are generated (APPS-2a to 2d), and rules ported from the website are tested
   against the shared cases.
-- Nothing staff: no staff screens, functions, texts or colours (CLAUDE.md, section Apps).
+- Nothing staff: no staff screens, functions, texts or colours (CLAUDE.md, section Apps). CI runs
+  `npm run apps:staff-guard` (APPS-2e), which fails on any staff or admin name in this folder's code
+  or texts; comments may mention staff, and member names such as `story_changed_by_staff` pass.
 - No signing keys or secrets in this folder; signing comes with the store accounts.
