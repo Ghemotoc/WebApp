@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The iPhone app's privacy manifest (APPS-IOS-5, APPS Apple). App Store Connect refuses an upload
+  that uses an API with a "required reason" without saying why here (Apple, Privacy manifest files).
+  The Xcode project syncs this folder, so the file is copied into the app without a project change.
+
+  - Tracking: none (CLAUDE.md rule 7: no tracking, no ad code in the app).
+  - User defaults, reason CA92.1 (read and written only by this app): AppLanguage.swift sets the
+    language for this launch, and SwiftUI's SceneStorage keeps the open tab and screens.
+  - File timestamps, reason C617.1 (files inside the app's own container): the Kotlin/Native runtime
+    and Compose Multiplatform resources call stat() on the app's own files.
+  - Collected data: none yet. When sign-in, reading progress or crash reports arrive, the builder who
+    adds them lists the data types here in the same pull request, and the App Store privacy label
+    must match (Definition of Done, App store compliance).
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>C617.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>
