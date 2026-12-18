@@ -700,6 +700,10 @@ const appPageRoutes: RouteObject[] = [
         '/discover/g/:genreSlug',
         // MOODS-3: one mood's page, its own address for search engines.
         '/discover/m/:moodSlug',
+        // SAVED-1: a saved search, two or three filters in one fixed order ("/discover/poetry/sad");
+        // the static /all, /c, /g, /m and /t routes above rank first.
+        '/discover/:first/:second',
+        '/discover/:first/:second/:third',
       ].map((path): RouteObject => ({
         path,
         HydrateFallback: PageFallback,

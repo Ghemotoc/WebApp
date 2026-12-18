@@ -2,7 +2,8 @@
  * Cloudflare Pages Function for every address under /ro/.
  *
  * - The Romanian app pages (LANG-2; Robert, 17 Dec 2026): "/ro/discover", a category, genre, mood
- *   (MOODS-3) or tag list ("/ro/discover/g/romance"), "/ro/forums" and "/ro/contact" go to the same functions
+ *   (MOODS-3) or tag list ("/ro/discover/g/romance"), a saved search ("/ro/discover/poetry/sad", SAVED-1),
+ *   "/ro/forums" and "/ro/contact" go to the same functions
  *   as their English pages at the plain address; those read the language from the address.
  * - Everything else: the Romanian website pages, such as "/ro/help" (LANG-1), and the older
  *   "/ro/<language>/…" addresses, which forward for good (server/localised-page-function.ts,
@@ -14,6 +15,8 @@ import { onRequestGet as contactPage } from '../contact';
 import { onRequestGet as categoryPage } from '../discover/c/[slug]';
 import { onRequestGet as genrePage } from '../discover/g/[genre]';
 import { onRequestGet as discoverPage } from '../discover/index';
+import { onRequestGet as savedSearchPairPage } from '../discover/[first]/[second]';
+import { onRequestGet as savedSearchTriplePage } from '../discover/[first]/[second]/[third]';
 import { onRequestGet as moodPage } from '../discover/m/[mood]';
 import { onRequestGet as tagPage } from '../discover/t/[tag]';
 import { onRequestGet as forumsPage } from '../forums/[[path]]';
@@ -35,6 +38,10 @@ const romanianAppPages: RomanianAppPage[] = [
   { pattern: /^\/discover\/g\/[^/]+\/?$/, answer: genrePage },
   { pattern: /^\/discover\/m\/[^/]+\/?$/, answer: moodPage },
   { pattern: /^\/discover\/t\/[^/]+\/?$/, answer: tagPage },
+  // SAVED-1: a saved search such as /ro/discover/poetry/sad (after the
+  // c/g/m/t pages above, which win because find() takes the first match).
+  { pattern: /^\/discover\/[^/]+\/[^/]+\/?$/, answer: savedSearchPairPage },
+  { pattern: /^\/discover\/[^/]+\/[^/]+\/[^/]+\/?$/, answer: savedSearchTriplePage },
   { pattern: /^\/forums\/?$/, answer: forumsPage },
   { pattern: /^\/contact\/?$/, answer: contactPage },
 ];

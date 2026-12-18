@@ -38,9 +38,9 @@
  *   the space is fully public).
  * GET /discover and GET /forums (server/app-page-head.ts, SEO-FIX-2: the two pages' search and share
  *   tags, from the locale files).
- * GET /discover/c/<slug>, /discover/t/<tag>, /discover/g/<genre> and /discover/m/<mood> (server/list-page-head.ts,
- *   SEO-FIX-5 and SEO-FIX-6: a category's, tag's or genre's search tags and first HTML, made
- *   from the database).
+ * GET /discover/c/<slug>, /discover/t/<tag>, /discover/g/<genre>, /discover/m/<mood> and a saved
+ *   search, /discover/<a>/<b>[/<c>] (server/list-page-head.ts, SEO-FIX-5, SEO-FIX-6, MOODS-3 and
+ *   SAVED-1: a list's search tags and first HTML, made from the database).
  * GET /contact (server/app-page-head.ts, SEO-FIX-5) and GET /legal/<document>
  *   (server/legal-head.ts, SEO-FIX-5).
  * GET / and GET /help/… (server/website-head.ts, S1-E11-37: the home page's and help pages' search
@@ -336,7 +336,8 @@ const previewAddressReaders: readonly ((pathname: string) => unknown)[] = [
  *
  * @param url - the request's address
  * @returns true for /s/…, /c/<name>, /u/<handle> (GROWTH-3), a space's page or thread (GROWTH-4),
- *   /discover, /forums and /contact (SEO-FIX-2, SEO-FIX-5), /discover/c/<slug>, /discover/t/<tag>, /discover/g/<genre>, /discover/m/<mood>
+ *   /discover, /forums and /contact (SEO-FIX-2, SEO-FIX-5), /discover/c/<slug>, /discover/t/<tag>, /discover/g/<genre>, /discover/m/<mood>,
+ *   a saved search such as /discover/poetry/sad (SAVED-1)
  *   (each also under /ro, LANG-2) and /legal/<document> (SEO-FIX-5), /sign-up and /join/<code> (NEWLOOK-13b), /sign-in and
  *   /staff/sign-in (LINKCARDS-V88), / and /help/<address>, and for the
  *   home and help pages with a language in front ("/ro/help/<address>", LANG-1)

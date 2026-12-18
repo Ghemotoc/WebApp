@@ -355,3 +355,57 @@ describe('mood pages (MOODS-3)', () => {
     );
   });
 });
+
+/** A saved search with one story (SAVED-1): its words come ready from the database's names. */
+const sadPoems: ListPageHead = {
+  kind: 'saved',
+  key: 'poetry/sad',
+  name: 'Poetry · Sad',
+  language: 'en',
+  form: 'poetry',
+  storyCount: 1,
+  line: null,
+  isListed: true,
+  stories: [{ title: 'Ploi de mai', slug: 'ploi-de-mai' }],
+  searchName: 'Sad poems and verse',
+};
+
+describe('saved-search pages (SAVED-1)', () => {
+  it('reads two or three slugs after /discover/ and leaves the named pages alone', () => {
+    expect(parseListPageAddress('/ro/discover/poetry/sad')).toEqual({
+      kind: 'saved',
+      key: 'poetry/sad',
+      language: 'ro',
+    });
+    expect(parseListPageAddress('/discover/fiction/romance/sad')).toEqual({
+      kind: 'saved',
+      key: 'fiction/romance/sad',
+      language: 'en',
+    });
+    expect(parseListPageAddress('/discover/all/popular')).toBeNull();
+    expect(parseListPageAddress('/discover/a/b/c/d')).toBeNull();
+  });
+
+  it('titles the page with the words people type, links its stories and points the canonical link at its one address', async () => {
+    const response = await handleListPage(
+      new Request('https://example.test/discover/poetry/sad'),
+      hostWith(sadPoems),
+    );
+    const html = await response.text();
+    expect(titleOf(html).startsWith('Sad poems and verse')).toBe(true);
+    expect(html).toContain(
+      '<link rel="canonical" href="https://example.test/discover/poetry/sad">',
+    );
+    expect(html).toContain('<a href="/s/ploi-de-mai">Ploi de mai</a>');
+    expect(html).not.toContain('noindex');
+    expect(listPagePath(sadPoems)).toBe('/discover/poetry/sad');
+  });
+
+  it('lists a page from one story but keeps an empty one out of search engines', async () => {
+    const response = await handleListPage(
+      new Request('https://example.test/discover/poetry/sad'),
+      hostWith({ ...sadPoems, storyCount: 0, isListed: false, stories: [] }),
+    );
+    expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
+  });
+});

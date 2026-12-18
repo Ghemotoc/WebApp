@@ -15,11 +15,13 @@
     "profile": "Povești, poezii și liste de lectură",
     "classics": "Cărți clasice gratuite, complete",
     "genre": "De citit gratuit",
-    "mood": "De citit gratuit"
+    "mood": "De citit gratuit",
+    "saved": "De citit gratuit"
   },
   "titleExtrasShort": {
     "category": "Gratuit",
     "genre": "Gratuit",
-    "mood": "Gratuit"
+    "mood": "Gratuit",
+    "saved": "Gratuit"
   }
 }

@@ -15,11 +15,13 @@
     "profile": "Stories, poems and reading lists",
     "classics": "Free public-domain books, complete",
     "genre": "Read free online",
-    "mood": "Read free online"
+    "mood": "Read free online",
+    "saved": "Read free online"
   },
   "titleExtrasShort": {
     "category": "Free online",
     "genre": "Free online",
-    "mood": "Free online"
+    "mood": "Free online",
+    "saved": "Free online"
   }
 }

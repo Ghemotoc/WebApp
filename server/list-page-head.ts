@@ -18,7 +18,7 @@
  *   otherwise a sentence from src/locales/<language>/searchPages.json (listPages), with the newest titles;
  * - the canonical link, to the category's slug or the tag as first written;
  * - noindex while search engines may list too few stories on it: a category with none, a tag or
- *   a genre with fewer than tag_page_story_minimum() (5) (story_list_search_head(), migration
+ *   a genre with fewer than tag_page_story_minimum() (1 since SAVED-1) (story_list_search_head(), migration
  *   …_seo_fix_5_list_pages_in_search.sql). A thin tag page still opens for people;
  * - in the first HTML: the heading, the description and links to the newest 12 listed stories,
  *   so crawlers that never run JavaScript (Bing's, most AI crawlers) read real words and links.
@@ -64,6 +64,7 @@ import {
   withMarkedTitle,
   type WebsiteHead,
 } from './website-head.ts';
+import { fetchSavedSearchAnswer } from './saved-search-head.ts';
 import {
   appPageAddressOf,
   appPageAlternates,
@@ -72,7 +73,7 @@ import {
 } from './app-page-language.ts';
 
 /** The kinds of list page with a head of their own. */
-export type ListPageKind = 'category' | 'tag' | 'genre' | 'mood';
+export type ListPageKind = 'category' | 'tag' | 'genre' | 'mood' | 'saved';
 
 /** A list page's address: its kind, its key as the address spells it (decoded) and language. */
 export interface ListPageAddress {
@@ -114,6 +115,11 @@ export interface ListPageHead {
   isListed: boolean;
   /** The newest listed stories, at most 12. */
   stories: ListPageStory[];
+  /**
+   * SAVED-1: a saved-search page's name for search results ("Sad poems and verse"); its name is
+   * the heading the screen shows ("Poetry · Sad").
+   */
+  searchName?: string;
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
@@ -139,6 +145,13 @@ const moodSlugPattern = /^[a-z_]{2,40}$/;
 /** A tag as an address may carry it: 1 to 40 characters with no slash, quote or angle bracket. */
 const tagPattern = /^[^/<>"]{1,40}$/u;
 
+/**
+ * A saved search's address after "/discover/" (SAVED-1): two or three slugs, the first not one of
+ * the letters or words that already name a page ("all", "c", "g", "m", "t"); the database decides
+ * whether the filters exist (saved_search_head()).
+ */
+const savedSearchPattern = /^(?!(?:all|c|g|m|t)\/)[a-z0-9_]{2,60}(?:\/[a-z0-9_]{2,60}){1,2}$/;
+
 /** Each list page's letter in the address, its kind and the keys it may carry. */
 const listPageKinds: Record<string, { kind: ListPageKind; keyPattern: RegExp }> = {
   c: { kind: 'category', keyPattern: categorySlugPattern },
@@ -163,7 +176,7 @@ export function parseListPageAddress(pathname: string): ListPageAddress | null {
   if (address === null) return null;
   const match = /^\/discover\/([ctgm])\/([^/]+)\/?$/.exec(address.path);
   const page = listPageKinds[match?.[1] ?? ''];
-  if (match === null || page === undefined) return null;
+  if (match === null || page === undefined) return parseSavedSearchAddress(address);
   // Step 1: the key as written in the address, decoded ("%20" is a space).
   let key: string;
   try {
@@ -174,6 +187,21 @@ export function parseListPageAddress(pathname: string): ListPageAddress | null {
   // Step 2: only keys that could name such a list; the database decides whether one does.
   if (!page.keyPattern.test(key)) return null;
   return { kind: page.kind, key, language: address.language };
+}
+
+/**
+ * Reads a saved-search address (SAVED-1): "/discover/poetry/sad", "/ro/discover/romance/sad".
+ *
+ * @param address - the path in no language and the page's language
+ * @returns the saved search's address, or null for any other path
+ */
+function parseSavedSearchAddress(address: {
+  path: string;
+  language: AppPageLanguage;
+}): ListPageAddress | null {
+  const key = address.path.replace(/^\/discover\//, '').replace(/\/$/, '');
+  if (!address.path.startsWith('/discover/') || !savedSearchPattern.test(key)) return null;
+  return { kind: 'saved', key, language: address.language };
 }
 
 /** The shape story_list_search_head() answers with. */
@@ -199,6 +227,8 @@ export async function fetchListPageHead(
   settings: DatabaseSettings,
   address: ListPageAddress,
 ): Promise<ListPageHead | null> {
+  // SAVED-1: a saved search has its own function and answer.
+  if (address.kind === 'saved') return fetchSavedSearchHead(settings, address);
   // Step 1: the public read, as a visitor (the anon key).
   const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/story_list_search_head`, {
     method: 'POST',
@@ -222,6 +252,34 @@ export async function fetchListPageHead(
     head.name = (await fetchMoodEnglishName(settings, head.key)) ?? head.name;
   }
   return head;
+}
+
+/**
+ * A saved-search page's head (SAVED-1), in the shape every list page has.
+ *
+ * @param settings - the Supabase address and public anon key
+ * @param address - the page's key and language
+ * @returns the head, or null when the address is no saved search
+ * Errors: throws when the database answers with an error or can't be reached.
+ */
+async function fetchSavedSearchHead(
+  settings: DatabaseSettings,
+  address: ListPageAddress,
+): Promise<ListPageHead | null> {
+  const answer = await fetchSavedSearchAnswer(settings, address.key, address.language);
+  if (answer === null) return null;
+  return {
+    kind: 'saved',
+    key: answer.key,
+    name: answer.heading,
+    language: address.language,
+    form: answer.form,
+    storyCount: answer.storyCount,
+    line: null,
+    isListed: answer.isListed,
+    stories: answer.stories,
+    searchName: answer.searchName,
+  };
 }
 
 /**
@@ -332,6 +390,8 @@ function listPageHeadFrom(row: ListHeadRow, address: ListPageAddress): ListPageH
  */
 export function listPageName(head: ListPageHead): string {
   if (head.kind === 'tag') return `#${head.name ?? head.key}`;
+  // SAVED-1: a saved search's heading comes ready ("Poetry · Sad").
+  if (head.kind === 'saved') return head.name ?? head.key;
   // SEO-FIX-6: a genre's name comes from the database, so a new genre needs no code change; a
   // mood's too (MOODS-3).
   if (head.kind === 'genre' || head.kind === 'mood')
@@ -351,6 +411,8 @@ export function listPageName(head: ListPageHead): string {
  */
 export function listPageSearchName(head: ListPageHead): string {
   if (head.kind === 'tag') return listPageName(head);
+  // SAVED-1: "Sad poems and verse", the words people type.
+  if (head.kind === 'saved') return head.searchName ?? listPageName(head);
   // MOODS-3: "Sad: stories and poems", whatever form the stories take.
   if (head.kind === 'mood') return moodSearchName(listPageName(head), head.language);
   return listSearchName(listPageName(head), head.form, head.language);
@@ -377,6 +439,19 @@ function formWordsOf(
 }
 
 /**
+ * The name the description's sentence starts with: the tag as written, a saved search's search
+ * name ("Sad poems and verse", SAVED-1), or the page's name.
+ *
+ * @param head - the list's head
+ * @returns the name
+ */
+function descriptionNameOf(head: ListPageHead): string {
+  if (head.kind === 'tag') return head.name ?? head.key;
+  if (head.kind === 'saved') return listPageSearchName(head);
+  return listPageName(head);
+}
+
+/**
  * The description: staff's line when there is one, otherwise the template sentence, with as many
  * of the newest titles as fit in about 155 characters.
  *
@@ -388,7 +463,7 @@ export function listPageDescription(head: ListPageHead, siteName: string): strin
   if (head.line !== null) return head.line;
   // Step 1: the sentence for the page's kind, with its name and the site's name.
   const words = listWordsIn(head.language).searchPages.listPages;
-  const name = head.kind === 'tag' ? (head.name ?? head.key) : listPageName(head);
+  const name = descriptionNameOf(head);
   // SEO-FIX-6: genres take their own sentence ("Fantasy: povești de citit gratuit…").
   // SEARCHWORDS-1: every word people search with for the page's form ("stories, novellas and
   // novels"), whatever length its stories reach (Robert, 17 Dec 2026: no word count rule).
@@ -468,7 +543,14 @@ export function visibleListWords(
  * @returns the path in no language ("/discover/g/romance"); appPagePathIn() puts the language in
  */
 export function listPagePath(head: ListPageHead): string {
-  const letters: Record<ListPageKind, string> = { category: 'c', tag: 't', genre: 'g', mood: 'm' };
+  // SAVED-1: a saved search's address is its slugs in their one order ("/discover/poetry/sad").
+  if (head.kind === 'saved') return `/discover/${head.key}`;
+  const letters: Record<Exclude<ListPageKind, 'saved'>, string> = {
+    category: 'c',
+    tag: 't',
+    genre: 'g',
+    mood: 'm',
+  };
   const letter = letters[head.kind];
   return `/discover/${letter}/${encodeURIComponent(head.key)}`;
 }

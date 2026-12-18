@@ -85,6 +85,7 @@
       "romantic": "povești romantice, povești de dragoste, romane de dragoste și poezii de dragoste",
       "tense": "povești tensionate, thrillere și suspans de care nu te poți desprinde",
       "nostalgic": "povești nostalgice, poezii despre amintiri și cărți despre maturizare"
-    }
+    },
+    "saved": "{{name}}, de citit gratuit pe {{productName}}: {{forms}}, capitol cu capitol."
   }
 }

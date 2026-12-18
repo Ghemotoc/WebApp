@@ -55615,6 +55615,150 @@ COMMENT ON FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallin
 
 
 
+CREATE OR REPLACE FUNCTION "public"."saved_search_head"("list_key" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  filters record;
+  listed_ids uuid[];
+begin
+  -- Step 1: the filters; anything else has no head.
+  select * into filters from public.saved_search_parts(list_key);
+  if not found then return null; end if;
+  -- Step 2: the stories search engines may list with every filter.
+  select coalesce(array_agg(stories.id), '{}') into listed_ids
+  from public.stories
+  left join public.categories on categories.id = stories.category_id
+  where (filters.category_slug is null or categories.slug = filters.category_slug)
+    and (filters.genre_slug is null or stories.genre_slugs @> array[filters.genre_slug])
+    and (filters.mood_slug is null or stories.mood_slugs @> array[filters.mood_slug])
+    and public.story_is_searchable(stories.id);
+  -- Step 3: the names, the count and the newest stories.
+  return jsonb_build_object(
+    'kind', 'saved',
+    'key', concat_ws('/', filters.category_slug, filters.genre_slug, filters.mood_slug),
+    'category_slug', filters.category_slug,
+    'genre_slug', filters.genre_slug,
+    'genre_group', (select genres.group_key from public.genres where genres.slug = filters.genre_slug),
+    'genre_name_en', (select genres.name_en from public.genres where genres.slug = filters.genre_slug),
+    'genre_name_ro', (select genres.name_ro from public.genres where genres.slug = filters.genre_slug),
+    'mood_slug', filters.mood_slug,
+    'mood_name_en', (select moods.name_en from public.moods where moods.slug = filters.mood_slug),
+    'mood_name_ro', (select moods.name_ro from public.moods where moods.slug = filters.mood_slug),
+    'story_count', cardinality(listed_ids),
+    'is_listed', cardinality(listed_ids) >= 1,
+    'stories', coalesce((
+      select jsonb_agg(jsonb_build_object('title', newest.title, 'slug', newest.slug)
+                       order by newest.first_published_at desc)
+      from (
+        select stories.title, stories.slug, stories.first_published_at
+        from public.stories
+        where stories.id = any (listed_ids)
+        order by stories.first_published_at desc nulls last
+        limit 12
+      ) as newest
+    ), '[]'::jsonb)
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."saved_search_head"("list_key" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."saved_search_head"("list_key" "text") IS 'Search words for a saved-search page ("/discover/poetry/sad"): its filters and names, listed count, is_listed from 1, newest 12 listed stories (SAVED-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."saved_search_parts"("list_key" "text") RETURNS TABLE("category_slug" "text", "genre_slug" "text", "mood_slug" "text")
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  parts text[] := string_to_array(trim(both '/' from coalesce(list_key, '')), '/');
+  first_part text := parts[1];
+  found_category text;
+  rest text[];
+begin
+  -- Step 1: two or three parts.
+  if cardinality(parts) not between 2 and 3 then return; end if;
+  -- Step 2: a form in front, if the first part names one.
+  select categories.slug into found_category from public.categories
+  where categories.slug = first_part;
+  rest := case when found_category is null then parts else parts[2:] end;
+  if found_category is null and cardinality(parts) = 3 then return; end if;
+  -- Step 3: the rest is a genre then a mood, a genre alone or a mood alone (after a form).
+  if cardinality(rest) = 2 then
+    if exists (select 1 from public.genres
+               where genres.slug = rest[1] and genres.minimum_rating = 'all_ages')
+       and exists (select 1 from public.moods where moods.slug = rest[2]) then
+      return query select found_category, rest[1], rest[2];
+    end if;
+  elsif exists (select 1 from public.moods where moods.slug = rest[1]) then
+    return query select found_category, null::text, rest[1];
+  elsif exists (select 1 from public.genres
+                where genres.slug = rest[1] and genres.minimum_rating = 'all_ages') then
+    return query select found_category, rest[1], null::text;
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."saved_search_parts"("list_key" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."saved_search_parts"("list_key" "text") IS 'A saved-search address ("poetry/sad") read into its form, genre and mood, or no row (SAVED-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."saved_search_paths"() RETURNS TABLE("path" "text")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with listed as (
+    -- Each listed story's form, genres for every age and moods.
+    select categories.slug as category_slug, stories.genre_slugs, stories.mood_slugs
+    from public.stories
+    join public.categories on categories.id = stories.category_id
+    where public.story_is_searchable(stories.id)
+  ),
+  story_genres as (
+    select listed.category_slug, story_genre.slug as genre_slug, listed.mood_slugs
+    from listed
+    cross join unnest(listed.genre_slugs) as story_genre (slug)
+    join public.genres on genres.slug = story_genre.slug and genres.minimum_rating = 'all_ages'
+  )
+  select distinct combined.path from (
+    -- A form and a genre.
+    select '/discover/' || story_genres.category_slug || '/' || story_genres.genre_slug
+    from story_genres
+    union all
+    -- A form and a mood.
+    select '/discover/' || listed.category_slug || '/' || story_mood.slug
+    from listed cross join unnest(listed.mood_slugs) as story_mood (slug)
+    union all
+    -- A genre and a mood, unless the genre's slug reads as a form.
+    select '/discover/' || story_genres.genre_slug || '/' || story_mood.slug
+    from story_genres cross join unnest(story_genres.mood_slugs) as story_mood (slug)
+    where not exists (select 1 from public.categories
+                      where categories.slug = story_genres.genre_slug)
+    union all
+    -- All three.
+    select '/discover/' || story_genres.category_slug || '/' || story_genres.genre_slug || '/'
+      || story_mood.slug
+    from story_genres cross join unnest(story_genres.mood_slugs) as story_mood (slug)
+  ) as combined (path);
+$$;
+
+
+ALTER FUNCTION "public"."saved_search_paths"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."saved_search_paths"() IS 'Every saved-search address with at least one listed story, for the sitemap (SAVED-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."saved_views_are_valid"("views" "jsonb") RETURNS boolean
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -60999,6 +61143,10 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
     where exists (select 1 from public.stories
                   where stories.mood_slugs @> array[moods.slug]
                     and public.story_is_searchable(stories.id))
+    union all
+    -- Step 16 (SAVED-1): each saved-search page with at least one listed story.
+    select saved.path, public.romania_today()
+    from public.saved_search_paths() as saved
   );
 $$;
 
@@ -68283,14 +68431,14 @@ CREATE OR REPLACE FUNCTION "public"."tag_page_story_minimum"() RETURNS integer
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select 5;
+  select 1;
 $$;
 
 
 ALTER FUNCTION "public"."tag_page_story_minimum"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."tag_page_story_minimum"() IS 'Fewest searchable stories before a tag page is listed for search engines (SEO-FIX-5).';
+COMMENT ON FUNCTION "public"."tag_page_story_minimum"() IS 'Fewest searchable stories before a tag or genre page is listed for search engines: 1 (SEO-FIX-5, SAVED-1).';
 
 
 
@@ -93944,6 +94092,22 @@ GRANT ALL ON FUNCTION "public"."save_reading_settings"("wanted_font" "public"."r
 
 REVOKE ALL ON FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallint, "wanted_month_goal" integer, "wanted_shows_streak" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallint, "wanted_month_goal" integer, "wanted_shows_streak" boolean) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."saved_search_head"("list_key" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."saved_search_head"("list_key" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."saved_search_head"("list_key" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."saved_search_parts"("list_key" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."saved_search_parts"("list_key" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."saved_search_parts"("list_key" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."saved_search_paths"() FROM PUBLIC;
 
 
 

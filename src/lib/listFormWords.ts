@@ -90,3 +90,56 @@ export function moodSearchName(name: string, language: string): string {
   if (name === '') return name;
   return `${name}: ${listPageWordsIn(language).moodFormShort}`;
 }
+
+/**
+ * The labels a saved-search page names (SAVED-1): its form's, genre's and mood's names in the
+ * page's language, each null when the page has no such filter, and the form its stories take.
+ */
+export interface SavedSearchLabels {
+  categoryName: string | null;
+  genreName: string | null;
+  moodName: string | null;
+  form: ListPageForm;
+}
+
+/**
+ * A saved-search page's heading as its screen shows it: the labels in their one order, joined by
+ * a middot ("Poetry · Sad", "Fiction · Romance · Sad"), so it reads the same in every language.
+ *
+ * @param labels - the page's labels
+ * @returns the heading
+ */
+export function savedSearchHeading(labels: SavedSearchLabels): string {
+  return [labels.categoryName, labels.genreName, labels.moodName]
+    .filter((label) => label !== null && label !== '')
+    .join(' · ');
+}
+
+/**
+ * A saved-search page's name for search results (SAVED-1; Robert, 17 Dec 2026: "sad poems" and
+ * "romance novels" should find the page): in English the words people type, mood first, then
+ * the genre and the form's short words ("Sad poems and verse", "Sad romance stories and
+ * novels"); in Romanian the form's words, then the labels ("Poezii și versuri: Trist"), because
+ * a Romanian adjective would have to agree with its noun.
+ *
+ * @param labels - the page's labels
+ * @param language - the page's language
+ * @returns the name for the title and share title
+ */
+export function savedSearchName(labels: SavedSearchLabels, language: string): string {
+  const formWords = listPageWordsIn(language).formWordsShort[labels.form];
+  const named = [labels.genreName, labels.moodName].filter(
+    (label): label is string => label !== null && label !== '',
+  );
+  if (language === 'ro') {
+    const capitalised = formWords.charAt(0).toUpperCase() + formWords.slice(1);
+    return named.length === 0 ? capitalised : `${capitalised}: ${named.join(', ')}`;
+  }
+  // English: "Sad" stays capitalised at the front; the genre after it reads in lower case.
+  const [firstLabel, ...otherLabels] = [labels.moodName, labels.genreName].filter(
+    (label): label is string => label !== null && label !== '',
+  );
+  if (firstLabel === undefined) return formWords.charAt(0).toUpperCase() + formWords.slice(1);
+  const rest = otherLabels.map((label) => label.toLowerCase());
+  return [firstLabel, ...rest, formWords].join(' ');
+}

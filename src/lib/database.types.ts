@@ -19947,6 +19947,21 @@ export type Database = {
         };
         Returns: undefined;
       };
+      saved_search_head: { Args: { list_key: string }; Returns: Json };
+      saved_search_parts: {
+        Args: { list_key: string };
+        Returns: {
+          category_slug: string;
+          genre_slug: string;
+          mood_slug: string;
+        }[];
+      };
+      saved_search_paths: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          path: string;
+        }[];
+      };
       saved_views_are_valid: { Args: { views: Json }; Returns: boolean };
       say_no_thanks_to_request: { Args: { sender_handle: string }; Returns: Json };
       schedule_chapter: {
