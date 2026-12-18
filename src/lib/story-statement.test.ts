@@ -55,6 +55,27 @@ describe('the story statement', () => {
     );
   });
 
+  it('says a genre that already names the form once: "a lyric poem", "a short story" (SEO-PASS-1)', () => {
+    expect(sentenceOf(factsWith({ categorySlug: 'poetry', genre: 'Lyric poetry' }))).toBe(
+      'Read for free The Weather Station, a lyric poem by Lia Writes, on Brand.',
+    );
+    expect(sentenceOf(factsWith({ genre: 'Short stories' }))).toBe(
+      'Read for free The Weather Station, a short story by Lia Writes, on Brand.',
+    );
+    expect(sentenceOf(factsWith({ categorySlug: 'plays', genre: 'Plays' }))).toBe(
+      'Read for free The Weather Station, a play by Lia Writes, on Brand.',
+    );
+    expect(sentenceOf(factsWith({ categorySlug: 'poetry', genre: 'Elegies' }))).toBe(
+      'Read for free The Weather Station, an elegy by Lia Writes, on Brand.',
+    );
+  });
+
+  it('never changes the title, even when it holds the same words', () => {
+    expect(
+      sentenceOf(factsWith({ title: 'Plays play', categorySlug: 'plays', genre: 'Plays' })),
+    ).toBe('Read for free Plays play, a play by Lia Writes, on Brand.');
+  });
+
   it('uses "an" before a vowel', () => {
     expect(sentenceOf(factsWith({ categorySlug: 'nonfiction_essays' }))).toBe(
       'Read for free The Weather Station, a non-fiction book by Lia Writes, on Brand.',
