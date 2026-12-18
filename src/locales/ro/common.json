@@ -250,7 +250,7 @@
       "animated": "Imaginea din semnătură nu se poate mișca. Alege una statică."
     },
     "coverLabel": "Încarcă o imagine",
-    "coverHint": "JPEG, PNG sau WebP, până la 5 MB, înaltă (5 pe 8) e ideal. Cititorii o văd după verificare.",
+    "coverHint": "JPEG, PNG sau WebP de cel mult 5 MB; înaltă (5 pe 8) e ideal. Cititorii o văd după verificare.",
     "coverPreview": "Coperta încărcată",
     "chapter": {
       "figureLabel": "Imagine din acest capitol",

@@ -46,7 +46,7 @@
     "own": "Imagine proprie",
     "ownUpload": "Încarcă o imagine",
     "ownChange": "Schimbă imaginea",
-    "ownHint": "JPEG, PNG sau WebP, cel mult 5 MB, pe care ai dreptul s-o folosești. E verificată întâi. Doar tu o vezi aici.",
+    "ownHint": "JPEG, PNG sau WebP de cel mult 5 MB, pe care ai dreptul s-o folosești. E verificată întâi. Doar tu o vezi aici.",
     "picturesBlurred": "Imaginile sunt estompate ca textul să rămână lizibil.",
     "ownChecking": "Verificăm imaginea. O folosești după verificare.",
     "ownWaiting": "Un moderator verifică imaginea. O folosești după aprobare.",
@@ -66,7 +66,7 @@
       "paper": "Hârtie"
     },
     "altLabel": "Text alternativ pentru imagine",
-    "altHint": "Descriere gata făcută pentru cititoarele de ecran. Lipește-o ca descriere a imaginii când postezi.",
+    "altHint": "O descriere gata făcută pentru cititoarele de ecran. Lipește-o ca descriere a imaginii când postezi.",
     "altText": "Card cu un citat din {{story}} de {{writer}}: „{{passage}}”",
     "byline": "de {{writer}}",
     "limitShort": "Un singur card cu citat pe capitol.",
@@ -85,7 +85,7 @@
   },
   "limit": {
     "title": "Un singur card cu citat pe capitol",
-    "body": "Un card cu citat pe capitol, ca un capitol să nu fie distribuit bucată cu bucată. Linkul merge în continuare.",
+    "body": "Un card cu citat pe capitol, ca nimeni să nu distribuie un capitol bucată cu bucată. Linkul merge în continuare.",
     "close": "Închide",
     "copyLink": "Copiază linkul în schimb",
     "copied": "Linkul a fost copiat."
@@ -97,7 +97,7 @@
     "title": "Card cu imagine",
     "description": "Imaginea cu titlul poveștii, autorul și un link către acest loc.",
     "altLabel": "Text alternativ pentru imagine",
-    "altHint": "Descriere gata făcută pentru cititoarele de ecran. Lipește-o ca descriere a imaginii când postezi.",
+    "altHint": "O descriere gata făcută pentru cititoarele de ecran. Lipește-o ca descriere a imaginii când postezi.",
     "altText": "O imagine din {{story}} de {{writer}}: {{alt}}",
     "linkLabel": "Link:",
     "copyLink": "Copiază linkul",

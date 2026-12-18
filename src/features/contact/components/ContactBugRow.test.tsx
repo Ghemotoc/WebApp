@@ -71,7 +71,7 @@ describe('ContactBugRow', () => {
     renderRow();
 
     const row = screen.getByRole('button', {
-      name: 'Report a bug: something not working? Tell us in a minute',
+      name: 'Report a bug: tell us what isn’t working',
     });
     fireEvent.click(row);
 

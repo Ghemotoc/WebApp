@@ -1,5 +1,5 @@
 {
-  "signedOut": "Intră în cont ca să vezi cererile tale de ajutor. Fără cont, folosește formularul Contactează-ne.",
+  "signedOut": "Intră în cont ca să vezi cererile de ajutor. Fără cont? Folosește formularul Contactează-ne.",
   "logIn": "Intră în cont",
   "contactUs": "Contactează-ne",
   "back": "Înapoi la cererile de ajutor",
@@ -23,7 +23,7 @@
   "list": {
     "documentTitle": "Cereri de ajutor",
     "title": "Cereri de ajutor",
-    "intro": "Ajutor pentru cont, scris, citit sau orice altceva. Un om răspunde la fiecare cerere.",
+    "intro": "Ajutor cu contul, scrisul, cititul sau orice altceva. Un om răspunde la fiecare cerere.",
     "write": "Cere ajutor",
     "empty": "Încă nu ai cerut ajutor.",
     "loadFailed": "Nu am putut încărca cererile tale. Încearcă din nou.",
@@ -37,7 +37,7 @@
       "solved": "Rezolvată",
       "closed": "Închisă"
     },
-    "reportText": "Ca să raportezi o poveste, un comentariu sau ceva ilegal, folosește Raportează de lângă el: ajunge direct la moderatori.",
+    "reportText": "Ca să raportezi o poveste, un comentariu sau ceva ilegal, folosește Raportează pe el: ajunge direct la moderatori.",
     "reportLink": "Raportează ceva",
     "open": "Deschide",
     "openRequest": "Deschide {{subject}}"
@@ -45,15 +45,15 @@
   "new": {
     "documentTitle": "Cere ajutor",
     "title": "Cere ajutor",
-    "intro": "Spune ce s-a întâmplat. Fără parole sau datele private ale altor oameni.",
-    "safety": "Sună la 112. Ca să raportezi ceva văzut aici, folosește Raportează de lângă el.",
+    "intro": "Spune ce s-a întâmplat. Fără parole sau date private ale altora.",
+    "safety": "Sună la 112. Ca să raportezi ceva văzut aici, folosește Raportează pe el.",
     "category": "Despre ce este vorba?",
     "subject": "Subiect",
     "body": "Mesaj",
     "bodyHint": "Până la 4.000 de caractere.",
     "send": "Trimite",
     "sending": "Se trimite…",
-    "sent": "Trimis. Cererea ta este #{{number}}. Îți răspundem aici.",
+    "sent": "Trimisă ca cererea #{{number}}. Răspundem aici.",
     "open": "Deschide o cerere",
     "cancel": "Renunță",
     "safetyHeading": "Ești în pericol chiar acum?",
@@ -67,29 +67,29 @@
     "team": "Echipa de suport",
     "replyLabel": "Răspuns",
     "send": "Trimite",
-    "closed": "Această cerere este închisă. Dacă mai ai nevoie de ajutor, cere din nou și pomenește #{{number}}.",
-    "notFound": "Nu am găsit această cerere în contul tău.",
+    "closed": "Închisă. Ai nevoie de ajutor? Întreabă din nou și menționează #{{number}}.",
+    "notFound": "Nu am găsit cererea în cont.",
     "loadFailed": "Nu am putut încărca această cerere. Încearcă din nou.",
-    "mergedInto": "Această cerere continuă ca #{{number}}: am unit-o cu alta despre același lucru.",
-    "reopenNote": "Dacă răspunzi la o cerere rezolvată, se deschide din nou.",
-    "replyHint": "Doar text. Aici nu se pot trimite fișiere."
+    "mergedInto": "Continuă ca #{{number}}: unită cu alta pe același subiect.",
+    "reopenNote": "Un răspuns la o cerere rezolvată o redeschide.",
+    "replyHint": "Doar text; fără fișiere."
   },
   "failures": {
     "refused": "Completează toate câmpurile.",
-    "too_many": "Ai trimis multe cereri în ultima oră. Încearcă din nou peste {{minutes}} minute.",
-    "not_found": "Nu am găsit această cerere în contul tău.",
+    "too_many": "Prea multe cereri în ultima oră. Încearcă din nou peste {{minutes}} minute.",
+    "not_found": "Nu am găsit cererea în cont.",
     "not_allowed": "Nu poți face asta.",
     "unreachable": "Nu am putut trimite. Încearcă din nou."
   },
   "settings": {
     "heading": "Cereri de ajutor",
-    "intro": "Cere ajutor echipei de suport și citește răspunsurile într-un singur loc.",
+    "intro": "Cere ajutor de la suport și citește răspunsurile într-un singur loc.",
     "open": "Vezi cererile de ajutor"
   },
   "staff": {
     "documentTitle": "Tichete de suport",
     "heading": "Tichete de suport",
-    "intro": "Fiecare cerere venită pe email, prin Contactează-ne sau din aplicație, ca un tichet numerotat. Răspunsurile pleacă de la echipa de suport; notele interne rămân la echipă.",
+    "intro": "Fiecare cerere din email, Contact și aplicație, ca un tichet numerotat. Răspunsurile pleacă de la suport; notele interne rămân la echipă.",
     "filtersLabel": "Restrânge lista",
     "status": "Stare",
     "openStatuses": "Încă nerezolvate",
@@ -101,9 +101,9 @@
     "listLabel": "Tichete",
     "empty": "Niciun tichet nu se potrivește acestor filtre.",
     "loading": "Se încarcă tichetele…",
-    "loadFailed": "Nu am putut încărca tichetele. Încearcă din nou peste puțin timp.",
+    "loadFailed": "Nu am putut încărca tichetele. Încearcă din nou.",
     "notAllowed": "Doar echipa de suport poate citi tichetele de suport.",
-    "notFound": "Nu există niciun tichet cu acest număr.",
+    "notFound": "Niciun tichet cu acest număr.",
     "rowMeta": "#{{number}} · {{who}} · {{channel}} · {{count}} mesaje · {{date}}",
     "fromHandle": "de la @{{handle}}",
     "fromEmail": "doar email",
@@ -129,9 +129,9 @@
       "priority": "Prioritate",
       "category": "Categorie",
       "assignee": "Atribuit lui",
-      "assigneeHint": "Numele de utilizator al cuiva din echipa de suport, sau gol pentru nimeni.",
+      "assigneeHint": "Numele de utilizator al cuiva din suport sau gol pentru nimeni.",
       "tags": "Etichete",
-      "tagsHint": "Cuvinte cu litere mici, despărțite prin virgulă: de exemplu ciorne, autentificare.",
+      "tagsHint": "Cuvinte cu litere mici, separate prin virgulă: de exemplu ciorne, login.",
       "save": "Salvează schimbările",
       "saved": "Salvat.",
       "failed": "Nu am putut salva. Verifică numele de utilizator și etichetele, apoi încearcă din nou."
@@ -144,8 +144,8 @@
       "ageGroup": "Grupa de vârstă",
       "email": "Email",
       "showEmail": "Arată emailul",
-      "emailHint": "Afișarea adresei se scrie în jurnalul de audit.",
-      "emailFailed": "Nu am putut arăta emailul. Încearcă din nou peste puțin timp.",
+      "emailHint": "Afișarea adresei se trece în jurnalul de audit.",
+      "emailFailed": "Nu am putut afișa emailul. Încearcă din nou.",
       "ageGroups": {
         "under_13": "Sub 13",
         "13_to_15": "13–15",
@@ -156,7 +156,7 @@
     },
     "under16": {
       "title": "Această persoană are sub 16 ani",
-      "body": "Răspunde doar în acest tichet, niciodată prin mesaj privat. Folosește cuvinte simple și blânde și nu cere mai multe date personale decât îți trebuie. Dacă persoana ar putea fi în pericol, anunță imediat echipa de protecție."
+      "body": "Răspunde doar în acest tichet, niciodată prin mesaj privat. Folosește cuvinte simple și blânde; cere doar detaliile necesare. Dacă ar putea fi în pericol, anunță imediat echipa de protecție."
     },
     "messages": {
       "label": "Mesaje",
@@ -172,8 +172,8 @@
       "label": "Răspunde persoanei sau adaugă o notă",
       "send": "Trimite răspunsul",
       "addNote": "Adaugă o notă internă",
-      "closed": "Acest tichet este închis: poți adăuga note, nu răspunsuri.",
-      "spam": "Acest tichet e marcat ca spam: poți adăuga note, nu răspunsuri."
+      "closed": "Tichet închis: doar note, fără răspunsuri.",
+      "spam": "Marcat ca spam: doar note, fără răspunsuri."
     },
     "history": {
       "heading": "Istoric",
@@ -213,7 +213,7 @@
     "canned": {
       "documentTitle": "Răspunsuri pregătite",
       "heading": "Răspunsuri pregătite",
-      "intro": "Răspunsuri gata scrise, de pus într-un tichet și de modificat înainte de trimitere. {{name}} devine numele persoanei, iar {{number}} numărul tichetului, în limba tichetului.",
+      "intro": "Răspunsuri gata de inserat și editat înainte de trimitere. {{name}} devine numele persoanei, iar {{number}} numărul tichetului, în limba tichetului.",
       "listLabel": "Răspunsuri pregătite",
       "empty": "Nu există încă răspunsuri pregătite.",
       "add": "Adaugă un răspuns pregătit",
@@ -233,23 +233,23 @@
       "pickerLabel": "Răspuns pregătit",
       "pickerNone": "Alege unul",
       "insert": "Inserează",
-      "inserted": "„{{title}}” e în casetă: verifică-l și modifică-l înainte de trimitere.",
+      "inserted": "„{{title}}” e în casetă. Verifică și editează înainte de trimitere.",
       "manageLink": "Gestionează răspunsurile pregătite"
     },
-    "isSpam": "Marcat ca spam: apare doar în vizualizarea Spam, nu se trimite niciun email, iar emailurile următoare de la acest expeditor ajung tot aici.",
-    "mergedInto": "Unit cu #{{number}}: mesajele sunt acum acolo.",
+    "isSpam": "Spam: apare doar în vederea Spam, nu se trimite niciun email, iar emailurile următoare de la acest expeditor ajung tot aici.",
+    "mergedInto": "Unit cu #{{number}}; mesajele sunt acolo acum.",
     "actions": {
       "heading": "Acțiuni",
       "mergeLabel": "Unește cu tichetul numărul",
-      "mergeHint": "Toate mesajele din #{{number}} se mută în acel tichet, de la aceeași persoană; persoana primește un email cu noul număr.",
+      "mergeHint": "Toate mesajele din #{{number}} se mută în acel tichet al aceleiași persoane, care primește un email cu noul număr.",
       "merge": "Unește",
       "markSpam": "Marchează ca spam",
       "notSpam": "Nu e spam",
       "failures": {
-        "refused": "Nu a mers: se pot uni doar tichete deschise de la aceeași persoană.",
+        "refused": "Doar tichetele deschise ale aceleiași persoane se pot uni.",
         "not_found": "Nu există niciun tichet cu acest număr.",
         "not_allowed": "Doar echipa de asistență poate face asta.",
-        "too_many": "Prea multe modificări deodată. Încearcă din nou peste puțin timp.",
+        "too_many": "Prea multe schimbări deodată. Încearcă din nou curând.",
         "unreachable": "Nu am putut ajunge la server. Încearcă din nou."
       }
     },
@@ -260,12 +260,12 @@
       "requestLine": "Cererea privind datele {{reference}} ({{type}}), termen {{due}}",
       "convertHeading": "Transformă în raport",
       "address": "Adresa a ceea ce se raportează (opțional)",
-      "addressHint": "O poveste, un capitol sau un profil de pe site. Lasă gol pentru o îngrijorare fără adresă, cum ar fi siguranța unui copil.",
+      "addressHint": "O poveste, un capitol sau un profil de pe site. Lasă gol pentru o îngrijorare fără adresă, cum e siguranța unui copil.",
       "reason": "Motiv",
       "explanation": "Ce spune tichetul că e în neregulă",
       "convert": "Transformă în raport",
-      "convertedToCase": "Trimis ca {{reference}}: e în coada de moderare.",
-      "convertedUnmatched": "Trimis ca {{reference}}: echipa de moderare îl verifică manual, pentru că adresa nu duce la nimic de pe site.",
+      "convertedToCase": "Trimis ca {{reference}}; e în coada de moderare.",
+      "convertedUnmatched": "Trimis ca {{reference}}. Moderatorii îl verifică manual: adresa nu duce la nimic găzduit de noi.",
       "reasons": {
         "threat_to_minor": "Un copil poate fi în pericol",
         "child_sexual_content": "Material cu abuz sexual asupra copiilor",
@@ -278,10 +278,10 @@
         "other": "Altceva dăunător"
       },
       "convertFailures": {
-        "refused": "Nu a mers: scrie ce spune tichetul că e în neregulă. Un tichet spam nu poate deveni raport.",
+        "refused": "Scrie ce spune tichetul că e greșit. Tichetele spam nu devin raportări.",
         "not_found": "Tichetul nu mai există.",
         "not_allowed": "Doar echipa de asistență poate face asta.",
-        "too_many": "Prea multe modificări deodată. Încearcă din nou peste puțin timp.",
+        "too_many": "Prea multe schimbări deodată. Încearcă din nou curând.",
         "unreachable": "Nu am putut ajunge la server. Încearcă din nou."
       },
       "requestHeading": "Deschide o cerere privind datele",
@@ -294,12 +294,12 @@
         "delete": "Ștergere",
         "other": "Altceva"
       },
-      "noAccount": "Această persoană nu are cont, deci cererea nu se poate deschide aici: răspunde-i prin email.",
+      "noAccount": "Fără cont, deci nu se poate deschide o cerere de date aici: răspunde prin email.",
       "requestFailures": {
-        "refused": "Nu a mers: această persoană nu are cont, deci răspunde-i prin email.",
+        "refused": "Fără cont: răspunde prin email.",
         "not_found": "Tichetul nu mai există.",
         "not_allowed": "Doar proprietarul, administratorii și echipa de asistență se ocupă de cererile privind datele.",
-        "too_many": "Prea multe modificări deodată. Încearcă din nou peste puțin timp.",
+        "too_many": "Prea multe schimbări deodată. Încearcă din nou curând.",
         "unreachable": "Nu am putut ajunge la server. Încearcă din nou."
       }
     }

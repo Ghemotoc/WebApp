@@ -26,7 +26,7 @@
     "startDraft": "Start a draft",
     "startDraftNote": "Opens a new private draft with the exercise at the top.",
     "joinToTry": "Join to try it",
-    "joinToTryNote": "Joining is free. The exercise waits in a new draft.",
+    "joinToTryNote": "Free to join. The exercise waits in a new draft.",
     "next": "Next",
     "report": "Something wrong in this guide?",
     "joinHeading": "Write the next chapter here",
@@ -48,8 +48,8 @@
     "added": "added {{date}}",
     "sideLabel": "Learning path",
     "orderLine_one": "{{count}} guide.",
-    "orderLine_few": "{{count}} guides, in the order the team suggests reading them.",
-    "orderLine_other": "{{count}} guides, in the order the team suggests reading them.",
+    "orderLine_few": "{{count}} guides, in the suggested reading order.",
+    "orderLine_other": "{{count}} guides, in the suggested reading order.",
     "inThisGuide": "In this guide",
     "asideLabel": "About this guide"
   }

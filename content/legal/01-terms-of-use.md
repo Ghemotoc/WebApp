@@ -1,6 +1,6 @@
 # Terms of use
 
-**Version 1.4, 15 December 2026. A lawyer reviews it before launch.**
+**Version 1.5, 18 December 2026. A lawyer reviews it before launch.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -323,12 +323,20 @@ What stays after the end. Sections 4 (for forum posts that stay up), 7, 9, 16 an
 
 - We work to keep ghemotoc safe and running, but it may sometimes break.
 - We’re responsible for harm we cause, as the law says. Your consumer rights stay.
+- Some classics are historical documents we don’t endorse. You open them by choice and answer for what you do with them.
 
 **Full text**
 
 We work to keep ghemotoc safe, private and running and to follow these terms. We can’t promise it will always be available or free of mistakes, and we may change or remove features; if we remove one you rely on, we tell you in good time. You keep the legal guarantee the law gives consumers for digital services: if ghemotoc doesn’t work as these terms describe, we fix it, and you have the remedies the law provides.
 
 We’re responsible for foreseeable harm we cause by breaking these terms or the law. Nothing in these terms limits our responsibility for death or personal injury, for harm caused on purpose or through gross negligence, or any right you have as a consumer that the law doesn’t let us limit. We aren’t responsible for what other people post, but we act on reports as these terms explain.
+
+Historical documents in the library. Some classics in the library are historical documents that express views we reject, such as extremist political writing from the far right or far left. We host them only so people can study and understand history. Hosting them doesn’t mean we agree with or recommend them.
+
+- Adult rating: these works are rated Adult.
+- Confirmation required: you must confirm a notice before reading them.
+- Legal limits: they are hidden in countries where the law bans them.
+- Your responsibility: reading them is your choice, and you’re responsible for what you do with what you read. As far as the law allows, we aren’t responsible for any reader’s views, choices or actions. This doesn’t limit any responsibility in the paragraph above that the law doesn’t let us limit.
 
 ## 17. Complaints, the law and courts
 
@@ -348,6 +356,7 @@ If a court finds part of these terms invalid, the rest still applies. If we don�
 ## Drafting notes for the lawyer
 
 - Version 1.0 (10 December 2026) rewrites the whole text. Robert asked on 9 December 2026 for best-in-class terms built on 22 platforms' terms (20 were read; Reddit and one Instagram page could not be opened). It is an important change (section 14): build it with --material, 30 days' notice and acceptance before posting again.
+- Version 1.5 (18 December 2026), section 16 "Historical documents in the library": Robert asked on 18 Dec 2026 (07:07 UTC) for a waiver of our accountability for what results from reading extremist classics, which load 18+ behind the B25 gate with a context note and country hiding (decision 07:01 to 07:03 UTC). The clause goes as far as the law allows. Limits for the lawyer: a reader's acceptance can't remove criminal or regulatory liability for distributing banned material (Romania OUG 31/2002 art. 4 and 5, with the art. 6 exception for art, science, research, education and historical debate; Germany StGB § 86, § 86a and § 130; Austria Verbotsgesetz § 3d and § 3g); exclusion clauses in consumer terms are judged under Directive 93/13/EEC (annex point 1(a) and (b)), Swedish Avtalslagen 36 § and Lag (1994:1512) om avtalsvillkor i konsumentförhållanden, and Romanian Law 193/2000; DSA art. 6 hosting protection doesn't cover content we choose to publish ourselves, so the classics are our own editorial publication. The clause is a statement of position and of the reader's own responsibility, not a guarantee against claims. Proposed as not an important change (section 14): it adds no duty for members and limits no right they had. Lawyer question: Platform rules table.
 - Version 1.4 (15 December 2026): section 4 "AI and scraping" says which parts are open to AI tools (Robert, 15 Dec 2026, 06:50 UTC: "the content of their stories will not be given to AI, but the front pages yes - we should make that clear"; "adult profiles should be open"). Story text (chapters) stays closed to every known AI crawler and is never used for training; story front pages and adult profiles are open to search engines and AI tools; public-domain classics are open to every crawler (GEO-1, PR 888). The reservation against text and data mining (DSM Directive art. 4(3)) now names members' writing, not the classics. Not an important change: nothing members rely on for their story text changes. Lawyer question: Copyright table.
 - Section 2 (Who can join): full date of birth for everyone, self-declared, account closed if false (Robert, 9 Dec 2026). It replaces year of birth plus month (Q16) and changes CLAUDE.md rule 5 in the same release. Under-18s join on date of birth alone outside the UK, Australia and Brazil, with the parent or guardian step below the country's consent age (Robert, 10 Dec 2026, 10:20 UTC). The UK, Australia and Brazil stay closed until Didit is live (same decision): the "Joining from the UK, Australia or Brazil" lines are visible now and are deleted in the version that switches the age check on, when the age_check group in after-the-invited-test.json is removed. No public text names a fixed joining age; it points to "Ages by country" (Robert, 10 Dec 2026, 10:41 UTC).
 - Section 2: GDPR art. 5(1)(c) proportionality of a full date (lawyer question); GDPR art. 8 for the consent ages; DSA art. 28 and Commission guidelines C/2025/5519 on age assurance; UK Online Safety Act, Australia's social media minimum age law and Brazil's Law 15.211/2025 for the three Didit countries (lawyer questions).

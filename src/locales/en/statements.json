@@ -2,10 +2,10 @@
   "page": {
     "documentTitle": "Reports and decisions",
     "title": "Reports and decisions",
-    "intro": "What happened to the reports you sent, and any decisions our team made about your posts. A person reads every report.",
-    "signedOut": "Log in to see your reports and decisions.",
+    "intro": "What happened to reports you sent, and our team’s decisions about your posts. A person reads every report.",
+    "signedOut": "Log in to see reports and decisions.",
     "logIn": "Log in",
-    "loadFailed": "Couldn’t load your reports and decisions. Try again.",
+    "loadFailed": "Couldn’t load reports and decisions. Try again.",
     "contactHeading": "Need to talk to us?",
     "contactBody": "Write to the moderation team about a report or a decision.",
     "contactLink": "Contact the moderators",
@@ -17,7 +17,7 @@
   },
   "decisions": {
     "heading": "Decisions about posts",
-    "empty": "Our team hasn’t made any decisions about your posts.",
+    "empty": "No decisions about your posts.",
     "titles": {
       "hide": "We hid something you posted",
       "remove": "We removed something you posted",
@@ -37,24 +37,24 @@
     "about": "About",
     "whatWeDid": "What we did",
     "did": {
-      "hide": "We hid it from everyone but you. You can still see it. Your account isn’t affected.",
-      "remove": "We removed it. A note shows where it was. Your account isn’t affected.",
+      "hide": "We hid it from everyone but you. The account isn’t affected.",
+      "remove": "We removed it; a note shows where it was. The account isn’t affected.",
       "restrict": "We limited who can see it.",
-      "warn": "This is a warning on your account. Nothing you posted changed, and you can keep posting.",
-      "suspend": "Your account is read-only until {{date}}. You can still read, but you can’t post, comment or send messages until then.",
+      "warn": "A warning on the account. Nothing posted changed; keep posting.",
+      "suspend": "Read-only until {{date}}: reading works, but no posts, comments or messages until then.",
       "suspendNoDate": "The account is read-only for now. Reading still works.",
-      "ban": "Your account is closed for good, and the email address can’t be used to join again.",
+      "ban": "The account is closed for good; its email can’t join again.",
       "public_note": "We added a note to the story saying it copies a published work.",
-      "reporting_pause": "You can’t send reports until {{date}}. Everything else works as before.",
-      "reporting_pauseNoDate": "You can’t send reports for now. Everything else works as before.",
-      "rating_raised": "We raised the story’s rating, so younger readers no longer see it. The words are unchanged.",
-      "ai_label_added": "We added the label \"AI-written, not disclosed\" to the story. The words are unchanged.",
-      "title_hidden": "Readers see “Title hidden by the moderation team” instead of the title until you change it. Your story is still there to read, and the words are unchanged.",
-      "cover_hidden": "Readers see the automatic cover instead of yours until you pick another one. Your story is still there to read, and the words are unchanged.",
-      "contest_disqualified": "Your story is no longer in the contest. The story itself is unchanged and readers can still open it."
+      "reporting_pause": "No reports until {{date}}. Everything else works.",
+      "reporting_pauseNoDate": "No reports for now. Everything else works.",
+      "rating_raised": "We raised the rating, so younger readers no longer see it. Words unchanged.",
+      "ai_label_added": "We added the label \"AI-written, not disclosed\". Words unchanged.",
+      "title_hidden": "Readers see “Title hidden by the moderation team” until you change the title. The story stays readable, words unchanged.",
+      "cover_hidden": "Readers see the automatic cover until you pick another. The story stays readable, words unchanged.",
+      "contest_disqualified": "The story left the contest. It’s unchanged and still readable."
     },
     "why": "Why",
-    "noFacts": "The moderator didn’t add more details. Write to us if you’d like to know more.",
+    "noFacts": "No more details from the moderator. Write to us to learn more.",
     "rule": "The rule",
     "ruleTerms": "Community guidelines: {{rule}}",
     "ruleLaw": "The law: {{rule}}",
@@ -79,8 +79,8 @@
       "contest_rules": "the contest’s rules"
     },
     "howFound": "How we found it",
-    "foundByPerson": "Someone reported it, or our team saw it. A moderator read it and decided. No automated tools made this decision.",
-    "foundAutomatically": "Our automatic picture check flagged it. A moderator looked at it and decided. No automated tools made this decision."
+    "foundByPerson": "Someone reported it or our team saw it. A moderator read it and decided; no automated tools made this decision.",
+    "foundAutomatically": "Our automatic picture check flagged it. A moderator looked and decided; no automated tools made this decision."
   },
   "reports": {
     "heading": "Reports you sent",
@@ -92,10 +92,10 @@
       "no_action": "Decided: no action"
     },
     "explain": {
-      "waiting": "We got your report. Nothing changes until we’ve checked it.",
+      "waiting": "Report received. Nothing changes until we check it.",
       "removed": "It broke our rules or the law, so we removed it.",
       "acted": "We took action on it.",
-      "no_action": "We checked it and it doesn’t break our rules or the law, so we left it up."
+      "no_action": "Checked: it breaks no rules or law, so it stays up."
     },
     "unknownItem": "Something you reported",
     "reasons": {
@@ -117,15 +117,15 @@
     "decided": "Decided {{date}}"
   },
   "appeals": {
-    "until": "You can appeal this decision until {{date}} (six months). Appealing is free.",
-    "how": "Tell us why the decision is wrong. A different moderator looks at it where possible; in our small team that isn’t always possible, and then the owner of the service checks the decision too. We write to you with the outcome.",
+    "until": "Appeal until {{date}} (six months). Appeals are free.",
+    "how": "Tell us why the decision is wrong. A different moderator reviews it where possible; when our small team can’t, the service owner checks it too. We write with the outcome.",
     "open_form": "Appeal this decision",
     "label": "Why is this decision wrong?",
-    "hint": "Say what we got wrong. You can add anything that helps, such as context we didn’t have.",
+    "hint": "Say what we got wrong, plus anything that helps, like context we lacked.",
     "send": "Send the appeal",
     "sending": "Sending…",
     "cancel": "Cancel",
-    "open": "Your appeal {{reference}} was sent on {{date}}. A moderator is looking at it; we’ll write to you with the outcome.",
+    "open": "Appeal {{reference}} sent on {{date}}. A moderator is reviewing it; we’ll write with the outcome.",
     "outcomes": {
       "upheld": "We looked again ({{reference}}): the decision stands.",
       "overturned": "We looked again ({{reference}}) and changed the decision."
@@ -133,9 +133,9 @@
     "ended": "The time to appeal this ended on {{date}}.",
     "askModerators": "Ask the moderators a question",
     "failures": {
-      "refused": "This decision can’t be appealed right now: an appeal is already open, or the six months have ended.",
-      "too_many": "You’ve sent a lot of appeals in the last hour. Try again in {{minutes}} minutes.",
-      "not_found": "Couldn’t find this decision on your account.",
+      "refused": "Can’t appeal now: an appeal is already open, or six months have passed.",
+      "too_many": "Too many appeals this hour. Try again in {{minutes}} minutes.",
+      "not_found": "Couldn’t find this decision on the account.",
       "unreachable": "Couldn’t send your appeal. Try again."
     },
     "missing": "Say why the decision is wrong first."

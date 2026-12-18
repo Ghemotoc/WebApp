@@ -87,9 +87,7 @@ test.describe('Interface text and email templates (S1-E11-18, S1-E11-19)', () =>
       .fill('Thanks for joining. Press the button.');
     await english.getByRole('button', { name: 'Save draft' }).click();
     await expect(
-      english
-        .getByText('Keep the same placeholders (the chips in the preview) as the default text.')
-        .first(),
+      english.getByText('Keep the default text’s placeholders (the chips in the preview).').first(),
     ).toBeVisible();
   });
 

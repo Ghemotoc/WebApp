@@ -24,7 +24,8 @@ import { signInPersona, useSessionInBrowser } from './support/personas';
 test('a signed-out visitor opens the terms from the footer, in Romanian, with no draft label', async ({
   page,
 }) => {
-  await page.goto('/');
+  // LANG-1: the plain address is English, so the Romanian journey starts at /ro.
+  await page.goto('/ro');
   // NEWLOOK-2: the footer's Legal column starts with Terms, which opens the Legal centre.
   await page.getByRole('contentinfo').getByRole('link', { name: 'Termeni', exact: true }).click();
 
@@ -113,7 +114,7 @@ test.describe('after a new important version of the terms', () => {
     await useSessionInBrowser(context, session);
     const page = await context.newPage();
 
-    // Open a signed-in page that stays put: "/" forwards to /ro/ro, and a click made during
+    // Open a signed-in page that stays put: "/" forwards to /ro, and a click made during
     // that forward is lost (it made this test flaky in CI, 24 Nov 2026).
     await page.goto('/hub');
     const notice = page.getByRole('region', { name: 'Am actualizat Termenii' });

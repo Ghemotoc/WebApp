@@ -1,7 +1,7 @@
 {
   "documentTitle": "Guides · Staff",
   "heading": "Writing guides",
-  "intro": "Write guides, ask someone else on the team to review them, and publish them. Content editors write and review; the owner and admins publish.",
+  "intro": "Write guides, get a teammate to review them, then publish. Content editors write and review; the owner and admins publish.",
   "auditLink": "See every guide change in the audit log",
   "notAllowed": "Only content editors, admins and the owner work on guides.",
   "loading": "Loading guides…",
@@ -117,7 +117,7 @@
   },
   "takeDown": "Take down",
   "takeDownLabel": "Take down {{title}}",
-  "publishHint": "Only the owner and admins publish. A content editor asks for a review instead.",
+  "publishHint": "Only the owner and admins publish. Content editors ask for a review.",
   "areaIcons": {
     "auto": "Chosen for the area",
     "spark": "Spark",

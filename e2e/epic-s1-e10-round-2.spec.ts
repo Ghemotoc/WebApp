@@ -86,7 +86,9 @@ test.describe('epic S1-E10, round two', () => {
     await modPage.getByLabel('Search cases').fill(caseReference);
     await modPage.getByRole('link', { name: new RegExp(caseReference) }).click();
     await modPage.getByRole('button', { name: 'Claim this case' }).click();
-    await expect(modPage.getByText('You have claimed this case.', { exact: false })).toBeVisible();
+    await expect(
+      modPage.getByText('Claimed. Others see it’s yours', { exact: false }),
+    ).toBeVisible();
 
     // Step 3: the moderator hides the story, with the words the writer will read.
     const form = modPage.getByRole('form', { name: 'Decision' });
@@ -110,7 +112,7 @@ test.describe('epic S1-E10, round two', () => {
       .getByLabel('Why is this decision wrong?')
       .fill('It is a story about a weather station.');
     await decision.getByRole('button', { name: 'Send the appeal' }).click();
-    await expect(decision.getByText(/A moderator is looking at it/)).toBeVisible();
+    await expect(decision.getByText(/A moderator is reviewing it/)).toBeVisible();
 
     // Step 5: an admin changes the decision; the story is visible again.
     const appealId = runSql(

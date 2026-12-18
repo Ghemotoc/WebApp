@@ -1,0 +1,147 @@
+/**
+ * Runs the shared rule cases in contracts/rule-cases/ against the website's own rules (APPS-2d).
+ * The Kotlin ports in apps/kotlin/shared/core (package tech.ghemotoc.core.rules) run the same
+ * cases in RuleCasesTest.kt, so a phone and the website agree on age rules, dates of birth,
+ * chapter blocks and cover titles. A case that fails here means the website's rule changed:
+ * change the case file, run npm run apps:rules and port the change to Kotlin.
+ */
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { ageRuleOutcome, joiningAge, ruleFor, type AgeRule } from '../../src/lib/age-rules';
+import {
+  ageOnDay,
+  birthDateOutcome,
+  isoDay,
+  readBirthDate,
+  type CalendarDay,
+} from '../../src/lib/birthDate';
+import { blockNumberAt, chapterBlocks, parseSpot, spotFor } from '../../src/lib/chapter-blocks';
+import {
+  coverTitleFit,
+  coverWriterFit,
+  type CoverTitleFontKey,
+  type CoverTitleLook,
+} from '../../src/lib/cover-title';
+
+/** Reads one case file. */
+function cases<Shape>(name: string): Shape {
+  return JSON.parse(readFileSync(`contracts/rule-cases/${name}.json`, 'utf8')) as Shape;
+}
+
+/** Reads "2012-03-14" as a calendar day. */
+function day(iso: string): CalendarDay {
+  const [year, month, dayOfMonth] = iso.split('-').map(Number);
+  return { year: year ?? 0, month: month ?? 0, day: dayOfMonth ?? 0 };
+}
+
+type RuleRow = Pick<
+  AgeRule,
+  'id' | 'countryCode' | 'regionCode' | 'minimumAge' | 'parentalConsentBelow' | 'signupBlockedBelow'
+>;
+type AgeCases = {
+  rules: RuleRow[];
+  ruleFor: { country: string | null; region: string; expected: string | null }[];
+  outcome: { country: string; age: number | null; expected: string }[];
+  joiningAge: { country: string; expected: number }[];
+};
+
+describe('the shared age rule cases', () => {
+  const file = cases<AgeCases>('age-rules');
+  // The fields the rules don't read are filled in plainly.
+  const rules: AgeRule[] = file.rules.map((row) => ({
+    ...row,
+    name: row.countryCode,
+    regionName: row.regionCode,
+    legalBasis: '',
+    source: '',
+    dateChecked: '2026-11-06',
+    confidence: 'high',
+    status: 'to_verify',
+    notes: '',
+  }));
+
+  it.each(file.ruleFor)('picks the rule for $country $region', (testCase) => {
+    expect(ruleFor(rules, testCase.country, testCase.region)?.id ?? null).toBe(testCase.expected);
+  });
+
+  it.each(file.outcome)('says $expected at $age in $country', (testCase) => {
+    expect(ageRuleOutcome(ruleFor(rules, testCase.country), testCase.age)).toBe(testCase.expected);
+  });
+
+  it.each(file.joiningAge)('gives $expected as the joining age in $country', (testCase) => {
+    const rule = ruleFor(rules, testCase.country);
+    expect(rule === undefined ? null : joiningAge(rule)).toBe(testCase.expected);
+  });
+});
+
+type BirthCases = {
+  read: { day: string; month: string; year: string; today: string; expected: string | null }[];
+  age: { birth: string; today: string; expected: number }[];
+  outcome: { birth: string | null; adultsOnly: boolean; today: string; expected: string }[];
+};
+
+describe('the shared date of birth cases', () => {
+  const file = cases<BirthCases>('birth-date');
+
+  it.each(file.read)('reads "$day" "$month" "$year" as $expected', (testCase) => {
+    const read = readBirthDate(testCase.day, testCase.month, testCase.year, day(testCase.today));
+    expect(read === null ? null : isoDay(read)).toBe(testCase.expected);
+  });
+
+  it.each(file.age)('counts $expected years from $birth to $today', (testCase) => {
+    expect(ageOnDay(day(testCase.birth), day(testCase.today))).toBe(testCase.expected);
+  });
+
+  it.each(file.outcome)('says $expected for $birth', (testCase) => {
+    const birth = testCase.birth === null ? null : day(testCase.birth);
+    expect(birthDateOutcome(birth, testCase.adultsOnly, day(testCase.today))).toBe(
+      testCase.expected,
+    );
+  });
+});
+
+type BlockCases = {
+  blocks: { markdown: string; expected: { number: number; start: number; text: string }[] }[];
+  blockAt: { markdown: string; offset: number; expected: number }[];
+  parseSpot: { spot: string | null; expected: { first: number; last: number } | null }[];
+  spotFor: { first: number; last: number; expected: string }[];
+};
+
+describe('the shared chapter block cases', () => {
+  const file = cases<BlockCases>('chapter-blocks');
+
+  it.each(file.blocks)('cuts $markdown into its blocks', (testCase) => {
+    expect(chapterBlocks(testCase.markdown)).toEqual(testCase.expected);
+  });
+
+  it.each(file.blockAt)('finds block $expected at $offset', (testCase) => {
+    expect(blockNumberAt(chapterBlocks(testCase.markdown), testCase.offset)).toBe(
+      testCase.expected,
+    );
+  });
+
+  it.each(file.parseSpot)('reads the spot $spot', (testCase) => {
+    expect(parseSpot(testCase.spot ?? undefined)).toEqual(testCase.expected);
+  });
+
+  it.each(file.spotFor)('writes $expected', (testCase) => {
+    expect(spotFor({ first: testCase.first, last: testCase.last })).toBe(testCase.expected);
+  });
+});
+
+type CoverCases = {
+  titleFit: { title: string; look: CoverTitleLook; font: CoverTitleFontKey; expected: number }[];
+  writerFit: { name: string; look: CoverTitleLook; expected: number }[];
+};
+
+describe('the shared cover title cases', () => {
+  const file = cases<CoverCases>('cover-title');
+
+  it.each(file.titleFit)('fits "$title" on a $look cover in $font at $expected', (testCase) => {
+    expect(coverTitleFit(testCase.title, testCase.look, testCase.font)).toBe(testCase.expected);
+  });
+
+  it.each(file.writerFit)('fits "$name" on a $look cover at $expected', (testCase) => {
+    expect(coverWriterFit(testCase.name, testCase.look)).toBe(testCase.expected);
+  });
+});

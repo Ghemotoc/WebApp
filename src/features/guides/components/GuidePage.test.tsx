@@ -102,24 +102,23 @@ vi.mock('@/features/website/hooks/useWebsiteContent', () => ({
 
 /** Opens a guide's address. */
 function openGuide(path: string) {
-  const router = createMemoryRouter(
-    [{ path: '/:country/:language/guides/*', element: <GuidesRoutes /> }],
-    { initialEntries: [path] },
-  );
+  const router = createMemoryRouter([{ path: '/guides/*', element: <GuidesRoutes /> }], {
+    initialEntries: [path],
+  });
   renderWithProviders(<RouterProvider router={router} />, 'en');
 }
 
 describe('GuidePage', () => {
   it('shows a visitor the guide, its byline, steps, Try it, Next and the sign-up band', async () => {
     vi.mocked(useSession).mockReturnValue({ userId: null, isKnown: true });
-    openGuide('/ro/en/guides/start/how-to-start-a-story');
+    openGuide('/guides/start/how-to-start-a-story');
     expect(
       await screen.findByRole('heading', { level: 1, name: 'How to start a story' }),
     ).toBeTruthy();
     expect(screen.getByText('Start late, give readers one person to follow.')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Robert' })).toHaveAttribute(
       'href',
-      '/ro/en/guides/authors/robert',
+      '/guides/authors/robert',
     );
     expect(
       screen.getByRole('heading', { level: 2, name: 'Start when something changes.' }),
@@ -132,7 +131,7 @@ describe('GuidePage', () => {
     );
     expect(screen.getByRole('link', { name: /^Finding a story idea/ })).toHaveAttribute(
       'href',
-      '/ro/en/guides/start/finding-an-idea',
+      '/guides/start/finding-an-idea',
     );
     expect(screen.getByRole('heading', { name: 'Write the next chapter here' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Join free' })).toHaveAttribute('href', '/sign-up');
@@ -140,7 +139,7 @@ describe('GuidePage', () => {
 
   it('gives a member "Start a draft" and no sign-up band', async () => {
     vi.mocked(useSession).mockReturnValue({ userId: 'member-1', isKnown: true });
-    openGuide('/ro/en/guides/start/how-to-start-a-story');
+    openGuide('/guides/start/how-to-start-a-story');
     expect(await screen.findByRole('link', { name: 'Start a draft' })).toHaveAttribute(
       'href',
       '/write/new?guide=how-to-start-a-story',
@@ -150,7 +149,7 @@ describe('GuidePage', () => {
 
   it('says a guide asked for under another area isn’t here', async () => {
     vi.mocked(useSession).mockReturnValue({ userId: null, isKnown: true });
-    openGuide('/ro/en/guides/characters/how-to-start-a-story');
+    openGuide('/guides/characters/how-to-start-a-story');
     expect(await screen.findByRole('heading', { name: 'This guide isn’t here' })).toBeTruthy();
   });
 });

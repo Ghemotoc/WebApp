@@ -52,14 +52,14 @@ describe('LandingWriteSketch', () => {
     expect(storyFrame(storyField)).toHaveAttribute('data-layout', 'poem');
     expect(storyFrame(storyField)).toHaveClass('tmc-poem');
     expect(titleField).toHaveAttribute('placeholder', 'Poem title');
-    expect(screen.getByText(/Enter for the next one/)).toBeInTheDocument();
+    expect(screen.getByText(/Enter for the next/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('radio', { name: 'Play' }));
     expect(storyFrame(storyField)).toHaveAttribute('data-layout', 'play');
     expect(storyFrame(storyField)).toHaveClass('tmc-play');
     expect(storyFrame(storyField)).not.toHaveClass('tmc-poem');
     expect(titleField).toHaveAttribute('placeholder', 'Play title');
-    expect(screen.getByText(/character's name/)).toBeInTheDocument();
+    expect(screen.getByText(/a character’s name/)).toBeInTheDocument();
   });
 
   it('steps the story text size with the Aa button, whose name says the size now', async () => {

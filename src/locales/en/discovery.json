@@ -7,9 +7,9 @@
     "howRanking": "How ranking works",
     "eyebrow": "Read · {{date}}",
     "heading": "Stories, poems, plays and essays.",
-    "introClassics_one": "New chapters from writers on {{productName}} and {{formatted}} classic, by genre and tag.",
-    "introClassics_few": "New chapters from writers on {{productName}} and {{formatted}} classics, by genre and tag.",
-    "introClassics_other": "New chapters from writers on {{productName}} and {{formatted}} classics, by genre and tag.",
+    "introClassics_one": "New chapters from writers on {{productName}} and {{formatted}} free classic, by genre and tag.",
+    "introClassics_few": "New chapters from writers on {{productName}} and {{formatted}} free classics, by genre and tag.",
+    "introClassics_other": "New chapters from writers on {{productName}} and {{formatted}} free classics, by genre and tag.",
     "introNoClassics": "New chapters from writers on {{productName}}, by genre and tag.",
     "everyShelf": "That’s every shelf",
     "everyShelfMore": "More in",
@@ -51,15 +51,15 @@
     "readerLibraryEyebrow": "Library",
     "shared": "Most shared this week",
     "sharedEyebrow": "Passed on by readers",
-    "followingLead": "New chapters and stories from writers you follow, newest first.",
+    "followingLead": "New from writers you follow, newest first.",
     "pickedLead": "Stories in the genres picked when joining.",
     "updatedLead": "Stories with a new chapter, latest first.",
     "newLead": "Stories that started most recently.",
-    "completedLead": "Every chapter out, ready to read to the end.",
+    "completedLead": "Every chapter out. Read to the end.",
     "popularLead": "Read and liked most lately.",
     "risingLead": "From writers who started publishing recently.",
     "classicsLead": "Public-domain works, free for good.",
-    "sharedLead": "Passed on most in the last 7 days."
+    "sharedLead": "Shared most in the last 7 days."
   },
   "card": {
     "meta_one": "{{writer}} · {{count}} chapter",
@@ -106,7 +106,7 @@
     "loadingMore": "Loading…",
     "empty": "No stories here yet.",
     "clearFilters": "Clear filters",
-    "followingSignedOut": "Log in to see new stories from writers you follow.",
+    "followingSignedOut": "Log in for new stories from writers you follow.",
     "logIn": "Log in",
     "unknownList": "There is no such list.",
     "pickedSignedOut": "Log in for stories picked from what you like.",
@@ -132,7 +132,7 @@
       "long": "10 chapters or more"
     },
     "leaveOut": "Leave out",
-    "leaveOutHint": "Stories rated 16+ or 18+ for these reasons stay off the list.",
+    "leaveOutHint": "Hides 16+ and 18+ stories rated for these reasons.",
     "leavingOut_one": "Leaving out {{count}} label",
     "leavingOut_few": "Leaving out {{count}} labels",
     "leavingOut_other": "Leaving out {{count}} labels",
@@ -198,7 +198,7 @@
     "words_other": "{{formatted}} words",
     "openDraft": "Open draft",
     "newStoryTitle": "Start a new story",
-    "newStoryText": "A poem, an essay or chapter one. Nobody sees it until you publish.",
+    "newStoryText": "A poem, an essay or chapter one. Private until you publish.",
     "labelFor": "For {{name}}",
     "continueLabel": "Continue {{title}}",
     "savedWhen": "saved {{when}}"
@@ -217,7 +217,7 @@
   "popularIn": {
     "label": "Popular in",
     "everywhere": "Everywhere",
-    "fallbackNote": "{{country}}: too few ranked stories yet, so this is the overall ranking."
+    "fallbackNote": "{{country}} has too few ranked stories yet. Showing the overall ranking."
   },
   "suggestions": {
     "moreBy": "More by {{writer}}",
@@ -240,7 +240,7 @@
     "title_few": "{{formatted}} books, free and complete",
     "title_other": "{{formatted}} books, free and complete",
     "titleNoCount": "Books free and complete",
-    "lead": "Every word checked against its source, with source and licence named.",
+    "lead": "Free to read in full. Every word checked against its source, with source and licence named.",
     "howLink": "How classics are chosen and checked",
     "passageLabel": "A passage from the classics",
     "readFromHere": "Read from here",

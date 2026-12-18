@@ -208,9 +208,7 @@ test.describe('the Inbox (NEWLOOK-9a)', () => {
       chatOn(teen).getByText('Also, I turned 18 today, so this chat might go quiet.'),
     ).toBeVisible();
     await expect(
-      teen.getByText(
-        'Messages from adults are off in your settings, so you can’t write to Lia Scrie.',
-      ),
+      teen.getByText('Messages from adults are off in settings, so you can’t write to Lia Scrie.'),
     ).toBeVisible();
     await expect(teen.getByLabel('Message to Lia Scrie')).toHaveCount(0);
     await expect(teen.getByRole('button', { name: 'Send' })).toHaveCount(0);
@@ -222,7 +220,7 @@ test.describe('the Inbox (NEWLOOK-9a)', () => {
     const teacher = await openAs(browser, 'teacher', '/inbox?show=messages&chat=blocker');
     await teacher.getByLabel('Message to blocker').fill('Would your class like a visit?');
     await teacher.getByRole('button', { name: 'Send' }).click();
-    await expect(teacher.getByText(/is waiting in blocker’s requests/)).toBeVisible();
+    await expect(teacher.getByText(/Waiting in blocker’s requests/)).toBeVisible();
     // Step 2: blocker accepts it straight from the Requests list.
     const blocker = await openAs(browser, 'blocker', '/inbox?show=requests');
     await expect(
@@ -262,9 +260,7 @@ test.describe('the Inbox (NEWLOOK-9a)', () => {
     await expect(dialog.getByText('Pick who the message is for.')).toBeVisible();
     // Step 3: To narrows the list; nobody matches a name nobody has.
     await dialog.getByLabel('To').fill('nobody-here');
-    await expect(
-      dialog.getByText('Nobody with that name among the people you follow.'),
-    ).toBeVisible();
+    await expect(dialog.getByText('Nobody by that name among people you follow.')).toBeVisible();
     await dialog.getByLabel('To').fill('teach');
     await people.getByRole('radio', { name: /teacher/ }).check();
     // Step 4: the message sends and the chat opens in the panel; the dialog closes.

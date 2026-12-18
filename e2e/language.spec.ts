@@ -4,8 +4,8 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (the "e2e" job, which starts the
  * local Supabase first). The signed-in tests use the seed persona adult_writer.
  * What it proves:
- * - a browser set to English still opens in Romanian, and English is one choice away (decided
- *   17 Oct 2026, 11:48);
+ * - the plain address opens in English, and Romanian is one choice away, at /ro (LANG-1, Robert,
+ *   17 Dec 2026; replaces "opens in Romanian for everyone", 17 Oct 2026, 11:48);
  * - the footer's Language menu switches the language, and this browser remembers it;
  * - a visitor's top bar shows the language from 1024 px (NEWLOOK-2, board A02), the phone header
  *   none;
@@ -28,16 +28,19 @@ const englishHeading = 'Read more. Write more. Talk about it.';
 test.describe('a browser set to English', () => {
   test.use({ locale: 'en-GB' });
 
-  test('still opens in Romanian, with English one choice away in the footer', async ({ page }) => {
+  test('opens in English at the plain address, with Romanian one choice away in the footer', async ({
+    page,
+  }) => {
     await page.goto('/');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(romanianHeading);
-
-    await chooseFooterLanguage(page, 'English');
-
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(englishHeading);
-    await expectFooterLanguage(page, 'English');
+
+    await chooseFooterLanguage(page, 'Română');
+
+    await expect(page).toHaveURL(/\/ro$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(romanianHeading);
+    await expectFooterLanguage(page, 'Română');
   });
 });
 

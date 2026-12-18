@@ -106,7 +106,7 @@ test.describe('space banners and join notifications (FORUMS-2c)', () => {
     await owner.context().close();
 
     await asker.goto('/notifications');
-    await expect(asker.getByText(`you’re in ${spaceName}. You can now post there.`)).toBeVisible();
+    await expect(asker.getByText(`you’re in ${spaceName}. Post there now.`)).toBeVisible();
     await asker.context().close();
   });
 
@@ -155,7 +155,7 @@ test.describe('space banners and join notifications (FORUMS-2c)', () => {
     // Uploads stay on from the banner test above; the check is the local stub.
     const page = await openAs(browser, 'teacher', `${spaceAddress}/settings`);
     const card = page.getByRole('region', { name: 'Logo (optional)' });
-    await expect(card.getByText('No logo yet, so the space shows no picture.')).toBeVisible();
+    await expect(card.getByText('No logo yet, so no picture.')).toBeVisible();
     await card.getByLabel('Choose a logo').setInputFiles({
       name: 'logo.png',
       mimeType: 'image/png',
@@ -170,7 +170,7 @@ test.describe('space banners and join notifications (FORUMS-2c)', () => {
 
     await page.goto(`${spaceAddress}/settings`);
     await card.getByRole('button', { name: 'Remove' }).click();
-    await expect(card.getByText('The logo is off. The space shows no picture now.')).toBeVisible();
+    await expect(card.getByText('Logo removed. No picture shows now.')).toBeVisible();
     await page.goto(spaceAddress);
     // "No logo? The space shows no picture at all." (board Space).
     await expect(page.getByTestId('space-logo')).toHaveCount(0);

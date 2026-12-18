@@ -1,8 +1,8 @@
 {
   "listPages": {
-    "category": "{{name}} to read free on {{productName}}, one chapter at a time.",
-    "tag": "Stories and poems tagged #{{name}} on {{productName}}, free to read one chapter at a time.",
-    "genre": "{{name}}: stories to read free on {{productName}}, one chapter at a time.",
+    "category": "{{name}} to read free online on {{productName}}, one chapter at a time, no download.",
+    "tag": "Stories and poems tagged #{{name}}: read free online on {{productName}}, one chapter at a time.",
+    "genre": "{{name}}: read free online on {{productName}}, one chapter at a time, no download.",
     "newest": "Newest: {{titles}}.",
     "storiesHeading": "Newest"
   }

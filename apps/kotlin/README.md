@@ -7,9 +7,9 @@ desktop app in phase 3 (Robert, 16 Dec 2026).
 | Folder | What it holds | Owner |
 | --- | --- | --- |
 | `shared/core/` | Plain Kotlin rules every app shares, such as `layoutForWidth()` | APPS Core |
-| `shared/ui/` | The Compose screens, starting from `App()`; the tabs in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`) | area builders |
-| `androidApp/` | The Android frame: `MainActivity` hosts `App()` | APPS Android |
-| `iosApp/` | The iPhone frame: SwiftUI hosts `App()` through the `SharedUi` framework | APPS Apple |
+| `shared/ui/` | The Compose screens, starting from `App()`; the tabs and pushed screens in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`, `AppRoute`, `AppNavigator`, `RouteScreen()`) | area builders |
+| `androidApp/` | The Android frame: `MainActivity` hosts `PhoneFrame` (Material 3 bottom bar, one history per tab, predictive back, edge to edge; status and button bars in the lilac bar colour; the emblem app icon in `res/mipmap-anydpi/` and the opening screen in `res/values*/themes.xml`) | APPS Android |
+| `iosApp/` | The iPhone frame: Apple's own tab bar in SwiftUI (`Shell/RootTabView.swift`) hosts each tab's `TabRoot()` and `SearchRoot()` through the `SharedUi` framework, and `Shell/NavigationHost.swift` gives each tab its own `NavigationStack` for pushed `RouteScreen()`s | APPS Apple |
 
 ## Run it
 
@@ -26,12 +26,135 @@ with APPS-2 and the builders.
 ## Check it from the command line
 
 - `./gradlew :shared:core:jvmTest` runs the shared rules' tests.
+- `./gradlew :androidApp:testDebugUnitTest` runs the Android frame's routing tests.
 - `./gradlew :androidApp:assembleDebug` builds the Android app.
 - CI runs both, plus the iPhone build on a Mac, in `.github/workflows/apps.yml`.
+
+## Texts (APPS-2b)
+
+`npm run apps:texts` (from the repository root) writes the texts from `src/locales`:
+
+- `shared/ui/src/commonMain/composeResources/values/` holds Romanian, the default, and `values-en/`
+  holds English, one `text_<file>.xml` per locale file. Screens read them with
+  `stringResource(Res.string.common__nav__home)` (package `tech.ghemotoc.ui.resources`): the name is
+  the locale file and the key path joined by two underscores. Plurals are `Res.plurals.<name>` with
+  `pluralStringResource`; an i18next `_zero` text is also its own string, `<name>_zero`, for a count of 0.
+- `iosApp/iosApp/Localizable.xcstrings` holds the few texts SwiftUI draws itself (the tab bar),
+  listed in `iosShellKeys`, so iOS offers the app's own language setting.
+
+Staff and website-only locale files never reach the apps, and every locale file must be listed in
+`scripts/contracts/app-texts.ts`. CI (`npm run apps:texts:check`) fails when the generated files drift.
+
+## Theme, brand and icons (APPS-2c)
+
+`npm run apps:theme` writes them from `src/styles/tokens.css`, `src/config/brand.ts`, the
+website's line icons (`NavIcon`, `ActionIcon`) and the emblem (`public/brand/emblem-light.svg`):
+
+- `shared/ui/.../theme/GhemotocColors.kt`: every colour token by day (`GhemotocLightColors`) and at
+  night (`GhemotocNightColors`), named like the CSS token in camel case (`--surface-box` is
+  `surfaceBox`). `GhemotocTheme { }` (hand-written, `GhemotocTheme.kt`) fills Material 3 from them;
+  tokens Material has no role for are `GhemotocTokens.colors.<name>`.
+- `GhemotocRadii` (corners in dp) and `GhemotocIcons` (one ImageVector per website icon, such as
+  `GhemotocIcons.Home`; `Profile` is the person icon). Draw them with `Icon(...)` so they take the
+  content colour.
+- `shared/core/.../GhemotocBrand.kt`: the product name, site and support address.
+- `iosApp/iosApp/Assets.xcassets`: the colour sets `AccentColor`, `ghemotoc.topBar` and `ghemotoc.page` (day and night), and `ghemotoc.<name>.imageset`, the iPhone tab bar's icons (home,
+  library, write, profile, search) as template vectors.
+- `androidApp/src/main/res/`: `drawable/ic_launcher_foreground.xml` (the emblem in the day logo
+  colour, every point inside the adaptive icon's 66 dp safe circle), `drawable/ic_launcher_monochrome.xml`
+  (the same shape for themed icons) and `values[-night]/ghemotoc_launch_colors.xml`
+  (`ghemotoc_launch_background` = `--paper` by day and at night, `ghemotoc_icon_background` = the
+  day `--nav-glass`), from `scripts/contracts/app-launcher.ts`.
+
+CI (`npm run apps:theme:check`) fails when they drift.
+
+## Database types (APPS-2a)
+
+`npm run apps:database` writes `shared/core/.../tech/ghemotoc/core/database/` from
+`src/lib/database.types.ts`, for the tables and functions listed in
+`contracts/app-database-allowlist.json` (plus the enums and tables they point at):
+
+- `DatabaseTables.kt`: one `<Table>Row` per table, such as `StoriesRow`; staff columns are left out.
+- `DatabaseEnums.kt`: one enum class per database enum, such as `ReportableType.PROFILE`.
+- `DatabaseFunctions.kt`: one object per database function, such as `ReportItemRpc`, with `NAME`,
+  `Args` (when it takes any), any `Row` classes its result needs and `result`, the serializer that
+  reads what it returns.
+
+Property names are camel case, each with the database name as `@SerialName`. Decode with
+`Json { ignoreUnknownKeys = true }`, so a column added later doesn't break an older app. Every
+number is a `Double` (TypeScript can't tell whole numbers from others). Many functions return
+`JsonElement` (Postgres `json`); the JSON kept in a column, such as a story's cover or an avatar,
+has its class in the API types below (decode the `JsonElement` with `StoryCover.serializer()`).
+
+To use a table or function the list doesn't have yet, add its name to the allowlist and run
+`npm run apps:database`. An `admin_` or staff name is refused: staff stay on the website. After a
+migration, `npm run types:gen` then `npm run apps:database`. CI (`npm run apps:database:check`)
+fails when they drift.
+
+## API types (APPS-2d)
+
+`npm run apps:api` writes `shared/core/.../tech/ghemotoc/core/api/` from the zod schemas in
+`src/schemas/` that `contracts/app-api-allowlist.json` names: the bodies and answers of the
+website's `/api` calls (contact, embeds, picture check, age check) and the JSON kept in the
+database (a story's cover and settings, an avatar recipe, a play's cast). It also writes each one
+as JSON Schema in `contracts/api-schemas/`.
+
+- One `<File>Api.kt` per schema file, such as `ContactApi.kt`, with one class per schema, such as
+  `ContactRequest`. Property names are the JSON names; a field that takes a few values is a
+  nested enum (`ContactRequest.Topic.BUG_REPORT`).
+- A choice of shapes is a sealed interface told apart by its `kind`, such as `StoryCover.Drawn`.
+- A field that must hold one value (an avatar's `style`) is filled in and always sent; a field
+  with a default may be left out; an optional field is null and left out.
+- Lengths, patterns and ranges are in each class's doc comment (`@property title at most 200
+  characters.`), for the screens' counters. The server checks them again whatever an app sends.
+
+Decode with `Json { ignoreUnknownKeys = true }`. A failure answer (`EmbedFailure`) lists the
+`error` values the server sends today; read it with a fallback, because a newer server may add one.
+To use another schema, add its name to the allowlist and run `npm run apps:api`; a staff schema
+is refused. CI (`npm run apps:api:check`) fails when they drift.
+
+## Shared rules (APPS-2d)
+
+A few rules live in TypeScript on the website and in Kotlin in the apps, in
+`shared/core/.../tech/ghemotoc/core/rules/`: the age rules by country (`AgeRules.kt`), reading a
+date of birth and working out an age (`BirthDate.kt`), splitting a chapter into blocks for comments
+and shared spots (`ChapterBlocks.kt`) and the size a cover title takes so whole words fit
+(`CoverTitle.kt`). They are ports, so both sides run the same cases: `contracts/rule-cases/*.json`
+holds the inputs and answers, `scripts/contracts/rule-cases.test.ts` checks them against `src/lib/`
+and `RuleCasesTest.kt` against the ports. The age limits themselves still come from the database
+(`country_age_rules`, which also checks them again); the ports only apply them.
+
+When a rule changes in `src/lib/`, change its port, add a case, and run `npm run apps:rules` to copy
+the cases into `RuleCases.kt` (the phone test runs can't read repository files). CI
+(`npm run apps:rules:check`) fails when the copy drifts.
+
+## Google Play build (APPS-ANDROID-5)
+
+`./gradlew :androidApp:bundleRelease` builds the Android App Bundle (`.aab`) that Google Play
+takes, shrunk by R8 (rules in `androidApp/proguard-rules.pro`). CI builds it unsigned on every
+pull request, so a change that breaks the release build is caught early.
+
+Signing uses an upload key that never goes in the repository (`*.jks` and `*.keystore` are
+ignored). Once the Play account exists:
+
+1. Make the upload key once, on the Mac: `keytool -genkeypair -v -keystore ~/ghemotoc-upload.jks -keyalg RSA -keysize 4096 -validity 10000 -alias upload`.
+   Keep the file and both passwords in the password manager.
+2. Put four lines in `~/.gradle/gradle.properties` (outside the repository):
+   `GHEMOTOC_UPLOAD_STORE_FILE`, `GHEMOTOC_UPLOAD_STORE_PASSWORD`, `GHEMOTOC_UPLOAD_KEY_ALIAS`
+   (`upload`) and `GHEMOTOC_UPLOAD_KEY_PASSWORD`. Environment variables with the same names work too.
+3. Run `./gradlew :androidApp:bundleRelease`; the signed bundle is
+   `androidApp/build/outputs/bundle/release/androidApp-release.aab`.
+4. In the Play Console, turn on Play App Signing (Google keeps the real app key) and upload the bundle.
+
+Raise `versionCode` (and `versionName`) in `androidApp/build.gradle.kts` before every upload:
+Play refuses a number it has seen before.
 
 ## Rules
 
 - Layouts follow the window width (`layoutForWidth()`), never the device name. Safe areas stay on.
-- No hand-typed interface text, colours or database types: they are generated (APPS-2a to 2d).
-- Nothing staff: no staff screens, functions, texts or colours (CLAUDE.md, section Apps).
+- No hand-typed interface text, colours or database types: they are generated (APPS-2a to 2d), and rules ported from the website are tested
+  against the shared cases.
+- Nothing staff: no staff screens, functions, texts or colours (CLAUDE.md, section Apps). CI runs
+  `npm run apps:staff-guard` (APPS-2e), which fails on any staff or admin name in this folder's code
+  or texts; comments may mention staff, and member names such as `story_changed_by_staff` pass.
 - No signing keys or secrets in this folder; signing comes with the store accounts.

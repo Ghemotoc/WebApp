@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The window theme Android shows before the first Compose frame (APPS-ANDROID-4).
+  Who uses it: AndroidManifest.xml (the application's android:theme).
+  Why it matters: while the app starts, Android draws only this theme, so its background must be
+  the page colour of the look, white by day and black at night, or the member sees a flash of the
+  wrong colour. The colours come from the generated ghemotoc_launch_colors.xml (npm run apps:theme).
+  Theme.Ghemotoc.Base picks the day or night system look; values-night/themes.xml gives the night one.
+  On Android 12 and later the system's opening screen also uses it (values-v31/themes.xml).
+-->
+<resources>
+    <!-- By day: light system widgets (dark text in system dialogs). -->
+    <style name="Theme.Ghemotoc.Base" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- The app's theme: the page colour behind everything until Compose draws. -->
+    <style name="Theme.Ghemotoc" parent="Theme.Ghemotoc.Base">
+        <item name="android:windowBackground">@color/ghemotoc_launch_background</item>
+    </style>
+</resources>

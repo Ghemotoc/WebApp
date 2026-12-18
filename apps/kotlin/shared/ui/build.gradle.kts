@@ -33,6 +33,18 @@ kotlin {
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.ui)
+            // Material 3, which GhemotocTheme fills with the generated colours (APPS-2c).
+            api(libs.compose.material3)
+            // The texts generated from src/locales (APPS-2b): read with stringResource(Res.string.…).
+            implementation(libs.compose.components.resources)
         }
     }
+}
+
+// Generated texts (APPS-2b): scripts/contracts/app-texts.ts writes composeResources/values (Romanian,
+// the default) and values-en. The Res class is public so the Android and iPhone frames can read it.
+compose.resources {
+    publicResClass = true
+    packageOfResClass = "tech.ghemotoc.ui.resources"
+    generateResClass = always
 }

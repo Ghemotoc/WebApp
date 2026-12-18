@@ -90,13 +90,11 @@ test.describe('class spaces (CLASSES-a, S1-E8-11)', () => {
   test('the teacher makes a code and sees it once, with its link', async ({ browser }) => {
     const page = await openAs(browser, 'teacher', `${classAddress}/settings`);
     const card = page.getByRole('region', { name: 'Invite the class' });
-    await expect(card.getByText('There is no working code.', { exact: false })).toBeVisible();
+    await expect(card.getByText('No working code.', { exact: false })).toBeVisible();
     await card.getByLabel('Works for').selectOption('14');
     await card.getByLabel('Number of places').fill('2');
     await card.getByRole('button', { name: 'Make a code' }).click();
-    await expect(
-      card.getByText(`Here is the code for ${className}.`, { exact: false }),
-    ).toBeVisible();
+    await expect(card.getByText(`Code for ${className}:`, { exact: false })).toBeVisible();
     inviteLink = await card.getByLabel('Joining link').inputValue();
     expect(inviteLink).toMatch(/\/class\/[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
     await expect(card.getByText('0 of 2 places used.', { exact: false })).toBeVisible();
@@ -132,7 +130,7 @@ test.describe('class spaces (CLASSES-a, S1-E8-11)', () => {
     const page = await openAs(browser, 'kid_14_waiting', new URL(inviteLink).pathname);
     await page.getByRole('button', { name: 'Join the class' }).click();
     await expect(
-      page.getByText('You’re in. You can read the class once a parent or guardian says yes.'),
+      page.getByText('You’re in. Read the class once a parent or guardian says yes.'),
     ).toBeVisible();
     await page.goto(classAddress);
     await expect(page.getByText('You’re in this class.', { exact: false })).toBeVisible();
@@ -143,22 +141,18 @@ test.describe('class spaces (CLASSES-a, S1-E8-11)', () => {
   test('a used-up code and a stopped code say so', async ({ browser }) => {
     // Both places are taken, so the first code no longer works.
     const visitor = await openAs(browser, null, new URL(inviteLink).pathname);
-    await expect(
-      visitor.getByText('This code doesn’t work any more.', { exact: false }),
-    ).toBeVisible();
+    await expect(visitor.getByText('This code has ended.', { exact: false })).toBeVisible();
     await visitor.context().close();
 
     const teacher = await openAs(browser, 'teacher', `${classAddress}/settings`);
     const card = teacher.getByRole('region', { name: 'Invite the class' });
-    await expect(card.getByText('There is no working code.', { exact: false })).toBeVisible();
+    await expect(card.getByText('No working code.', { exact: false })).toBeVisible();
     await card.getByRole('button', { name: 'Make a code' }).click();
     const secondLink = await card.getByLabel('Joining link').inputValue();
     await card.getByRole('button', { name: 'Stop the code' }).click();
-    await expect(card.getByText('There is no working code.', { exact: false })).toBeVisible();
+    await expect(card.getByText('No working code.', { exact: false })).toBeVisible();
     await teacher.goto(new URL(secondLink).pathname);
-    await expect(
-      teacher.getByText('This code doesn’t work any more.', { exact: false }),
-    ).toBeVisible();
+    await expect(teacher.getByText('This code has ended.', { exact: false })).toBeVisible();
     await teacher.context().close();
   });
 

@@ -97,7 +97,7 @@ test.describe('epic S1-E11, round two', () => {
       .getByLabel('Message', { exact: true })
       .fill('Stația meteo copies my poem word for word.');
     await member.getByRole('button', { name: 'Send' }).click();
-    await expect(member.getByText(/Sent\. Your request is #\d+/)).toBeVisible();
+    await expect(member.getByText(/Sent as request #\d+/)).toBeVisible();
     const number = runSql(`select number from public.support_tickets where subject = '${subject}'`);
 
     // Step 2: support answers with a canned reply.

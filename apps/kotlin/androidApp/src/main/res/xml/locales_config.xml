@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The languages the app offers in Android's per-app language setting (Android 13+), so the
+  generated texts follow the app language (APPS-ANDROID-1). Romanian first: it is the default
+  text set (values/). Add a language here when its locale files ship (sv, da, nb later).
+-->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="ro" />
+    <locale android:name="en" />
+</locale-config>

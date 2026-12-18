@@ -80,9 +80,7 @@ test.describe('block and report inside messages (S1-E9-02)', () => {
       .getByRole('button', { name: /^Report the message from teacher/ })
       .click();
     const dialog = page.getByRole('dialog', { name: 'Report this message' });
-    await expect(
-      dialog.getByText(/We’ll send this message and up to 20 messages before it/),
-    ).toBeVisible();
+    await expect(dialog.getByText(/We send this message and up to 20 before it/)).toBeVisible();
     await dialog.getByText('Harassment', { exact: true }).click();
     await dialog.getByRole('button', { name: 'Send report' }).click();
     await expect(dialog.getByText('Report sent')).toBeVisible();
@@ -110,10 +108,8 @@ test.describe('block and report inside messages (S1-E9-02)', () => {
     const page = await openAs(browser, 'teacher', '/messages/adult_writer');
     await page.getByRole('button', { name: 'Block Lia Scrie' }).click();
     const dialog = page.getByRole('dialog', { name: 'Block Lia Scrie?' });
-    await expect(dialog).toContainText(
-      'You won’t be able to message, mention or follow each other.',
-    );
-    await expect(dialog).toContainText('Lia Scrie won’t be told.');
+    await expect(dialog).toContainText('Neither of you can message, mention or follow the other.');
+    await expect(dialog).toContainText('Lia Scrie isn’t told.');
     // Step 2: "Don't block" changes nothing; the second time it blocks.
     await dialog.getByRole('button', { name: 'Don’t block' }).click();
     await expect(dialog).toBeHidden();
@@ -124,7 +120,7 @@ test.describe('block and report inside messages (S1-E9-02)', () => {
     await expect(page.locator('a[href="/inbox?show=messages&chat=adult_writer"]')).toHaveCount(0);
     // Step 4: adult_writer can't open the chat any more; nothing says why.
     const writer = await openAs(browser, 'adult_writer', '/inbox?show=messages&chat=teacher');
-    await expect(writer.getByText('There’s nobody to message with that username.')).toBeVisible();
+    await expect(writer.getByText('Nobody to message with that username.')).toBeVisible();
     await expect(writer.getByLabel('Message to teacher')).toHaveCount(0);
   });
 

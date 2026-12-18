@@ -292,6 +292,7 @@ export function StoryPage() {
             title={story.title}
             author={story.writer.displayName}
             contentNote={story.labels.contentNote}
+            historical={story.historicalDocument ?? null}
           />
         </Suspense>
       ) : null}

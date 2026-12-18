@@ -34,6 +34,20 @@ describe('sitemapXml', () => {
     expect(xml).toContain('<loc>https://example.test/s/statia-meteo</loc>');
   });
 
+  it('lists each app page in English and then in Romanian under /ro (LANG-2)', () => {
+    const xml = sitemapXml(
+      [
+        { path: '/discover/g/romance', changed_on: '2026-12-17' },
+        { path: '/s/statia-meteo', changed_on: null },
+      ],
+      'https://example.test',
+    );
+    expect(xml).toContain('<loc>https://example.test/discover/g/romance</loc>');
+    expect(xml).toContain('<loc>https://example.test/ro/discover/g/romance</loc>');
+    // A story page has one address; it gets no copy.
+    expect(xml).not.toContain('/ro/s/statia-meteo');
+  });
+
   it('escapes what XML can’t hold as it is', () => {
     expect(sitemapXml([{ path: '/c/a&b', changed_on: null }], 'https://example.test')).toContain(
       '<loc>https://example.test/c/a&amp;b</loc>',

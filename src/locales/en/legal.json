@@ -1,7 +1,7 @@
 {
   "sideHeading": "Legal",
   "sideMeta": "The rules, in plain words",
-  "lead": "Every part starts with a short version that anyone can follow. If the two ever seem to disagree, ask us.",
+  "lead": "Each part starts with a short version. If the two seem to disagree, ask us.",
   "documentsNavLabel": "Legal documents",
   "documents": {
     "terms": {
@@ -31,7 +31,7 @@
     "updated": "Last updated {{date}}",
     "bothLanguages": "In Romanian and English"
   },
-  "fallbackLanguage": "This text isn’t available in your language yet, so it is shown in English.",
+  "fallbackLanguage": "Not translated yet, so shown in English.",
   "summaryHeading": "In short",
   "shortVersion": "In short",
   "fullText": "Full text",
@@ -50,14 +50,14 @@
     "titleOne": "We’ve updated the {{document}}",
     "titleMany": "We’ve updated our rules",
     "change": "Version {{version}} of the {{document}}: {{summary}}",
-    "body": "Read the new version and accept it before you post again. You can keep reading meanwhile.",
+    "body": "Read and accept the new version before posting again. Reading carries on meanwhile.",
     "read": "Read what changed",
     "accept": "Accept and continue",
     "accepting": "Saving…",
     "failed": "That didn’t work. Try again."
   },
   "contactUs": {
-    "text": "Have a question or a problem with your account?",
+    "text": "A question or a problem with an account?",
     "link": "Write to us"
   },
   "reportForm": {
@@ -72,7 +72,7 @@
     "blockedBelow": "Below {{age}}, sign-up isn’t possible there, even with a parent’s or guardian’s agreement.",
     "toVerify": "A lawyer is still checking this rule.",
     "agesHeading": "Ages by country",
-    "agesIntro": "The age to join and the age below which a parent or guardian has to agree, wherever you live. A region with its own law has its own row. Any country not listed follows the strictest rule.",
+    "agesIntro": "The age to join and the age below which a parent or guardian agrees first, by country. A region with its own law has its own row. Countries not listed follow the strictest rule.",
     "defaultName": "Any other country",
     "never": "Never",
     "columns": {

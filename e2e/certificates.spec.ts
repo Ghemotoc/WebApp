@@ -323,7 +323,7 @@ test.describe('writing certificates (CLASSES-e, S1-E8-12)', () => {
     await page.context().close();
 
     const visitor = await openAs(browser, null, `/verify?code=${certificate().code}`);
-    await expect(visitor.getByText(/^This certificate was withdrawn on /)).toBeVisible();
+    await expect(visitor.getByText(/^Withdrawn on /)).toBeVisible();
     await visitor.context().close();
   });
 

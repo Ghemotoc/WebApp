@@ -55,6 +55,11 @@ export interface StoryCardDetails {
   /** The start of a classic's first chapter, for its quote (canvas Version 49); null for a story. */
   opening?: string | null;
   /**
+   * A classic published as a historical document (HISTDOC-1, board B25): its card says
+   * "Historical document · Adult", quotes nothing and draws the plain cover. Older details leave it out.
+   */
+  historical_document?: boolean;
+  /**
    * plain: the cover is drawn plain, never in its colour (an Adult story with sexual content or
    * nudity, or an Erotica genre; Robert, 11 Dec 2026). Older details leave it out.
    */
@@ -222,6 +227,8 @@ export interface CardWords {
     ongoing: string;
     completed: string;
     forMatureReaders: string;
+    historicalDocument: string;
+    adult: string;
     classic: string;
     publicDomain: string;
     categories: Record<string, string>;

@@ -35,7 +35,7 @@ enum class TopLevelDestination(
     Write(route = "write", labelKey = "common:nav.write", iconName = "write"),
 
     /** Profile: the member's own page, settings and account. */
-    Profile(route = "profile", labelKey = "account:groups.profile", iconName = "profile"),
+    Profile(route = "profile", labelKey = "account:settings.groups.profile", iconName = "profile"),
     ;
 
     companion object {

@@ -8,15 +8,22 @@
  * always agree; the database refuses any other form (page_search_address_problem()).
  * Who calls it: server/page-search-override.ts (the first HTML), src/lib/usePageSearchOverride.ts
  * (the app's <title>) and the staff editor (src/features/website).
- * What it calls: nothing.
+ * What it calls: the list of address languages in src/lib/websitePlace.ts.
  */
 
-/** A country and language in front of a website address ("/ro/ro/help", LOCALISE-1). */
-const PLACE_PREFIX = /^\/[a-z]{2}\/[a-z]{2,3}(?=\/)/;
+import { prefixedAddressLanguages } from './websitePlace';
 
 /**
- * Turns any spelling of an address into the saved form: decoded, lower case, without the country
- * and language in front, without a trailing slash, query or fragment.
+ * A language in front of a website address ("/ro/help", LANG-1), or an older country and
+ * language ("/ro/ro/help", LOCALISE-1): both name the same page as its plain English address.
+ */
+const PLACE_PREFIX = new RegExp(
+  `^\\/(?:[a-z]{2}\\/[a-z]{2,3}(?=\\/)|(?:${prefixedAddressLanguages.join('|')})(?=\\/|$))`,
+);
+
+/**
+ * Turns any spelling of an address into the saved form: decoded, lower case, without the language
+ * (or an older country and language) in front, without a trailing slash, query or fragment.
  *
  * @param pathname - the address's path, for example "/RO/ro/help/" or "/discover/t/F%C4%83"
  * @returns the saved form, for example "/help" or "/discover/t/fă"; "/" for the home page
@@ -32,7 +39,7 @@ export function pageSearchAddressOf(pathname: string): string {
   } catch {
     // A broken escape: keep the path as written; it simply won't match a saved row.
   }
-  // Step 3: lower case, without the country and language and without trailing slashes.
+  // Step 3: lower case, without the language in front and without trailing slashes.
   const lowered = decoded.toLowerCase().replace(PLACE_PREFIX, '');
   const trimmed = lowered.replace(/\/+$/, '');
   return trimmed === '' ? '/' : trimmed;

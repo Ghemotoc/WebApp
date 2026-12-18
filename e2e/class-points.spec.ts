@@ -183,7 +183,7 @@ test.describe('class points (CLASS-POINTS, S1-E8-13, 14 and 16)', () => {
     await section.getByRole('radio', { name: '2 points' }).click();
     await section.getByLabel('What worked (optional)').fill('Mi-a plăcut finalul.');
     await section.getByRole('button', { name: 'Give 2 points' }).click();
-    await expect(section.getByText('Saved. This chapter has 2 points')).toBeVisible();
+    await expect(section.getByText('Saved. 2 points from this account')).toBeVisible();
 
     await pupil.goto(`/spaces/${classSlug}`);
     await expect(pupil.getByText('8 of 10 left')).toBeVisible();
@@ -277,7 +277,7 @@ test.describe('class points (CLASS-POINTS, S1-E8-13, 14 and 16)', () => {
     await teacher.getByLabel('What did you notice? (optional)').fill('Toate punctele într-o zi.');
     await teacher.getByRole('button', { name: 'Send report' }).click();
     await expect(
-      teacher.getByText('Sent. A moderator checks the points pending_check received.'),
+      teacher.getByText('Sent. A moderator will check points pending_check received.'),
     ).toBeVisible();
     await teacher.context().close();
 

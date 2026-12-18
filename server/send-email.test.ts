@@ -180,8 +180,8 @@ describe('the Send Email hook', () => {
     expect(html).toContain('<html lang="ro">');
     expect(html).toContain('>Confirmă adresa de email</h1>');
     // The link note is the hidden preheader and the note under the button.
-    expect(html).toMatch(/display:none[^>]*>Linkul merge o singură dată și expiră după o oră\.</);
-    expect(html).toContain(`Sau lipește acest link în browser:<br><a href="${link}"`);
+    expect(html).toMatch(/display:none[^>]*>Linkul merge o singură dată, timp de o oră\.</);
+    expect(html).toContain(`Sau lipește linkul în browser:<br><a href="${link}"`);
     expect(html).not.toContain('https://company.test');
     expect(html).toContain('Întrebări? Scrie-ne la <a href="mailto:hello@example.test"');
     expect(html).toContain('src="https://example.test/brand/email-logo.png"');
@@ -199,7 +199,7 @@ describe('the Send Email hook', () => {
     const html = sent[0]?.html ?? '';
     expect(html).toContain('class="email-button"');
     expect(html).toContain('123456');
-    expect(html).toContain('The link and the code work once and expire after an hour.');
+    expect(html).toContain('Link and code work once, for an hour.');
   });
 
   it('shows a change of email’s code in the HTML part, with no button', async () => {

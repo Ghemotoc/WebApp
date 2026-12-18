@@ -1,6 +1,6 @@
 /**
- * useWebsitePlace: the country and language of the website page on screen, and links that keep
- * them (bundle LOCALISE-1: addresses like "/se/sv/help").
+ * useWebsitePlace: the language of the website page on screen, and links that keep it (LANG-1:
+ * "/ro/help" is Romanian, the plain "/help" English; replacing LOCALISE-1's "/se/sv/help").
  *
  * Who calls it: useWebsiteContent (which page text to read), the website's own links (the help
  * centre, a help page's crumbs, the home page bands, CMS text) and the notice strip.
@@ -8,25 +8,36 @@
  */
 import { useLocation } from 'react-router';
 
-import { isWebsitePagePath, pathAtPlace, placeOfPath, type WebsitePlace } from '@/lib/websitePlace';
+import {
+  fallbackPlace,
+  isWebsitePagePath,
+  pathAtPlace,
+  pathWithoutPlace,
+  placeOfPath,
+  type WebsitePlace,
+} from '@/lib/websitePlace';
 
 /**
- * Reads the place from the address on screen.
+ * Reads the language from the address on screen.
  *
- * @returns the country and language ("se", "sv"), or null on a page with no place in its address
- *   (every app page: Discover, a story, Settings)
+ * @returns the place ({ country: "", language: "ro" }); English for a website page at its plain
+ *   address ("/help"); null on an app page (Discover, a story, Settings)
  */
 export function useWebsitePlace(): WebsitePlace | null {
   const { pathname } = useLocation();
-  return placeOfPath(pathname);
+  // Step 1: a language in front of the address names the page's language.
+  const place = placeOfPath(pathname);
+  if (place !== null) return place;
+  // Step 2: a website page with none is the English page; an app page has no place.
+  return isWebsitePagePath(pathWithoutPlace(pathname)) ? fallbackPlace : null;
 }
 
 /**
  * Gives a function that turns a website page's path into a link from the page on screen.
  *
- * @returns linkTo("/help/reporting") is "/se/sv/help/reporting" on a page at /se/sv, so a reader
- *   stays in their country and language. On an app page, and for any path that isn't a website
- *   page, the path comes back unchanged (the older address forwards to the reader's place).
+ * @returns linkTo("/help/reporting") is "/ro/help/reporting" on a page at /ro, so a reader stays
+ *   in their language. On an English page, an app page, and for any path that isn't a website
+ *   page, the path comes back unchanged.
  */
 export function useWebsiteLink(): (path: string) => string {
   const place = useWebsitePlace();

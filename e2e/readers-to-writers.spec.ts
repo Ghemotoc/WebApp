@@ -140,7 +140,7 @@ test.describe('readers to writers (IDEAS-1 part c)', () => {
     const page = await openAs(browser, 'teacher', `/s/${storySlug}`);
     const button = page.getByRole('button', { name: 'Tell the writer you finished it' });
     await expect(button).toBeVisible();
-    await expect(button).toHaveAccessibleDescription(/No message, just thanks/);
+    await expect(button).toHaveAccessibleDescription(/No message, only thanks/);
     // Step 2: it goes once and the button reads "Sent", also after a reload.
     await button.click();
     await expect(page.getByRole('status').filter({ hasText: 'Sent. The writer' })).toHaveCount(1);
@@ -157,7 +157,7 @@ test.describe('readers to writers (IDEAS-1 part c)', () => {
   test('the writer’s notification names the reader and opens the story', async ({ browser }) => {
     const page = await openAs(browser, 'adult_writer', '/notifications');
     await expect(
-      page.getByText(`finished ${storyTitle} and says thank you for writing it.`),
+      page.getByText(`finished ${storyTitle} and says thanks for writing it.`),
     ).toBeVisible();
     await expect(page.getByText('teacher', { exact: true }).first()).toBeVisible();
     await page.getByRole('link', { name: 'Open the story' }).first().click();

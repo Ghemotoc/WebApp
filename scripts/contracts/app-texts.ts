@@ -1,0 +1,553 @@
+/**
+ * Turns the website's locale files into the apps' text files (APPS-2b, ADR 0017).
+ *
+ * Who runs it: `npm run apps:texts` writes the files; `npm run apps:texts:check` (CI, job
+ * "checks") fails when the committed files no longer match the locale files, so the apps never
+ * drift from the website's words (CLAUDE.md, section Apps: one source of truth).
+ * What it reads: src/locales/<language>/<file>.json.
+ * What it writes: one Compose Multiplatform strings file per locale file, in
+ * apps/kotlin/shared/ui/src/commonMain/composeResources/values[-<language>]/text_<file>.xml,
+ * and the iPhone shell's string catalog (iosApp/iosApp/Localizable.xcstrings) for the few texts
+ * SwiftUI draws itself, such as the tab bar.
+ * Romanian is the default folder (`values/`), because an app opens in the phone's language when we
+ * have it and in Romanian otherwise (Robert, 4 Dec 2026).
+ *
+ * Staff never reach an app (Robert, 1 Dec 2026): staff files are left out by name, any subtree
+ * named `staff` or `admin…` is dropped, and a locale file must be listed below as app text or as
+ * website only, so a new file can't slip into the apps unseen.
+ */
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/** Where the website's locale files live. */
+export const localesFolder = 'src/locales';
+
+/** Where the generated app text files go. */
+export const composeResourcesFolder = 'apps/kotlin/shared/ui/src/commonMain/composeResources';
+
+/** The language whose texts are the app default (`values/`). */
+export const defaultLanguage = 'ro';
+
+/** Staff-only locale files: never in an app (Robert, 1 Dec 2026). */
+export const staffFiles: readonly string[] = [
+  'forumsAdmin',
+  'guidesAdmin',
+  'moderation',
+  'settings',
+  'sponsors',
+  'staff',
+  'tagsAdmin',
+  'websiteAdmin',
+];
+
+/**
+ * Website-only locale files: emails, search-engine text, the website's design-system page,
+ * landing pages and the Canva flow (a website-only sheet in the native design, W06).
+ */
+export const websiteOnlyFiles: readonly string[] = [
+  'canva',
+  'design',
+  'email',
+  'landingPages',
+  'llms',
+  'pageHeads',
+  'searchPages',
+  'seo',
+];
+
+/**
+ * Member locale files that become app texts. A locale file must be in exactly one of the three
+ * lists, so a new file (perhaps a staff one) can't reach the apps without someone choosing.
+ */
+export const appFiles: readonly string[] = [
+  'account',
+  'accountDeletion',
+  'ads',
+  'ageProof',
+  'appearance',
+  'atlas',
+  'auth',
+  'avatars',
+  'certificates',
+  'chapterEndAbout',
+  'classCompetitions',
+  'classPoints',
+  'comments',
+  'common',
+  'contact',
+  'contests',
+  'dataExport',
+  'dataRequests',
+  'discovery',
+  'editions',
+  'editor',
+  'forums',
+  'guides',
+  'historicalDocument',
+  'hub',
+  'inbox',
+  'joinPrompt',
+  'legal',
+  'library',
+  'linkCards',
+  'loginMethods',
+  'mail',
+  'manageChapters',
+  'messages',
+  'notices',
+  'notifications',
+  'parentConsent',
+  'people',
+  'premium',
+  'privacy',
+  'reading',
+  'readingSettings',
+  'reporting',
+  'safety',
+  'search',
+  'settingsReading',
+  'sharing',
+  'sketch',
+  'spaces',
+  'statements',
+  'storyArchive',
+  'storyLanguages',
+  'storyStats',
+  'support',
+  'tips',
+  'trial',
+  'writing',
+];
+
+/**
+ * The texts the iPhone's SwiftUI shell draws itself (tab bar labels), written to a string catalog
+ * so iOS offers the app's own language picker (design board X38b). Every other text stays in the
+ * Compose resources. Keys are `<file>:<key path>`, as i18next names them.
+ */
+export const iosShellKeys: readonly string[] = [
+  'common:nav.home',
+  'common:nav.library',
+  'common:nav.write',
+  'account:settings.groups.profile',
+  'common:nav.search',
+  'common:nav.together',
+  'common:nav.inbox',
+];
+
+/** Where the iPhone shell's string catalog goes. */
+export const iosStringCatalog = 'apps/kotlin/iosApp/iosApp/Localizable.xcstrings';
+
+/** A translation file: text, lists of text, or nested groups of them. */
+export type TranslationNode = string | string[] | { [key: string]: TranslationNode };
+
+/** One text the apps can show, flattened from a locale file. */
+export type AppText =
+  | { kind: 'string'; name: string; text: string }
+  | { kind: 'plurals'; name: string; forms: Record<string, string> }
+  | { kind: 'array'; name: string; items: string[] };
+
+/** The plural endings i18next uses, which become Compose plural quantities. */
+const pluralEndings = ['zero', 'one', 'two', 'few', 'many', 'other'] as const;
+
+/**
+ * Staff parts of member locale files that a staff key alone doesn't catch (APPS-2e): the staff
+ * data request pages, the staff side of the Writers' hub, and the maintenance page's staff
+ * sign-in, which no app offers because staff can't sign in to an app (Robert, 1 Dec 2026).
+ * Each is a file name and key path.
+ */
+export const staffKeyPaths: readonly string[] = [
+  'common.maintenance.staffLine',
+  'common.maintenance.staffSignIn',
+  'dataRequests.new',
+  'dataRequests.page',
+  'hub.hubStaff',
+];
+
+/**
+ * Says whether a key belongs to staff and must be dropped from the apps.
+ *
+ * @param key one key from a locale file.
+ * @returns true for `staff` and for keys starting with `admin`.
+ */
+export function isStaffKey(key: string): boolean {
+  return key === 'staff' || key.startsWith('admin');
+}
+
+/**
+ * Says whether a text belongs to staff: one of its keys is a staff key, or it sits under one
+ * of the staff parts listed in `staffKeyPaths`.
+ *
+ * @param path the file name and the keys leading to the text.
+ * @returns true when the text must stay out of the apps.
+ */
+export function isStaffPath(path: readonly string[]): boolean {
+  if (path.slice(1).some(isStaffKey)) return true;
+  const dotted = path.join('.');
+  return staffKeyPaths.some((part) => dotted === part || dotted.startsWith(`${part}.`));
+}
+
+/**
+ * Makes a resource name from a file name and a key path, such as common__home__welcome.
+ * Two underscores join the parts so `a.b_c` and `a_b.c` can't collide.
+ *
+ * @param parts the file name, then each key on the way down.
+ * @returns a name Kotlin accepts as an identifier.
+ */
+export function resourceName(parts: string[]): string {
+  return parts.map((part) => part.replace(/[^A-Za-z0-9]/g, '_')).join('__');
+}
+
+/**
+ * Finds the base keys in one group that are i18next plurals: every key that has `<base>_other`.
+ *
+ * @param keys the keys of one group in a locale file.
+ * @returns the plural base names.
+ */
+export function pluralBases(keys: string[]): Set<string> {
+  const bases = new Set<string>();
+  for (const key of keys) {
+    if (key.endsWith('_other')) bases.add(key.slice(0, -'_other'.length));
+  }
+  return bases;
+}
+
+/**
+ * Splits a key into its plural base and quantity, when it is one of the group's plurals.
+ *
+ * @returns the base and the quantity, or undefined for an ordinary key.
+ */
+function pluralPart(
+  key: string,
+  bases: Set<string>,
+): { base: string; quantity: string } | undefined {
+  for (const ending of pluralEndings) {
+    const base = key.slice(0, -(ending.length + 1));
+    if (key.endsWith(`_${ending}`) && bases.has(base)) return { base, quantity: ending };
+  }
+  return undefined;
+}
+
+/**
+ * Flattens one group of a locale file into app texts, walking down nested groups.
+ *
+ * @param node the group to flatten.
+ * @param path the file name and keys leading to this group.
+ * @param output where the texts are collected.
+ */
+export function flattenGroup(
+  node: { [key: string]: TranslationNode },
+  path: string[],
+  output: AppText[],
+): void {
+  // Step 1: find which keys in this group are plural forms of one text.
+  const bases = pluralBases(Object.keys(node));
+  const pluralTexts = new Map<string, Record<string, string>>();
+
+  for (const [key, value] of Object.entries(node)) {
+    // Step 2: staff texts never reach an app.
+    if (isStaffPath([...path, key])) continue;
+
+    // Step 3: lists, plural forms, plain texts and nested groups each go their own way.
+    const plural = typeof value === 'string' ? pluralPart(key, bases) : undefined;
+    if (Array.isArray(value)) {
+      output.push({ kind: 'array', name: resourceName([...path, key]), items: value });
+    } else if (plural) {
+      const forms = pluralTexts.get(plural.base) ?? {};
+      forms[plural.quantity] = value as string;
+      pluralTexts.set(plural.base, forms);
+      // i18next uses `_zero` whenever the count is 0, but Compose follows the language's plural
+      // rules, which have no zero form in Romanian or English. So the zero text is also its own
+      // string (`<name>_zero`) for screens to show when the count is 0.
+      if (plural.quantity === 'zero') {
+        output.push({ kind: 'string', name: resourceName([...path, key]), text: value as string });
+      }
+    } else if (typeof value === 'string') {
+      output.push({ kind: 'string', name: resourceName([...path, key]), text: value });
+    } else {
+      flattenGroup(value, [...path, key], output);
+    }
+  }
+
+  // Step 4: each plural becomes one entry with all its forms.
+  for (const [base, forms] of pluralTexts) {
+    output.push({ kind: 'plurals', name: resourceName([...path, base]), forms });
+  }
+}
+
+/**
+ * Turns i18next placeholders ({{count}}) into the positional ones Compose fills (%1$s), and
+ * returns the placeholder names in order so the XML can say which number is which.
+ *
+ * @param text one translated text.
+ * @param order the placeholder names already numbered for this text (shared by plural forms).
+ * @returns the text with positional placeholders.
+ */
+export function positionalPlaceholders(text: string, order: string[]): string {
+  return text.replace(/\{\{\s*([A-Za-z0-9_]+)[^}]*\}\}/g, (_match, name: string) => {
+    if (!order.includes(name)) order.push(name);
+    return `%${order.indexOf(name) + 1}$s`;
+  });
+}
+
+/**
+ * Escapes a text for a Compose Multiplatform strings file: the backslash first (the reader turns
+ * `\\n`, `\\t` and `\\uXXXX` into characters and `\\\\` into one backslash), then the XML
+ * characters and the new line. Apostrophes and quotes stay as they are: unlike Android, Compose
+ * reads them literally.
+ *
+ * @param text one text with positional placeholders already in place.
+ * @returns the escaped text.
+ */
+export function escapeResourceText(text: string): string {
+  return text
+    .replace(/\\/g, '\\\\')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\n/g, '\\n');
+}
+
+/**
+ * Writes one app text as XML lines, with a comment naming its placeholders when it has any.
+ *
+ * @param entry the text to write.
+ * @returns the XML lines for it.
+ */
+export function entryXml(entry: AppText): string[] {
+  const order: string[] = [];
+  const format = (text: string) => escapeResourceText(positionalPlaceholders(text, order));
+  let lines: string[];
+  if (entry.kind === 'string') {
+    lines = [`    <string name="${entry.name}">${format(entry.text)}</string>`];
+  } else if (entry.kind === 'array') {
+    const items = entry.items.map((item) => `        <item>${format(item)}</item>`);
+    lines = [`    <string-array name="${entry.name}">`, ...items, '    </string-array>'];
+  } else {
+    const forms = Object.entries(entry.forms).map(
+      ([quantity, text]) => `        <item quantity="${quantity}">${format(text)}</item>`,
+    );
+    lines = [`    <plurals name="${entry.name}">`, ...forms, '    </plurals>'];
+  }
+  const note =
+    order.length > 0
+      ? [`    <!-- ${order.map((name, index) => `%${index + 1} = ${name}`).join(', ')} -->`]
+      : [];
+  return [...note, ...lines];
+}
+
+/**
+ * Builds one whole strings file.
+ *
+ * @param sourceFile the locale file it comes from, named in the header.
+ * @param entries the app texts in it.
+ * @returns the file's contents.
+ */
+export function stringsFile(sourceFile: string, entries: AppText[]): string {
+  const header = [
+    '<?xml version="1.0" encoding="utf-8"?>',
+    `<!-- Generated by scripts/contracts/app-texts.ts from ${sourceFile} (APPS-2b). Don't edit: change the locale file and run npm run apps:texts. -->`,
+    '<resources>',
+  ];
+  return [...header, ...entries.flatMap(entryXml), '</resources>', ''].join('\n');
+}
+
+/**
+ * Lists the locale files the apps use, failing when a file is in no list at all.
+ *
+ * @param fileNames the locale file names without .json.
+ * @returns the file names that become app texts.
+ * @throws Error naming each file that must first be listed as app text, staff or website only.
+ */
+export function appTextFiles(fileNames: string[]): string[] {
+  const unlisted = fileNames.filter(
+    (name) =>
+      !appFiles.includes(name) && !staffFiles.includes(name) && !websiteOnlyFiles.includes(name),
+  );
+  if (unlisted.length > 0) {
+    throw new Error(
+      `List these locale files in scripts/contracts/app-texts.ts as app text, staff or website only: ${unlisted.join(', ')}.`,
+    );
+  }
+  return fileNames.filter((name) => appFiles.includes(name));
+}
+
+/**
+ * Reads one locale file and flattens it into app texts, checking no name is used twice.
+ *
+ * @param root the repository root.
+ * @param source the locale file, relative to the root.
+ * @param fileName its name without .json, the first part of every resource name.
+ * @param seenNames the names already used in this language; the new ones are added.
+ * @returns the app texts in the file.
+ * @throws Error when two texts get the same resource name.
+ */
+function textsOfFile(
+  root: string,
+  source: string,
+  fileName: string,
+  seenNames: Set<string>,
+): AppText[] {
+  const tree = JSON.parse(readFileSync(join(root, source), 'utf8')) as {
+    [key: string]: TranslationNode;
+  };
+  const entries: AppText[] = [];
+  flattenGroup(tree, [fileName], entries);
+  for (const entry of entries) {
+    if (seenNames.has(entry.name))
+      throw new Error(`Two texts share the resource name ${entry.name} (${source}).`);
+    seenNames.add(entry.name);
+  }
+  return entries;
+}
+
+/**
+ * Works out every generated file: its path and contents.
+ *
+ * @param root the repository root.
+ * @returns a map from path (relative to the root) to contents.
+ * @throws Error when two texts in one language get the same resource name.
+ */
+export function buildAppTextFiles(root: string): Map<string, string> {
+  const files = new Map<string, string>();
+  const languages = readdirSync(join(root, localesFolder)).filter((entry) => !entry.includes('.'));
+  for (const language of languages) {
+    const folderName = language === defaultLanguage ? 'values' : `values-${language}`;
+    const fileNames = readdirSync(join(root, localesFolder, language))
+      .filter((entry) => entry.endsWith('.json'))
+      .map((entry) => entry.slice(0, -'.json'.length))
+      .sort();
+    const seenNames = new Set<string>();
+    for (const fileName of appTextFiles(fileNames)) {
+      const source = `${localesFolder}/${language}/${fileName}.json`;
+      const entries = textsOfFile(root, source, fileName, seenNames);
+      files.set(
+        `${composeResourcesFolder}/${folderName}/text_${fileName}.xml`,
+        stringsFile(source, entries),
+      );
+    }
+  }
+  files.set(iosStringCatalog, iosStringCatalogFile(root, languages));
+  return files;
+}
+
+/**
+ * Finds one text by its i18next name (`common:nav.home`) in a language's locale files.
+ *
+ * @param root the repository root.
+ * @param language the language folder, such as ro.
+ * @param key the file, a colon, then the key path with dots.
+ * @returns the text.
+ * @throws Error when the key is missing or is not a plain text.
+ */
+export function lookUpText(root: string, language: string, key: string): string {
+  const [fileName, keyPath = ''] = key.split(':');
+  const tree = JSON.parse(
+    readFileSync(join(root, localesFolder, language, `${fileName}.json`), 'utf8'),
+  ) as TranslationNode;
+  let node: TranslationNode | undefined = tree;
+  for (const part of keyPath.split('.')) {
+    node = typeof node === 'object' && !Array.isArray(node) ? node[part] : undefined;
+  }
+  if (typeof node !== 'string')
+    throw new Error(`The iPhone shell text ${key} is missing in ${language}.`);
+  return node;
+}
+
+/**
+ * Builds the iPhone shell's string catalog (Localizable.xcstrings) from the shell keys.
+ * Romanian is the source language, so iOS falls back to it, like the Compose texts.
+ *
+ * @param root the repository root.
+ * @param languages the language folders in src/locales.
+ * @returns the catalog's contents.
+ */
+export function iosStringCatalogFile(root: string, languages: string[]): string {
+  const strings: Record<string, unknown> = {};
+  for (const key of iosShellKeys) {
+    const localizations: Record<string, unknown> = {};
+    for (const language of [...languages].sort()) {
+      localizations[language] = {
+        stringUnit: { state: 'translated', value: lookUpText(root, language, key) },
+      };
+    }
+    strings[key] = { extractionState: 'manual', localizations };
+  }
+  return `${JSON.stringify({ sourceLanguage: defaultLanguage, strings, version: '1.0' }, null, 2)}\n`;
+}
+
+/**
+ * Lists the generated text files that are on disk now.
+ *
+ * @param root the repository root.
+ * @returns paths relative to the root.
+ */
+function existingTextFiles(root: string): string[] {
+  const resources = join(root, composeResourcesFolder);
+  if (!existsSync(resources)) return [];
+  const paths: string[] = [];
+  for (const folder of readdirSync(resources).filter((entry) => entry.startsWith('values'))) {
+    for (const file of readdirSync(join(resources, folder)).filter((entry) =>
+      entry.startsWith('text_'),
+    )) {
+      paths.push(`${composeResourcesFolder}/${folder}/${file}`);
+    }
+  }
+  return paths;
+}
+
+/**
+ * Compares the generated files with the ones on disk.
+ *
+ * @param root the repository root.
+ * @returns the paths that differ, are missing or should no longer exist.
+ */
+export function staleAppTextFiles(root: string): string[] {
+  const wanted = buildAppTextFiles(root);
+  const stale: string[] = [];
+  for (const [path, contents] of wanted) {
+    const full = join(root, path);
+    if (!existsSync(full) || readFileSync(full, 'utf8') !== contents) stale.push(path);
+  }
+  for (const path of existingTextFiles(root)) {
+    if (!wanted.has(path)) stale.push(path);
+  }
+  return stale;
+}
+
+/**
+ * Writes every generated file and removes text files whose locale file is gone.
+ *
+ * @param root the repository root.
+ * @returns how many files were written.
+ */
+export function writeAppTextFiles(root: string): number {
+  const wanted = buildAppTextFiles(root);
+  for (const path of existingTextFiles(root)) {
+    if (!wanted.has(path)) rmSync(join(root, path));
+  }
+  for (const [path, contents] of wanted) {
+    mkdirSync(join(root, path, '..'), { recursive: true });
+    writeFileSync(join(root, path), contents);
+  }
+  return wanted.size;
+}
+
+/** Runs from the command line: `--check` only compares, otherwise it writes. */
+function main(): void {
+  const root = process.cwd();
+  if (process.argv.includes('--check')) {
+    const stale = staleAppTextFiles(root);
+    if (stale.length > 0) {
+      console.error(
+        `The app texts don't match the locale files. Run npm run apps:texts.\n${stale.join('\n')}`,
+      );
+      process.exit(1);
+    }
+    console.log('The app texts match the locale files.');
+    return;
+  }
+  console.log(`Wrote ${writeAppTextFiles(root)} app text files.`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) main();

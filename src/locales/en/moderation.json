@@ -2,7 +2,7 @@
   "queue": {
     "documentTitle": "Report queue · {{productName}}",
     "heading": "Report queue",
-    "intro": "Most urgent first. Our own moderators act on reports. The only automatic check is on pictures: it holds a flagged picture for a moderator and never decides on its own.",
+    "intro": "Most urgent first. Our moderators act on reports. The only automatic check is on pictures: it holds a flagged picture for a moderator and never decides alone.",
     "grouped": "Reports about the same item are grouped into one case.",
     "notAllowed": "Only moderation staff can see the queue.",
     "loading": "Loading the queue…",
@@ -124,7 +124,7 @@
     "heading": "Case {{reference}}",
     "back": "Back to the queue",
     "loading": "Loading the case…",
-    "notFound": "There is no case here, or it is not one you can see.",
+    "notFound": "No case here, or not one you can see.",
     "notAllowed": "Only moderation staff can open a case.",
     "summaryOrder": "{{what}}. A removal order from an authority, received {{when}}. The one-hour clock started on receipt.",
     "summaryPicture": "{{what}}. Held by the picture check {{when}}; nobody else has seen it.",
@@ -139,18 +139,18 @@
     "decisionsHeading": "Decisions",
     "noDecisions": "No decision yet.",
     "decisionBy": "{{action}} · @{{handle}} · {{when}}",
-    "decidedNotice": "This case is decided: {{action}}. Appeals come with S1-E10-07; until then the person can challenge it through Contact us.",
+    "decidedNotice": "Decided: {{action}}. The person can appeal from Reports and decisions.",
     "form": {
       "heading": "Decision",
       "legend": "What do you decide?",
       "actionMissing": "Choose an action first.",
       "note": "Note for the case log (required)",
-      "noteHint": "What you checked and why you chose this action. Only staff can read it.",
+      "noteHint": "What you checked and why this action. Staff only.",
       "noteMissing": "Write a note to send the decision.",
       "send": "Send decision",
       "sending": "Sending…",
-      "sent": "Decision saved. The case is closed and its reports with it.",
-      "nextSteps": "The action is carried out at once: a warning, a suspension, a ban, hiding or removing. The person gets a statement of reasons, each reporter is told the outcome, and anyone who used the public form gets an email.",
+      "sent": "Decision saved. Case and its reports closed.",
+      "nextSteps": "The action applies at once: warning, suspension, ban, hiding or removal. The person gets a statement of reasons, each reporter hears the outcome and public-form users get an email.",
       "suspensionDays": "For how long?",
       "days_1": "1 day",
       "days_7": "7 days",
@@ -158,12 +158,12 @@
       "daysMissing": "Choose how long the suspension lasts.",
       "daysChoose": "Choose…",
       "message": "What we tell the person (required)",
-      "messageHint": "This goes into their statement of reasons: what happened and why, in plain words they understand. Don’t name the reporter.",
-      "messageMissing": "Write what we tell the person. Every decision except “No action” sends them a statement of reasons."
+      "messageHint": "Goes into their statement of reasons: what happened and why, in plain words. Don’t name the reporter.",
+      "messageMissing": "Write what we tell the person. Every decision but “No action” sends a statement of reasons."
     },
-    "summary": "{{what}}. Reports: {{count}}, the first received {{when}}. Reports about the same item are grouped here.",
+    "summary": "{{what}}. Reports: {{count}}, first received {{when}}. Reports on the same item are grouped here.",
     "statementsHeading": "Statement of reasons",
-    "noStatement": "No statement was sent: either the decision was “No action”, or the authority’s order said not to tell the uploader.",
+    "noStatement": "No statement sent: the decision was “No action”, or the authority’s order said not to tell the uploader.",
     "summaryReturning": "{{what}}. Flagged {{when}}: this account signed up from the same scrambled IP as an account banned in the last 30 days. Nobody was blocked; decide whether it is the same person.",
     "sections": {
       "reportedContent": "Reported content",
@@ -187,7 +187,7 @@
   },
   "failures": {
     "not_allowed": "You can’t do this. Only moderation staff can, and safeguarding cases need the safeguarding permission.",
-    "refused": "The database refused it: the note may be empty, the case may already be decided, or the story may already be restricted, hidden or removed.",
+    "refused": "The database refused: the note may be empty, the case already decided, or the story already restricted, hidden or removed.",
     "unreachable": "Couldn’t reach our server. Try again.",
     "not_built": "This isn’t built yet."
   },
@@ -218,7 +218,7 @@
   "moderatedItem": {
     "hidden": "The item is hidden: the writer and staff still see it.",
     "removed": "The item is removed: only staff see it; everyone else sees “[Removed by the moderation team]”.",
-    "explain": "Staff never edit a writer’s words. Restoring brings the item back as it was.",
+    "explain": "Staff never edit a writer’s words. Restoring brings the item back unchanged.",
     "restore": "Restore",
     "restoreReason": "Why is it restored?",
     "restoreConfirm": "Restore the item",
@@ -244,7 +244,7 @@
     "orderUnmatched": "The address matched nothing we host: check it below.",
     "openCase": "Open case {{reference}}",
     "unmatchedHeading": "Notices to check by hand",
-    "unmatchedIntro": "The address in these notices matched nothing we host. Check each one, act on the content if you find it, then close the notice with what you found.",
+    "unmatchedIntro": "These notices’ addresses matched nothing we host. Check each, act on the content if found, then close the notice with what you found.",
     "receivedAt": "Received {{when}}",
     "actBy": "Act by {{when}}",
     "close": "Close",
@@ -267,7 +267,7 @@
   },
   "orders": {
     "heading": "Removal order",
-    "intro": "EU law gives us one hour from receipt to take the item down. Emergency disable takes it down everywhere at once, keeps it for six months for the authorities, and tells the authority by email.",
+    "intro": "EU law gives us one hour from receipt to take the item down. Emergency disable removes it everywhere at once, keeps it six months for the authorities and emails the authority.",
     "received": "Received",
     "deadline": "Deadline",
     "alerted": "Alerted",
@@ -280,7 +280,7 @@
     "notYet": "Not yet",
     "yes": "Yes",
     "no": "No",
-    "nobodyOnCall": "Nobody was on call, so everyone on call was alerted at once.",
+    "nobodyOnCall": "Nobody was on call, so everyone with on-call permission was alerted at once.",
     "onCall": "On call: @{{handle}}.",
     "acknowledged": "Acknowledged {{when}}.",
     "escalated": "Nobody acknowledged it in time, so it went to the whole team at {{when}}.",
@@ -289,14 +289,14 @@
     "note": "Note for the case log (required)",
     "tellUploader": "Tell the uploader (untick only if the order says not to)",
     "message": "What we tell the uploader (required)",
-    "messageHint": "Their statement of reasons. Name the authority and the order; don’t add anything the order asks us to keep confidential.",
+    "messageHint": "Their statement of reasons. Name the authority and the order; add nothing the order asks us to keep confidential.",
     "missing": "Write a note, and the message to the uploader if they are told.",
     "disable": "Emergency disable",
     "disabling": "Taking it down…",
-    "done": "Taken down everywhere. The item is kept for six months and the authority is being told.",
+    "done": "Taken down everywhere. Kept six months; the authority is being told.",
     "failures": {
       "not_allowed": "Only staff on call for removal orders can use Emergency disable.",
-      "refused": "The database refused it: the case may already be decided, or the note is empty.",
+      "refused": "The database refused: the case may be decided, or the note is empty.",
       "unreachable": "Couldn’t reach our server. Try again now: the one-hour clock is running.",
       "not_built": "This isn’t built yet."
     }
@@ -312,7 +312,7 @@
       "decide": "Decide the case. The decision and the statement of reasons follow the usual rules."
     },
     "contactsHeading": "Support contacts for the person ({{country}})",
-    "contactsFallback": "We have no contacts for their country yet, so these are Romania’s. The gap is noted for the safety contacts list.",
+    "contactsFallback": "No contacts for their country yet, so these are Romania’s. The gap is noted for the safety contacts list.",
     "noContacts": "No contacts are stored for this country.",
     "kinds": {
       "child_helpline": "Children’s helpline",
@@ -335,14 +335,14 @@
     "referralNote": "Note (optional)",
     "logReferral": "Log the referral",
     "move": "Move to safeguarding",
-    "moveIntro": "If this case is about a child at risk, move it to the safeguarding lane. Only staff with the safeguarding permission will see it.",
+    "moveIntro": "If this case is about a child at risk, move it to safeguarding. Only staff with that permission will see it.",
     "moveReason": "Why does it belong in safeguarding?",
     "moveConfirm": "Move the case",
     "moved": "Moved to safeguarding. Staff with that permission now handle it."
   },
   "decisionEmails": {
     "heading": "Decision emails waiting: {{count}}",
-    "intro": "People who used the public report form are told the decision by email. These didn’t leave after the decision; send them now.",
+    "intro": "Public-form reporters get the decision by email. These didn’t send after the decision; send them now.",
     "send": "Send waiting decision emails",
     "sending": "Sending…",
     "result": "Sent: {{sent}}. Failed: {{failed}} (still waiting)."
@@ -350,11 +350,11 @@
   "onCall": {
     "documentTitle": "On call · {{productName}}",
     "heading": "On call",
-    "intro": "Who answers a removal order from an authority. The person on call is alerted first; if nobody acknowledges within 15 minutes, everyone with the on-call permission is alerted. With nobody on call, everyone is alerted at once.",
+    "intro": "Who answers authority removal orders. The person on call is alerted first; with no acknowledgement in 15 minutes, everyone with on-call permission is. With nobody on call, everyone is alerted at once.",
     "notAllowed": "Only staff can see the on-call rota.",
     "loading": "Loading the rota…",
     "onCallNow": "On call now: @{{handle}}.",
-    "nobodyNow": "Nobody is on call right now. An order arriving now alerts everyone with the on-call permission.",
+    "nobodyNow": "Nobody on call now. An order now alerts everyone with on-call permission.",
     "shiftsHeading": "Shifts",
     "noShifts": "No shifts ahead.",
     "shiftTimes": "from {{from}} to {{to}}",
@@ -364,7 +364,7 @@
     "removeReason": "Why is the shift removed?",
     "removeConfirm": "Remove the shift",
     "gapsHeading": "Gaps in the next 14 days",
-    "noGaps": "Someone is on call for the whole of the next 14 days.",
+    "noGaps": "Someone is on call for all of the next 14 days.",
     "gap": "Nobody from {{from}} to {{to}}",
     "addHeading": "Add a shift",
     "person": "Who",
@@ -376,7 +376,7 @@
     "add": "Add the shift",
     "failures": {
       "not_allowed": "Only owners and admins can change the rota.",
-      "refused": "The database refused it: the person may not have the on-call permission, or the shift overlaps another.",
+      "refused": "The database refused: the person may lack on-call permission, or the shift overlaps another.",
       "unreachable": "Couldn’t reach our server. Try again.",
       "not_built": "This isn’t built yet."
     }
@@ -384,12 +384,12 @@
   "claims": {
     "heading": "Who is on it",
     "nobody": "Nobody has claimed this case.",
-    "mine": "You have claimed this case. Others see it is yours for the next hour.",
+    "mine": "Claimed. Others see it’s yours for the next hour.",
     "someone": "@{{handle}} is working on this case.",
     "claim": "Claim this case",
     "takeOver": "Take over",
     "release": "Release",
-    "refused": "Someone else claimed this case less than an hour ago. Ask them, or try again later.",
+    "refused": "Someone claimed this under an hour ago. Ask them, or try later.",
     "pill": "Claimed by @{{handle}}",
     "cellMine": "You",
     "cellNone": "Not claimed",
@@ -402,7 +402,7 @@
     "show": "Show the picture",
     "hide": "Blur the picture",
     "matchHidden": "This picture matched known child sexual abuse material. It is never shown, and its file has been deleted. Follow the safeguarding steps; the evidence is kept in the safeguarding section.",
-    "unreadable": "Couldn’t open the picture. Try again in a moment.",
+    "unreadable": "Couldn’t open the picture. Try again.",
     "kind": "Kind",
     "kinds": {
       "cover": "Story cover",
@@ -432,8 +432,8 @@
     "provider": "Checked by",
     "noProvider": "Not checked yet",
     "story": "Story",
-    "decisionHint": "No action approves the picture and shows it. Any other decision removes it, and the uploader gets a statement of reasons.",
-    "reviewersOnly": "Only staff with the picture review permission can see this picture. You can still read what the check flagged."
+    "decisionHint": "No action approves and shows the picture. Any other decision removes it, and the uploader gets a statement of reasons.",
+    "reviewersOnly": "Only staff with picture review permission see this picture. What the check flagged is still readable."
   },
   "appeals": {
     "documentTitle": "Appeals · {{productName}}",
@@ -463,7 +463,7 @@
     "decidedBy": "Appeal decided by",
     "notYours": "You made the original decision, so another moderator decides this appeal.",
     "sameDecider": "Same moderator",
-    "ownerReviewNeeded": "The moderator who made the original decision also decided this appeal, because nobody else could. The owner reviews it.",
+    "ownerReviewNeeded": "The original moderator also decided this appeal, as nobody else could. The owner reviews it.",
     "ownerReviewed": "The owner reviewed this decision.",
     "markReviewed": "Mark as reviewed",
     "marking": "Saving…",
@@ -503,7 +503,7 @@
     "noTitle": "Not given by the service",
     "chapter": "In the chapter",
     "link": "The writer’s link",
-    "decisionHint": "Open the link in a new tab to judge it; nothing from the service loads on this page. Removing the item takes away this one card, and the chapter stays up."
+    "decisionHint": "Open the link in a new tab to judge it; nothing from the service loads here. Removing takes away this card only; the chapter stays."
   },
   "message": {
     "heading": "The reported message and the 20 before it",
@@ -511,16 +511,16 @@
     "listLabel": "Messages, oldest first",
     "reported": "Reported",
     "gone": "These messages have been deleted since the report.",
-    "loadFailed": "Couldn’t load the messages. Try again in a moment.",
-    "loggedHint": "Private messages are shown only in a case about one, and every time you open them it’s written in the audit log.",
-    "decisionHint": "Removing the item takes away the reported message only; the chat and the other messages stay."
+    "loadFailed": "Couldn’t load the messages. Try again.",
+    "loggedHint": "Private messages show only in a case about one, and each opening goes in the audit log.",
+    "decisionHint": "Removing takes away only the reported message; the chat and other messages stay."
   },
   "pictures": {
     "documentTitle": "Pictures to check · {{productName}}",
     "heading": "Pictures to check",
     "intro": "Every picture in an All ages or 13+ story, and every picture from someone under 16, waits here after the automatic check. Nobody else sees it until you decide.",
     "guidance": "Approve any picture that fits the story’s rating: drawings, illustrations, vectors and photos of places and things. Reject a picture that shows a real person or a celebrity. Sexual pictures are allowed only as drawings in 18+ stories. If a character could look under 18, press Reject.",
-    "notAllowed": "Only staff with the picture review permission can check pictures. An owner or admin gives it on Staff › Roles.",
+    "notAllowed": "Only staff with picture review permission can check pictures. An owner or admin grants it in Staff › Roles.",
     "loading": "Loading the pictures…",
     "none": "No pictures are waiting.",
     "listLabel": "Pictures waiting for a decision",
@@ -553,7 +553,7 @@
     "rejectPreview": "The uploader will read:",
     "rejectIncomplete": "Choose what the image shows and write a note.",
     "rejectSubmit": "Reject and remove",
-    "rejectMessage": "Your picture wasn’t approved because it doesn’t follow our community guidelines (it shows: {{reason}}), so we’ve removed it. You’re welcome to upload another picture. Read our guidelines here: {{link}}",
+    "rejectMessage": "The picture wasn’t approved: it breaks our community guidelines (it shows: {{reason}}), so we removed it. Upload another any time. Guidelines: {{link}}",
     "cancel": "Cancel",
     "reasons": {
       "photograph": "a photograph",
@@ -565,7 +565,7 @@
       "hate": "hate",
       "other": "something else the guidelines don’t allow"
     },
-    "openedNote": "Opening a picture here is in the audit log, and the owner is told.",
+    "openedNote": "Opening a picture here goes in the audit log, and the owner is told.",
     "policeDescription": "Describe the image in a few words for the police.",
     "policeDescriptionHint": "The image is deleted at once, so this is what the police will read. Say plainly what it shows.",
     "minorWarning": "This deletes the image at once; it is never kept. We keep the evidence for 5 years: the case, the account, the times, the file’s fingerprint and your description. The account is closed for good and the case moves to safeguarding, where it is reported to the police.",
@@ -606,7 +606,7 @@
   },
   "accountLinks": {
     "heading": "Possible returning user",
-    "intro": "Accounts we think may belong to the same person. A match on the scrambled sign-up IP adds one automatically; you can link another account you believe is the same person, or remove a wrong link. Only moderation staff see this.",
+    "intro": "Accounts that may belong to the same person. A scrambled sign-up IP match adds one automatically; link another you believe is the same person, or remove a wrong link. Moderation staff only.",
     "none": "No linked accounts.",
     "sources": {
       "sign_up_ip": "Same sign-up IP",
@@ -624,7 +624,7 @@
     "handleMissing": "Write the other account’s username.",
     "reasonLabel": "Why do you think it is the same person? (required)",
     "linkConfirm": "Link account",
-    "refused": "Couldn’t change the link: check the username exists, isn’t this case’s own account and isn’t already linked, and that you wrote a reason.",
+    "refused": "Couldn’t change the link: check the username exists, isn’t this case’s account, isn’t already linked, and that a reason is written.",
     "automaticReason": "Signed up from the same scrambled IP address as this account, banned in the last 30 days."
   },
   "panel": {

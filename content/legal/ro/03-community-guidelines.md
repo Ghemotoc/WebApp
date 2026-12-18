@@ -1,6 +1,6 @@
 # Regulile comunității
 
-**Versiunea 1.1, 12 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.2, 18 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -27,11 +27,14 @@ Se aplică peste tot: povești, capitole, comentarii, forumuri, spații, profilu
 
 Un personaj negativ poate fi plin de ură. Un narator poate face lucruri groaznice. O poezie poate rămâne în disperare. Asta e literatură și e binevenită aici când e clasificată și marcată cinstit.
 
+Și ideile politice de orice fel sunt binevenite. Le poți discuta, critica sau arăta într-o poveste, inclusiv prin personaje care cred în ele. Aceeași regulă e valabilă pentru toate părțile: nu permitem folosirea unei povești, a unei poezii sau a unei postări ca să răspândească ura sau să împingă oamenii spre ea.
+
 Conținutului întunecat îi punem o singură întrebare: e acolo ca să spună o poveste sau ca să facă rău? Conținutul nu e permis, oricare i-ar fi clasificarea, când:
 
 - sexualizează pe cineva sub 18 ani, în orice fel (secțiunea 3);
 - dă instrucțiuni reale, care pot fi folosite, pentru un rău grav: fabricarea de arme sau explozibili, metode de sinucidere sau de autovătămare ori ascunderea unui abuz;
 - laudă grupări teroriste sau extremiste violente ori atacuri reale sau recrutează pentru ele;
+- promovează extremismul de dragul extremismului, din orice parte, ori îndeamnă la ură, discriminare sau violență împotriva oamenilor pentru cine sunt, inclusiv la infracțiuni motivate de ură;
 - atacă, amenință sau sexualizează o persoană reală ori îi dezvăluie informațiile private;
 - există doar ca să șocheze sau să degradeze, fără nicio poveste în jur.
 

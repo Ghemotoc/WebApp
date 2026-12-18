@@ -2,10 +2,10 @@
   "pageName": "Contactează-ne",
   "titleLine1": "Scrie-ne",
   "titleLine2": "un mesaj.",
-  "lead": "O întrebare, o problemă cu contul sau ceva legat de date: o persoană citește fiecare mesaj și răspunde prin email.",
+  "lead": "Întrebări despre cont sau date? Un om citește fiecare mesaj și răspunde prin email.",
   "notes": {
     "reportTitle": "Raportezi ceva?",
-    "reportText": "Folosește Raportează de lângă el: ajunge direct la moderatori.",
+    "reportText": "Folosește Raportează de lângă el. Ajunge direct la moderatori.",
     "timeTitle": "În cel mult o lună",
     "timeText": "De obicei mult mai repede."
   },
@@ -21,29 +21,29 @@
     "message": "Mesaj",
     "messageHint": "Cel mult {{max}} de caractere.",
     "messageMissing": "Scrie mai întâi mesajul.",
-    "messageTooLong": "E prea lung. Păstrează-l sub 4.000 de caractere.",
+    "messageTooLong": "Prea lung. Sub 4.000 de caractere.",
     "email": "Email",
-    "emailHint": "Răspundem la această adresă și îți trimitem o referință.",
+    "emailHint": "Răspunsul și o referință ajung la această adresă.",
     "emailInvalid": "Verifică adresa de email.",
-    "signedInAs": "Răspunsul ajunge la {{email}}. Numele de utilizator și ID-ul de utilizator merg cu mesajul, niciodată data nașterii sau verificarea vârstei.",
+    "signedInAs": "Răspunsul ajunge la {{email}}. Numele de utilizator și ID-ul pleacă odată cu mesajul; data nașterii și verificarea vârstei niciodată.",
     "website": "Lasă acest câmp gol",
     "send": "Trimite mesajul",
     "sending": "Se trimite…"
   },
   "sent": {
     "heading": "Mesaj trimis",
-    "body": "O confirmare cu referința {{reference}} e pe drum. Păstreaz-o în caz că scrii din nou despre același lucru.",
+    "body": "Vine o confirmare cu referința {{reference}}. Păstreaz-o pentru mesajele următoare.",
     "again": "Trimite alt mesaj"
   },
   "failures": {
-    "invalid": "Ceva din mesaj a fost refuzat. Verifică câmpurile și încearcă din nou.",
-    "unsent": "Nu am putut trimite mesajul acum. Încearcă din nou în câteva minute sau scrie-ne direct la {{supportEmail}}.",
+    "invalid": "Mesajul a fost refuzat. Verifică câmpurile și încearcă din nou.",
+    "unsent": "Nu am putut trimite. Încearcă din nou peste câteva minute sau scrie la {{supportEmail}}.",
     "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou."
   },
   "otherWays": {
     "heading": "Alte căi",
     "report": "Raportează ceva, fără cont",
     "help": "Ajutor: răspunsuri la întrebările frecvente",
-    "bug": "Raportează o eroare: ceva nu merge? Spune-ne într-un minut"
+    "bug": "Raportează o eroare: spune-ne ce nu merge"
   }
 }

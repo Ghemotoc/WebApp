@@ -80,7 +80,7 @@ test.describe('support tickets (S1-E11-13, ADMIN-2h1)', () => {
       .getByLabel('Message', { exact: true })
       .fill(`I saved three chapters yesterday ${stamp}.`);
     await page.getByRole('button', { name: 'Send' }).click();
-    await expect(page.getByText(/Sent\. Your request is #\d+/)).toBeVisible();
+    await expect(page.getByText(/Sent as request #\d+/)).toBeVisible();
     await page.getByRole('link', { name: 'Open a request' }).click();
     await expect(page.getByRole('heading', { name: subject })).toBeVisible();
     // The request number ends the breadcrumb and sits in the meta line under the subject, after the

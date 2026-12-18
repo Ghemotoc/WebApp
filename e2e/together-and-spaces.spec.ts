@@ -55,7 +55,7 @@ test.describe('Together and spaces (BOOKS-7)', () => {
     const more = page.getByRole('region', { name: 'More spaces' });
     await more.getByRole('button', { name: 'Ask to join Fantasy writers’ circle' }).click();
     const asked = more.getByRole('button', {
-      name: 'Asked to join Fantasy writers’ circle. Press to take back the request.',
+      name: 'Asked to join Fantasy writers’ circle. Press to withdraw.',
     });
     await expect(asked).toHaveAttribute('aria-pressed', 'true');
     await asked.click();

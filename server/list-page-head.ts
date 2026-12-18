@@ -21,8 +21,11 @@
  *   …_seo_fix_5_list_pages_in_search.sql). A thin tag page still opens for people;
  * - in the first HTML: the heading, the description and links to the newest 12 listed stories,
  *   so crawlers that never run JavaScript (Bing's, most AI crawlers) read real words and links.
- * Language: Romanian, as app-page-head.ts does: the interface opens in Romanian for everyone
- * (CLAUDE.md, decided 17 Oct 2026) and these addresses carry no language of their own.
+ * Language (LANG-2; Robert, 17 Dec 2026: English is the default, other languages on top): the
+ * plain address is the English page and "/ro/discover/…" the Romanian one, each with its own
+ * words, canonical link and hreflang links to the other (server/app-page-language.ts). The
+ * English words use what people search for ("read free online", Robert, 17 Dec 2026: the
+ * keyword research's words).
  * Who calls it: functions/discover/c/[slug].ts, functions/discover/t/[tag].ts and
  * functions/discover/g/[genre].ts on Cloudflare
  * Pages, and server/pages-functions-plugin.ts locally.
@@ -31,6 +34,8 @@
  * If the database can't be reached the page still goes out, unchanged: it always loads.
  * Never logged: the request or the visitor (CLAUDE.md rule 12).
  */
+import englishSearchPages from '../src/locales/en/searchPages.json';
+import englishWriting from '../src/locales/en/writing.json';
 import romanianSearchPages from '../src/locales/ro/searchPages.json';
 import romanianWriting from '../src/locales/ro/writing.json';
 import { searchTitleExtras } from '../src/lib/searchTitleWords.ts';
@@ -49,14 +54,22 @@ import {
   withMarkedTitle,
   type WebsiteHead,
 } from './website-head.ts';
+import {
+  appPageAddressOf,
+  appPageAlternates,
+  appPagePathIn,
+  type AppPageLanguage,
+} from './app-page-language.ts';
 
 /** The kinds of list page with a head of their own. */
 export type ListPageKind = 'category' | 'tag' | 'genre';
 
-/** A list page's address: its kind and its key as the address spells it (decoded). */
+/** A list page's address: its kind, its key as the address spells it (decoded) and language. */
 export interface ListPageAddress {
   kind: ListPageKind;
   key: string;
+  /** "en" at the plain address, "ro" under "/ro" (LANG-2). */
+  language: AppPageLanguage;
 }
 
 /** One story the first HTML links to. */
@@ -70,8 +83,10 @@ export interface ListPageHead {
   kind: ListPageKind;
   /** The category's slug, or the tag as first written: the page's canonical key. */
   key: string;
-  /** The tag as written, or the genre's Romanian name; null for a category (interface text). */
+  /** The tag as written, or the genre's name in the page's language; null for a category. */
   name: string | null;
+  /** The page's language (LANG-2). */
+  language: AppPageLanguage;
   /** How many stories on it search engines may list. */
   storyCount: number;
   /** Staff's line under the title, or null. */
@@ -106,11 +121,16 @@ const tagPattern = /^[^/<>"]{1,40}$/u;
  * Reads a category or tag address from a path.
  *
  * @param pathname - the request's path, for example "/discover/c/poetry",
- *   "/discover/t/set%20in%20Romania" or "/discover/g/fantasy"
- * @returns the kind and the key (a tag decoded, "set in Romania"), or null for any other path
+ *   "/discover/t/set%20in%20Romania", "/discover/g/fantasy" or "/ro/discover/g/fantasy"
+ * @returns the kind, the key (a tag decoded, "set in Romania") and the language, or null for any
+ *   other path
  */
 export function parseListPageAddress(pathname: string): ListPageAddress | null {
-  const match = /^\/discover\/([ctg])\/([^/]+)\/?$/.exec(pathname);
+  // Step 0: the language in front, if any (LANG-2); a language with no app pages has none.
+  const address = appPageAddressOf(pathname);
+  if (address === null) return null;
+  const { language } = address;
+  const match = /^\/discover\/([ctg])\/([^/]+)\/?$/.exec(address.path);
   if (match === null) return null;
   // Step 1: the key as written in the address, decoded ("%20" is a space).
   let key: string;
@@ -120,9 +140,11 @@ export function parseListPageAddress(pathname: string): ListPageAddress | null {
     return null;
   }
   // Step 2: only keys that could name a category or a tag; the database decides whether one does.
-  if (match[1] === 'c') return categorySlugPattern.test(key) ? { kind: 'category', key } : null;
-  if (match[1] === 'g') return genreSlugPattern.test(key) ? { kind: 'genre', key } : null;
-  return tagPattern.test(key) ? { kind: 'tag', key } : null;
+  if (match[1] === 'c') {
+    return categorySlugPattern.test(key) ? { kind: 'category', key, language } : null;
+  }
+  if (match[1] === 'g') return genreSlugPattern.test(key) ? { kind: 'genre', key, language } : null;
+  return tagPattern.test(key) ? { kind: 'tag', key, language } : null;
 }
 
 /** The shape story_list_search_head() answers with. */
@@ -162,17 +184,58 @@ export async function fetchListPageHead(
   // Step 2: no such list has no head.
   const row = (await response.json()) as ListHeadRow | null;
   if (row === null || typeof row.key !== 'string' || row.key === '') return null;
-  return listPageHeadFrom(row, address.kind);
+  const head = listPageHeadFrom(row, address);
+  // Step 3: an English genre page takes the genre's English name (the function answers the
+  // Romanian one).
+  if (address.kind === 'genre' && address.language === 'en') {
+    head.name = (await fetchEnglishGenreName(settings, head.key)) ?? head.name;
+  }
+  return head;
+}
+
+/**
+ * Reads a genre's English name from the public genres table.
+ *
+ * @param settings - the Supabase address and public anon key
+ * @param slug - the genre's slug
+ * @returns the name, or null when the genre can't be read (the Romanian name then stands)
+ * Errors: none; a failed read returns null.
+ */
+async function fetchEnglishGenreName(
+  settings: DatabaseSettings,
+  slug: string,
+): Promise<string | null> {
+  const query = `slug=eq.${encodeURIComponent(slug)}&select=name_en`;
+  const response = await fetch(`${settings.supabaseUrl}/rest/v1/genres?${query}`, {
+    headers: { apikey: settings.anonKey, Authorization: `Bearer ${settings.anonKey}` },
+  });
+  if (!response.ok) return null;
+  const rows = (await response.json()) as { name_en?: unknown }[];
+  const name = rows[0]?.name_en;
+  return typeof name === 'string' && name !== '' ? name : null;
+}
+
+/**
+ * The locale words a list page is written in.
+ *
+ * @param language - the page's language
+ * @returns the search page sentences and the category names
+ */
+function listWordsIn(language: AppPageLanguage) {
+  return language === 'ro'
+    ? { searchPages: romanianSearchPages, writing: romanianWriting }
+    : { searchPages: englishSearchPages, writing: englishWriting };
 }
 
 /**
  * Turns the database's answer into a head, keeping only well-formed stories.
  *
  * @param row - the answer
- * @param kind - the page's kind
+ * @param address - the page's kind and language
  * @returns the head
  */
-function listPageHeadFrom(row: ListHeadRow, kind: ListPageKind): ListPageHead {
+function listPageHeadFrom(row: ListHeadRow, address: ListPageAddress): ListPageHead {
+  const { kind, language } = address;
   const stories = (row.stories ?? []).flatMap((story) =>
     typeof story.title === 'string' && typeof story.slug === 'string'
       ? [{ title: story.title, slug: story.slug }]
@@ -182,6 +245,7 @@ function listPageHeadFrom(row: ListHeadRow, kind: ListPageKind): ListPageHead {
     kind,
     key: row.key ?? '',
     name: typeof row.name === 'string' ? row.name : null,
+    language,
     storyCount: typeof row.story_count === 'number' ? row.story_count : 0,
     line: typeof row.line === 'string' && row.line.trim() !== '' ? row.line.trim() : null,
     isListed: row.is_listed === true,
@@ -190,8 +254,8 @@ function listPageHeadFrom(row: ListHeadRow, kind: ListPageKind): ListPageHead {
 }
 
 /**
- * The page's name as its screen shows it: the category's Romanian name from the writing locale
- * file (its slug, spaced, for a category added before its name was), or "#" and the tag.
+ * The page's name as its screen shows it: the category's name in the page's language from the
+ * writing locale file (its slug, spaced, for a category added before its name was), or "#" and the tag.
  *
  * @param head - the list's head
  * @returns the name
@@ -200,7 +264,7 @@ export function listPageName(head: ListPageHead): string {
   if (head.kind === 'tag') return `#${head.name ?? head.key}`;
   // SEO-FIX-6: a genre's name comes from the database, so a new genre needs no code change.
   if (head.kind === 'genre') return head.name ?? head.key.replaceAll('_', ' ');
-  const names: Record<string, string> = romanianWriting.categories;
+  const names: Record<string, string> = listWordsIn(head.language).writing.categories;
   return names[head.key] ?? head.key.replaceAll('_', ' ');
 }
 
@@ -215,7 +279,7 @@ export function listPageName(head: ListPageHead): string {
 export function listPageDescription(head: ListPageHead, siteName: string): string {
   if (head.line !== null) return head.line;
   // Step 1: the sentence for the page's kind, with its name and the site's name.
-  const words = romanianSearchPages.listPages;
+  const words = listWordsIn(head.language).searchPages.listPages;
   const name = head.kind === 'tag' ? (head.name ?? head.key) : listPageName(head);
   // SEO-FIX-6: genres take their own sentence ("Fantasy: povești de citit gratuit…").
   const sentence = words[head.kind]
@@ -247,7 +311,7 @@ export function listWebsiteHead(head: ListPageHead, siteName: string): WebsiteHe
     title: name,
     tabTitle: name,
     description,
-    language: 'ro',
+    language: head.language,
     // A thin page (too few listed stories) says noindex; people can still open it.
     isHidden: !head.isListed,
     homeExtras: null,
@@ -279,7 +343,8 @@ export function visibleListWords(
         `<li><a href="/s/${encodeURIComponent(story.slug)}">${escapeHtml(story.title)}</a></li>`,
     )
     .join('');
-  const heading = `<h2>${escapeHtml(romanianSearchPages.listPages.storiesHeading)}</h2>`;
+  const storiesHeading = listWordsIn(head.language).searchPages.listPages.storiesHeading;
+  const heading = `<h2>${escapeHtml(storiesHeading)}</h2>`;
   return words.replace('</main>', `${heading}<ul>${links}</ul></main>`);
 }
 
@@ -288,7 +353,7 @@ export function visibleListWords(
  * links encode it (src/features/discovery/lib/listAddresses.ts).
  *
  * @param head - the list's head
- * @returns the path
+ * @returns the path in no language ("/discover/g/romance"); appPagePathIn() puts the language in
  */
 export function listPagePath(head: ListPageHead): string {
   const letters: Record<ListPageKind, string> = { category: 'c', tag: 't', genre: 'g' };
@@ -354,10 +419,13 @@ function listPageResponse(
   const siteName = siteNameOf(html);
   const website = listWebsiteHead(head, siteName);
   if (website.isHidden) page.headers.set('X-Robots-Tag', 'noindex');
+  // LANG-2: the page names itself canonical in its own language and links its other languages.
+  const path = listPagePath(head);
   const tags = websiteHeadTags(website, {
-    url: `${page.origin}${listPagePath(head)}`,
+    url: `${page.origin}${appPagePathIn(head.language, path)}`,
     siteName,
     origin: page.origin,
+    alternates: appPageAlternates(page.origin, path),
   });
   // "Poezie · De citit gratuit, capitol cu capitol · SiteName" (SEO-FIX-4's 50 to 60 rule).
   const title = documentTitleOf(website, siteName, searchTitleExtras(head.kind, website.language));
