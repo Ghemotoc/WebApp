@@ -132,14 +132,26 @@
     },
     "hidden": [
       {
-        "feature": "age_check_social_login_media_embeds",
+        "feature": "age_check",
         "sections": [],
         "passages": {
           "en": [
-            "Parts we don’t fully control. Some parts of ghemotoc come from other companies: the Didit age check page"
+            "The Didit age check page, used only where the age check applies, comes from another company too."
           ],
           "ro": [
-            "Părți pe care nu le controlăm pe deplin. Unele părți din ghemotoc vin de la alte companii: pagina Didit"
+            "Pagina Didit pentru verificarea vârstei, folosită doar unde se aplică verificarea vârstei, vine tot de la altă companie."
+          ]
+        }
+      },
+      {
+        "feature": "media_embeds",
+        "sections": [],
+        "passages": {
+          "en": [
+            "Music and video you choose to play come from other services too."
+          ],
+          "ro": [
+            "Muzica și videoclipurile pe care alegi să le pornești vin tot de la alte servicii."
           ]
         }
       }
