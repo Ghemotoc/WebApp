@@ -113,9 +113,25 @@ Decode with `Json { ignoreUnknownKeys = true }`. A failure answer (`EmbedFailure
 To use another schema, add its name to the allowlist and run `npm run apps:api`; a staff schema
 is refused. CI (`npm run apps:api:check`) fails when they drift.
 
+## Shared rules (APPS-2d)
+
+A few rules live in TypeScript on the website and in Kotlin in the apps, in
+`shared/core/.../tech/ghemotoc/core/rules/`: the age rules by country (`AgeRules.kt`), reading a
+date of birth and working out an age (`BirthDate.kt`), splitting a chapter into blocks for comments
+and shared spots (`ChapterBlocks.kt`) and the size a cover title takes so whole words fit
+(`CoverTitle.kt`). They are ports, so both sides run the same cases: `contracts/rule-cases/*.json`
+holds the inputs and answers, `scripts/contracts/rule-cases.test.ts` checks them against `src/lib/`
+and `RuleCasesTest.kt` against the ports. The age limits themselves still come from the database
+(`country_age_rules`, which also checks them again); the ports only apply them.
+
+When a rule changes in `src/lib/`, change its port, add a case, and run `npm run apps:rules` to copy
+the cases into `RuleCases.kt` (the phone test runs can't read repository files). CI
+(`npm run apps:rules:check`) fails when the copy drifts.
+
 ## Rules
 
 - Layouts follow the window width (`layoutForWidth()`), never the device name. Safe areas stay on.
-- No hand-typed interface text, colours or database types: they are generated (APPS-2a to 2d).
+- No hand-typed interface text, colours or database types: they are generated (APPS-2a to 2d), and rules ported from the website are tested
+  against the shared cases.
 - Nothing staff: no staff screens, functions, texts or colours (CLAUDE.md, section Apps).
 - No signing keys or secrets in this folder; signing comes with the store accounts.

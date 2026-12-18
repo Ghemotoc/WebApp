@@ -857,7 +857,7 @@ Every app is Kotlin Multiplatform with Compose Multiplatform (ADR 0017). The web
 | ro and en locale files in `src/locales/` | i18next | generated Compose string resources, staff files left out (APPS-2b); admin overrides read at run time like the website | `i18n:check` |
 | `src/styles/tokens.css` and the brand config | Tailwind and `src/config/brand.ts` | a generated Kotlin theme and brand settings, staff colours left out (APPS-2c) | regenerated in CI and compared |
 | zod schemas in `src/schemas/` for `/api` calls and JSON kept in the database | zod | JSON Schema in `contracts/api-schemas/`, then Kotlin classes (`tech.ghemotoc.core.api`) for the schemas in `contracts/app-api-allowlist.json`, never staff ones (APPS-2d, `npm run apps:api`) | `apps:api:check` in the checks job |
-| Rules kept in TypeScript (age rules, chapter blocks, cover titles) | `src/lib/` | Kotlin ports tested against the same JSON cases (APPS-2d) | both test suites run the cases |
+| Rules kept in TypeScript (age rules, dates of birth, chapter blocks, cover titles) | `src/lib/` | Kotlin ports (`tech.ghemotoc.core.rules`) tested against the same JSON cases in `contracts/rule-cases/` (APPS-2d, `npm run apps:rules` copies them into the app tests) | `scripts/contracts/rule-cases.test.ts` and `RuleCasesTest.kt` run the cases; `apps:rules:check` in the checks job |
 
 **Staff stay on the website (Robert, 1 Dec 2026).** The generators work from a member allowlist, so no `admin_*` function, staff table, staff text or staff colour reaches the apps; a CI guard fails on any staff reference under `apps/`; staff accounts cannot sign in to any app (APPS-2f); and the database still refuses every staff action without a staff role and session, whatever the client.
 
