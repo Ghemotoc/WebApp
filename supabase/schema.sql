@@ -17336,6 +17336,11 @@ declare
   new_deadline timestamptz;
 begin
   select * into reason_tier from public.report_reason_tiers where reason = new_report.reason;
+  -- Step 0 (PICTURES-LIVE): no check runs before a picture shows, so a report about a picture is
+  -- looked at the same day at the latest, whatever reason the reporter picked.
+  if new_report.item_type = 'picture' and public.tier_rank(reason_tier.tier) > public.tier_rank('same_day') then
+    reason_tier.tier := 'same_day';
+  end if;
   select * into open_case from public.cases
     where item_type = new_report.item_type and item_id = new_report.item_id and status = 'open'
     for update;
@@ -17369,7 +17374,7 @@ $$;
 ALTER FUNCTION "public"."attach_report_to_case"("new_report" "public"."reports") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."attach_report_to_case"("new_report" "public"."reports") IS 'Internal: opens or joins the item''s open case for a new report (S1-E10-03a).';
+COMMENT ON FUNCTION "public"."attach_report_to_case"("new_report" "public"."reports") IS 'Internal: opens or joins the item''s open case for a new report; picture reports wait a day at most (S1-E10-03a, PICTURES-LIVE).';
 
 
 
@@ -45935,6 +45940,32 @@ COMMENT ON FUNCTION "public"."parental_spotlight_request"("token" "text") IS 'Th
 
 
 
+CREATE OR REPLACE FUNCTION "public"."pass_picture_without_check"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: the check is on, or a sponsor creative: the usual pending row.
+  if public.is_feature_enabled('picture_check') or new.kind = 'sponsor_creative' then
+    return new;
+  end if;
+  -- Step 2: no check: passed now, with no flags and no service named.
+  new.status := 'passed';
+  new.provider := 'none';
+  new.flags := '{}'::jsonb;
+  new.checked_at := now();
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."pass_picture_without_check"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."pass_picture_without_check"() IS 'Trigger: passes a new picture at once while the picture_check flag is off; sponsor creatives excepted (PICTURES-LIVE).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."passage_discussion_allowed"("story_slug" "text", "chapter_code" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -60594,6 +60625,24 @@ ALTER FUNCTION "public"."shared_block"("block_text" "text", "story" "public"."st
 
 
 COMMENT ON FUNCTION "public"."shared_block"("block_text" "text", "story" "public"."stories", "target_chapter_id" "uuid") IS 'Internal: one block of a shared passage as a preview may show it (S1-E4-11).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."show_avatar_passed_on_insert"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.show_passed_avatar(new);
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."show_avatar_passed_on_insert"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."show_avatar_passed_on_insert"() IS 'Trigger: shows a profile picture that was passed as it was registered (PICTURES-LIVE).';
 
 
 
@@ -81595,11 +81644,19 @@ CREATE OR REPLACE TRIGGER "parental_consents_set_updated_at" BEFORE UPDATE ON "p
 
 
 
+CREATE OR REPLACE TRIGGER "picture_checks_pass_without_check" BEFORE INSERT ON "public"."picture_checks" FOR EACH ROW EXECUTE FUNCTION "public"."pass_picture_without_check"();
+
+
+
 CREATE OR REPLACE TRIGGER "picture_checks_refuse_user_id_change" BEFORE UPDATE ON "public"."picture_checks" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
 
 
 
 CREATE OR REPLACE TRIGGER "picture_checks_set_updated_at" BEFORE UPDATE ON "public"."picture_checks" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "picture_checks_show_passed_avatar" AFTER INSERT ON "public"."picture_checks" FOR EACH ROW WHEN ((("new"."status" = 'passed'::"public"."picture_status") AND ("new"."kind" = 'avatar'::"public"."picture_kind"))) EXECUTE FUNCTION "public"."show_avatar_passed_on_insert"();
 
 
 
@@ -93070,6 +93127,10 @@ GRANT ALL ON FUNCTION "public"."parental_spotlight_request"("token" "text") TO "
 
 
 
+REVOKE ALL ON FUNCTION "public"."pass_picture_without_check"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."passage_discussion_allowed"("story_slug" "text", "chapter_code" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."passage_discussion_allowed"("story_slug" "text", "chapter_code" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."passage_discussion_allowed"("story_slug" "text", "chapter_code" "text") TO "authenticated";
@@ -94955,6 +95016,10 @@ REVOKE ALL ON FUNCTION "public"."shareable_chapter"("story_slug" "text", "chapte
 
 
 REVOKE ALL ON FUNCTION "public"."shared_block"("block_text" "text", "story" "public"."stories", "target_chapter_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."show_avatar_passed_on_insert"() FROM PUBLIC;
 
 
 

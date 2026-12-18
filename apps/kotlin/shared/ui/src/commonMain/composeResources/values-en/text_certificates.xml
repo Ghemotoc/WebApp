@@ -208,7 +208,7 @@
     <string name="certificates__look__crestStates__waiting_for_person">A moderator checks it first. The cat shows until then.</string>
     <string name="certificates__look__crestStates__visible">Checked. It shows in the seal.</string>
     <string name="certificates__look__crestStates__removed">Crest taken down. Upload another, or pick the cat.</string>
-    <string name="certificates__look__sealHint">A crest: PNG, SVG, JPEG or WebP up to 2 MB, checked before it shows (the cat until then). No photos of people.</string>
+    <string name="certificates__look__sealHint">A crest: PNG, SVG, JPEG or WebP up to 2 MB (the cat until then). No photos of people.</string>
     <string name="certificates__look__previewTitle">Preview</string>
     <!-- %1 = name -->
     <string name="certificates__look__previewLabel">Certificate for %1$s</string>

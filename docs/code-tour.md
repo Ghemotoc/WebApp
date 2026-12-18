@@ -1278,7 +1278,7 @@ Runbooks: `docs/runbooks/removal-orders.md` and `docs/runbooks/safeguarding.md`.
 
 ## Safety round two: pictures, appeals, moderator mail and limits (SAFE-4)
 
-**Uploading a picture (S1-E10-05).** Nobody else sees a picture until it passes the check (CLAUDE.md rule 19):
+**Uploading a picture (S1-E10-05, PICTURES-LIVE).** While the `picture_check` flag is off (the live site since 18 Dec 2026), the trigger `pass_picture_without_check()` passes a picture as `register_picture()` inserts its row, `show_avatar_passed_on_insert()` shows a profile picture at once, and step 3 only answers the status; sponsor creatives still wait for staff. A report about a picture is in the same-day tier (`attach_report_to_case()`). With the flag on (locally, through the seed), nobody else sees a picture until it passes the check (CLAUDE.md rule 19):
 
 ```
 Story settings › Cover / Settings › Profile picture (only while the picture_uploads flag is on)

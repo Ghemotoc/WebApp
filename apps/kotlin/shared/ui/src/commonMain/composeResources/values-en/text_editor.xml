@@ -158,7 +158,7 @@
     <string name="editor__insert__button">Insert a picture, video link or scene break</string>
     <string name="editor__insert__menuLabel">Insert</string>
     <string name="editor__insert__picture">Picture</string>
-    <string name="editor__insert__pictureNote">Checked before readers see it</string>
+    <string name="editor__insert__pictureNote">Any picture but a real person</string>
     <string name="editor__insert__drawing">Drawing</string>
     <string name="editor__insert__drawingNote">Draw a sketch, saved as a picture.</string>
     <string name="editor__insert__music">Music</string>
@@ -173,7 +173,7 @@
     <string name="editor__pictureDialog__fileHint">JPEG, PNG or WebP, up to 5 MB. We strip location and camera data and resize it.</string>
     <string name="editor__pictureDialog__altLabel">Alt text</string>
     <string name="editor__pictureDialog__altHint">Describe the picture for screen reader users.</string>
-    <string name="editor__pictureDialog__checkNote">Every picture is checked before readers see it.</string>
+    <string name="editor__pictureDialog__checkNote">Any picture but a real person, never nude or sexual. Readers can report it.</string>
     <string name="editor__pictureDialog__add">Add the picture</string>
     <string name="editor__pictureDialog__cancel">Cancel</string>
     <string name="editor__pictureDialog__uploading">Uploading and checking the picture…</string>
@@ -186,7 +186,7 @@
     <string name="editor__picture__remove">Remove picture</string>
     <string name="editor__picture__replace">Replace picture</string>
     <string name="editor__picture__replaceFileLabel">New picture</string>
-    <string name="editor__picture__replaceHint">JPEG, PNG or WebP, up to 5 MB, checked like a new one. Update the alt text if the picture changes.</string>
+    <string name="editor__picture__replaceHint">JPEG, PNG or WebP, up to 5 MB. Update the alt text if the picture changes.</string>
     <string name="editor__picture__replaceCancel">Cancel</string>
     <string name="editor__picture__replaced">Picture replaced.</string>
     <string name="editor__picture__notLoaded">Couldn’t load this picture. It’s still in the chapter.</string>
@@ -257,7 +257,7 @@
     <string name="editor__drawingDialog__sheetLabel">Drawing</string>
     <string name="editor__drawingDialog__sheetHint">Draw with a mouse, finger or pen. Keyboard: arrows draw, Shift with an arrow moves.</string>
     <string name="editor__drawingDialog__altHint">Describe the drawing for screen reader users.</string>
-    <string name="editor__drawingDialog__savedNote">Saved as a picture and checked before readers see it.</string>
+    <string name="editor__drawingDialog__savedNote">Saved as a picture in the chapter.</string>
     <string name="editor__drawingDialog__missingInk">Draw something first.</string>
     <string name="editor__drawingDialog__uploading">Saving and checking the drawing…</string>
     <string name="editor__drawingDialog__insert">Insert drawing</string>

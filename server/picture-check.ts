@@ -1,12 +1,15 @@
 /**
  * The picture check's server side: runs every uploaded picture past the checking services before
- * anyone else can see it (story S1-E10-05; CLAUDE.md rule 19).
+ * anyone else can see it (story S1-E10-05; CLAUDE.md rule 19). While the `picture_check` flag is
+ * off (PICTURES-LIVE, Robert, 18 Dec 2026: "no check at all. We only work with reports") the
+ * database passes each picture as it is registered, and this handler only answers its status.
  *
  * What it does, in order:
  * 1. checks the request against the shared schema (src/schemas/pictureCheck.ts) and takes the
  *    caller's own sign-in token: no service key is ever used (CLAUDE.md rule 2);
  * 2. reads the picture's row with that token: only the uploader or moderation staff can, so
- *    nobody can check someone else's picture; a picture that isn't pending is answered as it is;
+ *    nobody can check someone else's picture; a picture that isn't pending is answered as it is,
+ *    before the secret is needed;
  * 3. downloads the file from Storage with the same token (the uploader and staff may read it);
  * 4. runs the checks through the adapter (server/picture-check/: the stub or the real services);
  *    a signature picture that moves is held for a moderator even when the services pass it
@@ -234,18 +237,21 @@ export async function handlePictureCheck(
       status,
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
     });
-  // Step 1: the schema, the token and the secret.
+  // Step 1: the schema and the token.
   const parsed = pictureCheckRequestSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return json({ error: 'invalid' }, 400);
   const token = bearerToken(request);
   if (token === null) return json({ error: 'signed_out' }, 401);
-  if (options.secret === undefined || options.secret === '')
-    return json({ error: 'unavailable' }, 503);
-  // Step 2: the row, as the caller; only a pending picture is checked.
+  // Step 2: the row, as the caller; only a pending picture is checked. While the picture check is
+  // switched off the database passes a picture as it is registered (PICTURES-LIVE), so its status
+  // is answered even where no secret is set up.
   const picture = await readPicture(options, token, parsed.data.pictureId);
   if (picture === null) return json({ error: 'not_found' }, 404);
   if (picture.status !== 'pending') return json({ status: picture.status }, 200);
-  // Steps 3 to 6: the file, the check, the signed save and a match's file deleted.
+  // Step 3: a pending picture needs the secret to save its verdict.
+  if (options.secret === undefined || options.secret === '')
+    return json({ error: 'unavailable' }, 503);
+  // Steps 4 to 7: the file, the check, the signed save and a match's file deleted.
   const status = await checkAndSave(request, { ...options, secret: options.secret }, token, {
     ...picture,
     id: parsed.data.pictureId,

@@ -47,7 +47,7 @@ Decisions with dates and sources are in docs/decisions.md. Stories are in docs/s
 16. No doodles anywhere (Robert, 9 Nov 2026; bundle NO-DOODLES); icons are line SVGs in src/components/icons/ (`ActionIcon`, `NavIcon`). The apps draw the same line icons, generated from the same SVG files (APPS-2c).
 17. Mocks are listed in docs/mocks.md. A story is not done while its mock is still on for staging.
 18. Ratings (All ages, 13+, 16+, 18+) hide a story from anyone younger, enforced in RLS through age_band(). Staff never edit a writer's words.
-19. Every uploaded picture goes through the picture check (S1-E10-05) before anyone else sees it. No automated text moderation.
+19. Picture uploads are on with no picture check: a picture shows as soon as it is uploaded and moderation works from reports, and a report about a picture is looked at the same day (Robert, 18 Dec 2026, PICTURES-LIVE: "no check at all. We only work with reports"; replaces "every uploaded picture goes through the picture check before anyone else sees it"). The check (S1-E10-05) stays built behind the `picture_check` flag, off on the live site and on locally in the seed, so it comes back without new code. No automated text moderation.
 20. Shelves of stories are one scrolling line of at most 20 with a "View more" card to a See all page.
 21. Every screen is responsive for every screen size: phones, tablets and desktops (decided 17 Oct 2026). Check each screen at 390, 768 and 1440 px wide; nothing overlaps, cuts off or scrolls sideways. Use design/renders/phone and design/renders/desktop as the two reference widths.
 
