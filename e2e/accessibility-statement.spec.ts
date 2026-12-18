@@ -64,7 +64,8 @@ async function expectNoCookiesOn(page: Page): Promise<void> {
 }
 
 test('the footer links to the accessibility statement', async ({ page }) => {
-  await page.goto('/');
+  // LANG-1: the plain address is English, so the Romanian names need the Romanian home.
+  await page.goto('/ro');
   await page.getByRole('contentinfo').getByRole('link', { name: 'Accesibilitate' }).click();
   await expect(page).toHaveURL(/\/legal\/accessibility$/);
   await expect(

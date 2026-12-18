@@ -25,7 +25,7 @@
  * (server/space-head.ts). A space's tools, "Start a space", the rest of the Library, search and the
  * rest stay closed.
  */
-import { pathWithoutPlace } from '@/lib/websitePlace';
+import { pagePathOf } from '@/lib/websitePlace';
 
 /** The start of every address that stays open to a signed-out visitor. */
 const openPathPrefixes = [
@@ -67,7 +67,7 @@ const openSpacePage = /^\/spaces(\/(?!new$)[^/]+)?\/?$/;
  * @returns true for the home page, the pages above, Read and a space's own page
  */
 export function isOpenSignedOut(pathname: string): boolean {
-  const pagePath = pathWithoutPlace(pathname);
+  const pagePath = pagePathOf(pathname);
   // The home page, at "/" or at its country and language ("/ro/ro").
   if (pagePath === '/') return true;
   if (openSpacePage.test(pagePath)) return true;

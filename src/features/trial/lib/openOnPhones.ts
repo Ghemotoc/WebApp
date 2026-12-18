@@ -7,7 +7,7 @@
  * (src/features/maintenance/lib/openDuringMaintenance.ts). The email link's landing page, a new
  * password and unsubscribe stay open too, because those links are often opened on a phone.
  */
-import { pathWithoutPlace } from '@/lib/websitePlace';
+import { pagePathOf } from '@/lib/websitePlace';
 
 /** The start of every address that stays open on a phone. */
 const openPathPrefixes = [
@@ -26,6 +26,6 @@ const openPathPrefixes = [
  * @returns true for the pages above
  */
 export function isOpenOnPhones(pathname: string): boolean {
-  const pagePath = pathWithoutPlace(pathname);
+  const pagePath = pagePathOf(pathname);
   return openPathPrefixes.some((prefix) => pagePath.startsWith(prefix));
 }

@@ -114,11 +114,11 @@ describe('parseGuideAddress', () => {
   });
 
   it('is what parseWebsiteAddress uses under "guides", with the place', () => {
-    expect(parseWebsiteAddress('/ro/en/guides/start/how-to-start-a-story/')).toEqual({
+    expect(parseWebsiteAddress('/ro/guides/start/how-to-start-a-story/')).toEqual({
       kind: 'guide',
       areaKey: 'start',
       entryKey: 'how-to-start-a-story',
-      place: { country: 'ro', language: 'en' },
+      place: { country: '', language: 'ro' },
     });
     expect(parseWebsiteAddress('/guides')).toEqual({ kind: 'guides_home', place: null });
   });
@@ -139,7 +139,7 @@ describe('guideStructuredDataTag', () => {
         ],
       },
       {
-        url: 'https://example.test/ro/en/guides/start/how-to-start-a-story',
+        url: 'https://example.test/guides/start/how-to-start-a-story',
         origin: 'https://example.test',
         siteName: 'Brand',
         logo: 'https://example.test/logo.png',
@@ -157,14 +157,14 @@ describe('guideStructuredDataTag', () => {
       author: {
         '@type': 'Person',
         name: 'Robert',
-        url: 'https://example.test/ro/en/guides/authors/robert',
+        url: 'https://example.test/guides/authors/robert',
       },
     });
     expect(trail).toMatchObject({
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { position: 1, name: 'Start', item: 'https://example.test/ro/en/guides/start' },
-        { position: 2, item: 'https://example.test/ro/en/guides/start/how-to-start-a-story' },
+        { position: 1, name: 'Start', item: 'https://example.test/guides/start' },
+        { position: 2, item: 'https://example.test/guides/start/how-to-start-a-story' },
       ],
     });
     // No HowTo or FAQPage: Google no longer shows them (spec "Guides").
@@ -183,7 +183,7 @@ describe('guideStructuredDataTag', () => {
         crumbs: [],
       },
       {
-        url: 'https://example.test/ro/en/guides/a/b',
+        url: 'https://example.test/guides/a/b',
         origin: 'https://example.test',
         siteName: 'Brand',
         logo: '',
@@ -197,7 +197,7 @@ describe('a guide page’s first HTML', () => {
   it('carries the search title with the brand last, the description, canonical, hreflang and Article data', async () => {
     fakeDatabase();
     const response = await handleWebsitePage(
-      new Request('https://example.test/ro/en/guides/start/how-to-start-a-story'),
+      new Request('https://example.test/guides/start/how-to-start-a-story'),
       guideHost(),
     );
     const html = await response.text();
@@ -207,16 +207,16 @@ describe('a guide page’s first HTML', () => {
       '<meta name="description" content="Start when something changes, and end the first scene on a question.">',
     );
     expect(html).toContain(
-      '<link rel="canonical" href="https://example.test/ro/en/guides/start/how-to-start-a-story">',
+      '<link rel="canonical" href="https://example.test/guides/start/how-to-start-a-story">',
     );
     expect(html).toContain(
-      '<link rel="alternate" hreflang="ro-RO" href="https://example.test/ro/ro/guides/start/how-to-start-a-story">',
+      '<link rel="alternate" hreflang="ro" href="https://example.test/ro/guides/start/how-to-start-a-story">',
     );
     expect(html).toContain('<meta property="og:type" content="article">');
     expect(html).toContain('"@type":"Article"');
     expect(html).toContain('"@type":"BreadcrumbList"');
     // The trail starts at the Guides home's own title from the CMS.
-    expect(html).toContain('"name":"Writing guides","item":"https://example.test/ro/en/guides"');
+    expect(html).toContain('"name":"Writing guides","item":"https://example.test/guides"');
     // The guide's own words are real text for crawlers that never run JavaScript.
     expect(html).toContain('<h1>How to start a story</h1>');
     expect(html).toContain('A good opening makes one promise.');
@@ -226,7 +226,7 @@ describe('a guide page’s first HTML', () => {
   it('marks a guide asked for under another area noindex', async () => {
     fakeDatabase();
     const response = await handleWebsitePage(
-      new Request('https://example.test/ro/en/guides/characters/how-to-start-a-story'),
+      new Request('https://example.test/guides/characters/how-to-start-a-story'),
       guideHost(),
     );
     expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
@@ -235,7 +235,7 @@ describe('a guide page’s first HTML', () => {
   it('gives an author page its name and bio', async () => {
     fakeDatabase();
     const response = await handleWebsitePage(
-      new Request('https://example.test/ro/en/guides/authors/robert'),
+      new Request('https://example.test/guides/authors/robert'),
       guideHost(),
     );
     const html = await response.text();
@@ -247,7 +247,7 @@ describe('a guide page’s first HTML', () => {
   it('sends the Guides home as it is when staff haven’t written its words yet', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('[]', { status: 200 }));
     const response = await handleWebsitePage(
-      new Request('https://example.test/ro/en/guides'),
+      new Request('https://example.test/guides'),
       guideHost(),
     );
     expect(response.headers.get('X-Robots-Tag')).toBeNull();

@@ -15,7 +15,7 @@
 import { lazy, Suspense, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 
-import { pathWithoutPlace } from '@/lib/websitePlace';
+import { pagePathOf } from '@/lib/websitePlace';
 
 import { useMyWaitlist } from '../hooks/useMyWaitlist';
 
@@ -51,8 +51,8 @@ const waitlistOpenPathPrefixes = [
 export function WaitlistGate({ children }: { children: ReactNode }) {
   const place = useMyWaitlist();
   const { pathname } = useLocation();
-  // A website page's address starts with its country and language ("/se/sv/help", LOCALISE-1).
-  const pagePath = pathWithoutPlace(pathname);
+  // A website page's address may start with its language ("/ro/help", LANG-1).
+  const pagePath = pagePathOf(pathname);
   const isOpenPath = waitlistOpenPathPrefixes.some((prefix) => pagePath.startsWith(prefix));
   if (place.data?.on_list === true && place.data.waiting && !isOpenPath) {
     // Nothing shows for the moment the page's code takes to arrive, rather than the page behind it.
