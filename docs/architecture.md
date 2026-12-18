@@ -853,7 +853,7 @@ Every app is Kotlin Multiplatform with Compose Multiplatform (ADR 0017). The web
 
 | Source | Website reads it as | Apps get it as | Drift check |
 | --- | --- | --- | --- |
-| The database (tables, views, enums, functions, RLS) | `src/lib/database.types.ts` (`types:gen`) | generated Kotlin classes for members' tables, views and functions only (APPS-2a) | `types:check` and a Kotlin contracts check in the database CI job |
+| The database (tables, views, enums, functions, RLS) | `src/lib/database.types.ts` (`types:gen`) | generated Kotlin classes (`tech.ghemotoc.core.database`) for the tables and functions in `contracts/app-database-allowlist.json` and the enums and tables they point at, never staff ones (APPS-2a, `npm run apps:database`) | `types:check` in the database job and `apps:database:check` in the checks job |
 | ro and en locale files in `src/locales/` | i18next | generated Compose string resources, staff files left out (APPS-2b); admin overrides read at run time like the website | `i18n:check` |
 | `src/styles/tokens.css` and the brand config | Tailwind and `src/config/brand.ts` | a generated Kotlin theme and brand settings, staff colours left out (APPS-2c) | regenerated in CI and compared |
 | zod schemas in `src/schemas/` for `/api` calls | zod | JSON Schema, then Kotlin classes (APPS-2d) | regenerated in CI and compared |

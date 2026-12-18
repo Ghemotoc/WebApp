@@ -33,6 +33,7 @@ run_check npm run test:e2e
 run_check npm run i18n:check
 run_check npm run apps:texts:check
 run_check npm run apps:theme:check
+run_check npm run apps:database:check
 run_check npm run migrations:check
 # The build, then nothing in it may point at a site nobody reviewed (CLAUDE.md rule 7; S1-E14-03).
 run_check npm run build
