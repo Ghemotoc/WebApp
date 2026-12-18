@@ -113,6 +113,11 @@ def pieces(work):
         return
     current, size = [], 0
     for position, chapter in enumerate(work["chapters"], 1):
+        # The database refuses a chapter past 100,000 characters (check_chapter_text, S1-E3-02a)
+        # and the load stops there, hours in (18 Dec 2026); refuse it here instead.
+        if len(chapter.get("body") or "") > 100_000:
+            raise ValueError(f"{work.get('id') or work.get('title')}: chapter {position} has "
+                             f"{len(chapter['body'])} characters; the database allows 100,000")
         numbered = dict(position=position, **chapter)
         chapter_size = len(json.dumps(numbered, ensure_ascii=False).encode())
         # Start a new piece when this chapter would push the current one past the limit.

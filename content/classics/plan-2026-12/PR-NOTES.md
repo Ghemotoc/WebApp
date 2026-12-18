@@ -78,3 +78,12 @@ FONTS-SCRIPTS (PR 932) picks the Traditional Chinese face for lzh and zh-TW and 
 - **zh kept, 80 books:** in simplified characters, or too short to tell.
 
 The database refuses zh-Hant (its language-code rule allows only a region in capitals), so zh-TW stands in for it. The loader keeps an already loaded story's settings, so the books loaded before this change keep "zh" on staging until a loader change or a staff update moves them.
+
+### Chapters over 100,000 characters (18 Dec)
+The first texts load stopped at part 959 of 8,821 because the database refuses a chapter past 100,000 characters. 22 books had such chapters:
+- most of the long Pali books;
+- both Mein Kampf editions;
+- one Latin Cicero volume, two Chinese selected works, a Chinese novel and the Persian Kitáb-i-Íqán;
+- one French Shakespeare poem.
+
+They are now split at paragraph breaks into numbered parts, with the same words in the same order (checked). The Persian Íqán and one Chinese book have paragraphs with no line breaks or full stops, so they are cut at the last space before the limit. build-load-sql.py now refuses a chapter over 100,000 characters, so this stops before a load instead of hours into one.
