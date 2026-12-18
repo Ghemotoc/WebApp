@@ -65,6 +65,8 @@ We don’t have a full list yet. If you find a barrier, tell us and we’ll list
 
 Parts we don’t fully control. Some parts of {{productName}} come from other companies, such as signing in with Google, Apple, Microsoft or Discord. We choose services that take accessibility seriously, and we’ll pass on any problem you tell us about.
 
+The Didit age check page, used only where the age check applies, comes from another company too.
+
 ## 4. Tell us about a barrier
 
 **In short**
@@ -161,6 +163,8 @@ Această declarație a fost pregătită pe 31 octombrie 2026 și revizuită ulti
 Încă nu avem o listă completă. Dacă găsești un obstacol, spune-ne și îl trecem aici, cu data planificată a reparării.
 
 Părți pe care nu le controlăm pe deplin. Unele părți din {{productName}} vin de la alte companii, de exemplu conectarea cu Google, Apple, Microsoft sau Discord. Alegem servicii care iau accesibilitatea în serios și transmitem mai departe orice problemă ne semnalezi.
+
+Pagina Didit pentru verificarea vârstei, folosită doar unde se aplică verificarea vârstei, vine tot de la altă companie.
 
 ## 4. Spune-ne despre un obstacol
 

@@ -1,6 +1,6 @@
 -- Accessibility statement 0.3 (LEGAL-1; Robert, 18 Dec 2026): the "Parts we don't fully control"
--- paragraph shows and names the live sign-in services; the Didit sentence (age_check) and the
--- music and video sentence (media_embeds) stay hidden until those switch on.
+-- paragraph shows and names the live sign-in services and Didit (the age check is live where it is
+-- used); the music and video sentence (media_embeds) stays hidden until players switch on.
 -- Who runs it: CI's database job. What it checks: the rows written by
 -- 20270205101215_legal_accessibility_0_3_third_party_paragraph.sql.
 begin;
@@ -28,14 +28,14 @@ select ok(
   'the Romanian accessibility statement 0.3 names the live sign-in services'
 );
 
--- Step 3: Didit stays hidden until the age check is switched on.
+-- Step 3: Didit shows in both languages, since the age check is live where it is used.
 select is(
   (select count(*)::int from public.legal_document_versions versions
    join public.legal_documents documents on documents.id = versions.document_id
    where documents.slug = 'accessibility' and versions.version_label = '0.3'
-     and versions.body_markdown ilike '%didit%'),
-  0,
-  'the accessibility statement 0.3 does not name Didit yet'
+     and versions.body_markdown like '%Didit%'),
+  2,
+  'the accessibility statement 0.3 names Didit in English and Romanian'
 );
 
 -- Step 4: 0.3 is not an important change, so nobody accepts it again.
