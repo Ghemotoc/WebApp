@@ -101,42 +101,27 @@ function englishArticle(nextWord: string): string {
 }
 
 /**
- * English genre names that already name a form or are plural, and the words the sentence uses for
- * them, so it never says "a lyric poetry poem" or "a short stories story" (SEO-PASS-1, 18 Dec
- * 2026: the classics' most common genres read that way in every story page's description).
- * Each entry turns "<genre> <type>" into one natural noun; the article before it stays right
- * because the first word doesn't change.
- */
-const englishGenreTypeFixes: readonly [RegExp, string][] = [
-  [/\b([a-z-]+) poetry poem\b/g, '$1 poem'],
-  [/\b(short|ghost|bedtime|holiday|sea|school|animal) stories story\b/g, '$1 story'],
-  [/\bplays play\b/g, 'play'],
-  [/\bscreenplays play\b/g, 'screenplay'],
-  [/\bmonologues play\b/g, 'monologue'],
-  [/\bsonnets poem\b/g, 'sonnet'],
-  [/\belegies poem\b/g, 'elegy'],
-  [/\bodes poem\b/g, 'ode'],
-  [/\bballads poem\b/g, 'ballad'],
-  [/\bepigrams poem\b/g, 'epigram'],
-  [/\bhaiku poem\b/g, 'haiku'],
-  [/\bfables story\b/g, 'fable'],
-  [/\bfairy tales story\b/g, 'fairy tale'],
-  [/\bnovellas story\b/g, 'novella'],
-];
-
-/**
- * Tidies the English genre and type words ("a lyric poetry poem" → "a lyric poem"). Text in any
- * other language never holds these English pairs, so it passes unchanged.
+ * Tidies the English genre and type words, so the sentence never says "a lyric poetry poem" or
+ * "a short stories story" (SEO-PASS-1, 18 Dec 2026: the classics' most common genres read that
+ * way in every story page's description). Each doubled pair becomes one natural noun; the article
+ * before it stays right because the first word doesn't change. Two chained replacements keep
+ * this small, because it ships with the chapter reader (scripts/check-bundle-size.ts). Text in
+ * any other language never holds these English pairs, so it passes unchanged.
  *
  * @param sentence - the filled sentence
  * @returns the sentence with each doubled form said once
  */
 export function tidyGenreTypeWords(sentence: string): string {
-  let tidy = sentence;
-  for (const [pattern, replacement] of englishGenreTypeFixes) {
-    tidy = tidy.replace(pattern, replacement);
-  }
-  return tidy;
+  return (
+    sentence
+      // "lyric poetry poem" → "lyric poem"; "short stories story" → "short story".
+      .replace(/ (?:poetry|stories) (poem|story)\b/g, ' $1')
+      // A plural genre that is itself the form: "sonnets poem" → "sonnet", "elegies poem" → "elegy".
+      .replace(
+        /\b(haiku|fairy tale|screenplay|monologue|sonnet|ode|ballad|epigram|fable|novella|play|eleg)(?:s|ies)? (?:poem|story|play)\b/g,
+        (_pair, genre: string) => (genre === 'eleg' ? 'elegy' : genre),
+      )
+  );
 }
 
 /**

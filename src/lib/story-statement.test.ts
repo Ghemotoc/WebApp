@@ -15,6 +15,7 @@ import {
   statementText,
   storyTypeOf,
   type StoryStatementFacts,
+  tidyGenreTypeWords,
 } from './story-statement';
 
 const english = englishReading.storyFooter;
@@ -138,5 +139,17 @@ describe('the story statement', () => {
     expect(statementSiteLine(english, 'Brand')).toBe(
       'Brand is a free website for writing and reading stories, poems, plays and non-fiction.',
     );
+  });
+});
+
+describe('tidyGenreTypeWords (SEO-PASS-1)', () => {
+  it('says each doubled genre and type once and leaves other text alone', () => {
+    expect(tidyGenreTypeWords('a lyric poetry poem')).toBe('a lyric poem');
+    expect(tidyGenreTypeWords('a ghost stories story')).toBe('a ghost story');
+    expect(tidyGenreTypeWords('an elegies poem')).toBe('an elegy');
+    expect(tidyGenreTypeWords('a sonnets poem and a plays play')).toBe('a sonnet and a play');
+    expect(tidyGenreTypeWords('a fairy tales story')).toBe('a fairy tale');
+    expect(tidyGenreTypeWords('a screenplays play')).toBe('a screenplay');
+    expect(tidyGenreTypeWords('o poezie lirică')).toBe('o poezie lirică');
   });
 });
