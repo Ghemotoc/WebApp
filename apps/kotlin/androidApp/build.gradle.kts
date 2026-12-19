@@ -11,22 +11,40 @@ plugins {
 }
 
 /**
- * Reads one setting of the Google Play upload key (APPS-ANDROID-5). The key itself never lives in
- * the repository (CLAUDE.md, Safety while building): it comes from an environment variable (a CI
+ * Reads one private build setting: the Google Play upload key (APPS-ANDROID-5) or the database
+ * (APPS-ANDROID-9). None of them lives in the repository (CLAUDE.md, Safety while building): it comes from an environment variable (a CI
  * secret, later) or from ~/.gradle/gradle.properties on Robert's Mac, under the same name.
  *
  * @param name the setting, such as GHEMOTOC_UPLOAD_STORE_FILE.
- * @returns its value, or null when it isn't set (then the release build stays unsigned).
+ * @returns its value, or null when it isn't set (then the release build stays unsigned, or the app
+ *   opens without a database).
  */
-fun uploadKeySetting(name: String): String? =
+fun privateSetting(name: String): String? =
     System.getenv(name) ?: providers.gradleProperty(name).orNull
 
 // The four upload key settings; all four must be set for the release build to be signed.
-val uploadStoreFile = uploadKeySetting("GHEMOTOC_UPLOAD_STORE_FILE")
-val uploadStorePassword = uploadKeySetting("GHEMOTOC_UPLOAD_STORE_PASSWORD")
-val uploadKeyAlias = uploadKeySetting("GHEMOTOC_UPLOAD_KEY_ALIAS")
-val uploadKeyPassword = uploadKeySetting("GHEMOTOC_UPLOAD_KEY_PASSWORD")
+val uploadStoreFile = privateSetting("GHEMOTOC_UPLOAD_STORE_FILE")
+val uploadStorePassword = privateSetting("GHEMOTOC_UPLOAD_STORE_PASSWORD")
+val uploadKeyAlias = privateSetting("GHEMOTOC_UPLOAD_KEY_ALIAS")
+val uploadKeyPassword = privateSetting("GHEMOTOC_UPLOAD_KEY_PASSWORD")
 val hasUploadKey = listOf(uploadStoreFile, uploadStorePassword, uploadKeyAlias, uploadKeyPassword).all { it != null }
+
+/**
+ * Writes [value] as a Java string for a BuildConfig field, with backslashes and quotes escaped.
+ *
+ * @param value a database setting, or null when it isn't set (then an empty string).
+ */
+fun buildConfigString(value: String?): String {
+    val escaped = (value ?: "").replace("\\", "\\\\").replace("\"", "\\\"")
+    return "\"$escaped\""
+}
+
+// The database the app talks to (APPS-ANDROID-9), read like the upload key: an environment variable
+// or ~/.gradle/gradle.properties, never the repository. Only the public key: BackendConfig refuses
+// the secret service key at start-up (CLAUDE.md rule 2). Empty values build an app whose screens show
+// "could not load" (GhemotocBackend.unavailable()), which is what CI builds.
+val databaseUrl = privateSetting("GHEMOTOC_DATABASE_URL")
+val databasePublicKey = privateSetting("GHEMOTOC_DATABASE_PUBLIC_KEY")
 
 android {
     // The app ID decided on 1 Dec 2026 (master plan): the same on Android and iPhone.
@@ -41,9 +59,17 @@ android {
         // raise both by hand with each upload until a release job numbers them (APPS-ANDROID-5).
         versionCode = 1
         versionName = "0.1.0"
+        // Read by AppBackend.kt at start-up.
+        buildConfigField("String", "DATABASE_URL", buildConfigString(databaseUrl))
+        buildConfigField("String", "DATABASE_PUBLIC_KEY", buildConfigString(databasePublicKey))
     }
 
-    // The upload key, only when every setting is there (see uploadKeySetting above). Google Play
+    // BuildConfig carries the two database settings above into the code.
+    buildFeatures {
+        buildConfig = true
+    }
+
+    // The upload key, only when every setting is there (see privateSetting above). Google Play
     // App Signing then re-signs the app with Google's own key, so losing the upload key can be fixed.
     if (hasUploadKey) {
         signingConfigs {
