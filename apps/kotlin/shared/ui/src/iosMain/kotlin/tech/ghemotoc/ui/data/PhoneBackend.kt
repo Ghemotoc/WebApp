@@ -4,6 +4,7 @@
  * Config.xcconfig puts in Info.plist (Swift sees the function as PhoneBackendKt.connectPhoneBackend).
  * What it calls next: BackendConfig.of(), which checks the values (https only, never the secret key,
  * CLAUDE.md rule 2), then GhemotocBackend.connect(), which builds the Supabase client.
+ * PhoneShellBridge.kt hands the result to every hosted screen through LocalGhemotocBackend.
  *
  * Why the host and not the whole address: in an .xcconfig file "//" starts a comment, so
  * "https://…" would be cut to "https:". The build settings hold the host alone and this file adds the
@@ -20,6 +21,17 @@ private val localHostStarts = listOf("localhost", "127.0.0.1")
 /** The backend the iPhone app built at launch, or null when the build settings had no database. */
 var phoneBackend: GhemotocBackend? = null
     private set
+
+/** The stand-in used when the build has no database: every call answers "could not load". */
+private val unavailableBackend: GhemotocBackend by lazy { GhemotocBackend.unavailable() }
+
+/**
+ * The backend every hosted screen reads through LocalGhemotocBackend (APPS-IOS-9): the real one when
+ * connectPhoneBackend() succeeded at launch, otherwise the stand-in, so a build without database
+ * settings shows each screen's "could not load" state instead of crashing.
+ */
+internal val backendForScreens: GhemotocBackend
+    get() = phoneBackend ?: unavailableBackend
 
 /**
  * Builds the app's one backend from the build settings. Call it once, at launch.

@@ -187,8 +187,16 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
   `https://`, because `//` starts an xcconfig comment) and `DATABASE_PUBLIC_KEY`, both empty in the repository.
   Copy `Database.example.xcconfig` to `Database.xcconfig` (git-ignored) to fill them in. At launch
   `Shell/AppDatabase.swift` reads them from Info.plist and calls `connectPhoneBackend()` in
-  `shared/ui/src/iosMain/.../data/PhoneBackend.kt`, which keeps the backend in `phoneBackend`. With no
+  `shared/ui/src/iosMain/.../data/PhoneBackend.kt`, which keeps the backend in `phoneBackend`;
+  `PhoneShellBridge.kt` hands it to every screen through `LocalGhemotocBackend` (APPS-IOS-9), or
+  `GhemotocBackend.unavailable()` when the build has none. With no
   host the app still opens and screens show their could-not-load state.
+- Android (APPS-ANDROID-9): `GHEMOTOC_DATABASE_URL` (the full `https://…` address) and
+  `GHEMOTOC_DATABASE_PUBLIC_KEY`, from an environment variable or `~/.gradle/gradle.properties`, never the
+  repository, reach the code through `BuildConfig`. `androidApp/.../data/AppBackend.kt` builds the one
+  backend per process and `MainActivity` provides it through `LocalGhemotocBackend`; with no settings (as in
+  CI) or refused ones it provides `GhemotocBackend.unavailable()`. Android blocks plain http by default, so
+  the emulator's local database (`http://10.0.2.2:54321`) needs a debug network security config first.
 - Logging is off in the client, so no email, token or user text reaches a log (CLAUDE.md rule 12).
 
 ## Rules
