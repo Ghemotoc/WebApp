@@ -167,6 +167,12 @@ export interface ReaderChapter {
   layout: ChapterLayout;
   /** For a play, the story's characters in the writer's order (LAYOUTS-3); empty otherwise. */
   playCast: CastMember[];
+  /**
+   * A Recipe or How-to chapter's fields (COOK-1), unread: the recipe view reads them in its own
+   * lazy chunk (COOK-2b), so the reader's first download doesn't carry their schema. Missing for
+   * other layouts, for a teaser and behind a gate.
+   */
+  layoutFields?: unknown;
   /** True when a poem's lines are centred, indents left out (LAYOUTS-4). */
   isCentredPoem: boolean;
   /** True when the writer switched a poem's line numbers on for readers (board D15). */
@@ -237,6 +243,8 @@ interface ChapterRow {
   /** LAYOUTS-3: missing from answers saved before it. */
   layout?: string;
   play_cast?: Json;
+  /** COOK-1: a recipe's or how-to's fields, only with the whole text. */
+  layout_fields?: unknown;
   poem_alignment?: string;
   /** NEWLOOK-7b (board D15): missing from answers saved before it. */
   show_line_numbers?: boolean;
@@ -457,6 +465,7 @@ function chapterFactsFrom(
     isPoem: row.is_poem === true,
     layout: chapterLayoutOf(row.layout),
     playCast: readStoredCast(row.play_cast),
+    layoutFields: row.layout_fields ?? null,
     isCentredPoem: row.poem_alignment === 'centre',
     hasLineNumbers: row.show_line_numbers === true,
     textContinues: row.text_continues,

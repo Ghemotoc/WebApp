@@ -105,6 +105,7 @@ export const appFiles: readonly string[] = [
   'privacy',
   'reading',
   'readingSettings',
+  'recipes',
   'reporting',
   'safety',
   'search',

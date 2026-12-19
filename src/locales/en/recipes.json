@@ -1,0 +1,78 @@
+{
+  "label": "Recipe",
+  "facts": {
+    "serves": "Serves",
+    "prep": "Prep",
+    "cook": "Cook",
+    "rest": "Rest",
+    "total": "Total"
+  },
+  "time": {
+    "days": "{{count}} d",
+    "hours": "{{count}} h",
+    "minutes": "{{count}} min"
+  },
+  "servings": {
+    "label": "Servings",
+    "fewer": "Fewer servings",
+    "more": "More servings",
+    "recipeServes": "Recipe serves {{count}}",
+    "reset": "Reset",
+    "now": "{{count}} servings"
+  },
+  "ingredients": {
+    "heading": "Ingredients",
+    "gotIt": "Got it: {{item}}",
+    "ticksLine": "Ticks stay on this device.",
+    "clearTicks": "Clear ticks"
+  },
+  "steps": {
+    "heading": "Steps"
+  },
+  "timer": {
+    "start": "Start {{time}}",
+    "pause": "Pause, {{time}} left",
+    "resume": "Resume, {{time}} left",
+    "done": "{{time}} done",
+    "finished": "Step {{number}}: {{time}} done."
+  },
+  "tips": "Tips",
+  "storyBehind": "The story behind it",
+  "contains": "Contains:",
+  "safety": {
+    "title": "Cooking for others?",
+    "line": "Check allergens and cook times for the people at the table. {{productName}} doesn’t test recipes."
+  },
+  "units": {
+    "g": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "l": "l",
+    "tsp": "tsp",
+    "tbsp": "tbsp",
+    "cup": "cup",
+    "piece": "pc",
+    "to_taste": "to taste"
+  },
+  "allergens": {
+    "celery": "Celery",
+    "gluten": "Gluten",
+    "crustaceans": "Crustaceans",
+    "eggs": "Eggs",
+    "fish": "Fish",
+    "lupin": "Lupin",
+    "milk": "Milk",
+    "molluscs": "Molluscs",
+    "mustard": "Mustard",
+    "nuts": "Nuts",
+    "peanuts": "Peanuts",
+    "sesame": "Sesame",
+    "soya": "Soya",
+    "sulphites": "Sulphites"
+  },
+  "diets": {
+    "vegetarian": "Vegetarian",
+    "vegan": "Vegan",
+    "gluten_free": "Gluten free"
+  }
+}
