@@ -193,3 +193,10 @@ In both hadith books, gradings added by modern editors are left out. Sunan an-Na
 - 5,239 invisible control characters left over from old Windows and Mac files are put right in 100 books (lost dashes, quotation marks, accents and ligatures). Each book's character table was chosen by reading the characters in context, for example the Mac table for Wives and Daughters.
 - 36 of these books were already on staging, so they also have a copy in the decrepair pack (200 rows now).
 - Characters already lost at the source ("�") remain in fourteen books and are settled book by book.
+
+## Two English Korans rebuilt, typed rules tidied (19 December)
+
+- Sale's Koran is rebuilt from its source text: all 114 suras, with the translator's own numbered notes under each sura. About 26 notes have no mark in the source text, so they sit at the end of their sura without one. The index is left out. The translator is now named as George Sale.
+- Rodwell's Koran is rebuilt: all 114 suras in the translator's own order, and the notes that had been lost are back.
+- Both keep the translators' notes, because those notes are part of the published work.
+- 1,729 separator lines typed as underscores are removed or turned into a proper scene break in 80 books. Books already loaded also have a copy in decrepair.
