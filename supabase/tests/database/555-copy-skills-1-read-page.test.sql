@@ -2,7 +2,7 @@
 -- Covers: on /c/read the "Made for a short ride" cards no longer repeat their titles, and the
 -- classics block says each classic is checked against its source, in English and Romanian.
 -- Who runs it: CI's database job. What it checks: the version written by
--- 20270205101236_copy_skills_1_public_copy.sql.
+-- 20270205101256_copy_skills_1_public_copy.sql.
 begin;
 
 create extension if not exists pgtap with schema extensions;

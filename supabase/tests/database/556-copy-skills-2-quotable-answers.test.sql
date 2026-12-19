@@ -4,7 +4,7 @@
 -- version from 1 Feb 2027 drops the offer sentence, the first /c/write card reads "Under one pen
 -- name", and the Pro and Premium FAQ answer no longer promises offline chapters.
 -- Who runs it: CI's database job. What it checks: the rows written by
--- 20270205101237_copy_skills_2_quotable_answers.sql.
+-- 20270205101257_copy_skills_2_quotable_answers.sql.
 begin;
 
 create extension if not exists pgtap with schema extensions;

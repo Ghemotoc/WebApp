@@ -4,7 +4,7 @@
 -- to accept again (not material), Terms 1.6 no longer says sign-up is closed in the UK, Australia
 -- and Brazil (the age check is live there), and the five FAQ answers read as full sentences.
 -- Who runs it: CI's database job. What it checks: the rows written by
--- 20270205101231_legal_terms_1_6_plain_language.sql to 20270205101235_legal_accessibility_0_4_no_apple.sql.
+-- 20270205101251_legal_terms_1_6_plain_language.sql to 20270205101255_legal_accessibility_0_4_no_apple.sql.
 begin;
 
 create extension if not exists pgtap with schema extensions;
