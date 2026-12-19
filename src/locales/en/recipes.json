@@ -109,5 +109,53 @@
     "vegetarian": "Vegetarian",
     "vegan": "Vegan",
     "gluten_free": "Gluten free"
+  },
+  "contents": {
+    "heading": {
+      "recipes": "Recipes",
+      "steps": "Steps"
+    },
+    "count": {
+      "recipes_one": "{{count}} recipe",
+      "recipes_few": "{{count}} recipes",
+      "recipes_other": "{{count}} recipes",
+      "steps_one": "{{count}} guide",
+      "steps_few": "{{count}} guides",
+      "steps_other": "{{count}} guides"
+    },
+    "filters": {
+      "recipes": "Filter recipes",
+      "steps": "Filter guides"
+    },
+    "under30": "Under 30 min",
+    "number": "Number",
+    "titleColumn": {
+      "recipes": "Recipe",
+      "steps": "Guide"
+    },
+    "total": "Total",
+    "diet": "Diet",
+    "notGiven": "Not given",
+    "noMatch": {
+      "recipes": "No recipe matches these filters.",
+      "steps": "No guide matches this filter."
+    },
+    "showMore_one": "Show {{count}} more",
+    "showMore_few": "Show {{count}} more",
+    "showMore_other": "Show {{count}} more"
+  },
+  "book": {
+    "startCooking": "Start cooking",
+    "print": "Print the book",
+    "preparing_one": "Preparing {{count}} page",
+    "preparing_few": "Preparing {{count}} pages",
+    "preparing_other": "Preparing {{count}} pages",
+    "printFailed": "The book couldn’t be prepared for printing. Try again.",
+    "contents": "Contents",
+    "pages_one": "{{count}} page",
+    "pages_few": "{{count}} pages",
+    "pages_other": "{{count}} pages",
+    "guidePlace": "{{book}} · Guide {{number}}",
+    "safety": "Safety notes: {{notes}}"
   }
 }

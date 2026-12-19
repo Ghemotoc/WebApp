@@ -79,8 +79,15 @@ import { gzipSync } from 'node:zlib';
  * the reader and the shell load; about 100 bytes after two rounds of shrinking it) made 359.53,
  * which rounds to 360. The reader budget goes to 360; trimming the bundled Romanian text is still
  * the next step.
+ * 19 Dec 2026 (COOK-4e): the cookbooks stack (#952 to #958) left the first load at 284.48 KB, and
+ * the Cookbooks and guides shelf's two list words (the "cookbooks" list kind and its See all
+ * path, about 40 bytes in the shared list helpers) made 284.51, which rounds to 285. Everything
+ * else of the shelf, its doors and the genre-page chips loads with the Read and list pages
+ * (lib/cookbookChips.ts, CookbookShelf.tsx, its own icon file instead of ActionIcon). The
+ * first-load budget goes to 285; the trims to make next are unchanged: the zod schemas chunk
+ * (with the generated enum Constants it pulls in, about 2.7 KB) and the bundled Romanian text.
  */
-export const budgetsInKilobytes = { firstLoad: 284, chapterReader: 360 };
+export const budgetsInKilobytes = { firstLoad: 285, chapterReader: 360 };
 
 /** A static import inside a built chunk: `import…from"./name.js"` or `import"./name.js"`. */
 const staticImport = /\bimport(?:[^"'()]*?from)?\s*["']\.\/([^"']+\.js)["']/g;

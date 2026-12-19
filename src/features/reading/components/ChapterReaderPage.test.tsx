@@ -262,6 +262,8 @@ function listedChapter(code: string, number: number, wordCount: number): StoryPa
     editedAt: null,
     wordCount,
     isTranslated: true,
+    layout: 'prose',
+    layoutSummary: null,
   };
 }
 

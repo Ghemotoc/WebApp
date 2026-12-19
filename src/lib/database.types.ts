@@ -12879,6 +12879,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      about_cover_wall: { Args: Record<PropertyKey, never>; Returns: Json };
       abuse_image_file_may_go: { Args: { bucket: string; path: string }; Returns: boolean };
       accept_current_legal_versions: {
         Args: { document_slugs: string[]; reading_language?: string };
@@ -16426,6 +16427,8 @@ export type Database = {
       };
       conversation_messages_json: { Args: { chat_id: string; reader_id: string }; Returns: Json };
       conversation_with: { Args: { other_handle: string }; Returns: Json };
+      cookbook_genre_counts: { Args: { language?: string }; Returns: Json };
+      cookbook_print: { Args: { story_slug: string }; Returns: Json };
       copy_moderation: { Args: { new_item_id: string; old_item_id: string }; Returns: undefined };
       corrected_search_word: { Args: { typed_word: string }; Returns: string };
       count_links: { Args: { body: string }; Returns: number };
@@ -17481,6 +17484,18 @@ export type Database = {
       };
       jsonb_values_text: { Args: { document: Json }; Returns: string };
       keep_setting: { Args: { default_value: number; setting_key: string }; Returns: number };
+      landing_about_lines_problems: {
+        Args: {
+          block: Json;
+          block_path: string;
+          fewest: number;
+          field_name: string;
+          line_pattern: string;
+          most: number;
+        };
+        Returns: string[];
+      };
+      landing_about_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_block_extra_problems: {
         Args: { block: Json; block_path: string };
         Returns: string[];
@@ -17603,6 +17618,7 @@ export type Database = {
         Returns: Json;
       };
       layout_fields_missing: { Args: { fields: Json; layout: string }; Returns: string[] };
+      layout_fields_summary: { Args: { chapter_layout: string; fields: Json }; Returns: Json };
       layout_list: { Args: { field_name: string; max_items: number; value: Json }; Returns: Json };
       layout_number: {
         Args: { field_name: string; highest: number; lowest: number; value: Json; whole: boolean };
@@ -21388,6 +21404,7 @@ export type Database = {
       story_class_share: { Args: { story_slug: string }; Returns: Json };
       story_classic_author: { Args: { target_story_id: string }; Returns: Json };
       story_comment_total: { Args: { target_story_id: string }; Returns: number };
+      story_cookbook_kind: { Args: { target_story_id: string }; Returns: string };
       story_country_signals: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -21428,6 +21445,10 @@ export type Database = {
         Args: { story_language: string; target_story_id: string };
         Returns: string;
       };
+      story_has_cookbook_chapter: {
+        Args: { target_story_id: string; wanted: string };
+        Returns: boolean;
+      };
       story_has_copied_work_note: { Args: { target_story_id: string }; Returns: boolean };
       story_has_readable_chapter: { Args: { target_story_id: string }; Returns: boolean };
       story_hidden_here: {
@@ -21447,6 +21468,7 @@ export type Database = {
       story_languages_written_in: { Args: Record<PropertyKey, never>; Returns: string[] };
       story_last_chapter_number: { Args: { target_story_id: string }; Returns: number };
       story_last_kind_number: { Args: { target_story_id: string }; Returns: number };
+      story_layout_search_text: { Args: { target_story_id: string }; Returns: string };
       story_library_state: { Args: { story_slug: string }; Returns: Json };
       story_like_state: { Args: { story_slug: string }; Returns: Json };
       story_like_state_of: { Args: { target_story_id: string }; Returns: Json };

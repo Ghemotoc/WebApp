@@ -25,7 +25,7 @@ import { ContestResultsBlock } from './ContestResultsBlock';
 import { LandingBlockView } from './LandingBlockView';
 import { LandingHero } from './LandingHero';
 import { LandingJoinButton } from './LandingJoinButton';
-import { heroPartnerOf } from '../lib/heroLook';
+import { heroPartnerOf, isAboutKind } from '../lib/heroLook';
 import { languageAttributes } from '@/lib/text-direction';
 
 /** What the view needs. */
@@ -113,8 +113,14 @@ export function LandingPageView({
   const joinButton = hasCallToAction ? undefined : (
     <LandingJoinButton hero={hero} language={language} hasEnded={hasEnded} />
   );
+  // ABOUT-3: the About us page marks itself, so its grey boxes drop their edge (board v5.6).
+  const isAboutPage = rest.some((block) => isAboutKind(block.kind));
   return (
-    <article {...languageAttributes(language)} className="flex flex-col gap-16">
+    <article
+      {...languageAttributes(language)}
+      data-about-page={isAboutPage ? '' : undefined}
+      className="flex flex-col gap-16"
+    >
       {hasEnded && <EndedLine pageType={pageType} takeDownOn={takeDownOn} language={language} />}
       {/* Step 2: the hero box with the page's one h1 and the live count (board A10). */}
       <LandingHero

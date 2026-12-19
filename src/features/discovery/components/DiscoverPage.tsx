@@ -13,7 +13,8 @@
  * - the rows in the order of the public setting discover_shelves (S1-E5-03, Q46: changed
  *   without a release). Board A04's order is New from writers you follow (signed in), Popular
  *   (with "Popular in" in its heading row), Classics, New and rising writers (three cards,
- *   RisingWritersCards) and one row per genre. The other words (picked, shared, new, completed,
+ *   RisingWritersCards), Cookbooks and guides (CookbookShelf, once 5 books are out, with its
+ *   four genre doors; COOK-4e, board K06) and one row per genre. The other words (picked, shared, new, completed,
  *   updated, rising) still work if staff put them back;
  * - "That's every shelf", with a link to Search.
  * Every row is one line of at most 20 with "View" (CLAUDE.md rule 20), and the database leaves out
@@ -49,6 +50,7 @@ import { discoverListKinds, plainList } from '../lib/listAddresses';
 import { secondAdPlace } from '../lib/secondAdPlace';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
+import { CookbookShelf } from './CookbookShelf';
 import { DiscoverShelf } from './DiscoverShelf';
 import { FeaturedBand } from './FeaturedBand';
 import { PopularShelf } from './PopularShelf';
@@ -134,8 +136,16 @@ function GenreShelves() {
  */
 function ShelfFromSetting({ word, isSignedIn }: { word: string; isSignedIn: boolean }) {
   const { t } = useDiscoveryTranslation();
-  // Step 1: "categories" is one shelf per category.
-  if (word === 'categories') return <GenreShelves />;
+  // Step 1: "categories" is one shelf per category, after Cookbooks and guides, which board K06
+  // puts between Completed and the genre rows (COOK-4e; it hides itself under 5 books).
+  if (word === 'categories') {
+    return (
+      <>
+        <CookbookShelf />
+        <GenreShelves />
+      </>
+    );
+  }
   // Step 2: "writers" is New and rising writers (S1-E5-11): three writer cards (board A04).
   if (word === 'writers') return <RisingWritersCards />;
   // Step 3: any other word is a list; an unknown word (a typo in the setting) shows nothing.

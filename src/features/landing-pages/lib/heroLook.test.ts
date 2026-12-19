@@ -1,13 +1,14 @@
 /**
  * Tests for heroLook (bundle LANDING-FIX-1b): each landing page's hero takes its own look from
  * its product picture, and the Write and Read heroes take in the page's editor or first chapter.
- * Calls: heroLookOf, heroPartnerOf and isSignatureKind.
+ * ABOUT-3 adds the About us page's cover wall look and its nine sections.
+ * Calls: heroLookOf, heroPartnerOf, isSignatureKind and isAboutKind.
  */
 import { describe, expect, it } from 'vitest';
 
 import type { LandingBlock } from '@/schemas/landingPages';
 
-import { heroLookOf, heroPartnerOf, isSignatureKind } from './heroLook';
+import { heroLookOf, heroPartnerOf, isAboutKind, isSignatureKind } from './heroLook';
 
 /** A hero with the given product picture. */
 function heroWith(showcase?: LandingBlock['showcase']): LandingBlock {
@@ -43,5 +44,17 @@ describe('isSignatureKind', () => {
     expect(isSignatureKind('noticeboard')).toBe(true);
     expect(isSignatureKind('facts_table')).toBe(true);
     expect(isSignatureKind('cards')).toBe(false);
+  });
+});
+
+describe('the About us page (ABOUT-3)', () => {
+  it('gives a hero with the cover wall picture the cover wall look', () => {
+    expect(heroLookOf(heroWith('cover_wall'))).toBe('cover_wall');
+  });
+
+  it('knows the nine About sections and nothing else', () => {
+    expect(isAboutKind('journey')).toBe(true);
+    expect(isAboutKind('help_band')).toBe(true);
+    expect(isAboutKind('facts_table')).toBe(false);
   });
 });

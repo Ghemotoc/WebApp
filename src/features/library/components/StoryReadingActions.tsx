@@ -92,6 +92,19 @@ export interface StoryReadButtonProps {
   isHero?: boolean;
   /** "poem" in a Poetry story: "Continue: poem 3" (board B19); "chapter" when left out. */
   unit?: ChapterUnit;
+  /** The words for a new reader instead of "Start reading" ("Start cooking" on a cookbook, COOK-4d). */
+  startWords?: string;
+}
+
+/**
+ * The words a new reader's button says: the caller's own ("Start cooking") or "Start reading".
+ *
+ * @param startWords - the caller's words, if any
+ * @param t - the library texts
+ * @returns the button's words
+ */
+function startWordsOf(startWords: string | undefined, t: (key: string) => string): string {
+  return startWords ?? t('startReading');
 }
 
 /**
@@ -106,6 +119,7 @@ export function StoryReadButton({
   storyTitle,
   isHero = false,
   unit = 'chapter',
+  startWords,
 }: StoryReadButtonProps) {
   const { t } = useLibraryTranslation();
   const { state } = useStoryLibraryState(storySlug);
@@ -114,7 +128,7 @@ export function StoryReadButton({
   // Step 1: a new reader, or one who finished, starts from chapter 1.
   if (place === null || hasFinished) {
     if (firstChapterCode === null) return null;
-    const words = hasFinished ? t('button.readAgain') : t('startReading');
+    const words = hasFinished ? t('button.readAgain') : startWordsOf(startWords, t);
     return (
       <Link
         to={`/s/${storySlug}/${firstChapterCode}`}

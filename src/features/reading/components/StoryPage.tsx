@@ -47,6 +47,7 @@ import { chapterUnitOf } from '@/lib/chapter-kinds';
 import { languageAttributes } from '@/lib/text-direction';
 
 import type { StoryPageData } from '../api/storyPage';
+import { cookbookKind } from '../lib/cookbookContents';
 import { useMissingParts } from '../hooks/useMissingParts';
 import { useOpeningEdition } from '../hooks/useOpeningEdition';
 import { useStoryPage } from '../hooks/useStoryPage';
@@ -69,6 +70,9 @@ import { StorySideColumn } from './StorySideColumn';
 import { useStoryStatement } from '../hooks/useStoryStatement';
 
 /** MATURE-1: the gate (boards B23 and B23b), loaded only for a mature work. */
+/** A cookbook's contents (COOK-4c): a lazy chunk, so ordinary story pages never load it. */
+const CookbookContents = lazy(() => import('../recipe/CookbookContents'));
+
 const MatureGate = lazy(async () => {
   const module = await import('./MatureGate');
   return { default: module.MatureGate };
@@ -133,20 +137,32 @@ function StoryChapters({ story }: { story: StoryPageData }) {
       <ClassicContentsList chapters={story.chapters} storySlug={story.slug} missing={missing} />
     );
   }
+  const chapterList = (
+    <StoryChapterList
+      chapters={story.chapters}
+      isOwner={story.isOwner}
+      storySlug={story.slug}
+      edition={chapterListEdition(story)}
+      nextChapter={story.nextChapter}
+      unit={chapterUnitOf(story.categorySlug)}
+    />
+  );
+  // COOK-4c (board K05): readers of a cookbook get its recipes as contents; the owner keeps the
+  // list with drafts and scheduled chapters in words.
+  const cookbook = story.isOwner ? null : cookbookKind(story.chapters);
   return (
     <>
       {/* GAPS-15 (S1-E3-08): the chapters open in the app; the list stays to browse. */}
       {story.appOnly && (
         <Notice tone="info">{t('storyPage.appOnly', { writer: story.writer.displayName })}</Notice>
       )}
-      <StoryChapterList
-        chapters={story.chapters}
-        isOwner={story.isOwner}
-        storySlug={story.slug}
-        edition={chapterListEdition(story)}
-        nextChapter={story.nextChapter}
-        unit={chapterUnitOf(story.categorySlug)}
-      />
+      {cookbook === null ? (
+        chapterList
+      ) : (
+        <Suspense fallback={chapterList}>
+          <CookbookContents chapters={story.chapters} storySlug={story.slug} kind={cookbook} />
+        </Suspense>
+      )}
     </>
   );
 }

@@ -59,7 +59,10 @@
     "popularLead": "Read and liked most lately.",
     "risingLead": "From writers who started publishing recently.",
     "classicsLead": "Public-domain works, free for good.",
-    "sharedLead": "Shared most in the last 7 days."
+    "sharedLead": "Shared most in the last 7 days.",
+    "cookbooks": "Cookbooks and guides",
+    "cookbooksEyebrow": "Recipes and how-tos",
+    "cookbooksLead": "Cookbooks and how-to guides, one recipe or project a chapter."
   },
   "card": {
     "meta_one": "{{writer}} · {{count}} chapter",
@@ -79,7 +82,11 @@
     "newChapter": "New chapter {{number}}",
     "reads_one": "{{formatted}} read",
     "reads_few": "{{formatted}} reads",
-    "reads_other": "{{formatted}} reads"
+    "reads_other": "{{formatted}} reads",
+    "cookbookKind": {
+      "recipes": "Cookbook",
+      "steps": "How-to"
+    }
   },
   "seeAll": {
     "eyebrow": "See all",
@@ -282,5 +289,18 @@
     "endMore": "More in",
     "endSearch": "Search",
     "endRest": "and on each genre page."
+  },
+  "cookbooks": {
+    "books_one": "{{count}} book",
+    "books_few": "{{count}} books",
+    "books_other": "{{count}} books",
+    "doorsLabel": "Cookbook genres",
+    "chipsLabel": "Show only",
+    "chips": {
+      "recipes": "Recipes",
+      "how_to": "How-to",
+      "vegetarian": "Vegetarian",
+      "quick": "Under 30 min"
+    }
   }
 }

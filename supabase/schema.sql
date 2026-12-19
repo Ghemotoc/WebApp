@@ -1397,6 +1397,64 @@ COMMENT ON TYPE "public"."writer_rank" IS 'New writer (first chapter), Writer (5
 
 
 
+CREATE OR REPLACE FUNCTION "public"."about_cover_wall"() RETURNS "jsonb"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with classics_account as (
+    select profiles.id from public.profiles
+    where profiles.handle = (public.setting_value('classics_account_handle') #>> '{}')
+      and profiles.deleted_at is null
+  ),
+  open_stories as (
+    select stories.id, stories.user_id, stories.hidden_in_countries,
+           stories.user_id in (select classics_account.id from classics_account) as is_classic
+    from public.stories
+    where stories.rating = 'all_ages'
+      and stories.deleted_at is null
+      and stories.visibility = 'public'
+      and not stories.class_only
+  ),
+  member_pool as (
+    select * from open_stories where not open_stories.is_classic order by random() limit 60
+  ),
+  classic_pool as (
+    select * from open_stories where open_stories.is_classic order by random() limit 60
+  ),
+  members_picked as (
+    select member_pool.id from member_pool
+    where public.featured_ineligible_reason(member_pool.id) is null
+      and public.age_band_of(member_pool.user_id) = '18_plus'
+      and not public.story_hidden_here(member_pool.hidden_in_countries, member_pool.user_id)
+    limit 9
+  ),
+  classics_picked as (
+    select classic_pool.id from classic_pool
+    where public.featured_ineligible_reason(classic_pool.id) is null
+      and not public.story_hidden_here(classic_pool.hidden_in_countries, classic_pool.user_id)
+    limit 18
+  ),
+  wall as (
+    select chosen.id from (
+      select members_picked.id, 0 as turn from members_picked
+      union all
+      select classics_picked.id, 1 as turn from classics_picked
+    ) as chosen
+    order by chosen.turn, random()
+    limit 18
+  )
+  select coalesce(jsonb_agg(public.story_card_json(wall.id) order by random()), '[]'::jsonb)
+  from wall;
+$$;
+
+
+ALTER FUNCTION "public"."about_cover_wall"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."about_cover_wall"() IS 'Up to 18 story covers for the About us hero, shuffled on every call: All ages, public, members aged 18 or over and classics, never hidden here (ABOUT-3).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."abuse_image_file_may_go"("bucket" "text", "path" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -26865,6 +26923,92 @@ COMMENT ON FUNCTION "public"."conversation_with"("other_handle" "text") IS 'One 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."cookbook_genre_counts"("language" "text" DEFAULT NULL::"text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with listed as (
+    -- Step 1: the open list once, only the books in one of the four genres.
+    select listed_rows.genre_slugs
+    from public.listed_stories('updated', null, null, null, language) as listed_rows
+    where listed_rows.genre_slugs && array['cookery', 'crafts_and_making', 'home_and_garden', 'food_writing']
+  )
+  -- Step 2: one count per door (a book in two of them counts in both).
+  select jsonb_object_agg(doors.slug, (
+    select count(*) from listed where listed.genre_slugs @> array[doors.slug]))
+  from unnest(array['cookery', 'crafts_and_making', 'home_and_garden', 'food_writing']) as doors(slug);
+$$;
+
+
+ALTER FUNCTION "public"."cookbook_genre_counts"("language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cookbook_genre_counts"("language" "text") IS 'How many books this reader may see in each of the four genre doors under the Cookbooks and guides shelf: cookery, crafts_and_making, home_and_garden and food_writing (COOK-4e, board K06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cookbook_print"("story_slug" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  story public.stories;
+begin
+  -- Step 1: a signed-in reader only (visitors read a teaser of a writer's chapters, never all of it).
+  if caller_id is null then
+    return null;
+  end if;
+
+  -- Step 2: the story, if this caller may read it (age, blocks, deleted, moderated, country).
+  select * into story from public.reader_visible_story(story_slug);
+  if not found then
+    return null;
+  end if;
+
+  -- Step 3: the same text gates as get_chapter(): GAPS-15 "In the app only" (except for the
+  -- writer) and MATURE-1's mature question or age check.
+  if (public.story_app_only_applies(story.is_app_only) and story.user_id is distinct from caller_id)
+     or public.mature_gate_for(story) is not null then
+    return null;
+  end if;
+
+  -- Step 4: the book. Numbers count every readable chapter, as the reader's "Recipe 3" does, and
+  -- only then are the chapters without fields left out.
+  return jsonb_build_object(
+    'title', story.title,
+    'writer_handle', (select profiles.handle from public.profiles where profiles.id = story.user_id),
+    'chapters', coalesce((
+      select jsonb_agg(jsonb_build_object(
+          'code', readable.code,
+          'number', readable.number,
+          'title', readable.published_title,
+          'layout', readable.layout,
+          'fields', readable.published_layout_fields
+        ) order by readable.number)
+      from (
+        select chapters.code,
+          row_number() over (order by chapters.position) as number,
+          chapters.published_title,
+          chapters.layout,
+          chapters.published_layout_fields
+        from public.chapters
+        where chapters.story_id = story.id
+          and public.chapter_is_readable(chapters.id)
+      ) as readable
+      where readable.layout in ('recipe', 'how_to')
+        and readable.published_layout_fields is not null), '[]'::jsonb));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cookbook_print"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cookbook_print"("story_slug" "text") IS 'A cookbook''s published recipes and how-tos with their fields, in book order, for printing the whole book; null for visitors and for readers who may not read the whole text (COOK-4d, board K07b).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."copy_classic_first_published_year"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -35393,14 +35537,14 @@ CREATE OR REPLACE FUNCTION "public"."is_story_list_kind"("list_kind" "text") RET
     AS $$
   select list_kind in ('updated', 'new', 'popular', 'rising', 'completed', 'category', 'tag',
     'following', 'writer', 'search', 'classics', 'library', 'picked', 'reader_library', 'shared', 'reading_list',
-    'trending', 'classic_author');
+    'trending', 'classic_author', 'cookbooks');
 $$;
 
 
 ALTER FUNCTION "public"."is_story_list_kind"("list_kind" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."is_story_list_kind"("list_kind" "text") IS 'Internal: the story lists browse_stories() accepts (S1-E5-06, GAPS-6, AUDIT-2, AUTHOR-1a).';
+COMMENT ON FUNCTION "public"."is_story_list_kind"("list_kind" "text") IS 'Internal: the story lists browse_stories() accepts (S1-E5-06, GAPS-6, AUDIT-2, AUTHOR-1a, COOK-4e).';
 
 
 
@@ -36395,6 +36539,97 @@ COMMENT ON FUNCTION "public"."keep_story_genres_within_rating"() IS 'Trigger: an
 
 
 
+CREATE OR REPLACE FUNCTION "public"."landing_about_lines_problems"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer, "line_pattern" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := array[public.landing_lines_problem(block, block_path, field_name, fewest, most)];
+  language_code text;
+  line text;
+  line_number integer;
+begin
+  -- Step 1: every line of each language must match the field's format.
+  foreach language_code in array array['ro', 'en'] loop
+    line_number := 0;
+    foreach line in array public.landing_plan_lines(block #>> array[language_code, field_name]) loop
+      if line !~ line_pattern then
+        problems := problems || (block_path || '.' || language_code || '.' || field_name || '.' || line_number || ':bad_line');
+      end if;
+      line_number := line_number + 1;
+    end loop;
+  end loop;
+  -- A fine count gives null, which array_remove takes out.
+  return array_remove(problems, null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."landing_about_lines_problems"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer, "line_pattern" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_about_lines_problems"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer, "line_pattern" "text") IS 'Internal: an About us block''s line-by-line field with the wrong number of lines or a line in the wrong format (ABOUT-3).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_about_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+declare
+  block_kind text := block ->> 'kind';
+  -- The pieces of the patterns: an icon, a part with words and a part that may be empty.
+  icon text := '\s*(pen|chat|book|spark|news|hands|building|bookmark|cap|library|globe|heart|languages|key|no_ai|eye_off|person_check|code|coins|mail)\s*';
+  words text := '[^|]*[^|[:space:]][^|]*';
+  any_words text := '[^|]*';
+  problems text[] := '{}';
+  block_link text := btrim(coalesce(block ->> 'link', ''));
+begin
+  -- Step 1: each kind's lines.
+  problems := case block_kind
+    when 'mission_values' then public.landing_about_lines_problems(block, block_path, 'values', 3, 3,
+      '^' || words || '\|' || any_words || '\|\s*(notebook|journal|road)\s*\|' || any_words || '$')
+    when 'name_meanings' then public.landing_about_lines_problems(block, block_path, 'meanings', 2, 4,
+      '^' || words || '\|' || any_words || '\|\s*(yarn|fluff|cat|paper)\s*$')
+    when 'person_facts' then public.landing_about_lines_problems(block, block_path, 'fact_lines', 1, 8,
+      '^' || icon || '\|' || words || '$')
+    when 'big_numbers' then
+      public.landing_about_lines_problems(block, block_path, 'numbers', 2, 4,
+        '^' || words || '\|' || any_words || '$')
+      || public.landing_about_lines_problems(block, block_path, 'sources', 0, 6,
+        '^' || words || '\|\s*https://[^[:space:]|]+\s*$')
+    when 'goal_cards' then public.landing_about_lines_problems(block, block_path, 'goals', 1, 5,
+      '^\s*(4|5|8|10|16)\s*\|' || words || '\|' || any_words || '$')
+    when 'journey' then public.landing_about_lines_problems(block, block_path, 'stops', 2, 10,
+      '^' || icon || '\|' || any_words || '\|' || words || '\|' || any_words || '(\|\s*now\s*)?$')
+    when 'icon_tiles' then public.landing_about_lines_problems(block, block_path, 'tiles', 2, 4,
+      '^' || icon || '\|' || words || '\|' || any_words || '$')
+    when 'help_band' then public.landing_about_lines_problems(block, block_path, 'ways', 1, 4,
+      '^' || icon || '\|' || words || '\|' || any_words || '$')
+    else '{}'::text[]
+  end;
+  -- Step 2: Meet Robert's and the UN goals' link, when either language shows its words.
+  if block_kind in ('person_facts', 'goal_cards')
+     and (btrim(coalesce(block #>> '{ro,link_label}', '')) <> ''
+          or btrim(coalesce(block #>> '{en,link_label}', '')) <> '') then
+    if block_link = '' then
+      problems := problems || (block_path || '.link:empty');
+    elsif block_link !~ '^(/([a-z0-9_-][a-z0-9/_-]*)?|https://[^\s]+)$' then
+      problems := problems || (block_path || '.link:bad_link');
+    end if;
+  end if;
+  return problems;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."landing_about_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_about_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the problems of the About us page''s blocks beyond their text fields: their line formats and links (ABOUT-3).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -36402,7 +36637,8 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_extra_problems"("block" "json
 declare
   problems text[] := public.landing_block_extra_problems_before_hero(block, block_path)
                      || public.landing_plan_problems(block, block_path)
-                     || public.landing_signature_problems(block, block_path);
+                     || public.landing_signature_problems(block, block_path)
+                     || public.landing_about_problems(block, block_path);
   hero_link text := btrim(coalesce(block ->> 'link', ''));
   showcase_kind text := btrim(coalesce(block ->> 'showcase', ''));
   has_button boolean;
@@ -36412,9 +36648,10 @@ begin
     return problems;
   end if;
   -- Step 1 (LANDING-CTA): a product picture is one we draw, and says what it shows in both
-  -- languages, because a screen reader reads that description instead of the drawing.
+  -- languages, because a screen reader reads that description instead of the drawing. ABOUT-3:
+  -- the About us wall of covers is one of them; its description names the wall.
   if showcase_kind <> '' then
-    if showcase_kind not in ('editor', 'reader', 'forum', 'class_space') then
+    if showcase_kind not in ('editor', 'reader', 'forum', 'class_space', 'cover_wall') then
       problems := problems || (block_path || '.showcase:unknown');
     end if;
     foreach language_code in array array['ro', 'en'] loop
@@ -36422,6 +36659,10 @@ begin
         problems := problems || (block_path || '.' || language_code || '.showcase_alt:empty');
       end if;
     end loop;
+  end if;
+  -- ABOUT-3: the cover wall's button jumps to the journey on the same page, so it has no link.
+  if showcase_kind = 'cover_wall' then
+    return problems;
   end if;
   -- Step 2: a hero needs a link only when either language shows a button.
   has_button := btrim(coalesce(block #>> '{ro,button_label}', '')) <> ''
@@ -36445,7 +36686,7 @@ $_$;
 ALTER FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan and signature blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b).';
+COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan, signature and About us blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b, ABOUT-3).';
 
 
 
@@ -36606,14 +36847,39 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_field_rules"() RETURNS TABLE(
     ('noticeboard', 'facts', 400, false),
     -- LANDING-FIX-1b: Classes' term on one line and the facts a head teacher asks (board A10gp).
     ('timeline', 'heading', 80, true),
-    ('facts_table', 'heading', 80, true);
+    ('facts_table', 'heading', 80, true),
+    -- ABOUT-3 (About us, board v5.8): the About us page's own sections. Their line-by-line
+    -- fields are checked by landing_about_problems().
+    ('mission_values', 'heading', 80, true), ('mission_values', 'mission_label', 40, true),
+    ('mission_values', 'mission', 200, true), ('mission_values', 'vision_label', 40, true),
+    ('mission_values', 'vision', 200, true), ('mission_values', 'values', 1200, true),
+    ('name_meanings', 'heading', 80, true), ('name_meanings', 'intro', 300, false),
+    ('name_meanings', 'meanings', 1200, true), ('name_meanings', 'quote', 200, false),
+    ('founder_story', 'quote', 300, true), ('founder_story', 'body', 2000, true),
+    ('founder_story', 'name', 40, true), ('founder_story', 'role', 40, false),
+    ('founder_story', 'photo_alt', 200, true),
+    ('person_facts', 'heading', 80, true), ('person_facts', 'statement', 200, false),
+    ('person_facts', 'body', 400, false), ('person_facts', 'link_label', 40, false),
+    ('person_facts', 'fact_lines', 1500, true),
+    ('big_numbers', 'heading', 80, true), ('big_numbers', 'numbers', 1200, true),
+    ('big_numbers', 'body', 600, false), ('big_numbers', 'sources', 1200, false),
+    ('goal_cards', 'heading', 80, true), ('goal_cards', 'intro', 300, false),
+    ('goal_cards', 'goals', 2500, true), ('goal_cards', 'note', 200, false),
+    ('goal_cards', 'link_label', 40, false),
+    ('journey', 'heading', 80, true), ('journey', 'intro', 300, false),
+    ('journey', 'stops', 3000, true), ('journey', 'here_label', 40, false),
+    ('journey', 'end_when', 40, false), ('journey', 'end_title', 80, false),
+    ('journey', 'end_words', 300, false),
+    ('icon_tiles', 'heading', 80, true), ('icon_tiles', 'tiles', 1500, true),
+    ('help_band', 'heading', 80, true), ('help_band', 'body', 800, false),
+    ('help_band', 'ways', 2000, true), ('help_band', 'button_label', 60, false);
 $$;
 
 
 ALTER FUNCTION "public"."landing_block_field_rules"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA adds the product picture words, a quote''s note, try_editor and first_chapter; PLANS-1 adds Plan cards and Plan table; LANDING-FIX-1b adds the hero''s facts, three_ways, story_shelves, noticeboard, timeline and facts_table).';
+COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA adds the product picture words, a quote''s note, try_editor and first_chapter; PLANS-1 adds Plan cards and Plan table; LANDING-FIX-1b adds the hero''s facts, three_ways, story_shelves, noticeboard, timeline and facts_table; ABOUT-3 adds the About us sections).';
 
 
 
@@ -37820,6 +38086,35 @@ ALTER FUNCTION "public"."layout_fields_missing"("layout" "text", "fields" "jsonb
 
 
 COMMENT ON FUNCTION "public"."layout_fields_missing"("layout" "text", "fields" "jsonb") IS 'The required recipe or how-to fields still empty, in form order; empty for other layouts (COOK-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."layout_fields_summary"("chapter_layout" "text", "fields" "jsonb") RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when fields is null or jsonb_typeof(fields) <> 'object' then null
+    -- A recipe: its times added up, as the reader's Total does (totalRecipeMinutes), and its diet.
+    when chapter_layout = 'recipe' then jsonb_build_object(
+      'total_minutes', case
+        when coalesce(fields ->> 'prep_minutes', fields ->> 'cook_minutes', fields ->> 'rest_minutes') is not null then
+          coalesce((fields ->> 'prep_minutes')::numeric, 0)
+          + coalesce((fields ->> 'cook_minutes')::numeric, 0)
+          + coalesce((fields ->> 'rest_minutes')::numeric, 0) end,
+      'diet', coalesce(fields -> 'diet', '[]'::jsonb))
+    -- A how-to: the time the writer gave and the difficulty.
+    when chapter_layout = 'how_to' then jsonb_build_object(
+      'total_minutes', (fields ->> 'total_minutes')::numeric,
+      'difficulty', fields ->> 'difficulty')
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."layout_fields_summary"("chapter_layout" "text", "fields" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."layout_fields_summary"("chapter_layout" "text", "fields" "jsonb") IS 'Internal: a recipe''s total minutes and diet, or a how-to''s total minutes and difficulty, for a cookbook''s contents (COOK-4c).';
 
 
 
@@ -39308,6 +39603,8 @@ CREATE OR REPLACE FUNCTION "public"."list_holds_story"("target" "public"."storie
       and (split_part(list_key, ':', 2) = ''
            or public.classic_work_kind_group(coalesce(target.edition_of_story_id, target.id))
               = split_part(list_key, ':', 2)), false)
+    -- COOK-4e (boards K06 and K06b): cookbooks and guides, narrowed by the genre page's chips.
+    when 'cookbooks' then public.story_has_cookbook_chapter(target.id, list_key)
     -- S1-E4-03: one shelf of the caller's own library.
     when 'library' then exists (
       select 1 from public.library_entries
@@ -39345,7 +39642,7 @@ $_$;
 ALTER FUNCTION "public"."list_holds_story"("target" "public"."stories", "list_kind" "text", "list_key" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."list_holds_story"("target" "public"."stories", "list_kind" "text", "list_key" "text") IS 'Internal: does a story belong to a list, before the reader''s rules (S1-E5-01, GAPS-6, AUDIT-2, AUTHOR-1a).';
+COMMENT ON FUNCTION "public"."list_holds_story"("target" "public"."stories", "list_kind" "text", "list_key" "text") IS 'Internal: does a story belong to a list, before the reader''s rules (S1-E5-01, GAPS-6, AUDIT-2, AUTHOR-1a, COOK-4e).';
 
 
 
@@ -66238,6 +66535,24 @@ COMMENT ON FUNCTION "public"."story_comment_total"("target_story_id" "uuid") IS 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_cookbook_kind"("target_story_id" "uuid") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when public.story_has_cookbook_chapter(target_story_id, 'recipes') then 'recipes'
+    when public.story_has_cookbook_chapter(target_story_id, 'how_to') then 'steps'
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."story_cookbook_kind"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_cookbook_kind"("target_story_id" "uuid") IS 'Internal: recipes for a book with a published recipe, steps for one with only how-to guides, else null (COOK-4e).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_country_signals"() RETURNS TABLE("story_id" "uuid", "country_code" "text", "reads" double precision, "raw_reads" bigint, "likes" double precision, "comments" double precision, "read_through" double precision)
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -66553,6 +66868,50 @@ COMMENT ON FUNCTION "public"."story_genre_name"("target_story_id" "uuid", "story
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_has_cookbook_chapter"("target_story_id" "uuid", "wanted" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with words as (
+    select array_remove(string_to_array(replace(coalesce(wanted, ''), ' ', ''), ','), '') as list
+  )
+  select case
+    -- Step 1: a word the list doesn't know (a changed address) holds nothing.
+    when exists (
+      select 1 from words cross join unnest(words.list) as word
+      where word not in ('recipes', 'how_to', 'vegetarian', 'quick')) then false
+    -- Step 2: one published chapter, not taken away by moderators, that passes every chip.
+    else exists (
+      select 1 from public.chapters cross join words
+      where chapters.story_id = target_story_id
+        and chapters.status = 'published'
+        and chapters.deleted_at is null
+        and chapters.layout in ('recipe', 'how_to')
+        -- Recipes and How-to: with neither picked, both kinds count.
+        and (not (words.list && array['recipes', 'how_to'])
+             or (chapters.layout = 'recipe' and 'recipes' = any (words.list))
+             or (chapters.layout = 'how_to' and 'how_to' = any (words.list)))
+        -- Vegetarian: a recipe ticked vegetarian or vegan (vegan counts as vegetarian, COOK-4c).
+        and (not ('vegetarian' = any (words.list))
+             or (chapters.layout = 'recipe'
+                 and coalesce(chapters.published_layout_fields -> 'diet', '[]'::jsonb)
+                     ?| array['vegetarian', 'vegan']))
+        -- Under 30 min: a known total below 30; a chapter without times never passes.
+        and (not ('quick' = any (words.list))
+             or (public.layout_fields_summary(chapters.layout, chapters.published_layout_fields)
+                 ->> 'total_minutes')::numeric < 30)
+        and not public.is_moderated_away('chapter', chapters.id))
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."story_has_cookbook_chapter"("target_story_id" "uuid", "wanted" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_has_cookbook_chapter"("target_story_id" "uuid", "wanted" "text") IS 'Internal: whether a book has a published recipe or how-to chapter passing the genre page''s chips (recipes, how_to, vegetarian, quick) (COOK-4e).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_has_copied_work_note"("target_story_id" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -66805,6 +67164,52 @@ COMMENT ON FUNCTION "public"."story_last_kind_number"("target_story_id" "uuid") 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_layout_search_text"("target_story_id" "uuid") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select string_agg(concat_ws(' ',
+      chapters.published_title,
+      -- The kind words: English and Romanian, singular and plural (search folds the accents, and
+      -- the English dictionary turns "recipes" into "recip"). Not interface text: only search
+      -- reads them, and the database holds no locale files (rule 4 covers what people see).
+      case chapters.layout
+        when 'recipe' then 'recipe recipes rețetă rețete'
+        else 'how-to guide guides ghid ghiduri'
+      end,
+      -- Ingredients and materials name their item; a group heading ("For the dough") is left out.
+      (select string_agg(row_values.value ->> 'item', ' ')
+       from jsonb_array_elements(
+         case when jsonb_typeof(chapters.published_layout_fields -> 'ingredients') = 'array'
+              then chapters.published_layout_fields -> 'ingredients' else '[]'::jsonb end
+         || case when jsonb_typeof(chapters.published_layout_fields -> 'materials') = 'array'
+                 then chapters.published_layout_fields -> 'materials' else '[]'::jsonb end
+       ) as row_values
+       where jsonb_typeof(row_values.value) = 'object'),
+      -- Tools are plain names.
+      (select string_agg(tool_names.value, ' ')
+       from jsonb_array_elements_text(
+         case when jsonb_typeof(chapters.published_layout_fields -> 'tools') = 'array'
+              then chapters.published_layout_fields -> 'tools' else '[]'::jsonb end
+       ) as tool_names)
+    ), ' ' order by chapters.position)
+  from public.chapters
+  where chapters.story_id = target_story_id
+    and chapters.status = 'published'
+    and chapters.deleted_at is null
+    and chapters.layout in ('recipe', 'how_to')
+    and chapters.published_layout_fields is not null
+    and not public.is_moderated_away('chapter', chapters.id);
+$$;
+
+
+ALTER FUNCTION "public"."story_layout_search_text"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_layout_search_text"("target_story_id" "uuid") IS 'Internal: what a book''s published recipes and guides are found by: titles, ingredients, materials, tools and the kind words (COOK-4f).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_library_state"("story_slug" "text") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -67043,14 +67448,17 @@ CREATE OR REPLACE FUNCTION "public"."story_list_row_extras"("list_kind" "text", 
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select jsonb_build_object('reads', public.story_read_total(target_story_id));
+  select jsonb_build_object('reads', public.story_read_total(target_story_id))
+    || case when list_kind = 'cookbooks'
+         then jsonb_build_object('cookbook_kind', public.story_cookbook_kind(target_story_id))
+         else '{}'::jsonb end;
 $$;
 
 
 ALTER FUNCTION "public"."story_list_row_extras"("list_kind" "text", "target_story_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_list_row_extras"("list_kind" "text", "target_story_id" "uuid") IS 'Internal: the fields a story list adds to its cards: the reads total, on every list (user story 1.8, NEWLOOK-4a).';
+COMMENT ON FUNCTION "public"."story_list_row_extras"("list_kind" "text", "target_story_id" "uuid") IS 'Internal: the fields a story list adds to its cards: the reads total, on every list, and the kind of book on the cookbooks list (user story 1.8, NEWLOOK-4a, COOK-4e).';
 
 
 
@@ -67448,7 +67856,9 @@ CREATE OR REPLACE FUNCTION "public"."story_page_chapters"("target_story_id" "uui
       'status', listed.status,
       'published_at', listed.first_published_at,
       'edited_at', listed.edited_at,
-      'word_count', listed.word_count
+      'word_count', listed.word_count,
+      'layout', listed.layout,
+      'layout_summary', public.layout_fields_summary(listed.layout, listed.layout_fields)
     ) order by listed.number), '[]'::jsonb)
   from (
     select chapters.code,
@@ -67460,7 +67870,9 @@ CREATE OR REPLACE FUNCTION "public"."story_page_chapters"("target_story_id" "uui
       chapters.status,
       chapters.first_published_at,
       chapters.edited_at,
-      case when is_owner then chapters.word_count else chapters.published_word_count end as word_count
+      case when is_owner then chapters.word_count else chapters.published_word_count end as word_count,
+      chapters.layout,
+      case when is_owner then chapters.draft_layout_fields else chapters.published_layout_fields end as layout_fields
     from public.chapters
     where chapters.story_id = target_story_id
       and chapters.deleted_at is null
@@ -67912,6 +68324,69 @@ $$;
 ALTER FUNCTION "public"."story_search_from_classic_author"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."story_search_from_layout_chapter"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: a chapter that is laid out now, or was before the change.
+  if (tg_op <> 'DELETE' and new.layout in ('recipe', 'how_to'))
+     or (tg_op <> 'INSERT' and old.layout in ('recipe', 'how_to')) then
+    -- Step 2: rebuild its book's row (both books, if the chapter moved).
+    if tg_op <> 'DELETE' then
+      perform public.refresh_story_search_document(new.story_id);
+    end if;
+    if tg_op <> 'INSERT' and (tg_op = 'DELETE' or old.story_id is distinct from new.story_id) then
+      perform public.refresh_story_search_document(old.story_id);
+    end if;
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."story_search_from_layout_chapter"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_search_from_layout_chapter"() IS 'Internal: rebuilds a book''s search row when a recipe or how-to chapter changes (COOK-4f).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_search_from_layout_moderation"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  changed public.moderated_items;
+  affected_story_id uuid;
+begin
+  -- Step 1: the row that changed (the old one when it was deleted).
+  if tg_op = 'DELETE' then
+    changed := old;
+  else
+    changed := new;
+  end if;
+  -- Step 2: only a recipe or how-to chapter changes what its book is found by.
+  if changed.item_type = 'chapter' then
+    select chapters.story_id into affected_story_id
+    from public.chapters
+    where chapters.id = changed.item_id and chapters.layout in ('recipe', 'how_to');
+  end if;
+  if affected_story_id is not null then
+    perform public.refresh_story_search_document(affected_story_id);
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."story_search_from_layout_moderation"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_search_from_layout_moderation"() IS 'Internal: rebuilds a book''s search row when staff hide, remove or restore a recipe or how-to chapter (COOK-4f).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_search_from_profile"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -68089,7 +68564,9 @@ CREATE OR REPLACE FUNCTION "public"."story_search_text"("target_story_id" "uuid"
     (select string_agg(concat_ws(' ', tags.name,
         (select string_agg(tag_names.name, ' ') from public.tag_names where tag_names.tag_id = tags.id)), ' ')
      from public.story_tags join public.tags on tags.id = story_tags.tag_id
-     where story_tags.story_id = stories.id and tags.status = 'approved')))
+     where story_tags.story_id = stories.id and tags.status = 'approved'),
+    -- COOK-4f: a cookbook is found by its dishes and ingredients, a guide by its materials.
+    public.story_layout_search_text(stories.id)))
   from public.stories join public.profiles on profiles.id = stories.user_id
   where stories.id = target_story_id;
 $$;
@@ -83222,6 +83699,14 @@ CREATE OR REPLACE TRIGGER "story_search_on_classic_author_change" AFTER UPDATE O
 
 
 
+CREATE OR REPLACE TRIGGER "story_search_on_layout_chapter_change" AFTER INSERT OR DELETE OR UPDATE OF "status", "deleted_at", "layout", "published_title", "published_layout_fields", "story_id" ON "public"."chapters" FOR EACH ROW EXECUTE FUNCTION "public"."story_search_from_layout_chapter"();
+
+
+
+CREATE OR REPLACE TRIGGER "story_search_on_layout_moderation" AFTER INSERT OR DELETE OR UPDATE OF "restored_at", "state" ON "public"."moderated_items" FOR EACH ROW EXECUTE FUNCTION "public"."story_search_from_layout_moderation"();
+
+
+
 CREATE OR REPLACE TRIGGER "story_search_on_profile_change" AFTER UPDATE OF "handle", "pen_name" ON "public"."profiles" FOR EACH ROW WHEN ((("old"."handle" IS DISTINCT FROM "new"."handle") OR ("old"."pen_name" IS DISTINCT FROM "new"."pen_name"))) EXECUTE FUNCTION "public"."story_search_from_profile"();
 
 
@@ -88324,6 +88809,12 @@ GRANT USAGE ON SCHEMA "public" TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."about_cover_wall"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."about_cover_wall"() TO "anon";
+GRANT ALL ON FUNCTION "public"."about_cover_wall"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."abuse_image_file_may_go"("bucket" "text", "path" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."abuse_image_file_may_go"("bucket" "text", "path" "text") TO "authenticated";
 
@@ -91559,6 +92050,17 @@ GRANT ALL ON FUNCTION "public"."conversation_with"("other_handle" "text") TO "au
 
 
 
+REVOKE ALL ON FUNCTION "public"."cookbook_genre_counts"("language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."cookbook_genre_counts"("language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."cookbook_genre_counts"("language" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."cookbook_print"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."cookbook_print"("story_slug" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."copy_classic_first_published_year"() FROM PUBLIC;
 
 
@@ -92846,6 +93348,14 @@ REVOKE ALL ON FUNCTION "public"."keep_story_genres_within_rating"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."landing_about_lines_problems"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer, "line_pattern" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_about_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
 
 
@@ -93031,6 +93541,10 @@ REVOKE ALL ON FUNCTION "public"."layout_amount_rows"("value" "jsonb", "field_nam
 
 
 REVOKE ALL ON FUNCTION "public"."layout_fields_missing"("layout" "text", "fields" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."layout_fields_summary"("chapter_layout" "text", "fields" "jsonb") FROM PUBLIC;
 
 
 
@@ -96864,6 +97378,10 @@ REVOKE ALL ON FUNCTION "public"."story_comment_total"("target_story_id" "uuid") 
 
 
 
+REVOKE ALL ON FUNCTION "public"."story_cookbook_kind"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."story_country_signals"() FROM PUBLIC;
 
 
@@ -96899,6 +97417,10 @@ REVOKE ALL ON FUNCTION "public"."story_follower_count_of"("target_story_id" "uui
 
 
 REVOKE ALL ON FUNCTION "public"."story_genre_name"("target_story_id" "uuid", "story_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_has_cookbook_chapter"("target_story_id" "uuid", "wanted" "text") FROM PUBLIC;
 
 
 
@@ -96946,6 +97468,10 @@ REVOKE ALL ON FUNCTION "public"."story_last_chapter_number"("target_story_id" "u
 
 
 REVOKE ALL ON FUNCTION "public"."story_last_kind_number"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_layout_search_text"("target_story_id" "uuid") FROM PUBLIC;
 
 
 
@@ -97104,6 +97630,14 @@ REVOKE ALL ON FUNCTION "public"."story_search_document"("target_story_id" "uuid"
 
 
 REVOKE ALL ON FUNCTION "public"."story_search_from_classic_author"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_search_from_layout_chapter"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_search_from_layout_moderation"() FROM PUBLIC;
 
 
 

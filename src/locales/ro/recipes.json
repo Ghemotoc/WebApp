@@ -109,5 +109,53 @@
     "vegetarian": "Vegetarian",
     "vegan": "Vegan",
     "gluten_free": "Fără gluten"
+  },
+  "contents": {
+    "heading": {
+      "recipes": "Rețete",
+      "steps": "Pași"
+    },
+    "count": {
+      "recipes_one": "{{count}} rețetă",
+      "recipes_few": "{{count}} rețete",
+      "recipes_other": "{{count}} de rețete",
+      "steps_one": "{{count}} ghid",
+      "steps_few": "{{count}} ghiduri",
+      "steps_other": "{{count}} de ghiduri"
+    },
+    "filters": {
+      "recipes": "Filtrează rețetele",
+      "steps": "Filtrează ghidurile"
+    },
+    "under30": "Sub 30 min",
+    "number": "Număr",
+    "titleColumn": {
+      "recipes": "Rețetă",
+      "steps": "Ghid"
+    },
+    "total": "Total",
+    "diet": "Dietă",
+    "notGiven": "Nespecificat",
+    "noMatch": {
+      "recipes": "Nicio rețetă nu se potrivește acestor filtre.",
+      "steps": "Niciun ghid nu se potrivește acestui filtru."
+    },
+    "showMore_one": "Arată încă {{count}}",
+    "showMore_few": "Arată încă {{count}}",
+    "showMore_other": "Arată încă {{count}}"
+  },
+  "book": {
+    "startCooking": "Începe să gătești",
+    "print": "Tipărește cartea",
+    "preparing_one": "Se pregătește {{count}} pagină",
+    "preparing_few": "Se pregătesc {{count}} pagini",
+    "preparing_other": "Se pregătesc {{count}} de pagini",
+    "printFailed": "Cartea nu a putut fi pregătită pentru tipar. Încearcă din nou.",
+    "contents": "Cuprins",
+    "pages_one": "{{count}} pagină",
+    "pages_few": "{{count}} pagini",
+    "pages_other": "{{count}} de pagini",
+    "guidePlace": "{{book}} · Ghidul {{number}}",
+    "safety": "Note de siguranță: {{notes}}"
   }
 }

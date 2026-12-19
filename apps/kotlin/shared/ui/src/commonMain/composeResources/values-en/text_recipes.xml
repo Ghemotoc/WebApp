@@ -100,4 +100,55 @@
     <string name="recipes__diets__vegetarian">Vegetarian</string>
     <string name="recipes__diets__vegan">Vegan</string>
     <string name="recipes__diets__gluten_free">Gluten free</string>
+    <string name="recipes__contents__heading__recipes">Recipes</string>
+    <string name="recipes__contents__heading__steps">Steps</string>
+    <!-- %1 = count -->
+    <plurals name="recipes__contents__count__recipes">
+        <item quantity="one">%1$s recipe</item>
+        <item quantity="few">%1$s recipes</item>
+        <item quantity="other">%1$s recipes</item>
+    </plurals>
+    <!-- %1 = count -->
+    <plurals name="recipes__contents__count__steps">
+        <item quantity="one">%1$s guide</item>
+        <item quantity="few">%1$s guides</item>
+        <item quantity="other">%1$s guides</item>
+    </plurals>
+    <string name="recipes__contents__filters__recipes">Filter recipes</string>
+    <string name="recipes__contents__filters__steps">Filter guides</string>
+    <string name="recipes__contents__under30">Under 30 min</string>
+    <string name="recipes__contents__number">Number</string>
+    <string name="recipes__contents__titleColumn__recipes">Recipe</string>
+    <string name="recipes__contents__titleColumn__steps">Guide</string>
+    <string name="recipes__contents__total">Total</string>
+    <string name="recipes__contents__diet">Diet</string>
+    <string name="recipes__contents__notGiven">Not given</string>
+    <string name="recipes__contents__noMatch__recipes">No recipe matches these filters.</string>
+    <string name="recipes__contents__noMatch__steps">No guide matches this filter.</string>
+    <!-- %1 = count -->
+    <plurals name="recipes__contents__showMore">
+        <item quantity="one">Show %1$s more</item>
+        <item quantity="few">Show %1$s more</item>
+        <item quantity="other">Show %1$s more</item>
+    </plurals>
+    <string name="recipes__book__startCooking">Start cooking</string>
+    <string name="recipes__book__print">Print the book</string>
+    <string name="recipes__book__printFailed">The book couldn’t be prepared for printing. Try again.</string>
+    <string name="recipes__book__contents">Contents</string>
+    <!-- %1 = book, %2 = number -->
+    <string name="recipes__book__guidePlace">%1$s · Guide %2$s</string>
+    <!-- %1 = notes -->
+    <string name="recipes__book__safety">Safety notes: %1$s</string>
+    <!-- %1 = count -->
+    <plurals name="recipes__book__preparing">
+        <item quantity="one">Preparing %1$s page</item>
+        <item quantity="few">Preparing %1$s pages</item>
+        <item quantity="other">Preparing %1$s pages</item>
+    </plurals>
+    <!-- %1 = count -->
+    <plurals name="recipes__book__pages">
+        <item quantity="one">%1$s page</item>
+        <item quantity="few">%1$s pages</item>
+        <item quantity="other">%1$s pages</item>
+    </plurals>
 </resources>
