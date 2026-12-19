@@ -110,6 +110,9 @@ describe('PrintBookButton', () => {
     renderButton();
     fireEvent.click(await screen.findByRole('button', { name: 'Print the book' }));
     await waitFor(() => expect(printedBook()).not.toBeNull());
+    // A browser fires afterprint only after print(), and the effect that calls print() adds the
+    // listener first; waiting for print() keeps a slow runner from firing it before the listener.
+    await waitFor(() => expect(window.print).toHaveBeenCalledTimes(1));
     act(() => {
       window.dispatchEvent(new Event('afterprint'));
     });
