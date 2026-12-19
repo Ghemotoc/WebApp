@@ -77,7 +77,7 @@ export function isSignatureKind(kind: LandingBlockKind): boolean {
 
 /**
  * The About us page's own sections (ABOUT-3, board v5.8), drawn by the lazy chunk
- * components/about/AboutBlocks.tsx so their code loads only on that page.
+ * components/about/AboutBlockView.tsx so their code loads only on that page.
  */
 export const aboutKinds: readonly LandingBlockKind[] = [
   'mission_values',

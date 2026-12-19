@@ -346,7 +346,7 @@
       "meanings": "Un sens pe rând: „Nume | sens | imagine”. Imagine: yarn, fluff, cat sau paper. 2 până la 4 rânduri.",
       "fact_lines": "Un fapt pe rând: „pictogramă | text”. 1 până la 8 rânduri. Pictograme: pen, chat, book, spark, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "numbers": "O cifră pe rând: „valoare | text”. 2 până la 4 rânduri.",
-      "sources": "O sursă pe rând: „etichetă | https://adresă”. Până la 6 rânduri.",
+      "sources": "O sursă pe rând: „etichetă | link”, linkul începând cu https. Până la 6 rânduri.",
       "goals": "Un obiectiv pe rând: „număr | nume | text”. Obiectiv: 4, 5, 8, 10 sau 16. Până la 5 rânduri; **îngroșat** merge în text.",
       "stops": "O oprire pe rând: „pictogramă | când | titlu | text”; adaugă „| now” după oprirea de azi. 2 până la 10 rânduri. Pictograme: pen, chat, book, spark, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "tiles": "O placă pe rând: „pictogramă | titlu | text”. 2 până la 4 rânduri. Pictograme: pen, chat, book, spark, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
