@@ -36,6 +36,7 @@ import { readingMinutes } from '../lib/cmsPlainText';
 import { CmsMarkdown } from './CmsMarkdown';
 import { HelpStillStuck } from './HelpStillStuck';
 import { WebsiteLink } from './WebsiteLink';
+import { useFooterPageValues } from '@/app/shell/useFooterPageValues';
 
 /** The breadcrumb links' look: underlined, with room for a finger. */
 const crumbLinkClass = 'inline-flex min-h-6 items-center text-link underline underline-offset-3';
@@ -130,6 +131,8 @@ function HelpArticle({ page }: { page: ParsedEntry<HelpPageContent> }) {
   // The search title when staff gave one (S1-E11-37), with the words for a help page and the
   // site's name where they fit (SEO-FIX-4), as server/website-head.ts writes it.
   const searchTitle = useSearchTitle(page.content.search?.title.trim() || title, 'help_page');
+  // FOOTER-SEO-1: the footer's summary names the help page.
+  useFooterPageValues({ articleTitle: title });
   return (
     <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
       <title>{searchTitle}</title>

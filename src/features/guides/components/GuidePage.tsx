@@ -35,6 +35,7 @@ import { GuideMissing } from './GuideMissing';
 import { GuidesBreadcrumb } from './GuidesBreadcrumb';
 import { GuideSteps } from './GuideSteps';
 import { GuideTryIt } from './GuideTryIt';
+import { useFooterPageValues } from '@/app/shell/useFooterPageValues';
 
 /**
  * "Next": up to two other guides, each with its area's name, then the link to tell the team
@@ -114,7 +115,13 @@ function GuideArticle({ guide, state }: { guide: GuideEntry; state: GuidesState 
   useEffect(() => {
     trackEvent('guide_opened', { guide: guide.entryKey });
   }, [guide.entryKey]);
-  // Step 2: the article column, then the side column.
+  // Step 2: the footer's summary names the guide and its author (FOOTER-SEO-1).
+  const author = state.authors.find((candidate) => candidate.entryKey === content.author);
+  useFooterPageValues({
+    guideTitle: withBrand(content.title),
+    guideAuthor: author === undefined ? '' : withBrand(author.content.name),
+  });
+  // Step 3: the article column, then the side column.
   return (
     <>
       {/* SEO-FIX-4: the search title with "Writing guides" and the site's name where they fit. */}

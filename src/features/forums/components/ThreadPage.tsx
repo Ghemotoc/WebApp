@@ -47,6 +47,7 @@ import { ThreadMembersOnlyNote } from './ThreadMembersOnlyNote';
 import { ThreadModeration } from './ThreadModeration';
 import { ThreadRulesStrip } from './ThreadRulesStrip';
 import { ThreadSidePanel } from './ThreadSidePanel';
+import { useFooterPageValues } from '@/app/shell/useFooterPageValues';
 
 /**
  * The permalink's post number from the address.
@@ -200,6 +201,10 @@ function ThreadContent({
   const { entries } = useForumIndex();
   const thread = read.thread;
   const firstNewPost = useFirstNewPost(thread);
+  // FOOTER-SEO-1: the footer's summary names the thread and its forum.
+  const forumName =
+    entries === null || !thread ? '' : (forumPath(entries, thread.forumSlug).at(-1)?.name ?? '');
+  useFooterPageValues(thread ? { threadTitle: thread.title, forumName } : null);
   if (thread === undefined || thread === null)
     return <PagePlaceholder shape="people" isInsidePage />;
   const path = entries === null ? [] : forumPath(entries, thread.forumSlug);

@@ -16,6 +16,8 @@ import { useMyTeacherCheck } from '../hooks/useMyTeacherCheck';
 
 import { TeacherBadgePanel } from './TeacherBadgePanel';
 
+import { useTeacherBadgeTranslation } from '../registerTeacherBadgeTranslations';
+
 /**
  * Whether the section has anything to show this person.
  *
@@ -31,10 +33,11 @@ function isForThisPerson(teacherCheck: MyTeacherCheck): boolean {
  * @returns the section, or null for someone it isn't for
  */
 export function TeacherBadgeSection() {
-  const { t } = useTranslation('account');
+  const { t: tAccount } = useTranslation('account');
+  const { t } = useTeacherBadgeTranslation();
   const state = useMyTeacherCheck();
   const { teacherCheck } = state;
-  if (state.loadFailed) return <Notice tone="error">{t('onboarding.loadFailed')}</Notice>;
+  if (state.loadFailed) return <Notice tone="error">{tAccount('onboarding.loadFailed')}</Notice>;
   if (teacherCheck == null || !isForThisPerson(teacherCheck)) return null;
   return (
     <section
@@ -46,9 +49,9 @@ export function TeacherBadgeSection() {
         id="settings-teacher-heading"
         className="m-0 font-heading type-heading font-bold text-ink-heading"
       >
-        {t('teacherBadge.settings.heading')}
+        {t('settings.heading')}
       </h2>
-      <p className="m-0 text-ink-muted">{t('teacherBadge.settings.intro')}</p>
+      <p className="m-0 text-ink-muted">{t('settings.intro')}</p>
       <TeacherBadgePanel idPrefix="settings" teacherCheck={teacherCheck} state={state} />
     </section>
   );

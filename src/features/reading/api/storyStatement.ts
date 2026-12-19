@@ -17,6 +17,8 @@ export interface StoryStatement {
   blurb: string;
   /** The writer's username for the profile link; null for a classic's author. */
   writerHandle: string | null;
+  /** The chapter's heading ("Chapter 3") while the reader shows it; left out on the story page. */
+  chapterName?: string | null;
 }
 
 /** The part of get_link_preview()'s JSON this module reads. */

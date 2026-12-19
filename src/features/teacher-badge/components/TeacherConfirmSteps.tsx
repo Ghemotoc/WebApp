@@ -7,11 +7,12 @@
  * The tick or the step's number is decoration; each step's words say where it stands.
  * Who uses it: TeacherConfirmPage, only for the waiting_for_staff outcome.
  */
-import { useTranslation } from 'react-i18next';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 
-/** The three steps, in order, by their keys under teacherBadge.confirm.steps. */
+import { useTeacherBadgeTranslation } from '../registerTeacherBadgeTranslations';
+
+/** The three steps, in order, by their keys under confirm.steps (teacherBadge.json). */
 const stepKeys = ['confirmed', 'check', 'badge'] as const;
 
 /**
@@ -20,11 +21,11 @@ const stepKeys = ['confirmed', 'check', 'badge'] as const;
  * @returns the heading and the three steps
  */
 export function TeacherConfirmSteps() {
-  const { t } = useTranslation('account');
+  const { t } = useTeacherBadgeTranslation();
   return (
     <div className="flex flex-col gap-2">
       <h2 className="m-0 font-heading type-long font-bold text-ink-heading">
-        {t('teacherBadge.confirm.nextHeading')}
+        {t('confirm.nextHeading')}
       </h2>
       <ol className="m-0 list-none divide-y divide-border rounded-card border border-border bg-surface p-0">
         {stepKeys.map((key, index) => (
@@ -38,11 +39,9 @@ export function TeacherConfirmSteps() {
             </span>
             <span className="flex flex-col">
               <span className="font-semibold text-ink-heading">
-                {t(`teacherBadge.confirm.steps.${key}Title`)}
+                {t(`confirm.steps.${key}Title`)}
               </span>
-              <span className="type-body text-ink-muted">
-                {t(`teacherBadge.confirm.steps.${key}Note`)}
-              </span>
+              <span className="type-body text-ink-muted">{t(`confirm.steps.${key}Note`)}</span>
             </span>
           </li>
         ))}

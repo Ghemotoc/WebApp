@@ -37,6 +37,7 @@ import { useChapter } from '../hooks/useChapter';
 import { useStoryStatement } from '../hooks/useStoryStatement';
 
 import { ChapterReading } from './ChapterReading';
+import { chapterHeading } from '@/lib/chapter-kinds';
 
 /**
  * Why a chapter can't be shown (no preview, not in your country, or not available): loaded only
@@ -172,7 +173,9 @@ export function ChapterReaderPage() {
   const { chapter, isLoaded, loadFailed } = useChapter(storySlug, chapterCode);
   // CALM-9s: the footer under the reader says what the story is, as on the story page, but only
   // when this reader may see the chapter (a rating or a missing chapter keeps it out).
-  useStoryStatement(storySlug, isLoaded && chapter !== null);
+  // FOOTER-SEO-1: the footer's closing line names the chapter ("Read Chapter 3 of …").
+  const chapterName = chapter === null ? null : chapterHeading(t, chapter);
+  useStoryStatement(storySlug, isLoaded && chapter !== null, chapterName);
   useReleaseWithoutText(chapter, isLoaded || loadFailed);
 
   if (loadFailed) {

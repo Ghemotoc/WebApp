@@ -11,7 +11,6 @@
  * Board values: one centred glass card with 40 px corners, a round icon, the heading (no eyebrow
  * since CALM-9f, board H15), one line under it and one main button. Plain page: no doodles.
  */
-import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
@@ -23,6 +22,8 @@ import { cn } from '@/lib/utils';
 import { useTeacherEmailConfirm } from '../hooks/useTeacherEmailConfirm';
 
 import { TeacherConfirmSteps } from './TeacherConfirmSteps';
+
+import { useTeacherBadgeTranslation } from '../registerTeacherBadgeTranslations';
 
 /** Where the link stands: still checking, one of the outcomes, or the check itself failed. */
 type ConfirmState = 'checking' | 'failed' | 'approved' | 'waiting_for_staff' | 'expired' | 'gone';
@@ -69,18 +70,18 @@ function OutcomeIcon({ isGood }: { isGood: boolean }) {
  * @returns the link drawn as a button
  */
 function NextLink({ state }: { state: ConfirmState }) {
-  const { t } = useTranslation('account');
+  const { t } = useTeacherBadgeTranslation();
   const classes = buttonClassName({ size: 'lg' }, 'self-start');
   if (state === 'approved') {
     return (
       <Link to="/spaces" className={classes}>
-        {t('teacherBadge.confirm.goToSpaces')}
+        {t('confirm.goToSpaces')}
       </Link>
     );
   }
   return (
     <Link to="/settings#teacher-badge" className={classes}>
-      {t('teacherBadge.confirm.goToSettings')}
+      {t('confirm.goToSettings')}
     </Link>
   );
 }
@@ -91,20 +92,20 @@ function NextLink({ state }: { state: ConfirmState }) {
  * @returns the confirmation screen
  */
 export function TeacherConfirmPage() {
-  const { t } = useTranslation('account');
+  const { t } = useTeacherBadgeTranslation();
   const token = useLocation().hash.replace(/^#/, '');
   const state = useConfirmState(token);
   const isGood = state === 'approved' || state === 'waiting_for_staff';
   return (
     <>
-      <title>{t('teacherBadge.confirm.documentTitle')}</title>
+      <title>{t('confirm.documentTitle')}</title>
       {/* Board H15 (NEWLOOK-11): the lilac band, "Teacher badge." at the left and the outcome in
           the card at the right. */}
       <JoinBand
         intro={
           <JoinBandTitle
-            lines={[t('teacherBadge.confirm.band.title1'), t('teacherBadge.confirm.band.title2')]}
-            lead={t('teacherBadge.confirm.band.lead')}
+            lines={[t('confirm.band.title1'), t('confirm.band.title2')]}
+            lead={t('confirm.band.lead')}
           />
         }
         card={
@@ -113,17 +114,17 @@ export function TeacherConfirmPage() {
             {/* The heading and the line change once the link is checked, so they are read out. */}
             <div className="flex flex-col gap-2" aria-live="polite">
               <h2 className="m-0 type-title break-words text-ink-heading">
-                {t(`teacherBadge.confirm.headings.${state}`)}
+                {t(`confirm.headings.${state}`)}
               </h2>
               {state !== 'checking' && (
-                <p className="m-0 type-body text-ink-muted">{t(`teacherBadge.confirm.${state}`)}</p>
+                <p className="m-0 type-body text-ink-muted">{t(`confirm.${state}`)}</p>
               )}
             </div>
             {state === 'waiting_for_staff' && <TeacherConfirmSteps />}
             <NextLink state={state} />
           </>
         }
-        cardLabel={t('teacherBadge.confirm.documentTitle')}
+        cardLabel={t('confirm.documentTitle')}
       />
     </>
   );

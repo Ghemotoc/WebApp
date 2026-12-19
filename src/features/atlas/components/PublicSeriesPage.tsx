@@ -28,6 +28,7 @@ import { PublicSeriesBook } from './PublicSeriesBook';
 import { PublicSeriesHero } from './PublicSeriesHero';
 import { SeriesAtGlance } from './SeriesAtGlance';
 import { SeriesInEveryBook } from './SeriesInEveryBook';
+import { useFooterPageValues } from '@/app/shell/useFooterPageValues';
 
 /** The three columns' widths, the story page's (kit `.srows`). */
 const columnGrid =
@@ -83,6 +84,8 @@ export function PublicSeriesPage() {
   const { t } = useAtlasTranslation();
   const { seriesSlug = '' } = useParams();
   const { page, loadFailed } = usePublicSeries(seriesSlug);
+  // FOOTER-SEO-1: the footer's summary names the series.
+  useFooterPageValues(page ? { seriesTitle: page.series.name } : null);
   if (page !== undefined && page !== null) {
     return (
       <div className="tmc-rise">

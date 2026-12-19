@@ -522,7 +522,11 @@
     <!-- %1 = title, %2 = genre, %3 = writer, %4 = site -->
     <string name="reading__storyFooter__playGenre">Citește gratuit %1$s, o piesă de teatru din genul %2$s de %3$s, pe %4$s.</string>
     <!-- %1 = site -->
-    <string name="reading__storyFooter__site">%1$s este un site gratuit pentru a scrie și a citi povești, poezii, piese de teatru și non-ficțiune.</string>
+    <string name="reading__storyFooter__site">%1$s este un site gratuit unde citești și scrii povești online. Citește acum primul capitol, fără descărcare, sau adaugă povestea în bibliotecă ca să revii la ea.</string>
+    <!-- %1 = chapter, %2 = title, %3 = site -->
+    <string name="reading__storyFooter__siteReader">Citește %1$s din %2$s gratuit online pe %3$s. Schimbă mărimea textului sau trece pe modul de noapte, comentează orice paragraf și continuă data viitoare din același loc.</string>
+    <!-- %1 = title, %2 = writer, %3 = site -->
+    <string name="reading__storyFooter__siteClassic">Citește %1$s de %2$s gratuit online pe %3$s: textul complet, fără descărcare. Fiecare clasic este verificat cuvânt cu cuvânt după sursă, numită împreună cu licența pe pagina cărții.</string>
     <string name="reading__storyFooter__matureReaders">Pentru cititori maturi</string>
     <!-- %1 = title, %2 = writer, %3 = genre, %4 = site -->
     <string name="reading__storyFooter__pageTitle">%1$s de %2$s, %3$s, %4$s</string>

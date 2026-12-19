@@ -8,7 +8,6 @@
  * src/schemas/teacherCheck.ts); a personal address is refused here and again by the database.
  */
 import { useState, type FormEvent } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
@@ -23,6 +22,8 @@ import {
 import type { TeacherBadgeFailure } from '../api/teacherBadge';
 import { errorShownByHook } from '@/lib/errorShownByHook';
 import { writtenLanguageFor } from '@/schemas/interfaceLanguages';
+
+import { useTeacherBadgeTranslation } from '../registerTeacherBadgeTranslations';
 
 /** What the way needs. */
 export interface SchoolEmailWayProps {
@@ -40,7 +41,7 @@ export interface SchoolEmailWayProps {
 function hintLine(email: string): { key: string; isWarning: boolean } | null {
   const hint = schoolEmailHint(email);
   if (hint === 'empty') return null;
-  return { key: `teacherBadge.email.status.${hint}`, isWarning: hint === 'personal' };
+  return { key: `email.status.${hint}`, isWarning: hint === 'personal' };
 }
 
 /**
@@ -49,7 +50,7 @@ function hintLine(email: string): { key: string; isWarning: boolean } | null {
  * @returns the field, the live line, the hint and the button
  */
 export function SchoolEmailWay({ idPrefix, isSending, failure, onSend }: SchoolEmailWayProps) {
-  const { t, i18n } = useTranslation('account');
+  const { t, i18n } = useTeacherBadgeTranslation();
   const [email, setEmail] = useState('');
   // A refusal found here, before anything is sent; the server's own comes in `failure`.
   const [localFailure, setLocalFailure] = useState<TeacherBadgeFailure | null>(null);
@@ -80,9 +81,9 @@ export function SchoolEmailWay({ idPrefix, isSending, failure, onSend }: SchoolE
         id={fieldId}
         type="email"
         autoComplete="email"
-        label={t('teacherBadge.email.label')}
-        placeholder={t('teacherBadge.email.placeholder')}
-        hint={t('teacherBadge.email.hint')}
+        label={t('email.label')}
+        placeholder={t('email.placeholder')}
+        hint={t('email.hint')}
         value={email}
         aria-describedby={`${fieldId}-status ${fieldId}-hint`}
         onChange={(event) => setEmail(event.target.value)}
@@ -97,11 +98,9 @@ export function SchoolEmailWay({ idPrefix, isSending, failure, onSend }: SchoolE
       >
         {line === null ? '' : t(line.key)}
       </p>
-      {shownFailure !== null && (
-        <Notice tone="error">{t(`teacherBadge.failures.${shownFailure}`)}</Notice>
-      )}
+      {shownFailure !== null && <Notice tone="error">{t(`failures.${shownFailure}`)}</Notice>}
       <Button type="submit" variant="secondary" className="self-start" disabled={isSending}>
-        {isSending ? t('teacherBadge.email.sending') : t('teacherBadge.email.send')}
+        {isSending ? t('email.sending') : t('email.send')}
       </Button>
     </form>
   );

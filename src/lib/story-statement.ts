@@ -8,7 +8,8 @@
  * 22:44 UTC: more of the words people search for; it replaces "[Title] is a [genre] [type]
  * published on [site] by [writer].").
  * Then the blurb,
- * then "[site] is a free website for writing and reading stories, poems, plays and non-fiction."
+ * then the closing line for the page: the story page's, the reader's or a classic's
+ * (statementClosingLine; FOOTER-SEO-1, the SEO thread's words of 19 Dec 2026).
  * The same words fill the footer of the story page and the reader, the page's <title>, its
  * description, its Open Graph description and its JSON-LD, so every reader of the page, human or
  * machine, gets one consistent statement. The type comes from the category (Fiction is a story,
@@ -38,8 +39,12 @@ export interface StoryStatementWords {
   poemGenre: string;
   essayGenre: string;
   playGenre: string;
-  /** "{{site}} is a free website for writing and reading stories, poems, plays and non-fiction." */
+  /** The story page's closing line: "{{site}} is a free website to read and write stories online. …" (FOOTER-SEO-1). */
   site: string;
+  /** The reader's closing line: "Read {{chapter}} of {{title}} free online on {{site}}. …"; the site line where left out. */
+  siteReader?: string;
+  /** A classic's closing line, on its page and in the reader: "Read {{title}} by {{writer}} …"; the site line where left out. */
+  siteClassic?: string;
   /** "For mature readers", for 18+ only. */
   matureReaders: string;
   /** The page title: "{{title}} by {{writer}}, {{genre}}, {{site}}". */
@@ -242,13 +247,39 @@ export function statementPageTitle(
     .replaceAll('{{site}}', siteName);
 }
 
+/** Where a closing line stands: a classic, a chapter in the reader, or a member's story page. */
+export interface ClosingLinePlace {
+  /** True for a classic (its author has no profile on the site). */
+  isClassic: boolean;
+  /** The chapter's heading ("Chapter 3") in the reader; null on the story page. */
+  chapterName: string | null;
+}
+
 /**
- * The closing line: "[site] is a free website for writing and reading stories, poems, plays and non-fiction."
+ * The footer's closing line for a story's page or the reader (FOOTER-SEO-1): a classic's line on
+ * a classic, the reader's line in the reader, else the story page's line. A line the words don't
+ * have falls back to the story page's line.
  *
- * @param words - the words in the story's language
+ * @param words - the words in the interface language
+ * @param facts - the story's title and the writer's name
+ * @param place - a classic or not, and the chapter in the reader
  * @param siteName - the product's name
  * @returns the line
  */
-export function statementSiteLine(words: StoryStatementWords, siteName: string): string {
-  return words.site.replaceAll('{{site}}', siteName);
+export function statementClosingLine(
+  words: StoryStatementWords,
+  facts: StoryStatementFacts,
+  place: ClosingLinePlace,
+  siteName: string,
+): string {
+  // Step 1: pick the line for this page.
+  let line = words.site;
+  if (place.isClassic && words.siteClassic !== undefined) line = words.siteClassic;
+  else if (place.chapterName !== null && words.siteReader !== undefined) line = words.siteReader;
+  // Step 2: put the story's words in their places.
+  return line
+    .replaceAll('{{chapter}}', place.chapterName ?? '')
+    .replaceAll('{{title}}', facts.title)
+    .replaceAll('{{writer}}', facts.writerName)
+    .replaceAll('{{site}}', siteName);
 }

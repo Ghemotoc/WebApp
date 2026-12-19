@@ -61,6 +61,7 @@ import { StoryGrid, type StoryGridAd } from './StoryGrid';
 import { PopularInNote } from './PopularInNote';
 import { StoryListFilters } from './StoryListFilters';
 import { StoryListHeader } from './StoryListHeader';
+import { useFooterPageValues } from '@/app/shell/useFooterPageValues';
 
 /** "There is no such list", with the way back to Discover. */
 function UnknownList() {
@@ -403,6 +404,8 @@ function KnownListPage({
   // Step 2: a filter change rewrites the address in place (no new history entry per click),
   // or opens another genre's page (SEO-FIX-6).
   const changeRequest = useListChange(sortOrder, pinned);
+  // FOOTER-SEO-1: the footer's summary names the list (a list's row or a saved search's row).
+  useFooterPageValues({ listName: heading.title, searchName: heading.title });
   if (heading.isUnknown) return <UnknownList />;
   // Step 3: the following list and "Picked for you" (S1-E2-06) belong to a signed-in reader.
   const isPersonal = kind === 'following' || kind === 'picked';
