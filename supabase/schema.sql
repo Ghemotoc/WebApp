@@ -37845,6 +37845,8 @@ CREATE OR REPLACE FUNCTION "public"."layout_fields_summary"("chapter_layout" "te
 $$;
 
 
+ALTER FUNCTION "public"."layout_fields_summary"("chapter_layout" "text", "fields" "jsonb") OWNER TO "postgres";
+
 
 COMMENT ON FUNCTION "public"."layout_fields_summary"("chapter_layout" "text", "fields" "jsonb") IS 'Internal: a recipe''s total minutes and diet, or a how-to''s total minutes and difficulty, for a cookbook''s contents (COOK-4c).';
 
