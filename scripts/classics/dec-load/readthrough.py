@@ -26,7 +26,7 @@ OCR_NOISE = re.compile(r"(?!\\[\d#*_.-])\w*[\^{}\\|]\w*|\b[a-zà-ÿ]+\d+[a-zà-�
 # Main script expected per language code (first letters of the Unicode name).
 SCRIPTS = {
     "ru": "CYRILLIC", "uk": "CYRILLIC", "be": "CYRILLIC", "bg": "CYRILLIC", "sr": "CYRILLIC|LATIN", "mk": "CYRILLIC",
-    "el": "GREEK", "ar": "ARABIC", "fa": "ARABIC", "ur": "ARABIC", "he": "HEBREW", "yi": "HEBREW",
+    "el": "GREEK", "ar": "ARABIC", "fa": "ARABIC", "ur": "ARABIC", "he": "HEBREW", "yi": "HEBREW", "arc": "HEBREW",
     "hi": "DEVANAGARI", "mr": "DEVANAGARI", "sa": "DEVANAGARI", "ne": "DEVANAGARI", "bn": "BENGALI",
     "ta": "TAMIL", "te": "TELUGU", "kn": "KANNADA", "ml": "MALAYALAM", "gu": "GUJARATI", "pa": "GURMUKHI",
     "th": "THAI", "ka": "GEORGIAN", "hy": "ARMENIAN", "zh": "CJK", "ja": "CJK|HIRAGANA|KATAKANA",

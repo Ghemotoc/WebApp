@@ -169,3 +169,11 @@ Four more sacred texts are complete and packed:
 - **Sunan Ibn Majah (Arabic):** 4,485 hadiths, none missing. A broken fragment of three words after hadith 4403 is left out.
 
 In both hadith books, gradings added by modern editors are left out. Sunan an-Nasa'i is not added: the source has only its first few books.
+
+**The Zohar (Aramaic)** is complete and packed: 129 chapters by Torah portion, about 860,000 words, with every printed page of the three volumes present.
+
+- It uses the unvocalised text. The vocalised edition follows the Sulam commentary (its author died in 1954) and was left alone.
+- Footnotes and asides by the site's own editors are left out. The notes "missing here" belong to the traditional printed text and stay.
+- The site's editors had made 14 small documented corrections to the wording. They are kept, as the source has them.
+- Small drawings of letters show as [ציור], the sign the source itself uses for a drawing.
+- A table of the 72 names, made by the site, is left out.
