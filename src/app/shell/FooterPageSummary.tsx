@@ -10,16 +10,21 @@
  * The Footer loads this file lazily, so the 53 rows stay out of the first download, and AppLayout
  * never draws it on a story's page or in the reader (they keep the story statement, CALM-9s), so
  * the reader's script budget doesn't grow.
+ * The summary is also the page's <meta name="description"> wherever the server wrote none
+ * (pageDescription.ts, FOOTER-SEO-1 part 2).
  * Who uses it: AppLayout (through the Footer's `about`). What it calls: footerPageKeyFor, the
- * brand settings and i18next.
+ * brand settings, i18next and showPageDescription.
  */
+import { useEffect } from 'react';
+
 import englishFooterPages from '@/locales/en/footerPages.json';
 import romanianFooterPages from '@/locales/ro/footerPages.json';
 import { brand } from '@/config/brand';
 import { createNamespaceTranslations } from '@/lib/namespace-translations';
 
-import type { FooterPageValues } from './footerPageContext';
+import { arrivalPage, type FooterPageValues } from './footerPageContext';
 import { footerPageKeyFor, footerRowToShow } from './footerPageKey';
+import { descriptionToShow, showPageDescription } from './pageDescription';
 
 const footerPagesTranslations = createNamespaceTranslations(
   'footerPages',
@@ -55,5 +60,10 @@ export default function FooterPageSummary({
   const key = footerRowToShow(addressKey, pageValues);
   // Step 3: the row's words, with the site's name and the page's words in their places.
   const text = t(`pages.${key}`, { ...pageValues?.values, productName: brand.productName });
+  // Step 4: the same words become the page's description where the server wrote none
+  // (FOOTER-SEO-1 part 2; the server's words stay on the page they were written for).
+  useEffect(() => {
+    showPageDescription(descriptionToShow(pathname, text, arrivalPage));
+  }, [pathname, text]);
   return <p className="m-0 max-w-[56ch] type-meta text-on-footer">{text}</p>;
 }

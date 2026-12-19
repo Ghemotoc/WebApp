@@ -24,3 +24,18 @@ export interface FooterPageValues {
 export const FooterPageContext = createContext<(values: FooterPageValues | null) => void>(
   () => undefined,
 );
+
+/**
+ * The page the visitor arrived on and the description the server wrote into its first HTML, read
+ * once when the app starts (FOOTER-SEO-1 part 2). The footer's summary is the description of
+ * every page the server gave none (src/app/shell/pageDescription.ts), and the server's own words
+ * stay on the page they were written for. Kept here, in the first download, because the lazy
+ * summary may load after the first move to another page.
+ */
+export const arrivalPage = {
+  pathname: typeof window === 'undefined' ? '' : window.location.pathname,
+  description:
+    typeof document === 'undefined'
+      ? null
+      : (document.head.querySelector('meta[name="description"]')?.getAttribute('content') ?? null),
+};

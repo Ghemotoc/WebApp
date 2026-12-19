@@ -87,5 +87,23 @@
       "nostalgic": "nostalgic stories, poems about memories and coming-of-age books"
     },
     "saved": "{{name}} to read free online on {{productName}}: {{forms}}, one chapter at a time."
+  },
+  "plainPages": {
+    "search": {
+      "title": "Search free stories, poems and classics",
+      "description": "Search {{productName}} for free stories, poems, classics, writers and forum threads. Type a title, a name or plain words such as “sad poems”."
+    },
+    "series": {
+      "title": "{{seriesTitle}}: a series by {{author}}, free online",
+      "titleShort": "{{seriesTitle}}: a series by {{author}}",
+      "descriptionOne": "Read {{seriesTitle}} by {{author}} free online with no download. One book so far, opening at chapter one.",
+      "descriptionFew": "Read {{seriesTitle}} by {{author}} in order, free online with no download. {{bookCount}} books, each opening at chapter one.",
+      "descriptionMany": "Read {{seriesTitle}} by {{author}} in order, free online with no download. {{bookCount}} books, each opening at chapter one."
+    },
+    "sampleAtlas": {
+      "title": "{{title}}: characters, places and story map",
+      "titleShort": "{{title}} · Story Atlas",
+      "description": "The characters, places and connections in {{title}} by {{author}}, mapped in the Story Atlas. Read the full book free online on {{productName}}."
+    }
   }
 }
