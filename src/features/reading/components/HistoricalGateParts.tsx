@@ -20,7 +20,7 @@
  */
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { Trans } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
@@ -36,6 +36,7 @@ import {
   type HistoricalDocument,
 } from '../api/historicalDocument';
 import { useHistoricalTranslation } from '../registerHistoricalTranslations';
+import { useMatureGateTranslation } from '../registerMatureGateTranslations';
 
 /** Where the acceptance line points: Terms of use, section 16 (the waiver; LEGAL, 18 Dec 2026). */
 export const HISTORICAL_TERMS_ADDRESS = '/legal/terms#section-16';
@@ -148,7 +149,7 @@ export function HistoricalAnswerActions(props: {
   historical: HistoricalDocument;
   goBackButton: ReactNode;
 }) {
-  const { t } = useTranslation('reading');
+  const { t } = useMatureGateTranslation();
   const { t: historicalT } = useHistoricalTranslation();
   const { userId } = useSession();
   const acceptAndOpen = useAcceptAndOpen(props.historical, userId !== null);

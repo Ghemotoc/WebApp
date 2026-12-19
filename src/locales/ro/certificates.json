@@ -202,7 +202,7 @@
       "visible": "Verificată. Apare în sigiliu.",
       "removed": "Stema a fost scoasă. Încarcă alta sau alege pisica."
     },
-    "sealHint": "Stema: PNG, SVG, JPEG sau WebP până la 2 MB, verificată înainte să apară (până atunci, pisica). Fără fotografii cu oameni.",
+    "sealHint": "Stema: PNG, SVG, JPEG sau WebP până la 2 MB (până atunci, pisica). Fără fotografii cu oameni.",
     "previewTitle": "Previzualizare",
     "previewLabel": "Diploma pentru {{name}}"
   }

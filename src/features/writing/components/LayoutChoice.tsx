@@ -1,5 +1,5 @@
 /**
- * LayoutChoice: "Layout" with Prose, Play and Poem at the top right of the editor's paper
+ * LayoutChoice: "Layout" with Prose, Play and Poem (and Recipe on Non-fiction, COOK-2a) at the top right of the editor's paper
  * (LAYOUTS-1; boards D14-EditorPlay and D15-EditorPoem: "Layout" beside a three-way choice on the
  * line with "Chapter 16"; it replaces MUST-2's Poem button in the formatting bar).
  *
@@ -15,7 +15,7 @@ import { useId } from 'react';
 
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 
-import { chapterLayouts, type ChapterLayout } from '../api/chapters';
+import type { ChapterLayout } from '../api/chapters';
 import type { ChapterLayoutState } from '../hooks/useChapterLayout';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
@@ -25,10 +25,11 @@ import { useEditorTranslation } from '../registerEditorTranslations';
  * @param props - useChapterLayout's answer
  * @returns the visible "Layout" word and the three-way choice, with its hint
  */
-export function LayoutChoice({ layout, change, isSaving }: ChapterLayoutState) {
+export function LayoutChoice({ layout, offered, change, isSaving }: ChapterLayoutState) {
   const { t } = useEditorTranslation();
   const name = useId();
-  const options = chapterLayouts.map((value) => ({
+  // Recipe joins the choice on Non-fiction chapters while the flag is on (COOK-2a).
+  const options = offered.map((value) => ({
     value,
     label: t(`layout.options.${value}`),
   }));

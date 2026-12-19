@@ -123,6 +123,8 @@ select results_eq(
        ('class_point_gifts', 0::bigint),
        -- A teacher's points and private notes on pupils' work: the teacher's own rows and our moderators (S1-E8-14).
        ('class_teacher_points', 0::bigint),
+       -- An author page's earlier addresses, public so an old link can redirect (AUTHOR-1a).
+       ('classic_author_old_slugs', (select count(*) from public.classic_author_old_slugs)),
        -- The real authors of public-domain classics, public on every byline (S1-E5-06).
        ('classic_authors', (select count(*) from public.classic_authors)),
        -- Classics' public-domain details are staff-only (S1-E11-16); readers get the source

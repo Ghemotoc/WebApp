@@ -57,13 +57,27 @@ export interface PublishingState {
 
 /** The message under the buttons: a refusal or a failure, as a key in editor.json. */
 export type PublishProblem =
-  'notSaved' | 'empty' | 'badTime' | 'notActive' | 'originalNotPublished' | 'notLast' | 'failed';
+  | 'notSaved'
+  | 'empty'
+  | 'badTime'
+  | 'notActive'
+  | 'originalNotPublished'
+  | 'notLast'
+  // COOK-2a: a recipe with a required part missing or a step left empty (board K04).
+  | 'recipeIncomplete'
+  | 'failed';
 
 /** What the hook needs from the autosave. */
 export interface AutosaveForPublishing {
   saveNow: () => Promise<void>;
   isAllSaved: () => boolean;
 }
+
+/**
+ * A check the layout runs before text goes live (COOK-2a: a recipe's required parts and empty
+ * steps). It returns false, and shows its own problems, when the chapter can't go live yet.
+ */
+export type CheckBeforeLive = () => boolean;
 
 /** The status after an action went through. */
 function stateAfter(action: PublishAction, current: PublishingState): PublishingState {
@@ -120,10 +134,15 @@ async function send(code: string, action: PublishAction): Promise<ChapterActionO
  *
  * @param chapter - the chapter as the editor loaded it
  * @param autosave - saveNow and isAllSaved from useAutosave
+ * @param checkBeforeLive - the layout's own check (a recipe's), or nothing for written layouts
  * @returns state, lastState (the mark, CALM-6; null while it loads), followersToTell (board D06;
  *   null while it loads), problem (or null), isBusy and run(action)
  */
-export function useChapterPublishing(chapter: MyChapter, autosave: AutosaveForPublishing) {
+export function useChapterPublishing(
+  chapter: MyChapter,
+  autosave: AutosaveForPublishing,
+  checkBeforeLive?: CheckBeforeLive,
+) {
   const [state, setState] = useState<PublishingState>(() => ({
     status: chapter.status,
     scheduledFor: chapter.scheduledFor === null ? null : new Date(chapter.scheduledFor),
@@ -148,6 +167,11 @@ export function useChapterPublishing(chapter: MyChapter, autosave: AutosaveForPu
     mutationFn: async (action: PublishAction) => {
       // Step 1: anything that puts text live first saves it, and stops if it couldn't.
       if (action.kind === 'publish' || action.kind === 'schedule' || action.kind === 'update') {
+        // A recipe missing a required part or with an empty step stops here, before the
+        // database refuses it, and its boxes say what is missing (COOK-2a, board K04).
+        if (checkBeforeLive !== undefined && !checkBeforeLive()) {
+          return { action, outcome: 'recipe_incomplete' as const };
+        }
         await autosave.saveNow();
         if (!autosave.isAllSaved()) return { action, outcome: 'not_saved' as const };
       }
@@ -156,6 +180,7 @@ export function useChapterPublishing(chapter: MyChapter, autosave: AutosaveForPu
     },
     onSuccess: async ({ action, outcome }) => {
       if (outcome === 'not_saved') return setProblem('notSaved');
+      if (outcome === 'recipe_incomplete') return setProblem('recipeIncomplete');
       if (outcome !== 'ok') return setProblem(problemFor(outcome));
       setProblem(null);
       setState((current) => stateAfter(action, current));

@@ -36,15 +36,18 @@ export interface MyChapter {
   draftSavedAt: string | null;
   status: ChapterStatus;
   wordCount: number;
-  story: { slug: string; title: string };
+  /** The story; categorySlug says whether Recipe is on offer (COOK-2). */
+  story: { slug: string; title: string; categorySlug: string | null };
   /** The published copy readers see (S1-E3-03); null until first published. */
   publishedTitle: string | null;
   publishedBody: string | null;
   /** When it was last put live, and when it goes live if scheduled (S1-E3-03). */
   lastPublishedAt: string | null;
   scheduledFor: string | null;
-  /** How the chapter is written and drawn: prose, play or poem (LAYOUTS-1). */
+  /** How the chapter is written and drawn: prose, play, poem, recipe or how_to (LAYOUTS-1, COOK-1). */
   layout: ChapterLayout;
+  /** A recipe's or how-to's fields in the draft, as stored (COOK-1); null for other layouts. */
+  draftLayoutFields: unknown;
   /** How a poem's lines sit: left, indents kept, or centre (LAYOUTS-4, board D15). */
   poemAlignment: PoemAlignment;
   /** True when readers see a poem's line numbers (board D15, NEWLOOK-7b). */
@@ -60,15 +63,46 @@ export interface MyChapter {
   numberAsChapter: number;
 }
 
-/** The three layouts a chapter can have (LAYOUTS-1; the database's chapters_layout_known). */
-export const chapterLayouts = ['prose', 'play', 'poem'] as const;
+/**
+ * The layouts a chapter can have (LAYOUTS-1; COOK-1 added recipe and how_to; the database's
+ * chapters_layout_known). Recipe and How-to are offered only in Non-fiction stories while the
+ * recipe_templates flag is on (offeredLayouts()).
+ */
+export const chapterLayouts = ['prose', 'play', 'poem', 'recipe', 'how_to'] as const;
 export type ChapterLayout = (typeof chapterLayouts)[number];
+
+/** The layouts every story offers (LAYOUTS-1). */
+export const writtenLayouts = ['prose', 'play', 'poem'] as const satisfies readonly ChapterLayout[];
+
+/** The category slug of Non-fiction, the one category whose stories may hold recipes (COOK-1). */
+export const NONFICTION_CATEGORY_SLUG = 'nonfiction_essays';
+
+/**
+ * The layouts the editor's choice offers for a chapter: the three written layouts, plus Recipe
+ * in a Non-fiction story while recipe_templates is on (Robert, 13 Dec 2026; set_chapter_layout()
+ * refuses the same). How-to joins in COOK-3. A chapter already in a layout keeps it on offer, so
+ * the choice always shows where it stands.
+ *
+ * @param options - the story's category, whether the flag is on and the chapter's layout
+ * @returns the layouts, in the choice's order
+ */
+export function offeredLayouts(options: {
+  categorySlug: string | null;
+  recipesOn: boolean;
+  current: ChapterLayout;
+}): ChapterLayout[] {
+  const offered: ChapterLayout[] = [...writtenLayouts];
+  const isNonfiction = options.categorySlug === NONFICTION_CATEGORY_SLUG;
+  if ((options.recipesOn && isNonfiction) || options.current === 'recipe') offered.push('recipe');
+  if (options.current === 'how_to') offered.push('how_to');
+  return offered;
+}
 
 /**
  * Reads a stored layout, treating anything unknown as prose (the column's default).
  *
  * @param value - chapters.layout as the database answers it
- * @returns one of the three layouts
+ * @returns one of the five layouts
  */
 export function chapterLayoutOf(value: string | null | undefined): ChapterLayout {
   return chapterLayouts.find((layout) => layout === value) ?? 'prose';
@@ -116,7 +150,7 @@ export async function fetchMyChapter(
   const { data, error } = await client
     .from('chapters')
     .select(
-      'id, code, position, story_id, kind, draft_title, draft_body, draft_version, draft_saved_at, status, word_count, published_title, published_body, last_published_at, scheduled_for, layout, poem_alignment, show_line_numbers, own_rating, stories!inner(slug, title)',
+      'id, code, position, story_id, kind, draft_title, draft_body, draft_version, draft_saved_at, status, word_count, published_title, published_body, last_published_at, scheduled_for, layout, poem_alignment, show_line_numbers, own_rating, draft_layout_fields, stories!inner(slug, title, categories(slug))',
     )
     .eq('code', code)
     .is('deleted_at', null)
@@ -134,12 +168,17 @@ export async function fetchMyChapter(
     draftSavedAt: data.draft_saved_at,
     status: data.status,
     wordCount: data.word_count,
-    story: { slug: data.stories.slug, title: data.stories.title },
+    story: {
+      slug: data.stories.slug,
+      title: data.stories.title,
+      categorySlug: data.stories.categories?.slug ?? null,
+    },
     publishedTitle: data.published_title,
     publishedBody: data.published_body,
     lastPublishedAt: data.last_published_at,
     scheduledFor: data.scheduled_for,
     layout: chapterLayoutOf(data.layout),
+    draftLayoutFields: data.draft_layout_fields,
     poemAlignment: poemAlignmentOf(data.poem_alignment),
     showLineNumbers: data.show_line_numbers,
     ownRating: data.own_rating,

@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.4, 15 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.5, 18 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -60,7 +60,7 @@ Ce primim de la alții:
 
 - Didit: rezultatul verificării vârstei („13 ani sau peste”, „18 ani sau peste” sau nereușită), cum s-a făcut (estimare din selfie, act de identitate sau verificare făcută de un om) și data. Niciodată fotografia, actul sau o vârstă estimată.
 - Părintele sau tutorele tău, dacă ai sub vârsta de acord din țara ta: adresa lui de email și răspunsul lui, cu data și versiunea acestei note pe care a văzut-o.
-- Google, Apple, Microsoft sau Discord, dacă te conectezi cu ele: adresa ta de email și, doar dacă permiți, numele tău (de la Discord, numele de utilizator). Ele nu ne spun vârsta ta.
+- Google, Microsoft sau Discord, dacă te conectezi cu ele: adresa ta de email și, doar dacă permiți, numele tău (de la Discord, numele de utilizator). Ele nu ne spun vârsta ta.
 - Conexiunea ta: când te înscrii, îți citim țara din conexiunea la internet ca să ți-o propunem și păstrăm doar codul țării. Pentru siguranță îți păstrăm adresa IP doar într-o formă amestecată, timp de 30 de zile. Dacă un cont nou se înscrie de pe aceeași adresă amestecată ca un cont interzis în ultimele 30 de zile, un moderator se uită la el; nimeni nu este blocat din cauza asta, pentru că școlile și familiile folosesc aceeași conexiune.
 - Cum funcționează aplicația pentru tine: de fiecare dată când aplicația cere ceva serverelor noastre, notăm ce fel de cerere a fost, dacă a mers, codul erorii, cât a durat, pagina pe care erai și versiunea aplicației, cu ID-ul contului tău dacă ești conectat. Niciodată ce ai trimis sau ce ai văzut. Doar proprietarul și administratorii se pot uita, fiecare privire la cererile unei persoane se notează, iar după 30 de zile ștergem totul.
 - Alți oameni: raportări despre tine sau conținutul tău și, într-un spațiu de clasă, ce adaugă profesorul tău.
@@ -80,8 +80,7 @@ Verificarea vârstei în Regatul Unit, Australia și Brazilia. Dacă te înscrii
 **Pe scurt**
 
 - Ca să-ți administrăm contul și să-ți arătăm textele cititorilor.
-- Ca să-i ținem pe oameni în siguranță: moderarea și verificarea imaginilor.
-- Ca să-i ținem pe oameni în siguranță: verificarea vârstei, acordul părinților și moderarea.
+- Ca să-i ținem pe oameni în siguranță, prin verificarea vârstei, acordul părinților și moderare, care poate include verificarea imaginilor.
 - Îți folosim datele ca să-ți oferim serviciul pentru care te-ai înscris, pentru că legea o cere sau ca să ținem ghemotoc în siguranță. Câteva extra opționale au nevoie de acordul tău. Fiecare folosire și motivul ei sunt enumerate mai jos.
 
 **Text complet**
@@ -102,7 +101,7 @@ Acordul părintelui sau tutorelui sub vârsta de acord din țara ta. Cererea lui
 
 Recomandarea scriitorilor altor cititori. Afișarea numelui de utilizator sau a pseudonimului, a avatarului și a poveștilor publicate în liste precum Scriitori noi în ascensiune și Scriitori de urmărit, doar cât timp opțiunea „Recomandă-mă pe mine și poveștile mele altor oameni” e pornită în Setări › Confidențialitate. E pornită pentru adulți și oprită pentru cei sub 18 ani. Dacă ai sub vârsta de acord din țara ta, trebuie să spună da și părintele sau tutorele tău, separat de acordul pentru cont, iar acesta își poate retrage acordul oricând. Temei legal: consimțământul tău și, sub vârsta de acord din țara ta, al părintelui sau tutorelui tău.
 
-Siguranța oamenilor. Citirea raportărilor, verificarea fiecărei imagini la încărcare, moderarea, avertismentele și suspendările, motivările și contestațiile. Temei legal: obligațiile noastre legale din legislația UE privind platformele și interesul nostru legitim de a ține ghemotoc în siguranță, mai ales pentru tineri.
+Siguranța oamenilor. Citirea raportărilor, verificarea imaginilor la încărcare cât timp această verificare e pornită, moderarea, avertismentele și suspendările, motivările și contestațiile. Temei legal: obligațiile noastre legale din legislația UE privind platformele și interesul nostru legitim de a ține ghemotoc în siguranță, mai ales pentru tineri.
 
 Protejarea cuiva aflat în pericol. Dacă viața sau siguranța cuiva este în pericol, putem împărtăși ce este necesar cu poliția sau serviciile de urgență. Temei legal: obligația noastră legală de a raporta amenințările la adresa vieții sau siguranței și protejarea intereselor vitale ale cuiva.
 
@@ -161,7 +160,7 @@ Ce nu facem niciodată. Nu îți vindem datele. Nu le folosim ca să alegem recl
 
 - Didit, pentru verificarea vârstei.
 - Arachnid Shield, care verifică fiecare imagine când este încărcată.
-- Companiile care găzduiesc ghemotoc, ne trimit emailurile și verifică imaginile, fiecare cu un contract cu noi. Cele mai multe sunt în UE.
+- Companiile care găzduiesc ghemotoc și ne trimit emailurile, fiecare cu un contract cu noi. Cele mai multe sunt în UE.
 - Nu îți folosim datele ca să alegem reclame.
 
 **Text complet**
@@ -182,7 +181,7 @@ Companiile care lucrează pentru noi. Aceste companii folosesc datele doar după
 
 - Cloudflare Workers AI (căutarea inteligentă). Când cauți, Cloudflare transformă cuvintele căutate, precum și titlurile, descrierile și etichetele publice ale poveștilor, în numere, ca să găsim povești care înseamnă același lucru chiar și când cuvintele diferă sau sunt scrise greșit. Le prelucrează doar pentru noi, nu păstrează nimic și nu se antrenează niciodată pe ele. Nu trimitem niciodată textul capitolelor, mesaje private sau ceva despre tine. Cloudflare este acoperită de Cadrul UE–SUA privind protecția datelor.
 
-Servicii pe care alegi să le folosești. Când te conectezi cu Google, Apple, Microsoft sau Discord, acea companie primește date după propriile ei reguli de confidențialitate. Nimic nu se încarcă de la ele până nu apeși butonul lor.
+Servicii pe care alegi să le folosești. Când te conectezi cu Google, Microsoft sau Discord, acea companie primește date după propriile ei reguli de confidențialitate. Nimic nu se încarcă de la ele până nu apeși butonul lor.
 
 Playere de muzică și video. Când apeși play pe muzică sau un videoclip de pe Spotify, Apple Music, YouTube, Vimeo sau Loom, acea companie primește date după propriile ei reguli de confidențialitate. Nimic nu se încarcă de la aceste servicii până nu apeși play.
 
@@ -194,7 +193,9 @@ Autorități. Împărtășim date cu poliția, procurorii, instanțele, Post- oc
 
 Consilieri. Avocații și contabilii noștri, când au nevoie ca să ne sfătuiască, cu obligația de a păstra confidențialitatea.
 
-Date în afara UE. Cele mai multe date ale tale rămân în UE. Arachnid Shield verifică imaginile în Canada, despre care Comisia Europeană a decis că protejează datele cum trebuie. Cloudflare este acoperită de Cadrul UE-SUA privind protecția datelor. Trimitem date în afara UE doar unde Comisia Europeană a decis că țara protejează datele cum trebuie sau pe baza clauzelor contractuale standard ale Comisiei. Ne poți cere o copie a acestor garanții la [emailul pentru confidențialitate].
+Date în afara UE. Cele mai multe date ale tale rămân în UE. Cloudflare este acoperită de Cadrul UE-SUA privind protecția datelor. Trimitem date în afara UE doar unde Comisia Europeană a decis că țara protejează datele cum trebuie sau pe baza clauzelor contractuale standard ale Comisiei. Ne poți cere o copie a acestor garanții la [emailul pentru confidențialitate].
+
+Imaginile în Canada. Arachnid Shield verifică imaginile în Canada, despre care Comisia Europeană a decis că protejează datele cum trebuie.
 
 Verificarea vârstei în afara UE. Didit face verificarea vârstei în UE (Irlanda). Câțiva dintre furnizorii lui Didit, de exemplu pentru email și rapoarte de erori, sunt în Statele Unite. Acolo unde aceștia prelucrează date personale, Didit folosește Cadrul UE–SUA privind protecția datelor sau clauzele contractuale standard ale Comisiei.
 
@@ -281,7 +282,7 @@ Evidențe pe care legea ne obligă să le păstrăm
 
 **Pe scurt**
 
-- Îți vezi datele și le descarci din Setări: o copie completă pe care o poți deschide în alte aplicații, plus poveștile tale ca fișiere Word.
+- Îți vezi datele și le descarci din Setări, ca o copie completă pe care o poți deschide în alte aplicații, plus poveștile tale ca fișiere Word.
 - Le corectezi, le ștergi sau te opui felului în care le folosim.
 - Faci o plângere la IMY, autoritatea suedeză pentru protecția datelor, sau la cea din țara ta.
 
@@ -296,7 +297,7 @@ Ai aceste drepturi asupra datelor tale. Folosirea lor este gratuită.
 - Să limitezi cum le folosim, de exemplu cât timp verificăm o plângere făcută de tine.
 - Să te opui felului în care le folosim, acolo unde ne bazăm pe interesul nostru legitim. Ne oprim, dacă nu avem motive puternice pe care legea le acceptă.
 - Să-ți retragi acordul oricând. Vezi „De ce le folosim”.
-- Să ceri ca un om să se uite din nou la o decizie luată cu un instrument automat, cum ar fi verificarea imaginilor.
+- Să ceri ca un om să se uite din nou la orice decizie luată cu un instrument automat.
 
 Cum ceri. Folosește Setări, Contactează-ne sau [emailul pentru confidențialitate]. Răspundem în cel mult o lună. Dacă o cerere este complicată, s-ar putea să avem nevoie de încă până la două luni și îți spunem în prima lună. Dacă nu ceri din contul tău conectat, verificăm mai întâi că ești cine spui că ești, printr-un link trimis la adresa de email a contului tău sau cerându-ți să te conectezi. Nu îți trimitem niciodată datele la altă adresă.
 

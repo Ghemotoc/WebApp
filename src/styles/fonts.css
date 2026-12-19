@@ -25,6 +25,15 @@
  *   Noto Naskh Arabic      Literata in --font-story (RTL-1, Robert, 30 Nov 2026; variable, OFL
  *                          licence). Each face lists its letters (unicode-range), so its files
  *                          download only when a page shows Hebrew or Arabic letters.
+ *   Noto Serif for other   story text in the other writing systems the classics and writers use
+ *   scripts                (FONTS-SCRIPTS; Robert, 18 Dec 2026): Devanagari, Bengali, Gujarati,
+ *                          Gurmukhi, Oriya, Tamil, Telugu, Kannada, Malayalam, Sinhala, Tibetan,
+ *                          Thai, Lao, Khmer, Myanmar, Ethiopic, Armenian and Georgian, behind
+ *                          Literata in --font-story (variable where Noto has one, OFL licence).
+ *                          Like Hebrew and Arabic, each lists its letters, so a page downloads a
+ *                          face only when it shows that script. Chinese, Japanese and Korean are
+ *                          in cjk-fonts.css, loaded only when a page shows those languages
+ *                          (src/lib/scriptFonts.ts), because their @font-face lists are large.
  */
 @import '@fontsource-variable/funnel-display';
 @import '@fontsource-variable/inter';
@@ -43,3 +52,55 @@
 @import '@fontsource/atkinson-hyperlegible/700-italic.css';
 @import '@fontsource-variable/noto-serif-hebrew';
 @import '@fontsource-variable/noto-naskh-arabic';
+@import '@fontsource-variable/noto-serif-devanagari';
+@import '@fontsource-variable/noto-serif-bengali';
+@import '@fontsource-variable/noto-serif-gujarati';
+@import '@fontsource-variable/noto-serif-gurmukhi';
+@import '@fontsource-variable/noto-serif-oriya';
+@import '@fontsource-variable/noto-serif-tamil';
+@import '@fontsource-variable/noto-serif-telugu';
+@import '@fontsource-variable/noto-serif-kannada';
+@import '@fontsource-variable/noto-serif-malayalam';
+@import '@fontsource-variable/noto-serif-sinhala';
+@import '@fontsource-variable/noto-serif-tibetan';
+@import '@fontsource-variable/noto-serif-thai';
+@import '@fontsource-variable/noto-serif-lao';
+@import '@fontsource-variable/noto-serif-khmer';
+@import '@fontsource-variable/noto-serif-ethiopic';
+@import '@fontsource-variable/noto-serif-armenian';
+@import '@fontsource-variable/noto-serif-georgian';
+/* Noto Serif Myanmar has no variable version: the two weights the reader draws, 400 and 600. */
+@import '@fontsource/noto-serif-myanmar/400.css';
+@import '@fontsource/noto-serif-myanmar/600.css';
+
+/*
+ * Chinese characters are shared by Chinese, Japanese and Korean, but each draws many of them
+ * differently. --font-story (tokens.css) puts Simplified Chinese first; words marked as
+ * Traditional or Classical Chinese, Cantonese, Japanese or Korean put their own face first, so a
+ * Tang poem reads in Traditional shapes and a haiku in Japanese ones. The reader, the story page
+ * and the editor mark the words with the story's language (languageAttributes()). The reader's
+ * text reads --font-story on itself, where its language is ([data-reading-font] in index.css).
+ * Each Noto package's Latin, Cyrillic, Greek and Vietnamese faces are dropped at build time
+ * (server/script-font-faces.ts): Literata draws those letters.
+ */
+:lang(zh-Hant),
+:lang(zh-TW),
+:lang(zh-HK),
+:lang(zh-MO),
+:lang(lzh),
+:lang(yue) {
+  --font-story:
+    'Literata Variable', 'Literata', 'Noto Serif TC Variable', var(--font-story-scripts);
+}
+
+:lang(ja),
+:lang(jpn) {
+  --font-story:
+    'Literata Variable', 'Literata', 'Noto Serif JP Variable', var(--font-story-scripts);
+}
+
+:lang(ko),
+:lang(kor) {
+  --font-story:
+    'Literata Variable', 'Literata', 'Noto Serif KR Variable', var(--font-story-scripts);
+}

@@ -21,6 +21,9 @@
  * A poem (LAYOUTS-4, board D15): a faint dashed line marks each gap between stanzas while writing
  * (`.tmc-chapter-text--editor.tmc-poem`), a centred poem is centred on the paper too
  * (`tmc-poem--centre`), and the foot counts lines and stanzas ("84 words · 11 lines · 3 stanzas").
+ * A recipe (COOK-2a, board K04): the recipe's boxes (`recipeEditor`) take the text's place under
+ * the title; the text area stays mounted but hidden, so switching back to Prose loads the words
+ * into the same editor.
  * Who uses it: ChapterEditorPage. What it calls: TipTap's EditorContent, minutesForWords,
  * FootnoteNotePanel, EditorFootnoteList, KindChoice, LayoutChoice, PlayBlockTag and
  * PlayNameSuggestions.
@@ -79,6 +82,8 @@ export interface EditorPaperProps {
    * Yiddish, Arabic or Persian (RTL-1), while the paper's own labels keep the interface's way.
    */
   language: string;
+  /** The recipe's boxes while the layout is Recipe (RecipeFieldsEditor), or null for the text. */
+  recipeEditor?: ReactNode;
 }
 
 /** What the foot's count line needs. */
@@ -225,12 +230,16 @@ function PaperText(props: EditorPaperProps) {
   const textAreaRef = useRef<HTMLDivElement>(null);
   const isPlay = props.layout.layout === 'play';
   const isPoem = props.layout.layout === 'poem' && props.editor !== null;
+  // COOK-2a: a recipe shows its boxes; the text stays mounted, hidden, for the switch back.
+  const recipeEditor = props.recipeEditor ?? null;
   return (
     <div className="flex-1 px-4 py-8 sm:px-8 lg:px-12 lg:pt-12 xl:px-24">
       {props.hasChoices && <PaperChoices {...props} />}
       <ChapterTitleField {...props} />
+      {recipeEditor}
       <div
         ref={textAreaRef}
+        hidden={recipeEditor !== null}
         // A play's text keeps the board's own type and its 148 px name column (D14), and a poem its
         // 22 px poem titles (D15), so the look check leaves them out, as it leaves out the
         // reader's story text.
@@ -255,7 +264,7 @@ function PaperText(props: EditorPaperProps) {
           <PlayOverlays editor={props.editor} caret={props.playCaret} containerRef={textAreaRef} />
         )}
       </div>
-      <EditorFootnoteList footnotes={props.footnotes} />
+      {recipeEditor === null && <EditorFootnoteList footnotes={props.footnotes} />}
     </div>
   );
 }

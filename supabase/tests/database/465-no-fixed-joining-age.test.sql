@@ -5,7 +5,8 @@
 -- join?" says the minimum age depends on the country; Help › Download data and stories has no
 -- "from 13"; and the guard: no live website copy (home page, questions, help pages, landing
 -- pages) says "from 13", "aged 13", "13 or over/older", "minimum age ... 13" or "no card", in
--- either language. LANDING-FIX-1a (Robert, 14 Dec 2026, 09:15 UTC) halved both answers.
+-- either language. LANDING-FIX-1a (Robert, 14 Dec 2026, 09:15 UTC) halved both answers;
+-- LEGAL-PLAIN-1 (Robert, 18 Dec 2026) turned them back into full sentences.
 begin;
 
 create extension if not exists pgtap with schema extensions;
@@ -17,14 +18,14 @@ set local role anon;
 select is(
   (select live.content ->> 'answer' from public.website_content('question', 'RO', 'en') as live
    where live.entry_key = 'is-it-free'),
-  'Yes. Reading, writing and comments stay free. Join by 31 January 2027: Pro free for 12 months (24 with an invite link).',
+  'Yes. Reading, writing and comments stay free. Join by 31 January 2027 and Pro is free for 12 months, or 24 with an invite link.',
   '"Is it free?" keeps the Pro offer line without "no card"');
 
 -- 2. "Who can join?" says the minimum age depends on the country, in both languages.
 select is(
   (select live.content ->> 'answer' from public.website_content('question', 'RO', 'ro') as live
    where live.entry_key = 'who-can-join' and live.language_code = 'ro'),
-  'Oricine are vârsta potrivită în țara sa; vârsta diferă de la o țară la alta. Sub ea, un părinte sau tutore își dă acordul întâi. Regatul Unit, Australia și Brazilia adaugă o verificare a vârstei.',
+  'Se poate înscrie oricine are vârsta potrivită în țara sa, iar vârsta diferă de la o țară la alta. Sub ea, un părinte sau tutore își dă acordul întâi. Regatul Unit, Australia și Brazilia adaugă o verificare a vârstei.',
   '"Cine se poate înscrie?" says the minimum age depends on the country');
 
 -- 3. The help page about downloading data starts without "from 13".

@@ -65,7 +65,15 @@
       },
       "picture_uploads": {
         "label": "Încărcarea pozelor",
-        "description": "Coperți și poze de profil. Fiecare poză trece întâi prin verificare. Lasă-l oprit până sunt conectate serviciile ei."
+        "description": "Coperți, poze de profil, imagini și desene în capitole. Cu verificarea imaginilor oprită, apar imediat, iar moderarea pornește de la raportări."
+      },
+      "picture_check": {
+        "label": "Verificarea imaginilor",
+        "description": "Cât e pornită, fiecare imagine încărcată așteaptă verificarea și, unde cer regulile, un moderator, înainte s-o vadă altcineva. Oprită deocamdată (Robert, 18 dec. 2026)."
+      },
+      "recipe_templates": {
+        "label": "Șabloane de rețetă și ghid",
+        "description": "Oferă așezarea Rețetă la capitolele de non-ficțiune. Capitolele care sunt deja Rețetă sau Ghid își păstrează așezarea oricum."
       }
     }
   },

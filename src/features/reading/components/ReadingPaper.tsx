@@ -116,6 +116,7 @@ export function ReadingPaper({ look, chapter, story, aboveHeader, children }: Re
       data-testid="chapter-page"
       className={cn('mx-auto w-full', look.page.className)}
       data-theme={look.page.dataTheme}
+      data-reading-font={look.font}
       style={paperStyle}
     >
       <article
