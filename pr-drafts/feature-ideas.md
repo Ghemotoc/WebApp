@@ -10,6 +10,9 @@ Format when sent: a user story (As a, I want, so that), Given/When/Then criteria
 
 ## Sent
 
+### Sent 19 Dec 2026 (doc "Product: feature ideas", Tracker rows plus category tabs; also sent to DESIGN to draw)
+10 ideas, IDEA-20261219-1 to 10: keep my place when the writer rewrites a chapter, filter by whole story length, tidy a pasted chapter, a first-birthday card for a story, edit a comment for 15 minutes, close a space and keep it to read, an end-of-term summary for each pupil, a privacy check-up in five steps, an editor text size apart from the reader, Danish, Norwegian and Swedish stories for each other's readers.
+
 ### Sent 18 Dec 2026 (doc "Product: feature ideas", Tracker rows plus category tabs; also sent to DESIGN to draw, Robert's 06:47 UTC rule)
 
 IDEA-20261218-1 to 10: A sleep timer for read-aloud (Reading); "If you liked this, try" picked by the writer (Discovery); Find and replace across every chapter (Writing tools); Where readers stop reading in a chapter (Writer growth); Keep a comment I was writing if I leave the page (Comments); A shared word goal for a space (Spaces); A checklist the teacher adds to an assignment (Schools); Hide comments and posts with words I choose (Safety); A list of keyboard shortcuts on the ? key (Accessibility); Read a classic side by side with its translation (Languages). Top 3 for Robert: hidden words, find and replace, writer-picked "If you liked this, try". Totals: 494 ideas, 440 waiting.
