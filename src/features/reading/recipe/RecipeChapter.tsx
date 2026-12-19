@@ -2,15 +2,17 @@
  * RecipeChapter: a Recipe chapter in the reader (COOK-2b, board K01), drawn from its fields in
  * place of the Markdown text: the facts row, Ingredients with the servings scaler and ticks,
  * numbered Steps with timers, then Tips, The story behind it, the allergen and diet line and the
- * fixed food safety line.
+ * fixed food safety line. "Open cook view" shows the steps one at a time (COOK-4a, board K03);
+ * its step is kept on this device for 12 hours, so after a reload the view opens again on the
+ * same step, and Exit cook view brings the reader back to that step in the chapter.
  *
  * A lazy chunk (with its own "recipes" texts), so the chapter reader's first download doesn't
  * grow for every chapter. When the fields can't be read, or hold neither ingredients nor steps,
  * the chapter's Markdown text shows instead (`fallback`): it is written from the same fields on
  * every save (COOK-2a), so nothing is lost. Right-click, copy, cut and dragging are off as on any
  * writer's text (useCopyProtection).
- * Who uses it: ReadingPaper's ChapterTextBlock, through React.lazy. What it calls: the parts in
- * this folder and readRecipeFields().
+ * Who uses it: ReadingPaper's RecipeOrText, through React.lazy. What it calls: the parts in
+ * this folder, readRecipeFields() and the cook view memory.
  */
 import { useRef, useState, type ReactNode } from 'react';
 
@@ -21,6 +23,8 @@ import { readRecipeFields, recipeServes } from './recipeReading';
 import { RecipeFactsRow } from './RecipeFactsRow';
 import { RecipeIngredients } from './RecipeIngredients';
 import { RecipeNotes } from './RecipeNotes';
+import { CookView } from './CookView';
+import { readCookViewMemory, recipeStepId, saveCookViewMemory } from './cookViewMemory';
 import { RecipeSteps } from './RecipeSteps';
 
 /** What the recipe view needs. */
@@ -28,10 +32,43 @@ export interface RecipeChapterProps {
   chapterId: string;
   /** get_chapter()'s layout_fields, unread. */
   layoutFields: unknown;
+  /** The chapter's title, in the cook view's bar. */
+  chapterTitle: string;
   /** The writer's pen name or @username, under The story behind it. */
   writerName: string;
   /** What shows when the fields can't be used: the chapter's own text. */
   fallback: ReactNode;
+}
+
+/**
+ * The cook view's state: open or not and the step, both kept on this device (cookViewMemory).
+ * A view left open less than 12 hours ago opens again on load, on the same step.
+ *
+ * @param chapterId - the chapter's ID
+ * @returns isOpen, step and the open, goTo and exit actions
+ */
+function useCookView(chapterId: string) {
+  const [remembered] = useState(() => readCookViewMemory(chapterId));
+  const [isOpen, setIsOpen] = useState(remembered?.isOpen ?? false);
+  const [step, setStep] = useState(remembered?.step ?? 0);
+  return {
+    isOpen,
+    step,
+    open: () => {
+      setIsOpen(true);
+      saveCookViewMemory(chapterId, step, true);
+    },
+    goTo: (next: number) => {
+      setStep(next);
+      saveCookViewMemory(chapterId, next, true);
+    },
+    // Back to the chapter, scrolled to the step the reader was on (board K03).
+    exit: () => {
+      setIsOpen(false);
+      saveCookViewMemory(chapterId, step, false);
+      document.getElementById(recipeStepId(step))?.scrollIntoView({ block: 'center' });
+    },
+  };
 }
 
 /**
@@ -46,6 +83,7 @@ export default function RecipeChapter(props: RecipeChapterProps) {
   const writtenServes = fields === null ? 0 : recipeServes(fields);
   // The reader's servings start at the recipe's own number (board K01's scaler).
   const [chosenServes, setChosenServes] = useState(writtenServes);
+  const cookView = useCookView(props.chapterId);
   useCopyProtection(boxRef, false);
   if (fields === null) return <>{props.fallback}</>;
   return (
@@ -58,8 +96,16 @@ export default function RecipeChapter(props: RecipeChapterProps) {
         chosenServes={chosenServes}
         onServesChange={setChosenServes}
       />
-      <RecipeSteps steps={fields.steps} />
+      <RecipeSteps steps={fields.steps} onOpenCookView={cookView.open} />
       <RecipeNotes fields={fields} writerName={props.writerName} />
+      <CookView
+        title={props.chapterTitle}
+        steps={fields.steps}
+        isOpen={cookView.isOpen}
+        step={cookView.step}
+        onStepChange={cookView.goTo}
+        onExit={cookView.exit}
+      />
     </div>
   );
 }

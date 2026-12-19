@@ -36,6 +36,16 @@
     "done": "{{time}} done",
     "finished": "Step {{number}}: {{time}} done."
   },
+  "cook": {
+    "open": "Open cook view",
+    "exit": "Exit cook view",
+    "stepOf": "Step {{number}} of {{count}}",
+    "previous": "Previous",
+    "next": "Next step",
+    "keys": "Arrow keys move between steps.",
+    "screenOn": "The screen stays on.",
+    "otherTimer": "Step {{number}}: {{timer}}"
+  },
   "tips": "Tips",
   "storyBehind": "The story behind it",
   "contains": "Contains:",

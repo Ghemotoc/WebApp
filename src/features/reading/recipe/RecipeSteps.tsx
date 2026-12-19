@@ -1,11 +1,16 @@
 /**
  * RecipeSteps: the numbered steps of a Recipe chapter (COOK-2b, board K01), each with its timer
- * button when the writer gave the step a time.
+ * button when the writer gave the step a time. "Open cook view" sits beside the heading (COOK-4a,
+ * board K01 and K03), and every step has an id (recipe-step-N) so Exit cook view can bring the
+ * reader back to the step they were on.
  * Who uses it: RecipeChapter. What it calls: RecipeStepTimer.
  */
+import { Button } from '@/components/ui/Button';
 import type { RecipeFields } from '@/schemas/layoutFields';
 
 import { useRecipeTranslation } from '../registerRecipeTranslations';
+
+import { recipeStepId } from './cookViewMemory';
 
 import { RecipeStepTimer } from './RecipeStepTimer';
 
@@ -13,19 +18,31 @@ import { RecipeStepTimer } from './RecipeStepTimer';
  * Renders the steps.
  *
  * @param props.steps - the recipe's steps, in order
- * @returns the Steps heading and an ordered list
+ * @param props.onOpenCookView - opens the cook view
+ * @returns the Steps heading with Open cook view, and an ordered list
  */
-export function RecipeSteps({ steps }: { steps: RecipeFields['steps'] }) {
+export function RecipeSteps({
+  steps,
+  onOpenCookView,
+}: {
+  steps: RecipeFields['steps'];
+  onOpenCookView: () => void;
+}) {
   const { t } = useRecipeTranslation();
   if (steps.length === 0) return null;
   return (
     <section aria-labelledby="recipe-steps" className="mb-8 flex flex-col gap-3">
-      <h2 id="recipe-steps" className="m-0 type-heading text-ink-heading">
-        {t('steps.heading')}
-      </h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="recipe-steps" className="m-0 type-heading text-ink-heading">
+          {t('steps.heading')}
+        </h2>
+        <Button variant="secondary" size="small" onClick={onOpenCookView}>
+          {t('cook.open')}
+        </Button>
+      </div>
       <ol className="m-0 flex list-none flex-col gap-5 p-0">
         {steps.map((step, index) => (
-          <li key={index} className="flex gap-4">
+          <li key={index} id={recipeStepId(index)} className="flex scroll-mt-24 gap-4">
             <span
               aria-hidden="true"
               className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface type-label font-semibold text-ink-heading"

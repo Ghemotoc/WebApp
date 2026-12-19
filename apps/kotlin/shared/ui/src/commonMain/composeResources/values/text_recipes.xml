@@ -37,6 +37,16 @@
     <string name="recipes__timer__done">%1$s gata</string>
     <!-- %1 = number, %2 = time -->
     <string name="recipes__timer__finished">Pasul %1$s: %2$s gata.</string>
+    <string name="recipes__cook__open">Deschide modul de gătit</string>
+    <string name="recipes__cook__exit">Ieși din modul de gătit</string>
+    <!-- %1 = number, %2 = count -->
+    <string name="recipes__cook__stepOf">Pasul %1$s din %2$s</string>
+    <string name="recipes__cook__previous">Înapoi</string>
+    <string name="recipes__cook__next">Pasul următor</string>
+    <string name="recipes__cook__keys">Săgețile te mută între pași.</string>
+    <string name="recipes__cook__screenOn">Ecranul rămâne aprins.</string>
+    <!-- %1 = number, %2 = timer -->
+    <string name="recipes__cook__otherTimer">Pasul %1$s: %2$s</string>
     <string name="recipes__tips">Sfaturi</string>
     <string name="recipes__storyBehind">Povestea din spate</string>
     <string name="recipes__contains">Conține:</string>
