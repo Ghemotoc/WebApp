@@ -66984,6 +66984,52 @@ COMMENT ON FUNCTION "public"."story_last_kind_number"("target_story_id" "uuid") 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_layout_search_text"("target_story_id" "uuid") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select string_agg(concat_ws(' ',
+      chapters.published_title,
+      -- The kind words: English and Romanian, singular and plural (search folds the accents, and
+      -- the English dictionary turns "recipes" into "recip"). Not interface text: only search
+      -- reads them, and the database holds no locale files (rule 4 covers what people see).
+      case chapters.layout
+        when 'recipe' then 'recipe recipes rețetă rețete'
+        else 'how-to guide guides ghid ghiduri'
+      end,
+      -- Ingredients and materials name their item; a group heading ("For the dough") is left out.
+      (select string_agg(row_values.value ->> 'item', ' ')
+       from jsonb_array_elements(
+         case when jsonb_typeof(chapters.published_layout_fields -> 'ingredients') = 'array'
+              then chapters.published_layout_fields -> 'ingredients' else '[]'::jsonb end
+         || case when jsonb_typeof(chapters.published_layout_fields -> 'materials') = 'array'
+                 then chapters.published_layout_fields -> 'materials' else '[]'::jsonb end
+       ) as row_values
+       where jsonb_typeof(row_values.value) = 'object'),
+      -- Tools are plain names.
+      (select string_agg(tool_names.value, ' ')
+       from jsonb_array_elements_text(
+         case when jsonb_typeof(chapters.published_layout_fields -> 'tools') = 'array'
+              then chapters.published_layout_fields -> 'tools' else '[]'::jsonb end
+       ) as tool_names)
+    ), ' ' order by chapters.position)
+  from public.chapters
+  where chapters.story_id = target_story_id
+    and chapters.status = 'published'
+    and chapters.deleted_at is null
+    and chapters.layout in ('recipe', 'how_to')
+    and chapters.published_layout_fields is not null
+    and not public.is_moderated_away('chapter', chapters.id);
+$$;
+
+
+ALTER FUNCTION "public"."story_layout_search_text"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_layout_search_text"("target_story_id" "uuid") IS 'Internal: what a book''s published recipes and guides are found by: titles, ingredients, materials, tools and the kind words (COOK-4f).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_library_state"("story_slug" "text") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -68098,6 +68144,69 @@ $$;
 ALTER FUNCTION "public"."story_search_from_classic_author"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."story_search_from_layout_chapter"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: a chapter that is laid out now, or was before the change.
+  if (tg_op <> 'DELETE' and new.layout in ('recipe', 'how_to'))
+     or (tg_op <> 'INSERT' and old.layout in ('recipe', 'how_to')) then
+    -- Step 2: rebuild its book's row (both books, if the chapter moved).
+    if tg_op <> 'DELETE' then
+      perform public.refresh_story_search_document(new.story_id);
+    end if;
+    if tg_op <> 'INSERT' and (tg_op = 'DELETE' or old.story_id is distinct from new.story_id) then
+      perform public.refresh_story_search_document(old.story_id);
+    end if;
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."story_search_from_layout_chapter"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_search_from_layout_chapter"() IS 'Internal: rebuilds a book''s search row when a recipe or how-to chapter changes (COOK-4f).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_search_from_layout_moderation"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  changed public.moderated_items;
+  affected_story_id uuid;
+begin
+  -- Step 1: the row that changed (the old one when it was deleted).
+  if tg_op = 'DELETE' then
+    changed := old;
+  else
+    changed := new;
+  end if;
+  -- Step 2: only a recipe or how-to chapter changes what its book is found by.
+  if changed.item_type = 'chapter' then
+    select chapters.story_id into affected_story_id
+    from public.chapters
+    where chapters.id = changed.item_id and chapters.layout in ('recipe', 'how_to');
+  end if;
+  if affected_story_id is not null then
+    perform public.refresh_story_search_document(affected_story_id);
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."story_search_from_layout_moderation"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_search_from_layout_moderation"() IS 'Internal: rebuilds a book''s search row when staff hide, remove or restore a recipe or how-to chapter (COOK-4f).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_search_from_profile"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -68275,7 +68384,9 @@ CREATE OR REPLACE FUNCTION "public"."story_search_text"("target_story_id" "uuid"
     (select string_agg(concat_ws(' ', tags.name,
         (select string_agg(tag_names.name, ' ') from public.tag_names where tag_names.tag_id = tags.id)), ' ')
      from public.story_tags join public.tags on tags.id = story_tags.tag_id
-     where story_tags.story_id = stories.id and tags.status = 'approved')))
+     where story_tags.story_id = stories.id and tags.status = 'approved'),
+    -- COOK-4f: a cookbook is found by its dishes and ingredients, a guide by its materials.
+    public.story_layout_search_text(stories.id)))
   from public.stories join public.profiles on profiles.id = stories.user_id
   where stories.id = target_story_id;
 $$;
@@ -83408,6 +83519,14 @@ CREATE OR REPLACE TRIGGER "story_search_on_classic_author_change" AFTER UPDATE O
 
 
 
+CREATE OR REPLACE TRIGGER "story_search_on_layout_chapter_change" AFTER INSERT OR DELETE OR UPDATE OF "status", "deleted_at", "layout", "published_title", "published_layout_fields", "story_id" ON "public"."chapters" FOR EACH ROW EXECUTE FUNCTION "public"."story_search_from_layout_chapter"();
+
+
+
+CREATE OR REPLACE TRIGGER "story_search_on_layout_moderation" AFTER INSERT OR DELETE OR UPDATE OF "restored_at", "state" ON "public"."moderated_items" FOR EACH ROW EXECUTE FUNCTION "public"."story_search_from_layout_moderation"();
+
+
+
 CREATE OR REPLACE TRIGGER "story_search_on_profile_change" AFTER UPDATE OF "handle", "pen_name" ON "public"."profiles" FOR EACH ROW WHEN ((("old"."handle" IS DISTINCT FROM "new"."handle") OR ("old"."pen_name" IS DISTINCT FROM "new"."pen_name"))) EXECUTE FUNCTION "public"."story_search_from_profile"();
 
 
@@ -97158,6 +97277,10 @@ REVOKE ALL ON FUNCTION "public"."story_last_kind_number"("target_story_id" "uuid
 
 
 
+REVOKE ALL ON FUNCTION "public"."story_layout_search_text"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."story_library_state"("story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."story_library_state"("story_slug" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."story_library_state"("story_slug" "text") TO "authenticated";
@@ -97313,6 +97436,14 @@ REVOKE ALL ON FUNCTION "public"."story_search_document"("target_story_id" "uuid"
 
 
 REVOKE ALL ON FUNCTION "public"."story_search_from_classic_author"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_search_from_layout_chapter"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_search_from_layout_moderation"() FROM PUBLIC;
 
 
 

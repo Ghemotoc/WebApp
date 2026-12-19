@@ -21468,6 +21468,7 @@ export type Database = {
       story_languages_written_in: { Args: Record<PropertyKey, never>; Returns: string[] };
       story_last_chapter_number: { Args: { target_story_id: string }; Returns: number };
       story_last_kind_number: { Args: { target_story_id: string }; Returns: number };
+      story_layout_search_text: { Args: { target_story_id: string }; Returns: string };
       story_library_state: { Args: { story_slug: string }; Returns: Json };
       story_like_state: { Args: { story_slug: string }; Returns: Json };
       story_like_state_of: { Args: { target_story_id: string }; Returns: Json };
