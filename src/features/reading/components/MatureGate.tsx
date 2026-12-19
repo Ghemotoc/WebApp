@@ -11,7 +11,7 @@
  *   - 'answer' (B23): "I'm 18 or over, open it". A member's answer is kept once for the account
  *     (confirm_mature_content()); a visitor's is kept for this visit only (visitorMature.ts),
  *     together with the 18 or over answer the 18+ rating asks of visitors (visitorAdult.ts).
- *   - 'age_check' (B23b): where the law asks for a real age check, "Check my age" opens Didit.
+ *   - 'age_check' (B23b): where the law asks for a real age check, "Check age" opens Didit.
  *   - 'log_in' (B23b, visitor): log in or join first, then the check.
  * A classic published as a historical document (HISTDOC-1, board B25) uses the same gate with its
  * own title, sentence and "I understand and accept, open it" (HistoricalGateParts).
@@ -160,7 +160,7 @@ function AnswerActions({ onGoBack }: { onGoBack: () => void }) {
 }
 
 /**
- * B23b, signed in: "Check my age" opens Didit, then "Go back".
+ * B23b, signed in: "Check age" opens Didit, then "Go back".
  *
  * @param props.onGoBack - "Go back"
  * @returns the buttons and the line on what the check keeps
