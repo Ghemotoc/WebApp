@@ -270,3 +270,13 @@ In both hadith books, gradings added by modern editors are left out. Sunan an-Na
 - 16 books had lost their last part or an appendix and are rebuilt from the web edition with the printed book's own chapters: Echoes from the Sabine Farm, Ovid's Metamorphoses I to VII, Chapman's Iliads, Incidents in the Life of a Slave Girl, Our Nig, The History of Mary Prince, Hegel's Philosophy of Mind, The Silesian Horseherd, Superstition in All Ages, The Witch of Endor, The Causes of the Corruption of the Traditional Text, The Acts of the Apostles (two lost chapters), Mercia, The Moon Hoax, Three Unpublished Poems, Wives and Daughters.
 - Greek words in The Causes of the Corruption of the Traditional Text are now in Greek letters. They had been written out in Latin ones.
 - Six of these books are on staging already and go there again through the repair pack: the Sabine Farm, the Ovid, the Chapman and the three books in decaawomen.
+
+## Footnotes, margin notes, italics and Greek (19 December)
+
+- 439 books still carried the plain text editions' marks "[Footnote 1: ...]" in the middle of the text, 26,298 of them. Each note now stands under "Notes" at the end of its chapter and its number stands where the note belongs. Notes that the source prints at the end of a volume went back to the chapter that cites them. For 158 notes the source has no mark, so the note's old place carries it.
+- 16,999 margin notes ("[Sidenote: ...]") are now lines in italics before the paragraph they stand beside, or in square brackets inside it.
+- About 69,000 pairs of underscores around words are now italics, in 1,741 books. Lines drawn with underscores between sections are scene breaks. Tables and drawings made of them stay as they are. Every letter outside these marks was compared before and after: no difference.
+- 1,998 Greek passages that stood in Latin letters have their Greek letters back, taken from the web edition of the same book. 1,685 stay in Latin letters, in italics, because the source has no Greek.
+- la-amphitryon has a new, clean source (the edition of Leo). The old one was an unproofread scan.
+- en-dec-mahatma-gandhi-selected-works-e92b34ec is withdrawn: the source is an unproofread scan with lost words.
+- en-dec-kubla-khan-and-other-poems: the withdrawn copy is now withdrawn in both packs that hold it.
