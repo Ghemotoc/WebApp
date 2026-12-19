@@ -51,7 +51,6 @@ import type { MyStory } from '../api/stories';
 import { useAutosave } from '../hooks/useAutosave';
 import { useChapterDraft } from '../hooks/useChapterDraft';
 import { useChapterKind, type ChapterKindState } from '../hooks/useChapterKind';
-import { useChapterLayout } from '../hooks/useChapterLayout';
 import { useChapterEditor } from '../hooks/useChapterEditor';
 import { useEditorHistory } from '../hooks/useEditorHistory';
 import { useChapterPublishing } from '../hooks/useChapterPublishing';
@@ -63,10 +62,8 @@ import { usePoemAlignment } from '../hooks/usePoemAlignment';
 import { usePoemSettings } from '../hooks/usePoemSettings';
 import { usePlayCaret } from '../hooks/usePlayCaret';
 import { useRememberedCaret } from '../hooks/useRememberedCaret';
-import { useRecipeFields } from '../hooks/useRecipeFields';
+import { useFieldLayouts } from '../hooks/useFieldLayouts';
 import type { DeviceDraft } from '../lib/draftStore';
-import { markdownToPlainText } from '../lib/chapterMarkdown';
-import { recipeSwitchHandlers } from '../lib/recipeSwitching';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
 import { ChapterHistoryView } from './ChapterHistoryView';
@@ -83,6 +80,8 @@ import { PlayCastPanel } from './PlayCastPanel';
 import { PoemPanel } from './PoemPanel';
 import { PlayNameBar } from './PlayNameBar';
 import { PublishPanel } from './PublishPanel';
+import { HowToFieldsEditor } from './HowToFieldsEditor';
+import { HowToSettingsBox } from './HowToSettingsBox';
 import { RecipeFieldsEditor } from './RecipeFieldsEditor';
 import { RecipeTicksBox } from './RecipeTicksBox';
 import { publishChapterLine } from '../lib/publishChapterLine';
@@ -164,48 +163,6 @@ function usePoemBox(chapter: MyChapter) {
   return { poemAlignment: usePoemAlignment(chapter), poemSettings: usePoemSettings(chapter) };
 }
 
-/** What the Layout and recipe boxes need from the loaded editor. */
-interface LayoutAndRecipeLinks {
-  /** Marks the draft as changed, so autosave saves it. */
-  markChanged: () => void;
-  /** The TipTap editor, read when the writer switches to or from Recipe. */
-  readEditing: () => ReturnType<typeof useChapterEditor>;
-  /** Shows a new word count under the paper. */
-  setWordCount: (count: number) => void;
-}
-
-/**
- * The chapter's Layout (LAYOUTS-1: Prose, Play, Poem, Recipe, How-to) and a Recipe chapter's
- * boxes (COOK-2a, board K04). Switching to Recipe turns the text into steps when the recipe is
- * empty; switching back loads the recipe's Markdown into the editor (lib/recipeSwitching.ts).
- *
- * @param chapter - the chapter being edited
- * @param links - how to mark changes, reach the editor and show the word count
- * @returns recipe (useRecipeFields), layout (useChapterLayout) and isRecipe()
- */
-function useLayoutAndRecipe(chapter: MyChapter, links: LayoutAndRecipeLinks) {
-  // Each change in a recipe box is a change to the draft, and its words count.
-  const recipe = useRecipeFields({
-    saved: chapter.draftLayoutFields,
-    onChange: () => {
-      links.markChanged();
-      links.setWordCount(countWords(markdownToPlainText(recipe.readMarkdown())));
-    },
-  });
-  const layout = useChapterLayout(
-    chapter,
-    recipeSwitchHandlers({
-      recipe,
-      markChanged: links.markChanged,
-      readEditing: links.readEditing,
-      onTextChanged: (text) => links.setWordCount(countWords(text)),
-    }),
-  );
-  /** True while the chapter is a recipe. */
-  const isRecipe = () => layout.layout === 'recipe';
-  return { recipe, layout, isRecipe };
-}
-
 /**
  * The helpers around the chapter text: the remembered caret (design books item 17), the
  * footnotes (BOOKS-D05b, board D13), a play's cast and caret (LAYOUTS-2, board D14) and a poem's
@@ -244,24 +201,24 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     chapterCode: chapter.code,
     initialVersion: start.version,
     startsWithChanges: start.hasUnsavedText,
-    // A recipe's text is written from its boxes (COOK-2a); every other layout's is the editor's.
-    readDraft: () => ({ title, body: isRecipe() ? recipe.readMarkdown() : editing.readBody() }),
-    readLayoutFields: () => (isRecipe() ? recipe.readFields() : null),
+    // A recipe's or a how-to's text is written from its boxes (COOK-2a, COOK-3a); every other
+    // layout's is the editor's.
+    readDraft: () => ({ title, body: fields.active()?.readMarkdown() ?? editing.readBody() }),
+    readLayoutFields: () => fields.active()?.readFields() ?? null,
     isOnline,
   });
-  // The Layout (LAYOUTS-1) and, for a Recipe, its boxes (COOK-2a, board K04).
-  const { recipe, layout, isRecipe } = useLayoutAndRecipe(chapter, {
+  // The Layout (LAYOUTS-1) and the boxes of a Recipe (COOK-2a, K04) or a How-to (COOK-3a, K02).
+  const fields = useFieldLayouts(chapter, {
     markChanged: () => autosave.markChanged(),
     readEditing: () => editing,
-    setWordCount,
+    showWordsOf: (text) => setWordCount(countWords(text)),
   });
-  // The kind (CHAPTER-KINDS): Chapter, Prologue, Epilogue and the rest; only Chapter is numbered.
-  const kind = useChapterKind(chapter);
+  const kind = useChapterKind(chapter); // CHAPTER-KINDS: only a Chapter is numbered.
   const editing = useChapterEditor({
     initialBody: start.body,
     label: t('bodyLabel'),
     namePlaceholder: t('play.namePlaceholder'),
-    layout: layout.layout,
+    layout: fields.layout.layout,
     onChange: () => {
       autosave.markChanged();
       const text = editing.editor?.getText() ?? '';
@@ -272,7 +229,7 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     onBlur: () => void autosave.saveNow(),
   });
   // The caret, footnotes, a play's cast and caret, and a poem's box.
-  const textHelpers = useTextHelpers(chapter, editing.editor, layout.layout);
+  const textHelpers = useTextHelpers(chapter, editing.editor, fields.layout.layout);
   /** A title change: keep it and mark the draft as changed. */
   function changeTitle(value: string) {
     setTitle(value);
@@ -294,9 +251,11 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     autosave,
     editing,
     replaceText,
-    layout,
+    layout: fields.layout,
     kind,
-    recipe,
+    recipe: fields.recipe,
+    howTo: fields.howTo,
+    fields,
     ...textHelpers,
   };
 }
@@ -391,8 +350,18 @@ function usePanels() {
 }
 
 /**
+ * The paper's boxes in place of the text for a Recipe (COOK-2a, board K04) or a How-to (COOK-3a,
+ * board K02), or nothing for the written layouts.
+ */
+function FieldBoxes({ loaded }: { loaded: ReturnType<typeof useLoadedEditor> }) {
+  if (loaded.layout.layout === 'recipe') return <RecipeFieldsEditor recipe={loaded.recipe} />;
+  if (loaded.layout.layout === 'how_to') return <HowToFieldsEditor howTo={loaded.howTo} />;
+  return null;
+}
+
+/**
  * The layout's own box: a play's Characters (board D14), a poem's "This poem" (board D15), a
- * recipe's "This recipe" (board K04), or nothing for prose.
+ * recipe's "This recipe" (board K04), a how-to's "This guide" (board K02), or nothing for prose.
  */
 function LayoutPanel({
   loaded,
@@ -404,6 +373,8 @@ function LayoutPanel({
   const editor = loaded.editing.editor;
   // COOK-2a: a recipe's "This recipe" box, its allergens and diets (board K04).
   if (loaded.layout.layout === 'recipe') return <RecipeTicksBox recipe={loaded.recipe} />;
+  // COOK-3a: a how-to's "This guide" box, the risky-work switch (board K02).
+  if (loaded.layout.layout === 'how_to') return <HowToSettingsBox howTo={loaded.howTo} />;
   if (loaded.layout.layout === 'play') {
     return <PlayCastPanel editor={editor} cast={loaded.playCast} caret={loaded.playCaret} />;
   }
@@ -527,12 +498,10 @@ function PaperColumn(props: {
         kind={loaded.kind}
         poemAlignment={loaded.poemAlignment.alignment}
         wordCount={loaded.wordCount}
-        // A recipe has no formatting bar: its boxes are plain fields (COOK-2a, board K04).
-        recipeEditor={
-          loaded.layout.layout === 'recipe' ? <RecipeFieldsEditor recipe={loaded.recipe} /> : null
-        }
+        // A recipe or a how-to has no formatting bar: its boxes are plain fields (COOK-2a, COOK-3a).
+        recipeEditor={loaded.fields.active() === null ? null : <FieldBoxes loaded={loaded} />}
         toolbar={
-          loaded.layout.layout !== 'recipe' && (
+          loaded.fields.active() === null && (
             <PaperToolbar
               chapter={chapter}
               loaded={loaded}
@@ -840,13 +809,9 @@ function EditorColumns(props: EditorColumnsProps) {
 function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorStart }) {
   const loaded = useLoadedEditor(chapter, start);
   const conflict = useConflictChoices(loaded);
-  // A recipe checks its own fields before going live, so a refused publish
-  // lists what is missing beside each field (COOK-2a).
-  const publishing = useChapterPublishing(
-    chapter,
-    loaded.autosave,
-    () => loaded.layout.layout !== 'recipe' || loaded.recipe.checkBeforePublish(),
-  );
+  // A recipe or a how-to checks its own fields before going live, so a refused publish
+  // lists what is missing beside each field (COOK-2a, COOK-3a).
+  const publishing = useChapterPublishing(chapter, loaded.autosave, loaded.fields.checkBeforeLive);
   const panels = usePanels();
   const story = useStoryOfChapter(chapter);
   const editorHistory = useLoadedHistory(chapter, loaded);

@@ -100,7 +100,8 @@
       "originalNotPublished": "Publică mai întâi capitolul original.",
       "notLast": "Un capitol de după e publicat sau programat, deci acesta nu poate fi ultimul.",
       "failed": "Nu am putut face asta. Încearcă din nou.",
-      "recipeIncomplete": "Termină mai întâi rețeta: lista de la începutul ei spune ce lipsește."
+      "recipeIncomplete": "Termină mai întâi rețeta: lista de la începutul ei spune ce lipsește.",
+      "howToIncomplete": "Termină mai întâi ghidul: lista de la începutul lui spune ce lipsește."
     },
     "webReadingNote": "Cititorii conectați îl citesc în browser până apar aplicațiile. Copierea e mai grea; capturile de ecran merg.",
     "lastSwitch": "Acesta e ultimul capitol",
@@ -666,6 +667,61 @@
       "vegetarian": "Vegetarian",
       "vegan": "Vegan",
       "gluten_free": "Fără gluten"
+    }
+  },
+  "howTo": {
+    "label": "Ghid",
+    "facts": "Dificultate și timp",
+    "difficulty": "Dificultate",
+    "pickDifficulty": "Alege",
+    "levels": {
+      "easy": "Ușor",
+      "some_practice": "Cu puțină practică",
+      "advanced": "Dificil"
+    },
+    "time": "Timp",
+    "hoursField": "Ore",
+    "minutesField": "Minute",
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h",
+    "hoursAndMinutes": "{{hours}} h {{minutes}} min",
+    "makes": "Rezultat",
+    "makesHint": "Opțional: 4 picioare, 45 cm.",
+    "materials": "Materiale",
+    "addMaterial": "Adaugă material",
+    "quantity": "Cantitate",
+    "quantityHint": "2, 1,5 sau 1 1/2",
+    "unit": "Unitate (opțional)",
+    "unitHint": "foaie, m, rolă",
+    "item": "Material",
+    "note": "Notă (opțional)",
+    "materialRow": "Materialul {{number}}",
+    "tools": "Unelte",
+    "addTool": "Adaugă unealtă",
+    "tool": "Unealta {{number}}",
+    "safetyNotes": "Note de siguranță",
+    "safetyHint": "Opțional: cititorii le văd înaintea pașilor.",
+    "safetyHintRequired": "Obligatorii pentru acest ghid: cititorii le văd înaintea pașilor.",
+    "steps": "Pași",
+    "step": "Pasul {{number}}",
+    "addStep": "Adaugă pas",
+    "check": "Verificare (opțional)",
+    "checkHint": "Cum își dă seama cititorul că pasul e gata.",
+    "checkLine": "Verificare: {{check}}",
+    "stepEmpty": "Pasul {{number}} e gol. Scrie-l sau elimină-l.",
+    "storyBehind": "Povestea din spate",
+    "storyBehindHint": "Opțional: de unde vine proiectul și de ce contează.",
+    "thisGuide": "Acest ghid",
+    "riskyWork": "Unelte ascuțite sau electrice, căldură sau substanțe chimice",
+    "riskyWorkNote": "Notele de siguranță devin obligatorii, iar cititorii le văd înaintea pașilor.",
+    "fromText": "Paragrafele au devenit pași. Verifică-i pe fiecare.",
+    "missingTitle": "Înainte de publicare, completează:",
+    "missing": {
+      "difficulty": "Dificultatea",
+      "time": "Timpul",
+      "materials": "Cel puțin un material",
+      "steps": "Cel puțin un pas",
+      "safety_notes": "Notele de siguranță"
     }
   }
 }

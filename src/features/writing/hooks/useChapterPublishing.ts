@@ -63,9 +63,12 @@ export type PublishProblem =
   | 'notActive'
   | 'originalNotPublished'
   | 'notLast'
-  // COOK-2a: a recipe with a required part missing or a step left empty (board K04).
-  | 'recipeIncomplete'
+  // A recipe or a how-to with a required part missing or a step left empty (COOK-2a, COOK-3a).
+  | FieldsProblem
   | 'failed';
+
+/** A field layout's refusal: a recipe's (board K04) or a how-to's (board K02). */
+export type FieldsProblem = 'recipeIncomplete' | 'howToIncomplete';
 
 /** What the hook needs from the autosave. */
 export interface AutosaveForPublishing {
@@ -74,10 +77,11 @@ export interface AutosaveForPublishing {
 }
 
 /**
- * A check the layout runs before text goes live (COOK-2a: a recipe's required parts and empty
- * steps). It returns false, and shows its own problems, when the chapter can't go live yet.
+ * A check the layout runs before text goes live (COOK-2a and COOK-3a: a recipe's or a how-to's
+ * required parts and empty steps). It returns the problem to show, after turning on its own
+ * problems in the boxes, or null when the chapter can go live.
  */
-export type CheckBeforeLive = () => boolean;
+export type CheckBeforeLive = () => FieldsProblem | null;
 
 /** The status after an action went through. */
 function stateAfter(action: PublishAction, current: PublishingState): PublishingState {
@@ -134,7 +138,7 @@ async function send(code: string, action: PublishAction): Promise<ChapterActionO
  *
  * @param chapter - the chapter as the editor loaded it
  * @param autosave - saveNow and isAllSaved from useAutosave
- * @param checkBeforeLive - the layout's own check (a recipe's), or nothing for written layouts
+ * @param checkBeforeLive - the layout's own check (a recipe's or a how-to's), or nothing
  * @returns state, lastState (the mark, CALM-6; null while it loads), followersToTell (board D06;
  *   null while it loads), problem (or null), isBusy and run(action)
  */
@@ -167,10 +171,11 @@ export function useChapterPublishing(
     mutationFn: async (action: PublishAction) => {
       // Step 1: anything that puts text live first saves it, and stops if it couldn't.
       if (action.kind === 'publish' || action.kind === 'schedule' || action.kind === 'update') {
-        // A recipe missing a required part or with an empty step stops here, before the
-        // database refuses it, and its boxes say what is missing (COOK-2a, board K04).
-        if (checkBeforeLive !== undefined && !checkBeforeLive()) {
-          return { action, outcome: 'recipe_incomplete' as const };
+        // A recipe or a how-to missing a required part or with an empty step stops here,
+        // before the database refuses it, and its boxes say what is missing (COOK-2a, COOK-3a).
+        const fieldsProblem = checkBeforeLive?.() ?? null;
+        if (fieldsProblem !== null) {
+          return { action, outcome: 'fields_incomplete' as const, fieldsProblem };
         }
         await autosave.saveNow();
         if (!autosave.isAllSaved()) return { action, outcome: 'not_saved' as const };
@@ -178,9 +183,10 @@ export function useChapterPublishing(
       // Step 2: the database does the rest and says how it went.
       return { action, outcome: await send(chapter.code, action) };
     },
-    onSuccess: async ({ action, outcome }) => {
+    onSuccess: async (result) => {
+      if (result.outcome === 'fields_incomplete') return setProblem(result.fieldsProblem);
+      const { action, outcome } = result;
       if (outcome === 'not_saved') return setProblem('notSaved');
-      if (outcome === 'recipe_incomplete') return setProblem('recipeIncomplete');
       if (outcome !== 'ok') return setProblem(problemFor(outcome));
       setProblem(null);
       setState((current) => stateAfter(action, current));

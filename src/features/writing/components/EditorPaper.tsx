@@ -21,8 +21,8 @@
  * A poem (LAYOUTS-4, board D15): a faint dashed line marks each gap between stanzas while writing
  * (`.tmc-chapter-text--editor.tmc-poem`), a centred poem is centred on the paper too
  * (`tmc-poem--centre`), and the foot counts lines and stanzas ("84 words · 11 lines · 3 stanzas").
- * A recipe (COOK-2a, board K04): the recipe's boxes (`recipeEditor`) take the text's place under
- * the title; the text area stays mounted but hidden, so switching back to Prose loads the words
+ * A recipe (COOK-2a, board K04) or a how-to (COOK-3a, board K02): its boxes (`recipeEditor`) take
+ * the text's place under the title; the text area stays mounted but hidden, so switching back to Prose loads the words
  * into the same editor.
  * Who uses it: ChapterEditorPage. What it calls: TipTap's EditorContent, minutesForWords,
  * FootnoteNotePanel, EditorFootnoteList, KindChoice, LayoutChoice, PlayBlockTag and
@@ -82,7 +82,7 @@ export interface EditorPaperProps {
    * Yiddish, Arabic or Persian (RTL-1), while the paper's own labels keep the interface's way.
    */
   language: string;
-  /** The recipe's boxes while the layout is Recipe (RecipeFieldsEditor), or null for the text. */
+  /** The boxes of a Recipe or How-to (RecipeFieldsEditor, HowToFieldsEditor), or null for text. */
   recipeEditor?: ReactNode;
 }
 
