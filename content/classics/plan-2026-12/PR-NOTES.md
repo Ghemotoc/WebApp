@@ -280,3 +280,9 @@ In both hadith books, gradings added by modern editors are left out. Sunan an-Na
 - la-amphitryon has a new, clean source (the edition of Leo). The old one was an unproofread scan.
 - en-dec-mahatma-gandhi-selected-works-e92b34ec is withdrawn: the source is an unproofread scan with lost words.
 - en-dec-kubla-khan-and-other-poems: the withdrawn copy is now withdrawn in both packs that hold it.
+
+## Load batch 4 and typing marks (19 December)
+
+- Run 50464815415 loaded decromanian and stopped in decrussiana: three chapters hold editors' additions in angle brackets ("<Повесть>"), which the database takes for web code. They now stand in ⟨ ⟩. decrussiana, decrussianb and decspain load again as their own batch.
+- The database's own chapter rules (no web code, no unsafe links, at most 100,000 characters) now run over every pack before a push: 0 chapters refused.
+- Typed marks for bold (=word=), spaced type (+word+) and the second typeface (~word~) are cleaned in 133 books: 1,565, 8,828 and 4,831 places. 83 page marks are out.
