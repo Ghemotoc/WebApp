@@ -254,3 +254,11 @@ In both hadith books, gradings added by modern editors are left out. Sunan an-Na
 - Burton's volumes are marked 18 plus because of their notes.
 - The Art of War (translator died 1958) and the four science fiction novels follow the same country rules as the other US-only books. The Tain is hidden in the countries with longer terms.
 - Still dropped: Chess Fundamentals (the boards are only pictures), Einstein's Nobel lecture (the English translation is from the 1960s and its rights are not clear), eleven works with no web text.
+
+## Authors' prefaces, misnamed chapters and adverts (19 December)
+
+- 74 prefaces, introductions and dedications that the authors wrote themselves had been cut together with the editors' ones. They are back (Wells, Locke, Bacon, Mill, Kant, Tolstoy, George Sand and others). Forewords by translators, editors and publishers stay out.
+- 213 chapters carried the author's name as their title. Where the source has a real title the chapter now has it and the author line opens the text. Where the name was a signature it is back at the end of the letter or preface it signs.
+- Publishers' adverts and book lists are cut from the end of 13 books.
+- Rebuilt from the web edition with their own chapters: Captivating Bible Stories, The Great Doctrines of the Bible, The Stories of El Dorado.
+- Small repairs in The Gilded Man, Comte's sixth volume, Contes du pays d'Armor, Sale's Koran and four short texts.
