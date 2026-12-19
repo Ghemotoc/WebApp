@@ -17,6 +17,7 @@
  * Who uses it: ReadingPaper.
  */
 import type { TFunction } from 'i18next';
+import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
@@ -28,8 +29,13 @@ import type { ReaderChapter } from '../api/chapter';
 import { chapterPlaceText, isStoryEnd } from '../lib/chapterPlace';
 import { useReaderUnit } from '../lib/readerUnit';
 
-import { PlayCastBox } from './PlayCastBox';
 import { languageAttributes } from '@/lib/text-direction';
+
+// A play's cast box loads only for a play (LAYOUTS-3), so prose chapters don't download it.
+const PlayCastBox = lazy(async () => {
+  const module = await import('./PlayCastBox');
+  return { default: module.PlayCastBox };
+});
 
 /**
  * The second meta line's parts: a translated classic's translator (board B07) and the day the
@@ -130,7 +136,9 @@ export function ChapterReaderHeader({ chapter }: { chapter: ReaderChapter }) {
       )}
       {isPlay && chapter.playCast.length > 0 && (
         <div className="pt-6">
-          <PlayCastBox cast={chapter.playCast} language={chapter.story.languageCode} />
+          <Suspense fallback={null}>
+            <PlayCastBox cast={chapter.playCast} language={chapter.story.languageCode} />
+          </Suspense>
         </div>
       )}
     </header>
