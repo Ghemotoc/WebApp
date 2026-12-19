@@ -59,7 +59,9 @@ select is(
   '30'::jsonb, 'the fields are the published ones');
 select is(
   public.cookbook_print('the-girl-who-fixed-radios-seed02') ->> 'writer_handle',
-  (select handle from public.profiles where id = '00000000-0000-4000-8000-000000000001'),
+  -- A literal: a signed-in reader can't read profiles.handle directly (members read people
+  -- through the public profile view), so the seed handle of adult_writer is spelled out.
+  'adult_writer',
   'the book names the writer''s @username');
 
 /* ---------- 2. The writer ---------- */
