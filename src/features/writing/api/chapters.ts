@@ -79,8 +79,8 @@ export const NONFICTION_CATEGORY_SLUG = 'nonfiction_essays';
 
 /**
  * The layouts the editor's choice offers for a chapter: the three written layouts, plus Recipe
- * in a Non-fiction story while recipe_templates is on (Robert, 13 Dec 2026; set_chapter_layout()
- * refuses the same). How-to joins in COOK-3. A chapter already in a layout keeps it on offer, so
+ * and How-to (COOK-3a) in a Non-fiction story while recipe_templates is on (Robert, 13 Dec 2026;
+ * set_chapter_layout() refuses the same). A chapter already in a layout keeps it on offer, so
  * the choice always shows where it stands.
  *
  * @param options - the story's category, whether the flag is on and the chapter's layout
@@ -93,8 +93,9 @@ export function offeredLayouts(options: {
 }): ChapterLayout[] {
   const offered: ChapterLayout[] = [...writtenLayouts];
   const isNonfiction = options.categorySlug === NONFICTION_CATEGORY_SLUG;
-  if ((options.recipesOn && isNonfiction) || options.current === 'recipe') offered.push('recipe');
-  if (options.current === 'how_to') offered.push('how_to');
+  const isTemplateOn = options.recipesOn && isNonfiction;
+  if (isTemplateOn || options.current === 'recipe') offered.push('recipe');
+  if (isTemplateOn || options.current === 'how_to') offered.push('how_to');
   return offered;
 }
 
