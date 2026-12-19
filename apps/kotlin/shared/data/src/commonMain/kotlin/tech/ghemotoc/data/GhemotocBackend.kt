@@ -44,6 +44,13 @@ class GhemotocBackend private constructor(
             return GhemotocBackend(SupabaseSessionRepository(client), SupabaseDatabaseCalls(client))
         }
 
+        /**
+         * The stand-in for a build with no database settings, or with settings BackendConfig
+         * refused: every call answers DataProblem.ServerError, so each screen shows "could not
+         * load" instead of the app crashing.
+         */
+        fun unavailable(): GhemotocBackend = GhemotocBackend(UnavailableSessionRepository, UnavailableDatabaseCalls)
+
         /** A backend over test doubles, for previews and tests. */
         fun forTesting(session: SessionRepository, calls: DatabaseCalls): GhemotocBackend =
             GhemotocBackend(session, calls)

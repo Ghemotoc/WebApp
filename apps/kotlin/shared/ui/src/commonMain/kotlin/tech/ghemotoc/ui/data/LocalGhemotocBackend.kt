@@ -6,6 +6,8 @@
  * What it calls next: nothing; it only carries the backend down the screen tree.
  *
  * Static because the backend never changes while the app runs, so nothing needs to redraw.
+ * A frame that couldn't connect (no database settings, or refused ones) provides
+ * GhemotocBackend.unavailable(), so each screen shows "could not load" instead of crashing.
  */
 package tech.ghemotoc.ui.data
 
