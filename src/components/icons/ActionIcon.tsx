@@ -84,6 +84,8 @@ const drawings = {
       <path d="M5 12h14" />
     </>
   ),
+  // Fewer: a minus, beside plus on the recipe reader's servings scaler (COOK-2b, board K01).
+  minus: <path d="M5 12h14" />,
   // Bug: a beetle with feelers and legs, on the quiet "Report a bug" tab (TRIAL-FEEDBACK; Robert,
   // 26 Nov 2026). Drawn after Lucide's "bug" (ISC licence).
   bug: (

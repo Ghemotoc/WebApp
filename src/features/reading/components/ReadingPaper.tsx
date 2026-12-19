@@ -46,6 +46,10 @@ const SharedPassageNotice = lazy(async () => {
 });
 
 /** The reading ruler, loaded only for a reader who turned it on (IDEAS-1 part a). */
+// A Recipe chapter draws from its fields (COOK-2b, board K01): a lazy chunk with its own texts,
+// so the reader's first download stays the same for every other chapter.
+const RecipeChapter = lazy(() => import('../recipe/RecipeChapter'));
+
 const ReadingRuler = lazy(async () => {
   const module = await import('./ReadingRuler');
   return { default: module.ReadingRuler };
@@ -150,6 +154,29 @@ interface ChapterTextBlockProps {
 const FIRST_DRAW_BLOCKS = 12;
 
 /**
+ * A Recipe chapter with fields draws as a recipe (COOK-2b); every other chapter, and a recipe
+ * whose fields are missing (a teaser, a gate), draws its text. While the recipe's chunk loads,
+ * the text shows, so the page is never empty.
+ *
+ * @param props.chapter - the chapter
+ * @param props.children - the chapter's text (ProtectedChapterText)
+ * @returns the recipe or the text
+ */
+function RecipeOrText({ chapter, children }: { chapter: ReaderChapter; children: ReactNode }) {
+  if (chapter.layout !== 'recipe' || chapter.layoutFields == null) return <>{children}</>;
+  return (
+    <Suspense fallback={children}>
+      <RecipeChapter
+        chapterId={chapter.id}
+        layoutFields={chapter.layoutFields}
+        writerName={chapter.story.writer.displayName}
+        fallback={children}
+      />
+    </Suspense>
+  );
+}
+
+/**
  * The chapter's text in the reader's look. The comment marker is always passed in, so the
  * paragraphs keep the same elements when the counts arrive (a shared passage keeps its focus);
  * it draws nothing until then, or at all with comments off.
@@ -168,27 +195,29 @@ export function ChapterTextBlock(props: ChapterTextBlockProps) {
             <ReadingRuler boxRef={pageRef} />
           </Suspense>
         )}
-        <ProtectedChapterText
-          markdown={body}
-          // CLASSIC-COPY (Robert, 28 Nov 2026): a public-domain classic copies freely.
-          allowCopy={chapter.story.isClassic}
-          language={chapter.story.languageCode}
-          isPoem={chapter.isPoem}
-          isCentredPoem={chapter.isCentredPoem}
-          hasLineNumbers={chapter.hasLineNumbers}
-          isPlay={chapter.layout === 'play'}
-          className="tmc-chapter-text--reader"
-          pictures={chapter.pictures}
-          embeds={chapter.embeds}
-          writerName={chapter.story.writer.displayName}
-          canReportMedia
-          spot={spot}
-          pictureShare={PictureShareButton}
-          paragraphAddon={ParagraphCommentMarker}
-          // The first screenful first, the rest a frame later (the reader speed check, 25 Nov
-          // 2026); a shared spot draws whole at once, as the spot may sit further down.
-          firstDrawBlocks={spot === null ? FIRST_DRAW_BLOCKS : undefined}
-        />
+        <RecipeOrText chapter={chapter}>
+          <ProtectedChapterText
+            markdown={body}
+            // CLASSIC-COPY (Robert, 28 Nov 2026): a public-domain classic copies freely.
+            allowCopy={chapter.story.isClassic}
+            language={chapter.story.languageCode}
+            isPoem={chapter.isPoem}
+            isCentredPoem={chapter.isCentredPoem}
+            hasLineNumbers={chapter.hasLineNumbers}
+            isPlay={chapter.layout === 'play'}
+            className="tmc-chapter-text--reader"
+            pictures={chapter.pictures}
+            embeds={chapter.embeds}
+            writerName={chapter.story.writer.displayName}
+            canReportMedia
+            spot={spot}
+            pictureShare={PictureShareButton}
+            paragraphAddon={ParagraphCommentMarker}
+            // The first screenful first, the rest a frame later (the reader speed check, 25 Nov
+            // 2026); a shared spot draws whole at once, as the spot may sit further down.
+            firstDrawBlocks={spot === null ? FIRST_DRAW_BLOCKS : undefined}
+          />
+        </RecipeOrText>
         <EarlierVersionComments />
       </div>
     </div>

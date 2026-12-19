@@ -334,6 +334,12 @@ object GhemotocIcons {
         ))
     }
 
+    val Minus: ImageVector by lazy {
+        lineIcon("minus", listOf(
+            Line("M5 12h14"),
+        ))
+    }
+
     val Missing: ImageVector by lazy {
         lineIcon("missing", listOf(
             Line("M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z"),

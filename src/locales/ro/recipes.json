@@ -1,0 +1,78 @@
+{
+  "label": "Rețetă",
+  "facts": {
+    "serves": "Porții",
+    "prep": "Pregătire",
+    "cook": "Gătire",
+    "rest": "Repaus",
+    "total": "Total"
+  },
+  "time": {
+    "days": "{{count}} z",
+    "hours": "{{count}} h",
+    "minutes": "{{count}} min"
+  },
+  "servings": {
+    "label": "Porții",
+    "fewer": "Mai puține porții",
+    "more": "Mai multe porții",
+    "recipeServes": "Rețeta e pentru {{count}}",
+    "reset": "Resetează",
+    "now": "{{count}} porții"
+  },
+  "ingredients": {
+    "heading": "Ingrediente",
+    "gotIt": "Am: {{item}}",
+    "ticksLine": "Bifele rămân pe acest dispozitiv.",
+    "clearTicks": "Șterge bifele"
+  },
+  "steps": {
+    "heading": "Pași"
+  },
+  "timer": {
+    "start": "Pornește {{time}}",
+    "pause": "Pauză, mai sunt {{time}}",
+    "resume": "Continuă, mai sunt {{time}}",
+    "done": "{{time}} gata",
+    "finished": "Pasul {{number}}: {{time}} gata."
+  },
+  "tips": "Sfaturi",
+  "storyBehind": "Povestea din spate",
+  "contains": "Conține:",
+  "safety": {
+    "title": "Gătești pentru alții?",
+    "line": "Verifică alergenii și timpii de gătire pentru cei de la masă. {{productName}} nu testează rețetele."
+  },
+  "units": {
+    "g": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "l": "l",
+    "tsp": "linguriță",
+    "tbsp": "lingură",
+    "cup": "cană",
+    "piece": "buc.",
+    "to_taste": "după gust"
+  },
+  "allergens": {
+    "celery": "Țelină",
+    "gluten": "Gluten",
+    "crustaceans": "Crustacee",
+    "eggs": "Ouă",
+    "fish": "Pește",
+    "lupin": "Lupin",
+    "milk": "Lapte",
+    "molluscs": "Moluște",
+    "mustard": "Muștar",
+    "nuts": "Fructe cu coajă",
+    "peanuts": "Arahide",
+    "sesame": "Susan",
+    "soya": "Soia",
+    "sulphites": "Sulfiți"
+  },
+  "diets": {
+    "vegetarian": "Vegetarian",
+    "vegan": "Vegan",
+    "gluten_free": "Fără gluten"
+  }
+}
