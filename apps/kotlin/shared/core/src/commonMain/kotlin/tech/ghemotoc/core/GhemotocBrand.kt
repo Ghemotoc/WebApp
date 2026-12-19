@@ -8,6 +8,6 @@ object GhemotocBrand {
     const val siteDomain = "ghemotoc.tech"
     const val contactEmail = "hello@ghemotoc.tech"
     const val supportEmail = "hello@ghemotoc.tech"
-    const val socialHandle = "@ghemotoc"
+    const val socialHandle = "@writeonghemotoc"
     const val siteUrl = "https://ghemotoc.tech"
 }
