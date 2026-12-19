@@ -143,5 +143,19 @@
     "showMore_one": "Show {{count}} more",
     "showMore_few": "Show {{count}} more",
     "showMore_other": "Show {{count}} more"
+  },
+  "book": {
+    "startCooking": "Start cooking",
+    "print": "Print the book",
+    "preparing_one": "Preparing {{count}} page",
+    "preparing_few": "Preparing {{count}} pages",
+    "preparing_other": "Preparing {{count}} pages",
+    "printFailed": "The book couldn’t be prepared for printing. Try again.",
+    "contents": "Contents",
+    "pages_one": "{{count}} page",
+    "pages_few": "{{count}} pages",
+    "pages_other": "{{count}} pages",
+    "guidePlace": "{{book}} · Guide {{number}}",
+    "safety": "Safety notes: {{notes}}"
   }
 }

@@ -143,5 +143,19 @@
     "showMore_one": "Arată încă {{count}}",
     "showMore_few": "Arată încă {{count}}",
     "showMore_other": "Arată încă {{count}}"
+  },
+  "book": {
+    "startCooking": "Începe să gătești",
+    "print": "Tipărește cartea",
+    "preparing_one": "Se pregătește {{count}} pagină",
+    "preparing_few": "Se pregătesc {{count}} pagini",
+    "preparing_other": "Se pregătesc {{count}} de pagini",
+    "printFailed": "Cartea nu a putut fi pregătită pentru tipar. Încearcă din nou.",
+    "contents": "Cuprins",
+    "pages_one": "{{count}} pagină",
+    "pages_few": "{{count}} pagini",
+    "pages_other": "{{count}} de pagini",
+    "guidePlace": "{{book}} · Ghidul {{number}}",
+    "safety": "Note de siguranță: {{notes}}"
   }
 }

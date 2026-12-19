@@ -26865,6 +26865,68 @@ COMMENT ON FUNCTION "public"."conversation_with"("other_handle" "text") IS 'One 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."cookbook_print"("story_slug" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  story public.stories;
+begin
+  -- Step 1: a signed-in reader only (visitors read a teaser of a writer's chapters, never all of it).
+  if caller_id is null then
+    return null;
+  end if;
+
+  -- Step 2: the story, if this caller may read it (age, blocks, deleted, moderated, country).
+  select * into story from public.reader_visible_story(story_slug);
+  if not found then
+    return null;
+  end if;
+
+  -- Step 3: the same text gates as get_chapter(): GAPS-15 "In the app only" (except for the
+  -- writer) and MATURE-1's mature question or age check.
+  if (public.story_app_only_applies(story.is_app_only) and story.user_id is distinct from caller_id)
+     or public.mature_gate_for(story) is not null then
+    return null;
+  end if;
+
+  -- Step 4: the book. Numbers count every readable chapter, as the reader's "Recipe 3" does, and
+  -- only then are the chapters without fields left out.
+  return jsonb_build_object(
+    'title', story.title,
+    'writer_handle', (select profiles.handle from public.profiles where profiles.id = story.user_id),
+    'chapters', coalesce((
+      select jsonb_agg(jsonb_build_object(
+          'code', readable.code,
+          'number', readable.number,
+          'title', readable.published_title,
+          'layout', readable.layout,
+          'fields', readable.published_layout_fields
+        ) order by readable.number)
+      from (
+        select chapters.code,
+          row_number() over (order by chapters.position) as number,
+          chapters.published_title,
+          chapters.layout,
+          chapters.published_layout_fields
+        from public.chapters
+        where chapters.story_id = story.id
+          and public.chapter_is_readable(chapters.id)
+      ) as readable
+      where readable.layout in ('recipe', 'how_to')
+        and readable.published_layout_fields is not null), '[]'::jsonb));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cookbook_print"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cookbook_print"("story_slug" "text") IS 'A cookbook''s published recipes and how-tos with their fields, in book order, for printing the whole book; null for visitors and for readers who may not read the whole text (COOK-4d, board K07b).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."copy_classic_first_published_year"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -91589,6 +91651,11 @@ REVOKE ALL ON FUNCTION "public"."conversation_messages_json"("chat_id" "uuid", "
 
 REVOKE ALL ON FUNCTION "public"."conversation_with"("other_handle" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."conversation_with"("other_handle" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."cookbook_print"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."cookbook_print"("story_slug" "text") TO "authenticated";
 
 
 

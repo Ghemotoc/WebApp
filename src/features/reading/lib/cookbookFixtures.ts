@@ -1,7 +1,8 @@
 /**
  * cookbookFixtures: chapters of a small cookbook for the COOK-4c tests (board K05's sample
- * rows), shared by lib/cookbookContents.test.ts and recipe/CookbookContents.test.tsx.
- * Who uses it: those two tests only. What it calls: nothing.
+ * rows), shared by lib/cookbookContents.test.ts, recipe/CookbookContents.test.tsx and
+ * components/StoryHeroActions.test.tsx (COOK-4d).
+ * Who uses it: those tests only. What it calls: nothing.
  */
 import type { StoryPageChapter } from '../api/storyPage';
 import type { LayoutSummary } from './layoutSummary';
