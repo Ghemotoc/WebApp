@@ -2744,6 +2744,12 @@ The liquid glass Library board draws "Your lists": lists of stories a reader mak
 - Where it lives: `src/features/reading/recipe/RecipePrintSheet.tsx` (drawn into `<body>` through a portal only between the browser's `beforeprint` and `afterprint`, with `flushSync`, so the recipe is never in the page twice), `useRecipeFacts.ts` (the facts in words, shared with `RecipeFactsRow`), and the `.recipe-print-sheet` print styles in `src/styles/index.css`.
 - Tests: `src/features/reading/recipe/RecipeChapter.test.tsx` ("prints only the recipe sheet").
 
+## A cookbook's contents (COOK-4c; board K05-Cookbook)
+
+- What a reader gets: on the story page of a book with Recipe chapters, the chapter list becomes "Recipes" with how many there are, two filters (Vegetarian, Under 30 min) and a table: number, recipe (a link), total time and diet marks in words. A book of how-to guides says "Steps" and shows the difficulty instead. Ten rows show, then "Show N more". The owner keeps the ordinary list with drafts and scheduled chapters.
+- Where it lives: `supabase/migrations/20270205101259_cook4c_cookbook_contents.sql` (`layout_fields_summary()` works out total minutes and diet or difficulty; `story_page_chapters()` now sends each chapter's `layout` and `layout_summary`), `src/features/reading/lib/layoutSummary.ts` (reads that JSON safely), `lib/cookbookContents.ts` (when the contents show and what the filters keep: a vegan recipe counts as vegetarian, a recipe with no ticks or no times never shows under a filter) and `recipe/CookbookContents.tsx` (a lazy chunk, texts in the `recipes` namespace).
+- Tests: `supabase/tests/database/559-cook4c-cookbook-contents.test.sql`, `lib/cookbookContents.test.ts`, `lib/layoutSummary.test.ts`, `recipe/CookbookContents.test.tsx`.
+
 ## The how-to editor (COOK-3a; board K02-HowToChapter)
 
 - What a writer sees: in a Non-fiction story with `recipe_templates` on, Layout offers How-to beside Recipe. A How-to chapter's paper holds boxes in place of the text, in the order readers meet them: Difficulty and time (Easy, Some practice or Hard; hours and minutes; Makes), Materials (amount, a typed unit, material, note), Tools, Safety notes (always before the steps), Steps (each with an optional check line) and The story behind it. "This guide" in the right column holds the switch "Sharp or power tools, heat or chemicals", which makes Safety notes required. Problems show only after a refused publish.
