@@ -16,8 +16,18 @@
  */
 package tech.ghemotoc.core.rules
 
-/** A calendar day as numbers: month 1 to 12, day 1 to 31. */
-data class CalendarDay(val year: Int, val month: Int, val day: Int)
+/**
+ * A calendar day as numbers: month 1 to 12, day 1 to 31.
+ *
+ * @throws IllegalArgumentException when the month or day is out of range, so an impossible day
+ *   can't travel further than the place that made it (Aigner et al., 2024: model valid states).
+ */
+data class CalendarDay(val year: Int, val month: Int, val day: Int) {
+    init {
+        require(month in 1..12) { "A month runs from 1 to 12: $month" }
+        require(day in 1..31) { "A day runs from 1 to 31: $day" }
+    }
+}
 
 /** What sign-up says about a date of birth, before anything is sent. */
 enum class BirthDateOutcome(val value: String) {
@@ -26,6 +36,12 @@ enum class BirthDateOutcome(val value: String) {
     UNDER_13("under_13"),
     ADULTS_ONLY("adults_only"),
 }
+
+/** The youngest age that may join anywhere (decided 15 Oct 2026; sign_up_age_outcome_for_age()). */
+const val MINIMUM_JOINING_AGE: Int = 13
+
+/** The age from which someone is an adult, for the adults_only flag. */
+const val ADULT_AGE: Int = 18
 
 /** The earliest date of birth the database accepts (profiles_birth_date_is_plausible). */
 private const val EARLIEST_BIRTH_YEAR = 1900
@@ -68,11 +84,15 @@ fun readBirthDate(day: String, month: String, year: String, today: CalendarDay):
     ) {
         return null
     }
-    val parts = CalendarDay(year.trim().toInt(), month.toInt(), day.trim().toInt())
-    // Step 2: a real calendar day (no 31 February, no month 13, no day 0).
-    val isRealDay = parts.month in 1..12 && parts.day in 1..daysInMonth(parts.year, parts.month)
+    val yearNumber = year.trim().toInt()
+    val monthNumber = month.toInt()
+    val dayNumber = day.trim().toInt()
+    // Step 2: a real calendar day (no 31 February, no month 13, no day 0), checked before a
+    // CalendarDay is made, since a CalendarDay can't hold an impossible month or day.
+    if (monthNumber !in 1..12 || dayNumber !in 1..daysInMonth(yearNumber, monthNumber)) return null
     // Step 3: from 1900 up to yesterday.
-    if (!isRealDay || parts.year < EARLIEST_BIRTH_YEAR || !isBefore(parts, today)) return null
+    val parts = CalendarDay(yearNumber, monthNumber, dayNumber)
+    if (parts.year < EARLIEST_BIRTH_YEAR || !isBefore(parts, today)) return null
     return parts
 }
 
@@ -108,7 +128,7 @@ fun ageOnDay(birthDate: CalendarDay, today: CalendarDay): Int {
 fun birthDateOutcome(birthDate: CalendarDay?, isAdultsOnly: Boolean, today: CalendarDay): BirthDateOutcome {
     if (birthDate == null) return BirthDateOutcome.DATE_NEEDED
     val age = ageOnDay(birthDate, today)
-    if (age < 13) return BirthDateOutcome.UNDER_13
-    if (isAdultsOnly && age < 18) return BirthDateOutcome.ADULTS_ONLY
+    if (age < MINIMUM_JOINING_AGE) return BirthDateOutcome.UNDER_13
+    if (isAdultsOnly && age < ADULT_AGE) return BirthDateOutcome.ADULTS_ONLY
     return BirthDateOutcome.OK
 }

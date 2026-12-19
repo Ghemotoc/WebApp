@@ -7,9 +7,10 @@ desktop app in phase 3 (Robert, 16 Dec 2026).
 | Folder | What it holds | Owner |
 | --- | --- | --- |
 | `shared/core/` | Plain Kotlin rules every app shares, such as `layoutForWidth()` | APPS Core |
-| `shared/ui/` | The Compose screens, starting from `App()`; the tabs and pushed screens in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`, `AppRoute`, `AppNavigator`, `RouteScreen()`) | area builders |
-| `androidApp/` | The Android frame: `MainActivity` hosts `PhoneFrame` (Material 3 bottom bar, one history per tab, predictive back, edge to edge; status and button bars in the lilac bar colour; the emblem app icon in `res/mipmap-anydpi/` and the opening screen in `res/values*/themes.xml`) | APPS Android |
-| `iosApp/` | The iPhone frame: Apple's own tab bar in SwiftUI (`Shell/RootTabView.swift`) hosts each tab's `TabRoot()` and `SearchRoot()` through the `SharedUi` framework, and `Shell/NavigationHost.swift` gives each tab its own `NavigationStack` for pushed `RouteScreen()`s | APPS Apple |
+| `shared/data/` | The data layer (APPS-3): `GhemotocBackend` (one Supabase client), the repositories, `ScreenState` and the view models | APPS Core |
+| `shared/ui/` | The Compose screens, starting from `App()`; the tabs and pushed screens in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`, `AppRoute`, `AppNavigator`, `RouteScreen()`); the shared Loading and Could not load states in `state/` (`ScreenStateContent()`, `LoadingPlaceholder()`, `SkeletonBlock()`, `CouldNotLoad()`) | area builders |
+| `androidApp/` | The Android frame: `MainActivity` hosts `PhoneFrame` (Material 3 bottom bar, one history per tab, predictive back, edge to edge; status and button bars in the lilac bar colour; the emblem app icon in `res/mipmap-anydpi/` and the opening screen in `res/values*/themes.xml`; bottom bar clear of the camera cut-out sideways; a double tap opens a screen once; no Google backup or phone-to-phone copy of app data, `res/xml/data_extraction_rules.xml`) | APPS Android |
+| `iosApp/` | The iPhone frame: Apple's own tab bar in SwiftUI (`Shell/RootTabView.swift`) hosts each tab's `TabRoot()` and `SearchRoot()` through the `SharedUi` framework, and `Shell/NavigationHost.swift` gives each tab its own `NavigationStack` for pushed `RouteScreen()`s; `Shell/AppDatabase.swift` builds the one `GhemotocBackend` at launch (APPS-IOS-8) | APPS Apple |
 
 ## Run it
 
@@ -26,6 +27,7 @@ with APPS-2 and the builders.
 ## Check it from the command line
 
 - `./gradlew :shared:core:jvmTest` runs the shared rules' tests.
+- `./gradlew :shared:data:jvmTest` runs the data layer's tests (no network: a fake stands in for the database).
 - `./gradlew :androidApp:testDebugUnitTest` runs the Android frame's routing tests.
 - `./gradlew :androidApp:assembleDebug` builds the Android app.
 - CI runs both, plus the iPhone build on a Mac, in `.github/workflows/apps.yml`.
@@ -54,6 +56,12 @@ website's line icons (`NavIcon`, `ActionIcon`) and the emblem (`public/brand/emb
   night (`GhemotocNightColors`), named like the CSS token in camel case (`--surface-box` is
   `surfaceBox`). `GhemotocTheme { }` (hand-written, `GhemotocTheme.kt`) fills Material 3 from them;
   tokens Material has no role for are `GhemotocTokens.colors.<name>`.
+- `GhemotocTypeScale` (APPS-2g): every website `type-*` style in sp, so text follows the phone's
+  text size setting; `GhemotocTypography.kt` maps them to Material roles. Use
+  `MaterialTheme.typography` or `GhemotocTypeScale.<name>.toTextStyle()`, never a typed size. Fonts
+  are the system serif and sans until Literata and Inter are bundled.
+- The app name under the icon, from `brand.ts`: Android `@string/ghemotoc_app_name`
+  (`values/ghemotoc_brand.xml`), iPhone `APP_DISPLAY_NAME` (`Configuration/Brand.xcconfig`).
 - `GhemotocRadii` (corners in dp) and `GhemotocIcons` (one ImageVector per website icon, such as
   `GhemotocIcons.Home`; `Profile` is the person icon). Draw them with `Icon(...)` so they take the
   content colour.
@@ -148,6 +156,37 @@ ignored). Once the Play account exists:
 
 Raise `versionCode` (and `versionName`) in `androidApp/build.gradle.kts` before every upload:
 Play refuses a number it has seen before.
+
+## Data (APPS-3)
+
+`shared/data/` is how every screen reads and changes data. It calls the same database functions as the
+website, so row-level security, ratings and blocks apply in the apps exactly as on the website.
+
+- Each frame builds one backend at start-up from its build settings:
+  `GhemotocBackend.connect(BackendConfig.of(databaseUrl, publicKey))`. Only the public key goes in an
+  app; `BackendConfig` refuses the secret service key (CLAUDE.md rule 2) and any address that isn't https
+  (plain http only for the local database).
+- A repository calls a database function through `DatabaseCalls` with its generated `…Rpc` object and
+  returns `DataResult`: `Success(value)` or `Failure(DataProblem)`, where the problem is one of Offline,
+  SignedOut, NotAllowed, NotFound, Refused, TooMany, ServerError or Unknown. It never throws.
+- A view model holds a `ScreenStateLoader` on its `viewModelScope`; the screen draws one view for each
+  `ScreenState`: Loading, Ready, Empty and Problem. `StoryPageViewModel` is the pattern to copy.
+- `ScreenStateContent()` in `shared/ui/.../state/` draws those views (APPS-ANDROID-8): Loading is
+  `LoadingPlaceholder()` with `SkeletonBlock`s in the page's shape (board X39: shown after 0.4 s, a
+  wave reversed right to left, still when the phone reduces motion, "Loading <page>" for screen
+  readers); Problem is `CouldNotLoad()` in place of the failed part (board X40: Try again where it
+  can help, Report a bug from the third failed try); the screen supplies Empty and Ready. The rules
+  are in `ScreenStateRules.kt`, tested in `androidApp/src/test/.../state/`.
+- Ready today: `session` (sign in with email and password, sign out, the sign-in state), `stories`
+  (story page, chapter), `reports` (`report_item`) and `blocks` (`set_block`). Add a repository next to
+  them for a new area, and add its database functions to `contracts/app-database-allowlist.json` first.
+- iPhone (APPS-IOS-8): `iosApp/Configuration/Config.xcconfig` has `DATABASE_HOST` (the host without
+  `https://`, because `//` starts an xcconfig comment) and `DATABASE_PUBLIC_KEY`, both empty in the repository.
+  Copy `Database.example.xcconfig` to `Database.xcconfig` (git-ignored) to fill them in. At launch
+  `Shell/AppDatabase.swift` reads them from Info.plist and calls `connectPhoneBackend()` in
+  `shared/ui/src/iosMain/.../data/PhoneBackend.kt`, which keeps the backend in `phoneBackend`. With no
+  host the app still opens and screens show their could-not-load state.
+- Logging is off in the client, so no email, token or user text reaches a log (CLAUDE.md rule 12).
 
 ## Rules
 

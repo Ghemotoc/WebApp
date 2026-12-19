@@ -18,7 +18,6 @@ import { useMoods } from '@/features/writing/hooks/useMoods';
 import {
   categoryForm,
   genreForm,
-  savedSearchHeading,
   savedSearchName,
   type ListPageForm,
   type SavedSearchLabels,
@@ -118,7 +117,10 @@ export function useSavedSearchNames(parts: SavedSearchParts | null): SavedSearch
 }
 
 /**
- * A saved-search page's title: its labels in their one order ("Poetry · Sad").
+ * A saved-search page's title: the words people search with, the same as the server's first HTML
+ * and the search result ("Sad poems and verse"; "Poezii și versuri: Trist"). SEO-PASS-1 (18 Dec
+ * 2026) replaced the labels joined by a middot ("Poetry · Sad"), so the one heading matches the
+ * search; the filter chips under it still show each label.
  *
  * @param listTitle - the popular list's own title, replaced here
  * @param parts - the filters the path fixes, or null on any other list
@@ -128,9 +130,10 @@ export function useSavedSearchTitle(
   listTitle: ListTitle,
   parts: SavedSearchParts | null,
 ): ListTitle {
+  const { i18n } = useDiscoveryTranslation();
   const { labels, isUnknown } = useSavedSearchNames(parts);
   if (parts === null) return listTitle;
-  return { ...listTitle, title: savedSearchHeading(labels), lead: null, isUnknown };
+  return { ...listTitle, title: savedSearchName(labels, i18n.language), lead: null, isUnknown };
 }
 
 /**

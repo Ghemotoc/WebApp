@@ -15,6 +15,7 @@ import {
   statementText,
   storyTypeOf,
   type StoryStatementFacts,
+  tidyGenreTypeWords,
 } from './story-statement';
 
 const english = englishReading.storyFooter;
@@ -53,6 +54,27 @@ describe('the story statement', () => {
     expect(sentenceOf(factsWith({ genre: 'Mystery' }))).toBe(
       'Read for free The Weather Station, a mystery story by Lia Writes, on Brand.',
     );
+  });
+
+  it('says a genre that already names the form once: "a lyric poem", "a short story" (SEO-PASS-1)', () => {
+    expect(sentenceOf(factsWith({ categorySlug: 'poetry', genre: 'Lyric poetry' }))).toBe(
+      'Read for free The Weather Station, a lyric poem by Lia Writes, on Brand.',
+    );
+    expect(sentenceOf(factsWith({ genre: 'Short stories' }))).toBe(
+      'Read for free The Weather Station, a short story by Lia Writes, on Brand.',
+    );
+    expect(sentenceOf(factsWith({ categorySlug: 'plays', genre: 'Plays' }))).toBe(
+      'Read for free The Weather Station, a play by Lia Writes, on Brand.',
+    );
+    expect(sentenceOf(factsWith({ categorySlug: 'poetry', genre: 'Elegies' }))).toBe(
+      'Read for free The Weather Station, an elegy by Lia Writes, on Brand.',
+    );
+  });
+
+  it('never changes the title, even when it holds the same words', () => {
+    expect(
+      sentenceOf(factsWith({ title: 'Plays play', categorySlug: 'plays', genre: 'Plays' })),
+    ).toBe('Read for free Plays play, a play by Lia Writes, on Brand.');
   });
 
   it('uses "an" before a vowel', () => {
@@ -117,5 +139,17 @@ describe('the story statement', () => {
     expect(statementSiteLine(english, 'Brand')).toBe(
       'Brand is a free website for writing and reading stories, poems, plays and non-fiction.',
     );
+  });
+});
+
+describe('tidyGenreTypeWords (SEO-PASS-1)', () => {
+  it('says each doubled genre and type once and leaves other text alone', () => {
+    expect(tidyGenreTypeWords('a lyric poetry poem')).toBe('a lyric poem');
+    expect(tidyGenreTypeWords('a ghost stories story')).toBe('a ghost story');
+    expect(tidyGenreTypeWords('an elegies poem')).toBe('an elegy');
+    expect(tidyGenreTypeWords('a sonnets poem and a plays play')).toBe('a sonnet and a play');
+    expect(tidyGenreTypeWords('a fairy tales story')).toBe('a fairy tale');
+    expect(tidyGenreTypeWords('a screenplays play')).toBe('a screenplay');
+    expect(tidyGenreTypeWords('o poezie lirică')).toBe('o poezie lirică');
   });
 });

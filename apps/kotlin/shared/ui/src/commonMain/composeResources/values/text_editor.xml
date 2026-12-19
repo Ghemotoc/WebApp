@@ -158,7 +158,7 @@
     <string name="editor__insert__button">Inserează o imagine, un link video sau o pauză de scenă</string>
     <string name="editor__insert__menuLabel">Inserează</string>
     <string name="editor__insert__picture">Imagine</string>
-    <string name="editor__insert__pictureNote">Verificată înainte s-o vadă cititorii</string>
+    <string name="editor__insert__pictureNote">Orice imagine, în afară de o persoană reală</string>
     <string name="editor__insert__drawing">Desen</string>
     <string name="editor__insert__drawingNote">Desenează o schiță, salvată ca imagine.</string>
     <string name="editor__insert__music">Muzică</string>
@@ -173,7 +173,7 @@
     <string name="editor__pictureDialog__fileHint">JPEG, PNG sau WebP, până la 5 MB. Scoatem datele de locație și cameră și o redimensionăm.</string>
     <string name="editor__pictureDialog__altLabel">Text alternativ</string>
     <string name="editor__pictureDialog__altHint">Descrie imaginea pentru cei care folosesc un cititor de ecran.</string>
-    <string name="editor__pictureDialog__checkNote">Fiecare imagine e verificată înainte s-o vadă cititorii.</string>
+    <string name="editor__pictureDialog__checkNote">Orice imagine, în afară de o persoană reală, niciodată nud sau sexual. Cititorii o pot raporta.</string>
     <string name="editor__pictureDialog__add">Adaugă imaginea</string>
     <string name="editor__pictureDialog__cancel">Renunță</string>
     <string name="editor__pictureDialog__uploading">Încărcăm și verificăm imaginea…</string>
@@ -186,7 +186,7 @@
     <string name="editor__picture__remove">Scoate imaginea</string>
     <string name="editor__picture__replace">Înlocuiește imaginea</string>
     <string name="editor__picture__replaceFileLabel">Imagine nouă</string>
-    <string name="editor__picture__replaceHint">JPEG, PNG sau WebP, până la 5 MB, verificată ca una nouă. Actualizează textul alternativ dacă imaginea se schimbă.</string>
+    <string name="editor__picture__replaceHint">JPEG, PNG sau WebP, până la 5 MB. Actualizează textul alternativ dacă imaginea se schimbă.</string>
     <string name="editor__picture__replaceCancel">Renunță</string>
     <string name="editor__picture__replaced">Imagine înlocuită.</string>
     <string name="editor__picture__notLoaded">Nu am putut încărca imaginea. E tot în capitol.</string>
@@ -257,7 +257,7 @@
     <string name="editor__drawingDialog__sheetLabel">Desen</string>
     <string name="editor__drawingDialog__sheetHint">Desenează cu mouse-ul, degetul sau creionul. Tastatură: săgețile desenează, Shift cu săgeată mută.</string>
     <string name="editor__drawingDialog__altHint">Descrie desenul pentru cei care folosesc un cititor de ecran.</string>
-    <string name="editor__drawingDialog__savedNote">Se salvează ca imagine și e verificat înainte să-l vadă cititorii.</string>
+    <string name="editor__drawingDialog__savedNote">Se salvează ca imagine în capitol.</string>
     <string name="editor__drawingDialog__missingInk">Desenează ceva mai întâi.</string>
     <string name="editor__drawingDialog__uploading">Salvăm și verificăm desenul…</string>
     <string name="editor__drawingDialog__insert">Inserează desenul</string>

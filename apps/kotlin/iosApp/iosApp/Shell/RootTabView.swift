@@ -30,12 +30,33 @@ struct RootTabView: View {
     @SceneStorage("rootTab.selectedRoute")
     private var selectedRoute: String = PhoneShellBridgeKt.startTabRoute()
 
+    /// Each tab's stack of screens, kept here so a second tap on a tab can empty it.
+    @State private var stacks = ShellStacks()
+
+    /// The tab bar's selection. A tap on the tab already shown sends it back to its first screen,
+    /// as in Apple's own apps (Apple HIG, Tab bars); a tap on another tab just switches.
+    private var tabSelection: Binding<String> {
+        Binding(
+            get: { selectedRoute },
+            set: { tappedSelection in
+                if tappedSelection == selectedRoute {
+                    stacks.stack(for: tappedSelection).popToRoot()
+                }
+                selectedRoute = tappedSelection
+            }
+        )
+    }
+
     var body: some View {
-        TabView(selection: $selectedRoute) {
+        TabView(selection: tabSelection) {
             // Step 1: the four tabs, each with its own navigation stack (NavigationHost).
             ForEach(tabs, id: \.route) { destination in
                 Tab(value: destination.route) {
-                    NavigationHost(storageKey: destination.route, titleKey: destination.labelKey) { open, back in
+                    NavigationHost(
+                        storageKey: destination.route,
+                        titleKey: destination.labelKey,
+                        stack: stacks.stack(for: destination.route)
+                    ) { open, back in
                         PhoneShellBridgeKt.TabRootViewController(
                             destination: destination,
                             openRouteKey: open,
@@ -50,7 +71,11 @@ struct RootTabView: View {
             // Step 2: Search, drawn by iOS as the separate round button at the end of the bar.
             // iOS gives it its own name ("Search", in the phone's language) and magnifying glass.
             Tab(value: Self.searchSelection, role: .search) {
-                NavigationHost(storageKey: Self.searchSelection, titleKey: Self.searchTitleKey) { open, back in
+                NavigationHost(
+                    storageKey: Self.searchSelection,
+                    titleKey: Self.searchTitleKey,
+                    stack: stacks.stack(for: Self.searchSelection)
+                ) { open, back in
                     PhoneShellBridgeKt.SearchRootViewController(openRouteKey: open, goBack: back)
                 }
             }

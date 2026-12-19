@@ -81,6 +81,7 @@ import { withPageSearchOverride } from './page-search-override.ts';
 import { fetchListPageHead, handleListPage, parseListPageAddress } from './list-page-head.ts';
 import { fetchLegalHead, handleLegalPage, parseLegalAddress } from './legal-head.ts';
 import { fetchBookContents } from './book-contents-html.ts';
+import { fetchStoryMoreLinks } from './story-more-links.ts';
 import { fetchChapterBody } from './chapter-text-html.ts';
 import { fetchSpaceHead, handleSpacePage, parseSpaceAddress } from './space-head.ts';
 import { handleJoinPage, joinHeadHostFor, parseJoinAddress } from './join-head.ts';
@@ -278,6 +279,8 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
       findChapterBody: (address) => fetchChapterBody(settings, address),
       // A book page's title and contents, with links to a classic's chapters (SEO-FIX-3).
       findBookContents: (storySlug) => fetchBookContents(settings, storySlug),
+      // The lists the story belongs to, as links (SEO-PASS-1).
+      findMoreLinks: (storySlug, language) => fetchStoryMoreLinks(settings, storySlug, language),
     });
   }
 }

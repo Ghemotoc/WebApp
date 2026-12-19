@@ -264,7 +264,11 @@ test.describe('publish, update, unpublish and schedule (S1-E3-03)', () => {
     runSql(
       `update public.chapters set scheduled_for = now() - interval '1 second' where code = 'publish1';`,
     );
-    expect(runSql('select public.publish_due_chapters()')).toBe('1');
+    // The every-minute cron job (publish-due-chapters) may get there first when
+    // the minute turns between the update and this call, so the count can be 0
+    // or 1; what matters is that the chapter is published afterwards.
+    expect(['0', '1']).toContain(runSql('select public.publish_due_chapters()'));
+    expect(runSql(`select status from public.chapters where code = 'publish1'`)).toBe('published');
     await page.reload();
     await openPublishSheet(page);
     await expect(publishPanel(page).getByText(/^Published /)).toBeVisible();

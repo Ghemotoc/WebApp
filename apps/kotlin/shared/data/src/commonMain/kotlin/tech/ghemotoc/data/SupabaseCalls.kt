@@ -1,0 +1,61 @@
+/*
+ * The supabase-kt side of the data layer (APPS-3): database calls and the error mapping.
+ * Who calls it: GhemotocBackend builds SupabaseDatabaseCalls; SupabaseSessionRepository uses
+ * runCatchingData() too.
+ * What it calls next: Postgrest.rpc() over Ktor, with the member's own session token.
+ *
+ * Nothing here logs a request, an answer or an address (CLAUDE.md rule 12).
+ */
+package tech.ghemotoc.data
+
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.exceptions.HttpRequestException
+import io.github.jan.supabase.exceptions.RestException
+import io.github.jan.supabase.postgrest.exception.PostgrestRestException
+import io.github.jan.supabase.postgrest.postgrest
+import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.JsonObject
+
+/** [DatabaseCalls] through the Supabase client. */
+internal class SupabaseDatabaseCalls(private val client: SupabaseClient) : DatabaseCalls {
+    override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> =
+        runCatchingData {
+            // Step 1: call the function; PostgREST runs it as the member, under RLS.
+            val answer = if (args == null) {
+                client.postgrest.rpc(name)
+            } else {
+                client.postgrest.rpc(name, args)
+            }
+            // Step 2: read the answer with the generated serializer.
+            DataJson.decodeFromString(result, answer.data)
+        }
+}
+
+/**
+ * Runs [block] and turns any failure into a [DataResult.Failure] with a plain problem.
+ * A cancelled coroutine (the member left the screen) is passed on, never turned into a problem.
+ */
+internal suspend fun <T> runCatchingData(block: suspend () -> T): DataResult<T> =
+    try {
+        DataResult.Success(block())
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (failure: Throwable) {
+        DataResult.Failure(problemForThrowable(failure))
+    }
+
+/** The problem for something supabase-kt or the JSON reader threw. */
+internal fun problemForThrowable(failure: Throwable): DataProblem =
+    when (failure) {
+        // The database answered with an error: its code is the most precise.
+        is PostgrestRestException -> problemFor(failure.statusCode, failure.code)
+        // Auth or another Supabase service answered with an error status.
+        is RestException -> problemFor(failure.statusCode)
+        // The request never got an answer: no connection, or it timed out.
+        is HttpRequestException -> DataProblem.Offline
+        // The answer didn't match the generated type: the app is older than the database.
+        is SerializationException -> DataProblem.Unknown
+        else -> DataProblem.Unknown
+    }

@@ -2,8 +2,8 @@
  * ChapterInsertControls: the editor's Insert menu and the dialogs it opens (stories S1-E3-09,
  * S1-E3-10 and S1-E3-11; board D05, user story 5.5).
  *
- * The menu, in board order: Picture ("A drawing, checked before readers see it": the upload of
- * S1-E3-09, any picture but a real person, checked before readers see it), Video link (YouTube,
+ * The menu, in board order: Picture ("Any picture but a real person": the upload of
+ * S1-E3-09, checked before readers see it only while the picture_check flag is on), Video link (YouTube,
  * Vimeo or Loom, S1-E3-10) and Scene break (the small diamond between scenes, always there). Two
  * items the board leaves out stay after them because their stories ask for them: Draw a sketch
  * (S1-E3-11, saved as a picture) and Music (S1-E3-10); docs/board-fixes.md, D05.

@@ -172,7 +172,7 @@
     <string name="spaces__form__lead">Create a space and own it.</string>
     <string name="spaces__form__aboutHint">Name, description and rules are needed. Change them any time.</string>
     <string name="spaces__form__lookTitle">Look</string>
-    <string name="spaces__form__lookHint">Pictures are checked first; until then the banner colour shows.</string>
+    <string name="spaces__form__lookHint">Until a picture is added, the banner colour shows.</string>
     <string name="spaces__form__whoTitle">Who can join and post</string>
     <string name="spaces__form__whoHint16">Age groups stay apart. At 16 or over, this space takes members 16 and over, and anyone can read it.</string>
     <string name="spaces__form__whoHintUnder16">Age groups stay apart. Under 16, this space takes members under 16, and you choose who reads it.</string>
@@ -722,7 +722,7 @@
     <string name="spaces__handover__accept">Accept and become the owner</string>
     <string name="spaces__handover__decline">Decline</string>
     <string name="spaces__logo__title">Logo (optional)</string>
-    <string name="spaces__logo__intro">Square, at least 512 px. Any picture but a real person: drawings, symbols, lettering, places or things. Checked before it shows.</string>
+    <string name="spaces__logo__intro">Square, at least 512 px. Any picture but a real person: drawings, symbols, lettering, places or things.</string>
     <string name="spaces__logo__none">No logo yet, so no picture.</string>
     <string name="spaces__logo__previewAlt">The space’s logo</string>
     <string name="spaces__logo__checking">Checking the logo. It shows once it passes.</string>
