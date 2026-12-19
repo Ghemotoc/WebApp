@@ -246,7 +246,7 @@
       "too_big": "Too big. Choose a smaller picture.",
       "too_many": "Upload limit reached. Try again in {{minutes}} minutes.",
       "not_allowed": "You can’t upload this picture right now.",
-      "unreachable": "Couldn’t upload your picture. Try again.",
+      "unreachable": "Couldn’t upload the picture. Try again.",
       "animated": "Signature pictures can’t move. Choose a still one."
     },
     "coverLabel": "Upload a picture",

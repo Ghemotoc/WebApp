@@ -1,6 +1,6 @@
 # Terms of use
 
-**Version 1.5, 18 December 2026. A lawyer reviews it before launch.**
+**Version 1.6, 18 December 2026. A lawyer reviews it before launch.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -36,10 +36,9 @@ If you read ghemotoc without an account, sections 6, 7, 8 and 16 apply to you to
 
 **In short**
 
-- The minimum age to join depends on the country you live in. “Ages by country”, under these terms, lists it.
+- The minimum age to join depends on the country you live in. The “Ages by country” list under these terms shows it.
 - We ask for your full date of birth. It must be true. Nobody else on ghemotoc sees it.
 - In the UK, Australia and Brazil, Didit also checks your age when you join. We only get the result.
-- You can’t join from the UK, Australia or Brazil yet.
 - If your date of birth turns out to be false, we close the account.
 - If you’re under your country’s age for consent (16 in Romania), a parent or guardian also has to say yes.
 
@@ -55,15 +54,13 @@ Your date of birth. When you join, we ask for your full date of birth. We use it
 
 Your date of birth must be true. Giving a false date of birth breaks these terms. If we have good reason to think a date of birth is false, for example because of a report, something you posted or something you told us, we may ask you to confirm your age with Didit or with a person on our team. While we check, your account is read-only. If the date of birth was false, or you don’t confirm your age within 14 days, we close the account, and the closing rules in section 15 apply. If you’re a parent or guardian and you think your child joined with a false date of birth, write to us and we’ll act on it.
 
-Joining from the UK, Australia or Brazil. The law in these countries asks platforms to check age properly, and our age check there isn’t ready yet, so you can’t join from these countries for now.
-
 The age check in the UK, Australia and Brazil. The law in these countries asks platforms to check age properly, so if you join from one of them, Didit checks your age as part of sign-up. You choose how: a quick selfie that estimates your age, or an ID document. Didit tells us only the result (for example “18 or over”), how the check was done and when. We never get the photo or the document. Until a check passes, your account is read-only. If the estimate doesn’t match the date of birth you gave, we never close the account on the estimate alone: we open a support ticket and ask you for proof of age (the whole document, not a covered or cropped copy), and a person on our team checks it (Privacy notice, “Proof of age”). If no check passes within 14 days and you haven’t sent proof of age, we delete the account. We may add the check in more countries when their law requires it, and we will tell members there first.
 
 If you’re below your country’s age for consent. Where you live sets the age below which a parent or guardian also has to say yes: 16 in Romania, 13 in the UK, 14 in Quebec, and 16 in any country our table doesn’t list. You give us their email address and we send them a link. Until they agree, your account stays read-only. If they say no or don’t answer within 14 days, we delete the account and its data, and we tell you. Your parent or guardian agrees to these terms together with you.
 
 Members who joined before 1.0. The next time you sign in, we ask you to confirm your email address if you haven’t, and to give your full date of birth. You can keep reading meanwhile, but you can’t post, comment or message until both are done.
 
-Signing in with Google, Apple, Microsoft or Discord. These services don’t tell us how old you are, so the date of birth and, where it applies, the age check still apply.
+Signing in with Google, Microsoft or Discord. These services don’t tell us how old you are, so the date of birth and, where it applies, the age check still apply.
 
 Teachers. Adults can ask for a Teacher badge by confirming a school email address or sending proof that they teach. Our staff check it and then delete the proof. The badge lets you create class spaces. It is not a background check.
 
@@ -138,7 +135,7 @@ Ratings. Rate every story Everyone, Young Adult or Adult, by its strongest part.
 
 Writing with AI. When you publish, choose “No AI”, “AI for brainstorming or outlining” or “Partly AI-written”. If several readers report a story as AI-written without saying so and our moderators confirm it, the story gets an “AI-written, not disclosed” label and you get a warning. We never use AI-detector scores to decide, because they are often wrong.
 
-Pictures. Any picture is fine, as long as it never shows a real person and is never nude or sexual, Adult stories included. Every picture is checked when it’s uploaded. A sexual picture of anyone under 18 is removed at once, the account is closed for good and we report it where the law requires.
+Pictures. Any picture is fine, as long as it never shows a real person and is never nude or sexual, Adult stories included. We may check pictures when they’re uploaded, and a person looks at every picture that’s reported. A sexual picture of anyone under 18 is removed at once, the account is closed for good and we report it where the law requires.
 
 ## 6. Things nobody may do on ghemotoc
 
@@ -183,7 +180,7 @@ Each confirmed copyright breach is a strike. A strike lasts 12 months. An accoun
 
 - A person reads every report. The most serious come first.
 - Any breach can close an account straight away. Breaking the law or the safety rules always does.
-- For the Community guidelines we usually warn first: three strikes, then the account closes.
+- For the Community guidelines we usually warn first, and after three strikes the account closes.
 - We never edit your words, and you always hear why.
 
 **Full text**
@@ -276,7 +273,7 @@ We don’t take payments today. Until we do, every member gets every Premium fea
 
 ## 13. Other services and links
 
-Some things on ghemotoc come from other services, such as music and video you choose to play, or signing in with Google, Apple or Microsoft. Their own terms and age rules apply when you use them, and we aren’t responsible for what they do.
+Some things on ghemotoc come from other services, such as music and video you choose to play, or signing in with Google, Microsoft or Discord. Their own terms and age rules apply when you use them, and we aren’t responsible for what they do.
 
 Links in stories and posts lead to sites we don’t control.
 
@@ -284,7 +281,7 @@ Links in stories and posts lead to sites we don’t control.
 
 **In short**
 
-- Important changes: at least 30 days’ notice, and you accept before you post again.
+- We give at least 30 days’ notice of an important change, and you accept it before you post again.
 - A change never applies to the past.
 
 **Full text**
@@ -356,6 +353,7 @@ If a court finds part of these terms invalid, the rest still applies. If we don�
 ## Drafting notes for the lawyer
 
 - Version 1.0 (10 December 2026) rewrites the whole text. Robert asked on 9 December 2026 for best-in-class terms built on 22 platforms' terms (20 were read; Reddit and one Instagram page could not be opened). It is an important change (section 14): build it with --material, 30 days' notice and acceptance before posting again.
+- Version 1.6 (18 December 2026): the "can't join from the UK, Australia or Brazil yet" short line and the "Joining from the UK, Australia or Brazil" paragraph are deleted, because the Didit age check went live on 12 Dec 2026 (migration 20270205101109) and sign-up there is open; they should have gone with version 1.3, as the Section 2 note below says. Apple is taken out of the sign-in lists because Apple sign-in isn't live (social_login_apple off; it needs an Apple developer account); it comes back in the version that switches it on. Picture uploads go live with no picture check (Robert, 18 Dec 2026, 21:34 UTC; PR 940): section 3 now says we may check pictures when they're uploaded and a person looks at every reported picture, which holds whether the picture_check flag is on or off. Plain-language pass (18 Dec 2026, skill plain-cause-and-effect): short versions only, colons and semicolons turned into plain sentences, duplicate lines merged; the full text and its meaning are unchanged. Not an important change.
 - Version 1.5 (18 December 2026), section 16 "Historical documents in the library": Robert asked on 18 Dec 2026 (07:07 UTC) for a waiver of our accountability for what results from reading extremist classics, which load 18+ behind the B25 gate with a context note and country hiding (decision 07:01 to 07:03 UTC). The clause goes as far as the law allows. Limits for the lawyer: a reader's acceptance can't remove criminal or regulatory liability for distributing banned material (Romania OUG 31/2002 art. 4 and 5, with the art. 6 exception for art, science, research, education and historical debate; Germany StGB § 86, § 86a and § 130; Austria Verbotsgesetz § 3d and § 3g); exclusion clauses in consumer terms are judged under Directive 93/13/EEC (annex point 1(a) and (b)), Swedish Avtalslagen 36 § and Lag (1994:1512) om avtalsvillkor i konsumentförhållanden, and Romanian Law 193/2000; DSA art. 6 hosting protection doesn't cover content we choose to publish ourselves, so the classics are our own editorial publication. The clause is a statement of position and of the reader's own responsibility, not a guarantee against claims. Proposed as not an important change (section 14): it adds no duty for members and limits no right they had. Lawyer question: Platform rules table.
 - Version 1.4 (15 December 2026): section 4 "AI and scraping" says which parts are open to AI tools (Robert, 15 Dec 2026, 06:50 UTC: "the content of their stories will not be given to AI, but the front pages yes - we should make that clear"; "adult profiles should be open"). Story text (chapters) stays closed to every known AI crawler and is never used for training; story front pages and adult profiles are open to search engines and AI tools; public-domain classics are open to every crawler (GEO-1, PR 888). The reservation against text and data mining (DSM Directive art. 4(3)) now names members' writing, not the classics. Not an important change: nothing members rely on for their story text changes. Lawyer question: Copyright table.
 - Section 2 (Who can join): full date of birth for everyone, self-declared, account closed if false (Robert, 9 Dec 2026). It replaces year of birth plus month (Q16) and changes CLAUDE.md rule 5 in the same release. Under-18s join on date of birth alone outside the UK, Australia and Brazil, with the parent or guardian step below the country's consent age (Robert, 10 Dec 2026, 10:20 UTC). The UK, Australia and Brazil stay closed until Didit is live (same decision): the "Joining from the UK, Australia or Brazil" lines are visible now and are deleted in the version that switches the age check on, when the age_check group in after-the-invited-test.json is removed. No public text names a fixed joining age; it points to "Ages by country" (Robert, 10 Dec 2026, 10:41 UTC).

@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.4, 15 December 2026. A lawyer reviews it before launch.**
+**Version 1.5, 18 December 2026. A lawyer reviews it before launch.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -62,7 +62,7 @@ What we get from others:
 
 - Didit: the result of your age check (“13 or over”, “18 or over” or failed), how it was done (selfie estimate, ID document or a check by a person) and the date. Never the photo, the document or an estimated age.
 - Your parent or guardian, if you’re under your country’s age for consent: their email address and their answer, with the date and the version of this notice they saw.
-- Google, Apple, Microsoft or Discord, if you sign in with them: your email address and, only if you allow it, your name (from Discord, your username). They don’t tell us your age.
+- Google, Microsoft or Discord, if you sign in with them: your email address and, only if you allow it, your name (from Discord, your username). They don’t tell us your age.
 - Your connection: when you sign up, we read your country from your internet connection to suggest it, and keep only the country code. For security we keep your IP address only in a scrambled form, for 30 days. If a new account signs up from the same scrambled address as an account banned in the last 30 days, a moderator looks at it; nobody is blocked because of it, since schools and families share connections.
 - How the app works for you: each time the app asks our servers for something, we note what kind of request it was, whether it worked, its error code, how long it took, the page you were on and the app version, with your account’s ID if you’re signed in. Never what you sent or what you saw. Only the owner and administrators can look, each look at one person’s requests is logged, and we delete it all after 30 days.
 - Other people: reports about you or your content, and, in a class space, what your teacher adds.
@@ -82,8 +82,7 @@ Age check in the UK, Australia and Brazil. If you join from one of these countri
 **In short**
 
 - To run your account and show your work to readers.
-- To keep people safe: moderation and picture checks.
-- To keep people safe: age checks, parental consent and moderation.
+- To keep people safe, through age checks, parental consent and moderation, which can include checking pictures.
 - We use your data to give you the service you signed up for, because the law requires it, or to keep ghemotoc safe. A few optional extras need your consent. Each use and its reason is listed below.
 
 **Full text**
@@ -104,7 +103,7 @@ Parent or guardian consent below your country’s age for consent. Asking for it
 
 Suggesting writers to other readers. Showing your username or pen name, avatar and published stories in lists such as New and rising writers and Writers to follow, only while “Suggest me and my stories to other people” is on in Settings › Privacy. It starts on for adults and off for anyone under 18. If you’re under your country’s age for consent, your parent or guardian must also say yes, separately from the account’s consent, and can take it back at any time. Legal basis: your consent and, below your country’s age for consent, your parent’s or guardian’s.
 
-Keeping people safe. Reading reports, checking every picture on upload, moderating, warnings and suspensions, statements of reasons and appeals. Legal basis: our legal duties under EU platform law, and our legitimate interest in keeping ghemotoc safe, especially for young people.
+Keeping people safe. Reading reports, checking pictures when they’re uploaded while that check is on, moderating, warnings and suspensions, statements of reasons and appeals. Legal basis: our legal duties under EU platform law, and our legitimate interest in keeping ghemotoc safe, especially for young people.
 
 Protecting someone in danger. If someone’s life or safety is at risk, we may share what’s needed with the police or emergency services. Legal basis: our legal duty to report threats to life or safety, and protecting someone’s vital interests.
 
@@ -163,7 +162,7 @@ What we never do. We don’t sell your data. We don’t use it to choose ads, fo
 
 - Didit, for the age check.
 - Arachnid Shield, which checks every picture when it’s uploaded.
-- The companies that host ghemotoc, send our emails and check pictures, each under a contract with us. Most are in the EU.
+- The companies that host ghemotoc and send our emails, each under a contract with us. Most are in the EU.
 - We don’t use your data to choose ads.
 
 **Full text**
@@ -184,7 +183,7 @@ Companies that work for us. These companies handle data only on our instructions
 
 - Cloudflare Workers AI (smart search). When you search, Cloudflare turns your search words, and the public titles, blurbs and tags of stories, into numbers so we can find stories that mean the same thing even when the words differ or are misspelt. It processes them only for us, keeps nothing and never trains on them. We never send chapter text, private messages or anything about you. Cloudflare is covered by the EU–US Data Privacy Framework.
 
-Services you choose to use. When you sign in with Google, Apple, Microsoft or Discord, that company gets data under its own privacy rules. Nothing loads from them until you press their button.
+Services you choose to use. When you sign in with Google, Microsoft or Discord, that company gets data under its own privacy rules. Nothing loads from them until you press their button.
 
 Music and video players. When you press play on music or a video from Spotify, Apple Music, YouTube, Vimeo or Loom, that company gets data under its own privacy rules. Nothing loads from these services until you press play.
 
@@ -196,7 +195,9 @@ Authorities. We share data with the police, prosecutors, courts, Post- och teles
 
 Advisers. Our lawyers and accountants, when they need it to advise us, under a duty of confidentiality.
 
-Data outside the EU. Most of your data stays in the EU. Arachnid Shield checks pictures in Canada, which the European Commission has decided protects data properly. Cloudflare is covered by the EU–US Data Privacy Framework. We only send data outside the EU where the European Commission has decided the country protects data properly, or under the Commission’s standard contract clauses. You can ask us for a copy of these safeguards at [privacy email].
+Data outside the EU. Most of your data stays in the EU. Cloudflare is covered by the EU–US Data Privacy Framework. We only send data outside the EU where the European Commission has decided the country protects data properly, or under the Commission’s standard contract clauses. You can ask us for a copy of these safeguards at [privacy email].
+
+Pictures in Canada. Arachnid Shield checks pictures in Canada, which the European Commission has decided protects data properly.
 
 Age checks outside the EU. Didit runs the age check in the EU (Ireland). A few of Didit’s own suppliers, for example for email and error reports, are in the United States. Where they handle personal data, Didit uses the EU–US Data Privacy Framework or the Commission’s standard contract clauses.
 
@@ -283,7 +284,7 @@ Records the law makes us keep
 
 **In short**
 
-- See your data and download it from Settings: a full copy you can open in other apps, plus your stories as Word files.
+- See your data and download it from Settings, as a full copy you can open in other apps plus your stories as Word files.
 - Correct it, delete it or object to how we use it.
 - Complain to IMY, the Swedish data protection authority, or the one where you live.
 
@@ -298,7 +299,7 @@ You have these rights over your data. Using them is free.
 - Limit how we use it, for example while we check a complaint you’ve made.
 - Object to how we use it, where we rely on our legitimate interest. We’ll stop, unless we have strong reasons the law accepts.
 - Withdraw your consent at any time. See “Why we use it”.
-- Ask for a person to look again at a decision made with an automatic tool, such as the picture check.
+- Ask for a person to look again at any decision made with an automatic tool.
 
 How to ask. Use Settings, Contact us or [privacy email]. We answer within one month. If a request is complicated, we may need up to two more months, and we’ll tell you within the first month. If you don’t ask from inside your signed-in account, we first check that you are who you say you are, by a link to your account’s email address or by asking you to sign in. We never send your data to any other address.
 
@@ -350,6 +351,7 @@ Every new script or stored item is checked before it goes live, so this list sta
 
 - Version 1.0 (10 December 2026): full date of birth instead of year of birth (Robert, 9 Dec 2026), with the reason given for minimisation (GDPR art. 5(1)(c)); Didit only in the UK, Australia and Brazil, its lines hidden until it is live and those countries stay closed until then (Robert, 10 Dec 2026); parent or guardian consent and the under-18 protections shown, because under-18s join from this release (Robert, 10 Dec 2026), with the consent age taken from the member's country (GDPR art. 8) instead of a fixed 16; existing members asked at their next sign-in; Cloudflare Workers AI named as processor for smart search, which stays off until this version is live. Proof of age (Robert, 11 Dec 2026): when an age check doesn't match the date of birth, the member sends proof of age through a support ticket; staff check it and the file is deleted at the decision, 30 days at most (GDPR art. 5(1)(c) and (e)); the old "never any ID document" promise is replaced. Certificates (Robert, 11 Dec 2026): pupils get certificates with their pen name or username only; a teacher may export class certificates with real names. Read here (DESIGN's reading, not Robert's words) as names typed by the teacher at export and never stored, which removes the 17 Oct 2026 exception that stored a pupil's real name for 30 days; if the names are ever stored or generated on our servers, this notice must say so (lawyer question). The whole, unredacted document is asked for (Robert, 11 Dec 2026) so staff can spot a fake; minimisation rests on looking only at the date of birth and authenticity, copying nothing else and deleting the file at the decision (lawyer question on national ID numbers). Update the record of processing, the retention schedule and the DPIA in the same release. Lawyer questions: docs/for-the-lawyer.md, "Terms and Community guidelines 1.0".
 - Version 1.4 (15 December 2026): section 4 says search engines and AI tools can read story front pages and the profiles of members 18 and over (Robert, 15 Dec 2026, 06:50 UTC: "adult profiles should be open"), on legitimate interest (GDPR art. 6(1)(f)); under-18 profiles, chapters, messages and reading lists stay closed. Lawyer question: whether opening adult profiles to AI tools needs a balancing test on file and an objection route (art. 21) beyond the profile's own visibility setting.
+- Version 1.5 (18 December 2026): Plain-language pass (18 Dec 2026, skill plain-cause-and-effect): short versions only, colons and semicolons turned into plain sentences, duplicate lines merged; the full text and its meaning are unchanged. Apple is taken out of the sign-in lists because Apple sign-in isn't live (social_login_apple off); it comes back when it is switched on. Picture uploads go live with no picture check (Robert, 18 Dec 2026, 21:34 UTC: "no check at all. We only work with reports"; PR 940, picture_check flag off): the lines about checking every picture are reworded so they hold with the check on or off, and the Arachnid Shield processor lines, the held-back picture line and the Canada transfer are hidden in the picture_check group until the flag goes on. Not an important change: we process less data, not more.
 - Version 1.3 (12 December 2026): the Didit age check goes live in the UK, Australia and Brazil (Robert, 12 Dec 2026, 11:58 UTC: no lawyer budget yet, so it goes live before the lawyer's answers, which stay on the list). The age_check lines are shown; Didit's region (AWS Ireland, eu-west-1, from Didit's DPA and data residency page) and its US sub-processors (Didit's sub-processor list, safeguards per section 8 of its DPA) are named; retention: we delete each Didit session through its API once the result arrives, with Didit's retention set to its 1-month minimum as a backstop (GDPR art. 5(1)(e)). Didit's DPA is Annex 2 of its Business Terms, accepted in the Didit console before didit_live goes on (art. 28).
 - Version 1.2 (12 December 2026, approved by Robert at 07:30 UTC): "Remind me next term" and reader quotes on consent (GDPR art. 6(1)(a)), quotes asked only of members at or over their country's consent age (art. 8); sign-in lines shown, now that Google sign-in and passkeys are live, with Discord added (Facebook dropped by Robert, 12 Dec 2026); passkeys and sign-in links and codes named. The music and video sentence moves to its own paragraph so it stays hidden while players are off. The teacher reminder and reader quote lines stay hidden (groups remind_next_term and reader_quotes) until those features are built; social_login_discord goes on with this version. Lawyer questions: docs/for-the-lawyer.md, "Privacy 1.2".
 

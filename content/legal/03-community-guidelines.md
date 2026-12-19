@@ -1,6 +1,6 @@
 # Community guidelines
 
-**Version 1.2, 18 December 2026. A lawyer reviews it before launch.**
+**Version 1.3, 18 December 2026. A lawyer reviews it before launch.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -23,7 +23,7 @@ They apply everywhere: stories, chapters, comments, forums, spaces, profiles, us
 **In short**
 
 - Stories may explore violence, cruelty, grief, abuse and crime.
-- What a story can’t do: sexualise children, teach real harm, or target real people.
+- A story can’t sexualise children, teach real harm or target real people.
 
 **Full text**
 
@@ -94,7 +94,7 @@ Scams and illegal goods. Don’t try to get money, passwords or personal details
 
 - Don’t copy other people’s writing.
 - Fan fiction, parody and real-person fiction have their own rules.
-- Rate by the strongest part; a rating never makes banned content allowed.
+- Rate by the strongest part. A rating never makes banned content allowed.
 
 **Full text**
 
@@ -140,7 +140,7 @@ Report, don’t take matters into your own hands: don’t name, shame or pile on
 
 - Breaking the rules can close an account straight away, without a warning.
 - Breaking the law or the safety rules always does.
-- For everything else we usually warn first: three strikes, then the account closes.
+- For everything else we usually warn first, and after three strikes the account closes.
 - We always tell you why, and you can appeal.
 
 **Full text**
@@ -163,6 +163,7 @@ We always tell you what we did, why, and whether an automatic tool was involved.
 - Version 1.0 (10 December 2026) keeps every rule in version 0.3 and adds a values opening, a test for dark themes in fiction, what each rating allows, real-person fiction, AI-made content, platform manipulation, reporter anonymity and a step-by-step enforcement ladder. Ratings use the names Everyone, Young Adult and Adult (Robert, 3 Dec 2026); the age rules behind them don't change. The ratings are a list, not a table, because the Legal centre shows no tables.
 - No public text names a fixed joining age (Robert, 10 Dec 2026, 10:41 UTC): "Everyone" is for anyone old enough to join.
 - Section 6: reporter anonymity and anonymous child-safety reports (DSA art. 16); unfounded reports (DSA art. 23(2), good practice).
+- Version 1.3 (18 December 2026): Plain-language pass (18 Dec 2026, skill plain-cause-and-effect): short versions only, colons and semicolons turned into plain sentences, duplicate lines merged; the full text and its meaning are unchanged. Not an important change.
 - Section 1 (version 1.2, Robert, 18 Dec 2026): no extremism for its own sake and no encouragement of hate or hate crime, from any side; political ideas of every kind are welcome when discussed, criticised or shown in a story without encouraging hate. Legal anchors for the lawyer to confirm: Romanian Criminal Code art. 369 (incitement to hatred or discrimination); OUG 31/2002 (fascist, racist, xenophobic and legionary organisations and symbols, Holocaust denial); OUG 137/2000 (discrimination); Council Framework Decision 2008/913/JHA (racism and xenophobia by criminal law); Regulation (EU) 2021/784 (terrorist content online); DSA art. 14(1) and (4) (restrictions set out in the terms and applied objectively and proportionately, with due regard to freedom of expression under Charter art. 11). The lawyer checks that the line between depicting and promoting is clear enough for moderators and that it treats every political side alike.
 - Section 7 (version 1.1, Robert, 12 Dec 2026): any breach may close an account at once; breaking the law or the safety and compliance rules always does; other guideline breaches get three strikes (warning; warning and 7-day limit; warning and 30-day suspension), each kept 12 months, then closure. The lawyer checks this against DSA art. 14(4) proportionality and art. 23.
 
