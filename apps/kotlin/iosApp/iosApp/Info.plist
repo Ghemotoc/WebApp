@@ -3,6 +3,9 @@
 <!--
   The iPhone app's Info.plist (APPS-1; App Store keys APPS-IOS-5, APPS Apple).
   CFBundleDisplayName: the name under the app icon, from Brand.xcconfig (APPS-2g, brand.ts).
+  GhemotocDatabaseHost, GhemotocDatabasePublicKey: the database host and its public key from
+  Config.xcconfig (APPS-IOS-8), read by iOSApp.swift at launch. The public key is the same one the
+  website ships to every browser; the secret key never goes here (CLAUDE.md rule 2).
   ITSAppUsesNonExemptEncryption: the app only uses Apple's own HTTPS (URLSession) and no encryption
   of its own, which is exempt, so App Store Connect asks no export compliance question per build.
   UILaunchScreen: the launch screen is the generated page colour (white by day, black at night,
@@ -19,6 +22,10 @@
 	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>GhemotocDatabaseHost</key>
+	<string>$(DATABASE_HOST)</string>
+	<key>GhemotocDatabasePublicKey</key>
+	<string>$(DATABASE_PUBLIC_KEY)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>UILaunchScreen</key>

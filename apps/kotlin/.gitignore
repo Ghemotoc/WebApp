@@ -12,3 +12,5 @@ DerivedData/
 # The Google Play upload key and its settings never go in the repository (APPS-ANDROID-5).
 *.jks
 *.keystore
+# The iPhone app's own database settings (APPS-IOS-8); the example file stays tracked.
+iosApp/Configuration/Database.xcconfig
