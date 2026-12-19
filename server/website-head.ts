@@ -51,6 +51,7 @@ import {
   type LinkCard,
 } from './link-preview.ts';
 import { countryOfConnection } from './signup-context.ts';
+import { brandSocialProfiles } from '../src/config/socialProfiles';
 import {
   fetchGuideHead,
   guideStructuredDataTag,
@@ -691,7 +692,8 @@ export function homeExtraTags(
   // Step 2: the organisation and the website (schema.org), in one block. GEO-1: both carry an
   // @id so AI search and search engines read them as one entity (the website is published by the
   // organisation), the home page's description says what the site is, and the website names the
-  // interface's two languages (CLAUDE.md: Romanian and English).
+  // interface's two languages (CLAUDE.md: Romanian and English). SEO-SAMEAS-1: the organisation
+  // names every official social profile as sameAs, from the one list in src/config/socialProfiles.ts.
   const home = `${page.origin}/`;
   const organisationId = `${home}#organization`;
   const description = page.description ?? '';
@@ -705,6 +707,7 @@ export function homeExtraTags(
         name: page.siteName,
         url: home,
         logo: `${page.origin}${LOGO_PICTURE}`,
+        sameAs: brandSocialProfiles.map((profile) => profile.url),
         ...describedAs,
       },
       {

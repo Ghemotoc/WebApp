@@ -49,7 +49,8 @@
       "storeBadge": {
         "appStore": "Descarcă din App Store",
         "googlePlay": "Descarcă de pe Google Play"
-      }
+      },
+      "socialLink": "{{productName}} pe {{network}} (se deschide într-o filă nouă)"
     },
     "search": "Caută",
     "searchLabel": "Caută povești, scriitori și în Împreună",
