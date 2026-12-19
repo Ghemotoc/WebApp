@@ -16,7 +16,8 @@ null for a living or unknown author (LIVING-1). An anthem adds "anthem_kind" (na
 regional, town or historic) and "flag_country" (ISO 3166); only an official national anthem
 shows its flag (ANTHEM-FLAGS-1). A work may carry "cover_colour", one of the twelve new-look
 cover colours ("ink" for scripture), which replaces the colour its ID gives its Label cover
-(CLASSIC-COLOUR-1). A line {"author_fix": {name, died_year, rename_to, merge_into}}
+(CLASSIC-COLOUR-1). A line {"author_details": {name, ...}} fills an
+author page, and a line {"author_fix": {name, died_year, rename_to, merge_into}}
 is not a work: it corrects an author (pg_temp.fix_classic_author). A work with
 "details_only": true carries no chapters: the loader saves its details (its source, kind and year,
 and a classic_works row when it has none) and leaves its text alone. A chapter's kind is
@@ -215,6 +216,15 @@ def main(arguments):
             payload = json.dumps(work["author_fix"], ensure_ascii=False)
             calls.append((work["author_fix"].get("name", "author fix"),
                           f"select pg_temp.fix_classic_author({dollar_quote(payload)}::jsonb);\n"))
+            continue
+        # An author's page fields ({"author_details": {"name": ..., "bio_views": ...}}) go through the
+        # platform's own helper, which never overwrites a field staff changed (AUTHOR-1a).
+        if "author_details" in work:
+            details = dict(work["author_details"])
+            name = details.pop("name")
+            payload = json.dumps(details, ensure_ascii=False)
+            calls.append((name, f"select public.fill_classic_author_details({dollar_quote(name)}, "
+                                f"{dollar_quote(payload)}::jsonb);\n"))
             continue
         for piece in pieces(work):
             payload = json.dumps(piece, ensure_ascii=False)

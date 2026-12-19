@@ -417,6 +417,8 @@ begin
     if found then
       update public.stories set classic_author_id = target.id where stories.classic_author_id = author.id;
       get diagnostics moved = row_count;
+      -- The merged author's address keeps working: it redirects to the author that stays (AUTHOR-1a).
+      perform public.classic_author_merged(author.id, target.id);
       delete from public.classic_authors where classic_authors.id = author.id;
       done := done || format('merged into %s (%s stories moved)', new_name, moved);
       insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
