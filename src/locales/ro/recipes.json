@@ -36,6 +36,16 @@
     "done": "{{time}} gata",
     "finished": "Pasul {{number}}: {{time}} gata."
   },
+  "cook": {
+    "open": "Deschide modul de gătit",
+    "exit": "Ieși din modul de gătit",
+    "stepOf": "Pasul {{number}} din {{count}}",
+    "previous": "Înapoi",
+    "next": "Pasul următor",
+    "keys": "Săgețile te mută între pași.",
+    "screenOn": "Ecranul rămâne aprins.",
+    "otherTimer": "Pasul {{number}}: {{timer}}"
+  },
   "tips": "Sfaturi",
   "storyBehind": "Povestea din spate",
   "contains": "Conține:",

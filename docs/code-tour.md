@@ -2730,6 +2730,14 @@ The liquid glass Library board draws "Your lists": lists of stories a reader mak
 - Amounts: `ingredientAmountText()` scales with `scaleQuantity()`, turns 1000 g or more into kg and 1000 ml into l, writes list units in the reader's language and keeps a typed unit as written; "to taste" never changes. Ticks live only in this browser (`localStorage`, key `recipe-ticks:<chapter id>`); nothing is sent. A timer counts down from a clock time, plays one short tone at the end, says "N min done" and never moves on by itself.
 - Tests: `src/features/reading/recipe/recipeReading.test.ts`, `recipe/RecipeChapter.test.tsx`.
 
+## The cook view (COOK-4a; board K03-CookView)
+
+- What a reader sees: "Open cook view" beside a Recipe chapter's Steps heading opens one step at a time over the whole page: Exit cook view, the chapter's title and "Arrow keys move between steps." (plus "The screen stays on." when the browser keeps it on), then "Step 5 of 7", progress dots, the step in big type, the step's timer as the big main button, and large Previous and Next step buttons. ← and → move, Space starts or pauses the step's timer, Escape leaves. No ads or comments show: it is a native modal `<dialog>` over everything.
+- Where it lives: `src/features/reading/recipe/CookView.tsx` (inside the recipe's lazy chunk), `cookViewMemory.ts` (step and open state on this device for 12 hours, `recipeStepId()`), `useScreenWakeLock.ts` (Screen Wake Lock API, asked again when the tab shows); `RecipeStepTimer.tsx` takes a `place` (`step`, `cookCurrent`, `cookOther`).
+- Timers: every step's timer stays mounted while the chapter is open, so a timer started on one step keeps running on the next ("Step 1: Pause, 3:12 left") and after Exit cook view; none moves on by itself.
+- Coming back: Exit cook view and Escape scroll the chapter to the same step (`recipe-step-N`); a view left open less than 12 hours ago opens again on load on the same step. Board K03's "For this step" line is left out: steps don't name their ingredients yet.
+- Tests: `src/features/reading/recipe/CookView.test.tsx` (with `cookViewMemory`).
+
 ## The how-to editor (COOK-3a; board K02-HowToChapter)
 
 - What a writer sees: in a Non-fiction story with `recipe_templates` on, Layout offers How-to beside Recipe. A How-to chapter's paper holds boxes in place of the text, in the order readers meet them: Difficulty and time (Easy, Some practice or Hard; hours and minutes; Makes), Materials (amount, a typed unit, material, note), Tools, Safety notes (always before the steps), Steps (each with an optional check line) and The story behind it. "This guide" in the right column holds the switch "Sharp or power tools, heat or chemicals", which makes Safety notes required. Problems show only after a refused publish.

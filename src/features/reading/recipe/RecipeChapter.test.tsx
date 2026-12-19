@@ -38,6 +38,7 @@ function renderRecipe(layoutFields: unknown = soup) {
     <AppProviders i18n={createI18n('en')}>
       <RecipeChapter
         chapterId="chapter-1"
+        chapterTitle="Beef soup"
         layoutFields={layoutFields}
         writerName="@lia.writes"
         fallback={<p>The chapter text</p>}

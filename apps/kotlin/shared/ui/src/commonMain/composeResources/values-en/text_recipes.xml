@@ -37,6 +37,16 @@
     <string name="recipes__timer__done">%1$s done</string>
     <!-- %1 = number, %2 = time -->
     <string name="recipes__timer__finished">Step %1$s: %2$s done.</string>
+    <string name="recipes__cook__open">Open cook view</string>
+    <string name="recipes__cook__exit">Exit cook view</string>
+    <!-- %1 = number, %2 = count -->
+    <string name="recipes__cook__stepOf">Step %1$s of %2$s</string>
+    <string name="recipes__cook__previous">Previous</string>
+    <string name="recipes__cook__next">Next step</string>
+    <string name="recipes__cook__keys">Arrow keys move between steps.</string>
+    <string name="recipes__cook__screenOn">The screen stays on.</string>
+    <!-- %1 = number, %2 = timer -->
+    <string name="recipes__cook__otherTimer">Step %1$s: %2$s</string>
     <string name="recipes__tips">Tips</string>
     <string name="recipes__storyBehind">The story behind it</string>
     <string name="recipes__contains">Contains:</string>

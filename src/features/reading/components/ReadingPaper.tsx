@@ -48,10 +48,8 @@ const SharedPassageNotice = lazy(async () => {
 // A Recipe or How-to chapter draws from its fields (COOK-2b, board K01; COOK-3b, board K02):
 // lazy chunks with their own texts, so the reader's first download stays the same for every
 // other chapter.
-const FIELD_VIEWS = {
-  recipe: lazy(() => import('../recipe/RecipeChapter')),
-  how_to: lazy(() => import('../recipe/HowToChapter')),
-};
+const RecipeChapter = lazy(() => import('../recipe/RecipeChapter'));
+const HowToChapter = lazy(() => import('../recipe/HowToChapter'));
 
 /** The reading ruler, loaded only for a reader who turned it on (IDEAS-1 part a). */
 const ReadingRuler = lazy(async () => {
@@ -171,15 +169,19 @@ function RecipeOrText({ chapter, children }: { chapter: ReaderChapter; children:
   if ((layout !== 'recipe' && layout !== 'how_to') || chapter.layoutFields == null) {
     return <>{children}</>;
   }
-  const FieldView = FIELD_VIEWS[layout];
+  const shared = {
+    chapterId: chapter.id,
+    layoutFields: chapter.layoutFields,
+    writerName: chapter.story.writer.displayName,
+    fallback: children,
+  };
   return (
     <Suspense fallback={children}>
-      <FieldView
-        chapterId={chapter.id}
-        layoutFields={chapter.layoutFields}
-        writerName={chapter.story.writer.displayName}
-        fallback={children}
-      />
+      {layout === 'recipe' ? (
+        <RecipeChapter {...shared} chapterTitle={chapter.title} />
+      ) : (
+        <HowToChapter {...shared} />
+      )}
     </Suspense>
   );
 }
