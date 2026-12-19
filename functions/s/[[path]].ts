@@ -16,6 +16,7 @@
 import { fetchBookContents } from '../../server/book-contents-html';
 import { fetchChapterBody } from '../../server/chapter-text-html';
 import { fetchLinkPreview, handleSharedLink } from '../../server/link-preview';
+import { fetchStoryMoreLinks } from '../../server/story-more-links';
 import { withSecurityHeaders } from '../../server/security-headers';
 
 /** What Cloudflare passes to a Pages Function; only these parts are used. */
@@ -48,6 +49,8 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
     findChapterBody: (address) => fetchChapterBody(settings, address),
     // A book page's title and contents, with links to a classic's chapters (SEO-FIX-3).
     findBookContents: (storySlug) => fetchBookContents(settings, storySlug),
+    // The lists the story belongs to, as links (SEO-PASS-1).
+    findMoreLinks: (storySlug, language) => fetchStoryMoreLinks(settings, storySlug, language),
   });
   // The security headers (QA-1c): Cloudflare's _headers file doesn't reach a function's answer.
   return withSecurityHeaders(answer, context.env.VITE_SUPABASE_URL ?? '');

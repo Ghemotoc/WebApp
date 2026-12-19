@@ -101,6 +101,30 @@ function englishArticle(nextWord: string): string {
 }
 
 /**
+ * Tidies the English genre and type words, so the sentence never says "a lyric poetry poem" or
+ * "a short stories story" (SEO-PASS-1, 18 Dec 2026: the classics' most common genres read that
+ * way in every story page's description). Each doubled pair becomes one natural noun; the article
+ * before it stays right because the first word doesn't change. Two chained replacements keep
+ * this small, because it ships with the chapter reader (scripts/check-bundle-size.ts). Text in
+ * any other language never holds these English pairs, so it passes unchanged.
+ *
+ * @param sentence - the filled sentence
+ * @returns the sentence with each doubled form said once
+ */
+export function tidyGenreTypeWords(sentence: string): string {
+  return (
+    sentence
+      // "lyric poetry poem" → "lyric poem"; "short stories story" → "short story".
+      .replace(/ (?:poetry|stories) (poem|story)\b/g, ' $1')
+      // A plural genre that is itself the form: "sonnets poem" → "sonnet", "elegies poem" → "elegy".
+      .replace(
+        /\b(haiku|fairy tale|screenplay|monologue|sonnet|ode|ballad|epigram|fable|novella|play|eleg)(?:s|ies)? (?:poem|story|play)\b/g,
+        (_pair, genre: string) => (genre === 'eleg' ? 'elegy' : genre),
+      )
+  );
+}
+
+/**
  * Splits a sentence template into pieces, so the title and the writer can be drawn on their own.
  *
  * @param template - the sentence with {{title}} and {{writer}} still in it
@@ -147,7 +171,8 @@ export function statementSentence(
     .replaceAll('{{article}}', article)
     .replaceAll('{{genre}}', genre ?? '')
     .replaceAll('{{site}}', siteName);
-  return piecesOf(filled, facts);
+  // Step 4: a genre that already names the form is said once ("a lyric poem", SEO-PASS-1).
+  return piecesOf(tidyGenreTypeWords(filled), facts);
 }
 
 /**

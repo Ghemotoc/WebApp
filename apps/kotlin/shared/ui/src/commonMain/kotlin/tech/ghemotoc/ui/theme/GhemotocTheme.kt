@@ -6,6 +6,7 @@
  * (GhemotocColors.kt, from src/styles/tokens.css), so Material components (buttons, the
  * navigation bar, sheets, fields) draw the new look without a colour typed by hand.
  * The mapping below is the one hand-written part: which website token plays which Material role.
+ * Type comes from GhemotocTypography.kt (APPS-2g), from the website's type-* styles.
  */
 package tech.ghemotoc.ui.theme
 
@@ -90,6 +91,10 @@ fun ghemotocColorScheme(colors: GhemotocColors, night: Boolean): ColorScheme {
 fun GhemotocTheme(night: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val colors = if (night) GhemotocNightColors else GhemotocLightColors
     CompositionLocalProvider(LocalGhemotocColors provides colors) {
-        MaterialTheme(colorScheme = ghemotocColorScheme(colors, night), content = content)
+        MaterialTheme(
+            colorScheme = ghemotocColorScheme(colors, night),
+            typography = ghemotocTypography(),
+            content = content,
+        )
     }
 }

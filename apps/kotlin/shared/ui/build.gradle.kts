@@ -2,7 +2,8 @@
  * :shared:ui, the Compose screens every app shows (APPS-1; owners: area builders).
  * Who calls it: the Android frame (:androidApp, MainActivity) and the iPhone frame
  * (iosApp, through the SharedUi framework that this module builds for Xcode).
- * What it calls next: :shared:core for rules such as the width-based layout.
+ * What it calls next: :shared:core for rules such as the width-based layout, and :shared:data
+ * for the repositories, screen states and view models (APPS-3).
  */
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -30,6 +31,8 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(project(":shared:core"))
+            // api: the frames build GhemotocBackend at start-up through this module (APPS-3).
+            api(project(":shared:data"))
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.ui)

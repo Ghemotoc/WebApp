@@ -4,8 +4,8 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - "/ro/discover/poetry/sad" opens the popular list with the form and mood fixed, headed with both
- *   names in their one order ("Poezie · Trist"), and passes axe;
+ * - "/ro/discover/poetry/sad" opens the popular list with the form and mood fixed, headed with the
+ *   words people search with ("Poezii și versuri: Trist", SEO-PASS-1), and passes axe;
  * - parts in the wrong order, "/ro/discover/sad/romance", are no saved search ("no such list").
  * Test data: none; the heading shows whatever stories the seed holds.
  */
@@ -15,9 +15,9 @@ import { waitForAnimationsToFinish } from './support/animations';
 import { expect, test } from './support/test';
 
 test.describe('saved-search pages (SAVED-1)', () => {
-  test('a form and a mood make one page headed with both names', async ({ page }) => {
+  test('a form and a mood make one page headed with the search words', async ({ page }) => {
     await page.goto('/ro/discover/poetry/sad');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Poezie · Trist');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Poezii și versuri: Trist');
     // The page rises in; axe measures colours only once it has.
     await waitForAnimationsToFinish(page);
     const results = await new AxeBuilder({ page }).analyze();

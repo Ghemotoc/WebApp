@@ -70,10 +70,10 @@ select pg_temp.as_visitor();
 select is(pg_temp.card_of(public.browse_stories('new'), 'statia-meteo-seed01') -> 'writer' ->> 'display_name',
   'Ion Creangă', 'a classic''s card names its real author');
 select is(pg_temp.card_of(public.browse_stories('new'), 'statia-meteo-seed01') -> 'writer' -> 'classic_author',
-  jsonb_build_object('name', 'Ion Creangă', 'died_year', 1889, 'source_title', null,
+  jsonb_build_object('name', 'Ion Creangă', 'slug', 'ion-creanga', 'died_year', 1889, 'source_title', null,
     'source_url', null, 'translator_name', null, 'first_published_year', null,
-    'anthem_kind', null, 'anthem_flag', null, 'classics_count', 1),
-  'and says it is a classic, with the year of death (the source comes with S1-E11-16, the first publication year on 6 Nov 2026; no anthem flag, ANTHEM-FLAGS-1)');
+    'anthem_kind', null, 'anthem_flag', null, 'classics_count', 1, 'is_collection', false),
+  'and says it is a classic, with the year of death (the source comes with S1-E11-16, the first publication year on 6 Nov 2026; no anthem flag, ANTHEM-FLAGS-1; the author page''s slug and is_collection, AUTHOR-1a)');
 select is(pg_temp.card_of(public.browse_stories('new'), 'the-girl-who-fixed-radios-seed02') -> 'writer' -> 'classic_author',
   'null'::jsonb, 'a writer''s own story is no classic');
 select isnt(pg_temp.card_of(public.browse_stories('new'), 'the-girl-who-fixed-radios-seed02') -> 'writer' ->> 'display_name',

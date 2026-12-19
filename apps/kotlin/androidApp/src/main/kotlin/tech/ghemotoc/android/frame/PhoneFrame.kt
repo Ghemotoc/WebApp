@@ -20,7 +20,9 @@
 package tech.ghemotoc.android.frame
 
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material3.NavigationBar
@@ -32,6 +34,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -92,20 +95,28 @@ fun PhoneFrame(navController: NavHostController = rememberNavController()) {
 
 /**
  * The Material 3 bottom bar with one item per tab. Each item has a written label, which TalkBack
- * reads with its "selected" state; the bar pads itself above the system navigation bar.
+ * reads with its "selected" state.
+ *
+ * The bar keeps its items clear of the system navigation bar and of the camera cut-out: turned
+ * sideways, a phone's cut-out sits at the left or right edge, where Material's default insets
+ * (system bars only) would let the first or last item slide under it (Robert, 16 Dec 2026:
+ * nothing important under the cut-out in any orientation; skill review, 18 Dec 2026).
  *
  * @param openTab the tab shown as selected, or null on a screen outside the tabs.
  * @param onTabTapped called with the tab the member tapped.
  */
 @Composable
 private fun PhoneBottomBar(openTab: TopLevelDestination?, onTabTapped: (TopLevelDestination) -> Unit) {
-    NavigationBar {
+    NavigationBar(windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)) {
         TopLevelDestination.entries.forEach { destination ->
             NavigationBarItem(
                 selected = destination == openTab,
                 onClick = { onTabTapped(destination) },
                 icon = { TabIcon(destination) },
-                label = { Text(tabLabel(destination)) },
+                // One line, as Material 3 asks: with very large text a long name ("Bibliotecă")
+                // ends in "…" instead of pushing the bar taller. TalkBack still reads the whole
+                // name, because the item takes its accessible name from the full text.
+                label = { Text(tabLabel(destination), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             )
         }
     }

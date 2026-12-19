@@ -4854,6 +4854,29 @@ COMMENT ON FUNCTION "public"."admin_class_spaces"() IS 'Staff (Schools): every c
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_classic_author_details"("target_author_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.require_classics_staff();
+  return (
+    select to_jsonb(classic_authors) || jsonb_build_object('works_count', (
+      select count(*) from public.stories
+      where stories.classic_author_id = classic_authors.id and stories.deleted_at is null
+        and stories.edition_of_story_id is null))
+    from public.classic_authors where classic_authors.id = target_author_id);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_classic_author_details"("target_author_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_classic_author_details"("target_author_id" "uuid") IS 'Staff read one classic author''s page fields for the edit form; owner and admin only (AUTHOR-1a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_classic_chapter"("target_chapter_code" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -14636,6 +14659,34 @@ COMMENT ON FUNCTION "public"."admin_unpublish_guide"("content_kind" "text", "ent
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_update_classic_author"("target_author_id" "uuid", "changes" "jsonb", "reason_given" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  outcome jsonb;
+begin
+  -- Step 1: Classics staff only, with a reason (architecture 1.8.1: every staff change says why).
+  perform public.require_classics_staff();
+  if char_length(btrim(coalesce(reason_given, ''))) not between 1 and 500 then
+    raise exception 'Say why, in at most 500 characters.' using errcode = 'invalid_parameter_value', hint = 'reason_needed';
+  end if;
+  -- Step 2: the change and its audit row, in one transaction.
+  outcome := public.apply_classic_author_changes(target_author_id, changes, true);
+  perform public.log_staff_action('classics.author_updated', 'classic_authors', target_author_id::text,
+    null, btrim(reason_given), outcome -> 'before', outcome -> 'after');
+  return outcome;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_update_classic_author"("target_author_id" "uuid", "changes" "jsonb", "reason_given" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_update_classic_author"("target_author_id" "uuid", "changes" "jsonb", "reason_given" "text") IS 'Staff change a classic author''s page; owner and admin only; logged; the loader then leaves those fields alone (AUTHOR-1a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_update_support_ticket"("ticket_number" bigint, "changes" "jsonb") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -16551,6 +16602,79 @@ ALTER FUNCTION "public"."answer_writer_spotlight"("spotlight_id" "uuid", "agrees
 
 
 COMMENT ON FUNCTION "public"."answer_writer_spotlight"("spotlight_id" "uuid", "agrees" boolean) IS 'The picked writer agrees to be writer of the week or declines; changeable until the week ends (GAPS-12e).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."apply_classic_author_changes"("target_author_id" "uuid", "changes" "jsonb", "from_staff" boolean) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  before_row public.classic_authors;
+  after_row public.classic_authors;
+  fields text[];
+  wanted jsonb;
+begin
+  -- Step 1: the author, locked, and only fields that can be set.
+  select * into before_row from public.classic_authors
+  where classic_authors.id = target_author_id for update;
+  if not found then
+    raise exception 'No such author.' using errcode = 'no_data_found';
+  end if;
+  if jsonb_typeof(changes) is distinct from 'object' or exists (
+      select 1 from jsonb_object_keys(changes) as field
+      where field <> all (public.classic_author_editable_fields())) then
+    raise exception 'One of those fields can''t be changed here.' using errcode = 'invalid_parameter_value';
+  end if;
+  -- Step 2: the loader leaves alone every field staff changed.
+  fields := array(select field from jsonb_object_keys(changes) as field
+                  where from_staff or field <> all (before_row.staff_edited_fields) order by field);
+  wanted := (select coalesce(jsonb_object_agg(field, changes -> field), '{}'::jsonb)
+             from unnest(fields) as field);
+  -- Step 3: tidy the name like admin_add_classic_author() does; check the address and the pick.
+  if wanted ? 'name' then
+    wanted := jsonb_set(wanted, '{name}', to_jsonb(public.normalise_romanian_letters(
+      regexp_replace(btrim(coalesce(wanted ->> 'name', '')), '\s+', ' ', 'g'))));
+  end if;
+  if wanted ? 'slug' and public.classic_author_slug_taken(wanted ->> 'slug', target_author_id) then
+    raise exception 'Another author uses that address.' using errcode = 'check_violation', hint = 'slug_taken';
+  end if;
+  if wanted ->> 'best_story_id' is not null and not exists (
+      select 1 from public.stories
+      where stories.id = (wanted ->> 'best_story_id')::uuid and stories.classic_author_id = target_author_id
+        and stories.deleted_at is null) then
+    raise exception 'That work isn''t by this author.' using errcode = 'check_violation', hint = 'not_this_author';
+  end if;
+  -- Step 4: the new values over the old ones; the table's checks refuse anything out of shape.
+  after_row := jsonb_populate_record(before_row, wanted);
+  update public.classic_authors set
+    name = after_row.name, slug = after_row.slug, birth_year = after_row.birth_year,
+    pronoun = after_row.pronoun, is_collection = after_row.is_collection,
+    lede_views = coalesce(after_row.lede_views, '{}'::jsonb),
+    hook_views = coalesce(after_row.hook_views, '{}'::jsonb),
+    bio_views = coalesce(after_row.bio_views, '{}'::jsonb),
+    fun_fact_views = coalesce(after_row.fun_fact_views, '{}'::jsonb),
+    source_links = coalesce(after_row.source_links, '[]'::jsonb),
+    wikidata_id = after_row.wikidata_id, portrait_path = after_row.portrait_path,
+    portrait_credit = after_row.portrait_credit, portrait_licence = after_row.portrait_licence,
+    portrait_source_url = after_row.portrait_source_url, best_story_id = after_row.best_story_id,
+    staff_edited_fields = case when from_staff
+      then array(select distinct field from unnest(before_row.staff_edited_fields || fields) as field order by field)
+      else before_row.staff_edited_fields end
+  where classic_authors.id = target_author_id
+  returning * into after_row;
+  -- Step 5: what changed, for the audit log and the caller.
+  return jsonb_build_object('fields', to_jsonb(fields),
+    'before', (select coalesce(jsonb_object_agg(field, to_jsonb(before_row) -> field), '{}'::jsonb) from unnest(fields) as field),
+    'after', (select coalesce(jsonb_object_agg(field, to_jsonb(after_row) -> field), '{}'::jsonb) from unnest(fields) as field));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."apply_classic_author_changes"("target_author_id" "uuid", "changes" "jsonb", "from_staff" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."apply_classic_author_changes"("target_author_id" "uuid", "changes" "jsonb", "from_staff" boolean) IS 'Internal: sets fields of a classic author page; the loader skips fields staff changed (AUTHOR-1a).';
 
 
 
@@ -23124,6 +23248,281 @@ COMMENT ON FUNCTION "public"."class_winners_allowed"("grade" smallint) IS 'Inter
 
 
 
+CREATE OR REPLACE FUNCTION "public"."classic_author_editable_fields"() RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select array['name', 'slug', 'birth_year', 'pronoun', 'is_collection', 'lede_views', 'hook_views',
+    'bio_views', 'fun_fact_views', 'source_links', 'wikidata_id', 'portrait_path', 'portrait_credit',
+    'portrait_licence', 'portrait_source_url', 'best_story_id'];
+$$;
+
+
+ALTER FUNCTION "public"."classic_author_editable_fields"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_author_editable_fields"() IS 'Internal: the classic author fields Staff › Classics and the loader may set (AUTHOR-1a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_author_free_slug"("author_name" "text", "died" integer, "author_id" "uuid") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  base text := public.classic_author_slug_base(author_name);
+  candidate text := base;
+  attempt integer := 2;
+begin
+  -- Step 1: the plain name, then the name and the year of death (two people with one name).
+  if not public.classic_author_slug_taken(candidate, author_id) then
+    return candidate;
+  end if;
+  if died is not null then
+    candidate := base || '-' || replace(died::text, '-', 'bc');
+    if not public.classic_author_slug_taken(candidate, author_id) then
+      return candidate;
+    end if;
+  end if;
+  -- Step 2: a number on the end until one is free.
+  loop
+    candidate := base || '-' || attempt;
+    exit when not public.classic_author_slug_taken(candidate, author_id);
+    attempt := attempt + 1;
+  end loop;
+  return candidate;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."classic_author_free_slug"("author_name" "text", "died" integer, "author_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_author_free_slug"("author_name" "text", "died" integer, "author_id" "uuid") IS 'Internal: an unused address for an author page, from the name (AUTHOR-1a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_author_line"("views" "jsonb", "page_language" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(views ->> page_language, views ->> 'en');
+$$;
+
+
+ALTER FUNCTION "public"."classic_author_line"("views" "jsonb", "page_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_author_line"("views" "jsonb", "page_language" "text") IS 'Internal: an author page line in the page''s language, falling back to English (AUTHOR-1a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_author_merged"("merged_author_id" "uuid", "into_author_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  update public.classic_author_old_slugs set author_id = into_author_id
+  where classic_author_old_slugs.author_id = merged_author_id;
+  insert into public.classic_author_old_slugs (slug, author_id)
+  select classic_authors.slug, into_author_id from public.classic_authors
+  where classic_authors.id = merged_author_id
+  on conflict (slug) do update set author_id = excluded.author_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."classic_author_merged"("merged_author_id" "uuid", "into_author_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_author_merged"("merged_author_id" "uuid", "into_author_id" "uuid") IS 'Loader only: a merged author''s addresses redirect to the author it was merged into (AUTHOR-1a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_author_page"("author_slug" "text", "page_language" "text" DEFAULT 'en'::"text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  author public.classic_authors;
+  moved_to text;
+  shown_ids uuid[];
+  best_id uuid;
+begin
+  -- Step 1: the author by address, or the address it moved to.
+  select * into author from public.classic_authors where classic_authors.slug = lower(btrim(author_slug));
+  if not found then
+    select classic_authors.slug into moved_to
+    from public.classic_author_old_slugs as old_slugs
+    join public.classic_authors on classic_authors.id = old_slugs.author_id
+    where old_slugs.slug = lower(btrim(author_slug));
+    return case when moved_to is not null then jsonb_build_object('moved_to', moved_to) end;
+  end if;
+  -- Step 2: the works this reader may open, one edition each (listed_stories() applies every rule).
+  shown_ids := array(select listed.id
+                     from public.listed_stories('classic_author', author.id::text, null, null, null) as listed);
+  if cardinality(shown_ids) = 0 then
+    return null;
+  end if;
+  -- Step 3: "Start with": staff's pick when this reader may open it, else the most read work.
+  select shown.id into best_id
+  from public.stories as shown
+  where shown.id = any (shown_ids)
+  order by (author.best_story_id in (shown.id, shown.edition_of_story_id)) is true desc,
+           public.story_read_total(shown.id) desc, shown.title
+  limit 1;
+  -- Step 4: the page.
+  return jsonb_build_object(
+    'slug', author.slug,
+    'name', author.name,
+    'is_collection', author.is_collection,
+    'birth_year', case when not author.is_collection then author.birth_year end,
+    'died_year', case when not author.is_collection then author.died_year end,
+    'pronoun', author.pronoun,
+    'lede', public.classic_author_line(author.lede_views, page_language),
+    'hook', public.classic_author_line(author.hook_views, page_language),
+    'bio', case when not author.is_collection then public.classic_author_line(author.bio_views, page_language) end,
+    'fun_fact', case when not author.is_collection then public.classic_author_line(author.fun_fact_views, page_language) end,
+    'source_links', author.source_links,
+    'wikidata_id', author.wikidata_id,
+    'portrait', case
+      when author.portrait_path is not null and not author.is_collection and author.died_year is not null
+           and public.picture_is_visible('author-portraits', author.portrait_path)
+      then jsonb_build_object('path', author.portrait_path, 'credit', author.portrait_credit,
+             'licence', author.portrait_licence, 'source_url', author.portrait_source_url) end,
+    'works_count', cardinality(shown_ids),
+    'kinds', (
+      select coalesce(jsonb_agg(jsonb_build_object('kind', groups.kind_group, 'count', groups.total)
+                                order by array_position(
+                                  array['novel', 'short_story', 'fairy_tale', 'poem', 'play', 'essay', 'anthem'],
+                                  groups.kind_group)), '[]'::jsonb)
+      from (select public.classic_work_kind_group(coalesce(shown.edition_of_story_id, shown.id)) as kind_group,
+                   count(*) as total
+            from public.stories as shown where shown.id = any (shown_ids)
+            group by 1) as groups
+      where groups.kind_group is not null),
+    'languages', (
+      select coalesce(jsonb_agg(jsonb_build_object('code', languages.code, 'count', languages.total)
+                                order by languages.total desc, languages.code), '[]'::jsonb)
+      from (select works.original_language as code, count(*) as total
+            from public.stories as shown
+            join public.classic_works as works on works.story_id = coalesce(shown.edition_of_story_id, shown.id)
+            where shown.id = any (shown_ids)
+            group by works.original_language) as languages),
+    'in_english', (
+      select count(*) from public.stories as shown
+      where shown.id = any (shown_ids)
+        and exists (select 1 from public.stories as editions
+                    where coalesce(editions.edition_of_story_id, editions.id)
+                          = coalesce(shown.edition_of_story_id, shown.id)
+                      and editions.language_code = 'en' and editions.deleted_at is null
+                      and editions.first_published_at is not null)),
+    'best', public.story_card_json(best_id),
+    'updated_at', author.updated_at);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."classic_author_page"("author_slug" "text", "page_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_author_page"("author_slug" "text", "page_language" "text") IS 'An author page as this reader sees it; null when none of the works is open to them, {moved_to} for an old address (AUTHOR-1a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_author_slug_base"("author_name" "text") RETURNS "text"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  folded text := public.normalise_tag(author_name);
+begin
+  -- Step 1: letters a diacritic strip doesn't reach are spelled out (ł, ø, ß, æ, œ, þ, đ).
+  folded := replace(replace(replace(replace(translate(folded, 'łøđðı', 'loddi'), 'ß', 'ss'), 'æ', 'ae'), 'œ', 'oe'), 'þ', 'th');
+  -- Step 2: Cyrillic and Greek names in Latin letters ("Лев Толстой" -> "lev-tolstoi"), the
+  -- letters that take two or more first.
+  folded := replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(
+    folded, 'щ', 'shch'), 'ж', 'zh'), 'х', 'kh'), 'ц', 'ts'), 'ч', 'ch'), 'ш', 'sh'), 'ю', 'yu'), 'я', 'ya'),
+    'є', 'ye'), 'ї', 'yi'), 'θ', 'th'), 'ψ', 'ps');
+  folded := replace(replace(replace(folded, 'љ', 'lj'), 'њ', 'nj'), 'ѓ', 'g');
+  folded := translate(folded, 'абвгґдеёзиійклмнопрстуфыэђјћџαβγδεζηικλμνξοπρσςτυφχωъь',
+                              'abvggdeeziiiklmnoprstufyedjcdabgdeziiklmnxoprsstyfxo');
+  -- Step 3: everything else that isn't a letter or a digit becomes one hyphen.
+  return coalesce(nullif(left(btrim(regexp_replace(folded, '[^a-z0-9]+', '-', 'g'), '-'), 100), ''), 'author');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."classic_author_slug_base"("author_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_author_slug_base"("author_name" "text") IS 'Internal: an author''s name as an address, before it is made unique (AUTHOR-1a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_author_slug_taken"("wanted_slug" "text", "author_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (select 1 from public.classic_authors
+                 where classic_authors.slug = wanted_slug
+                   and classic_authors.id is distinct from classic_author_slug_taken.author_id)
+      or exists (select 1 from public.classic_author_old_slugs as old_slugs
+                 where old_slugs.slug = wanted_slug
+                   and old_slugs.author_id is distinct from classic_author_slug_taken.author_id);
+$$;
+
+
+ALTER FUNCTION "public"."classic_author_slug_taken"("wanted_slug" "text", "author_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_author_slug_taken"("wanted_slug" "text", "author_id" "uuid") IS 'Internal: true when another author uses the address, today or as an old one (AUTHOR-1a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_author_source_links_ok"("links" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select jsonb_typeof(links) = 'array'
+    and jsonb_array_length(links) <= 6
+    and not exists (
+      select 1 from jsonb_array_elements(links) as link
+      where jsonb_typeof(link) <> 'object'
+         or char_length(btrim(coalesce(link ->> 'label', ''))) not between 1 and 60
+         or coalesce(link ->> 'url', '') !~ '^https://[^\s]+$'
+         or char_length(link ->> 'url') > 500
+         or exists (select 1 from jsonb_object_keys(link) as link_key where link_key not in ('label', 'url')));
+$_$;
+
+
+ALTER FUNCTION "public"."classic_author_source_links_ok"("links" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_author_source_links_ok"("links" "jsonb") IS 'Internal: a classic author''s source links are at most 6 {label, https url} pairs (AUTHOR-1a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_author_text_views_ok"("views" "jsonb", "longest" integer) RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select jsonb_typeof(views) = 'object'
+    and not exists (
+      select 1 from jsonb_each(views) as lines (language_code, line)
+      where lines.language_code !~ '^[a-z]{2,3}$'
+         or jsonb_typeof(lines.line) <> 'string'
+         or char_length(btrim(lines.line #>> '{}')) not between 1 and longest);
+$_$;
+
+
+ALTER FUNCTION "public"."classic_author_text_views_ok"("views" "jsonb", "longest" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_author_text_views_ok"("views" "jsonb", "longest" integer) IS 'Internal: a classic author''s per-language lines ({"en": "...", "ro": "..."}) have the right shape (AUTHOR-1a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."classic_authors_dying_in"("died" integer) RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -23143,6 +23542,50 @@ ALTER FUNCTION "public"."classic_authors_dying_in"("died" integer) OWNER TO "pos
 
 
 COMMENT ON FUNCTION "public"."classic_authors_dying_in"("died" integer) IS 'Internal: the listed authors who died in a year (S1-E11-16b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_authors_keep_slug"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if tg_op = 'INSERT' then
+    if new.slug is null then
+      new.slug := public.classic_author_free_slug(new.name, new.died_year, null);
+    end if;
+  elsif new.name is distinct from old.name and new.slug is not distinct from old.slug then
+    new.slug := public.classic_author_free_slug(new.name, new.died_year, new.id);
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."classic_authors_keep_slug"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_authors_keep_slug"() IS 'Trigger: gives a new or renamed classic author an address from the name (AUTHOR-1a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_authors_remember_old_slug"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  insert into public.classic_author_old_slugs (slug, author_id) values (old.slug, new.id)
+  on conflict (slug) do update set author_id = excluded.author_id;
+  delete from public.classic_author_old_slugs where classic_author_old_slugs.slug = new.slug;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."classic_authors_remember_old_slug"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_authors_remember_old_slug"() IS 'Trigger: keeps a classic author''s earlier address so old links redirect (AUTHOR-1a).';
 
 
 
@@ -23444,6 +23887,22 @@ $$;
 
 
 ALTER FUNCTION "public"."classic_work_json"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."classic_work_kind_group"("work_story_id" "uuid") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case when works.anthem_kind is not null then 'anthem' else works.kind::text end
+  from public.classic_works as works where works.story_id = work_story_id;
+$$;
+
+
+ALTER FUNCTION "public"."classic_work_kind_group"("work_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."classic_work_kind_group"("work_story_id" "uuid") IS 'Internal: the group of an author page a classic belongs in: its kind, or anthem (AUTHOR-1a).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."classics_account_id"() RETURNS "uuid"
@@ -30416,6 +30875,36 @@ COMMENT ON FUNCTION "public"."fill_ad_slot"("wanted_slot_key" "text", "slot_form
 
 
 
+CREATE OR REPLACE FUNCTION "public"."fill_classic_author_details"("author_name" "text", "details" "jsonb") RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  author public.classic_authors;
+  outcome jsonb;
+  kept text[];
+begin
+  select * into author from public.classic_authors where classic_authors.name = btrim(author_name);
+  if not found then
+    return btrim(author_name) || ': no such author, nothing filled';
+  end if;
+  outcome := public.apply_classic_author_changes(author.id, details, false);
+  kept := array(select field from jsonb_object_keys(details) as field
+                where field = any (author.staff_edited_fields) order by field);
+  return author.name || ': set ' || coalesce(nullif(array_to_string(array(
+      select jsonb_array_elements_text(outcome -> 'fields')), ', '), ''), 'nothing')
+    || case when cardinality(kept) > 0 then '; kept staff''s ' || array_to_string(kept, ', ') else '' end;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."fill_classic_author_details"("author_name" "text", "details" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."fill_classic_author_details"("author_name" "text", "details" "jsonb") IS 'Loader only: fills a classic author''s page fields, never one staff changed (AUTHOR-1a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."finish_data_export"("export_id" "uuid", "story_count" integer) RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -34786,14 +35275,14 @@ CREATE OR REPLACE FUNCTION "public"."is_story_list_kind"("list_kind" "text") RET
     AS $$
   select list_kind in ('updated', 'new', 'popular', 'rising', 'completed', 'category', 'tag',
     'following', 'writer', 'search', 'classics', 'library', 'picked', 'reader_library', 'shared', 'reading_list',
-    'trending');
+    'trending', 'classic_author');
 $$;
 
 
 ALTER FUNCTION "public"."is_story_list_kind"("list_kind" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."is_story_list_kind"("list_kind" "text") IS 'Internal: the story lists browse_stories() accepts (S1-E5-06, GAPS-6, AUDIT-2).';
+COMMENT ON FUNCTION "public"."is_story_list_kind"("list_kind" "text") IS 'Internal: the story lists browse_stories() accepts (S1-E5-06, GAPS-6, AUDIT-2, AUTHOR-1a).';
 
 
 
@@ -38389,6 +38878,7 @@ CREATE OR REPLACE FUNCTION "public"."list_default_sort"("list_kind" "text") RETU
     when 'reading_list' then 'updated'
     when 'search' then 'relevance'
     when 'shared' then 'shared'
+    when 'classic_author' then 'title_az'
     else 'popular'
   end;
 $$;
@@ -38397,14 +38887,14 @@ $$;
 ALTER FUNCTION "public"."list_default_sort"("list_kind" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."list_default_sort"("list_kind" "text") IS 'Internal: a list''s own order (S1-E5-02, S1-E5-03, GAPS-6).';
+COMMENT ON FUNCTION "public"."list_default_sort"("list_kind" "text") IS 'Internal: a list''s own order (S1-E5-02, S1-E5-03, GAPS-6, AUTHOR-1a).';
 
 
 
 CREATE OR REPLACE FUNCTION "public"."list_holds_story"("target" "public"."stories", "list_kind" "text", "list_key" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
-    AS $$
+    AS $_$
   select case list_kind
     when 'updated' then true
     when 'new' then true
@@ -38433,6 +38923,13 @@ CREATE OR REPLACE FUNCTION "public"."list_holds_story"("target" "public"."storie
     when 'search' then public.story_matches_search(target, list_key)
     -- S1-E5-06: the public-domain classics.
     when 'classics' then target.classic_author_id is not null
+    -- AUTHOR-1a: one author's works, and with ":<group>" one group of them (board A20's Kind filter).
+    when 'classic_author' then coalesce(
+      list_key ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(:[a-z_]+)?$'
+      and target.classic_author_id = split_part(list_key, ':', 1)::uuid
+      and (split_part(list_key, ':', 2) = ''
+           or public.classic_work_kind_group(coalesce(target.edition_of_story_id, target.id))
+              = split_part(list_key, ':', 2)), false)
     -- S1-E4-03: one shelf of the caller's own library.
     when 'library' then exists (
       select 1 from public.library_entries
@@ -38464,13 +38961,13 @@ CREATE OR REPLACE FUNCTION "public"."list_holds_story"("target" "public"."storie
         and public.reading_list_is_visible(reading_lists))
     else false
   end;
-$$;
+$_$;
 
 
 ALTER FUNCTION "public"."list_holds_story"("target" "public"."stories", "list_kind" "text", "list_key" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."list_holds_story"("target" "public"."stories", "list_kind" "text", "list_key" "text") IS 'Internal: does a story belong to a list, before the reader''s rules (S1-E5-01, GAPS-6, AUDIT-2).';
+COMMENT ON FUNCTION "public"."list_holds_story"("target" "public"."stories", "list_kind" "text", "list_key" "text") IS 'Internal: does a story belong to a list, before the reader''s rules (S1-E5-01, GAPS-6, AUDIT-2, AUTHOR-1a).';
 
 
 
@@ -65258,6 +65755,7 @@ CREATE OR REPLACE FUNCTION "public"."story_classic_author"("target_story_id" "uu
     SET "search_path" TO ''
     AS $$
   select jsonb_build_object('name', classic_authors.name, 'died_year', classic_authors.died_year,
+    'slug', classic_authors.slug, 'is_collection', classic_authors.is_collection,
     'source_title', works.source_title, 'source_url', works.source_url,
     'translator_name', works.translator_name,
     'first_published_year', stories.first_published_year,
@@ -65279,7 +65777,7 @@ $$;
 ALTER FUNCTION "public"."story_classic_author"("target_story_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_classic_author"("target_story_id" "uuid") IS 'Internal: a classic''s real author {name, died_year, source, first_published_year, anthem_kind, anthem_flag, classics_count}, or null (S1-E5-06; ANTHEM-FLAGS-1).';
+COMMENT ON FUNCTION "public"."story_classic_author"("target_story_id" "uuid") IS 'Internal: a classic''s real author {name, died_year, slug, is_collection, source, first_published_year, anthem_kind, anthem_flag, classics_count}, or null (S1-E5-06; ANTHEM-FLAGS-1; AUTHOR-1a).';
 
 
 
@@ -74092,14 +74590,60 @@ Points one pupil gave to a classmate''s chapter in one week, with an optional on
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."classic_author_old_slugs" (
+    "slug" "text" NOT NULL,
+    "author_id" "uuid" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "classic_author_old_slugs_slug_check" CHECK ((("slug" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::"text") AND ("char_length"("slug") <= 120)))
+);
+
+
+ALTER TABLE "public"."classic_author_old_slugs" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."classic_author_old_slugs" IS 'kind: platform. Earlier addresses of classic author pages, answered with a redirect (AUTHOR-1a).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."classic_authors" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "name" "text" NOT NULL,
     "died_year" integer,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "slug" "text" NOT NULL,
+    "birth_year" integer,
+    "pronoun" "text",
+    "is_collection" boolean DEFAULT false NOT NULL,
+    "lede_views" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "hook_views" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "bio_views" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "fun_fact_views" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "source_links" "jsonb" DEFAULT '[]'::"jsonb" NOT NULL,
+    "wikidata_id" "text",
+    "portrait_path" "text",
+    "portrait_credit" "text",
+    "portrait_licence" "text",
+    "portrait_source_url" "text",
+    "best_story_id" "uuid",
+    "staff_edited_fields" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
+    CONSTRAINT "classic_authors_bio_views_shape" CHECK ("public"."classic_author_text_views_ok"("bio_views", 1200)),
+    CONSTRAINT "classic_authors_birth_year_check" CHECK (((("birth_year" >= '-3000'::integer) AND ("birth_year" <= 2100)) AND ("birth_year" <> 0))),
+    CONSTRAINT "classic_authors_born_before_died" CHECK ((("birth_year" IS NULL) OR ("died_year" IS NULL) OR ("birth_year" <= "died_year"))),
     CONSTRAINT "classic_authors_died_year_check" CHECK (((("died_year" >= '-3000'::integer) AND ("died_year" <= 2100)) AND ("died_year" <> 0))),
-    CONSTRAINT "classic_authors_name_check" CHECK ((("btrim"("name") <> ''::"text") AND ("char_length"("name") <= 120)))
+    CONSTRAINT "classic_authors_fun_fact_views_shape" CHECK ("public"."classic_author_text_views_ok"("fun_fact_views", 400)),
+    CONSTRAINT "classic_authors_hook_views_shape" CHECK ("public"."classic_author_text_views_ok"("hook_views", 200)),
+    CONSTRAINT "classic_authors_lede_views_shape" CHECK ("public"."classic_author_text_views_ok"("lede_views", 160)),
+    CONSTRAINT "classic_authors_name_check" CHECK ((("btrim"("name") <> ''::"text") AND ("char_length"("name") <= 120))),
+    CONSTRAINT "classic_authors_portrait_credit_check" CHECK ((("char_length"("btrim"("portrait_credit")) >= 1) AND ("char_length"("btrim"("portrait_credit")) <= 200))),
+    CONSTRAINT "classic_authors_portrait_licence_check" CHECK (("portrait_licence" = ANY (ARRAY['public_domain'::"text", 'cc0'::"text", 'cc_by'::"text", 'cc_by_sa'::"text"]))),
+    CONSTRAINT "classic_authors_portrait_path_check" CHECK (((("char_length"("portrait_path") >= 1) AND ("char_length"("portrait_path") <= 200)) AND ("portrait_path" !~ '\.\.'::"text"))),
+    CONSTRAINT "classic_authors_portrait_rules" CHECK ((("portrait_path" IS NULL) OR ((NOT "is_collection") AND ("died_year" IS NOT NULL) AND ("portrait_licence" IS NOT NULL) AND ("portrait_source_url" IS NOT NULL) AND (("portrait_licence" = ANY (ARRAY['public_domain'::"text", 'cc0'::"text"])) OR ("portrait_credit" IS NOT NULL))))),
+    CONSTRAINT "classic_authors_portrait_source_url_check" CHECK ((("portrait_source_url" ~ '^https://[^\s]+$'::"text") AND ("char_length"("portrait_source_url") <= 500))),
+    CONSTRAINT "classic_authors_pronoun_check" CHECK (("pronoun" = ANY (ARRAY['he'::"text", 'she'::"text", 'they'::"text"]))),
+    CONSTRAINT "classic_authors_slug_shape" CHECK ((("slug" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::"text") AND ("char_length"("slug") <= 120))),
+    CONSTRAINT "classic_authors_source_links_shape" CHECK ("public"."classic_author_source_links_ok"("source_links")),
+    CONSTRAINT "classic_authors_wikidata_id_check" CHECK (("wikidata_id" ~ '^Q[1-9][0-9]{0,11}$'::"text"))
 );
 
 
@@ -74111,6 +74655,70 @@ COMMENT ON TABLE "public"."classic_authors" IS 'kind: platform. Real authors of 
 
 
 COMMENT ON COLUMN "public"."classic_authors"."died_year" IS 'The year the author died, negative before Christ; null for a living or unknown author, such as a modern anthem''s lyricist (LIVING-1, Robert, 16 Dec 2026).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."slug" IS 'The author page''s address (/authors/<slug>, /ro/autori/<slug>); made from the name, unique; a rename keeps the old one in classic_author_old_slugs for a redirect (AUTHOR-1a).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."birth_year" IS 'Year of birth, when known; negative for BC (AUTHOR-1a).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."pronoun" IS 'he, she or they, for the "His life" / "Her life" heading; null gives "Life" (board A20, AUTHOR-1a).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."is_collection" IS 'True for a name that isn''t one person ("Unknown lyricist", "Traditional (Romanian)", "Christian scripture"): its page shows no years, portrait or bio (AUTHOR-1a).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."lede_views" IS 'One line on who the author was, per interface language ({"en": "Romanian storyteller from Humulești"}), at most 160 characters (board A20, AUTHOR-1a).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."hook_views" IS 'The hero''s hook line per interface language, staff-written, at most 200 characters (board A20, AUTHOR-1a).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."bio_views" IS 'The "life" section per interface language, our own words, about 60 to 90 words, fit for 13+; living people get their public role only (board A20, AUTHOR-1a).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."fun_fact_views" IS 'The Fun fact card per interface language, our own words, at most 400 characters (board A20, AUTHOR-1a).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."source_links" IS 'The page''s Sources line: at most 6 {label, url} pairs such as Wikidata and Wikipedia (AUTHOR-1a).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."wikidata_id" IS 'The author''s Wikidata item (Q…), for the page''s structured data sameAs (AUTHOR-1a).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."portrait_path" IS 'The portrait''s path in the author-portraits bucket; shown only once its picture check passed (CLAUDE.md rule 19), and only for an author who died (AUTHOR-1a).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."portrait_credit" IS 'The credit line the portrait''s licence asks for ("Photo: Nadar, CC BY-SA 4.0, via Wikimedia Commons") (AUTHOR-1a).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."portrait_licence" IS 'public_domain, cc0, cc_by or cc_by_sa (AUTHOR-1a).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."portrait_source_url" IS 'Where the portrait was found, such as its Wikimedia Commons page (AUTHOR-1a).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."best_story_id" IS 'Staff''s pick for the page''s "Start with" button; null means the most read work (board A20, AUTHOR-1a).';
+
+
+
+COMMENT ON COLUMN "public"."classic_authors"."staff_edited_fields" IS 'The fields staff changed in Staff › Classics; the classics loader never overwrites them (AUTHOR-1a).';
 
 
 
@@ -77824,6 +78432,11 @@ ALTER TABLE ONLY "public"."class_teacher_points"
 
 
 
+ALTER TABLE ONLY "public"."classic_author_old_slugs"
+    ADD CONSTRAINT "classic_author_old_slugs_pkey" PRIMARY KEY ("slug");
+
+
+
 ALTER TABLE ONLY "public"."classic_authors"
     ADD CONSTRAINT "classic_authors_name_key" UNIQUE ("name");
 
@@ -77831,6 +78444,11 @@ ALTER TABLE ONLY "public"."classic_authors"
 
 ALTER TABLE ONLY "public"."classic_authors"
     ADD CONSTRAINT "classic_authors_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."classic_authors"
+    ADD CONSTRAINT "classic_authors_slug_key" UNIQUE ("slug");
 
 
 
@@ -79608,6 +80226,10 @@ CREATE INDEX "class_teacher_points_pupil" ON "public"."class_teacher_points" USI
 
 
 
+CREATE INDEX "classic_author_old_slugs_author_id_idx" ON "public"."classic_author_old_slugs" USING "btree" ("author_id");
+
+
+
 CREATE INDEX "client_errors_created_at_idx" ON "public"."client_errors" USING "btree" ("created_at");
 
 
@@ -81121,6 +81743,14 @@ CREATE OR REPLACE TRIGGER "class_teacher_points_refuse_user_id_change" BEFORE UP
 
 
 CREATE OR REPLACE TRIGGER "class_teacher_points_set_updated_at" BEFORE UPDATE ON "public"."class_teacher_points" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "classic_authors_keep_slug" BEFORE INSERT OR UPDATE OF "name", "slug" ON "public"."classic_authors" FOR EACH ROW EXECUTE FUNCTION "public"."classic_authors_keep_slug"();
+
+
+
+CREATE OR REPLACE TRIGGER "classic_authors_remember_old_slug" AFTER UPDATE ON "public"."classic_authors" FOR EACH ROW WHEN ((("old"."slug" IS NOT NULL) AND ("old"."slug" IS DISTINCT FROM "new"."slug"))) EXECUTE FUNCTION "public"."classic_authors_remember_old_slug"();
 
 
 
@@ -82920,6 +83550,16 @@ ALTER TABLE ONLY "public"."class_teacher_points"
 
 ALTER TABLE ONLY "public"."class_teacher_points"
     ADD CONSTRAINT "class_teacher_points_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."classic_author_old_slugs"
+    ADD CONSTRAINT "classic_author_old_slugs_author_id_fkey" FOREIGN KEY ("author_id") REFERENCES "public"."classic_authors"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."classic_authors"
+    ADD CONSTRAINT "classic_authors_best_story_id_fkey" FOREIGN KEY ("best_story_id") REFERENCES "public"."stories"("id") ON DELETE SET NULL;
 
 
 
@@ -85218,6 +85858,17 @@ CREATE POLICY "class_teacher_points_select_moderators" ON "public"."class_teache
 
 
 CREATE POLICY "class_teacher_points_select_own" ON "public"."class_teacher_points" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
+ALTER TABLE "public"."classic_author_old_slugs" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "classic_author_old_slugs_select_everyone" ON "public"."classic_author_old_slugs" FOR SELECT TO "authenticated", "anon" USING (true);
+
+
+
+COMMENT ON POLICY "classic_author_old_slugs_select_everyone" ON "public"."classic_author_old_slugs" IS 'Allows everyone to read which author page an old address moved to (AUTHOR-1a).';
 
 
 
@@ -87638,6 +88289,11 @@ GRANT ALL ON FUNCTION "public"."admin_class_spaces"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_classic_author_details"("target_author_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_classic_author_details"("target_author_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_classic_chapter"("target_chapter_code" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_classic_chapter"("target_chapter_code" "text") TO "authenticated";
 
@@ -88881,6 +89537,11 @@ GRANT ALL ON FUNCTION "public"."admin_unpublish_guide"("content_kind" "text", "e
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_update_classic_author"("target_author_id" "uuid", "changes" "jsonb", "reason_given" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_update_classic_author"("target_author_id" "uuid", "changes" "jsonb", "reason_given" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_update_support_ticket"("ticket_number" bigint, "changes" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_update_support_ticket"("ticket_number" bigint, "changes" "jsonb") TO "authenticated";
 
@@ -89120,6 +89781,10 @@ GRANT ALL ON FUNCTION "public"."answer_spotlight_consent"("token" "text", "decis
 
 REVOKE ALL ON FUNCTION "public"."answer_writer_spotlight"("spotlight_id" "uuid", "agrees" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."answer_writer_spotlight"("spotlight_id" "uuid", "agrees" boolean) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."apply_classic_author_changes"("target_author_id" "uuid", "changes" "jsonb", "from_staff" boolean) FROM PUBLIC;
 
 
 
@@ -89992,7 +90657,53 @@ REVOKE ALL ON FUNCTION "public"."class_winners_allowed"("grade" smallint) FROM P
 
 
 
+REVOKE ALL ON FUNCTION "public"."classic_author_editable_fields"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_author_free_slug"("author_name" "text", "died" integer, "author_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_author_line"("views" "jsonb", "page_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_author_merged"("merged_author_id" "uuid", "into_author_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_author_page"("author_slug" "text", "page_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."classic_author_page"("author_slug" "text", "page_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."classic_author_page"("author_slug" "text", "page_language" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_author_slug_base"("author_name" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_author_slug_taken"("wanted_slug" "text", "author_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_author_source_links_ok"("links" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_author_text_views_ok"("views" "jsonb", "longest" integer) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."classic_authors_dying_in"("died" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_authors_keep_slug"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_authors_remember_old_slug"() FROM PUBLIC;
 
 
 
@@ -90033,6 +90744,10 @@ REVOKE ALL ON FUNCTION "public"."classic_upsert_story"("target_story_id" "uuid",
 
 
 REVOKE ALL ON FUNCTION "public"."classic_work_json"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."classic_work_kind_group"("work_story_id" "uuid") FROM PUBLIC;
 
 
 
@@ -90971,6 +91686,10 @@ GRANT ALL ON FUNCTION "public"."featured_stories_now"() TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."fill_ad_slot"("wanted_slot_key" "text", "slot_format" "public"."ad_format", "wanted_page_key" "text", "context" "jsonb", "used_keys" "text"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."fill_classic_author_details"("author_name" "text", "details" "jsonb") FROM PUBLIC;
 
 
 
@@ -96816,6 +97535,12 @@ GRANT SELECT ON TABLE "public"."class_point_flags" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."class_point_gifts" TO "service_role";
 GRANT SELECT ON TABLE "public"."class_point_gifts" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."classic_author_old_slugs" TO "service_role";
+GRANT SELECT ON TABLE "public"."classic_author_old_slugs" TO "anon";
+GRANT SELECT ON TABLE "public"."classic_author_old_slugs" TO "authenticated";
 
 
 

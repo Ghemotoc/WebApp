@@ -5,7 +5,7 @@
 # What it runs:
 #   - "apps-android" on Linux: the shared rules' tests on the JVM and the Android phone app's
 #     debug build, plus the Android frame's own tests (APPS-ANDROID-1)
-#     (./gradlew :shared:core:jvmTest :androidApp:testDebugUnitTest :androidApp:assembleDebug), and
+#     (./gradlew :shared:core:jvmTest :shared:data:jvmTest :androidApp:testDebugUnitTest :androidApp:assembleDebug), and
 #     the Google Play bundle, unsigned, so the shrunk release build is proven on every pull request
 #     (:androidApp:bundleRelease, APPS-ANDROID-5).
 #   - "apps-ios" on an Apple-silicon Mac: the shared rules' tests on the iPhone simulator, then the
@@ -43,7 +43,7 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v5
       - name: Shared rules tests (JVM), Android frame tests, debug build and unsigned Play bundle
-        run: ./gradlew --stacktrace :shared:core:jvmTest :androidApp:testDebugUnitTest :androidApp:assembleDebug :androidApp:bundleRelease
+        run: ./gradlew --stacktrace :shared:core:jvmTest :shared:data:jvmTest :androidApp:testDebugUnitTest :androidApp:assembleDebug :androidApp:bundleRelease
 
   apps-ios:
     name: iPhone app and shared rules
@@ -64,7 +64,7 @@ jobs:
           sudo xcode-select -s "$newest_xcode"
           xcodebuild -version
       - name: Shared rules tests (iPhone simulator)
-        run: ./gradlew --stacktrace :shared:core:iosSimulatorArm64Test
+        run: ./gradlew --stacktrace :shared:core:iosSimulatorArm64Test :shared:data:iosSimulatorArm64Test
       - name: Build the iPhone app (simulator, unsigned)
         run: >-
           xcodebuild -project iosApp/iosApp.xcodeproj -target iosApp

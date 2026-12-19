@@ -50,7 +50,9 @@ import romanianWriting from '../src/locales/ro/writing.json';
 
 import { parseSpot, type SpotRange } from '../src/lib/chapter-blocks.ts';
 import { chapterTextHtml } from './chapter-text-html.ts';
+import type { AppPageLanguage } from './app-page-language.ts';
 import { bookContentsHtml, type BookChapter } from './book-contents-html.ts';
+import { moreLinksHtml, type MoreLink } from './story-more-links.ts';
 import {
   shortenForDescription,
   statementPageTitle,
@@ -194,6 +196,11 @@ export interface SharedLinkHost {
    * only for an indexable book page; left out, no contents are added.
    */
   findBookContents?: (storySlug: string) => Promise<BookChapter[]>;
+  /**
+   * The listed pages a story belongs to, named the way people search (SEO-PASS-1,
+   * server/story-more-links.ts). Asked only for an indexable book page; left out, no links are added.
+   */
+  findMoreLinks?: (storySlug: string, language: AppPageLanguage) => Promise<MoreLink[]>;
 }
 
 /** The size of the pictures in public/link-previews/ (scripts/make-link-preview-images.ts). */
@@ -992,7 +999,8 @@ export async function handleSharedLink(request: Request, host: SharedLinkHost): 
   const withHead = injectIntoHead(html, pageTitle(preview, siteName), tags);
   const chapterText = await indexableChapterText(address, preview, host);
   const bookContents = await indexableBookContents(address, preview, host);
-  const firstWords = `${chapterText}${bookContents}`;
+  const moreLinks = await indexableMoreLinks(address, preview, host);
+  const firstWords = `${chapterText}${bookContents}${moreLinks}`;
   // H1-1: a writer's story page has no contents list, so its title becomes the page's one <h1>.
   const rootContent = `${storyHeadingHtml(preview, firstWords)}${firstWords}${visibleStatementFor(preview, siteName)}`;
   return new Response(injectIntoRoot(withHead, rootContent), {
@@ -1042,6 +1050,34 @@ async function indexableBookContents(
     return bookContentsHtml(book, chapters, chaptersMayBeListed(preview));
   } catch {
     console.warn('Link preview: the contents could not be read; the page went out without them.');
+    return '';
+  }
+}
+
+/**
+ * A book page's "More like this" links as HTML for the app's root (SEO-PASS-1): the same links
+ * the story page shows under its tags, so crawlers reach each list from the story.
+ *
+ * @param address - the shared address
+ * @param preview - its preview
+ * @param host - the host's reads
+ * @returns the HTML, or an empty text for a chapter, a book page that may not be listed, a host
+ *   without the read, or when the database can't be reached (the page still loads)
+ */
+async function indexableMoreLinks(
+  address: SharedAddress,
+  preview: LinkPreview,
+  host: SharedLinkHost,
+): Promise<string> {
+  // Step 1: only a book page's own address, and only one search engines may list.
+  if (address.chapterCode !== null || host.findMoreLinks === undefined) return '';
+  if (preview.isChapter || !isIndexable(preview)) return '';
+  // Step 2: Romanian stories link the Romanian pages; every other story the English ones (LANG-1).
+  const language: AppPageLanguage = ['ro', 'ron'].includes(preview.languageCode) ? 'ro' : 'en';
+  try {
+    return moreLinksHtml(await host.findMoreLinks(address.storySlug, language), language);
+  } catch {
+    console.warn('Link preview: the list links could not be read; the page went out without them.');
     return '';
   }
 }

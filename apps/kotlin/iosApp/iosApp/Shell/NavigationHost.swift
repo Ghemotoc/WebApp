@@ -1,6 +1,6 @@
 // The navigation stack of one tab or of Search: a shared Compose root screen, with the screens it
 // opens pushed on top by Apple's own NavigationStack (APPS-IOS-1; pushed screens since APPS-IOS-4).
-// Who calls it: RootTabView, once for each tab and once for Search.
+// Who calls it: RootTabView, once for each tab and once for Search, with that tab's RouteStack.
 // What it calls next: ComposeScreen with PhoneShellBridgeKt.RouteViewController for pushed screens,
 // and the root view controller it is given.
 //
@@ -19,19 +19,23 @@ struct NavigationHost: View {
     /// A key from the generated Localizable.xcstrings (APPS-2b), never a typed word.
     let titleKey: String
 
+    /// This tab's list of pushed screens, owned by RootTabView (ShellStacks).
+    let stack: RouteStack
+
     /// Makes the root's Kotlin view controller, given this stack's open and back actions.
     let makeRoot: (_ open: @escaping (String) -> Void, _ back: @escaping () -> Void) -> UIViewController
 
-    @State private var stack = RouteStack()
     @SceneStorage private var savedStack: String
 
     init(
         storageKey: String,
         titleKey: String,
+        stack: RouteStack,
         makeRoot: @escaping (_ open: @escaping (String) -> Void, _ back: @escaping () -> Void) -> UIViewController
     ) {
         self.storageKey = storageKey
         self.titleKey = titleKey
+        self.stack = stack
         self.makeRoot = makeRoot
         self._savedStack = SceneStorage(wrappedValue: "", "navigation.\(storageKey)")
     }
@@ -45,7 +49,7 @@ struct NavigationHost: View {
                 }
         }
         // Step 2: bring back the stack iOS saved, then keep saving it as it changes.
-        .onAppear { stack.restore(from: savedStack) }
+        .onAppear { stack.restoreOnce(from: savedStack) }
         .onChange(of: stack.routeKeys) { savedStack = stack.savedForm }
     }
 
