@@ -48,7 +48,8 @@ seeded genre or a vocabulary tag and a real mood.
 ## The tag list and how it reaches the platform
 
 `classic-tags.jsonl` holds the genres and tags for every live classic, one work per line:
-`{"id", "author", "title", "genres", "tags"}`. The author and title are how the loader finds the
+`{"id", "author", "title", "genres", "tags"}`, and `"language"` when another work has the same title
+and author. The author, title and language are how the loader finds the
 work on the platform, the same way the texts loader does. Each line was chosen by reading the
 work's blurb, kind and form (12 Dec 2026); `scripts/classics/classic-tags.test.ts` checks every
 line against the rules above.

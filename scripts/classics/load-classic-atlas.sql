@@ -18,6 +18,35 @@
 --   list opens every play), so they show to everyone; their first appearance is filled in.
 -- - Ideas stay private: this never writes story ideas, and "ideas" is not a public area.
 -- - Every load writes one audit row naming the owner account, so Staff › Audit log shows it.
+-- pg_temp.find_classic(work, titles): the live classic this work already is, or null.
+-- A work is found by its author, title, language and translator (Robert, 19 Dec 2026): by title and
+-- author alone, the French Hamlet replaced the text of the English one. "language" must be the
+-- story's own. Two codes are one language here: any two of the Chinese family (packs were retagged
+-- from zh to lzh after loading), and xx or ron, which no reader can pick and the loader corrects. A translator
+-- the pack and the story both name must be the same. A work that names no language is found by title
+-- and author, as before. "was_author" is the author's name as the pack had it when the
+-- work was loaded, so a corrected name doesn't make a second copy. The same function stands in load-classic.sql, tag-classic.sql and
+-- load-classic-atlas.sql, because each runs on its own; classic-finder.test.ts keeps them equal.
+create or replace function pg_temp.find_classic(work jsonb, titles text[],
+  chinese text[] default array['zh', 'lzh', 'zh-TW', 'zh-HK', 'yue', 'cmn']) returns uuid
+language sql stable as $finder$
+  select stories.id from public.stories
+  join public.classic_authors on classic_authors.id = stories.classic_author_id
+  left join public.classic_works on classic_works.story_id = stories.id
+  where classic_authors.name in (work ->> 'author', work ->> 'was_author') and stories.title = any (titles)
+    and stories.deleted_at is null and stories.edition_of_story_id is null
+    and (work ->> 'language' is null or stories.language_code = work ->> 'language'
+         or stories.language_code in ('xx', 'ron')
+         or (stories.language_code = any (chinese) and work ->> 'language' = any (chinese)))
+    and (work ->> 'translator_name' is null or classic_works.translator_name is null
+         or classic_works.translator_name = work ->> 'translator_name')
+  order by (classic_authors.name = work ->> 'author') desc, (stories.title = titles[1]) desc,
+    (stories.language_code is not distinct from work ->> 'language') desc,
+    (classic_works.translator_name is not distinct from work ->> 'translator_name') desc,
+    stories.created_at
+  limit 1;
+$finder$;
+
 create or replace function pg_temp.load_classic_atlas(atlas jsonb) returns text
 language plpgsql as $atlas$
 declare
@@ -38,11 +67,9 @@ begin
   if owner_id is null then
     raise exception 'No owner account was found in staff_roles; give your account the owner role first.';
   end if;
-  -- Step 2: the classic, found by its author and title. A work not loaded yet is skipped.
+  -- Step 2: the classic, found by its author, title and language. A work not loaded yet is skipped.
   select stories.* into story from public.stories
-  join public.classic_authors on classic_authors.id = stories.classic_author_id
-  where classic_authors.name = atlas ->> 'author' and stories.title = atlas ->> 'title'
-    and stories.deleted_at is null and stories.edition_of_story_id is null;
+  where stories.id = pg_temp.find_classic(atlas, array[atlas ->> 'title']);
   if story.id is null then
     return (atlas ->> 'title') || ': not loaded, no Atlas saved';
   end if;

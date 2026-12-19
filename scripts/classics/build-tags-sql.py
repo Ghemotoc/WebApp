@@ -2,7 +2,7 @@
 
 What it is for: CLASSICS-TAGS (Robert, 12 Dec 2026: "add tags to every classic book that we
 currently have"). The list is content/classics/tags/classic-tags.jsonl, one work per line:
-{id, author, title, genres: [slug, ...], tags: [name, ...]}. The rules are in
+{id, author, title, genres: [slug, ...], tags: [name, ...], language?}. The rules are in
 content/classics/tags/README.md. Each work also gets up to two moods, worked out from its genres and
 tags by content/classics/tags/mood-rules.tsv (CLASSICMOODS-1), never chosen by hand or by AI.
 Who calls it: the "Load classics" GitHub workflow when its mode is "tags"
@@ -145,7 +145,7 @@ def read_list(path, vocabulary, genre_slugs):
 
     Raises: ValueError naming the first line that breaks a rule, or a work id listed twice.
     """
-    works, seen = [], set()
+    works, seen, names, pairs = [], set(), set(), set()
     with open(path, encoding="utf-8") as lines:
         for number, line in enumerate(lines, 1):
             if not line.strip():
@@ -156,6 +156,13 @@ def read_list(path, vocabulary, genre_slugs):
                 problems.append("is listed twice")
             if problems:
                 raise ValueError(f"{path} line {number} ({work.get('id')}): {'; '.join(problems)}")
+            # Works with the same title and author need a language each, or one takes the other's tags.
+            name = (work["author"], work["title"], work.get("language"))
+            if name in names or (name[2] and (*name[:2], None) in names) or (not name[2] and name[:2] in pairs):
+                raise ValueError(f"{path} line {number} ({work['id']}): shares its title and author with another "
+                                 "work; give both a different language, or a title of their own")
+            names.add(name)
+            pairs.add(name[:2])
             seen.add(work["id"])
             works.append(work)
     return works
@@ -171,6 +178,8 @@ def part_text(number, total, works, tagger, vocabulary, mood_rules):
     calls = "".join(
         "select pg_temp.tag_classic("
         + dollar_quote(json.dumps({**{key: work[key] for key in ("author", "title", "genres", "tags")},
+                                   # Two works may share a title and author; the language tells them apart.
+                                   **({"language": work["language"]} if work.get("language") else {}),
                                    "moods": moods_for(work, mood_rules)},
                                   ensure_ascii=False))
         + "::jsonb);\n"

@@ -11,7 +11,8 @@
 --   admin_set_classic_chapters -> draft chapters, checked by check_chapter_text(), audit log;
 --   admin_publish_classic -> every chapter live through chapter_publish_now(), audit log.
 -- Every audit row names the owner account as the person, so Staff › Audit log shows the load.
--- Safe to run twice: a work is found again by its title and author, and a chapter by its number.
+-- Safe to run twice: a work is found again by its title, author, language and translator
+-- (pg_temp.find_classic below), and a chapter by its number.
 -- A second run also repairs (book-by-book check, 27 Nov 2026): a chapter already loaded whose text
 -- or title differs from the pack gets the pack's version (live at once, kept in its versions), a
 -- changed blurb or form is saved, and chapters past the work's new last one are removed. Each repair is in
@@ -23,6 +24,10 @@
 -- classic_works row gets one from the pack, and a row with an empty source takes the pack's source;
 -- a source staff already saved is never overwritten. A work with "details_only": true only has its
 -- details saved this way: it is never created and its chapters are left as they are.
+-- A work with "delete": "<reason>" and "keep": {title, author, chapters} is a second copy of a book
+-- (Robert, 19 Dec 2026). It is deleted only when another classic with the kept title, author and the
+-- same language is live with exactly that many chapters; if not, the loader answers "NOT deleted"
+-- and changes nothing. The story leaves the site at once and the nightly purge erases it for good.
 -- A work with "cover_colour" (one of the twelve new-look keys, such as "ink" for scripture) gives
 -- its Label cover that colour instead of the one from its ID (CLASSIC-COLOUR-1), also on a
 -- details_only re-run.
@@ -50,6 +55,35 @@ begin
   end if;
 end;
 $repair$;
+
+-- pg_temp.find_classic(work, titles): the live classic this work already is, or null.
+-- A work is found by its author, title, language and translator (Robert, 19 Dec 2026): by title and
+-- author alone, the French Hamlet replaced the text of the English one. "language" must be the
+-- story's own. Two codes are one language here: any two of the Chinese family (packs were retagged
+-- from zh to lzh after loading), and xx or ron, which no reader can pick and the loader corrects. A translator
+-- the pack and the story both name must be the same. A work that names no language is found by title
+-- and author, as before. "was_author" is the author's name as the pack had it when the
+-- work was loaded, so a corrected name doesn't make a second copy. The same function stands in load-classic.sql, tag-classic.sql and
+-- load-classic-atlas.sql, because each runs on its own; classic-finder.test.ts keeps them equal.
+create or replace function pg_temp.find_classic(work jsonb, titles text[],
+  chinese text[] default array['zh', 'lzh', 'zh-TW', 'zh-HK', 'yue', 'cmn']) returns uuid
+language sql stable as $finder$
+  select stories.id from public.stories
+  join public.classic_authors on classic_authors.id = stories.classic_author_id
+  left join public.classic_works on classic_works.story_id = stories.id
+  where classic_authors.name in (work ->> 'author', work ->> 'was_author') and stories.title = any (titles)
+    and stories.deleted_at is null and stories.edition_of_story_id is null
+    and (work ->> 'language' is null or stories.language_code = work ->> 'language'
+         or stories.language_code in ('xx', 'ron')
+         or (stories.language_code = any (chinese) and work ->> 'language' = any (chinese)))
+    and (work ->> 'translator_name' is null or classic_works.translator_name is null
+         or classic_works.translator_name = work ->> 'translator_name')
+  order by (classic_authors.name = work ->> 'author') desc, (stories.title = titles[1]) desc,
+    (stories.language_code is not distinct from work ->> 'language') desc,
+    (classic_works.translator_name is not distinct from work ->> 'translator_name') desc,
+    stories.created_at
+  limit 1;
+$finder$;
 
 create or replace function pg_temp.load_classic(work jsonb) returns text
 language plpgsql as $loader$
@@ -86,11 +120,7 @@ begin
   -- Its chapters go back to drafts, as admin_unpublish_classic() does, so staff can publish it
   -- again from Staff > Classics; nothing is deleted. A work not loaded yet is skipped.
   if work ? 'withdraw' then
-    select stories.id into saved_story_id from public.stories
-    join public.classic_works on classic_works.story_id = stories.id
-    join public.classic_authors on classic_authors.id = stories.classic_author_id
-    where classic_authors.name = work ->> 'author' and stories.title in (clean_title, old_title)
-      and stories.deleted_at is null and stories.edition_of_story_id is null;
+    saved_story_id := pg_temp.find_classic(work, array[clean_title, old_title]);
     if saved_story_id is null then
       return clean_title || ': not loaded, nothing to withdraw';
     end if;
@@ -104,18 +134,57 @@ begin
     end if;
     return clean_title || ': withdrawn (' || removed || ' chapters unpublished)';
   end if;
+  -- Step 1c: a work marked "delete" is a second copy of a classic (Robert, 19 Dec 2026: one full
+  -- entry stays, the other is deleted, not hidden). "keep" names the entry that stays: its title,
+  -- author and number of chapters. The copy goes only when that entry is another story with every
+  -- chapter live; otherwise it stays and the answer says why. It is deleted the way delete_my_story()
+  -- does it: gone for every reader at once, then erased for good by the nightly purge_deleted_stories()
+  -- after content_purge_days, with its saves and comments. Its classic_works row goes now, because
+  -- that row has no "on delete cascade" and would make the nightly purge fail.
+  if work ? 'delete' then
+    select stories.id into saved_story_id from public.stories
+    join public.classic_works on classic_works.story_id = stories.id
+    join public.classic_authors on classic_authors.id = stories.classic_author_id
+    where classic_authors.name = work ->> 'author' and stories.title in (clean_title, old_title)
+      and stories.language_code = work ->> 'language'
+      and stories.deleted_at is null and stories.edition_of_story_id is null;
+    if saved_story_id is null then
+      return clean_title || ': not loaded, nothing to delete';
+    end if;
+    if not exists (
+      select 1 from public.stories as kept
+      join public.classic_works on classic_works.story_id = kept.id
+      join public.classic_authors on classic_authors.id = kept.classic_author_id
+      where classic_authors.name = work #>> '{keep,author}' and kept.title = work #>> '{keep,title}'
+        and kept.language_code = work ->> 'language' and kept.id <> saved_story_id and kept.deleted_at is null
+        and (select count(*) from public.chapters where chapters.story_id = kept.id
+             and chapters.status = 'published' and chapters.deleted_at is null) = (work #>> '{keep,chapters}')::integer
+    ) then
+      return clean_title || ': NOT deleted, the entry to keep is not complete on the site';
+    end if;
+    if exists (select 1 from public.stories as editions
+               where editions.edition_of_story_id = saved_story_id and editions.deleted_at is null) then
+      return clean_title || ': NOT deleted, it has other editions';
+    end if;
+    update public.stories set deleted_at = now() where stories.id = saved_story_id;
+    update public.chapters set deleted_at = now()
+    where chapters.story_id = saved_story_id and chapters.deleted_at is null;
+    get diagnostics removed = row_count;
+    delete from public.classic_works where classic_works.story_id = saved_story_id;
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason)
+    values (owner_id, 'classics.deleted', 'stories', saved_story_id::text, classics_id,
+      'Second copy deleted: ' || (work ->> 'delete'));
+    return clean_title || ': deleted (' || removed || ' chapters)';
+  end if;
   -- Step 2: the author (one row per name). "author_died": null (a living or unknown author, such as
   -- a modern anthem's lyricist, LIVING-1) saves an author with no year of death.
   insert into public.classic_authors (name, died_year) values (work ->> 'author', (work ->> 'author_died')::integer)
   on conflict (name) do nothing;
   select classic_authors.id into author_id from public.classic_authors where classic_authors.name = work ->> 'author';
-  -- Step 3: the story, found again by title and author when an earlier part already made it.
+  -- Step 3: the story, found again by title, author, language and translator when an earlier part already made it.
   -- The first classics (the demo top-up of 24 Oct 2026) were published before Staff › Classics
   -- and have no classic_works row, so the row is not required here; Step 3c adds it.
-  select stories.id into saved_story_id from public.stories
-  where stories.classic_author_id = author_id and stories.title in (clean_title, old_title)
-    and stories.deleted_at is null and stories.edition_of_story_id is null
-  order by (stories.title = clean_title) desc limit 1;
+  saved_story_id := pg_temp.find_classic(work, array[clean_title, old_title]);
   -- A work sent only for its details is never created here (Step 3d keeps its text alone).
   if saved_story_id is null and coalesce((work ->> 'details_only')::boolean, false) then
     return clean_title || ': not found, nothing to save';
@@ -131,6 +200,7 @@ begin
   if saved_story_id is not null and exists (select 1 from public.stories where stories.id = saved_story_id
        and (stories.blurb is distinct from details ->> 'blurb'
             or stories.category_id is distinct from public.classic_story_category(details)
+            or stories.classic_author_id is distinct from author_id
             or stories.title is distinct from clean_title)) then
     -- Step 3a: a story already loaded keeps its settings; only a rewritten blurb and a new form
     -- (a play moved to Plays) are saved. The blurb is also the page's description for search
@@ -138,7 +208,7 @@ begin
     -- A title saved with the Romanian swap in another language gets its own letters back
     -- (CLASSICS-ALPHABET); its address (slug) stays, so links keep working.
     update public.stories set blurb = details ->> 'blurb', category_id = public.classic_story_category(details),
-      title = clean_title
+      title = clean_title, classic_author_id = author_id -- a corrected author name ("was_author")
     where stories.id = saved_story_id;
     insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
     values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
@@ -183,6 +253,20 @@ begin
     insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
     values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
       'Missing source added (Robert, 12 Dec 2026)', public.classic_work_json(saved_story_id));
+  end if;
+  -- Step 3f: two books once shared this title and author, and the other one made this entry (19 Dec
+  -- 2026). "replaces_source" lists the other books' addresses: only a source that is still one of
+  -- them is replaced by this book's own, with its translator credit, so one staff saved themselves stays.
+  if saved_story_id is not null and work ? 'replaces_source' and exists (select 1 from public.classic_works
+       where classic_works.story_id = saved_story_id and classic_works.source_url <> work ->> 'source_url'
+         and work -> 'replaces_source' ? classic_works.source_url) then
+    update public.classic_works set source_title = work ->> 'source_title', source_url = work ->> 'source_url',
+      translator_name = work ->> 'translator_name', translator_died_year = (work ->> 'translator_died_year')::integer,
+      translation_rights = work ->> 'translation_rights', first_published_year = (work ->> 'first_published')::integer
+    where classic_works.story_id = saved_story_id;
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+    values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
+      'Source of another edition with the same title corrected (19 Dec 2026)', public.classic_work_json(saved_story_id));
   end if;
   -- Step 3b: a work still protected in some countries (Orwell in the United States, Peter Pan in
   -- the United Kingdom; Robert, 27 Nov 2026) is hidden there through COUNTRY-1's column, which

@@ -292,4 +292,17 @@ In both hadith books, gradings added by modern editors are left out. Sunan an-Na
 - Printed page numbers are out of the running text in Cosmos (330), Insectivorous Plants (456) and Miscellaneous Writings (201). The section marks of The Republic of Plato stand in square brackets. 61 remarks by the people who typed the books are out.
 - ro-dec-critica-criticii: about 110 joined words are separated again; no letter changed.
 - Hurlbut's Bible Lessons is rebuilt from its web edition, so the pronunciation marks are real letters.
-- duplicates-on-staging.csv lists the books that are on staging twice, with the entry that should stay. Nothing on that list is unpublished or deleted: it waits for the owner. The loader can only unpublish, it has no delete step.
+- duplicates-on-staging.csv lists the books that are on staging twice, with the entry that should stay. The next section says what happens to them.
+
+## Books that overwrote each other, and the delete step (19 December)
+
+- The loader found a book by its title and author alone, so 96 groups of books that shared both replaced each other's text. Some of this dates from the November and 12 December loads: the English entries for Hamlet, Henry V and Richard II hold the French translation, and Coriolanus, Cymbeline, Macbeth and Othello the German one. The tags and Story Atlas loaders had the same fault; five German atlases share an entry with the English play.
+- All three loaders now find a book by title, author, language and translator (pg_temp.find_classic). scripts/classics/find-classic.check.sql proves in a throwaway database that a French and an English edition both survive, and classic-finder.test.ts keeps the three copies the same.
+- A translation into another language keeps its plain title ("Hamlet", "Macbeth"). 72 books that share language, title and author with another have a title that names the translator, edition, year or state, or their own title from the source page.
+- The translations are separate books, as the French and German plays already were. They are not linked as language editions of the original: the platform ties each chapter of an edition to one chapter of the original, and these are divided differently. That is a piece of work of its own.
+- An entry that took its source link or translator credit from the other book gets its own back ("replaces_source"); one that staff saved stays.
+- The books of these groups that are on staging load again at once, in their own pack (works-decowntext), so each entry gets its own text. The others load right the first time.
+- 15 rows were a second copy of the same text under the same title. They are out of the packs; nothing had to be deleted for them.
+- The lyricist of one Brazilian town had been copied to the town of the same name in another state. 22 hymns now carry the name their source page gives, or "Unknown lyricist" where it gives none.
+- The loader has a delete step for second copies, approved by the owner on 19 December. It deletes a copy only if the entry that stays is live and has all its chapters. works-dupdelete holds 20 of them and loads last. The first volume of What to Do? (census of Moscow, 2) is also inside the whole book, but it was an entry to keep on the approved list, so it stays until the owner decides. Their rows are out of the other packs and the tags, and dropped-on-load.csv lists them.
+- Pairs that looked alike but are different versions both stay: Rip Foster, Métella, Réflexions sur Rousseau, Blecher's Întâmplări, 玉壺野史 and 玉壺清話, two editions of the Rubaiyat, and Bobadilla's selected works beside Rojeces de Marte.
