@@ -86,8 +86,9 @@ function unitWords(unit: string | undefined, words: AmountWords): string {
 }
 
 /** The localStorage key for one chapter's ticks. */
-function ticksKey(chapterId: string): string {
-  return `recipe-ticks:${chapterId}`;
+function ticksKey(chapterId: string, list: string): string {
+  // A recipe's one list keeps the key it always had; a how-to's lists add their name (COOK-3b).
+  return list === '' ? `recipe-ticks:${chapterId}` : `recipe-ticks:${chapterId}:${list}`;
 }
 
 /**
@@ -95,11 +96,12 @@ function ticksKey(chapterId: string): string {
  * device"). Storage can be blocked (private windows): the ticks then last only for the visit.
  *
  * @param chapterId - the chapter's ID
- * @returns the ticked rows' places in the ingredients list
+ * @param list - which list of a how-to ("materials", "tools", "steps"); "" for a recipe's one
+ * @returns the ticked rows' places in the list
  */
-export function readTicks(chapterId: string): number[] {
+export function readTicks(chapterId: string, list = ''): number[] {
   try {
-    const stored = window.localStorage.getItem(ticksKey(chapterId));
+    const stored = window.localStorage.getItem(ticksKey(chapterId, list));
     if (stored === null) return [];
     const parsed: unknown = JSON.parse(stored);
     if (!Array.isArray(parsed)) return [];
@@ -114,11 +116,13 @@ export function readTicks(chapterId: string): number[] {
  *
  * @param chapterId - the chapter's ID
  * @param ticked - the ticked rows' places
+ * @param list - which list of a how-to; "" for a recipe's one
  */
-export function saveTicks(chapterId: string, ticked: readonly number[]): void {
+export function saveTicks(chapterId: string, ticked: readonly number[], list = ''): void {
   try {
-    if (ticked.length === 0) window.localStorage.removeItem(ticksKey(chapterId));
-    else window.localStorage.setItem(ticksKey(chapterId), JSON.stringify(ticked));
+    const key = ticksKey(chapterId, list);
+    if (ticked.length === 0) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, JSON.stringify(ticked));
   } catch {
     // Storage blocked: the ticks stay on screen for this visit only.
   }

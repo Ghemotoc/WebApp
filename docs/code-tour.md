@@ -2738,6 +2738,14 @@ The liquid glass Library board draws "Your lists": lists of stories a reader mak
 - Switching: into How-to, the paragraphs become steps while the guide is empty; out of it, the guide's Markdown goes into the editor; Recipe to How-to does both, so the recipe's words reach the guide's steps.
 - Tests: `src/features/writing/lib/howToDraft.test.ts` (with the Markdown), `components/HowToFieldsEditor.test.tsx`, `lib/fieldLayoutSwitching.test.ts`.
 
+## The how-to reader (COOK-3b; board K02-HowToChapter)
+
+- What a reader sees: a How-to chapter shows its fields in place of the text: a facts row (Difficulty, Time, Makes), Materials and Tools side by side from 768 px with a tick button on every row ("Got it"), Safety notes with a shield, always before the steps, numbered Steps with a tick ("Done: step N") and the writer's check line under a step, then The story behind it with the writer's pen name or @username. One "Clear ticks" empties all three lists.
+- Where it lives: `src/features/reading/recipe/` beside the recipe reader (`HowToChapter.tsx`, the lazy entry, and `HowToFactsRow.tsx`, `HowToLists.tsx`, `HowToSafetyNotes.tsx`, `HowToSteps.tsx`, `TickButton.tsx`; `howToReading.ts` for reading the fields and writing amounts); texts in the same lazy `recipes` namespace (`howTo.*`); copy protection through `useCopyProtection`.
+- How a guide reaches the page: as a recipe. `ReadingPaper`'s `RecipeOrText` picks the lazy view from `FIELD_VIEWS` by `layout` (`recipe` or `how_to`), so each loads its own chunk and the chapter reader's first download doesn't grow. While it loads, or when the fields can't be read (or hold neither materials nor steps), the chapter's Markdown text shows.
+- Ticks live only in this browser (`localStorage`, keys `recipe-ticks:<chapter id>:materials`, `:tools` and `:steps`, through `useRecipeTicks(chapterId, list)`); nothing is sent. Guides don't scale, so amounts show as typed.
+- Tests: `src/features/reading/recipe/HowToChapter.test.tsx` (with `howToReading`).
+
 ## The play editor (LAYOUTS-2; board D14-EditorPlay)
 
 - What a writer sees in a play: the bar "Formatting, play layout" (Bold, Italic, Act or scene, Character, Line, Direction, fn, Undo), names in a 148 px column beside their lines (above them on phones), directions in italics at the line's edge, a tag at the right margin saying what Enter does, names suggested under a name from the story's cast, and the Characters panel in the right column (in the plan's sheet below 1024 px); on phones the cast rides above the bar as chips.
