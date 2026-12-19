@@ -12,10 +12,11 @@
  * visitor can use before joining: Try the editor (TryEditorBlock) and Read a first chapter now
  * (FirstChapterBlock). The Plans page's cards and table (PLANS-1, board A10b) are PlanCardsBlock
  * and PlanTableBlock. LANDING-FIX-1b adds each page's signature section (SignatureBlockView):
- * three ways, story shelves, a noticeboard, a term timeline and a facts table.
+ * three ways, story shelves, a noticeboard, a term timeline and a facts table. ABOUT-3 adds the
+ * About us page's nine sections (about/AboutBlockView.tsx, a lazy chunk).
  * Who shows it: LandingPageView. What it calls: CmsMarkdown and the shared formatters.
  */
-import type { ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 
 import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
 import { formatCalendarDate } from '@/lib/local-time';
@@ -25,7 +26,7 @@ import { safeLandingLink } from '@/schemas/landingPages';
 import type { LandingExtras } from '../api/landingPages';
 import { wordsOf } from '../lib/blocks';
 import { isBuilderKind } from '../lib/builderKinds';
-import { isSignatureKind } from '../lib/heroLook';
+import { isAboutKind, isSignatureKind } from '../lib/heroLook';
 import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 
 import { BuilderBlockView } from './BuilderBlocks';
@@ -38,6 +39,12 @@ import { PlanTableBlock } from './PlanTableBlock';
 import { RemindMeBlock } from './RemindMeBlock';
 import { SignatureBlockView } from './SignatureBlocks';
 import { TryEditorBlock } from './TryEditorBlock';
+
+/**
+ * The About us page's sections (ABOUT-3), loaded only on a page that has one, so their code never
+ * weighs on the other pages.
+ */
+const AboutBlockView = lazy(() => import('./about/AboutBlockView'));
 
 /** What a block needs: the block and the language the visitor reads. */
 interface BlockProps {
@@ -188,6 +195,31 @@ function ExtrasOrTextBlock(props: LandingBlockViewProps) {
 }
 
 /**
+ * Draws a block that belongs to one of the block families kept in their own files: the page
+ * builder's blocks, each landing page's signature section and the About us page's sections.
+ *
+ * @returns the block, or null when its kind belongs to none of them
+ */
+function familyBlockView(props: LandingBlockViewProps): ReactNode {
+  const { block, language } = props;
+  // The page builder's blocks (S1-E11-34) live in BuilderBlocks.tsx.
+  if (isBuilderKind(block.kind)) return <BuilderBlockView {...props} />;
+  // Each landing page's signature section (LANDING-FIX-1b) lives in SignatureBlocks.tsx.
+  if (isSignatureKind(block.kind)) {
+    return <SignatureBlockView block={block} language={language} isPreview={props.isPreview} />;
+  }
+  // The About us page's own sections (ABOUT-3) live in about/; nothing shows while they load.
+  if (isAboutKind(block.kind)) {
+    return (
+      <Suspense fallback={null}>
+        <AboutBlockView block={block} language={language} />
+      </Suspense>
+    );
+  }
+  return null;
+}
+
+/**
  * Renders one block by its kind. The hero is drawn by LandingPageView, around the page title.
  *
  * @returns the block, or nothing for the hero
@@ -202,11 +234,7 @@ export function LandingBlockView(props: LandingBlockViewProps) {
   // The Plans page's blocks (PLANS-1, board A10b).
   if (block.kind === 'plan_cards') return <PlanCardsBlock block={block} language={language} />;
   if (block.kind === 'plan_table') return <PlanTableBlock block={block} language={language} />;
-  // The page builder's blocks (S1-E11-34) live in BuilderBlocks.tsx.
-  if (isBuilderKind(block.kind)) return <BuilderBlockView {...props} />;
-  // Each landing page's signature section (LANDING-FIX-1b) lives in SignatureBlocks.tsx.
-  if (isSignatureKind(block.kind)) {
-    return <SignatureBlockView block={block} language={language} isPreview={props.isPreview} />;
-  }
+  const familyView = familyBlockView(props);
+  if (familyView !== null) return familyView;
   return <ExtrasOrTextBlock {...props} />;
 }

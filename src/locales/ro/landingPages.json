@@ -31,7 +31,16 @@
     "story_shelves": "Rafturi cu povești",
     "noticeboard": "Avizier",
     "timeline": "Cronologie",
-    "facts_table": "Tabel cu fapte"
+    "facts_table": "Tabel cu fapte",
+    "mission_values": "Misiune și valori",
+    "name_meanings": "Sensurile numelui",
+    "founder_story": "Povestea fondatorului",
+    "person_facts": "Persoană și fapte",
+    "big_numbers": "Cifre mari",
+    "goal_cards": "Carduri cu obiective",
+    "journey": "Drum",
+    "icon_tiles": "Plăci cu pictograme",
+    "help_band": "Bandă de ajutor"
   },
   "languages": {
     "ro": "Română",
@@ -179,7 +188,28 @@
       "forums_heading": "Rândul despre forumuri",
       "forums": "Discuții din forumuri",
       "spaces_heading": "Rândul despre spații",
-      "spaces": "Spații"
+      "spaces": "Spații",
+      "mission_label": "Eticheta misiunii",
+      "mission": "Misiune",
+      "vision_label": "Eticheta viziunii",
+      "vision": "Viziune",
+      "values": "Valori",
+      "meanings": "Sensuri",
+      "name": "Nume",
+      "role": "Rol",
+      "photo_alt": "Descrierea fotografiei (text alternativ)",
+      "statement": "Afirmație",
+      "fact_lines": "Fapte",
+      "numbers": "Cifre",
+      "sources": "Surse",
+      "goals": "Obiective",
+      "stops": "Opriri",
+      "here_label": "Eticheta pentru azi",
+      "end_when": "Final deschis: când",
+      "end_title": "Final deschis: titlu",
+      "end_words": "Final deschis: text",
+      "tiles": "Plăci",
+      "ways": "Moduri de a ajuta"
     },
     "problems": {
       "empty": "completează câmpul",
@@ -219,7 +249,8 @@
       "plans_unequal": "ambele limbi au nevoie de același număr de carduri",
       "rows_unequal": "ambele limbi au nevoie de aceleași planuri și aceleași rânduri, în aceeași ordine",
       "showcase_unknown": "Alege una dintre cele patru imagini sau niciuna.",
-      "lines_wrong_number": "numărul de rânduri e în afara limitelor din indicație sau diferă între limbi"
+      "lines_wrong_number": "numărul de rânduri e în afara limitelor din indicație sau diferă între limbi",
+      "bad_line": "un rând nu urmează formatul din indicație sau numește o pictogramă, o fotografie ori un obiectiv pe care pagina nu le are"
     },
     "failures": {
       "take_down_before_show_from": "Data scoaterii trebuie să fie după data „Afișează de la”.",
@@ -310,14 +341,24 @@
       "rows": "„# Grup” începe un grup. Fiecare alt rând este „Funcție | Beneficiu | câte o valoare pentru fiecare plan | indicație (opțional)”. ✓ desenează o bifă, ✗ un x gri; orice altceva apare ca text.",
       "forums": "Câte o discuție pe rând: „Titlu | unde este”. Între 1 și 6 rânduri, la fel de multe în ambele limbi.",
       "spaces": "Câte un spațiu pe rând: „Nume | ce este”. Între 1 și 6 rânduri, la fel de multe în ambele limbi.",
-      "facts": "Câte un fapt pe rând: „Început îngroșat | restul”. Cel mult 4 rânduri, la fel de multe în ambele limbi."
+      "facts": "Câte un fapt pe rând: „Început îngroșat | restul”. Cel mult 4 rânduri, la fel de multe în ambele limbi.",
+      "values": "O valoare pe rând: „Titlu | text | fotografie | credit”. Fotografie: notebook, journal sau road. Exact 3 rânduri.",
+      "meanings": "Un sens pe rând: „Nume | sens | imagine”. Imagine: yarn, fluff, cat sau paper. 2 până la 4 rânduri.",
+      "fact_lines": "Un fapt pe rând: „pictogramă | text”. 1 până la 8 rânduri. Pictograme: pen, chat, book, spark, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
+      "numbers": "O cifră pe rând: „valoare | text”. 2 până la 4 rânduri.",
+      "sources": "O sursă pe rând: „etichetă | https://adresă”. Până la 6 rânduri.",
+      "goals": "Un obiectiv pe rând: „număr | nume | text”. Obiectiv: 4, 5, 8, 10 sau 16. Până la 5 rânduri; **îngroșat** merge în text.",
+      "stops": "O oprire pe rând: „pictogramă | când | titlu | text”; adaugă „| now” după oprirea de azi. 2 până la 10 rânduri. Pictograme: pen, chat, book, spark, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
+      "tiles": "O placă pe rând: „pictogramă | titlu | text”. 2 până la 4 rânduri. Pictograme: pen, chat, book, spark, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
+      "ways": "Un mod pe rând: „pictogramă | titlu | text”. Pictograme: pen, chat, book, spark, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail."
     },
     "showcase": {
       "none": "Fără imagine",
       "editor": "Editorul",
       "reader": "Cititorul, noaptea",
       "forum": "O discuție pe forum",
-      "class_space": "Un spațiu de clasă"
+      "class_space": "Un spațiu de clasă",
+      "cover_wall": "Un perete de coperți"
     },
     "buttonDirect": "Butonul deschide linkul și pentru vizitatori, fără înscriere înainte"
   },
@@ -384,7 +425,16 @@
     "story_shelves": "Rafturile În tendințe și Terminate, cu povești reale.",
     "noticeboard": "Discuții din forumuri și spații prinse una lângă alta, apoi câteva fapte.",
     "timeline": "Între doi și șase pași la rând, fiecare cu o etichetă scurtă, un nume și un rând.",
-    "facts_table": "Între două și opt întrebări cu răspunsuri scurte, într-un tabel."
+    "facts_table": "Între două și opt întrebări cu răspunsuri scurte, într-un tabel.",
+    "mission_values": "Misiunea și viziunea alăturate, apoi trei valori, fiecare cu o fotografie în spate.",
+    "name_meanings": "Plăci cu imagini; apăsarea uneia arată ce înseamnă numele. Alături poate sta un citat.",
+    "founder_story": "O fotografie lângă un citat mare și restul poveștii.",
+    "person_facts": "Un titlu, o afirmație îngroșată, un link și o listă de fapte cu pictograme.",
+    "big_numbers": "Două până la patru cifre mari, un paragraf sub ele și sursele.",
+    "goal_cards": "Până la cinci carduri cu obiective ONU și pictogramele oficiale.",
+    "journey": "Opriri pe un fir, cu ziua de azi marcată, care se termină deschis.",
+    "icon_tiles": "Două până la patru plăci, fiecare cu o pictogramă, un titlu și un rând.",
+    "help_band": "O bandă închisă la culoare cu moduri de a ajuta și un buton de email."
   },
   "adminPage": {
     "documentTitle": "Constructorul de pagini",
@@ -556,5 +606,13 @@
   "noticeboard": {
     "thread": "Discuție",
     "space": "Spațiu"
+  },
+  "about": {
+    "pause": "Pauză",
+    "play": "Pornește",
+    "coverName": "{{title}} de {{writer}}",
+    "meaningsLabel": "Ce înseamnă numele",
+    "waysLabel": "Moduri de a ajuta",
+    "sources": "Surse"
   }
 }

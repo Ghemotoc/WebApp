@@ -23,7 +23,7 @@ import { ShowcaseForum } from './ShowcaseForum';
 import { ShowcaseReader } from './ShowcaseReader';
 
 /** The address each drawing shows in its browser bar, after the site's domain. */
-const addressPaths: Record<LandingShowcaseKind, string> = {
+const addressPaths: Record<Exclude<LandingShowcaseKind, 'cover_wall'>, string> = {
   editor: '/write',
   reader: '/read',
   forum: '/forums',
@@ -64,7 +64,8 @@ function BrowserBar({ path }: { path: string }) {
  */
 export function LandingShowcase({ hero, language }: LandingShowcaseProps) {
   const kind = hero.showcase;
-  if (kind === undefined) return null;
+  // The About us cover wall (ABOUT-3) is a hero look of its own, CoverWallHero, not a drawing.
+  if (kind === undefined || kind === 'cover_wall') return null;
   // Step 1: the words inside the picture and its description, in the visitor's language.
   const words = showcaseWordsOf(hero, language);
   const description = wordsOf(hero, language, 'showcase_alt');

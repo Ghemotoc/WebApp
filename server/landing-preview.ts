@@ -196,6 +196,33 @@ export function landingPreviewColour(theme: string | undefined): string {
 }
 
 /**
+ * Puts the site's name into a landing page's preview where staff wrote "{{productName}}" (the
+ * name is a setting, never typed into page text; CLAUDE.md, names and domains). The site's name
+ * comes from index.html's title, which the build fills from src/config/brand.ts.
+ * ABOUT-3: the About us page's search title and description name the product.
+ *
+ * @param preview - the page's preview
+ * @param siteName - the site's name
+ * @returns the preview with the name filled in
+ */
+export function landingPreviewWithSiteName(
+  preview: LandingPreview,
+  siteName: string,
+): LandingPreview {
+  const named = (text: string) => text.replaceAll('{{productName}}', siteName);
+  const visible =
+    preview.visible === undefined
+      ? undefined
+      : { heading: named(preview.visible.heading), intro: named(preview.visible.intro) };
+  return {
+    ...preview,
+    title: named(preview.title),
+    description: named(preview.description),
+    visible,
+  };
+}
+
+/**
  * Asks the database for a landing page's preview.
  *
  * @param settings - the Supabase address and public anon key
@@ -358,8 +385,10 @@ export async function handleLandingLink(
       headers,
     });
   }
-  // Step 4: the tags; the canonical address carries no query (no tracking codes, S1-E4-05) and,
-  // for an older address, names the page with its place (SEO-FIX-1).
+  // Step 4: the site's name in place of "{{productName}}" (ABOUT-3: the About us page's search
+  // title names the product), then the tags; the canonical address carries no query (no tracking
+  // codes, S1-E4-05) and, for an older address, names the page with its place (SEO-FIX-1).
+  preview = landingPreviewWithSiteName(preview, siteNameOf(html));
   if (preview.isHidden) headers.set('X-Robots-Tag', 'noindex');
   const tags = landingHeadTags(preview, {
     url: landingCanonicalOf(url),

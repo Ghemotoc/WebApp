@@ -231,3 +231,24 @@ describe('handleLandingLink', () => {
     );
   });
 });
+
+describe('landingPreviewWithSiteName (ABOUT-3)', () => {
+  it('puts the site’s name where staff wrote {{productName}}, in the head and the first HTML', async () => {
+    const preview: LandingPreview = {
+      title: 'About {{productName}}',
+      description: 'Who makes {{productName}} and why.',
+      colour: 'plum',
+      isHidden: false,
+      visible: { heading: 'About {{productName}}', intro: 'Why {{productName}} exists.' },
+    };
+    const response = await handleLandingLink(
+      new Request('https://example.test/c/about'),
+      fakeHost(preview),
+    );
+    const html = await response.text();
+    expect(html).toContain('<meta property="og:title" content="About Brand">');
+    expect(html).toContain('content="Who makes Brand and why."');
+    expect(html).toContain('<h1>About Brand</h1><p>Why Brand exists.</p>');
+    expect(html).not.toContain('{{productName}}');
+  });
+});
