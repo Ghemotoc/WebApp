@@ -26865,6 +26865,30 @@ COMMENT ON FUNCTION "public"."conversation_with"("other_handle" "text") IS 'One 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."cookbook_genre_counts"("language" "text" DEFAULT NULL::"text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with listed as (
+    -- Step 1: the open list once, only the books in one of the four genres.
+    select listed_rows.genre_slugs
+    from public.listed_stories('updated', null, null, null, language) as listed_rows
+    where listed_rows.genre_slugs && array['cookery', 'crafts_and_making', 'home_and_garden', 'food_writing']
+  )
+  -- Step 2: one count per door (a book in two of them counts in both).
+  select jsonb_object_agg(doors.slug, (
+    select count(*) from listed where listed.genre_slugs @> array[doors.slug]))
+  from unnest(array['cookery', 'crafts_and_making', 'home_and_garden', 'food_writing']) as doors(slug);
+$$;
+
+
+ALTER FUNCTION "public"."cookbook_genre_counts"("language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cookbook_genre_counts"("language" "text") IS 'How many books this reader may see in each of the four genre doors under the Cookbooks and guides shelf: cookery, crafts_and_making, home_and_garden and food_writing (COOK-4e, board K06).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."cookbook_print"("story_slug" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -35455,14 +35479,14 @@ CREATE OR REPLACE FUNCTION "public"."is_story_list_kind"("list_kind" "text") RET
     AS $$
   select list_kind in ('updated', 'new', 'popular', 'rising', 'completed', 'category', 'tag',
     'following', 'writer', 'search', 'classics', 'library', 'picked', 'reader_library', 'shared', 'reading_list',
-    'trending', 'classic_author');
+    'trending', 'classic_author', 'cookbooks');
 $$;
 
 
 ALTER FUNCTION "public"."is_story_list_kind"("list_kind" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."is_story_list_kind"("list_kind" "text") IS 'Internal: the story lists browse_stories() accepts (S1-E5-06, GAPS-6, AUDIT-2, AUTHOR-1a).';
+COMMENT ON FUNCTION "public"."is_story_list_kind"("list_kind" "text") IS 'Internal: the story lists browse_stories() accepts (S1-E5-06, GAPS-6, AUDIT-2, AUTHOR-1a, COOK-4e).';
 
 
 
@@ -39399,6 +39423,8 @@ CREATE OR REPLACE FUNCTION "public"."list_holds_story"("target" "public"."storie
       and (split_part(list_key, ':', 2) = ''
            or public.classic_work_kind_group(coalesce(target.edition_of_story_id, target.id))
               = split_part(list_key, ':', 2)), false)
+    -- COOK-4e (boards K06 and K06b): cookbooks and guides, narrowed by the genre page's chips.
+    when 'cookbooks' then public.story_has_cookbook_chapter(target.id, list_key)
     -- S1-E4-03: one shelf of the caller's own library.
     when 'library' then exists (
       select 1 from public.library_entries
@@ -39436,7 +39462,7 @@ $_$;
 ALTER FUNCTION "public"."list_holds_story"("target" "public"."stories", "list_kind" "text", "list_key" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."list_holds_story"("target" "public"."stories", "list_kind" "text", "list_key" "text") IS 'Internal: does a story belong to a list, before the reader''s rules (S1-E5-01, GAPS-6, AUDIT-2, AUTHOR-1a).';
+COMMENT ON FUNCTION "public"."list_holds_story"("target" "public"."stories", "list_kind" "text", "list_key" "text") IS 'Internal: does a story belong to a list, before the reader''s rules (S1-E5-01, GAPS-6, AUDIT-2, AUTHOR-1a, COOK-4e).';
 
 
 
@@ -66329,6 +66355,24 @@ COMMENT ON FUNCTION "public"."story_comment_total"("target_story_id" "uuid") IS 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_cookbook_kind"("target_story_id" "uuid") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when public.story_has_cookbook_chapter(target_story_id, 'recipes') then 'recipes'
+    when public.story_has_cookbook_chapter(target_story_id, 'how_to') then 'steps'
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."story_cookbook_kind"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_cookbook_kind"("target_story_id" "uuid") IS 'Internal: recipes for a book with a published recipe, steps for one with only how-to guides, else null (COOK-4e).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_country_signals"() RETURNS TABLE("story_id" "uuid", "country_code" "text", "reads" double precision, "raw_reads" bigint, "likes" double precision, "comments" double precision, "read_through" double precision)
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -66641,6 +66685,50 @@ ALTER FUNCTION "public"."story_genre_name"("target_story_id" "uuid", "story_lang
 
 
 COMMENT ON FUNCTION "public"."story_genre_name"("target_story_id" "uuid", "story_language" "text") IS 'CALM-9s, STORYLABELS-1, TAGLINKS-1: a story''s first genre in its language, else its first tag''s linked genre, else its first approved recommended tag.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_has_cookbook_chapter"("target_story_id" "uuid", "wanted" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with words as (
+    select array_remove(string_to_array(replace(coalesce(wanted, ''), ' ', ''), ','), '') as list
+  )
+  select case
+    -- Step 1: a word the list doesn't know (a changed address) holds nothing.
+    when exists (
+      select 1 from words cross join unnest(words.list) as word
+      where word not in ('recipes', 'how_to', 'vegetarian', 'quick')) then false
+    -- Step 2: one published chapter, not taken away by moderators, that passes every chip.
+    else exists (
+      select 1 from public.chapters cross join words
+      where chapters.story_id = target_story_id
+        and chapters.status = 'published'
+        and chapters.deleted_at is null
+        and chapters.layout in ('recipe', 'how_to')
+        -- Recipes and How-to: with neither picked, both kinds count.
+        and (not (words.list && array['recipes', 'how_to'])
+             or (chapters.layout = 'recipe' and 'recipes' = any (words.list))
+             or (chapters.layout = 'how_to' and 'how_to' = any (words.list)))
+        -- Vegetarian: a recipe ticked vegetarian or vegan (vegan counts as vegetarian, COOK-4c).
+        and (not ('vegetarian' = any (words.list))
+             or (chapters.layout = 'recipe'
+                 and coalesce(chapters.published_layout_fields -> 'diet', '[]'::jsonb)
+                     ?| array['vegetarian', 'vegan']))
+        -- Under 30 min: a known total below 30; a chapter without times never passes.
+        and (not ('quick' = any (words.list))
+             or (public.layout_fields_summary(chapters.layout, chapters.published_layout_fields)
+                 ->> 'total_minutes')::numeric < 30)
+        and not public.is_moderated_away('chapter', chapters.id))
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."story_has_cookbook_chapter"("target_story_id" "uuid", "wanted" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_has_cookbook_chapter"("target_story_id" "uuid", "wanted" "text") IS 'Internal: whether a book has a published recipe or how-to chapter passing the genre page''s chips (recipes, how_to, vegetarian, quick) (COOK-4e).';
 
 
 
@@ -67134,14 +67222,17 @@ CREATE OR REPLACE FUNCTION "public"."story_list_row_extras"("list_kind" "text", 
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select jsonb_build_object('reads', public.story_read_total(target_story_id));
+  select jsonb_build_object('reads', public.story_read_total(target_story_id))
+    || case when list_kind = 'cookbooks'
+         then jsonb_build_object('cookbook_kind', public.story_cookbook_kind(target_story_id))
+         else '{}'::jsonb end;
 $$;
 
 
 ALTER FUNCTION "public"."story_list_row_extras"("list_kind" "text", "target_story_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_list_row_extras"("list_kind" "text", "target_story_id" "uuid") IS 'Internal: the fields a story list adds to its cards: the reads total, on every list (user story 1.8, NEWLOOK-4a).';
+COMMENT ON FUNCTION "public"."story_list_row_extras"("list_kind" "text", "target_story_id" "uuid") IS 'Internal: the fields a story list adds to its cards: the reads total, on every list, and the kind of book on the cookbooks list (user story 1.8, NEWLOOK-4a, COOK-4e).';
 
 
 
@@ -91654,6 +91745,12 @@ GRANT ALL ON FUNCTION "public"."conversation_with"("other_handle" "text") TO "au
 
 
 
+REVOKE ALL ON FUNCTION "public"."cookbook_genre_counts"("language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."cookbook_genre_counts"("language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."cookbook_genre_counts"("language" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."cookbook_print"("story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."cookbook_print"("story_slug" "text") TO "authenticated";
 
@@ -96968,6 +97065,10 @@ REVOKE ALL ON FUNCTION "public"."story_comment_total"("target_story_id" "uuid") 
 
 
 
+REVOKE ALL ON FUNCTION "public"."story_cookbook_kind"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."story_country_signals"() FROM PUBLIC;
 
 
@@ -97003,6 +97104,10 @@ REVOKE ALL ON FUNCTION "public"."story_follower_count_of"("target_story_id" "uui
 
 
 REVOKE ALL ON FUNCTION "public"."story_genre_name"("target_story_id" "uuid", "story_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_has_cookbook_chapter"("target_story_id" "uuid", "wanted" "text") FROM PUBLIC;
 
 
 

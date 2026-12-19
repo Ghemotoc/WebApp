@@ -67,6 +67,9 @@
     <string name="discovery__lists__risingLead">De la scriitori care publică de curând.</string>
     <string name="discovery__lists__classicsLead">Opere din domeniul public, gratuite pentru totdeauna.</string>
     <string name="discovery__lists__sharedLead">Cele mai trimise în ultimele 7 zile.</string>
+    <string name="discovery__lists__cookbooks">Cărți de bucate și ghiduri</string>
+    <string name="discovery__lists__cookbooksEyebrow">Rețete și ghiduri</string>
+    <string name="discovery__lists__cookbooksLead">Cărți de bucate și ghiduri practice, câte o rețetă sau un proiect pe capitol.</string>
     <!-- %1 = translator -->
     <string name="discovery__card__translatedBy">Tradus de %1$s</string>
     <string name="discovery__card__appOnly">Doar în aplicație</string>
@@ -80,6 +83,8 @@
     <string name="discovery__card__newStory">Poveste nouă</string>
     <!-- %1 = number -->
     <string name="discovery__card__newChapter">Capitolul %1$s, nou</string>
+    <string name="discovery__card__cookbookKind__recipes">Carte de bucate</string>
+    <string name="discovery__card__cookbookKind__steps">Ghid</string>
     <!-- %1 = writer, %2 = count -->
     <plurals name="discovery__card__meta">
         <item quantity="one">%1$s · %2$s capitol</item>
@@ -319,5 +324,17 @@
         <item quantity="one">%1$s carte, gratuită și completă</item>
         <item quantity="few">%1$s cărți, gratuite și complete</item>
         <item quantity="other">%1$s de cărți, gratuite și complete</item>
+    </plurals>
+    <string name="discovery__cookbooks__doorsLabel">Genuri de cărți de bucate</string>
+    <string name="discovery__cookbooks__chipsLabel">Arată doar</string>
+    <string name="discovery__cookbooks__chips__recipes">Rețete</string>
+    <string name="discovery__cookbooks__chips__how_to">Ghiduri</string>
+    <string name="discovery__cookbooks__chips__vegetarian">Vegetarian</string>
+    <string name="discovery__cookbooks__chips__quick">Sub 30 min</string>
+    <!-- %1 = count -->
+    <plurals name="discovery__cookbooks__books">
+        <item quantity="one">%1$s carte</item>
+        <item quantity="few">%1$s cărți</item>
+        <item quantity="other">%1$s de cărți</item>
     </plurals>
 </resources>
