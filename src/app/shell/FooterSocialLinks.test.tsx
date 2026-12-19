@@ -6,15 +6,15 @@ import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { brand } from '@/config/brand';
+import { footerSocialProfiles } from '@/config/footerSocialProfiles';
 import { brandSocialProfiles } from '@/config/socialProfiles';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 import FooterSocialLinks from './FooterSocialLinks';
-import { footerSocialLinks } from './footerSocialList';
 
 describe('FooterSocialLinks', () => {
   it('shows TikTok, Instagram, YouTube and X in that order and nothing else', () => {
-    expect(footerSocialLinks().map((link) => link.network)).toEqual([
+    expect(footerSocialProfiles.map((link) => link.network)).toEqual([
       'tiktok',
       'instagram',
       'youtube',
@@ -23,7 +23,7 @@ describe('FooterSocialLinks', () => {
   });
 
   it('takes every address from the brand list, never from the component', () => {
-    for (const link of footerSocialLinks()) {
+    for (const link of footerSocialProfiles) {
       const profile = brandSocialProfiles.find((entry) => entry.network === link.network);
       expect(link.url).toBe(profile?.url);
     }

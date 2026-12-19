@@ -80,8 +80,9 @@ const reviewedHosts: Record<string, string> = {
   'pagead2.googlesyndication.com':
     'the AdSense script; only when a network slot is in view (ADR 0014)',
   localhost: 'a placeholder base address inside React Router and the local Supabase in development',
-  // The official social profiles (src/config/socialProfiles.ts, SOCIAL-FOOT-1 and SEO-SAMEAS-1):
-  // plain links people follow from the footer; nothing is loaded from them (no embeds, rule 7).
+  // The official social profiles (src/config/socialProfiles.ts and footerSocialProfiles.ts,
+  // SOCIAL-FOOT-1 and SEO-SAMEAS-1): plain links people follow from the footer; nothing is
+  // loaded from them (no embeds, rule 7).
   'www.tiktok.com': 'link to the official TikTok profile; never loaded',
   'www.instagram.com': 'link to the official Instagram profile; never loaded',
   'x.com': 'link to the official X profile; never loaded',

@@ -10,12 +10,14 @@
  * as a CSS mask over a box filled with the current text colour (white on the footer, day and
  * night). The files load with the footer, so the page's first download carries no path data.
  * Decorative: hidden from screen readers, so the link around it carries the accessible name.
- * Who uses it: FooterSocialLinks. What it calls: nothing.
+ * Who uses it: FooterSocialLinks. What it calls: nothing (the network names are a type only).
  */
 import type { CSSProperties } from 'react';
 
-/** The networks the footer shows a glyph for (board J36). */
-export type SocialGlyphNetwork = 'tiktok' | 'instagram' | 'youtube' | 'x';
+import type { FooterSocialNetwork } from '@/config/footerSocialProfiles';
+
+/** The networks the footer shows a glyph for (board J36), as the brand config names them. */
+export type SocialGlyphNetwork = FooterSocialNetwork;
 
 /**
  * Draws a network's glyph at the size given (default 20 px, board J36), in the current text colour.

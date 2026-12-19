@@ -5,15 +5,17 @@
  *
  * Where things go: the home page's Organization data names every profile as `sameAs`, so search
  * engines and AI search tie the profiles to the site (server/website-head.ts, SEO-SAMEAS-1); the
- * footer's social row shows four of them (src/app/shell/footerSocialList.ts, SOCIAL-FOOT-1).
+ * footer's social row shows the first four, which live in src/config/footerSocialProfiles.ts so the
+ * footer downloads only those (SOCIAL-FOOT-1).
  * Nine profiles use the handle @writeonghemotoc; LinkedIn and eYou keep their older addresses,
  * because those networks don't allow the rename (Robert, 19 Dec 2026, GROWTH thread).
  * Not a VITE_ variable: a list doesn't fit one, and it changes only with the accounts themselves.
  */
+import { footerSocialProfiles } from './footerSocialProfiles';
 
 /** One official profile of the product on a social network. */
 export interface SocialProfile {
-  /** The network, as a stable key the footer picks by. */
+  /** The network, as a stable key. */
   network:
     | 'tiktok'
     | 'instagram'
@@ -32,12 +34,9 @@ export interface SocialProfile {
   url: string;
 }
 
-/** Every official profile. */
+/** Every official profile: the footer's four first, then the rest. */
 export const brandSocialProfiles: readonly SocialProfile[] = [
-  { network: 'tiktok', name: 'TikTok', url: 'https://www.tiktok.com/@writeonghemotoc' },
-  { network: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/writeonghemotoc/' },
-  { network: 'youtube', name: 'YouTube', url: 'https://www.youtube.com/@writeonghemotoc' },
-  { network: 'x', name: 'X', url: 'https://x.com/writeonghemotoc' },
+  ...footerSocialProfiles,
   { network: 'threads', name: 'Threads', url: 'https://www.threads.com/@writeonghemotoc' },
   {
     network: 'bluesky',
