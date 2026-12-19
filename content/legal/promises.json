@@ -17,10 +17,6 @@
         {
           "kind": "question",
           "key": "who-can-join"
-        },
-        {
-          "kind": "landing_page",
-          "key": "about"
         }
       ]
     },

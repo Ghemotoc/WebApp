@@ -1397,6 +1397,64 @@ COMMENT ON TYPE "public"."writer_rank" IS 'New writer (first chapter), Writer (5
 
 
 
+CREATE OR REPLACE FUNCTION "public"."about_cover_wall"() RETURNS "jsonb"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with classics_account as (
+    select profiles.id from public.profiles
+    where profiles.handle = (public.setting_value('classics_account_handle') #>> '{}')
+      and profiles.deleted_at is null
+  ),
+  open_stories as (
+    select stories.id, stories.user_id, stories.hidden_in_countries,
+           stories.user_id in (select classics_account.id from classics_account) as is_classic
+    from public.stories
+    where stories.rating = 'all_ages'
+      and stories.deleted_at is null
+      and stories.visibility = 'public'
+      and not stories.class_only
+  ),
+  member_pool as (
+    select * from open_stories where not open_stories.is_classic order by random() limit 60
+  ),
+  classic_pool as (
+    select * from open_stories where open_stories.is_classic order by random() limit 60
+  ),
+  members_picked as (
+    select member_pool.id from member_pool
+    where public.featured_ineligible_reason(member_pool.id) is null
+      and public.age_band_of(member_pool.user_id) = '18_plus'
+      and not public.story_hidden_here(member_pool.hidden_in_countries, member_pool.user_id)
+    limit 9
+  ),
+  classics_picked as (
+    select classic_pool.id from classic_pool
+    where public.featured_ineligible_reason(classic_pool.id) is null
+      and not public.story_hidden_here(classic_pool.hidden_in_countries, classic_pool.user_id)
+    limit 18
+  ),
+  wall as (
+    select chosen.id from (
+      select members_picked.id, 0 as turn from members_picked
+      union all
+      select classics_picked.id, 1 as turn from classics_picked
+    ) as chosen
+    order by chosen.turn, random()
+    limit 18
+  )
+  select coalesce(jsonb_agg(public.story_card_json(wall.id) order by random()), '[]'::jsonb)
+  from wall;
+$$;
+
+
+ALTER FUNCTION "public"."about_cover_wall"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."about_cover_wall"() IS 'Up to 18 story covers for the About us hero, shuffled on every call: All ages, public, members aged 18 or over and classics, never hidden here (ABOUT-3).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."abuse_image_file_may_go"("bucket" "text", "path" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -36481,6 +36539,97 @@ COMMENT ON FUNCTION "public"."keep_story_genres_within_rating"() IS 'Trigger: an
 
 
 
+CREATE OR REPLACE FUNCTION "public"."landing_about_lines_problems"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer, "line_pattern" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := array[public.landing_lines_problem(block, block_path, field_name, fewest, most)];
+  language_code text;
+  line text;
+  line_number integer;
+begin
+  -- Step 1: every line of each language must match the field's format.
+  foreach language_code in array array['ro', 'en'] loop
+    line_number := 0;
+    foreach line in array public.landing_plan_lines(block #>> array[language_code, field_name]) loop
+      if line !~ line_pattern then
+        problems := problems || (block_path || '.' || language_code || '.' || field_name || '.' || line_number || ':bad_line');
+      end if;
+      line_number := line_number + 1;
+    end loop;
+  end loop;
+  -- A fine count gives null, which array_remove takes out.
+  return array_remove(problems, null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."landing_about_lines_problems"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer, "line_pattern" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_about_lines_problems"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer, "line_pattern" "text") IS 'Internal: an About us block''s line-by-line field with the wrong number of lines or a line in the wrong format (ABOUT-3).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_about_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+declare
+  block_kind text := block ->> 'kind';
+  -- The pieces of the patterns: an icon, a part with words and a part that may be empty.
+  icon text := '\s*(pen|chat|book|spark|news|hands|building|bookmark|cap|library|globe|heart|languages|key|no_ai|eye_off|person_check|code|coins|mail)\s*';
+  words text := '[^|]*[^|[:space:]][^|]*';
+  any_words text := '[^|]*';
+  problems text[] := '{}';
+  block_link text := btrim(coalesce(block ->> 'link', ''));
+begin
+  -- Step 1: each kind's lines.
+  problems := case block_kind
+    when 'mission_values' then public.landing_about_lines_problems(block, block_path, 'values', 3, 3,
+      '^' || words || '\|' || any_words || '\|\s*(notebook|journal|road)\s*\|' || any_words || '$')
+    when 'name_meanings' then public.landing_about_lines_problems(block, block_path, 'meanings', 2, 4,
+      '^' || words || '\|' || any_words || '\|\s*(yarn|fluff|cat|paper)\s*$')
+    when 'person_facts' then public.landing_about_lines_problems(block, block_path, 'fact_lines', 1, 8,
+      '^' || icon || '\|' || words || '$')
+    when 'big_numbers' then
+      public.landing_about_lines_problems(block, block_path, 'numbers', 2, 4,
+        '^' || words || '\|' || any_words || '$')
+      || public.landing_about_lines_problems(block, block_path, 'sources', 0, 6,
+        '^' || words || '\|\s*https://[^[:space:]|]+\s*$')
+    when 'goal_cards' then public.landing_about_lines_problems(block, block_path, 'goals', 1, 5,
+      '^\s*(4|5|8|10|16)\s*\|' || words || '\|' || any_words || '$')
+    when 'journey' then public.landing_about_lines_problems(block, block_path, 'stops', 2, 10,
+      '^' || icon || '\|' || any_words || '\|' || words || '\|' || any_words || '(\|\s*now\s*)?$')
+    when 'icon_tiles' then public.landing_about_lines_problems(block, block_path, 'tiles', 2, 4,
+      '^' || icon || '\|' || words || '\|' || any_words || '$')
+    when 'help_band' then public.landing_about_lines_problems(block, block_path, 'ways', 1, 4,
+      '^' || icon || '\|' || words || '\|' || any_words || '$')
+    else '{}'::text[]
+  end;
+  -- Step 2: Meet Robert's and the UN goals' link, when either language shows its words.
+  if block_kind in ('person_facts', 'goal_cards')
+     and (btrim(coalesce(block #>> '{ro,link_label}', '')) <> ''
+          or btrim(coalesce(block #>> '{en,link_label}', '')) <> '') then
+    if block_link = '' then
+      problems := problems || (block_path || '.link:empty');
+    elsif block_link !~ '^(/([a-z0-9_-][a-z0-9/_-]*)?|https://[^\s]+)$' then
+      problems := problems || (block_path || '.link:bad_link');
+    end if;
+  end if;
+  return problems;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."landing_about_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_about_problems"("block" "jsonb", "block_path" "text") IS 'Internal: the problems of the About us page''s blocks beyond their text fields: their line formats and links (ABOUT-3).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") RETURNS "text"[]
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -36488,7 +36637,8 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_extra_problems"("block" "json
 declare
   problems text[] := public.landing_block_extra_problems_before_hero(block, block_path)
                      || public.landing_plan_problems(block, block_path)
-                     || public.landing_signature_problems(block, block_path);
+                     || public.landing_signature_problems(block, block_path)
+                     || public.landing_about_problems(block, block_path);
   hero_link text := btrim(coalesce(block ->> 'link', ''));
   showcase_kind text := btrim(coalesce(block ->> 'showcase', ''));
   has_button boolean;
@@ -36498,9 +36648,10 @@ begin
     return problems;
   end if;
   -- Step 1 (LANDING-CTA): a product picture is one we draw, and says what it shows in both
-  -- languages, because a screen reader reads that description instead of the drawing.
+  -- languages, because a screen reader reads that description instead of the drawing. ABOUT-3:
+  -- the About us wall of covers is one of them; its description names the wall.
   if showcase_kind <> '' then
-    if showcase_kind not in ('editor', 'reader', 'forum', 'class_space') then
+    if showcase_kind not in ('editor', 'reader', 'forum', 'class_space', 'cover_wall') then
       problems := problems || (block_path || '.showcase:unknown');
     end if;
     foreach language_code in array array['ro', 'en'] loop
@@ -36508,6 +36659,10 @@ begin
         problems := problems || (block_path || '.' || language_code || '.showcase_alt:empty');
       end if;
     end loop;
+  end if;
+  -- ABOUT-3: the cover wall's button jumps to the journey on the same page, so it has no link.
+  if showcase_kind = 'cover_wall' then
+    return problems;
   end if;
   -- Step 2: a hero needs a link only when either language shows a button.
   has_button := btrim(coalesce(block #>> '{ro,button_label}', '')) <> ''
@@ -36531,7 +36686,7 @@ $_$;
 ALTER FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan and signature blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b).';
+COMMENT ON FUNCTION "public"."landing_block_extra_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a landing page block''s problems beyond its text fields, a hero''s button link, product picture and the plan, signature and About us blocks'' lines included (S1-E11-14, BOOKS-A10, LANDING-CTA, PLANS-1, LANDING-FIX-1b, ABOUT-3).';
 
 
 
@@ -36692,14 +36847,39 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_field_rules"() RETURNS TABLE(
     ('noticeboard', 'facts', 400, false),
     -- LANDING-FIX-1b: Classes' term on one line and the facts a head teacher asks (board A10gp).
     ('timeline', 'heading', 80, true),
-    ('facts_table', 'heading', 80, true);
+    ('facts_table', 'heading', 80, true),
+    -- ABOUT-3 (About us, board v5.8): the About us page's own sections. Their line-by-line
+    -- fields are checked by landing_about_problems().
+    ('mission_values', 'heading', 80, true), ('mission_values', 'mission_label', 40, true),
+    ('mission_values', 'mission', 200, true), ('mission_values', 'vision_label', 40, true),
+    ('mission_values', 'vision', 200, true), ('mission_values', 'values', 1200, true),
+    ('name_meanings', 'heading', 80, true), ('name_meanings', 'intro', 300, false),
+    ('name_meanings', 'meanings', 1200, true), ('name_meanings', 'quote', 200, false),
+    ('founder_story', 'quote', 300, true), ('founder_story', 'body', 2000, true),
+    ('founder_story', 'name', 40, true), ('founder_story', 'role', 40, false),
+    ('founder_story', 'photo_alt', 200, true),
+    ('person_facts', 'heading', 80, true), ('person_facts', 'statement', 200, false),
+    ('person_facts', 'body', 400, false), ('person_facts', 'link_label', 40, false),
+    ('person_facts', 'fact_lines', 1500, true),
+    ('big_numbers', 'heading', 80, true), ('big_numbers', 'numbers', 1200, true),
+    ('big_numbers', 'body', 600, false), ('big_numbers', 'sources', 1200, false),
+    ('goal_cards', 'heading', 80, true), ('goal_cards', 'intro', 300, false),
+    ('goal_cards', 'goals', 2500, true), ('goal_cards', 'note', 200, false),
+    ('goal_cards', 'link_label', 40, false),
+    ('journey', 'heading', 80, true), ('journey', 'intro', 300, false),
+    ('journey', 'stops', 3000, true), ('journey', 'here_label', 40, false),
+    ('journey', 'end_when', 40, false), ('journey', 'end_title', 80, false),
+    ('journey', 'end_words', 300, false),
+    ('icon_tiles', 'heading', 80, true), ('icon_tiles', 'tiles', 1500, true),
+    ('help_band', 'heading', 80, true), ('help_band', 'body', 800, false),
+    ('help_band', 'ways', 2000, true), ('help_band', 'button_label', 60, false);
 $$;
 
 
 ALTER FUNCTION "public"."landing_block_field_rules"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA adds the product picture words, a quote''s note, try_editor and first_chapter; PLANS-1 adds Plan cards and Plan table; LANDING-FIX-1b adds the hero''s facts, three_ways, story_shelves, noticeboard, timeline and facts_table).';
+COMMENT ON FUNCTION "public"."landing_block_field_rules"() IS 'Internal: the text fields of each landing page block, with their limits (S1-E11-14; LANDING-CTA adds the product picture words, a quote''s note, try_editor and first_chapter; PLANS-1 adds Plan cards and Plan table; LANDING-FIX-1b adds the hero''s facts, three_ways, story_shelves, noticeboard, timeline and facts_table; ABOUT-3 adds the About us sections).';
 
 
 
@@ -88629,6 +88809,12 @@ GRANT USAGE ON SCHEMA "public" TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."about_cover_wall"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."about_cover_wall"() TO "anon";
+GRANT ALL ON FUNCTION "public"."about_cover_wall"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."abuse_image_file_may_go"("bucket" "text", "path" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."abuse_image_file_may_go"("bucket" "text", "path" "text") TO "authenticated";
 
@@ -93159,6 +93345,14 @@ REVOKE ALL ON FUNCTION "public"."keep_sign_up_sketch"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."keep_story_genres_within_rating"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_about_lines_problems"("block" "jsonb", "block_path" "text", "field_name" "text", "fewest" integer, "most" integer, "line_pattern" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_about_problems"("block" "jsonb", "block_path" "text") FROM PUBLIC;
 
 
 

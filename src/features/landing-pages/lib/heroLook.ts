@@ -12,14 +12,16 @@
  *   forum        Together: the yellow card tint and the conversation drawn large (board A10fp).
  *   class_space  Classes: Isabelline, the class space in a laptop frame and the facts a head
  *                teacher needs beside the title (board A10gp).
+ *   cover_wall   About us (ABOUT-3, board v5.8): the lilac band with a slowly drifting wall of real
+ *                story covers, shuffled on every visit (CoverWallHero, a lazy chunk).
  *   plain        Any other page (contests, campaigns): the older open hero of board A10.
  * Who calls it: LandingPageView (to leave the moved block out of the list) and LandingHero (to
  * draw it). What it calls: nothing.
  */
 import type { LandingBlock, LandingBlockKind } from '@/schemas/landingPages';
 
-/** The five hero looks. */
-export type HeroLook = 'editor' | 'reader' | 'forum' | 'class_space' | 'plain';
+/** The six hero looks. */
+export type HeroLook = 'editor' | 'reader' | 'forum' | 'class_space' | 'cover_wall' | 'plain';
 
 /**
  * The look a hero takes from its product picture.
@@ -71,4 +73,30 @@ export const signatureKinds: readonly LandingBlockKind[] = [
  */
 export function isSignatureKind(kind: LandingBlockKind): boolean {
   return signatureKinds.includes(kind);
+}
+
+/**
+ * The About us page's own sections (ABOUT-3, board v5.8), drawn by the lazy chunk
+ * components/about/AboutBlockView.tsx so their code loads only on that page.
+ */
+export const aboutKinds: readonly LandingBlockKind[] = [
+  'mission_values',
+  'name_meanings',
+  'founder_story',
+  'person_facts',
+  'big_numbers',
+  'goal_cards',
+  'journey',
+  'icon_tiles',
+  'help_band',
+];
+
+/**
+ * Says whether a block kind is one of the About us page's sections.
+ *
+ * @param kind - the block's kind
+ * @returns true for the nine ABOUT-3 kinds
+ */
+export function isAboutKind(kind: LandingBlockKind): boolean {
+  return aboutKinds.includes(kind);
 }

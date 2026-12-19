@@ -12879,6 +12879,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      about_cover_wall: { Args: Record<PropertyKey, never>; Returns: Json };
       abuse_image_file_may_go: { Args: { bucket: string; path: string }; Returns: boolean };
       accept_current_legal_versions: {
         Args: { document_slugs: string[]; reading_language?: string };
@@ -17483,6 +17484,18 @@ export type Database = {
       };
       jsonb_values_text: { Args: { document: Json }; Returns: string };
       keep_setting: { Args: { default_value: number; setting_key: string }; Returns: number };
+      landing_about_lines_problems: {
+        Args: {
+          block: Json;
+          block_path: string;
+          fewest: number;
+          field_name: string;
+          line_pattern: string;
+          most: number;
+        };
+        Returns: string[];
+      };
+      landing_about_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_block_extra_problems: {
         Args: { block: Json; block_path: string };
         Returns: string[];

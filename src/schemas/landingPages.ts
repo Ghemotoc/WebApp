@@ -57,6 +57,18 @@ export const landingBlockKinds = [
   'noticeboard',
   'timeline',
   'facts_table',
+  // ABOUT-3 (About us rebuild, board v5.8 approved by Robert, 19 Dec 2026, 16:29 UTC): the About
+  // us page's own sections. Each list is one line per item ("Title | words"), like the plan and
+  // signature blocks; lib/aboutLines.ts reads them and landing_about_problems() checks them.
+  'mission_values',
+  'name_meanings',
+  'founder_story',
+  'person_facts',
+  'big_numbers',
+  'goal_cards',
+  'journey',
+  'icon_tiles',
+  'help_band',
 ] as const;
 export type LandingBlockKind = (typeof landingBlockKinds)[number];
 
@@ -66,17 +78,34 @@ export type LandingBlockKind = (typeof landingBlockKinds)[number];
  */
 export const landingBlockFamilies = [
   { family: 'top', kinds: ['hero'] },
-  { family: 'words', kinds: ['text', 'picture_text', 'quote'] },
+  {
+    family: 'words',
+    // ABOUT-3: the About us page's founder story, mission and values, and the name's meanings.
+    kinds: ['text', 'picture_text', 'quote', 'founder_story', 'mission_values', 'name_meanings'],
+  },
   // LANDING-CTA: the two blocks a visitor can use before joining (boards A10d and A10e).
   { family: 'try', kinds: ['try_editor', 'first_chapter', 'three_ways'] },
   {
     family: 'lists',
-    kinds: ['cards', 'steps', 'questions', 'timeline', 'facts_table', 'noticeboard'],
+    kinds: [
+      'cards',
+      'steps',
+      'questions',
+      'timeline',
+      'facts_table',
+      'noticeboard',
+      // ABOUT-3: the About us page's lists.
+      'person_facts',
+      'big_numbers',
+      'goal_cards',
+      'journey',
+      'icon_tiles',
+    ],
   },
   { family: 'contest', kinds: ['key_dates', 'who_can_enter', 'prize', 'how_to_enter', 'rules'] },
   { family: 'stories', kinds: ['featured', 'story_shelves'] },
   { family: 'plans', kinds: ['plan_cards', 'plan_table'] },
-  { family: 'ending', kinds: ['call_to_action', 'remind_me'] },
+  { family: 'ending', kinds: ['call_to_action', 'remind_me', 'help_band'] },
 ] as const satisfies readonly { family: string; kinds: readonly LandingBlockKind[] }[];
 export type LandingBlockFamily = (typeof landingBlockFamilies)[number]['family'];
 
@@ -228,6 +257,68 @@ export const landingFieldRules: Record<
   // LANDING-FIX-1b (board A10g): a term week by week, and the facts a head teacher asks first.
   timeline: [{ field: 'heading', longest: 80, isRequired: true }],
   facts_table: [{ field: 'heading', longest: 80, isRequired: true }],
+  // ABOUT-3 (About us, board v5.8): the line formats are in lib/aboutLines.ts and in
+  // …about3_about_us_rebuild.sql, which checks them before publishing.
+  mission_values: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'mission_label', longest: 40, isRequired: true },
+    { field: 'mission', longest: 200, isRequired: true },
+    { field: 'vision_label', longest: 40, isRequired: true },
+    { field: 'vision', longest: 200, isRequired: true },
+    { field: 'values', longest: 1200, isRequired: true },
+  ],
+  name_meanings: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'intro', longest: 300, isRequired: false },
+    { field: 'meanings', longest: 1200, isRequired: true },
+    { field: 'quote', longest: 200, isRequired: false },
+  ],
+  founder_story: [
+    { field: 'quote', longest: 300, isRequired: true },
+    { field: 'body', longest: 2000, isRequired: true },
+    { field: 'name', longest: 40, isRequired: true },
+    { field: 'role', longest: 40, isRequired: false },
+    { field: 'photo_alt', longest: 200, isRequired: true },
+  ],
+  person_facts: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'statement', longest: 200, isRequired: false },
+    { field: 'body', longest: 400, isRequired: false },
+    { field: 'link_label', longest: 40, isRequired: false },
+    { field: 'fact_lines', longest: 1500, isRequired: true },
+  ],
+  big_numbers: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'numbers', longest: 1200, isRequired: true },
+    { field: 'body', longest: 600, isRequired: false },
+    { field: 'sources', longest: 1200, isRequired: false },
+  ],
+  goal_cards: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'intro', longest: 300, isRequired: false },
+    { field: 'goals', longest: 2500, isRequired: true },
+    { field: 'note', longest: 200, isRequired: false },
+    { field: 'link_label', longest: 40, isRequired: false },
+  ],
+  journey: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'intro', longest: 300, isRequired: false },
+    { field: 'stops', longest: 3000, isRequired: true },
+    { field: 'here_label', longest: 40, isRequired: false },
+    { field: 'end_when', longest: 40, isRequired: false },
+    { field: 'end_title', longest: 80, isRequired: false },
+    { field: 'end_words', longest: 300, isRequired: false },
+  ],
+  icon_tiles: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'tiles', longest: 1500, isRequired: true },
+  ],
+  help_band: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 800, isRequired: false },
+    { field: 'ways', longest: 2000, isRequired: true },
+    { field: 'button_label', longest: 60, isRequired: false },
+  ],
 };
 
 /**
@@ -236,7 +327,14 @@ export const landingFieldRules: Record<
  * class space, each a faithful drawing of our own screen with the words staff write in the
  * showcase_* fields. The same list is in landing_block_extra_problems().
  */
-export const landingShowcaseKinds = ['editor', 'reader', 'forum', 'class_space'] as const;
+export const landingShowcaseKinds = [
+  'editor',
+  'reader',
+  'forum',
+  'class_space',
+  // ABOUT-3 (About us hero, board v5.8): a wall of real story covers, shuffled on every visit.
+  'cover_wall',
+] as const;
 export type LandingShowcaseKind = (typeof landingShowcaseKinds)[number];
 
 /** The blocks that may carry a picture, and the longest its alt text may be (part a2a). */
@@ -265,7 +363,14 @@ export function safeLandingLink(link: string | undefined): string {
  * The blocks that link somewhere: one of our pages or an https address. The hero's link is where
  * its buttons go, needed only when it has one (BOOKS-A10).
  */
-export const landingLinkKinds: readonly LandingBlockKind[] = ['rules', 'call_to_action', 'hero'];
+export const landingLinkKinds: readonly LandingBlockKind[] = [
+  'rules',
+  'call_to_action',
+  'hero',
+  // ABOUT-3: Meet Robert's LinkedIn button and the UN goals' "About the goals" link.
+  'person_facts',
+  'goal_cards',
+];
 
 /** The blocks made of a list of entries (a title and a few words each), and how many each holds. */
 export const landingEntryCounts = {
@@ -284,6 +389,16 @@ export const landingLineCounts: Record<string, { fewest: number; most: number }>
   forums: { fewest: 1, most: 6 },
   spaces: { fewest: 1, most: 6 },
   facts: { fewest: 0, most: 4 },
+  // ABOUT-3 (About us, board v5.8): the same limits as landing_about_problems().
+  values: { fewest: 3, most: 3 },
+  meanings: { fewest: 2, most: 4 },
+  fact_lines: { fewest: 1, most: 8 },
+  numbers: { fewest: 2, most: 4 },
+  sources: { fewest: 0, most: 6 },
+  goals: { fewest: 1, most: 5 },
+  stops: { fewest: 2, most: 10 },
+  tiles: { fewest: 2, most: 4 },
+  ways: { fewest: 1, most: 4 },
 };
 export type LandingEntryKind = keyof typeof landingEntryCounts;
 

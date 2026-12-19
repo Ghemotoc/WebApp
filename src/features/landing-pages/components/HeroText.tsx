@@ -103,7 +103,7 @@ function HeroNote({ hero, language }: Pick<HeroTextProps, 'hero' | 'language'>) 
  *
  * @returns the heading
  */
-function HeroTitle({
+export function HeroTitle({
   hero,
   language,
   titleSize,
