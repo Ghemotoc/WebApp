@@ -216,3 +216,12 @@ In both hadith books, gradings added by modern editors are left out. Sunan an-Na
 - sa-dec-mahabharatam: the Kumbakonam edition, all 18 parvas, 2,315 cantos, about 1,016,000 words, one chapter each.
 - Lines the site had skipped were found by comparing canto by canto with scans of the same edition and put back; 20 cantos were typed from the print. Misprints of the edition stay as printed.
 - Not checkable against a scan, so checked by verse numbers only: the Virata parva (78 cantos), 3.299 to 3.315 and two lines of 12.139.
+
+## Twenty books rebuilt with their real chapters (19 December)
+
+- Wallace's Island Life lacked chapters IV to VIII: the plain text edition it came from lacks them too. It is rebuilt from the web edition of the same source, 35,000 words longer.
+- Nineteen more books were cut at every small heading, or had chapters that were only a signature or a title. They are now divided by the chapters of the printed book: The Testimony of the Rocks, Isis Unveiled, Zoonomia, John the Baptist, the discourses on the Gospel of St. John, The Bible and Polygamy, Wanda, Ilmasota, A Plain Introduction to the Criticism of the New Testament, The Revision Revised, The Golden Bough, Franklin's Memoirs and his letters on electricity in French, Aeschylus, Voltaire's Philosophical Dictionary, Strauss's Life of Jesus, Le monde tel qu'il sera, Psychologische Typen and Occasion for Disaster.
+- Works printed in two or three volumes hold all their volumes in one book. The volume number is out of the titles of Zoonomia and Franklin's Memoirs.
+- Each book was compared word by word with the earlier pack. Only contents lists, title pages, adverts and other people's memorials are missing.
+- Chapters over 95,000 letters are still split into parts because of the chapter limit.
+- Books already on staging get a copy in decrepair before the last repair run.
