@@ -63,7 +63,10 @@ import { usePoemAlignment } from '../hooks/usePoemAlignment';
 import { usePoemSettings } from '../hooks/usePoemSettings';
 import { usePlayCaret } from '../hooks/usePlayCaret';
 import { useRememberedCaret } from '../hooks/useRememberedCaret';
+import { useRecipeFields } from '../hooks/useRecipeFields';
 import type { DeviceDraft } from '../lib/draftStore';
+import { markdownToPlainText } from '../lib/chapterMarkdown';
+import { recipeSwitchHandlers } from '../lib/recipeSwitching';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
 import { ChapterHistoryView } from './ChapterHistoryView';
@@ -80,6 +83,8 @@ import { PlayCastPanel } from './PlayCastPanel';
 import { PoemPanel } from './PoemPanel';
 import { PlayNameBar } from './PlayNameBar';
 import { PublishPanel } from './PublishPanel';
+import { RecipeFieldsEditor } from './RecipeFieldsEditor';
+import { RecipeTicksBox } from './RecipeTicksBox';
 import { publishChapterLine } from '../lib/publishChapterLine';
 import { SaveStatus } from './SaveStatus';
 
@@ -159,6 +164,74 @@ function usePoemBox(chapter: MyChapter) {
   return { poemAlignment: usePoemAlignment(chapter), poemSettings: usePoemSettings(chapter) };
 }
 
+/** What the Layout and recipe boxes need from the loaded editor. */
+interface LayoutAndRecipeLinks {
+  /** Marks the draft as changed, so autosave saves it. */
+  markChanged: () => void;
+  /** The TipTap editor, read when the writer switches to or from Recipe. */
+  readEditing: () => ReturnType<typeof useChapterEditor>;
+  /** Shows a new word count under the paper. */
+  setWordCount: (count: number) => void;
+}
+
+/**
+ * The chapter's Layout (LAYOUTS-1: Prose, Play, Poem, Recipe, How-to) and a Recipe chapter's
+ * boxes (COOK-2a, board K04). Switching to Recipe turns the text into steps when the recipe is
+ * empty; switching back loads the recipe's Markdown into the editor (lib/recipeSwitching.ts).
+ *
+ * @param chapter - the chapter being edited
+ * @param links - how to mark changes, reach the editor and show the word count
+ * @returns recipe (useRecipeFields), layout (useChapterLayout) and isRecipe()
+ */
+function useLayoutAndRecipe(chapter: MyChapter, links: LayoutAndRecipeLinks) {
+  // Each change in a recipe box is a change to the draft, and its words count.
+  const recipe = useRecipeFields({
+    saved: chapter.draftLayoutFields,
+    onChange: () => {
+      links.markChanged();
+      links.setWordCount(countWords(markdownToPlainText(recipe.readMarkdown())));
+    },
+  });
+  const layout = useChapterLayout(
+    chapter,
+    recipeSwitchHandlers({
+      recipe,
+      markChanged: links.markChanged,
+      readEditing: links.readEditing,
+      onTextChanged: (text) => links.setWordCount(countWords(text)),
+    }),
+  );
+  /** True while the chapter is a recipe. */
+  const isRecipe = () => layout.layout === 'recipe';
+  return { recipe, layout, isRecipe };
+}
+
+/**
+ * The helpers around the chapter text: the remembered caret (design books item 17), the
+ * footnotes (BOOKS-D05b, board D13), a play's cast and caret (LAYOUTS-2, board D14) and a poem's
+ * "This poem" box (board D15).
+ *
+ * @param chapter - the chapter being edited
+ * @param editor - the TipTap editor (null until it starts)
+ * @param layout - the chapter's Layout, so the play caret runs only in a play
+ * @returns footnotes, playCast, playCaret and poemBox
+ */
+function useTextHelpers(
+  chapter: MyChapter,
+  editor: ReturnType<typeof useChapterEditor>['editor'],
+  layout: string,
+) {
+  // The caret comes back where the writer left it in this story.
+  useRememberedCaret(editor, chapter.story.slug, chapter.code);
+  const footnotes = useFootnoteEditing(editor);
+  // The Characters panel and the suggested names.
+  const playCast = usePlayCast(chapter.story.slug, editor);
+  const playCaret = usePlayCaret(editor, layout === 'play');
+  // Alignment, line numbers for readers and own rating.
+  const poemBox = usePoemBox(chapter);
+  return { footnotes, playCast, playCaret, ...poemBox };
+}
+
 /** The loaded editor's state: the title, the word count, the TipTap editor and the autosave. */
 function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
   const { t } = useEditorTranslation();
@@ -171,11 +244,17 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     chapterCode: chapter.code,
     initialVersion: start.version,
     startsWithChanges: start.hasUnsavedText,
-    readDraft: () => ({ title, body: editing.readBody() }),
+    // A recipe's text is written from its boxes (COOK-2a); every other layout's is the editor's.
+    readDraft: () => ({ title, body: isRecipe() ? recipe.readMarkdown() : editing.readBody() }),
+    readLayoutFields: () => (isRecipe() ? recipe.readFields() : null),
     isOnline,
   });
-  // The Layout (LAYOUTS-1): Prose, Play or Poem; the editor and the saved Markdown follow it.
-  const layout = useChapterLayout(chapter);
+  // The Layout (LAYOUTS-1) and, for a Recipe, its boxes (COOK-2a, board K04).
+  const { recipe, layout, isRecipe } = useLayoutAndRecipe(chapter, {
+    markChanged: () => autosave.markChanged(),
+    readEditing: () => editing,
+    setWordCount,
+  });
   // The kind (CHAPTER-KINDS): Chapter, Prologue, Epilogue and the rest; only Chapter is numbered.
   const kind = useChapterKind(chapter);
   const editing = useChapterEditor({
@@ -192,15 +271,8 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     // Leaving the text saves at once (board 4.3: "when you click away from the text").
     onBlur: () => void autosave.saveNow(),
   });
-  // Design books item 17: the caret comes back where the writer left it in this story.
-  useRememberedCaret(editing.editor, chapter.story.slug, chapter.code);
-  // The chapter's footnotes and the open note (BOOKS-D05b, board D13).
-  const footnotes = useFootnoteEditing(editing.editor);
-  // A play's cast and caret (LAYOUTS-2, board D14): the Characters panel, the suggested names.
-  const playCast = usePlayCast(chapter.story.slug, editing.editor);
-  const playCaret = usePlayCaret(editing.editor, layout.layout === 'play');
-  // A poem's "This poem" box (board D15): alignment, line numbers for readers and own rating.
-  const poemBox = usePoemBox(chapter);
+  // The caret, footnotes, a play's cast and caret, and a poem's box.
+  const textHelpers = useTextHelpers(chapter, editing.editor, layout.layout);
   /** A title change: keep it and mark the draft as changed. */
   function changeTitle(value: string) {
     setTitle(value);
@@ -224,10 +296,8 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     replaceText,
     layout,
     kind,
-    footnotes,
-    playCast,
-    playCaret,
-    ...poemBox,
+    recipe,
+    ...textHelpers,
   };
 }
 
@@ -321,8 +391,8 @@ function usePanels() {
 }
 
 /**
- * The layout's own box: a play's Characters (board D14), a poem's "This poem" (board D15), or
- * nothing for prose.
+ * The layout's own box: a play's Characters (board D14), a poem's "This poem" (board D15), a
+ * recipe's "This recipe" (board K04), or nothing for prose.
  */
 function LayoutPanel({
   loaded,
@@ -332,6 +402,8 @@ function LayoutPanel({
   story: MyStory | null;
 }) {
   const editor = loaded.editing.editor;
+  // COOK-2a: a recipe's "This recipe" box, its allergens and diets (board K04).
+  if (loaded.layout.layout === 'recipe') return <RecipeTicksBox recipe={loaded.recipe} />;
   if (loaded.layout.layout === 'play') {
     return <PlayCastPanel editor={editor} cast={loaded.playCast} caret={loaded.playCaret} />;
   }
@@ -455,13 +527,19 @@ function PaperColumn(props: {
         kind={loaded.kind}
         poemAlignment={loaded.poemAlignment.alignment}
         wordCount={loaded.wordCount}
+        // A recipe has no formatting bar: its boxes are plain fields (COOK-2a, board K04).
+        recipeEditor={
+          loaded.layout.layout === 'recipe' ? <RecipeFieldsEditor recipe={loaded.recipe} /> : null
+        }
         toolbar={
-          <PaperToolbar
-            chapter={chapter}
-            loaded={loaded}
-            onOpenPlan={props.onOpenPlan}
-            onOpenHistory={props.onOpenHistory}
-          />
+          loaded.layout.layout !== 'recipe' && (
+            <PaperToolbar
+              chapter={chapter}
+              loaded={loaded}
+              onOpenPlan={props.onOpenPlan}
+              onOpenHistory={props.onOpenHistory}
+            />
+          )
         }
         hasChoices={!isWide}
         footnotes={loaded.footnotes}
@@ -762,7 +840,13 @@ function EditorColumns(props: EditorColumnsProps) {
 function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorStart }) {
   const loaded = useLoadedEditor(chapter, start);
   const conflict = useConflictChoices(loaded);
-  const publishing = useChapterPublishing(chapter, loaded.autosave);
+  // A recipe checks its own fields before going live, so a refused publish
+  // lists what is missing beside each field (COOK-2a).
+  const publishing = useChapterPublishing(
+    chapter,
+    loaded.autosave,
+    () => loaded.layout.layout !== 'recipe' || loaded.recipe.checkBeforePublish(),
+  );
   const panels = usePanels();
   const story = useStoryOfChapter(chapter);
   const editorHistory = useLoadedHistory(chapter, loaded);

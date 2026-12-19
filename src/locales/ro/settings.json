@@ -70,6 +70,10 @@
       "picture_check": {
         "label": "Verificarea imaginilor",
         "description": "Cât e pornită, fiecare imagine încărcată așteaptă verificarea și, unde cer regulile, un moderator, înainte s-o vadă altcineva. Oprită deocamdată (Robert, 18 dec. 2026)."
+      },
+      "recipe_templates": {
+        "label": "Șabloane de rețetă și ghid",
+        "description": "Oferă așezarea Rețetă la capitolele de non-ficțiune. Capitolele care sunt deja Rețetă sau Ghid își păstrează așezarea oricum."
       }
     }
   },
