@@ -4594,3 +4594,15 @@
 {"id": "tr-de-coriolanus", "author": "William Shakespeare", "title": "Coriolanus", "genres": ["plays"], "tags": ["honour", "politics", "war", "17th century"]}
 {"id": "tr-de-timon-von-athen", "author": "William Shakespeare", "title": "Timon von Athen", "genres": ["plays"], "tags": ["wealth", "friendship", "betrayal", "17th century"]}
 {"id": "en-an-autobiography-anthony-trollope", "author": "Anthony Trollope", "title": "An Autobiography", "genres": ["autobiography"], "tags": ["art and artists", "ambition", "education", "19th century"]}
+{"id": "de-the-people-of-seldwyla", "author": "Gottfried Keller", "title": "Die Leute von Seldwyla", "genres": ["short_stories", "literary_fiction"], "tags": ["love", "social class", "humour", "19th century"]}
+{"id": "es-solitudes", "author": "Luis de Góngora", "title": "Soledades", "genres": ["narrative_poetry", "nature_poetry"], "tags": ["nature", "journey", "rural life", "17th century"]}
+{"id": "fr-the-characters", "author": "Jean de La Bruyère", "title": "Les Caractères", "genres": ["literary_essays", "satire"], "tags": ["morality", "power", "social class", "17th century"]}
+{"id": "fr-the-heptameron", "author": "Marguerite de Navarre", "title": "L'Heptaméron", "genres": ["short_stories"], "tags": ["love", "desire", "betrayal", "16th century"]}
+{"id": "it-marco-visconti", "author": "Tommaso Grossi", "title": "Marco Visconti", "genres": ["historical_fiction", "romance"], "tags": ["love", "power", "history", "19th century"]}
+{"id": "it-the-tale-of-tales-pentamerone", "author": "Giambattista Basile", "title": "Lo cunto de li cunti", "genres": ["fairy_tales", "folklore"], "tags": ["magic", "folk tradition", "humour", "17th century"]}
+{"id": "nl-emblems-of-morals-and-love", "author": "Jacob Cats", "title": "Sinne- en minnebeelden", "genres": ["lyric_poetry", "love_poetry"], "tags": ["love", "morality", "17th century"]}
+{"id": "nl-pallieter", "author": "Felix Timmermans", "title": "Pallieter", "genres": ["literary_fiction"], "tags": ["nature", "rural life", "seasons", "20th century"]}
+{"id": "pt-hallucinated-city", "author": "Mário de Andrade", "title": "Pauliceia Desvairada", "genres": ["lyric_poetry"], "tags": ["city life", "national identity", "20th century"]}
+{"id": "pt-the-nobles-of-the-moorish-house", "author": "Júlio Dinis", "title": "Os Fidalgos da Casa Mourisca", "genres": ["literary_fiction"], "tags": ["rural life", "social class", "family", "19th century"]}
+{"id": "ro-indreptari", "author": "Duiliu Zamfirescu", "title": "Îndreptări", "genres": ["literary_fiction", "family_saga"], "tags": ["family", "social class", "19th century"]}
+{"id": "ro-lume-noua-si-lume-veche", "author": "Duiliu Zamfirescu", "title": "Lume nouă și lume veche", "genres": ["plays"], "tags": ["social class", "family", "19th century"]}
