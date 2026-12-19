@@ -169,6 +169,9 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
 - A repository calls a database function through `DatabaseCalls` with its generated `…Rpc` object and
   returns `DataResult`: `Success(value)` or `Failure(DataProblem)`, where the problem is one of Offline,
   SignedOut, NotAllowed, NotFound, Refused, TooMany, ServerError or Unknown. It never throws.
+- Screens reach the backend through `LocalGhemotocBackend` (`shared/ui/.../data/`), which each frame provides once
+  around its screens, as it does `LocalAppNavigator`. A build without database settings (or with refused ones)
+  provides `GhemotocBackend.unavailable()`: every call answers ServerError, so screens show "could not load".
 - A view model holds a `ScreenStateLoader` on its `viewModelScope`; the screen draws one view for each
   `ScreenState`: Loading, Ready, Empty and Problem. `StoryPageViewModel` is the pattern to copy.
 - `ScreenStateContent()` in `shared/ui/.../state/` draws those views (APPS-ANDROID-8): Loading is
