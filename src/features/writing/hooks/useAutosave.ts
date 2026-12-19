@@ -8,7 +8,9 @@
  * Who calls it: ChapterEditorPage, which gives it a way to read the current title and body and
  * whether the browser is online (useOnlineStatus, S1-E1-05).
  * What it calls: the zod schema (src/schemas/chapter.ts), then api/chapters.ts →
- * save_chapter_draft(); lib/draftStore.ts keeps and forgets the device copy.
+ * save_chapter_draft(); for a Recipe chapter (COOK-2) it then saves the fields with the version the
+ * text save answered (api/layoutFields.ts → save_chapter_layout_fields()), so the text and the
+ * fields move together; lib/draftStore.ts keeps and forgets the device copy.
  * The version: the hook keeps the draft_version the last save returned, so the database can
  * tell a save from a stale copy (a conflict). On a conflict saving stops until the writer
  * chooses: keepMine() saves this device's text over the other one, acceptOther() takes the
@@ -19,9 +21,12 @@
 import { useCallback, useEffect, useRef, useState, type MutableRefObject } from 'react';
 
 import { requireClient } from '@/features/account/hooks/useMyNames';
+import type { Json } from '@/lib/database.types';
+import type { AppSupabaseClient } from '@/lib/supabase';
 import { chapterDraftSchema } from '@/schemas/chapter';
 
 import { saveChapterDraft, type SaveDraftResult } from '../api/chapters';
+import { saveChapterLayoutFields } from '../api/layoutFields';
 import { forgetDraftOnDevice } from '../lib/draftStore';
 
 import { useDeviceKeep } from './useDeviceKeep';
@@ -70,6 +75,11 @@ export interface AutosaveOptions {
   readDraft: () => { title: string; body: string };
   /** False while the browser is offline: nothing is sent, the device copy holds the text. */
   isOnline?: boolean;
+  /**
+   * A Recipe chapter's fields to save after the text (COOK-2), or null for every other layout.
+   * Read at each save, like readDraft.
+   */
+  readLayoutFields?: () => Json | null;
 }
 
 /** The values the save, the timers and the conflict exits share, held in refs. */
@@ -82,6 +92,7 @@ interface AutosaveRefs {
   isStopped: MutableRefObject<boolean>;
   isOnline: MutableRefObject<boolean>;
   readDraft: MutableRefObject<() => { title: string; body: string }>;
+  readLayoutFields: MutableRefObject<() => Json | null>;
 }
 
 /**
@@ -99,10 +110,55 @@ function useAutosaveRefs(options: AutosaveOptions): AutosaveRefs {
     isStopped: useRef(false),
     isOnline: useRef(options.isOnline ?? true),
     readDraft: useRef(options.readDraft),
+    readLayoutFields: useRef(options.readLayoutFields ?? noLayoutFields),
   };
   refs.isOnline.current = options.isOnline ?? true;
   refs.readDraft.current = options.readDraft;
+  refs.readLayoutFields.current = options.readLayoutFields ?? noLayoutFields;
   return refs;
+}
+
+/** Prose, plays and poems have no fields to save. */
+function noLayoutFields(): Json | null {
+  return null;
+}
+
+/**
+ * Saves a Recipe chapter's fields after its text went through (COOK-2), and answers the save as
+ * one result: the fields' newer version when they saved, a conflict or a refusal when they didn't.
+ * A chapter whose layout changed meanwhile ("wrong_layout") keeps the text's result.
+ *
+ * @param client - the shared Supabase client
+ * @param context - the chapter and the refs (the fields come from readLayoutFields)
+ * @param textResult - what save_chapter_draft() answered
+ * @returns the result applyResult() shows
+ */
+async function withLayoutFields(
+  client: AppSupabaseClient,
+  { chapterCode, refs }: AutosaveContext,
+  textResult: SaveDraftResult,
+): Promise<SaveDraftResult> {
+  const fields = refs.readLayoutFields.current();
+  if (textResult.status !== 'saved' || fields === null) return textResult;
+  // The text is saved: keep its version now, so a failed fields save can't leave this device on
+  // the old version (its next text save would then look like a conflict with itself).
+  refs.version.current = textResult.version;
+  const fieldsResult = await saveChapterLayoutFields(
+    client,
+    chapterCode,
+    fields,
+    textResult.version,
+  );
+  switch (fieldsResult.status) {
+    case 'saved':
+      return { ...textResult, version: fieldsResult.version };
+    case 'conflict':
+      return { status: 'conflict', version: fieldsResult.version, savedAt: null };
+    case 'wrong_layout':
+      return textResult;
+    default:
+      return { status: fieldsResult.status };
+  }
 }
 
 /** What the save and the conflict exits work on, passed as one bundle. */
@@ -172,7 +228,9 @@ async function sendOnce(context: AutosaveContext): Promise<void> {
   refs.hasChanges.current = false;
   setState({ kind: 'saving' });
   try {
-    applyResult(context, await saveChapterDraft(await requireClient(), chapterCode, draft));
+    const client = await requireClient();
+    const textResult = await saveChapterDraft(client, chapterCode, draft);
+    applyResult(context, await withLayoutFields(client, context, textResult));
   } catch {
     // No connection, or the database refused: keep the changes and try again next time.
     refs.hasChanges.current = true;

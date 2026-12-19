@@ -60,8 +60,21 @@ export interface EditorBarProps {
   history: { comparingWith: string | null; onBack: () => void } | null;
 }
 
-/** The layouts in the board's order: Prose, Poem, Play. */
+/** The written layouts in the board's order: Prose, Poem, Play. */
 const barLayoutOrder: ChapterLayout[] = ['prose', 'poem', 'play'];
+
+/**
+ * The bar's layouts: the board's three, then any other the chapter is offered (Recipe on
+ * Non-fiction while the flag is on, COOK-2a), in the order offered.
+ *
+ * @param offered - the layouts the chapter may switch to (useChapterLayout)
+ * @returns the layouts in the bar's order
+ */
+function barLayouts(offered: readonly ChapterLayout[]): ChapterLayout[] {
+  const written = barLayoutOrder.filter((value) => offered.includes(value));
+  const others = offered.filter((value) => !barLayoutOrder.includes(value));
+  return [...written, ...others];
+}
 
 /** The round 44 px quiet icon button's classes, for header A. */
 const iconButton =
@@ -143,7 +156,10 @@ function BarLayoutChoice({ layout }: { layout: ChapterLayoutState }) {
       <CompactSegments<ChapterLayout>
         legend={t('layout.label')}
         name="chapter-layout"
-        options={barLayoutOrder.map((value) => ({ value, label: t(`layout.options.${value}`) }))}
+        options={barLayouts(layout.offered).map((value) => ({
+          value,
+          label: t(`layout.options.${value}`),
+        }))}
         value={layout.layout}
         onChange={layout.change}
       />

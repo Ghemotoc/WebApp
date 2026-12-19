@@ -70,6 +70,10 @@
       "picture_check": {
         "label": "Picture check",
         "description": "While on, every uploaded picture waits for the picture check and, where the rules ask, a moderator before anyone else sees it. Off for now (Robert, 18 Dec 2026)."
+      },
+      "recipe_templates": {
+        "label": "Recipe and how-to templates",
+        "description": "Offers the Recipe layout on Non-fiction chapters. Chapters already set to Recipe or How-to keep their layout either way."
       }
     }
   },
