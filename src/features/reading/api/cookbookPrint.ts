@@ -4,7 +4,7 @@
  *
  * Who calls it: recipe/PrintBookButton.tsx, when the reader presses Print the book.
  * What it calls next: cookbook_print(story_slug)
- * (supabase/migrations/20270205101260_cook4d_cookbook_print.sql), which answers null for a visitor
+ * (supabase/migrations/20270205101300_cook4d_cookbook_print.sql), which answers null for a visitor
  * or a reader who may not read the whole text, and leaves drafts and prose out. Each chapter's
  * fields are read through the same zod schemas as the reader (readRecipeFields, readHowToFields),
  * so a chapter whose fields don't read is left out rather than printed half empty.
