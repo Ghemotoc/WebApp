@@ -55,7 +55,7 @@ def wikitext_sizes(host, titles, cache):
 def check_record(record, cache):
     flags = []
     raw = json.dumps(record, ensure_ascii=False)
-    if "Ghemotoc_batch/" in raw:
+    if "Ghemotoc_batch/" in raw or "Text_batch/" in raw:
         flags.append("download missed subpages (relative links)")
     if "post-expand include size too large" in raw:
         flags.append("a page came back as a size-limit warning")
@@ -64,7 +64,7 @@ def check_record(record, cache):
     fetched = {title for title, _ in pages}
     linked = set()
     for title, html in pages:
-        html = wsapi_eu.remap(html, title, wsapi_eu.PLACEHOLDER)
+        html = wsapi_eu.remap(wsapi_eu.remap(html, title, wsapi_eu.OLD_PLACEHOLDER), title, wsapi_eu.PLACEHOLDER)
         linked.update(wsapi_eu.children(host, title, html))
     missing = sorted(linked - fetched)
     if missing and not record.get("capped"):

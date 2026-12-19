@@ -28,7 +28,7 @@ def missing_children(record):
     have = {title for title, _ in pages}
     out, seen = [], set()
     for title, html in pages:
-        html = wsapi_eu.remap(html, title, wsapi_eu.PLACEHOLDER)
+        html = wsapi_eu.remap(wsapi_eu.remap(html, title, wsapi_eu.OLD_PLACEHOLDER), title, wsapi_eu.PLACEHOLDER)
         for child in wsapi_eu.children(host, title, html):
             if child not in have and child not in seen:
                 seen.add(child)

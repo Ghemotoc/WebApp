@@ -115,9 +115,9 @@ def quick_batch(host, batch, out_dir):
         for page, author, title, revid in chunk:
             html = got.get(title)
             # Relative links ([[/Part]]) in a batch resolve against the placeholder title and come
-            # out as red links to "Ghemotoc_batch/Part": such a page has subpages, so fetch it whole.
+            # out as red links to "Text_batch/Part": such a page has subpages, so fetch it whole.
             if html is None or DISAMBIGUATION.search(html) or wsapi_eu.children(host, title, html) \
-                    or "Ghemotoc_batch/" in html:
+                    or wsapi_eu.PLACEHOLDER.replace(" ", "_") + "/" in html:
                 left.append((page, author))
                 continue
             record = {"host": host, "title": title, "revid": revid, "html": html, "subpages": [], "capped": False}

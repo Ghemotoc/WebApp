@@ -14,9 +14,10 @@ from bs4 import BeautifulSoup
 from wsfetch_eu import choose, MAX_PAGES
 from wsview import link_target
 
-USER_AGENT = "GhemotocBot/0.1 (hello@ghemotoc.tech)"
+USER_AGENT = "classics-text-checker/1.0"  # generic on purpose: no project name or address goes out
 CONTEXT = ssl.create_default_context(cafile=os.environ.get("SSL_CERT_FILE") or None)
-PLACEHOLDER = "Ghemotoc batch"
+PLACEHOLDER = "Text batch"
+OLD_PLACEHOLDER = "Ghemotoc batch"  # in pages stored before 19 Dec 2026; never sent any more
 BATCH = 10
 
 def api(host, params):
