@@ -225,3 +225,12 @@ In both hadith books, gradings added by modern editors are left out. Sunan an-Na
 - Each book was compared word by word with the earlier pack. Only contents lists, title pages, adverts and other people's memorials are missing.
 - Chapters over 95,000 letters are still split into parts because of the chapter limit.
 - Books already on staging get a copy in decrepair before the last repair run.
+
+## Sikh scripture, author names and the load order (19 December)
+
+- pa-dec-guru-granth-sahib: the Guru Granth Sahib in Gurmukhi, all 1,430 pages, 60,555 lines. pa-dec-dasam-granth: the Dasam Granth in Gurmukhi, all 1,428 pages, 67,758 lines.
+- Both come from the Shabad OS database (MIT licence, credited in the source line). The reading pause marks that the database adds (dots, commas, semicolons) are left out because they are not part of the scripture. Every other letter was compared with the source: no difference. The page numbers of the standard edition stand as small headings.
+- The Dasam Granth is marked 16 plus because some of its tales are about seduction and adultery.
+- 31 author names were misspelt or had library codes in them ("Heine, Heinrich", "Traditional (ar)"). They are corrected in the packs and the tags.
+- nl-dec-wilhelmus opened with a modern article about the word "Duits". That is out. The present text and the original text are now two chapters.
+- The load order changed: packs whose books are still being repaired load last, so that the repaired text is what reaches staging.

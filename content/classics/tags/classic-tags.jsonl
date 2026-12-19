@@ -594,7 +594,7 @@
 {"id": "de-a-report-to-an-academy", "author": "Franz Kafka", "title": "Ein Bericht für eine Akademie", "genres": ["short_stories", "satire"], "tags": ["freedom", "animals", "20th century"]}
 {"id": "de-a-wedding-eve-party", "author": "Jodocus Donatus Hubertus Temme", "title": "Ein Polterabend", "genres": ["crime"], "tags": ["crime", "marriage", "19th century"]}
 {"id": "de-alemannic-poems", "author": "Johann Peter Hebel", "title": "Allemannische Gedichte", "genres": ["lyric_poetry"], "tags": ["rural life", "nature", "19th century"]}
-{"id": "de-almansor", "author": "Heinrich Heine * 13. Dezember 1797 in Düsseldorf †", "title": "Almansor", "genres": ["plays"], "tags": ["faith", "love", "exile", "19th century"]}
+{"id": "de-almansor", "author": "Heinrich Heine", "title": "Almansor", "genres": ["plays"], "tags": ["faith", "love", "exile", "19th century"]}
 {"id": "de-alpine-rose-and-edelweiss", "author": "Hermann von Schmid", "title": "Almenrausch und Edelweiß", "genres": ["romance"], "tags": ["love", "mountains", "rural life", "19th century"]}
 {"id": "de-an-idol", "author": "Marie Bernhard", "title": "Ein Götzenbild", "genres": ["literary_fiction"], "tags": ["love", "19th century"]}
 {"id": "de-aquis-submersus", "author": "Theodor Storm", "title": "Aquis submersus", "genres": ["literary_fiction"], "tags": ["love", "art and artists", "death", "social class", "19th century"]}
@@ -604,7 +604,7 @@
 {"id": "de-before-the-law", "author": "Franz Kafka", "title": "Vor dem Gesetz", "genres": ["short_stories"], "tags": ["justice", "power", "20th century"]}
 {"id": "de-bracke", "author": "Klabund", "title": "Bracke", "genres": ["humorous_fiction"], "tags": ["humour", "journey", "20th century"]}
 {"id": "de-broken-fetters", "author": "E. Werner (Elisabeth Bürstenbinder)", "title": "Gesprengte Fesseln", "genres": ["romance"], "tags": ["family", "freedom", "19th century"]}
-{"id": "de-charles-stuart", "author": "Theodor Fontane Henri Theodore Fontane * 30. Dezem", "title": "Karl Stuart", "genres": ["plays"], "tags": ["power", "revolution", "history", "19th century"]}
+{"id": "de-charles-stuart", "author": "Theodor Fontane", "title": "Karl Stuart", "genres": ["plays"], "tags": ["power", "revolution", "history", "19th century"]}
 {"id": "de-clothes-make-the-man", "author": "Gottfried Keller", "title": "Kleider machen Leute", "genres": ["humorous_fiction", "novellas"], "tags": ["humour", "social class", "love", "19th century"]}
 {"id": "de-collected-poems", "author": "Else Lasker-Schüler", "title": "Gesammelte Gedichte", "genres": ["lyric_poetry", "love_poetry"], "tags": ["dreams", "love", "mysticism", "20th century"]}
 {"id": "de-countess-trixchen", "author": "Walther August Gottfried Kabel", "title": "Gräfin Trixchen", "genres": ["romantic_comedy"], "tags": ["love", "humour", "20th century"]}
@@ -612,8 +612,8 @@
 {"id": "de-defiant-hearts", "author": "W. Heimburg (Bertha Behrens)", "title": "Trotzige Herzen", "genres": ["family_saga", "romance"], "tags": ["love", "honour", "family", "19th century"]}
 {"id": "de-defy-blanke-hans", "author": "Detlev von Liliencron", "title": "Trutz, Blanke Hans", "genres": ["ballads"], "tags": ["the sea", "legend", "wealth", "19th century"]}
 {"id": "de-diary-of-a-madman", "author": "Walther August Gottfried Kabel", "title": "Das Tagebuch eines Irren", "genres": ["psychological_fiction"], "tags": ["madness", "loneliness", "20th century"]}
-{"id": "de-discord", "author": "Ludwig Ganghofer * 7. Juli 1855 in Kaufbeuren † 24", "title": "Der Unfried", "genres": ["literary_fiction"], "tags": ["jealousy", "family", "rural life", "mountains", "19th century"]}
-{"id": "de-don-juan", "author": "Nikolaus Franz Niembsch<br />Edler von Strehlenau\"", "title": "Don Juan", "genres": ["plays"], "tags": ["desire", "love", "19th century"]}
+{"id": "de-discord", "author": "Ludwig Ganghofer", "title": "Der Unfried", "genres": ["literary_fiction"], "tags": ["jealousy", "family", "rural life", "mountains", "19th century"]}
+{"id": "de-don-juan", "author": "Nikolaus Lenau", "title": "Don Juan", "genres": ["plays"], "tags": ["desire", "love", "19th century"]}
 {"id": "de-dream-story", "author": "Arthur Schnitzler", "title": "Traumnovelle", "genres": ["psychological_fiction", "novellas"], "tags": ["desire", "marriage", "dreams", "jealousy", "20th century"]}
 {"id": "de-ellen-olestjerne", "author": "Fanny Gräfin zu Reventlow", "title": "Ellen Olestjerne", "genres": ["literary_fiction", "coming_of_age"], "tags": ["freedom", "women's lives", "art and artists", "20th century"]}
 {"id": "de-emilia-galotti", "author": "Gotthold Ephraim Lessing", "title": "Emilia Galotti", "genres": ["plays"], "tags": ["power", "honour", "social class", "18th century"]}
@@ -637,7 +637,7 @@
 {"id": "de-immensee", "author": "Theodor Storm", "title": "Immensee", "genres": ["literary_fiction", "novellas"], "tags": ["love", "memory", "old age", "19th century"]}
 {"id": "de-in-the-penal-colony", "author": "Franz Kafka", "title": "In der Strafkolonie", "genres": ["short_stories"], "tags": ["justice", "power", "20th century"]}
 {"id": "de-intrigue-and-love", "author": "Friedrich Schiller", "title": "Kabale und Liebe", "genres": ["plays"], "tags": ["love", "social class", "power", "18th century"]}
-{"id": "de-josias", "author": "Fanny Lewald Fanny Marcus * 24. März 1811 in König", "title": "Josias. Eine Geschichte aus alter Zeit", "genres": ["historical_fiction"], "tags": ["faith", "family", "guilt", "19th century"]}
+{"id": "de-josias", "author": "Fanny Lewald", "title": "Josias. Eine Geschichte aus alter Zeit", "genres": ["historical_fiction"], "tags": ["faith", "family", "guilt", "19th century"]}
 {"id": "de-jozef-filser-s-correspondence", "author": "Ludwig Thoma", "title": "Jozef Filsers Briefwexel", "genres": ["epistolary_fiction", "satire"], "tags": ["politics", "humour", "20th century"]}
 {"id": "de-kate-of-heilbronn", "author": "Heinrich von Kleist", "title": "Das Käthchen von Heilbronn", "genres": ["plays"], "tags": ["love", "dreams", "19th century"]}
 {"id": "de-kindness-for-kindness", "author": "Karl Ferdinand Daniel Grohmann", "title": "Wohlthat für Wohlthat", "genres": ["plays"], "tags": ["morality", "18th century"]}
@@ -702,7 +702,7 @@
 {"id": "de-the-eye-of-brahma", "author": "Walther August Gottfried Kabel", "title": "Das Auge des Brahma", "genres": ["action_adventure", "crime"], "tags": ["adventure", "crime", "20th century"]}
 {"id": "de-the-forger-s-daughter", "author": "Karl August von Heigel", "title": "Die Tochter des Fälschers", "genres": ["literary_fiction"], "tags": ["guilt", "family", "love", "19th century"]}
 {"id": "de-the-ghost-seer", "author": "Friedrich Schiller", "title": "Der Geisterseher", "genres": ["gothic"], "tags": ["the supernatural", "power", "18th century"]}
-{"id": "de-the-goddess-diana", "author": "Heinrich Heine * 13. Dezember 1797 in Düsseldorf †", "title": "Die Göttin Diana", "genres": ["plays"], "tags": ["myth", "love", "faith", "19th century"]}
+{"id": "de-the-goddess-diana", "author": "Heinrich Heine", "title": "Die Göttin Diana", "genres": ["plays"], "tags": ["myth", "love", "faith", "19th century"]}
 {"id": "de-the-gold-caravan", "author": "Walther August Gottfried Kabel", "title": "Die Goldkarawane", "genres": ["action_adventure"], "tags": ["adventure", "journey", "20th century"]}
 {"id": "de-the-gold-of-the-naiad", "author": "Walther Kabel (as W. Belka)", "title": "Das Gold der Najade", "genres": ["action_adventure", "sea_stories"], "tags": ["adventure", "the sea", "wealth", "20th century"]}
 {"id": "de-the-golden-pot", "author": "E. T. A. Hoffmann", "title": "Der goldne Topf", "genres": ["fantasy"], "tags": ["magic", "love", "art and artists", "19th century"]}
@@ -721,7 +721,7 @@
 {"id": "de-the-marble-statue", "author": "Joseph von Eichendorff", "title": "Das Marmorbild", "genres": ["fantasy", "novellas"], "tags": ["desire", "the supernatural", "beauty", "19th century"]}
 {"id": "de-the-metamorphosis", "author": "Franz Kafka", "title": "Die Verwandlung", "genres": ["absurdist_fiction", "novellas"], "tags": ["family", "loneliness", "20th century"]}
 {"id": "de-the-minstrel-s-curse", "author": "Ludwig Uhland", "title": "Des Sängers Fluch", "genres": ["ballads"], "tags": ["art and artists", "power", "revenge", "19th century"]}
-{"id": "de-the-monastery-hunter", "author": "Ludwig Ganghofer * 7. Juli 1855 in Kaufbeuren † 24", "title": "Der Klosterjäger", "genres": ["historical_fiction"], "tags": ["love", "faith", "mountains", "19th century"]}
+{"id": "de-the-monastery-hunter", "author": "Ludwig Ganghofer", "title": "Der Klosterjäger", "genres": ["historical_fiction"], "tags": ["love", "faith", "mountains", "19th century"]}
 {"id": "de-the-new-messalina", "author": "Johann Gabriel Bernhard Büschel", "title": "Die neue Messaline", "genres": ["plays"], "tags": ["power", "desire", "18th century"]}
 {"id": "de-the-new-narcissus", "author": "Helmina von Chézy", "title": "Der neue Narziß", "genres": ["plays"], "tags": ["humour", "beauty", "19th century"]}
 {"id": "de-the-notes-of-herr-dame", "author": "Franziska zu Reventlow", "title": "Herrn Dames Aufzeichnungen", "genres": ["satire"], "tags": ["art and artists", "city life", "20th century"]}
@@ -733,7 +733,7 @@
 {"id": "de-the-pledge", "author": "Friedrich Schiller", "title": "Die Bürgschaft", "genres": ["ballads"], "tags": ["friendship", "honour", "power", "18th century"]}
 {"id": "de-the-rider-on-the-white-horse", "author": "Theodor Storm", "title": "Der Schimmelreiter", "genres": ["literary_fiction", "novellas"], "tags": ["the sea", "ambition", "the supernatural", "rural life", "19th century"]}
 {"id": "de-the-robbers", "author": "Friedrich Schiller", "title": "Die Räuber", "genres": ["plays"], "tags": ["family", "betrayal", "crime", "freedom", "18th century"]}
-{"id": "de-the-running-mountain", "author": "Ludwig Ganghofer * 7. Juli 1855 in Kaufbeuren † 24", "title": "Der laufende Berg", "genres": ["literary_fiction"], "tags": ["mountains", "rural life", "nature", "19th century"]}
+{"id": "de-the-running-mountain", "author": "Ludwig Ganghofer", "title": "Der laufende Berg", "genres": ["literary_fiction"], "tags": ["mountains", "rural life", "nature", "19th century"]}
 {"id": "de-the-sandman", "author": "E. T. A. Hoffmann", "title": "Der Sandmann", "genres": ["short_stories", "gothic"], "tags": ["madness", "childhood", "love", "19th century"]}
 {"id": "de-the-second-wife", "author": "E. Marlitt (Eugenie John)", "title": "Die zweite Frau", "genres": ["romance"], "tags": ["marriage", "love", "19th century"]}
 {"id": "de-the-secret-of-a-life", "author": "Walther August Gottfried Kabel", "title": "Das Geheimnis eines Lebens", "genres": ["mystery"], "tags": ["crime", "memory", "20th century"]}
@@ -763,9 +763,9 @@
 {"id": "de-vineta", "author": "E. Werner (Elisabeth Bürstenbinder)", "title": "Vineta", "genres": ["historical_fiction"], "tags": ["national identity", "love", "politics", "19th century"]}
 {"id": "de-wandering-souls", "author": "Walther August Gottfried Kabel", "title": "Irrende Seelen", "genres": ["romance"], "tags": ["love", "20th century"]}
 {"id": "de-waves", "author": "Eduard von Keyserling", "title": "Wellen", "genres": ["literary_fiction"], "tags": ["desire", "the sea", "social class", "20th century"]}
-{"id": "de-what-the-swallow-sang", "author": "Friedrich Spielhagen * 24. Februar 1829 in Magdebu", "title": "Was die Schwalbe sang", "genres": ["romance"], "tags": ["love", "memory", "the sea", "19th century"]}
-{"id": "de-what-will-come-of-it", "author": "Friedrich Spielhagen * 24. Februar 1829 in Magdebu", "title": "Was will das werden?", "genres": ["coming_of_age"], "tags": ["youth", "ambition", "19th century"]}
-{"id": "de-william-ratcliff", "author": "Heinrich Heine * 13. Dezember 1797 in Düsseldorf †", "title": "William Ratcliff", "genres": ["plays", "gothic"], "tags": ["love", "death", "revenge", "19th century"]}
+{"id": "de-what-the-swallow-sang", "author": "Friedrich Spielhagen", "title": "Was die Schwalbe sang", "genres": ["romance"], "tags": ["love", "memory", "the sea", "19th century"]}
+{"id": "de-what-will-come-of-it", "author": "Friedrich Spielhagen", "title": "Was will das werden?", "genres": ["coming_of_age"], "tags": ["youth", "ambition", "19th century"]}
+{"id": "de-william-ratcliff", "author": "Heinrich Heine", "title": "William Ratcliff", "genres": ["plays", "gothic"], "tags": ["love", "death", "revenge", "19th century"]}
 {"id": "de-william-tell", "author": "Friedrich Schiller", "title": "Wilhelm Tell", "genres": ["plays"], "tags": ["freedom", "heroes", "power", "19th century"]}
 {"id": "de-winter-journey", "author": "Wilhelm Müller", "title": "Die Winterreise", "genres": ["lyric_poetry"], "tags": ["loneliness", "seasons", "love", "19th century"]}
 {"id": "de-woyzeck", "author": "Georg Büchner", "title": "Woyzeck", "genres": ["plays"], "tags": ["poverty", "jealousy", "madness", "crime", "19th century"]}
@@ -5084,14 +5084,14 @@
 {"id": "ar-dec-anthem-n", "author": "محمد يونس القاضي", "title": "بلادي بلادي بلادي", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
 {"id": "ar-dec-anthem", "author": "مفدي زكرياء", "title": "قسما", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
 {"id": "ar-dec-as-salam-al-amiri", "author": "Mubarak ibn Sayf Al Thani", "title": "السلام الأميري", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "faith"]}
-{"id": "ar-dec-bahrainona", "author": "Traditional (ar)", "title": "بحريننا", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "19th century"]}
+{"id": "ar-dec-bahrainona", "author": "Traditional (Arabic)", "title": "بحريننا", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "19th century"]}
 {"id": "ar-dec-chant-of-the-saudi-nation", "author": "Ibrahim Khafaji", "title": "سارعي للمجد والعلياء", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "faith"]}
 {"id": "ar-dec-humat-al-hima", "author": "Mostafa Saadeq Al-Rafe'ie; Abu al-Qasim al-Shabbi", "title": "حماة الحمى", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
 {"id": "ar-dec-ishy-bilady", "author": "عارف الشيخ عبد الله الحسن", "title": "عيشي بلادي", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland"]}
 {"id": "ar-dec-lebanese-national-anthem", "author": "Rashid Nakhle", "title": "كلنا للوطن", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "nature", "20th century"]}
 {"id": "ar-dec-mawtini", "author": "Ibrahim Tuqan", "title": "Mawtini", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "20th century"]}
 {"id": "ar-dec-nashid-as-salaam-as-sultani", "author": "رشيد بن عزيز الخصيبي", "title": "نشيد السلام السلطاني", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland"]}
-{"id": "ar-dec-national-anthem-of-mauritania", "author": "Traditional (ar)", "title": "بلاد الأباة", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "faith", "19th century"]}
+{"id": "ar-dec-national-anthem-of-mauritania", "author": "Traditional (Arabic)", "title": "بلاد الأباة", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "faith", "19th century"]}
 {"id": "be-dec-anthem-of-minsk", "author": "Q134564267", "title": "Гімн Мінска", "genres": ["lyric_poetry"], "tags": ["city life", "homeland"]}
 {"id": "be-dec-anthem", "author": "Міхась Клімковіч and Уладзімір Іванавіч Карызна", "title": "Мы, беларусы", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
 {"id": "be-dec-vajacki-mars", "author": "Makar Kaścievič", "title": "Ваяцкі марш", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "war", "20th century"]}
@@ -5102,7 +5102,7 @@
 {"id": "bs-dec-roeni-roeni", "author": "Mišo Milenko Marić", "title": "Rođeni", "genres": ["lyric_poetry"], "tags": ["homeland", "city life", "20th century"]}
 {"id": "ca-dec-els-segadors", "author": "Emili Guanyavents", "title": "Els Segadors", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "revolution", "history", "19th century"]}
 {"id": "ca-dec-la-balanguera", "author": "Joan Alcover Masponcio", "title": "La Balanguera", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "folk tradition", "time", "20th century"]}
-{"id": "cal-dec-gi-talo-gi-halom-tasi", "author": "Traditional (ch)", "title": "Gi Talo Gi Halom Tåsi", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "the sea", "19th century"]}
+{"id": "cal-dec-gi-talo-gi-halom-tasi", "author": "Traditional (Chamorro)", "title": "Gi Talo Gi Halom Tåsi", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "the sea", "19th century"]}
 {"id": "cnr-dec-oj-svijetla-majska-zoro", "author": "Sekula Drljević", "title": "Oj, svijetla majska zoro", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
 {"id": "cs-dec-czechoslovak-anthem", "author": "Josef Kajetán Tyl; Janko Matúška", "title": "Kde domov můj / Nad Tatrou sa blýska", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "nature", "19th century"]}
 {"id": "cs-dec-kde-domov-muj", "author": "Josef Kajetán Tyl", "title": "Kde domov můj", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "19th century"]}
@@ -5122,7 +5122,7 @@
 {"id": "el-dec-olympic-hymn", "author": "Kostis Palamas", "title": "Ολυμπιακός Ύμνος", "genres": ["odes"], "tags": ["history", "heroes", "19th century"]}
 {"id": "en-dec-a-mighty-fortress-is-our-god", "author": "Martin Luther; Frederic Henry Hedge (translator)", "title": "A Mighty Fortress Is Our God", "genres": ["spiritual_poetry"], "tags": ["faith", "19th century"]}
 {"id": "en-dec-advance-australia-fair", "author": "Peter Dodds McCormick", "title": "Advance Australia Fair", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "nature", "freedom", "20th century"]}
-{"id": "en-dec-come-ye-blessed", "author": "Traditional (Gospel of Matthew)", "title": "Come Ye Blessed", "genres": ["spiritual_poetry"], "tags": ["faith", "morality", "20th century"]}
+{"id": "en-dec-come-ye-blessed", "author": "Christian scripture", "title": "Come Ye Blessed", "genres": ["spiritual_poetry"], "tags": ["faith", "morality", "20th century"]}
 {"id": "en-dec-for-the-gambia-our-homeland", "author": "Virginia Julie Howe", "title": "For The Gambia Our Homeland", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "justice"]}
 {"id": "en-dec-forever-marshall-islands", "author": "Amata Kabua", "title": "Forever Marshall Islands", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "the sea", "20th century"]}
 {"id": "en-dec-forged-from-the-love-of-liberty", "author": "Patrick Castagne", "title": "Forged from the Love of Liberty", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "20th century"]}
@@ -5204,7 +5204,7 @@
 {"id": "es-dec-venceremos", "author": "Claudio Iturra", "title": "Venceremos", "genres": ["political_poetry", "odes"], "tags": ["politics", "revolution", "20th century"]}
 {"id": "es-dec-zulia-state-anthem-2", "author": "Udón Pérez", "title": "Zulia State Anthem", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
 {"id": "eu-dec-eusko-abendaren-ereserkia", "author": "Sabino Arana", "title": "Eusko Abendaren Ereserkia", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "faith", "20th century"]}
-{"id": "fa-dec-national-anthem-of-the-islamic-republic-of-iran", "author": "Traditional (fa)", "title": "سرود ملی جمهوری اسلامی ایران", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "faith", "freedom", "19th century"]}
+{"id": "fa-dec-national-anthem-of-the-islamic-republic-of-iran", "author": "Traditional (Persian)", "title": "سرود ملی جمهوری اسلامی ایران", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "faith", "freedom", "19th century"]}
 {"id": "fi-dec-hamalaisten-laulu", "author": "J. H. Erkko", "title": "Hämäläisten laulu", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "nature", "20th century"]}
 {"id": "fi-dec-karjalaisten-laulu", "author": "Pekka Juhani Hannikainen", "title": "Karjalaisten laulu", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "nature", "20th century"]}
 {"id": "fi-dec-kymmenen-virran-maa", "author": "August Valdemar Koskimies", "title": "Kymmenen virran maa", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "nature", "20th century"]}
@@ -5219,14 +5219,14 @@
 {"id": "fr-dec-lhonneur-de-la-patrie", "author": "Collective (national commission)", "title": "L'Honneur de la Patrie", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland"]}
 {"id": "fr-dec-ma-normandie", "author": "Frédéric Bérat", "title": "Ma Normandie", "genres": ["lyric_poetry"], "tags": ["national identity", "homeland", "nature", "memory", "19th century"]}
 {"id": "fr-dec-marche-henri-iv", "author": "Charles Collé; anonymous", "title": "Vive Henri IV", "genres": ["ballads"], "tags": ["national identity", "homeland", "humour", "power", "16th century"]}
-{"id": "fr-dec-mungu-ibariki-afrika", "author": "collective", "title": "Mungu ibariki Afrika", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
+{"id": "fr-dec-mungu-ibariki-afrika", "author": "Collective", "title": "Mungu ibariki Afrika", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
 {"id": "fr-dec-quand-nos-aieux-briserent-leurs-entraves", "author": "Oswald Durand", "title": "Quand nos Aïeux brisèrent leurs entraves", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "slavery", "20th century"]}
 {"id": "fr-dec-the-internationale", "author": "Eugène Pottier", "title": "L'Internationale", "genres": ["political_poetry", "odes"], "tags": ["revolution", "politics", "injustice", "19th century"]}
 {"id": "fr-dec-vers-lavenir", "author": "Gentil Theodoor Antheunis", "title": "Vers l'avenir", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "19th century"]}
 {"id": "fr-dec-walliser-hymne-hymne-valaisan", "author": "Traditional (French)", "title": "Hymne valaisan", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "mountains", "nature", "19th century"]}
 {"id": "ga-dec-amhran-na-bhfiann", "author": "Peadar Kearney", "title": "Amhrán na bhFiann", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "war", "20th century"]}
 {"id": "ha-dec-arise-o-compatriots", "author": "John A. Ilechukwu 1934 - 2005; P. O. Aderibigbe; Eme Etim Akpan; Sota Omoigui; Babatunde Ogunnaike", "title": "Arise, O Compatriots", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland"]}
-{"id": "he-dec-1e864f5a34", "author": "Traditional (Psalm 61)", "title": "ימים על ימי מלך", "genres": ["spiritual_poetry"], "tags": ["faith"]}
+{"id": "he-dec-1e864f5a34", "author": "Christian scripture", "title": "ימים על ימי מלך", "genres": ["spiritual_poetry"], "tags": ["faith"]}
 {"id": "he-dec-ani-maamin", "author": "Shaul Tchernichovsky", "title": "אני מאמין", "genres": ["lyric_poetry"], "tags": ["national identity", "homeland", "dreams", "freedom", "19th century"]}
 {"id": "he-dec-hatikvah", "author": "Naftali Herz Imber", "title": "Hatikvah", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "exile", "19th century"]}
 {"id": "he-dec-tikvateinu", "author": "Naftali Herz Imber", "title": "Tikvateinu", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "exile", "freedom", "20th century"]}
@@ -5244,11 +5244,11 @@
 {"id": "km-dec-anthem", "author": "ជួន ណាត", "title": "នគររាជ", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
 {"id": "ko-dec-aegukga", "author": "Yun Ch'iho", "title": "Aegukga", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "nature", "20th century"]}
 {"id": "ko-dec-anthem", "author": "박세영", "title": "애국가", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "history", "20th century"]}
-{"id": "ky-dec-state-anthem-of-the-kyrgyz-republic", "author": "Traditional (ky)", "title": "Кыргыз Республикасынын Мамлекеттик Гимни", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "mountains", "freedom", "19th century"]}
+{"id": "ky-dec-state-anthem-of-the-kyrgyz-republic", "author": "Traditional (Kyrgyz)", "title": "Кыргыз Республикасынын Мамлекеттик Гимни", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "mountains", "freedom", "19th century"]}
 {"id": "la-dec-gaude-mater-polonia", "author": "Wincenty of Kielcza", "title": "Gaude Mater Polonia", "genres": ["spiritual_poetry"], "tags": ["faith", "history", "middle ages"]}
 {"id": "liv-dec-min-izamo", "author": "Kōrli Stalte", "title": "Min izāmō", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "the sea", "20th century"]}
 {"id": "lv-dec-dievs-sveti-latviju", "author": "Kārlis Baumanis", "title": "Dievs, svētī Latviju!", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
-{"id": "mh-dec-ij-iokwe-lok-aelon-eo-ao", "author": "Traditional (mh)", "title": "Ij Io̧kwe Ļo̧k Aelōn̄ Eo Aō", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "the sea", "19th century"]}
+{"id": "mh-dec-ij-iokwe-lok-aelon-eo-ao", "author": "Traditional (Marshallese)", "title": "Ij Io̧kwe Ļo̧k Aelōn̄ Eo Aō", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "the sea", "19th century"]}
 {"id": "mi-dec-god-defend-new-zealand", "author": "Thomas Bracken; Thomas Henry Smith", "title": "God Defend New Zealand", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "19th century"]}
 {"id": "mk-dec-anthem", "author": "Владо Малески", "title": "Денес над Македонија", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
 {"id": "mn-dec-anthem", "author": "Цэндийн Дамдинсүрэн", "title": "Монгол Улсын төрийн дуулал", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
@@ -5256,7 +5256,7 @@
 {"id": "ms-dec-majulah-singapura", "author": "Zubir Said", "title": "Majulah Singapura", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
 {"id": "ms-dec-negaraku", "author": "Saiful Bahri", "title": "Negaraku", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
 {"id": "my-dec-dobama-anthem", "author": "YMB Saya Tin", "title": "တို့ဗမာ", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "20th century"]}
-{"id": "niu-dec-ko-e-iki-he-lagi", "author": "Traditional (niu)", "title": "Ko e Iki he Lagi", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "faith", "19th century"]}
+{"id": "niu-dec-ko-e-iki-he-lagi", "author": "Traditional (Niuean)", "title": "Ko e Iki he Lagi", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "faith", "19th century"]}
 {"id": "nl-dec-aan-de-rand-van-hollands-gouwen", "author": "Traditional (Dutch)", "title": "Aan de rand van Hollands gouwen", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "19th century"]}
 {"id": "nl-dec-aan-rotterdam", "author": "Berend ten Kate", "title": "Aan Rotterdam", "genres": ["lyric_poetry"], "tags": ["city life", "the sea", "20th century"]}
 {"id": "nl-dec-anthem-of-south-holland", "author": "Traditional (Dutch)", "title": "Zuid-Holland", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "nature", "the sea", "19th century"]}
@@ -5265,8 +5265,8 @@
 {"id": "nl-dec-ee-mungu-nguvu-yetu", "author": "Kenya Anthem Commission", "title": "Ee Mungu Nguvu Yetu", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland"]}
 {"id": "nl-dec-fatshe-leno-la-rona", "author": "Kgalemang Tumediso Motsete", "title": "Fatshe leno la rona", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "faith", "20th century"]}
 {"id": "nl-dec-god-zij-met-ons-suriname", "author": "Trefossa and Cornelis Atzes Hoekstra", "title": "God zij met ons Suriname", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
-{"id": "nl-dec-gronnens-laid", "author": "Traditional (gos)", "title": "Grönnens Laid", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "nature", "19th century"]}
-{"id": "nl-dec-hai-tanahku-papua", "author": "Traditional (ms)", "title": "Hai Tanahku Papua", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "nature", "19th century"]}
+{"id": "nl-dec-gronnens-laid", "author": "Traditional (Gronings)", "title": "Grönnens Laid", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "nature", "19th century"]}
+{"id": "nl-dec-hai-tanahku-papua", "author": "Traditional (Malay)", "title": "Hai Tanahku Papua", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "nature", "19th century"]}
 {"id": "nl-dec-ik-houd-van-het-groen-in-je-wei", "author": "Traditional (Dutch)", "title": "Ik houd van het groen in je wei", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "nature", "rural life", "19th century"]}
 {"id": "nl-dec-laube-nouvelle", "author": "Traditional (French)", "title": "L'Aube Nouvelle", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "19th century"]}
 {"id": "nl-dec-limburg-mijn-vaderland", "author": "Gerard Krekelberg", "title": "Limburg mijn vaderland", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "nature", "20th century"]}
@@ -5275,8 +5275,8 @@
 {"id": "nl-dec-o-arise-all-you-sons", "author": "Traditional (English)", "title": "O Arise, All You Sons", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "19th century"]}
 {"id": "nl-dec-o-sweet-saint-martins-land", "author": "Traditional (English)", "title": "O Sweet Saint Martin's Land", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "the sea", "nature", "19th century"]}
 {"id": "nl-dec-ons-gelderland", "author": "Traditional (Dutch)", "title": "Ons Gelderland", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "nature", "19th century"]}
-{"id": "nl-dec-tera-di-solo-y-suave-biento", "author": "Traditional (pap)", "title": "Tera di Solo y suave biento", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "the sea", "19th century"]}
-{"id": "nl-dec-the-banner-of-freedom", "author": "Traditional (sm)", "title": "O le Fuʻa o le Saʻolotoga o Sāmoa", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "19th century"]}
+{"id": "nl-dec-tera-di-solo-y-suave-biento", "author": "Traditional (Papiamento)", "title": "Tera di Solo y suave biento", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "the sea", "19th century"]}
+{"id": "nl-dec-the-banner-of-freedom", "author": "Traditional (Samoan)", "title": "O le Fuʻa o le Saʻolotoga o Sāmoa", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "19th century"]}
 {"id": "nl-dec-tweants-volksleed", "author": "Jacobus Joännes van Deinse", "title": "Tweants volksleed", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "nature", "rural life", "20th century"]}
 {"id": "nl-dec-waar-wij-steden-doen-verrijzen", "author": "Traditional (Dutch)", "title": "Waar wij steden doen verrijzen", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "the sea", "19th century"]}
 {"id": "nl-dec-wilhelmus-n", "author": "Unknown lyricist", "title": "Het Wilhelmus", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland"]}
@@ -5338,16 +5338,16 @@
 {"id": "sv-dec-kesapaiva-kangasalla", "author": "Zachris Topelius", "title": "En sommardag i Kangasala", "genres": ["nature_poetry"], "tags": ["nature", "seasons", "homeland", "19th century"]}
 {"id": "sv-dec-kungssangen", "author": "Herman Sätherberg", "title": "Kungssången", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "power", "19th century"]}
 {"id": "tl-dec-lupang-hinirang", "author": "José Palma", "title": "Lupang Hinirang", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
-{"id": "to-dec-ko-e-fasi-o-e-tui-o-e-otu-tonga", "author": "Traditional (to)", "title": "Ko e fasi ʻo e tuʻi ʻo e ʻOtu Tonga", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "faith", "power", "19th century"]}
+{"id": "to-dec-ko-e-fasi-o-e-tui-o-e-otu-tonga", "author": "Traditional (Tongan)", "title": "Ko e fasi ʻo e tuʻi ʻo e ʻOtu Tonga", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "faith", "power", "19th century"]}
 {"id": "tr-dec-kafkasya-mars", "author": "Unknown lyricist", "title": "Kafkasya Marşı", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "war", "mountains"]}
 {"id": "tvl-dec-tuvalu-mo-te-atua", "author": "Afaese Manoa", "title": "Tuvalu mo te Atua", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland"]}
 {"id": "uk-dec-shche-ne-vmerla-ukrainy-i-slava-i-volia", "author": "Pavlo Chubynskyi", "title": "Shche ne vmerla Ukrainy i slava, i volia", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "19th century"]}
 {"id": "vi-dec-tien-quan-ca", "author": "Văn Cao", "title": "Tiến quân ca", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "war", "freedom", "20th century"]}
 {"id": "wa-dec-li-bea-bouket", "author": "Nicolas Bosret", "title": "Li bea bouket", "genres": ["ballads"], "tags": ["marriage", "humour", "folk tradition", "19th century"]}
 {"id": "xx-dec-all-hail-liberia-hail", "author": "Daniel Bashiel Warner", "title": "All Hail, Liberia, Hail!", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "19th century"]}
-{"id": "xx-dec-allah-selamatkan-sultan-mahkota", "author": "Traditional (ms)", "title": "Allah Selamatkan Sultan Mahkota", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "faith", "power", "19th century"]}
+{"id": "xx-dec-allah-selamatkan-sultan-mahkota", "author": "Traditional (Malay)", "title": "Allah Selamatkan Sultan Mahkota", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "faith", "power", "19th century"]}
 {"id": "xx-dec-anthem-of-the-byelorussian-soviet-socialist-republic", "author": "Mikhas Klimkovich", "title": "Дзяржаўны гімн Беларускай ССР", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "politics", "20th century"]}
-{"id": "xx-dec-anthem-of-the-republic-of-kazakhstan", "author": "Traditional (kk)", "title": "Жаралған намыстан", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "19th century"]}
+{"id": "xx-dec-anthem-of-the-republic-of-kazakhstan", "author": "Traditional (Kazakh)", "title": "Жаралған намыстан", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "19th century"]}
 {"id": "xx-dec-ardulfurataini-watan", "author": "Shafiq al-Kamali", "title": "أرض الفراتين", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "history", "20th century"]}
 {"id": "xx-dec-belau-rekid", "author": "Riosang Salvador and others", "title": "Belau rekid", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland"]}
 {"id": "xx-dec-boze-pravde", "author": "Jovan Đorđević", "title": "Боже правде", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "faith", "19th century"]}
@@ -5382,7 +5382,7 @@
 {"id": "xx-dec-oben-am-jungen-rhein", "author": "Jakob Josef Jauch", "title": "Oben am jungen Rhein", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "mountains", "nature", "19th century"]}
 {"id": "xx-dec-ode-to-newfoundland", "author": "Charles Cavendish Boyle", "title": "Ode to Newfoundland", "genres": ["odes"], "tags": ["national identity", "homeland", "nature", "seasons", "20th century"]}
 {"id": "xx-dec-onamo", "author": "Nicholas I of Montenegro", "title": "Онамо, 'намо!", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "history", "20th century"]}
-{"id": "xx-dec-salam-al-bey", "author": "Traditional (ar)", "title": "سلام الباي", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "power", "19th century"]}
+{"id": "xx-dec-salam-al-bey", "author": "Traditional (Arabic)", "title": "سلام الباي", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "power", "19th century"]}
 {"id": "xx-dec-sarnia-cherie", "author": "Traditional (English)", "title": "Sarnia Cherie", "genres": ["lyric_poetry"], "tags": ["homeland", "the sea", "memory", "19th century"]}
 {"id": "xx-dec-siebenburgenlied", "author": "Max Moltke", "title": "Siebenbürgenlied", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "mountains", "nature", "19th century"]}
 {"id": "xx-dec-solang-der-alte-peter", "author": "Michl Huber", "title": "Solang der alte Peter", "genres": ["lyric_poetry"], "tags": ["city life", "humour", "19th century"]}
@@ -5390,12 +5390,12 @@
 {"id": "xx-dec-soomaaliyeey-toosoo", "author": "Ali Awale", "title": "Soomaaliyeey toosoo", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom"]}
 {"id": "xx-dec-soyons-unis-devenons-freres", "author": "Traditional (French)", "title": "Soyons unis, devenons frères", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "friendship", "19th century"]}
 {"id": "xx-dec-tautiska-giesme", "author": "Vincas Kudirka", "title": "Tautiška giesmė", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "morality", "19th century"]}
-{"id": "xx-dec-udzima-wa-ya-masiwa", "author": "Traditional (wni)", "title": "Udzima wa ya Masiwa", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "the sea", "19th century"]}
+{"id": "xx-dec-udzima-wa-ya-masiwa", "author": "Traditional (Comorian)", "title": "Udzima wa ya Masiwa", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "freedom", "the sea", "19th century"]}
 {"id": "xx-dec-yumi-yumi", "author": "François Vincent Ayssav", "title": "Yumi, Yumi, Yumi", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "faith", "19th century"]}
 {"id": "yi-dec-di-shvue", "author": "S. An-sky", "title": "די שבֿועה", "genres": ["political_poetry", "odes"], "tags": ["revolution", "politics", "injustice", "20th century"]}
 {"id": "zh-dec-anthem", "author": "田汉", "title": "义勇军进行曲", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
 {"id": "zh-dec-national-anthem-of-the-republic-of-china", "author": "Sun Yat-sen", "title": "中華民國國歌", "genres": ["political_poetry", "odes"], "tags": ["national identity", "homeland", "20th century"]}
-{"id": "zh-dec-song-of-the-military-and-political-university-of-resistance", "author": "Traditional (zh)", "title": "抗日军政大学校歌", "genres": ["political_poetry"], "tags": ["war", "education", "youth", "19th century"]}
+{"id": "zh-dec-song-of-the-military-and-political-university-of-resistance", "author": "Traditional (Chinese)", "title": "抗日军政大学校歌", "genres": ["political_poetry"], "tags": ["war", "education", "youth", "19th century"]}
 {"id": "de-dec-aristoteles-poetik", "author": "Aristotle", "title": "Aristoteles' Poetik", "genres": ["literary_criticism", "philosophy"], "tags": ["art and artists", "ancient world"]}
 {"id": "de-dec-die-germania", "author": "Cornelius Tacitus", "title": "Die Germania", "genres": ["history"], "tags": ["history", "folk tradition", "national identity", "ancient world"]}
 {"id": "de-dec-die-vogel", "author": "Aristophanes", "title": "Die Vögel", "genres": ["plays", "satire"], "tags": ["humour", "power", "ambition", "ancient world"]}
@@ -6546,7 +6546,7 @@
 {"id": "en-dec-come-hither-ye-faithful", "author": "Traditional (English)", "title": "Come Hither, Ye Faithful", "genres": ["spiritual_poetry", "holiday_stories"], "tags": ["faith", "19th century"]}
 {"id": "en-dec-come-let-us-join-our-cheerful-songs", "author": "Isaac Watts", "title": "Come, Let Us Join Our Cheerful Songs", "genres": ["spiritual_poetry"], "tags": ["faith", "18th century"]}
 {"id": "en-dec-come-o-divine-messiah", "author": "Simon-Joseph Pellegrin", "title": "Come, O Divine Messiah", "genres": ["spiritual_poetry", "holiday_stories"], "tags": ["faith", "18th century"]}
-{"id": "en-dec-come-thou-almighty-king", "author": "Anonymous (1757)", "title": "Come, Thou Almighty King", "genres": ["spiritual_poetry"], "tags": ["faith", "20th century"]}
+{"id": "en-dec-come-thou-almighty-king", "author": "Anonymous", "title": "Come, Thou Almighty King", "genres": ["spiritual_poetry"], "tags": ["faith", "20th century"]}
 {"id": "en-dec-come-we-who-love-the-lord", "author": "Isaac Watts", "title": "Come, We Who Love the Lord", "genres": ["spiritual_poetry"], "tags": ["faith", "18th century"]}
 {"id": "en-dec-cousin-hattys-hymns-and-twilight-stories", "author": "William Crosby", "title": "Cousin Hatty's Hymns and Twilight Stories", "genres": ["poetry_for_children", "spiritual_poetry"], "tags": ["childhood", "faith", "morality", "20th century"]}
 {"id": "en-dec-day-is-dying-in-the-west", "author": "Mary Artemisia Lathbury", "title": "Day Is Dying in the West", "genres": ["spiritual_poetry"], "tags": ["faith", "nature", "20th century"]}
@@ -13993,7 +13993,7 @@
 {"id": "en-dec-phases-of-faith-or-passages-from-the-history-of-my-creed", "author": "Francis William Newman", "title": "Phases of Faith; Or, Passages from the History of My Creed", "genres": ["religion_and_spirituality", "memoir", "philosophy"], "tags": ["faith", "youth", "memory", "freedom", "19th century"]}
 {"id": "en-dec-philippian-studies", "author": "Handley Carr Glyn Moule", "title": "Philippian Studies", "genres": ["religion_and_spirituality"], "tags": ["faith", "friendship", "love", "20th century"]}
 {"id": "en-dec-philosophumena-or-the-refutation-of-all-heresies", "author": "Hippolytus of Rome", "title": "Philosophumena; or, The refutation of all heresies", "genres": ["religion_and_spirituality", "history", "philosophy"], "tags": ["faith", "history", "magic", "mysticism", "ancient world"]}
-{"id": "en-dec-pistis-sophia", "author": "Francis Legge", "title": "Pistis Sophia", "genres": ["religion_and_spirituality"], "tags": ["mysticism", "faith", "myth", "20th century"]}
+{"id": "en-dec-pistis-sophia", "author": "Gnostic scripture", "title": "Pistis Sophia", "genres": ["religion_and_spirituality"], "tags": ["mysticism", "faith", "myth", "20th century"]}
 {"id": "en-dec-pleasure-profit-in-bible-study", "author": "Dwight Lyman Moody", "title": "Pleasure & Profit in Bible Study", "genres": ["religion_and_spirituality", "self_help"], "tags": ["faith", "education", "19th century"]}
 {"id": "en-dec-practical-mysticism-a-little-book-for-normal-people", "author": "Evelyn Underhill", "title": "Practical Mysticism: A Little Book for Normal People", "genres": ["religion_and_spirituality", "philosophy"], "tags": ["mysticism", "faith", "nature", "love", "20th century"]}
 {"id": "en-dec-prayer-and-praying-men", "author": "Edward McKendree Bounds", "title": "Prayer and praying men", "genres": ["religion_and_spirituality"], "tags": ["faith", "heroes", "20th century"]}
@@ -15130,7 +15130,7 @@
 {"id": "pt-dec-hino-de-tubarao-santa-catarina", "author": "Walkíria Burigo de Carvalho", "title": "Hino de Tubarão (Santa Catarina)", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland"]}
 {"id": "pt-dec-hino-de-uruguaiana", "author": "Unknown lyricist", "title": "Hino de Uruguaiana", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "love"]}
 {"id": "pt-dec-hino-do-centenario-de-ascurra", "author": "Hilario Passero", "title": "Hino do centenário de Ascurra", "genres": ["lyric_poetry", "political_poetry"], "tags": ["emigration", "history", "the sea"]}
-{"id": "pt-dec-hino-do-centenario-de-passo-fundo-rs", "author": "ARTHUR SUSSENBACH", "title": "Hino do centenário de Passo Fundo - RS", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "heroes", "rural life"]}
+{"id": "pt-dec-hino-do-centenario-de-passo-fundo-rs", "author": "Arthur Sussenbach", "title": "Hino do centenário de Passo Fundo - RS", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "heroes", "rural life"]}
 {"id": "pt-dec-hino-do-estado-de-goias-1919-2001", "author": "Antônio Eusébio de Abreu", "title": "Hino do estado de Goiás (1919-2001)", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "homeland", "adventure"]}
 {"id": "pt-dec-hino-do-iii-centenario-do-municipio-de-sao-roque", "author": "Artur Bertolacini", "title": "Hino do III centenário do município de São Roque", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "homeland"]}
 {"id": "pt-dec-hino-do-ministerio-da-defesa", "author": "Francimar Lopes do Carmo", "title": "Hino do Ministério da Defesa", "genres": ["lyric_poetry", "political_poetry"], "tags": ["national identity", "history", "honour"]}
@@ -15164,7 +15164,7 @@
 {"id": "pt-dec-hino-do-municipio-de-agronomica", "author": "Bernardete Furlani Rosa e Felinto Vilmar Bork", "title": "Hino do município de Agronômica", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "emigration", "faith"]}
 {"id": "pt-dec-hino-do-municipio-de-agua-boa-minas-gerais", "author": "José Bento Nogueira Góes", "title": "Hino do município de Água Boa (Minas Gerais)", "genres": ["lyric_poetry", "political_poetry"], "tags": ["freedom", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-agua-branca-2", "author": "José Gutemberg Leal de Oliveira e José Calado Neto", "title": "Hino do município de Água Branca", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "emigration", "rural life"]}
-{"id": "pt-dec-hino-do-municipio-de-agua-branca", "author": "Maria José Leite,  Maria da Paz Nunes e Luiz Gonzaga Félix", "title": "Hino do município de Água Branca", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "folk tradition"]}
+{"id": "pt-dec-hino-do-municipio-de-agua-branca", "author": "Maria José Leite, Maria da Paz Nunes e Luiz Gonzaga Félix", "title": "Hino do município de Água Branca", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "folk tradition"]}
 {"id": "pt-dec-hino-do-municipio-de-agua-clara", "author": "Maria Aparecida da Silva Rodrigues", "title": "Hino do município de Água Clara", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "rural life", "ambition"]}
 {"id": "pt-dec-hino-do-municipio-de-agua-doce", "author": "Jorge Caron", "title": "Hino do município de Água Doce", "genres": ["lyric_poetry", "political_poetry"], "tags": ["heroes", "mountains", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-agua-fria-de-goias", "author": "José Santana Marques, professores e alunos", "title": "Hino do município de Água Fria de Goiás", "genres": ["lyric_poetry", "political_poetry"], "tags": ["nature", "homeland"]}
@@ -15227,10 +15227,10 @@
 {"id": "pt-dec-hino-do-municipio-de-alto-araguaia", "author": "Renato David Moraes", "title": "Hino do município de Alto Araguaia", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "journey", "rural life"]}
 {"id": "pt-dec-hino-do-municipio-de-alto-caparao", "author": "Ilmeire Breder", "title": "Hino do município de Alto Caparaó", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "faith", "mountains", "nature"]}
 {"id": "pt-dec-hino-do-municipio-de-alto-do-rodrigues", "author": "João M. de Vasconcelos", "title": "Hino do município de Alto do Rodrigues", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "wealth"]}
-{"id": "pt-dec-hino-do-municipio-de-alto-feliz", "author": "\"Professor Pardal\"", "title": "Hino do município de Alto Feliz", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "justice", "nature"]}
+{"id": "pt-dec-hino-do-municipio-de-alto-feliz", "author": "Professor Pardal", "title": "Hino do município de Alto Feliz", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "justice", "nature"]}
 {"id": "pt-dec-hino-do-municipio-de-alto-jequitiba", "author": "Romilton Faria", "title": "Hino do município de Alto Jequitibá", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "education", "history", "mountains"]}
-{"id": "pt-dec-hino-do-municipio-de-alto-paraiso-2", "author": "Sebastião Lima/José Carlos Pereira", "title": "Hino do município de Alto Paraíso", "genres": ["lyric_poetry", "political_poetry"], "tags": ["heroes", "history", "nature"]}
-{"id": "pt-dec-hino-do-municipio-de-alto-paraiso", "author": "Sebastião Lima/José Carlos Pereira", "title": "Hino do município de Alto Paraíso", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "heroes", "nature"]}
+{"id": "pt-dec-hino-do-municipio-de-alto-paraiso-2", "author": "Sebastião Lima e José Carlos Pereira", "title": "Hino do município de Alto Paraíso", "genres": ["lyric_poetry", "political_poetry"], "tags": ["heroes", "history", "nature"]}
+{"id": "pt-dec-hino-do-municipio-de-alto-paraiso", "author": "Sebastião Lima e José Carlos Pereira", "title": "Hino do município de Alto Paraíso", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "heroes", "nature"]}
 {"id": "pt-dec-hino-do-municipio-de-alto-parana", "author": "Sebastião Lima", "title": "Hino do município de Alto Paraná", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "rural life", "ambition"]}
 {"id": "pt-dec-hino-do-municipio-de-alto-parnaiba", "author": "Clébio Vieira de Carvalho", "title": "Hino do município de Alto Parnaíba", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "rural life", "nature"]}
 {"id": "pt-dec-hino-do-municipio-de-alto-piquiri", "author": "José Carlos Pereira", "title": "Hino do município de Alto Piquiri", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "faith", "nature"]}
@@ -15259,7 +15259,7 @@
 {"id": "pt-dec-hino-do-municipio-de-amorinopolis", "author": "Zélia Alves", "title": "Hino do município de Amorinópolis", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "love"]}
 {"id": "pt-dec-hino-do-municipio-de-amparo", "author": "Bill Maradona", "title": "Hino do município de Amparo", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history"]}
 {"id": "pt-dec-hino-do-municipio-de-ampere", "author": "José Carlos Pereira", "title": "Hino do município de Ampére", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "heroes", "homeland"]}
-{"id": "pt-dec-hino-do-municipio-de-anahy", "author": "Maestro Sebastião Lima e José Carlos Pereira", "title": "Hino do município de Anahy", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "faith", "rural life"]}
+{"id": "pt-dec-hino-do-municipio-de-anahy", "author": "Sebastião Lima e José Carlos Pereira", "title": "Hino do município de Anahy", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "faith", "rural life"]}
 {"id": "pt-dec-hino-do-municipio-de-anajatuba", "author": "Prof. Mauro Bastos Pereira Rêgo", "title": "Hino do município de Anajatuba", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "faith", "memory"]}
 {"id": "pt-dec-hino-do-municipio-de-analandia", "author": "Pedro Levy", "title": "Hino do município de Analândia", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "faith", "friendship"]}
 {"id": "pt-dec-hino-do-municipio-de-ananindeua", "author": "Cleucydia Lima da Costa", "title": "Hino do município de Ananindeua", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "homeland", "nature"]}
@@ -15413,7 +15413,7 @@
 {"id": "pt-dec-hino-do-municipio-de-balsamo", "author": "Professor Luiz Maria Fumis", "title": "Hino do município de Bálsamo", "genres": ["lyric_poetry", "political_poetry"], "tags": ["love", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-balsas", "author": "Unknown lyricist", "title": "Hino do município de Balsas", "genres": ["lyric_poetry", "political_poetry"], "tags": ["rural life", "homeland", "nature"]}
 {"id": "pt-dec-hino-do-municipio-de-bananal", "author": "Alcides Peixoto", "title": "Hino do município de Bananal", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "faith", "mountains"]}
-{"id": "pt-dec-hino-do-municipio-de-bananeiras", "author": "Dionísio  Maia", "title": "Hino do município de Bananeiras", "genres": ["lyric_poetry", "political_poetry"], "tags": ["nature", "faith", "rural life"]}
+{"id": "pt-dec-hino-do-municipio-de-bananeiras", "author": "Dionísio Maia", "title": "Hino do município de Bananeiras", "genres": ["lyric_poetry", "political_poetry"], "tags": ["nature", "faith", "rural life"]}
 {"id": "pt-dec-hino-do-municipio-de-bandeira-do-sul", "author": "Terezinha Silva Carvalho", "title": "Hino do município de Bandeira do Sul", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-bandeirante", "author": "Maria Beatriz Assis Simon", "title": "Hino do município de Bandeirante", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "emigration", "heroes"]}
 {"id": "pt-dec-hino-do-municipio-de-bandeirantes-do-tocantins", "author": "Daniel Borges", "title": "Hino do município de Bandeirantes do Tocantins", "genres": ["lyric_poetry", "political_poetry"], "tags": ["nature", "homeland", "rural life"]}
@@ -15517,7 +15517,7 @@
 {"id": "pt-dec-hino-do-municipio-de-boa-vista", "author": "Eliakin Rufino", "title": "Hino do município de Boa Vista", "genres": ["lyric_poetry", "political_poetry"], "tags": ["nature", "homeland", "childhood"]}
 {"id": "pt-dec-hino-do-municipio-de-boca-da-mata", "author": "Unknown lyricist", "title": "Hino do município de Boca da Mata", "genres": ["lyric_poetry", "political_poetry"], "tags": ["freedom", "history", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-boca-do-acre", "author": "Raimundo Alfaia de Barros", "title": "Hino do município de Boca do Acre", "genres": ["lyric_poetry", "political_poetry"], "tags": ["nature", "faith", "homeland"]}
-{"id": "pt-dec-hino-do-municipio-de-bocaina-do-sul", "author": "Letra:Jocelha Terezinha Tives e Antônio Horalcìdio Andrade Schlischting", "title": "Hino do município de Bocaina do Sul", "genres": ["lyric_poetry", "political_poetry"], "tags": ["rural life", "family", "homeland"]}
+{"id": "pt-dec-hino-do-municipio-de-bocaina-do-sul", "author": "Jocelha Terezinha Tives e Antônio Horalcídio Andrade Schlischting", "title": "Hino do município de Bocaina do Sul", "genres": ["lyric_poetry", "political_poetry"], "tags": ["rural life", "family", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-bocaina", "author": "Maria Aparecida Ribeiro Pires de Campos", "title": "Hino do município de Bocaina", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "faith", "rural life"]}
 {"id": "pt-dec-hino-do-municipio-de-bocaiuva-do-sul", "author": "Sebastião Lima e José Carlos Pereira", "title": "Hino do município de Bocaiúva do Sul", "genres": ["lyric_poetry", "political_poetry"], "tags": ["heroes", "mountains", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-bocaiuva", "author": "José Leonardo Pinto", "title": "Hino do município de Bocaiúva", "genres": ["lyric_poetry", "political_poetry"], "tags": ["faith", "homeland", "history"]}
@@ -15708,7 +15708,7 @@
 {"id": "pt-dec-hino-do-municipio-de-campo-maior", "author": "Maria Alves da Silva Pontes", "title": "Hino do município de Campo Maior", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "war", "freedom"]}
 {"id": "pt-dec-hino-do-municipio-de-campo-mourao", "author": "Professor Egydio Martello", "title": "Hino do município de Campo Mourão", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "rural life", "history"]}
 {"id": "pt-dec-hino-do-municipio-de-campo-novo-do-parecis", "author": "Haroldo Antônio Nassar", "title": "Hino do município de Campo Novo do Parecis", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "rural life", "ambition"]}
-{"id": "pt-dec-hino-do-municipio-de-campo-novo", "author": "ALDO  HUMBERTO PETRAZZINI", "title": "Hino do município de Campo Novo", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "folk tradition", "memory"]}
+{"id": "pt-dec-hino-do-municipio-de-campo-novo", "author": "Aldo Humberto Petrazzini", "title": "Hino do município de Campo Novo", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "folk tradition", "memory"]}
 {"id": "pt-dec-hino-do-municipio-de-campo-verde", "author": "José de Moura e Osvaldo Raymundo Leão", "title": "Hino do município de Campo Verde", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "emigration", "childhood"]}
 {"id": "pt-dec-hino-do-municipio-de-campos-altos", "author": "Francisco Santirocchi", "title": "Hino do município de Campos Altos", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "faith", "rural life"]}
 {"id": "pt-dec-hino-do-municipio-de-campos-belos", "author": "Edgar Muniz", "title": "Hino do município de Campos Belos", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "humour", "mountains"]}
@@ -16213,7 +16213,7 @@
 {"id": "pt-dec-hino-do-municipio-de-foz-do-jordao", "author": "Nereu Milaneze", "title": "Hino do município de Foz do Jordão", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "education"]}
 {"id": "pt-dec-hino-do-municipio-de-fraiburgo", "author": "Vera Vargas", "title": "Hino do município de Fraiburgo", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "emigration", "history", "heroes"]}
 {"id": "pt-dec-hino-do-municipio-de-franca", "author": "Alfredo Palermo", "title": "Hino do município de Franca", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "youth", "city life"]}
-{"id": "pt-dec-hino-do-municipio-de-francisco-alves", "author": "Maestro Sebastião Lima", "title": "Hino do município de Francisco Alves", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "art and artists"]}
+{"id": "pt-dec-hino-do-municipio-de-francisco-alves", "author": "Sebastião Lima", "title": "Hino do município de Francisco Alves", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "art and artists"]}
 {"id": "pt-dec-hino-do-municipio-de-francisco-beltrao", "author": "Cladi C. A. Levandowski", "title": "Hino do município de Francisco Beltrão", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "ambition"]}
 {"id": "pt-dec-hino-do-municipio-de-francisco-macedo", "author": "Sebastião Antão de Alencar", "title": "Hino do município de Francisco Macedo", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "faith"]}
 {"id": "pt-dec-hino-do-municipio-de-francisco-morato", "author": "João \"Poeta\" Januário", "title": "Hino do município de Francisco Morato", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "city life"]}
@@ -16311,7 +16311,7 @@
 {"id": "pt-dec-hino-do-municipio-de-guaranta", "author": "Alice C. Conversani Bellinate", "title": "Hino do município de Guarantã", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "faith"]}
 {"id": "pt-dec-hino-do-municipio-de-guarapuava", "author": "Gilda P. Todeschini", "title": "Hino do município de Guarapuava", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "rural life"]}
 {"id": "pt-dec-hino-do-municipio-de-guaraquecaba", "author": "Unknown lyricist", "title": "Hino do município de Guaraqueçaba", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "the sea", "legend", "nature"]}
-{"id": "pt-dec-hino-do-municipio-de-guarara", "author": "Maestro Sebastião Lima", "title": "Hino do município de Guarará", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "faith", "nature", "history"]}
+{"id": "pt-dec-hino-do-municipio-de-guarara", "author": "Sebastião Lima", "title": "Hino do município de Guarará", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "faith", "nature", "history"]}
 {"id": "pt-dec-hino-do-municipio-de-guararema", "author": "Maestro sebastião José Romeiro", "title": "Hino do município de Guararema", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "rural life", "faith"]}
 {"id": "pt-dec-hino-do-municipio-de-guaratinga", "author": "José Rodrigues de Almeida", "title": "Hino do município de Guaratinga", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "freedom"]}
 {"id": "pt-dec-hino-do-municipio-de-guaratingueta", "author": "José da Silva Lacaz", "title": "Hino do município de Guaratinguetá", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "nature"]}
@@ -16324,7 +16324,7 @@
 {"id": "pt-dec-hino-do-municipio-de-guimaraes", "author": "Padre Pedro Tidei", "title": "Hino do município de Guimarães", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "the sea", "history"]}
 {"id": "pt-dec-hino-do-municipio-de-guimarania", "author": "Alberto Barbosa da Silveira", "title": "Hino do município de Guimarânia", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "family"]}
 {"id": "pt-dec-hino-do-municipio-de-guiratinga", "author": "Unknown lyricist", "title": "Hino do município de Guiratinga", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "exile"]}
-{"id": "pt-dec-hino-do-municipio-de-guiricema", "author": "Sebastião Lima e J. C. Pereira", "title": "Hino do município de Guiricema", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "mountains", "faith"]}
+{"id": "pt-dec-hino-do-municipio-de-guiricema", "author": "Sebastião Lima e José Carlos Pereira", "title": "Hino do município de Guiricema", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "mountains", "faith"]}
 {"id": "pt-dec-hino-do-municipio-de-gurinhem", "author": "Maestro Flaviano de Freitas Cavalcante", "title": "Hino do município de Gurinhém", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "heroes", "memory"]}
 {"id": "pt-dec-hino-do-municipio-de-guzolandia", "author": "Unknown lyricist", "title": "Hino do município de Guzolândia", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "friendship"]}
 {"id": "pt-dec-hino-do-municipio-de-harmonia", "author": "Unknown lyricist", "title": "Hino do município de Harmonia", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "history"]}
@@ -16505,10 +16505,10 @@
 {"id": "pt-dec-hino-do-municipio-de-itaocara", "author": "Maria Delfina Gismonti de Araújo", "title": "Hino do município de Itaocara", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "faith", "nature"]}
 {"id": "pt-dec-hino-do-municipio-de-itape", "author": "Roque Menezes Mendonça", "title": "Hino do município de Itapé", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "rural life", "faith"]}
 {"id": "pt-dec-hino-do-municipio-de-itapecuru-mirim", "author": "Luiz Gonzaga Bandeira de Melo", "title": "Hino do município de Itapecuru-Mirim", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "heroes", "history"]}
-{"id": "pt-dec-hino-do-municipio-de-itapejara-doeste", "author": "Maestro Sebastião Lima e José Carlos Pereira", "title": "Hino do município de Itapejara d'Oeste", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "heroes", "rural life"]}
+{"id": "pt-dec-hino-do-municipio-de-itapejara-doeste", "author": "Sebastião Lima e José Carlos Pereira", "title": "Hino do município de Itapejara d'Oeste", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "heroes", "rural life"]}
 {"id": "pt-dec-hino-do-municipio-de-itapema", "author": "Ângelo Sotero de Lima e Leiri Cristina Pereira", "title": "Hino do município de Itapema", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-itapemirim", "author": "José Veiga Da Silva", "title": "Hino do município de Itapemirim", "genres": ["lyric_poetry", "political_poetry"], "tags": ["the sea", "heroes", "beauty"]}
-{"id": "pt-dec-hino-do-municipio-de-itaperucu", "author": "/ Jessye Camile Nascimento / Rodrigo de Moura", "title": "Hino do município de Itaperuçu", "genres": ["lyric_poetry", "political_poetry"], "tags": ["faith", "nature", "homeland"]}
+{"id": "pt-dec-hino-do-municipio-de-itaperucu", "author": "Jessye Camile Nascimento e Rodrigo de Moura", "title": "Hino do município de Itaperuçu", "genres": ["lyric_poetry", "political_poetry"], "tags": ["faith", "nature", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-itapetim", "author": "Hilda Leite McGuirre", "title": "Hino do município de Itapetim", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "beauty", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-itapeva", "author": "Aparício de Barros", "title": "Hino do município de Itapeva", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "rural life", "faith", "memory"]}
 {"id": "pt-dec-hino-do-municipio-de-itapicuru", "author": "Unknown lyricist", "title": "Hino do município de Itapicuru", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "heroes", "freedom", "war"]}
@@ -16634,7 +16634,7 @@
 {"id": "pt-dec-hino-do-municipio-de-jau", "author": "Romeo Tonelo", "title": "Hino do município de Jaú", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "animals"]}
 {"id": "pt-dec-hino-do-municipio-de-jauru", "author": "Silvana de Souza Lana", "title": "Hino do município de Jauru", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "rural life", "nature"]}
 {"id": "pt-dec-hino-do-municipio-de-jenipapo-dos-vieiras", "author": "Eduardo José de Melo", "title": "Hino do município de Jenipapo dos Vieiras", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "mountains", "nature"]}
-{"id": "pt-dec-hino-do-municipio-de-jequia-da-praia", "author": "=Poeta-Ernande Bezerra de Moura", "title": "Hino do município de Jequiá da Praia", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "the sea", "nature"]}
+{"id": "pt-dec-hino-do-municipio-de-jequia-da-praia", "author": "Ernande Bezerra de Moura", "title": "Hino do município de Jequiá da Praia", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "the sea", "nature"]}
 {"id": "pt-dec-hino-do-municipio-de-jequitinhonha", "author": "José Antônio da Cunha", "title": "Hino do município de Jequitinhonha", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "wealth"]}
 {"id": "pt-dec-hino-do-municipio-de-jeremoabo", "author": "Unknown lyricist", "title": "Hino do município de Jeremoabo", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "slavery"]}
 {"id": "pt-dec-hino-do-municipio-de-jerico", "author": "Francisco Jacinto da Silva", "title": "Hino do município de Jericó", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "nature"]}
@@ -16754,7 +16754,7 @@
 {"id": "pt-dec-hino-do-municipio-de-leopoldina", "author": "Cônego Gerardo Naves", "title": "Hino do município de Leopoldina", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "beauty"]}
 {"id": "pt-dec-hino-do-municipio-de-leopolis", "author": "Sebastião Lima", "title": "Hino do município de Leópolis", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "faith"]}
 {"id": "pt-dec-hino-do-municipio-de-liberato-salzano", "author": "Wanerley Dall Alba", "title": "Hino do município de Liberato Salzano", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "rural life"]}
-{"id": "pt-dec-hino-do-municipio-de-licinio-de-almeida", "author": "(Plagiado) de= Professor José Bastos Bitencourt", "title": "Hino do município de Licínio de Almeida", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "mountains"]}
+{"id": "pt-dec-hino-do-municipio-de-licinio-de-almeida", "author": "José Bastos Bitencourt", "title": "Hino do município de Licínio de Almeida", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "mountains"]}
 {"id": "pt-dec-hino-do-municipio-de-lidianopolis", "author": "José Carlos Pereira", "title": "Hino do município de Lidianópolis", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "family"]}
 {"id": "pt-dec-hino-do-municipio-de-lima-campos", "author": "Josélio dos Santos Neves", "title": "Hino do município de Lima Campos", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "nature"]}
 {"id": "pt-dec-hino-do-municipio-de-limoeiro-de-anadia", "author": "José Roberval de Almeida", "title": "Hino do município de Limoeiro de Anadia", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "faith", "heroes", "mountains"]}
@@ -16785,7 +16785,7 @@
 {"id": "pt-dec-hino-do-municipio-de-luis-gomes", "author": "Maria do Socorro Bento", "title": "Hino do município de Luís Gomes", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history"]}
 {"id": "pt-dec-hino-do-municipio-de-luiz-alves", "author": "Padre Heriberto Schmitt", "title": "Hino do município de Luiz Alves", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "heroes"]}
 {"id": "pt-dec-hino-do-municipio-de-luiz-antonio", "author": "Sérgio dos Santos Cunha", "title": "Hino do município de Luiz Antônio", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "heroes", "nature"]}
-{"id": "pt-dec-hino-do-municipio-de-luiziana", "author": "Maestro Sebastião Lima/José Carlos Pereira", "title": "Hino do município de Luiziana", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "heroes", "history"]}
+{"id": "pt-dec-hino-do-municipio-de-luiziana", "author": "Sebastião Lima e José Carlos Pereira", "title": "Hino do município de Luiziana", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "heroes", "history"]}
 {"id": "pt-dec-hino-do-municipio-de-luminarias", "author": "Prof. Vicente Mesquita", "title": "Hino do município de Luminárias", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "mountains", "beauty"]}
 {"id": "pt-dec-hino-do-municipio-de-lunardelli", "author": "Sebastião Lima", "title": "Hino do município de Lunardelli", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "nature"]}
 {"id": "pt-dec-hino-do-municipio-de-lupionopolis", "author": "Sebastião Lima", "title": "Hino do município de Lupionópolis", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "ambition", "faith"]}
@@ -16827,7 +16827,7 @@
 {"id": "pt-dec-hino-do-municipio-de-mancio-lima", "author": "Maestro Sandoval Teixeira dos Anjos", "title": "Hino do município de Mâncio Lima", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "faith"]}
 {"id": "pt-dec-hino-do-municipio-de-mandaguacu", "author": "Unknown lyricist", "title": "Hino do município de Mandaguaçu", "genres": ["lyric_poetry", "political_poetry"], "tags": ["rural life", "history", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-mandaguari", "author": "Prof. João Welter Junior", "title": "Hino do município de Mandaguari", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "rural life", "animals"]}
-{"id": "pt-dec-hino-do-municipio-de-mandirituba", "author": "Maestro Sebastião Lima e José Carlos Pereira", "title": "Hino do município de Mandirituba", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "beauty"]}
+{"id": "pt-dec-hino-do-municipio-de-mandirituba", "author": "Sebastião Lima e José Carlos Pereira", "title": "Hino do município de Mandirituba", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "beauty"]}
 {"id": "pt-dec-hino-do-municipio-de-manduri", "author": "Nélson Biasoli", "title": "Hino do município de Manduri", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "freedom"]}
 {"id": "pt-dec-hino-do-municipio-de-manfrinopolis", "author": "Carlinhos Macedo", "title": "Hino do município de Manfrinópolis", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "homeland", "heroes"]}
 {"id": "pt-dec-hino-do-municipio-de-manga", "author": "Anfrísio de Lima", "title": "Hino do município de Manga", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "education", "rural life"]}
@@ -17204,7 +17204,7 @@
 {"id": "pt-dec-hino-do-municipio-de-paraguacu", "author": "Unknown lyricist", "title": "Hino do município de Paraguaçu", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "national identity"]}
 {"id": "pt-dec-hino-do-municipio-de-parai", "author": "Unknown lyricist", "title": "Hino do município de Paraí", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "rural life", "family", "mountains"]}
 {"id": "pt-dec-hino-do-municipio-de-paraibano", "author": "Unknown lyricist", "title": "Hino do município de Paraibano", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "rural life", "love"]}
-{"id": "pt-dec-hino-do-municipio-de-paraiso-2", "author": "JUSSARA E MARISTELA COLLE", "title": "Hino do município de Paraíso", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "emigration", "nature", "history"]}
+{"id": "pt-dec-hino-do-municipio-de-paraiso-2", "author": "Jussara e Maristela Colle", "title": "Hino do município de Paraíso", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "emigration", "nature", "history"]}
 {"id": "pt-dec-hino-do-municipio-de-paraiso-do-norte", "author": "Abraham Amaral Lincoln e João Afonso Bortoloto", "title": "Hino do município de Paraíso do Norte", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "heroes"]}
 {"id": "pt-dec-hino-do-municipio-de-paraiso-do-sul", "author": "Florindo Ivan Karsburg", "title": "Hino do município de Paraíso do Sul", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "rural life"]}
 {"id": "pt-dec-hino-do-municipio-de-paraiso-do-tocantins", "author": "Dourival Martins Santiago", "title": "Hino do município de Paraíso do Tocantins", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "history"]}
@@ -17367,7 +17367,7 @@
 {"id": "pt-dec-hino-do-municipio-de-piratini", "author": "Almezor Madruga Bilhalve", "title": "Hino do município de Piratini", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "war", "heroes", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-piratininga", "author": "Dr. Élio Pires Rosa", "title": "Hino do município de Piratininga", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "faith"]}
 {"id": "pt-dec-hino-do-municipio-de-piratuba", "author": "Professor João Müller", "title": "Hino do município de Piratuba", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "rural life"]}
-{"id": "pt-dec-hino-do-municipio-de-pirauba", "author": "Rogério Gravina Roque,  Gerson R. Demolinari", "title": "Hino do município de Piraúba", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "memory"]}
+{"id": "pt-dec-hino-do-municipio-de-pirauba", "author": "Rogério Gravina Roque e Gerson R. Demolinari", "title": "Hino do município de Piraúba", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "memory"]}
 {"id": "pt-dec-hino-do-municipio-de-pirenopolis", "author": "Ita Lopes de Siqueira", "title": "Hino do município de Pirenópolis", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "heroes", "art and artists"]}
 {"id": "pt-dec-hino-do-municipio-de-pires-do-rio", "author": "Ercy Rocha Saud", "title": "Hino do município de Pires do Rio", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-pirpirituba", "author": "Lídio Gomes Barbosa", "title": "Hino do município de Pirpirituba", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "mountains"]}
@@ -17407,7 +17407,7 @@
 {"id": "pt-dec-hino-do-municipio-de-pontal", "author": "Miguel Barato", "title": "Hino do município de Pontal", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature"]}
 {"id": "pt-dec-hino-do-municipio-de-ponte-alta-do-norte", "author": "Remi Aldo Lutz e Neri Carlos Lutz", "title": "Hino do município de Ponte Alta do Norte", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "love"]}
 {"id": "pt-dec-hino-do-municipio-de-ponte-alta", "author": "Coracy Pires de Almeida", "title": "Hino do município de Ponte Alta", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "faith", "freedom"]}
-{"id": "pt-dec-hino-do-municipio-de-ponte-branca", "author": "Aberaldo  Freitas", "title": "Hino do município de Ponte Branca", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "homeland", "nature"]}
+{"id": "pt-dec-hino-do-municipio-de-ponte-branca", "author": "Aberaldo Freitas", "title": "Hino do município de Ponte Branca", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "homeland", "nature"]}
 {"id": "pt-dec-hino-do-municipio-de-ponte-preta", "author": "Unknown lyricist", "title": "Hino do município de Ponte Preta", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "rural life"]}
 {"id": "pt-dec-hino-do-municipio-de-ponte-serrada", "author": "Ademar Clementino de Gois", "title": "Hino do município de Ponte Serrada", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "nature", "rural life"]}
 {"id": "pt-dec-hino-do-municipio-de-pontes-e-lacerda", "author": "Prof. Antônio Gomes", "title": "Hino do município de Pontes e Lacerda", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature"]}
@@ -17865,7 +17865,7 @@
 {"id": "pt-dec-hino-do-municipio-de-sao-jose-de-piranhas", "author": "Pedro Bandeira", "title": "Hino do município de São José de Piranhas", "genres": ["lyric_poetry", "political_poetry"], "tags": ["mountains", "faith", "nature"]}
 {"id": "pt-dec-hino-do-municipio-de-sao-jose-de-ribamar", "author": "Agostinho Torres", "title": "Hino do município de São José de Ribamar", "genres": ["lyric_poetry", "political_poetry"], "tags": ["folk tradition", "education", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-sao-jose-de-uba", "author": "Namir Machado Jorge", "title": "Hino do município de São José de Ubá", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "rural life", "homeland"]}
-{"id": "pt-dec-hino-do-municipio-de-sao-jose-do-alegre", "author": "maestro Sebastião Lima & maestro José C. Pereira", "title": "Hino do município de São José do Alegre", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "love"]}
+{"id": "pt-dec-hino-do-municipio-de-sao-jose-do-alegre", "author": "Sebastião Lima e José Carlos Pereira", "title": "Hino do município de São José do Alegre", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "love"]}
 {"id": "pt-dec-hino-do-municipio-de-sao-jose-do-barreiro", "author": "Luís Geraldo Barcelos", "title": "Hino do município de São José do Barreiro", "genres": ["lyric_poetry", "political_poetry"], "tags": ["mountains", "friendship", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-sao-jose-do-belmonte", "author": "Raimundo Gilvan Duarte", "title": "Hino do município de São José do Belmonte", "genres": ["lyric_poetry", "political_poetry"], "tags": ["legend", "history", "heroes"]}
 {"id": "pt-dec-hino-do-municipio-de-sao-jose-do-brejo-do-cruz", "author": "Unknown lyricist", "title": "Hino do município de São José do Brejo do Cruz", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "homeland", "time"]}
@@ -17959,7 +17959,7 @@
 {"id": "pt-dec-hino-do-municipio-de-sarutaia", "author": "Irineu Sella Nardoni e Alexandre Spadafora", "title": "Hino do município de Sarutaiá", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "honour"]}
 {"id": "pt-dec-hino-do-municipio-de-satuba", "author": "Unknown lyricist", "title": "Hino do município de Satuba", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "history"]}
 {"id": "pt-dec-hino-do-municipio-de-saudade-do-iguacu", "author": "Estela Maria Mello Milaneze", "title": "Hino do município de Saudade do Iguaçu", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "rural life"]}
-{"id": "pt-dec-hino-do-municipio-de-saude", "author": "JACINTO CABEÇÃO", "title": "Hino do município de Saúde", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "history"]}
+{"id": "pt-dec-hino-do-municipio-de-saude", "author": "Jacinto Cabeção", "title": "Hino do município de Saúde", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "history"]}
 {"id": "pt-dec-hino-do-municipio-de-schroeder", "author": "Márcio Volkmann", "title": "Hino do município de Schroeder", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "emigration"]}
 {"id": "pt-dec-hino-do-municipio-de-seara", "author": "Unknown lyricist", "title": "Hino do município de Seara", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "rural life", "nature"]}
 {"id": "pt-dec-hino-do-municipio-de-sebastianopolis-do-sul", "author": "Unknown lyricist", "title": "Hino do município de Sebastianópolis do Sul", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "faith", "rural life"]}
@@ -18045,7 +18045,7 @@
 {"id": "pt-dec-hino-do-municipio-de-tabira", "author": "Clodisval Xavier de Siqueira", "title": "Hino do município de Tabira", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history"]}
 {"id": "pt-dec-hino-do-municipio-de-tabuleiro", "author": "Unknown lyricist", "title": "Hino do município de Tabuleiro", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "beauty"]}
 {"id": "pt-dec-hino-do-municipio-de-tacaratu", "author": "Aurélio Brandão de Carvalho", "title": "Hino do município de Tacaratu", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "rural life", "mountains"]}
-{"id": "pt-dec-hino-do-municipio-de-taciba", "author": "Divaldo  Pessinin", "title": "Hino do município de Taciba", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "faith"]}
+{"id": "pt-dec-hino-do-municipio-de-taciba", "author": "Divaldo Pessinin", "title": "Hino do município de Taciba", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "history", "faith"]}
 {"id": "pt-dec-hino-do-municipio-de-tacuru", "author": "Profª Maria Aparecida Palhano", "title": "Hino do município de Tacuru", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "rural life"]}
 {"id": "pt-dec-hino-do-municipio-de-taguatinga", "author": "José de Almeida Freire (Zuca)", "title": "Hino do município de Taguatinga", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "faith", "folk tradition"]}
 {"id": "pt-dec-hino-do-municipio-de-taio", "author": "Lírio Volpi", "title": "Hino do município de Taió", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "emigration", "history"]}
@@ -18177,7 +18177,7 @@
 {"id": "pt-dec-hino-do-municipio-de-tupancireta", "author": "Amândio Vaz Gomes", "title": "Hino do município de Tupanciretã", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "faith", "memory"]}
 {"id": "pt-dec-hino-do-municipio-de-tupandi", "author": "Unknown lyricist", "title": "Hino do município de Tupandi", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "nature", "dreams"]}
 {"id": "pt-dec-hino-do-municipio-de-tuparetama", "author": "Salete Menezes e Pedro Torres Tunu", "title": "Hino do município de Tuparetama", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "homeland", "faith"]}
-{"id": "pt-dec-hino-do-municipio-de-tupassi", "author": "Maestro Sebastião Lima", "title": "Hino do município de Tupãssi", "genres": ["lyric_poetry", "political_poetry"], "tags": ["nature", "history", "homeland"]}
+{"id": "pt-dec-hino-do-municipio-de-tupassi", "author": "Sebastião Lima", "title": "Hino do município de Tupãssi", "genres": ["lyric_poetry", "political_poetry"], "tags": ["nature", "history", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-tupi-paulista", "author": "Mara Cilene Ramos Tassoni", "title": "Hino do município de Tupi Paulista", "genres": ["lyric_poetry", "political_poetry"], "tags": ["memory", "city life", "history"]}
 {"id": "pt-dec-hino-do-municipio-de-turiacu", "author": "Simone Oliveira Rodrigues", "title": "Hino do município de Turiaçu", "genres": ["lyric_poetry", "political_poetry"], "tags": ["the sea", "history", "faith"]}
 {"id": "pt-dec-hino-do-municipio-de-turilandia", "author": "Paulo Oliveira", "title": "Hino do município de Turilândia", "genres": ["lyric_poetry", "political_poetry"], "tags": ["nature", "history", "homeland"]}
@@ -18305,7 +18305,7 @@
 {"id": "pt-dec-hino-do-municipio-de-votorantim", "author": "Lecy de Campos", "title": "Hino do município de Votorantim", "genres": ["lyric_poetry", "political_poetry"], "tags": ["nature", "city life", "education"]}
 {"id": "pt-dec-hino-do-municipio-de-votuporanga", "author": "Capitão Manoel Riberito de Lima Irmão", "title": "Hino do município de Votuporanga", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "city life", "ambition"]}
 {"id": "pt-dec-hino-do-municipio-de-wall-ferraz", "author": "Preta Raquel", "title": "Hino do município de Wall Ferraz", "genres": ["lyric_poetry", "political_poetry"], "tags": ["faith", "history", "rural life"]}
-{"id": "pt-dec-hino-do-municipio-de-wenceslau-braz", "author": "Sebastião Lima e José C. Pereira", "title": "Hino do município de Wenceslau Braz", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "honour", "homeland"]}
+{"id": "pt-dec-hino-do-municipio-de-wenceslau-braz", "author": "Sebastião Lima e José Carlos Pereira", "title": "Hino do município de Wenceslau Braz", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "honour", "homeland"]}
 {"id": "pt-dec-hino-do-municipio-de-westfalia", "author": "Marlon Gaussmann", "title": "Hino do município de Westfália", "genres": ["lyric_poetry", "political_poetry"], "tags": ["emigration", "faith", "rural life"]}
 {"id": "pt-dec-hino-do-municipio-de-witmarsum", "author": "Unknown lyricist", "title": "Hino do município de Witmarsum", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "dreams", "justice"]}
 {"id": "pt-dec-hino-do-municipio-de-xambioa", "author": "Assis Fortes Sobrinho, Jânio Lima Fortes e Alberto Lima Fortes", "title": "Hino do município de Xambioá", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "nature", "faith"]}
@@ -18325,7 +18325,7 @@
 {"id": "pt-dec-hynno-nacional", "author": "Unknown lyricist", "title": "Hynno Nacional", "genres": ["lyric_poetry", "political_poetry"], "tags": ["history", "power", "national identity"]}
 {"id": "pt-dec-junte-se-a-nos", "author": "Anahyde dos Santos Muniz (Tuca)", "title": "Junte-se a Nós", "genres": ["lyric_poetry", "humorous_poetry"], "tags": ["old age", "humour", "time"]}
 {"id": "pt-dec-marcha-a-bom-jesus", "author": "Salim Tannus", "title": "Marcha a Bom Jesus", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "memory", "mountains"]}
-{"id": "pt-dec-municipal-anthem-of-viadutos", "author": "Ana Diva Nilson e  Neiva Teresinha Bellé", "title": "municipal anthem of Viadutos", "genres": ["lyric_poetry", "political_poetry"], "tags": ["rural life", "nature", "homeland"]}
+{"id": "pt-dec-municipal-anthem-of-viadutos", "author": "Ana Diva Nilson e Neiva Teresinha Bellé", "title": "municipal anthem of Viadutos", "genres": ["lyric_poetry", "political_poetry"], "tags": ["rural life", "nature", "homeland"]}
 {"id": "pt-dec-municipal-hymn-of-cubati", "author": "Antônio Alex dos Santos", "title": "Municipal Hymn of Cubati", "genres": ["lyric_poetry", "political_poetry"], "tags": ["homeland", "memory", "emigration"]}
 {"id": "pt-dec-o-cavaleiro", "author": "Guilherme Furtado da Silva", "title": "O cavaleiro", "genres": ["lyric_poetry", "political_poetry"], "tags": ["faith", "nature", "homeland"]}
 {"id": "pt-dec-rancho-de-amor-a-ilha", "author": "Cláudio Alvim Barbosa", "title": "Rancho de Amor à Ilha", "genres": ["lyric_poetry", "nature_poetry"], "tags": ["the sea", "beauty", "homeland"]}
@@ -20531,7 +20531,7 @@
 {"id": "zh-dec-45f00b8c6f", "author": "蘇源明", "title": "元包五行傳", "genres": ["philosophy"], "tags": ["mysticism", "middle ages"]}
 {"id": "zh-dec-463c125d07", "author": "李嗣真", "title": "書後品", "genres": ["arts_and_music", "literary_criticism"], "tags": ["art and artists", "middle ages"]}
 {"id": "zh-dec-463ceceff3", "author": "裴寬", "title": "藏冰不固判", "genres": ["politics_and_society"], "tags": ["justice", "seasons", "middle ages"]}
-{"id": "zh-dec-467ec1efee", "author": "杜顺,", "title": "华严五教止观", "genres": ["religion_and_spirituality", "philosophy"], "tags": ["faith", "mysticism", "middle ages"]}
+{"id": "zh-dec-467ec1efee", "author": "杜顺", "title": "华严五教止观", "genres": ["religion_and_spirituality", "philosophy"], "tags": ["faith", "mysticism", "middle ages"]}
 {"id": "zh-dec-4683999573", "author": "卢携", "title": "乞蠲蠲租賑給疏", "genres": ["politics_and_society"], "tags": ["poverty", "justice", "rural life", "middle ages"]}
 {"id": "zh-dec-468405d03c", "author": "顧貞立", "title": "行香子 (坐對芳時)", "genres": ["lyric_poetry"], "tags": ["seasons", "women's lives", "17th century"]}
 {"id": "zh-dec-46a88265cb", "author": "薛存誠", "title": "仙石靈台賦", "genres": ["odes"], "tags": ["power", "nature", "middle ages"]}
@@ -22412,7 +22412,7 @@
 {"id": "zh-dec-df90c69086", "author": "謝枋得", "title": "疊山集", "genres": ["literary_essays", "letters_and_diaries"], "tags": ["honour", "homeland", "exile", "death", "middle ages"]}
 {"id": "zh-dec-df935d0644", "author": "朱讓栩", "title": "春日", "genres": ["lyric_poetry"], "tags": ["seasons", "nature", "16th century"]}
 {"id": "zh-dec-df9c0149f4", "author": "杜笃", "title": "祓禊賦", "genres": ["odes"], "tags": ["seasons", "folk tradition", "beauty", "ancient world"]}
-{"id": "zh-dec-dfb775ff3c", "author": "姚燧,", "title": "牧庵集", "genres": ["literary_essays", "biography", "lyric_poetry"], "tags": ["history", "heroes", "death", "middle ages"]}
+{"id": "zh-dec-dfb775ff3c", "author": "姚燧", "title": "牧庵集", "genres": ["literary_essays", "biography", "lyric_poetry"], "tags": ["history", "heroes", "death", "middle ages"]}
 {"id": "zh-dec-dfe6c1c63b", "author": "胡寅", "title": "崇正辯", "genres": ["philosophy", "religion_and_spirituality"], "tags": ["faith", "morality", "middle ages"]}
 {"id": "zh-dec-e030dc846b", "author": "王孝通", "title": "緝古算經", "genres": ["popular_science"], "tags": ["science", "middle ages"]}
 {"id": "zh-dec-e064749061", "author": "王武陵", "title": "宿慧山寺", "genres": ["lyric_poetry", "nature_poetry"], "tags": ["faith", "nature", "seasons", "middle ages"]}
@@ -24675,3 +24675,5 @@
 {"id": "sa-dec-valmiki-ramayanam", "author": "Hindu scripture", "title": "वाल्मीकिरामायणम्", "genres": ["epic_poetry", "religion_and_spirituality"], "tags": ["faith", "myth", "war", "ancient world"]}
 {"id": "en-dec-the-urantia-book", "author": "Urantia Foundation", "title": "The Urantia Book", "genres": ["religion_and_spirituality"], "tags": ["faith", "ancient world"]}
 {"id": "sa-dec-mahabharatam", "author": "Hindu scripture", "title": "महाभारतम्", "genres": ["epic_poetry", "religion_and_spirituality"], "tags": ["faith", "myth", "war", "ancient world"]}
+{"id": "pa-dec-guru-granth-sahib", "author": "Sikh scripture", "title": "ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ", "genres": ["spiritual_poetry", "religion_and_spirituality"], "tags": ["faith", "mysticism"]}
+{"id": "pa-dec-dasam-granth", "author": "Sikh scripture", "title": "ਸ੍ਰੀ ਦਸਮ ਗ੍ਰੰਥ", "genres": ["spiritual_poetry", "religion_and_spirituality"], "tags": ["faith", "war", "myth"]}
