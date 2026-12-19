@@ -2636,6 +2636,48 @@ html:has(.tmc-chapter-bar) {
   background: var(--primary);
 }
 
+/* One recipe on A4 (COOK-4b, board K07; RecipePrintSheet.tsx): the sheet never shows on screen.
+   When a Recipe chapter prints, only the sheet prints, black on white: ingredients in the left
+   column, steps on the right, and the foot (the writer's @username, the address and the food
+   safety line) at the bottom. Letter paper reflows the same parts. */
+.recipe-print-sheet {
+  display: none;
+}
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body:has(.recipe-print-sheet) * {
+    visibility: hidden;
+  }
+  body:has(.recipe-print-sheet) .recipe-print-sheet,
+  body:has(.recipe-print-sheet) .recipe-print-sheet * {
+    visibility: visible;
+  }
+  .recipe-print-sheet {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto 0;
+    background: #fff;
+    color: #000;
+  }
+  .recipe-print-sheet p {
+    max-width: none;
+  }
+  .recipe-print-columns {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 8mm;
+  }
+  .recipe-print-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 8mm;
+    border-top: 1px solid #000;
+    padding-top: 2mm;
+  }
+}
+
 /* Class invite sheet (IDEAS-3b): printing the page while a new class code is on screen prints
    only the sheet, one A4 page of black on white: the class, the code, the QR code, the link and
    the date it stops working. On screen the sheet stays hidden. */

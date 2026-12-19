@@ -39,6 +39,7 @@ function renderRecipe(layoutFields: unknown = soup) {
       <RecipeChapter
         chapterId="chapter-1"
         chapterTitle="Beef soup"
+        book={{ title: 'The Sunday Kitchen', writerHandle: 'mara.cooks', chapterNumber: 7 }}
         layoutFields={layoutFields}
         writerName="@lia.writes"
         fallback={<p>The chapter text</p>}
@@ -108,5 +109,34 @@ describe('RecipeChapter', () => {
     renderRecipe({ tips: ['Only a tip.'] });
     expect(await screen.findByText('The chapter text')).toBeInTheDocument();
     expect(screen.queryByRole('group', { name: 'Recipe' })).not.toBeInTheDocument();
+  });
+
+  it('prints only the recipe sheet, at the chosen servings, while the page prints', async () => {
+    renderRecipe();
+    await screen.findByRole('group', { name: 'Recipe' });
+    const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
+    fireEvent.click(screen.getByRole('button', { name: 'Print' }));
+    expect(print).toHaveBeenCalled();
+    expect(document.querySelector('.recipe-print-sheet')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'More servings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'More servings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'More servings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'More servings' }));
+    act(() => {
+      window.dispatchEvent(new Event('beforeprint'));
+    });
+    const sheet = document.querySelector('.recipe-print-sheet');
+    expect(sheet).not.toBeNull();
+    expect(sheet).toHaveTextContent('The Sunday Kitchen · Recipe 7');
+    expect(sheet).toHaveTextContent('Beef soup');
+    expect(sheet).toHaveTextContent('1.5 kg beef, in cubes');
+    expect(sheet).toHaveTextContent('Simmer. (2 min)');
+    expect(sheet).toHaveTextContent('“My grandmother made it every Sunday.”');
+    expect(sheet).toHaveTextContent('Contains: celery');
+    expect(sheet).toHaveTextContent('@mara.cooks');
+    act(() => {
+      window.dispatchEvent(new Event('afterprint'));
+    });
+    expect(document.querySelector('.recipe-print-sheet')).toBeNull();
   });
 });

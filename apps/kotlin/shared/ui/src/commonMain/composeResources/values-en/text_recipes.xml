@@ -47,12 +47,18 @@
     <string name="recipes__cook__screenOn">The screen stays on.</string>
     <!-- %1 = number, %2 = timer -->
     <string name="recipes__cook__otherTimer">Step %1$s: %2$s</string>
+    <string name="recipes__print__button">Print</string>
+    <!-- %1 = book, %2 = number -->
+    <string name="recipes__print__place">%1$s · Recipe %2$s</string>
+    <!-- %1 = text -->
+    <string name="recipes__print__quote">“%1$s”</string>
     <string name="recipes__tips">Tips</string>
     <string name="recipes__storyBehind">The story behind it</string>
     <string name="recipes__contains">Contains:</string>
     <string name="recipes__safety__title">Cooking for others?</string>
     <!-- %1 = productName -->
     <string name="recipes__safety__line">Check allergens and cook times for the people at the table. %1$s doesn’t test recipes.</string>
+    <string name="recipes__safety__short">Check allergens and cook times for the people at the table.</string>
     <string name="recipes__howTo__label">How-to</string>
     <string name="recipes__howTo__facts__difficulty">Difficulty</string>
     <string name="recipes__howTo__facts__time">Time</string>

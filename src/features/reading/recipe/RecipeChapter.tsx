@@ -4,7 +4,8 @@
  * numbered Steps with timers, then Tips, The story behind it, the allergen and diet line and the
  * fixed food safety line. "Open cook view" shows the steps one at a time (COOK-4a, board K03);
  * its step is kept on this device for 12 hours, so after a reload the view opens again on the
- * same step, and Exit cook view brings the reader back to that step in the chapter.
+ * same step, and Exit cook view brings the reader back to that step in the chapter. Print puts
+ * the recipe on one A4 page at the chosen servings (COOK-4b, board K07; RecipePrintSheet).
  *
  * A lazy chunk (with its own "recipes" texts), so the chapter reader's first download doesn't
  * grow for every chapter. When the fields can't be read, or hold neither ingredients nor steps,
@@ -23,6 +24,7 @@ import { readRecipeFields, recipeServes } from './recipeReading';
 import { RecipeFactsRow } from './RecipeFactsRow';
 import { RecipeIngredients } from './RecipeIngredients';
 import { RecipeNotes } from './RecipeNotes';
+import { RecipePrintSheet, type RecipeBook } from './RecipePrintSheet';
 import { CookView } from './CookView';
 import { readCookViewMemory, recipeStepId, saveCookViewMemory } from './cookViewMemory';
 import { RecipeSteps } from './RecipeSteps';
@@ -32,8 +34,10 @@ export interface RecipeChapterProps {
   chapterId: string;
   /** get_chapter()'s layout_fields, unread. */
   layoutFields: unknown;
-  /** The chapter's title, in the cook view's bar. */
+  /** The chapter's title, in the cook view's bar and on the printed sheet. */
   chapterTitle: string;
+  /** The book, its writer's @username and the recipe's number, for the printed sheet. */
+  book: RecipeBook;
   /** The writer's pen name or @username, under The story behind it. */
   writerName: string;
   /** What shows when the fields can't be used: the chapter's own text. */
@@ -96,7 +100,11 @@ export default function RecipeChapter(props: RecipeChapterProps) {
         chosenServes={chosenServes}
         onServesChange={setChosenServes}
       />
-      <RecipeSteps steps={fields.steps} onOpenCookView={cookView.open} />
+      <RecipeSteps
+        steps={fields.steps}
+        onOpenCookView={cookView.open}
+        onPrint={() => window.print()}
+      />
       <RecipeNotes fields={fields} writerName={props.writerName} />
       <CookView
         title={props.chapterTitle}
@@ -105,6 +113,13 @@ export default function RecipeChapter(props: RecipeChapterProps) {
         step={cookView.step}
         onStepChange={cookView.goTo}
         onExit={cookView.exit}
+      />
+      <RecipePrintSheet
+        fields={fields}
+        chapterTitle={props.chapterTitle}
+        book={props.book}
+        recipeServes={writtenServes}
+        chosenServes={chosenServes}
       />
     </div>
   );

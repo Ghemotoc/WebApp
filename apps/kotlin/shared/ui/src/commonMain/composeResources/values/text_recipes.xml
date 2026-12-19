@@ -47,12 +47,18 @@
     <string name="recipes__cook__screenOn">Ecranul rămâne aprins.</string>
     <!-- %1 = number, %2 = timer -->
     <string name="recipes__cook__otherTimer">Pasul %1$s: %2$s</string>
+    <string name="recipes__print__button">Tipărește</string>
+    <!-- %1 = book, %2 = number -->
+    <string name="recipes__print__place">%1$s · Rețeta %2$s</string>
+    <!-- %1 = text -->
+    <string name="recipes__print__quote">„%1$s”</string>
     <string name="recipes__tips">Sfaturi</string>
     <string name="recipes__storyBehind">Povestea din spate</string>
     <string name="recipes__contains">Conține:</string>
     <string name="recipes__safety__title">Gătești pentru alții?</string>
     <!-- %1 = productName -->
     <string name="recipes__safety__line">Verifică alergenii și timpii de gătire pentru cei de la masă. %1$s nu testează rețetele.</string>
+    <string name="recipes__safety__short">Verifică alergenii și timpii de gătire pentru cei de la masă.</string>
     <string name="recipes__howTo__label">Ghid</string>
     <string name="recipes__howTo__facts__difficulty">Dificultate</string>
     <string name="recipes__howTo__facts__time">Timp</string>

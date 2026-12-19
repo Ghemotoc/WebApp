@@ -1,7 +1,7 @@
 /**
  * RecipeSteps: the numbered steps of a Recipe chapter (COOK-2b, board K01), each with its timer
  * button when the writer gave the step a time. "Open cook view" sits beside the heading (COOK-4a,
- * board K01 and K03), and every step has an id (recipe-step-N) so Exit cook view can bring the
+ * board K01 and K03) with Print (COOK-4b, board K07: the browser's print dialog), and every step has an id (recipe-step-N) so Exit cook view can bring the
  * reader back to the step they were on.
  * Who uses it: RecipeChapter. What it calls: RecipeStepTimer.
  */
@@ -19,14 +19,17 @@ import { RecipeStepTimer } from './RecipeStepTimer';
  *
  * @param props.steps - the recipe's steps, in order
  * @param props.onOpenCookView - opens the cook view
+ * @param props.onPrint - opens the browser's print dialog
  * @returns the Steps heading with Open cook view, and an ordered list
  */
 export function RecipeSteps({
   steps,
   onOpenCookView,
+  onPrint,
 }: {
   steps: RecipeFields['steps'];
   onOpenCookView: () => void;
+  onPrint: () => void;
 }) {
   const { t } = useRecipeTranslation();
   if (steps.length === 0) return null;
@@ -36,9 +39,14 @@ export function RecipeSteps({
         <h2 id="recipe-steps" className="m-0 type-heading text-ink-heading">
           {t('steps.heading')}
         </h2>
-        <Button variant="secondary" size="small" onClick={onOpenCookView}>
-          {t('cook.open')}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="secondary" size="small" onClick={onOpenCookView}>
+            {t('cook.open')}
+          </Button>
+          <Button variant="secondary" size="small" onClick={onPrint}>
+            {t('print.button')}
+          </Button>
+        </div>
       </div>
       <ol className="m-0 flex list-none flex-col gap-5 p-0">
         {steps.map((step, index) => (

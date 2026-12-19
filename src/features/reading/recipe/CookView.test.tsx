@@ -48,6 +48,7 @@ async function renderRecipe() {
       <RecipeChapter
         chapterId="chapter-7"
         chapterTitle="Plum dumplings"
+        book={{ title: 'The Sunday Kitchen', writerHandle: 'mara.cooks', chapterNumber: 7 }}
         layoutFields={dumplings}
         writerName="@mara.cooks"
         fallback={<p>The chapter text</p>}

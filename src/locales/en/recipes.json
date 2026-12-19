@@ -46,12 +46,18 @@
     "screenOn": "The screen stays on.",
     "otherTimer": "Step {{number}}: {{timer}}"
   },
+  "print": {
+    "button": "Print",
+    "place": "{{book}} · Recipe {{number}}",
+    "quote": "“{{text}}”"
+  },
   "tips": "Tips",
   "storyBehind": "The story behind it",
   "contains": "Contains:",
   "safety": {
     "title": "Cooking for others?",
-    "line": "Check allergens and cook times for the people at the table. {{productName}} doesn’t test recipes."
+    "line": "Check allergens and cook times for the people at the table. {{productName}} doesn’t test recipes.",
+    "short": "Check allergens and cook times for the people at the table."
   },
   "howTo": {
     "label": "How-to",
