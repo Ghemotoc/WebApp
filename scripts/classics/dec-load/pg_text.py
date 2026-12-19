@@ -158,6 +158,10 @@ def notes_and_tail(blocks):
     return out
 
 
+CATALOGUE = re.compile(r"(?i)project[\s-]+gutenberg|projekt[\s-]+gutenberg|gutenberg[\s-]+projekt|gutenberg(-tm|™|\.(org|net|ca|au)|"
+                       r"\s+(e-?books?|e-?texts?|literary|license|edition|guidelines|volunteers?))|pglaf")
+
+
 def clean_blocks(blocks):
     """Drop the catalogue's own lines, illustration markers and notes that aren't the author's."""
     out = []
@@ -168,7 +172,7 @@ def clean_blocks(blocks):
             continue
         if re.match(r"(?i)^\[(footnote|note)\b", text) and NOT_AUTHORS_NOTE.search(text):
             continue
-        if re.search(r"(?i)gutenberg", text):
+        if CATALOGUE.search(text):  # the catalogue's own lines, never a sentence about Gutenberg the printer
             continue
         lines = [re.sub(r"\[(Illustration|Picture)[^\]]*\]", "", line) for line in lines]
         lines = [line for line in lines if line.strip()]

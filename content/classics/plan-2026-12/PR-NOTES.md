@@ -200,3 +200,19 @@ In both hadith books, gradings added by modern editors are left out. Sunan an-Na
 - Rodwell's Koran is rebuilt: all 114 suras in the translator's own order, and the notes that had been lost are back.
 - Both keep the translators' notes, because those notes are part of the published work.
 - 1,729 separator lines typed as underscores are removed or turned into a proper scene break in 80 books. Books already loaded also have a copy in decrepair.
+
+## Lost chapters and prefaces put back (19 December)
+
+- Fault: in some books the step that takes off title pages and catalogue text had also taken real text, mostly a first chapter (science fiction stories above all), an author's preface or a chapter beside the notes.
+- Every December book of that source was compared with its source file. 1,642 books with a gap were read one by one: in about 1,000 the gap was rightly cut (contents, adverts, other people's introductions); 645 books had lost text of the author's own, 26 million letters in all, and have it back.
+- Every one of the 645 was then read by eye for order, titles and stray lines. 347 were finished by hand. A last comparison with the earlier packs looked for paragraphs lost on the way.
+- The cleaner had also dropped any paragraph that names Gutenberg the printer. The rule now only takes the catalogue's own lines; 30 such paragraphs are back in 22 books.
+- Footnotes that stood as separate chapters after each chapter now close the chapter they belong to (about 170 books). Publishers' lines and transcribers' notes are out, and signatures with place and date close the preface they sign.
+- Left out on purpose: second stories printed in the same magazine issue, translators' and editors' introductions and notes.
+- Wells's A Modern Utopia and Strindberg's Inferno and Legenden are divided by their real chapters instead of by every small heading.
+
+## Mahabharata in Sanskrit (19 December)
+
+- sa-dec-mahabharatam: the Kumbakonam edition, all 18 parvas, 2,315 cantos, about 1,016,000 words, one chapter each.
+- Lines the site had skipped were found by comparing canto by canto with scans of the same edition and put back; 20 cantos were typed from the print. Misprints of the edition stay as printed.
+- Not checkable against a scan, so checked by verse numbers only: the Virata parva (78 cantos), 3.299 to 3.315 and two lines of 12.139.
