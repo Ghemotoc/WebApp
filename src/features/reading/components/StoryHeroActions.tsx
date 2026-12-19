@@ -19,7 +19,7 @@
  * "Visitors see Log in to follow, like or save."; AUDIT-2, 12 Dec 2026). After logging in they
  * come back to this story (`next`, checked by pathAfterSignIn).
  */
-import { useId } from 'react';
+import { lazy, Suspense, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
 
@@ -37,11 +37,17 @@ import { usePeopleTranslation } from '@/features/people/registerPeopleTranslatio
 import { StoryShareButton } from '@/features/sharing/components/StoryShareButton';
 import { chapterPhrase, chapterUnitOf, unitContext } from '@/lib/chapter-kinds';
 
-import type { StoryPageData } from '../api/storyPage';
+import type { StoryPageChapter, StoryPageData } from '../api/storyPage';
+import { cookbookKind, isLaidOutChapter } from '../lib/cookbookContents';
 import { sharedStoryOf } from '../lib/sharedStoryOf';
 import { StoryFollowButton } from './StoryFollowButton';
 import { StoryLikeButton } from './StoryLikeButton';
 import { minutesLeft } from '../lib/readingTimeLeft';
+
+// COOK-4d (board K05 hero): a cookbook's "Start cooking" and "Print the book" travel in the recipe
+// chunk with their words, so other books never download them.
+const CookbookReadButton = lazy(() => import('../recipe/CookbookReadButton'));
+const PrintBookButton = lazy(() => import('../recipe/PrintBookButton'));
 
 /** Board B01's reading speed for "1 min left": 200 words a minute, as the reader counts it. */
 const WORDS_PER_MINUTE = 200;
@@ -153,8 +159,39 @@ function VisitorButtons({ story }: { story: StoryPageData }) {
 }
 
 /**
+ * The main button: "Start cooking" to the first recipe in a book of recipes (COOK-4d, board K05),
+ * otherwise the usual start, continue or read again from the first published chapter.
+ *
+ * @returns the main button
+ */
+function MainReadButton({ story }: { story: StoryPageData }) {
+  const unit = chapterUnitOf(story.categorySlug);
+  const firstOf = (fits: (chapter: StoryPageChapter) => boolean) =>
+    story.chapters.find((chapter) => chapter.status === 'published' && fits(chapter))?.code ?? null;
+  const usual = (
+    <StoryReadButton
+      storySlug={story.slug}
+      firstChapterCode={firstOf(() => true)}
+      isHero
+      unit={unit}
+    />
+  );
+  if (cookbookKind(story.chapters) !== 'recipes') return usual;
+  return (
+    <Suspense fallback={usual}>
+      <CookbookReadButton
+        storySlug={story.slug}
+        firstRecipeCode={firstOf((chapter) => chapter.layout === 'recipe')}
+        unit={unit}
+      />
+    </Suspense>
+  );
+}
+
+/**
  * What a reader (anyone but the writer) sees: the main button, their thread, then a member's
- * buttons or, once the session is known to be empty, a visitor's.
+ * buttons (with Print the book in a cookbook, COOK-4d) or, once the session is known to be
+ * empty, a visitor's.
  *
  * @returns the reader's part of the column
  */
@@ -167,18 +204,17 @@ function ReaderActions({
   userId: string | null;
   isKnown: boolean;
 }) {
-  const firstChapterCode =
-    story.chapters.find((chapter) => chapter.status === 'published')?.code ?? null;
+  const printableCount = story.chapters.filter(isLaidOutChapter).length;
   return (
     <>
-      <StoryReadButton
-        storySlug={story.slug}
-        firstChapterCode={firstChapterCode}
-        isHero
-        unit={chapterUnitOf(story.categorySlug)}
-      />
+      <MainReadButton story={story} />
       <ReadingThread story={story} />
       {userId !== null && <MemberButtons story={story} />}
+      {userId !== null && cookbookKind(story.chapters) !== null && (
+        <Suspense fallback={null}>
+          <PrintBookButton storySlug={story.slug} chapterCount={printableCount} />
+        </Suspense>
+      )}
       {isKnown && userId === null && <VisitorButtons story={story} />}
     </>
   );

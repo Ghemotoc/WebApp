@@ -131,4 +131,24 @@
         <item quantity="few">Arată încă %1$s</item>
         <item quantity="other">Arată încă %1$s</item>
     </plurals>
+    <string name="recipes__book__startCooking">Începe să gătești</string>
+    <string name="recipes__book__print">Tipărește cartea</string>
+    <string name="recipes__book__printFailed">Cartea nu a putut fi pregătită pentru tipar. Încearcă din nou.</string>
+    <string name="recipes__book__contents">Cuprins</string>
+    <!-- %1 = book, %2 = number -->
+    <string name="recipes__book__guidePlace">%1$s · Ghidul %2$s</string>
+    <!-- %1 = notes -->
+    <string name="recipes__book__safety">Note de siguranță: %1$s</string>
+    <!-- %1 = count -->
+    <plurals name="recipes__book__preparing">
+        <item quantity="one">Se pregătește %1$s pagină</item>
+        <item quantity="few">Se pregătesc %1$s pagini</item>
+        <item quantity="other">Se pregătesc %1$s de pagini</item>
+    </plurals>
+    <!-- %1 = count -->
+    <plurals name="recipes__book__pages">
+        <item quantity="one">%1$s pagină</item>
+        <item quantity="few">%1$s pagini</item>
+        <item quantity="other">%1$s de pagini</item>
+    </plurals>
 </resources>

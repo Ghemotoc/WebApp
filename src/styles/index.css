@@ -2678,6 +2678,45 @@ html:has(.tmc-chapter-bar) {
   }
 }
 
+/* Whole cookbook (COOK-4d, board K07b): while Print the book prints, the page prints only the
+   book: everything else in <body> leaves the layout (display none, not just hidden, so a long
+   page adds no blank paper), and the title page, the contents and each recipe start a new page. */
+.recipe-print-book {
+  display: none;
+}
+@media print {
+  body:has(.recipe-print-book) > *:not(.recipe-print-book) {
+    display: none !important;
+  }
+  .recipe-print-book {
+    display: block;
+    background: #fff;
+    color: #000;
+  }
+  .recipe-print-book p {
+    max-width: none;
+  }
+  .recipe-print-page {
+    break-after: page;
+  }
+  .recipe-print-page:last-child {
+    break-after: auto;
+  }
+  .recipe-print-contents {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .recipe-print-contents td {
+    padding: 2mm 0;
+    border-bottom: 1px solid #000;
+  }
+  .recipe-print-contents td + td {
+    padding-left: 6mm;
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
 /* Class invite sheet (IDEAS-3b): printing the page while a new class code is on screen prints
    only the sheet, one A4 page of black on white: the class, the code, the QR code, the link and
    the date it stops working. On screen the sheet stays hidden. */

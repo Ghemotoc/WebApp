@@ -131,4 +131,24 @@
         <item quantity="few">Show %1$s more</item>
         <item quantity="other">Show %1$s more</item>
     </plurals>
+    <string name="recipes__book__startCooking">Start cooking</string>
+    <string name="recipes__book__print">Print the book</string>
+    <string name="recipes__book__printFailed">The book couldn’t be prepared for printing. Try again.</string>
+    <string name="recipes__book__contents">Contents</string>
+    <!-- %1 = book, %2 = number -->
+    <string name="recipes__book__guidePlace">%1$s · Guide %2$s</string>
+    <!-- %1 = notes -->
+    <string name="recipes__book__safety">Safety notes: %1$s</string>
+    <!-- %1 = count -->
+    <plurals name="recipes__book__preparing">
+        <item quantity="one">Preparing %1$s page</item>
+        <item quantity="few">Preparing %1$s pages</item>
+        <item quantity="other">Preparing %1$s pages</item>
+    </plurals>
+    <!-- %1 = count -->
+    <plurals name="recipes__book__pages">
+        <item quantity="one">%1$s page</item>
+        <item quantity="few">%1$s pages</item>
+        <item quantity="other">%1$s pages</item>
+    </plurals>
 </resources>
