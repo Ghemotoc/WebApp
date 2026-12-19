@@ -234,3 +234,10 @@ In both hadith books, gradings added by modern editors are left out. Sunan an-Na
 - 31 author names were misspelt or had library codes in them ("Heine, Heinrich", "Traditional (ar)"). They are corrected in the packs and the tags.
 - nl-dec-wilhelmus opened with a modern article about the word "Duits". That is out. The present text and the original text are now two chapters.
 - The load order changed: packs whose books are still being repaired load last, so that the repaired text is what reaches staging.
+
+## Real chapters in 281 books (19 December)
+
+- A scan for very short chapters found 285 books where a line inside the text (a picture caption, a table heading, a letter's signature, a publisher's line or the second line of a title) had been taken for a chapter of its own. Each was compared with the web edition's own headings and the unclear places were read by eye.
+- About 1,600 false chapters are joined back into the text they belong to. Split titles are whole again, mottoes stand at the head of their chapter, dedications are kept under "Dedication". Only title pages, publishers' lines, adverts and contents lists were dropped.
+- Creation Myths of Primitive America is rebuilt: its myths had all been titled "PERSONAGES", now each carries its own name. The plays in The Tragedies of Euripides now open with their names.
+- Books in packs that were already loaded go to staging again through the repair pack.
