@@ -286,3 +286,10 @@ In both hadith books, gradings added by modern editors are left out. Sunan an-Na
 - Run 50464815415 loaded decromanian and stopped in decrussiana: three chapters hold editors' additions in angle brackets ("<Повесть>"), which the database takes for web code. They now stand in ⟨ ⟩. decrussiana, decrussianb and decspain load again as their own batch.
 - The database's own chapter rules (no web code, no unsafe links, at most 100,000 characters) now run over every pack before a push: 0 chapters refused.
 - Typed marks for bold (=word=), spaced type (+word+) and the second typeface (~word~) are cleaned in 133 books: 1,565, 8,828 and 4,831 places. 83 page marks are out.
+
+## Page numbers, joined words and second copies (19 December)
+
+- Printed page numbers are out of the running text in Cosmos (330), Insectivorous Plants (456) and Miscellaneous Writings (201). The section marks of The Republic of Plato stand in square brackets. 61 remarks by the people who typed the books are out.
+- ro-dec-critica-criticii: about 110 joined words are separated again; no letter changed.
+- Hurlbut's Bible Lessons is rebuilt from its web edition, so the pronunciation marks are real letters.
+- duplicates-on-staging.csv lists the books that are on staging twice, with the entry that should stay. Nothing on that list is unpublished or deleted: it waits for the owner. The loader can only unpublish, it has no delete step.
