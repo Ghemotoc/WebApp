@@ -90,6 +90,20 @@ function textOrNothing(typed: string): string | undefined {
 }
 
 /**
+ * A total time split into the hours and minutes the editor shows.
+ *
+ * @param total - the stored total in minutes, or undefined
+ * @returns the hours and minutes as typed text; an empty text for a part that is zero
+ */
+function hoursAndMinutesOf(total: number | undefined): Pick<HowToDraft, 'hours' | 'minutes'> {
+  if (total === undefined) return { hours: '', minutes: '' };
+  return {
+    hours: total < 60 ? '' : String(Math.floor(total / 60)),
+    minutes: total % 60 === 0 ? '' : String(total % 60),
+  };
+}
+
+/**
  * The editor's guide from what the database holds.
  *
  * @param saved - chapters.draft_layout_fields, or null for a chapter that has none yet
@@ -100,11 +114,9 @@ export function howToDraftFrom(saved: unknown): HowToDraft {
   const parsed = howToFieldsSchema.safeParse(saved ?? {});
   const fields = parsed.success ? parsed.data : howToFieldsSchema.parse({});
   // Step 2: the total time splits into hours and minutes ("2 h 30 min" is easier to type).
-  const total = fields.total_minutes;
   return {
     difficulty: fields.difficulty ?? '',
-    hours: total === undefined || total < 60 ? '' : String(Math.floor(total / 60)),
-    minutes: total === undefined || total % 60 === 0 ? '' : String(total % 60),
+    ...hoursAndMinutesOf(fields.total_minutes),
     makes: fields.makes ?? '',
     riskyWork: fields.risky_work === true,
     waitingMinutes: fields.waiting_minutes,
