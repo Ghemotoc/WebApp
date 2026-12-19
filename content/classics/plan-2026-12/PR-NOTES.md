@@ -150,3 +150,9 @@ Every downloaded page was searched for a non-commercial notice, in seven languag
 - 20 books are out because pages of the scan have never been typed in at Wikisource, so the books are not whole (missing_pages.py; see dropped-on-load.csv). Two collections lost only the piece concerned. 11 of the 20 were in packs already sent to staging; decrepair withdraws them there (Robert, 30 Nov 2026: a book that can't be fixed is removed entirely). Withdrawing deletes nothing.
 - The second load batch stopped after 106 of 1,524 parts: the database refuses "zh-TW" as an original language. The loader now keeps "zh" there. 76 other books had a code the site can't use ("eng", "en; la", "xx"); they have the right one now, and build-load-sql.py refuses such a code before a load starts.
 - decrepair carries the books that changed after their pack had gone to staging. It loads after the main batches.
+
+## Rights and page marks (19 Dec 2026)
+
+- **Rights notices read in all 119,363 downloaded files.** Ten books came out: five modern gospels "for Readers" (copyright 2002), a 2004 edition of Tyndale's Jonas for non-commercial use only, three Robert Shea novels (1989 to 1991) and Robert Sheckley's "Bad Medicine" (the file claims 2003). The four that had loaded on staging are withdrawn through `works-decrepair`. Old "all rights reserved" lines on editions now in the public domain are no bar.
+- **Page numbers.** 49 books still had the printed page numbers in the text, as `{36}` or `[Pg 36]`, often in the middle of a sentence. `marks.py` takes them out only where they climb one by one, so CO2, powers and footnote signs stay. Empty picture signs ("[Ilustración]") are out of 19 more. The script stops if anything but the marks changes.
+- **Sacred texts added:** Griffith's Ramayan, both English Eddas (Bellows; Thorpe and Blackwell), Sunan Abi Dawud (all 5,274 hadiths, in order) and five full tracts of Rodkinson's Talmud. The other tracts are not on Wikisource.
