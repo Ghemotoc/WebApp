@@ -241,3 +241,16 @@ In both hadith books, gradings added by modern editors are left out. Sunan an-Na
 - About 1,600 false chapters are joined back into the text they belong to. Split titles are whole again, mottoes stand at the head of their chapter, dedications are kept under "Dedication". Only title pages, publishers' lines, adverts and contents lists were dropped.
 - Creation Myths of Primitive America is rebuilt: its myths had all been titled "PERSONAGES", now each carries its own name. The plays in The Tragedies of Euripides now open with their names.
 - Books in packs that were already loaded go to staging again through the repair pack.
+
+## More scripture and the rescued classics (19 December)
+
+- Midrash Rabbah in Hebrew: the four parts that are complete at the source. Six parts wait for scans.
+- he-dec-talmud-bavli: the Babylonian Talmud in the original, 36 tractates, every folio side present. Shekalim has no Gemara text at the source and is left out. Passages that were restored after censorship stand in square brackets.
+- en-dec-the-maya-chronicles: Brinton's edition with all its notes. en-dec-the-great-learning-and-the-doctrine-of-the-mean-legge: Chinese and English.
+- Pack dectopup: 49 books that were on the dropped list only because the plain text was missing at the source. The same source has a web edition of each, so they are built from that: Beowulf, the Volsunga saga, Heimskringla, the Nibelungenlied, the Mabinogion, the Tain, Kanteletar, Sappho, Shakuntala, Ollantay, The Art of War, Grimm complete, the twelve coloured fairy books, six more folk tale collections, Burton's Thousand Nights and a Night in ten volumes, Nostradamus, Newton's Principia, Boole's Calculus of Logic, Le Chevalier d'Harmental and four science fiction novels.
+- Left out on purpose: title pages, contents lists, adverts, indexes of page numbers, transcribers' notes. In the Tain the notes that only say which manuscript a word comes from are left out, the translator's own notes are kept.
+- Formulas in Newton and Boole were pictures with the formula written behind them. They are now plain text. Newton's diagrams are not shown, and the blurb says so.
+- Letters that the source files had garbled in five of Burton's volumes are put right (Arabic names with accents).
+- Burton's volumes are marked 18 plus because of their notes.
+- The Art of War (translator died 1958) and the four science fiction novels follow the same country rules as the other US-only books. The Tain is hidden in the countries with longer terms.
+- Still dropped: Chess Fundamentals (the boards are only pictures), Einstein's Nobel lecture (the English translation is from the 1960s and its rights are not clear), eleven works with no web text.
