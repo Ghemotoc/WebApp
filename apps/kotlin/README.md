@@ -187,7 +187,9 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
   `https://`, because `//` starts an xcconfig comment) and `DATABASE_PUBLIC_KEY`, both empty in the repository.
   Copy `Database.example.xcconfig` to `Database.xcconfig` (git-ignored) to fill them in. At launch
   `Shell/AppDatabase.swift` reads them from Info.plist and calls `connectPhoneBackend()` in
-  `shared/ui/src/iosMain/.../data/PhoneBackend.kt`, which keeps the backend in `phoneBackend`. With no
+  `shared/ui/src/iosMain/.../data/PhoneBackend.kt`, which keeps the backend in `phoneBackend`;
+  `PhoneShellBridge.kt` hands it to every screen through `LocalGhemotocBackend` (APPS-IOS-9), or
+  `GhemotocBackend.unavailable()` when the build has none. With no
   host the app still opens and screens show their could-not-load state.
 - Logging is off in the client, so no email, token or user text reaches a log (CLAUDE.md rule 12).
 
