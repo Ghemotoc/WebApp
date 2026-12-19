@@ -24664,3 +24664,4 @@
 {"id": "en-dec-the-babylonian-talmud-rodkinson", "author": "Jewish scripture", "title": "The Babylonian Talmud: Five Tracts (Rodkinson)", "genres": ["religion_and_spirituality", "philosophy"], "tags": ["faith", "justice", "morality", "ancient world"]}
 {"id": "en-dec-the-egyptian-book-of-the-dead-renouf", "author": "Ancient Egyptian religion", "title": "The Egyptian Book of the Dead (Renouf and Naville)", "genres": ["religion_and_spirituality", "history"], "tags": ["death", "faith", "myth", "ancient world"]}
 {"id": "sa-dec-shukla-yajurveda", "author": "Hindu scripture", "title": "शुक्लयजुर्वेदः", "genres": ["religion_and_spirituality"], "tags": ["faith", "myth", "ancient world"]}
+{"id": "sa-dec-atharvaveda", "author": "Hindu scripture", "title": "अथर्ववेदः", "genres": ["spiritual_poetry", "religion_and_spirituality"], "tags": ["faith", "magic", "myth", "ancient world"]}
