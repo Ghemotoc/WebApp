@@ -481,13 +481,13 @@ select pg_temp.rebuild_about($about$
   "en": {
    "heading": "What's in a name",
    "intro": "If we can pronounce Häagen-Dazs, people can pronounce {{productName}}. See what it means. It's Romanian.",
-   "meanings": "Ball of yarn | A ghem is a small ball of yarn. Add -otoc and it gets smaller and softer. | yarn\nBall of fluff | A ghemotoc is a little ball of fluff, the kind you find in a pocket. | fluff\nCurled-up cat | A cat curled up asleep, tucked into a ghemotoc. | cat\nCrumpled page | A page you rip from a notebook, screw into a ball and throw away. A lot of writing starts with that page. | paper",
+   "meanings": "Ball of yarn | A ghem is a small ball of yarn. Add -otoc and it gets smaller and softer. | yarn\nBall of fluff | A {{productName}} is a little ball of fluff, the kind you find in a pocket. | fluff\nCurled-up cat | A cat curled up asleep, tucked into a {{productName}}. | cat\nCrumpled page | A page you rip from a notebook, screw into a ball and throw away. A lot of writing starts with that page. | paper",
    "quote": "Every story starts as a tangle of ideas; here it becomes a thread someone can follow."
   },
   "ro": {
    "heading": "Ce e într-un nume",
    "intro": "Dacă putem pronunța Häagen-Dazs, putem pronunța și {{productName}}. Vezi ce înseamnă. E românesc.",
-   "meanings": "Ghem de lână | Ghem înseamnă un ghem mic de lână. Adaugă -otoc și devine și mai mic, și mai moale. | yarn\nGhemotoc de puf | Un ghemotoc e un mic ghem de puf, ca acela pe care îl găsești în buzunar. | fluff\nPisică ghemuită | O pisică ce doarme ghemuită, strânsă ghemotoc. | cat\nPagină mototolită | Pagina pe care o rupi din caiet, o mototolești și o arunci. Mult scris începe cu pagina aceea. | paper",
+   "meanings": "Ghem de lână | Ghem înseamnă un ghem mic de lână. Adaugă -otoc și devine și mai mic, și mai moale. | yarn\n{{productName}} de puf | Un {{productName}} e un mic ghem de puf, ca acela pe care îl găsești în buzunar. | fluff\nPisică ghemuită | O pisică ce doarme ghemuită, strânsă {{productName}}. | cat\nPagină mototolită | Pagina pe care o rupi din caiet, o mototolești și o arunci. Mult scris începe cu pagina aceea. | paper",
    "quote": "Orice poveste începe ca un ghem de idei; aici devine un fir pe care cineva îl poate urma."
   }
  },

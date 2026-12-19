@@ -1,9 +1,9 @@
 /**
  * GoalCardsBlock: "The UN goals we work towards" on the About us page (ABOUT-3, board v5.8;
  * Robert, 19 Dec 2026, 16:09-16:14 UTC: goals 4, 5, 8, 10 and 16, with the UN's official icons in
- * their official colours, and the line "ghemotoc is a supporter of the United Nations Sustainable
+ * their official colours, and the line "{{productName}} is a supporter of the United Nations Sustainable
  * Development Goals"). Five cards across (two on tablets; on phones the icon sits beside the
- * words), each the goal's icon, its name and how ghemotoc works towards it, its target in bold.
+ * words), each the goal's icon, its name and how the product works towards it, its target in bold.
  * The icons are the UN's files, unchanged, as the UN's guidelines for the goals ask; they are
  * decoration beside the goal's written name, so they have no alt text.
  * Who draws it: AboutBlockView. What it calls: parseGoals(), BoldWords and AboutSectionHeading.

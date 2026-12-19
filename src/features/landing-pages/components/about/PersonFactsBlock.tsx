@@ -1,6 +1,6 @@
 /**
  * PersonFactsBlock: "Meet Robert" on the About us page (ABOUT-3, board v5.8; Robert, 19 Dec 2026,
- * 15:25 UTC): his big line ("ghemotoc is migrant and LGBTQIA+ built, led and owned", the bold
+ * 15:25 UTC): his big line ("{{productName}} is migrant and LGBTQIA+ built, led and owned", the bold
  * words in raspberry), a few words, a quiet LinkedIn button, and beside them his facts, each with
  * a raspberry line icon and a fine line between them.
  * The LinkedIn link opens his public profile; links get rel="noopener" (rule 8 asks nofollow ugc

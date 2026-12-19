@@ -1,6 +1,6 @@
 /**
  * HelpBandBlock: "Made by a small team, shaped by members" on the About us page (ABOUT-3, board
- * v5.8; Robert, 19 Dec 2026, 15:25 UTC: ghemotoc doesn't make money yet, help goes to the contact
+ * v5.8; Robert, 19 Dec 2026, 15:25 UTC: the product doesn't make money yet, help goes to the contact
  * email). The dark band of the new look (the footer's Revolver, black at night) with white text
  * only (Robert, 27 Nov 2026: text on a dark background is pure white): who makes it, why help
  * counts, four ways to help on faint white cards, each with a 32 px white icon, and a button that

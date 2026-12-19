@@ -36,9 +36,9 @@ describe('the About us line formats', () => {
   });
 
   it('reads the name meanings with a known picture only', () => {
-    expect(
-      parseMeanings('Ghem | a small ball of yarn | yarn\nGhemotoc | ball of fluff | dog'),
-    ).toEqual([{ name: 'Ghem', meaning: 'a small ball of yarn', picture: 'yarn' }]);
+    expect(parseMeanings('Ghem | a small ball of yarn | yarn\nPuf | ball of fluff | dog')).toEqual([
+      { name: 'Ghem', meaning: 'a small ball of yarn', picture: 'yarn' },
+    ]);
   });
 
   it('reads facts and tiles with a known icon only', () => {
