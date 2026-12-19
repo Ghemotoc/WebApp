@@ -15,7 +15,7 @@
     "topics": {
       "question": "A question",
       "account": "A problem with an account",
-      "data_request": "My data (see, correct, download or delete it)",
+      "data_request": "Personal data (see, correct, download or delete)",
       "other": "Something else"
     },
     "message": "Message",

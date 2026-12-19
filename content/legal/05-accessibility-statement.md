@@ -55,7 +55,7 @@ We haven’t had an independent accessibility audit yet. Every change is checked
 
 We don’t have a full list yet. If you find a barrier, tell us and we’ll list it here with a planned fix date.
 
-Parts we don’t fully control. Some parts of ghemotoc come from other companies, such as signing in with Google, Apple, Microsoft or Discord. We choose services that take accessibility seriously, and we’ll pass on any problem you tell us about.
+Parts we don’t fully control. Some parts of ghemotoc come from other companies, such as signing in with Google, Microsoft or Discord. We choose services that take accessibility seriously, and we’ll pass on any problem you tell us about.
 
 The Didit age check page, used only where the age check applies, comes from another company too.
 
@@ -104,7 +104,7 @@ Every new script, cookie or stored item is checked automatically before it goes 
 - Section 1 (Our target): EAA: Directive (EU) 2019/882; Law 232/2022 (Monitorul Oficial nr. 743, 25 July 2022); micro-enterprise exemption for services (fewer than 10 employees and turnover or balance sheet not above EUR 2 million) (research A2, section 8; S1-E14-03). ghemotoc sells nothing to consumers at launch, so the Act may not reach it; please confirm.
 - Section 1 (Our target): Possible reference to EN 301 549 (the harmonised European standard) left out because the research files do not cover which version applies.
 - Section 2 (What we tested): Kept as a placeholder: no audit has happened. Never state a compliance level before an audit.
-- Section 3 (Parts we don’t fully control), 18 Dec 2026 (Robert agreed): the paragraph is visible now and names the live sign-in services (Google, Apple, Microsoft, Discord, matching the Terms and Privacy notice). The Didit sentence shows too, because the age check is live in the countries that use it (migration 20270205101109, didit_live on; Robert confirmed 18 Dec 2026). The music and video sentence stays hidden (group media_embeds) until players are on. Not an important change.
+- Section 3 (Parts we don’t fully control), 18 Dec 2026 (Robert agreed): the paragraph is visible now and names the live sign-in services (Google, Microsoft, Discord, matching the Terms and Privacy notice; version 0.4, 18 Dec 2026, drops Apple because its sign-in switch, social_login_apple, is off). The Didit sentence shows too, because the age check is live in the countries that use it (migration 20270205101109, didit_live on; Robert confirmed 18 Dec 2026). The music and video sentence stays hidden (group media_embeds) until players are on. Not an important change.
 - Section 2 (What we tested): The Didit age check runs on Didit’s hosted page (UK, Australia and Brazil only): include it in the audit scope or name it as a third-party part. Didit replaces Yoti (Robert, 2 Dec 2026; confirmed for this statement 18 Dec 2026).
 - Section 3 (Known gaps): Check in the audit: switching off right-click and copying on chapter text (S1-E4-06, Q35) must not block screen readers, zoom, text size or text-to-speech tools (WCAG 2.2; L17). If any assistive tool is affected, list it here.
 - Section 3 (Known gaps): Third-party parts named are those in the pack (S1-E2-08, S1-E3-10, S1-E2-09).

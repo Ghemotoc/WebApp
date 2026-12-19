@@ -113,7 +113,7 @@ describe('the mature-content gate', () => {
     vi.mocked(useSession).mockReturnValue({ userId: 'member-1', isKnown: true });
     renderGate('age_check');
 
-    expect(screen.getByRole('button', { name: 'Check my age' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Check age' })).toBeVisible();
     expect(screen.getByText(/the law asks us to check your age/)).toBeVisible();
     expect(screen.queryByRole('button', { name: 'I’m 18 or over, open it' })).toBeNull();
   });

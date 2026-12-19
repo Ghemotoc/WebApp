@@ -123,8 +123,10 @@ set local role anon;
 select is(
   (select live.content ->> 'answer' from public.website_content('question', 'RO', 'en') as live
    where live.entry_key = 'who-owns-my-story'),
-  'The writer. We only show it, until it is deleted. Publish it anywhere else too.',
-  'the questions are halved');
+  -- COPY-SKILLS-2 (Robert, 18 Dec 2026, 21:30 UTC card) replaced the halved answer with a
+  -- quotable one that names the product and links the Terms (migration 20270205101257).
+  $t$The writer owns the story. Publishing on {{productName}} only gives {{productName}} permission to show it, and that permission ends when the writer deletes it. The writer can publish the same story anywhere else too. [Terms of use](/legal/terms)$t$,
+  'the questions are halved, then made quotable by COPY-SKILLS-2');
 reset role;
 
 select * from finish();

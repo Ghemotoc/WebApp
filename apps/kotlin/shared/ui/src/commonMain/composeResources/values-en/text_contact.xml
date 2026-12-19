@@ -13,7 +13,7 @@
     <string name="contact__form__topic">What is it about?</string>
     <string name="contact__form__topics__question">A question</string>
     <string name="contact__form__topics__account">A problem with an account</string>
-    <string name="contact__form__topics__data_request">My data (see, correct, download or delete it)</string>
+    <string name="contact__form__topics__data_request">Personal data (see, correct, download or delete)</string>
     <string name="contact__form__topics__other">Something else</string>
     <string name="contact__form__message">Message</string>
     <!-- %1 = max -->

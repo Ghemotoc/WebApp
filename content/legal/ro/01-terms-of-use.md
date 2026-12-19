@@ -1,6 +1,6 @@
 # Termeni de utilizare
 
-**Versiunea 1.5, 18 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.6, 18 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -34,10 +34,9 @@ Dacă citești ghemotoc fără cont, secțiunile 6, 7, 8 și 16 se aplică și �
 
 **Pe scurt**
 
-- Vârsta minimă de înscriere depinde de țara în care locuiești. „Vârste pe țări”, sub acești termeni, o arată.
+- Vârsta minimă de înscriere depinde de țara în care locuiești. Lista „Vârste pe țări” de sub acești termeni o arată.
 - Îți cerem data completă a nașterii. Trebuie să fie adevărată. Nimeni altcineva de pe ghemotoc nu o vede.
 - În Regatul Unit, Australia și Brazilia, Didit îți verifică și vârsta când te înscrii. Noi primim doar rezultatul.
-- Încă nu te poți înscrie din Regatul Unit, Australia sau Brazilia.
 - Dacă data nașterii se dovedește falsă, închidem contul.
 - Dacă ai sub vârsta de acord din țara ta (16 ani în România), e nevoie și de acordul unui părinte sau tutore.
 
@@ -53,15 +52,13 @@ Data nașterii. Când te înscrii, îți cerem data completă a nașterii. O fol
 
 Data nașterii trebuie să fie adevărată. O dată a nașterii falsă încalcă acești termeni. Dacă avem motive serioase să credem că o dată a nașterii e falsă, de exemplu din cauza unei raportări, a ceva ce ai publicat sau a ceva ce ne-ai spus, îți putem cere să-ți confirmi vârsta cu Didit sau cu un om din echipa noastră. Cât timp verificăm, contul tău poate doar să citească. Dacă data nașterii era falsă sau nu îți confirmi vârsta în 14 zile, închidem contul și se aplică regulile de închidere din secțiunea 15. Dacă ești părinte sau tutore și crezi că copilul tău s-a înscris cu o dată a nașterii falsă, scrie-ne și ne ocupăm.
 
-Înscrierea din Regatul Unit, Australia sau Brazilia. Legea din aceste țări cere platformelor să verifice vârsta cum trebuie, iar verificarea noastră de acolo nu e încă gata, așa că deocamdată nu te poți înscrie din aceste țări.
-
 Verificarea vârstei în Regatul Unit, Australia și Brazilia. Legea din aceste țări cere platformelor să verifice vârsta cum trebuie, așa că, dacă te înscrii din una dintre ele, Didit îți verifică vârsta ca parte a înscrierii. Tu alegi cum: un selfie rapid care îți estimează vârsta sau un act de identitate. Didit ne spune doar rezultatul (de exemplu „18 ani sau peste”), cum s-a făcut verificarea și când. Nu primim niciodată fotografia sau actul. Până trece o verificare, contul tău poate doar să citească. Dacă estimarea nu se potrivește cu data nașterii pe care ai dat-o, nu închidem niciodată contul doar pe baza estimării: deschidem un tichet de asistență și îți cerem o dovadă a vârstei (documentul întreg, nu o copie acoperită sau tăiată), pe care o verifică un om din echipa noastră (Nota de confidențialitate, „Dovada vârstei”). Dacă nicio verificare nu trece în 14 zile și nu ai trimis o dovadă a vârstei, ștergem contul. Putem adăuga verificarea și în alte țări când legea lor o cere și le spunem întâi membrilor de acolo.
 
 Dacă ai sub vârsta de acord din țara ta. Locul în care trăiești stabilește vârsta sub care e nevoie și de acordul unui părinte sau tutore: 16 ani în România, 13 în Regatul Unit, 14 în Quebec și 16 în orice țară care nu e în tabelul nostru. Ne dai adresa lui de email și îi trimitem un link. Până când este de acord, contul tău poate doar să citească. Dacă spune nu sau nu răspunde în 14 zile, ștergem contul și datele lui și îți spunem. Părintele sau tutorele tău acceptă acești termeni împreună cu tine.
 
 Membrii înscriși înainte de 1.0. Data viitoare când te conectezi, îți cerem să-ți confirmi adresa de email, dacă nu ai făcut-o, și să ne dai data completă a nașterii. Între timp poți citi în continuare, dar nu poți publica, comenta sau trimite mesaje până nu le faci pe amândouă.
 
-Conectarea cu Google, Apple, Microsoft sau Discord. Aceste servicii nu ne spun câți ani ai, așa că data nașterii și, acolo unde se aplică, verificarea vârstei rămân valabile.
+Conectarea cu Google, Microsoft sau Discord. Aceste servicii nu ne spun câți ani ai, așa că data nașterii și, acolo unde se aplică, verificarea vârstei rămân valabile.
 
 Profesori. Adulții pot cere o insignă de Profesor confirmând o adresă de email a școlii sau trimițând o dovadă că predau. Echipa noastră o verifică și apoi șterge dovada. Insigna îți permite să creezi spații de clasă. Nu este o verificare a trecutului unei persoane.
 
@@ -136,7 +133,7 @@ Clasificări. Clasifică fiecare poveste Pentru toți, Young Adult sau Adulți, 
 
 Scrisul cu IA. Când publici, alege „Fără IA”, „IA pentru idei sau schiță” sau „Scris parțial cu IA”. Dacă mai mulți cititori raportează o poveste ca fiind scrisă cu IA fără să spună asta și moderatorii noștri confirmă, povestea primește eticheta „Scris cu IA, nedeclarat” și tu primești un avertisment. Nu folosim niciodată scorurile detectoarelor de IA ca să decidem, pentru că greșesc des.
 
-Imagini. Orice imagine e în regulă, cât timp nu arată niciodată o persoană reală și nu e niciodată nudă sau sexuală, inclusiv la poveștile pentru Adulți. Fiecare imagine e verificată când e încărcată. O imagine sexuală cu cineva sub 18 ani e ștearsă pe loc, contul e închis definitiv și o raportăm acolo unde legea o cere.
+Imagini. Orice imagine e în regulă, cât timp nu arată niciodată o persoană reală și nu e niciodată nudă sau sexuală, inclusiv la poveștile pentru Adulți. Putem verifica imaginile când sunt încărcate, iar un om se uită la fiecare imagine raportată. O imagine sexuală cu cineva sub 18 ani e ștearsă pe loc, contul e închis definitiv și o raportăm acolo unde legea o cere.
 
 ## 6. Ce nu are voie nimeni să facă pe ghemotoc
 
@@ -181,7 +178,7 @@ Fiecare încălcare confirmată a drepturilor de autor înseamnă o abatere. O a
 
 - Un om citește fiecare raportare. Cele mai grave vin primele.
 - Orice încălcare poate închide un cont imediat. Încălcarea legii sau a regulilor de siguranță îl închide mereu.
-- Pentru Regulile comunității de obicei avertizăm întâi: trei avertismente, apoi contul se închide.
+- Pentru Regulile comunității de obicei avertizăm întâi, iar după trei avertismente contul se închide.
 - Nu îți edităm niciodată cuvintele și afli mereu de ce.
 
 **Text complet**
@@ -274,7 +271,7 @@ Azi nu primim plăți. Până atunci, fiecare membru primește gratuit toate fun
 
 ## 13. Alte servicii și linkuri
 
-Unele lucruri de pe ghemotoc vin de la alte servicii, cum ar fi muzica și videoclipurile pe care alegi să le pornești sau conectarea cu Google, Apple ori Microsoft. Când le folosești, se aplică termenii și regulile lor de vârstă și nu răspundem pentru ce fac ele.
+Unele lucruri de pe ghemotoc vin de la alte servicii, cum ar fi muzica și videoclipurile pe care alegi să le pornești sau conectarea cu Google, Microsoft ori Discord. Când le folosești, se aplică termenii și regulile lor de vârstă și nu răspundem pentru ce fac ele.
 
 Linkurile din povești și postări duc la site-uri pe care nu le controlăm.
 
@@ -282,7 +279,7 @@ Linkurile din povești și postări duc la site-uri pe care nu le controlăm.
 
 **Pe scurt**
 
-- Schimbări importante: anunț cu cel puțin 30 de zile înainte, iar tu le accepți înainte să publici din nou.
+- Anunțăm o schimbare importantă cu cel puțin 30 de zile înainte, iar tu o accepți înainte să publici din nou.
 - O schimbare nu se aplică niciodată trecutului.
 
 **Text complet**
