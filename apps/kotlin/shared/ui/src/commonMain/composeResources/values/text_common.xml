@@ -49,6 +49,8 @@
     <string name="common__shell__footer__communityRules">Regulile comunității</string>
     <string name="common__shell__footer__storeBadge__appStore">Descarcă din App Store</string>
     <string name="common__shell__footer__storeBadge__googlePlay">Descarcă de pe Google Play</string>
+    <!-- %1 = productName, %2 = network -->
+    <string name="common__shell__footer__socialLink">%1$s pe %2$s (se deschide într-o filă nouă)</string>
     <string name="common__shell__search">Caută</string>
     <string name="common__shell__searchLabel">Caută povești, scriitori și în Împreună</string>
     <string name="common__shell__back">Înapoi</string>

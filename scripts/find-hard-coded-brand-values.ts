@@ -28,6 +28,8 @@ export const scannedPaths = [
 /** The only places a brand value may appear. A path ending in "/" allows the whole folder. */
 export const allowedPaths = [
   'src/config/brand.ts',
+  // The official social profiles' addresses (SEO-SAMEAS-1): brand config kept in its own file.
+  'src/config/socialProfiles.ts',
   'src/locales/',
   // Generated from the two places above by scripts/build-auth-email-templates.ts (S1-E2-01).
   'supabase/templates/',
