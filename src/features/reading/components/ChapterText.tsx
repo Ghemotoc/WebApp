@@ -12,7 +12,8 @@
  * ChapterPicture from the state the database sent, never from an address in the text. An image
  * from anywhere else (an http address) is dropped.
  * Music and video cards (S1-E3-10): an "embed:<ID>" image address is drawn by ChapterEmbed from
- * the card the database sent; nothing loads from the service until the reader presses play.
+ * the card the database sent; nothing loads from the service until the reader presses play, and
+ * the card's own code loads only for a chapter that has one.
  * Blocks (S1-E4-11): every top-level part is marked with the blocks it holds (lib/numberBlocks.ts),
  * so a passage or picture can be shared as a link to its spot, and a shared passage is highlighted.
  * A picture readers may share gets the Share button the reader passes in (pictureShare).
@@ -53,7 +54,6 @@ import { useTranslation } from 'react-i18next';
 import { SafeMarkdown } from '@/components/ui/SafeMarkdown';
 import { safeMarkdownElements } from '@/components/ui/safeMarkdownElements';
 import type { EmbedView } from '@/features/embeds/api/embeds';
-import { ChapterEmbed } from '@/features/embeds/components/ChapterEmbed';
 import type { PictureView } from '@/features/pictures/api/pictures';
 import { ChapterPicture } from '@/features/pictures/components/ChapterPicture';
 import { chapterBlocks, type SpotRange } from '@/lib/chapter-blocks';
@@ -81,6 +81,12 @@ const FootnoteMarker = lazy(async () => {
 const ChapterFootnoteList = lazy(async () => {
   const module = await import('./ChapterFootnoteList');
   return { default: module.ChapterFootnoteList };
+});
+// A music or video card loads only in a chapter that has one: most chapters have none, and the
+// reader's script stays under its 1,320 KB budget (reader-performance.spec.ts; COOK-2b).
+const ChapterEmbed = lazy(async () => {
+  const module = await import('@/features/embeds/components/ChapterEmbed');
+  return { default: module.ChapterEmbed };
 });
 
 /**
@@ -230,13 +236,15 @@ function MediaImage({ address, alt }: { address: string; alt: string }) {
   const embedId = embedIdFromAddress(address);
   if (embedId === null) return null;
   return (
-    <ChapterEmbed
-      embedId={embedId}
-      fallbackTitle={alt}
-      view={media.embeds[embedId]}
-      writerName={media.writerName}
-      canReport={media.canReport}
-    />
+    <Suspense fallback={null}>
+      <ChapterEmbed
+        embedId={embedId}
+        fallbackTitle={alt}
+        view={media.embeds[embedId]}
+        writerName={media.writerName}
+        canReport={media.canReport}
+      />
+    </Suspense>
   );
 }
 

@@ -4,7 +4,8 @@
  * Who calls it: RootTabView.swift and NavigationHost.swift in iosApp, through the SharedUi framework
  * (Swift sees these functions as PhoneShellBridgeKt.<name>).
  * What it calls next: TopLevelDestination and AppRoute for the tabs and routes, GhemotocTheme for the
- * new look (APPS-2c), LocalAppNavigator so screens can open other screens, and TabRoot(),
+ * new look (APPS-2c), LocalAppNavigator so screens can open other screens, LocalGhemotocBackend so they
+ * reach the database (APPS-IOS-9), and TabRoot(),
  * SearchRoot() and RouteScreen() in commonMain for what each screen shows.
  *
  * Why the tab bar and navigation are SwiftUI and not Compose: Robert wants Apple's own tab bar and
@@ -22,6 +23,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.ComposeUIViewController
 import platform.UIKit.UIViewController
+import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.data.backendForScreens
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
 /**
@@ -84,8 +87,12 @@ private fun hostedScreen(navigator: AppNavigator, screen: @Composable () -> Unit
     ComposeUIViewController {
         // Step 1: the new look's colours and type; day or night follows the phone (GhemotocTheme).
         GhemotocTheme {
-            // Step 2: lets the screen open other screens on this stack.
-            CompositionLocalProvider(LocalAppNavigator provides navigator) {
+            // Step 2: lets the screen open other screens on this stack, and reach the database built
+            // at launch (or the stand-in that answers "could not load" when the build has none).
+            CompositionLocalProvider(
+                LocalAppNavigator provides navigator,
+                LocalGhemotocBackend provides backendForScreens,
+            ) {
                 screen()
             }
         }

@@ -213,14 +213,12 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     readEditing: () => editing,
     showWordsOf: (text) => setWordCount(countWords(text)),
   });
-  const { recipe, howTo, layout } = fields;
-  // The kind (CHAPTER-KINDS): Chapter, Prologue, Epilogue and the rest; only Chapter is numbered.
-  const kind = useChapterKind(chapter);
+  const kind = useChapterKind(chapter); // CHAPTER-KINDS: only a Chapter is numbered.
   const editing = useChapterEditor({
     initialBody: start.body,
     label: t('bodyLabel'),
     namePlaceholder: t('play.namePlaceholder'),
-    layout: layout.layout,
+    layout: fields.layout.layout,
     onChange: () => {
       autosave.markChanged();
       const text = editing.editor?.getText() ?? '';
@@ -231,7 +229,7 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     onBlur: () => void autosave.saveNow(),
   });
   // The caret, footnotes, a play's cast and caret, and a poem's box.
-  const textHelpers = useTextHelpers(chapter, editing.editor, layout.layout);
+  const textHelpers = useTextHelpers(chapter, editing.editor, fields.layout.layout);
   /** A title change: keep it and mark the draft as changed. */
   function changeTitle(value: string) {
     setTitle(value);
@@ -253,10 +251,10 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     autosave,
     editing,
     replaceText,
-    layout,
+    layout: fields.layout,
     kind,
-    recipe,
-    howTo,
+    recipe: fields.recipe,
+    howTo: fields.howTo,
     fields,
     ...textHelpers,
   };
