@@ -499,3 +499,11 @@ where key in ('social_login', 'social_login_google', 'social_login_microsoft', '
 -- the age-check countries (486, e2e/birth-date.spec.ts) start from the closed state and switch it
 -- on for themselves.
 update public.feature_flags set is_enabled = false where key = 'didit_live';
+-- Picture uploads stay as they were locally and in CI (PICTURES-LIVE): the live switches turn
+-- picture_uploads on and leave picture_check off (migration …101239, Robert, 18 Dec 2026: "no
+-- check at all. We only work with reports"), but the older tests expect uploads off until they
+-- switch them on, and every picture to wait for the stand-in check. Here picture_check is on, so
+-- the check path stays tested; supabase/tests/database/557-pictures-live-no-check.test.sql turns
+-- it off inside its own transaction to prove the no-check path.
+update public.feature_flags set is_enabled = false where key = 'picture_uploads';
+update public.feature_flags set is_enabled = true where key = 'picture_check';

@@ -169,7 +169,7 @@
     "lead": "Create a space and own it.",
     "aboutHint": "Name, description and rules are needed. Change them any time.",
     "lookTitle": "Look",
-    "lookHint": "Pictures are checked first; until then the banner colour shows.",
+    "lookHint": "Until a picture is added, the banner colour shows.",
     "whoTitle": "Who can join and post",
     "whoHint16": "Age groups stay apart. At 16 or over, this space takes members 16 and over, and anyone can read it.",
     "whoHintUnder16": "Age groups stay apart. Under 16, this space takes members under 16, and you choose who reads it.",
@@ -667,7 +667,7 @@
   },
   "logo": {
     "title": "Logo (optional)",
-    "intro": "Square, at least 512 px. Any picture but a real person: drawings, symbols, lettering, places or things. Checked before it shows.",
+    "intro": "Square, at least 512 px. Any picture but a real person: drawings, symbols, lettering, places or things.",
     "none": "No logo yet, so no picture.",
     "previewAlt": "The space’s logo",
     "checking": "Checking the logo. It shows once it passes.",

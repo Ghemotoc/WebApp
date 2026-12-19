@@ -169,7 +169,7 @@
     "lead": "Creează un spațiu și conduce-l.",
     "aboutHint": "Numele, descrierea și regulile sunt necesare. Le schimbi oricând.",
     "lookTitle": "Aspect",
-    "lookHint": "Imaginile se verifică întâi; până atunci apare culoarea bannerului.",
+    "lookHint": "Până adaugi o imagine, apare culoarea bannerului.",
     "whoTitle": "Cine se alătură și cine postează",
     "whoHint16": "Grupele de vârstă rămân separate. De la 16 ani, spațiul primește membri de la 16 ani și oricine îl poate citi.",
     "whoHintUnder16": "Grupele de vârstă rămân separate. Sub 16 ani, spațiul primește membri sub 16 ani, iar tu alegi cine îl citește.",
@@ -667,7 +667,7 @@
   },
   "logo": {
     "title": "Logo (opțional)",
-    "intro": "Pătrat, de cel puțin 512 px. Orice imagine, în afară de o persoană reală: desene, simboluri, litere, locuri sau obiecte. Verificat înainte să apară.",
+    "intro": "Pătrat, de cel puțin 512 px. Orice imagine, în afară de o persoană reală: desene, simboluri, litere, locuri sau obiecte.",
     "none": "Încă nu e logo, deci nicio imagine.",
     "previewAlt": "Logoul spațiului",
     "checking": "Verificăm logoul. Apare după ce trece.",

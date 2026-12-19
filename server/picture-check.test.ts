@@ -56,12 +56,21 @@ describe('the picture check handler', () => {
     expect(bearerToken(post({}, null))).toBeNull();
   });
 
-  it('refuses a bad request, a signed-out caller and a missing secret', async () => {
+  it('refuses a bad request, a signed-out caller and a pending picture without the secret', async () => {
     expect((await handlePictureCheck(post({ pictureId: 'nope' }), options)).status).toBe(400);
     expect((await handlePictureCheck(post({ pictureId }, null), options)).status).toBe(401);
+    fakeBackend();
     expect((await handlePictureCheck(post({ pictureId }), { ...options, secret: '' })).status).toBe(
       503,
     );
+  });
+
+  it('answers a picture the database already passed even without the secret (PICTURES-LIVE)', async () => {
+    const calls = fakeBackend('passed');
+    const response = await handlePictureCheck(post({ pictureId }), { ...options, secret: '' });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ status: 'passed' });
+    expect(calls.some((call) => call.address.includes('/storage/v1/'))).toBe(false);
   });
 
   it('checks a pending picture as the caller and saves the signed verdict', async () => {

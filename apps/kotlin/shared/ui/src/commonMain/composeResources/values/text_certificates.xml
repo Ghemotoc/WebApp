@@ -208,7 +208,7 @@
     <string name="certificates__look__crestStates__waiting_for_person">Un moderator o verifică întâi. Până atunci, pisica.</string>
     <string name="certificates__look__crestStates__visible">Verificată. Apare în sigiliu.</string>
     <string name="certificates__look__crestStates__removed">Stema a fost scoasă. Încarcă alta sau alege pisica.</string>
-    <string name="certificates__look__sealHint">Stema: PNG, SVG, JPEG sau WebP până la 2 MB, verificată înainte să apară (până atunci, pisica). Fără fotografii cu oameni.</string>
+    <string name="certificates__look__sealHint">Stema: PNG, SVG, JPEG sau WebP până la 2 MB (până atunci, pisica). Fără fotografii cu oameni.</string>
     <string name="certificates__look__previewTitle">Previzualizare</string>
     <!-- %1 = name -->
     <string name="certificates__look__previewLabel">Diploma pentru %1$s</string>

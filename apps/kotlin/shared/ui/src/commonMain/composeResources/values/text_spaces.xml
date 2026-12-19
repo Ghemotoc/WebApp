@@ -172,7 +172,7 @@
     <string name="spaces__form__lead">Creează un spațiu și conduce-l.</string>
     <string name="spaces__form__aboutHint">Numele, descrierea și regulile sunt necesare. Le schimbi oricând.</string>
     <string name="spaces__form__lookTitle">Aspect</string>
-    <string name="spaces__form__lookHint">Imaginile se verifică întâi; până atunci apare culoarea bannerului.</string>
+    <string name="spaces__form__lookHint">Până adaugi o imagine, apare culoarea bannerului.</string>
     <string name="spaces__form__whoTitle">Cine se alătură și cine postează</string>
     <string name="spaces__form__whoHint16">Grupele de vârstă rămân separate. De la 16 ani, spațiul primește membri de la 16 ani și oricine îl poate citi.</string>
     <string name="spaces__form__whoHintUnder16">Grupele de vârstă rămân separate. Sub 16 ani, spațiul primește membri sub 16 ani, iar tu alegi cine îl citește.</string>
@@ -722,7 +722,7 @@
     <string name="spaces__handover__accept">Acceptă și devino proprietar</string>
     <string name="spaces__handover__decline">Refuză</string>
     <string name="spaces__logo__title">Logo (opțional)</string>
-    <string name="spaces__logo__intro">Pătrat, de cel puțin 512 px. Orice imagine, în afară de o persoană reală: desene, simboluri, litere, locuri sau obiecte. Verificat înainte să apară.</string>
+    <string name="spaces__logo__intro">Pătrat, de cel puțin 512 px. Orice imagine, în afară de o persoană reală: desene, simboluri, litere, locuri sau obiecte.</string>
     <string name="spaces__logo__none">Încă nu e logo, deci nicio imagine.</string>
     <string name="spaces__logo__previewAlt">Logoul spațiului</string>
     <string name="spaces__logo__checking">Verificăm logoul. Apare după ce trece.</string>
