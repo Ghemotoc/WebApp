@@ -24667,3 +24667,4 @@
 {"id": "sa-dec-samaveda", "author": "Hindu scripture", "title": "सामवेदः", "genres": ["spiritual_poetry", "religion_and_spirituality"], "tags": ["faith", "myth", "ancient world"]}
 {"id": "he-dec-mishnah", "author": "Jewish scripture", "title": "משנה", "genres": ["religion_and_spirituality"], "tags": ["faith", "justice", "ancient world"]}
 {"id": "ar-dec-jami-at-tirmidhi", "author": "Al-Tirmidhi", "title": "سنن الترمذي", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "justice", "middle ages"]}
+{"id": "ar-dec-sunan-ibn-majah", "author": "Ibn Majah", "title": "سنن ابن ماجه", "genres": ["religion_and_spirituality"], "tags": ["faith", "morality", "justice", "middle ages"]}

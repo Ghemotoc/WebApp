@@ -160,3 +160,12 @@ Every downloaded page was searched for a non-commercial notice, in seven languag
 - **ब्राह्मस्फुटसिद्धान्तः is withdrawn:** Wikisource took it from a collection that allows non-commercial use only, and it held 5 of the 24 chapters.
 - **Three books that changed after loading** (Aeschylus, and the Iliad and the Odyssey in Spanish) are in `works-decrepair`, and so is the Chinese Undine, which had a spam line in it.
 - **The Wikisource helper signed its requests with the project's name and public contact address.** It now uses a generic name, as the rule says. Nothing personal was sent.
+
+Four more sacred texts are complete and packed:
+
+- **Samaveda (Sanskrit):** 17 chapters, all 1,875 verses in order. Verse 1315 was missing from the plain page and comes from the accented copy on the same site, accents removed.
+- **Mishnah (Hebrew):** 63 tractates, 4,192 mishnayot, from the printed-editions pages. The vocalised edition by a living rabbi was left alone.
+- **Sunan al-Tirmidhi (Arabic):** all 3,956 numbered hadiths. The first download had followed only the first page of each book. Three hadiths have no number of their own in the source (46, 249 and 3215) but their text is there.
+- **Sunan Ibn Majah (Arabic):** 4,485 hadiths, none missing. A broken fragment of three words after hadith 4403 is left out.
+
+In both hadith books, gradings added by modern editors are left out. Sunan an-Nasa'i is not added: the source has only its first few books.
