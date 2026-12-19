@@ -65,6 +65,7 @@ export const appFiles: readonly string[] = [
   'accountDeletion',
   'ads',
   'ageProof',
+  'appStates',
   'appearance',
   'atlas',
   'auth',
