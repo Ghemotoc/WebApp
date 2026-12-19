@@ -22,6 +22,7 @@ import {
   type WebsiteHeadHost,
 } from './website-head';
 import type { WebsiteMarket, WebsitePlace } from '../src/lib/websitePlace';
+import { brandSocialProfiles } from '../src/config/socialProfiles';
 
 /** A small index.html like the one the build makes, with the product name as its title. */
 const indexHtml =
@@ -336,6 +337,16 @@ describe('homeExtraTags', () => {
     expect(tags).not.toContain('<script>alert');
   });
 
+  it('names every official social profile as sameAs on the organisation (SEO-SAMEAS-1)', () => {
+    const tags = homeExtraTags({ googleCode: '', bingCode: '' }, page);
+    const script = tags.find((tag) => tag.startsWith('<script type="application/ld+json">')) ?? '';
+    const json = script.replace('<script type="application/ld+json">', '').replace('</script>', '');
+    const data = JSON.parse(json) as { '@graph': { '@type': string; sameAs?: string[] }[] };
+    const organisation = data['@graph'].find((node) => node['@type'] === 'Organization');
+    expect(organisation?.sameAs).toEqual(brandSocialProfiles.map((profile) => profile.url));
+    expect(organisation?.sameAs?.length).toBeGreaterThan(0);
+  });
+
   it('keeps a site name with HTML in it inside the data block', () => {
     const tags = homeExtraTags(
       { googleCode: '', bingCode: '' },
@@ -446,6 +457,7 @@ describe('handleWebsitePage', () => {
           name: 'Brand',
           url: 'https://example.test/',
           logo: 'https://example.test/brand/apple-touch-icon.png',
+          sameAs: brandSocialProfiles.map((profile) => profile.url),
           description: 'Publică povești și poezii.',
         },
         {

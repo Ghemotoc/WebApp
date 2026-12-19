@@ -91,8 +91,9 @@ export interface BrandEnvironment {
  * forwarding to it (Robert bought both, 23 Nov 2026; it replaces the working site of 17 Oct 2026,
  * 12:50); the contact and support address hello@ghemotoc.tech (Robert, 24 Nov 2026, 09:12 UTC; it replaces
  * hello@themagiccoffin.com of 17 Oct 2026, 12:50); the privacy address is the same inbox until the company exists
- * (decided 17 Oct 2026, 19:43, Q16), and so is the authorities' address; social handle @writeonghemotoc on every account, display name
- * ghemotoc (Robert, 19 Dec 2026, BRAND-HANDLE-1; replaces @ghemotoc, architecture.md, section 1.2);
+ * (decided 17 Oct 2026, 19:43, Q16), and so is the authorities' address; social handle @writeonghemotoc,
+ * display name ghemotoc, on every network that allows the rename; each profile's own address is in
+ * src/config/socialProfiles.ts (Robert, 19 Dec 2026, BRAND-HANDLE-1; replaces @ghemotoc, architecture.md, section 1.2);
  * the company name fills the legal texts' {{companyName}} placeholder only: the "An app by …" line
  * was taken out of the site, the emails, the staff pages and the certificates (Robert, 27 Nov 2026;
  * the company will probably be renamed, so its name here changes with it); the operator is the

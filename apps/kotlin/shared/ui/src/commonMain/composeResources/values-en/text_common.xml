@@ -49,6 +49,8 @@
     <string name="common__shell__footer__communityRules">Community rules</string>
     <string name="common__shell__footer__storeBadge__appStore">Download on the App Store</string>
     <string name="common__shell__footer__storeBadge__googlePlay">Get it on Google Play</string>
+    <!-- %1 = productName, %2 = network -->
+    <string name="common__shell__footer__socialLink">%1$s on %2$s (opens in a new tab)</string>
     <string name="common__shell__search">Search</string>
     <string name="common__shell__searchLabel">Search stories, writers and Together</string>
     <string name="common__shell__back">Back</string>

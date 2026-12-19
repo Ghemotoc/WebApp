@@ -49,7 +49,8 @@
       "storeBadge": {
         "appStore": "Download on the App Store",
         "googlePlay": "Get it on Google Play"
-      }
+      },
+      "socialLink": "{{productName}} on {{network}} (opens in a new tab)"
     },
     "search": "Search",
     "searchLabel": "Search stories, writers and Together",
