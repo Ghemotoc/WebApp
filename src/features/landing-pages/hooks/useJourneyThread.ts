@@ -41,12 +41,15 @@ interface JourneyThreadOptions {
   nowIndex: number;
   /** Something that changes when a card opens or closes, so the thread is measured again. */
   layoutKey: number;
-  /** Called with the furthest stop the scroll tip has passed. */
+  /** Called with the furthest stop the scroll tip has passed, or 0 before it reaches any. */
   onReach: (stopIndex: number) => void;
 }
 
-/** How far down the screen the scroll tip sits (board v5.8). */
-const tipShare = 0.6;
+/**
+ * How far down the screen the scroll tip sits (board v5.8). "Follow the thread" (CoverWallHero)
+ * scrolls the first dot to the same height.
+ */
+export const journeyTipShare = 0.6;
 
 /**
  * The centre of each dot, in pixels from the top of the list.
@@ -128,14 +131,16 @@ export function useJourneyThread({
     const last = stops.at(-1) ?? 0;
     // Step 2: the scroll tip, kept between today's dot and the last stop's.
     const isStill = wantsLessMotion();
-    const tipInList = window.innerHeight * tipShare - list.getBoundingClientRect().top;
+    const tipInList = window.innerHeight * journeyTipShare - list.getBoundingClientRect().top;
     const tip = isStill ? now : Math.min(Math.max(tipInList, now), last);
     const next = { start: stops[0] ?? 0, now, tip, last, end: centres.at(-1) ?? last };
     // Keep the same object when nothing moved, so scrolling doesn't redraw the journey.
     setThread((current) => (current !== null && isSameThread(current, next) ? current : next));
-    // Step 3: open the stop the tip has passed (never when less motion is asked for).
+    // Step 3: open the stop the tip has passed (never when less motion is asked for). Before the
+    // tip reaches any stop, the first one (age 14) stays open (board v5.6; Robert, 19 Dec 2026,
+    // 16:33 UTC).
     const reached = reachedStop(stops, tipInList);
-    if (!isStill && reached >= 0) reachRef.current(reached);
+    if (!isStill) reachRef.current(Math.max(reached, 0));
   }, [listRef, dotRefs, dotCount, nowIndex]);
 
   useEffect(() => {

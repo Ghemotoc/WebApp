@@ -1,7 +1,8 @@
 /**
  * NameMeaningsBlock: "What's in a name" on the About us page (ABOUT-3, board v5.8; Robert, 19 Dec
  * 2026, 16:32-16:33 UTC): four picture tiles, each in its own tint with no border; pressing one
- * shows its name and meaning under the tiles, and the others fade so the chosen one stands out.
+ * shows its name and meaning under the tiles, and the others fade to 55% so the chosen one stands
+ * out; none is picked at first, and pressing the picked one again puts it back.
  * Beside them, the tangle line on pink with the unravelling yarn.
  * Each tile is a toggle button named by its meaning's name (aria-pressed), and the panel under
  * the tiles is a polite live region, so a screen reader hears the meaning too.
@@ -103,7 +104,12 @@ export function NameMeaningsBlock({
           heading={wordsOf(block, language, 'heading')}
           intro={wordsOf(block, language, 'intro')}
         />
-        <MeaningTiles meanings={meanings} picked={picked} panelId={panelId} onPick={setPicked} />
+        <MeaningTiles
+          meanings={meanings}
+          picked={picked}
+          panelId={panelId}
+          onPick={(position) => setPicked((current) => (current === position ? null : position))}
+        />
         <div id={panelId} aria-live="polite" className="mt-5 min-h-21 type-long text-ink">
           {chosen !== undefined && (
             <>

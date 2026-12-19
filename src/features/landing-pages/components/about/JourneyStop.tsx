@@ -51,6 +51,7 @@ function StopDot({ icon, place, dotRef }: Pick<JourneyStopProps, 'icon' | 'place
     <span
       ref={dotRef}
       aria-hidden="true"
+      data-journey-dot=""
       className={`relative z-10 flex size-12 items-center justify-center rounded-full lg:size-16 ${dotLooks[place]}`}
     >
       {place === 'now' && (

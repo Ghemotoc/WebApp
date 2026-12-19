@@ -4,8 +4,9 @@
  * wall of real story covers filling the band's other half edge to edge (on phones and tablets,
  * under the words). Picked by the hero's "cover_wall" picture (lib/heroLook.ts).
  *
- * "Follow the thread" is a link to the page's journey; with JavaScript it brings the journey's
- * first stop to the middle of the screen and puts the keyboard focus on it, as the board does.
+ * "Follow the thread" is a link to the page's journey; with JavaScript it scrolls so the first
+ * stop's dot (age 14) sits on the thread's tip and puts the keyboard focus on that stop's button,
+ * as the board does (v5.6; Robert, 19 Dec 2026, 16:33 UTC).
  * Loaded lazily (LandingHero), so its code and the wall's covers load only on this page.
  * Who shows it: LandingHero. What it calls: HeroTitle, CoverWall and AboutMotionStyles.
  */
@@ -14,6 +15,7 @@ import type { MouseEvent } from 'react';
 import { AboutIcon } from '@/components/icons/AboutIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 
+import { journeyTipShare } from '../../hooks/useJourneyThread';
 import { landingBlockAnchor } from '../../lib/anchors';
 import { wordsOf } from '../../lib/blocks';
 import type { HeroLookProps } from '../HeroLooks';
@@ -23,18 +25,26 @@ import { AboutMotionStyles } from './AboutMotionStyles';
 import { CoverWall } from './CoverWall';
 
 /**
- * Brings the journey's first stop into view and focuses it, gently unless less motion is asked
- * for. The link's own jump does the same without JavaScript.
+ * Scrolls so the journey's first dot sits on the thread's tip (60% down the screen), which keeps
+ * the age-14 stop open, and focuses that stop's button; gently unless less motion is asked for.
+ * Without JavaScript the link's own jump still lands on the journey.
  *
  * @param event - the click on "Follow the thread"
  * @param anchor - the journey section's id
  */
 function followTheThread(event: MouseEvent<HTMLAnchorElement>, anchor: string): void {
-  const firstStop = document.getElementById(anchor)?.querySelector('button');
-  if (firstStop === null || firstStop === undefined) return;
+  const journey = document.getElementById(anchor);
+  const firstStop = journey?.querySelector('button');
+  const firstDot = journey?.querySelector('[data-journey-dot]');
+  if (firstStop == null || firstDot == null) return;
   event.preventDefault();
+  // Step 1: where the dot's middle is on the page, and where it must go to sit on the tip.
+  const dotBox = firstDot.getBoundingClientRect();
+  const dotMiddle = window.scrollY + dotBox.top + dotBox.height / 2;
+  const top = Math.max(0, dotMiddle - window.innerHeight * journeyTipShare + 1);
+  // Step 2: scroll there, then hand the keyboard to the first stop.
   const wantsLessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  firstStop.scrollIntoView({ block: 'center', behavior: wantsLessMotion ? 'auto' : 'smooth' });
+  window.scrollTo({ top, behavior: wantsLessMotion ? 'auto' : 'smooth' });
   firstStop.focus({ preventScroll: true });
 }
 
