@@ -3,7 +3,7 @@
  * (a shelf, a list or a whole page), never as a pop-up, with Try again and, after three failed
  * tries in a row, Report a bug.
  * Who calls it: ScreenStateContent, or a screen that shows one failed part inline.
- * What it calls next: the generated texts (common.json screenState, APPS-2b), the generated
+ * What it calls next: the generated texts (src/locales appStates.json, APPS-2b), the generated
  * icons and colours (APPS-2c) and Material 3 buttons, the platform's own controls.
  *
  * The rest of the screen keeps working: this only replaces the part that failed. Every control is
@@ -36,17 +36,17 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.common__screenState__headingPage
-import tech.ghemotoc.ui.resources.common__screenState__headingPart
-import tech.ghemotoc.ui.resources.common__screenState__problems__notAllowed
-import tech.ghemotoc.ui.resources.common__screenState__problems__notFound
-import tech.ghemotoc.ui.resources.common__screenState__problems__offline
-import tech.ghemotoc.ui.resources.common__screenState__problems__refused
-import tech.ghemotoc.ui.resources.common__screenState__problems__serverError
-import tech.ghemotoc.ui.resources.common__screenState__problems__signedOut
-import tech.ghemotoc.ui.resources.common__screenState__problems__tooMany
-import tech.ghemotoc.ui.resources.common__screenState__reportBug
-import tech.ghemotoc.ui.resources.common__screenState__tryAgain
+import tech.ghemotoc.ui.resources.appStates__headingPage
+import tech.ghemotoc.ui.resources.appStates__headingPart
+import tech.ghemotoc.ui.resources.appStates__problems__notAllowed
+import tech.ghemotoc.ui.resources.appStates__problems__notFound
+import tech.ghemotoc.ui.resources.appStates__problems__offline
+import tech.ghemotoc.ui.resources.appStates__problems__refused
+import tech.ghemotoc.ui.resources.appStates__problems__serverError
+import tech.ghemotoc.ui.resources.appStates__problems__signedOut
+import tech.ghemotoc.ui.resources.appStates__problems__tooMany
+import tech.ghemotoc.ui.resources.appStates__reportBug
+import tech.ghemotoc.ui.resources.appStates__tryAgain
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.LocalGhemotocColors
 
@@ -83,7 +83,7 @@ fun CouldNotLoad(
         // Step 1: the big icon, for a whole page only; decoration, so screen readers skip it.
         if (wholePage) StateIcon()
         // Step 2: the heading, marked as one so TalkBack and VoiceOver can jump to it.
-        val heading = if (wholePage) Res.string.common__screenState__headingPage else Res.string.common__screenState__headingPart
+        val heading = if (wholePage) Res.string.appStates__headingPage else Res.string.appStates__headingPart
         Text(
             text = stringResource(heading),
             style = if (wholePage) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge,
@@ -111,12 +111,12 @@ private fun StateActions(problem: DataProblem, failedTries: Int, onTryAgain: () 
     FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (showsTryAgain) {
             Button(onClick = onTryAgain, modifier = Modifier.heightIn(min = TouchTarget)) {
-                Text(stringResource(Res.string.common__screenState__tryAgain))
+                Text(stringResource(Res.string.appStates__tryAgain))
             }
         }
         if (showsReportBug && onReportBug != null) {
             OutlinedButton(onClick = onReportBug, modifier = Modifier.heightIn(min = TouchTarget)) {
-                Text(stringResource(Res.string.common__screenState__reportBug))
+                Text(stringResource(Res.string.appStates__reportBug))
             }
         }
     }
@@ -138,11 +138,11 @@ private fun StateIcon() {
 @Composable
 private fun problemText(problem: DataProblem): String =
     when (problemLineFor(problem)) {
-        ProblemLine.Offline -> stringResource(Res.string.common__screenState__problems__offline)
-        ProblemLine.SignedOut -> stringResource(Res.string.common__screenState__problems__signedOut)
-        ProblemLine.NotAllowed -> stringResource(Res.string.common__screenState__problems__notAllowed)
-        ProblemLine.NotFound -> stringResource(Res.string.common__screenState__problems__notFound)
-        ProblemLine.Refused -> stringResource(Res.string.common__screenState__problems__refused, GhemotocBrand.productName)
-        ProblemLine.TooMany -> stringResource(Res.string.common__screenState__problems__tooMany)
-        ProblemLine.ServerError -> stringResource(Res.string.common__screenState__problems__serverError, GhemotocBrand.productName)
+        ProblemLine.Offline -> stringResource(Res.string.appStates__problems__offline)
+        ProblemLine.SignedOut -> stringResource(Res.string.appStates__problems__signedOut)
+        ProblemLine.NotAllowed -> stringResource(Res.string.appStates__problems__notAllowed)
+        ProblemLine.NotFound -> stringResource(Res.string.appStates__problems__notFound)
+        ProblemLine.Refused -> stringResource(Res.string.appStates__problems__refused, GhemotocBrand.productName)
+        ProblemLine.TooMany -> stringResource(Res.string.appStates__problems__tooMany)
+        ProblemLine.ServerError -> stringResource(Res.string.appStates__problems__serverError, GhemotocBrand.productName)
     }

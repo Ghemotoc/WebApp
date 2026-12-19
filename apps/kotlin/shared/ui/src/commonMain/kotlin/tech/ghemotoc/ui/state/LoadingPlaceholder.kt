@@ -3,7 +3,7 @@
  * wave running across them, shown only when a load takes longer than about 0.4 seconds.
  * Who calls it: ScreenStateContent, or a screen that draws its own skeleton for one part (a shelf).
  * What it calls next: the generated skeleton colours (GhemotocColors, APPS-2c) and the generated
- * "Loading <page>" text (common.json screenState.loading, APPS-2b).
+ * "Loading <page>" text (src/locales appStates.json, APPS-2b; its own file so the website never downloads app-only text).
  *
  * Same rules as the website's skeleton screens (Robert, 10 Dec 2026; src/styles/index.css):
  * the wave runs the other way in right-to-left languages and stops when the phone asks for less
@@ -46,7 +46,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.common__screenState__loading
+import tech.ghemotoc.ui.resources.appStates__loading
 import tech.ghemotoc.ui.theme.LocalGhemotocColors
 
 /** One sweep of the wave, the website's 1.6 s (tmc-skeleton-sweep). */
@@ -93,7 +93,7 @@ fun LoadingPlaceholder(
         value = true
     }
     // Step 2: one line for screen readers, said politely once, with every block hidden from them.
-    val label = stringResource(Res.string.common__screenState__loading, pageName)
+    val label = stringResource(Res.string.appStates__loading, pageName)
     Column(
         modifier.clearAndSetSemantics {
             contentDescription = label
