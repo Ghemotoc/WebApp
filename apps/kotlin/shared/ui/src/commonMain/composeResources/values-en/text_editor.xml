@@ -11,6 +11,8 @@
     <string name="editor__state__scheduled">Scheduled</string>
     <string name="editor__state__published">Published</string>
     <string name="editor__titleLabel">Chapter title</string>
+    <string name="editor__titlePromptRecipe">Dish name</string>
+    <string name="editor__titlePromptHowTo">Project name</string>
     <string name="editor__bodyLabel">Chapter text</string>
     <string name="editor__bodyPlaceholder">Start writing here…</string>
     <string name="editor__toolbar__label">Formatting</string>

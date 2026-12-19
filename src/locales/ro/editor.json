@@ -9,6 +9,8 @@
     "published": "Publicat"
   },
   "titleLabel": "Titlul capitolului",
+  "titlePromptRecipe": "Numele preparatului",
+  "titlePromptHowTo": "Numele proiectului",
   "bodyLabel": "Textul capitolului",
   "bodyPlaceholder": "Începe să scrii aici…",
   "toolbar": {

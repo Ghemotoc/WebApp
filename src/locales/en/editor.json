@@ -9,6 +9,8 @@
     "published": "Published"
   },
   "titleLabel": "Chapter title",
+  "titlePromptRecipe": "Dish name",
+  "titlePromptHowTo": "Project name",
   "bodyLabel": "Chapter text",
   "bodyPlaceholder": "Start writing here…",
   "toolbar": {

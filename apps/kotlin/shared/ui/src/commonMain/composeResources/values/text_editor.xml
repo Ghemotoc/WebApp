@@ -11,6 +11,8 @@
     <string name="editor__state__scheduled">Programat</string>
     <string name="editor__state__published">Publicat</string>
     <string name="editor__titleLabel">Titlul capitolului</string>
+    <string name="editor__titlePromptRecipe">Numele preparatului</string>
+    <string name="editor__titlePromptHowTo">Numele proiectului</string>
     <string name="editor__bodyLabel">Textul capitolului</string>
     <string name="editor__bodyPlaceholder">Începe să scrii aici…</string>
     <string name="editor__toolbar__label">Formatare</string>
