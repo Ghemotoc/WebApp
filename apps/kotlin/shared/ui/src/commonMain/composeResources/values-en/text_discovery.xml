@@ -67,6 +67,9 @@
     <string name="discovery__lists__risingLead">From writers who started publishing recently.</string>
     <string name="discovery__lists__classicsLead">Public-domain works, free for good.</string>
     <string name="discovery__lists__sharedLead">Shared most in the last 7 days.</string>
+    <string name="discovery__lists__cookbooks">Cookbooks and guides</string>
+    <string name="discovery__lists__cookbooksEyebrow">Recipes and how-tos</string>
+    <string name="discovery__lists__cookbooksLead">Cookbooks and how-to guides, one recipe or project a chapter.</string>
     <!-- %1 = translator -->
     <string name="discovery__card__translatedBy">Translated by %1$s</string>
     <string name="discovery__card__appOnly">In the app only</string>
@@ -80,6 +83,8 @@
     <string name="discovery__card__newStory">New story</string>
     <!-- %1 = number -->
     <string name="discovery__card__newChapter">New chapter %1$s</string>
+    <string name="discovery__card__cookbookKind__recipes">Cookbook</string>
+    <string name="discovery__card__cookbookKind__steps">How-to</string>
     <!-- %1 = writer, %2 = count -->
     <plurals name="discovery__card__meta">
         <item quantity="one">%1$s · %2$s chapter</item>
@@ -319,5 +324,17 @@
         <item quantity="one">%1$s book, free and complete</item>
         <item quantity="few">%1$s books, free and complete</item>
         <item quantity="other">%1$s books, free and complete</item>
+    </plurals>
+    <string name="discovery__cookbooks__doorsLabel">Cookbook genres</string>
+    <string name="discovery__cookbooks__chipsLabel">Show only</string>
+    <string name="discovery__cookbooks__chips__recipes">Recipes</string>
+    <string name="discovery__cookbooks__chips__how_to">How-to</string>
+    <string name="discovery__cookbooks__chips__vegetarian">Vegetarian</string>
+    <string name="discovery__cookbooks__chips__quick">Under 30 min</string>
+    <!-- %1 = count -->
+    <plurals name="discovery__cookbooks__books">
+        <item quantity="one">%1$s book</item>
+        <item quantity="few">%1$s books</item>
+        <item quantity="other">%1$s books</item>
     </plurals>
 </resources>

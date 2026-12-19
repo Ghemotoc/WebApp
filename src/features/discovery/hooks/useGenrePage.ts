@@ -23,6 +23,7 @@ import { useMoods } from '@/features/writing/hooks/useMoods';
 import { savedSearchPath, savedSearchSize, type SavedSearchParts } from '@/lib/savedSearch';
 
 import type { ListRequest, SortOrder } from '../api/storyLists';
+import { listSearchOf } from '../lib/cookbookChips';
 import { listAddress } from '../lib/listAddresses';
 import { rememberSort } from '../lib/sortMemory';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
@@ -239,6 +240,7 @@ export function useListChange(
     }
     // Step 3: otherwise the query string changes in place, with no new history entry per click.
     const stay = withoutPinnedFilters(next, pinned);
-    setSearch(new URL(listAddress(stay), window.location.origin).searchParams, { replace: true });
+    // COOK-4e: the cookbook chips ride along on a cookery genre page.
+    setSearch(listSearchOf(stay), { replace: true });
   };
 }

@@ -48,6 +48,8 @@ export const discoverListKinds: readonly ListKind[] = [
   'following',
   'picked',
   'classics',
+  // COOK-4e: the Cookbooks and guides shelf's See all page (/discover/all/cookbooks).
+  'cookbooks',
 ];
 
 /**
@@ -151,6 +153,8 @@ export function listAddress(request: ListRequest): string {
     following: '/discover/all/following',
     picked: '/discover/all/picked',
     classics: '/discover/all/classics',
+    // COOK-4e: the Cookbooks and guides shelf's See all page.
+    cookbooks: '/discover/all/cookbooks',
     category: `/discover/c/${key}`,
     tag: `/discover/t/${key}`,
     writer: `/u/${key}/stories`,

@@ -16426,6 +16426,7 @@ export type Database = {
       };
       conversation_messages_json: { Args: { chat_id: string; reader_id: string }; Returns: Json };
       conversation_with: { Args: { other_handle: string }; Returns: Json };
+      cookbook_genre_counts: { Args: { language?: string }; Returns: Json };
       cookbook_print: { Args: { story_slug: string }; Returns: Json };
       copy_moderation: { Args: { new_item_id: string; old_item_id: string }; Returns: undefined };
       corrected_search_word: { Args: { typed_word: string }; Returns: string };
@@ -21390,6 +21391,7 @@ export type Database = {
       story_class_share: { Args: { story_slug: string }; Returns: Json };
       story_classic_author: { Args: { target_story_id: string }; Returns: Json };
       story_comment_total: { Args: { target_story_id: string }; Returns: number };
+      story_cookbook_kind: { Args: { target_story_id: string }; Returns: string };
       story_country_signals: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -21429,6 +21431,10 @@ export type Database = {
       story_genre_name: {
         Args: { story_language: string; target_story_id: string };
         Returns: string;
+      };
+      story_has_cookbook_chapter: {
+        Args: { target_story_id: string; wanted: string };
+        Returns: boolean;
       };
       story_has_copied_work_note: { Args: { target_story_id: string }; Returns: boolean };
       story_has_readable_chapter: { Args: { target_story_id: string }; Returns: boolean };
