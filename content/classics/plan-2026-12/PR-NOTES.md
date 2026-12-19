@@ -262,3 +262,11 @@ In both hadith books, gradings added by modern editors are left out. Sunan an-Na
 - Publishers' adverts and book lists are cut from the end of 13 books.
 - Rebuilt from the web edition with their own chapters: Captivating Bible Stories, The Great Doctrines of the Bible, The Stories of El Dorado.
 - Small repairs in The Gilded Man, Comte's sixth volume, Contes du pays d'Armor, Sale's Koran and four short texts.
+
+## Duplicates and missing endings (19 December)
+
+- Every book was compared with every other in its language. 38 copies that had not been loaded yet are taken out of the packs (and their tags), the fuller text stays. They are in dropped-on-load.csv as "Duplicate of <id>". Scriptures in different translations, and different versions of the same work, stay.
+- Copies of the same text that are already on staging are left alone: unpublishing them needs the owner's decision.
+- 16 books had lost their last part or an appendix and are rebuilt from the web edition with the printed book's own chapters: Echoes from the Sabine Farm, Ovid's Metamorphoses I to VII, Chapman's Iliads, Incidents in the Life of a Slave Girl, Our Nig, The History of Mary Prince, Hegel's Philosophy of Mind, The Silesian Horseherd, Superstition in All Ages, The Witch of Endor, The Causes of the Corruption of the Traditional Text, The Acts of the Apostles (two lost chapters), Mercia, The Moon Hoax, Three Unpublished Poems, Wives and Daughters.
+- Greek words in The Causes of the Corruption of the Traditional Text are now in Greek letters. They had been written out in Latin ones.
+- Six of these books are on staging already and go there again through the repair pack: the Sabine Farm, the Ovid, the Chapman and the three books in decaawomen.
