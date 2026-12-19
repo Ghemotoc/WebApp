@@ -57,7 +57,7 @@ import {
   shortenForDescription,
   statementPageTitle,
   statementSentence,
-  statementSiteLine,
+  statementClosingLine,
   statementText,
   storyTypeOf,
   type StoryStatementFacts,
@@ -893,7 +893,15 @@ export function visibleStatementFor(preview: LinkPreview, siteName: string): str
     paragraphs.push(`<p>${escapeHtml(`${words.matureReaders}.`)}</p>`);
   if (preview.blurb !== null && preview.blurb.trim() !== '')
     paragraphs.push(`<p${bookLanguage}>${escapeHtml(preview.blurb)}</p>`);
-  paragraphs.push(`<p>${escapeHtml(statementSiteLine(words, siteName))}</p>`);
+  // FOOTER-SEO-1: the story page's closing line, or a classic's; the chapter's own line is the
+  // browser's to add once the reader knows the chapter.
+  const closingLine = statementClosingLine(
+    words,
+    statementFacts(preview),
+    { isClassic: preview.writerHandle === null, chapterName: null },
+    siteName,
+  );
+  paragraphs.push(`<p>${escapeHtml(closingLine)}</p>`);
   // The footer is in the statement's language: Romanian for a story in Romanian, English otherwise.
   const wordsLanguage = isWordedInRomanian(preview.languageCode) ? 'ro' : 'en';
   return `<footer lang="${wordsLanguage}">${paragraphs.join('')}</footer>`;

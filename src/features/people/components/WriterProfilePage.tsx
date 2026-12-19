@@ -46,6 +46,7 @@ import { ProfileStats } from './ProfileStats';
 import { ProfileStories } from './ProfileStories';
 import { ProfileTabs } from './ProfileTabs';
 import { ProfileUnavailable } from './ProfileUnavailable';
+import { useFooterPageValues } from '@/app/shell/useFooterPageValues';
 
 /** The two columns from 1024 px (board C04's `.pcols`: the rest and 480 px, 48 px apart). */
 const columnsClasses =
@@ -94,6 +95,16 @@ function ProfileOverview({ profile }: { profile: WriterProfile }) {
 }
 
 /**
+ * The writer's name for the footer's summary: the pen name, or "@username" without one.
+ *
+ * @param profile - the profile's name and username
+ * @returns the name
+ */
+function footerNameOf(profile: { displayName: string; handle: string }): string {
+  return profile.displayName === profile.handle ? `@${profile.handle}` : profile.displayName;
+}
+
+/**
  * Renders the page.
  *
  * @returns the profile, a wait, or "not available"
@@ -102,6 +113,9 @@ export function WriterProfilePage() {
   const { t } = usePeopleTranslation();
   const { handle = '' } = useParams();
   const { profile, isLoaded, loadFailed } = useWriterProfile(handle);
+  // FOOTER-SEO-1: the footer's summary names the writer: the pen name, else @username (Robert,
+  // 11 Dec 2026: never a real name).
+  useFooterPageValues(profile ? { name: footerNameOf(profile) } : null);
 
   if (loadFailed) {
     return (

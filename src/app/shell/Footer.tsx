@@ -10,8 +10,9 @@
  *   Google Play badges beside it once their links are set (StoreBadges; Robert, 19:39 UTC); at the
  *   right the two small controls, Night (or Day) and Language (Robert, 19:41 UTC: the button says
  *   only Language; its menu names each language in itself);
- * - then one row of five: the words for search engines in a wider first column (the site's line,
- *   or on a story's pages the story statement, CALM-9s), beside Read, Write, the site's name and
+ * - then one row of five: the words for search engines in a wider first column (the page's own
+ *   summary, FOOTER-SEO-1, or on a story's pages the story statement, CALM-9s; PageFooter picks
+ *   them; the site's short line when none is given), beside Read, Write, the site's name and
  *   Legal (footerColumns in src/app/navigation.ts). Never a band of its own. Under the words, the
  *   official social profiles (FooterSocialLinks; SOCIAL-FOOT-1, board J36).
  * From 1,200 px the band's sides are 64 px, as the top bar's; from 1,024 px 32 px with 24 px
@@ -19,7 +20,7 @@
  * grid: the words across the top, then the columns two by two.
  * Decisions: no company line ("An app by …" was taken out everywhere, Robert, 27 Nov 2026); the
  * full Device / Light / Night choice stays in Settings › Appearance.
- * Who uses it: AppLayout. What it calls: useHomeAddress, StoreBadges, FooterSocialLinks, FooterLinkColumn,
+ * Who uses it: PageFooter (for AppLayout). What it calls: useHomeAddress, StoreBadges, FooterSocialLinks, FooterLinkColumn,
  * NightModeButton and the end slot AppLayout passes (LanguageMenu).
  */
 import { lazy, type ReactNode, Suspense } from 'react';

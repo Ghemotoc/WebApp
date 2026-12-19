@@ -522,7 +522,11 @@
     <!-- %1 = title, %2 = article, %3 = genre, %4 = writer, %5 = site -->
     <string name="reading__storyFooter__playGenre">Read for free %1$s, %2$s %3$s play by %4$s, on %5$s.</string>
     <!-- %1 = site -->
-    <string name="reading__storyFooter__site">%1$s is a free website for writing and reading stories, poems, plays and non-fiction.</string>
+    <string name="reading__storyFooter__site">%1$s is a free website to read and write stories online. Read the first chapter now, with no download, or add the story to the library to come back to it.</string>
+    <!-- %1 = chapter, %2 = title, %3 = site -->
+    <string name="reading__storyFooter__siteReader">Read %1$s of %2$s free online on %3$s. Change the text size or switch to night mode, comment on any paragraph and continue from the same spot next time.</string>
+    <!-- %1 = title, %2 = writer, %3 = site -->
+    <string name="reading__storyFooter__siteClassic">Read %1$s by %2$s free online on %3$s: the full text, with no download. Every classic is matched word for word to its source, named with its licence on the book's page.</string>
     <string name="reading__storyFooter__matureReaders">For mature readers</string>
     <!-- %1 = title, %2 = writer, %3 = genre, %4 = site -->
     <string name="reading__storyFooter__pageTitle">%1$s by %2$s, %3$s, %4$s</string>

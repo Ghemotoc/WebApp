@@ -5,7 +5,8 @@
  * "Read for free [Title], a [genre] [type] by [pen name or username], on [site]." (Robert,
  * 27 Nov 2026, 22:44 UTC) with the title in
  * <cite> and the name linking to the profile; "For mature readers." for 18+ only; then the blurb;
- * then "[site] is a free website for writing and reading stories, poems, plays and non-fiction." The words
+ * then the closing line the SEO thread wrote for the page: the story page's, the reader's (naming
+ * the chapter) or a classic's (FOOTER-SEO-1; statementClosingLine). The words
  * come from src/lib/story-statement.ts, the same builder the page's search tags use, so people and
  * search engines read the same statement. Real, visible text: never hidden.
  * Who uses it: AppLayout, in the Footer's first place, while useStoryStatement gives a statement.
@@ -15,8 +16,8 @@ import { Link } from 'react-router';
 
 import { brand } from '@/config/brand';
 import {
+  statementClosingLine,
   statementSentence,
-  statementSiteLine,
   type StatementPiece,
   type StoryStatementWords,
 } from '@/lib/story-statement';
@@ -78,7 +79,15 @@ export function StoryFooterAbout({ statement }: { statement: StoryStatement }) {
         <p className="mt-4 mb-0 type-meta text-on-footer">{statement.blurb}</p>
       )}
       <p className="mt-4 mb-0 type-meta text-on-footer">
-        {statementSiteLine(words, brand.productName)}
+        {statementClosingLine(
+          words,
+          statement.facts,
+          {
+            isClassic: statement.writerHandle === null,
+            chapterName: statement.chapterName ?? null,
+          },
+          brand.productName,
+        )}
       </p>
     </div>
   );

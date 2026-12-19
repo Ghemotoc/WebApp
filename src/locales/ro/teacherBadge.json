@@ -1,0 +1,92 @@
+{
+  "wayLegend": "Cum arăți că predai?",
+  "ways": {
+    "school_email": {
+      "title": "Confirmă adresa de la școală",
+      "text": "Cel mai rapid. Deschide linkul trimis pe adresa școlii."
+    },
+    "proof": {
+      "title": "Încarcă o dovadă că predai",
+      "text": "O scrisoare a școlii sau legitimația. Verificată în circa două zile lucrătoare."
+    }
+  },
+  "email": {
+    "label": "Adresa de email de la școală",
+    "placeholder": "nume@scoalata.edu.ro",
+    "hint": "Adresa dată de școală, de pildă una în .edu.ro. Gmail și alte adrese personale nu contează.",
+    "send": "Trimite linkul",
+    "sending": "Se trimite…",
+    "status": {
+      "not_email": "Încă nu e o adresă de email.",
+      "personal": "Adresă personală. Folosește-o pe cea de la școală sau încarcă o dovadă.",
+      "school": "Pare o adresă de școală.",
+      "other": "Verificăm că aparține unei școli."
+    }
+  },
+  "proof": {
+    "label": "Dovada că predai",
+    "hint": "Scrisoarea școlii sau poza legitimației. JPG, PNG sau PDF, până la 10 MB.",
+    "whatTitle": "Ce facem cu ea",
+    "whatText": "Folosită doar ca să verificăm că predai, apoi ștearsă.",
+    "untilThen": "Între timp contul merge normal, iar insigna apare ca",
+    "send": "Trimite dovada",
+    "sending": "Se trimite…"
+  },
+  "pending": "Insignă de Profesor · în așteptare",
+  "linkSent": "Link trimis la {{email}}. Deschide-l pe orice dispozitiv. Nu e acolo? Verifică spamul.",
+  "proofSent": "Primită. O verificăm în circa două zile lucrătoare și te anunțăm. Contul merge normal.",
+  "failures": {
+    "signed_out": "Conectează-te din nou, apoi încearcă iar.",
+    "invalid": "Încă nu e o adresă de email.",
+    "personal_address": "Adresă personală. Folosește-o pe cea de la școală sau încarcă o dovadă.",
+    "not_available": "Cererile de insignă de Profesor sunt închise acum.",
+    "too_soon": "Așteaptă un minut înainte să trimiți alt link.",
+    "unavailable": "Nu s-a trimis. Încearcă din nou peste câteva minute.",
+    "wrong_type": "Alege un fișier JPG, PNG sau PDF.",
+    "too_big": "Peste 10 MB. Alege un fișier mai mic.",
+    "no_file": "Alege mai întâi un fișier."
+  },
+  "settings": {
+    "heading": "Insigna de Profesor",
+    "intro": "Deschide spații private de clasă pentru elevi. Profilul arată „Profesor”.",
+    "have": "Ai insigna de Profesor din {{date}}.",
+    "waitingForStaff": "Se verifică. Te anunțăm.",
+    "linkWaiting": "Deschide linkul trimis la adresa {{domain}} până pe {{date}}.",
+    "rejected": "Ultima cerere nu a fost aprobată. Echipa a spus: „{{reason}}”",
+    "tryAgain": "Încearcă din nou cu altă adresă de școală sau o dovadă.",
+    "removed": "Insigna de Profesor a fost retrasă. O poți cere din nou."
+  },
+  "confirm": {
+    "band": {
+      "title1": "Insigna de",
+      "title2": "profesor.",
+      "lead": "Spații private de clasă, fără reclame, văzute doar de clasă."
+    },
+    "documentTitle": "Adresa de la școală · {{productName}}",
+    "approved": "Apare pe profil. Spațiile de clasă sunt deschise.",
+    "waiting_for_staff": "Un moderator verifică dacă adresa e a unei școli. Răspunsul vine în notificări.",
+    "expired": "Cere unul nou din Setări.",
+    "gone": "Deja folosit sau s-a trimis unul mai nou.",
+    "failed": "Încearcă din nou peste câteva minute.",
+    "goToSettings": "Mergi la Setări",
+    "headings": {
+      "checking": "Verificăm linkul",
+      "approved": "Insigna de Profesor a fost adăugată",
+      "waiting_for_staff": "Adresa de la școală e confirmată",
+      "expired": "Linkul a expirat",
+      "gone": "Linkul nu mai funcționează",
+      "failed": "Nu am putut verifica linkul"
+    },
+    "nextHeading": "Ce urmează",
+    "steps": {
+      "confirmedTitle": "Adresa de la școală e confirmată",
+      "confirmedNote": "Gata",
+      "checkTitle": "Un moderator o verifică",
+      "checkNote": "Urmează",
+      "badgeTitle": "Insigna de Profesor pe profil",
+      "badgeNote": "Apoi poți deschide spații de clasă"
+    },
+    "goToSpaces": "Mergi la Spații"
+  },
+  "teacher": "Profesor"
+}

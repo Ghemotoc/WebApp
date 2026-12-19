@@ -4,9 +4,10 @@
  *
  * Who shows it: TeacherBadgeForm, inside its live region, so a screen reader hears it once sent.
  */
-import { useTranslation } from 'react-i18next';
 
 import { TeacherBadgePill } from './TeacherBadgePill';
+
+import { useTeacherBadgeTranslation } from '../registerTeacherBadgeTranslations';
 
 /** What the note says: the link went to an address, or the proof arrived. */
 export type SentNoteKind = { kind: 'link'; email: string } | { kind: 'proof' };
@@ -17,11 +18,8 @@ export type SentNoteKind = { kind: 'link'; email: string } | { kind: 'proof' };
  * @returns the pending pill and the sentence
  */
 export function SentNote({ sent }: { sent: SentNoteKind }) {
-  const { t } = useTranslation('account');
-  const sentence =
-    sent.kind === 'link'
-      ? t('teacherBadge.linkSent', { email: sent.email })
-      : t('teacherBadge.proofSent');
+  const { t } = useTeacherBadgeTranslation();
+  const sentence = sent.kind === 'link' ? t('linkSent', { email: sent.email }) : t('proofSent');
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-field bg-tint p-4">
       <TeacherBadgePill isPending />

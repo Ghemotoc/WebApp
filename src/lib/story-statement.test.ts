@@ -8,10 +8,10 @@ import englishReading from '@/locales/en/reading.json';
 import romanianReading from '@/locales/ro/reading.json';
 
 import {
+  statementClosingLine,
   shortenForDescription,
   statementPageTitle,
   statementSentence,
-  statementSiteLine,
   statementText,
   storyTypeOf,
   type StoryStatementFacts,
@@ -135,9 +135,24 @@ describe('the story statement', () => {
     );
   });
 
-  it('closes with the line about the site', () => {
-    expect(statementSiteLine(english, 'Brand')).toBe(
-      'Brand is a free website for writing and reading stories, poems, plays and non-fiction.',
+  it('closes a story page with the line about the site and the first chapter', () => {
+    const place = { isClassic: false, chapterName: null };
+    expect(statementClosingLine(english, factsWith({}), place, 'Brand')).toBe(
+      'Brand is a free website to read and write stories online. Read the first chapter now, with no download, or add the story to the library to come back to it.',
+    );
+  });
+
+  it('closes the reader with a line that names the chapter', () => {
+    const place = { isClassic: false, chapterName: 'Chapter 3' };
+    expect(statementClosingLine(english, factsWith({}), place, 'Brand')).toBe(
+      'Read Chapter 3 of The Weather Station free online on Brand. Change the text size or switch to night mode, comment on any paragraph and continue from the same spot next time.',
+    );
+  });
+
+  it("closes a classic's page and reader with the classic's line", () => {
+    const place = { isClassic: true, chapterName: 'Chapter 3' };
+    expect(statementClosingLine(english, factsWith({}), place, 'Brand')).toBe(
+      "Read The Weather Station by Lia Writes free online on Brand: the full text, with no download. Every classic is matched word for word to its source, named with its licence on the book's page.",
     );
   });
 });

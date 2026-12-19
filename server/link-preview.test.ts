@@ -273,7 +273,7 @@ describe('the page a shared link serves', () => {
   it('shows the statement as real text before the app starts, never hidden (CALM-9s)', async () => {
     const { html } = await open('/s/statia-meteo', storyPage);
     expect(html).toContain(
-      '<div id="root"><main><h1 lang="ro">Stația meteo</h1></main><footer lang="ro"><p>Citește gratuit <cite>Stația meteo</cite>, o poveste din genul mister de <a href="/u/adult_writer">Lia Scrie</a>, pe Brand.</p><p>Bunica notează vremea.</p><p>Brand este un site gratuit pentru a scrie și a citi povești, poezii, piese de teatru și non-ficțiune.</p></footer></div>',
+      '<div id="root"><main><h1 lang="ro">Stația meteo</h1></main><footer lang="ro"><p>Citește gratuit <cite>Stația meteo</cite>, o poveste din genul mister de <a href="/u/adult_writer">Lia Scrie</a>, pe Brand.</p><p>Bunica notează vremea.</p><p>Brand este un site gratuit unde citești și scrii povești online. Citește acum primul capitol, fără descărcare, sau adaugă povestea în bibliotecă ca să revii la ea.</p></footer></div>',
     );
   });
 
