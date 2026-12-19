@@ -43,6 +43,25 @@
     "title": "Gătești pentru alții?",
     "line": "Verifică alergenii și timpii de gătire pentru cei de la masă. {{productName}} nu testează rețetele."
   },
+  "howTo": {
+    "label": "Ghid",
+    "facts": {
+      "difficulty": "Dificultate",
+      "time": "Timp",
+      "makes": "Rezultat"
+    },
+    "levels": {
+      "easy": "Ușor",
+      "some_practice": "Cu puțină practică",
+      "advanced": "Dificil"
+    },
+    "materials": "Materiale",
+    "tools": "Unelte",
+    "safetyNotes": "Note de siguranță",
+    "steps": "Pași",
+    "stepDone": "Gata: pasul {{number}}",
+    "check": "Verificare: {{check}}"
+  },
   "units": {
     "g": "g",
     "kg": "kg",

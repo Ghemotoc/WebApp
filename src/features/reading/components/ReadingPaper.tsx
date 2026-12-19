@@ -45,11 +45,15 @@ const SharedPassageNotice = lazy(async () => {
   return { default: module.SharedPassageNotice };
 });
 
-/** The reading ruler, loaded only for a reader who turned it on (IDEAS-1 part a). */
-// A Recipe chapter draws from its fields (COOK-2b, board K01): a lazy chunk with its own texts,
-// so the reader's first download stays the same for every other chapter.
-const RecipeChapter = lazy(() => import('../recipe/RecipeChapter'));
+// A Recipe or How-to chapter draws from its fields (COOK-2b, board K01; COOK-3b, board K02):
+// lazy chunks with their own texts, so the reader's first download stays the same for every
+// other chapter.
+const FIELD_VIEWS = {
+  recipe: lazy(() => import('../recipe/RecipeChapter')),
+  how_to: lazy(() => import('../recipe/HowToChapter')),
+};
 
+/** The reading ruler, loaded only for a reader who turned it on (IDEAS-1 part a). */
 const ReadingRuler = lazy(async () => {
   const module = await import('./ReadingRuler');
   return { default: module.ReadingRuler };
@@ -154,19 +158,23 @@ interface ChapterTextBlockProps {
 const FIRST_DRAW_BLOCKS = 12;
 
 /**
- * A Recipe chapter with fields draws as a recipe (COOK-2b); every other chapter, and a recipe
- * whose fields are missing (a teaser, a gate), draws its text. While the recipe's chunk loads,
- * the text shows, so the page is never empty.
+ * A Recipe or How-to chapter with fields draws from them (COOK-2b, COOK-3b); every other
+ * chapter, and one whose fields are missing (a teaser, a gate), draws its text. While the view's
+ * chunk loads, the text shows, so the page is never empty.
  *
  * @param props.chapter - the chapter
  * @param props.children - the chapter's text (ProtectedChapterText)
- * @returns the recipe or the text
+ * @returns the recipe, the guide or the text
  */
 function RecipeOrText({ chapter, children }: { chapter: ReaderChapter; children: ReactNode }) {
-  if (chapter.layout !== 'recipe' || chapter.layoutFields == null) return <>{children}</>;
+  const layout = chapter.layout;
+  if ((layout !== 'recipe' && layout !== 'how_to') || chapter.layoutFields == null) {
+    return <>{children}</>;
+  }
+  const FieldView = FIELD_VIEWS[layout];
   return (
     <Suspense fallback={children}>
-      <RecipeChapter
+      <FieldView
         chapterId={chapter.id}
         layoutFields={chapter.layoutFields}
         writerName={chapter.story.writer.displayName}

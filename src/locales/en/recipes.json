@@ -43,6 +43,25 @@
     "title": "Cooking for others?",
     "line": "Check allergens and cook times for the people at the table. {{productName}} doesn’t test recipes."
   },
+  "howTo": {
+    "label": "How-to",
+    "facts": {
+      "difficulty": "Difficulty",
+      "time": "Time",
+      "makes": "Makes"
+    },
+    "levels": {
+      "easy": "Easy",
+      "some_practice": "Some practice",
+      "advanced": "Hard"
+    },
+    "materials": "Materials",
+    "tools": "Tools",
+    "safetyNotes": "Safety notes",
+    "steps": "Steps",
+    "stepDone": "Done: step {{number}}",
+    "check": "Check: {{check}}"
+  },
   "units": {
     "g": "g",
     "kg": "kg",
