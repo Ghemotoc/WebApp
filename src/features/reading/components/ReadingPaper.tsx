@@ -178,7 +178,15 @@ function RecipeOrText({ chapter, children }: { chapter: ReaderChapter; children:
   return (
     <Suspense fallback={children}>
       {layout === 'recipe' ? (
-        <RecipeChapter {...shared} chapterTitle={chapter.title} />
+        <RecipeChapter
+          {...shared}
+          chapterTitle={chapter.title}
+          book={{
+            title: chapter.story.title,
+            writerHandle: chapter.story.writer.handle,
+            chapterNumber: chapter.number,
+          }}
+        />
       ) : (
         <HowToChapter {...shared} />
       )}

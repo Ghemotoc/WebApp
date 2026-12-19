@@ -2738,6 +2738,12 @@ The liquid glass Library board draws "Your lists": lists of stories a reader mak
 - Coming back: Exit cook view and Escape scroll the chapter to the same step (`recipe-step-N`); a view left open less than 12 hours ago opens again on load on the same step. Board K03's "For this step" line is left out: steps don't name their ingredients yet.
 - Tests: `src/features/reading/recipe/CookView.test.tsx` (with `cookViewMemory`).
 
+## Printing a recipe (COOK-4b; board K07-PrintRecipe)
+
+- What a reader gets: Print beside Open cook view (or the browser's own Print) puts one recipe on one A4 page: the book and recipe number, the title, the facts in one line, Ingredients on the left at the servings chosen in the scaler, Steps on the right with their times, The story behind it, the allergen and diet line, and a foot with the writer's @username, the web address and the food safety line. No bars, ads, comments or ticks reach the paper.
+- Where it lives: `src/features/reading/recipe/RecipePrintSheet.tsx` (drawn into `<body>` through a portal only between the browser's `beforeprint` and `afterprint`, with `flushSync`, so the recipe is never in the page twice), `useRecipeFacts.ts` (the facts in words, shared with `RecipeFactsRow`), and the `.recipe-print-sheet` print styles in `src/styles/index.css`.
+- Tests: `src/features/reading/recipe/RecipeChapter.test.tsx` ("prints only the recipe sheet").
+
 ## The how-to editor (COOK-3a; board K02-HowToChapter)
 
 - What a writer sees: in a Non-fiction story with `recipe_templates` on, Layout offers How-to beside Recipe. A How-to chapter's paper holds boxes in place of the text, in the order readers meet them: Difficulty and time (Easy, Some practice or Hard; hours and minutes; Makes), Materials (amount, a typed unit, material, note), Tools, Safety notes (always before the steps), Steps (each with an optional check line) and The story behind it. "This guide" in the right column holds the switch "Sharp or power tools, heat or chemicals", which makes Safety notes required. Problems show only after a refused publish.

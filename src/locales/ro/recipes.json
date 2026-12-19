@@ -46,12 +46,18 @@
     "screenOn": "Ecranul rămâne aprins.",
     "otherTimer": "Pasul {{number}}: {{timer}}"
   },
+  "print": {
+    "button": "Tipărește",
+    "place": "{{book}} · Rețeta {{number}}",
+    "quote": "„{{text}}”"
+  },
   "tips": "Sfaturi",
   "storyBehind": "Povestea din spate",
   "contains": "Conține:",
   "safety": {
     "title": "Gătești pentru alții?",
-    "line": "Verifică alergenii și timpii de gătire pentru cei de la masă. {{productName}} nu testează rețetele."
+    "line": "Verifică alergenii și timpii de gătire pentru cei de la masă. {{productName}} nu testează rețetele.",
+    "short": "Verifică alergenii și timpii de gătire pentru cei de la masă."
   },
   "howTo": {
     "label": "Ghid",
