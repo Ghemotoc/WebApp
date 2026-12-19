@@ -17603,6 +17603,7 @@ export type Database = {
         Returns: Json;
       };
       layout_fields_missing: { Args: { fields: Json; layout: string }; Returns: string[] };
+      layout_fields_summary: { Args: { chapter_layout: string; fields: Json }; Returns: Json };
       layout_list: { Args: { field_name: string; max_items: number; value: Json }; Returns: Json };
       layout_number: {
         Args: { field_name: string; highest: number; lowest: number; value: Json; whole: boolean };

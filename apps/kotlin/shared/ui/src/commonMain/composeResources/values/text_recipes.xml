@@ -100,4 +100,35 @@
     <string name="recipes__diets__vegetarian">Vegetarian</string>
     <string name="recipes__diets__vegan">Vegan</string>
     <string name="recipes__diets__gluten_free">Fără gluten</string>
+    <string name="recipes__contents__heading__recipes">Rețete</string>
+    <string name="recipes__contents__heading__steps">Pași</string>
+    <!-- %1 = count -->
+    <plurals name="recipes__contents__count__recipes">
+        <item quantity="one">%1$s rețetă</item>
+        <item quantity="few">%1$s rețete</item>
+        <item quantity="other">%1$s de rețete</item>
+    </plurals>
+    <!-- %1 = count -->
+    <plurals name="recipes__contents__count__steps">
+        <item quantity="one">%1$s ghid</item>
+        <item quantity="few">%1$s ghiduri</item>
+        <item quantity="other">%1$s de ghiduri</item>
+    </plurals>
+    <string name="recipes__contents__filters__recipes">Filtrează rețetele</string>
+    <string name="recipes__contents__filters__steps">Filtrează ghidurile</string>
+    <string name="recipes__contents__under30">Sub 30 min</string>
+    <string name="recipes__contents__number">Număr</string>
+    <string name="recipes__contents__titleColumn__recipes">Rețetă</string>
+    <string name="recipes__contents__titleColumn__steps">Ghid</string>
+    <string name="recipes__contents__total">Total</string>
+    <string name="recipes__contents__diet">Dietă</string>
+    <string name="recipes__contents__notGiven">Nespecificat</string>
+    <string name="recipes__contents__noMatch__recipes">Nicio rețetă nu se potrivește acestor filtre.</string>
+    <string name="recipes__contents__noMatch__steps">Niciun ghid nu se potrivește acestui filtru.</string>
+    <!-- %1 = count -->
+    <plurals name="recipes__contents__showMore">
+        <item quantity="one">Arată încă %1$s</item>
+        <item quantity="few">Arată încă %1$s</item>
+        <item quantity="other">Arată încă %1$s</item>
+    </plurals>
 </resources>

@@ -37823,6 +37823,35 @@ COMMENT ON FUNCTION "public"."layout_fields_missing"("layout" "text", "fields" "
 
 
 
+CREATE OR REPLACE FUNCTION "public"."layout_fields_summary"("chapter_layout" "text", "fields" "jsonb") RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when fields is null or jsonb_typeof(fields) <> 'object' then null
+    -- A recipe: its times added up, as the reader's Total does (totalRecipeMinutes), and its diet.
+    when chapter_layout = 'recipe' then jsonb_build_object(
+      'total_minutes', case
+        when coalesce(fields ->> 'prep_minutes', fields ->> 'cook_minutes', fields ->> 'rest_minutes') is not null then
+          coalesce((fields ->> 'prep_minutes')::numeric, 0)
+          + coalesce((fields ->> 'cook_minutes')::numeric, 0)
+          + coalesce((fields ->> 'rest_minutes')::numeric, 0) end,
+      'diet', coalesce(fields -> 'diet', '[]'::jsonb))
+    -- A how-to: the time the writer gave and the difficulty.
+    when chapter_layout = 'how_to' then jsonb_build_object(
+      'total_minutes', (fields ->> 'total_minutes')::numeric,
+      'difficulty', fields ->> 'difficulty')
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."layout_fields_summary"("chapter_layout" "text", "fields" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."layout_fields_summary"("chapter_layout" "text", "fields" "jsonb") IS 'Internal: a recipe''s total minutes and diet, or a how-to''s total minutes and difficulty, for a cookbook''s contents (COOK-4c).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."layout_list"("value" "jsonb", "field_name" "text", "max_items" integer) RETURNS "jsonb"
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -67448,7 +67477,9 @@ CREATE OR REPLACE FUNCTION "public"."story_page_chapters"("target_story_id" "uui
       'status', listed.status,
       'published_at', listed.first_published_at,
       'edited_at', listed.edited_at,
-      'word_count', listed.word_count
+      'word_count', listed.word_count,
+      'layout', listed.layout,
+      'layout_summary', public.layout_fields_summary(listed.layout, listed.layout_fields)
     ) order by listed.number), '[]'::jsonb)
   from (
     select chapters.code,
@@ -67460,7 +67491,9 @@ CREATE OR REPLACE FUNCTION "public"."story_page_chapters"("target_story_id" "uui
       chapters.status,
       chapters.first_published_at,
       chapters.edited_at,
-      case when is_owner then chapters.word_count else chapters.published_word_count end as word_count
+      case when is_owner then chapters.word_count else chapters.published_word_count end as word_count,
+      chapters.layout,
+      case when is_owner then chapters.draft_layout_fields else chapters.published_layout_fields end as layout_fields
     from public.chapters
     where chapters.story_id = target_story_id
       and chapters.deleted_at is null
@@ -93031,6 +93064,10 @@ REVOKE ALL ON FUNCTION "public"."layout_amount_rows"("value" "jsonb", "field_nam
 
 
 REVOKE ALL ON FUNCTION "public"."layout_fields_missing"("layout" "text", "fields" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."layout_fields_summary"("chapter_layout" "text", "fields" "jsonb") FROM PUBLIC;
 
 
 
