@@ -2762,30 +2762,113 @@ export type Database = {
           },
         ];
       };
-      classic_authors: {
+      classic_author_old_slugs: {
         Row: {
+          author_id: string;
           created_at: string;
-          died_year: number | null;
-          id: string;
-          name: string;
-          updated_at: string;
+          slug: string;
         };
         ComputedFields: never;
         Insert: {
+          author_id: string;
           created_at?: string;
-          died_year?: number | null;
-          id?: string;
-          name: string;
-          updated_at?: string;
+          slug: string;
         };
         Update: {
+          author_id?: string;
+          created_at?: string;
+          slug?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'classic_author_old_slugs_author_id_fkey';
+            columns: ['author_id'];
+            isOneToOne: false;
+            referencedRelation: 'classic_authors';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      classic_authors: {
+        Row: {
+          best_story_id: string | null;
+          bio_views: NonNullable<Json>;
+          birth_year: number | null;
+          created_at: string;
+          died_year: number | null;
+          fun_fact_views: NonNullable<Json>;
+          hook_views: NonNullable<Json>;
+          id: string;
+          is_collection: boolean;
+          lede_views: NonNullable<Json>;
+          name: string;
+          portrait_credit: string | null;
+          portrait_licence: string | null;
+          portrait_path: string | null;
+          portrait_source_url: string | null;
+          pronoun: string | null;
+          slug: string;
+          source_links: NonNullable<Json>;
+          staff_edited_fields: string[];
+          updated_at: string;
+          wikidata_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          best_story_id?: string | null;
+          bio_views?: NonNullable<Json>;
+          birth_year?: number | null;
           created_at?: string;
           died_year?: number | null;
+          fun_fact_views?: NonNullable<Json>;
+          hook_views?: NonNullable<Json>;
           id?: string;
-          name?: string;
+          is_collection?: boolean;
+          lede_views?: NonNullable<Json>;
+          name: string;
+          portrait_credit?: string | null;
+          portrait_licence?: string | null;
+          portrait_path?: string | null;
+          portrait_source_url?: string | null;
+          pronoun?: string | null;
+          slug: string;
+          source_links?: NonNullable<Json>;
+          staff_edited_fields?: string[];
           updated_at?: string;
+          wikidata_id?: string | null;
         };
-        Relationships: [];
+        Update: {
+          best_story_id?: string | null;
+          bio_views?: NonNullable<Json>;
+          birth_year?: number | null;
+          created_at?: string;
+          died_year?: number | null;
+          fun_fact_views?: NonNullable<Json>;
+          hook_views?: NonNullable<Json>;
+          id?: string;
+          is_collection?: boolean;
+          lede_views?: NonNullable<Json>;
+          name?: string;
+          portrait_credit?: string | null;
+          portrait_licence?: string | null;
+          portrait_path?: string | null;
+          portrait_source_url?: string | null;
+          pronoun?: string | null;
+          slug?: string;
+          source_links?: NonNullable<Json>;
+          staff_edited_fields?: string[];
+          updated_at?: string;
+          wikidata_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'classic_authors_best_story_id_fkey';
+            columns: ['best_story_id'];
+            isOneToOne: false;
+            referencedRelation: 'stories';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       classic_works: {
         Row: {
@@ -13169,6 +13252,7 @@ export type Database = {
       };
       admin_class_point_flags: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_class_spaces: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_classic_author_details: { Args: { target_author_id: string }; Returns: Json };
       admin_classic_chapter: { Args: { target_chapter_code: string }; Returns: Json };
       admin_classic_suggestions: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_clear_brand_asset: {
@@ -14578,6 +14662,10 @@ export type Database = {
         Args: { content_kind: string; entry_key: string; language_code: string };
         Returns: undefined;
       };
+      admin_update_classic_author: {
+        Args: { changes: Json; reason_given: string; target_author_id: string };
+        Returns: Json;
+      };
       admin_update_support_ticket: {
         Args: { changes: Json; ticket_number: number };
         Returns: boolean;
@@ -14825,6 +14913,10 @@ export type Database = {
         Returns: Json;
       };
       answer_writer_spotlight: { Args: { agrees: boolean; spotlight_id: string }; Returns: string };
+      apply_classic_author_changes: {
+        Args: { changes: Json; from_staff: boolean; target_author_id: string };
+        Returns: Json;
+      };
       apply_series_join: {
         Args: { choices: Json; series_slug: string; story_slug: string };
         Returns: Json;
@@ -15885,6 +15977,24 @@ export type Database = {
       class_week_totals: { Args: { class_id: string; week: string }; Returns: Json };
       class_winner_notice: { Args: { slug: string }; Returns: Json };
       class_winners_allowed: { Args: { grade: number }; Returns: boolean };
+      classic_author_editable_fields: { Args: Record<PropertyKey, never>; Returns: string[] };
+      classic_author_free_slug: {
+        Args: { author_id: string; author_name: string; died: number };
+        Returns: string;
+      };
+      classic_author_line: { Args: { page_language: string; views: Json }; Returns: string };
+      classic_author_merged: {
+        Args: { into_author_id: string; merged_author_id: string };
+        Returns: undefined;
+      };
+      classic_author_page: { Args: { author_slug: string; page_language?: string }; Returns: Json };
+      classic_author_slug_base: { Args: { author_name: string }; Returns: string };
+      classic_author_slug_taken: {
+        Args: { author_id: string; wanted_slug: string };
+        Returns: boolean;
+      };
+      classic_author_source_links_ok: { Args: { links: Json }; Returns: boolean };
+      classic_author_text_views_ok: { Args: { longest: number; views: Json }; Returns: boolean };
       classic_authors_dying_in: { Args: { died: number }; Returns: Json };
       classic_cover_colour: { Args: { story_id: string }; Returns: string };
       classic_edition_details: {
@@ -15916,6 +16026,7 @@ export type Database = {
         Returns: string;
       };
       classic_work_json: { Args: { target_story_id: string }; Returns: Json };
+      classic_work_kind_group: { Args: { work_story_id: string }; Returns: string };
       classics_account_id: { Args: Record<PropertyKey, never>; Returns: string };
       clean_bible_tags: { Args: { raw_tags: Json }; Returns: string[] };
       clean_certificate_code: { Args: { typed: string }; Returns: string };
@@ -16765,6 +16876,10 @@ export type Database = {
           wanted_slot_key: string;
         };
         Returns: Json;
+      };
+      fill_classic_author_details: {
+        Args: { author_name: string; details: Json };
+        Returns: string;
       };
       finish_data_export: { Args: { export_id: string; story_count: number }; Returns: Json };
       finish_onboarding: { Args: Record<PropertyKey, never>; Returns: undefined };
