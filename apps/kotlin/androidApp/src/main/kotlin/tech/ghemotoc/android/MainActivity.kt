@@ -2,7 +2,7 @@
  * The Android app's only activity (APPS-1; the frame since APPS-ANDROID-1).
  * Who calls it: Android, when someone opens the app (AndroidManifest.xml).
  * What it calls next: PhoneFrame, the Material 3 frame with the bottom bar, which draws the
- * shared screens from :shared:ui.
+ * shared screens from :shared:ui, and AppBackend, the database the screens read (APPS-ANDROID-9).
  */
 package tech.ghemotoc.android
 
@@ -11,7 +11,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.CompositionLocalProvider
+import tech.ghemotoc.android.data.AppBackend
 import tech.ghemotoc.android.frame.PhoneFrame
+import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
 /** Hosts the phone frame, drawn edge to edge with the system bars kept clear. */
@@ -31,10 +34,14 @@ class MainActivity : ComponentActivity() {
         }
 
         // Step 2: show the frame in the generated theme (APPS-2c: colours from src/styles/tokens.css),
-        // by day or at night following the phone's dark theme setting.
+        // by day or at night following the phone's dark theme setting. Every shared screen reaches the
+        // one backend through LocalGhemotocBackend: connected, or unavailable when the build has no
+        // database settings, so screens show "could not load" instead of crashing (APPS-ANDROID-9).
         setContent {
-            GhemotocTheme {
-                PhoneFrame()
+            CompositionLocalProvider(LocalGhemotocBackend provides AppBackend.backend) {
+                GhemotocTheme {
+                    PhoneFrame()
+                }
             }
         }
     }
