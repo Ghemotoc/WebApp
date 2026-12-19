@@ -188,3 +188,8 @@ In both hadith books, gradings added by modern editors are left out. Sunan an-Na
 - Numbered lists: the converter dropped the numbers a browser draws in front of list items (verse numbers of the Meditations, stanzas of the Hymn to Liberty, articles of a constitution). The converter now writes them, and 3,685 numbers are back in 51 packed books. A list is only numbered when every item is found, in order, in the book.
 - The web player's line "Audio playback is not supported in your browser" is out of the hymns that carried it.
 - Urantia Book (en-dec-the-urantia-book): foreword and 196 papers from the 1955 first printing, about 1.09 million words. Every entry in the book's own four contents lists was checked against the section headings. One keying slip ("woman}") read as a comma.
+
+### Invisible characters (19 December)
+- 5,239 invisible control characters left over from old Windows and Mac files are put right in 100 books (lost dashes, quotation marks, accents and ligatures). Each book's character table was chosen by reading the characters in context, for example the Mac table for Wives and Daughters.
+- 36 of these books were already on staging, so they also have a copy in the decrepair pack (200 rows now).
+- Characters already lost at the source ("�") remain in fourteen books and are settled book by book.
