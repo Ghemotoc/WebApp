@@ -99,7 +99,10 @@ export function cookbookListOf(request: ListRequest): ListRequest {
  * @returns the query string listAddress() writes, plus the chips when any is on
  */
 export function listSearchOf(request: ListRequest): URLSearchParams {
-  const search = new URL(listAddress(request), 'https://address.invalid').searchParams;
+  // The part after "?" is the query string (none gives an empty one); no made-up host is needed.
+  const address = listAddress(request);
+  const queryStart = address.indexOf('?');
+  const search = new URLSearchParams(queryStart === -1 ? '' : address.slice(queryStart + 1));
   const chips = request.cookbookChips ?? [];
   if (chips.length > 0) search.set('cook', chips.join(','));
   return search;
