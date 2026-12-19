@@ -344,6 +344,13 @@ create trigger classic_authors_remember_old_slug
   for each row when (old.slug is not null and old.slug is distinct from new.slug)
   execute function public.classic_authors_remember_old_slug();
 
+-- Step: a plain index on the address before the backfill. Every author's address is checked
+-- against every address given so far (classic_author_slug_taken()); without an index each check
+-- read the whole table, so the backfill slowed with every author and hit the hosted database's
+-- statement timeout (AUTHOR-1a-FIX, 19 Dec 2026: the staging deploy stopped here). The unique
+-- key added below replaces it, so it is dropped again at the end of this section.
+create index classic_authors_slug_backfill_idx on public.classic_authors (slug);
+
 -- Step: every author already listed gets an address, oldest first, so the earlier of two people
 -- with one name keeps the plain one.
 do $backfill$
@@ -366,6 +373,8 @@ where name ~* '^(unknown|various|traditional|anonymous|anon\.|folk|necunoscut|an
 
 alter table public.classic_authors alter column slug set not null;
 alter table public.classic_authors add constraint classic_authors_slug_key unique (slug);
+-- The backfill's index has done its job: the unique key's own index serves every lookup now.
+drop index public.classic_authors_slug_backfill_idx;
 
 /* ---------- 4. Changing an author's page: one function for staff and the loader ---------- */
 
