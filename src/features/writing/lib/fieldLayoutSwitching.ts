@@ -76,21 +76,25 @@ export function isFieldLayout(layout: ChapterLayout): layout is FieldLayout {
  * @returns onSwitch and onSaved for useChapterLayout
  */
 export function fieldLayoutSwitchHandlers(parts: FieldLayoutSwitchParts): ChapterLayoutOptions {
+  /** Leaving a field layout: its text goes into the editor, so every word stays. */
+  function leaveFieldLayout(before: ChapterLayout) {
+    if (!isFieldLayout(before)) return;
+    const editing = parts.readEditing();
+    editing.loadBody(parts.fieldLayouts[before].readMarkdown());
+    parts.onTextChanged(editing.editor?.getText() ?? '');
+  }
+  /** Entering a field layout: the paragraphs become steps while its boxes are empty. */
+  function enterFieldLayout(next: ChapterLayout) {
+    if (!isFieldLayout(next) || !parts.fieldLayouts[next].isEmpty()) return;
+    const editor = parts.readEditing().editor;
+    parts.fieldLayouts[next].startFromText(editor?.getText({ blockSeparator: '\n\n' }) ?? '');
+  }
   /** The writer switched: the words move to where the new layout shows them. */
   function onSwitch(next: ChapterLayout, before: ChapterLayout) {
     if (next === before) return;
-    const editing = parts.readEditing();
-    // Step 1: leaving a field layout, its text goes into the editor, so every word stays.
-    if (isFieldLayout(before)) {
-      editing.loadBody(parts.fieldLayouts[before].readMarkdown());
-      parts.onTextChanged(editing.editor?.getText() ?? '');
-    }
-    // Step 2: entering a field layout, the paragraphs become steps while its boxes are empty.
-    if (isFieldLayout(next) && parts.fieldLayouts[next].isEmpty()) {
-      parts.fieldLayouts[next].startFromText(
-        editing.editor?.getText({ blockSeparator: '\n\n' }) ?? '',
-      );
-    }
+    // Step 1: leave the old layout, then step 2: enter the new one.
+    leaveFieldLayout(before);
+    enterFieldLayout(next);
     if (isFieldLayout(before) || isFieldLayout(next)) parts.markChanged();
   }
   /** The database holds the new layout: a field layout's fields save now, if they hadn't yet. */
