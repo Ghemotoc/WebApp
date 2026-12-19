@@ -38,3 +38,8 @@ An edition with fewer chapters is accepted, but `edition_page_chapters` fills th
 ## The data
 
 `editions-map.csv` in this folder lists each translation and its work. The classics loader can apply it once the change is in.
+
+## Before any book is linked
+
+1. `load-classic.sql`, `tag-classic.sql` and `load-classic-atlas.sql` look for live books with `edition_of_story_id is null`. Once books are linked, a second run would miss the editions and create duplicates. The search (`pg_temp.find_classic`, the same in all three) must first match on title, author, language and translator whether or not the book is an edition, with a check for it in `find-classic.check.sql`.
+2. Linking is refused while an edition's rating or warnings are wider than the work's (hint `edition_more_open`). Line them up first.

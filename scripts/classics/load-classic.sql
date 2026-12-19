@@ -148,10 +148,20 @@ begin
     where classic_authors.name = work ->> 'author' and stories.title in (clean_title, old_title)
       and stories.language_code = work ->> 'language'
       and stories.deleted_at is null and stories.edition_of_story_id is null;
+    if saved_story_id is null and coalesce((work ->> 'hidden')::boolean, false) then
+      saved_story_id := pg_temp.find_classic(work, array[clean_title, old_title]);
+    end if;
     if saved_story_id is null then
       return clean_title || ': not loaded, nothing to delete';
     end if;
-    if not exists (
+    -- "hidden": true is the other case (Robert, 19 Dec 2026, 13:26 UTC): an incomplete book that was
+    -- withdrawn and has no full source. There is no copy to keep, so it goes only while no chapter is live.
+    if coalesce((work ->> 'hidden')::boolean, false) then
+      if exists (select 1 from public.chapters where chapters.story_id = saved_story_id
+                 and chapters.status = 'published' and chapters.deleted_at is null) then
+        return clean_title || ': NOT deleted, it is live';
+      end if;
+    elsif not exists (
       select 1 from public.stories as kept
       join public.classic_works on classic_works.story_id = kept.id
       join public.classic_authors on classic_authors.id = kept.classic_author_id
@@ -173,7 +183,8 @@ begin
     delete from public.classic_works where classic_works.story_id = saved_story_id;
     insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason)
     values (owner_id, 'classics.deleted', 'stories', saved_story_id::text, classics_id,
-      'Second copy deleted: ' || (work ->> 'delete'));
+      case when coalesce((work ->> 'hidden')::boolean, false) then 'Hidden incomplete book deleted: '
+        else 'Second copy deleted: ' end || (work ->> 'delete'));
     return clean_title || ': deleted (' || removed || ' chapters)';
   end if;
   -- Step 2: the author (one row per name). "author_died": null (a living or unknown author, such as

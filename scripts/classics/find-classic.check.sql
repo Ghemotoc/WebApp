@@ -90,6 +90,12 @@ select pg_temp.expect('a withdrawal takes down only the edition it names',
   (select string_agg(coalesce(w.translator_name, 'english') || ' ' || c.status, ', ' order by s.created_at) from public.stories s
    join public.classic_works w on w.story_id = s.id join public.chapters c on c.story_id = s.id where s.title = 'Hamlet'),
   'english published, François-Victor Hugo published, Another Translator draft');
+select pg_temp.load_classic(pg_temp.edition('Hidden', 'en', null, 'half')), pg_temp.load_classic(pg_temp.edition('Live', 'en', null, 'whole'));
+select pg_temp.load_classic(pg_temp.edition('Hidden', 'en', null, 'half') || '{"withdraw":"test","chapters":[]}');
+select pg_temp.expect('a hidden book is deleted', pg_temp.load_classic(pg_temp.edition('Hidden', 'en', null, 'half') || '{"delete":"test","hidden":true,"chapters":[]}'), 'Hidden: deleted (1 chapters)');
+select pg_temp.load_classic(pg_temp.edition('禮書', 'zh', null, 'half')), pg_temp.load_classic(pg_temp.edition('禮書', 'zh', null, 'half') || '{"withdraw":"test","chapters":[]}');
+select pg_temp.expect('a hidden book saved as zh is deleted by its lzh line', pg_temp.load_classic(pg_temp.edition('禮書', 'lzh', null, 'half') || '{"delete":"test","hidden":true,"chapters":[]}'), '禮書: deleted (1 chapters)');
+select pg_temp.expect('a live book is never deleted as a hidden one', pg_temp.load_classic(pg_temp.edition('Live', 'en', null, 'whole') || '{"delete":"test","hidden":true,"chapters":[]}'), 'Live: NOT deleted, it is live');
 select pg_temp.load_classic(pg_temp.edition('Mutual Aid', 'en', null, 'text') || '{"author":"Pyotr Kropotkin"}');
 select pg_temp.load_classic(pg_temp.edition('Mutual Aid', 'en', null, 'text') || '{"author":"Peter Kropotkin","was_author":"Pyotr Kropotkin"}');
 select pg_temp.expect('a corrected author name moves the book and adds no copy',

@@ -24,6 +24,8 @@ and a classic_works row when it has none) and leaves its text alone. A chapter's
 "prologue", "epilogue" or another of chapter_kinds(); "chapter" when left out (CHAPTER-KINDS).
 A work with "delete": "<reason>" and "keep": {title, author, chapters} is a second copy that goes,
 once the kept book is found whole; it carries no chapters.
+With "hidden": true in place of "keep" it is an incomplete book without a full source that goes only
+while none of its chapters is live.
 A collection we only partly have may also carry contents: [{title, missing}] in the work's order;
 the parts marked missing are listed greyed out in their place (boards B21 and B22; Robert,
 1 Dec 2026), and the chapters are the parts that aren't missing, in the same order.
@@ -132,7 +134,8 @@ def pieces(work):
     # unpublishes it (load-classic.sql, the "withdraw" step).
     # A work that only needs its details (its source; Robert, 12 Dec 2026) has no chapters either.
     # A second copy being deleted (Robert, 19 Dec 2026) has none either, and must name what stays.
-    if work.get("delete") and not all((work.get("keep") or {}).get(key) for key in ("title", "author", "chapters")):
+    # A hidden incomplete book being deleted has no copy to name; the loader checks that it isn't live.
+    if work.get("delete") and work.get("hidden") is not True and not all((work.get("keep") or {}).get(key) for key in ("title", "author", "chapters")):
         raise ValueError(f"{work.get('id') or work.get('title')}: a delete must name the entry to keep")
     if work.get("withdraw") or work.get("delete") or work.get("details_only"):
         yield dict(header, chapters=[])
