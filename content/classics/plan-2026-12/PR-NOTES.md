@@ -305,9 +305,20 @@ In both hadith books, gradings added by modern editors are left out. Sunan an-Na
 - 15 rows were a second copy of the same text under the same title. They are out of the packs; nothing had to be deleted for them.
 - The lyricist of one Brazilian town had been copied to the town of the same name in another state. 22 hymns now carry the name their source page gives, or "Unknown lyricist" where it gives none.
 - The loader has a delete step for second copies, approved by the owner on 19 December. It deletes a copy only if the entry that stays is live and has all its chapters. works-dupdelete holds 21 of them and loads last. One of them, the short volume of Tolstoy's What to Do?, has the owner's separate approval of the same day. Their rows are out of the other packs and the tags, and dropped-on-load.csv lists them.
-- The same pack deletes 24 incomplete books that are hidden and have no full free source (owner's approval, 19 December, 13:26 UTC). They have no copy to keep, so the loader deletes one only while none of its chapters is live (`"hidden": true`). Nine more hidden books are out for other reasons and stay hidden until the owner decides.
+- The same pack deletes 24 incomplete books that are hidden and have no full free source (owner's approval, 19 December, 13:26 UTC). They have no copy to keep, so the loader deletes one only while none of its chapters is live (`"hidden": true`). Nine more hidden books are out for other reasons: the owner approved deleting five (see the next section) and four can be completed later, so they stay hidden.
 - Pairs that looked alike but are different versions both stay: Rip Foster, Métella, Réflexions sur Rousseau, Blecher's Întâmplări, 玉壺野史 and 玉壺清話, two editions of the Rubaiyat, and Bobadilla's selected works beside Rojeces de Marte.
 - 127 books had their author's name corrected after they were loaded. Their rows carry the former name (`was_author`), so the loader finds the live book and moves it to the corrected author instead of adding a second copy.
 - 68 tag lines of duplicates dropped earlier were removed: they would have tagged the book that stays with the wrong list.
 - `editions-map.csv` will list each translation and its work.
 - Typed powers and abbreviations (`10^{-11}`, `S^{r}`) became real superscripts where every sign has one, in 73 books. The rest, mostly formulas, stay as their source types them. Page numbers came out of Lysistrata (Latin) and Lucian's Dialogues.
+
+## Incomplete sets, volume order and repeated text (19 December)
+
+- The owner's rule of 19 December, 13:29 UTC: what can't be published is deleted, and an incomplete series isn't published. A numbered volume of one work stays only if the set is whole or can be completed from a free source. A book that was published whole under its own title stays, and so does a selection.
+- 199 multi-volume books were checked. 13 volumes of incomplete sets that are live, or were, are withdrawn by the repair pack and then deleted. 15 that were not loaded yet are out of the packs. Eight books are to be completed from free volumes in a pack of their own.
+- Five books go for copyright or at the owner's word: Shaman, two Saracen novels, Bad Medicine and volume 1 of La Medeleni. The Assamese life of Śaṅkaradeva goes because 9 of its 17 chapters are raw scanner text. works-dupdelete now has 64 rows, each logged in dropped-on-load.csv.
+- The volumes of six joined books stood in the wrong order: The Secret Doctrine, Pausanias, Plutarch's Essays, Luther on Genesis, Lulu's Library and The Life of Charlotte Brontë. They are in order now.
+- Some books held two or three editions of the same text one after the other: The Descent of Man, The Variation of Animals and Plants, The Evolution of Man, Notes on Nursing, Makrygiannis's Memoirs and The Nature of Despotism. Each keeps one whole edition, and the source link names that one.
+- Some collected works repeated their single pieces. A piece went only where its text still stands elsewhere in the same book.
+- 320 chapter boundaries repeated the last page of the chapter before, because one scanned page held the end of one chapter and the start of the next. Each is cut at the new chapter's heading. The Pali texts repeat themselves by design and were left alone.
+- Website menu text and category marks are out of eight books.
