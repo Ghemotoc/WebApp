@@ -113,6 +113,9 @@ jobs:
       # "set statement_timeout = 0" lifts Supabase's statement timeout (about 2 minutes) for each
       # part's own session only: one part holding a long work (the Russian pack) ran past it on
       # 27 Nov 2026. PGOPTIONS alone did not reach the database through the session pooler.
+      # A part takes about 15 seconds. On 19 Dec 2026 one waited more than three hours without an error,
+      # so each part now gets 15 minutes and is tried again up to twice (safe: a part that was cut off
+      # leaves nothing behind). Waiting over 5 minutes for a row someone else holds is an error.
       - name: Run the SQL parts in order
         if: inputs.confirm == 'LOAD'
         env:
@@ -123,8 +126,20 @@ jobs:
           for part in "$RUNNER_TEMP"/classics-sql/part-*.sql; do
             number=$((number + 1))
             echo "Part $number of $count: $(basename "$part")"
-            psql "$DATABASE_URL" --quiet --no-psqlrc -v ON_ERROR_STOP=1 \
-              --command "set statement_timeout = 0" --file "$part" > /dev/null
+            for attempt in 1 2 3; do
+              status=0
+              timeout --kill-after=30 900 psql "$DATABASE_URL" --quiet --no-psqlrc -v ON_ERROR_STOP=1 \
+                --command "set statement_timeout = 0" --command "set lock_timeout = '5min'" \
+                --file "$part" > /dev/null || status=$?
+              if [ "$status" -eq 0 ]; then break; fi
+              # 124 and 137: stopped by the time limit; 2: the connection was lost. Anything else is a
+              # real error in the part, and the load stops there.
+              if [ "$attempt" -eq 3 ] || { [ "$status" -ne 124 ] && [ "$status" -ne 137 ] && [ "$status" -ne 2 ]; }; then
+                exit "$status"
+              fi
+              echo "Part $number gave no answer (code $status); trying it again."
+              sleep 60
+            done
           done
 
       # ATLAS (Robert, 12 Dec 2026): the public Story Atlases of classic plays (characters,
