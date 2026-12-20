@@ -20,6 +20,7 @@ import { useSearchParams } from 'react-router';
 
 import { PageContainer } from '@/components/ui/PageContainer';
 import { brand } from '@/config/brand';
+import { searchPageHeadWords } from '@/lib/pageHeadWords';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { WriterSideBox } from '@/features/discovery/components/WriterSideBox';
 import { useRisingWriters } from '@/features/discovery/hooks/useRisingWriters';
@@ -112,12 +113,14 @@ function SearchStart() {
  * @returns the search screen
  */
 export function SearchPage() {
-  const { t } = useSearchTranslation();
+  const { i18n } = useSearchTranslation();
   const [search] = useSearchParams();
   const term = (search.get('q') ?? '').trim();
+  // FOOTER-SEO-1: the same title the server writes into the first HTML (server/search-page-head.ts).
+  const headWords = searchPageHeadWords(i18n.language, brand.productName);
   return (
     <PageContainer className="tmc-rise flex flex-col gap-10 pt-10 pb-16 max-md:gap-4 max-md:pt-4">
-      <title>{t('page.documentTitle', { productName: brand.productName })}</title>
+      <title>{headWords.title}</title>
       {term === '' ? (
         <SearchStart />
       ) : (
