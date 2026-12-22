@@ -10,7 +10,6 @@ import romanianReading from '@/locales/ro/reading.json';
 import {
   statementClosingLine,
   shortenForDescription,
-  statementPageTitle,
   statementSentence,
   statementText,
   storyTypeOf,
@@ -123,16 +122,12 @@ describe('the story statement', () => {
     expect(shortenForDescription('A short one.')).toBe('A short one.');
   });
 
-  it('builds the page title with the genre, the category, or neither', () => {
-    expect(statementPageTitle(factsWith({ genre: 'Mystery' }), english, 'Brand', 'Fiction')).toBe(
-      'The Weather Station by Lia Writes, Mystery, Brand',
+  it('names a translation’s translator right after the writer', () => {
+    const translated = factsWith({ translatorName: 'Ana Vlad', genre: 'Mystery' });
+    expect(sentenceOf(translated)).toBe(
+      'Read for free The Weather Station, a mystery story by Lia Writes, translated by Ana Vlad, on Brand.',
     );
-    expect(statementPageTitle(factsWith({}), english, 'Brand', 'Fiction')).toBe(
-      'The Weather Station by Lia Writes, Fiction, Brand',
-    );
-    expect(statementPageTitle(factsWith({}), english, 'Brand', null)).toBe(
-      'The Weather Station by Lia Writes, Brand',
-    );
+    expect(sentenceOf(translated, romanian)).toContain('de Lia Writes, traducere de Ana Vlad, pe');
   });
 
   it('closes a story page with the line about the site and the first chapter', () => {

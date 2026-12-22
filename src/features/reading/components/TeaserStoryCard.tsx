@@ -22,6 +22,7 @@ import { InfoPill } from '@/components/ui/InfoPill';
 
 import type { ReaderChapter } from '../api/chapter';
 import type { StoryPageData } from '../api/storyPage';
+import { useSharedLinkTranslation } from '../registerSharedLinkTranslations';
 import { languageAttributes } from '@/lib/text-direction';
 import { chapterPhrase } from '@/lib/chapter-kinds';
 
@@ -63,11 +64,11 @@ function TeaserCover({ story }: { story: TeaserStoryCardProps['story'] }) {
  * "Shared with you · chapter 2 of 12", "· chapter 2" before the last one is marked, or
  * "· the prologue" for a named kind (CHAPTER-KINDS).
  *
- * @param t - the reading namespace's translate function
+ * @param t - the sharedLink namespace's translate function
  * @param chapter - the chapter's kind and numbers
  * @returns the eyebrow's words
  */
-function sharedLine(t: TFunction<'reading'>, chapter: TeaserStoryCardProps['chapter']): string {
+function sharedLine(t: TFunction<'sharedLink'>, chapter: TeaserStoryCardProps['chapter']): string {
   // Step 1: a chapter out of a marked total says "of N".
   if (
     chapter.kind === 'chapter' &&
@@ -90,6 +91,7 @@ function sharedLine(t: TFunction<'reading'>, chapter: TeaserStoryCardProps['chap
  */
 export function TeaserStoryCard({ story, chapter }: TeaserStoryCardProps) {
   const { t } = useTranslation('reading');
+  const { t: tSharedLink } = useSharedLinkTranslation();
   return (
     <section
       aria-labelledby="teaser-story-title"
@@ -98,7 +100,7 @@ export function TeaserStoryCard({ story, chapter }: TeaserStoryCardProps) {
       {/* The pen name is beside the cover, so the cover shows the title only, as on the board. */}
       <TeaserCover story={story} />
       <div className="flex min-w-0 flex-col gap-3 lg:pr-16">
-        <Eyebrow>{sharedLine(t, chapter)}</Eyebrow>
+        <Eyebrow>{sharedLine(tSharedLink, chapter)}</Eyebrow>
         <h1
           id="teaser-story-title"
           {...languageAttributes(story.languageCode)}

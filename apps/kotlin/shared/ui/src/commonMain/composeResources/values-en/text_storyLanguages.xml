@@ -3,7 +3,7 @@
 <resources>
     <string name="storyLanguages__breadcrumb__languages">Languages</string>
     <!-- %1 = story -->
-    <string name="storyLanguages__page__documentTitle">Languages · %1$s</string>
+    <string name="storyLanguages__page__documentTitle">%1$s · Languages</string>
     <string name="storyLanguages__page__heading">Languages</string>
     <string name="storyLanguages__page__intro">The original and every translation of this story.</string>
     <string name="storyLanguages__page__signedOut">Log in to manage a story’s languages.</string>

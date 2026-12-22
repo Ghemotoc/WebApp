@@ -1,6 +1,6 @@
 {
   "title": "Inbox",
-  "documentTitle": "Inbox",
+  "documentTitle": "Inbox · {{productName}}",
   "signedOut": "Log in to see the Inbox.",
   "logIn": "Log in",
   "loadFailed": "Couldn’t load the Inbox. Try again.",

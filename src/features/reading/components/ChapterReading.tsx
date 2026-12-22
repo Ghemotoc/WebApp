@@ -34,7 +34,6 @@
  * and tells a screen reader so.
  */
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
@@ -67,6 +66,7 @@ import { toSharedChapter } from '../lib/toSharedChapter';
 import { ReaderUnitContext } from '../lib/readerUnit';
 
 import { ChapterBar } from './ChapterBar';
+import { ChapterDocumentTitle } from './ChapterDocumentTitle';
 import { chapterCharactersPanelId } from './ChapterCharactersControl';
 import { chapterContentsPanelId } from './ChapterContentsControl';
 import { readingSettingsPanelId } from './ReadingSettingsControl';
@@ -541,7 +541,6 @@ function RowText(props: {
  */
 export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange | null }) {
   const { chapter } = props;
-  const { t } = useTranslation('reading');
   const screen = useChapterScreen(chapter);
   const { hasText, look, isWide, hasSideColumn, tools, story } = screen;
   const panel = <ToolPanel chapter={chapter} story={story} screen={screen} />;
@@ -554,11 +553,7 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
     // Board B19: a Poetry story's parts are poems ("Poem 3 of 8"), once the story's facts are in.
     <ReaderUnitContext.Provider value={chapterUnitOf(story?.categorySlug ?? '')}>
       {/* A chapter not translated yet names the page itself (MissingTranslationNotice). */}
-      {chapter.missingTranslation === null && (
-        <title>
-          {t('reader.documentTitle', { chapter: chapter.title, story: chapter.story.title })}
-        </title>
-      )}
+      {chapter.missingTranslation === null && <ChapterDocumentTitle chapter={chapter} />}
       <ChapterBar
         chapter={chapter}
         minutesLeft={screen.barMinutes}
