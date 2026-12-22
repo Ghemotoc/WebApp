@@ -26,6 +26,9 @@ create temporary table today on commit drop as
 select (now() at time zone 'Europe/Bucharest')::date as day;
 grant select on today to anon, authenticated;
 
+-- The seed's test accounts don't count as members (GROWTH-STATS-1); here they stand in for real ones.
+update auth.users set raw_app_meta_data = raw_app_meta_data - 'seed_persona';
+
 -- adult_writer's (…01) first seed story: chapter 1 out 20 days ago, chapter 2 out 10 days ago.
 insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count,
   status, published_title, published_body, published_word_count, first_published_at)
@@ -59,10 +62,8 @@ select is(public.metric_on((select day from today), 'writers_published',
   (select country_code from public.profiles where id = '00000000-0000-4000-8000-000000000001')), 1::numeric,
   'and they are counted in their own market');
 select is(public.metric_on((select day from today), 'signed_up_readers'),
-  (select count(*)::numeric from public.profiles join auth.users on users.id = profiles.id
-   where users.email_confirmed_at is not null and profiles.deleted_at is null
-     and profiles.id not in (select user_id from public.staff_roles)),
-  'signed-up readers are the confirmed accounts without staff');
+  (select count(*)::numeric from public.counted_members()),
+  'signed-up readers are the members who count (GROWTH-STATS-1, test 570)');
 select is(public.metric_on((select day from today), 'return_rate'), 40.0,
   'the return rate is 40 reads of chapter 2 over 100 reads of chapter 1 before it (criterion 2)');
 select public.compute_daily_metrics((select day from today) - 1);

@@ -45,6 +45,9 @@ create function pg_temp.tier_numbers(wanted_tier text) returns jsonb language sq
 $$;
 grant execute on all functions in schema pg_temp to anon, authenticated;
 
+-- The seed's test accounts don't count as members (GROWTH-STATS-1); here they stand in for real ones.
+update auth.users set raw_app_meta_data = raw_app_meta_data - 'seed_persona';
+
 /* ---------- Criterion 1: the numbers ---------- */
 
 -- The numbers before this test changes anything.

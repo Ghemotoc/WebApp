@@ -13538,6 +13538,7 @@ export type Database = {
         };
         Returns: boolean;
       };
+      admin_growth_numbers: { Args: { range_days?: number }; Returns: Json };
       admin_home_comment_candidates: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -16437,6 +16438,20 @@ export type Database = {
         Returns: undefined;
       };
       count_words: { Args: { body: string }; Returns: number };
+      counted_member_works: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          published_on: string;
+          story_id: string;
+        }[];
+      };
+      counted_members: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          joined_on: string;
+          member_id: string;
+        }[];
+      };
       country_has_ranking: { Args: { country: string }; Returns: boolean };
       counts_for_metrics: { Args: { person_id: string }; Returns: boolean };
       cover_upload_allowed: { Args: { object_name: string }; Returns: boolean };
@@ -17177,6 +17192,16 @@ export type Database = {
         Args: { birthday_month: number; greeting_day: string; joined_at: string };
         Returns: string;
       };
+      growth_days: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          measure: string;
+          on_day: string;
+          total: number;
+        }[];
+      };
+      growth_members_by_country: { Args: Record<PropertyKey, never>; Returns: Json };
+      growth_points: { Args: { first_day: string; step: string }; Returns: Json };
       guardian_age_proof_request: { Args: { token: string }; Returns: Json };
       guardian_link_by_token: {
         Args: { raw_token: string };
