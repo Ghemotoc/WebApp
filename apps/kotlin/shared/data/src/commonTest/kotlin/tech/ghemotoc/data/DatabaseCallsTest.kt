@@ -9,7 +9,7 @@ class DatabaseCallsTest {
     @Test
     fun aWholeNumberIsSentWithoutADecimalPoint() = runTest {
         val calls = FakeDatabaseCalls("[]")
-        val args = BrowseStoriesRpc.Args(pageSize = 20.0)
+        val args = BrowseStoriesRpc.Args(listKind = "updated", pageSize = 20.0)
         calls.call(BrowseStoriesRpc.NAME, args, BrowseStoriesRpc.Args.serializer(), BrowseStoriesRpc.result)
 
         // Postgres refuses "20.0" for an integer argument.
