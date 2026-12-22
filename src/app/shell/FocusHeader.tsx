@@ -2,7 +2,9 @@
  * FocusHeader: header A, the narrow-screen header where a person types, edits or reads
  * (bundle G4 SHELL; handoff "App header and tab bar": "Header A (places you type or edit, such as
  * the editor, publish, chapter plan, character, add relationship, avatar, chat, thread, sign up,
- * log in and age check): back button plus title, no tab bar").
+ * log in and age check): back button plus title, no tab bar"). Sign up, log in and age check left
+ * it for the logo strip (PhoneHeader, logo only): their cards already carry the title (Robert,
+ * 22 Dec 2026).
  *
  * A round 44 px glass Back button and a glass pill with the place's short title ("Edit chapter").
  * The title is not a heading: the page keeps its own h1, so the outline has one top heading.

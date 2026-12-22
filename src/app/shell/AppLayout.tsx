@@ -45,7 +45,8 @@
  * the signed-in person still waits for their place.
  * Narrow screens (bundle G4 SHELL; handoff "App header and tab bar"): from 1024 px every page has
  * the website TopBar. Below that, a page where a person types, edits or reads gets header A
- * (FocusHeader: Back and a title, no tab bar) and every other page gets header B (PhoneHeader)
+ * (FocusHeader: Back and a title, no tab bar), a getting-in page (Log in, Join, password reset)
+ * gets PhoneHeader with the logo alone and no tab bar, and every other page gets header B (PhoneHeader)
  * with the floating TabBar; shellScreens.ts lists which is which. Only one header is drawn at a
  * time (useIsNarrowScreen), so the page never holds two "Main" navigations.
  * Scroll (BUGS, 12 Dec 2026): PageScrollRestoration, in PageGates, opens each new page at its
@@ -164,6 +165,8 @@ function useShellHeader(ownership: PageHeaderOwnership) {
       hasTabBar: false,
     };
   }
+  // Log in, Join and the like: the logo is the way home, and the card says where you are.
+  if (screen.kind === 'entry') return { header: <PhoneHeader isLogoOnly />, hasTabBar: false };
   return { header: <PhoneHeader />, hasTabBar: true };
 }
 

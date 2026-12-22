@@ -58,12 +58,6 @@
     "home": "{{productName}}, Acasă",
     "accountTools": "Conversații, notificări și cont",
     "focus": {
-      "signUp": "Înscrie-te",
-      "logIn": "Conectare",
-      "resetPassword": "Resetează parola",
-      "setUp": "Configurează contul",
-      "finishAccount": "Finalizează contul",
-      "ageCheck": "Verificarea vârstei",
       "newStory": "Poveste nouă",
       "editChapter": "Editează capitolul",
       "character": "Personaj",

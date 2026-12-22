@@ -57,12 +57,6 @@
     <!-- %1 = productName -->
     <string name="common__shell__home">%1$s, Home</string>
     <string name="common__shell__accountTools">Chats, notifications and account</string>
-    <string name="common__shell__focus__signUp">Join</string>
-    <string name="common__shell__focus__logIn">Log in</string>
-    <string name="common__shell__focus__resetPassword">Reset password</string>
-    <string name="common__shell__focus__setUp">Set up the account</string>
-    <string name="common__shell__focus__finishAccount">Finish the account</string>
-    <string name="common__shell__focus__ageCheck">Age check</string>
     <string name="common__shell__focus__newStory">New story</string>
     <string name="common__shell__focus__editChapter">Edit chapter</string>
     <string name="common__shell__focus__character">Character</string>

@@ -57,12 +57,6 @@
     <!-- %1 = productName -->
     <string name="common__shell__home">%1$s, Acasă</string>
     <string name="common__shell__accountTools">Conversații, notificări și cont</string>
-    <string name="common__shell__focus__signUp">Înscrie-te</string>
-    <string name="common__shell__focus__logIn">Conectare</string>
-    <string name="common__shell__focus__resetPassword">Resetează parola</string>
-    <string name="common__shell__focus__setUp">Configurează contul</string>
-    <string name="common__shell__focus__finishAccount">Finalizează contul</string>
-    <string name="common__shell__focus__ageCheck">Verificarea vârstei</string>
     <string name="common__shell__focus__newStory">Poveste nouă</string>
     <string name="common__shell__focus__editChapter">Editează capitolul</string>
     <string name="common__shell__focus__character">Personaj</string>

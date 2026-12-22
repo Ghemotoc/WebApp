@@ -45,8 +45,10 @@ describe('shellScreenFor', () => {
     });
   });
 
-  it('gives the getting-in pages header A', () => {
-    expect(shellScreenFor('/sign-in')).toMatchObject({ kind: 'focus', titleKey: 'logIn' });
-    expect(shellScreenFor('/join/ABC123')).toMatchObject({ kind: 'focus', titleKey: 'signUp' });
+  it('gives the getting-in pages the logo strip, so no title repeats the card heading', () => {
+    expect(shellScreenFor('/sign-in')).toEqual({ kind: 'entry' });
+    expect(shellScreenFor('/join/ABC123')).toEqual({ kind: 'entry' });
+    expect(shellScreenFor('/forgot-password')).toEqual({ kind: 'entry' });
+    expect(shellScreenFor('/age-check/return')).toEqual({ kind: 'entry' });
   });
 });

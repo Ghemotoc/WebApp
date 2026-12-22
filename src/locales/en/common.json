@@ -58,12 +58,6 @@
     "home": "{{productName}}, Home",
     "accountTools": "Chats, notifications and account",
     "focus": {
-      "signUp": "Join",
-      "logIn": "Log in",
-      "resetPassword": "Reset password",
-      "setUp": "Set up the account",
-      "finishAccount": "Finish the account",
-      "ageCheck": "Age check",
       "newStory": "New story",
       "editChapter": "Edit chapter",
       "character": "Character",
