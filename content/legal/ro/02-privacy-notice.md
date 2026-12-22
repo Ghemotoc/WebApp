@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.0, 22 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.1, 22 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -52,7 +52,7 @@ Ce ne dai tu:
 - Setările tale: limba interfeței și cum arată site-ul pentru tine (tema, luminos sau noapte, temele de sezon pornite sau oprite). Păstrăm și categoriile și etichetele care îți plac, plus județul sau regiunea, dacă alegi una.
 - Luna ta de naștere, dacă o adaugi: doar luna, niciodată ziua sau anul. Doar tu o vezi și o folosim doar ca să-ți urăm „La mulți ani” în luna ta. O poți șterge oricând din Setări.
 - Ce creezi: povești, capitole, ciorne, comentarii, postări pe forum, mesaje private, imagini și desene. Și clasificările și etichetele pe care le dai poveștilor tale.
-- Ce faci: aprecieri, urmăriri, biblioteca ta și unde ai ajuns într-o poveste, plus voturile negative private (doar echipa noastră le poate vedea). Citirile sunt numărate pe zi, ca totaluri, nu ca o listă cu cine ce a citit.
+- Ce faci: aprecieri, urmăriri, biblioteca ta și unde ai ajuns într-o poveste, plus voturile negative private (doar echipa noastră le poate vedea). Citirile sunt numărate pe zi, ca totaluri, nu ca o listă cu cine ce a citit. Există o singură excepție. Într-o clasă care folosește puncte, notăm ce capitole ale colegilor ai deschis, pentru că poți da puncte doar unui capitol pe care l-ai deschis. Profesorul și colegii nu văd această notă.
 - Când ne contactezi: mesajele către suport, raportările pe care le faci, contestațiile și cererile despre date.
 - Înainte să te înscrii, dacă ne ceri să-ți spunem când deschidem în țara ta: adresa de email, țara ta și limba paginii. Citim țara din conexiunea ta.
 - Insigna de Profesor, dacă o ceri: adresa de email a școlii sau dovada pe care o trimiți. Ștergem dovada după ce am verificat-o.
@@ -64,13 +64,13 @@ Ce primim de la alții:
 - Părintele sau tutorele tău, dacă ai sub vârsta de acord din țara ta: adresa lui de email și răspunsul lui. Păstrăm și data și versiunea acestei note pe care a văzut-o.
 - Google, Microsoft sau Discord, dacă te conectezi cu ele: adresa ta de email. Dacă permiți, primim și numele tău (de la Discord, numele de utilizator). Ele nu ne spun vârsta ta.
 - Țara ta: când te înscrii, o citim din conexiunea ta la internet și păstrăm doar codul țării. În Canada și Statele Unite citim și provincia sau statul. Îi păstrăm codul doar dacă locul acela are reguli de vârstă proprii.
-- Adresa ta IP (numărul care îți identifică conexiunea la internet): o păstrăm doar într-o formă amestecată, timp de 30 de zile, pentru siguranță. Dacă un cont interzis a folosit aceeași adresă amestecată în ultimele 30 de zile, un moderator se uită la contul nou. Nu blocăm pe nimeni din cauza asta, pentru că școlile și familiile folosesc aceeași conexiune.
+- Adresa ta IP (numărul care îți identifică conexiunea la internet): când îți creezi un cont sau încarci o imagine, păstrăm adresa într-o formă amestecată, timp de 30 de zile, pentru siguranță. Supabase, care se ocupă de conectare, păstrează și adresa completă a fiecărei conectări, până te deconectezi de pe acel dispozitiv. Noi nu folosim adresa completă și nu o arătăm nimănui. Dacă un cont interzis a folosit aceeași adresă amestecată în ultimele 30 de zile, un moderator se uită la contul nou. Nu blocăm pe nimeni din cauza asta, pentru că școlile și familiile folosesc aceeași conexiune.
 - Cum funcționează aplicația pentru tine: păstrăm o notă de fiecare dată când aplicația cere ceva serverelor noastre. Ea spune ce fel de cerere a fost, dacă a mers, codul erorii și cât a durat. Spune și pe ce pagină erai, versiunea aplicației și, dacă ești conectat, ID-ul contului tău. Nu spune niciodată ce ai trimis sau ce ai văzut. Doar proprietarul și administratorii se pot uita, iar noi notăm fiecare privire la cererile unei persoane. Ștergem notele după 30 de zile.
 - Alți oameni: raportări despre tine sau conținutul tău și, într-un spațiu de clasă, ce adaugă profesorul tău.
 - Autorități: ordinele și cererile pe care ni le trimit.
 - Echipa noastră: notițe scurte pe care membrii echipei le lasă unii altora pe contul tău. De exemplu, ce ai întrebat la asistență sau ce a verificat un moderator. Notițele conțin fapte și nu sunt niciodată publice. Poți cere să le vezi.
 
-ID-ul tău de utilizator. Fiecare cont primește un ID aleatoriu și permanent care leagă tot ce creezi pe ghemotoc. Nimeni altcineva nu îl vede vreodată. Îl găsești în propriile descărcări ale datelor tale.
+ID-ul tău de utilizator. Fiecare cont primește un ID aleatoriu și permanent care leagă tot ce creezi pe ghemotoc. Niciun alt membru nu îl vede vreodată. Echipa noastră îl poate vedea, ca să găsească contul potrivit. Îl găsești în propriile descărcări ale datelor tale.
 
 Ce nu colectăm niciodată:
 
@@ -131,7 +131,7 @@ Un om din echipa noastră îl verifică. Ne uităm doar la data nașterii și la
 
 Temei legal: obligația noastră legală de a-i proteja pe minori (art. 6 alin. (1) lit. (c) din GDPR; art. 28 din DSA) și contractul cu tine (art. 6 alin. (1) lit. (b) din GDPR).
 
-Membrii înscriși înainte de 12 decembrie 2026. Data viitoare când te conectezi, îți cerem data completă a nașterii. Îți cerem și să-ți confirmi adresa de email, dacă nu ai făcut-o. Apoi ștergem vechile câmpuri pentru an și lună.
+Membrii înscriși înainte de 12 decembrie 2026. Data viitoare când te conectezi, îți cerem data completă a nașterii. Îți cerem și să-ți confirmi adresa de email, dacă nu ai făcut-o. Păstrăm anul și luna alături de data completă, pentru că unele dintre regulile noastre de vârstă le citesc doar pe acestea.
 
 Acordul părintelui sau tutorelui sub vârsta de acord din țara ta. Cererea lui, înregistrarea lui și verificarea cererii unui părinte față de el. Temei legal: legea ne obligă să-l obținem și să putem arăta că l-am obținut.
 
@@ -145,9 +145,11 @@ Siguranța oamenilor. Citim raportări, moderăm, avertizăm, suspendăm, trimit
 
 Protejarea cuiva aflat în pericol. Dacă viața sau siguranța cuiva este în pericol, putem împărtăși ce este necesar cu poliția sau serviciile de urgență. Temei legal: obligația noastră legală de a raporta amenințările la adresa vieții sau siguranței și protejarea intereselor vitale ale cuiva.
 
+Conturi închise printr-o interdicție. Ascundem contul și tot ce conține de toată lumea, în afară de echipa noastră. Îl păstrăm ca dovadă cât timp interdicția este în vigoare, chiar dacă ne ceri să îl ștergem. Păstrăm și o formă amestecată a adresei de email, ca să nu poată fi folosită pentru o nouă înscriere. Dacă ridicăm interdicția, ștergem adresa amestecată și îți poți șterge contul. Temei legal: interesul nostru legitim de a nu lăsa persoanele interzise să revină și de a putea arăta de ce am închis contul.
+
 Ordine ale autorităților. Respectarea ordinelor de eliminare și a altor ordine și păstrarea conținutului eliminat cum cere legea. Temei legal: obligație legală.
 
-Securitate și oprirea spamului. Adrese IP amestecate, limite la conectare și limite pentru spam. Temei legal: interesul nostru legitim de a ține conturile și ghemotoc în siguranță.
+Securitate și oprirea spamului. Adrese IP amestecate, adresa IP a fiecărei conectări, limite la conectare și limite pentru spam. Temei legal: interesul nostru legitim de a ține conturile și ghemotoc în siguranță.
 
 Ca aplicația să funcționeze. Evidența cererilor aplicației (mai sus), ca să găsim și să reparăm defecte și să urmărim o problemă despre care ne spui. Temei legal: interesul nostru legitim de a avea o aplicație care funcționează.
 
@@ -197,9 +199,9 @@ Ca să păstrezi contul, conectează-te și folosește site-ul oricând până a
 
 Arhiva de povești. Când ștergem un cont nefolosit, îi păstrăm poveștile, capitolele și Story Atlas (fără imagini) într-o arhivă privată încă 5 ani. Facem asta ca autorul să le poată primi înapoi. Nimeni nu citește arhiva, nici echipa noastră. Nimic nu se arhivează când îți ștergi singur contul.
 
-Împreună cu poveștile păstrăm ce ne ajută să recunoaștem autorul: data nașterii, pseudonimul și numele de utilizator. Păstrăm și o formă amestecată a adresei de email (un hash), niciodată adresa însăși.
+Împreună cu poveștile păstrăm ce ne ajută să recunoaștem autorul: anul nașterii, pseudonimul și numele de utilizator. Păstrăm și o formă amestecată a adresei de email (un hash), niciodată adresa însăși.
 
-Ca să primești poveștile înapoi, deschide un cont nou cu aceeași adresă de email și confirm-o. Apoi spune data nașterii, plus pseudonimul, numele de utilizator sau titlul unei povești. Trei încercări greșite blochează formularul o zi.
+Ca să primești poveștile înapoi, deschide un cont nou cu aceeași adresă de email și confirm-o. Apoi spune anul nașterii, plus pseudonimul, numele de utilizator sau titlul unei povești. Trei încercări greșite blochează formularul o zi.
 
 Ștergem arhiva după 5 ani. O ștergem mai devreme dacă poveștile sunt aduse înapoi, dacă ne ceri asta sau dacă ghemotoc se închide. Temei legal pentru arhivă: interesul nostru legitim, și al autorului, de a nu-i pierde munca (art. 6 alin. (1) lit. (f) din GDPR). Te poți opune oricând.
 
@@ -260,7 +262,7 @@ Motoare de căutare și instrumente de IA. Motoarele de căutare și instrumente
 
 Aceste companii păstrează și folosesc ce citesc după propriile reguli. Textul capitolelor tale, profilurile membrilor sub 18 ani, mesajele și listele tale de lectură le rămân închise. Nu dăm nimănui textele tale pentru a antrena IA. Temei legal: interesul nostru legitim de a-i ajuta pe cititori să găsească povești și scriitori (art. 6 alin. (1) lit. (f) din GDPR).
 
-Echipa noastră. Îți văd datele doar cei din echipă care au nevoie de ele pentru munca lor, iar noi notăm fiecare consultare. Citesc mesajele private doar când mesajele fac parte dintr-o raportare sau când legea o cere. Când un om îți verifică vârsta, acea persoană din echipă îți vede data nașterii și dovada vârstei pe care o trimiți. Nimeni altcineva din echipă nu o vede.
+Echipa noastră. Îți văd datele doar cei din echipă care au nevoie de ele pentru munca lor. Notăm când deschid ceva sensibil, cum ar fi adresa ta completă de email, un mesaj raportat, o imagine reținută sau dovada vârstei. Citesc mesajele private doar când mesajele fac parte dintr-o raportare sau când legea o cere. Când un om îți verifică vârsta, acea persoană din echipă îți vede data nașterii și dovada vârstei pe care o trimiți. Nimeni altcineva din echipă nu o vede.
 
 Companiile care lucrează pentru noi. Aceste companii folosesc datele doar după instrucțiunile noastre, cu un contract care le protejează (un acord de prelucrare a datelor):
 
@@ -269,6 +271,7 @@ Companiile care lucrează pentru noi. Aceste companii folosesc datele doar după
 - Supabase (baza noastră de date, conectarea și stocarea fișierelor), în UE (Irlanda).
 - Cloudflare (găzduirea site-ului, prin Cloudflare Pages), o companie americană acoperită de Cadrul UE-SUA privind protecția datelor (Data Privacy Framework).
 - Brevo (trimiterea emailurilor noastre), în UE.
+- Google Workspace (căsuța noastră de email). Google primește emailurile pe care ni le trimiți. Este acoperit de Cadrul UE–SUA privind protecția datelor.
 
 - Cloudflare Workers AI (căutarea inteligentă). Când cauți, Cloudflare transformă cuvintele căutate în numere. Face la fel cu titlurile, descrierile și etichetele publice ale poveștilor. Așa găsim povești care înseamnă același lucru, chiar și când cuvintele diferă sau sunt scrise greșit. Cloudflare face asta doar pentru noi, nu păstrează nimic și nu se antrenează niciodată pe ele. Nu trimitem niciodată textul capitolelor, mesaje private sau ceva despre tine. Cloudflare este acoperită de Cadrul UE–SUA privind protecția datelor.
 
@@ -312,6 +315,8 @@ Păstrăm datele doar cât timp avem nevoie de ele. Apoi sistemele noastre le ș
 Contul tău
 
 - Datele contului și ale profilului: cât timp ai un cont. Când îți ștergi contul, îl oprim imediat și îl ștergem definitiv după 14 zile, dacă nu te răzgândești.
+- Un cont închis printr-o interdicție și adresa de email amestecată: cât timp interdicția este în vigoare.
+- Dovada că ai acceptat Termenii și această notă, cu versiunea și data: o păstrăm după ștergerea contului, ca dovadă. O ștergem când nimeni nu mai poate face o cerere în justiție despre ea.
 - ID-ul tău de utilizator nu este dat niciodată altcuiva, nici după ce contul tău este șters.
 - Înscrieri care nu se termină: dacă nu îți confirmi emailul, îți amintim după 7 zile. După 30 de zile ștergem contul și tot ce conține.
 - Dacă nicio verificare a vârstei nu trece în 14 zile, ștergem contul și tot ce conține. Facem la fel dacă un părinte ori tutore nu este de acord în 14 zile. Dacă un părinte sau tutore spune nu, îl ștergem imediat.
@@ -331,6 +336,7 @@ Ce creezi
 
 - Povești, capitole, comentarii și imagini: până le ștergi sau până îți este șters contul. Elementele șterse dispar din sistemele noastre în 30 de zile.
 - Postări pe forum: rămân după ștergerea contului tău, sub „Utilizator șters”, până le scoate un moderator sau spațiul.
+- Punctele dintr-o clasă și nota cu ce capitole ai deschis acolo: șterse la 30 de zile după arhivarea clasei sau când pleci din clasă.
 - Mesaje private: șterse după ce ambele persoane au șters conversația.
 - Copii în copiile de siguranță: suprascrise în 30 de zile.
 
@@ -338,7 +344,7 @@ Siguranță
 
 - Raportările, inclusiv numele și emailul persoanei care a raportat: 3 ani după închiderea raportării, apoi șterse.
 - Deciziile de moderare, motivările și contestațiile: 3 ani după închiderea cazului, apoi se șterg.
-- Mesajele private raportate: 3 ani după închiderea cazului, apoi se șterg.
+- Mesajele private raportate, cu cel mult 20 de mesaje dinaintea fiecăruia: 1 an după ce luăm decizia, apoi se șterg.
 - Conținutul eliminat după un ordin de eliminare a conținutului terorist: păstrat 6 luni, cum cere legea, dacă o autoritate nu cere mai mult.
 - Conținutul dintr-un proces în desfășurare: păstrat până se termină procesul.
 - Dovezile păstrate pentru poliție într-un caz de siguranță a unui copil: cât timp au nevoie de ele poliția sau o instanță pentru caz. Apoi le ștergem.
@@ -348,7 +354,8 @@ Siguranță
 Securitate
 
 - Evidența cererilor aplicației: 30 de zile.
-- Adresele IP: amestecate, apoi șterse după 30 de zile. Există o singură excepție. Dacă de la o adresă a fost încărcată o imagine sexuală suspectă cu un copil, păstrăm acea adresă amestecată împreună cu dovezile (mai sus).
+- Adresa IP completă pe care Supabase o păstrează pentru o conectare: până te deconectezi de pe acel dispozitiv.
+- Adresele IP amestecate: șterse după 30 de zile. Există o singură excepție. Dacă de la o adresă a fost încărcată o imagine sexuală suspectă cu un copil, păstrăm acea adresă amestecată împreună cu dovezile (mai sus).
 - Lista dispozitivelor pe care ești conectat: un dispozitiv rămâne pe ea până te deconectezi de pe el sau de peste tot. Lista dispare când îți ștergi contul.
 
 Cereri și suport
@@ -414,7 +421,7 @@ Plângeri. Dacă crezi că am greșit ceva, spune-ne mai întâi nouă, dacă po
 
 Nu folosim cookie-uri de urmărire și nu lăsăm pe nimeni altcineva să te urmărească prin ghemotoc.
 
-Ce păstrăm pe dispozitivul tău. Doar ce îi trebuie ghemotoc ca să funcționeze, pentru că ai cerut să-l folosești. Nimic din acestea nu este un cookie și nimic nu pleacă de pe dispozitivul tău decât dacă ni-l trimiți tu:
+Ce păstrăm pe dispozitivul tău. Doar ce îi trebuie ghemotoc ca să funcționeze, pentru că ai cerut să-l folosești. Nimic din acestea nu este un cookie. Conectarea ta și răspunsurile pe care le dai înainte să deschizi unele povești ajung la serverele noastre cu fiecare cerere, ca să știm ce să îți arătăm. Restul rămâne pe dispozitivul tău până ni-l trimiți sau până îl salvăm în contul tău:
 
 - auth-session: te ține conectat. Până te deconectezi.
 - interface-language: limba pe care ai ales-o. Până o schimbi.
@@ -424,7 +431,7 @@ Ce păstrăm pe dispozitivul tău. Doar ce îi trebuie ghemotoc ca să funcțion
 - story-reading-language: ediția în altă limbă pe care ai ales-o pentru o poveste. Până golești memoria browserului.
 - remembered-… (câte unul pentru fiecare fel de loc): unde ai rămas într-o poveste sau în Story Atlas, ca să se deschidă tot acolo. Păstrăm cel mult 200 de locuri de fiecare fel. Până golești memoria browserului.
 - recent-searches: ultimele tale căutări, arătate doar ție. Până le ștergi.
-- story-list-sort: cum ai ordonat o listă de povești. Până o schimbi.
+- story-list-sort: cum ai ordonat o listă de povești. Se șterge când închizi fila.
 - path-after-sign-up: pagina la care te aducem înapoi după ce te înscrii. Se șterge după ce te-ai întors.
 - visitor-said-adult: faptul că ai spus că ai 18 ani sau peste înainte să deschizi o poveste 18+ fără să fii conectat. Până golești memoria browserului.
 - forum-thread-draft:… și writing-drafts: o discuție de pe forum sau un capitol pe care nu ai terminat să le trimiți. Nu se pierde nimic dacă pică legătura. Se șterg după ce ajung la noi.
@@ -432,6 +439,17 @@ Ce păstrăm pe dispozitivul tău. Doar ce îi trebuie ghemotoc ca să funcțion
 - website-content:…: ultima copie a unei pagini a site-ului pe care ai deschis-o, arătată dacă pagina nu se poate încărca. Până o înlocuiește o copie mai nouă.
 - reader-counted-chapters, forum-counted-threads și tmc-atlas-visit-counted: faptul că vizita asta a numărat deja un capitol, o discuție sau o vizită în Story Atlas. Așa nu numărăm nimic de două ori. Se șterg când închizi fila.
 - closed-notices: anunțurile pe care le-ai închis în partea de sus a paginii. Se șterge când închizi fila.
+- offer-banner-hidden: oferta pe care ai închis-o în partea de sus a paginii. Până golești memoria browserului.
+- joinPrompt.visit și joinPrompt.notNow: dacă te-am întrebat deja dacă vrei să te înscrii și faptul că ai spus „Nu acum”. Așa nu te întrebăm prea des. Primul se șterge când închizi fila. Al doilea rămâne până golești memoria browserului.
+- kept-sketch: ce ai scris în editorul mic de pe pagina principală, ca să devină o ciornă în contul tău nou. Se șterge când te înscrii. Nu îl folosim după 30 de zile.
+- reading-place-before-sign-in: unde erai într-o poveste înainte să te conectezi, ca să ajungă în biblioteca ta. Se șterge după ce te conectezi. Nu îl folosim după o zi.
+- social-sign-up-answers: răspunsurile tale de la înscriere, inclusiv data nașterii, cât timp ești la Google, Microsoft sau Discord. Se șterg când te întorci sau când închizi fila.
+- visitor-said-mature și visitor-said-historical: faptul că ai fost de acord să deschizi o poveste cu conținut matur sau un document istoric fără să fii conectat. Se șterg când închizi fila.
+- finish-account-shown-…: faptul că ți-am arătat pagina de finalizare a contului în această vizită. Se șterge când închizi fila.
+- recipe-ticks:… și cook-view:…: ingredientele pe care le-ai bifat într-o rețetă și pasul la care ai ajuns. Bifele rămân până le scoți. Uităm pasul după 12 ore.
+- canva-trip: pentru ce poveste faci o copertă, cât timp ești la Canva. Se șterge când închizi fila.
+- staleBuildReloadAt: când s-a reîncărcat ultima dată pagina ca să ia o versiune mai nouă a ghemotoc. Se șterge când închizi fila.
+- staff-…: cum și-a aranjat echipa noastră propriile pagini. Doar echipa le are.
 
 Ce nu păstrăm. Fără cookie-uri de publicitate, fără cookie-uri de statistică și nimic care să te urmărească pe alte site-uri. Numărăm vizitatorii fără cookie-uri.
 
