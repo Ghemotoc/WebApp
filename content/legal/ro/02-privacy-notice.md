@@ -56,7 +56,7 @@ Ce ne dai tu:
 - Când ne contactezi: mesajele către suport, raportările pe care le faci, contestațiile și cererile despre date.
 - Înainte să te înscrii, dacă ne ceri să-ți spunem când deschidem în țara ta: adresa de email, țara ta și limba paginii. Citim țara din conexiunea ta.
 - Insigna de Profesor, dacă o ceri: adresa de email a școlii sau dovada pe care o trimiți. Ștergem dovada după ce am verificat-o.
-- Dovada vârstei, doar dacă ți-o cerem: un document precum pașaportul, cartea de identitate sau certificatul de naștere. Un om din echipa noastră îl folosește ca să-ți verifice vârsta și pentru nimic altceva. Îl ștergem imediat ce decidem, în cel mult 30 de zile.
+- Dovada vârstei, doar dacă ți-o cerem: un document precum pașaportul, cartea de identitate sau certificatul de naștere. Un om din echipa noastră îl folosește ca să-ți verifice vârsta și pentru nimic altceva. Îl ștergem imediat ce decidem, în cel mult 30 de zile. Dacă nu ai niciun document, te poate ajuta un părinte sau tutore. Atunci avem adresa lui de email, actul lui de identitate și certificatul tău de naștere.
 
 Ce primim de la alții:
 
@@ -81,7 +81,7 @@ Ce nu colectăm niciodată:
 
 Certificatele arată pseudonimul sau numele tău de utilizator. Un profesor poate tipări certificate pentru clasă cu numele reale. Profesorul scrie acele nume în momentul tipăririi, iar noi nu le păstrăm.
 
-Singurul document pe care îl păstrăm vreodată este dovada vârstei pe care ne-o trimiți pentru o verificare făcută de un om. O ștergem imediat ce decidem (vezi „Dovada vârstei” mai jos).
+Singurele acte de identitate pe care le păstrăm vreodată sunt dovezile vârstei, trimise pentru o verificare făcută de un om. Le ștergem imediat ce decidem (vezi „Dovada vârstei” mai jos).
 
 Ce trebuie să ne dai. Ca să creăm un cont avem nevoie de adresa ta de email, o parolă sau un link de conectare și data nașterii. Dacă ai sub vârsta de acord din țara ta, avem nevoie și de acordul părintelui sau tutorelui tău. Fără acestea nu îți putem deschide un cont. Restul depinde de tine.
 
@@ -126,6 +126,8 @@ Temei legal: obligația noastră legală în acele țări. Pentru estimarea din 
 Dovada vârstei. Uneori trebuie să-ți verificăm vârsta de mână. De exemplu, o verificare a vârstei poate să nu se potrivească cu data nașterii pe care ai dat-o. Sau putem avea motive serioase să credem că o dată a nașterii e falsă. Atunci deschidem un tichet de asistență și îți cerem o dovadă a vârstei. Până decidem, poți doar să citești.
 
 Poți trimite pașaportul, cartea de identitate sau certificatul de naștere. Merge orice document oficial care arată data nașterii, pentru că nu toată lumea de vârsta ta are carte de identitate. Trimite documentul întreg, fără părți acoperite sau tăiate, ca să putem vedea că e autentic.
+
+Dacă nu ai niciun document, te poate ajuta un părinte sau tutore. Ne dai adresa lui de email și îi trimitem un link privat. El trimite actul lui de identitate și certificatul tău de naștere. Le folosim doar ca să-ți confirmăm vârsta și că e părintele sau tutorele tău. Regulile de ștergere de mai jos se aplică și fișierelor lui.
 
 Un om din echipa noastră îl verifică. Ne uităm doar la data nașterii și la autenticitatea documentului. Nu copiem nimic altceva din el și îl folosim doar ca să-ți confirmăm vârsta. Ștergem fișierul imediat ce decidem, în cel mult 30 de zile. Păstrăm doar rezultatul, data și cine a decis.
 
@@ -372,7 +374,7 @@ Cereri și suport
 Extra, dacă vrei
 
 - Dovada pentru insigna de Profesor: ștearsă imediat ce am verificat-o. Păstrăm doar cum ai cerut, decizia noastră, data și cine a decis.
-- Dovada vârstei: ștearsă imediat ce am decis, în cel mult 30 de zile. Păstrăm doar rezultatul, data și cine a decis.
+- Dovada vârstei: ștearsă imediat ce am decis, în cel mult 30 de zile. Păstrăm doar rezultatul, data și cine a decis. Dacă te-a ajutat un părinte sau tutore, îi ștergem adresa de email și linkul în cel mult 30 de zile după ce linkul e folosit sau expiră.
 - Certificatele: șterse când îți este șters contul. Codul certificatului arată atunci „nu mai este disponibil”.
 - Amintirea pentru semestrul viitor: adresa de email a școlii este ștearsă după ce trimitem emailul. Dacă nu confirmi adresa, o ștergem după 30 de zile.
 - Citatele de pe paginile noastre: scoase în cel mult un minut după ce îți retragi acordul. Păstrăm răspunsul tău, da sau nu, cât timp există contul.

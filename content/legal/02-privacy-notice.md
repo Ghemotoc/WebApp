@@ -58,7 +58,7 @@ What you give us:
 - When you contact us: support messages, reports you make, appeals and data requests.
 - Before you join, if you ask us to tell you when we open in your country: your email address, your country and the page’s language. We read the country from your connection.
 - Teacher badge, if you ask for one: your school email address or the proof you send. We delete the proof once we’ve checked it.
-- Proof of age, only if we ask you for it: a document such as a passport, ID card or birth certificate. A person on our team uses it to check your age and for nothing else. We delete it as soon as we decide, within 30 days at the latest.
+- Proof of age, only if we ask you for it: a document such as a passport, ID card or birth certificate. A person on our team uses it to check your age and for nothing else. We delete it as soon as we decide, within 30 days at the latest. If you have no document, a parent or guardian can help. We then have their email address, their ID and your birth certificate.
 
 What we get from others:
 
@@ -83,7 +83,7 @@ What we never collect:
 
 Certificates show your pen name or username. A teacher can print class certificates with real names. The teacher types those names in when printing, and we don’t keep them.
 
-The one document we ever hold is proof of age that you send us for a check by a person. We delete it as soon as we decide (see “Proof of age” below).
+The only identity documents we ever hold are proof of age, sent to us for a check by a person. We delete them as soon as we decide (see “Proof of age” below).
 
 What you must give us. To create an account we need your email address, a password or sign-in link and your date of birth. If you’re under your country’s age for consent, we also need your parent’s or guardian’s agreement. Without these we can’t open an account for you. Everything else is up to you.
 
@@ -128,6 +128,8 @@ Legal basis: our legal duty in those countries. For the selfie estimate, it is y
 Proof of age. Sometimes we need to check your age by hand. For example, an age check may not match the date of birth you gave. Or we may have good reason to think a date of birth is false. We then open a support ticket and ask you for proof of age. Until we decide, you can only read.
 
 You can send a passport, ID card or birth certificate. Any official document that shows your date of birth will do, because not everyone your age has an ID card. Send the whole document, with no parts covered or cut off, so we can tell it is real.
+
+If you have no document, a parent or guardian can help. You give us their email address and we send them a private link. They send their own ID and your birth certificate. We use both only to confirm your age and that they are your parent or guardian. The deletion rules below apply to their files too.
 
 A person on our team checks it. We look only at your date of birth and whether the document is genuine. We copy nothing else from it, and we use it only to confirm your age. We delete the file as soon as we decide, within 30 days at the latest. We keep only the result, the date and who decided.
 
@@ -374,7 +376,7 @@ Before you join
 Optional extras
 
 - Teacher badge proof: deleted as soon as we’ve checked it. We keep only how you asked, our decision, the date and who decided.
-- Proof of age: deleted as soon as we’ve decided, within 30 days at the latest. We keep only the result, the date and who decided.
+- Proof of age: deleted as soon as we’ve decided, within 30 days at the latest. We keep only the result, the date and who decided. If a parent or guardian helped, we delete their email address and the link within 30 days after the link is used or runs out.
 - Certificates: deleted when your account is deleted. The certificate’s code then shows “no longer available”.
 - Remind me next term: the school email address is deleted once the reminder is sent. If you don’t confirm the address, we delete it after 30 days.
 - Quotes on our pages: removed within a minute of withdrawing. We keep your yes or no while your account exists.
@@ -465,7 +467,7 @@ Every new script or stored item is checked before it goes live, so this list sta
 
 ## Drafting notes for the lawyer
 
-- Version 1.1 (22 December 2026, DRAFT, not approved): lines corrected to match what the site does, found by the PRIVACY thread and checked in the code (GDPR art. 5(1)(a), 13(1)(e), 13(2)(a)). No new use of data. Named now: the full IP address in Supabase's sessions, the kept year and month of birth, the class note of opened chapters, staff access to the user ID, which staff looks are logged, accounts closed by a ban, the kept proof of acceptance, Google Workspace as processor for email, and the missing items on the device. Reported messages: 1 year after the decision instead of 3 years (the code keeps 180 days, shorter than the six months to appeal). Lawyer questions: refusing deletion while a ban stands (GDPR art. 17(3)(e)), how long proof of acceptance is kept, and whether joinPrompt.visit is strictly necessary (ePrivacy art. 5(3)).
+- Version 1.1 (22 December 2026, DRAFT, not approved): lines corrected to match what the site does, found by the PRIVACY thread and checked in the code (GDPR art. 5(1)(a), 13(1)(e), 13(2)(a)). No new use of data. Named now: the full IP address in Supabase's sessions, a parent's or guardian's ID and email address for proof of age, the kept year and month of birth, the class note of opened chapters, staff access to the user ID, which staff looks are logged, accounts closed by a ban, the kept proof of acceptance, Google Workspace as processor for email, and the missing items on the device. Reported messages: 1 year after the decision instead of 3 years (the code keeps 180 days, shorter than the six months to appeal). Lawyer questions: refusing deletion while a ban stands (GDPR art. 17(3)(e)), how long proof of acceptance is kept, and whether joinPrompt.visit is strictly necessary (ePrivacy art. 5(3)).
 - Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). Facts corrected: earlier versions are available on request, they are not on the page; the “under 13” line now follows the country’s joining age.
 - Version 1.0 (10 December 2026): full date of birth instead of year of birth (Robert, 9 Dec 2026), with the reason given for minimisation (GDPR art. 5(1)(c)); Didit only in the UK, Australia and Brazil, its lines hidden until it is live and those countries stay closed until then (Robert, 10 Dec 2026); parent or guardian consent and the under-18 protections shown, because under-18s join from this release (Robert, 10 Dec 2026), with the consent age taken from the member's country (GDPR art. 8) instead of a fixed 16; existing members asked at their next sign-in; Cloudflare Workers AI named as processor for smart search, which stays off until this version is live. Proof of age (Robert, 11 Dec 2026): when an age check doesn't match the date of birth, the member sends proof of age through a support ticket; staff check it and the file is deleted at the decision, 30 days at most (GDPR art. 5(1)(c) and (e)); the old "never any ID document" promise is replaced. Certificates (Robert, 11 Dec 2026): pupils get certificates with their pen name or username only; a teacher may export class certificates with real names. Read here (DESIGN's reading, not Robert's words) as names typed by the teacher at export and never stored, which removes the 17 Oct 2026 exception that stored a pupil's real name for 30 days; if the names are ever stored or generated on our servers, this notice must say so (lawyer question). The whole, unredacted document is asked for (Robert, 11 Dec 2026) so staff can spot a fake; minimisation rests on looking only at the date of birth and authenticity, copying nothing else and deleting the file at the decision (lawyer question on national ID numbers). Update the record of processing, the retention schedule and the DPIA in the same release. Lawyer questions: docs/for-the-lawyer.md, "Terms and Community guidelines 1.0".
 - Version 1.4 (15 December 2026): section 4 says search engines and AI tools can read story front pages and the profiles of members 18 and over (Robert, 15 Dec 2026, 06:50 UTC: "adult profiles should be open"), on legitimate interest (GDPR art. 6(1)(f)); under-18 profiles, chapters, messages and reading lists stay closed. Lawyer question: whether opening adult profiles to AI tools needs a balancing test on file and an objection route (art. 21) beyond the profile's own visibility setting.
