@@ -17,7 +17,9 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { LabelRows } from '@/components/ui/LabelRows';
 import { Notice } from '@/components/ui/Notice';
+import { useAgeRules } from '@/features/auth/hooks/useAgeRules';
 import { countryName } from '@/features/safety/lib/countries';
+import { unknownRegion } from '@/lib/age-rules';
 
 import {
   memberDetailNames,
@@ -25,6 +27,7 @@ import {
   type MemberDetails as Details,
 } from '../../api/memberDetails';
 import { useMemberDetails } from '../../hooks/useMemberDetails';
+import { placeFromValue, placeToValue, regionalRulesOf } from '../../lib/memberPlace';
 
 import { MemberDetailForm } from './MemberDetailForm';
 
@@ -39,9 +42,34 @@ function rawValue(details: Details, detail: MemberDetailName): string {
   if (detail === 'handle') return details.handle ?? '';
   if (detail === 'pen_name') return details.penName ?? '';
   if (detail === 'bio') return details.bio;
-  if (detail === 'country') return details.countryCode ?? '';
+  if (detail === 'country') {
+    return placeToValue({
+      countryCode: details.countryCode ?? '',
+      regionCode: details.legalRegionCode,
+    });
+  }
   if (detail === 'locale') return details.locale;
   return '';
+}
+
+/**
+ * The country in words, with the province or state after it when the account keeps one
+ * ("Canada: Quebec", "Canada: province or state not known"; REGION-1).
+ *
+ * @returns the function that names a place
+ */
+function useShownPlace() {
+  const { t, i18n } = useTranslation('staff');
+  const rules = useAgeRules().data ?? [];
+  return (value: string): string => {
+    const { countryCode, regionCode } = placeFromValue(value);
+    const country = countryName(countryCode, i18n.language);
+    if (regionCode === '') return country;
+    if (regionCode === unknownRegion) return `${country}: ${t('users.details.regionNotKnown')}`;
+    // Until the rules load, the code stands in for the region's name.
+    const rule = regionalRulesOf(rules, countryCode).find((one) => one.regionCode === regionCode);
+    return `${country}: ${rule?.regionName ?? regionCode}`;
+  };
 }
 
 /**
@@ -50,7 +78,8 @@ function rawValue(details: Details, detail: MemberDetailName): string {
  * @returns the words
  */
 function useShownValue() {
-  const { t, i18n } = useTranslation('staff');
+  const { t } = useTranslation('staff');
+  const shownPlace = useShownPlace();
   return (details: Details, detail: MemberDetailName): string => {
     if (detail === 'birth_date') return t('users.details.birthDateHidden');
     if (detail === 'avatar') {
@@ -60,7 +89,7 @@ function useShownValue() {
     }
     const value = rawValue(details, detail);
     if (value === '') return t('users.details.none');
-    if (detail === 'country') return countryName(value, i18n.language);
+    if (detail === 'country') return shownPlace(value);
     return value;
   };
 }

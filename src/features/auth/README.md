@@ -29,7 +29,7 @@ Logging in (S1-E2-05):
 
 Country from the connection (S1-E2-10):
 
-- `hooks/useSignUpMarket.ts` with `api/signupContext.ts`: the country and its signed token from `/api/signup-context` (`functions/api/signup-context.ts`, `server/signup-context.ts`). Every country may sign up (Robert, 30 Nov 2026; MARKETS-3), so there is no "not open" page.
+- `hooks/useSignUpMarket.ts` with `api/signupContext.ts`: the country and its signed token from `/api/signup-context` (`functions/api/signup-context.ts`, `server/signup-context.ts`). Every country may sign up (Robert, 30 Nov 2026; MARKETS-3), so there is no "not open" page. For Canada and the US the answer also carries the province or state with a signed token of its own, because some have age rules of their own (REGION-1).
 - `components/AgeRefusal.tsx` also refuses someone under their country's minimum age (16 in Australia, Q19); `src/lib/age-rules.ts` has `ageRuleOutcome()`, which takes the exact age.
 - `components/SignUpCardFlow.tsx`: the changing part of the sign-up card (invite gate or form).
 

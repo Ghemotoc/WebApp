@@ -24,8 +24,10 @@ function contextWith(isWaitlistOn: boolean, inviteCode: string | null): SignUpCo
     privacyVersionId: 'privacy',
     locale: 'en',
     signupToken: null,
+    signupRegionToken: null,
     signupIpToken: null,
     country: null,
+    region: null,
     ageRules: [],
     isWaitlistOn,
     ageCheckCountries: [],
@@ -45,6 +47,11 @@ describe('signUpData', () => {
     expect(data).not.toHaveProperty('country');
     expect(data).not.toHaveProperty('legal_region');
     expect(data).toHaveProperty('signup_context', null);
+  });
+
+  it('sends the signed province or state, so its own ages apply (REGION-1)', () => {
+    const context = { ...contextWith(false, 'GOOD'), signupRegionToken: 'r1.CA.QC.1.abc' };
+    expect(signUpData(answers, context)).toHaveProperty('signup_region', 'r1.CA.QC.1.abc');
   });
 
   it('sends nothing about the waiting list while it is off', () => {
