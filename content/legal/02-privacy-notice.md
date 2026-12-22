@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.1, 22 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.2, 22 December 2026. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -123,7 +123,7 @@ Legal basis: the contract with you (GDPR art. 6(1)(b)) and our legal duties to p
 
 Checking your age. The law requires a real age check in the UK, Australia and Brazil. If you join from one of these countries, Didit checks your age. We keep the result, how it was done and when. In other countries we ask Didit to check only if we have good reason to think a date of birth is false (Terms, section 2).
 
-Legal basis: our legal duty in those countries. For the selfie estimate, it is your explicit consent on Didit’s screen (GDPR art. 9(2)(a)).
+Legal basis: our legal duty in those countries. For the selfie estimate, it is your explicit consent, which we ask for before the selfie (GDPR art. 9(2)(a)). You can say no. You can then send us proof of age instead, and a person on our team checks it.
 
 Proof of age. Sometimes we need to check your age by hand. For example, an age check may not match the date of birth you gave. Or we may have good reason to think a date of birth is false. We then open a support ticket and ask you for proof of age. Until we decide, you can only read.
 
