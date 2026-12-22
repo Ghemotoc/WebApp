@@ -15,8 +15,11 @@ class UnavailableBackendTest {
 
     @Test
     fun itsSessionStaysSignedOut() = runTest {
-        val session = GhemotocBackend.unavailable().session
-        assertEquals(SignInState.SignedOut, session.signInState.first())
-        assertEquals(DataResult.Failure(DataProblem.ServerError), session.signInWithEmail("a@example.com", "x"))
+        val backend = GhemotocBackend.unavailable()
+        assertEquals(SignInState.SignedOut, backend.session.signInState.first())
+        assertEquals(
+            SignInResult.Failed(DataProblem.ServerError),
+            backend.signIn.withPassword("lia@example.com", "a password"),
+        )
     }
 }

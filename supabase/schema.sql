@@ -41996,6 +41996,40 @@ COMMENT ON FUNCTION "public"."my_age_check"() IS 'The caller''s age check: resul
 
 
 
+CREATE OR REPLACE FUNCTION "public"."my_app_access"() RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  me uuid := (select auth.uid());
+  my_email text;
+begin
+  -- Step 1: signed in.
+  if me is null then
+    raise exception 'Sign in first.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: staff, by the account or by the address. The address counts on its own, because a
+  -- staff address that has never signed in on the website has no profile to say so.
+  select users.email into my_email from auth.users where users.id = me;
+  if public.is_staff_domain_account(me) or public.is_staff_email(my_email) then
+    return 'website_only';
+  end if;
+  -- Step 3: a member has a profile; anyone else still has to join.
+  if exists (select 1 from public.profiles where profiles.id = me) then
+    return 'member';
+  end if;
+  return 'not_joined';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_app_access"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_app_access"() IS 'Whether the caller may use the apps: member, not_joined or website_only (staff; APPS-2f).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."my_archive_email_hash"() RETURNS "text"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -43570,6 +43604,30 @@ ALTER FUNCTION "public"."my_reading_habit"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."my_reading_habit"() IS 'The caller''s private reading streak with the last seven days, or null when it is off (IDEAS-1b; READSET-2).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."my_reading_languages"() RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  me uuid := (select auth.uid());
+begin
+  -- Step 1: signed in.
+  if me is null then
+    raise exception 'Sign in to read your languages.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: the caller's own pick, nobody else's.
+  return (select profiles.reading_languages from public.profiles where profiles.id = me);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_reading_languages"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_reading_languages"() IS 'The story languages the caller picked, or null for the default (APPS-2f; MARKETS-2c).';
 
 
 
@@ -94132,6 +94190,11 @@ GRANT ALL ON FUNCTION "public"."my_age_check"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."my_app_access"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_app_access"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."my_archive_email_hash"() FROM PUBLIC;
 
 
@@ -94366,6 +94429,11 @@ GRANT ALL ON FUNCTION "public"."my_reading_goal"() TO "authenticated";
 
 REVOKE ALL ON FUNCTION "public"."my_reading_habit"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_reading_habit"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."my_reading_languages"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_reading_languages"() TO "authenticated";
 
 
 

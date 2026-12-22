@@ -58,8 +58,10 @@ website's line icons (`NavIcon`, `ActionIcon`) and the emblem (`public/brand/emb
   tokens Material has no role for are `GhemotocTokens.colors.<name>`.
 - `GhemotocTypeScale` (APPS-2g): every website `type-*` style in sp, so text follows the phone's
   text size setting; `GhemotocTypography.kt` maps them to Material roles. Use
-  `MaterialTheme.typography` or `GhemotocTypeScale.<name>.toTextStyle()`, never a typed size. Fonts
-  are the system serif and sans until Literata and Inter are bundled.
+  `MaterialTheme.typography` or `GhemotocTypeScale.<name>.toTextStyle()`, never a typed size.
+- Fonts (APPS-2h, hand-written `GhemotocFonts.kt`): Literata, Inter, Funnel Display and Playwrite Cuba
+  are bundled in `composeResources/font`, with their licences in `composeResources/files/font-licences`.
+  Text styles pick them on their own; a cover title reads `GhemotocTokens.fonts.<name>`.
 - The app name under the icon, from `brand.ts`: Android `@string/ghemotoc_app_name`
   (`values/ghemotoc_brand.xml`), iPhone `APP_DISPLAY_NAME` (`Configuration/Brand.xcconfig`).
 - `GhemotocRadii` (corners in dp) and `GhemotocIcons` (one ImageVector per website icon, such as
@@ -185,9 +187,19 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
   readers); Problem is `CouldNotLoad()` in place of the failed part (board X40: Try again where it
   can help, Report a bug from the third failed try); the screen supplies Empty and Ready. The rules
   are in `ScreenStateRules.kt`, tested in `androidApp/src/test/.../state/`.
-- Ready today: `session` (sign in with email and password, sign out, the sign-in state), `stories`
-  (story page, chapter), `reports` (`report_item`) and `blocks` (`set_block`). Add a repository next to
+- Ready today: `session` (the sign-in state, sign out), `signIn` and `signUp` (below), `stories`
+  (story page, chapter), `covers` (a signed address for an uploaded cover, good for 30 minutes),
+  `readingLanguages`, `reports` (`report_item`) and `blocks` (`set_block`). Add a repository next to
   them for a new area, and add its database functions to `contracts/app-database-allowlist.json` first.
+- Signing in (APPS-3c): `signIn.withPassword()`, `sendCode()` then `withCode()`, `sendResetLink()` (the
+  new password is set on the website) and `withCompany()` with the token from Google's or Apple's own
+  sheet, which each frame opens. Every one ends in a `SignInResult`; draw words for each. Wrong tries
+  count together with the website's. `NeedsToJoin` opens Join, then `signUp.finishWithCompany()`.
+- Staff never use an app (APPS-2f): every sign-in asks `my_app_access()` and signs a staff account out
+  (`SignInResult.WebsiteOnly`). Each frame also calls `signIn.checkAccess()` at start with a saved
+  session; offline changes nothing.
+- Joining (APPS-3c): `signUp.withPassword()` or `withCode()` with `JoinAnswers`. The country comes signed
+  from the website's `/api/signup-context`, never from the phone. The rules are the database's.
 - iPhone (APPS-IOS-8): `iosApp/Configuration/Config.xcconfig` has `DATABASE_HOST` (the host without
   `https://`, because `//` starts an xcconfig comment) and `DATABASE_PUBLIC_KEY`, both empty in the repository.
   Copy `Database.example.xcconfig` to `Database.xcconfig` (git-ignored) to fill them in. At launch

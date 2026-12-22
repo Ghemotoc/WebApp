@@ -29,9 +29,16 @@ internal class SupabaseDatabaseCalls(private val client: SupabaseClient) : Datab
                 client.postgrest.rpc(name, args)
             }
             // Step 2: read the answer with the generated serializer.
-            DataJson.decodeFromString(result, answer.data)
+            readAnswer(result, answer.data)
         }
 }
+
+/**
+ * Reads the database's [text] with [result]. A function that returns nothing answers with no text
+ * at all, which reads as an empty object: that is how Unit is written.
+ */
+internal fun <R> readAnswer(result: KSerializer<R>, text: String): R =
+    DataJson.decodeFromString(result, text.ifBlank { "{}" })
 
 /**
  * Runs [block] and turns any failure into a [DataResult.Failure] with a plain problem.

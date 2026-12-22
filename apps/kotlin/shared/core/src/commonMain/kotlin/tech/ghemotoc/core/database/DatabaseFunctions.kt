@@ -700,6 +700,15 @@ object MyAccountDeletionRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function my_app_access(). */
+object MyAppAccessRpc {
+    /** The name to call it by. */
+    const val NAME = "my_app_access"
+
+    /** Reads what it returns: String. */
+    val result: KSerializer<String> = String.serializer()
+}
+
 /** The database function my_blocked_accounts(). */
 object MyBlockedAccountsRpc {
     /** The name to call it by. */
@@ -882,6 +891,15 @@ object MyReadingHabitRpc {
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function my_reading_languages(). */
+object MyReadingLanguagesRpc {
+    /** The name to call it by. */
+    const val NAME = "my_reading_languages"
+
+    /** Reads what it returns: List<String>. */
+    val result: KSerializer<List<String>> = ListSerializer(String.serializer())
 }
 
 /** The database function my_reading_lists(). */
@@ -2087,6 +2105,21 @@ object StopReadingHabitRpc {
 
     /** Reads what it returns: Unit. */
     val result: KSerializer<Unit> = Unit.serializer()
+}
+
+/** The database function story_cover_picture(). */
+object StoryCoverPictureRpc {
+    /** The name to call it by. */
+    const val NAME = "story_cover_picture"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
 /** The database function story_follow_state(). */

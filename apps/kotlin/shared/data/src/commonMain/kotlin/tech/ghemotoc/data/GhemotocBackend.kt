@@ -3,7 +3,7 @@
  * Who calls it: the Android and iPhone frames, once at start-up:
  *   val backend = GhemotocBackend.connect(BackendConfig.of(url, publicKey))
  * and the view models, which take the repositories they need from it.
- * What it calls next: supabase-kt (Auth and Postgrest) with the JSON settings in DataJson.
+ * What it calls next: supabase-kt (Auth, Postgrest and Storage) with the JSON settings in DataJson.
  *
  * One client for the whole app: it holds the session, refreshes it and stores it on the device.
  * Logging is off, so no email, token or user text reaches a log (CLAUDE.md rule 12).
@@ -15,16 +15,39 @@ import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.logging.LogLevel
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.serializer.KotlinXSerializer
+import io.github.jan.supabase.storage.Storage
+
+/** The services the repositories reach, real or stand-ins. */
+internal class BackendServices(
+    val session: SessionRepository,
+    val calls: DatabaseCalls,
+    val auth: AuthCalls,
+    val files: FileAddresses,
+    val connection: ConnectionSource,
+)
 
 /** The repositories every screen reads from, over one Supabase client. */
-class GhemotocBackend private constructor(
-    /** Sign in, sign out and the sign-in state. */
-    val session: SessionRepository,
+class GhemotocBackend private constructor(services: BackendServices) {
+    /** The sign-in state, and signing out. */
+    val session: SessionRepository = services.session
+
     /** Database functions, for repositories area builders add. */
-    val calls: DatabaseCalls,
-) {
+    val calls: DatabaseCalls = services.calls
+
+    /** Signing in: password, emailed code, Google and Apple. */
+    val signIn: SignInRepository = SignInRepository(services.auth, calls)
+
+    /** Joining. */
+    val signUp: SignUpRepository = SignUpRepository(services.auth, calls, services.connection)
+
     /** Story pages and chapters. */
     val stories: StoryRepository = StoryRepository(calls)
+
+    /** Covers writers uploaded. */
+    val covers: CoverRepository = CoverRepository(calls, services.files)
+
+    /** The story languages a member reads. */
+    val readingLanguages: ReadingLanguagesRepository = ReadingLanguagesRepository(calls)
 
     /** Reports. */
     val reports: ReportRepository = ReportRepository(calls)
@@ -40,8 +63,16 @@ class GhemotocBackend private constructor(
                 defaultLogLevel = LogLevel.NONE
                 install(Auth)
                 install(Postgrest)
+                install(Storage)
             }
-            return GhemotocBackend(SupabaseSessionRepository(client), SupabaseDatabaseCalls(client))
+            val services = BackendServices(
+                session = SupabaseSessionRepository(client),
+                calls = SupabaseDatabaseCalls(client),
+                auth = SupabaseAuthCalls(client),
+                files = SupabaseFileAddresses(client),
+                connection = WebsiteConnectionSource(),
+            )
+            return GhemotocBackend(services)
         }
 
         /**
@@ -49,10 +80,15 @@ class GhemotocBackend private constructor(
          * refused: every call answers DataProblem.ServerError, so each screen shows "could not
          * load" instead of the app crashing.
          */
-        fun unavailable(): GhemotocBackend = GhemotocBackend(UnavailableSessionRepository, UnavailableDatabaseCalls)
+        fun unavailable(): GhemotocBackend = forTesting(UnavailableSessionRepository, UnavailableDatabaseCalls)
 
-        /** A backend over test doubles, for previews and tests. */
-        fun forTesting(session: SessionRepository, calls: DatabaseCalls): GhemotocBackend =
-            GhemotocBackend(session, calls)
+        /** A backend over test doubles, for previews and tests; what isn't given can't be reached. */
+        fun forTesting(
+            session: SessionRepository,
+            calls: DatabaseCalls,
+            auth: AuthCalls = UnavailableAuthCalls,
+            files: FileAddresses = UnavailableFileAddresses,
+        ): GhemotocBackend =
+            GhemotocBackend(BackendServices(session, calls, auth, files, connection = { SignUpConnection() }))
     }
 }

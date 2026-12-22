@@ -39,6 +39,10 @@ kotlin {
             implementation(project.dependencies.platform(libs.supabase.bom))
             implementation(libs.supabase.auth)
             implementation(libs.supabase.postgrest)
+            implementation(libs.supabase.storage)
+            // The one request to the website when joining, and SHA-256 for the wrong-try count.
+            implementation(libs.ktor.client.core)
+            implementation(libs.okio)
         }
         // Each platform brings its own HTTP engine for Ktor.
         androidMain.dependencies {

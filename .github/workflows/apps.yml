@@ -44,6 +44,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
       - name: Shared rules tests (JVM), Android frame tests, debug build and unsigned Play bundle
         run: ./gradlew --stacktrace :shared:core:jvmTest :shared:data:jvmTest :androidApp:testDebugUnitTest :androidApp:assembleDebug :androidApp:bundleRelease
+      # The app compiles even when its texts and fonts are left out, and then stops at the first text.
+      - name: The app holds its texts and fonts
+        run: |
+          app=androidApp/build/outputs/apk/debug/androidApp-debug.apk
+          unzip -l "$app" > app-files.txt
+          grep -q 'composeResources/.*/values/.*\.cvr' app-files.txt
+          grep -q 'composeResources/.*/font/literata_regular\.ttf' app-files.txt
 
   apps-ios:
     name: iPhone app and shared rules

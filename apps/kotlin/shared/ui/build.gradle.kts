@@ -17,6 +17,9 @@ kotlin {
         namespace = "tech.ghemotoc.ui"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
+        // Packs the texts and fonts of composeResources into the Android app. Without it everything
+        // compiles, and the app stops at the first text (Compose Multiplatform docs, resource setup).
+        androidResources.enable = true
     }
 
     // The iPhone frame links this module as a static framework called SharedUi.
@@ -38,7 +41,8 @@ kotlin {
             implementation(libs.compose.ui)
             // Material 3, which GhemotocTheme fills with the generated colours (APPS-2c).
             api(libs.compose.material3)
-            // The texts generated from src/locales (APPS-2b): read with stringResource(Res.string.…).
+            // The texts generated from src/locales (APPS-2b), read with stringResource(Res.string.…),
+            // and the bundled fonts (APPS-2h).
             implementation(libs.compose.components.resources)
         }
     }

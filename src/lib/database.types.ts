@@ -18190,6 +18190,7 @@ export type Database = {
         Returns: boolean;
       };
       my_age_check: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_app_access: { Args: Record<PropertyKey, never>; Returns: string };
       my_archive_email_hash: { Args: Record<PropertyKey, never>; Returns: string };
       my_bible_entry: {
         Args: { target_entry_id: string };
@@ -18443,6 +18444,7 @@ export type Database = {
       my_quote_card_picture: { Args: Record<PropertyKey, never>; Returns: Json };
       my_reading_goal: { Args: Record<PropertyKey, never>; Returns: Json };
       my_reading_habit: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_reading_languages: { Args: Record<PropertyKey, never>; Returns: string[] };
       my_reading_lists: { Args: Record<PropertyKey, never>; Returns: Json };
       my_report_detail_requests: {
         Args: Record<PropertyKey, never>;
