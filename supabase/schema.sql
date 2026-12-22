@@ -18895,18 +18895,47 @@ begin
   -- overlap. A story the job hasn't scored yet counts as 0.
   -- User story 1.8 (board A08): the Rating and Length filters narrow the list before it is
   -- numbered, so the total, the pages and the order all agree.
-  with listed as (
-    select listed_rows.* from public.listed_stories(list_kind, list_key, category_slug, completion, language,
-                                              meaning_ids) as listed_rows
-    where public.story_matches_list_filters(listed_rows.id, listed_rows.rating, story_rating, story_length)
+  with list_rows as materialized (
+    -- SPEED-1: only the columns the order and the filters need, straight from the story; the title
+    -- as this reader may see it, because two orders and the search score read it. Worked out first
+    -- ("materialized"), so the filters below look at this list's stories, never at every story.
+    select rows_of_list.id, rows_of_list.user_id, rows_of_list.slug, rows_of_list.language_code,
+      rows_of_list.edition_of_story_id, rows_of_list.first_published_at,
+      rows_of_list.last_chapter_published_at, rows_of_list.rating, rows_of_list.rating_reasons,
+      rows_of_list.genre_slugs, rows_of_list.mood_slugs,
+      case when rows_of_list.title_hidden_at is null then rows_of_list.title
+        else (select shown.title from public.story_as_shown(rows_of_list) as shown) end as title
+    from public.listed_story_ids(list_kind, list_key, category_slug, completion, language,
+                                 meaning_ids) as listed_ids
+    join public.stories as rows_of_list on rows_of_list.id = listed_ids.story_id
+  ),
+  listed as (
+    select listed_rows.* from list_rows as listed_rows
+    -- SPEED-1: story_matches_list_filters() with the rating and the length as tests on the whole
+    -- list. Under 10 readable chapters is short, 10 or more is long (board A08). The list has
+    -- already checked the story, so only the chapter's own rules are left (readable_chapter_ids()).
+    where (story_rating is null or listed_rows.rating = story_rating)
+      and (story_length is null or (story_length = 'short') = (10 > (
+        select count(*) from public.chapters
+        where chapters.story_id = listed_rows.id
+          and chapters.status = 'published' and chapters.deleted_at is null
+          and not exists (
+            select 1 from public.moderated_items
+            where moderated_items.item_type = 'chapter' and moderated_items.item_id = chapters.id
+              and moderated_items.restored_at is null)
+          and (chapters.translation_of_chapter_id is null
+               or public.chapter_is_readable(chapters.translation_of_chapter_id))
+          and (chapters.own_rating is null or chapters.user_id = (select auth.uid())
+               or public.visitor_may_open_rating(chapters.own_rating)))))
       -- S1-E3-01 (Robert, 26 Nov 2026): one genre, through the GIN index on genre_slugs.
       and (genre_slug is null or listed_rows.genre_slugs @> array[genre_slug])
       -- MOODS-2 (Robert, 17 Dec 2026): one mood, through the GIN index on mood_slugs.
       and (mood_slug is null or listed_rows.mood_slugs @> array[mood_slug])
       -- User story 1.5 (board A05): a rating no higher than the one picked, and none of the labels
       -- the reader leaves out.
-      and public.story_passes_reader_choices(listed_rows.rating, listed_rows.rating_reasons,
-                                             highest_rating, left_out_labels)
+      and ((highest_rating is null and coalesce(cardinality(left_out_labels), 0) = 0)
+           or public.story_passes_reader_choices(listed_rows.rating, listed_rows.rating_reasons,
+                                                 highest_rating, left_out_labels))
   ),
   -- Step 2a: a search's word score, read from the kept search row instead of building it again
   -- for every story, and (SEARCH-2d) whether the words matched at all.
@@ -18983,16 +19012,14 @@ begin
          max(page_rows.list_total)
     into page, total
   from page_rows;
-  -- Step 4: a page past the end has no rows to carry the total, so count it (rare).
-  if total is null then
-    select count(*) into total
-    from public.listed_stories(list_kind, list_key, category_slug, completion, language,
-                                              meaning_ids) as listed_rows
-    where public.story_matches_list_filters(listed_rows.id, listed_rows.rating, story_rating, story_length)
-      and (genre_slug is null or listed_rows.genre_slugs @> array[genre_slug])
-      and (mood_slug is null or listed_rows.mood_slugs @> array[mood_slug])
-      and public.story_passes_reader_choices(listed_rows.rating, listed_rows.rating_reasons,
-                                             highest_rating, left_out_labels);
+  -- Step 4: no rows means no total either. On the first page the list is empty; on a page past the
+  -- end (rare) the first page is asked for the total (SPEED-1: it used to repeat every filter).
+  if total is null and coalesce(page_offset, 0) = 0 then
+    total := 0;
+  elsif total is null then
+    total := (public.browse_stories(list_kind, list_key, category_slug, completion, language,
+      sort_order, 1, 0, popular_in, story_rating, story_length, genre_slug, languages_first,
+      highest_rating, left_out_labels, query_meaning, mood_slug) ->> 'total')::integer;
   end if;
   return jsonb_build_object('total', total, 'stories', page, 'popular_in', ranked_country);
 end;
@@ -20085,12 +20112,19 @@ CREATE OR REPLACE FUNCTION "public"."chapter_is_readable"("chapter_id" "uuid") R
       and chapters.status = 'published'
       and chapters.deleted_at is null
       and stories.deleted_at is null
-      and not public.is_moderated_away('chapter', chapters.id)
-      and not public.is_moderated_away('story', stories.id)
+      -- is_moderated_away() for the chapter and its story, as one look at the index (SPEED-1).
+      and not exists (
+        select 1 from public.moderated_items
+        where moderated_items.restored_at is null
+          and ((moderated_items.item_type = 'chapter' and moderated_items.item_id = chapters.id)
+               or (moderated_items.item_type = 'story' and moderated_items.item_id = stories.id)))
       -- S1-E8-11: a story shared only with a class opens only for its writer and that class.
-      and public.story_class_allows(stories.class_only, stories.class_space_id, stories.user_id)
+      -- SPEED-1: most stories are for everyone, so the function is asked only about the others.
+      and (not stories.class_only
+           or public.story_class_allows(stories.class_only, stories.class_space_id, stories.user_id))
       -- NEW-1: a private story opens only for its writer.
-      and public.story_visibility_allows(stories.visibility, stories.user_id)
+      and (stories.visibility = 'public'
+           or public.story_visibility_allows(stories.visibility, stories.user_id))
       -- TRANSLATE-1a: a translated chapter can be read only while the chapter it translates can.
       and (chapters.translation_of_chapter_id is null
            or public.chapter_is_readable(chapters.translation_of_chapter_id))
@@ -36893,7 +36927,11 @@ CREATE OR REPLACE FUNCTION "public"."landing_classics_count"() RETURNS bigint
     and stories.deleted_at is null
     and stories.visibility = 'public'
     and stories.first_published_at is not null
-    and not public.is_moderated_away('story', stories.id);
+    -- is_moderated_away('story', ...), as one test on the whole set (SPEED-1).
+    and not exists (
+      select 1 from public.moderated_items
+      where moderated_items.item_type = 'story' and moderated_items.item_id = stories.id
+        and moderated_items.restored_at is null);
 $$;
 
 
@@ -39737,8 +39775,30 @@ COMMENT ON FUNCTION "public"."list_page_target"("list_kind" "text", "list_key" "
 
 
 CREATE OR REPLACE FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[] DEFAULT NULL::"uuid"[]) RETURNS SETOF "public"."stories"
-    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
+    AS $$
+  -- story_as_shown() sits in FROM, so it runs once per story: written as
+  -- "(story_as_shown(stories)).*" it ran once per column, about forty times per story.
+  select shown.*
+  from public.listed_story_ids(list_kind, list_key, category_slug, completion, language,
+                               meaning_story_ids) as listed
+  join public.stories on stories.id = listed.story_id
+  cross join lateral public.story_as_shown(stories) as shown;
+$$;
+
+
+ALTER FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[]) IS 'Internal: the stories in a list this reader may see, after the filters; a search also takes the stories found by meaning (S1-E5-01, GAPS-6, COUNTRY-1, SEARCH-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."listed_story_ids"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[] DEFAULT NULL::"uuid"[], "only_story_ids" "uuid"[] DEFAULT NULL::"uuid"[]) RETURNS TABLE("story_id" "uuid")
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER ROWS 5000
+    SET "search_path" TO ''
+    SET "plan_cache_mode" TO 'force_custom_plan'
     AS $_$
 declare
   caller_id uuid := (select auth.uid());
@@ -39762,6 +39822,18 @@ declare
   wanted_languages text[] := case when language is not null then string_to_array(language, ',') end;
   -- COUNTRY-1: where the reader is, read once for the whole list (null when unknown).
   reader_country text := public.viewer_country();
+  -- SPEED-1: what the list's key stands for, looked up once instead of once for each story.
+  wanted_tag_id uuid := case when list_kind = 'tag' then public.tag_for_name(list_key) end;
+  wanted_writer_id uuid := case when list_kind = 'writer'
+    then (select profile.id from public.profile_for_handle(list_key) as profile) end;
+  -- A key that isn't an author's ID stays null, so the list is empty (list_holds_story()).
+  wanted_author_id uuid := case
+    when list_kind = 'classic_author'
+      and list_key ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(:[a-z_]+)?$'
+    then split_part(list_key, ':', 1)::uuid end;
+  -- Rising: a writer whose first story came out after this moment.
+  rising_since timestamptz := now() - make_interval(
+    days => coalesce(public.setting_value('rising_writer_days') #>> '{}', '90')::integer);
   search_terms tsquery;
   search_pattern text;
 begin
@@ -39775,14 +39847,13 @@ begin
   end if;
 
   -- Step 2: the list, with each rule as a join or a test on the whole set.
-  -- story_as_shown() sits in FROM, so it runs once per story: written as
-  -- "(story_as_shown(stories)).*" it ran once per column, about forty times per story.
   return query
-  select shown.*
+  select stories.id
   from public.stories
   join public.categories on categories.id = stories.category_id
-  cross join lateral public.story_as_shown(stories) as shown
   where stories.deleted_at is null
+    -- SPEED-1: only these stories, when the caller named them.
+    and (only_story_ids is null or stories.id = any (only_story_ids))
     -- At least one published chapter that moderators haven't removed (story_has_readable_chapter()).
     and exists (
       select 1 from public.chapters
@@ -39840,10 +39911,42 @@ begin
                where editions.edition_of_story_id = stories.id and editions.deleted_at is null))
          or stories.id = public.best_edition_id(
               coalesce(stories.edition_of_story_id, stories.id), wanted_languages))
-    -- The list's own rule: the three open lists hold every story; search uses the indexes; the
-    -- rest ask list_holds_story().
+    -- The list's own rule. list_holds_story() is the rule in words; the lists below that can be
+    -- long say the same as a join or a test on the whole set (SPEED-1), and pgTAP 565 checks that
+    -- both agree. The rest still ask list_holds_story(), after a cheap test where there is one.
     and (
       list_kind in ('updated', 'new', 'popular')
+      or (list_kind = 'completed' and stories.completion_status = 'completed')
+      or (list_kind = 'classics' and stories.classic_author_id is not null)
+      or (list_kind = 'category' and categories.slug = list_key)
+      or (list_kind = 'trending' and stories.id in (
+            select scored.story_id from public.story_scores as scored where scored.score > 0))
+      or (list_kind = 'rising' and stories.user_id in (
+            select earlier.user_id from public.stories as earlier
+            where earlier.deleted_at is null
+            group by earlier.user_id
+            having min(earlier.first_published_at) >= rising_since))
+      or (list_kind = 'tag' and stories.id in (
+            select tagged.story_id from public.story_tags as tagged where tagged.tag_id = wanted_tag_id))
+      or (list_kind = 'writer' and stories.user_id = wanted_writer_id)
+      or (list_kind = 'following' and stories.user_id in (
+            select follows.followed_user_id from public.follows_users as follows
+            where follows.user_id = caller_id))
+      or (list_kind = 'library' and stories.id in (
+            select entries.story_id from public.library_entries as entries
+            where entries.user_id = caller_id and entries.shelf::text = list_key))
+      or (list_kind = 'classic_author' and stories.classic_author_id = wanted_author_id
+          and public.list_holds_story(stories, list_kind, list_key))
+      or (list_kind = 'cookbooks' and stories.id in (
+            select cookery.story_id from public.chapters as cookery
+            where cookery.layout in ('recipe', 'how_to') and cookery.status = 'published'
+              and cookery.deleted_at is null)
+          and public.list_holds_story(stories, list_kind, list_key))
+      or (list_kind = 'shared' and stories.id in (
+            select shared.story_id from public.chapter_shares
+            join public.chapters as shared on shared.id = chapter_shares.chapter_id
+            where chapter_shares.shared_on > (now() at time zone 'Europe/Bucharest')::date - 7)
+          and public.list_holds_story(stories, list_kind, list_key))
       -- TRANSLATE-1a: a match in any edition finds the story, whichever edition is shown.
       or (is_search and stories.id in (
             select related.id
@@ -39857,16 +39960,16 @@ begin
               -- SEARCH-2d: the stories closest in meaning, found by browse_stories(), answer the
               -- search too; every rule above still decides whether this reader sees them.
               or documents.story_id = any (meaning_story_ids)))
-      or (list_kind not in ('updated', 'new', 'popular', 'search')
+      or (list_kind in ('picked', 'reader_library', 'reading_list')
           and public.list_holds_story(stories, list_kind, list_key)));
 end;
 $_$;
 
 
-ALTER FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[]) OWNER TO "postgres";
+ALTER FUNCTION "public"."listed_story_ids"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[], "only_story_ids" "uuid"[]) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[]) IS 'Internal: the stories in a list this reader may see, after the filters; a search also takes the stories found by meaning (S1-E5-01, GAPS-6, COUNTRY-1, SEARCH-2d).';
+COMMENT ON FUNCTION "public"."listed_story_ids"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[], "only_story_ids" "uuid"[]) IS 'Internal: the IDs of the stories in a list this reader may see, after the filters; only_story_ids narrows it to a few stories (SPEED-1).';
 
 
 
@@ -41624,23 +41727,30 @@ CREATE OR REPLACE FUNCTION "public"."more_by_writer"("story_slug" "text") RETURN
     from public.visible_story_by_slug(story_slug) as visible
     join public.stories on stories.id = visible.story_id
   ),
-  -- Step 2: the other listed stories with the same byline, most popular first.
+  -- Step 2: the other stories with the same byline (SPEED-1: found through the author's or the
+  -- writer's index, so the rest of the library stays unread).
+  same_byline as (
+    -- A classic: the same real author, whichever account published it.
+    select other_story.id
+    from shown_beside
+    join public.stories as other_story on other_story.classic_author_id = shown_beside.classic_author_id
+    where other_story.id <> shown_beside.story_id
+    union all
+    -- A writer's own story: the same writer's own stories, never a classic.
+    select other_story.id
+    from shown_beside
+    join public.stories as other_story on other_story.user_id = shown_beside.writer_id
+    where shown_beside.classic_author_id is null and other_story.classic_author_id is null
+      and other_story.id <> shown_beside.story_id
+  ),
+  -- Step 2b: those the caller may see, most popular first.
   others as (
-    select listed.id, coalesce(scores.score, 0) as score, listed.first_published_at
-    from public.listed_stories('popular', null, null, null, null) as listed
-    join public.stories as other_story on other_story.id = listed.id
-    join shown_beside on listed.id <> shown_beside.story_id
-      and (
-        -- A classic: the same real author, whichever account published it.
-        (shown_beside.classic_author_id is not null
-          and other_story.classic_author_id = shown_beside.classic_author_id)
-        -- A writer's own story: the same writer's own stories, never a classic.
-        or (shown_beside.classic_author_id is null
-          and other_story.classic_author_id is null
-          and listed.user_id = shown_beside.writer_id)
-      )
-    left join public.story_scores as scores on scores.story_id = listed.id
-    order by score desc, listed.first_published_at desc nulls last
+    select stories.id, coalesce(scores.score, 0) as score, stories.first_published_at
+    from public.listed_story_ids('popular', null, null, null, null, null,
+           array(select same_byline.id from same_byline)) as listed
+    join public.stories on stories.id = listed.story_id
+    left join public.story_scores as scores on scores.story_id = stories.id
+    order by score desc, stories.first_published_at desc nulls last
     limit public.suggestion_row_size()
   )
   -- Step 3: the cards, in the same order.
@@ -46742,12 +46852,16 @@ CREATE OR REPLACE FUNCTION "public"."paired_cards"("source_story_id" "uuid", "le
     SET "search_path" TO ''
     AS $$
   with paired as (
-    select listed.id, pairs.readers, coalesce(scores.score, 0) as score
+    select listed.story_id as id, pairs.readers, coalesce(scores.score, 0) as score
     from public.story_pairs as pairs
-    join public.listed_stories('popular', null, null, null, null) as listed on listed.id = pairs.paired_story_id
-    left join public.story_scores as scores on scores.story_id = listed.id
+    -- SPEED-1: the list's rules for this story's pairs alone.
+    join public.listed_story_ids('popular', null, null, null, null, null,
+           array(select own_pairs.paired_story_id from public.story_pairs as own_pairs
+                 where own_pairs.story_id = source_story_id)) as listed
+      on listed.story_id = pairs.paired_story_id
+    left join public.story_scores as scores on scores.story_id = listed.story_id
     where pairs.story_id = source_story_id
-      and not (listed.id = any (coalesce(left_out, '{}'::uuid[])))
+      and not (listed.story_id = any (coalesce(left_out, '{}'::uuid[])))
     order by pairs.readers desc, score desc
     limit public.suggestion_row_size()
   )
@@ -50442,6 +50556,48 @@ ALTER FUNCTION "public"."readable_chapter_for"("story_slug" "text", "chapter_cod
 
 
 COMMENT ON FUNCTION "public"."readable_chapter_for"("story_slug" "text", "chapter_code" "text") IS 'Internal: a chapter the caller may read, by address and code (S1-E4-03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."readable_chapter_ids"("target_story_id" "uuid") RETURNS TABLE("chapter_id" "uuid")
+    LANGUAGE "sql" STABLE SECURITY DEFINER ROWS 12
+    SET "search_path" TO ''
+    AS $$
+  select chapters.id
+  from public.stories
+  join public.chapters on chapters.story_id = stories.id
+  where stories.id = target_story_id
+    -- Step 1: the story: not deleted or moderated, and open to this caller.
+    and stories.deleted_at is null
+    and not exists (
+      select 1 from public.moderated_items
+      where moderated_items.item_type = 'story' and moderated_items.item_id = stories.id
+        and moderated_items.restored_at is null)
+    and (not stories.class_only
+         or public.story_class_allows(stories.class_only, stories.class_space_id, stories.user_id))
+    and (stories.visibility = 'public'
+         or public.story_visibility_allows(stories.visibility, stories.user_id))
+    -- Step 2: each chapter: published, not deleted or moderated.
+    and chapters.status = 'published'
+    and chapters.deleted_at is null
+    and not exists (
+      select 1 from public.moderated_items
+      where moderated_items.item_type = 'chapter' and moderated_items.item_id = chapters.id
+        and moderated_items.restored_at is null)
+    -- Step 3: a translated chapter only while its original can be read; a chapter with its own
+    -- rating only for readers it suits.
+    and (chapters.translation_of_chapter_id is null
+         or public.chapter_is_readable(chapters.translation_of_chapter_id))
+    and (chapters.own_rating is null
+         or chapters.user_id = (select auth.uid())
+         or public.visitor_may_open_rating(chapters.own_rating));
+$$;
+
+
+ALTER FUNCTION "public"."readable_chapter_ids"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."readable_chapter_ids"("target_story_id" "uuid") IS 'Internal: the chapters of one story this caller may read, the rule of chapter_is_readable() (SPEED-1).';
 
 
 
@@ -66297,12 +66453,7 @@ CREATE OR REPLACE FUNCTION "public"."story_card_json"("target_story_id" "uuid") 
       'background', stories.cover_background, 'accent', stories.cover_accent,
         -- CALM-4: how the cover is drawn and the title's font.
         'style', stories.cover_style, 'title_font', stories.cover_title_font),
-    -- QA-2a: only published, undeleted chapters can be readable, and saying so lets Postgres
-    -- read just this story's chapters through chapters_published_idx.
-    'chapter_count', (select count(*) from public.chapters
-      where chapters.story_id = target_story_id
-        and chapters.status = 'published' and chapters.deleted_at is null
-        and public.chapter_is_readable(chapters.id)),
+    'chapter_count', (select count(*) from public.readable_chapter_ids(target_story_id)),
     'last_chapter_published_at', stories.last_chapter_published_at,
     -- GAPS-15: the "In the app only" cover label, only once the apps exist.
     'app_only', public.story_app_only_applies(stories.is_app_only),
@@ -66740,7 +66891,7 @@ COMMENT ON FUNCTION "public"."story_editions_json"("story" "public"."stories", "
 
 
 CREATE OR REPLACE FUNCTION "public"."story_family_ids"("target_story_id" "uuid") RETURNS SETOF "uuid"
-    LANGUAGE "sql" STABLE SECURITY DEFINER
+    LANGUAGE "sql" STABLE SECURITY DEFINER ROWS 2
     SET "search_path" TO ''
     AS $$
   select family.id
@@ -67401,9 +67552,11 @@ begin
   )
   select candidates.category_slug, candidates.genre_slug, candidates.mood_slug
   from candidates
-  where coalesce((public.saved_search_head(
-          concat_ws('/', candidates.category_slug, candidates.genre_slug, candidates.mood_slug))
-          ->> 'is_listed')::boolean, false)
+  -- SPEED-1: a page is listed when its address names real filters and at least one searchable story
+  -- fits them (saved_search_head()). This story fits its own form, genre and moods and Step 1 found
+  -- it searchable, so only the address is left to check.
+  where exists (select 1 from public.saved_search_parts(
+          concat_ws('/', candidates.category_slug, candidates.genre_slug, candidates.mood_slug)))
   order by candidates.place;
 end;
 $$;
@@ -67612,43 +67765,6 @@ ALTER FUNCTION "public"."story_marketing"("story_slug" "text") OWNER TO "postgre
 
 
 COMMENT ON FUNCTION "public"."story_marketing"("story_slug" "text") IS 'The caller''s marketing notes on one story (S1-E17-29).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."story_matches_list_filters"("story_row_id" "uuid", "story_row_rating" "public"."story_rating", "wanted_rating" "public"."story_rating", "wanted_length" "text") RETURNS boolean
-    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-declare
-  readable_chapters integer;
-begin
-  -- Step 1: the rating, when one was picked.
-  if wanted_rating is not null and story_row_rating is distinct from wanted_rating then
-    return false;
-  end if;
-  -- Step 2: no length picked, so nothing more to count.
-  if wanted_length is null then
-    return true;
-  end if;
-  -- Step 3: the readable chapters, counted as the story card counts them.
-  select count(*) into readable_chapters
-  from public.chapters
-  where chapters.story_id = story_row_id
-    and chapters.status = 'published' and chapters.deleted_at is null
-    and public.chapter_is_readable(chapters.id);
-  -- Step 4: under 10 chapters is short, 10 or more is long (board A08).
-  if wanted_length = 'short' then
-    return readable_chapters < 10;
-  end if;
-  return readable_chapters >= 10;
-end;
-$$;
-
-
-ALTER FUNCTION "public"."story_matches_list_filters"("story_row_id" "uuid", "story_row_rating" "public"."story_rating", "wanted_rating" "public"."story_rating", "wanted_length" "text") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."story_matches_list_filters"("story_row_id" "uuid", "story_row_rating" "public"."story_rating", "wanted_rating" "public"."story_rating", "wanted_length" "text") IS 'Internal: whether a story passes the Rating and Length filters of a story list (user story 1.8).';
 
 
 
@@ -68159,7 +68275,11 @@ begin
   where others.category_id = story.category_id and others.deleted_at is null
     and story_scores.score > own_score
     and not others.class_only and others.visibility = 'public'
-    and not public.is_moderated_away('story', others.id);
+    -- is_moderated_away('story', ...), as one test on the whole set (SPEED-1).
+    and not exists (
+      select 1 from public.moderated_items
+      where moderated_items.item_type = 'story' and moderated_items.item_id = others.id
+        and moderated_items.restored_at is null);
   if place > public.ranking_setting('ranking_place_show_up_to', 100) then
     return null;
   end if;
@@ -68245,10 +68365,10 @@ CREATE OR REPLACE FUNCTION "public"."story_read_total"("target_story_id" "uuid")
     SET "search_path" TO ''
     AS $$
   select coalesce(sum(chapter_reads.total), 0)::integer
-  from public.chapter_reads
-  join public.chapters on chapters.id = chapter_reads.chapter_id
-  where chapters.story_id in (select public.story_family_ids(target_story_id))
-    and public.chapter_is_readable(chapters.id);
+  -- SPEED-1: every language of the story, then its readable chapters, then their daily totals.
+  from public.story_family_ids(target_story_id) as family(story_id)
+  cross join lateral public.readable_chapter_ids(family.story_id) as readable
+  join public.chapter_reads on chapter_reads.chapter_id = readable.chapter_id;
 $$;
 
 
@@ -72121,9 +72241,13 @@ CREATE OR REPLACE FUNCTION "public"."visible_story_by_slug"("story_slug" "text")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select listed.id, listed.user_id
-  from public.listed_stories('popular', null, null, null, null) as listed
-  where listed.slug = story_slug;
+  -- SPEED-1: the one story with this address, then the list's rules for that story alone.
+  select stories.id, stories.user_id
+  from public.stories
+  join public.listed_story_ids('popular', null, null, null, null, null,
+         array(select addressed.id from public.stories as addressed where addressed.slug = story_slug))
+    as listed on listed.story_id = stories.id
+  where stories.slug = story_slug;
 $$;
 
 
@@ -74387,7 +74511,9 @@ CREATE OR REPLACE FUNCTION "public"."writing_right_now"() RETURNS "jsonb"
     where chapters.deleted_at is null
       and chapters.first_published_at >= now() - interval '7 days'
   ),
-  recent as (
+  -- SPEED-1: worked out first and kept ("materialized"), so the checks in `writers` run once for
+  -- each member. Without it Postgres ran them for every chapter of the week.
+  recent as materialized (
     select activity.user_id, max(activity.written_at) as saved_at
     from activity
     where (select feature_flags.is_enabled from public.feature_flags
@@ -81007,11 +81133,15 @@ CREATE INDEX "chapter_scenes_user_id_fk_idx" ON "public"."chapter_scenes" USING 
 
 
 
-CREATE INDEX "chapters_draft_saved_at_index" ON "public"."chapters" USING "btree" ("draft_saved_at") WHERE (("deleted_at" IS NULL) AND ("draft_saved_at" IS NOT NULL));
+CREATE INDEX "chapters_cookbook_idx" ON "public"."chapters" USING "btree" ("story_id") WHERE (("layout" = ANY (ARRAY['recipe'::"text", 'how_to'::"text"])) AND ("status" = 'published'::"public"."chapter_status") AND ("deleted_at" IS NULL));
 
 
 
-CREATE INDEX "chapters_first_published_at_index" ON "public"."chapters" USING "btree" ("first_published_at") WHERE (("deleted_at" IS NULL) AND ("first_published_at" IS NOT NULL));
+CREATE INDEX "chapters_draft_saved_at_index" ON "public"."chapters" USING "btree" ("draft_saved_at") INCLUDE ("user_id") WHERE (("deleted_at" IS NULL) AND ("draft_saved_at" IS NOT NULL));
+
+
+
+CREATE INDEX "chapters_first_published_at_index" ON "public"."chapters" USING "btree" ("first_published_at") INCLUDE ("user_id") WHERE (("deleted_at" IS NULL) AND ("first_published_at" IS NOT NULL));
 
 
 
@@ -81023,7 +81153,7 @@ CREATE UNIQUE INDEX "chapters_one_translation_per_edition" ON "public"."chapters
 
 
 
-CREATE INDEX "chapters_published_idx" ON "public"."chapters" USING "btree" ("story_id", "position") WHERE (("status" = 'published'::"public"."chapter_status") AND ("deleted_at" IS NULL));
+CREATE INDEX "chapters_published_idx" ON "public"."chapters" USING "btree" ("story_id", "position") INCLUDE ("id", "translation_of_chapter_id", "own_rating", "user_id") WHERE (("status" = 'published'::"public"."chapter_status") AND ("deleted_at" IS NULL));
 
 
 
@@ -93797,6 +93927,10 @@ REVOKE ALL ON FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" 
 
 
 
+REVOKE ALL ON FUNCTION "public"."listed_story_ids"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[], "only_story_ids" "uuid"[]) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."llms_landing_slugs"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."llms_landing_slugs"() TO "anon";
 GRANT ALL ON FUNCTION "public"."llms_landing_slugs"() TO "authenticated";
@@ -95338,6 +95472,10 @@ REVOKE ALL ON FUNCTION "public"."readable_chapter"("story_slug" "text", "chapter
 
 
 REVOKE ALL ON FUNCTION "public"."readable_chapter_for"("story_slug" "text", "chapter_code" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."readable_chapter_ids"("target_story_id" "uuid") FROM PUBLIC;
 
 
 
@@ -97533,10 +97671,6 @@ REVOKE ALL ON FUNCTION "public"."story_listing_allows"("target" "public"."storie
 
 REVOKE ALL ON FUNCTION "public"."story_marketing"("story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."story_marketing"("story_slug" "text") TO "authenticated";
-
-
-
-REVOKE ALL ON FUNCTION "public"."story_matches_list_filters"("story_row_id" "uuid", "story_row_rating" "public"."story_rating", "wanted_rating" "public"."story_rating", "wanted_length" "text") FROM PUBLIC;
 
 
 
