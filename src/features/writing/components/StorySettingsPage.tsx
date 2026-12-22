@@ -265,7 +265,12 @@ export function StorySettingsPage() {
 
   return (
     <PageContainer className="tmc-rise flex flex-col gap-8 pt-6 pb-6 lg:pt-12">
-      <title>{t('settings.documentTitle')}</title>
+      {/* FOOTER-SEO-1: the tab names the story as soon as it is known. */}
+      <title>
+        {story === undefined
+          ? t('settings.heading')
+          : t('settings.documentTitle', { title: story.title })}
+      </title>
       {/* Until the story is known the heading stands alone; then the side column carries it. */}
       {story === undefined && (
         <h1 className="m-0 type-title lg:type-display">{t('settings.heading')}</h1>

@@ -1,6 +1,6 @@
 {
   "hub": {
-    "documentTitle": "Writers’ hub · {{productName}}",
+    "documentTitle": "Hub · {{productName}}",
     "heading": "Everything for the next chapter.",
     "signedOut": "Log in for contests, guides and writing tools.",
     "logIn": "Log in",
