@@ -1,6 +1,6 @@
 # Contact și datele companiei
 
-**Ciornă de traducere, 17 octombrie 2026, neverificată de un avocat**
+**Versiunea 1.0, 22 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 > Aceasta este traducerea în română a primei ciorne în engleză. Nu a fost verificată de un avocat și nu este finală. Robert o citește înainte de lansare, iar un avocat român verifică ambele versiuni.
 
@@ -16,21 +16,21 @@
 
 **Pe scurt**
 
-- Întrebări, probleme sau reclamații: hello@ghemotoc.tech.
-- Ești conectat? Folosește Scrie-ne din Setări, din Ajutor sau din subsolul paginii. Fiecare mesaj primește un număr de referință și un email care confirmă că l-am primit.
+- Scrie la hello@ghemotoc.tech dacă ai o întrebare, o problemă sau o reclamație. Îți răspunde un om în cel mult o lună.
+- Ești conectat? Poți folosi și Contactează-ne din Setări, din Ajutor sau din subsolul paginii.
 - Limbi: română și engleză.
 
 **Text complet**
 
-Acesta este punctul nostru de contact pentru toți cei care folosesc ghemotoc.
+Oricine folosește ghemotoc ne poate contacta aici.
 
 Întrebări, probleme sau reclamații: scrie la hello@ghemotoc.tech. Nu ai nevoie de cont.
 
-Ești conectat? Folosește Scrie-ne din Setări, din Ajutor sau din subsolul paginii. Fiecare mesaj primește un număr de referință și un email care confirmă că l-am primit. Păstrează referința în caz că ne scrii din nou despre același lucru.
+Ești conectat? Folosește Contactează-ne din Setări, din Ajutor sau din subsolul paginii. Îți trimitem un email care confirmă că am primit mesajul și îi dăm un număr de referință. Păstrează numărul în caz că ne scrii din nou despre același lucru.
 
-Răspunde un om. Mesajele sunt citite și primesc răspuns de la echipa noastră, nu doar de la un sistem automat. Răspundem în cel mult o lună, de obicei mult mai repede.
+Răspunde un om. Echipa noastră citește mesajele și răspunde la ele, nu doar un sistem automat. Răspundem în cel mult o lună, de obicei mult mai repede.
 
-Raportezi conținut? Te rugăm să folosești butonul Raportează sau formularul public de raportare, ca raportul să ajungă imediat la moderatorii noștri.
+Raportezi conținut? Folosește butonul Raportează sau formularul public de raportare, pentru că acestea ajung imediat la moderatorii noștri.
 
 Limbi: română și engleză.
 
@@ -43,11 +43,16 @@ Limbi: română și engleză.
 
 **Text complet**
 
-Punct unic de contact pentru autoritățile statelor membre, Comisia Europeană și Comitetul european pentru servicii digitale, conform Regulamentului privind serviciile digitale (Regulamentul (UE) 2022/2065, articolul 11).
+Acesta este punctul nostru unic de contact pentru autorități, conform Regulamentului privind serviciile digitale (Regulamentul (UE) 2022/2065, articolul 11). Este pentru autoritățile statelor membre ale UE, Comisia Europeană și Comitetul european pentru servicii digitale.
 
 Email: [emailul pentru autorități]. Poți folosi și formularul nostru de raportare, alegând „Sunt o autoritate competentă”.
 
-Ordinele de a acționa împotriva conținutului ilegal și ordinele de a furniza informații (articolele 9 și 10) pot fi trimise la aceeași adresă. Confirmăm primirea și vă spunem ce am făcut și când.
+La aceeași adresă puteți trimite două feluri de ordine:
+
+- ordine de a acționa împotriva conținutului ilegal (articolul 9);
+- ordine de a furniza informații (articolul 10).
+
+Confirmăm primirea și vă spunem ce am făcut și când.
 
 Limbi: română și engleză.
 
@@ -57,19 +62,19 @@ Cine administrează ghemotoc și adresa noastră poștală sunt la „Cine admin
 
 **Pe scurt**
 
-- Trimiteți ordinele de eliminare prin formularul nostru de raportare: alegeți „Ordin de eliminare de la o autoritate”.
+- Trimiteți ordinele de eliminare prin formularul nostru de raportare. Alegeți „Ordin de eliminare de la o autoritate”.
 - Acționăm în cel mult o oră de la primirea unui ordin de eliminare.
 - Limbi: română și engleză.
 
 **Text complet**
 
-Punct de contact pentru ordinele de eliminare conform Regulamentului (UE) 2021/784 privind combaterea diseminării conținutului online cu caracter terorist (articolul 15).
+Acesta este punctul nostru de contact pentru ordinele de eliminare conform Regulamentului (UE) 2021/784, articolul 15. Acel Regulament privește combaterea diseminării conținutului online cu caracter terorist.
 
 Cum trimiteți un ordin: folosiți formularul nostru de raportare și alegeți „Ordin de eliminare de la o autoritate”. Nu aveți nevoie de cont. Formularul confirmă imediat primirea, cu ora la care l-am primit. Dacă formularul nu este disponibil, scrieți la [emailul pentru autorități].
 
-În cel mult o oră. Eliminăm conținutul sau blocăm accesul la el în toate țările UE în cel mult o oră de la primirea unui ordin de eliminare. Cineva din echipa noastră este de serviciu în permanență ca să poată face asta.
+În cel mult o oră. Eliminăm conținutul în cel mult o oră de la primirea unui ordin de eliminare sau blocăm accesul la el în toate țările UE. Cineva din echipa noastră este de serviciu în permanență ca să poată face asta.
 
-După eliminare, păstrăm conținutul eliminat și datele legate de el timp de șase luni, cum cere Regulamentul, și o anunțăm pe persoana care l-a publicat, cu excepția cazului în care ne cereți să nu o facem.
+După eliminare, păstrăm conținutul eliminat și datele legate de el timp de șase luni, cum cere Regulamentul. O anunțăm pe persoana care l-a publicat, cu excepția cazului în care ne cereți să nu o facem.
 
 Limbi: română și engleză.
 
@@ -81,9 +86,9 @@ Limbi: română și engleză.
 
 **Text complet**
 
-Orice ține de datele tale personale, inclusiv o cerere de a le vedea, descărca, corecta sau șterge: [emailul pentru confidențialitate].
+Scrie la [emailul pentru confidențialitate] despre orice ține de datele tale personale. Poți cere să le vezi, să le descarci, să le corectezi sau să le ștergi.
 
-Poți face și singur cele mai multe dintre acestea în Setări sau poți folosi Scrie-ne. Răspundem în cel mult o lună.
+Poți face și singur cele mai multe dintre acestea în Setări sau poți folosi Contactează-ne. Răspundem în cel mult o lună.
 
 La mărimea noastră nu suntem obligați să numim un responsabil cu protecția datelor. Întrebările despre datele tale merg la [emailul pentru confidențialitate].
 
@@ -93,25 +98,32 @@ Mai multe în Nota noastră de confidențialitate.
 
 **Pe scurt**
 
-- Oricine poate raporta, cu sau fără cont, folosind formularul public de raportare.
+- Oricine poate raporta conținut prin formularul public de raportare. Nu ai nevoie de cont.
 
 **Text complet**
 
-Oricine poate raporta conținut pe care îl consideră ilegal sau care încalcă regulile noastre, cu sau fără cont, folosind formularul public de raportare. Ești conectat? Folosește butonul Raportează de lângă conținut.
+Folosește formularul public de raportare dacă crezi că un conținut este ilegal sau încalcă regulile noastre. Nu ai nevoie de cont. Ești conectat? Folosește butonul Raportează de lângă conținut.
 
-Pentru un raport despre conținut ilegal, formularul cere linkul exact, de ce crezi că este ilegal, numele și emailul tău și o declarație că raportezi cu bună-credință. Nu trebuie să îți dai numele pentru rapoarte despre abuz sexual asupra copiilor.
+Pentru un raport despre conținut ilegal, formularul cere:
 
-Confirmăm că am primit raportul, îl citește un om și îți spunem ce am decis.
+- linkul exact;
+- de ce crezi că este ilegal;
+- numele și emailul tău;
+- o declarație că raportezi cu bună-credință, adică tu chiar crezi că raportul este adevărat.
+
+Nu trebuie să îți dai numele pentru rapoarte despre abuz sexual asupra copiilor.
+
+Confirmăm că am primit raportul. Îl citește un om și îți spunem ce am decis.
 
 Dacă cineva este în pericol chiar acum, sună mai întâi la numărul local de urgență (112 în România și în toată UE). Formularul de raportare arată numerele de urgență și liniile de sprijin pentru țara ta.
 
-Cum tratăm rapoartele: vezi Politica noastră de notificare și acțiune.
+Secțiunile 7, 8 și 9 din Termeni explică cum tratăm rapoartele.
 
 ## 6. Cine administrează ghemotoc
 
 **Pe scurt**
 
-- Robert Marian Stănescu, fondator, ca persoană fizică, până când preia compania care se înființează pentru ghemotoc.
+- Robert Marian Stănescu, fondator, ca persoană fizică. Compania care se înființează pentru ghemotoc va prelua.
 
 **Text complet**
 
@@ -119,4 +131,4 @@ Cum tratăm rapoartele: vezi Politica noastră de notificare și acțiune.
 - Adresa: Skogängsvägen 9b Lgh 1117 16349 Spånga, Stockholm, Sweden.
 - Email: hello@ghemotoc.tech sau Contactează-ne.
 
-Compania care se înființează pentru ghemotoc nu este încă înregistrată. Când va fi, numele, numărul de înregistrare, adresa și codul ei de TVA apar aici, iar noi îți spunem înainte să preia.
+Compania care se înființează pentru ghemotoc nu este încă înregistrată. Când va fi, numele, numărul de înregistrare, adresa și codul ei de TVA apar aici. Îți spunem înainte să preia.

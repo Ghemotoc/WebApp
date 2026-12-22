@@ -1,22 +1,22 @@
 # Community guidelines
 
-**Version 1.3, 18 December 2026. A lawyer reviews it before launch.**
+**Version 1.0, 22 December 2026. A lawyer has not reviewed it yet.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
 ## In short
 
-- Write freely; treat people with care.
+- Write freely and treat people with care.
 - A story can show anything a good story needs. It can’t be used to harm real people.
 - Keep everyone safe, especially anyone under 18.
 - Post your own work, rate it honestly and label fan fiction, parody and AI help.
-- Report what’s wrong; a person reads every report.
+- Report what’s wrong. A person reads every report.
 
 ## Why we have rules
 
-ghemotoc is a place to write anything worth writing, including the dark, strange and painful, and to be read by people who care. That only works if everyone feels safe enough to post and to say what they think. These guidelines are how we protect both: wide freedom in your stories, and care in how we treat each other.
+ghemotoc is a place to write, and dark, strange and painful stories are welcome too. People only post and say what they think when they feel safe. That is why these guidelines give your stories wide freedom and ask you to treat other people with care.
 
-They apply everywhere: stories, chapters, comments, forums, spaces, profiles, usernames, pictures and private messages, and to anything made with AI just as to anything you made yourself. They apply to staff accounts too.
+They apply everywhere: stories, chapters, comments, forums, spaces, profiles, usernames, pictures and private messages. They apply in the same way to anything you made yourself and anything made with AI. They apply to staff accounts too.
 
 ## 1. Fiction is free, people are real
 
@@ -27,16 +27,17 @@ They apply everywhere: stories, chapters, comments, forums, spaces, profiles, us
 
 **Full text**
 
-A villain can be hateful. A narrator can do terrible things. A poem can sit with despair. That’s literature, and it’s welcome here when it is rated and labelled honestly.
+Characters can hate, and narrators can do terrible things. A poem can be about despair and offer no comfort. All of this is welcome here when you rate and label it honestly.
 
-Political ideas of every kind are welcome too. You can discuss them, criticise them or show them in a story, including through characters who believe them. The same rule applies to every side: what we don’t allow is using a story, a poem or a post to spread hate or push people towards it.
+Political ideas of every kind are welcome too. You can discuss them, criticise them or show them in a story, including through characters who believe them. The same rule applies to every side. You can’t use a story, a poem or a post to spread hate or push people towards it.
 
-We ask one question of dark content: is it there to tell a story, or to harm? Content is not allowed, whatever its rating, when it:
+We ask one question of dark content. Is it there to tell a story, or to harm? Content is not allowed, whatever its rating, when it:
 
 - sexualises anyone under 18, in any way (section 3);
-- gives real, usable instructions for serious harm: making weapons or explosives, suicide or self-harm methods, or hiding abuse;
+- gives real, usable instructions for serious harm. Examples are making weapons or explosives, suicide or self-harm methods, or hiding abuse;
 - praises or recruits for terrorist or violent extremist groups or real attacks;
-- promotes extremism for its own sake, from any side, or encourages hatred, discrimination or violence against people for who they are, hate crimes included;
+- promotes extremism for its own sake, from any side;
+- encourages hatred, discrimination or violence against people for who they are, hate crimes included;
 - attacks, threatens or sexualises a real person, or shares their private information;
 - exists only to shock or degrade, with no story around it.
 
@@ -55,7 +56,7 @@ Not allowed:
 
 - bullying, harassment, insults or getting others to pile on someone;
 - threats of any kind, including “jokes” that sound like threats;
-- hate: attacking or demeaning people because of race, ethnicity, nationality, religion, disability, sex, gender identity, sexual orientation, age or any similar trait;
+- hate, which means attacking or demeaning people because of race, ethnicity, nationality, religion, disability, sex, gender identity, sexual orientation, age or any similar trait;
 - following someone around ghemotoc after they blocked you, or using another account to reach them;
 - usernames, pen names or avatars that are hateful, sexual or pretend to be our staff or ghemotoc.
 
@@ -69,24 +70,24 @@ Not allowed:
 
 **Full text**
 
-ghemotoc has young readers and writers as well as adults. Keeping young people safe comes first. These are never allowed, and we report them to the authorities where the law says so:
+ghemotoc has young readers and writers as well as adults. Keeping young people safe comes first. We never allow the things below, and we report them to the authorities where the law says so:
 
-- Sexual content involving anyone under 18, real or fictional, in words or pictures. Stories may tell of abuse and coercion and what they do to people, and characters aged 16 or 17 can have relationships, feelings and kisses, and the story can say that something happened between them. But no story may describe sexual activity involving anyone under 18 in an explicit or eroticised way. A story about abuse or coercion, or that says something sexual happened, is rated Young Adult or Adult and carries a content note.
-- Grooming: an adult trying to build a private relationship with someone under 18, for example by asking for pictures, personal details or secrecy, or asking them to move to another app.
+- Sexual content involving anyone under 18, real or fictional, in words or pictures. Stories may tell of abuse and coercion and what they do to people. Characters aged 16 or 17 can have relationships, feelings and kisses. The story can say that something happened between them. But no story may describe sexual activity involving anyone under 18 in an explicit or eroticised way. Rate a story Young Adult or Adult if it is about abuse or coercion, or says something sexual happened. Add a content note too.
+- Grooming: an adult trying to build a private relationship with someone under 18. For example, the adult asks for pictures, personal details or secrecy, or asks them to move to another app.
 - Sharing or threatening to share anyone’s intimate images.
 - Real threats to hurt someone, or plans to.
 
-Pictures. Any picture is fine as long as it never shows a real person and is never nude or sexual, Adult stories included, drawings too.
+Pictures. You can upload any picture that shows no real person and is never nude or sexual. This applies to Adult stories and to drawings too.
 
 Private information. Don’t share anyone’s address, phone number, email, school, real name or photos without their permission. If you’re under 18, keep your own off your profile and public posts.
 
 Messages. Adults can never message anyone under 16. If you’re 16 or 17, messages from adults are off unless you turn them on. Nobody on ghemotoc can see how old you are.
 
-Spaces. Spaces made by under-16s are only for under-16s; spaces made by people 16 or over are only for people 16 or over. Class spaces are by invitation, with the teacher and pupils together.
+Spaces. Spaces made by under-16s are only for under-16s. Spaces made by people 16 or over are only for people 16 or over. Class spaces are by invitation, with the teacher and pupils together.
 
 Self-harm and suicide. Stories can explore them with care and the right rating. Nothing may encourage them or show how. If someone tells you they’re in danger, report it and we’ll help. If it’s urgent, call your local emergency number (112 across the EU).
 
-Scams and illegal goods. Don’t try to get money, passwords or personal details from people, and don’t sell or promote anything illegal, such as drugs or weapons.
+Scams and illegal goods. Don’t try to get money, passwords or personal details from people. Don’t sell or promote anything illegal, such as drugs or weapons.
 
 ## 4. Your own work, honestly labelled
 
@@ -98,7 +99,7 @@ Scams and illegal goods. Don’t try to get money, passwords or personal details
 
 **Full text**
 
-Post your own work. Don’t copy other people’s writing or pictures and pass them off as yours. Short quotes are fine if you name the author and source. If a story copies a published work, readers can report it as “Copied from a published work”; if we confirm it, we add a note or remove it.
+Post your own work. Don’t copy other people’s writing or pictures and pass them off as yours. Short quotes are fine if you name the author and source. If a story copies a published work, readers can report it as “Copied from a published work”. If we confirm it, we add a note or remove the story.
 
 Fan fiction and parody are welcome when they are your own writing, aren’t sold and don’t copy long passages of the original. Label them and don’t pretend they’re official.
 
@@ -106,16 +107,24 @@ Real-person fiction about public figures is allowed when clearly marked as ficti
 
 AI. Say whether AI helped: “No AI”, “AI for brainstorming or outlining” or “Partly AI-written”.
 
-Ratings. Rate every story by its strongest part. If you’re not sure, pick the higher rating. We may raise a rating that’s too low and tell you why; we never lower yours.
+Ratings. Rate every story by its strongest part. If you’re not sure, pick the higher rating. If a rating is too low, we may raise it, and we tell you why. We never lower yours.
 
 - **Everyone.** Who can read it: anyone old enough to join, and fine for class. Can include: mild violence and peril, some swearing, romance without sexual detail, sad or scary themes.
-- **Young Adult.** Who can read it: 16 and over. Can include: strong swearing, more intense violence, sex mentioned but not described, drugs and alcohol, self-harm handled with care, with a content note where needed.
+- **Young Adult.** Who can read it: 16 and over. Can include: strong swearing, more intense violence, sex mentioned but not described, drugs and alcohol. It can also include self-harm handled with care, with a content note where needed.
 - **Adult.** Who can read it: 18 and over. Can include: explicit sex between adults, graphic violence, the Erotica genre (which always sets Adult).
-- **Never, in any rating:** sexual content involving anyone under 18; real instructions for harm; hate or harassment of real people; nude or sexual pictures.
+- **Never, in any rating:** sexual content involving anyone under 18, real instructions for harm, hate or harassment of real people, nude or sexual pictures.
 
 ## 5. Play fair
 
-Don’t fake popularity or game the system. Not allowed: bots or extra accounts; read, like or follow swaps; buying or selling reads, follows or accounts; spam, chain messages or bulk follows; posting the same story many times; tags that don’t fit a story; and stories or posts made only to send people to another site.
+Don’t fake popularity or cheat. We don’t allow:
+
+- bots or extra accounts;
+- read, like or follow swaps;
+- buying or selling reads, follows or accounts;
+- spam, chain messages or bulk follows;
+- posting the same story many times;
+- tags that don’t fit a story;
+- stories or posts made only to send people to another site.
 
 ## 6. If you see something wrong
 
@@ -126,13 +135,13 @@ Don’t fake popularity or game the system. Not allowed: bots or extra accounts;
 
 **Full text**
 
-Every story, chapter, comment, profile, space, thread, post, picture and message has a Report button. No account? Use the public report form; it takes every kind of report, including copyright and a child’s safety. We confirm we got your report and tell you what we decided.
+Every story, chapter, comment, profile, space, thread, post, picture and message has a Report button. No account? Use the public report form. It takes every kind of report, including copyright and a child’s safety. We confirm we got your report and tell you what we decided.
 
-You can block anyone from their profile or a conversation. They can’t message, mention or follow you, and they aren’t told.
+You can block anyone from their profile or a conversation. They can’t message, mention or follow you. We don’t tell them.
 
-The person you report is never told who reported them. Reports about a child’s safety can be sent without giving your name.
+We never tell the person you report who reported them. You can report a child’s safety without giving your name.
 
-Report, don’t take matters into your own hands: don’t name, shame or pile on someone you think broke the rules. Please report honestly. Reporting the same person again and again without reason is itself against the rules, and we may pause your reporting for a while.
+If you think someone broke the rules, report it. Don’t name them, shame them or get others to pile on. Report honestly. Reporting the same person again and again without reason also breaks the rules, and we may pause your reporting for a while.
 
 ## 7. If you break the rules
 
@@ -145,9 +154,23 @@ Report, don’t take matters into your own hands: don’t name, shame or pile on
 
 **Full text**
 
-Closed at once. Sexual content involving a child, grooming, terrorist content, real threats, sharing intimate images, a false date of birth, hiding where you are when you join (for example with a VPN), getting round an age check, a parent’s or guardian’s consent or a ban, using someone else’s account or identity, and buying or selling accounts close the account straight away, with no warning. We may tell the police.
+Closed at once. These close the account straight away, with no warning:
 
-Warnings first. For the rest of these guidelines we first try to understand what happened. We weigh how serious it is, whether it happened before, the harm it caused and whether it looks deliberate. If the content is fine, we do nothing. Otherwise we may add a label or a note, raise the rating, limit who sees it, or remove it or the exact part that breaks the rules. Each breach is also a strike, and a strike stays on the account for 12 months:
+- sexual content involving a child, or grooming;
+- terrorist content;
+- real threats;
+- sharing intimate images;
+- a false date of birth;
+- hiding where you are when you join, for example with a VPN;
+- getting round an age check, a parent’s or guardian’s consent or a ban;
+- using someone else’s account or identity;
+- buying or selling accounts.
+
+We may tell the police.
+
+Warnings first. For the rest of these guidelines we first try to understand what happened. We look at how serious it is, whether it happened before, the harm it caused and whether it looks deliberate. If the content is fine, we do nothing.
+
+If it breaks the rules, we may add a label or a note, raise the rating or limit who sees it. We may also remove it, or the exact part that breaks the rules. Each breach is also a strike, and a strike stays on the account for 12 months:
 
 1. First strike: a warning, and we explain what to change.
 1. Second strike: a warning and a limit for 7 days, for example no comments or messages.
@@ -156,10 +179,11 @@ Warnings first. For the rest of these guidelines we first try to understand what
 
 A serious breach can skip steps.
 
-We always tell you what we did, why, and whether an automatic tool was involved. You can ask us to look again within six months; where possible a different moderator decides. The Terms (sections 8 and 9) and the Notice and action policy have every detail.
+We always tell you what we did, why, and whether an automatic tool was involved. You can ask us to look again within six months. Where possible, a different moderator decides. Sections 8 and 9 of the Terms have every detail.
 
 ## Drafting notes for the lawyer
 
+- Version 1.0 (22 December 2026): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). The link to the Notice and action policy, which is not published, is gone.
 - Version 1.0 (10 December 2026) keeps every rule in version 0.3 and adds a values opening, a test for dark themes in fiction, what each rating allows, real-person fiction, AI-made content, platform manipulation, reporter anonymity and a step-by-step enforcement ladder. Ratings use the names Everyone, Young Adult and Adult (Robert, 3 Dec 2026); the age rules behind them don't change. The ratings are a list, not a table, because the Legal centre shows no tables.
 - No public text names a fixed joining age (Robert, 10 Dec 2026, 10:41 UTC): "Everyone" is for anyone old enough to join.
 - Section 6: reporter anonymity and anonymous child-safety reports (DSA art. 16); unfounded reports (DSA art. 23(2), good practice).
