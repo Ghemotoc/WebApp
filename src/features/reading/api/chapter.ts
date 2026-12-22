@@ -15,6 +15,8 @@
  * A story in several languages (TRANSLATE-1b): the answer lists the languages with each one's
  * address for this same chapter (`editions`), and a chapter the edition doesn't have yet comes
  * back as `missingTranslation` with no text (…_translate1_01_story_editions.sql).
+ * The answers' own shapes are chapterAnswerSchema and missingTranslationAnswerSchema in
+ * src/schemas/readingAnswers.ts (APPS-3b), imported as types only; the apps' Kotlin classes come from them.
  */
 import { embedViewsFromJson, type EmbedView } from '@/features/embeds/api/embeds';
 import { pictureViewsFromJson, type PictureView } from '@/features/pictures/api/pictures';
@@ -23,6 +25,11 @@ import type { Json } from '@/lib/database.types';
 import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
 import type { AppSupabaseClient } from '@/lib/supabase';
 import { readStoredCast, type CastMember } from '@/schemas/playCast';
+import type {
+  ChapterAnswer,
+  MissingTranslationAnswer,
+  NextChapterAnswer,
+} from '@/schemas/readingAnswers';
 
 import type { ReadSource } from '../lib/readSource';
 
@@ -58,23 +65,13 @@ export interface NextChapter {
   isLast: boolean;
 }
 
-/** The database's JSON for the next scheduled chapter. */
-export interface NextChapterRow {
-  number: number;
-  /** CHAPTER-KINDS: missing from answers saved before it. */
-  kind?: string;
-  kind_number?: number | null;
-  scheduled_for: string;
-  is_last: boolean;
-}
-
 /**
  * The next scheduled chapter in the app's shape.
  *
  * @param row - next_chapter from get_chapter() or get_story_page(); missing in older answers
  * @returns the chapter, or null
  */
-export function nextChapterFrom(row: NextChapterRow | null | undefined): NextChapter | null {
+export function nextChapterFrom(row: NextChapterAnswer | null | undefined): NextChapter | null {
   if (row === null || row === undefined) return null;
   return {
     number: row.number,
@@ -200,80 +197,6 @@ export interface ReaderChapter {
   missingTranslation: MissingTranslation | null;
 }
 
-/** The shape get_chapter() answers, as JSON. */
-interface ChapterRow {
-  story: {
-    slug: string;
-    title: string;
-    language_code: string;
-    writer: { display_name: string; handle: string; classic_author?: unknown };
-    /** HISTDOC-1: missing from answers saved before it. */
-    historical_document?: unknown;
-  };
-  id: string;
-  code: string;
-  title: string;
-  number: number;
-  total: number;
-  /** CALM-6: missing from answers saved before it (prefetch caches). */
-  last_chapter_number?: number | null;
-  /** CHAPTER-KINDS: missing from answers saved before it. */
-  kind?: string;
-  kind_number?: number | null;
-  last_kind_number?: number | null;
-  next_kind?: string | null;
-  next_kind_number?: number | null;
-  next_chapter?: NextChapterRow | null;
-  previous_code: string | null;
-  next_code: string | null;
-  published_at: string | null;
-  edited_at: string | null;
-  minutes_to_read: number;
-  is_owner: boolean;
-  needs_sign_in: boolean;
-  is_teaser: boolean;
-  text_continues: boolean;
-  /** GAPS-15: missing from answers saved before the switch existed (prefetch caches). */
-  app_only?: boolean;
-  /** CALM-9m: missing from answers saved before it. */
-  needs_adult_answer?: boolean;
-  /** MATURE-1: missing from answers saved before it. */
-  mature_gate?: string | null;
-  is_poem?: boolean;
-  /** LAYOUTS-3: missing from answers saved before it. */
-  layout?: string;
-  play_cast?: Json;
-  /** COOK-1: a recipe's or how-to's fields, only with the whole text. */
-  layout_fields?: unknown;
-  poem_alignment?: string;
-  /** NEWLOOK-7b (board D15): missing from answers saved before it. */
-  show_line_numbers?: boolean;
-  body: string | null;
-  pictures?: Json;
-  embeds?: Json;
-  /** TRANSLATE-1a: missing from answers saved before it. */
-  editions?: unknown;
-  edition?: unknown;
-}
-
-/** The shape get_chapter() answers for a chapter the edition doesn't have yet. */
-interface MissingChapterRow {
-  missing_translation: true;
-  story: ChapterRow['story'];
-  number: number;
-  total: number;
-  original: { slug: string; language_code: string; code: string; title: string | null };
-  translated_through: number;
-  last_chapter_number?: number | null;
-  kind?: string;
-  kind_number?: number | null;
-  last_kind_number?: number | null;
-  translator_name: string | null;
-  previous_number: number | null;
-  previous_code: string | null;
-  editions?: unknown;
-}
-
 /**
  * The chapter's kind and its numbers among chapters only (CHAPTER-KINDS). An answer saved before
  * the kinds (a prefetch cache) numbered every chapter, so its own numbers still hold.
@@ -283,7 +206,7 @@ interface MissingChapterRow {
  */
 function kindFactsFrom(
   row: Pick<
-    ChapterRow,
+    ChapterAnswer,
     'kind' | 'kind_number' | 'last_kind_number' | 'number' | 'last_chapter_number'
   >,
 ): Pick<ReaderChapter, 'kind' | 'kindNumber' | 'lastKindNumber'> {
@@ -307,13 +230,13 @@ function kindFactsFrom(
  * @param row - get_chapter()'s answer
  * @returns nextKind and nextKindNumber
  */
-function nextKindFrom(row: ChapterRow): Pick<ReaderChapter, 'nextKind' | 'nextKindNumber'> {
+function nextKindFrom(row: ChapterAnswer): Pick<ReaderChapter, 'nextKind' | 'nextKindNumber'> {
   if (row.kind === undefined) return { nextKind: 'chapter', nextKindNumber: row.number + 1 };
   return { nextKind: chapterKindOf(row.next_kind), nextKindNumber: row.next_kind_number ?? null };
 }
 
 /** The story part of an answer, in the app's shape. */
-function storyFrom(story: ChapterRow['story']): ReaderChapter['story'] {
+function storyFrom(story: ChapterAnswer['story']): ReaderChapter['story'] {
   return {
     slug: story.slug,
     title: story.title,
@@ -332,7 +255,7 @@ function storyFrom(story: ChapterRow['story']): ReaderChapter['story'] {
  * @param row - the database's answer
  * @returns the chapter with missingTranslation set
  */
-function missingChapterFrom(row: MissingChapterRow): ReaderChapter {
+function missingChapterFrom(row: MissingTranslationAnswer): ReaderChapter {
   return {
     story: storyFrom(row.story),
     id: '',
@@ -422,9 +345,9 @@ export async function chapterFromAnswer(
   if (data === null || data === undefined) return null;
   // TRANSLATE-1b: this language edition doesn't have the chapter yet.
   if ((data as { missing_translation?: boolean }).missing_translation === true) {
-    return missingChapterFrom(data as MissingChapterRow);
+    return missingChapterFrom(data as MissingTranslationAnswer);
   }
-  const row = data as ChapterRow;
+  const row = data as ChapterAnswer;
   return {
     ...chapterFactsFrom(row),
     // Signed addresses for the pictures the reader may see; Storage refuses the others.
@@ -438,7 +361,7 @@ export async function chapterFromAnswer(
 
 /** The chapter's own facts, everything but pictures, cards and editions. */
 function chapterFactsFrom(
-  row: ChapterRow,
+  row: ChapterAnswer,
 ): Omit<ReaderChapter, 'pictures' | 'embeds' | 'editions' | 'edition' | 'missingTranslation'> {
   return {
     story: storyFrom(row.story),
@@ -456,7 +379,8 @@ function chapterFactsFrom(
     publishedAt: row.published_at,
     editedAt: row.edited_at,
     minutesToRead: row.minutes_to_read,
-    isOwner: row.is_owner,
+    // The database answers null for a visitor: there is no caller to compare the writer with.
+    isOwner: row.is_owner === true,
     needsSignIn: row.needs_sign_in,
     isTeaser: row.is_teaser,
     appOnly: row.app_only === true,

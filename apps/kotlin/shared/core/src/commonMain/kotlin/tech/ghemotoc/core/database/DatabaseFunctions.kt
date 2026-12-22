@@ -557,6 +557,22 @@ object HubPromptPicksRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function landing_passage(). */
+object LandingPassageRpc {
+    /** The name to call it by. */
+    const val NAME = "landing_passage"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("skip_slug") val skipSlug: String? = null,
+        @SerialName("wanted_language") val wantedLanguage: String? = null,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function like_chapter(). */
 object LikeChapterRpc {
     /** The name to call it by. */

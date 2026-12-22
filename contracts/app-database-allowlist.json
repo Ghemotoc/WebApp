@@ -61,6 +61,7 @@
     "get_story_page",
     "get_writer_profile",
     "hub_prompt_picks",
+    "landing_passage",
     "like_chapter",
     "like_story",
     "list_my_sessions",

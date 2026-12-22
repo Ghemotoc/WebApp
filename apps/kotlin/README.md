@@ -104,13 +104,18 @@ fails when they drift.
 `npm run apps:api` writes `shared/core/.../tech/ghemotoc/core/api/` from the zod schemas in
 `src/schemas/` that `contracts/app-api-allowlist.json` names: the bodies and answers of the
 website's `/api` calls (contact, embeds, picture check, age check) and the JSON kept in the
-database (a story's cover and settings, an avatar recipe, a play's cast). It also writes each one
-as JSON Schema in `contracts/api-schemas/`.
+database (a story's cover and settings, an avatar recipe, a play's cast, a recipe's fields) and,
+since APPS-3b, the answers of `get_story_page()` and `get_chapter()` (`ReadingAnswersApi.kt`, from
+`src/schemas/readingAnswers.ts`). `StoryRepository` returns them typed: `storyPage()` gives a
+`StoryPageAnswer`, `chapter()` a `ChapterReading` (`Open` or `NotTranslatedYet`), and
+`ChapterAnswer.readLayoutFields()` a recipe's or how-to's fields. It also writes each one as JSON Schema in `contracts/api-schemas/`.
 
 - One `<File>Api.kt` per schema file, such as `ContactApi.kt`, with one class per schema, such as
   `ContactRequest`. Property names are the JSON names; a field that takes a few values is a
   nested enum (`ContactRequest.Topic.BUG_REPORT`).
 - A choice of shapes is a sealed interface told apart by its `kind`, such as `StoryCover.Drawn`.
+- A choice of shapes no field tells apart (a recipe's heading row or ingredient row) is one class
+  whose missing fields are null.
 - A field that must hold one value (an avatar's `style`) is filled in and always sent; a field
   with a default may be left out; an optional field is null and left out.
 - Lengths, patterns and ranges are in each class's doc comment (`@property title at most 200
