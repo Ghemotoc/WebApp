@@ -134,7 +134,7 @@ The text of members’ stories (their chapters) is closed to every AI crawler we
 
 Search engines and AI tools can open a story’s front page and the profiles of adult members, so that people can find them. The front page shows the title, the writer’s pen name, the blurb and the tags. Public-domain classics are open to everyone.
 
-Forum posts. When you delete your account, your forum posts stay so that conversations still make sense, shown under “Deleted user”. The licence for those posts lasts as long as they stay up. Delete a post before you leave if you want it gone, or ask us to remove your personal information from it.
+Forum posts. When you delete your account, your forum posts stay so that conversations still make sense, shown under “Deleted account”. The licence for those posts lasts as long as they stay up. Delete a post before you leave if you want it gone, or ask us to remove your personal information from it.
 
 Your copy. You can download your stories as Word files from Settings at any time. Keep your own copy of anything that matters to you.
 
@@ -395,7 +395,7 @@ These terms are in Romanian and English, and both are equally valid. If they eve
 
 **Full text**
 
-Leaving. You can delete your account at any time from Settings. We switch it off straight away and delete it for good after 14 days. You can change your mind before then. Backups that still hold it are overwritten within 30 days after that. We delete your stories, chapters and comments with the account. Your forum posts stay under “Deleted user”. Download your data and stories first if you want them.
+Leaving. You can delete your account at any time from Settings. We switch it off straight away and delete it for good after 14 days. You can change your mind before then. Backups that still hold it are overwritten within 30 days after that. We delete your stories, chapters and comments with the account. Your forum posts stay under “Deleted account”. Download your data and stories first if you want them.
 
 Suspension. While your account is suspended you can still sign in, read, appeal and download your data. You can’t post, comment or message. We tell you how long it lasts.
 

@@ -176,7 +176,7 @@ Answering you. We answer support requests and data requests. Legal basis for sup
 
 Teacher badges and certificates. Checking that you teach, and printing certificates with your pen name or username. Legal basis: your consent for the Teacher badge; the contract with you for certificates (GDPR art. 6(1)(b)).
 
-Keeping forum posts after an account is deleted. So that conversations still make sense, posts stay under “Deleted user”. Legal basis: our legitimate interest in keeping discussions readable. You can ask us to remove personal information in them.
+Keeping forum posts after an account is deleted. So that conversations still make sense, posts stay under “Deleted account”. Legal basis: our legitimate interest in keeping discussions readable. You can ask us to remove personal information in them.
 
 Keeping records in case of a dispute. Keeping reports and decisions for a limited time after they close. Legal basis: our legitimate interest in being able to show what happened if a decision is challenged.
 
@@ -309,7 +309,7 @@ Ads. We don’t use your data to choose ads, for anyone.
 **In short**
 
 - Each kind of data has its own time limit, listed below. Reports are kept for 3 years after they close.
-- When you delete your account, we delete your data and your stories, apart from what the law says we must keep. Your forum posts stay, shown as “Deleted user”.
+- When you delete your account, we delete your data and your stories, apart from what the law says we must keep. Your forum posts stay, shown as “Deleted account”.
 - If nobody uses an account for 5 years, we email you and close it 30 days later. We delete it the same way 14 days after that. Its stories stay in a private archive for 5 more years.
 
 **Full text**
@@ -339,7 +339,7 @@ Parent or guardian consent
 What you make
 
 - Stories, chapters, comments and pictures: until you delete them, or until your account is deleted. Deleted items are removed from our systems within 30 days.
-- Forum posts: they stay after your account is deleted, shown under “Deleted user”, until a moderator or the space removes them.
+- Forum posts: they stay after your account is deleted, shown under “Deleted account”, until a moderator or the space removes them.
 - Points in a class, and the note of which chapters you opened there: deleted 30 days after the class is archived, or when you leave the class.
 - Private messages: deleted once both people have deleted the conversation.
 - Copies in backups: overwritten within 30 days.

@@ -132,7 +132,7 @@ Textul poveștilor membrilor (capitolele lor) este închis tuturor crawlerelor d
 
 Motoarele de căutare și instrumentele de IA pot deschide pagina de prezentare a unei povești și profilurile membrilor adulți, ca oamenii să le poată găsi. Pagina de prezentare arată titlul, pseudonimul scriitorului, descrierea și etichetele. Clasicii din domeniul public sunt deschiși tuturor.
 
-Postările de pe forum. Când îți ștergi contul, postările tale de pe forum rămân, ca discuțiile să aibă în continuare sens, și apar sub „Utilizator șters”. Licența pentru aceste postări durează cât timp rămân publicate. Șterge o postare înainte să pleci dacă vrei să dispară sau cere-ne să scoatem din ea informațiile tale personale.
+Postările de pe forum. Când îți ștergi contul, postările tale de pe forum rămân, ca discuțiile să aibă în continuare sens, și apar sub „Cont șters”. Licența pentru aceste postări durează cât timp rămân publicate. Șterge o postare înainte să pleci dacă vrei să dispară sau cere-ne să scoatem din ea informațiile tale personale.
 
 Copia ta. Îți poți descărca oricând poveștile ca fișiere Word din Setări. Păstrează-ți propria copie a tot ce contează pentru tine.
 
@@ -393,7 +393,7 @@ Acești termeni există în română și engleză și ambele versiuni au aceeaș
 
 **Text complet**
 
-Plecarea. Îți poți șterge contul oricând din Setări. Îl oprim imediat și îl ștergem definitiv după 14 zile. Până atunci te poți răzgândi. Copiile de siguranță care încă îl conțin sunt suprascrise în cel mult 30 de zile după aceea. Ștergem poveștile, capitolele și comentariile tale odată cu contul. Postările de pe forum rămân sub „Utilizator șters”. Descarcă-ți întâi datele și poveștile dacă le vrei.
+Plecarea. Îți poți șterge contul oricând din Setări. Îl oprim imediat și îl ștergem definitiv după 14 zile. Până atunci te poți răzgândi. Copiile de siguranță care încă îl conțin sunt suprascrise în cel mult 30 de zile după aceea. Ștergem poveștile, capitolele și comentariile tale odată cu contul. Postările de pe forum rămân sub „Cont șters”. Descarcă-ți întâi datele și poveștile dacă le vrei.
 
 Suspendarea. Cât timp contul tău e suspendat, te poți conecta în continuare, poți citi, contesta și descărca datele. Nu poți publica, comenta sau trimite mesaje. Îți spunem cât durează.
 
