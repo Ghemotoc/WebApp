@@ -244,6 +244,13 @@ export type NoticeType = (typeof noticeTypes)[number];
 export const noticePlaces = ['all', 'home'] as const;
 export type NoticePlace = (typeof noticePlaces)[number];
 
+/**
+ * Who sees a notice: everyone, or only people who are signed in (NOTICE-1; Robert, 22 Dec 2026).
+ * News about something only members have agreed to, such as a new Privacy notice, is for members.
+ */
+export const noticeAudiences = ['everyone', 'members'] as const;
+export type NoticeAudience = (typeof noticeAudiences)[number];
+
 /** A notice's text limit, in each language (proposal in S1-E11-10). */
 export const noticeTextLimit = 120;
 
@@ -255,6 +262,8 @@ export const noticeContentSchema = z.object({
   link: z.string().nullable().default(null),
   noticeType: z.enum(noticeTypes),
   showOn: z.enum(noticePlaces),
+  /** Notices written before NOTICE-1 have no audience: they stay for everyone. */
+  audience: z.enum(noticeAudiences).default('everyone'),
 });
 export type NoticeContent = z.infer<typeof noticeContentSchema>;
 
