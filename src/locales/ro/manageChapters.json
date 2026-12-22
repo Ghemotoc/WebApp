@@ -1,5 +1,6 @@
 {
-  "documentTitle": "Capitole",
+  "documentTitle": "{{title}} · Capitole",
+  "documentTitleLoading": "Capitole",
   "newChapter": "Capitol nou",
   "noChapters": "Niciun capitol încă",
   "note": "Trage un rând sau folosește Mai devreme și Mai târziu",

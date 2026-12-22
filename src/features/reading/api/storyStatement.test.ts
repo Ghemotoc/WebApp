@@ -30,6 +30,7 @@ describe('the story footer statement', () => {
         categorySlug: 'fiction',
         genre: 'Mystery',
         writerName: 'Lia Writes',
+        translatorName: null,
         languageCode: 'en',
         isMature: true,
       },

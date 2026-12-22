@@ -16,6 +16,8 @@ import { Link } from 'react-router';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { brand } from '@/config/brand';
 
+import { useSharedLinkTranslation } from '../registerSharedLinkTranslations';
+
 /** What the card needs. */
 interface SignUpPromptProps {
   storySlug: string;
@@ -30,6 +32,7 @@ interface SignUpPromptProps {
  */
 export function SignUpPrompt({ storySlug, chaptersAfter }: SignUpPromptProps) {
   const { t } = useTranslation('reading');
+  const { t: tSharedLink } = useSharedLinkTranslation();
   return (
     <section
       aria-labelledby="teaser-prompt-title"
@@ -37,16 +40,16 @@ export function SignUpPrompt({ storySlug, chaptersAfter }: SignUpPromptProps) {
     >
       <div className="flex flex-col gap-3">
         {chaptersAfter > 0 && (
-          <Eyebrow>{t('teaser.moreChapters', { count: chaptersAfter })}</Eyebrow>
+          <Eyebrow>{tSharedLink('teaser.moreChapters', { count: chaptersAfter })}</Eyebrow>
         )}
         <h2
           id="teaser-prompt-title"
           className="m-0 font-heading type-heading font-bold text-ink-heading"
         >
-          {t('teaser.promptTitle')}
+          {tSharedLink('teaser.promptTitle')}
         </h2>
         <p className="m-0 type-body leading-[1.6] text-ink-muted">
-          {t('teaser.promptBody', { productName: brand.productName })}
+          {tSharedLink('teaser.promptBody', { productName: brand.productName })}
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
           <Link
@@ -64,7 +67,7 @@ export function SignUpPrompt({ storySlug, chaptersAfter }: SignUpPromptProps) {
         </div>
       </div>
       <p className="m-0 border-t border-border pt-4 type-body text-ink-muted">
-        {t('teaser.appsNote', { productName: brand.productName })}
+        {tSharedLink('teaser.appsNote', { productName: brand.productName })}
       </p>
     </section>
   );

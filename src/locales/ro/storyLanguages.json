@@ -3,7 +3,7 @@
     "languages": "Limbi"
   },
   "page": {
-    "documentTitle": "Limbi · {{story}}",
+    "documentTitle": "{{story}} · Limbi",
     "heading": "Limbi",
     "intro": "Originalul și fiecare traducere a acestei povești.",
     "signedOut": "Intră în cont ca să gestionezi limbile unei povești.",

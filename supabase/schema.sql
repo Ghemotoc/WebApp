@@ -33510,7 +33510,11 @@ begin
     -- The username links to the profile; a classic's author has none (S1-E5-06).
     'writer', (select jsonb_build_object(
         'display_name', public.story_writer_name(story.id, profiles.handle, profiles.pen_name),
-        'handle', case when story.classic_author_id is null then profiles.handle end)
+        'handle', case when story.classic_author_id is null then profiles.handle end,
+        -- FOOTER-SEO-1: a translated classic's translator, for the full credit in the page's title
+        -- and the footer's statement; null for every other story.
+        'translator_name', (select works.translator_name from public.classic_works as works
+          where works.story_id = story.id))
       from public.profiles where profiles.id = story.user_id),
     'cover', jsonb_build_object(
       'kind', story.cover_kind, 'design', story.cover_design,

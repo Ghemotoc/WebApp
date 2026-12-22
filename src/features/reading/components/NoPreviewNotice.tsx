@@ -14,10 +14,10 @@
  * Who uses it: ChapterReaderPage and StoryPage, when their read answered nothing and
  * useStoryPreview() found a hidden rating.
  */
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import type { HiddenStoryPreview } from '../api/storyPreview';
+import { useSharedLinkTranslation } from '../registerSharedLinkTranslations';
 import { languageAttributes } from '@/lib/text-direction';
 
 /**
@@ -26,7 +26,7 @@ import { languageAttributes } from '@/lib/text-direction';
  * @returns the title as the page's H1, then the notice
  */
 export function NoPreviewNotice({ preview }: { preview: HiddenStoryPreview }) {
-  const { t } = useTranslation('reading');
+  const { t } = useSharedLinkTranslation();
   return (
     <div className="flex flex-col gap-6">
       <title>{preview.title}</title>

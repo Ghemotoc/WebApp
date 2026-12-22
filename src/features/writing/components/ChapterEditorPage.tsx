@@ -38,7 +38,6 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { Sheet } from '@/components/ui/Sheet';
-import { brand } from '@/config/brand';
 import { chapterHeading, chapterUnitOf, type ChapterUnit } from '@/lib/chapter-kinds';
 import { ChapterPlanPanel } from '@/features/atlas/components/ChapterPlanPanel';
 import { ChapterWordsLine } from '@/features/atlas/components/ChapterWordsLine';
@@ -658,20 +657,14 @@ const columnClasses = {
   focus: 'mx-auto flex w-full max-w-[800px] flex-col gap-6',
 };
 
-/** The browser tab's title ("Chapter title · Story · product") and the page's hidden h1. */
+/** The browser tab's title ("Editing Chapter title · Story", FOOTER-SEO-1) and the page's hidden h1. */
 function EditorDocumentTitle(props: { chapter: MyChapter; title: string; heading: string }) {
   const { chapter, title, heading } = props;
   const { t } = useEditorTranslation();
   const chapterName = title === '' ? heading : title;
   return (
     <>
-      <title>
-        {t('documentTitle', {
-          chapter: chapterName,
-          story: chapter.story.title,
-          productName: brand.productName,
-        })}
-      </title>
+      <title>{t('documentTitle', { chapter: chapterName, story: chapter.story.title })}</title>
       <h1 className="sr-only">{t('pageHeading')}</h1>
     </>
   );
