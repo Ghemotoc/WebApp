@@ -92,8 +92,6 @@
     <!-- %1 = number -->
     <string name="common__nav__messagesManyUnread">Messages, %1$s chats with new messages</string>
     <string name="common__nav__inbox">Inbox</string>
-    <!-- %1 = number -->
-    <string name="common__nav__inboxManyUnread">Inbox, %1$s new</string>
     <string name="common__nav__logIn">Log in</string>
     <string name="common__nav__joinFree">Join free</string>
     <string name="common__nav__search">Search</string>

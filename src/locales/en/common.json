@@ -102,7 +102,6 @@
     "inboxUnread_one": "Inbox, {{count}} new",
     "inboxUnread_few": "Inbox, {{count}} new",
     "inboxUnread_other": "Inbox, {{count}} new",
-    "inboxManyUnread": "Inbox, {{number}} new",
     "logIn": "Log in",
     "joinFree": "Join free",
     "search": "Search",

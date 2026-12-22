@@ -92,8 +92,6 @@
     <!-- %1 = number -->
     <string name="common__nav__messagesManyUnread">Mesaje, %1$s conversații cu mesaje noi</string>
     <string name="common__nav__inbox">Inbox</string>
-    <!-- %1 = number -->
-    <string name="common__nav__inboxManyUnread">Inbox, %1$s noi</string>
     <string name="common__nav__logIn">Conectează-te</string>
     <string name="common__nav__joinFree">Înscrie-te gratuit</string>
     <string name="common__nav__search">Caută</string>

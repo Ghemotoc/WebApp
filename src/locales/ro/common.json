@@ -102,7 +102,6 @@
     "inboxUnread_one": "Inbox, {{count}} nou",
     "inboxUnread_few": "Inbox, {{count}} noi",
     "inboxUnread_other": "Inbox, {{count}} de noi",
-    "inboxManyUnread": "Inbox, {{number}} noi",
     "logIn": "Conectează-te",
     "joinFree": "Înscrie-te gratuit",
     "search": "Caută",
