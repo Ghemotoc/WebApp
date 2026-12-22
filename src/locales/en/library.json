@@ -1,5 +1,5 @@
 {
-  "documentTitle": "Library",
+  "documentTitle": "Library · {{productName}}",
   "title": "Library",
   "signedOut": {
     "title": "Keep a library",

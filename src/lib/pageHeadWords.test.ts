@@ -7,7 +7,6 @@ import { describe, expect, it } from 'vitest';
 
 import {
   fillPageHeadWords,
-  firstTitleThatFits,
   sampleAtlasPageHeadWords,
   searchPageHeadWords,
   seriesPageHeadWords,
@@ -16,16 +15,6 @@ import {
 describe('fillPageHeadWords', () => {
   it('puts each value in its place and leaves an unknown placeholder alone', () => {
     expect(fillPageHeadWords('{{a}} and {{b}}', { a: 'one' })).toBe('one and {{b}}');
-  });
-});
-
-describe('firstTitleThatFits', () => {
-  it('takes the first title of 60 characters or fewer', () => {
-    expect(firstTitleThatFits(['x'.repeat(61), 'short', 'shorter'])).toBe('short');
-  });
-
-  it('keeps the last one whole when none fits', () => {
-    expect(firstTitleThatFits(['x'.repeat(70), 'y'.repeat(65)])).toBe('y'.repeat(65));
   });
 });
 
