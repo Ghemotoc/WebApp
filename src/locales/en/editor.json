@@ -1,5 +1,5 @@
 {
-  "documentTitle": "{{chapter}} · {{story}} · {{productName}}",
+  "documentTitle": "Editing {{chapter}} · {{story}}",
   "back": "Writer dashboard",
   "chapterNumber": "Chapter {{number}}",
   "newChapter": "New chapter",

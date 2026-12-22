@@ -1,5 +1,6 @@
 {
-  "documentTitle": "Chapters",
+  "documentTitle": "{{title}} · Chapters",
+  "documentTitleLoading": "Chapters",
   "newChapter": "New chapter",
   "noChapters": "No chapters yet",
   "note": "Drag a row, or use Earlier and Later",

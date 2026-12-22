@@ -29,7 +29,7 @@ interface StatementRow {
   is_listed: boolean;
   is_app_only?: boolean;
   blurb: string | null;
-  writer: { display_name: string; handle?: string | null } | null;
+  writer: { display_name: string; handle?: string | null; translator_name?: string | null } | null;
   category_slug: string | null;
   genre?: string | null;
 }
@@ -52,6 +52,7 @@ export function statementFromRow(row: StatementRow): StoryStatement | null {
       categorySlug: row.category_slug,
       genre: row.genre ?? null,
       writerName: row.writer.display_name,
+      translatorName: row.writer.translator_name ?? null,
       languageCode: row.language_code,
       // Robert, 11 Nov 2026: only 18+ says so, and never the rating itself.
       isMature: row.rating === '18_plus',

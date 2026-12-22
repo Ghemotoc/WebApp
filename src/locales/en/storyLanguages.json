@@ -3,7 +3,7 @@
     "languages": "Languages"
   },
   "page": {
-    "documentTitle": "Languages · {{story}}",
+    "documentTitle": "{{story}} · Languages",
     "heading": "Languages",
     "intro": "The original and every translation of this story.",
     "signedOut": "Log in to manage a story’s languages.",

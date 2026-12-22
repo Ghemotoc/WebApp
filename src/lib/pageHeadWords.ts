@@ -16,7 +16,7 @@
  */
 import englishSearchPages from '../locales/en/searchPages.json';
 import romanianSearchPages from '../locales/ro/searchPages.json';
-import { fitSearchTitle, searchTitleLength } from './searchTitle';
+import { firstTitleThatFits, fitSearchTitle } from './searchTitle';
 
 /** A page's search words: the full <title> and the description. */
 export interface PageHeadWords {
@@ -46,19 +46,6 @@ export function fillPageHeadWords(template: string, values: Record<string, strin
   return template.replace(/\{\{(\w+)\}\}/g, (placeholder, name: string) =>
     Object.hasOwn(values, name) ? (values[name] ?? '') : placeholder,
   );
-}
-
-/**
- * The first title that fits in 60 characters; when none does, the last (shortest) one, because
- * the work's own name is never cut (SEO doc: "keep the work's title and author and drop the
- * product name first").
- *
- * @param choices - the titles from longest to shortest
- * @returns the title to use
- */
-export function firstTitleThatFits(choices: readonly string[]): string {
-  const fitting = choices.find((choice) => choice.length <= searchTitleLength.longest);
-  return fitting ?? choices.at(-1) ?? '';
 }
 
 /**

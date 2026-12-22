@@ -373,8 +373,8 @@
     <string name="writing__cardColour__label">Culoarea cardurilor cu citate și imagini</string>
     <string name="writing__cardColour__ourDefault">Culoarea obișnuită</string>
     <string name="writing__cardColour__hint">Cardurile noi ale cititorilor pornesc în această culoare. Fiecare cititor poate alege alta.</string>
-    <!-- %1 = productName -->
-    <string name="writing__settings__documentTitle">Setările poveștii · %1$s</string>
+    <!-- %1 = title -->
+    <string name="writing__settings__documentTitle">%1$s · Setări</string>
     <string name="writing__settings__heading">Setările poveștii</string>
     <string name="writing__settings__save">Salvează modificările</string>
     <string name="writing__settings__saving">Se salvează…</string>
