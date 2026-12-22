@@ -8,7 +8,7 @@ desktop app in phase 3 (Robert, 16 Dec 2026).
 | --- | --- | --- |
 | `shared/core/` | Plain Kotlin rules every app shares, such as `layoutForWidth()` | APPS Core |
 | `shared/data/` | The data layer (APPS-3): `GhemotocBackend` (one Supabase client), the repositories, `ScreenState` and the view models | APPS Core |
-| `shared/ui/` | The Compose screens, starting from `App()`; the tabs and pushed screens in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`, `AppRoute`, `AppNavigator`, `RouteScreen()`); the shared Loading and Could not load states in `state/` (`ScreenStateContent()`, `LoadingPlaceholder()`, `SkeletonBlock()`, `CouldNotLoad()`) | area builders |
+| `shared/ui/` | The Compose screens, starting from `App()`; the tabs and pushed screens in `navigation/` (`TopLevelDestination`, `TabRoot()`, `SearchRoot()`, `AppRoute`, `AppNavigator`, `RouteScreen()`); the shared Loading and Could not load states in `state/` (`ScreenStateContent()`, `LoadingPlaceholder()`, `SkeletonBlock()`, `CouldNotLoad()`); Home in `home/`, story covers in `covers/`, story rows and shelves in `stories/` and shared pieces in `components/` (APPS-HUB-1) | area builders |
 | `androidApp/` | The Android frame: `MainActivity` hosts `PhoneFrame` (Material 3 bottom bar, one history per tab, predictive back, edge to edge; status and button bars in the lilac bar colour; the emblem app icon in `res/mipmap-anydpi/` and the opening screen in `res/values*/themes.xml`; bottom bar clear of the camera cut-out sideways; a double tap opens a screen once; no Google backup or phone-to-phone copy of app data, `res/xml/data_extraction_rules.xml`) | APPS Android |
 | `iosApp/` | The iPhone frame: Apple's own tab bar in SwiftUI (`Shell/RootTabView.swift`) hosts each tab's `TabRoot()` and `SearchRoot()` through the `SharedUi` framework, and `Shell/NavigationHost.swift` gives each tab its own `NavigationStack` for pushed `RouteScreen()`s; `Shell/AppDatabase.swift` builds the one `GhemotocBackend` at launch (APPS-IOS-8) | APPS Apple |
 
@@ -28,7 +28,7 @@ with APPS-2 and the builders.
 
 - `./gradlew :shared:core:jvmTest` runs the shared rules' tests.
 - `./gradlew :shared:data:jvmTest` runs the data layer's tests (no network: a fake stands in for the database).
-- `./gradlew :androidApp:testDebugUnitTest` runs the Android frame's routing tests.
+- `./gradlew :androidApp:testDebugUnitTest` runs the Android frame's routing tests and the shared screens' rules (covers, Home).
 - `./gradlew :androidApp:assembleDebug` builds the Android app.
 - CI runs both, plus the iPhone build on a Mac, in `.github/workflows/apps.yml`.
 

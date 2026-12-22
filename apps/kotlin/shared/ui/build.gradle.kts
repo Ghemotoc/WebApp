@@ -10,6 +10,8 @@ plugins {
     alias(libs.plugins.android.kmp.library)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.kotlin.compose)
+    // Reads the database functions' JSON into the screens' classes (APPS-HUB-1).
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -40,6 +42,9 @@ kotlin {
             api(libs.compose.material3)
             // The texts generated from src/locales (APPS-2b): read with stringResource(Res.string.…).
             implementation(libs.compose.components.resources)
+            // One view model per screen, and states collected only while the screen shows (APPS-HUB-1).
+            implementation(libs.lifecycle.viewmodel.compose)
+            implementation(libs.lifecycle.runtime.compose)
         }
     }
 }

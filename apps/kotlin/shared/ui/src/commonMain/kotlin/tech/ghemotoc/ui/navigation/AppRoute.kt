@@ -20,14 +20,14 @@ package tech.ghemotoc.ui.navigation
 sealed interface AppRoute {
     val key: String
 
-    /** A story's page. @property storyId the story's ID (a uuid). */
-    data class Story(val storyId: String) : AppRoute {
-        override val key: String get() = "$STORY/$storyId"
+    /** A story's page. @property storySlug the story's address, as get_story_page() takes it. */
+    data class Story(val storySlug: String) : AppRoute {
+        override val key: String get() = "$STORY/$storySlug"
     }
 
-    /** One chapter in the reader. @property storyId the story; @property chapterId the chapter. */
-    data class Chapter(val storyId: String, val chapterId: String) : AppRoute {
-        override val key: String get() = "$CHAPTER/$storyId/$chapterId"
+    /** One chapter in the reader. @property storySlug the story; @property chapterCode the chapter's code. */
+    data class Chapter(val storySlug: String, val chapterCode: String) : AppRoute {
+        override val key: String get() = "$CHAPTER/$storySlug/$chapterCode"
     }
 
     /** A writer's public profile. @property handle the writer's username, never their user ID. */
@@ -62,8 +62,8 @@ sealed interface AppRoute {
             // Step 2: each kind needs exactly its own number of non-empty parts.
             if (values.any { it.isEmpty() }) return null
             return when {
-                kind == STORY && values.size == 1 -> Story(storyId = values[0])
-                kind == CHAPTER && values.size == 2 -> Chapter(storyId = values[0], chapterId = values[1])
+                kind == STORY && values.size == 1 -> Story(storySlug = values[0])
+                kind == CHAPTER && values.size == 2 -> Chapter(storySlug = values[0], chapterCode = values[1])
                 kind == WRITER && values.size == 1 -> Writer(handle = values[0])
                 kind == SETTINGS && values.isEmpty() -> Settings
                 else -> null
