@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.5, 18 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.6, 22 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -36,7 +36,7 @@ Această notă se poate schimba. Dacă facem o schimbare importantă, îți spun
 - Emailul, parola, data nașterii, numele de utilizator și pseudonimul, dacă adaugi unul. Îți păstrăm parola într-o formă pe care nu o poate citi nimeni.
 - Ce scrii, comentezi și trimiți în mesaje și imaginile pe care le încarci.
 - În Regatul Unit, Australia și Brazilia, rezultatul verificării vârstei la Didit: a trecut sau nu. Niciodată fotografia.
-- Țara în care locuiești, pe care o alegi când te înscrii (îți propunem țara pe care o arată conexiunea), și provincia sau statul, dacă au reguli de vârstă proprii, cum ar fi Quebec. O folosim ca să aplicăm vârstele stabilite de lege acolo unde locuiești.
+- Țara ta, pe care o luăm din conexiunea ta când îți creezi contul. Dacă te-ai înscris până la 12 decembrie 2026, e posibil să o fi ales chiar tu, împreună cu provincia sau statul. Secțiunea 3 spune la ce o folosim.
 - Județul pe care îl alegi, dacă alegi unul.
 
 **Text complet**
@@ -61,7 +61,7 @@ Ce primim de la alții:
 - Didit: rezultatul verificării vârstei („13 ani sau peste”, „18 ani sau peste” sau nereușită), cum s-a făcut (estimare din selfie, act de identitate sau verificare făcută de un om) și data. Niciodată fotografia, actul sau o vârstă estimată.
 - Părintele sau tutorele tău, dacă ai sub vârsta de acord din țara ta: adresa lui de email și răspunsul lui, cu data și versiunea acestei note pe care a văzut-o.
 - Google, Microsoft sau Discord, dacă te conectezi cu ele: adresa ta de email și, doar dacă permiți, numele tău (de la Discord, numele de utilizator). Ele nu ne spun vârsta ta.
-- Conexiunea ta: când te înscrii, îți citim țara din conexiunea la internet ca să ți-o propunem și păstrăm doar codul țării. Pentru siguranță îți păstrăm adresa IP doar într-o formă amestecată, timp de 30 de zile. Dacă un cont nou se înscrie de pe aceeași adresă amestecată ca un cont interzis în ultimele 30 de zile, un moderator se uită la el; nimeni nu este blocat din cauza asta, pentru că școlile și familiile folosesc aceeași conexiune.
+- Conexiunea ta: când te înscrii, îți citim țara din conexiunea la internet și păstrăm doar codul țării. Pentru siguranță îți păstrăm adresa IP doar într-o formă amestecată, timp de 30 de zile. Dacă un cont nou se înscrie de pe aceeași adresă amestecată ca un cont interzis în ultimele 30 de zile, un moderator se uită la el; nimeni nu este blocat din cauza asta, pentru că școlile și familiile folosesc aceeași conexiune.
 - Cum funcționează aplicația pentru tine: de fiecare dată când aplicația cere ceva serverelor noastre, notăm ce fel de cerere a fost, dacă a mers, codul erorii, cât a durat, pagina pe care erai și versiunea aplicației, cu ID-ul contului tău dacă ești conectat. Niciodată ce ai trimis sau ce ai văzut. Doar proprietarul și administratorii se pot uita, fiecare privire la cererile unei persoane se notează, iar după 30 de zile ștergem totul.
 - Alți oameni: raportări despre tine sau conținutul tău și, într-un spațiu de clasă, ce adaugă profesorul tău.
 - Autorități: ordinele și cererile pe care ni le trimit.
@@ -111,7 +111,7 @@ Securitate și oprirea spamului. Adrese IP amestecate, limite la conectare și l
 
 Ca aplicația să funcționeze. Evidența cererilor aplicației (mai sus), ca să găsim și să reparăm defecte și să urmărim o problemă despre care ne spui. Temei legal: interesul nostru legitim de a avea o aplicație care funcționează.
 
-Țara ta. Nu ți-o cerem: o luăm din locul în care ești când îți creezi contul, din conexiunea ta, niciodată locul tău exact. Ea stabilește vârstele care ți se aplică: vârsta de la care te poți înscrie și vârsta sub care trebuie să fie de acord un părinte sau tutore. Temei legal: obligația noastră legală de a aplica regulile de vârstă de acolo unde locuiești și interesul nostru legitim.
+Țara ta. Nu ți-o cerem: o luăm din locul în care ești când îți creezi contul, din conexiunea ta, niciodată locul tău exact. Ea stabilește vârstele care ți se aplică: vârsta de la care te poți înscrie și vârsta sub care trebuie să fie de acord un părinte sau tutore. O folosim și ca să ascundem poveștile care nu sunt disponibile acolo unde ești și ca să numărăm citirile, aprecierile, comentariile și membrii pe țări, ca totaluri. Temei legal: obligația noastră legală de a aplica regulile de vârstă de acolo unde locuiești și, pentru celelalte folosiri, interesul nostru legitim de a respecta drepturile de autor și de a arăta ce e popular în fiecare țară.
 
 Să-ți spunem când deschidem în țara ta. Înainte să ai un cont, îți poți lăsa adresa de email pe pagina „Încă nu suntem deschiși în țara ta”. Îți trimitem un email ca s-o confirmi și, după ce ai confirmat-o, un email în ziua în care deschidem acolo. Temei legal: acordul tău, pe care îl dai când confirmi adresa și pe care îl poți retrage oricând cu linkul din email.
 
@@ -123,7 +123,7 @@ Păstrarea postărilor de pe forum după ștergerea unui cont. Ca discuțiile s�
 
 Păstrarea evidențelor în caz de dispută. Păstrarea raportărilor și deciziilor un timp limitat după închiderea lor. Temei legal: interesul nostru legitim de a putea arăta ce s-a întâmplat dacă o decizie este contestată.
 
-Numărarea a ce funcționează. Numărăm citirile, capitolele terminate, înscrierile, membrii activi, minutele petrecute în aplicație și citind și cititorii care revin ca totaluri, fără cookie-uri și fără să urmărim pe nimeni. Pentru asta păstrăm o singură dată pentru fiecare membru: ultima zi în care ai folosit aplicația, înlocuită în fiecare zi, niciodată o listă a zilelor sau a paginilor. Se șterge la 35 de zile după ultima ta vizită. Temei legal: interesul nostru legitim.
+Numărarea a ce funcționează. Numărăm citirile, capitolele terminate, înscrierile, membrii activi, minutele petrecute în aplicație și citind și cititorii care revin ca totaluri, fără cookie-uri și fără să urmărim pe nimeni. Pentru asta păstrăm o singură dată pentru fiecare membru: ultima zi în care ai folosit aplicația, înlocuită în fiecare zi, niciodată o listă a zilelor sau a paginilor. Se șterge la 35 de zile după ultima ta vizită. Numărăm și câți membri are fiecare țară și putem arăta acest total pe paginile noastre, doar pentru țările cu cel puțin cinci membri. Totalul include membri de toate vârstele și nu arată niciodată numele sau vârsta cuiva. Temei legal: interesul nostru legitim de a ști cum merge ghemotoc și de a arăta asta.
 
 Ștergerea conturilor pe care nu le folosește nimeni. Mai păstrăm și ultima zi în care te-ai conectat sau ai folosit aplicația, înlocuită de fiecare dată. Cât timp nimeni nu folosește un cont, îți trimitem un e-mail de reamintire o dată pe an și la fiecare 3 luni în al cincilea an. Dacă nimeni nu îl folosește timp de 5 ani, îți scriem că se închide în 30 de zile. În ziua în care se închide îți trimitem un link pentru descărcarea unei copii a datelor, care funcționează 14 zile după ce te conectezi; apoi contul este șters, cu tot ce e în el, la fel ca atunci când îl ștergi tu. Dacă te conectezi și folosești site-ul oricând până atunci, contul rămâne; doar descărcarea copiei nu îl păstrează. Arhiva de povești. Când un cont nefolosit este șters, păstrăm poveștile, capitolele și Atlasul lor (nu și imaginile) într-o arhivă privată încă 5 ani, ca autorul să le poată primi înapoi. Împreună cu ele păstrăm ce ne ajută să recunoaștem autorul: o formă amestecată a adresei de email (un hash, niciodată adresa însăși), data nașterii, pseudonimul și numele de utilizator. Nimeni nu citește arhiva, nici echipa noastră. Un cont nou cu aceeași adresă de email confirmată primește poveștile înapoi dacă spune data nașterii și pseudonimul, numele de utilizator sau titlul unei povești; trei încercări greșite blochează formularul o zi. Arhiva este ștearsă după 5 ani, când poveștile sunt aduse înapoi, când ne ceri să o ștergem sau dacă firma își încetează activitatea. Nimic nu se arhivează când îți ștergi singur contul. Temei legal pentru arhivă: interesul nostru legitim, și al autorului, de a nu-i pierde munca (art. 6 alin. (1) lit. (f) din GDPR); te poți opune oricând. Temei legal: păstrăm datele personale doar cât e nevoie de ele (art. 5 alin. (1) lit. (e) din GDPR).
 

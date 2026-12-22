@@ -212,6 +212,8 @@ function ThreadContent({
     // Board F05 (NEWLOOK-9b): the heading and posts in the main column, the facts in the 400 px
     // side column from 1200 px.
     <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
+      {/* FOOTER-SEO-1: the tab names the thread, then its forum once the forums have loaded. */}
+      <title>{forumName === '' ? thread.title : `${thread.title} · ${forumName}`}</title>
       <div className="flex min-w-0 flex-col gap-6">
         <ThreadHeader thread={thread} path={path} firstNewPost={firstNewPost} />
         <ForumPostingHint forumSlug={thread.forumSlug} />

@@ -4,12 +4,12 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import englishReading from '../src/locales/en/reading.json';
-import romanianReading from '../src/locales/ro/reading.json';
+import englishSharedLink from '../src/locales/en/sharedLink.json';
+import romanianSharedLink from '../src/locales/ro/sharedLink.json';
 import { SHARE_LINE_LENGTH, shareLine, type ShareLineFacts } from './share-line.ts';
 
-const english = englishReading.linkPreview;
-const romanian = romanianReading.linkPreview;
+const english = englishSharedLink.linkPreview;
+const romanian = romanianSharedLink.linkPreview;
 
 /** A story by inkwolf with a two-sentence blurb. */
 const story: ShareLineFacts = {

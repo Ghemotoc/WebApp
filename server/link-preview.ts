@@ -44,8 +44,10 @@
 // 'with'"), and every bundler that loads this file (Wrangler, Vite, Vitest) inlines the JSON anyway.
 import { fitSearchTitle } from '../src/lib/searchTitle';
 import englishReading from '../src/locales/en/reading.json';
+import englishSharedLink from '../src/locales/en/sharedLink.json';
 import englishWriting from '../src/locales/en/writing.json';
 import romanianReading from '../src/locales/ro/reading.json';
+import romanianSharedLink from '../src/locales/ro/sharedLink.json';
 import romanianWriting from '../src/locales/ro/writing.json';
 
 import { parseSpot, type SpotRange } from '../src/lib/chapter-blocks.ts';
@@ -55,7 +57,6 @@ import { bookContentsHtml, type BookChapter } from './book-contents-html.ts';
 import { moreLinksHtml, type MoreLink } from './story-more-links.ts';
 import {
   shortenForDescription,
-  statementPageTitle,
   statementSentence,
   statementClosingLine,
   statementText,
@@ -63,6 +64,7 @@ import {
   type StoryStatementFacts,
   type StoryStatementWords,
 } from '../src/lib/story-statement.ts';
+import { chapterPageTitle, storyPageTitle, workCredit } from '../src/lib/workCredit.ts';
 
 import { linkPreviewPalette } from './link-preview-palette.ts';
 import {
@@ -97,6 +99,8 @@ export interface LinkPreview {
   hidesText: boolean;
   blurb: string | null;
   writerName: string | null;
+  /** A translated classic's translator, for the full credit (FOOTER-SEO-1); null otherwise. */
+  translatorName?: string | null;
   cover: { kind: string; background: string | null } | null;
   chapterTitle: string | null;
   /** The story's category (genre) key, for example "fiction", or null. */
@@ -251,7 +255,8 @@ interface PreviewRow {
   hides_text: boolean;
   is_listed: boolean;
   blurb: string | null;
-  writer: { display_name: string; handle?: string | null } | null;
+  // FOOTER-SEO-1: translator_name is missing from a database from before part 3.
+  writer: { display_name: string; handle?: string | null; translator_name?: string | null } | null;
   cover: { kind: string; background: string | null } | null;
   category_slug: string | null;
   tags: string[] | null;
@@ -332,6 +337,7 @@ function previewFromRow(row: PreviewRow): Omit<LinkPreview, 'isChapter' | 'passa
     isListed: row.is_listed,
     blurb: row.blurb,
     writerName: row.writer?.display_name ?? null,
+    translatorName: row.writer?.translator_name ?? null,
     cover: row.cover,
     chapterTitle: row.chapter?.title ?? null,
     categorySlug: row.category_slug ?? null,
@@ -433,12 +439,12 @@ function bookLanguageAttribute(languageCode: string): string {
  * every other language; isWordedInRomanian()).
  *
  * @param languageCode - the story's language
- * @returns the reading namespace's linkPreview keys for that language
+ * @returns the sharedLink namespace's linkPreview keys for that language
  */
 function previewWords(languageCode: string) {
   return isWordedInRomanian(languageCode)
-    ? romanianReading.linkPreview
-    : englishReading.linkPreview;
+    ? romanianSharedLink.linkPreview
+    : englishSharedLink.linkPreview;
 }
 
 /**
@@ -538,6 +544,7 @@ export function statementFacts(preview: LinkPreview): StoryStatementFacts {
     categorySlug: preview.categorySlug,
     genre: preview.genre,
     writerName: preview.writerName ?? '',
+    translatorName: preview.translatorName ?? null,
     languageCode: preview.languageCode,
     isMature: preview.rating === '18_plus',
   };
@@ -602,28 +609,29 @@ export function cardDescription(preview: LinkPreview, siteName: string): string 
 }
 
 /**
- * The page's <title>: "Title by pen name, genre, site" for a story page that carries the
- * statement (CALM-9s); otherwise the link preview's title ("Story · Chapter"), with the writer and
- * the site's name where they fit (SEO-FIX-4).
+ * The page's <title>, naming the work on screen with its full credit (FOOTER-SEO-1, part 3; Robert,
+ * 19 Dec 2026): "Title by pen name, translated by name · site" for a story page and "Chapter ·
+ * Title by pen name, translated by name" for a chapter, each cut to 60 characters by its own rule
+ * (src/lib/workCredit.ts). The screens give the browser tab the same title once the app starts.
  *
  * @param preview - the story's preview
  * @param siteName - the product's name
  * @returns the title
  */
 export function pageTitle(preview: LinkPreview, siteName: string): string {
-  // SEO-FIX-4: a chapter's "Story · Chapter" adds the writer, then the site's name, while the
-  // title stays within about 60 characters (src/lib/searchTitle.ts); Bing found most chapter
-  // titles too short (14 Dec 2026).
-  if (preview.isChapter || !carriesStatement(preview)) {
-    const writerName = cardWriterName(preview);
-    return fitSearchTitle(
-      previewText(preview).title,
-      writerName === null ? [] : [writerName],
-      siteName,
-    );
+  // Step 1: a preview that names no writer has no credit, only the work and the site.
+  const writerName = cardWriterName(preview);
+  if (writerName === null) return fitSearchTitle(previewText(preview).title, [], siteName);
+  // Step 2: the credit in the story's language, as the footer's statement says it.
+  const credit = workCredit(
+    { title: preview.title, writerName, translatorName: preview.translatorName ?? null },
+    statementWords(preview.languageCode),
+  );
+  // Step 3: a chapter leads with its own title; a chapter without one shows the story's.
+  if (preview.chapterTitle === null || preview.chapterTitle === '') {
+    return storyPageTitle(credit, siteName);
   }
-  const words = statementWords(preview.languageCode);
-  return statementPageTitle(statementFacts(preview), words, siteName, categoryName(preview));
+  return chapterPageTitle(credit, preview.chapterTitle);
 }
 
 /**

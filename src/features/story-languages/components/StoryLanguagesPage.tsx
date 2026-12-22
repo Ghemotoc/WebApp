@@ -61,7 +61,12 @@ export function StoryLanguagesPage() {
   return (
     // Board D08's spacing: 32 px between the parts on a phone, 48 on a tablet, 64 on a computer.
     <PageContainer className="tmc-rise flex flex-col gap-8 pt-6 pb-12 md:gap-12 lg:gap-16 lg:pt-12 lg:pb-20">
-      <title>{t('page.documentTitle', { story: original?.title ?? '' })}</title>
+      {/* FOOTER-SEO-1: the tab names the story as soon as it is known. */}
+      <title>
+        {original === undefined
+          ? t('page.heading')
+          : t('page.documentTitle', { story: original.title })}
+      </title>
       <div className="flex flex-col gap-3">
         {original !== undefined && <LanguagesBreadcrumb story={original} />}
         <header className="flex flex-col gap-2">

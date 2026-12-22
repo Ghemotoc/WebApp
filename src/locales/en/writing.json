@@ -396,7 +396,7 @@
     "hint": "Readers’ new cards start in this colour. Each reader can pick another."
   },
   "settings": {
-    "documentTitle": "Story settings · {{productName}}",
+    "documentTitle": "{{title}} · Settings",
     "heading": "Story settings",
     "save": "Save changes",
     "saving": "Saving…",

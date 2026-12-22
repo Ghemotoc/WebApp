@@ -111,6 +111,7 @@ export const appFiles: readonly string[] = [
   'safety',
   'search',
   'settingsReading',
+  'sharedLink',
   'sharing',
   'sketch',
   'spaces',
