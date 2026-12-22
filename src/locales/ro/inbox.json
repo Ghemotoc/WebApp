@@ -1,6 +1,6 @@
 {
   "title": "Inbox",
-  "documentTitle": "Inbox",
+  "documentTitle": "Mesaje · {{productName}}",
   "signedOut": "Conectează-te ca să vezi Inbox-ul.",
   "logIn": "Conectează-te",
   "loadFailed": "Nu am putut încărca Inbox-ul. Încearcă din nou.",

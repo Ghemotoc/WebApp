@@ -3,7 +3,7 @@
 <resources>
     <string name="atlas__homeDocumentTitle">Atlasul poveștii</string>
     <!-- %1 = title -->
-    <string name="atlas__documentTitle">%1$s: Atlasul poveștii</string>
+    <string name="atlas__documentTitle">%1$s · Story Atlas</string>
     <string name="atlas__eyebrow">Atlasul poveștii</string>
     <string name="atlas__atAGlance">Pe scurt</string>
     <string name="atlas__glanceAside">Modificate recent</string>

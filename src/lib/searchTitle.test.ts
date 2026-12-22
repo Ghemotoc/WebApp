@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { fitSearchTitle, searchTitleLength } from './searchTitle';
+import { firstTitleThatFits, fitSearchTitle, searchTitleLength } from './searchTitle';
 import { searchTitleExtras } from './searchTitleWords';
 
 describe('fitSearchTitle', () => {
@@ -85,5 +85,15 @@ describe('the short form for categories (SEO-FIX-5; form words since SEARCHWORDS
     expect(fitSearchTitle('Free stories', ['free stories'], 'SiteName')).toBe(
       'Free stories · SiteName',
     );
+  });
+});
+
+describe('firstTitleThatFits', () => {
+  it('takes the first title of 60 characters or fewer', () => {
+    expect(firstTitleThatFits(['x'.repeat(61), 'short', 'shorter'])).toBe('short');
+  });
+
+  it('keeps the last one whole when none fits', () => {
+    expect(firstTitleThatFits(['x'.repeat(70), 'y'.repeat(65)])).toBe('y'.repeat(65));
   });
 });

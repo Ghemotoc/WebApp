@@ -24,6 +24,7 @@ import { useParams } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { brand } from '@/config/brand';
 import { ThreadList } from '@/features/forums/components/ThreadList';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 
@@ -124,13 +125,22 @@ function SpaceContent({ space }: { space: Space }) {
 }
 
 /**
- * A class space has its own page (board G03, BOOKS-8); every other space keeps this one.
+ * A class space has its own page (board G03, BOOKS-8); every other space keeps this one. Both name
+ * the space in the browser tab (FOOTER-SEO-1).
  *
  * @returns the class's content or the space's
  */
 function SpaceOrClass({ space }: { space: Space }) {
-  if (space.kind === 'class') return <ClassSpaceContent space={space} />;
-  return <SpaceContent space={space} />;
+  return (
+    <>
+      <title>{`${space.name} · ${brand.productName}`}</title>
+      {space.kind === 'class' ? (
+        <ClassSpaceContent space={space} />
+      ) : (
+        <SpaceContent space={space} />
+      )}
+    </>
+  );
 }
 
 /**

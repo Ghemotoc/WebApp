@@ -373,8 +373,8 @@
     <string name="writing__cardColour__label">Colour for quote and picture cards</string>
     <string name="writing__cardColour__ourDefault">Default</string>
     <string name="writing__cardColour__hint">Readers’ new cards start in this colour. Each reader can pick another.</string>
-    <!-- %1 = productName -->
-    <string name="writing__settings__documentTitle">Story settings · %1$s</string>
+    <!-- %1 = title -->
+    <string name="writing__settings__documentTitle">%1$s · Settings</string>
     <string name="writing__settings__heading">Story settings</string>
     <string name="writing__settings__save">Save changes</string>
     <string name="writing__settings__saving">Saving…</string>

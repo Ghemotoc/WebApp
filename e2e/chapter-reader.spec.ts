@@ -128,8 +128,8 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await page.getByRole('link', { name: 'Caietele bunicii' }).click();
     await expect(page).toHaveURL(`/s/${slug}/readera1`);
 
-    // The header (board B02, NEWLOOK-5b): the place over the title as H1, and no byline: the
-    // minutes are in the reader's bar and the writer in About this story at the chapter's end.
+    // The header (board B02, NEWLOOK-5b): the place over the title as H1, then the work's credit
+    // (FOOTER-SEO-1), which the browser tab carries too; the minutes stay in the reader's bar.
     await expect(page.locator('header').getByText('Chapter 1', { exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { level: 1, name: 'Caietele bunicii' })).toBeVisible();
     await expect(page.getByText('by Lia Scrie · 9 Oct 2026 · 3 min read')).toHaveCount(0);

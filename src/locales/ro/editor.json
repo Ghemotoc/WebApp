@@ -1,5 +1,5 @@
 {
-  "documentTitle": "{{chapter}} · {{story}} · {{productName}}",
+  "documentTitle": "Editezi {{chapter}} · {{story}}",
   "back": "Panoul autorului",
   "chapterNumber": "Capitolul {{number}}",
   "newChapter": "Capitol nou",
