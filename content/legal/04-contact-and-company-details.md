@@ -135,7 +135,7 @@ The company being set up for ghemotoc is not registered yet. When it is, its nam
 
 ## Drafting notes for the lawyer
 
-- Version 1.0 (22 December 2026): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). The link to the Notice and action policy, which is not published, is gone.
+- Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). The link to the Notice and action policy, which is not published, is gone.
 - Points of contact must be easily accessible and kept up to date (DSA art. 11(2), 12(2)); the app needs the same page one tap from Settings (S1-E14-02).
 - Section 1 (For users): DSA art. 12: single point of contact for users, chosen by electronic means and user-friendly, not solely automated (art. 12(1)). Support tickets: S1-E11-13 (17 Oct 2026); Contact us: S1-E14-04.
 - Section 1 (For users): First-reply target is a proposal of one working day in S1-E11-13, not decided: placeholder.
