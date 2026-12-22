@@ -117,11 +117,11 @@ select is((select array_agg(card ->> 'slug') from jsonb_array_elements(public.st
   array['scrisori-din-cutia-postala-seed03'], 'Stories like this lists the story the same readers finished');
 reset role;
 
--- An 18+ story is in nobody's row a visitor sees.
-update public.stories set rating = '18_plus' where id = '00000000-0000-4000-9000-000000000003';
+-- A 16+ story is in nobody's row a visitor sees.
+update public.stories set rating = '16_plus' where id = '00000000-0000-4000-9000-000000000003';
 select pg_temp.sign_out();
 select is(jsonb_array_length(public.stories_like_this('statia-meteo-seed01') -> 'stories'), 0,
-  'a visitor isn''t shown an 18+ story like this one');
+  'a visitor isn''t shown a 16+ story like this one');
 select is(jsonb_array_length(public.stories_like_this('scrisori-din-cutia-postala-seed03') -> 'stories'), 0,
   'and gets no row beside a story they may not see');
 reset role;
