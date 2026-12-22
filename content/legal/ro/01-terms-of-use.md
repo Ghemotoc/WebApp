@@ -68,9 +68,9 @@ Atunci îți putem cere să-ți confirmi vârsta cu Didit sau cu un om din echip
 
 Ești părinte sau tutore? Dacă crezi că copilul tău s-a înscris cu o dată a nașterii falsă, scrie-ne și ne ocupăm.
 
-Verificarea vârstei în Regatul Unit, Australia și Brazilia. Legea din aceste țări cere platformelor să verifice vârsta cum trebuie. De aceea, dacă te înscrii din una dintre ele, Didit îți verifică vârsta la înscriere. Tu alegi cum: un selfie rapid care îți estimează vârsta sau un act de identitate.
+Verificarea vârstei în Regatul Unit, Australia și Brazilia. Legea din aceste țări cere platformelor să verifice vârsta cum trebuie. De aceea, dacă te înscrii din una dintre ele, Didit îți verifică vârsta la înscriere. Îți faci un selfie rapid pe pagina Didit. Didit îți estimează vârsta din el.
 
-Didit ne spune doar rezultatul (de exemplu „18 ani sau peste”), cum s-a făcut verificarea și când. Nu primim niciodată fotografia sau actul. Până trece o verificare, poți doar să citești.
+Didit ne spune doar rezultatul (de exemplu „18 ani sau peste”), cum s-a făcut verificarea și când. Nu primim niciodată fotografia. Până trece o verificare, poți doar să citești.
 
 Uneori estimarea nu se potrivește cu data nașterii pe care ai dat-o. Nu închidem niciodată un cont doar din cauza estimării. Deschidem un tichet de asistență și îți cerem o dovadă a vârstei. Trimite documentul întreg, nu o copie acoperită sau tăiată. Un om din echipa noastră îl verifică. Nota de confidențialitate explică asta la „Dovada vârstei”.
 

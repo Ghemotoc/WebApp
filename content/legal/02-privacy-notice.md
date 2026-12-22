@@ -62,7 +62,7 @@ What you give us:
 
 What we get from others:
 
-- Didit: the result of your age check, which is “13 or over”, “18 or over” or failed. We also get the date and how the check was done (selfie estimate, ID document or a check by a person). We never get the photo, the document or an estimated age.
+- Didit: the result of your age check, which is “13 or over”, “18 or over” or failed. We also get the date and how the check was done (selfie estimate or a check by a person). Didit never sends us the photo or the estimated age.
 - Your parent or guardian, if you’re under your country’s age for consent: their email address and their answer. We also keep the date and the version of this notice they saw.
 - Google, Microsoft or Discord, if you sign in with them: your email address. If you allow it, we also get your name (from Discord, your username). They don’t tell us your age.
 - Your country: when you sign up, we read it from your internet connection and keep only the country code. In Canada and the United States we also read your province or state. We keep its code only if that place has age rules of its own.
@@ -239,7 +239,7 @@ Protections for under-18s. If you’re under 18, your settings start at the most
 
 Automatic decisions. We never let a computer alone make a decision about you that has legal or similarly serious effects. Some things are partly automatic, and a person is always available:
 
-- The age check. Didit’s selfie estimate decides which age group you’re in. If you disagree, you can use an ID document instead or ask for a check by one of our staff.
+- The age check. Didit’s selfie estimate decides which age group you’re in. If the result is wrong, you can ask one of our staff to check your age. They may ask you for proof of age.
 - The picture check. A flagged picture is only held back. A moderator decides what happens to it.
 
 What we never do. We don’t sell your data. We don’t use it to choose ads, for anyone. We don’t build a profile of you to decide what you see.
@@ -270,7 +270,7 @@ Our staff. Only staff who need your data for their job can see it. We log it whe
 
 Companies that work for us. These companies handle data only on our instructions, under a contract that protects it (a data processing agreement):
 
-- Didit (age check), in the EU (Ireland). Didit processes the selfie or document to check your age and keeps only what our contract with it allows.
+- Didit (age check), in the EU (Ireland). Didit processes the selfie to check your age and keeps only what our contract with it allows.
 - Arachnid Shield, run by the Canadian Centre for Child Protection (picture check against known child sexual abuse images). Pictures are checked in Canada.
 - Supabase (our database, sign-in and file storage), in the EU (Ireland).
 - Cloudflare (hosting for the website, through Cloudflare Pages), a US company covered by the EU–US Data Privacy Framework.
@@ -330,7 +330,7 @@ Age check
 
 - Your result, its method and its date: for as long as you have an account.
 - The temporary link between your account and your Didit session: deleted as soon as the result arrives.
-- At Didit: we delete the check, with its photo and document, as soon as we have the result. Didit deletes anything left after 30 days at the latest.
+- At Didit: we delete the check, with its photo, as soon as we have the result. Didit deletes anything left after 30 days at the latest.
 
 Parent or guardian consent
 

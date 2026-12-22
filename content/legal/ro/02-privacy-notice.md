@@ -60,7 +60,7 @@ Ce ne dai tu:
 
 Ce primim de la alții:
 
-- Didit: rezultatul verificării vârstei, adică „13 ani sau peste”, „18 ani sau peste” sau nereușită. Primim și data și felul în care s-a făcut verificarea (estimare din selfie, act de identitate sau verificare făcută de un om). Nu primim niciodată fotografia, actul sau o vârstă estimată.
+- Didit: rezultatul verificării vârstei, adică „13 ani sau peste”, „18 ani sau peste” sau nereușită. Primim și data și felul în care s-a făcut verificarea (estimare din selfie sau verificare făcută de un om). Didit nu ne trimite niciodată fotografia sau vârsta estimată.
 - Părintele sau tutorele tău, dacă ai sub vârsta de acord din țara ta: adresa lui de email și răspunsul lui. Păstrăm și data și versiunea acestei note pe care a văzut-o.
 - Google, Microsoft sau Discord, dacă te conectezi cu ele: adresa ta de email. Dacă permiți, primim și numele tău (de la Discord, numele de utilizator). Ele nu ne spun vârsta ta.
 - Țara ta: când te înscrii, o citim din conexiunea ta la internet și păstrăm doar codul țării. În Canada și Statele Unite citim și provincia sau statul. Îi păstrăm codul doar dacă locul acela are reguli de vârstă proprii.
@@ -237,7 +237,7 @@ Protecții pentru cei sub 18 ani. Dacă ai sub 18 ani, setările tale pornesc de
 
 Decizii automate. Nu lăsăm niciodată doar un calculator să ia o decizie despre tine care are efecte juridice sau la fel de serioase. Unele lucruri sunt parțial automate și un om este mereu disponibil:
 
-- Verificarea vârstei. Estimarea din selfie a Didit decide în ce grupă de vârstă ești. Dacă nu ești de acord, poți folosi în schimb un act de identitate sau poți cere o verificare făcută de cineva din echipa noastră.
+- Verificarea vârstei. Estimarea din selfie a Didit decide în ce grupă de vârstă ești. Dacă rezultatul e greșit, poți cere ca un om din echipa noastră să-ți verifice vârsta. Îți poate cere o dovadă a vârstei.
 - Verificarea imaginilor. O imagine semnalată este doar oprită. Un moderator decide ce se întâmplă cu ea.
 
 Ce nu facem niciodată. Nu îți vindem datele. Nu le folosim ca să alegem reclame, pentru nimeni. Nu îți facem un profil ca să decidem ce vezi.
@@ -268,7 +268,7 @@ Echipa noastră. Îți văd datele doar cei din echipă care au nevoie de ele pe
 
 Companiile care lucrează pentru noi. Aceste companii folosesc datele doar după instrucțiunile noastre, cu un contract care le protejează (un acord de prelucrare a datelor):
 
-- Didit (verificarea vârstei), în UE (Irlanda). Didit prelucrează selfie-ul sau actul ca să-ți verifice vârsta și păstrează doar ce îi permite contractul cu noi.
+- Didit (verificarea vârstei), în UE (Irlanda). Didit prelucrează selfie-ul ca să-ți verifice vârsta și păstrează doar ce îi permite contractul cu noi.
 - Arachnid Shield, administrat de Canadian Centre for Child Protection (verificarea imaginilor față de imagini cunoscute cu abuz sexual asupra copiilor). Imaginile sunt verificate în Canada.
 - Supabase (baza noastră de date, conectarea și stocarea fișierelor), în UE (Irlanda).
 - Cloudflare (găzduirea site-ului, prin Cloudflare Pages), o companie americană acoperită de Cadrul UE-SUA privind protecția datelor (Data Privacy Framework).
@@ -328,7 +328,7 @@ Verificarea vârstei
 
 - Rezultatul, metoda și data: cât timp ai un cont.
 - Legătura temporară dintre contul tău și sesiunea ta Didit: ștearsă imediat ce sosește rezultatul.
-- La Didit: ștergem verificarea, cu fotografia și actul, imediat ce primim rezultatul. Didit șterge orice a rămas după cel mult 30 de zile.
+- La Didit: ștergem verificarea, cu fotografia, imediat ce primim rezultatul. Didit șterge orice a rămas după cel mult 30 de zile.
 
 Acordul părintelui sau tutorelui
 

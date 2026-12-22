@@ -70,9 +70,9 @@ We may then ask you to confirm your age with Didit or with a person on our team.
 
 Are you a parent or guardian? If you think your child joined with a false date of birth, write to us and we’ll act on it.
 
-The age check in the UK, Australia and Brazil. The law in these countries asks platforms to check age properly. So if you join from one of them, Didit checks your age when you sign up. You choose how: a quick selfie that estimates your age, or an ID document.
+The age check in the UK, Australia and Brazil. The law in these countries asks platforms to check age properly. So if you join from one of them, Didit checks your age when you sign up. You take a quick selfie on Didit’s page. Didit estimates your age from it.
 
-Didit tells us only the result (for example “18 or over”), how the check was done and when. We never get the photo or the document. Until a check passes, you can only read.
+Didit tells us only the result (for example “18 or over”), how the check was done and when. We never get the photo. Until a check passes, you can only read.
 
 Sometimes the estimate doesn’t match the date of birth you gave. We never close an account because of the estimate alone. We open a support ticket and ask you for proof of age. Send the whole document, not a covered or cropped copy. A person on our team checks it. The Privacy notice explains this under “Proof of age”.
 
