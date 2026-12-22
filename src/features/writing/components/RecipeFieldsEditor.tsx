@@ -9,32 +9,28 @@
  * Who uses it: ChapterEditorPage (passed to EditorPaper as `recipeEditor`). What it calls:
  * RecipeFactsEditor, IngredientRowsEditor, RecipeStepsEditor and RecipeTipsEditor.
  */
-import { Notice } from '@/components/ui/Notice';
-
 import type { RecipeFieldsState } from '../hooks/useRecipeFields';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
 import { IngredientRowsEditor } from './IngredientRowsEditor';
+import { MissingPartsList } from './MissingPartsList';
 import { RecipeFactsEditor } from './RecipeFactsEditor';
 import { RecipeStepsEditor } from './RecipeStepsEditor';
 import { RecipeTipsEditor } from './RecipeTipsEditor';
 
 /** After a refused publish: what still has to be filled in, as a list at the top. */
-function MissingList({ recipe }: { recipe: RecipeFieldsState }) {
+function MissingRecipeParts({ recipe }: { recipe: RecipeFieldsState }) {
   const { t } = useEditorTranslation();
   const { missing, emptySteps } = recipe.problems;
-  if (!recipe.isShowingProblems || (missing.length === 0 && emptySteps.length === 0)) return null;
+  if (!recipe.isShowingProblems) return null;
   return (
-    <Notice tone="error" title={t('recipe.missingTitle')}>
-      <ul className="m-0 mt-2 pl-6">
-        {missing.map((part) => (
-          <li key={part}>{t(`recipe.missing.${part}`)}</li>
-        ))}
-        {emptySteps.map((number) => (
-          <li key={`step-${number}`}>{t('recipe.stepEmpty', { number })}</li>
-        ))}
-      </ul>
-    </Notice>
+    <MissingPartsList
+      title={t('recipe.missingTitle')}
+      parts={[
+        ...missing.map((part) => t(`recipe.missing.${part}`)),
+        ...emptySteps.map((number) => t('recipe.stepEmpty', { number })),
+      ]}
+    />
   );
 }
 
@@ -48,7 +44,7 @@ export function RecipeFieldsEditor({ recipe }: { recipe: RecipeFieldsState }) {
   const { t } = useEditorTranslation();
   return (
     <div className="mt-6 flex flex-col gap-8" aria-label={t('recipe.label')} role="group">
-      <MissingList recipe={recipe} />
+      <MissingRecipeParts recipe={recipe} />
       <RecipeFactsEditor recipe={recipe} />
       <IngredientRowsEditor recipe={recipe} />
       <RecipeStepsEditor recipe={recipe} />

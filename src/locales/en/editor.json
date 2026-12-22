@@ -101,9 +101,7 @@
       "notActive": "This account can’t publish yet.",
       "originalNotPublished": "Publish the original chapter first.",
       "notLast": "A later chapter is out or scheduled, so this can’t be the last.",
-      "failed": "Couldn’t do that. Try again.",
-      "recipeIncomplete": "Finish the recipe first: the list at its top says what’s missing.",
-      "howToIncomplete": "Finish the guide first: the list at its top says what’s missing."
+      "failed": "Couldn’t do that. Try again."
     },
     "webReadingNote": "Logged-in readers read it in the browser until the apps arrive. Copying is harder; screenshots still work.",
     "lastSwitch": "This is the last chapter",

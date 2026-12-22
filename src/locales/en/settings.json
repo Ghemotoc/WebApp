@@ -73,7 +73,7 @@
       },
       "recipe_templates": {
         "label": "Recipe and how-to templates",
-        "description": "Offers the Recipe layout on Non-fiction chapters. Chapters already set to Recipe or How-to keep their layout either way."
+        "description": "Offers the Recipe and How-to layouts on Non-fiction chapters. Chapters already set to Recipe or How-to keep their layout either way."
       }
     }
   },
