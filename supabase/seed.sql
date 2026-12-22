@@ -507,3 +507,11 @@ update public.feature_flags set is_enabled = false where key = 'didit_live';
 -- it off inside its own transaction to prove the no-check path.
 update public.feature_flags set is_enabled = false where key = 'picture_uploads';
 update public.feature_flags set is_enabled = true where key = 'picture_check';
+-- The one-off site notice about Privacy notice 1.6 has already ended locally and in CI
+-- (LEGAL-COUNTRY-1, migration …101306): it shows for 30 days on the live site, but the older tests
+-- expect no notice until they publish their own, and tests must not change on the day it ends.
+-- supabase/tests/database/564-privacy-1-6-and-site-notice.test.sql brings it back inside its own
+-- transaction to prove what visitors read.
+update public.cms_versions
+set show_from = public.romania_today() - 2, show_until = public.romania_today() - 1
+where content_kind = 'notice' and entry_key = 'privacy-notice-1-6';
