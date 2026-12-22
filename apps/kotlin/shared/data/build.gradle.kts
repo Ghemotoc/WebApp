@@ -40,7 +40,7 @@ kotlin {
             implementation(libs.supabase.auth)
             implementation(libs.supabase.postgrest)
             implementation(libs.supabase.storage)
-            // The one request to the website when joining, and SHA-256 for the wrong-try count.
+            // The requests to the website when joining, and the hashes for the wrong-try count and leak check.
             implementation(libs.ktor.client.core)
             implementation(libs.okio)
         }

@@ -24,6 +24,7 @@ internal class BackendServices(
     val auth: AuthCalls,
     val files: FileAddresses,
     val connection: ConnectionSource,
+    val leakedHashes: LeakedHashSource,
 )
 
 /** The repositories every screen reads from, over one Supabase client. */
@@ -38,7 +39,8 @@ class GhemotocBackend private constructor(services: BackendServices) {
     val signIn: SignInRepository = SignInRepository(services.auth, calls)
 
     /** Joining. */
-    val signUp: SignUpRepository = SignUpRepository(services.auth, calls, services.connection)
+    val signUp: SignUpRepository =
+        SignUpRepository(services.auth, calls, services.connection, services.leakedHashes)
 
     /** Story pages and chapters. */
     val stories: StoryRepository = StoryRepository(calls)
@@ -74,6 +76,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 auth = SupabaseAuthCalls(client),
                 files = SupabaseFileAddresses(client),
                 connection = WebsiteConnectionSource(),
+                leakedHashes = WebsiteLeakedHashSource(),
             )
             return GhemotocBackend(services)
         }
@@ -91,7 +94,16 @@ class GhemotocBackend private constructor(services: BackendServices) {
             calls: DatabaseCalls,
             auth: AuthCalls = UnavailableAuthCalls,
             files: FileAddresses = UnavailableFileAddresses,
-        ): GhemotocBackend =
-            GhemotocBackend(BackendServices(session, calls, auth, files, connection = { SignUpConnection() }))
+        ): GhemotocBackend {
+            val services = BackendServices(
+                session = session,
+                calls = calls,
+                auth = auth,
+                files = files,
+                connection = { SignUpConnection() },
+                leakedHashes = { null },
+            )
+            return GhemotocBackend(services)
+        }
     }
 }

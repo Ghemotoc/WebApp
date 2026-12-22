@@ -200,6 +200,9 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
   session; offline changes nothing.
 - Joining (APPS-3c): `signUp.withPassword()` or `withCode()` with `JoinAnswers`. The country comes signed
   from the website's `/api/signup-context`, never from the phone. The rules are the database's.
+  `withPassword()` first checks for a leaked password as the website does (APPS-3e, `PasswordLeak.kt`):
+  only 5 characters of the password's hash leave the phone, and `JoinResult.LeakedPassword` asks for
+  another password. The website's Join form uses a password and an emailed link, so follow that.
 - iPhone (APPS-IOS-8): `iosApp/Configuration/Config.xcconfig` has `DATABASE_HOST` (the host without
   `https://`, because `//` starts an xcconfig comment) and `DATABASE_PUBLIC_KEY`, both empty in the repository.
   Copy `Database.example.xcconfig` to `Database.xcconfig` (git-ignored) to fill them in. At launch

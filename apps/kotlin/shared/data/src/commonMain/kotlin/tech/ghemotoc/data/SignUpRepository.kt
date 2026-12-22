@@ -67,6 +67,9 @@ sealed interface JoinResult {
     /** The password is too easy to guess. */
     data object WeakPassword : JoinResult
 
+    /** The password is in a known data leak: ask for another one. */
+    data object LeakedPassword : JoinResult
+
     /** Too many tries for now: wait a little. */
     data object TooManyTries : JoinResult
 
@@ -94,10 +97,16 @@ class SignUpRepository(
     private val auth: AuthCalls,
     private val calls: DatabaseCalls,
     private val connection: ConnectionSource,
+    private val leakedHashes: LeakedHashSource,
 ) {
     /** Joins with an email address and password; the email asks to confirm the address. */
-    suspend fun withPassword(email: String, password: String, answers: JoinAnswers): JoinResult =
-        joinByEmail(email.trim(), answers) { address, data -> auth.signUpWithPassword(address, password, data) }
+    suspend fun withPassword(email: String, password: String, answers: JoinAnswers): JoinResult {
+        // A leaked password never makes an account, on the website and here alike (S1-E2-01).
+        if (leakedHashes.hasLeaked(password)) return JoinResult.LeakedPassword
+        return joinByEmail(email.trim(), answers) { address, data ->
+            auth.signUpWithPassword(address, password, data)
+        }
+    }
 
     /** Joins with an email address and no password; the email holds a six-digit code. */
     suspend fun withCode(email: String, answers: JoinAnswers): JoinResult =

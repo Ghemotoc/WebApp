@@ -20,8 +20,16 @@ private val answers = JoinAnswers(
 private val fromRomania = ConnectionSource { SignUpConnection("RO", "signed country", "signed connection") }
 
 /** A joining repository where throwaway addresses are [isAllowed] and [auth] answers the rest. */
-private fun joining(auth: AuthCalls, isAllowed: Boolean = true) =
-    SignUpRepository(auth, DatabaseByName(mapOf("email_domain_allowed" to "$isAllowed")), fromRomania)
+private fun joining(
+    auth: AuthCalls,
+    isAllowed: Boolean = true,
+    leakedHashes: LeakedHashSource = LeakedHashSource { null },
+) = SignUpRepository(
+    auth,
+    DatabaseByName(mapOf("email_domain_allowed" to "$isAllowed")),
+    fromRomania,
+    leakedHashes,
+)
 
 class SignUpRepositoryTest {
     @Test
@@ -38,6 +46,15 @@ class SignUpRepositoryTest {
             "signup_ip" to "signed connection",
         )
         assertEquals(expected.mapValues { (_, value) -> JsonPrimitive(value) }, auth.signUpData?.toMap())
+    }
+
+    @Test
+    fun aLeakedPasswordIsRefusedBeforeAnyAccountIsMade() = runTest {
+        val auth = FakeAuthCalls()
+        val leaked = LeakedHashSource { "$REST_OF_PASSWORD_HASH:9545824" }
+        val result = joining(auth, leakedHashes = leaked).withPassword(EMAIL, "password", answers)
+        assertEquals(JoinResult.LeakedPassword, result)
+        assertTrue(auth.made.isEmpty())
     }
 
     @Test
@@ -78,7 +95,7 @@ class SignUpRepositoryTest {
         )
         expected.forEach { (answer, result) ->
             val calls = DatabaseByName(mapOf("finish_social_sign_up" to answer))
-            val joining = SignUpRepository(FakeAuthCalls(), calls, fromRomania)
+            val joining = SignUpRepository(FakeAuthCalls(), calls, fromRomania) { null }
             assertEquals(result, joining.finishWithCompany(answers), answer)
         }
     }
@@ -87,7 +104,7 @@ class SignUpRepositoryTest {
     fun decidingNotToJoinSignsTheAccountOut() = runTest {
         val auth = FakeAuthCalls()
         val calls = DatabaseByName(mapOf("cancel_social_sign_up" to ""))
-        assertEquals(DataResult.Success(Unit), SignUpRepository(auth, calls, fromRomania).cancelWithCompany())
+        assertEquals(DataResult.Success(Unit), SignUpRepository(auth, calls, fromRomania) { null }.cancelWithCompany())
         assertEquals(listOf("sign out"), auth.made)
     }
 }
