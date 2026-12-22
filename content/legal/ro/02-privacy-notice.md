@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.2, 22 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.1, 22 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -60,7 +60,7 @@ Ce ne dai tu:
 
 Ce primim de la alții:
 
-- Didit: rezultatul verificării vârstei, adică „13 ani sau peste”, „18 ani sau peste” sau nereușită. Primim și data și felul în care s-a făcut verificarea (estimare din selfie sau verificare făcută de un om). Didit nu ne trimite niciodată fotografia sau vârsta estimată.
+- Didit: rezultatul verificării vârstei, adică „13 ani sau peste”, „18 ani sau peste” sau nereușită. Primim și data și felul în care s-a făcut verificarea (estimare din selfie sau verificare făcută de un om). Didit nu ne trimite niciodată fotografia. Serverul nostru citește vârsta estimată o singură dată, ca să o compare cu data nașterii, și nu o păstrează niciodată.
 - Părintele sau tutorele tău, dacă ai sub vârsta de acord din țara ta: adresa lui de email și răspunsul lui. Păstrăm și data și versiunea acestei note pe care a văzut-o.
 - Google, Microsoft sau Discord, dacă te conectezi cu ele: adresa ta de email. Dacă permiți, primim și numele tău (de la Discord, numele de utilizator). Ele nu ne spun vârsta ta.
 - Țara ta: când te înscrii, o citim din conexiunea ta la internet și păstrăm doar codul țării. În Canada și Statele Unite citim și provincia sau statul. Îi păstrăm codul doar dacă locul acela are reguli de vârstă proprii.
@@ -119,9 +119,9 @@ Data nașterii. O folosim ca să aplicăm regulile de vârstă în ziua potrivit
 
 Temei legal: contractul cu tine (art. 6 alin. (1) lit. (b) din GDPR) și obligațiile noastre legale de a-i proteja pe minori (art. 6 alin. (1) lit. (c) din GDPR; art. 28 din DSA).
 
-Verificarea vârstei. Legea cere o verificare reală a vârstei în Regatul Unit, Australia și Brazilia. Dacă te înscrii din una dintre aceste țări, Didit îți verifică vârsta. Noi păstrăm rezultatul, cum s-a făcut și când. În alte țări îi cerem Didit o verificare doar dacă avem motive serioase să credem că o dată a nașterii e falsă (Termenii, secțiunea 2).
+Verificarea vârstei. Legea cere o verificare reală a vârstei în Regatul Unit, Australia și Brazilia. Dacă te înscrii din una dintre aceste țări, Didit îți verifică vârsta. Noi păstrăm rezultatul, cum s-a făcut și când. În alte țări nu există selfie. Folosim data nașterii pe care o dai. Dacă avem motive serioase să credem că e falsă, îți cerem o dovadă a vârstei (Termenii, secțiunea 2).
 
-Temei legal: obligația noastră legală în acele țări. Pentru estimarea din selfie, este acordul tău explicit, pe care ți-l cerem înainte de selfie (art. 9 alin. (2) lit. (a) din GDPR). Poți spune nu. Atunci ne poți trimite în schimb o dovadă a vârstei, iar un om din echipa noastră o verifică.
+Temei legal: obligația noastră legală în acele țări. Pentru estimarea din selfie, este acordul tău explicit pe ecranul Didit (art. 9 alin. (2) lit. (a) din GDPR).
 
 Dovada vârstei. Uneori trebuie să-ți verificăm vârsta de mână. De exemplu, o verificare a vârstei poate să nu se potrivească cu data nașterii pe care ai dat-o. Sau putem avea motive serioase să credem că o dată a nașterii e falsă. Atunci deschidem un tichet de asistență și îți cerem o dovadă a vârstei. Până decidem, poți doar să citești.
 

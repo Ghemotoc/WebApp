@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.2, 22 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.1, 22 December 2026. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -62,7 +62,7 @@ What you give us:
 
 What we get from others:
 
-- Didit: the result of your age check, which is “13 or over”, “18 or over” or failed. We also get the date and how the check was done (selfie estimate or a check by a person). Didit never sends us the photo or the estimated age.
+- Didit: the result of your age check, which is “13 or over”, “18 or over” or failed. We also get the date and how the check was done (selfie estimate or a check by a person). Didit never sends us the photo. Our server reads the estimated age once, to compare it with your date of birth, and never keeps it.
 - Your parent or guardian, if you’re under your country’s age for consent: their email address and their answer. We also keep the date and the version of this notice they saw.
 - Google, Microsoft or Discord, if you sign in with them: your email address. If you allow it, we also get your name (from Discord, your username). They don’t tell us your age.
 - Your country: when you sign up, we read it from your internet connection and keep only the country code. In Canada and the United States we also read your province or state. We keep its code only if that place has age rules of its own.
@@ -121,9 +121,9 @@ Your date of birth. We use it to apply the age rules on the right day. These rul
 
 Legal basis: the contract with you (GDPR art. 6(1)(b)) and our legal duties to protect minors (GDPR art. 6(1)(c); DSA art. 28).
 
-Checking your age. The law requires a real age check in the UK, Australia and Brazil. If you join from one of these countries, Didit checks your age. We keep the result, how it was done and when. In other countries we ask Didit to check only if we have good reason to think a date of birth is false (Terms, section 2).
+Checking your age. The law requires a real age check in the UK, Australia and Brazil. If you join from one of these countries, Didit checks your age. We keep the result, how it was done and when. In other countries there is no selfie. We use the date of birth you give. If we have good reason to think it is false, we ask you for proof of age (Terms, section 2).
 
-Legal basis: our legal duty in those countries. For the selfie estimate, it is your explicit consent, which we ask for before the selfie (GDPR art. 9(2)(a)). You can say no. You can then send us proof of age instead, and a person on our team checks it.
+Legal basis: our legal duty in those countries. For the selfie estimate, it is your explicit consent on Didit’s screen (GDPR art. 9(2)(a)).
 
 Proof of age. Sometimes we need to check your age by hand. For example, an age check may not match the date of birth you gave. Or we may have good reason to think a date of birth is false. We then open a support ticket and ask you for proof of age. Until we decide, you can only read.
 

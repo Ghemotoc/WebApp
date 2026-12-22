@@ -38,7 +38,7 @@ If you read ghemotoc without an account, sections 6, 7, 8 and 16 apply to you to
 
 - The minimum age to join depends on the country you live in. The “Ages by country” list under these terms shows it.
 - We ask for your full date of birth. It must be true. Nobody else on ghemotoc sees it.
-- In the UK, Australia and Brazil, Didit also checks your age when you join. We only get the result.
+- In the UK, Australia and Brazil, Didit also checks your age when you join. We only keep the result.
 - If your date of birth turns out to be false, we close the account.
 - If you’re under your country’s age for consent (16 in Romania), a parent or guardian also has to say yes.
 
@@ -66,13 +66,13 @@ Your date of birth must be true. A false date of birth breaks these terms. Somet
 - something you posted;
 - something you told us.
 
-We may then ask you to confirm your age with Didit or with a person on our team. While we check, you can only read. We close the account if the date was false, or if you don’t confirm your age within 14 days. The closing rules in section 15 then apply.
+We may then ask you for proof of age, and a person on our team checks it. While we check, you can only read. We close the account if the date was false, or if you don’t send proof of age within 14 days. The closing rules in section 15 then apply.
 
 Are you a parent or guardian? If you think your child joined with a false date of birth, write to us and we’ll act on it.
 
 The age check in the UK, Australia and Brazil. The law in these countries asks platforms to check age properly. So if you join from one of them, Didit checks your age when you sign up. You take a quick selfie on Didit’s page. Didit estimates your age from it.
 
-Didit tells us only the result (for example “18 or over”), how the check was done and when. We never get the photo. Until a check passes, you can only read.
+We keep only the result (for example “18 or over”), how the check was done and when. We never get the photo. Until a check passes, you can only read.
 
 Sometimes the estimate doesn’t match the date of birth you gave. We never close an account because of the estimate alone. We open a support ticket and ask you for proof of age. Send the whole document, not a covered or cropped copy. A person on our team checks it. The Privacy notice explains this under “Proof of age”.
 

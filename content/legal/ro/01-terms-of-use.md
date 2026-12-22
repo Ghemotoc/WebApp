@@ -36,7 +36,7 @@ Dacă citești ghemotoc fără cont, secțiunile 6, 7, 8 și 16 se aplică și �
 
 - Vârsta minimă de înscriere depinde de țara în care locuiești. Lista „Vârste pe țări” de sub acești termeni o arată.
 - Îți cerem data completă a nașterii. Trebuie să fie adevărată. Nimeni altcineva de pe ghemotoc nu o vede.
-- În Regatul Unit, Australia și Brazilia, Didit îți verifică și vârsta când te înscrii. Noi primim doar rezultatul.
+- În Regatul Unit, Australia și Brazilia, Didit îți verifică și vârsta când te înscrii. Noi păstrăm doar rezultatul.
 - Dacă data nașterii se dovedește falsă, închidem contul.
 - Dacă ai sub vârsta de acord din țara ta (16 ani în România), e nevoie și de acordul unui părinte sau tutore.
 
@@ -64,13 +64,13 @@ Data nașterii trebuie să fie adevărată. O dată a nașterii falsă încalcă
 - a ceva ce ai publicat;
 - a ceva ce ne-ai spus.
 
-Atunci îți putem cere să-ți confirmi vârsta cu Didit sau cu un om din echipa noastră. Cât timp verificăm, poți doar să citești. Închidem contul dacă data era falsă sau dacă nu îți confirmi vârsta în 14 zile. Se aplică atunci regulile de închidere din secțiunea 15.
+Atunci îți putem cere o dovadă a vârstei, pe care o verifică un om din echipa noastră. Cât timp verificăm, poți doar să citești. Închidem contul dacă data era falsă sau dacă nu trimiți dovada vârstei în 14 zile. Se aplică atunci regulile de închidere din secțiunea 15.
 
 Ești părinte sau tutore? Dacă crezi că copilul tău s-a înscris cu o dată a nașterii falsă, scrie-ne și ne ocupăm.
 
 Verificarea vârstei în Regatul Unit, Australia și Brazilia. Legea din aceste țări cere platformelor să verifice vârsta cum trebuie. De aceea, dacă te înscrii din una dintre ele, Didit îți verifică vârsta la înscriere. Îți faci un selfie rapid pe pagina Didit. Didit îți estimează vârsta din el.
 
-Didit ne spune doar rezultatul (de exemplu „18 ani sau peste”), cum s-a făcut verificarea și când. Nu primim niciodată fotografia. Până trece o verificare, poți doar să citești.
+Păstrăm doar rezultatul (de exemplu „18 ani sau peste”), cum s-a făcut verificarea și când. Nu primim niciodată fotografia. Până trece o verificare, poți doar să citești.
 
 Uneori estimarea nu se potrivește cu data nașterii pe care ai dat-o. Nu închidem niciodată un cont doar din cauza estimării. Deschidem un tichet de asistență și îți cerem o dovadă a vârstei. Trimite documentul întreg, nu o copie acoperită sau tăiată. Un om din echipa noastră îl verifică. Nota de confidențialitate explică asta la „Dovada vârstei”.
 
