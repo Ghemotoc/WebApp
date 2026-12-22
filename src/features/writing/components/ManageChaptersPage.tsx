@@ -266,7 +266,12 @@ export function ManageChaptersPage() {
 
   return (
     <PageContainer className="tmc-rise flex flex-col gap-8 pt-8 pb-12">
-      <title>{t('manageChapters:documentTitle')}</title>
+      {/* FOOTER-SEO-1: the tab names the story as soon as it is known. */}
+      <title>
+        {story === undefined
+          ? t('manageChapters:documentTitleLoading')
+          : t('manageChapters:documentTitle', { title: story.title })}
+      </title>
       {writing.isKnown && story === undefined && (
         <Notice tone="error">{t('settings.notFound')}</Notice>
       )}

@@ -1,0 +1,29 @@
+{
+  "teaser": {
+    "shared": "Trimis ție · capitolul {{number}} din {{total}}",
+    "sharedNumberOnly": "Trimis ție · capitolul {{number}}",
+    "sharedNamed": "Trimis ție · {{kindInSentence}}",
+    "firstPart": "Citești prima parte",
+    "moreChapters_one": "Încă un capitol",
+    "moreChapters_few": "Încă {{count}} capitole",
+    "moreChapters_other": "Încă {{count}} de capitole",
+    "promptTitle": "Conectează-te ca să citești mai departe",
+    "promptBody": "Cititul și scrisul pe {{productName}} sunt gratuite, fără reclame care te urmăresc. Intră în cont sau înscrie-te gratuit.",
+    "appsNote": "Deocamdată {{productName}} e pe web. Aplicațiile pentru calculator și telefon vin mai târziu.",
+    "noPreviewTitle": "Nicio previzualizare pentru această poveste",
+    "noPreviewBody_16_plus": "Clasificată 16+. Vizitatorii neconectați văd detaliile, nu textul.",
+    "noPreviewBody_18_plus": "Clasificată 18+. Vizitatorii neconectați văd detaliile, nu textul.",
+    "noPreviewLogIn": "Intră în cont să vezi dacă o poți citi"
+  },
+  "linkPreview": {
+    "byWriter": "de {{name}}",
+    "matureReaders": "Pentru cititori maturi",
+    "picture": "Imagine: {{alt}}",
+    "quoted": "„{{passage}}”",
+    "shareStory": "{{genre}} de {{name}}. Citește gratuit pe {{site}}.",
+    "shareStoryMature": "{{genre}} pentru cititori maturi, de {{name}}. Citește pe {{site}}.",
+    "shareChapter": "{{chapter}} din {{title}}, de {{name}}. Citește gratuit pe {{site}}.",
+    "shareClassic": "{{title}} de {{name}}. Citește clasicul întreg gratuit pe {{site}}.",
+    "storyWord": "poveste"
+  }
+}

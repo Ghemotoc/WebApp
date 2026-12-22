@@ -43,8 +43,10 @@ import { UnavailableHereNotice } from '@/features/country-block/components/Unava
 import { useUnavailableHere } from '@/features/country-block/hooks/useUnavailableHere';
 import { StorySuggestions } from '@/features/suggestions/components/StorySuggestions';
 import { RankBadges } from '@/features/tags/components/RankBadges';
+import { brand } from '@/config/brand';
 import { chapterUnitOf } from '@/lib/chapter-kinds';
 import { languageAttributes } from '@/lib/text-direction';
+import { storyPageTitle } from '@/lib/workCredit';
 
 import type { StoryPageData } from '../api/storyPage';
 import { cookbookKind } from '../lib/cookbookContents';
@@ -52,6 +54,7 @@ import { useMissingParts } from '../hooks/useMissingParts';
 import { useOpeningEdition } from '../hooks/useOpeningEdition';
 import { useStoryPage } from '../hooks/useStoryPage';
 import { useStoryPreview } from '../hooks/useStoryPreview';
+import { useWorkCredit } from '../hooks/useWorkCredit';
 
 import { NoPreviewNotice } from './NoPreviewNotice';
 import { ClassicContentsList } from './ClassicContentsList';
@@ -260,6 +263,21 @@ function StoryLowerRow({ story }: { story: StoryPageData }) {
 }
 
 /**
+ * The browser tab's title: "Letters by Ion Creangă, translated by Ana Vlad · SiteName"
+ * (FOOTER-SEO-1), the same as the first HTML's.
+ *
+ * @returns the title element
+ */
+function StoryDocumentTitle({ story }: { story: StoryPageData }) {
+  const credit = useWorkCredit({
+    title: story.title,
+    writer: story.writer,
+    translatorName: story.writer.classicAuthor?.translatorName,
+  });
+  return <title>{storyPageTitle(credit, brand.productName)}</title>;
+}
+
+/**
  * Renders the page.
  *
  * @returns the story screen, a wait, or "not available"
@@ -292,7 +310,7 @@ export function StoryPage() {
 
   return (
     <div className="tmc-rise pb-16 min-[1024px]:pb-20">
-      <title>{t('storyPage.documentTitle', { title: story.title })}</title>
+      <StoryDocumentTitle story={story} />
       <StoryNotes story={story} />
       <StoryHero story={story} />
       <PageContainer className="flex flex-col">

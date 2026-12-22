@@ -3,7 +3,7 @@
 <resources>
     <string name="storyLanguages__breadcrumb__languages">Limbi</string>
     <!-- %1 = story -->
-    <string name="storyLanguages__page__documentTitle">Limbi · %1$s</string>
+    <string name="storyLanguages__page__documentTitle">%1$s · Limbi</string>
     <string name="storyLanguages__page__heading">Limbi</string>
     <string name="storyLanguages__page__intro">Originalul și fiecare traducere a acestei povești.</string>
     <string name="storyLanguages__page__signedOut">Intră în cont ca să gestionezi limbile unei povești.</string>

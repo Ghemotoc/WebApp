@@ -97,6 +97,8 @@ export interface ReaderChapter {
      * drops the copy protection, since the text is free to copy (CLASSIC-COPY; Robert, 28 Nov 2026).
      */
     isClassic: boolean;
+    /** A translated classic's translator, for the full credit (FOOTER-SEO-1); null or missing otherwise. */
+    translatorName?: string | null;
     /**
      * HISTDOC-1 (board B25): a classic published as a historical document, for the gate, the
      * context note above chapter 1 and the side note on every chapter; null or missing otherwise.
@@ -237,13 +239,15 @@ function nextKindFrom(row: ChapterAnswer): Pick<ReaderChapter, 'nextKind' | 'nex
 
 /** The story part of an answer, in the app's shape. */
 function storyFrom(story: ChapterAnswer['story']): ReaderChapter['story'] {
+  const classicAuthor = story.writer.classic_author;
   return {
     slug: story.slug,
     title: story.title,
     languageCode: story.language_code,
     writer: { displayName: story.writer.display_name, handle: story.writer.handle },
     // A classic's record is null for a member's story, and missing from older cached answers.
-    isClassic: story.writer.classic_author !== null && story.writer.classic_author !== undefined,
+    isClassic: classicAuthor !== null && classicAuthor !== undefined,
+    translatorName: classicAuthor?.translator_name ?? null,
     historicalDocument: story.historical_document ?? null,
   };
 }

@@ -396,7 +396,7 @@
     "hint": "Cardurile noi ale cititorilor pornesc în această culoare. Fiecare cititor poate alege alta."
   },
   "settings": {
-    "documentTitle": "Setările poveștii · {{productName}}",
+    "documentTitle": "{{title}} · Setări",
     "heading": "Setările poveștii",
     "save": "Salvează modificările",
     "saving": "Se salvează…",
