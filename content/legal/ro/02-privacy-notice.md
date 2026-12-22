@@ -346,7 +346,7 @@ Siguranță
 
 - Raportările, inclusiv numele și emailul persoanei care a raportat: 3 ani după închiderea raportării, apoi șterse.
 - Deciziile de moderare, motivările și contestațiile: 3 ani după închiderea cazului, apoi se șterg.
-- Mesajele private raportate, cu cel mult 20 de mesaje dinaintea fiecăruia: 1 an după ce luăm decizia, apoi se șterg.
+- Mesajele private raportate, cu cel mult 20 de mesaje dinaintea fiecăruia: 3 ani după ce luăm decizia, apoi se șterg.
 - Conținutul eliminat după un ordin de eliminare a conținutului terorist: păstrat 6 luni, cum cere legea, dacă o autoritate nu cere mai mult.
 - Conținutul dintr-un proces în desfășurare: păstrat până se termină procesul.
 - Dovezile păstrate pentru poliție într-un caz de siguranță a unui copil: cât timp au nevoie de ele poliția sau o instanță pentru caz. Apoi le ștergem.
