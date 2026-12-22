@@ -168,7 +168,7 @@ Oameni reali. Poți scrie ficțiune despre persoane publice reale dacă o marche
 - să pui într-o poveste informațiile private ale unor oameni reali;
 - să folosești ficțiunea ca să hărțuiești, să ameninți sau să ridiculizezi o persoană privată.
 
-Clasificări. Clasifică fiecare poveste Pentru toți, Young Adult sau Adulți, după partea ei cea mai puternică. „i”-ul de lângă fiecare clasificare spune pentru cine este, la fel ca Regulile comunității. Cititorii mai tineri decât o clasificare nu pot găsi și nu pot deschide povestea. Dacă credem că o clasificare e prea mică, o ridicăm și îți spunem de ce. Nu coborâm niciodată o clasificare aleasă de tine. O clasificare nu permite niciodată ceva ce Regulile comunității interzic.
+Clasificări. Clasifică fiecare poveste Pentru toți, Young Adult sau Adulți, după partea ei cea mai puternică. „i”-ul de lângă fiecare clasificare spune pentru cine este, la fel ca Regulile comunității. Cititorii mai tineri decât o clasificare nu pot găsi și nu pot deschide povestea, iar scriitorii mai tineri decât ea nu pot publica la acea clasificare. Așadar, doar membrii de la 18 ani în sus pot citi sau publica povești pentru Adulți. Dacă credem că o clasificare e prea mică, o ridicăm și îți spunem de ce. Nu coborâm niciodată o clasificare aleasă de tine. O clasificare nu permite niciodată ceva ce Regulile comunității interzic.
 
 Scrisul cu IA. Când publici, alege „Fără IA”, „IA pentru idei sau schiță” sau „Scris parțial cu IA”. Uneori mai mulți cititori raportează că o poveste e scrisă cu IA, iar scriitorul nu a spus asta. Dacă moderatorii noștri confirmă, povestea primește eticheta „Scris cu IA, nedeclarat” și tu primești un avertisment. Nu folosim niciodată scorurile detectoarelor de IA ca să decidem, pentru că greșesc des.
 

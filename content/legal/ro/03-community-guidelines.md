@@ -108,8 +108,8 @@ IA. Spune dacă te-a ajutat IA: „Fără IA”, „IA pentru idei sau schiță�
 Clasificări. Clasifică fiecare poveste după partea ei cea mai puternică. Dacă nu ești sigur, alege clasificarea mai mare. Dacă o clasificare e prea mică, o putem ridica și îți spunem de ce. Nu o coborâm niciodată pe a ta.
 
 - **Pentru toți.** Cine o poate citi: oricine are vârsta de înscriere; potrivită pentru clasă. Poate include: violență și pericol ușoare, câteva înjurături, romantism fără detalii sexuale, teme triste sau înfricoșătoare.
-- **Young Adult.** Cine o poate citi: 16 ani și peste. Poate include: înjurături tari, violență mai intensă, sex menționat, dar nedescris, droguri și alcool. Poate include și autovătămare tratată cu grijă, cu o notă despre conținut unde e nevoie.
-- **Adulți.** Cine o poate citi: 18 ani și peste. Poate include: sex explicit între adulți, violență explicită, genul Erotica (care setează mereu Adulți).
+- **Young Adult.** Cine o poate citi și publica: 16 ani și peste. Poate include: înjurături tari, violență mai intensă, sex menționat, dar nedescris, droguri și alcool. Poate include și autovătămare tratată cu grijă, cu o notă despre conținut unde e nevoie.
+- **Adulți.** Cine o poate citi și publica: 18 ani și peste. Poate include: sex explicit între adulți, violență explicită, genul Erotica (care setează mereu Adulți).
 - **Niciodată, la nicio clasificare:** conținut sexual cu cineva sub 18 ani, instrucțiuni reale pentru a face rău, ură sau hărțuire față de oameni reali, imagini nude sau sexuale.
 
 ## 5. Joacă cinstit

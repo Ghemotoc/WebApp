@@ -110,8 +110,8 @@ AI. Say whether AI helped: “No AI”, “AI for brainstorming or outlining” 
 Ratings. Rate every story by its strongest part. If you’re not sure, pick the higher rating. If a rating is too low, we may raise it, and we tell you why. We never lower yours.
 
 - **Everyone.** Who can read it: anyone old enough to join, and fine for class. Can include: mild violence and peril, some swearing, romance without sexual detail, sad or scary themes.
-- **Young Adult.** Who can read it: 16 and over. Can include: strong swearing, more intense violence, sex mentioned but not described, drugs and alcohol. It can also include self-harm handled with care, with a content note where needed.
-- **Adult.** Who can read it: 18 and over. Can include: explicit sex between adults, graphic violence, the Erotica genre (which always sets Adult).
+- **Young Adult.** Who can read and publish it: 16 and over. Can include: strong swearing, more intense violence, sex mentioned but not described, drugs and alcohol. It can also include self-harm handled with care, with a content note where needed.
+- **Adult.** Who can read and publish it: 18 and over. Can include: explicit sex between adults, graphic violence, the Erotica genre (which always sets Adult).
 - **Never, in any rating:** sexual content involving anyone under 18, real instructions for harm, hate or harassment of real people, nude or sexual pictures.
 
 ## 5. Play fair
@@ -183,6 +183,7 @@ We always tell you what we did, why, and whether an automatic tool was involved.
 
 ## Drafting notes for the lawyer
 
+- Version 1.0, added line (22 December 2026, DRAFT, not approved): writers can only publish at a rating open to their age, so nobody under 18 publishes Adult (Robert, 22 Dec 2026, 23:36 UTC: "Only over-18s can access it. Anybody under 18 cannot."). The under-16 limit on Young Adult already exists in the site. The line gives the ground for the notice to writers whose story is hidden (DSA art. 14(1) and 17). Lawyer question: whether section 14's 30 days apply, or its safety exception.
 - Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). The link to the Notice and action policy, which is not published, is gone.
 - Version 1.0 (10 December 2026) keeps every rule in version 0.3 and adds a values opening, a test for dark themes in fiction, what each rating allows, real-person fiction, AI-made content, platform manipulation, reporter anonymity and a step-by-step enforcement ladder. Ratings use the names Everyone, Young Adult and Adult (Robert, 3 Dec 2026); the age rules behind them don't change. The ratings are a list, not a table, because the Legal centre shows no tables.
 - No public text names a fixed joining age (Robert, 10 Dec 2026, 10:41 UTC): "Everyone" is for anyone old enough to join.
