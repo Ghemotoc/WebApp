@@ -201,6 +201,17 @@ export function acknowledgementEmails(
 }
 
 /**
+ * Answers a GET on /api/notice: the form only takes notices, so reading it is refused (NOTICE-1).
+ * Without this answer Cloudflare served the normal website page with a 200, so the uptime check
+ * (scripts/ops/check-uptime.ts), which expects a 405, couldn't tell whether the form was running.
+ *
+ * @returns 405, naming the one method the address takes
+ */
+export function refuseNoticeRead(): Response {
+  return Response.json({ error: 'post_only' }, { status: 405, headers: { Allow: 'POST' } });
+}
+
+/**
  * Answers POST /api/notice.
  *
  * @param request - the request with the form's JSON

@@ -120,4 +120,4 @@ Write every file so a junior developer who joins later can read it and change it
 ## How to work
 - Plan first: list files to change, migrations, policies, tests and the acceptance criteria each test covers. Wait for approval.
 - Work only on the story given. Note anything else as a follow-up in the PR description.
-- Finish when every CI job on the pull request is green, link the run in the pull request, then mark the draft ready for review.
+- Finish when every CI job on the pull request is green, link the run in the pull request, then mark the draft ready for review. Marking a draft ready doesn't run the checks again: they already ran on that commit (NOTICE-1, 22 Dec 2026).

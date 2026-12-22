@@ -15,13 +15,15 @@ name: Apps
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened]
   push:
     branches: [main]
 
+# The same rules as ci.yml: marking a draft ready doesn't repeat the run, a newer push to a pull
+# request cancels its old run, and on main the running one finishes (NOTICE-1).
 concurrency:
   group: apps-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
