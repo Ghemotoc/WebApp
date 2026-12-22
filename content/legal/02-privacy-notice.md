@@ -21,7 +21,7 @@
 
 **Full text**
 
-ghemotoc is run by its founder, Robert Marian Stănescu, as a private person, until the company being set up for it takes over. We will tell you before that happens. Our postal address is on the Contact and company details page. We are the “controller” of your personal data. That means we decide how and why it is used, and we are responsible for looking after it.
+ghemotoc is run by its founder, Robert Marian Stănescu, as a private person. If a company takes over later, we will tell you before it does. Our postal address is on the Contact and company details page. We are the “controller” of your personal data. That means we decide how and why it is used, and we are responsible for looking after it.
 
 How to reach us about your data: [privacy email], or Contact us in Settings. You can write in Romanian or English.
 
@@ -203,7 +203,7 @@ With the stories we keep what lets us recognise the writer: the date of birth, t
 
 To get the stories back, open a new account with the same email address and confirm it. Then give the date of birth, plus the pen name, the username or a story’s title. Three wrong tries lock the form for a day.
 
-We delete the archive after 5 years. We delete it earlier if the stories are brought back, if you ask us to, or if the company stops trading. Legal basis for the archive: our legitimate interest, and the writer’s, in not losing their work (GDPR art. 6(1)(f)). You can object at any time.
+We delete the archive after 5 years. We delete it earlier if the stories are brought back, if you ask us to, or if ghemotoc closes. Legal basis for the archive: our legitimate interest, and the writer’s, in not losing their work (GDPR art. 6(1)(f)). You can object at any time.
 
 Suggestions from reading. When you finish a story, it can count towards “Stories like this”. This list shows stories that at least 5 of the same readers finished. It uses totals with no names. Discover also shows “Because you read”, based on the stories you finished. This is on for adults and off for anyone under 18. You can turn it off or on in Settings › Privacy. Legal basis: our legitimate interest. For members under 18, it is their own choice to turn it on.
 

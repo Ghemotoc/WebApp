@@ -123,7 +123,7 @@ Sections 7, 8 and 9 of the Terms explain how we handle reports.
 
 **In short**
 
-- Robert Marian Stănescu, founder, as a private person. The company being set up for ghemotoc will take over.
+- Robert Marian Stănescu, founder, as a private person.
 
 **Full text**
 
@@ -131,7 +131,7 @@ Sections 7, 8 and 9 of the Terms explain how we handle reports.
 - Address: Skogängsvägen 9b Lgh 1117 16349 Spånga, Stockholm, Sweden.
 - Email: hello@ghemotoc.tech, or Contact us.
 
-The company being set up for ghemotoc is not registered yet. When it is, its name, registration number, address and VAT number go here. We tell you before it takes over.
+No company runs ghemotoc today. If one takes over later, we will tell you before it does. Its name, registration number, address and VAT number will then be here.
 
 ## Drafting notes for the lawyer
 

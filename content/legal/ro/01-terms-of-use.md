@@ -24,7 +24,7 @@ Scriitorii dețin ce scriu. Pe ghemotoc, oricine poate să scrie, să fie citit 
 
 **Text complet**
 
-Acești termeni sunt acordul dintre tine și Robert Marian Stănescu („noi”), care administrează ghemotoc ca persoană fizică. Se înființează o companie care va prelua ghemotoc. Îți spunem înainte să preia. Acordul trece atunci la companie, în aceleași condiții. Datele noastre de contact sunt pe pagina Contact și datele companiei.
+Acești termeni sunt acordul dintre tine și Robert Marian Stănescu („noi”), care administrează ghemotoc ca persoană fizică. Dacă o companie preia ghemotoc mai târziu, îți spunem înainte. Acordul trece atunci la companie, în aceleași condiții. Datele noastre de contact sunt pe pagina Contact și datele companiei.
 
 Nota de confidențialitate și Regulile comunității fac parte din acest acord. Unele funcții au regulile lor, de exemplu un concurs sau un spațiu de clasă. Îți arătăm acele reguli înainte să folosești funcția. Ele se adaugă acestor termeni. Nu îți iau niciodată un drept pe care ți-l dau acești termeni.
 
@@ -124,7 +124,7 @@ Permisiunea pe care ne-o dai. Când salvezi sau publici ceva pe ghemotoc, ne dai
 - Neexclusivă, mondială și gratuită. Neexclusivă înseamnă că îți poți publica textele oriunde altundeva. Mondială înseamnă că cititorii le pot vedea oriunde e deschis ghemotoc. Gratuită înseamnă că niciunul dintre noi nu plătește licența.
 - Companiile care ne ajută. Unele companii găzduiesc și administrează ghemotoc pentru noi, iar Nota de confidențialitate le enumeră. Se pot ocupa de textele tale doar ca să facă acea treabă pentru noi.
 - Cât durează. Se încheie când ștergi textul sau când textul e șters odată cu contul tău. Copiile pot rămâne în cache cel mult 7 zile și în copiile de siguranță cel mult 30 de zile. Păstrăm o copie mai mult doar în două cazuri. Fie legea o cere, fie avem nevoie de ea pentru o raportare deschisă, un caz juridic ori un ordin al unei autorități. O păstrăm atunci doar cât durează acestea.
-- Cine o deține: operatorul numit pe pagina Contact și datele companiei. Trece la companie când aceasta preia, în aceleași condiții.
+- Cine o deține: operatorul numit pe pagina Contact și datele companiei. Dacă o companie preia ghemotoc mai târziu, licența trece la ea, în aceleași condiții.
 
 IA și extragerea automată. Ne rezervăm drepturile asupra textelor membrilor împotriva extragerii de text și date. Extragerea de text și date înseamnă folosirea unui program ca să analizeze cantități mari de text. Spunem asta în forma pe care legea UE o recunoaște și care poate fi citită automat, ca să o poată citi și programele.
 
@@ -373,7 +373,7 @@ Schimbăm acești termeni doar pentru un motiv întemeiat:
 
 - o schimbare a legii sau un ordin al unei autorități;
 - o funcție nouă sau scoasă;
-- o schimbare în felul în care administrăm ghemotoc, de exemplu preluarea de către companie;
+- o schimbare în felul în care administrăm ghemotoc, de exemplu dacă îl preia o companie;
 - un abuz sau un risc pentru siguranță de care trebuie să ne ocupăm;
 - ca să facem termenii mai clari.
 

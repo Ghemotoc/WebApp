@@ -26,7 +26,7 @@ Writers own what they write. On ghemotoc, anyone can write, be read and talk abo
 
 **Full text**
 
-These terms are the agreement between you and Robert Marian Stănescu (“we”, “us”), who runs ghemotoc as a private person. A company is being set up to take over ghemotoc. We will tell you before it takes over. The agreement then moves to the company on the same terms. Our contact details are on the Contact and company details page.
+These terms are the agreement between you and Robert Marian Stănescu (“we”, “us”), who runs ghemotoc as a private person. If a company takes over ghemotoc later, we will tell you before it does. The agreement then moves to the company on the same terms. Our contact details are on the Contact and company details page.
 
 The Privacy notice and the Community guidelines are part of this agreement. Some features have their own rules, for example a contest or a class space. We show you those rules before you use the feature. They add to these terms. They never take away a right these terms give you.
 
@@ -126,7 +126,7 @@ The permission you give us. When you save or publish anything on ghemotoc, you g
 - Not exclusive, worldwide and free. Not exclusive means you can publish your work anywhere else. Worldwide means readers can see it wherever ghemotoc is open. Free means neither of us pays the other for the licence.
 - Companies that help us. Some companies host and run ghemotoc for us, and the Privacy notice lists them. They may handle your work only to do that job for us.
 - How long it lasts. It ends when you delete the work, or when the work is deleted with your account. Copies can stay in caches for up to 7 days and in backups for up to 30 days. We keep a copy longer only in two cases. Either the law requires it, or we need it for an open report, a legal case or an authority’s order. We then keep it only for as long as that lasts.
-- Who holds it: the operator named on the Contact and company details page. It passes to the company when it takes over, on the same terms.
+- Who holds it: the operator named on the Contact and company details page. If a company takes over ghemotoc later, the licence passes to it on the same terms.
 
 AI and scraping. We reserve the rights in members’ writing against text and data mining. Text and data mining means using software to analyse large amounts of text. We state this in the machine-readable form that EU law recognises, so that software can read it too.
 
@@ -375,7 +375,7 @@ We change these terms only for a good reason:
 
 - a change in the law, or an order from an authority;
 - a new or removed feature;
-- a change in how we run ghemotoc, for example the company taking over;
+- a change in how we run ghemotoc, for example if a company takes over;
 - misuse or a safety risk we need to deal with;
 - to make the terms clearer.
 

@@ -123,7 +123,7 @@ Secțiunile 7, 8 și 9 din Termeni explică cum tratăm rapoartele.
 
 **Pe scurt**
 
-- Robert Marian Stănescu, fondator, ca persoană fizică. Compania care se înființează pentru ghemotoc va prelua.
+- Robert Marian Stănescu, fondator, ca persoană fizică.
 
 **Text complet**
 
@@ -131,4 +131,4 @@ Secțiunile 7, 8 și 9 din Termeni explică cum tratăm rapoartele.
 - Adresa: Skogängsvägen 9b Lgh 1117 16349 Spånga, Stockholm, Sweden.
 - Email: hello@ghemotoc.tech sau Contactează-ne.
 
-Compania care se înființează pentru ghemotoc nu este încă înregistrată. Când va fi, numele, numărul de înregistrare, adresa și codul ei de TVA apar aici. Îți spunem înainte să preia.
+Astăzi, ghemotoc nu este administrat de o companie. Dacă o companie îl preia mai târziu, îți spunem înainte. Numele, numărul de înregistrare, adresa și codul ei de TVA vor fi atunci aici.
