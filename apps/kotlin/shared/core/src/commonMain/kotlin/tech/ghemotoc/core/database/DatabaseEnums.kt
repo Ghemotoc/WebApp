@@ -285,6 +285,17 @@ enum class ReportableType {
     @SerialName("story_series") STORY_SERIES,
 }
 
+/** The database enum safety_contact_kind. */
+@Serializable
+enum class SafetyContactKind {
+    @SerialName("emergency") EMERGENCY,
+    @SerialName("child_helpline") CHILD_HELPLINE,
+    @SerialName("csam_hotline") CSAM_HOTLINE,
+    @SerialName("crisis_youth") CRISIS_YOUTH,
+    @SerialName("police_online_child") POLICE_ONLINE_CHILD,
+    @SerialName("regulator") REGULATOR,
+}
+
 /** The database enum sanction_kind. */
 @Serializable
 enum class SanctionKind {

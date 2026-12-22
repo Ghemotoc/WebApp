@@ -20109,6 +20109,18 @@ export type Database = {
         };
         Returns: Json;
       };
+      safety_contacts_for: {
+        Args: { wanted_country?: string };
+        Returns: {
+          country_code: string;
+          kind: Database['public']['Enums']['safety_contact_kind'];
+          label: string;
+          link: string;
+          opening_hours: string;
+          opening_hours_ro: string;
+          phone_number: string;
+        }[];
+      };
       sanction_end: {
         Args: { days: number; wanted_kind: Database['public']['Enums']['sanction_kind'] };
         Returns: string;

@@ -119,6 +119,16 @@ data class StoryPageChapterAnswer(
 }
 
 /**
+ * From storyMoodAnswerSchema in src/schemas/readingAnswers.ts.
+ */
+@Serializable
+data class StoryMoodAnswer(
+    val slug: String,
+    @SerialName("name_en") val nameEn: String,
+    @SerialName("name_ro") val nameRo: String,
+)
+
+/**
  * From storyPageAnswerSchema in src/schemas/readingAnswers.ts.
  */
 @Serializable
@@ -130,6 +140,7 @@ data class StoryPageAnswer(
     @SerialName("language_code") val languageCode: String,
     @SerialName("category_slug") val categorySlug: String,
     val tags: List<String>,
+    val moods: List<StoryMoodAnswer> = emptyList(),
     @SerialName("completion_status") val completionStatus: CompletionStatus,
     @SerialName("last_chapter_number") val lastChapterNumber: Int? = null,
     @SerialName("next_chapter") val nextChapter: NextChapterAnswer? = null,

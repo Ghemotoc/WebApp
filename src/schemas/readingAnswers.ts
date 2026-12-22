@@ -126,6 +126,13 @@ export const storyPageChapterAnswerSchema = z.object({
   layout_summary: layoutSummaryAnswerSchema.nullable().optional(),
 });
 
+/** One of a story's moods with its names (get_story_page(), MOODS-1, APPS-3d). */
+export const storyMoodAnswerSchema = z.object({
+  slug: z.string(),
+  name_en: z.string(),
+  name_ro: z.string(),
+});
+
 /** get_story_page()'s answer; the function answers null for a story this reader may not see. */
 export const storyPageAnswerSchema = z.object({
   id: z.string(),
@@ -135,6 +142,8 @@ export const storyPageAnswerSchema = z.object({
   language_code: z.string(),
   category_slug: z.string(),
   tags: z.array(z.string()),
+  /** At most two; empty when the writer chose none. */
+  moods: z.array(storyMoodAnswerSchema).default([]),
   completion_status: z.enum(['ongoing', 'completed']),
   last_chapter_number: wholeNumber().nullable().optional(),
   next_chapter: nextChapterAnswerSchema.nullable().optional(),

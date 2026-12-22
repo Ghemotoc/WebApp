@@ -11,6 +11,19 @@
     "language_code": { "type": "string" },
     "category_slug": { "type": "string" },
     "tags": { "type": "array", "items": { "type": "string" } },
+    "moods": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slug": { "type": "string" },
+          "name_en": { "type": "string" },
+          "name_ro": { "type": "string" }
+        },
+        "required": ["slug", "name_en", "name_ro"]
+      }
+    },
     "completion_status": { "type": "string", "enum": ["ongoing", "completed"] },
     "last_chapter_number": {
       "anyOf": [

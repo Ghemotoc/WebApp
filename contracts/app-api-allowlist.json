@@ -23,6 +23,7 @@
       "historicalDocumentAnswerSchema",
       "layoutSummaryAnswerSchema",
       "storyPageChapterAnswerSchema",
+      "storyMoodAnswerSchema",
       "storyPageAnswerSchema",
       "chapterStoryAnswerSchema",
       "pictureStateAnswerSchema",

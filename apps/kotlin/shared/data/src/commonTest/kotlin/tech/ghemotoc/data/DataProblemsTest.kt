@@ -27,6 +27,12 @@ class DataProblemsTest {
     }
 
     @Test
+    fun anHourlyLimitAndAPauseAreToldApart() {
+        assertEquals(DataProblem.TooMany, problemFor(500, "54000"))
+        assertEquals(DataProblem.Paused, problemFor(500, "55000"))
+    }
+
+    @Test
     fun anUnknownDatabaseCodeFallsBackToTheStatus() {
         assertEquals(DataProblem.ServerError, problemFor(500, "XX000"))
     }

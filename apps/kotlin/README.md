@@ -175,7 +175,7 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
   (plain http only for the local database).
 - A repository calls a database function through `DatabaseCalls` with its generated `…Rpc` object and
   returns `DataResult`: `Success(value)` or `Failure(DataProblem)`, where the problem is one of Offline,
-  SignedOut, NotAllowed, NotFound, Refused, TooMany, ServerError or Unknown. It never throws.
+  SignedOut, NotAllowed, NotFound, Refused, TooMany, Paused, ServerError or Unknown. It never throws.
 - Screens reach the backend through `LocalGhemotocBackend` (`shared/ui/.../data/`), which each frame provides once
   around its screens, as it does `LocalAppNavigator`. A build without database settings (or with refused ones)
   provides `GhemotocBackend.unavailable()`: every call answers ServerError, so screens show "could not load".
@@ -189,7 +189,7 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
   are in `ScreenStateRules.kt`, tested in `androidApp/src/test/.../state/`.
 - Ready today: `session` (the sign-in state, sign out), `signIn` and `signUp` (below), `stories`
   (story page, chapter), `covers` (a signed address for an uploaded cover, good for 30 minutes),
-  `readingLanguages`, `reports` (`report_item`) and `blocks` (`set_block`). Add a repository next to
+  `readingLanguages`, `reports` (`report_item`), `safetyContacts` (the emergency lines above a report's reasons) and `blocks` (`set_block`). Add a repository next to
   them for a new area, and add its database functions to `contracts/app-database-allowlist.json` first.
 - Signing in (APPS-3c): `signIn.withPassword()`, `sendCode()` then `withCode()`, `sendResetLink()` (the
   new password is set on the website) and `withCompany()` with the token from Google's or Apple's own

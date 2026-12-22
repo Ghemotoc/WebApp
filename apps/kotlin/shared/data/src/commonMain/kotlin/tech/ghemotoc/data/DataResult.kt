@@ -41,6 +41,9 @@ enum class DataProblem {
     /** Too many tries in a short time: wait a little. */
     TooMany,
 
+    /** This account may not do this for now (a reporting or commenting pause): it ends by itself. */
+    Paused,
+
     /** The server failed: nothing the member did. */
     ServerError,
 

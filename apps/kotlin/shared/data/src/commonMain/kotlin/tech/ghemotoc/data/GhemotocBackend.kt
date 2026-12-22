@@ -52,6 +52,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** Reports. */
     val reports: ReportRepository = ReportRepository(calls)
 
+    /** The emergency number and helplines a report shows. */
+    val safetyContacts: SafetyContactRepository = SafetyContactRepository(calls, services.connection)
+
     /** Blocks. */
     val blocks: BlockRepository = BlockRepository(calls)
 
