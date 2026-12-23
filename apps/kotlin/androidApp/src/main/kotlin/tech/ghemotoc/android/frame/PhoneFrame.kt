@@ -74,7 +74,8 @@ fun PhoneFrame(navController: NavHostController = rememberNavController()) {
     val memory = rememberSideMenuMemory()
     val isPhone = !hasSideMenu(windowSize())
     val menu = if (showsSideMenu(screenRoute, routeKey)) sideMenuFor(windowSize(), memory.isClosed) else SideMenu.None
-    val menuState = rememberSideMenuState(routeKey?.let(AppRoute::fromKey))
+    val route = routeKey?.let(AppRoute::fromKey)
+    val menuState = rememberSideMenuState(route)
 
     // Step 3: lay out the bar and the screen. safeDrawing keeps content clear of the status bar,
     // the navigation bar and the camera cut-out in every orientation; SystemBarBackdrop paints
@@ -95,7 +96,7 @@ fun PhoneFrame(navController: NavHostController = rememberNavController()) {
                 LocalSideMenu provides menu,
             ) {
                 Row(Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)) {
-                    if (menu != SideMenu.None) SideMenuBar(menu, openPage, menuState, memory, onPageTapped)
+                    if (menu != SideMenu.None) SideMenuBar(menu, menuMarkFor(openPage, route), menuState, memory, onPageTapped)
                     // Always at this place in the tree, so closing the menu or turning the tablet keeps every screen.
                     PageScreens(navController, Modifier.weight(1f).fillMaxHeight())
                 }

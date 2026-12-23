@@ -61,6 +61,23 @@ fun showsSideMenu(screenRoute: String?, routeKey: String? = null): Boolean {
  */
 fun barTabFor(page: MenuPage?): TopLevelDestination? = page?.let { it.tab ?: TopLevelDestination.start }
 
+/**
+ * The page that is marked in a tablet's menu (Sasha, 23 Dec 2026). A chat, a thread or a search opened
+ * from another page is marked under Inbox, Together or Search; any other screen under the page it was
+ * opened from. Back still leads to where the person came from.
+ *
+ * @param page the page whose history holds the screen.
+ * @param route the screen on top of it, or null for the page's first screen.
+ */
+fun menuMarkFor(page: MenuPage?, route: AppRoute?): MenuPage? = when (route) {
+    AppRoute.Search -> MenuPage.Search
+    AppRoute.Inbox, AppRoute.MessageRequests, is AppRoute.Chat -> MenuPage.Inbox
+    AppRoute.Together, AppRoute.Spaces, AppRoute.SpaceSearch, is AppRoute.Forum, is AppRoute.ForumSearch,
+    is AppRoute.Thread, is AppRoute.Space, is AppRoute.JoinClass, is AppRoute.ClassStories,
+    -> MenuPage.Together
+    else -> page
+}
+
 /** What a tap on a bottom-bar tab does. */
 enum class TabTap {
     /** Switch to another tab, bringing back where the member left it. */

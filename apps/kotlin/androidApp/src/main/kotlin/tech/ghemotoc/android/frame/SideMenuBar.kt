@@ -73,7 +73,7 @@ import tech.ghemotoc.ui.theme.wordmarkStyle
  * The menu.
  *
  * @param menu open or narrow.
- * @param openPage the page marked as open.
+ * @param openPage the page marked as open (menuMarkFor).
  * @param memory opens and closes it.
  * @param onPageTapped called with the page the person tapped.
  */

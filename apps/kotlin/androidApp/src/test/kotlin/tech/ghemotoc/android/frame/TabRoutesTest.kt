@@ -151,6 +151,16 @@ class PushedScreenTest {
     }
 
     @Test
+    fun aThreadOrAChatIsMarkedUnderItsOwnPageWhereverItWasOpened() {
+        assertEquals(MenuPage.Together, menuMarkFor(MenuPage.Home, AppRoute.Thread(12)))
+        assertEquals(MenuPage.Together, menuMarkFor(MenuPage.Inbox, AppRoute.Space("fantasy")))
+        assertEquals(MenuPage.Inbox, menuMarkFor(MenuPage.Profile, AppRoute.Chat("inkwolf")))
+        assertEquals(MenuPage.Search, menuMarkFor(MenuPage.Library, AppRoute.Search))
+        assertEquals(MenuPage.Search, menuMarkFor(MenuPage.Search, AppRoute.Story("salt")))
+        assertEquals(MenuPage.Library, menuMarkFor(MenuPage.Library, route = null))
+    }
+
+    @Test
     fun theReaderTakesTheWholePhoneAndAStoryPageDoesNot() {
         val pattern = MenuPage.Home.pushedScreenPattern
         assertFalse(showsBottomBar(pattern, AppRoute.Chapter(storySlug = "salt", chapterCode = "c-2").key))
