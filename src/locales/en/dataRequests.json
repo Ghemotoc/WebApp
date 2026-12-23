@@ -332,5 +332,16 @@
       "unreachable": "That didn’t work. Try again."
     },
     "keepOpen": "Keep the request open until the content is deleted."
+  },
+  "bannedCount": {
+    "heading": "Banned accounts past {{months}} months",
+    "intro": "The Privacy notice says that the content of a banned account is deleted {{months}} months after the ban. For now the nightly job only counts: nobody is emailed and nothing is deleted. The setting banned_content_deletion starts the deletion. Ask the founder once before the first one.",
+    "loadFailed": "Couldn’t load the count. Reload the page.",
+    "none": "None",
+    "rows": {
+      "over": "Past {{months}} months",
+      "soon": "In the next {{days}} days",
+      "nextOn": "Next date"
+    }
   }
 }

@@ -332,5 +332,16 @@
       "unreachable": "Nu a mers. Încearcă din nou."
     },
     "keepOpen": "Lasă cererea deschisă până se șterge conținutul."
+  },
+  "bannedCount": {
+    "heading": "Conturi cu interdicție de peste {{months}} luni",
+    "intro": "Nota de confidențialitate spune că un cont cu interdicție își pierde conținutul la {{months}} luni după interdicție. Deocamdată sarcina de noapte doar numără: nimeni nu primește email și nimic nu se șterge. Setarea banned_content_deletion pornește ștergerea. Întreabă fondatorul o dată înainte de prima ștergere.",
+    "loadFailed": "Numărul nu s-a putut încărca. Reîncarcă pagina.",
+    "none": "Niciuna",
+    "rows": {
+      "over": "Peste {{months}} luni",
+      "soon": "În următoarele {{days}} de zile",
+      "nextOn": "Următoarea dată"
+    }
   }
 }

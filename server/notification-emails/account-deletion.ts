@@ -1,5 +1,5 @@
 /**
- * The letter about the deletion of a banned account, sent before anything is deleted (S1-E13-11;
+ * The letter about the deletion of a banned account, sent before anything is deleted (S1-E13-11, S1-E13-12;
  * Laura, LEGAL, and Vera, PRIVACY, 23 Dec 2026; GDPR art. 12, 17 and 21, Privacy notice "Accounts
  * closed by a ban").
  *
@@ -29,6 +29,8 @@ export interface AccountDeletion {
   keeps_evidence: boolean;
   /** The account's username, only in a parent's letter. */
   username: string | null;
+  /** How long content is kept after a ban; only when that time is over and nobody asked (S1-E13-12). */
+  kept_months?: number;
 }
 
 /** Reads one email text by its path and fills its placeholders. */
@@ -45,9 +47,25 @@ function whatIsDeleted(deletion: AccountDeletion, read: ReadText, date: string):
     const username = deletion.username;
     return `${read('notificationEmails.accountDeletionParent', { username })} ${what}`;
   }
+  // Nobody asked: the months after the ban are over (S1-E13-12).
+  if (deletion.kept_months !== undefined) {
+    const months = deletion.kept_months;
+    return `${read('notificationEmails.accountDeletionTerm', { months, date })} ${what}`;
+  }
   if (deletion.reference === null) return what;
   const reference = deletion.reference;
   return `${read('notificationEmails.accountDeletionRequest', { reference })} ${what}`;
+}
+
+/**
+ * Which text says what a reply can do: a parent's letter holds no copy, and a deletion that nobody asked
+ * for can be objected to but not taken back (S1-E13-12).
+ *
+ * @returns the text's key
+ */
+function replyKeyOf(deletion: AccountDeletion, copy: AccountCopyLink | undefined): string {
+  if (copy === undefined) return 'accountDeletionReplyParent';
+  return deletion.kept_months === undefined ? 'accountDeletionReply' : 'accountDeletionReplyTerm';
 }
 
 /**
@@ -81,7 +99,7 @@ export function accountDeletionParagraphs(
     // The text about evidence names the Privacy notice itself, so the general line isn't needed with it.
     text(deletion.keeps_evidence ? 'accountDeletionEvidence' : 'accountDeletionOther'),
     // Step 4: how to stop it, hurry it, object (art. 21) or complain (art. 77).
-    text(copy === undefined ? 'accountDeletionReplyParent' : 'accountDeletionReply'),
+    text(replyKeyOf(deletion, copy)),
     text('accountDeletionComplain'),
   ];
 }

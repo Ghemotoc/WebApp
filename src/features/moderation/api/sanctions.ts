@@ -2,8 +2,9 @@
  * Applies, lifts and lists sanctions, pauses a reporter and restores a moderated item, for the
  * case page (story S1-E10-06; architecture 1.8.4, screens 8.3 and 8.5).
  *
- * Who calls it: hooks/useSanctions.ts.
- * What it calls next: admin_account_sanctions(), admin_lift_sanction(), admin_pause_reporting()
+ * Who calls it: hooks/useSanctions.ts and hooks/useKeepBan.ts.
+ * What it calls next: admin_account_sanctions(), admin_lift_sanction(), admin_keep_ban(),
+ * admin_pause_reporting()
  * and admin_restore_item() (…_s1_e10_06_sanctions.sql), and the moderated_items table through
  * its staff read policy. Each function checks the caller's role and staff session itself and
  * writes the audit log; this file only passes the answers on.
@@ -27,6 +28,8 @@ export interface AccountSanction {
   appliedByHandle: string | null;
   caseReference: string | null;
   isLive: boolean;
+  /** For a ban: the person was under 18 that day, so may ask to end it early (S1-E13-12). */
+  wasUnder18: boolean;
 }
 
 /** What staff hid or removed through a case, if anything. */
@@ -72,6 +75,7 @@ export async function listAccountSanctions(
     appliedByHandle: row.applied_by_handle,
     caseReference: row.case_reference,
     isLive: row.is_live,
+    wasUnder18: row.was_under_18 === true,
   }));
 }
 
@@ -89,6 +93,27 @@ export async function liftSanction(
   reason: string,
 ): Promise<void> {
   const { error } = await client.rpc('admin_lift_sanction', {
+    target_sanction_id: sanctionId,
+    reason_given: reason,
+  });
+  if (error !== null) throw new ModerationError(failureFromCode(error.code));
+}
+
+/**
+ * Keeps the ban of a person who was under 18 and asked to end it early (Terms 1.1, section 15;
+ * S1-E13-12).
+ *
+ * @param client - the shared Supabase client
+ * @param sanctionId - the ban
+ * @param reason - why it stays, for the staff log
+ * Errors: throws ModerationError with the reason the database gave.
+ */
+export async function keepBan(
+  client: AppSupabaseClient,
+  sanctionId: string,
+  reason: string,
+): Promise<void> {
+  const { error } = await client.rpc('admin_keep_ban', {
     target_sanction_id: sanctionId,
     reason_given: reason,
   });

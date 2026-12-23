@@ -716,6 +716,16 @@ describe('the letter before the data of a banned account is deleted (S1-E13-11)'
     expect(email?.text).not.toContain('Am primit cererea');
   });
 
+  it('says that the twelve months are over when nobody asked, and how to object', async () => {
+    const email = await letter({ reference: null, kept_months: 12 }, 'en');
+    expect(email?.text).toContain('keeps its content for 12 months. That time ends on 6 January');
+    expect(email?.text).toContain('object to the deletion');
+    expect(email?.text).toContain('https://site.test/account-copy#copy-token');
+    expect(email?.text).not.toContain('stop the deletion');
+    const romanian = await letter({ reference: null, kept_months: 12 }, 'ro');
+    expect(romanian?.text).toContain('se păstrează 12 luni');
+  });
+
   it('goes to a parent with the username and without the copy or how to hurry it', async () => {
     const email = await letter({ username: 'inkwolf', keep_years: null }, 'en', false);
     expect(email?.text).toContain('The account “inkwolf”');

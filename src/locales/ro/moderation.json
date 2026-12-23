@@ -213,6 +213,14 @@
     "lift": "Ridică",
     "liftReason": "De ce este ridicată?",
     "liftConfirm": "Ridică sancțiunea",
+    "early": {
+      "note": "Sub 18 ani la data interdicției. Persoana poate cere ca interdicția să se încheie mai devreme. Un om decide și îi spune de ce. Ridicarea interdicției o încheie.",
+      "open": "Păstrează interdicția",
+      "reason": "De ce rămâne interdicția?",
+      "hint": "Ajunge în jurnalul echipei. Dă același motiv în răspunsul către persoană.",
+      "confirm": "Păstrează interdicția",
+      "done": "Interdicția rămâne. Motivul e în jurnalul echipei."
+    },
     "kinds": {
       "warning": "Avertisment",
       "suspension": "Suspendare",

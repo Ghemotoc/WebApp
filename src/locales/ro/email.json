@@ -141,6 +141,7 @@
     "subjectAccountDeletion": "Datele din cont se șterg pe {{date}}",
     "accountDeletionRequest": "Am primit cererea de ștergere a contului ({{reference}}).",
     "accountDeletionParent": "Contul „{{username}}” de pe {{productName}} e închis și avem o cerere de ștergere a lui.",
+    "accountDeletionTerm": "Conținutul unui cont închis printr-o interdicție se păstrează {{months}} luni. Acest termen se încheie pe {{date}}.",
     "accountDeletionWhat": "Pe {{date}} ștergem poveștile, capitolele, comentariile, postările din forumuri, mesajele, imaginile și profilul din el.",
     "accountDeletionFinal": "După acea zi nu mai pot fi recuperate, nici dacă o contestație este admisă.",
     "accountDeletionWaits": "Există o contestație, un caz sau un ordin al unei autorități care nu s-a încheiat. Conținutul la care se referă se păstrează până la final. Restul se șterge la timp.",
@@ -150,6 +151,7 @@
     "accountDeletionOther": "Secțiunea 5 din Nota de confidențialitate arată alte câteva înregistrări, fiecare cu termenul ei.",
     "accountDeletionReply": "Răspunde la acest email ca să oprești ștergerea sau ca să te opui față de ce păstrăm. După ce copia e salvată, poți cere în răspuns și ștergerea imediată a tuturor datelor. Fiecare răspuns e citit de o persoană, care îți scrie înapoi.",
     "accountDeletionReplyParent": "Răspunde la acest email ca să oprești ștergerea sau ca să te opui față de ce păstrăm. Fiecare răspuns e citit de o persoană, care îți scrie înapoi.",
+    "accountDeletionReplyTerm": "Răspunde la acest email ca să te opui ștergerii sau față de ce păstrăm. După ce copia e salvată, poți cere în răspuns și ștergerea imediată a tuturor datelor. Fiecare răspuns e citit de o persoană, care îți scrie înapoi.",
     "accountDeletionComplain": "Poți face plângere și la o autoritate pentru protecția datelor sau în instanță.",
     "accountDeletionPrivacy": "Citește Nota de confidențialitate: {{link}}",
     "accountCopyOpen": "Mergi la pagina de descărcare: {{link}}"

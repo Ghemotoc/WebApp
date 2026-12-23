@@ -4,7 +4,8 @@
  * 8.5's "Sanctions history").
  *
  * Who shows it: CasePage, and the admin site's account page (S1-E11-02) with its own heading.
- * What it calls: lift() from useSanctions, or from useAccountActions on the account page.
+ * What it calls: lift() from useSanctions, or from useAccountActions on the account page, and
+ * EarlyBanEnd for a ban on a person who was under 18 (S1-E13-12).
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +17,7 @@ import { Notice } from '@/components/ui/Notice';
 import type { AccountSanction } from '../api/sanctions';
 import type { useSanctions } from '../hooks/useSanctions';
 
+import { EarlyBanEnd } from './EarlyBanEnd';
 import { ReasonForm } from './ReasonForm';
 import { dateLocaleFor } from '../../../lib/romania-time';
 
@@ -88,6 +90,7 @@ function SanctionRow({ sanction, sanctions }: { sanction: AccountSanction; sanct
           onCancel={() => setIsLiftOpen(false)}
         />
       )}
+      {sanction.isLive && sanction.wasUnder18 && <EarlyBanEnd sanctionId={sanction.id} />}
     </li>
   );
 }

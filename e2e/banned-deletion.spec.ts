@@ -10,6 +10,8 @@
  * - support can let it happen the next night only after the copy was opened; then the job deletes the
  *   story and the profile, and the page says so;
  * - the ban still works: nobody can sign up again with the same address;
+ * - while the twelve-month deletion only counts, support see the number (S1-E13-12), and a moderator can
+ *   keep the ban of a person who was under 18, with a reason;
  * - the request's page passes axe and doesn't scroll sideways at every width.
  * Test data: one throwaway account per run with one story. The switch is off again afterwards.
  */
@@ -92,7 +94,38 @@ test.describe('The deletion a banned person asks for (S1-E13-11)', () => {
     setSwitch(false);
     // The account stays banned: the staff log names it, and its rows can never be deleted.
     runSql(`delete from public.stories where slug = '${storySlug}';
+      delete from public.settings where key = 'banned_account_rights_since';
       update public.profiles set locale = 'ro' where handle = 'support';`);
+  });
+
+  test('support see how many bans are past twelve months, and that nothing is deleted yet', async ({
+    page,
+  }) => {
+    runSql(`update public.profiles set locale = 'en' where handle = 'support';`);
+    await useSessionInBrowser(page.context(), (await signInPersona('support')).session);
+    await checkScreen(page, {
+      address: '/staff/data-requests',
+      width: 1440,
+      theme: 'light',
+      language: 'en',
+    });
+    const count = page.getByRole('region', { name: 'Banned accounts past 12 months' });
+    await expect(count).toContainText('nothing is deleted');
+  });
+
+  test('a moderator keeps the ban of a person who was under 18, with a reason', async ({
+    page,
+  }) => {
+    runSql(`update public.sanctions set was_under_18 = true where user_id = '${userId}';
+      update public.profiles set locale = 'en' where handle = 'moderator';`);
+    await useSessionInBrowser(page.context(), (await signInPersona('moderator')).session);
+    await page.goto(`/staff/users/${userId}`);
+    await expect(page.getByText('may ask to end the ban early')).toBeVisible();
+    await page.getByRole('button', { name: 'Keep the ban' }).click();
+    await page.getByLabel('Why does the ban stay?').fill('The threats went on for months.');
+    await page.getByRole('button', { name: 'Keep the ban' }).click();
+    await expect(page.getByText('The ban stays. The reason is in the staff log.')).toBeVisible();
+    runSql(`update public.profiles set locale = 'ro' where handle = 'moderator';`);
   });
 
   for (const view of everyView([`/staff/data-requests/${requestId}`])) {

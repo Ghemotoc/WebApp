@@ -213,6 +213,14 @@
     "lift": "Lift",
     "liftReason": "Why is it lifted?",
     "liftConfirm": "Lift the sanction",
+    "early": {
+      "note": "Under 18 at the ban. This person may ask to end the ban early. A person decides and tells them why. Lifting the ban ends it.",
+      "open": "Keep the ban",
+      "reason": "Why does the ban stay?",
+      "hint": "It goes in the staff log. Give the same reason in the reply to the person.",
+      "confirm": "Keep the ban",
+      "done": "The ban stays. The reason is in the staff log."
+    },
     "kinds": {
       "warning": "Warning",
       "suspension": "Suspension",
