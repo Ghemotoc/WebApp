@@ -384,6 +384,21 @@ object DeleteConversationRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function delete_forum_post(). */
+object DeleteForumPostRpc {
+    /** The name to call it by. */
+    const val NAME = "delete_forum_post"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("post_id") val postId: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function delete_reading_list(). */
 object DeleteReadingListRpc {
     /** The name to call it by. */
@@ -413,6 +428,23 @@ object DownvoteCommentRpc {
 
     /** Reads what it returns: Boolean. */
     val result: KSerializer<Boolean> = Boolean.serializer()
+}
+
+/** The database function edit_forum_post(). */
+object EditForumPostRpc {
+    /** The name to call it by. */
+    const val NAME = "edit_forum_post"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("body") val body: String,
+        @SerialName("post_id") val postId: String,
+        @SerialName("title") val title: String? = null,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
 /** The database function email_domain_allowed(). */
@@ -508,6 +540,22 @@ object FinishSocialSignUpRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function follow_forum_thread(). */
+object FollowForumThreadRpc {
+    /** The name to call it by. */
+    const val NAME = "follow_forum_thread"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("thread_number") val threadNumber: Double,
+        @SerialName("wanted") val wanted: Boolean,
+    )
+
+    /** Reads what it returns: Boolean. */
+    val result: KSerializer<Boolean> = Boolean.serializer()
+}
+
 /** The database function follow_series(). */
 object FollowSeriesRpc {
     /** The name to call it by. */
@@ -550,6 +598,107 @@ object FollowWriterRpc {
     data class Args(
         @SerialName("should_follow") val shouldFollow: Boolean,
         @SerialName("target_handle") val targetHandle: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function forum_index(). */
+object ForumIndexRpc {
+    /** The name to call it by. */
+    const val NAME = "forum_index"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("language_code") val languageCode: String,
+    )
+
+    /** Part of what it returns. */
+    @Serializable
+    data class Row(
+        @SerialName("accent") val accent: ForumAccent? = null,
+        @SerialName("description") val description: String? = null,
+        @SerialName("has_unread") val hasUnread: Boolean? = null,
+        @SerialName("id") val id: String? = null,
+        @SerialName("is_pinned") val isPinned: Boolean? = null,
+        @SerialName("latest_activity_at") val latestActivityAt: String? = null,
+        @SerialName("latest_post") val latestPost: JsonElement? = null,
+        @SerialName("level") val level: Double? = null,
+        @SerialName("name") val name: String? = null,
+        @SerialName("parent_id") val parentId: String? = null,
+        @SerialName("position") val position: Double? = null,
+        @SerialName("post_count") val postCount: Double? = null,
+        @SerialName("slug") val slug: String? = null,
+        @SerialName("thread_count") val threadCount: Double? = null,
+    )
+
+    /** Reads what it returns: List<Row>. */
+    val result: KSerializer<List<Row>> = ListSerializer(Row.serializer())
+}
+
+/** The database function forum_new_for_you(). */
+object ForumNewForYouRpc {
+    /** The name to call it by. */
+    const val NAME = "forum_new_for_you"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("how_many") val howMany: Double? = null,
+        @SerialName("language_code") val languageCode: String? = null,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function forum_posting_rules(). */
+object ForumPostingRulesRpc {
+    /** The name to call it by. */
+    const val NAME = "forum_posting_rules"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("forum_slug") val forumSlug: String,
+        @SerialName("language_code") val languageCode: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function forum_thread(). */
+object ForumThreadRpc {
+    /** The name to call it by. */
+    const val NAME = "forum_thread"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("after_post") val afterPost: Double? = null,
+        @SerialName("thread_number") val threadNumber: Double,
+        @SerialName("up_to_post") val upToPost: Double? = null,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function forum_thread_list(). */
+object ForumThreadListRpc {
+    /** The name to call it by. */
+    const val NAME = "forum_thread_list"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("forum_slug") val forumSlug: String,
+        @SerialName("older_than") val olderThan: String? = null,
+        @SerialName("skip") val skip: Double? = null,
+        @SerialName("sort") val sort: String? = null,
     )
 
     /** Reads what it returns: JsonElement. */
@@ -627,6 +776,22 @@ object HubPromptPicksRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function join_space(). */
+object JoinSpaceRpc {
+    /** The name to call it by. */
+    const val NAME = "join_space"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("note") val note: String? = null,
+        @SerialName("slug") val slug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function landing_passage(). */
 object LandingPassageRpc {
     /** The name to call it by. */
@@ -641,6 +806,21 @@ object LandingPassageRpc {
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function leave_space(). */
+object LeaveSpaceRpc {
+    /** The name to call it by. */
+    const val NAME = "leave_space"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("slug") val slug: String,
+    )
+
+    /** Reads what it returns: Unit. */
+    val result: KSerializer<Unit> = Unit.serializer()
 }
 
 /** The database function like_chapter(). */
@@ -754,6 +934,37 @@ object MarkConversationReadRpc {
     @Serializable
     data class Args(
         @SerialName("other_handle") val otherHandle: String,
+    )
+
+    /** Reads what it returns: Unit. */
+    val result: KSerializer<Unit> = Unit.serializer()
+}
+
+/** The database function mark_forum_thread_read(). */
+object MarkForumThreadReadRpc {
+    /** The name to call it by. */
+    const val NAME = "mark_forum_thread_read"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("thread_number") val threadNumber: Double,
+        @SerialName("up_to_post") val upToPost: Double,
+    )
+
+    /** Reads what it returns: Unit. */
+    val result: KSerializer<Unit> = Unit.serializer()
+}
+
+/** The database function mark_forums_read(). */
+object MarkForumsReadRpc {
+    /** The name to call it by. */
+    const val NAME = "mark_forums_read"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("forum_slug") val forumSlug: String? = null,
     )
 
     /** Reads what it returns: Unit. */
@@ -1472,6 +1683,21 @@ object RecordChapterShareRpc {
     val result: KSerializer<Boolean> = Boolean.serializer()
 }
 
+/** The database function record_forum_thread_view(). */
+object RecordForumThreadViewRpc {
+    /** The name to call it by. */
+    const val NAME = "record_forum_thread_view"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("thread_number") val threadNumber: Double,
+    )
+
+    /** Reads what it returns: Boolean. */
+    val result: KSerializer<Boolean> = Boolean.serializer()
+}
+
 /** The database function record_passage_share(). */
 object RecordPassageShareRpc {
     /** The name to call it by. */
@@ -1503,6 +1729,24 @@ object RecordSignInFailureRpc {
 
     /** Reads what it returns: String. */
     val result: KSerializer<String> = String.serializer()
+}
+
+/** The database function reply_to_forum_thread(). */
+object ReplyToForumThreadRpc {
+    /** The name to call it by. */
+    const val NAME = "reply_to_forum_thread"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("body") val body: String,
+        @SerialName("bump") val bump: Boolean? = null,
+        @SerialName("quoted_posts") val quotedPosts: List<String>? = null,
+        @SerialName("thread_number") val threadNumber: Double,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
 /** The database function report_item(). */
@@ -1749,6 +1993,43 @@ object SayNoThanksToRequestRpc {
     @Serializable
     data class Args(
         @SerialName("sender_handle") val senderHandle: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function search_forum_posts(). */
+object SearchForumPostsRpc {
+    /** The name to call it by. */
+    const val NAME = "search_forum_posts"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("author_handle") val authorHandle: String? = null,
+        @SerialName("forum_slug") val forumSlug: String? = null,
+        @SerialName("language_code") val languageCode: String? = null,
+        @SerialName("skip") val skip: Double? = null,
+        @SerialName("sort") val sort: String? = null,
+        @SerialName("term") val term: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function search_spaces(). */
+object SearchSpacesRpc {
+    /** The name to call it by. */
+    const val NAME = "search_spaces"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("how_many") val howMany: Double? = null,
+        @SerialName("skip") val skip: Double? = null,
+        @SerialName("term") val term: String,
     )
 
     /** Reads what it returns: JsonElement. */
@@ -2296,6 +2577,54 @@ object SignInPauseUntilRpc {
     val result: KSerializer<String> = String.serializer()
 }
 
+/** The database function space_list(). */
+object SpaceListRpc {
+    /** The name to call it by. */
+    const val NAME = "space_list"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("how_many") val howMany: Double? = null,
+        @SerialName("joined") val joined: Boolean? = null,
+        @SerialName("skip") val skip: Double? = null,
+        @SerialName("sort") val sort: String? = null,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function space_moderators(). */
+object SpaceModeratorsRpc {
+    /** The name to call it by. */
+    const val NAME = "space_moderators"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("slug") val slug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function space_page(). */
+object SpacePageRpc {
+    /** The name to call it by. */
+    const val NAME = "space_page"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("slug") val slug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function start_chapter_translation(). */
 object StartChapterTranslationRpc {
     /** The name to call it by. */
@@ -2306,6 +2635,23 @@ object StartChapterTranslationRpc {
     data class Args(
         @SerialName("original_chapter_code") val originalChapterCode: String,
         @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function start_forum_thread(). */
+object StartForumThreadRpc {
+    /** The name to call it by. */
+    const val NAME = "start_forum_thread"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("body") val body: String,
+        @SerialName("forum_slug") val forumSlug: String,
+        @SerialName("title") val title: String,
     )
 
     /** Reads what it returns: JsonElement. */
@@ -2705,6 +3051,22 @@ object UpdateStoryLanguageRpc {
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function vote_forum_post(). */
+object VoteForumPostRpc {
+    /** The name to call it by. */
+    const val NAME = "vote_forum_post"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("post_id") val postId: String,
+        @SerialName("vote") val vote: String,
+    )
+
+    /** Reads what it returns: String. */
+    val result: KSerializer<String> = String.serializer()
 }
 
 /** The database function who_is_online(). */

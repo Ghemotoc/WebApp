@@ -18,6 +18,7 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.BarMenu
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.MainButton
@@ -49,6 +50,7 @@ import tech.ghemotoc.ui.resources.messages__deleteChat__deleting
 import tech.ghemotoc.ui.resources.messages__deleteChat__failed
 import tech.ghemotoc.ui.resources.messages__deleteChat__title
 import tech.ghemotoc.ui.resources.messages__request__noThanks
+import tech.ghemotoc.ui.state.RepeatWhileInView
 
 /** How often the chat is asked for while it is in view. */
 private const val CHAT_REFRESH_MILLIS = 5_000L

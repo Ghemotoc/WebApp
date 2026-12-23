@@ -8,9 +8,7 @@ package tech.ghemotoc.ui.inbox
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalUriHandler
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.ListRow
@@ -21,8 +19,7 @@ import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.library.RowsSkeleton
-import tech.ghemotoc.ui.navigation.LocalAppNavigator
-import tech.ghemotoc.ui.navigation.routeForSitePath
+import tech.ghemotoc.ui.navigation.openSitePage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appInbox__noNotifications
 import tech.ghemotoc.ui.resources.notifications__page__title
@@ -73,14 +70,3 @@ private fun NoteRow(note: NoteAnswer, words: NoteText, onOpen: () -> Unit) = Lis
     end = timeAtEnd(note.at),
     isNew = !note.isRead,
 )
-
-/** Opens a page of the website by its address: in the app when it has that page. */
-@Composable
-internal fun openSitePage(): (String) -> Unit {
-    val navigator = LocalAppNavigator.current
-    val browser = LocalUriHandler.current
-    return { path ->
-        val route = routeForSitePath(path)
-        if (route != null) navigator.open(route) else browser.openUri(GhemotocBrand.siteUrl + path)
-    }
-}

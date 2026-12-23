@@ -47,6 +47,7 @@ class FieldTyping(
  * @param problem what to fix, or null.
  * @param hint a short help line, shown while there is no [problem].
  * @param trailing a button inside the field's end, such as Show password.
+ * @param placeholder an example in the empty field.
  * @param minLines more than one for a longer text, which then grows with what is typed.
  * @param isLocked true while the form is on its way: the text stays, but nobody can change it.
  */
@@ -61,12 +62,24 @@ fun TextField(
     problem: String? = null,
     hint: String? = null,
     trailing: (@Composable () -> Unit)? = null,
+    placeholder: String? = null,
     minLines: Int = 1,
     isLocked: Boolean = false,
 ) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.labelToField)) {
         FieldLabel(label)
-        FieldBox(value, onValueChange, label, fieldModifier, typing, problem, trailing = trailing, minLines = minLines, isLocked = isLocked)
+        FieldBox(
+            value,
+            onValueChange,
+            label,
+            fieldModifier,
+            typing,
+            problem,
+            placeholder,
+            trailing = trailing,
+            minLines = minLines,
+            isLocked = isLocked,
+        )
         when {
             problem != null -> ProblemLine(problem)
             hint != null -> HintLine(hint)

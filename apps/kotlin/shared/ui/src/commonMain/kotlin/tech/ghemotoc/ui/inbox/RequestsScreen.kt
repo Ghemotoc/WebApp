@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -20,7 +18,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -28,6 +25,8 @@ import kotlin.time.Instant
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.clockTime
+import tech.ghemotoc.ui.components.BarMenu
+import tech.ghemotoc.ui.components.CenteredHint
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.MenuLine
@@ -63,8 +62,6 @@ import tech.ghemotoc.ui.resources.messages__chat__reportLabel
 import tech.ghemotoc.ui.resources.messages__request__deleted
 import tech.ghemotoc.ui.resources.messages__request__noThanks
 import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocText
-import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The page. @param modifier size and padding from the frame. */
 @Composable
@@ -166,16 +163,6 @@ private fun moreFor(request: RequestContent): String {
     val time = chatTime(request.row.lastMessageAt)?.spoken.orEmpty()
     return stringResource(Res.string.messages__chat__moreFor, request.row.name, time)
 }
-
-/** A quiet line in the middle of the page. */
-@Composable
-internal fun CenteredHint(text: String, modifier: Modifier = Modifier) = Text(
-    text,
-    modifier.fillMaxWidth(),
-    style = GhemotocText.meta,
-    color = GhemotocTokens.colors.meta,
-    textAlign = TextAlign.Center,
-)
 
 /** What a report is about: the message, or the person when the message can't be named. */
 @Composable

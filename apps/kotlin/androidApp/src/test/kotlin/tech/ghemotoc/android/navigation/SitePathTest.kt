@@ -22,7 +22,8 @@ class SitePathTest {
     fun `a comment and a page the app doesn't have open on the website`() {
         assertNull(routeForSitePath("/s/salt/abcd1234#comment-1"))
         assertNull(routeForSitePath("/settings#teacher-badge"))
-        assertNull(routeForSitePath("/spaces/class-7b"))
+        assertNull(routeForSitePath("/spaces/class-7b/settings"))
+        assertNull(routeForSitePath("/spaces/new"))
         assertNull(routeForSitePath("/my-reports#SR-1"))
     }
 
@@ -31,5 +32,15 @@ class SitePathTest {
         for (route in listOf(AppRoute.Inbox, AppRoute.MessageRequests, AppRoute.Chat("inkwolf"))) {
             assertEquals(route, AppRoute.fromKey(route.key))
         }
+    }
+
+    @Test
+    fun `forums, threads and spaces open in the app`() {
+        assertEquals(AppRoute.Together, routeForSitePath("/forums"))
+        assertEquals(AppRoute.Forum("writing-help"), routeForSitePath("/forums/writing-help"))
+        assertEquals(AppRoute.Thread(12), routeForSitePath("/forums/writing-help/12"))
+        assertEquals(AppRoute.Thread(12, post = 30), routeForSitePath("/forums/writing-help/12?post=30"))
+        assertEquals(AppRoute.Spaces, routeForSitePath("/spaces"))
+        assertEquals(AppRoute.Space("class-7b"), routeForSitePath("/spaces/class-7b"))
     }
 }

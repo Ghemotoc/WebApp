@@ -43,7 +43,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.resources.Res
@@ -193,9 +192,8 @@ private fun WindowBar(title: String, onClose: (() -> Unit)?, onBack: (() -> Unit
                 heading()
                 liveRegion = LiveRegionMode.Polite
             },
-            style = GhemotocText.titleWindow,
+            style = GhemotocText.titleWindow.centered(),
             color = GhemotocTokens.colors.heading,
-            textAlign = TextAlign.Center,
         )
     }
 }
@@ -211,8 +209,7 @@ fun WindowText(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
         modifier.fillMaxWidth(),
-        style = GhemotocText.body,
+        style = GhemotocText.body.centered(),
         color = GhemotocTokens.colors.body,
-        textAlign = TextAlign.Center,
     )
 }

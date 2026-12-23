@@ -73,7 +73,9 @@ internal class StoryFilterState(
 @Composable
 internal fun StoryListHead(filter: StoryFilterState, total: Int?, onOpenFilter: () -> Unit) {
     Column(Modifier.fillMaxWidth()) {
-        CountLine(total) { LinkButton(stringResource(Res.string.appSearch__filter), onOpenFilter) }
+        CountLine(total?.takeIf { it > 0 }?.let { storyCount(it) }) {
+            LinkButton(stringResource(Res.string.appSearch__filter), onOpenFilter)
+        }
         val filtersOn = filtersOn(filter)
         if (filtersOn.isNotEmpty()) {
             ChipRow {
@@ -86,16 +88,15 @@ internal fun StoryListHead(filter: StoryFilterState, total: Int?, onOpenFilter: 
     }
 }
 
-/** "24 stories" and, at the end of the line, the way to change the list. */
+/** "24 stories" and, at the end of the line, the way to change the list. @param count null while the list is read. */
 @Composable
-internal fun CountLine(total: Int?, action: @Composable () -> Unit) {
+internal fun CountLine(count: String?, action: @Composable () -> Unit) {
     Row(
         Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val count = if (total == null || total == 0) "" else storyCount(total)
-        Text(count, Modifier.weight(1f), style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
+        Text(count.orEmpty(), Modifier.weight(1f), style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
         action()
     }
 }

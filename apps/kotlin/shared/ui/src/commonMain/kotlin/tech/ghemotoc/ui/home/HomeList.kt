@@ -19,17 +19,20 @@ import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.IconButton
+import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.ListPageState
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.SettingRow
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.TwoColumnPage
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.inbox.InboxButton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appHome__newChapters
+import tech.ghemotoc.ui.resources.common__nav__together
 import tech.ghemotoc.ui.resources.common__website__completed
 import tech.ghemotoc.ui.resources.common__website__noTrendingYet
 import tech.ghemotoc.ui.resources.common__website__trending
@@ -76,23 +79,26 @@ internal fun HomeList(state: ScreenState<HomeContent>, title: String, actions: H
 /** The cards and the new chapters: one under the other, or side by side on a wide window. */
 @Composable
 private fun MemberHome(content: HomeContent.Member, actions: HomeActions) {
-    val hasCards = content.hasTips || content.continueReading != null
     val shelves = content.shelves
-    when {
-        shelves != null -> PageList {
+    if (shelves != null) {
+        PageList {
             memberCards(content, actions)
             homeShelves(shelves, actions)
         }
-        hasCards -> TwoColumnPage(head = { memberCards(content, actions) }, rest = { newChapters(content.newChapters, actions) })
-        else -> PageList { newChapters(content.newChapters, actions) }
+    } else {
+        TwoColumnPage(head = { memberCards(content, actions) }, rest = { newChapters(content.newChapters, actions) })
     }
 }
 
-/** The tips of the first two weeks, then the story to go on with. */
+/** The tips of the first two weeks, the story to go on with, and the way to the forums and spaces. */
 private fun LazyListScope.memberCards(content: HomeContent.Member, actions: HomeActions) {
     if (content.hasTips) item(key = "tips") { PageSection { HomeTipsCard(actions.tips) } }
-    val reading = content.continueReading ?: return
-    item(key = "continue") { PageSection { ContinueReadingCard(reading, actions.openChapter) } }
+    content.continueReading?.let { reading ->
+        item(key = "continue") { PageSection { ContinueReadingCard(reading, actions.openChapter) } }
+    }
+    item(key = "together") {
+        PageSection { LastRow { SettingRow(stringResource(Res.string.common__nav__together), actions.openTogether) } }
+    }
 }
 
 /** The newest chapters of followed writers and stories. */

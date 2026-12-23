@@ -42,6 +42,7 @@ class HomeActions(
     val openChapter: (storySlug: String, chapterCode: String) -> Unit,
     val openInbox: () -> Unit,
     val openSearch: (() -> Unit)?,
+    val openTogether: () -> Unit,
     val openList: (StoryListRequest) -> Unit,
     val tips: HomeTipActions,
     val tryAgain: () -> Unit,
@@ -86,6 +87,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
         openInbox = { navigator.open(AppRoute.Inbox) },
         // The iPhone's Search tab is always in sight; Android has the button.
         openSearch = if (LocalHasSearchTab.current) null else ({ navigator.open(AppRoute.Search) }),
+        openTogether = { navigator.open(AppRoute.Together) },
         openList = { navigator.open(AppRoute.StoryList(it.kind, it.key, it.language)) },
         tips = HomeTipActions(
             openGenres = { navigator.open(AppRoute.Browse) },

@@ -15,6 +15,10 @@ import tech.ghemotoc.ui.account.AccountClosingGate
 import tech.ghemotoc.ui.browse.BrowseScreen
 import tech.ghemotoc.ui.browse.ClassicsScreen
 import tech.ghemotoc.ui.browse.StoryListScreen
+import tech.ghemotoc.ui.forums.ForumScreen
+import tech.ghemotoc.ui.forums.ForumSearchScreen
+import tech.ghemotoc.ui.forums.ThreadScreen
+import tech.ghemotoc.ui.forums.TogetherScreen
 import tech.ghemotoc.ui.inbox.ChatScreen
 import tech.ghemotoc.ui.inbox.InboxScreen
 import tech.ghemotoc.ui.inbox.RequestsScreen
@@ -28,6 +32,9 @@ import tech.ghemotoc.ui.settings.SettingsPartScreen
 import tech.ghemotoc.ui.settings.SettingsScreen
 import tech.ghemotoc.ui.signin.SignInPage
 import tech.ghemotoc.ui.signin.SignInScreen
+import tech.ghemotoc.ui.spaces.SpaceScreen
+import tech.ghemotoc.ui.spaces.SpaceSearchScreen
+import tech.ghemotoc.ui.spaces.SpacesScreen
 import tech.ghemotoc.ui.story.ContentsScreen
 import tech.ghemotoc.ui.story.StoryScreen
 import tech.ghemotoc.ui.writer.WriterScreen
@@ -79,6 +86,13 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         AppRoute.Inbox -> InboxScreen(modifier)
         AppRoute.MessageRequests -> RequestsScreen(modifier)
         is AppRoute.Chat -> ChatScreen(route.handle, modifier)
+        AppRoute.Together -> TogetherScreen(modifier)
+        is AppRoute.ForumSearch -> ForumSearchScreen(route.forumSlug, modifier)
+        is AppRoute.Forum -> ForumScreen(route.slug, modifier)
+        is AppRoute.Thread -> ThreadScreen(route.number, route.post, modifier)
+        AppRoute.Spaces -> SpacesScreen(modifier)
+        AppRoute.SpaceSearch -> SpaceSearchScreen(modifier)
+        is AppRoute.Space -> SpaceScreen(route.slug, modifier)
     }
 }
 

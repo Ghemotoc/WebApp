@@ -41,6 +41,7 @@ class ScreenPicturesTest {
         photograph("reader-pages", readerShots() + cookingShots())
         photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots())
         photograph("inbox", inboxShots())
+        photograph("forums", forumShots())
     }
 
     /** What a person without an account can open. */
@@ -252,6 +253,39 @@ class ScreenPicturesTest {
         }
     }
 
+    /** Forums and spaces (answers/forums.json, written by hand). */
+    private fun forumShots(): List<Shot> {
+        val together = Shot("together", route = AppRoute.Together)
+        val forum = Shot("forum", route = AppRoute.Forum("writing-help"))
+        val newThread = forum.copy(name = "forum-new-thread", taps = listOf("New thread"))
+        val thread = Shot("thread", route = AppRoute.Thread(THREAD, post = 1))
+        val locked = Shot("thread-locked", route = AppRoute.Thread(LOCKED_THREAD))
+        val spaces = Shot("spaces", route = AppRoute.Spaces)
+        val space = Shot("space", route = AppRoute.Space("fantasy"))
+        val search = Shot("forum-search", route = AppRoute.ForumSearch(), searchFor = "present tense")
+        return listOf(together, forum, newThread, thread, locked, spaces, space, search).flatMap(::inEveryLook) + listOf(
+            Shot("home-with-together"),
+            Shot("forum-empty", route = AppRoute.Forum("playwrights")),
+            Shot("forum-missing", route = AppRoute.Forum("nowhere")),
+            newThread.copy(name = "forum-new-thread-problems", taps = listOf("New thread", "Post")),
+            thread.copy(name = "thread-foot", isAtFoot = true),
+            thread.copy(name = "thread-quote", taps = listOf("Reply")),
+            Shot("thread-in-a-space-to-join", route = AppRoute.Thread(SPACE_THREAD)),
+            Shot("forum-search-nothing", route = AppRoute.ForumSearch(), searchFor = "tence"),
+            Shot("space-search", route = AppRoute.SpaceSearch, searchFor = "poetry"),
+            spaces.copy(name = "spaces-create", taps = listOf("Create a space")),
+            space.copy(name = "space-new-thread", taps = listOf("New thread")),
+        ) + listOf("poetry-ro", "asked", "under-16", "class-9b", "blocked").map { Shot("space-$it", route = AppRoute.Space(it)) }
+    }
+
+    /** By day, at night, on a small phone in Romanian, and with the largest text. */
+    private fun inEveryLook(shot: Shot): List<Shot> = listOf(
+        shot,
+        shot.copy(name = "${shot.name}-night", device = Device.PhoneNight),
+        shot.copy(name = "${shot.name}-ro-small", language = "ro", device = Device.SmallPhone, taps = shot.taps.map(IN_ROMANIAN::getValue)),
+        shot.copy(name = "${shot.name}-large", textSize = LARGEST_TEXT),
+    )
+
     /** Takes [shots] as [person], and fails when a screen asked for something not recorded. */
     private fun photograph(person: String?, shots: List<Shot>) {
         val publicKey = System.getenv("RECORD_WITH_LOCAL_KEY")
@@ -263,6 +297,14 @@ class ScreenPicturesTest {
     }
 
     private companion object {
+        /** The buttons that open what a picture shows, on a phone in Romanian. */
+        val IN_ROMANIAN = mapOf("New thread" to "Discuție nouă")
+
+        /** The threads of answers/forums.json. */
+        const val THREAD = 12L
+        const val LOCKED_THREAD = 13L
+        const val SPACE_THREAD = 14L
+
         /** The first words of the blurb that opens Details. */
         const val DETAILS_OF_LONG = "A choir sings 300 meters under Slănic…"
 

@@ -92,6 +92,12 @@ class PagedLoader<Request : Any, Item>(
         }
     }
 
+    /** Changes what is listed after the reader did something, such as opening what was new. */
+    fun change(edit: (Item) -> Item) {
+        val shown = (currentState.value as? ScreenState.Ready)?.value ?: return
+        currentState.value = ScreenState.Ready(shown.copy(items = shown.items.map(edit)))
+    }
+
     /** The reader came to the end of what is shown. */
     fun loadMore() {
         val shown = (currentState.value as? ScreenState.Ready)?.value ?: return
@@ -99,7 +105,9 @@ class PagedLoader<Request : Any, Item>(
         if (!shown.hasMore || running?.isActive == true) return
         running = scope.launch {
             val answer = fetch(wanted, signIn == SignInState.SignedIn, shown.items.size)
-            currentState.value = ScreenState.Ready(withNextPage(shown, answer))
+            // A change made meanwhile stays.
+            val now = (currentState.value as? ScreenState.Ready)?.value ?: shown
+            currentState.value = ScreenState.Ready(withNextPage(now, answer))
         }
     }
 

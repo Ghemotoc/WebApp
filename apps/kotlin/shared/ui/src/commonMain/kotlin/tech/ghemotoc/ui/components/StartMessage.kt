@@ -27,7 +27,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -57,17 +56,15 @@ fun StartMessage(
                 heading()
                 liveRegion = LiveRegionMode.Polite
             },
-            style = if (isWholePage) GhemotocText.titleMessage else GhemotocText.titleEmpty,
+            style = (if (isWholePage) GhemotocText.titleMessage else GhemotocText.titleEmpty).centered(),
             color = colors.heading,
-            textAlign = TextAlign.Center,
         )
         if (line != null) {
             Text(
                 line,
                 Modifier.padding(top = GhemotocSpace.small).widthIn(max = GhemotocSize.widestMessage),
-                style = GhemotocText.body,
+                style = GhemotocText.body.centered(),
                 color = colors.body,
-                textAlign = TextAlign.Center,
             )
         }
         if (buttons != null) {

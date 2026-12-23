@@ -85,6 +85,7 @@ import tech.ghemotoc.ui.stories.StoryListRequest
 import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.hasCookbookChips
 import tech.ghemotoc.ui.stories.listTitle
+import tech.ghemotoc.ui.stories.storyCount
 import tech.ghemotoc.ui.stories.storyFactsOfOneWriter
 import tech.ghemotoc.ui.stories.storyGrid
 import tech.ghemotoc.ui.story.interfaceLanguage
@@ -232,7 +233,7 @@ private fun StoryListGrid(
 @Composable
 private fun ListHead(filter: StoryFilterState, total: Int, onOpenFilter: () -> Unit) {
     if (filter.request.kind == StoryListKind.Writer) {
-        CountLine(total) { SortLink(filter.request, filter.change) }
+        CountLine(total?.takeIf { it > 0 }?.let { storyCount(it) }) { SortLink(filter.request, filter.change) }
     } else {
         StoryListHead(filter, total, onOpenFilter)
     }

@@ -32,14 +32,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.AnnotatedString
 import kotlin.time.Clock
 import kotlin.time.Instant
 import org.jetbrains.compose.resources.stringResource
@@ -49,6 +47,7 @@ import tech.ghemotoc.core.rules.CalendarDay
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.clockTime
 import tech.ghemotoc.data.dayOf
+import tech.ghemotoc.ui.components.CenteredHint
 import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.LocalHasLineUnder
@@ -57,6 +56,7 @@ import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PostRow
 import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.components.longDate
+import tech.ghemotoc.ui.components.rememberCopyText
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.reporting.ReportSheet
@@ -154,18 +154,10 @@ private class MessageAction(val words: String, val run: () -> Unit)
 @Composable
 private fun messageActions(message: MessageAnswer, onReport: () -> Unit): List<MessageAction> {
     val body = message.body ?: return emptyList()
-    val copy = copyText()
+    val copy = rememberCopyText()
     val copyAction = MessageAction(stringResource(Res.string.appInbox__copyText)) { copy(body) }
     if (message.isFromMe) return listOf(copyAction)
     return listOf(copyAction, MessageAction(stringResource(Res.string.common__actions__report), onReport))
-}
-
-/** Puts text on the clipboard. */
-@Composable
-@Suppress("DEPRECATION") // The newer clipboard has no shared way to make a text entry on both phones.
-private fun copyText(): (String) -> Unit {
-    val clipboard = LocalClipboardManager.current
-    return { clipboard.setText(AnnotatedString(it)) }
 }
 
 /** Opens the menu when the message is held, with the same [actions] for screen readers. */

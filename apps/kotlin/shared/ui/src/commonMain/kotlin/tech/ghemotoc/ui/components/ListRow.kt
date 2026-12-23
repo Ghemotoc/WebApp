@@ -85,6 +85,7 @@ internal fun titleLook(title: TextStyle = GhemotocText.titleRow, linesUnder: Int
  * @param line the facts under the title, or null for a row of one line.
  * @param onOpen what a tap on the row does, or null for a row that opens nothing.
  * @param isNew puts a bold "New" before the line, for something the reader hasn't opened.
+ * @param marked words of [line] to draw in bold: what a search looked for.
  * @param before stands in front of the words, such as a person's circle.
  * @param after stands at the very end, such as a button or the arrow.
  */
@@ -97,6 +98,7 @@ internal fun ListRow(
     modifier: Modifier = Modifier,
     end: RowEnd? = null,
     isNew: Boolean = false,
+    marked: String? = null,
     before: @Composable () -> Unit = {},
     after: @Composable () -> Unit = {},
 ) {
@@ -111,7 +113,7 @@ internal fun ListRow(
         ) {
             before()
             Column(Modifier.weight(1f)) {
-                RowWords(title, line, look, isLarge, isNew)
+                RowWords(title, line?.let { boldWhere(it, marked) }, look, isLarge, isNew)
                 if (isLarge && end != null) EndFact(end)
             }
             if (!isLarge && end != null) EndFact(end)
@@ -123,7 +125,7 @@ internal fun ListRow(
 
 /** The title and the line under it. */
 @Composable
-private fun RowWords(title: String, line: String?, look: RowLook, isLarge: Boolean, isNew: Boolean) {
+private fun RowWords(title: String, line: AnnotatedString?, look: RowLook, isLarge: Boolean, isNew: Boolean) {
     Text(
         title,
         style = look.title,
@@ -133,20 +135,38 @@ private fun RowWords(title: String, line: String?, look: RowLook, isLarge: Boole
         overflow = TextOverflow.Ellipsis,
     )
     if (line.isNullOrBlank() && !isNew) return
-    val facts = if (isNew) newLine(line) else AnnotatedString(line.orEmpty())
+    val facts = if (isNew) newLine(line) else line ?: AnnotatedString("")
     FactsText(facts, style = look.line, color = GhemotocTokens.colors.meta, maxLines = look.linesUnder)
 }
 
 /** "New · The Salt Mine Choir", with "New" in bold. */
 @Composable
-private fun newLine(line: String?): AnnotatedString {
+private fun newLine(line: AnnotatedString?): AnnotatedString {
     val new = stringResource(Res.string.messages__list__new)
-    val look = SpanStyle(color = GhemotocTokens.colors.ink, fontWeight = FontWeight.SemiBold)
     return buildAnnotatedString {
-        withStyle(look) { append(new) }
-        if (!line.isNullOrBlank()) append(FACT_DOT + line)
+        withStyle(boldInLine()) { append(new) }
+        if (line.isNullOrBlank()) return@buildAnnotatedString
+        append(FACT_DOT)
+        append(line)
     }
 }
+
+/** The [line] with every [marked] in bold, whatever its capitals. */
+@Composable
+private fun boldWhere(line: String, marked: String?): AnnotatedString {
+    if (marked.isNullOrBlank()) return AnnotatedString(line)
+    val bold = boldInLine()
+    return buildAnnotatedString {
+        append(line)
+        Regex(Regex.escape(marked), RegexOption.IGNORE_CASE).findAll(line).forEach {
+            addStyle(bold, it.range.first, it.range.last + 1)
+        }
+    }
+}
+
+/** Bold words in a quiet line. */
+@Composable
+private fun boldInLine() = SpanStyle(color = GhemotocTokens.colors.ink, fontWeight = FontWeight.SemiBold)
 
 /** The fact; a screen reader hears its full words. */
 @Composable

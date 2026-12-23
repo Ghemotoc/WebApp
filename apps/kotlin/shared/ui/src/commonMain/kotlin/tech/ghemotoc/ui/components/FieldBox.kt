@@ -24,7 +24,9 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
@@ -33,7 +35,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.max
+import tech.ghemotoc.ui.inbox.words
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
@@ -57,6 +61,39 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 fun FieldBox(
     value: String,
     onValueChange: (String) -> Unit,
+    spokenName: String,
+    modifier: Modifier = Modifier,
+    typing: FieldTyping = FieldTyping(),
+    problem: String? = null,
+    placeholder: String? = null,
+    leading: (@Composable () -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null,
+    minLines: Int = 1,
+    maxLines: Int = if (minLines == 1) 1 else Int.MAX_VALUE,
+    isLocked: Boolean = false,
+) {
+    // Compose's own text field keeps the cursor the same way when only the words are held outside.
+    var held by remember { mutableStateOf(TextFieldValue(value)) }
+    FieldBox(
+        held.copy(text = value),
+        onValueChange = { typed ->
+            held = typed
+            if (typed.text != value) onValueChange(typed.text)
+        },
+        spokenName, modifier, typing, problem, placeholder, leading, trailing, minLines, maxLines, isLocked,
+    )
+}
+
+/**
+ * The same field for a screen that also needs to know what is selected, such as one with buttons
+ * for bold and links.
+ *
+ * @param value the words and the selection in them.
+ */
+@Composable
+internal fun FieldBox(
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
     spokenName: String,
     modifier: Modifier = Modifier,
     typing: FieldTyping = FieldTyping(),
@@ -92,7 +129,7 @@ fun FieldBox(
     ) { words ->
         FieldFrame(hasProblem = problem != null, isFocused, leading, trailing) {
             // The example is for the eye only: the field's name says what belongs here.
-            if (value.isEmpty() && placeholder != null) {
+            if (value.text.isEmpty() && placeholder != null) {
                 Text(placeholder, Modifier.clearAndSetSemantics { }, style = GhemotocText.body, color = colors.meta)
             }
             words()

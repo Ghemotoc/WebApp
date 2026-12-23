@@ -1,0 +1,189 @@
+/* A thread, a forum's list and a new thread: reading, answering, voting and sending (S1-E16-24). */
+package tech.ghemotoc.android.forums
+
+import kotlin.test.AfterTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import tech.ghemotoc.android.home.FakeHomeDatabase
+import tech.ghemotoc.android.search.FakeNotes
+import tech.ghemotoc.data.DataProblem
+import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.ui.forums.ForumField
+import tech.ghemotoc.ui.forums.ForumRefusal
+import tech.ghemotoc.ui.forums.ForumRepository
+import tech.ghemotoc.ui.forums.NewThreadLoader
+import tech.ghemotoc.ui.forums.ReplyStop
+import tech.ghemotoc.ui.forums.ThreadDrafts
+import tech.ghemotoc.ui.forums.ThreadListLoader
+import tech.ghemotoc.ui.forums.ThreadLoader
+import tech.ghemotoc.ui.forums.ThreadNotice
+import tech.ghemotoc.ui.forums.ThreadPlace
+import tech.ghemotoc.ui.spaces.SpaceRepository
+
+private const val AT = "2026-12-23T10:00:00+00:00"
+
+private fun postJson(number: Int) = """{"id":"p$number","number":$number,"created_at":"$AT","state":"live","body":"Words $number",
+    "can_edit":true,"can_delete":true,"votes":{"up":1,"mine":null,"can_vote":true}}"""
+
+private fun threadJson(posts: IntRange, more: Boolean = false, canReply: Boolean = true, extra: String = "") =
+    """{"thread":{"id":"t","number":12,"title":"Tense","forum_slug":"help","can_reply":$canReply$extra},
+    "posts":[${posts.joinToString { postJson(it) }}],"has_more":$more}"""
+
+private const val LIST = """{"total":2,"has_more":false,"threads":[
+    {"number":1,"title":"How it works","is_sticky":true},{"number":12,"title":"Tense","is_unread":true}]}"""
+
+class ThreadLoadersTest {
+    private val scope = CoroutineScope(Job() + Dispatchers.Unconfined)
+    private val signIn = MutableStateFlow(SignInState.SignedIn)
+    private val database = FakeHomeDatabase(
+        mutableMapOf(
+            "forum_thread" to threadJson(1..3),
+            "record_forum_thread_view" to "true",
+            "mark_forum_thread_read" to "{}",
+            "mark_forums_read" to "{}",
+            "reply_to_forum_thread" to """{"post_number":4}""",
+            "delete_forum_post" to """{"thread_deleted":true}""",
+            "vote_forum_post" to "\"up\"",
+            "follow_forum_thread" to "true",
+            "forum_thread_list" to LIST,
+            "forum_index" to """[{"id":"f","slug":"help","name":"Help"},{"id":"g","slug":"swap","name":"Swap","parent_id":"f"}]""",
+            "forum_posting_rules" to """{"hint":"Paste the lines","word_limit":null}""",
+            "start_forum_thread" to """{"thread_number":30,"forum_slug":"help"}""",
+        ),
+    )
+    private val forums = ForumRepository(database, "en")
+
+    private fun thread(openAt: Int? = null) = ThreadLoader(scope, signIn, forums, SpaceRepository(database), 12, openAt)
+
+    @AfterTest
+    fun stop() = scope.cancel()
+
+    @Test
+    fun `a thread opens at the first new post and is marked as read`() {
+        database.answers["forum_thread"] = threadJson(1..3, extra = ""","first_unread_post":2""")
+        val thread = thread()
+        assertEquals(2, thread.loader.page?.firstNew)
+        assertEquals(2, thread.acting.value.goTo)
+        assertTrue("mark_forum_thread_read" in database.asked)
+    }
+
+    @Test
+    fun `a visitor reads and nothing is marked`() {
+        signIn.value = SignInState.SignedOut
+        assertEquals(3, thread().loader.page?.answer?.posts?.size)
+        assertFalse("mark_forum_thread_read" in database.asked)
+    }
+
+    @Test
+    fun `an empty reply says so and sends nothing`() {
+        val thread = thread()
+        thread.send()
+        assertEquals(ForumRefusal.BodyEmpty, thread.acting.value.problem?.refusal)
+        assertFalse("reply_to_forum_thread" in database.asked)
+    }
+
+    @Test
+    fun `a sent reply leaves the field and the page goes to it`() {
+        val thread = thread()
+        thread.quote(thread.loader.page?.answer?.posts?.first(), "ana")
+        assertEquals("Words 1", thread.acting.value.quote?.words)
+        thread.type("Thanks")
+        database.answers["forum_thread"] = threadJson(1..4)
+        thread.send()
+        assertEquals("", thread.acting.value.text)
+        assertNull(thread.acting.value.quote)
+        assertEquals(4, thread.acting.value.goTo)
+        assertEquals(4, thread.loader.page?.answer?.posts?.size)
+    }
+
+    @Test
+    fun `a refused reply stays in the field`() {
+        val thread = thread()
+        thread.type("Thanks")
+        database.problems["reply_to_forum_thread"] = DataProblem.Offline
+        thread.send()
+        assertEquals("Thanks", thread.acting.value.text)
+        assertEquals(ForumRefusal.Unreachable, thread.acting.value.problem?.refusal)
+        assertFalse(thread.acting.value.isSaving)
+    }
+
+    @Test
+    fun `an upvote counts at once, and a failed one says so`() {
+        val thread = thread()
+        val first = thread.loader.page!!.answer.posts.first()
+        thread.vote(first, "up")
+        assertEquals(2, thread.loader.page?.answer?.posts?.first()?.votes?.up)
+        database.problems["vote_forum_post"] = DataProblem.Offline
+        thread.vote(first, "up")
+        assertEquals(ThreadNotice.VoteFailed, thread.acting.value.notice)
+    }
+
+    @Test
+    fun `more replies come after the ones on the page`() {
+        database.answers["forum_thread"] = threadJson(1..2, more = true)
+        val thread = thread()
+        database.answers["forum_thread"] = threadJson(3..4)
+        thread.showMore()
+        assertEquals(listOf(1, 2, 3, 4), thread.loader.page?.answer?.posts?.map { it.number })
+        assertEquals(false, thread.loader.page?.answer?.hasMore)
+    }
+
+    @Test
+    fun `deleting the only post closes the page`() {
+        val thread = thread()
+        thread.delete(thread.loader.page!!.answer.posts.first())
+        assertTrue(thread.acting.value.isGone)
+    }
+
+    @Test
+    fun `in a space the member isn't in, the thread offers to join only when they may`() {
+        val inSpace = ""","space":{"slug":"magic","name":"Magic"}"""
+        fun space(canJoin: Boolean) = """{"id":"s","slug":"magic","name":"Magic","forum_slug":"space-magic",
+            "viewer":{"can_read":true,"can_join":$canJoin}}"""
+        database.answers["forum_thread"] = threadJson(1..1, canReply = false, extra = inSpace)
+        database.answers["space_page"] = space(canJoin = true)
+        assertEquals(ReplyStop.JoinSpace, thread().loader.page?.stop)
+        database.answers["space_page"] = space(canJoin = false)
+        assertEquals(ReplyStop.OtherAgeGroup, thread().loader.page?.stop)
+    }
+
+    @Test
+    fun `an opened thread and a forum marked as read are not new any more`() {
+        val list = ThreadListLoader(scope, signIn, forums, "help")
+        fun news() = (list.threads.state.value as ScreenState.Ready).value.items.count { it.isUnread }
+        assertEquals(1, news())
+        list.opened(12)
+        assertEquals(0, news())
+        list.threads.tryAgain()
+        list.markAllRead(onFailed = { error("the mark was saved") })
+        assertEquals(0, news())
+    }
+
+    @Test
+    fun `a new thread names each empty field, then sends once both are written`() {
+        val notes = FakeNotes()
+        val place = ThreadPlace.InForum("swap", "Swap")
+        val new = NewThreadLoader(scope, forums, ThreadDrafts(notes, "ana", place), place)
+        assertEquals("Paste the lines", new.state.value.hint)
+        assertEquals(listOf("swap"), new.state.value.forums.map { it.slug })
+        new.post()
+        assertEquals(ForumRefusal.TitleEmpty, new.state.value.problemOf(ForumField.Title)?.refusal)
+        assertEquals(ForumRefusal.BodyEmpty, new.state.value.problemOf(ForumField.Body)?.refusal)
+        new.title("Tense")
+        assertNull(new.state.value.problemOf(ForumField.Title))
+        new.body("Hm")
+        assertTrue(notes.kept.values.any { it != null })
+        new.post()
+        assertEquals(30, new.state.value.started)
+        assertTrue(notes.kept.values.all { it == null })
+    }
+}

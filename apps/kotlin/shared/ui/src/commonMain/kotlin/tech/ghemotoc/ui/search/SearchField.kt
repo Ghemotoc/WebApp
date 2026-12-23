@@ -1,6 +1,6 @@
 /*
  * The search field on the lilac bar (APPS-HUB-5; boards A07 and A08).
- * Who calls it: SearchScreen.
+ * Who calls it: SearchScreen, and the searches of the forums and spaces.
  * What it calls next: LocalAppNavigator for Back; whatever the screen passes for the rest.
  */
 package tech.ghemotoc.ui.search
@@ -34,15 +34,21 @@ import tech.ghemotoc.ui.components.plainBarColour
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appSearch__placeholder
 import tech.ghemotoc.ui.resources.appStory__back
 import tech.ghemotoc.ui.resources.search__form__clearLabel
-import tech.ghemotoc.ui.resources.search__page__heading
-import tech.ghemotoc.ui.resources.search__page__tooShort
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
+
+/**
+ * What the field is called.
+ *
+ * @property name for screen readers.
+ * @property placeholder the example in the empty field.
+ * @property tooShort what to say about a search for a single letter.
+ */
+class SearchFieldWords(val name: String, val placeholder: String, val tooShort: String)
 
 /** What the field can do. */
 class SearchFieldActions(val type: (String) -> Unit, val search: () -> Unit, val clear: () -> Unit)
@@ -50,12 +56,19 @@ class SearchFieldActions(val type: (String) -> Unit, val search: () -> Unit, val
 /**
  * The bar with the field.
  *
+ * @param words what the field is called.
  * @param typed what is in the field.
  * @param isTooShort the reader searched for a single letter; the line under the field says so.
  * @param modifier for the field itself, so the screen can put the focus there.
  */
 @Composable
-internal fun SearchBar(typed: String, isTooShort: Boolean, actions: SearchFieldActions, modifier: Modifier = Modifier) {
+internal fun SearchBar(
+    words: SearchFieldWords,
+    typed: String,
+    isTooShort: Boolean,
+    actions: SearchFieldActions,
+    modifier: Modifier = Modifier,
+) {
     Box(
         Modifier
             .fillMaxWidth()
@@ -63,17 +76,16 @@ internal fun SearchBar(typed: String, isTooShort: Boolean, actions: SearchFieldA
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
             .padding(horizontal = GhemotocSpace.pageMargin, vertical = GhemotocSpace.medium),
     ) {
-        val fieldName = stringResource(Res.string.search__page__heading)
-        val tooShort = stringResource(Res.string.search__page__tooShort).takeIf { isTooShort }
+        val tooShort = words.tooShort.takeIf { isTooShort }
         Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.labelToField)) {
             FieldBox(
                 typed,
                 onValueChange = { actions.type(it.take(LONGEST_TERM)) },
-                fieldName,
+                words.name,
                 modifier,
                 FieldTyping(KeyboardOptions(imeAction = ImeAction.Search), onKeyboardDone = actions.search),
                 problem = tooShort,
-                placeholder = stringResource(Res.string.appSearch__placeholder),
+                placeholder = words.placeholder,
                 leading = { LeadingButton() },
                 trailing = if (typed.isEmpty()) null else ({ ClearButton(actions.clear) }),
             )

@@ -102,6 +102,16 @@ enum class EmailDelivery {
     @SerialName("off") OFF,
 }
 
+/** The database enum forum_accent. */
+@Serializable
+enum class ForumAccent {
+    @SerialName("plum") PLUM,
+    @SerialName("sky") SKY,
+    @SerialName("blush") BLUSH,
+    @SerialName("sage") SAGE,
+    @SerialName("gold") GOLD,
+}
+
 /** The database enum language_status. */
 @Serializable
 enum class LanguageStatus {

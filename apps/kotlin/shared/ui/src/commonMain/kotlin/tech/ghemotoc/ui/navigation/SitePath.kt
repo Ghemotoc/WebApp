@@ -14,6 +14,12 @@ private const val STORY_PARTS = 2
 private const val CHAPTER_PARTS = 3
 private const val PASSAGE_PARTS = 4
 
+/** "/forums/writing-help/12". */
+private const val THREAD_PARTS = 3
+
+/** Pages of the website whose address looks like a space's. */
+private val SPACE_PAGES = setOf("new", "join")
+
 /**
  * The app's screen for a page of the website.
  *
@@ -21,7 +27,7 @@ private const val PASSAGE_PARTS = 4
  * @return null when the app has no such page, or not the part of it that is meant.
  */
 fun routeForSitePath(path: String): AppRoute? {
-    val page = path.substringBefore('#')
+    val page = path.substringBefore('#').substringBefore('?')
     val place = path.substringAfter('#', missingDelimiterValue = "")
     val parts = page.trim('/').split('/')
     return when (parts.first()) {
@@ -29,6 +35,8 @@ fun routeForSitePath(path: String): AppRoute? {
         "s" -> if (place.isEmpty()) storyRoute(parts) else null
         "u" -> parts.getOrNull(1)?.takeIf { parts.size == 2 }?.let { AppRoute.Writer(it) }
         "discover" -> AppRoute.Browse.takeIf { parts.size == 1 && place.isEmpty() }
+        "forums" -> forumRoute(parts, path.substringBefore('#'))
+        "spaces" -> spaceRoute(parts)
         "settings" -> settingsRoute(place).takeIf { parts.size == 1 }
         else -> null
     }
@@ -38,6 +46,24 @@ fun routeForSitePath(path: String): AppRoute? {
 private fun storyRoute(parts: List<String>): AppRoute? = when (parts.size) {
     STORY_PARTS -> AppRoute.Story(parts[1])
     CHAPTER_PARTS, PASSAGE_PARTS -> AppRoute.Chapter(parts[1], parts[2])
+    else -> null
+}
+
+/** Together, a forum, or a thread at the post its "?post=12" names. */
+private fun forumRoute(parts: List<String>, path: String): AppRoute? = when (parts.size) {
+    1 -> AppRoute.Together
+    2 -> AppRoute.Forum(parts[1])
+    THREAD_PARTS -> parts[2].toLongOrNull()?.let { number ->
+        val post = path.substringAfter("?post=", "").substringBefore('&').toIntOrNull()
+        AppRoute.Thread(number, post)
+    }
+    else -> null
+}
+
+/** The spaces or one of them; their settings and member lists are on the website. */
+private fun spaceRoute(parts: List<String>): AppRoute? = when (parts.size) {
+    1 -> AppRoute.Spaces
+    2 -> AppRoute.Space(parts[1]).takeUnless { parts[1] in SPACE_PAGES }
     else -> null
 }
 

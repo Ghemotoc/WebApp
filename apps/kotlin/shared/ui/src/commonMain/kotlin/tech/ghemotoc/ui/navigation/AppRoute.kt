@@ -22,8 +22,8 @@ import tech.ghemotoc.ui.stories.StoryListKind
 sealed interface AppRoute {
     val key: String
 
-    /** True for a screen that takes the whole phone: the frame hides its tab bar (boards B02 and E13). */
-    val isFullScreen: Boolean get() = this is Chapter || this is Chat
+    /** True for a screen that takes the whole phone: the frame hides its tab bar (boards B02, E13 and F05). */
+    val isFullScreen: Boolean get() = this is Chapter || this is Chat || this is Thread
 
     /** A story's page. @property storySlug the story's address, as get_story_page() takes it. */
     data class Story(val storySlug: String) : AppRoute {
@@ -136,6 +136,41 @@ sealed interface AppRoute {
         override val key: String get() = "$CHAT/$handle"
     }
 
+    /** Together: what is new, the forums and the member's spaces. */
+    data object Together : AppRoute {
+        override val key: String get() = TOGETHER
+    }
+
+    /** Search in the forums. @property forumSlug only this forum, or null for each one. */
+    data class ForumSearch(val forumSlug: String? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(FORUM_SEARCH, forumSlug).joinToString("/")
+    }
+
+    /** One forum's threads. @property slug the forum's address. */
+    data class Forum(val slug: String) : AppRoute {
+        override val key: String get() = "$FORUM/$slug"
+    }
+
+    /** One thread. @property number its number; @property post the post to open at, or null for the first new one. */
+    data class Thread(val number: Long, val post: Int? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(THREAD, number, post).joinToString("/")
+    }
+
+    /** The member's spaces and the ones to join. */
+    data object Spaces : AppRoute {
+        override val key: String get() = SPACES
+    }
+
+    /** Search in the spaces. */
+    data object SpaceSearch : AppRoute {
+        override val key: String get() = SPACE_SEARCH
+    }
+
+    /** One space. @property slug the space's address. */
+    data class Space(val slug: String) : AppRoute {
+        override val key: String get() = "$SPACE/$slug"
+    }
+
     companion object {
         private const val STORY = "story"
         private const val STORY_CONTENTS = "story-contents"
@@ -157,11 +192,20 @@ sealed interface AppRoute {
         private const val INBOX = "inbox"
         private const val MESSAGE_REQUESTS = "message-requests"
         private const val CHAT = "chat"
+        private const val TOGETHER = "together"
+        private const val FORUM_SEARCH = "forum-search"
+        private const val FORUM = "forum"
+        private const val THREAD = "thread"
+        private const val SPACES = "spaces"
+        private const val SPACE_SEARCH = "space-search"
+        private const val SPACE = "space"
 
         /** The routes that are one word. */
         private val plainRoutes: Map<String, AppRoute> by lazy {
-            listOf(Browse, Classics, Search, Settings, LogIn, Join, FinishJoining, Following, Inbox, MessageRequests)
-                .associateBy { it.key }
+            listOf(
+                Browse, Classics, Search, Settings, LogIn, Join, FinishJoining, Following, Inbox, MessageRequests,
+                Together, ForumSearch(), Spaces, SpaceSearch,
+            ).associateBy { it.key }
         }
 
         /** Stands where a list's language would, when it has none. */
@@ -192,6 +236,7 @@ sealed interface AppRoute {
                 values.isEmpty() -> plainRoutes[kind]
                 values.size == 1 -> routeWithOnePart(kind, values[0])
                 kind == CHAPTER && values.size == 2 -> Chapter(storySlug = values[0], chapterCode = values[1])
+                kind == THREAD && values.size == 2 -> thread(values[0], values[1])
                 kind == STORY_LIST && values.size in 2..3 -> storyList(values)
                 else -> null
             }
@@ -207,9 +252,17 @@ sealed interface AppRoute {
             EDIT_SHELF -> EditShelf(shelfId = value)
             LIBRARY_LIST -> LibraryList(listName = value)
             CHAT -> Chat(handle = value)
+            FORUM_SEARCH -> ForumSearch(forumSlug = value)
+            FORUM -> Forum(slug = value)
+            THREAD -> thread(value)
+            SPACE -> Space(slug = value)
             SETTINGS -> SettingsPage.named(value)?.let { SettingsPart(it) }
             else -> null
         }
+
+        /** A thread by its number, at one of its posts when [post] names one. */
+        private fun thread(number: String, post: String? = null): AppRoute? =
+            number.toLongOrNull()?.let { Thread(it, post?.toIntOrNull()) }
 
         /** The list with its [values]: kind, language and, for some, a key. */
         private fun storyList(values: List<String>): AppRoute? {

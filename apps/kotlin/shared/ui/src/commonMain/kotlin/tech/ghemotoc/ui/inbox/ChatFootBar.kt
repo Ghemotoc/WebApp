@@ -21,6 +21,7 @@ import kotlin.time.Instant
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.BottomBar
 import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.CenteredHint
 import tech.ghemotoc.ui.components.FieldBox
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.LinkButton
