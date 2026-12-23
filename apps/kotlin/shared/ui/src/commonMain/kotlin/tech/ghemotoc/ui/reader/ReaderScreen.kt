@@ -138,7 +138,10 @@ private fun ReaderForChapter(address: ReaderAddress, modifier: Modifier, onOpen:
     val paper = chapterPaper(reading.settings, openedAt, ReadingPaper.entries.firstOrNull { it.name == pickedPaper })
     val isPhoneDark = isSystemInDarkTheme()
     // Leaving the chapter or the app saves the place at once.
-    LifecycleResumeEffect(reader) { onPauseOrDispose { reader.leaving() } }
+    LifecycleResumeEffect(reader) {
+        reader.returned()
+        onPauseOrDispose { reader.leaving() }
+    }
     Column(modifier.fillMaxSize()) {
         // The strip behind the clock keeps the phone's own colours, so the clock can always be read.
         StatusBarStrip()
@@ -338,7 +341,7 @@ private fun GateOver(reader: ReaderLoader, content: ReaderContent.Chapter) {
         isMember = content.isMember,
         asksAgeOnly = chapter.matureGate == null,
     )
-    StoryGate(work, step, GateActions(accept = reader::answerGate, goBack = navigator::back))
+    StoryGate(work, step, GateActions(accept = reader::answerGate, checkAge = { navigator.open(AppRoute.AgeCheck) }, goBack = navigator::back))
 }
 
 /** One line at the foot when a like didn't go through; screen readers read it out. */

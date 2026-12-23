@@ -45,6 +45,7 @@ class HomeActions(
     val openList: (StoryListRequest) -> Unit,
     val tips: HomeTipActions,
     val tryAgain: () -> Unit,
+    val openStep: (AppRoute) -> Unit = {},
 )
 
 /** The app's two languages: English on an English phone, Romanian otherwise (Robert, 4 Dec 2026). */
@@ -95,6 +96,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
             hide = model::hideTips,
         ),
         tryAgain = loader::tryAgain,
+        openStep = navigator::open,
     )
     HomePage(state, isRefreshing, inboxCount, onRefresh = loader::refresh, actions, modifier)
 }

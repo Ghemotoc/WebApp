@@ -1,14 +1,16 @@
 /*
- * Join free, and Almost there for a Google or Apple account (APPS-3f; board H01).
+ * Join free, and Almost there for a Google or Apple account (APPS-3f; boards H01 and H04).
  * Who calls it: SignInScreen.
- * What it calls next: JoinFlow for every change and press; JoinOutcomes.kt for the pages after
- * the form; the shared Loading and Could not load states while the joining rules are read.
+ * What it calls next: JoinFlow for every change and press; JoinWaysPage before the form and
+ * JoinOutcomes.kt after it; the shared Loading and Could not load states while the joining rules are read.
  */
 package tech.ghemotoc.ui.signin
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -18,22 +20,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withLink
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.JoinRules
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.UsernameAnswer
 import tech.ghemotoc.ui.components.FieldTyping
+import tech.ghemotoc.ui.components.FormPage
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.ProblemLine
@@ -41,7 +37,6 @@ import tech.ghemotoc.ui.components.TextField
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.account__handle__checkFailed
 import tech.ghemotoc.ui.resources.account__handle__checking
-import tech.ghemotoc.ui.resources.account__handle__free
 import tech.ghemotoc.ui.resources.account__handle__label
 import tech.ghemotoc.ui.resources.account__handle__outcomes__invisible_characters
 import tech.ghemotoc.ui.resources.account__handle__outcomes__looks_like_staff
@@ -51,8 +46,11 @@ import tech.ghemotoc.ui.resources.account__handle__outcomes__spaces
 import tech.ghemotoc.ui.resources.account__handle__outcomes__taken
 import tech.ghemotoc.ui.resources.account__handle__outcomes__too_long
 import tech.ghemotoc.ui.resources.account__handle__outcomes__too_short
+import tech.ghemotoc.ui.resources.appSignIn__available
 import tech.ghemotoc.ui.resources.appSignIn__finish__cancel
 import tech.ghemotoc.ui.resources.appSignIn__finish__heading
+import tech.ghemotoc.ui.resources.appSignIn__finish__signedInAs
+import tech.ghemotoc.ui.resources.appSignIn__joinWithEmail
 import tech.ghemotoc.ui.resources.auth__signUp__birthDate__ageCheckLine__AU
 import tech.ghemotoc.ui.resources.auth__signUp__birthDate__ageCheckLine__BR
 import tech.ghemotoc.ui.resources.auth__signUp__birthDate__ageCheckLine__GB
@@ -70,22 +68,16 @@ import tech.ghemotoc.ui.resources.auth__signUp__errors__passwordTooShort
 import tech.ghemotoc.ui.resources.auth__signUp__errors__refused
 import tech.ghemotoc.ui.resources.auth__signUp__errors__tooManyAttempts
 import tech.ghemotoc.ui.resources.auth__signUp__errors__unreachable
-import tech.ghemotoc.ui.resources.auth__signUp__heading
 import tech.ghemotoc.ui.resources.auth__signUp__password__hint
 import tech.ghemotoc.ui.resources.auth__signUp__password__label
 import tech.ghemotoc.ui.resources.auth__signUp__sent__resent
 import tech.ghemotoc.ui.resources.auth__signUp__submit
 import tech.ghemotoc.ui.resources.auth__signUp__submitting
-import tech.ghemotoc.ui.resources.auth__signUp__terms__after
-import tech.ghemotoc.ui.resources.auth__signUp__terms__before
-import tech.ghemotoc.ui.resources.auth__signUp__terms__middle
-import tech.ghemotoc.ui.resources.auth__signUp__terms__privacyLink
-import tech.ghemotoc.ui.resources.auth__signUp__terms__termsLink
-import tech.ghemotoc.ui.resources.joinPrompt__dialog__haveAccount
-import tech.ghemotoc.ui.resources.joinPrompt__dialog__logIn
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.rememberFailedTries
+import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -100,36 +92,40 @@ internal class JoinFocus {
 
 /**
  * Draws the step [flow] is on.
+ *
  * @param company Continue with Google and Apple, or null on Almost there, which comes after them.
  * @param onLogIn opens Log in.
  */
 @Composable
-internal fun JoinPage(flow: JoinFlow, company: CompanySignInFlow?, onLogIn: () -> Unit) {
+internal fun JoinPage(flow: JoinFlow, company: CompanySignInFlow?, modifier: Modifier, onLogIn: () -> Unit) {
     val state by flow.state.collectAsStateWithLifecycle()
+    when (val step = state.step) {
+        JoinStep.Ways -> if (company != null) JoinWaysPage(company, modifier, flow::openEmailForm, onLogIn)
+        JoinStep.Form -> JoinForm(state, flow, modifier)
+        else -> JoinOutcome(step, state, flow, modifier, onLogIn)
+    }
+}
+
+/** The page with the questions, or the shared states while the joining rules are read. */
+@Composable
+private fun JoinForm(state: JoinState, flow: JoinFlow, modifier: Modifier) {
     val failedTries = rememberFailedTries(state.rules)
-    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
-        val step = state.step
-        if (step != JoinStep.Form) {
-            JoinOutcome(step, state, flow, onLogIn)
-            return@Column
-        }
-        val heading = if (flow.isFinishing) Res.string.appSignIn__finish__heading else Res.string.auth__signUp__heading
-        PageHeading(stringResource(heading))
+    val title = stringResource(if (flow.isFinishing) Res.string.appSignIn__finish__heading else Res.string.appSignIn__joinWithEmail)
+    val account = flow.accountEmail?.let { stringResource(Res.string.appSignIn__finish__signedInAs, it) }
+    // Almost there has nothing before it: its way out is Cancel.
+    FormPage(title, modifier, line = account, onBack = if (flow.isFinishing) null else flow::backToWays) {
         when (val rules = state.rules) {
-            is ScreenState.Ready -> {
-                company?.let { CompanyButtons(it) }
-                JoinQuestions(state, rules.value, flow, onLogIn)
-            }
+            is ScreenState.Ready -> JoinQuestions(state, rules.value, flow)
             is ScreenState.Problem -> CouldNotLoad(rules.problem, failedTries, onTryAgain = flow::loadRules)
             // The repository never answers Empty.
-            else -> LoadingPlaceholder(pageName = stringResource(heading)) { JoinSkeleton() }
+            else -> LoadingPlaceholder(pageName = title) { JoinSkeleton() }
         }
     }
 }
 
-/** The questions, the Terms line and Join free. */
+/** The questions, the Terms line and the button. */
 @Composable
-private fun JoinQuestions(state: JoinState, rules: JoinRules, flow: JoinFlow, onLogIn: () -> Unit) {
+private fun JoinQuestions(state: JoinState, rules: JoinRules, flow: JoinFlow) {
     val focus = remember { JoinFocus() }
     LaunchedEffect(state.problemRound) {
         if (state.problemRound > 0) state.firstProblem?.let { focus.of(it).requestFocus() }
@@ -141,13 +137,7 @@ private fun JoinQuestions(state: JoinState, rules: JoinRules, flow: JoinFlow, on
     state.message?.let { ProblemLine(stringResource(textFor(it))) }
     BusyButton(Res.string.auth__signUp__submit, Res.string.auth__signUp__submitting, state.isBusy, flow::submit)
     if (flow.isFinishing) {
-        LinkButton(stringResource(Res.string.appSignIn__finish__cancel), flow::cancel)
-    } else {
-        OtherWay(
-            stringResource(Res.string.joinPrompt__dialog__haveAccount),
-            stringResource(Res.string.joinPrompt__dialog__logIn),
-            onLogIn,
-        )
+        LinkLine { LinkButton(stringResource(Res.string.appSignIn__finish__cancel), flow::cancel, isResting = state.isBusy) }
     }
 }
 
@@ -173,16 +163,16 @@ private fun AccountFields(state: JoinState, focus: JoinFocus, onChange: (JoinFie
     )
 }
 
-/** The username, with the database's answer under it. */
+/** The username, with the database's answer under it; its rules show only when it is refused. */
 @Composable
 private fun UsernameField(state: JoinState, focus: JoinFocus, onChange: (JoinField, String) -> Unit) {
     val check = state.username
     val answer = (check as? UsernameCheck.Answered)?.answer
-    val typed = state.form.username.trim()
+    val isFree = answer == UsernameAnswer.Free
     val hint = when {
         check == UsernameCheck.Asking -> stringResource(Res.string.account__handle__checking)
         check == UsernameCheck.NoAnswer -> stringResource(Res.string.account__handle__checkFailed)
-        answer == UsernameAnswer.Free -> stringResource(Res.string.account__handle__free, typed)
+        isFree -> stringResource(Res.string.appSignIn__available)
         else -> null
     }
     TextField(
@@ -200,10 +190,16 @@ private fun UsernameField(state: JoinState, focus: JoinFocus, onChange: (JoinFie
         ),
         problem = answer?.let { usernameProblem(it) }?.let { stringResource(it) },
         hint = hint,
+        trailing = if (isFree) ({ FreeTick() }) else null,
     )
 }
 
-/** The date of birth: why it is asked, the boxes, and what follows from the date. */
+/** The tick in the field; the line under it says the same in words. */
+@Composable
+private fun FreeTick() =
+    Icon(GhemotocIcons.Check, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = GhemotocTokens.colors.heading)
+
+/** The date of birth: the boxes, why it is asked, and what follows from the date. */
 @Composable
 private fun BirthDatePart(
     state: JoinState,
@@ -211,50 +207,23 @@ private fun BirthDatePart(
     focus: JoinFocus,
     onChange: (JoinField, String) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.labelToField)) {
         Text(
             stringResource(Res.string.auth__signUp__birthDate__label),
             style = GhemotocText.label,
             color = GhemotocTokens.colors.heading,
         )
-        HintLine(stringResource(Res.string.auth__signUp__birthDate__tooltip))
-        BirthDateFields(state.form, focus, onChange)
         val problem = problemWords(state, JoinField.Day)
             ?: problemWords(state, JoinField.Month)
             ?: problemWords(state, JoinField.Year)
+        BirthDateFields(state.form, focus, problem, onChange)
         if (problem != null) ProblemLine(problem)
-        HintLine(stringResource(Res.string.auth__signUp__birthDate__falseDate))
+        val why = stringResource(Res.string.auth__signUp__birthDate__tooltip)
+        HintLine("$why ${stringResource(Res.string.auth__signUp__birthDate__falseDate)}")
         state.parentAge?.let { HintLine(stringResource(Res.string.auth__signUp__birthDate__parentNext, "$it")) }
         if (rules.needsAgeCheck) ageCheckLine(rules.country)?.let { HintLine(stringResource(it)) }
     }
 }
-
-/** "By joining you agree to the Terms. The Privacy notice explains…", with both as links. */
-@Composable
-private fun TermsLine() {
-    val look = TextLinkStyles(
-        SpanStyle(color = GhemotocTokens.colors.link, textDecoration = TextDecoration.Underline),
-    )
-    val before = stringResource(Res.string.auth__signUp__terms__before)
-    val terms = stringResource(Res.string.auth__signUp__terms__termsLink)
-    val middle = stringResource(Res.string.auth__signUp__terms__middle)
-    val privacy = stringResource(Res.string.auth__signUp__terms__privacyLink)
-    val after = stringResource(Res.string.auth__signUp__terms__after)
-    Text(
-        buildAnnotatedString {
-            append("$before ")
-            withLink(LinkAnnotation.Url(legalPage("terms"), look)) { append(terms) }
-            append("$middle ")
-            withLink(LinkAnnotation.Url(legalPage("privacy"), look)) { append(privacy) }
-            append(" $after")
-        },
-        style = GhemotocText.meta,
-        color = GhemotocTokens.colors.body,
-    )
-}
-
-/** A legal page on the website; it opens in the reader's language by itself. */
-internal fun legalPage(slug: String): String = "${GhemotocBrand.siteUrl}/legal/$slug"
 
 /** What is wrong with [field], in words, or null. */
 @Composable

@@ -209,7 +209,7 @@ private fun GateOver(loader: StoryPageLoader, content: StoryPageContent, questio
         historical = story.historicalDocument,
         isMember = content.isMember,
     )
-    StoryGate(work, step, GateActions(accept = loader::openWork, goBack = navigator::back))
+    StoryGate(work, step, GateActions(accept = loader::openWork, checkAge = { navigator.open(AppRoute.AgeCheck) }, goBack = navigator::back))
 }
 
 /** The window that is open, if any. */

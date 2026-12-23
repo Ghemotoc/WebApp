@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import tech.ghemotoc.ui.account.AccountClosingGate
+import tech.ghemotoc.ui.agecheck.AgeCheckScreen
 import tech.ghemotoc.ui.browse.BrowseScreen
 import tech.ghemotoc.ui.browse.ClassicsScreen
 import tech.ghemotoc.ui.browse.StoryListScreen
@@ -19,6 +20,7 @@ import tech.ghemotoc.ui.library.EditShelfScreen
 import tech.ghemotoc.ui.library.FollowingScreen
 import tech.ghemotoc.ui.library.LibraryListScreen
 import tech.ghemotoc.ui.library.ShelfScreen
+import tech.ghemotoc.ui.parentconsent.ParentConsentScreen
 import tech.ghemotoc.ui.reader.ReaderScreen
 import tech.ghemotoc.ui.search.SearchScreen
 import tech.ghemotoc.ui.settings.SettingsPartScreen
@@ -71,6 +73,8 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         AppRoute.LogIn -> SignInScreen(SignInPage.LogIn, modifier)
         AppRoute.Join -> SignInScreen(SignInPage.Join, modifier)
         AppRoute.FinishJoining -> SignInScreen(SignInPage.Finish, modifier)
+        AppRoute.AgeCheck -> AgeCheckScreen(modifier)
+        AppRoute.AskParent -> ParentConsentScreen(modifier)
         is AppRoute.Shelf -> ShelfScreen(route.shelfId, modifier)
         is AppRoute.EditShelf -> EditShelfScreen(route.shelfId, modifier)
         is AppRoute.LibraryList -> LibraryListScreen(route.listName, modifier)

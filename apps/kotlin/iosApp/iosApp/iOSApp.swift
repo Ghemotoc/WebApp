@@ -3,6 +3,7 @@
 // What it calls next: AppLanguage, so the shared screens speak the tab bar's language (APPS-IOS-2),
 // AppDatabase, which builds the one connection to the database (APPS-IOS-8),
 // then ContentView, which draws Apple's tab bar hosting the shared Kotlin screens (APPS-IOS-1).
+import SharedUi
 import SwiftUI
 
 @main
@@ -16,6 +17,10 @@ struct iOSApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                // The website sends a member back here after the age check (S1-E16-21).
+                .onOpenURL { address in
+                    PhoneShellBridgeKt.openedWithAddress(address: address.absoluteString)
+                }
         }
     }
 }

@@ -110,6 +110,6 @@ class CompanySignInFlowTest {
         val google = listOf(SignInCompany.Google)
         assertEquals(emptyList(), companiesToShow(google, isApplePhone = true))
         assertEquals(google, companiesToShow(google, isApplePhone = false))
-        assertEquals(SignInCompany.entries, companiesToShow(SignInCompany.entries, isApplePhone = true))
+        assertEquals(listOf(SignInCompany.Apple, SignInCompany.Google), companiesToShow(SignInCompany.entries, isApplePhone = true))
     }
 }

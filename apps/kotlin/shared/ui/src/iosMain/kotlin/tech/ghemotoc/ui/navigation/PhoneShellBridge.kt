@@ -29,6 +29,7 @@ import tech.ghemotoc.ui.continuing.StripScreen
 import tech.ghemotoc.ui.continuing.WithContinueStrip
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.data.backendForScreens
+import tech.ghemotoc.ui.platform.returnedFromAddress
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
 /**
@@ -176,3 +177,10 @@ fun RouteViewController(
         if (route != null) RouteScreen(route = route, modifier = Modifier.fillMaxSize())
     }
 }
+
+/**
+ * iOS opened the app with one of its own addresses, after the age check on the website.
+ *
+ * @param address the whole address; only which page it names is read, never what it says.
+ */
+fun openedWithAddress(address: String) = returnedFromAddress(address)

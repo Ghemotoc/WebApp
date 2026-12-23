@@ -36,7 +36,6 @@ import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import tech.ghemotoc.ui.components.FieldLabel
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.TextField
@@ -76,8 +75,8 @@ internal fun CodeField(label: String, code: String, onChange: (String) -> Unit, 
         )
         return
     }
+    // The line above the boxes says what they are for, so their name is for screen readers only.
     Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.labelToField)) {
-        FieldLabel(label)
         BasicTextField(
             value = code,
             onValueChange = onChange,

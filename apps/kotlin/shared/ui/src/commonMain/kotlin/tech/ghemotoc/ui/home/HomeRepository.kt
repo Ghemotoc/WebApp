@@ -27,8 +27,12 @@ import tech.ghemotoc.ui.stories.StoryShelfContent
 import tech.ghemotoc.ui.stories.defaultLanguages
 import tech.ghemotoc.ui.stories.shelfOf
 
-/** Reads Home's lists. */
-class HomeRepository(private val calls: DatabaseCalls) {
+/**
+ * Reads Home's lists.
+ *
+ * @param readNotice the step that still stands before writing, or null; see noticeOnHome().
+ */
+class HomeRepository(private val calls: DatabaseCalls, private val readNotice: suspend () -> HomeNotice? = { null }) {
     private val readingLanguages = ReadingLanguagesRepository(calls)
 
     /**
@@ -43,6 +47,7 @@ class HomeRepository(private val calls: DatabaseCalls) {
         val cards = async { calls.call(MyDiscoverCardsRpc.NAME, null, DiscoverCardsAnswer.serializer()) }
         val followed = async { stories(StoryListKind.Following, languages = null) }
         val tips = async { hasTips() }
+        val notice = async { readNotice() }
         val cardsAnswer = cards.await()
         val followedAnswer = followed.await()
         if (cardsAnswer is DataResult.Failure) return@coroutineScope cardsAnswer
@@ -52,10 +57,10 @@ class HomeRepository(private val calls: DatabaseCalls) {
 
         // Step 2: the two shelves only when no followed writer has anything to read.
         if (newChapters.isNotEmpty()) {
-            return@coroutineScope DataResult.Success(HomeContent.Member(continueReading, newChapters, shelves = null, tips.await()))
+            return@coroutineScope DataResult.Success(HomeContent.Member(continueReading, newChapters, shelves = null, tips.await(), notice.await()))
         }
         shelves(languagesToRead(interfaceLanguage))
-            .map { shelves -> HomeContent.Member(continueReading, emptyList(), shelves, tips.await()) }
+            .map { shelves -> HomeContent.Member(continueReading, emptyList(), shelves, tips.await(), notice.await()) }
     }
 
     /** Whether the tips for new members are due; a page is whole without them, so a problem means no. */

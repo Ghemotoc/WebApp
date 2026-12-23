@@ -17,9 +17,23 @@
   },
   "finish": {
     "heading": "Mai e puțin",
-    "cancel": "Renunță"
+    "cancel": "Renunță",
+    "signedInAs": "Ești în cont ca {{email}}."
   },
   "logInAfter": "Ai deschis linkul? Conectează-te aici.",
+  "joinWithEmail": "Înscriere cu email",
+  "continueWithEmail": "Continuă cu emailul",
+  "openEmailApp": "Deschide aplicația de email",
+  "changeEmail": "Schimbă emailul",
+  "confirmHelp": "Nu e acolo? Uită-te în spam. Linkul merge o oră. Neconfirmat în 30 de zile, contul se șterge.",
+  "linkHour": "Linkul merge o oră.",
+  "available": "Disponibil",
+  "discord": "Te-ai înscris cu Discord? Conectează-te cu un cod.",
+  "ageCheck": {
+    "stillHeading": "Verificarea e încă în curs",
+    "stillBody": "Rezultatul poate dura câteva minute.",
+    "checkAgain": "Verifică din nou"
+  },
   "months": {
     "january": "ianuarie",
     "february": "februarie",

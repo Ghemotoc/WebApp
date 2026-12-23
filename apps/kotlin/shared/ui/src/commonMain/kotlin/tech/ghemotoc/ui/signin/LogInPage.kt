@@ -5,8 +5,6 @@
  */
 package tech.ghemotoc.ui.signin
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -20,11 +18,16 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ButtonGroup
+import tech.ghemotoc.ui.components.FormPage
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
+import tech.ghemotoc.ui.components.MessagePage
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
+import tech.ghemotoc.ui.components.SmallLine
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appSignIn__discord
+import tech.ghemotoc.ui.resources.appSignIn__linkHour
 import tech.ghemotoc.ui.resources.appSignIn__paused__body
 import tech.ghemotoc.ui.resources.appSignIn__paused__heading
 import tech.ghemotoc.ui.resources.appSignIn__websiteOnly
@@ -44,6 +47,7 @@ import tech.ghemotoc.ui.resources.auth__signIn__codeCard__heading
 import tech.ghemotoc.ui.resources.auth__signIn__codeCard__label
 import tech.ghemotoc.ui.resources.auth__signIn__codeCard__missing
 import tech.ghemotoc.ui.resources.auth__signIn__codeCard__newCode
+import tech.ghemotoc.ui.resources.auth__signIn__codeCard__newCodeIn
 import tech.ghemotoc.ui.resources.auth__signIn__codeCard__sentTo
 import tech.ghemotoc.ui.resources.auth__signIn__codeCard__wrong
 import tech.ghemotoc.ui.resources.auth__signIn__email
@@ -62,33 +66,49 @@ import tech.ghemotoc.ui.resources.auth__signIn__submitting
 import tech.ghemotoc.ui.resources.auth__signIn__tooManyAttempts
 import tech.ghemotoc.ui.resources.auth__signIn__unreachable
 import tech.ghemotoc.ui.resources.auth__signIn__wrongDetailsTitle
-import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**
  * Draws the step [flow] is on.
+ *
  * @param company Continue with Google and Apple.
  * @param onJoin opens Join free.
  */
 @Composable
-internal fun LogInPage(flow: LogInFlow, company: CompanySignInFlow, onJoin: () -> Unit) {
+internal fun LogInPage(flow: LogInFlow, company: CompanySignInFlow, modifier: Modifier, onJoin: () -> Unit) {
     val state by flow.state.collectAsStateWithLifecycle()
-    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
-        when (state.step) {
-            LogInStep.Form -> LogInForm(state, flow, company, onJoin)
-            LogInStep.Code -> CodeStep(state, flow)
-            LogInStep.Paused -> PausedStep(state, flow)
-            LogInStep.Reset -> ResetStep(state, flow)
-            LogInStep.ResetSent -> ResetSentStep(state, flow)
-        }
+    when (state.step) {
+        LogInStep.Form -> LogInForm(state, flow, company, modifier, onJoin)
+        LogInStep.Code -> CodeStep(state, flow, modifier)
+        LogInStep.Paused -> PausedStep(state, flow, modifier)
+        LogInStep.Reset -> ResetStep(state, flow, modifier)
+        LogInStep.ResetSent -> ResetSentStep(state, flow, modifier)
     }
 }
 
 /** Google and Apple, email and password, or a code by email. */
 @Composable
-private fun LogInForm(state: LogInState, flow: LogInFlow, company: CompanySignInFlow, onJoin: () -> Unit) {
+private fun LogInForm(state: LogInState, flow: LogInFlow, company: CompanySignInFlow, modifier: Modifier, onJoin: () -> Unit) {
+    FormPage(stringResource(Res.string.auth__signIn__heading), modifier) {
+        CompanyButtonsOrForm(company)
+        EmailAndPassword(state, flow)
+        FormMessage(state.message)
+        BusyButton(Res.string.auth__signIn__submit, Res.string.auth__signIn__submitting, state.isBusy, flow::submitPassword)
+        LinkLine {
+            val isCodeResting = state.isBusy || secondsUntil(state.canSendAgainAt) > 0
+            LinkButton(stringResource(Res.string.auth__signIn__emailMeCode), flow::sendCode, isResting = isCodeResting)
+            LinkButton(stringResource(Res.string.auth__signIn__forgot), flow::openReset)
+        }
+        // Discord is on the website only; its members have an email address too.
+        SmallLine(stringResource(Res.string.appSignIn__discord))
+        OtherWay(stringResource(Res.string.auth__signIn__newHere), stringResource(Res.string.auth__signIn__join), onJoin)
+    }
+}
+
+/** The two fields; the focus goes to the one the message is about, so a screen reader lands there too. */
+@Composable
+private fun EmailAndPassword(state: LogInState, flow: LogInFlow) {
     val emailFocus = remember { FocusRequester() }
     val passwordFocus = remember { FocusRequester() }
-    // The focus goes to the field the message is about, so a screen reader lands there too.
     LaunchedEffect(state.messageRound) {
         when (state.message) {
             LogInMessage.EmailMissing -> emailFocus.requestFocus()
@@ -96,8 +116,6 @@ private fun LogInForm(state: LogInState, flow: LogInFlow, company: CompanySignIn
             else -> Unit
         }
     }
-    PageHeading(stringResource(Res.string.auth__signIn__heading))
-    CompanyButtons(company)
     EmailField(
         stringResource(Res.string.auth__signIn__email),
         state.email,
@@ -115,83 +133,96 @@ private fun LogInForm(state: LogInState, flow: LogInFlow, company: CompanySignIn
         problem = wordsFor(state.message, LogInMessage.PasswordMissing),
         onDone = flow::submitPassword,
     )
-    FormMessage(state.message)
-    BusyButton(Res.string.auth__signIn__submit, Res.string.auth__signIn__submitting, state.isBusy, flow::submitPassword)
-    ButtonGroup {
-        QuietButton(
-            stringResource(Res.string.auth__signIn__emailMeCode),
-            flow::sendCode,
-            isResting = state.isBusy || secondsUntil(state.canSendAgainAt) > 0,
-        )
-    }
-    LinkButton(stringResource(Res.string.auth__signIn__forgot), flow::openReset)
-    OtherWay(stringResource(Res.string.auth__signIn__newHere), stringResource(Res.string.auth__signIn__join), onJoin)
 }
 
-/** The six digits from the email. */
+/** The six digits from the email. An expired code never works again, so the button sends a new one. */
 @Composable
-private fun CodeStep(state: LogInState, flow: LogInFlow) {
-    PageHeading(stringResource(Res.string.auth__signIn__codeCard__heading))
-    PageText(stringResource(Res.string.auth__signIn__codeCard__sentTo, state.email.trim()))
-    CodeField(
-        stringResource(Res.string.auth__signIn__codeCard__label),
-        state.code,
-        flow::changeCode,
-        problem = state.message?.takeIf { it in codeProblems }?.let { stringResource(textFor(it)) },
-        onDone = flow::submitCode,
-    )
-    FormMessage(state.message)
-    BusyButton(Res.string.auth__signIn__submit, Res.string.auth__signIn__submitting, state.isBusy, flow::submitCode)
-    SendAgainButton(
-        stringResource(Res.string.auth__signIn__codeCard__newCode),
-        state.canSendAgainAt,
-        state.isBusy,
-        flow::sendCode,
-    )
-    LinkButton(stringResource(Res.string.auth__signIn__codeCard__back), flow::backToForm)
+private fun CodeStep(state: LogInState, flow: LogInFlow, modifier: Modifier) {
+    val sentTo = stringResource(Res.string.auth__signIn__codeCard__sentTo, state.email.trim())
+    FormPage(stringResource(Res.string.auth__signIn__codeCard__heading), modifier, line = sentTo, onBack = flow::backToForm) {
+        CodeField(
+            stringResource(Res.string.auth__signIn__codeCard__label),
+            state.code,
+            flow::changeCode,
+            problem = state.message?.takeIf { it in codeProblems }?.let { stringResource(textFor(it)) },
+            onDone = flow::submitCode,
+        )
+        FormMessage(state.message)
+        if (state.message == LogInMessage.ExpiredCode) {
+            ButtonGroup { MainButton(stringResource(Res.string.auth__signIn__codeCard__newCode), flow::sendCode, isResting = state.isBusy) }
+        } else {
+            BusyButton(Res.string.auth__signIn__submit, Res.string.auth__signIn__submitting, state.isBusy, flow::submitCode)
+            NewCodeLine(state, flow::sendCode)
+        }
+        BackToLogInLink(flow::backToForm)
+    }
+}
+
+/** When another code can be sent, then the link that sends it. */
+@Composable
+private fun NewCodeLine(state: LogInState, onSend: () -> Unit) {
+    val secondsLeft = secondsUntil(state.canSendAgainAt)
+    if (secondsLeft > 0) {
+        SmallLine(stringResource(Res.string.auth__signIn__codeCard__newCodeIn, clockText(secondsLeft)))
+    } else {
+        LinkLine { LinkButton(stringResource(Res.string.auth__signIn__codeCard__newCode), onSend, isResting = state.isBusy) }
+    }
 }
 
 /** Too many wrong tries: when to come back, and the way out now. */
 @Composable
-private fun PausedStep(state: LogInState, flow: LogInFlow) {
-    PageHeading(stringResource(Res.string.appSignIn__paused__heading))
-    PageText(pluralStringResource(Res.plurals.appSignIn__paused__body, state.pausedMinutes, state.pausedMinutes))
-    ButtonGroup { MainButton(stringResource(Res.string.auth__signIn__resetPassword), flow::openReset) }
-    LinkButton(stringResource(Res.string.auth__signIn__codeCard__back), flow::backToForm)
+private fun PausedStep(state: LogInState, flow: LogInFlow, modifier: Modifier) {
+    MessagePage(
+        stringResource(Res.string.appSignIn__paused__heading),
+        modifier,
+        line = pluralStringResource(Res.plurals.appSignIn__paused__body, state.pausedMinutes, state.pausedMinutes),
+        onBack = flow::backToForm,
+    ) {
+        ButtonGroup(isStacked = true) {
+            MainButton(stringResource(Res.string.auth__signIn__resetPassword), flow::openReset)
+            QuietButton(stringResource(Res.string.auth__signIn__codeCard__back), flow::backToForm)
+        }
+    }
 }
 
 /** Asks for the email a reset link goes to; the new password is set on the website. */
 @Composable
-private fun ResetStep(state: LogInState, flow: LogInFlow) {
-    PageHeading(stringResource(Res.string.auth__forgot__heading))
-    PageText(stringResource(Res.string.auth__forgot__body))
-    EmailField(
-        stringResource(Res.string.auth__forgot__email),
-        state.email,
-        flow::changeEmail,
-        ContentType.EmailAddress,
-        problem = wordsFor(state.message, LogInMessage.EmailMissing),
-        onDone = flow::sendResetLink,
-    )
-    FormMessage(state.message)
-    BusyButton(Res.string.auth__forgot__submit, Res.string.auth__forgot__submitting, state.isBusy, flow::sendResetLink)
-    LinkButton(stringResource(Res.string.auth__signIn__codeCard__back), flow::backToForm)
+private fun ResetStep(state: LogInState, flow: LogInFlow, modifier: Modifier) {
+    val line = "${stringResource(Res.string.auth__forgot__body)} ${stringResource(Res.string.appSignIn__linkHour)}"
+    FormPage(stringResource(Res.string.auth__forgot__heading), modifier, line, onBack = flow::backToForm) {
+        EmailField(
+            stringResource(Res.string.auth__forgot__email),
+            state.email,
+            flow::changeEmail,
+            ContentType.EmailAddress,
+            problem = wordsFor(state.message, LogInMessage.EmailMissing),
+            onDone = flow::sendResetLink,
+        )
+        FormMessage(state.message)
+        BusyButton(Res.string.auth__forgot__submit, Res.string.auth__forgot__submitting, state.isBusy, flow::sendResetLink)
+        BackToLogInLink(flow::backToForm)
+    }
 }
 
 /** The reset link is on its way, said the same whether or not the address has an account. */
 @Composable
-private fun ResetSentStep(state: LogInState, flow: LogInFlow) {
-    PageHeading(stringResource(Res.string.auth__forgot__sentHeading))
-    PageText(stringResource(Res.string.auth__forgot__sentBody, state.email.trim()))
-    PageText(stringResource(Res.string.auth__forgot__spam))
-    FormMessage(state.message)
-    ButtonGroup { MainButton(stringResource(Res.string.auth__signIn__codeCard__back), flow::backToForm) }
-    SendAgainButton(
-        stringResource(Res.string.auth__forgot__resend),
-        state.canSendAgainAt,
-        state.isBusy,
-        flow::sendResetLink,
-    )
+private fun ResetSentStep(state: LogInState, flow: LogInFlow, modifier: Modifier) {
+    MessagePage(
+        stringResource(Res.string.auth__forgot__sentHeading),
+        modifier,
+        line = stringResource(Res.string.auth__forgot__sentBody, state.email.trim()),
+        note = stringResource(Res.string.auth__forgot__spam),
+        onBack = flow::backToForm,
+    ) {
+        EmailOnItsWayButtons(
+            stringResource(Res.string.auth__forgot__resend),
+            state.canSendAgainAt,
+            state.isBusy,
+            flow::sendResetLink,
+        )
+        FormMessage(state.message)
+        LinkButton(stringResource(Res.string.auth__signIn__codeCard__back), flow::backToForm)
+    }
 }
 
 /** The step's main button, saying what it is doing while it rests. */

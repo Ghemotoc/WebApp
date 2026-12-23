@@ -22,8 +22,11 @@ import tech.ghemotoc.ui.stories.StoryListKind
 sealed interface AppRoute {
     val key: String
 
-    /** True for a screen that takes the whole phone: the frame hides its tab bar (boards B02 and D05). */
-    val isFullScreen: Boolean get() = this is Chapter || this is ChapterEditor
+    /**
+     * True for a screen that takes the whole phone: the frame hides its tab bar (boards B02, D05 and
+     * H01 to H11).
+     */
+    val isFullScreen: Boolean get() = this is Chapter || this is ChapterEditor || this in formRoutes
 
     /** A story's page. @property storySlug the story's address, as get_story_page() takes it. */
     data class Story(val storySlug: String) : AppRoute {
@@ -101,6 +104,16 @@ sealed interface AppRoute {
         override val key: String get() = FINISH_JOINING
     }
 
+    /** The age check, for the countries whose law asks for one (H09). */
+    data object AgeCheck : AppRoute {
+        override val key: String get() = AGE_CHECK
+    }
+
+    /** Ask a parent or guardian (H11). */
+    data object AskParent : AppRoute {
+        override val key: String get() = ASK_PARENT
+    }
+
     /** One bookshelf (C02). @property shelfId the shelf's ID, as reading_list() takes it. */
     data class Shelf(val shelfId: String) : AppRoute {
         override val key: String get() = "$SHELF/$shelfId"
@@ -145,6 +158,8 @@ sealed interface AppRoute {
         private const val LOG_IN = "log-in"
         private const val JOIN = "join"
         private const val FINISH_JOINING = "finish-joining"
+        private const val AGE_CHECK = "age-check"
+        private const val ASK_PARENT = "ask-parent"
         private const val SHELF = "shelf"
         private const val EDIT_SHELF = "edit-shelf"
         private const val LIBRARY_LIST = "library-list"
@@ -154,8 +169,11 @@ sealed interface AppRoute {
 
         /** The routes that are one word. */
         private val plainRoutes: Map<String, AppRoute> by lazy {
-            listOf(Browse, Classics, Search, Settings, LogIn, Join, FinishJoining, Following).associateBy { it.key }
+            listOf(Browse, Classics, Search, Settings, Following).plus(formRoutes).associateBy { it.key }
         }
+
+        /** The short forms around an account; nothing else is on screen beside them. */
+        private val formRoutes: Set<AppRoute> by lazy { setOf(LogIn, Join, FinishJoining, AgeCheck, AskParent) }
 
         /** Stands where a list's language would, when it has none. */
         private const val NO_LANGUAGE = "-"

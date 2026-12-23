@@ -95,6 +95,8 @@ class PushedScreenTest {
         AppRoute.LogIn,
         AppRoute.Join,
         AppRoute.FinishJoining,
+        AppRoute.AgeCheck,
+        AppRoute.AskParent,
         AppRoute.Shelf(shelfId = "7d0c"),
         AppRoute.EditShelf(shelfId = "7d0c"),
         AppRoute.LibraryList(listName = "saved"),
@@ -134,5 +136,13 @@ class PushedScreenTest {
         val pattern = TopLevelDestination.Home.pushedScreenPattern
         assertFalse(showsBottomBar(pattern, AppRoute.Chapter(storySlug = "salt", chapterCode = "c-2").key))
         assertTrue(showsBottomBar(pattern, AppRoute.Story(storySlug = "salt").key))
+    }
+
+    @Test
+    fun theFormsAroundAnAccountTakeTheWholePhone() {
+        val pattern = TopLevelDestination.Profile.pushedScreenPattern
+        listOf(AppRoute.LogIn, AppRoute.Join, AppRoute.FinishJoining, AppRoute.AgeCheck, AppRoute.AskParent).forEach { form ->
+            assertFalse(showsBottomBar(pattern, form.key), form.key)
+        }
     }
 }

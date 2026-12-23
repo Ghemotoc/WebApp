@@ -29,10 +29,16 @@ private const val ANSWERS_FOLDER = "src/test/pictures/answers"
  *
  * @property person the file's name: "visitor", or the seed persona who is signed in.
  * @property live the local database while recording, else null.
+ * @param instead answers by hand that win over the file's, as JSON by question ("my_age_check {}").
  */
-class SampleDatabase(private val person: String, private val live: LocalDatabase?) : DatabaseCalls, TableReads {
+class SampleDatabase(
+    private val person: String,
+    private val live: LocalDatabase?,
+    instead: Map<String, String> = emptyMap(),
+) : DatabaseCalls, TableReads {
     private val file = File(ANSWERS_FOLDER, "$person.json")
-    private val answers: MutableMap<String, JsonElement> = readAnswers()
+    private val answers: MutableMap<String, JsonElement> =
+        readAnswers().apply { putAll(instead.mapValues { DataJson.parseToJsonElement(it.value) }) }
 
     /** What a screen asked for that no file answers: the test says so by name. */
     val missing = mutableSetOf<String>()

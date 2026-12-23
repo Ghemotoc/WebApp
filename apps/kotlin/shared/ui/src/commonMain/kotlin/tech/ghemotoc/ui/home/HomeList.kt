@@ -76,7 +76,7 @@ internal fun HomeList(state: ScreenState<HomeContent>, title: String, actions: H
 /** The cards and the new chapters: one under the other, or side by side on a wide window. */
 @Composable
 private fun MemberHome(content: HomeContent.Member, actions: HomeActions) {
-    val hasCards = content.hasTips || content.continueReading != null
+    val hasCards = content.notice != null || content.hasTips || content.continueReading != null
     val shelves = content.shelves
     when {
         shelves != null -> PageList {
@@ -88,8 +88,9 @@ private fun MemberHome(content: HomeContent.Member, actions: HomeActions) {
     }
 }
 
-/** The tips of the first two weeks, then the story to go on with. */
+/** What stands before writing, the tips of the first two weeks, then the story to go on with. */
 private fun LazyListScope.memberCards(content: HomeContent.Member, actions: HomeActions) {
+    content.notice?.let { notice -> item(key = "notice") { PageSection { HomeNoticeCard(notice, actions.openStep) } } }
     if (content.hasTips) item(key = "tips") { PageSection { HomeTipsCard(actions.tips) } }
     val reading = content.continueReading ?: return
     item(key = "continue") { PageSection { ContinueReadingCard(reading, actions.openChapter) } }

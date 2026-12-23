@@ -8,6 +8,10 @@
   website ships to every browser; the secret key never goes here (CLAUDE.md rule 2).
   ITSAppUsesNonExemptEncryption: the app only uses Apple's own HTTPS (URLSession) and no encryption
   of its own, which is exempt, so App Store Connect asks no export compliance question per build.
+  CFBundleURLTypes: the app's own address, which the website opens after the age check to bring the
+  member back (S1-E16-21). It carries no secret: the app only asks the database how the check went.
+  LSApplicationQueriesSchemes: "message" lets the app ask whether Apple's Mail is there, for "Open the
+  email app" (S1-E16-21).
   UILaunchScreen: the launch screen is the generated page colour (white by day, black at night,
   APPS-2c), so the app opens without a white flash in dark mode before the first screen draws.
 -->
@@ -20,6 +24,17 @@
 		<string>ro</string>
 		<string>en</string>
 	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>tech.ghemotoc.app</string>
+			</array>
+		</dict>
+	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>GhemotocDatabaseHost</key>
@@ -28,6 +43,10 @@
 	<string>$(DATABASE_PUBLIC_KEY)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>message</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

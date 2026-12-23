@@ -166,6 +166,9 @@ class SignUpRepository(
         return answer
     }
 
+    /** The address of the Google or Apple account that is joining, or null when nobody is signed in. */
+    fun signedInEmail(): String? = auth.signedInEmail()
+
     /** Emails the confirmation again. */
     suspend fun resendConfirmation(email: String): SendEmailResult =
         when (val answer = auth.resendConfirmation(email.trim())) {

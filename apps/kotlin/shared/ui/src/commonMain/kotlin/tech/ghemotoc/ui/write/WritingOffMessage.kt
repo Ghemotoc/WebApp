@@ -2,7 +2,7 @@
  * Why writing is off for this account, and what to do about it (S1-E16-13). The words are the
  * website's own notices.
  * Who calls it: WriteRoot and StoryChaptersScreen.
- * What it calls next: the route FinishJoining, or the website's page for the step.
+ * What it calls next: the routes FinishJoining, AgeCheck and AskParent, or the website's page for the step.
  */
 package tech.ghemotoc.ui.write
 
@@ -47,9 +47,16 @@ import tech.ghemotoc.ui.resources.appWrite__off__waitlistBody
  * One reason in words.
  *
  * @property action the button's words, or null when only time helps.
- * @property address the website's page for the step, or null for a step the app has.
+ * @property route the app's own page for the step, or null.
+ * @property address the website's page, for a step the app doesn't have.
  */
-private class OffWords(val title: String, val body: String, val action: StringResource? = null, val address: String? = null)
+private class OffWords(
+    val title: String,
+    val body: String,
+    val action: StringResource? = null,
+    val route: AppRoute? = null,
+    val address: String? = null,
+)
 
 /** The message, with the way out when there is one. @param modifier the room around it on a page with a list. */
 @Composable
@@ -62,7 +69,10 @@ internal fun WritingOffMessage(reason: WritingOff, modifier: Modifier = Modifier
             ButtonGroup {
                 MainButton(
                     stringResource(action),
-                    onClick = { if (words.address == null) navigator.open(AppRoute.FinishJoining) else browser.openUri(words.address) },
+                    onClick = {
+                        words.route?.let(navigator::open)
+                        words.address?.let(browser::openUri)
+                    },
                 )
             }
         }
@@ -76,7 +86,7 @@ private fun wordsFor(reason: WritingOff): OffWords = when (reason) {
         stringResource(Res.string.account__finishAccountNotice__heading),
         stringResource(Res.string.account__finishAccountNotice__body),
         Res.string.account__finishAccountNotice__action,
-        "${GhemotocBrand.siteUrl}/finish-account",
+        address = "${GhemotocBrand.siteUrl}/finish-account",
     )
     is WritingOff.Suspended -> suspendedWords(reason.until)
     WritingOff.ReadOnlyAccount -> OffWords(
@@ -91,18 +101,19 @@ private fun wordsFor(reason: WritingOff): OffWords = when (reason) {
         stringResource(Res.string.account__ageCheck__notice__heading),
         stringResource(Res.string.account__ageCheck__notice__body),
         Res.string.account__ageCheck__notice__action,
-        "${GhemotocBrand.siteUrl}/age-check",
+        AppRoute.AgeCheck,
     )
     WritingOff.ParentNeeded -> OffWords(
         stringResource(Res.string.account__parentConsent__notice__heading),
         stringResource(Res.string.account__parentConsent__notice__body),
         Res.string.account__parentConsent__notice__action,
-        "${GhemotocBrand.siteUrl}/parent-consent",
+        AppRoute.AskParent,
     )
     WritingOff.UsernameMissing -> OffWords(
         stringResource(Res.string.account__notice__heading),
         stringResource(Res.string.account__notice__body),
         Res.string.account__notice__action,
+        AppRoute.FinishJoining,
     )
 }
 
@@ -115,5 +126,5 @@ private fun suspendedWords(until: String?): OffWords {
         null -> stringResource(Res.string.appWrite__off__suspendedTitle)
         else -> stringResource(Res.string.account__sanction__suspension__title, longDate(end))
     }
-    return OffWords(title, body, Res.string.appWrite__off__decision, "${GhemotocBrand.siteUrl}/my-reports")
+    return OffWords(title, body, Res.string.appWrite__off__decision, address = "${GhemotocBrand.siteUrl}/my-reports")
 }

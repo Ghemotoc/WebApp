@@ -52,6 +52,7 @@ import tech.ghemotoc.ui.theme.isPhoneWindow
  * @param titleLanguage the language [title] is in, or null for the app's own.
  * @param background the bar's colour; the lilac of the status bar (white on a wide one) unless the
  *   page has its own.
+ * @param onBack goes back one step inside the screen; null for leaving the screen.
  * @param buttons icon buttons at the end of the bar.
  */
 @Composable
@@ -60,6 +61,7 @@ fun ScreenTopBar(
     subtitle: String? = null,
     titleLanguage: String? = null,
     background: Color = plainBarColour(),
+    onBack: (() -> Unit)? = null,
     buttons: @Composable RowScope.() -> Unit = {},
 ) {
     val drawsBack = LocalDrawsBackButton.current
@@ -68,7 +70,7 @@ fun ScreenTopBar(
         .background(background)
         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
     if (isPhoneWindow()) {
-        CenteredBar(bar, start = { if (drawsBack) BackButton() }, end = buttons) {
+        CenteredBar(bar, start = { if (drawsBack) BackButton(onBack) }, end = buttons) {
             // Two times its size would cut nearly every name after a word or two.
             if (title != null) WithTextLimit(LARGEST_BAR_TITLE_SCALE) { BarTitle(title, subtitle, titleLanguage, isCentered = true) }
         }
@@ -78,7 +80,7 @@ fun ScreenTopBar(
         bar.heightIn(min = GhemotocSize.bar).padding(horizontal = GhemotocSpace.tiny),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (drawsBack) BackButton()
+        if (drawsBack) BackButton(onBack)
         // With no Back button in front, the title starts on the page's own margin.
         Box(Modifier.weight(1f).padding(start = if (drawsBack) GhemotocSpace.tiny else GhemotocSpace.medium)) {
             if (title != null) BarTitle(title, subtitle, titleLanguage, isCentered = false)
@@ -89,9 +91,9 @@ fun ScreenTopBar(
 
 /** Android's Back; on iPhone Apple's bar has it. */
 @Composable
-private fun BackButton() {
+private fun BackButton(onBack: (() -> Unit)?) {
     val navigator = LocalAppNavigator.current
-    IconButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onClick = navigator::back)
+    IconButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onClick = onBack ?: navigator::back)
 }
 
 /**

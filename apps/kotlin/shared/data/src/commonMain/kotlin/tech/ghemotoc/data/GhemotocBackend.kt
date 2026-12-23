@@ -28,6 +28,7 @@ internal class BackendServices(
     val tables: TableReads,
     val visitor: VisitorAnswers = VisitorAnswers(),
     val device: DeviceStore = MemoryDeviceStore(),
+    val website: WebsiteCalls = UnavailableWebsiteCalls,
 )
 
 /** The repositories every screen reads from, over one Supabase client. */
@@ -53,6 +54,12 @@ class GhemotocBackend private constructor(services: BackendServices) {
 
     /** The rules for joining now, which the Join screen reads first. */
     val joinRules: JoinRulesRepository = JoinRulesRepository(services.tables, services.connection)
+
+    /** The member's own age check. */
+    val ageCheck: AgeCheckRepository = AgeCheckRepository(calls, services.website)
+
+    /** The request to a parent or guardian. */
+    val parentConsent: ParentConsentRepository = ParentConsentRepository(calls, services.website)
 
     /** The moods Search can filter by. */
     val moods: MoodsRepository = MoodsRepository(services.tables)
@@ -144,6 +151,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 tables = SupabaseTableReads(client),
                 visitor = visitor,
                 device = PhoneDeviceStore(),
+                website = SignedInWebsiteCalls(client),
             )
             // Text a member wrote without a connection goes to their account as soon as there is one.
             return GhemotocBackend(services).also { it.writingDesk.sendKeptDrafts() }
@@ -163,6 +171,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
             auth: AuthCalls = UnavailableAuthCalls,
             files: FileAddresses = UnavailableFileAddresses,
             tables: TableReads = UnavailableTableReads,
+            website: WebsiteCalls = UnavailableWebsiteCalls,
         ): GhemotocBackend {
             val services = BackendServices(
                 session = session,
@@ -172,6 +181,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 connection = { SignUpConnection() },
                 leakedHashes = { null },
                 tables = tables,
+                website = website,
             )
             return GhemotocBackend(services)
         }

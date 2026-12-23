@@ -54,6 +54,9 @@ private const val TRIES = 40
 private const val PAUSE_MILLIS = 50L
 private val STEP: Duration = Duration.ofMillis(100)
 
+/** Longer than any page waits before it says that an answer takes long. */
+private val LONG_WAIT: Duration = Duration.ofSeconds(90)
+
 /** How long one picture of a moving screen lasts, as on a phone. */
 private val FRAME: Duration = Duration.ofMillis(16)
 
@@ -70,6 +73,7 @@ enum class Device(val qualifiers: String) {
  *
  * @property searchFor typed into the screen's field and sent, for Search's results.
  * @property taps the names of the controls to press before the picture, in order.
+ * @property isAfterAWait a minute goes by first, for a page that changes when an answer takes long.
  * @property isPartsPage the shared parts instead of the app.
  */
 data class Shot(
@@ -81,6 +85,7 @@ data class Shot(
     val textSize: Float = 1f,
     val searchFor: String? = null,
     val taps: List<String> = emptyList(),
+    val isAfterAWait: Boolean = false,
     val isPartsPage: Boolean = false,
 )
 
@@ -91,6 +96,7 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     shot.searchFor?.let { app.typeAndSend(it) }
     if (shot.taps.isNotEmpty()) app.measureParts()
     shot.taps.forEach(app::tapOn)
+    if (shot.isAfterAWait) shadowOf(Looper.getMainLooper()).idleFor(LONG_WAIT)
     app.savePicture(shot.name)
     app.close()
 }

@@ -2,7 +2,7 @@
  * The date of birth as Day, Month and Year (APPS-3f; board H01). Boxes instead of a calendar:
  * nobody should scroll back thirty years to find their birthday.
  * Who calls it: JoinPage.
- * What it calls next: the shared field, and Material 3's menu for the months.
+ * What it calls next: the shared field, and the shared menu for the months.
  */
 package tech.ghemotoc.ui.signin
 
@@ -12,10 +12,8 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,10 +26,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.ui.components.FieldLabel
+import tech.ghemotoc.ui.components.FieldBox
 import tech.ghemotoc.ui.components.FieldTyping
+import tech.ghemotoc.ui.components.PickChoice
 import tech.ghemotoc.ui.components.PickField
-import tech.ghemotoc.ui.components.TextField
+import tech.ghemotoc.ui.components.PickMenu
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appSignIn__months__april
 import tech.ghemotoc.ui.resources.appSignIn__months__august
@@ -51,7 +50,6 @@ import tech.ghemotoc.ui.resources.auth__signUp__birthDate__monthPlaceholder
 import tech.ghemotoc.ui.resources.auth__signUp__birthDate__year
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocText
 
 /** January to December. */
 internal val monthNames: List<StringResource> = listOf(
@@ -72,81 +70,80 @@ internal val monthNames: List<StringResource> = listOf(
 /** The narrowest row, at normal text size, where "septembrie" still fits its box. */
 private val narrowestRow = GhemotocFixed.narrowestDateRow
 
+/** How the boxes share the row: the longest month name fits, and four digits. */
+private const val DAY_SHARE = 0.8f
+private const val MONTH_SHARE = 1.9f
+private const val YEAR_SHARE = 1f
+
 /**
- * The three boxes, side by side where they fit and under each other where they don't.
+ * The three boxes, side by side where they fit and under each other where they don't. Their names
+ * stand in the empty boxes; screen readers say them always.
  *
  * @param focus where the focus goes for each field.
+ * @param problem what is wrong with the date, or null; the words stand under the boxes.
  */
 @Composable
-internal fun BirthDateFields(form: JoinForm, focus: JoinFocus, onChange: (JoinField, String) -> Unit) {
+internal fun BirthDateFields(form: JoinForm, focus: JoinFocus, problem: String?, onChange: (JoinField, String) -> Unit) {
     val textSize = LocalDensity.current.fontScale
+    val day: @Composable (Modifier) -> Unit = {
+        NumberBox(JoinField.Day, Res.string.auth__signUp__birthDate__day, form.day, focus, problem, onChange, it)
+    }
+    val month: @Composable (Modifier) -> Unit = { MonthBox(form.month, focus, onChange, it) }
+    val year: @Composable (Modifier) -> Unit = {
+        NumberBox(JoinField.Year, Res.string.auth__signUp__birthDate__year, form.year, focus, problem, onChange, it)
+    }
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         if (maxWidth >= narrowestRow * textSize) {
             Row(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
-                DayField(form, focus, onChange, Modifier.weight(0.8f))
-                MonthField(form.month, focus, onChange, Modifier.weight(1.5f))
-                YearField(form, focus, onChange, Modifier.weight(1f))
+                day(Modifier.weight(DAY_SHARE))
+                month(Modifier.weight(MONTH_SHARE))
+                year(Modifier.weight(YEAR_SHARE))
             }
         } else {
-            Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
-                DayField(form, focus, onChange, Modifier)
-                MonthField(form.month, focus, onChange, Modifier)
-                YearField(form, focus, onChange, Modifier)
+            Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
+                day(Modifier)
+                month(Modifier)
+                year(Modifier)
             }
         }
     }
 }
 
-/** The day, one or two digits. */
+/** The day or the year. */
 @Composable
-private fun DayField(form: JoinForm, focus: JoinFocus, onChange: (JoinField, String) -> Unit, modifier: Modifier) {
-    TextField(
-        stringResource(Res.string.auth__signUp__birthDate__day),
-        form.day,
-        { onChange(JoinField.Day, it) },
-        modifier,
-        Modifier.focusRequester(focus.of(JoinField.Day)),
-        FieldTyping(KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Next)),
-    )
-}
-
-/** The year, four digits. */
-@Composable
-private fun YearField(form: JoinForm, focus: JoinFocus, onChange: (JoinField, String) -> Unit, modifier: Modifier) {
-    TextField(
-        stringResource(Res.string.auth__signUp__birthDate__year),
-        form.year,
-        { onChange(JoinField.Year, it) },
-        modifier,
-        Modifier.focusRequester(focus.of(JoinField.Year)),
-        FieldTyping(KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done)),
+private fun NumberBox(
+    field: JoinField,
+    name: StringResource,
+    value: String,
+    focus: JoinFocus,
+    problem: String?,
+    onChange: (JoinField, String) -> Unit,
+    modifier: Modifier,
+) {
+    val isLast = field == JoinField.Year
+    FieldBox(
+        value,
+        { onChange(field, it) },
+        stringResource(name),
+        modifier.focusRequester(focus.of(field)),
+        FieldTyping(KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = if (isLast) ImeAction.Done else ImeAction.Next)),
+        problem = problem,
+        placeholder = stringResource(name),
     )
 }
 
 /** The month, picked by name from a menu. */
 @Composable
-private fun MonthField(month: String, focus: JoinFocus, onChange: (JoinField, String) -> Unit, modifier: Modifier) {
+private fun MonthBox(month: String, focus: JoinFocus, onChange: (JoinField, String) -> Unit, modifier: Modifier) {
     var isOpen by remember { mutableStateOf(false) }
-    val label = stringResource(Res.string.auth__signUp__birthDate__month)
-    val chosen = month.toIntOrNull()?.let { monthNames.getOrNull(it - 1) }
-    val shown = stringResource(chosen ?: Res.string.auth__signUp__birthDate__monthPlaceholder)
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.labelToField)) {
-        FieldLabel(label)
-        Box {
-            // "Month" before a choice, "Month, March" after it.
-            val spoken = if (chosen == null) label else "$label, $shown"
-            PickField(shown, isChosen = chosen != null, spoken, Modifier.focusRequester(focus.of(JoinField.Month))) { isOpen = true }
-            DropdownMenu(expanded = isOpen, onDismissRequest = { isOpen = false }) {
-                monthNames.forEachIndexed { index, name ->
-                    DropdownMenuItem(
-                        text = { Text(stringResource(name), style = GhemotocText.long) },
-                        onClick = {
-                            isOpen = false
-                            onChange(JoinField.Month, "${index + 1}")
-                        },
-                    )
-                }
-            }
-        }
+    val name = stringResource(Res.string.auth__signUp__birthDate__month)
+    val chosen = month.toIntOrNull()?.takeIf { it in 1..monthNames.size }
+    val shown = stringResource(chosen?.let { monthNames[it - 1] } ?: Res.string.auth__signUp__birthDate__monthPlaceholder)
+    Box(modifier) {
+        // "Month" before a choice, "Month, March" after it.
+        val spoken = if (chosen == null) name else "$name, $shown"
+        PickField(shown, isChosen = chosen != null, spoken, Modifier.focusRequester(focus.of(JoinField.Month))) { isOpen = true }
+        val choices = monthNames.mapIndexed { index, monthName -> PickChoice(index + 1, stringResource(monthName)) }
+        PickMenu(isOpen, choices, chosen, { onChange(JoinField.Month, "$it") }, onClose = { isOpen = false })
     }
 }

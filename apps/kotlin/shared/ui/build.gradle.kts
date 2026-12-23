@@ -57,6 +57,8 @@ kotlin {
         // The browser tab for Continue with Google and Apple (APPS-SOCIAL-1); iOS has its own sheet.
         androidMain.dependencies {
             implementation(libs.androidx.browser)
+            // The phone's Back within a screen of steps (S1-E16-21).
+            implementation(libs.androidx.activity.compose)
         }
     }
 }

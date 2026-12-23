@@ -28,6 +28,8 @@ answer. It doesn't compare pictures: a person looks at them.
   by hand: a member on the day of joining, whom the seed doesn’t have. So is
   `answers/story-pages.json`: stories with 15 chapters, two languages, poems and a question in front.
   `answers/reader-pages.json`: the ends of a chapter, a translation, a classic and a historical document.
+- `StepsBeforeWriting.kt` needs no file: it is the newcomer with another answer to one question,
+  for the age check and a parent’s yes.
 - `EditorWalk.kt` needs no file: it has one chapter of its own, because it saves.
 
 ## Record the answers again

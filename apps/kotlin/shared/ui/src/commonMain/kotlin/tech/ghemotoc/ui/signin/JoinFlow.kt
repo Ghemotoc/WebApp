@@ -10,6 +10,8 @@
  */
 package tech.ghemotoc.ui.signin
 
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -35,14 +37,16 @@ import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SendEmailResult
 import tech.ghemotoc.data.SignUpRepository
 import tech.ghemotoc.data.UsernameAnswer
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Instant
+import tech.ghemotoc.data.with
 
 /** How long typing rests before the username is checked. */
 private val usernameRest = 400.milliseconds
 
 /** The page Join free shows. */
 sealed interface JoinStep {
+    /** The ways to join: Google, Apple or an email address (board X02). */
+    data object Ways : JoinStep
+
     /** The questions. */
     data object Form : JoinStep
 
@@ -75,7 +79,7 @@ enum class JoinMessage { Refused, TooManyTries, Unreachable, SentAgain }
  */
 data class JoinState(
     val rules: ScreenState<JoinRules> = ScreenState.Loading,
-    val step: JoinStep = JoinStep.Form,
+    val step: JoinStep = JoinStep.Ways,
     val form: JoinForm = JoinForm(),
     val problems: Map<JoinField, JoinProblem> = emptyMap(),
     val username: UsernameCheck = UsernameCheck.NotAsked,
@@ -112,14 +116,33 @@ class JoinFlow(
     val isFinishing: Boolean,
     private val onFinished: () -> Unit,
 ) {
-    private val current = MutableStateFlow(JoinState())
+    // A Google or Apple account has chosen its way already, so it starts at the questions.
+    private val current = MutableStateFlow(JoinState(step = if (isFinishing) JoinStep.Form else JoinStep.Ways))
     private var usernameJob: Job? = null
 
     /** What the page draws. */
     val state: StateFlow<JoinState> = current.asStateFlow()
 
+    /** The Google or Apple account that is joining, or null for an email address. */
+    val accountEmail: String? get() = if (isFinishing) signUp.signedInEmail() else null
+
     init {
         loadRules()
+    }
+
+    /** "Continue with email". */
+    fun openEmailForm() = moveTo(JoinStep.Form)
+
+    /** Back from the questions to the ways. What was typed goes, the password first of all. */
+    fun backToWays() {
+        usernameJob?.cancel()
+        moveTo(JoinStep.Ways)
+    }
+
+    /** "Change email": the questions again, with the address in place to put right. */
+    fun changeEmail() {
+        val sent = current.value.step as? JoinStep.EmailSent ?: return
+        moveTo(JoinStep.Form, JoinForm(email = sent.email))
     }
 
     /** Reads the rules; also Try again when they couldn't be read. */
@@ -206,6 +229,12 @@ class JoinFlow(
                 is DataResult.Failure -> say(JoinMessage.Unreachable)
             }
         }
+    }
+
+    /** Shows [step] with only [form] filled in. */
+    private fun moveTo(step: JoinStep, form: JoinForm = JoinForm()) {
+        if (current.value.isBusy) return
+        current.update { JoinState(rules = it.rules, step = step, form = form) }
     }
 
     /** Today in Romania, like the database (see romanianDay()). */

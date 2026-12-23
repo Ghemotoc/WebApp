@@ -37,6 +37,7 @@ class ScreenPicturesTest {
     fun `every screen opens for a visitor and a member, on each size, at night and in Romanian`() {
         photograph(person = null, visitorShots() + partsShots())
         photograph("newcomer", newcomerShots())
+        stepsBeforeWriting().forEach { (answers, shots) -> photograph("newcomer", shots, answers) }
         photograph("story-pages", storyPageShots())
         photograph("reader-pages", readerShots())
         photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots())
@@ -60,7 +61,16 @@ class ScreenPicturesTest {
         Shot("visitor-log-in", route = AppRoute.LogIn),
         Shot("visitor-log-in-night", route = AppRoute.LogIn, device = Device.PhoneNight),
         Shot("visitor-log-in-ro-large", route = AppRoute.LogIn, language = "ro", textSize = LARGEST_TEXT),
-        Shot("visitor-join", route = AppRoute.Join),
+        Shot("visitor-log-in-code", route = AppRoute.LogIn, taps = listOf("Email me a code")),
+        Shot("visitor-log-in-reset", route = AppRoute.LogIn, taps = listOf("Forgot the password?")),
+        join,
+        join.copy(name = "visitor-join-night", device = Device.PhoneNight),
+        join.copy(name = "visitor-join-ro-large", language = "ro", textSize = LARGEST_TEXT),
+        joinForm,
+        joinForm.copy(name = "visitor-join-form-small", device = Device.SmallPhone),
+        joinForm.copy(name = "visitor-join-form-tablet", device = Device.Tablet),
+        joinForm.copy(name = "visitor-join-form-large", textSize = LARGEST_TEXT),
+        joinForm.copy(name = "visitor-join-form-problems", taps = joinForm.taps + "Join free"),
         Shot("visitor-story", route = AppRoute.Story("sample-1")),
         Shot("visitor-reader", route = AppRoute.Chapter("sample-1", "smp00101")),
     )
@@ -202,15 +212,22 @@ class ScreenPicturesTest {
         )
     }
 
-    /** Takes [shots] as [person], and fails when a screen asked for something not recorded. */
-    private fun photograph(person: String?, shots: List<Shot>) {
+    /**
+     * Takes [shots] as [person], and fails when a screen asked for something not recorded.
+     * @param instead answers that win over the person's file; see StepsBeforeWriting.kt.
+     */
+    private fun photograph(person: String?, shots: List<Shot>, instead: Map<String, String> = emptyMap()) {
         val publicKey = System.getenv("RECORD_WITH_LOCAL_KEY")
         val live = publicKey?.let { LocalDatabase.open(it, person, System.getenv("RECORD_WITH_PASSWORD")) }
-        val database = SampleDatabase(person ?: "visitor", live)
+        val database = SampleDatabase(person ?: "visitor", live, instead)
         shots.forEach { takePicture(it, database, isSignedIn = person != null) }
-        database.save()
+        if (instead.isEmpty()) database.save()
         assertEquals(emptySet(), database.missing, "Questions without a recorded answer")
     }
+
+    /** The ways to join, and the questions behind "Continue with email". */
+    private val join = Shot("visitor-join", route = AppRoute.Join)
+    private val joinForm = Shot("visitor-join-form", route = AppRoute.Join, taps = listOf("Continue with email"))
 
     /** The menu of a chapter that readers have. */
     private val chapterMenu =

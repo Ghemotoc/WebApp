@@ -4,8 +4,8 @@
  * Who calls it: StoryFrame, over the frosted page. The reader uses it too.
  * What it calls next: onAccept → StoryPageLoader.openWork(); onGoBack leaves the page.
  *
- * Where the law asks for a real age check the window explains why and offers Go back alone, until
- * the apps have the check.
+ * Where the law asks for a real age check the window explains why and opens it (S1-E16-21); Back
+ * from the check is this same work.
  */
 package tech.ghemotoc.ui.story
 
@@ -38,6 +38,7 @@ import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.account__ageCheck__notice__action
 import tech.ghemotoc.ui.resources.adultGate__adultGate__title
 import tech.ghemotoc.ui.resources.appStates__ageQuestion
 import tech.ghemotoc.ui.resources.historicalDocument__historicalGate__acceptance
@@ -83,7 +84,7 @@ data class GateWork(
 )
 
 /** What a tap in the window does. */
-class GateActions(val accept: (HistoricalAcceptance?) -> Unit, val goBack: () -> Unit)
+class GateActions(val accept: (HistoricalAcceptance?) -> Unit, val checkAge: () -> Unit, val goBack: () -> Unit)
 
 /** The words around a marked part of a text: "before <mark>inside</mark> after". */
 data class MarkedText(val before: String, val inside: String, val after: String)
@@ -218,6 +219,9 @@ private fun GateButtons(work: GateWork, actions: GateActions) {
     ) {
         ButtonGroup(isStacked = true) {
             if (asksAnswer) AcceptButton(work.historical, actions.accept)
+            if (work.question == GateQuestion.AGE_CHECK) {
+                MainButton(stringResource(Res.string.account__ageCheck__notice__action), actions.checkAge)
+            }
             val no = if (asksAnswer) Res.string.matureGate__matureGate__decline else Res.string.matureGate__matureGate__goBack
             QuietButton(stringResource(no), actions.goBack)
         }

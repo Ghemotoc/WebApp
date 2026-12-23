@@ -17,9 +17,23 @@
   },
   "finish": {
     "heading": "Almost there",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "signedInAs": "Signed in as {{email}}."
   },
   "logInAfter": "Link opened? Log in here.",
+  "joinWithEmail": "Join with email",
+  "continueWithEmail": "Continue with email",
+  "openEmailApp": "Open the email app",
+  "changeEmail": "Change email",
+  "confirmHelp": "Not there? Check spam. The link works for an hour. Not confirmed in 30 days, the account is deleted.",
+  "linkHour": "The link works for an hour.",
+  "available": "Available",
+  "discord": "Joined with Discord? Log in with a code.",
+  "ageCheck": {
+    "stillHeading": "The check is still running",
+    "stillBody": "The result can take a few minutes.",
+    "checkAgain": "Check again"
+  },
   "months": {
     "january": "January",
     "february": "February",
