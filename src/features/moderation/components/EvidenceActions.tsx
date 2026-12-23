@@ -2,7 +2,8 @@
  * EvidenceActions: what a safeguarding moderator can do with the evidence about a suspected child
  * sexual abuse image (bundle ADMIN-2, part e2b; Robert's brief of 2 Nov 2026, section 4):
  * - change the description for the police (a match from Arachnid Shield starts with a stand-in);
- * - put a legal hold on the evidence when the police ask within the 5 years, or lift it;
+ * - put a legal hold on the evidence, with the police request behind it, or lift it; a request keeps
+ *   the IP addresses past their 12 months (EvidenceHoldForm, S1-E10-23);
  * - close the uploader's account for good, which a match needs a person to decide; the person gets
  *   a statement of reasons in their own language, with how to appeal.
  * Each action asks for its text in a small inline form and is written to the audit log.
@@ -18,10 +19,11 @@ import type { AbuseImageEvidence } from '../api/abuseImageEvidence';
 import type { useAbuseImageEvidence } from '../hooks/useAbuseImageEvidence';
 import { abuseImageMessages } from '../lib/abuseImageMessages';
 
+import { EvidenceHoldForm } from './EvidenceHoldForm';
 import { ReasonForm } from './ReasonForm';
 
 /** Which inline form is open. */
-type OpenForm = 'describe' | 'hold' | 'close' | null;
+type OpenForm = 'describe' | 'hold' | 'lift' | 'close' | null;
 
 /** What the actions need. */
 interface EvidenceActionsProps {
@@ -39,15 +41,35 @@ function ActionForm(props: EvidenceActionsProps & { form: OpenForm; onClose: () 
   const { t, i18n } = useTranslation('moderation');
   const { evidence, state } = props;
   if (props.form === null) return null;
+  if (props.form === 'hold') {
+    return (
+      <EvidenceHoldForm
+        earlierReason={evidence.legalHoldReason ?? ''}
+        isBusy={state.isChanging}
+        onConfirm={async (reason, policeRequest) => {
+          await state.change({
+            kind: 'hold',
+            evidenceId: evidence.id,
+            shouldHold: true,
+            reason,
+            policeRequest,
+          });
+          props.onClose();
+        }}
+        onCancel={props.onClose}
+      />
+    );
+  }
   const actions = {
     describe: (text: string) =>
       state.change({ kind: 'describe', evidenceId: evidence.id, description: text }),
-    hold: (text: string) =>
+    lift: (text: string) =>
       state.change({
         kind: 'hold',
         evidenceId: evidence.id,
-        shouldHold: !evidence.legalHold,
+        shouldHold: false,
         reason: text,
+        policeRequest: null,
       }),
     // The person reads the account message in their own language.
     close: (text: string) =>
@@ -58,7 +80,7 @@ function ActionForm(props: EvidenceActionsProps & { form: OpenForm; onClose: () 
         message: abuseImageMessages(i18n.getFixedT, evidence.uploaderLocale).accountMessage,
       }),
   };
-  const labels = { describe: 'describeLabel', hold: 'holdReason', close: 'closeNote' } as const;
+  const labels = { describe: 'describeLabel', lift: 'liftReason', close: 'closeNote' } as const;
   const form = props.form;
   return (
     <ReasonForm
@@ -84,6 +106,8 @@ export function EvidenceActions(props: EvidenceActionsProps) {
   const { t } = useTranslation('moderation');
   const [form, setForm] = useState<OpenForm>(null);
   const { evidence } = props;
+  // A hold without a police request can still get one; it keeps the addresses (S1-E10-23).
+  const canRecordRequest = evidence.policeRequest === null;
   const canClose = !evidence.accountClosed && !evidence.uploaderIsStaff;
   return (
     <div className="flex flex-col gap-3">
@@ -100,9 +124,16 @@ export function EvidenceActions(props: EvidenceActionsProps) {
         <Button variant="secondary" onClick={() => setForm('describe')}>
           {t('abuseEvidence.describe')}
         </Button>
-        <Button variant="secondary" onClick={() => setForm('hold')}>
-          {evidence.legalHold ? t('abuseEvidence.liftHold') : t('abuseEvidence.setHold')}
-        </Button>
+        {canRecordRequest && (
+          <Button variant="secondary" onClick={() => setForm('hold')}>
+            {t(evidence.legalHold ? 'abuseEvidence.addPoliceRequest' : 'abuseEvidence.setHold')}
+          </Button>
+        )}
+        {evidence.legalHold && (
+          <Button variant="secondary" onClick={() => setForm('lift')}>
+            {t('abuseEvidence.liftHold')}
+          </Button>
+        )}
         {canClose && (
           <Button variant="destructive" onClick={() => setForm('close')}>
             {t('abuseEvidence.close')}

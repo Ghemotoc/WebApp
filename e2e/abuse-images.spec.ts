@@ -86,7 +86,7 @@ function filesOf(characterId: string): string {
 /** Removes everything this spec made, opens the account again and puts the flag back. */
 function cleanUp() {
   runSql(`
-    update public.feature_flags set is_enabled = false where key = 'picture_uploads';
+    update public.feature_flags set is_enabled = false where key in ('picture_uploads', 'abuse_image_addresses');
     delete from vault.secrets where name in ('picture_check_secret', 'signup_context_secret');
     delete from public.safeguarding_referrals where case_id in (${ownCases});
     delete from public.abuse_image_notices where user_id = '${writerId}';
@@ -114,7 +114,7 @@ test.describe('suspected child abuse images (ADMIN-2e2b)', () => {
       insert into public.story_characters (id, story_id, user_id, name, role) values
         ('${matchCharacterId}', '${storyId}', '${writerId}', 'Match test', 'supporting'),
         ('${rejectCharacterId}', '${storyId}', '${writerId}', 'Reject test', 'supporting');
-      update public.feature_flags set is_enabled = true where key = 'picture_uploads';
+      update public.feature_flags set is_enabled = true where key in ('picture_uploads', 'abuse_image_addresses');
       select vault.create_secret('local-e2e-picture-secret', 'picture_check_secret');
       -- /api/abuse-image signs the file's hash with the sign-up secret (S1-E10-18).
       select vault.create_secret('local-e2e-signup-secret', 'signup_context_secret');`);
@@ -181,6 +181,16 @@ test.describe('suspected child abuse images (ADMIN-2e2b)', () => {
     ).toBe('0');
   });
 
+  test('the case shows the session address kept for the police', async ({ browser }) => {
+    const caseId = runSql(`select case_id from public.abuse_image_evidence
+      where user_id = '${writerId}' and source = 'moderator'`);
+    const page = await openAs(browser, 'moderator', `/staff/moderation/cases/${caseId}`);
+    const panel = page.getByRole('region', { name: 'Evidence about the image' });
+    await expect(panel.getByText(/last used .* It may not be the upload address/)).toBeVisible();
+    await expect(panel.getByText('IP addresses kept until')).toBeVisible();
+    await page.context().close();
+  });
+
   test('logging the police report sends the uploader’s notice', async ({ browser }) => {
     const caseId = runSql(`select case_id from public.abuse_image_evidence
       where user_id = '${writerId}' and source = 'moderator'`);
@@ -233,9 +243,20 @@ test.describe('suspected child abuse images (ADMIN-2e2b)', () => {
     await panel.getByRole('button', { name: 'Save' }).click();
     await expect(panel.getByText('A known image of a young child.')).toBeVisible();
     await panel.getByRole('button', { name: 'Put a legal hold on it' }).click();
-    await panel.getByRole('textbox', { name: /Why\?/ }).fill('Police request of 3 Nov 2026.');
+    await panel.getByRole('textbox', { name: /Why\?/ }).fill('Waiting for the lawyer.');
     await panel.getByRole('button', { name: 'Save' }).click();
-    await expect(panel.getByText('On: Police request of 3 Nov 2026.')).toBeVisible();
+    await expect(panel.getByText('On: Waiting for the lawyer.')).toBeVisible();
+    // The police ask later: who, their reference and the day are all needed (S1-E10-23).
+    await panel.getByRole('button', { name: 'Add the police request' }).click();
+    await panel.getByRole('checkbox', { name: 'The police asked for it' }).check();
+    await panel.getByRole('button', { name: 'Save' }).click();
+    await expect(panel.getByText('Fill this in first.')).toHaveCount(3);
+    await panel.getByRole('textbox', { name: /^Who asked/ }).fill('Police, Cluj');
+    await panel.getByRole('textbox', { name: /^Their reference/ }).fill('K-7');
+    await panel.getByLabel('Day they asked').fill(new Date().toISOString().slice(0, 10));
+    await panel.getByRole('button', { name: 'Save' }).click();
+    await expect(panel.getByText(/^Police, Cluj asked on .* \(K-7\)$/)).toBeVisible();
+    await expect(panel.getByRole('button', { name: 'Add the police request' })).toHaveCount(0);
     await page.context().close();
   });
 

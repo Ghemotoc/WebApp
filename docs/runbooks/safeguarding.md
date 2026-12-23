@@ -83,9 +83,18 @@ cases wait, on Today. Staff › Roles warns while nobody active holds the safegu
 review permission.
 
 The image is never kept, and there is no quarantine bucket. "Evidence about the image" on the case
-page shows what is kept: the times, the file's SHA-256 fingerprint, whether a scrambled IP address
-is kept, the description, and how long it is kept (5 years). Rewrite the description in plain
-words (**Change the description**). If the police ask for the evidence within the 5 years, put a
-**legal hold** on it with their request and its date; the nightly purge then leaves it. The
-evidence pack carries all of it, the scrambled IP address and the month of its key included.
+page shows what is kept: the times, the file's SHA-256 fingerprint, the IP addresses, the
+description, and how long it is kept (5 years). Rewrite the description in plain words (**Change the
+description**). If the police ask for the evidence, put a **legal hold** on it; the nightly purge then
+leaves it. The evidence pack carries all of it, the addresses and the months of their keys included.
+
+**The IP addresses go after 12 months**, also under a legal hold, unless the hold carries a police
+request made within those months (S1-E10-23). So when the police ask, tick **The police asked for it**
+and give who asked, their reference and the day. On a hold without one, press **Add the police
+request**. The session address may not be the address the picture was uploaded from: tell the police.
+The addresses are for the police only: **before a pack goes to anyone other than the police, take the
+addresses out.** "None held" means we had no address when the image was confirmed. When an earlier
+case about the same person holds one, the page and the pack name that case: give the police both
+packs. An owner or admin turns the copying on with the switch `abuse_image_addresses` (Staff ›
+Settings), only once Privacy notice 1.2 and the next story, "Reverse the decision", are live.
 **[lawyer to check]**: the 5 years, the legal hold and handing over the scrambled IP.
