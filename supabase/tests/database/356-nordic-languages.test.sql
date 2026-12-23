@@ -15,7 +15,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(16);
+select plan(17);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -72,6 +72,10 @@ select is(public.forum_name_problems('{"ro": {"name": "Poezie"}, "en": {"name": 
   '{}'::text[], 'a forum named in Romanian and English is complete while Swedish is closed');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000009');
 
+-- S1-E18-16: a language opens only once every approved tag, genre and mood has a name in it.
+select ok((public.admin_save_names('sv', (select jsonb_agg(jsonb_build_object('kind', kind, 'key', key,
+  'name', 'sv ' || left(key, 36))) from public.admin_names_to_write('sv'))) ->> 'saved')::int > 0,
+  'an admin gives the tags, genres and moods Swedish names');
 select is(public.admin_set_language_status('sv', 'open'), 'open'::public.language_status,
   'an admin opens Swedish once a moderator reads it');
 reset role;

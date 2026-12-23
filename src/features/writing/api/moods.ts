@@ -10,6 +10,7 @@
  * The list lives in the database, not the locale files, like genres, so it never travels with
  * the app's first pages.
  */
+import { nameInLanguage, namesFrom, type NamesByLanguage } from '@/lib/namesByLanguage';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 import type { SettingsOutcome } from './stories';
@@ -18,20 +19,19 @@ import type { SettingsOutcome } from './stories';
 export interface Mood {
   /** The key saved on the story ("feel_good"). */
   slug: string;
-  /** Its names; other interface languages show the English one. */
-  names: { en: string; ro: string };
+  /** Its name in each interface language (S1-E18-16). */
+  names: NamesByLanguage;
 }
 
 /**
- * A mood's name in the interface language: Romanian or English, English for the others until
- * they have names of their own.
+ * A mood's name in the interface language, English where that language has none (S1-E18-16).
  *
  * @param mood - the mood
  * @param language - the interface language ("ro", "en", "sv"...)
  * @returns the name to show
  */
 export function moodName(mood: Pick<Mood, 'names'>, language: string): string {
-  return language.startsWith('ro') ? mood.names.ro : mood.names.en;
+  return nameInLanguage(mood.names, language);
 }
 
 /**
@@ -42,12 +42,13 @@ export function moodName(mood: Pick<Mood, 'names'>, language: string): string {
  * Errors: throws with Supabase's message when the database can't be reached.
  */
 export async function fetchMoods(client: AppSupabaseClient): Promise<Mood[]> {
-  const { data, error } = await client
-    .from('moods')
-    .select('slug, name_en, name_ro')
-    .order('position');
+  // Every column, so a page that is newer than the database for a minute still gets its moods.
+  const { data, error } = await client.from('moods').select('*').order('position');
   if (error !== null) throw new Error(`Could not read the moods: ${error.message}`);
-  return data.map((row) => ({ slug: row.slug, names: { en: row.name_en, ro: row.name_ro } }));
+  return data.map((row) => ({
+    slug: row.slug,
+    names: { ...namesFrom(row.names), en: row.name_en, ro: row.name_ro },
+  }));
 }
 
 /**
@@ -61,7 +62,10 @@ export async function fetchMoods(client: AppSupabaseClient): Promise<Mood[]> {
 export async function fetchStoryListMoods(client: AppSupabaseClient): Promise<Mood[]> {
   const { data, error } = await client.rpc('story_list_moods');
   if (error !== null) throw new Error(`Could not read the moods in use: ${error.message}`);
-  return data.map((row) => ({ slug: row.slug, names: { en: row.name_en, ro: row.name_ro } }));
+  return data.map((row) => ({
+    slug: row.slug,
+    names: { ...namesFrom(row.names), en: row.name_en, ro: row.name_ro },
+  }));
 }
 
 /**

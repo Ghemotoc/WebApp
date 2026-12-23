@@ -2,11 +2,13 @@
  * TagsAdminPage: Staff › Tags, where the moderation team approves, renames or rejects the tags
  * writers add, and names tags in a newly opened language (CMS-1e; Robert, 30 Oct 2026).
  *
- * Three views, each with its own address: Waiting for approval (/staff/tags), Missing a name
- * (/staff/tags/missing) and Approved (/staff/tags/approved, TAGLINKS-1, where staff link older
- * tags to a genre and mood). Plain staff components, no doodles. Owner, admin and moderator act; the
+ * Four views, each with its own address: Waiting for approval (/staff/tags), Missing a name
+ * (/staff/tags/missing), Approved (/staff/tags/approved, TAGLINKS-1, where staff link older
+ * tags to a genre and mood) and Languages (/staff/tags/languages, S1-E18-16, the names a language
+ * lacks before it opens). Plain staff components, no doodles. Owner, admin and moderator act; the
  * database refuses everyone else anyway.
- * Who shows it: the router, inside StaffLayout. What it calls: useTagQueue().
+ * Who shows it: the router, inside StaffLayout. What it calls: useTagQueue(), and
+ * NamesByLanguage for the fourth view.
  */
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
@@ -19,14 +21,19 @@ import type { TagQueueView } from '../../api/tagStore';
 import { useTagQueue, type TagQueue } from '../../hooks/useTagQueue';
 import { registerTagsAdminTranslations } from '../../registerTagsAdminTranslations';
 
+import { NamesByLanguage } from './NamesByLanguage';
 import { TagDecisionRow } from './TagDecisionRow';
 
-/** The three views: their address and label key (Approved: TAGLINKS-1, to link older tags). */
+/** The four views: their address and label key (Approved: TAGLINKS-1, to link older tags). */
 const views = [
   { view: 'waiting', href: '/staff/tags', labelKey: 'views.waiting' },
   { view: 'missing', href: '/staff/tags/missing', labelKey: 'views.missing' },
   { view: 'approved', href: '/staff/tags/approved', labelKey: 'views.approved' },
+  { view: 'languages', href: '/staff/tags/languages', labelKey: 'views.languages' },
 ] as const;
+
+/** A view of the page: one of the queue's three lists, or the names by language. */
+type PageView = TagQueueView | 'languages';
 
 /**
  * The view an address names; anything else is the waiting queue.
@@ -34,9 +41,8 @@ const views = [
  * @param viewPart - the part after /staff/tags/, if any
  * @returns the view
  */
-function viewOf(viewPart: string | undefined): TagQueueView {
-  if (viewPart === 'missing' || viewPart === 'approved') return viewPart;
-  return 'waiting';
+function viewOf(viewPart: string | undefined): PageView {
+  return views.find((item) => item.view === viewPart)?.view ?? 'waiting';
 }
 
 /**
@@ -44,7 +50,7 @@ function viewOf(viewPart: string | undefined): TagQueueView {
  *
  * @returns the navigation
  */
-function TagViews({ current }: { current: TagQueueView }) {
+function TagViews({ current }: { current: PageView }) {
   const { t } = useTranslation('tagsAdmin');
   return (
     <nav aria-label={t('views.label')}>
@@ -87,6 +93,28 @@ function QueueFeedback({ queue }: { queue: TagQueue }) {
 }
 
 /**
+ * One view of the queue: what happened last, then a row for each tag.
+ *
+ * @returns the messages and the list
+ */
+function TagQueueList({ view }: { view: TagQueueView }) {
+  const { t } = useTranslation('tagsAdmin');
+  const queue = useTagQueue(view);
+  const isEmpty = !queue.isLoading && queue.loadFailure === null && queue.tags.length === 0;
+  return (
+    <>
+      <QueueFeedback queue={queue} />
+      {isEmpty && <p className="m-0 text-ink-muted">{t(`empty.${view}`)}</p>}
+      <ul className="m-0 flex max-w-[860px] list-none flex-col p-0">
+        {queue.tags.map((tag) => (
+          <TagDecisionRow key={`${view}-${tag.id}`} tag={tag} view={view} queue={queue} />
+        ))}
+      </ul>
+    </>
+  );
+}
+
+/**
  * Renders the page.
  *
  * @returns the Tags screen
@@ -97,8 +125,6 @@ export function TagsAdminPage() {
   const { t } = useTranslation('tagsAdmin');
   const { view: viewPart } = useParams();
   const view = viewOf(viewPart);
-  const queue = useTagQueue(view);
-  const isEmpty = !queue.isLoading && queue.loadFailure === null && queue.tags.length === 0;
   return (
     <PageContainer className="flex flex-col gap-6 pt-12 pb-12">
       <title>{t('documentTitle')}</title>
@@ -107,13 +133,7 @@ export function TagsAdminPage() {
         <p className="m-0 text-ink-muted">{t('intro')}</p>
       </div>
       <TagViews current={view} />
-      <QueueFeedback queue={queue} />
-      {isEmpty && <p className="m-0 text-ink-muted">{t(`empty.${view}`)}</p>}
-      <ul className="m-0 flex max-w-[860px] list-none flex-col p-0">
-        {queue.tags.map((tag) => (
-          <TagDecisionRow key={`${view}-${tag.id}`} tag={tag} view={view} queue={queue} />
-        ))}
-      </ul>
+      {view === 'languages' ? <NamesByLanguage /> : <TagQueueList key={view} view={view} />}
     </PageContainer>
   );
 }

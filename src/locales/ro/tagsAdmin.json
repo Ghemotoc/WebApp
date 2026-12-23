@@ -6,7 +6,8 @@
     "label": "Ce etichete",
     "waiting": "Așteaptă aprobarea",
     "missing": "Fără nume într-o limbă",
-    "approved": "Aprobate"
+    "approved": "Aprobate",
+    "languages": "Limbi"
   },
   "empty": {
     "waiting": "Nicio etichetă nu așteaptă. Cele noi apar aici când autorii le adaugă.",
@@ -18,10 +19,6 @@
   "storyCount_other": "Folosită la {{count}} de povești",
   "typedAs": "Scrisă ca „{{name}}”",
   "nameIn": "Numele în {{language}}",
-  "languages": {
-    "ro": "română",
-    "en": "engleză"
-  },
   "approve": "Aprobă",
   "saveNames": "Salvează numele",
   "reject": "Respinge",
@@ -55,6 +52,43 @@
     "problems": {
       "adult": "Alege un gen deschis tuturor vârstelor.",
       "unknown": "Nu mai există. Alege altul."
+    }
+  },
+  "byLanguage": {
+    "intro": "O limbă se deschide doar când fiecare etichetă aprobată, fiecare gen și fiecare stare are un nume în ea. Scrie numele aici sau descarcă lista, completeaz-o și încarc-o.",
+    "language": "Limba numelor",
+    "complete": "Fiecare etichetă aprobată, fiecare gen și fiecare stare are un nume în această limbă.",
+    "missing_one": "Lipsește {{count}} nume. Etichete: {{tags}}, genuri: {{genres}}, stări: {{moods}}.",
+    "missing_few": "Lipsesc {{count}} nume. Etichete: {{tags}}, genuri: {{genres}}, stări: {{moods}}.",
+    "missing_other": "Lipsesc {{count}} de nume. Etichete: {{tags}}, genuri: {{genres}}, stări: {{moods}}.",
+    "waiting_one": "Încă {{count}} este al unei etichete care așteaptă aprobarea.",
+    "waiting_few": "Încă {{count}} sunt ale unor etichete care așteaptă aprobarea.",
+    "waiting_other": "Încă {{count}} sunt ale unor etichete care așteaptă aprobarea.",
+    "waitingHint": "{{name}}. Eticheta așteaptă aprobarea.",
+    "kinds": {
+      "genre": "Genuri",
+      "mood": "Stări",
+      "tag": "Etichete"
+    },
+    "download": "Descarcă numele care lipsesc",
+    "load": "Încarcă o listă completată (CSV)",
+    "loadHint": "Coloanele sunt kind, key, English, Romanian și numele limbii în engleză. Numele din fișier le înlocuiesc pe cele care există deja.",
+    "saved_one": "{{count}} nume salvat.",
+    "saved_few": "{{count}} nume salvate.",
+    "saved_other": "{{count}} de nume salvate.",
+    "refusedHeading": "Nume nesalvate",
+    "refused": {
+      "taken": "„{{name}}” este deja numele etichetei {{other}}. Alege alt cuvânt sau respinge una dintre cele două etichete.",
+      "too_long": "„{{name}}” este prea lung. Un gen are loc pentru 60 de caractere, o etichetă sau o stare pentru 40.",
+      "unknown": "„{{name}}”: nimic de aici nu are cheia {{key}} sau eticheta a fost respinsă.",
+      "fixed": "„{{name}}”: genurile și stările au nume fixe în engleză și română.",
+      "empty": "{{key}} nu are nume în listă."
+    },
+    "fileProblems": {
+      "unreadable": "Fișierul nu a putut fi citit. Încearcă din nou.",
+      "columns": "Fișierul nu are coloanele potrivite. Descarcă numele care lipsesc și completează acel fișier.",
+      "other_language": "Ultima coloană din fișier nu este pentru {{language}}. Alege limba potrivită sau fișierul potrivit.",
+      "no_names": "Niciun nume nu este completat în acest fișier."
     }
   }
 }

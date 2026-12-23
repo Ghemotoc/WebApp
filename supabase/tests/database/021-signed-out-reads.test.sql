@@ -351,6 +351,8 @@ select results_eq(
        ('story_scores', 0::bigint),
        -- Stored search rows: staff only, visitors search through browse_stories() (QA-2a).
        ('story_search_documents', 0::bigint),
+       -- Stories whose search words wait to be written: staff only (S1-E18-16).
+       ('story_search_waiting', 0::bigint),
        -- Each story's search words: staff only (SEARCH-2a).
        ('story_search_words', 0::bigint),
        -- A writer's series and their books: the writer and moderators only; visitors read

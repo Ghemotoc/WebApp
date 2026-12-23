@@ -5333,6 +5333,7 @@ export type Database = {
           minimum_rating: Database['public']['Enums']['story_rating'];
           name_en: string;
           name_ro: string;
+          names: NonNullable<Json>;
           position: number;
           slug: string;
           updated_at: string;
@@ -5345,6 +5346,7 @@ export type Database = {
           minimum_rating?: Database['public']['Enums']['story_rating'];
           name_en: string;
           name_ro: string;
+          names?: NonNullable<Json>;
           position: number;
           slug: string;
           updated_at?: string;
@@ -5356,6 +5358,7 @@ export type Database = {
           minimum_rating?: Database['public']['Enums']['story_rating'];
           name_en?: string;
           name_ro?: string;
+          names?: NonNullable<Json>;
           position?: number;
           slug?: string;
           updated_at?: string;
@@ -6917,6 +6920,7 @@ export type Database = {
           id: string;
           name_en: string;
           name_ro: string;
+          names: NonNullable<Json>;
           position: number;
           slug: string;
           updated_at: string;
@@ -6927,6 +6931,7 @@ export type Database = {
           id?: string;
           name_en: string;
           name_ro: string;
+          names?: NonNullable<Json>;
           position: number;
           slug: string;
           updated_at?: string;
@@ -6936,6 +6941,7 @@ export type Database = {
           id?: string;
           name_en?: string;
           name_ro?: string;
+          names?: NonNullable<Json>;
           position?: number;
           slug?: string;
           updated_at?: string;
@@ -11942,6 +11948,30 @@ export type Database = {
           },
         ];
       };
+      story_search_waiting: {
+        Row: {
+          created_at: string;
+          story_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          story_id: string;
+        };
+        Update: {
+          created_at?: string;
+          story_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'story_search_waiting_story_id_fkey';
+            columns: ['story_id'];
+            isOneToOne: true;
+            referencedRelation: 'stories';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       story_search_words: {
         Row: {
           created_at: string;
@@ -14278,6 +14308,16 @@ export type Database = {
       admin_moderator_mail_thread: { Args: { thread_reference: string }; Returns: Json };
       admin_move_category: { Args: { category_slug: string; move_by: number }; Returns: number };
       admin_name_tag: { Args: { names: Json; tag_id: string }; Returns: undefined };
+      admin_names_to_write: {
+        Args: { wanted_language: string };
+        Returns: {
+          english: string;
+          is_waiting: boolean;
+          key: string;
+          kind: string;
+          romanian: string;
+        }[];
+      };
       admin_on_call_alerts: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -14663,6 +14703,7 @@ export type Database = {
       };
       admin_save_learning_step: { Args: { step: Json; target_day: number }; Returns: boolean };
       admin_save_live_session: { Args: { session: Json; session_id: string }; Returns: string };
+      admin_save_names: { Args: { new_names: Json; wanted_language: string }; Returns: Json };
       admin_save_safety_contact: { Args: { contact: Json }; Returns: string };
       admin_save_sponsor: {
         Args: { sponsor_name: string; target_sponsor_id: string; website: string };
@@ -19578,6 +19619,20 @@ export type Database = {
         Args: { name: string; name_kind: string; target_user_id: string };
         Returns: string;
       };
+      names_by_language: {
+        Args: { english: string; other_names: Json; romanian: string };
+        Returns: Json;
+      };
+      names_missing_in: {
+        Args: { wanted_language: string };
+        Returns: {
+          english: string;
+          is_waiting: boolean;
+          key: string;
+          kind: string;
+          romanian: string;
+        }[];
+      };
       needs_country_consent: { Args: { target_user_id: string }; Returns: boolean };
       needs_legal_acceptance: { Args: { target_user_id: string }; Returns: boolean };
       needs_rules_walkthrough: { Args: Record<PropertyKey, never>; Returns: boolean };
@@ -19722,6 +19777,7 @@ export type Database = {
         Returns: Json;
       };
       other_abuse_image_address_case: { Args: { target_evidence_id: string }; Returns: string };
+      other_names_are_valid: { Args: { longest: number; names: Json }; Returns: boolean };
       own_forum_post_for_change: {
         Args: { post_id: string };
         Returns: {
@@ -20702,6 +20758,7 @@ export type Database = {
       refresh_sitemap_rows: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_story_search_document: { Args: { target_story_id: string }; Returns: undefined };
       refresh_story_search_words: { Args: { target_story_id: string }; Returns: undefined };
+      refresh_waiting_story_search: { Args: { at_most?: number }; Returns: number };
       refresh_writer_rank: { Args: { person_id: string }; Returns: undefined };
       register_atlas_picture: { Args: { target_path: string }; Returns: string };
       register_brand_picture: { Args: { target_path: string }; Returns: string };
@@ -21260,6 +21317,10 @@ export type Database = {
       };
       save_my_region: { Args: { wanted_region?: string }; Returns: undefined };
       save_my_time_zone: { Args: { device_time_zone: string }; Returns: boolean };
+      save_one_name: {
+        Args: { key: string; kind: string; new_name: string; wanted_language: string };
+        Returns: string;
+      };
       save_reading_goal: {
         Args: { wanted_category_slug: string; wanted_stories_per_month: number };
         Returns: undefined;
@@ -22617,6 +22678,7 @@ export type Database = {
           group_key: string;
           name_en: string;
           name_ro: string;
+          names: Json;
           slug: string;
           story_count: number;
         }[];
@@ -22634,6 +22696,7 @@ export type Database = {
         Returns: {
           name_en: string;
           name_ro: string;
+          names: Json;
           slug: string;
           story_count: number;
         }[];
@@ -22903,6 +22966,7 @@ export type Database = {
         }[];
       };
       tag_name_problems: { Args: { names: Json; target_tag_id: string }; Returns: string[] };
+      tag_named: { Args: { taken_name: string; wanted_language: string }; Returns: string };
       tag_page_story_minimum: { Args: Record<PropertyKey, never>; Returns: number };
       take_book_details: {
         Args: { item_id: string; item_kind: string; new_home_id: string };

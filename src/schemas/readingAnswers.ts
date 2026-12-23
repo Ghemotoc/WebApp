@@ -131,6 +131,8 @@ export const storyMoodAnswerSchema = z.object({
   slug: z.string(),
   name_en: z.string(),
   name_ro: z.string(),
+  /** Its name by language code; missing in an answer from before S1-E18-16. */
+  names: z.record(z.string(), z.string()).optional(),
 });
 
 /** get_story_page()'s answer; the function answers null for a story this reader may not see. */
