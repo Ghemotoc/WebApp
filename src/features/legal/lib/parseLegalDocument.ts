@@ -1,29 +1,33 @@
 /**
  * Splits a stored legal text into the parts the Legal centre shows (story S1-E14-01).
  *
- * Who calls it: LegalDocumentView (src/features/legal/components/), after fetching a version.
+ * Who calls it: LegalDocumentView (src/features/legal/components/), after fetching a version, and
+ * server/legal-head.ts (withoutDraftingNotes), for the words in the first HTML.
  * What it reads: body_markdown from public.legal_document_versions, written by
  * scripts/build-legal-migration.ts from the drafts in content/legal/. Every draft has the same shape:
  *   ## In short / ## Pe scurt           the whole document in a few bullets
+ *   ## What we believe                   a part without a number, shown as it stands (S1-E14-10)
  *   ## 1. Who can join                   a numbered section, then inside it:
  *   **In short** (as on the board)       the short version (a 13-year-old can follow it, DSA Art 14(3))
  *   **Full text**                        the full text
- *   ## Proposed additional sections …   a note introducing sections not on the board yet
+ *   ## Proposed additional sections …   a drafting note about sections not on the board yet
  * A section heading ending in {{afterTheInvitedTest}} applies only after the invited test; the
  * marker is a drafting note, so it is dropped from the title (AUDIT-1: no drafting notes on the page).
  * What it returns: plain data; the Markdown inside each part is rendered by LegalMarkdown.
  */
 import { afterTheInvitedTestMarker } from './legalMarks';
 
-/** One numbered section, or the note that introduces the proposed sections. */
+/** One part of a document: a numbered section, an unnumbered part or a drafting note. */
 export interface LegalSection {
-  /** The section number from the heading ("## 6. Ads and sponsors" → 6); null for a note. */
+  /** The section number from the heading ("## 6. Ads and sponsors" → 6); null without a number. */
   number: number | null;
   title: string;
-  /** Markdown of the short version (empty for a note). */
+  /** Markdown of the short version (empty when the part has none). */
   shortMarkdown: string;
-  /** Markdown of the full text, or of the note itself. */
+  /** Markdown of the full text. */
   fullMarkdown: string;
+  /** True for a note of the drafters, which readers never see (AUDIT-1, 28 Nov 2026). */
+  isDraftingNote: boolean;
 }
 
 /** A whole document, ready to show. */
@@ -36,6 +40,20 @@ export interface ParsedLegalDocument {
 /** The lines that start the short version and the full text, in each language of the drafts. */
 const shortVersionStarts = ['**In short**', '**Pe scurt**'];
 const fullTextStarts = ['**Full text**', '**Text complet**', '**Textul complet**'];
+
+/** How the drafts' only drafting note begins, in each language of the drafts. */
+const draftingNoteStarts = ['Proposed additional sections', 'Secțiuni suplimentare propuse'];
+
+/**
+ * Says whether a "## " heading starts a drafting note. Any other heading without a number is part
+ * of the approved text ("What we believe" in Terms 1.0), so readers must see it (S1-E14-10).
+ *
+ * @param heading - the heading without "## "
+ * @returns true for a note that stays off the page
+ */
+function isDraftingNoteHeading(heading: string): boolean {
+  return draftingNoteStarts.some((start) => heading.startsWith(start));
+}
 
 /**
  * Cuts the body into blocks, one per "## " heading.
@@ -78,19 +96,21 @@ function readHeading(heading: string): { number: number | null; title: string } 
  */
 function readSection(block: { heading: string; lines: string[] }): LegalSection {
   const { number, title } = readHeading(block.heading);
+  const isDraftingNote = isDraftingNoteHeading(block.heading);
   const shortIndex = block.lines.findIndex((line) =>
     shortVersionStarts.some((start) => line.startsWith(start)),
   );
   const fullIndex = block.lines.findIndex((line) =>
     fullTextStarts.some((start) => line.startsWith(start)),
   );
-  // A block without the two markers is a note (the "Proposed additional sections" introduction).
+  // A block without the two markers has no short version: all of it is the full text.
   if (shortIndex === -1 || fullIndex === -1) {
     return {
       number,
       title,
       shortMarkdown: '',
       fullMarkdown: block.lines.join('\n').trim(),
+      isDraftingNote,
     };
   }
   return {
@@ -104,7 +124,25 @@ function readSection(block: { heading: string; lines: string[] }): LegalSection 
       .slice(fullIndex + 1)
       .join('\n')
       .trim(),
+    isDraftingNote,
   };
+}
+
+/**
+ * Leaves the drafting notes and markers out of a stored text and keeps every other word, for the
+ * plain words the server writes into the first HTML (S1-E14-10).
+ *
+ * @param bodyMarkdown - body_markdown from the database
+ * @returns the same Markdown without the drafters' notes
+ */
+export function withoutDraftingNotes(bodyMarkdown: string): string {
+  let isInsideNote = false;
+  const keptLines = bodyMarkdown.split('\n').filter((line) => {
+    // A note runs from its own heading to the next one.
+    if (line.startsWith('## ')) isInsideNote = isDraftingNoteHeading(line.slice(3).trim());
+    return !isInsideNote;
+  });
+  return keptLines.join('\n').replaceAll(afterTheInvitedTestMarker, '');
 }
 
 /**

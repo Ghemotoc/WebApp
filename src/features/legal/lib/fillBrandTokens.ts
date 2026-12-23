@@ -5,9 +5,11 @@
  * 12:47), so scripts/build-legal-migration.ts stores {{productName}} and friends instead of the
  * values. Renaming the product changes src/config/brand.ts, and every legal text follows.
  * Who calls it: LegalDocumentView, before parsing and showing a version; brandText.ts for CMS text
- * (withBrand for Markdown, withPlainBrand for words drawn as they are).
+ * (withBrand for Markdown, withPlainBrand for words drawn as they are); server/legal-head.ts for the
+ * plain words in a legal page's first HTML (S1-E14-10).
  */
-import type { Brand } from '@/config/brand';
+// A relative path: server/legal-head.ts reads this file too, and the server knows no "@/".
+import type { Brand } from '../../../config/brand';
 
 /**
  * An email address as a Markdown link, so people can write straight from the page (S1-E14-02:
