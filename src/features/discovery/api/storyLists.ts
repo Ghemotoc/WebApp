@@ -72,7 +72,7 @@ export type CompletionStatus = 'ongoing' | 'completed';
 
 /**
  * The Length filter of the search results (user story 1.8, board A08): under 10 readable chapters
- * or 10 and more; the database counts them (story_matches_list_filters()).
+ * or 10 and more; the database counts them (browse_stories()).
  */
 export const storyLengths = ['short', 'long'] as const;
 
