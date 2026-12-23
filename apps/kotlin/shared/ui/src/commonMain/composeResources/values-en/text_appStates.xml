@@ -5,6 +5,7 @@
     <string name="appStates__loading">Loading %1$s</string>
     <string name="appStates__headingPage">Could not load this page</string>
     <string name="appStates__headingPart">Could not load this part</string>
+    <string name="appStates__pictureNotLoaded">Could not load this picture</string>
     <string name="appStates__problems__offline">No connection. It loads again once the phone is back online. Nothing typed is lost.</string>
     <string name="appStates__problems__signedOut">The sign-in ended. Log in again to see this.</string>
     <string name="appStates__problems__notAllowed">This isn’t open to this account.</string>
@@ -16,4 +17,6 @@
     <string name="appStates__problems__serverError">The connection dropped or %1$s did not answer. Nothing typed is lost.</string>
     <string name="appStates__tryAgain">Try again</string>
     <string name="appStates__reportBug">Report a bug</string>
+    <!-- %1 = writer -->
+    <string name="appStates__ageQuestion">%1$s wrote this for older readers. Are you 18 or over?</string>
 </resources>

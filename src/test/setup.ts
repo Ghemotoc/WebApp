@@ -4,8 +4,8 @@
  * Who loads it: Vitest, through `test.setupFiles` in vite.config.ts.
  * What it adds: the jest-dom matchers (for example `toBeInTheDocument()`), a clean page after
  * each test so one test's screen never leaks into the next, a matchMedia stand-in (S1-E1-03), and
- * the English text up front, so a test can make an English instance at once (the app downloads it
- * only when it is needed; src/lib/i18n-loading.ts).
+ * the Romanian and English text up front, so a test can make an instance in either at once (the app
+ * downloads only the language it shows; src/lib/i18n-loading.ts).
  */
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
@@ -17,10 +17,14 @@ import englishAds from '@/locales/en/ads.json';
 import englishAuth from '@/locales/en/auth.json';
 import englishCommon from '@/locales/en/common.json';
 import englishLegal from '@/locales/en/legal.json';
-import englishLibrary from '@/locales/en/library.json';
-import englishPeople from '@/locales/en/people.json';
 import englishReading from '@/locales/en/reading.json';
 import englishWriting from '@/locales/en/writing.json';
+import romanianAccount from '@/locales/ro/account.json';
+import romanianAds from '@/locales/ro/ads.json';
+import romanianCommon from '@/locales/ro/common.json';
+import romanianLegal from '@/locales/ro/legal.json';
+import romanianReading from '@/locales/ro/reading.json';
+import romanianWriting from '@/locales/ro/writing.json';
 
 // Tests make English instances straight away (createI18n('en')), so English is here from the start.
 registerPreloadedLanguage('en', {
@@ -30,10 +34,18 @@ registerPreloadedLanguage('en', {
   account: englishAccount,
   writing: englishWriting,
   reading: englishReading,
-  // The reader's feature namespaces, whose English loads with the eager files (i18n-loading).
-  people: englishPeople,
+  // The reader's ad slot, whose text loads with the first text (i18n-loading).
   ads: englishAds,
-  library: englishLibrary,
+});
+
+// Romanian the same way: it downloads like English since SPEED-3.
+registerPreloadedLanguage('ro', {
+  common: romanianCommon,
+  legal: romanianLegal,
+  account: romanianAccount,
+  writing: romanianWriting,
+  reading: romanianReading,
+  ads: romanianAds,
 });
 
 afterEach(() => {

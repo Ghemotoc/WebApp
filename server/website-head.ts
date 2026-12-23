@@ -50,6 +50,7 @@ import {
   type DatabaseSettings,
   type LinkCard,
 } from './link-preview.ts';
+import { missingPageAnswer } from './missing-page.ts';
 import { readForPage, standInPage } from './page-read.ts';
 import { countryOfConnection } from './signup-context.ts';
 import { brandSocialProfiles } from '../src/config/socialProfiles';
@@ -414,6 +415,36 @@ export function withoutTokens(text: string, siteName: string): string {
 }
 
 /**
+ * A page's head with the tokens in its words filled in (S1-E11-62): a guide's line may name the
+ * site ("What {{productName}} may do with a story"), and search results must show the name.
+ *
+ * @param head - the head as staff wrote it
+ * @param siteName - the site's name from index.html
+ * @returns the head with plain words in its titles, description and structured data (the visible
+ *   words are filled in by visibleWordsHtml)
+ */
+function withFilledWords(head: WebsiteHead, siteName: string): WebsiteHead {
+  const filled = (text: string) => withoutTokens(text, siteName);
+  // Step 1: the words of the search and share tags.
+  const words = {
+    title: filled(head.title),
+    tabTitle: filled(head.tabTitle),
+    description: filled(head.description),
+  };
+  if (head.article === undefined) return { ...head, ...words };
+  // Step 2: a guide's structured data repeats them.
+  const { author, crumbs } = head.article;
+  const article: GuideArticleData = {
+    ...head.article,
+    headline: filled(head.article.headline),
+    description: filled(head.article.description),
+    author: author === null ? null : { ...author, name: filled(author.name) },
+    crumbs: crumbs.map((crumb) => ({ ...crumb, name: filled(crumb.name) })),
+  };
+  return { ...head, ...words, article };
+}
+
+/**
  * Asks the database for a website page's head.
  *
  * @param settings - the Supabase address and public anon key
@@ -427,9 +458,16 @@ export async function fetchWebsiteHead(
   address: WebsiteAddress,
   place: WebsitePlace,
 ): Promise<WebsiteHead | null> {
-  const head = await fetchPageHead(settings, address, place);
-  // NEWLOOK-13b: the drawn card joins the head; a card that can't be read leaves the share picture.
-  if (head !== null) head.card = await websiteLinkCardOrNull(settings, address, head.language);
+  // Step 1: the page and its drawn card at once, so the page waits for one trip (SPEED-2).
+  const [head, card] = await Promise.all([
+    fetchPageHead(settings, address, place),
+    websiteLinkCardOrNull(settings, address, place.language),
+  ]);
+  // Step 2 (NEWLOOK-13b): the card joins the head; a card that can't be read leaves the share
+  // picture. A page not yet written in this language answers in English, and so does its card.
+  if (head === null) return null;
+  const isSameLanguage = head.language === place.language;
+  head.card = isSameLanguage ? card : await websiteLinkCardOrNull(settings, address, head.language);
   return head;
 }
 
@@ -483,13 +521,32 @@ async function fetchPageHead(
   // Step 3: the home page also carries the search engines' verification codes (S1-E11-38) and,
   // in its first HTML, the questions under "Before you join" (SEO-FIX-4).
   if (head.homeExtras !== null) {
-    head.homeExtras = await fetchVerificationCodes(settings);
-    if (head.visible !== undefined) {
-      const heading = textOf(row.content.questionsHeading);
-      head.visible.questions = await fetchHomeQuestions(settings, place, heading);
-    }
+    await addHomeExtras(head, { settings, place, heading: textOf(row.content.questionsHeading) });
   }
   return head;
+}
+
+/**
+ * Adds what only the home page's head has: the verification codes and the questions. Both are
+ * read at once, so the page waits for one trip, not two (SPEED-2).
+ *
+ * @param head - the home page's head, changed in place
+ * @param from.settings - the Supabase address and public anon key
+ * @param from.place - the country and language the home page is read at
+ * @param from.heading - the home page's questions heading
+ */
+async function addHomeExtras(
+  head: WebsiteHead,
+  from: { settings: DatabaseSettings; place: WebsitePlace; heading: string },
+): Promise<void> {
+  const [codes, questions] = await Promise.all([
+    fetchVerificationCodes(from.settings),
+    head.visible === undefined
+      ? undefined
+      : fetchHomeQuestions(from.settings, from.place, from.heading),
+  ]);
+  head.homeExtras = codes;
+  if (head.visible !== undefined) head.visible.questions = questions;
 }
 
 /**
@@ -885,19 +942,6 @@ export function withLanguage(html: string, language: string): string {
 }
 
 /**
- * The page a request would be without any tags, marked as not for search engines.
- *
- * @returns the answer
- */
-function notIndexable(html: string, status: number, headers: Headers): Response {
-  headers.set('X-Robots-Tag', 'noindex');
-  return new Response(injectIntoHead(html, null, '<meta name="robots" content="noindex">'), {
-    status,
-    headers,
-  });
-}
-
-/**
  * Finds the place a request is read at and the page's head there.
  *
  * @param request - the request
@@ -971,33 +1015,34 @@ export async function handleWebsitePage(
     return standInPage(html, page.status, headers);
   }
   // Step 3: no such place, or no live page here (an unknown help or guide address, or no home
-  // page yet): not indexable. A home page (or the Guides home) with no content yet at a real
+  // page yet): 404 and not indexable (S1-E1-13). A home page (or the Guides home) with no content yet at a real
   // place goes out as it is.
-  if (read.place === null) return notIndexable(html, page.status, headers);
+  if (read.place === null) return missingPageAnswer(html, headers);
   if (read.head === null) {
     // The Guides home works without its own CMS words too (the app falls back to its title).
     const isHomeOfItsKind = address.kind === 'home_page' || address.kind === 'guides_home';
     if (isHomeOfItsKind) return new Response(html, { status: page.status, headers });
-    return notIndexable(html, page.status, headers);
+    return missingPageAnswer(html, headers);
   }
   // Step 4: the tags. The canonical address names only the language and carries no query (no
   // tracking codes, S1-E4-05).
   const ownPath = pathWithoutPlace(url.pathname.replace(/\/+$/, '')) || '/';
   const siteName = siteNameOf(html);
-  const tags = websiteHeadTags(read.head, {
+  const head = withFilledWords(read.head, siteName);
+  const tags = websiteHeadTags(head, {
     url: `${url.origin}${pathAtPlace(read.place, ownPath)}`,
     siteName,
     origin: url.origin,
     alternates: pageAlternates(read.markets, url.origin, ownPath),
   });
-  if (read.head.isHidden) headers.set('X-Robots-Tag', 'noindex');
+  if (head.isHidden) headers.set('X-Robots-Tag', 'noindex');
   const titled = withMarkedTitle(
-    withLanguage(html, read.head.language),
-    documentTitleOf(read.head, siteName, titleExtrasOf(address, read.head.language)),
+    withLanguage(html, head.language),
+    documentTitleOf(head, siteName, titleExtrasOf(address, head.language)),
     siteName,
   );
   const changed = injectIntoHead(titled, null, tags);
   // Step 5: the page's own words as real text in the first HTML (GROWTH-1).
-  const withWords = injectIntoRoot(changed, visibleWordsHtml(read.head.visible, siteName));
+  const withWords = injectIntoRoot(changed, visibleWordsHtml(head.visible, siteName));
   return new Response(withWords, { status: page.status, headers });
 }

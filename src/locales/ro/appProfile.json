@@ -1,0 +1,21 @@
+{
+  "storyCount_one": "{{count}} poveste",
+  "storyCount_few": "{{count}} povești",
+  "storyCount_other": "{{count}} de povești",
+  "followerCount_one": "{{count}} urmăritor",
+  "followerCount_few": "{{count}} urmăritori",
+  "followerCount_other": "{{count}} de urmăritori",
+  "stories": "Povești",
+  "backToEditing": "Modifică",
+  "accountAndData": "E-mail, parolă și date",
+  "onWebsite": "Pe {{siteDomain}}",
+  "opensInBrowser": "Se deschide în browser",
+  "contactDetailsHint": "Înainte să trimiți o descriere, un comentariu, o postare sau un mesaj, aplicația caută un număr de telefon, un e-mail, o adresă sau numele unei școli și întreabă întâi. Nu se salvează și nu se trimite nimic.",
+  "contactDetailsHintUnder18": "Pornit pentru oricine are sub 18 ani. Înainte să trimiți ceva, aplicația caută date de contact și întreabă întâi. Nu se salvează și nu se trimite nimic.",
+  "askParentOnWebsite": "Sub 16 ani, trebuie să fie de acord și un părinte sau tutore. Întreabă-l din Setări, pe {{siteDomain}}.",
+  "contactDetailsQuestion": "Par a fi date de contact. Salvezi oricum?",
+  "saveAnyway": "Salvează oricum",
+  "notEverythingSaved": "Nu s-a salvat tot. Verifică mai jos câmpurile.",
+  "longDate": "{{day}} {{month}} {{year}}",
+  "codeOnItsWay": "Cod din 6 cifre trimis la e-mailul contului. Valabil o oră."
+}

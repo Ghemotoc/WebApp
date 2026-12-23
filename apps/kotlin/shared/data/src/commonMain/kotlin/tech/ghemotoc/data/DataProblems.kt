@@ -40,6 +40,10 @@ internal fun problemForDatabaseCode(code: String?): DataProblem? =
         code == "PGRST301" || code == "PGRST303" -> DataProblem.SignedOut
         // Class 22 (bad data) and 23 (a constraint such as unique or check) are refusals.
         code.startsWith("22") || code.startsWith("23") -> DataProblem.Refused
+        // program_limit_exceeded: a function's own "so many an hour" (S1-E10-01, S1-E10-12).
+        code == "54000" -> DataProblem.TooMany
+        // object_not_in_prerequisite_state: a pause on reporting or commenting (S1-E10-06).
+        code == "55000" -> DataProblem.Paused
         // raise_exception from a function's own rule.
         code == "P0001" -> DataProblem.Refused
         else -> null

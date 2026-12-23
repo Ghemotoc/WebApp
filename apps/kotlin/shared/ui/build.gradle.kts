@@ -10,6 +10,8 @@ plugins {
     alias(libs.plugins.android.kmp.library)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.kotlin.compose)
+    // Reads the database functions' JSON into the screens' classes (APPS-HUB-1).
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -17,6 +19,9 @@ kotlin {
         namespace = "tech.ghemotoc.ui"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
+        // Packs the texts and fonts of composeResources into the Android app. Without it everything
+        // compiles, and the app stops at the first text (Compose Multiplatform docs, resource setup).
+        androidResources.enable = true
     }
 
     // The iPhone frame links this module as a static framework called SharedUi.
@@ -38,8 +43,16 @@ kotlin {
             implementation(libs.compose.ui)
             // Material 3, which GhemotocTheme fills with the generated colours (APPS-2c).
             api(libs.compose.material3)
-            // The texts generated from src/locales (APPS-2b): read with stringResource(Res.string.…).
+            // The texts generated from src/locales (APPS-2b), read with stringResource(Res.string.…),
+            // and the bundled fonts (APPS-2h).
             implementation(libs.compose.components.resources)
+            // One view model per screen, and states collected only while the screen shows (APPS-HUB-1).
+            implementation(libs.lifecycle.viewmodel.compose)
+            implementation(libs.lifecycle.runtime.compose)
+            // Uploaded covers and the pictures in chapters (APPS-PIC-1). Coil finds its Ktor part by
+            // itself, and the HTTP engines come with :shared:data.
+            implementation(libs.coil.compose)
+            implementation(libs.coil.network.ktor3)
         }
     }
 }

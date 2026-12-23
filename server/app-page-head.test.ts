@@ -125,6 +125,8 @@ describe('the classics page (H1-1)', () => {
     const words = englishDiscovery.classicsPage;
     expect(parseAppPageAddress('/classics')).toBe('classics');
     expect(html).toContain('<link rel="canonical" href="https://example.test/classics">');
+    // S1-E1-13: there is no /ro/classics, so the page names no other language.
+    expect(html).not.toContain('hreflang');
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
     expect(html).toContain(`<h1>${words.titleNoCount}</h1><p>${words.lead}</p>`);
   });
@@ -142,5 +144,23 @@ describe('the English Discover page (LANG-2: English at the plain address)', () 
     expect(html).toContain('hreflang="ro" href="https://example.test/ro/discover"');
     expect(html).toContain('hreflang="x-default" href="https://example.test/discover"');
     expect(html).toContain(`<h1>${englishDiscovery.discover.heading}</h1>`);
+  });
+});
+
+describe('the list of spaces (S1-E11-58)', () => {
+  it('goes out with a title that says what spaces are, and its lead line', async () => {
+    const response = await handleAppPage(new Request('https://example.test/spaces'), host);
+    const html = await response.text();
+    expect(html).toContain('>Spaces · Book clubs and writing groups · Brand</title>');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/spaces">');
+    expect(html).toContain('<h1>Spaces</h1>');
+    // There is no /ro/spaces, so the page names no other language.
+    expect(html).not.toContain('hreflang');
+  });
+
+  it('is the list only, never one space or "Create a space"', () => {
+    expect(parseAppPageAddress('/spaces/')).toBe('spaces');
+    expect(parseAppPageAddress('/spaces/book-club')).toBeNull();
+    expect(parseAppPageAddress('/spaces/new')).toBeNull();
   });
 });

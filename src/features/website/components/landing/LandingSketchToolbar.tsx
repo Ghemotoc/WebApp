@@ -41,7 +41,7 @@ import {
   sketchToolsByLayout,
   wordSketchTools,
   type SketchTool,
-} from '../../lib/sketchEditor';
+} from '../../lib/sketchTools';
 
 /** Each icon tool's line icon; the play's tools are words (wordSketchTools). */
 const toolIcons: Partial<Record<SketchTool, ReactNode>> = {

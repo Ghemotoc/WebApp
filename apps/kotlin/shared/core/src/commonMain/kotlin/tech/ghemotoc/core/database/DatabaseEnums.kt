@@ -9,6 +9,16 @@ package tech.ghemotoc.core.database
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+/** The database enum age_band. */
+@Serializable
+enum class AgeBand {
+    @SerialName("under_13") UNDER_13,
+    @SerialName("13_to_15") V13_TO_15,
+    @SerialName("16_to_17") V16_TO_17,
+    @SerialName("18_plus") V18_PLUS,
+    @SerialName("unknown") UNKNOWN,
+}
+
 /** The database enum age_check_method. */
 @Serializable
 enum class AgeCheckMethod {
@@ -283,6 +293,17 @@ enum class ReportableType {
     @SerialName("class_teacher_note") CLASS_TEACHER_NOTE,
     @SerialName("class_competition") CLASS_COMPETITION,
     @SerialName("story_series") STORY_SERIES,
+}
+
+/** The database enum safety_contact_kind. */
+@Serializable
+enum class SafetyContactKind {
+    @SerialName("emergency") EMERGENCY,
+    @SerialName("child_helpline") CHILD_HELPLINE,
+    @SerialName("csam_hotline") CSAM_HOTLINE,
+    @SerialName("crisis_youth") CRISIS_YOUTH,
+    @SerialName("police_online_child") POLICE_ONLINE_CHILD,
+    @SerialName("regulator") REGULATOR,
 }
 
 /** The database enum sanction_kind. */

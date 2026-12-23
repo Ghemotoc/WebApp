@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.JsonObject
+import kotlin.time.Duration
 
 /** Database calls that always answer that the server can't be reached. */
 internal object UnavailableDatabaseCalls : DatabaseCalls {
@@ -21,12 +22,46 @@ internal object UnavailableDatabaseCalls : DatabaseCalls {
         DataResult.Failure(DataProblem.ServerError)
 }
 
-/** A session that stays signed out; signing in answers that the server can't be reached. */
+/** A session that stays signed out. */
 internal object UnavailableSessionRepository : SessionRepository {
     override val signInState: Flow<SignInState> = flowOf(SignInState.SignedOut)
 
-    override suspend fun signInWithEmail(email: String, password: String): DataResult<Unit> =
-        DataResult.Failure(DataProblem.ServerError)
-
     override suspend fun signOut(): DataResult<Unit> = DataResult.Success(Unit)
+}
+
+/** Signing in and joining always answer that the server can't be reached. */
+internal object UnavailableAuthCalls : AuthCalls {
+    private val unreachable = AuthAnswer.Failed(DataProblem.ServerError)
+
+    override suspend fun signInWithPassword(email: String, password: String): AuthAnswer = unreachable
+
+    override suspend fun sendCode(email: String, signUpData: JsonObject?): AuthAnswer = unreachable
+
+    override suspend fun signInWithCode(email: String, code: String): AuthAnswer = unreachable
+
+    override suspend fun sendResetLink(email: String, returnAddress: String): AuthAnswer = unreachable
+
+    override suspend fun signUpWithPassword(email: String, password: String, signUpData: JsonObject): AuthAnswer =
+        unreachable
+
+    override suspend fun resendConfirmation(email: String): AuthAnswer = unreachable
+
+    override suspend fun signInWithCompany(company: SignInCompany, idToken: String, nonce: String?): AuthAnswer =
+        unreachable
+
+    override fun signedInEmail(): String? = null
+
+    override suspend fun signOutHere(): AuthAnswer = AuthAnswer.Done
+}
+
+/** Tables that can't be read. */
+internal object UnavailableTableReads : TableReads {
+    override suspend fun <R> rows(table: String, columns: String, row: KSerializer<R>): DataResult<List<R>> =
+        DataResult.Failure(DataProblem.ServerError)
+}
+
+/** Private files that can't be reached. */
+internal object UnavailableFileAddresses : FileAddresses {
+    override suspend fun signed(bucket: String, path: String, life: Duration): DataResult<String> =
+        DataResult.Failure(DataProblem.ServerError)
 }

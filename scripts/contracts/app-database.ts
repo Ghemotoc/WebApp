@@ -532,6 +532,19 @@ function resultSerializer(result: KotlinType): string {
 }
 
 /**
+ * Marks every column of a function's answer as one that may be null. Supabase writes the columns
+ * of a function that returns a table as never null, because Postgres doesn't say; an app that
+ * believed it would fail to read the whole answer on the first empty phone number (APPS-3d).
+ *
+ * @param answer the class of one returned row.
+ * @returns the same class with every property optional.
+ */
+function withColumnsThatMayBeNull(answer: KotlinClass): KotlinClass {
+  const properties = answer.properties.map((property) => ({ ...property, optional: true }));
+  return { ...answer, properties };
+}
+
+/**
  * Writes one function's object: NAME, Args, the classes its result needs and `result`.
  *
  * @param name the database function.
@@ -547,7 +560,8 @@ export function functionLines(name: string, state: GenerationState): string[] {
   const returns = memberType(definition, 'Returns');
   if (!returns) throw new Error(`The function ${name} has no Returns type.`);
   const result = kotlinType(returns, state, 'Row');
-  const nested = [...(args ? [args] : []), ...takeInlineClasses()];
+  const answers = takeInlineClasses().map(withColumnsThatMayBeNull);
+  const nested = [...(args ? [args] : []), ...answers];
   const resultType = result.nullable ? `${result.type}?` : result.type;
   const lines = [`/** The database function ${name}(). */`, `object ${pascalName(name)}Rpc {`];
   lines.push('    /** The name to call it by. */', `    const val NAME = "${name}"`, '');

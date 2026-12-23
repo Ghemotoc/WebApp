@@ -37,6 +37,7 @@ import {
   type DatabaseSettings,
   type LinkCard,
 } from './link-preview.ts';
+import { missingPageAnswer } from './missing-page.ts';
 import { linkPreviewPalette } from './link-preview-palette.ts';
 import { readForPage, standInPage } from './page-read.ts';
 import {
@@ -236,7 +237,10 @@ export async function fetchLandingPreview(
   slug: string,
   language: LandingLanguage = 'ro',
 ): Promise<LandingPreview | null> {
-  // Step 1: call the public read through Supabase's REST endpoint, as a visitor (the anon key).
+  // Step 1: ask for the drawn card at the same time, so the page waits for one trip (SPEED-2). It
+  // never rejects: without a card the colour square stays.
+  const drawnCard = landingLinkCardOrNull(settings, slug, language);
+  // Step 2: call the public read through Supabase's REST endpoint, as a visitor (the anon key).
   const response = await readForPage(settings, `${settings.supabaseUrl}/rest/v1/rpc/landing_page`, {
     method: 'POST',
     headers: {
@@ -247,12 +251,12 @@ export async function fetchLandingPreview(
     body: JSON.stringify({ page_slug: slug }),
   });
   if (!response.ok) throw new Error(`landing_page answered ${response.status}`);
-  // Step 2: no page, or a page without a title, has no preview.
+  // Step 3: no page, or a page without a title, has no preview.
   const row = (await response.json()) as LandingRow | null;
   if (row === null) return null;
   const preview = landingPreviewFrom(row, language);
-  // Step 3 (NEWLOOK-13b): the drawn card joins a live page's preview.
-  if (preview !== null) preview.card = await landingLinkCardOrNull(settings, slug, language);
+  // Step 4 (NEWLOOK-13b): the drawn card joins a live page's preview.
+  if (preview !== null) preview.card = await drawnCard;
   return preview;
 }
 
@@ -382,13 +386,9 @@ export async function handleLandingLink(
     );
     return standInPage(html, page.status, headers);
   }
-  // Step 3: no live page: no preview, and not indexable.
+  // Step 3: no live page: no preview, a 404 and not indexable (S1-E1-13).
   if (preview === null) {
-    headers.set('X-Robots-Tag', 'noindex');
-    return new Response(injectIntoHead(html, null, '<meta name="robots" content="noindex">'), {
-      status: page.status,
-      headers,
-    });
+    return missingPageAnswer(html, headers);
   }
   // Step 4: the site's name in place of "{{productName}}" (ABOUT-3: the About us page's search
   // title names the product), then the tags; the canonical address carries no query (no tracking

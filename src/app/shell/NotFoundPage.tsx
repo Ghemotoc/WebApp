@@ -6,8 +6,10 @@
  * As on board J29: the lilac band with "Lost the thread." and a lead at the left, and a white card
  * at the right with the heading, one line, a search field (Enter opens Search with the words), the
  * main "Go to Read" and the quiet "Go to Home" under it, both as wide as the card.
+ * It asks search engines to leave the address out (noindex) and shows the general footer text
+ * (S1-E1-13).
  * Who shows it: the router's catch-all route (src/app/router.tsx).
- * What it calls: JoinBand, JoinBandTitle, SearchInput and buttonClassName.
+ * What it calls: JoinBand, JoinBandTitle, SearchInput, buttonClassName and useFooterPageValues.
  */
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +20,8 @@ import { JoinBand } from '@/components/ui/JoinBand';
 import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
 import { SearchInput } from '@/components/ui/SearchInput';
 import { brand } from '@/config/brand';
+
+import { useFooterPageValues } from './useFooterPageValues';
 
 /**
  * The search field in the card: Enter opens Search with the words typed, or Search itself when
@@ -81,9 +85,12 @@ function NotFoundCard() {
  */
 export function NotFoundPage() {
   const { t } = useTranslation();
+  // The general footer text: the address may look like a real page's ("/ro/search").
+  useFooterPageValues({}, 'fallback');
   return (
     <>
       <title>{t('notFound.documentTitle')}</title>
+      <meta name="robots" content="noindex" />
       <JoinBand
         intro={
           <JoinBandTitle

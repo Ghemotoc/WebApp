@@ -27,8 +27,8 @@ class NavHostAppNavigator(private val navController: NavHostController) : AppNav
         val screenOnTop = navController.currentBackStackEntry ?: return
         if (!screenOnTop.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
 
-        // Step 1: find the open tab. Outside the tabs (Search) the screen joins the start tab,
-        // so the bottom bar comes back with it and Back returns to Search.
+        // Step 1: find the open tab. Outside the tabs the screen joins the start tab, so the
+        // bottom bar comes back with it.
         val screenRoute = screenOnTop.destination.route
         val tab = tabForScreen(screenRoute) ?: TopLevelDestination.start
 

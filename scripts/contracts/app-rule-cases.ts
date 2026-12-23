@@ -5,7 +5,7 @@
  * Who runs it: `npm run apps:rules` writes the file; `npm run apps:rules:check` (CI, job
  * "checks") fails when it no longer matches the cases.
  * What it reads: contracts/rule-cases/*.json, the inputs and answers for the age rules, dates of
- * birth, chapter blocks and cover titles. scripts/contracts/rule-cases.test.ts runs them against
+ * birth, chapter blocks, chapter pictures and cover titles. scripts/contracts/rule-cases.test.ts runs them against
  * src/lib/; RuleCasesTest.kt runs them against the Kotlin ports in tech.ghemotoc.core.rules.
  * What it writes: RuleCases.kt in shared/core's common tests, each case file as one JSON text.
  * The iPhone and Android test runs can't read files from the repository, so the cases travel

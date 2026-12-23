@@ -16,6 +16,7 @@ import { useParams } from 'react-router';
 import { NotFoundPage } from '@/app/shell/NotFoundPage';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { SearchTitle } from '@/components/ui/SearchTitle';
 import { SponsoredByLine } from '@/features/ads/components/SponsoredByLine';
 
@@ -44,13 +45,8 @@ export function LandingPageScreen() {
       </PageContainer>
     );
   }
-  if (page.data === undefined) {
-    return (
-      <PageContainer className="pt-12 pb-6">
-        <p className="m-0 text-ink-muted">{t('loading')}</p>
-      </PageContainer>
-    );
-  }
+  // Grey blocks at the page's height until the words arrive (SPEED-2).
+  if (page.data === undefined) return <PagePlaceholder />;
   if (page.data === null) return <NotFoundPage />;
   const { page: published, extras } = page.data;
   const hero = published.content.blocks.find((block) => block.kind === 'hero');

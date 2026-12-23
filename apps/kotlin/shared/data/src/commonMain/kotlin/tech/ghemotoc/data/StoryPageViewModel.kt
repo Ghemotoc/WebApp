@@ -11,14 +11,14 @@ package tech.ghemotoc.data
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.serialization.json.JsonElement
+import tech.ghemotoc.core.api.StoryPageAnswer
 
 /** Loads and holds one story page. */
 class StoryPageViewModel(private val stories: StoryRepository) : ViewModel() {
-    private val loader = ScreenStateLoader<JsonElement>(viewModelScope)
+    private val loader = ScreenStateLoader<StoryPageAnswer>(viewModelScope)
 
     /** What the story page shows. */
-    val state: StateFlow<ScreenState<JsonElement>> = loader.state
+    val state: StateFlow<ScreenState<StoryPageAnswer>> = loader.state
 
     /** Opens the story [storySlug]; call it again for Try again. */
     fun open(storySlug: String) {

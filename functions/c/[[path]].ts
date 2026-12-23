@@ -11,7 +11,7 @@
  */
 import { fetchLandingPreview, handleLandingLink } from '../../server/landing-preview';
 import { withSecurityHeaders } from '../../server/security-headers';
-import { pageReadLimit } from '../../server/page-read';
+import { cloudflareStartData } from '../../server/start-data';
 
 /** What Cloudflare passes to a Pages Function; only these parts are used. */
 interface PagesContext {
@@ -31,20 +31,13 @@ interface PagesContext {
  * @returns the app's page with the link preview for that landing page
  */
 export const onRequestGet = async (context: PagesContext): Promise<Response> => {
-  const answer = await handleLandingLink(context.request, {
+  // SPEED-2: the first screen's reads start now and go out with the page.
+  const { settings, intoPage } = cloudflareStartData(context);
+  const answer = handleLandingLink(context.request, {
     // The app's index.html, the page every address of the single-page app starts from.
     fetchIndexHtml: () => context.env.ASSETS.fetch(new Request(new URL('/', context.request.url))),
-    findPreview: (slug, language) =>
-      fetchLandingPreview(
-        {
-          supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
-          anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
-          giveUp: pageReadLimit(),
-        },
-        slug,
-        language,
-      ),
+    findPreview: (slug, language) => fetchLandingPreview(settings, slug, language),
   });
   // The security headers (QA-1c): Cloudflare's _headers file doesn't reach a function's answer.
-  return withSecurityHeaders(answer, context.env.VITE_SUPABASE_URL ?? '');
+  return withSecurityHeaders(await intoPage(answer), context.env.VITE_SUPABASE_URL ?? '');
 };

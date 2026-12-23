@@ -1,0 +1,18 @@
+{
+  "$comment": "Shared cases for pictureIdFromAddress() in src/lib/chapter-pictures.ts and its Kotlin port (APPS-PIC-1).",
+  "pictureId": [
+    {
+      "address": "picture:3f2a9c10-1111-4a2b-9c3d-00000000000a",
+      "expected": "3f2a9c10-1111-4a2b-9c3d-00000000000a"
+    },
+    { "address": "picture:3F2A9C10-1111-4A2B-9C3D-00000000000A", "expected": null },
+    { "address": "picture:3f2a9c10-1111-4a2b-9c3d-00000000000", "expected": null },
+    { "address": "picture:3f2a9c10-1111-4a2b-9c3d-00000000000a/x", "expected": null },
+    { "address": "picture:3f2a9c10-1111-4a2b-9c3d-00000000000a\n", "expected": null },
+    { "address": "picture:", "expected": null },
+    { "address": "embed:3f2a9c10-1111-4a2b-9c3d-00000000000a", "expected": null },
+    { "address": "https://example.com/a.png", "expected": null },
+    { "address": "", "expected": null },
+    { "address": null, "expected": null }
+  ]
+}

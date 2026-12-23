@@ -7,6 +7,7 @@ import { z } from 'zod';
 import {
   discriminatorOf,
   limitsOf,
+  mergedChoices,
   readApiAllowlist,
   schemaClassName,
   schemaLines,
@@ -104,6 +105,36 @@ describe('a zod schema in Kotlin', () => {
     expect(() => discriminatorOf([{ properties: {} }, { properties: {} }])).toThrow(
       /share a field/,
     );
+  });
+
+  it('reads a map, an open field and an empty default so an older app still opens the answer', () => {
+    const schema = z.object({
+      pictures: z.record(z.string(), z.object({ path: z.string() })).default({}),
+      editions: z.array(z.string()).default([]),
+      layout_fields: z.unknown().optional(),
+      number: z.int32(),
+    });
+    const kotlin = schemaLines(named('answerSchema', schema), new Map()).join('\n');
+    expect(kotlin).toContain('val pictures: Map<String, PicturesValue> = emptyMap(),');
+    expect(kotlin).toContain('val editions: List<String> = emptyList(),');
+    expect(kotlin).toContain('val layoutFields: JsonElement? = null,');
+    expect(kotlin).toContain('val number: Int,');
+    expect(kotlin).not.toContain('@property number');
+  });
+
+  it('joins shapes no field tells apart into one class where every field may be missing', () => {
+    const row = z.union([z.object({ heading: z.string() }), z.object({ item: z.string() })]);
+    const schema = z.object({ rows: z.array(row) });
+    const kotlin = schemaLines(named('listSchema', schema), new Map()).join('\n');
+    expect(kotlin).toContain('val rows: List<RowsItem>,');
+    expect(kotlin).toContain('val heading: String? = null,');
+    expect(kotlin).toContain('val item: String? = null,');
+  });
+
+  it('stops when two joined shapes give one field different types', () => {
+    const text = { properties: { size: { type: 'string' } } };
+    const count = { properties: { size: { type: 'integer' } } };
+    expect(() => mergedChoices([text, count])).toThrow(/different types/);
   });
 
   it('never lets a pattern close the doc comment early', () => {

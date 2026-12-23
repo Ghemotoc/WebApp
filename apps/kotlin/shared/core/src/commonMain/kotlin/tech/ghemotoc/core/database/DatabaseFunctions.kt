@@ -57,6 +57,15 @@ object AddStoryLanguageRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function age_band(). */
+object AgeBandRpc {
+    /** The name to call it by. */
+    const val NAME = "age_band"
+
+    /** Reads what it returns: AgeBand. */
+    val result: KSerializer<AgeBand> = AgeBand.serializer()
+}
+
 /** The database function answer_report_detail_request(). */
 object AnswerReportDetailRequestRpc {
     /** The name to call it by. */
@@ -557,6 +566,22 @@ object HubPromptPicksRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function landing_passage(). */
+object LandingPassageRpc {
+    /** The name to call it by. */
+    const val NAME = "landing_passage"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("skip_slug") val skipSlug: String? = null,
+        @SerialName("wanted_language") val wantedLanguage: String? = null,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function like_chapter(). */
 object LikeChapterRpc {
     /** The name to call it by. */
@@ -598,11 +623,11 @@ object ListMySessionsRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("is_current") val isCurrent: Boolean,
-        @SerialName("last_active_at") val lastActiveAt: String,
-        @SerialName("session_id") val sessionId: String,
-        @SerialName("started_at") val startedAt: String,
-        @SerialName("user_agent") val userAgent: String,
+        @SerialName("is_current") val isCurrent: Boolean? = null,
+        @SerialName("last_active_at") val lastActiveAt: String? = null,
+        @SerialName("session_id") val sessionId: String? = null,
+        @SerialName("started_at") val startedAt: String? = null,
+        @SerialName("user_agent") val userAgent: String? = null,
     )
 
     /** Reads what it returns: List<Row>. */
@@ -684,6 +709,15 @@ object MyAccountDeletionRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function my_app_access(). */
+object MyAppAccessRpc {
+    /** The name to call it by. */
+    const val NAME = "my_app_access"
+
+    /** Reads what it returns: String. */
+    val result: KSerializer<String> = String.serializer()
+}
+
 /** The database function my_blocked_accounts(). */
 object MyBlockedAccountsRpc {
     /** The name to call it by. */
@@ -692,9 +726,9 @@ object MyBlockedAccountsRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("blocked_at") val blockedAt: String,
-        @SerialName("display_name") val displayName: String,
-        @SerialName("handle") val handle: String,
+        @SerialName("blocked_at") val blockedAt: String? = null,
+        @SerialName("display_name") val displayName: String? = null,
+        @SerialName("handle") val handle: String? = null,
     )
 
     /** Reads what it returns: List<Row>. */
@@ -727,9 +761,9 @@ object MyFollowersRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("display_name") val displayName: String,
-        @SerialName("followed_at") val followedAt: String,
-        @SerialName("handle") val handle: String,
+        @SerialName("display_name") val displayName: String? = null,
+        @SerialName("followed_at") val followedAt: String? = null,
+        @SerialName("handle") val handle: String? = null,
     )
 
     /** Reads what it returns: List<Row>. */
@@ -762,9 +796,9 @@ object MyLegalDocumentsToAcceptRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("change_summary") val changeSummary: String,
-        @SerialName("document_slug") val documentSlug: String,
-        @SerialName("version_label") val versionLabel: String,
+        @SerialName("change_summary") val changeSummary: String? = null,
+        @SerialName("document_slug") val documentSlug: String? = null,
+        @SerialName("version_label") val versionLabel: String? = null,
     )
 
     /** Reads what it returns: List<Row>. */
@@ -793,6 +827,15 @@ object MyLoginMethodsRpc {
 object MyMemberHintsRpc {
     /** The name to call it by. */
     const val NAME = "my_member_hints"
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function my_message_settings(). */
+object MyMessageSettingsRpc {
+    /** The name to call it by. */
+    const val NAME = "my_message_settings"
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
@@ -868,6 +911,15 @@ object MyReadingHabitRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function my_reading_languages(). */
+object MyReadingLanguagesRpc {
+    /** The name to call it by. */
+    const val NAME = "my_reading_languages"
+
+    /** Reads what it returns: List<String>. */
+    val result: KSerializer<List<String>> = ListSerializer(String.serializer())
+}
+
 /** The database function my_reading_lists(). */
 object MyReadingListsRpc {
     /** The name to call it by. */
@@ -885,11 +937,11 @@ object MyReportDetailRequestsRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("asked_at") val askedAt: String,
-        @SerialName("question") val question: String,
-        @SerialName("reason") val reason: ReportReason,
-        @SerialName("report_reference") val reportReference: String,
-        @SerialName("request_id") val requestId: String,
+        @SerialName("asked_at") val askedAt: String? = null,
+        @SerialName("question") val question: String? = null,
+        @SerialName("reason") val reason: ReportReason? = null,
+        @SerialName("report_reference") val reportReference: String? = null,
+        @SerialName("request_id") val requestId: String? = null,
     )
 
     /** Reads what it returns: List<Row>. */
@@ -904,9 +956,9 @@ object MySanctionsRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("ends_at") val endsAt: String,
-        @SerialName("kind") val kind: SanctionKind,
-        @SerialName("starts_at") val startsAt: String,
+        @SerialName("ends_at") val endsAt: String? = null,
+        @SerialName("kind") val kind: SanctionKind? = null,
+        @SerialName("starts_at") val startsAt: String? = null,
     )
 
     /** Reads what it returns: List<Row>. */
@@ -954,12 +1006,12 @@ object MyWriterSpotlightsRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("answer") val answer: String,
-        @SerialName("ends_on") val endsOn: String,
-        @SerialName("reason_en") val reasonEn: String,
-        @SerialName("reason_ro") val reasonRo: String,
-        @SerialName("spotlight_id") val spotlightId: String,
-        @SerialName("starts_on") val startsOn: String,
+        @SerialName("answer") val answer: String? = null,
+        @SerialName("ends_on") val endsOn: String? = null,
+        @SerialName("reason_en") val reasonEn: String? = null,
+        @SerialName("reason_ro") val reasonRo: String? = null,
+        @SerialName("spotlight_id") val spotlightId: String? = null,
+        @SerialName("starts_on") val startsOn: String? = null,
     )
 
     /** Reads what it returns: List<Row>. */
@@ -1013,8 +1065,8 @@ object OnboardingTopicsRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("name") val name: String,
-        @SerialName("tag_id") val tagId: String,
+        @SerialName("name") val name: String? = null,
+        @SerialName("tag_id") val tagId: String? = null,
     )
 
     /** Reads what it returns: List<Row>. */
@@ -1150,6 +1202,21 @@ object ProfileActivityRpc {
     data class Args(
         @SerialName("wanted_handle") val wantedHandle: String,
         @SerialName("wanted_language") val wantedLanguage: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function profile_avatar_look(). */
+object ProfileAvatarLookRpc {
+    /** The name to call it by. */
+    const val NAME = "profile_avatar_look"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("profile_handle") val profileHandle: String,
     )
 
     /** Reads what it returns: JsonElement. */
@@ -1317,8 +1384,8 @@ object ReportItemRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("received_at") val receivedAt: String,
-        @SerialName("report_reference") val reportReference: String,
+        @SerialName("received_at") val receivedAt: String? = null,
+        @SerialName("report_reference") val reportReference: String? = null,
     )
 
     /** Reads what it returns: List<Row>. */
@@ -1357,9 +1424,9 @@ object RetentionPeriodsRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("amount") val amount: Double,
-        @SerialName("kind") val kind: String,
-        @SerialName("unit") val unit: String,
+        @SerialName("amount") val amount: Double? = null,
+        @SerialName("kind") val kind: String? = null,
+        @SerialName("unit") val unit: String? = null,
     )
 
     /** Reads what it returns: List<Row>. */
@@ -1379,6 +1446,33 @@ object RisingWritersRpc {
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function safety_contacts_for(). */
+object SafetyContactsForRpc {
+    /** The name to call it by. */
+    const val NAME = "safety_contacts_for"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("wanted_country") val wantedCountry: String? = null,
+    )
+
+    /** Part of what it returns. */
+    @Serializable
+    data class Row(
+        @SerialName("country_code") val countryCode: String? = null,
+        @SerialName("kind") val kind: SafetyContactKind? = null,
+        @SerialName("label") val label: String? = null,
+        @SerialName("link") val link: String? = null,
+        @SerialName("opening_hours") val openingHours: String? = null,
+        @SerialName("opening_hours_ro") val openingHoursRo: String? = null,
+        @SerialName("phone_number") val phoneNumber: String? = null,
+    )
+
+    /** Reads what it returns: List<Row>. */
+    val result: KSerializer<List<Row>> = ListSerializer(Row.serializer())
 }
 
 /** The database function save_my_preferences(). */
@@ -1688,6 +1782,21 @@ object SetMarketingEmailOptInRpc {
     @Serializable
     data class Args(
         @SerialName("wanted") val wanted: Boolean,
+    )
+
+    /** Reads what it returns: Unit. */
+    val result: KSerializer<Unit> = Unit.serializer()
+}
+
+/** The database function set_message_audience(). */
+object SetMessageAudienceRpc {
+    /** The name to call it by. */
+    const val NAME = "set_message_audience"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("audience") val audience: MessageAudience,
     )
 
     /** Reads what it returns: Unit. */
@@ -2073,6 +2182,21 @@ object StopReadingHabitRpc {
     val result: KSerializer<Unit> = Unit.serializer()
 }
 
+/** The database function story_cover_picture(). */
+object StoryCoverPictureRpc {
+    /** The name to call it by. */
+    const val NAME = "story_cover_picture"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function story_follow_state(). */
 object StoryFollowStateRpc {
     /** The name to call it by. */
@@ -2111,8 +2235,8 @@ object StoryLanguageChoicesRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("code") val code: String,
-        @SerialName("is_open") val isOpen: Boolean,
+        @SerialName("code") val code: String? = null,
+        @SerialName("is_open") val isOpen: Boolean? = null,
     )
 
     /** Reads what it returns: List<Row>. */
@@ -2171,6 +2295,24 @@ object StoryLikeStateRpc {
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function story_list_moods(). */
+object StoryListMoodsRpc {
+    /** The name to call it by. */
+    const val NAME = "story_list_moods"
+
+    /** Part of what it returns. */
+    @Serializable
+    data class Row(
+        @SerialName("name_en") val nameEn: String? = null,
+        @SerialName("name_ro") val nameRo: String? = null,
+        @SerialName("slug") val slug: String? = null,
+        @SerialName("story_count") val storyCount: Double? = null,
+    )
+
+    /** Reads what it returns: List<Row>. */
+    val result: KSerializer<List<Row>> = ListSerializer(Row.serializer())
 }
 
 /** The database function story_missing_parts(). */
@@ -2247,11 +2389,11 @@ object StoryTagRanksRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("is_badge") val isBadge: Boolean,
-        @SerialName("is_picked") val isPicked: Boolean,
-        @SerialName("stories_in_tag") val storiesInTag: Double,
-        @SerialName("tag_name") val tagName: String,
-        @SerialName("tag_rank") val tagRank: Double,
+        @SerialName("is_badge") val isBadge: Boolean? = null,
+        @SerialName("is_picked") val isPicked: Boolean? = null,
+        @SerialName("stories_in_tag") val storiesInTag: Double? = null,
+        @SerialName("tag_name") val tagName: String? = null,
+        @SerialName("tag_rank") val tagRank: Double? = null,
     )
 
     /** Reads what it returns: List<Row>. */
@@ -2334,6 +2476,15 @@ object UnderstandSearchRpc {
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function unread_message_count(). */
+object UnreadMessageCountRpc {
+    /** The name to call it by. */
+    const val NAME = "unread_message_count"
+
+    /** Reads what it returns: Double. */
+    val result: KSerializer<Double> = Double.serializer()
 }
 
 /** The database function unsubscribe_from_emails(). */
@@ -2423,14 +2574,14 @@ object WritersHubCallsRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("call_id") val callId: String,
-        @SerialName("closes_on") val closesOn: String,
-        @SerialName("details_en") val detailsEn: String,
-        @SerialName("details_ro") val detailsRo: String,
-        @SerialName("is_paid") val isPaid: Boolean,
-        @SerialName("link_url") val linkUrl: String,
-        @SerialName("title_en") val titleEn: String,
-        @SerialName("title_ro") val titleRo: String,
+        @SerialName("call_id") val callId: String? = null,
+        @SerialName("closes_on") val closesOn: String? = null,
+        @SerialName("details_en") val detailsEn: String? = null,
+        @SerialName("details_ro") val detailsRo: String? = null,
+        @SerialName("is_paid") val isPaid: Boolean? = null,
+        @SerialName("link_url") val linkUrl: String? = null,
+        @SerialName("title_en") val titleEn: String? = null,
+        @SerialName("title_ro") val titleRo: String? = null,
     )
 
     /** Reads what it returns: List<Row>. */
@@ -2445,14 +2596,14 @@ object WritersHubLearningPathRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("day_number") val dayNumber: Double,
-        @SerialName("is_done") val isDone: Boolean,
-        @SerialName("lesson_en") val lessonEn: String,
-        @SerialName("lesson_ro") val lessonRo: String,
-        @SerialName("task_en") val taskEn: String,
-        @SerialName("task_ro") val taskRo: String,
-        @SerialName("title_en") val titleEn: String,
-        @SerialName("title_ro") val titleRo: String,
+        @SerialName("day_number") val dayNumber: Double? = null,
+        @SerialName("is_done") val isDone: Boolean? = null,
+        @SerialName("lesson_en") val lessonEn: String? = null,
+        @SerialName("lesson_ro") val lessonRo: String? = null,
+        @SerialName("task_en") val taskEn: String? = null,
+        @SerialName("task_ro") val taskRo: String? = null,
+        @SerialName("title_en") val titleEn: String? = null,
+        @SerialName("title_ro") val titleRo: String? = null,
     )
 
     /** Reads what it returns: List<Row>. */
@@ -2467,13 +2618,13 @@ object WritersHubPromptsRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("ends_on") val endsOn: String,
-        @SerialName("is_current") val isCurrent: Boolean,
-        @SerialName("prompt_en") val promptEn: String,
-        @SerialName("prompt_id") val promptId: String,
-        @SerialName("prompt_ro") val promptRo: String,
-        @SerialName("starts_on") val startsOn: String,
-        @SerialName("writer_count") val writerCount: Double,
+        @SerialName("ends_on") val endsOn: String? = null,
+        @SerialName("is_current") val isCurrent: Boolean? = null,
+        @SerialName("prompt_en") val promptEn: String? = null,
+        @SerialName("prompt_id") val promptId: String? = null,
+        @SerialName("prompt_ro") val promptRo: String? = null,
+        @SerialName("starts_on") val startsOn: String? = null,
+        @SerialName("writer_count") val writerCount: Double? = null,
     )
 
     /** Reads what it returns: List<Row>. */
@@ -2488,16 +2639,16 @@ object WritersHubSessionsRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("is_reminded") val isReminded: Boolean,
-        @SerialName("language_code") val languageCode: String,
-        @SerialName("link_url") val linkUrl: String,
-        @SerialName("place_en") val placeEn: String,
-        @SerialName("place_ro") val placeRo: String,
-        @SerialName("rating") val rating: StoryRating,
-        @SerialName("session_id") val sessionId: String,
-        @SerialName("starts_at") val startsAt: String,
-        @SerialName("title_en") val titleEn: String,
-        @SerialName("title_ro") val titleRo: String,
+        @SerialName("is_reminded") val isReminded: Boolean? = null,
+        @SerialName("language_code") val languageCode: String? = null,
+        @SerialName("link_url") val linkUrl: String? = null,
+        @SerialName("place_en") val placeEn: String? = null,
+        @SerialName("place_ro") val placeRo: String? = null,
+        @SerialName("rating") val rating: StoryRating? = null,
+        @SerialName("session_id") val sessionId: String? = null,
+        @SerialName("starts_at") val startsAt: String? = null,
+        @SerialName("title_en") val titleEn: String? = null,
+        @SerialName("title_ro") val titleRo: String? = null,
     )
 
     /** Reads what it returns: List<Row>. */
@@ -2512,14 +2663,14 @@ object WritersHubSpotlightRpc {
     /** Part of what it returns. */
     @Serializable
     data class Row(
-        @SerialName("category_slug") val categorySlug: String,
-        @SerialName("display_name") val displayName: String,
-        @SerialName("handle") val handle: String,
-        @SerialName("interview_url") val interviewUrl: String,
-        @SerialName("is_me") val isMe: Boolean,
-        @SerialName("reason_en") val reasonEn: String,
-        @SerialName("reason_ro") val reasonRo: String,
-        @SerialName("story_count") val storyCount: Double,
+        @SerialName("category_slug") val categorySlug: String? = null,
+        @SerialName("display_name") val displayName: String? = null,
+        @SerialName("handle") val handle: String? = null,
+        @SerialName("interview_url") val interviewUrl: String? = null,
+        @SerialName("is_me") val isMe: Boolean? = null,
+        @SerialName("reason_en") val reasonEn: String? = null,
+        @SerialName("reason_ro") val reasonRo: String? = null,
+        @SerialName("story_count") val storyCount: Double? = null,
     )
 
     /** Reads what it returns: List<Row>. */

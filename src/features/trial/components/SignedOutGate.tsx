@@ -15,6 +15,7 @@
 import type { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 
@@ -34,8 +35,8 @@ export function SignedOutGate({ children }: { children: ReactNode }) {
   if (userId !== null || isOpenSignedOut(pathname)) return <>{children}</>;
   // Step 2: an unreadable flag counts as off, so the site never locks itself by mistake.
   if (flags.hasFailed) return <>{children}</>;
-  // Step 3: until the session and the flags are known, show nothing rather than the page.
-  if (!isKnown || !flags.isLoaded) return null;
+  // Step 3: until the session and the flags are known, show grey blocks rather than the page.
+  if (!isKnown || !flags.isLoaded) return <PagePlaceholder />;
   // Step 4: a signed-out visitor goes to the home page while the site is for members only.
   if (flags.isOn('members_only', false)) return <Navigate to="/" replace />;
   return <>{children}</>;

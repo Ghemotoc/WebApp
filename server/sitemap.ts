@@ -27,7 +27,9 @@
  * limit of 1,000 rows per answer never cuts the list short.
  * Never logged: the request or the visitor (CLAUDE.md rule 12).
  */
+import { forwardOfMovedHelpPage } from '../src/features/guides/lib/movedHelpPages.ts';
 import { isAppPagePath, prefixedAppPageLanguages } from '../src/lib/appPageLanguages.ts';
+import { olderAddressForward } from '../src/lib/websitePlace.ts';
 import { escapeHtml, type DatabaseSettings } from './link-preview.ts';
 import { readForCrawlerFile } from './page-read.ts';
 
@@ -152,13 +154,13 @@ export const aiTrainingCrawlerNames = [
 export const aiCrawlerClosedPaths = ['/s/*/'] as const;
 
 /**
- * The most robots.txt may weigh, in bytes. Google reads the first 500 KiB and ignores the rest;
- * this leaves room under it. Each classic adds one line to the AI search group and one to the
- * training group (about 36 bytes each, about 108 KB for 3,100 classics in December 2026); past
- * this size the training group's classic lines are left out first, so the AI search group, the
- * private rules and the sitemap line are never cut off.
+ * The most robots.txt may weigh, in bytes. Google reads the first 500 KiB (512,000 bytes) and
+ * ignores the rest; this leaves a little room under it, enough for about 26,000 classics at 19
+ * bytes each. Past this size the classics' lines are left out, never the closing rules: see
+ * robotsTxt() (S1-E11-56, 23 Dec 2026: with 16,600 classics the live file was 619 KB, and every
+ * closing rule came after the part that Google reads).
  */
-export const ROBOTS_LONGEST_BYTES = 450_000;
+export const ROBOTS_LONGEST_BYTES = 500_000;
 
 /** One file in the sitemap index, as sitemap_files() answers it. */
 export interface SitemapFile {
@@ -235,6 +237,28 @@ export function withAppPageLanguageCopies(entries: readonly SitemapEntry[]): Sit
 }
 
 /**
+ * Turns every listed address into its final one (S1-E11-62). The database still writes the
+ * website's pages with a country in front ("/ro/en/guides"), an older form that forwards since
+ * LANG-1. A search engine should get the address the page lives at ("/guides").
+ *
+ * @param entries - the addresses the database listed
+ * @returns the final addresses in the same order, each once, with the latest day it changed
+ */
+export function withFinalAddresses(entries: readonly SitemapEntry[]): SitemapEntry[] {
+  const byPath = new Map<string, SitemapEntry>();
+  for (const entry of entries) {
+    // Step 1: the address without its country, then the guide a moved help page became.
+    const current = olderAddressForward(entry.path) ?? entry.path;
+    const path = forwardOfMovedHelpPage(current) ?? current;
+    // Step 2: two old addresses can lead to one page; it is listed once, with the later day.
+    const listed = byPath.get(path);
+    const isNewer = (entry.changed_on ?? '') > (listed?.changed_on ?? '');
+    if (listed === undefined || isNewer) byPath.set(path, { ...entry, path });
+  }
+  return [...byPath.values()];
+}
+
+/**
  * Writes the sitemap file (the sitemaps.org format search engines read).
  *
  * @param entries - the addresses
@@ -242,7 +266,7 @@ export function withAppPageLanguageCopies(entries: readonly SitemapEntry[]): Sit
  * @returns the XML text
  */
 export function sitemapXml(entries: readonly SitemapEntry[], origin: string): string {
-  const urls = withAppPageLanguageCopies(entries).map((entry) => {
+  const urls = withAppPageLanguageCopies(withFinalAddresses(entries)).map((entry) => {
     // Every address is escaped: a path is checked by the database, but an "&" must still be
     // written "&amp;" in XML.
     const lastModified =
@@ -314,10 +338,100 @@ export const tdmReservationLines = [
   '# Text and data mining: all rights reserved under Article 4(3) of Directive (EU) 2019/790.',
   "# Members' chapters on this site may not be mined or used to train AI. See /.well-known/tdmrep.json.",
   "# A story's front page (title, blurb, tags) and adult profiles may be read by AI tools.",
-  '# Public-domain classics (the chapters opened below) are free for any crawler.',
+  '# Public-domain classics are free for every crawler that a line below opens them to.',
   '# A summary of the site for AI tools: /llms.txt',
   '',
 ];
+
+/** How many bytes a text weighs when it is sent. */
+function bytesOf(text: string): number {
+  return new TextEncoder().encode(text).length;
+}
+
+/**
+ * The line that opens one classic's chapters to an AI crawler, as short as it can be.
+ *
+ * A story's address ends in six random characters (story_slug_for() in the database), which no two
+ * stories share in practice, so they are enough to name it: "Allow: /s/*lbd7k2" and a slash instead
+ * of the whole title, about 19 bytes instead of 36 (S1-E11-56). The slash at the end ties the
+ * characters to the end of the story's own part of the address.
+ *
+ * @param slug - the classic's address, for example "goblin-market-lbd7k2"
+ * @returns the line; with the whole address for the few old classics without the six characters
+ */
+function classicLine(slug: string): string {
+  const code = /-([a-z0-9]{6})$/.exec(slug)?.[1];
+  return code === undefined ? `Allow: /s/${slug}/` : `Allow: /s/*${code}/`;
+}
+
+/**
+ * The first classics whose lines fit in the room that is left.
+ *
+ * @param lines - one "Allow: /s/<classic>/" line per classic
+ * @param room - the bytes left in the file
+ * @returns as many lines as fit, from the start
+ */
+function linesThatFit(lines: string[], room: number): string[] {
+  let used = 0;
+  const firstTooMany = lines.findIndex((line) => {
+    // Each line also takes one byte for its line end.
+    used += bytesOf(line) + 1;
+    return used > room;
+  });
+  return firstTooMany === -1 ? lines : lines.slice(0, firstTooMany);
+}
+
+/**
+ * The rules for every crawler that no other group names (Google, Bing and the rest): everything but
+ * the private screens, and where the sitemap is.
+ *
+ * @param origin - the site's origin
+ * @param privateRules - the "Disallow" lines every crawler shares
+ * @returns the group's lines
+ */
+function everyoneGroup(origin: string, privateRules: string[]): string[] {
+  return [
+    'User-agent: *',
+    // The open exceptions first; the longest rule wins, so their order is for the reader.
+    ...publicPathsInsidePrivate.map((path) => `Allow: ${path}`),
+    ...privateRules,
+    '',
+    `Sitemap: ${origin}/sitemap.xml`,
+  ];
+}
+
+/**
+ * The rules for crawlers that only collect training data: the classics' chapters and the front
+ * pages of stories, nothing else (GEO-1b; Robert, 15 Dec 2026, 06:50 UTC: a story's chapters never
+ * go to AI, its front page may). "Allow: /s/" opens /s/<story>; the longer rule in
+ * aiCrawlerClosedPaths keeps its chapters closed; each classic's own, longer allow wins over both.
+ *
+ * @param classicChapters - the classics' "Allow" lines, or none
+ * @returns the group's lines
+ */
+function trainingGroup(classicChapters: string[]): string[] {
+  const names = aiTrainingCrawlerNames.map((name) => `User-agent: ${name}`);
+  const closedChapters = aiCrawlerClosedPaths.map((path) => `Disallow: ${path}`);
+  return [...names, ...classicChapters, ...closedChapters, 'Allow: /s/', 'Disallow: /'];
+}
+
+/**
+ * The rules for AI search crawlers: everything but the private screens, writers' chapters and
+ * reading lists, with each classic's chapters opened again (classicLine() writes a longer
+ * rule than the one in aiCrawlerClosedPaths, so it wins).
+ *
+ * @param classicChapters - the classics' "Allow" lines, or none
+ * @param privateRules - the "Disallow" lines every crawler shares
+ * @returns the group's lines
+ */
+function aiSearchGroup(classicChapters: string[], privateRules: string[]): string[] {
+  return [
+    ...aiCrawlerNames.map((name) => `User-agent: ${name}`),
+    ...classicChapters,
+    ...aiCrawlerClosedPaths.map((path) => `Disallow: ${path}`),
+    ...privateRules,
+  ];
+}
 
 /**
  * Writes the robots file.
@@ -327,51 +441,38 @@ export const tdmReservationLines = [
  * @param classicSlugs - the classics whose chapters every crawler may read
  *   (sitemap_classic_slugs()); none when the database can't be reached, so a classic's chapters
  *   then stay closed to AI crawlers until the next read
- * @returns the text of robots.txt
+ * @returns the text of robots.txt, never longer than ROBOTS_LONGEST_BYTES
  */
 export function robotsTxt(origin: string, hostname: string, classicSlugs: string[] = []): string {
   // Step 1: a preview copy keeps every crawler out, and points nowhere.
   if (isPreviewHost(hostname)) return 'User-agent: *\nDisallow: /\n';
-  // Step 2: the rules every crawler shares: the open exceptions first (the longest rule wins, so
-  // their order is for the reader), then the private screens and a space's member-only tools.
-  const allowed = publicPathsInsidePrivate.map((path) => `Allow: ${path}`);
-  const disallowed = [...privatePathPrefixes, ...memberOnlySpacePaths].map(
+  // Step 2: the rules every crawler shares: the private screens and a space's member-only tools.
+  const privateRules = [...privatePathPrefixes, ...memberOnlySpacePaths].map(
     (prefix) => `Disallow: ${prefix}`,
   );
-  // Step 3: AI search crawlers: everything but the private screens, writers' chapters and reading
-  // lists, with each classic's chapters opened again ("Allow: /s/<classic>/" is a
-  // longer rule than "Disallow: /s/*/", so it wins).
-  const classicChapters = classicSlugs.map((slug) => `Allow: /s/${slug}/`);
-  const aiGroup = [
-    ...aiCrawlerNames.map((name) => `User-agent: ${name}`),
-    ...classicChapters,
-    ...aiCrawlerClosedPaths.map((path) => `Disallow: ${path}`),
-    ...disallowed,
-  ];
-  // Step 4: every other crawler (Google, Bing and the rest): everything but the private screens,
-  // and where the sitemap is.
-  const everyoneGroup = [
-    'User-agent: *',
-    ...allowed,
-    ...disallowed,
-    '',
-    `Sitemap: ${origin}/sitemap.xml`,
-    '',
-  ];
-  // Step 5: crawlers that only collect training data: the classics' chapters and the front pages
-  // of stories, nothing else (GEO-1b; Robert, 15 Dec 2026, 06:50 UTC: a story's chapters never go
-  // to AI, its front page may). "Allow: /s/" opens /s/<story>; the longer "Disallow: /s/*/" keeps
-  // its chapters closed; each classic's own, longer allow wins over both. The classics' lines are
-  // dropped if the file would grow past what crawlers read.
-  const trainingNames = aiTrainingCrawlerNames.map((name) => `User-agent: ${name}`);
-  const storyFrontPages = ['Disallow: /s/*/', 'Allow: /s/', 'Disallow: /'];
-  const withClassics = [...trainingNames, ...classicChapters, ...storyFrontPages];
-  const parts = (trainingGroup: string[]) =>
-    [...tdmReservationLines, ...aiGroup, '', ...trainingGroup, '', ...everyoneGroup].join('\n');
-  const full = parts(withClassics);
-  if (new TextEncoder().encode(full).length <= ROBOTS_LONGEST_BYTES) return full;
-  console.warn('Robots: too many classics for the file; training crawlers got no classic lines.');
-  return parts([...trainingNames, ...storyFrontPages]);
+  // Step 3: the file for a given list of classics. The rules that close pages and the sitemap come
+  // before the long list of AI search crawlers, so a crawler that stops early has read them.
+  const fileWith = (forTraining: string[], forSearch: string[]) =>
+    [
+      ...tdmReservationLines,
+      ...everyoneGroup(origin, privateRules),
+      '',
+      ...trainingGroup(forTraining),
+      '',
+      ...aiSearchGroup(forSearch, privateRules),
+      '',
+    ].join('\n');
+  // Step 4: every classic opened for both kinds of AI crawler, when the file stays small enough.
+  const classicChapters = classicSlugs.map(classicLine);
+  const full = fileWith(classicChapters, classicChapters);
+  if (bytesOf(full) <= ROBOTS_LONGEST_BYTES) return full;
+  // Step 5: too long, so the training crawlers lose the classics first.
+  // Step 6: the AI search crawlers keep every classic that fits, which is all of them up to about
+  // 26,000. A closed writer's chapter matters more than an open classic (S1-E11-56).
+  const roomLeft = ROBOTS_LONGEST_BYTES - bytesOf(fileWith([], []));
+  const opened = linesThatFit(classicChapters, roomLeft);
+  console.warn(`Robots: too many classics for the file; AI search got ${opened.length} of them.`);
+  return fileWith([], opened);
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */

@@ -45,6 +45,16 @@ const drawings = {
       <path d="M22 2 15 22l-4-9-9-4z" />
     </>
   ),
+  // Share: one point linked to two others (APPS-HUB-2, board B01 of the app canvas).
+  share: (
+    <>
+      <circle cx="18" cy="5" r="2.5" />
+      <circle cx="6" cy="12" r="2.5" />
+      <circle cx="18" cy="19" r="2.5" />
+      <path d="m8.2 10.8 7.6-4.4" />
+      <path d="m8.2 13.2 7.6 4.4" />
+    </>
+  ),
   // Settings: a cog (bundle G8c).
   settings: (
     <>

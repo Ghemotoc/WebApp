@@ -9,10 +9,12 @@
  * and shows a story only while it has a published chapter (S1-E3-03).
  * Since TRANSLATE-1b it also carries the languages the story can be read in (`editions`, empty
  * for a story in one language) and what "About this edition" says (`edition`); the parsers are
- * in api/editions.ts.
+ * in api/editions.ts. The answer's own shape is storyPageAnswerSchema in src/schemas/readingAnswers.ts
+ * (APPS-3b), imported as a type only; the apps' Kotlin classes come from the same schema.
  */
 import type { CoverColourKey, CoverDesignKey } from '@/components/covers/coverDesigns';
 import type { AppSupabaseClient } from '@/lib/supabase';
+import type { ClassicAuthorAnswer, StoryPageAnswer } from '@/schemas/readingAnswers';
 import type { AiDisclosure, StoryRating } from '@/schemas/story';
 
 import {
@@ -23,7 +25,7 @@ import {
 } from './editions';
 import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
 
-import { nextChapterFrom, type NextChapter, type NextChapterRow } from './chapter';
+import { nextChapterFrom, type NextChapter } from './chapter';
 
 import { matureGateOf, type MatureGateAsk } from './matureGate';
 import { layoutSummaryFrom, type LayoutSummary } from '../lib/layoutSummary';
@@ -143,83 +145,6 @@ export interface StoryPageData {
   historicalDocument?: unknown;
 }
 
-/** The shape get_story_page() answers, as JSON. */
-interface StoryPageRow {
-  id: string;
-  slug: string;
-  title: string;
-  blurb: string;
-  language_code: string;
-  category_slug: string;
-  tags: string[];
-  completion_status: 'ongoing' | 'completed';
-  /** CALM-6: missing from answers saved before it. */
-  last_chapter_number?: number | null;
-  next_chapter?: NextChapterRow | null;
-  comments_enabled: boolean;
-  /** CALM-8: missing from a database without the pause, so it may be absent. */
-  comments_paused_until?: string | null;
-  cover: {
-    kind: 'automatic' | 'drawn' | 'upload';
-    design: string | null;
-    background: string | null;
-    accent: string | null;
-    /** CALM-4 (get_story_page()); missing from functions that build their own cards. */
-    style?: string | null;
-    title_font?: string | null;
-  };
-  writer: {
-    display_name: string;
-    handle: string;
-    bio: string;
-    classic_author: ClassicAuthorRow | null;
-  };
-  first_published_at: string | null;
-  last_chapter_published_at: string | null;
-  is_owner: boolean;
-  is_public: boolean;
-  app_only?: boolean;
-  /** COUNTRY-3: missing from answers saved before it. */
-  unavailable_here?: boolean;
-  chapters: {
-    code: string;
-    number: number;
-    /** CHAPTER-KINDS: missing from answers saved before it. */
-    kind?: string;
-    kind_number?: number | null;
-    title: string;
-    status: 'draft' | 'scheduled' | 'published';
-    published_at: string | null;
-    edited_at: string | null;
-    word_count: number | null;
-    /** Only in a later language edition's list (edition_page_chapters()). */
-    is_translated?: boolean;
-    /** COOK-4c: missing from answers saved before it and from a language edition's list. */
-    layout?: string;
-    layout_summary?: unknown;
-  }[];
-  /** TRANSLATE-1a: missing from answers saved before it. */
-  editions?: unknown;
-  edition?: unknown;
-  /** Missing only from an answer older than S1-E5-03. */
-  stats?: { reads?: number; likes: number; comments: number };
-  labels: {
-    rating: StoryRating;
-    is_fan_fiction: boolean;
-    is_parody: boolean;
-    deals_with_abuse_or_coercion: boolean;
-    content_note: string;
-    ai_disclosure: AiDisclosure;
-    ai_undisclosed_labelled: boolean;
-    /** MATURE-1: missing from answers saved before it. */
-    mature_content?: boolean;
-  };
-  /** MATURE-1: missing from answers saved before it. */
-  mature_gate?: string | null;
-  /** HISTDOC-1: missing from answers saved before it. */
-  historical_document?: unknown;
-}
-
 /** A classic's real author and, since S1-E11-16, the edition its text comes from. */
 export interface ClassicAuthor {
   name: string;
@@ -246,26 +171,13 @@ export interface ClassicAuthor {
   classicsCount?: number | null;
 }
 
-/** The database's classic_author (story_classic_author()). */
-interface ClassicAuthorRow {
-  name: string;
-  died_year: number | null;
-  source_title?: string | null;
-  source_url?: string | null;
-  translator_name?: string | null;
-  first_published_year?: number | null;
-  anthem_kind?: string | null;
-  anthem_flag?: string | null;
-  classics_count?: number | null;
-}
-
 /**
  * A classic's real author in the app's shape (S1-E5-06, S1-E11-16).
  *
  * @param author - the database's classic_author, or null for a writer's own story
  * @returns the author with the source, or null
  */
-function classicAuthorFrom(author: ClassicAuthorRow | null | undefined): ClassicAuthor | null {
+function classicAuthorFrom(author: ClassicAuthorAnswer | null | undefined): ClassicAuthor | null {
   if (author === null || author === undefined) return null;
   return {
     name: author.name,
@@ -286,7 +198,7 @@ function classicAuthorFrom(author: ClassicAuthorRow | null | undefined): Classic
  * @param cover - the answer's cover part
  * @returns the design and colours, or null for an automatic or uploaded cover
  */
-function drawnCoverFrom(cover: StoryPageRow['cover']): StoryPageData['drawnCover'] {
+function drawnCoverFrom(cover: StoryPageAnswer['cover']): StoryPageData['drawnCover'] {
   if (cover.kind !== 'drawn') return null;
   if (cover.design === null || cover.background === null || cover.accent === null) return null;
   return {
@@ -303,7 +215,7 @@ function drawnCoverFrom(cover: StoryPageRow['cover']): StoryPageData['drawnCover
  * @returns lastChapterNumber and nextChapter
  */
 function lastChapterFactsFrom(
-  row: StoryPageRow,
+  row: StoryPageAnswer,
 ): Pick<StoryPageData, 'lastChapterNumber' | 'nextChapter'> {
   return {
     lastChapterNumber: row.last_chapter_number ?? null,
@@ -317,7 +229,7 @@ function lastChapterFactsFrom(
  * @param stats - the answer's stats, if any
  * @returns reads, likes and comments
  */
-function statsFrom(stats: StoryPageRow['stats']): StoryPageData['stats'] {
+function statsFrom(stats: StoryPageAnswer['stats']): StoryPageData['stats'] {
   return { reads: stats?.reads ?? 0, likes: stats?.likes ?? 0, comments: stats?.comments ?? 0 };
 }
 
@@ -328,7 +240,7 @@ function statsFrom(stats: StoryPageRow['stats']): StoryPageData['stats'] {
  * @param chapter - one entry of get_story_page()'s 'chapters'
  * @returns the chapter for the list
  */
-function chapterFrom(chapter: StoryPageRow['chapters'][number]): StoryPageChapter {
+function chapterFrom(chapter: StoryPageAnswer['chapters'][number]): StoryPageChapter {
   return {
     code: chapter.code,
     number: chapter.number,
@@ -362,7 +274,7 @@ export async function fetchStoryPage(
   const { data, error } = await client.rpc('get_story_page', { story_slug: slug });
   if (error !== null) throw new Error(`Could not read the story: ${error.message}`);
   if (data === null) return null;
-  const row = data as unknown as StoryPageRow;
+  const row = data as unknown as StoryPageAnswer;
   const { cover } = row;
   return {
     id: row.id,

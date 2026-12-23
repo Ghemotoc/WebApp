@@ -605,6 +605,16 @@ object GhemotocIcons {
         ))
     }
 
+    val Share: ImageVector by lazy {
+        lineIcon("share", listOf(
+            Line("M15.5 5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z"),
+            Line("M3.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z"),
+            Line("M15.5 19a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z"),
+            Line("m8.2 10.8 7.6-4.4"),
+            Line("m8.2 13.2 7.6 4.4"),
+        ))
+    }
+
     val Shield: ImageVector by lazy {
         lineIcon("shield", listOf(
             Line("M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"),
