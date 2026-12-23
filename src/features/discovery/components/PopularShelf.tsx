@@ -5,9 +5,12 @@
  * It starts on the reader's own country (usePopularIn). Picking another re-sorts the shelf; its
  * "View more" card opens the Popular See all page on the same country.
  * Who uses it: DiscoverPage, for the "popular" word of the discover_shelves setting.
- * What it calls: DiscoverShelf, PopularInSelect, PopularInNote, useStoryShelf.
+ * What it calls: DiscoverShelf, PlaceholderShelf, PopularInSelect, PopularInNote,
+ * useStoryShelf.
  */
 import { useState } from 'react';
+
+import { PlaceholderShelf } from '@/components/ui/PlaceholderShelf';
 
 import { popularInFor, type ListRequest } from '../api/storyLists';
 import { useStartingPopularIn } from '../hooks/usePopularIn';
@@ -58,6 +61,7 @@ function PopularRow({
       title={t('lists.popular')}
       request={request}
       cardLines="reads"
+      holdsSpace
       headerAction={
         <PopularInSelect id="discover-popular-in" value={country} onChange={onChange} />
       }
@@ -69,13 +73,15 @@ function PopularRow({
 /**
  * Renders the shelf, once the starting country is known.
  *
- * @returns the shelf, or nothing while the reader's country loads
+ * @returns the shelf, or its waiting place while the reader's country loads
  */
 export function PopularShelf() {
+  const { t } = useDiscoveryTranslation();
   const starting = useStartingPopularIn();
   // The reader's pick on this page; until they pick, the starting country.
   const [picked, setPicked] = useState<string | null>(null);
   const country = picked ?? starting;
-  if (country === null) return null;
+  // The row's place is kept from the start: without it the rows below jumped down (S1-E4-12).
+  if (country === null) return <PlaceholderShelf title={t('lists.popular')} holdsSpace />;
   return <PopularRow country={country} onChange={setPicked} />;
 }
