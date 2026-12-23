@@ -11,7 +11,7 @@
  * by themselves; the view stays mounted while closed, so a timer keeps running after Exit cook
  * view and is still there when the view opens again. "For this step" from the board is left out: a recipe's steps don't name their
  * ingredients yet.
- * Who uses it: RecipeChapter. What it calls: RecipeStepTimer and useScreenWakeLock.
+ * Who uses it: RecipeChapter. What it calls: CookStepPanel, CookTimers and useScreenWakeLock.
  */
 import { useEffect, useId, useRef, type RefObject } from 'react';
 
@@ -21,8 +21,9 @@ import type { RecipeFields } from '@/schemas/layoutFields';
 
 import { useRecipeTranslation } from '../registerRecipeTranslations';
 
+import { CookStepPanel } from './CookStepPanel';
+import { CookTimers } from './CookTimers';
 import type { ChapterPictures } from './LayoutPictureView';
-import { RecipeStepTimer } from './RecipeStepTimer';
 import { useScreenWakeLock } from './useScreenWakeLock';
 
 /** What the cook view needs. */
@@ -90,52 +91,6 @@ function useCookKeys(
   }, [isOpen, dialogRef]);
 }
 
-/** The colour of one progress dot: done, the current step, or still to come. */
-function dotColour(index: number, current: number): string {
-  if (index < current) return 'bg-ink-muted';
-  if (index === current) return 'bg-link';
-  return 'bg-border';
-}
-
-/** The thin progress row: done steps, the current one and those to come (decoration only). */
-function StepDots({ count, current }: { count: number; current: number }) {
-  return (
-    <div aria-hidden="true" className="flex flex-wrap justify-center gap-2">
-      {Array.from({ length: count }, (_, index) => (
-        <span key={index} className={`h-2 w-6 rounded-full ${dotColour(index, current)}`} />
-      ))}
-    </div>
-  );
-}
-
-/**
- * Every step's timer, mounted for as long as the chapter is open so a timer keeps running when
- * the reader moves on or leaves the view. The step on screen shows its timer big; other steps'
- * timers show small once started, and nothing while idle.
- *
- * @returns the timers row
- */
-function CookTimers({ steps, current }: { steps: RecipeFields['steps']; current: number | null }) {
-  return (
-    <div className="flex flex-wrap justify-center gap-3">
-      {steps.map((one, index) =>
-        one.timer_minutes === undefined ? null : (
-          <div
-            key={index}
-            className={index === current ? 'order-first flex w-full justify-center' : ''}
-          >
-            <RecipeStepTimer
-              minutes={one.timer_minutes}
-              stepNumber={index + 1}
-              place={index === current ? 'cookCurrent' : 'cookOther'}
-            />
-          </div>
-        ),
-      )}
-    </div>
-  );
-}
-
 /** The bar: Exit cook view, the chapter's title and the keyboard line. */
 function CookBar(props: {
   title: string;
@@ -182,40 +137,12 @@ function CookPicture(props: {
   );
 }
 
-/** Previous and Next step, large; each is aria-disabled at its end of the recipe. */
-function CookNav(props: { isFirst: boolean; isLast: boolean; move: (by: number) => void }) {
-  const { t } = useRecipeTranslation();
-  return (
-    <div className="flex flex-wrap justify-center gap-4">
-      <Button
-        variant="secondary"
-        size="hero"
-        aria-disabled={props.isFirst || undefined}
-        onClick={() => props.move(-1)}
-      >
-        <ActionIcon name="arrowLeft" size={20} aria-hidden="true" />
-        {t('cook.previous')}
-      </Button>
-      <Button
-        variant="secondary"
-        size="hero"
-        aria-disabled={props.isLast || undefined}
-        onClick={() => props.move(1)}
-      >
-        {t('cook.next')}
-        <ActionIcon name="arrowRight" size={20} aria-hidden="true" />
-      </Button>
-    </div>
-  );
-}
-
 /**
  * Renders the cook view.
  *
  * @returns the dialog; while closed it holds only the timers, so nothing else is on the page twice
  */
 export function CookView(props: CookViewProps) {
-  const { t } = useRecipeTranslation();
   const dialogRef = useModalDialog(props.isOpen);
   const titleId = useId();
   const isScreenOn = useScreenWakeLock(props.isOpen);
@@ -227,7 +154,6 @@ export function CookView(props: CookViewProps) {
     if (next >= 0 && next < count) props.onStepChange(next);
   }
   useCookKeys(props.isOpen, dialogRef, move);
-  const timers = <CookTimers steps={props.steps} current={props.isOpen ? step : null} />;
   return (
     <dialog
       ref={dialogRef}
@@ -248,20 +174,16 @@ export function CookView(props: CookViewProps) {
             onExit={props.onExit}
           />
           <div className="mx-auto flex w-full max-w-[960px] grow flex-col items-center justify-center gap-8 px-6 py-12 text-center">
-            <div aria-live="polite" className="flex flex-col items-center gap-4">
-              <p className="m-0 type-label font-semibold text-ink-heading">
-                {t('cook.stepOf', { number: step + 1, count })}
-              </p>
-              <StepDots count={count} current={step} />
-              <p className="m-0 max-w-none type-title text-ink">{props.steps[step]?.text}</p>
-            </div>
-            <CookPicture step={props.steps[step]} pictures={props.pictures} />
-            {timers}
-            <CookNav isFirst={step === 0} isLast={step === count - 1} move={move} />
+            <CookStepPanel
+              steps={props.steps}
+              step={step}
+              move={move}
+              picture={<CookPicture step={props.steps[step]} pictures={props.pictures} />}
+            />
           </div>
         </div>
       ) : (
-        timers
+        <CookTimers steps={props.steps} current={null} />
       )}
     </dialog>
   );

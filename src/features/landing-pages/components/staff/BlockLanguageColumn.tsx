@@ -74,6 +74,10 @@ const lineFormatFields = new Set([
   'areas',
   'people',
   'ties',
+  // S1-E11-99 (lib/recipeSample.ts).
+  'ingredients',
+  'recipe_steps',
+  'parts',
 ]);
 
 /** What the column needs. */

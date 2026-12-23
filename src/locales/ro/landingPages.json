@@ -46,7 +46,10 @@
     "try_play": "Încearcă un text de teatru",
     "rename_cast": "Redenumește un personaj",
     "more_links": "Alte pagini",
-    "atlas_map": "Harta din Atlasul poveștii"
+    "atlas_map": "Harta din Atlasul poveștii",
+    "try_recipe": "Încearcă o rețetă",
+    "cook_view": "Modul de gătit",
+    "guide_card": "Card de ghid"
   },
   "languages": {
     "ro": "Română",
@@ -227,7 +230,11 @@
       "areas": "Părți",
       "people": "Personaje",
       "ties": "Relații",
-      "closing_picture": "Imagine"
+      "closing_picture": "Imagine",
+      "serves": "Porții",
+      "ingredients": "Ingrediente",
+      "recipe_steps": "Pași",
+      "parts": "De ce e nevoie în ghid"
     },
     "problems": {
       "empty": "completează câmpul",
@@ -369,12 +376,15 @@
       "stops": "O oprire pe rând: „pictogramă | când | titlu | text”; adaugă „| now” după oprirea de azi. 2 până la 10 rânduri. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "tiles": "O placă pe rând: „pictogramă | titlu | text”. 2 până la 4 rânduri. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "ways": "Un mod pe rând: „pictogramă | titlu | text”. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
-      "cards": "Câte un card pe rând: „Titlu | text | imagine | element ; element”. Imagini: list, pick (primul element este ce s-a scris), direction, cover (un titlu), message, devices (telefon ; tabletă ; laptop) și byline. Adaugă la final „| lilac”, sky, yellow, pink sau green pentru culoare. Între 2 și 6 rânduri, același număr în ambele limbi.",
+      "cards": "Câte un card pe rând: „Titlu | text | imagine | element ; element”. Imagini: list, checks (o listă cu bife), pick (primul element este ce s-a scris), direction, cover (un titlu), message, devices (telefon ; tabletă ; laptop) și byline. Adaugă la final „| lilac”, sky, yellow, pink sau green pentru culoare. Între 2 și 6 rânduri, același număr în ambele limbi.",
       "scene": "Câte o replică pe rând: „NUME: cuvinte”, sau o indicație de scenă între paranteze.",
       "links": "Câte un link pe rând: „Nume | text | /adresă”. Între unu și trei rânduri, fiecare cu o pagină de-a noastră, același număr în ambele limbi.",
       "areas": "Câte o parte pe rând: „Nume | număr”. Între 2 și 8 rânduri, același număr în ambele limbi. Pagina o arată deschisă pe a doua.",
       "people": "Câte un personaj pe rând: „Nume | cine este”; adaugă „| protagonist” la cel principal. Între 2 și 12 rânduri, același număr în ambele limbi.",
-      "ties": "Câte o relație pe rând: „Nume | fel | Nume”, cu nume din Personaje. Feluri: parent_of, sibling_of, partner_of, cousin_of, loves, made, friend_of, ally_of, mentors, works_for, enemy_of, resents, killed sau custom, cu propriile cuvinte la final: „Nume | custom | Nume | cuvinte”. Între 1 și 20 de rânduri, același număr în ambele limbi."
+      "ties": "Câte o relație pe rând: „Nume | fel | Nume”, cu nume din Personaje. Feluri: parent_of, sibling_of, partner_of, cousin_of, loves, made, friend_of, ally_of, mentors, works_for, enemy_of, resents, killed sau custom, cu propriile cuvinte la final: „Nume | custom | Nume | cuvinte”. Între 1 și 20 de rânduri, același număr în ambele limbi.",
+      "ingredients": "Câte un ingredient pe rând: „cantitate | unitate | ingredient”. Lasă unitatea goală la bucăți întregi: „2 | | cepe”. Între 1 și 20 de rânduri, același număr în ambele limbi.",
+      "recipe_steps": "Câte un pas pe rând: „cuvinte | minute | start”. Minutele adaugă un cronometru, iar start marchează pasul cu care se deschide modul de gătit; ambele pot lipsi. Între 2 și 12 rânduri, același număr în ambele limbi.",
+      "parts": "Câte o parte pe rând: „Nume | cuvinte”. Între 1 și 6 rânduri, același număr în ambele limbi."
     },
     "showcase": {
       "none": "Fără imagine",
@@ -474,7 +484,10 @@
     "journey": "Opriri pe un fir, cu ziua de azi marcată, care se termină deschis.",
     "icon_tiles": "Două până la patru plăci, fiecare cu o pictogramă, un titlu și un rând.",
     "help_band": "O bandă închisă la culoare cu moduri de a ajuta și un buton de email.",
-    "atlas_map": "O poveste de probă în Atlasul poveștii: părțile lui și harta relațiilor, care funcționează."
+    "atlas_map": "O poveste de probă în Atlasul poveștii: părțile lui și harta relațiilor, care funcționează.",
+    "try_recipe": "O rețetă ale cărei cantități urmează porțiile alese de vizitator.",
+    "cook_view": "O rețetă pas cu pas, cu cronometrele ei.",
+    "guide_card": "Numele unui ghid, cu materiale, unelte și note de siguranță."
   },
   "adminPage": {
     "documentTitle": "Constructorul de pagini",

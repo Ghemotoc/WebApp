@@ -78,12 +78,13 @@ export interface NavigationMenu {
  * The Write links, the same in the visitor's menu and in the footer (S1-E11-100; Robert, 23 Dec
  * 2026: approved the drawing "Top menu, footer and links"). Story Atlas asks a visitor to log in at
  * /plan, so a visitor reads its Help page until its own public page (/c/story-atlas, S1-E11-97) is
- * live; a member goes to /plan. The Cookbooks link comes with its page (S1-E11-99).
+ * live; a member goes to /plan.
  */
 const writeLinks: NavigationItem[] = [
   { href: '/c/write', labelKey: 'nav.menu.aboutWriting' },
   { href: '/help/how-to-story-atlas', memberHref: '/plan', labelKey: 'nav.menu.storyAtlas' },
   { href: '/c/plays', labelKey: 'nav.menu.plays' },
+  { href: '/c/cookbooks', labelKey: 'nav.menu.cookbooks' },
   { href: '/guides', labelKey: 'nav.menu.writingGuides' },
   { href: '/write/new', labelKey: 'nav.menu.startStory' },
 ];
@@ -93,8 +94,8 @@ const writeLinks: NavigationItem[] = [
  * one entry per page that already exists. LANDING-CTA (boards A10d to A10g) puts each menu's
  * landing page first: About reading (/c/read), About writing (/c/write), About the community
  * (/c/together) and For teachers (/c/teachers), the pages staff edit in Website › Landing pages.
- * S1-E11-100 adds the product pages, each once it is live: Plays now; Story Atlas, Cookbooks and
- * Book clubs with their own stories. A page for members only asks a visitor to join first, as
+ * S1-E11-100 adds the product pages, each once it is live: Plays and Cookbooks now; Story
+ * Atlas and Book clubs with their own stories. A page for members only asks a visitor to join first, as
  * everywhere else (TRIAL-WALL).
  */
 export const visitorMenus: NavigationMenu[] = [

@@ -7,12 +7,17 @@
  * It reads the fields that hold prose, the same in every block kind, and leaves out what the page
  * doesn't show as text on its own: picture descriptions, the drawings' words (showcase_*) and
  * button labels. Nothing here is hidden text: the app draws the same words when it starts.
- * Who calls it: server/landing-preview.ts. What it calls: parsePictureCards, parseMoreLinks, parseAtlasPeople
- * and plainWordsOf, so the lines are read exactly as the page reads them.
+ * Who calls it: server/landing-preview.ts. What it calls: parsePictureCards, parseMoreLinks, parseAtlasPeople,
+ * the recipe blocks' readers and plainWordsOf, so the lines are read exactly as the page reads them.
  */
 import { parseAtlasPeople } from '../src/features/landing-pages/lib/atlasSample.ts';
 import { parseMoreLinks } from '../src/features/landing-pages/lib/moreLinkLines.ts';
 import { parsePictureCards } from '../src/features/landing-pages/lib/pictureCardLines.ts';
+import {
+  parseGuideParts,
+  parseSampleIngredients,
+  parseSampleSteps,
+} from '../src/features/landing-pages/lib/recipeSample.ts';
 import {
   landingBlocksOf,
   plainWordsOf,
@@ -60,6 +65,25 @@ function listOf(value: unknown): StoredWords[] {
 }
 
 /**
+ * The words of a sample recipe and of a how-to guide's card (S1-E11-99). The cook view shows the
+ * same steps again, so its steps are left out.
+ *
+ * @param words - the block's words
+ * @returns the ingredients in one line, the steps, and the guide's name with its parts
+ */
+function recipeParts(words: StoredWords): LandingTextPart[] {
+  const ingredients = parseSampleIngredients(textOf(words.ingredients));
+  const steps = ingredients.length === 0 ? [] : parseSampleSteps(textOf(words.recipe_steps)).steps;
+  const guideParts = parseGuideParts(textOf(words.parts));
+  return [
+    ...part('p', ingredients.map((ingredient) => ingredient.item).join(', ')),
+    ...steps.flatMap((step) => part('p', step.text)),
+    ...(guideParts.length === 0 ? [] : part('h3', words.title)),
+    ...guideParts.flatMap((guidePart) => part('p', `${guidePart.name}: ${guidePart.words}`)),
+  ];
+}
+
+/**
  * The text of one block in one language.
  *
  * @param words - the block's words
@@ -99,6 +123,8 @@ function blockParts(words: StoredWords): LandingTextPart[] {
     ...textOf(words.scene)
       .split('\n')
       .flatMap((line) => part('p', line)),
+    // Step 7: a sample recipe and a guide's card.
+    ...recipeParts(words),
   ];
 }
 

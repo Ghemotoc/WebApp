@@ -2,10 +2,11 @@
  * PictureCardNote: the small note beside a picture card's words, one drawing for each picture kind
  * (S1-E11-92; S1-E11-93 made it a file of its own and added the cover, the message, the devices
  * and the byline). Every word in it comes from the card's line in the CMS.
- * Who shows it: PictureCardsBlock. What it calls: DrawnCover (the site's own story cover) and
- * DeviceIcon.
+ * Who shows it: PictureCardsBlock. What it calls: DrawnCover (the site's own story cover),
+ * DeviceIcon and ActionIcon.
  */
 import { DrawnCover } from '@/components/covers/DrawnCover';
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { DeviceIcon, type DeviceName } from '@/components/icons/DeviceIcon';
 
 import type { PictureCard } from '../../lib/pictureCardLines';
@@ -94,8 +95,25 @@ function ListNote({ items, hasTyped }: NoteProps & { hasTyped: boolean }) {
   );
 }
 
+/** A list with a tick before each item (S1-E11-99). */
+function ChecksNote({ items }: NoteProps) {
+  return (
+    <ul className={`${noteClass} flex list-none flex-col gap-3 wrap-anywhere`}>
+      {items.map((item, place) => (
+        <li key={`${String(place)}-${item}`} className="flex items-start gap-3 font-semibold">
+          <span className="shrink-0 text-link">
+            <ActionIcon name="check" size={20} aria-hidden="true" />
+          </span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** The kinds with a drawing of their own; the others are lists. */
 const notes = {
+  checks: ChecksNote,
   direction: DirectionNote,
   cover: CoverNote,
   message: MessageNote,

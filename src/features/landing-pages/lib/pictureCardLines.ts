@@ -4,6 +4,7 @@
  * The tint may be left out: the cards then take turns (PictureCardsBlock).
  * The picture is one of pictureCardKinds, a small note drawn with real words beside the card's:
  *   list       the items one under the other
+ *   checks     the same with a tick before each item (S1-E11-99)
  *   pick       what was typed, then the names to pick from, in bold
  *   direction  one line in italics, as a stage direction is drawn
  *   cover      a story's cover with the item as its title (S1-E11-93)
@@ -20,6 +21,7 @@ import { planLines } from './planBlocks';
 /** The pictures a card can have, the same list as in landing_tool_problems(). */
 export const pictureCardKinds = [
   'list',
+  'checks',
   'pick',
   'direction',
   'cover',

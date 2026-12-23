@@ -56,6 +56,9 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
 - `components/tools/TryEditorTool.tsx`, `AtlasMapBlock.tsx`, `AtlasMapSample.tsx`,
   `PictureCardNote.tsx`, `lib/atlasSample.ts` and `lib/atlasSampleCast.ts`: the Write page's
   editor hero, the Story Atlas's real map with a sample story and the cards' notes (S1-E11-93).
+- `components/tools/TryRecipeBlock.tsx`, `CookViewBlock.tsx`, `GuideCardBlock.tsx`, `SplitBand.tsx`
+  and `lib/recipeSample.ts`: the Cookbooks page, with the recipe reader's own parts in two lazy
+  chunks (S1-E11-99).
 - `lib/blocks.ts`: adding, moving and changing blocks without a server; `lib/problemLabels.ts`:
   names the fields the server says to fix.
 

@@ -79,6 +79,11 @@ export const landingBlockKinds = [
   'more_links',
   // S1-E11-93: a sample story's relationship map, drawn by Story Atlas itself.
   'atlas_map',
+  // S1-E11-99 (Cookbooks): a recipe whose amounts follow the servings, the cook view, and a card
+  // with what a how-to guide needs.
+  'try_recipe',
+  'cook_view',
+  'guide_card',
 ] as const;
 export type LandingBlockKind = (typeof landingBlockKinds)[number];
 
@@ -96,13 +101,23 @@ export const landingBlockFamilies = [
   // LANDING-CTA: the two blocks a visitor can use before joining (boards A10d and A10e).
   {
     family: 'try',
-    kinds: ['try_editor', 'first_chapter', 'three_ways', 'try_play', 'rename_cast', 'atlas_map'],
+    kinds: [
+      'try_editor',
+      'first_chapter',
+      'three_ways',
+      'try_play',
+      'rename_cast',
+      'atlas_map',
+      'try_recipe',
+      'cook_view',
+    ],
   },
   {
     family: 'lists',
     kinds: [
       'cards',
       'picture_cards',
+      'guide_card',
       'steps',
       'questions',
       'timeline',
@@ -376,6 +391,24 @@ export const landingFieldRules: Record<
     { field: 'people', longest: 1200, isRequired: true },
     { field: 'ties', longest: 1600, isRequired: true },
   ],
+  // S1-E11-99: the line formats are in lib/recipeSample.ts and landing_tool_problems().
+  try_recipe: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'serves', longest: 2, isRequired: true },
+    { field: 'ingredients', longest: 800, isRequired: true },
+    { field: 'recipe_steps', longest: 1200, isRequired: true },
+  ],
+  cook_view: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'recipe_steps', longest: 1200, isRequired: true },
+  ],
+  guide_card: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'title', longest: 80, isRequired: true },
+    { field: 'parts', longest: 600, isRequired: true },
+  ],
 };
 
 /**
@@ -408,6 +441,9 @@ export const landingTintKinds: readonly LandingBlockKind[] = [
   'closing',
   'rename_cast',
   'atlas_map',
+  // S1-E11-99.
+  'cook_view',
+  'guide_card',
 ];
 
 /**
@@ -490,6 +526,10 @@ export const landingLineCounts: Record<string, { fewest: number; most: number }>
   areas: { fewest: 2, most: 8 },
   people: { fewest: 2, most: 12 },
   ties: { fewest: 1, most: 20 },
+  // S1-E11-99 (landing_tool_problems()).
+  ingredients: { fewest: 1, most: 20 },
+  recipe_steps: { fewest: 2, most: 12 },
+  parts: { fewest: 1, most: 6 },
 };
 export type LandingEntryKind = keyof typeof landingEntryCounts;
 

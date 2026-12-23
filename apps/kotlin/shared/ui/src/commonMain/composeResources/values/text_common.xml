@@ -103,6 +103,7 @@
     <string name="common__nav__menu__aboutTogether">Despre comunitate</string>
     <string name="common__nav__menu__forTeachers">Pentru profesori</string>
     <string name="common__nav__menu__plays">Piese de teatru</string>
+    <string name="common__nav__menu__cookbooks">Cărți de bucate și ghiduri</string>
     <!-- %1 = count -->
     <plurals name="common__nav__messagesUnread">
         <item quantity="one">Mesaje, %1$s conversație cu mesaje noi</item>

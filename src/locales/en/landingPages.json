@@ -46,7 +46,10 @@
     "try_play": "Try a play script",
     "rename_cast": "Rename a character",
     "more_links": "More links",
-    "atlas_map": "Story Atlas map"
+    "atlas_map": "Story Atlas map",
+    "try_recipe": "Try a recipe",
+    "cook_view": "Cook view",
+    "guide_card": "How-to guide card"
   },
   "languages": {
     "ro": "Română",
@@ -227,7 +230,11 @@
       "areas": "Areas",
       "people": "Characters",
       "ties": "Relationships",
-      "closing_picture": "Picture"
+      "closing_picture": "Picture",
+      "serves": "Serves",
+      "ingredients": "Ingredients",
+      "recipe_steps": "Steps",
+      "parts": "What the guide needs"
     },
     "problems": {
       "empty": "fill this in",
@@ -369,12 +376,15 @@
       "stops": "One stop a line: “icon | when | title | words”; add “| now” after today’s stop. 2 to 10 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "tiles": "One tile a line: “icon | title | words”. 2 to 4 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "ways": "One way a line: “icon | title | words”. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
-      "cards": "One card a line: “Title | words | picture | item ; item”. Pictures: list, pick (the first item is what was typed), direction, cover (one title), message, devices (phone ; tablet ; laptop) and byline. Add “| lilac”, sky, yellow, pink or green at the end for its color. 2 to 6 lines, the same number in both languages.",
+      "cards": "One card a line: “Title | words | picture | item ; item”. Pictures: list, checks (a list with ticks), pick (the first item is what was typed), direction, cover (one title), message, devices (phone ; tablet ; laptop) and byline. Add “| lilac”, sky, yellow, pink or green at the end for its color. 2 to 6 lines, the same number in both languages.",
       "scene": "One line a row: “NAME: words”, or a stage direction in brackets.",
       "links": "One link a line: “Name | words | /address”. One to three lines, one of our own pages each, the same number in both languages.",
       "areas": "One area a line: “Name | number”. 2 to 8 lines, the same number in both languages. The page shows the second one open.",
       "people": "One character a line: “Name | who they are”; add “| protagonist” for the main one. 2 to 12 lines, the same number in both languages.",
-      "ties": "One relationship a line: “Name | kind | Name”, with names from Characters. Kinds: parent_of, sibling_of, partner_of, cousin_of, loves, made, friend_of, ally_of, mentors, works_for, enemy_of, resents, killed, or custom with your own words at the end: “Name | custom | Name | words”. 1 to 20 lines, the same number in both languages."
+      "ties": "One relationship a line: “Name | kind | Name”, with names from Characters. Kinds: parent_of, sibling_of, partner_of, cousin_of, loves, made, friend_of, ally_of, mentors, works_for, enemy_of, resents, killed, or custom with your own words at the end: “Name | custom | Name | words”. 1 to 20 lines, the same number in both languages.",
+      "ingredients": "One ingredient a line: “amount | unit | ingredient”. Leave the unit empty for whole things: “2 | | onions”. 1 to 20 lines, the same number in both languages.",
+      "recipe_steps": "One step a line: “words | minutes | start”. Minutes add a timer, and start marks the step the cook view opens with; both can be left out. 2 to 12 lines, the same number in both languages.",
+      "parts": "One part a line: “Name | words”. 1 to 6 lines, the same number in both languages."
     },
     "showcase": {
       "none": "No picture",
@@ -474,7 +484,10 @@
     "journey": "Stops on a thread, today marked, ending in an open end.",
     "icon_tiles": "Two to four tiles, each an icon, a title and a line.",
     "help_band": "A dark band with ways to help and an email button.",
-    "atlas_map": "A sample story in the Story Atlas: its areas and the working relationship map."
+    "atlas_map": "A sample story in the Story Atlas: its areas and the working relationship map.",
+    "try_recipe": "A recipe whose amounts follow the servings a visitor picks.",
+    "cook_view": "A recipe one step at a time, with its timers.",
+    "guide_card": "A how-to guide’s name with its materials, tools and safety notes."
   },
   "adminPage": {
     "documentTitle": "Page builder",
