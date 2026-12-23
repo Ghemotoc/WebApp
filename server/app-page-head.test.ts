@@ -146,3 +146,21 @@ describe('the English Discover page (LANG-2: English at the plain address)', () 
     expect(html).toContain(`<h1>${englishDiscovery.discover.heading}</h1>`);
   });
 });
+
+describe('the list of spaces (S1-E11-58)', () => {
+  it('goes out with a title that says what spaces are, and its lead line', async () => {
+    const response = await handleAppPage(new Request('https://example.test/spaces'), host);
+    const html = await response.text();
+    expect(html).toContain('>Spaces · Book clubs and writing groups · Brand</title>');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/spaces">');
+    expect(html).toContain('<h1>Spaces</h1>');
+    // There is no /ro/spaces, so the page names no other language.
+    expect(html).not.toContain('hreflang');
+  });
+
+  it('is the list only, never one space or "Create a space"', () => {
+    expect(parseAppPageAddress('/spaces/')).toBe('spaces');
+    expect(parseAppPageAddress('/spaces/book-club')).toBeNull();
+    expect(parseAppPageAddress('/spaces/new')).toBeNull();
+  });
+});

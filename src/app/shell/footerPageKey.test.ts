@@ -55,6 +55,11 @@ describe('footerPageKeyFor', () => {
     expect(isStoryStatementPath('/s/the-fox/atlas/world')).toBe(false);
   });
 
+  it('gives the live Classes page its own row, in both languages (S1-E11-58)', () => {
+    expect(footerPageKeyFor('/c/teachers', false)).toBe('classes');
+    expect(footerPageKeyFor('/ro/c/teachers', false)).toBe('classes');
+  });
+
   it('gives a page it doesn\u2019t know the fallback row', () => {
     expect(footerPageKeyFor('/no-such-page', false)).toBe('fallback');
   });
