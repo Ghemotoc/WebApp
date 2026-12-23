@@ -3,10 +3,6 @@
 <resources>
     <string name="appProfile__stories">Stories</string>
     <string name="appProfile__backToEditing">Change it</string>
-    <string name="appProfile__accountAndData">Email, password and data</string>
-    <!-- %1 = siteDomain -->
-    <string name="appProfile__onWebsite">On %1$s</string>
-    <string name="appProfile__opensInBrowser">Opens in the browser</string>
     <string name="appProfile__contactDetailsHint">Before a bio, comment, post or message goes out, the app checks it for a phone number, email, street address or school name, and asks first. Nothing is saved or sent.</string>
     <string name="appProfile__contactDetailsHintUnder18">Always on under 18. Checks for contact details before a post goes out.</string>
     <!-- %1 = siteDomain -->

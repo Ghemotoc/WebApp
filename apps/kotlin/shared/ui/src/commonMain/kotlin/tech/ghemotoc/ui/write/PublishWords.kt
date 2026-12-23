@@ -79,7 +79,7 @@ internal fun clockText(time: PickedTime): String = "${time.hour.toString().padSt
 
 /** "11 December 2026, 18:00", on the phone's own clock. */
 @Composable
-private fun momentText(moment: Instant): String =
+internal fun momentText(moment: Instant): String =
     stringResource(Res.string.appWrite__publishing__at, longDate(moment), clockText(pickedTimeOf(moment)))
 
 /** "Scheduled for …", "Published …", or null for a chapter readers can't open. */

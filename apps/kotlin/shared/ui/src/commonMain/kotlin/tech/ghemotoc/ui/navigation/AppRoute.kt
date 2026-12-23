@@ -144,6 +144,26 @@ sealed interface AppRoute {
         override val key: String get() = "$CHAPTER_EDITOR/$chapterCode"
     }
 
+    /** The help pages about one thing. @property topic the name of the section, as the help pages have it. */
+    data class HelpTopic(val topic: String) : AppRoute {
+        override val key: String get() = "$HELP_TOPIC/${escaped(topic)}"
+    }
+
+    /** One help page or question. @property entryKey its key in the database. */
+    data class HelpPage(val entryKey: String) : AppRoute {
+        override val key: String get() = "$HELP_PAGE/${escaped(entryKey)}"
+    }
+
+    /** One request to support, with its messages. @property number the number the member sees. */
+    data class SupportRequest(val number: Int) : AppRoute {
+        override val key: String get() = "$SUPPORT_REQUEST/$number"
+    }
+
+    /** A legal page. @property slug which one, such as "terms". */
+    data class LegalDocument(val slug: String) : AppRoute {
+        override val key: String get() = "$LEGAL_DOCUMENT/$slug"
+    }
+
     companion object {
         private const val STORY = "story"
         private const val STORY_CONTENTS = "story-contents"
@@ -166,6 +186,10 @@ sealed interface AppRoute {
         private const val FOLLOWING = "following"
         private const val STORY_CHAPTERS = "story-chapters"
         private const val CHAPTER_EDITOR = "chapter-editor"
+        private const val HELP_TOPIC = "help-topic"
+        private const val HELP_PAGE = "help-page"
+        private const val SUPPORT_REQUEST = "support-request"
+        private const val LEGAL_DOCUMENT = "legal"
 
         /** The routes that are one word. */
         private val plainRoutes: Map<String, AppRoute> by lazy {
@@ -219,6 +243,10 @@ sealed interface AppRoute {
             LIBRARY_LIST -> LibraryList(listName = value)
             STORY_CHAPTERS -> StoryChapters(storySlug = value)
             CHAPTER_EDITOR -> ChapterEditor(chapterCode = value)
+            HELP_TOPIC -> HelpTopic(topic = unescaped(value))
+            HELP_PAGE -> HelpPage(entryKey = unescaped(value))
+            SUPPORT_REQUEST -> value.toIntOrNull()?.let { SupportRequest(number = it) }
+            LEGAL_DOCUMENT -> LegalDocument(slug = value)
             SETTINGS -> SettingsPage.named(value)?.let { SettingsPart(it) }
             else -> null
         }

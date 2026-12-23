@@ -558,6 +558,26 @@
       "value": 160,
       "use": "The place of a picture that is on its way."
     },
+    "pickMark": {
+      "value": 20,
+      "use": "The circle in front of one of several choices."
+    },
+    "pickTick": {
+      "value": 12,
+      "use": "The tick in that circle."
+    },
+    "switchWidth": {
+      "value": 44,
+      "use": "A switch at the end of a row."
+    },
+    "switchHeight": {
+      "value": 24,
+      "use": "The same switch from top to foot."
+    },
+    "switchKnob": {
+      "value": 16,
+      "use": "The round part of a switch that moves."
+    },
     "listMark": {
       "value": 24,
       "use": "The least width of a list's dot or number."

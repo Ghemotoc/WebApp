@@ -25,6 +25,7 @@ import tech.ghemotoc.core.database.SetAdultsMayMessageRpc
 import tech.ghemotoc.core.database.SetChecksPersonalDetailsRpc
 import tech.ghemotoc.core.database.SetLibraryAudienceRpc
 import tech.ghemotoc.core.database.SetMessageAudienceRpc
+import tech.ghemotoc.core.database.SetMyLocaleRpc
 import tech.ghemotoc.core.database.SetNotificationEmailRpc
 import tech.ghemotoc.core.database.SetProfileAudienceRpc
 import tech.ghemotoc.core.database.SetShowsInWritingNowRpc
@@ -204,6 +205,10 @@ class MemberSettingsRepository(private val calls: DatabaseCalls) {
                 row.handle?.let { handle -> BlockedAccount(handle, row.displayName ?: handle) }
             }
         }
+
+    /** The language of the emails and notifications: "en" or "ro". */
+    suspend fun setInterfaceLanguage(language: String): DataResult<Unit> =
+        calls.call(SetMyLocaleRpc.NAME, SetMyLocaleRpc.Args(language), SetMyLocaleRpc.Args.serializer(), SetMyLocaleRpc.result).map { }
 
     /** Calls a function that only saves. */
     private suspend fun <A> send(

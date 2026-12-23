@@ -13,7 +13,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import tech.ghemotoc.ui.navigation.AppRoute
-import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 import tech.ghemotoc.ui.stories.StoryListKind
 
@@ -41,6 +40,7 @@ class ScreenPicturesTest {
         photograph("story-pages", storyPageShots())
         photograph("reader-pages", readerShots())
         photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots())
+        photograph("settings-pages", settingsShots())
         photograph(NEW_WRITER, listOf(Shot("write-empty", TopLevelDestination.Write)))
         photograph(WAITING_MEMBER, listOf(Shot("write-off", TopLevelDestination.Write)))
         walkThroughTheEditor()
@@ -189,9 +189,7 @@ class ScreenPicturesTest {
         Shot("library-reading", TopLevelDestination.Library, AppRoute.LibraryList("reading")),
         Shot("following", TopLevelDestination.Library, AppRoute.Following),
         Shot("settings", TopLevelDestination.Profile, AppRoute.Settings),
-    ) + SettingsPage.entries.map { page ->
-        Shot("settings-${page.pageName}", TopLevelDestination.Profile, AppRoute.SettingsPart(page))
-    }
+    )
 
     /** The windows that come from the bottom, opened as a member opens them. */
     private fun windowShots(): List<Shot> {
@@ -201,7 +199,8 @@ class ScreenPicturesTest {
         return listOf(
             writer,
             writer.copy(name = "window-report-night", device = Device.PhoneNight),
-            writer.copy(name = "window-report-details", taps = writer.taps + "Other"),
+            writer.copy(name = "window-report-no-reason", taps = writer.taps + "Send report"),
+            writer.copy(name = "window-report-copied", taps = writer.taps + listOf("Copied from a published work", "Continue")),
             writer.copy(name = "window-report-large", taps = writer.taps + "Other", textSize = LARGEST_TEXT),
             writer.copy(name = "window-block", taps = listOf("More options", "Block @adult_writer")),
             text,

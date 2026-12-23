@@ -1,11 +1,10 @@
 /*
- * Settings: the pages the app has, then what is on the website for now (APPS-ME-1; board X32).
+ * Settings: one list of pages, then Log out (APPS-ME-1; as one list since S1-E16-22, board X32).
  * Who calls it: RouteScreen, for the routes Settings and SettingsPart.
- * What it calls next: each page, the browser for the website's pages, and signing out.
+ * What it calls next: each page, and signing out.
  */
 package tech.ghemotoc.ui.settings
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -16,47 +15,41 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.text.intl.Locale
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.ButtonGroup
-import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
-import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SettingRow
+import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
-import tech.ghemotoc.ui.home.interfaceLanguageFor
+import tech.ghemotoc.ui.help.ContactScreen
+import tech.ghemotoc.ui.help.HelpCenterScreen
+import tech.ghemotoc.ui.help.HelpScreen
+import tech.ghemotoc.ui.help.SupportRequestsScreen
+import tech.ghemotoc.ui.legal.LegalListScreen
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.SettingsPage
+import tech.ghemotoc.ui.platform.rememberAppChoices
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.accountDeletion__settings__heading
 import tech.ghemotoc.ui.resources.account__settings__heading
-import tech.ghemotoc.ui.resources.appProfile__accountAndData
-import tech.ghemotoc.ui.resources.appProfile__onWebsite
-import tech.ghemotoc.ui.resources.appProfile__opensInBrowser
-import tech.ghemotoc.ui.resources.common__nav__contactUs
-import tech.ghemotoc.ui.resources.common__nav__editProfile
-import tech.ghemotoc.ui.resources.common__nav__guidelines
-import tech.ghemotoc.ui.resources.common__nav__help
+import tech.ghemotoc.ui.resources.appSettings__emailAndSignIn
+import tech.ghemotoc.ui.resources.appSettings__helpAndSupport
+import tech.ghemotoc.ui.resources.appSettings__reading
+import tech.ghemotoc.ui.resources.appearance__eyebrow
+import tech.ghemotoc.ui.resources.common__language__settingsHeading
 import tech.ghemotoc.ui.resources.common__nav__logOut
 import tech.ghemotoc.ui.resources.common__nav__logOutFailed
 import tech.ghemotoc.ui.resources.common__nav__messages
-import tech.ghemotoc.ui.resources.common__nav__terms
-import tech.ghemotoc.ui.resources.legal__documents__privacy__name
+import tech.ghemotoc.ui.resources.dataExport__settings__heading
+import tech.ghemotoc.ui.resources.legal__sideHeading
 import tech.ghemotoc.ui.resources.notifications__emailSettings__heading
-import tech.ghemotoc.ui.resources.people__settings__blockedHeading
 import tech.ghemotoc.ui.resources.privacy__settings__heading
-import tech.ghemotoc.ui.resources.settingsReading__chapters__heading
-import tech.ghemotoc.ui.signin.legalPage
-import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The list. @param modifier size and padding from the frame. */
@@ -68,13 +61,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
     // Nothing here is for a visitor: after logging out the Profile tab shows the ways in.
     LaunchedEffect(signInState) { if (signInState == SignInState.SignedOut) navigator.back() }
     SettingsFrame(stringResource(Res.string.account__settings__heading), modifier) {
-        AppPages()
-        SectionTitle(
-            stringResource(Res.string.appProfile__onWebsite, GhemotocBrand.siteDomain),
-            Modifier.padding(top = GhemotocSpace.small),
-        )
-        WebsitePages()
-        HintLine(stringResource(Res.string.appProfile__opensInBrowser))
+        PageList()
         LogOut()
     }
 }
@@ -84,72 +71,65 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 fun SettingsPartScreen(page: SettingsPage, modifier: Modifier = Modifier) {
     when (page) {
         SettingsPage.EditProfile -> EditProfileScreen(modifier)
+        SettingsPage.EmailAndSignIn -> EmailAndSignInScreen(modifier)
+        SettingsPage.ChangeEmail -> ChangeEmailScreen(modifier)
+        SettingsPage.Appearance -> AppearanceScreen(modifier)
         SettingsPage.Reading -> ReadingLookScreen(modifier)
         SettingsPage.Notifications -> EmailSettingsScreen(modifier)
         SettingsPage.Privacy -> PrivacyScreen(modifier)
         SettingsPage.Messages -> MessageSettingsScreen(modifier)
         SettingsPage.BlockedAccounts -> BlockedAccountsScreen(modifier)
+        SettingsPage.Language -> LanguageScreen(modifier)
+        SettingsPage.StoryLanguages -> StoryLanguagesScreen(modifier)
+        SettingsPage.DownloadData -> DownloadDataScreen(modifier)
+        SettingsPage.Help -> HelpScreen(modifier)
+        SettingsPage.HelpCenter -> HelpCenterScreen(modifier)
+        SettingsPage.SupportRequests -> SupportRequestsScreen(modifier)
+        SettingsPage.ContactUs -> ContactScreen(modifier)
+        SettingsPage.Legal -> LegalListScreen(modifier)
         SettingsPage.DeleteAccount -> DeleteAccountScreen(modifier)
     }
 }
 
-/** A row of the first list. */
-private class PageRow(val page: SettingsPage, val icon: ImageVector, val title: StringResource)
-
-private val pageRows = listOf(
-    PageRow(SettingsPage.EditProfile, GhemotocIcons.Pen, Res.string.common__nav__editProfile),
-    PageRow(SettingsPage.Reading, GhemotocIcons.Book, Res.string.settingsReading__chapters__heading),
-    PageRow(SettingsPage.Notifications, GhemotocIcons.Bell, Res.string.notifications__emailSettings__heading),
-    PageRow(SettingsPage.Privacy, GhemotocIcons.Shield, Res.string.privacy__settings__heading),
-    PageRow(SettingsPage.Messages, GhemotocIcons.Messages, Res.string.common__nav__messages),
-    PageRow(SettingsPage.BlockedAccounts, GhemotocIcons.Block, Res.string.people__settings__blockedHeading),
-    PageRow(SettingsPage.DeleteAccount, GhemotocIcons.Bin, Res.string.accountDeletion__settings__heading),
+/**
+ * The pages, in the order of the board. Edit profile opens from the profile itself, blocked accounts
+ * from Privacy and Messages, and deleting the account from Email and sign-in.
+ */
+private val listedPages: List<Pair<SettingsPage, StringResource>> = listOf(
+    SettingsPage.EmailAndSignIn to Res.string.appSettings__emailAndSignIn,
+    SettingsPage.Notifications to Res.string.notifications__emailSettings__heading,
+    SettingsPage.Privacy to Res.string.privacy__settings__heading,
+    SettingsPage.Messages to Res.string.common__nav__messages,
+    SettingsPage.Appearance to Res.string.appearance__eyebrow,
+    SettingsPage.Reading to Res.string.appSettings__reading,
+    SettingsPage.Language to Res.string.common__language__settingsHeading,
+    SettingsPage.DownloadData to Res.string.dataExport__settings__heading,
+    SettingsPage.Help to Res.string.appSettings__helpAndSupport,
+    SettingsPage.Legal to Res.string.legal__sideHeading,
 )
 
-/** The pages in the app. */
+/** The rows, some with what is set now. */
 @Composable
-private fun AppPages() {
+private fun PageList() {
     val navigator = LocalAppNavigator.current
-    Column {
-        pageRows.forEach { row ->
-            SettingRow(
-                stringResource(row.title),
-                onOpen = { navigator.open(AppRoute.SettingsPart(row.page)) },
-                icon = row.icon,
-            )
-        }
-    }
-}
-
-/** A row of the second list. */
-private class WebsiteRow(val address: String, val icon: ImageVector, val title: StringResource)
-
-/**
- * The website's pages, in the app's language where the address carries one (LANG-1): the legal
- * pages and Settings pick the reader's language by themselves.
- */
-private fun websiteRows(isRomanian: Boolean): List<WebsiteRow> {
-    val site = GhemotocBrand.siteUrl
-    val inLanguage = if (isRomanian) "$site/ro" else site
-    return listOf(
-        WebsiteRow("$site/settings", GhemotocIcons.Person, Res.string.appProfile__accountAndData),
-        WebsiteRow("$inLanguage/help", GhemotocIcons.Info, Res.string.common__nav__help),
-        WebsiteRow("$inLanguage/contact", GhemotocIcons.Mail, Res.string.common__nav__contactUs),
-        WebsiteRow(legalPage("terms"), GhemotocIcons.Document, Res.string.common__nav__terms),
-        WebsiteRow(legalPage("privacy"), GhemotocIcons.Lock, Res.string.legal__documents__privacy__name),
-        WebsiteRow(legalPage("guidelines"), GhemotocIcons.People, Res.string.common__nav__guidelines),
-    )
-}
-
-/** What opens in the browser until the app has it. */
-@Composable
-private fun WebsitePages() {
-    val browser = LocalUriHandler.current
-    val isRomanian = interfaceLanguageFor(Locale.current.language) == "ro"
-    Column {
-        websiteRows(isRomanian).forEach { row ->
-            // No arrow: it leaves the app, as the line under the list says.
-            SettingRow(stringResource(row.title), onOpen = { browser.openUri(row.address) }, icon = row.icon, hasArrow = false)
+    val backend = LocalGhemotocBackend.current
+    val look = stringResource(lookName(rememberAppChoices().look))
+    val language = appLanguageName(interfaceLanguage())
+    val audience = rememberAnswer { backend.memberSettings.messages() }?.let { stringResource(messageAudienceName(it.audience)) }
+    SettingsGroup {
+        listedPages.forEach { (page, title) ->
+            row {
+                SettingRow(
+                    stringResource(title),
+                    onOpen = { navigator.open(AppRoute.SettingsPart(page)) },
+                    value = when (page) {
+                        SettingsPage.Messages -> audience
+                        SettingsPage.Appearance -> look
+                        SettingsPage.Language -> language
+                        else -> null
+                    },
+                )
+            }
         }
     }
 }
@@ -161,6 +141,7 @@ private fun LogOut() {
     val scope = rememberCoroutineScope()
     var isLeaving by remember { mutableStateOf(false) }
     var hasFailed by remember { mutableStateOf(false) }
+    if (hasFailed) ProblemLine(stringResource(Res.string.common__nav__logOutFailed))
     ButtonGroup(Modifier.padding(top = GhemotocSpace.large)) {
         QuietButton(
             stringResource(Res.string.common__nav__logOut),
@@ -174,5 +155,4 @@ private fun LogOut() {
             isResting = isLeaving,
         )
     }
-    if (hasFailed) ProblemLine(stringResource(Res.string.common__nav__logOutFailed))
 }

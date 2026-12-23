@@ -64,6 +64,18 @@ interface AuthCalls {
     /** The signed-in account's email address, or null when nobody is signed in. */
     fun signedInEmail(): String?
 
+    /** The account's address and the one waiting for its codes, as the sign-in service has them now. */
+    suspend fun accountEmails(): DataResult<AccountEmails>
+
+    /** Asks for a new address: a six-digit code goes to the old one and to the new one. */
+    suspend fun changeEmail(newEmail: String): AuthAnswer
+
+    /** Hands in the code sent to [address], one of the two. */
+    suspend fun confirmEmailChange(address: String, code: String): AuthAnswer
+
     /** Signs out on this device only. */
     suspend fun signOutHere(): AuthAnswer
+
+    /** Signs out on every other device. */
+    suspend fun signOutElsewhere(): AuthAnswer
 }

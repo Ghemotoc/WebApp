@@ -7,8 +7,6 @@
  */
 package tech.ghemotoc.ui.account
 
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,8 +25,9 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.ui.components.ButtonGroup
-import tech.ghemotoc.ui.components.ContentCard
+import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.MainButton
+import tech.ghemotoc.ui.components.MessagePage
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.longDate
@@ -42,11 +41,8 @@ import tech.ghemotoc.ui.resources.accountDeletion__closing__logOut
 import tech.ghemotoc.ui.resources.accountDeletion__closing__stateText
 import tech.ghemotoc.ui.resources.accountDeletion__closing__stateTitle
 import tech.ghemotoc.ui.resources.common__nav__logOutFailed
-import tech.ghemotoc.ui.settings.DownloadDataLink
-import tech.ghemotoc.ui.settings.SettingsFrame
-import tech.ghemotoc.ui.signin.PageText
-import tech.ghemotoc.ui.theme.GhemotocText
-import tech.ghemotoc.ui.theme.GhemotocTokens
+import tech.ghemotoc.ui.resources.notifications__actions__downloadMyData
+import tech.ghemotoc.ui.settings.DownloadDataWindow
 
 /** The page. @param deleteAfter when the account is deleted for good. */
 @Composable
@@ -54,23 +50,21 @@ internal fun ClosingAccountPage(deleteAfter: Instant, modifier: Modifier) {
     val backend = LocalGhemotocBackend.current
     val scope = rememberCoroutineScope()
     val actions = remember(backend, scope) { ClosingActions(backend, scope) }
-    SettingsFrame(stringResource(Res.string.accountDeletion__closing__heading), modifier, hasBack = false) {
-        ClosingState(deleteAfter)
+    var isDownloading by remember { mutableStateOf(false) }
+    MessagePage(
+        stringResource(Res.string.accountDeletion__closing__stateTitle, longDate(deleteAfter)),
+        modifier,
+        line = stringResource(Res.string.accountDeletion__closing__stateText),
+        hasBack = false,
+    ) {
         actions.problem?.let { ProblemLine(stringResource(it)) }
-        ButtonGroup {
-            MainButton(
-                stringResource(Res.string.accountDeletion__closing__keep),
-                actions::keep,
-                isResting = actions.isBusy,
-            )
-            QuietButton(
-                stringResource(Res.string.accountDeletion__closing__logOut),
-                actions::logOut,
-                isResting = actions.isBusy,
-            )
+        ButtonGroup(isStacked = true) {
+            MainButton(stringResource(Res.string.accountDeletion__closing__keep), actions::keep, isResting = actions.isBusy)
+            QuietButton(stringResource(Res.string.accountDeletion__closing__logOut), actions::logOut, isResting = actions.isBusy)
         }
-        DownloadDataLink()
+        LinkButton(stringResource(Res.string.notifications__actions__downloadMyData), onClick = { isDownloading = true })
     }
+    if (isDownloading) DownloadDataWindow { isDownloading = false }
 }
 
 /** The two ways on, one at a time, and what to say when one didn't work. */
@@ -96,44 +90,23 @@ private class ClosingActions(private val backend: GhemotocBackend, private val s
     }
 }
 
-/** The date, and what it means until then. */
-@Composable
-private fun ClosingState(deleteAfter: Instant) {
-    ContentCard {
-        Text(
-            stringResource(Res.string.accountDeletion__closing__stateTitle, longDate(deleteAfter)),
-            style = GhemotocText.label,
-            color = GhemotocTokens.colors.heading,
-        )
-        PageText(stringResource(Res.string.accountDeletion__closing__stateText))
-    }
-}
-
 /**
  * An account nobody used for 5 years, while it opens again.
  * @param hasFailed true when it couldn't be opened; the button then tries again.
  */
 @Composable
 internal fun ReopeningPage(hasFailed: Boolean, onTryAgain: () -> Unit, modifier: Modifier) {
-    SettingsFrame(stringResource(Res.string.accountDeletion__closing__heading), modifier, hasBack = false) {
-        if (hasFailed) ReopeningFailed(onTryAgain) else ReopeningLine()
-    }
-}
-
-/** "Opening the account again…", read out as it appears. */
-@Composable
-private fun ReopeningLine() {
-    Text(
-        stringResource(Res.string.accountDeletion__closing__keeping),
-        Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        style = GhemotocText.body,
-        color = GhemotocTokens.colors.body,
+    val line = if (hasFailed) Res.string.accountDeletion__closing__keepFailed else Res.string.accountDeletion__closing__keeping
+    MessagePage(
+        stringResource(Res.string.accountDeletion__closing__heading),
+        // The line changes on its own, so a screen reader reads it out.
+        modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        line = stringResource(line),
+        hasBack = false,
+        buttons = if (hasFailed) {
+            { ButtonGroup { MainButton(stringResource(Res.string.accountDeletion__closing__keep), onTryAgain) } }
+        } else {
+            null
+        },
     )
-}
-
-/** It didn't work: say so, and try again. */
-@Composable
-private fun ColumnScope.ReopeningFailed(onTryAgain: () -> Unit) {
-    ProblemLine(stringResource(Res.string.accountDeletion__closing__keepFailed))
-    ButtonGroup { MainButton(stringResource(Res.string.accountDeletion__closing__keep), onTryAgain) }
 }

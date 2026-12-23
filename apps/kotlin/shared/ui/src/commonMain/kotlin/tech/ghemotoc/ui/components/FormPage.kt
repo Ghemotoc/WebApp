@@ -94,6 +94,7 @@ private fun FormTitle(title: String, line: String?) {
  * @param line what to do about it, or null when the title says enough.
  * @param note a small line under the buttons, or null.
  * @param onBack goes back one step inside the screen; null when Back leaves the screen.
+ * @param hasBack false for a page that takes the place of every other.
  * @param buttons the next steps, the main one first; null when there is nothing to press.
  */
 @Composable
@@ -103,9 +104,10 @@ fun MessagePage(
     line: String? = null,
     note: String? = null,
     onBack: (() -> Unit)? = null,
+    hasBack: Boolean = true,
     buttons: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
-    PaperPage(modifier, onBack) {
+    PaperPage(modifier, onBack, hasBack) {
         StartPage {
             StartMessage(title, line, isWholePage = true) {
                 buttons?.invoke(this)
@@ -130,14 +132,14 @@ fun SmallLine(text: String, modifier: Modifier = Modifier) {
 
 /** Paper from edge to edge with only Back at its top; the page's title stands on the page itself. */
 @Composable
-private fun PaperPage(modifier: Modifier, onBack: (() -> Unit)?, content: @Composable () -> Unit) {
+private fun PaperPage(modifier: Modifier, onBack: (() -> Unit)?, hasBack: Boolean = true, content: @Composable () -> Unit) {
     // safeDrawing counts the open keyboard too, so the field being typed in stays in view.
     val belowTheBar = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
     val paper = GhemotocTokens.colors.paper
     if (onBack != null) OnSystemBack(onBack)
     Column(modifier.fillMaxSize().background(paper)) {
         StatusBarStrip(paper)
-        if (LocalDrawsBackButton.current) ScreenTopBar(background = paper, onBack = onBack)
+        if (hasBack && LocalDrawsBackButton.current) ScreenTopBar(background = paper, onBack = onBack)
         Box(Modifier.weight(1f).fillMaxWidth().windowInsetsPadding(belowTheBar)) { content() }
     }
 }

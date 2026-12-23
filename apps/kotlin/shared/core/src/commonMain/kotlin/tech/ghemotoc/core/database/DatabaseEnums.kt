@@ -344,6 +344,29 @@ enum class StoryVisibility {
     @SerialName("private") PRIVATE,
 }
 
+/** The database enum support_ticket_category. */
+@Serializable
+enum class SupportTicketCategory {
+    @SerialName("account") ACCOUNT,
+    @SerialName("writing") WRITING,
+    @SerialName("reading") READING,
+    @SerialName("safety_question") SAFETY_QUESTION,
+    @SerialName("school_or_university") SCHOOL_OR_UNIVERSITY,
+    @SerialName("bug") BUG,
+    @SerialName("other") OTHER,
+}
+
+/** The database enum support_ticket_status. */
+@Serializable
+enum class SupportTicketStatus {
+    @SerialName("new") NEW,
+    @SerialName("open") OPEN,
+    @SerialName("pending_on_user") PENDING_ON_USER,
+    @SerialName("on_hold") ON_HOLD,
+    @SerialName("solved") SOLVED,
+    @SerialName("closed") CLOSED,
+}
+
 /** The database enum tag_status. */
 @Serializable
 enum class TagStatus {

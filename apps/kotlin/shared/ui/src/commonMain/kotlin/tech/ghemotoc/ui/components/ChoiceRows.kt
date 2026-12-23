@@ -1,93 +1,140 @@
 /*
- * Rows a member picks from or switches (APPS-ME-1; boards J03, J09 and X20).
- * Who calls it: Settings and Edit shelf.
- * What it calls next: Material's radio button and switch, in the generated colours.
+ * Rows a member picks from or switches (APPS-ME-1; redrawn as rows of a list in S1-E16-22, boards
+ * J03, J05 and J09).
+ * Who calls it: Settings, Edit shelf, the publish window and every other list of choices.
+ * What it calls next: ListRow, which gives the height, the room and the line under the row.
  *
  * The whole row is the control, so it is easy to hit and a screen reader reads its words and its
  * state together; the circle or switch inside is only a picture of it.
  */
 package tech.ghemotoc.ui.components
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import tech.ghemotoc.ui.theme.GhemotocFixed
+import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** One of a few choices. */
+/** The words of a choice or a switch. */
 @Composable
-fun ChoiceRow(text: String, isPicked: Boolean, onPick: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .selectable(selected = isPicked, role = Role.RadioButton, onClick = onPick)
-            .heightIn(min = GhemotocSize.touch),
-        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RadioButton(selected = isPicked, onClick = null)
-        Text(text, style = GhemotocText.body, color = GhemotocTokens.colors.body)
-    }
-}
+private fun choiceLook(isLocked: Boolean = false) = RowLook(
+    GhemotocText.body,
+    if (isLocked) GhemotocTokens.colors.meta else GhemotocTokens.colors.heading,
+    GhemotocText.meta,
+)
 
 /**
- * A heading with its choices under it.
+ * One of a few choices. A screen uses ChoiceRows, which also tells screen readers they belong together.
  *
- * @param choices what can be picked, in order.
- * @param nameOf the words for a choice.
- * @param hint a help line under the choices.
+ * @param hint what the choice means, under its name.
  */
 @Composable
-fun <T> ChoiceGroup(
-    title: String,
-    choices: List<T>,
-    picked: T,
-    nameOf: @Composable (T) -> String,
-    onPick: (T) -> Unit,
-    hint: String? = null,
+fun ChoiceRow(text: String, isPicked: Boolean, hint: String? = null, onPick: () -> Unit) {
+    ListRow(
+        text,
+        line = hint,
+        look = choiceLook(),
+        onOpen = null,
+        modifier = Modifier.selectable(selected = isPicked, role = Role.RadioButton, onClick = onPick),
+        before = { PickMark(isPicked) },
+    )
+}
+
+/**
+ * The choices under each other, with a line between them.
+ *
+ * @param picked the one in use, or null before there is one.
+ * @param nameOf the words for a choice.
+ * @param hintOf what a choice means, or null.
+ */
+@Composable
+fun <Choice> ChoiceRows(
+    choices: List<Choice>,
+    picked: Choice?,
+    nameOf: @Composable (Choice) -> String,
+    hintOf: @Composable (Choice) -> String? = { null },
+    onPick: (Choice) -> Unit,
 ) {
     Column(Modifier.selectableGroup()) {
-        SectionTitle(title, Modifier.padding(bottom = GhemotocSpace.tiny))
-        choices.forEach { choice -> ChoiceRow(nameOf(choice), isPicked = choice == picked) { onPick(choice) } }
-        if (hint != null) HintLine(hint, Modifier.padding(top = GhemotocSpace.tiny))
+        choices.forEachIndexed { place, choice ->
+            RowInGroup(isLast = place == choices.lastIndex) {
+                ChoiceRow(nameOf(choice), isPicked = choice == picked, hintOf(choice)) { onPick(choice) }
+            }
+        }
     }
 }
 
 /**
- * One thing that is on or off, with what it means under it.
+ * One thing that is on or off.
  *
+ * @param hint what it means, or null when the name says enough.
  * @param isLocked true when it can't be changed here; the hint then says why.
  */
 @Composable
 fun SwitchRow(text: String, hint: String?, isOn: Boolean, onChange: (Boolean) -> Unit, isLocked: Boolean = false) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .toggleable(value = isOn, enabled = !isLocked, role = Role.Switch, onValueChange = onChange)
-            .heightIn(min = GhemotocSize.rowShort)
-            .padding(vertical = GhemotocSpace.small),
-        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
-            Text(text, style = GhemotocText.label, color = GhemotocTokens.colors.heading)
-            if (hint != null) HintLine(hint)
+    ListRow(
+        text,
+        line = hint,
+        look = choiceLook(isLocked),
+        onOpen = null,
+        modifier = Modifier.toggleable(value = isOn, enabled = !isLocked, role = Role.Switch, onValueChange = onChange),
+        after = { SwitchMark(isOn, isLocked) },
+    )
+}
+
+/** The circle; picked, it is filled and has a tick, so the color isn't the only sign. */
+@Composable
+private fun PickMark(isPicked: Boolean) {
+    val colors = GhemotocTokens.colors
+    val look = if (isPicked) {
+        Modifier.background(colors.chipOn, CircleShape)
+    } else {
+        Modifier.border(GhemotocFixed.lineThick, colors.controlBorder, CircleShape)
+    }
+    Box(Modifier.size(GhemotocSize.pickMark).then(look), contentAlignment = Alignment.Center) {
+        if (isPicked) {
+            Icon(GhemotocIcons.Check, contentDescription = null, Modifier.size(GhemotocSize.pickTick), tint = colors.chipOnText)
         }
-        Switch(checked = isOn, onCheckedChange = null, enabled = !isLocked)
+    }
+}
+
+/** The switch: its knob stands at the end when it is on. */
+@Composable
+private fun SwitchMark(isOn: Boolean, isLocked: Boolean) {
+    val colors = GhemotocTokens.colors
+    val fill = when {
+        !isOn -> Color.Transparent
+        isLocked -> colors.meta
+        else -> colors.chipOn
+    }
+    val edge = if (isOn) fill else colors.controlBorder
+    Box(
+        Modifier
+            .size(GhemotocSize.switchWidth, GhemotocSize.switchHeight)
+            .background(fill, CircleShape)
+            .border(GhemotocFixed.lineThick, edge, CircleShape)
+            .padding(horizontal = GhemotocSpace.tiny),
+        contentAlignment = if (isOn) Alignment.CenterEnd else Alignment.CenterStart,
+    ) {
+        Box(
+            Modifier.size(GhemotocSize.switchKnob).background(if (isOn) colors.chipOnText else colors.controlBorder, CircleShape),
+        )
     }
 }

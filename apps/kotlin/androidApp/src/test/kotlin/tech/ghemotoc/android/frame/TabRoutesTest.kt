@@ -101,6 +101,10 @@ class PushedScreenTest {
         AppRoute.EditShelf(shelfId = "7d0c"),
         AppRoute.LibraryList(listName = "saved"),
         AppRoute.Following,
+        AppRoute.HelpTopic(topic = "Writing & rights"),
+        AppRoute.HelpPage(entryKey = "schedule-a-chapter"),
+        AppRoute.SupportRequest(number = 1042),
+        AppRoute.LegalDocument(slug = "privacy"),
     ) + SettingsPage.entries.map { AppRoute.SettingsPart(it) }
 
     @Test

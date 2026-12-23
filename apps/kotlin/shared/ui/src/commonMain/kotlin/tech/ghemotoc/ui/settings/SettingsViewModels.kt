@@ -42,6 +42,12 @@ class EditProfileViewModel(backend: GhemotocBackend) : ViewModel() {
         EditProfileModel(viewModelScope, backend.session.signInState, backend.myProfile, backend.memberSettings)
 }
 
+/** Change email. */
+class ChangeEmailViewModel(backend: GhemotocBackend) : ViewModel() {
+    /** Its state and actions. */
+    val model = ChangeEmailModel(viewModelScope, backend, now = { Clock.System.now() })
+}
+
 /** Delete account. */
 class DeleteAccountViewModel(backend: GhemotocBackend) : ViewModel() {
     /** Its state and actions. */

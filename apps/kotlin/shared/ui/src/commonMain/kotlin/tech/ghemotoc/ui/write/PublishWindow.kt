@@ -7,9 +7,8 @@
  */
 package tech.ghemotoc.ui.write
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import kotlin.time.Clock
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ChapterPlace
 import tech.ghemotoc.data.ChapterStage
@@ -32,6 +32,7 @@ import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.SettingRow
+import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.components.SwitchRow
 import tech.ghemotoc.ui.components.TabsRow
 import tech.ghemotoc.ui.components.WindowPage
@@ -61,7 +62,6 @@ import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.theme.GhemotocSize
-import kotlin.time.Clock
 
 /**
  * What the window can do.
@@ -169,12 +169,15 @@ private fun DraftChoices(chapter: ChapterStanding, choices: PublishChoices) {
         picked = if (choices.isLater) 1 else 0,
         onPick = { choices.isLater = it == 1 },
     )
-    Column {
-        if (choices.isLater) WhenRows(choices)
-        LastChapterSwitch(chapter.last, choices.isLast(chapter)) { choices.pickedLast = it }
-        // Nobody hears of a chapter in a private story, or of a writer without followers.
-        if (chapter.followersToTell != 0 && !chapter.isStoryPrivate) {
-            SwitchRow(tellText(chapter.followersToTell), hint = null, choices.tellsFollowers, onChange = { choices.tellsFollowers = it })
+    // Nobody hears of a chapter in a private story, or of a writer without followers.
+    val canTell = chapter.followersToTell != 0 && !chapter.isStoryPrivate
+    SettingsGroup {
+        if (choices.isLater) row { WhenRows(choices) }
+        if (chapter.last.takesMark) {
+            row { LastChapterSwitch(chapter.last, choices.isLast(chapter)) { choices.pickedLast = it } }
+        }
+        if (canTell) {
+            row { SwitchRow(tellText(chapter.followersToTell), hint = null, choices.tellsFollowers, onChange = { choices.tellsFollowers = it }) }
         }
     }
 }
@@ -191,9 +194,7 @@ private fun WhenRows(choices: PublishChoices) {
     val days = remember { daysToPick(Clock.System.now()) }
     SettingRow(stringResource(Res.string.editor__publish__date), { toggle(OpenPicker.Day) }, value = pickedDayText(choices.time.day))
     if (open == OpenPicker.Day) DayPicker(choices.time, days, { choices.time = it }, close)
-    LastRow {
-        SettingRow(stringResource(Res.string.appWrite__publishing__time), { toggle(OpenPicker.Clock) }, value = clockText(choices.time))
-    }
+    SettingRow(stringResource(Res.string.appWrite__publishing__time), { toggle(OpenPicker.Clock) }, value = clockText(choices.time))
     if (open == OpenPicker.Clock) ClockPicker(choices.time, { choices.time = it }, close)
     timeAfterSkippedHour(choices.time)?.let {
         HintLine(stringResource(Res.string.editor__publish__skippedHourNote, clockText(it)))
@@ -202,8 +203,12 @@ private fun WhenRows(choices: PublishChoices) {
 
 /** The mark on a chapter that is scheduled or out: a press saves at once. */
 @Composable
-private fun MarkSwitch(mark: LastChapterMark?, isBusy: Boolean, actions: PublishActions) =
+private fun MarkSwitch(mark: LastChapterMark?, isBusy: Boolean, actions: PublishActions) = LastRow {
     LastChapterSwitch(mark, isOn = mark?.isLast == true, isBusy) { actions.run(PublishStep.MarkLast(it)) }
+}
+
+/** True when the chapter has the mark or can take it; false also when that couldn't be read. */
+private val LastChapterMark?.takesMark: Boolean get() = this != null && (canMark || isLast)
 
 /**
  * "Last chapter", with what it means once it is on. Nothing when this chapter can't take the mark.
@@ -212,7 +217,7 @@ private fun MarkSwitch(mark: LastChapterMark?, isBusy: Boolean, actions: Publish
  */
 @Composable
 private fun LastChapterSwitch(mark: LastChapterMark?, isOn: Boolean, isBusy: Boolean = false, onChange: (Boolean) -> Unit) {
-    if (mark == null || !(mark.canMark || mark.isLast)) return
+    if (mark == null || !mark.takesMark) return
     SwitchRow(stringResource(Res.string.appWrite__publishing__lastChapter), lastChapterHint(mark, isOn), isOn, onChange, isLocked = isBusy)
 }
 

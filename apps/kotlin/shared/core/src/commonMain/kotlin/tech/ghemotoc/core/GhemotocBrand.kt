@@ -8,6 +8,10 @@ object GhemotocBrand {
     const val siteDomain = "ghemotoc.tech"
     const val contactEmail = "hello@ghemotoc.tech"
     const val supportEmail = "hello@ghemotoc.tech"
+    const val privacyEmail = "hello@ghemotoc.tech"
+    const val authoritiesEmail = "hello@ghemotoc.tech"
+    const val operatorName = "Robert Marian Stănescu"
+    const val operatorAddress = "Skogängsvägen 9b Lgh 1117 16349 Spånga, Stockholm, Sweden"
     const val socialHandle = "@writeonghemotoc"
     const val siteUrl = "https://ghemotoc.tech"
 }

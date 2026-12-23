@@ -367,6 +367,26 @@ object GhemotocSize {
     val pictureBox: Dp
         @Composable get() = 160.dp
 
+    /** The circle in front of one of several choices. */
+    val pickMark: Dp
+        @Composable get() = 20.dp
+
+    /** The tick in that circle. */
+    val pickTick: Dp
+        @Composable get() = 12.dp
+
+    /** A switch at the end of a row. */
+    val switchWidth: Dp
+        @Composable get() = 44.dp
+
+    /** The same switch from top to foot. */
+    val switchHeight: Dp
+        @Composable get() = 24.dp
+
+    /** The round part of a switch that moves. */
+    val switchKnob: Dp
+        @Composable get() = 16.dp
+
     /** The least width of a list's dot or number. */
     val listMark: Dp
         @Composable get() = 24.dp

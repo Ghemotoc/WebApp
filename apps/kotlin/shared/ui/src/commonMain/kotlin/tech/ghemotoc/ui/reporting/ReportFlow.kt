@@ -1,5 +1,6 @@
 /*
- * The steps of a report: why, details, sent (APPS-HUB-2; boards J12, J12b and J12c).
+ * The steps of a report: one form, a second one only for copied text, then sent (APPS-HUB-2; one
+ * form since S1-E16-22; boards J12, J12b and J12c).
  * Who calls it: ReportSheet, which draws the step it is on.
  * What it calls next: ReportRepository.report() → report_item(), which refuses one's own items
  * and applies the hourly limit.
@@ -35,15 +36,15 @@ const val REPORT_DETAILS_MAX_LENGTH = 2_000
 data class ReportedItem(val type: ReportableType, val reference: String, val label: String)
 
 /** Why a report didn't go through, in the words of the website's form. */
-enum class ReportFailure { DetailsTooLong, SignedOut, Refused, TooMany, Paused, Unreachable }
+enum class ReportFailure { ReasonMissing, DetailsTooLong, SignedOut, Refused, TooMany, Paused, Unreachable }
 
 /** The step on screen. */
 sealed interface ReportStep {
-    /** Pick a reason. */
-    data object Reasons : ReportStep
+    /** The reason and anything else worth saying. */
+    data object Form : ReportStep
 
-    /** Add details for [reason] and send. */
-    data class Details(val reason: ReportReason) : ReportStep
+    /** Where the text was copied from; only the reason "Copied from a published work" asks. */
+    data object CopiedText : ReportStep
 
     /** The confirmation of receipt (DSA art. 16(4)). */
     data class Sent(val receipt: ReportReceipt) : ReportStep
@@ -52,18 +53,23 @@ sealed interface ReportStep {
 /**
  * Everything the sheet draws.
  *
- * @property details what the member typed; kept when they go back to pick another reason.
+ * @property reason why, or null before one is picked.
+ * @property details what the member typed.
  * @property copiedWork where the text was copied from, for the one reason that asks.
  * @property isSending true while the report is on its way.
  * @property failure what went wrong with the last try.
  */
 data class ReportState(
-    val step: ReportStep = ReportStep.Reasons,
+    val step: ReportStep = ReportStep.Form,
+    val reason: ReportReason? = null,
     val details: String = "",
     val copiedWork: CopiedWork = CopiedWork(),
     val isSending: Boolean = false,
     val failure: ReportFailure? = null,
-)
+) {
+    /** True when the form's button leads to the questions about the copied text. */
+    val hasNextStep: Boolean get() = step == ReportStep.Form && reason == ReportReason.COPIED_PUBLISHED_WORK
+}
 
 /** The words for a failed call: what the member can do about it. */
 internal fun reportFailureFor(problem: DataProblem): ReportFailure = when (problem) {
@@ -87,12 +93,14 @@ class ReportFlow(private val scope: CoroutineScope, private val reports: ReportR
     /** What the sheet draws. */
     val state: StateFlow<ReportState> = current.asStateFlow()
 
-    /** A reason was picked: on to the details. */
-    fun pickReason(reason: ReportReason) = current.update { it.copy(step = ReportStep.Details(reason)) }
+    /** A reason was picked, or another one. */
+    fun pickReason(reason: ReportReason) = current.update {
+        if (it.isSending) it else it.copy(reason = reason, failure = null)
+    }
 
-    /** Back to the reasons, with the typed details kept. Ignored while the report is on its way. */
-    fun backToReasons() = current.update {
-        if (it.isSending) it else it.copy(step = ReportStep.Reasons, failure = null)
+    /** Back to the form, with everything typed kept. Ignored while the report is on its way. */
+    fun backToForm() = current.update {
+        if (it.isSending) it else it.copy(step = ReportStep.Form, failure = null)
     }
 
     /** The member typed; the last problem no longer applies. What is on its way can't change. */
@@ -111,20 +119,27 @@ class ReportFlow(private val scope: CoroutineScope, private val reports: ReportR
      */
     fun close() = current.update { if (it.step is ReportStep.Sent) ReportState() else it }
 
-    /** Checks the details, then sends the report about [item]. A double tap sends it once. */
+    /** Checks the form, then sends the report about [item]. A double tap sends it once. */
     fun send(item: ReportedItem) {
-        // Step 1: only the details step sends, and only one report at a time.
+        // Step 1: only one report at a time, and none after the receipt.
         val state = current.value
-        val reason = (state.step as? ReportStep.Details)?.reason ?: return
-        if (state.isSending) return
+        if (state.isSending || state.step is ReportStep.Sent) return
 
-        // Step 2: too long is caught here, so nothing typed is lost to a refusal.
-        if (state.details.trim().length > REPORT_DETAILS_MAX_LENGTH) {
-            current.value = state.copy(failure = ReportFailure.DetailsTooLong)
+        // Step 2: what is missing or too long is caught here, so nothing typed is lost to a refusal.
+        val reason = state.reason
+        if (reason == null || state.details.trim().length > REPORT_DETAILS_MAX_LENGTH) {
+            val failure = if (reason == null) ReportFailure.ReasonMissing else ReportFailure.DetailsTooLong
+            current.value = state.copy(failure = failure)
             return
         }
 
-        // Step 3: send, then show the receipt or what went wrong.
+        // Step 3: copied text has questions of its own first.
+        if (state.hasNextStep) {
+            current.value = state.copy(step = ReportStep.CopiedText, failure = null)
+            return
+        }
+
+        // Step 4: send, then show the receipt or what went wrong.
         current.value = state.copy(isSending = true, failure = null)
         scope.launch {
             val answer = reports.report(item.type, item.reference, reason, state.details, state.copiedWork)

@@ -1,5 +1,6 @@
 /*
- * Settings › How chapters look (APPS-ME-1; board J34, story S1-E4-02 on the website).
+ * Settings › Reading: how chapters look (APPS-ME-1; as rows since S1-E16-22; board J34, story
+ * S1-E4-02 on the website).
  * Who calls it: SettingsPartScreen.
  * What it calls next: ReadingSettingsKeeper, the same settings as Aa in the reader, so a change
  * here shows there at once.
@@ -12,13 +13,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.DpSize
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
@@ -30,11 +29,13 @@ import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ReadingSettings
 import tech.ghemotoc.data.ReadingSettingsChange
 import tech.ghemotoc.data.TimeLeftPlace
-import tech.ghemotoc.ui.components.ChoiceGroup
-import tech.ghemotoc.ui.components.HintLine
+import tech.ghemotoc.ui.components.PickChoice
+import tech.ghemotoc.ui.components.PickRow
 import tech.ghemotoc.ui.components.ProblemLine
 import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.SettingsGroup
 import tech.ghemotoc.ui.components.SwitchRow
+import tech.ghemotoc.ui.components.TabsRow
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.reading.SizeSlider
@@ -45,30 +46,25 @@ import tech.ghemotoc.ui.reading.paperName
 import tech.ghemotoc.ui.reading.readingTextSize
 import tech.ghemotoc.ui.reading.readingTextStyle
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appProfile__stories
+import tech.ghemotoc.ui.resources.appReader__font
+import tech.ghemotoc.ui.resources.appSettings__reading
 import tech.ghemotoc.ui.resources.readingSettings__settings__followDevice
 import tech.ghemotoc.ui.resources.readingSettings__settings__lineSpacing
 import tech.ghemotoc.ui.resources.readingSettings__settings__lineWidth
-import tech.ghemotoc.ui.resources.readingSettings__settings__paper
 import tech.ghemotoc.ui.resources.readingSettings__settings__saveFailed
 import tech.ghemotoc.ui.resources.readingSettings__settings__spacings__compact
 import tech.ghemotoc.ui.resources.readingSettings__settings__spacings__normal
 import tech.ghemotoc.ui.resources.readingSettings__settings__spacings__wide
-import tech.ghemotoc.ui.resources.readingSettings__settings__textSize
 import tech.ghemotoc.ui.resources.readingSettings__settings__textSizeFromDevice
 import tech.ghemotoc.ui.resources.readingSettings__settings__textSizeValue
 import tech.ghemotoc.ui.resources.readingSettings__settings__timeLeft
 import tech.ghemotoc.ui.resources.readingSettings__settings__timeLeftBar
-import tech.ghemotoc.ui.resources.readingSettings__settings__timeLeftHint
 import tech.ghemotoc.ui.resources.readingSettings__settings__timeLeftPage
-import tech.ghemotoc.ui.resources.readingSettings__settings__typeface
 import tech.ghemotoc.ui.resources.readingSettings__settings__widths__medium
 import tech.ghemotoc.ui.resources.readingSettings__settings__widths__narrow
 import tech.ghemotoc.ui.resources.readingSettings__settings__widths__wide
-import tech.ghemotoc.ui.resources.settingsReading__chapters__heading
-import tech.ghemotoc.ui.resources.settingsReading__chapters__intro
-import tech.ghemotoc.ui.resources.settingsReading__chapters__preview
 import tech.ghemotoc.ui.resources.settingsReading__chapters__previewText
-import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.theme.GhemotocFixed
@@ -82,9 +78,8 @@ import tech.ghemotoc.ui.theme.phoneTextScale
 internal fun ReadingLookScreen(modifier: Modifier) {
     val keeper = LocalGhemotocBackend.current.readingSettings
     val state by keeper.state.collectAsStateWithLifecycle()
-    val title = stringResource(Res.string.settingsReading__chapters__heading)
+    val title = stringResource(Res.string.appSettings__reading)
     SettingsFrame(title, modifier) {
-        PageText(stringResource(Res.string.settingsReading__chapters__intro))
         when {
             state.isLoaded -> {
                 if (state.couldNotSave) ProblemLine(stringResource(Res.string.readingSettings__settings__saveFailed))
@@ -101,32 +96,12 @@ internal fun ReadingLookScreen(modifier: Modifier) {
 private fun LookControls(settings: ReadingSettings, onChange: (ReadingSettingsChange) -> Unit) {
     // The preview and the slider both need the window's width: small windows start with smaller text.
     val window = windowSize()
-    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.section)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
+        SectionTitle(stringResource(Res.string.appProfile__stories))
         Preview(settings, window)
-        ChoiceGroup(
-            stringResource(Res.string.readingSettings__settings__paper),
-            ReadingPaper.entries,
-            settings.paper,
-            { stringResource(paperName(it)) },
-            onPick = { paper -> onChange { it.copy(paper = paper) } },
-        )
-        ChoiceGroup(
-            stringResource(Res.string.readingSettings__settings__typeface),
-            fontsInOrder,
-            settings.font,
-            { stringResource(fontName(it)) },
-            onPick = { font -> onChange { it.copy(font = font) } },
-        )
-        TextSize(settings, window, onChange)
-        SpacingAndWidth(settings, onChange)
-        ChoiceGroup(
-            stringResource(Res.string.readingSettings__settings__timeLeft),
-            TimeLeftPlace.entries,
-            settings.timeLeft,
-            { stringResource(timeLeftName(it)) },
-            onPick = { place -> onChange { it.copy(timeLeft = place) } },
-            hint = stringResource(Res.string.readingSettings__settings__timeLeftHint),
-        )
+        TextSizeSlider(settings, window, onChange)
+        PaperTabs(settings, onChange)
+        TextRows(settings, window, onChange)
     }
 }
 
@@ -135,66 +110,78 @@ private fun LookControls(settings: ReadingSettings, onChange: (ReadingSettingsCh
 private fun Preview(settings: ReadingSettings, window: DpSize) {
     val paper = paperColours(settings.paper)
     val shape = RoundedCornerShape(GhemotocRadii.card)
-    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
-        SectionTitle(stringResource(Res.string.settingsReading__chapters__preview))
-        Text(
-            stringResource(Res.string.settingsReading__chapters__previewText),
-            Modifier
-                .fillMaxWidth()
-                .background(paper.page, shape)
-                .border(GhemotocFixed.line, GhemotocTokens.colors.border, shape)
-                .padding(GhemotocSpace.cardInside),
-            style = readingTextStyle(settings, window),
-            color = paper.words,
-        )
-    }
+    Text(
+        stringResource(Res.string.settingsReading__chapters__previewText),
+        Modifier
+            .fillMaxWidth()
+            .background(paper.page, shape)
+            .border(GhemotocFixed.line, GhemotocTokens.colors.border, shape)
+            .padding(GhemotocSpace.cardInside),
+        style = readingTextStyle(settings, window),
+        color = paper.words,
+    )
 }
 
-/** The slider, and the switch that follows the phone's own text size. */
+/** The size of the text; moving it stops following the phone. */
 @Composable
-private fun TextSize(settings: ReadingSettings, window: DpSize, onChange: (ReadingSettingsChange) -> Unit) {
+private fun TextSizeSlider(settings: ReadingSettings, window: DpSize, onChange: (ReadingSettingsChange) -> Unit) {
     val size = readingTextSize(settings, phoneTextScale(), window)
-    val isFromDevice = settings.textSize == null
-    val label = stringResource(Res.string.readingSettings__settings__textSize)
-    val value = stringResource(
-        if (isFromDevice) {
-            Res.string.readingSettings__settings__textSizeFromDevice
-        } else {
-            Res.string.readingSettings__settings__textSizeValue
-        },
-        size,
-    )
-    Column {
-        SectionTitle(label)
-        HintLine(value, Modifier.clearAndSetSemantics { })
-        SizeSlider(size, spokenSize = value) { picked -> onChange { it.copy(textSize = picked) } }
-        SwitchRow(
-            stringResource(Res.string.readingSettings__settings__followDevice),
-            hint = null,
-            isOn = isFromDevice,
-            // Turned off, the text keeps the size it has now, so nothing jumps.
-            onChange = { follows -> onChange { it.copy(textSize = if (follows) null else size) } },
-        )
+    val spoken = if (settings.textSize == null) {
+        Res.string.readingSettings__settings__textSizeFromDevice
+    } else {
+        Res.string.readingSettings__settings__textSizeValue
     }
+    SizeSlider(size, stringResource(spoken, size)) { picked -> onChange { it.copy(textSize = picked) } }
 }
 
-/** How far apart the lines are and how wide the column is. */
+/** The color of the page. */
 @Composable
-private fun SpacingAndWidth(settings: ReadingSettings, onChange: (ReadingSettingsChange) -> Unit) {
-    ChoiceGroup(
-        stringResource(Res.string.readingSettings__settings__lineSpacing),
-        ReadingLineSpacing.entries,
-        settings.lineSpacing,
-        { stringResource(spacingName(it)) },
-        onPick = { spacing -> onChange { it.copy(lineSpacing = spacing) } },
+private fun PaperTabs(settings: ReadingSettings, onChange: (ReadingSettingsChange) -> Unit) {
+    val papers = ReadingPaper.entries
+    TabsRow(
+        papers.map { stringResource(paperName(it)) },
+        picked = papers.indexOf(settings.paper),
+        onPick = { place -> onChange { it.copy(paper = papers[place]) } },
     )
-    ChoiceGroup(
-        stringResource(Res.string.readingSettings__settings__lineWidth),
-        ReadingLineWidth.entries,
-        settings.lineWidth,
-        { stringResource(widthName(it)) },
-        onPick = { width -> onChange { it.copy(lineWidth = width) } },
-    )
+}
+
+/** The rest, a row each. */
+@Composable
+private fun TextRows(settings: ReadingSettings, window: DpSize, onChange: (ReadingSettingsChange) -> Unit) {
+    val size = readingTextSize(settings, phoneTextScale(), window)
+    val fonts = fontsInOrder.map { PickChoice(it, stringResource(fontName(it))) }
+    val spacings = ReadingLineSpacing.entries.map { PickChoice(it, stringResource(spacingName(it))) }
+    val widths = ReadingLineWidth.entries.map { PickChoice(it, stringResource(widthName(it))) }
+    val places = TimeLeftPlace.entries.map { PickChoice(it, stringResource(timeLeftName(it))) }
+    SettingsGroup {
+        row {
+            SwitchRow(
+                stringResource(Res.string.readingSettings__settings__followDevice),
+                hint = null,
+                isOn = settings.textSize == null,
+                // Turned off, the text keeps the size it has now, so nothing jumps.
+                onChange = { follows -> onChange { it.copy(textSize = if (follows) null else size) } },
+            )
+        }
+        row {
+            PickRow(stringResource(Res.string.appReader__font), fonts, settings.font) { font -> onChange { it.copy(font = font) } }
+        }
+        row {
+            PickRow(stringResource(Res.string.readingSettings__settings__lineSpacing), spacings, settings.lineSpacing) { spacing ->
+                onChange { it.copy(lineSpacing = spacing) }
+            }
+        }
+        row {
+            PickRow(stringResource(Res.string.readingSettings__settings__lineWidth), widths, settings.lineWidth) { width ->
+                onChange { it.copy(lineWidth = width) }
+            }
+        }
+        row {
+            PickRow(stringResource(Res.string.readingSettings__settings__timeLeft), places, settings.timeLeft) { place ->
+                onChange { it.copy(timeLeft = place) }
+            }
+        }
+    }
 }
 
 private fun spacingName(spacing: ReadingLineSpacing): StringResource = when (spacing) {

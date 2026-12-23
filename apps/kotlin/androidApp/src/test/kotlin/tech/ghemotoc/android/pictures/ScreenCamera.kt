@@ -34,6 +34,7 @@ import org.robolectric.android.controller.ActivityController
 import org.robolectric.shadows.ShadowChoreographer
 import tech.ghemotoc.android.frame.PhoneFrame
 import tech.ghemotoc.android.frame.pushedScreenRoute
+import tech.ghemotoc.android.signin.FakeAuth
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.SessionRepository
@@ -91,7 +92,7 @@ data class Shot(
 
 /** Opens the app on [shot]'s screen as this person and saves the picture. */
 fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
-    val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, tables = database)
+    val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, tables = database, auth = FakeAuth())
     val app = openApp(shot, backend)
     shot.searchFor?.let { app.typeAndSend(it) }
     if (shot.taps.isNotEmpty()) app.measureParts()

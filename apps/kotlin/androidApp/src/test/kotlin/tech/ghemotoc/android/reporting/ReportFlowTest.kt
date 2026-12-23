@@ -20,6 +20,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import tech.ghemotoc.core.database.ReportReason
 import tech.ghemotoc.core.database.ReportableType
+import tech.ghemotoc.data.CopiedWork
 import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
@@ -59,7 +60,22 @@ class ReportFlowTest {
     @Test
     fun `nothing is sent before a reason is picked`() {
         flow.send(story)
+        assertEquals(ReportFailure.ReasonMissing, flow.state.value.failure)
         assertEquals(emptyList(), database.sent)
+        flow.pickReason(ReportReason.SPAM)
+        assertNull(flow.state.value.failure)
+    }
+
+    @Test
+    fun `copied text asks where it comes from before it is sent`() {
+        flow.pickReason(ReportReason.COPIED_PUBLISHED_WORK)
+        flow.send(story)
+        assertEquals(ReportStep.CopiedText, flow.state.value.step)
+        assertEquals(emptyList(), database.sent)
+        flow.writeCopiedWork(CopiedWork(title = "Moby Dick"))
+        flow.send(story)
+        assertEquals("copied_published_work", database.sent.single().getValue("reason").jsonPrimitive.content)
+        assertIs<ReportStep.Sent>(flow.state.value.step)
     }
 
     @Test
@@ -91,9 +107,9 @@ class ReportFlowTest {
         flow.pickReason(ReportReason.HATE)
         flow.send(story)
         flow.writeDetails("late words")
-        flow.backToReasons()
+        flow.pickReason(ReportReason.SPAM)
         assertEquals("", flow.state.value.details)
-        assertIs<ReportStep.Details>(flow.state.value.step)
+        assertEquals(ReportReason.HATE, flow.state.value.reason)
         gate.complete(Unit)
     }
 
@@ -129,11 +145,14 @@ class ReportFlowTest {
     @Test
     fun `going back keeps the details and forgets the problem`() {
         database.problem = DataProblem.Offline
-        flow.pickReason(ReportReason.SPAM)
+        flow.pickReason(ReportReason.COPIED_PUBLISHED_WORK)
         flow.writeDetails("kept")
         flow.send(story)
-        flow.backToReasons()
-        assertEquals(ReportStep.Reasons, flow.state.value.step)
+        flow.send(story)
+        assertEquals(ReportFailure.Unreachable, flow.state.value.failure)
+        flow.backToForm()
+        assertEquals(ReportStep.Form, flow.state.value.step)
+        assertEquals(ReportReason.COPIED_PUBLISHED_WORK, flow.state.value.reason)
         assertEquals("kept", flow.state.value.details)
         assertNull(flow.state.value.failure)
     }

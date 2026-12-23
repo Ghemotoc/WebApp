@@ -45,6 +45,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** Signing in: password, emailed code, Google and Apple. */
     val signIn: SignInRepository = SignInRepository(services.auth, calls)
 
+    /** The account's email address, ways to log in and other devices. */
+    val loginSettings: LoginSettingsRepository = LoginSettingsRepository(services.auth, calls)
+
     /** Which of Google and Apple people can continue with now. */
     val signInCompanies: SignInCompaniesRepository = SignInCompaniesRepository(services.tables)
 
@@ -89,6 +92,18 @@ class GhemotocBackend private constructor(services: BackendServices) {
 
     /** The emergency number and helplines a report shows. */
     val safetyContacts: SafetyContactRepository = SafetyContactRepository(calls, services.connection)
+
+    /** The help pages and questions. */
+    val help: HelpRepository = HelpRepository(calls, services.connection)
+
+    /** The member's own support requests. */
+    val support: SupportRepository = SupportRepository(calls)
+
+    /** The legal pages. */
+    val legal: LegalRepository = LegalRepository(services.tables)
+
+    /** Bug reports. */
+    val bugReports: BugReportRepository = BugReportRepository(services.website, services.auth, services.tables)
 
     /** The member's own names, words and stories. */
     val myProfile: MyProfileRepository = MyProfileRepository(calls, services.tables)

@@ -16,6 +16,10 @@ import tech.ghemotoc.ui.agecheck.AgeCheckScreen
 import tech.ghemotoc.ui.browse.BrowseScreen
 import tech.ghemotoc.ui.browse.ClassicsScreen
 import tech.ghemotoc.ui.browse.StoryListScreen
+import tech.ghemotoc.ui.help.HelpPageScreen
+import tech.ghemotoc.ui.help.HelpTopicScreen
+import tech.ghemotoc.ui.help.SupportRequestScreen
+import tech.ghemotoc.ui.legal.LegalDocumentScreen
 import tech.ghemotoc.ui.library.EditShelfScreen
 import tech.ghemotoc.ui.library.FollowingScreen
 import tech.ghemotoc.ui.library.LibraryListScreen
@@ -81,6 +85,10 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         AppRoute.Following -> FollowingScreen(modifier)
         is AppRoute.StoryChapters -> StoryChaptersScreen(route.storySlug, modifier)
         is AppRoute.ChapterEditor -> ChapterEditorScreen(route.chapterCode, modifier)
+        is AppRoute.HelpTopic -> HelpTopicScreen(route.topic, modifier)
+        is AppRoute.HelpPage -> HelpPageScreen(route.entryKey, modifier)
+        is AppRoute.SupportRequest -> SupportRequestScreen(route.number, modifier)
+        is AppRoute.LegalDocument -> LegalDocumentScreen(route.slug, modifier)
     }
 }
 

@@ -53,7 +53,15 @@ internal object UnavailableAuthCalls : AuthCalls {
 
     override fun signedInEmail(): String? = null
 
+    override suspend fun accountEmails(): DataResult<AccountEmails> = DataResult.Failure(DataProblem.ServerError)
+
+    override suspend fun changeEmail(newEmail: String): AuthAnswer = unreachable
+
+    override suspend fun confirmEmailChange(address: String, code: String): AuthAnswer = unreachable
+
     override suspend fun signOutHere(): AuthAnswer = AuthAnswer.Done
+
+    override suspend fun signOutElsewhere(): AuthAnswer = unreachable
 }
 
 /** Tables that can't be read. */

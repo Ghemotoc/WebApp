@@ -15,6 +15,9 @@ class FakeAuthCalls(
     /** The calls made, in order. */
     val made = mutableListOf<String>()
 
+    /** The new address that waits for its codes, or null. */
+    var pendingEmail: String? = null
+
     /** The sign-up data last sent. */
     var signUpData: JsonObject? = null
 
@@ -50,6 +53,18 @@ class FakeAuthCalls(
     override suspend fun signInWithCompanyCode(code: String) = note("company code $code")
 
     override fun signedInEmail(): String? = email
+
+    override suspend fun accountEmails(): DataResult<AccountEmails> =
+        DataResult.Success(AccountEmails(signedInEmail(), pendingEmail))
+
+    override suspend fun changeEmail(newEmail: String): AuthAnswer {
+        if (answer is AuthAnswer.Done) pendingEmail = newEmail
+        return note("change email $newEmail")
+    }
+
+    override suspend fun confirmEmailChange(address: String, code: String) = note("confirm $address $code")
+
+    override suspend fun signOutElsewhere() = note("sign out elsewhere")
 
     override suspend fun signOutHere(): AuthAnswer {
         made.add("sign out")

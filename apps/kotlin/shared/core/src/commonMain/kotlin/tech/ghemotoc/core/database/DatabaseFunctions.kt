@@ -338,6 +338,23 @@ object CreateChapterRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function create_my_support_ticket(). */
+object CreateMySupportTicketRpc {
+    /** The name to call it by. */
+    const val NAME = "create_my_support_ticket"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("body") val body: String,
+        @SerialName("category") val category: SupportTicketCategory? = null,
+        @SerialName("subject") val subject: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function create_reading_list(). */
 object CreateReadingListRpc {
     /** The name to call it by. */
@@ -1106,6 +1123,42 @@ object MyStoryReadersWaitingRpc {
     val result: KSerializer<Double> = Double.serializer()
 }
 
+/** The database function my_support_ticket(). */
+object MySupportTicketRpc {
+    /** The name to call it by. */
+    const val NAME = "my_support_ticket"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("ticket_number") val ticketNumber: Double,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function my_support_tickets(). */
+object MySupportTicketsRpc {
+    /** The name to call it by. */
+    const val NAME = "my_support_tickets"
+
+    /** Part of what it returns. */
+    @Serializable
+    data class Row(
+        @SerialName("category") val category: SupportTicketCategory? = null,
+        @SerialName("created_at") val createdAt: String? = null,
+        @SerialName("last_message_at") val lastMessageAt: String? = null,
+        @SerialName("number") val number: Double? = null,
+        @SerialName("status") val status: SupportTicketStatus? = null,
+        @SerialName("subject") val subject: String? = null,
+        @SerialName("team_replied_last") val teamRepliedLast: Boolean? = null,
+    )
+
+    /** Reads what it returns: List<Row>. */
+    val result: KSerializer<List<Row>> = ListSerializer(Row.serializer())
+}
+
 /** The database function my_unread_notification_count(). */
 object MyUnreadNotificationCountRpc {
     /** The name to call it by. */
@@ -1516,6 +1569,22 @@ object RecordSignInFailureRpc {
 
     /** Reads what it returns: String. */
     val result: KSerializer<String> = String.serializer()
+}
+
+/** The database function reply_my_support_ticket(). */
+object ReplyMySupportTicketRpc {
+    /** The name to call it by. */
+    const val NAME = "reply_my_support_ticket"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("body") val body: String,
+        @SerialName("ticket_number") val ticketNumber: Double,
+    )
+
+    /** Reads what it returns: Boolean. */
+    val result: KSerializer<Boolean> = Boolean.serializer()
 }
 
 /** The database function report_item(). */
@@ -2769,6 +2838,34 @@ object UpdateStoryLanguageRpc {
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function website_content(). */
+object WebsiteContentRpc {
+    /** The name to call it by. */
+    const val NAME = "website_content"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("visitor_country") val visitorCountry: String? = null,
+        @SerialName("wanted_kind") val wantedKind: String,
+        @SerialName("wanted_language") val wantedLanguage: String? = null,
+    )
+
+    /** Part of what it returns. */
+    @Serializable
+    data class Row(
+        @SerialName("content") val content: JsonElement? = null,
+        @SerialName("entry_key") val entryKey: String? = null,
+        @SerialName("language_code") val languageCode: String? = null,
+        @SerialName("market_code") val marketCode: String? = null,
+        @SerialName("show_from") val showFrom: String? = null,
+        @SerialName("show_until") val showUntil: String? = null,
+    )
+
+    /** Reads what it returns: List<Row>. */
+    val result: KSerializer<List<Row>> = ListSerializer(Row.serializer())
 }
 
 /** The database function who_is_online(). */

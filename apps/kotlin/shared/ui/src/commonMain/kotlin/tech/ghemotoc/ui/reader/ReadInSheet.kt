@@ -5,14 +5,11 @@
  */
 package tech.ghemotoc.ui.reader
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.core.api.StoryEditionAnswer
-import tech.ghemotoc.ui.components.ChoiceRow
+import tech.ghemotoc.ui.components.ChoiceRows
 import tech.ghemotoc.ui.components.WindowPage
 import tech.ghemotoc.ui.platform.languageName
 import tech.ghemotoc.ui.resources.Res
@@ -27,13 +24,14 @@ internal val ChapterAnswer.readableEditions: List<StoryEditionAnswer> get() = ed
 internal fun ReadInSheet(chapter: ChapterAnswer, onOpen: (StoryEditionAnswer) -> Unit, onClose: () -> Unit) {
     val appLanguage = interfaceLanguage()
     WindowPage(stringResource(Res.string.editions__readInList), onClose) {
-        Column(Modifier.selectableGroup()) {
-            chapter.readableEditions.forEach { edition ->
-                ChoiceRow(languageName(edition.languageCode, appLanguage), isPicked = edition.isCurrent) {
-                    onClose()
-                    if (!edition.isCurrent) onOpen(edition)
-                }
-            }
+        val editions = chapter.readableEditions
+        ChoiceRows(
+            editions,
+            picked = editions.firstOrNull { it.isCurrent },
+            nameOf = { languageName(it.languageCode, appLanguage) },
+        ) { edition ->
+            onClose()
+            if (!edition.isCurrent) onOpen(edition)
         }
     }
 }
