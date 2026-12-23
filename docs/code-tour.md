@@ -487,7 +487,7 @@ Our server talks to Yoti; the browser only follows links, and the database keeps
 
 ```
 /age-check (AgeCheckPage, useMyAgeCheck → my_age_check(): the line to check, 13 or 18)
-  → "Continue with Yoti" (StartAgeCheckButton) → POST /api/age-check/start
+  → "Continue with Didit" (StartAgeCheckButton) → POST /api/age-check/start
       (server/age-check.ts; functions/api/age-check/[[path]].ts) with the person's sign-in
   → a Yoti session (server/age-check/yoti.ts) → begin_age_check(), signed → age_check_sessions
   → Yoti's hosted page: a selfie or an ID document
@@ -1667,7 +1667,7 @@ create_story(…, labels) / update_my_story(slug, {labels}) → check_story_labe
   ai_disclosure, ai_undisclosed_labelled_at (staff only)
   ▼
 get_story_page(slug): readers get null unless rating_allows(rating) (the owner is exempt)
-  rating_allows(): age_band() from the year of birth; 18+ also needs the Yoti "18 or over"
+  rating_allows(): age_band() from the year of birth; 18+ also needs the "18 or over"
   result once adults_only is off (proposal, 23 Oct 2026); a visitor counts as under 16 (L14)
   ▼
 the story page's fact chips and at-a-glance numbers (NEWLOOK-5a), and StoryLabels

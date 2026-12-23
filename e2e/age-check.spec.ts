@@ -1,12 +1,12 @@
 /**
- * The age check with Yoti, in a real browser, with the Yoti stand-in (story S1-E2-08, part 08a;
+ * The age check, in a real browser, with the stand-in for the service (story S1-E2-08, part 08a;
  * ADR 0010).
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first). The
  * local server's /api/age-check/… always uses the stand-in, whose check page is our own small
  * page, so nothing leaves the machine.
  * What it proves, for a throwaway adult account whose check hasn't been done:
- * - /age-check explains both methods and what we keep, and "Continue with Yoti" opens the
+ * - /age-check explains the selfie and what we keep, and "Continue with Didit" opens the
  *   check page for the 18 line (criteria 1 and 2);
  * - a pass by ID document comes back to /age-check/return, which shows "Age confirmed: 18 or
  *   over", and only the result, its date and its method are stored; the session row is gone
@@ -65,9 +65,9 @@ async function openSignedIn(browser: Browser, address: string): Promise<Page> {
   return page;
 }
 
-/** Presses "Continue with Yoti" and waits for the stand-in's check page. */
+/** Presses "Continue with Didit" and waits for the stand-in's check page. */
 async function openStandIn(page: Page) {
-  await page.getByRole('button', { name: 'Continue with Yoti' }).click();
+  await page.getByRole('button', { name: 'Continue with Didit' }).click();
   await expect(
     page.getByRole('heading', { name: 'Yoti stand-in: are you 18 or over?' }),
   ).toBeVisible();
@@ -90,15 +90,16 @@ test.describe('the age check', () => {
 
   test.beforeEach(() => resetCheck());
 
-  test('explains both methods and passes with an ID document', async ({ browser }) => {
+  test('explains the selfie and passes', async ({ browser }) => {
     const page = await openSignedIn(browser, '/age-check');
     // Since board H09 (NEWLOOK-11) the band's "One quick check." is the h1 and the card says
     // "Confirm age".
     await expect(page.getByRole('heading', { level: 1, name: 'One quick check.' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Confirm age' })).toBeVisible();
-    await expect(page.getByText('Quick selfie')).toBeVisible();
-    await expect(page.getByText('Use an ID document')).toBeVisible();
-    await expect(page.getByText('Never the photo or document.')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'One quick selfie' })).toBeVisible();
+    await expect(page.getByText(/Never the photo\.$/)).toBeVisible();
+    // Didit takes only a selfie, so no ID document is offered (S1-E2-26).
+    await expect(page.getByText('Use an ID document')).toHaveCount(0);
     await openStandIn(page);
     await page.getByRole('link', { name: 'Pass with an ID document' }).click();
     await expect(page).toHaveURL(/\/age-check\/return$/);
@@ -109,7 +110,7 @@ test.describe('the age check', () => {
     // Back on the start page, the result shows instead of the start button.
     await page.goto('/age-check');
     await expect(page.getByRole('heading', { name: 'Age confirmed: 18 or over' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Continue with Yoti' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Continue with Didit' })).toHaveCount(0);
   });
 
   test('says when the check failed and offers to try again', async ({ browser }) => {

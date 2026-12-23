@@ -66,7 +66,7 @@
     <!-- %1 = title -->
     <string name="notifications__what__tagRejected">took a new tag off “%1$s”: it wasn’t approved.</string>
     <string name="notifications__what__ageCheckDecided">checked your age by hand. See the result and the reason.</string>
-    <string name="notifications__what__ageCheck18Invite">the date of birth now says 18 or over. Confirm it with an ID document for adult settings.</string>
+    <string name="notifications__what__ageCheck18Invite">the date of birth now says 18 or over. Confirm it with an age check for adult settings.</string>
     <string name="notifications__what__parentConsentAgreed">agreed. The account is ready to publish, comment, post and message.</string>
     <string name="notifications__what__parentConsentWithdrawn">withdrew consent. The account is read-only for now.</string>
     <string name="notifications__what__loginMethodAdded">a new log-in method was connected. Not you? Change the password and contact us.</string>

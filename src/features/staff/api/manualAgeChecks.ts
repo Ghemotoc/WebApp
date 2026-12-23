@@ -14,7 +14,7 @@ import type { AppSupabaseClient } from '@/lib/supabase';
 
 import { deleteManualCheckProof } from './ageProofs';
 
-/** One finished Yoti check in the history. */
+/** One finished Didit check in the history. */
 export interface AgeCheckAttempt {
   threshold: number;
   outcome: 'passed' | 'failed';

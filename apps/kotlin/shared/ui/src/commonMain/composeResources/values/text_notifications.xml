@@ -66,7 +66,7 @@
     <!-- %1 = title -->
     <string name="notifications__what__tagRejected">a scos o etichetă nouă de la „%1$s”: nu a fost aprobată.</string>
     <string name="notifications__what__ageCheckDecided">ți-a verificat vârsta manual. Vezi rezultatul și motivul.</string>
-    <string name="notifications__what__ageCheck18Invite">după data nașterii ai acum cel puțin 18 ani. Confirmă cu un act de identitate pentru setările de adult.</string>
+    <string name="notifications__what__ageCheck18Invite">după data nașterii ai acum cel puțin 18 ani. Confirmă cu o verificare a vârstei pentru setările de adult.</string>
     <string name="notifications__what__parentConsentAgreed">a fost de acord. Contul e gata să publice, să comenteze, să posteze și să trimită mesaje.</string>
     <string name="notifications__what__parentConsentWithdrawn">și-a retras acordul. Contul e doar pentru citit deocamdată.</string>
     <string name="notifications__what__loginMethodAdded">a fost conectat un nou mod de autentificare. Nu ai fost tu? Schimbă parola și scrie-ne.</string>

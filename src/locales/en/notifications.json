@@ -57,7 +57,7 @@
     "mailReply": "answered your message.",
     "tagRejected": "took a new tag off “{{title}}”: it wasn’t approved.",
     "ageCheckDecided": "checked your age by hand. See the result and the reason.",
-    "ageCheck18Invite": "the date of birth now says 18 or over. Confirm it with an ID document for adult settings.",
+    "ageCheck18Invite": "the date of birth now says 18 or over. Confirm it with an age check for adult settings.",
     "parentConsentAgreed": "agreed. The account is ready to publish, comment, post and message.",
     "parentConsentWithdrawn": "withdrew consent. The account is read-only for now.",
     "loginMethodAdded": "a new log-in method was connected. Not you? Change the password and contact us.",
