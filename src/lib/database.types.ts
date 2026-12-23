@@ -20744,6 +20744,7 @@ export type Database = {
         Args: { page_offset?: number; page_size?: number; term: string };
         Returns: Json;
       };
+      searchable_stories_among: { Args: { candidate_ids: string[] }; Returns: string[] };
       send_assignment_reminders: { Args: { run_at?: string }; Returns: number };
       send_finished_thanks: { Args: { story_slug: string }; Returns: Json };
       send_landing_reminders: { Args: Record<PropertyKey, never>; Returns: number };

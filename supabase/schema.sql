@@ -59251,13 +59251,13 @@ begin
   select * into filters from public.saved_search_parts(list_key);
   if not found then return null; end if;
   -- Step 2: the stories search engines may list with every filter.
-  select coalesce(array_agg(stories.id), '{}') into listed_ids
-  from public.stories
-  left join public.categories on categories.id = stories.category_id
-  where (filters.category_slug is null or categories.slug = filters.category_slug)
-    and (filters.genre_slug is null or stories.genre_slugs @> array[filters.genre_slug])
-    and (filters.mood_slug is null or stories.mood_slugs @> array[filters.mood_slug])
-    and public.story_is_searchable(stories.id);
+  listed_ids := public.searchable_stories_among(array(
+    select stories.id
+    from public.stories
+    left join public.categories on categories.id = stories.category_id
+    where (filters.category_slug is null or categories.slug = filters.category_slug)
+      and (filters.genre_slug is null or stories.genre_slugs @> array[filters.genre_slug])
+      and (filters.mood_slug is null or stories.mood_slugs @> array[filters.mood_slug])));
   -- Step 3: the names, the count and the newest stories.
   return jsonb_build_object(
     'kind', 'saved',
@@ -60248,6 +60248,48 @@ ALTER FUNCTION "public"."search_writers"("term" "text", "page_size" integer, "pa
 
 
 COMMENT ON FUNCTION "public"."search_writers"("term" "text", "page_size" integer, "page_offset" integer) IS 'Writers whose username or pen name answers a search, or is a close spelling of it, with a story the reader may see (S1-E5-04, SEARCH-2a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."searchable_stories_among"("candidate_ids" "uuid"[]) RETURNS "uuid"[]
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Step 1: published once, public, for everyone (not a class's) and not removed by moderators.
+  with listable as materialized (
+    select stories.id, stories.user_id, stories.classic_author_id
+    from unnest(candidate_ids) as candidate (story_id)
+    join public.stories on stories.id = candidate.story_id
+    where stories.first_published_at is not null and stories.deleted_at is null
+      and stories.visibility = 'public' and not stories.class_only
+      -- Few stories are only in the app, so the switch is read for those alone.
+      and (stories.is_app_only is not true
+           or not public.story_app_only_applies(stories.is_app_only))
+      and not exists (
+        select 1 from public.moderated_items
+        where moderated_items.item_type = 'story' and moderated_items.item_id = stories.id
+          and moderated_items.restored_at is null)
+  ),
+  -- Step 2: the writers who allow it, each asked once (INDEX-16: never under 16; from 16 the
+  -- writer's switch decides; Robert, 3 and 16 Dec 2026).
+  allowing_writers as materialized (
+    select writers.user_id
+    from (select distinct listable.user_id from listable
+          where listable.classic_author_id is null) as writers
+    where public.story_writer_allows_search(null, writers.user_id)
+  )
+  -- Step 3: every classic, and the stories of those writers.
+  select coalesce(array_agg(listable.id), '{}')
+  from listable
+  where listable.classic_author_id is not null
+    or listable.user_id in (select allowing_writers.user_id from allowing_writers);
+$$;
+
+
+ALTER FUNCTION "public"."searchable_stories_among"("candidate_ids" "uuid"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."searchable_stories_among"("candidate_ids" "uuid"[]) IS 'Which of these stories search engines may list: story_is_searchable() for a whole set (S1-E5-19).';
 
 
 
@@ -69932,9 +69974,8 @@ begin
     select categories.id, categories.slug into found_category_id, found_category_slug
     from public.categories where categories.slug = list_key;
     if found_category_id is null then return null; end if;
-    select coalesce(array_agg(stories.id), '{}') into listed_ids
-    from public.stories
-    where stories.category_id = found_category_id and public.story_is_searchable(stories.id);
+    listed_ids := public.searchable_stories_among(array(
+      select stories.id from public.stories where stories.category_id = found_category_id));
   elsif list_kind = 'tag' then
     select tags.id, tags.name into found_tag_id, found_tag_name
     from public.tags
@@ -69942,9 +69983,8 @@ begin
     -- (CMS-1e).
     where tags.normalised_name = public.normalise_tag(list_key) and tags.status = 'approved';
     if found_tag_id is null then return null; end if;
-    select coalesce(array_agg(story_tags.story_id), '{}') into listed_ids
-    from public.story_tags
-    where story_tags.tag_id = found_tag_id and public.story_is_searchable(story_tags.story_id);
+    listed_ids := public.searchable_stories_among(array(
+      select story_tags.story_id from public.story_tags where story_tags.tag_id = found_tag_id));
   elsif list_kind = 'genre' then
     -- SEO-FIX-6: a genre for every age only. An 18+ genre (Erotica) gets no page of its own for
     -- search engines: visitors and under-18s can't open it, so it would be an empty page.
@@ -69953,18 +69993,16 @@ begin
     where genres.slug = list_key and genres.minimum_rating = 'all_ages';
     if found_genre_slug is null then return null; end if;
     -- The GIN index on genre_slugs finds the stories (S1-E3-01).
-    select coalesce(array_agg(stories.id), '{}') into listed_ids
-    from public.stories
-    where stories.genre_slugs @> array[found_genre_slug] and public.story_is_searchable(stories.id);
+    listed_ids := public.searchable_stories_among(array(
+      select stories.id from public.stories where stories.genre_slugs @> array[found_genre_slug]));
   elsif list_kind = 'mood' then
     -- MOODS-3: a mood page, "/discover/m/<mood>", one of the twelve moods (MOODS-1).
     select moods.slug, moods.name_ro into found_mood_slug, found_mood_name
     from public.moods where moods.slug = list_key;
     if found_mood_slug is null then return null; end if;
     -- The GIN index on mood_slugs finds the stories (MOODS-1).
-    select coalesce(array_agg(stories.id), '{}') into listed_ids
-    from public.stories
-    where stories.mood_slugs @> array[found_mood_slug] and public.story_is_searchable(stories.id);
+    listed_ids := public.searchable_stories_among(array(
+      select stories.id from public.stories where stories.mood_slugs @> array[found_mood_slug]));
   else
     return null;
   end if;
@@ -99426,6 +99464,10 @@ REVOKE ALL ON FUNCTION "public"."search_words_of"("folded" "text") FROM PUBLIC;
 
 GRANT ALL ON FUNCTION "public"."search_writers"("term" "text", "page_size" integer, "page_offset" integer) TO "anon";
 GRANT ALL ON FUNCTION "public"."search_writers"("term" "text", "page_size" integer, "page_offset" integer) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."searchable_stories_among"("candidate_ids" "uuid"[]) FROM PUBLIC;
 
 
 
