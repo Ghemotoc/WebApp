@@ -26,7 +26,7 @@
     "details": "Anything else? (optional)",
     "detailsHint": "Anything that helps us check. Up to {{max}} characters.",
     "detailsTooLong": "Keep it under 2,000 characters.",
-    "aPersonReads": "A person on our team reads it and tells you the decision.",
+    "aPersonReads": "A person reads it and tells you the decision.",
     "messageContext": "We send this message and up to 20 before it, so the checker sees what happened.",
     "close": "Close",
     "cancel": "Cancel",
@@ -55,7 +55,7 @@
   },
   "sent": {
     "heading": "Report sent",
-    "body": "Thanks. A person on our team reads it and tells you the decision.",
+    "body": "A person reads it and tells you the decision.",
     "reference": "Reference: {{reference}}, received {{receivedAt}}.",
     "back": "Back"
   },

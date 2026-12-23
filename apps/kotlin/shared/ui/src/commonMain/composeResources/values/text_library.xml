@@ -260,7 +260,7 @@
     <string name="library__tabs__following">Urmărite</string>
     <string name="library__tabs__history">Istoric</string>
     <string name="library__start__heading">Niciun raft încă</string>
-    <string name="library__start__body">Grupează poveștile care merg împreună. Poveștile începute apar în Istoric.</string>
+    <string name="library__start__body">Adaugă povești pe un raft.</string>
     <string name="library__start__findStory">Găsește o poveste</string>
     <string name="library__start__makeBookshelf">Fă un raft</string>
     <string name="library__start__writersToTry">Scriitori de încercat</string>

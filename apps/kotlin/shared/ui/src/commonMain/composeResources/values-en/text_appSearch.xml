@@ -5,7 +5,7 @@
     <string name="appSearch__recent">Recent</string>
     <string name="appSearch__browse">Browse</string>
     <string name="appSearch__tag">Tag</string>
-    <string name="appSearch__checkSpelling">Check the spelling, or try fewer words.</string>
+    <string name="appSearch__checkSpelling">Check the spelling, or try a writer or #tag.</string>
     <!-- %1 = term -->
     <string name="appSearch__searchFor">Search for “%1$s”</string>
     <string name="appSearch__kinds">Kinds of writing</string>

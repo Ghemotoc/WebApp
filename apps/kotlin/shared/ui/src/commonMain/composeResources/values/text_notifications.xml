@@ -298,7 +298,7 @@
     <string name="notifications__emailSettings__saved">Salvat.</string>
     <string name="notifications__emailSettings__saveFailed">Nu am putut salva. Încearcă din nou.</string>
     <string name="notifications__emailSettings__loadFailed">Nu am putut încărca alegerile pentru emailuri. Încearcă din nou.</string>
-    <string name="notifications__emailSettings__digestNote">Un rezumat în fiecare dimineață, doar când s-a întâmplat ceva.</string>
+    <string name="notifications__emailSettings__digestNote">Un rezumat în fiecare dimineață.</string>
     <string name="notifications__emailSettings__noMarketingTitle">Fără emailuri de marketing.</string>
     <string name="notifications__emailSettings__noMarketing">Fără emailuri promoționale pentru cei sub 18 ani.</string>
     <string name="notifications__emailSettings__unsubscribeNote">Orice email, în afară de cele de cont, siguranță și legale, are dezabonare cu un clic.</string>

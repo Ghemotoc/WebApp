@@ -52,7 +52,7 @@
     <string name="editor__saving__savedJustNow">Salvat acum.</string>
     <!-- %1 = time -->
     <string name="editor__saving__savedAt">Salvat la %1$s.</string>
-    <string name="editor__saving__conflict">Modificat pe alt dispozitiv. Salvarea e oprită ca să nu se piardă nimic. Alege versiunea de păstrat. Cealaltă rămâne în Istoric.</string>
+    <string name="editor__saving__conflict">Modificat pe alt dispozitiv. Alege versiunea de păstrat. Cealaltă rămâne în Istoric.</string>
     <string name="editor__saving__failed">Nesalvat încă. Reîncercăm peste 10 secunde; textul rămâne pe acest dispozitiv.</string>
     <string name="editor__saving__notActive">Contul nu poate salva capitole încă.</string>
     <string name="editor__saving__offline">Salvat pe acest dispozitiv. Se sincronizează când revine conexiunea.</string>
@@ -415,7 +415,7 @@
     <string name="editor__poem__rating">Clasificare</string>
     <!-- %1 = rating -->
     <string name="editor__poem__ratingSame">Ca volumul · %1$s</string>
-    <string name="editor__poem__ratingNote">Clasificarea unei poezii poate fi ca a volumului sau mai mare, niciodată mai mică.</string>
+    <string name="editor__poem__ratingNote">O poezie poate avea o clasificare mai mare decât volumul, nu mai mică.</string>
     <string name="editor__poem__ratingFailed">Nu am putut schimba clasificarea. Încearcă din nou.</string>
     <string name="editor__poem__keysLabel">Taste</string>
     <string name="editor__poem__keys__enter">vers nou</string>

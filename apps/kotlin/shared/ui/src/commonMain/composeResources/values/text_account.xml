@@ -44,9 +44,9 @@
     <string name="account__settings__signedInAs">Contul conectat: %1$s · @%2$s</string>
     <string name="account__settings__accountHeading">Cont</string>
     <!-- %1 = days -->
-    <string name="account__settings__usernameHint">După el te găsește lumea. Se schimbă o dată la %1$s de zile.</string>
+    <string name="account__settings__usernameHint">Se poate schimba o dată la %1$s de zile.</string>
     <!-- %1 = days -->
-    <string name="account__settings__penNameHint">Apare pe povești în locul numelui de utilizator. Gol, apare numele de utilizator. Se schimbă o dată la %1$s de zile.</string>
+    <string name="account__settings__penNameHint">Apare în locul numelui de utilizator. Se poate schimba o dată la %1$s de zile.</string>
     <!-- %1 = date -->
     <string name="account__settings__nextChange">Îl poți schimba din nou pe %1$s.</string>
     <string name="account__settings__save">Salvează</string>

@@ -51,9 +51,9 @@
     <string name="writing__newStory__title">Titlu</string>
     <string name="writing__newStory__blurb">Descriere scurtă</string>
     <!-- %1 = count, %2 = max -->
-    <string name="writing__newStory__blurbHint">Una sau două propoziții: despre cine e și ce se întâmplă. %1$s din %2$s caractere.</string>
+    <string name="writing__newStory__blurbHint">%1$s din %2$s caractere.</string>
     <string name="writing__newStory__language">Limba poveștii</string>
-    <string name="writing__newStory__languageHint">Limba în care e scrisă. Alte limbi se adaugă mai târziu, ca ediții.</string>
+    <string name="writing__newStory__languageHint">Alte limbi se adaugă mai târziu, ca ediții.</string>
     <string name="writing__newStory__languageSearch">Caută o limbă</string>
     <!-- %1 = text -->
     <string name="writing__newStory__languageNoMatch">Nicio limbă nu se potrivește cu „%1$s”.</string>
@@ -113,7 +113,7 @@
     <string name="writing__newStory__poetry__title">Titlul cărții</string>
     <string name="writing__newStory__poetry__blurb">Despre poezii</string>
     <!-- %1 = count, %2 = max -->
-    <string name="writing__newStory__poetry__blurbHint">Una sau două propoziții. %1$s din %2$s caractere.</string>
+    <string name="writing__newStory__poetry__blurbHint">%1$s din %2$s caractere.</string>
     <string name="writing__newStory__poetry__note">Fiecare parte e o poezie, în așezarea pentru poezie.</string>
     <string name="writing__newStory__preview__kicker">Previzualizare</string>
     <string name="writing__newStory__preview__untitled">Poveste fără titlu</string>

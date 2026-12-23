@@ -51,9 +51,9 @@
     <string name="writing__newStory__title">Title</string>
     <string name="writing__newStory__blurb">Blurb</string>
     <!-- %1 = count, %2 = max -->
-    <string name="writing__newStory__blurbHint">One or two sentences: who it’s about and what happens. %1$s of %2$s characters.</string>
+    <string name="writing__newStory__blurbHint">%1$s of %2$s characters.</string>
     <string name="writing__newStory__language">Language of the story</string>
-    <string name="writing__newStory__languageHint">The language it’s written in. Add other languages later as editions.</string>
+    <string name="writing__newStory__languageHint">Add other languages later as editions.</string>
     <string name="writing__newStory__languageSearch">Find a language</string>
     <!-- %1 = text -->
     <string name="writing__newStory__languageNoMatch">No language matches “%1$s”.</string>
@@ -113,7 +113,7 @@
     <string name="writing__newStory__poetry__title">Title of the book</string>
     <string name="writing__newStory__poetry__blurb">About the poems</string>
     <!-- %1 = count, %2 = max -->
-    <string name="writing__newStory__poetry__blurbHint">One or two sentences. %1$s of %2$s characters.</string>
+    <string name="writing__newStory__poetry__blurbHint">%1$s of %2$s characters.</string>
     <string name="writing__newStory__poetry__note">Every part is a poem, in the poem layout.</string>
     <string name="writing__newStory__preview__kicker">Preview</string>
     <string name="writing__newStory__preview__untitled">Untitled story</string>

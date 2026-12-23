@@ -13,7 +13,7 @@
  *      the far end the one main button: "Next: chapter 15";
  *      "Next chapter Friday" while the next one is scheduled (CALM-6), which opens the story page
  *      where Follow is; "More by inkwolf" at the end of a story; or, after the latest chapter with
- *      nothing scheduled, the words "That's the latest chapter so far.";
+ *      nothing scheduled, the words "Latest chapter";
  *   3. the meta line (ChapterEndMeta): "212 notes and 86 comments on this chapter · 1,240
  *      readers reached the end", with the tiny quiet Share at its end (S1-E4-05, fetched when the
  *      line nears the screen; the boards draw no Share in the reader, so it stays out of the row,

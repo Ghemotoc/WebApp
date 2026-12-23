@@ -724,7 +724,7 @@
     },
     "timeline": {
       "heading": "Timeline",
-      "hint": "Events and dated chapters, earliest first. Chapters place by the date and sort value in their plan.",
+      "hint": "Earliest first. Chapters place by the date and sort value in their plan.",
       "listLabel": "Events and chapters in story order",
       "event": "Event",
       "chapter": "Chapter",

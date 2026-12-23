@@ -5,7 +5,7 @@
  * It adds no feature: it walks the epic's main journeys across its March stories, in a real browser.
  * - Journey 1, a signed-in reader (S1-E3-05 × S1-E4-01a × S1-E4-06a): teen_17 opens the story
  *   page, goes into chapter one, can't copy its text (the notice says so honestly), reads on to
- *   chapter two, reaches "That's the latest chapter so far." and goes back through the chapter bar; each
+ *   chapter two, reaches "Latest chapter" and goes back through the chapter bar; each
  *   chapter's read is counted once.
  * - Journey 2, a shared link (S1-E4-04 × S1-E4-06a × S1-E4-01a): the link's HTML carries the
  *   preview; a signed-out visitor gets the story card and the teaser, can't copy it either, and
@@ -129,7 +129,7 @@ test.describe('epic check: reading (S1-E4-QA)', () => {
     // On to chapter two, the last one, and back to the story from the chapter bar (CALM-5).
     await page.getByRole('link', { name: 'Next: chapter 2' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Vântul' })).toBeVisible();
-    await expect(page.getByText('That’s the latest chapter.')).toBeVisible();
+    await expect(page.getByText('Latest chapter', { exact: true })).toBeVisible();
     await page
       .getByTestId('chapter-bar')
       .getByRole('link', { name: /^Back to / })

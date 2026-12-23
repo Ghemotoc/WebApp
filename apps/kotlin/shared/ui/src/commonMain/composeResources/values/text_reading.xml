@@ -247,7 +247,7 @@
     <string name="reading__reader__readNext_poem">Următoarea: poezia %1$s</string>
     <!-- %1 = kind -->
     <string name="reading__reader__readNextNamed">Următorul: %1$s</string>
-    <string name="reading__reader__latestChapter">Acesta e cel mai nou capitol.</string>
+    <string name="reading__reader__latestChapter">Cel mai nou capitol</string>
     <!-- %1 = name -->
     <string name="reading__reader__moreBy">Mai multe de %1$s</string>
     <string name="reading__reader__whatNext">Ce urmează</string>

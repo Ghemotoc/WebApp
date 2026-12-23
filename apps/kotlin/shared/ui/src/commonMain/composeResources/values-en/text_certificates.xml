@@ -7,7 +7,7 @@
     <string name="certificates__results__readers_choice">Readers’ choice</string>
     <string name="certificates__my__documentTitle">Certificates</string>
     <string name="certificates__my__title">Certificates</string>
-    <string name="certificates__my__intro">Certificates given to you, newest first. Anyone can check one with its code.</string>
+    <string name="certificates__my__intro">Anyone can check a certificate with its code.</string>
     <!-- %1 = productName -->
     <string name="certificates__my__empty">No certificates yet. Teachers and %1$s contests give them.</string>
     <string name="certificates__my__loadFailed">Couldn’t load certificates. Try again.</string>

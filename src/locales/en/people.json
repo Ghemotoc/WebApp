@@ -105,7 +105,7 @@
     "unblock": "Unblock",
     "unblockLabel": "Unblock @{{handle}}",
     "headlineLabel": "Headline",
-    "headlineHint": "One public line under the name, up to {{max}} characters.",
+    "headlineHint": "Public. Up to {{max}} characters.",
     "headlineTooLong": "Headline: {{max}} characters at most.",
     "headlineSave": "Save headline and website",
     "headlineFailed": "Couldn’t save the headline and website. Try again.",

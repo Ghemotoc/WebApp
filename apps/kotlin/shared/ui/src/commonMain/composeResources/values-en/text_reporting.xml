@@ -27,7 +27,7 @@
     <!-- %1 = max -->
     <string name="reporting__dialog__detailsHint">Anything that helps us check. Up to %1$s characters.</string>
     <string name="reporting__dialog__detailsTooLong">Keep it under 2,000 characters.</string>
-    <string name="reporting__dialog__aPersonReads">A person on our team reads it and tells you the decision.</string>
+    <string name="reporting__dialog__aPersonReads">A person reads it and tells you the decision.</string>
     <string name="reporting__dialog__messageContext">We send this message and up to 20 before it, so the checker sees what happened.</string>
     <string name="reporting__dialog__close">Close</string>
     <string name="reporting__dialog__cancel">Cancel</string>
@@ -48,7 +48,7 @@
     <string name="reporting__dialog__what__pictures__space_logo">The logo</string>
     <string name="reporting__dialog__what__pictures__signature_picture">The signature picture</string>
     <string name="reporting__sent__heading">Report sent</string>
-    <string name="reporting__sent__body">Thanks. A person on our team reads it and tells you the decision.</string>
+    <string name="reporting__sent__body">A person reads it and tells you the decision.</string>
     <!-- %1 = reference, %2 = receivedAt -->
     <string name="reporting__sent__reference">Reference: %1$s, received %2$s.</string>
     <string name="reporting__sent__back">Back</string>

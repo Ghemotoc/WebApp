@@ -189,7 +189,7 @@
     "readNext": "Next: chapter {{number}}",
     "readNext_poem": "Next: poem {{number}}",
     "readNextNamed": "Next: {{kind}}",
-    "latestChapter": "That’s the latest chapter.",
+    "latestChapter": "Latest chapter",
     "moreBy": "More by {{name}}",
     "whatNext": "What next",
     "storyComplete": "{{story}} moves to Finished in the Library. Followers get one last notification.",

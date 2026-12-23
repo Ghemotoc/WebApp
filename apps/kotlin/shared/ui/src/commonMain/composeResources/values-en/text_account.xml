@@ -44,9 +44,9 @@
     <string name="account__settings__signedInAs">Signed in as %1$s · @%2$s</string>
     <string name="account__settings__accountHeading">Account</string>
     <!-- %1 = days -->
-    <string name="account__settings__usernameHint">How people find you. Changes once every %1$s days.</string>
+    <string name="account__settings__usernameHint">Can change once every %1$s days.</string>
     <!-- %1 = days -->
-    <string name="account__settings__penNameHint">Shows on stories instead of the username. Left empty, the username shows. Changes once every %1$s days.</string>
+    <string name="account__settings__penNameHint">Shown instead of the username. Can change once every %1$s days.</string>
     <!-- %1 = date -->
     <string name="account__settings__nextChange">You can change it again on %1$s.</string>
     <string name="account__settings__save">Save</string>

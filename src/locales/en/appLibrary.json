@@ -13,7 +13,7 @@
   "shelfCount_few": "{{count}} shelves",
   "shelfCount_other": "{{count}} shelves",
   "onlyYouSeeThem": "Only you can see them",
-  "listsNote": "Lists fill as you read, save and follow.",
+  "listsNote": "Only you see these lists.",
   "readLately": "Read lately",
   "readLatelyNote": "Where each story stopped, and on which device",
   "poemNumber": "Poem {{number}}",
@@ -43,7 +43,7 @@
     "sun": "Sun"
   },
   "nameLabel": "Name",
-  "newShelfHint": "Up to 60 characters. Only you can see a new shelf.",
+  "newShelfHint": "Up to 60 characters. Only you see it.",
   "tooManyShelves": "No room for another shelf. Delete one first.",
   "openStory": "Open story",
   "moveToAnother": "Move to another shelf",
@@ -55,5 +55,5 @@
   "stories": "Stories",
   "deleteShelf": "Delete shelf",
   "deleteQuestion": "Delete “{{name}}”?",
-  "deleteBody": "The stories stay where they are. A deleted shelf can’t come back."
+  "deleteBody": "The stories are kept. This can’t be undone."
 }

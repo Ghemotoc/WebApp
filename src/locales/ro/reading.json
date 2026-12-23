@@ -189,7 +189,7 @@
     "readNext": "Următorul: capitolul {{number}}",
     "readNext_poem": "Următoarea: poezia {{number}}",
     "readNextNamed": "Următorul: {{kind}}",
-    "latestChapter": "Acesta e cel mai nou capitol.",
+    "latestChapter": "Cel mai nou capitol",
     "moreBy": "Mai multe de {{name}}",
     "whatNext": "Ce urmează",
     "storyComplete": "{{story}} trece la Terminate în Bibliotecă. Urmăritorii primesc o ultimă notificare.",

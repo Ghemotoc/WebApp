@@ -27,7 +27,7 @@
     <!-- %1 = max -->
     <string name="reporting__dialog__detailsHint">Orice ne ajută să verificăm. Cel mult %1$s de caractere.</string>
     <string name="reporting__dialog__detailsTooLong">Păstrează sub 2.000 de caractere.</string>
-    <string name="reporting__dialog__aPersonReads">Un om din echipă o citește și îți spune decizia.</string>
+    <string name="reporting__dialog__aPersonReads">Un om o citește și îți spune decizia.</string>
     <string name="reporting__dialog__messageContext">Trimitem acest mesaj și până la 20 dinaintea lui, ca cine verifică să vadă ce s-a întâmplat.</string>
     <string name="reporting__dialog__close">Închide</string>
     <string name="reporting__dialog__cancel">Renunță</string>
@@ -48,7 +48,7 @@
     <string name="reporting__dialog__what__pictures__space_logo">Logoul</string>
     <string name="reporting__dialog__what__pictures__signature_picture">Imaginea din semnătură</string>
     <string name="reporting__sent__heading">Raportare trimisă</string>
-    <string name="reporting__sent__body">Mulțumim. Un om din echipă o citește și îți spune decizia.</string>
+    <string name="reporting__sent__body">Un om o citește și îți spune decizia.</string>
     <!-- %1 = reference, %2 = receivedAt -->
     <string name="reporting__sent__reference">Referința: %1$s, primită la %2$s.</string>
     <string name="reporting__sent__back">Înapoi</string>
