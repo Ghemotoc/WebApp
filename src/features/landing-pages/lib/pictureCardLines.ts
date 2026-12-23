@@ -1,17 +1,32 @@
 /**
  * pictureCardLines: reads the Picture cards block, one card a line (S1-E11-92):
- *   Title | words | picture | item ; item ; item
+ *   Title | words | picture | item ; item ; item | tint
+ * The tint may be left out: the cards then take turns (PictureCardsBlock).
  * The picture is one of pictureCardKinds, a small note drawn with real words beside the card's:
  *   list       the items one under the other
  *   pick       what was typed, then the names to pick from, in bold
  *   direction  one line in italics, as a stage direction is drawn
+ *   cover      a story's cover with the item as its title (S1-E11-93)
+ *   message    a notification: the first item in bold, the next under it (S1-E11-93)
+ *   devices    the items beside a phone, a tablet and a laptop (S1-E11-93)
+ *   byline     the first item small, the second large under it (S1-E11-93)
  * landing_tool_problems() checks the same format before publishing.
  * Who calls it: PictureCardsBlock. What it calls: planLines(), so every block reads lines the same way.
  */
+import { landingTints, type LandingTint } from '../../../schemas/landingPages';
+
 import { planLines } from './planBlocks';
 
 /** The pictures a card can have, the same list as in landing_tool_problems(). */
-export const pictureCardKinds = ['list', 'pick', 'direction'] as const;
+export const pictureCardKinds = [
+  'list',
+  'pick',
+  'direction',
+  'cover',
+  'message',
+  'devices',
+  'byline',
+] as const;
 export type PictureCardKind = (typeof pictureCardKinds)[number];
 
 /** One card. */
@@ -20,6 +35,8 @@ export interface PictureCard {
   words: string;
   picture: PictureCardKind;
   items: string[];
+  /** The card's own tint, or undefined when it takes its turn. */
+  tint: LandingTint | undefined;
 }
 
 /**
@@ -32,7 +49,7 @@ export interface PictureCard {
 export function parsePictureCards(words: string): PictureCard[] {
   const cards: PictureCard[] = [];
   for (const line of planLines(words)) {
-    const [title = '', body = '', kind = '', items = ''] = line
+    const [title = '', body = '', kind = '', items = '', tintName = ''] = line
       .split('|')
       .map((part) => part.trim());
     const picture = pictureCardKinds.find((known) => known === kind);
@@ -45,6 +62,7 @@ export function parsePictureCards(words: string): PictureCard[] {
         .split(';')
         .map((item) => item.trim())
         .filter((item) => item !== ''),
+      tint: landingTints.find((known) => known === tintName),
     });
   }
   return cards;

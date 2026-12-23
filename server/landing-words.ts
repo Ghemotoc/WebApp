@@ -7,9 +7,10 @@
  * It reads the fields that hold prose, the same in every block kind, and leaves out what the page
  * doesn't show as text on its own: picture descriptions, the drawings' words (showcase_*) and
  * button labels. Nothing here is hidden text: the app draws the same words when it starts.
- * Who calls it: server/landing-preview.ts. What it calls: parsePictureCards, parseMoreLinks and plainWordsOf, so
- * the lines are read exactly as the page reads them.
+ * Who calls it: server/landing-preview.ts. What it calls: parsePictureCards, parseMoreLinks, parseAtlasPeople
+ * and plainWordsOf, so the lines are read exactly as the page reads them.
  */
+import { parseAtlasPeople } from '../src/features/landing-pages/lib/atlasSample.ts';
 import { parseMoreLinks } from '../src/features/landing-pages/lib/moreLinkLines.ts';
 import { parsePictureCards } from '../src/features/landing-pages/lib/pictureCardLines.ts';
 import {
@@ -28,6 +29,9 @@ export interface LandingTextPart {
 
 /** One language's words of a block, as stored: texts by field, and lists of small objects. */
 type StoredWords = Record<string, unknown>;
+
+/** The names of the steps of "From notes app to chapter one", in order (S1-E11-93). */
+const stepNameFields = ['notes_label', 'editor_label', 'published_label'] as const;
 
 /** The prose fields under a block's heading, in the order the page shows them. */
 const proseFields = ['intro', 'body', 'quote', 'passage', 'note'] as const;
@@ -66,6 +70,7 @@ function blockParts(words: StoredWords): LandingTextPart[] {
     // Step 1: the heading and the prose under it.
     ...part('h2', words.heading),
     ...proseFields.flatMap((field) => part('p', words[field])),
+    ...stepNameFields.flatMap((field) => part('h3', words[field])),
     // Step 2: cards and steps, then questions with their answers.
     ...listOf(words.entries).flatMap((entry) => [
       ...part('h3', entry.title),
@@ -86,7 +91,11 @@ function blockParts(words: StoredWords): LandingTextPart[] {
       ...part('h3', link.name),
       ...part('p', link.words),
     ]),
-    // Step 5: the scene a try box starts with, one paragraph a line.
+    // Step 5: the people of the Story Atlas's sample story, each with who they are.
+    ...parseAtlasPeople(textOf(words.people)).flatMap((person) =>
+      part('p', `${person.name}, ${person.words}`),
+    ),
+    // Step 6: the scene a try box starts with, one paragraph a line.
     ...textOf(words.scene)
       .split('\n')
       .flatMap((line) => part('p', line)),

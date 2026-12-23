@@ -77,6 +77,8 @@ export const landingBlockKinds = [
   'rename_cast',
   // S1-E11-100: "More to try", links to other public pages.
   'more_links',
+  // S1-E11-93: a sample story's relationship map, drawn by Story Atlas itself.
+  'atlas_map',
 ] as const;
 export type LandingBlockKind = (typeof landingBlockKinds)[number];
 
@@ -94,7 +96,7 @@ export const landingBlockFamilies = [
   // LANDING-CTA: the two blocks a visitor can use before joining (boards A10d and A10e).
   {
     family: 'try',
-    kinds: ['try_editor', 'first_chapter', 'three_ways', 'try_play', 'rename_cast'],
+    kinds: ['try_editor', 'first_chapter', 'three_ways', 'try_play', 'rename_cast', 'atlas_map'],
   },
   {
     family: 'lists',
@@ -242,7 +244,8 @@ export const landingFieldRules: Record<
     { field: 'note', longest: 300, isRequired: false },
   ],
   // LANDING-FIX-1b (board A10d): one paragraph shown three ways, in a notes app, in the editor and
-  // published with a reader's note on one line. lib/threeWays.ts reads the fields.
+  // published with a reader's note on one line. lib/signatureLines.ts reads
+  // the lines; a meta line's middot parts it into left and right (S1-E11-93).
   three_ways: [
     { field: 'heading', longest: 80, isRequired: true },
     { field: 'body', longest: 200, isRequired: false },
@@ -364,6 +367,15 @@ export const landingFieldRules: Record<
     { field: 'heading', longest: 80, isRequired: true },
     { field: 'links', longest: 800, isRequired: true },
   ],
+  // S1-E11-93: the line formats are in lib/atlasSample.ts and landing_tool_problems().
+  atlas_map: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'body', longest: 300, isRequired: false },
+    { field: 'link_label', longest: 40, isRequired: true },
+    { field: 'areas', longest: 400, isRequired: true },
+    { field: 'people', longest: 1200, isRequired: true },
+    { field: 'ties', longest: 1600, isRequired: true },
+  ],
 };
 
 /**
@@ -392,7 +404,18 @@ export const landingTints = ['lilac', 'sky', 'yellow', 'pink', 'green'] as const
 export type LandingTint = (typeof landingTints)[number];
 
 /** The blocks drawn on a tinted band whose tint staff pick. The hero has one with a try box. */
-export const landingTintKinds: readonly LandingBlockKind[] = ['closing', 'rename_cast'];
+export const landingTintKinds: readonly LandingBlockKind[] = [
+  'closing',
+  'rename_cast',
+  'atlas_map',
+];
+
+/**
+ * The pictures a closing band can show (S1-E11-93): the yarn unravelling, a sheet of paper, balls
+ * of yarn or a ball of fluff. The same list is in landing_tool_problems().
+ */
+export const landingClosingPictures = ['unravel', 'paper', 'yarn', 'fluff'] as const;
+export type LandingClosingPicture = (typeof landingClosingPictures)[number];
 
 /** The blocks that may carry a picture, and the longest its alt text may be (part a2a). */
 export const landingPictureKinds: readonly LandingBlockKind[] = ['hero', 'text', 'picture_text'];
@@ -430,6 +453,8 @@ export const landingLinkKinds: readonly LandingBlockKind[] = [
   'goal_cards',
   // S1-E11-92: where the last band's quiet second button goes; needed only when it has one.
   'closing',
+  // S1-E11-93: where "See the Story Atlas" goes.
+  'atlas_map',
 ];
 
 /** The blocks made of a list of entries (a title and a few words each), and how many each holds. */
@@ -461,6 +486,10 @@ export const landingLineCounts: Record<string, { fewest: number; most: number }>
   ways: { fewest: 1, most: 4 },
   // S1-E11-92 (landing_tool_problems()).
   cards: { fewest: 2, most: 6 },
+  // S1-E11-93 (landing_tool_problems()).
+  areas: { fewest: 2, most: 8 },
+  people: { fewest: 2, most: 12 },
+  ties: { fewest: 1, most: 20 },
 };
 export type LandingEntryKind = keyof typeof landingEntryCounts;
 
@@ -542,6 +571,8 @@ export const landingBlockSchema = z.object({
   offer_line: z.boolean().optional(),
   /** A hero with a try box, and the blocks in landingTintKinds: the band's tint (S1-E11-92). */
   tint: z.enum(landingTints).optional(),
+  /** closing only: the band's picture; the unravelling yarn when left out (S1-E11-93). */
+  closing_picture: z.enum(landingClosingPictures).optional(),
 });
 export type LandingBlock = z.infer<typeof landingBlockSchema>;
 

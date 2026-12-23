@@ -14,8 +14,15 @@ describe('parsePictureCards', () => {
         words: 'Up to 60 characters.',
         picture: 'list',
         items: ['Mara', 'Teo'],
+        tint: undefined,
       },
     ]);
+  });
+
+  it('reads the card’s own tint at the end, and leaves an unknown one out (S1-E11-93)', () => {
+    const cards = parsePictureCards('A | B | cover | C | sky\nD | E | byline | F ; G | orange');
+    expect(cards.map((card) => card.tint)).toEqual(['sky', undefined]);
+    expect(cards[1]?.items).toEqual(['F', 'G']);
   });
 
   it('leaves out a line with no title or with a picture the page can’t draw', () => {

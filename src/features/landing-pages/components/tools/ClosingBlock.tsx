@@ -1,6 +1,7 @@
 /**
  * ClosingBlock: a product page's last band (S1-E11-92): the heading, the live early-member offer
- * line or the block's own words, the page's main button, a quiet second link and the yarn.
+ * line or the block's own words, the page's main button, a quiet second link and
+ * the band's picture (S1-E11-93: staff pick it, the unravelling yarn when they don't).
  * Who shows it: ToolBlockView. What it calls: ClosingBand (shared with the home page) and
  * OfferClosingLine.
  */
@@ -36,7 +37,7 @@ export function ClosingBlock({
   const secondLabel = wordsOf(block, language, 'second_label');
   return (
     <ClosingBand
-      yarn="beside"
+      picture={block.closing_picture ?? 'unravel'}
       tintClass={tintClassOf(block.tint)}
       heading={wordsOf(block, language, 'heading')}
       line={

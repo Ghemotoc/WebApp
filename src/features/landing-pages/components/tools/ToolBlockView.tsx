@@ -9,10 +9,12 @@ import type { ComponentType, ReactNode } from 'react';
 
 import type { LandingBlock, LandingBlockKind, LandingLanguage } from '@/schemas/landingPages';
 
+import { AtlasMapBlock } from './AtlasMapBlock';
 import { ClosingBlock } from './ClosingBlock';
 import { MoreLinksBlock } from './MoreLinksBlock';
 import { PictureCardsBlock } from './PictureCardsBlock';
 import { RenameCastBlock } from './RenameCastBlock';
+import { TryEditorTool } from './TryEditorTool';
 import { TryPlayBlock } from './TryPlayBlock';
 
 /** What every block needs; only the closing band draws the main button. */
@@ -29,6 +31,9 @@ const toolBlocks: Partial<Record<LandingBlockKind, ComponentType<ToolBlockProps>
   try_play: TryPlayBlock,
   rename_cast: RenameCastBlock,
   more_links: MoreLinksBlock,
+  atlas_map: AtlasMapBlock,
+  // Only inside a product page's hero (S1-E11-93); anywhere else it is TryEditorBlock.
+  try_editor: TryEditorTool,
 };
 
 /**

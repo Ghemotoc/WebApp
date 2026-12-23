@@ -58,6 +58,19 @@ export function parsePins(words: string): SignatureLine[] {
 }
 
 /**
+ * Splits a sheet's small line at its last middot, so its two parts can stand at the two ends
+ * ("Notes · 23:14"; S1-E11-93). A line without one stays whole at the start.
+ *
+ * @param words - the field's words
+ * @returns the start and the end, the end empty when there is no middot
+ */
+export function splitMeta(words: string): [string, string] {
+  const at = words.lastIndexOf(' · ');
+  if (at === -1) return [words, ''];
+  return [words.slice(0, at), words.slice(at + 3)];
+}
+
+/**
  * Splits a passage around the words a reader highlighted, so the published chapter can mark
  * them (board A10d's third step). When the highlight isn't in the passage, nothing is marked.
  *

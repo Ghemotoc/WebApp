@@ -70,6 +70,10 @@ const lineFormatFields = new Set([
   'scene',
   // S1-E11-100 (lib/moreLinkLines.ts).
   'links',
+  // S1-E11-93 (lib/atlasSample.ts).
+  'areas',
+  'people',
+  'ties',
 ]);
 
 /** What the column needs. */

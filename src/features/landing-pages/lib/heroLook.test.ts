@@ -35,7 +35,9 @@ describe('heroPartnerOf', () => {
 
   it('gives a product page’s hero the page’s first try box (S1-E11-92)', () => {
     const tryPlay: LandingBlock = { id: 'play', kind: 'try_play', en: {}, ro: {} };
-    expect(heroPartnerOf(heroWith('tool'), [...blocks, tryPlay])).toBe(tryPlay);
+    expect(heroPartnerOf(heroWith('tool'), [firstChapter, tryPlay])).toBe(tryPlay);
+    // The Write page's own box is the editor (S1-E11-93).
+    expect(heroPartnerOf(heroWith('tool'), blocks)).toBe(tryEditor);
   });
 
   it('gives the other heroes nothing, and nothing when the page has no such block', () => {

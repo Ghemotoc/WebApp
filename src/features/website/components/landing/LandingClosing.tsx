@@ -26,7 +26,7 @@ export function LandingClosing({ closing, language }: { closing: HomeClosing; la
   return (
     <div {...languageAttributes(language)}>
       <ClosingBand
-        yarn="below"
+        place="below"
         heading={withBrand(closing.heading)}
         line={<p className="m-0 max-w-[560px] type-lead text-on-card">{withBrand(closing.body)}</p>}
         buttons={

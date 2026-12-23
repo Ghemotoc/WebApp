@@ -75,10 +75,12 @@ select is(
   (select count(*)::int from unnest(array['write', 'read', 'together', 'teachers']) as slugs (slug)
    where public.landing_page(slugs.slug)->'content'->'blocks'->0->>'kind' = 'hero'
      and public.landing_page(slugs.slug)->'content'->'blocks'->0->>'showcase' is not null
-     and btrim(coalesce(public.landing_page(slugs.slug)->'content'->'blocks'->0->'ro'->>'showcase_alt', '')) <> ''),
-  4, 'each page opens with a hero that shows the product, described in Romanian');
+     -- A page's own try box is read as text, so it needs no description (S1-E11-92).
+     and (public.landing_page(slugs.slug)->'content'->'blocks'->0->>'showcase' = 'tool'
+       or btrim(coalesce(public.landing_page(slugs.slug)->'content'->'blocks'->0->'ro'->>'showcase_alt', '')) <> '')),
+  4, 'each page opens with a hero that shows the product, a picture described in Romanian');
 select is(public.landing_page('write')->'content'->'blocks'->0->'en'->>'title',
-  'Write stories online, one chapter at a time.', 'the Write page opens with its English title');
+  'Write stories online, one chapter at a time', 'the Write page opens with its English title');
 select is(public.landing_page('read')->'content'->'blocks'->0->'ro'->>'title',
   'Citește povești online, gratuit.', 'the Read page has its Romanian title');
 select is(public.landing_page('write')->'content'->'blocks'->1->>'kind', 'try_editor',

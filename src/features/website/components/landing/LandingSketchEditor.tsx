@@ -114,7 +114,9 @@ export function LandingSketchEditor(props: LandingSketchEditorProps) {
   // Step 2: the field, with its prompt drawn behind it while it is empty, in the layout's look.
   const isEmpty = editor?.isEmpty ?? true;
   return (
+    // data-story-text marks a story's own type and paragraph gap, as in the reader's ChapterText.
     <div
+      data-story-text=""
       className={`tmc-chapter-text tmc-chapter-text--editor relative ${layoutClassNames[layout] ?? ''} ${
         layout === 'poem' && isCentred ? 'tmc-poem--centre' : ''
       }`}

@@ -35,7 +35,7 @@ export default function ToolHero({ hero, partner, language, hasEnded }: HeroLook
         </div>
       </div>
       {partner !== undefined && <ToolBlockView block={partner} language={language} />}
-      {note !== '' && <p className="m-0 px-2 type-meta text-ink sm:px-0">{note}</p>}
+      {note !== '' && <p className="m-0 -mt-4 px-2 type-meta text-ink sm:px-0 lg:-mt-8">{note}</p>}
     </header>
   );
 }

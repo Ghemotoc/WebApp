@@ -16,11 +16,12 @@ const threeWays: LandingBlock = {
   id: 'write-ways',
   kind: 'three_ways',
   en: {
-    heading: 'From notes app to chapter 1',
-    notes_label: '1 · In the notes app',
-    editor_label: '2 · In the editor',
-    editor_title: 'Chapter 1 · The forty-first voice',
-    published_label: '3 · Published, with a note',
+    heading: 'From notes app to chapter one',
+    notes_label: 'In the notes app',
+    notes_meta: 'Notes · 23:14',
+    editor_label: 'In the editor',
+    editor_title: 'Fifteen',
+    published_label: 'Published, with a note',
     published_title: 'The Salt Mine Choir · Chapter 1',
     passage: 'Forty. Then, from the deepest gallery, one more.',
     highlight: 'one more.',
@@ -73,13 +74,26 @@ describe('SignatureBlockView', () => {
   it('shows one paragraph three ways and marks the words a reader highlighted', () => {
     renderWithProviders(<SignatureBlockView block={threeWays} language="en" />, 'en');
     expect(
-      screen.getByRole('heading', { level: 2, name: 'From notes app to chapter 1' }),
+      screen.getByRole('heading', { level: 2, name: 'From notes app to chapter one' }),
     ).toBeVisible();
     const ways = screen.getAllByRole('listitem');
     const published = ways[2] as HTMLElement;
     expect(ways).toHaveLength(3);
     expect(within(published).getByText('one more.').tagName).toBe('MARK');
     expect(within(published).getByText('@bookfox')).toBeVisible();
+    expect(
+      within(published).getByRole('heading', { name: 'Published, with a note' }),
+    ).toBeVisible();
+  });
+
+  it('gives each sheet its small line, one part at each end (S1-E11-93)', () => {
+    renderWithProviders(<SignatureBlockView block={threeWays} language="en" />, 'en');
+    const [notes, editor, published] = screen.getAllByRole('listitem') as HTMLElement[];
+    expect(within(notes as HTMLElement).getByText('23:14')).toBeVisible();
+    // The editor's sheet names the chapter and says it is saved; the last one names both.
+    expect(within(editor as HTMLElement).getByText('Chapter 1')).toBeVisible();
+    expect(within(editor as HTMLElement).getByText('Saved')).toBeVisible();
+    expect(within(published as HTMLElement).getByText('The Salt Mine Choir')).toBeVisible();
   });
 
   it('pins forum threads and spaces side by side, then the facts', () => {

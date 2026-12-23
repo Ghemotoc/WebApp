@@ -41,7 +41,7 @@ const partnerKinds: Partial<Record<HeroLook, readonly LandingBlockKind[]>> = {
   editor: ['try_editor'],
   reader: ['first_chapter'],
   // Each product page has its own try box; the story that builds the page adds its kind here.
-  tool: ['try_play'],
+  tool: ['try_play', 'try_editor'],
 };
 
 /**
@@ -117,13 +117,14 @@ export const toolKinds: readonly LandingBlockKind[] = [
   'try_play',
   'rename_cast',
   'more_links',
+  'atlas_map',
 ];
 
 /**
  * Says whether a block kind is one of the product pages' own.
  *
  * @param kind - the block's kind
- * @returns true for picture cards, the closing band, the links to other pages and the try boxes
+ * @returns true for picture cards, the closing band, the links to other pages, the Atlas map and the try boxes
  */
 export function isToolKind(kind: LandingBlockKind): boolean {
   return toolKinds.includes(kind);

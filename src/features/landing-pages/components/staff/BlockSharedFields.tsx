@@ -5,7 +5,7 @@
  * Part a2a adds how a Featured stories block picks its stories (FeaturedFields). BOOKS-A10 adds
  * the hero's link (where its buttons go) and its live count switch (HeroFields). LANDING-CTA adds
  * the hero's product picture and its direct button (HeroShowcaseFields). S1-E11-92 adds a band's
- * tint and the closing band's offer line.
+ * tint and the closing band's offer line, S1-E11-93 its picture and the Atlas map's link.
  * Dates are plain dates in Romanian time, shown without a countdown (no countdown timers, plan
  * 13a1). The Rules link is one of our own pages ("/help/contest-rules") or an https address; the
  * database checks it before publishing.
@@ -17,6 +17,7 @@ import { TextInput } from '@/components/ui/TextInput';
 import type { FieldProblem } from '@/features/website/api/websiteContentStore';
 import {
   landingAgeGroups,
+  landingClosingPictures,
   landingLinkKinds,
   landingTintKinds,
   landingTints,
@@ -163,10 +164,38 @@ function TintField({ block, index, onChange }: BlockSharedFieldsProps) {
 }
 
 /**
- * The closing band's fields (S1-E11-92): where its second link goes, its tint and whether it
- * shows the live early-member offer.
+ * The closing band's picture (S1-E11-93).
  *
- * @returns the three fields
+ * @returns the drop-down
+ */
+function ClosingPictureField({ block, index, onChange }: BlockSharedFieldsProps) {
+  const { t } = useLandingPageTranslation();
+  return (
+    <Select
+      id={`landing-b${index}-closing-picture`}
+      label={t('editor.fields.closing_picture')}
+      isLabelAbove
+      placement="form"
+      value={block.closing_picture ?? 'unravel'}
+      options={landingClosingPictures.map((picture) => ({
+        value: picture,
+        label: t(`editor.closingPictures.${picture}`),
+      }))}
+      onChange={(value) =>
+        onChange({
+          ...block,
+          closing_picture: landingClosingPictures.find((picture) => picture === value),
+        })
+      }
+    />
+  );
+}
+
+/**
+ * The closing band's fields (S1-E11-92): where its second link goes, its tint, its picture
+ * (S1-E11-93) and whether it shows the live early-member offer.
+ *
+ * @returns the four fields
  */
 function ClosingFields(props: BlockSharedFieldsProps) {
   const { t } = useLandingPageTranslation();
@@ -176,6 +205,7 @@ function ClosingFields(props: BlockSharedFieldsProps) {
     <div className="flex flex-col gap-3">
       <LinkField {...props} />
       <TintField {...props} />
+      <ClosingPictureField {...props} />
       <label
         htmlFor={switchId}
         className="inline-flex min-h-6 items-center gap-2 type-body text-ink"
@@ -236,6 +266,15 @@ export function BlockSharedFields(props: BlockSharedFieldsProps) {
   if (props.block.kind === 'who_can_enter') return <AgeGroupFields {...props} />;
   if (props.block.kind === 'hero') return <HeroFields {...props} />;
   if (props.block.kind === 'closing') return <ClosingFields {...props} />;
+  // The Atlas map (S1-E11-93): where its link goes, then its tint.
+  if (props.block.kind === 'atlas_map') {
+    return (
+      <div className="flex flex-col gap-3">
+        <LinkField {...props} />
+        <TintField {...props} />
+      </div>
+    );
+  }
   if (landingTintKinds.includes(props.block.kind)) return <TintField {...props} />;
   // A Rules block and a call to action both link to a page of ours or an https address.
   if (landingLinkKinds.includes(props.block.kind)) return <LinkField {...props} />;
