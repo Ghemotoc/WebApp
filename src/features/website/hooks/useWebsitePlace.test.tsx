@@ -30,11 +30,12 @@ describe('links that keep the language of the page', () => {
     ['/contact?topic=help', '/ro/contact?topic=help'],
     ['/discover/c/poetry', '/ro/discover/c/poetry'],
     ['/help/reporting', '/ro/help/reporting'],
+    ['/legal/terms', '/ro/legal/terms'],
   ])('on a Romanian page %s opens %s', (path, link) => {
     expect(linkFrom('/ro/c/about', path)).toBe(link);
   });
 
-  it.each(['/legal/terms', '/report', '/sign-up', 'https://example.org/contact', '#'])(
+  it.each(['/report', '/sign-up', 'https://example.org/contact', '#'])(
     'on a Romanian page %s stays as written, because it has one address',
     (path) => {
       expect(linkFrom('/ro/c/about', path)).toBe(path);
