@@ -197,6 +197,10 @@ begin
      or not public.staff_may('user_sanctions', 'act') then
     return false;
   end if;
+  -- The ban deletes the sessions, so the addresses are kept first. A match by the picture check is
+  -- confirmed here, by the person who closes the account; a second call changes nothing (S1-E10-23).
+  perform public.keep_abuse_image_addresses(abuse_image_evidence.id)
+    from public.abuse_image_evidence where abuse_image_evidence.case_id = found_case.id;
   perform public.admin_apply_sanction(found_case.user_id, 'ban', null, found_case.id, note_text, account_message);
   perform public.hold_abuse_image_notice(found_case, null, account_message);
   return true;

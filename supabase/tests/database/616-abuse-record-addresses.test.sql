@@ -3,6 +3,7 @@
 -- What it proves:
 -- - with the switch off nothing is copied, and the press works as before;
 -- - with it on, the scrambled sign-up address and the last session's address are kept before the ban;
+-- - a match by the picture check copies them only once a person closes the account;
 -- - an account with neither says "none held";
 -- - nobody reads the table directly, and only safeguarding staff get the addresses, with a log line
 --   that carries no address;
@@ -14,7 +15,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(37);
+select plan(39);
 
 -- A fresh password sign-in, as Supabase's tokens carry it in "amr": staff changes need one.
 create function pg_temp.sign_in(persona text) returns void language sql as $$
@@ -87,10 +88,10 @@ $$;
 grant execute on all functions in schema pg_temp to anon, authenticated;
 
 -- One picture each: 1 adult_writer (switch off), 2 blocker and 3 blocked (addresses), 4 teen_17 (none held),
--- 5 blocker again (a second case, after the ban).
+-- 5 blocker again (a second case, after the ban), 6 failed_check (a match by the picture check).
 insert into public.picture_checks (user_id, bucket, path, kind)
   select ('00000000-0000-4000-8000-0000000000' || persona)::uuid, 'avatars', 'r616/' || n || '.png', 'avatar'
-  from (values (1, '01'), (2, '15'), (3, '16'), (4, '02'), (5, '15')) as pictures (n, persona);
+  from (values (1, '01'), (2, '15'), (3, '16'), (4, '02'), (5, '15'), (6, '06')) as pictures (n, persona);
 insert into named select 'p' || substr(path, 6, 1), id from public.picture_checks where path like 'r616/%';
 select pg_temp.sign_in('03');
 select public.report_item('picture', id::text, 'child_sexual_content') from named where label like 'p%';
@@ -102,7 +103,7 @@ delete from auth.sessions where user_id in (select user_id from public.picture_c
 delete from public.sign_up_ips where user_id in (select user_id from public.picture_checks where path like 'r616/%');
 insert into auth.sessions (id, user_id, created_at, updated_at, refreshed_at, ip)
   select gen_random_uuid(), user_id, now() - interval '9 days', now() - interval '9 days', null, '203.0.113.7'::inet
-  from public.picture_checks where path in ('r616/1.png', 'r616/2.png', 'r616/3.png');
+  from public.picture_checks where path in ('r616/1.png', 'r616/2.png', 'r616/3.png', 'r616/6.png');
 -- blocker also has a newer session, and one without an address.
 insert into auth.sessions (id, user_id, created_at, updated_at, refreshed_at, ip) values
   (gen_random_uuid(), '00000000-0000-4000-8000-000000000015', now() - interval '20 days', now() - interval '20 days',
@@ -163,6 +164,17 @@ select is(public.admin_build_evidence_pack(pg_temp.id_of('c5'), 'For the police.
   'None held here. Case ' || pg_temp.reference_of('2') || ' holds an address for this account.',
   'and so does its evidence pack');
 select is(pg_temp.evidence('2') ->> 'addressesInCase', null, 'the first case needs no such line');
+
+-- A match by the picture check: the record comes first, and a person closes the account later.
+reset role;
+select public.record_abuse_image_evidence(picture_checks, cases, 'known_image_match', 'A match.', null)
+  from public.picture_checks, public.cases
+  where picture_checks.path = 'r616/6.png' and cases.id = pg_temp.id_of('c6');
+select is(pg_temp.kept('6'), 0, 'a match alone copies no address');
+select public.close_account_for_abuse_image(cases, 'A clear match.', 'We closed your account.')
+  from public.cases where id = pg_temp.id_of('c6');
+select is(pg_temp.kept('6'), 1, 'closing the account after a match keeps them before the sessions go');
+select pg_temp.sign_in('10');
 
 /* ---------- 3. Who sees them ---------- */
 
