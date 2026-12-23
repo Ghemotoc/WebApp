@@ -20,6 +20,7 @@ import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
 import { JoinNotes } from '@/components/ui/JoinNotes';
 import { JoinState } from '@/components/ui/JoinState';
 import { writtenLanguageFor } from '@/schemas/interfaceLanguages';
+import type { ContactResponse } from '@/schemas/contact';
 import { useSearchTitle } from '@/lib/useSearchTitle';
 
 import { useContactForm } from '../hooks/useContactForm';
@@ -30,11 +31,12 @@ import { ContactOtherWays } from './ContactOtherWays';
 
 /**
  * "Message sent", with the reference and a way to write again (kit `.hjstate` with the green
- * round, then the quiet button).
+ * round, then the quiet button). When no copy went to the sender, the page is the receipt and says
+ * so (S1-E10-19).
  *
  * @returns the confirmation
  */
-function MessageSent({ reference, onAgain }: { reference: string; onAgain: () => void }) {
+function MessageSent({ answer, onAgain }: { answer: ContactResponse; onAgain: () => void }) {
   const { t } = useTranslation('contact');
   return (
     <div role="status" aria-label={t('sent.heading')} className="flex flex-col gap-4">
@@ -42,7 +44,9 @@ function MessageSent({ reference, onAgain }: { reference: string; onAgain: () =>
         icon="check"
         isDone
         title={t('sent.heading')}
-        text={t('sent.body', { reference })}
+        text={t(answer.acknowledged ? 'sent.body' : 'sent.bodyWithoutReceipt', {
+          reference: answer.reference,
+        })}
       />
       <div>
         <Button variant="secondary" onClick={onAgain}>
@@ -87,8 +91,8 @@ function ContactCard() {
       <h2 id="contact-form-heading" className="m-0 type-title text-ink-heading">
         {t('form.heading')}
       </h2>
-      {form.reference !== null ? (
-        <MessageSent reference={form.reference} onAgain={form.reset} />
+      {form.sent !== null ? (
+        <MessageSent answer={form.sent} onAgain={form.reset} />
       ) : (
         form.isSenderKnown && (
           <ContactForm

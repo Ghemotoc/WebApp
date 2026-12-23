@@ -55,7 +55,7 @@
     "body": "Reference {{reference}}, received {{time}}.",
     "emailed": "Receipt sent to {{email}}. A person will read the report and email our decision.",
     "noEmail": "A person will read the report. No email given, so we can’t write back.",
-    "unsent": "Report saved, but the receipt didn’t send. Keep the reference above.",
+    "unsent": "Report saved, but the receipt didn’t send. Keep the reference above. To add something, email {{supportEmail}}.",
     "orderBody": "Reference {{reference}}. Received: {{time}}. The person on call is alerted.",
     "again": "Send another report",
     "home": "Back to {{productName}}"

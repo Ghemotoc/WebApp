@@ -9,6 +9,7 @@
  *   visitor gets a Romanian or English acknowledgement with the same reference;
  * - a signed-in person needs no email field: the account's email, username and user ID go with
  *   the message (and nothing about age);
+ * - past the limit the form says so, shows the support address and sends nothing (S1-E10-19);
  * - an empty message and a bad email are refused in plain words; a filled honeypot sends nothing;
  * - the page passes axe and doesn't scroll sideways at 390, 768 and 1440 px, signed in and out.
  * Test data: seed personas and synthetic @example.com addresses.
@@ -34,6 +35,18 @@ async function openContact(page: Page) {
 }
 
 test.describe('contact form (S1-E14-04)', () => {
+  test.beforeAll(() => {
+    // The server signs messages with SUPPORT_TICKET_SECRET (playwright.config.ts) and the database
+    // checks them against its Vault. Without it nothing is counted and no copy goes to the sender
+    // (S1-E10-19). It stays afterwards: other specs may be using it. Never a real secret.
+    runSql(`
+      do $$ begin
+        if not exists (select 1 from vault.secrets where name = 'support_ticket_secret') then
+          perform vault.create_secret('local-e2e-support-secret', 'support_ticket_secret');
+        end if;
+      end $$;`);
+  });
+
   test('a visitor sends a message and both emails carry the reference', async ({ page }) => {
     await openContact(page);
     const form = page.getByRole('form', { name: 'Send a message' });
@@ -49,10 +62,10 @@ test.describe('contact form (S1-E14-04)', () => {
     await form.getByRole('button', { name: 'Send message' }).click();
     const sent = page.getByRole('status', { name: 'Message sent' });
     await expect(sent).toBeVisible();
-    // The ticket number (#1042) once the ticket secret is set (S1-E11-13), the old C- reference
-    // until then; e2e/support-tickets.spec.ts sets the secret, and the two may run together.
-    const reference = /C-\d{4}-\d{4}|#\d+/.exec((await sent.innerText()) ?? '')?.[0] ?? '';
-    expect(reference).toMatch(/^(C-\d{4}-\d{4}|#\d+)$/);
+    await expect(sent).toContainText('A receipt with reference');
+    // The ticket number (#1042), since the ticket secret is set above (S1-E11-13).
+    const reference = /#\d+/.exec((await sent.innerText()) ?? '')?.[0] ?? '';
+    expect(reference).toMatch(/^#\d+$/);
 
     const acknowledgement = await waitForEmail(`visitor-${stamp}@example.com`, 15_000, reference);
     expect(acknowledgement.Subject).toContain(`We've received your message (${reference})`);
@@ -81,6 +94,25 @@ test.describe('contact form (S1-E14-04)', () => {
     );
     expect(staffCopy.Text).not.toMatch(/birth|age check/i);
     runSql(`update public.profiles set locale = 'ro' where handle = 'adult_writer';`);
+  });
+
+  test('a visitor past the limit is told so, with another way to reach us', async ({ page }) => {
+    const email = `limit-${stamp}@example.com`;
+    // Ten messages already counted for this address in the last day (S1-E10-19).
+    runSql(`insert into public.public_form_sends (form_name, address_key)
+              select 'contact', public.public_form_address_key('contact', '${email}')
+              from generate_series(1, 10);`);
+    await openContact(page);
+    const form = page.getByRole('form', { name: 'Send a message' });
+    await form.getByLabel('Message', { exact: true }).fill(`Over the limit ${stamp}`);
+    await form.getByLabel('Email').fill(email);
+    await form.getByRole('button', { name: 'Send message' }).click();
+    await expect(form.getByRole('alert')).toHaveText(
+      `Too many messages in a short time. Try again in an hour or email ${brand.supportEmail}.`,
+    );
+    expect(
+      runSql(`select count(*) from public.support_tickets where requester_email = '${email}';`),
+    ).toBe('0');
   });
 
   test('a filled honeypot gets a reference and sends nothing', async ({ page }) => {

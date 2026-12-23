@@ -33,10 +33,12 @@
   "sent": {
     "heading": "Mesaj trimis",
     "body": "Vine o confirmare cu referința {{reference}}. Păstreaz-o pentru mesajele următoare.",
+    "bodyWithoutReceipt": "Mesajul a ajuns, dar confirmarea nu s-a trimis. Păstrează referința {{reference}} pentru mesajele următoare.",
     "again": "Trimite alt mesaj"
   },
   "failures": {
     "invalid": "Mesajul a fost refuzat. Verifică câmpurile și încearcă din nou.",
+    "limited": "Prea multe mesaje într-un timp scurt. Încearcă din nou peste o oră sau scrie la {{supportEmail}}.",
     "unsent": "Nu am putut trimite. Încearcă din nou peste câteva minute sau scrie la {{supportEmail}}.",
     "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou."
   },

@@ -17,3 +17,7 @@ Abuse is kept down by a hidden honeypot field (a bot that fills it gets a refere
 - Two secrets by hand on Cloudflare: `BREVO_API_KEY`; the brand variables `VITE_BRAND_SUPPORT_EMAIL` and `VITE_BRAND_NAME` are read by the function too, with today's values as the fallback.
 - The privacy notice names Brevo as a processor for support emails (the lawyer's list).
 - When a helpdesk is chosen (S1-E11-13), `server/contact.ts` gets a second `SendEmail` that creates a ticket through its API; the form and the reference don't change.
+
+## Update, 23 Dec 2026 (S1-E10-19)
+
+The message is also a support ticket (S1-E11-13), and the database now counts messages before it saves them, by a keyed hash of the typed address and a scrambled value of the connection, kept two days at most. The Cloudflare rule this record describes covers only `/api/notice` today; `docs/runbooks/contact-form.md` has the current limits.

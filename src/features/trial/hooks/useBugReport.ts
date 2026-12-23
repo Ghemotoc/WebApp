@@ -51,11 +51,27 @@ async function sendBugReport(draft: BugReportDraft, language: string): Promise<s
   return answer.reference;
 }
 
+/** Why a report wasn't sent, in the two ways the panel explains. */
+export type BugReportFailure = 'limited' | 'unsent';
+
+/**
+ * The reason a send failed.
+ *
+ * @param hasFailed - whether it failed
+ * @param error - what it threw
+ * @returns 'limited' past the form's limit (S1-E10-19), 'unsent' for anything else, or null
+ */
+function failureOf(hasFailed: boolean, error: unknown): BugReportFailure | null {
+  if (!hasFailed) return null;
+  return error instanceof ContactError && error.failure === 'limited' ? 'limited' : 'unsent';
+}
+
 /**
  * Gives the panel a send function and the state of the last send.
  *
  * @param language - the page's language ("ro", "en", or a Nordic one, read in English)
- * @returns send(draft), whether it is sending, whether it has failed or been sent, and reset()
+ * @returns send(draft), whether it is sending, why it failed (null when it didn't), whether it has
+ *   been sent, and reset()
  */
 export function useBugReport(language: string) {
   const send = useMutation({
@@ -64,7 +80,7 @@ export function useBugReport(language: string) {
   return {
     send: (draft: BugReportDraft) => send.mutate(draft),
     isSending: send.isPending,
-    hasFailed: send.isError,
+    failure: failureOf(send.isError, send.error),
     isSent: send.isSuccess,
     reset: () => send.reset(),
   };

@@ -14,6 +14,7 @@
     <string name="trial__bugReport__sentTitle">Thank you, the report is in</string>
     <string name="trial__bugReport__sentBody">It reached the team as a ticket. The tab comes back when this closes.</string>
     <string name="trial__bugReport__close">Close</string>
+    <string name="trial__bugReport__limited">Too many reports in a short time. The text is still here. Try again in an hour.</string>
     <string name="trial__bugReport__unsent">Couldn’t send the report. The text is still here. Try again in a few minutes.</string>
     <string name="trial__bugReport__missing">Say what happened first.</string>
     <!-- %1 = productName -->
