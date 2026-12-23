@@ -260,6 +260,8 @@ Cum alegem. Dacă încalci acești termeni sau Regulile comunității, contul t�
 - folosirea contului sau a identității altcuiva;
 - cumpărarea sau vânzarea de conturi.
 
+Dacă trebuie să verificăm întâi ceva, de exemplu o traducere, suspendăm contul până terminăm verificarea.
+
 Putem anunța și poliția.
 
 Întâi avertismente. Regulile comunității spun cum ne purtăm unii cu alții și cum folosim clasificările și etichetele. Ele acoperă și spamul și jocul corect. Dacă încalci una dintre ele, încercăm întâi să înțelegem ce s-a întâmplat. De obicei mergem pas cu pas. Fiecare pas e un avertisment care rămâne pe cont 12 luni:

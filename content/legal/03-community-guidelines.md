@@ -166,6 +166,8 @@ Closed at once. These close the account straight away, with no warning:
 - using someone else’s account or identity;
 - buying or selling accounts.
 
+If we must check something first, for example a translation, we suspend the account until we have checked it.
+
 We may tell the police.
 
 Warnings first. For the rest of these guidelines we first try to understand what happened. We look at how serious it is, whether it happened before, the harm it caused and whether it looks deliberate. If the content is fine, we do nothing.

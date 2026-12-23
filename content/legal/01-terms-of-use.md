@@ -262,6 +262,8 @@ Closed at once. Some rules keep ghemotoc lawful and safe. If you break the law o
 - using someone else’s account or identity;
 - buying or selling accounts.
 
+If we must check something first, for example a translation, we suspend the account until we have checked it.
+
 We may also tell the police.
 
 Warnings first. The Community guidelines cover how we treat each other, ratings and labels, spam and playing fair. If you break one of them, we first try to understand what happened. We usually go step by step. Each step is a strike, and a strike stays on the account for 12 months:

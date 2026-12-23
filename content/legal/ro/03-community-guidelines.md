@@ -164,6 +164,8 @@ Dacă crezi că cineva a încălcat regulile, raportează. Nu îl numi public, n
 - folosirea contului sau a identității altcuiva;
 - cumpărarea sau vânzarea de conturi.
 
+Dacă trebuie să verificăm întâi ceva, de exemplu o traducere, suspendăm contul până terminăm verificarea.
+
 Putem anunța poliția.
 
 Întâi avertismente. Pentru restul acestor reguli încercăm întâi să înțelegem ce s-a întâmplat. Ne uităm cât de grav e, dacă s-a mai întâmplat, ce rău a făcut și dacă pare intenționat. Dacă conținutul e în regulă, nu facem nimic.
