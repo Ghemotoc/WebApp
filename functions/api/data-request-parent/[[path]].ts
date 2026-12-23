@@ -1,6 +1,7 @@
 /**
  * Cloudflare Pages Function for every /api/data-request-parent/… address: asking an under-16's
- * parent or guardian to confirm a data request, and sending them the one-time link to the copy
+ * parent or guardian to confirm a data request, and sending them the one-time link to the copy,
+ * and the address of one file of that copy (STORAGE-1)
  * (bundle ADMIN-2, part c3; story S1-E11-09 criterion 5).
  *
  * The logic lives in server/data-request-parent.ts, shared with local development and the tests;

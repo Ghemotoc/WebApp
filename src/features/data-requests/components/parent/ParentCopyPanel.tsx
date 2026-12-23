@@ -6,7 +6,7 @@
  * Who shows it: DataRequestParentPage, for a copy link. What it calls: onOpen(), which
  * useParentLink sends to open_data_request_parent_copy(); the first opening starts the link's one
  * hour (proposal). Each file then downloads with Download my data's ExportDownloadButton, signed
- * out, through policy exports_select_parent_link. Plain page: no doodles.
+ * out, from the address fileAddress() gets with the link's token (STORAGE-1). Plain page: no doodles.
  */
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
@@ -14,7 +14,7 @@ import { ExportDownloadButton } from '@/features/data-export/components/ExportDo
 import { fileSizeText } from '@/features/data-export/lib/fileSize';
 import { formatLocalDateTime } from '@/lib/local-time';
 
-import type { OpenedParentCopy, ParentCopyLink } from '../../api/dataRequestParent';
+import type { OpenedParentCopy, ParentCopyFile, ParentCopyLink } from '../../api/dataRequestParent';
 import { useDataRequestsTranslation } from '../../registerDataRequestsTranslations';
 
 /** What the panel needs. */
@@ -24,6 +24,8 @@ interface ParentCopyPanelProps {
   opened: OpenedParentCopy | null;
   openFailed: boolean;
   onOpen: () => void;
+  /** One file's address, with the link's token. */
+  fileAddress: (file: ParentCopyFile) => Promise<string>;
 }
 
 /**
@@ -31,7 +33,12 @@ interface ParentCopyPanelProps {
  *
  * @returns the list
  */
-function ParentCopyFiles({ opened }: { opened: Extract<OpenedParentCopy, { outcome: 'ok' }> }) {
+function ParentCopyFiles({
+  opened,
+  fileAddress,
+}: Pick<ParentCopyPanelProps, 'fileAddress'> & {
+  opened: Extract<OpenedParentCopy, { outcome: 'ok' }>;
+}) {
   const { t, i18n } = useDataRequestsTranslation();
   return (
     <div className="flex flex-col gap-2">
@@ -54,6 +61,7 @@ function ParentCopyFiles({ opened }: { opened: Extract<OpenedParentCopy, { outco
               label={t('parent.download')}
               accessibleName={t('parent.downloadLabel', { name: file.displayName })}
               downloadName={file.displayName}
+              getAddress={() => fileAddress(file)}
             />
           </li>
         ))}
@@ -86,6 +94,7 @@ export function ParentCopyPanel({
   opened,
   openFailed,
   onOpen,
+  fileAddress,
 }: ParentCopyPanelProps) {
   const { t } = useDataRequestsTranslation();
   const closed = closedKey(link, opened);
@@ -103,7 +112,7 @@ export function ParentCopyPanel({
           </Button>
         </>
       )}
-      {opened?.outcome === 'ok' && <ParentCopyFiles opened={opened} />}
+      {opened?.outcome === 'ok' && <ParentCopyFiles opened={opened} fileAddress={fileAddress} />}
       {openFailed && <Notice tone="error">{t('parent.openFailed')}</Notice>}
     </>
   );
