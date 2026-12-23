@@ -79,6 +79,8 @@
     <string name="search__filters__language">Limbă</string>
     <string name="search__filters__both">Ambele</string>
     <string name="search__filters__anyLanguage">Orice limbă</string>
+    <string name="search__filters__mood">Stare</string>
+    <string name="search__filters__anyMood">Orice stare</string>
     <string name="search__filters__rating">Clasificare</string>
     <string name="search__filters__anyRating">Orice clasificare</string>
     <string name="search__filters__ratingHint">Clasificările peste vârsta ta nu apar.</string>
@@ -93,6 +95,8 @@
     <string name="search__stories__showMore">Arată mai multe rezultate</string>
     <!-- %1 = term -->
     <string name="search__stories__none">Nicio poveste nu se potrivește cu „%1$s”</string>
+    <!-- %1 = term -->
+    <string name="search__stories__noneWithFilters">Nicio poveste nu se potrivește cu „%1$s” și cu aceste filtre</string>
     <string name="search__stories__tipSpelling">Verifică scrierea.</string>
     <string name="search__stories__tipFewer">Folosește mai puține cuvinte sau mai scurte.</string>
     <string name="search__stories__tipTag">Încearcă o etichetă, de exemplu „fantasy”.</string>
