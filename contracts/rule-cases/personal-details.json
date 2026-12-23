@@ -1,0 +1,34 @@
+{
+  "found": [
+    { "text": "Scrie-mi la ana.pop@exemplu.ro", "expected": ["email"] },
+    { "text": "my email is sam_k+books@mail.co.uk", "expected": ["email"] },
+    { "text": "Sună-mă la 0722 123 456", "expected": ["phone"] },
+    { "text": "+40 722 123 456", "expected": ["phone"] },
+    { "text": "call (020) 7946 0958", "expected": ["phone"] },
+    { "text": "text 555-123-4567", "expected": ["phone"] },
+    { "text": "Stau pe Strada Mihai Eminescu nr. 12", "expected": ["address"] },
+    { "text": "stau pe strada mihai eminescu 12", "expected": ["address"] },
+    { "text": "Bd. Unirii 3, bloc A", "expected": ["address"] },
+    { "text": "I live at 42 Oak Tree Road", "expected": ["address"] },
+    { "text": "Drottninggatan 5", "expected": ["address"] },
+    { "text": "Merg la Școala Gimnazială nr. 5", "expected": ["school"] },
+    { "text": "sunt la Liceul Teoretic „Ion Creangă”", "expected": ["school"] },
+    { "text": "merg la școala mea", "expected": ["school"] },
+    { "text": "I go to Hillside High School", "expected": ["school"] },
+    { "text": "eleven på Nørreskolen", "expected": ["school"] },
+    {
+      "text": "Hillside High School, ana@exemplu.ro or 0722 123 456",
+      "expected": ["email", "phone", "school"]
+    }
+  ],
+  "leftAlone": [
+    { "text": "" },
+    { "text": "Capitolul 12 a fost cel mai bun." },
+    { "text": "I read it in 2019 2020 2021 and 2022." },
+    { "text": "School was hard this week." },
+    { "text": "Pagina 245, rândul 3." },
+    { "text": "The score was 3-2." },
+    { "text": "Mi-a plăcut strada din poveste." },
+    { "text": "hillside high school in the rain" }
+  ]
+}

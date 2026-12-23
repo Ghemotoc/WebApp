@@ -92,6 +92,7 @@ class SignInRepository(private val auth: AuthCalls, private val calls: DatabaseC
     suspend fun withPassword(email: String, password: String): SignInResult {
         val address = email.trim()
         return tryUnlessPaused(address, isCodeExpired = false) { auth.signInWithPassword(address, password) }
+            .orCheckAccess()
     }
 
     /** Emails a six-digit log-in code to an existing account. */
@@ -105,6 +106,27 @@ class SignInRepository(private val auth: AuthCalls, private val calls: DatabaseC
      */
     suspend fun withCode(email: String, code: String, isCodeExpired: Boolean): SignInResult {
         val address = email.trim()
+        return tryUnlessPaused(address, isCodeExpired) { auth.signInWithCode(address, code.trim()) }.orCheckAccess()
+    }
+
+    /**
+     * Logs the signed-in member in again with their password, to confirm a step such as closing
+     * the account. The member stays signed in whatever the answer is.
+     */
+    suspend fun confirmWithPassword(password: String): SignInResult {
+        val address = auth.signedInEmail() ?: return SignInResult.Failed(DataProblem.SignedOut)
+        return tryUnlessPaused(address, isCodeExpired = false) { auth.signInWithPassword(address, password) }
+    }
+
+    /** Emails the signed-in member a code to confirm with, for an account without a password. */
+    suspend fun sendConfirmingCode(): SendEmailResult {
+        val address = auth.signedInEmail() ?: return SendEmailResult.Failed(DataProblem.SignedOut)
+        return sendCode(address)
+    }
+
+    /** Logs the signed-in member in again with the emailed [code]; see [withCode]. */
+    suspend fun confirmWithCode(code: String, isCodeExpired: Boolean): SignInResult {
+        val address = auth.signedInEmail() ?: return SignInResult.Failed(DataProblem.SignedOut)
         return tryUnlessPaused(address, isCodeExpired) { auth.signInWithCode(address, code.trim()) }
     }
 
@@ -157,7 +179,7 @@ class SignInRepository(private val auth: AuthCalls, private val calls: DatabaseC
             AuthAnswer.Done -> {
                 // Step 3: signed in, so the wrong tries are forgotten. A failure here changes nothing.
                 calls.call(ClearMySignInFailuresRpc.NAME, null, ClearMySignInFailuresRpc.result)
-                resultForAccess()
+                SignInResult.SignedIn
             }
             is AuthAnswer.Failed -> SignInResult.Failed(answer.problem)
             is AuthAnswer.Refused -> when {
@@ -184,6 +206,10 @@ class SignInRepository(private val auth: AuthCalls, private val calls: DatabaseC
         return calls.call(name, args, argsSerializer, SignInPauseUntilRpc.result.nullable)
             .map { until -> until?.let { Instant.parse(it) } }
     }
+
+    /** A finished sign-in still has to pass [resultForAccess]; any other result stays as it is. */
+    private suspend fun SignInResult.orCheckAccess(): SignInResult =
+        if (this == SignInResult.SignedIn) resultForAccess() else this
 
     /** The last step of every sign-in. Without a clear answer the account is signed out again. */
     private suspend fun resultForAccess(): SignInResult =

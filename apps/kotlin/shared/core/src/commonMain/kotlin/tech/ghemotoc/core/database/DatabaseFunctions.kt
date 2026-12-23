@@ -57,6 +57,15 @@ object AddStoryLanguageRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function age_band(). */
+object AgeBandRpc {
+    /** The name to call it by. */
+    const val NAME = "age_band"
+
+    /** Reads what it returns: AgeBand. */
+    val result: KSerializer<AgeBand> = AgeBand.serializer()
+}
+
 /** The database function answer_report_detail_request(). */
 object AnswerReportDetailRequestRpc {
     /** The name to call it by. */
@@ -818,6 +827,15 @@ object MyLoginMethodsRpc {
 object MyMemberHintsRpc {
     /** The name to call it by. */
     const val NAME = "my_member_hints"
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function my_message_settings(). */
+object MyMessageSettingsRpc {
+    /** The name to call it by. */
+    const val NAME = "my_message_settings"
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
@@ -1749,6 +1767,21 @@ object SetMarketingEmailOptInRpc {
     @Serializable
     data class Args(
         @SerialName("wanted") val wanted: Boolean,
+    )
+
+    /** Reads what it returns: Unit. */
+    val result: KSerializer<Unit> = Unit.serializer()
+}
+
+/** The database function set_message_audience(). */
+object SetMessageAudienceRpc {
+    /** The name to call it by. */
+    const val NAME = "set_message_audience"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("audience") val audience: MessageAudience,
     )
 
     /** Reads what it returns: Unit. */

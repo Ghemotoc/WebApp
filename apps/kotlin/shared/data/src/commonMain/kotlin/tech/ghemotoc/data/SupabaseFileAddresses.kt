@@ -1,6 +1,6 @@
 /*
  * The supabase-kt side of signed file addresses (APPS-3c).
- * Who calls it: GhemotocBackend builds it for CoverRepository.
+ * Who calls it: GhemotocBackend builds it for PictureRepository.
  * What it calls next: Supabase Storage, under the bucket's own access rules.
  */
 package tech.ghemotoc.data

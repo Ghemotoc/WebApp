@@ -1,7 +1,7 @@
 /*
  * The foot of a list that goes on (APPS-HUB-5): coming into view, it asks for the next page.
- * Who calls it: Search's results and a full list, as their last item.
- * What it calls next: PagedLoader.loadMore, through [onMore].
+ * Who calls it: Search's results, a full list, a shelf and a Library list, as their last item.
+ * What it calls next: the list's own loader, through [onMore].
  */
 package tech.ghemotoc.ui.state
 
@@ -23,13 +23,19 @@ import tech.ghemotoc.ui.resources.appStates__tryAgain
 import tech.ghemotoc.ui.resources.discovery__seeAll__loadingMore
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** "Loading…" while the next page comes, or Try again when it didn't. */
+/**
+ * "Loading…" while the next page comes, or Try again when it didn't.
+ *
+ * @param shownCount how many items the list shows now.
+ * @param hasFailed the next page didn't come; the reader asks again, because asking by itself
+ *   would repeat without end.
+ */
 @Composable
-fun MoreFoot(listed: Listed<*>, onMore: () -> Unit) {
+fun MoreFoot(shownCount: Int, hasFailed: Boolean, onMore: () -> Unit) {
     // Each page that arrives moves the foot down; only its next sight asks again.
-    LaunchedEffect(listed.items.size) { if (!listed.hasMoreFailed) onMore() }
+    LaunchedEffect(shownCount) { if (!hasFailed) onMore() }
     Box(Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(vertical = 12.dp), contentAlignment = Alignment.CenterStart) {
-        if (listed.hasMoreFailed) {
+        if (hasFailed) {
             QuietButton(stringResource(Res.string.appStates__tryAgain), onClick = onMore)
         } else {
             Text(

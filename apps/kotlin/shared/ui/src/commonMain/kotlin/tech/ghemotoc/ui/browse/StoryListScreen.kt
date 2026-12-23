@@ -170,7 +170,7 @@ private fun StoryListGrid(
             is ScreenState.Ready -> {
                 if (stories.isEmpty()) wholeLine("none") { NothingListed(request, actions.change) }
                 storyGrid(stories, covers, onOpen = { actions.openStory(it.slug) })
-                if (state.value.hasMore) wholeLine("more") { MoreFoot(state.value, actions.more) }
+                if (state.value.hasMore) wholeLine("more") { MoreFoot(state.value.items.size, state.value.hasMoreFailed, actions.more) }
             }
         }
         wholeLine("foot") { PageFoot() }

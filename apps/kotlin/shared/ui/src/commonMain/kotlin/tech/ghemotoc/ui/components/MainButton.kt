@@ -1,7 +1,7 @@
 /*
  * The one main button of a view: raspberry, 12 dp corners, 48 dp tall (APPS-HUB-1; DoD, design
  * rules, and the canvas's .btn.main).
- * Who calls it: Home's Continue reading card, and later the story page and the reader.
+ * Who calls it: Home, Log in and Join free, and later the story page and the reader.
  * What it calls next: Material 3's Button, coloured by GhemotocTheme.
  */
 package tech.ghemotoc.ui.components
@@ -30,11 +30,20 @@ private val TouchTarget = 48.dp
  * @param onClick what it does.
  * @param spokenText what a screen reader says when [text] alone doesn't name its story; it starts
  *   with the same words, so voice control still finds the button.
+ * @param isResting true only while the last press is being answered (DoD: a form's button never
+ *   greys out because a field is empty).
  */
 @Composable
-fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, spokenText: String? = null) {
+fun MainButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    spokenText: String? = null,
+    isResting: Boolean = false,
+) {
     Button(
         onClick = onClick,
+        enabled = !isResting,
         modifier = modifier.heightIn(min = TouchTarget),
         shape = RoundedCornerShape(GhemotocRadii.field),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),

@@ -46,6 +46,7 @@ import tech.ghemotoc.ui.resources.common__website__completed
 import tech.ghemotoc.ui.resources.common__website__noTrendingYet
 import tech.ghemotoc.ui.resources.common__website__trending
 import tech.ghemotoc.ui.resources.search__page__heading
+import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.SkeletonBlock
@@ -128,11 +129,14 @@ private fun LazyListScope.visitorSections(content: HomeContent.Visitor, actions:
     }
     item(key = "join") {
         PageSection(top = 32) {
-            Text(
-                stringResource(Res.string.appHome__joinLine),
-                style = MaterialTheme.typography.bodyMedium,
-                color = GhemotocTokens.colors.body,
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(
+                    stringResource(Res.string.appHome__joinLine),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = GhemotocTokens.colors.body,
+                )
+                JoinOrLogIn()
+            }
         }
     }
 }

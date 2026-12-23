@@ -81,6 +81,46 @@ sealed interface AppRoute {
         override val key: String get() = SETTINGS
     }
 
+    /** One page of Settings. @property page which one. */
+    data class SettingsPart(val page: SettingsPage) : AppRoute {
+        override val key: String get() = "$SETTINGS/${page.pageName}"
+    }
+
+    /** Log in. */
+    data object LogIn : AppRoute {
+        override val key: String get() = LOG_IN
+    }
+
+    /** Join free. */
+    data object Join : AppRoute {
+        override val key: String get() = JOIN
+    }
+
+    /** The username and date of birth a Google or Apple account still owes. */
+    data object FinishJoining : AppRoute {
+        override val key: String get() = FINISH_JOINING
+    }
+
+    /** One bookshelf (C02). @property shelfId the shelf's ID, as reading_list() takes it. */
+    data class Shelf(val shelfId: String) : AppRoute {
+        override val key: String get() = "$SHELF/$shelfId"
+    }
+
+    /** Edit shelf (X20). @property shelfId the shelf's ID. */
+    data class EditShelf(val shelfId: String) : AppRoute {
+        override val key: String get() = "$EDIT_SHELF/$shelfId"
+    }
+
+    /** A Library list that fills by itself. @property listName "reading", "saved" or "finished". */
+    data class LibraryList(val listName: String) : AppRoute {
+        override val key: String get() = "$LIBRARY_LIST/$listName"
+    }
+
+    /** The writers, stories, genres and tags the member follows. */
+    data object Following : AppRoute {
+        override val key: String get() = FOLLOWING
+    }
+
     companion object {
         private const val STORY = "story"
         private const val STORY_ABOUT = "story-about"
@@ -92,6 +132,18 @@ sealed interface AppRoute {
         private const val CLASSICS = "classics"
         private const val SEARCH = "search"
         private const val SETTINGS = "settings"
+        private const val LOG_IN = "log-in"
+        private const val JOIN = "join"
+        private const val FINISH_JOINING = "finish-joining"
+        private const val SHELF = "shelf"
+        private const val EDIT_SHELF = "edit-shelf"
+        private const val LIBRARY_LIST = "library-list"
+        private const val FOLLOWING = "following"
+
+        /** The routes that are one word. */
+        private val plainRoutes: Map<String, AppRoute> by lazy {
+            listOf(Browse, Classics, Search, Settings, LogIn, Join, FinishJoining, Following).associateBy { it.key }
+        }
 
         /** Stands where a list's language would, when it has none. */
         private const val NO_LANGUAGE = "-"
@@ -118,18 +170,26 @@ sealed interface AppRoute {
             // Step 2: each kind needs exactly its own number of non-empty parts.
             if (values.any { it.isEmpty() }) return null
             return when {
-                kind == STORY && values.size == 1 -> Story(storySlug = values[0])
-                kind == STORY_ABOUT && values.size == 1 -> StoryAbout(storySlug = values[0])
-                kind == STORY_CONTENTS && values.size == 1 -> StoryContents(storySlug = values[0])
+                values.isEmpty() -> plainRoutes[kind]
+                values.size == 1 -> routeWithOnePart(kind, values[0])
                 kind == CHAPTER && values.size == 2 -> Chapter(storySlug = values[0], chapterCode = values[1])
-                kind == WRITER && values.size == 1 -> Writer(handle = values[0])
                 kind == STORY_LIST && values.size in 2..3 -> storyList(values)
-                else -> plainRoutes.firstOrNull { it.key == key }
+                else -> null
             }
         }
 
-        /** The screens without parts. */
-        private val plainRoutes: List<AppRoute> get() = listOf(Browse, Classics, Search, Settings)
+        /** The routes made of their kind and one part. */
+        private fun routeWithOnePart(kind: String, value: String): AppRoute? = when (kind) {
+            STORY -> Story(storySlug = value)
+            STORY_ABOUT -> StoryAbout(storySlug = value)
+            STORY_CONTENTS -> StoryContents(storySlug = value)
+            WRITER -> Writer(handle = value)
+            SHELF -> Shelf(shelfId = value)
+            EDIT_SHELF -> EditShelf(shelfId = value)
+            LIBRARY_LIST -> LibraryList(listName = value)
+            SETTINGS -> SettingsPage.named(value)?.let { SettingsPart(it) }
+            else -> null
+        }
 
         /** The list with its [values]: kind, language and, for some, a key. */
         private fun storyList(values: List<String>): AppRoute? {

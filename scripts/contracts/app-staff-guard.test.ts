@@ -22,6 +22,8 @@ describe('staff guard', () => {
 
   it('allows member names that only mention staff', () => {
     expect(isAllowedName('story_changed_by_staff')).toBe(true);
+    expect(isAllowedName('looks_like_staff')).toBe(true);
+    expect(isAllowedName('looks_like_staff_member')).toBe(false);
     expect(isAllowedName('notifications__what__pictureOpenedByStaff')).toBe(true);
   });
 

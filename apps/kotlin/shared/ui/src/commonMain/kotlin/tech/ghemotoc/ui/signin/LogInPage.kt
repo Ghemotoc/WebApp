@@ -1,0 +1,228 @@
+/*
+ * Log in, step by step (APPS-3f; boards H05 and H05c to H05h, H06 Reset password).
+ * Who calls it: SignInScreen.
+ * What it calls next: LogInFlow for every press; the shared fields and buttons.
+ *
+ * Google and Apple aren't here yet: their buttons come with the frames' own sign-in sheets.
+ */
+package tech.ghemotoc.ui.signin
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.autofill.ContentType
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.LinkButton
+import tech.ghemotoc.ui.components.MainButton
+import tech.ghemotoc.ui.components.ProblemLine
+import tech.ghemotoc.ui.components.QuietButton
+import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appSignIn__paused__body
+import tech.ghemotoc.ui.resources.appSignIn__paused__heading
+import tech.ghemotoc.ui.resources.appSignIn__websiteOnly
+import tech.ghemotoc.ui.resources.auth__forgot__body
+import tech.ghemotoc.ui.resources.auth__forgot__email
+import tech.ghemotoc.ui.resources.auth__forgot__heading
+import tech.ghemotoc.ui.resources.auth__forgot__resend
+import tech.ghemotoc.ui.resources.auth__forgot__sentBody
+import tech.ghemotoc.ui.resources.auth__forgot__sentHeading
+import tech.ghemotoc.ui.resources.auth__forgot__spam
+import tech.ghemotoc.ui.resources.auth__forgot__submit
+import tech.ghemotoc.ui.resources.auth__forgot__submitting
+import tech.ghemotoc.ui.resources.auth__signIn__banned
+import tech.ghemotoc.ui.resources.auth__signIn__codeCard__back
+import tech.ghemotoc.ui.resources.auth__signIn__codeCard__expired
+import tech.ghemotoc.ui.resources.auth__signIn__codeCard__heading
+import tech.ghemotoc.ui.resources.auth__signIn__codeCard__label
+import tech.ghemotoc.ui.resources.auth__signIn__codeCard__missing
+import tech.ghemotoc.ui.resources.auth__signIn__codeCard__newCode
+import tech.ghemotoc.ui.resources.auth__signIn__codeCard__sentTo
+import tech.ghemotoc.ui.resources.auth__signIn__codeCard__wrong
+import tech.ghemotoc.ui.resources.auth__signIn__email
+import tech.ghemotoc.ui.resources.auth__signIn__emailMeCode
+import tech.ghemotoc.ui.resources.auth__signIn__emailMissing
+import tech.ghemotoc.ui.resources.auth__signIn__forgot
+import tech.ghemotoc.ui.resources.auth__signIn__heading
+import tech.ghemotoc.ui.resources.auth__signIn__join
+import tech.ghemotoc.ui.resources.auth__signIn__newHere
+import tech.ghemotoc.ui.resources.auth__signIn__notConfirmed
+import tech.ghemotoc.ui.resources.auth__signIn__password
+import tech.ghemotoc.ui.resources.auth__signIn__passwordMissing
+import tech.ghemotoc.ui.resources.auth__signIn__resetPassword
+import tech.ghemotoc.ui.resources.auth__signIn__submit
+import tech.ghemotoc.ui.resources.auth__signIn__submitting
+import tech.ghemotoc.ui.resources.auth__signIn__tooManyAttempts
+import tech.ghemotoc.ui.resources.auth__signIn__unreachable
+import tech.ghemotoc.ui.resources.auth__signIn__wrongDetailsTitle
+
+/** Draws the step [flow] is on. @param onJoin opens Join free. */
+@Composable
+internal fun LogInPage(flow: LogInFlow, onJoin: () -> Unit) {
+    val state by flow.state.collectAsStateWithLifecycle()
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        when (state.step) {
+            LogInStep.Form -> LogInForm(state, flow, onJoin)
+            LogInStep.Code -> CodeStep(state, flow)
+            LogInStep.Paused -> PausedStep(state, flow)
+            LogInStep.Reset -> ResetStep(state, flow)
+            LogInStep.ResetSent -> ResetSentStep(state, flow)
+        }
+    }
+}
+
+/** Email and password, or a code by email. */
+@Composable
+private fun LogInForm(state: LogInState, flow: LogInFlow, onJoin: () -> Unit) {
+    val emailFocus = remember { FocusRequester() }
+    val passwordFocus = remember { FocusRequester() }
+    // The focus goes to the field the message is about, so a screen reader lands there too.
+    LaunchedEffect(state.messageRound) {
+        when (state.message) {
+            LogInMessage.EmailMissing -> emailFocus.requestFocus()
+            LogInMessage.PasswordMissing -> passwordFocus.requestFocus()
+            else -> Unit
+        }
+    }
+    PageHeading(stringResource(Res.string.auth__signIn__heading))
+    EmailField(
+        stringResource(Res.string.auth__signIn__email),
+        state.email,
+        flow::changeEmail,
+        ContentType.Username + ContentType.EmailAddress,
+        Modifier.focusRequester(emailFocus),
+        problem = wordsFor(state.message, LogInMessage.EmailMissing),
+    )
+    PasswordField(
+        stringResource(Res.string.auth__signIn__password),
+        state.password,
+        flow::changePassword,
+        ContentType.Password,
+        Modifier.focusRequester(passwordFocus),
+        problem = wordsFor(state.message, LogInMessage.PasswordMissing),
+        onDone = flow::submitPassword,
+    )
+    FormMessage(state.message)
+    BusyButton(Res.string.auth__signIn__submit, Res.string.auth__signIn__submitting, state.isBusy, flow::submitPassword)
+    QuietButton(
+        stringResource(Res.string.auth__signIn__emailMeCode),
+        flow::sendCode,
+        Modifier.fillMaxWidth(),
+        isResting = state.isBusy || secondsUntil(state.canSendAgainAt) > 0,
+    )
+    LinkButton(stringResource(Res.string.auth__signIn__forgot), flow::openReset)
+    OtherWay(stringResource(Res.string.auth__signIn__newHere), stringResource(Res.string.auth__signIn__join), onJoin)
+}
+
+/** The six digits from the email. */
+@Composable
+private fun CodeStep(state: LogInState, flow: LogInFlow) {
+    PageHeading(stringResource(Res.string.auth__signIn__codeCard__heading))
+    PageText(stringResource(Res.string.auth__signIn__codeCard__sentTo, state.email.trim()))
+    CodeField(
+        stringResource(Res.string.auth__signIn__codeCard__label),
+        state.code,
+        flow::changeCode,
+        problem = state.message?.takeIf { it in codeProblems }?.let { stringResource(textFor(it)) },
+        onDone = flow::submitCode,
+    )
+    FormMessage(state.message)
+    BusyButton(Res.string.auth__signIn__submit, Res.string.auth__signIn__submitting, state.isBusy, flow::submitCode)
+    SendAgainButton(
+        stringResource(Res.string.auth__signIn__codeCard__newCode),
+        state.canSendAgainAt,
+        state.isBusy,
+        flow::sendCode,
+    )
+    LinkButton(stringResource(Res.string.auth__signIn__codeCard__back), flow::backToForm)
+}
+
+/** Too many wrong tries: when to come back, and the way out now. */
+@Composable
+private fun PausedStep(state: LogInState, flow: LogInFlow) {
+    PageHeading(stringResource(Res.string.appSignIn__paused__heading))
+    PageText(pluralStringResource(Res.plurals.appSignIn__paused__body, state.pausedMinutes, state.pausedMinutes))
+    MainButton(stringResource(Res.string.auth__signIn__resetPassword), flow::openReset, Modifier.fillMaxWidth())
+    LinkButton(stringResource(Res.string.auth__signIn__codeCard__back), flow::backToForm)
+}
+
+/** Asks for the email a reset link goes to; the new password is set on the website. */
+@Composable
+private fun ResetStep(state: LogInState, flow: LogInFlow) {
+    PageHeading(stringResource(Res.string.auth__forgot__heading))
+    PageText(stringResource(Res.string.auth__forgot__body))
+    EmailField(
+        stringResource(Res.string.auth__forgot__email),
+        state.email,
+        flow::changeEmail,
+        ContentType.EmailAddress,
+        problem = wordsFor(state.message, LogInMessage.EmailMissing),
+        onDone = flow::sendResetLink,
+    )
+    FormMessage(state.message)
+    BusyButton(Res.string.auth__forgot__submit, Res.string.auth__forgot__submitting, state.isBusy, flow::sendResetLink)
+    LinkButton(stringResource(Res.string.auth__signIn__codeCard__back), flow::backToForm)
+}
+
+/** The reset link is on its way, said the same whether or not the address has an account. */
+@Composable
+private fun ResetSentStep(state: LogInState, flow: LogInFlow) {
+    PageHeading(stringResource(Res.string.auth__forgot__sentHeading))
+    PageText(stringResource(Res.string.auth__forgot__sentBody, state.email.trim()))
+    PageText(stringResource(Res.string.auth__forgot__spam))
+    FormMessage(state.message)
+    MainButton(stringResource(Res.string.auth__signIn__codeCard__back), flow::backToForm, Modifier.fillMaxWidth())
+    SendAgainButton(
+        stringResource(Res.string.auth__forgot__resend),
+        state.canSendAgainAt,
+        state.isBusy,
+        flow::sendResetLink,
+    )
+}
+
+/** The step's main button, saying what it is doing while it rests. */
+@Composable
+internal fun BusyButton(text: StringResource, busyText: StringResource, isBusy: Boolean, onClick: () -> Unit) {
+    MainButton(stringResource(if (isBusy) busyText else text), onClick, Modifier.fillMaxWidth(), isResting = isBusy)
+}
+
+/** Messages shown at a field instead of above the button. */
+private val fieldProblems = setOf(LogInMessage.EmailMissing, LogInMessage.PasswordMissing)
+private val codeProblems = setOf(LogInMessage.CodeMissing, LogInMessage.WrongCode, LogInMessage.ExpiredCode)
+
+/** A message about the whole form, above its button. */
+@Composable
+private fun FormMessage(message: LogInMessage?) {
+    if (message == null || message in fieldProblems || message in codeProblems) return
+    ProblemLine(stringResource(textFor(message)))
+}
+
+/** The words when the message is the one this field shows, else null. */
+@Composable
+private fun wordsFor(message: LogInMessage?, shownHere: LogInMessage): String? =
+    if (message == shownHere) stringResource(textFor(message)) else null
+
+/** Each message's words. */
+private fun textFor(message: LogInMessage): StringResource = when (message) {
+    LogInMessage.EmailMissing -> Res.string.auth__signIn__emailMissing
+    LogInMessage.PasswordMissing -> Res.string.auth__signIn__passwordMissing
+    LogInMessage.CodeMissing -> Res.string.auth__signIn__codeCard__missing
+    LogInMessage.WrongDetails -> Res.string.auth__signIn__wrongDetailsTitle
+    LogInMessage.WrongCode -> Res.string.auth__signIn__codeCard__wrong
+    LogInMessage.ExpiredCode -> Res.string.auth__signIn__codeCard__expired
+    LogInMessage.NotConfirmed -> Res.string.auth__signIn__notConfirmed
+    LogInMessage.TooManyTries -> Res.string.auth__signIn__tooManyAttempts
+    LogInMessage.Banned -> Res.string.auth__signIn__banned
+    LogInMessage.WebsiteOnly -> Res.string.appSignIn__websiteOnly
+    LogInMessage.Unreachable -> Res.string.auth__signIn__unreachable
+}

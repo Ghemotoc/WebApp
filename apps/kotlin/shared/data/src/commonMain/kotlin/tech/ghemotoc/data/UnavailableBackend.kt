@@ -49,7 +49,15 @@ internal object UnavailableAuthCalls : AuthCalls {
     override suspend fun signInWithCompany(company: SignInCompany, idToken: String, nonce: String?): AuthAnswer =
         unreachable
 
+    override fun signedInEmail(): String? = null
+
     override suspend fun signOutHere(): AuthAnswer = AuthAnswer.Done
+}
+
+/** Tables that can't be read. */
+internal object UnavailableTableReads : TableReads {
+    override suspend fun <R> rows(table: String, columns: String, row: KSerializer<R>): DataResult<List<R>> =
+        DataResult.Failure(DataProblem.ServerError)
 }
 
 /** Private files that can't be reached. */

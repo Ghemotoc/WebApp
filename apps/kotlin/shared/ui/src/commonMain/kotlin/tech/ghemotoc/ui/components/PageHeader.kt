@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -48,10 +49,15 @@ fun StatusBarStrip() {
  * The page's title on the lilac band; screen readers can jump to it.
  *
  * @param title the page's name.
+ * @param action a button beside the title, such as Library's New shelf.
  * @param buttons icon buttons in a row above the title, or null for no row.
  */
 @Composable
-fun PageTitle(title: String, buttons: (@Composable RowScope.() -> Unit)? = null) {
+fun PageTitle(
+    title: String,
+    action: (@Composable () -> Unit)? = null,
+    buttons: (@Composable RowScope.() -> Unit)? = null,
+) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -66,15 +72,27 @@ fun PageTitle(title: String, buttons: (@Composable RowScope.() -> Unit)? = null)
                 content = buttons,
             )
         }
-        Text(
-            text = title,
-            modifier = Modifier
-                .padding(start = 16.dp, end = 16.dp, top = if (buttons == null) 16.dp else 0.dp, bottom = 12.dp)
-                .semantics { heading() },
-            style = MaterialTheme.typography.headlineMedium,
-            color = GhemotocTokens.colors.heading,
-        )
+        Row(
+            Modifier.fillMaxWidth().padding(end = if (action == null) 16.dp else 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TitleWords(title, Modifier.weight(1f), topGap = if (buttons == null) 16.dp else 0.dp)
+            if (action != null) action()
+        }
     }
+}
+
+/** The title itself, lined up with the page's own margin. */
+@Composable
+private fun TitleWords(title: String, modifier: Modifier, topGap: Dp) {
+    Text(
+        text = title,
+        modifier = modifier
+            .padding(start = 16.dp, top = topGap, bottom = 12.dp)
+            .semantics { heading() },
+        style = MaterialTheme.typography.headlineMedium,
+        color = GhemotocTokens.colors.heading,
+    )
 }
 
 /** A section's heading; screen readers can jump to it. */

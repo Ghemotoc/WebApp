@@ -5,8 +5,7 @@
  * What it calls next: HomeViewModel for the content; InboxCountViewModel for the Inbox count;
  * the story page and the reader through LocalAppNavigator.
  *
- * Not drawn yet, because nothing would answer the tap: Join free and the visitor's passage from a
- * classic.
+ * Not drawn yet, because nothing would answer the tap: the visitor's passage from a classic.
  */
 package tech.ghemotoc.ui.home
 
@@ -36,6 +35,7 @@ import tech.ghemotoc.ui.navigation.LocalHasSearchTab
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appHome__visitorTitle
 import tech.ghemotoc.ui.resources.common__nav__home
+import tech.ghemotoc.ui.signin.CheckSavedSession
 import tech.ghemotoc.ui.stories.StoryListRequest
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -67,6 +67,9 @@ fun HomeScreen(modifier: Modifier = Modifier) {
     val loader = viewModel(key = "home-$language") { HomeViewModel(backend, language) }.loader
     val state by loader.state.collectAsStateWithLifecycle()
     val isRefreshing by loader.isRefreshing.collectAsStateWithLifecycle()
+
+    // Home is the first tab, so a session saved last time is checked here.
+    CheckSavedSession()
 
     val inbox = viewModel { InboxCountViewModel(backend) }.inbox
     val inboxCount by inbox.count.collectAsStateWithLifecycle()

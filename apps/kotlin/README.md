@@ -59,8 +59,8 @@ website's line icons (`NavIcon`, `ActionIcon`) and the emblem (`public/brand/emb
 - `GhemotocTypeScale` (APPS-2g): every website `type-*` style in sp, so text follows the phone's
   text size setting; `GhemotocTypography.kt` maps them to Material roles. Use
   `MaterialTheme.typography` or `GhemotocTypeScale.<name>.toTextStyle()`, never a typed size.
-- Fonts (APPS-2h, hand-written `GhemotocFonts.kt`): Literata, Inter, Funnel Display and Playwrite Cuba
-  are bundled in `composeResources/font`, with their licences in `composeResources/files/font-licences`.
+- Fonts (APPS-2h, hand-written `GhemotocFonts.kt`): Literata, Inter, Funnel Display, Playwrite Cuba,
+  OpenDyslexic and Atkinson Hyperlegible (the last two only for chapter text) are bundled in `composeResources/font`, with their licences in `composeResources/files/font-licences`.
   Text styles pick them on their own; a cover title reads `GhemotocTokens.fonts.<name>`.
 - The app name under the icon, from `brand.ts`: Android `@string/ghemotoc_app_name`
   (`values/ghemotoc_brand.xml`), iPhone `APP_DISPLAY_NAME` (`Configuration/Brand.xcconfig`).

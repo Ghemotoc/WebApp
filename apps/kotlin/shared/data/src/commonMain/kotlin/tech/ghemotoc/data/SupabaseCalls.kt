@@ -11,26 +11,40 @@ package tech.ghemotoc.data
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.exceptions.HttpRequestException
 import io.github.jan.supabase.exceptions.RestException
+import io.github.jan.supabase.annotations.SupabaseExperimental
 import io.github.jan.supabase.postgrest.exception.PostgrestRestException
 import io.github.jan.supabase.postgrest.postgrest
+import io.github.jan.supabase.postgrest.query.request.RpcRequestBuilder
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonObject
 
-/** [DatabaseCalls] through the Supabase client. */
-internal class SupabaseDatabaseCalls(private val client: SupabaseClient) : DatabaseCalls {
+/** [DatabaseCalls] through the Supabase client. @param visitor the answers sent with each call. */
+internal class SupabaseDatabaseCalls(
+    private val client: SupabaseClient,
+    private val visitor: VisitorAnswers,
+) : DatabaseCalls {
     override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> =
         runCatchingData {
             // Step 1: call the function; PostgREST runs it as the member, under RLS.
             val answer = if (args == null) {
-                client.postgrest.rpc(name)
+                client.postgrest.rpc(name) { addAnswers() }
             } else {
-                client.postgrest.rpc(name, args)
+                client.postgrest.rpc(name, args) { addAnswers() }
             }
             // Step 2: read the answer with the generated serializer.
             readAnswer(result, answer.data)
         }
+
+    /**
+     * Sends what a visitor answered on an age question, read afresh for each call. supabase-kt marks
+     * a request's own headers as experimental, so an upgrade of it must look at this function.
+     */
+    @OptIn(SupabaseExperimental::class)
+    private fun RpcRequestBuilder.addAnswers() {
+        visitor.headers().forEach { (name, answer) -> headers[name] = answer }
+    }
 }
 
 /**
@@ -50,8 +64,22 @@ internal suspend fun <T> runCatchingData(block: suspend () -> T): DataResult<T> 
     } catch (cancelled: CancellationException) {
         throw cancelled
     } catch (failure: Throwable) {
-        DataResult.Failure(problemForThrowable(failure))
+        DataResult.Failure(problemForThrowable(failure), hintFrom(failure))
     }
+
+/**
+ * The hint our own functions raise with a refusal, or null. Only a refusal's hint is ours: Postgres
+ * and PostgREST write advice for developers in the same field of other errors.
+ */
+internal fun hintFrom(failure: Throwable): String? =
+    if (failure is PostgrestRestException) hintFor(problemForThrowable(failure), failure.hint) else null
+
+/** The [hint] when it came with a [problem] our own functions explain, or null. */
+internal fun hintFor(problem: DataProblem, hint: String?): String? =
+    hint?.takeIf { problem in problemsWithHints && it.isNotBlank() }
+
+/** The problems a function of ours explains with a hint: a broken rule, or an account that may not. */
+private val problemsWithHints = setOf(DataProblem.Refused, DataProblem.NotAllowed)
 
 /** The problem for something supabase-kt or the JSON reader threw. */
 internal fun problemForThrowable(failure: Throwable): DataProblem =

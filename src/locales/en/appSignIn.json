@@ -1,0 +1,33 @@
+{
+  "welcome": {
+    "readMore": "Read more.",
+    "writeMore": "Write more.",
+    "talk": "Talk about it."
+  },
+  "paused": {
+    "heading": "Logging in is paused",
+    "body_one": "Too many wrong tries in a row. Try again in {{count}} minute, or reset the password now.",
+    "body_few": "Too many wrong tries in a row. Try again in {{count}} minutes, or reset the password now.",
+    "body_other": "Too many wrong tries in a row. Try again in {{count}} minutes, or reset the password now."
+  },
+  "websiteOnly": "This account works on the website only.",
+  "finish": {
+    "heading": "Almost there",
+    "cancel": "Cancel"
+  },
+  "logInAfter": "Link opened? Log in here.",
+  "months": {
+    "january": "January",
+    "february": "February",
+    "march": "March",
+    "april": "April",
+    "may": "May",
+    "june": "June",
+    "july": "July",
+    "august": "August",
+    "september": "September",
+    "october": "October",
+    "november": "November",
+    "december": "December"
+  }
+}

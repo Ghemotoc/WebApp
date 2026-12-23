@@ -49,6 +49,10 @@ kotlin {
             // One view model per screen, and states collected only while the screen shows (APPS-HUB-1).
             implementation(libs.lifecycle.viewmodel.compose)
             implementation(libs.lifecycle.runtime.compose)
+            // Uploaded covers and the pictures in chapters (APPS-PIC-1). Coil finds its Ktor part by
+            // itself, and the HTTP engines come with :shared:data.
+            implementation(libs.coil.compose)
+            implementation(libs.coil.network.ktor3)
         }
     }
 }

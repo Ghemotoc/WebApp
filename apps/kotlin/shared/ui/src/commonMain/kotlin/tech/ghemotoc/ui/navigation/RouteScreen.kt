@@ -11,11 +11,20 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import tech.ghemotoc.ui.account.AccountClosingGate
 import tech.ghemotoc.ui.browse.BrowseScreen
 import tech.ghemotoc.ui.browse.ClassicsScreen
 import tech.ghemotoc.ui.browse.StoryListScreen
+import tech.ghemotoc.ui.library.EditShelfScreen
+import tech.ghemotoc.ui.library.FollowingScreen
+import tech.ghemotoc.ui.library.LibraryListScreen
+import tech.ghemotoc.ui.library.ShelfScreen
 import tech.ghemotoc.ui.reader.ReaderScreen
 import tech.ghemotoc.ui.search.SearchScreen
+import tech.ghemotoc.ui.settings.SettingsPartScreen
+import tech.ghemotoc.ui.settings.SettingsScreen
+import tech.ghemotoc.ui.signin.SignInPage
+import tech.ghemotoc.ui.signin.SignInScreen
 import tech.ghemotoc.ui.story.AboutStoryScreen
 import tech.ghemotoc.ui.story.ContentsScreen
 import tech.ghemotoc.ui.story.StoryScreen
@@ -28,6 +37,21 @@ import tech.ghemotoc.ui.story.StoryScreen
  */
 @Composable
 fun RouteScreen(route: AppRoute, modifier: Modifier = Modifier) {
+    // Logging in as someone else stays possible while an account is closing.
+    if (route.isWayIn) {
+        ScreenOf(route, modifier)
+    } else {
+        AccountClosingGate(modifier) { ScreenOf(route, modifier) }
+    }
+}
+
+/** The screens that open before anyone is signed in. */
+private val AppRoute.isWayIn: Boolean
+    get() = this == AppRoute.LogIn || this == AppRoute.Join || this == AppRoute.FinishJoining
+
+/** The screen itself. */
+@Composable
+private fun ScreenOf(route: AppRoute, modifier: Modifier) {
     // Each branch is the entry point an area builder replaces with its screen.
     when (route) {
         is AppRoute.Story -> StoryScreen(route.storySlug, modifier)
@@ -39,7 +63,15 @@ fun RouteScreen(route: AppRoute, modifier: Modifier = Modifier) {
         AppRoute.Browse -> BrowseScreen(modifier)
         AppRoute.Classics -> ClassicsScreen(modifier)
         AppRoute.Search -> SearchScreen(modifier)
-        AppRoute.Settings -> EmptyRouteScreen(modifier)
+        AppRoute.Settings -> SettingsScreen(modifier)
+        is AppRoute.SettingsPart -> SettingsPartScreen(route.page, modifier)
+        AppRoute.LogIn -> SignInScreen(SignInPage.LogIn, modifier)
+        AppRoute.Join -> SignInScreen(SignInPage.Join, modifier)
+        AppRoute.FinishJoining -> SignInScreen(SignInPage.Finish, modifier)
+        is AppRoute.Shelf -> ShelfScreen(route.shelfId, modifier)
+        is AppRoute.EditShelf -> EditShelfScreen(route.shelfId, modifier)
+        is AppRoute.LibraryList -> LibraryListScreen(route.listName, modifier)
+        AppRoute.Following -> FollowingScreen(modifier)
     }
 }
 

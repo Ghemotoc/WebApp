@@ -10,8 +10,11 @@
     language for this launch, and SwiftUI's SceneStorage keeps the open tab and screens.
   - File timestamps, reason C617.1 (files inside the app's own container): the Kotlin/Native runtime
     and Compose Multiplatform resources call stat() on the app's own files.
-  - Collected data: none yet. When sign-in, reading progress or crash reports arrive, the builder who
-    adds them lists the data types here in the same pull request, and the App Store privacy label
+  - Collected data (APPS-3f, sign-in and joining): the email address, the user ID (which covers the
+    username) and, as "other data types", the date of birth and the country. They are linked to the
+    account, used only to make the app work and never for tracking. The password is not listed: it is
+    checked and never kept by us as text. When reading progress or crash reports arrive, the builder
+    who adds them lists the data types here in the same pull request, and the App Store privacy label
     must match (Definition of Done, App store compliance).
 -->
 <plist version="1.0">
@@ -21,7 +24,44 @@
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
-	<array/>
+	<array>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeEmailAddress</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeUserID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeOtherDataTypes</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
 		<dict>

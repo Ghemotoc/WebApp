@@ -25,12 +25,18 @@ internal class BackendServices(
     val files: FileAddresses,
     val connection: ConnectionSource,
     val leakedHashes: LeakedHashSource,
+    val tables: TableReads,
+    val visitor: VisitorAnswers = VisitorAnswers(),
+    val device: DeviceStore = MemoryDeviceStore(),
 )
 
 /** The repositories every screen reads from, over one Supabase client. */
 class GhemotocBackend private constructor(services: BackendServices) {
     /** The sign-in state, and signing out. */
     val session: SessionRepository = services.session
+
+    /** What a visitor answered on age and historical-document questions, while the app runs. */
+    val visitor: VisitorAnswers = services.visitor
 
     /** Database functions, for repositories area builders add. */
     val calls: DatabaseCalls = services.calls
@@ -42,20 +48,48 @@ class GhemotocBackend private constructor(services: BackendServices) {
     val signUp: SignUpRepository =
         SignUpRepository(services.auth, calls, services.connection, services.leakedHashes)
 
+    /** The rules for joining now, which the Join screen reads first. */
+    val joinRules: JoinRulesRepository = JoinRulesRepository(services.tables, services.connection)
+
     /** Story pages and chapters. */
     val stories: StoryRepository = StoryRepository(calls)
 
+    /** The files behind the pictures in a chapter. */
+    val pictures: PictureRepository = PictureRepository(services.files)
+
     /** Covers writers uploaded. */
-    val covers: CoverRepository = CoverRepository(calls, services.files)
+    val covers: CoverRepository = CoverRepository(calls, pictures)
 
     /** The story languages a member reads. */
     val readingLanguages: ReadingLanguagesRepository = ReadingLanguagesRepository(calls)
+
+    /**
+     * How chapter text looks, shared by the reader and Settings › Reading. Made on first use,
+     * because it follows the sign-in state from then on.
+     */
+    val readingSettings: ReadingSettingsKeeper by lazy {
+        ReadingSettingsKeeper(ReadingSettingsRepository(calls, services.tables), services.device, session)
+    }
 
     /** Reports. */
     val reports: ReportRepository = ReportRepository(calls)
 
     /** The emergency number and helplines a report shows. */
     val safetyContacts: SafetyContactRepository = SafetyContactRepository(calls, services.connection)
+
+    /** The member's own names, words and stories. */
+    val myProfile: MyProfileRepository = MyProfileRepository(calls, services.tables)
+
+    /** The member's privacy, message and email settings. */
+    val memberSettings: MemberSettingsRepository = MemberSettingsRepository(calls)
+
+    /**
+     * Whether the account is closing, for every screen. Made on first use, because it follows the
+     * sign-in state from then on.
+     */
+    val accountDeletion: AccountDeletionKeeper by lazy {
+        AccountDeletionKeeper(AccountDeletionRepository(calls), session)
+    }
 
     /** Blocks. */
     val blocks: BlockRepository = BlockRepository(calls)
@@ -70,13 +104,18 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 install(Postgrest)
                 install(Storage)
             }
+            // One set of answers: the reader's questions write it and every database call reads it.
+            val visitor = VisitorAnswers()
             val services = BackendServices(
                 session = SupabaseSessionRepository(client),
-                calls = SupabaseDatabaseCalls(client),
+                calls = SupabaseDatabaseCalls(client, visitor),
                 auth = SupabaseAuthCalls(client),
                 files = SupabaseFileAddresses(client),
                 connection = WebsiteConnectionSource(),
                 leakedHashes = WebsiteLeakedHashSource(),
+                tables = SupabaseTableReads(client),
+                visitor = visitor,
+                device = PhoneDeviceStore(),
             )
             return GhemotocBackend(services)
         }
@@ -94,6 +133,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
             calls: DatabaseCalls,
             auth: AuthCalls = UnavailableAuthCalls,
             files: FileAddresses = UnavailableFileAddresses,
+            tables: TableReads = UnavailableTableReads,
         ): GhemotocBackend {
             val services = BackendServices(
                 session = session,
@@ -102,6 +142,7 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 files = files,
                 connection = { SignUpConnection() },
                 leakedHashes = { null },
+                tables = tables,
             )
             return GhemotocBackend(services)
         }

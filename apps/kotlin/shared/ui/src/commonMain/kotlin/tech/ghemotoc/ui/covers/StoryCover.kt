@@ -1,7 +1,8 @@
 /*
  * A story's cover, drawn like the website's DrawnCover (APPS-HUB-1; src/components/covers/
- * DrawnCover.tsx and the cover-* styles in src/styles/index.css, board Q01-Covers).
- * Who calls it: Home's Continue reading card and shelves, and later the story page and Library.
+ * DrawnCover.tsx and the cover-* styles in src/styles/index.css, board Q01-Covers), or the
+ * writer's own picture (APPS-PIC-1, UploadedCover.kt).
+ * Who calls it: Home's Continue reading card and shelves, Library, and later the story page.
  * What it calls next: CoverDesigns.kt and CoverArtwork.kt for colours and patterns, and
  * CoverTitle.kt in :shared:core for the size at which the whole title fits.
  *
@@ -110,17 +111,35 @@ fun StoryCover(
             .clip(shape)
             .background(choice.background.paint(isNight)),
     ) {
-        val hasWords = width >= NO_WORDS_WIDTH
-        when (choice.look) {
-            CoverTitleLook.LABEL -> {
-                if (choice.pattern != null) PatternArtwork(choice.pattern, choice.accent.paint(isNight))
-                if (hasWords) PaperLabel(words)
-            }
-            CoverTitleLook.BIG_TITLE -> if (hasWords) BigTitle(words)
-            CoverTitleLook.INITIAL -> {
-                BigInitial(words)
-                if (hasWords) BigTitle(words)
-            }
+        val upload = choice.upload
+        if (upload == null) {
+            DrawnParts(words, isNight)
+        } else {
+            UploadedCover(
+                upload,
+                hasRoomForWords = width >= NO_WORDS_WIDTH,
+                // The website's label over a picture is always in Literata.
+                label = { PaperLabel(CoverWords(title, writer, choice.copy(font = CoverTitleFont.READING), width)) },
+                automatic = { DrawnParts(words, isNight) },
+            )
+        }
+    }
+}
+
+/** What stands on the cover's colour: the pattern or the big letter, and the words. */
+@Composable
+private fun BoxScope.DrawnParts(words: CoverWords, isNight: Boolean) {
+    val choice = words.choice
+    val hasWords = words.width >= NO_WORDS_WIDTH
+    when (choice.look) {
+        CoverTitleLook.LABEL -> {
+            if (choice.pattern != null) PatternArtwork(choice.pattern, choice.accent.paint(isNight))
+            if (hasWords) PaperLabel(words)
+        }
+        CoverTitleLook.BIG_TITLE -> if (hasWords) BigTitle(words)
+        CoverTitleLook.INITIAL -> {
+            BigInitial(words)
+            if (hasWords) BigTitle(words)
         }
     }
 }

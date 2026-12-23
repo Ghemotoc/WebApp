@@ -175,7 +175,7 @@ private fun <Item> LazyListScope.foundItems(
         is ScreenState.Ready -> {
             if (state.value.items.isEmpty()) item(key = "$key-none") { PageSection { empty() } }
             rows(state.value)
-            if (state.value.hasMore) item(key = "$key-more") { PageSection(top = 0) { MoreFoot(state.value, onMore) } }
+            if (state.value.hasMore) item(key = "$key-more") { PageSection(top = 0) { MoreFoot(state.value.items.size, state.value.hasMoreFailed, onMore) } }
         }
     }
 }

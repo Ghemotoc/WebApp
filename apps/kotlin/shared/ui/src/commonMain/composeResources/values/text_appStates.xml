@@ -5,6 +5,7 @@
     <string name="appStates__loading">Se încarcă %1$s</string>
     <string name="appStates__headingPage">Pagina nu s-a putut încărca</string>
     <string name="appStates__headingPart">Partea aceasta nu s-a putut încărca</string>
+    <string name="appStates__pictureNotLoaded">Imaginea nu s-a putut încărca</string>
     <string name="appStates__problems__offline">Nu există conexiune. Se încarcă din nou când telefonul revine online. Nimic din ce ai scris nu se pierde.</string>
     <string name="appStates__problems__signedOut">Sesiunea s-a încheiat. Conectează-te din nou ca să vezi asta.</string>
     <string name="appStates__problems__notAllowed">Asta nu e deschisă pentru acest cont.</string>

@@ -14,12 +14,15 @@ package tech.ghemotoc.ui.covers
 import tech.ghemotoc.core.rules.CoverTitleFont
 import tech.ghemotoc.core.rules.CoverTitleLook
 
+/** The style of an uploaded cover that has the paper label over it (CALM-4). */
+private const val PICTURE_STYLE = "picture"
+
 /**
  * What the database says about a story's cover.
  *
  * @property storyId picks the automatic cover; never shown.
- * @property isDrawn true when the writer drew the cover. An uploaded picture counts as not drawn,
- *   so its story shows the automatic cover until the apps can load pictures.
+ * @property isDrawn true when the writer drew the cover in the cover maker.
+ * @property uploadedFor the story's slug when the writer uploaded the cover, else null.
  */
 data class CoverSource(
     val storyId: String,
@@ -29,12 +32,15 @@ data class CoverSource(
     val accent: String? = null,
     val style: String? = null,
     val titleFont: String? = null,
+    val uploadedFor: String? = null,
 )
 
 /**
  * A cover ready to draw.
  *
  * @property pattern the pattern behind the label, or null for a plain colour.
+ * @property upload the writer's own picture. The rest is then the automatic cover, for when the
+ *   picture can't be shown.
  */
 data class CoverChoice(
     val pattern: CoverPattern?,
@@ -42,6 +48,7 @@ data class CoverChoice(
     val accent: CoverColour,
     val look: CoverTitleLook = CoverTitleLook.LABEL,
     val font: CoverTitleFont = CoverTitleFont.READING,
+    val upload: CoverUpload? = null,
 )
 
 /** The hash's starting value and multiplier (FNV-1a, 32 bits), the website's hashText(). */
@@ -78,8 +85,12 @@ fun automaticPatterns(storyId: String, count: Int = CHOICES_IN_A_ROW): List<Cove
 }
 
 /** A pattern in its own colours, under the paper label every automatic cover has. */
-private fun automaticCover(pattern: CoverPattern, font: CoverTitleFont): CoverChoice =
-    CoverChoice(pattern, pattern.background, pattern.accent, CoverTitleLook.LABEL, font)
+private fun automaticCover(pattern: CoverPattern, source: CoverSource): CoverChoice =
+    CoverChoice(pattern, pattern.background, pattern.accent, CoverTitleLook.LABEL, fontOf(source), uploadOf(source))
+
+/** The uploaded picture; an upload without a style is the picture alone, as on the website. */
+private fun uploadOf(source: CoverSource): CoverUpload? =
+    source.uploadedFor?.let { slug -> CoverUpload(slug, hasLabel = source.style == PICTURE_STYLE) }
 
 /** The title font the writer picked; Literata when there is none. */
 private fun fontOf(source: CoverSource): CoverTitleFont =
@@ -99,7 +110,7 @@ private fun drawnCover(source: CoverSource): CoverChoice? {
 
 /** The cover of a story shown on its own. */
 fun coverFor(source: CoverSource): CoverChoice =
-    drawnCover(source) ?: automaticCover(automaticPatterns(source.storyId, count = 1).first(), fontOf(source))
+    drawnCover(source) ?: automaticCover(automaticPatterns(source.storyId, count = 1).first(), source)
 
 /**
  * The covers of a row of stories, so two neighbours never share a pattern. It looks only at the
@@ -114,7 +125,7 @@ fun coversForRow(sources: List<CoverSource>): List<CoverChoice> {
         val patterns = automaticPatterns(source.storyId)
         val previousPattern = covers.lastOrNull()?.pattern
         val pattern = patterns.firstOrNull { it != previousPattern } ?: patterns.first()
-        covers.add(drawnCover(source) ?: automaticCover(pattern, fontOf(source)))
+        covers.add(drawnCover(source) ?: automaticCover(pattern, source))
     }
     return covers
 }

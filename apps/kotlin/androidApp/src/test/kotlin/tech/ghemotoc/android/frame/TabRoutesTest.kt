@@ -10,6 +10,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 import tech.ghemotoc.ui.stories.StoryListKind
 
@@ -90,7 +91,14 @@ class PushedScreenTest {
         AppRoute.Classics,
         AppRoute.Search,
         AppRoute.Settings,
-    )
+        AppRoute.LogIn,
+        AppRoute.Join,
+        AppRoute.FinishJoining,
+        AppRoute.Shelf(shelfId = "7d0c"),
+        AppRoute.EditShelf(shelfId = "7d0c"),
+        AppRoute.LibraryList(listName = "saved"),
+        AppRoute.Following,
+    ) + SettingsPage.entries.map { AppRoute.SettingsPart(it) }
 
     @Test
     fun everyRouteComesBackFromItsKey() {
@@ -105,6 +113,10 @@ class PushedScreenTest {
         assertNull(AppRoute.fromKey("stories/unknown/-"))
         assertNull(AppRoute.fromKey("stories/trending"))
         assertNull(AppRoute.fromKey("browse/1"))
+        assertNull(AppRoute.fromKey("join/now"))
+        assertNull(AppRoute.fromKey("settings/no-such-page"))
+        assertNull(AppRoute.fromKey("shelf"))
+        assertNull(AppRoute.fromKey("shelf/one/two"))
         assertNull(AppRoute.fromKey(""))
     }
 

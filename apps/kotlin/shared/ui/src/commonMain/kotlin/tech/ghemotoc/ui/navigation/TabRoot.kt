@@ -13,7 +13,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import tech.ghemotoc.ui.account.AccountClosingGate
 import tech.ghemotoc.ui.home.HomeScreen
+import tech.ghemotoc.ui.library.LibraryScreen
+import tech.ghemotoc.ui.profile.ProfileRoot
 import tech.ghemotoc.ui.search.SearchScreen
 
 /**
@@ -24,12 +27,15 @@ import tech.ghemotoc.ui.search.SearchScreen
  */
 @Composable
 fun TabRoot(destination: TopLevelDestination, modifier: Modifier = Modifier) {
-    // Each branch is the entry point an area builder replaces with its screen.
-    when (destination) {
-        TopLevelDestination.Home -> HomeScreen(modifier)
-        TopLevelDestination.Library -> EmptyRoot(modifier)
-        TopLevelDestination.Write -> EmptyRoot(modifier)
-        TopLevelDestination.Profile -> EmptyRoot(modifier)
+    // A closing account sees one page, whichever tab is open.
+    AccountClosingGate(modifier) {
+        // Each branch is the entry point an area builder replaces with its screen.
+        when (destination) {
+            TopLevelDestination.Home -> HomeScreen(modifier)
+            TopLevelDestination.Library -> LibraryScreen(modifier)
+            TopLevelDestination.Write -> EmptyRoot(modifier)
+            TopLevelDestination.Profile -> ProfileRoot(modifier)
+        }
     }
 }
 
@@ -40,7 +46,9 @@ fun TabRoot(destination: TopLevelDestination, modifier: Modifier = Modifier) {
  * @param modifier size and padding from the frame.
  */
 @Composable
-fun SearchRoot(modifier: Modifier = Modifier) = SearchScreen(modifier)
+fun SearchRoot(modifier: Modifier = Modifier) {
+    AccountClosingGate(modifier) { SearchScreen(modifier) }
+}
 
 /** A blank root that takes the space it is given, until an area builder adds the real screen. */
 @Composable
