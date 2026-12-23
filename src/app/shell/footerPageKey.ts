@@ -45,7 +45,6 @@ export type FooterPageKey =
   | 'report'
   | 'terms'
   | 'privacy'
-  | 'cookies'
   | 'guidelines'
   | 'accessibility'
   | 'join'
@@ -102,7 +101,6 @@ const exactPages: Readonly<Record<string, FooterPageKey>> = {
   '/report': 'report',
   '/legal/terms': 'terms',
   '/legal/privacy': 'privacy',
-  '/legal/cookies': 'cookies',
   '/legal/guidelines': 'guidelines',
   '/legal/accessibility': 'accessibility',
   '/sign-up': 'join',

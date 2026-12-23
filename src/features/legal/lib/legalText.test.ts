@@ -1,6 +1,6 @@
 /**
  * Tests for reading a stored legal text: splitting it into parts, filling the brand values and
- * choosing the version and language to show (story S1-E14-01).
+ * choosing the version and language to show (stories S1-E14-01 and S1-E14-10).
  */
 import { describe, expect, it } from 'vitest';
 
@@ -12,7 +12,7 @@ import { chooseLegalVersion } from './chooseLegalVersion';
 import { fillBrandTokens } from './fillBrandTokens';
 import { formatLegalDate } from './legalDocumentList';
 import { splitPlaceholders } from './legalMarks';
-import { parseLegalDocument } from './parseLegalDocument';
+import { parseLegalDocument, withoutDraftingNotes } from './parseLegalDocument';
 
 const storedBody = [
   '## In short',
@@ -62,8 +62,27 @@ describe('parseLegalDocument', () => {
   });
 
   it('treats the "Proposed additional sections" introduction as a note', () => {
-    expect(parsed.sections[1]).toMatchObject({ number: null, shortMarkdown: '' });
+    expect(parsed.sections[1]).toMatchObject({ number: null, isDraftingNote: true });
+    expect(parsed.sections[0]?.isDraftingNote).toBe(false);
   });
+
+  it.each([
+    ['English', 'What we believe', 'Proposed additional sections (not on the board yet)'],
+    ['Romanian', 'Ce credem', 'Secțiuni suplimentare propuse (încă nu sunt pe planșă)'],
+  ])(
+    'keeps an approved part without a number before section 1, in %s',
+    (_language, approvedHeading, noteHeading) => {
+      const body = `## Pe scurt\n- Tot.\n## ${approvedHeading}\nWords.\n## 1. Contul\nLong.\n## ${noteHeading}\nA note.`;
+      const sections = parseLegalDocument(body).sections;
+      expect(sections.map((section) => section.title)).toEqual([
+        approvedHeading,
+        'Contul',
+        noteHeading,
+      ]);
+      expect(sections.map((section) => section.isDraftingNote)).toEqual([false, false, true]);
+      expect(sections[0]).toMatchObject({ number: null, fullMarkdown: 'Words.' });
+    },
+  );
 
   it('reads the Romanian markers and leaves the drafting marker out of the title', () => {
     expect(parsed.sections[2]).toMatchObject({
@@ -89,6 +108,18 @@ describe('parseLegalDocument', () => {
       shortMarkdown: '- Scurt.',
       fullMarkdown: 'Lung.',
     });
+  });
+});
+
+describe('withoutDraftingNotes', () => {
+  it('drops the note and the marker, and keeps every other word', () => {
+    const kept = withoutDraftingNotes(storedBody);
+    expect(kept).not.toContain('Proposed additional sections');
+    expect(kept).not.toContain('no place for');
+    expect(kept).not.toContain('{{afterTheInvitedTest}}');
+    expect(kept).toContain('The full text.');
+    expect(kept).toContain('## 9. Your account');
+    expect(kept).toContain('Long.');
   });
 });
 

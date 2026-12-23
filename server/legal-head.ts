@@ -10,13 +10,18 @@
  * - the title: the document's title, words for the legal pages and the site's name, about 50 to
  *   60 characters (src/lib/searchTitle.ts, SEO-FIX-4): "Termeni și condiții · Reguli, drepturi
  *   și date · SiteName";
- * - the description: the document's opening words, shortened at a word to about 155 characters;
- * - the canonical link, <html lang> and the share tags;
+ * - the description: the document's first sentences after the heading "In short", shortened at a
+ *   word to about 155 characters;
+ * - the canonical link, the hreflang links to the other language, <html lang> and the share tags;
  * - in the first HTML: the title and every paragraph of the text as plain words (no Markdown,
- *   no links), the same words LegalCentrePage shows.
- * Language: the newest live Romanian version, as the interface opens in Romanian for everyone
- * (CLAUDE.md, decided 17 Oct 2026); English when the document has no Romanian version yet.
- * Who calls it: functions/legal/[document].ts on Cloudflare Pages, and
+ *   no links), the same words LegalCentrePage shows: the operator's name, address and email filled
+ *   in from the brand config, and no drafting notes (S1-E14-10).
+ * Language: the address's own, English at "/legal/terms" and Romanian at "/ro/legal/terms", as on
+ * the other app pages (LANG-2; S1-E14-10, 23 Dec 2026). A document without a version in that
+ * language goes out in English.
+ * "/legal/cookies" was never a document: it forwards for good to the privacy notice's cookies
+ * section (LEGAL, 23 Dec 2026).
+ * Who calls it: functions/legal/[document].ts and functions/ro/[[path]].ts on Cloudflare Pages, and
  * server/pages-functions-plugin.ts locally.
  * What it calls: the Supabase REST table legal_document_versions with the public anon key (its
  * policy shows visitors only versions already published), and the shared tag writers in
@@ -24,8 +29,17 @@
  * still goes out, unchanged; an unknown document says noindex.
  * Never logged: the request or the visitor (CLAUDE.md rule 12).
  */
+import type { Brand } from '../src/config/brand';
+import { fillBrandTokensPlain } from '../src/features/legal/lib/fillBrandTokens';
+import { withoutDraftingNotes } from '../src/features/legal/lib/parseLegalDocument';
 import { searchTitleExtras } from '../src/lib/searchTitleWords';
 import { plainWordsOf, shortenedAtWord } from '../src/lib/searchWords';
+import {
+  appPageAddressOf,
+  appPageAlternates,
+  appPagePathIn,
+  type AppPageLanguage,
+} from './app-page-language.ts';
 import {
   injectIntoHead,
   injectIntoRoot,
@@ -57,8 +71,16 @@ export interface LegalHead {
 export interface LegalHeadHost {
   /** The app's index.html as the host would serve it. */
   fetchIndexHtml: () => Promise<Response>;
-  /** The newest live version of a document, or null when there is none. */
-  findHead: (slug: string) => Promise<LegalHead | null>;
+  /** The newest live version of a document in a language, or null when there is none. */
+  findHead: (slug: string, language: AppPageLanguage) => Promise<LegalHead | null>;
+  /** The operator, addresses and emails that fill the text's {{…}} tokens (src/config/brand.ts). */
+  brand: Brand;
+}
+
+/** A legal document's address: which document, in which language. */
+export interface LegalAddress {
+  slug: string;
+  language: AppPageLanguage;
 }
 
 /** The longest description search results show in full (about 155 characters). */
@@ -70,16 +92,25 @@ const PARAGRAPH_LIMIT = 300;
 /** A document slug as the database keeps them: lower-case letters, digits and "-" or "_". */
 const documentSlugPattern = /^[a-z0-9][a-z0-9_-]{0,59}$/;
 
+/** The address people try for cookies, and the section of the privacy notice that answers it. */
+const COOKIES_SLUG = 'cookies';
+const COOKIES_SECTION = '/legal/privacy#section-7';
+
+/** The headings that open every document and say nothing by themselves. */
+const summaryHeadings = ['In short.', 'Pe scurt.'];
+
 /**
- * Reads a legal document's slug from a path.
+ * Reads a legal document's slug and language from a path.
  *
- * @param pathname - the request's path, for example "/legal/terms"
- * @returns the slug, or null for any other path ("/legal" alone forwards to the terms in the app)
+ * @param pathname - the request's path, for example "/legal/terms" or "/ro/legal/terms"
+ * @returns the document and its language, or null for any other path ("/legal" alone forwards to
+ *   the terms in the app)
  */
-export function parseLegalAddress(pathname: string): string | null {
-  const match = /^\/legal\/([^/]+)\/?$/.exec(pathname);
-  const slug = match?.[1] ?? '';
-  return documentSlugPattern.test(slug) ? slug : null;
+export function parseLegalAddress(pathname: string): LegalAddress | null {
+  const address = appPageAddressOf(pathname);
+  if (address === null) return null;
+  const slug = /^\/legal\/([^/]+)\/?$/.exec(address.path)?.[1] ?? '';
+  return documentSlugPattern.test(slug) ? { slug, language: address.language } : null;
 }
 
 /** The shape one row of the REST answer has. */
@@ -90,16 +121,18 @@ interface LegalVersionRow {
 }
 
 /**
- * Asks the database for a document's newest live version in Romanian, or in English.
+ * Asks the database for a document's newest live version in a language, or in English.
  *
  * @param settings - the Supabase address and public anon key
  * @param slug - the document's slug
+ * @param language - the address's language
  * @returns the head, or null when the document has no live version
  * Errors: throws when the database answers with an error or can't be reached.
  */
 export async function fetchLegalHead(
   settings: DatabaseSettings,
   slug: string,
+  language: AppPageLanguage,
 ): Promise<LegalHead | null> {
   // Step 1: the live versions of the document, newest first (the policy hides later ones).
   const query = new URLSearchParams({
@@ -116,9 +149,11 @@ export async function fetchLegalHead(
     },
   );
   if (!response.ok) throw new Error(`legal_document_versions answered ${response.status}`);
-  // Step 2: the newest Romanian version, else the newest English one.
+  // Step 2: the newest version in the address's language, else the newest English one.
   const rows = (await response.json()) as LegalVersionRow[];
-  const row = rows.find((version) => version.language === 'ro') ?? rows[0];
+  const row =
+    rows.find((version) => version.language === language) ??
+    rows.find((version) => version.language === 'en');
   if (row === undefined || typeof row.title !== 'string' || typeof row.body_markdown !== 'string') {
     return null;
   }
@@ -132,13 +167,13 @@ export async function fetchLegalHead(
 
 /**
  * The document's paragraphs as plain words: each block between blank lines, its Markdown marks
- * removed (src/lib/searchWords.ts), empty ones left out.
+ * removed (src/lib/searchWords.ts), empty ones and the drafters' notes left out.
  *
  * @param markdown - the document's text
  * @returns the paragraphs, at most PARAGRAPH_LIMIT
  */
 export function legalParagraphs(markdown: string): string[] {
-  return markdown
+  return withoutDraftingNotes(markdown)
     .split(/\n\s*\n/)
     .map((block) => plainWordsOf(block))
     .filter((words) => words !== '')
@@ -153,8 +188,13 @@ export function legalParagraphs(markdown: string): string[] {
  */
 export function legalWebsiteHead(head: LegalHead): WebsiteHead {
   const paragraphs = legalParagraphs(head.bodyMarkdown);
-  // The description is the opening words; a document that starts with its own title skips it.
-  const opening = paragraphs.find((paragraph) => paragraph.replace(/\.$/, '') !== head.title) ?? '';
+  // The description is the first real sentence: not the document's own title, and not the heading
+  // "In short" that every document starts with.
+  const opening =
+    paragraphs.find(
+      (paragraph) =>
+        paragraph.replace(/\.$/, '') !== head.title && !summaryHeadings.includes(paragraph),
+    ) ?? '';
   return {
     title: head.title,
     tabTitle: head.title,
@@ -167,19 +207,48 @@ export function legalWebsiteHead(head: LegalHead): WebsiteHead {
 }
 
 /**
- * Answers a request for /legal/<document> with the app's page and its head.
+ * The cookies address forwards for good to the section that answers it, in the same language. The
+ * address has no site in front, so it stays on whichever site was asked.
+ *
+ * @param language - the address's language
+ * @returns a 301 to the privacy notice's cookies section
+ */
+function cookiesForward(language: AppPageLanguage): Response {
+  const headers = { Location: appPagePathIn(language, COOKIES_SECTION) };
+  return new Response(null, { status: 301, headers });
+}
+
+/**
+ * Fills the brand's names and addresses into a document, as plain words.
+ *
+ * @param head - the document's live version
+ * @param brand - the brand's values, with the site's name as index.html carries it
+ * @returns the document with every {{…}} token filled in
+ */
+function withBrandValues(head: LegalHead, brand: Brand): LegalHead {
+  return {
+    ...head,
+    title: fillBrandTokensPlain(head.title, brand),
+    bodyMarkdown: fillBrandTokensPlain(head.bodyMarkdown, brand),
+  };
+}
+
+/**
+ * Answers a request for /legal/<document> or /ro/legal/<document> with the app's page and its head.
  *
  * @param request - the incoming GET request
  * @param host - how to read index.html and the document
- * @returns the page with its tags and words; noindex for a document with no live version;
- *   unchanged when the database can't be reached or for any other address
+ * @returns the page with its tags and words; a forward for the cookies address; noindex for a
+ *   document with no live version; unchanged when the database can't be reached or for any other
+ *   address
  */
 export async function handleLegalPage(request: Request, host: LegalHeadHost): Promise<Response> {
   // Step 1: the page itself; anything but a legal address goes out as it is.
-  const page = await host.fetchIndexHtml();
   const url = new URL(request.url);
-  const slug = parseLegalAddress(url.pathname);
-  if (slug === null || !page.ok) return page;
+  const address = parseLegalAddress(url.pathname);
+  if (address?.slug === COOKIES_SLUG) return cookiesForward(address.language);
+  const page = await host.fetchIndexHtml();
+  if (address === null || !page.ok) return page;
   const html = await page.text();
   const headers = new Headers(page.headers);
   headers.set('Content-Type', 'text/html; charset=utf-8');
@@ -189,7 +258,7 @@ export async function handleLegalPage(request: Request, host: LegalHeadHost): Pr
   // Step 2: the document; when the database can't be reached, the page still loads, unchanged.
   let head: LegalHead | null;
   try {
-    head = await host.findHead(slug);
+    head = await host.findHead(address.slug, address.language);
   } catch {
     console.warn('Legal head: the database could not be reached; the page went out without tags.');
     return standInPage(html, page.status, headers);
@@ -204,11 +273,13 @@ export async function handleLegalPage(request: Request, host: LegalHeadHost): Pr
   }
   // Step 4: the tags, the title and the words.
   const siteName = siteNameOf(html);
-  const website = legalWebsiteHead(head);
+  const website = legalWebsiteHead(withBrandValues(head, { ...host.brand, productName: siteName }));
+  const path = `/legal/${address.slug}`;
   const tags = websiteHeadTags(website, {
-    url: `${url.origin}/legal/${slug}`,
+    url: `${url.origin}${appPagePathIn(address.language, path)}`,
     siteName,
     origin: url.origin,
+    alternates: appPageAlternates(url.origin, path),
   });
   const title = documentTitleOf(website, siteName, searchTitleExtras('legal', website.language));
   const titled = withMarkedTitle(withLanguage(html, website.language), title, siteName);
