@@ -364,7 +364,7 @@ Safety
 - Content under an open legal case: kept until the case ends.
 - Evidence kept for the police in a child safety case: as long as the police or a court need it for the case. We then delete it.
 - Notes our staff leave on your account: 3 years from when each note was written. We keep the record of what our staff did for the same time.
-- A suspected sexual image of a child: we delete the image itself at once and never keep it. We keep the evidence for 5 years. The evidence is the case, the account, and when the image was uploaded and found. It also includes the file’s fingerprint (a SHA-256 hash, a code worked out from the file) and a moderator’s short description for the police. We keep it longer only if the police ask for it within that time. IP addresses have their own limit, under “Security” below.
+- A suspected sexual image of a child: we delete the image itself at once and never keep it. We keep the evidence for 5 years. The evidence is the case, the account, and when the image was uploaded and found. It also includes the file’s fingerprint (a SHA-256 hash, a code worked out from the file) and a moderator’s short description for the police. We keep it longer only if the police ask for it within that time. IP addresses have their own limit, under “Security” below. If we later find that the image did not show this, we delete the evidence at once, with the IP addresses. We keep it only if the police have asked for it. If we have already told the police, we also tell them that our decision was wrong.
 
 Security
 
@@ -479,6 +479,7 @@ Every new script or stored item is checked before it goes live, so this list sta
 
 ## Drafting notes for the lawyer
 
+- Version 1.4, a reversed decision in a child image case (Laura with Nora, SAFETY, 23 December 2026): the evidence goes at once when the image was not a sexual image of a child, because it would be wrong information about a person (GDPR art. 5(1)(d) and (e), 17(1)); the police are told if they had the report (art. 19). If the image was one but someone else used the account, the evidence stays and is corrected.
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
 - Version 1.4 (approved by Robert on 23 December 2026 at 06:42 UTC): every banned person gets a copy of their data with the ban notice, without asking (Robert, 06:45 UTC: "Every banned person, the moment they get banned"), except items that are illegal to share. On request the account's content is then deleted (GDPR art. 15, 17 and 20); Robert, 23 December 2026, 06:52 UTC: "Whatever she thinks is right, she should set it live." Time limits by Laura (LEGAL) with Vera (PRIVACY): content 12 months after the ban or on request; ban, case and scrambled email 3 years, 5 years after a confirmed sexual image of a child (GDPR art. 5(1)(e), 6(1)(f), 17; Irish DPC, Twitter, 27 April 2022, paras 114 to 116). No law sets these numbers. Lawyer question: the numbers, and art. 10. It goes live only together with the feature.
 - Version 1.3 (approved by Robert on 22 December 2026 at 23:56 UTC): members in the UK, Australia and Brazil can say no to the selfie and send proof of age instead (GDPR art. 7(4) and 9(2)(a)). It goes live only together with that feature.
