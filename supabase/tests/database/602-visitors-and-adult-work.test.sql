@@ -14,7 +14,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(39);
+select plan(41);
 
 -- The secret that signs a country, as in 393-hide-in-countries.test.sql.
 delete from vault.secrets where name = 'signup_context_secret';
@@ -38,9 +38,17 @@ $$;
 -- One chapter in a line: what is asked, and how much text came ("none", "start" or "whole").
 create function pg_temp.opened(slug text, code text) returns text language sql as $$
   select coalesce(answer ->> 'adult_gate', 'open') || ', ' || case
+    when answer is null then 'no chapter'
     when answer ->> 'body' = '' then 'none'
     when (answer ->> 'is_teaser')::boolean then 'start' else 'whole' end
   from (select public.get_chapter(slug, code) as answer) as asked;
+$$;
+-- The Adult classic for a visitor in this country who said yes.
+create function pg_temp.opened_from(country text) returns text language plpgsql as $$
+begin
+  perform pg_temp.visitor(true, country);
+  return pg_temp.opened('classic-602', 'c6020041');
+end;
 $$;
 grant execute on all functions in schema pg_temp to anon, authenticated;
 
@@ -64,7 +72,7 @@ from (values
   as made (place, slug, language_code, rating, author_id, is_mature, first_id);
 insert into public.chapters (id, story_id, user_id, code, position, draft_title, draft_body, word_count, status,
   published_title, published_body, published_word_count, first_published_at, own_rating, translation_of_chapter_id)
-select ('60200000-0000-4000-a000-0000000000' || made.place)::uuid,
+select ('60200000-0000-4000-a000-000000000' || made.place)::uuid,
   ('60200000-0000-4000-9000-00000000000' || made.story)::uuid, '00000000-0000-4000-8000-000000000001',
   'c6020' || made.place, made.position, 'Unu', 'x', 8, 'published', 'Unu',
   'Unu doi trei patru cinci șase șapte opt.' || made.more, 8, now() - interval '1 day',
@@ -73,6 +81,95 @@ from (values
   ('011', 1, 1, null, null, ''), ('021', 2, 1, null, null, ''),
   ('022', 2, 2, '18_plus', null, E'\n\n![O gară](picture:60200000-0000-4000-b000-000000000001)'),
   ('031', 3, 1, null, null, ''), ('041', 4, 1, null, null, ''), ('051', 5, 1, null, null, ''),
-  ('061', 6, 1, null, '60200000-0000-4000-a000-0000000000021', ''),
-  ('062', 6, 2, null, '60200000-0000-4000-a000-0000000000022', ''))
+  ('061', 6, 1, null, '60200000-0000-4000-a000-000000000021', ''),
+  ('062', 6, 2, null, '60200000-0000-4000-a000-000000000022', ''))
   as made (place, story, position, own_rating, original_id, more);
+insert into public.picture_checks (id, user_id, bucket, path, kind, story_id, chapter_id, status)
+values ('60200000-0000-4000-b000-000000000001', '00000000-0000-4000-8000-000000000001', 'chapter-images',
+  't602/gara.webp', 'chapter_picture', '60200000-0000-4000-9000-000000000002', '60200000-0000-4000-a000-000000000022', 'passed');
+insert into public.comments (user_id, chapter_id, body)
+select '00000000-0000-4000-8000-000000000007', chapters.id, 'Frumos.' from public.chapters
+where chapters.code in ('c6020011', 'c6020021', 'c6020041');
+
+/* ---------- 1. A member's Adult work: never for a visitor ---------- */
+
+select pg_temp.visitor(false);
+select is(pg_temp.opened('adult-602', 'c6020011'), 'log_in, none', 'a visitor is asked to log in for a member''s Adult story');
+select is(public.get_chapter('adult-602', 'c6020011') ->> 'needs_adult_answer', 'false',
+  'and the older field doesn''t ask the question');
+select ok(public.get_chapter('adult-602', 'c6020011')::text not like '%Unu doi trei%', 'and no word of the text is in the answer');
+select is(pg_temp.opened('book-602', 'c6020021'), 'open, start', 'a chapter for 13 and over opens as before');
+select is(pg_temp.opened('book-602', 'c6020022'), 'log_in, none', 'an Adult chapter in a story for 13 and over needs an account');
+select is(pg_temp.opened('book-en-602', 'c6020062'), 'log_in, none', 'so does its translation, which has no rating of its own');
+select is(pg_temp.opened('book-en-602', 'c6020061'), 'open, start', 'the translation of the other chapter opens as before');
+select pg_temp.visitor(true);
+select is(pg_temp.opened('adult-602', 'c6020011'), 'log_in, none', 'a yes to the question changes nothing for a member''s Adult story');
+select is(pg_temp.opened('book-602', 'c6020022'), 'log_in, none', 'nor for an Adult chapter');
+select is(pg_temp.opened('book-en-602', 'c6020062'), 'log_in, none', 'nor for its translation');
+
+/* ---------- 2. What stands around the text ---------- */
+
+select is(jsonb_array_length(coalesce(public.chapter_comments('book-602', 'c6020021') -> 'comments', '[]')), 1,
+  'comments on a chapter that opens are there');
+select is(jsonb_array_length(coalesce(public.chapter_comments('adult-602', 'c6020011') -> 'comments', '[]')), 0,
+  'comments on a member''s Adult chapter are not');
+select is(jsonb_array_length(coalesce(public.paragraph_comments('adult-602', 'c6020011', 1) -> 'comments', '[]')), 0,
+  'nor the ones beside a paragraph');
+select is(public.get_shared_passage('book-602', 'c6020022', 1, 2), null, 'no passage of an Adult chapter is shared');
+select is(public.get_shared_picture('book-602', 'c6020022', 2), null, 'nor its picture');
+select isnt(public.get_shared_passage('book-602', 'c6020021', 1, 1), null, 'a passage of the other chapter still is');
+select is(public.get_link_preview('book-602', 'c6020022') ->> 'rating', '18_plus', 'the preview of an Adult chapter says Adult');
+select is(public.get_link_preview('book-602', 'c6020022') ->> 'hides_text', 'true', 'and that its text stays closed');
+select is(public.get_link_preview('book-602') ->> 'rating', '13_plus', 'the story''s own preview keeps the story''s rating');
+select is(public.get_link_preview('book-602', 'c6020021') ->> 'hides_text', 'false', 'and the other chapter''s text may show');
+select isnt(public.get_story_page('adult-602'), null, 'the front page of an Adult story stays open to visitors');
+
+/* ---------- 3. An Adult classic: one question ---------- */
+
+select pg_temp.visitor(false);
+select is(pg_temp.opened('classic-602', 'c6020041'), 'answer, none', 'an Adult classic asks "18 or over?" first');
+select is(public.get_chapter('classic-602', 'c6020041') ->> 'needs_adult_answer', 'true', 'and the older field says so too');
+select is(jsonb_array_length(coalesce(public.chapter_comments('classic-602', 'c6020041') -> 'comments', '[]')), 0,
+  'its comments wait for the answer');
+select pg_temp.visitor(true);
+select is(pg_temp.opened('classic-602', 'c6020041'), 'open, whole', 'after a yes it opens whole');
+select is(pg_temp.opened('mature-classic-602', 'c6020051'), 'open, whole', 'so does one marked as mature');
+
+/* ---------- 4. Where the law asks for an age check ---------- */
+
+select is(pg_temp.opened_from('GB'), 'check_log_in, none',
+  'in the UK a yes is not enough: log in and pass the age check');
+select is(pg_temp.opened_from('AU'), 'check_log_in, none', 'the same in Australia');
+select is(pg_temp.opened_from('BR'), 'check_log_in, none', 'and in Brazil');
+select pg_temp.visitor(true, 'GB');
+select is(pg_temp.opened('mature-classic-602', 'c6020051'), 'check_log_in, none', 'the same for a classic marked as mature');
+select is(pg_temp.opened('adult-602', 'c6020011'), 'log_in, none', 'and a member''s Adult story asks for an account as everywhere');
+select is(pg_temp.opened('book-602', 'c6020021'), 'open, start', 'a story for 13 and over opens there as before');
+select pg_temp.visitor(false, 'SE');
+select is(pg_temp.opened('classic-602', 'c6020041'), 'answer, none', 'in Sweden the question stays');
+select pg_temp.visitor(true, 'SE');
+select is(pg_temp.opened('classic-602', 'c6020041'), 'open, whole', 'and a yes opens the classic');
+
+/* ---------- 5. A 16+ story: unchanged ---------- */
+
+select pg_temp.visitor(false);
+select is(pg_temp.opened('teen-602', 'c6020031'), 'answer, none', 'a 16+ story asks the question');
+select pg_temp.visitor(true, 'GB');
+select is(pg_temp.opened('teen-602', 'c6020031'), 'open, start', 'and after a yes shows the start of the chapter, in the UK too');
+
+/* ---------- 6. Members, and who may call the rules ---------- */
+
+select pg_temp.sign_in('00000000-0000-4000-8000-000000000007');
+select is(pg_temp.opened('adult-602', 'c6020011'), 'open, whole', 'a signed-in adult reads a member''s Adult story');
+select is(pg_temp.opened('book-602', 'c6020022'), 'open, whole', 'and the Adult chapter');
+select is(pg_temp.opened('classic-602', 'c6020041'), 'open, whole', 'and the Adult classic, without the question');
+select is(jsonb_array_length(public.chapter_comments('adult-602', 'c6020011') -> 'comments'), 1, 'with the comments');
+select pg_temp.visitor(false);
+select is((select count(*)::integer
+  from unnest(array['public.chapter_rating_shown(public.stories,public.chapters)', 'public.adult_check_needed_here()',
+      'public.visitor_adult_gate(public.stories,public.chapters)']) as named
+    cross join unnest(array['anon', 'authenticated']) as caller
+    where has_function_privilege(caller, named, 'execute')), 0, 'the three rules are internal');
+
+select * from finish();
+rollback;

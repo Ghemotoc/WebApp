@@ -14759,6 +14759,7 @@ export type Database = {
       };
       admit_waitlist_entry: { Args: { how: string; target_entry_id: string }; Returns: boolean };
       ads_are_barred: { Args: { context: Json }; Returns: boolean };
+      adult_check_needed_here: { Args: Record<PropertyKey, never>; Returns: boolean };
       age_band: {
         Args: Record<PropertyKey, never>;
         Returns: Database['public']['Enums']['age_band'];
@@ -15591,6 +15592,19 @@ export type Database = {
           >;
         };
         Returns: undefined;
+      };
+      chapter_rating_shown: {
+        Args: {
+          chapter: Omit<
+            Database['public']['Tables']['chapters']['Row'],
+            Database['public']['Tables']['chapters']['ComputedFields']
+          >;
+          story: Omit<
+            Database['public']['Tables']['stories']['Row'],
+            Database['public']['Tables']['stories']['ComputedFields']
+          >;
+        };
+        Returns: Database['public']['Enums']['story_rating'];
       };
       chapter_readers_reached_end: { Args: { target_chapter_id: string }; Returns: number };
       chapter_scenes_json: { Args: { target_chapter_id: string }; Returns: Json };
@@ -22014,6 +22028,19 @@ export type Database = {
           story_id: string;
           writer_id: string;
         }[];
+      };
+      visitor_adult_gate: {
+        Args: {
+          chapter: Omit<
+            Database['public']['Tables']['chapters']['Row'],
+            Database['public']['Tables']['chapters']['ComputedFields']
+          >;
+          story: Omit<
+            Database['public']['Tables']['stories']['Row'],
+            Database['public']['Tables']['stories']['ComputedFields']
+          >;
+        };
+        Returns: string;
       };
       visitor_may_open_rating: {
         Args: { story_rating: Database['public']['Enums']['story_rating'] };
