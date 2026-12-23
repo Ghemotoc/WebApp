@@ -21,12 +21,19 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.classes.ClassPage
+import tech.ghemotoc.ui.classes.ClassRowsInput
+import tech.ghemotoc.ui.classes.ClassViewModel
+import tech.ghemotoc.ui.classes.WinnerWindow
+import tech.ghemotoc.ui.classes.classRows
 import tech.ghemotoc.ui.components.BarMenu
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.CenteredHint
@@ -51,13 +58,21 @@ import tech.ghemotoc.ui.forums.threadRows
 import tech.ghemotoc.ui.library.RowsSkeleton
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.reporting.ReportSheet
+import tech.ghemotoc.ui.reporting.ReportedItem
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appClasses__leaveClass
+import tech.ghemotoc.ui.resources.appClasses__reportContest
 import tech.ghemotoc.ui.resources.appForums__age__16_plus
 import tech.ghemotoc.ui.resources.appForums__age__under_16
 import tech.ghemotoc.ui.resources.appForums__blockedSpace
 import tech.ghemotoc.ui.resources.appForums__reportSpace
 import tech.ghemotoc.ui.resources.appForums__rulesAndPeople
+import tech.ghemotoc.ui.resources.certificates__my__title
+import tech.ghemotoc.ui.resources.classCompetitions__card__report
 import tech.ghemotoc.ui.resources.forums__header__newThread
+import tech.ghemotoc.ui.resources.spaces__classPage__pupils
+import tech.ghemotoc.ui.resources.spaces__joinClass__metaClassSpace
 import tech.ghemotoc.ui.resources.spaces__join__cancelRequest
 import tech.ghemotoc.ui.resources.spaces__join__join
 import tech.ghemotoc.ui.resources.spaces__join__leave
@@ -81,7 +96,7 @@ import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The windows a space can open. */
-internal enum class SpaceWindow { NewThread, RulesAndPeople, Leave, Report }
+internal enum class SpaceWindow { NewThread, RulesAndPeople, Leave, Report, ReportContest }
 
 /** The page. @param slug the space's address. @param modifier size and padding from the frame. */
 @Composable
@@ -96,7 +111,9 @@ fun SpaceScreen(slug: String, modifier: Modifier = Modifier) {
     LaunchedEffect(acting.left) { if (window == SpaceWindow.Leave && acting.left > 0) window = null }
 
     val page = (state as? ScreenState.Ready)?.value
-    ListPage(modifier, bar = { ScreenTopBar(null) { if (page != null) SpaceButtons(page.space) { window = it } } }) {
+    val classInput = page?.space?.takeIf { it.isClass && it.viewer.canRead }?.let { classRowsOf(it) }
+    val contest = classInput?.page?.contests?.running
+    ListPage(modifier, bar = { ScreenTopBar(null) { if (page != null) SpaceButtons(page.space, contest != null) { window = it } } }) {
         if (state == ScreenState.Problem(DataProblem.NotFound)) {
             StartPage {
                 StartMessage(
@@ -108,37 +125,72 @@ fun SpaceScreen(slug: String, modifier: Modifier = Modifier) {
         } else {
             val name = stringResource(Res.string.spaces__title)
             ListPageState(state, name, loader.page::tryAgain, { RowsSkeleton() }) { shown ->
-                SpaceList(shown, acting, loader, onNewThread = { window = SpaceWindow.NewThread })
+                SpaceList(shown, acting, loader, classInput, onNewThread = { window = SpaceWindow.NewThread })
             }
         }
     }
-    if (page != null) SpaceWindows(window, page, acting, loader, onClose = {
+    val close = {
         loader.forgetProblem()
         window = null
-    })
+    }
+    if (window == SpaceWindow.ReportContest && contest != null) {
+        val label = stringResource(Res.string.classCompetitions__card__report, contest.name)
+        ReportSheet(ReportedItem(ReportableType.CLASS_COMPETITION, contest.id, label), close)
+    } else if (page != null) {
+        SpaceWindows(window, page, acting, loader, close)
+    }
+    classInput?.page?.winner?.let { WinnerWindow(it) { classInput.room.winnerSeen(it) } }
+}
+
+/** What a class has beside its threads; its parts load on their own, after the space. */
+@Composable
+private fun classRowsOf(space: SpaceAnswer): ClassRowsInput {
+    val backend = LocalGhemotocBackend.current
+    val room = viewModel(key = "class-${space.slug}") { ClassViewModel(backend, space.slug) }.room
+    val state by room.page.state.collectAsStateWithLifecycle()
+    val acting by room.acting.collectAsStateWithLifecycle()
+    // Points are given in a chapter opened from here, so the page asks again when it comes back.
+    LifecycleResumeEffect(room) {
+        room.page.refreshQuietly()
+        onPauseOrDispose { }
+    }
+    val page = (state as? ScreenState.Ready)?.value ?: ClassPage()
+    return ClassRowsInput(space.slug, page, acting, room, space.owner?.shownName.orEmpty())
 }
 
 /** The plus for who may post, and Rules and people, Leave space and Report space. */
 @Composable
-private fun SpaceButtons(space: SpaceAnswer, open: (SpaceWindow) -> Unit) {
+private fun SpaceButtons(space: SpaceAnswer, hasContest: Boolean, open: (SpaceWindow) -> Unit) {
+    val navigator = LocalAppNavigator.current
     if (space.viewer.canPost) {
         IconButton(GhemotocIcons.Plus, stringResource(Res.string.forums__header__newThread), { open(SpaceWindow.NewThread) })
     }
     BarMenu { close ->
+        if (space.isClass && !space.viewer.isOwner) {
+            MenuLine(stringResource(Res.string.certificates__my__title), close) { navigator.open(AppRoute.Certificates) }
+        }
         MenuLine(stringResource(Res.string.appForums__rulesAndPeople), close) { open(SpaceWindow.RulesAndPeople) }
         // An owner hands the space over first, on the website.
         if (space.viewer.isIn && !space.viewer.isOwner) {
-            MenuLine(stringResource(Res.string.spaces__join__leave), close) { open(SpaceWindow.Leave) }
+            val leave = if (space.isClass) Res.string.appClasses__leaveClass else Res.string.spaces__join__leave
+            MenuLine(stringResource(leave), close) { open(SpaceWindow.Leave) }
         }
         if (!space.viewer.isOwner) {
             MenuLine(stringResource(Res.string.appForums__reportSpace), close) { open(SpaceWindow.Report) }
+            if (hasContest) MenuLine(stringResource(Res.string.appClasses__reportContest), close) { open(SpaceWindow.ReportContest) }
         }
     }
 }
 
 /** What the space is, the way in and the threads. */
 @Composable
-private fun SpaceList(page: SpacePage, acting: SpaceActing, loader: SpaceLoader, onNewThread: () -> Unit) {
+private fun SpaceList(
+    page: SpacePage,
+    acting: SpaceActing,
+    loader: SpaceLoader,
+    classInput: ClassRowsInput?,
+    onNewThread: () -> Unit,
+) {
     val navigator = LocalAppNavigator.current
     val threads = loader.list.threads
     val state by threads.state.collectAsStateWithLifecycle()
@@ -157,8 +209,9 @@ private fun SpaceList(page: SpacePage, acting: SpaceActing, loader: SpaceLoader,
     )
     PageList {
         item(key = "about") { PageSection { SpaceHead(page, acting, loader) } }
+        if (classInput != null) classRows(classInput)
         if (viewer.canRead) {
-            threadRows(state, order ?: ThreadOrder.Latest, failedTries, actions)
+            threadRows(state, order ?: ThreadOrder.Latest, failedTries, actions, classInput?.page?.dueDays.orEmpty())
         } else {
             val why = if (viewer.waitsForAccount) Res.string.spaces__threads__waitsForAccount else Res.string.spaces__threads__readLocked
             item(key = "closed") { PageSection(top = GhemotocSpace.section) { CenteredHint(stringResource(why)) } }
@@ -183,9 +236,13 @@ private fun SpaceHead(page: SpacePage, acting: SpaceActing, loader: SpaceLoader)
     }
 }
 
-/** "16 and over · 214 members"; a class has no age group. */
+/** "16 and over · 214 members", or "Class space · 24 pupils". */
 @Composable
 internal fun spaceFacts(space: SpaceAnswer): String {
+    if (space.isClass) {
+        val pupils = pluralStringResource(Res.plurals.spaces__classPage__pupils, space.pupilCount, space.pupilCount)
+        return metaLine(stringResource(Res.string.spaces__joinClass__metaClassSpace), pupils)
+    }
     val age = when (space.ageGroup) {
         SpaceAgeGroup.From16 -> stringResource(Res.string.appForums__age__16_plus)
         SpaceAgeGroup.Under16 -> stringResource(Res.string.appForums__age__under_16)

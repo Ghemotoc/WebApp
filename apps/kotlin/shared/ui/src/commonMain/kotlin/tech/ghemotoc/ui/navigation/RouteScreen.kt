@@ -15,6 +15,10 @@ import tech.ghemotoc.ui.account.AccountClosingGate
 import tech.ghemotoc.ui.browse.BrowseScreen
 import tech.ghemotoc.ui.browse.ClassicsScreen
 import tech.ghemotoc.ui.browse.StoryListScreen
+import tech.ghemotoc.ui.certificates.CertificateScreen
+import tech.ghemotoc.ui.certificates.CertificatesScreen
+import tech.ghemotoc.ui.classes.ClassStoriesScreen
+import tech.ghemotoc.ui.classes.JoinClassScreen
 import tech.ghemotoc.ui.forums.ForumScreen
 import tech.ghemotoc.ui.forums.ForumSearchScreen
 import tech.ghemotoc.ui.forums.ThreadScreen
@@ -93,6 +97,10 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         AppRoute.Spaces -> SpacesScreen(modifier)
         AppRoute.SpaceSearch -> SpaceSearchScreen(modifier)
         is AppRoute.Space -> SpaceScreen(route.slug, modifier)
+        is AppRoute.JoinClass -> JoinClassScreen(route.code, modifier)
+        is AppRoute.ClassStories -> ClassStoriesScreen(route.slug, modifier)
+        AppRoute.Certificates -> CertificatesScreen(modifier)
+        is AppRoute.Certificate -> CertificateScreen(route.id, modifier)
     }
 }
 

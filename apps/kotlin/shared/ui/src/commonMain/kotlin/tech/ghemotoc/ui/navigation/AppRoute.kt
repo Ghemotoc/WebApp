@@ -171,6 +171,26 @@ sealed interface AppRoute {
         override val key: String get() = "$SPACE/$slug"
     }
 
+    /** Join a class. @property code the code of a link, or null to type one. */
+    data class JoinClass(val code: String? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(JOIN_CLASS, code).joinToString("/")
+    }
+
+    /** The stories only a class reads. @property slug the class's address. */
+    data class ClassStories(val slug: String) : AppRoute {
+        override val key: String get() = "$CLASS_STORIES/$slug"
+    }
+
+    /** The member's certificates. */
+    data object Certificates : AppRoute {
+        override val key: String get() = CERTIFICATES
+    }
+
+    /** One certificate. @property id the certificate's ID, as my_certificates() lists it. */
+    data class Certificate(val id: String) : AppRoute {
+        override val key: String get() = "$CERTIFICATE/$id"
+    }
+
     companion object {
         private const val STORY = "story"
         private const val STORY_CONTENTS = "story-contents"
@@ -199,12 +219,16 @@ sealed interface AppRoute {
         private const val SPACES = "spaces"
         private const val SPACE_SEARCH = "space-search"
         private const val SPACE = "space"
+        private const val JOIN_CLASS = "join-class"
+        private const val CLASS_STORIES = "class-stories"
+        private const val CERTIFICATES = "certificates"
+        private const val CERTIFICATE = "certificate"
 
         /** The routes that are one word. */
         private val plainRoutes: Map<String, AppRoute> by lazy {
             listOf(
                 Browse, Classics, Search, Settings, LogIn, Join, FinishJoining, Following, Inbox, MessageRequests,
-                Together, ForumSearch(), Spaces, SpaceSearch,
+                Together, ForumSearch(), Spaces, SpaceSearch, JoinClass(), Certificates,
             ).associateBy { it.key }
         }
 
@@ -256,6 +280,9 @@ sealed interface AppRoute {
             FORUM -> Forum(slug = value)
             THREAD -> thread(value)
             SPACE -> Space(slug = value)
+            JOIN_CLASS -> JoinClass(code = value)
+            CLASS_STORIES -> ClassStories(slug = value)
+            CERTIFICATE -> Certificate(id = value)
             SETTINGS -> SettingsPage.named(value)?.let { SettingsPart(it) }
             else -> null
         }

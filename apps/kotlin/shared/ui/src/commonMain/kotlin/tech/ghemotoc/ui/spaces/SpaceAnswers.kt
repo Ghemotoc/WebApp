@@ -53,6 +53,7 @@ data class SpaceAnswer(
     val rules: String? = null,
     @SerialName("age_group") val ageGroup: SpaceAgeGroup? = null,
     val joining: String = "open",
+    val kind: String = "open",
     @SerialName("is_locked") val isLocked: Boolean = false,
     val owner: ForumPerson? = null,
     @SerialName("member_count") val memberCount: Int = 0,
@@ -60,6 +61,12 @@ data class SpaceAnswer(
 ) {
     /** True when the owner decides who joins. */
     val asksOwner: Boolean get() = joining == "approve"
+
+    /** True for a class: its pupils join with a code from the teacher, and nobody else sees it. */
+    val isClass: Boolean get() = kind == "class"
+
+    /** The pupils of a class; the teacher is counted among the members too. */
+    val pupilCount: Int get() = (memberCount - 1).coerceAtLeast(0)
 }
 
 /** A page of spaces. */

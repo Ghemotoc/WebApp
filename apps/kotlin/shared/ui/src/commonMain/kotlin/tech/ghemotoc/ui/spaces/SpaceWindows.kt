@@ -31,6 +31,7 @@ import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.reporting.ReportSheet
 import tech.ghemotoc.ui.reporting.ReportedItem
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appClasses__leaveNote
 import tech.ghemotoc.ui.resources.appForums__guidelinesApply
 import tech.ghemotoc.ui.resources.appForums__moderator
 import tech.ghemotoc.ui.resources.appForums__rulesAndPeople
@@ -51,7 +52,8 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 internal fun SpaceWindows(window: SpaceWindow?, page: SpacePage, acting: SpaceActing, loader: SpaceLoader, onClose: () -> Unit) {
     val space = page.space
     when (window) {
-        null -> Unit
+        // The contest's report needs the class, so SpaceScreen opens it.
+        null, SpaceWindow.ReportContest -> Unit
         SpaceWindow.NewThread -> NewThreadWindow(ThreadPlace.InSpace(space.forumSlug, space.name, rulesOf(space)), onClose)
         SpaceWindow.RulesAndPeople -> RulesAndPeople(page, onClose)
         SpaceWindow.Leave -> LeaveSpaceWindow(space, acting, loader, onClose)
@@ -107,7 +109,11 @@ private fun RunsItRow(person: ForumPerson, role: String, isLast: Boolean, onClos
 /** Asks before leaving, and says what coming back takes. */
 @Composable
 private fun LeaveSpaceWindow(space: SpaceAnswer, acting: SpaceActing, loader: SpaceLoader, onClose: () -> Unit) {
-    val note = if (space.asksOwner) Res.string.spaces__join__leaveTextApprove else Res.string.spaces__join__leaveTextOpen
+    val note = when {
+        space.isClass -> Res.string.appClasses__leaveNote
+        space.asksOwner -> Res.string.spaces__join__leaveTextApprove
+        else -> Res.string.spaces__join__leaveTextOpen
+    }
     WindowPage(
         stringResource(Res.string.spaces__join__leaveTitle, space.name),
         onClose,

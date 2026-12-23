@@ -43,4 +43,16 @@ class SitePathTest {
         assertEquals(AppRoute.Spaces, routeForSitePath("/spaces"))
         assertEquals(AppRoute.Space("class-7b"), routeForSitePath("/spaces/class-7b"))
     }
+
+    @Test
+    fun `a class code, a class's stories and certificates open in the app`() {
+        assertEquals(AppRoute.JoinClass(), routeForSitePath("/class"))
+        assertEquals(AppRoute.JoinClass("AB12CD34"), routeForSitePath("/class/AB12CD34"))
+        assertEquals(AppRoute.ClassStories("class-7b"), routeForSitePath("/spaces/class-7b/stories"))
+        assertEquals(AppRoute.Certificates, routeForSitePath("/certificates"))
+        assertEquals(AppRoute.Certificate("c-1"), routeForSitePath("/certificates/c-1"))
+        assertNull(routeForSitePath("/spaces/class-7b/points"))
+        val routes = listOf(AppRoute.JoinClass(), AppRoute.JoinClass("AB12"), AppRoute.ClassStories("x"), AppRoute.Certificate("c"))
+        for (route in routes + AppRoute.Certificates) assertEquals(route, AppRoute.fromKey(route.key))
+    }
 }

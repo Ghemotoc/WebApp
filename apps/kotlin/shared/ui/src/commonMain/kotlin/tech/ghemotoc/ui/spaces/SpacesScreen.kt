@@ -10,18 +10,17 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.ScreenState
@@ -31,35 +30,28 @@ import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LastRow
 import tech.ghemotoc.ui.components.ListPage
 import tech.ghemotoc.ui.components.ListRow
-import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
-import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SettingRow
-import tech.ghemotoc.ui.components.WindowPage
-import tech.ghemotoc.ui.components.WindowText
+import tech.ghemotoc.ui.components.WebsiteWindow
 import tech.ghemotoc.ui.components.pageRows
 import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.forums.resultCount
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
-import tech.ghemotoc.ui.navigation.openSitePage
-import tech.ghemotoc.ui.platform.rememberShareText
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appForums__noSpaces
 import tech.ghemotoc.ui.resources.appForums__onWebsite
-import tech.ghemotoc.ui.resources.appForums__openInBrowser
 import tech.ghemotoc.ui.resources.appForums__searchSpaces
-import tech.ghemotoc.ui.resources.appForums__shareLink
 import tech.ghemotoc.ui.resources.appForums__spacesOnWebsite
 import tech.ghemotoc.ui.resources.appForums__spacesToJoin
-import tech.ghemotoc.ui.resources.spaces__title
 import tech.ghemotoc.ui.resources.forums__search__tooShort
 import tech.ghemotoc.ui.resources.spaces__create
 import tech.ghemotoc.ui.resources.spaces__list__joined
+import tech.ghemotoc.ui.resources.spaces__title
 import tech.ghemotoc.ui.search.NothingFound
 import tech.ghemotoc.ui.search.SearchFieldWords
 import tech.ghemotoc.ui.search.TypedSearch
@@ -162,24 +154,12 @@ internal fun SpaceRow(space: SpaceAnswer, onOpen: () -> Unit) = ListRow(space.na
 
 /** Spaces are made on the website: opens it, or sends its address to another device (board W02). */
 @Composable
-private fun MakeSpaceWindow(onClose: () -> Unit) {
-    val openSite = openSitePage()
-    val share = rememberShareText()
-    WindowPage(
-        stringResource(Res.string.spaces__create),
-        onClose,
-        buttons = {
-            MainButton(
-                stringResource(Res.string.appForums__openInBrowser),
-                {
-                    onClose()
-                    openSite(NEW_SPACE)
-                },
-            )
-            QuietButton(stringResource(Res.string.appForums__shareLink), { share(GhemotocBrand.siteUrl + NEW_SPACE) })
-        },
-    ) { WindowText(stringResource(Res.string.appForums__spacesOnWebsite)) }
-}
+private fun MakeSpaceWindow(onClose: () -> Unit) = WebsiteWindow(
+    stringResource(Res.string.spaces__create),
+    stringResource(Res.string.appForums__spacesOnWebsite),
+    NEW_SPACE,
+    onClose,
+)
 
 /** Where a space is made on the website. */
 private const val NEW_SPACE = "/spaces/new"

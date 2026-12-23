@@ -17,6 +17,9 @@ private const val PASSAGE_PARTS = 4
 /** "/forums/writing-help/12". */
 private const val THREAD_PARTS = 3
 
+/** "/spaces/class-8b/stories". */
+private const val SPACE_PARTS = 3
+
 /** Pages of the website whose address looks like a space's. */
 private val SPACE_PAGES = setOf("new", "join")
 
@@ -37,6 +40,8 @@ fun routeForSitePath(path: String): AppRoute? {
         "discover" -> AppRoute.Browse.takeIf { parts.size == 1 && place.isEmpty() }
         "forums" -> forumRoute(parts, path.substringBefore('#'))
         "spaces" -> spaceRoute(parts)
+        "class" -> AppRoute.JoinClass(parts.getOrNull(1)).takeIf { parts.size <= 2 }
+        "certificates" -> certificateRoute(parts)
         "settings" -> settingsRoute(place).takeIf { parts.size == 1 }
         else -> null
     }
@@ -64,6 +69,14 @@ private fun forumRoute(parts: List<String>, path: String): AppRoute? = when (par
 private fun spaceRoute(parts: List<String>): AppRoute? = when (parts.size) {
     1 -> AppRoute.Spaces
     2 -> AppRoute.Space(parts[1]).takeUnless { parts[1] in SPACE_PAGES }
+    SPACE_PARTS -> AppRoute.ClassStories(parts[1]).takeIf { parts[2] == "stories" }
+    else -> null
+}
+
+/** The certificates or one of them; checking someone's code is on the website. */
+private fun certificateRoute(parts: List<String>): AppRoute? = when (parts.size) {
+    1 -> AppRoute.Certificates
+    2 -> AppRoute.Certificate(parts[1])
     else -> null
 }
 

@@ -242,6 +242,111 @@ object CheckInviteRpc {
     val result: KSerializer<String> = String.serializer()
 }
 
+/** The database function class_chapter_points(). */
+object ClassChapterPointsRpc {
+    /** The name to call it by. */
+    const val NAME = "class_chapter_points"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("target_chapter_id") val targetChapterId: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function class_competitions(). */
+object ClassCompetitionsRpc {
+    /** The name to call it by. */
+    const val NAME = "class_competitions"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("slug") val slug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function class_invite_preview(). */
+object ClassInvitePreviewRpc {
+    /** The name to call it by. */
+    const val NAME = "class_invite_preview"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("code") val code: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function class_points_summary(). */
+object ClassPointsSummaryRpc {
+    /** The name to call it by. */
+    const val NAME = "class_points_summary"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("slug") val slug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function class_space_assignments(). */
+object ClassSpaceAssignmentsRpc {
+    /** The name to call it by. */
+    const val NAME = "class_space_assignments"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("slug") val slug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function class_space_stories(). */
+object ClassSpaceStoriesRpc {
+    /** The name to call it by. */
+    const val NAME = "class_space_stories"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("slug") val slug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function class_winner_notice(). */
+object ClassWinnerNoticeRpc {
+    /** The name to call it by. */
+    const val NAME = "class_winner_notice"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("slug") val slug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function clear_my_sign_in_failures(). */
 object ClearMySignInFailuresRpc {
     /** The name to call it by. */
@@ -412,6 +517,21 @@ object DeleteReadingListRpc {
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function dismiss_class_winner_notice(). */
+object DismissClassWinnerNoticeRpc {
+    /** The name to call it by. */
+    const val NAME = "dismiss_class_winner_notice"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("target_competition_id") val targetCompetitionId: String,
+    )
+
+    /** Reads what it returns: Boolean. */
+    val result: KSerializer<Boolean> = Boolean.serializer()
 }
 
 /** The database function downvote_comment(). */
@@ -767,10 +887,57 @@ object GetWriterProfileRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function give_class_points(). */
+object GiveClassPointsRpc {
+    /** The name to call it by. */
+    const val NAME = "give_class_points"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("new_note") val newNote: String? = null,
+        @SerialName("new_points") val newPoints: Double,
+        @SerialName("target_chapter_id") val targetChapterId: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function hub_prompt_picks(). */
 object HubPromptPicksRpc {
     /** The name to call it by. */
     const val NAME = "hub_prompt_picks"
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function join_class_competition(). */
+object JoinClassCompetitionRpc {
+    /** The name to call it by. */
+    const val NAME = "join_class_competition"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("target_competition_id") val targetCompetitionId: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function join_class_space(). */
+object JoinClassSpaceRpc {
+    /** The name to call it by. */
+    const val NAME = "join_class_space"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("code") val code: String,
+    )
 
     /** Reads what it returns: JsonElement. */
     val result: KSerializer<JsonElement> = JsonElement.serializer()
@@ -802,6 +969,21 @@ object LandingPassageRpc {
     data class Args(
         @SerialName("skip_slug") val skipSlug: String? = null,
         @SerialName("wanted_language") val wantedLanguage: String? = null,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
+/** The database function leave_class_competition(). */
+object LeaveClassCompetitionRpc {
+    /** The name to call it by. */
+    const val NAME = "leave_class_competition"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("target_competition_id") val targetCompetitionId: String,
     )
 
     /** Reads what it returns: JsonElement. */
@@ -1035,6 +1217,15 @@ object MyBlockedAccountsRpc {
 
     /** Reads what it returns: List<Row>. */
     val result: KSerializer<List<Row>> = ListSerializer(Row.serializer())
+}
+
+/** The database function my_certificates(). */
+object MyCertificatesRpc {
+    /** The name to call it by. */
+    const val NAME = "my_certificates"
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
 /** The database function my_conversations(). */
@@ -2482,6 +2673,22 @@ object SetShowsStoriesInSearchRpc {
     val result: KSerializer<Unit> = Unit.serializer()
 }
 
+/** The database function set_story_class(). */
+object SetStoryClassRpc {
+    /** The name to call it by. */
+    const val NAME = "set_story_class"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("class_slug") val classSlug: String? = null,
+        @SerialName("story_slug") val storySlug: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function set_story_in_reading_list(). */
 object SetStoryInReadingListRpc {
     /** The name to call it by. */
@@ -2527,6 +2734,24 @@ object SetSuggestsFromReadingRpc {
 
     /** Reads what it returns: Unit. */
     val result: KSerializer<Unit> = Unit.serializer()
+}
+
+/** The database function set_teacher_points(). */
+object SetTeacherPointsRpc {
+    /** The name to call it by. */
+    const val NAME = "set_teacher_points"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("new_note") val newNote: String? = null,
+        @SerialName("new_points") val newPoints: Double? = null,
+        @SerialName("target_id") val targetId: String,
+        @SerialName("target_kind") val targetKind: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
 /** The database function set_topic_follow(). */

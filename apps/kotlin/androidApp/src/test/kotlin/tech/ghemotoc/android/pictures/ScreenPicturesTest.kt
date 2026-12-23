@@ -42,6 +42,7 @@ class ScreenPicturesTest {
         photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots())
         photograph("inbox", inboxShots())
         photograph("forums", forumShots())
+        photograph("classes", classShots())
     }
 
     /** What a person without an account can open. */
@@ -276,6 +277,36 @@ class ScreenPicturesTest {
             spaces.copy(name = "spaces-create", taps = listOf("Create a space")),
             space.copy(name = "space-new-thread", taps = listOf("New thread")),
         ) + listOf("poetry-ro", "asked", "under-16", "class-9b", "blocked").map { Shot("space-$it", route = AppRoute.Space(it)) }
+    }
+
+    /** Classes and certificates (answers/classes.json, written by hand). */
+    private fun classShots(): List<Shot> {
+        val code = Shot("class-code", route = AppRoute.JoinClass())
+        val invite = Shot("class-invite", route = AppRoute.JoinClass("AB12CD34"))
+        val pupil = Shot("class-pupil", route = AppRoute.Space("class-8b"))
+        val stories = Shot("class-stories", route = AppRoute.ClassStories("class-8b"))
+        val certificates = Shot("certificates", route = AppRoute.Certificates)
+        val certificate = Shot("certificate", route = AppRoute.Certificate("won"))
+        fun chapter(name: String, code: String, button: String) =
+            Shot(name, route = AppRoute.Chapter("sample-1", code), taps = listOf(button), isAtFoot = true)
+        val give = chapter("points-give", "classmate", "Give class points")
+        return listOf(code, invite, pupil, stories, certificates, certificate).flatMap(::inEveryLook) + listOf(
+            code.copy(name = "class-code-empty", taps = listOf("Find the class")),
+            code.copy(name = "class-code-teacher", taps = listOf("Create a class space")),
+            Shot("class-code-ended", route = AppRoute.JoinClass("OLD")),
+            pupil.copy(name = "class-pupil-foot", isAtFoot = true),
+            Shot("class-teacher", route = AppRoute.Space("class-7a")),
+            Shot("class-winner", route = AppRoute.Space("class-won")),
+            stories.copy(name = "class-stories-share", taps = listOf("Share a story")),
+            Shot("class-stories-none", route = AppRoute.ClassStories("class-7a")),
+            give,
+            give.copy(name = "points-give-large", textSize = LARGEST_TEXT),
+            give.copy(name = "points-give-night", device = Device.PhoneNight),
+            chapter("points-received", "writer", "Points received"),
+            chapter("points-teacher", "teacher", "Teacher points: 7"),
+            Shot("certificate-revoked", route = AppRoute.Certificate("revoked")),
+            Shot("certificate-contest", route = AppRoute.Certificate("contest")),
+        )
     }
 
     /** By day, at night, on a small phone in Romanian, and with the largest text. */

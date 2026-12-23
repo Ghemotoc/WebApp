@@ -13,7 +13,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.IconButton
@@ -35,17 +34,16 @@ import tech.ghemotoc.ui.library.RowsSkeleton
 import tech.ghemotoc.ui.navigation.AppNavigator
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
-import tech.ghemotoc.ui.navigation.openSitePage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appForums__findSpace
 import tech.ghemotoc.ui.resources.common__nav__menu__forums
-import tech.ghemotoc.ui.resources.spaces__title
 import tech.ghemotoc.ui.resources.common__nav__together
 import tech.ghemotoc.ui.resources.forums__newForYou__count
 import tech.ghemotoc.ui.resources.forums__newForYou__heading
 import tech.ghemotoc.ui.resources.forums__search__title
 import tech.ghemotoc.ui.resources.messages__list__new
 import tech.ghemotoc.ui.resources.spaces__joinClassLink
+import tech.ghemotoc.ui.resources.spaces__title
 import tech.ghemotoc.ui.state.RepeatWhileInView
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.timeAtEnd
@@ -104,14 +102,13 @@ private fun TogetherList(content: TogetherContent, navigator: AppNavigator) = Pa
     item(key = "spaces-ways") { SpaceWays(navigator) }
 }
 
-/** Find a space, and Join a class, which happens on the website until classes are in the app. */
+/** Find a space, and Join a class with a teacher's code. */
 @Composable
 private fun SpaceWays(navigator: AppNavigator) {
-    val openSite = openSitePage()
     PageSection(top = GhemotocSpace.none) {
         Column {
             SettingRow(stringResource(Res.string.appForums__findSpace), { navigator.open(AppRoute.Spaces) })
-            LastRow { SettingRow(stringResource(Res.string.spaces__joinClassLink), { openSite("/class") }) }
+            LastRow { SettingRow(stringResource(Res.string.spaces__joinClassLink), { navigator.open(AppRoute.JoinClass()) }) }
         }
     }
 }

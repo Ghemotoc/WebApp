@@ -1,0 +1,1571 @@
+{
+    "browse_stories {\"list_kind\":\"following\"}": {
+        "total": 23,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9100-000000000001",
+                "slug": "sample-1",
+                "blurb": "Forty miners sing under the ground every Thursday. One week the walls sing back, and Mara writes down the words.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1924,
+                "title": "The Salt Mine Choir",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000002",
+                "slug": "sample-2",
+                "blurb": "The night ferry has one rule: nobody asks where it goes.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Ferry to Nowhere in Particular",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000003",
+                "slug": "sample-3",
+                "blurb": "A dog, a field and the longest summer.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Poppy",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000004",
+                "slug": "sample-4",
+                "blurb": "Six drawers hold maps. The seventh has been locked since 1911, and the new keeper has just found the key in a tin of buttons.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "What the Lighthouse Keeper Kept in the Seventh Drawer",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000006",
+                "slug": "sample-6",
+                "blurb": "The night nurse counts nine beds. The day nurse counts eight.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Ward Nine",
+                "rating": "16_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-21T00:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000007",
+                "slug": "sample-7",
+                "blurb": "Short poems, one stop long.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1924,
+                "title": "Letters I Wrote on the Tram",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "poetry",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T15:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000008",
+                "slug": "sample-8",
+                "blurb": "Every apple is painted. Someone has started eating them.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "The Counterfeit Orchard",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T06:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000009",
+                "slug": "sample-9",
+                "blurb": "A play for four people and one very late dinner.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1924,
+                "title": "A Kitchen Trial",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "plays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000011",
+                "slug": "sample-11",
+                "blurb": "The power goes out at nine. The stories start at five past.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Block C, 1974",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-19T03:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000012",
+                "slug": "sample-12",
+                "blurb": "Snow covers the map faster than she can draw it.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "The Cartographer’s Unreasonably Long Winter",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-18T18:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000013",
+                "slug": "sample-13",
+                "blurb": "Patruzeci de mineri cântă sub pământ în fiecare joi. Într-o săptămână, pereții răspund.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Corul din salină",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-18T09:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000014",
+                "slug": "sample-14",
+                "blurb": "Trenul are un singur vagon și un singur călător care știe unde coboară.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Ultimul tren spre Șipotele Sucevei",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-18T00:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000016",
+                "slug": "sample-16",
+                "blurb": "Poezii scurte, cât o stație.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Poezii scrise pe bilete de tramvai",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "poetry",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-17T06:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000017",
+                "slug": "sample-17",
+                "blurb": "Fiecare măr e pictat. Cineva a început să le mănânce.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Livada falsă",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-16T21:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000018",
+                "slug": "sample-18",
+                "blurb": "O piesă pentru patru oameni și o cină foarte târzie.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Un proces în bucătărie",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "plays",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-16T12:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000019",
+                "slug": "sample-19",
+                "blurb": "Un eseu despre patruzeci și una de înfrângeri.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Despre cum pierd la șah",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "ro",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-16T03:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000021",
+                "slug": "sample-21",
+                "blurb": "They only sing when the town lies.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Clockwork Sparrows",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-15T09:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000022",
+                "slug": "sample-22",
+                "blurb": "A family saga, one lunch at a time.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Seven Sundays",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-15T00:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000023",
+                "slug": "sample-23",
+                "blurb": "She knows every line, also the ones nobody wrote.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "The Understudy",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-14T15:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000024",
+                "slug": "sample-24",
+                "blurb": "Science fiction about a very punctual cloud.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Rain Has a Schedule",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-14T06:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000026",
+                "slug": "sample-26",
+                "blurb": "A recipe, a street and everybody who ever sat down.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 1911,
+                "title": "Soup for Strangers",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-13T12:55:43.260085+00:00"
+            }
+        ],
+        "popular_in": null
+    },
+    "chapter_like_state {\"chapter_code\":\"classmate\",\"story_slug\":\"sample-1\"}": {
+        "liked": false,
+        "like_count": 0
+    },
+    "chapter_like_state {\"chapter_code\":\"smp00101\",\"story_slug\":\"sample-1\"}": {
+        "liked": false,
+        "like_count": 0
+    },
+    "chapter_like_state {\"chapter_code\":\"smp00701\",\"story_slug\":\"sample-7\"}": {
+        "liked": false,
+        "like_count": 0
+    },
+    "chapter_like_state {\"chapter_code\":\"smp00901\",\"story_slug\":\"sample-9\"}": {
+        "liked": false,
+        "like_count": 0
+    },
+    "chapter_like_state {\"chapter_code\":\"teacher\",\"story_slug\":\"sample-1\"}": {
+        "liked": false,
+        "like_count": 0
+    },
+    "chapter_like_state {\"chapter_code\":\"writer\",\"story_slug\":\"sample-1\"}": {
+        "liked": false,
+        "like_count": 0
+    },
+    "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9700-000000000000\"}": {
+        "role": "classmate",
+        "giving": {
+            "budget": 10,
+            "left": 6,
+            "cap": 3,
+            "given": 0,
+            "note": null,
+            "note_max": 140,
+            "can_give": true
+        },
+        "notes_on": true
+    },
+    "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9700-000000000001\"}": {
+        "role": "writer",
+        "received": {
+            "total": 7,
+            "notes": [
+                {
+                    "id": "n1",
+                    "note": "The echo that comes late made me read it twice."
+                },
+                {
+                    "id": "n2",
+                    "note": "Mara putting down her pencil."
+                }
+            ]
+        },
+        "teacher": {
+            "id": "t1",
+            "points": 8,
+            "note": "Strong ending. Trust the silence more."
+        },
+        "teacher_max": 10
+    },
+    "class_chapter_points {\"target_chapter_id\":\"00000000-0000-4000-9700-000000000002\"}": {
+        "role": "teacher",
+        "teacher_max": 10,
+        "teacher_locked": false,
+        "notes_on": true,
+        "note_max": 500,
+        "is_locked": false,
+        "teacher": {
+            "id": "t1",
+            "points": 7,
+            "note": "Strong ending."
+        },
+        "received": {
+            "total": 7,
+            "notes": 2
+        }
+    },
+    "class_competitions {\"slug\":\"class-7a\"}": {
+        "winners_allowed": false,
+        "running": {
+            "id": "c1",
+            "name": "Spring stories",
+            "starts_at": "2026-12-01T10:00:00+00:00",
+            "ends_at": "2027-01-14T21:59:59+00:00",
+            "phase": "judging",
+            "criteria": [
+                {
+                    "id": "a",
+                    "label": "Characters",
+                    "max_points": 10,
+                    "description": "They want something and it shows.",
+                    "outcomes": []
+                },
+                {
+                    "id": "b",
+                    "label": "Ending",
+                    "max_points": 5,
+                    "description": "",
+                    "outcomes": []
+                }
+            ],
+            "is_entrant": null,
+            "can_join": false,
+            "can_leave": false
+        },
+        "published": []
+    },
+    "class_competitions {\"slug\":\"class-8b\"}": {
+        "winners_allowed": true,
+        "running": {
+            "id": "c1",
+            "name": "Spring stories",
+            "starts_at": "2026-12-01T10:00:00+00:00",
+            "ends_at": "2027-01-14T21:59:59+00:00",
+            "phase": "open",
+            "criteria": [
+                {
+                    "id": "a",
+                    "label": "Characters",
+                    "max_points": 10,
+                    "description": "They want something and it shows.",
+                    "outcomes": []
+                },
+                {
+                    "id": "b",
+                    "label": "Ending",
+                    "max_points": 5,
+                    "description": "",
+                    "outcomes": []
+                }
+            ],
+            "is_entrant": false,
+            "can_join": true,
+            "can_leave": false
+        },
+        "published": [
+            {
+                "id": "c0",
+                "name": "Winter stories",
+                "winner": "inkwolf",
+                "winning_chapter": {
+                    "title": null,
+                    "story_title": "The Salt Choir",
+                    "story_slug": "sample-1",
+                    "chapter_code": "smp00101"
+                },
+                "readers_choice": [],
+                "my_result": "finalist"
+            }
+        ]
+    },
+    "class_competitions {\"slug\":\"class-won\"}": {
+        "winners_allowed": true,
+        "running": {
+            "id": "c1",
+            "name": "Spring stories",
+            "starts_at": "2026-12-01T10:00:00+00:00",
+            "ends_at": "2027-01-14T21:59:59+00:00",
+            "phase": "open",
+            "criteria": [
+                {
+                    "id": "a",
+                    "label": "Characters",
+                    "max_points": 10,
+                    "description": "They want something and it shows.",
+                    "outcomes": []
+                },
+                {
+                    "id": "b",
+                    "label": "Ending",
+                    "max_points": 5,
+                    "description": "",
+                    "outcomes": []
+                }
+            ],
+            "is_entrant": true,
+            "can_join": false,
+            "can_leave": true
+        },
+        "published": []
+    },
+    "class_invite_preview {\"code\":\"AB12CD34\"}": {
+        "status": "valid",
+        "space": {
+            "slug": "class-8b",
+            "name": "8B"
+        }
+    },
+    "class_invite_preview {\"code\":\"OLD\"}": {
+        "status": "ended"
+    },
+    "class_points_summary {\"slug\":\"class-7a\"}": {
+        "enabled": true,
+        "role": "teacher",
+        "budget": 10
+    },
+    "class_points_summary {\"slug\":\"class-8b\"}": {
+        "enabled": true,
+        "role": "pupil",
+        "budget": 10,
+        "left": 6,
+        "given": [
+            {
+                "story_slug": "sample-1",
+                "story_title": "The Salt Choir",
+                "chapter_code": "smp00101",
+                "writer_handle": "inkwolf",
+                "writer_name": "inkwolf",
+                "points": 3
+            },
+            {
+                "story_slug": "sample-2",
+                "story_title": "Tea with the lighthouse",
+                "chapter_code": "x",
+                "writer_handle": "poppyverse",
+                "writer_name": "poppyverse",
+                "points": 1
+            }
+        ]
+    },
+    "class_points_summary {\"slug\":\"class-won\"}": {
+        "enabled": true,
+        "role": "pupil",
+        "budget": 10,
+        "left": 10,
+        "given": []
+    },
+    "class_space_assignments {\"slug\":\"class-7a\"}": [
+        {
+            "number": 31,
+            "due_at": "2027-01-14T21:59:59+00:00"
+        }
+    ],
+    "class_space_assignments {\"slug\":\"class-8b\"}": [
+        {
+            "number": 31,
+            "due_at": "2027-01-14T21:59:59+00:00"
+        }
+    ],
+    "class_space_assignments {\"slug\":\"class-won\"}": [
+        {
+            "number": 31,
+            "due_at": "2027-01-14T21:59:59+00:00"
+        }
+    ],
+    "class_space_stories {\"slug\":\"class-7a\"}": [],
+    "class_space_stories {\"slug\":\"class-8b\"}": [
+        {
+            "id": "00000000-0000-4000-9100-000000000001",
+            "slug": "sample-1",
+            "blurb": "Forty miners sing under the ground every Thursday. One week the walls sing back, and Mara writes down the words.",
+            "cover": {
+                "kind": "automatic",
+                "style": "label",
+                "accent": null,
+                "design": null,
+                "background": null,
+                "title_font": "reading"
+            },
+            "reads": 1924,
+            "title": "The Salt Mine Choir",
+            "rating": "all_ages",
+            "writer": {
+                "rank": null,
+                "handle": "adult_writer",
+                "display_name": "Lia Scrie",
+                "classic_author": null
+            },
+            "app_only": false,
+            "languages": [],
+            "category_slug": "fiction",
+            "chapter_count": 6,
+            "language_code": "en",
+            "completion_status": "ongoing",
+            "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+        },
+        {
+            "id": "00000000-0000-4000-9100-000000000002",
+            "slug": "sample-2",
+            "blurb": "The night ferry has one rule: nobody asks where it goes.",
+            "cover": {
+                "kind": "automatic",
+                "style": "label",
+                "accent": null,
+                "design": null,
+                "background": null,
+                "title_font": "reading"
+            },
+            "reads": 1911,
+            "title": "Ferry to Nowhere in Particular",
+            "rating": "all_ages",
+            "writer": {
+                "rank": null,
+                "handle": "teacher",
+                "display_name": "teacher",
+                "classic_author": null
+            },
+            "app_only": false,
+            "languages": [],
+            "category_slug": "fiction",
+            "chapter_count": 6,
+            "language_code": "en",
+            "completion_status": "ongoing",
+            "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00"
+        },
+        {
+            "id": "00000000-0000-4000-9100-000000000003",
+            "slug": "sample-3",
+            "blurb": "A dog, a field and the longest summer.",
+            "cover": {
+                "kind": "automatic",
+                "style": "label",
+                "accent": null,
+                "design": null,
+                "background": null,
+                "title_font": "reading"
+            },
+            "reads": 1911,
+            "title": "Poppy",
+            "rating": "all_ages",
+            "writer": {
+                "rank": null,
+                "handle": "adult_writer",
+                "display_name": "Lia Scrie",
+                "classic_author": null
+            },
+            "app_only": false,
+            "languages": [],
+            "category_slug": "fiction",
+            "chapter_count": 6,
+            "language_code": "en",
+            "completion_status": "completed",
+            "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00"
+        }
+    ],
+    "class_space_stories {\"slug\":\"class-won\"}": [
+        {
+            "id": "00000000-0000-4000-9100-000000000001",
+            "slug": "sample-1",
+            "blurb": "Forty miners sing under the ground every Thursday. One week the walls sing back, and Mara writes down the words.",
+            "cover": {
+                "kind": "automatic",
+                "style": "label",
+                "accent": null,
+                "design": null,
+                "background": null,
+                "title_font": "reading"
+            },
+            "reads": 1924,
+            "title": "The Salt Mine Choir",
+            "rating": "all_ages",
+            "writer": {
+                "rank": null,
+                "handle": "adult_writer",
+                "display_name": "Lia Scrie",
+                "classic_author": null
+            },
+            "app_only": false,
+            "languages": [],
+            "category_slug": "fiction",
+            "chapter_count": 6,
+            "language_code": "en",
+            "completion_status": "ongoing",
+            "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+        }
+    ],
+    "class_winner_notice {\"slug\":\"class-7a\"}": null,
+    "class_winner_notice {\"slug\":\"class-8b\"}": null,
+    "class_winner_notice {\"slug\":\"class-won\"}": {
+        "competition_id": "c0",
+        "name": "Winter stories",
+        "teacher_name": "runa.quill",
+        "story_title": "The Salt Choir",
+        "story_slug": "sample-1",
+        "chapter_code": "smp00101"
+    },
+    "forum_thread_list {\"forum_slug\":\"space-class-7a\",\"skip\":0,\"sort\":\"latest\"}": {
+        "threads": [
+            {
+                "number": 31,
+                "title": "A letter to a character",
+                "author": {
+                    "handle": "runa.quill",
+                    "display_name": "runa.quill",
+                    "initials": "R"
+                },
+                "reply_count": 9,
+                "last_post_at": "2026-12-22T10:00:00+00:00",
+                "is_sticky": false,
+                "is_locked": false,
+                "is_unread": true,
+                "first_unread_post": 2
+            },
+            {
+                "number": 30,
+                "title": "Which ending do you believe?",
+                "author": {
+                    "handle": "teo_ink",
+                    "display_name": "teo_ink",
+                    "initials": "T"
+                },
+                "reply_count": 14,
+                "last_post_at": "2026-12-21T10:00:00+00:00",
+                "is_sticky": false,
+                "is_locked": false,
+                "is_unread": false
+            }
+        ],
+        "has_more": false,
+        "total": 2
+    },
+    "forum_thread_list {\"forum_slug\":\"space-class-8b\",\"skip\":0,\"sort\":\"latest\"}": {
+        "threads": [
+            {
+                "number": 31,
+                "title": "A letter to a character",
+                "author": {
+                    "handle": "runa.quill",
+                    "display_name": "runa.quill",
+                    "initials": "R"
+                },
+                "reply_count": 9,
+                "last_post_at": "2026-12-22T10:00:00+00:00",
+                "is_sticky": false,
+                "is_locked": false,
+                "is_unread": true,
+                "first_unread_post": 2
+            },
+            {
+                "number": 30,
+                "title": "Which ending do you believe?",
+                "author": {
+                    "handle": "teo_ink",
+                    "display_name": "teo_ink",
+                    "initials": "T"
+                },
+                "reply_count": 14,
+                "last_post_at": "2026-12-21T10:00:00+00:00",
+                "is_sticky": false,
+                "is_locked": false,
+                "is_unread": false
+            }
+        ],
+        "has_more": false,
+        "total": 2
+    },
+    "forum_thread_list {\"forum_slug\":\"space-class-won\",\"skip\":0,\"sort\":\"latest\"}": {
+        "threads": [
+            {
+                "number": 31,
+                "title": "A letter to a character",
+                "author": {
+                    "handle": "runa.quill",
+                    "display_name": "runa.quill",
+                    "initials": "R"
+                },
+                "reply_count": 9,
+                "last_post_at": "2026-12-22T10:00:00+00:00",
+                "is_sticky": false,
+                "is_locked": false,
+                "is_unread": true,
+                "first_unread_post": 2
+            },
+            {
+                "number": 30,
+                "title": "Which ending do you believe?",
+                "author": {
+                    "handle": "teo_ink",
+                    "display_name": "teo_ink",
+                    "initials": "T"
+                },
+                "reply_count": 14,
+                "last_post_at": "2026-12-21T10:00:00+00:00",
+                "is_sticky": false,
+                "is_locked": false,
+                "is_unread": false
+            }
+        ],
+        "has_more": false,
+        "total": 2
+    },
+    "get_chapter {\"chapter_code\":\"classmate\",\"story_slug\":\"sample-1\"}": {
+        "id": "00000000-0000-4000-9700-000000000000",
+        "body": "The lamps went out at nine, as they did every Thursday, and the singing started.\n\nMara had counted forty voices on her first night. Tonight she counted **forty-one**. The last one was low and a little late, the way an echo is late, but no wall in the salt mine had ever known the words.\n\n> “Again,” said the foreman. “From the river.”\n\nSo they sang it again, from the river. Mara put down her pencil. *She had not written that verse.* Nobody had.\n\n***\n\nIn the morning there were footprints in the salt, small ones, going the wrong way.\n\n## Below the third gallery\n\nThe foreman kept a list of things that should not be there:\n\n- a window\n- the smell of apples\n- a child’s glove, still warm\n\nHe read it to the new men on their first day. He never said which of them he had seen for himself, and nobody had the courage to ask. The lift went down for eleven minutes. After the ninth minute people stopped talking.\n\n“You’ll hear it,” he said. “Everybody hears it. The trick is not to answer.”\n\nMara had answered on the very first night.",
+        "code": "smp00101",
+        "kind": "chapter",
+        "story": {
+            "slug": "sample-1",
+            "title": "The Salt Mine Choir",
+            "writer": {
+                "handle": "adult_writer",
+                "display_name": "Lia Scrie",
+                "classic_author": null
+            },
+            "language_code": "en",
+            "historical_document": null
+        },
+        "title": "The first Thursday",
+        "total": 6,
+        "embeds": {},
+        "layout": "prose",
+        "number": 1,
+        "edition": null,
+        "is_poem": false,
+        "app_only": false,
+        "editions": [],
+        "is_owner": false,
+        "pictures": {},
+        "edited_at": null,
+        "is_teaser": false,
+        "next_code": "smp00102",
+        "next_kind": "chapter",
+        "play_cast": [],
+        "adult_gate": null,
+        "kind_number": 1,
+        "mature_gate": null,
+        "next_chapter": null,
+        "published_at": "2026-11-13T06:55:43.260085+00:00",
+        "layout_fields": null,
+        "needs_sign_in": false,
+        "previous_code": null,
+        "poem_alignment": "left",
+        "text_continues": false,
+        "minutes_to_read": 7,
+        "last_kind_number": null,
+        "next_kind_number": 2,
+        "show_line_numbers": false,
+        "needs_adult_answer": false,
+        "last_chapter_number": null,
+        "chapter_code": "classmate"
+    },
+    "get_chapter {\"chapter_code\":\"teacher\",\"story_slug\":\"sample-1\"}": {
+        "id": "00000000-0000-4000-9700-000000000002",
+        "body": "The lamps went out at nine, as they did every Thursday, and the singing started.\n\nMara had counted forty voices on her first night. Tonight she counted **forty-one**. The last one was low and a little late, the way an echo is late, but no wall in the salt mine had ever known the words.\n\n> “Again,” said the foreman. “From the river.”\n\nSo they sang it again, from the river. Mara put down her pencil. *She had not written that verse.* Nobody had.\n\n***\n\nIn the morning there were footprints in the salt, small ones, going the wrong way.\n\n## Below the third gallery\n\nThe foreman kept a list of things that should not be there:\n\n- a window\n- the smell of apples\n- a child’s glove, still warm\n\nHe read it to the new men on their first day. He never said which of them he had seen for himself, and nobody had the courage to ask. The lift went down for eleven minutes. After the ninth minute people stopped talking.\n\n“You’ll hear it,” he said. “Everybody hears it. The trick is not to answer.”\n\nMara had answered on the very first night.",
+        "code": "smp00101",
+        "kind": "chapter",
+        "story": {
+            "slug": "sample-1",
+            "title": "The Salt Mine Choir",
+            "writer": {
+                "handle": "adult_writer",
+                "display_name": "Lia Scrie",
+                "classic_author": null
+            },
+            "language_code": "en",
+            "historical_document": null
+        },
+        "title": "The first Thursday",
+        "total": 6,
+        "embeds": {},
+        "layout": "prose",
+        "number": 1,
+        "edition": null,
+        "is_poem": false,
+        "app_only": false,
+        "editions": [],
+        "is_owner": false,
+        "pictures": {},
+        "edited_at": null,
+        "is_teaser": false,
+        "next_code": "smp00102",
+        "next_kind": "chapter",
+        "play_cast": [],
+        "adult_gate": null,
+        "kind_number": 1,
+        "mature_gate": null,
+        "next_chapter": null,
+        "published_at": "2026-11-13T06:55:43.260085+00:00",
+        "layout_fields": null,
+        "needs_sign_in": false,
+        "previous_code": null,
+        "poem_alignment": "left",
+        "text_continues": false,
+        "minutes_to_read": 7,
+        "last_kind_number": null,
+        "next_kind_number": 2,
+        "show_line_numbers": false,
+        "needs_adult_answer": false,
+        "last_chapter_number": null,
+        "chapter_code": "teacher"
+    },
+    "get_chapter {\"chapter_code\":\"writer\",\"story_slug\":\"sample-1\"}": {
+        "id": "00000000-0000-4000-9700-000000000001",
+        "body": "The lamps went out at nine, as they did every Thursday, and the singing started.\n\nMara had counted forty voices on her first night. Tonight she counted **forty-one**. The last one was low and a little late, the way an echo is late, but no wall in the salt mine had ever known the words.\n\n> “Again,” said the foreman. “From the river.”\n\nSo they sang it again, from the river. Mara put down her pencil. *She had not written that verse.* Nobody had.\n\n***\n\nIn the morning there were footprints in the salt, small ones, going the wrong way.\n\n## Below the third gallery\n\nThe foreman kept a list of things that should not be there:\n\n- a window\n- the smell of apples\n- a child’s glove, still warm\n\nHe read it to the new men on their first day. He never said which of them he had seen for himself, and nobody had the courage to ask. The lift went down for eleven minutes. After the ninth minute people stopped talking.\n\n“You’ll hear it,” he said. “Everybody hears it. The trick is not to answer.”\n\nMara had answered on the very first night.",
+        "code": "smp00101",
+        "kind": "chapter",
+        "story": {
+            "slug": "sample-1",
+            "title": "The Salt Mine Choir",
+            "writer": {
+                "handle": "adult_writer",
+                "display_name": "Lia Scrie",
+                "classic_author": null
+            },
+            "language_code": "en",
+            "historical_document": null
+        },
+        "title": "The first Thursday",
+        "total": 6,
+        "embeds": {},
+        "layout": "prose",
+        "number": 1,
+        "edition": null,
+        "is_poem": false,
+        "app_only": false,
+        "editions": [],
+        "is_owner": false,
+        "pictures": {},
+        "edited_at": null,
+        "is_teaser": false,
+        "next_code": "smp00102",
+        "next_kind": "chapter",
+        "play_cast": [],
+        "adult_gate": null,
+        "kind_number": 1,
+        "mature_gate": null,
+        "next_chapter": null,
+        "published_at": "2026-11-13T06:55:43.260085+00:00",
+        "layout_fields": null,
+        "needs_sign_in": false,
+        "previous_code": null,
+        "poem_alignment": "left",
+        "text_continues": false,
+        "minutes_to_read": 7,
+        "last_kind_number": null,
+        "next_kind_number": 2,
+        "show_line_numbers": false,
+        "needs_adult_answer": false,
+        "last_chapter_number": null,
+        "chapter_code": "writer"
+    },
+    "get_writer_profile {\"wanted_handle\":\"teacher\"}": {
+        "bio": "",
+        "is_me": true,
+        "counts": {
+            "reads": 9555,
+            "stories": 5,
+            "chapters": 30
+        },
+        "handle": "teacher",
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9100-000000000004",
+                "slug": "sample-4",
+                "blurb": "Six drawers hold maps. The seventh has been locked since 1911, and the new keeper has just found the key in a tin of buttons.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "title": "What the Lighthouse Keeper Kept in the Seventh Drawer",
+                "rating": "13_plus",
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000006",
+                "slug": "sample-6",
+                "blurb": "The night nurse counts nine beds. The day nurse counts eight.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "title": "Ward Nine",
+                "rating": "16_plus",
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-21T00:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000007",
+                "slug": "sample-7",
+                "blurb": "Short poems, one stop long.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "title": "Letters I Wrote on the Tram",
+                "rating": "all_ages",
+                "category_slug": "poetry",
+                "chapter_count": 6,
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T15:55:43.260085+00:00"
+            },
+            {
+                "id": "00000000-0000-4000-9100-000000000008",
+                "slug": "sample-8",
+                "blurb": "Every apple is painted. Someone has started eating them.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "title": "The Counterfeit Orchard",
+                "rating": "all_ages",
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T06:55:43.260085+00:00"
+            }
+        ],
+        "headline": "",
+        "pen_name": null,
+        "i_blocked": false,
+        "joined_at": "2026-12-23T06:42:57.931414+00:00",
+        "is_limited": false,
+        "is_teacher": true,
+        "can_message": null,
+        "website_url": null,
+        "display_name": "teacher",
+        "library_open": true,
+        "library_audience": "only_me",
+        "is_founding_member": false
+    },
+    "my_account_deletion {}": {
+        "state": "open",
+        "deletion_days": 14,
+        "signed_in_recently": true
+    },
+    "my_certificates {}": [
+        {
+            "id": "won",
+            "code": "GH-7K2M-93QX",
+            "programme_name": "Spring stories",
+            "result": "winner",
+            "class_name": "8B",
+            "school_name": "School no. 8, Ploiești",
+            "teacher_name": "runa.quill",
+            "signed_at": "2026-06-15T10:00:00+00:00",
+            "is_revoked": false,
+            "pen_name": "inkwolf",
+            "signatory_name": null,
+            "is_contest": false,
+            "contest_name": null,
+            "look_colour": "plum"
+        },
+        {
+            "id": "contest",
+            "code": "GH-4T8P-22LA",
+            "programme_name": "Spring stories",
+            "result": "finalist",
+            "class_name": null,
+            "school_name": null,
+            "teacher_name": null,
+            "signed_at": "2026-02-01T10:00:00+00:00",
+            "is_revoked": false,
+            "pen_name": "inkwolf",
+            "signatory_name": null,
+            "is_contest": true,
+            "contest_name": {
+                "ro": "Povești de iarnă",
+                "en": "Winter stories"
+            },
+            "look_colour": "plum"
+        },
+        {
+            "id": "revoked",
+            "code": "GH-9W3E-10BD",
+            "programme_name": "Spring stories",
+            "result": "participant",
+            "class_name": "8B",
+            "school_name": "School no. 8, Ploiești",
+            "teacher_name": "runa.quill",
+            "signed_at": "2025-06-15T10:00:00+00:00",
+            "is_revoked": true,
+            "pen_name": "inkwolf",
+            "signatory_name": null,
+            "is_contest": false,
+            "contest_name": null,
+            "look_colour": "plum"
+        }
+    ],
+    "my_discover_cards {}": {
+        "draft": null,
+        "may_write": false,
+        "continue_reading": {
+            "place": {
+                "kind": "chapter",
+                "total": 6,
+                "number": 3,
+                "percent": 40,
+                "saved_at": "2026-12-23T06:55:43.260085+00:00",
+                "next_code": "smp00104",
+                "next_kind": "chapter",
+                "device_kind": "phone",
+                "kind_number": 3,
+                "chapter_code": "smp00103",
+                "last_kind_number": null,
+                "next_kind_number": 4,
+                "last_chapter_number": null
+            },
+            "story": {
+                "id": "00000000-0000-4000-9100-000000000001",
+                "slug": "sample-1",
+                "blurb": "Forty miners sing under the ground every Thursday. One week the walls sing back, and Mara writes down the words.",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "title": "The Salt Mine Choir",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "adult_writer",
+                    "display_name": "Lia Scrie",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "fiction",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00"
+            },
+            "new_chapter_kind": null,
+            "new_chapter_number": null,
+            "new_chapter_kind_number": null
+        }
+    },
+    "my_member_hints {}": {
+        "is_shown": false,
+        "joined_on": "2026-12-01",
+        "today": "2026-12-23",
+        "hints": []
+    },
+    "my_place_in_chapter {\"chapter_code\":\"classmate\",\"story_slug\":\"sample-1\"}": null,
+    "my_place_in_chapter {\"chapter_code\":\"smp00101\",\"story_slug\":\"sample-1\"}": null,
+    "my_place_in_chapter {\"chapter_code\":\"smp00701\",\"story_slug\":\"sample-7\"}": null,
+    "my_place_in_chapter {\"chapter_code\":\"smp00901\",\"story_slug\":\"sample-9\"}": null,
+    "my_place_in_chapter {\"chapter_code\":\"teacher\",\"story_slug\":\"sample-1\"}": null,
+    "my_place_in_chapter {\"chapter_code\":\"writer\",\"story_slug\":\"sample-1\"}": null,
+    "my_reading_languages {}": null,
+    "my_unread_notification_count {}": 4,
+    "profiles?handle,pen_name,bio,headline,website_url,initials_colour": [
+        {
+            "handle": "teacher",
+            "pen_name": null,
+            "bio": "",
+            "headline": "",
+            "website_url": null,
+            "initials_colour": "sky"
+        }
+    ],
+    "reading_settings?font, text_size, line_spacing, line_width, paper, night_by_clock, night_from, night_until, reading_ruler, time_left, side_panel": [],
+    "record_chapter_read {\"chapter_code\":\"classmate\",\"story_slug\":\"sample-1\"}": true,
+    "record_chapter_read {\"chapter_code\":\"teacher\",\"story_slug\":\"sample-1\"}": true,
+    "record_chapter_read {\"chapter_code\":\"writer\",\"story_slug\":\"sample-1\"}": true,
+    "space_moderators {\"slug\":\"class-7a\"}": [],
+    "space_moderators {\"slug\":\"class-8b\"}": [],
+    "space_moderators {\"slug\":\"class-won\"}": [],
+    "space_page {\"slug\":\"class-7a\"}": {
+        "id": "00000000-0000-4000-9600-000000000024",
+        "slug": "class-7a",
+        "name": "7A",
+        "kind": "class",
+        "forum_slug": "space-class-7a",
+        "description": "Romanian literature, Tuesdays and Thursdays.",
+        "rules": "1. Critique the story, never the writer.\n2. One prompt answer a week each.",
+        "age_group": null,
+        "joining": "invite",
+        "is_locked": false,
+        "owner": {
+            "handle": "teacher",
+            "display_name": "teacher",
+            "initials": "T"
+        },
+        "member_count": 24,
+        "viewer": {
+            "membership": "owner",
+            "can_read": true,
+            "can_join": false,
+            "can_post": true,
+            "waits_for_account": false,
+            "is_blocked": false
+        }
+    },
+    "space_page {\"slug\":\"class-8b\"}": {
+        "id": "00000000-0000-4000-9600-000000000027",
+        "slug": "class-8b",
+        "name": "8B",
+        "kind": "class",
+        "forum_slug": "space-class-8b",
+        "description": "Romanian literature, Tuesdays and Thursdays.",
+        "rules": "1. Critique the story, never the writer.\n2. One prompt answer a week each.",
+        "age_group": null,
+        "joining": "invite",
+        "is_locked": false,
+        "owner": {
+            "handle": "runa.quill",
+            "display_name": "runa.quill",
+            "initials": "R"
+        },
+        "member_count": 27,
+        "viewer": {
+            "membership": "member",
+            "can_read": true,
+            "can_join": false,
+            "can_post": true,
+            "waits_for_account": false,
+            "is_blocked": false
+        }
+    },
+    "space_page {\"slug\":\"class-won\"}": {
+        "id": "00000000-0000-4000-9600-000000000022",
+        "slug": "class-won",
+        "name": "8C",
+        "kind": "class",
+        "forum_slug": "space-class-won",
+        "description": "Romanian literature, Tuesdays and Thursdays.",
+        "rules": "1. Critique the story, never the writer.\n2. One prompt answer a week each.",
+        "age_group": null,
+        "joining": "invite",
+        "is_locked": false,
+        "owner": {
+            "handle": "runa.quill",
+            "display_name": "runa.quill",
+            "initials": "R"
+        },
+        "member_count": 22,
+        "viewer": {
+            "membership": "member",
+            "can_read": true,
+            "can_join": false,
+            "can_post": true,
+            "waits_for_account": false,
+            "is_blocked": false
+        }
+    },
+    "unread_message_count {}": 0,
+    "writer_follow_state {\"wanted_handle\":\"teacher\"}": {
+        "following": false,
+        "follower_count": 0
+    }
+}

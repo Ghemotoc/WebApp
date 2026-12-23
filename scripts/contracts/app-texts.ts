@@ -65,6 +65,7 @@ export const appFiles: readonly string[] = [
   'ads',
   'adultGate',
   'ageProof',
+  'appClasses',
   'appForums',
   'appHome',
   'appInbox',
@@ -150,6 +151,21 @@ export const iosShellKeys: readonly string[] = [
   'common:nav.together',
   'common:nav.inbox',
 ];
+
+/**
+ * Texts every app can show in each language, whatever its own language is (S1-E16-25): a
+ * certificate prints in Romanian or English, as the member picks. Each is a file name and key
+ * path; both languages go into both text files, as `eachLanguage__<language>__<file>__<key>`.
+ */
+export const eachLanguageKeyPaths: readonly string[] = [
+  'appProfile.longDate',
+  'appSignIn.months',
+  'certificates.page.checkAt',
+  'certificates.sheet',
+];
+
+/** The generated file that holds them, and the first part of their names. */
+const eachLanguageFile = 'eachLanguage';
 
 /** Where the iPhone shell's string catalog goes. */
 export const iosStringCatalog = 'apps/kotlin/iosApp/iosApp/Localizable.xcstrings';
@@ -381,6 +397,38 @@ function textsOfFile(
 }
 
 /**
+ * Collects the texts of `eachLanguageKeyPaths` in every language.
+ *
+ * @param root the repository root.
+ * @param languages the language folders in src/locales.
+ * @returns the texts, the same list for each language's file.
+ * @throws Error when a key path is missing in a language.
+ */
+export function eachLanguageTexts(root: string, languages: string[]): AppText[] {
+  const entries: AppText[] = [];
+  for (const language of [...languages].sort()) {
+    for (const keyPath of eachLanguageKeyPaths) {
+      // Step 1: walk down from the file to the text or the group of texts.
+      const [fileName = '', ...keys] = keyPath.split('.');
+      const source = join(root, localesFolder, language, `${fileName}.json`);
+      let node = JSON.parse(readFileSync(source, 'utf8')) as TranslationNode | undefined;
+      for (const key of keys) {
+        node = typeof node === 'object' && !Array.isArray(node) ? node[key] : undefined;
+      }
+      if (node === undefined) throw new Error(`${keyPath} is missing in ${language}.`);
+      // Step 2: flatten it under a name that says which language it is in.
+      const lastKey = keys.at(-1) ?? fileName;
+      flattenGroup(
+        { [lastKey]: node },
+        [eachLanguageFile, language, fileName, ...keys.slice(0, -1)],
+        entries,
+      );
+    }
+  }
+  return entries;
+}
+
+/**
  * Works out every generated file: its path and contents.
  *
  * @param root the repository root.
@@ -404,6 +452,10 @@ export function buildAppTextFiles(root: string): Map<string, string> {
         stringsFile(source, entries),
       );
     }
+    files.set(
+      `${composeResourcesFolder}/${folderName}/text_${eachLanguageFile}.xml`,
+      stringsFile(`${localesFolder}/*`, eachLanguageTexts(root, languages)),
+    );
   }
   files.set(iosStringCatalog, iosStringCatalogFile(root, appLanguages));
   return files;
