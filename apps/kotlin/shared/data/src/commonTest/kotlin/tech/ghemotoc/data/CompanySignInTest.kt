@@ -107,6 +107,7 @@ class CompanySignInTest {
         assertEquals("google", first.parameters["provider"])
         assertEquals(COMPANY_RETURN_ADDRESS, first.parameters["redirect_to"])
         assertEquals("s256", first.parameters["code_challenge_method"])
+        assertEquals(fingerprintOf(firstSecret), first.parameters["code_challenge"])
         assertFalse(firstSecret in first.toString())
         // Every page gets its own secret.
         val second = Url(calls.companyPage(SignInCompany.Apple))

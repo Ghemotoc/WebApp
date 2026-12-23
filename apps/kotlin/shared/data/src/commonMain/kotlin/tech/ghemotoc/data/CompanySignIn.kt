@@ -7,7 +7,11 @@
  * How it works: the phone opens the company's own page in a browser sheet. Afterwards Supabase
  * Auth sends the browser to [COMPANY_RETURN_ADDRESS], which only the phone's apps can open, with a
  * code that works once. The app swaps the code for a session together with a secret it kept on the
- * phone (PKCE), so a code another app got hold of is worth nothing.
+ * phone (PKCE), so a code from our page that another app got hold of is worth nothing.
+ *
+ * What this doesn't stop: any app may register the same scheme and open a page of its own. Only a
+ * web address the phone checks against ghemotoc.tech does; that needs the store accounts' signing
+ * keys, so the return address changes to one before the apps are in the stores.
  */
 package tech.ghemotoc.data
 
