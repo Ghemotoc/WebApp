@@ -31,6 +31,6 @@
   "aiUse": {
     "open": "AI assistants and AI search may read and quote the pages listed here, story front pages (title, writer, blurb and tags), adult members' profiles, Discover, the forums and public spaces. Link to the page you quote.",
     "chapters": "The text of members' stories (their chapters) is never given to AI tools and may not be used to train AI. Only a story's front page is open.",
-    "classics": "Public-domain classics, every chapter included, are open to every crawler."
+    "classics": "Public-domain classics, every chapter included, are open to search engines, AI assistants and AI search. Crawlers that only collect text to train AI may read what /robots.txt opens to them."
   }
 }

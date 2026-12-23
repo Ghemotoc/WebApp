@@ -5,6 +5,8 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  aiCrawlerNames,
+  aiTrainingCrawlerNames,
   handleSitemapFiles,
   isPreviewHost,
   robotsTxt,
@@ -59,6 +61,14 @@ describe('sitemapXml', () => {
 function groupFor(text: string, crawler: string): string[] {
   const groups = text.split('\n\n').map((group) => group.split('\n'));
   return groups.find((lines) => lines.includes(`User-agent: ${crawler}`)) ?? [];
+}
+
+/** Made-up classics, each address ending in six characters as the database makes them. */
+function manyClassics(howMany: number): string[] {
+  return Array.from(
+    { length: howMany },
+    (_, index) => `a-classic-with-a-name-c${String(index).padStart(5, '0')}`,
+  );
 }
 
 describe('robotsTxt', () => {
@@ -130,14 +140,49 @@ describe('robotsTxt', () => {
   });
 
   it('drops the training crawlers’ classic lines before the file grows past what crawlers read', () => {
-    // 7,000 long names would pass the limit with both groups' lines.
-    const slugs = Array.from({ length: 7000 }, (_, index) => `a-classic-with-a-long-name-${index}`);
+    // 15,000 classics would pass the limit with both groups' lines.
+    const slugs = manyClassics(15_000);
     const text = robotsTxt('https://example.test', 'example.test', slugs);
     expect(new TextEncoder().encode(text).length).toBeLessThanOrEqual(ROBOTS_LONGEST_BYTES);
-    expect(groupFor(text, 'OAI-SearchBot')).toContain(`Allow: /s/${slugs[6999]}/`);
+    expect(groupFor(text, 'OAI-SearchBot')).toContain('Allow: /s/*c14999/');
     const training = groupFor(text, 'GPTBot').filter((line) => !line.startsWith('User-agent:'));
     expect(training).toEqual(['Disallow: /s/*/', 'Allow: /s/', 'Disallow: /']);
     expect(text).toContain('Sitemap: https://example.test/sitemap.xml');
+  });
+
+  it('stays under what Google reads with 25,000 classics, and closes writers’ chapters in every AI group (S1-E11-56)', () => {
+    const text = robotsTxt('https://example.test', 'example.test', manyClassics(25_000));
+    expect(new TextEncoder().encode(text).length).toBeLessThan(500 * 1024);
+    for (const crawler of [...aiCrawlerNames, ...aiTrainingCrawlerNames]) {
+      expect(groupFor(text, crawler)).toContain('Disallow: /s/*/');
+    }
+    // AI search keeps every classic; the training crawlers lose theirs first.
+    const opened = groupFor(text, 'OAI-SearchBot').filter((line) => line.startsWith('Allow: /s/*'));
+    expect(opened).toHaveLength(25_000);
+    expect(groupFor(text, 'GPTBot').join()).not.toContain('Allow: /s/*');
+  });
+
+  it('leaves out the last classics, never a closing rule, when even one list is too long (S1-E11-56)', () => {
+    const text = robotsTxt('https://example.test', 'example.test', manyClassics(40_000));
+    expect(new TextEncoder().encode(text).length).toBeLessThanOrEqual(ROBOTS_LONGEST_BYTES);
+    expect(groupFor(text, 'OAI-SearchBot')).toContain('Allow: /s/*c00000/');
+    expect(groupFor(text, 'OAI-SearchBot')).not.toContain('Allow: /s/*c39999/');
+    expect(groupFor(text, 'OAI-SearchBot')).toContain('Disallow: /s/*/');
+  });
+
+  it('names a classic by the six characters its address ends in, or by the whole address (S1-E11-56)', () => {
+    const slugs = ['goblin-market-lbd7k2', 'the-raven-classic'];
+    const group = groupFor(robotsTxt('https://example.test', 'example.test', slugs), 'GPTBot');
+    expect(group).toContain('Allow: /s/*lbd7k2/');
+    expect(group).toContain('Allow: /s/the-raven-classic/');
+  });
+
+  it('puts the general rules, the sitemap and the training rules before the long list (S1-E11-56)', () => {
+    const text = robotsTxt('https://example.test', 'example.test', ['amintiri-din-copilarie']);
+    const places = ['User-agent: *', 'Sitemap: ', 'User-agent: GPTBot', 'User-agent: ChatGPT-User'];
+    const found = places.map((line) => text.indexOf(line));
+    expect(found).not.toContain(-1);
+    expect(found).toEqual([...found].sort((first, second) => first - second));
   });
 
   it('says at the top that text and data mining rights are reserved (EU directive 2019/790, art. 4(3))', () => {
