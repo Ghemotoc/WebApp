@@ -8,8 +8,8 @@
  * What it does, for new choices only (nothing that exists is hidden here; that is ADULT-18b):
  * - writer_may_give_rating(): the one place that says which rating a writer's age allows. An
  *   unknown age counts as under 18. It is code, not a staff setting, so no click can lower it;
- * - a story can't be rated 18+, and an 18+ story can't be opened to more readers, by a writer
- *   under 18 (the trigger on stories);
+ * - a story can't be rated 18+, and an 18+ story, or one with an 18+ chapter out, can't be opened to
+ *   more readers, by a writer under 18 (the trigger on stories);
  * - one chapter or poem can't be rated above what the writer's age allows (set_chapter_rating(),
  *   which had no check by age at all);
  * - an 18+ chapter can't be published or scheduled by them while the story isn't private.
@@ -56,11 +56,58 @@ comment on function public.writer_may_give_rating(uuid, public.story_rating) is
   'Internal: whether a writer''s age allows a rating; 18+ needs 18 and over, unknown is no (ADULT-18a).';
 revoke execute on function public.writer_may_give_rating(uuid, public.story_rating) from public, anon, authenticated;
 
+/**
+ * chapter_own_rating_shown: the rating a chapter carries by itself, above its story's: its own, or
+ *   the own rating of the chapter it translates when that is higher (a translation keeps none).
+ * Input: chapter, the row. Returns: the rating, or null when neither has one.
+ * Internal: story_rating_fits_writer() and is_adult_chapter_refused().
+ */
+create function public.chapter_own_rating_shown(chapter public.chapters)
+returns public.story_rating
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  -- greatest() leaves out a null, so one rating is enough.
+  select greatest(chapter.own_rating, (
+    select originals.own_rating from public.chapters as originals
+    where originals.id = chapter.translation_of_chapter_id));
+$$;
+
+comment on function public.chapter_own_rating_shown(public.chapters) is
+  'Internal: a chapter''s own rating, or that of the chapter it translates when higher; null when neither has one (ADULT-18a).';
+revoke execute on function public.chapter_own_rating_shown(public.chapters) from public, anon, authenticated;
+
+/**
+ * story_has_adult_chapter_out: whether a story has a published chapter that is 18+ by itself.
+ * Input: target_story_id. Returns: true when one is out.
+ * Internal: story_rating_fits_writer().
+ */
+create function public.story_has_adult_chapter_out(target_story_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.chapters
+    where chapters.story_id = target_story_id
+      and chapters.status = 'published'
+      and chapters.deleted_at is null
+      and public.chapter_own_rating_shown(chapters) = '18_plus');
+$$;
+
+comment on function public.story_has_adult_chapter_out(uuid) is
+  'Internal: whether a story has a published chapter that is 18+ by itself (ADULT-18a).';
+revoke execute on function public.story_has_adult_chapter_out(uuid) from public, anon, authenticated;
+
 /* ---------- 2. A whole story ---------- */
 
 /**
  * story_rating_fits_writer: refuses a rating the writer is too young to give, and opening an 18+
- *   story they already have to more readers.
+ *   story they already have, or a story with an 18+ chapter out, to more readers.
  * Trigger: before insert or update of rating or visibility on stories.
  * A save that changes neither goes through, so a writer can still edit an 18+ story they made
  *   before the rule, or keep it private. The under-16 limit on 16+ stays as it was: every save.
@@ -89,12 +136,20 @@ begin
     raise exception 'Only a writer of 18 and over can publish an 18+ story.'
       using errcode = 'check_violation', hint = 'rating_too_high_for_age';
   end if;
+  -- Step 3: a story with a lower rating can hold one 18+ chapter that is already out, so opening it
+  -- to more readers is refused too. A draft or scheduled one is stopped when it would go out.
+  if tg_op = 'UPDATE' and new.visibility < old.visibility
+     and public.story_has_adult_chapter_out(new.id)
+     and not public.writer_may_give_rating(new.user_id, '18_plus') then
+    raise exception 'Only a writer of 18 and over can publish an 18+ chapter.'
+      using errcode = 'check_violation', hint = 'rating_too_high_for_age';
+  end if;
   return new;
 end;
 $$;
 
 comment on function public.story_rating_fits_writer() is
-  'Trigger: 16+ from 16, 18+ from 18, and no opening an 18+ story to more readers under 18 (Robert, 2 Nov and 22 Dec 2026).';
+  'Trigger: 16+ from 16, 18+ from 18, and no opening an 18+ story, or one with an 18+ chapter out, to more readers under 18 (Robert, 2 Nov and 22 Dec 2026).';
 
 drop trigger stories_rating_fits_writer on public.stories;
 create trigger stories_rating_fits_writer
@@ -120,7 +175,7 @@ as $$
     select 1 from public.stories
     where stories.id = chapter.story_id
       and stories.visibility <> 'private'
-      and (stories.rating = '18_plus' or chapter.own_rating = '18_plus')
+      and greatest(stories.rating, public.chapter_own_rating_shown(chapter)) = '18_plus'
       and not public.writer_may_give_rating(stories.user_id, '18_plus'));
 $$;
 

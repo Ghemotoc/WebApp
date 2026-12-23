@@ -2038,12 +2038,14 @@ export type Database = {
           user_id: string;
           word_count: number;
           chapter_gate_outcome: string | null;
+          chapter_own_rating_shown: Database['public']['Enums']['story_rating'] | null;
           chapter_publish_now: undefined | null;
           is_adult_chapter_refused: boolean | null;
           mark_chapter_last: undefined | null;
         };
         ComputedFields:
           | 'chapter_gate_outcome'
+          | 'chapter_own_rating_shown'
           | 'chapter_publish_now'
           | 'is_adult_chapter_refused'
           | 'mark_chapter_last';
@@ -15534,6 +15536,15 @@ export type Database = {
         Args: { chapter_code: string; target_story_id: string };
         Returns: string;
       };
+      chapter_own_rating_shown: {
+        Args: {
+          chapter: Omit<
+            Database['public']['Tables']['chapters']['Row'],
+            Database['public']['Tables']['chapters']['ComputedFields']
+          >;
+        };
+        Returns: Database['public']['Enums']['story_rating'];
+      };
       chapter_paragraphs: {
         Args: { body: string };
         Returns: {
@@ -21469,6 +21480,7 @@ export type Database = {
         Args: { story_language: string; target_story_id: string };
         Returns: string;
       };
+      story_has_adult_chapter_out: { Args: { target_story_id: string }; Returns: boolean };
       story_has_cookbook_chapter: {
         Args: { target_story_id: string; wanted: string };
         Returns: boolean;

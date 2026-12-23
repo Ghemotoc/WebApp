@@ -20323,6 +20323,24 @@ COMMENT ON FUNCTION "public"."chapter_of_story"("target_story_id" "uuid", "chapt
 
 
 
+CREATE OR REPLACE FUNCTION "public"."chapter_own_rating_shown"("chapter" "public"."chapters") RETURNS "public"."story_rating"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- greatest() leaves out a null, so one rating is enough.
+  select greatest(chapter.own_rating, (
+    select originals.own_rating from public.chapters as originals
+    where originals.id = chapter.translation_of_chapter_id));
+$$;
+
+
+ALTER FUNCTION "public"."chapter_own_rating_shown"("chapter" "public"."chapters") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_own_rating_shown"("chapter" "public"."chapters") IS 'Internal: a chapter''s own rating, or that of the chapter it translates when higher; null when neither has one (ADULT-18a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."chapter_paragraphs"("body" "text") RETURNS TABLE("block_number" integer, "paragraph_key" "text")
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -35126,7 +35144,7 @@ CREATE OR REPLACE FUNCTION "public"."is_adult_chapter_refused"("chapter" "public
     select 1 from public.stories
     where stories.id = chapter.story_id
       and stories.visibility <> 'private'
-      and (stories.rating = '18_plus' or chapter.own_rating = '18_plus')
+      and greatest(stories.rating, public.chapter_own_rating_shown(chapter)) = '18_plus'
       and not public.writer_may_give_rating(stories.user_id, '18_plus'));
 $$;
 
@@ -66921,6 +66939,26 @@ COMMENT ON FUNCTION "public"."story_genre_name"("target_story_id" "uuid", "story
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_has_adult_chapter_out"("target_story_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.chapters
+    where chapters.story_id = target_story_id
+      and chapters.status = 'published'
+      and chapters.deleted_at is null
+      and public.chapter_own_rating_shown(chapters) = '18_plus');
+$$;
+
+
+ALTER FUNCTION "public"."story_has_adult_chapter_out"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_has_adult_chapter_out"("target_story_id" "uuid") IS 'Internal: whether a story has a published chapter that is 18+ by itself (ADULT-18a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_has_cookbook_chapter"("target_story_id" "uuid", "wanted" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -68251,6 +68289,14 @@ begin
     raise exception 'Only a writer of 18 and over can publish an 18+ story.'
       using errcode = 'check_violation', hint = 'rating_too_high_for_age';
   end if;
+  -- Step 3: a story with a lower rating can hold one 18+ chapter that is already out, so opening it
+  -- to more readers is refused too. A draft or scheduled one is stopped when it would go out.
+  if tg_op = 'UPDATE' and new.visibility < old.visibility
+     and public.story_has_adult_chapter_out(new.id)
+     and not public.writer_may_give_rating(new.user_id, '18_plus') then
+    raise exception 'Only a writer of 18 and over can publish an 18+ chapter.'
+      using errcode = 'check_violation', hint = 'rating_too_high_for_age';
+  end if;
   return new;
 end;
 $$;
@@ -68259,7 +68305,7 @@ $$;
 ALTER FUNCTION "public"."story_rating_fits_writer"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_rating_fits_writer"() IS 'Trigger: 16+ from 16, 18+ from 18, and no opening an 18+ story to more readers under 18 (Robert, 2 Nov and 22 Dec 2026).';
+COMMENT ON FUNCTION "public"."story_rating_fits_writer"() IS 'Trigger: 16+ from 16, 18+ from 18, and no opening an 18+ story, or one with an 18+ chapter out, to more readers under 18 (Robert, 2 Nov and 22 Dec 2026).';
 
 
 
@@ -91266,6 +91312,10 @@ REVOKE ALL ON FUNCTION "public"."chapter_of_story"("target_story_id" "uuid", "ch
 
 
 
+REVOKE ALL ON FUNCTION "public"."chapter_own_rating_shown"("chapter" "public"."chapters") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."chapter_paragraphs"("body" "text") FROM PUBLIC;
 
 
@@ -97519,6 +97569,10 @@ REVOKE ALL ON FUNCTION "public"."story_follower_count_of"("target_story_id" "uui
 
 
 REVOKE ALL ON FUNCTION "public"."story_genre_name"("target_story_id" "uuid", "story_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_has_adult_chapter_out"("target_story_id" "uuid") FROM PUBLIC;
 
 
 

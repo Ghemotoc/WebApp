@@ -15,7 +15,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(44);
+select plan(48);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -189,6 +189,25 @@ select pg_temp.sign_in('00000000-0000-4000-8000-000000000002');
 select is(public.publish_chapter('c590000b') ->> 'outcome', 'adult_needs_18',
   'an 18+ chapter of a 13+ story doesn''t go out either');
 reset role;
+-- A private 13+ story whose 18+ chapter came out before the rule can't be opened to others; the
+-- same when only the chapter it translates is 18+. An adult's can.
+update public.stories set visibility = 'private' where slug in ('story-590-2', 'story-590-6');
+update public.chapters set status = 'published', published_title = draft_title, published_body = draft_body,
+  published_word_count = word_count, first_published_at = now()
+where code in ('c590000b', 'c590000f');
+select pg_temp.sign_in('00000000-0000-4000-8000-000000000002');
+select is(pg_temp.result_of($$ select public.set_my_story_visibility('story-590-2', 'public') $$),
+  'rating_too_high_for_age', 'at 17 a 13+ story with an 18+ chapter out can''t be made public');
+select is(pg_temp.result_of($$ select public.set_my_story_visibility('story-590-2', 'unlisted') $$),
+  'rating_too_high_for_age', 'nor shared by its link');
+select pg_temp.sign_in('00000000-0000-4000-8000-000000000006');
+select is(pg_temp.result_of($$ select public.set_my_story_visibility('story-590-6', 'public') $$),
+  'saved', 'at 18 it can');
+reset role;
+select is(public.chapter_own_rating_shown(jsonb_populate_record(null::public.chapters, jsonb_build_object(
+    'translation_of_chapter_id', (select id from public.chapters where code = 'c590000b')))), '18_plus',
+  'a translated chapter counts with the rating of the chapter it translates');
+
 -- One scheduled before the rule stays scheduled; an adult's goes out in the same run.
 update public.chapters set status = 'scheduled', scheduled_for = now() - interval '1 minute'
 where code in ('c5900023', 'c590000a');
@@ -250,10 +269,11 @@ reset role;
 select is(
   (select count(*)::integer
    from unnest(array['public.writer_may_give_rating(uuid, public.story_rating)',
-     'public.is_adult_chapter_refused(public.chapters)', 'public.reading_list_is_public(public.reading_lists)']) as named
+     'public.is_adult_chapter_refused(public.chapters)', 'public.reading_list_is_public(public.reading_lists)',
+     'public.chapter_own_rating_shown(public.chapters)', 'public.story_has_adult_chapter_out(uuid)']) as named
    cross join unnest(array['anon', 'authenticated']) as caller
    where has_function_privilege(caller, named, 'execute')),
-  0, 'nobody outside the database calls the three rules');
+  0, 'nobody outside the database calls the five rules');
 
 select * from finish();
 rollback;

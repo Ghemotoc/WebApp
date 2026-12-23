@@ -57,6 +57,7 @@ data class ChaptersRow(
     @SerialName("user_id") val userId: String,
     @SerialName("word_count") val wordCount: Double,
     @SerialName("chapter_gate_outcome") val chapterGateOutcome: String? = null,
+    @SerialName("chapter_own_rating_shown") val chapterOwnRatingShown: StoryRating? = null,
     @SerialName("chapter_publish_now") val chapterPublishNow: Unit? = null,
     @SerialName("is_adult_chapter_refused") val isAdultChapterRefused: Boolean? = null,
     @SerialName("mark_chapter_last") val markChapterLast: Unit? = null,
