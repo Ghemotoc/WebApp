@@ -1745,7 +1745,9 @@ Tests: `supabase/tests/database/104-ratings-and-labels.test.sql`, `e2e/ratings.s
 /write/s/<slug>/c/<code> (ChapterEditorPage)                           src/features/writing/
   │  useChapterDraft → the chapters table (chapters_select_own: the owner only)
   │  useChapterEditor → TipTap with chapterEditorExtensions (only the allowed formatting);
-  │    the stored Markdown becomes a document (lib/chapterMarkdown.ts) and back on every save
+  │    the stored Markdown becomes a document (lib/chapterMarkdown.ts) and back on every save;
+  │    lib/chapterMarks.ts writes the bold and italic so that no reader sees asterisks (S1-E3-17;
+  │    cases shared with the apps in contracts/rule-cases/chapter-marks.json)
   │  EditorBar (board D05, NEWLOOK-7b): Back with the story's title, "Chapter 4 · Draft · Saved"
   │    (SaveWord), the Layout, Focus mode, Compare versions after a conflict, Preview, Schedule
   │    and Publish chapter (a Sheet)

@@ -6,7 +6,8 @@
  * - "Write chapter one" on a story card makes the chapter and opens the editor; typing a title
  *   and text saves on blur ("Saved at …") and the database holds the Markdown with ș and ț;
  * - the toolbar works by keyboard alone: one tab stop, arrows between the formatting buttons,
- *   every one named with its shortcut; Ctrl+B makes bold text, which is stored as **bold**;
+ *   every one named with its shortcut; Ctrl+B makes bold text, which is stored as **bold**,
+ *   also when the space after the word was typed in bold (S1-E3-17);
  * - a typed "<script>" is stored as escaped text and shows as text, never runs;
  * - the autosave saves on its own half a second after typing stops (user story 5.5);
  * - teen_17 can't open adult_writer's chapter; a signed-out visitor is sent to log in, with the
@@ -139,9 +140,10 @@ test.describe('chapter editor (S1-E3-02a)', () => {
     await page.keyboard.press('End');
     await page.keyboard.press('Enter');
     await page.keyboard.press('ControlOrMeta+b');
-    await page.keyboard.type('Important');
+    // The space is bold too, as most people type it; it is stored outside the marks (S1-E3-17).
+    await page.keyboard.type('Important ');
     await page.keyboard.press('ControlOrMeta+b');
-    await page.keyboard.type(' <script>alert(1)</script>');
+    await page.keyboard.type('<script>alert(1)</script>');
     await expect(toolbar.getByRole('button', { name: 'Bold', exact: true })).toHaveAttribute(
       'aria-pressed',
       'false',
