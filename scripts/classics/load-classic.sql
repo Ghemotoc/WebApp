@@ -157,6 +157,9 @@ declare
   author_id uuid;
   saved_story_id uuid;
   live_source text;
+  own_story_id uuid;
+  from_story_id uuid;
+  from_source text;
   -- CLASSICS-ALPHABET (Robert, 12 Dec 2026): the ş/ţ swap only for Romanian; other alphabets keep
   -- their own letters, so the text stays a word-for-word copy of its source.
   clean_title text := public.normalise_letters_for(btrim(work ->> 'title'), work ->> 'language');
@@ -261,6 +264,42 @@ begin
   -- The first classics (the demo top-up of 24 Oct 2026) were published before Staff › Classics
   -- and have no classic_works row, so the row is not required here; Step 3c adds it.
   saved_story_id := pg_temp.find_classic(work, array[clean_title, old_title]);
+  -- Step 3k, own page by address (OWN-PAGE, 23 Dec 2026): before LABELS-1, 62 books were written onto
+  -- the page of another book with the same title (another language, edition or town). A work with
+  -- "own_page": {"from": "<slug of that live page>", "live_source": "<the source that page holds>"}
+  -- gets a page of its own; the live page and its readers stay as they are. It is refused, and
+  -- nothing changes, when the address is not a live classic or when that page holds
+  -- another source than "live_source". A work whose own page exists (found by its title, author and
+  -- source: a second run, or the live page's own book) goes on there as any load does.
+  if work ? 'own_page' then
+    select stories.id into own_story_id from public.stories
+    join public.classic_works on classic_works.story_id = stories.id
+    where stories.classic_author_id = author_id and stories.title = clean_title and stories.deleted_at is null
+      and pg_temp.same_source(classic_works.source_url, work ->> 'source_url')
+    order by stories.created_at limit 1;
+    if own_story_id is not null then
+      saved_story_id := own_story_id;
+    else
+      select stories.id, classic_works.source_url into from_story_id, from_source from public.stories
+      join public.classic_works on classic_works.story_id = stories.id
+      where to_jsonb(stories) ->> 'slug' = work #>> '{own_page,from}' and stories.deleted_at is null;
+      if from_story_id is null then
+        return clean_title || ': NOT loaded, ' || coalesce(work #>> '{own_page,from}', 'no address')
+          || ' is not a live classic';
+      end if;
+      if pg_temp.same_source(from_source, work #>> '{own_page,live_source}') is not true then
+        return clean_title || ': NOT loaded, ' || (work #>> '{own_page,from}') || ' holds another source ('
+          || coalesce(from_source, 'none') || ')';
+      end if;
+      if pg_temp.same_source(from_source, work ->> 'source_url') then
+        return clean_title || ': NOT loaded, ' || (work #>> '{own_page,from}') || ' already holds this source';
+      end if;
+      if saved_story_id is not null and saved_story_id <> from_story_id then
+        return clean_title || ': NOT loaded, the book is found on another page than ' || (work #>> '{own_page,from}');
+      end if;
+      saved_story_id := null; -- a new page, made below as for any new work
+    end if;
+  end if;
   -- Step 3l, the source guard (23 Dec 2026): until LABELS-1 a book was found by author and title
   -- alone, so a second book with the same title was written over the first one's page. A work with
   -- text is now refused when the live page it found was loaded from another source, unless it names
