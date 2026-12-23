@@ -16,12 +16,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
@@ -54,6 +52,9 @@ import tech.ghemotoc.ui.stories.ratingName
 import tech.ghemotoc.ui.stories.storyCount
 import tech.ghemotoc.ui.story.StoryMessage
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The state under the bar. */
@@ -108,22 +109,22 @@ private fun LazyListScope.openProfile(content: WriterContent, actions: WriterAct
     if (profile.isLimited) {
         item(key = "limited") { PageSection { BodyLine(stringResource(Res.string.people__profile__limitedNote, profile.displayName)) } }
     }
-    item(key = "stories") { PageSection(top = 20) { SectionHeading(stringResource(Res.string.people__overview__stories)) } }
+    item(key = "stories") { PageSection(top = GhemotocSpace.wide) { SectionHeading(stringResource(Res.string.people__overview__stories)) } }
     if (profile.stories.isEmpty()) item(key = "none") { NoStories(profile) }
     items(content.firstStories, key = { it.slug }) { story ->
-        PageSection(top = 0) { TitleRow(story.title, writerStoryFacts(story), onOpen = { actions.openStory(story.slug) }) }
+        PageSection(top = GhemotocSpace.none) { TitleRow(story.title, writerStoryFacts(story), onOpen = { actions.openStory(story.slug) }) }
     }
     if (content.hasMoreStories) {
         item(key = "every") {
             val words = stringResource(Res.string.people__profile__seeEveryStory)
-            PageSection(top = 0) { TitleRow(words, storyCount(profile.stories.size), onOpen = actions.openEveryStory) }
+            PageSection(top = GhemotocSpace.none) { TitleRow(words, storyCount(profile.stories.size), onOpen = actions.openEveryStory) }
         }
     }
     if (content.publicShelves > 0) {
         item(key = "shelves") {
             val count = content.publicShelves
             val words = pluralStringResource(Res.plurals.people__activity__publicBookshelves, count, count)
-            PageSection(top = 0) {
+            PageSection(top = GhemotocSpace.none) {
                 TitleRow(stringResource(Res.string.people__bookshelves__publicHeading), words, onOpen = actions.openShelves)
             }
         }
@@ -144,7 +145,10 @@ private fun BlockedPart(profile: WriterProfileAnswer, onUnblock: () -> Unit) {
     PageSection {
         Column {
             SectionHeading(stringResource(Res.string.people__profile__youBlockTitle, profile.handle))
-            BodyLine(stringResource(Res.string.people__profile__youBlockBody), Modifier.padding(top = 8.dp, bottom = 16.dp))
+            BodyLine(
+                stringResource(Res.string.people__profile__youBlockBody),
+                Modifier.padding(top = GhemotocSpace.small, bottom = GhemotocSpace.large),
+            )
             UnblockButton(profile.displayName, onUnblock)
         }
     }
@@ -153,7 +157,7 @@ private fun BlockedPart(profile: WriterProfileAnswer, onUnblock: () -> Unit) {
 /** Nothing out yet, said to the writer or to a reader. */
 @Composable
 private fun NoStories(profile: WriterProfileAnswer) {
-    PageSection(top = 8) {
+    PageSection(top = GhemotocSpace.small) {
         Column {
             BodyLine(stringResource(Res.string.people__profile__noStoriesTitle))
             val next = if (profile.isMe) {
@@ -161,7 +165,7 @@ private fun NoStories(profile: WriterProfileAnswer) {
             } else {
                 stringResource(Res.string.people__profile__noStoriesBody, profile.displayName)
             }
-            Text(next, style = MaterialTheme.typography.bodySmall, color = GhemotocTokens.colors.meta)
+            Text(next, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
         }
     }
 }
@@ -169,14 +173,17 @@ private fun NoStories(profile: WriterProfileAnswer) {
 /** A plain line of text. */
 @Composable
 private fun BodyLine(text: String, modifier: Modifier = Modifier) =
-    Text(text, modifier, style = MaterialTheme.typography.bodyMedium, color = GhemotocTokens.colors.body)
+    Text(text, modifier, style = GhemotocText.body, color = GhemotocTokens.colors.body)
 
 /** Grey blocks in the shape of the circle, the button and three rows (board X39). */
 @Composable
 private fun WriterSkeleton() {
     LoadingPlaceholder(pageName = stringResource(Res.string.people__overview__stories)) {
-        SkeletonBlock(Modifier.align(Alignment.CenterHorizontally).size(88.dp), CircleShape)
-        SkeletonBlock(Modifier.fillMaxWidth().padding(top = 24.dp).height(48.dp), RoundedCornerShape(GhemotocRadii.field))
-        repeat(3) { SkeletonBlock(Modifier.fillMaxWidth().padding(top = 24.dp).height(40.dp)) }
+        SkeletonBlock(Modifier.align(Alignment.CenterHorizontally).size(GhemotocSize.portraitLarge), CircleShape)
+        SkeletonBlock(
+            Modifier.fillMaxWidth().padding(top = GhemotocSpace.section).height(GhemotocSize.button),
+            RoundedCornerShape(GhemotocRadii.field),
+        )
+        repeat(3) { SkeletonBlock(Modifier.fillMaxWidth().padding(top = GhemotocSpace.section).height(GhemotocSize.placeholderRow)) }
     }
 }

@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -39,7 +38,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryMoodAnswer
 import tech.ghemotoc.core.api.StoryPageAnswer
@@ -47,10 +45,10 @@ import tech.ghemotoc.ui.covers.StoryCover
 import tech.ghemotoc.ui.covers.coverFor
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
-
-/** The cover's width on the story page. */
-internal val STORY_COVER_WIDTH = 184.dp
 
 /** The band. The title stands under the cover as text, so the cover says nothing itself. */
 @Composable
@@ -61,14 +59,14 @@ internal fun StoryHero(story: StoryPageAnswer, onOpenWriter: () -> Unit) {
             .fillMaxWidth()
             .background(colors.cardSky)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .padding(start = 24.dp, end = 24.dp, bottom = 20.dp),
+            .padding(start = GhemotocSpace.headEdge, end = GhemotocSpace.headEdge, bottom = GhemotocSpace.headFoot),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        StoryCover(story.title, story.shownWriter, coverFor(story.coverSource), STORY_COVER_WIDTH)
+        StoryCover(story.title, story.shownWriter, coverFor(story.coverSource), GhemotocSize.coverStory)
         Text(
             story.title,
-            modifier = Modifier.padding(top = 16.dp).semantics { heading() },
-            style = MaterialTheme.typography.headlineMedium.inLanguage(story.languageCode),
+            modifier = Modifier.padding(top = GhemotocSpace.large).semantics { heading() },
+            style = GhemotocText.titleStory.inLanguage(story.languageCode),
             color = colors.onCard,
             textAlign = TextAlign.Center,
         )
@@ -89,10 +87,10 @@ private fun HeroFacts(story: StoryPageAnswer, onOpenWriter: () -> Unit) {
         append(" · $facts")
     }
     val tap = if (story.isClassic) Modifier else Modifier.clickable(role = Role.Button, onClick = onOpenWriter)
-    Box(tap.heightIn(min = 48.dp).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
+    Box(tap.heightIn(min = GhemotocSize.touch).padding(horizontal = GhemotocSpace.small), contentAlignment = Alignment.Center) {
         Text(
             line,
-            style = MaterialTheme.typography.bodySmall,
+            style = GhemotocText.meta,
             color = GhemotocTokens.colors.onCard,
             textAlign = TextAlign.Center,
         )
@@ -107,13 +105,13 @@ private val WriterName = SpanStyle(fontWeight = FontWeight.SemiBold, textDecorat
 @Composable
 internal fun MoodRow(moods: List<StoryMoodAnswer>, colour: Color) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.large, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
     ) {
         moods.forEach { mood ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                moodIcon(mood.slug)?.let { Icon(it, contentDescription = null, Modifier.size(20.dp), tint = colour) }
-                Text(mood.nameIn(interfaceLanguage()), style = MaterialTheme.typography.bodySmall, color = colour)
+            Row(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small), verticalAlignment = Alignment.CenterVertically) {
+                moodIcon(mood.slug)?.let { Icon(it, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = colour) }
+                Text(mood.nameIn(interfaceLanguage()), style = GhemotocText.meta, color = colour)
             }
         }
     }

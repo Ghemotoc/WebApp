@@ -47,6 +47,8 @@
     <script src="/theme-init.js"></script>
     <!-- zod's settings, before any app code builds a schema: no eval under the security policy (QA-1c). -->
     <script src="/zod-init.js"></script>
+    <!-- Loads the page again when one of its own files is missing during a release (S1-E1-15). -->
+    <script src="/release-guard.js"></script>
     <!-- The start-up placeholder's look (skeleton screens; Robert, 10 Dec 2026, 19:16 UTC): written
          here, not in the app's style sheet, so it draws on the very first paint, before any file has
          downloaded. Day and night follow data-theme, which theme-init.js has just set. The colours

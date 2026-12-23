@@ -23,12 +23,12 @@ export function LegalQuestions() {
   const { t } = useTranslation('legal');
   return (
     <section aria-labelledby="legal-questions" className="flex flex-col gap-2">
-      <h3
+      <h2
         id="legal-questions"
         className="m-0 font-heading type-subheading font-bold text-ink-heading"
       >
         {t('questions.heading')}
-      </h3>
+      </h2>
       {/* Step 1: a question or an account problem goes to Contact us. */}
       <p className="m-0 type-body">
         {t('contactUs.text')}{' '}

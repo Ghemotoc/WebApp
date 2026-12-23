@@ -28,7 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
@@ -60,10 +59,11 @@ import tech.ghemotoc.ui.resources.reading__storyPage__reportShort
 import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.SkeletonBlock
-import tech.ghemotoc.ui.stories.SHELF_COVER_WIDTH
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**
  * The page.
@@ -179,11 +179,11 @@ private fun ShelfButtons(actions: ShelfActions) {
 /** The facts, and a line when nothing is on it. */
 @Composable
 private fun ShelfHeader(shelf: ShelfAnswer) {
-    Column(Modifier.padding(top = 16.dp)) {
+    Column(Modifier.padding(top = GhemotocSpace.large)) {
         val onlyYou = if (shelf.isPublic) null else stringResource(Res.string.library__lists__seenBy__onlyYou)
         MetaText(metaLine(shelfFacts(shelf), onlyYou))
         if (shelf.storyCount == 0) {
-            Box(Modifier.padding(top = 24.dp)) {
+            Box(Modifier.padding(top = GhemotocSpace.section)) {
                 PageText(stringResource(Res.string.library__lists__page__emptyTitle))
             }
         }
@@ -221,10 +221,10 @@ private fun noticeWords(notice: ShelfNotice): String = when (notice) {
 /** Grey blocks in the shape of the name and two rows of covers. */
 @Composable
 private fun ColumnScope.ShelfSkeleton() {
-    SkeletonBlock(Modifier.fillMaxWidth(0.6f).height(32.dp))
+    SkeletonBlock(Modifier.fillMaxWidth(0.6f).height(GhemotocSize.placeholderPageTitle))
     repeat(2) {
-        Row(Modifier.fillMaxWidth().padding(top = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            repeat(3) { SkeletonBlock(Modifier.width(SHELF_COVER_WIDTH).height(SHELF_COVER_WIDTH * 1.5f)) }
+        Row(Modifier.fillMaxWidth().padding(top = GhemotocSpace.wide), horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
+            repeat(3) { SkeletonBlock(Modifier.width(GhemotocSize.coverShelf).height(GhemotocSize.coverShelf * 1.5f)) }
         }
     }
 }

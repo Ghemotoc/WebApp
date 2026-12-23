@@ -23,7 +23,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -39,6 +38,7 @@ import tech.ghemotoc.data.ReportRepository
 import tech.ghemotoc.data.SafetyContactRepository
 import tech.ghemotoc.data.SafetyContacts
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Keeps a report and the safety contacts while the phone turns. */
@@ -117,8 +117,8 @@ fun ReportStepContent(item: ReportedItem, state: ReportState, contacts: SafetyCo
                 .fillMaxWidth()
                 .imePadding()
                 .verticalScroll(rememberScrollState())
-                .padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+                .padding(start = GhemotocSpace.sheetEdgeWide, end = GhemotocSpace.sheetEdgeWide, bottom = GhemotocSpace.sheetFoot),
+            verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
         ) {
             when (val step = state.step) {
                 ReportStep.Reasons -> ReasonsStep(item, contacts, actions.pickReason)

@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,7 +30,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.data.DataProblem
@@ -48,10 +46,11 @@ import tech.ghemotoc.ui.resources.appStates__problems__tooMany
 import tech.ghemotoc.ui.resources.appStates__reportBug
 import tech.ghemotoc.ui.resources.appStates__tryAgain
 import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.LocalGhemotocColors
-
-/** Material's minimum touch target, used for every button here. */
-private val TouchTarget = 48.dp
 
 /**
  * The Could not load state.
@@ -76,8 +75,8 @@ fun CouldNotLoad(
     onReportBug: (() -> Unit)? = null,
 ) {
     Column(
-        modifier.padding(top = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        modifier.padding(top = GhemotocSpace.section),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
         horizontalAlignment = Alignment.Start,
     ) {
         // Step 1: the big icon, for a whole page only; decoration, so screen readers skip it.
@@ -86,14 +85,14 @@ fun CouldNotLoad(
         val heading = if (wholePage) Res.string.appStates__headingPage else Res.string.appStates__headingPart
         Text(
             text = stringResource(heading),
-            style = if (wholePage) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge,
+            style = if (wholePage) GhemotocText.titleMessage else GhemotocText.titleSection,
             color = LocalGhemotocColors.current.heading,
             modifier = Modifier.semantics { heading() },
         )
         // Step 3: one line saying what happened and what to do.
         Text(
             text = problemText(problem),
-            style = MaterialTheme.typography.bodyMedium,
+            style = GhemotocText.body,
             color = LocalGhemotocColors.current.body,
         )
         // Step 4: the actions that can help with this problem.
@@ -108,14 +107,17 @@ private fun StateActions(problem: DataProblem, failedTries: Int, onTryAgain: () 
     val showsTryAgain = offersTryAgain(problem)
     val showsReportBug = onReportBug != null && offersReportBug(problem, failedTries)
     if (!showsTryAgain && !showsReportBug) return
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
+    ) {
         if (showsTryAgain) {
-            Button(onClick = onTryAgain, modifier = Modifier.heightIn(min = TouchTarget)) {
+            Button(onClick = onTryAgain, modifier = Modifier.heightIn(min = GhemotocSize.button)) {
                 Text(stringResource(Res.string.appStates__tryAgain))
             }
         }
         if (showsReportBug && onReportBug != null) {
-            OutlinedButton(onClick = onReportBug, modifier = Modifier.heightIn(min = TouchTarget)) {
+            OutlinedButton(onClick = onReportBug, modifier = Modifier.heightIn(min = GhemotocSize.button)) {
                 Text(stringResource(Res.string.appStates__reportBug))
             }
         }
@@ -127,10 +129,10 @@ private fun StateActions(problem: DataProblem, failedTries: Int, onTryAgain: () 
 private fun StateIcon() {
     val colors = LocalGhemotocColors.current
     Box(
-        Modifier.size(72.dp).background(colors.tint, RoundedCornerShape(20.dp)),
+        Modifier.size(GhemotocSize.problemBadge).background(colors.tint, RoundedCornerShape(GhemotocRadii.dialog)),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(GhemotocIcons.Refresh, contentDescription = null, tint = colors.heading, modifier = Modifier.size(36.dp))
+        Icon(GhemotocIcons.Refresh, contentDescription = null, tint = colors.heading, modifier = Modifier.size(GhemotocSize.iconProblem))
     }
 }
 

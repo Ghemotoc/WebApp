@@ -13,19 +13,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
-import androidx.compose.ui.unit.dp
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** From here a side menu leaves enough width for the page (Material's medium window). */
-private val SideMenuWidth = 600.dp
+private val SideMenuWidth = GhemotocFixed.sideMenuFromWidth
 
 /** Lower than this, a phone held sideways, a side menu's items would not fit. */
-private val SideMenuHeight = 480.dp
+private val SideMenuHeight = GhemotocFixed.sideMenuFromHeight
 
 /** From here two columns are each about as wide as a small phone, side menu included. */
-private val TwoColumnsWidth = 760.dp
+private val TwoColumnsWidth = GhemotocFixed.twoColumnsFromWidth
 
 /** An upright window keeps one long column; a square one, an open foldable, splits. */
 private const val UPRIGHT_RATIO = 0.8f

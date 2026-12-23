@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -23,13 +22,14 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextIndent
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.reading__poem__stanza
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** How far in each of the writer's indent steps goes. */
@@ -37,9 +37,6 @@ private const val INDENT_STEP = 1.2
 
 /** How far in the rest of a line too long for the screen goes, so it doesn't look like a new line. */
 private const val WRAPPED_INDENT = 1.4
-
-/** The margin that holds "5", "10", "105". */
-private val NumberMargin = 32.dp
 
 /** One block of the poem. */
 @Composable
@@ -83,8 +80,8 @@ private fun lineStyle(body: TextStyle, line: PoemLine, isCentred: Boolean): Text
 private fun LineNumber(number: Int?) {
     Text(
         number?.toString().orEmpty(),
-        Modifier.width(NumberMargin).padding(end = 12.dp, top = 8.dp).clearAndSetSemantics { },
-        style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+        Modifier.width(GhemotocSize.lineNumbers).padding(end = GhemotocSpace.medium, top = GhemotocSpace.small).clearAndSetSemantics { },
+        style = GhemotocText.lineNumber,
         color = GhemotocTokens.colors.meta,
         textAlign = TextAlign.End,
     )
@@ -96,7 +93,7 @@ private fun PoemHeading(heading: ChapterPart.Heading, look: TextLook, isCentred:
     RunsText(
         heading.runs,
         look,
-        Modifier.fillMaxWidth().padding(top = 12.dp).semantics { heading() },
+        Modifier.fillMaxWidth().padding(top = GhemotocSpace.medium).semantics { heading() },
         style = look.scaled(POEM_TITLE_SIZE, FontWeight.SemiBold)
             .copy(textAlign = if (isCentred) TextAlign.Center else TextAlign.Start),
     )

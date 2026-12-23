@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,7 +35,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.ui.components.MenuLine
@@ -48,7 +46,11 @@ import tech.ghemotoc.ui.resources.appReader__contents
 import tech.ghemotoc.ui.resources.appReader__textButton
 import tech.ghemotoc.ui.resources.reading__storyPage__reportShort
 import tech.ghemotoc.ui.resources.sharing__button__button
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** What the reader's buttons do. */
@@ -71,11 +73,11 @@ private const val TEXT_SIGN = "Aa"
 internal fun ReaderBar(chapter: ChapterAnswer, pageColour: Color, actions: ReaderActions) {
     ScreenTopBar(titleOf(chapter), chapter.story.title, chapter.story.languageCode, pageColour) {
         val spokenName = stringResource(Res.string.appReader__textButton)
-        IconButton(actions.openText, Modifier.size(48.dp).semantics { contentDescription = spokenName }) {
+        IconButton(actions.openText, Modifier.size(GhemotocSize.touch).semantics { contentDescription = spokenName }) {
             Text(
                 TEXT_SIGN,
                 Modifier.clearAndSetSemantics { },
-                style = MaterialTheme.typography.titleSmall,
+                style = GhemotocText.label,
                 color = GhemotocTokens.colors.onCard,
             )
         }
@@ -116,12 +118,12 @@ internal fun ReaderFoot(chapter: ChapterAnswer, percent: Int, pageColour: Color,
             Row(
                 Modifier.fillMaxWidth()
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-                    .heightIn(min = 44.dp).padding(horizontal = 24.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    .heightIn(min = GhemotocSize.progressBar).padding(horizontal = GhemotocSpace.section, vertical = GhemotocSpace.small),
+                horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                ProgressLine(shownPercent, Modifier.weight(1f).clip(RoundedCornerShape(2.dp)))
-                Text(progressWords(chapter, percent), style = MaterialTheme.typography.bodySmall, color = GhemotocTokens.colors.meta)
+                ProgressLine(shownPercent, Modifier.weight(1f).clip(RoundedCornerShape(GhemotocFixed.cornerProgress)))
+                Text(progressWords(chapter, percent), style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
             }
         } else {
             ProgressLine(shownPercent, Modifier.fillMaxWidth())
@@ -133,7 +135,7 @@ internal fun ReaderFoot(chapter: ChapterAnswer, percent: Int, pageColour: Color,
 @Composable
 private fun ProgressLine(percent: Int, modifier: Modifier) {
     val colors = GhemotocTokens.colors
-    Box(modifier.height(3.dp).background(colors.border)) {
-        Box(Modifier.fillMaxWidth(percent / FULLY_READ.toFloat()).height(3.dp).background(colors.progressFrom))
+    Box(modifier.height(GhemotocFixed.progressLine).background(colors.border)) {
+        Box(Modifier.fillMaxWidth(percent / FULLY_READ.toFloat()).height(GhemotocFixed.progressLine).background(colors.progressFrom))
     }
 }

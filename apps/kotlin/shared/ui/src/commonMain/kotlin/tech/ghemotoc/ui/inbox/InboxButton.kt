@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -20,8 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -32,13 +29,13 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.common__nav__inbox
 import tech.ghemotoc.ui.resources.common__nav__inboxUnread
 import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** How often the count is asked for while the page is in view, as on the website. */
 private const val REFRESH_EVERY_MILLIS = 60_000L
-
-/** The badge's size. */
-private val BadgeSize = 20.dp
 
 /** The most the number grows with large text; bigger, it would hide the icon it sits on. */
 private const val LARGEST_BADGE_TEXT = 1.3f
@@ -71,19 +68,20 @@ fun InboxButton(count: Int, onClick: () -> Unit) {
         Box(
             Modifier
                 .align(Alignment.TopEnd)
-                .offset(x = (-3).dp, y = 4.dp)
+                .offset(x = -GhemotocSize.badgeInwards, y = GhemotocSize.badgeDown)
                 .background(GhemotocTokens.colors.plumTo, RoundedCornerShape(percent = 50))
-                .sizeIn(minWidth = BadgeSize, minHeight = BadgeSize)
-                .padding(horizontal = 2.dp)
+                .sizeIn(minWidth = GhemotocSize.badge, minHeight = GhemotocSize.badge)
+                .padding(horizontal = GhemotocSpace.hairline)
                 // The button's name says the number already.
                 .clearAndSetSemantics { },
             contentAlignment = Alignment.Center,
         ) {
             val scale = LocalDensity.current.fontScale
             val limit = minOf(scale, LARGEST_BADGE_TEXT) / scale
+            val badge = GhemotocText.badge
             Text(
                 words,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp * limit, lineHeight = 16.sp * limit),
+                style = badge.copy(fontSize = badge.fontSize * limit, lineHeight = badge.lineHeight * limit),
                 fontWeight = FontWeight.SemiBold,
                 color = GhemotocTokens.colors.onPlum,
                 maxLines = 1,

@@ -13,6 +13,8 @@
  *   as the CSS does. Gradients, shadows and blurs are left out: the new look draws none.
  * - GhemotocRadii.kt: the corner radii in dp.
  * - GhemotocTypeScale.kt: the type-* styles from src/styles/index.css (app-type.ts, APPS-2g).
+ * - GhemotocSizes.kt: every text, gap and height by name, from contracts/app-sizes.json
+ *   (app-sizes.ts, S1-E16-16).
  * - tech/ghemotoc/core/GhemotocBrand.kt in shared/core: the product name, site and addresses.
  * - The app name under the icon: Android values/ghemotoc_brand.xml, iPhone Brand.xcconfig (APPS-2g).
  * - GhemotocIcons.kt and the iPhone tab image sets (app-icons.ts).
@@ -27,6 +29,7 @@ import { fileURLToPath } from 'node:url';
 import { brandDefaults } from '../../src/config/brand';
 import { buildIconFiles } from './app-icons';
 import { buildLauncherFiles } from './app-launcher';
+import { buildSizeFiles } from './app-sizes';
 import { buildTypeFiles } from './app-type';
 
 /** The tokens file. */
@@ -398,6 +401,7 @@ export function buildThemeFiles(root: string): Map<string, string> {
   for (const [path, contents] of iosColourSetFiles(css)) files.set(path, contents);
   for (const [path, contents] of buildIconFiles(root)) files.set(path, contents);
   for (const [path, contents] of buildTypeFiles(root)) files.set(path, contents);
+  for (const [path, contents] of buildSizeFiles(root)) files.set(path, contents);
   for (const [path, contents] of appNameFiles()) files.set(path, contents);
   const { day, night } = dayAndNightColours(css);
   for (const [path, contents] of buildLauncherFiles(root, day, night)) files.set(path, contents);

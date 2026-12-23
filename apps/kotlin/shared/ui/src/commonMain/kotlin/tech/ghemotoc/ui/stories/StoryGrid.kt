@@ -9,14 +9,13 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.itemsIndexed
-import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.Composable
 import tech.ghemotoc.ui.covers.CoverChoice
+import tech.ghemotoc.ui.theme.GhemotocSize
 
 /** As many columns as fit; three on every phone from 360 dp wide. */
-internal val CoverColumns = GridCells.Adaptive(minSize = 100.dp)
-
-/** The space between two covers of a line. */
-internal val CoverGap = 12.dp
+internal val CoverColumns: GridCells
+    @Composable get() = GridCells.Adaptive(minSize = GhemotocSize.coverGrid)
 
 /**
  * The covers of a list.

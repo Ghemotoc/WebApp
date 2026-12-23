@@ -26,7 +26,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportReason
@@ -56,6 +55,9 @@ import tech.ghemotoc.ui.resources.reporting__sent__body
 import tech.ghemotoc.ui.resources.reporting__sent__heading
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Step 1: what is reported, who to call in danger, then one row per reason. */
@@ -80,10 +82,10 @@ private fun ReasonRow(reason: ReportReason, onClick: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .clickable(role = Role.Button, onClick = onClick)
-            .heightIn(min = 48.dp)
-            .padding(vertical = 12.dp),
+            .heightIn(min = GhemotocSize.touch)
+            .padding(vertical = GhemotocSpace.medium),
     ) {
-        Text(stringResource(labelFor(reason)), style = MaterialTheme.typography.labelLarge, color = GhemotocTokens.colors.heading)
+        Text(stringResource(labelFor(reason)), style = GhemotocText.label, color = GhemotocTokens.colors.heading)
         MetaText(stringResource(hintFor(reason)))
     }
 }
@@ -91,7 +93,7 @@ private fun ReasonRow(reason: ReportReason, onClick: () -> Unit) {
 /** Step 2: the chosen reason, room for details, and Send report. */
 @Composable
 internal fun DetailsStep(reason: ReportReason, state: ReportState, actions: ReportActions) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
         IconButton(onClick = actions.backToReasons, enabled = !state.isSending) {
             Icon(GhemotocIcons.Back, contentDescription = stringResource(Res.string.appReporting__backToReasons))
         }
@@ -164,7 +166,7 @@ private fun FailureText(failure: ReportFailure) {
     Text(
         text = stringResource(messageFor(failure)),
         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        style = MaterialTheme.typography.bodyMedium,
+        style = GhemotocText.body,
         color = MaterialTheme.colorScheme.error,
     )
 }
@@ -175,12 +177,12 @@ internal fun SentStep(receipt: ReportReceipt, onClose: () -> Unit) {
     // Announced as one: the step replaces the form under the reader's finger.
     Column(
         Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small),
     ) {
         SectionHeading(stringResource(Res.string.reporting__sent__heading))
         Text(
             stringResource(Res.string.reporting__sent__body),
-            style = MaterialTheme.typography.bodyMedium,
+            style = GhemotocText.body,
             color = GhemotocTokens.colors.body,
         )
         MetaText(stringResource(Res.string.appReporting__receivedNow, receipt.reportReference))
@@ -191,5 +193,5 @@ internal fun SentStep(receipt: ReportReceipt, onClose: () -> Unit) {
 /** A small supporting line. */
 @Composable
 private fun MetaText(text: String) {
-    Text(text, style = MaterialTheme.typography.bodySmall, color = GhemotocTokens.colors.meta)
+    Text(text, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
 }
