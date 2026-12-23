@@ -36,8 +36,17 @@ class ReaderText(private val chapter: ChapterAnswer, val parts: List<ChapterPart
     /** The recipe's steps, one page each in Cook view. */
     val steps: List<LayoutRow.RecipeStep> = parts.filterIsInstance<LayoutRow.RecipeStep>()
 
-    /** Whether a paragraph's space goes under the part at [index]; the rows of a recipe and a guide keep their own. */
-    fun hasGapUnder(index: Int): Boolean = parts[index] !is LayoutRow
+    /** The chapter's pictures by their id, for the photos of the steps. */
+    val pictures get() = chapter.pictures
+
+    /**
+     * Whether a paragraph's space goes under the part at [index]. The rows of a recipe and a guide
+     * keep the space over them, so only the photo of the dish needs one, between the name and itself.
+     */
+    fun hasGapUnder(index: Int): Boolean {
+        val next = parts.getOrNull(index + 1)
+        return next is ChapterPart.Picture || (parts[index] !is LayoutRow && next !is LayoutRow)
+    }
 
     /** Where the step at [place] stands among the parts. */
     fun indexOfStep(place: Int): Int = parts.indexOfFirst { it is LayoutRow.RecipeStep && it.place == place }
@@ -75,7 +84,7 @@ fun readerText(content: ReaderContent.Chapter): ReaderText {
 }
 
 /** The rows of a recipe or a guide, or null when its body is all there is, as on the website. */
-private fun rowsOf(fields: ChapterLayoutFields?): List<LayoutRow>? = when (fields) {
+private fun rowsOf(fields: ChapterLayoutFields?): List<ChapterPart>? = when (fields) {
     is ChapterLayoutFields.Recipe ->
         fields.fields.takeIf { it.ingredients.isNotEmpty() || it.steps.isNotEmpty() }?.let(::recipeRows)
     is ChapterLayoutFields.HowTo ->

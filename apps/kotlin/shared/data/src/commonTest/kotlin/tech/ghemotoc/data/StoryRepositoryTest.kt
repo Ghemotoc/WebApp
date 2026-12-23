@@ -14,7 +14,7 @@ private const val STORY =
        "writer":{"display_name":"Lia","handle":"lia","classic_author":null}}"""
 
 /** A chapter answer with [extra] fields, as get_chapter() sends it. */
-internal fun chapterJson(extra: String = "") =
+private fun chapterJson(extra: String = "") =
     """{$STORY,"id":"c1","code":"abc12345","title":"One","number":1,"total":2,"previous_code":null,
        "next_code":"def12345","published_at":"2026-12-01T10:00:00Z","edited_at":null,"minutes_to_read":3,
        "is_owner":null,"needs_sign_in":false,"is_teaser":false,"text_continues":false,

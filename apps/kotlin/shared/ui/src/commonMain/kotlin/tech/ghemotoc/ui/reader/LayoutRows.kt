@@ -63,11 +63,26 @@ sealed interface LayoutRow : ChapterPart {
      */
     data class Tick(val list: TickList, val place: Int, val amount: RecipeAmount, override val words: String) : LayoutRow
 
-    /** A step of a recipe. @property minutes its timer, or null. */
-    data class RecipeStep(val place: Int, override val words: String, val minutes: Int?) : LayoutRow
+    /** A step of a recipe. @property minutes its timer, or null. @property photo what it looks like, or null. */
+    data class RecipeStep(
+        val place: Int,
+        override val words: String,
+        val minutes: Int?,
+        val photo: ChapterPart.Picture? = null,
+    ) : LayoutRow
 
-    /** A step of a guide, which the reader ticks. @property check how to see that it went right, or null. */
-    data class GuideStep(val place: Int, override val words: String, val check: String?) : LayoutRow
+    /**
+     * A step of a guide, which the reader ticks.
+     *
+     * @property check how to see that it went right, or null.
+     * @property photo as for a recipe.
+     */
+    data class GuideStep(
+        val place: Int,
+        override val words: String,
+        val check: String?,
+        val photo: ChapterPart.Picture? = null,
+    ) : LayoutRow
 
     /** What can go wrong in a guide; it stands before the steps. */
     data class SafetyNotes(override val words: String) : LayoutRow
@@ -81,9 +96,10 @@ sealed interface LayoutRow : ChapterPart {
     }
 }
 
-/** The recipe, top to bottom. */
-fun recipeRows(fields: RecipeFields): List<LayoutRow> = buildList {
+/** The recipe, top to bottom, with the photo of the dish under its name (S1-E16-15). */
+fun recipeRows(fields: RecipeFields): List<ChapterPart> = buildList {
     add(LayoutRow.RecipeHead(fields))
+    fields.picture?.let { add(ChapterPart.Picture(it.id, it.alt)) }
     if (fields.ingredients.isNotEmpty()) {
         add(LayoutRow.PartName(Res.string.recipes__ingredients__heading))
         // Without the writer's number there is nothing to work the amounts out from.
@@ -92,7 +108,10 @@ fun recipeRows(fields: RecipeFields): List<LayoutRow> = buildList {
     }
     if (fields.steps.isNotEmpty()) {
         add(LayoutRow.PartName(Res.string.recipes__steps__heading, opensCookView = true))
-        fields.steps.forEachIndexed { place, step -> add(LayoutRow.RecipeStep(place, step.text, step.timerMinutes)) }
+        fields.steps.forEachIndexed { place, step ->
+            val photo = step.picture?.let { ChapterPart.Picture(it.id, it.alt) }
+            add(LayoutRow.RecipeStep(place, step.text, step.timerMinutes, photo))
+        }
     }
     addWords(Res.string.recipes__tips, fields.tips)
     addWords(Res.string.recipes__storyBehind, paragraphsOf(fields.storyBehind))
@@ -100,8 +119,9 @@ fun recipeRows(fields: RecipeFields): List<LayoutRow> = buildList {
 }
 
 /** The guide, top to bottom: the safety notes stand before the first step. */
-fun guideRows(fields: HowToFields): List<LayoutRow> = buildList {
+fun guideRows(fields: HowToFields): List<ChapterPart> = buildList {
     add(LayoutRow.GuideHead(fields))
+    fields.picture?.let { add(ChapterPart.Picture(it.id, it.alt)) }
     if (fields.materials.isNotEmpty()) {
         add(LayoutRow.PartName(Res.string.recipes__howTo__materials))
         fields.materials.forEachIndexed { place, row ->
@@ -119,7 +139,10 @@ fun guideRows(fields: HowToFields): List<LayoutRow> = buildList {
     fields.safetyNotes?.takeIf { it.isNotBlank() }?.let { add(LayoutRow.SafetyNotes(it.trim())) }
     if (fields.steps.isNotEmpty()) {
         add(LayoutRow.PartName(Res.string.recipes__howTo__steps))
-        fields.steps.forEachIndexed { place, step -> add(LayoutRow.GuideStep(place, step.text, step.check)) }
+        fields.steps.forEachIndexed { place, step ->
+            val photo = step.picture?.let { ChapterPart.Picture(it.id, it.alt) }
+            add(LayoutRow.GuideStep(place, step.text, step.check, photo))
+        }
     }
     addWords(Res.string.recipes__storyBehind, paragraphsOf(fields.storyBehind))
 }
@@ -138,7 +161,7 @@ private fun ingredientRow(place: Int, row: RecipeFields.IngredientsItem): Layout
 private fun itemWords(item: String?, note: String?): String = listOf(item, note).filterNot { it.isNullOrBlank() }.joinToString(", ")
 
 /** A part's name and its paragraphs, or nothing when the writer left the part out. */
-private fun MutableList<LayoutRow>.addWords(name: StringResource, paragraphs: List<String>) {
+private fun MutableList<ChapterPart>.addWords(name: StringResource, paragraphs: List<String>) {
     if (paragraphs.isEmpty()) return
     add(LayoutRow.PartName(name))
     paragraphs.forEach { add(LayoutRow.Words(it)) }

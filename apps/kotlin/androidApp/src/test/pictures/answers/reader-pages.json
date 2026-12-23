@@ -916,7 +916,13 @@
     "app_only": false,
     "editions": [],
     "is_owner": false,
-    "pictures": {},
+    "pictures": {
+      "00000000-0000-4000-9700-000000000001": {
+        "state": "visible",
+        "bucket": "chapter-pictures",
+        "path": "dish.jpg"
+      }
+    },
     "edited_at": null,
     "is_teaser": false,
     "next_code": "rdr2",
@@ -928,6 +934,7 @@
     "next_chapter": null,
     "published_at": "2026-11-13T06:55:43.260085+00:00",
     "layout_fields": {
+      "picture": { "id": "00000000-0000-4000-9700-000000000001", "alt": "Four pine legs on a workbench" },
       "difficulty": "some_practice",
       "total_minutes": 120,
       "makes": "4 legs",
@@ -1003,7 +1010,13 @@
     "app_only": false,
     "editions": [],
     "is_owner": false,
-    "pictures": {},
+    "pictures": {
+      "00000000-0000-4000-9700-000000000002": {
+        "state": "visible",
+        "bucket": "chapter-pictures",
+        "path": "step.jpg"
+      }
+    },
     "edited_at": null,
     "is_teaser": false,
     "next_code": "rdr2",
@@ -1046,6 +1059,7 @@
         },
         {
           "text": "Clamp, then saw on the waste side.",
+          "picture": { "id": "00000000-0000-4000-9700-000000000002", "alt": "A saw on the waste side of the line" },
           "check": "the cut is square on every side."
         },
         {
@@ -1276,7 +1290,13 @@
     "app_only": false,
     "editions": [],
     "is_owner": false,
-    "pictures": {},
+    "pictures": {
+      "00000000-0000-4000-9700-000000000001": {
+        "state": "visible",
+        "bucket": "chapter-pictures",
+        "path": "dish.jpg"
+      }
+    },
     "edited_at": null,
     "is_teaser": false,
     "next_code": "rdr2",
@@ -1288,6 +1308,7 @@
     "next_chapter": null,
     "published_at": "2026-11-13T06:55:43.260085+00:00",
     "layout_fields": {
+      "picture": { "id": "00000000-0000-4000-9700-000000000001", "alt": "Seven golden dumplings on a white plate" },
       "serves": {
         "amount": 4
       },
@@ -1415,7 +1436,13 @@
     "app_only": false,
     "editions": [],
     "is_owner": false,
-    "pictures": {},
+    "pictures": {
+      "00000000-0000-4000-9700-000000000002": {
+        "state": "visible",
+        "bucket": "chapter-pictures",
+        "path": "step.jpg"
+      }
+    },
     "edited_at": null,
     "is_teaser": false,
     "next_code": "rdr2",
@@ -1487,6 +1514,7 @@
         },
         {
           "text": "Add the flour, egg and salt. Knead until the dough stops sticking.",
+          "picture": { "id": "00000000-0000-4000-9700-000000000002", "alt": "Dough in a bowl" },
           "timer_minutes": 5
         },
         {
@@ -1693,7 +1721,13 @@
     "app_only": false,
     "editions": [],
     "is_owner": false,
-    "pictures": {},
+    "pictures": {
+      "00000000-0000-4000-9700-000000000002": {
+        "state": "visible",
+        "bucket": "chapter-pictures",
+        "path": "step.jpg"
+      }
+    },
     "edited_at": null,
     "is_teaser": false,
     "next_code": "rdr2",
@@ -1765,6 +1799,7 @@
         },
         {
           "text": "Add the flour, egg and salt. Knead until the dough stops sticking.",
+          "picture": { "id": "00000000-0000-4000-9700-000000000002", "alt": "Dough in a bowl" },
           "timer_minutes": 5
         },
         {

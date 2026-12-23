@@ -363,6 +363,10 @@ object GhemotocSize {
     val pictureBox: Dp
         @Composable get() = 160.dp
 
+    /** The most height of a photo under a step, so the next step stays near. */
+    val tallestStepPhoto: Dp
+        @Composable get() = 320.dp
+
     /** The least width of a list's dot or number. */
     val listMark: Dp
         @Composable get() = 24.dp

@@ -26,6 +26,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import java.io.File
 import java.time.Duration
+import kotlin.time.Duration as KotlinDuration
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import org.robolectric.Robolectric
@@ -35,6 +36,7 @@ import org.robolectric.shadows.ShadowChoreographer
 import tech.ghemotoc.android.frame.PhoneFrame
 import tech.ghemotoc.android.frame.pushedScreenRoute
 import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.data.FileAddresses
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.SessionRepository
 import tech.ghemotoc.data.SignInState
@@ -42,6 +44,12 @@ import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 import tech.ghemotoc.ui.theme.GhemotocTheme
+
+/** Long enough for a photo to arrive from the disk, in milliseconds. */
+private const val PHOTO_LOADS = 300L
+
+/** How often a page with a photo is drawn before its picture is taken. */
+private const val PHOTO_DRAWINGS = 3
 
 /** Where the pictures go; git doesn't keep them. */
 private const val PICTURES_FOLDER = "build/screen-pictures"
@@ -77,6 +85,7 @@ enum class Device(val qualifiers: String) {
  * @property searchFor typed into the screen's field and sent, for Search's results.
  * @property isAtFoot the page scrolled to its end before the taps.
  * @property isPartsPage the shared parts instead of the app.
+ * @property hasPhoto waits for a photo, which is read once the page is drawn.
  */
 data class Shot(
     val name: String,
@@ -89,6 +98,7 @@ data class Shot(
     val isAtFoot: Boolean = false,
     val taps: List<String> = emptyList(),
     val isPartsPage: Boolean = false,
+    val hasPhoto: Boolean = false,
 )
 
 /** Opens the app on [shot]'s screen as this person and saves the picture. */
@@ -102,7 +112,7 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     ShadowChoreographer.setFrameDelay(FRAME)
 
     // Step 2: the app, as MainActivity starts it, over the recorded answers.
-    val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, tables = database)
+    val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, files = SamplePhotos, tables = database)
     val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
     val activity = controller.get()
     // Each picture is of a phone that remembers nothing, whatever the pictures before it did.
@@ -140,6 +150,17 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
         letItSettle()
         // What the tap brought is measured, and asks for its answers, only once it is drawn.
         view.draw(Canvas(picture))
+        letItSettle()
+    }
+
+    // A photo is read from the disk in real time, which the app's own clock doesn't move. Its file is
+    // asked for by one drawing, and what stands under it comes with the next.
+    if (shot.hasPhoto) {
+        repeat(PHOTO_DRAWINGS) {
+            Thread.sleep(PHOTO_LOADS)
+            letItSettle()
+            view.draw(Canvas(picture))
+        }
         letItSettle()
     }
 
@@ -221,4 +242,10 @@ private class FixedSession(isSignedIn: Boolean) : SessionRepository {
     override val signInState: Flow<SignInState> = flowOf(if (isSignedIn) SignInState.SignedIn else SignInState.SignedOut)
 
     override suspend fun signOut(): DataResult<Unit> = DataResult.Success(Unit)
+}
+
+/** The photos the sample chapters name, from src/test/pictures/photos; both are drawn, not taken. */
+private object SamplePhotos : FileAddresses {
+    override suspend fun signed(bucket: String, path: String, life: KotlinDuration): DataResult<String> =
+        DataResult.Success(File("src/test/pictures/photos/$path").toURI().toString())
 }

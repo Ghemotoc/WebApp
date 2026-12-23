@@ -40,11 +40,13 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.core.api.PictureStateAnswer
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.CenteredBar
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
+import tech.ghemotoc.ui.pictures.PlainPicture
 import tech.ghemotoc.ui.platform.KeepScreenOn
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.recipes__cook__exit
@@ -64,20 +66,31 @@ import tech.ghemotoc.ui.theme.WithTextLimit
  * The view, over the whole screen. The phone's own Back closes it too.
  *
  * @param steps the recipe's steps, at least one.
+ * @param pictures the chapter's pictures by their id, for the steps' photos.
  */
 @Composable
-internal fun CookView(cook: CookState, steps: List<LayoutRow.RecipeStep>, look: TextLook) {
+internal fun CookView(
+    cook: CookState,
+    steps: List<LayoutRow.RecipeStep>,
+    look: TextLook,
+    pictures: Map<String, PictureStateAnswer>,
+) {
     val full = DialogProperties(usePlatformDefaultWidth = false)
     Dialog(onDismissRequest = cook::closeCookView, properties = full) {
         KeepScreenOn()
         // A window is outside the page's theme on some phones, so the limit on large text is set again.
-        WithTextLimit { CookPage(cook, steps, look) }
+        WithTextLimit { CookPage(cook, steps, look, pictures) }
     }
 }
 
 /** The bar, the step and the two ways on. */
 @Composable
-internal fun CookPage(cook: CookState, steps: List<LayoutRow.RecipeStep>, look: TextLook) {
+internal fun CookPage(
+    cook: CookState,
+    steps: List<LayoutRow.RecipeStep>,
+    look: TextLook,
+    pictures: Map<String, PictureStateAnswer>,
+) {
     // The writer may have taken a step away since the last time.
     val pager = rememberPagerState(cook.step.coerceIn(steps.indices)) { steps.size }
     LaunchedEffect(cook, pager) { snapshotFlow { pager.settledPage }.collect(cook::goToStep) }
@@ -86,7 +99,9 @@ internal fun CookPage(cook: CookState, steps: List<LayoutRow.RecipeStep>, look: 
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         CookBar(pager.currentPage + 1, steps.size, cook::closeCookView)
-        HorizontalPager(pager, Modifier.weight(1f)) { page -> StepPage(steps[page], cook, look) }
+        HorizontalPager(pager, Modifier.weight(1f)) { page ->
+            StepPage(steps[page], cook, look, pictures[steps[page].photo?.pictureId])
+        }
         OtherTimers(cook, steps, shownStep = steps[pager.currentPage].place)
         CookFoot(pager)
     }
@@ -110,9 +125,12 @@ private fun CookBar(number: Int, count: Int, onClose: () -> Unit) {
     }
 }
 
-/** One step in the middle of the room, with its timer; a long one scrolls. */
+/**
+ * One step in the middle of the room, with its photo and its timer; a long one scrolls. Report stays
+ * under the photo in the chapter behind the view, as on the website.
+ */
 @Composable
-private fun StepPage(step: LayoutRow.RecipeStep, cook: CookState, look: TextLook) {
+private fun StepPage(step: LayoutRow.RecipeStep, cook: CookState, look: TextLook, picture: PictureStateAnswer?) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val room = maxHeight
         Column(
@@ -128,6 +146,7 @@ private fun StepPage(step: LayoutRow.RecipeStep, cook: CookState, look: TextLook
                 color = GhemotocTokens.colors.heading,
                 textAlign = TextAlign.Center,
             )
+            step.photo?.let { PlainPicture(picture, it.description, GhemotocSize.tallestStepPhoto) }
             if (step.minutes != null) StepTimerButton(cook, step.place, step.minutes, TimerPlace.COOKING)
         }
     }

@@ -44,6 +44,7 @@ import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.TickRow
+import tech.ghemotoc.ui.pictures.ChapterPicture
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appReader__cookView
 import tech.ghemotoc.ui.resources.recipes__howTo__check
@@ -71,8 +72,8 @@ internal fun LayoutRowView(row: LayoutRow, chapter: ChapterAnswer, cook: CookSta
         LayoutRow.Servings -> ServingsRow(cook)
         is LayoutRow.GroupName -> GroupNameRow(row.words, look)
         is LayoutRow.Tick -> ReadyRow(row, cook, look)
-        is LayoutRow.RecipeStep -> RecipeStepRow(row, cook, look)
-        is LayoutRow.GuideStep -> GuideStepRow(row, cook, look)
+        is LayoutRow.RecipeStep -> RecipeStepRow(row, chapter, cook, look)
+        is LayoutRow.GuideStep -> GuideStepRow(row, chapter, cook, look)
         is LayoutRow.SafetyNotes -> SafetyCard(row.words, look)
         is LayoutRow.Words -> Text(row.words, Modifier.fillMaxWidth().padding(vertical = GhemotocSpace.tiny), style = look.plain)
         is LayoutRow.Contains -> ContainsRow(row, look)
@@ -188,9 +189,9 @@ private fun wordsWithAmount(amount: String?, words: String) = buildAnnotatedStri
     append(words)
 }
 
-/** The step's number, its words and its timer. */
+/** The step's number, its words, its timer and its photo. */
 @Composable
-private fun RecipeStepRow(row: LayoutRow.RecipeStep, cook: CookState, look: TextLook) {
+private fun RecipeStepRow(row: LayoutRow.RecipeStep, chapter: ChapterAnswer, cook: CookState, look: TextLook) {
     Row(
         Modifier.fillMaxWidth().padding(vertical = GhemotocSpace.medium),
         horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
@@ -199,16 +200,33 @@ private fun RecipeStepRow(row: LayoutRow.RecipeStep, cook: CookState, look: Text
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
             Text(row.words, style = look.plain)
             if (row.minutes != null) StepTimerButton(cook, row.place, row.minutes, TimerPlace.PAGE)
+            StepPhoto(row.photo, chapter, look)
         }
     }
 }
 
-/** A guide's step to tick, with the writer's own check under it. */
+/** A guide's step to tick, with the writer's own check and its photo under it. */
 @Composable
-private fun GuideStepRow(row: LayoutRow.GuideStep, cook: CookState, look: TextLook) {
+private fun GuideStepRow(row: LayoutRow.GuideStep, chapter: ChapterAnswer, cook: CookState, look: TextLook) {
     val check = row.check?.let { stringResource(Res.string.recipes__howTo__check, it) }
     val list = TickList.GUIDE_STEPS
-    TickRow(AnnotatedString(row.words), cook.isTicked(list, row.place), { cook.tick(list, row.place, it) }, look.plain, check)
+    Column {
+        TickRow(AnnotatedString(row.words), cook.isTicked(list, row.place), { cook.tick(list, row.place, it) }, look.plain, check)
+        StepPhoto(row.photo, chapter, look, Modifier.padding(vertical = GhemotocSpace.small))
+    }
+}
+
+/** A step's photo with Report under it, or nothing; the same boxes stand in its place as in any chapter. */
+@Composable
+private fun StepPhoto(photo: ChapterPart.Picture?, chapter: ChapterAnswer, look: TextLook, modifier: Modifier = Modifier) {
+    if (photo == null) return
+    ChapterPicture(
+        chapter.pictures[photo.pictureId],
+        photo.description,
+        onReport = look.onReportPicture?.let { report -> { report(photo) } },
+        modifier,
+        tallest = GhemotocSize.tallestStepPhoto,
+    )
 }
 
 /** What can go wrong, on the yellow box. */

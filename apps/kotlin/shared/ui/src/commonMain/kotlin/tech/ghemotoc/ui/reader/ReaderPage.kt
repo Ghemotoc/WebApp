@@ -99,7 +99,7 @@ internal fun ReaderPage(
 @Composable
 private fun Cooking(cook: CookState, text: ReaderText, look: TextLook, list: LazyListState) {
     RunTimers(cook)
-    if (cook.isCooking && text.steps.isNotEmpty()) CookView(cook, text.steps, look)
+    if (cook.isCooking && text.steps.isNotEmpty()) CookView(cook, text.steps, look, text.pictures)
     val step = cook.stepToShow ?: return
     LaunchedEffect(cook, step) {
         val index = text.indexOfStep(step)

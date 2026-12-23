@@ -122,9 +122,9 @@ class ScreenPicturesTest {
     /** A recipe, a guide and Cook view, whose timer starts with a tap. */
     private fun cookingShots(): List<Shot> {
         fun chapterOf(story: String) = AppRoute.Chapter(story, "rdr1")
-        val recipe = Shot("recipe", route = chapterOf("recipe"))
-        val steps = Shot("recipe-steps", route = chapterOf("recipe-steps"), taps = listOf(GO_THERE))
-        val guide = Shot("guide", route = chapterOf("guide"))
+        val recipe = Shot("recipe", route = chapterOf("recipe"), hasPhoto = true)
+        val steps = Shot("recipe-steps", route = chapterOf("recipe-steps"), taps = listOf(GO_THERE), hasPhoto = true)
+        val guide = Shot("guide", route = chapterOf("guide"), hasPhoto = true)
         val cook = Shot("cook-view", route = chapterOf("recipe-cook"), taps = listOf(GO_THERE, "Cook view", "Next step"))
         return listOf(
             recipe,
@@ -135,7 +135,7 @@ class ScreenPicturesTest {
             Shot("recipe-end", route = chapterOf("recipe-end"), taps = listOf(GO_THERE)),
             guide,
             guide.copy(name = "guide-large", textSize = LARGEST_TEXT),
-            Shot("guide-steps", route = chapterOf("guide-steps"), taps = listOf(GO_THERE)),
+            Shot("guide-steps", route = chapterOf("guide-steps"), taps = listOf(GO_THERE), hasPhoto = true),
             cook,
             cook.copy(name = "cook-view-timer", taps = cook.taps + "Start 5\u00a0min"),
             cook.copy(name = "cook-view-other-timer", taps = cook.taps + listOf("Start 5\u00a0min", "Next step")),
@@ -312,13 +312,13 @@ class ScreenPicturesTest {
 
     /** The writing guides, with the website's own first ones as they went live. */
     private fun guideShots(): List<Shot> {
-        val guides = Shot("guides", route = AppRoute.Guides)
-        val guide = Shot("guide", route = AppRoute.Guide("how-to-start-a-story"))
-        val end = guide.copy(name = "guide-end", isAtFoot = true)
+        val guides = Shot("writing-guides", route = AppRoute.Guides)
+        val guide = Shot("writing-guide", route = AppRoute.Guide("how-to-start-a-story"))
+        val end = guide.copy(name = "writing-guide-end", isAtFoot = true)
         return listOf(guides, guide, end).flatMap(::inEveryLook) + listOf(
-            guides.copy(name = "guides-hub", taps = listOf("Writers’ hub"), isAtFoot = true),
-            guide.copy(name = "guide-text", taps = listOf("Text size, page and font")),
-            Shot("guide-missing", route = AppRoute.Guide("nowhere")),
+            guides.copy(name = "writing-guides-hub", taps = listOf("Writers’ hub"), isAtFoot = true),
+            guide.copy(name = "writing-guide-text", taps = listOf("Text size, page and font")),
+            Shot("writing-guide-missing", route = AppRoute.Guide("nowhere")),
         )
     }
 

@@ -1,6 +1,7 @@
 /*
  * One picture inside a chapter (APPS-PIC-1; the website's
  * src/features/pictures/components/ChapterPicture.tsx, story S1-E3-09).
+ * Cook view shows a step's photo with PlainPicture, without the boxes and Report.
  * Who calls it: the reader, where the chapter's text holds `![alt](picture:<ID>)`, with that ID's
  * entry in ChapterAnswer.pictures. pictureIdFromAddress() in :shared:core reads the ID.
  * What it calls next: PictureRepository for the file's address and LoadedPicture for the file.
@@ -61,6 +62,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  * @param alt the writer's alt text.
  * @param onReport opens the report sheet for it (CLAUDE.md rule 6). Null only in a writer's own
  *   preview, where there is nothing to report. It is offered only under a picture that shows.
+ * @param tallest the most height it may take, for a photo under a step.
  */
 @Composable
 fun ChapterPicture(
@@ -68,6 +70,7 @@ fun ChapterPicture(
     alt: String,
     onReport: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    tallest: Dp = Dp.Infinity,
 ) {
     val pictures = LocalGhemotocBackend.current.pictures
     // Try again counts up: a new count asks for the address and downloads the file afresh.
@@ -77,7 +80,7 @@ fun ChapterPicture(
             when (val answer = rememberPictureAnswer(picture to tries) { pictures.view(picture) }) {
                 PictureAnswer.Asking -> LoadingBox()
                 PictureAnswer.Failed -> NotLoadedBox(alt, onTryAgain = { tries += 1 })
-                is PictureAnswer.Known -> KnownPicture(answer.view, alt, onReport, onTryAgain = { tries += 1 })
+                is PictureAnswer.Known -> KnownPicture(answer.view, alt, onReport, tallest) { tries += 1 }
             }
         }
     }
@@ -85,9 +88,9 @@ fun ChapterPicture(
 
 /** What the database said about the picture. */
 @Composable
-private fun KnownPicture(view: PictureView?, alt: String, onReport: (() -> Unit)?, onTryAgain: () -> Unit) {
+private fun KnownPicture(view: PictureView?, alt: String, onReport: (() -> Unit)?, tallest: Dp, onTryAgain: () -> Unit) {
     when (view) {
-        is PictureView.Shown -> ShownPicture(view, alt, onReport, onTryAgain)
+        is PictureView.Shown -> ShownPicture(view, alt, onReport, tallest, onTryAgain)
         PictureView.Removed -> WordsBox(stringResource(Res.string.common__pictures__chapter__removed))
         PictureView.BeingChecked, null -> WordsBox(
             title = stringResource(Res.string.common__pictures__chapter__beingChecked),
@@ -102,6 +105,7 @@ private fun ShownPicture(
     view: PictureView.Shown,
     alt: String,
     onReport: (() -> Unit)?,
+    tallest: Dp,
     onTryAgain: () -> Unit,
 ) {
     var size by remember { mutableStateOf<Size?>(null) }
@@ -122,7 +126,7 @@ private fun ShownPicture(
             onLoaded = { size = it },
             // A repeat that fails keeps the picture that is already there.
             onFailed = { if (size == null) hasFailed = true },
-            modifier = Modifier.widthIn(max = widestFor(size)).fillMaxWidth().then(place).clip(shape),
+            modifier = Modifier.widthIn(max = widestFor(size, tallest)).fillMaxWidth().then(place).clip(shape),
         )
         if (onReport != null && size != null) {
             LinkButton(stringResource(Res.string.common__actions__report), onReport, Modifier.align(Alignment.End))
@@ -130,9 +134,39 @@ private fun ShownPicture(
     }
 }
 
-/** A picture fills the line but never grows past its own size, one dp a pixel, as on the website. */
-fun widestFor(size: Size?): Dp =
-    if (size == null || !size.isSpecified || size.width <= 0f) Dp.Infinity else size.width.dp
+/**
+ * A picture alone, for a page that is a tool: nothing stands in its place while it loads or when it
+ * can't be shown.
+ *
+ * @param tallest the most height it may take, so the buttons stay in sight.
+ */
+@Composable
+internal fun PlainPicture(picture: PictureStateAnswer?, alt: String, tallest: Dp) {
+    val pictures = LocalGhemotocBackend.current.pictures
+    val answer = rememberPictureAnswer(picture ?: return) { pictures.view(picture) }
+    val view = (answer as? PictureAnswer.Known)?.view as? PictureView.Shown ?: return
+    var size by remember(picture) { mutableStateOf<Size?>(null) }
+    var hasFailed by remember(picture) { mutableStateOf(false) }
+    if (hasFailed) return
+    LoadedPicture(
+        picture = view,
+        description = alt,
+        contentScale = ContentScale.FillWidth,
+        onLoaded = { size = it },
+        onFailed = { if (size == null) hasFailed = true },
+        modifier = Modifier.widthIn(max = widestFor(size, tallest)).fillMaxWidth().clip(RoundedCornerShape(GhemotocRadii.card)),
+    )
+}
+
+/**
+ * A picture fills the line but never grows past its own size, one dp a pixel, as on the website.
+ *
+ * @param tallest the most height it may take; a tall photo gets narrower to stay under it.
+ */
+fun widestFor(size: Size?, tallest: Dp = Dp.Infinity): Dp {
+    if (size == null || !size.isSpecified || size.width <= 0f || size.height <= 0f) return Dp.Infinity
+    return minOf(size.width.dp, tallest * (size.width / size.height))
+}
 
 /** The place of a picture that is on its way. */
 @Composable

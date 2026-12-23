@@ -61,6 +61,9 @@ class PictureRulesTest {
     fun `a small picture never grows past its own size`() {
         assertEquals(240.dp, widestFor(Size(240f, 100f)))
         assertEquals(Dp.Infinity, widestFor(null))
+        // A tall photo under a step gets narrower, so it stays under the height it may take.
+        assertEquals(150.dp, widestFor(Size(600f, 1200f), tallest = 300.dp))
+        assertEquals(240.dp, widestFor(Size(240f, 100f), tallest = 300.dp))
         assertEquals(Dp.Infinity, widestFor(Size.Unspecified))
     }
 }

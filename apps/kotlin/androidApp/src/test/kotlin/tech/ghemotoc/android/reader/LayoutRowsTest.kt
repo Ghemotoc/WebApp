@@ -11,6 +11,7 @@ import kotlin.test.assertTrue
 import tech.ghemotoc.core.api.HowToFields
 import tech.ghemotoc.core.api.RecipeFields
 import tech.ghemotoc.core.rules.RecipeAmount
+import tech.ghemotoc.ui.reader.ChapterPart
 import tech.ghemotoc.ui.reader.LayoutRow
 import tech.ghemotoc.ui.reader.TickList
 import tech.ghemotoc.ui.reader.guideRows
@@ -70,5 +71,23 @@ class LayoutRowsTest {
     @Test
     fun `a tool starts with a capital`() {
         assertEquals("Hand saw", guideRows(legs).filterIsInstance<LayoutRow.Tick>().single().words)
+    }
+
+    @Test
+    fun `the photo of the dish stands under its name and a step keeps its own`() {
+        val dish = RecipeFields.Picture(id = "p1", alt = "Dumplings")
+        val dough = RecipeFields.StepsItem.Picture(id = "p2", alt = "Dough")
+        val rows = recipeRows(dumplings.copy(picture = dish, steps = listOf(RecipeFields.StepsItem("Knead.", picture = dough))))
+        assertEquals(ChapterPart.Picture("p1", "Dumplings"), rows[1])
+        assertEquals(ChapterPart.Picture("p2", "Dough"), rows.filterIsInstance<LayoutRow.RecipeStep>().single().photo)
+    }
+
+    @Test
+    fun `a guide has its photos in the same places`() {
+        val made = HowToFields.Picture(id = "p1", alt = "Four legs")
+        val saw = HowToFields.StepsItem.Picture(id = "p2", alt = "A saw")
+        val rows = guideRows(legs.copy(picture = made, steps = listOf(HowToFields.StepsItem("Saw.", picture = saw))))
+        assertEquals(ChapterPart.Picture("p1", "Four legs"), rows[1])
+        assertEquals(ChapterPart.Picture("p2", "A saw"), rows.filterIsInstance<LayoutRow.GuideStep>().single().photo)
     }
 }
