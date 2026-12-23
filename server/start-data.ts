@@ -10,9 +10,13 @@
  * 1. startDataFor() begins every read the page's first screen makes (startReadsFor()).
  * 2. The page's own head handler (server/website-head.ts and the like) runs beside them, with
  *    `settings` whose fetch shares those reads: a question asked twice is sent once.
- * 3. intoPage() writes the answers that are in into a <script type="application/json"> element,
- *    which src/lib/startData.ts reads. It never waits long: an answer that is late is left out and
- *    the browser asks for it itself, as before.
+ * 3. intoPage() sends the page at once, all but its last lines, so the browser shows the start-up
+ *    placeholder and downloads the app meanwhile. The answers follow in a <script
+ *    type="application/json"> element at the end of <body>, which src/lib/startData.ts reads. The
+ *    app's own script starts only when the whole page is in, so it always finds them. The last
+ *    lines never wait long: a late answer is left out and the browser asks for it itself, as before.
+ *    (S1-E4-12, 23 Dec 2026: the whole page used to wait, up to 0.6 seconds, and on the live site
+ *    Read's two shelves were always later than that, so Read got slower instead of quicker.)
  * Who gets them: only a browser opening a page, never a robot, and nobody for a minute after the
  * database was slow (start-data-gate.ts). Everyone else gets the same page without the answers.
  * Security: every read is made as a visitor, with the public key and the visitor's own signed
@@ -40,8 +44,11 @@ import { countryOfConnection, signupContextOf } from './signup-context.ts';
 import { makeSignupIpToken } from './signup-ip.ts';
 import { noteReadsAhead, shouldReadAhead } from './start-data-gate.ts';
 
-/** The longest the page waits for these reads, counted from its request. */
-const LONGEST_WAIT_MILLISECONDS = 600;
+/**
+ * The longest the page's last lines wait for these reads, counted from its request. A shelf takes
+ * 0.6 to 0.9 seconds on the live site, and a first visit downloads the app for about as long.
+ */
+const LONGEST_WAIT_MILLISECONDS = 1000;
 
 /** One read of the first screen: a database function with its arguments, or a table's address. */
 interface StartRead {
@@ -103,7 +110,7 @@ function websiteContent(kind: string, page: StartPage): StartRead {
   };
 }
 
-/** The reads every page's frame makes: its texts, logo, switches, languages and notice strip. */
+/** The reads every page's frame makes: its texts, logo, switches, languages and the two strips. */
 function frameReads(page: StartPage): StartRead[] {
   return [
     {
@@ -119,6 +126,8 @@ function frameReads(page: StartPage): StartRead[] {
     { target: 'feature_flags?select=key,is_enabled' },
     { target: 'feature_flags?select=is_enabled&key=eq.maintenance_mode' },
     websiteContent('notice', page),
+    // The offer strip above the page (PLANS-1): without it here, it came late and pushed the page down.
+    { target: 'rpc/offer_banner_now', body: { wanted_language: page.language } },
   ];
 }
 
@@ -173,6 +182,8 @@ function discoverReads(page: StartPage): StartRead[] {
     { target: 'settings?select=key,value&is_public=eq.true' },
     { target: 'rpc/featured_stories_now', body: {} },
     { target: 'rpc/writers_to_follow_now', body: {} },
+    // The Popular row waits for these countries before it can ask for its stories.
+    { target: 'rpc/popular_in_countries_with_members', body: {} },
     shelf({ list_kind: 'classics', languages_first: page.language }),
     shelf({ list_kind: 'updated' }),
   ];
@@ -356,19 +367,55 @@ async function keepAnswer(
 }
 
 /**
- * Writes the answers into the page, just before </head>, so they are there when the app starts.
+ * Writes the answers as the element the app reads.
  *
- * @param page - the built page
  * @param data - the answers
- * @returns the page with the element, marked private; any other kind of answer unchanged
+ * @returns the element's HTML
  */
-async function pageWithData(page: Response, data: StartData): Promise<Response> {
-  const isHtml = (page.headers.get('Content-Type') ?? '').includes('text/html');
-  if (!page.ok || !isHtml) return page;
+function dataElement(data: StartData): string {
   // "<" is written as \u003c, so no text inside can end the element or start a tag.
   const json = JSON.stringify(data).replaceAll('<', '\\u003c');
-  const element = `<script type="application/json" id="${START_DATA_ELEMENT_ID}">${json}</script>`;
-  const html = (await page.text()).replace('</head>', () => `${element}\n  </head>`);
+  return `<script type="application/json" id="${START_DATA_ELEMENT_ID}">${json}</script>\n  `;
+}
+
+/**
+ * Sends a page in two parts: everything up to </body> now, the answers and the last lines once the
+ * reads have ended.
+ *
+ * @param html - the built page
+ * @param reads - the page's reads under way
+ * @returns the page's body as a stream
+ */
+function bodyInTwoParts(html: string, reads: ReadsUnderWay): ReadableStream<Uint8Array> {
+  const { readable, writable } = new TransformStream<Uint8Array, Uint8Array>();
+  const writer = writable.getWriter();
+  const bytes = new TextEncoder();
+  // A page without </body> (none of ours) gets the answers at its very end.
+  const bodyEnd = html.lastIndexOf('</body>');
+  const cut = bodyEnd === -1 ? html.length : bodyEnd;
+  const send = async () => {
+    // Step 1: the page itself, at once.
+    await writer.write(bytes.encode(html.slice(0, cut)));
+    // Step 2: whatever has arrived when the reads end or the waiting time is up.
+    await reads.finished;
+    await writer.write(bytes.encode(dataElement(reads.data) + html.slice(cut)));
+    await writer.close();
+  };
+  // A visitor who left closes the stream, and then nobody waits for the rest: nothing to do.
+  send().catch(() => undefined);
+  return readable;
+}
+
+/**
+ * Sends the built page with the answers in it.
+ *
+ * @param page - the built page
+ * @param reads - the page's reads under way
+ * @returns the page, marked private; any other kind of answer unchanged
+ */
+async function pageWithData(page: Response, reads: ReadsUnderWay): Promise<Response> {
+  const isHtml = (page.headers.get('Content-Type') ?? '').includes('text/html');
+  if (!page.ok || !isHtml) return page;
   const headers = new Headers(page.headers);
   headers.delete('Content-Length');
   headers.delete('ETag');
@@ -376,7 +423,7 @@ async function pageWithData(page: Response, data: StartData): Promise<Response> 
   if (headers.get('Cache-Control') !== 'no-store') {
     headers.set('Cache-Control', 'private, max-age=0, must-revalidate');
   }
-  return new Response(html, { status: page.status, headers });
+  return new Response(bodyInTwoParts(await page.text(), reads), { status: page.status, headers });
 }
 
 /** One page's reads while they run. */
@@ -409,7 +456,7 @@ function beginReads(
   const country = countryOfConnection(request, host.cloudflareCountry);
   const reads = startReadsFor({ path, language, country });
   const data: StartData = { language, country: null, everyone: {}, visitors: {} };
-  const underWay = { data, asked: reads.length, answered: 0 };
+  const underWay = { data, answered: 0 };
   // The signed country first (worked out here, no trip), then every read at once.
   const allReads = (async () => {
     if (reads.length === 0) return;
@@ -423,7 +470,11 @@ function beginReads(
   const longestWait = new Promise((resolve) => {
     setTimeout(resolve, LONGEST_WAIT_MILLISECONDS);
   });
-  return Object.assign(underWay, { finished: Promise.race([allReads, longestWait]) });
+  // How the reads went is noted when the wait is over, whether or not the page used them.
+  const finished = Promise.race([allReads, longestWait]).then(() => {
+    noteReadsAhead(reads.length, underWay.answered);
+  });
+  return Object.assign(underWay, { asked: reads.length, finished });
 }
 
 /**
@@ -446,11 +497,10 @@ export function startDataFor(request: Request, host: StartDataHost): StartDataRu
   const reads = beginReads(request, host, settings);
   return {
     settings,
-    // Step 3: once the page is built, whatever has arrived by then goes in.
+    // Step 3: once the page is built it leaves, and the answers follow in its last lines.
     intoPage: async (answer) => {
-      const [page] = await Promise.all([answer, reads.finished]);
-      noteReadsAhead(reads.asked, reads.answered);
-      return reads.asked === 0 ? page : pageWithData(page, reads.data);
+      const page = await answer;
+      return reads.asked === 0 ? page : pageWithData(page, reads);
     },
   };
 }

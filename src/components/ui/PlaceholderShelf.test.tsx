@@ -28,6 +28,16 @@ describe('the waiting row', () => {
     expect(container.querySelectorAll('[aria-hidden="true"] li')).toHaveLength(6);
   });
 
+  it('keeps its place from the first moment when asked, hidden until 300 ms', () => {
+    const { container } = renderWithProviders(
+      <PlaceholderShelf title="Popular" holdsSpace />,
+      'en',
+    );
+    expect(container.querySelector('section')).toHaveClass('invisible');
+    act(() => vi.advanceTimersByTime(300));
+    expect(container.querySelector('section')).not.toHaveClass('invisible');
+  });
+
   it('speaks Romanian too, with ș and ț', () => {
     renderWithProviders(<PlaceholderShelf title="În trend" />, 'ro');
     act(() => vi.advanceTimersByTime(300));

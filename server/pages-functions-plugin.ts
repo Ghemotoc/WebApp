@@ -177,8 +177,12 @@ async function toWebRequest(nodeRequest: IncomingMessage): Promise<Request> {
 async function sendWebResponse(response: Response, nodeResponse: ServerResponse): Promise<void> {
   nodeResponse.statusCode = response.status;
   response.headers.forEach((value, name) => nodeResponse.setHeader(name, value));
-  // The bytes as they are: a picture (the Canva export, S1-E3-12) must not pass through text.
-  nodeResponse.end(Buffer.from(await response.arrayBuffer()));
+  // The bytes as they are, because a picture (the Canva export, S1-E3-12) must not pass through
+  // text, and as they come, because a page's last lines follow later (start-data.ts, SPEED-2).
+  if (response.body !== null) {
+    for await (const part of response.body) nodeResponse.write(part);
+  }
+  nodeResponse.end();
 }
 
 /** How each server reads the app's index.html: the dev server builds it, preview reads dist/. */

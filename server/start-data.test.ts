@@ -98,12 +98,28 @@ describe('the answers the server sends along', () => {
     const request = pageRequest('/c/about');
 
     const waiting = startDataFor(request, { ...host, signingSecret: '' }).intoPage(builtPage());
-    await vi.advanceTimersByTimeAsync(600);
+    await vi.advanceTimersByTimeAsync(1000);
 
     const names = Object.keys((await answersIn(await waiting))?.visitors ?? {});
     expect(names.some((name) => name.startsWith('rpc/landing_classics_count'))).toBe(true);
     expect(names.some((name) => name.startsWith('rpc/landing_page '))).toBe(false);
     expect(names.some((name) => name.startsWith('rpc/about_cover_wall'))).toBe(false);
+  });
+
+  it('come in the last lines, after the page itself has left (S1-E4-12, Read got slower)', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('fetch', () => new Promise(() => undefined));
+    const unsigned = { ...host, signingSecret: '' };
+
+    // No time passes on the fake clock: the page is there although no read has ended.
+    const page = await startDataFor(pageRequest('/discover'), unsigned).intoPage(builtPage());
+    const reader = (page.body as ReadableStream<Uint8Array>).getReader();
+    const nextPart = async () => new TextDecoder().decode((await reader.read()).value);
+    expect(await nextPart()).toBe('<html><head></head><body>');
+
+    const rest = nextPart();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(await rest).toMatch(/^<script .*id="start-data">.*<\/script>\s*<\/body><\/html>$/);
   });
 
   it('send a question the page and the app both ask only once', async () => {
@@ -202,10 +218,10 @@ describe('the pages that go out without the answers', () => {
       await new Promise((resolve) => setImmediate(resolve));
     };
 
-    // Step 1: the first page waits its 0.6 seconds and goes out without answers.
+    // Step 1: the first page waits its second and goes out without answers.
     const first = startDataFor(pageRequest('/c/about'), host).intoPage(builtPage());
     await untilAskedMoreThan(0);
-    await vi.advanceTimersByTimeAsync(600);
+    await vi.advanceTimersByTimeAsync(1000);
     expect((await first).status).toBe(200);
     // Step 2: the next page asks nothing.
     const asked = database.mock.calls.length;
@@ -216,7 +232,7 @@ describe('the pages that go out without the answers', () => {
     await vi.advanceTimersByTimeAsync(1_000);
     const later = startDataFor(pageRequest('/c/about'), host).intoPage(builtPage());
     await untilAskedMoreThan(asked);
-    await vi.advanceTimersByTimeAsync(600);
+    await vi.advanceTimersByTimeAsync(1000);
     await later;
     expect(database.mock.calls.length).toBeGreaterThan(asked);
   });
