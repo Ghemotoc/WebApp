@@ -192,11 +192,17 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
       const page = await openLanding(browser, language);
       for (const width of [320, 390, 768, 1024, 1440, 1920]) {
         await page.setViewportSize({ width, height: 1000 });
-        const lines = await page.getByRole('heading', { level: 1 }).evaluate((heading) => {
-          const lineHeight = Number.parseFloat(getComputedStyle(heading).lineHeight);
-          return Math.round(heading.getBoundingClientRect().height / lineHeight);
-        });
-        expect(lines, `${language} at ${width} px`).toBe(3);
+        // Asked again until it holds: the title is drawn a second time when the words arrive.
+        await expect
+          .poll(
+            () =>
+              page.getByRole('heading', { level: 1 }).evaluate((heading) => {
+                const lineHeight = Number.parseFloat(getComputedStyle(heading).lineHeight);
+                return Math.round(heading.getBoundingClientRect().height / lineHeight);
+              }),
+            { message: `${language} at ${width} px` },
+          )
+          .toBe(3);
       }
       await page.context().close();
     }
@@ -230,6 +236,24 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
       '/c/teachers',
     );
     await page.context().close();
+  });
+
+  test('both passage buttons stay whole inside the card on the smallest phone', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('/');
+    const card = page.locator('.landing-passage').locator('..');
+    await expect(card.getByRole('button')).toHaveCount(2);
+    // Inside the card on both sides: a cut button lost its first word (S1-E11-85).
+    const areWhole = await card.evaluate((element) => {
+      const place = element.getBoundingClientRect();
+      return Array.from(element.querySelectorAll('button')).map((button) => {
+        const box = button.getBoundingClientRect();
+        return box.left >= place.left && box.right <= place.right;
+      });
+    });
+    expect(areWhole).toEqual([true, true]);
   });
 
   test('“Before you join” points to the support address, Help and the report form', async ({
@@ -273,20 +297,4 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
       await expectNoDoodles(page);
     });
   }
-});
-
-test('both passage buttons stay whole inside the card on the smallest phone', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto('/');
-  const card = page.locator('.landing-passage').locator('..');
-  await expect(card.getByRole('button')).toHaveCount(2);
-  // Inside the card on both sides: a cut button lost its first word (S1-E11-85).
-  const areWhole = await card.evaluate((element) => {
-    const place = element.getBoundingClientRect();
-    return Array.from(element.querySelectorAll('button')).map((button) => {
-      const box = button.getBoundingClientRect();
-      return box.left >= place.left && box.right <= place.right;
-    });
-  });
-  expect(areWhole).toEqual([true, true]);
 });

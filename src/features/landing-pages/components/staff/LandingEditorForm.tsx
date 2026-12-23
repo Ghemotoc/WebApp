@@ -183,7 +183,7 @@ export function LandingEditorForm({ initial, pageType, today, state }: LandingEd
       {pageProblem !== null && (
         <p className="m-0 type-body text-destructive">{t(`editor.problems.${pageProblem}`)}</p>
       )}
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <BlockList
           content={draft.content}
           openIndex={safeOpenIndex}
