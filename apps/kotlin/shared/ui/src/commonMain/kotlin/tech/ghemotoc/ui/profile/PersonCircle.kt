@@ -1,6 +1,6 @@
 /*
  * The circle with a person's initials (APPS-ME-1; the website's ProfileAvatar and beadColours.ts).
- * Who calls it: the Profile tab and Edit profile.
+ * Who calls it: the Profile tab, Edit profile and a writer's page.
  * What it calls next: nothing. The drawn faces of the website come later and go on top of it.
  *
  * Change beadColours.ts first, then here: the seven colours are the website's, in its order, so

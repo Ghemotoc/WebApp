@@ -1,7 +1,7 @@
 /*
  * The buttons beside the main one: quiet (outlined) and link (words only) (APPS-3f; DoD, design
  * rules, and the canvas's .btn.quiet).
- * Who calls it: Log in, Join free and the Profile tab.
+ * Who calls it: Log in, Join free, Profile, Search, the story lists and the writer's page.
  * What it calls next: Material 3's buttons, coloured by GhemotocTheme.
  */
 package tech.ghemotoc.ui.components
@@ -9,14 +9,21 @@ package tech.ghemotoc.ui.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -27,19 +34,33 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 private val TouchTarget = 48.dp
 
 /**
- * A quiet button.
+ * A quiet button; its words wrap at large text instead of being cut.
  *
- * @param text what it says; it wraps at large text.
+ * @param text what it says.
  * @param onClick what it does.
  * @param isResting true while a press is being answered, or while another email can't be sent yet.
+ * @param icon a line icon before the words; decoration.
+ * @param isSelected true or false for a button that stays pressed, such as Following; null for a
+ *   button that only acts.
+ * @param spokenText what a screen reader says when the words alone aren't enough.
  */
 @Composable
-fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, isResting: Boolean = false) {
+fun QuietButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    isResting: Boolean = false,
+    icon: ImageVector? = null,
+    isSelected: Boolean? = null,
+    spokenText: String? = null,
+) {
     val colors = GhemotocTokens.colors
     OutlinedButton(
         onClick = onClick,
         enabled = !isResting,
-        modifier = modifier.heightIn(min = TouchTarget),
+        modifier = modifier.heightIn(min = TouchTarget).semantics {
+            if (isSelected != null) selected = isSelected
+        },
         shape = RoundedCornerShape(GhemotocRadii.field),
         border = BorderStroke(1.dp, colors.controlBorder),
         colors = ButtonDefaults.outlinedButtonColors(
@@ -49,7 +70,9 @@ fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
         ),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
     ) {
-        Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+        if (icon != null) Icon(icon, contentDescription = null, Modifier.padding(end = 8.dp).size(20.dp))
+        val spoken = if (spokenText == null) Modifier else Modifier.semantics { contentDescription = spokenText }
+        Text(text, spoken, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
     }
 }
 

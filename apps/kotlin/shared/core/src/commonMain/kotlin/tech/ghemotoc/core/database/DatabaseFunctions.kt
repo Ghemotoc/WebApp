@@ -1208,6 +1208,21 @@ object ProfileActivityRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function profile_avatar_look(). */
+object ProfileAvatarLookRpc {
+    /** The name to call it by. */
+    const val NAME = "profile_avatar_look"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("profile_handle") val profileHandle: String,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function profile_bookshelves(). */
 object ProfileBookshelvesRpc {
     /** The name to call it by. */

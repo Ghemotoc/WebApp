@@ -61,7 +61,8 @@ private val offeredRatings = listOf(StoryRating.ALL_AGES, StoryRating.V13_PLUS)
 @Composable
 internal fun StoryListControls(request: StoryListRequest, onChange: (StoryListRequest) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        StoryFilters(request, onChange)
+        // One writer's stories are few: the order is enough (board C05).
+        if (request.kind != StoryListKind.Writer) StoryFilters(request, onChange)
         SortMenu(request, onChange)
     }
 }

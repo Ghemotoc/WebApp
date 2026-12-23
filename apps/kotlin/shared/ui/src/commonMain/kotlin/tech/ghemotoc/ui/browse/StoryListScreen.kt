@@ -1,6 +1,6 @@
 /*
- * One whole list of stories: Trending, a category, a tag, every classic (APPS-HUB-5; boards A05 and
- * A06).
+ * One whole list of stories: Trending, a category, a tag, every classic (APPS-HUB-5; boards A05, A06
+ * and C05).
  * Who calls it: RouteScreen, for AppRoute.StoryList.
  * What it calls next: StoryListViewModel; the story page through LocalAppNavigator.
  */
@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -67,8 +68,11 @@ import tech.ghemotoc.ui.stories.StoryListControls
 import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.stories.StoryListRepository
 import tech.ghemotoc.ui.stories.StoryListRequest
+import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.listTitle
+import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.storyCount
+import tech.ghemotoc.ui.stories.storyFactsWithoutWriter
 import tech.ghemotoc.ui.stories.storyGrid
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocRadii
@@ -101,7 +105,7 @@ class StoryListActions(
  * A list, connected to the database.
  *
  * @param kind which list.
- * @param listKey the category or the tag, for those lists.
+ * @param listKey the category, the tag or the writer, for those lists.
  * @param onlyIn the one language to list, or null for the list's own rule.
  */
 @Composable
@@ -134,7 +138,7 @@ fun StoryListPage(
     val title = listTitle(request)
     Column(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
         StatusBarStrip()
-        ScreenTopBar(title, subtitle = listed?.let { storyCount(it.total) })
+        ScreenTopBar(title, subtitle = listed?.let { listSubtitle(request, it) })
         // Other filters are another list, so it starts at the top.
         key(request) { StoryListGrid(request, title, state, actions) }
     }
@@ -169,13 +173,31 @@ private fun StoryListGrid(
             is ScreenState.Problem -> wholeLine("problem") { CouldNotLoad(state.problem, failedTries, actions.tryAgain) }
             is ScreenState.Ready -> {
                 if (stories.isEmpty()) wholeLine("none") { NothingListed(request, actions.change) }
-                storyGrid(stories, covers, onOpen = { actions.openStory(it.slug) })
+                if (request.kind == StoryListKind.Writer) {
+                    storyRows(stories, actions.openStory)
+                } else {
+                    storyGrid(stories, covers, onOpen = { actions.openStory(it.slug) })
+                }
                 if (state.value.hasMore) wholeLine("more") { MoreFoot(state.value.items.size, state.value.hasMoreFailed, actions.more) }
             }
         }
         wholeLine("foot") { PageFoot() }
     }
 }
+
+/** "312 stories", and for one writer's list their name before it. */
+@Composable
+private fun listSubtitle(request: StoryListRequest, listed: Listed<StoryCardAnswer>): String {
+    val count = storyCount(listed.total)
+    if (request.kind != StoryListKind.Writer) return count
+    return metaLine(listed.items.firstOrNull()?.writer?.shownName ?: "@${request.key.orEmpty()}", count)
+}
+
+/** One writer's stories as rows; their covers would all name the same writer (board C05). */
+private fun LazyGridScope.storyRows(stories: List<StoryCardAnswer>, onOpen: (String) -> Unit) =
+    items(stories, key = { it.id }, span = { GridItemSpan(maxLineSpan) }) { story ->
+        StoryRow(story, storyFactsWithoutWriter(story), onOpen = { onOpen(story.slug) })
+    }
 
 /** An item as wide as the grid. */
 private fun LazyGridScope.wholeLine(name: String, content: @Composable () -> Unit) =

@@ -110,6 +110,7 @@
     "post_paragraph_comment",
     "post_passage_comment",
     "profile_activity",
+    "profile_avatar_look",
     "profile_bookshelves",
     "profile_reader_level",
     "quote_card_state",

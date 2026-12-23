@@ -32,16 +32,18 @@ enum class StoryListKind(val key: String) {
     Tag("tag"),
     Classics("classics"),
     Search("search"),
+    Writer("writer"),
     ;
 
     /** True when the list keeps to the languages the reader reads (MARKETS-2c). */
-    val followsReadingLanguages: Boolean get() = this != Classics && this != Search && this != Following
+    val followsReadingLanguages: Boolean 
+        get() = this != Classics && this != Search && this != Following && this != Writer
 
     /** The order the database gives the list when nobody picks one (its list_default_sort()). */
     val ownSort: StorySort
         get() = when (this) {
             Newest -> StorySort.NewestStory
-            Following -> StorySort.NewestChapter
+            Following, Writer -> StorySort.NewestChapter
             Search -> StorySort.BestMatch
             else -> StorySort.MostRead
         }
@@ -64,7 +66,7 @@ enum class StorySort(val key: String) {
 /**
  * Which list, with its filters.
  *
- * @property key the category, the tag or the search words, for those lists.
+ * @property key the category, the tag, the writer or the search words, for those lists.
  * @property language only this language, or null for the list's own rule.
  */
 data class StoryListRequest(

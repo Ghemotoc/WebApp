@@ -2,9 +2,8 @@
  * A story's page: the cover, where to read on, and the newest chapters (APPS-HUB-2; board B01, with
  * the moods of B26).
  * Who calls it: RouteScreen, for AppRoute.Story.
- * What it calls next: StoryFrame for the story; the About and Contents screens and the reader.
- *
- * The writer's name is plain text until the writer's page is in the apps.
+ * What it calls next: StoryFrame for the story; the About and Contents screens, the writer's
+ * page and the reader.
  */
 package tech.ghemotoc.ui.story
 
@@ -80,7 +79,7 @@ fun StoryScreen(storySlug: String, modifier: Modifier = Modifier) {
 internal fun StoryPage(content: StoryPageContent, actions: StoryActions) {
     val story = content.story
     LazyColumn(Modifier.fillMaxSize()) {
-        item(key = "hero") { StoryHero(story) }
+        item(key = "hero") { StoryHero(story, actions.openWriter) }
         if (!story.isPublic) item(key = "not-public") { NotPublicLine() }
         item(key = "buttons") { PageSection { StoryButtons(content, actions) } }
         item(key = "about") { PageSection(top = 8) { AboutRow(story, onOpen = actions.openAbout) } }
