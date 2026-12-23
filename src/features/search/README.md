@@ -12,6 +12,8 @@ and one row per story.
   `/search/tags`), the groups and the 2-letter minimum.
 - `lib/searchFilters.ts`: the results tab (`?in=`) and the Stories tab's filters and sort in the
   address.
+- `components/SearchMoodFilter.tsx`: the Mood drop-down among those filters (S1-E5-16): the twelve
+  moods writers tick, `?mood=` in the address, filtered by `browse_stories()`.
 - `lib/recentSearches.ts`: the last five searches, in this browser's localStorage only.
 - `api/search.ts`: `search_writers()` and `search_tags()`. Stories come through the story list
   machinery (`browse_stories('search', term)`), so ratings, blocks and moderation are checked in
