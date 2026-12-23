@@ -87,6 +87,19 @@ As the owner, I want to see how many writers post regularly so that I know if we
   - Given a moderator, support or a member, when they ask for the numbers, then the database refuses.
 - **Legal and compliance:** totals only, from data already kept; saved for 3 years like the other daily numbers.
 
+##### S1-E15-08 First pieces waiting for a comment (FIRST-PIECES-1)
+
+As a community manager, I want a list of first pieces nobody has commented on so that no new writer is met with silence.
+
+- **Priority:** Should · **Size:** S · **Depends on:** S1-E15-07
+- **Acceptance criteria:**
+  - Given a first published piece without a comment, when the owner or an admin opens Metrics, then it is listed with its title, the writer's public name, how long ago it came out and a link, longest wait first.
+  - Given another member comments, when the list opens again, then the piece is gone; given only the writer commented, then it stays.
+  - Given a piece older than 14 days, a work only some people can open, comments off or paused, a hidden or removed piece or a closed account, then it isn't listed.
+  - Given nothing waits, then the list says every first piece has a comment.
+  - Given a moderator, support or a member, when they ask for the list, then the database refuses.
+- **Legal and compliance:** staff see only what is already public; no age, rating or email; nothing is stored.
+
 ##### S1-E15-QA Epic check: Analytics and the March test
 
 As the founder, I want every story in this epic tested together end to end so that the pieces work with each other, not just alone.

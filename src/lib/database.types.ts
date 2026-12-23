@@ -13661,6 +13661,7 @@ export type Database = {
         }[];
       };
       admin_finish_data_request_copy: { Args: { target_request_id: string }; Returns: Json };
+      admin_first_pieces_waiting: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_fix_classic_typo: {
         Args: { corrected_body: string; reason_given: string; target_chapter_code: string };
         Returns: Json;

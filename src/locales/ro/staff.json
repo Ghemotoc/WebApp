@@ -1160,6 +1160,12 @@
       "outOf": "{{part}} din {{whole}}",
       "noNumberYet": "Încă nu există un număr",
       "tableCaption": "Publicarea pe săptămâni, în cifre"
+    },
+    "firstPieces": {
+      "heading": "Prime texte care așteaptă un comentariu",
+      "intro": "Primele texte din ultimele 14 zile la care niciun alt membru nu a comentat, începând cu cel care așteaptă de cel mai mult timp. Conturile echipei nu pot comenta, așa că răspunde dintr-un cont de membru.",
+      "empty": "Fiecare prim text are un comentariu.",
+      "shortened": "Cele {{shown}} texte care așteaptă de cel mai mult timp, din {{total}}."
     }
   },
   "classics": {

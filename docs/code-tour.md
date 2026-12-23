@@ -2224,6 +2224,10 @@ On screen: PostingSection → hooks/usePostingNumbers → api/postingNumbers.ts 
 - A piece is a published chapter, poem or essay in a public work; its day is `chapters.first_published_at`, so an edit never counts. Everyone in a share has had the full 14 days or 24 hours, and a share of nobody shows "No number yet", never 0% (`postingValue()`).
 - Tests: `603-posting-numbers.test.sql`, `src/features/staff/lib/postingNumbers.test.ts`, `e2e/staff-metrics.spec.ts`.
 
+## First pieces waiting for a comment (FIRST-PIECES-1, S1-E15-08)
+
+Under the posting numbers on `/staff/metrics`, for the owner and admins: `FirstPiecesSection` → `hooks/useFirstPieces` → `api/firstPieces.ts` → `admin_first_pieces_waiting()`. It takes each member's first piece from `member_pieces()`, keeps those from the last 14 days that are open to comments and have no `first_outside_comment_at()`, longest wait first, 100 at most. It is counted live, stores nothing and gives only what a visitor can open: titles, the writer's public name and the address. Tests: `604-first-pieces-waiting.test.sql`, `api/firstPieces.test.ts`, `e2e/staff-metrics.spec.ts`.
+
 ## Live numbers and the compliance log (S1-E11-04)
 
 The same `/staff/metrics` page, below the March numbers (board AdminMetrics):

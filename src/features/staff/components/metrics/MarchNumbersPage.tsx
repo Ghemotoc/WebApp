@@ -30,6 +30,7 @@ import { useMarchNumbers } from '../../hooks/useMarchNumbers';
 import { AnalyticsCards } from './AnalyticsCards';
 import { ComplianceLogSection } from './ComplianceLogSection';
 import { CountryLists } from './CountryLists';
+import { FirstPiecesSection } from './FirstPiecesSection';
 import { GrowthSection } from './GrowthSection';
 import { InvestorNumbersSection } from './InvestorNumbersSection';
 import { MarchTargetCard } from './MarchTargetCard';
@@ -106,6 +107,7 @@ function MarchNumbersBody() {
       </p>
       <GrowthSection />
       <PostingSection />
+      <FirstPiecesSection />
       <MarchTargets numbers={numbers} />
       <CountryLists writersByMarket={numbers.writersByMarket} />
       <InvestorNumbersSection />

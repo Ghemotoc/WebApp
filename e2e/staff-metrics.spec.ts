@@ -9,6 +9,8 @@
  *   and the same numbers as a table (GROWTH-STATS-1);
  * - how regularly members post comes next: five numbers with their weeks, a share with both its
  *   numbers, "No number yet" for a share of nobody, and a table (S1-E15-07);
+ * - a first piece without a comment is listed with a link to it, and gone once another member has
+ *   commented (S1-E15-08);
  * - a moderator is told the numbers are for the owner and admins and pointed to the queue, and a
  *   member is refused (architecture 1.8.3); the database refuses both (pgTAP 156);
  * - the page passes axe and doesn't scroll sideways at 390, 768 and 1440 px.
@@ -140,6 +142,41 @@ test.describe('staff metrics (S1-E15-02)', () => {
       runSql(`delete from public.daily_metrics
         where metric_date = (now() at time zone 'Europe/Bucharest')::date - 8;
         select public.run_daily_metrics();`);
+    }
+  });
+
+  test('a first piece waits on the list until another member comments', async ({ browser }) => {
+    // A real member (the seed's test accounts don't count) with one chapter from two days ago.
+    const isolated = `(select id from public.profiles where handle = 'teen_17')`;
+    runSql(`update auth.users set raw_app_meta_data = raw_app_meta_data - 'seed_persona'
+        where id in (${isolated}, '${adultWriterId}');
+      insert into public.stories (user_id, slug, title, blurb, category_id, language_code, rating,
+        visibility, first_published_at)
+      select ${isolated}, 'first-piece-e2e', 'The first lighthouse', 'A blurb.', category_id, 'en',
+        'all_ages', 'public', now() - interval '2 days'
+      from public.stories where id = '00000000-0000-4000-9000-000000000001';
+      insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
+        word_count, status, published_title, published_body, published_word_count, first_published_at)
+      select id, user_id, 'firste2e', 1, 'Fog', 'x', 1, 'published', 'Fog', 'Text.', 1,
+        now() - interval '2 days'
+      from public.stories where slug = 'first-piece-e2e';`);
+    try {
+      const page = await openAs(browser, 'owner', '/staff/metrics');
+      const waiting = page.getByRole('region', { name: 'First pieces waiting for a comment' });
+      const link = waiting.getByRole('link', { name: 'The first lighthouse · Fog' });
+      await expect(link).toHaveAttribute('href', '/s/first-piece-e2e/firste2e');
+      await expect(waiting.getByRole('listitem').filter({ hasText: 'Fog' })).toContainText(
+        '2 days ago',
+      );
+      runSql(`insert into public.comments (user_id, chapter_id, body)
+        select '${adultWriterId}', id, 'Loved this.' from public.chapters where code = 'firste2e';`);
+      await page.reload();
+      await expect(waiting.getByText('Every first piece has a comment.')).toBeVisible();
+      await expect(link).toHaveCount(0);
+    } finally {
+      runSql(`delete from public.stories where slug = 'first-piece-e2e';
+        update auth.users set raw_app_meta_data = raw_app_meta_data || '{"seed_persona": true}'
+        where id in (${isolated}, '${adultWriterId}');`);
     }
   });
 

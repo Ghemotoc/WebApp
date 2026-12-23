@@ -6887,6 +6887,54 @@ COMMENT ON FUNCTION "public"."admin_finish_data_request_copy"("target_request_id
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_first_pieces_waiting"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: owner and admins only (architecture 1.8.3), as the page's other numbers.
+  if not public.may_see_march_numbers() then
+    raise exception 'Only the owner and admins can see the first pieces.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed';
+  end if;
+  return (
+    -- Step 2: the first pieces that are new enough, open to comments and still without one.
+    with waiting as (
+      select pieces.published_at, chapters.published_title, chapters.code, stories.slug,
+        -- A title staff hid shows as hidden here too (S1-E11-08).
+        case when stories.title_hidden_at is null then stories.title
+             else public.hidden_title_marker(stories.language_code) end as story_title,
+        coalesce(nullif(btrim(profiles.pen_name), ''), '@' || profiles.handle) as writer_name
+      from public.member_pieces() as pieces
+      join public.chapters on chapters.id = pieces.chapter_id
+      join public.stories on stories.id = pieces.story_id
+      join public.profiles on profiles.id = pieces.member_id
+      where pieces.place = 1
+        and pieces.published_at > now() - interval '14 days'
+        and stories.comments_enabled
+        and public.running_comment_pause(stories) is null
+        and public.first_outside_comment_at(pieces.chapter_id, pieces.member_id) is null
+    ),
+    -- Step 3: at most 100 of them, so the page stays short however many there are.
+    listed as (select * from waiting order by published_at, code limit 100)
+    select jsonb_build_object(
+      'total', (select count(*) from waiting),
+      'pieces', coalesce(jsonb_agg(jsonb_build_object(
+        'story_title', story_title, 'chapter_title', nullif(btrim(published_title), ''),
+        'story_slug', slug, 'chapter_code', code,
+        'writer_name', writer_name, 'published_at', published_at) order by published_at, code), '[]'::jsonb))
+    from listed);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_first_pieces_waiting"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_first_pieces_waiting"() IS 'Staff Metrics: members'' first pieces from the last 14 days without a comment by another member, for the owner and admins (S1-E15-08).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_fix_classic_typo"("target_chapter_code" "text", "corrected_body" "text", "reason_given" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -91545,6 +91593,11 @@ GRANT ALL ON FUNCTION "public"."admin_find_accounts"("search_text" "text") TO "a
 
 REVOKE ALL ON FUNCTION "public"."admin_finish_data_request_copy"("target_request_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_finish_data_request_copy"("target_request_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_first_pieces_waiting"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_first_pieces_waiting"() TO "authenticated";
 
 
 
