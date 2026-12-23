@@ -4,7 +4,8 @@
  *
  * The image itself is deleted at once and never kept; what is kept is the case, the account, the
  * times, the scrambled IP address, the file's SHA-256 hash and a description for the police, for
- * 5 years or longer under a legal hold.
+ * 5 years or longer under a legal hold. The IP addresses stay 12 months, longer only when the police
+ * ask for them in that time (S1-E10-23).
  * Who calls it: hooks/useAbuseImageEvidence.ts (AbuseImageEvidencePanel on the case page).
  * What it calls next: admin_abuse_image_evidence(), admin_describe_abuse_image(),
  * admin_set_evidence_hold() and admin_close_account_for_abuse_image()
@@ -29,7 +30,25 @@ export interface WaitingNotice {
   policeHoldReference: string | null;
 }
 
-/** The evidence, as the case page shows it (never the scrambled IP itself). */
+/** The two addresses copied when staff confirmed the image (S1-E10-23); null fields mean none held. */
+export interface RecordAddresses {
+  hasSignUpIp: boolean;
+  /** The month whose key scrambled the sign-up address, or null. */
+  signUpIpPeriod: string | null;
+  /** The last session's full address; it may not be the one the picture was uploaded from. */
+  sessionIp: string | null;
+  sessionIpAt: string | null;
+}
+
+/** The police request behind a legal hold (S1-E10-23). */
+export interface PoliceRequest {
+  name: string;
+  reference: string;
+  /** The day they asked, "YYYY-MM-DD". */
+  requestedOn: string;
+}
+
+/** The evidence, as the case page shows it (never a scrambled IP itself). */
 export interface AbuseImageEvidence {
   id: string;
   source: 'moderator' | 'known_image_match';
@@ -44,6 +63,15 @@ export interface AbuseImageEvidence {
   keepUntil: string;
   legalHold: boolean;
   legalHoldReason: string | null;
+  policeRequest: PoliceRequest | null;
+  /** The addresses, or null when none were copied or they are deleted. */
+  addresses: RecordAddresses | null;
+  /** When the addresses go, unless the police ask for them before then. */
+  addressesUntil: string;
+  /** True while a legal hold with a police request in time keeps them past that date. */
+  addressesHeld: boolean;
+  /** The case that holds an address for the same account when this record lacks one, or null. */
+  addressesInCase: string | null;
   accountClosed: boolean;
   uploaderIsStaff: boolean;
   /** The uploader's language, for the message they get when their account is closed. */
@@ -87,6 +115,40 @@ function noticeFrom(value: Json | undefined): WaitingNotice | null {
 }
 
 /**
+ * Reads the addresses part of the answer.
+ *
+ * @param value - the "addresses" object
+ * @returns the addresses, or null when the record has no such part
+ */
+function addressesFrom(value: Json | undefined): RecordAddresses | null {
+  if (value === undefined || value === null) return null;
+  const fields = fieldsOf(value);
+  return {
+    hasSignUpIp: textOrNull(fields, 'signUpIpScrambled') !== null,
+    signUpIpPeriod: textOrNull(fields, 'signUpIpPeriod'),
+    sessionIp: textOrNull(fields, 'sessionIp'),
+    sessionIpAt: textOrNull(fields, 'sessionIpAt'),
+  };
+}
+
+/**
+ * Reads the police request part of the answer.
+ *
+ * @param value - the "policeRequest" object
+ * @returns the request, or null when none is recorded
+ */
+function policeRequestFrom(value: Json | undefined): PoliceRequest | null {
+  const fields = fieldsOf(value ?? null);
+  const requestedOn = textOrNull(fields, 'requestedOn');
+  if (requestedOn === null) return null;
+  return {
+    name: textOrNull(fields, 'name') ?? '',
+    reference: textOrNull(fields, 'reference') ?? '',
+    requestedOn,
+  };
+}
+
+/**
  * Turns the database's JSON into the evidence, or null when the case has none.
  *
  * @param value - what admin_abuse_image_evidence() returned
@@ -109,6 +171,11 @@ export function evidenceFrom(value: Json | null): AbuseImageEvidence | null {
     keepUntil: textOrNull(fields, 'keepUntil') ?? '',
     legalHold: fields.legalHold === true,
     legalHoldReason: textOrNull(fields, 'legalHoldReason'),
+    policeRequest: policeRequestFrom(fields.policeRequest),
+    addresses: addressesFrom(fields.addresses),
+    addressesUntil: textOrNull(fields, 'addressesUntil') ?? '',
+    addressesHeld: fields.addressesHeld === true,
+    addressesInCase: textOrNull(fields, 'addressesInCase'),
     accountClosed: fields.accountClosed === true,
     uploaderIsStaff: fields.uploaderIsStaff === true,
     uploaderLocale: textOrNull(fields, 'uploaderLocale') ?? 'ro',
@@ -139,7 +206,13 @@ export async function fetchAbuseImageEvidence(
 /** One change a safeguarding moderator makes to the evidence or the account. */
 export type EvidenceChange =
   | { kind: 'describe'; evidenceId: string; description: string }
-  | { kind: 'hold'; evidenceId: string; shouldHold: boolean; reason: string }
+  | {
+      kind: 'hold';
+      evidenceId: string;
+      shouldHold: boolean;
+      reason: string;
+      policeRequest: PoliceRequest | null;
+    }
   | { kind: 'close_account'; caseId: string; note: string; message: string }
   /** The police asked for the notice to wait; a null day ends that (S1-E10-18). */
   | {
@@ -173,6 +246,9 @@ export async function changeEvidence(
       evidence_id: change.evidenceId,
       should_hold: change.shouldHold,
       reason_given: change.reason,
+      police_requested_on: change.policeRequest?.requestedOn,
+      police_name: change.policeRequest?.name.trim(),
+      police_reference: change.policeRequest?.reference.trim(),
     });
   } else if (change.kind === 'hold_notice') {
     result = await client.rpc('admin_hold_abuse_image_notice', {

@@ -47,6 +47,8 @@ $$;
 select results_eq(
   $$ select table_name, visible_rows from pg_temp.rows_visible_to_anon() order by table_name $$,
   $$ select * from (values
+       -- The addresses kept with that evidence: nobody, only through logged functions (S1-E10-23).
+       ('abuse_image_addresses', 0::bigint),
        -- Evidence about suspected child abuse images: safeguarding staff only (ADMIN-2e2b).
        ('abuse_image_evidence', 0::bigint),
        -- The uploader's notice, waiting for the police report: safeguarding staff only (S1-E10-18).

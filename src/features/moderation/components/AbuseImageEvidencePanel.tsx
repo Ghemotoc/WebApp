@@ -4,8 +4,8 @@
  * (bundle ADMIN-2, part e2b; Robert's brief of 2 Nov 2026, section 4).
  *
  * It shows the facts as label rows (the source, the times, the file's SHA-256 fingerprint,
- * whether a scrambled IP is kept and the description for the police), never the scrambled IP
- * itself: that goes to the police in the evidence pack. Above them, "Report to the police today"
+ * the IP addresses kept (lib/evidenceAddressRows.ts, S1-E10-23) and the description for the
+ * police), never a scrambled IP itself: that goes to the police in the evidence pack. Above them, "Report to the police today"
  * and what the uploader's notice waits for (PoliceReportStep, S1-E10-18). The actions are in
  * EvidenceActions. The database logs each time the record is opened.
  * Shows nothing for a case without evidence. Plain staff components, no doodles.
@@ -19,6 +19,7 @@ import { Notice } from '@/components/ui/Notice';
 
 import type { AbuseImageEvidence } from '../api/abuseImageEvidence';
 import { useAbuseImageEvidence } from '../hooks/useAbuseImageEvidence';
+import { evidenceAddressRows } from '../lib/evidenceAddressRows';
 
 import { EvidenceActions } from './EvidenceActions';
 import { PoliceReportStep } from './PoliceReportStep';
@@ -37,9 +38,6 @@ function factRows(
   t: TFunction<'moderation'>,
   format: Intl.DateTimeFormat,
 ) {
-  const ipValue = evidence.hasScrambledIp
-    ? t('abuseEvidence.ipKept', { period: evidence.ipPeriod ?? '' })
-    : t('abuseEvidence.notRecorded');
   const holdValue = evidence.legalHold
     ? t('abuseEvidence.holdOn', { reason: evidence.legalHoldReason ?? '' })
     : t('abuseEvidence.holdOff');
@@ -55,7 +53,7 @@ function factRows(
         </code>
       ),
     },
-    { label: t('abuseEvidence.ip'), value: ipValue },
+    ...evidenceAddressRows(evidence, t, format),
     { label: t('abuseEvidence.description'), value: evidence.description },
     { label: t('abuseEvidence.keepUntil'), value: format.format(new Date(evidence.keepUntil)) },
     { label: t('abuseEvidence.legalHold'), value: holdValue },

@@ -3,6 +3,52 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      abuse_image_addresses: {
+        Row: {
+          created_at: string;
+          evidence_id: string;
+          session_ip: unknown;
+          session_ip_at: string | null;
+          sign_up_ip_period: string | null;
+          sign_up_ip_scrambled: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          evidence_id: string;
+          session_ip?: unknown;
+          session_ip_at?: string | null;
+          sign_up_ip_period?: string | null;
+          sign_up_ip_scrambled?: string | null;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          evidence_id?: string;
+          session_ip?: unknown;
+          session_ip_at?: string | null;
+          sign_up_ip_period?: string | null;
+          sign_up_ip_scrambled?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'abuse_image_addresses_evidence_id_fkey';
+            columns: ['evidence_id'];
+            isOneToOne: true;
+            referencedRelation: 'abuse_image_evidence';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'abuse_image_addresses_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       abuse_image_evidence: {
         Row: {
           case_id: string | null;
@@ -17,6 +63,9 @@ export type Database = {
           legal_hold_reason: string | null;
           picture_id: string | null;
           picture_kind: Database['public']['Enums']['picture_kind'];
+          police_request_name: string | null;
+          police_request_reference: string | null;
+          police_requested_on: string | null;
           reported_at: string;
           source: string;
           updated_at: string;
@@ -24,8 +73,9 @@ export type Database = {
           uploader_ip_period: string | null;
           uploader_ip_scrambled: string | null;
           user_id: string;
+          abuse_image_addresses_held: boolean | null;
         };
-        ComputedFields: never;
+        ComputedFields: 'abuse_image_addresses_held';
         Insert: {
           case_id?: string | null;
           case_reference: string;
@@ -39,6 +89,9 @@ export type Database = {
           legal_hold_reason?: string | null;
           picture_id?: string | null;
           picture_kind: Database['public']['Enums']['picture_kind'];
+          police_request_name?: string | null;
+          police_request_reference?: string | null;
+          police_requested_on?: string | null;
           reported_at?: string;
           source: string;
           updated_at?: string;
@@ -60,6 +113,9 @@ export type Database = {
           legal_hold_reason?: string | null;
           picture_id?: string | null;
           picture_kind?: Database['public']['Enums']['picture_kind'];
+          police_request_name?: string | null;
+          police_request_reference?: string | null;
+          police_requested_on?: string | null;
           reported_at?: string;
           source?: string;
           updated_at?: string;
@@ -12995,6 +13051,17 @@ export type Database = {
     };
     Functions: {
       about_cover_wall: { Args: Record<PropertyKey, never>; Returns: Json };
+      abuse_image_address_keep_time: { Args: Record<PropertyKey, never>; Returns: string };
+      abuse_image_addresses_held: {
+        Args: {
+          evidence: Omit<
+            Database['public']['Tables']['abuse_image_evidence']['Row'],
+            Database['public']['Tables']['abuse_image_evidence']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
+      abuse_image_addresses_of: { Args: { target_evidence_id: string }; Returns: Json };
       abuse_image_case: {
         Args: { target_case_id: string };
         Returns: {
@@ -14474,7 +14541,14 @@ export type Database = {
         Returns: boolean;
       };
       admin_set_evidence_hold: {
-        Args: { evidence_id: string; reason_given: string; should_hold: boolean };
+        Args: {
+          evidence_id: string;
+          police_name?: string;
+          police_reference?: string;
+          police_requested_on?: string;
+          reason_given: string;
+          should_hold: boolean;
+        };
         Returns: boolean;
       };
       admin_set_featured_picks: {
@@ -17777,6 +17851,7 @@ export type Database = {
         Returns: undefined;
       };
       jsonb_values_text: { Args: { document: Json }; Returns: string };
+      keep_abuse_image_addresses: { Args: { target_evidence_id: string }; Returns: undefined };
       keep_setting: { Args: { default_value: number; setting_key: string }; Returns: number };
       landing_about_lines_problems: {
         Args: {
@@ -19064,6 +19139,7 @@ export type Database = {
         };
         Returns: Json;
       };
+      other_abuse_image_address_case: { Args: { target_evidence_id: string }; Returns: string };
       own_forum_post_for_change: {
         Args: { post_id: string };
         Returns: {
@@ -19556,6 +19632,7 @@ export type Database = {
         Args: { chapter_codes: string[]; target_story_id: string };
         Returns: string[];
       };
+      purge_abuse_image_addresses: { Args: Record<PropertyKey, never>; Returns: number };
       purge_abuse_image_evidence: { Args: Record<PropertyKey, never>; Returns: number };
       purge_class_points: { Args: Record<PropertyKey, never>; Returns: number };
       purge_closed_accounts: { Args: Record<PropertyKey, never>; Returns: number };
@@ -20465,6 +20542,9 @@ export type Database = {
           legal_hold_reason: string | null;
           picture_id: string | null;
           picture_kind: Database['public']['Enums']['picture_kind'];
+          police_request_name: string | null;
+          police_request_reference: string | null;
+          police_requested_on: string | null;
           reported_at: string;
           source: string;
           updated_at: string;

@@ -1482,9 +1482,101 @@ ALTER FUNCTION "public"."about_cover_wall"() OWNER TO "postgres";
 COMMENT ON FUNCTION "public"."about_cover_wall"() IS 'Up to 18 story covers for the About us hero, shuffled on every call: All ages, public, members aged 18 or over and classics, never hidden here, one per writer or classic author and one anthem at most (ABOUT-3, ABOUT-5b).';
 
 
+
+CREATE OR REPLACE FUNCTION "public"."abuse_image_address_keep_time"() RETURNS interval
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select make_interval(months => public.keep_setting('abuse_image_address_keep_months', 12));
+$$;
+
+
+ALTER FUNCTION "public"."abuse_image_address_keep_time"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."abuse_image_address_keep_time"() IS 'Internal: how long the addresses with a suspected abuse image''s record are kept (S1-E10-23).';
+
+
 SET default_tablespace = '';
 
 SET default_table_access_method = "heap";
+
+
+CREATE TABLE IF NOT EXISTS "public"."abuse_image_evidence" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "case_id" "uuid",
+    "case_reference" "text" NOT NULL,
+    "picture_id" "uuid",
+    "picture_kind" "public"."picture_kind" NOT NULL,
+    "uploaded_at" timestamp with time zone NOT NULL,
+    "reported_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "source" "text" NOT NULL,
+    "file_sha256" "text",
+    "uploader_ip_scrambled" "text",
+    "uploader_ip_period" "text",
+    "description" "text" NOT NULL,
+    "described_by_user_id" "uuid",
+    "keep_until" timestamp with time zone NOT NULL,
+    "legal_hold" boolean DEFAULT false NOT NULL,
+    "legal_hold_reason" "text",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "police_requested_on" "date",
+    "police_request_name" "text",
+    "police_request_reference" "text",
+    CONSTRAINT "abuse_image_evidence_description_length" CHECK ((("btrim"("description") <> ''::"text") AND ("char_length"("description") <= 500))),
+    CONSTRAINT "abuse_image_evidence_hold_has_reason" CHECK (((NOT "legal_hold") OR ("btrim"(COALESCE("legal_hold_reason", ''::"text")) <> ''::"text"))),
+    CONSTRAINT "abuse_image_evidence_hold_reason_length" CHECK ((("legal_hold_reason" IS NULL) OR ("char_length"("legal_hold_reason") <= 1000))),
+    CONSTRAINT "abuse_image_evidence_police_request_lengths" CHECK ((("char_length"(COALESCE("police_request_name", ''::"text")) <= 200) AND ("char_length"(COALESCE("police_request_reference", ''::"text")) <= 200))),
+    CONSTRAINT "abuse_image_evidence_police_request_needs_hold" CHECK ((("police_requested_on" IS NULL) OR "legal_hold")),
+    CONSTRAINT "abuse_image_evidence_police_request_whole" CHECK (((("police_requested_on" IS NULL) = ("police_request_name" IS NULL)) AND (("police_requested_on" IS NULL) = ("police_request_reference" IS NULL)))),
+    CONSTRAINT "abuse_image_evidence_source_known" CHECK (("source" = ANY (ARRAY['moderator'::"text", 'known_image_match'::"text"])))
+);
+
+
+ALTER TABLE "public"."abuse_image_evidence" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."abuse_image_evidence" IS 'kind: staff
+What is kept about a suspected child sexual abuse image after its file is deleted: the case, the account, the times, the scrambled IP, the SHA-256 hash and a description for the police. Kept 5 years, longer under a legal hold (ADMIN-2e2b; [lawyer to check]).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."abuse_image_addresses_held"("evidence" "public"."abuse_image_evidence") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select evidence.legal_hold and evidence.police_requested_on is not null
+    and evidence.police_requested_on <= (evidence.reported_at + public.abuse_image_address_keep_time())::date;
+$$;
+
+
+ALTER FUNCTION "public"."abuse_image_addresses_held"("evidence" "public"."abuse_image_evidence") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."abuse_image_addresses_held"("evidence" "public"."abuse_image_evidence") IS 'Internal: whether a police request in time keeps a record''s addresses until the legal hold is lifted (S1-E10-23).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."abuse_image_addresses_of"("target_evidence_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'signUpIpScrambled', addresses.sign_up_ip_scrambled, 'signUpIpPeriod', addresses.sign_up_ip_period,
+    'sessionIp', host(addresses.session_ip), 'sessionIpAt', addresses.session_ip_at,
+    'sessionIpNote', case when addresses.session_ip is not null
+      then 'session address, may not be the upload address' end)
+  from public.abuse_image_addresses as addresses where addresses.evidence_id = target_evidence_id;
+$$;
+
+
+ALTER FUNCTION "public"."abuse_image_addresses_of"("target_evidence_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."abuse_image_addresses_of"("target_evidence_id" "uuid") IS 'Internal: a record''s addresses as JSON; its callers check the permission and log the look (S1-E10-23).';
+
 
 
 CREATE TABLE IF NOT EXISTS "public"."cases" (
@@ -3021,6 +3113,13 @@ begin
       'describedBy', (select profiles.handle from public.profiles where profiles.id = evidence.described_by_user_id),
       'keepUntil', evidence.keep_until, 'legalHold', evidence.legal_hold,
       'legalHoldReason', evidence.legal_hold_reason,
+      'policeRequest', case when evidence.police_requested_on is not null then jsonb_build_object(
+        'requestedOn', evidence.police_requested_on, 'name', evidence.police_request_name,
+        'reference', evidence.police_request_reference) end,
+      'addressesUntil', evidence.reported_at + public.abuse_image_address_keep_time(),
+      'addressesHeld', public.abuse_image_addresses_held(evidence),
+      'addressesInCase', public.other_abuse_image_address_case(evidence.id),
+      'addresses', public.abuse_image_addresses_of(evidence.id),
       'accountClosed', (public.active_sanction(evidence.user_id, 'ban')).id is not null,
       'uploaderIsStaff', exists (select 1 from public.staff_roles where staff_roles.user_id = evidence.user_id),
       'policeReported', public.is_reported_to_police(evidence.case_id),
@@ -12920,32 +13019,44 @@ COMMENT ON FUNCTION "public"."admin_set_custom_role_holder"("target_user_id" "uu
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_set_evidence_hold"("evidence_id" "uuid", "should_hold" boolean, "reason_given" "text") RETURNS boolean
+CREATE OR REPLACE FUNCTION "public"."admin_set_evidence_hold"("evidence_id" "uuid", "should_hold" boolean, "reason_given" "text", "police_requested_on" "date" DEFAULT NULL::"date", "police_name" "text" DEFAULT NULL::"text", "police_reference" "text" DEFAULT NULL::"text") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 declare
   found public.abuse_image_evidence := public.safeguarding_evidence_target(evidence_id);
+  has_request boolean := police_requested_on is not null or btrim(coalesce(police_name, '')) <> ''
+    or btrim(coalesce(police_reference, '')) <> '';
 begin
   if btrim(coalesce(reason_given, '')) = '' or char_length(reason_given) > 1000 then
     raise exception 'Write why.' using errcode = 'check_violation';
   end if;
+  -- A police request is recorded whole or not at all; only then does the hold keep the addresses.
+  if has_request and (not should_hold or police_requested_on is null or police_requested_on > current_date
+      or btrim(coalesce(police_name, '')) = '' or char_length(police_name) > 200
+      or btrim(coalesce(police_reference, '')) = '' or char_length(police_reference) > 200) then
+    raise exception 'Write who asked, their reference and the day they asked.' using errcode = 'check_violation',
+      hint = 'police_request_incomplete';
+  end if;
   update public.abuse_image_evidence
-    set legal_hold = should_hold, legal_hold_reason = case when should_hold then btrim(reason_given) end
+    set legal_hold = should_hold, legal_hold_reason = case when should_hold then btrim(reason_given) end,
+      police_requested_on = admin_set_evidence_hold.police_requested_on,
+      police_request_name = nullif(btrim(coalesce(police_name, '')), ''),
+      police_request_reference = nullif(btrim(coalesce(police_reference, '')), '')
     where id = found.id;
   perform public.log_staff_action(
     case when should_hold then 'safeguarding.legal_hold_set' else 'safeguarding.legal_hold_lifted' end,
     'abuse_image_evidence', found.id::text, found.user_id, btrim(reason_given),
-    jsonb_build_object('legal_hold', found.legal_hold), jsonb_build_object('legal_hold', should_hold));
+    jsonb_build_object('legal_hold', found.legal_hold), jsonb_build_object('legal_hold', should_hold, 'has_police_request', has_request));
   return true;
 end;
 $$;
 
 
-ALTER FUNCTION "public"."admin_set_evidence_hold"("evidence_id" "uuid", "should_hold" boolean, "reason_given" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."admin_set_evidence_hold"("evidence_id" "uuid", "should_hold" boolean, "reason_given" "text", "police_requested_on" "date", "police_name" "text", "police_reference" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_set_evidence_hold"("evidence_id" "uuid", "should_hold" boolean, "reason_given" "text") IS 'Safeguarding staff: sets or lifts the legal hold on suspected abuse image evidence (ADMIN-2e2b).';
+COMMENT ON FUNCTION "public"."admin_set_evidence_hold"("evidence_id" "uuid", "should_hold" boolean, "reason_given" "text", "police_requested_on" "date", "police_name" "text", "police_reference" "text") IS 'Safeguarding staff: puts a legal hold on the evidence, with the police request behind it, or lifts it (ADMIN-2e2b, S1-E10-23).';
 
 
 
@@ -25243,6 +25354,10 @@ begin
      or not public.staff_may('user_sanctions', 'act') then
     return false;
   end if;
+  -- The ban deletes the sessions, so the addresses are kept first. A match by the picture check is
+  -- confirmed here, by the person who closes the account; a second call changes nothing (S1-E10-23).
+  perform public.keep_abuse_image_addresses(abuse_image_evidence.id)
+    from public.abuse_image_evidence where abuse_image_evidence.case_id = found_case.id;
   perform public.admin_apply_sanction(found_case.user_id, 'ban', null, found_case.id, note_text, null);
   perform public.hold_abuse_image_notice(found_case, null, account_message);
   return true;
@@ -28983,6 +29098,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_held_tables"() RETURNS TABLE("t
     AS $$
   values
     ('abuse_image_evidence', false, 'evidence kept for the police about a suspected child abuse image; handing it out could harm an investigation (GDPR art. 23; lawyer to check)'),
+    ('abuse_image_addresses', false, 'the sign-up and session addresses kept for the police with the evidence above, for 12 months; handing them out could harm an investigation (GDPR art. 23; lawyer to check)'),
     ('abuse_image_notices', false, 'a notice that waits until the police report about a suspected child abuse image is logged; naming it before then could harm an investigation (GDPR art. 23; lawyer to check), and once it leaves the person has it as a statement of reasons, which is included'),
     ('account_staff_notes', false, 'staff notes can name other people (a reporter, a linked account) or a safeguarding concern, so they are not in the automatic file; when the person asks for their data, staff copy the notes in by hand after taking out other people''s details (GDPR art. 15(4) and art. 23; lawyer to check)'),
     ('audit_log', false, 'the record of what staff did; the changes it records about the person are in the groups below'),
@@ -30610,6 +30726,44 @@ ALTER FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote
 
 
 COMMENT ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote" boolean) IS 'Adds or takes away the caller''s private downvote on a comment they may read; never answers a count (S1-E6-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."drop_addresses_on_lifted_ban"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  delete from public.abuse_image_addresses using public.abuse_image_evidence as evidence
+    where evidence.id = abuse_image_addresses.evidence_id and evidence.case_id = new.case_id;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."drop_addresses_on_lifted_ban"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."drop_addresses_on_lifted_ban"() IS 'Trigger: lifting the ban from a suspected abuse image''s case deletes the record''s addresses (S1-E10-23).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."drop_addresses_on_restored_picture"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  delete from public.abuse_image_addresses using public.abuse_image_evidence as evidence
+    where evidence.id = abuse_image_addresses.evidence_id and evidence.picture_id = new.item_id;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."drop_addresses_on_restored_picture"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."drop_addresses_on_restored_picture"() IS 'Trigger: restoring a removed picture deletes its record''s addresses (S1-E10-23).';
 
 
 
@@ -37618,6 +37772,44 @@ ALTER FUNCTION "public"."jsonb_values_text"("document" "jsonb") OWNER TO "postgr
 
 
 COMMENT ON FUNCTION "public"."jsonb_values_text"("document" "jsonb") IS 'Internal: a jsonb object''s text values joined by spaces (S1-E17-30, S1-E17-12).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."keep_abuse_image_addresses"("target_evidence_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  found public.abuse_image_evidence;
+begin
+  -- Step 1: only while the switch is on.
+  if not exists (select 1 from public.feature_flags where key = 'abuse_image_addresses' and is_enabled) then
+    return;
+  end if;
+  select * into found from public.abuse_image_evidence where abuse_image_evidence.id = target_evidence_id;
+  -- Step 2: the newest of each; a row with neither says "none held". A session without any date is
+  -- skipped, so it can't stop the record.
+  insert into public.abuse_image_addresses (evidence_id, user_id, sign_up_ip_scrambled, sign_up_ip_period,
+      session_ip, session_ip_at)
+  select found.id, found.user_id, sign_up.ip_scrambled, sign_up.ip_period, last_session.ip, last_session.used_at
+  from (select 1) as always
+  left join lateral (select sign_up_ips.ip_scrambled, sign_up_ips.ip_period from public.sign_up_ips
+    where sign_up_ips.user_id = found.user_id order by sign_up_ips.ip_period desc, sign_up_ips.created_at desc limit 1) as sign_up on true
+  left join lateral (select sessions.ip,
+      greatest(sessions.refreshed_at at time zone 'UTC', sessions.updated_at, sessions.created_at) as used_at
+    from auth.sessions where sessions.user_id = found.user_id and sessions.ip is not null
+      and coalesce(sessions.updated_at, sessions.created_at) is not null
+    order by used_at desc nulls last limit 1) as last_session on true
+  where found.id is not null
+  on conflict (evidence_id) do nothing;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_abuse_image_addresses"("target_evidence_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."keep_abuse_image_addresses"("target_evidence_id" "uuid") IS 'Internal: copies the account''s scrambled sign-up address and last session address into the record, before the ban (S1-E10-23).';
 
 
 
@@ -48027,6 +48219,29 @@ COMMENT ON FUNCTION "public"."order_timeline_json"("target" "public"."cases") IS
 
 
 
+CREATE OR REPLACE FUNCTION "public"."other_abuse_image_address_case"("target_evidence_id" "uuid") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select other.case_reference
+  from public.abuse_image_evidence as evidence
+  join public.abuse_image_evidence as other on other.user_id = evidence.user_id and other.id <> evidence.id
+  join public.abuse_image_addresses as held on held.evidence_id = other.id
+  where evidence.id = target_evidence_id
+    and (held.session_ip is not null or held.sign_up_ip_scrambled is not null)
+    and not exists (select 1 from public.abuse_image_addresses as own where own.evidence_id = evidence.id
+      and own.session_ip is not null and own.sign_up_ip_scrambled is not null)
+  order by other.reported_at desc limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."other_abuse_image_address_case"("target_evidence_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."other_abuse_image_address_case"("target_evidence_id" "uuid") IS 'Internal: the other case that holds an address for the same account, when this record lacks one (S1-E10-23).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."own_forum_post_for_change"("post_id" "uuid") RETURNS "public"."forum_posts"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -48760,7 +48975,10 @@ CREATE OR REPLACE FUNCTION "public"."picture_item_content"("picture_id" "uuid") 
           'reported_at', evidence.reported_at, 'file_sha256', evidence.file_sha256,
           'uploader_ip_scrambled', evidence.uploader_ip_scrambled, 'uploader_ip_period', evidence.uploader_ip_period,
           'description', evidence.description, 'keep_until', evidence.keep_until,
-          'legal_hold', evidence.legal_hold)
+          'legal_hold', evidence.legal_hold,
+          'addresses', public.abuse_image_addresses_of(evidence.id),
+          'addresses_note', 'None held here. Case ' || public.other_abuse_image_address_case(evidence.id)
+            || ' holds an address for this account.')
         from public.abuse_image_evidence as evidence where evidence.picture_id = picture_checks.id))
   from public.picture_checks where picture_checks.id = picture_item_content.picture_id;
 $$;
@@ -50736,16 +50954,49 @@ COMMENT ON FUNCTION "public"."published_order"("target_story_id" "uuid", "chapte
 
 
 
+CREATE OR REPLACE FUNCTION "public"."purge_abuse_image_addresses"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  due_ids uuid[];
+  removed_count integer;
+begin
+  -- Step 1: the records past the time that no police request covers.
+  select coalesce(array_agg(evidence.id), '{}') into due_ids
+  from public.abuse_image_evidence as evidence
+  where evidence.reported_at + public.abuse_image_address_keep_time() < now()
+    and (evidence.uploader_ip_scrambled is not null
+      or exists (select 1 from public.abuse_image_addresses where abuse_image_addresses.evidence_id = evidence.id))
+    and not public.abuse_image_addresses_held(evidence);
+  -- Step 2: the addresses go; the rest of each record stays.
+  delete from public.abuse_image_addresses where evidence_id = any (due_ids);
+  update public.abuse_image_evidence set uploader_ip_scrambled = null, uploader_ip_period = null
+    where id = any (due_ids);
+  get diagnostics removed_count = row_count;
+  return removed_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_abuse_image_addresses"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_abuse_image_addresses"() IS 'Job: deletes the addresses in suspected abuse image records after 12 months, unless a police request made in that time keeps them (S1-E10-23).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."purge_abuse_image_evidence"() RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 declare
   removed_count integer;
+  addresses_removed integer := public.purge_abuse_image_addresses();
 begin
   delete from public.abuse_image_evidence where keep_until < now() and not legal_hold;
   get diagnostics removed_count = row_count;
-  return removed_count;
+  return removed_count + addresses_removed;
 end;
 $$;
 
@@ -52618,9 +52869,14 @@ begin
   returning id into evidence_id;
   -- Step 2: the file is never kept, so nothing preserves it any more (replaces S1-E10-10's six months).
   update public.picture_checks set preserve_until = null where id = picture.id;
-  -- Step 3: start the storage sweep now; it lists this file at once (storage_files_to_sweep).
+  -- Step 3: the addresses we still hold, when a person confirmed it (S1-E10-23); before any ban,
+  -- which deletes the sessions.
+  if found_by = 'moderator' then
+    perform public.keep_abuse_image_addresses(evidence_id);
+  end if;
+  -- Step 4: start the storage sweep now; it lists this file at once (storage_files_to_sweep).
   perform public.run_storage_sweep();
-  -- Step 4: the audit log, when a staff member decided it (a match is the check's own doing).
+  -- Step 5: the audit log, when a staff member decided it (a match is the check's own doing).
   if public.is_staff_session() then
     perform public.log_staff_action('safeguarding.abuse_image_evidence_kept', 'abuse_image_evidence',
       evidence_id::text, picture.user_id, btrim(description_text), null,
@@ -58114,41 +58370,6 @@ ALTER FUNCTION "public"."running_comment_pause"("story" "public"."stories") OWNE
 
 
 COMMENT ON FUNCTION "public"."running_comment_pause"("story" "public"."stories") IS 'Internal: when a story''s pause of new comments ends, while it runs; null otherwise (CALM-8).';
-
-
-
-CREATE TABLE IF NOT EXISTS "public"."abuse_image_evidence" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "user_id" "uuid" NOT NULL,
-    "case_id" "uuid",
-    "case_reference" "text" NOT NULL,
-    "picture_id" "uuid",
-    "picture_kind" "public"."picture_kind" NOT NULL,
-    "uploaded_at" timestamp with time zone NOT NULL,
-    "reported_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "source" "text" NOT NULL,
-    "file_sha256" "text",
-    "uploader_ip_scrambled" "text",
-    "uploader_ip_period" "text",
-    "description" "text" NOT NULL,
-    "described_by_user_id" "uuid",
-    "keep_until" timestamp with time zone NOT NULL,
-    "legal_hold" boolean DEFAULT false NOT NULL,
-    "legal_hold_reason" "text",
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    CONSTRAINT "abuse_image_evidence_description_length" CHECK ((("btrim"("description") <> ''::"text") AND ("char_length"("description") <= 500))),
-    CONSTRAINT "abuse_image_evidence_hold_has_reason" CHECK (((NOT "legal_hold") OR ("btrim"(COALESCE("legal_hold_reason", ''::"text")) <> ''::"text"))),
-    CONSTRAINT "abuse_image_evidence_hold_reason_length" CHECK ((("legal_hold_reason" IS NULL) OR ("char_length"("legal_hold_reason") <= 1000))),
-    CONSTRAINT "abuse_image_evidence_source_known" CHECK (("source" = ANY (ARRAY['moderator'::"text", 'known_image_match'::"text"])))
-);
-
-
-ALTER TABLE "public"."abuse_image_evidence" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."abuse_image_evidence" IS 'kind: staff
-What is kept about a suspected child sexual abuse image after its file is deleted: the case, the account, the times, the scrambled IP, the SHA-256 hash and a description for the police. Kept 5 years, longer under a legal hold (ADMIN-2e2b; [lawyer to check]).';
 
 
 
@@ -77058,6 +77279,27 @@ COMMENT ON FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."abuse_image_addresses" (
+    "evidence_id" "uuid" NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "sign_up_ip_scrambled" "text",
+    "sign_up_ip_period" "text",
+    "session_ip" "inet",
+    "session_ip_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "abuse_image_addresses_session_whole" CHECK ((("session_ip" IS NULL) = ("session_ip_at" IS NULL))),
+    CONSTRAINT "abuse_image_addresses_sign_up_whole" CHECK ((("sign_up_ip_scrambled" IS NULL) = ("sign_up_ip_period" IS NULL)))
+);
+
+
+ALTER TABLE "public"."abuse_image_addresses" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."abuse_image_addresses" IS 'kind: staff
+The sign-up and session addresses kept for the police with a suspected abuse image''s record, for 12 months (S1-E10-23). Both null means none was held; no row means the switch was off, they are deleted or the image is not confirmed.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."abuse_image_notices" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -81487,6 +81729,11 @@ The prompt of the week on the Writers'' hub: staff-written words in Romanian and
 
 
 
+ALTER TABLE ONLY "public"."abuse_image_addresses"
+    ADD CONSTRAINT "abuse_image_addresses_pkey" PRIMARY KEY ("evidence_id");
+
+
+
 ALTER TABLE ONLY "public"."abuse_image_evidence"
     ADD CONSTRAINT "abuse_image_evidence_pkey" PRIMARY KEY ("id");
 
@@ -83307,6 +83554,10 @@ ALTER TABLE ONLY "public"."writing_prompts"
 
 
 
+CREATE INDEX "abuse_image_addresses_user_id_idx" ON "public"."abuse_image_addresses" USING "btree" ("user_id");
+
+
+
 CREATE INDEX "abuse_image_evidence_case_id_idx" ON "public"."abuse_image_evidence" USING "btree" ("case_id");
 
 
@@ -84939,6 +85190,10 @@ CREATE UNIQUE INDEX "writing_prompts_one_per_start_day" ON "public"."writing_pro
 
 
 
+CREATE OR REPLACE TRIGGER "abuse_image_addresses_refuse_user_id_change" BEFORE UPDATE ON "public"."abuse_image_addresses" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"();
+
+
+
 CREATE OR REPLACE TRIGGER "abuse_image_evidence_refuse_user_id_change" BEFORE UPDATE ON "public"."abuse_image_evidence" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"();
 
 
@@ -85695,6 +85950,10 @@ CREATE OR REPLACE TRIGGER "messages_set_updated_at" BEFORE UPDATE ON "public"."m
 
 
 
+CREATE OR REPLACE TRIGGER "moderated_items_drop_abuse_image_addresses" AFTER UPDATE OF "restored_at" ON "public"."moderated_items" FOR EACH ROW WHEN ((("new"."item_type" = 'picture'::"public"."reportable_type") AND ("old"."restored_at" IS NULL) AND ("new"."restored_at" IS NOT NULL))) EXECUTE FUNCTION "public"."drop_addresses_on_restored_picture"();
+
+
+
 CREATE OR REPLACE TRIGGER "moderated_items_refresh_writer_rank" AFTER INSERT OR UPDATE ON "public"."moderated_items" FOR EACH ROW EXECUTE FUNCTION "public"."moderated_items_refresh_writer_rank"();
 
 
@@ -85928,6 +86187,10 @@ CREATE OR REPLACE TRIGGER "safety_contacts_set_updated_at" BEFORE UPDATE ON "pub
 
 
 CREATE OR REPLACE TRIGGER "sanctions_close_for_good" AFTER INSERT OR UPDATE OF "lifted_at" ON "public"."sanctions" FOR EACH ROW EXECUTE FUNCTION "public"."sanctions_close_for_good"();
+
+
+
+CREATE OR REPLACE TRIGGER "sanctions_drop_abuse_image_addresses" AFTER UPDATE OF "lifted_at" ON "public"."sanctions" FOR EACH ROW WHEN ((("new"."kind" = 'ban'::"public"."sanction_kind") AND ("old"."lifted_at" IS NULL) AND ("new"."lifted_at" IS NOT NULL))) EXECUTE FUNCTION "public"."drop_addresses_on_lifted_ban"();
 
 
 
@@ -86452,6 +86715,16 @@ CREATE OR REPLACE TRIGGER "writing_habits_set_updated_at" BEFORE UPDATE ON "publ
 
 
 CREATE OR REPLACE TRIGGER "writing_prompts_set_updated_at" BEFORE UPDATE ON "public"."writing_prompts" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+ALTER TABLE ONLY "public"."abuse_image_addresses"
+    ADD CONSTRAINT "abuse_image_addresses_evidence_id_fkey" FOREIGN KEY ("evidence_id") REFERENCES "public"."abuse_image_evidence"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."abuse_image_addresses"
+    ADD CONSTRAINT "abuse_image_addresses_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
@@ -88874,10 +89147,25 @@ CREATE POLICY "a student reads their own assignment reminders" ON "public"."assi
 
 
 
+ALTER TABLE "public"."abuse_image_addresses" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "abuse_image_addresses_no_client" ON "public"."abuse_image_addresses" FOR SELECT TO "authenticated" USING (false);
+
+
+
+COMMENT ON POLICY "abuse_image_addresses_no_client" ON "public"."abuse_image_addresses" IS 'Allows nobody: every look must go through a function that logs it (S1-E10-23).';
+
+
+
 ALTER TABLE "public"."abuse_image_evidence" ENABLE ROW LEVEL SECURITY;
 
 
-CREATE POLICY "abuse_image_evidence_select_safeguarding" ON "public"."abuse_image_evidence" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('safeguarding'::"text", 'view'::"text") AS "staff_may"));
+CREATE POLICY "abuse_image_evidence_no_client" ON "public"."abuse_image_evidence" FOR SELECT TO "authenticated" USING (false);
+
+
+
+COMMENT ON POLICY "abuse_image_evidence_no_client" ON "public"."abuse_image_evidence" IS 'Allows nobody: every look must go through a function that logs it (S1-E10-23).';
 
 
 
@@ -91415,6 +91703,23 @@ GRANT ALL ON FUNCTION "public"."about_cover_wall"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."abuse_image_address_keep_time"() FROM PUBLIC;
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."abuse_image_evidence" TO "service_role";
+GRANT SELECT ON TABLE "public"."abuse_image_evidence" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."abuse_image_addresses_held"("evidence" "public"."abuse_image_evidence") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."abuse_image_addresses_of"("target_evidence_id" "uuid") FROM PUBLIC;
+
+
+
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."cases" TO "service_role";
 GRANT SELECT ON TABLE "public"."cases" TO "authenticated";
 
@@ -92821,8 +93126,8 @@ GRANT ALL ON FUNCTION "public"."admin_set_custom_role_holder"("target_user_id" "
 
 
 
-REVOKE ALL ON FUNCTION "public"."admin_set_evidence_hold"("evidence_id" "uuid", "should_hold" boolean, "reason_given" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."admin_set_evidence_hold"("evidence_id" "uuid", "should_hold" boolean, "reason_given" "text") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."admin_set_evidence_hold"("evidence_id" "uuid", "should_hold" boolean, "reason_given" "text", "police_requested_on" "date", "police_name" "text", "police_reference" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_evidence_hold"("evidence_id" "uuid", "should_hold" boolean, "reason_given" "text", "police_requested_on" "date", "police_name" "text", "police_reference" "text") TO "authenticated";
 
 
 
@@ -95136,6 +95441,14 @@ GRANT ALL ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_d
 
 
 
+REVOKE ALL ON FUNCTION "public"."drop_addresses_on_lifted_ban"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."drop_addresses_on_restored_picture"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."drop_old_sign_up_ip_tokens"() FROM PUBLIC;
 
 
@@ -96093,6 +96406,10 @@ REVOKE ALL ON FUNCTION "public"."join_waitlist_at_sign_up"("new_user_id" "uuid",
 
 
 REVOKE ALL ON FUNCTION "public"."jsonb_values_text"("document" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."keep_abuse_image_addresses"("target_evidence_id" "uuid") FROM PUBLIC;
 
 
 
@@ -97543,6 +97860,10 @@ REVOKE ALL ON FUNCTION "public"."order_timeline_json"("target" "public"."cases")
 
 
 
+REVOKE ALL ON FUNCTION "public"."other_abuse_image_address_case"("target_evidence_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."own_forum_post_for_change"("post_id" "uuid") FROM PUBLIC;
 
 
@@ -97951,6 +98272,10 @@ GRANT ALL ON FUNCTION "public"."published_interface_text"("wanted_locale" "text"
 
 
 REVOKE ALL ON FUNCTION "public"."published_order"("target_story_id" "uuid", "chapter_codes" "text"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."purge_abuse_image_addresses"() FROM PUBLIC;
 
 
 
@@ -98890,11 +99215,6 @@ REVOKE ALL ON FUNCTION "public"."run_waitlist_alert_worker"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."running_comment_pause"("story" "public"."stories") FROM PUBLIC;
-
-
-
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."abuse_image_evidence" TO "service_role";
-GRANT SELECT ON TABLE "public"."abuse_image_evidence" TO "authenticated";
 
 
 
@@ -101271,6 +101591,11 @@ GRANT ALL ON FUNCTION "public"."written_language_for"("code" "text") TO "authent
 REVOKE ALL ON FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" integer, "on_date" "date") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" integer, "on_date" "date") TO "anon";
 GRANT ALL ON FUNCTION "public"."youngest_age"("birth_year" integer, "birth_month" integer, "on_date" "date") TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."abuse_image_addresses" TO "service_role";
+GRANT SELECT ON TABLE "public"."abuse_image_addresses" TO "authenticated";
 
 
 
