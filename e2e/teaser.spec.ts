@@ -309,7 +309,7 @@ test.describe('the web teaser and link previews (S1-E4-04)', () => {
           const page = await context.newPage();
           await test.step(`${notice.name} at ${width} px, ${theme}`, async () => {
             await checkScreen(page, { address: chapterAddress, width, theme, language: 'en' });
-            await expect(page.locator('main').getByText(notice.button)).toBeVisible();
+            await expect(page.locator('main').getByText(notice.button, { exact: true })).toBeVisible();
           });
           await page.close();
         }
