@@ -12,7 +12,8 @@ content, and authorities send removal orders here (story S1-E10-02; DSA art. 16;
 - `components/NoticeReceived.tsx`: the reference and the time of receipt after sending.
 - `lib/noticeDraft.ts`: the answers, what is missing and the request they become.
 - `hooks/useNoticeForm.ts` and `api/notice.ts`: the send to `POST /api/notice`
-  (`server/notice.ts`), which signs it and calls `submit_public_notice()`.
+  (`server/notice.ts`), which signs it and calls `submit_public_notice()`. Every report is saved; past the limit only the
+  receipt stops (S1-E10-19) and `NoticeReceived` shows the support address.
 
 The texts are the `notices` namespace, registered when the page opens
 (`registerNoticeTranslations.ts`).

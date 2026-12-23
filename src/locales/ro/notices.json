@@ -55,7 +55,7 @@
     "body": "Referința {{reference}}, primită la {{time}}.",
     "emailed": "Confirmare trimisă la {{email}}. Un om va citi raportarea și îți va trimite decizia prin email.",
     "noEmail": "Un om va citi raportarea. Fără email, nu putem răspunde.",
-    "unsent": "Raportare salvată, dar confirmarea nu s-a trimis. Păstrează referința de mai sus.",
+    "unsent": "Raportare salvată, dar confirmarea nu s-a trimis. Păstrează referința de mai sus. Pentru completări, scrie la {{supportEmail}}.",
     "orderBody": "Referința {{reference}}. Primit: {{time}}. Persoana de gardă a fost alertată.",
     "again": "Trimite altă raportare",
     "home": "Înapoi la {{productName}}"

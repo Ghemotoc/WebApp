@@ -57,7 +57,7 @@ describe('the Report a bug panel', () => {
   });
 
   it('sends a bug report with its kind and the page details, then says thank you', async () => {
-    vi.mocked(sendContactMessage).mockResolvedValue({ reference: '#1042' });
+    vi.mocked(sendContactMessage).mockResolvedValue({ reference: '#1042', acknowledged: true });
     const box = await openPanel();
     fireEvent.click(screen.getByRole('radio', { name: 'An idea' }));
     fireEvent.change(box, { target: { value: 'A dark cover would be nice.' } });

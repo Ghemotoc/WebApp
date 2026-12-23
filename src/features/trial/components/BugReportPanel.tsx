@@ -76,7 +76,7 @@ export function BugReportPanel({ isOpen, onClose }: BugReportPanelProps) {
         <BugReportForm
           key={formNumber}
           isSending={report.isSending}
-          hasFailed={report.hasFailed}
+          failure={report.failure}
           onSend={report.send}
           onCancel={onClose}
         />

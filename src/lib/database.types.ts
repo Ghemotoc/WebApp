@@ -7715,6 +7715,31 @@ export type Database = {
           },
         ];
       };
+      public_form_sends: {
+        Row: {
+          address_key: string;
+          created_at: string;
+          form_name: string;
+          id: string;
+          sender_key: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          address_key: string;
+          created_at?: string;
+          form_name: string;
+          id?: string;
+          sender_key?: string | null;
+        };
+        Update: {
+          address_key?: string;
+          created_at?: string;
+          form_name?: string;
+          id?: string;
+          sender_key?: string | null;
+        };
+        Relationships: [];
+      };
       public_notices: {
         Row: {
           authority_name: string | null;
@@ -19268,6 +19293,8 @@ export type Database = {
         };
         Returns: Json;
       };
+      public_form_address_key: { Args: { email: string; form_name: string }; Returns: string };
+      public_form_inbox: { Args: { email: string }; Returns: string };
       public_forum_highlights: { Args: { wanted_language?: string }; Returns: Json };
       public_notice_payload_is_signed: {
         Args: { payload: string; signature: string };
@@ -19350,6 +19377,7 @@ export type Database = {
       purge_old_staff_recent_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_staff_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_support_tickets: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_public_form_sends: { Args: Record<PropertyKey, never>; Returns: number };
       purge_rate_limit_events: { Args: Record<PropertyKey, never>; Returns: number };
       purge_sent_emails: { Args: Record<PropertyKey, never>; Returns: number };
       purge_story_archives: { Args: Record<PropertyKey, never>; Returns: number };
@@ -21819,6 +21847,7 @@ export type Database = {
         Args: { payload: string; signature: string };
         Returns: {
           notice_reference: string;
+          receipt_allowed: boolean;
           received_at: string;
         }[];
       };
@@ -21919,6 +21948,10 @@ export type Database = {
       take_book_details: {
         Args: { item_id: string; item_kind: string; new_home_id: string };
         Returns: Json;
+      };
+      take_public_form_send: {
+        Args: { email: string; form_name: string; sender_key: string };
+        Returns: boolean;
       };
       take_rate_limit: { Args: { action: string }; Returns: undefined };
       teacher_check_can_ask: {

@@ -31,14 +31,20 @@ function recorder() {
 }
 
 /** A fake database answering submit_public_notice(), keeping what it was sent. */
-function fakeDatabase(reference: string, status = 200) {
+function fakeDatabase(reference: string, status = 200, receiptAllowed = true) {
   const calls: { payload: string; signature: string }[] = [];
   vi.stubGlobal(
     'fetch',
     vi.fn(async (_url: string, init: RequestInit) => {
       calls.push(JSON.parse(String(init.body)) as { payload: string; signature: string });
       return new Response(
-        JSON.stringify([{ notice_reference: reference, received_at: '2026-10-25T09:00:00Z' }]),
+        JSON.stringify([
+          {
+            notice_reference: reference,
+            received_at: '2026-10-25T09:00:00Z',
+            receipt_allowed: receiptAllowed,
+          },
+        ]),
         { status },
       );
     }),
@@ -144,6 +150,38 @@ describe('the public report form handler', () => {
     expect(mail.sent[1]?.subject).toContain('act within one hour');
   });
 
+  it('saves a notice past the limit, sends no receipt and says so (S1-E10-19)', async () => {
+    const calls = fakeDatabase('N-000008', 200, false);
+    const mail = recorder();
+    const response = await handleNotice(postJson(notice), options(mail.sendEmail));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({
+      reference: 'N-000008',
+      receivedAt: '2026-10-25T09:00:00Z',
+      acknowledged: false,
+    });
+    expect(calls).toHaveLength(1);
+    expect(mail.sent).toHaveLength(0);
+  });
+
+  it('tells our inbox about a removal order past the limit, and only the inbox (S1-E10-19)', async () => {
+    fakeDatabase('TCO-0009', 200, false);
+    const mail = recorder();
+    const response = await handleNotice(postJson(order), options(mail.sendEmail));
+    expect(await response.json()).toMatchObject({ reference: 'TCO-0009', acknowledged: false });
+    expect(mail.sent.map((email) => email.to)).toEqual(['help@example.test']);
+  });
+
+  it('signs the connection’s scrambled value with the notice, never the address', async () => {
+    const calls = fakeDatabase('N-000009');
+    const request = postJson(notice);
+    request.headers.set('CF-Connecting-IP', '203.0.113.7');
+    await handleNotice(request, { ...options(recorder().sendEmail), ipSecret: 'ip-secret' });
+    const fields = JSON.parse(calls[0]?.payload ?? '{}') as { senderKey?: string };
+    expect(fields.senderKey).toMatch(/^[0-9a-f]{64}$/);
+    expect(calls[0]?.payload).not.toContain('203.0.113.7');
+  });
+
   it('says it is unavailable when the secret is missing, and still answers when an email fails', async () => {
     fakeDatabase('N-000005');
     const noSecret = { ...options(recorder().sendEmail), secret: undefined };
@@ -192,7 +230,7 @@ describe('the pieces', () => {
         goodFaith: true,
         language: 'ro',
       },
-      { reference: 'N-000007', receivedAt: '2026-10-25T09:00:00Z' },
+      { reference: 'N-000007', receivedAt: '2026-10-25T09:00:00Z', mayEmailNotifier: true },
       { supportEmail: 'help@example.test', productName: 'Example' },
     );
     expect(emails[0]?.subject).toContain('Am primit raportarea ta');

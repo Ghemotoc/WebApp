@@ -49267,6 +49267,47 @@ COMMENT ON FUNCTION "public"."public_character_json"("target_character" "public"
 
 
 
+CREATE OR REPLACE FUNCTION "public"."public_form_address_key"("form_name" "text", "email" "text") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select encode(extensions.hmac('form-address:' || public.public_form_inbox(email), secrets.decrypted_secret, 'sha256'), 'hex')
+  from vault.decrypted_secrets as secrets
+  where secrets.name = case form_name when 'contact' then 'support_ticket_secret' else 'public_notice_secret' end
+    and secrets.decrypted_secret <> '';
+$$;
+
+
+ALTER FUNCTION "public"."public_form_address_key"("form_name" "text", "email" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."public_form_address_key"("form_name" "text", "email" "text") IS 'Internal: the keyed hash a public form counts an address under, never the address (S1-E10-19).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."public_form_inbox"("email" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+      when parts.domain in ('gmail.com', 'googlemail.com')
+        then replace(parts.name, '.', '') || '@gmail.com'
+      else parts.name || '@' || parts.domain
+    end
+  from (
+    select split_part(split_part(lower(btrim(email)), '@', 1), '+', 1) as name,
+           split_part(lower(btrim(email)), '@', 2) as domain
+  ) as parts;
+$$;
+
+
+ALTER FUNCTION "public"."public_form_inbox"("email" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."public_form_inbox"("email" "text") IS 'Internal: one spelling for every way to write the same inbox, only for counting (S1-E10-19).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."public_forum_highlights"("wanted_language" "text" DEFAULT 'ro'::"text") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -50571,6 +50612,27 @@ ALTER FUNCTION "public"."purge_old_support_tickets"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."purge_old_support_tickets"() IS 'Job: deletes support tickets closed or solved more than support_ticket_keep_years (2) ago (S1-E11-13 criterion 14).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."purge_public_form_sends"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  removed integer;
+begin
+  delete from public.public_form_sends where created_at < now() - interval '24 hours';
+  get diagnostics removed = row_count;
+  return removed;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_public_form_sends"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_public_form_sends"() IS 'Deletes the public forms'' counts older than 24 hours; pg_cron runs it nightly (S1-E10-19).';
 
 
 
@@ -70405,6 +70467,10 @@ begin
   end if;
   -- Step 2: who wrote, and in which language (MARKETS-2a: sv, da, nb read in English).
   sender_email := btrim(fields ->> 'email');
+  -- Step 2b (FORM-LIMIT-1): past the limit nothing is saved, so our server sends no email either.
+  if not public.take_public_form_send('contact', sender_email, fields ->> 'senderKey') then
+    raise exception 'Too many messages in a short time.' using errcode = 'program_limit_exceeded';
+  end if;
   sender_language := public.written_language_for(fields ->> 'language');
   sender_account_id := public.account_for_email(sender_email);
   -- Step 3: the ticket, its first message and the first history line.
@@ -70480,7 +70546,7 @@ COMMENT ON FUNCTION "public"."submit_guardian_age_proof"("token" "text", "is_gua
 
 
 
-CREATE OR REPLACE FUNCTION "public"."submit_public_notice"("payload" "text", "signature" "text") RETURNS TABLE("notice_reference" "text", "received_at" timestamp with time zone)
+CREATE OR REPLACE FUNCTION "public"."submit_public_notice"("payload" "text", "signature" "text") RETURNS TABLE("notice_reference" "text", "received_at" timestamp with time zone, "receipt_allowed" boolean)
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -70490,6 +70556,7 @@ declare
   matched record;
   new_notice public.public_notices;
   new_case_id uuid;
+  may_send_receipt boolean := true;
 begin
   -- Step 1: only a payload our server signed.
   if not public.public_notice_payload_is_signed(payload, signature) then
@@ -70531,7 +70598,19 @@ begin
   if notice_kind = 'removal_order' then
     insert into public.on_call_alerts (kind, case_id, notice_id) values ('removal_order', new_case_id, new_notice.id);
   end if;
-  return query select new_notice.reference, new_notice.received_at;
+  -- Step 6 (FORM-LIMIT-1): the notice is saved whatever the count says (DSA art. 16; Regulation (EU)
+  -- 2021/784 art. 15). Only the receipt to the typed address stops past the limit.
+  if new_notice.notifier_email is not null then
+    -- A count that breaks must never undo the notice, so its error only stops the receipt. The
+    -- warning goes to the database log, with the error's code and nothing personal.
+    begin
+      may_send_receipt := public.take_public_form_send('report', new_notice.notifier_email, fields ->> 'senderKey');
+    exception when others then
+      raise warning 'The form limit could not count a notice (%).', sqlstate;
+      may_send_receipt := false;
+    end;
+  end if;
+  return query select new_notice.reference, new_notice.received_at, may_send_receipt;
 end;
 $$;
 
@@ -70539,7 +70618,7 @@ $$;
 ALTER FUNCTION "public"."submit_public_notice"("payload" "text", "signature" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."submit_public_notice"("payload" "text", "signature" "text") IS 'Saves a notice or an authority removal order from the public form; only a payload signed by our server (S1-E10-02).';
+COMMENT ON FUNCTION "public"."submit_public_notice"("payload" "text", "signature" "text") IS 'Saves a notice or an authority removal order from the public form, always, and says whether its receipt may be emailed; only a payload signed by our server (S1-E10-02; S1-E10-19).';
 
 
 
@@ -71136,6 +71215,59 @@ ALTER FUNCTION "public"."take_parent_paragraph"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."take_parent_paragraph"() IS 'Trigger: a reply takes its comment''s paragraph and chosen words (S1-E6-06, READER-SELECT).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."take_public_form_send"("form_name" "text", "email" "text", "sender_key" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  this_address text := public.public_form_address_key(take_public_form_send.form_name, email);
+  -- A value of the wrong shape counts as none: the address limit still holds.
+  this_sender text := substring(take_public_form_send.sender_key from '^[0-9a-f]{64}$');
+  last_hour timestamptz := now() - interval '1 hour';
+  address_hour integer;
+  address_day integer;
+  sender_hour integer;
+  sender_day integer;
+begin
+  -- Step 1: one message at a time per address and per connection, so two at the same moment can't
+  -- both read the count before either is written. Everyone locks the address first, then the
+  -- connection, so two messages never wait for each other. The locks go when the message is saved.
+  perform pg_advisory_xact_lock(hashtextextended('form-address:' || form_name || this_address, 0));
+  if this_sender is not null then
+    perform pg_advisory_xact_lock(hashtextextended('form-sender:' || form_name || this_sender, 0));
+  end if;
+  -- Step 2: what this address got in the last hour and the last 24 hours.
+  select count(*) filter (where sends.created_at > last_hour), count(*) into address_hour, address_day
+  from public.public_form_sends as sends
+  where sends.form_name = take_public_form_send.form_name and sends.address_key = this_address
+    and sends.created_at > now() - interval '24 hours';
+  -- Step 3: the same for the connection; without one nothing matches and the counts are 0.
+  select count(*) filter (where sends.created_at > last_hour), count(*) into sender_hour, sender_day
+  from public.public_form_sends as sends
+  where sends.form_name = take_public_form_send.form_name and sends.sender_key = this_sender
+    and sends.created_at > now() - interval '24 hours';
+  -- Step 4: any full count says no.
+  if address_hour >= public.keep_setting('public_form_hourly_limit_address', 5)
+    or address_day >= public.keep_setting('public_form_daily_limit_address', 10)
+    or sender_hour >= public.keep_setting('public_form_hourly_limit_sender', 20)
+    or sender_day >= public.keep_setting('public_form_daily_limit_sender', 60) then
+    return false;
+  end if;
+  -- Step 5: count this one.
+  insert into public.public_form_sends (form_name, address_key, sender_key)
+  values (take_public_form_send.form_name, this_address, this_sender);
+  return true;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."take_public_form_send"("form_name" "text", "email" "text", "sender_key" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."take_public_form_send"("form_name" "text", "email" "text", "sender_key" "text") IS 'Internal: counts one message from a public form and says whether its receipt may leave (S1-E10-19).';
 
 
 
@@ -78376,6 +78508,26 @@ COMMENT ON COLUMN "public"."prompt_picks"."user_id" IS 'The staff member who pic
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."public_form_sends" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "form_name" "text" NOT NULL,
+    "address_key" "text" NOT NULL,
+    "sender_key" "text",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "public_form_sends_address_shape" CHECK (("address_key" ~ '^[0-9a-f]{64}$'::"text")),
+    CONSTRAINT "public_form_sends_form_known" CHECK (("form_name" = ANY (ARRAY['contact'::"text", 'report'::"text"]))),
+    CONSTRAINT "public_form_sends_sender_shape" CHECK (("sender_key" ~ '^[0-9a-f]{64}$'::"text"))
+);
+
+
+ALTER TABLE "public"."public_form_sends" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."public_form_sends" IS 'kind: platform
+One row per message that counted towards the public forms'' limit: the form, the time and two keyed hashes, never an address or an IP address; removed within two days (S1-E10-19).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."quote_cards" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -81220,6 +81372,11 @@ ALTER TABLE ONLY "public"."prompt_picks"
 
 
 
+ALTER TABLE ONLY "public"."public_form_sends"
+    ADD CONSTRAINT "public_form_sends_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."public_notices"
     ADD CONSTRAINT "public_notices_pkey" PRIMARY KEY ("id");
 
@@ -82908,6 +83065,18 @@ CREATE INDEX "prompt_picks_story_idx" ON "public"."prompt_picks" USING "btree" (
 
 
 CREATE INDEX "prompt_picks_user_idx" ON "public"."prompt_picks" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "public_form_sends_address_idx" ON "public"."public_form_sends" USING "btree" ("form_name", "address_key", "created_at");
+
+
+
+CREATE INDEX "public_form_sends_created_idx" ON "public"."public_form_sends" USING "btree" ("created_at");
+
+
+
+CREATE INDEX "public_form_sends_sender_idx" ON "public"."public_form_sends" USING "btree" ("form_name", "sender_key", "created_at");
 
 
 
@@ -88924,6 +89093,17 @@ CREATE POLICY "prompt_picks_select_hub_staff" ON "public"."prompt_picks" FOR SEL
 
 
 COMMENT ON POLICY "prompt_picks_select_hub_staff" ON "public"."prompt_picks" IS 'Allows staff with the contests area, who run the Writers'' hub, to read the picks; members read them only through hub_prompt_picks() (NEWLOOK-3c).';
+
+
+
+ALTER TABLE "public"."public_form_sends" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "public_form_sends_select_service" ON "public"."public_form_sends" FOR SELECT TO "service_role" USING (true);
+
+
+
+COMMENT ON POLICY "public_form_sends_select_service" ON "public"."public_form_sends" IS 'Allows only the service role to read the counts; visitors, members and staff have no access (S1-E10-19).';
 
 
 
@@ -96331,6 +96511,14 @@ REVOKE ALL ON FUNCTION "public"."public_character_json"("target_character" "publ
 
 
 
+REVOKE ALL ON FUNCTION "public"."public_form_address_key"("form_name" "text", "email" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."public_form_inbox"("email" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."public_forum_highlights"("wanted_language" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."public_forum_highlights"("wanted_language" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."public_forum_highlights"("wanted_language" "text") TO "authenticated";
@@ -96504,6 +96692,10 @@ REVOKE ALL ON FUNCTION "public"."purge_old_staff_records"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."purge_old_support_tickets"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."purge_public_form_sends"() FROM PUBLIC;
 
 
 
@@ -99185,6 +99377,10 @@ REVOKE ALL ON FUNCTION "public"."take_book_details"("item_kind" "text", "item_id
 
 
 
+REVOKE ALL ON FUNCTION "public"."take_public_form_send"("form_name" "text", "email" "text", "sender_key" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."take_rate_limit"("action" "text") FROM PUBLIC;
 
 
@@ -100239,6 +100435,10 @@ GRANT SELECT ON TABLE "public"."profile_staff_changes" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."prompt_picks" TO "service_role";
 GRANT SELECT ON TABLE "public"."prompt_picks" TO "authenticated";
+
+
+
+GRANT SELECT,REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."public_form_sends" TO "service_role";
 
 
 

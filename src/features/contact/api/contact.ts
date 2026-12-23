@@ -17,7 +17,7 @@ import {
 } from '@/schemas/contact';
 
 /** Why a message wasn't sent, in words the form can explain. */
-export type ContactFailure = 'invalid' | 'unsent' | 'unreachable';
+export type ContactFailure = 'invalid' | 'limited' | 'unsent' | 'unreachable';
 
 /** The error a refused message throws. */
 export class ContactError extends Error {
@@ -58,8 +58,8 @@ export async function senderIdentity(
  * Sends the message.
  *
  * @param message - the checked message
- * @returns the reference to quote
- * Errors: throws ContactError: invalid (400), unsent (the email service failed, 502) or unreachable.
+ * @returns the reference to quote and whether a copy went to the sender
+ * Errors: throws ContactError: invalid (400), limited (429, too many in a short time), unsent (the email service failed, 502) or unreachable.
  */
 export async function sendContactMessage(message: ContactRequest): Promise<ContactResponse> {
   let response: Response;
@@ -73,6 +73,7 @@ export async function sendContactMessage(message: ContactRequest): Promise<Conta
     throw new ContactError('unreachable');
   }
   if (response.status === 400) throw new ContactError('invalid');
+  if (response.status === 429) throw new ContactError('limited');
   if (!response.ok) throw new ContactError('unsent');
   const parsed = contactResponseSchema.safeParse(await response.json().catch(() => null));
   if (!parsed.success) throw new ContactError('unreachable');

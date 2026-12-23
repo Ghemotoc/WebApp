@@ -1427,7 +1427,10 @@ footer "Contact us" · Settings › Legal · /legal/contact "Write to us" · "As
   ▼
 functions/api/contact.ts (Cloudflare) · server/pages-functions-plugin.ts (locally)
   │  server/contact.ts handleContact(): the same zod schema → a filled honeypot gets a reference
-  │  and nothing is sent → reference C-<year>-<4 digits> (never stored) → two plain-text emails:
+  │  and nothing is sent → submit_contact_ticket() counts it (S1-E10-19: take_public_form_send(),
+  │  by address and by connection from server/form-sender.ts) → past the limit: 429, nothing saved
+  │  or sent → the ticket's number, or C-<year>-<4 digits> when nothing could be saved → two emails,
+  │  the sender's only when the message was counted:
   │    staff: "[C-2026-0482] Account problem", the message, "@handle (user ID …)" or "not signed in",
   │           reply-to the sender
   │    sender: "We've received your message (C-2026-0482)", "we reply within one month"
@@ -1435,7 +1438,7 @@ functions/api/contact.ts (Cloudflare) · server/pages-functions-plugin.ts (local
 Brevo's HTTP API (BREVO_API_KEY, by hand) on Cloudflare · Mailpit (http://127.0.0.1:54324) locally
 ```
 
-No table, no log: the message, the email and the IP address are never stored (ADR 0006). Abuse: the honeypot here and a Cloudflare rate-limit rule on `/api/contact`, set by hand (`docs/runbooks/contact-form.md`).
+The message is kept as a support ticket (S1-E11-13); nothing is logged and the IP address is never stored. Abuse: the honeypot and the database's limit (S1-E10-19): `public_form_sends` holds one row per counted message, two keyed hashes and a time, emptied every night by `purge_public_form_sends()` (`docs/runbooks/contact-form.md`).
 
 ## Reporting without an account and removal orders (S1-E10-02)
 
@@ -1457,6 +1460,8 @@ submit_public_notice() (…_s1_e10_02_public_notices.sql)
   │  N-000123 or TCO-0001 reference → item_for_public_address() matches /s/…, /s/…/<code>, /u/…
   │  → attach_notice_to_case(): opens or joins the item's case (an order: one hour from receipt)
   │  → an order logs on_call_alerts at once (the phone alert is S1-E10-09)
+  │  → take_public_form_send() counts the typed address (S1-E10-19); past the limit the notice stays
+  │  saved and receipt_allowed is false, so no receipt goes to that address
   ▼
 server/notice.ts emails the acknowledgement (reference and time of receipt) and, for an order,
 the support inbox. Staff: the case page's "From the public form" (admin_case_notices), the queue's

@@ -33,10 +33,12 @@
   "sent": {
     "heading": "Message sent",
     "body": "A receipt with reference {{reference}} is on its way. Keep it for follow-ups.",
+    "bodyWithoutReceipt": "The message arrived, but no receipt went out. Keep the reference {{reference}} for follow-ups.",
     "again": "Send another message"
   },
   "failures": {
     "invalid": "The message was refused. Check the fields and try again.",
+    "limited": "Too many messages in a short time. Try again in an hour or email {{supportEmail}}.",
     "unsent": "Couldn’t send. Try again in a few minutes or email {{supportEmail}}.",
     "unreachable": "Couldn’t reach our server. Try again."
   },

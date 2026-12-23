@@ -6,6 +6,12 @@
  * ticket's number (#1042), when SUPPORT_TICKET_SECRET is set; without it, or if the database
  * can't be reached, the old reference (C-<year>-<4 digits>, never stored) keeps the form working.
  *
+ * The limit (S1-E10-19, FORM-LIMIT-1): the database counts each message by the typed address and by
+ * the connection before it saves it. No email leaves before it said yes. Past the limit the answer
+ * is 429 and nothing is saved or sent. When nothing could be saved, nothing was counted either, so
+ * only our own inbox gets the message and the typed address gets no copy: nobody can use this form
+ * to fill a stranger's inbox.
+ *
  * What it does: checks the message against the shared schema (src/schemas/contact.ts), drops a
  * bot that filled the hidden "website" field (Q10d), makes a reference (C-<year>-<4 digits>,
  * never stored: it is only in the two emails, Q10c), and hands both emails to the sender it is
@@ -21,6 +27,7 @@
  */
 import { contactRequestSchema, type ContactRequest } from '../src/schemas/contact';
 
+import { formSenderKey } from './form-sender';
 import { hmacHex } from './signup-context';
 import { withLetterLayout } from './letter-email';
 
@@ -62,6 +69,8 @@ export interface ContactOptions {
    * support_ticket_secret). Left out, or with an empty secret, no ticket is saved.
    */
   tickets?: { supabaseUrl: string; anonKey: string; secret: string | undefined };
+  /** IP_SCRAMBLE_SECRET, for counting by connection; without it only the address counts. */
+  ipSecret?: string;
   /** Picks the 4-digit part of the reference; passed in so tests are exact. */
   randomDigits?: () => string;
   now?: Date;
@@ -140,6 +149,23 @@ export function makeContactReference(now: Date, randomDigits: () => string): str
   return `C-${String(now.getUTCFullYear())}-${randomDigits()}`;
 }
 
+/** What became of the ticket: its reference, refused by the limit, or not saved at all. */
+export type TicketResult = { reference: string } | 'limited' | 'unsaved';
+
+/** The database's error code for "too many in a short time" (54000, program_limit_exceeded). */
+const limitErrorCode = '54000';
+
+/**
+ * Reads a refusal from the database.
+ *
+ * @param response - an answer that isn't a success
+ * @returns 'limited' when the limit refused the message (S1-E10-19), else 'unsaved'
+ */
+async function readRefusal(response: Response): Promise<TicketResult> {
+  const problem = (await response.json().catch(() => null)) as { code?: unknown } | null;
+  return problem?.code === limitErrorCode ? 'limited' : 'unsaved';
+}
+
 /**
  * Saves the message as a support ticket through submit_contact_ticket(), signed so the database
  * knows it came through this server (S1-E11-13 criterion 1).
@@ -147,17 +173,19 @@ export function makeContactReference(now: Date, randomDigits: () => string): str
  * @param message - the checked message
  * @param tickets - the database and the secret
  * @param now - the current time, sent so the database can refuse an old copy
- * @returns the ticket's reference ("#1042"), or null when it couldn't be saved
+ * @param senderKey - the connection's scrambled value, signed with the rest, or undefined
+ * @returns the ticket's reference ("#1042"), 'limited' past the limit, or 'unsaved'
  * Errors: none thrown; a failure falls back to the old reference so the person is still answered.
  */
 export async function saveContactTicket(
   message: ContactRequest,
   tickets: NonNullable<ContactOptions['tickets']>,
   now: Date,
-): Promise<string | null> {
+  senderKey?: string,
+): Promise<TicketResult> {
   // Step 1: without the secret nothing can be saved.
   if (tickets.secret === undefined || tickets.secret === '' || tickets.supabaseUrl === '')
-    return null;
+    return 'unsaved';
   // Step 2: the fields the database reads, signed exactly as sent.
   const payload = JSON.stringify({
     topic: message.topic,
@@ -165,6 +193,7 @@ export async function saveContactTicket(
     email: message.email,
     language: message.language,
     sentAt: now.toISOString(),
+    senderKey,
   });
   try {
     const response = await fetch(`${tickets.supabaseUrl}/rest/v1/rpc/submit_contact_ticket`, {
@@ -176,12 +205,12 @@ export async function saveContactTicket(
       },
       body: JSON.stringify({ payload, signature: await hmacHex(payload, tickets.secret) }),
     });
-    if (!response.ok) return null;
+    if (!response.ok) return await readRefusal(response);
     // Step 3: the number the person quotes.
     const ticketNumber = (await response.json()) as unknown;
-    return typeof ticketNumber === 'number' ? `#${String(ticketNumber)}` : null;
+    return typeof ticketNumber === 'number' ? { reference: `#${String(ticketNumber)}` } : 'unsaved';
   } catch {
-    return null;
+    return 'unsaved';
   }
 }
 
@@ -212,13 +241,58 @@ export function staffEmail(
 }
 
 /**
+ * The sender's copy, in their language and the branded layout (server/letter-email.ts).
+ *
+ * @param message - the checked message
+ * @param reference - its reference
+ * @param options - the product name and the layout's footer
+ * @param siteUrl - the site the message came from
+ * @returns the email
+ */
+function acknowledgementEmail(
+  message: ContactRequest,
+  reference: string,
+  options: ContactOptions,
+  siteUrl: string,
+): OutgoingEmail {
+  const words = acknowledgements[message.language];
+  const plain = {
+    to: message.email,
+    subject: words.subject(reference, options.productName),
+    text: words.body(reference, options.productName),
+  };
+  return withLetterLayout(plain, message.language, { ...options, siteUrl });
+}
+
+/**
+ * Asks the database to count the message and save it as a ticket, in one call.
+ *
+ * @param request - the request, for the connection it came from
+ * @param message - the checked message
+ * @param options - the database and the secrets; without the database nothing is saved
+ * @param now - the time of the request
+ * @returns the ticket's reference, 'limited' past the limit, or 'unsaved'
+ */
+async function countAndSave(
+  request: Request,
+  message: ContactRequest,
+  options: ContactOptions,
+  now: Date,
+): Promise<TicketResult> {
+  if (options.tickets === undefined) return 'unsaved';
+  const senderKey = await formSenderKey(request, options.ipSecret, now);
+  return saveContactTicket(message, options.tickets, now, senderKey);
+}
+
+/**
  * Answers POST /api/contact.
  *
  * @param request - the request with the form's JSON
  * @param options - the inbox, the product name, how to send, and (for tests) the clock and digits
- * @returns 200 with { reference } (the ticket number when saved); 400 for a message that fails the
- *   schema; 200 with a made-up
- *   reference for a bot that filled the honeypot (it learns nothing); 502 when sending fails
+ * @returns 200 with { reference, acknowledged } (the ticket number when saved; acknowledged says
+ *   whether the sender's copy left); 400 for a message that fails the schema; 200 with a made-up
+ *   reference for a bot that filled the honeypot (it learns nothing); 429 past the limit, with
+ *   nothing saved or sent (S1-E10-19); 502 when our own inbox can't be reached
  * Errors: none thrown; nothing is logged (CLAUDE.md rule 12).
  */
 export async function handleContact(request: Request, options: ContactOptions): Promise<Response> {
@@ -235,31 +309,43 @@ export async function handleContact(request: Request, options: ContactOptions): 
   const message = parsed.data;
   // Step 2: a bot that filled the hidden field gets a reference and nothing is saved or sent (Q10d).
   if (message.website !== undefined && message.website !== '')
-    return json({ reference: makeContactReference(now, randomDigits) }, 200);
-  // Step 3: the support ticket, whose number is the reference (S1-E11-13), or the old reference.
-  const ticketReference =
-    options.tickets === undefined ? null : await saveContactTicket(message, options.tickets, now);
-  const reference = ticketReference ?? makeContactReference(now, randomDigits);
-  // Step 4: the two emails, from the product's own address.
+    return json({ reference: makeContactReference(now, randomDigits), acknowledged: true }, 200);
+  // Step 3: the limit and the support ticket, in one database call. Past the limit it stops here.
+  const ticket = await countAndSave(request, message, options, now);
+  if (ticket === 'limited') return json({ error: 'limited' }, 429);
+  // Step 4: the ticket's number is the reference (S1-E11-13), or the old one when none was saved.
+  const isCounted = ticket !== 'unsaved';
+  const reference = isCounted ? ticket.reference : makeContactReference(now, randomDigits);
+  // Step 5: our own inbox first, from the product's own address; without it the message is lost.
   const from: EmailSender = { name: `${options.productName} team`, email: options.supportEmail };
-  const acknowledgement = acknowledgements[message.language];
   try {
     await options.sendEmail(staffEmail(message, reference, options.supportEmail), from);
-    // The sender's copy gets the branded layout (server/letter-email.ts); staff's stays plain.
-    const plain = {
-      to: message.email,
-      subject: acknowledgement.subject(reference, options.productName),
-      text: acknowledgement.body(reference, options.productName),
-    };
-    const siteUrl = new URL(request.url).origin;
-    await options.sendEmail(
-      withLetterLayout(plain, message.language, { ...options, siteUrl }),
-      from,
-    );
   } catch {
     return json({ error: 'unsent' }, 502);
   }
-  return json({ reference }, 200);
+  // Step 6: the sender's copy, only for a message the database counted.
+  const siteUrl = new URL(request.url).origin;
+  const acknowledged =
+    isCounted &&
+    (await hasLeft(
+      options.sendEmail(acknowledgementEmail(message, reference, options, siteUrl), from),
+    ));
+  return json({ reference, acknowledged }, 200);
+}
+
+/**
+ * Waits for an email that may fail without losing the message: staff already have it.
+ *
+ * @param sending - the email on its way
+ * @returns true when it left, false when the email service refused it
+ */
+async function hasLeft(sending: Promise<void>): Promise<boolean> {
+  try {
+    await sending;
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /**

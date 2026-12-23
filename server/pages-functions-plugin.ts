@@ -480,6 +480,8 @@ function databaseHandlerFor(
         supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
         anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
         secret: process.env.NOTICE_SECRET,
+        // Counts messages by connection (S1-E10-19); a test sends CF-Connecting-IP itself.
+        ipSecret: process.env.IP_SCRAMBLE_SECRET,
         supportEmail: process.env.VITE_BRAND_SUPPORT_EMAIL ?? brandDefaults.supportEmail,
         productName: process.env.VITE_BRAND_NAME ?? brandDefaults.productName,
         sendEmail: sendWithMailpit('http://127.0.0.1:54324/api/v1'),
@@ -743,6 +745,8 @@ function handlerFor(
     // has, with today's values as the fallback (src/config/brand.ts).
     return (request) =>
       handleContact(request, {
+        // Counts messages by connection (S1-E10-19); a test sends CF-Connecting-IP itself.
+        ipSecret: process.env.IP_SCRAMBLE_SECRET,
         supportEmail: process.env.VITE_BRAND_SUPPORT_EMAIL ?? brandDefaults.supportEmail,
         productName: process.env.VITE_BRAND_NAME ?? brandDefaults.productName,
         // Support tickets (S1-E11-13): the local Supabase and the local secret.

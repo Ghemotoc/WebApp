@@ -9,6 +9,8 @@
  *   name, an email and the good-faith statement, each refused in plain words;
  * - a sent notice shows "Report received" with an N- reference and the time, and the visitor gets
  *   the acknowledgement email with the same reference;
+ * - past the limit a notice is still saved; only the receipt stops, and the page shows the
+ *   reference and the support address (S1-E10-19);
  * - child sexual content can be reported without a name or email;
  * - an authority's removal order needs no good-faith box and no waiting, gets a TCO- reference
  *   and the time of receipt, the authority and the support inbox are emailed, and the on-call
@@ -120,6 +122,35 @@ test.describe('public report form (S1-E10-02)', () => {
 
     const receipt = await waitForEmail(`notifier-${stamp}@example.com`, 15_000, reference);
     expect(receipt.Subject).toContain(`We've received your report (${reference})`);
+  });
+
+  test('a notice past the limit is saved, and the page is the receipt', async ({ page }) => {
+    const email = `limit-${stamp}@example.com`;
+    // Ten receipts already counted for this address in the last day (S1-E10-19).
+    runSql(`insert into public.public_form_sends (form_name, address_key)
+              select 'report', public.public_form_address_key('report', '${email}')
+              from generate_series(1, 10);`);
+    await openReportForm(page);
+    const form = page.getByRole('form', { name: 'Report illegal content' });
+    await form
+      .getByLabel('What kind of content is it? (required)')
+      .selectOption({ label: 'Copyright' });
+    await form
+      .getByLabel('Exact link to the content (required)')
+      .fill(`https://elsewhere.example/${stamp}/limit`);
+    await form.getByLabel('Why do you think it’s illegal? (required)').fill('One more copy.');
+    await form.getByLabel('Name (required)').fill('Ana Test');
+    await form.getByLabel('Email (required)').fill(email);
+    await form.getByLabel(/I believe, in good faith/).check();
+    await form.getByRole('button', { name: 'Send report' }).click();
+
+    const received = page.getByRole('region', { name: 'Report received' });
+    await expect(received).toContainText(/N-\d{6}/);
+    await expect(received).toContainText('Report saved, but the receipt didn’t send.');
+    await expect(received).toContainText(brand.supportEmail);
+    expect(
+      runSql(`select count(*) from public.public_notices where notifier_email = '${email}';`),
+    ).toBe('1');
   });
 
   test('child sexual content can be reported without a name or email', async ({ page }) => {

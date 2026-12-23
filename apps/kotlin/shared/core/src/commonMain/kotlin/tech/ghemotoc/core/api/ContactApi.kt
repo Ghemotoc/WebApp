@@ -77,4 +77,5 @@ data class ContactRequest(
 @Serializable
 data class ContactResponse(
     val reference: String,
+    val acknowledged: Boolean,
 )

@@ -53,7 +53,8 @@
     <!-- %1 = email -->
     <string name="notices__received__emailed">Receipt sent to %1$s. A person will read the report and email our decision.</string>
     <string name="notices__received__noEmail">A person will read the report. No email given, so we can’t write back.</string>
-    <string name="notices__received__unsent">Report saved, but the receipt didn’t send. Keep the reference above.</string>
+    <!-- %1 = supportEmail -->
+    <string name="notices__received__unsent">Report saved, but the receipt didn’t send. Keep the reference above. To add something, email %1$s.</string>
     <!-- %1 = reference, %2 = time -->
     <string name="notices__received__orderBody">Reference %1$s. Received: %2$s. The person on call is alerted.</string>
     <string name="notices__received__again">Send another report</string>
