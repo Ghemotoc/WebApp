@@ -20,6 +20,9 @@ package tech.ghemotoc.ui.navigation
 sealed interface AppRoute {
     val key: String
 
+    /** True for a screen that takes the whole phone: the frame hides its tab bar (board B02). */
+    val isFullScreen: Boolean get() = this is Chapter
+
     /** A story's page. @property storySlug the story's address, as get_story_page() takes it. */
     data class Story(val storySlug: String) : AppRoute {
         override val key: String get() = "$STORY/$storySlug"

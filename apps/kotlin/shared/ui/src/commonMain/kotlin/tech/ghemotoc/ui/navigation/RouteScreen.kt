@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import tech.ghemotoc.ui.reader.ReaderScreen
 import tech.ghemotoc.ui.story.AboutStoryScreen
 import tech.ghemotoc.ui.story.ContentsScreen
 import tech.ghemotoc.ui.story.StoryScreen
@@ -28,7 +29,7 @@ fun RouteScreen(route: AppRoute, modifier: Modifier = Modifier) {
         is AppRoute.Story -> StoryScreen(route.storySlug, modifier)
         is AppRoute.StoryAbout -> AboutStoryScreen(route.storySlug, modifier)
         is AppRoute.StoryContents -> ContentsScreen(route.storySlug, modifier)
-        is AppRoute.Chapter -> EmptyRouteScreen(modifier)
+        is AppRoute.Chapter -> ReaderScreen(route.storySlug, route.chapterCode, modifier)
         is AppRoute.Writer -> EmptyRouteScreen(modifier)
         AppRoute.Settings -> EmptyRouteScreen(modifier)
     }

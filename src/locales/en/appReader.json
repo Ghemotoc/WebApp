@@ -1,0 +1,19 @@
+{
+  "text": "Text",
+  "textButton": "Text size, page and font",
+  "page": "Page",
+  "pages": {
+    "paper": "Paper",
+    "white": "White",
+    "night": "Night"
+  },
+  "font": "Font",
+  "chapterDone": "Chapter done",
+  "poemDone": "Poem done",
+  "storyDone": "Story done",
+  "theEnd": "The end",
+  "contents": "Contents",
+  "about": "About this story",
+  "newerApp": "This page has details this version of the app can’t show. Update the app to read it.",
+  "textSize": "Text size"
+}

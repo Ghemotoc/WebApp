@@ -161,9 +161,17 @@ internal fun wordCountLine(story: StoryPageAnswer): String? {
 
 /** "15. The lamp room", "Chapter 15", "Poem 3", "Prologue" or "Prologue: The gate". */
 @Composable
-internal fun chapterTitle(chapter: StoryPageChapterAnswer, isPoetry: Boolean): String {
-    val kind = chapter.kind ?: NUMBERED_CHAPTER
-    val title = chapter.title.trim()
+internal fun chapterTitle(chapter: StoryPageChapterAnswer, isPoetry: Boolean): String =
+    chapterTitle(chapter.kind ?: NUMBERED_CHAPTER, chapter.kindNumber ?: chapter.number, chapter.title.trim(), isPoetry)
+
+/**
+ * The same, from the parts of any chapter; the reader's bar uses it too.
+ *
+ * @param number the chapter's number among those of its [kind].
+ * @param title the writer's title without spaces around it, or "" when there is none.
+ */
+@Composable
+internal fun chapterTitle(kind: String, number: Int, title: String, isPoetry: Boolean): String {
     // Step 1: a prologue and the other named parts go by their name, with the title after it.
     if (kind != NUMBERED_CHAPTER) {
         val name = stringResource(chapterKindName(kind))
@@ -171,7 +179,6 @@ internal fun chapterTitle(chapter: StoryPageChapterAnswer, isPoetry: Boolean): S
         return if (addsNothing) name else stringResource(Res.string.reading__storyPage__namedChapter, name, title)
     }
     // Step 2: a plain chapter has its number, and its title when it has one.
-    val number = chapter.kindNumber ?: chapter.number
     if (title.isNotEmpty()) return stringResource(Res.string.reading__storyPage__numberedChapter, number, title)
     val unnamed = if (isPoetry) Res.string.common__chapterKinds__numbered_poem else Res.string.reading__storyPage__chapterNumber
     return stringResource(unnamed, number)

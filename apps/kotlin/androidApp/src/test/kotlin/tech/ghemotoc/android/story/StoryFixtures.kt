@@ -5,6 +5,7 @@
 package tech.ghemotoc.android.story
 
 import kotlinx.serialization.KSerializer
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import tech.ghemotoc.core.api.HistoricalDocumentAnswer
 import tech.ghemotoc.core.api.StoryPageAnswer
@@ -75,9 +76,11 @@ class FakeStoryDatabase : DatabaseCalls {
     override suspend fun <R> call(name: String, args: JsonObject?, result: KSerializer<R>): DataResult<R> {
         asked.add(name to args)
         problems[name]?.let { return DataResult.Failure(it) }
-        // A function that answers nothing is read as Unit, whatever the text says.
+        // A function that answers nothing is read as Unit, whatever the text says; one that answers
+        // any JSON can also answer null.
         val text = answers.getValue(name)
-        if (text == "null" && !result.descriptor.isNullable) return DataResult.Success(Unit as R)
+        val takesNull = result.descriptor.isNullable || result.descriptor == JsonElement.serializer().descriptor
+        if (text == "null" && !takesNull) return DataResult.Success(Unit as R)
         return DataResult.Success(DataJson.decodeFromString(result, text))
     }
 }

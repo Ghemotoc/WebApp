@@ -1,0 +1,104 @@
+/*
+ * The words around a chapter's text: its title, who wrote it and what comes next (APPS-HUB-3;
+ * boards B02, B03 and B27).
+ * Who calls it: ReaderBar, ReaderPage and ChapterEnd.
+ * What it calls next: the website's own texts, plus src/locales appReader.json.
+ */
+package tech.ghemotoc.ui.reader
+
+import androidx.compose.runtime.Composable
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.core.api.ChapterAnswer
+import tech.ghemotoc.ui.covers.coverWriterName
+import tech.ghemotoc.ui.platform.languageName
+import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appReader__chapterDone
+import tech.ghemotoc.ui.resources.appReader__poemDone
+import tech.ghemotoc.ui.resources.appReader__storyDone
+import tech.ghemotoc.ui.resources.editions__translatedBy
+import tech.ghemotoc.ui.resources.reading__editions__translatedFromBy
+import tech.ghemotoc.ui.resources.reading__reader__by
+import tech.ghemotoc.ui.resources.reading__reader__minutesLeft
+import tech.ghemotoc.ui.resources.reading__reader__readNext
+import tech.ghemotoc.ui.resources.reading__reader__readNextNamed
+import tech.ghemotoc.ui.resources.reading__reader__readNext_poem
+import tech.ghemotoc.ui.resources.reading__reader__reportLabel
+import tech.ghemotoc.ui.resources.reading__reader__reportLabelNamed
+import tech.ghemotoc.ui.stories.NUMBERED_CHAPTER
+import tech.ghemotoc.ui.stories.chapterKindName
+import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.story.chapterTitle
+import tech.ghemotoc.ui.story.interfaceLanguage
+
+/** The chapter's kind; older answers have none, and are plain chapters. */
+private val ChapterAnswer.shownKind: String get() = kind ?: NUMBERED_CHAPTER
+
+/** Its number among those of its kind. */
+private val ChapterAnswer.shownNumber: Int get() = kindNumber ?: number
+
+/** True for the last chapter of a story its writer has finished. */
+internal val ChapterAnswer.isStoryEnd: Boolean get() = nextCode == null && lastChapterNumber == number
+
+/** True for a poem, which is called a poem in every line around it. */
+internal val ChapterAnswer.isAPoem: Boolean get() = isPoem == true
+
+/** "15. The lamp room", "Chapter 15", "Poem 3" or "Prologue". */
+@Composable
+internal fun titleOf(chapter: ChapterAnswer): String =
+    chapterTitle(chapter.shownKind, chapter.shownNumber, chapter.title.trim(), chapter.isAPoem)
+
+/** The classic author's name, or the writer's pen name or "@username". */
+internal val ChapterAnswer.shownWriter: String
+    get() = story.writer.classicAuthor?.name ?: coverWriterName(story.writer.handle, story.writer.displayName)
+
+/** "Under the Lift by Lia" and who translated it, for the line under the title. */
+@Composable
+internal fun creditLine(chapter: ChapterAnswer): String {
+    val by = "${chapter.story.title} ${stringResource(Res.string.reading__reader__by)} ${chapter.shownWriter}"
+    val edition = chapter.edition
+    val translator = edition?.translatorName
+    val translated = when {
+        edition == null || edition.isOriginal || translator == null -> null
+        edition.isClassic == true -> stringResource(
+            Res.string.reading__editions__translatedFromBy,
+            languageName(edition.originalLanguage, interfaceLanguage()),
+            translator,
+        )
+        else -> stringResource(Res.string.editions__translatedBy, translator)
+    }
+    return metaLine(by, translated)
+}
+
+/** "9 min left", and what is done once the end is on screen. */
+@Composable
+internal fun progressWords(chapter: ChapterAnswer, percent: Int): String {
+    val minutes = minutesLeft(chapter.minutesToRead, percent.toDouble())
+    return when {
+        minutes != null -> pluralStringResource(Res.plurals.reading__reader__minutesLeft, minutes, minutes)
+        chapter.isStoryEnd -> stringResource(Res.string.appReader__storyDone)
+        chapter.isAPoem -> stringResource(Res.string.appReader__poemDone)
+        else -> stringResource(Res.string.appReader__chapterDone)
+    }
+}
+
+/** "Next: chapter 16", "Next: poem 4" or "Next: Epilogue". */
+@Composable
+internal fun nextWords(chapter: ChapterAnswer): String {
+    val kind = chapter.nextKind ?: NUMBERED_CHAPTER
+    if (kind != NUMBERED_CHAPTER) {
+        return stringResource(Res.string.reading__reader__readNextNamed, stringResource(chapterKindName(kind)))
+    }
+    val words = if (chapter.isAPoem) Res.string.reading__reader__readNext_poem else Res.string.reading__reader__readNext
+    return stringResource(words, chapter.nextKindNumber ?: (chapter.number + 1))
+}
+
+/** "chapter 15 of Under the Lift", for the Report sheet. */
+@Composable
+internal fun reportLabel(chapter: ChapterAnswer): String {
+    val story = chapter.story.title
+    if (chapter.shownKind == NUMBERED_CHAPTER) {
+        return stringResource(Res.string.reading__reader__reportLabel, chapter.shownNumber, story)
+    }
+    return stringResource(Res.string.reading__reader__reportLabelNamed, stringResource(chapterKindName(chapter.shownKind)), story)
+}

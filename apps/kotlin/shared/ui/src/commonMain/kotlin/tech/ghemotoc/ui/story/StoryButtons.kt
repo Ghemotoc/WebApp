@@ -25,7 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -33,6 +32,8 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.LibraryShelf
 import tech.ghemotoc.ui.components.BarButton
 import tech.ghemotoc.ui.components.MainButton
+import tech.ghemotoc.ui.components.MenuIcon
+import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__moreOptions
 import tech.ghemotoc.ui.resources.appStory__onShelf
@@ -153,30 +154,4 @@ private fun MoreButton(content: StoryPageContent, actions: StoryActions) {
             }
         }
     }
-}
-
-/** One line of a menu; picking it closes the menu first. */
-@Composable
-private fun MenuLine(
-    words: String,
-    icon: ImageVector,
-    onClose: () -> Unit,
-    modifier: Modifier = Modifier,
-    onPick: () -> Unit,
-) {
-    DropdownMenuItem(
-        text = { Text(words, style = MaterialTheme.typography.bodyMedium) },
-        onClick = {
-            onClose()
-            onPick()
-        },
-        modifier = modifier,
-        leadingIcon = { MenuIcon(icon) },
-    )
-}
-
-/** A menu's icon; the words beside it say what it means. */
-@Composable
-private fun MenuIcon(icon: ImageVector) {
-    Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp), tint = GhemotocTokens.colors.heading)
 }

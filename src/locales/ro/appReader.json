@@ -1,0 +1,19 @@
+{
+  "text": "Text",
+  "textButton": "Mărimea textului, pagina și fontul",
+  "page": "Pagină",
+  "pages": {
+    "paper": "Hârtie",
+    "white": "Albă",
+    "night": "Noapte"
+  },
+  "font": "Font",
+  "chapterDone": "Capitol terminat",
+  "poemDone": "Poezie terminată",
+  "storyDone": "Poveste terminată",
+  "theEnd": "Sfârșit",
+  "contents": "Cuprins",
+  "about": "Despre poveste",
+  "newerApp": "Pagina are detalii pe care această versiune a aplicației nu le poate arăta. Actualizează aplicația ca să o citești.",
+  "textSize": "Mărimea textului"
+}

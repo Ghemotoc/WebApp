@@ -1,0 +1,115 @@
+/*
+ * Draws the runs of one paragraph: bold, italic, links and footnote marks (APPS-HUB-3; boards B02
+ * and B15).
+ * Who calls it: ChapterText, PlayText and PoemText.
+ * What it calls next: the phone's browser for a link; onFootnote for a mark.
+ */
+package tech.ghemotoc.ui.reader
+
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.BaselineShift
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
+import tech.ghemotoc.ui.stories.inLanguage
+import tech.ghemotoc.ui.theme.GhemotocTokens
+
+/** A footnote mark's size beside the words. */
+private const val MARK_SIZE = 0.65
+
+/**
+ * How a chapter's words look and what a footnote's mark does.
+ *
+ * @property body the ordinary paragraph.
+ * @property onFootnote opens a footnote.
+ */
+class TextLook(val body: TextStyle, val onFootnote: (TextRun.Footnote) -> Unit) {
+    /** A style [times] the size of the body, its line in step. */
+    fun scaled(times: Float, weight: FontWeight = FontWeight.Normal): TextStyle =
+        body.copy(fontSize = body.fontSize * times, lineHeight = body.lineHeight * times, fontWeight = weight)
+}
+
+/** The look for the reader's choices, in the story's own language, so its letters are drawn right. */
+@Composable
+fun textLook(choices: TextChoices, languageCode: String, onFootnote: (TextRun.Footnote) -> Unit): TextLook {
+    val fonts = GhemotocTokens.fonts
+    val style = TextStyle(
+        color = GhemotocTokens.colors.storyInk,
+        fontFamily = if (choices.font == StoryFont.LITERATA) fonts.story else fonts.body,
+        fontSize = choices.size.sp,
+        lineHeight = choices.lineHeight.sp,
+    )
+    return TextLook(style.inLanguage(languageCode), onFootnote)
+}
+
+/**
+ * One paragraph.
+ *
+ * @param joinsLines true for prose, where the writer's single new lines are only spaces.
+ */
+@Composable
+fun RunsText(
+    runs: List<TextRun>,
+    look: TextLook,
+    modifier: Modifier = Modifier,
+    style: TextStyle = look.body,
+    joinsLines: Boolean = true,
+) {
+    val words = styledWords(runs, look, GhemotocTokens.colors.link.let(::linkStyles), GhemotocTokens.fonts.body, joinsLines)
+    Text(words, modifier, style = style)
+}
+
+/** Links are underlined as well as coloured, so colour is never the only sign (WCAG 1.4.1). */
+private fun linkStyles(colour: Color) =
+    TextLinkStyles(SpanStyle(color = colour, textDecoration = TextDecoration.Underline))
+
+/** The runs as one text, so it wraps, and is read out, as a sentence. */
+private fun styledWords(
+    runs: List<TextRun>,
+    look: TextLook,
+    links: TextLinkStyles,
+    markFont: FontFamily,
+    joinsLines: Boolean,
+): AnnotatedString = buildAnnotatedString {
+    for (run in runs) {
+        when (run) {
+            is TextRun.Words -> {
+                val text = if (joinsLines) run.text.replace('\n', ' ') else run.text
+                val style = SpanStyle(
+                    fontWeight = if (run.isBold) FontWeight.SemiBold else null,
+                    fontStyle = if (run.isItalic) FontStyle.Italic else null,
+                )
+                withStyle(style) {
+                    if (run.link == null) append(text) else withLink(LinkAnnotation.Url(run.link, links)) { append(text) }
+                }
+            }
+            TextRun.LineBreak -> append('\n')
+            is TextRun.Footnote -> {
+                val mark = links.style!!.copy(
+                    fontFamily = markFont,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = MARK_SIZE.em,
+                    baselineShift = BaselineShift.Superscript,
+                    textDecoration = TextDecoration.None,
+                )
+                val open = LinkAnnotation.Clickable("footnote-${run.number}", TextLinkStyles(mark)) { look.onFootnote(run) }
+                // The thin space keeps the mark off the word and gives the finger a little more to hit.
+                withLink(open) { append("\u2009${run.number}\u2009") }
+            }
+        }
+    }
+}

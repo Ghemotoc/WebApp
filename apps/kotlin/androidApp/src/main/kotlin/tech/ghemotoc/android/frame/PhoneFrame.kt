@@ -72,7 +72,7 @@ fun PhoneFrame(navController: NavHostController = rememberNavController()) {
         Scaffold(
             contentWindowInsets = WindowInsets.safeDrawing,
             bottomBar = {
-                if (showsBottomBar(screenRoute)) {
+                if (showsBottomBar(screenRoute, backStackEntry?.arguments?.getString(ROUTE_KEY_ARGUMENT))) {
                     PhoneBottomBar(openTab = openTab, onTabTapped = { tapped -> navController.openTab(tapped, openTab) })
                 }
             },

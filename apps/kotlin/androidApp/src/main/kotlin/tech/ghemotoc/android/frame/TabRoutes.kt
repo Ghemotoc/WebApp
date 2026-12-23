@@ -42,13 +42,17 @@ fun tabForScreen(screenRoute: String?): TopLevelDestination? {
 
 /**
  * Says whether the bottom bar shows over a screen. It shows on every screen inside a tab and
- * hides on screens outside them (Search now; the reader and editor will be full-screen screens
- * outside the tabs too, as on the Android design canvas).
+ * hides on screens outside them (Search) and on the reader, which takes the whole phone as on the
+ * Android design canvas (board B02).
  *
  * @param screenRoute the route of the screen on top of the back stack.
+ * @param routeKey the [AppRoute.key] of a pushed screen, or null for any other screen.
  * @return true when the bar shows.
  */
-fun showsBottomBar(screenRoute: String?): Boolean = tabForScreen(screenRoute) != null
+fun showsBottomBar(screenRoute: String?, routeKey: String? = null): Boolean {
+    val pushedScreen = routeKey?.let(AppRoute::fromKey)
+    return tabForScreen(screenRoute) != null && pushedScreen?.isFullScreen != true
+}
 
 /** What a tap on a bottom-bar tab does. */
 enum class TabTap {

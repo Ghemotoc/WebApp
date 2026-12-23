@@ -104,4 +104,11 @@ class PushedScreenTest {
         assertEquals(TopLevelDestination.Library, tabForScreen(screenRoute))
         assertTrue(showsBottomBar(TopLevelDestination.Library.pushedScreenPattern))
     }
+
+    @Test
+    fun theReaderTakesTheWholePhoneAndAStoryPageDoesNot() {
+        val pattern = TopLevelDestination.Home.pushedScreenPattern
+        assertFalse(showsBottomBar(pattern, AppRoute.Chapter(storySlug = "salt", chapterCode = "c-2").key))
+        assertTrue(showsBottomBar(pattern, AppRoute.Story(storySlug = "salt").key))
+    }
 }

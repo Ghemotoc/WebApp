@@ -185,7 +185,7 @@ private fun StoryUnavailable() =
 
 /** A heading and one line, in place of the page. */
 @Composable
-private fun StoryMessage(title: StringResource, body: StringResource) {
+internal fun StoryMessage(title: StringResource, body: StringResource) {
     Column(Modifier.verticalScroll(rememberScrollState())) {
         PageSection(top = 24) { SectionHeading(stringResource(title)) }
         PageSection(top = 8) {
