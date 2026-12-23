@@ -7,7 +7,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(11);
+select plan(10);
 
 -- 1. Seventeen pages in two languages say the new words. One new phrase stands for each page.
 select is(
@@ -98,20 +98,14 @@ select is(
   'Da, în parte. Clasicii se deschid integral. Celelalte povești arată începutul fiecărui capitol, iar un cont gratuit deschide restul. Contul adaugă și comentarii, urmăriri și o bibliotecă.',
   'the Romanian answer says the same');
 
--- 6. "Join as a teenager" is live and marked as legal text, without the sentence that waits for
--- Privacy notice 1.1 (a parent or guardian sending their own ID).
+-- 6. "Join as a teenager" is live and marked as legal text. Its sentence about a parent's or
+-- guardian's own ID came with Privacy notice 1.1 (test 594).
 select is(
   (select array_agg(live.language_code || ':' || (live.content ->> 'section') order by live.language_code)
    from public.cms_live_versions('help_page') as live
    where live.entry_key = 'join-as-a-teenager' and live.content ->> 'isLegal' = 'true'),
   array['en:Start here', 'ro:Începe de aici'],
   'Join as a teenager is live in both languages, under Start here, marked as legal text');
-
-select is(
-  (select count(*) from public.cms_live_versions('help_page') as live
-   where live.entry_key = 'join-as-a-teenager'
-     and live.content ->> 'body' ~ '(can send theirs|îl poate trimite pe al lui)'),
-  0::bigint, 'the page doesn''t mention a parent''s own ID before the Privacy notice does');
 
 -- The age check takes only a selfie (Terms of use 1.0, section 2), so Help never offers an ID check.
 select is(
