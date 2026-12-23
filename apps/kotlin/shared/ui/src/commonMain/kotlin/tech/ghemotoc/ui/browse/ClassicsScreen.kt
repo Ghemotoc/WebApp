@@ -42,7 +42,7 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** Keeps Classics while a book is open on top. */
 class ClassicsViewModel(backend: GhemotocBackend, language: String) : ViewModel() {
-    private val repository = BrowseRepository(backend.calls, StoryListRepository(backend.calls, language))
+    private val repository = BrowseRepository(backend.calls, StoryListRepository(backend.calls, language), backend.genres)
 
     /** Loads the page. */
     val loader = PageLoader(viewModelScope, backend.session.signInState, repository::classics)

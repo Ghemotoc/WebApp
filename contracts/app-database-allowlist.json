@@ -43,6 +43,7 @@
     "close_member_hint",
     "confirm_historical_document",
     "confirm_mature_content",
+    "cookbook_genre_counts",
     "count_search",
     "create_reading_list",
     "delete_comment",

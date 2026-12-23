@@ -52,6 +52,9 @@ private const val DEVICE_NOTES = "device-notes"
 /** How often and how long the screen gets to load, move and settle. */
 private const val STEPS = 25
 
+/** Further than any page is long. */
+private const val LONG_WAY = 100_000f
+
 /** How often, and how many milliseconds apart, a control that isn't there yet is looked for. */
 private const val TRIES = 40
 private const val PAUSE_MILLIS = 50L
@@ -72,6 +75,7 @@ enum class Device(val qualifiers: String) {
  * One picture to take.
  *
  * @property searchFor typed into the screen's field and sent, for Search's results.
+ * @property isAtFoot the page scrolled to its end before the taps.
  * @property isPartsPage the shared parts instead of the app.
  */
 data class Shot(
@@ -82,6 +86,7 @@ data class Shot(
     val language: String = "en",
     val textSize: Float = 1f,
     val searchFor: String? = null,
+    val isAtFoot: Boolean = false,
     val taps: List<String> = emptyList(),
     val isPartsPage: Boolean = false,
 )
@@ -126,6 +131,10 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     val picture = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
     view.draw(Canvas(picture))
     letItSettle()
+    if (shot.isAtFoot) {
+        scrollToFoot(view)
+        letItSettle()
+    }
     shot.taps.forEach { words ->
         tapOn(words)
         letItSettle()
@@ -149,6 +158,14 @@ private fun typeAndSend(screen: View, words: String) {
     field().config[SemanticsActions.SetText].action?.invoke(AnnotatedString(words))
     letItSettle()
     field().config[SemanticsActions.OnImeAction].action?.invoke()
+}
+
+/** Scrolls the page to its end, as a screen reader would. */
+private fun scrollToFoot(screen: View) {
+    // Only what goes up and down: a shelf of covers scrolls sideways.
+    val page = everythingIn(composeRoot(screen).semanticsOwner.rootSemanticsNode)
+        .first { SemanticsProperties.VerticalScrollAxisRange in it.config && SemanticsActions.ScrollBy in it.config }
+    page.config[SemanticsActions.ScrollBy].action?.invoke(0f, LONG_WAY)
 }
 
 /** Presses the control called [words], in the window on top when it is there twice. */

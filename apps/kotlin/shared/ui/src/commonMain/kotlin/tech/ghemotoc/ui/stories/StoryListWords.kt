@@ -18,6 +18,7 @@ import tech.ghemotoc.ui.resources.discovery__classicsPage__kicker
 import tech.ghemotoc.ui.resources.discovery__classicsPage__shelf__en
 import tech.ghemotoc.ui.resources.discovery__classicsPage__shelf__ro
 import tech.ghemotoc.ui.resources.discovery__lists__completed
+import tech.ghemotoc.ui.resources.discovery__lists__cookbooks
 import tech.ghemotoc.ui.resources.discovery__lists__following
 import tech.ghemotoc.ui.resources.discovery__lists__new
 import tech.ghemotoc.ui.resources.discovery__lists__picked
@@ -108,6 +109,9 @@ internal fun listTitle(kind: StoryListKind, key: String? = null, language: Strin
     StoryListKind.Tag -> stringResource(Res.string.discovery__lists__tag, key.orEmpty())
     StoryListKind.Search -> stringResource(Res.string.discovery__lists__search, key.orEmpty())
     StoryListKind.Writer -> stringResource(Res.string.people__overview__stories)
+    StoryListKind.Cookbooks -> stringResource(Res.string.discovery__lists__cookbooks)
+    // The genre's page reads the name from the database; this stands in when that fails.
+    StoryListKind.Genre -> key.orEmpty().replace('_', ' ').replaceFirstChar { it.uppercase() }
     // A category newer than this version still has a page, under its own address.
     StoryListKind.Category -> categoryName(key.orEmpty())?.let { stringResource(it) } ?: key.orEmpty()
 }

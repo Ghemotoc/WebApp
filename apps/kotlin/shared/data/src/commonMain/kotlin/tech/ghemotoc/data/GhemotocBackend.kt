@@ -57,6 +57,9 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The moods Search can filter by. */
     val moods: MoodsRepository = MoodsRepository(services.tables)
 
+    /** The genres and their names. */
+    val genres: GenresRepository = GenresRepository(services.tables)
+
     /** Story pages and chapters. */
     val stories: StoryRepository = StoryRepository(calls)
 

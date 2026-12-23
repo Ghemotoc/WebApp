@@ -4567,5 +4567,776 @@
     "writer_follow_state {\"wanted_handle\":\"teacher\"}": {
         "following": false,
         "follower_count": 0
+    },
+    "browse_stories {\"language\":\"en\",\"list_kind\":\"cookbooks\",\"page_offset\":0,\"page_size\":20,\"sort_order\":\"popular\"}": {
+        "popular_in": null,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9300-000000000001",
+                "slug": "cook-1",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "The Sunday Kitchen",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "mara.cooks",
+                    "display_name": "mara.cooks",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000002",
+                "slug": "cook-2",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Soups for the Long Winter",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "dorin.bakes",
+                    "display_name": "dorin.bakes",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T15:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000003",
+                "slug": "cook-3",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Bread Without a Mixer",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "ilinca.r",
+                    "display_name": "ilinca.r",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000004",
+                "slug": "cook-4",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Twelve Jams",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "mara.cooks",
+                    "display_name": "mara.cooks",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000005",
+                "slug": "cook-5",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "One Pot, Six Evenings",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "dorin.bakes",
+                    "display_name": "dorin.bakes",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000006",
+                "slug": "cook-6",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Pies and Crusts",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "ilinca.r",
+                    "display_name": "ilinca.r",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000007",
+                "slug": "cook-7",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Bread on a Budget",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "dorin.bakes",
+                    "display_name": "dorin.bakes",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T09:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000008",
+                "slug": "cook-8",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Lunchbox Notes",
+                "rating": "16_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "ana.grows",
+                    "display_name": "ana.grows",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-21T00:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000009",
+                "slug": "cook-9",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Tea and Something",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "mara.cooks",
+                    "display_name": "mara.cooks",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T06:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            }
+        ],
+        "total": 54
+    },
+    "cookbook_genre_counts {\"language\":\"en\"}": {
+        "cookery": 264,
+        "crafts_and_making": 48,
+        "food_writing": 48,
+        "home_and_garden": 71
+    },
+    "genres?slug,name_en,name_ro": [
+        {
+            "slug": "cookery",
+            "name_en": "Cookery",
+            "name_ro": "Bucătărie"
+        },
+        {
+            "slug": "crafts_and_making",
+            "name_en": "Crafts and making",
+            "name_ro": "Lucru manual"
+        },
+        {
+            "slug": "home_and_garden",
+            "name_en": "Home and garden",
+            "name_ro": "Casă și grădină"
+        },
+        {
+            "slug": "food_writing",
+            "name_en": "Food and drink",
+            "name_ro": "Gastronomie"
+        }
+    ],
+    "browse_stories {\"genre_slug\":\"cookery\",\"language\":\"en\",\"list_kind\":\"popular\",\"page_offset\":0,\"page_size\":24,\"sort_order\":\"popular\"}": {
+        "popular_in": null,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9300-000000000001",
+                "slug": "cook-1",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "The Sunday Kitchen",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "mara.cooks",
+                    "display_name": "mara.cooks",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000002",
+                "slug": "cook-2",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Soups for the Long Winter",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "dorin.bakes",
+                    "display_name": "dorin.bakes",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T15:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000003",
+                "slug": "cook-3",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Bread Without a Mixer",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "ilinca.r",
+                    "display_name": "ilinca.r",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000004",
+                "slug": "cook-4",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Twelve Jams",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "mara.cooks",
+                    "display_name": "mara.cooks",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000005",
+                "slug": "cook-5",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "One Pot, Six Evenings",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "dorin.bakes",
+                    "display_name": "dorin.bakes",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000006",
+                "slug": "cook-6",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Pies and Crusts",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "ilinca.r",
+                    "display_name": "ilinca.r",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000007",
+                "slug": "cook-7",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Bread on a Budget",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "dorin.bakes",
+                    "display_name": "dorin.bakes",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T09:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000008",
+                "slug": "cook-8",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Lunchbox Notes",
+                "rating": "16_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "ana.grows",
+                    "display_name": "ana.grows",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-21T00:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000009",
+                "slug": "cook-9",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Tea and Something",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "mara.cooks",
+                    "display_name": "mara.cooks",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T06:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            }
+        ],
+        "total": 9
+    },
+    "browse_stories {\"genre_slug\":\"cookery\",\"language\":\"en\",\"list_key\":\"recipes\",\"list_kind\":\"cookbooks\",\"page_offset\":0,\"page_size\":24,\"sort_order\":\"popular\"}": {
+        "popular_in": null,
+        "stories": [
+            {
+                "id": "00000000-0000-4000-9300-000000000001",
+                "slug": "cook-1",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "The Sunday Kitchen",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "mara.cooks",
+                    "display_name": "mara.cooks",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000002",
+                "slug": "cook-2",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Soups for the Long Winter",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "dorin.bakes",
+                    "display_name": "dorin.bakes",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-20T15:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000003",
+                "slug": "cook-3",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Bread Without a Mixer",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "ilinca.r",
+                    "display_name": "ilinca.r",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-19T21:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000004",
+                "slug": "cook-4",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Twelve Jams",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "mara.cooks",
+                    "display_name": "mara.cooks",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-22T12:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000005",
+                "slug": "cook-5",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "One Pot, Six Evenings",
+                "rating": "all_ages",
+                "writer": {
+                    "rank": null,
+                    "handle": "dorin.bakes",
+                    "display_name": "dorin.bakes",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "completed",
+                "last_chapter_published_at": "2026-12-22T03:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            },
+            {
+                "id": "00000000-0000-4000-9300-000000000006",
+                "slug": "cook-6",
+                "blurb": "",
+                "cover": {
+                    "kind": "automatic",
+                    "style": "label",
+                    "accent": null,
+                    "design": null,
+                    "background": null,
+                    "title_font": "reading"
+                },
+                "reads": 0,
+                "title": "Pies and Crusts",
+                "rating": "13_plus",
+                "writer": {
+                    "rank": null,
+                    "handle": "ilinca.r",
+                    "display_name": "ilinca.r",
+                    "classic_author": null
+                },
+                "app_only": false,
+                "languages": [],
+                "category_slug": "nonfiction_essays",
+                "chapter_count": 6,
+                "language_code": "en",
+                "completion_status": "ongoing",
+                "last_chapter_published_at": "2026-12-21T18:55:43.260085+00:00",
+                "cookbook_kind": "recipes"
+            }
+        ],
+        "total": 6
+    },
+    "browse_stories {\"genre_slug\":\"cookery\",\"language\":\"en\",\"list_key\":\"recipes,quick\",\"list_kind\":\"cookbooks\",\"page_offset\":0,\"page_size\":24,\"sort_order\":\"popular\"}": {
+        "popular_in": null,
+        "stories": [],
+        "total": 0
     }
 }

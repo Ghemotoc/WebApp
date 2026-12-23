@@ -276,6 +276,21 @@ object ConfirmMatureContentRpc {
     val result: KSerializer<Unit> = Unit.serializer()
 }
 
+/** The database function cookbook_genre_counts(). */
+object CookbookGenreCountsRpc {
+    /** The name to call it by. */
+    const val NAME = "cookbook_genre_counts"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("language") val language: String? = null,
+    )
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function count_search(). */
 object CountSearchRpc {
     /** The name to call it by. */

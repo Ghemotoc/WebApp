@@ -19,6 +19,7 @@ import tech.ghemotoc.ui.stories.StoryListKind
 
 private const val READER = "teacher"
 private const val SHELF = "00000000-0000-4000-9200-000000000001"
+private val COOKERY = AppRoute.StoryList(StoryListKind.Genre, "cookery")
 private const val LARGEST_TEXT = 2f
 
 /** The button that goes to a saved place. */
@@ -175,6 +176,11 @@ class ScreenPicturesTest {
         Shot("writer-shelves", route = AppRoute.WriterShelves("adult_writer")),
         Shot("list-trending", route = AppRoute.StoryList(StoryListKind.Trending)),
         Shot("browse", route = AppRoute.Browse),
+        Shot("browse-foot", route = AppRoute.Browse, isAtFoot = true),
+        Shot("cookery", route = COOKERY),
+        Shot("cookery-recipes", route = COOKERY, taps = listOf("Recipes")),
+        Shot("cookery-none", route = COOKERY, taps = listOf("Recipes", "Under\u00a030\u00a0min")),
+        Shot("cookery-large", route = COOKERY, textSize = LARGEST_TEXT, taps = listOf("Recipes")),
         Shot("classics", route = AppRoute.Classics),
         Shot("search", route = AppRoute.Search),
         Shot("search-results", route = AppRoute.Search, searchFor = "salt"),
