@@ -46,8 +46,10 @@ internal object UnavailableAuthCalls : AuthCalls {
 
     override suspend fun resendConfirmation(email: String): AuthAnswer = unreachable
 
-    override suspend fun signInWithCompany(company: SignInCompany, idToken: String, nonce: String?): AuthAnswer =
-        unreachable
+    // Never opened: with no table to read, no company is switched on.
+    override suspend fun companyPage(company: SignInCompany): String = ""
+
+    override suspend fun signInWithCompanyCode(code: String): AuthAnswer = unreachable
 
     override fun signedInEmail(): String? = null
 

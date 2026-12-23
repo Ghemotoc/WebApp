@@ -72,7 +72,7 @@ internal fun LazyListScope.searchResults(results: SearchResults, actions: Search
     when (results.tab) {
         SearchTab.Stories -> {
             item(key = "filters") {
-                PageSection(top = 8) { results.request?.let { StoryListControls(it, actions.changeStories) } }
+                PageSection(top = 8) { results.request?.let { StoryListControls(it, actions.changeStories, results.moods) } }
             }
             foundStories(results, actions)
         }
@@ -94,6 +94,8 @@ private fun ResultTabs(open: SearchTab, onOpen: (SearchTab) -> Unit) {
                     selected = tab == open,
                     onClick = { onOpen(tab) },
                     text = { Text(stringResource(name), style = MaterialTheme.typography.labelLarge) },
+                    // The main button's raspberry is too dark for words on black, so the link colour.
+                    selectedContentColor = GhemotocTokens.colors.link,
                     unselectedContentColor = GhemotocTokens.colors.meta,
                 )
             }

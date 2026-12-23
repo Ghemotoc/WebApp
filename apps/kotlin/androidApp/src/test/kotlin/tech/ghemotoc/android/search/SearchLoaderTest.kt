@@ -12,11 +12,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.builtins.ListSerializer
 import tech.ghemotoc.android.home.listJson
 import tech.ghemotoc.core.database.CompletionStatus
+import tech.ghemotoc.data.DataJson
 import tech.ghemotoc.data.DataProblem
+import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.data.MoodsRepository
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.data.TableReads
 import tech.ghemotoc.ui.search.RecentSearches
 import tech.ghemotoc.ui.search.SearchLoader
 import tech.ghemotoc.ui.search.SearchRepository
@@ -26,6 +32,23 @@ import tech.ghemotoc.ui.search.searchIn
 import tech.ghemotoc.ui.stories.StoryListRepository
 
 private const val WRITERS = """{"total":1,"writers":[{"handle":"saltminer","display_name":"saltminer","bio":null,"story_count":3}]}"""
+
+private const val MOODS = """[
+    {"slug":"scary","name_en":"Scary","name_ro":"Înfricoșător","position":3},
+    {"slug":"sad","name_en":"Sad","name_ro":"Trist","position":2}
+]"""
+
+/** The moods table, or a lost connection. */
+private class FakeMoods : TableReads {
+    var isOffline = false
+    var timesAsked = 0
+
+    override suspend fun <R> rows(table: String, columns: String, row: KSerializer<R>): DataResult<List<R>> {
+        timesAsked++
+        if (isOffline) return DataResult.Failure(DataProblem.Offline)
+        return DataResult.Success(DataJson.decodeFromString(ListSerializer(row), MOODS))
+    }
+}
 
 class SearchLoaderTest {
     private val scope = CoroutineScope(Job() + Dispatchers.Unconfined)
@@ -37,11 +60,13 @@ class SearchLoaderTest {
             else -> if (question["list_key"] == "slat mine") listJson() else listJson("salt", "wind")
         }
     }
+    private val moods = FakeMoods()
     private val loader = SearchLoader(
         scope,
         signIn,
         StoryListRepository(database, "en"),
         SearchRepository(database),
+        MoodsRepository(moods),
         RecentSearches(FakeNotes()),
     )
 
@@ -130,6 +155,37 @@ class SearchLoaderTest {
         loader.foundStories.show(request.copy(completion = CompletionStatus.COMPLETED))
         assertEquals("completed", database.questions.last()["completion"])
         assertFalse(database.questions.any { it.name == "search_suggestion" })
+    }
+
+    @Test
+    fun `the moods are read once, in their order, with a name in each language`() {
+        assertEquals(0, moods.timesAsked)
+        loader.submit("salt")
+        loader.submit("wind")
+        assertEquals(1, moods.timesAsked)
+        assertEquals(listOf("sad", "scary"), loader.moods.value.map { it.slug })
+        assertEquals(listOf("Trist", "Sad", "Sad"), listOf("ro", "en", "sv").map { loader.moods.value.first().nameIn(it) })
+    }
+
+    @Test
+    fun `stories are found without the moods, which the next search asks for again`() {
+        moods.isOffline = true
+        loader.submit("salt")
+        assertEquals(listOf("salt", "wind"), shownSlugs())
+        assertEquals(emptyList(), loader.moods.value)
+        moods.isOffline = false
+        loader.submit("wind")
+        assertEquals(2, loader.moods.value.size)
+    }
+
+    @Test
+    fun `a mood narrows the results, and Clear filters takes it off`() {
+        loader.submit("salt")
+        val request = loader.foundStories.request.value!!.copy(mood = "sad")
+        loader.foundStories.show(request)
+        assertEquals("sad", database.questions.last()["mood_slug"])
+        assertTrue(request.isFiltered)
+        assertNull(request.withoutFilters().mood)
     }
 
     @Test

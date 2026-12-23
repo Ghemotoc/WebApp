@@ -30,3 +30,6 @@ expect fun languageName(languageCode: String, inLanguage: String): String
  * that must not be read is covered with a plain colour instead (board B25, notes).
  */
 expect val canBlurPages: Boolean
+
+/** True on an iPhone or iPad, for the few rules that only Apple's App Store has. */
+expect val isApplePhone: Boolean

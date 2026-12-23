@@ -68,6 +68,7 @@ enum class StorySort(val key: String) {
  *
  * @property key the category, the tag, the writer or the search words, for those lists.
  * @property language only this language, or null for the list's own rule.
+ * @property mood the slug of a mood, for Search.
  */
 data class StoryListRequest(
     val kind: StoryListKind,
@@ -77,12 +78,13 @@ data class StoryListRequest(
     val rating: StoryRating? = null,
     val sort: StorySort = kind.ownSort,
     val language: String? = null,
+    val mood: String? = null,
 ) {
     /** True when a filter narrows the list, so an empty one can offer to take it off. */
-    val isFiltered: Boolean get() = category != null || completion != null || rating != null
+    val isFiltered: Boolean get() = listOf(category, completion, rating, mood).any { it != null }
 
     /** The same list without its filters. */
-    fun withoutFilters(): StoryListRequest = copy(category = null, completion = null, rating = null)
+    fun withoutFilters(): StoryListRequest = copy(category = null, completion = null, rating = null, mood = null)
 }
 
 /** Reads the lists. @param interfaceLanguage "ro" or "en", for a reader who picked no languages. */
@@ -112,6 +114,7 @@ class StoryListRepository(private val calls: DatabaseCalls, private val interfac
             categorySlug = request.category,
             completion = request.completion,
             storyRating = request.rating,
+            moodSlug = request.mood,
             sortOrder = request.sort.key,
             language = languages,
             pageSize = size.toDouble(),

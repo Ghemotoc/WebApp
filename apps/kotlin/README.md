@@ -192,8 +192,9 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
   `readingLanguages`, `reports` (`report_item`), `safetyContacts` (the emergency lines above a report's reasons) and `blocks` (`set_block`). Add a repository next to
   them for a new area, and add its database functions to `contracts/app-database-allowlist.json` first.
 - Signing in (APPS-3c): `signIn.withPassword()`, `sendCode()` then `withCode()`, `sendResetLink()` (the
-  new password is set on the website) and `withCompany()` with the token from Google's or Apple's own
-  sheet, which each frame opens. Every one ends in a `SignInResult`; draw words for each. Wrong tries
+  new password is set on the website). For Google and Apple (APPS-SOCIAL-1), `companyPage()` gives the
+  address of their sign-in page, `CompanyPage()` in `shared/ui` shows it, and `withCompanyReturn()` takes
+  the address they send the person back to. Every one ends in a `SignInResult`; draw words for each. Wrong tries
   count together with the website's. `NeedsToJoin` opens Join, then `signUp.finishWithCompany()`.
 - Staff never use an app (APPS-2f): every sign-in asks `my_app_access()` and signs a staff account out
   (`SignInResult.WebsiteOnly`). Each frame also calls `signIn.checkAccess()` at start with a saved
