@@ -567,7 +567,7 @@
       "dataRequests": "Exportul și ștergerea datelor: deschide o cerere în Cereri privind datele.",
       "message": "Ce îi spunem persoanei",
       "messageHint": "Motivarea deciziei: ce s-a întâmplat și de ce, în cuvinte simple. Dacă rămâne gol, scrie că moderatorul nu a adăugat detalii.",
-      "banMessageHint": "Spune ce a postat sau a făcut persoana și când. Primește aceste cuvinte pe email. Nu spune cine a raportat."
+      "banMessageHint": "Spune ce a postat sau a făcut persoana și când. Primește aceste cuvinte pe email. Nu spune cine a raportat. Nu cita un mesaj privat."
     },
     "cases": {
       "heading": "Cazuri deschise",
@@ -751,7 +751,44 @@
       "casesSummary_other": "{{count}} de cazuri deschise",
       "notes": "Note",
       "staffLog": "Jurnalul echipei",
-      "messages": "Mesaje"
+      "messages": "Mesaje",
+      "dataCopy": "Copia datelor"
+    },
+    "dataCopy": {
+      "intro": "O persoană cu contul închis își poate descărca datele printr-un link de unică folosință, trimis la adresa ei de email. Echipa nu vede niciodată linkul sau fișierul.",
+      "sentAt": "Link trimis",
+      "expiresAt": "Linkul funcționează până la",
+      "openedAt": "Deschis",
+      "never": "Încă nu",
+      "queued": "Un link așteaptă să fie trimis. Pleacă în cel mult cinci minute.",
+      "loadFailed": "Copia datelor nu s-a putut încărca.",
+      "checks": {
+        "case_open": "Un caz despre o imagine sexuală cu un copil e deschis. Decide întâi cazul.",
+        "child_image": "Contul are un caz despre o imagine sexuală cu un copil. Verifică dacă lista de mai jos numește fiecare element ilegal și dacă mesajul nu avertizează pe nimeni.",
+        "email_not_confirmed": "Adresa de email nu a fost confirmată niciodată. Persoana trebuie să scrie de la această adresă. Dacă mesajul vine de la altă adresă, nu trimite linkul.",
+        "safeguarding": "Alt membru al echipei verifică această copie înainte să plece linkul."
+      },
+      "leftOut": "Lipsește pentru că e ilegal de distribuit",
+      "leftOutLine": "{{item}}, cazul {{reference}}",
+      "items": {
+        "story": "Povestea „{{story}}”",
+        "chapter": "Capitolul {{position}} din „{{story}}”",
+        "comment": "Comentariu la capitolul {{position}} din „{{story}}”",
+        "picture": "Imagine",
+        "other": "Element"
+      },
+      "send": "Trimite un link nou",
+      "sendNote": "Ce s-a verificat",
+      "sendConfirm": "Trimite linkul",
+      "sent": "Linkul pleacă în cel mult cinci minute. Atunci un link mai vechi nu mai funcționează.",
+      "failures": {
+        "note": "Scrie ce s-a verificat.",
+        "not_banned": "Contul nu mai e închis acum.",
+        "case_open": "Decide întâi cazul deschis.",
+        "safeguarding": "Rolul acesta nu poate trimite acest link.",
+        "not_allowed": "Rolul acesta nu poate trimite linkul.",
+        "unreachable": "Linkul nu s-a putut trimite. Încearcă din nou."
+      }
     }
   },
   "waitlist": {

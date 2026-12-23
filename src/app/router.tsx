@@ -473,6 +473,16 @@ const parentConsentRoutes: RouteObject[] = [
       return { Component: DataRequestParentPage };
     },
   },
+  // A banned person's data copy, from the link in our email (S1-E13-10): works signed out.
+  {
+    path: '/account-copy',
+    HydrateFallback: PageFallback,
+    lazy: async () => {
+      const { AccountCopyPage } =
+        await import('@/features/account-copy/components/AccountCopyPage');
+      return { Component: AccountCopyPage };
+    },
+  },
   // The Teacher badge's school email link (S1-E2-11): works signed out, on any device.
   {
     path: '/teacher-check/confirm',

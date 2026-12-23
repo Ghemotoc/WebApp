@@ -16,6 +16,8 @@
  * It runs in the background of the open tab: the person can keep using the app (it keeps going
  * when the Settings panel closes), and the panel shows its state through exportRunStore.ts. If the
  * tab closes halfway, asking again starts afresh.
+ * Steps 2 to 5 are buildDataExportZip(), which a banned person's copy uses too (S1-E13-10,
+ * src/features/account-copy/).
  * Who calls it: startDataExport() in exportRunStore.ts, which loads this file (and the Word and
  * ZIP libraries with it) only when a copy is asked for, so Settings stays small; the PDF library
  * loads only once the first PDF is built.
@@ -38,6 +40,7 @@ import type {
 import {
   type DataExportDocument,
   type DocumentKind,
+  type ExportedPicture,
   deleteExportFiles,
   downloadPicture,
   fetchDataExportDocument,
@@ -64,6 +67,11 @@ export interface DataExportRunOptions {
   planText: Pick<PlanWords, 'atlas' | 'own'>;
   /** Draws a picture for Word; the browser's canvas by default, a fake in tests. */
   preparePicture?: (file: Blob) => Promise<WordPicture | null>;
+  /**
+   * Loads one picture's file; the signed-in person's own download by default. A banned person's copy
+   * (S1-E13-10) is made signed out, with the token of its link.
+   */
+  loadPicture?: (picture: ExportedPicture) => Promise<Blob | null>;
 }
 
 /**
@@ -77,9 +85,11 @@ async function loadPictures(
   options: DataExportRunOptions,
 ): Promise<Map<string, WordPicture>> {
   const prepare = options.preparePicture ?? pictureForWord;
+  const load =
+    options.loadPicture ?? ((picture: ExportedPicture) => downloadPicture(options.client, picture));
   const loaded = new Map<string, WordPicture>();
   for (const picture of input.pictures) {
-    const file = await downloadPicture(options.client, picture);
+    const file = await load(picture);
     const ready = file === null ? null : await prepare(file);
     if (ready !== null) loaded.set(picture.id, ready);
   }
@@ -198,19 +208,28 @@ async function olderFileNames(client: AppSupabaseClient, newExportId: string): P
     .map((copy) => copy.file_name);
 }
 
+/** A finished ZIP and how many stories it holds. */
+export interface DataExportZip {
+  zip: Uint8Array;
+  storyCount: number;
+}
+
 /**
- * Makes one copy, every step in order.
+ * Turns the data file into the ZIP: the Word and PDF files, the library as a spreadsheet and the guide
+ * (steps 2 to 5). Download my data and a banned person's copy (S1-E13-10) both use it, so the two hold
+ * the same files.
  *
+ * @param source - the data file, as the database answers it
  * @param options - the client and the translated words
- * @returns how many stories the ZIP holds (each as a Word file and a PDF)
- * @throws Error with a plain message at the first step that fails
+ * @returns the ZIP and how many stories it holds (each as a Word file and a PDF)
  */
-export async function makeDataExport(options: DataExportOptions): Promise<number> {
-  // Steps 1 and 2: open a copy and read the data file; the library's addresses become full links
-  // to the website (IDEAS-1f).
-  const opened = await requestDataExport(options.client);
-  const document = withLibraryLinks(await fetchDataExportDocument(options.client), brand.siteUrl);
-  // Steps 3 to 5: the Word and PDF files and the ZIP, built here in the browser (ADR 0012).
+export async function buildDataExportZip(
+  source: DataExportDocument,
+  options: DataExportOptions,
+): Promise<DataExportZip> {
+  // The library's addresses become full links to the website (IDEAS-1f).
+  const document = withLibraryLinks(source, brand.siteUrl);
+  // The Word and PDF files and the ZIP are built here in the browser (ADR 0012).
   const input = wordInputFrom(document, options.statusLabels);
   const taken = new Set<string>();
   const wordFiles = await buildWordFiles(input, options, taken, BOTH_DOCUMENT_KINDS);
@@ -224,12 +243,28 @@ export async function makeDataExport(options: DataExportOptions): Promise<number
     { tables: document.tables, files },
     options.guideWords(document.made_at),
   );
-  const zip = await buildExportZip(document, files, guide);
+  return {
+    zip: await buildExportZip(document, files, guide),
+    storyCount: input.stories.length,
+  };
+}
+
+/**
+ * Makes one copy, every step in order.
+ *
+ * @param options - the client and the translated words
+ * @returns how many stories the ZIP holds (each as a Word file and a PDF)
+ * @throws Error with a plain message at the first step that fails
+ */
+export async function makeDataExport(options: DataExportOptions): Promise<number> {
+  // Steps 1 to 5: open a copy, read the data file and build the ZIP.
+  const opened = await requestDataExport(options.client);
+  const document = await fetchDataExportDocument(options.client);
+  const { zip, storyCount } = await buildDataExportZip(document, options);
   // Step 6: the older copies' files go before the new one is saved.
   await deleteExportFiles(options.client, await olderFileNames(options.client, opened.exportId));
   // Steps 7 and 8: save the ZIP, then mark it ready and notify.
   await uploadExportFile(options.client, opened.fileName, zip);
-  const storyCount = input.stories.length;
   await finishDataExport(options.client, opened.exportId, storyCount);
   return storyCount;
 }

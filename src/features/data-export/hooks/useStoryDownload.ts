@@ -16,6 +16,7 @@ import { formatLocalDate } from '@/lib/local-time';
 
 import { fetchDataExportDocument, type DataExportDocument } from '../api/dataExport';
 import type { StoryDownloadChoice } from '../lib/storyDownloadChoice';
+import { saveFile } from '../lib/saveFile';
 import { useDataExportTranslation } from '../registerDataExportTranslations';
 
 import { usePlanText, useWordLabels } from './useDataExport';
@@ -57,7 +58,7 @@ export function useMakeStoryDownload() {
     setPhase('making');
     try {
       // The builders load here, only once the writer asks for a file.
-      const { makeStoryDownload, saveStoryDownload } = await import('../lib/storyDownload');
+      const { makeStoryDownload } = await import('../lib/storyDownload');
       const file = await makeStoryDownload(document, choice, {
         client: await requireClient(),
         wordLabels,
@@ -65,7 +66,7 @@ export function useMakeStoryDownload() {
         planText,
         formatDate: (isoDate) => formatLocalDate(new Date(isoDate), i18n.language),
       });
-      saveStoryDownload(file);
+      saveFile(file);
       setPhase('idle');
       return true;
     } catch (error) {

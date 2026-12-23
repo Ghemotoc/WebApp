@@ -44,6 +44,7 @@
       "suspend": "Doar citire până pe {{date}}: poți citi, dar nu posta, comenta sau trimite mesaje până atunci.",
       "suspendNoDate": "Deocamdată contul poate doar citi.",
       "ban": "Contul e închis definitiv; adresa de email nu mai poate crea alt cont.",
+      "banCanEnd": "Contul este închis. Secțiunea 15 din Termeni spune cât durează interdicția.",
       "public_note": "Am adăugat la poveste o notă că o copiază dintr-o lucrare publicată.",
       "reporting_pause": "Fără raportări până pe {{date}}. Restul funcționează.",
       "reporting_pauseNoDate": "Deocamdată fără raportări. Restul funcționează.",

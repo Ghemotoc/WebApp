@@ -82,17 +82,3 @@ export async function makeStoryDownload(
   if (file === undefined) throw new Error('The file could not be made.');
   return { fileName, blob: new Blob([Uint8Array.from(file.bytes)], { type }) };
 }
-
-/**
- * Hands a finished file to the browser's downloads, then lets the memory go.
- *
- * @param file - the file from makeStoryDownload()
- */
-export function saveStoryDownload(file: StoryDownloadFile): void {
-  const url = URL.createObjectURL(file.blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = file.fileName;
-  link.click();
-  URL.revokeObjectURL(url);
-}

@@ -21,7 +21,8 @@
  * Private message emails (IDEAS-2 idea 6) come the same way, with delivery 'message': one line
  * naming who wrote and a link to the chat, never the words, held by the database until the
  * recipient's quiet hours end.
- * An email about a ban also holds the reasons (./notification-emails/ban-reasons.ts, S1-E13-14).
+ * An email about a ban also holds the reasons (./notification-emails/ban-reasons.ts, S1-E13-14)
+ * and the link to a copy of the data (./notification-emails/account-copy.ts, S1-E13-10).
  * Never logged: addresses, keys or the words of an email (CLAUDE.md rule 12).
  * Who calls it: functions/api/notification-emails.ts on Cloudflare, server/pages-functions-plugin.ts
  * locally (where the e2e tests call it themselves, because local pg_cron never calls out).
@@ -40,6 +41,11 @@ import {
   type EmailContent,
   type LinkedLine,
 } from './email-layout';
+import {
+  accountCopyAddress,
+  accountCopyParagraphs,
+  type AccountCopyLink,
+} from './notification-emails/account-copy';
 import { banReasonsParagraphs, type BanReasons } from './notification-emails/ban-reasons';
 import { emailBrandOf, statementTextOf, textOf } from './send-email';
 import { ACCOUNT_CLOSING_PATH } from '../src/lib/account-closing-path';
@@ -76,6 +82,7 @@ export interface EmailNotificationItem {
     | 'account_unused_nudge'
     | 'account_unused_month'
     | 'account_unused_closed'
+    | 'account_copy'
     | 'new_message';
   actors: { handle: string; display_name: string }[];
   actor_count: number;
@@ -90,6 +97,8 @@ export interface EmailNotificationItem {
   is_request?: boolean;
   /** On a ban: the reasons, because a banned person can't sign in to read them (S1-E13-14). */
   ban_reasons?: BanReasons;
+  /** On a ban, and in a letter of its own: the link to a copy of the data (S1-E13-10). */
+  account_copy?: AccountCopyLink;
 }
 
 /** One claimed email, as email_worker_claim() answers it. */
@@ -145,6 +154,7 @@ const lineKeys: Record<EmailNotificationItem['kind'], string> = {
   account_unused_nudge: 'accountUnusedNudge',
   account_unused_month: 'accountUnusedMonth',
   account_unused_closed: 'accountUnusedClosed',
+  account_copy: 'accountCopyReady',
   new_message: 'newMessage',
 };
 
@@ -166,6 +176,7 @@ const accountKinds = new Set<EmailNotificationItem['kind']>([
   'account_unused_nudge',
   'account_unused_month',
   'account_unused_closed',
+  'account_copy',
 ]);
 
 /** The subject of each kind that is always sent (delivery 'required'), by its email.json key. */
@@ -344,24 +355,38 @@ function footerLinesOf(claimed: ClaimedEmail, siteUrl: string): LineWithLink[] {
 }
 
 /**
- * Whether an email is about a closed account: it holds the reasons for a ban.
+ * The link to a copy of the data, when the email holds one (S1-E13-10).
+ *
+ * @returns the link, or null
+ */
+function accountCopyOf(claimed: ClaimedEmail): AccountCopyLink | null {
+  return claimed.items.find((item) => item.account_copy !== undefined)?.account_copy ?? null;
+}
+
+/**
+ * Whether an email is about a closed account: it holds the reasons, the data copy or both.
  *
  * @returns true for such an email
  */
 function isAboutClosedAccount(claimed: ClaimedEmail): boolean {
-  return claimed.items.some((item) => item.ban_reasons !== undefined);
+  return claimed.items.some(
+    (item) => item.ban_reasons !== undefined || item.account_copy !== undefined,
+  );
 }
 
 /**
- * One notification's paragraphs: its line, or the reasons for a ban.
+ * One notification's paragraphs: its line, or for a closed account the reasons and the data copy.
  *
  * @returns one string for each paragraph
  */
 function paragraphsOf(item: EmailNotificationItem, read: ReadText, language: string): string[] {
-  if (item.ban_reasons === undefined) return [notificationLine(item, read, language)];
+  const { ban_reasons: reasons, account_copy: copy } = item;
+  if (reasons === undefined && copy === undefined) return [notificationLine(item, read, language)];
+  const isDecision = item.kind === 'moderation_decision' || reasons !== undefined;
   return [
-    read('notificationEmails.accountClosedDecision'),
-    ...banReasonsParagraphs(item.ban_reasons, read, language),
+    ...(isDecision ? [read('notificationEmails.accountClosedDecision')] : []),
+    ...(reasons === undefined ? [] : banReasonsParagraphs(reasons, read, language)),
+    ...(copy === undefined ? [] : accountCopyParagraphs(copy, read)),
   ];
 }
 
@@ -372,6 +397,8 @@ function paragraphsOf(item: EmailNotificationItem, read: ReadText, language: str
  * @returns the subject
  */
 function subjectOf(claimed: ClaimedEmail, lines: string[], read: ReadText): string {
+  // A closed account with a copy of the data (S1-E13-10) says both in the subject.
+  if (accountCopyOf(claimed) !== null) return read('notificationEmails.subjectAccountCopy');
   if (isAboutClosedAccount(claimed)) return read('notificationEmails.subjectAccountClosed');
   if (claimed.delivery === 'required') {
     const firstKind = claimed.items[0]?.kind ?? 'moderation_decision';
@@ -420,6 +447,24 @@ function unusedAccountLinkOf(
 }
 
 /**
+ * The link in an email about a closed account (S1-E13-10): the page where the data copy is
+ * downloaded, or without a copy the Terms, because every other page needs a sign-in.
+ *
+ * @returns the line and its link, or null for every other email
+ */
+function closedAccountLinkOf(claimed: ClaimedEmail, siteUrl: string): LineWithLink | null {
+  const accountCopy = accountCopyOf(claimed);
+  if (accountCopy !== null) {
+    return {
+      path: 'notificationEmails.accountCopyOpen',
+      link: accountCopyAddress(accountCopy, siteUrl),
+    };
+  }
+  if (!isAboutClosedAccount(claimed)) return null;
+  return { path: 'notificationEmails.accountClosedTerms', link: `${siteUrl}/legal/terms` };
+}
+
+/**
  * The link back, which the HTML draws as the button: the chat itself for a private message (by
  * the sender's username), the log-in page for "You're in" and the emails to an unused account
  * (the download page once it is closed), otherwise the Notifications page.
@@ -431,10 +476,9 @@ function backLinkOf(claimed: ClaimedEmail, siteUrl: string): LineWithLink {
   if (claimed.items[0]?.kind === 'waitlist_admitted') {
     return { path: 'notificationEmails.waitlistSignIn', link: `${siteUrl}/sign-in` };
   }
-  // A banned person can't sign in, so the link opens the Terms (S1-E13-14).
-  if (isAboutClosedAccount(claimed)) {
-    return { path: 'notificationEmails.accountClosedTerms', link: `${siteUrl}/legal/terms` };
-  }
+  // A closed account (S1-E13-14, S1-E13-10) gets a link that works signed out.
+  const closedAccountLink = closedAccountLinkOf(claimed, siteUrl);
+  if (closedAccountLink !== null) return closedAccountLink;
   // An account nobody uses (INACTIVE-2) gets a link of its own.
   const unusedAccountLink = unusedAccountLinkOf(claimed.items[0]?.kind, siteUrl);
   if (unusedAccountLink !== null) return unusedAccountLink;

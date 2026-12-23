@@ -160,7 +160,7 @@
       "message": "What we tell the person (required)",
       "messageHint": "Goes into their statement of reasons: what happened and why, in plain words. Don’t name the reporter.",
       "messageMissing": "Write what we tell the person. Every decision but “No action” sends a statement of reasons.",
-      "banMessageHint": "Say what the person posted or did, and when. They get these words by email. Don’t name who reported it.",
+      "banMessageHint": "Say what the person posted or did, and when. They get these words by email. Don’t name who reported it. Don’t quote a private message.",
       "banMessageMissing": "Write the reason for the person first."
     },
     "summary": "{{what}}. Reports: {{count}}, first received {{when}}. Reports on the same item are grouped here.",

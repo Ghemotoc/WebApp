@@ -124,7 +124,20 @@
     "accountClosedTerms": "Citește Termenii: {{link}}",
     "subjectAccountClosed": "Contul este închis",
     "accountClosedItemMessage": "Un mesaj privat",
-    "accountClosedItemOther": "Un element"
+    "accountClosedItemOther": "Un element",
+    "subjectAccountCopy": "Contul e închis. O copie a datelor e gata",
+    "accountCopyReady": "Datele din cont se pot descărca în continuare: povești, capitole, comentarii, postări, mesaje și restul. Linkul funcționează {{days}} zile. După prima apăsare pe butonul de descărcare mai funcționează {{minutes}} de minute.",
+    "accountCopyNewLink": "Dacă linkul nu mai funcționează, răspunde la acest email și cere unul nou.",
+    "accountCopyLeftOut": "Lipsește din copie, pentru că e ilegal de distribuit:",
+    "accountCopyLeftOutLine": "{{item}}: {{reason}} (cazul {{reference}})",
+    "accountCopyItemStory": "Povestea „{{story}}”",
+    "accountCopyItemChapter": "Capitolul {{position}} din „{{story}}”",
+    "accountCopyItemComment": "Un comentariu la capitolul {{position}} din „{{story}}”",
+    "accountCopyItemPicture": "O imagine",
+    "accountCopyReasonTerrorism": "conținut terorist",
+    "accountCopyReasonChild": "o imagine sexuală cu un copil sau un text care arată un copil într-un mod sexual",
+    "accountCopyReasonAuthority": "o autoritate a cerut eliminarea",
+    "accountCopyOpen": "Mergi la pagina de descărcare: {{link}}"
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} te roagă să fii de acord cu contul său {{productName}}",

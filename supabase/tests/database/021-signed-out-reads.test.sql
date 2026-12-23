@@ -79,6 +79,8 @@ select results_eq(
        -- A student's own "due tomorrow" reminders (MUST-1d).
        ('assignment_reminders', 0::bigint),
        ('audit_log', 0::bigint),
+       -- The link to a banned person's data copy, staff only (S1-E13-10).
+       ('banned_account_copy_links', 0::bigint),
        ('banned_email_hashes', 0::bigint),
        ('blocks', 0::bigint),
        -- The brand slots: owner and admin only; visitors read brand_assets_published() (BRAND-1a).

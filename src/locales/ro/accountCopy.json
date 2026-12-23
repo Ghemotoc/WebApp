@@ -1,0 +1,39 @@
+{
+  "documentTitle": "Descarcă datele · {{productName}}",
+  "title1": "Contul e închis.",
+  "title2": "Datele se pot descărca în continuare.",
+  "lead": "Un singur fișier cu datele din cont: povești, capitole, comentarii, postări, mesaje și setări.",
+  "loading": "Se încarcă…",
+  "loadFailed": "Pagina nu s-a putut încărca. Încearcă din nou peste câteva momente.",
+  "readyHeading": "Descarcă o copie",
+  "readyBody": "Poveștile vin ca fișiere Word și PDF, iar restul ca fișier de date. Fișierul se face pe acest dispozitiv și poate dura câteva minute.",
+  "until": "Linkul funcționează până la {{time}}. După prima apăsare pe buton mai funcționează {{minutes}} de minute.",
+  "openUntil": "Linkul funcționează până la {{time}}.",
+  "download": "Descarcă copia",
+  "again": "Descarcă din nou",
+  "making": "Se face fișierul. Ține pagina deschisă.",
+  "done": "Fișierul e în dosarul de descărcări.",
+  "failed": "Fișierul nu s-a putut face. Apasă butonul ca să încerci din nou.",
+  "leftOutHeading": "Lipsește din copie",
+  "leftOutBody": "Aceste elemente sunt ilegal de distribuit, așa că nu sunt în copie:",
+  "usedHeading": "Linkul a fost folosit",
+  "usedBody": "Linkul se deschide o singură dată, iar timpul lui a trecut.",
+  "expiredHeading": "Linkul a expirat",
+  "expiredBody": "Linkul nu a fost deschis la timp.",
+  "goneHeading": "Linkul nu funcționează",
+  "goneBody": "L-a înlocuit un link mai nou, contul e deschis din nou sau adresa nu e completă. Copiază toată adresa din email.",
+  "newLink": "Pentru un link nou, scrie la {{email}} de pe adresa de email a contului.",
+  "item": {
+    "line": "{{item}}: {{reason}} (cazul {{reference}})",
+    "story": "Povestea „{{story}}”",
+    "chapter": "Capitolul {{position}} din „{{story}}”",
+    "comment": "Un comentariu la capitolul {{position}} din „{{story}}”",
+    "picture": "O imagine",
+    "other": "Un element"
+  },
+  "reason": {
+    "terrorism": "conținut terorist",
+    "child_sexual_content": "o imagine sexuală cu un copil sau un text care arată un copil într-un mod sexual",
+    "authority_order": "o autoritate a cerut eliminarea"
+  }
+}

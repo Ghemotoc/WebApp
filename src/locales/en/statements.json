@@ -44,6 +44,7 @@
       "suspend": "Read-only until {{date}}: reading works, but no posts, comments or messages until then.",
       "suspendNoDate": "The account is read-only for now. Reading still works.",
       "ban": "The account is closed for good; its email can’t join again.",
+      "banCanEnd": "The account is closed. The Terms, section 15, say how long the ban lasts.",
       "public_note": "We added a note to the story saying it copies a published work.",
       "reporting_pause": "No reports until {{date}}. Everything else works.",
       "reporting_pauseNoDate": "No reports for now. Everything else works.",

@@ -567,7 +567,7 @@
       "dataRequests": "Data export and deletion: open a request in Data requests.",
       "message": "What we tell the person",
       "messageHint": "Their statement of reasons: what happened and why, in plain words. Left empty, it says the moderator added no details.",
-      "banMessageHint": "Say what the person posted or did, and when. They get these words by email. Don’t name who reported it."
+      "banMessageHint": "Say what the person posted or did, and when. They get these words by email. Don’t name who reported it. Don’t quote a private message."
     },
     "cases": {
       "heading": "Open cases",
@@ -751,7 +751,44 @@
       "casesSummary_other": "{{count}} open cases",
       "notes": "Notes",
       "staffLog": "Staff log",
-      "messages": "Messages"
+      "messages": "Messages",
+      "dataCopy": "Data copy"
+    },
+    "dataCopy": {
+      "intro": "A banned person can download their data from a one-time link sent to their email address. Staff never see the link or the file.",
+      "sentAt": "Link sent",
+      "expiresAt": "Link works until",
+      "openedAt": "Opened",
+      "never": "Not yet",
+      "queued": "A link is waiting to be sent. It leaves within five minutes.",
+      "loadFailed": "The data copy could not load.",
+      "checks": {
+        "case_open": "A case about a sexual image of a child is open. Decide the case first.",
+        "child_image": "The account has a case about a sexual image of a child. Check that the list below names every illegal item and that the message warns nobody.",
+        "email_not_confirmed": "The email address was never confirmed. The person must write from this address. If the message comes from another address, don’t send the link.",
+        "safeguarding": "Another staff member checks this copy before the link is sent."
+      },
+      "leftOut": "Left out because it is illegal to share",
+      "leftOutLine": "{{item}}, case {{reference}}",
+      "items": {
+        "story": "Story “{{story}}”",
+        "chapter": "Chapter {{position}} of “{{story}}”",
+        "comment": "Comment on chapter {{position}} of “{{story}}”",
+        "picture": "Picture",
+        "other": "Item"
+      },
+      "send": "Send a new link",
+      "sendNote": "What was checked",
+      "sendConfirm": "Send the link",
+      "sent": "The link leaves within five minutes. An earlier link stops working then.",
+      "failures": {
+        "note": "Write what was checked.",
+        "not_banned": "The account is not banned now.",
+        "case_open": "Decide the open case first.",
+        "safeguarding": "This role cannot send this link.",
+        "not_allowed": "This role cannot send the link.",
+        "unreachable": "The link could not be sent. Try again."
+      }
     }
   },
   "waitlist": {

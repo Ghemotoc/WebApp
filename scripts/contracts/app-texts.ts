@@ -33,9 +33,11 @@ export const defaultLanguage = 'ro';
 
 /**
  * Website-only locale files: emails, search-engine text, the website's design-system page,
- * landing pages and the Canva flow (a website-only sheet in the native design, W06).
+ * landing pages, the Canva flow (a website-only sheet in the native design, W06) and the page behind a
+ * banned person's data copy link, which opens from an email, signed out (S1-E13-10).
  */
 export const websiteOnlyFiles: readonly string[] = [
+  'accountCopy',
   'canva',
   'design',
   'email',

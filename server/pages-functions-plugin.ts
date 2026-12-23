@@ -22,6 +22,7 @@
  * AGE_CHECK_SECRET, the same value the tests put in the local Vault),
  * /api/parent-consent/… (server/parent-consent.ts, S1-E2-03: signed with PARENTAL_CONSENT_SECRET,
  * the same value the tests put in the local Vault; the emails go to Mailpit),
+ * /api/account-copy/picture (server/account-copy-picture.ts, S1-E13-10: the local Supabase),
  * /api/data-request-parent/… (server/data-request-parent.ts, ADMIN-2c3: the same secret and Mailpit),
  * /api/age-proof/… (server/age-proof.ts, DIDIT-1b: the parent or guardian link, signed with
  * AGE_CHECK_SECRET; the email goes to Mailpit),
@@ -76,6 +77,7 @@ import { handleAgeCheck } from './age-check.ts';
 import { handleAgeProof } from './age-proof.ts';
 import { handleCanva } from './canva.ts';
 import { handleContact, sendWithMailpit } from './contact.ts';
+import { handleAccountCopyPicture } from './account-copy-picture.ts';
 import { handleDataRequestParent } from './data-request-parent.ts';
 import { handleDecisionEmails } from './decision-emails.ts';
 import { handleEmbed } from './embeds.ts';
@@ -749,6 +751,14 @@ function signedLinkHandlerFor(
       handleAgeProof(withLocalOrigin(request), {
         ...notificationEmailOptions(environment),
         secret: process.env.AGE_CHECK_SECRET,
+      });
+  }
+  if (url === '/api/account-copy/picture') {
+    // A picture of a banned person's data copy (S1-E13-10): the local Supabase.
+    return (request) =>
+      handleAccountCopyPicture(request, {
+        supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
+        anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
       });
   }
   if ((url ?? '').startsWith('/api/teacher-check/')) {

@@ -15,6 +15,7 @@ import {
   type ClaimedEmail,
   type EmailNotificationItem,
 } from './notification-emails';
+import type { LeftOutItem } from './notification-emails/account-copy';
 
 const workerKey = 'test-worker-key';
 const unsubscribeKey = 'a'.repeat(48);
@@ -532,6 +533,93 @@ describe('the email about a ban (S1-E13-14)', () => {
     expect((await banEmail('en', { item_type: 'comment', item_summary: null }))?.text).toContain(
       'About: One item',
     );
+  });
+});
+
+describe('the email about a closed account, with a copy of the data (S1-E13-10)', () => {
+  const copy = {
+    token: 'copy-token',
+    days: 7,
+    hours: 1,
+    left_out: [
+      {
+        item_type: 'chapter',
+        reason: 'terrorism',
+        reference: 'C-000123',
+        story_title: 'The Harbor',
+        chapter_position: 3,
+      },
+      {
+        item_type: 'comment',
+        reason: 'authority_order',
+        reference: 'C-000124',
+        story_title: null,
+        chapter_position: null,
+      },
+    ],
+  };
+  const nobody = { actors: [], actor_count: 0, story: null, chapter: null, comment_excerpt: null };
+
+  const reasons = {
+    reference: 'S-000012',
+    case_reference: 'C-000123',
+    item_type: 'chapter',
+    item_summary: 'Chapter 3 of The Harbor',
+    facts: 'The chapter calls for an attack.',
+    ground: 'law',
+    ground_key: 'terrorism',
+    automated_detection: false,
+    automated_decision: false,
+    ban_can_end: true,
+    issued_at: '2026-12-23T10:00:00+00:00',
+    appeal_until: '2027-06-23T10:00:00+00:00',
+  } as const;
+
+  it('gives the reasons, how to appeal, how long the link works and what is left out', async () => {
+    const ban = {
+      ...nobody,
+      kind: 'moderation_decision',
+      ban_reasons: reasons,
+      account_copy: copy,
+    } as const;
+    const [email] = await sendOnce([
+      claimed({ delivery: 'required', unsubscribe_key: null, items: [ban] }),
+    ]);
+    expect(email?.subject).toBe('The account is closed. A copy of the data is ready');
+    // The parts of a statement of reasons (DSA art. 17(3)), because the person can't sign in to read
+    // them, then the copy.
+    for (const words of [
+      'Decided 23 December 2026 · C-000123',
+      'About: Chapter 3 of The Harbor',
+      'What we did: The account is closed. The Terms, section 15',
+      'Why: The chapter calls for an attack.',
+      'The law: terrorist content',
+      'How we found it: Someone reported it',
+      'To appeal, reply to this email by 23 June 2027.',
+      'works for 7 days',
+      'works for 60 more minutes',
+      'ask for a new one',
+      'Chapter 3 of “The Harbor”: terrorist content (case C-000123)',
+      'One item: an authority ordered its removal (case C-000124)',
+    ]) {
+      expect(email?.text).toContain(words);
+    }
+    expect(email?.text).toContain('https://site.test/account-copy#copy-token');
+  });
+
+  it('a new link comes in a letter of its own, in the person’s language, with nothing about left-out items when there are none', async () => {
+    const noItems: LeftOutItem[] = [];
+    const letter: EmailNotificationItem = {
+      ...nobody,
+      kind: 'account_copy',
+      account_copy: { ...copy, left_out: noItems },
+    };
+    const [email] = await sendOnce([
+      claimed({ language: 'ro', delivery: 'required', unsubscribe_key: null, items: [letter] }),
+    ]);
+    expect(email?.subject).toBe('Contul e închis. O copie a datelor e gata');
+    expect(email?.text).toContain('https://site.test/account-copy#copy-token');
+    expect(email?.text).not.toContain('Lipsește din copie');
   });
 });
 

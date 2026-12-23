@@ -44,6 +44,7 @@
     <string name="statements__decisions__did__suspend">Doar citire până pe %1$s: poți citi, dar nu posta, comenta sau trimite mesaje până atunci.</string>
     <string name="statements__decisions__did__suspendNoDate">Deocamdată contul poate doar citi.</string>
     <string name="statements__decisions__did__ban">Contul e închis definitiv; adresa de email nu mai poate crea alt cont.</string>
+    <string name="statements__decisions__did__banCanEnd">Contul este închis. Secțiunea 15 din Termeni spune cât durează interdicția.</string>
     <string name="statements__decisions__did__public_note">Am adăugat la poveste o notă că o copiază dintr-o lucrare publicată.</string>
     <!-- %1 = date -->
     <string name="statements__decisions__did__reporting_pause">Fără raportări până pe %1$s. Restul funcționează.</string>

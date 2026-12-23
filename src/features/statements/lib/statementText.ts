@@ -36,6 +36,7 @@ export function whatWeDidText(
   t: TFunction<'statements'>,
   language: string,
 ): string {
+  if (statement.banCanEnd) return t('decisions.did.banCanEnd');
   const isTimed = statement.action === 'suspend' || statement.action === 'reporting_pause';
   if (!isTimed) return t(`decisions.did.${statement.action}`);
   if (statement.restrictionEndsAt === null) return t(`decisions.did.${statement.action}NoDate`);

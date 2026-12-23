@@ -124,7 +124,20 @@
     "accountClosedTerms": "Read the Terms: {{link}}",
     "subjectAccountClosed": "The account is closed",
     "accountClosedItemMessage": "A private message",
-    "accountClosedItemOther": "One item"
+    "accountClosedItemOther": "One item",
+    "subjectAccountCopy": "The account is closed. A copy of the data is ready",
+    "accountCopyReady": "The data in the account can still be downloaded: stories, chapters, comments, posts, messages and the rest. The link works for {{days}} days. After the first press on the download button it works for {{minutes}} more minutes.",
+    "accountCopyNewLink": "If the link has stopped working, reply to this email and ask for a new one.",
+    "accountCopyLeftOut": "Left out of the copy, because it is illegal to share:",
+    "accountCopyLeftOutLine": "{{item}}: {{reason}} (case {{reference}})",
+    "accountCopyItemStory": "The story “{{story}}”",
+    "accountCopyItemChapter": "Chapter {{position}} of “{{story}}”",
+    "accountCopyItemComment": "A comment on chapter {{position}} of “{{story}}”",
+    "accountCopyItemPicture": "A picture",
+    "accountCopyReasonTerrorism": "terrorist content",
+    "accountCopyReasonChild": "a sexual image of a child, or text that shows a child in a sexual way",
+    "accountCopyReasonAuthority": "an authority ordered its removal",
+    "accountCopyOpen": "Go to the download page: {{link}}"
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} asked you to agree to their {{productName}} account",

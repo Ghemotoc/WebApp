@@ -1,0 +1,39 @@
+{
+  "documentTitle": "Download the data · {{productName}}",
+  "title1": "The account is closed.",
+  "title2": "The data can still be downloaded.",
+  "lead": "One file with the data in the account: stories, chapters, comments, posts, messages and settings.",
+  "loading": "Loading…",
+  "loadFailed": "The page could not load. Try again in a moment.",
+  "readyHeading": "Download a copy",
+  "readyBody": "The stories come as Word and PDF files, the rest as a data file. The file is made on this device and can take a few minutes.",
+  "until": "The link works until {{time}}. After the first press on the button it works for {{minutes}} more minutes.",
+  "openUntil": "The link works until {{time}}.",
+  "download": "Download the copy",
+  "again": "Download again",
+  "making": "Making the file. Keep this page open.",
+  "done": "The file is in the downloads folder.",
+  "failed": "The file could not be made. Press the button to try again.",
+  "leftOutHeading": "Left out of the copy",
+  "leftOutBody": "These items are illegal to share, so the copy does not hold them:",
+  "usedHeading": "This link has been used",
+  "usedBody": "The link opens once, and its time is over.",
+  "expiredHeading": "This link has expired",
+  "expiredBody": "The link was not opened in time.",
+  "goneHeading": "This link does not work",
+  "goneBody": "A newer link replaced it, the account is open again, or the address is not complete. Copy the whole address from the email.",
+  "newLink": "For a new link, write to {{email}} from the email address of the account.",
+  "item": {
+    "line": "{{item}}: {{reason}} (case {{reference}})",
+    "story": "The story “{{story}}”",
+    "chapter": "Chapter {{position}} of “{{story}}”",
+    "comment": "A comment on chapter {{position}} of “{{story}}”",
+    "picture": "A picture",
+    "other": "One item"
+  },
+  "reason": {
+    "terrorism": "terrorist content",
+    "child_sexual_content": "a sexual image of a child, or text that shows a child in a sexual way",
+    "authority_order": "an authority ordered its removal"
+  }
+}

@@ -24,6 +24,8 @@ export interface BanReasons {
   ground_key: string;
   automated_detection: boolean;
   automated_decision: boolean;
+  /** True once bans end after some years (Terms 1.1, section 15; S1-E13-10). */
+  ban_can_end?: boolean;
   issued_at: string;
   appeal_until: string;
 }
@@ -103,7 +105,7 @@ export function banReasonsParagraphs(
       reference: reasons.case_reference ?? reasons.reference,
     }),
     labelled('about', aboutWords(reasons, read)),
-    labelled('whatWeDid', read(`${decisions}.did.ban`)),
+    labelled('whatWeDid', read(`${decisions}.did.${reasons.ban_can_end ? 'banCanEnd' : 'ban'}`)),
     labelled('why', reasons.facts ?? read(`${decisions}.noFacts`)),
     ruleLine(reasons, read),
     labelled('howFound', howFound(reasons, read)),
