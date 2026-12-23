@@ -3,8 +3,8 @@
  *
  * Who uses it: LegalCentrePage, once the versions have loaded.
  * What it shows: the main column of board J08 (NEWLOOK-12b; the side column with the list of
- * documents is LegalCentrePage's). The document's title for screen readers (the list's current
- * link shows it on screen, as drawn); the board's one-line introduction; the status note (version,
+ * documents is LegalCentrePage's). The document's title as the page's main heading and in the
+ * browser tab (S1-E14-19; the board leaves it out, docs/board-fixes.md); the board's one-line introduction; the status note (version,
  * date, languages) with its document icon; a note when the text is shown in English because the
  * reader's language has none yet (drafting notes stay off the page, AUDIT-1); the document's own
  * "In short" as a box; then each part as a box (kit `.setcard.lgpart`), its short version first and
@@ -20,6 +20,7 @@ import { ActionIcon } from '@/components/icons/ActionIcon';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
 import { brand } from '@/config/brand';
+import { useSearchTitle } from '@/lib/useSearchTitle';
 
 import type { ChosenLegalVersion } from '../lib/chooseLegalVersion';
 import { fillBrandTokens } from '../lib/fillBrandTokens';
@@ -78,23 +79,29 @@ function LegalStatusPills({ chosen }: Pick<LegalDocumentViewProps, 'chosen'>) {
 export const legalBoxClassName = 'flex min-w-0 flex-col gap-3 rounded-card bg-surface px-6 py-6';
 
 /**
- * The title (for screen readers: the list's current link shows it on screen, as on board J08), the
- * board's one-line introduction and the status note. Only the legal text carries its own language
+ * The document's name as the page's main heading and in the browser tab, the same words the server
+ * writes into the first HTML (server/legal-head.ts; S1-E14-19), the board's one-line introduction
+ * and the status note. Only the legal text carries its own language
  * (lang); the interface text around it is in the interface language (WCAG 2.2, 3.1.2).
  *
  * @returns the header
  */
 function LegalDocumentHeader({ chosen }: Pick<LegalDocumentViewProps, 'chosen'>) {
   const { t } = useTranslation('legal');
+  // The document's own name, for the main heading and the browser tab (S1-E14-19).
+  const title = fillBrandTokens(chosen.current.title, brand);
+  // SEO-FIX-5: "Terms of use · Rules, rights and privacy · SiteName", as the server writes it.
+  const searchTitle = useSearchTitle(title, 'legal');
   return (
     <>
-      <h2
+      <title>{searchTitle}</title>
+      <h1
         id="legal-document-title"
         {...languageAttributes(chosen.current.language)}
-        className="sr-only"
+        className="m-0 type-title break-words text-ink-heading lg:type-display"
       >
-        {fillBrandTokens(chosen.current.title, brand)}
-      </h2>
+        {title}
+      </h1>
       <p className="m-0 type-body">{t('lead')}</p>
       {/* The status note (kit .notice): the document icon, then the facts. */}
       <div className="flex items-start gap-3 rounded-card bg-surface px-5 py-4">
@@ -127,9 +134,9 @@ export function LegalDocumentView({ documentSlug, chosen }: LegalDocumentViewPro
       {chosen.isFallbackLanguage && <Notice tone="info">{t('fallbackLanguage')}</Notice>}
       {/* Step 3: the document's own summary, in the white inner box every part's short version uses. */}
       <section aria-labelledby="legal-summary-heading" className={legalBoxClassName}>
-        <h3 id="legal-summary-heading" className="m-0 type-heading text-ink-heading">
+        <h2 id="legal-summary-heading" className="m-0 type-heading text-ink-heading">
           {t('summaryHeading')}
-        </h3>
+        </h2>
         <div className="rounded-field bg-surface-inner px-5 py-4">
           <LegalMarkdown markdown={parsed.summaryMarkdown} language={current.language} />
         </div>

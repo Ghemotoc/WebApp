@@ -6,6 +6,7 @@
  * - a signed-out visitor reaches the terms, privacy notice and guidelines from the footer, in
  *   Romanian and in English, with no "Draft" label, version history or drafting notes (AUDIT-1;
  *   Robert, 9 Dec 2026);
+ * - each page's one main heading is the document's name, also in the tab (S1-E14-19);
  * - every approved word shows, also without JavaScript, in the address's own language, and the
  *   cookies address opens the cookies section (S1-E14-10);
  * - after a new important version of the terms, adult_writer sees "We've updated our Terms", can
@@ -32,16 +33,15 @@ test('a signed-out visitor opens the terms from the footer, in Romanian, with no
   await page.getByRole('contentinfo').getByRole('link', { name: 'Termeni', exact: true }).click();
 
   await expect(page).toHaveURL(/\/legal\/terms$/);
-  // NEWLOOK-12b (board J08): "Legal" heads the side column; the document's own title is for
-  // screen readers, because the list's current link shows it on screen.
-  await expect(page.getByRole('heading', { level: 1, name: 'Informații legale' })).toBeVisible();
+  // S1-E14-19: the document's own name is the one main heading; "Legal" only names the side column.
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(
     page
       .getByRole('navigation', { name: 'Documente legale' })
       .getByRole('link', { name: 'Termeni' }),
   ).toHaveAttribute('aria-current', 'page');
   await expect(
-    page.getByRole('heading', { level: 2, name: 'Termeni de utilizare' }),
+    page.getByRole('heading', { level: 1, name: 'Termeni de utilizare' }),
   ).toHaveAttribute('lang', 'ro');
   await expect(page.getByText('Versiunea', { exact: false }).first()).toBeVisible();
   // Robert, 9 Dec 2026: no draft label or "unchecked translation" note, and no version history.
@@ -70,11 +70,11 @@ test('each document opens from the list of documents, and English is one choice 
 }) => {
   await page.goto('/legal/terms');
   await chooseFooterLanguage(page, 'English');
-  await expect(page.getByRole('heading', { level: 2, name: 'Terms of use' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Terms of use' })).toBeVisible();
 
   const documents = page.getByRole('navigation', { name: 'Legal documents' });
   await documents.getByRole('link', { name: 'Privacy notice' }).click();
-  await expect(page.getByRole('heading', { level: 2, name: 'Privacy notice' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Privacy notice' })).toBeVisible();
   // The corrected provider list (decided 17 Oct 2026, 19:43). Each section's full text sits
   // behind its "Full text" summary since bundle 10 (board J08), so the reader opens it first.
   await expectFullTextShows(
@@ -83,7 +83,7 @@ test('each document opens from the list of documents, and English is one choice 
   );
 
   await documents.getByRole('link', { name: 'Community guidelines' }).click();
-  await expect(page.getByRole('heading', { level: 2, name: 'Community guidelines' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Community guidelines' })).toBeVisible();
   // The minors-in-fiction rule (decided 17 Oct 2026, 10:36).
   await expectFullTextShows(
     page,
@@ -111,11 +111,11 @@ test.describe('every approved word, in the address’s own language (S1-E14-10)'
       expect(html).toContain(opening);
       expect(html).not.toContain('{{');
       expect(html).not.toMatch(/Proposed additional sections|Secțiuni suplimentare propuse/);
-      // Step 2: the page itself; the sections' headings are the third level.
+      // Step 2: the page itself; the sections' headings are the second level.
       const context = await browser.newContext({ locale: language });
       const page = await context.newPage();
       await page.goto(path);
-      const headings = page.getByRole('main').getByRole('heading', { level: 3 });
+      const headings = page.getByRole('main').getByRole('heading', { level: 2 });
       await expect(headings.filter({ hasText: opening })).toBeVisible();
       const titles = await headings.allInnerTexts();
       const firstNumbered = titles.findIndex((title) => title.startsWith('1. '));
@@ -129,8 +129,29 @@ test.describe('every approved word, in the address’s own language (S1-E14-10)'
     await page.goto('/legal/terms');
     await expect(page).toHaveURL(/\/ro\/legal\/terms$/);
     await expect(
-      page.getByRole('heading', { level: 2, name: 'Termeni de utilizare' }),
+      page.getByRole('heading', { level: 1, name: 'Termeni de utilizare' }),
     ).toHaveAttribute('lang', 'ro');
+  });
+
+  test('the tab keeps the server’s title, and the canonical link names the Romanian page (S1-E14-19)', async ({
+    page,
+    request,
+  }) => {
+    // Step 1: the title the server writes into the Romanian page's first HTML.
+    const html = await (await request.get('/ro/legal/privacy')).text();
+    const serverTitle = /<title[^>]*>([^<]*)<\/title>/.exec(html)?.[1] ?? '';
+    expect(serverTitle).toContain('Notă de confidențialitate');
+    // Step 2: a Romanian browser asks for the English address and is sent to the Romanian one.
+    await page.goto('/legal/privacy');
+    await expect(page).toHaveURL(/\/ro\/legal\/privacy$/);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Notă de confidențialitate' }),
+    ).toBeVisible();
+    await expect(page).toHaveTitle(serverTitle);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      /\/ro\/legal\/privacy$/,
+    );
   });
 
   test('the cookies address opens the cookies section of the privacy notice', async ({

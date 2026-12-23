@@ -17,9 +17,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import tech.ghemotoc.core.api.ChapterAnswer
+import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** A name's size beside the line's words, and the space between its capitals. */
@@ -56,7 +56,7 @@ fun PlayPartView(part: PlayPart, chapter: ChapterAnswer, look: TextLook) {
 private fun SpeechView(speech: PlayPart.Speech, look: TextLook) {
     Column(
         Modifier.fillMaxWidth().semantics(mergeDescendants = true) { },
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
     ) {
         // Capitals are drawn here, so the writer's own spelling of the name stays as it is.
         Text(
@@ -78,7 +78,7 @@ private fun ActHeading(heading: ChapterPart.Heading, look: TextLook) {
     RunsText(
         heading.runs,
         look,
-        Modifier.fillMaxWidth().padding(top = 12.dp).semantics { heading() },
+        Modifier.fillMaxWidth().padding(top = GhemotocSpace.medium).semantics { heading() },
         style = look.scaled(size, FontWeight.SemiBold).copy(textAlign = TextAlign.Center),
     )
 }

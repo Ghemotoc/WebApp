@@ -58,16 +58,18 @@ import tech.ghemotoc.core.rules.CoverTitleLook
 import tech.ghemotoc.core.rules.MINIMUM_COVER_TITLE_SIZE
 import tech.ghemotoc.core.rules.coverTitleFit
 import tech.ghemotoc.core.rules.coverWriterFit
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocNightColors
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.theme.LocalGhemotocColors
 
 /** From this width the title keeps its 11 px floor; under it the title stands beside the cover. */
-private val FULL_WORDS_WIDTH = 100.dp
+private val FULL_WORDS_WIDTH = GhemotocFixed.coverFullWordsFrom
 
 /** Under this width a cover draws no words (design books, item 19). */
-private val NO_WORDS_WIDTH = 64.dp
+private val NO_WORDS_WIDTH = GhemotocFixed.coverWordsFrom
 
 /** The paper label's margin beside its words, as a share of the cover's width. */
 private const val LABEL_EDGE = 4.0
@@ -76,7 +78,7 @@ private const val LABEL_EDGE = 4.0
 private const val TIGHT_LABEL_EDGE = 1.0
 
 /** The smallest size of the writer's name (index.css .cover-words-by). */
-private val SMALLEST_WRITER = 9.dp
+private val SMALLEST_WRITER = GhemotocFixed.coverSmallestWriter
 
 /** What the words need to know: the cover's width and the choice. */
 private class CoverWords(val title: String, val writer: String, val choice: CoverChoice, val width: Dp) {
@@ -113,7 +115,7 @@ fun StoryCover(
             .width(width)
             .aspectRatio(2f / 3f)
             // The website's cover shadow, by day only (--shadow-cover).
-            .shadow(if (isNight) 0.dp else 3.dp, shape)
+            .shadow(if (isNight) GhemotocSpace.none else GhemotocFixed.coverShadow, shape)
             .clip(shape)
             .background(choice.background.paint(isNight)),
     ) {
@@ -266,7 +268,7 @@ private fun WriterLine(words: CoverWords, baseSize: Double, colour: Color, lineC
     val isOneWord = words.writer.none { it.isWhitespace() }
     // Step 1: the short line, a fifth of the room, above the name.
     Spacer(Modifier.height(size))
-    Box(Modifier.fillMaxWidth(0.2f).height(1.5.dp).background(lineColour))
+    Box(Modifier.fillMaxWidth(0.2f).height(GhemotocFixed.coverLine).background(lineColour))
     Spacer(Modifier.height(size * 0.9f))
     // Step 2: the name. One word stays on one line; a pen name may take two.
     Text(

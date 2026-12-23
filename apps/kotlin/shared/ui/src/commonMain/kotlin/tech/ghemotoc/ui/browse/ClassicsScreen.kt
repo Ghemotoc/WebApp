@@ -18,12 +18,10 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -55,6 +53,9 @@ import tech.ghemotoc.ui.stories.storyCount
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Keeps Classics while a book is open on top. */
@@ -108,7 +109,7 @@ private fun LazyListScope.classicsSections(content: ClassicsContent, navigator: 
         BrowseShelf(if (shelf.request.language == null) world else listTitle(shelf.request), shelf)
     }
     item(key = "every") {
-        PageSection(top = 24) {
+        PageSection(top = GhemotocSpace.section) {
             TitleRow(
                 stringResource(Res.string.appSearch__everyClassic),
                 storyCount(content.total),
@@ -123,13 +124,13 @@ private fun LazyListScope.classicsSections(content: ClassicsContent, navigator: 
 private fun ClassicsNote() {
     val colors = GhemotocTokens.colors
     Row(
-        Modifier.fillMaxWidth().background(colors.surfaceBox, RoundedCornerShape(GhemotocRadii.card)).padding(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.fillMaxWidth().background(colors.surfaceBox, RoundedCornerShape(GhemotocRadii.card)).padding(GhemotocSpace.cardInside),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
     ) {
-        Icon(GhemotocIcons.Info, contentDescription = null, Modifier.size(24.dp), tint = colors.heading)
+        Icon(GhemotocIcons.Info, contentDescription = null, Modifier.size(GhemotocSize.iconLarge), tint = colors.heading)
         Text(
             stringResource(Res.string.appSearch__classicsNote),
-            style = MaterialTheme.typography.bodyMedium,
+            style = GhemotocText.body,
             color = colors.body,
         )
     }

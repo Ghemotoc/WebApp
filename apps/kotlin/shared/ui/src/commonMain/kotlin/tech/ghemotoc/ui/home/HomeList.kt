@@ -24,15 +24,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.BarButton
-import tech.ghemotoc.ui.components.PageEdge
 import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
@@ -62,6 +59,9 @@ import tech.ghemotoc.ui.stories.partCount
 import tech.ghemotoc.ui.stories.timeAgo
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The page for [state], always under its [title], so the title never jumps while content loads. */
@@ -139,7 +139,7 @@ private fun LazyListScope.memberSections(content: HomeContent.Member, actions: H
 private fun LazyListScope.newChapters(stories: List<StoryCardAnswer>, actions: HomeActions) {
     item(key = "new-heading") { NewChaptersHeading() }
     items(stories, key = { it.id }) { story ->
-        PageSection(top = 0) {
+        PageSection(top = GhemotocSpace.none) {
             StoryRow(story, meta = newChapterLine(story), onOpen = { actions.openStory(story.slug) })
         }
     }
@@ -154,11 +154,11 @@ private fun LazyListScope.visitorSections(content: HomeContent.Visitor, actions:
         }
     }
     item(key = "join") {
-        PageSection(top = 32) {
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        PageSection(top = GhemotocSpace.huge) {
+            Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
                 Text(
                     stringResource(Res.string.appHome__joinLine),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = GhemotocText.body,
                     color = GhemotocTokens.colors.body,
                 )
                 JoinOrLogIn()
@@ -186,13 +186,13 @@ private fun Shelf(title: String, content: StoryShelfContent, actions: HomeAction
         Modifier
             .fillMaxWidth()
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .padding(top = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(top = GhemotocSpace.section),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
     ) {
-        SectionHeading(title, Modifier.padding(horizontal = PageEdge))
+        SectionHeading(title, Modifier.padding(horizontal = GhemotocSpace.pageMargin))
         StoryShelf(
             content.stories,
-            edge = PageEdge,
+            edge = GhemotocSpace.pageMargin,
             onOpen = { actions.openStory(it.slug) },
             viewMore = viewMore.takeIf { content.hasMore },
         )
@@ -202,12 +202,12 @@ private fun Shelf(title: String, content: StoryShelfContent, actions: HomeAction
 /** "New chapters", and whose they are. */
 @Composable
 private fun NewChaptersHeading() {
-    PageSection(top = 24) {
+    PageSection(top = GhemotocSpace.section) {
         Column {
             SectionHeading(stringResource(Res.string.appHome__newChapters))
             Text(
                 stringResource(Res.string.appHome__fromFollowed),
-                style = MaterialTheme.typography.bodySmall,
+                style = GhemotocText.meta,
                 color = GhemotocTokens.colors.meta,
             )
         }
@@ -217,10 +217,10 @@ private fun NewChaptersHeading() {
 /** The Trending section on a quiet week. */
 @Composable
 private fun NothingTrending() {
-    PageSection(top = 24) {
+    PageSection(top = GhemotocSpace.section) {
         Text(
             stringResource(Res.string.common__website__noTrendingYet),
-            style = MaterialTheme.typography.bodyMedium,
+            style = GhemotocText.body,
             color = GhemotocTokens.colors.body,
         )
     }
@@ -234,11 +234,11 @@ private fun newChapterLine(story: StoryCardAnswer): String =
 /** Grey blocks in the shape of the card and three rows (board X39). */
 @Composable
 internal fun ColumnScope.HomeSkeleton() {
-    SkeletonBlock(Modifier.fillMaxWidth().height(200.dp), RoundedCornerShape(GhemotocRadii.card))
-    Row(Modifier.fillMaxWidth().padding(top = 24.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    SkeletonBlock(Modifier.fillMaxWidth().height(GhemotocSize.placeholderCard), RoundedCornerShape(GhemotocRadii.card))
+    Row(Modifier.fillMaxWidth().padding(top = GhemotocSpace.section), horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
         repeat(3) {
             SkeletonBlock(Modifier.weight(1f).aspectRatio(2f / 3f), RoundedCornerShape(GhemotocRadii.cover))
         }
     }
-    SkeletonBlock(Modifier.fillMaxWidth(0.6f).padding(top = 16.dp).height(16.dp))
+    SkeletonBlock(Modifier.fillMaxWidth(0.6f).padding(top = GhemotocSpace.large).height(GhemotocSize.placeholderLine))
 }

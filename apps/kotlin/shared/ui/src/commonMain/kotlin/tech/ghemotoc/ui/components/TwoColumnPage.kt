@@ -25,11 +25,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
-import androidx.compose.ui.unit.dp
 import tech.ghemotoc.ui.theme.GhemotocRadii
-
-/** The room above the cover or the face in a coloured head; a head on the page brings its own. */
-private val HeadPanelTop = 24.dp
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The head's share of the width; the lists get the rest (the foldable boards). */
 private const val HEAD_SHARE = 0.44f
@@ -58,7 +55,7 @@ internal fun TwoColumnPage(
     Row(Modifier.fillMaxSize()) {
         // Each column keeps clear of a camera at its own side only.
         val left = Modifier.weight(HEAD_SHARE).fillMaxHeight().consumeWindowInsets(sideOf(WindowInsetsSides.End))
-        val above = if (headColour.isSpecified) HeadPanelTop else 0.dp
+        val above = if (headColour.isSpecified) GhemotocSpace.section else GhemotocSpace.none
         LazyColumn(left.headPanel(headColour), contentPadding = PaddingValues(top = above)) {
             head()
             pageFoot()
@@ -75,9 +72,12 @@ internal fun TwoColumnPage(
 private fun sideOf(side: WindowInsetsSides): WindowInsets = WindowInsets.safeDrawing.only(side)
 
 /** The rounded box in the head's colour; a head without one stands on the page. */
+@Composable
 private fun Modifier.headPanel(colour: Color): Modifier {
     if (!colour.isSpecified) return this
-    return padding(start = 16.dp, bottom = 16.dp).clip(RoundedCornerShape(GhemotocRadii.card)).background(colour)
+    return padding(start = GhemotocSpace.panel, bottom = GhemotocSpace.panel)
+        .clip(RoundedCornerShape(GhemotocRadii.card))
+        .background(colour)
 }
 
 private fun LazyListScope.pageFoot() = item(key = "foot") { PageFoot() }

@@ -9,7 +9,6 @@ package tech.ghemotoc.ui.signin
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -27,7 +26,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -88,6 +86,8 @@ import tech.ghemotoc.ui.resources.joinPrompt__dialog__logIn
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.rememberFailedTries
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Where the focus goes for each field of the form. */
@@ -107,7 +107,7 @@ internal class JoinFocus {
 internal fun JoinPage(flow: JoinFlow, company: CompanySignInFlow?, onLogIn: () -> Unit) {
     val state by flow.state.collectAsStateWithLifecycle()
     val failedTries = rememberFailedTries(state.rules)
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
         val step = state.step
         if (step != JoinStep.Form) {
             JoinOutcome(step, state, flow, onLogIn)
@@ -211,10 +211,10 @@ private fun BirthDatePart(
     focus: JoinFocus,
     onChange: (JoinField, String) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
         Text(
             stringResource(Res.string.auth__signUp__birthDate__label),
-            style = MaterialTheme.typography.labelLarge,
+            style = GhemotocText.label,
             color = GhemotocTokens.colors.heading,
         )
         HintLine(stringResource(Res.string.auth__signUp__birthDate__tooltip))
@@ -248,7 +248,7 @@ private fun TermsLine() {
             withLink(LinkAnnotation.Url(legalPage("privacy"), look)) { append(privacy) }
             append(" $after")
         },
-        style = MaterialTheme.typography.bodySmall,
+        style = GhemotocText.meta,
         color = GhemotocTokens.colors.body,
     )
 }

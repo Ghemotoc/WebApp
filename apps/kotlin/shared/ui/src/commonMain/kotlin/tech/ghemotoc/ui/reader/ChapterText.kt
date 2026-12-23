@@ -20,15 +20,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.ui.pictures.ChapterPicture
-
-/** The space between two parts, and inside quotes and lists. */
-internal val PartGap = 20.dp
-
-/** How far a quote sits in from the text around it. */
-private val QuoteIndent = 24.dp
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 private const val BIG_HEADING = 1.2f
 private const val SMALL_HEADING = 1.05f
@@ -39,7 +34,7 @@ fun ChapterPartView(part: ChapterPart, chapter: ChapterAnswer, look: TextLook) {
     when (part) {
         is ChapterPart.Paragraph -> RunsText(part.runs, look, Modifier.fillMaxWidth())
         is ChapterPart.Heading -> HeadingInText(part, look)
-        is ChapterPart.Quote -> PartColumn(part.parts, chapter, look, Modifier.padding(start = QuoteIndent))
+        is ChapterPart.Quote -> PartColumn(part.parts, chapter, look, Modifier.padding(start = GhemotocSpace.quoteIndent))
         is ChapterPart.ItemList -> ItemListView(part, chapter, look)
         ChapterPart.SceneBreak -> SceneBreakView(look)
         is ChapterPart.Picture -> ChapterPicture(
@@ -54,7 +49,7 @@ fun ChapterPartView(part: ChapterPart, chapter: ChapterAnswer, look: TextLook) {
 /** Parts under each other, for quotes and list items. */
 @Composable
 private fun PartColumn(parts: List<ChapterPart>, chapter: ChapterAnswer, look: TextLook, modifier: Modifier = Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(PartGap / 2)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(GhemotocSpace.paragraphs / 2)) {
         parts.forEach { ChapterPartView(it, chapter, look) }
     }
 }
@@ -66,7 +61,7 @@ private fun HeadingInText(part: ChapterPart.Heading, look: TextLook) {
     RunsText(
         part.runs,
         look,
-        Modifier.fillMaxWidth().padding(top = 8.dp).semantics { heading() },
+        Modifier.fillMaxWidth().padding(top = GhemotocSpace.small).semantics { heading() },
         style = look.scaled(size, FontWeight.SemiBold),
     )
 }
@@ -74,11 +69,11 @@ private fun HeadingInText(part: ChapterPart.Heading, look: TextLook) {
 /** Each item beside its bullet or number. */
 @Composable
 private fun ItemListView(list: ChapterPart.ItemList, chapter: ChapterAnswer, look: TextLook) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
         list.items.forEachIndexed { index, item ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
                 val mark = if (list.firstNumber == null) "•" else "${list.firstNumber + index}."
-                Text(mark, Modifier.widthIn(min = 24.dp), style = look.body, textAlign = TextAlign.End)
+                Text(mark, Modifier.widthIn(min = GhemotocSize.listMark), style = look.body, textAlign = TextAlign.End)
                 PartColumn(item, chapter, look, Modifier.weight(1f))
             }
         }
@@ -90,7 +85,7 @@ private fun ItemListView(list: ChapterPart.ItemList, chapter: ChapterAnswer, loo
 private fun SceneBreakView(look: TextLook) {
     Text(
         "* * *",
-        Modifier.fillMaxWidth().padding(vertical = 8.dp).clearAndSetSemantics { },
+        Modifier.fillMaxWidth().padding(vertical = GhemotocSpace.small).clearAndSetSemantics { },
         style = look.body,
         textAlign = TextAlign.Center,
     )

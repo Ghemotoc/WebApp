@@ -97,6 +97,11 @@ update public.invites set revoked_at = now() where code_hash = public.invite_cod
 
 /* ---------- 2. Pro at sign-up, by 31 Jan 2027 ---------- */
 
+-- The offer's last day is a real date, so the test sets one that is still ahead (S1-E1-16):
+-- the checks below then say the same after 31 January 2027.
+update public.settings set value = to_jsonb((now() + interval '30 days')::text)
+where key = 'pro_early_member_until';
+
 select lives_ok($$ select pg_temp.sign_up('no_code', pg_temp.sign_up_data('no_code', 'RO')) $$,
   'a sign-up without any code makes the account');
 select results_eq($$ select * from pg_temp.pro_of('no_code') $$, $$ values ('early_member'::text, 12::numeric) $$,

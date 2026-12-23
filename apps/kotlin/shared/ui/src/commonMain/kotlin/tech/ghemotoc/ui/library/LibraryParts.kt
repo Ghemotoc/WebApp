@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -36,7 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
@@ -54,10 +52,10 @@ import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
-
-/** Lines stay readable on a phone held sideways and a small tablet, as on Home. */
-private val widestContent = 720.dp
 
 /** Reads the page again each time it comes back into view. */
 @Composable
@@ -94,7 +92,7 @@ internal fun PushedPage(
             Modifier.weight(1f).fillMaxWidth().windowInsetsPadding(belowTheBar),
             contentAlignment = Alignment.TopCenter,
         ) {
-            Box(Modifier.widthIn(max = widestContent).fillMaxSize().padding(horizontal = 16.dp)) { content() }
+            Box(Modifier.widthIn(max = GhemotocSize.columnMax).fillMaxSize().padding(horizontal = GhemotocSpace.pageMargin)) { content() }
         }
     }
 }
@@ -117,10 +115,10 @@ internal fun <T> LibraryPage(
 ) {
     val failedTries = rememberFailedTries(state)
     when (state) {
-        ScreenState.Loading -> LoadingPlaceholder(pageName, Modifier.padding(top = 24.dp), blocks = loading)
+        ScreenState.Loading -> LoadingPlaceholder(pageName, Modifier.padding(top = GhemotocSpace.section), blocks = loading)
         is ScreenState.Problem ->
             if (state.problem == DataProblem.SignedOut) {
-                Box(Modifier.padding(top = 24.dp)) { signedOut() }
+                Box(Modifier.padding(top = GhemotocSpace.section)) { signedOut() }
             } else {
                 CouldNotLoad(state.problem, failedTries, onTryAgain)
             }
@@ -133,7 +131,7 @@ internal fun <T> LibraryPage(
 /** What a library is for, and the ways in. */
 @Composable
 internal fun LibrarySignedOut() {
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
         PageHeading(stringResource(Res.string.library__signedOut__title))
         PageText(stringResource(Res.string.library__signedOut__body))
         JoinOrLogIn()
@@ -150,7 +148,7 @@ internal fun RowsBox(content: @Composable ColumnScope.() -> Unit) {
 /** A fine line between two rows of a box. */
 @Composable
 internal fun RowLine() {
-    HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = GhemotocTokens.colors.lineBox)
+    HorizontalDivider(Modifier.padding(horizontal = GhemotocSpace.pageMargin), color = GhemotocTokens.colors.lineBox)
 }
 
 /**
@@ -172,13 +170,13 @@ internal fun BoxRow(
         Modifier
             .fillMaxWidth()
             .clickable(role = Role.Button, onClick = onClick)
-            .heightIn(min = 56.dp)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+            .heightIn(min = GhemotocSize.rowShort)
+            .padding(horizontal = GhemotocSpace.pageMargin, vertical = GhemotocSpace.medium),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, contentDescription = null, Modifier.size(20.dp), tint = color)
-        Text(text, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = color)
+        Icon(icon, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = color)
+        Text(text, Modifier.weight(1f), style = GhemotocText.label, color = color)
         end()
     }
 }
@@ -186,5 +184,5 @@ internal fun BoxRow(
 /** A quiet line of facts. */
 @Composable
 internal fun MetaText(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier, style = MaterialTheme.typography.bodySmall, color = GhemotocTokens.colors.meta)
+    Text(text, modifier, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
 }

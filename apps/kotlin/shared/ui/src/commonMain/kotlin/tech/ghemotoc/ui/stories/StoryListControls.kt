@@ -23,7 +23,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,7 +38,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.CompletionStatus
 import tech.ghemotoc.core.database.StoryRating
@@ -51,8 +49,12 @@ import tech.ghemotoc.ui.resources.search__filters__anyMood
 import tech.ghemotoc.ui.resources.search__filters__mood
 import tech.ghemotoc.ui.resources.writing__categories__poetry
 import tech.ghemotoc.ui.story.interfaceLanguage
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The category a search can be narrowed to with one tap (board A08). */
@@ -73,13 +75,13 @@ internal fun StoryListControls(
     onChange: (StoryListRequest) -> Unit,
     moods: List<Mood> = emptyList(),
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
         // One writer's stories are few: the order is enough (board C05).
         if (request.kind != StoryListKind.Writer) StoryFilters(request, onChange)
         // Side by side where the words leave room, one under the other where they don't.
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(24.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.section),
+            verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small),
         ) {
             if (moods.isNotEmpty()) MoodMenu(request, moods, onChange)
             SortMenu(request, onChange)
@@ -91,7 +93,7 @@ internal fun StoryListControls(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StoryFilters(request: StoryListRequest, onChange: (StoryListRequest) -> Unit) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
         // Step 1: finished or still going. The Completed list holds only finished ones.
         if (request.kind != StoryListKind.Completed) {
             listOf(CompletionStatus.COMPLETED, CompletionStatus.ONGOING).forEach { choice ->
@@ -125,8 +127,8 @@ private fun FilterButton(words: String, isOn: Boolean, onTap: () -> Unit) {
     FilterChip(
         selected = isOn,
         onClick = onTap,
-        label = { Text(words, style = MaterialTheme.typography.labelMedium) },
-        leadingIcon = if (isOn) ({ Icon(GhemotocIcons.Check, null, Modifier.size(16.dp)) }) else null,
+        label = { Text(words, style = GhemotocText.chip) },
+        leadingIcon = if (isOn) ({ Icon(GhemotocIcons.Check, null, Modifier.size(GhemotocSize.iconSmall)) }) else null,
         shape = RoundedCornerShape(GhemotocRadii.field),
         colors = FilterChipDefaults.filterChipColors(
             labelColor = colors.heading,
@@ -162,12 +164,12 @@ private class Choice<Value>(val value: Value, val name: String)
 private fun <Value> ChoiceMenu(label: String, choices: List<Choice<Value>>, picked: Value, onPick: (Value) -> Unit) {
     var isOpen by remember { mutableStateOf(false) }
     val current = choices.first { it.value == picked }.name
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium), verticalAlignment = Alignment.CenterVertically) {
         // Screen readers get the label with the button, so the word alone isn't read twice.
         Text(
             label,
             Modifier.clearAndSetSemantics { },
-            style = MaterialTheme.typography.bodySmall,
+            style = GhemotocText.meta,
             color = GhemotocTokens.colors.meta,
         )
         Box {
@@ -190,14 +192,14 @@ private fun MenuButton(current: String, spokenName: String, onOpen: () -> Unit) 
     val colors = GhemotocTokens.colors
     OutlinedButton(
         onClick = onOpen,
-        modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = spokenName },
+        modifier = Modifier.heightIn(min = GhemotocSize.button).semantics { contentDescription = spokenName },
         shape = RoundedCornerShape(GhemotocRadii.field),
-        border = BorderStroke(1.dp, colors.controlBorder),
+        border = BorderStroke(GhemotocFixed.line, colors.controlBorder),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.heading),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        contentPadding = PaddingValues(horizontal = GhemotocSpace.buttonSides, vertical = GhemotocSpace.buttonEnds),
         content = {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(current, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodyMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small), verticalAlignment = Alignment.CenterVertically) {
+                Text(current, Modifier.weight(1f, fill = false), style = GhemotocText.body)
                 DownChevron()
             }
         },
@@ -208,8 +210,8 @@ private fun MenuButton(current: String, spokenName: String, onOpen: () -> Unit) 
 @Composable
 private fun DownChevron() {
     val ink = GhemotocTokens.colors.heading
-    Canvas(Modifier.size(14.dp)) {
-        val line = 1.75.dp.toPx()
+    Canvas(Modifier.size(GhemotocSize.iconArrow)) {
+        val line = GhemotocFixed.lineIcon.toPx()
         val tip = Offset(size.width / 2, size.height * 0.68f)
         drawLine(ink, Offset(size.width * 0.1f, size.height * 0.32f), tip, line, StrokeCap.Round)
         drawLine(ink, Offset(size.width * 0.9f, size.height * 0.32f), tip, line, StrokeCap.Round)
@@ -220,7 +222,7 @@ private fun DownChevron() {
 @Composable
 private fun MenuLine(name: String, isCurrent: Boolean, onPick: () -> Unit) {
     DropdownMenuItem(
-        text = { Text(name, style = MaterialTheme.typography.bodyMedium) },
+        text = { Text(name, style = GhemotocText.body) },
         onClick = onPick,
         modifier = Modifier.semantics { selected = isCurrent },
         trailingIcon = { if (isCurrent) MenuIcon(GhemotocIcons.Check) },
