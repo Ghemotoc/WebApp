@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.2, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.3, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -121,7 +121,7 @@ Temei legal: contractul cu tine (art. 6 alin. (1) lit. (b) din GDPR) și obliga�
 
 Verificarea vârstei. Legea cere o verificare reală a vârstei în Regatul Unit, Australia și Brazilia. Dacă te înscrii din una dintre aceste țări, Didit îți verifică vârsta. Noi păstrăm rezultatul, cum s-a făcut și când. În alte țări nu există selfie. Folosim data nașterii pe care o dai. Dacă avem motive serioase să credem că e falsă, îți cerem o dovadă a vârstei (Termenii, secțiunea 2).
 
-Temei legal: obligația noastră legală în acele țări. Pentru estimarea din selfie, este acordul tău explicit pe ecranul Didit (art. 9 alin. (2) lit. (a) din GDPR).
+Temei legal: obligația noastră legală în acele țări. Pentru estimarea din selfie, este acordul tău explicit, pe care ți-l cerem înainte de selfie (art. 9 alin. (2) lit. (a) din GDPR). Poți spune nu. Atunci ne poți trimite în schimb o dovadă a vârstei, iar un om din echipa noastră o verifică.
 
 Dovada vârstei. Uneori trebuie să-ți verificăm vârsta de mână. De exemplu, o verificare a vârstei poate să nu se potrivească cu data nașterii pe care ai dat-o. Sau putem avea motive serioase să credem că o dată a nașterii e falsă. Atunci deschidem un tichet de asistență și îți cerem o dovadă a vârstei. Până decidem, poți doar să citești.
 
@@ -324,7 +324,7 @@ Contul tău
 - Dovada că ai acceptat Termenii și această notă, cu versiunea și data: o păstrăm după ștergerea contului, ca dovadă. O ștergem când nimeni nu mai poate face o cerere în justiție despre ea.
 - ID-ul tău de utilizator nu este dat niciodată altcuiva, nici după ce contul tău este șters.
 - Înscrieri care nu se termină: dacă nu îți confirmi emailul, îți amintim după 7 zile. După 30 de zile ștergem contul și tot ce conține.
-- Dacă nicio verificare a vârstei nu trece în 14 zile, ștergem contul și tot ce conține. Facem la fel dacă un părinte ori tutore nu este de acord în 14 zile. Dacă un părinte sau tutore spune nu, îl ștergem imediat.
+- Dacă nicio verificare a vârstei nu trece în 14 zile și nu ai trimis o dovadă a vârstei, ștergem contul și tot ce conține. Facem la fel dacă un părinte ori tutore nu este de acord în 14 zile. Dacă un părinte sau tutore spune nu, îl ștergem imediat.
 - Dacă ești sub vârsta de înscriere din țara ta, nu păstrăm nimic din ce ai scris.
 
 Verificarea vârstei
