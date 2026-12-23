@@ -104,7 +104,7 @@ Keep your password safe and use a different one from your other accounts. If you
 
 You choose a username and you can add a pen name. Both must follow the Community guidelines and must not pretend to be someone else, including our staff. Usernames ending in _ghemotoc belong to our staff. You can change your pen name once every 30 days.
 
-You may have one account. If we closed an account of yours for breaking the rules, you may not open another one without our written permission.
+You may have one account. If we closed an account of yours for breaking the rules, you may not open another one while the ban lasts, unless we agree in writing. Section 15 says how long a ban lasts.
 
 ## 4. Your writing stays yours
 
@@ -195,7 +195,7 @@ Whether or not you have an account, you may not:
 - copy, scrape, crawl or download content from ghemotoc by automated means (search engines may crawl what our settings allow);
 - use content from ghemotoc to build a dataset or train AI;
 - get round our age rules, safety features, blocks, rate limits or a suspension;
-- open a new account after we closed yours;
+- open a new account while a ban on you lasts;
 - break, overload, probe or attack ghemotoc;
 - try to reach data you aren’t allowed to see;
 - make reports you know are false, or report the same thing again and again to harass someone.
@@ -399,11 +399,13 @@ Leaving. You can delete your account at any time from Settings. We switch it off
 
 Suspension. While your account is suspended you can still sign in, read, appeal and download your data. You can’t post, comment or message. We tell you how long it lasts.
 
-Closure. If we close your account for breaking the rules, it stays closed, and you may not open another one. We block the email address you used. We may close any new account we reasonably believe is yours. Before we close an account, we tell you and give you the chance to answer. We don’t do this where the harm is serious or the law stops us.
+Closure. If we close your account for breaking the rules, it stays closed. You may not open another one while the ban lasts. We block the email address you used. We may close any new account we reasonably believe is yours. Before we close an account, we tell you and give you the chance to answer. We don’t do this where the harm is serious or the law stops us.
 
-When we close your account, we email you a link to a copy of your data, with your stories in it. You don’t have to ask. We leave out only what is illegal to share. If the law makes us wait, we send the copy later. The link works for 7 days. After that, you can ask us for a new one.
+How long a ban lasts. A ban lasts 3 years. The 3 years start on the day we close the account. If you appeal, they start on the day we decide the appeal. If we closed the account because of a sexual image of a child, you may never open another one. If you were under 18 when we banned you, you can ask us to end the ban early. A person decides and tells you why.
 
-You can also ask us to delete your stories. We send you the copy first. After we delete them, we can’t bring them back, even if you win an appeal.
+A copy of your data. When we close your account, we email you a link to a copy of your data, with your stories in it. You don’t have to ask. We leave out only what is illegal to share, and we tell you what we left out and why. If the law or a police case makes us wait, we send the copy later. The link works for up to 7 days. If it no longer works, ask us for a new one.
+
+What we delete. We delete the stories and everything else in the closed account 12 months after the ban. We email you 30 days before. You can ask us to delete them sooner. We then send you the copy first and delete them within one month of your request. While an appeal, a case or an authority’s order is open, we wait with the items it is about. After we delete something, we can’t bring it back, even if you win an appeal. The Privacy notice says what we keep.
 
 Accounts nobody uses. If nobody signs in to an account for 5 years, we close it and delete it. We send the emails described in the Privacy notice first. We then keep its stories, chapters and Story Atlas (not pictures) in a private archive for 5 more years. Nobody reads the archive. To get the stories back, open a new account with the same email address and prove the old one was yours. If you delete your own account, we archive nothing.
 
@@ -465,7 +467,7 @@ If a court finds part of these terms invalid, the rest still applies. If we don�
 
 ## Drafting notes for the lawyer
 
-- Version 1.1 (Robert, 23 December 2026, 06:42 UTC: "We delete a banned person's stories, but only after we give them a copy."): section 15 gives every banned person the copy with the notice, without asking (Robert, 06:45 UTC), also when the stories were the reason for the closure, except items that are illegal to share. More favourable to members. It goes live together with Privacy notice 1.4 and the feature.
+- Version 1.1 (Robert, 23 December 2026, 06:42 UTC: "We delete a banned person's stories, but only after we give them a copy."): section 15 gives every banned person the copy with the notice, without asking (Robert, 06:45 UTC), also when the stories were the reason for the closure, except items that are illegal to share. More favourable to members. It goes live together with Privacy notice 1.4, Community guidelines 1.1 and the feature. Bans now end after 3 years, except after a sexual image of a child: the ban in the Terms then has no end, but the data about it still goes after 5 years. Robert, 23 December 2026, 06:52 UTC: "Whatever she thinks is right, she should set it live." Time limits by Laura (LEGAL) with Vera (PRIVACY): content 12 months after the ban or on request; ban, case and scrambled email 3 years, 5 years after a confirmed sexual image of a child (GDPR art. 5(1)(e), 6(1)(f), 17; Irish DPC, Twitter, 27 April 2022, paras 114 to 116). No law sets these numbers. Lawyer question: the numbers, and art. 10.
 - Version 1.0, added line (22 December 2026, approved by Robert at 23:43 UTC): writers can only publish at a rating open to their age, so nobody under 18 publishes Adult (Robert, 22 Dec 2026, 23:36 UTC: "Only over-18s can access it. Anybody under 18 cannot."). The under-16 limit on Young Adult already exists in the site. The line gives the ground for the notice to writers whose story is hidden (DSA art. 14(1) and 17). Lawyer question: whether section 14's 30 days apply, or its safety exception.
 - Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). The link to the Notice and action policy, which is not published, is gone.
 - Version 1.0 (10 December 2026) rewrites the whole text. Robert asked on 9 December 2026 for best-in-class terms built on 22 platforms' terms (20 were read; Reddit and one Instagram page could not be opened). It is an important change (section 14): build it with --material, 30 days' notice and acceptance before posting again.

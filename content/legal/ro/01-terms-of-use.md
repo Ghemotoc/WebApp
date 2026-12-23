@@ -102,7 +102,7 @@ Păstrează-ți parola în siguranță și folosește una diferită de cele de l
 
 Îți alegi un nume de utilizator și poți adăuga un pseudonim. Amândouă trebuie să respecte Regulile comunității și să nu se dea drept altcineva, inclusiv drept echipa noastră. Numele de utilizator care se termină în _ghemotoc aparțin echipei noastre. Îți poți schimba pseudonimul o dată la 30 de zile.
 
-Poți avea un singur cont. Dacă ți-am închis un cont pentru încălcarea regulilor, nu poți deschide altul fără permisiunea noastră scrisă.
+Poți avea un singur cont. Dacă ți-am închis un cont pentru încălcarea regulilor, nu poți deschide altul cât timp durează interdicția, decât dacă suntem de acord în scris. Secțiunea 15 spune cât durează o interdicție.
 
 ## 4. Ce scrii rămâne al tău
 
@@ -193,7 +193,7 @@ Fie că ai cont, fie că nu, nu ai voie:
 - să copiezi, să extragi, să parcurgi sau să descarci conținut de pe ghemotoc prin mijloace automate (motoarele de căutare pot parcurge ce permit setările noastre);
 - să folosești conținut de pe ghemotoc ca să construiești un set de date sau să antrenezi IA;
 - să ocolești regulile noastre de vârstă, funcțiile de siguranță, blocările, limitele sau o suspendare;
-- să deschizi un cont nou după ce ți l-am închis pe al tău;
+- să deschizi un cont nou cât timp ai o interdicție;
 - să strici, să supraîncarci, să testezi sau să ataci ghemotoc;
 - să încerci să ajungi la date pe care nu ai voie să le vezi;
 - să faci raportări despre care știi că sunt false sau să raportezi același lucru iar și iar ca să hărțuiești pe cineva.
@@ -397,11 +397,13 @@ Plecarea. Îți poți șterge contul oricând din Setări. Îl oprim imediat și
 
 Suspendarea. Cât timp contul tău e suspendat, te poți conecta în continuare, poți citi, contesta și descărca datele. Nu poți publica, comenta sau trimite mesaje. Îți spunem cât durează.
 
-Închiderea. Dacă îți închidem contul pentru încălcarea regulilor, rămâne închis și nu poți deschide altul. Blocăm adresa de email pe care ai folosit-o. Putem închide orice cont nou despre care credem în mod rezonabil că e al tău. Înainte să închidem un cont, te anunțăm și îți dăm ocazia să răspunzi. Nu facem asta când răul e grav sau legea ne oprește.
+Închiderea. Dacă îți închidem contul pentru încălcarea regulilor, rămâne închis. Nu poți deschide altul cât timp durează interdicția. Blocăm adresa de email pe care ai folosit-o. Putem închide orice cont nou despre care credem în mod rezonabil că e al tău. Înainte să închidem un cont, te anunțăm și îți dăm ocazia să răspunzi. Nu facem asta când răul e grav sau legea ne oprește.
 
-Când îți închidem contul, îți trimitem pe email un link către o copie a datelor tale, cu poveștile tale în ea. Nu trebuie să o ceri. Lăsăm deoparte doar ce este ilegal de distribuit. Dacă legea ne obligă să așteptăm, trimitem copia mai târziu. Linkul funcționează 7 zile. După aceea ne poți cere unul nou.
+Cât durează o interdicție. O interdicție durează 3 ani. Cei 3 ani încep în ziua în care închidem contul. Dacă faci contestație, încep în ziua în care decidem contestația. Dacă am închis contul din cauza unei imagini sexuale cu un copil, nu mai poți deschide niciodată altul. Dacă aveai sub 18 ani când ți-am dat interdicția, ne poți cere să o ridicăm mai devreme. Un om decide și îți spune de ce.
 
-Ne poți cere și să îți ștergem poveștile. Îți trimitem mai întâi copia. După ce le ștergem, nu le mai putem aduce înapoi, nici dacă îți câștigi contestația.
+O copie a datelor tale. Când îți închidem contul, îți trimitem pe email un link către o copie a datelor tale, cu poveștile tale în ea. Nu trebuie să o ceri. Lăsăm deoparte doar ce este ilegal de distribuit și îți spunem ce am lăsat deoparte și de ce. Dacă legea sau un caz al poliției ne obligă să așteptăm, trimitem copia mai târziu. Linkul funcționează cel mult 7 zile. Dacă nu mai funcționează, cere-ne unul nou.
+
+Ce ștergem. Ștergem poveștile și tot ce mai este în contul închis la 12 luni după interdicție. Îți trimitem un email cu 30 de zile înainte. Ne poți cere să le ștergem mai devreme. Îți trimitem atunci mai întâi copia și le ștergem în cel mult o lună de la cererea ta. Cât timp o contestație, un caz sau un ordin al unei autorități este deschis, așteptăm cu lucrurile la care se referă. După ce ștergem ceva, nu îl mai putem aduce înapoi, nici dacă îți câștigi contestația. Nota de confidențialitate spune ce păstrăm.
 
 Conturile pe care nu le folosește nimeni. Dacă nimeni nu se conectează la un cont timp de 5 ani, îl închidem și îl ștergem. Trimitem întâi emailurile descrise în Nota de confidențialitate. Îi păstrăm apoi poveștile, capitolele și Story Atlas (fără imagini) într-o arhivă privată încă 5 ani. Nimeni nu citește arhiva. Ca să recuperezi poveștile, deschide un cont nou cu aceeași adresă de email și dovedește că vechiul cont era al tău. Dacă îți ștergi singur contul, nu arhivăm nimic.
 

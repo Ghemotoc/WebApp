@@ -1,6 +1,6 @@
 # Regulile comunității
 
-**Versiunea 1.0, 22 decembrie 2026. Un avocat nu a verificat-o încă.**
+**Versiunea 1.1, 23 decembrie 2026. Un avocat nu a verificat-o încă.**
 
 ## Pe scurt
 
@@ -173,7 +173,7 @@ Dacă încalcă regulile, putem adăuga o etichetă sau o notă, putem ridica cl
 1. Primul avertisment: îți explicăm ce să schimbi.
 1. Al doilea avertisment: și o limită de 7 zile, de exemplu fără comentarii sau mesaje.
 1. Al treilea avertisment: și o suspendare de 30 de zile. Te poți conecta, poți citi, contesta și descărca datele, dar nu poți publica, comenta sau trimite mesaje.
-1. După trei avertismente, următoarea încălcare închide contul. Nu poți deschide altul.
+1. După trei avertismente, următoarea încălcare închide contul. Nu poți deschide altul cât timp durează interdicția. Secțiunea 15 din Termeni spune cât.
 
 O încălcare gravă poate sări peste pași.
 
