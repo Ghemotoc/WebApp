@@ -318,7 +318,7 @@ If you’re in the EU, you can also take the dispute to an out-of-court dispute 
 
 **Full text**
 
-Discover mixes shelves such as Popular, New, Completed and New and rising, so readers find new writers as well as popular ones. A story’s place on Popular comes from reads, likes, comments, shares and how many readers finish its chapters. Recent activity counts more. We never use private downvotes. Our team picks Featured this week.
+The Read page mixes shelves such as Popular, New, Completed and New and rising, so readers find new writers as well as popular ones. A story’s place on Popular comes from reads, likes, comments, shares and how many readers finish its chapters. Recent activity counts more. We never use private downvotes. Our team picks Featured this week.
 
 Only one shelf is based on what you read. “Because you read” suggests stories based on the ones you finished. It starts on for adults and off for anyone under 18. You can turn it off or on in Settings › Privacy. “Stories like this” uses only totals of what many readers finished, without names. The categories and tags you pick decide which shelves you see first, and you can change them in Settings. You only see stories rated for your age. The “How ranking works” page lists every signal in plain words.
 
