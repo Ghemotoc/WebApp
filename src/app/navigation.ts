@@ -93,8 +93,8 @@ const writeLinks: NavigationItem[] = [
  * one entry per page that already exists. LANDING-CTA (boards A10d to A10g) puts each menu's
  * landing page first: About reading (/c/read), About writing (/c/write), About the community
  * (/c/together) and For teachers (/c/teachers), the pages staff edit in Website › Landing pages.
- * S1-E11-100 adds the product pages, each once it is live: Plays, Cookbooks and
- * Story Atlas now; Book clubs with its own story. A page for members only asks a visitor to join first, as
+ * S1-E11-100 adds the product pages, each once it is live: Plays, Cookbooks, Story Atlas and Book
+ * clubs and writing groups (S1-E11-98). A page for members only asks a visitor to join first, as
  * everywhere else (TRIAL-WALL).
  */
 export const visitorMenus: NavigationMenu[] = [
@@ -115,6 +115,7 @@ export const visitorMenus: NavigationMenu[] = [
     labelKey: 'nav.together',
     links: [
       { href: '/c/together', labelKey: 'nav.menu.aboutTogether' },
+      { href: '/c/book-clubs', labelKey: 'nav.menu.bookClubs' },
       { href: '/forums', labelKey: 'nav.menu.forums' },
       { href: '/spaces', labelKey: 'nav.menu.spaces' },
     ],
@@ -159,6 +160,7 @@ export const footerColumns: FooterColumn[] = [
     titleKey: 'nav.together',
     links: [
       { href: '/c/together', labelKey: 'nav.menu.aboutTogether' },
+      { href: '/c/book-clubs', labelKey: 'nav.menu.bookClubs' },
       { href: '/forums', labelKey: 'nav.menu.forums' },
       { href: '/c/teachers', labelKey: 'nav.menu.forTeachers' },
       { href: '/class', labelKey: 'nav.menu.joinClass' },

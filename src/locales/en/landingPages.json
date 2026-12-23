@@ -60,7 +60,8 @@
     "two_lists": "Two lists",
     "class_room": "Class space",
     "class_points": "Class points to try",
-    "try_certificate": "Certificate to try"
+    "try_certificate": "Certificate to try",
+    "try_space": "Space to try"
   },
   "languages": {
     "ro": "Română",
@@ -279,7 +280,10 @@
       "person_name": "Name on the certificate",
       "programme_name": "Competition or program",
       "class_name": "Class",
-      "teacher_name": "Teacher"
+      "teacher_name": "Teacher",
+      "owner_name": "Owner",
+      "thread_lines": "Threads",
+      "space_rules": "Rules"
     },
     "problems": {
       "empty": "fill this in",
@@ -446,7 +450,9 @@
       "right_link": "“words | /address”, a page of ours without a language in front.",
       "student_lines": "One student a line: “pen name | what they did”. 2 to 6 lines, the same number in both languages. Made-up pen names only.",
       "point_lines": "One chapter a line: “title | pen name | points at first, 0 to 3”. 2 to 5 lines, the same number in both languages.",
-      "programme_name": "It follows “won” in the certificate’s sentence, for example “the Ghost Story Contest”."
+      "programme_name": "It follows “won” in the certificate’s sentence, for example “the Ghost Story Contest”.",
+      "thread_lines": "One thread a line: “title | pen name | what stands beside it”. 1 to 5 lines, the same number in both languages. Made-up pen names only.",
+      "space_rules": "One rule a line, 1 to 6 rules, the same number in both languages."
     },
     "showcase": {
       "none": "No picture",
@@ -560,7 +566,8 @@
     "two_lists": "Two lists side by side, each with a link under it.",
     "class_room": "A class with one assignment and who handed it in.",
     "class_points": "Chapters a visitor gives points to, 10 a week and 3 at most for each.",
-    "try_certificate": "The live certificate, with a name, a result and a look to change."
+    "try_certificate": "The live certificate, with a name, a result and a look to change.",
+    "try_space": "A space to name and color, with its threads and rules."
   },
   "adminPage": {
     "documentTitle": "Page builder",
@@ -760,5 +767,13 @@
   "tryCertificate": {
     "name": "Name on the certificate",
     "result": "Result"
+  },
+  "trySpace": {
+    "name": "Name",
+    "banner": "Banner",
+    "atOnce": "At once",
+    "byRequest": "By request",
+    "threads": "Threads",
+    "by": "by {{name}}"
   }
 }

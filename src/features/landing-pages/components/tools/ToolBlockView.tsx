@@ -27,6 +27,7 @@ import { TryEditorTool } from './TryEditorTool';
 import { TryPlayBlock } from './TryPlayBlock';
 import { TryReaderBlock } from './TryReaderBlock';
 import { TryRecipeBlock } from './TryRecipeBlock';
+import { TrySpaceBlock } from './TrySpaceBlock';
 import { TwoListsBlock } from './TwoListsBlock';
 
 /** What every block needs; only the closing band draws the main button. */
@@ -56,6 +57,7 @@ const toolBlocks: Partial<Record<LandingBlockKind, ComponentType<ToolBlockProps>
   class_room: ClassRoomBlock,
   class_points: ClassPointsBlock,
   try_certificate: TryCertificateBlock,
+  try_space: TrySpaceBlock,
   // Only inside a product page's hero (S1-E11-93); anywhere else it is TryEditorBlock.
   try_editor: TryEditorTool,
 };

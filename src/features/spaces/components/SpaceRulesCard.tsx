@@ -5,7 +5,7 @@
  * the subheading, the owner's rules as a numbered list, then one meta line: "Set by the owner."
  * and the community guidelines as a link. On New thread in a space (board F09) a "See the space"
  * link closes the box (`footer`).
- * Who shows it: SpacePage and SpaceNewThreadPage. What it calls: nothing; the rules come with the
+ * Who shows it: SpacePage, SpaceNewThreadPage and TrySpaceSample (S1-E11-98). What it calls: nothing; the rules come with the
  * space.
  */
 import type { ReactNode } from 'react';
@@ -17,20 +17,30 @@ import { useSpacesTranslation } from '../registerSpacesTranslations';
 /**
  * Renders the section.
  *
- * @param props.space - the space
+ * @param props.space - the space, or only its rules
+ * @param props.headingLevel - 3 where the space's name is itself a second heading (S1-E11-98)
  * @param props.footer - what closes the box, such as "See the space" (board F09); none by default
  * @returns the section with the owner's rules, or a note that there are none
  */
-export function SpaceRulesCard({ space, footer }: { space: Space; footer?: ReactNode }) {
+export function SpaceRulesCard({
+  space,
+  headingLevel = 2,
+  footer,
+}: {
+  space: Pick<Space, 'rules'>;
+  headingLevel?: 2 | 3;
+  footer?: ReactNode;
+}) {
   const { t } = useSpacesTranslation();
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
     <section
       aria-labelledby="space-rules-heading"
       className="flex flex-col gap-3 rounded-card border border-hairline p-5"
     >
-      <h2 id="space-rules-heading" className="m-0 type-subheading">
+      <Heading id="space-rules-heading" className="m-0 type-subheading">
         {t('rules.title')}
-      </h2>
+      </Heading>
       {space.rules.length === 0 && (
         <p className="m-0 type-body text-ink-muted">{t('rules.none')}</p>
       )}

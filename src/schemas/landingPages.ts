@@ -102,6 +102,8 @@ export const landingBlockKinds = [
   'class_room',
   'class_points',
   'try_certificate',
+  // S1-E11-98 (Book clubs): a space to name and color.
+  'try_space',
 ] as const;
 export type LandingBlockKind = (typeof landingBlockKinds)[number];
 
@@ -134,6 +136,7 @@ export const landingBlockFamilies = [
       'try_comments',
       'class_points',
       'try_certificate',
+      'try_space',
     ],
   },
   {
@@ -507,6 +510,14 @@ export const landingFieldRules: Record<
     { field: 'programme_name', longest: 80, isRequired: true },
     { field: 'class_name', longest: 60, isRequired: true },
     { field: 'teacher_name', longest: 60, isRequired: true },
+  ],
+  // S1-E11-98: the line formats are in lib/spaceLines.ts and landing_space_problems().
+  try_space: [
+    { field: 'heading', longest: 60, isRequired: true },
+    { field: 'owner_name', longest: 40, isRequired: true },
+    { field: 'body', longest: 300, isRequired: true },
+    { field: 'thread_lines', longest: 600, isRequired: true },
+    { field: 'space_rules', longest: 400, isRequired: true },
   ],
   try_comments: [
     { field: 'heading', longest: 80, isRequired: true },

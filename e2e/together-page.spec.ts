@@ -85,7 +85,7 @@ test.describe('the Together page', () => {
     const links: [string, string][] = [
       ['Join free', '/sign-up?next=%2Fforums'],
       ['See the forums', '/forums'],
-      ['See how spaces work', '/spaces'],
+      ['See how spaces work', '/c/book-clubs'],
     ];
     for (const [name, address] of links) {
       await expect(main.getByRole('link', { name }).first()).toHaveAttribute('href', address);

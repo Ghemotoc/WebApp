@@ -67,7 +67,7 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
   typeface and size controls in a lazy chunk (S1-E11-94).
 - `components/tools/TryCommentsBlock.tsx`, `TwoListsBlock.tsx` and `lib/talkLines.ts`: the Together
   page, a story's lines with their comments and two lists side by side (S1-E11-95), a class, class
-  points and a certificate to change (S1-E11-96).
+  points and a certificate to change (S1-E11-96), and a space to name and color (S1-E11-98).
 - `lib/blocks.ts`: adding, moving and changing blocks without a server; `lib/problemLabels.ts`:
   names the fields the server says to fix.
 

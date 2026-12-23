@@ -49,6 +49,7 @@ const partnerKinds: Partial<Record<HeroLook, readonly LandingBlockKind[]>> = {
     'try_reader',
     'try_comments',
     'class_room',
+    'try_space',
   ],
 };
 
@@ -140,6 +141,7 @@ export const toolKinds: readonly LandingBlockKind[] = [
   'class_room',
   'class_points',
   'try_certificate',
+  'try_space',
 ];
 
 /**

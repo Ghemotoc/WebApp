@@ -15,6 +15,7 @@ import {
   parsePointedChapters,
   parseStudents,
 } from '../src/features/landing-pages/lib/classLines.ts';
+import { parseSampleThreads } from '../src/features/landing-pages/lib/spaceLines.ts';
 import {
   parseListLink,
   parseListRows,
@@ -165,6 +166,22 @@ function classParts(words: StoredWords): LandingTextPart[] {
 }
 
 /**
+ * The words of the Book clubs page's space (S1-E11-98).
+ *
+ * @param words - the block's words
+ * @returns the owner, the threads with who started them, and the space's rules
+ */
+function spaceParts(words: StoredWords): LandingTextPart[] {
+  return [
+    ...part('p', words.owner_name),
+    ...parseSampleThreads(textOf(words.thread_lines)).flatMap((thread) =>
+      namedPart(thread.title, `${thread.starter}, ${thread.state}`),
+    ),
+    ...planLines(textOf(words.space_rules)).flatMap((rule) => part('p', rule)),
+  ];
+}
+
+/**
  * The words of the Together page's own blocks (S1-E11-95), the comments of every line included.
  *
  * @param words - the block's words
@@ -241,6 +258,8 @@ function blockParts(words: StoredWords): LandingTextPart[] {
     ...togetherParts(words),
     // Step 11: the class, its points and the certificate's words.
     ...classParts(words),
+    // Step 12: the space to name, with its threads and rules.
+    ...spaceParts(words),
   ];
 }
 

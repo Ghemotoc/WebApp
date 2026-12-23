@@ -3,7 +3,7 @@
  * class points, the certificate to try and the closing band's own button.
  * Calls: LandingPageView through renderWithProviders, so the lazy chunks load as for a visitor.
  */
-import { fireEvent, screen, within } from '@testing-library/react';
+import { configure, fireEvent, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it } from 'vitest';
 
@@ -11,6 +11,9 @@ import type { LandingBlock } from '@/schemas/landingPages';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 import { LandingPageView } from '../LandingPageView';
+
+// The blocks load as separate files; on a busy machine that takes longer than the usual second.
+configure({ asyncUtilTimeout: 5000 });
 
 /** One block with the same words in both languages. */
 function block(kind: LandingBlock['kind'], words: Record<string, string>, shared = {}) {

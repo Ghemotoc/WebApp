@@ -60,7 +60,8 @@
     "two_lists": "Două liste",
     "class_room": "Spațiu de clasă",
     "class_points": "Puncte de clasă de încercat",
-    "try_certificate": "Diplomă de încercat"
+    "try_certificate": "Diplomă de încercat",
+    "try_space": "Spațiu de încercat"
   },
   "languages": {
     "ro": "Română",
@@ -279,7 +280,10 @@
       "person_name": "Numele de pe diplomă",
       "programme_name": "Concursul sau programul",
       "class_name": "Clasa",
-      "teacher_name": "Profesorul"
+      "teacher_name": "Profesorul",
+      "owner_name": "Proprietar",
+      "thread_lines": "Discuții",
+      "space_rules": "Reguli"
     },
     "problems": {
       "empty": "completează câmpul",
@@ -446,7 +450,9 @@
       "right_link": "„cuvinte | /adresă”, o pagină de-a noastră, fără limbă în față.",
       "student_lines": "Câte un elev pe rând: „pseudonim | ce a făcut”. De la 2 la 6 rânduri, la fel de multe în ambele limbi. Doar pseudonime inventate.",
       "point_lines": "Câte un capitol pe rând: „titlu | pseudonim | punctele de la început, de la 0 la 3”. De la 2 la 5 rânduri, la fel de multe în ambele limbi.",
-      "programme_name": "Vine după „a câștigat” în propoziția de pe diplomă, de exemplu „Concursul de povești cu fantome”."
+      "programme_name": "Vine după „a câștigat” în propoziția de pe diplomă, de exemplu „Concursul de povești cu fantome”.",
+      "thread_lines": "O discuție pe rând: „titlu | pseudonim | ce scrie lângă”. De la 1 la 5 rânduri, la fel de multe în ambele limbi. Doar pseudonime inventate.",
+      "space_rules": "O regulă pe rând, de la 1 la 6 reguli, la fel de multe în ambele limbi."
     },
     "showcase": {
       "none": "Fără imagine",
@@ -560,7 +566,8 @@
     "two_lists": "Două liste alăturate, fiecare cu un link dedesubt.",
     "class_room": "O clasă cu o temă și cine a predat-o.",
     "class_points": "Capitole cărora un vizitator le dă puncte, 10 pe săptămână și cel mult 3 pentru fiecare.",
-    "try_certificate": "Diploma reală, cu nume, rezultat și aspect de schimbat."
+    "try_certificate": "Diploma reală, cu nume, rezultat și aspect de schimbat.",
+    "try_space": "Un spațiu căruia îi dai nume și culoare, cu discuții și reguli."
   },
   "adminPage": {
     "documentTitle": "Constructorul de pagini",
@@ -760,5 +767,13 @@
   "tryCertificate": {
     "name": "Numele de pe diplomă",
     "result": "Rezultat"
+  },
+  "trySpace": {
+    "name": "Nume",
+    "banner": "Banner",
+    "atOnce": "Imediat",
+    "byRequest": "La cerere",
+    "threads": "Discuții",
+    "by": "de {{name}}"
   }
 }

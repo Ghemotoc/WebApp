@@ -98,6 +98,9 @@ const lineFormatFields = new Set([
   // S1-E11-96 (lib/classLines.ts).
   'student_lines',
   'point_lines',
+  // S1-E11-98 (lib/spaceLines.ts).
+  'thread_lines',
+  'space_rules',
 ]);
 
 /** What the column needs. */
