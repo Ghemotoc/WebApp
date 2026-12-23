@@ -73,10 +73,11 @@ function useOtherWays(onSignedIn: () => void) {
  * @returns the "or log in with" divider and the buttons
  */
 export function OtherWaysToLogIn({ onSignedIn }: { onSignedIn: () => void }) {
-  const { t } = useAuthTranslation();
+  const { t, i18n } = useAuthTranslation();
   const flags = useFeatureFlags();
   // Only providers that are set up and switched on count (SOCIAL-1).
-  const isSocialLoginOn = useSocialProviders().length > 0;
+  const providers = useSocialProviders();
+  const isSocialLoginOn = providers.length > 0;
   const isPasskeyLoginOn = flags.isOn('passkey_login', false);
   const ways = useOtherWays(onSignedIn);
   if (!isSocialLoginOn && !isPasskeyLoginOn) return null;
@@ -92,6 +93,10 @@ export function OtherWaysToLogIn({ onSignedIn }: { onSignedIn: () => void }) {
       {t('passkey.use')}
     </Button>
   );
+  // The row is named after the buttons it really shows: "Google, Microsoft, or Discord".
+  const providerNames = new Intl.ListFormat(i18n.language, { type: 'disjunction' }).format(
+    providers.map((provider) => t(`social.providerNames.${provider}`)),
+  );
   // Board H05 (NEWLOOK-11): after the email form, "or log in with" and one centred row of the
   // providers' tiles, with the passkey at its end.
   return (
@@ -101,7 +106,7 @@ export function OtherWaysToLogIn({ onSignedIn }: { onSignedIn: () => void }) {
         {isSocialLoginOn ? (
           <SocialButtons
             look="row"
-            groupLabel={t('social.providersGroup')}
+            groupLabel={providerNames}
             isBusy={ways.isBusy}
             onChoose={(provider) => void ways.logInWith(provider)}
           >

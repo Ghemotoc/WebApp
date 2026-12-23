@@ -12,7 +12,7 @@
   "nothingLost": "Tot ce ai făcut rămâne și se poate modifica.",
   "plan": {
     "heading": "Plan",
-    "hint": "Prețurile arată cât va costa fiecare plan după ce încep plățile.",
+    "hint": "Deocamdată nu se poate cumpăra nimic.",
     "loadFailed": "Nu am putut încărca planul. Reîncarcă pentru a reîncerca.",
     "free": "Gratuit",
     "pro": {
@@ -50,8 +50,8 @@
       "price": {
         "label": "Preț",
         "free": "–",
-        "pro": "8,49 € pe lună sau 84,99 € pe an",
-        "premium": "12,49 € pe lună sau 124,99 € pe an"
+        "pro": "Îl publicăm înainte să se deschidă planurile",
+        "premium": "Îl publicăm înainte să se deschidă planurile"
       }
     }
   }

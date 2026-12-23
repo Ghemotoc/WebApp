@@ -16,7 +16,7 @@
     <string name="premium__limitMet__acts">Gratuit păstrează %1$s acte pe poveste. Premium nu are limită.</string>
     <string name="premium__nothingLost">Tot ce ai făcut rămâne și se poate modifica.</string>
     <string name="premium__plan__heading">Plan</string>
-    <string name="premium__plan__hint">Prețurile arată cât va costa fiecare plan după ce încep plățile.</string>
+    <string name="premium__plan__hint">Deocamdată nu se poate cumpăra nimic.</string>
     <string name="premium__plan__loadFailed">Nu am putut încărca planul. Reîncarcă pentru a reîncerca.</string>
     <string name="premium__plan__free">Gratuit</string>
     <string name="premium__plan__pro__invite_link">Pro, gratuit 24 de luni</string>
@@ -44,6 +44,6 @@
     <string name="premium__plan__rows__shelves__premium">Fără limită</string>
     <string name="premium__plan__rows__price__label">Preț</string>
     <string name="premium__plan__rows__price__free">–</string>
-    <string name="premium__plan__rows__price__pro">8,49 € pe lună sau 84,99 € pe an</string>
-    <string name="premium__plan__rows__price__premium">12,49 € pe lună sau 124,99 € pe an</string>
+    <string name="premium__plan__rows__price__pro">Îl publicăm înainte să se deschidă planurile</string>
+    <string name="premium__plan__rows__price__premium">Îl publicăm înainte să se deschidă planurile</string>
 </resources>

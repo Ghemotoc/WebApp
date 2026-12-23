@@ -12,7 +12,7 @@
   "nothingLost": "Everything made so far stays editable.",
   "plan": {
     "heading": "Plan",
-    "hint": "Prices show what each plan will cost once payments start.",
+    "hint": "Nothing can be bought yet.",
     "loadFailed": "Couldn’t load the plan. Reload to try again.",
     "free": "Free",
     "pro": {
@@ -50,8 +50,8 @@
       "price": {
         "label": "Price",
         "free": "–",
-        "pro": "€8.49 a month or €84.99 a year",
-        "premium": "€12.49 a month or €124.99 a year"
+        "pro": "Published before the plans open",
+        "premium": "Published before the plans open"
       }
     }
   }

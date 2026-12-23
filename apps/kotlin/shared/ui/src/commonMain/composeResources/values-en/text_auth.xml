@@ -227,7 +227,10 @@
     <string name="auth__social__orSignUpWith">or join with</string>
     <string name="auth__social__signUpGroup">Join with another account</string>
     <string name="auth__social__logInGroup">Log in another way</string>
-    <string name="auth__social__providersGroup">Google, Apple or Microsoft</string>
+    <string name="auth__social__providerNames__google">Google</string>
+    <string name="auth__social__providerNames__apple">Apple</string>
+    <string name="auth__social__providerNames__azure">Microsoft</string>
+    <string name="auth__social__providerNames__discord">Discord</string>
     <string name="auth__social__continueWithGoogle">Continue with Google</string>
     <string name="auth__social__continueWithApple">Continue with Apple</string>
     <string name="auth__social__continueWithMicrosoft">Continue with Microsoft</string>

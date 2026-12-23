@@ -227,7 +227,10 @@
     <string name="auth__social__orSignUpWith">sau înscrie-te cu</string>
     <string name="auth__social__signUpGroup">Înscrie-te cu alt cont</string>
     <string name="auth__social__logInGroup">Intră în alt fel</string>
-    <string name="auth__social__providersGroup">Google, Apple sau Microsoft</string>
+    <string name="auth__social__providerNames__google">Google</string>
+    <string name="auth__social__providerNames__apple">Apple</string>
+    <string name="auth__social__providerNames__azure">Microsoft</string>
+    <string name="auth__social__providerNames__discord">Discord</string>
     <string name="auth__social__continueWithGoogle">Continuă cu Google</string>
     <string name="auth__social__continueWithApple">Continuă cu Apple</string>
     <string name="auth__social__continueWithMicrosoft">Continuă cu Microsoft</string>
