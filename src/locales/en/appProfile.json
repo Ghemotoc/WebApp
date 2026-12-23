@@ -1,0 +1,19 @@
+{
+  "storyCount_one": "{{count}} story",
+  "storyCount_few": "{{count}} stories",
+  "storyCount_other": "{{count}} stories",
+  "followerCount_one": "{{count}} follower",
+  "followerCount_few": "{{count}} followers",
+  "followerCount_other": "{{count}} followers",
+  "stories": "Stories",
+  "backToEditing": "Change it",
+  "accountAndData": "Email, password, data and closing the account",
+  "onWebsite": "On {{siteDomain}}",
+  "opensInBrowser": "Opens in the browser",
+  "contactDetailsHint": "Before a bio, comment, post or message goes out, the app checks it for a phone number, email, street address or school name, and asks first. Nothing is saved or sent.",
+  "contactDetailsHintUnder18": "On for everyone under 18. Before anything goes out, the app looks for contact details and asks first. Nothing is saved or sent.",
+  "askParentOnWebsite": "Under 16, a parent or guardian must also say yes. Ask them in Settings on {{siteDomain}}.",
+  "contactDetailsQuestion": "Looks like contact details. Save anyway?",
+  "saveAnyway": "Save anyway",
+  "notEverythingSaved": "Not everything was saved. Check the fields below."
+}

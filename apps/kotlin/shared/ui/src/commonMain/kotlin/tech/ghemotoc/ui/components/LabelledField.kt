@@ -58,6 +58,7 @@ class FieldTyping(
  * @param problem what to fix, or null.
  * @param hint a short help line, shown while there is no [problem].
  * @param trailing a button inside the field's end, such as Show password.
+ * @param minLines more than one for a longer text, which then grows with what is typed.
  */
 @Composable
 fun LabelledField(
@@ -70,6 +71,7 @@ fun LabelledField(
     problem: String? = null,
     hint: String? = null,
     trailing: (@Composable () -> Unit)? = null,
+    minLines: Int = 1,
 ) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         FieldLabel(label)
@@ -81,7 +83,8 @@ fun LabelledField(
                 if (problem != null) error(problem)
                 if (typing.autofill != null) contentType = typing.autofill
             },
-            singleLine = true,
+            singleLine = minLines == 1,
+            minLines = minLines,
             isError = problem != null,
             textStyle = MaterialTheme.typography.bodyLarge,
             trailingIcon = trailing,

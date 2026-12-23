@@ -68,6 +68,7 @@ export const appFiles: readonly string[] = [
   'ageProof',
   'appHome',
   'appLibrary',
+  'appProfile',
   'appSignIn',
   'appStates',
   'appearance',

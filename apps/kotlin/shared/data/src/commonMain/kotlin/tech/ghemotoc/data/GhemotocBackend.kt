@@ -77,6 +77,12 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** The emergency number and helplines a report shows. */
     val safetyContacts: SafetyContactRepository = SafetyContactRepository(calls, services.connection)
 
+    /** The member's own names, words and stories. */
+    val myProfile: MyProfileRepository = MyProfileRepository(calls, services.tables)
+
+    /** The member's privacy, message and email settings. */
+    val memberSettings: MemberSettingsRepository = MemberSettingsRepository(calls)
+
     /** Blocks. */
     val blocks: BlockRepository = BlockRepository(calls)
 

@@ -832,6 +832,15 @@ object MyMemberHintsRpc {
     val result: KSerializer<JsonElement> = JsonElement.serializer()
 }
 
+/** The database function my_message_settings(). */
+object MyMessageSettingsRpc {
+    /** The name to call it by. */
+    const val NAME = "my_message_settings"
+
+    /** Reads what it returns: JsonElement. */
+    val result: KSerializer<JsonElement> = JsonElement.serializer()
+}
+
 /** The database function my_notification_email_settings(). */
 object MyNotificationEmailSettingsRpc {
     /** The name to call it by. */
@@ -1758,6 +1767,21 @@ object SetMarketingEmailOptInRpc {
     @Serializable
     data class Args(
         @SerialName("wanted") val wanted: Boolean,
+    )
+
+    /** Reads what it returns: Unit. */
+    val result: KSerializer<Unit> = Unit.serializer()
+}
+
+/** The database function set_message_audience(). */
+object SetMessageAudienceRpc {
+    /** The name to call it by. */
+    const val NAME = "set_message_audience"
+
+    /** What it takes. */
+    @Serializable
+    data class Args(
+        @SerialName("audience") val audience: MessageAudience,
     )
 
     /** Reads what it returns: Unit. */

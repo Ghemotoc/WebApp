@@ -15,6 +15,8 @@ import tech.ghemotoc.ui.library.EditShelfScreen
 import tech.ghemotoc.ui.library.FollowingScreen
 import tech.ghemotoc.ui.library.LibraryListScreen
 import tech.ghemotoc.ui.library.ShelfScreen
+import tech.ghemotoc.ui.settings.SettingsPartScreen
+import tech.ghemotoc.ui.settings.SettingsScreen
 import tech.ghemotoc.ui.signin.SignInPage
 import tech.ghemotoc.ui.signin.SignInScreen
 
@@ -31,7 +33,8 @@ fun RouteScreen(route: AppRoute, modifier: Modifier = Modifier) {
         is AppRoute.Story -> EmptyRouteScreen(modifier)
         is AppRoute.Chapter -> EmptyRouteScreen(modifier)
         is AppRoute.Writer -> EmptyRouteScreen(modifier)
-        AppRoute.Settings -> EmptyRouteScreen(modifier)
+        AppRoute.Settings -> SettingsScreen(modifier)
+        is AppRoute.SettingsPart -> SettingsPartScreen(route.page, modifier)
         AppRoute.LogIn -> SignInScreen(SignInPage.LogIn, modifier)
         AppRoute.Join -> SignInScreen(SignInPage.Join, modifier)
         AppRoute.FinishJoining -> SignInScreen(SignInPage.Finish, modifier)

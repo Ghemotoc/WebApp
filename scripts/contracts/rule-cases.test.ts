@@ -2,7 +2,8 @@
  * Runs the shared rule cases in contracts/rule-cases/ against the website's own rules (APPS-2d).
  * The Kotlin ports in apps/kotlin/shared/core (package tech.ghemotoc.core.rules) run the same
  * cases in RuleCasesTest.kt, so a phone and the website agree on age rules, dates of birth,
- * chapter blocks, chapter pictures, cover titles and how a chapter's text looks. A case that fails here means the website's rule changed:
+ * chapter blocks, chapter pictures, cover titles, how a chapter's text
+ * looks and contact details in a text. A case that fails here means the website's rule changed:
  * change the case file, run npm run apps:rules and port the change to Kotlin.
  */
 import { readFileSync } from 'node:fs';
@@ -17,6 +18,7 @@ import {
 } from '../../src/lib/birthDate';
 import { blockNumberAt, chapterBlocks, parseSpot, spotFor } from '../../src/lib/chapter-blocks';
 import { pictureIdFromAddress } from '../../src/lib/chapter-pictures';
+import { findPersonalDetails } from '../../src/features/privacy/lib/personalDetails';
 import { isInsideNightHours, minutesOf } from '../../src/features/reading/lib/nightByClock';
 import {
   clampTextSize,
@@ -209,5 +211,22 @@ describe('the shared reading look cases', () => {
   it.each(file.lineHeight)('sets $spacing lines $expected apart', (testCase) => {
     const settings = { ...defaultReadingSettings, lineSpacing: testCase.spacing };
     expect(readingTextStyle(settings, 20).lineHeight).toBe(testCase.expected);
+  });
+});
+
+type PersonalDetailCases = {
+  found: { text: string; expected: string[] }[];
+  leftAlone: { text: string }[];
+};
+
+describe('shared contact detail cases', () => {
+  const file = cases<PersonalDetailCases>('personal-details');
+
+  it.each(file.found)('finds $expected in "$text"', ({ text, expected }) => {
+    expect(findPersonalDetails(text)).toEqual(expected);
+  });
+
+  it.each(file.leftAlone)('leaves "$text" alone', ({ text }) => {
+    expect(findPersonalDetails(text)).toEqual([]);
   });
 });

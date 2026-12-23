@@ -98,6 +98,7 @@ internal fun PushedPage(modifier: Modifier, content: @Composable BoxScope.() -> 
  *
  * @param pageName for a screen reader's "Loading Reading".
  * @param loading grey blocks in the shape of the page.
+ * @param signedOut the ways in; a page outside the Library leaves out what a library is for.
  */
 @Composable
 internal fun <T> LibraryPage(
@@ -105,6 +106,7 @@ internal fun <T> LibraryPage(
     pageName: String,
     onTryAgain: () -> Unit,
     loading: @Composable ColumnScope.() -> Unit,
+    signedOut: @Composable () -> Unit = { LibrarySignedOut() },
     ready: @Composable (T) -> Unit,
 ) {
     val failedTries = rememberFailedTries(state)
@@ -112,7 +114,7 @@ internal fun <T> LibraryPage(
         ScreenState.Loading -> LoadingPlaceholder(pageName, Modifier.padding(top = 24.dp), blocks = loading)
         is ScreenState.Problem ->
             if (state.problem == DataProblem.SignedOut) {
-                Box(Modifier.padding(top = 24.dp)) { LibrarySignedOut() }
+                Box(Modifier.padding(top = 24.dp)) { signedOut() }
             } else {
                 CouldNotLoad(state.problem, failedTries, onTryAgain)
             }

@@ -10,6 +10,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
 
 class TabRoutesTest {
@@ -87,7 +88,7 @@ class PushedScreenTest {
         AppRoute.EditShelf(shelfId = "7d0c"),
         AppRoute.LibraryList(listName = "saved"),
         AppRoute.Following,
-    )
+    ) + SettingsPage.entries.map { AppRoute.SettingsPart(it) }
 
     @Test
     fun everyRouteComesBackFromItsKey() {
@@ -100,6 +101,7 @@ class PushedScreenTest {
         assertNull(AppRoute.fromKey("chapter/only-one-part"))
         assertNull(AppRoute.fromKey("story/"))
         assertNull(AppRoute.fromKey("join/now"))
+        assertNull(AppRoute.fromKey("settings/no-such-page"))
         assertNull(AppRoute.fromKey("shelf"))
         assertNull(AppRoute.fromKey("shelf/one/two"))
         assertNull(AppRoute.fromKey(""))

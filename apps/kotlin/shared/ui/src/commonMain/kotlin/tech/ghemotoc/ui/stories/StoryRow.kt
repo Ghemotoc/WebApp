@@ -45,7 +45,18 @@ fun metaLine(vararg facts: String?): String = facts.filterNot { it.isNullOrBlank
  * @param onOpen opens the story page.
  */
 @Composable
-fun StoryRow(story: StoryCardAnswer, meta: String, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+fun StoryRow(story: StoryCardAnswer, meta: String, onOpen: () -> Unit, modifier: Modifier = Modifier) =
+    StoryRow(story.title, meta, onOpen, modifier, story.languageCode)
+
+/** The same row for a story known only by its [title]. @param languageCode the story's language, if known. */
+@Composable
+fun StoryRow(
+    title: String,
+    meta: String,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+    languageCode: String? = null,
+) {
     val colors = GhemotocTokens.colors
     Column(modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpen)) {
         Row(
@@ -55,8 +66,8 @@ fun StoryRow(story: StoryCardAnswer, meta: String, onOpen: () -> Unit, modifier:
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    story.title,
-                    style = MaterialTheme.typography.titleMedium.inLanguage(story.languageCode),
+                    title,
+                    style = MaterialTheme.typography.titleMedium.inLanguage(languageCode),
                     color = colors.heading,
                 )
                 Text(meta, style = MaterialTheme.typography.bodySmall, color = colors.meta)

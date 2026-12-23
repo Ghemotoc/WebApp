@@ -17,13 +17,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,12 +33,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.ChoiceRow
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.components.SectionHeading
@@ -147,26 +144,9 @@ private fun NameAndDone(shelf: ShelfAnswer, form: EditShelfState, model: EditShe
 private fun WhoSeesIt(isPublic: Boolean, onPick: (Boolean) -> Unit) {
     Column(Modifier.padding(top = 24.dp).selectableGroup()) {
         SectionHeading(stringResource(Res.string.library__lists__page__audienceLabel))
-        AudienceRow(Res.string.library__lists__seenBy__onlyYou, isPicked = !isPublic) { onPick(false) }
-        AudienceRow(Res.string.library__lists__seenBy__public, isPicked = isPublic) { onPick(true) }
+        ChoiceRow(stringResource(Res.string.library__lists__seenBy__onlyYou), isPicked = !isPublic) { onPick(false) }
+        ChoiceRow(stringResource(Res.string.library__lists__seenBy__public), isPicked = isPublic) { onPick(true) }
         HintLine(stringResource(Res.string.library__lists__page__audienceHint))
-    }
-}
-
-/** One choice; the whole row is the button. */
-@Composable
-private fun AudienceRow(words: StringResource, isPicked: Boolean, onPick: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .selectable(selected = isPicked, role = Role.RadioButton, onClick = onPick)
-            .heightIn(min = 48.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        // The row takes the press, so the circle itself is only a picture.
-        RadioButton(selected = isPicked, onClick = null)
-        Text(stringResource(words), style = MaterialTheme.typography.bodyMedium, color = GhemotocTokens.colors.body)
     }
 }
 

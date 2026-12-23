@@ -40,6 +40,11 @@ sealed interface AppRoute {
         override val key: String get() = SETTINGS
     }
 
+    /** One page of Settings. @property page which one. */
+    data class SettingsPart(val page: SettingsPage) : AppRoute {
+        override val key: String get() = "$SETTINGS/${page.pageName}"
+    }
+
     /** Log in. */
     data object LogIn : AppRoute {
         override val key: String get() = LOG_IN
@@ -123,6 +128,7 @@ sealed interface AppRoute {
             SHELF -> Shelf(shelfId = value)
             EDIT_SHELF -> EditShelf(shelfId = value)
             LIBRARY_LIST -> LibraryList(listName = value)
+            SETTINGS -> SettingsPage.named(value)?.let { SettingsPart(it) }
             else -> null
         }
     }
