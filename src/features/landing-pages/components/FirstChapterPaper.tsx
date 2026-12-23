@@ -15,6 +15,7 @@
 import { useId, useState } from 'react';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
+import { PassageLines } from '@/components/ui/PassageLines';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import type { LandingPassage } from '@/features/website/api/landingPassage';
 import { useLandingPassage } from '@/features/website/hooks/useLandingPassage';
@@ -91,7 +92,7 @@ function ChapterCard(props: ChapterCardProps) {
         </p>
       </div>
       <blockquote className="m-0 font-story type-reading text-story-ink">
-        <p className="m-0">{passage.passage}</p>
+        <PassageLines passage={passage.passage} />
       </blockquote>
       <div className="flex flex-wrap items-center gap-3 border-t border-hairline pt-4">
         <a

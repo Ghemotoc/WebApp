@@ -16,6 +16,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { PassageLines } from '@/components/ui/PassageLines';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 
 import type { LandingPassage } from '../../api/landingPassage';
@@ -84,7 +85,7 @@ function PassageCard({ passage, onAnother }: { passage: LandingPassage; onAnothe
       </p>
       {/* The right padding keeps the first line clear of the bookmark. */}
       <blockquote className="m-0 pr-10 font-story type-reading text-ink-heading">
-        <p className="m-0">{passage.passage}</p>
+        <PassageLines passage={passage.passage} />
       </blockquote>
       {passage.choices.length >= choicesForAGuess ? (
         // A new passage starts a new guess: the key resets its state.

@@ -31,6 +31,24 @@ describe('readQuoteSelection', () => {
     });
   });
 
+  // jsdom's selection has no line breaks of its own, so the text carries them here; the browser
+  // test (e2e/poem-passages.spec.ts) selects a real poem.
+  it.each([
+    ['a poem', '<p class="tmc-poem">Unu\ndoi</p>', 'Unu\ndoi'],
+    ['a song in a novel', '<p>Unu<br>\ndoi</p>', 'Unu\ndoi'],
+    ['prose', '<p>Unu\ndoi</p>', 'Unu doi'],
+  ])('knows the lines of %s (S1-E5-20)', (_name, html, passage) => {
+    document.body.innerHTML = `<div data-protected-text>${html}</div>`;
+    const paragraph = document.querySelector('p') ?? document.body;
+    const range = document.createRange();
+    range.setStart(paragraph.firstChild ?? paragraph, 0);
+    range.setEnd(paragraph.lastChild ?? paragraph, paragraph.lastChild?.textContent?.length ?? 0);
+    const selection = window.getSelection();
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+    expect(readQuoteSelection(selection)?.passage).toBe(passage);
+  });
+
   it('ignores a selection outside the chapter text', () => {
     expect(readQuoteSelection(selectIn('title', 'Registrul'))).toBeNull();
   });
@@ -63,5 +81,9 @@ describe('the blocks a selection covers (S1-E4-11)', () => {
 describe('tidyPassage', () => {
   it('makes line breaks and runs of spaces single spaces', () => {
     expect(tidyPassage('  Unu\n\n doi   trei ')).toBe('Unu doi trei');
+  });
+
+  it('keeps the lines and stanzas of a poem (S1-E5-20)', () => {
+    expect(tidyPassage(' Unu \n doi   trei\n\n\n patru ', true)).toBe('Unu\ndoi trei\n\npatru');
   });
 });
