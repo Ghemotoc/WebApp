@@ -1,7 +1,7 @@
 /*
  * The question in front of a work for adults (APPS-HUB-2; boards B23 and B23b for mature content,
  * B25 to B25e for a historical document; the website's MatureGate and HistoricalGateParts).
- * Who calls it: StoryFrame, over the frosted page. The reader will use it too.
+ * Who calls it: StoryFrame, over the frosted page. The reader uses it too.
  * What it calls next: onAccept → StoryPageLoader.openWork(); onGoBack leaves the page.
  *
  * Where the law asks for a real age check the box explains why and offers Go back alone, until
@@ -50,6 +50,8 @@ import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.api.HistoricalDocumentAnswer
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.adultGate__adultGate__title
+import tech.ghemotoc.ui.resources.appStates__ageQuestion
 import tech.ghemotoc.ui.resources.historicalDocument__historicalGate__acceptance
 import tech.ghemotoc.ui.resources.historicalDocument__historicalGate__confirm
 import tech.ghemotoc.ui.resources.historicalDocument__historicalGate__saveFailed
@@ -61,6 +63,7 @@ import tech.ghemotoc.ui.resources.matureGate__matureGate__adultsOnly
 import tech.ghemotoc.ui.resources.matureGate__matureGate__askedEachVisit
 import tech.ghemotoc.ui.resources.matureGate__matureGate__askedOnce
 import tech.ghemotoc.ui.resources.matureGate__matureGate__confirm
+import tech.ghemotoc.ui.resources.matureGate__matureGate__decline
 import tech.ghemotoc.ui.resources.matureGate__matureGate__goBack
 import tech.ghemotoc.ui.resources.matureGate__matureGate__lawAsks
 import tech.ghemotoc.ui.resources.matureGate__matureGate__logInFirst
@@ -78,6 +81,7 @@ private const val TERMS_ADDRESS = "${GhemotocBrand.siteUrl}/legal/terms#section-
  * What the box says about the work.
  *
  * @property contentNote the writer's own note, or blank.
+ * @property asksAgeOnly true for the question before a 16+ or 18+ text, which isn't mature content.
  * @property historical set when the work is published as a historical document.
  */
 data class GateWork(
@@ -87,6 +91,7 @@ data class GateWork(
     val contentNote: String,
     val historical: HistoricalDocumentAnswer?,
     val isMember: Boolean,
+    val asksAgeOnly: Boolean = false,
 )
 
 /** What a tap in the box does. */
@@ -136,9 +141,12 @@ fun StoryGate(work: GateWork, step: GateStep, actions: GateActions) {
 /** The box's content; it scrolls when large text makes it taller than the phone. */
 @Composable
 fun GateBox(work: GateWork, step: GateStep, actions: GateActions) {
-    val isHistorical = work.historical != null
     val title = stringResource(
-        if (isHistorical) Res.string.historicalDocument__historicalGate__title else Res.string.matureGate__matureGate__title,
+        when {
+            work.historical != null -> Res.string.historicalDocument__historicalGate__title
+            work.asksAgeOnly -> Res.string.adultGate__adultGate__title
+            else -> Res.string.matureGate__matureGate__title
+        },
     )
     Column(
         Modifier
@@ -159,7 +167,11 @@ fun GateBox(work: GateWork, step: GateStep, actions: GateActions) {
             color = GhemotocTokens.colors.heading,
             textAlign = TextAlign.Center,
         )
-        if (work.historical != null) HistoricalWords(work, work.historical) else MatureWords(work)
+        when {
+            work.historical != null -> HistoricalWords(work, work.historical)
+            work.asksAgeOnly -> GateText(AnnotatedString(stringResource(Res.string.appStates__ageQuestion, work.author)))
+            else -> MatureWords(work)
+        }
         GateButtons(work, step, actions)
     }
 }
@@ -244,7 +256,8 @@ private fun GateButtons(work: GateWork, step: GateStep, actions: GateActions) {
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             shape = RoundedCornerShape(GhemotocRadii.field),
         ) {
-            Text(stringResource(Res.string.matureGate__matureGate__goBack), style = MaterialTheme.typography.labelLarge)
+            val no = if (asksAnswer) Res.string.matureGate__matureGate__decline else Res.string.matureGate__matureGate__goBack
+            Text(stringResource(no), style = MaterialTheme.typography.labelLarge)
         }
         if (step == GateStep.Failed) SaveFailed(isHistorical = work.historical != null)
         if (asksAnswer) {

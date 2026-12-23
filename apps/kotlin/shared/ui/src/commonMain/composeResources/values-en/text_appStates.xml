@@ -17,4 +17,6 @@
     <string name="appStates__problems__serverError">The connection dropped or %1$s did not answer. Nothing typed is lost.</string>
     <string name="appStates__tryAgain">Try again</string>
     <string name="appStates__reportBug">Report a bug</string>
+    <!-- %1 = writer -->
+    <string name="appStates__ageQuestion">%1$s wrote this for older readers. Are you 18 or over?</string>
 </resources>

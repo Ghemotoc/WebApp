@@ -13,5 +13,6 @@
     "serverError": "The connection dropped or {{productName}} did not answer. Nothing typed is lost."
   },
   "tryAgain": "Try again",
-  "reportBug": "Report a bug"
+  "reportBug": "Report a bug",
+  "ageQuestion": "{{writer}} wrote this for older readers. Are you 18 or over?"
 }

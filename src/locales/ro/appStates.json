@@ -13,5 +13,6 @@
     "serverError": "Conexiunea s-a întrerupt sau {{productName}} nu a răspuns. Nimic din ce ai scris nu se pierde."
   },
   "tryAgain": "Încearcă din nou",
-  "reportBug": "Raportează o eroare"
+  "reportBug": "Raportează o eroare",
+  "ageQuestion": "{{writer}} a scris pentru cititori mai mari. Ai cel puțin 18 ani?"
 }

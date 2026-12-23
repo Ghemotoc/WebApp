@@ -71,10 +71,16 @@ fun minutesLeft(minutesToRead: Int, percent: Double): Int? {
 /** Whether to offer going back to a saved place: not at the very start or the very end. */
 fun isWorthGoingBackTo(percent: Double): Boolean = percent in worthOffering
 
+/** What get_chapter() says where the law asks for an age check, which needs an account. */
+const val AGE_CHECK_GATE = "check_log_in"
+
 /** What stands between the reader and a chapter's text. */
 enum class ReaderDoor {
     /** The question in front of a work for adults. */
     GATE,
+
+    /** A visitor has to log in or join before the text opens (S1-E10-15). */
+    LOG_IN,
 
     /** No text came, and nothing the reader can answer would bring it. */
     NO_TEXT,
@@ -85,6 +91,7 @@ enum class ReaderDoor {
 
 /** Which of them this chapter has; the database decided, the app only reads it. */
 fun doorOf(chapter: ChapterAnswer): ReaderDoor = when {
+    chapter.adultGate == "log_in" || chapter.adultGate == AGE_CHECK_GATE -> ReaderDoor.LOG_IN
     chapter.matureGate != null || chapter.needsAdultAnswer == true -> ReaderDoor.GATE
     // A recipe can be all fields and no running text.
     chapter.body.isNullOrBlank() && chapter.layoutFields == null -> ReaderDoor.NO_TEXT

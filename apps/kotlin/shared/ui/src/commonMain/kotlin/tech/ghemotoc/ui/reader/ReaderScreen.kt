@@ -233,6 +233,10 @@ private fun OpenChapter(
             ReaderBar(chapter, look.pageColour, actions)
             ChapterUnavailable()
         }
+        ReaderDoor.LOG_IN -> Column {
+            ReaderBar(chapter, look.pageColour, actions)
+            MembersOnly(needsAgeCheck = chapter.adultGate == AGE_CHECK_GATE)
+        }
         ReaderDoor.GATE -> {
             ReaderBar(chapter, look.pageColour, actions)
             GateOver(reader, content)
@@ -334,6 +338,7 @@ private fun GateOver(reader: ReaderLoader, content: ReaderContent.Chapter) {
         contentNote = "",
         historical = chapter.story.historicalDocument,
         isMember = content.isMember,
+        asksAgeOnly = chapter.matureGate == null,
     )
     StoryGate(work, step, GateActions(accept = reader::answerGate, goBack = navigator::back))
 }

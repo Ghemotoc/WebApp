@@ -191,6 +191,28 @@ class ReaderLoaderTest {
     }
 
     @Test
+    fun `a chapter for members only asks a visitor to log in, and opens once they have`() {
+        signIn.value = SignInState.SignedOut
+        listOf("log_in", "check_log_in").forEach { gate ->
+            database.answers["get_chapter"] = chapterJson(body = null, more = ""","adult_gate":"$gate","needs_adult_answer":false""")
+            assertEquals(ReaderDoor.LOG_IN, doorOf(open().shown.answer))
+        }
+        val reader = open()
+        database.answers["get_chapter"] = chapterJson()
+        signIn.value = SignInState.SignedIn
+        assertEquals(ReaderDoor.OPEN, doorOf(reader.shown.answer))
+    }
+
+    @Test
+    fun `the age question alone still asks a visitor`() {
+        signIn.value = SignInState.SignedOut
+        database.answers["get_chapter"] = chapterJson(body = null, more = ""","adult_gate":"answer","needs_adult_answer":true""")
+        val reader = open()
+        assertEquals(ReaderDoor.GATE, doorOf(reader.shown.answer))
+        assertEquals(GateQuestion.ANSWER, reader.questionFor(reader.shown.answer))
+    }
+
+    @Test
     fun `a chapter the language doesn't have points at the original`() {
         database.answers["get_chapter"] =
             """{"missing_translation":true,"story":{"slug":"salt-en","title":"The Salt Mine Choir","language_code":"en",
