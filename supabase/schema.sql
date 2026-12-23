@@ -42806,7 +42806,14 @@ CREATE OR REPLACE FUNCTION "public"."landing_tool_field_rules"() RETURNS TABLE("
     -- S1-E11-93: the Story Atlas's map with a sample story.
     ('atlas_map', 'heading', 80, true), ('atlas_map', 'body', 300, false),
     ('atlas_map', 'link_label', 40, true), ('atlas_map', 'areas', 400, true),
-    ('atlas_map', 'people', 1200, true), ('atlas_map', 'ties', 1600, true);
+    ('atlas_map', 'people', 1200, true), ('atlas_map', 'ties', 1600, true),
+    -- S1-E11-99: a recipe to try, the cook view and a how-to guide's card.
+    ('try_recipe', 'heading', 80, true), ('try_recipe', 'serves', 2, true),
+    ('try_recipe', 'ingredients', 800, true), ('try_recipe', 'recipe_steps', 1200, true),
+    ('cook_view', 'heading', 80, true), ('cook_view', 'body', 300, false),
+    ('cook_view', 'recipe_steps', 1200, true),
+    ('guide_card', 'heading', 80, true), ('guide_card', 'body', 300, false),
+    ('guide_card', 'title', 80, true), ('guide_card', 'parts', 600, true);
 $$;
 
 
@@ -42832,7 +42839,7 @@ begin
   -- Step 1: the cards' lines.
   if block ->> 'kind' = 'picture_cards' then
     problems := problems || public.landing_about_lines_problems(block, block_path, 'cards', 2, 6,
-      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(list|pick|direction|cover|message|devices|byline) *\|[^|]*[^| ][^|]*(\| *(lilac|sky|yellow|pink|green) *)?$');
+      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(list|checks|pick|direction|cover|message|devices|byline) *\|[^|]*[^| ][^|]*(\| *(lilac|sky|yellow|pink|green) *)?$');
   end if;
   -- Step 1b (S1-E11-100): the links to other pages, one to three of our own, "/" once at the start.
   if block ->> 'kind' = 'more_links' then
@@ -42858,6 +42865,24 @@ begin
         end if;
       end loop;
     end loop;
+  end if;
+  -- Step 1d (S1-E11-99): the sample recipe, the cook view and the guide's card.
+  if block ->> 'kind' = 'try_recipe' then
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'ingredients', 1, 20,
+      '^ *([0-9]+([.,/][0-9]+)?)? *\|[^|]*\|[^|]*[^| ][^|]*$');
+    foreach language_code in array array['ro', 'en'] loop
+      if coalesce(block #>> array[language_code, 'serves'], '') !~ '^ *[1-9][0-9]? *$' then
+        problems := problems || (block_path || '.' || language_code || '.serves:bad_line');
+      end if;
+    end loop;
+  end if;
+  if block ->> 'kind' in ('try_recipe', 'cook_view') then
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'recipe_steps', 2, 12,
+      '^[^|]*[^| ][^|]*(\| *[0-9]{0,3} *(\| *start *)?)?$');
+  end if;
+  if block ->> 'kind' = 'guide_card' then
+    problems := problems || public.landing_about_lines_problems(block, block_path, 'parts', 1, 6,
+      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*$');
   end if;
   -- Step 2: the band's tint, when one is set.
   if block ? 'tint' and coalesce(block ->> 'tint', '') not in ('lilac', 'sky', 'yellow', 'pink', 'green') then
