@@ -1,0 +1,253 @@
+{
+  "$comment": "Shared cases for src/features/reading/lib/nightByClock.ts and readingStyle.ts and their Kotlin port ReadingLook.kt (APPS-RS-1). Times now are minutes since midnight.",
+  "minutesOf": [
+    {
+      "time": "00:00",
+      "expected": 0
+    },
+    {
+      "time": "22:30",
+      "expected": 1350
+    },
+    {
+      "time": "23:59",
+      "expected": 1439
+    },
+    {
+      "time": "22:30:00",
+      "expected": 1350
+    },
+    {
+      "time": "24:00",
+      "expected": null
+    },
+    {
+      "time": "12:60",
+      "expected": null
+    },
+    {
+      "time": "7:30",
+      "expected": null
+    },
+    {
+      "time": "",
+      "expected": null
+    },
+    {
+      "time": "night",
+      "expected": null
+    }
+  ],
+  "nightHours": [
+    {
+      "now": 1380,
+      "from": "22:30",
+      "until": "06:00",
+      "expected": true
+    },
+    {
+      "now": 1350,
+      "from": "22:30",
+      "until": "06:00",
+      "expected": true
+    },
+    {
+      "now": 1349,
+      "from": "22:30",
+      "until": "06:00",
+      "expected": false
+    },
+    {
+      "now": 0,
+      "from": "22:30",
+      "until": "06:00",
+      "expected": true
+    },
+    {
+      "now": 359,
+      "from": "22:30",
+      "until": "06:00",
+      "expected": true
+    },
+    {
+      "now": 360,
+      "from": "22:30",
+      "until": "06:00",
+      "expected": false
+    },
+    {
+      "now": 720,
+      "from": "22:30",
+      "until": "06:00",
+      "expected": false
+    },
+    {
+      "now": 840,
+      "from": "13:00",
+      "until": "15:00",
+      "expected": true
+    },
+    {
+      "now": 780,
+      "from": "13:00",
+      "until": "15:00",
+      "expected": true
+    },
+    {
+      "now": 900,
+      "from": "13:00",
+      "until": "15:00",
+      "expected": false
+    },
+    {
+      "now": 779,
+      "from": "13:00",
+      "until": "15:00",
+      "expected": false
+    },
+    {
+      "now": 720,
+      "from": "12:00",
+      "until": "12:00",
+      "expected": false
+    },
+    {
+      "now": 1380,
+      "from": null,
+      "until": "06:00",
+      "expected": false
+    },
+    {
+      "now": 1380,
+      "from": "22:30",
+      "until": null,
+      "expected": false
+    },
+    {
+      "now": 1380,
+      "from": null,
+      "until": null,
+      "expected": false
+    },
+    {
+      "now": 1380,
+      "from": "25:00",
+      "until": "06:00",
+      "expected": false
+    }
+  ],
+  "clampTextSize": [
+    {
+      "size": 5,
+      "expected": 14
+    },
+    {
+      "size": 14,
+      "expected": 14
+    },
+    {
+      "size": 14.5,
+      "expected": 15
+    },
+    {
+      "size": 16.5,
+      "expected": 17
+    },
+    {
+      "size": 19.4,
+      "expected": 19
+    },
+    {
+      "size": 28,
+      "expected": 28
+    },
+    {
+      "size": 28.4,
+      "expected": 28
+    },
+    {
+      "size": 60,
+      "expected": 28
+    }
+  ],
+  "deviceTextSize": [
+    {
+      "rootFontSize": 16,
+      "windowWidth": 390,
+      "expected": 17
+    },
+    {
+      "rootFontSize": 16,
+      "windowWidth": 599,
+      "expected": 17
+    },
+    {
+      "rootFontSize": 16,
+      "windowWidth": 600,
+      "expected": 20
+    },
+    {
+      "rootFontSize": 16,
+      "windowWidth": 1440,
+      "expected": 20
+    },
+    {
+      "rootFontSize": 20,
+      "windowWidth": 390,
+      "expected": 21
+    },
+    {
+      "rootFontSize": 24,
+      "windowWidth": 390,
+      "expected": 26
+    },
+    {
+      "rootFontSize": 32,
+      "windowWidth": 390,
+      "expected": 28
+    },
+    {
+      "rootFontSize": 8,
+      "windowWidth": 390,
+      "expected": 14
+    },
+    {
+      "rootFontSize": 0,
+      "windowWidth": 390,
+      "expected": 17
+    },
+    {
+      "rootFontSize": -4,
+      "windowWidth": 1024,
+      "expected": 20
+    }
+  ],
+  "lineWidth": [
+    {
+      "width": "narrow",
+      "expected": 560
+    },
+    {
+      "width": "medium",
+      "expected": 680
+    },
+    {
+      "width": "wide",
+      "expected": 780
+    }
+  ],
+  "lineHeight": [
+    {
+      "spacing": "compact",
+      "expected": 1.5
+    },
+    {
+      "spacing": "normal",
+      "expected": 1.7
+    },
+    {
+      "spacing": "wide",
+      "expected": 2
+    }
+  ]
+}

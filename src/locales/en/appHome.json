@@ -1,0 +1,28 @@
+{
+  "visitorTitle": "Look around",
+  "newChapters": "New chapters",
+  "fromFollowed": "From followed writers",
+  "poemPlace": "{{writer}} · poem {{number}}",
+  "joinLine": "Reading is free. Join to follow writers, write and leave notes.",
+  "ago": {
+    "now": "just now",
+    "minutes_one": "{{count}} minute ago",
+    "minutes_few": "{{count}} minutes ago",
+    "minutes_other": "{{count}} minutes ago",
+    "hours_one": "{{count}} hour ago",
+    "hours_few": "{{count}} hours ago",
+    "hours_other": "{{count}} hours ago",
+    "days_one": "{{count}} day ago",
+    "days_few": "{{count}} days ago",
+    "days_other": "{{count}} days ago",
+    "weeks_one": "{{count}} week ago",
+    "weeks_few": "{{count}} weeks ago",
+    "weeks_other": "{{count}} weeks ago",
+    "months_one": "{{count}} month ago",
+    "months_few": "{{count}} months ago",
+    "months_other": "{{count}} months ago",
+    "years_one": "{{count}} year ago",
+    "years_few": "{{count}} years ago",
+    "years_other": "{{count}} years ago"
+  }
+}

@@ -34131,6 +34131,11 @@ begin
       from public.story_tags join public.tags on tags.id = story_tags.tag_id
       -- CMS-1e: readers see only approved tags; a waiting one shows only in the writer's settings.
       where story_tags.story_id = story.id and tags.status = 'approved'), '[]'::jsonb),
+    -- APPS-3d: the story's moods (MOODS-1, at most two) with their names, in the list's order.
+    'moods', coalesce((
+      select jsonb_agg(jsonb_build_object('slug', moods.slug, 'name_en', moods.name_en,
+        'name_ro', moods.name_ro) order by moods.position)
+      from public.moods where moods.slug = any (story.mood_slugs)), '[]'::jsonb),
     'completion_status', story.completion_status,
     -- CALM-6: "of N" only while a last chapter is marked, and the next scheduled chapter.
     'last_chapter_number', public.story_last_chapter_number(story.id),
@@ -42629,6 +42634,40 @@ COMMENT ON FUNCTION "public"."my_age_check"() IS 'The caller''s age check: resul
 
 
 
+CREATE OR REPLACE FUNCTION "public"."my_app_access"() RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  me uuid := (select auth.uid());
+  my_email text;
+begin
+  -- Step 1: signed in.
+  if me is null then
+    raise exception 'Sign in first.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: staff, by the account or by the address. The address counts on its own, because a
+  -- staff address that has never signed in on the website has no profile to say so.
+  select users.email into my_email from auth.users where users.id = me;
+  if public.is_staff_domain_account(me) or public.is_staff_email(my_email) then
+    return 'website_only';
+  end if;
+  -- Step 3: a member has a profile; anyone else still has to join.
+  if exists (select 1 from public.profiles where profiles.id = me) then
+    return 'member';
+  end if;
+  return 'not_joined';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_app_access"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_app_access"() IS 'Whether the caller may use the apps: member, not_joined or website_only (staff; APPS-2f).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."my_archive_email_hash"() RETURNS "text"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -44203,6 +44242,30 @@ ALTER FUNCTION "public"."my_reading_habit"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."my_reading_habit"() IS 'The caller''s private reading streak with the last seven days, or null when it is off (IDEAS-1b; READSET-2).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."my_reading_languages"() RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  me uuid := (select auth.uid());
+begin
+  -- Step 1: signed in.
+  if me is null then
+    raise exception 'Sign in to read your languages.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: the caller's own pick, nobody else's.
+  return (select profiles.reading_languages from public.profiles where profiles.id = me);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_reading_languages"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_reading_languages"() IS 'The story languages the caller picked, or null for the default (APPS-2f; MARKETS-2c).';
 
 
 
@@ -57060,6 +57123,53 @@ ALTER FUNCTION "public"."safety_contact_values"("target" "public"."safety_contac
 
 
 COMMENT ON FUNCTION "public"."safety_contact_values"("target" "public"."safety_contacts") IS 'Internal: a safety contact''s values for the audit log (S1-E10-13b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."safety_contacts_for"("wanted_country" "text" DEFAULT NULL::"text") RETURNS TABLE("country_code" "text", "kind" "public"."safety_contact_kind", "label" "text", "phone_number" "text", "link" "text", "opening_hours" "text", "opening_hours_ro" "text")
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $_$
+declare
+  shown_country text := upper(btrim(wanted_country));
+  -- The kinds a reader sees, in order (decided 23 Oct 2026, Q9a); the others are for staff.
+  shown_kinds public.safety_contact_kind[] :=
+    array['emergency', 'child_helpline', 'csam_hotline', 'crisis_youth']::public.safety_contact_kind[];
+  is_covered boolean;
+begin
+  -- Step 1: the country asked for, else the account's own.
+  if shown_country is null and (select auth.uid()) is not null then
+    select upper(profiles.country_code) into shown_country
+    from public.profiles where profiles.id = (select auth.uid());
+  end if;
+  if shown_country !~ '^[A-Z]{2}$' then
+    raise exception 'A country code has two letters.' using errcode = 'check_violation';
+  end if;
+  -- Step 2: a country without contacts is counted for staff, never who asked. ZZ holds the
+  -- international directories and is never a country.
+  is_covered := shown_country is not null and shown_country <> 'ZZ' and exists (
+    select 1 from public.safety_contacts
+    where safety_contacts.country_code = shown_country and safety_contacts.kind = any (shown_kinds));
+  if shown_country is not null and shown_country <> 'ZZ' and not is_covered then
+    perform public.note_safety_contact_gap(shown_country);
+  end if;
+  -- Step 3: the country's contacts, or the directories (Q9c).
+  return query
+    select case when is_covered then shown_country end,
+      contacts.kind, contacts.label, contacts.phone_number, contacts.link,
+      contacts.opening_hours, contacts.opening_hours_ro
+    from public.safety_contacts as contacts
+    where contacts.country_code = case when is_covered then shown_country else 'ZZ' end
+      and contacts.kind = any (shown_kinds)
+    order by array_position(shown_kinds, contacts.kind), contacts.position;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."safety_contacts_for"("wanted_country" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."safety_contacts_for"("wanted_country" "text") IS 'The safety contacts of a country (or of the caller''s account), or the international directories (APPS-3d; S1-E10-13a).';
 
 
 
@@ -95204,6 +95314,11 @@ GRANT ALL ON FUNCTION "public"."my_age_check"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."my_app_access"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_app_access"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."my_archive_email_hash"() FROM PUBLIC;
 
 
@@ -95438,6 +95553,11 @@ GRANT ALL ON FUNCTION "public"."my_reading_goal"() TO "authenticated";
 
 REVOKE ALL ON FUNCTION "public"."my_reading_habit"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_reading_habit"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."my_reading_languages"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_reading_languages"() TO "authenticated";
 
 
 
@@ -97156,6 +97276,12 @@ GRANT SELECT ON TABLE "public"."safety_contacts" TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."safety_contact_values"("target" "public"."safety_contacts") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."safety_contacts_for"("wanted_country" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."safety_contacts_for"("wanted_country" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."safety_contacts_for"("wanted_country" "text") TO "authenticated";
 
 
 

@@ -13,6 +13,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import tech.ghemotoc.ui.account.AccountClosingGate
+import tech.ghemotoc.ui.home.HomeScreen
+import tech.ghemotoc.ui.library.LibraryScreen
+import tech.ghemotoc.ui.profile.ProfileRoot
+import tech.ghemotoc.ui.search.SearchScreen
 
 /**
  * Draws the root screen of one tab.
@@ -22,25 +27,27 @@ import androidx.compose.ui.Modifier
  */
 @Composable
 fun TabRoot(destination: TopLevelDestination, modifier: Modifier = Modifier) {
-    // Each branch is the entry point an area builder replaces with its screen.
-    when (destination) {
-        TopLevelDestination.Home -> EmptyRoot(modifier)
-        TopLevelDestination.Library -> EmptyRoot(modifier)
-        TopLevelDestination.Write -> EmptyRoot(modifier)
-        TopLevelDestination.Profile -> EmptyRoot(modifier)
+    // A closing account sees one page, whichever tab is open.
+    AccountClosingGate(modifier) {
+        // Each branch is the entry point an area builder replaces with its screen.
+        when (destination) {
+            TopLevelDestination.Home -> HomeScreen(modifier)
+            TopLevelDestination.Library -> LibraryScreen(modifier)
+            TopLevelDestination.Write -> EmptyRoot(modifier)
+            TopLevelDestination.Profile -> ProfileRoot(modifier)
+        }
     }
 }
 
 /**
- * Draws Search, which sits apart from the four tabs on both phones (the Android top bar's search
- * button, the iPhone's separate Search tab).
+ * Draws the iPhone's Search tab, which sits apart from the four others. Android has no such tab:
+ * Home's search button opens AppRoute.Search inside the Home tab.
  *
  * @param modifier size and padding from the frame.
  */
 @Composable
 fun SearchRoot(modifier: Modifier = Modifier) {
-    // The search screen comes with the Hub and Read builder; empty until then.
-    EmptyRoot(modifier)
+    AccountClosingGate(modifier) { SearchScreen(modifier) }
 }
 
 /** A blank root that takes the space it is given, until an area builder adds the real screen. */

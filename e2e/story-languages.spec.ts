@@ -12,6 +12,8 @@
  *   story 2.7); a chapter the edition doesn't have yet shows
  *   "This chapter isn't in English yet" with a link to the original and to the last translated
  *   chapter;
+ * - get_story_page()'s and get_chapter()'s real answers fit src/schemas/readingAnswers.ts, which
+ *   the website's types and the apps' Kotlin classes come from (APPS-3b);
  * - a story in one language shows no switch at all (Robert, 16 Nov 2026, 12:23 UTC);
  * - axe in all 12 views of the story page and of the missing-chapter notice finds nothing
  *   serious and nothing scrolls sideways; no doodles on the reader's notice.
@@ -21,19 +23,34 @@
  */
 import AxeBuilder from '@axe-core/playwright';
 import { type Browser } from '@playwright/test';
+import type { ZodType } from 'zod';
 import { expect, test } from './support/test';
 
+import { recipeFieldsSchema } from '../src/schemas/layoutFields';
+import {
+  chapterAnswerSchema,
+  missingTranslationAnswerSchema,
+  storyPageAnswerSchema,
+} from '../src/schemas/readingAnswers';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { waitForAnimationsToFinish } from './support/animations';
 import { runSql } from './support/database';
 import { expectNoDoodles } from './support/noDoodles';
-import { signInPersona, useSessionInBrowser } from './support/personas';
+import { makeTestClient, signInPersona, useSessionInBrowser } from './support/personas';
 
 const storyId = '00000000-0000-4000-9000-000000000001';
 const slug = 'statia-meteo-seed01';
 const oneLanguageSlug = 'the-girl-who-fixed-radios-seed02';
 const writerId = '00000000-0000-4000-8000-000000000001';
 const teacherId = '00000000-0000-4000-8000-000000000007';
+
+/** A small recipe, as the editor saves it. */
+const recipeJson = JSON.stringify({
+  prep_minutes: 20,
+  ingredients: [{ heading: 'Dough' }, { quantity: 2.5, unit: 'cups', item: 'flour' }],
+  steps: [{ text: 'Mix.' }],
+  allergens: ['gluten'],
+});
 
 /** The English edition's address, known once the writer has added the language. */
 let editionSlug = '';
@@ -98,6 +115,16 @@ async function openAsReader(browser: Browser, path: string) {
   return page;
 }
 
+/**
+ * Reads one real answer with its schema; a mismatch names the field.
+ * Null means the seeded story or chapter is hidden from the visitor, so it fails too.
+ */
+function expectAnswerToFit(schema: ZodType, answer: { data: unknown; error: unknown }) {
+  expect(answer.error).toBeNull();
+  const reading = schema.safeParse(answer.data);
+  expect(reading.error?.issues ?? []).toEqual([]);
+}
+
 test.describe('one story in several languages (TRANSLATE-1b)', () => {
   test.describe.configure({ mode: 'serial' });
   test.beforeEach(seedEditions);
@@ -138,6 +165,37 @@ test.describe('one story in several languages (TRANSLATE-1b)', () => {
     // The choice is remembered: the English address now opens the Romanian original.
     await page.goto(`/s/${editionSlug}`);
     await expect(page).toHaveURL(`/s/${slug}`);
+  });
+
+  test('the database answers fit the shapes the website and the apps read (APPS-3b)', async () => {
+    // Chapter 3 of the original is laid out as a recipe, so its fields and facts are read too.
+    runSql(`update public.chapters set layout = 'recipe',
+      draft_layout_fields = '${recipeJson}'::jsonb, published_layout_fields = '${recipeJson}'::jsonb
+      where story_id = '${storyId}' and position = 3;`);
+    const visitor = makeTestClient();
+    const story = (address: string) =>
+      visitor.rpc('get_story_page', { story_slug: address }).then((answer) => answer);
+    const chapter = (address: string, code: string) =>
+      visitor
+        .rpc('get_chapter', { story_slug: address, chapter_code: code })
+        .then((answer) => answer);
+
+    // The story page: the original and the English edition.
+    for (const address of [slug, editionSlug]) {
+      expectAnswerToFit(storyPageAnswerSchema, await story(address));
+    }
+    // A chapter in each language, and the recipe with its own fields.
+    expectAnswerToFit(chapterAnswerSchema, await chapter(slug, 'langro02'));
+    expectAnswerToFit(chapterAnswerSchema, await chapter(editionSlug, 'langen02'));
+    expectAnswerToFit(chapterAnswerSchema, await chapter(slug, 'langro03'));
+    // A visitor gets a recipe's teaser without its fields; a member gets the whole recipe.
+    const { client: member } = await signInPersona('teacher');
+    const recipe = await member.rpc('get_chapter', { story_slug: slug, chapter_code: 'langro03' });
+    expectAnswerToFit(chapterAnswerSchema, recipe);
+    const { layout_fields } = recipe.data as { layout_fields: unknown };
+    expectAnswerToFit(recipeFieldsSchema, { data: layout_fields, error: null });
+    // Chapter 5 has no English text yet.
+    expectAnswerToFit(missingTranslationAnswerSchema, await chapter(editionSlug, 'langro05'));
   });
 
   test('changing language in the reader keeps the chapter and the paragraph (BOOKS B07)', async ({
