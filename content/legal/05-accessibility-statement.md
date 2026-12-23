@@ -1,6 +1,6 @@
 # Accessibility statement
 
-**Version 1.1, 23 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.0, 22 December 2026. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -28,7 +28,7 @@ What we do to get there:
 - every screen works by keyboard alone, with a visible focus;
 - every button and field has a name screen readers can read;
 - every picture has alt text (a short description in words), which writers must add when they upload one;
-- text and buttons meet WCAG color contrast, in light and night mode;
+- text and buttons meet WCAG colour contrast, in light and night mode;
 - text is real text, never a picture of text, including the titles on story covers;
 - every change is checked with automatic accessibility tests before it goes live.
 
@@ -103,7 +103,6 @@ Every new script, cookie or stored item is checked automatically before it goes 
 
 ## Drafting notes for the lawyer
 
-- Version 1.1: American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
 - Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). Facts corrected: the apps are not out yet; the music and video line is gone while embeds are off.
 - Review the statement at least once a year and after every big change (proposal).
 - Section 1 (Our target): WCAG 2.2 AA from the first screen (CTO pack principle 8); the Definition of Done accessibility checklist (axe, keyboard, accessible names, contrast 4.5:1 and 3:1, 24 px targets, one screen reader, 200% zoom) is described in plain words.
