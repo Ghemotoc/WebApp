@@ -34,11 +34,16 @@
     "marketHint": "One page shows in every country. Pick a country only for wording that country alone needs."
   },
   "languages": {
-    "ro": "Română",
     "en": "English",
+    "ro": "Română",
     "sv": "Svenska",
+    "nb": "Norsk bokmål",
     "da": "Dansk",
-    "nb": "Norsk bokmål"
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "pt": "Português"
   },
   "showFrom": "Show from",
   "showFromHint": "Today goes live within a minute; a later date at 00:00 Romanian time that day, with the current version up until then. Saving a draft changes nothing on the site.",
@@ -256,9 +261,11 @@
     "showsDefault": "The default text shows.",
     "back": "Back to the list",
     "search": "Find a text",
-    "searchHint": "Search by the words on screen, in either language, or by key.",
+    "searchHint": "Search by the words on screen, in any language, or by key.",
     "count": "Showing {{shown}} of {{total}}",
-    "more": "Show 50 more"
+    "more": "Show 50 more",
+    "otherLanguage": "Another language",
+    "noOtherLanguage": "None"
   },
   "branding": {
     "heading": "Logo and emblem",

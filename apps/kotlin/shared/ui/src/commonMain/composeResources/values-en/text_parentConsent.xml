@@ -9,8 +9,6 @@
     <string name="parentConsent__intro">Under 16: a parent or guardian must agree. We’ll email them a link.</string>
     <string name="parentConsent__emailLabel">Email</string>
     <string name="parentConsent__languageLabel">Language of the email</string>
-    <string name="parentConsent__languages__ro">Română</string>
-    <string name="parentConsent__languages__en">English</string>
     <string name="parentConsent__send">Send the email</string>
     <string name="parentConsent__sending">Sending…</string>
     <string name="parentConsent__sentHeading">We emailed your parent or guardian</string>
@@ -59,7 +57,7 @@
     <string name="parentConsent__parent__protectReports">They can block and report anyone. A person reads every report.</string>
     <string name="parentConsent__parent__protectRatings">Stories are rated All ages, 13+, 16+ or 18+. Your child sees only stories rated for their age.</string>
     <string name="parentConsent__parent__protectAds">Any ads match the page, the same for everyone, never using your child’s profile.</string>
-    <string name="parentConsent__parent__legalIntro">Read these before answering. Both in Romanian and English.</string>
+    <string name="parentConsent__parent__legalIntro">Read these before answering.</string>
     <!-- %1 = version -->
     <string name="parentConsent__parent__privacyLink">Privacy notice (version %1$s)</string>
     <!-- %1 = version -->

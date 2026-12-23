@@ -10,7 +10,10 @@
       "format": "email",
       "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
     },
-    "language": { "type": "string", "enum": ["ro", "en"] }
+    "language": {
+      "type": "string",
+      "enum": ["en", "ro", "sv", "nb", "da", "de", "fr", "es", "it", "pt"]
+    }
   },
   "required": ["parentEmail", "language"]
 }

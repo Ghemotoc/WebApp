@@ -27,7 +27,6 @@ import { useMyParentConsent } from '../hooks/useMyParentConsent';
 import { AskParentForm } from './AskParentForm';
 import { ConsentSentPanel } from './ConsentSentPanel';
 import { errorShownByHook } from '@/lib/errorShownByHook';
-import { writtenLanguageFor } from '@/schemas/interfaceLanguages';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { useTranslation } from 'react-i18next';
 import { useParentConsentTranslation } from '../registerParentConsentTranslations';
@@ -81,7 +80,7 @@ function AskingPanel({ state, consent }: { state: Consent; consent: MyParentCons
         onResend={() => {
           setHasResent(true);
           void state
-            .send({ parentEmail: consent.parentEmail ?? '', language: consent.language ?? 'ro' })
+            .send({ parentEmail: consent.parentEmail ?? '', language: consent.language ?? 'en' })
             .catch(errorShownByHook);
         }}
         onChange={() => setIsChanging(true)}
@@ -90,7 +89,7 @@ function AskingPanel({ state, consent }: { state: Consent; consent: MyParentCons
   }
   return (
     <AskParentForm
-      initialLanguage={consent.language ?? writtenLanguageFor(i18n.language)}
+      initialLanguage={consent.language ?? i18n.language}
       isSending={state.isSending}
       failure={hasResent ? null : state.sendFailure}
       onSend={async (request) => {

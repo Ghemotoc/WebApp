@@ -48,6 +48,18 @@ describe('loading a language when someone switches to it', () => {
     expect(i18n.t('speedFixProbe')).toBe('Kept as it was');
   });
 
+  it('a language without a text of its own reads in English, never in Romanian (S1-E18-01)', async () => {
+    // Someone who read in Romanian and picks German, which has no texts yet.
+    const i18n = createI18n('ro');
+    i18n.removeResourceBundle('en', 'reading');
+
+    await i18n.changeLanguage('de');
+
+    expect(i18n.language).toBe('de');
+    expect(i18n.getResourceBundle('en', 'reading')).toEqual(englishReading);
+    expect(i18n.t('nav.help')).toBe(i18n.getResource('en', 'common', 'nav.help'));
+  });
+
   it('switching to Romanian puts in the Romanian text before the language changes', async () => {
     // An instance without Romanian, as a page that started in English is (SPEED-3).
     const i18n = createI18n('en');

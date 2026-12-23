@@ -956,7 +956,7 @@ async function readPage(request: Request, address: WebsiteAddress, host: Website
   // The language comes only from the address (LANG-1): English when it names none. A language
   // no market offers has no page.
   const language = address.place?.language ?? plainAddressLanguage;
-  // A language a market offers but doesn't list yet (a closed Nordic language) still opens in
+  // A language a market offers but doesn't list yet (a closed language) still opens in
   // the app, but is not for search engines until staff list it (LANG-1: hreflang names listed
   // languages only), so it is read as no place here too.
   const isForSearch =

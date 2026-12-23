@@ -138,8 +138,13 @@
     <string name="common__language__en">English</string>
     <string name="common__language__ro">Română</string>
     <string name="common__language__sv">Svenska</string>
-    <string name="common__language__da">Dansk</string>
     <string name="common__language__nb">Norsk bokmål</string>
+    <string name="common__language__da">Dansk</string>
+    <string name="common__language__de">Deutsch</string>
+    <string name="common__language__fr">Français</string>
+    <string name="common__language__es">Español</string>
+    <string name="common__language__it">Italiano</string>
+    <string name="common__language__pt">Português</string>
     <string name="common__language__savedToAccount">Limba a fost salvată în cont.</string>
     <string name="common__language__keptOnDevice">Salvată doar pe acest dispozitiv. Încearcă din nou ca s-o salvezi în cont.</string>
     <string name="common__language__settingsHeading">Limbă</string>

@@ -47,7 +47,7 @@ export function LanguageSelect({ id, isLabelVisible = false, size = 'md' }: Lang
   const { t } = useTranslation();
   const { language, changeLanguage, saveStatus } = useInterfaceLanguage();
 
-  // The open languages only, in the board's order (English, Română, then any Nordic language
+  // The open languages only, in the board's order (English, Română, then any other language
   // staff have opened; MARKETS-2a), each named in its own language.
   const options = useLanguageOptions();
   const messageKey = saveMessageKeys[saveStatus];

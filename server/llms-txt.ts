@@ -20,7 +20,7 @@
  * Who calls it: functions/llms.txt.ts on Cloudflare Pages, and server/pages-functions-plugin.ts
  * locally.
  * What it calls: the Supabase REST endpoints /rest/v1/rpc/website_content, llms_landing_slugs,
- * landing_page and landing_classics_count with the public anon key.
+ * landing_page, landing_classics_count and story_language_choices with the public anon key.
  * Never logged: the request, the visitor or any page text (CLAUDE.md rule 12).
  */
 import englishWords from '../src/locales/en/llms.json';
@@ -32,7 +32,9 @@ import {
   websitePageWords,
   withSearchFields,
 } from '../src/lib/searchWords';
+import { languageNamesIn } from '../src/lib/language-names';
 import { fallbackPlace, pathAtPlace } from '../src/lib/websitePlace';
+import { interfaceLanguages, type InterfaceLanguage } from '../src/schemas/interfaceLanguages';
 import type { DatabaseSettings } from './link-preview.ts';
 import { readForCrawlerFile } from './page-read.ts';
 
@@ -60,6 +62,8 @@ export interface LlmsInput {
   summary: string;
   /** How many classics are free to read, or null when it couldn't be read. */
   classicsCount: number | null;
+  /** The interface languages that are open, in the menus' order. */
+  openLanguages: InterfaceLanguage[];
   /** The landing pages, guides and help pages, each list in its order. */
   landingPages: LlmsLink[];
   guides: LlmsLink[];
@@ -125,10 +129,13 @@ function section(heading: string, lines: string[]): string[] {
 /**
  * The facts under the summary, from the locale file; the classics line only with its number.
  *
- * @param classicsCount - the number of free classics, or null
+ * @param input - the number of free classics (or null) and the open languages
  * @returns the fact lines
  */
-function factLines(classicsCount: number | null): string[] {
+function factLines({
+  classicsCount,
+  openLanguages,
+}: Pick<LlmsInput, 'classicsCount' | 'openLanguages'>): string[] {
   const facts = englishWords.facts;
   const lines = [facts.chapters];
   // The number reads like the landing pages' "4,475" (English number format).
@@ -136,7 +143,8 @@ function factLines(classicsCount: number | null): string[] {
     const count = classicsCount.toLocaleString('en-GB');
     lines.push(facts.classics.replace('{{count}}', count));
   }
-  lines.push(facts.community, facts.ratings, facts.languages);
+  const languages = languageNamesIn(openLanguages, 'en');
+  lines.push(facts.community, facts.ratings, facts.languages.replace('{{languages}}', languages));
   return lines.map((line) => `- ${line}`);
 }
 
@@ -173,14 +181,7 @@ export function buildLlmsTxt(input: LlmsInput, origin: string): string {
   const ownSummary = filled(input.summary);
   const summary = ownSummary === '' ? englishWords.summaryFallback : ownSummary;
   // Step 1: the name, the summary as a quote (llmstxt.org) and the facts.
-  const lines = [
-    `# ${input.siteName}`,
-    '',
-    `> ${summary}`,
-    '',
-    ...factLines(input.classicsCount),
-    '',
-  ];
+  const lines = [`# ${input.siteName}`, '', `> ${summary}`, '', ...factLines(input), ''];
   // Step 2: the lists of links, each left out when empty; CMS words get their tokens filled in.
   const toLines = (links: LlmsLink[]) =>
     links.map((link) =>
@@ -338,6 +339,28 @@ async function classicsCount(host: LlmsHost): Promise<number | null> {
 }
 
 /**
+ * Reads which interface languages are open (S1-E18-01).
+ *
+ * @param host - how to call the database
+ * @returns the open ones, in the menus' order; the two that are always open when it can't be read
+ */
+async function openLanguages(host: LlmsHost): Promise<InterfaceLanguage[]> {
+  try {
+    const rows = await host.callFunction('story_language_choices', {});
+    if (!Array.isArray(rows)) return ['en', 'ro'];
+    const open = new Set(
+      (rows as { code: string; is_open: boolean }[])
+        .filter((row) => row.is_open)
+        .map((row) => row.code),
+    );
+    const languages = interfaceLanguages.filter((code) => open.has(code));
+    return languages.length > 0 ? languages : ['en', 'ro'];
+  } catch {
+    return ['en', 'ro'];
+  }
+}
+
+/**
  * Reads everything the file is written from, at once.
  *
  * @param host - how to read index.html and call the database
@@ -345,7 +368,7 @@ async function classicsCount(host: LlmsHost): Promise<number | null> {
  * Errors: throws only when index.html can't be read (the site's name is needed).
  */
 export async function readLlmsInput(host: LlmsHost): Promise<LlmsInput> {
-  const [page, home, help, guides, questions, landing, count] = await Promise.all([
+  const [page, home, help, guides, questions, landing, count, languages] = await Promise.all([
     host.fetchIndexHtml().then((response) => response.text()),
     liveRows(host, 'home_page'),
     liveRows(host, 'help_page'),
@@ -353,6 +376,7 @@ export async function readLlmsInput(host: LlmsHost): Promise<LlmsInput> {
     liveRows(host, 'question'),
     landingLinks(host),
     classicsCount(host),
+    openLanguages(host),
   ]);
   const homeRow = home.find((row) => row.entry_key === 'home');
   const summary =
@@ -361,6 +385,7 @@ export async function readLlmsInput(host: LlmsHost): Promise<LlmsInput> {
     siteName: /<title>([^<]*)<\/title>/.exec(page)?.[1]?.trim() ?? '',
     summary,
     classicsCount: count,
+    openLanguages: languages,
     landingPages: landing,
     guides: guideLinksOf(guides),
     helpPages: helpLinksOf(help),

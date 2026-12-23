@@ -30,7 +30,7 @@ describe('the language kept in this browser', () => {
   });
 
   it('falls back to Romanian when the stored value is not an interface language', () => {
-    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, 'fr');
+    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, 'nl');
 
     expect(readDeviceLanguage()).toBe('ro');
   });

@@ -2,7 +2,7 @@
  * useOpenInterfaceLanguages: the interface languages a person may pick right now (bundle
  * MARKETS-2, part a; story S1-E11-31).
  *
- * The app knows five interface languages (src/schemas/interfaceLanguages.ts), but staff open each
+ * The app knows ten interface languages (src/schemas/interfaceLanguages.ts), but staff open each
  * one from Staff › Settings, and only with a moderator who reads it (S1-E11-05). A closed language
  * shows in no menu (the brief: "Given the language menu, when a language is closed, then it does
  * not show"). Romanian and English are always open (admin_set_language_status() refuses to close

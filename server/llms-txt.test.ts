@@ -19,6 +19,7 @@ const input: LlmsInput = {
   siteName: 'SiteName',
   summary: 'Read and write stories, poems and free classics.',
   classicsCount: 4475,
+  openLanguages: ['en', 'ro'],
   landingPages: [{ title: 'Write', path: '/c/write', line: 'Post one chapter at a time.' }],
   guides: [{ title: 'Point of view', path: '/guides/craft/point-of-view', line: 'Whose eyes?' }],
   helpPages: [{ title: 'Your account', path: '/help/account', line: '' }],
@@ -32,6 +33,15 @@ describe('buildLlmsTxt', () => {
     expect(
       text.startsWith('# SiteName\n\n> Read and write stories, poems and free classics.\n'),
     ).toBe(true);
+  });
+
+  it('names the open languages (S1-E18-01)', () => {
+    expect(text).toContain('The interface is in English and Romanian.');
+    const withSwedish = buildLlmsTxt(
+      { ...input, openLanguages: ['en', 'ro', 'sv'] },
+      'https://a.test',
+    );
+    expect(withSwedish).toContain('The interface is in English, Romanian and Swedish.');
   });
 
   it('states the facts, with the classics’ number in English format', () => {

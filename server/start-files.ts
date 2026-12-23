@@ -5,7 +5,7 @@
  * What it does, at the end of `vite build`:
  * 1. For every page in startPages, finds the built files its code ended up in, and everything those
  *    files import, leaving out what index.html already asks for.
- * 2. Finds the Romanian and the English texts every page needs (src/lib/i18n-loading.ts loads the
+ * 2. Finds the text of each language that every page needs (src/lib/i18n-loading.ts loads the
  *    visitor's own before the first screen).
  * 3. Writes that list into server/start-files.browser.js and publishes it as /start-files.js, which
  *    index.html loads with "async", so it never holds up the first paint. That script picks this
@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 import { minifySync, type Plugin } from 'vite';
 
-import { interfaceLanguages } from '../src/schemas/interfaceLanguages.ts';
+import { interfaceLanguages, type InterfaceLanguage } from '../src/schemas/interfaceLanguages.ts';
 
 /** Who needs a file: everyone, only visitors, only members, or only touch-only devices. */
 export type StartFileReader = 'always' | 'visitor' | 'member' | 'touch';
@@ -59,7 +59,7 @@ export interface StartFilesList {
   sets: string[];
   languages: readonly string[];
   /** The text of each language that has files. */
-  texts: { ro: number[]; en: number[] };
+  texts: Record<string, number[]>;
   everyPage: StartGroup[];
   pages: { address: string; groups: StartGroup[] }[];
 }
@@ -186,9 +186,17 @@ export const startPages: StartPage[] = [
 ];
 
 /** The text src/lib/i18n-loading.ts loads before the first screen, one source file a language. */
-export const firstTextSources = {
-  ro: 'src/lib/first-text/romanianFirstText.ts',
+export const firstTextSources: Record<InterfaceLanguage, string> = {
   en: 'src/lib/first-text/englishFirstText.ts',
+  ro: 'src/lib/first-text/romanianFirstText.ts',
+  sv: 'src/lib/other-languages/swedishText.ts',
+  nb: 'src/lib/other-languages/norwegianText.ts',
+  da: 'src/lib/other-languages/danishText.ts',
+  de: 'src/lib/other-languages/germanText.ts',
+  fr: 'src/lib/other-languages/frenchText.ts',
+  es: 'src/lib/other-languages/spanishText.ts',
+  it: 'src/lib/other-languages/italianText.ts',
+  pt: 'src/lib/other-languages/portugueseText.ts',
 };
 
 /**
@@ -279,7 +287,9 @@ export function startFilesListOf(bundle: BuiltFile[], indexHtml: string): StartF
   return {
     everyPage: everyPageModules.map(groupFor),
     pages: startPages.map(({ address, modules }) => ({ address, groups: modules.map(groupFor) })),
-    texts: { ro: setsOf(firstTextSources.ro), en: setsOf(firstTextSources.en) },
+    texts: Object.fromEntries(
+      interfaceLanguages.map((language) => [language, setsOf(firstTextSources[language])]),
+    ),
     languages: interfaceLanguages,
     sets,
   };

@@ -20,6 +20,8 @@
  */
 import { useEffect, useRef } from 'react';
 
+import { dateLocaleFor } from '@/lib/romania-time';
+
 import type { Conversation } from '../api/messages';
 import { useConversation } from '../hooks/useMessages';
 import { useSharedLink } from '../hooks/useSharedLink';
@@ -67,7 +69,7 @@ function NoThanksNote({ chat }: { chat: Conversation }) {
   const date =
     askAgain === null
       ? ''
-      : new Intl.DateTimeFormat(i18n.language === 'en' ? 'en-GB' : 'ro', {
+      : new Intl.DateTimeFormat(dateLocaleFor(i18n.language), {
           day: 'numeric',
           month: 'long',
         }).format(askAgain);

@@ -1,6 +1,6 @@
 /**
- * Sets up translations: Romanian and English, Romanian first for everyone (story S1-E1-01), plus
- * Swedish, Danish and Norwegian Bokmål once their files land (bundle MARKETS-2, part a).
+ * Sets up translations: Romanian and English (story S1-E1-01), plus eight more languages once their
+ * files land (S1-E18-01; the first three came with bundle MARKETS-2, part a).
  *
  * Rule: a first visit opens in the browser's own language when the site offers it, else English
  * (LANG-3; Robert, 17 Dec 2026, replacing "Romanian whatever the device language" of 17 Oct 2026).
@@ -8,9 +8,8 @@
  * starts this instance in it. The language drop-downs and saving the choice to the account live in
  * src/features/language/ (S1-E1-04).
  *
- * Neither language is bundled: only the one someone reads in downloads, before the first screen
- * (src/lib/i18n-loading.ts; the reader speed fix, 21 Nov 2026, and SPEED-3, 23 Dec 2026). A Nordic
- * language needs English, because its missing keys fall back to it.
+ * No language is bundled: only the one someone reads in downloads, before the first screen
+ * (src/lib/i18n-loading.ts; the reader speed fix, 21 Nov 2026, and SPEED-3, 23 Dec 2026).
  * Where things come in from: src/locales/<language>/common.json, legal.json (the Legal centre,
  * S1-E14-01), account.json (setup and Settings, S1-E2-04), writing.json (the writer screens, S1-E3-01), reading.json (the story page and reader, S1-E3-05); editor.json (the chapter editor, S1-E3-02a) loads with the editor instead (src/features/writing/registerEditorTranslations.ts), and auth.json (sign-up and sign-in, S1-E2-01) with the auth screens (src/features/auth/registerAuthTranslations.ts, NEWLOOK-5b); email.json is for the emails only (Auth, S1-E11-19, and notifications, S1-E7-02)
  * (scripts/build-auth-email-templates.ts) (the /design page adds its own
@@ -20,11 +19,10 @@
  * `useTranslation()` from react-i18next and then `t('home.welcome')`.
  * The check `npm run i18n:check` (scripts/check-i18n-keys.ts) fails when a key exists in one
  * language and not the other.
- * The Nordic languages (MARKETS-2a): any JSON file in src/locales/sv/, da/ or nb/ is picked up on
- * its own (import.meta.glob), so a translation lands by adding the file. A key that isn't
- * translated yet falls back to English, never to Romanian (the brief: "missing keys fall back to
- * English"). Which languages a person can pick is the languages table's status
- * (useOpenInterfaceLanguages()); a closed language shows in no menu.
+ * The other languages (S1-E18-01): any JSON file in src/locales/<code>/ is picked up on its own
+ * (src/lib/other-languages/), so a translation lands by adding the file. A key that isn't translated
+ * yet falls back to English, never to Romanian. Which languages a person can pick is the languages
+ * table's status (useOpenInterfaceLanguages()); a closed language shows in no menu.
  * The long-word pseudo-locale (NEWLOOK-QA): in a development or end-to-end build, a browser that
  * asks for it gets every text about 40% longer through an i18next post-processor
  * (src/lib/pseudo-locale.ts), so e2e/size-and-fit.spec.ts can see what cuts or overflows.
@@ -65,36 +63,27 @@ export const defaultLanguage: SupportedLanguage = 'ro';
  * Says whether a value is one of the interface languages.
  *
  * @param value - anything: a stored value, a database column, a drop-down value
- * @returns true for en, ro, sv, da or nb
+ * @returns true for a code in interfaceLanguages
  */
 export function isSupportedLanguage(value: unknown): value is SupportedLanguage {
   return isInterfaceLanguage(value);
 }
 
-/** The Nordic translation files, found at build time; none until the MARKETS thread sends them. */
-const nordicFiles = import.meta.glob<{ default: Record<string, unknown> }>(
-  '../locales/{sv,da,nb}/*.json',
-  { eager: true },
-);
+/** The languages with every text in the files (npm run i18n:check keeps both complete). */
+const completeLanguages: readonly SupportedLanguage[] = ['en', 'ro'];
 
 /**
- * Groups the Nordic translation files by language and namespace, the shape i18next wants.
- *
- * @returns for example { sv: { common: {...} } }; an empty object while no file exists
+ * Where a missing key reads. English falls back to Romanian when Romanian is here, which it never
+ * has to; any other language reads in English, never in Romanian (S1-E18-01).
  */
-function nordicTranslations(): Record<string, Record<string, Record<string, unknown>>> {
-  const grouped: Record<string, Record<string, Record<string, unknown>>> = {};
-  for (const [path, file] of Object.entries(nordicFiles)) {
-    // Step 1: "../locales/sv/common.json" gives the language "sv" and the namespace "common".
-    const match = /\/locales\/([a-z]+)\/([a-z-]+)\.json$/.exec(path);
-    const language = match?.[1];
-    const namespace = match?.[2];
-    if (language === undefined || namespace === undefined) continue;
-    // Step 2: add it under its language.
-    grouped[language] = { ...grouped[language], [namespace]: file.default };
-  }
-  return grouped;
-}
+const fallbackLanguages: Record<string, string[]> = {
+  ...Object.fromEntries(
+    interfaceLanguages
+      .filter((language) => !completeLanguages.includes(language))
+      .map((language) => [language, ['en']]),
+  ),
+  default: [defaultLanguage],
+};
 
 /**
  * Creates and starts a translation instance.
@@ -118,21 +107,14 @@ export function createI18n(language: SupportedLanguage = defaultLanguage): I18nI
   const usePseudoLocale = isPseudoLocaleBuild && isPseudoLocaleOn();
   if (usePseudoLocale) instance.use(pseudoLocalePostProcessor);
 
-  // Connect it to React and start it with what is here already: the Nordic files and every
-  // language loaded before.
+  // Connect it to React and start it with what is here already: every language loaded before.
   void instance.use(initReactI18next).init({
     postProcess: usePseudoLocale ? [PSEUDO_LOCALE_PROCESSOR_NAME] : false,
     // Each language gets a fresh top level per instance, so a feature's text added to one instance
     // (namespace-translations adds ro and en together) never makes another skip it.
-    resources: {
-      ...nordicTranslations(),
-      ...preloadedResources(),
-    },
+    resources: preloadedResources(),
     lng: language,
-    // English falls back to Romanian when Romanian is here (npm run i18n:check keeps both complete,
-    // so it never has to); a Nordic key not translated yet reads
-    // in English (MARKETS-2a), then Romanian as the last resort.
-    fallbackLng: { sv: ['en'], da: ['en'], nb: ['en'], default: [defaultLanguage] },
+    fallbackLng: fallbackLanguages,
     supportedLngs: [...supportedLanguages],
     defaultNS: 'common',
     ns: ['common', 'legal', 'account'],

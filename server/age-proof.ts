@@ -28,6 +28,7 @@ import {
   type GuardianLinkFailure,
 } from '../src/schemas/ageProof';
 
+import { writtenLanguageFor, type WrittenLanguage } from '../src/schemas/interfaceLanguages';
 import type { EmailSender, OutgoingEmail, SendEmail } from './contact';
 import { letterBrand, letterEmail } from './letter-email';
 import { consentDate } from './parent-consent/emails';
@@ -53,7 +54,7 @@ export interface AgeProofOptions {
 type EmailTexts = Record<string, string | Record<string, string>>;
 
 /** The bundled default texts. */
-const defaultTexts: Record<AgeProofLanguage, EmailTexts> = {
+const defaultTexts: Record<WrittenLanguage, EmailTexts> = {
   ro: romanianEmail,
   en: englishEmail,
 };
@@ -157,10 +158,12 @@ async function storeLink(
 async function linkEmail(
   options: AgeProofOptions,
   to: string,
-  language: AgeProofLanguage,
+  pickedLanguage: AgeProofLanguage,
   values: { link: string; name: string; deadline: string },
 ): Promise<OutgoingEmail> {
-  // Step 1: the wording, with the admins' overrides and the values filled in.
+  // Step 1: the wording, with the admins' overrides and the values filled in. A language whose
+  // emails aren't translated yet gets them in English (S1-E18-01; S1-E18-03).
+  const language = writtenLanguageFor(pickedLanguage);
   const overrides = await options.readOverrides(language).catch(() => new Map<string, string>());
   const names = { productName: options.productName, companyName: options.companyName };
   const read = (path: string) =>

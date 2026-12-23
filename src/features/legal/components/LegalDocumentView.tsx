@@ -31,6 +31,8 @@ import { LegalSectionCard } from './LegalSectionCard';
 import { CountryLegalSections } from './CountryLegalSections';
 import { LegalQuestions } from './LegalQuestions';
 import { languageAttributes } from '@/lib/text-direction';
+import { useOpenInterfaceLanguages } from '@/features/language/hooks/useOpenInterfaceLanguages';
+import { languageNamesIn } from '@/lib/language-names';
 
 /** What the view needs. */
 interface LegalDocumentViewProps {
@@ -48,9 +50,10 @@ interface LegalDocumentViewProps {
 function LegalStatusPills({ chosen }: Pick<LegalDocumentViewProps, 'chosen'>) {
   const { t, i18n } = useTranslation('legal');
   const { current, history } = chosen;
-  const hasBothLanguages = ['ro', 'en'].every((language) =>
-    history[0]?.languages.includes(language),
-  );
+  // Only the languages that are open: a text that waits for its language to open isn't named
+  // (S1-E18-01). One language alone says nothing worth a line.
+  const openLanguages = useOpenInterfaceLanguages();
+  const languages = openLanguages.filter((code) => history[0]?.languages.includes(code));
   // CALM-9d: one meta line of facts, the version first.
   return (
     <MetaLine
@@ -60,7 +63,12 @@ function LegalStatusPills({ chosen }: Pick<LegalDocumentViewProps, 'chosen'>) {
         {
           text: t('status.updated', { date: formatLegalDate(current.published_at, i18n.language) }),
         },
-        { text: hasBothLanguages ? t('status.bothLanguages') : '' },
+        {
+          text:
+            languages.length > 1
+              ? t('status.inLanguages', { languages: languageNamesIn(languages, i18n.language) })
+              : '',
+        },
       ]}
     />
   );

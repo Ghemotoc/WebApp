@@ -13,12 +13,18 @@
  *     download the file first and finish once it is in, so no screen shows half one language.
  * A missing key no longer has the other language to fall back on, so `npm run i18n:check` (every
  * key in both languages, checked on every pull request) is what keeps keys off the screen.
+ * The other languages (Swedish, German and so on; S1-E18-01) are one file each, with every text
+ * they have (src/lib/other-languages/). English arrives beside them, because a text that isn't
+ * translated yet reads in English.
  * Tests register both languages up front (src/test/setup.ts calls registerPreloadedLanguage()), so
  * a test can still make an instance in either at once.
  * Who uses it: src/lib/i18n.ts (createI18n reads the registry and wraps changeLanguage) and
- * src/main.tsx. What it calls: the two files in src/lib/first-text/, each a built file of its own.
+ * src/main.tsx. What it calls: the files in src/lib/first-text/ and src/lib/other-languages/, each a
+ * built file of its own.
  */
 import type { i18n as I18nInstance, ResourceLanguage } from 'i18next';
+
+import { isInterfaceLanguage, type InterfaceLanguage } from '@/schemas/interfaceLanguages';
 
 /**
  * The namespaces every page needs, and the ad slot's, because the chapter reader shows one. The
@@ -35,16 +41,21 @@ export const firstTextNamespaces = [
   'ads',
 ] as const;
 
-/** The two languages with files here. Swedish, Danish and Norwegian read English (MARKETS-2a). */
-type LanguageWithFiles = 'ro' | 'en';
+/** A language's text by namespace. */
+type LanguageText = Record<string, Record<string, unknown>>;
 
-/** A language's first text: one tree of texts per namespace, none left out. */
-type FirstText = Record<(typeof firstTextNamespaces)[number], Record<string, unknown>>;
-
-/** Downloads a language's text file; each is a built file of its own (src/lib/first-text/). */
-const firstTextOf: Record<LanguageWithFiles, () => Promise<{ firstText: FirstText }>> = {
-  ro: () => import('@/lib/first-text/romanianFirstText'),
-  en: () => import('@/lib/first-text/englishFirstText'),
+/** Downloads a language's text; each import() is a built file of its own. */
+const downloadTextOf: Record<InterfaceLanguage, () => Promise<LanguageText>> = {
+  en: async () => (await import('@/lib/first-text/englishFirstText')).firstText,
+  ro: async () => (await import('@/lib/first-text/romanianFirstText')).firstText,
+  sv: async () => (await import('@/lib/other-languages/swedishText')).text,
+  nb: async () => (await import('@/lib/other-languages/norwegianText')).text,
+  da: async () => (await import('@/lib/other-languages/danishText')).text,
+  de: async () => (await import('@/lib/other-languages/germanText')).text,
+  fr: async () => (await import('@/lib/other-languages/frenchText')).text,
+  es: async () => (await import('@/lib/other-languages/spanishText')).text,
+  it: async () => (await import('@/lib/other-languages/italianText')).text,
+  pt: async () => (await import('@/lib/other-languages/portugueseText')).text,
 };
 
 /** Languages whose files are already here, by language code (filled by tests and by loading). */
@@ -75,14 +86,28 @@ export function preloadedResources(): Record<string, ResourceLanguage> {
 }
 
 /**
- * Which language's files an interface language reads.
+ * Which languages' text a reader needs.
  *
  * @param language - the interface language
- * @returns "ro" for Romanian; "en" for English and for Swedish, Danish and Norwegian, whose missing
- *   keys fall back to it (MARKETS-2a)
+ * @returns Romanian and English alone, because both are complete; any other language with English,
+ *   which its missing texts read in (S1-E18-01); English for a code that isn't ours
  */
-function languageWithFilesFor(language: string): LanguageWithFiles {
-  return language === 'ro' ? 'ro' : 'en';
+function languagesNeededFor(language: string): InterfaceLanguage[] {
+  if (language === 'ro' || language === 'en' || !isInterfaceLanguage(language)) {
+    return [language === 'ro' ? 'ro' : 'en'];
+  }
+  return [language, 'en'];
+}
+
+/**
+ * Downloads one language's text, unless it is here already, and keeps it for every instance.
+ *
+ * @param language - the language to download
+ * Errors: a failed download rejects.
+ */
+async function downloadOnce(language: InterfaceLanguage): Promise<void> {
+  if (preloadedLanguages[language] !== undefined) return;
+  registerPreloadedLanguage(language, await downloadTextOf[language]());
 }
 
 /**
@@ -93,12 +118,7 @@ function languageWithFilesFor(language: string): LanguageWithFiles {
  * Errors: a failed download rejects; main.tsx then tries the other language.
  */
 export async function loadInterfaceLanguage(language: string): Promise<void> {
-  // Step 1: files loaded before need nothing more.
-  const wanted = languageWithFilesFor(language);
-  if (preloadedLanguages[wanted] !== undefined) return;
-  // Step 2: download the file, then keep its text for every instance.
-  const { firstText } = await firstTextOf[wanted]();
-  registerPreloadedLanguage(wanted, firstText);
+  await Promise.all(languagesNeededFor(language).map(downloadOnce));
 }
 
 /**
@@ -114,10 +134,10 @@ async function addTextTo(instance: I18nInstance, language: string): Promise<void
   await loadInterfaceLanguage(language);
   // Step 2: add each namespace this instance doesn't have yet. Deep, without overwriting, so a
   // feature's own text and the admins' overrides stay as they are.
-  const wanted = languageWithFilesFor(language);
-  for (const [namespace, text] of Object.entries(preloadedLanguages[wanted] ?? {})) {
-    if (!instance.hasResourceBundle(wanted, namespace)) {
-      instance.addResourceBundle(wanted, namespace, text, true, false);
+  for (const needed of languagesNeededFor(language)) {
+    for (const [namespace, text] of Object.entries(preloadedLanguages[needed] ?? {})) {
+      if (instance.hasResourceBundle(needed, namespace)) continue;
+      instance.addResourceBundle(needed, namespace, text, true, false);
     }
   }
 }

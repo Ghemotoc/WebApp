@@ -20,6 +20,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { isStaffPath, staffFiles } from './staff-texts';
+
 /** Where the website's locale files live. */
 export const localesFolder = 'src/locales';
 
@@ -28,18 +30,6 @@ export const composeResourcesFolder = 'apps/kotlin/shared/ui/src/commonMain/comp
 
 /** The language whose texts are the app default (`values/`). */
 export const defaultLanguage = 'ro';
-
-/** Staff-only locale files: never in an app (Robert, 1 Dec 2026). */
-export const staffFiles: readonly string[] = [
-  'forumsAdmin',
-  'guidesAdmin',
-  'moderation',
-  'settings',
-  'sponsors',
-  'staff',
-  'tagsAdmin',
-  'websiteAdmin',
-];
 
 /**
  * Website-only locale files: emails, search-engine text, the website's design-system page,
@@ -164,43 +154,6 @@ export type AppText =
 
 /** The plural endings i18next uses, which become Compose plural quantities. */
 const pluralEndings = ['zero', 'one', 'two', 'few', 'many', 'other'] as const;
-
-/**
- * Staff parts of member locale files that a staff key alone doesn't catch (APPS-2e): the staff
- * data request pages, the staff side of the Writers' hub, and the maintenance page's staff
- * sign-in, which no app offers because staff can't sign in to an app (Robert, 1 Dec 2026).
- * Each is a file name and key path.
- */
-export const staffKeyPaths: readonly string[] = [
-  'common.maintenance.staffLine',
-  'common.maintenance.staffSignIn',
-  'dataRequests.new',
-  'dataRequests.page',
-  'hub.hubStaff',
-];
-
-/**
- * Says whether a key belongs to staff and must be dropped from the apps.
- *
- * @param key one key from a locale file.
- * @returns true for `staff` and for keys starting with `admin`.
- */
-export function isStaffKey(key: string): boolean {
-  return key === 'staff' || key.startsWith('admin');
-}
-
-/**
- * Says whether a text belongs to staff: one of its keys is a staff key, or it sits under one
- * of the staff parts listed in `staffKeyPaths`.
- *
- * @param path the file name and the keys leading to the text.
- * @returns true when the text must stay out of the apps.
- */
-export function isStaffPath(path: readonly string[]): boolean {
-  if (path.slice(1).some(isStaffKey)) return true;
-  const dotted = path.join('.');
-  return staffKeyPaths.some((part) => dotted === part || dotted.startsWith(`${part}.`));
-}
 
 /**
  * Makes a resource name from a file name and a key path, such as common__home__welcome.

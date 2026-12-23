@@ -233,7 +233,7 @@ function whereOf(item: EmailNotificationItem, read: ReadText): string {
 function dateInWords(calendarDate: string | undefined, language: string): string {
   if (calendarDate === undefined) return '';
   // Noon UTC is the same calendar day in Bucharest in every season.
-  return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'ro', {
+  return new Intl.DateTimeFormat(language === 'ro' ? 'ro' : 'en-GB', {
     timeZone: 'Europe/Bucharest',
     day: 'numeric',
     month: 'long',

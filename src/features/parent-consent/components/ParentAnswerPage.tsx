@@ -29,7 +29,7 @@ import { ParentAnswerDetails } from './ParentAnswerDetails';
 import { ParentAnswerForm } from './ParentAnswerForm';
 import { ParentAnswerOutcome } from './ParentAnswerOutcome';
 import { errorShownByHook } from '@/lib/errorShownByHook';
-import { writtenLanguageFor } from '@/schemas/interfaceLanguages';
+import { interfaceLanguageOf } from '@/schemas/interfaceLanguages';
 import { useParentConsentTranslation } from '../registerParentConsentTranslations';
 
 /** useConsentRequest's result, passed down once. */
@@ -144,7 +144,7 @@ function AnsweredCard({ state, request }: { state: ConsentState; request: Consen
         isAnswering={state.isAnswering}
         failure={state.answerFailure}
         onWithdraw={() => {
-          const language = writtenLanguageFor(i18n.language);
+          const language = interfaceLanguageOf(i18n.language);
           void state
             .answer({
               token: state.token,

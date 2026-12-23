@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
 
 import { PageContainer } from '@/components/ui/PageContainer';
+import { dateLocaleFor } from '@/lib/romania-time';
 
 import type { MyParentConsent } from '../api/parentConsent';
 
@@ -44,7 +45,7 @@ const emptyConsent: MyParentConsent = {
  * @returns "20 November 2026" or "20 noiembrie 2026"
  */
 function dateInWords(value: string, language: string): string {
-  return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'ro', {
+  return new Intl.DateTimeFormat(dateLocaleFor(language), {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

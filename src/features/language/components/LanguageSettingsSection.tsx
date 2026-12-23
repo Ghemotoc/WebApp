@@ -38,7 +38,7 @@ export function LanguageSettingsSection() {
   const { language, changeLanguage, saveStatus } = useInterfaceLanguage();
 
   // Step 1: one radio button per open language, labelled in that language ("English", "Română";
-  // a Nordic language only once staff open it, MARKETS-2a).
+  // the others only once staff open them, MARKETS-2a).
   const options = useLanguageOptions();
   const messageKey = saveMessageKeys[saveStatus];
 

@@ -9,6 +9,7 @@ import type { ConsentFailure, ConsentLanguage } from '../../src/schemas/parentCo
 import type { EmailSender, SendEmail } from '../contact';
 
 import { consentEmail, type ConsentEmailKind } from './emails';
+import { writtenLanguageFor } from '../../src/schemas/interfaceLanguages';
 
 /** What the handler needs from its surroundings. */
 export interface ParentConsentOptions {
@@ -146,11 +147,11 @@ export async function sendConsentEmail(
   to: string,
   details: { language: ConsentLanguage; values: Record<string, string>; siteUrl: string },
 ): Promise<boolean> {
-  const overrides = await options
-    .readOverrides(details.language)
-    .catch(() => new Map<string, string>());
+  // A language whose emails aren't translated yet gets them in English (S1-E18-01; S1-E18-03).
+  const language = writtenLanguageFor(details.language);
+  const overrides = await options.readOverrides(language).catch(() => new Map<string, string>());
   const email = consentEmail(kind, to, details.values, {
-    language: details.language,
+    language,
     overrides,
     productName: options.productName,
     companyName: options.companyName,

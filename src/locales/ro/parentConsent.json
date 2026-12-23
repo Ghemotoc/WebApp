@@ -9,10 +9,6 @@
   "intro": "Sub 16 ani: un părinte sau tutore trebuie să fie de acord. Îi trimitem un link pe email.",
   "emailLabel": "Email",
   "languageLabel": "Limba emailului",
-  "languages": {
-    "ro": "Română",
-    "en": "English"
-  },
   "send": "Trimite emailul",
   "sending": "Se trimite…",
   "sentHeading": "I-am scris părintelui sau tutorelui tău",
@@ -60,7 +56,7 @@
     "protectReports": "Pot bloca și raporta pe oricine. Un om citește fiecare raport.",
     "protectRatings": "Poveștile au clasificări: Toate vârstele, 13+, 16+ sau 18+. Copilul vede doar ce e potrivit vârstei.",
     "protectAds": "Eventualele reclame țin de pagină, aceleași pentru toți, fără profilul copilului.",
-    "legalIntro": "Citește-le înainte să răspunzi. Ambele în română și engleză.",
+    "legalIntro": "Citește-le înainte să răspunzi.",
     "privacyLink": "Nota de confidențialitate (versiunea {{version}})",
     "termsLink": "Termenii (versiunea {{version}})",
     "guardian": "Sunt părintele sau tutorele legal al acestui copil.",

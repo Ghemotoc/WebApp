@@ -16,17 +16,17 @@ import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { JoinState } from '@/components/ui/JoinState';
 import { Notice } from '@/components/ui/Notice';
-import { SegmentedControl } from '@/components/ui/SegmentedControl';
+import { Select } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
+import { useEmailLanguage } from '@/features/language/hooks/useEmailLanguage';
 import { requireClient } from '@/features/account/hooks/useMyNames';
 
 import {
-  ageProofLanguages,
   guardianLinkRequestSchema,
-  type AgeProofLanguage,
   type GuardianLinkFailure,
   type GuardianLinkRequest,
 } from '../../../schemas/ageProof';
+import { interfaceLanguageOf } from '../../../schemas/interfaceLanguages';
 import type { AgeProofState } from '../api/ageCheck';
 import { GuardianLinkError, sendGuardianLink } from '../api/ageProof';
 import { useAgeProofTranslation } from '../registerAgeProofTranslations';
@@ -35,15 +35,6 @@ import { useAgeProofTranslation } from '../registerAgeProofTranslations';
 export interface GuardianLinkFormProps {
   guardian: AgeProofState['guardian'];
   onSent: () => Promise<unknown>;
-}
-
-/**
- * The language the email starts in: the interface's, when it is one the email is written in.
- *
- * @returns en or ro
- */
-function startLanguage(interfaceLanguage: string): AgeProofLanguage {
-  return ageProofLanguages.find((code) => interfaceLanguage.startsWith(code)) ?? 'ro';
 }
 
 /**
@@ -58,7 +49,7 @@ function LinkForm(props: {
 }) {
   const { t, i18n } = useAgeProofTranslation();
   const [email, setEmail] = useState('');
-  const [language, setLanguage] = useState<AgeProofLanguage>(startLanguage(i18n.language));
+  const { language, pickLanguage, options } = useEmailLanguage(i18n.language);
   const [isEmailWrong, setIsEmailWrong] = useState(false);
   const shownFailure = isEmailWrong ? 'invalid' : props.failure;
 
@@ -84,17 +75,15 @@ function LinkForm(props: {
         }
         onChange={(event) => setEmail(event.target.value)}
       />
-      <SegmentedControl
-        legend={t('guardianLink.languageLegend')}
-        isLegendVisible
-        name="age-proof-guardian-language"
-        options={ageProofLanguages.map((code) => ({
-          value: code,
-          label: t(`languages.${code}`),
-          lang: code,
-        }))}
+      {/* A drop-down where board H20b draws two buttons side by side: ten languages don't fit. */}
+      <Select
+        id="age-proof-guardian-language"
+        label={t('guardianLink.languageLegend')}
+        isLabelVisible
+        placement="form"
+        options={options}
         value={language}
-        onChange={setLanguage}
+        onChange={pickLanguage}
       />
       <Button type="submit" size="hero" className="w-full" disabled={props.isSending}>
         {props.isSending ? t('guardianLink.sending') : t('guardianLink.send')}
@@ -186,7 +175,7 @@ export function GuardianLinkForm({ guardian, onSent }: GuardianLinkFormProps) {
   // Send again goes to the same address, in the language last picked (or the interface's).
   const again = lastRequest ?? {
     guardianEmail: waitingEmail,
-    language: startLanguage(i18n.language),
+    language: interfaceLanguageOf(i18n.language),
   };
   return (
     <LinkSent

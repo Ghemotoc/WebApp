@@ -9,8 +9,6 @@
     <string name="parentConsent__intro">Sub 16 ani: un părinte sau tutore trebuie să fie de acord. Îi trimitem un link pe email.</string>
     <string name="parentConsent__emailLabel">Email</string>
     <string name="parentConsent__languageLabel">Limba emailului</string>
-    <string name="parentConsent__languages__ro">Română</string>
-    <string name="parentConsent__languages__en">English</string>
     <string name="parentConsent__send">Trimite emailul</string>
     <string name="parentConsent__sending">Se trimite…</string>
     <string name="parentConsent__sentHeading">I-am scris părintelui sau tutorelui tău</string>
@@ -59,7 +57,7 @@
     <string name="parentConsent__parent__protectReports">Pot bloca și raporta pe oricine. Un om citește fiecare raport.</string>
     <string name="parentConsent__parent__protectRatings">Poveștile au clasificări: Toate vârstele, 13+, 16+ sau 18+. Copilul vede doar ce e potrivit vârstei.</string>
     <string name="parentConsent__parent__protectAds">Eventualele reclame țin de pagină, aceleași pentru toți, fără profilul copilului.</string>
-    <string name="parentConsent__parent__legalIntro">Citește-le înainte să răspunzi. Ambele în română și engleză.</string>
+    <string name="parentConsent__parent__legalIntro">Citește-le înainte să răspunzi.</string>
     <!-- %1 = version -->
     <string name="parentConsent__parent__privacyLink">Nota de confidențialitate (versiunea %1$s)</string>
     <!-- %1 = version -->

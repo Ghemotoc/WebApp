@@ -140,11 +140,16 @@
     "plays": "Plays"
   },
   "languages": {
-    "ro": "Română",
     "en": "English",
+    "ro": "Română",
     "sv": "Svenska",
+    "nb": "Norsk bokmål",
     "da": "Dansk",
-    "nb": "Norsk bokmål"
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "pt": "Português"
   },
   "cover": {
     "heading": "Cover",

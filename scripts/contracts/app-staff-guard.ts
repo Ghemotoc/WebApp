@@ -23,7 +23,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { isStaffPath, staffFiles } from './app-texts';
+import { isStaffPath, staffFiles } from './staff-texts';
 
 /** The folder the guard checks. */
 export const appsFolder = 'apps';

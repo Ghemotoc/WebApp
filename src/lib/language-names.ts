@@ -13,7 +13,11 @@
  * "Japoneză", with languageChoices() and languageMatchesSearch() for the writer's searchable
  * picker of every language and the readers' language filters (src/features/writing/,
  * src/features/discovery/, src/features/search/, src/features/language/).
+ * Story S1-E18-01 adds the row, languageNamesIn(['en', 'ro'], 'en') = "English and Romanian", for the
+ * legal pages' line under the title and /llms.txt (server/llms-txt.ts), so opening a language changes
+ * those lines and no locale file.
  */
+import { dateLocaleFor } from './romania-time';
 
 /**
  * The name of a language inside a sentence written in another (or the same) language.
@@ -30,6 +34,21 @@ export function languageNameIn(languageCode: string, sentenceLanguage: string): 
     // An odd code (or a very old browser): the code is still better than nothing.
     return languageCode;
   }
+}
+
+/**
+ * Several languages in a row inside a sentence.
+ *
+ * @param languageCodes - the languages in the order to name them, such as ['en', 'ro', 'sv']
+ * @param sentenceLanguage - the language of the sentence
+ * @returns for example "English, Romanian and Swedish"
+ */
+export function languageNamesIn(
+  languageCodes: readonly string[],
+  sentenceLanguage: string,
+): string {
+  const row = new Intl.ListFormat(dateLocaleFor(sentenceLanguage), { type: 'conjunction' });
+  return row.format(languageCodes.map((code) => languageNameIn(code, sentenceLanguage)));
 }
 
 /**

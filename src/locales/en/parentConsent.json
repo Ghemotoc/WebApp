@@ -9,10 +9,6 @@
   "intro": "Under 16: a parent or guardian must agree. We’ll email them a link.",
   "emailLabel": "Email",
   "languageLabel": "Language of the email",
-  "languages": {
-    "ro": "Română",
-    "en": "English"
-  },
   "send": "Send the email",
   "sending": "Sending…",
   "sentHeading": "We emailed your parent or guardian",
@@ -60,7 +56,7 @@
     "protectReports": "They can block and report anyone. A person reads every report.",
     "protectRatings": "Stories are rated All ages, 13+, 16+ or 18+. Your child sees only stories rated for their age.",
     "protectAds": "Any ads match the page, the same for everyone, never using your child’s profile.",
-    "legalIntro": "Read these before answering. Both in Romanian and English.",
+    "legalIntro": "Read these before answering.",
     "privacyLink": "Privacy notice (version {{version}})",
     "termsLink": "Terms (version {{version}})",
     "guardian": "I’m this child’s parent or legal guardian.",

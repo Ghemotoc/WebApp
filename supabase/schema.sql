@@ -18305,7 +18305,8 @@ begin
   if not public.age_proof_can_send(person) then
     raise exception 'Proof of age isn''t needed now.' using errcode = 'check_violation', hint = 'not_available';
   end if;
-  if begin_guardian_age_proof.language is null or begin_guardian_age_proof.language not in ('en', 'ro') then
+  -- S1-E18-01: any language that is open, where it was English or Romanian.
+  if not public.is_open_interface_language(begin_guardian_age_proof.language) then
     raise exception 'Unknown language.' using errcode = 'check_violation', hint = 'unknown_language';
   end if;
   if char_length(wanted_email) not between 6 and 254 or wanted_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then
@@ -18359,6 +18360,10 @@ begin
       'consent|' || me || '|' || wanted_email || '|' || begin_parental_consent.language || '|'
         || begin_parental_consent.token_hash, signature) then
     raise exception 'This request wasn''t signed by our server.' using errcode = 'insufficient_privilege';
+  end if;
+  -- S1-E18-01: the form offers only the languages that are open; a closed one is refused here too.
+  if not public.is_open_interface_language(begin_parental_consent.language) then
+    raise exception 'Unknown language.' using errcode = 'check_violation', hint = 'unknown_language';
   end if;
   -- Step 2: only while consent is needed and nobody withdrew it.
   if not coalesce((public.my_parental_consent() ->> 'can_send')::boolean, false) then
@@ -29056,7 +29061,7 @@ CREATE TABLE IF NOT EXISTS "public"."parental_consents" (
     "spotlight_token_hash" "text",
     "spotlight_requested_at" timestamp with time zone,
     CONSTRAINT "parental_consents_email_looks_right" CHECK (((("length"("parent_email") >= 6) AND ("length"("parent_email") <= 254)) AND ("parent_email" ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'::"text"))),
-    CONSTRAINT "parental_consents_language_is_known" CHECK (("language" = ANY (ARRAY['ro'::"text", 'en'::"text"]))),
+    CONSTRAINT "parental_consents_language_is_known" CHECK ("public"."is_interface_language"("language")),
     CONSTRAINT "parental_consents_status_is_known" CHECK (("status" = ANY (ARRAY['waiting'::"text", 'agreed'::"text", 'refused'::"text", 'withdrawn'::"text", 'replaced'::"text"]))),
     CONSTRAINT "parental_consents_withdrawn_by_is_known" CHECK ((("withdrawn_by" IS NULL) OR ("withdrawn_by" = ANY (ARRAY['parent'::"text", 'staff'::"text"]))))
 );
@@ -35059,7 +35064,7 @@ CREATE TABLE IF NOT EXISTS "public"."age_proof_guardian_links" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     CONSTRAINT "age_proof_guardian_links_email_shape" CHECK (((("char_length"("guardian_email") >= 6) AND ("char_length"("guardian_email") <= 254)) AND ("guardian_email" ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'::"text"))),
-    CONSTRAINT "age_proof_guardian_links_language_known" CHECK (("language" = ANY (ARRAY['en'::"text", 'ro'::"text"]))),
+    CONSTRAINT "age_proof_guardian_links_language_known" CHECK ("public"."is_interface_language"("language")),
     CONSTRAINT "age_proof_guardian_links_status_known" CHECK (("status" = ANY (ARRAY['sent'::"text", 'used'::"text", 'declined'::"text", 'replaced'::"text"]))),
     CONSTRAINT "age_proof_guardian_links_two_names" CHECK (("cardinality"("issued_names") = ANY (ARRAY[0, 2])))
 );
@@ -35833,14 +35838,14 @@ CREATE OR REPLACE FUNCTION "public"."interface_language_codes"() RETURNS "text"[
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
-  select array['en', 'ro', 'sv', 'da', 'nb']::text[];
+  select array['en', 'ro', 'sv', 'nb', 'da', 'de', 'fr', 'es', 'it', 'pt']::text[];
 $$;
 
 
 ALTER FUNCTION "public"."interface_language_codes"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."interface_language_codes"() IS 'Every interface language the app knows, open or not: en, ro, sv, da, nb (MARKETS-2a). The twin of src/schemas/interfaceLanguages.ts.';
+COMMENT ON FUNCTION "public"."interface_language_codes"() IS 'Every interface language the app knows, open or not: en, ro, sv, nb, da, de, fr, es, it, pt (S1-E18-01). The twin of src/schemas/interfaceLanguages.ts.';
 
 
 
@@ -38978,9 +38983,10 @@ CREATE OR REPLACE FUNCTION "public"."latest_legal_version"("document_slug" "text
     AS $$
   select versions.id from public.legal_document_versions as versions
   join public.legal_documents as documents on documents.id = versions.document_id
-  where documents.slug = document_slug and versions.language = wanted_language
-    and versions.published_at <= now()
-  order by versions.published_at desc limit 1;
+  where documents.slug = document_slug and versions.published_at <= now()
+    and versions.language in (wanted_language, 'en')
+  order by (versions.language = wanted_language) desc, versions.published_at desc
+  limit 1;
 $$;
 
 
@@ -76747,7 +76753,7 @@ $$;
 ALTER FUNCTION "public"."written_language_for"("code" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."written_language_for"("code" "text") IS 'ro or en: the language an email or statement is written in for a person''s language; sv, da and nb read in English (MARKETS-2a).';
+COMMENT ON FUNCTION "public"."written_language_for"("code" "text") IS 'ro or en: the language an email or statement is written in for a person''s language; every other interface language reads in English (MARKETS-2a, S1-E18-01).';
 
 
 
