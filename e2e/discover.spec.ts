@@ -78,6 +78,31 @@ test.describe('Discover and story lists (S1-E5-01, S1-E5-09)', () => {
   test.beforeAll(seedStories);
   test.afterAll(cleanUp);
 
+  test('the rows show without waiting for the list of every story, and no list is read twice (S1-E4-14)', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ locale: 'en-GB' });
+    const page = await context.newPage();
+    // Step 1: the list of every story never answers; every other list is counted and goes on.
+    const asked: string[] = [];
+    await page.route('**/rest/v1/rpc/browse_stories', async (route) => {
+      const list = route.request().postDataJSON() as { list_kind: string; language?: string };
+      if (list.list_kind === 'updated' && list.language === undefined) return;
+      asked.push(JSON.stringify(list));
+      await route.continue();
+    });
+    await page.goto('/discover');
+    // Step 2: the rows are there all the same.
+    await expect(
+      page.getByRole('region', { name: 'Popular' }).getByRole('listitem').first(),
+    ).toBeVisible();
+    await expect(page.getByText('That’s every shelf')).toBeVisible();
+    // Step 3: each list was asked for once at most, the ad slots' lists included.
+    expect(asked).toHaveLength(new Set(asked).size);
+    expect(asked.filter((list) => list.includes('"updated"'))).toEqual([]);
+    await context.close();
+  });
+
   test('a visitor finds the shelves from the top bar, without the 16+ story', async ({
     browser,
   }) => {
