@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import tech.ghemotoc.ui.home.HomeScreen
+import tech.ghemotoc.ui.profile.ProfileRoot
 
 /**
  * Draws the root screen of one tab.
@@ -28,7 +29,7 @@ fun TabRoot(destination: TopLevelDestination, modifier: Modifier = Modifier) {
         TopLevelDestination.Home -> HomeScreen(modifier)
         TopLevelDestination.Library -> EmptyRoot(modifier)
         TopLevelDestination.Write -> EmptyRoot(modifier)
-        TopLevelDestination.Profile -> EmptyRoot(modifier)
+        TopLevelDestination.Profile -> ProfileRoot(modifier)
     }
 }
 

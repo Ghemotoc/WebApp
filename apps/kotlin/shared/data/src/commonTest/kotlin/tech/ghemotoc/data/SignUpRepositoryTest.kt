@@ -2,6 +2,7 @@ package tech.ghemotoc.data
 
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonPrimitive
 import tech.ghemotoc.core.rules.CalendarDay
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -106,5 +107,16 @@ class SignUpRepositoryTest {
         val calls = DatabaseByName(mapOf("cancel_social_sign_up" to ""))
         assertEquals(DataResult.Success(Unit), SignUpRepository(auth, calls, fromRomania) { null }.cancelWithCompany())
         assertEquals(listOf("sign out"), auth.made)
+    }
+
+    @Test
+    fun aUsernameIsCheckedByTheDatabase() = runTest {
+        val calls = DatabaseByName(mapOf("check_handle" to "\"taken\""))
+        val repository = SignUpRepository(FakeAuthCalls(), calls, { SignUpConnection() }, { null })
+        assertEquals(DataResult.Success(UsernameAnswer.Taken), repository.checkUsername(" lia "))
+        assertEquals("lia", calls.sentArgs.getValue("check_handle")!!.getValue("candidate").jsonPrimitive.content)
+
+        val newer = SignUpRepository(FakeAuthCalls(), DatabaseByName(mapOf("check_handle" to "\"new_word\"")), { SignUpConnection() }, { null })
+        assertEquals(DataResult.Failure(DataProblem.Unknown), newer.checkUsername("lia"))
     }
 }

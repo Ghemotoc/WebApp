@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import tech.ghemotoc.ui.signin.SignInPage
+import tech.ghemotoc.ui.signin.SignInScreen
 
 /**
  * Draws one pushed screen.
@@ -26,6 +28,9 @@ fun RouteScreen(route: AppRoute, modifier: Modifier = Modifier) {
         is AppRoute.Chapter -> EmptyRouteScreen(modifier)
         is AppRoute.Writer -> EmptyRouteScreen(modifier)
         AppRoute.Settings -> EmptyRouteScreen(modifier)
+        AppRoute.LogIn -> SignInScreen(SignInPage.LogIn, modifier)
+        AppRoute.Join -> SignInScreen(SignInPage.Join, modifier)
+        AppRoute.FinishJoining -> SignInScreen(SignInPage.Finish, modifier)
     }
 }
 

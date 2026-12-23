@@ -40,11 +40,34 @@ sealed interface AppRoute {
         override val key: String get() = SETTINGS
     }
 
+    /** Log in. */
+    data object LogIn : AppRoute {
+        override val key: String get() = LOG_IN
+    }
+
+    /** Join free. */
+    data object Join : AppRoute {
+        override val key: String get() = JOIN
+    }
+
+    /** The username and date of birth a Google or Apple account still owes. */
+    data object FinishJoining : AppRoute {
+        override val key: String get() = FINISH_JOINING
+    }
+
     companion object {
         private const val STORY = "story"
         private const val CHAPTER = "chapter"
         private const val WRITER = "writer"
         private const val SETTINGS = "settings"
+        private const val LOG_IN = "log-in"
+        private const val JOIN = "join"
+        private const val FINISH_JOINING = "finish-joining"
+
+        /** The routes that are one word. */
+        private val plainRoutes: Map<String, AppRoute> by lazy {
+            listOf(Settings, LogIn, Join, FinishJoining).associateBy { it.key }
+        }
 
         /**
          * Rebuilds a route from its [AppRoute.key].
@@ -65,7 +88,7 @@ sealed interface AppRoute {
                 kind == STORY && values.size == 1 -> Story(storySlug = values[0])
                 kind == CHAPTER && values.size == 2 -> Chapter(storySlug = values[0], chapterCode = values[1])
                 kind == WRITER && values.size == 1 -> Writer(handle = values[0])
-                kind == SETTINGS && values.isEmpty() -> Settings
+                values.isEmpty() -> plainRoutes[kind]
                 else -> null
             }
         }

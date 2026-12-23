@@ -1,0 +1,81 @@
+/*
+ * The ways into Log in and Join free from other screens (APPS-3f).
+ * Who calls it: Home and the Profile tab for a visitor; Home for the check at start.
+ * What it calls next: the routes Join, LogIn and FinishJoining.
+ */
+package tech.ghemotoc.ui.signin
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.flow.first
+import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.data.AppAccess
+import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.data.GhemotocBackend
+import tech.ghemotoc.data.SignInState
+import tech.ghemotoc.ui.components.MainButton
+import tech.ghemotoc.ui.components.QuietButton
+import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.joinPrompt__dialog__join
+import tech.ghemotoc.ui.resources.joinPrompt__dialog__logIn
+
+/** Join free (main) and Log in (quiet). */
+@Composable
+fun JoinOrLogIn(modifier: Modifier = Modifier) {
+    val navigator = LocalAppNavigator.current
+    Column(modifier.widthIn(max = 480.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        MainButton(
+            stringResource(Res.string.joinPrompt__dialog__join),
+            onClick = { navigator.open(AppRoute.Join) },
+            Modifier.fillMaxWidth(),
+        )
+        QuietButton(
+            stringResource(Res.string.joinPrompt__dialog__logIn),
+            onClick = { navigator.open(AppRoute.LogIn) },
+            Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+/** The session saved from last time, checked once while the app is open. */
+internal class SavedSessionCheck {
+    private var isDone = false
+
+    /**
+     * Asks what the saved account may do in the app; a website-only one is signed out on the way.
+     *
+     * @return true when the account never finished joining, so the rest should be asked now.
+     */
+    suspend fun needsToFinish(backend: GhemotocBackend): Boolean {
+        if (isDone) return false
+        // Step 1: wait until the phone has read what it saved. Nobody signed in: nothing to check,
+        // and signing in later checks for itself.
+        isDone = true
+        val saved = backend.session.signInState.first { it != SignInState.Checking }
+        if (saved != SignInState.SignedIn) return false
+        // Step 2: ask. Without an answer (a train, a tunnel) nothing changes.
+        return backend.signIn.checkAccess() == DataResult.Success(AppAccess.NotJoined)
+    }
+}
+
+/** One per running app, because each iPhone screen is a Compose tree of its own. */
+private val savedSessionCheck = SavedSessionCheck()
+
+/** Runs the check when the first tab shows, and opens Almost there when joining isn't finished. */
+@Composable
+fun CheckSavedSession() {
+    val backend = LocalGhemotocBackend.current
+    val navigator = LocalAppNavigator.current
+    LaunchedEffect(backend) {
+        if (savedSessionCheck.needsToFinish(backend)) navigator.open(AppRoute.FinishJoining)
+    }
+}

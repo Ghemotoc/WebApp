@@ -52,6 +52,12 @@ internal object UnavailableAuthCalls : AuthCalls {
     override suspend fun signOutHere(): AuthAnswer = AuthAnswer.Done
 }
 
+/** Tables that can't be read. */
+internal object UnavailableTableReads : TableReads {
+    override suspend fun <R> rows(table: String, columns: String, row: KSerializer<R>): DataResult<List<R>> =
+        DataResult.Failure(DataProblem.ServerError)
+}
+
 /** Private files that can't be reached. */
 internal object UnavailableFileAddresses : FileAddresses {
     override suspend fun signed(bucket: String, path: String, life: Duration): DataResult<String> =

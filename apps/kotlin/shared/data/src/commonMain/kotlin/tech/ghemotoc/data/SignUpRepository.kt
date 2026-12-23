@@ -15,6 +15,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 import tech.ghemotoc.core.database.CancelSocialSignUpRpc
+import tech.ghemotoc.core.database.CheckHandleRpc
 import tech.ghemotoc.core.database.EmailDomainAllowedRpc
 import tech.ghemotoc.core.database.FinishSocialSignUpRpc
 import tech.ghemotoc.core.rules.CalendarDay
@@ -92,6 +93,19 @@ enum class JoinRule {
     Unnamed,
 }
 
+/** What check_handle() says about a username. @property word the database's word for it. */
+enum class UsernameAnswer(val word: String) {
+    Free("ok"),
+    TooShort("too_short"),
+    TooLong("too_long"),
+    InvisibleCharacters("invisible_characters"),
+    Spaces("spaces"),
+    LooksOfficial("looks_like_staff"),
+    Reserved("reserved"),
+    NotAllowed("not_allowed"),
+    Taken("taken"),
+}
+
 /** Makes accounts. */
 class SignUpRepository(
     private val auth: AuthCalls,
@@ -99,6 +113,20 @@ class SignUpRepository(
     private val connection: ConnectionSource,
     private val leakedHashes: LeakedHashSource,
 ) {
+    /** Whether [candidate] can be someone's username; joining checks it again. */
+    suspend fun checkUsername(candidate: String): DataResult<UsernameAnswer> {
+        val args = CheckHandleRpc.Args(candidate.trim())
+        val answer = calls.call(CheckHandleRpc.NAME, args, CheckHandleRpc.Args.serializer(), CheckHandleRpc.result)
+        return when (answer) {
+            is DataResult.Failure -> answer
+            is DataResult.Success -> {
+                val known = UsernameAnswer.entries.firstOrNull { it.word == answer.value }
+                // A word this version doesn't know means the app is older than the database.
+                if (known == null) DataResult.Failure(DataProblem.Unknown) else DataResult.Success(known)
+            }
+        }
+    }
+
     /** Joins with an email address and password; the email asks to confirm the address. */
     suspend fun withPassword(email: String, password: String, answers: JoinAnswers): JoinResult {
         // A leaked password never makes an account, on the website and here alike (S1-E2-01).

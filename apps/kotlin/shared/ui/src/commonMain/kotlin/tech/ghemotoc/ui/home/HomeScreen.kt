@@ -5,8 +5,8 @@
  * What it calls next: HomeViewModel for the content; the story page and the reader through
  * LocalAppNavigator.
  *
- * Not drawn yet, because nothing would answer the tap: the Search and Inbox buttons, Join free,
- * the visitor's passage from a classic and the See all pages.
+ * Not drawn yet, because nothing would answer the tap: the Search and Inbox buttons, the
+ * visitor's passage from a classic and the See all pages.
  */
 package tech.ghemotoc.ui.home
 
@@ -31,6 +31,7 @@ import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appHome__visitorTitle
 import tech.ghemotoc.ui.resources.common__nav__home
+import tech.ghemotoc.ui.signin.CheckSavedSession
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** What a tap on Home can do. */
@@ -57,6 +58,9 @@ fun HomeScreen(modifier: Modifier = Modifier) {
     val loader = viewModel(key = "home-$language") { HomeViewModel(backend, language) }.loader
     val state by loader.state.collectAsStateWithLifecycle()
     val isRefreshing by loader.isRefreshing.collectAsStateWithLifecycle()
+
+    // Home is the first tab, so a session saved last time is checked here.
+    CheckSavedSession()
 
     // Back from a chapter, the Continue reading card has moved on.
     LifecycleResumeEffect(loader) {
