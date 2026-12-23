@@ -146,6 +146,8 @@ test.describe('manual age checks (S1-E2-08b)', () => {
     // An open manual check asks for one document (DIDIT-1b, board H10b).
     await expect(page.getByText('Next: one document')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Send proof' })).toBeVisible();
+    // The page names the 14 days (Terms section 2; S1-E2-29).
+    await expect(page.getByText(/Send it within 14 days, or we delete the account/)).toBeVisible();
     // A check that failed on Yoti's side isn't a face that disagreed with the date of birth.
     await expect(page.getByRole('heading', { name: 'Age not confirmed' })).toHaveCount(0);
     // Asking changes no result: the account stays read-only until a person decides.

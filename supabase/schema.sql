@@ -16266,6 +16266,36 @@ COMMENT ON FUNCTION "public"."age_check_can_start_for"("person" "public"."profil
 
 
 
+CREATE OR REPLACE FUNCTION "public"."age_check_deadline"("target_user_id" "uuid") RETURNS timestamp with time zone
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select greatest(
+    greatest(
+      users.created_at,
+      profiles.country_chosen_at,
+      (select max(greatest(checks.created_at, checks.decided_at,
+         (public.setting_value('age_proof_asked_from') #>> '{}')::timestamptz))
+       from public.manual_age_checks as checks where checks.user_id = profiles.id)
+    ) + interval '14 days',
+    (select max(links.expires_at) from public.age_proof_guardian_links as links
+     where links.user_id = profiles.id and links.status = 'sent'))
+  from public.profiles
+  join auth.users on users.id = profiles.id
+  where profiles.id = target_user_id
+    and not exists (
+      select 1 from public.manual_age_checks as checks
+      where checks.user_id = profiles.id and checks.proof_sent_at is not null);
+$$;
+
+
+ALTER FUNCTION "public"."age_check_deadline"("target_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."age_check_deadline"("target_user_id" "uuid") IS 'Internal: when an account without a passed age check may be deleted; null once proof was sent (S1-E2-29).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."age_check_is_signed"("payload" "text", "signature" "text") RETURNS boolean
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -31229,11 +31259,10 @@ begin
     where profiles.deleted_at is null
       and coalesce(users.raw_app_meta_data ->> 'seed_persona', 'false') <> 'true'
       and (
-        (users.created_at <= now() - interval '14 days'
-          and public.account_state(profiles.id) in ('age_check_pending', 'age_check_failed')
-          and not exists (
-            select 1 from public.manual_age_checks
-            where manual_age_checks.user_id = profiles.id and manual_age_checks.status = 'open'))
+        -- No passed age check, and the time to pass one or send proof is over.
+        (public.age_check_deadline(profiles.id) <= now()
+          and public.account_state(profiles.id) in ('age_check_pending', 'age_check_failed'))
+        -- No answer from a parent or guardian; a withdrawn yes only makes the account read-only.
         or (public.parental_consent_deadline(profiles.id) <= now()
           and public.account_state(profiles.id) = 'awaiting_parental_consent'
           and not exists (
@@ -31251,7 +31280,7 @@ $$;
 ALTER FUNCTION "public"."erase_unchecked_accounts"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."erase_unchecked_accounts"() IS 'Daily: erases accounts with no passed age check 14 days after sign-up (S1-E2-08b).';
+COMMENT ON FUNCTION "public"."erase_unchecked_accounts"() IS 'Daily: erases accounts with no passed age check 14 days after sign-up or after we asked for proof, never once proof was sent (S1-E2-08b, S1-E2-29).';
 
 
 
@@ -92906,6 +92935,10 @@ REVOKE ALL ON FUNCTION "public"."age_check_can_ask_manual"("person" "public"."pr
 
 
 REVOKE ALL ON FUNCTION "public"."age_check_can_start_for"("person" "public"."profiles") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."age_check_deadline"("target_user_id" "uuid") FROM PUBLIC;
 
 
 
