@@ -1716,8 +1716,10 @@ create_story(…, labels) / update_my_story(slug, {labels}) → check_story_labe
   ai_disclosure, ai_undisclosed_labelled_at (staff only)
   ▼
 get_story_page(slug): readers get null unless rating_allows(rating) (the owner is exempt)
-  rating_allows(): age_band() from the year of birth; 18+ also needs the "18 or over"
-  result once adults_only is off (proposal, 23 Oct 2026); a visitor counts as under 16 (L14)
+  rating_allows(): age_band() from the date of birth; 18+ needs the full date, no check that says
+  less or failed and, where the law asks for one (adult_check_needed_here(): the account or the
+  connection in age_check_countries), the "18 or over" result (S1-E10-16); a visitor counts as
+  under 16 (L14)
   ▼
 the story page's fact chips and at-a-glance numbers (NEWLOOK-5a), and StoryLabels
 adds the Fan fiction, Parody, Rating and AI use rows and the content note
