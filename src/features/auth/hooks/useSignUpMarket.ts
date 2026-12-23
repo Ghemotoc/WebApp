@@ -11,7 +11,7 @@
  */
 import { useQuery } from '@tanstack/react-query';
 
-import { fetchSignupCountry, type SignupCountry } from '../api/signupContext';
+import { fetchSignupCountry, unknownSignupCountry, type SignupCountry } from '../api/signupContext';
 
 /** How often to ask for a fresh token, in milliseconds (it lasts 10 minutes). */
 const tokenRefresh = 4 * 60_000;
@@ -20,6 +20,10 @@ const tokenRefresh = 4 * 60_000;
 export interface SignUpMarket {
   country: string | null;
   token: string | null;
+  /** The province or state in Canada and the US, whose own ages may apply (REGION-1), or null. */
+  region: string | null;
+  /** The signed region token the sign-up sends, or null. */
+  regionToken: string | null;
   /** The signed scrambled IP token for the returning-user check (bundle ADMIN-2, part f2). */
   ipToken: string | null;
 }
@@ -36,7 +40,6 @@ export function useSignUpMarket(): SignUpMarket {
     refetchInterval: tokenRefresh,
     queryFn: fetchSignupCountry,
   });
-  // The country and tokens from the connection, once known; every country may sign up.
-  const answer = signupCountry.data ?? { country: null, token: null, ipToken: null };
-  return { country: answer.country, token: answer.token, ipToken: answer.ipToken };
+  // The country, region and tokens from the connection, once known; every country may sign up.
+  return signupCountry.data ?? unknownSignupCountry;
 }

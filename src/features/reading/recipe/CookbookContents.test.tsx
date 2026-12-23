@@ -91,6 +91,17 @@ describe('CookbookContents', () => {
     expect(screen.queryByRole('button', { name: 'Vegetarian' })).toBeNull();
   });
 
+  it('leaves a guide in a recipe book out of the count of recipes', async () => {
+    const guide = cookbookChapter(6, 'Season a pan', 'how_to', {
+      totalMinutes: 40,
+      diet: [],
+      difficulty: 'easy',
+    });
+    renderContents([...sundayKitchen, guide]);
+    expect(await screen.findByText('4 recipes')).toBeInTheDocument();
+    expect(rowTitles()).toContain('Season a pan');
+  });
+
   it('says so when no recipe passes the filters', async () => {
     renderContents(sundayKitchen.filter((chapter) => chapter.number !== 3));
     fireEvent.click(await screen.findByRole('button', { name: 'Under 30 min' }));

@@ -84,7 +84,7 @@ function ContentsRow({ chapter, storySlug }: { chapter: StoryPageChapter; storyS
       <th scope="row" className="py-3 pr-4 text-left font-semibold text-ink-heading">
         <Link
           to={`/s/${storySlug}/${chapter.code}`}
-          className="break-words text-inherit no-underline hover:underline"
+          className="text-inherit no-underline hover:underline"
         >
           {chapterListTitle(chapter, t)}
         </Link>
@@ -168,7 +168,10 @@ export default function CookbookContents({ chapters, storySlug, kind }: Cookbook
   const isFiltered = rows !== chapters;
   const shown = isOpen || isFiltered ? rows : rows.slice(0, FOLDED_ROW_COUNT);
   const hiddenCount = rows.length - shown.length;
-  const laidOutCount = chapters.filter((chapter) => chapter.layoutSummary !== null).length;
+  // The count beside the heading names one kind, so a guide in a recipe book isn't called a
+  // recipe (COOK-QA).
+  const countedLayout = kind === 'recipes' ? 'recipe' : 'how_to';
+  const laidOutCount = chapters.filter((chapter) => chapter.layout === countedLayout).length;
   return (
     <section aria-labelledby="story-chapters-heading" className="flex flex-col gap-1">
       <div className="flex items-baseline justify-between gap-4">
@@ -183,7 +186,8 @@ export default function CookbookContents({ chapters, storySlug, kind }: Cookbook
       {rows.length === 0 ? (
         <p className="m-0 type-body text-ink-muted">{t(`contents.noMatch.${kind}`)}</p>
       ) : (
-        <table className="w-full border-collapse type-body">
+        // Words may break anywhere, so four columns still fit a 320 px phone (COOK-QA).
+        <table className="w-full border-collapse type-body wrap-anywhere">
           <ContentsHead kind={kind} />
           <tbody>
             {shown.map((chapter) => (

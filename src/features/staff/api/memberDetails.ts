@@ -82,6 +82,8 @@ export interface MemberDetails {
   penName: string | null;
   bio: string;
   countryCode: string | null;
+  /** The province or state with its own age rule: '' for none, 'ZZ' for not known (REGION-1). */
+  legalRegionCode: string;
   locale: string;
   /** Whether the member has a picture or a drawn avatar (false: the initials show). */
   hasOwnAvatar: boolean;
@@ -110,12 +112,16 @@ export async function fetchMemberDetails(
     penName: row.pen_name,
     bio: row.bio,
     countryCode: row.country_code,
+    legalRegionCode: row.legal_region_code,
     locale: row.locale,
     hasOwnAvatar: row.has_own_avatar,
   };
 }
 
-/** One change, as the panel asks for it. The avatar takes no value: it goes back to the initials. */
+/**
+ * One change, as the panel asks for it. The avatar takes no value: it goes back to the initials. The
+ * country may carry its province or state ("CA-QC", lib/memberPlace.ts; REGION-1).
+ */
 export interface MemberDetailChange {
   detail: MemberDetailName;
   value: string;

@@ -8,6 +8,10 @@
  * the secret SIGNUP_CONTEXT_SECRET. The sign-up form sends the token with the sign-up, and the
  * sign-up trigger checks it with the same secret (kept in Supabase Vault) before storing the code.
  * A token lasts 10 minutes.
+ * The province or state (REGION-1, 22 Dec 2026): in Canada and the US some regions have their own
+ * age rules (Quebec, Florida …), so for those two countries only the handler also reads Cloudflare's
+ * region code (`request.cf.regionCode`) and signs it in a token of its own. The country token stays
+ * as it is, because src/lib/viewerCountry.ts sends that one with every request.
  * Never stored, never logged: the IP address. Cloudflare reads it to find the country; since
  * bundle ADMIN-2 part f2 the caller also hands in a token with the address scrambled
  * (server/signup-ip.ts), and only that scrambled value reaches the database (CLAUDE.md rule 12).
@@ -21,12 +25,26 @@ const tokenVersion = 'v1';
 /** Cloudflare's codes that are not countries: XX (unknown) and T1 (Tor). */
 const notCountries = new Set(['XX', 'T1']);
 
+/** The region token's version, first in every one. */
+const regionTokenVersion = 'r1';
+
+/**
+ * The countries whose provinces or states have age rules of their own (country_age_rules). The
+ * region is read nowhere else (GDPR art. 5(1)(c): no more data than the rule needs). When staff add
+ * a region's rule for another country, add the country here too.
+ */
+const countriesWithRegionRules = new Set(['CA', 'US']);
+
 /** What the form receives. */
 export interface SignupContext {
   /** The two-letter country code (ISO 3166-1 alpha-2), or null when it isn't known. */
   country: string | null;
   /** The signed token for the sign-up, or null when there is no country or no secret. */
   token: string | null;
+  /** The province or state code in Canada and the US (QC, FL), or null when unknown or elsewhere. */
+  region: string | null;
+  /** The signed region token for the sign-up, or null when there is no region or no secret. */
+  regionToken: string | null;
   /**
    * The signed token with the visitor's scrambled IP address (bundle ADMIN-2, part f2;
    * server/signup-ip.ts), or null when there is no address or no secret.
@@ -45,6 +63,23 @@ export function countryOfConnection(request: Request, cloudflareCountry?: string
   const code = (cloudflareCountry ?? request.headers.get('CF-IPCountry') ?? '').toUpperCase();
   if (!/^[A-Z]{2}$/.test(code) || notCountries.has(code)) return null;
   return code;
+}
+
+/**
+ * Reads the province or state Cloudflare found, in the countries where one has its own age rules.
+ * Only request.cf counts: a visitor could send a region header of their own.
+ *
+ * @param country - the country of the connection, or null
+ * @param cloudflareRegionCode - request.cf?.regionCode (ISO 3166-2, without the country)
+ * @returns the code in upper case, or null when it isn't known or the country has no such rules
+ */
+export function regionOfConnection(
+  country: string | null,
+  cloudflareRegionCode?: string | null,
+): string | null {
+  if (country === null || !countriesWithRegionRules.has(country)) return null;
+  const code = (cloudflareRegionCode ?? '').toUpperCase();
+  return /^[A-Z0-9]{1,3}$/.test(code) ? code : null;
 }
 
 /**
@@ -87,20 +122,44 @@ export async function makeSignupToken(
 }
 
 /**
+ * Makes a token for a province or state at a moment (REGION-1).
+ *
+ * @param place - the country and the region code
+ * @param issuedAtSeconds - Unix time in seconds
+ * @param secret - the shared secret
+ * @returns "r1.<country>.<region>.<seconds>.<signature>", checked by verified_signup_region()
+ */
+export async function makeSignupRegionToken(
+  place: { country: string; region: string },
+  issuedAtSeconds: number,
+  secret: string,
+): Promise<string> {
+  const signedPart = [regionTokenVersion, place.country, place.region, issuedAtSeconds].join('.');
+  return `${signedPart}.${await hmacHex(signedPart, secret)}`;
+}
+
+/**
  * Answers GET /api/signup-context.
  *
  * @param request - the request
  * @param options.cloudflareCountry - request.cf?.country (Cloudflare) or the local fake country
+ * @param options.cloudflareRegionCode - request.cf?.regionCode, or the local fake region
  * @param options.secret - SIGNUP_CONTEXT_SECRET; without it no token is made (the country then
  *   counts as unknown, which the invited test still admits, Q6b)
  * @param options.now - the current time (passed in so tests are exact)
  * @param options.ipToken - the scrambled IP token the caller made (server/signup-ip.ts), or null
- * @returns 200 with JSON { country, token, ipToken }, never cached
+ * @returns 200 with JSON { country, token, region, regionToken, ipToken }, never cached
  * Errors: none thrown; nothing is logged.
  */
 export async function handleSignupContext(
   request: Request,
-  options: { cloudflareCountry?: string; secret?: string; now: Date; ipToken?: string | null },
+  options: {
+    cloudflareCountry?: string;
+    cloudflareRegionCode?: string | null;
+    secret?: string;
+    now: Date;
+    ipToken?: string | null;
+  },
 ): Promise<Response> {
   // Step 1: the country, and a token only when there is both a country and a secret.
   const country = countryOfConnection(request, options.cloudflareCountry);
@@ -108,8 +167,20 @@ export async function handleSignupContext(
   const issuedAt = Math.floor(options.now.getTime() / 1000);
   const token =
     country === null || secret === '' ? null : await makeSignupToken(country, issuedAt, secret);
-  // Step 2: answer; a country is about this visitor right now, so nothing may cache it.
-  const body: SignupContext = { country, token, ipToken: options.ipToken ?? null };
+  // Step 2: the same for the province or state, in Canada and the US only (REGION-1).
+  const region = regionOfConnection(country, options.cloudflareRegionCode);
+  const regionToken =
+    country === null || region === null || secret === ''
+      ? null
+      : await makeSignupRegionToken({ country, region }, issuedAt, secret);
+  // Step 3: answer; a country is about this visitor right now, so nothing may cache it.
+  const body: SignupContext = {
+    country,
+    token,
+    region,
+    regionToken,
+    ipToken: options.ipToken ?? null,
+  };
   return new Response(JSON.stringify(body), {
     status: 200,
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },

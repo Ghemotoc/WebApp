@@ -6913,6 +6913,50 @@ COMMENT ON FUNCTION "public"."admin_grant_role"("target_user_id" "uuid", "grante
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_growth_numbers"("range_days" integer DEFAULT NULL::integer) RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  today date := (now() at time zone 'Europe/Bucharest')::date;
+  first_day date;
+  step text;
+begin
+  -- Step 1: owner and admins only (architecture 1.8.3), as the page's other numbers.
+  if not public.may_see_march_numbers() then
+    raise exception 'Only the owner and admins can see the growth numbers.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed';
+  end if;
+  if range_days is not null and range_days not in (30, 90, 365) then
+    raise exception 'Unknown time range.' using errcode = 'invalid_parameter_value';
+  end if;
+  -- Step 2: the first day: the range's, but never before the first member joined or work came out,
+  -- so a young site's graph doesn't open with months of nothing.
+  select least(
+    (select min(joined_on) from public.counted_members()),
+    (select min(published_on) from public.counted_member_works()), today) into first_day;
+  if range_days is not null then
+    first_day := greatest(first_day, today - (range_days - 1));
+  end if;
+  -- Step 3: how long one point is, so a graph never has too many to read.
+  step := case when today - first_day <= 31 then 'day'
+               when today - first_day <= 190 then 'week' else 'month' end;
+  return jsonb_build_object(
+    'step', step,
+    'first_day', first_day,
+    'points', public.growth_points(first_day, step),
+    'members_by_country', public.growth_members_by_country());
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_growth_numbers"("range_days" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_growth_numbers"("range_days" integer) IS 'The staff Metrics page''s growth graphs: members, works, classics, reads, active members and writers over time, totals only, for the owner and admins (GROWTH-STATS-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_home_comment_candidates"() RETURNS TABLE("comment_id" "uuid", "handle" "text", "display_name" "text", "body" "text", "story_title" "text", "chapter_position" integer, "written_at" timestamp with time zone)
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -8266,7 +8310,7 @@ COMMENT ON FUNCTION "public"."admin_mark_support_spam"("ticket_number" bigint, "
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_member_details"("target_user_id" "uuid") RETURNS TABLE("handle" "text", "pen_name" "text", "bio" "text", "country_code" "text", "locale" "text", "has_own_avatar" boolean)
+CREATE OR REPLACE FUNCTION "public"."admin_member_details"("target_user_id" "uuid") RETURNS TABLE("handle" "text", "pen_name" "text", "bio" "text", "country_code" "text", "legal_region_code" "text", "locale" "text", "has_own_avatar" boolean)
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -8278,7 +8322,8 @@ begin
   end if;
   -- Step 2: the live account's details.
   return query
-    select profiles.handle, profiles.pen_name, profiles.bio, profiles.country_code, profiles.locale,
+    select profiles.handle, profiles.pen_name, profiles.bio, profiles.country_code,
+           profiles.legal_region_code, profiles.locale,
            (profiles.avatar_picture_id is not null or profiles.avatar_recipe is not null)
     from public.profiles
     where profiles.id = target_user_id and profiles.deleted_at is null;
@@ -8292,7 +8337,7 @@ $$;
 ALTER FUNCTION "public"."admin_member_details"("target_user_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_member_details"("target_user_id" "uuid") IS 'The account details staff may see and change, never the year of birth (ADMIN-EDIT).';
+COMMENT ON FUNCTION "public"."admin_member_details"("target_user_id" "uuid") IS 'The account details staff may see and change, never the year of birth (ADMIN-EDIT; the region since REGION-1).';
 
 
 
@@ -27403,6 +27448,49 @@ COMMENT ON FUNCTION "public"."count_writing_day"() IS 'Trigger on chapters: adds
 
 
 
+CREATE OR REPLACE FUNCTION "public"."counted_member_works"() RETURNS TABLE("story_id" "uuid", "published_on" "date")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select stories.id, (stories.first_published_at at time zone 'Europe/Bucharest')::date
+  from public.stories
+  join public.counted_members() as members on members.member_id = stories.user_id
+  where stories.classic_author_id is null
+    and stories.first_published_at is not null
+    and stories.deleted_at is null
+    and stories.visibility = 'public'
+    and not stories.class_only
+    and not public.is_moderated_away('story', stories.id)
+    and exists (select 1 from public.chapters
+                where chapters.story_id = stories.id and chapters.status = 'published'
+                  and chapters.deleted_at is null);
+$$;
+
+
+ALTER FUNCTION "public"."counted_member_works"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."counted_member_works"() IS 'Internal: members'' works anyone can open, with the day each was first published; the one definition for the staff graphs and the About page (GROWTH-STATS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."counted_members"() RETURNS TABLE("member_id" "uuid", "joined_on" "date")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select profiles.id, (profiles.created_at at time zone 'Europe/Bucharest')::date
+  from public.profiles
+  where public.counts_for_metrics(profiles.id);
+$$;
+
+
+ALTER FUNCTION "public"."counted_members"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."counted_members"() IS 'Internal: the members who count, with the day they joined; the one definition for the staff graphs and the About page (GROWTH-STATS-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."country_has_ranking"("country" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -27425,16 +27513,21 @@ CREATE OR REPLACE FUNCTION "public"."counts_for_metrics"("person_id" "uuid") RET
     AS $$
   select exists (
     select 1 from public.profiles
+    join auth.users on users.id = profiles.id
     where profiles.id = person_id and profiles.deleted_at is null
+      and users.email_confirmed_at is not null
+      and coalesce(users.raw_app_meta_data ->> 'seed_persona', 'false') <> 'true'
       and profiles.handle is distinct from (public.setting_value('classics_account_handle') #>> '{}'))
-    and not exists (select 1 from public.staff_roles where staff_roles.user_id = person_id);
+    and not exists (select 1 from public.staff_roles where staff_roles.user_id = person_id)
+    and not public.is_staff_domain_account(person_id)
+    and (public.active_sanction(person_id, 'ban')).id is null;
 $$;
 
 
 ALTER FUNCTION "public"."counts_for_metrics"("person_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."counts_for_metrics"("person_id" "uuid") IS 'Internal: whether a member counts in the investor numbers: live, not staff, not the classics account (S1-E15-04).';
+COMMENT ON FUNCTION "public"."counts_for_metrics"("person_id" "uuid") IS 'Internal: whether an account counts as a member: live, confirmed, not staff, not the classics account, not banned, not a test account (S1-E15-04, GROWTH-STATS-1).';
 
 
 
@@ -27664,6 +27757,7 @@ declare
   place jsonb := public.sign_up_country(sign_up_data);
   birth record;
   country text;
+  region text;
   chosen_handle text;
   outcome text;
   waits_for_market boolean := false;
@@ -27685,14 +27779,18 @@ begin
   -- isn't open yet; the country's own age rule still applies. Otherwise (MARKETS-2b) a closed or
   -- unknown market waits on the list while it is on.
   country := coalesce(place ->> 'country', public.verified_signup_country(sign_up_data ->> 'signup_context'));
+  -- REGION-1: the province or state of the connection, so a region's own ages apply (Quebec,
+  -- Florida); 'ZZ', the strictest ages of the country, when it can't be read there.
+  region := coalesce(nullif(place ->> 'region', ''),
+    public.sign_up_region(country, sign_up_data ->> 'signup_region'));
   if public.is_age_check_country_closed(country) then
     raise exception 'Sign-up refused by the market rules: age_check_country_closed.'
       using errcode = 'check_violation';
   end if;
-  outcome := public.sign_up_market_outcome_for_age(country, birth.age, place ->> 'region');
+  outcome := public.sign_up_market_outcome_for_age(country, birth.age, region);
   if outcome = 'market_closed' and public.invite_opens_closed_market(sign_up_data ->> 'invite_code') then
     invite_skips_market := true;
-    outcome := public.closed_market_age_outcome_for_age(country, birth.age, place ->> 'region');
+    outcome := public.closed_market_age_outcome_for_age(country, birth.age, region);
   end if;
   if outcome = 'market_closed' and public.is_feature_enabled('waitlist') then
     waits_for_market := true;
@@ -27715,7 +27813,7 @@ begin
     -- MARKETS-2a: any open interface language (sv, da, nb once staff open them), else Romanian.
     case when public.is_open_interface_language(chosen_locale) then chosen_locale else 'ro' end,
     country,
-    place ->> 'region',
+    region,
     case when place ->> 'country' is not null then now() end,
     chosen_handle
   );
@@ -27748,6 +27846,12 @@ begin
   -- Step 7: the scrambled IP, and a moderator's case if it matches an account banned in the
   -- last 30 days (part f2). Never a refusal: schools share addresses, so a person decides.
   perform public.record_sign_up_ips(new_user_id, sign_up_data ->> 'signup_ip');
+
+  -- Step 8: the region token leaves the login's sign-up data (GDPR art. 5(1)(c)): a province or
+  -- state without its own ages is never kept (REGION-1). auth_users_drop_sign_up_sketch cleans
+  -- the copy Supabase Auth writes back.
+  update auth.users set raw_user_meta_data = users.raw_user_meta_data - 'signup_region'
+  where users.id = new_user_id and users.raw_user_meta_data ? 'signup_region';
 end;
 $$;
 
@@ -28017,6 +28121,7 @@ CREATE OR REPLACE FUNCTION "public"."current_member_detail"("profile_row" "publi
     when 'pen_name' then profile_row.pen_name
     when 'bio' then profile_row.bio
     when 'country' then profile_row.country_code
+      || case when profile_row.legal_region_code = '' then '' else '-' || profile_row.legal_region_code end
     when 'locale' then profile_row.locale
     when 'avatar' then case when profile_row.avatar_picture_id is not null then 'picture'
                             when profile_row.avatar_recipe is not null then 'drawn' end
@@ -29775,8 +29880,8 @@ CREATE OR REPLACE FUNCTION "public"."drop_sign_up_sketch"() RETURNS "trigger"
     SET "search_path" TO ''
     AS $$
 begin
-  if new.raw_user_meta_data ? 'sketch' then
-    new.raw_user_meta_data := new.raw_user_meta_data - 'sketch';
+  if new.raw_user_meta_data ?| array['sketch', 'signup_region'] then
+    new.raw_user_meta_data := new.raw_user_meta_data - array['sketch', 'signup_region'];
   end if;
   return new;
 end;
@@ -29786,7 +29891,7 @@ $$;
 ALTER FUNCTION "public"."drop_sign_up_sketch"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."drop_sign_up_sketch"() IS 'Internal trigger on auth.users: takes the home page sketch out of every later write of the sign-up data, because Supabase Auth writes its own copy back after the insert (KEEPIT-1).';
+COMMENT ON FUNCTION "public"."drop_sign_up_sketch"() IS 'Internal trigger on auth.users: takes the home page sketch and the region token out of every later write of the sign-up data, because Supabase Auth writes its own copy back after the insert (KEEPIT-1, REGION-1).';
 
 
 
@@ -30527,6 +30632,7 @@ begin
   set deleted_at = coalesce(profiles.deleted_at, now()), birth_date = null, birth_year = null, birth_month = null,
       age_checked_at = null, age_check_method = null, pen_name = null, pen_name_changed_at = null,
       bio = '', headline = '', website_url = null, birthday_month = null, region_code = null, country_code = null,
+      legal_region_code = '',
       shows_online_status = false, last_active_at = null, marketing_email_opt_in = false,
       teacher_badge_since = null, messages_from = null, profile_visible_to = null
   where profiles.id = target_user_id;
@@ -34152,6 +34258,119 @@ ALTER FUNCTION "public"."greeting_for"("birthday_month" integer, "joined_at" tim
 
 
 COMMENT ON FUNCTION "public"."greeting_for"("birthday_month" integer, "joined_at" timestamp with time zone, "greeting_day" "date") IS 'Internal: birthday_month, anniversary or null for one account on one day (S1-E2-12, S1-E2-13; QA-7).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."growth_days"() RETURNS TABLE("measure" "text", "on_day" "date", "total" bigint)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select 'members', members.joined_on, count(*)
+  from public.counted_members() as members group by members.joined_on
+  union all
+  select 'works', works.published_on, count(*)
+  from public.counted_member_works() as works group by works.published_on
+  union all
+  select 'classics', (stories.first_published_at at time zone 'Europe/Bucharest')::date, count(*)
+  from public.stories
+  where stories.classic_author_id is not null
+    and stories.deleted_at is null
+    and stories.visibility = 'public'
+    and stories.first_published_at is not null
+    and not public.is_moderated_away('story', stories.id)
+  group by (stories.first_published_at at time zone 'Europe/Bucharest')::date;
+$$;
+
+
+ALTER FUNCTION "public"."growth_days"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."growth_days"() IS 'Internal: new members, member works and classics per day, totals only (GROWTH-STATS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."growth_members_by_country"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object('market', market, 'count', total)
+                            order by total desc, market), '[]'::jsonb)
+  from (
+    select coalesce(profiles.country_code, 'other') as market, count(*) as total
+    from public.counted_members() as members
+    join public.profiles on profiles.id = members.member_id
+    group by coalesce(profiles.country_code, 'other')
+  ) as countries;
+$$;
+
+
+ALTER FUNCTION "public"."growth_members_by_country"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."growth_members_by_country"() IS 'Internal: members who count per country, totals only (GROWTH-STATS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."growth_points"("first_day" "date", "step" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Step 1: the periods, from the one holding the first day to the one holding today.
+  with periods as (
+    select period_start::date as starts_on, (period_start + ('1 ' || step)::interval)::date as ends_before
+    from generate_series(date_trunc(step, first_day::timestamp),
+      date_trunc(step, (now() at time zone 'Europe/Bucharest')::date::timestamp),
+      ('1 ' || step)::interval) as period_start
+  ),
+  -- Step 2: the new ones per day, read once for every period.
+  days as materialized (select * from public.growth_days()),
+  -- The days each member who counts published a chapter on, classics left out.
+  writing_days as materialized (
+    select distinct stories.user_id,
+      (chapters.first_published_at at time zone 'Europe/Bucharest')::date as on_day
+    from public.counted_members() as members
+    join public.stories on stories.user_id = members.member_id and stories.classic_author_id is null
+    join public.chapters on chapters.story_id = stories.id
+    where chapters.status = 'published' and chapters.deleted_at is null
+  ),
+  counted as (
+    select periods.starts_on, periods.ends_before,
+      coalesce(sum(days.total) filter (where measure = 'members'), 0) as members,
+      coalesce(sum(days.total) filter (where measure = 'members' and on_day >= starts_on), 0) as new_members,
+      coalesce(sum(days.total) filter (where measure = 'works'), 0) as works,
+      coalesce(sum(days.total) filter (where measure = 'works' and on_day >= starts_on), 0) as new_works,
+      coalesce(sum(days.total) filter (where measure = 'classics'), 0) as classics,
+      coalesce(sum(days.total) filter (where measure = 'classics' and on_day >= starts_on), 0) as new_classics
+    from periods left join days on days.on_day < periods.ends_before
+    group by periods.starts_on, periods.ends_before
+  )
+  -- Step 3: each period's nightly totals and writers beside them.
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'starts_on', counted.starts_on,
+    'members', counted.members, 'new_members', counted.new_members,
+    'works', counted.works, 'new_works', counted.new_works,
+    'classics', counted.classics, 'new_classics', counted.new_classics,
+    'reads', (select sum(value) from public.daily_metrics
+              where metric = 'chapter_reads' and market = 'all'
+                and metric_date >= counted.starts_on and metric_date < counted.ends_before),
+    'active', (select value from public.daily_metrics
+               where metric = case step when 'day' then 'active_members'
+                                        when 'week' then 'weekly_active_members'
+                                        else 'monthly_active_members' end
+                 and metric_date >= counted.starts_on and metric_date < counted.ends_before
+               order by metric_date desc limit 1),
+    'writers', (select count(distinct writing_days.user_id) from writing_days
+                where writing_days.on_day >= counted.starts_on
+                  and writing_days.on_day < counted.ends_before)
+    ) order by counted.starts_on), '[]'::jsonb)
+  from counted;
+$$;
+
+
+ALTER FUNCTION "public"."growth_points"("first_day" "date", "step" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."growth_points"("first_day" "date", "step" "text") IS 'Internal: the staff growth graphs'' points, totals only (GROWTH-STATS-1).';
 
 
 
@@ -41306,24 +41525,29 @@ COMMENT ON FUNCTION "public"."member_country_codes"() IS 'Internal: every countr
 CREATE OR REPLACE FUNCTION "public"."member_country_problem"("target_user_id" "uuid", "candidate" "text") RETURNS "text"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
-    AS $$
+    AS $_$
 declare
-  place jsonb := public.sign_up_country(jsonb_build_object('country', candidate, 'legal_region', ''));
+  typed_region text := split_part(candidate, '-', 2);
+  place jsonb := public.sign_up_country(
+    jsonb_build_object('country', split_part(candidate, '-', 1), 'legal_region', typed_region));
   profile_row public.profiles;
 begin
-  -- Step 1: a real code.
-  if place ->> 'country' is null then
+  -- Step 1: a real country code, and a region only when it has a rule of its own.
+  if place ->> 'country' is null or candidate !~ '^[A-Z]{2}(-[A-Z0-9]{1,3})?$'
+    or place ->> 'region' is distinct from typed_region then
     return 'unknown_country';
   end if;
-  -- Step 2: the country's age rule for this member (S1-E2-10).
+  -- Step 2: the age rule of that place for this member (S1-E2-10).
   select * into profile_row from public.profiles where profiles.id = target_user_id;
-  if public.age_rule_outcome(profile_row.birth_year, profile_row.birth_month,
+  if public.age_rule_outcome_for_age(
+       public.person_age(profile_row.birth_date, profile_row.birth_year, profile_row.birth_month,
+         (now() at time zone 'Europe/Bucharest')::date),
        place ->> 'country', place ->> 'region') in ('blocked', 'under_minimum') then
     return 'under_country_age';
   end if;
   return null;
 end;
-$$;
+$_$;
 
 
 ALTER FUNCTION "public"."member_country_problem"("target_user_id" "uuid", "candidate" "text") OWNER TO "postgres";
@@ -62439,6 +62663,30 @@ COMMENT ON FUNCTION "public"."sign_up_market_outcome_for_age"("country_code" "te
 
 
 
+CREATE OR REPLACE FUNCTION "public"."sign_up_region"("country_code" "text", "region_token" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  region text := coalesce(public.verified_signup_region(region_token, country_code), 'ZZ');
+begin
+  -- Only a region with a rule of its own is kept, the "not known" one included.
+  if exists (select 1 from public.country_age_rules as rules
+             where rules.country_code = sign_up_region.country_code and rules.region_code = region) then
+    return region;
+  end if;
+  return '';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."sign_up_region"("country_code" "text", "region_token" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."sign_up_region"("country_code" "text", "region_token" "text") IS 'Internal: the region a new account keeps: one with its own age rule, ZZ (strictest) when it can''t be read, else empty (REGION-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."sign_up_rule_of"("message" "text") RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -62486,12 +62734,8 @@ CREATE OR REPLACE FUNCTION "public"."sign_ups_by_age_group"() RETURNS "jsonb"
   with members as (
     select public.age_band_from_birth(profiles.birth_year, profiles.birth_month,
       profiles.age_check_result, (now() at time zone 'Europe/Bucharest')::date) as band
-    from public.profiles
-    join auth.users on users.id = profiles.id
-    where profiles.deleted_at is null
-      and users.email_confirmed_at is not null
-      and not exists (select 1 from public.staff_roles where staff_roles.user_id = profiles.id)
-      and profiles.handle is distinct from (public.setting_value('classics_account_handle') #>> '{}')
+    from public.counted_members() as counted
+    join public.profiles on profiles.id = counted.member_id
   )
   select jsonb_build_object(
     '13_to_15', count(*) filter (where band = '13_to_15'),
@@ -62556,21 +62800,15 @@ CREATE OR REPLACE FUNCTION "public"."signed_up_reader_count"("for_day" "date") R
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select count(*)::integer
-  from public.profiles
-  join auth.users on users.id = profiles.id
-  where profiles.deleted_at is null
-    and users.email_confirmed_at is not null
-    and (profiles.created_at at time zone 'Europe/Bucharest')::date <= for_day
-    and not exists (select 1 from public.staff_roles where staff_roles.user_id = profiles.id)
-    and profiles.handle is distinct from (public.setting_value('classics_account_handle') #>> '{}');
+  select count(*)::integer from public.counted_members() as members
+  where members.joined_on <= for_day;
 $$;
 
 
 ALTER FUNCTION "public"."signed_up_reader_count"("for_day" "date") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."signed_up_reader_count"("for_day" "date") IS 'Internal: confirmed, live, non-staff accounts by the end of a day (S1-E15-02).';
+COMMENT ON FUNCTION "public"."signed_up_reader_count"("for_day" "date") IS 'Internal: members who count by the end of a day (S1-E15-02, GROWTH-STATS-1).';
 
 
 
@@ -72336,6 +72574,48 @@ COMMENT ON FUNCTION "public"."verified_signup_ips"("token" "text") IS 'Internal:
 
 
 
+CREATE OR REPLACE FUNCTION "public"."verified_signup_region"("token" "text", "country_code" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  parts text[] := string_to_array(coalesce(token, ''), '.');
+  secret text;
+  issued_at bigint;
+  now_seconds bigint := extract(epoch from now())::bigint;
+begin
+  -- Step 1: the shape: version, country, region, time in seconds, 64-character signature.
+  if array_length(parts, 1) is distinct from 5 or parts[1] <> 'r1'
+    or parts[2] is distinct from verified_signup_region.country_code
+    or parts[3] !~ '^[A-Z0-9]{1,3}$' or parts[3] = 'ZZ'
+    or parts[4] !~ '^\d{1,12}$' or parts[5] !~ '^[0-9a-f]{64}$' then
+    return null;
+  end if;
+  -- Step 2: at most 10 minutes old, like the country token (S1-E2-10).
+  issued_at := parts[4]::bigint;
+  if issued_at < now_seconds - 600 or issued_at > now_seconds + 60 then
+    return null;
+  end if;
+  -- Step 3: the signature, with the secret from Vault; without the secret nothing is trusted.
+  select decrypted_secret into secret from vault.decrypted_secrets where name = 'signup_context_secret';
+  if secret is null or secret = '' then
+    return null;
+  end if;
+  if encode(extensions.hmac(array_to_string(parts[1:4], '.'), secret, 'sha256'), 'hex') <> parts[5] then
+    return null;
+  end if;
+  return parts[3];
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."verified_signup_region"("token" "text", "country_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."verified_signup_region"("token" "text", "country_code" "text") IS 'Internal: the province or state in a genuine region token at most 10 minutes old, for that country, else null (REGION-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."verify_certificate"("code" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -73797,9 +74077,10 @@ begin
   elsif detail_name = 'avatar' then
     update public.profiles set avatar_picture_id = null, avatar_recipe = null where profiles.id = target_user_id;
   elsif detail_name = 'country' then
-    -- A consent the old country didn't ask for starts the 14 days' grace (S1-E2-10, as set_my_country()).
+    -- A consent the old place didn't ask for starts the 14 days' grace (S1-E2-10, as set_my_country()).
     needed_before := coalesce(public.needs_country_consent(target_user_id), false);
-    update public.profiles set country_code = new_value, legal_region_code = '', country_chosen_at = now()
+    update public.profiles set country_code = split_part(new_value, '-', 1),
+      legal_region_code = split_part(new_value, '-', 2), country_chosen_at = now()
       where profiles.id = target_user_id;
     if public.needs_country_consent(target_user_id) and not needed_before then
       update public.profiles set consent_grace_until = now() + interval '14 days' where profiles.id = target_user_id;
@@ -74578,9 +74859,9 @@ CREATE OR REPLACE FUNCTION "public"."writers_published_by_market"("for_day" "dat
     join public.profiles on profiles.id = stories.user_id
     left join public.markets on markets.country_code = profiles.country_code
     where public.chapter_is_readable(chapters.id)
+      and stories.classic_author_id is null
       and (chapters.first_published_at at time zone 'Europe/Bucharest')::date <= for_day
-      and profiles.deleted_at is null
-      and profiles.handle is distinct from (public.setting_value('classics_account_handle') #>> '{}')
+      and public.counts_for_metrics(stories.user_id)
   )
   select 'all', count(distinct user_id)::integer from writers
   union all
@@ -89817,6 +90098,11 @@ GRANT ALL ON FUNCTION "public"."admin_grant_role"("target_user_id" "uuid", "gran
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_growth_numbers"("range_days" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_growth_numbers"("range_days" integer) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_home_comment_candidates"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_home_comment_candidates"() TO "authenticated";
 
@@ -92466,6 +92752,14 @@ REVOKE ALL ON FUNCTION "public"."count_writing_day"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."counted_member_works"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."counted_members"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."country_has_ranking"("country" "text") FROM PUBLIC;
 
 
@@ -93327,6 +93621,18 @@ REVOKE ALL ON FUNCTION "public"."grant_teacher_badge"("target_user_id" "uuid") F
 
 
 REVOKE ALL ON FUNCTION "public"."greeting_for"("birthday_month" integer, "joined_at" timestamp with time zone, "greeting_day" "date") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."growth_days"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."growth_members_by_country"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."growth_points"("first_day" "date", "step" "text") FROM PUBLIC;
 
 
 
@@ -97179,6 +97485,10 @@ GRANT ALL ON FUNCTION "public"."sign_up_market_outcome_for_age"("country_code" "
 
 
 
+REVOKE ALL ON FUNCTION "public"."sign_up_region"("country_code" "text", "region_token" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."sign_up_rule_of"("message" "text") FROM PUBLIC;
 
 
@@ -98485,6 +98795,10 @@ REVOKE ALL ON FUNCTION "public"."verified_signup_country"("token" "text") FROM P
 
 
 REVOKE ALL ON FUNCTION "public"."verified_signup_ips"("token" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."verified_signup_region"("token" "text", "country_code" "text") FROM PUBLIC;
 
 
 

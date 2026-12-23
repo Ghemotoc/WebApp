@@ -14,7 +14,7 @@
  */
 import { brandDefaults } from '../../src/config/brand';
 import { sendWithBrevo } from '../../server/contact';
-import { handleNotice } from '../../server/notice';
+import { handleNotice, refuseNoticeRead } from '../../server/notice';
 
 /** What Cloudflare passes to a Pages Function; only these parts are used. */
 interface PagesContext {
@@ -55,3 +55,10 @@ export const onRequestPost = (context: PagesContext): Promise<Response> => {
         : sendWithBrevo(apiKey),
   });
 };
+
+/**
+ * Answers GET /api/notice, which the uptime check asks for (scripts/ops/check-uptime.ts).
+ *
+ * @returns 405: the form only takes POST
+ */
+export const onRequestGet = (): Response => refuseNoticeRead();

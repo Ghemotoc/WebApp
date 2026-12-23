@@ -147,7 +147,7 @@
       "audit_log": "Fiecare acțiune a echipei și fiecare citire sensibilă, cu căutare și export.",
       "users": "Găsește un cont, vezi starea și sancțiunile lui și acționează. Linkurile de invitație sunt o filă aici.",
       "waitlist": "Vezi cine așteaptă, după răspuns și țară, și lasă oamenii să intre unul câte unul sau în valuri.",
-      "metrics": "Cifrele testului din martie față de ținte, numărate în fiecare noapte.",
+      "metrics": "Creșterea în timp, țintele și registrul de conformitate.",
       "on_call_rota": "Cine este de gardă pentru ordinele de eliminare, turele următoare și golurile.",
       "moderation": "Coada de raportări pe niveluri și termene, și fiecare caz cu decizia lui.",
       "moderator_mail": "Mesajele membrilor către echipa de moderare, într-o singură căsuță comună.",
@@ -675,7 +675,7 @@
         "pen_name": "Un pseudonim nou sau lasă câmpul gol ca să-l elimini. Membrul poate alege din nou imediat.",
         "bio": "Descrierea afișată pe profil, cel mult 300 de caractere.",
         "avatar": "Elimină imaginea sau avatarul desenat. Profilul arată inițialele până când membrul alege altul.",
-        "country": "Țara căreia îi aparține contul. Regula de vârstă a țării trebuie să permită vârsta membrului.",
+        "country": "Țara căreia îi aparține contul. În Canada și în Statele Unite, unele provincii și state au vârste proprii; cât timp nu se știe care e, se aplică cele mai stricte. Regula trebuie să permită vârsta membrului.",
         "locale": "Limba în care aplicația și emailurile îi vorbesc contului. Se salvează doar limbile deschise.",
         "birth_date": "Corectează ziua și luna din data nașterii membrului. Anul se schimbă doar prin verificarea vârstei, cu dovadă. Echipa nu vede niciodată data salvată; ea rămâne în jurnalul de audit."
       },
@@ -709,6 +709,9 @@
         "not_a_past_day": "Scrie o zi din trecut.",
         "birth_year_fixed": "Anul nu se poate schimba aici. Doar verificarea vârstei îl schimbă, cu dovadă."
       },
+      "region": "Provincia sau statul",
+      "regionOther": "Alta, cu vârstele obișnuite ale țării",
+      "regionNotKnown": "provincie sau stat necunoscut",
       "birthDateHidden": "Ascunsă: echipa vede doar grupa de vârstă",
       "birthDateNewValue": "Data nașterii corectată"
     },
@@ -801,13 +804,13 @@
   },
   "metrics": {
     "documentTitle": "Cifre · {{productName}}",
-    "heading": "Cifrele testului din martie",
+    "heading": "Cifre",
     "intro": "Totaluri numărate o dată pe noapte din baza de date. Nimic de aici nu numește o persoană.",
-    "targetsLabel": "Țintele din martie",
+    "targetsLabel": "Ținte",
     "writers": "Scriitori care au publicat",
     "writersDescription": "Conturi cu cel puțin un capitol publicat.",
     "readers": "Cititori înscriși",
-    "readersDescription": "Conturi confirmate care nu sunt ale echipei.",
+    "readersDescription": "Membri cu e-mailul confirmat. Conturile echipei și cele de test nu se numără.",
     "returnRate": "Rata de întoarcere",
     "returnRateDescription": "Citirile capitolului următor în primele lui 7 zile, ca parte din citirile capitolului dinainte.",
     "approximation": "Aproximare",
@@ -815,13 +818,10 @@
     "target": "Ținta {{target}} · {{progress}}% din drum",
     "progressLabel": "Cât s-a apropiat de țintă",
     "notYet": "Încă nenumărat",
-    "marketsEyebrow": "Pe piețe",
     "marketsHeading": "Scriitori care au publicat, pe țări",
     "otherMarkets": "Alte țări",
-    "readsEyebrow": "Lectură",
-    "readsHeading": "Citiri de capitole pe zi",
     "noneYet": "Încă nu s-a numărat nimic.",
-    "notAllowed": "Cifrele din martie sunt pentru proprietar și administratori. Cifrele cozii sunt pe pagina de moderare.",
+    "notAllowed": "Aceste cifre sunt pentru proprietar și administratori. Cifrele cozii sunt pe pagina de moderare.",
     "queueLink": "Deschide coada de moderare",
     "unreachable": "Nu am putut încărca cifrele. Încearcă din nou.",
     "loading": "Se încarcă cifrele…",
@@ -1063,6 +1063,71 @@
         "filters": "Filtre citite din cuvinte"
       },
       "unreachable": "Nu am putut încărca numerele căutării. Încearcă din nou."
+    },
+    "growth": {
+      "heading": "Creșterea în timp",
+      "intro": "Conturile echipei, cele de test și cele închise pentru încălcări nu se numără. Ultimul punct e încă în curs, deci poate crește.",
+      "rangeLabel": "Perioada",
+      "ranges": {
+        "start": "De la început",
+        "365": "12 luni",
+        "90": "90 de zile",
+        "30": "30 de zile"
+      },
+      "modeLabel": "Membri, lucrări și clasici ca",
+      "modes": {
+        "total": "Total",
+        "new": "Noi"
+      },
+      "viewLabel": "Arată ca",
+      "views": {
+        "chart": "Grafic",
+        "table": "Tabel"
+      },
+      "measures": {
+        "members": "Membri",
+        "works": "Lucrări ale membrilor",
+        "classics": "Clasici",
+        "reads": "Citiri de capitole",
+        "active": "Membri activi",
+        "writers": "Scriitori care au publicat un capitol"
+      },
+      "gained": "+{{value}} din {{date}}",
+      "readsDetail": "din {{date}}",
+      "activeDetail": {
+        "day": "în ultima zi numărată",
+        "week": "în ultimele 7 zile numărate",
+        "month": "în ultimele 30 de zile numărate"
+      },
+      "writersDetail": {
+        "day": "azi",
+        "week": "săptămâna aceasta",
+        "month": "luna aceasta"
+      },
+      "when": {
+        "day": "{{date}}",
+        "week": "săptămâna din {{date}}",
+        "month": "{{date}}"
+      },
+      "plotName": "{{measure}} în timp. Săgețile stânga și dreapta trec de la un punct la altul.",
+      "tableCaption": "Creșterea în timp în cifre",
+      "periods": {
+        "day": "Ziua",
+        "week": "Săptămâna din",
+        "month": "Luna"
+      },
+      "columns": {
+        "members": "Membri",
+        "newMembers": "Membri noi",
+        "works": "Lucrări ale membrilor",
+        "newWorks": "Lucrări noi",
+        "classics": "Clasici",
+        "newClassics": "Clasici noi",
+        "reads": "Citiri de capitole",
+        "active": "Membri activi",
+        "writers": "Scriitori care au publicat"
+      },
+      "countriesHeading": "Membri, pe țări"
     }
   },
   "classics": {

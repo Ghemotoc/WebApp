@@ -52,7 +52,10 @@ function SourceCell({ source }: { source: string }) {
 function useRuleRows(rules: AgeRule[], onEdit: (rule: AgeRule) => void): LogTableRow[] {
   const { t, i18n } = useTranslation('settings');
   return rules.map((rule) => {
-    const name = placeName(rule, i18n.language, t('ageRules.defaultName'));
+    const name = placeName(rule, i18n.language, {
+      anyOtherCountry: t('ageRules.defaultName'),
+      unknownRegion: t('ageRules.unknownRegion'),
+    });
     return {
       key: rule.id,
       cells: [

@@ -186,6 +186,11 @@
       "all": "Every page",
       "home": "The home page only"
     },
+    "audience": "Shown to",
+    "audiences": {
+      "everyone": "Everyone",
+      "members": "Signed-in members only"
+    },
     "textIn": "Text in {{language}}",
     "link": "Link (optional)",
     "linkHint": "One of our own pages, starting with /, for example /discover.",

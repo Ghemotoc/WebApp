@@ -2,7 +2,7 @@
  * NoticeForm: one notice banner being written (story S1-E11-10 criteria 1, 2 and 9).
  *
  * The text in every language of the market side by side (each up to 120 characters), an optional
- * link to one of our own pages, the type, where it shows, and the "show from" and "show until"
+ * link to one of our own pages, the type, where it shows, who sees it (NOTICE-1), and the "show from" and "show until"
  * dates. Notices are text only: no sponsor names, no logos, no outside links (paid content goes
  * through Sponsors, S1-E12). Who shows it: NoticeEditor. What it calls: the editor state's act().
  */
@@ -13,6 +13,7 @@ import { Select } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
 import type { Json } from '@/lib/database.types';
 import {
+  noticeAudiences,
   noticePlaces,
   noticeTextLimit,
   noticeTypes,
@@ -40,9 +41,9 @@ export interface NoticeFormProps {
 }
 
 /**
- * The type and place drop-downs.
+ * The type, place and audience drop-downs.
  *
- * @returns the two selects
+ * @returns the three selects
  */
 function NoticeChoices({
   notice,
@@ -72,6 +73,16 @@ function NoticeChoices({
         }))}
         value={notice.showOn}
         onChange={(value) => onChange({ ...notice, showOn: value as NoticeContent['showOn'] })}
+      />
+      <Select
+        id="notice-audience"
+        label={t('notices.audience')}
+        options={noticeAudiences.map((audience) => ({
+          value: audience,
+          label: t(`notices.audiences.${audience}`),
+        }))}
+        value={notice.audience}
+        onChange={(value) => onChange({ ...notice, audience: value as NoticeContent['audience'] })}
       />
     </div>
   );

@@ -186,6 +186,11 @@
       "all": "Toate paginile",
       "home": "Doar pagina principală"
     },
+    "audience": "Cine îl vede",
+    "audiences": {
+      "everyone": "Toată lumea",
+      "members": "Doar membrii conectați"
+    },
     "textIn": "Textul în {{language}}",
     "link": "Link (opțional)",
     "linkHint": "Una dintre paginile noastre, care începe cu /, de exemplu /discover.",
