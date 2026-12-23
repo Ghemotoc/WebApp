@@ -1,7 +1,7 @@
 -- Database test for LEGAL-PRIVACY-1-1 (Robert, 22 Dec 2026, 23:44 UTC card: "Approve, keep messages
 -- 3 years").
--- Covers: Privacy notice 1.1 is the current one in English and Romanian and nobody accepts again; it
--- names the facts that were missing; the site keeps reported messages for as long as the notice
+-- Covers: Privacy notice 1.1 is kept in English and Romanian and nobody accepts again (version
+-- 1.2 is the current one, test 615); it names the facts that were missing; the site keeps reported messages for as long as the notice
 -- says; and the Help page "Join as a teenager" says a parent or guardian can send their own ID.
 -- Who runs it: CI's database job. What it checks: the rows written by migration
 -- 20270205101328_legal_privacy_1_1.sql. Personas: none. Test data: none; reads only.
@@ -11,17 +11,15 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(6);
 
--- Step 1: version 1.1 is the newest privacy notice in both languages.
+-- Step 1: version 1.1 is kept in both languages, so an earlier reader can still ask for it.
 select results_eq(
   $$ select versions.language || ' ' || versions.version_label
      from public.legal_document_versions as versions
      join public.legal_documents as documents on documents.id = versions.document_id
-     where documents.slug = 'privacy' and versions.published_at = (
-       select max(newer.published_at) from public.legal_document_versions as newer
-       where newer.document_id = versions.document_id)
+     where documents.slug = 'privacy' and versions.version_label = '1.1'
      order by versions.language $$,
   array['en 1.1', 'ro 1.1'],
-  'Privacy notice 1.1 is current in English and Romanian');
+  'Privacy notice 1.1 is kept in English and Romanian');
 
 -- Step 2: it isn't an important change.
 select is(

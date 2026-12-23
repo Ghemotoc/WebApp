@@ -157,7 +157,7 @@ select is(
    where versions.content_kind = 'help_page' and versions.language_code = 'en'),
   1::bigint, 'the guides share one section, so the Resources page and the Help centre group them');
 select is(
-  (select count(*) from public.cms_versions
+  (select count(distinct language_code) from public.cms_versions
    where content_kind = 'help_page' and entry_key = 'writers-rights' and status = 'published'),
   2::bigint, 'the rights page is published in English and Romanian');
 select is(

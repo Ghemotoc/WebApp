@@ -1,6 +1,6 @@
 -- Database test for LEGAL-PLAIN-1 (Robert, 22 Dec 2026, 22:27 UTC card: "Approve the new legal
 -- wording as version 1.0, in Romanian and English").
--- Covers: version 1.0 is the newest of every document but the privacy notice, in both languages;
+-- Covers: version 1.0 is the newest of the terms, the guidelines and the accessibility statement;
 -- nobody has to accept again; the older versions keep their text, language and go-live time and only their label changed
 -- (1.4 became early-1.4), so consents still prove which text a member accepted.
 -- Since LEGAL-ADULT-18 (Robert, 22 Dec 2026, 23:43 UTC card "Approve") the terms and guidelines say
@@ -13,19 +13,19 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(7);
 
--- Step 1: the newest version of every document is 1.0, in English and Romanian. The privacy notice
--- went on to 1.1 (test 594).
+-- Step 1: the newest version of these documents is 1.0, in English and Romanian. The privacy notice
+-- and Contact and company details went on (tests 594 and 615).
 select results_eq(
   $$ select documents.slug || ' ' || versions.language || ' ' || versions.version_label
      from public.legal_document_versions as versions
      join public.legal_documents as documents on documents.id = versions.document_id
-     where documents.slug <> 'privacy' and versions.published_at = (
+     where documents.slug not in ('privacy', 'contact') and versions.published_at = (
        select max(newer.published_at) from public.legal_document_versions as newer
        where newer.document_id = versions.document_id)
      order by documents.slug, versions.language $$,
-  array['accessibility en 1.0', 'accessibility ro 1.0', 'contact en 1.0', 'contact ro 1.0',
+  array['accessibility en 1.0', 'accessibility ro 1.0',
         'guidelines en 1.0', 'guidelines ro 1.0', 'terms en 1.0', 'terms ro 1.0'],
-  'version 1.0 is current for the other four documents in English and Romanian');
+  'version 1.0 is current for the other three documents in English and Romanian');
 
 -- Step 2: it isn't an important change, so nobody accepts again.
 select is(
