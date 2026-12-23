@@ -54,7 +54,7 @@
     <string name="account__settings__saved">Saved.</string>
     <string name="account__settings__legalHeading">Legal</string>
     <string name="account__settings__legalText">Terms, Privacy notice and Community guidelines, with earlier versions.</string>
-    <string name="account__settings__legalLink">Open the Legal centre</string>
+    <string name="account__settings__legalLink">Open the Legal center</string>
     <string name="account__settings__noHandle">Choose a username first.</string>
     <string name="account__settings__contactLink">Contact and legal details</string>
     <string name="account__settings__contactUsLink">Contact us</string>
@@ -264,7 +264,7 @@
     <string name="account__onboarding__safety__guidelineRate">Rate each story: Everyone, Young Adult or Adult.</string>
     <string name="account__onboarding__safety__fullGuidelines">Read the guidelines</string>
     <string name="account__onboarding__notice__heading">Finish setting up your profile</string>
-    <string name="account__onboarding__notice__body">Pick a language and favourite genres for a better Read page. One minute, every step optional.</string>
+    <string name="account__onboarding__notice__body">Pick a language and favorite genres for a better Read page. One minute, every step optional.</string>
     <string name="account__onboarding__notice__action">Continue setting up</string>
     <string name="account__onboarding__settings__heading">What you like</string>
     <string name="account__onboarding__settings__intro">County and picks behind “Picked for you” on Read. Only you see them.</string>

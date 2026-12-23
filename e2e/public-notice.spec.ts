@@ -91,7 +91,7 @@ test.describe('public report form (S1-E10-02)', () => {
     await expect(form.getByText('Paste the exact link to the content.')).toBeVisible();
     await expect(form.getByText('Say why you think it’s illegal.')).toBeVisible();
     await expect(form.getByText('Write a name.')).toBeVisible();
-    await expect(form.getByText('Tick the good-faith statement to send.')).toBeVisible();
+    await expect(form.getByText('Select the good-faith statement to send.')).toBeVisible();
     // Focus goes to the first problem: the kind's drop-down (bundle 10, board J11).
     await expect(form.getByLabel('What kind of content is it? (required)')).toBeFocused();
   });
@@ -192,7 +192,7 @@ test.describe('public report form (S1-E10-02)', () => {
       .getByLabel('The order, or a summary of it (required)')
       .fill('Removal order under Regulation (EU) 2021/784.');
     await form
-      .getByLabel('Email for the acknowledgement (required)')
+      .getByLabel('Email for the acknowledgment (required)')
       .fill(`orders-${stamp}@example.com`);
     await form.getByRole('button', { name: 'Send removal order' }).click();
 

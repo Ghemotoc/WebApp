@@ -314,7 +314,7 @@
     "acknowledge": "Acknowledge",
     "acknowledgeLabel": "Acknowledge the alert for {{reference}}",
     "note": "Note for the case log (required)",
-    "tellUploader": "Tell the uploader (untick only if the order says not to)",
+    "tellUploader": "Tell the uploader (clear this only if the order says not to)",
     "message": "What we tell the uploader (required)",
     "messageHint": "Their statement of reasons. Name the authority and the order; add nothing the order asks us to keep confidential.",
     "missing": "Write a note, and the message to the uploader if they are told.",
@@ -383,7 +383,7 @@
   "onCall": {
     "documentTitle": "On call · {{productName}}",
     "heading": "On call",
-    "intro": "Who answers authority removal orders. The person on call is alerted first; with no acknowledgement in 15 minutes, everyone with on-call permission is. With nobody on call, everyone is alerted at once.",
+    "intro": "Who answers authority removal orders. The person on call is alerted first; with no acknowledgment in 15 minutes, everyone with on-call permission is. With nobody on call, everyone is alerted at once.",
     "notAllowed": "Only staff can see the on-call rota.",
     "loading": "Loading the rota…",
     "onCallNow": "On call now: @{{handle}}.",
@@ -713,7 +713,7 @@
       "danger": "Is a child in danger now? Call 112 first.",
       "where": "Report it to the police of the country concerned. If the country is unclear, call the Swedish police on 114 14.",
       "wait": "If the police ask for the uploader not to be told yet, record that request here before logging the referral.",
-      "log": "Log it under Referrals to authorities, with the police’s reference. Tick “This is the police report”: the uploader’s notice leaves with it. Any other referral doesn’t tell the uploader."
+      "log": "Log it under Referrals to authorities, with the police’s reference. Select “This is the police report”: the uploader’s notice leaves with it. Any other referral doesn’t tell the uploader."
     },
     "late": "No police report is logged, and 24 hours have passed. Report it now and log it below.",
     "done": "The police report is logged.",

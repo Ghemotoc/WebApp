@@ -180,7 +180,7 @@ test.describe('parental consent (S1-E2-03)', () => {
     // A yes needs the guardian box.
     await page.getByRole('button', { name: 'I agree' }).click();
     await expect(
-      page.getByText('First tick that you’re the parent or legal guardian.'),
+      page.getByText('First confirm that you’re the parent or legal guardian.'),
     ).toBeVisible();
     await page
       .getByRole('checkbox', { name: 'I’m this child’s parent or legal guardian.' })

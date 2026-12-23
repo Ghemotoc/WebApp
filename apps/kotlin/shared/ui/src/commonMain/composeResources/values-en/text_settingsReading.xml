@@ -4,7 +4,7 @@
     <string name="settingsReading__chapters__heading">How chapters look</string>
     <string name="settingsReading__chapters__intro">Same choices as Aa in the reader, synced on every device.</string>
     <string name="settingsReading__chapters__preview">Preview</string>
-    <string name="settingsReading__chapters__previewText">Every Thursday, 14 teenagers take the lift 200 metres down into an old salt mine to rehearse. Their choir director counts them on the way down.</string>
+    <string name="settingsReading__chapters__previewText">Every Thursday, 14 teenagers take the elevator 200 meters down into an old salt mine to rehearse. Their choir director counts them on the way down.</string>
     <string name="settingsReading__layout__heading">Reader layout</string>
     <string name="settingsReading__layout__sidePanel">Side panel when a chapter opens</string>
     <string name="settingsReading__layout__shown">Shown</string>

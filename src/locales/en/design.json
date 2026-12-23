@@ -3,10 +3,10 @@
     "documentTitle": "Design system",
     "eyebrow": "For the team",
     "title": "Components",
-    "intro": "Every colour, font and component in one place, built from the design boards. Compare it with the board pictures in design/renders/. This page is on local and staging builds only."
+    "intro": "Every color, font and component in one place, built from the design boards. Compare it with the board pictures in design/renders/. This page is on local and staging builds only."
   },
   "sections": {
-    "colours": "Colours",
+    "colours": "Colors",
     "type": "Type",
     "buttons": "Buttons",
     "forms": "Form fields",

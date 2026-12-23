@@ -62,7 +62,7 @@
     <string name="sharing__quote__ownRemoved">Moderators removed this picture. Upload another.</string>
     <string name="sharing__quote__ownRemove">Remove picture</string>
     <string name="sharing__quote__ownRemoveFailed">Couldn’t remove the picture. Try again.</string>
-    <string name="sharing__quote__ourColours">Or one of these colours:</string>
+    <string name="sharing__quote__ourColours">Or one of these colors:</string>
     <string name="sharing__quote__colours__plum">Plum</string>
     <string name="sharing__quote__colours__violet">Violet</string>
     <string name="sharing__quote__colours__gold">Gold</string>

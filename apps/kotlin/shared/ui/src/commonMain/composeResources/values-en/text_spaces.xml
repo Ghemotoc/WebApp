@@ -148,7 +148,7 @@
     <string name="spaces__form__postingMembersNote">Everyone reads. Members start threads and reply.</string>
     <string name="spaces__form__joining">How people join</string>
     <string name="spaces__form__joiningApprove">I approve each request</string>
-    <string name="spaces__form__joiningOpen">Anyone can join straight away</string>
+    <string name="spaces__form__joiningOpen">Anyone can join right away</string>
     <string name="spaces__form__cancel">Cancel</string>
     <string name="spaces__form__create">Create space</string>
     <string name="spaces__form__save">Save changes</string>
@@ -162,7 +162,7 @@
     <string name="spaces__form__kindClass">Class space</string>
     <string name="spaces__form__kindClassNote">Private to the class. Students join with your code, whatever their age.</string>
     <string name="spaces__form__createClass">Create the class space</string>
-    <string name="spaces__form__bannerHint">A colour or a 2800 × 400 px picture (7 to 1). Keep words in the middle box: cards and phones show only that.</string>
+    <string name="spaces__form__bannerHint">A color or a 2800 × 400 px picture (7 to 1). Keep words in the middle box: cards and phones show only that.</string>
     <string name="spaces__form__bannerGuide">Shows on every screen and on cards</string>
     <!-- %1 = name -->
     <string name="spaces__form__bannerChosen">Chosen: %1$s</string>
@@ -172,7 +172,7 @@
     <string name="spaces__form__lead">Create a space and own it.</string>
     <string name="spaces__form__aboutHint">Name, description and rules are needed. Change them any time.</string>
     <string name="spaces__form__lookTitle">Look</string>
-    <string name="spaces__form__lookHint">Until a picture is added, the banner colour shows.</string>
+    <string name="spaces__form__lookHint">Until a picture is added, the banner color shows.</string>
     <string name="spaces__form__whoTitle">Who can join and post</string>
     <string name="spaces__form__whoHint16">Age groups stay apart. At 16 or over, this space takes members 16 and over, and anyone can read it.</string>
     <string name="spaces__form__whoHintUnder16">Age groups stay apart. Under 16, this space takes members under 16, and you choose who reads it.</string>
@@ -180,7 +180,7 @@
     <string name="spaces__form__joiningOpenNote">Join adds a member at once.</string>
     <string name="spaces__form__menuLabel">Parts of the form</string>
     <string name="spaces__form__previewTitle">How it shows in lists</string>
-    <string name="spaces__form__previewNote">The banner colour shows as a small tile until a logo passes the check.</string>
+    <string name="spaces__form__previewNote">The banner color shows as a small tile until a logo passes the check.</string>
     <string name="spaces__form__previewName">Space name</string>
     <string name="spaces__form__createNote">Opens at once, ready to share or invite.</string>
     <string name="spaces__form__kindClassNeedsBadge">Needs a Teacher badge.</string>
@@ -461,18 +461,18 @@
     <!-- %1 = productName -->
     <string name="spaces__log__boxHint">Only the owner and %1$s moderators see this log.</string>
     <string name="spaces__bannerPicture__title">Banner picture</string>
-    <string name="spaces__bannerPicture__intro">An optional picture across the top. Until then, the space colour shows.</string>
-    <string name="spaces__bannerPicture__none">The space uses its colour.</string>
+    <string name="spaces__bannerPicture__intro">An optional picture across the top. Until then, the space color shows.</string>
+    <string name="spaces__bannerPicture__none">The space uses its color.</string>
     <string name="spaces__bannerPicture__previewAlt">Banner picture</string>
-    <string name="spaces__bannerPicture__checking">Checking the picture. The space colour shows until it passes.</string>
-    <string name="spaces__bannerPicture__waiting_for_person">A person on our team checks it first. The space colour shows until then.</string>
+    <string name="spaces__bannerPicture__checking">Checking the picture. The space color shows until it passes.</string>
+    <string name="spaces__bannerPicture__waiting_for_person">A person on our team checks it first. The space color shows until then.</string>
     <string name="spaces__bannerPicture__visible">Banner picture is up.</string>
-    <string name="spaces__bannerPicture__removed">Moderators removed this picture. The space colour shows.</string>
+    <string name="spaces__bannerPicture__removed">Moderators removed this picture. The space color shows.</string>
     <string name="spaces__bannerPicture__upload">Choose a banner picture</string>
     <string name="spaces__bannerPicture__hint">2800 × 400 px (7 to 1). JPEG, PNG or WebP, up to 25 MB.</string>
-    <string name="spaces__bannerPicture__remove">Use the colour instead</string>
+    <string name="spaces__bannerPicture__remove">Use the color instead</string>
     <string name="spaces__bannerPicture__removeFailed">Couldn’t remove the picture. Try again.</string>
-    <string name="spaces__bannerPicture__removedNotice">The space uses its colour again.</string>
+    <string name="spaces__bannerPicture__removedNotice">The space uses its color again.</string>
     <string name="spaces__classInvite__eyebrow">Class invite</string>
     <string name="spaces__classInvite__title">Invite the class</string>
     <string name="spaces__classInvite__intro">Students join with a code. Anyone with it can join, so share it only with the class.</string>
@@ -605,7 +605,7 @@
     <string name="spaces__classStories__eyebrow">Class</string>
     <string name="spaces__classStories__title">Stories shared with the class</string>
     <!-- %1 = name -->
-    <string name="spaces__classStories__note">Only %1$s reads these until the writer makes them public. Teachers can never make a pupil’s story public.</string>
+    <string name="spaces__classStories__note">Only %1$s reads these until the writer makes them public. Teachers can never make a student’s story public.</string>
     <string name="spaces__classStories__empty">No stories shared yet. Share one, or wait for homework.</string>
     <string name="spaces__classStories__loadFailed">Couldn’t load class stories. Try again.</string>
     <!-- %1 = name -->
@@ -616,7 +616,7 @@
     <string name="spaces__classStories__makePublicLabel">Make public: %1$s</string>
     <string name="spaces__classStories__noAds">Class spaces never show ads, sponsored items or sponsor credits.</string>
     <string name="spaces__classStories__howTitle">How class stories work</string>
-    <string name="spaces__classStories__ruleShare">Share a story marks one of the pupil’s stories Class only.</string>
+    <string name="spaces__classStories__ruleShare">Share a story marks one of the student’s stories Class only.</string>
     <string name="spaces__classStories__ruleRead">Classmates read it in the reader; class and teacher points sit at the end of each chapter.</string>
     <string name="spaces__classStories__ruleStop">Stop sharing in story settings.</string>
     <!-- %1 = count -->
@@ -844,11 +844,11 @@
     <string name="spaces__classPage__membersTab">Members</string>
     <!-- %1 = grade -->
     <string name="spaces__classPage__grade">grade %1$s</string>
-    <string name="spaces__classPage__invitePupils">Invite pupils</string>
+    <string name="spaces__classPage__invitePupils">Invite students</string>
     <string name="spaces__classPage__classSettings">Class settings</string>
     <string name="spaces__classPage__classLog">Class log</string>
     <string name="spaces__classPage__newCodeTitle">The class is ready. Share its code</string>
-    <string name="spaces__classPage__newCodeIntro">Pupils join with this code or link. Make a new one any time in class settings; the old one stops.</string>
+    <string name="spaces__classPage__newCodeIntro">Students join with this code or link. Make a new one any time in class settings; the old one stops.</string>
     <string name="spaces__classPage__sideLabel">Class points and stories</string>
     <string name="spaces__classPage__sideLabelTeacher">This week</string>
     <!-- %1 = count -->
@@ -859,9 +859,9 @@
     </plurals>
     <!-- %1 = count -->
     <plurals name="spaces__classPage__pupils">
-        <item quantity="one">%1$s pupil</item>
-        <item quantity="few">%1$s pupils</item>
-        <item quantity="other">%1$s pupils</item>
+        <item quantity="one">%1$s student</item>
+        <item quantity="few">%1$s students</item>
+        <item quantity="other">%1$s students</item>
     </plurals>
     <!-- %1 = count -->
     <plurals name="spaces__classPage__chapters">
@@ -877,9 +877,9 @@
     </plurals>
     <string name="spaces__classNew__crumb">New class space</string>
     <string name="spaces__classNew__title">Create a class space</string>
-    <string name="spaces__classNew__intro">Only the teacher and invited pupils see a class space, whatever their ages. Needs a Teacher badge.</string>
+    <string name="spaces__classNew__intro">Only the teacher and invited students see a class space, whatever their ages. Needs a Teacher badge.</string>
     <string name="spaces__classNew__name">Class name</string>
-    <string name="spaces__classNew__nameHint">Pupils see this. Use the school’s name for the class.</string>
+    <string name="spaces__classNew__nameHint">Students see this. Use the school’s name for the class.</string>
     <string name="spaces__classNew__nameMissing">Give the class a name.</string>
     <string name="spaces__classNew__grade">Grade</string>
     <string name="spaces__classNew__gradeChoose">Choose the grade</string>
@@ -892,7 +892,7 @@
     <string name="spaces__classNew__schoolMissing">Give the school’s name.</string>
     <string name="spaces__classNew__description">Description</string>
     <string name="spaces__classNew__points">Class points</string>
-    <string name="spaces__classNew__pointsHint">Pupils get 10 points a week, up to 3 per chapter. Off until turned on, here or in class settings.</string>
+    <string name="spaces__classNew__pointsHint">Students get 10 points a week, up to 3 per chapter. Off until turned on, here or in class settings.</string>
     <string name="spaces__classNew__create">Create the class</string>
     <string name="spaces__classNew__cancel">Cancel</string>
     <string name="spaces__classNew__guideTitle">What the grade changes</string>
@@ -913,7 +913,7 @@
     <string name="spaces__how__title">How spaces work</string>
     <string name="spaces__how__join">Join adds you at once. Ask to join sends a request; the button reads Asked until answered.</string>
     <string name="spaces__how__ages">Age groups stay apart: under-16s see only under-16 spaces; adults see one only if its owner opened it to everybody.</string>
-    <string name="spaces__how__classes">Class spaces never show here; pupils and teachers find them under Joined.</string>
+    <string name="spaces__how__classes">Class spaces never show here; students and teachers find them under Joined.</string>
     <!-- %1 = count -->
     <plurals name="spaces__seeAll">
         <item quantity="one">See %1$s space</item>

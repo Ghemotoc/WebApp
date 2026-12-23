@@ -23,7 +23,7 @@
     <string name="appearance__highContrastDeviceHint">This device already asks for more contrast, so it stays on.</string>
     <string name="appearance__on">On</string>
     <string name="appearance__off">Off</string>
-    <string name="appearance__nightNote">Night mode keeps the theme colour on black.</string>
+    <string name="appearance__nightNote">Night mode keeps the theme color on black.</string>
     <string name="appearance__saving">Saving…</string>
     <string name="appearance__saved">Saved on every device you log in on.</string>
     <string name="appearance__saveFailed">Saved on this device only. Try again later to save it to the account.</string>

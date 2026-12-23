@@ -116,8 +116,8 @@
     <string name="hub__hub__calls__closesToday">Closes today</string>
     <string name="hub__hub__calls__paid">Paid</string>
     <!-- %1 = title -->
-    <string name="hub__hub__calls__openLabel">%1$s (opens the organiser’s page in a new tab)</string>
-    <string name="hub__hub__calls__outsideNote">From outside organisers. Read their rules before sending.</string>
+    <string name="hub__hub__calls__openLabel">%1$s (opens the organizer’s page in a new tab)</string>
+    <string name="hub__hub__calls__outsideNote">From outside organizers. Read their rules before sending.</string>
     <string name="hub__hub__calls__loadFailed">Couldn’t load calls for submissions. Try again.</string>
     <string name="hub__hub__calls__intro">Magazines and anthologies looking for writers.</string>
     <string name="hub__hub__calls__empty">No calls open right now.</string>
@@ -450,10 +450,10 @@
     <string name="hub__resources__guides__heading">How-to guides</string>
     <!-- %1 = productName -->
     <string name="hub__resources__guides__intro">Step-by-step help with using %1$s.</string>
-    <string name="hub__resources__guides__none">Guides are coming. The Help centre has answers meanwhile.</string>
+    <string name="hub__resources__guides__none">Guides are coming. The Help center has answers meanwhile.</string>
     <string name="hub__resources__guides__loadFailed">Couldn’t load the guides. Try again.</string>
     <string name="hub__resources__more__heading">More help</string>
-    <string name="hub__resources__more__helpTitle">Help centre</string>
+    <string name="hub__resources__more__helpTitle">Help center</string>
     <string name="hub__resources__more__helpLine">Answers to common questions</string>
     <string name="hub__resources__more__guidelinesTitle">Community guidelines</string>
     <string name="hub__resources__more__guidelinesLine">What’s allowed and what isn’t</string>

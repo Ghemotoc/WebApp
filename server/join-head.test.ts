@@ -137,7 +137,7 @@ describe('joinHeadTags', () => {
     expect(metaContent(tags, 'name', 'twitter:title')).toBe(words.title);
     expect(metaContent(tags, 'name', 'twitter:description')).toBe(words.description);
     expect(metaContent(tags, 'property', 'og:image')).toBe(joinCard.url);
-    expect(metaContent(tags, 'property', 'og:locale')).toBe('en_GB');
+    expect(metaContent(tags, 'property', 'og:locale')).toBe('en_US');
     expect(tags).toContain('<link rel="canonical" href="https://example.test/sign-up">');
     expect(tags).not.toContain('noindex');
   });

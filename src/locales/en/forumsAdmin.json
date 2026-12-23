@@ -28,9 +28,9 @@
   "parent": "Sits in",
   "noParent": "Nothing: it is a category",
   "position": "Order",
-  "positionHint": "Lower numbers come first among its neighbours.",
+  "positionHint": "Lower numbers come first among its neighbors.",
   "pinCategory": "Pin it to the top of the forum index",
-  "accent": "Colour",
+  "accent": "Color",
   "accents": {
     "plum": "Plum",
     "sky": "Sky",

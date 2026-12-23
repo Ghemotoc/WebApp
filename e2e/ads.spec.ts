@@ -102,7 +102,7 @@ test.describe('Ad slots', () => {
     await why.focus();
     await page.keyboard.press('Enter');
     await expect(why).toHaveAttribute('aria-expanded', 'true');
-    await expect(ad.getByText(/Ads are never personalised, for anyone/)).toBeVisible();
+    await expect(ad.getByText(/Ads are never personalized, for anyone/)).toBeVisible();
   });
 
   test('Read shows a wide banner after the first row and a second one lower down', async ({

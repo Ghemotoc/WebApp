@@ -369,7 +369,7 @@
     <!-- %1 = time, %2 = reason -->
     <string name="forums__signature__changeRequested">A moderator asked for a new signature by %1$s: “%2$s” Otherwise it’s removed.</string>
     <!-- %1 = time, %2 = reason -->
-    <string name="forums__signature__bannerChangeRequested">A moderator asked for a new banner by %1$s: “%2$s” Otherwise it’s removed and the colour returns.</string>
+    <string name="forums__signature__bannerChangeRequested">A moderator asked for a new banner by %1$s: “%2$s” Otherwise it’s removed and the color returns.</string>
     <string name="forums__rank__chipTitle">Writing rank, from published chapters and words</string>
     <string name="forums__rank__prefix">Writing rank:</string>
     <string name="forums__rank__names__new_writer">New writer</string>

@@ -66,7 +66,7 @@
   },
   "review": {
     "heading": "Review queue",
-    "intro": "Tick every check before approving. Your name and the time go on the campaign.",
+    "intro": "Select every check before approving. Your name and the time go on the campaign.",
     "empty": "Nothing is waiting for review.",
     "summary": "{{sponsor}} · {{placement}} · {{dates}}",
     "checksLegend": "Checks",
@@ -124,7 +124,7 @@
     "category": "Category it sponsors",
     "contest": "Contest it sponsors",
     "targeting": "Show it on pages with",
-    "targetingHint": "Nothing ticked in a row means any page.",
+    "targetingHint": "Nothing selected in a row means any page.",
     "targetCategories": "Category",
     "targetLanguages": "Language",
     "targetTags": "Tags (separated by commas)",
@@ -195,7 +195,7 @@
     "not_valid": "Something isn’t filled in correctly. Check the fields and try again.",
     "already_listed": "That is already on the list.",
     "incomplete": "The campaign isn’t complete yet. Fix the points below.",
-    "checks_missing": "Tick every check before you approve.",
+    "checks_missing": "Select every check before you approve.",
     "picture_not_checked": "The picture hasn’t been approved by a moderator yet.",
     "state": "The campaign changed since you opened it. The page now shows its current state.",
     "wrong_type": "Choose a JPEG, PNG or WebP picture.",
@@ -221,9 +221,9 @@
     "intro": "Book sponsors into slots here. Ad-network ads need no booking; they fill what’s left. Every public page has at most 2 ad slots; class spaces have none.",
     "orderHeading": "How each slot is filled, every time a page loads",
     "order": {
-      "booked": "A direct sponsor booked for that slot and those dates, when the page matches the booking’s category, tag and language. Labelled “Sponsored” with the sponsor’s name.",
+      "booked": "A direct sponsor booked for that slot and those dates, when the page matches the booking’s category, tag and language. Labeled “Sponsored” with the sponsor’s name.",
       "house": "A house ad for our own contests or landing pages, when one is scheduled for that slot.",
-      "network": "The ad network, automatically, only if it’s switched on and never personalises. Labelled “Ad”.",
+      "network": "The ad network, automatically, only if it’s switched on and never personalizes. Labeled “Ad”.",
       "fallback": "Otherwise a house ad, so the slot is never empty and the page never jumps."
     },
     "gridHeading": "Slot inventory, next 6 weeks",
@@ -298,7 +298,7 @@
     "categories": "Category",
     "tags": "Tags, separated by commas",
     "languages": "Language",
-    "anyNote": "Nothing ticked in a row means any. On pages that don’t match, the slot moves to step 2.",
+    "anyNote": "Nothing selected in a row means any. On pages that don’t match, the slot moves to step 2.",
     "submit": "Check and book",
     "rule": "One sponsor per slot per date.",
     "done": "Booked. The grid shows it now.",
@@ -309,10 +309,10 @@
     "anyPage": "Any page",
     "cancel": "Cancel booking",
     "cancelNamed": "Cancel booking: {{campaign}}",
-    "cancelReason": "Why it’s cancelled",
+    "cancelReason": "Why it’s canceled",
     "confirmCancel": "Cancel it",
     "keep": "Keep it",
-    "cancelled": "Cancelled. The slot is free on those days."
+    "cancelled": "Canceled. The slot is free on those days."
   },
   "houseAds": {
     "eyebrow": "House ads",

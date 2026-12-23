@@ -35,7 +35,7 @@
     <string name="auth__signUp__errors__passwordTooShort">Use at least 10 characters.</string>
     <string name="auth__signUp__errors__passwordsDiffer">Passwords don’t match. Type the same one twice.</string>
     <string name="auth__signUp__errors__passwordLeaked">This password was in a data leak. Choose another.</string>
-    <string name="auth__signUp__errors__termsNotAccepted">Tick the box to accept the Terms and confirm reading the Privacy notice.</string>
+    <string name="auth__signUp__errors__termsNotAccepted">Select the box to accept the Terms and confirm reading the Privacy notice.</string>
     <string name="auth__signUp__errors__refused">Couldn’t create the account. Check the answers, then try again.</string>
     <string name="auth__signUp__errors__weakPassword">Use at least 10 characters.</string>
     <string name="auth__signUp__errors__tooManyAttempts">Too many tries. Wait a few minutes.</string>
@@ -60,7 +60,7 @@
     <string name="auth__signUp__sent__waitlistHeading">You’re on the list</string>
     <!-- %1 = email -->
     <string name="auth__signUp__sent__waitlistBody">Link sent to %1$s. Open it to keep the place.</string>
-    <string name="auth__signUp__sent__waitlistNext">We’ll email when the place comes up. Meanwhile, log in to pick an avatar and favourite genres.</string>
+    <string name="auth__signUp__sent__waitlistNext">We’ll email when the place comes up. Meanwhile, log in to pick an avatar and favorite genres.</string>
     <string name="auth__signUp__refusal__heading">Can’t create an account right now.</string>
     <string name="auth__signUp__refusal__under13">Nothing typed was kept. Try again from age 13.</string>
     <string name="auth__signUp__refusal__adultsOnly">Adults only for now. Younger people can join later, from their country’s minimum age. Nothing typed was kept.</string>

@@ -87,7 +87,7 @@ test.describe('ratings and labels (S1-E3-06)', () => {
     ).toBeVisible();
     // 16+ also asks why (SPONSORS-f).
     await expect(
-      page.getByText('Tick at least one reason for the Young Adult or Adult rating.'),
+      page.getByText('Select at least one reason for the Young Adult or Adult rating.'),
     ).toBeVisible();
     await page.getByRole('checkbox', { name: 'Dark themes' }).check();
     await page

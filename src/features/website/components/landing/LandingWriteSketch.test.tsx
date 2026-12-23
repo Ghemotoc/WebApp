@@ -103,7 +103,7 @@ describe('LandingWriteSketch', () => {
       'Italic',
       'Poem title',
       'Stanza break',
-      'Centre',
+      'Center',
       'Link',
       'Undo',
       'More formatting',
@@ -125,8 +125,8 @@ describe('LandingWriteSketch', () => {
   it('sets a poem in the centre with Centre', async () => {
     const storyField = await drawSketch();
     fireEvent.click(screen.getByRole('radio', { name: 'Poem' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Centre' }));
-    expect(screen.getByRole('button', { name: 'Centre' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Center' }));
+    expect(screen.getByRole('button', { name: 'Center' })).toHaveAttribute('aria-pressed', 'true');
     expect(storyFrame(storyField)).toHaveClass('tmc-poem--centre');
   });
 

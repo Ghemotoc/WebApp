@@ -4,7 +4,7 @@
  * What it proves:
  * - At a glance has Download; it opens "Download the Atlas" with every part ticked, Pictures and
  *   Private notes on, and no plan notice (V87, Robert, 12 Dec 2026);
- * - pressing Download PDF with no part ticked says "Tick at least one part." and makes nothing;
+ * - pressing Download PDF with no part ticked says "Select at least one part." and makes nothing;
  * - with Cast ticked it saves "<title> Atlas <date>.pdf" on the device;
  * - for a story in a series, "Whole series" is chosen and the file is named after the series;
  * - the open dialog passes axe at 390, 768 and 1440 px, by day and at night, in Romanian and
@@ -107,7 +107,7 @@ test.describe('Download the Atlas (PREMIUM-3)', () => {
       await dialog.getByRole('checkbox', { name: part }).uncheck();
     }
     await dialog.getByRole('button', { name: 'Download PDF' }).click();
-    await expect(dialog.getByText('Tick at least one part.')).toBeVisible();
+    await expect(dialog.getByText('Select at least one part.')).toBeVisible();
     await dialog.getByRole('checkbox', { name: 'Cast' }).check();
     const saving = page.waitForEvent('download');
     await dialog.getByRole('button', { name: 'Download PDF' }).click();

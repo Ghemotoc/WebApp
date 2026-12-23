@@ -17873,6 +17873,14 @@ export type Database = {
       end_my_comment_pause: { Args: { story_slug: string }; Returns: Json };
       end_my_session: { Args: { target_session_id: string }; Returns: boolean };
       ends_with_staff_suffix: { Args: { candidate: string }; Returns: boolean };
+      english_spelling_pairs: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          american: string;
+          british: string;
+        }[];
+      };
+      english_spellings: { Args: { folded_text: string }; Returns: string[] };
       enter_contest: {
         Args: { story_slug: string; target_contest_id: string };
         Returns: undefined;
@@ -21691,6 +21699,7 @@ export type Database = {
         Returns: Json;
       };
       search_like_pattern: { Args: { term: string }; Returns: string };
+      search_like_patterns: { Args: { term: string }; Returns: string[] };
       search_name_is_close: {
         Args: { folded_name: string; folded_term: string };
         Returns: boolean;

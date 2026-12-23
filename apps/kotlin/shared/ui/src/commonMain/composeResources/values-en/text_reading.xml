@@ -500,7 +500,7 @@
     <string name="reading__footnote__back">Back</string>
     <!-- %1 = number -->
     <string name="reading__footnote__backLabel">Back to the text, note %1$s</string>
-    <string name="reading__classicCredit__licenceLabel">Licence:</string>
+    <string name="reading__classicCredit__licenceLabel">License:</string>
     <string name="reading__classicCredit__licence__cc_by_sa_4">CC BY-SA 4.0</string>
     <string name="reading__classicCredit__licence__cc0">CC0 (public domain)</string>
     <string name="reading__classicCredit__licence__public_domain_transcription">Public-domain transcription</string>
@@ -526,9 +526,9 @@
     <string name="reading__missingParts__navigationPlace">%1$s of %2$s in the library</string>
     <!-- %1 = have, %2 = count -->
     <plurals name="reading__missingParts__summary">
-        <item quantity="one">%1$s of %2$s part is in the library. The rest show greyed out.</item>
-        <item quantity="few">%1$s of %2$s parts are in the library. The rest show greyed out.</item>
-        <item quantity="other">%1$s of %2$s parts are in the library. The rest show greyed out.</item>
+        <item quantity="one">%1$s of %2$s part is in the library. The rest show grayed out.</item>
+        <item quantity="few">%1$s of %2$s parts are in the library. The rest show grayed out.</item>
+        <item quantity="other">%1$s of %2$s parts are in the library. The rest show grayed out.</item>
     </plurals>
     <!-- %1 = have, %2 = count -->
     <plurals name="reading__missingParts__readerSummary">

@@ -200,7 +200,7 @@ describe('LegalCentrePage', () => {
     expect(
       screen.getByRole('heading', { name: 'There’s no document at this address' }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: 'Legal centre' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Legal center' })).toBeInTheDocument();
   });
 });
 

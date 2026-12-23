@@ -12,6 +12,7 @@
  * 3. The other languages' folders (src/locales/sv/ and so on; S1-E18-01): the rules are in
  *    scripts/check-other-languages.ts. A language may be half done; only one that is listed as
  *    complete must have every text.
+ * 4. English text uses American spelling (S1-E18-19): scripts/check-american-spelling.ts.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -19,6 +20,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { normaliseRomanianLetters } from '../src/lib/romanian-text';
 
+import { findBritishSpellings } from './check-american-spelling';
 import {
   compareLanguage,
   completeLanguages,
@@ -151,6 +153,7 @@ export function checkLocales(localesFolder: string): TranslationProblem[] {
     }
     problems.push(...findMissingKeys(namespace, romanian, english));
     problems.push(...findCedillaLetters(namespace, romanian));
+    problems.push(...findBritishSpellings(namespace, english));
   }
 
   return problems;
@@ -186,7 +189,9 @@ function main(): void {
   // Warnings first: they never fail the build, but a translator wants to see them.
   for (const warning of others.warnings) console.warn(`warning: ${warning}`);
   if (problems.length === 0) {
-    console.log('i18n check passed: ro and en have the same keys and Romanian uses ș and ț.');
+    console.log(
+      'i18n check passed: ro and en have the same keys, Romanian uses ș and ț and English uses American spelling.',
+    );
     return;
   }
   console.error(`i18n check failed with ${problems.length} problem(s):`);

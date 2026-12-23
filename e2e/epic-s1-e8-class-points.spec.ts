@@ -370,7 +370,7 @@ test.describe('epic S1-E8 class points journeys (S1-E8-QA2)', () => {
 
     // Step 2: the teacher ends it and scores each entrant.
     const teacher = await openAs(browser, 'teacher', `/spaces/${classSlug}`);
-    await expect(teacher.getByText(/^3 of \d+ pupils entered\./)).toBeVisible();
+    await expect(teacher.getByText(/^3 of \d+ students entered\./)).toBeVisible();
     await teacher.getByRole('button', { name: 'End the competition now' }).click();
     await teacher.getByRole('button', { name: 'End it' }).click();
     await teacher.getByRole('link', { name: 'Assess the entries' }).click();

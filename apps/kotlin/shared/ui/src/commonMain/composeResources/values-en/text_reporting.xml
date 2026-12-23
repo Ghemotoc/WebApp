@@ -80,7 +80,7 @@
     <string name="reporting__reasons__copied_published_work__label">Copied from a published work</string>
     <string name="reporting__reasons__copied_published_work__hint">Text taken from a published book or article.</string>
     <string name="reporting__reasons__undisclosed_ai__label">Missing AI label</string>
-    <string name="reporting__reasons__undisclosed_ai__hint">Written with AI but not labelled AI-assisted.</string>
+    <string name="reporting__reasons__undisclosed_ai__hint">Written with AI but not labeled AI-assisted.</string>
     <string name="reporting__reasons__other__label">Other</string>
     <string name="reporting__reasons__other__hint">Something else. Tell us below.</string>
     <string name="reporting__copied__legend">Where was it copied from? (optional)</string>

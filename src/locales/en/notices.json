@@ -29,7 +29,7 @@
       "explanation_too_long": "Keep it to {{max}} characters.",
       "name_missing": "Write a name.",
       "email_invalid": "Write an email we can reply to, like name@example.com.",
-      "good_faith_missing": "Tick the good-faith statement to send.",
+      "good_faith_missing": "Select the good-faith statement to send.",
       "authority_missing": "Name the authority sending the order."
     },
     "kindPlaceholder": "Pick one"
@@ -40,8 +40,8 @@
     "authority": "Issuing authority",
     "orderReference": "The order’s reference",
     "orderText": "The order, or a summary of it",
-    "orderTextHint": "Paste the order’s text, or summarise it and say where to read it.",
-    "email": "Email for the acknowledgement",
+    "orderTextHint": "Paste the order’s text, or summarize it and say where to read it.",
+    "email": "Email for the acknowledgment",
     "emailHint": "We confirm receipt, with the time, at once.",
     "send": "Send removal order"
   },

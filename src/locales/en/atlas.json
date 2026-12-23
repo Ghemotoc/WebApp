@@ -419,11 +419,11 @@
       "born": "b. {{year}}",
       "offMap": "Not on the map yet: {{names}}",
       "key": "Solid: family and allies. Dotted: love and other. Dashed: conflict. Fine dots: lineage. Choose a person to open their sheet; the list below shows the same links.",
-      "readerKey": "Each category has its colour. Solid: family and allies. Dotted: love and other. Dashed: conflict. Fine dots: lineage.",
-      "coloursButton": "Category colours",
-      "coloursIntro": "Pick a colour per category. The map and list follow.",
-      "colourFor": "Colour for {{category}}",
-      "colourFailed": "The colour wasn’t saved. Try again.",
+      "readerKey": "Each category has its color. Solid: family and allies. Dotted: love and other. Dashed: conflict. Fine dots: lineage.",
+      "coloursButton": "Category colors",
+      "coloursIntro": "Pick a color per category. The map and list follow.",
+      "colourFor": "Color for {{category}}",
+      "colourFailed": "The color wasn’t saved. Try again.",
       "swatches": {
         "blue": "Blue",
         "pink": "Pink",
@@ -457,7 +457,7 @@
       "back": "Go back",
       "save": "Save anyway"
     },
-    "otherWay": "The other way round",
+    "otherWay": "The other way around",
     "views": {
       "legend": "View",
       "map": "Map",
@@ -472,7 +472,7 @@
       "world": "World and places",
       "magic": "Magic and rules",
       "cosmology": "Cosmology and belief",
-      "factions": "Factions and organisations",
+      "factions": "Factions and organizations",
       "history": "History",
       "glossary": "Glossary",
       "themes": "Themes",
@@ -811,12 +811,12 @@
     },
     "empty": {
       "open": "Nothing open.",
-      "done": "Nothing ticked off yet.",
+      "done": "Nothing done yet.",
       "all": "No notes yet. Add one above."
     },
     "doneNamed": "Done: {{body}}",
     "doneOn": "Done on {{date}}.",
-    "tickFailed": "Couldn’t save the tick. Try again.",
+    "tickFailed": "Couldn’t save the change. Try again.",
     "body": "Note",
     "outcome": "Action or outcome",
     "outcomeHint": "What you decided or did.",
@@ -953,7 +953,7 @@
         "timeline": "Timeline",
         "marketing": "Marketing"
       },
-      "noneTicked": "Tick a part of the plan to see results."
+      "noneTicked": "Select a part of the plan to see results."
     }
   },
   "links": {
@@ -1152,11 +1152,11 @@
       "nameHint": "Up to 120 characters. Shows on each book and the series page.",
       "nameRequired": "Give the series a name.",
       "nameTooLong": "Series names stop at 120 characters.",
-      "suggestionTwo": "Two plans already name this series “{{name}}”. Both books are ticked below.",
-      "suggestion": "{{count}} plans already name this series “{{name}}”. Their books are ticked below.",
+      "suggestionTwo": "Two plans already name this series “{{name}}”. Both books are selected below.",
+      "suggestion": "{{count}} plans already name this series “{{name}}”. Their books are selected below.",
       "books": "Stories in the series, in order",
       "booksNote": "Stories on this account. Each fits one series.",
-      "booksRequired": "Tick at least one story.",
+      "booksRequired": "Select at least one story.",
       "inOther": "In “{{name}}”",
       "earlier": "Earlier: {{title}}",
       "later": "Later: {{title}}",
@@ -1403,7 +1403,7 @@
       "chapterPlans": "Summary, status and scenes for each chapter",
       "marketing": "Blurb, pitch and audience"
     },
-    "partsRequired": "Tick at least one part.",
+    "partsRequired": "Select at least one part.",
     "pictures": "Pictures",
     "picturesNote": "Only checked pictures. Others show initials.",
     "private": "Private notes",

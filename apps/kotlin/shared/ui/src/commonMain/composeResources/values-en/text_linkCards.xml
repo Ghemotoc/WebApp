@@ -31,7 +31,7 @@
     <string name="linkCards__card__chapterKinds__appendix">Appendix</string>
     <string name="linkCards__card__chapterKinds__notes">Notes</string>
     <string name="linkCards__card__chapterKinds__glossary">Glossary</string>
-    <string name="linkCards__card__chapterKinds__acknowledgements">Acknowledgements</string>
+    <string name="linkCards__card__chapterKinds__acknowledgements">Acknowledgments</string>
     <string name="linkCards__card__chapterKinds__references">References</string>
     <string name="linkCards__card__chapterKinds__part">Part</string>
     <string name="linkCards__card__chapterKinds__interlude">Interlude</string>

@@ -68,6 +68,6 @@
     <string name="legal__country__columns__blocked">Blocked under</string>
     <string name="legal__questions__heading">Questions or a report?</string>
     <string name="legal__questions__report">Want to report illegal content? Anyone can use &lt;report&gt;the report form&lt;/report&gt;.</string>
-    <string name="legal__centreName">Legal centre</string>
+    <string name="legal__centreName">Legal center</string>
     <string name="legal__sideColumnLabel">About this document</string>
 </resources>

@@ -113,7 +113,7 @@
     },
     "undisclosed_ai": {
       "label": "Missing AI label",
-      "hint": "Written with AI but not labelled AI-assisted."
+      "hint": "Written with AI but not labeled AI-assisted."
     },
     "other": {
       "label": "Other",

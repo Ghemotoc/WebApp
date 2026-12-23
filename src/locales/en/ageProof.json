@@ -35,7 +35,7 @@
   "whose": {
     "legend": "Whose ID",
     "own": "Own ID",
-    "ownLine": "Passport, ID card, licence, birth certificate or school card.",
+    "ownLine": "Passport, ID card, driver’s license, birth certificate or school card.",
     "guardian": "A parent’s or guardian’s",
     "guardianLine": "They send their ID and the birth certificate."
   },
@@ -43,7 +43,7 @@
     "label": "Document",
     "passport": "Passport",
     "id_card": "ID card",
-    "driving_licence": "Driving licence",
+    "driving_licence": "Driver’s license",
     "birth_certificate": "Birth certificate",
     "school_card": "School card with the date of birth"
   },
@@ -115,7 +115,7 @@
     "idLabel": "Parent or guardian ID",
     "certificateLabel": "Birth certificate of {{name}}",
     "tick": "I’m the parent or guardian of {{name}}.",
-    "tickNeeded": "Tick this to send.",
+    "tickNeeded": "Select this to send.",
     "send": "Send",
     "sending": "Sending…",
     "notForMe": "Not for me",

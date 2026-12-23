@@ -445,12 +445,12 @@
     <!-- %1 = names -->
     <string name="atlas__connections__map__offMap">Not on the map yet: %1$s</string>
     <string name="atlas__connections__map__key">Solid: family and allies. Dotted: love and other. Dashed: conflict. Fine dots: lineage. Choose a person to open their sheet; the list below shows the same links.</string>
-    <string name="atlas__connections__map__readerKey">Each category has its colour. Solid: family and allies. Dotted: love and other. Dashed: conflict. Fine dots: lineage.</string>
-    <string name="atlas__connections__map__coloursButton">Category colours</string>
-    <string name="atlas__connections__map__coloursIntro">Pick a colour per category. The map and list follow.</string>
+    <string name="atlas__connections__map__readerKey">Each category has its color. Solid: family and allies. Dotted: love and other. Dashed: conflict. Fine dots: lineage.</string>
+    <string name="atlas__connections__map__coloursButton">Category colors</string>
+    <string name="atlas__connections__map__coloursIntro">Pick a color per category. The map and list follow.</string>
     <!-- %1 = category -->
-    <string name="atlas__connections__map__colourFor">Colour for %1$s</string>
-    <string name="atlas__connections__map__colourFailed">The colour wasn’t saved. Try again.</string>
+    <string name="atlas__connections__map__colourFor">Color for %1$s</string>
+    <string name="atlas__connections__map__colourFailed">The color wasn’t saved. Try again.</string>
     <string name="atlas__connections__map__swatches__blue">Blue</string>
     <string name="atlas__connections__map__swatches__pink">Pink</string>
     <string name="atlas__connections__map__swatches__yellow">Yellow</string>
@@ -483,7 +483,7 @@
     <string name="atlas__connections__clash__explain">“%1$s” is already there. Saving adds “%2$s” too; both show everywhere.</string>
     <string name="atlas__connections__clash__back">Go back</string>
     <string name="atlas__connections__clash__save">Save anyway</string>
-    <string name="atlas__connections__otherWay">The other way round</string>
+    <string name="atlas__connections__otherWay">The other way around</string>
     <string name="atlas__connections__views__legend">View</string>
     <string name="atlas__connections__views__map">Map</string>
     <string name="atlas__connections__views__tree">Family tree</string>
@@ -494,7 +494,7 @@
     <string name="atlas__bible__presets__world">World and places</string>
     <string name="atlas__bible__presets__magic">Magic and rules</string>
     <string name="atlas__bible__presets__cosmology">Cosmology and belief</string>
-    <string name="atlas__bible__presets__factions">Factions and organisations</string>
+    <string name="atlas__bible__presets__factions">Factions and organizations</string>
     <string name="atlas__bible__presets__history">History</string>
     <string name="atlas__bible__presets__glossary">Glossary</string>
     <string name="atlas__bible__presets__themes">Themes</string>
@@ -850,13 +850,13 @@
     <!-- %1 = count -->
     <string name="atlas__ideas__filters__all">Both (%1$s)</string>
     <string name="atlas__ideas__empty__open">Nothing open.</string>
-    <string name="atlas__ideas__empty__done">Nothing ticked off yet.</string>
+    <string name="atlas__ideas__empty__done">Nothing done yet.</string>
     <string name="atlas__ideas__empty__all">No notes yet. Add one above.</string>
     <!-- %1 = body -->
     <string name="atlas__ideas__doneNamed">Done: %1$s</string>
     <!-- %1 = date -->
     <string name="atlas__ideas__doneOn">Done on %1$s.</string>
-    <string name="atlas__ideas__tickFailed">Couldn’t save the tick. Try again.</string>
+    <string name="atlas__ideas__tickFailed">Couldn’t save the change. Try again.</string>
     <string name="atlas__ideas__body">Note</string>
     <string name="atlas__ideas__outcome">Action or outcome</string>
     <string name="atlas__ideas__outcomeHint">What you decided or did.</string>
@@ -968,7 +968,7 @@
     <string name="atlas__search__side__parts__ideas">Questions and ideas</string>
     <string name="atlas__search__side__parts__timeline">Timeline</string>
     <string name="atlas__search__side__parts__marketing">Marketing</string>
-    <string name="atlas__search__side__noneTicked">Tick a part of the plan to see results.</string>
+    <string name="atlas__search__side__noneTicked">Select a part of the plan to see results.</string>
     <!-- %1 = count -->
     <plurals name="atlas__search__tooShort">
         <item quantity="one">Type at least %1$s letter to search.</item>
@@ -1170,12 +1170,12 @@
     <string name="atlas__series__dialog__nameRequired">Give the series a name.</string>
     <string name="atlas__series__dialog__nameTooLong">Series names stop at 120 characters.</string>
     <!-- %1 = name -->
-    <string name="atlas__series__dialog__suggestionTwo">Two plans already name this series “%1$s”. Both books are ticked below.</string>
+    <string name="atlas__series__dialog__suggestionTwo">Two plans already name this series “%1$s”. Both books are selected below.</string>
     <!-- %1 = count, %2 = name -->
-    <string name="atlas__series__dialog__suggestion">%1$s plans already name this series “%2$s”. Their books are ticked below.</string>
+    <string name="atlas__series__dialog__suggestion">%1$s plans already name this series “%2$s”. Their books are selected below.</string>
     <string name="atlas__series__dialog__books">Stories in the series, in order</string>
     <string name="atlas__series__dialog__booksNote">Stories on this account. Each fits one series.</string>
-    <string name="atlas__series__dialog__booksRequired">Tick at least one story.</string>
+    <string name="atlas__series__dialog__booksRequired">Select at least one story.</string>
     <!-- %1 = name -->
     <string name="atlas__series__dialog__inOther">In “%1$s”</string>
     <!-- %1 = title -->
@@ -1455,7 +1455,7 @@
     <string name="atlas__download__partNote__storyline">Events on the timeline, earliest first</string>
     <string name="atlas__download__partNote__chapterPlans">Summary, status and scenes for each chapter</string>
     <string name="atlas__download__partNote__marketing">Blurb, pitch and audience</string>
-    <string name="atlas__download__partsRequired">Tick at least one part.</string>
+    <string name="atlas__download__partsRequired">Select at least one part.</string>
     <string name="atlas__download__pictures">Pictures</string>
     <string name="atlas__download__picturesNote">Only checked pictures. Others show initials.</string>
     <string name="atlas__download__private">Private notes</string>

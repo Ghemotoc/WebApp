@@ -131,7 +131,7 @@ test.describe('usernames and pen names (S1-E2-04)', () => {
       .getByRole('navigation', { name: 'Settings sections' })
       .getByRole('link', { name: 'Account' })
       .click();
-    await expect(page.getByRole('link', { name: 'Open the Legal centre' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'Open the Legal center' })).toHaveAttribute(
       'href',
       '/legal/terms',
     );

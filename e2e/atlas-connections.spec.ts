@@ -323,7 +323,7 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     await page.context().close();
   });
 
-  test('a category colour picked under Category colours is kept for the story (CALM-9, E25)', async ({
+  test('a category colour picked under Category colors is kept for the story (CALM-9, E25)', async ({
     browser,
   }) => {
     const page = await openAs(browser, 'adult_writer', `${planAddress}/connections`);
@@ -335,8 +335,8 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
       'var(--atlas-swatch-orange)',
     );
     // Open the fold and pick Red for Conflict.
-    await page.getByText('Category colours', { exact: true }).click();
-    const conflictColours = page.getByRole('radiogroup', { name: 'Colour for Conflict' });
+    await page.getByText('Category colors', { exact: true }).click();
+    const conflictColours = page.getByRole('radiogroup', { name: 'Color for Conflict' });
     await expect(conflictColours.getByRole('radio', { name: 'Orange' })).toHaveAttribute(
       'aria-checked',
       'true',

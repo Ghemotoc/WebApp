@@ -106,7 +106,7 @@
     <string name="notifications__what__landingEntriesOpenGone">entries opened for a page you asked about, but the page is now gone.</string>
     <!-- %1 = title, %2 = time -->
     <string name="notifications__what__liveSessionSoon">“%1$s” starts at %2$s.</string>
-    <string name="notifications__what__liveSessionSoonGone">a live session you asked about was cancelled.</string>
+    <string name="notifications__what__liveSessionSoonGone">a live session you asked about was canceled.</string>
     <string name="notifications__what__homeCommentInvited">we’d like to show one of your comments on the home page. Only with your yes.</string>
     <!-- %1 = title -->
     <string name="notifications__what__contestCertificateIssued">a certificate from “%1$s” is in Certificates.</string>
@@ -210,7 +210,7 @@
     <string name="notifications__items__space_join_note">your note asking to join a space</string>
     <string name="notifications__items__reading_list">your bookshelf</string>
     <string name="notifications__items__class_point_note">your note with class points</string>
-    <string name="notifications__items__class_teacher_note">your note on a pupil’s work</string>
+    <string name="notifications__items__class_teacher_note">your note on a student’s work</string>
     <string name="notifications__items__class_competition">your class competition</string>
     <string name="notifications__items__story_series">your series name</string>
     <!-- %1 = item -->
@@ -294,7 +294,7 @@
     <string name="notifications__statementDecisions__public_note">a moderator added a note to your story.</string>
     <string name="notifications__statementDecisions__reporting_pause">a moderator paused reporting for a while.</string>
     <string name="notifications__statementDecisions__rating_raised">a moderator raised your story’s rating.</string>
-    <string name="notifications__statementDecisions__ai_label_added">a moderator labelled your story as AI-written.</string>
+    <string name="notifications__statementDecisions__ai_label_added">a moderator labeled your story as AI-written.</string>
     <string name="notifications__statementDecisions__title_hidden">a moderator hid your story’s title.</string>
     <string name="notifications__statementDecisions__cover_hidden">a moderator hid your story’s cover.</string>
     <string name="notifications__statementDecisions__contest_disqualified">staff disqualified your contest entry.</string>

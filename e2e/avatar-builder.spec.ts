@@ -85,7 +85,7 @@ test.describe('the avatar builder (ADMIN-2g)', () => {
     await section.getByRole('button', { name: 'Undo' }).click();
     await expect(swept).toHaveAttribute('aria-checked', 'true');
     await section.getByRole('radio', { name: 'Hairstyle: Bob' }).click();
-    await section.getByRole('radio', { name: 'Hair colour: Blue' }).click();
+    await section.getByRole('radio', { name: 'Hair color: Blue' }).click();
 
     // Glasses are on their own tab.
     await section.getByRole('tab', { name: 'Glasses and earrings' }).click();
@@ -96,9 +96,9 @@ test.describe('the avatar builder (ADMIN-2g)', () => {
     await expect(section.getByRole('tab')).toHaveCount(3);
     await expect(section.getByRole('tab', { name: /Clothes/ })).toHaveCount(0);
     await expect(section.getByRole('radio', { name: /^Top/ })).toHaveCount(0);
-    await section.getByRole('radio', { name: 'Background colour: Sky' }).click();
+    await section.getByRole('radio', { name: 'Background color: Sky' }).click();
     await section.getByRole('tab', { name: 'Face' }).click();
-    await expect(section.getByRole('radio', { name: 'Background colour: Sky' })).toHaveAttribute(
+    await expect(section.getByRole('radio', { name: 'Background color: Sky' })).toHaveAttribute(
       'aria-checked',
       'true',
     );

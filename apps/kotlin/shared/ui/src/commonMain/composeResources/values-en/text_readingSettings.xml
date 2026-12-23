@@ -5,7 +5,7 @@
     <string name="readingSettings__settings__paper">Paper</string>
     <string name="readingSettings__settings__papers__white">White</string>
     <string name="readingSettings__settings__papers__sepia">Sepia</string>
-    <string name="readingSettings__settings__papers__grey">Grey</string>
+    <string name="readingSettings__settings__papers__grey">Gray</string>
     <string name="readingSettings__settings__papers__black">Black</string>
     <string name="readingSettings__settings__nightMode">Night mode</string>
     <string name="readingSettings__settings__nightModeHint">Turns the whole page dark, paper included.</string>

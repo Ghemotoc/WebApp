@@ -14,7 +14,7 @@
     "remove": "Remove {{role}}",
     "removeLabel": "Remove {{role}} from @{{handle}}",
     "permissions": "Permissions",
-    "permissionsHint": "Ticking or unticking uses the reason above. Marking someone an intern takes picture review away.",
+    "permissionsHint": "Selecting or clearing uses the reason above. Marking someone an intern takes picture review away.",
     "noHandle": "(no username yet)",
     "changing": "Saving…",
     "changed": "Saved. It’s in the audit log.",
@@ -243,7 +243,7 @@
     "failures": {
       "no_such_account": "There is no account with that username.",
       "unreachable": "Couldn’t load the log. Try again.",
-      "intro": "Failed calls of the last 7 days, grouped by cause, most frequent first. To see them, search Calls by name with \"Only failures\" ticked.",
+      "intro": "Failed calls of the last 7 days, grouped by cause, most frequent first. To see them, search Calls by name with \"Only failures\" selected.",
       "none": "No call failed in the last 7 days.",
       "columns": {
         "call": "Call",
@@ -524,12 +524,12 @@
         "warning": "A warning is a record on the account. It doesn’t stop the person doing anything.",
         "suspension": "The account becomes read-only until the suspension ends.",
         "ban": "Closes the account for good: no sign-in, every session ends and the email can’t sign up again. Profile, stories, comments and posts are hidden from all but staff and kept as evidence, never deleted. Lifting the ban brings them back.",
-        "reset_pen_name": "The pen name is removed and the username shows instead. The person can choose a new pen name straight away; the old one stays in the audit log.",
+        "reset_pen_name": "The pen name is removed and the username shows instead. The person can choose a new pen name right away; the old one stays in the audit log.",
         "sign_out_everywhere": "Signs out every device on this account. Open pages keep working for up to an hour.",
         "approve_username": "Use this when the word checks refused a harmless name by mistake. The person then saves the name themselves.",
         "correct_birthday": "Use this only when the person asked for it. Pick the birthday they gave you; \"Not set\" removes it. A wrong date of birth is corrected in Member details.",
-        "withdraw_parental_consent": "Use this only when the parent or guardian asked us to. The account becomes read-only straight away and the writer is told; nothing is deleted.",
-        "withdraw_spotlight_consent": "Use this only when the parent or guardian asked us to. We stop suggesting the writer to other readers straight away and tell them; the account itself doesn’t change."
+        "withdraw_parental_consent": "Use this only when the parent or guardian asked us to. The account becomes read-only right away and the writer is told; nothing is deleted.",
+        "withdraw_spotlight_consent": "Use this only when the parent or guardian asked us to. We stop suggesting the writer to other readers right away and tell them; the account itself doesn’t change."
       },
       "howLong": "How long",
       "days_1": "24 hours",
@@ -819,7 +819,7 @@
   "waitlist": {
     "documentTitle": "Waitlist · {{productName}}",
     "heading": "Waitlist",
-    "intro": "Everyone who signed up without an invite waits here. Let people in one by one with the ticks, or in a wave: writers first, by country if you like. Each person gets a \"You’re in\" email and a notice in the app. Every admission goes to the audit log.",
+    "intro": "Everyone who signed up without an invite waits here. Let people in one by one with the check boxes, or in a wave: writers first, by country if you like. Each person gets a \"You’re in\" email and a notice in the app. Every admission goes to the audit log.",
     "notAllowed": "Only owners and admins can see the waiting list.",
     "loadFailed": "Couldn’t load the waiting list. Try again.",
     "loading": "Loading the waiting list…",
@@ -857,9 +857,9 @@
       "sizeLabel": "How many people",
       "sizeInvalid": "Type a whole number from 1 to 1,000.",
       "submit": "Let them in",
-      "confirm_one": "Let {{count}} person in now? They get the \"You’re in\" email straight away.",
-      "confirm_few": "Let {{count}} people in now? They get the \"You’re in\" email straight away.",
-      "confirm_other": "Let {{count}} people in now? They get the \"You’re in\" email straight away.",
+      "confirm_one": "Let {{count}} person in now? They get the \"You’re in\" email right away.",
+      "confirm_few": "Let {{count}} people in now? They get the \"You’re in\" email right away.",
+      "confirm_other": "Let {{count}} people in now? They get the \"You’re in\" email right away.",
       "confirmYes": "Yes, let them in"
     },
     "table": {
@@ -885,8 +885,8 @@
     "admitted_few": "{{count}} people let in. They have been emailed.",
     "admitted_other": "{{count}} people let in. They have been emailed.",
     "admitFailed": "Nobody was let in. Try again in a moment.",
-    "admitMarketClosed": "Nobody was let in: someone ticked comes from a country that isn’t open yet. They stay on the list until it opens.",
-    "admitUnderAge": "Nobody was let in: someone ticked is under their country’s minimum age today. Untick them and try again."
+    "admitMarketClosed": "Nobody was let in: someone selected comes from a country that isn’t open yet. They stay on the list until it opens.",
+    "admitUnderAge": "Nobody was let in: someone selected is under their country’s minimum age today. Clear them and try again."
   },
   "metrics": {
     "documentTitle": "Metrics · {{productName}}",
@@ -902,7 +902,7 @@
     "approximation": "Approximation",
     "targetsNote": "The targets are settings in the database, not fixed in the code.",
     "target": "Target {{target}} · {{progress}}% of the way",
-    "progressLabel": "Progress towards the target",
+    "progressLabel": "Progress toward the target",
     "notYet": "Not counted yet",
     "marketsHeading": "Writers who published, by country",
     "otherMarkets": "Other countries",
@@ -976,12 +976,12 @@
       "on": "On: events go to {{provider}}.",
       "off": "Off for now. It switches on once Plausible or Umami is chosen and its address is set.",
       "topEvents": "The top events are read in the tool’s own dashboard. We keep no copy of them here.",
-      "catalogueEyebrow": "Event catalogue",
+      "catalogueEyebrow": "Event catalog",
       "catalogueHeading": "One list of events",
       "catalogueBody": "Every event lives in docs/analytics-events.md with an object_action name, its properties and where it fires. No event carries personal data.",
-      "catalogueCount_one": "{{count}} event name in the code, and it is in the catalogue. A name that isn’t listed fails the tests.",
-      "catalogueCount_few": "{{count}} event names in the code, all in the catalogue. A name that isn’t listed fails the tests.",
-      "catalogueCount_other": "{{count}} event names in the code, all in the catalogue. A name that isn’t listed fails the tests."
+      "catalogueCount_one": "{{count}} event name in the code, and it is in the catalog. A name that isn’t listed fails the tests.",
+      "catalogueCount_few": "{{count}} event names in the code, all in the catalog. A name that isn’t listed fails the tests.",
+      "catalogueCount_other": "{{count}} event names in the code, all in the catalog. A name that isn’t listed fails the tests."
     },
     "compliance": {
       "eyebrow": "Compliance log",
@@ -1429,7 +1429,7 @@
       "rightsNoYear": "Original text, no year of death listed",
       "rightsValues": {
         "public_domain": "Public domain",
-        "signed_licence": "Signed licence",
+        "signed_licence": "Signed license",
         "made_for_platform": "Made for {{productName}}"
       },
       "notChecked": "Not checked",
@@ -1453,7 +1453,7 @@
         "translatorDiedYearHint": "Needed for a public-domain translation: it stays protected for 70 years after its translator’s death.",
         "rights": "Translation rights",
         "chooseOne": "Choose one",
-        "rightsHint": "Public domain, a signed licence, or made for {{productName}}. A translation has its own copyright.",
+        "rightsHint": "Public domain, a signed license, or made for {{productName}}. A translation has its own copyright.",
         "saveDraft": "Save as draft",
         "saving": "Saving…",
         "cancel": "Cancel"
@@ -1514,7 +1514,7 @@
       "heading": "Proof of age",
       "show": "Show the proof",
       "routeOwn": "Sent by the member",
-      "routeGuardian": "Sent by a parent or guardian, who ticked that they are the parent or guardian",
+      "routeGuardian": "Sent by a parent or guardian, who selected that they are the parent or guardian",
       "roles": {
         "guardian_id": "Parent or guardian ID",
         "birth_certificate": "Birth certificate"
@@ -1522,7 +1522,7 @@
       "kinds": {
         "passport": "Passport",
         "id_card": "ID card",
-        "driving_licence": "Driving licence",
+        "driving_licence": "Driver’s license",
         "birth_certificate": "Birth certificate",
         "school_card": "School card with the date of birth"
       },
@@ -1652,7 +1652,7 @@
       "revoked": "Revoked"
     },
     "student": "Student",
-    "programme": "Programme",
+    "programme": "Program",
     "result": "Result",
     "class": "Class",
     "school": "School",

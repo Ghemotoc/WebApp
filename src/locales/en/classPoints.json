@@ -4,7 +4,7 @@
     "pupilTitle_few": "{{count}} points to give this week",
     "pupilTitle_other": "{{count}} points to give this week",
     "teacherTitle": "Class points are on",
-    "teacherBody": "Pupils give points to classmates’ chapters. Only the teacher sees the totals.",
+    "teacherBody": "Students give points to classmates’ chapters. Only the teacher sees the totals.",
     "openTable": "Open class points",
     "loadFailed": "Couldn’t load class points. Try again.",
     "intro": "Give 1 to {{cap}} points at the end of a classmate’s chapter you liked. The writer sees points and note, never who gave them.",
@@ -27,7 +27,7 @@
   },
   "settings": {
     "title": "Points from classmates and the teacher",
-    "intro": "Each pupil gets {{budget}} points a week for classmates’ chapters, up to {{cap}} per chapter. The teacher gives points too. Only the teacher sees totals; nobody sees a ranking.",
+    "intro": "Each student gets {{budget}} points a week for classmates’ chapters, up to {{cap}} per chapter. The teacher gives points too. Only the teacher sees totals; nobody sees a ranking.",
     "isOn": "Class points are on.",
     "isOff": "Class points are off.",
     "turnOn": "Turn class points on",
@@ -82,7 +82,7 @@
     "teacher": {
       "shown": "Teacher points: {{points}}",
       "noteHeading": "Teacher’s note",
-      "noteAudience": "Only the pupil, the teacher and moderators read this note.",
+      "noteAudience": "Only the student, the teacher and moderators read this note.",
       "reportNote": "the teacher’s note",
       "pointsLabel": "Teacher points (0 to {{max}})",
       "noteLabel": "Private note (optional)",
@@ -110,11 +110,11 @@
     },
     "quoted": "“{{text}}”",
     "how": {
-      "line": "Class points: {{budget}} a week each, up to {{cap}} per chapter. A quiet thank you: pupils see no totals, lists or ranks."
+      "line": "Class points: {{budget}} a week each, up to {{cap}} per chapter. A quiet thank you: students see no totals, lists or ranks."
     },
     "about": {
       "title": "About these points",
-      "body": "Teacher points and notes work like marks on schoolwork: only you and the teacher see them, plus moderators if reported. No replies here; ask in the class threads.",
+      "body": "Teacher points and notes work like grades on schoolwork: only you and the teacher see them, plus moderators if reported. No replies here; ask in the class threads.",
       "openThreads": "Open the threads"
     }
   },
@@ -143,12 +143,12 @@
   "table": {
     "documentTitle": "Class points · {{name}}",
     "title": "Class points",
-    "intro": "Each pupil’s points from classmates and teacher, side by side. No ranking; nobody here sees who gave points.",
+    "intro": "Each student’s points from classmates and teacher, side by side. No ranking; nobody here sees who gave points.",
     "teacherOnly": "Only this class’s teacher sees this page.",
     "off": "Class points are off. Turn them on in class settings.",
     "openSettings": "Open class settings",
-    "empty": "No pupils in this class yet.",
-    "caption": "Points by pupil",
+    "empty": "No students in this class yet.",
+    "caption": "Points by student",
     "sortLabel": "Sort by",
     "sort": {
       "name": "Name",
@@ -156,7 +156,7 @@
       "teacher": "Teacher points"
     },
     "columns": {
-      "pupil": "Pupil",
+      "pupil": "Student",
       "class": "Class points",
       "teacher": "Teacher points",
       "work": "Chapters"
@@ -181,11 +181,11 @@
   },
   "staff": {
     "title": "Class points",
-    "intro": "Class points flags: a teacher’s report, or two pupils giving each other most of their points three weeks running. Opening the gifts shows the givers; that read goes in the audit log.",
+    "intro": "Class points flags: a teacher’s report, or two students giving each other most of their points three weeks running. Opening the gifts shows the givers; that read goes in the audit log.",
     "empty": "No open flags.",
     "kind": {
       "teacher_report": "Teacher’s report",
-      "pair": "Pupils swapping points"
+      "pair": "Students swapping points"
     },
     "flagClass": "Class: {{name}}",
     "flagChapter": "{{story}}, chapter {{number}}, by @{{handle}}",
@@ -221,7 +221,7 @@
   },
   "week": {
     "title": "This week",
-    "intro": "Totals for the class, never for one pupil here.",
+    "intro": "Totals for the class, never for one student here.",
     "given": "Class points given",
     "givenValue": "{{given}} of {{possible}}",
     "givenBar": "{{given}} of {{possible}} class points given",
@@ -245,9 +245,9 @@
       "teacher": "Teacher points",
       "class": "Class points"
     },
-    "region": "Class points by pupil",
+    "region": "Class points by student",
     "columns": {
-      "pupil": "Pupil",
+      "pupil": "Student",
       "teacher": "Teacher points",
       "class": "Class points",
       "notes": "Notes",
@@ -256,21 +256,21 @@
     "reportButton": "Report points",
     "reportButtonFor": "Report points: {{name}}",
     "shown": {
-      "name": "By pen name. No rank numbers: a guide, not a ranking. {{shown}} of {{count}} pupils.",
-      "teacher": "By teacher points. No rank numbers: a guide, not a ranking. {{shown}} of {{count}} pupils.",
-      "class": "By class points. No rank numbers: a guide, not a ranking. {{shown}} of {{count}} pupils."
+      "name": "By pen name. No rank numbers: a guide, not a ranking. {{shown}} of {{count}} students.",
+      "teacher": "By teacher points. No rank numbers: a guide, not a ranking. {{shown}} of {{count}} students.",
+      "class": "By class points. No rank numbers: a guide, not a ranking. {{shown}} of {{count}} students."
     },
     "showMore": "Show {{count}} more",
     "onlyYou": "Only you see this page",
     "boxHint": "This term. No rank numbers: a guide, not a ranking.",
     "whoTitle": "Who sees what",
-    "whoPupils": "Pupils see only points on their own chapters.",
+    "whoPupils": "Students see only points on their own chapters.",
     "whoGivers": "Who gave class points stays private; moderators can check after a report.",
     "whoModerators": "Moderators can remove gifts and tell the teacher the decision."
   },
   "pupilReport": {
     "title": "Report points · {{name}}",
-    "intro": "You don’t see who gave points. If a pupil’s class points look odd, report them: a moderator checks the givers and can remove gifts. The report goes in the class log.",
+    "intro": "You don’t see who gave points. If a student’s class points look odd, report them: a moderator checks the givers and can remove gifts. The report goes in the class log.",
     "why": "Why",
     "reasons": {
       "swapped": "Swapped between friends",
@@ -288,7 +288,7 @@
     "title": "Settings",
     "switchLabel": "Class points",
     "switchHint": "Off for every new class until the teacher turns it on.",
-    "perWeek": "Points a week for each pupil",
+    "perWeek": "Points a week for each student",
     "perChapter": "Most points to one chapter in a week",
     "weekStarts": "The week starts",
     "weekStartsValue": "Monday at 00:00"

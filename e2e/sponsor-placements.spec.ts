@@ -134,9 +134,9 @@ test.describe('Staff › Sponsors › Placements (S1-E12-05)', () => {
   test('cancelling a booking with a reason frees the slot', async ({ browser }) => {
     const page = await openPlacements(browser);
     await page.getByRole('button', { name: 'Cancel booking: Slot first' }).click();
-    await page.getByLabel('Why it’s cancelled').fill('The sponsor moved it');
+    await page.getByLabel('Why it’s canceled').fill('The sponsor moved it');
     await page.getByRole('button', { name: 'Cancel it', exact: true }).click();
-    await expect(page.getByText('Cancelled. The slot is free on those days.')).toBeVisible();
+    await expect(page.getByText('Canceled. The slot is free on those days.')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Cancel booking: Slot first' })).toHaveCount(0);
     await page.context().close();
   });

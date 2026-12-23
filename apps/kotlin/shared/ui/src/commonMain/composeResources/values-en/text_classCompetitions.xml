@@ -3,7 +3,7 @@
 <resources>
     <string name="classCompetitions__card__loadFailed">Couldn’t load the class competition. Try again.</string>
     <string name="classCompetitions__card__startTitle">Class competition</string>
-    <string name="classCompetitions__card__startBody">Set criteria, let pupils join and assess entries. The teacher confirms one Winner; nobody is ranked.</string>
+    <string name="classCompetitions__card__startBody">Set criteria, let students join and assess entries. The teacher confirms one Winner; nobody is ranked.</string>
     <string name="classCompetitions__card__needsGrade">Set the school year in class settings first.</string>
     <string name="classCompetitions__card__openSettings">Open class settings</string>
     <string name="classCompetitions__card__start">Start a class competition</string>
@@ -20,7 +20,7 @@
     <string name="classCompetitions__card__leave">Leave the competition</string>
     <string name="classCompetitions__card__joinNote">Joining is optional; nobody joins automatically. Class points guide the teacher, never decide the result.</string>
     <string name="classCompetitions__card__end">End the competition now</string>
-    <string name="classCompetitions__card__endConfirm">End it today? Pupils can’t join or leave after.</string>
+    <string name="classCompetitions__card__endConfirm">End it today? Students can’t join or leave after.</string>
     <string name="classCompetitions__card__endYes">End it</string>
     <string name="classCompetitions__card__assess">Assess the entries</string>
     <string name="classCompetitions__card__delete">Delete the competition</string>
@@ -40,15 +40,15 @@
     <string name="classCompetitions__card__picksYou">You pick one winner by these criteria.</string>
     <!-- %1 = count -->
     <plurals name="classCompetitions__card__entrants">
-        <item quantity="one">%1$s pupil joined</item>
-        <item quantity="few">%1$s pupils joined</item>
-        <item quantity="other">%1$s pupils joined</item>
+        <item quantity="one">%1$s student joined</item>
+        <item quantity="few">%1$s students joined</item>
+        <item quantity="other">%1$s students joined</item>
     </plurals>
     <!-- %1 = count, %2 = pupils -->
     <plurals name="classCompetitions__card__enteredSoFar">
-        <item quantity="one">%1$s of %2$s pupils entered. Scoring opens at close.</item>
-        <item quantity="few">%1$s of %2$s pupils entered. Scoring opens at close.</item>
-        <item quantity="other">%1$s of %2$s pupils entered. Scoring opens at close.</item>
+        <item quantity="one">%1$s of %2$s students entered. Scoring opens at close.</item>
+        <item quantity="few">%1$s of %2$s students entered. Scoring opens at close.</item>
+        <item quantity="other">%1$s of %2$s students entered. Scoring opens at close.</item>
     </plurals>
     <string name="classCompetitions__criteria__heading">What the teacher assesses</string>
     <!-- %1 = label -->
@@ -125,7 +125,7 @@
     <string name="classCompetitions__form__labelHint">For example “Language”.</string>
     <string name="classCompetitions__form__maxPoints">Most points</string>
     <string name="classCompetitions__form__description">Description</string>
-    <string name="classCompetitions__form__descriptionHint">One short sentence pupils can understand.</string>
+    <string name="classCompetitions__form__descriptionHint">One short sentence students can understand.</string>
     <string name="classCompetitions__form__outcomesLegend">Learning outcomes</string>
     <string name="classCompetitions__form__outcomesHint">What the work must show, as at school. 1 to 8 outcomes.</string>
     <!-- %1 = number, %2 = criterion -->
@@ -157,9 +157,9 @@
     <string name="classCompetitions__form__edit">Edit</string>
     <!-- %1 = number -->
     <string name="classCompetitions__form__editCriterion">Edit criterion %1$s</string>
-    <string name="classCompetitions__form__previewTitle">What pupils see</string>
+    <string name="classCompetitions__form__previewTitle">What students see</string>
     <string name="classCompetitions__form__winnerTitle">How the winner is picked</string>
-    <string name="classCompetitions__form__winnerBody">Score each entry by these criteria, then pick one Winner and any Finalists; the rest are Contestants. Class points show beside each pupil as a guide; the app never picks.</string>
+    <string name="classCompetitions__form__winnerBody">Score each entry by these criteria, then pick one Winner and any Finalists; the rest are Contestants. Class points show beside each student as a guide; the app never picks.</string>
     <!-- %1 = name, %2 = grade -->
     <string name="classCompetitions__form__winnerGrade">%1$s is grade %2$s: below grade 8, every entry is a Contestant.</string>
     <!-- %1 = name, %2 = grade -->
@@ -168,16 +168,16 @@
     <string name="classCompetitions__form__missingName">Give the competition a name.</string>
     <string name="classCompetitions__form__missingCriterion">Add a criterion with a name and at least one outcome.</string>
     <!-- %1 = name -->
-    <string name="classCompetitions__form__running">“%1$s” is running and pupils have entered, so it can’t change. One competition runs at a time.</string>
+    <string name="classCompetitions__form__running">“%1$s” is running and students have entered, so it can’t change. One competition runs at a time.</string>
     <string name="classCompetitions__form__seeRunning">See it on the class page</string>
-    <string name="classCompetitions__form__lead">Set the criteria pupils are judged by. Only the teacher sees this page.</string>
+    <string name="classCompetitions__form__lead">Set the criteria students are judged by. Only the teacher sees this page.</string>
     <string name="classCompetitions__form__detailsTitle">Details</string>
-    <string name="classCompetitions__form__detailsHint">The name pupils see, and when entries open and close.</string>
-    <string name="classCompetitions__form__criteriaHint">1 to 6 criteria. Pupils see each in full from the start.</string>
+    <string name="classCompetitions__form__detailsHint">The name students see, and when entries open and close.</string>
+    <string name="classCompetitions__form__criteriaHint">1 to 6 criteria. Students see each in full from the start.</string>
     <string name="classCompetitions__form__previewHint">The panel as the class sees it, updating as you type.</string>
     <string name="classCompetitions__form__soFarTitle">Criteria so far</string>
     <string name="classCompetitions__form__soFarNote">The total updates as criteria change. One competition at a time per class.</string>
-    <string name="classCompetitions__form__lockNote">Criteria lock when the first pupil enters, so everyone is judged the same way.</string>
+    <string name="classCompetitions__form__lockNote">Criteria lock when the first student enters, so everyone is judged the same way.</string>
     <!-- %1 = count -->
     <plurals name="classCompetitions__form__criterionPoints">
         <item quantity="one">%1$s point</item>
@@ -204,7 +204,7 @@
     <string name="classCompetitions__scoring__loadFailed">Couldn’t load the entries. Try again.</string>
     <string name="classCompetitions__scoring__notYet">Scores open once the competition ends.</string>
     <string name="classCompetitions__scoring__noEntrants">Nobody entered, so no results. Delete it from the class page.</string>
-    <string name="classCompetitions__scoring__checklistHint">Tick the outcomes the work shows, then score. Ticks guide the score; they don’t set it.</string>
+    <string name="classCompetitions__scoring__checklistHint">Select the outcomes the work shows, then score. They guide the score; they don’t set it.</string>
     <!-- %1 = total, %2 = max -->
     <string name="classCompetitions__scoring__total">Total: %1$s of %2$s</string>
     <string name="classCompetitions__scoring__winningChapter">Winning chapter shown to the class</string>
@@ -214,7 +214,7 @@
     <string name="classCompetitions__scoring__cancel">Cancel</string>
     <string name="classCompetitions__scoring__published">Results confirmed and locked, in the class log.</string>
     <string name="classCompetitions__scoring__tableCaption">Results by entrant</string>
-    <string name="classCompetitions__scoring__columnPupil">Pupil</string>
+    <string name="classCompetitions__scoring__columnPupil">Student</string>
     <string name="classCompetitions__scoring__columnResult">Result</string>
     <string name="classCompetitions__scoring__columnTotal">Criteria total</string>
     <!-- %1 = name -->
@@ -243,7 +243,7 @@
     <string name="classCompetitions__scoring__previous">Previous</string>
     <string name="classCompetitions__scoring__next">Next entry</string>
     <string name="classCompetitions__scoring__tableHeading">Entries and results</string>
-    <string name="classCompetitions__scoring__columnPupilChapter">Pupil and chapter</string>
+    <string name="classCompetitions__scoring__columnPupilChapter">Student and chapter</string>
     <!-- %1 = label, %2 = max -->
     <string name="classCompetitions__scoring__columnCriterion">%1$s (%2$s)</string>
     <!-- %1 = max -->
@@ -262,7 +262,7 @@
     <string name="classCompetitions__scoring__asideLabel">How results work</string>
     <string name="classCompetitions__scoring__choiceTitle">The choice is the teacher’s</string>
     <string name="classCompetitions__scoring__readersChoiceTitle">Readers’ choice</string>
-    <string name="classCompetitions__scoring__readersChoiceRule">The pupil with the most class points who isn’t the Winner also gets a Readers’ choice certificate. No numbers; ties share it. None below grade 8.</string>
+    <string name="classCompetitions__scoring__readersChoiceRule">The student with the most class points who isn’t the Winner also gets a Readers’ choice certificate. No numbers; ties share it. None below grade 8.</string>
     <string name="classCompetitions__scoring__tableHint">Scores can change here too. Below grade 8, the result is Contestant only.</string>
     <!-- %1 = count -->
     <plurals name="classCompetitions__scoring__entries">
@@ -303,7 +303,7 @@
     <string name="classCompetitions__failures__name">Write a name of 1 to 120 characters.</string>
     <string name="classCompetitions__failures__dates">Pick a start from today and a later end, before the class closes.</string>
     <string name="classCompetitions__failures__exists">A competition is already running in this class.</string>
-    <string name="classCompetitions__failures__started">Pupils have joined, so it can’t change.</string>
+    <string name="classCompetitions__failures__started">Students have joined, so it can’t change.</string>
     <string name="classCompetitions__failures__missing">This competition is no longer there.</string>
     <string name="classCompetitions__failures__closed">This competition is closed.</string>
     <string name="classCompetitions__failures__not_open">Only an open competition can be ended.</string>
@@ -313,7 +313,7 @@
     <string name="classCompetitions__failures__winner">Choose exactly one Winner.</string>
     <string name="classCompetitions__failures__no_winners">Nobody is Winner or Finalist this school year.</string>
     <string name="classCompetitions__failures__not_entrant">Only entrants get a score or result.</string>
-    <string name="classCompetitions__failures__twice">A pupil has one result.</string>
+    <string name="classCompetitions__failures__twice">A student has one result.</string>
     <string name="classCompetitions__failures__unscored">Score the Winner and every Finalist on every criterion first.</string>
     <string name="classCompetitions__failures__chapter">Pick one of the Winner’s chapters shared with this class.</string>
     <string name="classCompetitions__failures__criteria_count">Write 1 to 6 criteria.</string>

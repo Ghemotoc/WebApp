@@ -567,6 +567,31 @@ export function listPagePath(head: ListPageHead): string {
 }
 
 /**
+ * Whether an address names a tag in the other English spelling than its own (S1-E18-19): the
+ * database finds "Humour" and answers with the tag Humor. Capitals, accents and spaces are not a
+ * spelling: "/discover/t/humor" still opens as it is, with the canonical link to the tag.
+ *
+ * @param address - the address asked for
+ * @param head - the list the database found for it
+ * @returns true when the address should forward to the tag's own
+ */
+function hasOtherSpelling(address: ListPageAddress, head: ListPageHead): boolean {
+  if (address.kind !== 'tag') return false;
+  return plainTagName(address.key) !== plainTagName(head.key);
+}
+
+/**
+ * A tag's name the way the database compares names (normalise_tag()): small letters, no accents,
+ * single spaces.
+ *
+ * @param name - a tag as an address or the database writes it
+ * @returns the plain name
+ */
+function plainTagName(name: string): string {
+  return name.normalize('NFD').replace(/\p{M}/gu, '').trim().replace(/\s+/gu, ' ').toLowerCase();
+}
+
+/**
  * Answers a request for a category, tag, genre or mood page with the app's page and its head.
  *
  * @param request - the incoming GET request
@@ -600,7 +625,14 @@ export async function handleListPage(request: Request, host: ListPageHeadHost): 
   if (head === null) {
     return missingPageAnswer(html, headers);
   }
-  // Step 4: the tags, the title and the words.
+  // Step 4 (S1-E18-19): the tag's other English spelling ("/discover/t/Humour") forwards to it.
+  if (hasOtherSpelling(address, head)) {
+    return new Response(null, {
+      status: 301,
+      headers: { Location: `${appPagePathIn(address.language, listPagePath(head))}${url.search}` },
+    });
+  }
+  // Step 5: the tags, the title and the words.
   return listPageResponse(html, head, { origin: url.origin, status: page.status, headers });
 }
 

@@ -164,14 +164,14 @@
     "pickBackground": "Pick a background. We add the title and pen name.",
     "designs": "Backgrounds",
     "tileTitle": "Title",
-    "changeColours": "Change the colours",
+    "changeColours": "Change the colors",
     "background": "Background",
     "accent": "Pattern or accent",
     "backgroundChoice": "Background: {{colour}}",
     "accentChoice": "Pattern or accent: {{colour}}",
-    "accentNotePlain": "Colours the line under the title.",
-    "accentNoteTwotone": "Colours the bottom band with the title.",
-    "accentNotePattern": "This colours the pattern.",
+    "accentNotePlain": "Colors the line under the title.",
+    "accentNoteTwotone": "Colors the bottom band with the title.",
+    "accentNotePattern": "This colors the pattern.",
     "autoContrast": "We pick dark or light text so the title always reads clearly.",
     "drawnNote": "Drawn covers need no picture rights and show at once.",
     "automatic": {
@@ -299,7 +299,7 @@
     "abuseNeedsNote": "Stories about abuse or coercion need a content note.",
     "contentNoteTooLong": "Content notes stop at {{max}} characters.",
     "chapterCreateFailed": "Story saved, but chapter one didn’t open. Open it from Writing.",
-    "ratingReasonsMissing": "Tick at least one reason for the Young Adult or Adult rating.",
+    "ratingReasonsMissing": "Select at least one reason for the Young Adult or Adult rating.",
     "setInInvalid": "Choose a country from the list.",
     "setInTooMany": "Up to 5 countries.",
     "genreInvalid": "Choose a genre from the list.",
@@ -396,9 +396,9 @@
     "off": "Off. Readers can’t share chapter pictures."
   },
   "cardColour": {
-    "label": "Colour for quote and picture cards",
+    "label": "Color for quote and picture cards",
     "ourDefault": "Default",
-    "hint": "Readers’ new cards start in this colour. Each reader can pick another."
+    "hint": "Readers’ new cards start in this color. Each reader can pick another."
   },
   "settings": {
     "documentTitle": "{{title}} · Settings",
@@ -444,7 +444,7 @@
   },
   "labels": {
     "heading": "Labels",
-    "intro": "Labels show on the story card and page. Fan fiction and parody must be ticked.",
+    "intro": "Labels show on the story card and page. Fan fiction and parody must be selected.",
     "fanFiction": "Fan fiction",
     "fanFictionHint": "Uses characters or a world from someone else’s book, film, game or show.",
     "parody": "Parody",
@@ -481,7 +481,7 @@
     },
     "guideRule": "At every rating: no sexual content involving anyone under 18, real or fictional. Not sure? Pick the higher rating; our team can change it if a reader reports it.",
     "reasons": "Why is it {{rating}}?",
-    "reasonsHint": "Tick everything that applies.",
+    "reasonsHint": "Select everything that applies.",
     "reasonNames": {
       "sexual_content": "Sexual content",
       "nudity": "Nudity",
@@ -645,7 +645,7 @@
   },
   "whereItShows": {
     "heading": "Where it shows",
-    "intro": "Hide the chapters in chosen countries; readers there see only the book page. It goes by connection, so a VPN can get round it. Search engines list the book page, never the chapters."
+    "intro": "Hide the chapters in chosen countries; readers there see only the book page. It goes by connection, so a VPN can get around it. Search engines list the book page, never the chapters."
   },
   "setIn": {
     "label": "Set in",
@@ -670,11 +670,11 @@
   "moods": {
     "label": "Moods",
     "hint": "How it feels to read. Pick up to {{max}}.",
-    "full": "{{max}} of {{max}} moods. Untick one to pick another.",
+    "full": "{{max}} of {{max}} moods. Clear one to pick another.",
     "groupLabel": "Moods of the story",
     "loadFailed": "Couldn't load the moods. Try again.",
     "fromTag": "#{{tag}} sounds like the mood {{mood}}.",
-    "tickFromTag": "Tick {{mood}}"
+    "tickFromTag": "Select {{mood}}"
   },
   "writeEmpty": {
     "title": "Nothing written yet",

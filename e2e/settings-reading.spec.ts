@@ -107,7 +107,7 @@ test.describe('Settings › Reading (READSET-1)', () => {
   test('Paper and Typeface change the preview and are kept on the account', async ({ browser }) => {
     const page = await openReadingSettings(browser);
     const preview = page.getByTestId('reading-preview');
-    await pick(page, 'Grey');
+    await pick(page, 'Gray');
     await expect(preview).toHaveClass(/tmc-reading-page--grey/);
     await pick(page, 'Inter');
     await expect(preview.locator('p')).toHaveCSS('font-family', /Inter/);

@@ -12,10 +12,10 @@
     <string name="ads__why__tag">tag %1$s</string>
     <!-- %1 = name -->
     <string name="ads__why__language">language %1$s</string>
-    <string name="ads__why__promise">Ads are never personalised, for anyone: not by age, reading history or device.</string>
+    <string name="ads__why__promise">Ads are never personalized, for anyone: not by age, reading history or device.</string>
     <!-- %1 = name -->
     <string name="ads__why__sponsored">%1$s paid for this ad, and our team checked it suits every reader.</string>
-    <string name="ads__why__network">From Google’s ad network, set to never personalise and to block categories such as alcohol and gambling.</string>
+    <string name="ads__why__network">From Google’s ad network, set to never personalize and to block categories such as alcohol and gambling.</string>
     <!-- %1 = productName -->
     <string name="ads__house__from">From %1$s</string>
     <string name="ads__house__landing__action">Take a look</string>

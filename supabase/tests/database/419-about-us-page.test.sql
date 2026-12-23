@@ -6,7 +6,7 @@
 -- Covers: the page is live for a visitor at /c/about, in both languages, opens with its hero and
 -- ends with a button to Contact us; it names no company (Robert, 27 Nov 2026: no Magic Coffin
 -- anywhere; his surname now shows only in his LinkedIn address, 19 Dec 2026, 15:21 UTC); the ads
--- line says ads are never personalised; it passes the same publish checks as any page, so staff
+-- line says ads are never personalized; it passes the same publish checks as any page, so staff
 -- can edit and publish it in the page builder.
 begin;
 
@@ -31,13 +31,13 @@ select ok(
   (public.landing_page('about')->'content')::text !~* 'magic coffin',
   'the About us page names no company');
 
--- 3. The ads line says ads are never personalised, and drops the under-16 promise (ADS-2).
+-- 3. The ads line says ads are never personalized, and drops the under-16 promise (ADS-2).
 select ok(
   strpos((public.landing_page('about')->'content')::text,
-    'Ads are never personalised, never inside a story and never in class spaces.') > 0
+    'Ads are never personalized, never inside a story and never in class spaces.') > 0
   and strpos((public.landing_page('about')->'content')::text,
     'Reclamele nu sunt niciodată personalizate, nu apar în povești și nu apar în spațiile pentru clase.') > 0,
-  'the About us page says ads are never personalised, in English and Romanian');
+  'the About us page says ads are never personalized, in English and Romanian');
 select ok(
   (public.landing_page('about')->'content')::text !~* '(for anyone under 16|pentru cei sub 16 ani)',
   'the About us page no longer promises no ads for anyone under 16');

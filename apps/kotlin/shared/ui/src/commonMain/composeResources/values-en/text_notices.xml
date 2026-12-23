@@ -31,7 +31,7 @@
     <string name="notices__form__problems__explanation_too_long">Keep it to %1$s characters.</string>
     <string name="notices__form__problems__name_missing">Write a name.</string>
     <string name="notices__form__problems__email_invalid">Write an email we can reply to, like name@example.com.</string>
-    <string name="notices__form__problems__good_faith_missing">Tick the good-faith statement to send.</string>
+    <string name="notices__form__problems__good_faith_missing">Select the good-faith statement to send.</string>
     <string name="notices__form__problems__authority_missing">Name the authority sending the order.</string>
     <string name="notices__form__kindPlaceholder">Pick one</string>
     <string name="notices__order__heading">Removal order</string>
@@ -39,8 +39,8 @@
     <string name="notices__order__authority">Issuing authority</string>
     <string name="notices__order__orderReference">The order’s reference</string>
     <string name="notices__order__orderText">The order, or a summary of it</string>
-    <string name="notices__order__orderTextHint">Paste the order’s text, or summarise it and say where to read it.</string>
-    <string name="notices__order__email">Email for the acknowledgement</string>
+    <string name="notices__order__orderTextHint">Paste the order’s text, or summarize it and say where to read it.</string>
+    <string name="notices__order__email">Email for the acknowledgment</string>
     <string name="notices__order__emailHint">We confirm receipt, with the time, at once.</string>
     <string name="notices__order__send">Send removal order</string>
     <string name="notices__failures__invalid">Something isn’t right. Check the fields and try again.</string>

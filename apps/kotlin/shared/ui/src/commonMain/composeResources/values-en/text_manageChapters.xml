@@ -92,7 +92,7 @@
     <!-- %1 = title, %2 = position, %3 = total -->
     <string name="manageChapters__drag__dropped">%1$s dropped at %2$s of %3$s.</string>
     <!-- %1 = title -->
-    <string name="manageChapters__drag__cancelled">Move cancelled. %1$s stays put.</string>
+    <string name="manageChapters__drag__cancelled">Move canceled. %1$s stays put.</string>
     <!-- %1 = kind, %2 = title -->
     <string name="manageChapters__namedRowTitle">%1$s: %2$s</string>
     <string name="manageChapters__moveDialog__title">Change the order readers see?</string>

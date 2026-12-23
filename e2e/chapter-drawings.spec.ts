@@ -110,7 +110,7 @@ test.describe('drawings in chapters (S1-E3-11)', () => {
     );
     await expect(tools.getByRole('button', { name: 'Eraser' })).toBeVisible();
     for (const colour of ['black', 'red', 'blue']) {
-      await expect(tools.getByRole('button', { name: `Colour: ${colour}` })).toBeVisible();
+      await expect(tools.getByRole('button', { name: `Color: ${colour}` })).toBeVisible();
     }
     await expect(tools.getByRole('button', { name: 'Undo' })).toBeDisabled();
     await dialog.getByRole('button', { name: 'Insert drawing' }).click();
@@ -137,7 +137,7 @@ test.describe('drawings in chapters (S1-E3-11)', () => {
     await expect(dialog.getByText('0 lines drawn')).toBeAttached();
 
     // The keyboard: two arrows draw two lines; Shift moves without drawing; Undo takes one away.
-    await dialog.getByRole('button', { name: 'Colour: red' }).click();
+    await dialog.getByRole('button', { name: 'Color: red' }).click();
     await sheet.focus();
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('Shift+ArrowDown');

@@ -6,7 +6,7 @@
  * - adult_writer goes through the five steps (NEWLOOK-7a, boards D16 and D02: Next asks for a
  *   category, then for a blurb) and creates a story with
  *   tags "Fantezie" and "fantezie": one tag, shown as "Fantasy" in the English interface (CMS-1e),
- *   set in Romania (its own field, not a tag), the genre Cosy mystery picked by typing (S1-E3-01;
+ *   set in Romania (its own field, not a tag), the genre Cozy mystery picked by typing (S1-E3-01;
  *   the 18+ genres are offered to adults only), a drawn cover
  *   with a long title at phone width, recoloured within the palette, and sees it on Your writing;
  * - Next refuses to leave the basics without a title or a blurb;
@@ -116,10 +116,10 @@ test.describe('create a story (S1-E3-01)', () => {
     await expect(page.locator(`[id="${String(genreListId)}"] option`)).toHaveCount(14);
     await genreField.fill('Ero');
     await expect(page.locator('datalist option[value="Erotica"]')).toHaveCount(1);
-    await genreField.fill('Cosy');
-    await expect(page.locator('datalist option[value="Cosy mystery"]')).toHaveCount(1);
-    await genreField.fill('Cosy mystery');
-    await expect(page.getByRole('button', { name: 'Remove Cosy mystery' })).toBeVisible();
+    await genreField.fill('Cozy');
+    await expect(page.locator('datalist option[value="Cozy mystery"]')).toHaveCount(1);
+    await genreField.fill('Cozy mystery');
+    await expect(page.getByRole('button', { name: 'Remove Cozy mystery' })).toBeVisible();
     await expect(page.getByText('1 of 3 genres.', { exact: false })).toBeVisible();
 
     // Tags: Fantezie and fantezie are one tag, the recommended Fantasy, named in the interface
@@ -217,8 +217,8 @@ test.describe('create a story (S1-E3-01)', () => {
     await startNewStory(page, { title: 'Fata care repara radiouri (teen)' });
     // Typing searches every genre the teen may use (the empty field offers only the 14 most common).
     const teenGenreField = page.getByRole('combobox', { name: 'Genres' });
-    await teenGenreField.fill('Cosy');
-    await expect(page.locator('datalist option[value="Cosy mystery"]')).toHaveCount(1);
+    await teenGenreField.fill('Cozy');
+    await expect(page.locator('datalist option[value="Cozy mystery"]')).toHaveCount(1);
     await teenGenreField.fill('Ero');
     await expect(page.locator('datalist option[value="Erotica"]')).toHaveCount(0);
     await teenGenreField.fill('');

@@ -1,7 +1,7 @@
 {
   "builder": {
     "heading": "Avatar",
-    "intro": "Build a drawn avatar: pick a tab, then tap a picture or colour. Nothing is uploaded. Initials show until you save.",
+    "intro": "Build a drawn avatar: pick a tab, then tap a picture or color. Nothing is uploaded. Initials show until you save.",
     "previewAlt": "Preview of the avatar you are building",
     "showingInitials": "Others see the initials.",
     "showingAvatar": "Others see the saved avatar.",
@@ -26,7 +26,7 @@
     },
     "choice": "{{part}}: {{choice}}",
     "credit": "Avatar art: “Avatar Illustration System” by Micah Lanier, CC BY 4.0, drawn with DiceBear.",
-    "creditLink": "About the licence",
+    "creditLink": "About the license",
     "unsaved": "Changed, not saved yet."
   },
   "parts": {
@@ -40,10 +40,10 @@
     "earrings": "Earrings",
     "shirt": "Top",
     "skin": "Skin tone",
-    "hairColour": "Hair colour",
-    "extrasColour": "Glasses and earrings colour",
-    "shirtColour": "Top colour",
-    "background": "Background colour"
+    "hairColour": "Hair color",
+    "extrasColour": "Glasses and earrings color",
+    "shirtColour": "Shirt color",
+    "background": "Background color"
   },
   "hair": {
     "dannyPhantom": "Swept",
@@ -158,13 +158,13 @@
     "f4f0ec": "Neutral"
   },
   "initials": {
-    "heading": "Initials colour",
+    "heading": "Initials color",
     "intro": "The circle behind the initials, shown on the profile, comments, posts and messages until an avatar is saved.",
     "preview": "Others see these initials.",
-    "choicesLabel": "Colour for the circle",
-    "save": "Save colour",
+    "choicesLabel": "Color for the circle",
+    "save": "Save color",
     "buildAvatar": "Build an avatar instead",
-    "saved": "Saved. The circle shows in this colour everywhere.",
+    "saved": "Saved. The circle shows in this color everywhere.",
     "colours": {
       "plum": "Plum",
       "violet": "Violet",

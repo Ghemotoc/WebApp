@@ -5,7 +5,7 @@
  * What it proves:
  * - Settings › Profile offers the seven colours as one radio group, starting on the saved colour;
  *   arrow keys move between them;
- * - "Save colour" keeps the pick on the profile, says so, and the person's circle in the top bar
+ * - "Save color" keeps the pick on the profile, says so, and the person's circle in the top bar
  *   takes the new colour (the profile's band draws the initial on white since NEWLOOK-6, board
  *   C04);
  * - "Build an avatar instead" brings the avatar builder into view;
@@ -49,8 +49,8 @@ test.describe('the circle colour (G11a, CALM-3)', () => {
 
   test('a member picks, saves and sees the colour of their circle', async ({ browser }) => {
     const page = await openAsTeacher(browser, '/settings#profile');
-    const section = page.getByRole('region', { name: 'Initials colour' });
-    const colours = section.getByRole('group', { name: 'Colour for the circle' });
+    const section = page.getByRole('region', { name: 'Initials color' });
+    const colours = section.getByRole('group', { name: 'Color for the circle' });
     await expect(colours.getByRole('radio')).toHaveCount(7);
     await expect(colours.getByRole('radio', { checked: true })).toHaveCount(1);
 
@@ -66,9 +66,9 @@ test.describe('the circle colour (G11a, CALM-3)', () => {
     // A click on the circle picks Sky (the native radio itself is visually hidden).
     await colours.getByRole('radio', { name: 'Sky' }).check({ force: true });
     await expect(colours.getByRole('radio', { name: 'Sky' })).toBeChecked();
-    await section.getByRole('button', { name: 'Save colour' }).click();
+    await section.getByRole('button', { name: 'Save color' }).click();
     await expect(section.getByRole('status')).toHaveText(
-      'Saved. The circle shows in this colour everywhere.',
+      'Saved. The circle shows in this color everywhere.',
     );
     expect(runSql(`select initials_colour from public.profiles where handle = 'teacher'`)).toBe(
       'sky',
@@ -94,7 +94,7 @@ test.describe('the circle colour (G11a, CALM-3)', () => {
       for (const theme of ['light', 'night'] as const) {
         await test.step(`axe at ${width} px, ${theme}`, async () => {
           await checkScreen(page, { address: '/settings#profile', width, theme, language: 'en' });
-          await expect(page.getByRole('region', { name: 'Initials colour' })).toBeVisible();
+          await expect(page.getByRole('region', { name: 'Initials color' })).toBeVisible();
         });
       }
     }

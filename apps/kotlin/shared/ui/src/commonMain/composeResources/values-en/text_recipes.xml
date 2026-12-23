@@ -24,8 +24,8 @@
     <string name="recipes__ingredients__heading">Ingredients</string>
     <!-- %1 = item -->
     <string name="recipes__ingredients__gotIt">Got it: %1$s</string>
-    <string name="recipes__ingredients__ticksLine">Ticks stay on this device.</string>
-    <string name="recipes__ingredients__clearTicks">Clear ticks</string>
+    <string name="recipes__ingredients__ticksLine">Check marks stay on this device.</string>
+    <string name="recipes__ingredients__clearTicks">Clear check marks</string>
     <string name="recipes__steps__heading">Steps</string>
     <!-- %1 = time -->
     <string name="recipes__timer__start">Start %1$s</string>

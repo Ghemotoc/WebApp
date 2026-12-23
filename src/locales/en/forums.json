@@ -375,7 +375,7 @@
     "removePicture": "Remove picture",
     "removePictureFailed": "Couldn’t remove the picture. Try again.",
     "changeRequested": "A moderator asked for a new signature by {{time}}: “{{reason}}” Otherwise it’s removed.",
-    "bannerChangeRequested": "A moderator asked for a new banner by {{time}}: “{{reason}}” Otherwise it’s removed and the colour returns.",
+    "bannerChangeRequested": "A moderator asked for a new banner by {{time}}: “{{reason}}” Otherwise it’s removed and the color returns.",
     "staff": {
       "title": "Ask for a change",
       "signatureIntro": "Ask this person to change their forum signature. They see why and get 24 hours; if unchanged, it’s removed with a statement of reasons.",

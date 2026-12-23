@@ -43,7 +43,7 @@
     <string name="editor__toolbar__outdent">Outdent</string>
     <string name="editor__toolbar__stanza">Stanza break</string>
     <string name="editor__toolbar__alignLeft">Align left</string>
-    <string name="editor__toolbar__alignCentre">Centre</string>
+    <string name="editor__toolbar__alignCentre">Center</string>
     <string name="editor__pasteNote">Paste from Word or Google Docs: headings, bold, italic, quotes, lists, scene breaks and links stay.</string>
     <string name="editor__rights">The work stays yours. Publish it anywhere, any time.</string>
     <string name="editor__rightsLink">How rights work here</string>
@@ -278,9 +278,9 @@
     <string name="editor__drawingDialog__toolsLabel">Drawing tools</string>
     <string name="editor__drawingDialog__pen">Pen</string>
     <string name="editor__drawingDialog__eraser">Eraser</string>
-    <string name="editor__drawingDialog__colour__black">Colour: black</string>
-    <string name="editor__drawingDialog__colour__red">Colour: red</string>
-    <string name="editor__drawingDialog__colour__blue">Colour: blue</string>
+    <string name="editor__drawingDialog__colour__black">Color: black</string>
+    <string name="editor__drawingDialog__colour__red">Color: red</string>
+    <string name="editor__drawingDialog__colour__blue">Color: blue</string>
     <string name="editor__drawingDialog__undo">Undo</string>
     <string name="editor__drawingDialog__clear">Clear</string>
     <string name="editor__drawingDialog__sheetRole">sketch pad</string>
@@ -430,7 +430,7 @@
     <string name="editor__poem__panelTitle">This poem</string>
     <string name="editor__poem__alignment">Alignment</string>
     <string name="editor__poem__alignments__left">Left</string>
-    <string name="editor__poem__alignments__centre">Centre</string>
+    <string name="editor__poem__alignments__centre">Center</string>
     <string name="editor__poem__alignmentFailed">Couldn’t change the alignment. Try again.</string>
     <string name="editor__poem__lineNumbers">Line numbers</string>
     <string name="editor__poem__lineNumbersNote">Readers see them only when on</string>
@@ -615,7 +615,7 @@
     <string name="editor__recipe__removeRow">Remove: %1$s</string>
     <string name="editor__recipe__thisRecipe">This recipe</string>
     <string name="editor__recipe__contains">Contains</string>
-    <string name="editor__recipe__containsHint">Readers see only what is ticked, in words.</string>
+    <string name="editor__recipe__containsHint">Readers see only what is selected, in words.</string>
     <string name="editor__recipe__diet">Diet</string>
     <string name="editor__recipe__fromText">The paragraphs became steps. Check each one.</string>
     <string name="editor__recipe__missingTitle">Before publishing, fill in:</string>
@@ -634,8 +634,8 @@
     <string name="editor__recipe__units__to_taste">to taste</string>
     <string name="editor__recipe__unitNames__g">grams (g)</string>
     <string name="editor__recipe__unitNames__kg">kilograms (kg)</string>
-    <string name="editor__recipe__unitNames__ml">millilitres (ml)</string>
-    <string name="editor__recipe__unitNames__l">litres (l)</string>
+    <string name="editor__recipe__unitNames__ml">milliliters (ml)</string>
+    <string name="editor__recipe__unitNames__l">liters (l)</string>
     <string name="editor__recipe__unitNames__tsp">teaspoon (tsp)</string>
     <string name="editor__recipe__unitNames__tbsp">tablespoon (tbsp)</string>
     <string name="editor__recipe__unitNames__cup">cup</string>

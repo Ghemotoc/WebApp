@@ -403,7 +403,7 @@ test.describe('cookbooks and guides (COOK-QA)', () => {
     const firstStep = guide.getByRole('button', { name: 'Done: step 1' });
     await firstStep.click();
     await expect(firstStep).toHaveAttribute('aria-pressed', 'true');
-    await guide.getByRole('button', { name: 'Clear ticks' }).click();
+    await guide.getByRole('button', { name: 'Clear check marks' }).click();
     await expect(firstStep).toHaveAttribute('aria-pressed', 'false');
   });
 
