@@ -56,6 +56,7 @@ import {
   siteNameOf,
   type DatabaseSettings,
 } from './link-preview.ts';
+import { missingPageAnswer } from './missing-page.ts';
 import { readForPage, standInPage } from './page-read.ts';
 import {
   documentTitleOf,
@@ -595,13 +596,9 @@ export async function handleListPage(request: Request, host: ListPageHeadHost): 
     );
     return standInPage(html, page.status, headers);
   }
-  // Step 3: no such category or tag: nothing to list.
+  // Step 3: no such category or tag: nothing to list, so a 404 (S1-E1-13).
   if (head === null) {
-    headers.set('X-Robots-Tag', 'noindex');
-    return new Response(injectIntoHead(html, null, '<meta name="robots" content="noindex">'), {
-      status: page.status,
-      headers,
-    });
+    return missingPageAnswer(html, headers);
   }
   // Step 4: the tags, the title and the words.
   return listPageResponse(html, head, { origin: url.origin, status: page.status, headers });

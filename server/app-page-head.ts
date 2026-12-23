@@ -200,13 +200,14 @@ export async function handleAppPage(request: Request, host: AppPageHeadHost): Pr
   // Step 2: the tags. The canonical address carries no query (no tracking codes, S1-E4-05).
   const siteName = siteNameOf(html);
   const head = withSiteName(appPageHead(appPage, language), siteName);
-  // LANG-2: canonical in the page's own language, with hreflang links to the other.
+  // LANG-2: canonical in the page's own language, with hreflang links to the other where it has one.
   const path = appPagePaths[appPage];
   const tags = websiteHeadTags(head, {
     url: `${url.origin}${appPagePathIn(language, path)}`,
     siteName,
     origin: url.origin,
-    alternates: appPageAlternates(url.origin, path),
+    // S1-E1-13: the classics page has no Romanian address, so it must not name one.
+    ...(appPage === 'classics' ? {} : { alternates: appPageAlternates(url.origin, path) }),
   });
   const titled = withMarkedTitle(
     withLanguage(html, head.language),

@@ -50,6 +50,7 @@ import {
   type DatabaseSettings,
   type LinkCard,
 } from './link-preview.ts';
+import { missingPageAnswer } from './missing-page.ts';
 import { readForPage, standInPage } from './page-read.ts';
 import { countryOfConnection } from './signup-context.ts';
 import { brandSocialProfiles } from '../src/config/socialProfiles';
@@ -911,19 +912,6 @@ export function withLanguage(html: string, language: string): string {
 }
 
 /**
- * The page a request would be without any tags, marked as not for search engines.
- *
- * @returns the answer
- */
-function notIndexable(html: string, status: number, headers: Headers): Response {
-  headers.set('X-Robots-Tag', 'noindex');
-  return new Response(injectIntoHead(html, null, '<meta name="robots" content="noindex">'), {
-    status,
-    headers,
-  });
-}
-
-/**
  * Finds the place a request is read at and the page's head there.
  *
  * @param request - the request
@@ -997,14 +985,14 @@ export async function handleWebsitePage(
     return standInPage(html, page.status, headers);
   }
   // Step 3: no such place, or no live page here (an unknown help or guide address, or no home
-  // page yet): not indexable. A home page (or the Guides home) with no content yet at a real
+  // page yet): 404 and not indexable (S1-E1-13). A home page (or the Guides home) with no content yet at a real
   // place goes out as it is.
-  if (read.place === null) return notIndexable(html, page.status, headers);
+  if (read.place === null) return missingPageAnswer(html, headers);
   if (read.head === null) {
     // The Guides home works without its own CMS words too (the app falls back to its title).
     const isHomeOfItsKind = address.kind === 'home_page' || address.kind === 'guides_home';
     if (isHomeOfItsKind) return new Response(html, { status: page.status, headers });
-    return notIndexable(html, page.status, headers);
+    return missingPageAnswer(html, headers);
   }
   // Step 4: the tags. The canonical address names only the language and carries no query (no
   // tracking codes, S1-E4-05).

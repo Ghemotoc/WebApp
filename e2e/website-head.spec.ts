@@ -29,13 +29,14 @@ test('the home page carries its description, canonical link and share tags for s
   expect(html).toMatch(/<h3>[^<]+\?<\/h3><p>[^<]+<\/p>/);
 });
 
-test('a help page carries its own title and first lines, and an unknown one is noindex', async ({
+test('a help page carries its own title and first lines, and an unknown one is a 404 with noindex', async ({
   request,
 }) => {
   const helpPage = await request.get('/ro/help/getting-started');
   expect(await helpPage.text()).toContain('<meta property="og:title" content="Primii pași">');
   expect(helpPage.headers()['x-robots-tag']).toBeUndefined();
   const unknown = await request.get('/help/no-such-page');
+  expect(unknown.status()).toBe(404);
   expect(unknown.headers()['x-robots-tag']).toBe('noindex');
 });
 
