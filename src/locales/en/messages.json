@@ -13,7 +13,7 @@
     "requestsCount": "Requests · {{number}}",
     "empty": "No chats yet. Choose Message on a profile, or start a new chat.",
     "requestsEmpty": "No message requests.",
-    "requestsHint": "First messages from people who don’t follow you wait here until you accept.",
+    "requestsHint": "First messages from people you don’t follow wait here until you accept.",
     "you": "You: {{text}}",
     "removed": "[Removed by the moderation team]",
     "waiting": "Waiting for them to accept",

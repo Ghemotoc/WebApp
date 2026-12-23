@@ -16,7 +16,7 @@
   "count_other": "Ai {{count}} de moduri de autentificare.",
   "email": {
     "name": "Email și parolă",
-    "detailOn": "Email și parolă. Schimbi parola cu „Ți-ai uitat parola?” pe pagina de conectare.",
+    "detailOn": "Email și parolă. Schimbi parola cu „Ai uitat parola?” pe pagina de conectare.",
     "detailOff": "Fără parolă. Setează una ca să intri și cu emailul.",
     "setPassword": "Setează o parolă"
   },

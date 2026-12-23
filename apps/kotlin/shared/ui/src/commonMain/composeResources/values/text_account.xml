@@ -67,7 +67,7 @@
     <string name="account__settings__groups__notifications">Notificări</string>
     <string name="account__settings__groups__plan">Plan</string>
     <string name="account__settings__groups__download_my_data">Date și descărcări</string>
-    <string name="account__settings__certificatesLink">Certificate</string>
+    <string name="account__settings__certificatesLink">Diplome</string>
     <string name="account__notice__heading">Alege un nume de utilizator</string>
     <string name="account__notice__body">Alege un nume de utilizator ca să publici, comentezi și postezi. Durează un moment.</string>
     <string name="account__notice__action">Configurează profilul</string>

@@ -16,7 +16,7 @@
     <string name="messages__list__requestsCount">Requests · %1$s</string>
     <string name="messages__list__empty">No chats yet. Choose Message on a profile, or start a new chat.</string>
     <string name="messages__list__requestsEmpty">No message requests.</string>
-    <string name="messages__list__requestsHint">First messages from people who don’t follow you wait here until you accept.</string>
+    <string name="messages__list__requestsHint">First messages from people you don’t follow wait here until you accept.</string>
     <!-- %1 = text -->
     <string name="messages__list__you">You: %1$s</string>
     <string name="messages__list__removed">[Removed by the moderation team]</string>

@@ -128,8 +128,8 @@ test.describe('Settings groups (PROFILE-1, NEWLOOK-12a)', () => {
     await expect(compare).toHaveAttribute('aria-expanded', 'true');
     const table = plan.getByRole('table', { name: 'Free, Pro and Premium compared' });
     await expect(table.getByRole('columnheader', { name: 'Premium' })).toBeVisible();
-    await expect(table.getByRole('row', { name: /Reader or Writer/ })).toContainText(
-      '€5.99 a month or €59 a year',
+    await expect(table.getByRole('row', { name: /^Price/ })).toContainText(
+      '€8.49 a month or €84.99 a year',
     );
 
     // Nothing can be bought yet: no button or link asks to pay, subscribe or give a card.

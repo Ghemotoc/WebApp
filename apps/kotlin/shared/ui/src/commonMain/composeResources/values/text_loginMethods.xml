@@ -16,7 +16,7 @@
     <string name="loginMethods__disconnectNamed">Deconectează %1$s</string>
     <string name="loginMethods__lastWay">Conectează alt mod înainte să-l scoți pe ultimul.</string>
     <string name="loginMethods__email__name">Email și parolă</string>
-    <string name="loginMethods__email__detailOn">Email și parolă. Schimbi parola cu „Ți-ai uitat parola?” pe pagina de conectare.</string>
+    <string name="loginMethods__email__detailOn">Email și parolă. Schimbi parola cu „Ai uitat parola?” pe pagina de conectare.</string>
     <string name="loginMethods__email__detailOff">Fără parolă. Setează una ca să intri și cu emailul.</string>
     <string name="loginMethods__email__setPassword">Setează o parolă</string>
     <string name="loginMethods__google__name">Google</string>

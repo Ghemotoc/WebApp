@@ -179,7 +179,7 @@
     <string name="editor__pictureDialog__checkNote">Any picture but a real person, never nude or sexual. Readers can report it.</string>
     <string name="editor__pictureDialog__add">Add the picture</string>
     <string name="editor__pictureDialog__cancel">Cancel</string>
-    <string name="editor__pictureDialog__uploading">Uploading and checking the picture…</string>
+    <string name="editor__pictureDialog__uploading">Uploading the picture…</string>
     <string name="editor__pictureDialog__missingFile">Choose a picture.</string>
     <string name="editor__pictureDialog__missingAlt">Write alt text for the picture.</string>
     <string name="editor__picture__label">Picture in this chapter</string>

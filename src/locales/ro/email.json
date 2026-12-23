@@ -173,7 +173,7 @@
     "replySubject": "Re: {{subject}} [#{{number}}]",
     "replyHowToAnswer": "Ca să răspunzi, răspunde la email și păstrează [#{{number}}] în subiect.",
     "replyInApp": "Citește toată conversația la Cereri de ajutor: {{link}}",
-    "safetyLine": "Cineva e în pericol? Sună la 112. Ca să raportezi ceva pe {{productName}}, folosește Raportează pe el, nu acest email.",
+    "safetyLine": "Cineva e în pericol? Sună la numărul local de urgență (112 în UE). Ca să raportezi ceva pe {{productName}}, folosește Raportează pe el, nu acest email.",
     "signOff": "Echipa de asistență {{productName}}",
     "autoSolvedSubject": "Cerere marcată ca rezolvată [#{{number}}] · {{productName}}",
     "autoSolvedBody": "Nu am primit răspuns despre #{{number}}: „{{subject}}”, așa că am marcat-o ca rezolvată.\n\nMai ai nevoie de ajutor? Răspunde și păstrează [#{{number}}] în subiect; cererea se redeschide.",
