@@ -14757,6 +14757,24 @@ export type Database = {
           still_to_confirm: number;
         }[];
       };
+      admin_safety_contact_list: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          checked_by: string;
+          confidence: string;
+          country_code: string;
+          id: string;
+          kind: Database['public']['Enums']['safety_contact_kind'];
+          label: string;
+          last_checked_on: string;
+          link: string;
+          note: string;
+          opening_hours: string;
+          opening_hours_ro: string;
+          phone_number: string;
+          position: number;
+        }[];
+      };
       admin_safety_contact_warnings: {
         Args: Record<PropertyKey, never>;
         Returns: {

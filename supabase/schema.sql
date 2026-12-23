@@ -12517,6 +12517,31 @@ COMMENT ON FUNCTION "public"."admin_safety_contact_checks"() IS 'The monthly saf
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_safety_contact_list"() RETURNS TABLE("id" "uuid", "country_code" "text", "kind" "public"."safety_contact_kind", "position" integer, "label" "text", "phone_number" "text", "link" "text", "opening_hours" "text", "opening_hours_ro" "text", "note" "text", "confidence" "text", "last_checked_on" "date", "checked_by" "text")
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if not public.staff_may('safety_contacts', 'view') then
+    raise exception 'Only staff can see the notes on safety contacts.' using errcode = 'insufficient_privilege';
+  end if;
+  return query
+    select contacts.id, contacts.country_code, contacts.kind, contacts.position, contacts.label,
+      contacts.phone_number, contacts.link, contacts.opening_hours, contacts.opening_hours_ro, contacts.note,
+      contacts.confidence, contacts.last_checked_on, contacts.checked_by
+    from public.safety_contacts as contacts
+    order by contacts.country_code, contacts.kind, contacts.position;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_safety_contact_list"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_safety_contact_list"() IS 'Every safety contact with its note, confidence and who checked it, for staff with that area (S1-E10-35).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_safety_contact_warnings"() RETURNS TABLE("id" "uuid", "country_code" "text", "label" "text", "last_checked_on" "date", "days_since" integer)
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -42777,7 +42802,11 @@ CREATE OR REPLACE FUNCTION "public"."landing_tool_field_rules"() RETURNS TABLE("
     ('rename_cast', 'field_label', 60, true), ('rename_cast', 'name', 24, true),
     ('rename_cast', 'scene', 600, true),
     -- S1-E11-100: the links to other pages.
-    ('more_links', 'heading', 80, true), ('more_links', 'links', 800, true);
+    ('more_links', 'heading', 80, true), ('more_links', 'links', 800, true),
+    -- S1-E11-93: the Story Atlas's map with a sample story.
+    ('atlas_map', 'heading', 80, true), ('atlas_map', 'body', 300, false),
+    ('atlas_map', 'link_label', 40, true), ('atlas_map', 'areas', 400, true),
+    ('atlas_map', 'people', 1200, true), ('atlas_map', 'ties', 1600, true);
 $$;
 
 
@@ -42796,25 +42825,54 @@ declare
   problems text[] := '{}';
   second_link text := btrim(coalesce(block ->> 'link', ''));
   has_second_label boolean;
+  language_code text;
+  tie text;
+  people text[];
 begin
   -- Step 1: the cards' lines.
   if block ->> 'kind' = 'picture_cards' then
     problems := problems || public.landing_about_lines_problems(block, block_path, 'cards', 2, 6,
-      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(list|pick|direction) *\|[^|]*[^| ][^|]*$');
+      '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| *(list|pick|direction|cover|message|devices|byline) *\|[^|]*[^| ][^|]*(\| *(lilac|sky|yellow|pink|green) *)?$');
   end if;
   -- Step 1b (S1-E11-100): the links to other pages, one to three of our own, "/" once at the start.
   if block ->> 'kind' = 'more_links' then
     problems := problems || public.landing_about_lines_problems(block, block_path, 'links', 1, 3,
       '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*\| */[a-z0-9_-][a-z0-9/_-]*(\?[a-z0-9_=&-]+)? *$');
   end if;
+  -- Step 1c (S1-E11-93): the Story Atlas's sample story.
+  if block ->> 'kind' = 'atlas_map' then
+    problems := problems
+      || public.landing_about_lines_problems(block, block_path, 'areas', 2, 8,
+        '^[^|]*[^| ][^|]*\| *[0-9]+ *$')
+      || public.landing_about_lines_problems(block, block_path, 'people', 2, 12,
+        '^[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*(\| *protagonist *)?$')
+      || public.landing_about_lines_problems(block, block_path, 'ties', 1, 20,
+        '^[^|]*[^| ][^|]*\| *((parent_of|sibling_of|partner_of|cousin_of|loves|made|friend_of|ally_of|mentors|works_for|enemy_of|resents|killed) *\|[^|]*[^| ][^|]*|custom *\|[^|]*[^| ][^|]*\|[^|]*[^| ][^|]*)$');
+    -- A tie names two people of the same language's list, or the map would leave it out.
+    foreach language_code in array array['ro', 'en'] loop
+      select array_agg(btrim(split_part(person, '|', 1))) into people
+      from unnest(public.landing_plan_lines(block #>> array[language_code, 'people'])) as person;
+      foreach tie in array public.landing_plan_lines(block #>> array[language_code, 'ties']) loop
+        if not array[btrim(split_part(tie, '|', 1)), btrim(split_part(tie, '|', 3))] <@ people then
+          problems := problems || (block_path || '.' || language_code || '.ties:bad_line');
+        end if;
+      end loop;
+    end loop;
+  end if;
   -- Step 2: the band's tint, when one is set.
   if block ? 'tint' and coalesce(block ->> 'tint', '') not in ('lilac', 'sky', 'yellow', 'pink', 'green') then
     problems := problems || (block_path || '.tint:unknown');
   end if;
-  -- Step 3: the closing band's second link.
-  if block ->> 'kind' = 'closing' then
+  -- Step 2b (S1-E11-93): the closing band's picture, when one is set.
+  if block ? 'closing_picture'
+    and coalesce(block ->> 'closing_picture', '') not in ('unravel', 'paper', 'yarn', 'fluff') then
+    problems := problems || (block_path || '.closing_picture:unknown');
+  end if;
+  -- Step 3: the closing band's second link and the Atlas map's link.
+  if block ->> 'kind' in ('closing', 'atlas_map') then
     has_second_label := btrim(coalesce(block #>> '{ro,second_label}', '')) <> ''
-      or btrim(coalesce(block #>> '{en,second_label}', '')) <> '';
+      or btrim(coalesce(block #>> '{en,second_label}', '')) <> ''
+      or block ->> 'kind' = 'atlas_map';
     if second_link = '' and has_second_label then
       problems := problems || (block_path || '.link:empty');
     elsif second_link <> ''
@@ -42830,7 +42888,7 @@ $_$;
 ALTER FUNCTION "public"."landing_tool_problems"("block" "jsonb", "block_path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."landing_tool_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a product page block''s problems beyond its text fields: card lines, tint and second link (S1-E11-92).';
+COMMENT ON FUNCTION "public"."landing_tool_problems"("block" "jsonb", "block_path" "text") IS 'Internal: a product page block''s problems beyond its text fields: line formats, tint, picture and link (S1-E11-92, S1-E11-93).';
 
 
 
@@ -98484,6 +98542,11 @@ GRANT ALL ON FUNCTION "public"."admin_safety_contact_checks"() TO "authenticated
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_safety_contact_list"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_safety_contact_list"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_safety_contact_warnings"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_safety_contact_warnings"() TO "authenticated";
 
@@ -105536,23 +105599,8 @@ GRANT SELECT("opening_hours") ON TABLE "public"."safety_contacts" TO "authentica
 
 
 
-GRANT SELECT("note") ON TABLE "public"."safety_contacts" TO "anon";
-GRANT SELECT("note") ON TABLE "public"."safety_contacts" TO "authenticated";
-
-
-
-GRANT SELECT("confidence") ON TABLE "public"."safety_contacts" TO "anon";
-GRANT SELECT("confidence") ON TABLE "public"."safety_contacts" TO "authenticated";
-
-
-
 GRANT SELECT("last_checked_on") ON TABLE "public"."safety_contacts" TO "anon";
 GRANT SELECT("last_checked_on") ON TABLE "public"."safety_contacts" TO "authenticated";
-
-
-
-GRANT SELECT("checked_by") ON TABLE "public"."safety_contacts" TO "anon";
-GRANT SELECT("checked_by") ON TABLE "public"."safety_contacts" TO "authenticated";
 
 
 
