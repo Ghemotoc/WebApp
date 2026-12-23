@@ -69,22 +69,27 @@ internal fun RefreshOnReturn(loader: LibraryPageLoader<*>) {
 }
 
 /**
- * A pushed page: Back where the phone's frame doesn't draw it, then the page, clear of the camera,
- * the bars and the keyboard, never too wide.
+ * A pushed page: the bar with Back (where the phone's frame doesn't draw it), the title and the
+ * page's buttons, then the page, clear of the camera, the bars and the keyboard, never too wide.
+ * The bar stays while the page scrolls, so Save and Done are always in reach.
  *
+ * @param title the page's name in the bar, or null while it isn't known yet.
  * @param hasBack false for a page that replaces every other, such as a closing account's.
+ * @param buttons what stands at the end of the bar.
  */
 @Composable
 internal fun PushedPage(
     modifier: Modifier,
+    title: String?,
     hasBack: Boolean = true,
+    buttons: @Composable RowScope.() -> Unit = {},
     content: @Composable BoxScope.() -> Unit,
 ) {
     val belowTheBar = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
     Column(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
         StatusBarStrip()
         // On iPhone Apple's own bar has Back, so an empty bar here would only take room.
-        if (hasBack && LocalDrawsBackButton.current) ScreenTopBar()
+        if (hasBack && (title != null || LocalDrawsBackButton.current)) ScreenTopBar(title, buttons = buttons)
         Box(
             Modifier.weight(1f).fillMaxWidth().windowInsetsPadding(belowTheBar),
             contentAlignment = Alignment.TopCenter,

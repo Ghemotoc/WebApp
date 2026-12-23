@@ -34,6 +34,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.ReportableType
+import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.SignInState
 import tech.ghemotoc.ui.components.BarButton
 import tech.ghemotoc.ui.components.LinkButton
@@ -57,7 +58,6 @@ import tech.ghemotoc.ui.resources.library__lists__seenBy__onlyYou
 import tech.ghemotoc.ui.resources.library__title
 import tech.ghemotoc.ui.resources.reading__storyPage__reportShort
 import tech.ghemotoc.ui.resources.sharing__button__button
-import tech.ghemotoc.ui.signin.PageHeading
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.stories.SHELF_COVER_WIDTH
@@ -84,10 +84,15 @@ fun ShelfScreen(shelfId: String, modifier: Modifier = Modifier) {
     // Back from Edit shelf, the name or the stories may have changed, or the shelf is deleted.
     RefreshOnReturn(model.loader)
     LaunchedEffect(isGone) { if (isGone) navigator.back() }
-    PushedPage(modifier) {
+    // The bar gets its name and buttons once the shelf is there.
+    val shelfNow = (state as? ScreenState.Ready)?.value?.shelf
+    PushedPage(
+        modifier,
+        title = shelfNow?.name,
+        buttons = { shelfNow?.let { shelf -> ShelfButtons(shelfActions(shelf) { reported = it }) } },
+    ) {
         LibraryPage(state, stringResource(Res.string.library__title), model.loader::tryAgain, { ShelfSkeleton() }) {
-            val actions = shelfActions(it.shelf) { shelf -> reported = shelf }
-            ShelfPage(it, model, actions, onMove = { story -> moving = story })
+            ShelfPage(it, model, onMove = { story -> moving = story })
         }
         NoticeBar(model, Modifier.align(Alignment.BottomCenter))
     }
@@ -99,7 +104,7 @@ fun ShelfScreen(shelfId: String, modifier: Modifier = Modifier) {
 }
 
 /**
- * What the buttons beside the name do.
+ * What the buttons in the bar do.
  *
  * @property share null for a private shelf: nobody else could open the link.
  * @property report null on the member's own shelf.
@@ -130,7 +135,6 @@ private fun shelfActions(shelf: ShelfAnswer, onReport: (ShelfAnswer) -> Unit): S
 private fun ShelfPage(
     content: ShelfContent,
     model: ShelfModel,
-    actions: ShelfActions,
     onMove: (StoryCardAnswer) -> Unit,
 ) {
     val navigator = LocalAppNavigator.current
@@ -141,7 +145,7 @@ private fun ShelfPage(
     val removeWords = stringResource(Res.string.appLibrary__removeFrom, shelf.name)
     StoryGrid(
         pile = content.pile,
-        header = { ShelfHeader(shelf, actions) },
+        header = { ShelfHeader(shelf) },
         onOpen = openStory,
         menuLabel = moveWords,
         menuFor = { story ->
@@ -160,20 +164,22 @@ private fun ShelfPage(
     )
 }
 
-/** Name, facts, the buttons this reader gets, and a line when nothing is on it. */
+/** Share, Report and Edit, those this reader gets. */
 @Composable
-private fun ShelfHeader(shelf: ShelfAnswer, actions: ShelfActions) {
+private fun ShelfButtons(actions: ShelfActions) {
+    actions.share?.let {
+        BarButton(GhemotocIcons.Share, stringResource(Res.string.sharing__button__button), onClick = it)
+    }
+    actions.report?.let {
+        BarButton(GhemotocIcons.Flag, stringResource(Res.string.reading__storyPage__reportShort), onClick = it)
+    }
+    actions.edit?.let { LinkButton(stringResource(Res.string.appLibrary__edit), it) }
+}
+
+/** The facts, and a line when nothing is on it. */
+@Composable
+private fun ShelfHeader(shelf: ShelfAnswer) {
     Column(Modifier.padding(top = 16.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.weight(1f)) { PageHeading(shelf.name) }
-            actions.share?.let {
-                BarButton(GhemotocIcons.Share, stringResource(Res.string.sharing__button__button), onClick = it)
-            }
-            actions.report?.let {
-                BarButton(GhemotocIcons.Flag, stringResource(Res.string.reading__storyPage__reportShort), onClick = it)
-            }
-            actions.edit?.let { LinkButton(stringResource(Res.string.appLibrary__edit), it) }
-        }
         val onlyYou = if (shelf.isPublic) null else stringResource(Res.string.library__lists__seenBy__onlyYou)
         MetaText(metaLine(shelfFacts(shelf), onlyYou))
         if (shelf.storyCount == 0) {

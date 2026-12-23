@@ -49,7 +49,6 @@ import tech.ghemotoc.ui.resources.writing__categories__fiction
 import tech.ghemotoc.ui.resources.writing__categories__nonfiction_essays
 import tech.ghemotoc.ui.resources.writing__categories__plays
 import tech.ghemotoc.ui.resources.writing__categories__poetry
-import tech.ghemotoc.ui.signin.PageHeading
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.stories.ForwardArrow
 import tech.ghemotoc.ui.stories.StoryRow
@@ -65,11 +64,10 @@ fun FollowingScreen(modifier: Modifier = Modifier) {
     val loader = viewModel(key = "following") { FollowingViewModel(backend) }.loader
     val state by loader.state.collectAsStateWithLifecycle()
     RefreshOnReturn(loader)
-    PushedPage(modifier) {
-        val title = stringResource(Res.string.library__following__heading)
+    val title = stringResource(Res.string.library__following__heading)
+    PushedPage(modifier, title) {
         LibraryPage(state, title, loader::tryAgain, { RowsSkeleton() }) { follows ->
             LazyColumn {
-                item(key = "title") { Box(Modifier.padding(top = 24.dp)) { PageHeading(title) } }
                 followedGroups(follows, navigator::open)
             }
         }

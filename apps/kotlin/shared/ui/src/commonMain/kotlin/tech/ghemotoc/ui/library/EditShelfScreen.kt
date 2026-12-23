@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.ChoiceRow
 import tech.ghemotoc.ui.components.HintLine
 import tech.ghemotoc.ui.components.LinkButton
@@ -54,7 +55,6 @@ import tech.ghemotoc.ui.resources.library__lists__page__audienceLabel
 import tech.ghemotoc.ui.resources.library__lists__page__emptyTitle
 import tech.ghemotoc.ui.resources.library__lists__seenBy__onlyYou
 import tech.ghemotoc.ui.resources.library__lists__seenBy__public
-import tech.ghemotoc.ui.signin.PageHeading
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.theme.GhemotocIcons
@@ -74,8 +74,13 @@ fun EditShelfScreen(shelfId: String, modifier: Modifier = Modifier) {
     val content by model.loader.state.collectAsStateWithLifecycle()
     val form by model.state.collectAsStateWithLifecycle()
     LaunchedEffect(form.isClosed) { if (form.isClosed) navigator.back() }
-    PushedPage(modifier) {
-        val title = stringResource(Res.string.appLibrary__editShelf)
+    val title = stringResource(Res.string.appLibrary__editShelf)
+    val done = stringResource(Res.string.appLibrary__done)
+    PushedPage(
+        modifier,
+        title,
+        buttons = { if (content is ScreenState.Ready) LinkButton(done, model::finish) },
+    ) {
         LibraryPage(content, title, model.loader::tryAgain, { EditSkeleton() }) { EditPage(it, form, model) }
     }
 }
@@ -86,7 +91,7 @@ private fun EditPage(content: EditShelfContent, form: EditShelfState, model: Edi
     val shelf = content.shelf
     var isAsking by remember { mutableStateOf(false) }
     LazyColumn(verticalArrangement = Arrangement.spacedBy(0.dp)) {
-        item(key = "name") { NameAndDone(shelf, form, model) }
+        item(key = "name") { NameOfShelf(shelf, form, model) }
         // Bookshelves are private under 18, so there is nothing to choose (SHELF-18).
         if (content.mayBePublic) item(key = "audience") { WhoSeesIt(shelf.isPublic, model::setPublic) }
         item(key = "stories") {
@@ -119,16 +124,12 @@ private fun EditPage(content: EditShelfContent, form: EditShelfState, model: Edi
     }
 }
 
-/** The title with Done beside it, then the name. */
+/** The name; Done in the bar and on the keyboard saves it. */
 @Composable
-private fun NameAndDone(shelf: ShelfAnswer, form: EditShelfState, model: EditShelfModel) {
+private fun NameOfShelf(shelf: ShelfAnswer, form: EditShelfState, model: EditShelfModel) {
     val nameFocus = remember { FocusRequester() }
     LaunchedEffect(form.refusal) { if (form.refusal?.isAboutName == true) nameFocus.requestFocus() }
-    Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f)) { PageHeading(stringResource(Res.string.appLibrary__editShelf)) }
-            LinkButton(stringResource(Res.string.appLibrary__done), model::finish)
-        }
+    Box(Modifier.padding(top = 16.dp)) {
         ShelfNameField(
             name = form.name ?: shelf.name,
             onChange = model::typeName,

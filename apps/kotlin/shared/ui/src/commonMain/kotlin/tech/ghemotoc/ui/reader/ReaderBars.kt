@@ -100,19 +100,21 @@ private fun ReaderMenu(chapter: ChapterAnswer, actions: ReaderActions) {
 }
 
 /**
- * The line that fills as the reader goes, and the minutes left.
+ * The line that fills as the reader goes, and the minutes left. The line stays empty over a first
+ * part: the end of what a visitor can read is not the end of the chapter.
  *
  * @param isWhole false while the bars are hidden: only the thin line stays (board X11).
  */
 @Composable
 internal fun ReaderFoot(chapter: ChapterAnswer, percent: Int, pageColour: Color, isWhole: Boolean, modifier: Modifier = Modifier) {
     val colors = GhemotocTokens.colors
+    val shownPercent = if (chapter.isFirstPartOnly) 0 else percent
     Column(
         modifier.fillMaxWidth().background(pageColour)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)),
     ) {
         Box(Modifier.fillMaxWidth().height(3.dp).background(colors.track)) {
-            Box(Modifier.fillMaxWidth(percent / FULLY_READ.toFloat()).height(3.dp).background(colors.progressFrom))
+            Box(Modifier.fillMaxWidth(shownPercent / FULLY_READ.toFloat()).height(3.dp).background(colors.progressFrom))
         }
         if (isWhole) {
             Text(

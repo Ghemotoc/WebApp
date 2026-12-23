@@ -27,3 +27,5 @@ scripts/classics/eu-download/out/
 scripts/classics/eu-download/live-additions/
 # Xcode writes its own asset catalogues; keep its formatting (APPS-1)
 apps/kotlin/iosApp/**/*.xcassets/
+# Answers the app's picture test recorded from a local database, written by the recorder (APPS-SHOTS-1)
+apps/kotlin/androidApp/src/test/pictures/answers/

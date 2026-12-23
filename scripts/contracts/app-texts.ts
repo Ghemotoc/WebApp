@@ -76,6 +76,7 @@ export const appFiles: readonly string[] = [
   'appSignIn',
   'appStates',
   'appStory',
+  'appWrite',
   'appearance',
   'atlas',
   'auth',

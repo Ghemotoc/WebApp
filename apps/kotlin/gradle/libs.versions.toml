@@ -23,6 +23,8 @@ kotlinx-datetime = "0.8.0"
 jetbrains-lifecycle = "2.11.0"
 # Pictures over the network, on both phones (APPS-PIC-1); 3.7.0 is built with Kotlin 2.5.0 and Compose 1.13.0.
 coil = "3.7.0"
+# Android on the computer, for the pictures of the screens (APPS-SHOTS-1); draws up to Android 16.
+robolectric = "4.18.1"
 # Android levels: minSdk 26 is Android 8.0; compile and target the newest level.
 android-minSdk = "26"
 android-compileSdk = "37"
@@ -55,6 +57,7 @@ lifecycle-viewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-vie
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-network-ktor3 = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 
 [plugins]
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }

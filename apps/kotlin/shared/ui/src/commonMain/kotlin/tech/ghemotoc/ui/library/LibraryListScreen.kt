@@ -25,7 +25,6 @@ import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.library__shelves__newChapter
-import tech.ghemotoc.ui.signin.PageHeading
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.MoreFoot
 import tech.ghemotoc.ui.state.SkeletonBlock
@@ -46,21 +45,22 @@ fun LibraryListScreen(listName: String, modifier: Modifier = Modifier) {
     val model = viewModel(key = "library-list-${list.key}") { LibraryListViewModel(backend, list) }.model
     val state by model.loader.state.collectAsStateWithLifecycle()
     RefreshOnReturn(model.loader)
-    PushedPage(modifier) {
-        val title = stringResource(list.title)
+    val title = stringResource(list.title)
+    PushedPage(modifier, title) {
         LibraryPage(state, title, model.loader::tryAgain, { RowsSkeleton() }) { content ->
-            ListRows(title, stringResource(list.emptyLine), content, model::loadMore)
+            ListRows(stringResource(list.emptyLine), content, model::loadMore)
         }
     }
 }
 
-/** The title and a row for each story, or how the list fills. */
+/** A row for each story, or how the list fills. */
 @Composable
-private fun ListRows(title: String, emptyLine: String, content: OwnListContent, onMore: () -> Unit) {
+private fun ListRows(emptyLine: String, content: OwnListContent, onMore: () -> Unit) {
     val navigator = LocalAppNavigator.current
     LazyColumn {
-        item(key = "title") { Box(Modifier.padding(top = 24.dp, bottom = 8.dp)) { PageHeading(title) } }
-        if (content.pile.stories.isEmpty()) item(key = "empty") { PageText(emptyLine) }
+        if (content.pile.stories.isEmpty()) {
+            item(key = "empty") { Box(Modifier.padding(top = 24.dp)) { PageText(emptyLine) } }
+        }
         items(content.pile.stories, key = { it.id }) { story ->
             StoryRow(
                 story,
