@@ -9,6 +9,8 @@ import { SettingsAdminError, type SettingsFailure } from '../api/settingsAdmin';
 export interface ShownFailure {
   failure: SettingsFailure;
   reason: string | null;
+  /** The number the reason counts ("names_missing"), when it does. */
+  count?: number | null;
 }
 
 /**
@@ -20,6 +22,8 @@ export interface ShownFailure {
  */
 export function shownFailureOf(hasFailed: boolean, error: unknown): ShownFailure | null {
   if (!hasFailed) return null;
-  if (error instanceof SettingsAdminError) return { failure: error.failure, reason: error.reason };
+  if (error instanceof SettingsAdminError) {
+    return { failure: error.failure, reason: error.reason, count: error.count };
+  }
   return { failure: 'unreachable', reason: null };
 }

@@ -6,7 +6,8 @@
     "label": "Which tags",
     "waiting": "Waiting for approval",
     "missing": "Missing a name",
-    "approved": "Approved"
+    "approved": "Approved",
+    "languages": "Languages"
   },
   "empty": {
     "waiting": "No tags waiting. New ones appear here as writers add them.",
@@ -18,10 +19,6 @@
   "storyCount_other": "Used on {{count}} stories",
   "typedAs": "Typed as “{{name}}”",
   "nameIn": "Name in {{language}}",
-  "languages": {
-    "ro": "Romanian",
-    "en": "English"
-  },
   "approve": "Approve",
   "saveNames": "Save the names",
   "reject": "Reject",
@@ -55,6 +52,43 @@
     "problems": {
       "adult": "Pick a genre open to every age.",
       "unknown": "This one no longer exists. Pick another."
+    }
+  },
+  "byLanguage": {
+    "intro": "A language opens only when every approved tag, genre and mood has a name in it. Type the names here, or download the list, have it filled in and load it.",
+    "language": "Language of the names",
+    "complete": "Every approved tag, genre and mood has a name in this language.",
+    "missing_one": "{{count}} name is missing. Tags: {{tags}}, genres: {{genres}}, moods: {{moods}}.",
+    "missing_few": "{{count}} names are missing. Tags: {{tags}}, genres: {{genres}}, moods: {{moods}}.",
+    "missing_other": "{{count}} names are missing. Tags: {{tags}}, genres: {{genres}}, moods: {{moods}}.",
+    "waiting_one": "{{count}} more belongs to a tag waiting for approval.",
+    "waiting_few": "{{count}} more belong to tags waiting for approval.",
+    "waiting_other": "{{count}} more belong to tags waiting for approval.",
+    "waitingHint": "{{name}}. This tag is waiting for approval.",
+    "kinds": {
+      "genre": "Genres",
+      "mood": "Moods",
+      "tag": "Tags"
+    },
+    "download": "Download the missing names",
+    "load": "Load a filled-in list (CSV)",
+    "loadHint": "The columns are kind, key, English, Romanian and the name of the language. Names in the file replace names that are here already.",
+    "saved_one": "{{count}} name saved.",
+    "saved_few": "{{count}} names saved.",
+    "saved_other": "{{count}} names saved.",
+    "refusedHeading": "Names not saved",
+    "refused": {
+      "taken": "“{{name}}” is already the name of the tag {{other}}. Pick another word, or reject one of the two tags.",
+      "too_long": "“{{name}}” is too long. A genre has room for 60 characters, a tag or mood for 40.",
+      "unknown": "“{{name}}”: nothing here has the key {{key}}, or the tag was rejected.",
+      "fixed": "“{{name}}”: genres and moods have fixed names in English and Romanian.",
+      "empty": "{{key}} has no name in the list."
+    },
+    "fileProblems": {
+      "unreadable": "Couldn’t read this file. Try again.",
+      "columns": "This file doesn’t have the right columns. Download the missing names and fill in that file.",
+      "other_language": "The last column of this file isn’t {{language}}. Pick the right language or the right file.",
+      "no_names": "No name is filled in in this file."
     }
   }
 }

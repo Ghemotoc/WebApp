@@ -13,6 +13,11 @@ the moderation team approves, renames or rejects the tags writers add (CMS-1e; R
 - Rank badges (CMS-1g): `api/tagRanks.ts` (`story_tag_ranks()`, `set_rank_badge_tags()`),
   `hooks/useTagRanks.ts`, `lib/rankPick.ts` (at most 3 picks), `components/RankBadges.tsx` (the rank
   line in the story page's hero, as links) and `components/RankBadgePicker.tsx` (Story settings).
+- Names in every language (S1-E18-16): `api/namesToWrite.ts` (`admin_names_to_write()`,
+  `admin_save_names()`), `hooks/useNamesToWrite.ts`, `lib/namesListCsv.ts` (the list a translator
+  fills in) and `components/staff/NamesByLanguage.tsx` (/staff/tags/languages) with `NamesForm.tsx`
+  and `NamesListFiles.tsx`. The words of tags, genres and moods in a language come from
+  `src/lib/namesByLanguage.ts`.
 - `components/staff/`: `TagsAdminPage.tsx` (/staff/tags and /staff/tags/missing),
   `TagDecisionRow.tsx` (a name per language, Approve or Save the names, Reject) and
   `RejectTagForm.tsx`.

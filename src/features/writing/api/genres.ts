@@ -12,6 +12,7 @@
  * app's first pages or the reader (e2e/reader-performance.spec.ts).
  */
 import type { Database } from '@/lib/database.types';
+import { nameInLanguage, namesFrom, type NamesByLanguage } from '@/lib/namesByLanguage';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 /** The youngest rating a story with a genre may carry (genres.minimum_rating). */
@@ -23,8 +24,8 @@ export interface Genre {
   slug: string;
   /** The bookshop shelf it comes from: fiction, young_adult, children, poetry, drama, nonfiction. */
   groupKey: string;
-  /** Its names; other interface languages show the English one. */
-  names: { en: string; ro: string };
+  /** Its name in each interface language (S1-E18-16). */
+  names: NamesByLanguage;
   /** 18+ for the erotic genres, all ages for the rest. */
   minimumRating: StoryRatingValue;
 }
@@ -35,15 +36,14 @@ export interface ListedGenre extends Pick<Genre, 'slug' | 'groupKey' | 'names'> 
 }
 
 /**
- * A genre's name in the interface language: Romanian or English, English for the others until
- * they have names of their own (a follow-up).
+ * A genre's name in the interface language, English where that language has none (S1-E18-16).
  *
  * @param genre - the genre
  * @param language - the interface language ("ro", "en", "sv"...)
  * @returns the name to show
  */
 export function genreName(genre: Pick<Genre, 'names'>, language: string): string {
-  return language.startsWith('ro') ? genre.names.ro : genre.names.en;
+  return nameInLanguage(genre.names, language);
 }
 
 /**
@@ -56,13 +56,14 @@ export function genreName(genre: Pick<Genre, 'names'>, language: string): string
 export async function fetchGenres(client: AppSupabaseClient): Promise<Genre[]> {
   const { data, error } = await client
     .from('genres')
-    .select('slug, group_key, name_en, name_ro, minimum_rating')
+    // Every column, so a page that is newer than the database for a minute still gets its genres.
+    .select('*')
     .order('position');
   if (error !== null) throw new Error(`Could not read the genres: ${error.message}`);
   return data.map((row) => ({
     slug: row.slug,
     groupKey: row.group_key,
-    names: { en: row.name_en, ro: row.name_ro },
+    names: { ...namesFrom(row.names), en: row.name_en, ro: row.name_ro },
     minimumRating: row.minimum_rating,
   }));
 }
@@ -80,7 +81,7 @@ export async function fetchStoryListGenres(client: AppSupabaseClient): Promise<L
   return data.map((row) => ({
     slug: row.slug,
     groupKey: row.group_key,
-    names: { en: row.name_en, ro: row.name_ro },
+    names: { ...namesFrom(row.names), en: row.name_en, ro: row.name_ro },
     storyCount: row.story_count,
   }));
 }

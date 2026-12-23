@@ -20,11 +20,19 @@ export class SettingsAdminError extends Error {
   readonly failure: SettingsFailure;
   /** A reason word from the database (for example "below_zero" or "no_moderator"), or null. */
   readonly reason: string | null;
+  /** How many things stand in the way, when the reason counts them ("names_missing"), or null. */
+  readonly count: number | null;
 
-  constructor(failure: SettingsFailure, message: string, reason: string | null) {
+  constructor(
+    failure: SettingsFailure,
+    message: string,
+    reason: string | null,
+    count: number | null = null,
+  ) {
     super(message);
     this.failure = failure;
     this.reason = reason;
+    this.count = count;
   }
 }
 
@@ -38,6 +46,7 @@ export function settingsErrorFrom(error: {
   code?: string;
   message: string;
   hint?: string;
+  details?: string | null;
 }): SettingsAdminError {
   const reason = error.hint === undefined || error.hint === '' ? null : error.hint;
   const failureByCode: Record<string, SettingsFailure> = {
@@ -48,7 +57,9 @@ export function settingsErrorFrom(error: {
     '23505': 'already_there',
   };
   const failure = failureByCode[error.code ?? ''] ?? 'unreachable';
-  return new SettingsAdminError(failure, error.message, reason);
+  // A reason that counts sends its number in the error's detail (S1-E18-16).
+  const count = /^\d+$/.test(error.details ?? '') ? Number(error.details) : null;
+  return new SettingsAdminError(failure, error.message, reason, count);
 }
 
 /** One feature flag. */

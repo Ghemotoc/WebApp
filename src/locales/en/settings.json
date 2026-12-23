@@ -25,7 +25,10 @@
     "legal_check_not_done": "This market’s legal check isn’t done yet.",
     "owner_only": "Only the owner opens a market.",
     "no_open_language": "None of this market’s languages is open yet.",
-    "reason_needed": "Say why the rule changes."
+    "reason_needed": "Say why the rule changes.",
+    "names_missing_one": "{{count}} tag, genre or mood has no name in this language. Write it in Staff › Tags › Languages first.",
+    "names_missing_few": "{{count}} tags, genres and moods have no name in this language. Write them in Staff › Tags › Languages first.",
+    "names_missing_other": "{{count}} tags, genres and moods have no name in this language. Write them in Staff › Tags › Languages first."
   },
   "sections": {
     "flags": "Feature flags",
@@ -240,7 +243,7 @@
   "markets": {
     "intro": "Romania opens first; other countries follow one by one, each after its legal check. A language opens only once moderators who read it are on the rota.",
     "languagesHeading": "Languages",
-    "languagesNote": "Writers pick a story’s language from the open ones; the others show as \"coming when we have moderators for it\". The interface stays in English and Română.",
+    "languagesNote": "Writers pick a story’s language from the open ones; the others show as \"coming when we have moderators for it\". English and Romanian always stay open.",
     "marketsHeading": "Markets",
     "marketsNote": "A market opens only after its legal check, with at least one open language. Only the owner opens markets. The market comes from the connection’s country, kept as a country code only, never the IP address.",
     "statusLabel": "Status of {{name}}",

@@ -9038,6 +9038,30 @@ COMMENT ON FUNCTION "public"."admin_name_tag"("tag_id" "uuid", "names" "jsonb") 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_names_to_write"("wanted_language" "text") RETURNS TABLE("kind" "text", "key" "text", "english" "text", "romanian" "text", "is_waiting" boolean)
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.require_tag_staff();
+  if not public.is_interface_language(wanted_language) then
+    raise exception 'There is no such interface language.' using errcode = 'invalid_parameter_value';
+  end if;
+  return query
+  select missing.kind, missing.key, missing.english, missing.romanian, missing.is_waiting
+  from public.names_missing_in(wanted_language) as missing
+  order by missing.kind, missing.is_waiting, missing.english;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_names_to_write"("wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_names_to_write"("wanted_language" "text") IS 'The tags, genres and moods without a name in a language; tag staff only (S1-E18-16).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_on_call_alerts"() RETURNS TABLE("alert_id" "uuid", "kind" "text", "case_id" "uuid", "case_reference" "text", "notice_reference" "text", "created_at" timestamp with time zone, "on_call_handle" "text", "acknowledged_at" timestamp with time zone, "escalated_at" timestamp with time zone)
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -12226,6 +12250,50 @@ COMMENT ON FUNCTION "public"."admin_save_live_session"("session_id" "uuid", "ses
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_save_names"("wanted_language" "text", "new_names" "jsonb") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  given jsonb;
+  problem text;
+  saved_count integer := 0;
+  refused jsonb := '[]'::jsonb;
+begin
+  perform public.require_tag_staff();
+  -- Step 1: a known language and a list of a sensible length.
+  if not public.is_interface_language(wanted_language) then
+    raise exception 'There is no such interface language.' using errcode = 'invalid_parameter_value';
+  end if;
+  if new_names is null or jsonb_typeof(new_names) <> 'array' or jsonb_array_length(new_names) not between 1 and 500 then
+    raise exception 'Send 1 to 500 names.' using errcode = 'invalid_parameter_value';
+  end if;
+  -- Step 2: each name on its own, so one mistake doesn't hold back the rest.
+  for given in select value from jsonb_array_elements(new_names) loop
+    problem := public.save_one_name(wanted_language, given ->> 'kind', btrim(given ->> 'key'), given ->> 'name');
+    if problem is null then
+      saved_count := saved_count + 1;
+    else
+      refused := refused || jsonb_build_object('kind', given ->> 'kind', 'key', given ->> 'key',
+        'name', given ->> 'name', 'problem', problem, 'taken_by', case when problem = 'taken' then
+          public.tag_named(wanted_language, given ->> 'name') end);
+    end if;
+  end loop;
+  -- Step 3: the audit log keeps who loaded how many names in which language.
+  perform public.log_staff_action('tag.names_loaded', 'languages', wanted_language, null, null, null,
+    jsonb_build_object('saved', saved_count, 'refused', jsonb_array_length(refused)));
+  return jsonb_build_object('saved', saved_count, 'refused', refused);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_save_names"("wanted_language" "text", "new_names" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_save_names"("wanted_language" "text", "new_names" "jsonb") IS 'Stores up to 500 names of tags, genres and moods in one language and lists the refused ones; tag staff only; logged (S1-E18-16).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_save_safety_contact"("contact" "jsonb") RETURNS "uuid"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -13405,6 +13473,7 @@ CREATE OR REPLACE FUNCTION "public"."admin_set_language_status"("language_code" 
 declare
   target public.languages;
   moderator_count integer;
+  missing_count integer;
 begin
   perform public.require_settings_staff();
   select * into target from public.languages where code = language_code for update;
@@ -13420,6 +13489,15 @@ begin
   select moderators into moderator_count from public.language_moderator_counts() where code = language_code;
   if new_status <> 'closed' and coalesce(moderator_count, 0) = 0 then
     raise exception 'No moderator who reads this language is on the rota yet.' using errcode = 'check_violation', hint = 'no_moderator';
+  end if;
+  -- Step 3 (S1-E18-16): an interface language opens only when every approved tag, genre and mood
+  -- has a name in it. The count goes with the refusal, so the page can say how many are missing.
+  if new_status = 'open' and target.status <> 'open' and target.is_interface then
+    select count(*) into missing_count from public.names_missing_in(target.code) where not is_waiting;
+    if missing_count > 0 then
+      raise exception '% names are missing in this language.', missing_count
+        using errcode = 'check_violation', hint = 'names_missing', detail = missing_count::text;
+    end if;
   end if;
   update public.languages set status = new_status where id = target.id;
   perform public.log_staff_action('settings.language_status', 'languages', target.code, null, null,
@@ -35330,7 +35408,8 @@ begin
     -- APPS-3d: the story's moods (MOODS-1, at most two) with their names, in the list's order.
     'moods', coalesce((
       select jsonb_agg(jsonb_build_object('slug', moods.slug, 'name_en', moods.name_en,
-        'name_ro', moods.name_ro) order by moods.position)
+        'name_ro', moods.name_ro, 'names', public.names_by_language(moods.name_en, moods.name_ro, moods.names))
+        order by moods.position)
       from public.moods where moods.slug = any (story.mood_slugs)), '[]'::jsonb),
     'completion_status', story.completion_status,
     -- CALM-6: "of N" only while a last chapter is marked, and the next scheduled chapter.
@@ -46993,6 +47072,51 @@ COMMENT ON FUNCTION "public"."name_word_check"("target_user_id" "uuid", "name_ki
 
 
 
+CREATE OR REPLACE FUNCTION "public"."names_by_language"("english" "text", "romanian" "text", "other_names" "jsonb") RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select other_names || jsonb_build_object('en', english, 'ro', romanian);
+$$;
+
+
+ALTER FUNCTION "public"."names_by_language"("english" "text", "romanian" "text", "other_names" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."names_by_language"("english" "text", "romanian" "text", "other_names" "jsonb") IS 'Internal: every name of a genre or mood by language code (S1-E18-16).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."names_missing_in"("wanted_language" "text") RETURNS TABLE("kind" "text", "key" "text", "english" "text", "romanian" "text", "is_waiting" boolean)
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select 'genre', genres.slug, genres.name_en, genres.name_ro, false
+  from public.genres
+  where wanted_language not in ('en', 'ro') and not genres.names ? wanted_language
+  union all
+  select 'mood', moods.slug, moods.name_en, moods.name_ro, false
+  from public.moods
+  where wanted_language not in ('en', 'ro') and not moods.names ? wanted_language
+  union all
+  select 'tag', tags.id::text, coalesce(english.name, tags.name), coalesce(romanian.name, tags.name),
+    tags.status = 'waiting'
+  from public.tags
+  left join public.tag_names as english on english.tag_id = tags.id and english.language_code = 'en'
+  left join public.tag_names as romanian on romanian.tag_id = tags.id and romanian.language_code = 'ro'
+  where tags.status <> 'rejected' and not exists (
+    select 1 from public.tag_names
+    where tag_names.tag_id = tags.id and tag_names.language_code = wanted_language);
+$$;
+
+
+ALTER FUNCTION "public"."names_missing_in"("wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."names_missing_in"("wanted_language" "text") IS 'Internal: every tag that isn''t rejected, genre and mood without a name in a language (S1-E18-16).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."needs_country_consent"("target_user_id" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -48892,6 +49016,25 @@ ALTER FUNCTION "public"."other_abuse_image_address_case"("target_evidence_id" "u
 
 
 COMMENT ON FUNCTION "public"."other_abuse_image_address_case"("target_evidence_id" "uuid") IS 'Internal: the other case that holds an address for the same account, when this record lacks one (S1-E10-23).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."other_names_are_valid"("names" "jsonb", "longest" integer) RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_typeof(names) = 'object' and not exists (
+    select 1 from jsonb_each(case when jsonb_typeof(names) = 'object' then names else '{}'::jsonb end) as given
+    where not public.is_interface_language(given.key) or given.key in ('en', 'ro')
+      or jsonb_typeof(given.value) <> 'string'
+      or char_length(btrim(given.value #>> '{}')) not between 1 and longest);
+$$;
+
+
+ALTER FUNCTION "public"."other_names_are_valid"("names" "jsonb", "longest" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."other_names_are_valid"("names" "jsonb", "longest" integer) IS 'Internal: whether names hold one name for each interface language beyond English and Romanian (S1-E18-16).';
 
 
 
@@ -54477,6 +54620,39 @@ COMMENT ON FUNCTION "public"."refresh_story_search_words"("target_story_id" "uui
 
 
 
+CREATE OR REPLACE FUNCTION "public"."refresh_waiting_story_search"("at_most" integer DEFAULT 300) RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  waiting record;
+  done_count integer := 0;
+begin
+  -- "skip locked" keeps two runs from doing the same story when one takes longer than a minute.
+  for waiting in
+    delete from public.story_search_waiting
+    where story_search_waiting.story_id in (
+      select oldest.story_id from public.story_search_waiting as oldest
+      order by oldest.created_at
+      limit at_most
+      for update skip locked)
+    returning story_search_waiting.story_id
+  loop
+    perform public.refresh_story_search_document(waiting.story_id);
+    done_count := done_count + 1;
+  end loop;
+  return done_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."refresh_waiting_story_search"("at_most" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."refresh_waiting_story_search"("at_most" integer) IS 'Internal job, every minute: writes the search words of up to 300 stories that wait (S1-E18-16).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."refresh_writer_rank"("person_id" "uuid") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -59880,6 +60056,67 @@ ALTER FUNCTION "public"."save_my_time_zone"("device_time_zone" "text") OWNER TO 
 
 
 COMMENT ON FUNCTION "public"."save_my_time_zone"("device_time_zone" "text") IS 'Keeps the time zone of the signed-in member''s device for quiet hours and reminders (S1-E7-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."save_one_name"("wanted_language" "text", "kind" "text", "key" "text", "new_name" "text") RETURNS "text"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  tidy_name text := regexp_replace(btrim(coalesce(new_name, '')), '\s+', ' ', 'g');
+  target_tag_id uuid;
+begin
+  -- Step 1: the name itself.
+  if tidy_name = '' then return 'empty'; end if;
+  -- The brackets matter: without them plpgsql takes the "then" of "case" for its own.
+  if (char_length(tidy_name) > (case when kind = 'genre' then 60 else 40 end)) then return 'too_long'; end if;
+  -- Step 2: a genre or a mood keeps its other names in one column.
+  if kind in ('genre', 'mood') then
+    if wanted_language in ('en', 'ro') then return 'fixed'; end if;
+    if kind = 'genre' then
+      update public.genres set names = genres.names || jsonb_build_object(wanted_language, tidy_name)
+      where genres.slug = save_one_name.key;
+    else
+      update public.moods set names = moods.names || jsonb_build_object(wanted_language, tidy_name)
+      where moods.slug = save_one_name.key;
+    end if;
+    return case when found then null else 'unknown' end;
+  end if;
+  if kind is distinct from 'tag' then return 'unknown'; end if;
+  -- Step 3: the tag: by its id, else by its English name or the spelling its writer used. A
+  -- rejected tag gets no name.
+  select tags.id into target_tag_id
+  from public.tags
+  left join public.tag_names as english on english.tag_id = tags.id and english.language_code = 'en'
+  where tags.status <> 'rejected' and (tags.id::text = save_one_name.key
+    or english.normalised_name = public.normalise_tag(save_one_name.key)
+    or tags.normalised_name = public.normalise_tag(save_one_name.key))
+  order by (tags.id::text = save_one_name.key) desc,
+    (english.normalised_name = public.normalise_tag(save_one_name.key)) desc nulls last
+  limit 1;
+  if target_tag_id is null then return 'unknown'; end if;
+  -- Step 4: two tags never share a name in one language: staff pick another word.
+  if exists (select 1 from public.tag_names
+      where tag_names.language_code = wanted_language and tag_names.tag_id <> target_tag_id
+        and tag_names.normalised_name = public.normalise_tag(tidy_name)) then
+    return 'taken';
+  end if;
+  insert into public.tag_names (tag_id, language_code, name, normalised_name, named_by_user_id)
+  values (target_tag_id, wanted_language, tidy_name, public.normalise_tag(tidy_name), (select auth.uid()))
+  on conflict on constraint tag_names_one_per_language do update
+    set name = excluded.name, normalised_name = excluded.normalised_name,
+        named_by_user_id = excluded.named_by_user_id
+    where tag_names.name <> excluded.name;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."save_one_name"("wanted_language" "text", "kind" "text", "key" "text", "new_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."save_one_name"("wanted_language" "text", "kind" "text", "key" "text", "new_name" "text") IS 'Internal: stores one name of a genre, mood or tag in a language, or says why not (S1-E18-16).';
 
 
 
@@ -70691,7 +70928,7 @@ COMMENT ON FUNCTION "public"."story_link_targets"("story_slug" "text") IS 'What 
 
 
 
-CREATE OR REPLACE FUNCTION "public"."story_list_genres"() RETURNS TABLE("slug" "text", "name_en" "text", "name_ro" "text", "group_key" "text", "story_count" bigint)
+CREATE OR REPLACE FUNCTION "public"."story_list_genres"() RETURNS TABLE("slug" "text", "name_en" "text", "name_ro" "text", "group_key" "text", "story_count" bigint, "names" "jsonb")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -70705,7 +70942,8 @@ CREATE OR REPLACE FUNCTION "public"."story_list_genres"() RETURNS TABLE("slug" "
     from visible cross join unnest(visible.genre_slugs) as used_slug
     group by used_slug
   )
-  select genres.slug, genres.name_en, genres.name_ro, genres.group_key, used.story_count
+  select genres.slug, genres.name_en, genres.name_ro, genres.group_key, used.story_count,
+    public.names_by_language(genres.name_en, genres.name_ro, genres.names)
   from used
   join public.genres on genres.slug = used.used_slug
   where genres.minimum_rating = 'all_ages' or public.rating_allows(genres.minimum_rating)
@@ -70716,7 +70954,7 @@ $$;
 ALTER FUNCTION "public"."story_list_genres"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_list_genres"() IS 'The genres used by stories this reader may see, for Discover''s genre filter (S1-E3-01).';
+COMMENT ON FUNCTION "public"."story_list_genres"() IS 'The genres used by stories this reader may see, for Discover''s genre filter, with their name in every language (S1-E3-01, S1-E18-16).';
 
 
 
@@ -70774,7 +71012,7 @@ COMMENT ON FUNCTION "public"."story_list_links"("story_slug" "text") IS 'The lis
 
 
 
-CREATE OR REPLACE FUNCTION "public"."story_list_moods"() RETURNS TABLE("slug" "text", "name_en" "text", "name_ro" "text", "story_count" bigint)
+CREATE OR REPLACE FUNCTION "public"."story_list_moods"() RETURNS TABLE("slug" "text", "name_en" "text", "name_ro" "text", "story_count" bigint, "names" "jsonb")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -70788,7 +71026,8 @@ CREATE OR REPLACE FUNCTION "public"."story_list_moods"() RETURNS TABLE("slug" "t
     from visible cross join unnest(visible.mood_slugs) as used_slug
     group by used_slug
   )
-  select moods.slug, moods.name_en, moods.name_ro, used.story_count
+  select moods.slug, moods.name_en, moods.name_ro, used.story_count,
+    public.names_by_language(moods.name_en, moods.name_ro, moods.names)
   from used
   join public.moods on moods.slug = used.used_slug
   order by moods.position;
@@ -70798,7 +71037,7 @@ $$;
 ALTER FUNCTION "public"."story_list_moods"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_list_moods"() IS 'The moods used by stories this reader may see, for Discover''s mood filter (MOODS-1).';
+COMMENT ON FUNCTION "public"."story_list_moods"() IS 'The moods used by stories this reader may see, for Discover''s mood filter, with their name in every language (MOODS-1, S1-E18-16).';
 
 
 
@@ -71795,7 +72034,16 @@ begin
   else
     changed_tag_id := new.tag_id;
   end if;
-  -- Step 2: every story that carries it.
+  -- Step 2 (S1-E18-16): a tag on many stories hands them to the job of the next minute. Each story
+  -- takes about 6 ms, so a tag on some thousand classics would run past the time a save may take.
+  if (select count(*) from (select 1 from public.story_tags
+      where story_tags.tag_id = changed_tag_id limit 101) as carried) > 100 then
+    insert into public.story_search_waiting (story_id)
+    select story_tags.story_id from public.story_tags where story_tags.tag_id = changed_tag_id
+    on conflict (story_id) do nothing;
+    return null;
+  end if;
+  -- Step 3: a tag on few stories refreshes them at once.
   for story_row in select story_id from public.story_tags where story_tags.tag_id = changed_tag_id loop
     perform public.refresh_story_search_document(story_row.story_id);
   end loop;
@@ -73430,6 +73678,27 @@ ALTER FUNCTION "public"."tag_name_problems"("target_tag_id" "uuid", "names" "jso
 
 
 COMMENT ON FUNCTION "public"."tag_name_problems"("target_tag_id" "uuid", "names" "jsonb") IS 'Internal: what is wrong with a tag''s names (CMS-1e).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."tag_named"("wanted_language" "text", "taken_name" "text") RETURNS "text"
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(english.name, tags.name)
+  from public.tag_names as taken
+  join public.tags on tags.id = taken.tag_id
+  left join public.tag_names as english on english.tag_id = tags.id and english.language_code = 'en'
+  where taken.language_code = wanted_language
+    and taken.normalised_name = public.normalise_tag(taken_name)
+  limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."tag_named"("wanted_language" "text", "taken_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."tag_named"("wanted_language" "text", "taken_name" "text") IS 'Internal: the English name of the tag that has a name in a language already (S1-E18-16).';
 
 
 
@@ -80083,8 +80352,10 @@ CREATE TABLE IF NOT EXISTS "public"."genres" (
     "position" smallint NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "names" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
     CONSTRAINT "genres_group_is_known" CHECK (("group_key" = ANY (ARRAY['fiction'::"text", 'young_adult'::"text", 'children'::"text", 'poetry'::"text", 'drama'::"text", 'nonfiction'::"text"]))),
     CONSTRAINT "genres_names_length" CHECK (((("char_length"("name_en") >= 2) AND ("char_length"("name_en") <= 60)) AND (("char_length"("name_ro") >= 2) AND ("char_length"("name_ro") <= 60)))),
+    CONSTRAINT "genres_other_names_are_valid" CHECK ("public"."other_names_are_valid"("names", 60)),
     CONSTRAINT "genres_slug_is_a_key" CHECK (("slug" ~ '^[a-z_]{2,40}$'::"text"))
 );
 
@@ -80094,6 +80365,10 @@ ALTER TABLE "public"."genres" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."genres" IS 'kind: platform
 The bookshop genres a writer picks for a story, with English and Romanian names; 18+ genres only for 18+ stories (S1-E3-01, Robert 26 Nov 2026).';
+
+
+
+COMMENT ON COLUMN "public"."genres"."names" IS 'The names in the interface languages beyond English and Romanian: {"sv": "Romantik"} (S1-E18-16).';
 
 
 
@@ -80727,7 +81002,9 @@ CREATE TABLE IF NOT EXISTS "public"."moods" (
     "position" smallint NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "names" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
     CONSTRAINT "moods_names_length" CHECK (((("char_length"("name_en") >= 2) AND ("char_length"("name_en") <= 40)) AND (("char_length"("name_ro") >= 2) AND ("char_length"("name_ro") <= 40)))),
+    CONSTRAINT "moods_other_names_are_valid" CHECK ("public"."other_names_are_valid"("names", 40)),
     CONSTRAINT "moods_slug_is_a_key" CHECK (("slug" ~ '^[a-z_]{2,40}$'::"text"))
 );
 
@@ -80737,6 +81014,10 @@ ALTER TABLE "public"."moods" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."moods" IS 'kind: platform
 The twelve moods a writer can tick on a story, at most two, with English and Romanian names (MOODS-1, Robert 17 Dec 2026).';
+
+
+
+COMMENT ON COLUMN "public"."moods"."names" IS 'The names in the interface languages beyond English and Romanian: {"sv": "Sorglig"} (S1-E18-16).';
 
 
 
@@ -82193,6 +82474,20 @@ COMMENT ON COLUMN "public"."story_search_documents"."meaning" IS 'The story''s t
 
 
 COMMENT ON COLUMN "public"."story_search_documents"."meaning_stale" IS 'True when the story''s words changed since its meaning vector was made (SEARCH-2d).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."story_search_waiting" (
+    "story_id" "uuid" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."story_search_waiting" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."story_search_waiting" IS 'kind: platform
+Stories whose search words wait to be written again after a tag''s name changed; emptied every minute (S1-E18-16).';
 
 
 
@@ -84336,6 +84631,11 @@ ALTER TABLE ONLY "public"."story_search_documents"
 
 
 
+ALTER TABLE ONLY "public"."story_search_waiting"
+    ADD CONSTRAINT "story_search_waiting_pkey" PRIMARY KEY ("story_id");
+
+
+
 ALTER TABLE ONLY "public"."story_search_words"
     ADD CONSTRAINT "story_search_words_pkey" PRIMARY KEY ("story_id", "word");
 
@@ -86016,6 +86316,10 @@ CREATE INDEX "story_search_documents_text_trigram" ON "public"."story_search_doc
 
 
 CREATE INDEX "story_search_documents_words" ON "public"."story_search_documents" USING "gin" ("document");
+
+
+
+CREATE INDEX "story_search_waiting_oldest" ON "public"."story_search_waiting" USING "btree" ("created_at");
 
 
 
@@ -89890,6 +90194,11 @@ ALTER TABLE ONLY "public"."story_search_documents"
 
 
 
+ALTER TABLE ONLY "public"."story_search_waiting"
+    ADD CONSTRAINT "story_search_waiting_story_id_fkey" FOREIGN KEY ("story_id") REFERENCES "public"."stories"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."story_search_words"
     ADD CONSTRAINT "story_search_words_story_id_fkey" FOREIGN KEY ("story_id") REFERENCES "public"."stories"("id") ON DELETE CASCADE;
 
@@ -92379,6 +92688,17 @@ COMMENT ON POLICY "story_search_documents_select_staff" ON "public"."story_searc
 
 
 
+ALTER TABLE "public"."story_search_waiting" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "story_search_waiting_select_staff" ON "public"."story_search_waiting" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('stories'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "story_search_waiting_select_staff" ON "public"."story_search_waiting" IS 'Allows staff who may view stories to read which stories wait for new search words; only the trigger and the job write (S1-E18-16).';
+
+
+
 ALTER TABLE "public"."story_search_words" ENABLE ROW LEVEL SECURITY;
 
 
@@ -93607,6 +93927,11 @@ GRANT ALL ON FUNCTION "public"."admin_name_tag"("tag_id" "uuid", "names" "jsonb"
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_names_to_write"("wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_names_to_write"("wanted_language" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_on_call_alerts"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_on_call_alerts"() TO "authenticated";
 
@@ -94010,6 +94335,11 @@ GRANT ALL ON FUNCTION "public"."admin_save_learning_step"("target_day" integer, 
 
 REVOKE ALL ON FUNCTION "public"."admin_save_live_session"("session_id" "uuid", "session" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_save_live_session"("session_id" "uuid", "session" "jsonb") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_save_names"("wanted_language" "text", "new_names" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_save_names"("wanted_language" "text", "new_names" "jsonb") TO "authenticated";
 
 
 
@@ -98675,6 +99005,14 @@ REVOKE ALL ON FUNCTION "public"."name_word_check"("target_user_id" "uuid", "name
 
 
 
+REVOKE ALL ON FUNCTION "public"."names_by_language"("english" "text", "romanian" "text", "other_names" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."names_missing_in"("wanted_language" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."needs_country_consent"("target_user_id" "uuid") FROM PUBLIC;
 
 
@@ -98902,6 +99240,10 @@ REVOKE ALL ON FUNCTION "public"."order_timeline_json"("target" "public"."cases")
 
 
 REVOKE ALL ON FUNCTION "public"."other_abuse_image_address_case"("target_evidence_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."other_names_are_valid"("names" "jsonb", "longest" integer) FROM PUBLIC;
 
 
 
@@ -99707,6 +100049,10 @@ REVOKE ALL ON FUNCTION "public"."refresh_story_search_words"("target_story_id" "
 
 
 
+REVOKE ALL ON FUNCTION "public"."refresh_waiting_story_search"("at_most" integer) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."refresh_writer_rank"("person_id" "uuid") FROM PUBLIC;
 
 
@@ -100353,6 +100699,10 @@ GRANT ALL ON FUNCTION "public"."save_my_region"("wanted_region" "text") TO "auth
 
 REVOKE ALL ON FUNCTION "public"."save_my_time_zone"("device_time_zone" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."save_my_time_zone"("device_time_zone" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."save_one_name"("wanted_language" "text", "kind" "text", "key" "text", "new_name" "text") FROM PUBLIC;
 
 
 
@@ -102154,6 +102504,10 @@ REVOKE ALL ON FUNCTION "public"."tag_name_problems"("target_tag_id" "uuid", "nam
 
 
 
+REVOKE ALL ON FUNCTION "public"."tag_named"("wanted_language" "text", "taken_name" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."take_book_details"("item_kind" "text", "item_id" "uuid", "new_home_id" "uuid") FROM PUBLIC;
 
 
@@ -103519,6 +103873,11 @@ GRANT SELECT ON TABLE "public"."story_scores" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_search_documents" TO "service_role";
 GRANT SELECT ON TABLE "public"."story_search_documents" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_search_waiting" TO "service_role";
+GRANT SELECT ON TABLE "public"."story_search_waiting" TO "authenticated";
 
 
 

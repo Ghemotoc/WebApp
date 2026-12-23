@@ -3,7 +3,8 @@
  * language, and Approve (or Save the names) and Reject (CMS-1e; Robert, 30 Oct 2026: "Staff
  * approve, rename or reject"), plus the genre and mood the tag stands for (TAGLINKS-1).
  *
- * A waiting tag starts with the writer's spelling in every language, for staff to translate. When
+ * A waiting tag starts with the writer's spelling in Romanian and English; a field of another
+ * language starts empty, so a missing name is seen and never saved by accident (S1-E18-16). When
  * the database refuses the names, each field says why ("ro:taken").
  * Who shows it: TagsAdminPage. What it calls: the queue's decide().
  */
@@ -18,6 +19,7 @@ import type { TagQueue } from '../../hooks/useTagQueue';
 
 import { RejectTagForm } from './RejectTagForm';
 import { TagLinkFields } from './TagLinkFields';
+import { languageNameIn } from '@/lib/language-names';
 import { languageAttributes } from '@/lib/text-direction';
 
 /** What a row needs. */
@@ -40,15 +42,22 @@ function languagesOf(tag: QueuedTag): string[] {
   return codes.includes('ro') ? ['ro', ...others] : others;
 }
 
+/** The languages writers type tags in most: their fields start with the writer's spelling. */
+const languagesWritersTypeIn = ['ro', 'en'];
+
 /**
- * The names to start from: the ones it has, and the writer's spelling for the rest.
+ * The names to start from: the ones it has, the writer's spelling in Romanian and English, and
+ * nothing in any other language.
  *
  * @param tag - the tag
  * @returns a name per language
  */
 function startingNames(tag: QueuedTag): Record<string, string> {
   return Object.fromEntries(
-    languagesOf(tag).map((code) => [code, tag.names[code] ?? tag.storedName]),
+    languagesOf(tag).map((code) => [
+      code,
+      tag.names[code] ?? (languagesWritersTypeIn.includes(code) ? tag.storedName : ''),
+    ]),
   );
 }
 
@@ -80,7 +89,7 @@ interface TagNameFieldsProps {
  * @returns the grid of name fields
  */
 function TagNameFields({ tag, names, onChange, problemOf }: TagNameFieldsProps) {
-  const { t } = useTranslation('tagsAdmin');
+  const { t, i18n } = useTranslation('tagsAdmin');
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {languagesOf(tag).map((code) => {
@@ -89,7 +98,7 @@ function TagNameFields({ tag, names, onChange, problemOf }: TagNameFieldsProps) 
           <TextInput
             key={code}
             id={`tag-${tag.id}-${code}`}
-            label={t('nameIn', { language: t(`languages.${code}`, { defaultValue: code }) })}
+            label={t('nameIn', { language: languageNameIn(code, i18n.language) })}
             {...languageAttributes(code)}
             value={names[code] ?? ''}
             maxLength={40}
