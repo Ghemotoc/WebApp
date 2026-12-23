@@ -107,6 +107,70 @@ language sql stable as $finder$
   limit 1;
 $finder$;
 
+-- Called by pg_temp.load_classic() below (Step 3b, and a "flags_only" row): the countries where a
+-- work stays hidden. Returns true when it changed them.
+create or replace function pg_temp.save_classic_countries(target_story_id uuid, work jsonb, owner_id uuid)
+  returns boolean
+language plpgsql as $countries$
+declare
+  classics_id uuid := public.classics_account_id();
+begin
+  if work ? 'hidden_in_countries' and exists (select 1 from public.stories where stories.id = target_story_id
+       and stories.hidden_in_countries is distinct from
+           array(select jsonb_array_elements_text(work -> 'hidden_in_countries'))) then
+    update public.stories
+    set hidden_in_countries = array(select jsonb_array_elements_text(work -> 'hidden_in_countries'))
+    where stories.id = target_story_id;
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+    values (owner_id, 'classics.work_saved', 'stories', target_story_id::text, classics_id,
+      'Hidden where still under copyright (Robert, 27 Nov 2026)',
+      jsonb_build_object('hidden_in_countries', work -> 'hidden_in_countries'));
+    return true;
+  end if;
+  return false;
+end;
+$countries$;
+
+-- Called by pg_temp.load_classic() below (Step 3g, and a "flags_only" row): saves a work's
+-- historical-document note, its views line and the mature flag. Returns true when it changed them.
+create or replace function pg_temp.save_classic_flags(target_story_id uuid, work jsonb, owner_id uuid)
+  returns boolean
+language plpgsql as $flags$
+declare
+  classics_id uuid := public.classics_account_id();
+begin
+  if not (work ? 'context_note' or work ? 'context_note_views' or work ? 'mature_content') then
+    return false;
+  end if;
+  if exists (select 1 from public.stories where stories.id = target_story_id
+       and (stories.context_note, stories.context_note_views, stories.mature_content, stories.rating)
+           is distinct from (
+             case when work ? 'context_note' then nullif(btrim(coalesce(work ->> 'context_note', '')), '')
+                  else stories.context_note end,
+             coalesce(work -> 'context_note_views', stories.context_note_views),
+             coalesce((work ->> 'mature_content')::boolean, stories.mature_content),
+             case when nullif(btrim(coalesce(work ->> 'context_note', '')), '') is not null
+                  then '18_plus'::public.story_rating else stories.rating end)) then
+    update public.stories
+    set rating = case when nullif(btrim(coalesce(work ->> 'context_note', '')), '') is not null
+                      then '18_plus'::public.story_rating else stories.rating end,
+        context_note = case when work ? 'context_note'
+                            then nullif(btrim(coalesce(work ->> 'context_note', '')), '')
+                            else stories.context_note end,
+        context_note_views = coalesce(work -> 'context_note_views', stories.context_note_views),
+        mature_content = coalesce((work ->> 'mature_content')::boolean, stories.mature_content)
+    where stories.id = target_story_id;
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+    values (owner_id, 'classics.work_saved', 'stories', target_story_id::text, classics_id,
+      'Historical document or mature flag from the pack (Robert, 18 Dec 2026)',
+      jsonb_build_object('context_note', work -> 'context_note', 'context_note_views', work -> 'context_note_views',
+        'mature_content', work -> 'mature_content'));
+    return true;
+  end if;
+  return false;
+end;
+$flags$;
+
 -- pg_temp.fill_translator(story_id, work, owner_id): gives a loaded classic the pack's translator
 -- credit where it has none (LABELS-1; Robert, 23 Dec 2026: the translator goes in the credit, never
 -- on the cover label). Only empty fields are filled, and only while the story names no translator or
@@ -362,6 +426,16 @@ begin
     end if;
     return clean_title || case when repaired > 0 then ': label corrected' else ': label already right' end;
   end if;
+  -- A work with "flags_only": true (and "details_only": true) saves only its historical-document
+  -- note, views line and mature flag (Step 3g), the countries where it is hidden (Step 3b) and an
+  -- empty translator credit (fill_translator): its title, blurb, form, rating apart from the note's
+  -- Adult, source and text stay exactly as they are (MATURE-2, 23 Dec 2026).
+  if saved_story_id is not null and coalesce((work ->> 'flags_only')::boolean, false) then
+    repaired := (pg_temp.save_classic_countries(saved_story_id, work, owner_id))::integer
+      + (pg_temp.fill_translator(saved_story_id, work, owner_id))::integer
+      + (pg_temp.save_classic_flags(saved_story_id, work, owner_id))::integer;
+    return clean_title || case when repaired > 0 then ': flags saved' else ': flags already right' end;
+  end if;
   -- The work's form: Plays exists from FORMS-1 (27 Nov 2026); a database without it yet files a
   -- play under Fiction, and the next run moves it.
   if not exists (select 1 from public.categories where categories.slug = work ->> 'category') then
@@ -450,17 +524,7 @@ begin
   -- also keeps it out of sitemaps and marks its pages noindex (CALM-9s). This runs on every part,
   -- before Step 5 publishes anything, so the work is never shown in those countries, not even for
   -- a moment. A work without the field is left as it is.
-  if work ? 'hidden_in_countries' and exists (select 1 from public.stories where stories.id = saved_story_id
-       and stories.hidden_in_countries is distinct from
-           array(select jsonb_array_elements_text(work -> 'hidden_in_countries'))) then
-    update public.stories
-    set hidden_in_countries = array(select jsonb_array_elements_text(work -> 'hidden_in_countries'))
-    where stories.id = saved_story_id;
-    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
-    values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
-      'Hidden where still under copyright (Robert, 27 Nov 2026)',
-      jsonb_build_object('hidden_in_countries', work -> 'hidden_in_countries'));
-  end if;
+  perform pg_temp.save_classic_countries(saved_story_id, work, owner_id);
   -- Step 3e: an anthem says what kind it is and whose it is (ANTHEM-FLAGS; Robert, 16 Dec 2026,
   -- 19:39 UTC): "anthem_kind" (national_official, regional, town or historic) and "flag_country"
   -- (ISO 3166, two letters). Only a national_official anthem shows its country's flag. A second
@@ -495,31 +559,7 @@ begin
   -- one per interface language ({"en": "...", "ro": "..."}); "mature_content" sets the mature flag
   -- (MATURE-1). On a first load and on a details_only re-run; an empty context_note takes the
   -- work out from behind the gate (its rating stays). A work without the fields is left as it is.
-  if (work ? 'context_note' or work ? 'context_note_views' or work ? 'mature_content')
-     and exists (select 1 from public.stories where stories.id = saved_story_id
-       and (stories.context_note, stories.context_note_views, stories.mature_content, stories.rating)
-           is distinct from (
-             case when work ? 'context_note' then nullif(btrim(coalesce(work ->> 'context_note', '')), '')
-                  else stories.context_note end,
-             coalesce(work -> 'context_note_views', stories.context_note_views),
-             coalesce((work ->> 'mature_content')::boolean, stories.mature_content),
-             case when nullif(btrim(coalesce(work ->> 'context_note', '')), '') is not null
-                  then '18_plus'::public.story_rating else stories.rating end)) then
-    update public.stories
-    set rating = case when nullif(btrim(coalesce(work ->> 'context_note', '')), '') is not null
-                      then '18_plus'::public.story_rating else stories.rating end,
-        context_note = case when work ? 'context_note'
-                            then nullif(btrim(coalesce(work ->> 'context_note', '')), '')
-                            else stories.context_note end,
-        context_note_views = coalesce(work -> 'context_note_views', stories.context_note_views),
-        mature_content = coalesce((work ->> 'mature_content')::boolean, stories.mature_content)
-    where stories.id = saved_story_id;
-    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
-    values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
-      'Historical document or mature flag from the pack (Robert, 18 Dec 2026)',
-      jsonb_build_object('context_note', work -> 'context_note', 'context_note_views', work -> 'context_note_views',
-        'mature_content', work -> 'mature_content'));
-  end if;
+  perform pg_temp.save_classic_flags(saved_story_id, work, owner_id);
   -- Step 3h: a Chinese classic's language tag picks its font face (FONTS-SCRIPTS, PR 932): lzh,
   -- zh-TW, zh-HK and yue get the Traditional face, plain zh the Simplified one. A classic loaded
   -- before its pack was retagged (18 Dec 2026) takes the pack's tag on a first load or a
