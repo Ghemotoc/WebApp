@@ -66,7 +66,7 @@ class StoryPageRepository(private val calls: DatabaseCalls, private val visit: V
         StoryPageContent(story, isMember, library, follow, gateFor(story, isMember, visit))
 
     /** The member's shelf and place. */
-    private suspend fun library(storySlug: String): DataResult<StoryLibrary?> = calls.call(
+    suspend fun library(storySlug: String): DataResult<StoryLibrary?> = calls.call(
         StoryLibraryStateRpc.NAME,
         StoryLibraryStateRpc.Args(storySlug),
         StoryLibraryStateRpc.Args.serializer(),

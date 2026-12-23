@@ -9,6 +9,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import tech.ghemotoc.ui.atlas.AtlasPage
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.navigation.TopLevelDestination
@@ -105,6 +106,11 @@ class PushedScreenTest {
         AppRoute.HelpPage(entryKey = "schedule-a-chapter"),
         AppRoute.SupportRequest(number = 1042),
         AppRoute.LegalDocument(slug = "privacy"),
+        AppRoute.Atlas(storySlug = "salt"),
+        AppRoute.Atlas(storySlug = "salt", page = AtlasPage.Character, itemId = "c-1"),
+        AppRoute.StoryWorld(storySlug = "salt"),
+        AppRoute.StoryWorld(storySlug = "salt", itemId = "c-1"),
+        AppRoute.StorySeries(storySlug = "salt"),
     ) + SettingsPage.entries.map { AppRoute.SettingsPart(it) }
 
     @Test
@@ -123,6 +129,8 @@ class PushedScreenTest {
         assertNull(AppRoute.fromKey("join/now"))
         assertNull(AppRoute.fromKey("settings/no-such-page"))
         assertNull(AppRoute.fromKey("shelf"))
+        assertNull(AppRoute.fromKey("atlas/salt/no-such-page"))
+        assertNull(AppRoute.fromKey("story-world"))
         assertNull(AppRoute.fromKey("shelf/one/two"))
         assertNull(AppRoute.fromKey(""))
     }

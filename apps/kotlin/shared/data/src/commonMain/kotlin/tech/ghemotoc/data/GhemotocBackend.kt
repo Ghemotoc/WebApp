@@ -125,6 +125,15 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** Moves, unpublishes and deletes the member's own chapters. */
     val chapterList: ChapterListRepository = ChapterListRepository(calls)
 
+    /** The Story Atlas of the member's own stories. */
+    val atlas: AtlasRepository = AtlasRepository(calls)
+
+    /** What writers share of an Atlas with readers. */
+    val storyWorld: StoryWorldRepository = StoryWorldRepository(calls)
+
+    /** The member's own series. */
+    val series: SeriesRepository = SeriesRepository(calls, services.tables)
+
     /** Whether the member can write now, and if not, why. */
     val writeAccess: WriteAccessRepository = WriteAccessRepository(calls, services.tables)
 

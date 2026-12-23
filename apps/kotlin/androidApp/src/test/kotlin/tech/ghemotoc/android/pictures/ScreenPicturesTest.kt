@@ -41,6 +41,7 @@ class ScreenPicturesTest {
         photograph("reader-pages", readerShots())
         photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots())
         photograph("settings-pages", settingsShots())
+        photograph("atlas-pages", atlasShots())
         photograph(NEW_WRITER, listOf(Shot("write-empty", TopLevelDestination.Write)))
         photograph(WAITING_MEMBER, listOf(Shot("write-off", TopLevelDestination.Write)))
         walkThroughTheEditor()

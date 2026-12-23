@@ -162,8 +162,8 @@
     <string name="writing__cover__kindLabel">Tipul copertei</string>
     <string name="writing__cover__draw">Desenează o copertă</string>
     <string name="writing__cover__preview">Previzualizare</string>
-    <!-- %1 = design, %2 = background, %3 = part, %4 = accent, %5 = title, %6 = penName -->
-    <string name="writing__cover__previewLabel">Previzualizarea copertei: %1$s, fundal %2$s cu %3$s %4$s. Titlul %5$s, de %6$s.</string>
+    <!-- %1 = design, %2 = background, %3 = accent, %4 = part, %5 = title, %6 = penName -->
+    <string name="writing__cover__previewLabel">Previzualizarea copertei: %1$s, fundal %2$s cu %4$s %3$s. Titlul %5$s, de %6$s.</string>
     <string name="writing__cover__partLine">linie</string>
     <string name="writing__cover__partBand">bandă</string>
     <string name="writing__cover__partPattern">model</string>

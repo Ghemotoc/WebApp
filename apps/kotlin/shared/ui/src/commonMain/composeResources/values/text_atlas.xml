@@ -356,12 +356,12 @@
     <string name="atlas__connections__sentences__sibling_of_he">%1$s e fratele lui %2$s</string>
     <!-- %1 = from, %2 = to -->
     <string name="atlas__connections__sentences__partner_of">%1$s e partener(ă) sau soț(ie) pentru %2$s</string>
-    <!-- %1 = from, %2 = to, %3 = which -->
-    <string name="atlas__connections__sentences__cousin_of">%1$s și %2$s sunt %3$s</string>
+    <!-- %1 = from, %2 = which, %3 = to -->
+    <string name="atlas__connections__sentences__cousin_of">%1$s și %3$s sunt %2$s</string>
     <!-- %1 = from, %2 = to -->
     <string name="atlas__connections__sentences__loves">%1$s e îndrăgostit(ă) de %2$s</string>
-    <!-- %1 = to, %2 = from -->
-    <string name="atlas__connections__sentences__made">%1$s a fost transformat(ă) sau creat(ă) de %2$s</string>
+    <!-- %1 = from, %2 = to -->
+    <string name="atlas__connections__sentences__made">%2$s a fost transformat(ă) sau creat(ă) de %1$s</string>
     <!-- %1 = from, %2 = to -->
     <string name="atlas__connections__sentences__friend_of">%1$s e prieten(ă) cu %2$s</string>
     <!-- %1 = from, %2 = to -->
@@ -374,8 +374,8 @@
     <string name="atlas__connections__sentences__enemy_of">%1$s e în dușmănie cu %2$s</string>
     <!-- %1 = from, %2 = to -->
     <string name="atlas__connections__sentences__resents">%1$s are resentimente față de %2$s</string>
-    <!-- %1 = to, %2 = from -->
-    <string name="atlas__connections__sentences__killed">%1$s a fost ucis(ă) de %2$s</string>
+    <!-- %1 = from, %2 = to -->
+    <string name="atlas__connections__sentences__killed">%2$s a fost ucis(ă) de %1$s</string>
     <!-- %1 = from, %2 = label, %3 = to -->
     <string name="atlas__connections__sentences__custom">%1$s: %2$s %3$s</string>
     <string name="atlas__connections__cousin__degree1">veri primari</string>

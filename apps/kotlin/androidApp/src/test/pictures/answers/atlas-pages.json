@@ -1,0 +1,2207 @@
+{
+  "add_series_story {\"series_slug\":\"lift-stories\",\"target_story_id\":\"id-sample-25\"}": null,
+  "age_band {}": "18_plus",
+  "atlas_section_counts {\"story_slug\":\"sample-5\"}": {
+    "outcome": "ok",
+    "category_slug": "fiction",
+    "areas": [
+      "characters",
+      "relationships",
+      "world",
+      "storyline",
+      "ideas"
+    ],
+    "characters": 4,
+    "world": 4,
+    "storyline": 2,
+    "ideas": 4,
+    "readers": 5
+  },
+  "browse_stories {\"list_kind\":\"following\"}": {
+    "total": 23,
+    "stories": [
+      {
+        "id": "00000000-0000-4000-9100-000000000001",
+        "slug": "sample-1",
+        "blurb": "Forty miners sing under the ground every Thursday. One week the walls sing back, and Mara writes down the words.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1912,
+        "title": "The Salt Mine Choir",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "fiction",
+        "chapter_count": 6,
+        "language_code": "en",
+        "completion_status": "ongoing",
+        "last_chapter_published_at": "2026-12-23T02:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000002",
+        "slug": "sample-2",
+        "blurb": "The night ferry has one rule: nobody asks where it goes.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "Ferry to Nowhere in Particular",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "fiction",
+        "chapter_count": 6,
+        "language_code": "en",
+        "completion_status": "ongoing",
+        "last_chapter_published_at": "2026-12-22T17:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000003",
+        "slug": "sample-3",
+        "blurb": "A dog, a field and the longest summer.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "Poppy",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "fiction",
+        "chapter_count": 6,
+        "language_code": "en",
+        "completion_status": "completed",
+        "last_chapter_published_at": "2026-12-22T08:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000004",
+        "slug": "sample-4",
+        "blurb": "Six drawers hold maps. The seventh has been locked since 1911, and the new keeper has just found the key in a tin of buttons.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "What the Lighthouse Keeper Kept in the Seventh Drawer",
+        "rating": "13_plus",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "fiction",
+        "chapter_count": 6,
+        "language_code": "en",
+        "completion_status": "ongoing",
+        "last_chapter_published_at": "2026-12-21T23:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000006",
+        "slug": "sample-6",
+        "blurb": "The night nurse counts nine beds. The day nurse counts eight.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "Ward Nine",
+        "rating": "16_plus",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "fiction",
+        "chapter_count": 6,
+        "language_code": "en",
+        "completion_status": "completed",
+        "last_chapter_published_at": "2026-12-21T05:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000007",
+        "slug": "sample-7",
+        "blurb": "Short poems, one stop long.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1912,
+        "title": "Letters I Wrote on the Tram",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "poetry",
+        "chapter_count": 6,
+        "language_code": "en",
+        "completion_status": "ongoing",
+        "last_chapter_published_at": "2026-12-20T20:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000008",
+        "slug": "sample-8",
+        "blurb": "Every apple is painted. Someone has started eating them.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "The Counterfeit Orchard",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "fiction",
+        "chapter_count": 6,
+        "language_code": "en",
+        "completion_status": "ongoing",
+        "last_chapter_published_at": "2026-12-20T11:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000009",
+        "slug": "sample-9",
+        "blurb": "A play for four people and one very late dinner.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1912,
+        "title": "A Kitchen Trial",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "plays",
+        "chapter_count": 6,
+        "language_code": "en",
+        "completion_status": "completed",
+        "last_chapter_published_at": "2026-12-20T02:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000011",
+        "slug": "sample-11",
+        "blurb": "The power goes out at nine. The stories start at five past.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "Block C, 1974",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "fiction",
+        "chapter_count": 6,
+        "language_code": "en",
+        "completion_status": "ongoing",
+        "last_chapter_published_at": "2026-12-19T08:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000012",
+        "slug": "sample-12",
+        "blurb": "Snow covers the map faster than she can draw it.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "The Cartographer’s Unreasonably Long Winter",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "fiction",
+        "chapter_count": 6,
+        "language_code": "en",
+        "completion_status": "ongoing",
+        "last_chapter_published_at": "2026-12-18T23:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000013",
+        "slug": "sample-13",
+        "blurb": "Patruzeci de mineri cântă sub pământ în fiecare joi. Într-o săptămână, pereții răspund.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "Corul din salină",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "fiction",
+        "chapter_count": 6,
+        "language_code": "ro",
+        "completion_status": "ongoing",
+        "last_chapter_published_at": "2026-12-18T14:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000014",
+        "slug": "sample-14",
+        "blurb": "Trenul are un singur vagon și un singur călător care știe unde coboară.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "Ultimul tren spre Șipotele Sucevei",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "fiction",
+        "chapter_count": 6,
+        "language_code": "ro",
+        "completion_status": "ongoing",
+        "last_chapter_published_at": "2026-12-18T05:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000016",
+        "slug": "sample-16",
+        "blurb": "Poezii scurte, cât o stație.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "Poezii scrise pe bilete de tramvai",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "poetry",
+        "chapter_count": 6,
+        "language_code": "ro",
+        "completion_status": "ongoing",
+        "last_chapter_published_at": "2026-12-17T11:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000017",
+        "slug": "sample-17",
+        "blurb": "Fiecare măr e pictat. Cineva a început să le mănânce.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "Livada falsă",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "fiction",
+        "chapter_count": 6,
+        "language_code": "ro",
+        "completion_status": "ongoing",
+        "last_chapter_published_at": "2026-12-17T02:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000018",
+        "slug": "sample-18",
+        "blurb": "O piesă pentru patru oameni și o cină foarte târzie.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "Un proces în bucătărie",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "plays",
+        "chapter_count": 6,
+        "language_code": "ro",
+        "completion_status": "completed",
+        "last_chapter_published_at": "2026-12-16T17:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000019",
+        "slug": "sample-19",
+        "blurb": "Un eseu despre patruzeci și una de înfrângeri.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "Despre cum pierd la șah",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "nonfiction_essays",
+        "chapter_count": 6,
+        "language_code": "ro",
+        "completion_status": "completed",
+        "last_chapter_published_at": "2026-12-16T08:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000021",
+        "slug": "sample-21",
+        "blurb": "They only sing when the town lies.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "Clockwork Sparrows",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "fiction",
+        "chapter_count": 6,
+        "language_code": "en",
+        "completion_status": "ongoing",
+        "last_chapter_published_at": "2026-12-15T14:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000022",
+        "slug": "sample-22",
+        "blurb": "A family saga, one lunch at a time.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "Seven Sundays",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "fiction",
+        "chapter_count": 6,
+        "language_code": "en",
+        "completion_status": "ongoing",
+        "last_chapter_published_at": "2026-12-15T05:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000023",
+        "slug": "sample-23",
+        "blurb": "She knows every line, also the ones nobody wrote.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "The Understudy",
+        "rating": "13_plus",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "fiction",
+        "chapter_count": 6,
+        "language_code": "en",
+        "completion_status": "ongoing",
+        "last_chapter_published_at": "2026-12-14T20:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000024",
+        "slug": "sample-24",
+        "blurb": "Science fiction about a very punctual cloud.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "Rain Has a Schedule",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "fiction",
+        "chapter_count": 6,
+        "language_code": "en",
+        "completion_status": "completed",
+        "last_chapter_published_at": "2026-12-14T11:26:54.102494+00:00"
+      },
+      {
+        "id": "00000000-0000-4000-9100-000000000026",
+        "slug": "sample-26",
+        "blurb": "A recipe, a street and everybody who ever sat down.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "reads": 1911,
+        "title": "Soup for Strangers",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "nonfiction_essays",
+        "chapter_count": 6,
+        "language_code": "en",
+        "completion_status": "ongoing",
+        "last_chapter_published_at": "2026-12-13T17:26:54.102494+00:00"
+      }
+    ],
+    "popular_in": null
+  },
+  "get_public_story_plan {\"story_slug\":\"not-shared\"}": {
+    "outcome": "not_found"
+  },
+  "get_public_story_plan {\"story_slug\":\"sample-1\"}": {
+    "outcome": "ok",
+    "story": {
+      "id": "id-5",
+      "slug": "sample-1",
+      "title": "Under the Lift"
+    },
+    "areas": [
+      "characters",
+      "relationship_map",
+      "bible",
+      "timeline"
+    ],
+    "characters": [
+      {
+        "id": "c1",
+        "name": "Mira Dalca",
+        "role": "protagonist",
+        "gender": "she",
+        "sheet": {
+          "summary": "Repairs lifts at night and listens to what the walls say.",
+          "age_or_born": "34",
+          "origin": "Galați",
+          "occupation": "Lift mechanic",
+          "appearance": "Tall, grey streak in black hair, oil under the nails.",
+          "voice": "Short sentences. Never swears, says “weather” instead.",
+          "wants": "To hear the end of her father’s story.",
+          "fear_or_wound": "The stairwell on the fourth floor."
+        },
+        "first_appearance": "smp00501",
+        "updated_at": "2026-12-20T10:00:00+00:00"
+      },
+      {
+        "id": "c2",
+        "name": "Anton Dalca",
+        "role": "supporting",
+        "gender": "he",
+        "sheet": {
+          "summary": "Her father, who built the lift.",
+          "occupation": "Engineer"
+        },
+        "first_appearance": "smp00502",
+        "updated_at": "2026-12-20T10:00:00+00:00"
+      },
+      {
+        "id": "c3",
+        "name": "Mrs. Petrescu",
+        "role": "antagonist",
+        "gender": "she",
+        "sheet": {
+          "summary": "Head of the residents’ committee. Has every key."
+        },
+        "first_appearance": "smp00501",
+        "updated_at": "2026-12-20T10:00:00+00:00"
+      }
+    ],
+    "relationships": [
+      {
+        "id": "r1",
+        "from": "c2",
+        "to": "c1",
+        "kind": "parent_of",
+        "custom_label": "",
+        "reverse_label": "",
+        "cousin_degree": null,
+        "cousin_removed": null
+      },
+      {
+        "id": "r2",
+        "from": "c3",
+        "to": "c1",
+        "kind": "resents",
+        "custom_label": "",
+        "reverse_label": "",
+        "cousin_degree": null,
+        "cousin_removed": null
+      }
+    ],
+    "sections": [
+      {
+        "id": "s1",
+        "preset": "world",
+        "name": null,
+        "position": 1,
+        "entries": [
+          {
+            "id": "e1",
+            "section_id": "s1",
+            "title": "The block on Strada Fabricii",
+            "tags": [
+              "place",
+              "1987"
+            ],
+            "body": "Ten floors, one lift, forty lamps. The fourth floor has no light since the winter of 1985.\n\nThe [[Fourth floor]] is where the voices are loudest.",
+            "updated_at": "2026-12-20T10:00:00+00:00"
+          },
+          {
+            "id": "e2",
+            "section_id": "s1",
+            "title": "Fourth floor",
+            "tags": [
+              "place"
+            ],
+            "body": "Nobody rents here.",
+            "updated_at": null
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "preset": null,
+        "name": "Keys",
+        "position": 3,
+        "entries": [
+          {
+            "id": "e4",
+            "section_id": "s3",
+            "title": "The key with no door",
+            "tags": [
+              "object"
+            ],
+            "body": "",
+            "updated_at": null
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "v1",
+        "title": "The lift is built",
+        "display_date": "Autumn 1961",
+        "description": "Anton signs the inside of the shaft."
+      },
+      {
+        "id": "v2",
+        "title": "The lights go out on the fourth floor",
+        "display_date": "Winter 1985",
+        "description": ""
+      }
+    ],
+    "chapters": [
+      {
+        "code": "smp00501",
+        "title": "The first Thursday"
+      },
+      {
+        "code": "smp00502",
+        "title": "What the walls said"
+      },
+      {
+        "code": "smp00503",
+        "title": ""
+      },
+      {
+        "code": "smp00504",
+        "title": "Forty lamps"
+      }
+    ]
+  },
+  "my_account_deletion {}": {
+    "state": "open",
+    "deletion_days": 14,
+    "signed_in_recently": true
+  },
+  "my_age_check {}": {
+    "proof": {
+      "route": null,
+      "sent_at": null,
+      "can_send": false,
+      "guardian": null,
+      "delete_by": null,
+      "ticket_id": null,
+      "deleted_at": null
+    },
+    "method": "facial_estimation",
+    "result": "18_or_over",
+    "outcome": "ok",
+    "can_start": false,
+    "threshold": 18,
+    "checked_at": "2026-12-23T11:26:41.833624+00:00",
+    "is_checking": false,
+    "needs_check": false,
+    "manual_check": null,
+    "can_ask_manual": false,
+    "face_minimum_age": 13
+  },
+  "my_app_access {}": "member",
+  "my_discover_cards {}": {
+    "draft": {
+      "kind": "chapter",
+      "title": "The night porter",
+      "number": 7,
+      "saved_at": "2026-12-23T11:26:54.102494+00:00",
+      "story_slug": "sample-5",
+      "word_count": 88,
+      "kind_number": 7,
+      "story_title": "Under the Lift",
+      "chapter_code": "smp00507"
+    },
+    "may_write": true,
+    "continue_reading": {
+      "place": {
+        "kind": "chapter",
+        "total": 6,
+        "number": 3,
+        "percent": 40,
+        "saved_at": "2026-12-23T11:26:54.102494+00:00",
+        "next_code": "smp00104",
+        "next_kind": "chapter",
+        "device_kind": "phone",
+        "kind_number": 3,
+        "chapter_code": "smp00103",
+        "last_kind_number": null,
+        "next_kind_number": 4,
+        "last_chapter_number": null
+      },
+      "story": {
+        "id": "00000000-0000-4000-9100-000000000001",
+        "slug": "sample-1",
+        "blurb": "Forty miners sing under the ground every Thursday. One week the walls sing back, and Mara writes down the words.",
+        "cover": {
+          "kind": "automatic",
+          "style": "label",
+          "accent": null,
+          "design": null,
+          "background": null,
+          "title_font": "reading"
+        },
+        "title": "The Salt Mine Choir",
+        "rating": "all_ages",
+        "writer": {
+          "rank": null,
+          "handle": "adult_writer",
+          "display_name": "Lia Scrie",
+          "classic_author": null
+        },
+        "app_only": false,
+        "languages": [],
+        "category_slug": "fiction",
+        "chapter_count": 6,
+        "language_code": "en",
+        "completion_status": "ongoing",
+        "last_chapter_published_at": "2026-12-23T02:26:54.102494+00:00"
+      },
+      "new_chapter_kind": null,
+      "new_chapter_number": null,
+      "new_chapter_kind_number": null
+    }
+  },
+  "my_finish_account {}": {
+    "email": "teacher@personas.test",
+    "needs_email": false,
+    "email_sent_at": null,
+    "needs_birth_date": false
+  },
+  "my_member_hints {}": {
+    "is_shown": false,
+    "joined_on": "2026-12-01",
+    "today": "2026-12-23",
+    "hints": []
+  },
+  "my_parental_consent {}": {
+    "status": null,
+    "outcome": "ok",
+    "sent_at": null,
+    "can_send": false,
+    "deadline": "2027-01-06T11:26:41.833624+00:00",
+    "language": null,
+    "decided_at": null,
+    "grace_until": null,
+    "parent_email": null,
+    "needs_consent": false
+  },
+  "my_sanctions {}": [],
+  "my_series {}": [
+    {
+      "slug": "lift-stories",
+      "name": "The Lift stories",
+      "books": [
+        {
+          "storyId": "id-sample-5",
+          "slug": "sample-5",
+          "title": "Under the Lift"
+        },
+        {
+          "storyId": "id-sample-10",
+          "slug": "sample-10",
+          "title": "On Being Bad at Chess"
+        }
+      ]
+    }
+  ],
+  "my_unread_notification_count {}": 4,
+  "my_waitlist {}": {
+    "on_list": false
+  },
+  "preview_story_plan {\"story_slug\":\"sample-5\"}": {
+    "outcome": "ok",
+    "story": {
+      "id": "id-5",
+      "slug": "sample-5",
+      "title": "Under the Lift"
+    },
+    "areas": [
+      "characters",
+      "relationship_map",
+      "bible",
+      "timeline"
+    ],
+    "characters": [
+      {
+        "id": "c1",
+        "name": "Mira Dalca",
+        "role": "protagonist",
+        "gender": "she",
+        "sheet": {
+          "summary": "Repairs lifts at night and listens to what the walls say.",
+          "age_or_born": "34",
+          "origin": "Galați",
+          "occupation": "Lift mechanic",
+          "appearance": "Tall, grey streak in black hair, oil under the nails.",
+          "voice": "Short sentences. Never swears, says “weather” instead.",
+          "wants": "To hear the end of her father’s story.",
+          "fear_or_wound": "The stairwell on the fourth floor."
+        },
+        "first_appearance": "smp00501",
+        "updated_at": "2026-12-20T10:00:00+00:00"
+      },
+      {
+        "id": "c2",
+        "name": "Anton Dalca",
+        "role": "supporting",
+        "gender": "he",
+        "sheet": {
+          "summary": "Her father, who built the lift.",
+          "occupation": "Engineer"
+        },
+        "first_appearance": "smp00502",
+        "updated_at": "2026-12-20T10:00:00+00:00"
+      },
+      {
+        "id": "c3",
+        "name": "Mrs. Petrescu",
+        "role": "antagonist",
+        "gender": "she",
+        "sheet": {
+          "summary": "Head of the residents’ committee. Has every key."
+        },
+        "first_appearance": "smp00501",
+        "updated_at": "2026-12-20T10:00:00+00:00"
+      }
+    ],
+    "relationships": [
+      {
+        "id": "r1",
+        "from": "c2",
+        "to": "c1",
+        "kind": "parent_of",
+        "custom_label": "",
+        "reverse_label": "",
+        "cousin_degree": null,
+        "cousin_removed": null
+      },
+      {
+        "id": "r2",
+        "from": "c3",
+        "to": "c1",
+        "kind": "resents",
+        "custom_label": "",
+        "reverse_label": "",
+        "cousin_degree": null,
+        "cousin_removed": null
+      }
+    ],
+    "sections": [
+      {
+        "id": "s1",
+        "preset": "world",
+        "name": null,
+        "position": 1,
+        "entries": [
+          {
+            "id": "e1",
+            "section_id": "s1",
+            "title": "The block on Strada Fabricii",
+            "tags": [
+              "place",
+              "1987"
+            ],
+            "body": "Ten floors, one lift, forty lamps. The fourth floor has no light since the winter of 1985.\n\nThe [[Fourth floor]] is where the voices are loudest.",
+            "updated_at": "2026-12-20T10:00:00+00:00"
+          },
+          {
+            "id": "e2",
+            "section_id": "s1",
+            "title": "Fourth floor",
+            "tags": [
+              "place"
+            ],
+            "body": "Nobody rents here.",
+            "updated_at": null
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "preset": null,
+        "name": "Keys",
+        "position": 3,
+        "entries": [
+          {
+            "id": "e4",
+            "section_id": "s3",
+            "title": "The key with no door",
+            "tags": [
+              "object"
+            ],
+            "body": "",
+            "updated_at": null
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "v1",
+        "title": "The lift is built",
+        "display_date": "Autumn 1961",
+        "description": "Anton signs the inside of the shaft."
+      },
+      {
+        "id": "v2",
+        "title": "The lights go out on the fourth floor",
+        "display_date": "Winter 1985",
+        "description": ""
+      }
+    ],
+    "chapters": [
+      {
+        "code": "smp00501",
+        "title": "The first Thursday"
+      },
+      {
+        "code": "smp00502",
+        "title": "What the walls said"
+      },
+      {
+        "code": "smp00503",
+        "title": ""
+      },
+      {
+        "code": "smp00504",
+        "title": "Forty lamps"
+      }
+    ]
+  },
+  "profiles?handle": [
+    {
+      "handle": "teacher"
+    }
+  ],
+  "profiles?handle,pen_name,bio,headline,website_url,initials_colour": [
+    {
+      "handle": "teacher",
+      "pen_name": null,
+      "bio": "",
+      "headline": "",
+      "website_url": null,
+      "initials_colour": "gold"
+    }
+  ],
+  "reading_settings?font, text_size, line_spacing, line_width, paper, night_by_clock, night_from, night_until, reading_ruler, time_left, side_panel": [],
+  "search_story {\"query\":\"[[The block on Strada Fabricii]]\",\"story_slug\":\"sample-5\"}": {
+    "outcome": "ok",
+    "results": [
+      {
+        "kind": "character",
+        "ref": "c1",
+        "title": "Mira Dalca"
+      },
+      {
+        "kind": "chapter",
+        "ref": "smp00502",
+        "title": "What the walls said",
+        "number": 2
+      },
+      {
+        "kind": "entry",
+        "ref": "e2",
+        "title": "Fourth floor"
+      }
+    ]
+  },
+  "series_join_choices {\"series_slug\":\"lift-stories\",\"story_slug\":\"sample-25\"}": {
+    "outcome": "ok",
+    "series": {
+      "slug": "lift-stories",
+      "name": "The Lift stories"
+    },
+    "book": {
+      "slug": "sample-25",
+      "title": "The Glass Harbour",
+      "number": 3
+    },
+    "same_name": [
+      {
+        "kind": "character",
+        "book_item": {
+          "id": "b1",
+          "name": "Mira Dalca",
+          "role": "supporting",
+          "sheet": {
+            "summary": "A harbor mechanic who misses the lift.",
+            "age_or_born": "41",
+            "voice": "Hoarse."
+          },
+          "book_number": 3
+        },
+        "series_item": {
+          "id": "c1",
+          "name": "Mira Dalca",
+          "role": "protagonist",
+          "sheet": {
+            "summary": "Repairs lifts at night.",
+            "age_or_born": "34"
+          },
+          "book_number": 1
+        }
+      }
+    ],
+    "others": [
+      {
+        "kind": "character",
+        "id": "b2",
+        "name": "The harbor master"
+      },
+      {
+        "kind": "entry",
+        "id": "b3",
+        "name": "The glass pier"
+      },
+      {
+        "kind": "idea",
+        "id": "b4",
+        "name": "Does the sea speak like the walls do?"
+      }
+    ]
+  },
+  "settings?key,value": [
+    {
+      "key": "handle_change_days",
+      "value": 30
+    },
+    {
+      "key": "pen_name_change_days",
+      "value": 30
+    },
+    {
+      "key": "age_check_countries",
+      "value": [
+        "GB",
+        "AU",
+        "BR"
+      ]
+    }
+  ],
+  "stories?id,slug,deleted_at": [
+    {
+      "id": "id-sample-5",
+      "slug": "sample-5",
+      "deleted_at": null
+    },
+    {
+      "id": "id-sample-10",
+      "slug": "sample-10",
+      "deleted_at": null
+    },
+    {
+      "id": "id-sample-15",
+      "slug": "sample-15",
+      "deleted_at": null
+    },
+    {
+      "id": "id-sample-20",
+      "slug": "sample-20",
+      "deleted_at": null
+    },
+    {
+      "id": "id-sample-25",
+      "slug": "sample-25",
+      "deleted_at": null
+    },
+    {
+      "id": "id-sample-99",
+      "slug": "sample-99",
+      "deleted_at": null
+    }
+  ],
+  "stories?slug,title,completion_status,created_at,deleted_at,edition_of_story_id,categories(slug),chapters(code,position,kind,layout,draft_title,published_title,status,word_count,draft_saved_at,updated_at,published_at,unpublished_at,deleted_at)": [
+    {
+      "slug": "sample-5",
+      "title": "Under the Lift",
+      "completion_status": "ongoing",
+      "created_at": "2026-10-24T11:26:54.102494+00:00",
+      "deleted_at": null,
+      "edition_of_story_id": null,
+      "categories": {
+        "slug": "fiction"
+      },
+      "chapters": [
+        {
+          "code": "smp00501",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 1,
+          "deleted_at": null,
+          "updated_at": "2026-11-13T11:26:54.102494+00:00",
+          "published_at": "2026-11-13T11:26:54.102494+00:00",
+          "word_count": 1337,
+          "draft_title": "The first Thursday",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "The first Thursday"
+        },
+        {
+          "code": "smp00502",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 2,
+          "deleted_at": null,
+          "updated_at": "2026-11-18T11:26:54.102494+00:00",
+          "published_at": "2026-11-18T11:26:54.102494+00:00",
+          "word_count": 1474,
+          "draft_title": "What the walls said",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "What the walls said"
+        },
+        {
+          "code": "smp00503",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 3,
+          "deleted_at": null,
+          "updated_at": "2026-11-23T11:26:54.102494+00:00",
+          "published_at": "2026-11-23T11:26:54.102494+00:00",
+          "word_count": 1611,
+          "draft_title": "",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": ""
+        },
+        {
+          "code": "smp00504",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 4,
+          "deleted_at": null,
+          "updated_at": "2026-11-28T11:26:54.102494+00:00",
+          "published_at": "2026-11-28T11:26:54.102494+00:00",
+          "word_count": 1748,
+          "draft_title": "Forty lamps",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "Forty lamps"
+        },
+        {
+          "code": "smp00505",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 5,
+          "deleted_at": null,
+          "updated_at": "2026-12-03T11:26:54.102494+00:00",
+          "published_at": "2026-12-03T11:26:54.102494+00:00",
+          "word_count": 1885,
+          "draft_title": "A very long chapter title about the foreman, his brother and the borrowed accordion",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "A very long chapter title about the foreman, his brother and the borrowed accordion"
+        },
+        {
+          "code": "smp00506",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 6,
+          "deleted_at": null,
+          "updated_at": "2026-12-08T11:26:54.102494+00:00",
+          "published_at": "2026-12-08T11:26:54.102494+00:00",
+          "word_count": 2022,
+          "draft_title": "Echo",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "Echo"
+        },
+        {
+          "code": "smp00507",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "draft",
+          "position": 7,
+          "deleted_at": null,
+          "updated_at": "2026-12-23T11:26:54.102494+00:00",
+          "published_at": null,
+          "word_count": 88,
+          "draft_title": "The night porter",
+          "draft_saved_at": "2026-12-23T09:26:54.102494+00:00",
+          "unpublished_at": null,
+          "published_title": null
+        }
+      ]
+    },
+    {
+      "slug": "sample-10",
+      "title": "On Being Bad at Chess",
+      "completion_status": "completed",
+      "created_at": "2026-10-24T11:26:54.102494+00:00",
+      "deleted_at": null,
+      "edition_of_story_id": null,
+      "categories": {
+        "slug": "nonfiction_essays"
+      },
+      "chapters": [
+        {
+          "code": "smp01001",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 1,
+          "deleted_at": null,
+          "updated_at": "2026-11-08T11:26:54.102494+00:00",
+          "published_at": "2026-11-08T11:26:54.102494+00:00",
+          "word_count": 1337,
+          "draft_title": "The first Thursday",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "The first Thursday"
+        },
+        {
+          "code": "smp01002",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 2,
+          "deleted_at": null,
+          "updated_at": "2026-11-13T11:26:54.102494+00:00",
+          "published_at": "2026-11-13T11:26:54.102494+00:00",
+          "word_count": 1474,
+          "draft_title": "What the walls said",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "What the walls said"
+        },
+        {
+          "code": "smp01003",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 3,
+          "deleted_at": null,
+          "updated_at": "2026-11-18T11:26:54.102494+00:00",
+          "published_at": "2026-11-18T11:26:54.102494+00:00",
+          "word_count": 1611,
+          "draft_title": "",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": ""
+        },
+        {
+          "code": "smp01004",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 4,
+          "deleted_at": null,
+          "updated_at": "2026-11-23T11:26:54.102494+00:00",
+          "published_at": "2026-11-23T11:26:54.102494+00:00",
+          "word_count": 1748,
+          "draft_title": "Forty lamps",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "Forty lamps"
+        },
+        {
+          "code": "smp01005",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 5,
+          "deleted_at": null,
+          "updated_at": "2026-11-28T11:26:54.102494+00:00",
+          "published_at": "2026-11-28T11:26:54.102494+00:00",
+          "word_count": 1885,
+          "draft_title": "A very long chapter title about the foreman, his brother and the borrowed accordion",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "A very long chapter title about the foreman, his brother and the borrowed accordion"
+        },
+        {
+          "code": "smp01006",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 6,
+          "deleted_at": null,
+          "updated_at": "2026-12-03T11:26:54.102494+00:00",
+          "published_at": "2026-12-03T11:26:54.102494+00:00",
+          "word_count": 2022,
+          "draft_title": "Echo",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "Echo"
+        },
+        {
+          "code": "smp01007",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "draft",
+          "position": 7,
+          "deleted_at": null,
+          "updated_at": "2026-12-23T11:26:54.102494+00:00",
+          "published_at": null,
+          "word_count": 42,
+          "draft_title": "Openings I have lost with",
+          "draft_saved_at": "2026-12-20T11:26:54.102494+00:00",
+          "unpublished_at": null,
+          "published_title": null
+        }
+      ]
+    },
+    {
+      "slug": "sample-15",
+      "title": "Vecina de la șapte",
+      "completion_status": "completed",
+      "created_at": "2026-10-24T11:26:54.102494+00:00",
+      "deleted_at": null,
+      "edition_of_story_id": null,
+      "categories": {
+        "slug": "fiction"
+      },
+      "chapters": [
+        {
+          "code": "smp01501",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 1,
+          "deleted_at": null,
+          "updated_at": "2026-11-03T11:26:54.102494+00:00",
+          "published_at": "2026-11-03T11:26:54.102494+00:00",
+          "word_count": 1337,
+          "draft_title": "The first Thursday",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "The first Thursday"
+        },
+        {
+          "code": "smp01502",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 2,
+          "deleted_at": null,
+          "updated_at": "2026-11-08T11:26:54.102494+00:00",
+          "published_at": "2026-11-08T11:26:54.102494+00:00",
+          "word_count": 1474,
+          "draft_title": "What the walls said",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "What the walls said"
+        },
+        {
+          "code": "smp01503",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 3,
+          "deleted_at": null,
+          "updated_at": "2026-11-13T11:26:54.102494+00:00",
+          "published_at": "2026-11-13T11:26:54.102494+00:00",
+          "word_count": 1611,
+          "draft_title": "",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": ""
+        },
+        {
+          "code": "smp01504",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 4,
+          "deleted_at": null,
+          "updated_at": "2026-11-18T11:26:54.102494+00:00",
+          "published_at": "2026-11-18T11:26:54.102494+00:00",
+          "word_count": 1748,
+          "draft_title": "Forty lamps",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "Forty lamps"
+        },
+        {
+          "code": "smp01505",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 5,
+          "deleted_at": null,
+          "updated_at": "2026-11-23T11:26:54.102494+00:00",
+          "published_at": "2026-11-23T11:26:54.102494+00:00",
+          "word_count": 1885,
+          "draft_title": "A very long chapter title about the foreman, his brother and the borrowed accordion",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "A very long chapter title about the foreman, his brother and the borrowed accordion"
+        },
+        {
+          "code": "smp01506",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 6,
+          "deleted_at": null,
+          "updated_at": "2026-11-28T11:26:54.102494+00:00",
+          "published_at": "2026-11-28T11:26:54.102494+00:00",
+          "word_count": 2022,
+          "draft_title": "Echo",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "Echo"
+        }
+      ]
+    },
+    {
+      "slug": "sample-20",
+      "title": "Iarna nesfârșită a cartografei",
+      "completion_status": "ongoing",
+      "created_at": "2026-10-24T11:26:54.102494+00:00",
+      "deleted_at": null,
+      "edition_of_story_id": null,
+      "categories": {
+        "slug": "fiction"
+      },
+      "chapters": [
+        {
+          "code": "smp02001",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 1,
+          "deleted_at": null,
+          "updated_at": "2026-10-29T11:26:54.102494+00:00",
+          "published_at": "2026-10-29T11:26:54.102494+00:00",
+          "word_count": 1337,
+          "draft_title": "The first Thursday",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "The first Thursday"
+        },
+        {
+          "code": "smp02002",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 2,
+          "deleted_at": null,
+          "updated_at": "2026-11-03T11:26:54.102494+00:00",
+          "published_at": "2026-11-03T11:26:54.102494+00:00",
+          "word_count": 1474,
+          "draft_title": "What the walls said",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "What the walls said"
+        },
+        {
+          "code": "smp02003",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 3,
+          "deleted_at": null,
+          "updated_at": "2026-11-08T11:26:54.102494+00:00",
+          "published_at": "2026-11-08T11:26:54.102494+00:00",
+          "word_count": 1611,
+          "draft_title": "",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": ""
+        },
+        {
+          "code": "smp02004",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 4,
+          "deleted_at": null,
+          "updated_at": "2026-11-13T11:26:54.102494+00:00",
+          "published_at": "2026-11-13T11:26:54.102494+00:00",
+          "word_count": 1748,
+          "draft_title": "Forty lamps",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "Forty lamps"
+        },
+        {
+          "code": "smp02005",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 5,
+          "deleted_at": null,
+          "updated_at": "2026-11-18T11:26:54.102494+00:00",
+          "published_at": "2026-11-18T11:26:54.102494+00:00",
+          "word_count": 1885,
+          "draft_title": "A very long chapter title about the foreman, his brother and the borrowed accordion",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "A very long chapter title about the foreman, his brother and the borrowed accordion"
+        },
+        {
+          "code": "smp02006",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 6,
+          "deleted_at": null,
+          "updated_at": "2026-11-23T11:26:54.102494+00:00",
+          "published_at": "2026-11-23T11:26:54.102494+00:00",
+          "word_count": 2022,
+          "draft_title": "Echo",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "Echo"
+        }
+      ]
+    },
+    {
+      "slug": "sample-25",
+      "title": "The Glass Harbour",
+      "completion_status": "ongoing",
+      "created_at": "2026-10-24T11:26:54.102494+00:00",
+      "deleted_at": null,
+      "edition_of_story_id": null,
+      "categories": {
+        "slug": "fiction"
+      },
+      "chapters": [
+        {
+          "code": "smp02501",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 1,
+          "deleted_at": null,
+          "updated_at": "2026-10-24T11:26:54.102494+00:00",
+          "published_at": "2026-10-24T11:26:54.102494+00:00",
+          "word_count": 1337,
+          "draft_title": "The first Thursday",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "The first Thursday"
+        },
+        {
+          "code": "smp02502",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 2,
+          "deleted_at": null,
+          "updated_at": "2026-10-29T11:26:54.102494+00:00",
+          "published_at": "2026-10-29T11:26:54.102494+00:00",
+          "word_count": 1474,
+          "draft_title": "What the walls said",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "What the walls said"
+        },
+        {
+          "code": "smp02503",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 3,
+          "deleted_at": null,
+          "updated_at": "2026-11-03T11:26:54.102494+00:00",
+          "published_at": "2026-11-03T11:26:54.102494+00:00",
+          "word_count": 1611,
+          "draft_title": "",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": ""
+        },
+        {
+          "code": "smp02504",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 4,
+          "deleted_at": null,
+          "updated_at": "2026-11-08T11:26:54.102494+00:00",
+          "published_at": "2026-11-08T11:26:54.102494+00:00",
+          "word_count": 1748,
+          "draft_title": "Forty lamps",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "Forty lamps"
+        },
+        {
+          "code": "smp02505",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 5,
+          "deleted_at": null,
+          "updated_at": "2026-11-13T11:26:54.102494+00:00",
+          "published_at": "2026-11-13T11:26:54.102494+00:00",
+          "word_count": 1885,
+          "draft_title": "A very long chapter title about the foreman, his brother and the borrowed accordion",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "A very long chapter title about the foreman, his brother and the borrowed accordion"
+        },
+        {
+          "code": "smp02506",
+          "kind": "chapter",
+          "layout": "prose",
+          "status": "published",
+          "position": 6,
+          "deleted_at": null,
+          "updated_at": "2026-11-18T11:26:54.102494+00:00",
+          "published_at": "2026-11-18T11:26:54.102494+00:00",
+          "word_count": 2022,
+          "draft_title": "Echo",
+          "draft_saved_at": null,
+          "unpublished_at": null,
+          "published_title": "Echo"
+        }
+      ]
+    },
+    {
+      "slug": "sample-99",
+      "title": "Postcards from the Depot",
+      "completion_status": "ongoing",
+      "created_at": "2026-12-22T11:26:54.102494+00:00",
+      "deleted_at": null,
+      "edition_of_story_id": null,
+      "categories": {
+        "slug": "fiction"
+      },
+      "chapters": []
+    }
+  ],
+  "story_bible {\"story_slug\":\"sample-5\"}": {
+    "outcome": "ok",
+    "story": {
+      "id": "id-5",
+      "slug": "sample-5",
+      "title": "Under the Lift"
+    },
+    "sections": [
+      {
+        "id": "s1",
+        "preset": "world",
+        "name": null,
+        "position": 1
+      },
+      {
+        "id": "s2",
+        "preset": "magic",
+        "name": null,
+        "position": 2
+      },
+      {
+        "id": "s3",
+        "preset": null,
+        "name": "Keys",
+        "position": 3
+      }
+    ],
+    "entries": [
+      {
+        "id": "e1",
+        "section_id": "s1",
+        "title": "The block on Strada Fabricii",
+        "tags": [
+          "place",
+          "1987"
+        ],
+        "body": "Ten floors, one lift, forty lamps. The fourth floor has no light since the winter of 1985.\n\nThe [[Fourth floor]] is where the voices are loudest.",
+        "updated_at": "2026-12-20T10:00:00+00:00"
+      },
+      {
+        "id": "e2",
+        "section_id": "s1",
+        "title": "Fourth floor",
+        "tags": [
+          "place"
+        ],
+        "body": "Nobody rents here.",
+        "updated_at": null
+      },
+      {
+        "id": "e3",
+        "section_id": "s2",
+        "title": "How the walls speak",
+        "tags": [],
+        "body": "Only while the lift is moving.",
+        "updated_at": null
+      },
+      {
+        "id": "e4",
+        "section_id": "s3",
+        "title": "The key with no door",
+        "tags": [
+          "object"
+        ],
+        "body": "",
+        "updated_at": null
+      }
+    ]
+  },
+  "story_cast {\"story_slug\":\"sample-5\"}": {
+    "outcome": "ok",
+    "story": {
+      "id": "id-5",
+      "slug": "sample-5",
+      "title": "Under the Lift"
+    },
+    "characters": [
+      {
+        "id": "c1",
+        "name": "Mira Dalca",
+        "role": "protagonist",
+        "gender": "she",
+        "sheet": {
+          "summary": "Repairs lifts at night and listens to what the walls say.",
+          "age_or_born": "34",
+          "origin": "Galați",
+          "occupation": "Lift mechanic",
+          "appearance": "Tall, grey streak in black hair, oil under the nails.",
+          "voice": "Short sentences. Never swears, says “weather” instead.",
+          "wants": "To hear the end of her father’s story.",
+          "fear_or_wound": "The stairwell on the fourth floor."
+        },
+        "first_appearance": "smp00501",
+        "updated_at": "2026-12-20T10:00:00+00:00"
+      },
+      {
+        "id": "c2",
+        "name": "Anton Dalca",
+        "role": "supporting",
+        "gender": "he",
+        "sheet": {
+          "summary": "Her father, who built the lift.",
+          "occupation": "Engineer"
+        },
+        "first_appearance": "smp00502",
+        "updated_at": "2026-12-20T10:00:00+00:00"
+      },
+      {
+        "id": "c3",
+        "name": "Mrs. Petrescu",
+        "role": "antagonist",
+        "gender": "she",
+        "sheet": {
+          "summary": "Head of the residents’ committee. Has every key."
+        },
+        "first_appearance": "smp00501",
+        "updated_at": "2026-12-20T10:00:00+00:00"
+      },
+      {
+        "id": "c4",
+        "name": "The boy from the ninth floor",
+        "role": "minor",
+        "gender": "they",
+        "sheet": {},
+        "first_appearance": null,
+        "updated_at": "2026-12-20T10:00:00+00:00"
+      }
+    ],
+    "relationships": [
+      {
+        "id": "r1",
+        "from": "c2",
+        "to": "c1",
+        "kind": "parent_of",
+        "custom_label": "",
+        "reverse_label": "",
+        "cousin_degree": null,
+        "cousin_removed": null
+      },
+      {
+        "id": "r2",
+        "from": "c3",
+        "to": "c1",
+        "kind": "resents",
+        "custom_label": "",
+        "reverse_label": "",
+        "cousin_degree": null,
+        "cousin_removed": null
+      },
+      {
+        "id": "r3",
+        "from": "c1",
+        "to": "c4",
+        "kind": "mentors",
+        "custom_label": "",
+        "reverse_label": "",
+        "cousin_degree": null,
+        "cousin_removed": null
+      }
+    ],
+    "chapters": [
+      {
+        "code": "smp00501",
+        "title": "The first Thursday",
+        "position": 1,
+        "kind": "chapter",
+        "status": "published",
+        "act_id": "a1",
+        "world_date": "A Thursday in March 1987",
+        "world_sort": 19870305
+      },
+      {
+        "code": "smp00502",
+        "title": "What the walls said",
+        "position": 2,
+        "kind": "chapter",
+        "status": "published",
+        "act_id": "a1",
+        "world_date": "",
+        "world_sort": null
+      },
+      {
+        "code": "smp00503",
+        "title": "",
+        "position": 3,
+        "kind": "chapter",
+        "status": "published",
+        "act_id": "a1",
+        "world_date": "",
+        "world_sort": null
+      },
+      {
+        "code": "smp00504",
+        "title": "Forty lamps",
+        "position": 4,
+        "kind": "chapter",
+        "status": "published",
+        "act_id": "a2",
+        "world_date": "",
+        "world_sort": null
+      },
+      {
+        "code": "smp00505",
+        "title": "The key with no door",
+        "position": 5,
+        "kind": "chapter",
+        "status": "scheduled",
+        "act_id": "a2",
+        "world_date": "",
+        "world_sort": null
+      },
+      {
+        "code": "smp00506",
+        "title": "Down",
+        "position": 6,
+        "kind": "chapter",
+        "status": "draft",
+        "act_id": null,
+        "world_date": "",
+        "world_sort": null
+      }
+    ]
+  },
+  "story_ideas {\"story_slug\":\"sample-5\"}": {
+    "outcome": "ok",
+    "title": "Under the Lift",
+    "items": [
+      {
+        "id": "n1",
+        "kind": "question",
+        "body": "Who turned the light off on the fourth floor?",
+        "done_at": null
+      },
+      {
+        "id": "n2",
+        "kind": "idea",
+        "body": "The lift stops wherever somebody has lied.",
+        "done_at": null
+      },
+      {
+        "id": "n3",
+        "kind": "todo",
+        "body": "Check how fast a 1961 lift goes.",
+        "done_at": null
+      },
+      {
+        "id": "n4",
+        "kind": "decision",
+        "body": "The boy never gets a name.",
+        "done_at": null
+      },
+      {
+        "id": "n5",
+        "kind": "question",
+        "body": "Is Anton alive in chapter 1?",
+        "done_at": "2026-12-19T10:00:00+00:00"
+      }
+    ]
+  },
+  "story_languages_written_in {}": [
+    "en",
+    "ro"
+  ],
+  "story_library_state {\"story_slug\":\"not-shared\"}": {
+    "place": {
+      "kind": "chapter",
+      "total": 6,
+      "number": 3,
+      "percent": 40,
+      "saved_at": "2026-12-23T11:26:54.102494+00:00",
+      "next_code": "smp00104",
+      "next_kind": "chapter",
+      "device_kind": "phone",
+      "kind_number": 3,
+      "chapter_code": "smp00103",
+      "last_kind_number": null,
+      "next_kind_number": 4,
+      "last_chapter_number": null
+    },
+    "shelf": "reading",
+    "thanks_sent": false
+  },
+  "story_library_state {\"story_slug\":\"sample-1\"}": {
+    "place": {
+      "kind": "chapter",
+      "total": 6,
+      "number": 3,
+      "percent": 40,
+      "saved_at": "2026-12-23T11:26:54.102494+00:00",
+      "next_code": "smp00104",
+      "next_kind": "chapter",
+      "device_kind": "phone",
+      "kind_number": 3,
+      "chapter_code": "smp00103",
+      "last_kind_number": null,
+      "next_kind_number": 4,
+      "last_chapter_number": null
+    },
+    "shelf": "reading",
+    "thanks_sent": false
+  },
+  "story_plan_visibility {\"story_slug\":\"sample-5\"}": {
+    "outcome": "ok",
+    "areas": [
+      "characters",
+      "bible"
+    ],
+    "items": {
+      "c4": {
+        "is_private": true
+      },
+      "e3": {
+        "is_private": true
+      }
+    }
+  },
+  "story_storyline {\"story_slug\":\"sample-5\"}": {
+    "outcome": "ok",
+    "title": "Under the Lift",
+    "chapters": [
+      {
+        "code": "smp00501",
+        "title": "The first Thursday",
+        "position": 1,
+        "kind": "chapter",
+        "status": "published",
+        "act_id": "a1",
+        "world_date": "A Thursday in March 1987",
+        "world_sort": 19870305
+      },
+      {
+        "code": "smp00502",
+        "title": "What the walls said",
+        "position": 2,
+        "kind": "chapter",
+        "status": "published",
+        "act_id": "a1",
+        "world_date": "",
+        "world_sort": null
+      },
+      {
+        "code": "smp00503",
+        "title": "",
+        "position": 3,
+        "kind": "chapter",
+        "status": "published",
+        "act_id": "a1",
+        "world_date": "",
+        "world_sort": null
+      },
+      {
+        "code": "smp00504",
+        "title": "Forty lamps",
+        "position": 4,
+        "kind": "chapter",
+        "status": "published",
+        "act_id": "a2",
+        "world_date": "",
+        "world_sort": null
+      },
+      {
+        "code": "smp00505",
+        "title": "The key with no door",
+        "position": 5,
+        "kind": "chapter",
+        "status": "scheduled",
+        "act_id": "a2",
+        "world_date": "",
+        "world_sort": null
+      },
+      {
+        "code": "smp00506",
+        "title": "Down",
+        "position": 6,
+        "kind": "chapter",
+        "status": "draft",
+        "act_id": null,
+        "world_date": "",
+        "world_sort": null
+      }
+    ],
+    "acts": [
+      {
+        "id": "a1",
+        "name": "Going up",
+        "position": 1
+      },
+      {
+        "id": "a2",
+        "name": "Between floors",
+        "position": 2
+      }
+    ],
+    "events": [
+      {
+        "id": "v1",
+        "title": "The lift is built",
+        "display_date": "Autumn 1961",
+        "sort_value": 19611001,
+        "description": "Anton signs the inside of the shaft."
+      },
+      {
+        "id": "v2",
+        "title": "The lights go out on the fourth floor",
+        "display_date": "Winter 1985",
+        "sort_value": 19851220,
+        "description": ""
+      }
+    ]
+  },
+  "unread_message_count {}": 0
+}

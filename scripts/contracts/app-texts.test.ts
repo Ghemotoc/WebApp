@@ -13,6 +13,7 @@ import {
   escapeResourceText,
   flattenGroup,
   iosStringCatalog,
+  placeholderOrder,
   positionalPlaceholders,
   resourceName,
   staleAppTextFiles,
@@ -75,6 +76,15 @@ describe('app texts', () => {
     const output: AppText[] = [];
     flattenGroup({ how_many: 'How many?' }, ['common'], output);
     expect(output).toEqual([{ kind: 'string', name: 'common__how_many', text: 'How many?' }]);
+  });
+
+  it('gives a placeholder the same number in a language that puts the words in another order', () => {
+    const english = { kind: 'string', name: 'killed', text: '{{from}} killed {{to}}' } as const;
+    const romanian = { ...english, text: '{{to}} a fost ucis de {{from}}' };
+    expect(entryXml(romanian, placeholderOrder(english))).toEqual([
+      '    <!-- %1 = from, %2 = to -->',
+      '    <string name="killed">%2$s a fost ucis de %1$s</string>',
+    ]);
   });
 
   it('numbers placeholders in the order they first appear', () => {

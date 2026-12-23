@@ -6075,5 +6075,8 @@
   "writer_follow_state {\"wanted_handle\":\"teacher\"}": {
     "following": false,
     "follower_count": 0
+  },
+  "get_public_story_plan {\"story_slug\":\"sample-1\"}": {
+    "outcome": "not_found"
   }
 }

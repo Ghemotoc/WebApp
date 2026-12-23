@@ -52,10 +52,12 @@ import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appAtlas__series__title
 import tech.ghemotoc.ui.resources.appWrite__earlierChapters
 import tech.ghemotoc.ui.resources.appWrite__earlierPoems
 import tech.ghemotoc.ui.resources.appWrite__noPoems
 import tech.ghemotoc.ui.resources.appWrite__poems
+import tech.ghemotoc.ui.resources.atlas__home__heading
 import tech.ghemotoc.ui.resources.editor__errors__createFailed
 import tech.ghemotoc.ui.resources.manageChapters__newChapter
 import tech.ghemotoc.ui.resources.manageChapters__newPoem
@@ -254,11 +256,14 @@ private fun NoChaptersYet(list: ChapterList) {
     StartMessage(stringResource(title), buttons = button.takeIf { list.canWrite })
 }
 
-/** What only the website does with a story. */
+/** The Atlas and the series of a story, then what only the website does with it. */
 @Composable
 private fun StoryLinks(story: MyStory) {
     val browser = LocalUriHandler.current
+    val navigator = LocalAppNavigator.current
     Column {
+        SettingRow(stringResource(Res.string.atlas__home__heading), onOpen = { navigator.open(AppRoute.Atlas(story.slug)) })
+        SettingRow(stringResource(Res.string.appAtlas__series__title), onOpen = { navigator.open(AppRoute.StorySeries(story.slug)) })
         if (story.chapters.isNotEmpty()) {
             SettingRow(stringResource(Res.string.storyStats__title), onOpen = { browser.openUri(WriterPages.stats(story.slug)) })
         }

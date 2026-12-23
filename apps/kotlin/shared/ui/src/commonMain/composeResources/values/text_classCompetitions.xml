@@ -336,8 +336,8 @@
     <string name="classCompetitions__notice__title">Ai câștigat</string>
     <!-- %1 = teacher, %2 = story, %3 = competition -->
     <string name="classCompetitions__notice__pickedStory">%1$s a ales „%2$s” drept câștigătoare la %3$s.</string>
-    <!-- %1 = competition, %2 = teacher -->
-    <string name="classCompetitions__notice__pickedYou">Ai câștigat la %1$s: așa a hotărât %2$s.</string>
+    <!-- %1 = teacher, %2 = competition -->
+    <string name="classCompetitions__notice__pickedYou">Ai câștigat la %2$s: așa a hotărât %1$s.</string>
     <!-- %1 = teacher -->
     <string name="classCompetitions__notice__afterClose">După închidere, clasa vede un card Câștigător: concursul, pseudonimul tău și capitolul. Fără punctaje. Diploma vine de la %1$s.</string>
     <!-- %1 = name -->

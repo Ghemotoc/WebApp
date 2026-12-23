@@ -20,8 +20,8 @@
     <string name="library__continue__progress">%1$s% din capitolul %2$s</string>
     <!-- %1 = position, %2 = number, %3 = device, %4 = when -->
     <string name="library__continue__stopped">Te-ai oprit %1$s capitolului %2$s pe %3$s, %4$s.</string>
-    <!-- %1 = position, %2 = kind, %3 = device, %4 = when -->
-    <string name="library__continue__stoppedNamed">Te-ai oprit %1$s secțiunii „%2$s” pe %3$s, %4$s.</string>
+    <!-- %1 = position, %2 = kindInSentence, %3 = device, %4 = when, %5 = kind -->
+    <string name="library__continue__stoppedNamed">Te-ai oprit %1$s secțiunii „%5$s” pe %3$s, %4$s.</string>
     <string name="library__continue__positions__start">aproape de începutul</string>
     <string name="library__continue__positions__middle">la jumătatea</string>
     <string name="library__continue__positions__end">aproape de finalul</string>

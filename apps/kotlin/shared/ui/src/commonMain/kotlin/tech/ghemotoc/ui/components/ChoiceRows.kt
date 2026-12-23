@@ -19,14 +19,17 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -99,14 +102,39 @@ fun SwitchRow(text: String, hint: String?, isOn: Boolean, onChange: (Boolean) ->
     )
 }
 
+/**
+ * One thing to tick off, such as a note (board E31).
+ *
+ * @param line what stands under the words, or null.
+ */
+@Composable
+fun CheckRow(text: String, line: String?, isTicked: Boolean, onTick: (Boolean) -> Unit) {
+    ListRow(
+        text,
+        line = line,
+        look = choiceLook(),
+        onOpen = null,
+        modifier = Modifier.toggleable(value = isTicked, role = Role.Checkbox, onValueChange = onTick),
+        before = { TickMark(isTicked) },
+    )
+}
+
+/** The small box; ticked, it is filled and has a tick. */
+@Composable
+private fun TickMark(isTicked: Boolean) = Mark(isTicked, RoundedCornerShape(GhemotocRadii.tail))
+
 /** The circle; picked, it is filled and has a tick, so the color isn't the only sign. */
 @Composable
-private fun PickMark(isPicked: Boolean) {
+private fun PickMark(isPicked: Boolean) = Mark(isPicked, CircleShape)
+
+/** What both marks have in common. */
+@Composable
+private fun Mark(isPicked: Boolean, shape: Shape) {
     val colors = GhemotocTokens.colors
     val look = if (isPicked) {
-        Modifier.background(colors.chipOn, CircleShape)
+        Modifier.background(colors.chipOn, shape)
     } else {
-        Modifier.border(GhemotocFixed.lineThick, colors.controlBorder, CircleShape)
+        Modifier.border(GhemotocFixed.lineThick, colors.controlBorder, shape)
     }
     Box(Modifier.size(GhemotocSize.pickMark).then(look), contentAlignment = Alignment.Center) {
         if (isPicked) {

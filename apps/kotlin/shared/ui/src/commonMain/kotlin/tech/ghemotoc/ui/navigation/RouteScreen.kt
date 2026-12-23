@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import tech.ghemotoc.ui.account.AccountClosingGate
 import tech.ghemotoc.ui.agecheck.AgeCheckScreen
+import tech.ghemotoc.ui.atlas.AtlasScreen
 import tech.ghemotoc.ui.browse.BrowseScreen
 import tech.ghemotoc.ui.browse.ClassicsScreen
 import tech.ghemotoc.ui.browse.StoryListScreen
@@ -27,12 +28,14 @@ import tech.ghemotoc.ui.library.ShelfScreen
 import tech.ghemotoc.ui.parentconsent.ParentConsentScreen
 import tech.ghemotoc.ui.reader.ReaderScreen
 import tech.ghemotoc.ui.search.SearchScreen
+import tech.ghemotoc.ui.series.SeriesScreen
 import tech.ghemotoc.ui.settings.SettingsPartScreen
 import tech.ghemotoc.ui.settings.SettingsScreen
 import tech.ghemotoc.ui.signin.SignInPage
 import tech.ghemotoc.ui.signin.SignInScreen
 import tech.ghemotoc.ui.story.ContentsScreen
 import tech.ghemotoc.ui.story.StoryScreen
+import tech.ghemotoc.ui.storyworld.StoryWorldScreen
 import tech.ghemotoc.ui.write.ChapterEditorScreen
 import tech.ghemotoc.ui.write.StoryChaptersScreen
 import tech.ghemotoc.ui.writer.WriterScreen
@@ -85,6 +88,9 @@ private fun ScreenOf(route: AppRoute, modifier: Modifier) {
         AppRoute.Following -> FollowingScreen(modifier)
         is AppRoute.StoryChapters -> StoryChaptersScreen(route.storySlug, modifier)
         is AppRoute.ChapterEditor -> ChapterEditorScreen(route.chapterCode, modifier)
+        is AppRoute.Atlas -> AtlasScreen(route.storySlug, route.page, route.itemId, modifier)
+        is AppRoute.StoryWorld -> StoryWorldScreen(route.storySlug, route.itemId, modifier)
+        is AppRoute.StorySeries -> SeriesScreen(route.storySlug, modifier)
         is AppRoute.HelpTopic -> HelpTopicScreen(route.topic, modifier)
         is AppRoute.HelpPage -> HelpPageScreen(route.entryKey, modifier)
         is AppRoute.SupportRequest -> SupportRequestScreen(route.number, modifier)

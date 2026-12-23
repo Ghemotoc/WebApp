@@ -85,6 +85,14 @@ fun LinkChip(words: String, onOpen: () -> Unit) {
     }
 }
 
+/** A chip that only says something, such as a tag of an entry: it isn't a button. */
+@Composable
+fun WordChip(words: String) {
+    ChipBox(isOn = false, Modifier, spokenName = null) {
+        Text(words, Modifier.weight(1f, fill = false), style = GhemotocText.chip)
+    }
+}
+
 /** A filter that is on; a tap takes it off. @param spokenName says so, such as "Remove filter Tense". */
 @Composable
 fun RemoveChip(words: String, spokenName: String, onRemove: () -> Unit) {

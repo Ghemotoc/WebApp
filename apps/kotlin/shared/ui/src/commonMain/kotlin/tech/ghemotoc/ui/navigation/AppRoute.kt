@@ -11,6 +11,7 @@
  */
 package tech.ghemotoc.ui.navigation
 
+import tech.ghemotoc.ui.atlas.AtlasPage
 import tech.ghemotoc.ui.stories.StoryListKind
 
 /**
@@ -26,7 +27,7 @@ sealed interface AppRoute {
      * True for a screen that takes the whole phone: the frame hides its tab bar (boards B02, D05 and
      * H01 to H11).
      */
-    val isFullScreen: Boolean get() = this is Chapter || this is ChapterEditor || this in formRoutes
+    val isFullScreen: Boolean get() = this is Chapter || this is ChapterEditor || this is StorySeries || this in formRoutes
 
     /** A story's page. @property storySlug the story's address, as get_story_page() takes it. */
     data class Story(val storySlug: String) : AppRoute {
@@ -144,6 +145,30 @@ sealed interface AppRoute {
         override val key: String get() = "$CHAPTER_EDITOR/$chapterCode"
     }
 
+    /**
+     * A page of a story's Atlas, for its writer.
+     *
+     * @property storySlug the story; @property page which page; @property itemId the character, the
+     * entry or the section it is about, for pages that need one.
+     */
+    data class Atlas(val storySlug: String, val page: AtlasPage = AtlasPage.Home, val itemId: String? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(ATLAS, storySlug, page.pageName, itemId).joinToString("/")
+    }
+
+    /**
+     * What a writer shares of a story's Atlas, for readers.
+     *
+     * @property storySlug the story; @property itemId one character or entry, or null for the whole.
+     */
+    data class StoryWorld(val storySlug: String, val itemId: String? = null) : AppRoute {
+        override val key: String get() = listOfNotNull(STORY_WORLD, storySlug, itemId).joinToString("/")
+    }
+
+    /** The series one of the member's stories is in, or a new one. @property storySlug the story. */
+    data class StorySeries(val storySlug: String) : AppRoute {
+        override val key: String get() = "$STORY_SERIES/$storySlug"
+    }
+
     /** The help pages about one thing. @property topic the name of the section, as the help pages have it. */
     data class HelpTopic(val topic: String) : AppRoute {
         override val key: String get() = "$HELP_TOPIC/${escaped(topic)}"
@@ -186,6 +211,9 @@ sealed interface AppRoute {
         private const val FOLLOWING = "following"
         private const val STORY_CHAPTERS = "story-chapters"
         private const val CHAPTER_EDITOR = "chapter-editor"
+        private const val ATLAS = "atlas"
+        private const val STORY_WORLD = "story-world"
+        private const val STORY_SERIES = "story-series"
         private const val HELP_TOPIC = "help-topic"
         private const val HELP_PAGE = "help-page"
         private const val SUPPORT_REQUEST = "support-request"
@@ -227,6 +255,8 @@ sealed interface AppRoute {
                 values.isEmpty() -> plainRoutes[kind]
                 values.size == 1 -> routeWithOnePart(kind, values[0])
                 kind == CHAPTER && values.size == 2 -> Chapter(storySlug = values[0], chapterCode = values[1])
+                kind == ATLAS && values.size in 2..3 -> atlasPage(values)
+                kind == STORY_WORLD && values.size == 2 -> StoryWorld(storySlug = values[0], itemId = values[1])
                 kind == STORY_LIST && values.size in 2..3 -> storyList(values)
                 else -> null
             }
@@ -243,6 +273,8 @@ sealed interface AppRoute {
             LIBRARY_LIST -> LibraryList(listName = value)
             STORY_CHAPTERS -> StoryChapters(storySlug = value)
             CHAPTER_EDITOR -> ChapterEditor(chapterCode = value)
+            STORY_WORLD -> StoryWorld(storySlug = value)
+            STORY_SERIES -> StorySeries(storySlug = value)
             HELP_TOPIC -> HelpTopic(topic = unescaped(value))
             HELP_PAGE -> HelpPage(entryKey = unescaped(value))
             SUPPORT_REQUEST -> value.toIntOrNull()?.let { SupportRequest(number = it) }
@@ -250,6 +282,10 @@ sealed interface AppRoute {
             SETTINGS -> SettingsPage.named(value)?.let { SettingsPart(it) }
             else -> null
         }
+
+        /** The Atlas page with its [values]: the story, the page and, for some, an ID. */
+        private fun atlasPage(values: List<String>): AppRoute? =
+            AtlasPage.named(values[1])?.let { Atlas(values[0], it, values.getOrNull(2)) }
 
         /** The list with its [values]: kind, language and, for some, a key. */
         private fun storyList(values: List<String>): AppRoute? {

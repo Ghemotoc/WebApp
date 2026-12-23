@@ -2607,5 +2607,8 @@
                 "BR"
             ]
         }
-    ]
+    ],
+    "get_public_story_plan {\"story_slug\":\"sample-1\"}": {
+        "outcome": "not_found"
+    }
 }
