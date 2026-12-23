@@ -23,6 +23,7 @@ import { lazy, Suspense, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 
 import { ACCOUNT_CLOSING_PATH } from '@/lib/account-closing-path';
+import { pagePathOf } from '@/lib/websitePlace';
 
 import { useMyAccountDeletion } from '../hooks/useAccountDeletion';
 
@@ -50,7 +51,7 @@ const openPathPrefixes = ['/sign-in', '/join', '/legal', '/auth/'];
 export function AccountClosingGate({ children }: { children: ReactNode }) {
   const deletion = useMyAccountDeletion();
   const { pathname } = useLocation();
-  const isOpenPath = openPathPrefixes.some((prefix) => pathname.startsWith(prefix));
+  const isOpenPath = openPathPrefixes.some((prefix) => pagePathOf(pathname).startsWith(prefix));
   // Step 1: an open account, a signed-out visitor or a page that stays reachable: the page itself.
   if (deletion.data?.state !== 'closing' || isOpenPath) return <>{children}</>;
   // Step 2: an unused account on any page but the download page is being used again: keep it.
