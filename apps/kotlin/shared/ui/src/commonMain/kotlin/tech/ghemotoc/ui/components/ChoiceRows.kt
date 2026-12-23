@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -25,7 +24,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** One of a few choices. */
@@ -35,12 +36,12 @@ fun ChoiceRow(text: String, isPicked: Boolean, onPick: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .selectable(selected = isPicked, role = Role.RadioButton, onClick = onPick)
-            .heightIn(min = 48.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+            .heightIn(min = GhemotocSize.touch),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RadioButton(selected = isPicked, onClick = null)
-        Text(text, style = MaterialTheme.typography.bodyMedium, color = GhemotocTokens.colors.body)
+        Text(text, style = GhemotocText.body, color = GhemotocTokens.colors.body)
     }
 }
 
@@ -61,9 +62,9 @@ fun <T> ChoiceGroup(
     hint: String? = null,
 ) {
     Column(Modifier.selectableGroup()) {
-        SectionHeading(title, Modifier.padding(bottom = 4.dp))
+        SectionHeading(title, Modifier.padding(bottom = GhemotocSpace.tiny))
         choices.forEach { choice -> ChoiceRow(nameOf(choice), isPicked = choice == picked) { onPick(choice) } }
-        if (hint != null) HintLine(hint, Modifier.padding(top = 4.dp))
+        if (hint != null) HintLine(hint, Modifier.padding(top = GhemotocSpace.tiny))
     }
 }
 
@@ -78,13 +79,13 @@ fun SwitchRow(text: String, hint: String?, isOn: Boolean, onChange: (Boolean) ->
         Modifier
             .fillMaxWidth()
             .toggleable(value = isOn, enabled = !isLocked, role = Role.Switch, onValueChange = onChange)
-            .heightIn(min = 56.dp)
-            .padding(vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+            .heightIn(min = GhemotocSize.rowShort)
+            .padding(vertical = GhemotocSpace.small),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(text, style = MaterialTheme.typography.labelLarge, color = GhemotocTokens.colors.heading)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
+            Text(text, style = GhemotocText.label, color = GhemotocTokens.colors.heading)
             if (hint != null) HintLine(hint)
         }
         Switch(checked = isOn, onCheckedChange = null, enabled = !isLocked)

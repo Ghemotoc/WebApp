@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -28,7 +27,6 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -56,11 +54,12 @@ import tech.ghemotoc.ui.resources.library__habit__todayBar
 import tech.ghemotoc.ui.resources.library__habit__todayMinutes
 import tech.ghemotoc.ui.resources.library__habit__todayOf
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
-
-/** The tallest bar. */
-private val chartHeight = 88.dp
 
 /** A weekday's whole name, for screen readers, and its short one under the bar. */
 private enum class Weekday(val whole: StringResource, val short: StringResource) {
@@ -78,8 +77,8 @@ private enum class Weekday(val whole: StringResource, val short: StringResource)
 internal fun ReadingDaysBox(habit: ReadingHabitAnswer) {
     val shape = RoundedCornerShape(GhemotocRadii.card)
     Column(
-        Modifier.fillMaxWidth().background(GhemotocTokens.colors.surfaceBox, shape).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.fillMaxWidth().background(GhemotocTokens.colors.surfaceBox, shape).padding(GhemotocSpace.cardInside),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
     ) {
         Column {
             SectionHeading(stringResource(Res.string.library__habit__heading))
@@ -127,17 +126,17 @@ private fun RowScope.DayBar(day: ReadingDayAnswer, isToday: Boolean, top: Int, t
     Column(
         Modifier.weight(1f).clearAndSetSemantics { contentDescription = spoken },
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
     ) {
         BarText(day.minutes.toString(), isToday)
         Box(
-            Modifier.fillMaxWidth().height(chartHeight).targetLine(target, top, colors.controlBorder),
+            Modifier.fillMaxWidth().height(GhemotocSize.chart).targetLine(target, top, colors.controlBorder),
             contentAlignment = Alignment.BottomCenter,
         ) {
             // A day with no reading keeps a thin foot, so the week still shows seven days.
-            val height = maxOf(chartHeight * shareOfChart(day.minutes, top), 2.dp)
-            val shape = RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp)
-            Box(Modifier.width(28.dp).height(height).background(if (isToday) colors.accent else colors.track, shape))
+            val height = maxOf(GhemotocSize.chart * shareOfChart(day.minutes, top), GhemotocFixed.chartShortestBar)
+            val shape = RoundedCornerShape(topStart = GhemotocFixed.cornerChartBar, topEnd = GhemotocFixed.cornerChartBar)
+            Box(Modifier.width(GhemotocSize.chartBarWidth).height(height).background(if (isToday) colors.accent else colors.track, shape))
         }
         BarText(shortDay, isToday)
     }
@@ -148,7 +147,7 @@ private fun RowScope.DayBar(day: ReadingDayAnswer, isToday: Boolean, top: Int, t
 private fun BarText(text: String, isToday: Boolean) {
     Text(
         text,
-        style = MaterialTheme.typography.bodySmall,
+        style = GhemotocText.meta,
         fontWeight = if (isToday) FontWeight.SemiBold else null,
         color = if (isToday) GhemotocTokens.colors.heading else GhemotocTokens.colors.meta,
         maxLines = 1,
@@ -160,12 +159,12 @@ private fun Modifier.targetLine(target: Int?, top: Int, color: Color): Modifier 
     if (target == null) return this
     return drawBehind {
         val y = size.height * (1f - shareOfChart(target, top))
-        val dash = 4.dp.toPx()
+        val dash = GhemotocFixed.chartDash.toPx()
         drawLine(
             color,
             Offset(0f, y),
             Offset(size.width, y),
-            strokeWidth = 1.dp.toPx(),
+            strokeWidth = GhemotocFixed.line.toPx(),
             pathEffect = PathEffect.dashPathEffect(floatArrayOf(dash, dash)),
         )
     }

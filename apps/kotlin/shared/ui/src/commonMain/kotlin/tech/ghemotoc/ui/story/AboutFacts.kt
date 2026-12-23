@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -25,7 +24,6 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ClassicAuthorAnswer
@@ -51,6 +49,9 @@ import tech.ghemotoc.ui.resources.reading__storyPage__tags
 import tech.ghemotoc.ui.resources.reading__storyPage__writerHeading
 import tech.ghemotoc.ui.resources.reading__storyPage__yes
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Every fact the story has; one it hasn't leaves no empty row. */
@@ -112,7 +113,7 @@ private fun SourceFact(author: ClassicAuthorAnswer) {
     FactRow(Res.string.reading__storyPage__sourceLabel) {
         Text(
             buildAnnotatedString { withLink(LinkAnnotation.Url(address, look)) { append(title) } },
-            style = MaterialTheme.typography.bodyMedium,
+            style = GhemotocText.body,
         )
     }
 }
@@ -122,7 +123,7 @@ private fun SourceFact(author: ClassicAuthorAnswer) {
 private fun FactRow(label: StringResource, value: String?) {
     if (value.isNullOrBlank()) return
     FactRow(label) {
-        Text(value, style = MaterialTheme.typography.bodyMedium, color = GhemotocTokens.colors.body)
+        Text(value, style = GhemotocText.body, color = GhemotocTokens.colors.body)
     }
 }
 
@@ -132,14 +133,14 @@ private fun FactRow(label: StringResource, value: String?) {
 private fun FactRow(label: StringResource, value: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { }) {
         FlowRow(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(vertical = 12.dp),
+            Modifier.fillMaxWidth().heightIn(min = GhemotocSize.touch).padding(vertical = GhemotocSpace.medium),
             horizontalArrangement = Arrangement.SpaceBetween,
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 stringResource(label),
-                modifier = Modifier.padding(end = 16.dp),
-                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(end = GhemotocSpace.large),
+                style = GhemotocText.body,
                 color = GhemotocTokens.colors.meta,
             )
             value()

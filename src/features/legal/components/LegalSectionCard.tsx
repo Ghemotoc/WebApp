@@ -138,13 +138,13 @@ export function LegalSectionCard({ section, textLanguage }: LegalSectionCardProp
       className="flex min-w-0 scroll-mt-6 flex-col gap-3 rounded-card bg-surface px-6 py-6"
     >
       {/* Step 1: the heading, with its number when it has one ("1. Who we are"), as on the board. */}
-      <h3
+      <h2
         id={titleId}
         {...languageAttributes(textLanguage)}
         className="m-0 font-heading type-heading font-bold text-ink-heading"
       >
         {numberedTitle(section)}
-      </h3>
+      </h2>
       {/* Step 2: the short version first, then the full text folded under the quiet button; a
           section without a short version shows its text straight away. */}
       {hasShortVersion ? (

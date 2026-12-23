@@ -20,7 +20,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,12 +36,15 @@ import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
 import tech.ghemotoc.ui.components.FieldLabel
 import tech.ghemotoc.ui.components.FieldTyping
 import tech.ghemotoc.ui.components.LabelledField
 import tech.ghemotoc.ui.components.ProblemLine
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** From this text size on, a digit no longer fits its box on a small phone. */
@@ -74,7 +76,7 @@ internal fun CodeField(label: String, code: String, onChange: (String) -> Unit, 
         )
         return
     }
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.labelToField)) {
         FieldLabel(label)
         BasicTextField(
             value = code,
@@ -99,7 +101,7 @@ internal fun CodeField(label: String, code: String, onChange: (String) -> Unit, 
 private fun CodeBoxes(code: String, hasProblem: Boolean) {
     val colors = GhemotocTokens.colors
     val shape = RoundedCornerShape(GhemotocRadii.field)
-    Row(Modifier.fillMaxWidth().widthIn(max = 420.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.fillMaxWidth().widthIn(max = GhemotocSize.widestCode), horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
         repeat(CODE_LENGTH) { place ->
             val isNext = place == code.length
             val edge = when {
@@ -110,14 +112,14 @@ private fun CodeBoxes(code: String, hasProblem: Boolean) {
             Box(
                 Modifier
                     .weight(1f)
-                    .heightIn(min = 56.dp)
+                    .heightIn(min = GhemotocSize.fieldTall)
                     .background(colors.field, shape)
-                    .border(if (isNext) 2.dp else 1.dp, edge, shape),
+                    .border(if (isNext) GhemotocFixed.lineThick else GhemotocFixed.line, edge, shape),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     code.getOrNull(place)?.toString().orEmpty(),
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = GhemotocText.codeDigit,
                     color = colors.heading,
                 )
             }

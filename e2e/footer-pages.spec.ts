@@ -96,6 +96,26 @@ test.describe('footer pages', () => {
     await expect(quotation).toHaveText(/^„.+”$/);
   });
 
+  for (const address of ['/c/about', '/ro/c/about']) {
+    test(`the founder's photo sits in the middle of its box on phones and tablets at ${address}`, async ({
+      page,
+    }) => {
+      // S1-E11-89: from about 416 px the photo stood at the left with empty room beside it.
+      await page.goto(address);
+      const photo = page.getByRole('main').locator('img[src="/about/robert.webp"]');
+      for (const width of [320, 430, 600, 768, 1023]) {
+        await page.setViewportSize({ width, height: 900 });
+        const room = await photo.evaluate((element) => {
+          const box = element.parentElement?.getBoundingClientRect();
+          const picture = element.getBoundingClientRect();
+          if (box === undefined) throw new Error('The photo has no box around it');
+          return { left: picture.left - box.left, right: box.right - picture.right };
+        });
+        expect(Math.abs(room.left - room.right), `${width} px wide`).toBeLessThanOrEqual(1);
+      }
+    });
+  }
+
   for (const width of [320, 390]) {
     for (const address of ['/c/about', '/ro/c/about']) {
       test(`the email button stays on one line at ${address}, ${width} px`, async ({ page }) => {

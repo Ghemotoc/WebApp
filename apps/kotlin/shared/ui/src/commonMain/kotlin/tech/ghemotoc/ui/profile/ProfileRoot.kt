@@ -16,14 +16,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
@@ -44,6 +42,8 @@ import tech.ghemotoc.ui.resources.appSignIn__welcome__talk
 import tech.ghemotoc.ui.resources.appSignIn__welcome__writeMore
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The tab. @param modifier size and padding from the frame. */
@@ -67,10 +67,10 @@ fun ProfileRoot(modifier: Modifier = Modifier) {
 private fun VisitorPage() {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         PageTitle(stringResource(Res.string.account__settings__groups__profile))
-        PageSection(top = 24) {
-            Column(verticalArrangement = Arrangement.spacedBy(24.dp)) { Welcome() }
+        PageSection(top = GhemotocSpace.section) {
+            Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.section)) { Welcome() }
         }
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(GhemotocSpace.section))
     }
 }
 
@@ -87,12 +87,12 @@ private fun MemberPage() {
     PullToRefreshBox(isRefreshing, loader::refresh, Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             PageTitle(title, action = { SettingsButton() })
-            PageSection(top = 24) {
+            PageSection(top = GhemotocSpace.section) {
                 LibraryPage(state, title, loader::tryAgain, { MyProfileSkeleton() }, { JoinOrLogIn() }) {
                     MyProfilePage(it)
                 }
             }
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(GhemotocSpace.section))
         }
     }
 }
@@ -122,7 +122,7 @@ private fun Welcome() {
         lines.forEach { line ->
             Text(
                 stringResource(line),
-                style = MaterialTheme.typography.headlineMedium,
+                style = GhemotocText.titlePage,
                 color = GhemotocTokens.colors.heading,
             )
         }

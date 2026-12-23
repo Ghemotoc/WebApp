@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -30,8 +29,10 @@ import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.unit.dp
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /**
@@ -73,12 +74,12 @@ fun LabelledField(
     trailing: (@Composable () -> Unit)? = null,
     minLines: Int = 1,
 ) {
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.labelToField)) {
         FieldLabel(label)
         OutlinedTextField(
             value = value,
             onValueChange = onValueChange,
-            modifier = fieldModifier.fillMaxWidth().heightIn(min = 50.dp).semantics {
+            modifier = fieldModifier.fillMaxWidth().heightIn(min = GhemotocSize.field).semantics {
                 contentDescription = label
                 if (problem != null) error(problem)
                 if (typing.autofill != null) contentType = typing.autofill
@@ -86,7 +87,7 @@ fun LabelledField(
             singleLine = minLines == 1,
             minLines = minLines,
             isError = problem != null,
-            textStyle = MaterialTheme.typography.bodyLarge,
+            textStyle = GhemotocText.long,
             trailingIcon = trailing,
             visualTransformation = typing.look,
             keyboardOptions = typing.keyboard,
@@ -108,7 +109,7 @@ fun FieldLabel(label: String) {
     Text(
         label,
         modifier = Modifier.clearAndSetSemantics { },
-        style = MaterialTheme.typography.labelLarge,
+        style = GhemotocText.label,
         color = GhemotocTokens.colors.heading,
     )
 }
@@ -119,7 +120,7 @@ fun ProblemLine(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
         modifier = modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        style = MaterialTheme.typography.bodySmall,
+        style = GhemotocText.meta,
         color = GhemotocTokens.colors.destructive,
     )
 }
@@ -127,7 +128,7 @@ fun ProblemLine(text: String, modifier: Modifier = Modifier) {
 /** A short help line. */
 @Composable
 fun HintLine(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier, style = MaterialTheme.typography.bodySmall, color = GhemotocTokens.colors.meta)
+    Text(text, modifier, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
 }
 
 /** The generated colours, so no Material default shows through. */

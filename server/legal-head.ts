@@ -15,7 +15,8 @@
  * - the canonical link, the hreflang links to the other language, <html lang> and the share tags;
  * - in the first HTML: the title and every paragraph of the text as plain words (no Markdown,
  *   no links), the same words LegalCentrePage shows: the operator's name, address and email filled
- *   in from the brand config, and no drafting notes (S1-E14-10).
+ *   in from the brand config, and no drafting notes (S1-E14-10). The words sit between Cloudflare's
+ *   "email_off" marks, so the contact email stays readable without JavaScript (S1-E14-20).
  * Language: the address's own, English at "/legal/terms" and Romanian at "/ro/legal/terms", as on
  * the other app pages (LANG-2; S1-E14-10, 23 Dec 2026). A document without a version in that
  * language goes out in English.
@@ -234,6 +235,22 @@ function withBrandValues(head: LegalHead, brand: Brand): LegalHead {
 }
 
 /**
+ * Asks Cloudflare to leave the email addresses in a piece of HTML as they are.
+ *
+ * Cloudflare hides every address it finds behind "[email protected]" and a script that puts it
+ * back, so a reader or a search engine without JavaScript never sees how to write to us. The
+ * contact point has to be easy to find (Digital Services Act, art. 11 and 12; story S1-E14-20).
+ * These two comments are Cloudflare's own way to switch that off for one part of a page, and the
+ * rest of the site keeps its setting.
+ *
+ * @param html - the HTML that may hold an email address
+ * @returns the same HTML between the two marks
+ */
+function withReadableEmails(html: string): string {
+  return `<!--email_off-->${html}<!--/email_off-->`;
+}
+
+/**
  * Answers a request for /legal/<document> or /ro/legal/<document> with the app's page and its head.
  *
  * @param request - the incoming GET request
@@ -284,6 +301,7 @@ export async function handleLegalPage(request: Request, host: LegalHeadHost): Pr
   const title = documentTitleOf(website, siteName, searchTitleExtras('legal', website.language));
   const titled = withMarkedTitle(withLanguage(html, website.language), title, siteName);
   const changed = injectIntoHead(titled, null, tags);
-  const withWords = injectIntoRoot(changed, visibleWordsHtml(website.visible, siteName));
+  const words = withReadableEmails(visibleWordsHtml(website.visible, siteName));
+  const withWords = injectIntoRoot(changed, words);
   return new Response(withWords, { status: page.status, headers });
 }

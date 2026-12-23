@@ -101,6 +101,7 @@ import { TabBar } from './TabBar';
 import { TopBar } from './TopBar';
 import { useIsNarrowScreen } from './useIsNarrowScreen';
 import { useServerHeadReset } from './useServerHeadReset';
+import { useServerPageAddress } from './useServerPageAddress';
 
 /**
  * The website top bar, for windows from 1024 px (NEWLOOK-2, boards A01 and A02 of the website new
@@ -174,6 +175,24 @@ function useShellHeader(ownership: PageHeaderOwnership) {
 }
 
 /**
+ * The small parts that keep something up to date for a signed-in member and draw nothing.
+ *
+ * @returns the three parts, once for the whole site
+ */
+function SignedInKeepers() {
+  return (
+    <>
+      {/* "Show when I'm online": a beat a minute, only while switched on (S1-E13-01). */}
+      <PresenceHeartbeat />
+      {/* The minutes a member is active, for the investor numbers' totals. */}
+      <ActiveMinutesCounter />
+      {/* The member's time zone, for quiet hours (S1-E7-04). */}
+      <TimeZoneKeeper />
+    </>
+  );
+}
+
+/**
  * Renders the frame and the current page inside it.
  *
  * @returns the whole page layout
@@ -194,6 +213,8 @@ export function AppLayout() {
   useRememberReadSource();
   // The server's title for the first page goes back to the site's name on the next (S1-E11-37).
   useServerHeadReset();
+  // The canonical link follows the reader to the same page in another language (S1-E14-19).
+  useServerPageAddress();
   // Check again any picture whose check couldn't run when it was uploaded (S1-E10-05).
   usePendingPictureRetry(useSession().userId);
   // Whether the page draws its own narrow-screen bar (the reader's chapter bar, CALM-5).
@@ -238,10 +259,7 @@ export function AppLayout() {
             </FooterAboutContext.Provider>
           </PageHeaderContext.Provider>
         </main>
-        {/* "Show when I'm online": a beat a minute, only while switched on (S1-E13-01). */}
-        <PresenceHeartbeat />
-        <ActiveMinutesCounter />
-        <TimeZoneKeeper />
+        <SignedInKeepers />
         <LazyJoinPromptHost />
         {/* On a story's pages the footer starts with the story statement (CALM-9s); on the
             others with the page's own summary (FOOTER-SEO-1). */}

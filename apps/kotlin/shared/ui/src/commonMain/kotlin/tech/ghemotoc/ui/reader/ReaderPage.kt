@@ -48,15 +48,12 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import tech.ghemotoc.data.TimeLeftPlace
-
-/** The margin beside the text. */
-private val TextEdge = 24.dp
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The items above the first part of the text. */
 private const val ITEMS_ABOVE = 1
@@ -99,7 +96,7 @@ internal fun ReaderPage(
     ReportMoves(list, text, onMoved)
     Box(Modifier.fillMaxSize()) {
         // The bars lie over the text and the text keeps clear of them, so hiding them moves no line.
-        val room = with(LocalDensity.current) { PaddingValues(top = barHeight.toDp(), bottom = footHeight.toDp() + 8.dp) }
+        val room = with(LocalDensity.current) { PaddingValues(top = barHeight.toDp(), bottom = footHeight.toDp() + GhemotocSpace.small) }
         ChapterList(content, text, look, list, room, actions) { areBarsShown = !areBarsShown }
         AnimatedVisibility(areBarsShown, enter = fadeIn(), exit = fadeOut()) {
             // Drawn over the text, but read out before it.
@@ -175,7 +172,7 @@ private fun LazyListScope.textItems(text: ReaderText, look: TextLook) {
 @Composable
 private fun HeadItems(content: ReaderContent.Chapter, isOfferOpen: Boolean, onGo: (Double) -> Unit) {
     val chapter = content.answer
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
         ChapterCredit(chapter)
         if (chapter.story.historicalDocument != null) HistoricalNote(isFirstChapter = chapter.previousCode == null)
         val saved = content.savedPercent
@@ -189,7 +186,7 @@ private fun TextWidth(widest: Dp, content: @Composable () -> Unit) {
     Box(
         Modifier.fillMaxWidth()
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .padding(start = TextEdge, end = TextEdge, bottom = PartGap),
+            .padding(start = GhemotocSpace.readerMargin, end = GhemotocSpace.readerMargin, bottom = GhemotocSpace.paragraphs),
         contentAlignment = Alignment.TopCenter,
     ) {
         Box(Modifier.widthIn(max = widest).fillMaxWidth()) { content() }

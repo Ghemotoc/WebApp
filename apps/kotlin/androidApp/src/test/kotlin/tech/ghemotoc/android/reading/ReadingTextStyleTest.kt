@@ -5,7 +5,10 @@
 package tech.ghemotoc.android.reading
 
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import kotlin.test.Test
+import kotlin.test.assertEquals
 import tech.ghemotoc.core.database.ReadingFont
 import tech.ghemotoc.core.database.ReadingLineWidth
 import tech.ghemotoc.data.ReadingSettings
@@ -13,23 +16,26 @@ import tech.ghemotoc.ui.reading.readingColumn
 import tech.ghemotoc.ui.reading.readingFontFamily
 import tech.ghemotoc.ui.reading.readingTextSize
 import tech.ghemotoc.ui.theme.GhemotocFonts
-import kotlin.test.Test
-import kotlin.test.assertEquals
 
 class ReadingTextStyleTest {
-    private val phone = 390.dp
+    private val phone = DpSize(390.dp, 844.dp)
 
     @Test
     fun `a picked size ignores the device's own text size`() {
-        assertEquals(20, readingTextSize(ReadingSettings(textSize = 20), fontScale = 2f, windowWidth = phone))
+        assertEquals(20, readingTextSize(ReadingSettings(textSize = 20), fontScale = 2f, window = phone))
     }
 
     @Test
     fun `with no size picked the text grows with the device, up to the largest size`() {
-        assertEquals(17, readingTextSize(ReadingSettings(), fontScale = 1f, windowWidth = phone))
-        assertEquals(26, readingTextSize(ReadingSettings(), fontScale = 1.5f, windowWidth = phone))
-        assertEquals(28, readingTextSize(ReadingSettings(), fontScale = 2f, windowWidth = phone))
-        assertEquals(20, readingTextSize(ReadingSettings(), fontScale = 1f, windowWidth = 840.dp))
+        assertEquals(18, readingTextSize(ReadingSettings(), fontScale = 1f, window = phone))
+        assertEquals(27, readingTextSize(ReadingSettings(), fontScale = 1.5f, window = phone))
+        assertEquals(28, readingTextSize(ReadingSettings(), fontScale = 2f, window = phone))
+        assertEquals(20, readingTextSize(ReadingSettings(), fontScale = 1f, window = DpSize(840.dp, 1100.dp)))
+    }
+
+    @Test
+    fun `a phone held sideways keeps the phone's text size`() {
+        assertEquals(18, readingTextSize(ReadingSettings(), fontScale = 1f, window = DpSize(844.dp, 390.dp)))
     }
 
     @Test

@@ -14,6 +14,7 @@
  * What to do when a page moves: change its line in startPages. The build stops with the file's
  * name when a listed file no longer exists, so the list can't quietly go stale.
  */
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -314,6 +315,23 @@ export function startFilesScript(list: StartFilesList): string {
 const scriptFileName = 'start-files.js';
 
 /**
+ * The script's address with a mark that changes whenever a built file's name does (S1-E1-15).
+ *
+ * Why: browsers keep /start-files.js for four hours (Cloudflare's setting for scripts). After a
+ * release, somebody who came back asked for the older release's files, which are gone, and lost the
+ * early start. A new mark makes the browser fetch the new list.
+ *
+ * @param fileNames - the names of the built files, in any order
+ * @returns the address, for example "/start-files.js?v=1f0c9a2b"
+ */
+export function startFilesAddress(fileNames: string[]): string {
+  const mark = createHash('sha256')
+    .update([...fileNames].sort().join('\n'))
+    .digest('hex');
+  return `/${scriptFileName}?v=${mark.slice(0, 8)}`;
+}
+
+/**
  * The Vite plugin (see the file header).
  *
  * @returns the plugin for Vite's plugin list; it does nothing on the dev server
@@ -329,13 +347,17 @@ export function startFilesPlugin(): Plugin {
       outputFolder = join(config.root, config.build.outDir);
     },
     // Step 2: index.html asks for the script first of all, without waiting for it.
-    transformIndexHtml: () => [
-      {
-        tag: 'script',
-        attrs: { async: true, src: `/${scriptFileName}` },
-        injectTo: 'head-prepend',
-      },
-    ],
+    // "post": by then every file has its name, which the address's mark is made from.
+    transformIndexHtml: {
+      order: 'post',
+      handler: (_html, { bundle }) => [
+        {
+          tag: 'script',
+          attrs: { async: true, src: startFilesAddress(Object.keys(bundle ?? {})) },
+          injectTo: 'head-prepend',
+        },
+      ],
+    },
     // Step 3: once every file has its final name, write the script with its list.
     writeBundle(_options, bundle) {
       const files = Object.values(bundle);

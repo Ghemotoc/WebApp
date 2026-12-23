@@ -29,6 +29,7 @@ import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.chapterNameInSentence
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.timeAgo
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The chart, while reading days are on, then the stories, the latest first. */
 internal fun LazyListScope.historyPart(member: LibraryContent.Member, open: (AppRoute) -> Unit) {
@@ -37,9 +38,9 @@ internal fun LazyListScope.historyPart(member: LibraryContent.Member, open: (App
         item(key = "days") { PageSection { ReadingDaysBox(days) } }
     }
     val stories = member.overview.readLately
-    item(key = "lately") { PageSection(top = 24) { ReadLatelyHeading(isEmpty = stories.isEmpty()) } }
+    item(key = "lately") { PageSection(top = GhemotocSpace.section) { ReadLatelyHeading(isEmpty = stories.isEmpty()) } }
     items(stories, key = { it.story.id }) { recent ->
-        PageSection(top = 0) {
+        PageSection(top = GhemotocSpace.none) {
             StoryRow(
                 recent.story,
                 meta = stoppedLine(recent),
