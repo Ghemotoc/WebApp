@@ -15959,6 +15959,10 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "shows_in_writing_now" boolean,
     "shows_stories_in_search" boolean,
     "mature_content_ok_at" timestamp with time zone,
+    "age_country_email_due_at" timestamp with time zone,
+    "age_warning_sent_for" timestamp with time zone,
+    "age_warning_sent_at" timestamp with time zone,
+    "age_email_claimed_at" timestamp with time zone,
     CONSTRAINT "profiles_avatar_recipe_shape" CHECK ("public"."avatar_recipe_valid"("avatar_recipe")),
     CONSTRAINT "profiles_bio_length" CHECK (("char_length"("bio") <= 300)),
     CONSTRAINT "profiles_birth_date_is_plausible" CHECK (("birth_date" >= '1900-01-01'::"date")),
@@ -16221,6 +16225,22 @@ COMMENT ON COLUMN "public"."profiles"."mature_content_ok_at" IS 'When this adult
 
 
 
+COMMENT ON COLUMN "public"."profiles"."age_country_email_due_at" IS 'When the country changed, while the email about the age check waits (S1-E2-31).';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."age_warning_sent_for" IS 'The age_check_deadline() that the "7 days left" email named (S1-E2-31).';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."age_warning_sent_at" IS 'When the "7 days left" email left; the account stays at least 7 whole days after it (S1-E2-31).';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."age_email_claimed_at" IS 'When the worker last took an age check email for this account (S1-E2-31).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."age_check_can_ask_manual"("person" "public"."profiles") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -16283,6 +16303,7 @@ CREATE OR REPLACE FUNCTION "public"."age_check_deadline"("target_user_id" "uuid"
   from public.profiles
   join auth.users on users.id = profiles.id
   where profiles.id = target_user_id
+    and public.country_asks_for_age_check(profiles)
     and not exists (
       select 1 from public.manual_age_checks as checks
       where checks.user_id = profiles.id and checks.proof_sent_at is not null);
@@ -16293,6 +16314,154 @@ ALTER FUNCTION "public"."age_check_deadline"("target_user_id" "uuid") OWNER TO "
 
 
 COMMENT ON FUNCTION "public"."age_check_deadline"("target_user_id" "uuid") IS 'Internal: when an account without a passed age check may be deleted; null once proof was sent (S1-E2-29).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."age_check_email_claim"("worker_key" "text", "batch_size" integer DEFAULT 50) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  claimed jsonb := '[]'::jsonb;
+  due record;
+begin
+  -- Step 1: only our worker may ask.
+  if not public.email_worker_key_matches(worker_key) then
+    raise exception 'Not allowed.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: the accounts with an email due that nobody else is sending.
+  for due in
+    select profiles.id, users.email, public.age_check_email_due(profiles.id) as kind,
+      public.written_language_for(profiles.locale) as language, profiles.country_code,
+      public.age_check_deadline(profiles.id) as deadline,
+      public.age_proof_can_send(profiles) as can_send_proof
+    from public.profiles
+    join auth.users on users.id = profiles.id
+    where public.age_check_email_due(profiles.id) is not null
+      and (profiles.age_email_claimed_at is null
+           or profiles.age_email_claimed_at < now() - interval '15 minutes')
+    order by public.age_check_deadline(profiles.id)
+    limit least(greatest(coalesce(batch_size, 50), 1), 50)
+    for update of profiles skip locked
+  loop
+    -- Step 3: a warning that leaves late moves the last day, so it always names one 7 days away.
+    if due.kind = 'seven_days_left' then
+      due.deadline := greatest(due.deadline, public.age_check_warning_end(now()));
+    end if;
+    -- Step 4: claim it, so a second run doesn't send it too.
+    update public.profiles set age_email_claimed_at = now() where profiles.id = due.id;
+    claimed := claimed || jsonb_build_array(jsonb_build_object('id', due.id, 'kind', due.kind,
+      'to', due.email, 'language', due.language, 'country_code', due.country_code,
+      'last_day', public.age_check_last_day(due.deadline), 'can_send_proof', due.can_send_proof));
+  end loop;
+  return claimed;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."age_check_email_claim"("worker_key" "text", "batch_size" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."age_check_email_claim"("worker_key" "text", "batch_size" integer) IS 'The worker claims the emails about a missing age check that are due now (S1-E2-31).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."age_check_email_due"("target_user_id" "uuid") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  person public.profiles;
+  state public.account_status;
+  deadline timestamptz;
+  is_country_new boolean;
+begin
+  -- Step 1: the quick reasons to stop: no live account, or neither email could apply.
+  select * into person from public.profiles
+  where profiles.id = target_user_id and profiles.deleted_at is null
+    and exists (select 1 from auth.users where users.id = profiles.id and users.email is not null
+      and coalesce(users.raw_app_meta_data ->> 'seed_persona', 'false') <> 'true');
+  -- An old change isn't news any more: after 2 days only the "7 days left" email is left to send.
+  is_country_new := coalesce(person.age_country_email_due_at > now() - interval '2 days', false);
+  if person.id is null or not (is_country_new or public.has_own_writing(person.id)) then
+    return null;
+  end if;
+  -- Step 2: only someone the clean-up would delete.
+  state := public.account_state(person.id);
+  deadline := public.age_check_deadline(person.id);
+  if state not in ('age_check_pending', 'age_check_failed') or deadline is null then
+    return null;
+  end if;
+  -- Step 3: the new country first, then the last 7 days, once for each deadline. The warning stays due
+  -- after the deadline: the account waits for it.
+  if is_country_new and state = 'age_check_pending' and deadline > now() then
+    return 'new_country';
+  end if;
+  if public.has_own_writing(person.id)
+     and person.age_warning_sent_for is distinct from deadline
+     and public.age_check_last_day(deadline) - (now() at time zone 'UTC')::date <= 7 then
+    return 'seven_days_left';
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."age_check_email_due"("target_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."age_check_email_due"("target_user_id" "uuid") IS 'Internal: which email about a missing age check an account should get now (S1-E2-31).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."age_check_email_mark_sent"("worker_key" "text", "target_user_id" "uuid", "kind" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if not public.email_worker_key_matches(worker_key) then
+    raise exception 'Not allowed.' using errcode = 'insufficient_privilege';
+  end if;
+  update public.profiles set
+    age_email_claimed_at = null,
+    age_country_email_due_at = case when kind = 'new_country' then null
+      else profiles.age_country_email_due_at end,
+    age_warning_sent_for = case when kind = 'seven_days_left' then public.age_check_deadline(profiles.id)
+      else profiles.age_warning_sent_for end,
+    age_warning_sent_at = case when kind = 'seven_days_left' then now()
+      else profiles.age_warning_sent_at end
+  where profiles.id = target_user_id and profiles.deleted_at is null;
+  return found;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."age_check_email_mark_sent"("worker_key" "text", "target_user_id" "uuid", "kind" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."age_check_email_mark_sent"("worker_key" "text", "target_user_id" "uuid", "kind" "text") IS 'The worker marks an email about a missing age check that left (S1-E2-31).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."age_check_erasure_due_at"("target_user_id" "uuid") RETURNS timestamp with time zone
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when not public.has_own_writing(profiles.id) then due.deadline
+    when profiles.age_warning_sent_for = due.deadline
+      then greatest(due.deadline, public.age_check_warning_end(profiles.age_warning_sent_at))
+    end
+  from public.profiles
+  cross join lateral (select public.age_check_deadline(profiles.id) as deadline) as due
+  where profiles.id = target_user_id;
+$$;
+
+
+ALTER FUNCTION "public"."age_check_erasure_due_at"("target_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."age_check_erasure_due_at"("target_user_id" "uuid") IS 'Internal: when an account without a passed age check may be deleted; never without a warning when it holds writing (S1-E2-31).';
 
 
 
@@ -16316,6 +16485,21 @@ ALTER FUNCTION "public"."age_check_is_signed"("payload" "text", "signature" "tex
 
 
 COMMENT ON FUNCTION "public"."age_check_is_signed"("payload" "text", "signature" "text") IS 'Internal: checks an age check payload''s signature against the Vault secret age_check_secret (S1-E2-08).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."age_check_last_day"("deadline" timestamp with time zone) RETURNS "date"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select ((deadline at time zone 'UTC') - interval '29 hours')::date;
+$$;
+
+
+ALTER FUNCTION "public"."age_check_last_day"("deadline" timestamp with time zone) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."age_check_last_day"("deadline" timestamp with time zone) IS 'Internal: the last whole day before an age check deadline, in every time zone (S1-E2-31).';
 
 
 
@@ -16379,6 +16563,21 @@ ALTER FUNCTION "public"."age_check_threshold_for"("person" "public"."profiles") 
 
 
 COMMENT ON FUNCTION "public"."age_check_threshold_for"("person" "public"."profiles") IS 'Internal: the age line a new Yoti check tests for a profile, 13 or 18 (S1-E2-08).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."age_check_warning_end"("sent_at" timestamp with time zone) RETURNS timestamp with time zone
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select sent_at + interval '8 days 5 hours';
+$$;
+
+
+ALTER FUNCTION "public"."age_check_warning_end"("sent_at" timestamp with time zone) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."age_check_warning_end"("sent_at" timestamp with time zone) IS 'Internal: 7 whole days after a warning email, in every time zone (S1-E2-31).';
 
 
 
@@ -28005,6 +28204,22 @@ COMMENT ON FUNCTION "public"."counted_members"() IS 'Internal: the members who c
 
 
 
+CREATE OR REPLACE FUNCTION "public"."country_asks_for_age_check"("person" "public"."profiles") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select not public.is_feature_enabled('date_of_birth_rules')
+    or coalesce(public.setting_value('age_check_countries'), '[]'::jsonb) ? upper(coalesce(person.country_code, ''));
+$$;
+
+
+ALTER FUNCTION "public"."country_asks_for_age_check"("person" "public"."profiles") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."country_asks_for_age_check"("person" "public"."profiles") IS 'Internal: whether the law of the member''s country asks for the age check (S1-E2-31).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."country_has_ranking"("country" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -31259,8 +31474,8 @@ begin
     where profiles.deleted_at is null
       and coalesce(users.raw_app_meta_data ->> 'seed_persona', 'false') <> 'true'
       and (
-        -- No passed age check, and the time to pass one or send proof is over.
-        (public.age_check_deadline(profiles.id) <= now()
+        -- No passed age check, the time to pass one or send proof is over, and writers were warned.
+        (public.age_check_erasure_due_at(profiles.id) <= now()
           and public.account_state(profiles.id) in ('age_check_pending', 'age_check_failed'))
         -- No answer from a parent or guardian; a withdrawn yes only makes the account read-only.
         or (public.parental_consent_deadline(profiles.id) <= now()
@@ -35249,6 +35464,26 @@ COMMENT ON FUNCTION "public"."has_other_outside_login"("account_id" "uuid", "dom
 
 
 
+CREATE OR REPLACE FUNCTION "public"."has_own_writing"("target_user_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (select 1 from public.stories
+                 where stories.user_id = target_user_id and stories.deleted_at is null)
+    or exists (select 1 from public.comments
+               where comments.user_id = target_user_id and comments.deleted_at is null)
+    or exists (select 1 from public.forum_posts
+               where forum_posts.user_id = target_user_id and forum_posts.deleted_at is null);
+$$;
+
+
+ALTER FUNCTION "public"."has_own_writing"("target_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."has_own_writing"("target_user_id" "uuid") IS 'Internal: whether a member has a story, comment or forum post (S1-E2-31).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."has_parental_consent"("target_user_id" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -38943,6 +39178,7 @@ CREATE OR REPLACE FUNCTION "public"."latest_age_proof"("person" "public"."profil
     AS $$
   select jsonb_build_object(
     'can_send', public.age_proof_can_send(person),
+    'is_deleted_without', public.country_asks_for_age_check(person),
     'route', latest.proof_route,
     'sent_at', latest.proof_sent_at,
     'delete_by', case when latest.proof_sent_at is not null and latest.proof_deleted_at is null
@@ -46432,6 +46668,26 @@ ALTER FUNCTION "public"."note_active_minute"("is_reading" boolean) OWNER TO "pos
 
 
 COMMENT ON FUNCTION "public"."note_active_minute"("is_reading" boolean) IS 'The app''s once-a-minute "here": notes the day of use (INACTIVE-1), counts the member active today and adds a minute in the app and reading (S1-E15-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."note_age_country_email"() RETURNS "trigger"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+begin
+  if old.country_code is not null and new.country_code is distinct from old.country_code then
+    new.age_country_email_due_at := now();
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."note_age_country_email"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."note_age_country_email"() IS 'Trigger: notes a changed country, for the email about the age check (S1-E2-31).';
 
 
 
@@ -57502,6 +57758,37 @@ ALTER FUNCTION "public"."romania_today"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."romania_today"() IS 'Today''s date in Romanian time (S1-E11-06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."run_age_check_email_worker"() RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  worker_url text;
+  worker_key text;
+begin
+  select decrypted_secret into worker_url from vault.decrypted_secrets where name = 'email_worker_url';
+  select decrypted_secret into worker_key from vault.decrypted_secrets where name = 'email_worker_key';
+  if coalesce(worker_url, '') = '' or coalesce(worker_key, '') = ''
+     or not exists (select 1 from public.profiles
+                    where public.age_check_email_due(profiles.id) is not null) then
+    return false;
+  end if;
+  perform net.http_post(
+    url := regexp_replace(worker_url, '/api/[^/?]*$', '/api/age-check-emails'),
+    headers := jsonb_build_object('Authorization', 'Bearer ' || worker_key, 'Content-Type', 'application/json'),
+    body := '{}'::jsonb);
+  return true;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."run_age_check_email_worker"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."run_age_check_email_worker"() IS 'Internal: calls the age check email worker through pg_net when an email is due (S1-E2-31); pg_cron every hour.';
 
 
 
@@ -85512,6 +85799,10 @@ CREATE OR REPLACE TRIGGER "profiles_keep_sign_up_sketch" AFTER INSERT ON "public
 
 
 
+CREATE OR REPLACE TRIGGER "profiles_note_age_country_email" BEFORE UPDATE OF "country_code" ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "public"."note_age_country_email"();
+
+
+
 CREATE OR REPLACE TRIGGER "profiles_refuse_id_change" BEFORE UPDATE ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('id');
 
 
@@ -92942,7 +93233,31 @@ REVOKE ALL ON FUNCTION "public"."age_check_deadline"("target_user_id" "uuid") FR
 
 
 
+REVOKE ALL ON FUNCTION "public"."age_check_email_claim"("worker_key" "text", "batch_size" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."age_check_email_claim"("worker_key" "text", "batch_size" integer) TO "anon";
+GRANT ALL ON FUNCTION "public"."age_check_email_claim"("worker_key" "text", "batch_size" integer) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."age_check_email_due"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."age_check_email_mark_sent"("worker_key" "text", "target_user_id" "uuid", "kind" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."age_check_email_mark_sent"("worker_key" "text", "target_user_id" "uuid", "kind" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."age_check_email_mark_sent"("worker_key" "text", "target_user_id" "uuid", "kind" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."age_check_erasure_due_at"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."age_check_is_signed"("payload" "text", "signature" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."age_check_last_day"("deadline" timestamp with time zone) FROM PUBLIC;
 
 
 
@@ -92955,6 +93270,10 @@ REVOKE ALL ON FUNCTION "public"."age_check_result_value"("threshold" smallint, "
 
 
 REVOKE ALL ON FUNCTION "public"."age_check_threshold_for"("person" "public"."profiles") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."age_check_warning_end"("sent_at" timestamp with time zone) FROM PUBLIC;
 
 
 
@@ -94497,6 +94816,10 @@ REVOKE ALL ON FUNCTION "public"."counted_members"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."country_asks_for_age_check"("person" "public"."profiles") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."country_has_ranking"("country" "text") FROM PUBLIC;
 
 
@@ -95421,6 +95744,10 @@ REVOKE ALL ON FUNCTION "public"."has_html_tag"("body" "text") FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."has_other_outside_login"("account_id" "uuid", "domain" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."has_own_writing"("target_user_id" "uuid") FROM PUBLIC;
 
 
 
@@ -97063,6 +97390,10 @@ GRANT ALL ON FUNCTION "public"."note_active_minute"("is_reading" boolean) TO "au
 
 
 
+REVOKE ALL ON FUNCTION "public"."note_age_country_email"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."note_i_am_online"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."note_i_am_online"() TO "authenticated";
 
@@ -98511,6 +98842,10 @@ GRANT ALL ON FUNCTION "public"."rising_writers"("page_size" integer) TO "authent
 
 
 REVOKE ALL ON FUNCTION "public"."rolling_retention"("joined_on" "date", "after_days" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."run_age_check_email_worker"() FROM PUBLIC;
 
 
 

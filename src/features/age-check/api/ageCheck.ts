@@ -62,6 +62,8 @@ export interface MyAgeCheck {
 export interface AgeProofState {
   /** A manual check is open, or the last one was refused after a failed check. */
   canSend: boolean;
+  /** The account is deleted when no proof comes in 14 days: only where the law asks for the check. */
+  isDeletedWithout: boolean;
   /** Who sent the last proof: the member ('own') or a parent or guardian ('guardian'). */
   route: 'own' | 'guardian' | null;
   sentAt: string | null;
@@ -80,6 +82,7 @@ export interface AgeProofState {
 /** What latest_age_proof() answers inside my_age_check(). */
 interface AgeProofRow {
   can_send: boolean;
+  is_deleted_without?: boolean;
   route: 'own' | 'guardian' | null;
   sent_at: string | null;
   delete_by: string | null;
@@ -105,6 +108,8 @@ function proofFrom(row: AgeProofRow | null | undefined): AgeProofState | null {
         };
   return {
     canSend: row.can_send,
+    // Older answers (before S1-E2-31) don't say: name the 14 days, as the page did then.
+    isDeletedWithout: row.is_deleted_without ?? true,
     route: row.route,
     sentAt: row.sent_at,
     deleteBy: row.delete_by,

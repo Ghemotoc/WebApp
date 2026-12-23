@@ -12,6 +12,7 @@
     <string name="ageProof__needed__send">Send proof</string>
     <string name="ageProof__needed__readOnly">Read-only until then. The account never closes for this.</string>
     <string name="ageProof__needed__readOnlySend">Read-only until then. Send it within 14 days, or we delete the account.</string>
+    <string name="ageProof__needed__readOnlyUntil">Read-only until then.</string>
     <string name="ageProof__needed__refusedTitle">Not confirmed</string>
     <string name="ageProof__needed__sendAnother">Send another document</string>
     <string name="ageProof__page__documentTitle">Send proof of age</string>

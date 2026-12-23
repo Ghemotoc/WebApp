@@ -552,7 +552,7 @@ Staff › Users › Manual age checks (src/features/staff/components/age-checks/
   → "Decide" (ManualDecisionForm) → admin_decide_manual_age_check() → profiles + audit_log + notify()
 ```
 
-Three nightly jobs belong here too: `invite_new_adults_to_age_check()` (someone now 18 who holds only "13 or over"), `erase_unchecked_accounts()` (the 14-day clean-up, counted by `age_check_deadline()` from sign-up, a new country or the day we asked for proof; never once proof was sent, S1-E2-29, test `610`) and `purge_old_age_check_attempts()`. Tests: `200` in `supabase/tests/database/`, `e2e/manual-age-check.spec.ts`.
+Three nightly jobs belong here too: `invite_new_adults_to_age_check()` (someone now 18 who holds only "13 or over"), `erase_unchecked_accounts()` (the 14-day clean-up, counted by `age_check_deadline()` from sign-up, a new country or the day we asked for proof; never once proof was sent, S1-E2-29, test `610`) and `purge_old_age_check_attempts()`. Two emails come before that deletion (S1-E2-31): `age_check_email_due()` says who gets one (`new_country` when a country change brings the check, `seven_days_left` for someone with a story, a comment or a forum post), `run_age_check_email_worker()` wakes `/api/age-check-emails` every hour (`server/age-check-emails.ts`, texts in `email.json` "ageCheckEmail"), and `age_check_last_day()` is the date they name; `age_check_erasure_due_at()` keeps an account with writing until 7 whole days after its warning left, and outside the `age_check_countries` nothing is deleted; test `629`. Tests: `200` in `supabase/tests/database/`, `e2e/manual-age-check.spec.ts`.
 
 Proof of age (DIDIT-1b, ADR 0010) follows a Didit mismatch:
 
