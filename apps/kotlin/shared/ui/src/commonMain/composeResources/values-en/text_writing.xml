@@ -406,6 +406,7 @@
     <string name="writing__deleteStory__failed">The story wasn’t deleted. Try again.</string>
     <string name="writing__deleteStory__undoFailed">Couldn’t bring the story back. Try again.</string>
     <string name="writing__deleteStory__dialogBody">Hidden at once, kept 30 days in Recently deleted with Undo, then deleted for good.</string>
+    <string name="writing__deleteStory__dialogAlso">If a class has the story, the class loses it too, with its points. Any contest entry goes too.</string>
     <string name="writing__deleteStory__goesComments">their comments and notes</string>
     <!-- %1 = list -->
     <string name="writing__deleteStory__goesWith">%1$s go with it.</string>

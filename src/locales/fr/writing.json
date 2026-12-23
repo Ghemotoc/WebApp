@@ -435,6 +435,7 @@
     "failed": "Impossible de supprimer l’histoire. Réessaie.",
     "undoFailed": "Impossible de récupérer l’histoire. Réessaie.",
     "dialogBody": "Masquée aussitôt, gardée 30 jours dans Supprimés récemment, où tu peux la récupérer, puis supprimée définitivement.",
+    "dialogAlso": "Si l’histoire est dans une classe, elle disparaît de la classe aussi, avec ses points. Sa participation à un concours est supprimée également.",
     "goesPublished_one": "{{count}} chapitre publié",
     "goesPublished_few": "{{count}} chapitres publiés",
     "goesPublished_many": "{{count}} de chapitres publiés",

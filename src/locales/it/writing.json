@@ -435,6 +435,7 @@
     "failed": "La storia non è stata eliminata. Riprova.",
     "undoFailed": "Impossibile ripristinare la storia. Riprova.",
     "dialogBody": "Sparisce subito, resta 30 giorni in Eliminati di recente, dove puoi annullare, poi viene eliminata definitivamente.",
+    "dialogAlso": "Se la storia è in una classe, sparisce anche da lì, con i suoi punti. Viene eliminata anche la partecipazione a un concorso.",
     "goesPublished_one": "{{count}} capitolo pubblicato",
     "goesPublished_few": "{{count}} capitoli pubblicati",
     "goesPublished_many": "{{count}} di capitoli pubblicati",

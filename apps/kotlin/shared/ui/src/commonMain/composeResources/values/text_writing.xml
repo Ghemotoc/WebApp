@@ -406,6 +406,7 @@
     <string name="writing__deleteStory__failed">Povestea nu a fost ștearsă. Încearcă din nou.</string>
     <string name="writing__deleteStory__undoFailed">Nu am putut aduce povestea înapoi. Încearcă din nou.</string>
     <string name="writing__deleteStory__dialogBody">Ascunsă imediat, păstrată 30 de zile la Șterse recent, cu Anulează, apoi ștearsă definitiv.</string>
+    <string name="writing__deleteStory__dialogAlso">Dacă povestea e la o clasă, dispare și din clasă, cu punctele ei. Dispare și orice înscriere la concurs.</string>
     <string name="writing__deleteStory__goesComments">comentariile și notele lor</string>
     <!-- %1 = list -->
     <string name="writing__deleteStory__goesWith">Pleacă odată cu ea %1$s.</string>
