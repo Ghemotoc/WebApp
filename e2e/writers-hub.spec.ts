@@ -9,7 +9,7 @@
  *   guides picked for it, with "Guides" opening the Guides home (HUBMATCH-4);
  * - an open contest's card shows the landing page's picture with its alt text and how many
  *   entries count, without a sideways scroll at phone width (GAPS-12a);
- * - the avatar menu has Resources, which lists the fifteen how-to guides from the CMS and the
+ * - the avatar menu has Resources, which lists the twenty-one how-to guides from the CMS and the
  *   writers' rights page, and a guide opens as its help page;
  * - signed out, /hub asks the visitor to log in;
  * - the Contests heading's "Contests and results" link opens /hub/contests, with the open contests
@@ -243,13 +243,14 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
     await page.locator('#account-menu-panel').getByRole('link', { name: 'Resources' }).click();
     await expect(page).toHaveURL(/\/resources$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Resources' })).toBeVisible();
-    // Step 2: writers' rights links to its own page; the guides list holds all fifteen.
+    // Step 2: writers' rights links to its own page; the guides list holds all
+    // twenty-one: the first fifteen and the six of 23 Dec 2026 (S1-E11-12, HELP-NEW-1).
     await expect(page.getByRole('link', { name: 'Read writers’ rights in full' })).toHaveAttribute(
       'href',
       '/help/writers-rights',
     );
     const guideLinks = page.locator('a[href^="/help/how-to-"]');
-    await expect(guideLinks).toHaveCount(15);
+    await expect(guideLinks).toHaveCount(21);
     // Step 3: a guide opens as its help page, with numbered steps.
     await page.getByRole('link', { name: /Block someone/ }).click();
     await expect(page).toHaveURL(/\/help\/how-to-block-someone$/);
