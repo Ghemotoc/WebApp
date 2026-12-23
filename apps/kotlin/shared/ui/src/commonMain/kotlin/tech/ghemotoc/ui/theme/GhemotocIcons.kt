@@ -154,6 +154,13 @@ object GhemotocIcons {
         ))
     }
 
+    val Close: ImageVector by lazy {
+        lineIcon("close", listOf(
+            Line("M18 6 6 18"),
+            Line("m6 6 12 12"),
+        ))
+    }
+
     val Comment: ImageVector by lazy {
         lineIcon("comment", listOf(
             Line("M4 5h16v11H9l-5 4z"),

@@ -8,7 +8,6 @@
  */
 package tech.ghemotoc.ui.library
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -23,6 +22,7 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.ListRow
 import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.covers.coverWriterName
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
@@ -41,7 +41,6 @@ import tech.ghemotoc.ui.resources.writing__categories__fiction
 import tech.ghemotoc.ui.resources.writing__categories__nonfiction_essays
 import tech.ghemotoc.ui.resources.writing__categories__plays
 import tech.ghemotoc.ui.resources.writing__categories__poetry
-import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.stories.StoryRow
 import tech.ghemotoc.ui.stories.timeAtEnd
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -69,7 +68,7 @@ fun FollowingScreen(modifier: Modifier = Modifier) {
 private fun LazyListScope.followedGroups(follows: FollowsAnswer, open: (AppRoute) -> Unit) {
     if (follows.total == 0) {
         item(key = "empty") {
-            Box(Modifier.padding(top = GhemotocSpace.large)) { PageText(stringResource(Res.string.library__following__empty)) }
+            StartMessage(stringResource(Res.string.library__following__empty), modifier = Modifier.padding(top = GhemotocSpace.section))
         }
     }
     group(Res.string.library__following__writers, follows.writers.size)

@@ -4,7 +4,7 @@
  *
  * Who runs it: scripts/contracts/app-theme.ts, which `npm run apps:theme` and
  * `npm run apps:theme:check` (CI, job "checks") call, so the apps never drift from the website.
- * What it reads: the `drawings` of src/components/icons/NavIcon.tsx, ActionIcon.tsx and MoodIcon.tsx (24 px
+ * What it reads: CrossIcon.tsx and the `drawings` of NavIcon.tsx, ActionIcon.tsx and MoodIcon.tsx (24 px
  * grid, 1.8 px round strokes; a `<g fill="currentColor" stroke="none">` group is filled dots).
  * What it gives back: the Kotlin file `GhemotocIcons.kt` (one ImageVector per icon, drawn in the
  * colour Compose's Icon tints it with) and the iPhone tab bar's vector image sets
@@ -21,6 +21,14 @@ export const iconSources: readonly string[] = [
   // MOODS-1: the twelve moods' line icons (moodSad, moodCosy…), for the apps' mood chips.
   'src/components/icons/MoodIcon.tsx',
 ];
+
+/**
+ * Icons that have a file of their own on the website, by the name the apps give them: the cross that
+ * closes a window (S1-E16-17c).
+ */
+export const singleIconFiles: Readonly<Record<string, string>> = {
+  close: 'src/components/icons/CrossIcon.tsx',
+};
 
 /** App names for website icons, where the apps use another word (the Profile tab is a person). */
 export const iconAliases: Readonly<Record<string, string>> = { profile: 'person' };
@@ -176,6 +184,12 @@ export function readAppIcons(root: string): Map<string, IconShape[]> {
     for (const [name, shapes] of iconsOfFile(readFileSync(join(root, file), 'utf8'))) {
       if (!icons.has(name)) icons.set(name, shapes);
     }
+  }
+  for (const [name, file] of Object.entries(singleIconFiles)) {
+    // The drawing is all there is inside the file's one <svg>.
+    const source = readFileSync(join(root, file), 'utf8');
+    const drawing = source.slice(source.indexOf('{...svgProps}'), source.indexOf('</svg>'));
+    icons.set(name, drawingShapes(drawing));
   }
   for (const [alias, original] of Object.entries(iconAliases)) {
     const shapes = icons.get(original);

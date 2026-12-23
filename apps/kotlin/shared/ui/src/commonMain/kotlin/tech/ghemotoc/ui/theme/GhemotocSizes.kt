@@ -180,10 +180,6 @@ object GhemotocSpace {
     val sheetEdge: Dp
         @Composable get() = 16.dp
 
-    /** The margin of the report and text sheets. */
-    val sheetEdgeWide: Dp
-        @Composable get() = 20.dp
-
     /** Under the last thing in a sheet. */
     val sheetFoot: Dp
         @Composable get() = 24.dp
@@ -363,14 +359,6 @@ object GhemotocSize {
     val iconHero: Dp
         @Composable get() = 32.dp
 
-    /** The icon of a page that is empty or did not load. */
-    val iconProblem: Dp
-        @Composable get() = 36.dp
-
-    /** The box behind that icon. */
-    val problemBadge: Dp
-        @Composable get() = 72.dp
-
     /** The least size of the badge on the Inbox button. */
     val badge: Dp
         @Composable get() = 20.dp
@@ -410,6 +398,14 @@ object GhemotocSize {
     /** The widest a gate's or a bio's text grows. */
     val widestText: Dp
         @Composable get() = 560.dp
+
+    /** How wide the handle at the top of a window from the bottom is, on Android. */
+    val windowHandle: Dp
+        @Composable get() = 32.dp
+
+    /** The widest the words of an empty list or a page that did not load grow. */
+    val widestMessage: Dp
+        @Composable get() = 300.dp
 
     /** The widest a form grows. */
     val widestForm: Dp

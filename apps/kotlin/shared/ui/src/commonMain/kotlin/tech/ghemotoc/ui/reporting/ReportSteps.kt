@@ -1,6 +1,6 @@
 /*
  * The three steps of the Report sheet: why, details, sent (APPS-HUB-2; boards J12, J12b, J12c).
- * Who calls it: ReportStepContent.
+ * Who calls it: ReportSheet, inside its window.
  * What it calls next: ReportWords.kt for the texts.
  */
 package tech.ghemotoc.ui.reporting
@@ -8,7 +8,6 @@ package tech.ghemotoc.ui.reporting
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -16,26 +15,22 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportReason
 import tech.ghemotoc.data.CopiedWork
 import tech.ghemotoc.data.ReportReceipt
 import tech.ghemotoc.data.SafetyContacts
-import tech.ghemotoc.ui.components.ButtonGroup
-import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.MainButton
-import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.TextField
+import tech.ghemotoc.ui.components.WindowText
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appReporting__backToReasons
-import tech.ghemotoc.ui.resources.appReporting__reasonLine
 import tech.ghemotoc.ui.resources.appReporting__receivedNow
 import tech.ghemotoc.ui.resources.reporting__copied__author
 import tech.ghemotoc.ui.resources.reporting__copied__passage
@@ -49,10 +44,7 @@ import tech.ghemotoc.ui.resources.reporting__dialog__detailsHint
 import tech.ghemotoc.ui.resources.reporting__dialog__pickOne
 import tech.ghemotoc.ui.resources.reporting__dialog__send
 import tech.ghemotoc.ui.resources.reporting__dialog__sending
-import tech.ghemotoc.ui.resources.reporting__sent__back
 import tech.ghemotoc.ui.resources.reporting__sent__body
-import tech.ghemotoc.ui.resources.reporting__sent__heading
-import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -61,14 +53,16 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 /** Step 1: what is reported, who to call in danger, then one row per reason. */
 @Composable
 internal fun ReasonsStep(item: ReportedItem, contacts: SafetyContacts?, onPick: (ReportReason) -> Unit) {
-    SectionTitle(stringResource(titleFor(item.type)))
     SafetyContactsBlock(contacts)
-    MetaText(stringResource(Res.string.reporting__dialog__anonymous, item.label))
-    MetaText(stringResource(Res.string.reporting__dialog__pickOne))
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
+        MetaText(stringResource(Res.string.reporting__dialog__anonymous, item.label))
+        MetaText(stringResource(Res.string.reporting__dialog__pickOne))
+    }
     Column {
         ReportReason.entries.forEach { reason ->
+            // A line between two reasons, none under the last.
+            if (reason != ReportReason.entries.first()) HorizontalDivider(color = GhemotocTokens.colors.border)
             ReasonRow(reason, onClick = { onPick(reason) })
-            HorizontalDivider(color = GhemotocTokens.colors.border)
         }
     }
 }
@@ -88,21 +82,22 @@ private fun ReasonRow(reason: ReportReason, onClick: () -> Unit) {
     }
 }
 
-/** Step 2: the chosen reason, room for details, and Send report. */
+/** Step 2: room for details; Send report stands under it. */
 @Composable
 internal fun DetailsStep(reason: ReportReason, state: ReportState, actions: ReportActions) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny)) {
-        IconButton(GhemotocIcons.Back, stringResource(Res.string.appReporting__backToReasons), actions.backToReasons, isResting = state.isSending)
-        SectionTitle(stringResource(Res.string.appReporting__reasonLine, stringResource(labelFor(reason))))
-    }
     if (reason == ReportReason.COPIED_PUBLISHED_WORK) {
         CopiedWorkFields(state.copiedWork, isLocked = state.isSending, actions.writeCopiedWork)
     }
     DetailsField(state, actions.writeDetails)
     state.failure?.let { FailureText(it) }
-    val sendText = if (state.isSending) Res.string.reporting__dialog__sending else Res.string.reporting__dialog__send
-    ButtonGroup { MainButton(stringResource(sendText), onClick = actions.send) }
     MetaText(stringResource(Res.string.reporting__dialog__aPersonReads))
+}
+
+/** Send report; it rests while the report is on its way. */
+@Composable
+internal fun SendButton(state: ReportState, onSend: () -> Unit) {
+    val words = if (state.isSending) Res.string.reporting__dialog__sending else Res.string.reporting__dialog__send
+    MainButton(stringResource(words), onSend)
 }
 
 /** "Anything else? (optional)", locked while the report is on its way. */
@@ -158,21 +153,21 @@ private fun FailureText(failure: ReportFailure) {
 
 /** Step 3: thanks, who reads it, and the reference to keep. */
 @Composable
-internal fun SentStep(receipt: ReportReceipt, onClose: () -> Unit) {
+internal fun SentStep(receipt: ReportReceipt) {
     // Announced as one: the step replaces the form under the reader's finger.
     Column(
         Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
         verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small),
     ) {
-        SectionTitle(stringResource(Res.string.reporting__sent__heading))
+        WindowText(stringResource(Res.string.reporting__sent__body))
         Text(
-            stringResource(Res.string.reporting__sent__body),
-            style = GhemotocText.body,
-            color = GhemotocTokens.colors.body,
+            stringResource(Res.string.appReporting__receivedNow, receipt.reportReference),
+            Modifier.fillMaxWidth(),
+            style = GhemotocText.meta,
+            color = GhemotocTokens.colors.meta,
+            textAlign = TextAlign.Center,
         )
-        MetaText(stringResource(Res.string.appReporting__receivedNow, receipt.reportReference))
     }
-    ButtonGroup { MainButton(stringResource(Res.string.reporting__sent__back), onClick = onClose) }
 }
 
 /** A small supporting line. */

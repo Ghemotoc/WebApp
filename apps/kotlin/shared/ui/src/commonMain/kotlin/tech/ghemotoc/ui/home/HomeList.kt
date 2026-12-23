@@ -29,6 +29,7 @@ import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.TwoColumnPage
 import tech.ghemotoc.ui.inbox.InboxButton
 import tech.ghemotoc.ui.resources.Res
@@ -201,11 +202,7 @@ private fun NewChaptersHeading() {
 @Composable
 private fun NothingTrending() {
     PageSection(top = GhemotocSpace.section) {
-        Text(
-            stringResource(Res.string.common__website__noTrendingYet),
-            style = GhemotocText.body,
-            color = GhemotocTokens.colors.body,
-        )
+        StartMessage(stringResource(Res.string.common__website__noTrendingYet))
     }
 }
 

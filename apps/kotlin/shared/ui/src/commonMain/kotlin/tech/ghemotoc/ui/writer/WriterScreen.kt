@@ -26,7 +26,7 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.database.ReportableType
 import tech.ghemotoc.data.ScreenState
-import tech.ghemotoc.ui.components.NoticeLine
+import tech.ghemotoc.ui.components.Notice
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.components.headBarColour
@@ -96,7 +96,7 @@ fun WriterScreen(handle: String, modifier: Modifier = Modifier) {
             }
             WriterBody(state, actions)
         }
-        NoticeLine(notice?.let { stringResource(wordsFor(it)) }, writer::noticeShown, Modifier.align(Alignment.BottomCenter))
+        Notice(notice?.let { stringResource(wordsFor(it)) }, writer::noticeShown, Modifier.align(Alignment.BottomCenter))
     }
     if (content != null) {
         val overlay = WriterOverlay.entries.firstOrNull { it.name == overlayName }

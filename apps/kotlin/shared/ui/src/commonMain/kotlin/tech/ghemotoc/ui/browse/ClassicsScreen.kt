@@ -6,18 +6,11 @@
 package tech.ghemotoc.ui.browse
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -29,6 +22,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ScreenTopBar
@@ -51,9 +45,6 @@ import tech.ghemotoc.ui.stories.StoryListRequest
 import tech.ghemotoc.ui.stories.listTitle
 import tech.ghemotoc.ui.stories.storyCount
 import tech.ghemotoc.ui.story.interfaceLanguage
-import tech.ghemotoc.ui.theme.GhemotocIcons
-import tech.ghemotoc.ui.theme.GhemotocRadii
-import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -122,16 +113,7 @@ private fun LazyListScope.classicsSections(content: ClassicsContent, navigator: 
 /** What a classic is, in a flat box. */
 @Composable
 private fun ClassicsNote() {
-    val colors = GhemotocTokens.colors
-    Row(
-        Modifier.fillMaxWidth().background(colors.surfaceBox, RoundedCornerShape(GhemotocRadii.card)).padding(GhemotocSpace.cardInside),
-        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
-    ) {
-        Icon(GhemotocIcons.Info, contentDescription = null, Modifier.size(GhemotocSize.iconLarge), tint = colors.heading)
-        Text(
-            stringResource(Res.string.appSearch__classicsNote),
-            style = GhemotocText.body,
-            color = colors.body,
-        )
+    ContentCard {
+        Text(stringResource(Res.string.appSearch__classicsNote), style = GhemotocText.body, color = GhemotocTokens.colors.body)
     }
 }

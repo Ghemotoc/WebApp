@@ -6,7 +6,6 @@
 package tech.ghemotoc.ui.library
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -30,14 +29,13 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.ui.components.ScreenTopBar
+import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.library__signedOut__body
 import tech.ghemotoc.ui.resources.library__signedOut__title
 import tech.ghemotoc.ui.signin.JoinOrLogIn
-import tech.ghemotoc.ui.signin.PageHeading
-import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.rememberFailedTries
@@ -120,11 +118,11 @@ internal fun <T> LibraryPage(
 /** What a library is for, and the ways in. */
 @Composable
 internal fun LibrarySignedOut() {
-    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
-        PageHeading(stringResource(Res.string.library__signedOut__title))
-        PageText(stringResource(Res.string.library__signedOut__body))
-        JoinOrLogIn()
-    }
+    StartMessage(
+        stringResource(Res.string.library__signedOut__title),
+        stringResource(Res.string.library__signedOut__body),
+        isWholePage = true,
+    ) { JoinOrLogIn() }
 }
 
 /** A quiet line of facts. */

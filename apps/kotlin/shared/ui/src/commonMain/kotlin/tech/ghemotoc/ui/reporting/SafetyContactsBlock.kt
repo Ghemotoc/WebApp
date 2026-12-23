@@ -8,14 +8,12 @@
  */
 package tech.ghemotoc.ui.reporting
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -28,6 +26,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SafetyContact
 import tech.ghemotoc.data.SafetyContacts
+import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.home.interfaceLanguageFor
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.safety__block__call
@@ -35,7 +34,6 @@ import tech.ghemotoc.ui.resources.safety__block__fallbackCall
 import tech.ghemotoc.ui.resources.safety__block__heading
 import tech.ghemotoc.ui.resources.safety__block__intro
 import tech.ghemotoc.ui.stories.metaLine
-import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -60,13 +58,7 @@ fun openingHoursFor(contact: SafetyContact, language: String): String? =
  */
 @Composable
 internal fun SafetyContactsBlock(contacts: SafetyContacts?) {
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .background(GhemotocTokens.colors.warningBg, RoundedCornerShape(GhemotocRadii.card))
-            .padding(GhemotocSpace.cardInside),
-        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
-    ) {
+    ContentCard(color = GhemotocTokens.colors.warningBg, gap = GhemotocSpace.tiny) {
         Text(
             stringResource(Res.string.safety__block__heading),
             modifier = Modifier.semantics { heading() },

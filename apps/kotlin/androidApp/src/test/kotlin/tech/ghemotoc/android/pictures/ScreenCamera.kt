@@ -10,12 +10,15 @@ import android.graphics.Canvas
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
+import android.view.inspector.WindowInspector
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.node.RootForTest
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.text.AnnotatedString
 import androidx.core.view.children
 import androidx.navigation.NavHostController
@@ -27,6 +30,7 @@ import kotlinx.coroutines.flow.flowOf
 import org.robolectric.Robolectric
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.shadows.ShadowChoreographer
 import tech.ghemotoc.android.frame.PhoneFrame
 import tech.ghemotoc.android.frame.pushedScreenRoute
 import tech.ghemotoc.data.DataResult
@@ -44,6 +48,9 @@ private const val PICTURES_FOLDER = "build/screen-pictures"
 /** How often and how long the screen gets to load, move and settle. */
 private const val STEPS = 25
 private val STEP: Duration = Duration.ofMillis(100)
+
+/** How long one picture of a moving screen lasts, as on a phone. */
+private val FRAME: Duration = Duration.ofMillis(16)
 
 /** A phone or tablet. @property qualifiers its size and look, in Android's resource words. */
 enum class Device(val qualifiers: String) {
@@ -67,6 +74,7 @@ data class Shot(
     val language: String = "en",
     val textSize: Float = 1f,
     val searchFor: String? = null,
+    val taps: List<String> = emptyList(),
     val isPartsPage: Boolean = false,
 )
 
@@ -75,6 +83,10 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
     // Step 1: the device, before the app starts.
     RuntimeEnvironment.setQualifiers("${shot.language}-${shot.device.qualifiers}")
     RuntimeEnvironment.setFontScale(shot.textSize)
+    // Frames follow the clock below. Robolectric's own way moves the clock with every frame, so a
+    // screen where something keeps moving would never settle.
+    ShadowChoreographer.setPaused(true)
+    ShadowChoreographer.setFrameDelay(FRAME)
 
     // Step 2: the app, as MainActivity starts it, over the recorded answers.
     val backend = GhemotocBackend.forTesting(FixedSession(isSignedIn), database, tables = database)
@@ -99,13 +111,20 @@ fun takePicture(shot: Shot, database: SampleDatabase, isSignedIn: Boolean) {
         letItSettle()
     }
 
-    // Step 4: the picture. Robolectric measures a new screen only when it is drawn, so the first
-    // drawing is thrown away: a page that places itself by the size of its bars needs a second one.
+    // Robolectric measures a new screen only when it is drawn, so its parts are there after one drawing.
     val view = activity.window.decorView
     val picture = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
     view.draw(Canvas(picture))
     letItSettle()
-    view.draw(Canvas(picture))
+    shot.taps.forEach { words ->
+        tapOn(words)
+        letItSettle()
+    }
+
+    // Step 4: the picture, drawn over the first one: a page that places itself by the size of its bars
+    // is only right the second time.
+    // A menu or a window from the bottom is a view of its own over the page.
+    WindowInspector.getGlobalWindowViews().forEach { it.draw(Canvas(picture)) }
     val file = File(PICTURES_FOLDER, "${shot.name}.png").apply { parentFile.mkdirs() }
     file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
     controller.pause().stop().destroy()
@@ -121,6 +140,24 @@ private fun typeAndSend(screen: View, words: String) {
     letItSettle()
     field().config[SemanticsActions.OnImeAction].action?.invoke()
 }
+
+/** Presses the control called [words], in the window on top when it is there twice. */
+private fun tapOn(words: String) {
+    val controls = WindowInspector.getGlobalWindowViews().flatMap { window ->
+        everythingIn(composeRoot(window).semanticsOwner.rootSemanticsNode).filter { SemanticsActions.OnClick in it.config }
+    }
+    val control = checkNotNull(controls.lastOrNull { nameOf(it) == words }) {
+        "No control called \"$words\"; there are: ${controls.map(::nameOf)}"
+    }
+    control.config[SemanticsActions.OnClick].action?.invoke()
+}
+
+/** What a control is called: its spoken name, or else the first words in it. */
+private fun nameOf(node: SemanticsNode): String? =
+    everythingIn(node).firstNotNullOfOrNull { part ->
+        part.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull()
+            ?: part.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text
+    }
 
 /** The view Compose draws the app in. */
 private fun composeRoot(view: View): RootForTest =

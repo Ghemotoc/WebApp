@@ -107,6 +107,8 @@ describe('app icons', () => {
       expect(icons.has(name)).toBe(true);
     expect(icons.get('profile')).toEqual(icons.get('person'));
     expect(kotlinIconName('openBook')).toBe('OpenBook');
+    // The cross that closes a window has a file of its own on the website (S1-E16-17c).
+    expect(icons.get('close')).toHaveLength(2);
   });
 
   it("keeps a company logo's own colours, and refuses a file it can't draw whole", () => {

@@ -32,7 +32,7 @@ class ScreenPicturesTest {
     @Test
     fun `every screen opens for a visitor and a member, on each size, at night and in Romanian`() {
         photograph(person = null, visitorShots() + partsShots())
-        photograph(READER, memberShots() + mainScreensInOtherLooks())
+        photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots())
     }
 
     /** What a person without an account can open. */
@@ -98,6 +98,23 @@ class ScreenPicturesTest {
         Shot("settings", TopLevelDestination.Profile, AppRoute.Settings),
     ) + SettingsPage.entries.map { page ->
         Shot("settings-${page.pageName}", TopLevelDestination.Profile, AppRoute.SettingsPart(page))
+    }
+
+    /** The windows that come from the bottom, opened as a member opens them. */
+    private fun windowShots(): List<Shot> {
+        val writer = Shot("window-report", route = AppRoute.Writer("adult_writer"), taps = listOf("More options", "Report"))
+        val shelf = Shot("window-new-shelf", TopLevelDestination.Library, taps = listOf("New shelf"))
+        return listOf(
+            writer,
+            writer.copy(name = "window-report-night", device = Device.PhoneNight),
+            writer.copy(name = "window-report-details", taps = writer.taps + "Other"),
+            writer.copy(name = "window-report-large", taps = writer.taps + "Other", textSize = LARGEST_TEXT),
+            writer.copy(name = "window-block", taps = listOf("More options", "Block @adult_writer")),
+            Shot("window-text", route = AppRoute.Chapter("sample-1", "smp00101"), taps = listOf("Text size, page and font")),
+            shelf,
+            shelf.copy(name = "window-new-shelf-tablet", device = Device.Tablet),
+            Shot("window-delete-shelf", TopLevelDestination.Library, AppRoute.EditShelf(SHELF), taps = listOf("Delete shelf")),
+        )
     }
 
     /** Takes [shots] as [person], and fails when a screen asked for something not recorded. */
