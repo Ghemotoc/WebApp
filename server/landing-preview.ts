@@ -37,6 +37,7 @@ import {
   type DatabaseSettings,
   type LinkCard,
 } from './link-preview.ts';
+import { missingPageAnswer } from './missing-page.ts';
 import { linkPreviewPalette } from './link-preview-palette.ts';
 import { readForPage, standInPage } from './page-read.ts';
 import {
@@ -385,13 +386,9 @@ export async function handleLandingLink(
     );
     return standInPage(html, page.status, headers);
   }
-  // Step 3: no live page: no preview, and not indexable.
+  // Step 3: no live page: no preview, a 404 and not indexable (S1-E1-13).
   if (preview === null) {
-    headers.set('X-Robots-Tag', 'noindex');
-    return new Response(injectIntoHead(html, null, '<meta name="robots" content="noindex">'), {
-      status: page.status,
-      headers,
-    });
+    return missingPageAnswer(html, headers);
   }
   // Step 4: the site's name in place of "{{productName}}" (ABOUT-3: the About us page's search
   // title names the product), then the tags; the canonical address carries no query (no tracking

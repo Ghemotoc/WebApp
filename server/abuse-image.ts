@@ -13,7 +13,8 @@
  * 4. signs the fingerprint with SIGNUP_CONTEXT_SECRET, the secret the database already shares with
  *    this server (Vault: signup_context_secret), and admin_reject_abuse_image() saves the record,
  *    closes the account and holds the uploader's notice back;
- * 5. deletes the file. If that call fails, the storage sweep the database started deletes it.
+ * 5. deletes the file, trying three times (server/abuse-image-file.ts). If it is still there, the
+ *    answer names it, so the page says so and offers "Try again" (S1-E10-27).
  * When step 3 or 4 fails the picture stays hidden and its file is kept, and the answer says so, so
  * the moderator can press again.
  * Nothing about the picture or a person is logged (CLAUDE.md rule 12).
@@ -21,28 +22,25 @@
  * locally; the staff screens call POST /api/abuse-image.
  */
 import {
-  abuseImageOutcomeSchema,
+  abuseImageRecordSchema,
   abuseImageRequestSchema,
   type AbuseImageFailure,
-  type AbuseImageOutcome,
+  type AbuseImageRecord,
   type AbuseImageRequest,
 } from '../src/schemas/abuseImage';
 
+import {
+  answer,
+  callDatabase,
+  failed,
+  headersFor,
+  storageAddress,
+  type AbuseImageOptions,
+  type AsModerator,
+} from './abuse-image-calls';
+import { deleteAbuseImageFile } from './abuse-image-file';
 import { bearerToken, sha256Hex } from './picture-check';
 import { hmacHex } from './signup-context';
-
-/** What the handler needs from its surroundings. */
-export interface AbuseImageOptions {
-  supabaseUrl: string;
-  anonKey: string;
-  /** SIGNUP_CONTEXT_SECRET; without it no fingerprint can be signed, so no record is saved. */
-  secret: string | undefined;
-}
-
-/** The options with the moderator's own token: every call is made as them. */
-interface AsModerator extends AbuseImageOptions {
-  token: string;
-}
 
 /** Where the hidden picture's file is, as admin_hide_abuse_image() answers. */
 interface HiddenPicture {
@@ -51,31 +49,6 @@ interface HiddenPicture {
   path: string;
   /** True when the picture check kept the fingerprint at upload. */
   hasHash: boolean;
-}
-
-/** The headers for a call made as the moderator. */
-function headersFor(caller: AsModerator): Record<string, string> {
-  return { apikey: caller.anonKey, Authorization: `Bearer ${caller.token}` };
-}
-
-/**
- * Calls one database function as the moderator.
- *
- * @param caller - the database and the token
- * @param name - the function
- * @param parameters - its arguments
- * @returns the response, or null when the database didn't answer
- */
-async function callDatabase(
-  caller: AsModerator,
-  name: string,
-  parameters: Record<string, unknown>,
-): Promise<Response | null> {
-  return fetch(`${caller.supabaseUrl}/rest/v1/rpc/${name}`, {
-    method: 'POST',
-    headers: { ...headersFor(caller), 'Content-Type': 'application/json' },
-    body: JSON.stringify(parameters),
-  }).catch(() => null);
 }
 
 /**
@@ -104,7 +77,7 @@ async function signedFingerprint(
   picture: HiddenPicture,
 ): Promise<{ hash_payload?: string; hash_signature?: string }> {
   if (picture.hasHash || caller.secret === undefined || caller.secret === '') return {};
-  const address = `${caller.supabaseUrl}/storage/v1/object/authenticated/${picture.bucket}/${picture.path}`;
+  const address = storageAddress(caller, 'object/authenticated', picture);
   const response = await fetch(address, { headers: headersFor(caller) }).catch(() => null);
   if (response === null || !response.ok) return {};
   const bytes = await response.arrayBuffer().catch(() => null);
@@ -129,7 +102,7 @@ async function saveRecord(
   caller: AsModerator,
   picture: HiddenPicture,
   request: AbuseImageRequest,
-): Promise<AbuseImageOutcome | null> {
+): Promise<AbuseImageRecord | null> {
   const response = await callDatabase(caller, 'admin_reject_abuse_image', {
     target_case_id: request.caseId,
     police_description: request.policeDescription,
@@ -139,39 +112,8 @@ async function saveRecord(
     ...(await signedFingerprint(caller, picture)),
   });
   if (response === null || !response.ok) return null;
-  const outcome = abuseImageOutcomeSchema.safeParse(await response.json().catch(() => null));
+  const outcome = abuseImageRecordSchema.safeParse(await response.json().catch(() => null));
   return outcome.success ? outcome.data : null;
-}
-
-/** Deletes the file as the moderator; the storage sweep is the fallback, so a failure is no error. */
-async function deleteFile(caller: AsModerator, picture: HiddenPicture): Promise<void> {
-  await fetch(`${caller.supabaseUrl}/storage/v1/object/${picture.bucket}/${picture.path}`, {
-    method: 'DELETE',
-    headers: headersFor(caller),
-  }).catch(() => null);
-}
-
-/** The HTTP status of each failure. */
-const failureStatus: Record<AbuseImageFailure, number> = {
-  invalid: 400,
-  signed_out: 401,
-  not_allowed: 403,
-  refused: 409,
-  unreachable: 503,
-  hidden_not_recorded: 503,
-};
-
-/** A JSON answer that no cache keeps. */
-function answer(body: unknown, status: number): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-  });
-}
-
-/** The answer when the step didn't finish. */
-function failed(failure: AbuseImageFailure): Response {
-  return answer({ error: failure }, failureStatus[failure]);
 }
 
 /**
@@ -179,7 +121,8 @@ function failed(failure: AbuseImageFailure): Response {
  *
  * @param request - the request (abuseImageRequestSchema) with the moderator's token
  * @param options - the database and the secret
- * @returns 200 with { accountClosed, uploaderIsStaff } once the record is saved, else { error } with one of abuseImageFailures
+ * @returns 200 with abuseImageOutcomeSchema once the record is saved, else { error } with one of
+ *   abuseImageFailures
  * Errors: none thrown; nothing is logged.
  */
 export async function handleAbuseImage(
@@ -202,6 +145,7 @@ export async function handleAbuseImage(
   const outcome = await saveRecord(caller, picture, parsed.data);
   if (outcome === null) return failed('hidden_not_recorded');
   // Step 5: the file goes the moment its record is kept.
-  await deleteFile(caller, picture);
-  return answer(outcome, 200);
+  const file = { bucket: picture.bucket, path: picture.path };
+  const isDeleted = await deleteAbuseImageFile(caller, file);
+  return answer({ ...outcome, undeletedFile: isDeleted ? null : file }, 200);
 }

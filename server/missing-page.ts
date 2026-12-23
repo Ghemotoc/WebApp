@@ -1,0 +1,51 @@
+/**
+ * What the server answers when an address has no page (story S1-E1-13; the night check of
+ * 23 Dec 2026, points B and C): a real "404 Not Found" with the app's page in it, or the way to
+ * the same page at its plain address.
+ *
+ * Why it exists: "/help/nope" or "/ro/nope" showed "Page not found" but answered 200 (found), so a
+ * search engine had to guess that there is no page. And "/ro/classics" or "/ro/search" showed "Page
+ * not found" too, although the page is there at its plain address.
+ * What it does not cover: a plain address the server has no function for ("/nope"). Cloudflare
+ * sends the app for it with 200; NotFoundPage then writes the noindex tag. Stories and profiles
+ * keep their own answer (server/link-preview.ts), the same for a hidden one and one that never
+ * existed, so the answer gives nothing away.
+ * Who calls it: server/localised-page-function.ts, server/website-head.ts, server/landing-preview.ts
+ * and server/list-page-head.ts. What it calls: src/lib/plainPageStarts.ts,
+ * src/lib/websitePlace.ts and injectIntoHead().
+ */
+import { plainPageStarts } from '../src/lib/plainPageStarts.ts';
+import { pathWithoutPlace, placeOfPath } from '../src/lib/websitePlace.ts';
+import { injectIntoHead } from './link-preview.ts';
+
+/**
+ * Says where an address under a language goes when its page exists only at the plain address.
+ *
+ * @param pathname - the request's path, for example "/ro/legal/terms"
+ * @returns the plain path ("/legal/terms"), or null when the address has no language in front or
+ *   no app page starts with that name ("/ro/nope")
+ */
+export function plainPageForward(pathname: string): string | null {
+  // Step 1: only an address with a language in front can forward.
+  if (placeOfPath(pathname) === null) return null;
+  // Step 2: the page's own path, and the name it starts with ("legal").
+  const path = pathWithoutPlace(pathname);
+  const start = path.split('/')[1] ?? '';
+  return plainPageStarts.has(start) ? path : null;
+}
+
+/**
+ * The answer for an address with no page: the app, which shows "Page not found", with the status
+ * 404 and two notes that keep it out of search engines.
+ *
+ * @param html - the app's index.html
+ * @param headers - the page's headers (Content-Type set, Content-Length and ETag taken off)
+ * @returns the 404 answer
+ */
+export function missingPageAnswer(html: string, headers: Headers): Response {
+  headers.set('X-Robots-Tag', 'noindex');
+  return new Response(injectIntoHead(html, null, '<meta name="robots" content="noindex">'), {
+    status: 404,
+    headers,
+  });
+}

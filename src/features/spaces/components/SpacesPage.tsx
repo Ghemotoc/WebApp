@@ -19,6 +19,7 @@ import { Link } from 'react-router';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { SearchTitle } from '@/components/ui/SearchTitle';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 
 import { useSpacesTranslation } from '../registerSpacesTranslations';
@@ -88,8 +89,11 @@ function HowSpacesWork() {
  * @returns the header, the two lists and the advert
  */
 export function SpacesPage() {
+  const { t } = useSpacesTranslation();
   return (
     <PageContainer className="pt-10 pb-12">
+      {/* "Spaces · Book clubs and writing groups" and the site's name (S1-E11-58). */}
+      <SearchTitle title={t('title')} kind="spaces" />
       {/* Board F06 (NEWLOOK-9b): the lists in the main column, "How spaces work" in the 400 px
           side column from 1200 px; below that it follows the lists. */}
       <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">

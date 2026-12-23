@@ -90,7 +90,11 @@ describe('"Sexual image of a minor" on the server', () => {
     const calls = fakeBackend();
     const response = await handleAbuseImage(post(), options);
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ accountClosed: true, uploaderIsStaff: false });
+    expect(await response.json()).toEqual({
+      accountClosed: true,
+      uploaderIsStaff: false,
+      undeletedFile: null,
+    });
     expect(stepsOf(calls)).toEqual(['hide', 'download', 'record', 'remove']);
     for (const call of calls)
       expect((call.init?.headers as Record<string, string>).Authorization).toBe(
@@ -109,7 +113,11 @@ describe('"Sexual image of a minor" on the server', () => {
   it('says when the uploader is staff, whose account stays open', async () => {
     fakeBackend({ record: () => Response.json({ accountClosed: false, uploaderIsStaff: true }) });
     const response = await handleAbuseImage(post(), options);
-    expect(await response.json()).toEqual({ accountClosed: false, uploaderIsStaff: true });
+    expect(await response.json()).toEqual({
+      accountClosed: false,
+      uploaderIsStaff: true,
+      undeletedFile: null,
+    });
   });
 
   it('keeps the file when the database answers something else than what happened', async () => {
@@ -141,9 +149,15 @@ describe('"Sexual image of a minor" on the server', () => {
     expect(stepsOf(calls)).toEqual(['hide', 'record', 'remove']);
   });
 
-  it('finishes when Storage refuses to delete: the sweep takes the file', async () => {
-    fakeBackend({ remove: () => new Response(null, { status: 500 }) });
-    expect((await handleAbuseImage(post(), options)).status).toBe(200);
+  it('names the file when Storage refuses to delete it three times, and the record stays saved', async () => {
+    const calls = fakeBackend({ remove: () => new Response(null, { status: 500 }) });
+    const response = await handleAbuseImage(post(), options);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      accountClosed: true,
+      undeletedFile: { bucket: 'avatars', path: 'a/1.png' },
+    });
+    expect(stepsOf(calls).filter((step) => step === 'remove')).toHaveLength(3);
   });
 
   it('says why the picture could not be hidden, and does nothing more', async () => {

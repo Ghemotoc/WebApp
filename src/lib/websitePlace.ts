@@ -186,6 +186,19 @@ export function olderAddressForward(pathname: string): string | null {
 }
 
 /**
+ * Says where an address that spells out English ("/en/guides") lives: at the plain address, because
+ * English needs no language in front (S1-E11-62).
+ *
+ * @param pathname - for example "/en/guides/start" or "/en"
+ * @returns the plain path ("/guides/start", "/"), or null when the path doesn't start with "/en"
+ */
+export function englishAddressForward(pathname: string): string | null {
+  const match = /^\/en(?=\/|$)\/*(.*)$/.exec(pathname);
+  // The slashes after "/en" become one: "//name" would send the browser to another site.
+  return match === null ? null : `/${match[1] ?? ''}`;
+}
+
+/**
  * The page's own path, whatever language (or older country and language) is in front of it.
  *
  * @param pathname - for example "/ro/help", "/se/sv/help" (older) or "/discover"
