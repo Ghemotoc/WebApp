@@ -51,6 +51,12 @@ const signedInAs = (
   'role', 'authenticated', 'amr', json_build_array(json_build_object('method', 'password',
   'timestamp', extract(epoch from now())::bigint)))::text, false);`;
 
+/** Today on the Romanian calendar, as the database counts it: "2026-12-24". It is a day ahead of UTC late in the evening. */
+function romanianToday(): string {
+  // Swedish dates are written year first, which is what a date field takes.
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Bucharest' }).format(new Date());
+}
+
 /** Opens an address in English as a persona. */
 async function openAs(browser: Browser, persona: SignInPersonaName, address: string) {
   runSql(`update public.profiles set locale = 'en' where handle = '${persona}';`);
@@ -124,8 +130,10 @@ test.describe('reversing a decision about a suspected image (S1-E10-29)', () => 
     decideAsAbuse(fineOne);
     decideAsAbuse(stolenAccount);
     // Picture A's file is still there, because the delete failed; and the police already have the report.
+    // A repeated run finds the file from the first one, because storage doesn't let SQL delete it.
     runSql(`insert into storage.objects (bucket_id, name, owner_id)
-        values ('avatars', 'e2e-reverse/${fineOne.pictureId}.png', '${fineOne.userId}');
+        values ('avatars', 'e2e-reverse/${fineOne.pictureId}.png', '${fineOne.userId}')
+        on conflict do nothing;
       ${signedInAs(moderatorId)}
       select public.admin_log_referral('${caseOf(fineOne).id}', 'Police', is_police_report => true);`);
   });
@@ -179,9 +187,7 @@ test.describe('reversing a decision about a suspected image (S1-E10-29)', () => 
     expect(stateOf(fineOne)).toBe('open, shown, no record');
 
     // The police had the report, so they hear about the change.
-    await confirmation
-      .getByLabel('Day the police were told')
-      .fill(new Date().toISOString().slice(0, 10));
+    await confirmation.getByLabel('Day the police were told').fill(romanianToday());
     await confirmation.getByRole('button', { name: 'Save the day' }).click();
     await expect(confirmation.getByText(/The police were told on/)).toBeVisible();
     await owner.context().close();
