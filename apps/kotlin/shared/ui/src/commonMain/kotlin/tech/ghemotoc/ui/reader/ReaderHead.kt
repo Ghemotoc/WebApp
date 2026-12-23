@@ -24,6 +24,7 @@ import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.api.ChapterAnswer
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.LinkButton
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.historicalDocument__historicalGate__noteBody
@@ -44,7 +45,7 @@ private const val WHY_ADDRESS = "${GhemotocBrand.siteUrl}/legal/terms#section-16
 /** Whose story it is and who translated it. The chapter's title is in the bar, so it isn't repeated here (board B02). */
 @Composable
 internal fun ChapterCredit(chapter: ChapterAnswer) =
-    Text(
+    FactsText(
         creditLine(chapter),
         Modifier.padding(top = GhemotocSpace.large),
         style = GhemotocText.meta,

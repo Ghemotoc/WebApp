@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,6 +27,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.components.StartMessage
 import tech.ghemotoc.ui.components.StatusBarStrip
@@ -128,5 +128,5 @@ internal fun LibrarySignedOut() {
 /** A quiet line of facts. */
 @Composable
 internal fun MetaText(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
+    FactsText(text, modifier, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
 }

@@ -111,13 +111,7 @@ private fun RowWords(title: String, line: String?, look: RowLook, isLarge: Boole
         overflow = TextOverflow.Ellipsis,
     )
     if (line.isNullOrBlank()) return
-    Text(
-        line,
-        style = look.line,
-        color = GhemotocTokens.colors.meta,
-        maxLines = look.linesUnder,
-        overflow = TextOverflow.Ellipsis,
-    )
+    FactsText(line, style = look.line, color = GhemotocTokens.colors.meta, maxLines = look.linesUnder)
 }
 
 /** The fact; a screen reader hears its full words. */

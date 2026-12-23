@@ -10,10 +10,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.ScreenTopBar
@@ -69,7 +69,7 @@ internal fun ContentsPage(content: StoryPageContent, onOpen: (chapterCode: Strin
     PageList(list) {
         item(key = "facts") {
             PageSection {
-                Text(
+                FactsText(
                     metaLine(chapterCountLine(story), wordCountLine(story), stringResource(statusName(story.completionStatus))),
                     style = GhemotocText.meta,
                     color = GhemotocTokens.colors.meta,

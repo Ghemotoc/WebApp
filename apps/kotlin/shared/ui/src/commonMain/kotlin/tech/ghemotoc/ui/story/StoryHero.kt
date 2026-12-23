@@ -33,6 +33,8 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
+import tech.ghemotoc.ui.components.FACT_DOT
+import tech.ghemotoc.ui.components.FactsText
 import tech.ghemotoc.ui.covers.StoryCover
 import tech.ghemotoc.ui.covers.coverFor
 import tech.ghemotoc.ui.stories.inLanguage
@@ -76,11 +78,11 @@ private fun HeroFacts(story: StoryPageAnswer, onOpenWriter: () -> Unit) {
     val facts = metaLine(chapterCountLine(story), stringResource(ratingName(story.labels.rating)))
     val line = buildAnnotatedString {
         if (story.isClassic) append(story.shownWriter) else withStyle(WriterName) { append(story.shownWriter) }
-        append(" · $facts")
+        append(FACT_DOT + facts)
     }
     val tap = if (story.isClassic) Modifier else Modifier.clickable(role = Role.Button, onClick = onOpenWriter)
     Box(tap.heightIn(min = GhemotocSize.touch).padding(horizontal = GhemotocSpace.small), contentAlignment = Alignment.Center) {
-        Text(
+        FactsText(
             line,
             style = GhemotocText.meta,
             color = GhemotocTokens.colors.onCard,
@@ -94,7 +96,7 @@ private val WriterName = SpanStyle(fontWeight = FontWeight.SemiBold, textDecorat
 
 /** "Dark · Tense", the moods the writer picked, under the facts. */
 @Composable
-private fun HeroMoods(story: StoryPageAnswer) = Text(
+private fun HeroMoods(story: StoryPageAnswer) = FactsText(
     metaLine(*moodNames(story).toTypedArray()),
     style = GhemotocText.buttonSmall,
     color = GhemotocTokens.colors.onCard,
