@@ -7591,6 +7591,7 @@ export type Database = {
           suggest_me: boolean | null;
           suggests_from_reading: boolean | null;
           teacher_badge_since: string | null;
+          time_zone: string | null;
           updated_at: string;
           website_url: string | null;
           age_check_can_ask_manual: boolean | null;
@@ -7694,6 +7695,7 @@ export type Database = {
           suggest_me?: boolean | null;
           suggests_from_reading?: boolean | null;
           teacher_badge_since?: string | null;
+          time_zone?: string | null;
           updated_at?: string;
           website_url?: string | null;
         };
@@ -7766,6 +7768,7 @@ export type Database = {
           suggest_me?: boolean | null;
           suggests_from_reading?: boolean | null;
           teacher_badge_since?: string | null;
+          time_zone?: string | null;
           updated_at?: string;
           website_url?: string | null;
         };
@@ -15599,6 +15602,7 @@ export type Database = {
           suggest_me: boolean | null;
           suggests_from_reading: boolean | null;
           teacher_badge_since: string | null;
+          time_zone: string | null;
           updated_at: string;
           website_url: string | null;
         };
@@ -18355,6 +18359,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      main_time_zone_of_country: { Args: { country: string }; Returns: string };
       make_bible_sections: {
         Args: { plan_story_id: string; writer_id: string };
         Returns: undefined;
@@ -18589,6 +18594,7 @@ export type Database = {
           suggest_me: boolean | null;
           suggests_from_reading: boolean | null;
           teacher_badge_since: string | null;
+          time_zone: string | null;
           updated_at: string;
           website_url: string | null;
         };
@@ -19338,6 +19344,7 @@ export type Database = {
         };
         Returns: Database['public']['Enums']['age_band'];
       };
+      person_time_zone: { Args: { person_id: string }; Returns: string };
       picture_check_is_signed: { Args: { payload: string; signature: string }; Returns: boolean };
       picture_is_visible: { Args: { bucket: string; path: string }; Returns: boolean };
       picture_item_content: { Args: { picture_id: string }; Returns: Json };
@@ -19561,6 +19568,7 @@ export type Database = {
           suggest_me: boolean | null;
           suggests_from_reading: boolean | null;
           teacher_badge_since: string | null;
+          time_zone: string | null;
           updated_at: string;
           website_url: string | null;
         }[];
@@ -20684,6 +20692,7 @@ export type Database = {
         Returns: undefined;
       };
       save_my_region: { Args: { wanted_region?: string }; Returns: undefined };
+      save_my_time_zone: { Args: { device_time_zone: string }; Returns: boolean };
       save_reading_goal: {
         Args: { wanted_category_slug: string; wanted_stories_per_month: number };
         Returns: undefined;

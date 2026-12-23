@@ -16157,6 +16157,7 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "age_warning_sent_for" timestamp with time zone,
     "age_warning_sent_at" timestamp with time zone,
     "age_email_claimed_at" timestamp with time zone,
+    "time_zone" "text",
     CONSTRAINT "profiles_avatar_recipe_shape" CHECK ("public"."avatar_recipe_valid"("avatar_recipe")),
     CONSTRAINT "profiles_bio_length" CHECK (("char_length"("bio") <= 300)),
     CONSTRAINT "profiles_birth_date_is_plausible" CHECK (("birth_date" >= '1900-01-01'::"date")),
@@ -16179,6 +16180,7 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     CONSTRAINT "profiles_reading_languages_shape" CHECK ((("reading_languages" IS NULL) OR ((("cardinality"("reading_languages") >= 1) AND ("cardinality"("reading_languages") <= 10)) AND ("array_to_string"("reading_languages", ','::"text") ~ '^[a-z]{2,3}(-[A-Z]{2})?(,[a-z]{2,3}(-[A-Z]{2})?)*$'::"text")))),
     CONSTRAINT "profiles_signature_short" CHECK ((("signature" IS NULL) OR ((("char_length"("signature") >= 1) AND ("char_length"("signature") <= 300)) AND ("array_length"("string_to_array"("signature", '
 '::"text"), 1) <= 3)))),
+    CONSTRAINT "profiles_time_zone_is_a_name" CHECK (("time_zone" ~ '^[A-Za-z]+(/[A-Za-z0-9_+-]+){1,2}$'::"text")),
     CONSTRAINT "profiles_website_url_shape" CHECK ((("website_url" IS NULL) OR (("char_length"("website_url") <= 200) AND "public"."is_profile_website"("website_url"))))
 );
 
@@ -16303,11 +16305,11 @@ COMMENT ON COLUMN "public"."profiles"."message_quiet_hours_on" IS 'Whether messa
 
 
 
-COMMENT ON COLUMN "public"."profiles"."message_quiet_from" IS 'When message quiet hours start, Romanian time; empty means the default for the age group.';
+COMMENT ON COLUMN "public"."profiles"."message_quiet_from" IS 'When message quiet hours start, on the member''s clock (person_time_zone()); empty means the default for the age group.';
 
 
 
-COMMENT ON COLUMN "public"."profiles"."message_quiet_until" IS 'When message quiet hours end, Romanian time; empty means 07:00.';
+COMMENT ON COLUMN "public"."profiles"."message_quiet_until" IS 'When message quiet hours end, on the member''s clock (person_time_zone()); empty means 07:00.';
 
 
 
@@ -16432,6 +16434,10 @@ COMMENT ON COLUMN "public"."profiles"."age_warning_sent_at" IS 'When the "7 days
 
 
 COMMENT ON COLUMN "public"."profiles"."age_email_claimed_at" IS 'When the worker last took an age check email for this account (S1-E2-31).';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."time_zone" IS 'The latest time zone of the member''s device, for quiet hours and reminders only; read only by the member (S1-E7-04).';
 
 
 
@@ -31802,6 +31808,7 @@ begin
   set deleted_at = coalesce(profiles.deleted_at, now()), birth_date = null, birth_year = null, birth_month = null,
       age_checked_at = null, age_check_method = null, pen_name = null, pen_name_changed_at = null,
       bio = '', headline = '', website_url = null, birthday_month = null, region_code = null, country_code = null,
+      time_zone = null,
       legal_region_code = '',
       shows_online_status = false, last_active_at = null, marketing_email_opt_in = false,
       teacher_badge_since = null, messages_from = null, profile_visible_to = null
@@ -36422,24 +36429,25 @@ declare
   person public.profiles;
   choices jsonb;
   quiet_end timestamp;
+  person_zone text := public.person_time_zone(person_id);
 begin
   -- Step 1: adults get their instant emails at once.
   if not public.is_under_18_or_unknown(person_id) then
     return made_at;
   end if;
-  -- Step 2: the same quiet hours as message emails (always on under 18, Q50).
+  -- Step 2: the same quiet hours as message emails (always on under 18, Q50), on the person's own clock.
   select * into person from public.profiles where profiles.id = person_id;
   if person.id is null then
     return made_at;
   end if;
   choices := public.message_email_choices(person);
-  quiet_end := public.quiet_hours_end_after(made_at at time zone 'Europe/Bucharest',
+  quiet_end := public.quiet_hours_end_after(made_at at time zone person_zone,
     (choices ->> 'quiet_from')::time, (choices ->> 'quiet_until')::time);
   -- Step 3: inside quiet hours, the email waits for their end.
   if quiet_end is null then
     return made_at;
   end if;
-  return quiet_end at time zone 'Europe/Bucharest';
+  return quiet_end at time zone person_zone;
 end;
 $$;
 
@@ -36447,7 +36455,7 @@ $$;
 ALTER FUNCTION "public"."instant_email_send_time"("person_id" "uuid", "made_at" timestamp with time zone) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."instant_email_send_time"("person_id" "uuid", "made_at" timestamp with time zone) IS 'Internal: when an instant email may go; under 18, after quiet hours (design books S5; Q50).';
+COMMENT ON FUNCTION "public"."instant_email_send_time"("person_id" "uuid", "made_at" timestamp with time zone) IS 'Internal: when an instant email may go; under 18, after quiet hours on their own clock (design books S5; Q50; S1-E7-04).';
 
 
 
@@ -42020,6 +42028,83 @@ COMMENT ON FUNCTION "public"."log_thread_moderation"("thread" "public"."forum_th
 
 
 
+CREATE OR REPLACE FUNCTION "public"."main_time_zone_of_country"("country" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select '{
+    "AD":"Europe/Andorra", "AE":"Asia/Dubai", "AF":"Asia/Kabul", "AG":"America/Antigua",
+    "AI":"America/Anguilla", "AL":"Europe/Tirane", "AM":"Asia/Yerevan", "AO":"Africa/Luanda",
+    "AQ":"Antarctica/McMurdo", "AR":"America/Argentina/Buenos_Aires", "AS":"Pacific/Pago_Pago",
+    "AT":"Europe/Vienna", "AU":"Australia/Sydney", "AW":"America/Aruba", "AX":"Europe/Mariehamn",
+    "AZ":"Asia/Baku", "BA":"Europe/Sarajevo", "BB":"America/Barbados", "BD":"Asia/Dhaka",
+    "BE":"Europe/Brussels", "BF":"Africa/Ouagadougou", "BG":"Europe/Sofia", "BH":"Asia/Bahrain",
+    "BI":"Africa/Bujumbura", "BJ":"Africa/Porto-Novo", "BL":"America/St_Barthelemy", "BM":"Atlantic/Bermuda",
+    "BN":"Asia/Brunei", "BO":"America/La_Paz", "BQ":"America/Kralendijk", "BR":"America/Sao_Paulo",
+    "BS":"America/Nassau", "BT":"Asia/Thimphu", "BW":"Africa/Gaborone", "BY":"Europe/Minsk",
+    "BZ":"America/Belize", "CA":"America/Toronto", "CC":"Indian/Cocos", "CD":"Africa/Kinshasa",
+    "CF":"Africa/Bangui", "CG":"Africa/Brazzaville", "CH":"Europe/Zurich", "CI":"Africa/Abidjan",
+    "CK":"Pacific/Rarotonga", "CL":"America/Santiago", "CM":"Africa/Douala", "CN":"Asia/Shanghai",
+    "CO":"America/Bogota", "CR":"America/Costa_Rica", "CU":"America/Havana", "CV":"Atlantic/Cape_Verde",
+    "CW":"America/Curacao", "CX":"Indian/Christmas", "CY":"Asia/Nicosia", "CZ":"Europe/Prague",
+    "DE":"Europe/Berlin", "DJ":"Africa/Djibouti", "DK":"Europe/Copenhagen", "DM":"America/Dominica",
+    "DO":"America/Santo_Domingo", "DZ":"Africa/Algiers", "EC":"America/Guayaquil", "EE":"Europe/Tallinn",
+    "EG":"Africa/Cairo", "EH":"Africa/El_Aaiun", "ER":"Africa/Asmara", "ES":"Europe/Madrid",
+    "ET":"Africa/Addis_Ababa", "FI":"Europe/Helsinki", "FJ":"Pacific/Fiji", "FK":"Atlantic/Stanley",
+    "FM":"Pacific/Pohnpei", "FO":"Atlantic/Faroe", "FR":"Europe/Paris", "GA":"Africa/Libreville",
+    "GB":"Europe/London", "GD":"America/Grenada", "GE":"Asia/Tbilisi", "GF":"America/Cayenne",
+    "GG":"Europe/Guernsey", "GH":"Africa/Accra", "GI":"Europe/Gibraltar", "GL":"America/Nuuk",
+    "GM":"Africa/Banjul", "GN":"Africa/Conakry", "GP":"America/Guadeloupe", "GQ":"Africa/Malabo",
+    "GR":"Europe/Athens", "GS":"Atlantic/South_Georgia", "GT":"America/Guatemala", "GU":"Pacific/Guam",
+    "GW":"Africa/Bissau", "GY":"America/Guyana", "HK":"Asia/Hong_Kong", "HN":"America/Tegucigalpa",
+    "HR":"Europe/Zagreb", "HT":"America/Port-au-Prince", "HU":"Europe/Budapest", "ID":"Asia/Jakarta",
+    "IE":"Europe/Dublin", "IL":"Asia/Jerusalem", "IM":"Europe/Isle_of_Man", "IN":"Asia/Kolkata",
+    "IO":"Indian/Chagos", "IQ":"Asia/Baghdad", "IR":"Asia/Tehran", "IS":"Atlantic/Reykjavik",
+    "IT":"Europe/Rome", "JE":"Europe/Jersey", "JM":"America/Jamaica", "JO":"Asia/Amman", "JP":"Asia/Tokyo",
+    "KE":"Africa/Nairobi", "KG":"Asia/Bishkek", "KH":"Asia/Phnom_Penh", "KI":"Pacific/Tarawa",
+    "KM":"Indian/Comoro", "KN":"America/St_Kitts", "KP":"Asia/Pyongyang", "KR":"Asia/Seoul", "KW":"Asia/Kuwait",
+    "KY":"America/Cayman", "KZ":"Asia/Almaty", "LA":"Asia/Vientiane", "LB":"Asia/Beirut",
+    "LC":"America/St_Lucia", "LI":"Europe/Vaduz", "LK":"Asia/Colombo", "LR":"Africa/Monrovia",
+    "LS":"Africa/Maseru", "LT":"Europe/Vilnius", "LU":"Europe/Luxembourg", "LV":"Europe/Riga",
+    "LY":"Africa/Tripoli", "MA":"Africa/Casablanca", "MC":"Europe/Monaco", "MD":"Europe/Chisinau",
+    "ME":"Europe/Podgorica", "MF":"America/Marigot", "MG":"Indian/Antananarivo", "MH":"Pacific/Majuro",
+    "MK":"Europe/Skopje", "ML":"Africa/Bamako", "MM":"Asia/Yangon", "MN":"Asia/Ulaanbaatar", "MO":"Asia/Macau",
+    "MP":"Pacific/Saipan", "MQ":"America/Martinique", "MR":"Africa/Nouakchott", "MS":"America/Montserrat",
+    "MT":"Europe/Malta", "MU":"Indian/Mauritius", "MV":"Indian/Maldives", "MW":"Africa/Blantyre",
+    "MX":"America/Mexico_City", "MY":"Asia/Kuala_Lumpur", "MZ":"Africa/Maputo", "NA":"Africa/Windhoek",
+    "NC":"Pacific/Noumea", "NE":"Africa/Niamey", "NF":"Pacific/Norfolk", "NG":"Africa/Lagos",
+    "NI":"America/Managua", "NL":"Europe/Amsterdam", "NO":"Europe/Oslo", "NP":"Asia/Kathmandu",
+    "NR":"Pacific/Nauru", "NU":"Pacific/Niue", "NZ":"Pacific/Auckland", "OM":"Asia/Muscat",
+    "PA":"America/Panama", "PE":"America/Lima", "PF":"Pacific/Tahiti", "PG":"Pacific/Port_Moresby",
+    "PH":"Asia/Manila", "PK":"Asia/Karachi", "PL":"Europe/Warsaw", "PM":"America/Miquelon",
+    "PN":"Pacific/Pitcairn", "PR":"America/Puerto_Rico", "PS":"Asia/Gaza", "PT":"Europe/Lisbon",
+    "PW":"Pacific/Palau", "PY":"America/Asuncion", "QA":"Asia/Qatar", "RE":"Indian/Reunion",
+    "RO":"Europe/Bucharest", "RS":"Europe/Belgrade", "RU":"Europe/Moscow", "RW":"Africa/Kigali",
+    "SA":"Asia/Riyadh", "SB":"Pacific/Guadalcanal", "SC":"Indian/Mahe", "SD":"Africa/Khartoum",
+    "SE":"Europe/Stockholm", "SG":"Asia/Singapore", "SH":"Atlantic/St_Helena", "SI":"Europe/Ljubljana",
+    "SJ":"Arctic/Longyearbyen", "SK":"Europe/Bratislava", "SL":"Africa/Freetown", "SM":"Europe/San_Marino",
+    "SN":"Africa/Dakar", "SO":"Africa/Mogadishu", "SR":"America/Paramaribo", "SS":"Africa/Juba",
+    "ST":"Africa/Sao_Tome", "SV":"America/El_Salvador", "SX":"America/Lower_Princes", "SY":"Asia/Damascus",
+    "SZ":"Africa/Mbabane", "TC":"America/Grand_Turk", "TD":"Africa/Ndjamena", "TF":"Indian/Kerguelen",
+    "TG":"Africa/Lome", "TH":"Asia/Bangkok", "TJ":"Asia/Dushanbe", "TK":"Pacific/Fakaofo", "TL":"Asia/Dili",
+    "TM":"Asia/Ashgabat", "TN":"Africa/Tunis", "TO":"Pacific/Tongatapu", "TR":"Europe/Istanbul",
+    "TT":"America/Port_of_Spain", "TV":"Pacific/Funafuti", "TW":"Asia/Taipei", "TZ":"Africa/Dar_es_Salaam",
+    "UA":"Europe/Kiev", "UG":"Africa/Kampala", "UM":"Pacific/Wake", "US":"America/New_York",
+    "UY":"America/Montevideo", "UZ":"Asia/Tashkent", "VA":"Europe/Vatican", "VC":"America/St_Vincent",
+    "VE":"America/Caracas", "VG":"America/Tortola", "VI":"America/St_Thomas", "VN":"Asia/Ho_Chi_Minh",
+    "VU":"Pacific/Efate", "WF":"Pacific/Wallis", "WS":"Pacific/Apia", "XK":"Europe/Belgrade", "YE":"Asia/Aden",
+    "YT":"Indian/Mayotte", "ZA":"Africa/Johannesburg", "ZM":"Africa/Lusaka", "ZW":"Africa/Harare"
+  }'::jsonb ->> country;
+$$;
+
+
+ALTER FUNCTION "public"."main_time_zone_of_country"("country" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."main_time_zone_of_country"("country" "text") IS 'Internal: the time zone most people in a country live in (S1-E7-04).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."make_bible_sections"("plan_story_id" "uuid", "writer_id" "uuid") RETURNS "void"
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -43311,6 +43396,7 @@ declare
   choices jsonb;
   earliest timestamptz := queued_at + interval '5 minutes';
   quiet_end timestamp;
+  person_zone text := public.person_time_zone(person_id);
 begin
   -- Step 1: the person's choices; without quiet hours the email goes after the short wait.
   select public.message_email_choices(profiles) into choices
@@ -43318,13 +43404,13 @@ begin
   if choices is null or not (choices ->> 'quiet_hours_on')::boolean then
     return earliest;
   end if;
-  -- Step 2: inside quiet hours, the email waits for their end (Romanian time).
-  quiet_end := public.quiet_hours_end_after(earliest at time zone 'Europe/Bucharest',
+  -- Step 2: inside quiet hours, the email waits for their end, on the person's own clock.
+  quiet_end := public.quiet_hours_end_after(earliest at time zone person_zone,
     (choices ->> 'quiet_from')::time, (choices ->> 'quiet_until')::time);
   if quiet_end is null then
     return earliest;
   end if;
-  return quiet_end at time zone 'Europe/Bucharest';
+  return quiet_end at time zone person_zone;
 end;
 $$;
 
@@ -43332,7 +43418,7 @@ $$;
 ALTER FUNCTION "public"."message_email_send_time"("person_id" "uuid", "queued_at" timestamp with time zone) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."message_email_send_time"("person_id" "uuid", "queued_at" timestamp with time zone) IS 'Internal: when a message email may leave: 5 minutes on, after quiet hours (IDEAS-2 idea 6).';
+COMMENT ON FUNCTION "public"."message_email_send_time"("person_id" "uuid", "queued_at" timestamp with time zone) IS 'Internal: when a message email may leave: 5 minutes on, after quiet hours on their own clock (IDEAS-2 idea 6; S1-E7-04).';
 
 
 
@@ -49209,6 +49295,25 @@ COMMENT ON FUNCTION "public"."person_age_band"("birth_date" "date", "birth_year"
 
 
 
+CREATE OR REPLACE FUNCTION "public"."person_time_zone"("person_id" "uuid") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(
+    (select coalesce(profiles.time_zone, public.main_time_zone_of_country(profiles.country_code))
+     from public.profiles
+     where profiles.id = person_id and public.is_feature_enabled('member_time_zone')),
+    'Europe/Bucharest');
+$$;
+
+
+ALTER FUNCTION "public"."person_time_zone"("person_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."person_time_zone"("person_id" "uuid") IS 'Internal: the time zone that counts for a member''s quiet hours and reminders (S1-E7-04).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."picture_check_is_signed"("payload" "text", "signature" "text") RETURNS boolean
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -52143,8 +52248,11 @@ CREATE OR REPLACE FUNCTION "public"."queue_daily_digests"() RETURNS integer
 declare
   queued integer;
 begin
-  insert into public.email_outbox (user_id, delivery, notification_ids)
-  select notifications.user_id, 'daily', array_agg(notifications.id order by notifications.updated_at desc)
+  insert into public.email_outbox (user_id, delivery, notification_ids, send_after)
+  select notifications.user_id, 'daily', array_agg(notifications.id order by notifications.updated_at desc),
+    -- Under 18, a digest that falls in quiet hours waits for their end (Q50).
+    case when public.is_feature_enabled('member_time_zone')
+      then public.instant_email_send_time(notifications.user_id, now()) end
   from public.notifications
   where notifications.read_at is null
     and notifications.updated_at > now() - interval '1 day'
@@ -59382,6 +59490,46 @@ COMMENT ON FUNCTION "public"."save_my_region"("wanted_region" "text") IS 'Sets o
 
 
 
+CREATE OR REPLACE FUNCTION "public"."save_my_time_zone"("device_time_zone" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  if caller_id is null then
+    raise exception 'Log in first.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 1: only with the switch on, and only a name that says a place.
+  if not public.is_feature_enabled('member_time_zone')
+     or device_time_zone is null
+     or device_time_zone !~ '^[A-Z][A-Za-z]+/'
+     or device_time_zone ~ '^Etc/'
+     or not public.is_known_time_zone(device_time_zone) then
+    return false;
+  end if;
+  -- Step 2: the latest one only; the same zone again writes nothing.
+  update public.profiles set time_zone = device_time_zone
+  where profiles.id = caller_id and profiles.deleted_at is null and not profiles.is_staff_account
+    and profiles.time_zone is distinct from device_time_zone;
+  if not found then
+    return false;
+  end if;
+  -- Step 3: a reading streak counts its next days on the same clock.
+  update public.reading_habits set time_zone = device_time_zone
+  where reading_habits.user_id = caller_id and reading_habits.time_zone <> device_time_zone;
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."save_my_time_zone"("device_time_zone" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."save_my_time_zone"("device_time_zone" "text") IS 'Keeps the time zone of the signed-in member''s device for quiet hours and reminders (S1-E7-04).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."save_reading_goal"("wanted_stories_per_month" smallint, "wanted_category_slug" "text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -60674,16 +60822,12 @@ CREATE OR REPLACE FUNCTION "public"."send_assignment_reminders"("run_at" timesta
 declare
   due_student record;
   sent integer := 0;
-  local_moment timestamp := run_at at time zone 'Europe/Bucharest';
 begin
   -- Step 0: forget reminders 30 days after their due moment (storage limitation, GDPR art. 5(1)(e)).
   delete from public.assignment_reminders where assignment_reminders.due_at < run_at - interval '30 days';
-  -- Step 1: never during quiet hours (22:00 to 07:00).
-  if public.is_in_quiet_hours(local_moment::time) then
-    return 0;
-  end if;
-  -- Step 2: each student who hasn't replied to an assignment due in the next 24 hours and wasn't
-  -- reminded. The first run outside quiet hours inside that window sends it.
+  -- Step 1: each student who hasn't replied to an assignment due in the next 24 hours and wasn't
+  -- reminded, never in the student's own quiet hours (22:00 to 07:00). The first run outside them
+  -- inside that window sends it.
   for due_student in
     select forum_threads.id as thread_id, forum_threads.due_at, spaces.id as space_id,
            space_members.user_id
@@ -60709,8 +60853,9 @@ begin
                       where reminders.thread_id = forum_threads.id
                         and reminders.user_id = space_members.user_id
                         and reminders.due_at = forum_threads.due_at)
+      and not public.is_in_quiet_hours((run_at at time zone public.person_time_zone(space_members.user_id))::time)
   loop
-    -- Step 3: remember it first, so a second run sends nothing; when another run got there
+    -- Step 2: remember it first, so a second run sends nothing; when another run got there
     -- first, the row already exists and nothing is sent.
     insert into public.assignment_reminders (user_id, thread_id, due_at)
     values (due_student.user_id, due_student.thread_id, due_student.due_at)
@@ -97379,6 +97524,10 @@ REVOKE ALL ON FUNCTION "public"."log_thread_moderation"("thread" "public"."forum
 
 
 
+REVOKE ALL ON FUNCTION "public"."main_time_zone_of_country"("country" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."make_bible_sections"("plan_story_id" "uuid", "writer_id" "uuid") FROM PUBLIC;
 
 
@@ -98415,6 +98564,10 @@ REVOKE ALL ON FUNCTION "public"."person_age"("birth_date" "date", "birth_year" i
 
 
 REVOKE ALL ON FUNCTION "public"."person_age_band"("birth_date" "date", "birth_year" integer, "birth_month" integer, "check_result" "public"."age_check_result", "on_date" "date") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."person_time_zone"("person_id" "uuid") FROM PUBLIC;
 
 
 
@@ -99743,6 +99896,11 @@ GRANT ALL ON FUNCTION "public"."save_my_preferences"("read_categories" "text"[],
 
 REVOKE ALL ON FUNCTION "public"."save_my_region"("wanted_region" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."save_my_region"("wanted_region" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."save_my_time_zone"("device_time_zone" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."save_my_time_zone"("device_time_zone" "text") TO "authenticated";
 
 
 
