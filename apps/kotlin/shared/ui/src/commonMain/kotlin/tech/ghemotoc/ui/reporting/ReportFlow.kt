@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import tech.ghemotoc.core.database.ReportReason
 import tech.ghemotoc.core.database.ReportableType
+import tech.ghemotoc.data.CopiedWork
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.ReportReceipt
@@ -34,7 +35,7 @@ const val REPORT_DETAILS_MAX_LENGTH = 2_000
 data class ReportedItem(val type: ReportableType, val reference: String, val label: String)
 
 /** Why a report didn't go through, in the words of the website's form. */
-enum class ReportFailure { DetailsTooLong, SignedOut, Refused, TooMany, Unreachable }
+enum class ReportFailure { DetailsTooLong, SignedOut, Refused, TooMany, Paused, Unreachable }
 
 /** The step on screen. */
 sealed interface ReportStep {
@@ -52,12 +53,14 @@ sealed interface ReportStep {
  * Everything the sheet draws.
  *
  * @property details what the member typed; kept when they go back to pick another reason.
+ * @property copiedWork where the text was copied from, for the one reason that asks.
  * @property isSending true while the report is on its way.
  * @property failure what went wrong with the last try.
  */
 data class ReportState(
     val step: ReportStep = ReportStep.Reasons,
     val details: String = "",
+    val copiedWork: CopiedWork = CopiedWork(),
     val isSending: Boolean = false,
     val failure: ReportFailure? = null,
 )
@@ -68,6 +71,7 @@ internal fun reportFailureFor(problem: DataProblem): ReportFailure = when (probl
     DataProblem.SignedOut, DataProblem.NotAllowed -> ReportFailure.SignedOut
     DataProblem.Refused, DataProblem.NotFound -> ReportFailure.Refused
     DataProblem.TooMany -> ReportFailure.TooMany
+    DataProblem.Paused -> ReportFailure.Paused
     DataProblem.Offline, DataProblem.ServerError, DataProblem.Unknown -> ReportFailure.Unreachable
 }
 
@@ -96,6 +100,11 @@ class ReportFlow(private val scope: CoroutineScope, private val reports: ReportR
         if (it.isSending) it else it.copy(details = details, failure = null)
     }
 
+    /** The member said where the text was copied from. */
+    fun writeCopiedWork(copiedWork: CopiedWork) = current.update {
+        if (it.isSending) it else it.copy(copiedWork = copiedWork, failure = null)
+    }
+
     /**
      * The sheet closed. After a sent report the next one starts empty; an unfinished one is kept,
      * because a sheet is easily swiped away by accident.
@@ -118,7 +127,7 @@ class ReportFlow(private val scope: CoroutineScope, private val reports: ReportR
         // Step 3: send, then show the receipt or what went wrong.
         current.value = state.copy(isSending = true, failure = null)
         scope.launch {
-            val answer = reports.report(item.type, item.reference, reason, state.details)
+            val answer = reports.report(item.type, item.reference, reason, state.details, state.copiedWork)
             current.value = when (answer) {
                 is DataResult.Success -> ReportState(step = ReportStep.Sent(answer.value))
                 is DataResult.Failure -> state.copy(failure = reportFailureFor(answer.problem))

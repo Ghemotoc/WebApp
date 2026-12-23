@@ -52,6 +52,7 @@ fun memberDatabase() = FakeHomeDatabase(
     mutableMapOf(
         "my_discover_cards" to """{"continue_reading":{"story":${storyJson("salt")},
             "place":{"chapter_code":"c-14","percent":60,"kind":"chapter","kind_number":14,"next_code":"c-15"}},"draft":null,"may_write":true}""",
+        "my_reading_languages" to "null",
         "following" to listJson("salt", "poppy"),
         "trending" to listJson("ferry"),
         "completed" to listJson("ward"),

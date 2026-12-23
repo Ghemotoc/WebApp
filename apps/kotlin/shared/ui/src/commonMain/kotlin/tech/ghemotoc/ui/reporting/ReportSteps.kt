@@ -27,15 +27,23 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReportReason
+import tech.ghemotoc.data.CopiedWork
 import tech.ghemotoc.data.ReportReceipt
+import tech.ghemotoc.data.SafetyContacts
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.components.SectionHeading
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appReporting__backToReasons
 import tech.ghemotoc.ui.resources.appReporting__reasonLine
 import tech.ghemotoc.ui.resources.appReporting__receivedNow
+import tech.ghemotoc.ui.resources.reporting__copied__author
+import tech.ghemotoc.ui.resources.reporting__copied__passage
+import tech.ghemotoc.ui.resources.reporting__copied__reference
+import tech.ghemotoc.ui.resources.reporting__copied__title
+import tech.ghemotoc.ui.resources.reporting__copied__titleHelps
 import tech.ghemotoc.ui.resources.reporting__dialog__aPersonReads
 import tech.ghemotoc.ui.resources.reporting__dialog__anonymous
 import tech.ghemotoc.ui.resources.reporting__dialog__details
@@ -50,10 +58,11 @@ import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** Step 1: what is reported, then one row per reason. */
+/** Step 1: what is reported, who to call in danger, then one row per reason. */
 @Composable
-internal fun ReasonsStep(item: ReportedItem, onPick: (ReportReason) -> Unit) {
+internal fun ReasonsStep(item: ReportedItem, contacts: SafetyContacts?, onPick: (ReportReason) -> Unit) {
     SectionHeading(stringResource(titleFor(item.type)))
+    SafetyContactsBlock(contacts)
     MetaText(stringResource(Res.string.reporting__dialog__anonymous, item.label))
     MetaText(stringResource(Res.string.reporting__dialog__pickOne))
     Column {
@@ -88,6 +97,9 @@ internal fun DetailsStep(reason: ReportReason, state: ReportState, actions: Repo
         }
         SectionHeading(stringResource(Res.string.appReporting__reasonLine, stringResource(labelFor(reason))))
     }
+    if (reason == ReportReason.COPIED_PUBLISHED_WORK) {
+        CopiedWorkFields(state.copiedWork, isLocked = state.isSending, actions.writeCopiedWork)
+    }
     DetailsField(state, actions.writeDetails)
     state.failure?.let { FailureText(it) }
     val sendText = if (state.isSending) Res.string.reporting__dialog__sending else Res.string.reporting__dialog__send
@@ -109,6 +121,39 @@ private fun DetailsField(state: ReportState, onWrite: (String) -> Unit) {
         },
         isError = state.failure == ReportFailure.DetailsTooLong,
         minLines = 3,
+        shape = RoundedCornerShape(GhemotocRadii.field),
+    )
+}
+
+/** Where the text was copied from (board J12b); each field may stay empty. */
+@Composable
+private fun CopiedWorkFields(work: CopiedWork, isLocked: Boolean, onWrite: (CopiedWork) -> Unit) {
+    MetaText(stringResource(Res.string.reporting__copied__titleHelps))
+    CopiedField(Res.string.reporting__copied__title, work.title, isLocked) { onWrite(work.copy(title = it)) }
+    CopiedField(Res.string.reporting__copied__author, work.author, isLocked) { onWrite(work.copy(author = it)) }
+    CopiedField(Res.string.reporting__copied__reference, work.reference, isLocked) { onWrite(work.copy(reference = it)) }
+    CopiedField(Res.string.reporting__copied__passage, work.sourcePassage, isLocked, lines = 3) {
+        onWrite(work.copy(sourcePassage = it))
+    }
+}
+
+/** One field about the published work. */
+@Composable
+private fun CopiedField(
+    label: StringResource,
+    value: String,
+    isLocked: Boolean,
+    lines: Int = 1,
+    onWrite: (String) -> Unit,
+) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = onWrite,
+        modifier = Modifier.fillMaxWidth(),
+        enabled = !isLocked,
+        label = { Text(stringResource(label)) },
+        singleLine = lines == 1,
+        minLines = lines,
         shape = RoundedCornerShape(GhemotocRadii.field),
     )
 }

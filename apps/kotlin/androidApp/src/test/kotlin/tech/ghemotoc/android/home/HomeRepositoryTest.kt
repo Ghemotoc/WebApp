@@ -37,6 +37,15 @@ class HomeRepositoryTest {
     }
 
     @Test
+    fun `trending stories come in the languages the member picked`() {
+        val database = memberDatabase()
+        database.answers["following"] = listJson()
+        database.answers["my_reading_languages"] = """["sv","en"]"""
+        memberHome(database)
+        assertEquals("sv,en", database.languages["trending"])
+    }
+
+    @Test
     fun `one failed list is a problem, not a page with a part missing`() {
         for (failing in listOf("my_discover_cards", "following")) {
             val database = memberDatabase()

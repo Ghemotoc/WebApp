@@ -29,3 +29,9 @@ interface AppNavigator {
 val LocalAppNavigator = staticCompositionLocalOf<AppNavigator> {
     error("No AppNavigator: draw shared screens inside the Android or iPhone frame.")
 }
+
+/**
+ * Whether a pushed screen draws its own Back button. Android's do; on iPhone Apple's navigation
+ * bar already has one above the screen, so the bridge says false.
+ */
+val LocalDrawsBackButton = staticCompositionLocalOf { true }

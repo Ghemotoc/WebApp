@@ -29,6 +29,7 @@ import tech.ghemotoc.ui.resources.reporting__dialog__title__space
 import tech.ghemotoc.ui.resources.reporting__dialog__title__space_join_note
 import tech.ghemotoc.ui.resources.reporting__dialog__title__story
 import tech.ghemotoc.ui.resources.reporting__dialog__title__story_series
+import tech.ghemotoc.ui.resources.reporting__failures__paused
 import tech.ghemotoc.ui.resources.reporting__failures__refused
 import tech.ghemotoc.ui.resources.reporting__failures__signed_out
 import tech.ghemotoc.ui.resources.reporting__failures__too_many
@@ -121,5 +122,6 @@ internal fun messageFor(failure: ReportFailure): StringResource = when (failure)
     ReportFailure.SignedOut -> Res.string.reporting__failures__signed_out
     ReportFailure.Refused -> Res.string.reporting__failures__refused
     ReportFailure.TooMany -> Res.string.reporting__failures__too_many
+    ReportFailure.Paused -> Res.string.reporting__failures__paused
     ReportFailure.Unreachable -> Res.string.reporting__failures__unreachable
 }

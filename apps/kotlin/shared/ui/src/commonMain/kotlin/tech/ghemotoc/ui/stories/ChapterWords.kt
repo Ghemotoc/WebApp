@@ -1,7 +1,7 @@
 /*
- * What a chapter is called inside a sentence (APPS-HUB-1; the website's src/lib/chapter-kinds.ts).
+ * What a chapter is called, on its own and inside a sentence (APPS-HUB-1; the website's src/lib/chapter-kinds.ts).
  * Who calls it: Home's Continue reading card, and later the reader and the story page.
- * What it calls next: the generated texts common.chapterKinds.inSentence.
+ * What it calls next: the generated texts common.chapterKinds.
  *
  * Only a plain chapter has a number; a prologue, an epilogue and the other kinds go by name
  * (CHAPTER-KINDS).
@@ -25,6 +25,21 @@ import tech.ghemotoc.ui.resources.common__chapterKinds__inSentence__part
 import tech.ghemotoc.ui.resources.common__chapterKinds__inSentence__preface
 import tech.ghemotoc.ui.resources.common__chapterKinds__inSentence__prologue
 import tech.ghemotoc.ui.resources.common__chapterKinds__inSentence__references
+import tech.ghemotoc.ui.resources.common__chapterKinds__names__acknowledgements
+import tech.ghemotoc.ui.resources.common__chapterKinds__names__afterword
+import tech.ghemotoc.ui.resources.common__chapterKinds__names__appendix
+import tech.ghemotoc.ui.resources.common__chapterKinds__names__authors_note
+import tech.ghemotoc.ui.resources.common__chapterKinds__names__chapter
+import tech.ghemotoc.ui.resources.common__chapterKinds__names__epilogue
+import tech.ghemotoc.ui.resources.common__chapterKinds__names__foreword
+import tech.ghemotoc.ui.resources.common__chapterKinds__names__glossary
+import tech.ghemotoc.ui.resources.common__chapterKinds__names__interlude
+import tech.ghemotoc.ui.resources.common__chapterKinds__names__introduction
+import tech.ghemotoc.ui.resources.common__chapterKinds__names__notes
+import tech.ghemotoc.ui.resources.common__chapterKinds__names__part
+import tech.ghemotoc.ui.resources.common__chapterKinds__names__preface
+import tech.ghemotoc.ui.resources.common__chapterKinds__names__prologue
+import tech.ghemotoc.ui.resources.common__chapterKinds__names__references
 
 /** The kind of a plain, numbered chapter. */
 const val NUMBERED_CHAPTER = "chapter"
@@ -51,3 +66,25 @@ private val namesInSentence: Map<String, StringResource> = mapOf(
 /** The name of [kind] inside a sentence; "the chapter" for a kind this version doesn't know. */
 fun chapterNameInSentence(kind: String): StringResource =
     namesInSentence[kind] ?: Res.string.common__chapterKinds__inSentence__chapter
+
+/** Each named kind's own name ("Prologue"). */
+private val names: Map<String, StringResource> = mapOf(
+    NUMBERED_CHAPTER to Res.string.common__chapterKinds__names__chapter,
+    "prologue" to Res.string.common__chapterKinds__names__prologue,
+    "epilogue" to Res.string.common__chapterKinds__names__epilogue,
+    "foreword" to Res.string.common__chapterKinds__names__foreword,
+    "preface" to Res.string.common__chapterKinds__names__preface,
+    "introduction" to Res.string.common__chapterKinds__names__introduction,
+    "afterword" to Res.string.common__chapterKinds__names__afterword,
+    "authors_note" to Res.string.common__chapterKinds__names__authors_note,
+    "appendix" to Res.string.common__chapterKinds__names__appendix,
+    "notes" to Res.string.common__chapterKinds__names__notes,
+    "glossary" to Res.string.common__chapterKinds__names__glossary,
+    "acknowledgements" to Res.string.common__chapterKinds__names__acknowledgements,
+    "references" to Res.string.common__chapterKinds__names__references,
+    "part" to Res.string.common__chapterKinds__names__part,
+    "interlude" to Res.string.common__chapterKinds__names__interlude,
+)
+
+/** The name of [kind] on its own; "Chapter" for a kind this version doesn't know. */
+fun chapterKindName(kind: String): StringResource = names[kind] ?: Res.string.common__chapterKinds__names__chapter

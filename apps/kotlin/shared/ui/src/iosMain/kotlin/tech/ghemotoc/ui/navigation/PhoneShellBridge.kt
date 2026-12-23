@@ -92,6 +92,8 @@ private fun hostedScreen(navigator: AppNavigator, screen: @Composable () -> Unit
             CompositionLocalProvider(
                 LocalAppNavigator provides navigator,
                 LocalGhemotocBackend provides backendForScreens,
+                // Apple's navigation bar has the Back button.
+                LocalDrawsBackButton provides false,
             ) {
                 screen()
             }

@@ -7,11 +7,9 @@
 package tech.ghemotoc.ui.home
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.aspectRatio
@@ -21,7 +19,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -30,12 +27,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.ScreenState
+import tech.ghemotoc.ui.components.PageEdge
+import tech.ghemotoc.ui.components.PageFoot
+import tech.ghemotoc.ui.components.PageSection
 import tech.ghemotoc.ui.components.PageTitle
 import tech.ghemotoc.ui.components.SectionHeading
 import tech.ghemotoc.ui.resources.Res
@@ -59,12 +58,6 @@ import tech.ghemotoc.ui.stories.timeAgo
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
-/** The page's side margin on a phone. */
-private val PageEdge = 16.dp
-
-/** Lines stay readable on a phone held sideways and a small tablet. */
-private val WidestContent = 720.dp
-
 /** The page for [state], always under its [title], so the title never jumps while content loads. */
 @Composable
 internal fun HomeList(state: ScreenState<HomeContent>, title: String, actions: HomeActions) {
@@ -73,10 +66,10 @@ internal fun HomeList(state: ScreenState<HomeContent>, title: String, actions: H
         item(key = "title") { PageTitle(title) }
         when (state) {
             ScreenState.Loading -> item(key = "loading") {
-                Section { LoadingPlaceholder(pageName = title) { HomeSkeleton() } }
+                PageSection { LoadingPlaceholder(pageName = title) { HomeSkeleton() } }
             }
             is ScreenState.Problem -> item(key = "problem") {
-                Section { CouldNotLoad(state.problem, failedTries, onTryAgain = actions.tryAgain) }
+                PageSection { CouldNotLoad(state.problem, failedTries, onTryAgain = actions.tryAgain) }
             }
             // Home always has something to say, so the loader never sends Empty.
             ScreenState.Empty -> item(key = "nothing") { NothingTrending() }
@@ -85,14 +78,7 @@ internal fun HomeList(state: ScreenState<HomeContent>, title: String, actions: H
                 is HomeContent.Visitor -> visitorSections(content, actions)
             }
         }
-        // Room to scroll the last line clear of the bars at the foot.
-        item(key = "foot") {
-            Spacer(
-                Modifier
-                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
-                    .height(24.dp),
-            )
-        }
+        item(key = "foot") { PageFoot() }
     }
 }
 
@@ -100,7 +86,7 @@ internal fun HomeList(state: ScreenState<HomeContent>, title: String, actions: H
 private fun LazyListScope.memberSections(content: HomeContent.Member, actions: HomeActions) {
     if (content.continueReading != null) {
         item(key = "continue") {
-            Section { ContinueReadingCard(content.continueReading, actions.openChapter) }
+            PageSection { ContinueReadingCard(content.continueReading, actions.openChapter) }
         }
     }
     if (content.newChapters.isEmpty()) {
@@ -109,7 +95,7 @@ private fun LazyListScope.memberSections(content: HomeContent.Member, actions: H
     }
     item(key = "new-heading") { NewChaptersHeading() }
     items(content.newChapters, key = { it.id }) { story ->
-        Section(top = 0) {
+        PageSection(top = 0) {
             StoryRow(story, meta = newChapterLine(story), onOpen = { actions.openStory(story.slug) })
         }
     }
@@ -124,7 +110,7 @@ private fun LazyListScope.visitorSections(content: HomeContent.Visitor, actions:
         }
     }
     item(key = "join") {
-        Section(top = 32) {
+        PageSection(top = 32) {
             Text(
                 stringResource(Res.string.appHome__joinLine),
                 style = MaterialTheme.typography.bodyMedium,
@@ -142,20 +128,6 @@ private fun LazyListScope.trendingSection(stories: List<StoryCardAnswer>, action
         } else {
             Shelf(stringResource(Res.string.common__website__trending), stories, actions)
         }
-    }
-}
-
-/** A part of the page: inside the margins, clear of a camera at the side, never too wide. */
-@Composable
-private fun Section(top: Int = 16, content: @Composable () -> Unit) {
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .padding(start = PageEdge, end = PageEdge, top = top.dp),
-        contentAlignment = Alignment.TopCenter,
-    ) {
-        Box(Modifier.widthIn(max = WidestContent).fillMaxWidth()) { content() }
     }
 }
 
@@ -177,7 +149,7 @@ private fun Shelf(title: String, stories: List<StoryCardAnswer>, actions: HomeAc
 /** "New chapters", and whose they are. */
 @Composable
 private fun NewChaptersHeading() {
-    Section(top = 24) {
+    PageSection(top = 24) {
         Column {
             SectionHeading(stringResource(Res.string.appHome__newChapters))
             Text(
@@ -192,7 +164,7 @@ private fun NewChaptersHeading() {
 /** The Trending section on a quiet week. */
 @Composable
 private fun NothingTrending() {
-    Section(top = 24) {
+    PageSection(top = 24) {
         Text(
             stringResource(Res.string.common__website__noTrendingYet),
             style = MaterialTheme.typography.bodyMedium,

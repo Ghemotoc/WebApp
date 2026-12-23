@@ -112,6 +112,7 @@ class ReportFlowTest {
             DataProblem.NotAllowed to ReportFailure.SignedOut,
             DataProblem.Refused to ReportFailure.Refused,
             DataProblem.TooMany to ReportFailure.TooMany,
+            DataProblem.Paused to ReportFailure.Paused,
             DataProblem.Offline to ReportFailure.Unreachable,
         )
         flow.pickReason(ReportReason.INSULTS)

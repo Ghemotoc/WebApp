@@ -1,7 +1,7 @@
 /*
  * Reads what Home shows from the database (APPS-HUB-1).
  * Who calls it: HomeLoader.
- * What it calls next: my_discover_cards() and browse_stories(), the functions behind the
+ * What it calls next: my_discover_cards(), browse_stories() and the member's reading languages, behind the
  * website's Home and Discover. They already leave out ratings above the reader's age, blocked
  * writers and stories staff hid, so the app adds no rule of its own (CLAUDE.md rule 18).
  */
@@ -13,6 +13,7 @@ import tech.ghemotoc.core.database.BrowseStoriesRpc
 import tech.ghemotoc.core.database.MyDiscoverCardsRpc
 import tech.ghemotoc.data.DataResult
 import tech.ghemotoc.data.DatabaseCalls
+import tech.ghemotoc.data.ReadingLanguagesRepository
 import tech.ghemotoc.data.call
 import tech.ghemotoc.data.map
 import tech.ghemotoc.ui.stories.StoryCardAnswer
@@ -26,6 +27,8 @@ private const val ENGLISH = "en"
 
 /** Reads Home's lists. */
 class HomeRepository(private val calls: DatabaseCalls) {
+    private val readingLanguages = ReadingLanguagesRepository(calls)
+
     /**
      * Home for the signed-in member.
      *
@@ -48,8 +51,18 @@ class HomeRepository(private val calls: DatabaseCalls) {
         if (newChapters.isNotEmpty()) {
             return@coroutineScope DataResult.Success(HomeContent.Member(continueReading, newChapters, emptyList()))
         }
-        stories(kind = "trending", languages = memberLanguages(interfaceLanguage))
+        stories(kind = "trending", languages = languagesToRead(interfaceLanguage))
             .map { trending -> HomeContent.Member(continueReading, emptyList(), trending) }
+    }
+
+    /**
+     * The languages the member picked in Settings, or the app's default when none is picked. A
+     * pick that can't be read also gives the default: trending stories are better than none.
+     */
+    private suspend fun languagesToRead(interfaceLanguage: String): String {
+        val answer = readingLanguages.mine()
+        val picked = if (answer is DataResult.Success) answer.value else emptyList()
+        return picked.joinToString(",").ifEmpty { defaultLanguages(interfaceLanguage) }
     }
 
     /** Home for someone who isn't signed in: trending and completed stories in the app's language. */
@@ -76,8 +89,8 @@ class HomeRepository(private val calls: DatabaseCalls) {
 }
 
 /**
- * The languages a member reads in until the app can read their saved choice: a Romanian
- * interface adds English, as on the website (src/features/language/api/readingLanguages.ts).
+ * The languages for a member who picked none: a Romanian interface adds English, as on the
+ * website (src/features/language/api/readingLanguages.ts).
  */
-internal fun memberLanguages(interfaceLanguage: String): String =
+internal fun defaultLanguages(interfaceLanguage: String): String =
     if (interfaceLanguage == ROMANIAN) "$ROMANIAN,$ENGLISH" else interfaceLanguage

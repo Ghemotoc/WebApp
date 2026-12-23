@@ -1,0 +1,128 @@
+/*
+ * Reads a story with the reader's shelf, place and follow, and saves what they change
+ * (APPS-HUB-2; the website's src/features/library/api/library.ts and people/api/follows.ts).
+ * Who calls it: StoryPageLoader.
+ * What it calls next: get_story_page() through StoryRepository, and the library, follow and
+ * confirm functions. They hold every rule about who may see or change what (CLAUDE.md, Apps).
+ */
+package tech.ghemotoc.ui.story
+
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.serialization.builtins.nullable
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import tech.ghemotoc.core.api.StoryPageAnswer
+import tech.ghemotoc.core.database.ConfirmHistoricalDocumentRpc
+import tech.ghemotoc.core.database.ConfirmMatureContentRpc
+import tech.ghemotoc.core.database.FollowStoryRpc
+import tech.ghemotoc.core.database.LibraryShelf
+import tech.ghemotoc.core.database.SetLibraryShelfRpc
+import tech.ghemotoc.core.database.StoryFollowStateRpc
+import tech.ghemotoc.core.database.StoryLibraryStateRpc
+import tech.ghemotoc.data.DataJson
+import tech.ghemotoc.data.DataResult
+import tech.ghemotoc.data.DatabaseCalls
+import tech.ghemotoc.data.StoryRepository
+import tech.ghemotoc.data.call
+import tech.ghemotoc.data.map
+
+/**
+ * The historical-document words as the reader saw them. The record keeps them without the work's
+ * name (GDPR art. 9: which works a person opens can reveal political opinions).
+ */
+data class HistoricalAcceptance(val textVersion: String, val locale: String, val shownText: String)
+
+/** Reads and changes one story for one reader. */
+class StoryPageRepository(private val calls: DatabaseCalls, private val visit: VisitAnswers) {
+    private val stories = StoryRepository(calls)
+
+    /**
+     * The story, and for a member their shelf, place and follow.
+     *
+     * @return the content, or the first problem: a page that lost the reader's place without
+     *   saying so would send them back to chapter one.
+     */
+    suspend fun page(storySlug: String, isMember: Boolean): DataResult<StoryPageContent> = coroutineScope {
+        // Step 1: the story itself; a visitor has nothing more to read.
+        val story = when (val answer = stories.storyPage(storySlug)) {
+            is DataResult.Failure -> return@coroutineScope answer
+            is DataResult.Success -> answer.value
+        }
+        if (!isMember) return@coroutineScope DataResult.Success(contentFor(story, isMember, null, null))
+
+        // Step 2: the member's own part, side by side.
+        val library = async { library(storySlug) }
+        val follow = async { follow(storySlug) }
+        val libraryAnswer = library.await()
+        val followAnswer = follow.await()
+        if (libraryAnswer is DataResult.Failure) return@coroutineScope libraryAnswer
+        followAnswer.map { contentFor(story, isMember, (libraryAnswer as DataResult.Success).value, it) }
+    }
+
+    /** Puts the parts together, with the question in front of the work when there is one. */
+    private fun contentFor(story: StoryPageAnswer, isMember: Boolean, library: StoryLibrary?, follow: StoryFollow?) =
+        StoryPageContent(story, isMember, library, follow, gateFor(story, isMember, visit))
+
+    /** The member's shelf and place. */
+    private suspend fun library(storySlug: String): DataResult<StoryLibrary?> = calls.call(
+        StoryLibraryStateRpc.NAME,
+        StoryLibraryStateRpc.Args(storySlug),
+        StoryLibraryStateRpc.Args.serializer(),
+        StoryLibrary.serializer().nullable,
+    )
+
+    /** Whether the member follows the story. */
+    private suspend fun follow(storySlug: String): DataResult<StoryFollow?> = calls.call(
+        StoryFollowStateRpc.NAME,
+        StoryFollowStateRpc.Args(storySlug),
+        StoryFollowStateRpc.Args.serializer(),
+        StoryFollow.serializer().nullable,
+    )
+
+    /** Puts the story on [shelf], or takes it off with null; answers the shelf it is on now. */
+    suspend fun setShelf(storySlug: String, shelf: LibraryShelf?): DataResult<LibraryShelf?> {
+        // The generated Args can't hold the null that takes a story off, so this one is built here.
+        val args = buildJsonObject {
+            put("story_slug", JsonPrimitive(storySlug))
+            put(
+                "wanted_shelf",
+                if (shelf == null) JsonNull else DataJson.encodeToJsonElement(LibraryShelf.serializer(), shelf),
+            )
+        }
+        return calls.call(SetLibraryShelfRpc.NAME, args, StoryLibrary.serializer()).map { it.shelf }
+    }
+
+    /** Follows or unfollows the story; a block leaves it "not following" without a word. */
+    suspend fun setFollow(storySlug: String, shouldFollow: Boolean): DataResult<StoryFollow> = calls.call(
+        FollowStoryRpc.NAME,
+        FollowStoryRpc.Args(shouldFollow = shouldFollow, storySlug = storySlug),
+        FollowStoryRpc.Args.serializer(),
+        StoryFollow.serializer(),
+    )
+
+    /**
+     * Keeps the answer to the question in front of the work: a member's once for the account, a
+     * visitor's until the app closes.
+     *
+     * @param acceptance the words accepted, for a historical document; null for the 18+ question.
+     */
+    suspend fun answerGate(isMember: Boolean, acceptance: HistoricalAcceptance?): DataResult<Unit> {
+        if (!isMember) {
+            visit.remember(isHistorical = acceptance != null)
+            return DataResult.Success(Unit)
+        }
+        if (acceptance == null) return calls.call(ConfirmMatureContentRpc.NAME, null, ConfirmMatureContentRpc.result)
+        return calls.call(
+            ConfirmHistoricalDocumentRpc.NAME,
+            ConfirmHistoricalDocumentRpc.Args(
+                locale = acceptance.locale,
+                shownText = acceptance.shownText,
+                textVersion = acceptance.textVersion,
+            ),
+            ConfirmHistoricalDocumentRpc.Args.serializer(),
+            ConfirmHistoricalDocumentRpc.result,
+        )
+    }
+}

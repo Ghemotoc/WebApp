@@ -25,6 +25,16 @@ sealed interface AppRoute {
         override val key: String get() = "$STORY/$storySlug"
     }
 
+    /** About this story: the blurb and the facts. @property storySlug the story. */
+    data class StoryAbout(val storySlug: String) : AppRoute {
+        override val key: String get() = "$STORY_ABOUT/$storySlug"
+    }
+
+    /** A story's contents: every chapter. @property storySlug the story. */
+    data class StoryContents(val storySlug: String) : AppRoute {
+        override val key: String get() = "$STORY_CONTENTS/$storySlug"
+    }
+
     /** One chapter in the reader. @property storySlug the story; @property chapterCode the chapter's code. */
     data class Chapter(val storySlug: String, val chapterCode: String) : AppRoute {
         override val key: String get() = "$CHAPTER/$storySlug/$chapterCode"
@@ -42,6 +52,8 @@ sealed interface AppRoute {
 
     companion object {
         private const val STORY = "story"
+        private const val STORY_ABOUT = "story-about"
+        private const val STORY_CONTENTS = "story-contents"
         private const val CHAPTER = "chapter"
         private const val WRITER = "writer"
         private const val SETTINGS = "settings"
@@ -63,6 +75,8 @@ sealed interface AppRoute {
             if (values.any { it.isEmpty() }) return null
             return when {
                 kind == STORY && values.size == 1 -> Story(storySlug = values[0])
+                kind == STORY_ABOUT && values.size == 1 -> StoryAbout(storySlug = values[0])
+                kind == STORY_CONTENTS && values.size == 1 -> StoryContents(storySlug = values[0])
                 kind == CHAPTER && values.size == 2 -> Chapter(storySlug = values[0], chapterCode = values[1])
                 kind == WRITER && values.size == 1 -> Writer(handle = values[0])
                 kind == SETTINGS && values.isEmpty() -> Settings

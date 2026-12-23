@@ -69,7 +69,7 @@ fun StoryRow(story: StoryCardAnswer, meta: String, onOpen: () -> Unit, modifier:
 
 /** An arrow that points the way reading goes; decoration, so screen readers skip it. */
 @Composable
-private fun ForwardArrow() {
+internal fun ForwardArrow() {
     val isRightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
     Icon(
         GhemotocIcons.ArrowRight,

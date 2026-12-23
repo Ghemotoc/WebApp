@@ -11,6 +11,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import tech.ghemotoc.ui.story.AboutStoryScreen
+import tech.ghemotoc.ui.story.ContentsScreen
+import tech.ghemotoc.ui.story.StoryScreen
 
 /**
  * Draws one pushed screen.
@@ -22,7 +25,9 @@ import androidx.compose.ui.Modifier
 fun RouteScreen(route: AppRoute, modifier: Modifier = Modifier) {
     // Each branch is the entry point an area builder replaces with its screen.
     when (route) {
-        is AppRoute.Story -> EmptyRouteScreen(modifier)
+        is AppRoute.Story -> StoryScreen(route.storySlug, modifier)
+        is AppRoute.StoryAbout -> AboutStoryScreen(route.storySlug, modifier)
+        is AppRoute.StoryContents -> ContentsScreen(route.storySlug, modifier)
         is AppRoute.Chapter -> EmptyRouteScreen(modifier)
         is AppRoute.Writer -> EmptyRouteScreen(modifier)
         AppRoute.Settings -> EmptyRouteScreen(modifier)
