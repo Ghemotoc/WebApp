@@ -38,6 +38,7 @@ import {
   type DatabaseSettings,
   type LinkCard,
 } from './link-preview.ts';
+import { readForPage } from './page-read.ts';
 
 /** A public thread's words for its page's description: its title, its space and their language. */
 export interface SpaceHeadThread {
@@ -137,15 +138,19 @@ export async function fetchSpaceHead(
   threadNumber: number | null,
 ): Promise<SpaceHead> {
   // Step 1: call the public read through Supabase's REST endpoint, as a visitor (the anon key).
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/space_search_head`, {
-    method: 'POST',
-    headers: {
-      apikey: settings.anonKey,
-      Authorization: `Bearer ${settings.anonKey}`,
-      'Content-Type': 'application/json',
+  const response = await readForPage(
+    settings,
+    `${settings.supabaseUrl}/rest/v1/rpc/space_search_head`,
+    {
+      method: 'POST',
+      headers: {
+        apikey: settings.anonKey,
+        Authorization: `Bearer ${settings.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ wanted_slug: spaceSlug, wanted_thread_number: threadNumber }),
     },
-    body: JSON.stringify({ wanted_slug: spaceSlug, wanted_thread_number: threadNumber }),
-  });
+  );
   if (!response.ok) throw new Error(`space_search_head answered ${response.status}`);
   // Step 2: anything but a clear yes counts as no; the card is only ever a drawn picture.
   const row = (await response.json()) as SpaceHeadRow | null;
@@ -189,9 +194,11 @@ export async function handleSpacePage(request: Request, host: SpaceHeadHost): Pr
   if (spaceSlug === null || !page.ok) return page;
   // Step 2: ask about the space; an error counts as "not listed" with no card.
   let head: SpaceHead = { indexable: false, card: null, description: null, thread: null };
+  let isStandIn = false;
   try {
     head = await host.findHead(spaceSlug, parseThreadNumber(pathname));
   } catch {
+    isStandIn = true;
     console.warn('Space head: the database could not be reached; the page went out as noindex.');
   }
   if (!changesHead(head)) return page;
@@ -204,6 +211,8 @@ export async function handleSpacePage(request: Request, host: SpaceHeadHost): Pr
   headers.delete('Content-Length');
   headers.delete('ETag');
   if (!head.indexable) headers.set('X-Robots-Tag', 'noindex');
+  // Not kept, so the next visit asks the database again (page-read.ts).
+  if (isStandIn) headers.set('Cache-Control', 'no-store');
   const withHead = injectIntoHead(html, null, tags.join('\n    '));
   return new Response(injectIntoRoot(withHead, threadHeadingHtml(head)), {
     status: page.status,

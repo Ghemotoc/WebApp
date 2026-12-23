@@ -34,6 +34,7 @@ import {
 } from '../src/lib/searchWords';
 import { fallbackPlace, pathAtPlace } from '../src/lib/websitePlace';
 import type { DatabaseSettings } from './link-preview.ts';
+import { readForCrawlerFile } from './page-read.ts';
 
 /** The longest line under a link: enough for a summary, short enough to scan. */
 const LINE_LONGEST = 200;
@@ -382,7 +383,7 @@ export function databaseLlmsHost(
   return {
     fetchIndexHtml,
     callFunction: async (name, body) => {
-      const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/${name}`, {
+      const response = await readForCrawlerFile(`${settings.supabaseUrl}/rest/v1/rpc/${name}`, {
         method: 'POST',
         headers: {
           apikey: settings.anonKey,

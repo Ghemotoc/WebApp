@@ -11,6 +11,7 @@
  */
 import { fetchLandingPreview, handleLandingLink } from '../../server/landing-preview';
 import { withSecurityHeaders } from '../../server/security-headers';
+import { pageReadLimit } from '../../server/page-read';
 
 /** What Cloudflare passes to a Pages Function; only these parts are used. */
 interface PagesContext {
@@ -38,6 +39,7 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
         {
           supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
           anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
+          giveUp: pageReadLimit(),
         },
         slug,
         language,

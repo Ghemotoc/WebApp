@@ -18,6 +18,7 @@
  */
 import { seriesPageHeadWords } from '../src/lib/pageHeadWords';
 import type { DatabaseSettings } from './link-preview.ts';
+import { readForPage, standInPage } from './page-read.ts';
 import {
   pageNotIndexed,
   pageWithHead,
@@ -79,15 +80,19 @@ export async function fetchSeriesHead(
   seriesSlug: string,
 ): Promise<SeriesHeadFacts | null> {
   // Step 1: the same read the series page makes, as a visitor (the anon key).
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/public_series`, {
-    method: 'POST',
-    headers: {
-      apikey: settings.anonKey,
-      Authorization: `Bearer ${settings.anonKey}`,
-      'Content-Type': 'application/json',
+  const response = await readForPage(
+    settings,
+    `${settings.supabaseUrl}/rest/v1/rpc/public_series`,
+    {
+      method: 'POST',
+      headers: {
+        apikey: settings.anonKey,
+        Authorization: `Bearer ${settings.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ series_slug: seriesSlug }),
     },
-    body: JSON.stringify({ series_slug: seriesSlug }),
-  });
+  );
   if (!response.ok) throw new Error(`public_series answered ${response.status}`);
   // Step 2: "not_found" (or a series with no name or no books) has no head.
   const row = (await response.json()) as PublicSeriesRow | null;
@@ -176,7 +181,7 @@ export async function handleSeriesPage(request: Request, host: SeriesHeadHost): 
     facts = await host.findHead(slug);
   } catch {
     console.warn('Series head: the database could not be reached; the page went out unchanged.');
-    return new Response(read.html, answer);
+    return standInPage(read.html, answer.status, answer.headers);
   }
   // Step 3: no series for visitors: not indexable; otherwise the head.
   if (facts === null) return pageNotIndexed(read.html, answer);
