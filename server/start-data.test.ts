@@ -189,12 +189,22 @@ describe('the pages that go out without the answers', () => {
   });
 
   it('everyone, for a minute after a database that did not answer', async () => {
-    vi.useFakeTimers();
+    // The clock is ours; setImmediate stays real, because signing the country takes real time that a
+    // fake clock can't wait for.
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
     const database = vi.fn(() => new Promise<Response>(() => undefined));
     vi.stubGlobal('fetch', database);
+    /** Waits until the page's reads have left: the database was asked more often than this. */
+    const untilAskedMoreThan = async (times: number) => {
+      while (database.mock.calls.length <= times) {
+        await new Promise((resolve) => setImmediate(resolve));
+      }
+      await new Promise((resolve) => setImmediate(resolve));
+    };
 
     // Step 1: the first page waits its 0.6 seconds and goes out without answers.
     const first = startDataFor(pageRequest('/c/about'), host).intoPage(builtPage());
+    await untilAskedMoreThan(0);
     await vi.advanceTimersByTimeAsync(600);
     expect((await first).status).toBe(200);
     // Step 2: the next page asks nothing.
@@ -205,6 +215,7 @@ describe('the pages that go out without the answers', () => {
     // Step 3: after the minute the server tries again.
     await vi.advanceTimersByTimeAsync(1_000);
     const later = startDataFor(pageRequest('/c/about'), host).intoPage(builtPage());
+    await untilAskedMoreThan(asked);
     await vi.advanceTimersByTimeAsync(600);
     await later;
     expect(database.mock.calls.length).toBeGreaterThan(asked);
