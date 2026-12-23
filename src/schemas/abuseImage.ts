@@ -21,22 +21,45 @@ export const abuseImageRequestSchema = z.object({
 /** A checked request. */
 export type AbuseImageRequest = z.infer<typeof abuseImageRequestSchema>;
 
+/** Where a suspected abuse image's file is, for "Try again" when it couldn't be deleted (S1-E10-27). */
+export const abuseImageFileSchema = z.object({
+  /** One of our buckets: small letters and hyphens only. */
+  bucket: z.string().regex(/^[a-z-]{1,63}$/),
+  /** No empty, "." or ".." part, so the address can only name one file in that bucket. */
+  path: z
+    .string()
+    .max(1024)
+    .refine((path) => path.split('/').every((part) => !['', '.', '..'].includes(part))),
+});
+
+/** One such file. */
+export type AbuseImageFile = z.infer<typeof abuseImageFileSchema>;
+
 /**
- * The answer when the record is saved, as admin_reject_abuse_image() gives it. A staff account can't
+ * What the database answers when the record is saved, as admin_reject_abuse_image() gives it. A staff account can't
  * be closed here, so the page must say that it is still open (Nora, SAFETY, 23 Dec 2026).
  */
-export const abuseImageOutcomeSchema = z.object({
+export const abuseImageRecordSchema = z.object({
   /** True when this press closed the account; false when it was closed before, or is a staff account. */
   accountClosed: z.boolean(),
   uploaderIsStaff: z.boolean(),
 });
 
-/** What happened to the uploader's account. */
+/** What the database did to the uploader's account. */
+export type AbuseImageRecord = z.infer<typeof abuseImageRecordSchema>;
+
+/** The server's answer: the same, and the file when it couldn't be deleted (S1-E10-27). */
+export const abuseImageOutcomeSchema = abuseImageRecordSchema.extend({
+  undeletedFile: abuseImageFileSchema.nullable(),
+});
+
+/** What the step did. */
 export type AbuseImageOutcome = z.infer<typeof abuseImageOutcomeSchema>;
 
 /**
  * Why the step didn't finish. `hidden_not_recorded` is the one a moderator must act on: nobody sees
  * the picture any more, but its record isn't saved, so the file is kept until they press again.
+ * `file_not_deleted` answers only "Try again": the file is still there (S1-E10-27).
  */
 export const abuseImageFailures = [
   'invalid',
@@ -45,6 +68,7 @@ export const abuseImageFailures = [
   'refused',
   'unreachable',
   'hidden_not_recorded',
+  'file_not_deleted',
 ] as const;
 
 /** One reason the step didn't finish. */

@@ -3,7 +3,7 @@
  * S1-E10-13a; decided 23 Oct 2026, Q9b: all ten, Romania first).
  *
  * The list and the names come from lib/countries.ts (the browser's own names, in the page's
- * language). Who shows it: SafetyContactsBlock.
+ * language). Who shows it: SafetyContactsBlock and SafetyContactNotes.
  */
 import { useTranslation } from 'react-i18next';
 
