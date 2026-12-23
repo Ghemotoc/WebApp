@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import tech.ghemotoc.ui.home.HomeScreen
+import tech.ghemotoc.ui.library.LibraryScreen
 import tech.ghemotoc.ui.profile.ProfileRoot
 
 /**
@@ -27,7 +28,7 @@ fun TabRoot(destination: TopLevelDestination, modifier: Modifier = Modifier) {
     // Each branch is the entry point an area builder replaces with its screen.
     when (destination) {
         TopLevelDestination.Home -> HomeScreen(modifier)
-        TopLevelDestination.Library -> EmptyRoot(modifier)
+        TopLevelDestination.Library -> LibraryScreen(modifier)
         TopLevelDestination.Write -> EmptyRoot(modifier)
         TopLevelDestination.Profile -> ProfileRoot(modifier)
     }

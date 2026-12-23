@@ -26,12 +26,16 @@ internal class BackendServices(
     val connection: ConnectionSource,
     val leakedHashes: LeakedHashSource,
     val tables: TableReads,
+    val visitor: VisitorAnswers = VisitorAnswers(),
 )
 
 /** The repositories every screen reads from, over one Supabase client. */
 class GhemotocBackend private constructor(services: BackendServices) {
     /** The sign-in state, and signing out. */
     val session: SessionRepository = services.session
+
+    /** What a visitor answered on age and historical-document questions, while the app runs. */
+    val visitor: VisitorAnswers = services.visitor
 
     /** Database functions, for repositories area builders add. */
     val calls: DatabaseCalls = services.calls
@@ -74,14 +78,17 @@ class GhemotocBackend private constructor(services: BackendServices) {
                 install(Postgrest)
                 install(Storage)
             }
+            // One set of answers: the reader's questions write it and every database call reads it.
+            val visitor = VisitorAnswers()
             val services = BackendServices(
                 session = SupabaseSessionRepository(client),
-                calls = SupabaseDatabaseCalls(client),
+                calls = SupabaseDatabaseCalls(client, visitor),
                 auth = SupabaseAuthCalls(client),
                 files = SupabaseFileAddresses(client),
                 connection = WebsiteConnectionSource(),
                 leakedHashes = WebsiteLeakedHashSource(),
                 tables = SupabaseTableReads(client),
+                visitor = visitor,
             )
             return GhemotocBackend(services)
         }

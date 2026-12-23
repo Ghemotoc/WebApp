@@ -55,6 +55,26 @@ sealed interface AppRoute {
         override val key: String get() = FINISH_JOINING
     }
 
+    /** One bookshelf (C02). @property shelfId the shelf's ID, as reading_list() takes it. */
+    data class Shelf(val shelfId: String) : AppRoute {
+        override val key: String get() = "$SHELF/$shelfId"
+    }
+
+    /** Edit shelf (X20). @property shelfId the shelf's ID. */
+    data class EditShelf(val shelfId: String) : AppRoute {
+        override val key: String get() = "$EDIT_SHELF/$shelfId"
+    }
+
+    /** A Library list that fills by itself. @property listName "reading", "saved" or "finished". */
+    data class LibraryList(val listName: String) : AppRoute {
+        override val key: String get() = "$LIBRARY_LIST/$listName"
+    }
+
+    /** The writers, stories, genres and tags the member follows. */
+    data object Following : AppRoute {
+        override val key: String get() = FOLLOWING
+    }
+
     companion object {
         private const val STORY = "story"
         private const val CHAPTER = "chapter"
@@ -63,10 +83,14 @@ sealed interface AppRoute {
         private const val LOG_IN = "log-in"
         private const val JOIN = "join"
         private const val FINISH_JOINING = "finish-joining"
+        private const val SHELF = "shelf"
+        private const val EDIT_SHELF = "edit-shelf"
+        private const val LIBRARY_LIST = "library-list"
+        private const val FOLLOWING = "following"
 
         /** The routes that are one word. */
         private val plainRoutes: Map<String, AppRoute> by lazy {
-            listOf(Settings, LogIn, Join, FinishJoining).associateBy { it.key }
+            listOf(Settings, LogIn, Join, FinishJoining, Following).associateBy { it.key }
         }
 
         /**
@@ -85,12 +109,21 @@ sealed interface AppRoute {
             // Step 2: each kind needs exactly its own number of non-empty parts.
             if (values.any { it.isEmpty() }) return null
             return when {
-                kind == STORY && values.size == 1 -> Story(storySlug = values[0])
-                kind == CHAPTER && values.size == 2 -> Chapter(storySlug = values[0], chapterCode = values[1])
-                kind == WRITER && values.size == 1 -> Writer(handle = values[0])
                 values.isEmpty() -> plainRoutes[kind]
+                values.size == 1 -> routeWithOnePart(kind, values[0])
+                kind == CHAPTER && values.size == 2 -> Chapter(storySlug = values[0], chapterCode = values[1])
                 else -> null
             }
+        }
+
+        /** The routes made of their kind and one part. */
+        private fun routeWithOnePart(kind: String, value: String): AppRoute? = when (kind) {
+            STORY -> Story(storySlug = value)
+            WRITER -> Writer(handle = value)
+            SHELF -> Shelf(shelfId = value)
+            EDIT_SHELF -> EditShelf(shelfId = value)
+            LIBRARY_LIST -> LibraryList(listName = value)
+            else -> null
         }
     }
 }

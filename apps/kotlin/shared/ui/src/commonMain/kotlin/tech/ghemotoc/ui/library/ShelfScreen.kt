@@ -1,0 +1,169 @@
+/*
+ * One bookshelf (APPS-LIB-1; boards C02, C02b and C02c).
+ * Who calls it: RouteScreen, for the route Shelf.
+ * What it calls next: ShelfViewModel; Edit shelf and the story page.
+ *
+ * Share waits for the story page, which brings the phone's own share sheet.
+ */
+package tech.ghemotoc.ui.library
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import org.jetbrains.compose.resources.stringResource
+import tech.ghemotoc.ui.components.LinkButton
+import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.navigation.AppRoute
+import tech.ghemotoc.ui.navigation.LocalAppNavigator
+import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appLibrary__edit
+import tech.ghemotoc.ui.resources.appLibrary__moveToAnother
+import tech.ghemotoc.ui.resources.appLibrary__moved
+import tech.ghemotoc.ui.resources.appLibrary__openStory
+import tech.ghemotoc.ui.resources.appLibrary__removeFrom
+import tech.ghemotoc.ui.resources.appLibrary__removed
+import tech.ghemotoc.ui.resources.appLibrary__undo
+import tech.ghemotoc.ui.resources.library__lists__page__emptyTitle
+import tech.ghemotoc.ui.resources.library__lists__seenBy__onlyYou
+import tech.ghemotoc.ui.resources.library__title
+import tech.ghemotoc.ui.signin.PageHeading
+import tech.ghemotoc.ui.signin.PageText
+import tech.ghemotoc.ui.state.SkeletonBlock
+import tech.ghemotoc.ui.stories.SHELF_COVER_WIDTH
+import tech.ghemotoc.ui.stories.StoryCardAnswer
+import tech.ghemotoc.ui.stories.metaLine
+
+/**
+ * The page.
+ *
+ * @param shelfId which shelf.
+ * @param modifier size and padding from the frame.
+ */
+@Composable
+fun ShelfScreen(shelfId: String, modifier: Modifier = Modifier) {
+    val backend = LocalGhemotocBackend.current
+    val navigator = LocalAppNavigator.current
+    val model = viewModel(key = "shelf-$shelfId") { ShelfViewModel(backend, shelfId) }.model
+    val state by model.loader.state.collectAsStateWithLifecycle()
+    val isGone by model.isGone.collectAsStateWithLifecycle()
+    var moving by remember { mutableStateOf<StoryCardAnswer?>(null) }
+
+    // Back from Edit shelf, the name or the stories may have changed, or the shelf is deleted.
+    RefreshOnReturn(model.loader)
+    LaunchedEffect(isGone) { if (isGone) navigator.back() }
+    PushedPage(modifier) {
+        LibraryPage(state, stringResource(Res.string.library__title), model.loader::tryAgain, { ShelfSkeleton() }) {
+            ShelfPage(it, model, onMove = { story -> moving = story })
+        }
+        NoticeBar(model, Modifier.align(Alignment.BottomCenter))
+    }
+    moving?.let { story -> MoveSheet(story, model, onClose = { moving = null }) }
+}
+
+/** The shelf's facts and its covers. */
+@Composable
+private fun ShelfPage(content: ShelfContent, model: ShelfModel, onMove: (StoryCardAnswer) -> Unit) {
+    val navigator = LocalAppNavigator.current
+    val shelf = content.shelf
+    val openStory: (StoryCardAnswer) -> Unit = { navigator.open(AppRoute.Story(it.slug)) }
+    val openWords = stringResource(Res.string.appLibrary__openStory)
+    val moveWords = stringResource(Res.string.appLibrary__moveToAnother)
+    val removeWords = stringResource(Res.string.appLibrary__removeFrom, shelf.name)
+    StoryGrid(
+        pile = content.pile,
+        header = { ShelfHeader(shelf, onEdit = { navigator.open(AppRoute.EditShelf(shelf.id)) }) },
+        onOpen = openStory,
+        menuLabel = moveWords,
+        menuFor = { story ->
+            // Someone else's public shelf is only for reading.
+            if (!shelf.isOwn) {
+                emptyList()
+            } else {
+                listOf(
+                    CoverChoiceInMenu(openWords) { openStory(story) },
+                    CoverChoiceInMenu(moveWords) { onMove(story) },
+                    CoverChoiceInMenu(removeWords, isWarning = true) { model.remove(story) },
+                )
+            }
+        },
+        onMore = model::loadMore,
+    )
+}
+
+/** Name, facts, Edit for its owner, and a line when nothing is on it. */
+@Composable
+private fun ShelfHeader(shelf: ShelfAnswer, onEdit: () -> Unit) {
+    Column(Modifier.padding(top = 16.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Box(Modifier.weight(1f)) { PageHeading(shelf.name) }
+            if (shelf.isOwn) LinkButton(stringResource(Res.string.appLibrary__edit), onEdit)
+        }
+        val onlyYou = if (shelf.isPublic) null else stringResource(Res.string.library__lists__seenBy__onlyYou)
+        MetaText(metaLine(shelfFacts(shelf), onlyYou))
+        if (shelf.storyCount == 0) {
+            Box(Modifier.padding(top = 24.dp)) {
+                PageText(stringResource(Res.string.library__lists__page__emptyTitle))
+            }
+        }
+    }
+}
+
+/** The bar at the foot: what happened, with Undo after a removal. */
+@Composable
+private fun NoticeBar(model: ShelfModel, modifier: Modifier) {
+    val notice by model.notice.collectAsStateWithLifecycle()
+    val host = remember { SnackbarHostState() }
+    val words = notice?.let { noticeWords(it) }
+    val undo = stringResource(Res.string.appLibrary__undo)
+    LaunchedEffect(notice) {
+        val shown = notice ?: return@LaunchedEffect
+        val removed = shown as? ShelfNotice.Removed
+        val answer = host.showSnackbar(
+            message = words.orEmpty(),
+            actionLabel = if (removed != null) undo else null,
+            duration = SnackbarDuration.Long,
+        )
+        if (removed != null && answer == SnackbarResult.ActionPerformed) model.undo(removed) else model.noticeShown()
+    }
+    SnackbarHost(host, modifier)
+}
+
+/** What the bar says. */
+@Composable
+private fun noticeWords(notice: ShelfNotice): String = when (notice) {
+    is ShelfNotice.Removed -> stringResource(Res.string.appLibrary__removed, notice.storyTitle, notice.shelfName)
+    is ShelfNotice.Moved -> stringResource(Res.string.appLibrary__moved, notice.storyTitle, notice.shelfName)
+    is ShelfNotice.Failed -> stringResource(notice.why.words)
+}
+
+/** Grey blocks in the shape of the name and two rows of covers. */
+@Composable
+private fun ColumnScope.ShelfSkeleton() {
+    SkeletonBlock(Modifier.fillMaxWidth(0.6f).height(32.dp))
+    repeat(2) {
+        Row(Modifier.fillMaxWidth().padding(top = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            repeat(3) { SkeletonBlock(Modifier.width(SHELF_COVER_WIDTH).height(SHELF_COVER_WIDTH * 1.5f)) }
+        }
+    }
+}

@@ -11,6 +11,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import tech.ghemotoc.ui.library.EditShelfScreen
+import tech.ghemotoc.ui.library.FollowingScreen
+import tech.ghemotoc.ui.library.LibraryListScreen
+import tech.ghemotoc.ui.library.ShelfScreen
 import tech.ghemotoc.ui.signin.SignInPage
 import tech.ghemotoc.ui.signin.SignInScreen
 
@@ -31,6 +35,10 @@ fun RouteScreen(route: AppRoute, modifier: Modifier = Modifier) {
         AppRoute.LogIn -> SignInScreen(SignInPage.LogIn, modifier)
         AppRoute.Join -> SignInScreen(SignInPage.Join, modifier)
         AppRoute.FinishJoining -> SignInScreen(SignInPage.Finish, modifier)
+        is AppRoute.Shelf -> ShelfScreen(route.shelfId, modifier)
+        is AppRoute.EditShelf -> EditShelfScreen(route.shelfId, modifier)
+        is AppRoute.LibraryList -> LibraryListScreen(route.listName, modifier)
+        AppRoute.Following -> FollowingScreen(modifier)
     }
 }
 

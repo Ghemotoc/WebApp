@@ -83,6 +83,10 @@ class PushedScreenTest {
         AppRoute.LogIn,
         AppRoute.Join,
         AppRoute.FinishJoining,
+        AppRoute.Shelf(shelfId = "7d0c"),
+        AppRoute.EditShelf(shelfId = "7d0c"),
+        AppRoute.LibraryList(listName = "saved"),
+        AppRoute.Following,
     )
 
     @Test
@@ -96,6 +100,8 @@ class PushedScreenTest {
         assertNull(AppRoute.fromKey("chapter/only-one-part"))
         assertNull(AppRoute.fromKey("story/"))
         assertNull(AppRoute.fromKey("join/now"))
+        assertNull(AppRoute.fromKey("shelf"))
+        assertNull(AppRoute.fromKey("shelf/one/two"))
         assertNull(AppRoute.fromKey(""))
     }
 

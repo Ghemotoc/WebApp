@@ -27,6 +27,7 @@
     "accept_current_legal_versions",
     "add_reading_minute",
     "add_story_language",
+    "age_band",
     "answer_report_detail_request",
     "answer_writer_spotlight",
     "browse_stories",

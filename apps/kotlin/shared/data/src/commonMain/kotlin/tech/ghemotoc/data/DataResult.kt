@@ -14,8 +14,13 @@ sealed interface DataResult<out T> {
     /** The call worked and returned [value]. */
     data class Success<out T>(val value: T) : DataResult<T>
 
-    /** The call failed; [problem] says why in words a screen can show. */
-    data class Failure(val problem: DataProblem) : DataResult<Nothing>
+    /**
+     * The call failed; [problem] says why in words a screen can show.
+     *
+     * @property hint the short code a database function gives with some refusals ("name_taken"),
+     *   for a form that says what to fix beside its field; null for every other failure.
+     */
+    data class Failure(val problem: DataProblem, val hint: String? = null) : DataResult<Nothing>
 }
 
 /**
