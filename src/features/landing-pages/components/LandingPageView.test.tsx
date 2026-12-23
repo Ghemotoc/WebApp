@@ -5,6 +5,7 @@
  * Calls: LandingPageView through renderWithProviders, with useLandingPassage mocked.
  */
 import { fireEvent, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
 import { useLandingPassage } from '@/features/website/hooks/useLandingPassage';
@@ -59,13 +60,15 @@ describe('LandingPageView hero looks', () => {
       showAnother: vi.fn(),
     });
     renderWithProviders(
-      <LandingPageView
-        content={content}
-        language="en"
-        hasEnded={false}
-        pageType="landing"
-        extras={{ pictures: {}, featured: null, reminder: null }}
-      />,
+      <MemoryRouter>
+        <LandingPageView
+          content={content}
+          language="en"
+          hasEnded={false}
+          pageType="landing"
+          extras={{ pictures: {}, featured: null, reminder: null }}
+        />
+      </MemoryRouter>,
       'en',
     );
     expect(screen.getByRole('heading', { level: 1, name: /Read on the bus/ })).toBeVisible();

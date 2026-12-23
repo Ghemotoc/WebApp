@@ -47,11 +47,12 @@ export function PhoneHeader({ isLogoOnly = false }: PhoneHeaderProps) {
     // The page draws under a phone's status bar (viewport-fit=cover, bundle CALM-1), so the strip
     // starts 8 px below the notch or status bar, not under it (env() is 0 where there is none).
     <header className="site-bar sticky top-0 z-30 flex items-center justify-between gap-2 border-b px-4 pt-[calc(8px+env(safe-area-inset-top))] pb-2">
-      {/* The logo pill: the way home, named for screen readers as on the board. */}
+      {/* The logo pill: the way home, named for screen readers as on the board. On the narrowest
+          phones it gives up its side room, so the longer Romanian "Log in" fits (S1-E11-86). */}
       <Link
         to={homeAddress}
         aria-label={t('shell.home', { productName: brand.productName })}
-        className="inline-flex h-13 items-center rounded-field pr-4 pl-3 font-heading type-subheading font-bold text-ink-heading no-underline"
+        className="inline-flex h-13 items-center rounded-field pr-4 pl-3 max-[359px]:px-0 font-heading type-subheading font-bold text-ink-heading no-underline"
       >
         <BrandMark />
       </Link>

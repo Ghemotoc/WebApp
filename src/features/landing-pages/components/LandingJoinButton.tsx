@@ -13,6 +13,7 @@
  */
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { useSession } from '@/features/auth/hooks/useSession';
+import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
 import { safeLandingLink } from '@/schemas/landingPages';
 
@@ -37,6 +38,7 @@ export interface LandingJoinButtonProps {
  */
 export function LandingJoinButton({ hero, language, hasEnded }: LandingJoinButtonProps) {
   const { userId } = useSession();
+  const linkTo = useWebsiteLink();
   if (hero === undefined) return null;
   // Step 1: the words for who is looking; a member falls back to the visitor's words.
   const visitorLabel = wordsOf(hero, language, 'button_label');
@@ -45,11 +47,11 @@ export function LandingJoinButton({ hero, language, hasEnded }: LandingJoinButto
   const label = isMember && memberLabel !== '' ? memberLabel : visitorLabel;
   if (label === '') return null;
   // Step 2: where it goes: Read once ended, the link for a member or for a direct button,
-  // Sign up for a visitor.
-  const link = safeLandingLink(hero.link);
+  // Sign up for a visitor. On the Romanian page it is the Romanian copy (S1-E11-86).
+  const link = linkTo(safeLandingLink(hero.link));
   const opensLink = isMember || hero.button_direct === true;
   let href = opensLink ? link : `/sign-up?next=${encodeURIComponent(link)}`;
-  if (hasEnded) href = readPath;
+  if (hasEnded) href = linkTo(readPath);
   return (
     <a href={href} className={buttonClassName({ variant: 'primary', size: 'hero' })}>
       {label}
