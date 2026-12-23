@@ -14,20 +14,27 @@
  *   - Back inside a tab goes back one screen; back on another tab's first screen goes to Home;
  *     back on Home leaves the app. The back swipe previews the screen underneath (predictive
  *     back, switched on in AndroidManifest.xml; the navigation library draws the preview).
+ *   - The Continue reading strip stands above the bottom bar, or at the foot of the page beside the
+ *     side menu, wherever showsContinueStrip() says so (APPS-HUB-9).
  *   - The app draws behind the status and navigation bars; the bar and every screen keep their
  *     content inside the safe area (camera cut-out included), never under it (Robert, 16 Dec 2026).
  *   - The status bar and the button bar are the lilac bar colour on every screen (SystemBarBackdrop).
  */
 package tech.ghemotoc.android.frame
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -44,12 +51,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -62,6 +71,13 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import tech.ghemotoc.ui.components.hasSideMenu
 import tech.ghemotoc.ui.components.windowSize
+import tech.ghemotoc.ui.continuing.ContinueStrip
+import tech.ghemotoc.ui.continuing.FollowReading
+import tech.ghemotoc.ui.continuing.StripScreen
+import tech.ghemotoc.ui.continuing.stripStoryFor
+import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.home.ContinueReadingAnswer
+import tech.ghemotoc.ui.navigation.AppNavigator
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.RouteScreen
@@ -73,6 +89,9 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The gap at the end and the foot of the page's panel beside the side menu (the tablet boards). */
 private val PanelGap = 16.dp
+
+/** The widest the Continue strip grows in the panel. */
+private val StripWidth = 480.dp
 
 /** The room above the first tab in the side menu. */
 private val MenuTop = 16.dp
@@ -90,9 +109,13 @@ fun PhoneFrame(navController: NavHostController = rememberNavController()) {
     val openTab = tabForScreen(screenRoute)
     val appNavigator = remember(navController) { NavHostAppNavigator(navController) }
 
-    val showsTabs = showsBottomBar(screenRoute, backStackEntry?.arguments?.getString(ROUTE_KEY_ARGUMENT))
+    val routeKey = backStackEntry?.arguments?.getString(ROUTE_KEY_ARGUMENT)
+    val showsTabs = showsBottomBar(screenRoute, routeKey)
     val showsSideMenu = showsTabs && hasSideMenu(windowSize())
     val onTabTapped: (TopLevelDestination) -> Unit = { tapped -> navController.openTab(tapped, openTab) }
+
+    // The Continue reading strip: above the bar on a phone, at the foot of the panel on a tablet.
+    val stripStory = stripStoryOn(stripScreenFor(openTab, routeKey))
 
     // Step 2: lay out the bar and the screen. safeDrawing keeps content clear of the status bar,
     // the navigation bar and the camera cut-out in every orientation; SystemBarBackdrop paints
@@ -102,24 +125,36 @@ fun PhoneFrame(navController: NavHostController = rememberNavController()) {
             contentWindowInsets = WindowInsets.safeDrawing,
             // Beside the side menu the page is a panel on the bars' lilac.
             containerColor = if (showsSideMenu) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.background,
-            bottomBar = { if (showsTabs && !showsSideMenu) PhoneBottomBar(openTab, onTabTapped) },
+            bottomBar = {
+                Column {
+                    if (showsTabs && !showsSideMenu) {
+                        if (stripStory != null) ContinueStrip(stripStory, appNavigator)
+                        PhoneBottomBar(openTab, onTabTapped)
+                    }
+                }
+            },
         ) { innerPadding ->
             // Step 3: the screens, with the space the bars leave and those insets marked as used.
             // Shared screens open others through LocalAppNavigator, never through Android directly.
             CompositionLocalProvider(LocalAppNavigator provides appNavigator) {
                 Row(Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)) {
                     if (showsSideMenu) SideMenu(openTab, onTabTapped)
-                    // Always at this place in the tree, so opening a foldable keeps every screen.
-                    NavHost(
-                        navController = navController,
-                        startDestination = TopLevelDestination.start.route,
-                        modifier = Modifier.weight(1f).fillMaxHeight().panel(showsSideMenu),
-                    ) {
-                        TopLevelDestination.entries.forEach { destination -> tabGraph(destination) }
+                    Column(Modifier.weight(1f).fillMaxHeight().panel(showsSideMenu)) {
+                        // Always at this place in the tree, so opening a foldable keeps every screen.
+                        TabScreens(navController, Modifier.weight(1f))
+                        if (showsSideMenu && stripStory != null) PanelStrip(stripStory, appNavigator)
                     }
                 }
             }
         }
+    }
+}
+
+/** Every tab with its own back stack; the one on top is drawn. */
+@Composable
+private fun TabScreens(navController: NavHostController, modifier: Modifier) {
+    NavHost(navController = navController, startDestination = TopLevelDestination.start.route, modifier = modifier) {
+        TopLevelDestination.entries.forEach { destination -> tabGraph(destination) }
     }
 }
 
@@ -179,6 +214,23 @@ private fun openTabMark(): Color {
 private fun openTabIcon(): Color {
     val colors = GhemotocTokens.colors
     return if (colors === GhemotocNightColors) colors.chipOnText else colors.heading
+}
+
+/** The story the strip offers on the open screen, or null when it stays away. */
+@Composable
+private fun stripStoryOn(screen: StripScreen?): ContinueReadingAnswer? {
+    val backend = LocalGhemotocBackend.current
+    val keeper = viewModel { ContinueReadingViewModel(backend) }.keeper
+    FollowReading(screen, keeper)
+    return stripStoryFor(screen, keeper)
+}
+
+/** The strip as a card at the end of the panel's foot, under the column that lists things (the tablet boards). */
+@Composable
+private fun PanelStrip(reading: ContinueReadingAnswer, navigator: AppNavigator) {
+    Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).padding(16.dp), Alignment.CenterEnd) {
+        ContinueStrip(reading, navigator, Modifier.widthIn(max = StripWidth).clip(RoundedCornerShape(GhemotocRadii.field)))
+    }
 }
 
 /** The page's rounded panel beside the side menu; on a phone the page fills the screen. */
