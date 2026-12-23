@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.2, 23 December 2026. A lawyer has not reviewed it yet.**
+**Version 1.4, 23 December 2026. A lawyer has not reviewed it yet.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -123,7 +123,7 @@ Legal basis: the contract with you (GDPR art. 6(1)(b)) and our legal duties to p
 
 Checking your age. The law requires a real age check in the UK, Australia and Brazil. If you join from one of these countries, Didit checks your age. We keep the result, how it was done and when. In other countries there is no selfie. We use the date of birth you give. If we have good reason to think it is false, we ask you for proof of age (Terms, section 2).
 
-Legal basis: our legal duty in those countries. For the selfie estimate, it is your explicit consent on Didit’s screen (GDPR art. 9(2)(a)).
+Legal basis: our legal duty in those countries. For the selfie estimate, it is your explicit consent, which we ask for before the selfie (GDPR art. 9(2)(a)). You can say no. You can then send us proof of age instead, and a person on our team checks it.
 
 Proof of age. Sometimes we need to check your age by hand. For example, an age check may not match the date of birth you gave. Or we may have good reason to think a date of birth is false. We then open a support ticket and ask you for proof of age. Until we decide, you can only read.
 
@@ -151,7 +151,13 @@ Protecting someone in danger. If someone’s life or safety is at risk, we may s
 
 IP addresses for the police. If our staff confirm a suspected sexual image of a child, we keep the IP addresses we have for that account, so that the police can find who used them. Legal basis: our legitimate interest in protecting children.
 
-Accounts closed by a ban. We hide the account and everything in it from everyone except our staff. We keep it as evidence while the ban stands, even if you ask us to delete it. We also keep a scrambled form of the email address, so that it can’t be used to join again. If we lift the ban, we delete the scrambled address and you can delete the account. Legal basis: our legitimate interest in keeping banned people out and in showing why we closed the account.
+Accounts closed by a ban. We hide the account and everything in it from everyone except our staff. We keep it as evidence while the ban stands. We also keep a scrambled form of the email address, so that it can’t be used to join again.
+
+When we close your account, we email you a link to a copy of your data, with your stories in it. You don’t have to ask. We leave out only what is illegal to share. If the law makes us wait, we send the copy later. The link works for 7 days. After that, you can ask us for a new one. Legal basis for the copy: our contract with you, the Terms.
+
+If you ask, we delete your stories, comments, forum posts, messages and profile. We send you the copy first. After we delete them, we can’t bring them back, even if you win an appeal. We keep the ban, the case about it and the scrambled email address, for 3 years after you ask. We also keep the records that section 5 lists with their own time limit. If the law makes us keep something longer, we keep only that.
+
+If we lift the ban, we delete the scrambled address and you can delete the account. Legal basis: our legitimate interest in keeping banned people out and in showing why we closed the account.
 
 Orders from authorities. Acting on removal orders and other orders, and keeping removed content as the law requires. Legal basis: legal obligation.
 
@@ -322,7 +328,7 @@ We keep data only as long as we need it. Then our systems delete it automaticall
 Your account
 
 - Account and profile data: for as long as you have an account. When you delete your account, we switch it off straight away and delete it for good after 14 days, unless you change your mind.
-- An account closed by a ban, and the scrambled email address: while the ban stands.
+- An account closed by a ban, and the scrambled email address: while the ban stands. If you ask us to delete the account, we keep the ban, the case about it and the scrambled email address, for 3 years after you ask. Other records in this list keep their own time limit.
 - The record that you accepted the Terms and this notice, with the version and the date: we keep it after your account is deleted, as proof. We delete it once nobody can bring a legal claim about it.
 - Your user ID is never given to anyone else, even after your account is deleted.
 - Sign-ups that never finish: if you don’t confirm your email, we remind you after 7 days. After 30 days we delete the account and everything in it.
@@ -471,6 +477,8 @@ Every new script or stored item is checked before it goes live, so this list sta
 
 ## Drafting notes for the lawyer
 
+- Version 1.4 (approved by Robert on 23 December 2026 at 06:42 UTC): every banned person gets a copy of their data with the ban notice, without asking (Robert, 06:45 UTC: "Every banned person, the moment they get banned"), except items that are illegal to share. On request the account's content is then deleted (GDPR art. 15, 17 and 20); the ban, its case and the scrambled email stay 3 years (art. 17(3)(e)). It goes live only together with the feature.
+- Version 1.3 (approved by Robert on 22 December 2026 at 23:56 UTC): members in the UK, Australia and Brazil can say no to the selfie and send proof of age instead (GDPR art. 7(4) and 9(2)(a)). It goes live only together with that feature.
 - Version 1.2 (approved by Robert on 23 December 2026 at 06:41 UTC): when staff confirm a suspected sexual image of a child, the IP addresses held for that one account (scrambled sign-up address, full session address) are kept 12 months for the police. A new use of data, so it goes live before or together with the feature. Basis: legitimate interest (GDPR art. 6(1)(f)) in helping the police find the person. Lawyer questions: GDPR art. 10 and the 12 months. The evidence record itself stays 5 years, without the address. The list “Counting what works” also names published works, chapters and comments (Robert, 06:42 UTC): totals only, no new data about anyone. Corrected in the same version (LEGAL, on PRIVACY's and SAFETY's check): uploads save no scrambled IP address while the picture check is off, so the notice names only account creation.
 - Version 1.1 (22 December 2026, approved by Robert at 23:44 UTC): lines corrected to match what the site does, found by the PRIVACY thread and checked in the code (GDPR art. 5(1)(a), 13(1)(e), 13(2)(a)). No new use of data. Named now: the full IP address in Supabase's sessions, a parent's or guardian's ID and email address for proof of age, the kept year and month of birth, the class note of opened chapters, staff access to the user ID, which staff looks are logged, accounts closed by a ban, the kept proof of acceptance, Google Workspace as processor for email, and the missing items on the device. Reported messages stay 3 years after the decision (Robert, 23:44 UTC); the code kept 180 days, so its setting reported_messages_keep_days changes to 1095 in the same release. Lawyer questions: refusing deletion while a ban stands (GDPR art. 17(3)(e)), how long proof of acceptance is kept, and whether joinPrompt.visit is strictly necessary (ePrivacy art. 5(3)).
 - Version 1.0 (22 December 2026, approved by Robert at 22:27 UTC): plain-language rewrite of the full text in both languages, no change of meaning intended (Robert, 22 Dec 2026, 22:16 UTC). Long sentences are split and lists replace long chains. The label starts again at 1.0 (Robert, 22:17 UTC); every earlier version keeps its row, text and date under an “early-” label. Not a material change, so nobody accepts it again (Terms section 14: clearer wording that changes no meaning). Facts corrected: earlier versions are available on request, they are not on the page; the “under 13” line now follows the country’s joining age.
