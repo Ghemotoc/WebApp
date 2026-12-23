@@ -3,7 +3,8 @@
  * AdminUsers 8.5's confirm step): the extra fields some actions need (how long a suspension lasts;
  * which name a username approval is for; the birthday the person asked for, S1-E2-12), then the
  * reason and the confirm and Cancel buttons. A warning, suspension or ban also asks what we tell
- * the person: it becomes the facts in their statement of reasons (S1-E10-04; DSA art. 17).
+ * the person: it becomes the facts in their statement of reasons (S1-E10-04; DSA art. 17). A ban can't
+ * go without it, because the person gets these words by email (S1-E13-14; Laura, 23 Dec 2026).
  *
  * Who shows it: AccountActions. What it calls: onDo(action), which useAccountActions sends to the
  * database. The reason goes to the audit log (and, for a sanction, is the staff note).
@@ -17,6 +18,7 @@ import { TextInput } from '@/components/ui/TextInput';
 import { birthdayFromChoice, type BirthdayChoice } from '@/features/account/api/birthday';
 import { BirthdayPicker } from '@/features/account/components/BirthdayPicker';
 import { ReasonForm } from '@/features/moderation/components/ReasonForm';
+import { useMissingField } from '@/lib/forms/useMissingField';
 
 import type { AccountAction } from '../../api/userManagement';
 
@@ -102,6 +104,40 @@ function ApproveUsernameFields({
   );
 }
 
+/** The id of "What we tell the person", so a press without it can move the focus there. */
+const messageFieldId = 'account-sanction-message';
+
+/**
+ * "What we tell the person": the facts in the statement of reasons.
+ *
+ * @returns the field, with its own hint for a ban
+ */
+function MessageToPersonField({
+  isBan,
+  message,
+  onChange,
+  isMissing,
+}: {
+  isBan: boolean;
+  message: string;
+  onChange: (message: string) => void;
+  isMissing: boolean;
+}) {
+  const { t } = useTranslation('staff');
+  return (
+    <Textarea
+      id={messageFieldId}
+      label={t('users.actions.message')}
+      hint={t(isBan ? 'users.actions.banMessageHint' : 'users.actions.messageHint')}
+      errorMessage={isMissing ? t('users.failures.person_message_missing') : undefined}
+      rows={3}
+      maxLength={4000}
+      value={message}
+      onChange={(event) => onChange(event.target.value)}
+    />
+  );
+}
+
 /**
  * Renders the form for one action.
  *
@@ -115,7 +151,16 @@ export function AccountActionForm({ kind, isBusy, onDo, onCancel }: AccountActio
   // Staff never see the saved birthday (owner only); they pick the one the person gave them.
   const [birthday, setBirthday] = useState<BirthdayChoice>({ month: '' });
   const [message, setMessage] = useState('');
+  // S1-E13-14: a ban needs the reason in words for the person; the database refuses it too.
+  const banMessage = useMissingField(kind === 'ban' && message.trim() === '', messageFieldId);
   const isSanction = kind === 'warning' || kind === 'suspension' || kind === 'ban';
+
+  /** Sends the action, unless a ban still lacks its words for the person. */
+  async function sendAction(reason: string) {
+    if (!banMessage.isReadyToSend()) return;
+    await onDo(actionFor(kind, reason, { days, nameKind, name, birthday, message }));
+  }
+
   return (
     <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
       <p className="m-0 text-ink-muted">{t(`users.actions.explain.${kind}`)}</p>
@@ -145,14 +190,11 @@ export function AccountActionForm({ kind, isBusy, onDo, onCancel }: AccountActio
         <BirthdayPicker idPrefix="account-birthday" value={birthday} onChange={setBirthday} />
       )}
       {isSanction && (
-        <Textarea
-          id="account-sanction-message"
-          label={t('users.actions.message')}
-          hint={t('users.actions.messageHint')}
-          rows={3}
-          maxLength={4000}
-          value={message}
-          onChange={(event) => setMessage(event.target.value)}
+        <MessageToPersonField
+          isBan={kind === 'ban'}
+          message={message}
+          onChange={setMessage}
+          isMissing={banMessage.isShown}
         />
       )}
       <ReasonForm
@@ -160,9 +202,7 @@ export function AccountActionForm({ kind, isBusy, onDo, onCancel }: AccountActio
         label={t('users.actions.reason')}
         confirmLabel={t(`users.actions.confirm.${kind}`)}
         isBusy={isBusy}
-        onConfirm={(reason) =>
-          onDo(actionFor(kind, reason, { days, nameKind, name, birthday, message }))
-        }
+        onConfirm={sendAction}
         onCancel={onCancel}
       />
     </div>

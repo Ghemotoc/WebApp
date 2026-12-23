@@ -566,7 +566,8 @@
       },
       "dataRequests": "Data export and deletion: open a request in Data requests.",
       "message": "What we tell the person",
-      "messageHint": "Their statement of reasons: what happened and why, in plain words. Left empty, it says the moderator added no details."
+      "messageHint": "Their statement of reasons: what happened and why, in plain words. Left empty, it says the moderator added no details.",
+      "banMessageHint": "Say what the person posted or did, and when. They get these words by email. Don’t name who reported it."
     },
     "cases": {
       "heading": "Open cases",
@@ -597,6 +598,7 @@
       "staff_account": "Only the owner can do this on a staff account.",
       "reason_missing": "Write a reason first. It goes to the audit log.",
       "no_such_account": "There is no such account. Search again.",
+      "person_message_missing": "Write the reason for the person first.",
       "no_pen_name": "This account has no pen name.",
       "refused": "Not saved. The sanction may already exist, or a field is missing.",
       "unreachable": "Couldn’t reach our server. Try again.",

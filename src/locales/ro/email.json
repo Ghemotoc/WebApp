@@ -118,7 +118,13 @@
     "subjectAccountUnusedMonth": "Contul {{productName}} se închide peste 30 de zile",
     "subjectAccountUnusedClosed": "Contul {{productName}} s-a închis: descarcă datele în 14 zile",
     "accountUnusedSignIn": "Conectează-te ca să-l păstrezi: {{link}}",
-    "accountUnusedDownload": "Conectează-te ca să descarci datele: {{link}}"
+    "accountUnusedDownload": "Conectează-te ca să descarci datele: {{link}}",
+    "accountClosedDecision": "Contul de pe {{productName}} e închis în urma unei decizii de moderare.",
+    "accountClosedAppeal": "Ca să contești decizia, răspunde la acest email până la {{date}}. Contestația este gratuită. Poți merge și la un organism de soluționare extrajudicială sau în instanță.",
+    "accountClosedTerms": "Citește Termenii: {{link}}",
+    "subjectAccountClosed": "Contul este închis",
+    "accountClosedItemMessage": "Un mesaj privat",
+    "accountClosedItemOther": "Un element"
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} te roagă să fii de acord cu contul său {{productName}}",

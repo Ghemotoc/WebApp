@@ -118,7 +118,13 @@
     "subjectAccountUnusedMonth": "The {{productName}} account closes in 30 days",
     "subjectAccountUnusedClosed": "The {{productName}} account is closed: download the data within 14 days",
     "accountUnusedSignIn": "Log in to keep it: {{link}}",
-    "accountUnusedDownload": "Log in to download the data: {{link}}"
+    "accountUnusedDownload": "Log in to download the data: {{link}}",
+    "accountClosedDecision": "The account on {{productName}} is closed after a moderation decision.",
+    "accountClosedAppeal": "To appeal, reply to this email by {{date}}. Appeals are free. You can also go to an out-of-court dispute body or to a court.",
+    "accountClosedTerms": "Read the Terms: {{link}}",
+    "subjectAccountClosed": "The account is closed",
+    "accountClosedItemMessage": "A private message",
+    "accountClosedItemOther": "One item"
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} asked you to agree to their {{productName}} account",

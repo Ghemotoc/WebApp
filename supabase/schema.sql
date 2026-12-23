@@ -3657,6 +3657,11 @@ begin
   if btrim(coalesce(note_text, '')) = '' then
     raise exception 'Write a note with the sanction.' using errcode = 'check_violation';
   end if;
+  -- A ban needs the reason in words for the person: they get it by email (S1-E13-14; DSA art. 17(3)(b)).
+  if wanted_kind = 'ban' and btrim(coalesce(message_to_person, '')) = '' then
+    raise exception 'Write the reason for the person.'
+      using errcode = 'check_violation', hint = 'person_message_missing';
+  end if;
   -- Step 2: one live sanction of a kind at a time (a warning is only a record, so any number).
   if wanted_kind <> 'warning' and (public.active_sanction(target_user_id, wanted_kind)).id is not null then
     raise exception 'This account already has a live % .', wanted_kind using errcode = 'check_violation';
@@ -18550,6 +18555,27 @@ COMMENT ON FUNCTION "public"."avatar_upload_allowed"("object_name" "text") IS 'T
 
 
 
+CREATE OR REPLACE FUNCTION "public"."ban_reasons_json"("statement_reference" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.statement_json(statements)
+    || case when statements.item_type in ('message', 'space_join_note', 'class_point_note', 'class_teacher_note')
+                 or (statements.ground_key in ('child_sexual_content', 'terrorism', 'authority_order')
+                     and statements.item_type not in ('profile', 'story', 'chapter', 'picture'))
+            then jsonb_build_object('item_summary', null) else '{}'::jsonb end
+  from public.statements_of_reasons as statements
+  where statements.reference = statement_reference;
+$$;
+
+
+ALTER FUNCTION "public"."ban_reasons_json"("statement_reference" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."ban_reasons_json"("statement_reference" "text") IS 'Internal: the reasons for a ban, for the email about it (S1-E13-14; DSA art. 17).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."banned_account_items"("target_user_id" "uuid") RETURNS TABLE("item_type" "public"."reportable_type", "item_id" "uuid")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -25593,11 +25619,7 @@ begin
      or not public.staff_may('user_sanctions', 'act') then
     return false;
   end if;
-  -- The ban deletes the sessions, so the addresses are kept first. A match by the picture check is
-  -- confirmed here, by the person who closes the account; a second call changes nothing (S1-E10-23).
-  perform public.keep_abuse_image_addresses(abuse_image_evidence.id)
-    from public.abuse_image_evidence where abuse_image_evidence.case_id = found_case.id;
-  perform public.admin_apply_sanction(found_case.user_id, 'ban', null, found_case.id, note_text, null);
+  perform public.admin_apply_sanction(found_case.user_id, 'ban', null, found_case.id, note_text, account_message);
   perform public.hold_abuse_image_notice(found_case, null, account_message);
   return true;
 end;
@@ -29866,7 +29888,7 @@ begin
   if chosen_action in ('warn', 'suspend', 'ban') then
     sanction_id := public.admin_apply_sanction(target.user_id,
       case chosen_action when 'warn' then 'warning' when 'suspend' then 'suspension' else 'ban' end::public.sanction_kind,
-      suspension_days, target.id, note_text, null);
+      suspension_days, target.id, note_text, message_to_person);
   elsif chosen_action in ('hide', 'remove') then
     perform public.moderate_item(target.item_type, target.item_id, target.user_id,
       case chosen_action when 'hide' then 'hidden' else 'removed' end::public.moderated_state, target.id, note_text);
@@ -31346,6 +31368,9 @@ begin
     if recipient.email is null or jsonb_array_length(items) = 0 then
       update public.email_outbox set sent_at = now() where email_outbox.id = queued.id;
       continue;
+    end if;
+    if queued.delivery = 'required' then
+      items := public.with_ban_notice(queued.user_id, items);
     end if;
     update public.email_outbox set claimed_at = now(), attempts = queued.attempts + 1
     where email_outbox.id = queued.id;
@@ -75740,6 +75765,40 @@ COMMENT ON FUNCTION "public"."who_is_online"("wanted_handles" "text"[]) IS 'Whic
 
 
 
+CREATE OR REPLACE FUNCTION "public"."with_ban_notice"("target_user_id" "uuid", "items" "jsonb") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  ban_position integer;
+  reasons jsonb;
+begin
+  -- Step 1: the notification about the ban, while that ban stands.
+  select (listed.position - 1)::integer into ban_position
+  from jsonb_array_elements(items) with ordinality as listed(entry, position)
+  where listed.entry ->> 'kind' = 'moderation_decision'
+    and (listed.entry ->> 'decision' = 'ban' or listed.entry #>> '{statement,action}' = 'ban')
+  order by listed.position limit 1;
+  if ban_position is null or (public.active_sanction(target_user_id, 'ban')).id is null then
+    return items;
+  end if;
+  -- Step 2: its statement of reasons, when there is one.
+  reasons := public.ban_reasons_json(items -> ban_position #>> '{statement,reference}');
+  if reasons is null then
+    return items;
+  end if;
+  return jsonb_set(items, array[ban_position::text, 'ban_reasons'], reasons);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."with_ban_notice"("target_user_id" "uuid", "items" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."with_ban_notice"("target_user_id" "uuid", "items" "jsonb") IS 'Internal: puts the reasons into the email about a ban (S1-E13-14).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."with_comma_below"("value" "text") RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -94390,6 +94449,10 @@ GRANT ALL ON FUNCTION "public"."avatar_upload_allowed"("object_name" "text") TO 
 
 
 
+REVOKE ALL ON FUNCTION "public"."ban_reasons_json"("statement_reference" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."banned_account_items"("target_user_id" "uuid") FROM PUBLIC;
 
 
@@ -102024,6 +102087,10 @@ GRANT ALL ON FUNCTION "public"."website_places"() TO "authenticated";
 
 REVOKE ALL ON FUNCTION "public"."who_is_online"("wanted_handles" "text"[]) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."who_is_online"("wanted_handles" "text"[]) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."with_ban_notice"("target_user_id" "uuid", "items" "jsonb") FROM PUBLIC;
 
 
 

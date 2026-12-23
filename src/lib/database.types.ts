@@ -15291,6 +15291,7 @@ export type Database = {
       automatic_cover_background: { Args: { story_id: string }; Returns: string };
       avatar_recipe_valid: { Args: { recipe: Json }; Returns: boolean };
       avatar_upload_allowed: { Args: { object_name: string }; Returns: boolean };
+      ban_reasons_json: { Args: { statement_reference: string }; Returns: Json };
       banned_account_items: {
         Args: { target_user_id: string };
         Returns: {
@@ -22588,6 +22589,7 @@ export type Database = {
         }[];
       };
       who_is_online: { Args: { wanted_handles: string[] }; Returns: string[] };
+      with_ban_notice: { Args: { items: Json; target_user_id: string }; Returns: Json };
       with_comma_below: { Args: { value: string }; Returns: string };
       withdraw_contest_entry: { Args: { target_contest_id: string }; Returns: undefined };
       word_total: { Args: { any_text: string }; Returns: number };

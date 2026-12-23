@@ -276,7 +276,9 @@ begin
     perform public.admin_decide_case(
       (select cases.id from public.cases join public.profiles on profiles.id = cases.user_id
         where profiles.handle = decided.reported_handle and cases.status = 'open'),
-      decided.action, decided.note, case when decided.action = 'suspend' then 7 end);
+      decided.action, decided.note, case when decided.action = 'suspend' then 7 end,
+      -- A ban needs the reason in words for the person (S1-E13-14).
+      case when decided.action = 'ban' then 'The profile text attacked an ethnic group, after an earlier suspension.' end);
   end loop;
 
   -- Step 2: the open report cases, one row per report; reports of one profile join one case.

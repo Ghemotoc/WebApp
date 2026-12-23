@@ -566,7 +566,8 @@
       },
       "dataRequests": "Exportul și ștergerea datelor: deschide o cerere în Cereri privind datele.",
       "message": "Ce îi spunem persoanei",
-      "messageHint": "Motivarea deciziei: ce s-a întâmplat și de ce, în cuvinte simple. Dacă rămâne gol, scrie că moderatorul nu a adăugat detalii."
+      "messageHint": "Motivarea deciziei: ce s-a întâmplat și de ce, în cuvinte simple. Dacă rămâne gol, scrie că moderatorul nu a adăugat detalii.",
+      "banMessageHint": "Spune ce a postat sau a făcut persoana și când. Primește aceste cuvinte pe email. Nu spune cine a raportat."
     },
     "cases": {
       "heading": "Cazuri deschise",
@@ -597,6 +598,7 @@
       "staff_account": "Doar proprietarul poate face asta pe un cont de echipă.",
       "reason_missing": "Scrie întâi un motiv. Intră în jurnalul de audit.",
       "no_such_account": "Nu există un astfel de cont. Caută din nou.",
+      "person_message_missing": "Scrie întâi motivul pentru persoană.",
       "no_pen_name": "Contul nu are pseudonim.",
       "refused": "Nu s-a salvat. Sancțiunea poate exista deja sau lipsește un câmp.",
       "unreachable": "Nu am putut ajunge la server. Încearcă din nou.",

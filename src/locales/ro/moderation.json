@@ -159,7 +159,9 @@
       "daysChoose": "Alege…",
       "message": "Ce îi spunem persoanei (obligatoriu)",
       "messageHint": "Intră în motivarea deciziei: ce s-a întâmplat și de ce, în cuvinte simple. Nu numi raportorul.",
-      "messageMissing": "Scrie ce îi spunem persoanei. Orice decizie în afară de „Fără acțiune” trimite o motivare."
+      "messageMissing": "Scrie ce îi spunem persoanei. Orice decizie în afară de „Fără acțiune” trimite o motivare.",
+      "banMessageHint": "Spune ce a postat sau a făcut persoana și când. Primește aceste cuvinte pe email. Nu spune cine a raportat.",
+      "banMessageMissing": "Scrie întâi motivul pentru persoană."
     },
     "summary": "{{what}}. Raportări: {{count}}, prima primită {{when}}. Raportările despre același lucru sunt grupate aici.",
     "statementsHeading": "Motivarea deciziei",

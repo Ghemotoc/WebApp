@@ -22,6 +22,8 @@ export const userManagementFailures = [
   // S1-E2-25: only the owner acts on a staff account.
   'staff_account',
   'reason_missing',
+  // S1-E13-14: a ban needs the reason in words for the person.
+  'person_message_missing',
   'no_such_account',
   'no_pen_name',
   // S1-E2-03: there is no live parental consent to withdraw.
