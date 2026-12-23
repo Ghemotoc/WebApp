@@ -84,11 +84,8 @@ test('each document opens from the list of documents, and English is one choice 
 
   await documents.getByRole('link', { name: 'Community guidelines' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Community guidelines' })).toBeVisible();
-  // The minors-in-fiction rule (decided 17 Oct 2026, 10:36).
-  await expectFullTextShows(
-    page,
-    /no story may describe sexual activity involving anyone under 18/,
-  );
+  // The minors-in-fiction rule (decided 17 Oct 2026, 10:36; the words of guidelines 1.1, S1-E14-12).
+  await expectFullTextShows(page, /no story may describe a sexual act involving anyone under 18/);
 });
 
 test.describe('every approved word, in the address’s own language (S1-E14-10)', () => {
