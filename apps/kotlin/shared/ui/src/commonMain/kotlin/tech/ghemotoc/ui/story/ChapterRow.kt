@@ -1,6 +1,6 @@
 /*
  * One chapter as a row: its name and when it came out (APPS-HUB-2; boards B01 and B22).
- * Who calls it: StoryPage for the newest ones, ContentsScreen for all.
+ * Who calls it: StoryChapters on the story's page, ContentsScreen for the whole list.
  * What it calls next: the reader, through onOpen.
  */
 package tech.ghemotoc.ui.story
@@ -17,21 +17,34 @@ import tech.ghemotoc.ui.components.RowEnd
 import tech.ghemotoc.ui.components.titleLook
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.reading__contents__youAreHere
+import tech.ghemotoc.ui.resources.reading__storyPage__chapterRead
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.stories.timeAtEnd
 import tech.ghemotoc.ui.theme.GhemotocText
 
+/** Where a chapter stands for the reader. */
+internal enum class ChapterPlace {
+    /** Before the chapter they are at. */
+    READ,
+
+    /** The chapter they are at. */
+    HERE,
+
+    /** After it, or before they started the story. */
+    AHEAD,
+}
+
 /**
  * The row. A draft or scheduled chapter, which only its writer sees, can't be opened here.
  *
- * @param isCurrent true for the chapter the reader is at.
+ * @param place where it stands for the reader; it decides what the row's end says.
  */
 @Composable
 internal fun ChapterRow(
     chapter: StoryPageChapterAnswer,
     story: StoryPageAnswer,
-    isCurrent: Boolean,
+    place: ChapterPlace,
     onOpen: () -> Unit,
 ) {
     val isOut = chapter.status == StoryPageChapterAnswer.Status.PUBLISHED
@@ -40,19 +53,20 @@ internal fun ChapterRow(
         line = null,
         look = titleLook(GhemotocText.titleRow.inLanguage(story.languageCode)),
         onOpen = if (isOut) onOpen else null,
-        modifier = Modifier.semantics(mergeDescendants = true) { if (isCurrent) selected = true },
-        end = chapterEnd(chapter, isCurrent),
+        modifier = Modifier.semantics(mergeDescendants = true) { if (place == ChapterPlace.HERE) selected = true },
+        end = chapterEnd(chapter, place),
     )
 }
 
-/** "You are here", "Draft", "Scheduled" or when it came out; the whole of it for screen readers. */
+/** "You are here", "Read", "Draft", "Scheduled" or when it came out; the whole of it for screen readers. */
 @Composable
-private fun chapterEnd(chapter: StoryPageChapterAnswer, isCurrent: Boolean): RowEnd? {
+private fun chapterEnd(chapter: StoryPageChapterAnswer, place: ChapterPlace): RowEnd? {
     val facts = chapterFacts(chapter)
-    if (isCurrent) {
-        val here = stringResource(Res.string.reading__contents__youAreHere)
-        return RowEnd(here, spoken = metaLine(here, facts))
-    }
     if (chapter.status != StoryPageChapterAnswer.Status.PUBLISHED) return RowEnd(facts)
-    return timeAtEnd(chapter.publishedAt) { facts }
+    val word = when (place) {
+        ChapterPlace.READ -> stringResource(Res.string.reading__storyPage__chapterRead)
+        ChapterPlace.HERE -> stringResource(Res.string.reading__contents__youAreHere)
+        ChapterPlace.AHEAD -> return timeAtEnd(chapter.publishedAt) { facts }
+    }
+    return RowEnd(word, spoken = metaLine(word, facts))
 }

@@ -1,67 +1,45 @@
 /*
- * The story page's buttons: read, the library shelf, Share and the three dots (APPS-HUB-2; board
- * B01).
+ * The story page's buttons: read, the library shelf, Share and the three dots (APPS-HUB-2;
+ * S1-E16-18c; boards B01 and B01b).
  * Who calls it: StoryPage and the story page's top bar.
  * What it calls next: StoryActions.
  */
 package tech.ghemotoc.ui.story
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.LibraryShelf
+import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.IconButton
 import tech.ghemotoc.ui.components.MainButton
-import tech.ghemotoc.ui.components.MenuIcon
 import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.MoreOptionsButton
+import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appStory__addToShelf
 import tech.ghemotoc.ui.resources.appStory__onShelf
 import tech.ghemotoc.ui.resources.appStory__removeFromLibrary
-import tech.ghemotoc.ui.resources.library__button__addToLibrary
+import tech.ghemotoc.ui.resources.appStory__reportStory
 import tech.ghemotoc.ui.resources.people__follow__followStory
 import tech.ghemotoc.ui.resources.people__follow__followingStory
 import tech.ghemotoc.ui.resources.reading__storyPage__blockWriter
-import tech.ghemotoc.ui.resources.reading__storyPage__reportShort
 import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.theme.GhemotocIcons
-import tech.ghemotoc.ui.theme.GhemotocSize
-import tech.ghemotoc.ui.theme.GhemotocSpace
-import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The main button and, for a member, the shelf button beside it. */
 @Composable
 internal fun StoryButtons(content: StoryPageContent, actions: StoryActions) {
     val step = readingStep(content.story, content.library)
-    Row(
-        Modifier.fillMaxWidth(),
-        // The shelf button already has a little room around it.
-        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+    ButtonGroup {
         if (step != null) {
-            MainButton(
-                readingStepText(step, content.story.isPoetry),
-                onClick = { actions.openChapter(step.opens) },
-                // As wide as any other main button, and less on a narrow phone.
-                Modifier.weight(1f, fill = false).width(GhemotocSize.buttonWidest),
-            )
+            MainButton(readingStepText(step, content.story.isPoetry), onClick = { actions.openChapter(step.opens) })
         }
         if (content.isMember && content.story.isPublic) ShelfButton(content.library?.shelf, actions.pickShelf)
     }
@@ -75,18 +53,23 @@ internal val ReadingStep.opens: String
         is ReadingStep.Continue -> target.chapterCode
     }
 
-/** A plus, or a tick once the story is on a shelf; it opens the list of shelves. */
+/** "Add to shelf", or the shelf's name with a tick; it opens the list of shelves. */
 @Composable
 private fun ShelfButton(shelf: LibraryShelf?, onPick: (LibraryShelf?) -> Unit) {
     var isOpen by remember { mutableStateOf(false) }
-    val spokenName = if (shelf == null) {
-        stringResource(Res.string.library__button__addToLibrary)
-    } else {
-        stringResource(Res.string.appStory__onShelf, stringResource(shelfName(shelf)))
-    }
-    Box {
-        val icon = if (shelf == null) GhemotocIcons.Plus else GhemotocIcons.Check
-        IconButton(icon, spokenName, onClick = { isOpen = true }, isFramed = true)
+    // The menu hangs from this box, so the group measures one thing and not two.
+    Box(propagateMinConstraints = true) {
+        if (shelf == null) {
+            QuietButton(stringResource(Res.string.appStory__addToShelf), onClick = { isOpen = true })
+        } else {
+            val name = stringResource(shelfName(shelf))
+            QuietButton(
+                name,
+                onClick = { isOpen = true },
+                icon = GhemotocIcons.Check,
+                spokenText = stringResource(Res.string.appStory__onShelf, name),
+            )
+        }
         ShelfMenu(isOpen, shelf, onClose = { isOpen = false }, onPick)
     }
 }
@@ -97,19 +80,9 @@ private fun ShelfMenu(isOpen: Boolean, shelf: LibraryShelf?, onClose: () -> Unit
     DropdownMenu(expanded = isOpen, onDismissRequest = onClose, containerColor = GhemotocTokens.colors.paper) {
         LibraryShelf.entries.forEach { choice ->
             val isCurrent = choice == shelf
-            DropdownMenuItem(
-                text = { Text(stringResource(shelfName(choice)), style = GhemotocText.body) },
-                onClick = {
-                    onClose()
-                    if (!isCurrent) onPick(choice)
-                },
-                modifier = Modifier.semantics { selected = isCurrent },
-                trailingIcon = { if (isCurrent) MenuIcon(GhemotocIcons.Check) },
-            )
+            MenuLine(stringResource(shelfName(choice)), onClose, isPicked = isCurrent) { if (!isCurrent) onPick(choice) }
         }
-        if (shelf != null) {
-            MenuLine(stringResource(Res.string.appStory__removeFromLibrary), GhemotocIcons.Minus, onClose) { onPick(null) }
-        }
+        if (shelf != null) MenuLine(stringResource(Res.string.appStory__removeFromLibrary), onClose) { onPick(null) }
     }
 }
 
@@ -134,15 +107,12 @@ private fun MoreButton(content: StoryPageContent, actions: StoryActions) {
             if (canFollowStory(content)) {
                 val isFollowing = content.follow?.following == true
                 val words = if (isFollowing) Res.string.people__follow__followingStory else Res.string.people__follow__followStory
-                val icon = if (isFollowing) GhemotocIcons.Check else GhemotocIcons.Bell
-                MenuLine(stringResource(words), icon, close, Modifier.semantics { selected = isFollowing }) {
-                    actions.follow(!isFollowing)
-                }
+                MenuLine(stringResource(words), close, isPicked = isFollowing) { actions.follow(!isFollowing) }
             }
-            MenuLine(stringResource(Res.string.reading__storyPage__reportShort), GhemotocIcons.Flag, close, onPick = actions.report)
+            MenuLine(stringResource(Res.string.appStory__reportStory), close, onPick = actions.report)
             if (canBlockWriter(content)) {
                 val words = "${stringResource(Res.string.reading__storyPage__blockWriter)} @${content.story.writer.handle}"
-                MenuLine(words, GhemotocIcons.Block, close, onPick = actions.block)
+                MenuLine(words, close, onPick = actions.block)
             }
         }
     }

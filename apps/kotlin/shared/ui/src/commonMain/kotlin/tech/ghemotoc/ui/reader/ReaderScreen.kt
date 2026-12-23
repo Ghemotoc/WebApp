@@ -305,7 +305,6 @@ private fun readerActions(
         openChapter = onOpenChapter,
         openText = { onOverlay(ReaderOverlay.TEXT) },
         openContents = { navigator.open(AppRoute.StoryContents(slug)) },
-        openAbout = { navigator.open(AppRoute.StoryAbout(slug)) },
         openStory = { navigator.open(AppRoute.Story(slug)) },
         share = { share("${GhemotocBrand.siteUrl}/s/$slug/${address.chapterCode}") },
         // Without an account, the website's form takes the report (DSA art. 16: anyone can report).

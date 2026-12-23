@@ -11,14 +11,17 @@ import tech.ghemotoc.ui.home.continueTarget
 /**
  * The actions.
  *
+ * @property openDetails opens the Details window.
+ * @property openEdition shows the same story in another language, by that edition's address.
  * @property openWriter opens the writer's page; a classic's author has none.
  * @property report opens the Report sheet; for a visitor, the website's public form.
  * @property block opens the Block dialog.
  */
 class StoryActions(
     val openChapter: (chapterCode: String) -> Unit,
-    val openAbout: () -> Unit,
+    val openDetails: () -> Unit,
     val openContents: () -> Unit,
+    val openEdition: (storySlug: String) -> Unit,
     val openWriter: () -> Unit,
     val pickShelf: (LibraryShelf?) -> Unit,
     val follow: (Boolean) -> Unit,

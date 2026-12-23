@@ -188,10 +188,6 @@ object GhemotocSpace {
     val cardInside: Dp
         @Composable get() = 16.dp
 
-    /** The same in a dialog. */
-    val dialogInside: Dp
-        @Composable get() = 24.dp
-
     /** Around the page's panel beside the side menu. */
     val panel: Dp
         @Composable get() = 16.dp
@@ -350,10 +346,6 @@ object GhemotocSize {
     /** An icon that is a button, and the arrow at the end of a row. */
     val iconLarge: Dp
         @Composable get() = 24.dp
-
-    /** The shield over a gate's question. */
-    val iconHero: Dp
-        @Composable get() = 32.dp
 
     /** The least size of the badge on the Inbox button. */
     val badge: Dp

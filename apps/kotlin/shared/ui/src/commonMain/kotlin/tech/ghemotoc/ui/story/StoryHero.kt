@@ -1,19 +1,15 @@
 /*
- * The top of the story page: cover, title, facts and moods on the sky band (APPS-HUB-2; boards B01
- * and B26).
- * Who calls it: StoryPage.
+ * The top of the story page: cover, title, facts and moods on the sky band (APPS-HUB-2; S1-E16-18c;
+ * boards B01 and B26).
+ * Who calls it: StoryPage, and the page of a story that can't be read in this country.
  * What it calls next: StoryCover for the cover and StoryWords for the facts.
  */
 package tech.ghemotoc.ui.story
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,14 +17,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -39,7 +32,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.core.api.StoryMoodAnswer
 import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.ui.covers.StoryCover
 import tech.ghemotoc.ui.covers.coverFor
@@ -71,7 +63,7 @@ internal fun StoryHero(story: StoryPageAnswer, onOpenWriter: () -> Unit) {
             textAlign = TextAlign.Center,
         )
         HeroFacts(story, onOpenWriter)
-        if (story.moods.isNotEmpty()) MoodRow(story.moods, colors.onCard)
+        if (story.moods.isNotEmpty()) HeroMoods(story)
     }
 }
 
@@ -100,19 +92,11 @@ private fun HeroFacts(story: StoryPageAnswer, onOpenWriter: () -> Unit) {
 /** How the writer's name stands out in the line. */
 private val WriterName = SpanStyle(fontWeight = FontWeight.SemiBold, textDecoration = TextDecoration.Underline)
 
-/** Each mood's line icon with its word; they wrap onto a second line at large text. */
-@OptIn(ExperimentalLayoutApi::class)
+/** "Dark · Tense", the moods the writer picked, under the facts. */
 @Composable
-internal fun MoodRow(moods: List<StoryMoodAnswer>, colour: Color) {
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.large, Alignment.CenterHorizontally),
-        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
-    ) {
-        moods.forEach { mood ->
-            Row(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.small), verticalAlignment = Alignment.CenterVertically) {
-                moodIcon(mood.slug)?.let { Icon(it, contentDescription = null, Modifier.size(GhemotocSize.icon), tint = colour) }
-                Text(mood.nameIn(interfaceLanguage()), style = GhemotocText.meta, color = colour)
-            }
-        }
-    }
-}
+private fun HeroMoods(story: StoryPageAnswer) = Text(
+    metaLine(*moodNames(story).toTypedArray()),
+    style = GhemotocText.buttonSmall,
+    color = GhemotocTokens.colors.onCard,
+    textAlign = TextAlign.Center,
+)

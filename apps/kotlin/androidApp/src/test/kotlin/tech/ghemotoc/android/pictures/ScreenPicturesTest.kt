@@ -33,6 +33,7 @@ class ScreenPicturesTest {
     fun `every screen opens for a visitor and a member, on each size, at night and in Romanian`() {
         photograph(person = null, visitorShots() + partsShots())
         photograph("newcomer", newcomerShots())
+        photograph("story-pages", storyPageShots())
         photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots())
     }
 
@@ -58,6 +59,29 @@ class ScreenPicturesTest {
         Shot("home-new-member"),
         Shot("home-new-member-large", textSize = LARGEST_TEXT),
     )
+
+    /** The other forms of a story's page and its windows (answers/story-pages.json, written by hand). */
+    private fun storyPageShots(): List<Shot> {
+        val long = Shot("story-long", route = AppRoute.Story("long"))
+        val gate = Shot("gate-mature", route = AppRoute.Story("mature"))
+        return listOf(
+            long,
+            long.copy(name = "story-long-ro-large", language = "ro", textSize = LARGEST_TEXT),
+            long.copy(name = "story-unfolded", taps = listOf("Chapters 3 to 12")),
+            long.copy(name = "story-menu", taps = listOf("More options")),
+            long.copy(name = "window-details", taps = listOf(DETAILS_OF_LONG)),
+            long.copy(name = "window-details-large", taps = listOf(DETAILS_OF_LONG), textSize = LARGEST_TEXT),
+            Shot("story-contents-long", route = AppRoute.StoryContents("long")),
+            Shot("story-two-languages", route = AppRoute.Story("two-languages")),
+            Shot("story-poems", route = AppRoute.Story("poems")),
+            Shot("story-not-here", route = AppRoute.Story("not-here")),
+            gate,
+            gate.copy(name = "gate-mature-night", device = Device.PhoneNight),
+            gate.copy(name = "gate-mature-by-law", route = AppRoute.Story("mature-by-law")),
+            gate.copy(name = "gate-historical", route = AppRoute.Story("historical")),
+            gate.copy(name = "gate-historical-large", route = AppRoute.Story("historical"), textSize = LARGEST_TEXT),
+        )
+    }
 
     /** The shared parts on one page, on each size, at night and with the largest text. */
     private fun partsShots(): List<Shot> = listOf(
@@ -87,7 +111,6 @@ class ScreenPicturesTest {
         Shot("write", TopLevelDestination.Write),
         Shot("profile", TopLevelDestination.Profile),
         Shot("story", route = AppRoute.Story("sample-1")),
-        Shot("story-about", route = AppRoute.StoryAbout("sample-1")),
         Shot("story-contents", route = AppRoute.StoryContents("sample-1")),
         Shot("reader", route = AppRoute.Chapter("sample-1", "smp00101")),
         Shot("reader-poem", route = AppRoute.Chapter("sample-7", "smp00701")),
@@ -149,6 +172,9 @@ class ScreenPicturesTest {
     }
 
     private companion object {
+        /** The first words of the blurb that opens Details. */
+        const val DETAILS_OF_LONG = "A choir sings 300 meters under Slănic…"
+
         val MAIN_SCREENS = setOf("home", "library", "write", "profile", "story", "reader", "writer", "search", "settings", "shelf")
     }
 }

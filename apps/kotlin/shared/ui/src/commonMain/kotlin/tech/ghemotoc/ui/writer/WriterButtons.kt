@@ -70,11 +70,11 @@ internal fun WriterMenuButtons(content: WriterContent, actions: WriterActions) {
     Box {
         MoreOptionsButton { isOpen = true }
         DropdownMenu(expanded = isOpen, onDismissRequest = close, containerColor = GhemotocTokens.colors.paper) {
-            MenuLine(stringResource(Res.string.reading__storyPage__reportShort), GhemotocIcons.Flag, close, onPick = actions.report)
+            MenuLine(stringResource(Res.string.reading__storyPage__reportShort), close, onPick = actions.report)
             // Someone already blocked has Unblock on the page itself.
             if (content.isMember && !content.profile.iBlocked) {
                 val words = "${stringResource(Res.string.people__safety__blockShort)} @${content.profile.handle}"
-                MenuLine(words, GhemotocIcons.Block, close, onPick = actions.block)
+                MenuLine(words, close, onPick = actions.block)
             }
         }
     }

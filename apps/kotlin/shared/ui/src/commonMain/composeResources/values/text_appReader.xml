@@ -8,6 +8,5 @@
     <string name="appReader__storyDone">Poveste terminată</string>
     <string name="appReader__theEnd">Sfârșit</string>
     <string name="appReader__contents">Cuprins</string>
-    <string name="appReader__about">Despre poveste</string>
     <string name="appReader__newerApp">Pagina are detalii pe care această versiune a aplicației nu le poate arăta. Actualizează aplicația ca să o citești.</string>
 </resources>

@@ -1,53 +1,46 @@
 /*
- * A story's page: the cover, where to read on, and the newest chapters (APPS-HUB-2; board B01, with
- * the moods of B26).
+ * A story's page: the cover, where to read on, the blurb and the chapters (APPS-HUB-2; redrawn in
+ * S1-E16-18c; boards B01, B09, B11, B19 and B26).
  * Who calls it: RouteScreen, for AppRoute.Story.
- * What it calls next: StoryFrame for the story; the About and Contents screens, the writer's
- * page and the reader.
+ * What it calls next: StoryFrame for the story and its windows; Contents, the writer's page and
+ * the reader.
  */
 package tech.ghemotoc.ui.story
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.StoryPageAnswer
-import tech.ghemotoc.ui.components.ForwardArrow
-import tech.ghemotoc.ui.components.LinkButton
-import tech.ghemotoc.ui.components.ListRow
+import tech.ghemotoc.ui.components.ContentCard
+import tech.ghemotoc.ui.components.PageList
 import tech.ghemotoc.ui.components.PageSection
-import tech.ghemotoc.ui.components.RowLook
 import tech.ghemotoc.ui.components.ScreenTopBar
-import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.TwoColumnPage
+import tech.ghemotoc.ui.components.WindowText
 import tech.ghemotoc.ui.components.headBarColour
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appStory__newestChapters
-import tech.ghemotoc.ui.resources.appStory__newestPoems
-import tech.ghemotoc.ui.resources.reading__contents__button
+import tech.ghemotoc.ui.resources.appStory__story
 import tech.ghemotoc.ui.resources.reading__storyPage__notPublicYet
-import tech.ghemotoc.ui.resources.reading__storyPage__sideColumnLabel
+import tech.ghemotoc.ui.resources.reading__unavailableHere__title
 import tech.ghemotoc.ui.state.LoadingPlaceholder
 import tech.ghemotoc.ui.state.SkeletonBlock
-import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
-
-/** How much of the blurb the page shows; About this story has all of it. */
-private const val BLURB_LINES = 2
 
 /**
  * The story page.
@@ -57,8 +50,10 @@ private const val BLURB_LINES = 2
  */
 @Composable
 fun StoryScreen(storySlug: String, modifier: Modifier = Modifier) {
+    // Another language is the same page, so Back leaves the story and not only that language.
+    var shownSlug by rememberSaveable(storySlug) { mutableStateOf(storySlug) }
     StoryFrame(
-        storySlug,
+        shownSlug,
         modifier,
         bar = { content, actions ->
             ScreenTopBar(background = headBarColour(GhemotocTokens.colors.cardSky)) {
@@ -67,6 +62,7 @@ fun StoryScreen(storySlug: String, modifier: Modifier = Modifier) {
         },
         loading = { StorySkeleton() },
         page = { content, actions -> StoryPage(content, actions) },
+        onOpenEdition = { shownSlug = it },
     )
 }
 
@@ -74,31 +70,21 @@ fun StoryScreen(storySlug: String, modifier: Modifier = Modifier) {
 @Composable
 internal fun StoryPage(content: StoryPageContent, actions: StoryActions) {
     val story = content.story
+    // The folded chapters stay open when the reader comes back from one of them.
+    var isOpen by rememberSaveable(story.slug) { mutableStateOf(false) }
     TwoColumnPage(
         headColour = GhemotocTokens.colors.cardSky,
         head = {
             item(key = "hero") { StoryHero(story, actions.openWriter) }
             if (!story.isPublic) item(key = "not-public") { NotPublicLine() }
+            if (story.editions.size > 1) item(key = "languages") { StoryLanguages(story, actions.openEdition) }
             item(key = "buttons") { PageSection { StoryButtons(content, actions) } }
         },
         rest = {
-            item(key = "about") { PageSection(top = GhemotocSpace.small) { AboutRow(story, onOpen = actions.openAbout) } }
-            newestChapters(story, actions)
+            item(key = "blurb") { PageSection { StoryBlurb(story, onOpenDetails = actions.openDetails) } }
+            storyChapters(content, actions, isOpen, onUnfold = { isOpen = true })
         },
     )
-}
-
-/** The newest chapters, or nothing before the first one is out. */
-private fun LazyListScope.newestChapters(story: StoryPageAnswer, actions: StoryActions) {
-    if (story.chapters.isEmpty()) return
-    item(key = "chapters-heading") {
-        PageSection { ChaptersHeading(story.isPoetry, onOpenContents = actions.openContents) }
-    }
-    items(story.newestChapters, key = { it.code }) { chapter ->
-        PageSection(top = GhemotocSpace.none) {
-            ChapterRow(chapter, story, isCurrent = false, onOpen = { actions.openChapter(chapter.code) })
-        }
-    }
 }
 
 /** The writer sees their story before anyone else does, and is told so. */
@@ -107,41 +93,31 @@ private fun NotPublicLine() {
     PageSection {
         Text(
             stringResource(Res.string.reading__storyPage__notPublicYet),
+            Modifier.fillMaxWidth(),
             style = GhemotocText.body,
             color = GhemotocTokens.colors.body,
+            textAlign = TextAlign.Center,
         )
     }
 }
 
-/** "About this story" with the first lines of the blurb; the whole row opens the rest. */
+/** A story hidden in the reader's country: its cover and one line, with nothing to open (COUNTRY-3). */
 @Composable
-private fun AboutRow(story: StoryPageAnswer, onOpen: () -> Unit) = ListRow(
-    stringResource(Res.string.reading__storyPage__sideColumnLabel),
-    line = story.blurb,
-    look = RowLook(
-        GhemotocText.titleRow,
-        GhemotocTokens.colors.heading,
-        line = GhemotocText.meta.inLanguage(story.languageCode),
-        linesUnder = BLURB_LINES,
-    ),
-    onOpen = onOpen,
-    after = { ForwardArrow() },
-)
-
-/** "Chapters" (or "Poems") beside the link to all of them. */
-@Composable
-private fun ChaptersHeading(isPoetry: Boolean, onOpenContents: () -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        val heading = if (isPoetry) Res.string.appStory__newestPoems else Res.string.appStory__newestChapters
-        SectionTitle(stringResource(heading), Modifier.weight(1f))
-        LinkButton(stringResource(Res.string.reading__contents__button), onOpenContents)
+internal fun StoryNotHere(story: StoryPageAnswer, onOpenWriter: () -> Unit) {
+    PageList {
+        item(key = "hero") { StoryHero(story, onOpenWriter) }
+        item(key = "not-here") {
+            PageSection(top = GhemotocSpace.section) {
+                ContentCard { WindowText(stringResource(Res.string.reading__unavailableHere__title)) }
+            }
+        }
     }
 }
 
 /** Grey blocks in the shape of the cover, the button and three rows (board X39). */
 @Composable
 private fun StorySkeleton() {
-    LoadingPlaceholder(pageName = stringResource(Res.string.reading__storyPage__sideColumnLabel)) {
+    LoadingPlaceholder(pageName = stringResource(Res.string.appStory__story)) {
         SkeletonBlock(
             Modifier.align(Alignment.CenterHorizontally).size(GhemotocSize.coverStory, GhemotocSize.coverStory * 1.5f),
             RoundedCornerShape(GhemotocRadii.cover),

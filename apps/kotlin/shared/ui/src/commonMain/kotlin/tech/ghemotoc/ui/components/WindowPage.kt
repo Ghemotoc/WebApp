@@ -24,12 +24,14 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -55,6 +57,8 @@ import tech.ghemotoc.ui.theme.WithTextLimit
  * @param onClose it was closed; the screen stops drawing it.
  * @param onBack one step back inside the window, or null when it has one step.
  * @param buttons its buttons, the main one first; null when picking something closes it.
+ * @param mustAnswer true for a question in front of a page that is closed: there is no cross and a
+ *   tap outside does nothing. Swiping it down and Back still call [onClose], which leaves the page.
  * @param contentKey the step on screen, so that the next one starts at its top.
  * @param content what it holds; it scrolls when it is taller than the screen.
  */
@@ -65,6 +69,7 @@ fun WindowPage(
     onClose: () -> Unit,
     onBack: (() -> Unit)? = null,
     buttons: (@Composable () -> Unit)? = null,
+    mustAnswer: Boolean = false,
     contentKey: Any? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -78,9 +83,12 @@ fun WindowPage(
         containerColor = GhemotocTokens.colors.surfaceDialog,
         // Apple's windows have no handle.
         dragHandle = if (isAndroid) ({ Handle() }) else null,
+        // The page behind a question is closed already, so it isn't darkened as well.
+        scrimColor = if (mustAnswer) Color.Transparent else BottomSheetDefaults.ScrimColor,
+        properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = !mustAnswer),
     ) {
         // A window is outside the page's theme on some phones, so the limit on large text is set again.
-        WithTextLimit { WindowContent(title, onClose, onBack, buttons, contentKey, content) }
+        WithTextLimit { WindowContent(title, onClose.takeUnless { mustAnswer }, onBack, buttons, contentKey, content) }
     }
 }
 
@@ -102,7 +110,7 @@ private fun Handle() {
 @Composable
 private fun WindowContent(
     title: String,
-    onClose: () -> Unit,
+    onClose: (() -> Unit)?,
     onBack: (() -> Unit)?,
     buttons: (@Composable () -> Unit)?,
     contentKey: Any?,
@@ -121,16 +129,16 @@ private fun WindowContent(
     }
 }
 
-/** Close, or Back in a later step, and the name between them; each phone has Close on its own side. */
+/** Close, unless there is none, or Back in a later step, and the name between them; each phone has Close on its own side. */
 @Composable
-private fun WindowBar(title: String, onClose: () -> Unit, onBack: (() -> Unit)?) {
+private fun WindowBar(title: String, onClose: (() -> Unit)?, onBack: (() -> Unit)?) {
     val closesAtEnd = LocalDrawsBackButton.current
     CenteredBar(
         start = {
             if (onBack != null) IconButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onBack)
-            if (onBack == null && !closesAtEnd) CloseButton(onClose)
+            if (onBack == null && onClose != null && !closesAtEnd) CloseButton(onClose)
         },
-        end = { if (closesAtEnd) CloseButton(onClose) },
+        end = { if (onClose != null && closesAtEnd) CloseButton(onClose) },
     ) {
         // A question may be long, so it wraps instead of ending in "…". A new step is read out.
         Text(

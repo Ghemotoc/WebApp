@@ -137,7 +137,12 @@
     },
     "passage": {
       "value": {
-        "phone": { "font": "Story", "size": 18, "lineHeight": 30, "weight": 400 },
+        "phone": {
+          "font": "Story",
+          "size": 18,
+          "lineHeight": 30,
+          "weight": 400
+        },
         "smallTablet": "reading",
         "tablet": "reading"
       },
@@ -312,10 +317,6 @@
     "cardInside": {
       "value": 16,
       "use": "Between a card's or a box's edge and what it holds."
-    },
-    "dialogInside": {
-      "value": 24,
-      "use": "The same in a dialog."
     },
     "panel": {
       "value": 16,
@@ -536,10 +537,6 @@
     "iconLarge": {
       "value": 24,
       "use": "An icon that is a button, and the arrow at the end of a row."
-    },
-    "iconHero": {
-      "value": 32,
-      "use": "The shield over a gate's question."
     },
     "badge": {
       "value": 20,

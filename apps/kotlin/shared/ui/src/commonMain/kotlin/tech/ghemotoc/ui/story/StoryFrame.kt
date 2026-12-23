@@ -1,8 +1,8 @@
 /*
- * What the three story screens share: loading, could not load, the question in front of a work for
- * adults, the Report sheet, the Block dialog and the lines at the foot (APPS-HUB-2; boards B01,
- * B23, B25, X39, X40).
- * Who calls it: StoryScreen, AboutStoryScreen and ContentsScreen.
+ * What the story screens share: loading, could not load, the question in front of a work for
+ * adults, the windows (Details, Report, Block) and the lines at the foot (APPS-HUB-2; S1-E16-18c;
+ * boards B01, B11, B23, B25, X39, X40).
+ * Who calls it: StoryScreen and ContentsScreen.
  * What it calls next: StoryScreenViewModel for the story; the reader and other screens through
  * LocalAppNavigator.
  */
@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -47,23 +46,25 @@ import tech.ghemotoc.ui.platform.rememberShareText
 import tech.ghemotoc.ui.reporting.ReportSheet
 import tech.ghemotoc.ui.reporting.ReportedItem
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appStory__gone
 import tech.ghemotoc.ui.resources.library__button__saveFailed
 import tech.ghemotoc.ui.resources.people__follow__failed
 import tech.ghemotoc.ui.resources.people__follow__readOnly
-import tech.ghemotoc.ui.resources.reading__storyPage__unavailableBody
 import tech.ghemotoc.ui.resources.reading__storyPage__unavailableTitle
-import tech.ghemotoc.ui.resources.reading__unavailableHere__body
-import tech.ghemotoc.ui.resources.reading__unavailableHere__title
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.rememberFailedTries
+import tech.ghemotoc.ui.stories.StoryListKind
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Enough blur that no line of the page can be read. */
 private val GateBlur = GhemotocFixed.gateBlur
 
+/** How much of the page's own color lies over the blur (the drawing's frost). */
+private const val FROST = 0.55f
+
 /** What is open over the page. */
-private enum class StoryOverlay { REPORT, BLOCK }
+private enum class StoryOverlay { DETAILS, REPORT, BLOCK }
 
 /**
  * Loads the story and draws one of its screens.
@@ -73,6 +74,7 @@ private enum class StoryOverlay { REPORT, BLOCK }
  * @param bar the top bar; it gets null until the story is there.
  * @param loading the skeleton in the shape of the page.
  * @param page the page of a story that can be read here.
+ * @param onOpenEdition shows the story in another language; only the story page offers it.
  */
 @Composable
 internal fun StoryFrame(
@@ -81,6 +83,7 @@ internal fun StoryFrame(
     bar: @Composable (StoryPageContent?, StoryActions) -> Unit,
     loading: @Composable () -> Unit,
     page: @Composable (StoryPageContent, StoryActions) -> Unit,
+    onOpenEdition: (storySlug: String) -> Unit = {},
 ) {
     val backend = LocalGhemotocBackend.current
     val story = viewModel(key = "story-$storySlug") { StoryScreenViewModel(backend, storySlug) }.story
@@ -90,7 +93,7 @@ internal fun StoryFrame(
     // Saved by name, because the iPhone keeps only plain values.
     var overlayName by rememberSaveable { mutableStateOf<String?>(null) }
     val overlay = StoryOverlay.entries.firstOrNull { it.name == overlayName }
-    val actions = storyActions(storySlug, story, content, onOverlay = { overlayName = it.name })
+    val actions = storyActions(storySlug, story, content, onOpenEdition) { overlayName = it.name }
 
     // Back from a chapter, the main button has moved on.
     LifecycleResumeEffect(story) {
@@ -98,10 +101,10 @@ internal fun StoryFrame(
         onPauseOrDispose { }
     }
     Box(modifier.fillMaxSize().background(GhemotocTokens.colors.paper)) {
-        Column(Modifier.fillMaxSize().frosted(content?.gate != null, GhemotocTokens.colors.navGlass)) {
+        Column(Modifier.fillMaxSize().frosted(content?.gate != null)) {
             StatusBarStrip()
             bar(content, actions)
-            StoryBody(state, onTryAgain = story.loader::tryAgain, loading) { page(it, actions) }
+            StoryBody(state, actions, onTryAgain = story.loader::tryAgain, loading) { page(it, actions) }
         }
         StoryNoticeLine(story, Modifier.align(Alignment.BottomCenter))
     }
@@ -115,6 +118,7 @@ private fun storyActions(
     storySlug: String,
     story: StoryPageLoader,
     content: StoryPageContent?,
+    onOpenEdition: (storySlug: String) -> Unit,
     onOverlay: (StoryOverlay) -> Unit,
 ): StoryActions {
     val navigator = LocalAppNavigator.current
@@ -122,8 +126,9 @@ private fun storyActions(
     val share = rememberShareText()
     return StoryActions(
         openChapter = { navigator.open(AppRoute.Chapter(storySlug, it)) },
-        openAbout = { navigator.open(AppRoute.StoryAbout(storySlug)) },
+        openDetails = { onOverlay(StoryOverlay.DETAILS) },
         openContents = { navigator.open(AppRoute.StoryContents(storySlug)) },
+        openEdition = onOpenEdition,
         openWriter = { content?.let { navigator.open(AppRoute.Writer(it.story.writer.handle)) } },
         pickShelf = story::pickShelf,
         follow = story::follow,
@@ -137,17 +142,29 @@ private fun storyActions(
     )
 }
 
-/** Blurs the page behind the question and hides it from screen readers; plain colour where blur can't. */
-private fun Modifier.frosted(isClosed: Boolean, cover: Color): Modifier = when {
-    !isClosed -> this
-    canBlurPages -> blur(GateBlur).clearAndSetSemantics { }
-    else -> drawWithContent { drawRect(cover) }.clearAndSetSemantics { }
+/** Blurs the page behind the question and hides it from screen readers; plain color where blur can't. */
+@Composable
+private fun Modifier.frosted(isClosed: Boolean): Modifier {
+    if (!isClosed) return this
+    val paper = GhemotocTokens.colors.paper
+    val plain = GhemotocTokens.colors.navGlass
+    val closed = if (canBlurPages) {
+        // The page's own color over the blur, so that the window stands out from it.
+        drawWithContent {
+            drawContent()
+            drawRect(paper.copy(alpha = FROST))
+        }.blur(GateBlur)
+    } else {
+        drawWithContent { drawRect(plain) }
+    }
+    return closed.clearAndSetSemantics { }
 }
 
 /** The state under the bar. */
 @Composable
 private fun StoryBody(
     state: ScreenState<StoryPageContent>,
+    actions: StoryActions,
     onTryAgain: () -> Unit,
     loading: @Composable () -> Unit,
     page: @Composable (StoryPageContent) -> Unit,
@@ -162,7 +179,7 @@ private fun StoryBody(
             else -> StartPage { CouldNotLoad(state.problem, failedTries, onTryAgain) }
         }
         is ScreenState.Ready -> when (state.value.story.unavailableHere) {
-            true -> StoryMessage(Res.string.reading__unavailableHere__title, Res.string.reading__unavailableHere__body)
+            true -> StoryNotHere(state.value.story, actions.openWriter)
             else -> page(state.value)
         }
     }
@@ -171,7 +188,7 @@ private fun StoryBody(
 /** The story is gone, private or rated for older readers; the page doesn't say which. */
 @Composable
 private fun StoryUnavailable() =
-    StoryMessage(Res.string.reading__storyPage__unavailableTitle, Res.string.reading__storyPage__unavailableBody)
+    StoryMessage(Res.string.reading__storyPage__unavailableTitle, Res.string.appStory__gone)
 
 /** A heading and one line, in place of the page. */
 @Composable
@@ -195,13 +212,21 @@ private fun GateOver(loader: StoryPageLoader, content: StoryPageContent, questio
     StoryGate(work, step, GateActions(accept = loader::openWork, goBack = navigator::back))
 }
 
-/** The Report sheet or the Block dialog. */
+/** The window that is open, if any. */
 @Composable
 private fun Overlay(overlay: StoryOverlay?, content: StoryPageContent, onClose: () -> Unit) {
     val navigator = LocalAppNavigator.current
     val story = content.story
     when (overlay) {
         null -> Unit
+        StoryOverlay.DETAILS -> StoryDetails(
+            story,
+            onOpenTag = { tag ->
+                onClose()
+                navigator.open(AppRoute.StoryList(StoryListKind.Tag, tag))
+            },
+            onClose = onClose,
+        )
         StoryOverlay.REPORT -> ReportSheet(ReportedItem(ReportableType.STORY, story.id, story.title), onClose)
         StoryOverlay.BLOCK -> BlockDialog(
             handle = story.writer.handle,

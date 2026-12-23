@@ -160,9 +160,11 @@ private fun tapOn(words: String) {
     control.config[SemanticsActions.OnClick].action?.invoke()
 }
 
-/** The control called [words], or null while there is none. */
-private fun controlCalled(words: String): SemanticsNode? =
-    controlsOnScreen().lastOrNull { nameOf(it) == words || firstWordsOf(it) == words }
+/** The control called [words], or null while there is none; words that end in "…" are the start of a longer text. */
+private fun controlCalled(words: String): SemanticsNode? = controlsOnScreen().lastOrNull { control ->
+    val names = listOf(nameOf(control), firstWordsOf(control))
+    if (words.endsWith("…")) names.any { it?.startsWith(words.dropLast(1)) == true } else words in names
+}
 
 /** Everything that can be pressed, the window on top last. */
 private fun controlsOnScreen(): List<SemanticsNode> = WindowInspector.getGlobalWindowViews().flatMap { window ->

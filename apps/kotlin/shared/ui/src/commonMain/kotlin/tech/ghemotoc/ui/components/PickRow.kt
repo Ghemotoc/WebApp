@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,9 +24,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
@@ -102,16 +99,7 @@ private fun <Value> PickMenu(
         // A menu is outside the page's theme on some phones, so the limit on large text is set again.
         WithTextLimit {
             choices.forEach { choice ->
-                val isCurrent = choice.value == picked
-                DropdownMenuItem(
-                    text = { Text(choice.name, style = GhemotocText.body) },
-                    onClick = {
-                        onClose()
-                        onPick(choice.value)
-                    },
-                    modifier = Modifier.semantics { selected = isCurrent },
-                    trailingIcon = { if (isCurrent) MenuIcon(GhemotocIcons.Check) },
-                )
+                MenuLine(choice.name, onClose, isPicked = choice.value == picked) { onPick(choice.value) }
             }
         }
     }

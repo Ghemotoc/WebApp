@@ -41,13 +41,11 @@ import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.MoreOptionsButton
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appReader__about
 import tech.ghemotoc.ui.resources.appReader__contents
 import tech.ghemotoc.ui.resources.appReader__textButton
 import tech.ghemotoc.ui.resources.reading__storyPage__reportShort
 import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.theme.GhemotocFixed
-import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
@@ -58,7 +56,6 @@ class ReaderActions(
     val openChapter: (String) -> Unit,
     val openText: () -> Unit,
     val openContents: () -> Unit,
-    val openAbout: () -> Unit,
     val openStory: () -> Unit,
     val share: () -> Unit,
     val report: () -> Unit,
@@ -85,7 +82,7 @@ internal fun ReaderBar(chapter: ChapterAnswer, pageColour: Color, actions: Reade
     }
 }
 
-/** Contents, About this story, Share and Report. */
+/** Contents, Share and Report. */
 @Composable
 private fun ReaderMenu(chapter: ChapterAnswer, actions: ReaderActions) {
     var isOpen by remember { mutableStateOf(false) }
@@ -93,12 +90,11 @@ private fun ReaderMenu(chapter: ChapterAnswer, actions: ReaderActions) {
     Box {
         MoreOptionsButton { isOpen = true }
         DropdownMenu(expanded = isOpen, onDismissRequest = close, containerColor = GhemotocTokens.colors.paper) {
-            MenuLine(stringResource(Res.string.appReader__contents), GhemotocIcons.List, close, onPick = actions.openContents)
-            MenuLine(stringResource(Res.string.appReader__about), GhemotocIcons.Info, close, onPick = actions.openAbout)
-            MenuLine(stringResource(Res.string.sharing__button__button), GhemotocIcons.Share, close, onPick = actions.share)
+            MenuLine(stringResource(Res.string.appReader__contents), close, onPick = actions.openContents)
+            MenuLine(stringResource(Res.string.sharing__button__button), close, onPick = actions.share)
             // Writers can't report their own chapter.
             if (chapter.isOwner != true) {
-                MenuLine(stringResource(Res.string.reading__storyPage__reportShort), GhemotocIcons.Flag, close, onPick = actions.report)
+                MenuLine(stringResource(Res.string.reading__storyPage__reportShort), close, onPick = actions.report)
             }
         }
     }

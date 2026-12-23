@@ -8,6 +8,5 @@
     <string name="appReader__storyDone">Story done</string>
     <string name="appReader__theEnd">The end</string>
     <string name="appReader__contents">Contents</string>
-    <string name="appReader__about">About this story</string>
     <string name="appReader__newerApp">This page has details this version of the app can’t show. Update the app to read it.</string>
 </resources>
