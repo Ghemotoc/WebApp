@@ -6,6 +6,8 @@
 -- Who runs it: CI's database job. What it checks: the rows written by migrations
 -- 20270205101305_legal_privacy_1_6_member_totals.sql and
 -- 20270205101306_legal_country_1_privacy_site_notice.sql.
+-- The versions named here carry the label "early-<number>" since LEGAL-PLAIN-1 (22 Dec 2026), when
+-- the plain-language texts started again at 1.0; the rows are the same.
 begin;
 
 create extension if not exists pgtap with schema extensions;
@@ -16,7 +18,7 @@ select plan(6);
 select is(
   (select count(*)::int from public.legal_document_versions versions
    join public.legal_documents documents on documents.id = versions.document_id
-   where documents.slug = 'privacy' and versions.version_label = '1.6'
+   where documents.slug = 'privacy' and versions.version_label = 'early-1.6'
      and versions.language in ('en', 'ro') and not versions.is_material),
   2,
   'Privacy notice 1.6 is published in English and Romanian and is not material');
@@ -25,7 +27,7 @@ select is(
 select is(
   (select count(*)::int from public.legal_document_versions versions
    join public.legal_documents documents on documents.id = versions.document_id
-   where documents.slug = 'privacy' and versions.version_label = '1.6'
+   where documents.slug = 'privacy' and versions.version_label = 'early-1.6'
      and (versions.body_markdown like '%only for countries with five members or more%'
        or versions.body_markdown like '%doar pentru țările cu cel puțin cinci membri%')),
   2,
@@ -35,7 +37,7 @@ select is(
 select is(
   (select count(*)::int from public.legal_document_versions versions
    join public.legal_documents documents on documents.id = versions.document_id
-   where documents.slug = 'privacy' and versions.version_label = '1.6'
+   where documents.slug = 'privacy' and versions.version_label = 'early-1.6'
      and (versions.body_markdown like '%which you choose when you join%'
        or versions.body_markdown like '%pe care o alegi când te înscrii%')),
   0,

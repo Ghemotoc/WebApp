@@ -3,6 +3,8 @@
 -- when discussed, criticised or shown in a story.
 -- Who runs it: CI's database job. What it checks: the rows written by
 -- 20270205101205_legal_guidelines_1_2_extremism.sql.
+-- The versions named here carry the label "early-<number>" since LEGAL-PLAIN-1 (22 Dec 2026), when
+-- the plain-language texts started again at 1.0; the rows are the same.
 begin;
 select plan(4);
 
@@ -11,7 +13,7 @@ select ok(
   exists (
     select 1 from public.legal_document_versions versions
     join public.legal_documents documents on documents.id = versions.document_id
-    where documents.slug = 'guidelines' and versions.version_label = '1.2' and versions.language = 'en'
+    where documents.slug = 'guidelines' and versions.version_label = 'early-1.2' and versions.language = 'en'
       and versions.body_markdown like '%promotes extremism for its own sake, from any side%'
   ),
   'the English guidelines 1.2 forbid extremism for its own sake, from any side'
@@ -22,7 +24,7 @@ select ok(
   exists (
     select 1 from public.legal_document_versions versions
     join public.legal_documents documents on documents.id = versions.document_id
-    where documents.slug = 'guidelines' and versions.version_label = '1.2' and versions.language = 'en'
+    where documents.slug = 'guidelines' and versions.version_label = 'early-1.2' and versions.language = 'en'
       and versions.body_markdown like '%Political ideas of every kind are welcome too.%'
   ),
   'the English guidelines 1.2 welcome political ideas of every kind'
@@ -33,7 +35,7 @@ select ok(
   exists (
     select 1 from public.legal_document_versions versions
     join public.legal_documents documents on documents.id = versions.document_id
-    where documents.slug = 'guidelines' and versions.version_label = '1.2' and versions.language = 'ro'
+    where documents.slug = 'guidelines' and versions.version_label = 'early-1.2' and versions.language = 'ro'
       and versions.body_markdown like '%promovează extremismul de dragul extremismului, din orice parte%'
   ),
   'the Romanian guidelines 1.2 forbid extremism for its own sake, from any side'
@@ -43,7 +45,7 @@ select ok(
 select is(
   (select bool_or(versions.is_material) from public.legal_document_versions versions
    join public.legal_documents documents on documents.id = versions.document_id
-   where documents.slug = 'guidelines' and versions.version_label = '1.2'),
+   where documents.slug = 'guidelines' and versions.version_label = 'early-1.2'),
   false,
   'guidelines 1.2 is not an important change'
 );
