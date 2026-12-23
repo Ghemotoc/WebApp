@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -26,12 +25,12 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.unit.dp
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
-
-/** Material's minimum touch target. */
-private val TouchTarget = 48.dp
 
 /**
  * A quiet button; its words wrap at large text instead of being cut.
@@ -58,21 +57,21 @@ fun QuietButton(
     OutlinedButton(
         onClick = onClick,
         enabled = !isResting,
-        modifier = modifier.heightIn(min = TouchTarget).semantics {
+        modifier = modifier.heightIn(min = GhemotocSize.button).semantics {
             if (isSelected != null) selected = isSelected
         },
         shape = RoundedCornerShape(GhemotocRadii.field),
-        border = BorderStroke(1.dp, colors.controlBorder),
+        border = BorderStroke(GhemotocFixed.line, colors.controlBorder),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = colors.field,
             contentColor = colors.heading,
             disabledContentColor = colors.meta,
         ),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        contentPadding = PaddingValues(horizontal = GhemotocSpace.buttonSides, vertical = GhemotocSpace.buttonEnds),
     ) {
-        if (icon != null) Icon(icon, contentDescription = null, Modifier.padding(end = 8.dp).size(20.dp))
+        if (icon != null) Icon(icon, contentDescription = null, Modifier.padding(end = GhemotocSpace.small).size(GhemotocSize.icon))
         val spoken = if (spokenText == null) Modifier else Modifier.semantics { contentDescription = spokenText }
-        Text(text, spoken, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+        Text(text, spoken, style = GhemotocText.button, textAlign = TextAlign.Center)
     }
 }
 
@@ -81,13 +80,13 @@ fun QuietButton(
 fun LinkButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     TextButton(
         onClick = onClick,
-        modifier = modifier.heightIn(min = TouchTarget),
-        contentPadding = PaddingValues(horizontal = 0.dp, vertical = 12.dp),
+        modifier = modifier.heightIn(min = GhemotocSize.button),
+        contentPadding = PaddingValues(horizontal = GhemotocSpace.none, vertical = GhemotocSpace.buttonEnds),
         colors = ButtonDefaults.textButtonColors(contentColor = GhemotocTokens.colors.link),
     ) {
         Text(
             text,
-            style = MaterialTheme.typography.labelLarge.copy(textDecoration = TextDecoration.Underline),
+            style = GhemotocText.button.copy(textDecoration = TextDecoration.Underline),
             textAlign = TextAlign.Start,
         )
     }

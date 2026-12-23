@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,7 +32,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
 import tech.ghemotoc.ui.navigation.LocalDrawsBackButton
@@ -42,6 +40,9 @@ import tech.ghemotoc.ui.resources.appStory__back
 import tech.ghemotoc.ui.resources.appStory__moreOptions
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /**
@@ -68,8 +69,8 @@ fun ScreenTopBar(
             .fillMaxWidth()
             .background(background)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .heightIn(min = 64.dp)
-            .padding(horizontal = 4.dp),
+            .heightIn(min = GhemotocSize.bar)
+            .padding(horizontal = GhemotocSpace.tiny),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (drawsBack) {
@@ -77,7 +78,12 @@ fun ScreenTopBar(
             BarButton(GhemotocIcons.ArrowLeft, stringResource(Res.string.appStory__back), onClick = navigator::back)
         }
         // With no Back button in front, the title starts on the page's own margin.
-        Column(Modifier.weight(1f).padding(start = if (drawsBack) 4.dp else 12.dp, top = 8.dp, bottom = 8.dp)) {
+        Column(
+            Modifier
+                .weight(1f)
+                .padding(start = if (drawsBack) GhemotocSpace.tiny else GhemotocSpace.medium)
+                .padding(vertical = GhemotocSpace.small),
+        ) {
             if (title != null) BarTitle(title, subtitle, titleLanguage)
         }
         buttons()
@@ -91,11 +97,10 @@ fun ScreenTopBar(
  */
 @Composable
 private fun BarTitle(title: String, subtitle: String?, language: String?) {
-    val typography = MaterialTheme.typography
     Text(
         title,
         modifier = Modifier.semantics { heading() },
-        style = (if (subtitle == null) typography.titleLarge else typography.titleMedium).inLanguage(language),
+        style = (if (subtitle == null) GhemotocText.titleBar else GhemotocText.titleBarWithLine).inLanguage(language),
         color = GhemotocTokens.colors.heading,
         maxLines = TITLE_LINES,
         overflow = TextOverflow.Ellipsis,
@@ -103,7 +108,7 @@ private fun BarTitle(title: String, subtitle: String?, language: String?) {
     if (subtitle != null) {
         Text(
             subtitle,
-            style = typography.bodySmall,
+            style = GhemotocText.meta,
             color = GhemotocTokens.colors.meta,
             maxLines = TITLE_LINES,
             overflow = TextOverflow.Ellipsis,
@@ -127,7 +132,7 @@ fun MoreOptionsButton(onClick: () -> Unit) {
 /** One icon button of the bar, 48 dp, named for screen readers. */
 @Composable
 fun BarButton(icon: ImageVector, spokenName: String, onClick: () -> Unit, tint: Color = GhemotocTokens.colors.onCard) {
-    IconButton(onClick = onClick, modifier = Modifier.size(48.dp)) {
-        Icon(icon, contentDescription = spokenName, modifier = Modifier.size(24.dp), tint = tint)
+    IconButton(onClick = onClick, modifier = Modifier.size(GhemotocSize.touch)) {
+        Icon(icon, contentDescription = spokenName, modifier = Modifier.size(GhemotocSize.iconLarge), tint = tint)
     }
 }

@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -26,7 +25,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.SafetyContact
 import tech.ghemotoc.data.SafetyContacts
@@ -38,6 +36,9 @@ import tech.ghemotoc.ui.resources.safety__block__heading
 import tech.ghemotoc.ui.resources.safety__block__intro
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /**
@@ -63,13 +64,13 @@ internal fun SafetyContactsBlock(contacts: SafetyContacts?) {
         Modifier
             .fillMaxWidth()
             .background(GhemotocTokens.colors.warningBg, RoundedCornerShape(GhemotocRadii.card))
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(GhemotocSpace.cardInside),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
     ) {
         Text(
             stringResource(Res.string.safety__block__heading),
             modifier = Modifier.semantics { heading() },
-            style = MaterialTheme.typography.titleMedium,
+            style = GhemotocText.titleBox,
             color = GhemotocTokens.colors.warningText,
         )
         BlockLine(stringResource(Res.string.safety__block__intro))
@@ -94,17 +95,17 @@ private fun ContactLine(contact: SafetyContact) {
             // A tablet that can't dial refuses the address; the number stays on screen to read.
             .clickable { runCatching { browser.openUri(address) } }
             .semantics(mergeDescendants = true) { contentDescription = spoken }
-            .heightIn(min = 48.dp)
-            .padding(vertical = 8.dp),
+            .heightIn(min = GhemotocSize.touch)
+            .padding(vertical = GhemotocSpace.small),
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
             metaLine(number, contact.label),
-            style = MaterialTheme.typography.labelLarge.copy(textDecoration = TextDecoration.Underline),
+            style = GhemotocText.button.copy(textDecoration = TextDecoration.Underline),
             color = GhemotocTokens.colors.warningText,
         )
         if (hours != null) {
-            Text(hours, style = MaterialTheme.typography.bodySmall, color = GhemotocTokens.colors.warningText)
+            Text(hours, style = GhemotocText.meta, color = GhemotocTokens.colors.warningText)
         }
     }
 }
@@ -112,5 +113,5 @@ private fun ContactLine(contact: SafetyContact) {
 /** A plain line of the block. */
 @Composable
 private fun BlockLine(text: String) {
-    Text(text, style = MaterialTheme.typography.bodyMedium, color = GhemotocTokens.colors.warningText)
+    Text(text, style = GhemotocText.body, color = GhemotocTokens.colors.warningText)
 }

@@ -42,7 +42,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.jetbrains.compose.resources.stringResource
@@ -72,6 +71,9 @@ import tech.ghemotoc.ui.resources.matureGate__matureGate__title
 import tech.ghemotoc.ui.resources.matureGate__matureGate__work
 import tech.ghemotoc.ui.theme.GhemotocIcons
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Terms of use, section 16, where the acceptance line points. */
@@ -151,19 +153,19 @@ fun GateBox(work: GateWork, step: GateStep, actions: GateActions) {
     Column(
         Modifier
             .semantics { paneTitle = title }
-            .widthIn(max = 560.dp)
+            .widthIn(max = GhemotocSize.widestText)
             .fillMaxWidth()
             .background(GhemotocTokens.colors.paper, RoundedCornerShape(GhemotocRadii.dialog))
             .verticalScroll(rememberScrollState())
-            .padding(24.dp),
+            .padding(GhemotocSpace.dialogInside),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
     ) {
-        Icon(GhemotocIcons.Shield, null, Modifier.size(32.dp), tint = GhemotocTokens.colors.heading)
+        Icon(GhemotocIcons.Shield, null, Modifier.size(GhemotocSize.iconHero), tint = GhemotocTokens.colors.heading)
         Text(
             title,
             modifier = Modifier.semantics { heading() },
-            style = MaterialTheme.typography.headlineSmall,
+            style = GhemotocText.titleMessage,
             color = GhemotocTokens.colors.heading,
             textAlign = TextAlign.Center,
         )
@@ -239,7 +241,7 @@ private fun withBoldWork(sentence: String, rest: String): AnnotatedString = buil
 private fun GateText(text: AnnotatedString) {
     Text(
         text,
-        style = MaterialTheme.typography.bodyMedium,
+        style = GhemotocText.body,
         color = GhemotocTokens.colors.body,
         textAlign = TextAlign.Center,
     )
@@ -249,15 +251,15 @@ private fun GateText(text: AnnotatedString) {
 @Composable
 private fun GateButtons(work: GateWork, step: GateStep, actions: GateActions) {
     val asksAnswer = work.question == GateQuestion.ANSWER
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
         if (asksAnswer) AcceptButton(work.historical, actions.accept)
         OutlinedButton(
             onClick = actions.goBack,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = GhemotocSize.button),
             shape = RoundedCornerShape(GhemotocRadii.field),
         ) {
             val no = if (asksAnswer) Res.string.matureGate__matureGate__decline else Res.string.matureGate__matureGate__goBack
-            Text(stringResource(no), style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(no), style = GhemotocText.button)
         }
         if (step == GateStep.Failed) SaveFailed(isHistorical = work.historical != null)
         if (asksAnswer) {
@@ -267,7 +269,7 @@ private fun GateButtons(work: GateWork, step: GateStep, actions: GateActions) {
             }
             Text(
                 stringResource(lasts),
-                style = MaterialTheme.typography.bodySmall,
+                style = GhemotocText.meta,
                 color = GhemotocTokens.colors.meta,
                 textAlign = TextAlign.Center,
             )
@@ -301,7 +303,7 @@ private fun SaveFailed(isHistorical: Boolean) {
     Text(
         stringResource(words),
         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        style = MaterialTheme.typography.bodyMedium,
+        style = GhemotocText.body,
         color = MaterialTheme.colorScheme.error,
         textAlign = TextAlign.Center,
     )

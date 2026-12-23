@@ -50,15 +50,23 @@ Staff and website-only locale files never reach the apps, and every locale file 
 ## Theme, brand and icons (APPS-2c)
 
 `npm run apps:theme` writes them from `src/styles/tokens.css`, `src/config/brand.ts`, the
-website's line icons (`NavIcon`, `ActionIcon`) and the emblem (`public/brand/emblem-light.svg`):
+website's line icons (`NavIcon`, `ActionIcon`), the emblem (`public/brand/emblem-light.svg`) and
+the apps' own list of sizes (`contracts/app-sizes.json`):
 
 - `shared/ui/.../theme/GhemotocColors.kt`: every colour token by day (`GhemotocLightColors`) and at
   night (`GhemotocNightColors`), named like the CSS token in camel case (`--surface-box` is
   `surfaceBox`). `GhemotocTheme { }` (hand-written, `GhemotocTheme.kt`) fills Material 3 from them;
   tokens Material has no role for are `GhemotocTokens.colors.<name>`.
 - `GhemotocTypeScale` (APPS-2g): every website `type-*` style in sp, so text follows the phone's
-  text size setting; `GhemotocTypography.kt` maps them to Material roles. Use
-  `MaterialTheme.typography` or `GhemotocTypeScale.<name>.toTextStyle()`, never a typed size.
+  text size setting; `GhemotocTypography.kt` maps them to Material roles, for Material's own parts.
+  A screen takes its texts from `GhemotocText` (next point), never from these two.
+- `GhemotocSizes.kt` (S1-E16-16): every size a screen uses, by name, from `contracts/app-sizes.json`.
+  `GhemotocText.titleRow` is a text, `GhemotocSpace.section` a gap, `GhemotocSize.button` a height,
+  width or icon, and `GhemotocFixed.line` a line, a small corner or a width where a layout changes.
+  To change a size, change its value in the JSON file and run `npm run apps:theme`: every screen
+  follows. A value is one number, or one for each window width (`phone` under 600, `smallTablet`
+  600 to 839, `tablet` from 840), or one for `iphone` and one for `android`. The names are the ones
+  on the design boards. CI (`npm run apps:size-guard`) fails when a screen types a size of its own.
 - Fonts (APPS-2h, hand-written `GhemotocFonts.kt`): Literata, Inter, Funnel Display, Playwrite Cuba,
   OpenDyslexic and Atkinson Hyperlegible (the last two only for chapter text) are bundled in `composeResources/font`, with their licences in `composeResources/files/font-licences`.
   Text styles pick them on their own; a cover title reads `GhemotocTokens.fonts.<name>`.
@@ -225,6 +233,9 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
 - Layouts follow the window width (`layoutForWidth()`), never the device name. Safe areas stay on.
 - No hand-typed interface text, colours or database types: they are generated (APPS-2a to 2d), and rules ported from the website are tested
   against the shared cases.
+- No typed sizes: `16.dp` and `12.sp` stay out of the screens (S1-E16-16). The few places that may
+  still hold a number are `allowedPaths` in `scripts/contracts/app-size-guard.ts`; that list only
+  gets shorter.
 - Nothing staff: no staff screens, functions, texts or colours (CLAUDE.md, section Apps). CI runs
   `npm run apps:staff-guard` (APPS-2e), which fails on any staff or admin name in this folder's code
   or texts; comments may mention staff, and member names such as `story_changed_by_staff` pass.

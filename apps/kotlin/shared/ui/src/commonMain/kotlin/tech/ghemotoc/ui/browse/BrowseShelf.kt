@@ -21,8 +21,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import tech.ghemotoc.ui.components.PageEdge
 import tech.ghemotoc.ui.components.SectionHeading
 import tech.ghemotoc.ui.navigation.AppNavigator
 import tech.ghemotoc.ui.navigation.AppRoute
@@ -33,6 +31,8 @@ import tech.ghemotoc.ui.stories.StoryShelf
 import tech.ghemotoc.ui.stories.StoryShelfContent
 import tech.ghemotoc.ui.stories.ViewMore
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** Opens the whole of a list, in the shelf's language. */
 internal fun AppNavigator.openWholeList(request: StoryListRequest) =
@@ -47,13 +47,13 @@ internal fun BrowseShelf(title: String, content: StoryShelfContent) {
         Modifier
             .fillMaxWidth()
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-            .padding(top = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(top = GhemotocSpace.section),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
     ) {
-        SectionHeading(title, Modifier.padding(horizontal = PageEdge))
+        SectionHeading(title, Modifier.padding(horizontal = GhemotocSpace.pageMargin))
         StoryShelf(
             content.stories,
-            edge = PageEdge,
+            edge = GhemotocSpace.pageMargin,
             onOpen = { navigator.open(AppRoute.Story(it.slug)) },
             viewMore = viewMore.takeIf { content.hasMore },
         )
@@ -64,8 +64,16 @@ internal fun BrowseShelf(title: String, content: StoryShelfContent) {
 @Composable
 internal fun ColumnScope.ShelvesSkeleton() {
     repeat(2) {
-        SkeletonBlock(Modifier.padding(top = 8.dp, bottom = 12.dp).fillMaxWidth(0.4f).height(20.dp))
-        Row(Modifier.fillMaxWidth().padding(bottom = 24.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        SkeletonBlock(
+            Modifier
+                .padding(top = GhemotocSpace.small, bottom = GhemotocSpace.medium)
+                .fillMaxWidth(0.4f)
+                .height(GhemotocSize.placeholderRowTitle),
+        )
+        Row(
+            Modifier.fillMaxWidth().padding(bottom = GhemotocSpace.section),
+            horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
+        ) {
             repeat(3) {
                 SkeletonBlock(Modifier.weight(1f).aspectRatio(2f / 3f), RoundedCornerShape(GhemotocRadii.cover))
             }

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -63,6 +62,7 @@ import tech.ghemotoc.ui.resources.privacy__suggest__waiting
 import tech.ghemotoc.ui.resources.privacy__writingNow__hint
 import tech.ghemotoc.ui.resources.privacy__writingNow__label
 import tech.ghemotoc.ui.signin.PageText
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** Sends one change: how the settings look with it, and the call that saves it. */
 private typealias PrivacyChange = (PrivacySettings.() -> PrivacySettings, suspend () -> DataResult<Unit>) -> Unit
@@ -143,7 +143,7 @@ private fun ReadingLevelChoice(settings: PrivacySettings, onPick: (Boolean) -> U
 /** The switches this member can use. */
 @Composable
 private fun Switches(settings: PrivacySettings, onSwitch: (PrivacySwitch, Boolean) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
         switchesFor(settings).forEach { switch ->
             SwitchRow(
                 stringResource(switchName(switch)),

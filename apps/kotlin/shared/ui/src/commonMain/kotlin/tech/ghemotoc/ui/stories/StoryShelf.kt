@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -27,7 +26,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.covers.CoverChoice
 import tech.ghemotoc.ui.covers.StoryCover
@@ -36,10 +34,10 @@ import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.common__shelf__viewMore
 import tech.ghemotoc.ui.resources.common__shelf__viewMoreHint
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
-
-/** The covers' one size in the apps (canvas, 13 Dec 2026). */
-val SHELF_COVER_WIDTH: Dp = 112.dp
 
 /** A cover is half as tall again as it is wide. */
 private const val COVER_HEIGHT = 1.5f
@@ -65,10 +63,10 @@ fun StoryShelf(
     LazyRow(
         modifier = modifier,
         contentPadding = PaddingValues(horizontal = edge),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
     ) {
         itemsIndexed(stories) { index, story ->
-            CoverCard(story, covers[index], SHELF_COVER_WIDTH, onOpen = { onOpen(story) })
+            CoverCard(story, covers[index], GhemotocSize.coverShelf, onOpen = { onOpen(story) })
         }
         if (viewMore != null) item(key = "view-more") { ViewMoreCard(viewMore) }
     }
@@ -88,18 +86,18 @@ private fun ViewMoreCard(viewMore: ViewMore) {
     val colors = GhemotocTokens.colors
     Column(
         Modifier
-            .width(SHELF_COVER_WIDTH)
-            .heightIn(min = SHELF_COVER_WIDTH * COVER_HEIGHT)
+            .width(GhemotocSize.coverShelf)
+            .heightIn(min = GhemotocSize.coverShelf * COVER_HEIGHT)
             .clip(RoundedCornerShape(GhemotocRadii.cover))
             .background(colors.surfaceBox)
             .clickable(role = Role.Button, onClick = viewMore.open)
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+            .padding(GhemotocSpace.medium),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny, Alignment.CenterVertically),
     ) {
-        Text(stringResource(Res.string.common__shelf__viewMore), style = MaterialTheme.typography.labelLarge, color = colors.link)
+        Text(stringResource(Res.string.common__shelf__viewMore), style = GhemotocText.button, color = colors.link)
         Text(
             stringResource(Res.string.common__shelf__viewMoreHint, viewMore.total.toString(), viewMore.title),
-            style = MaterialTheme.typography.bodySmall,
+            style = GhemotocText.meta,
             color = colors.meta,
         )
     }
@@ -115,13 +113,13 @@ internal fun CoverCard(story: StoryCardAnswer, cover: CoverChoice, width: Dp, on
     val colors = GhemotocTokens.colors
     Column(
         Modifier.width(width).clickable(role = Role.Button, onClick = onOpen),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.tiny),
     ) {
         // The title and writer stand under it as text, so the cover itself says nothing.
-        StoryCover(story.title, story.writer.shownName, cover, width, Modifier.padding(bottom = 4.dp))
+        StoryCover(story.title, story.writer.shownName, cover, width, Modifier.padding(bottom = GhemotocSpace.tiny))
         Text(
             story.title,
-            style = MaterialTheme.typography.labelLarge.inLanguage(story.languageCode),
+            style = GhemotocText.titleUnderCover.inLanguage(story.languageCode),
             color = colors.heading,
             // Cut text keeps its whole wording for screen readers.
             maxLines = 2,
@@ -129,7 +127,7 @@ internal fun CoverCard(story: StoryCardAnswer, cover: CoverChoice, width: Dp, on
         )
         Text(
             story.writer.shownName,
-            style = MaterialTheme.typography.bodySmall,
+            style = GhemotocText.meta,
             color = colors.meta,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

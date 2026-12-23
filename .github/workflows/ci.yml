@@ -72,6 +72,8 @@ jobs:
       - run: npm run apps:api:check
       - run: npm run apps:rules:check
       - run: npm run apps:staff-guard
+      # No app screen types its own size: they come from contracts/app-sizes.json (S1-E16-16).
+      - run: npm run apps:size-guard
       # No two migrations may share a version number: Supabase keys them by it (24 Oct 2026).
       # A new migration must also come after the newest one on main (QA-4), so main's file list
       # is fetched first (the checkout is shallow and has no origin/main of its own).

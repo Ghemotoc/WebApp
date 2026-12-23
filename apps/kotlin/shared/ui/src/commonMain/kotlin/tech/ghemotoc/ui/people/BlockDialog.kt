@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -36,6 +35,7 @@ import tech.ghemotoc.ui.resources.people__blockDialog__confirm
 import tech.ghemotoc.ui.resources.people__blockDialog__failed
 import tech.ghemotoc.ui.resources.people__blockDialog__saving
 import tech.ghemotoc.ui.resources.people__blockDialog__title
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** Keeps a block on its way while the phone turns. */
 class BlockViewModel(blocks: BlockRepository) : ViewModel() {
@@ -73,7 +73,7 @@ fun BlockDialog(handle: String, onClose: () -> Unit, onBlocked: () -> Unit) {
 /** What a block does and, after a failed try, that it didn't work. */
 @Composable
 private fun BlockDialogText(hasFailed: Boolean) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
         Text(stringResource(Res.string.people__blockDialog__body))
         if (hasFailed) {
             Text(

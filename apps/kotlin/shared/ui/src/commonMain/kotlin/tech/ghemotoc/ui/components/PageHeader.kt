@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -31,7 +30,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** A strip in the bar's colour behind the status bar, as tall as the frame has left free. */
@@ -66,17 +67,17 @@ fun PageTitle(
     ) {
         if (buttons != null) {
             Row(
-                Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 4.dp),
+                Modifier.fillMaxWidth().heightIn(min = GhemotocSize.bar).padding(horizontal = GhemotocSpace.tiny),
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically,
                 content = buttons,
             )
         }
         Row(
-            Modifier.fillMaxWidth().padding(end = if (action == null) 16.dp else 8.dp),
+            Modifier.fillMaxWidth().padding(end = if (action == null) GhemotocSpace.large else GhemotocSpace.small),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TitleWords(title, Modifier.weight(1f), topGap = if (buttons == null) 16.dp else 0.dp)
+            TitleWords(title, Modifier.weight(1f), topGap = if (buttons == null) GhemotocSpace.large else GhemotocSpace.none)
             if (action != null) action()
         }
     }
@@ -88,9 +89,9 @@ private fun TitleWords(title: String, modifier: Modifier, topGap: Dp) {
     Text(
         text = title,
         modifier = modifier
-            .padding(start = 16.dp, top = topGap, bottom = 12.dp)
+            .padding(start = GhemotocSpace.large, top = topGap, bottom = GhemotocSpace.medium)
             .semantics { heading() },
-        style = MaterialTheme.typography.headlineMedium,
+        style = GhemotocText.titlePage,
         color = GhemotocTokens.colors.heading,
     )
 }
@@ -101,7 +102,7 @@ fun SectionHeading(title: String, modifier: Modifier = Modifier) {
     Text(
         text = title,
         modifier = modifier.fillMaxWidth().semantics { heading() },
-        style = MaterialTheme.typography.titleLarge,
+        style = GhemotocText.titleSection,
         color = GhemotocTokens.colors.heading,
     )
 }

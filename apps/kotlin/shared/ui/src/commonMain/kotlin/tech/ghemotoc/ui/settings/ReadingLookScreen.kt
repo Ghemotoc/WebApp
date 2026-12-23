@@ -26,7 +26,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.StringResource
@@ -79,7 +78,9 @@ import tech.ghemotoc.ui.resources.settingsReading__chapters__previewText
 import tech.ghemotoc.ui.signin.PageText
 import tech.ghemotoc.ui.state.CouldNotLoad
 import tech.ghemotoc.ui.state.LoadingPlaceholder
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Steps between the smallest and the largest size, for the slider's stops. */
@@ -109,7 +110,7 @@ internal fun ReadingLookScreen(modifier: Modifier) {
 private fun LookControls(settings: ReadingSettings, onChange: (ReadingSettingsChange) -> Unit) {
     // The preview and the slider both need the window's width: small windows start with smaller text.
     val windowWidth = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
-    Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.section)) {
         Preview(settings, windowWidth)
         ChoiceGroup(
             stringResource(Res.string.readingSettings__settings__paper),
@@ -143,15 +144,15 @@ private fun LookControls(settings: ReadingSettings, onChange: (ReadingSettingsCh
 private fun Preview(settings: ReadingSettings, windowWidth: Dp) {
     val paper = paperColours(settings.paper)
     val shape = RoundedCornerShape(GhemotocRadii.card)
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
         SectionHeading(stringResource(Res.string.settingsReading__chapters__preview))
         Text(
             stringResource(Res.string.settingsReading__chapters__previewText),
             Modifier
                 .fillMaxWidth()
                 .background(paper.page, shape)
-                .border(1.dp, GhemotocTokens.colors.border, shape)
-                .padding(16.dp),
+                .border(GhemotocFixed.line, GhemotocTokens.colors.border, shape)
+                .padding(GhemotocSpace.cardInside),
             style = readingTextStyle(settings, windowWidth),
             color = paper.words,
         )

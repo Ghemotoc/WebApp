@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -63,6 +62,7 @@ import tech.ghemotoc.ui.resources.auth__signIn__submitting
 import tech.ghemotoc.ui.resources.auth__signIn__tooManyAttempts
 import tech.ghemotoc.ui.resources.auth__signIn__unreachable
 import tech.ghemotoc.ui.resources.auth__signIn__wrongDetailsTitle
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /**
  * Draws the step [flow] is on.
@@ -72,7 +72,7 @@ import tech.ghemotoc.ui.resources.auth__signIn__wrongDetailsTitle
 @Composable
 internal fun LogInPage(flow: LogInFlow, company: CompanySignInFlow, onJoin: () -> Unit) {
     val state by flow.state.collectAsStateWithLifecycle()
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
         when (state.step) {
             LogInStep.Form -> LogInForm(state, flow, company, onJoin)
             LogInStep.Code -> CodeStep(state, flow)

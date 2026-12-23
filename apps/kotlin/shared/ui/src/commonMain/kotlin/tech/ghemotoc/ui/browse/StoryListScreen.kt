@@ -31,7 +31,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -40,7 +39,6 @@ import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.data.GhemotocBackend
 import tech.ghemotoc.data.ScreenState
 import tech.ghemotoc.data.map
-import tech.ghemotoc.ui.components.PageEdge
 import tech.ghemotoc.ui.components.PageFoot
 import tech.ghemotoc.ui.components.QuietButton
 import tech.ghemotoc.ui.components.ScreenTopBar
@@ -61,7 +59,6 @@ import tech.ghemotoc.ui.state.PagedLoader
 import tech.ghemotoc.ui.state.SkeletonBlock
 import tech.ghemotoc.ui.state.rememberFailedTries
 import tech.ghemotoc.ui.stories.CoverColumns
-import tech.ghemotoc.ui.stories.CoverGap
 import tech.ghemotoc.ui.stories.ListEmpty
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.StoryListControls
@@ -76,6 +73,7 @@ import tech.ghemotoc.ui.stories.storyFactsWithoutWriter
 import tech.ghemotoc.ui.stories.storyGrid
 import tech.ghemotoc.ui.story.interfaceLanguage
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** Keeps a list, its filters and its pages while a story is open on top. */
@@ -159,12 +157,12 @@ private fun StoryListGrid(
     LazyVerticalGrid(
         columns = CoverColumns,
         modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
-        contentPadding = PaddingValues(horizontal = PageEdge),
-        horizontalArrangement = Arrangement.spacedBy(CoverGap),
-        verticalArrangement = Arrangement.spacedBy(24.dp),
+        contentPadding = PaddingValues(horizontal = GhemotocSpace.pageMargin),
+        horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.gridCovers),
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.section),
     ) {
         wholeLine("controls") {
-            Column(Modifier.padding(top = 12.dp)) { StoryListControls(request, actions.change) }
+            Column(Modifier.padding(top = GhemotocSpace.medium)) { StoryListControls(request, actions.change) }
         }
         when (state) {
             ScreenState.Loading, ScreenState.Empty -> wholeLine("loading") {
@@ -222,7 +220,10 @@ private fun NothingListed(request: StoryListRequest, onChange: (StoryListRequest
 @Composable
 private fun ColumnScope.CoversSkeleton() {
     repeat(2) {
-        Row(Modifier.fillMaxWidth().padding(bottom = 24.dp), horizontalArrangement = Arrangement.spacedBy(CoverGap)) {
+        Row(
+            Modifier.fillMaxWidth().padding(bottom = GhemotocSpace.section),
+            horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.gridCovers),
+        ) {
             repeat(3) {
                 SkeletonBlock(Modifier.weight(1f).aspectRatio(2f / 3f), RoundedCornerShape(GhemotocRadii.cover))
             }

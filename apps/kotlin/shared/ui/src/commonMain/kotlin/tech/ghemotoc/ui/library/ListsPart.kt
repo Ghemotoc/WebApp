@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.resources.Res
@@ -18,11 +17,12 @@ import tech.ghemotoc.ui.resources.appLibrary__listsNote
 import tech.ghemotoc.ui.resources.library__tabs__following
 import tech.ghemotoc.ui.stories.ForwardArrow
 import tech.ghemotoc.ui.theme.GhemotocIcons
+import tech.ghemotoc.ui.theme.GhemotocSpace
 
 /** The rows, and a line on how the lists fill. */
 @Composable
 internal fun ListsPart(counts: ListCountsAnswer, followed: Int, open: (AppRoute) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.medium)) {
         RowsBox {
             OwnList.entries.forEach { list ->
                 BoxRow(iconOf(list), stringResource(list.title), onClick = { open(AppRoute.LibraryList(list.key)) }) {

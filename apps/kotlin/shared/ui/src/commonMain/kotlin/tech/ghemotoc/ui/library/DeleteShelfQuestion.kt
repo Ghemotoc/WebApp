@@ -7,7 +7,6 @@ package tech.ghemotoc.ui.library
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.stringResource
@@ -19,6 +18,7 @@ import tech.ghemotoc.ui.resources.appLibrary__delete
 import tech.ghemotoc.ui.resources.appLibrary__deleteBody
 import tech.ghemotoc.ui.resources.appLibrary__deleteQuestion
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** The question. @param onKeep Cancel, the back gesture or a tap outside. */
@@ -32,11 +32,11 @@ internal fun DeleteShelfQuestion(shelfName: String, onDelete: () -> Unit, onKeep
         title = {
             Text(
                 stringResource(Res.string.appLibrary__deleteQuestion, shelfName),
-                style = MaterialTheme.typography.headlineSmall,
+                style = GhemotocText.titleMessage,
             )
         },
         text = {
-            Text(stringResource(Res.string.appLibrary__deleteBody), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(Res.string.appLibrary__deleteBody), style = GhemotocText.body)
         },
         shape = RoundedCornerShape(GhemotocRadii.dialog),
         containerColor = colors.surfaceDialog,

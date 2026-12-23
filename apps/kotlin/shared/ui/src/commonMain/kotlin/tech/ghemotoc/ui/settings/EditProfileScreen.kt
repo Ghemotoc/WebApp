@@ -6,9 +6,7 @@
 package tech.ghemotoc.ui.settings
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -16,21 +14,18 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.resources.StringResource
@@ -89,6 +84,8 @@ import tech.ghemotoc.ui.resources.privacy__personalDetails__explain
 import tech.ghemotoc.ui.resources.privacy__settings__saveFailed
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 private const val BIO_LINES = 4
@@ -109,8 +106,8 @@ internal fun EditProfileScreen(modifier: Modifier) {
         buttons = { if (content is ScreenState.Ready) SaveButton(form.isBusy, model::save) },
     ) {
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 16.dp, bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = GhemotocSpace.large, bottom = GhemotocSpace.huge),
+            verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
         ) {
             LibraryPage(
                 content,
@@ -139,7 +136,7 @@ private fun ProfileFields(content: EditProfileContent, form: EditProfileState, m
     val problems = form.problems
     val focus = remember { FieldFocus() }
     LaunchedEffect(problems) { focus.firstWrong(problems)?.requestFocus() }
-    Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.wide)) {
         pageProblem(problems)?.let { ProblemLine(stringResource(it)) }
         NameFields(words, content, problems, focus, model)
         LabelledField(
@@ -265,13 +262,13 @@ private fun ContactDetailsQuestion(onSave: () -> Unit, onChange: () -> Unit) {
         title = {
             Text(
                 stringResource(Res.string.appProfile__contactDetailsQuestion),
-                style = MaterialTheme.typography.headlineSmall,
+                style = GhemotocText.titleMessage,
             )
         },
         text = {
             Text(
                 stringResource(Res.string.privacy__personalDetails__explain),
-                style = MaterialTheme.typography.bodyMedium,
+                style = GhemotocText.body,
             )
         },
         shape = RoundedCornerShape(GhemotocRadii.dialog),

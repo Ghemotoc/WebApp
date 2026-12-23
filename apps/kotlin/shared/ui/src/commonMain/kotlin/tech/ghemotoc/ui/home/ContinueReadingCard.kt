@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,7 +23,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.ui.components.MainButton
 import tech.ghemotoc.ui.covers.StoryCover
@@ -37,19 +35,22 @@ import tech.ghemotoc.ui.resources.hub__hub__continue__placeNamed
 import tech.ghemotoc.ui.resources.hub__hub__continue__placeNumberOnly
 import tech.ghemotoc.ui.resources.hub__hub__home__newChapter__progress
 import tech.ghemotoc.ui.stories.NUMBERED_CHAPTER
-import tech.ghemotoc.ui.stories.SHELF_COVER_WIDTH
 import tech.ghemotoc.ui.stories.StoryCardAnswer
 import tech.ghemotoc.ui.stories.chapterNameInSentence
 import tech.ghemotoc.ui.stories.inLanguage
 import tech.ghemotoc.ui.stories.metaLine
+import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
+import tech.ghemotoc.ui.theme.GhemotocSize
+import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
 /** From this text size the words need the card's whole width, so they move under the cover. */
 private const val STACKED_FONT_SCALE = 1.5f
 
 /** Narrower than this, the words beside the cover would be a few letters a line; they go under it. */
-private val SideBySideWidth = 270.dp
+private val SideBySideWidth = GhemotocFixed.continueSideBySideFrom
 
 /**
  * The card.
@@ -74,16 +75,16 @@ fun ContinueReadingCard(
         // A tap anywhere on the card continues too. Screen readers meet the button alone, so
         // they don't hear the same action twice.
         .pointerInput(Unit) { detectTapGestures { currentOpenChapter() } }
-        .padding(16.dp)
+        .padding(GhemotocSpace.cardInside)
     val hasLargeText = LocalDensity.current.fontScale >= STACKED_FONT_SCALE
     BoxWithConstraints(card) {
         if (hasLargeText || maxWidth < SideBySideWidth) {
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
                 CardCover(story)
                 CardWords(story, target, onContinue = openChapter)
             }
         } else {
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
                 CardCover(story)
                 CardWords(story, target, onContinue = openChapter, Modifier.weight(1f))
             }
@@ -94,7 +95,7 @@ fun ContinueReadingCard(
 /** The cover; the title and writer stand beside it as text, so it says nothing itself. */
 @Composable
 private fun CardCover(story: StoryCardAnswer) {
-    StoryCover(story.title, story.writer.shownName, coverFor(story.coverSource), SHELF_COVER_WIDTH)
+    StoryCover(story.title, story.writer.shownName, coverFor(story.coverSource), GhemotocSize.coverShelf)
 }
 
 /** The title, the place and the button. */
@@ -106,18 +107,18 @@ private fun CardWords(
     modifier: Modifier = Modifier,
 ) {
     val colors = GhemotocTokens.colors
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small)) {
         Text(
             story.title,
             modifier = Modifier.semantics { heading() },
-            style = MaterialTheme.typography.titleLarge.inLanguage(story.languageCode),
+            style = GhemotocText.titleCard.inLanguage(story.languageCode),
             color = colors.onCard,
         )
-        Text(placeLine(story, target), style = MaterialTheme.typography.bodySmall, color = colors.onCard)
+        Text(placeLine(story, target), style = GhemotocText.meta, color = colors.onCard)
         MainButton(
             text = stringResource(Res.string.hub__hub__continue__heading),
             onClick = onContinue,
-            modifier = Modifier.padding(top = 4.dp),
+            modifier = Modifier.padding(top = GhemotocSpace.tiny),
             spokenText = stringResource(Res.string.hub__hub__continue__continueLabel, story.title),
         )
     }
