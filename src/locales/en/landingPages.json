@@ -44,7 +44,8 @@
     "picture_cards": "Picture cards",
     "closing": "Closing band",
     "try_play": "Try a play script",
-    "rename_cast": "Rename a character"
+    "rename_cast": "Rename a character",
+    "more_links": "More links"
   },
   "languages": {
     "ro": "Română",
@@ -220,7 +221,8 @@
       "readers_label": "Readers’ side: title",
       "scene": "Scene",
       "field_label": "Name field: label",
-      "tint": "Background tint"
+      "tint": "Background tint",
+      "links": "Links"
     },
     "problems": {
       "empty": "fill this in",
@@ -363,7 +365,8 @@
       "tiles": "One tile a line: “icon | title | words”. 2 to 4 lines. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "ways": "One way a line: “icon | title | words”. Icons: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "cards": "One card a line: “Title | words | picture | item ; item”. Picture: list, pick or direction. 2 to 6 lines, the same number in both languages. In pick, the first item is what was typed.",
-      "scene": "One line a row: “NAME: words”, or a stage direction in brackets."
+      "scene": "One line a row: “NAME: words”, or a stage direction in brackets.",
+      "links": "One link a line: “Name | words | /address”. One to three lines, one of our own pages each, the same number in both languages."
     },
     "showcase": {
       "none": "No picture",

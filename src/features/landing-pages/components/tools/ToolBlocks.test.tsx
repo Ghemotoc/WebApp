@@ -79,6 +79,14 @@ function pageWith(id: string): LandingContent {
         ro: { heading: 'Începe', entries: steps },
       },
       {
+        id: `${id}-more`,
+        kind: 'more_links',
+        ...bothLanguages({
+          heading: 'More to try',
+          links: 'Write | Every layout in one editor | /c/write',
+        }),
+      },
+      {
         id: `${id}-end`,
         kind: 'closing',
         link: '/discover/all/classics?category=plays',
@@ -156,5 +164,13 @@ describe('a product page', () => {
       'href',
       '/discover/all/classics?category=plays',
     );
+  });
+
+  it('links to another page with the words that say what waits there', async () => {
+    drawPage('more');
+    const box = await screen.findByRole('region', { name: 'More to try' });
+    expect(
+      within(box).getByRole('link', { name: 'Write Every layout in one editor' }),
+    ).toHaveAttribute('href', '/c/write');
   });
 });

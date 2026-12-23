@@ -44,7 +44,8 @@
     "picture_cards": "Carduri cu imagine",
     "closing": "Bandă de încheiere",
     "try_play": "Încearcă un text de teatru",
-    "rename_cast": "Redenumește un personaj"
+    "rename_cast": "Redenumește un personaj",
+    "more_links": "Alte pagini"
   },
   "languages": {
     "ro": "Română",
@@ -220,7 +221,8 @@
       "readers_label": "Partea cititorilor: titlu",
       "scene": "Scenă",
       "field_label": "Câmpul pentru nume: etichetă",
-      "tint": "Culoarea fundalului"
+      "tint": "Culoarea fundalului",
+      "links": "Linkuri"
     },
     "problems": {
       "empty": "completează câmpul",
@@ -363,7 +365,8 @@
       "tiles": "O placă pe rând: „pictogramă | titlu | text”. 2 până la 4 rânduri. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "ways": "Un mod pe rând: „pictogramă | titlu | text”. Pictograme: pen, chat, book, pin, news, hands, building, bookmark, cap, library, globe, heart, languages, key, no_ai, eye_off, person_check, code, coins, mail.",
       "cards": "Câte un card pe rând: „Titlu | text | imagine | element ; element”. Imagine: list, pick sau direction. Între 2 și 6 rânduri, același număr în ambele limbi. La pick, primul element este ce s-a scris.",
-      "scene": "Câte o replică pe rând: „NUME: cuvinte”, sau o indicație de scenă între paranteze."
+      "scene": "Câte o replică pe rând: „NUME: cuvinte”, sau o indicație de scenă între paranteze.",
+      "links": "Câte un link pe rând: „Nume | text | /adresă”. Între unu și trei rânduri, fiecare cu o pagină de-a noastră, același număr în ambele limbi."
     },
     "showcase": {
       "none": "Fără imagine",

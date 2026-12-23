@@ -68,6 +68,8 @@ const lineFormatFields = new Set([
   // S1-E11-92 (product pages, lib/pictureCardLines.ts and lib/typedPlay.ts).
   'cards',
   'scene',
+  // S1-E11-100 (lib/moreLinkLines.ts).
+  'links',
 ]);
 
 /** What the column needs. */

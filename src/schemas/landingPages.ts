@@ -75,6 +75,8 @@ export const landingBlockKinds = [
   'closing',
   'try_play',
   'rename_cast',
+  // S1-E11-100: "More to try", links to other public pages.
+  'more_links',
 ] as const;
 export type LandingBlockKind = (typeof landingBlockKinds)[number];
 
@@ -115,7 +117,10 @@ export const landingBlockFamilies = [
   { family: 'contest', kinds: ['key_dates', 'who_can_enter', 'prize', 'how_to_enter', 'rules'] },
   { family: 'stories', kinds: ['featured', 'story_shelves'] },
   { family: 'plans', kinds: ['plan_cards', 'plan_table'] },
-  { family: 'ending', kinds: ['call_to_action', 'closing', 'remind_me', 'help_band'] },
+  {
+    family: 'ending',
+    kinds: ['call_to_action', 'more_links', 'closing', 'remind_me', 'help_band'],
+  },
 ] as const satisfies readonly { family: string; kinds: readonly LandingBlockKind[] }[];
 export type LandingBlockFamily = (typeof landingBlockFamilies)[number]['family'];
 
@@ -353,6 +358,11 @@ export const landingFieldRules: Record<
     { field: 'field_label', longest: 60, isRequired: true },
     { field: 'name', longest: 24, isRequired: true },
     { field: 'scene', longest: 600, isRequired: true },
+  ],
+  // S1-E11-100: the line format of "links" is in lib/moreLinkLines.ts and landing_tool_problems().
+  more_links: [
+    { field: 'heading', longest: 80, isRequired: true },
+    { field: 'links', longest: 800, isRequired: true },
   ],
 };
 

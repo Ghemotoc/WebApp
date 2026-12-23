@@ -7,9 +7,10 @@
  * It reads the fields that hold prose, the same in every block kind, and leaves out what the page
  * doesn't show as text on its own: picture descriptions, the drawings' words (showcase_*) and
  * button labels. Nothing here is hidden text: the app draws the same words when it starts.
- * Who calls it: server/landing-preview.ts. What it calls: parsePictureCards and plainWordsOf, so
+ * Who calls it: server/landing-preview.ts. What it calls: parsePictureCards, parseMoreLinks and plainWordsOf, so
  * the lines are read exactly as the page reads them.
  */
+import { parseMoreLinks } from '../src/features/landing-pages/lib/moreLinkLines.ts';
 import { parsePictureCards } from '../src/features/landing-pages/lib/pictureCardLines.ts';
 import {
   landingBlocksOf,
@@ -80,7 +81,12 @@ function blockParts(words: StoredWords): LandingTextPart[] {
       ...part('p', card.words),
       ...part('p', card.items.join(', ')),
     ]),
-    // Step 4: the scene a try box starts with, one paragraph a line.
+    // Step 4: the links to other pages, each with what waits there.
+    ...parseMoreLinks(textOf(words.links)).flatMap((link) => [
+      ...part('h3', link.name),
+      ...part('p', link.words),
+    ]),
+    // Step 5: the scene a try box starts with, one paragraph a line.
     ...textOf(words.scene)
       .split('\n')
       .flatMap((line) => part('p', line)),

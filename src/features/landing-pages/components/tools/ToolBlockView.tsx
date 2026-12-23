@@ -10,6 +10,7 @@ import type { ComponentType, ReactNode } from 'react';
 import type { LandingBlock, LandingBlockKind, LandingLanguage } from '@/schemas/landingPages';
 
 import { ClosingBlock } from './ClosingBlock';
+import { MoreLinksBlock } from './MoreLinksBlock';
 import { PictureCardsBlock } from './PictureCardsBlock';
 import { RenameCastBlock } from './RenameCastBlock';
 import { TryPlayBlock } from './TryPlayBlock';
@@ -27,6 +28,7 @@ const toolBlocks: Partial<Record<LandingBlockKind, ComponentType<ToolBlockProps>
   closing: ClosingBlock,
   try_play: TryPlayBlock,
   rename_cast: RenameCastBlock,
+  more_links: MoreLinksBlock,
 };
 
 /**

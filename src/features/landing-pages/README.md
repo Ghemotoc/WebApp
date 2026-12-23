@@ -51,6 +51,8 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
 - `components/tools/`, `lib/typedPlay.ts`, `lib/pictureCardLines.ts`, `lib/tints.ts` and
   `hooks/useTriedValue.ts`: the product pages (S1-E11-92, Plays first): a hero with a try box, the
   rename box, picture cards and the closing band, in a lazy chunk of their own.
+- `components/tools/MoreLinksBlock.tsx` and `lib/moreLinkLines.ts`: "More to try", links to other
+  pages above a page's last band (S1-E11-100).
 - `lib/blocks.ts`: adding, moving and changing blocks without a server; `lib/problemLabels.ts`:
   names the fields the server says to fix.
 

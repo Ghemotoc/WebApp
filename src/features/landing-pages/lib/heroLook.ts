@@ -116,13 +116,14 @@ export const toolKinds: readonly LandingBlockKind[] = [
   'closing',
   'try_play',
   'rename_cast',
+  'more_links',
 ];
 
 /**
  * Says whether a block kind is one of the product pages' own.
  *
  * @param kind - the block's kind
- * @returns true for picture cards, the closing band and the try boxes
+ * @returns true for picture cards, the closing band, the links to other pages and the try boxes
  */
 export function isToolKind(kind: LandingBlockKind): boolean {
   return toolKinds.includes(kind);

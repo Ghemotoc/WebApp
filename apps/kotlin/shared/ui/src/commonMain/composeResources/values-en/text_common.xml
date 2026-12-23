@@ -20,7 +20,6 @@
     <string name="common__shell__pageTitle">%1$s · %2$s</string>
     <string name="common__shell__mainNavigation">Main</string>
     <string name="common__shell__footer__about">Write and read stories, poems, plays and non-fiction. Free, no tracking ads.</string>
-    <string name="common__shell__footer__read">Read</string>
     <string name="common__shell__footer__trending">Trending this week</string>
     <string name="common__shell__footer__writeAndTalk">Write and talk</string>
     <string name="common__shell__footer__startWriting">Start writing</string>
@@ -33,14 +32,6 @@
     <string name="common__shell__footer__aboutApps">About the apps</string>
     <string name="common__shell__footer__forPartners">For partners</string>
     <string name="common__shell__footer__aboutUs">About us</string>
-    <string name="common__shell__footer__discover">Discover</string>
-    <string name="common__shell__footer__classics">Classics</string>
-    <string name="common__shell__footer__poetry">Poetry</string>
-    <string name="common__shell__footer__guides">Guides</string>
-    <string name="common__shell__footer__write">Write</string>
-    <string name="common__shell__footer__startStory">Start a story</string>
-    <string name="common__shell__footer__storyAtlas">Story Atlas</string>
-    <string name="common__shell__footer__writingGuides">Writing guides</string>
     <string name="common__shell__footer__contact">Contact</string>
     <string name="common__shell__footer__reportProblem">Report a problem</string>
     <string name="common__shell__footer__terms">Terms</string>
@@ -51,6 +42,8 @@
     <string name="common__shell__footer__storeBadge__googlePlay">Get it on Google Play</string>
     <!-- %1 = productName, %2 = network -->
     <string name="common__shell__footer__socialLink">%1$s on %2$s (opens in a new tab)</string>
+    <string name="common__shell__footer__plans">Plans</string>
+    <string name="common__shell__footer__apps">Apps</string>
     <string name="common__shell__search">Search</string>
     <string name="common__shell__searchLabel">Search stories, writers and Together</string>
     <string name="common__shell__back">Back</string>
@@ -109,6 +102,7 @@
     <string name="common__nav__menu__aboutWriting">About writing</string>
     <string name="common__nav__menu__aboutTogether">About the community</string>
     <string name="common__nav__menu__forTeachers">For teachers</string>
+    <string name="common__nav__menu__plays">Plays</string>
     <!-- %1 = count -->
     <plurals name="common__nav__messagesUnread">
         <item quantity="one">Messages, %1$s chat with new messages</item>

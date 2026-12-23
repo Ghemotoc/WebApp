@@ -19,7 +19,6 @@
     "mainNavigation": "Main",
     "footer": {
       "about": "Write and read stories, poems, plays and non-fiction. Free, no tracking ads.",
-      "read": "Read",
       "trending": "Trending this week",
       "writeAndTalk": "Write and talk",
       "startWriting": "Start writing",
@@ -32,14 +31,6 @@
       "aboutApps": "About the apps",
       "forPartners": "For partners",
       "aboutUs": "About us",
-      "discover": "Discover",
-      "classics": "Classics",
-      "poetry": "Poetry",
-      "guides": "Guides",
-      "write": "Write",
-      "startStory": "Start a story",
-      "storyAtlas": "Story Atlas",
-      "writingGuides": "Writing guides",
       "contact": "Contact",
       "reportProblem": "Report a problem",
       "terms": "Terms",
@@ -50,7 +41,9 @@
         "appStore": "Download on the App Store",
         "googlePlay": "Get it on Google Play"
       },
-      "socialLink": "{{productName}} on {{network}} (opens in a new tab)"
+      "socialLink": "{{productName}} on {{network}} (opens in a new tab)",
+      "plans": "Plans",
+      "apps": "Apps"
     },
     "search": "Search",
     "searchLabel": "Search stories, writers and Together",
@@ -119,7 +112,8 @@
       "aboutReading": "About reading",
       "aboutWriting": "About writing",
       "aboutTogether": "About the community",
-      "forTeachers": "For teachers"
+      "forTeachers": "For teachers",
+      "plays": "Plays"
     }
   },
   "theme": {

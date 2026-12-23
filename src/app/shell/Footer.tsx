@@ -10,14 +10,14 @@
  *   Google Play badges beside it once their links are set (StoreBadges; Robert, 19:39 UTC); at the
  *   right the two small controls, Night (or Day) and Language (Robert, 19:41 UTC: the button says
  *   only Language; its menu names each language in itself);
- * - then one row of five: the words for search engines in a wider first column (the page's own
+ * - then one row of six: the words for search engines in a wider first column (the page's own
  *   summary, FOOTER-SEO-1, or on a story's pages the story statement, CALM-9s; PageFooter picks
- *   them; the site's short line when none is given), beside Read, Write, the site's name and
- *   Legal (footerColumns in src/app/navigation.ts). Never a band of its own. Under the words, the
+ *   them; the site's short line when none is given), beside Read, Write, Together, the
+ *   site's name and Legal (footerColumns in src/app/navigation.ts; five columns since S1-E11-100). Never a band of its own. Under the words, the
  *   official social profiles (FooterSocialLinks; SOCIAL-FOOT-1, board J36).
- * From 1,200 px the band's sides are 64 px, as the top bar's; from 1,024 px 32 px with 24 px
- * between the columns (Rules › Narrow windows); under 1,024 px it keeps the earlier responsive
- * grid: the words across the top, then the columns two by two.
+ * From 1,200 px the band's sides are 64 px, as the top bar's, and everything stands in one row;
+ * from 1,024 px they are 32 px (Rules › Narrow windows). Under 1,200 px the words run across the
+ * top, then the columns three by three, two by two under 768 px.
  * Decisions: no company line ("An app by …" was taken out everywhere, Robert, 27 Nov 2026); the
  * full Device / Light / Night choice stays in Settings › Appearance.
  * Who uses it: PageFooter (for AppLayout). What it calls: useHomeAddress, useWebsiteLink, StoreBadges, FooterSocialLinks, FooterLinkColumn,
@@ -27,8 +27,9 @@ import { lazy, type ReactNode, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { type FooterColumn, footerColumns } from '@/app/navigation';
+import { type FooterColumn, footerColumns, linksFor } from '@/app/navigation';
 import { brand } from '@/config/brand';
+import { useSession } from '@/features/auth/hooks/useSession';
 import { useHomeAddress } from '@/features/hub/hooks/useHomeAddress';
 import { NightModeButton } from '@/features/theme/components/NightModeButton';
 import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
@@ -57,12 +58,14 @@ function FooterLinkColumn({ column }: { column: FooterColumn }) {
   const { t } = useTranslation();
   // On a page at "/ro/…" the links open the Romanian copy, where there is one (S1-E11-86).
   const linkTo = useWebsiteLink();
+  // A member's Story Atlas is the planner itself; a visitor's is the page about it (S1-E11-100).
+  const { userId } = useSession();
   const heading = column.titleKey === '' ? brand.productName : t(column.titleKey);
   return (
     <nav aria-label={heading}>
       <h2 className="m-0 font-body type-body font-semibold text-on-footer">{heading}</h2>
       <ul className="mt-3 mb-0 flex list-none flex-col p-0">
-        {column.links.map((link) => (
+        {linksFor(column.links, userId !== null).map((link) => (
           <li key={`${link.href}-${link.labelKey}`}>
             {/* One link every 30 px, as kit/ag.css .foot .links draws it (24 px lines 6 px apart):
                 each target is 30 px tall, above WCAG 2.2's 24 px; underlined on hover and focus. */}
@@ -121,10 +124,10 @@ export function Footer({ about, endSlot }: FooterProps) {
   return (
     <footer className="mt-24 bg-footer-band px-4 py-10 text-on-footer min-[1024px]:px-8 min-[1200px]:px-16">
       <FooterTopLine endSlot={endSlot} />
-      <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-8 min-[1024px]:grid-cols-[minmax(0,2.4fr)_repeat(4,minmax(0,1fr))] min-[1024px]:gap-6 min-[1200px]:gap-8">
-        {/* The words: the whole width under 1,024 px, then the wider first column. Long words
+      <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-8 min-[768px]:grid-cols-3 min-[1200px]:grid-cols-[minmax(0,2fr)_repeat(5,minmax(0,1fr))]">
+        {/* The words: the whole width under 1,200 px, then the wider first column. Long words
             break inside the column rather than run past it (board B23, the break test). */}
-        <div className="col-span-2 min-w-0 wrap-anywhere min-[1024px]:col-span-1">
+        <div className="col-span-full min-w-0 wrap-anywhere min-[1200px]:col-span-1">
           {about ?? (
             <p className="m-0 max-w-[56ch] type-meta text-on-footer">{t('shell.footer.about')}</p>
           )}

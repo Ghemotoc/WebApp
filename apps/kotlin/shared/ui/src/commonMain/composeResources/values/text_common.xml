@@ -20,7 +20,6 @@
     <string name="common__shell__pageTitle">%1$s · %2$s</string>
     <string name="common__shell__mainNavigation">Principal</string>
     <string name="common__shell__footer__about">Scrie și citește povești, poezii, piese și non-ficțiune. Gratuit, fără reclame care urmăresc.</string>
-    <string name="common__shell__footer__read">Citește</string>
     <string name="common__shell__footer__trending">În tendințe săptămâna aceasta</string>
     <string name="common__shell__footer__writeAndTalk">Scrie și discută</string>
     <string name="common__shell__footer__startWriting">Începe să scrii</string>
@@ -33,14 +32,6 @@
     <string name="common__shell__footer__aboutApps">Despre aplicații</string>
     <string name="common__shell__footer__forPartners">Pentru parteneri</string>
     <string name="common__shell__footer__aboutUs">Despre noi</string>
-    <string name="common__shell__footer__discover">Descoperă</string>
-    <string name="common__shell__footer__classics">Clasici</string>
-    <string name="common__shell__footer__poetry">Poezie</string>
-    <string name="common__shell__footer__guides">Ghiduri</string>
-    <string name="common__shell__footer__write">Scrie</string>
-    <string name="common__shell__footer__startStory">Începe o poveste</string>
-    <string name="common__shell__footer__storyAtlas">Atlasul poveștii</string>
-    <string name="common__shell__footer__writingGuides">Ghiduri de scris</string>
     <string name="common__shell__footer__contact">Contact</string>
     <string name="common__shell__footer__reportProblem">Raportează o problemă</string>
     <string name="common__shell__footer__terms">Termeni</string>
@@ -51,6 +42,8 @@
     <string name="common__shell__footer__storeBadge__googlePlay">Descarcă de pe Google Play</string>
     <!-- %1 = productName, %2 = network -->
     <string name="common__shell__footer__socialLink">%1$s pe %2$s (se deschide într-o filă nouă)</string>
+    <string name="common__shell__footer__plans">Planuri</string>
+    <string name="common__shell__footer__apps">Aplicații</string>
     <string name="common__shell__search">Caută</string>
     <string name="common__shell__searchLabel">Caută povești, scriitori și în Împreună</string>
     <string name="common__shell__back">Înapoi</string>
@@ -109,6 +102,7 @@
     <string name="common__nav__menu__aboutWriting">Despre scris</string>
     <string name="common__nav__menu__aboutTogether">Despre comunitate</string>
     <string name="common__nav__menu__forTeachers">Pentru profesori</string>
+    <string name="common__nav__menu__plays">Piese de teatru</string>
     <!-- %1 = count -->
     <plurals name="common__nav__messagesUnread">
         <item quantity="one">Mesaje, %1$s conversație cu mesaje noi</item>
