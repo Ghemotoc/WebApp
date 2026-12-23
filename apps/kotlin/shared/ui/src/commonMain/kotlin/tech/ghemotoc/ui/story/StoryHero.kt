@@ -1,6 +1,6 @@
 /*
- * The top of the story page: cover, title, facts and moods on the sky band (APPS-HUB-2; S1-E16-18c;
- * boards B01 and B26).
+ * The top of the story page: cover, title, facts and moods on the sky band, yellow for a
+ * cookbook (APPS-HUB-2; S1-E16-18c; S1-E16-26; boards B01, B26 and K05).
  * Who calls it: StoryPage, and the page of a story that can't be read in this country.
  * What it calls next: StoryCover for the cover and StoryWords for the facts.
  */
@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -45,6 +46,13 @@ import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
+/** The color behind the cover: yellow says cookbook, as on the board. */
+@Composable
+internal fun headColour(story: StoryPageAnswer?): Color {
+    val colors = GhemotocTokens.colors
+    return if (story?.cookbook == null) colors.cardSky else colors.cardYellow
+}
+
 /** The band. The title stands under the cover as text, so the cover says nothing itself. */
 @Composable
 internal fun StoryHero(story: StoryPageAnswer, onOpenWriter: () -> Unit) {
@@ -52,7 +60,7 @@ internal fun StoryHero(story: StoryPageAnswer, onOpenWriter: () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
-            .background(colors.cardSky)
+            .background(headColour(story))
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
             .padding(start = GhemotocSpace.headEdge, end = GhemotocSpace.headEdge, bottom = GhemotocSpace.headFoot),
         horizontalAlignment = Alignment.CenterHorizontally,

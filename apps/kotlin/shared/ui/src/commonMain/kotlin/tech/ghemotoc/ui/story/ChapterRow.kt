@@ -38,7 +38,9 @@ internal enum class ChapterPlace {
 /**
  * The row. A draft or scheduled chapter, which only its writer sees, can't be opened here.
  *
- * @param place where it stands for the reader; it decides what the row's end says.
+ * @param place where it stands for the reader.
+ * @param line what stands under a recipe's name, such as its diet.
+ * @param end the row's end; a cookbook puts the recipe's time there.
  */
 @Composable
 internal fun ChapterRow(
@@ -46,21 +48,23 @@ internal fun ChapterRow(
     story: StoryPageAnswer,
     place: ChapterPlace,
     onOpen: () -> Unit,
+    line: String? = null,
+    end: RowEnd? = chapterEnd(chapter, place),
 ) {
     val isOut = chapter.status == StoryPageChapterAnswer.Status.PUBLISHED
     ListRow(
         chapterTitle(chapter, story.isPoetry),
-        line = null,
+        line = line,
         look = titleLook(GhemotocText.titleRow.inLanguage(story.languageCode)),
         onOpen = if (isOut) onOpen else null,
         modifier = Modifier.semantics(mergeDescendants = true) { if (place == ChapterPlace.HERE) selected = true },
-        end = chapterEnd(chapter, place),
+        end = end,
     )
 }
 
 /** "You are here", "Read", "Draft", "Scheduled" or when it came out; the whole of it for screen readers. */
 @Composable
-private fun chapterEnd(chapter: StoryPageChapterAnswer, place: ChapterPlace): RowEnd? {
+internal fun chapterEnd(chapter: StoryPageChapterAnswer, place: ChapterPlace): RowEnd? {
     val facts = chapterFacts(chapter)
     if (chapter.status != StoryPageChapterAnswer.Status.PUBLISHED) return RowEnd(facts)
     val word = when (place) {

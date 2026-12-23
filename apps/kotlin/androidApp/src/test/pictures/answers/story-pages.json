@@ -1948,5 +1948,324 @@
         "place": null,
         "shelf": null
     },
-    "unread_message_count {}": 0
+    "unread_message_count {}": 0,
+    "get_story_page {\"story_slug\":\"cookbook\"}": {
+        "app_only": false,
+        "blurb": "Twelve recipes for the slow day of the week, each small enough for one pan and one pair of hands.",
+        "category_slug": "non_fiction",
+        "chapters": [
+            {
+                "code": "ck0",
+                "edited_at": null,
+                "kind": "introduction",
+                "kind_number": 1,
+                "layout": "prose",
+                "layout_summary": null,
+                "number": 1,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Before you cook",
+                "word_count": 300
+            },
+            {
+                "code": "ck1",
+                "edited_at": null,
+                "kind": "chapter",
+                "kind_number": 1,
+                "layout": "recipe",
+                "layout_summary": {
+                    "total_minutes": 80,
+                    "diet": [
+                        "vegan",
+                        "gluten_free"
+                    ],
+                    "difficulty": null
+                },
+                "number": 2,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Sour cherry jam",
+                "word_count": 300
+            },
+            {
+                "code": "ck2",
+                "edited_at": null,
+                "kind": "chapter",
+                "kind_number": 2,
+                "layout": "recipe",
+                "layout_summary": {
+                    "total_minutes": 120,
+                    "diet": [
+                        "gluten_free"
+                    ],
+                    "difficulty": null
+                },
+                "number": 3,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Sunday chicken soup",
+                "word_count": 300
+            },
+            {
+                "code": "ck3",
+                "edited_at": null,
+                "kind": "chapter",
+                "kind_number": 3,
+                "layout": "recipe",
+                "layout_summary": {
+                    "total_minutes": 25,
+                    "diet": [
+                        "vegetarian"
+                    ],
+                    "difficulty": null
+                },
+                "number": 4,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Polenta with cheese",
+                "word_count": 300
+            },
+            {
+                "code": "ck4",
+                "edited_at": null,
+                "kind": "chapter",
+                "kind_number": 4,
+                "layout": "recipe",
+                "layout_summary": {
+                    "total_minutes": 90,
+                    "diet": [
+                        "gluten_free"
+                    ],
+                    "difficulty": null
+                },
+                "number": 5,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Stuffed peppers",
+                "word_count": 300
+            },
+            {
+                "code": "ck5",
+                "edited_at": null,
+                "kind": "chapter",
+                "kind_number": 5,
+                "layout": "recipe",
+                "layout_summary": {
+                    "total_minutes": 70,
+                    "diet": [
+                        "vegetarian"
+                    ],
+                    "difficulty": null
+                },
+                "number": 6,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Cabbage pie",
+                "word_count": 300
+            },
+            {
+                "code": "ck6",
+                "edited_at": null,
+                "kind": "chapter",
+                "kind_number": 6,
+                "layout": "recipe",
+                "layout_summary": {
+                    "total_minutes": 180,
+                    "diet": [
+                        "vegetarian"
+                    ],
+                    "difficulty": null
+                },
+                "number": 7,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Walnut bread",
+                "word_count": 300
+            },
+            {
+                "code": "ck7",
+                "edited_at": null,
+                "kind": "chapter",
+                "kind_number": 7,
+                "layout": "recipe",
+                "layout_summary": {
+                    "total_minutes": 45,
+                    "diet": [
+                        "vegetarian"
+                    ],
+                    "difficulty": null
+                },
+                "number": 8,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Plum dumplings",
+                "word_count": 300
+            },
+            {
+                "code": "ck8",
+                "edited_at": null,
+                "kind": "chapter",
+                "kind_number": 8,
+                "layout": "recipe",
+                "layout_summary": {
+                    "total_minutes": 30,
+                    "diet": [
+                        "vegan",
+                        "gluten_free"
+                    ],
+                    "difficulty": null
+                },
+                "number": 9,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Potato salad",
+                "word_count": 300
+            },
+            {
+                "code": "ck9",
+                "edited_at": null,
+                "kind": "chapter",
+                "kind_number": 9,
+                "layout": "recipe",
+                "layout_summary": {
+                    "total_minutes": 40,
+                    "diet": [
+                        "vegetarian"
+                    ],
+                    "difficulty": null
+                },
+                "number": 10,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Apple fritters with sour cream, cinnamon and a little grated lemon",
+                "word_count": 300
+            },
+            {
+                "code": "ck10",
+                "edited_at": null,
+                "kind": "chapter",
+                "kind_number": 10,
+                "layout": "recipe",
+                "layout_summary": {
+                    "total_minutes": 120,
+                    "diet": [
+                        "vegan"
+                    ],
+                    "difficulty": null
+                },
+                "number": 11,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Bean stew",
+                "word_count": 300
+            },
+            {
+                "code": "ck11",
+                "edited_at": null,
+                "kind": "chapter",
+                "kind_number": 11,
+                "layout": "recipe",
+                "layout_summary": {
+                    "total_minutes": 10,
+                    "diet": [],
+                    "difficulty": null
+                },
+                "number": 12,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Garlic toast",
+                "word_count": 300
+            },
+            {
+                "code": "ck12",
+                "edited_at": null,
+                "kind": "chapter",
+                "kind_number": 12,
+                "layout": "recipe",
+                "layout_summary": {
+                    "total_minutes": null,
+                    "diet": [
+                        "vegetarian",
+                        "gluten_free"
+                    ],
+                    "difficulty": null
+                },
+                "number": 13,
+                "published_at": "2026-11-05T08:00:00+00:00",
+                "status": "published",
+                "title": "Rice pudding",
+                "word_count": 300
+            }
+        ],
+        "comments_enabled": true,
+        "comments_paused_until": null,
+        "completion_status": "ongoing",
+        "cover": {
+            "accent": null,
+            "background": null,
+            "design": null,
+            "kind": "automatic",
+            "style": "label",
+            "title_font": "reading"
+        },
+        "edition": {
+            "chapters_here": 6,
+            "chapters_in_story": 6,
+            "first_edition_language": "en",
+            "first_edition_slug": "sample-1",
+            "is_classic": false,
+            "is_first_edition": true,
+            "is_original": true,
+            "original_language": "en",
+            "translation_rights": null,
+            "translator_name": null
+        },
+        "editions": [],
+        "first_published_at": "2026-11-12T06:55:43.260085+00:00",
+        "historical_document": null,
+        "id": "00000000-0000-4000-9100-000000000001",
+        "is_owner": false,
+        "is_public": true,
+        "labels": {
+            "ai_disclosure": "no_ai",
+            "ai_undisclosed_labelled": false,
+            "content_note": "Someone goes missing underground.",
+            "deals_with_abuse_or_coercion": false,
+            "is_fan_fiction": false,
+            "is_parody": false,
+            "mature_content": false,
+            "rating": "16_plus"
+        },
+        "language_code": "en",
+        "last_chapter_number": null,
+        "last_chapter_published_at": "2026-12-22T21:55:43.260085+00:00",
+        "mature_gate": null,
+        "moods": [],
+        "next_chapter": null,
+        "slug": "cookbook",
+        "stats": {
+            "comments": 0,
+            "likes": 0,
+            "reads": 1924
+        },
+        "tags": [
+            "cooking"
+        ],
+        "title": "The Sunday Kitchen",
+        "unavailable_here": false,
+        "writer": {
+            "bio": "Scriu povești scurte despre orașe mici și oamenii care le țin minte.",
+            "classic_author": null,
+            "display_name": "mara.cooks",
+            "handle": "mara.cooks"
+        }
+    },
+    "story_library_state {\"story_slug\":\"cookbook\"}": {
+        "shelf": null,
+        "place": null
+    },
+    "story_follow_state {\"story_slug\":\"cookbook\"}": {
+        "follower_count": 3,
+        "following": true
+    }
 }

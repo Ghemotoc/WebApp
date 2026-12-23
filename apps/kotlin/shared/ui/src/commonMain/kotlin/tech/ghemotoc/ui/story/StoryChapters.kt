@@ -46,7 +46,8 @@ internal fun LazyListScope.storyChapters(
     val story = content.story
     if (story.chapters.isEmpty()) return
     item(key = "chapters-heading") {
-        PageSection { ChaptersHeading(story.isPoetry, onOpenContents = actions.openContents) }
+        val heading = if (story.isPoetry) Res.string.reading__storyPage__chaptersHeading_poem else Res.string.reading__storyPage__chaptersHeading
+        PageSection { ChaptersHeading(stringResource(heading), onOpenContents = actions.openContents) }
     }
     val rows = chapterListRows(story.chapters, content.currentChapterCode, isOpen)
     pageRows(rows, key = ::rowKey) { row ->
@@ -66,16 +67,11 @@ private fun rowKey(row: ChapterListRow): String = when (row) {
 /** The page says which chapters are read; the button above already names the one to go on with. */
 private fun placeOf(row: ChapterListRow.One): ChapterPlace = if (row.isRead) ChapterPlace.READ else ChapterPlace.AHEAD
 
-/** "Chapters" beside the link to the whole list. */
+/** "Chapters", "Poems" or "Recipes" beside the link to the whole list. */
 @Composable
-private fun ChaptersHeading(isPoetry: Boolean, onOpenContents: () -> Unit) {
+internal fun ChaptersHeading(words: String, onOpenContents: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        val heading = if (isPoetry) {
-            Res.string.reading__storyPage__chaptersHeading_poem
-        } else {
-            Res.string.reading__storyPage__chaptersHeading
-        }
-        SectionTitle(stringResource(heading), Modifier.weight(1f))
+        SectionTitle(words, Modifier.weight(1f))
         LinkButton(stringResource(Res.string.reading__contents__button), onOpenContents)
     }
 }

@@ -66,6 +66,7 @@ class ScreenPicturesTest {
 
     /** The other forms of a story's page and its windows (answers/story-pages.json, written by hand). */
     private fun storyPageShots(): List<Shot> {
+        val cookbook = Shot("cookbook", route = AppRoute.Story("cookbook"))
         val long = Shot("story-long", route = AppRoute.Story("long"))
         val gate = Shot("gate-mature", route = AppRoute.Story("mature"))
         return listOf(
@@ -78,6 +79,11 @@ class ScreenPicturesTest {
             Shot("story-contents-long", route = AppRoute.StoryContents("long")),
             Shot("story-two-languages", route = AppRoute.Story("two-languages")),
             Shot("story-poems", route = AppRoute.Story("poems")),
+            cookbook,
+            cookbook.copy(name = "cookbook-night", device = Device.PhoneNight),
+            cookbook.copy(name = "cookbook-ro-large", language = "ro", textSize = LARGEST_TEXT),
+            cookbook.copy(name = "cookbook-filtered", taps = listOf("Vegetarian", "Under\u00a030\u00a0min")),
+            Shot("cookbook-contents", route = AppRoute.StoryContents("cookbook")),
             Shot("story-not-here", route = AppRoute.Story("not-here")),
             gate,
             gate.copy(name = "gate-mature-night", device = Device.PhoneNight),

@@ -1,6 +1,6 @@
 /*
  * A story's page: the cover, where to read on, the blurb and the chapters (APPS-HUB-2; redrawn in
- * S1-E16-18c; boards B01, B09, B11, B19 and B26).
+ * S1-E16-18c; boards B01, B09, B11, B19, B26 and K05).
  * Who calls it: RouteScreen, for AppRoute.Story.
  * What it calls next: StoryFrame for the story and its windows; Contents, the writer's page and
  * the reader.
@@ -56,7 +56,7 @@ fun StoryScreen(storySlug: String, modifier: Modifier = Modifier) {
         shownSlug,
         modifier,
         bar = { content, actions ->
-            ScreenTopBar(background = headBarColour(GhemotocTokens.colors.cardSky)) {
+            ScreenTopBar(background = headBarColour(headColour(content?.story))) {
                 if (content != null) StoryMenuButtons(content, actions)
             }
         },
@@ -72,8 +72,9 @@ internal fun StoryPage(content: StoryPageContent, actions: StoryActions) {
     val story = content.story
     // The folded chapters stay open when the reader comes back from one of them.
     var isOpen by rememberSaveable(story.slug) { mutableStateOf(false) }
+    var filters by rememberSaveable(story.slug, stateSaver = CookbookFiltersSaver) { mutableStateOf(CookbookFilters()) }
     TwoColumnPage(
-        headColour = GhemotocTokens.colors.cardSky,
+        headColour = headColour(story),
         head = {
             item(key = "hero") { StoryHero(story, actions.openWriter) }
             if (!story.isPublic) item(key = "not-public") { NotPublicLine() }
@@ -82,7 +83,12 @@ internal fun StoryPage(content: StoryPageContent, actions: StoryActions) {
         },
         rest = {
             item(key = "blurb") { PageSection { StoryBlurb(story, onOpenDetails = actions.openDetails) } }
-            storyChapters(content, actions, isOpen, onUnfold = { isOpen = true })
+            val cookbook = story.cookbook
+            if (cookbook == null) {
+                storyChapters(content, actions, isOpen, onUnfold = { isOpen = true })
+            } else {
+                cookbookChapters(cookbook, content, actions, CookbookView(filters, { filters = it }, isOpen, { isOpen = true }))
+            }
         },
     )
 }

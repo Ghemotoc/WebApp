@@ -133,14 +133,14 @@ private fun unitName(unit: String): StringResource? = when (unit) {
 }
 
 /** The name of a level. */
-private fun difficultyName(level: HowToFields.Difficulty): StringResource = when (level) {
+internal fun difficultyName(level: HowToFields.Difficulty): StringResource = when (level) {
     HowToFields.Difficulty.EASY -> Res.string.recipes__howTo__levels__easy
     HowToFields.Difficulty.SOME_PRACTICE -> Res.string.recipes__howTo__levels__some_practice
     HowToFields.Difficulty.ADVANCED -> Res.string.recipes__howTo__levels__advanced
 }
 
 /** The name of a diet. */
-private fun dietName(diet: RecipeFields.DietItem): StringResource = when (diet) {
+internal fun dietName(diet: RecipeFields.DietItem): StringResource = when (diet) {
     RecipeFields.DietItem.VEGETARIAN -> Res.string.recipes__diets__vegetarian
     RecipeFields.DietItem.VEGAN -> Res.string.recipes__diets__vegan
     RecipeFields.DietItem.GLUTEN_FREE -> Res.string.recipes__diets__gluten_free

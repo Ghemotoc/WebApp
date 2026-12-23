@@ -79,7 +79,12 @@ internal fun ContentsPage(content: StoryPageContent, onOpen: (chapterCode: Strin
         // Folding is for the story's page: here every chapter shows.
         val rows = chapterListRows(story.chapters, content.currentChapterCode, isOpen = true)
         pageRows(rows.filterIsInstance<ChapterListRow.One>(), key = { it.chapter.code }) { row ->
-            ChapterRow(row.chapter, story, placeInContents(row, content.currentChapterCode), onOpen = { onOpen(row.chapter.code) })
+            val place = placeInContents(row, content.currentChapterCode)
+            if (story.cookbook == null) {
+                ChapterRow(row.chapter, story, place, onOpen = { onOpen(row.chapter.code) })
+            } else {
+                CookbookRow(row.chapter, content, place == ChapterPlace.HERE, hasLine = false, onOpen = { onOpen(row.chapter.code) })
+            }
         }
     }
 }
