@@ -70,7 +70,8 @@ $repair$;
 -- work was loaded, so a corrected name doesn't make a second copy. "was_title" is the title as the pack had it
 -- before a label was corrected (LABELS-1, Robert, 23 Dec 2026: no translator's name on a cover
 -- label); the work is looked for under it first, then under its new title, so the fix renames the
--- book and makes no second copy. The same function stands in load-classic.sql, tag-classic.sql and
+-- book and makes no second copy. "was_translator_name" is a credit an earlier
+-- load wrote that the pack now completes ("Andrew Lang" -> "Andrew Lang, Walter Leaf and Ernest Myers"). The same function stands in load-classic.sql, tag-classic.sql and
 -- load-classic-atlas.sql, because each runs on its own; classic-finder.test.ts keeps them equal.
 create or replace function pg_temp.find_classic(work jsonb, titles text[],
   chinese text[] default array['zh', 'lzh', 'zh-TW', 'zh-HK', 'yue', 'cmn']) returns uuid
@@ -86,7 +87,7 @@ language sql stable as $finder$
          or stories.language_code in ('xx', 'ron')
          or (stories.language_code = any (chinese) and work ->> 'language' = any (chinese)))
     and (work ->> 'translator_name' is null
-         or classic_works.translator_name = work ->> 'translator_name'
+         or classic_works.translator_name in (work ->> 'translator_name', work ->> 'was_translator_name')
          or (classic_works.translator_name is null and classic_works.source_url = work ->> 'source_url'))
   order by (stories.title is not distinct from btrim(work ->> 'was_title')
             or stories.title is not distinct from public.normalise_letters_for(btrim(work ->> 'was_title'), work ->> 'language')) desc,
@@ -100,7 +101,8 @@ $finder$;
 -- pg_temp.fill_translator(story_id, work, owner_id): gives a loaded classic the pack's translator
 -- credit where it has none (LABELS-1; Robert, 23 Dec 2026: the translator goes in the credit, never
 -- on the cover label). Only empty fields are filled, and only while the story names no translator or
--- the pack's own, so a credit staff saved is never overwritten. Returns true when it filled one.
+-- the pack's own, so a credit staff saved is never overwritten (a credit an earlier load wrote,
+-- named in "was_translator_name", is completed). Returns true when it filled one.
 -- Called by pg_temp.load_classic() below, on every run and on a labels_only or details_only one.
 create or replace function pg_temp.fill_translator(target_story_id uuid, work jsonb, owner_id uuid)
   returns boolean
@@ -111,13 +113,21 @@ begin
   if nullif(btrim(coalesce(work ->> 'translator_name', '')), '') is null then
     return false;
   end if;
+  -- A credit an earlier load wrote ("was_translator_name", still exactly that value) is replaced
+  -- with the completed one and its year of death; any other saved credit is only filled in.
   update public.classic_works
-  set translator_name = coalesce(classic_works.translator_name, work ->> 'translator_name'),
-    translator_died_year = coalesce(classic_works.translator_died_year, (work ->> 'translator_died_year')::integer),
+  set translator_name = coalesce(nullif(classic_works.translator_name, work ->> 'was_translator_name'),
+      work ->> 'translator_name'),
+    translator_died_year = case when classic_works.translator_name = work ->> 'was_translator_name'
+      then coalesce((work ->> 'translator_died_year')::integer, classic_works.translator_died_year)
+      else coalesce(classic_works.translator_died_year, (work ->> 'translator_died_year')::integer) end,
     translation_rights = coalesce(classic_works.translation_rights, work ->> 'translation_rights')
   where classic_works.story_id = target_story_id
-    and (classic_works.translator_name is null or classic_works.translator_name = work ->> 'translator_name')
     and (classic_works.translator_name is null
+         or classic_works.translator_name in (work ->> 'translator_name', work ->> 'was_translator_name'))
+    and (classic_works.translator_name is null
+         or (classic_works.translator_name = work ->> 'was_translator_name'
+             and work ->> 'was_translator_name' is distinct from work ->> 'translator_name')
          or (classic_works.translator_died_year is null and work ->> 'translator_died_year' is not null)
          or (classic_works.translation_rights is null and work ->> 'translation_rights' is not null));
   get diagnostics filled = row_count;

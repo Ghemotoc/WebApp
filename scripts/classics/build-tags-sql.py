@@ -185,7 +185,7 @@ def part_text(number, total, works, tagger, vocabulary, mood_rules):
                                    # ... and one language, the translator; the source tells a story
                                    # with no translator saved apart (LABELS-1). "was_title" and
                                    # "was_author" find a book whose label was corrected.
-                                   **{key: work[key] for key in ("translator_name", "source_url", "was_title", "was_author")
+                                   **{key: work[key] for key in ("translator_name", "was_translator_name", "source_url", "was_title", "was_author")
                                       if work.get(key)},
                                    "moods": moods_for(work, mood_rules)},
                                   ensure_ascii=False))

@@ -33,7 +33,9 @@ describe('how a classic is found again', () => {
     expect(finder).toContain("classic_authors.name in (work ->> 'author', work ->> 'was_author')");
     expect(finder).toContain('stories.title = any (titles)');
     expect(finder).toContain("stories.language_code = work ->> 'language'");
-    expect(finder).toContain("classic_works.translator_name = work ->> 'translator_name'");
+    expect(finder).toContain(
+      "classic_works.translator_name in (work ->> 'translator_name', work ->> 'was_translator_name')",
+    );
   });
 
   // LABELS-1 (Robert, 23 Dec 2026): a corrected label finds the book under its old title first, and
@@ -49,7 +51,13 @@ describe('how a classic is found again', () => {
 
   it('gives the tags and atlas loaders the translator and the old title', () => {
     for (const builder of ['build-tags-sql.py', 'build-atlas-sql.py']) {
-      for (const key of ['translator_name', 'source_url', 'was_title', 'was_author']) {
+      for (const key of [
+        'translator_name',
+        'was_translator_name',
+        'source_url',
+        'was_title',
+        'was_author',
+      ]) {
         expect(readLoader(builder)).toContain(`"${key}"`);
       }
     }

@@ -1,7 +1,11 @@
 {
  "ja-dec-65e26a0a03": {
   "title": "狂人日記",
-  "group": "author's own name in brackets"
+  "group": "author's own name in brackets",
+  "translator_name": "秋田滋",
+  "translator_died_year": 1943,
+  "translation_rights": "public_domain",
+  "src": "source header translator = 秋田滋; 1908-1943 on https://ja.wikisource.org/wiki/作者:秋田滋"
  },
  "ko-dec-66ce2fada2": {
   "title": "고향",
@@ -9,7 +13,10 @@
  },
  "ta-dec-4ad6dd629f": {
   "title": "வாழ்க்கை",
-  "group": "author's own name in brackets"
+  "group": "author's own name in brackets",
+  "translator_name": "தியாகி ப. ராமசாமி",
+  "src": "source header translator = தியாகி ப. ராமசாமி, year 1961",
+  "unsure": "translated 1961; no year of death in any source (Wikidata Q127424298 has none). The page is in the Tamil Nadu government nationalised-books category, which frees it in India, not by the translator's death; rights left empty"
  },
  "zh-dec-042cd73b04": {
   "title": "漫興",
@@ -325,7 +332,11 @@
  },
  "ro-dec-luntrasul-petofi": {
   "title": "Luntrașul",
-  "group": "author's own name in brackets"
+  "group": "author's own name in brackets",
+  "translator_name": "Ștefan Octavian Iosif",
+  "translator_died_year": 1913,
+  "translation_rights": "public_domain",
+  "src": "source header traducător = Ștefan Octavian Iosif; died 1913: https://www.wikidata.org/wiki/Q2062401"
  },
  "ro-dec-mana-mihaescu": {
   "title": "Mâna",
@@ -593,8 +604,11 @@
  "en-dec-the-iliad-2": {
   "title": "The Iliad",
   "group": "title names the translator",
-  "note": "source credits Andrew Lang (1844-1912), Walter Leaf (1852-1927) and Ernest Myers (1844-1921); the stored credit 'Andrew Lang' is kept so the live book is still found",
-  "src": "https://www.gutenberg.org/ebooks/3059"
+  "note": "source: Lang 1844-1912, Leaf 1852-1927, Myers 1844-1921; the credit names all three, dated by the last to die (coordinator, 23 Dec 2026)",
+  "src": "https://www.gutenberg.org/ebooks/3059",
+  "translator_name": "Andrew Lang, Walter Leaf and Ernest Myers",
+  "was_translator_name": "Andrew Lang",
+  "translator_died_year": 1927
  },
  "en-dec-the-iliad-3": {
   "title": "The Iliad",
@@ -619,8 +633,11 @@
  "en-dec-martin-luthers-large-catechism-translated-by-bente-and-dau": {
   "title": "Martin Luther's Large Catechism",
   "group": "title names the translator",
-  "note": "source credits F. Bente (1858-1930) and W. H. T. Dau (1864-1944); stored credit 'F. Bente' kept",
-  "src": "https://www.gutenberg.org/ebooks/1722"
+  "note": "source: Bente 1858-1930, Dau 1864-1944; the credit names both, dated by the last to die (coordinator, 23 Dec 2026)",
+  "src": "https://www.gutenberg.org/ebooks/1722",
+  "translator_name": "F. Bente and W. H. T. Dau",
+  "was_translator_name": "F. Bente",
+  "translator_died_year": 1944
  },
  "te-dec-3c1bc7edaf": {
   "title": "గీతాంజలి",
@@ -731,13 +748,14 @@
   "group": "title names the translator"
  },
  "fr-dec-lalcoran-de-mahomet-savary": {
-  "title": "L'Alcoran de Mahomet",
+  "title": "Le Coran",
   "translator_name": "Claude-Étienne Savary",
   "translator_died_year": 1788,
   "translation_rights": "public_domain",
   "group": "title names the translator",
-  "unsure": "the source page is 'Le Coran (Traduction de Savary)'; 'L'Alcoran de Mahomet' is the title of Du Ryer's 1647 version, so the title itself may be wrong: 'Le Coran' would match the source",
-  "src": "https://fr.wikisource.org/wiki/Le_Coran_(Traduction_de_Savary); died 1788: https://www.wikidata.org/wiki/Q2627488"
+  "unsure": "",
+  "src": "https://fr.wikisource.org/wiki/Le_Coran_(Traduction_de_Savary); died 1788: https://www.wikidata.org/wiki/Q2627488",
+  "note": "title as on the source page (coordinator, 23 Dec 2026); 'L'Alcoran de Mahomet' is Du Ryer's 1647 title"
  },
  "fr-dec-le-koran-kazimirski": {
   "title": "Le Koran",
@@ -761,8 +779,9 @@
   "translator_died_year": 1887,
   "translation_rights": "public_domain",
   "group": "title names the translator",
-  "unsure": "the label said Tollens, but the source names Kazimirski as translator and Salomo Keyzer (1823-1868) as editor: the Dutch text is Keyzer's, from Kazimirski's French. Tollens is not named at all",
-  "src": "https://www.gutenberg.org/ebooks/19786"
+  "unsure": "",
+  "src": "https://www.gutenberg.org/ebooks/19786",
+  "note": "the label said Tollens, but the source names Kazimirski as translator and Salomo Keyzer (1823-1868) as editor: the Dutch text is Keyzer's, from Kazimirski's French. Tollens is not named at all (kept, coordinator 23 Dec 2026)"
  },
  "tr-dec-kuran-yazir": {
   "title": "Kur'an",
@@ -831,12 +850,10 @@
  },
  "got-dec-gothic-bible-wulfila": {
   "title": "Gothic Bible",
-  "translator_name": "Wulfila",
-  "translator_died_year": 383,
-  "translation_rights": "public_domain",
   "group": "title names the translator",
-  "unsure": "the source page names no translator in its header; it is 'The Gothic Bible in Ulfilan Gothic Script', edited by Wilhelm Streitberg. Wulfila (died 383) is the Bible's translator",
-  "src": "https://wikisource.org/w/index.php?oldid=1034539; died 383: https://www.wikidata.org/wiki/Q107317"
+  "unsure": "",
+  "src": "https://wikisource.org/w/index.php?oldid=1034539; died 383: https://www.wikidata.org/wiki/Q107317",
+  "note": "the source page names no translator, so the credit stays empty (coordinator, 23 Dec 2026)"
  },
  "en-dec-mein-kampf-murphy": {
   "title": "Mein Kampf",
@@ -888,8 +905,9 @@
   "author": "Martin Luther",
   "author_died": 1546,
   "group": "author names the translator",
-  "unsure": "the pack named Frederic Henry Hedge, but the source credits this English text to 'the Pennsylvania Lutheran Church Book' (1868), not a person, so no translator_name is set",
-  "src": "https://en.wikisource.org/w/index.php?oldid=16014824"
+  "unsure": "",
+  "src": "https://en.wikisource.org/w/index.php?oldid=16014824",
+  "note": "the pack named Frederic Henry Hedge, but the source credits this English text to 'the Pennsylvania Lutheran Church Book' (1868), not a person, so no translator_name is set (kept, coordinator 23 Dec 2026)"
  },
  "ml-dec-selected-works-2-a950eca7": {
   "author": "Christian scripture",
@@ -898,8 +916,9 @@
   "translator_died_year": 1893,
   "translation_rights": "public_domain",
   "group": "author names the translator",
-  "unsure": "the source lists Gundert as author of these Psalms (1881); they are his translation, so he is credited as translator and the author is 'Christian scripture' as for the other Bibles",
-  "src": "https://ml.wikisource.org/w/index.php?oldid=210356; died 1893: https://www.wikidata.org/wiki/Q76578"
+  "unsure": "",
+  "src": "https://ml.wikisource.org/w/index.php?oldid=210356; died 1893: https://www.wikidata.org/wiki/Q76578",
+  "note": "the source lists Gundert as author of these Psalms (1881); they are his translation, so he is credited as translator and the author is 'Christian scripture' as for the other Bibles (kept, coordinator 23 Dec 2026)"
  },
  "en-dec-hesiod-the-homeric-hymns-and-homerica": {
   "author": "Hesiod",

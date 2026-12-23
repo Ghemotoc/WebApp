@@ -62,6 +62,14 @@ def fix_row(row, fix):
             if fix.get(key) is not None:
                 row[key] = fix[key]
         changed = True
+    # A credit this load wrote itself, now completed ("Andrew Lang" -> all three translators): the
+    # old one stays as was_translator_name so the loader finds the book and replaces only that value.
+    if fix.get("was_translator_name") and row.get("translator_name") == fix["was_translator_name"]:
+        row["was_translator_name"] = fix["was_translator_name"]
+        for key in CREDIT:
+            if fix.get(key) is not None:
+                row[key] = fix[key]
+        changed = True
     return (old_title, old_author) if changed else None
 
 
@@ -79,10 +87,10 @@ def main():
             fix = plan.get(row.get("id"))
             if not fix or "title" not in row:
                 continue
-            before = fix_row(row, fix)
-            if before is None:
-                continue
-            touched = True
+            if fix_row(row, fix) is not None:
+                touched = True
+            # The list and works-labelfix cover every planned row, also one fixed by an earlier run.
+            before = (row.get("was_title", row.get("title")), row.get("was_author", row.get("author")))
             fixed_rows[row["id"]] = row
             live = pack not in NOT_LOADED and not row.get("delete") and not row.get("withdraw")
             report.append({"pack": pack, "id": row["id"], "language": row.get("language"),
@@ -98,8 +106,8 @@ def main():
             if live:
                 labelfix[row["id"]] = {key: row[key] for key in (
                     "id", "title", "was_title", "author", "was_author", "author_died", "language",
-                    "original_language", "translator_name", "translator_died_year", "translation_rights",
-                    "source_url") if row.get(key) is not None}
+                    "original_language", "translator_name", "was_translator_name", "translator_died_year",
+                    "translation_rights", "source_url") if row.get(key) is not None}
                 labelfix[row["id"]].update(details_only=True, labels_only=True, chapters=[])
         if touched:
             write(path, rows)
@@ -134,7 +142,7 @@ def main():
                 for line in group:
                     row = pack_rows.get(line["id"], {})
                     if languages.count(line.get("language")) > 1:
-                        for key in ("translator_name", "source_url"):
+                        for key in ("translator_name", "was_translator_name", "source_url"):
                             if row.get(key):
                                 line[key] = row[key]
         with open(tags_path, "w", encoding="utf-8") as out:

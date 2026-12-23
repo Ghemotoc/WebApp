@@ -148,7 +148,7 @@ def main(arguments):
         # The loader finds the play by title, author and language (a German Macbeth beside the English).
         atlas["language"] = work["language"]
         # ... and by its translator, or under the title and author it had before a label fix (LABELS-1).
-        for key in ("translator_name", "source_url", "was_title", "was_author"):
+        for key in ("translator_name", "was_translator_name", "source_url", "was_title", "was_author"):
             if work.get(key):
                 atlas[key] = work[key]
         for problem in problems:

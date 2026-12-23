@@ -121,6 +121,16 @@ select pg_temp.expect('two translations with no translator saved are told apart 
 select pg_temp.load_classic(pg_temp.edition('Stilla natt', 'sv', 'A Third Translator', 'third'));
 select pg_temp.expect('a work naming another translator is a book of its own', pg_temp.live('Stilla natt'),
   'sv/Edvard Evers/evers sv/Carl Oscar Mannström/mann sv/A Third Translator/third');
+select pg_temp.load_classic(pg_temp.edition('Ilias (translated by Lang, Leaf and Myers)', 'en', 'Andrew Lang', 'lang'));
+update public.classic_works set translator_died_year = 1912 where source_url = 'https://lang';
+select pg_temp.expect('a credit the load wrote is completed with all the translators',
+  pg_temp.load_classic(pg_temp.relabel('Ilias (translated by Lang, Leaf and Myers)', 'Ilias', 'Andrew Lang, Walter Leaf and Ernest Myers', 'lang')
+    || '{"was_translator_name": "Andrew Lang", "translator_died_year": 1927}'), 'Ilias: label corrected');
+select pg_temp.expect('the completed credit and its year', (select translator_name || ' ' || translator_died_year from public.classic_works
+  where source_url = 'https://lang'), 'Andrew Lang, Walter Leaf and Ernest Myers 1927');
+update public.classic_works set translator_name = 'Staff Name' where source_url = 'https://evers';
+select pg_temp.load_classic(pg_temp.relabel('Stilla natt (Evers)', 'Stilla natt', 'Edvard Evers', 'evers') || '{"was_translator_name": "Somebody Else"}');
+select pg_temp.expect('a credit staff changed is never replaced', (select translator_name from public.classic_works where source_url = 'https://evers'), 'Staff Name');
 -- The tags and atlas loaders hold the same search; their own copy finds the edition named too.
 \ir tag-classic.sql
 select pg_temp.expect('the tags loader finds the German Macbeth', (select language_code from public.stories where id = pg_temp.find_classic('{"author":"William Shakespeare","language":"de"}', array['Macbeth'])), 'de');
