@@ -72,7 +72,7 @@ Not allowed:
 
 ghemotoc has young readers and writers as well as adults. Keeping young people safe comes first. We never allow the things below, and we report them to the authorities where the law says so:
 
-- Sexual content involving anyone under 18, real or fictional, in words or pictures. Stories may tell of abuse and coercion and what they do to people. Characters aged 16 or 17 can have relationships, feelings and kisses. The story can say that something happened between them. But no story may describe sexual activity involving anyone under 18 in an explicit or eroticized way. Rate a story Young Adult or Adult if it is about abuse or coercion, or says something sexual happened. Add a content note too.
+- Sexual content involving anyone under 18, real or fictional, in words or pictures. Stories may tell of abuse and coercion and what they do to people. Characters aged 16 or 17 can have relationships, feelings and kisses. The story can say that something happened between them. But no story may describe a sexual act involving anyone under 18, not even in a mild way. No story may show anyone under 18 in an erotic way. This applies to stories about abuse too: say that it happened, but don’t describe the act. Rate a story Young Adult or Adult if it is about abuse or coercion, or says something sexual happened. Add a content note too.
 - Grooming: an adult trying to build a private relationship with someone under 18. For example, the adult asks for pictures, personal details or secrecy, or asks them to move to another app.
 - Sharing or threatening to share anyone’s intimate images.
 - Real threats to hurt someone, or plans to.
@@ -185,6 +185,7 @@ We always tell you what we did, why, and whether an automatic tool was involved.
 
 ## Drafting notes for the lawyer
 
+- Version 1.1, minors in fiction (Laura, 23 December 2026, on Grace's question): "explicit or eroticized" could be read as allowing a mild scene, which the first sentence of the rule bans. The act is now never described. What Robert allowed on 17 October 2026 stays: abuse as a theme, relationships and kisses at 16 and 17, and saying that something happened.
 - Version 1.1, strikes (Laura, 23 December 2026): the short line now matches the full rule: after three strikes, the next breach closes the account.
 - Version 1.1, section 4 (Laura, 23 December 2026): the site shows the ratings All ages, 13+, 16+ and 18+, so this page now says which name belongs to which. Take the two sentences out when the site shows Everyone, Young Adult and Adult.
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
