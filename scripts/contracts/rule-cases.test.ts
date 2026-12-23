@@ -2,7 +2,7 @@
  * Runs the shared rule cases in contracts/rule-cases/ against the website's own rules (APPS-2d).
  * The Kotlin ports in apps/kotlin/shared/core (package tech.ghemotoc.core.rules) run the same
  * cases in RuleCasesTest.kt, so a phone and the website agree on age rules, dates of birth,
- * chapter blocks and cover titles. A case that fails here means the website's rule changed:
+ * chapter blocks, chapter pictures and cover titles. A case that fails here means the website's rule changed:
  * change the case file, run npm run apps:rules and port the change to Kotlin.
  */
 import { readFileSync } from 'node:fs';
@@ -16,6 +16,7 @@ import {
   type CalendarDay,
 } from '../../src/lib/birthDate';
 import { blockNumberAt, chapterBlocks, parseSpot, spotFor } from '../../src/lib/chapter-blocks';
+import { pictureIdFromAddress } from '../../src/lib/chapter-pictures';
 import {
   coverTitleFit,
   coverWriterFit,
@@ -126,6 +127,16 @@ describe('the shared chapter block cases', () => {
 
   it.each(file.spotFor)('writes $expected', (testCase) => {
     expect(spotFor({ first: testCase.first, last: testCase.last })).toBe(testCase.expected);
+  });
+});
+
+type PictureCases = { pictureId: { address: string | null; expected: string | null }[] };
+
+describe('the shared chapter picture cases', () => {
+  const file = cases<PictureCases>('chapter-pictures');
+
+  it.each(file.pictureId)('reads $expected from $address', (testCase) => {
+    expect(pictureIdFromAddress(testCase.address)).toBe(testCase.expected);
   });
 });
 

@@ -53,8 +53,11 @@ class GhemotocBackend private constructor(services: BackendServices) {
     /** Story pages and chapters. */
     val stories: StoryRepository = StoryRepository(calls)
 
+    /** The files behind the pictures in a chapter. */
+    val pictures: PictureRepository = PictureRepository(services.files)
+
     /** Covers writers uploaded. */
-    val covers: CoverRepository = CoverRepository(calls, services.files)
+    val covers: CoverRepository = CoverRepository(calls, pictures)
 
     /** The story languages a member reads. */
     val readingLanguages: ReadingLanguagesRepository = ReadingLanguagesRepository(calls)

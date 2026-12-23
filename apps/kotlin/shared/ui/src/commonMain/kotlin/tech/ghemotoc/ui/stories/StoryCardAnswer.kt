@@ -20,6 +20,9 @@ private const val POETRY = "poetry"
 /** The cover kind the writer drew in the cover maker. */
 private const val DRAWN = "drawn"
 
+/** The cover kind the writer uploaded. */
+private const val UPLOAD = "upload"
+
 /** The person who wrote the story. */
 @Serializable
 data class StoryWriterAnswer(
@@ -73,6 +76,7 @@ data class StoryCardAnswer(
             accent = cover.accent,
             style = cover.style,
             titleFont = cover.titleFont,
+            uploadedFor = slug.takeIf { cover.kind == UPLOAD },
         )
 }
 

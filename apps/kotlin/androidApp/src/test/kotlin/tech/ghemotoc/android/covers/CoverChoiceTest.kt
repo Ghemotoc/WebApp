@@ -15,6 +15,7 @@ import tech.ghemotoc.core.rules.CoverTitleLook
 import tech.ghemotoc.ui.covers.CoverColour
 import tech.ghemotoc.ui.covers.CoverPattern
 import tech.ghemotoc.ui.covers.CoverSource
+import tech.ghemotoc.ui.covers.CoverUpload
 import tech.ghemotoc.ui.covers.automaticPatterns
 import tech.ghemotoc.ui.covers.coverFor
 import tech.ghemotoc.ui.covers.coverWriterName
@@ -68,12 +69,26 @@ class CoverChoiceTest {
     }
 
     @Test
-    fun `an uploaded picture or an unknown colour shows the automatic cover`() {
+    fun `an undrawn cover or an unknown colour shows the automatic cover`() {
         val automatic = coverFor(CoverSource(drawn.storyId))
         assertEquals(CoverPattern.DOTS, automatic.pattern)
         assertEquals(CoverPattern.DOTS, coverFor(drawn.copy(isDrawn = false)).pattern)
         assertEquals(CoverPattern.DOTS, coverFor(drawn.copy(background = "tartan")).pattern)
         assertTrue(automatic.pattern!!.isAutomatic)
+    }
+
+    @Test
+    fun `an uploaded cover keeps an automatic one behind it`() {
+        val uploaded = CoverSource(drawn.storyId, style = "picture", uploadedFor = "under-the-lift")
+        val cover = coverFor(uploaded)
+        assertEquals(CoverUpload("under-the-lift", hasLabel = true), cover.upload)
+        assertEquals(CoverPattern.DOTS, cover.pattern)
+        assertEquals(cover, coversForRow(listOf(uploaded)).single())
+        // A Custom cover, and one saved before the looks came, are the picture alone.
+        for (style in listOf("custom", null)) {
+            assertEquals(false, coverFor(uploaded.copy(style = style)).upload?.hasLabel)
+        }
+        assertNull(coverFor(drawn).upload)
     }
 
     @Test
