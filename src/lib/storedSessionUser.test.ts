@@ -4,7 +4,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { AUTH_SESSION_STORAGE_KEY } from './auth-session-key';
-import { storedSessionUserId } from './storedSessionUser';
+import { isSurelySignedOut, storedSessionUserId } from './storedSessionUser';
 
 /** Stores a session the way the Supabase client would. */
 function storeSession(session: unknown): void {
@@ -36,5 +36,28 @@ describe('storedSessionUserId', () => {
   it('reads broken stored text as nothing stored', () => {
     window.localStorage.setItem(AUTH_SESSION_STORAGE_KEY, '{not json');
     expect(storedSessionUserId()).toBeNull();
+  });
+});
+
+describe('isSurelySignedOut', () => {
+  afterEach(() => {
+    window.localStorage.clear();
+    window.history.replaceState(null, '', '/');
+  });
+
+  it('says yes for a visitor with no stored session', () => {
+    expect(isSurelySignedOut()).toBe(true);
+  });
+
+  it('says no when any session is stored, even a broken one, so Supabase decides', () => {
+    window.localStorage.setItem(AUTH_SESSION_STORAGE_KEY, '{not json');
+    expect(isSurelySignedOut()).toBe(false);
+  });
+
+  it('says no on a sign-in link, which is about to bring a session', () => {
+    window.history.replaceState(null, '', '/?code=example');
+    expect(isSurelySignedOut()).toBe(false);
+    window.history.replaceState(null, '', '/#access_token=example');
+    expect(isSurelySignedOut()).toBe(false);
   });
 });

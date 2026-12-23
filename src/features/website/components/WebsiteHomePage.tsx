@@ -22,6 +22,7 @@ import { Link } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { SearchTitle } from '@/components/ui/SearchTitle';
 import { SplitHeadingWords } from '@/components/ui/SplitHeadingWords';
 import { brand } from '@/config/brand';
@@ -200,7 +201,7 @@ export function WebsiteHomePage() {
   const { userId } = useSession();
   if (userId !== null) {
     return (
-      <Suspense fallback={null}>
+      <Suspense fallback={<PagePlaceholder />}>
         <MemberHomePage />
       </Suspense>
     );
@@ -215,8 +216,10 @@ export function WebsiteHomePage() {
  */
 function PublicHomePage() {
   const { t } = useTranslation();
-  const { entries, readFailed } = useWebsiteContent('home_page', homePageContentSchema);
+  const { entries, isLoaded, readFailed } = useWebsiteContent('home_page', homePageContentSchema);
   const homePage = entries.find((entry) => entry.entryKey === 'home');
+  // Grey blocks at the page's height until the words arrive (SPEED-2).
+  if (!isLoaded && !readFailed) return <PagePlaceholder />;
   return (
     <PageContainer className="tmc-rise flex flex-col gap-16 pb-16">
       <HomeSearchTitle content={homePage?.content} />

@@ -26,6 +26,7 @@ import { Fragment } from 'react';
 
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { SpacesCard } from '@/features/spaces/components/SpacesCard';
 import { useSearchTitle } from '@/lib/useSearchTitle';
@@ -64,8 +65,13 @@ function ForumsHeader({ entries }: { entries: ForumEntry[] | null }) {
   const searchTitle = useSearchTitle(t('title'), 'forums');
   return (
     <header className="flex flex-col items-start gap-3">
-      {/* The line waits for the index, so it never reads "0 threads" for a moment. */}
-      {entries !== null && <p className="eyebrow m-0">{countLine}</p>}
+      {/* The line waits for the index, so it never reads "0 threads" for a moment. Its room is
+          kept meanwhile, so the title below doesn't move down when it comes (SPEED-2). */}
+      {entries === null ? (
+        <div aria-hidden="true" className="h-4" />
+      ) : (
+        <p className="eyebrow m-0">{countLine}</p>
+      )}
       {/* SEO-FIX-4: the tab's title, as the server writes it for /forums. */}
       <title>{searchTitle}</title>
       <h1 className="m-0 type-display">{t('title')}</h1>
@@ -78,7 +84,11 @@ function ForumsHeader({ entries }: { entries: ForumEntry[] | null }) {
   );
 }
 
-/** The categories, or a note when there are none or they didn't load. */
+/**
+ * The categories, or a note when there are none or they didn't load. While they load, grey rows as
+ * tall as the window hold their place, so the cards and the footer below never show first and then
+ * jump down (SPEED-2).
+ */
 function ForumCategories({
   groups,
   loadFailed,
@@ -88,7 +98,13 @@ function ForumCategories({
 }) {
   const { t } = useForumsTranslation();
   if (loadFailed) return <Notice tone="error">{t('loadFailed')}</Notice>;
-  if (groups === null) return null;
+  if (groups === null) {
+    return (
+      <div className="min-h-dvh">
+        <PagePlaceholder shape="people" isInsidePage />
+      </div>
+    );
+  }
   if (groups.length === 0) return <p className="m-0 type-body text-ink-muted">{t('empty')}</p>;
   return (
     <>

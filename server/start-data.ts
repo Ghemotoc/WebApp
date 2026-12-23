@@ -1,0 +1,443 @@
+/**
+ * Sends the first screen's answers along with the page (SPEED-2; Robert, 22 Dec 2026: "The site is
+ * very slow").
+ *
+ * Why: the browser used to get an empty page, download the app, and only then ask the database for
+ * the words and stories to show: on the live site that was three trips after another, 2 to 4
+ * seconds before the first words. This server knows from the address what the app will ask, so it
+ * asks the same questions while it builds the page, all at once, and writes the answers into it.
+ * How:
+ * 1. startDataFor() begins every read the page's first screen makes (startReadsFor()).
+ * 2. The page's own head handler (server/website-head.ts and the like) runs beside them, with
+ *    `settings` whose fetch shares those reads: a question asked twice is sent once.
+ * 3. intoPage() writes the answers that are in into a <script type="application/json"> element,
+ *    which src/lib/startData.ts reads. It never waits long: an answer that is late is left out and
+ *    the browser asks for it itself, as before.
+ * Security: every read is made as a visitor, with the public key and the visitor's own signed
+ * country, so row-level security answers exactly what this visitor's browser would get. The page
+ * then holds this visitor's country, so it is marked private and no shared cache may keep it.
+ * Nothing is logged about the visitor (CLAUDE.md rule 12).
+ * When a screen's first reads change: change startReadsFor() too. A read that no longer matches
+ * does no harm (the browser asks for it), and e2e/start-data.spec.ts says which one it is.
+ * Who calls it: the page functions in functions/ (through cloudflareStartData()) and
+ * server/pages-functions-plugin.ts locally.
+ * What it calls: the database's REST endpoint, signup-context.ts and signup-ip.ts.
+ */
+import {
+  START_DATA_ELEMENT_ID,
+  startRequestKey,
+  type StartCountry,
+  type StartData,
+} from '../src/lib/startDataFormat.ts';
+import { pageLanguageOf, pathWithoutPlace, plainAddressLanguage } from '../src/lib/websitePlace.ts';
+
+import type { DatabaseSettings } from './link-preview.ts';
+import { pageReadLimit, readForPage } from './page-read.ts';
+import { countryOfConnection, signupContextOf } from './signup-context.ts';
+import { makeSignupIpToken } from './signup-ip.ts';
+
+/** The longest the page waits for these reads, counted from its request. */
+const LONGEST_WAIT_MILLISECONDS = 600;
+
+/** One read of the first screen: a database function with its arguments, or a table's address. */
+interface StartRead {
+  /** For example "rpc/browse_stories" or "feature_flags?select=key,is_enabled". */
+  target: string;
+  /** The function's arguments; left out for a table. */
+  body?: Record<string, unknown>;
+  /** True when a member gets the same answer as a visitor. */
+  isForEveryone?: boolean;
+}
+
+/** What a page's reads depend on. */
+interface StartPage {
+  /** The path without its language ("/ro/help" is "/help"). */
+  path: string;
+  language: string;
+  /** The visitor's country, two capital letters, or null when it isn't known. */
+  country: string | null;
+}
+
+/** What the server that runs this knows. */
+export interface StartDataHost {
+  supabaseUrl: string;
+  anonKey: string;
+  /** request.cf?.country on Cloudflare, or the local fake country. */
+  cloudflareCountry?: string;
+  /** request.cf?.regionCode, or the local fake region (REGION-1). */
+  cloudflareRegionCode?: string | null;
+  /** SIGNUP_CONTEXT_SECRET: signs the visitor's country; without it no country is sent. */
+  signingSecret?: string;
+  /** IP_SCRAMBLE_SECRET, for the sign-up's scrambled address (server/signup-ip.ts). */
+  scrambleSecret?: string;
+}
+
+/** The two things a page function does with the reads. */
+export interface StartDataRun {
+  /** The database's address, with a fetch that shares the reads already under way. */
+  settings: DatabaseSettings;
+  /** Writes the answers into the page once it is built. */
+  intoPage: (answer: Promise<Response>) => Promise<Response>;
+}
+
+/** A list of stories as the shelves ask for it (src/features/discovery/api/storyLists.ts). */
+function shelf(wanted: Record<string, unknown>): StartRead {
+  return { target: 'rpc/browse_stories', body: { ...wanted, page_size: 21, page_offset: 0 } };
+}
+
+/** The live website content of one kind (src/features/website/api/websiteContentStore.ts). */
+function websiteContent(kind: string, page: StartPage): StartRead {
+  return {
+    target: 'rpc/website_content',
+    // A visitor with no known country asks without one, so the argument is left out too.
+    body: {
+      wanted_kind: kind,
+      ...(page.country === null ? {} : { visitor_country: page.country }),
+      wanted_language: page.language,
+    },
+    isForEveryone: true,
+  };
+}
+
+/** The reads every page's frame makes: its texts, logo, switches, languages and notice strip. */
+function frameReads(page: StartPage): StartRead[] {
+  return [
+    {
+      target: 'rpc/published_interface_text',
+      body: { wanted_locale: page.language },
+      isForEveryone: true,
+    },
+    { target: 'rpc/brand_assets_published', body: {}, isForEveryone: true },
+    {
+      target: 'languages?select=code&is_interface=eq.true&status=eq.open',
+      isForEveryone: true,
+    },
+    { target: 'feature_flags?select=key,is_enabled' },
+    { target: 'feature_flags?select=is_enabled&key=eq.maintenance_mode' },
+    websiteContent('notice', page),
+  ];
+}
+
+/** The markets and their languages, which the frame of every website page waits for. */
+const websitePlaces: StartRead = { target: 'rpc/website_places', body: {}, isForEveryone: true };
+
+/** Staff's own search words, read by Read, Together and the help centre (SEO-META-1). */
+const searchWords: StartRead = { target: 'rpc/public_page_search_overrides', body: {} };
+
+/** The public home page (WebsiteHomePage). */
+function homeReads(page: StartPage): StartRead[] {
+  return [
+    websitePlaces,
+    websiteContent('home_page', page),
+    websiteContent('question', page),
+    { target: 'rpc/landing_passage', body: { wanted_language: page.language } },
+    { target: 'rpc/writing_right_now', body: {} },
+    { target: 'rpc/landing_classics_count', body: {} },
+    { target: 'rpc/home_comment_card', body: {} },
+    { target: 'categories?select=slug,position&order=position.asc' },
+    shelf({ list_kind: 'trending', language: page.language }),
+    shelf({ list_kind: 'completed', language: page.language }),
+    shelf({ list_kind: 'classics', languages_first: page.language }),
+  ];
+}
+
+/** A landing page (LandingPageScreen); About us also shows a wall of covers. */
+function landingReads(slug: string): StartRead[] {
+  const reads: StartRead[] = [
+    websitePlaces,
+    { target: 'rpc/landing_page', body: { page_slug: slug } },
+    { target: 'rpc/landing_classics_count', body: {} },
+  ];
+  if (slug === 'about') reads.push({ target: 'rpc/about_cover_wall', body: {} });
+  return reads;
+}
+
+/** The help centre (HelpCentrePage) and one help page (HelpPageView). */
+function helpReads(page: StartPage): StartRead[] {
+  return [
+    websitePlaces,
+    searchWords,
+    websiteContent('help_page', page),
+    websiteContent('question', page),
+  ];
+}
+
+/** Read (DiscoverPage). */
+function discoverReads(page: StartPage): StartRead[] {
+  return [
+    searchWords,
+    { target: 'settings?select=key,value&is_public=eq.true' },
+    { target: 'rpc/featured_stories_now', body: {} },
+    { target: 'rpc/writers_to_follow_now', body: {} },
+    shelf({ list_kind: 'classics', languages_first: page.language }),
+    shelf({ list_kind: 'updated' }),
+  ];
+}
+
+/** Classics (ClassicsPage). */
+function classicsReads(page: StartPage): StartRead[] {
+  const { language } = page;
+  return [
+    { target: 'rpc/landing_passage', body: { wanted_language: language } },
+    { target: 'rpc/page_ads', body: { page_key: 'classics', context: { language } } },
+    shelf({ list_kind: 'classics', languages_first: language }),
+    shelf({ list_kind: 'classics', language }),
+    shelf({ list_kind: 'classics', category_slug: 'poetry', language }),
+    shelf({ list_kind: 'classics', category_slug: 'plays', language }),
+    shelf({ list_kind: 'classics', completion: 'completed', language, story_length: 'short' }),
+  ];
+}
+
+/** Together (ForumsPage). */
+function forumsReads(page: StartPage): StartRead[] {
+  const spaces = { skip: 0, how_many: 12, sort: 'latest' };
+  return [
+    searchWords,
+    { target: 'rpc/forum_index', body: { language_code: page.language } },
+    { target: 'rpc/space_list', body: spaces },
+    { target: 'rpc/space_list', body: { ...spaces, joined: true } },
+    { target: 'rpc/page_ads', body: { page_key: 'forums', context: {} } },
+  ];
+}
+
+/** The pages with one fixed address. */
+const wholePathReads: Record<string, ((page: StartPage) => StartRead[]) | undefined> = {
+  '/': homeReads,
+  '/help': helpReads,
+  '/discover': discoverReads,
+  '/classics': classicsReads,
+  '/forums': forumsReads,
+};
+
+/**
+ * The reads of a page with a name in its address: "/c/about", "/help/reporting" or "/s/<slug>".
+ *
+ * @param path - the path without its language or a slash at the end
+ * @param page - the path, language and country
+ * @returns the page's reads, or null for any other address
+ */
+function namedPageReads(path: string, page: StartPage): StartRead[] | null {
+  const [, area, name] = /^\/(c|help|s)\/([^/]+)$/.exec(path) ?? [];
+  if (name === undefined) return null;
+  if (area === 'c') return landingReads(name);
+  if (area === 'help') return helpReads(page);
+  return [{ target: 'rpc/get_story_page', body: { story_slug: name } }];
+}
+
+/**
+ * The reads one page's first screen makes.
+ *
+ * @param page - the path, language and country
+ * @returns the frame's reads and the page's own; an empty list for a page whose first screen isn't
+ *   listed here (it then asks for everything itself, as before)
+ */
+export function startReadsFor(page: StartPage): StartRead[] {
+  const path = page.path.replace(/\/+$/, '') || '/';
+  const reads = wholePathReads[path]?.(page) ?? namedPageReads(path, page);
+  return reads === null ? [] : [...frameReads(page), ...reads];
+}
+
+/**
+ * The language the app will most likely draw this page in: the address's own ("/ro/help"), else
+ * the first of English and Romanian the browser asks for, else English (LANG-3). A visitor who
+ * chose another language in this browser is not known here; their answers simply aren't used.
+ *
+ * @param request - the page's request
+ * @returns a language code
+ */
+export function likelyLanguageOf(request: Request): string {
+  const addressLanguage = pageLanguageOf(new URL(request.url).pathname);
+  if (addressLanguage !== plainAddressLanguage) return addressLanguage;
+  // "ro-RO,ro;q=0.9,en;q=0.8": browsers write the list in the visitor's own order.
+  const asked = (request.headers.get('Accept-Language') ?? '')
+    .split(',')
+    .map((part) => part.trim().slice(0, 2).toLowerCase());
+  return asked.find((language) => language === 'ro' || language === 'en') ?? plainAddressLanguage;
+}
+
+/**
+ * The reads both the page's head and the app's first screen make. Their answers depend only on
+ * what is asked, never on who asks or on the request's headers, so one answer serves both.
+ */
+const sharedReads = ['rpc/website_places', 'rpc/website_content', 'rpc/landing_page'];
+
+/**
+ * A fetch that sends each shared question to the database once, however many parts of the page
+ * ask it; any other request is sent as it is.
+ *
+ * @returns a function that works like fetch; every caller gets its own copy of the answer
+ */
+function sharedFetch(): typeof fetch {
+  const sent = new Map<string, Promise<Response>>();
+  return async (input, init) => {
+    const key = startRequestKey(String(input), typeof init?.body === 'string' ? init.body : '');
+    if (!sharedReads.some((name) => key.startsWith(`${name} `))) return fetch(input, init);
+    let answer = sent.get(key);
+    if (answer === undefined) {
+      answer = fetch(input, init);
+      sent.set(key, answer);
+    }
+    return (await answer).clone();
+  };
+}
+
+/**
+ * The visitor's country and region with their signed tokens, as /api/signup-context gives them.
+ *
+ * @param request - the page's request
+ * @param host - the secrets and Cloudflare's country
+ * @returns the country, or null without a secret (the browser then asks /api/signup-context)
+ */
+async function countryFor(request: Request, host: StartDataHost): Promise<StartCountry | null> {
+  const signingSecret = host.signingSecret ?? '';
+  if (signingSecret === '') return null;
+  const now = new Date();
+  const ipToken = await makeSignupIpToken(request, {
+    scrambleSecret: host.scrambleSecret,
+    signingSecret,
+    now,
+  });
+  // The same answer as /api/signup-context, the region's token included (REGION-1): the sign-up
+  // form uses this one instead of asking, so a missing part would skip a region's age rule.
+  return signupContextOf(request, {
+    cloudflareCountry: host.cloudflareCountry,
+    cloudflareRegionCode: host.cloudflareRegionCode,
+    secret: signingSecret,
+    now,
+    ipToken,
+  });
+}
+
+/**
+ * Makes one read and keeps its answer.
+ *
+ * @param read - the question
+ * @param data - where the answer goes
+ * @param settings - the database, with the page's shared fetch and its waiting time
+ * Errors: none; a read that fails or is refused is left out, and the browser asks for it itself.
+ */
+async function keepAnswer(
+  read: StartRead,
+  data: StartData,
+  settings: DatabaseSettings,
+): Promise<void> {
+  const address = `${settings.supabaseUrl}/rest/v1/${read.target}`;
+  const body = read.body === undefined ? undefined : JSON.stringify(read.body);
+  // Step 1: the same headers as the browser's own request (src/lib/supabase.ts).
+  const headers = new Headers({
+    apikey: settings.anonKey,
+    Authorization: `Bearer ${settings.anonKey}`,
+    'Accept-Language': data.language,
+  });
+  if (body !== undefined) headers.set('Content-Type', 'application/json');
+  if (data.country?.token) headers.set('X-Viewer-Country', data.country.token);
+  try {
+    // The page's head may wait for this same answer (sharedFetch), so it ends at the same moment as
+    // the head's own reads: a database that hangs must not keep the page (PAGE-WAIT-1).
+    const response = await readForPage(settings, address, {
+      method: body === undefined ? 'GET' : 'POST',
+      headers,
+      body,
+    });
+    if (response.status !== 200) return;
+    // Step 2: kept for everyone, or for visitors only.
+    const answers = read.isForEveryone === true ? data.everyone : data.visitors;
+    answers[startRequestKey(address, body)] = await response.json();
+  } catch {
+    console.warn(`Start data: ${read.target.split('?')[0]} could not be read.`);
+  }
+}
+
+/**
+ * Writes the answers into the page, just before </head>, so they are there when the app starts.
+ *
+ * @param page - the built page
+ * @param data - the answers
+ * @returns the page with the element, marked private; any other kind of answer unchanged
+ */
+async function pageWithData(page: Response, data: StartData): Promise<Response> {
+  const isHtml = (page.headers.get('Content-Type') ?? '').includes('text/html');
+  if (!page.ok || !isHtml) return page;
+  // "<" is written as \u003c, so no text inside can end the element or start a tag.
+  const json = JSON.stringify(data).replaceAll('<', '\\u003c');
+  const element = `<script type="application/json" id="${START_DATA_ELEMENT_ID}">${json}</script>`;
+  const html = (await page.text()).replace('</head>', () => `${element}\n  </head>`);
+  const headers = new Headers(page.headers);
+  headers.delete('Content-Length');
+  headers.delete('ETag');
+  // A page that went out without its words is kept by nobody (standInPage in page-read.ts).
+  if (headers.get('Cache-Control') !== 'no-store') {
+    headers.set('Cache-Control', 'private, max-age=0, must-revalidate');
+  }
+  return new Response(html, { status: page.status, headers });
+}
+
+/**
+ * Starts the reads for one page (see the file header).
+ *
+ * @param request - the page's request
+ * @param host - the database, the secrets and Cloudflare's country
+ * @returns the settings for the page's own handler and the last step that writes the answers
+ */
+export function startDataFor(request: Request, host: StartDataHost): StartDataRun {
+  const { supabaseUrl, anonKey } = host;
+  // Step 1: without a database (a preview build without its settings) the page goes out as it is.
+  if (supabaseUrl === '' || anonKey === '') {
+    return { settings: { supabaseUrl, anonKey }, intoPage: (answer) => answer };
+  }
+  // One shared fetch and one waiting time for the page's head and for these answers together.
+  const settings = { supabaseUrl, anonKey, fetch: sharedFetch(), giveUp: pageReadLimit() };
+  const language = likelyLanguageOf(request);
+  const data: StartData = { language, country: null, everyone: {}, visitors: {} };
+  const path = pathWithoutPlace(new URL(request.url).pathname);
+  // Step 2: the country first (worked out here, no trip), then every read at once.
+  const allReads = (async () => {
+    data.country = await countryFor(request, host);
+    const country = countryOfConnection(request, host.cloudflareCountry);
+    const reads = startReadsFor({ path, language, country });
+    await Promise.all(reads.map((read) => keepAnswer(read, data, settings)));
+    return reads.length > 0;
+  })();
+  const longestWait = new Promise<boolean>((resolve) => {
+    setTimeout(() => resolve(true), LONGEST_WAIT_MILLISECONDS);
+  });
+  return {
+    settings,
+    // Step 3: once the page is built, whatever has arrived by then goes in.
+    intoPage: async (answer) => {
+      const [page, hasReads] = await Promise.all([answer, Promise.race([allReads, longestWait])]);
+      return hasReads ? pageWithData(page, data) : page;
+    },
+  };
+}
+
+/** What Cloudflare passes to a page function; only these parts are used. */
+export interface StartDataContext {
+  request: Request;
+  env: { VITE_SUPABASE_URL?: string; VITE_SUPABASE_ANON_KEY?: string };
+}
+
+/**
+ * startDataFor() with Cloudflare's settings: the country of the connection and the two secrets
+ * /api/signup-context uses too (functions/api/signup-context.ts).
+ *
+ * @param context - the page function's context
+ * @returns the same as startDataFor()
+ */
+export function cloudflareStartData(context: StartDataContext): StartDataRun {
+  const env = context.env as StartDataContext['env'] & {
+    SIGNUP_CONTEXT_SECRET?: string;
+    IP_SCRAMBLE_SECRET?: string;
+  };
+  const found = (
+    context.request as Request & { cf?: { country?: string; regionCode?: string | null } }
+  ).cf;
+  return startDataFor(context.request, {
+    supabaseUrl: env.VITE_SUPABASE_URL ?? '',
+    anonKey: env.VITE_SUPABASE_ANON_KEY ?? '',
+    cloudflareCountry: found?.country,
+    cloudflareRegionCode: found?.regionCode,
+    signingSecret: env.SIGNUP_CONTEXT_SECRET,
+    scrambleSecret: env.IP_SCRAMBLE_SECRET,
+  });
+}

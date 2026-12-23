@@ -25,6 +25,7 @@ import { RESET_PASSWORD_PATH, shouldOpenResetPage } from '@/features/auth/lib/pa
 import { AUTH_SESSION_STORAGE_KEY } from './auth-session-key';
 import type { Database } from './database.types';
 import { requestAddress, waitForReaderTurn } from './readerFirst';
+import { startAnswerFor } from './startData';
 import { fetchWithViewerCountry, startViewerCountry } from './viewerCountry';
 import { fetchWithVisitorAdult } from './visitorAdult';
 import { fetchWithVisitorHistorical } from './visitorHistorical';
@@ -108,6 +109,9 @@ async function makeClient(): Promise<AppSupabaseClient | null> {
  * supabase/migrations/…_translate1_01_story_editions.sql). The language is read at the moment of
  * each request, so it follows the language menu without a new client. It is never stored.
  *
+ * On the first screen the server may already have sent the answer along with the page
+ * (src/lib/startData.ts, SPEED-2); then nothing is sent at all.
+ *
  * @param input - the address or request, as fetch takes it
  * @param init - the request's options, as fetch takes them
  * @returns the response
@@ -117,6 +121,9 @@ export async function fetchWithPageLanguage(
   input: RequestInfo | URL,
   init?: RequestInit,
 ): Promise<Response> {
+  // Step 0: an answer that came with the page needs no trip and waits for nothing.
+  const startAnswer = startAnswerFor(input, init);
+  if (startAnswer !== null) return startAnswer;
   // Step 1: while a chapter's first paragraph is on its way, other requests let it go first
   // (src/lib/readerFirst.ts; the reader speed check, 25 Nov 2026).
   await waitForReaderTurn(requestAddress(input));

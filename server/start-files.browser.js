@@ -1,0 +1,88 @@
+/*
+ * Starts downloading the files the first page needs, before the app itself has arrived (SPEED-2;
+ * Robert, 22 Dec 2026: "The site is very slow").
+ *
+ * Why: the app only learns which page it is on once its own files have downloaded and run. Until
+ * then the browser didn't know it would also need the page's code and the English texts, so they
+ * came in a second and a third round: on the live home page, about 0.7 seconds of waiting. The
+ * address, the language and the kind of device are known at once, so this asks for all of them
+ * side by side with the app's own files.
+ * How: <link rel="modulepreload"> downloads a file without running it. The app then finds it
+ * ready. A wrong guess costs one small download and nothing else, so when in doubt it asks.
+ *
+ * Where it runs: index.html loads it as /start-files.js with "async", so it never holds up the
+ * first paint. `vite build` (startFilesPlugin in server/start-files.ts) puts the list of files in
+ * the place of START_FILES_LIST; the dev server, which has no built files, leaves the script out.
+ * It is plain JavaScript because it runs before the app, so it can import nothing: the storage
+ * keys, the touch question and the language rule repeat src/lib/language-preference.ts,
+ * src/lib/auth-session-key.ts and src/features/trial/lib/touchFirstDevice.ts
+ * (src/test/startFiles.test.ts keeps them the same).
+ */
+(function startDownloadingThisPage() {
+  /* global START_FILES_LIST */
+  const list = START_FILES_LIST;
+
+  // Reads one value this browser keeps, or null when storage is blocked (private windows).
+  function storedValue(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  // Step 1: the language the app will start in, by the rule in src/lib/language-preference.ts:
+  // the choice kept in this browser, else the address ("/ro/help"), else the browser's own
+  // language, else English. Only "Romanian or not" matters: Romanian text travels with the app.
+  function startsInRomanian(path) {
+    const chosen = storedValue('interface-language');
+    if (list.languages.includes(chosen)) return chosen === 'ro';
+    if (/^\/ro(\/|$)/.test(path)) return true;
+    const first = (navigator.languages || [])
+      .map(function primaryPart(tag) {
+        return tag.toLowerCase().split('-')[0];
+      })
+      .find(function isOffered(language) {
+        return language === 'ro' || language === 'en';
+      });
+    return first === 'ro';
+  }
+
+  // Step 2: which of a page's files this visitor needs.
+  const isSignedIn = storedValue('auth-session') !== null;
+  const isTouchOnly = window.matchMedia('(pointer: coarse) and (not (any-pointer: fine))').matches;
+  const isWanted = {
+    always: true,
+    visitor: !isSignedIn,
+    member: isSignedIn,
+    touch: isTouchOnly,
+  };
+
+  // Step 3: the page's own path, without a language in front ("/ro/help" is "/help"), and the first
+  // address pattern that fits it.
+  const path = window.location.pathname;
+  const pagePath =
+    path.replace(new RegExp('^/(' + list.languages.join('|') + ')(?=/|$)'), '') || '/';
+  const page = list.pages.find(function fits(candidate) {
+    return new RegExp(candidate.address).test(pagePath);
+  });
+
+  // Step 4: gather the files, each once.
+  const wanted = new Set(startsInRomanian(path) ? [] : list.english);
+  const groups = page === undefined ? [] : page.groups;
+  list.everyPage.concat(groups).forEach(function addGroup(group) {
+    if (!isWanted[group.who]) return;
+    group.files.forEach(function addFile(file) {
+      wanted.add(file);
+    });
+  });
+
+  // Step 5: ask for them. The app's own files are asked for by index.html itself.
+  wanted.forEach(function startDownload(fileNumber) {
+    const link = document.createElement('link');
+    link.rel = 'modulepreload';
+    link.crossOrigin = '';
+    link.href = '/' + list.files[fileNumber];
+    document.head.appendChild(link);
+  });
+})();

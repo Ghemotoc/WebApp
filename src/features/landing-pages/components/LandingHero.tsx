@@ -22,7 +22,7 @@
  * Who shows it: LandingPageView. What it calls: HeroText, the looks in HeroLooks.tsx,
  * useLandingWordsThisMonth, useLandingWritersThisMonth and LandingShowcase.
  */
-import { lazy, Suspense } from 'react';
+import { lazy } from 'react';
 
 import type {
   LandingBlock,
@@ -38,7 +38,7 @@ import { heroLookOf } from '../lib/heroLook';
 import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 
 import { EditorHero, ReaderHero, TintedHero } from './HeroLooks';
-import { HeroText, HeroTitle } from './HeroText';
+import { HeroText } from './HeroText';
 import { LandingShowcase } from './showcase/LandingShowcase';
 
 /**
@@ -177,18 +177,7 @@ export function LandingHero(props: LandingHeroProps) {
   if (look === 'editor') return <EditorHero {...props} />;
   if (look === 'reader') return <ReaderHero {...props} />;
   if (look === 'forum' || look === 'class_space') return <TintedHero {...props} look={look} />;
-  if (look === 'cover_wall') {
-    // While its chunk loads, the lilac band and the title already stand where they will be.
-    const waiting = (
-      <header className="rounded-card bg-card-lilac p-6 sm:p-12 lg:p-16">
-        <HeroTitle hero={props.hero} language={props.language} titleSize="lg:type-display-1" />
-      </header>
-    );
-    return (
-      <Suspense fallback={waiting}>
-        <CoverWallHero {...props} />
-      </Suspense>
-    );
-  }
+  // Its chunk loads behind LandingPageView's one waiting place (SPEED-2).
+  if (look === 'cover_wall') return <CoverWallHero {...props} />;
   return <OpenHero {...props} />;
 }

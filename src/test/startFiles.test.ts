@@ -1,0 +1,108 @@
+/**
+ * Tests for the script that asks early for the first page's files (SPEED-2): which files it asks
+ * for, and that the few rules it repeats from the app (it runs before the app, so it can import
+ * nothing) stay the same as the app's own.
+ */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { touchFirstQuery } from '@/features/trial/lib/touchFirstDevice';
+import { AUTH_SESSION_STORAGE_KEY } from '@/lib/auth-session-key';
+import { LANGUAGE_STORAGE_KEY, startingLanguageOf } from '@/lib/language-preference';
+
+/** The script as it is written, before the build fills in its list. */
+const scriptSource = readFileSync(resolve(process.cwd(), 'server/start-files.browser.js'), 'utf8');
+
+/** A small list in the shape startFilesListOf() makes (server/start-files.ts). */
+const list = {
+  files: ['english.js', 'help.js', 'member.js', 'touch.js', 'visitor.js'],
+  languages: ['en', 'ro', 'sv'],
+  english: [0],
+  everyPage: [{ who: 'touch', files: [3] }],
+  pages: [
+    {
+      address: '^/help/?$',
+      groups: [
+        { who: 'always', files: [1, 1] },
+        { who: 'member', files: [2] },
+        { who: 'visitor', files: [4] },
+      ],
+    },
+  ],
+};
+
+/** A browser on one page, with what it keeps, the languages it asks for and its kind of device. */
+interface FakeVisit {
+  path?: string;
+  kept?: Record<string, string>;
+  browserLanguages?: string[];
+  isTouchOnly?: boolean;
+}
+
+/**
+ * Runs the script in a stand-in browser.
+ *
+ * @returns the files it asked for, in order
+ */
+function filesAskedFor(visit: FakeVisit): string[] {
+  const asked: string[] = [];
+  const window = {
+    location: { pathname: visit.path ?? '/help' },
+    localStorage: { getItem: (key: string) => visit.kept?.[key] ?? null },
+    matchMedia: (query: string) => ({
+      matches: visit.isTouchOnly === true && query === touchFirstQuery,
+    }),
+  };
+  const document = {
+    createElement: () => ({ href: '' }),
+    head: { appendChild: (link: { href: string }) => asked.push(link.href) },
+  };
+  const navigator = { languages: visit.browserLanguages ?? ['en-GB'] };
+  const script = scriptSource.replace('= START_FILES_LIST', () => `= ${JSON.stringify(list)}`);
+  const run = new Function('window', 'document', 'navigator', script);
+  run(window, document, navigator);
+  return asked;
+}
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe('the script that asks early for the first page', () => {
+  it("asks for the page's files once each, with the English texts", () => {
+    expect(filesAskedFor({})).toEqual(['/english.js', '/help.js', '/visitor.js']);
+  });
+
+  it("asks for a member's files when a session is kept, and for the phone side on a phone", () => {
+    const kept = { [AUTH_SESSION_STORAGE_KEY]: '{}' };
+    expect(filesAskedFor({ kept, isTouchOnly: true })).toEqual([
+      '/english.js',
+      '/touch.js',
+      '/help.js',
+      '/member.js',
+    ]);
+  });
+
+  it('asks only for the texts on a page it has no list for', () => {
+    expect(filesAskedFor({ path: '/settings' })).toEqual(['/english.js']);
+  });
+
+  it.each<FakeVisit>([
+    { path: '/help', browserLanguages: ['ro-RO', 'en'] },
+    { path: '/help', browserLanguages: ['fr', 'en', 'ro'] },
+    { path: '/help', browserLanguages: ['fr'] },
+    { path: '/ro/help', browserLanguages: ['en'] },
+    { path: '/ro/help', kept: { [LANGUAGE_STORAGE_KEY]: 'en' } },
+    { path: '/help', kept: { [LANGUAGE_STORAGE_KEY]: 'ro' } },
+    { path: '/help', kept: { [LANGUAGE_STORAGE_KEY]: 'unknown' }, browserLanguages: ['ro'] },
+  ])('starts in the language the app starts in: %o', (visit) => {
+    // The app's own rule, in the same browser.
+    vi.stubGlobal('window', {
+      localStorage: { getItem: (key: string) => visit.kept?.[key] ?? null },
+    });
+    const language = startingLanguageOf(visit.path ?? '', visit.browserLanguages ?? ['en-GB']);
+    const asksForEnglish = filesAskedFor(visit).includes('/english.js');
+    // Romanian texts travel with the app, so only the others need the English files.
+    expect(asksForEnglish).toBe(language !== 'ro');
+  });
+});

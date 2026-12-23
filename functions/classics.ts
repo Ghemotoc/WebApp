@@ -11,7 +11,7 @@
 import { handleAppPage } from '../server/app-page-head';
 import { withPageSearchOverride } from '../server/page-search-override';
 import { withSecurityHeaders } from '../server/security-headers';
-import { pageReadLimit } from '../server/page-read';
+import { cloudflareStartData } from '../server/start-data';
 
 /** What Cloudflare passes to a Pages Function; only these parts are used. */
 interface PagesContext {
@@ -31,14 +31,11 @@ interface PagesContext {
  * @returns the app's page with the classics page's search and share tags and its <h1>
  */
 export const onRequestGet = async (context: PagesContext): Promise<Response> => {
-  const settings = {
-    supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
-    anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
-    giveUp: pageReadLimit(),
-  };
+  // SPEED-2: the first screen's reads start now and go out with the page.
+  const { settings, intoPage } = cloudflareStartData(context);
   // SEO-META-1: staff's own search title and description, when they wrote some, over the
   // automatic ones; read at the same time as the page is built.
-  const answer = await withPageSearchOverride(
+  const answer = withPageSearchOverride(
     context.request,
     settings,
     handleAppPage(context.request, {
@@ -48,5 +45,5 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
     }),
   );
   // The security headers (QA-1c): Cloudflare's _headers file doesn't reach a function's answer.
-  return withSecurityHeaders(answer, context.env.VITE_SUPABASE_URL ?? '');
+  return withSecurityHeaders(await intoPage(answer), context.env.VITE_SUPABASE_URL ?? '');
 };

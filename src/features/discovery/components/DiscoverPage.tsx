@@ -265,9 +265,10 @@ function DiscoverShelves() {
   });
   if (loadFailed) return <Notice tone="error">{t('discover.loadFailed')}</Notice>;
   // While the first read runs, two rows of grey cover shapes after 300 ms (design books item 15).
+  // The space is kept from the start, so the footer never shows first and then jumps (SPEED-2).
   if (shelf === null) {
     return (
-      <div className="flex flex-col gap-10">
+      <div className="flex min-h-dvh flex-col gap-10">
         <PlaceholderShelf />
         <PlaceholderShelf />
       </div>

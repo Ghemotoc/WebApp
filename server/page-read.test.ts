@@ -18,6 +18,7 @@ import {
 } from './link-preview.ts';
 import { readForPage } from './page-read.ts';
 import { databaseSitemapHost, handleSitemapFiles } from './sitemap.ts';
+import { startDataFor } from './start-data.ts';
 import { fetchWebsiteHead, fetchWebsiteMarkets, handleWebsitePage } from './website-head.ts';
 
 /** The page files whose reads a visitor waits for. */
@@ -88,6 +89,23 @@ describe('a database that never answers', () => {
     expect(answer.headers.get('Cache-Control')).toBe('no-store');
     expect(answer.headers.get('X-Robots-Tag')).toBeNull();
     expect(await answer.text()).toBe(html);
+  });
+
+  it('lets the home page go out too when its first screen shares those reads (SPEED-2)', async () => {
+    const { supabaseUrl, anonKey } = silentDatabase();
+    const request = new Request('http://localhost/');
+    const { settings, intoPage } = startDataFor(request, { supabaseUrl, anonKey });
+    const answer = await intoPage(
+      handleWebsitePage(request, {
+        fetchIndexHtml,
+        findHead: (address, place) => fetchWebsiteHead(settings, address, place),
+        findMarkets: () => fetchWebsiteMarkets(settings),
+        cloudflareCountry: undefined,
+      }),
+    );
+    expect(answer.status).toBe(200);
+    expect(answer.headers.get('Cache-Control')).toBe('no-store');
+    expect(answer.headers.get('X-Robots-Tag')).toBeNull();
   });
 
   it('lets a story go out without its title and without noindex', async () => {

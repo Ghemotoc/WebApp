@@ -69,9 +69,10 @@ export function PagePlaceholder({ shape = 'page', isInsidePage = false }: PagePl
       </div>
     );
   }
-  // Step 2: the whole page, in the same column the page will use.
+  // Step 2: the whole page, in the same column the page will use, and at least as tall as the
+  // window: the footer then stays below it instead of showing first and jumping down (SPEED-2).
   return (
-    <div aria-busy="true" className="w-full py-12" data-testid="page-placeholder">
+    <div aria-busy="true" className="min-h-dvh w-full py-12" data-testid="page-placeholder">
       <p className="sr-only">{t('loading.page')}</p>
       <div aria-hidden="true">
         <PageContainer narrow={shape === 'text'}>
