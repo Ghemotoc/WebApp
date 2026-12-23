@@ -105,6 +105,10 @@ object GhemotocText {
     val badge: TextStyle
         @Composable get() = GhemotocTextStyle(GhemotocFontRole.Body, 12, 16, 400, 0.0, false).toTextStyle()
 
+    /** The words under the tabs. */
+    val tabName: TextStyle
+        @Composable get() = GhemotocTextStyle(GhemotocFontRole.Body, 12, 16, 600, 0.0, false).toTextStyle()
+
     /** The number beside a line of a poem. */
     val lineNumber: TextStyle
         @Composable get() = GhemotocTextStyle(GhemotocFontRole.Body, 12, 18, 400, 0.0, false).toTextStyle()

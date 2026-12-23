@@ -104,6 +104,6 @@ fun GhemotocTheme(night: Boolean = isSystemInDarkTheme(), content: @Composable (
         MaterialTheme(
             colorScheme = ghemotocColorScheme(colors, night),
             typography = ghemotocTypography(fonts),
-        ) { WithTextLimit(content) }
+        ) { WithTextLimit(content = content) }
     }
 }

@@ -13,10 +13,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,8 +32,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -75,16 +82,15 @@ fun WindowPage(
     contentKey: Any? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    // Only Android's screens draw their own Back button, so that tells the two phones apart.
-    val isAndroid = LocalDrawsBackButton.current
     ModalBottomSheet(
         onDismissRequest = onClose,
         // Open or closed, never half: the button must stay above the keyboard.
         sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
-        shape = if (isAndroid) BottomSheetDefaults.ExpandedShape else IphoneShape,
-        containerColor = GhemotocTokens.colors.surfaceDialog,
-        // Apple's windows have no handle.
-        dragHandle = if (isAndroid) ({ Handle() }) else null,
+        // WindowBox draws the window: Material's own sheet can't cast a shadow.
+        shape = RectangleShape,
+        containerColor = Color.Transparent,
+        dragHandle = null,
+        contentWindowInsets = { WindowInsets(0) },
         // The page behind a question is closed already, so it isn't darkened as well.
         scrimColor = when {
             mustAnswer -> Color.Transparent
@@ -94,7 +100,38 @@ fun WindowPage(
         properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = !mustAnswer),
     ) {
         // A window is outside the page's theme on some phones, so the limit on large text is set again.
-        WithTextLimit { WindowContent(title, onClose.takeUnless { mustAnswer }, onBack, buttons, contentKey, content) }
+        WithTextLimit {
+            WindowBox(hasShadow = mustAnswer) {
+                WindowContent(title, onClose.takeUnless { mustAnswer }, onBack, buttons, contentKey, content)
+            }
+        }
+    }
+}
+
+/**
+ * The white window itself, down to the screen's edge.
+ *
+ * @param hasShadow true where the page behind isn't darkened: the shadow shows where the window starts.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun WindowBox(hasShadow: Boolean, content: @Composable ColumnScope.() -> Unit) {
+    // Only Android's screens draw their own Back button, so that tells the two phones apart.
+    val isAndroid = LocalDrawsBackButton.current
+    val shape = if (isAndroid) BottomSheetDefaults.ExpandedShape else IphoneShape
+    val shadow = Shadow(radius = GhemotocSpace.wide, color = BottomSheetDefaults.ScrimColor)
+    Column(
+        Modifier
+            // Room above the window for its shadow.
+            .then(if (hasShadow) Modifier.padding(top = GhemotocSpace.wide).dropShadow(shape, shadow) else Modifier)
+            .clip(shape)
+            .background(GhemotocTokens.colors.surfaceDialog)
+            .windowInsetsPadding(BottomSheetDefaults.modalWindowInsets),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        // Apple's windows have no handle.
+        if (isAndroid) Handle()
+        content()
     }
 }
 

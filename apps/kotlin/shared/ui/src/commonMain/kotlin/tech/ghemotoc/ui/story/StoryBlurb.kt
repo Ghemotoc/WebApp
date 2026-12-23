@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -29,7 +28,6 @@ import tech.ghemotoc.core.api.StoryPageAnswer
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appStory__details
 import tech.ghemotoc.ui.stories.inLanguage
-import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
@@ -52,8 +50,8 @@ internal fun StoryBlurb(story: StoryPageAnswer, onOpenDetails: () -> Unit) {
     BoxWithConstraints(
         Modifier
             .fillMaxWidth()
-            .clickable(role = Role.Button, onClick = onOpenDetails)
-            .heightIn(min = GhemotocSize.touch),
+            // One line is lower than a finger. Compose still takes a tap just above or under it.
+            .clickable(role = Role.Button, onClick = onOpenDetails),
         contentAlignment = Alignment.CenterStart,
     ) {
         val room = Constraints(maxWidth = constraints.maxWidth)

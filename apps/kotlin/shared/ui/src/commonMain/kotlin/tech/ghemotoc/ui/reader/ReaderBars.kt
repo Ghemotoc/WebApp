@@ -9,7 +9,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -103,7 +103,7 @@ private fun ReaderMenu(chapter: ChapterAnswer, actions: ReaderActions) {
 }
 
 /**
- * The line that fills as the reader goes, with the minutes left beside it.
+ * The line that fills as the reader goes, with the minutes left under it.
  *
  * Once the text is read, and under a first part, only the strip behind the phone's own bar stays:
  * there is nothing left to count.
@@ -116,14 +116,14 @@ internal fun ReaderFoot(chapter: ChapterAnswer, percent: Int, pageColour: Color,
     Box(modifier.fillMaxWidth().background(pageColour).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))) {
         if (words == null) return@Box
         if (isWhole) {
-            Row(
+            Column(
                 Modifier.fillMaxWidth()
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
                     .heightIn(min = GhemotocSize.progressBar).padding(horizontal = GhemotocSpace.section, vertical = GhemotocSpace.small),
-                horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
-                verticalAlignment = Alignment.CenterVertically,
+                verticalArrangement = Arrangement.spacedBy(GhemotocSpace.small),
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                ProgressLine(percent, Modifier.weight(1f).clip(RoundedCornerShape(GhemotocFixed.cornerProgress)))
+                ProgressLine(percent, Modifier.fillMaxWidth().clip(RoundedCornerShape(GhemotocFixed.cornerProgress)))
                 Text(words, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
             }
         } else {
@@ -132,11 +132,11 @@ internal fun ReaderFoot(chapter: ChapterAnswer, percent: Int, pageColour: Color,
     }
 }
 
-/** The line, filled as far as the reader has come. */
+/** The line, filled as far as the reader has come, in the main button's raspberry by day and at night. */
 @Composable
 private fun ProgressLine(percent: Int, modifier: Modifier) {
     val colors = GhemotocTokens.colors
     Box(modifier.height(GhemotocFixed.progressLine).background(colors.border)) {
-        Box(Modifier.fillMaxWidth(percent / FULLY_READ.toFloat()).height(GhemotocFixed.progressLine).background(colors.progressFrom))
+        Box(Modifier.fillMaxWidth(percent / FULLY_READ.toFloat()).height(GhemotocFixed.progressLine).background(colors.plumFrom))
     }
 }

@@ -283,6 +283,7 @@ website, so row-level security, ratings and blocks apply in the apps exactly as 
 - Largest text (S1-E16-19): interface text follows the phone's text setting up to 2 times its normal
   size, set once in `GhemotocTheme` (`TextLimit.kt`). Android's own curve is kept, so its largest
   headings grow a little less. Story text has no limit: it asks `phoneTextScale()`, never the density.
+  In bars the words grow less: a page's name to 22, the words under the tabs to 16 (`WithTextLimit(largest)`).
 - No typed sizes: `16.dp` and `12.sp` stay out of the screens (S1-E16-16). The few places that may
   still hold a number are `allowedPaths` in `scripts/contracts/app-size-guard.ts`; that list only
   gets shorter.

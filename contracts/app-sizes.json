@@ -221,6 +221,10 @@
       },
       "use": "The number on the Inbox button."
     },
+    "tabName": {
+      "use": "The words under the tabs.",
+      "value": { "font": "Body", "size": 12, "lineHeight": 16, "weight": 600 }
+    },
     "lineNumber": {
       "value": {
         "font": "Body",

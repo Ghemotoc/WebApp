@@ -24,6 +24,7 @@ package tech.ghemotoc.android.frame
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -55,8 +56,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
@@ -86,7 +91,11 @@ import tech.ghemotoc.ui.theme.GhemotocNightColors
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
+import tech.ghemotoc.ui.theme.LARGEST_TAB_NAME_SCALE
+import tech.ghemotoc.ui.theme.WithTextLimit
+import tech.ghemotoc.ui.theme.sharedTextSize
 
 /**
  * The whole Android app: the tabs plus the screen of the open one.
@@ -165,13 +174,24 @@ private fun TabScreens(navController: NavHostController, modifier: Modifier) {
  */
 @Composable
 private fun PhoneBottomBar(openTab: TopLevelDestination?, onTabTapped: (TopLevelDestination) -> Unit) {
+    // The words grow less than other text: four of them share one line (Sasha, 23 Dec 2026).
+    WithTextLimit(LARGEST_TAB_NAME_SCALE) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            TabBar(openTab, tabNameSize(maxWidth / TopLevelDestination.entries.size), onTabTapped)
+        }
+    }
+}
+
+/** The bar's items, each with the same share of the width. @param nameSize the size of the four names. */
+@Composable
+private fun TabBar(openTab: TopLevelDestination?, nameSize: TextUnit, onTabTapped: (TopLevelDestination) -> Unit) {
     ShortNavigationBar(windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)) {
         TopLevelDestination.entries.forEach { destination ->
             ShortNavigationBarItem(
                 selected = destination == openTab,
                 onClick = { onTabTapped(destination) },
                 icon = { TabIcon(destination) },
-                label = { TabName(destination) },
+                label = { TabName(destination, nameSize) },
                 colors = ShortNavigationBarItemDefaults.colors(
                     selectedIconColor = openTabIcon(),
                     selectedTextColorTopIconPosition = MaterialTheme.colorScheme.onSurface,
@@ -183,13 +203,30 @@ private fun PhoneBottomBar(openTab: TopLevelDestination?, onTabTapped: (TopLevel
 }
 
 /**
- * A tab's name on one line, as Material 3 asks: with very large text a long name ("Bibliotecă")
- * ends in "…" instead of pushing the bar taller. TalkBack still reads the whole name, because the
- * item takes its accessible name from the full text.
+ * The size of the names under the tabs. If one doesn't fit in [room], all four get smaller together,
+ * so that they never differ, but never under their normal size.
  */
 @Composable
-private fun TabName(destination: TopLevelDestination) =
-    Text(tabLabel(destination), fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+private fun tabNameSize(room: Dp): TextUnit {
+    val style = GhemotocText.tabName
+    val measurer = rememberTextMeasurer()
+    val widest = TopLevelDestination.entries.maxOf { measurer.measure(tabLabel(it), style, maxLines = 1).size.width }
+    return with(LocalDensity.current) {
+        val normal = Density(density, fontScale = 1f).run { style.fontSize.toPx() }
+        sharedTextSize(style.fontSize.toPx(), widest.toFloat(), room.toPx(), normal).toSp()
+    }
+}
+
+/**
+ * A tab's name on one line, as Material 3 asks. A name that is still too long ends in "…" instead of
+ * pushing the bar taller. TalkBack reads the whole name, because the item takes its accessible name
+ * from the full text.
+ *
+ * @param size the size all names share, or unspecified for the normal one.
+ */
+@Composable
+private fun TabName(destination: TopLevelDestination, size: TextUnit = TextUnit.Unspecified) =
+    Text(tabLabel(destination), fontSize = size, style = GhemotocText.tabName, maxLines = 1, overflow = TextOverflow.Ellipsis)
 
 /**
  * The colour behind the open tab's icon: pink by day, violet at night (the boards' tab bar).

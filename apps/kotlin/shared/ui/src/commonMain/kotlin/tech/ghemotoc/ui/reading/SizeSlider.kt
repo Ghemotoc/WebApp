@@ -73,9 +73,9 @@ internal fun SizeSlider(size: Int, spokenSize: String, onSize: (Int) -> Unit) {
     }
 }
 
-/** The round knob the finger drags. */
+/** The round knob the finger drags, in the main button's raspberry by day and at night. */
 @Composable
-private fun Knob() = Box(Modifier.size(GhemotocSize.icon).background(GhemotocTokens.colors.progressFrom, CircleShape))
+private fun Knob() = Box(Modifier.size(GhemotocSize.icon).background(GhemotocTokens.colors.plumFrom, CircleShape))
 
 /** The line, filled up to the knob. @param share how much of it is filled, 0 to 1. */
 @Composable
@@ -83,7 +83,7 @@ private fun Track(share: Float) {
     val colors = GhemotocTokens.colors
     val line = Modifier.height(GhemotocFixed.progressLine).clip(CircleShape)
     Box(line.fillMaxWidth().background(colors.border)) {
-        Box(line.fillMaxWidth(share).background(colors.progressFrom))
+        Box(line.fillMaxWidth(share).background(colors.plumFrom))
     }
 }
 

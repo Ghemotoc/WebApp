@@ -40,6 +40,8 @@ import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
+import tech.ghemotoc.ui.theme.LARGEST_BAR_TITLE_SCALE
+import tech.ghemotoc.ui.theme.WithTextLimit
 import tech.ghemotoc.ui.theme.isPhoneWindow
 
 /**
@@ -67,7 +69,8 @@ fun ScreenTopBar(
         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
     if (isPhoneWindow()) {
         CenteredBar(bar, start = { if (drawsBack) BackButton() }, end = buttons) {
-            if (title != null) BarTitle(title, subtitle, titleLanguage, isCentered = true)
+            // Two times its size would cut nearly every name after a word or two.
+            if (title != null) WithTextLimit(LARGEST_BAR_TITLE_SCALE) { BarTitle(title, subtitle, titleLanguage, isCentered = true) }
         }
         return
     }
