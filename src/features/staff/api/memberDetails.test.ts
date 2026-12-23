@@ -7,7 +7,12 @@ import { describe, expect, it, vi } from 'vitest';
 
 import type { AppSupabaseClient } from '@/lib/supabase';
 
-import { changeMemberDetail, memberDetailFailureOf, MemberDetailError } from './memberDetails';
+import {
+  askBirthDateProof,
+  changeMemberDetail,
+  memberDetailFailureOf,
+  MemberDetailError,
+} from './memberDetails';
 
 /** A client whose rpc answers once with this result. */
 function clientAnswering(result: { data: unknown; error: unknown }) {
@@ -40,10 +45,10 @@ describe('changeMemberDetail', () => {
     });
   });
 
-  it('says when another year was typed: only the age check changes the year', async () => {
+  it('says when a date that makes the member older needs a document first', async () => {
     const client = clientAnswering({
       data: null,
-      error: { code: '23514', hint: 'birth_year_fixed' },
+      error: { code: '23514', hint: 'proof_needed' },
     });
     await expect(
       changeMemberDetail(client, 'member-1', {
@@ -51,7 +56,23 @@ describe('changeMemberDetail', () => {
         value: '1991-03-14',
         reason: 'r',
       }),
-    ).rejects.toEqual(new MemberDetailError('birth_year_fixed'));
+    ).rejects.toEqual(new MemberDetailError('proof_needed'));
     expect(memberDetailFailureOf({ code: '23514', hint: 'not_a_past_day' })).toBe('not_a_past_day');
+  });
+
+  it('asks for a document with a reason, and says when it was already asked', async () => {
+    const client = clientAnswering({ data: true, error: null });
+    await askBirthDateProof(client, 'member-1', 'Says 20, the account says 15');
+    expect(client.rpc).toHaveBeenCalledWith('admin_ask_birth_date_proof', {
+      target_user_id: 'member-1',
+      reason_given: 'Says 20, the account says 15',
+    });
+    const refusing = clientAnswering({
+      data: null,
+      error: { code: '23514', hint: 'already_asked' },
+    });
+    await expect(askBirthDateProof(refusing, 'member-1', 'r')).rejects.toEqual(
+      new MemberDetailError('already_asked'),
+    );
   });
 });

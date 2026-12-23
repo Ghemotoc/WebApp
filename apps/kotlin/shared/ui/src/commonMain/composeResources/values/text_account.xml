@@ -204,6 +204,9 @@
     <string name="account__ageCheck__manual__refusedTitle">Nu am putut confirma vârsta manual.</string>
     <!-- %1 = reason -->
     <string name="account__ageCheck__manual__refusedBody">Motiv: %1$s Începe o verificare nouă cu Didit.</string>
+    <string name="account__ageCheck__birthDateNotice__heading">Trimite un document</string>
+    <string name="account__ageCheck__birthDateNotice__body">Echipa de suport are nevoie de el ca să corecteze data nașterii. Între timp nu se schimbă nimic altceva.</string>
+    <string name="account__ageCheck__birthDateNotice__action">Trimite documentul</string>
     <string name="account__parentConsent__withdrawnHeading">Părintele sau tutorele tău și-a retras acordul</string>
     <string name="account__parentConsent__notice__heading">Roagă un părinte sau tutore</string>
     <string name="account__parentConsent__notice__body">Un părinte sau tutore trebuie să fie de acord înainte de publicare, comentarii, postări și mesaje. Vârsta și țara decid asta.</string>

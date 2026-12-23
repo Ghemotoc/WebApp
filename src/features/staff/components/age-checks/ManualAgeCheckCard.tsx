@@ -6,7 +6,7 @@
  * with the age group (the named exception in architecture 1.8.3), the current result, when it was
  * asked and the date to answer by (5 working days), and each finished check. A proof of age the
  * member (or their parent or guardian) sent shows in ManualCheckProofPanel (DIDIT-1b, board S12);
- * deciding deletes it. "Decide" opens ManualDecisionForm. Plain staff component, no doodles.
+ * deciding deletes it. A request to correct a wrong date of birth says so (S1-E2-28). "Decide" opens ManualDecisionForm. Plain staff component, no doodles.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,7 +18,7 @@ import { formatCalendarDate, formatLocalDateTime } from '@/lib/local-time';
 import type {
   AgeCheckAttempt,
   ManualAgeCheckRequest,
-  ManualDecision,
+  ManualDecisionChange,
 } from '../../api/manualAgeChecks';
 
 import { ManualCheckProofPanel } from './ManualCheckProofPanel';
@@ -28,7 +28,7 @@ import { ManualDecisionForm } from './ManualDecisionForm';
 export interface ManualAgeCheckCardProps {
   request: ManualAgeCheckRequest;
   isDeciding: boolean;
-  onDecide: (decision: ManualDecision, reason: string) => Promise<unknown>;
+  onDecide: (change: ManualDecisionChange) => Promise<unknown>;
 }
 
 /**
@@ -94,6 +94,9 @@ export function ManualAgeCheckCard({ request, isDeciding, onDecide }: ManualAgeC
   return (
     <li className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6">
       <h2 className="m-0 type-subheading text-ink-heading">@{request.handle ?? ''}</h2>
+      {request.isForBirthDate && (
+        <p className="m-0 text-ink-muted">{t('manualChecks.forBirthDate')}</p>
+      )}
       <LabelRows rows={rows} />
       {request.hasProof || request.isProofExpired ? (
         <ManualCheckProofPanel
@@ -104,6 +107,8 @@ export function ManualAgeCheckCard({ request, isDeciding, onDecide }: ManualAgeC
       {isDeciderOpen ? (
         <ManualDecisionForm
           requestId={request.requestId}
+          isForBirthDate={request.isForBirthDate}
+          hasProof={request.hasProof || request.isProofExpired}
           isBusy={isDeciding}
           onDecide={onDecide}
           onCancel={() => setIsDeciderOpen(false)}

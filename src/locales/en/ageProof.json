@@ -15,7 +15,8 @@
     "readOnlySend": "Read-only until then. Send it within 14 days, or we delete the account.",
     "readOnlyUntil": "Read-only until then.",
     "refusedTitle": "Not confirmed",
-    "sendAnother": "Send another document"
+    "sendAnother": "Send another document",
+    "staysOpen": "The account stays as it is until then."
   },
   "page": {
     "documentTitle": "Send proof of age",

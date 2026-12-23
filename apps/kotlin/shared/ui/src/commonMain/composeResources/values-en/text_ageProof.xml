@@ -15,6 +15,7 @@
     <string name="ageProof__needed__readOnlyUntil">Read-only until then.</string>
     <string name="ageProof__needed__refusedTitle">Not confirmed</string>
     <string name="ageProof__needed__sendAnother">Send another document</string>
+    <string name="ageProof__needed__staysOpen">The account stays as it is until then.</string>
     <string name="ageProof__page__documentTitle">Send proof of age</string>
     <string name="ageProof__page__title1">Show the</string>
     <string name="ageProof__page__title2">date of birth.</string>

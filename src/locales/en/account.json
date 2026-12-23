@@ -228,6 +228,11 @@
       "openBody": "Reply within 5 working days. Read-only until then.",
       "refusedTitle": "Couldn’t confirm the age by hand.",
       "refusedBody": "Reason: {{reason}} Start a new check with Didit."
+    },
+    "birthDateNotice": {
+      "heading": "Send one document",
+      "body": "Support needs it to correct the date of birth. Nothing else changes meanwhile.",
+      "action": "Send document"
     }
   },
   "parentConsent": {

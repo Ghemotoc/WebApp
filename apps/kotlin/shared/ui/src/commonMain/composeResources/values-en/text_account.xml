@@ -204,6 +204,9 @@
     <string name="account__ageCheck__manual__refusedTitle">Couldn’t confirm the age by hand.</string>
     <!-- %1 = reason -->
     <string name="account__ageCheck__manual__refusedBody">Reason: %1$s Start a new check with Didit.</string>
+    <string name="account__ageCheck__birthDateNotice__heading">Send one document</string>
+    <string name="account__ageCheck__birthDateNotice__body">Support needs it to correct the date of birth. Nothing else changes meanwhile.</string>
+    <string name="account__ageCheck__birthDateNotice__action">Send document</string>
     <string name="account__parentConsent__withdrawnHeading">Your parent or guardian withdrew their consent</string>
     <string name="account__parentConsent__notice__heading">Ask a parent or guardian</string>
     <string name="account__parentConsent__notice__body">A parent or guardian must agree before publishing, comments, posts and messages open. Age and country set this.</string>

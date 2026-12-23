@@ -191,7 +191,8 @@
     "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou.",
     "not_built": "Încă nu este construit.",
     "hidden_not_recorded": "Imaginea e ascunsă de toată lumea, dar dovada nu s-a salvat, așa că fișierul e păstrat. Încearcă din nou.",
-    "file_not_deleted": "Fișierul e încă acolo. Ține pagina deschisă, așteaptă câteva minute, apoi încearcă din nou. Dacă e tot acolo, anunță un proprietar azi."
+    "file_not_deleted": "Fișierul e încă acolo. Ține pagina deschisă, așteaptă câteva minute, apoi încearcă din nou. Dacă e tot acolo, anunță un proprietar azi.",
+    "still_under_18": "Data nașterii din cont spune încă sub 18 ani. Corecteaz-o întâi (Utilizatori, Detaliile membrului), apoi decide contestația."
   },
   "reason": {
     "hint": "Ajunge în jurnalul de audit. Doar echipa o poate citi.",

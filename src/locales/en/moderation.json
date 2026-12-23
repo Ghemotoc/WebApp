@@ -191,7 +191,8 @@
     "unreachable": "Couldn’t reach our server. Try again.",
     "not_built": "This isn’t built yet.",
     "hidden_not_recorded": "The picture is hidden from everyone, but the record isn’t saved, so the file is kept. Try again.",
-    "file_not_deleted": "The file is still there. Keep this page open, wait a few minutes, then try again. If it is still there after that, tell an owner today."
+    "file_not_deleted": "The file is still there. Keep this page open, wait a few minutes, then try again. If it is still there after that, tell an owner today.",
+    "still_under_18": "The account’s date of birth still says under 18. Correct it first (Users, Member details), then decide the appeal."
   },
   "reason": {
     "hint": "Goes into the audit log. Only staff can read it.",

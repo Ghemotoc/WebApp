@@ -998,11 +998,12 @@ sign-up → create_profile_from_sign_up() → sign_up_age(data)
   │     (age_check_countries GB, AU, BR, closed until didit_live; refusal named age_check_country)
   │  → sign_up_market_outcome_for_age() → profiles.birth_date
   ▼  trigger profiles_birth_date_sets_year → keep_birth_year_with_birth_date():
-     copies year and month, refuses a future day or another year than the one given at sign-up
+     copies year and month, refuses a future day, and another year than the one given at sign-up unless a
+     staff correction is running (S1-E2-28)
 account_state(): step 4c birth_date_missing (flag on, no date) → reads only
   /finish-account (board H17) → my_finish_account() → set_my_birth_date(date): once
-staff: admin_set_birth_date(user, date, reason): day and month only; the audit log keeps the dates,
-  profile_staff_changes and the member's notice keep none
+staff: admin_set_birth_date(user, date, reason), see "Staff correct a wrong date of birth" below; the
+  audit log keeps the dates, profile_staff_changes and the member's notice keep none
 ages: person_age() / person_age_band() read birth_date when there is one, else the year and month;
   age_band(), age_band_of(), needs_country_consent() and account_state() use them. Tests: 486.
 ```
@@ -1026,6 +1027,26 @@ every page → AccountNotices → FinishAccountNotice                  src/featu
   2 Date of birth: useFinishBirthDateForm → set_my_birth_date() → back to ?next=
 staff: /staff/users/<id> → Member details "Date of birth" (never shown) → admin_set_birth_date()
 ```
+
+Staff correct a wrong date of birth, the year included (S1-E2-28; Laura, LEGAL, 23 Dec 2026):
+
+```
+/staff/users/<id> → MemberDetailForm → admin_set_birth_date(user, date, reason)
+  │  birth_date_needs_proof(): younger, or already 18 or over → saved now
+  │  older while under 18 → refused (proof_needed) → AskBirthDateProof → admin_ask_birth_date_proof()
+  ▼     → manual_age_checks (is_for_birth_date) + a support ticket to the member
+member: AgeCheckNotice "Send one document" (the account stays open) → /age-check/proof
+  ▼
+/staff/users/age-checks → ManualDecisionForm "Date of birth on the document"
+  1 admin_check_birth_date_of_proof(): saves nothing; refuses a date that doesn't fit the decision
+  2 deleteManualCheckProof(): the file goes
+  3 admin_decide_manual_age_check(…, corrected_birth_date) → write_corrected_birth_date()
+     (the only place that sets app.birth_date_correction, which the trigger looks for)
+/staff/appeals: upheld → reopen_adult_story_of() opens an Adult story closed for age (S1-E10-17);
+  refused with still_under_18 until the date is corrected
+```
+
+Tests: pgTAP 607, `src/features/staff/api/manualAgeChecks.test.ts`, `src/features/staff/lib/ageFromDate.test.ts`, `e2e/correct-birth-date.spec.ts`.
 
 Tests: `src/lib/birthDate.test.ts`, `src/schemas/signUp.test.ts`, `SignUpPage.test.tsx`, `src/features/finish-account/**/*.test.ts*`, `src/features/staff/api/memberDetails.test.ts`, `e2e/birth-date.spec.ts` (helper `e2e/support/birthDate.ts`).
 

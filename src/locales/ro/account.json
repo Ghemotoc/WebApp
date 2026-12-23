@@ -228,6 +228,11 @@
       "openBody": "Răspuns în 5 zile lucrătoare. Doar citit până atunci.",
       "refusedTitle": "Nu am putut confirma vârsta manual.",
       "refusedBody": "Motiv: {{reason}} Începe o verificare nouă cu Didit."
+    },
+    "birthDateNotice": {
+      "heading": "Trimite un document",
+      "body": "Echipa de suport are nevoie de el ca să corecteze data nașterii. Între timp nu se schimbă nimic altceva.",
+      "action": "Trimite documentul"
     }
   },
   "parentConsent": {

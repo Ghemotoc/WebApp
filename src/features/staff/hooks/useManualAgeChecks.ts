@@ -14,7 +14,7 @@ import {
   ManualAgeCheckError,
   type ManualAgeCheckFailure,
   type ManualAgeCheckRequest,
-  type ManualDecision,
+  type ManualDecisionChange,
 } from '../api/manualAgeChecks';
 
 /** The cache key of the list. */
@@ -43,7 +43,7 @@ export function useManualAgeChecks() {
     queryFn: async () => listManualAgeChecks(await requireClient()),
   });
   const decide = useMutation({
-    mutationFn: async (change: { requestId: string; decision: ManualDecision; reason: string }) =>
+    mutationFn: async (change: ManualDecisionChange) =>
       decideManualAgeCheck(await requireClient(), change),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: manualAgeChecksKey }),
   });

@@ -1,14 +1,14 @@
 /**
  * Staff edit a member's details in a real browser (bundle ADMIN-EDIT; Robert, 28 Nov 2026: "Yes,
  * admins can edit member details", each change with a reason, a staff log entry and a notice to
- * the member; the year of birth only through the age check).
+ * the member).
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
  * - the moderator opens an account, reads its Member details and changes the bio and the
  *   language with a reason; the row shows the new value, the audit log has the change, and the
  *   member has a required notice naming the detail and quoting the reason, never the moderator;
- * - the panel says the year of birth changes only through the age check, and hides the date (DOB-1);
+ * - the panel says a date that makes the member older needs a document, and hides the date (S1-E2-28);
  * - support reads the details but has no Change button.
  * The account page's axe and width checks are in user-management.spec.ts and now include the
  * panel. Test data: the failed_check persona, whose bio and language are put back afterwards.
@@ -57,7 +57,7 @@ test.describe('staff edit member details (ADMIN-EDIT)', () => {
     const panel = page.getByRole('region', { name: 'Member details' });
     await expect(panel).toBeVisible();
     await expect(
-      panel.getByText(/The year changes only through the age check, with proof\./),
+      panel.getByText(/Under 18, a date that makes the member older needs one document first\./),
     ).toBeVisible();
     // The date of birth row never shows the date: staff see the age group only (DOB-1).
     await expect(panel.getByText('Hidden: staff see the age group only')).toBeVisible();

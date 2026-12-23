@@ -15,7 +15,8 @@
     "readOnlySend": "Doar citit până atunci. Trimite-l în 14 zile, altfel ștergem contul.",
     "readOnlyUntil": "Doar citit până atunci.",
     "refusedTitle": "Neconfirmată",
-    "sendAnother": "Trimite alt document"
+    "sendAnother": "Trimite alt document",
+    "staysOpen": "Contul rămâne așa cum este până atunci."
   },
   "page": {
     "documentTitle": "Trimite dovada vârstei",

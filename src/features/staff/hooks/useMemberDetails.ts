@@ -9,6 +9,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import {
+  askBirthDateProof,
   changeMemberDetail,
   fetchMemberDetails,
   MemberDetailError,
@@ -34,7 +35,7 @@ function detailFailureOf(error: unknown): MemberDetailFailure | null {
  *
  * @param userId - the account
  * @returns details (null while loading), readFailure, change(), changeFailure, doneDetail (the
- *   last detail changed) and isBusy
+ *   last detail changed) and isBusy; askProof(reason) with askFailure, hasAskedProof and isAsking
  */
 export function useMemberDetails(userId: string) {
   const queryClient = useQueryClient();
@@ -50,6 +51,12 @@ export function useMemberDetails(userId: string) {
       changeMemberDetail(await requireStaffClient(), userId, wanted),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['staff-account', userId] }),
   });
+  // Step 3: the document staff ask for before an earlier date of birth (S1-E2-28).
+  const askProof = useMutation({
+    mutationFn: async (reason: string) =>
+      askBirthDateProof(await requireStaffClient(), userId, reason),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['staff-account', userId] }),
+  });
   return {
     details: details.data ?? null,
     readFailure: detailFailureOf(details.error),
@@ -58,5 +65,9 @@ export function useMemberDetails(userId: string) {
     resetChange: change.reset,
     doneDetail: change.isSuccess ? change.variables.detail : null,
     isBusy: change.isPending,
+    askProof: (reason: string) => askProof.mutateAsync(reason),
+    askFailure: detailFailureOf(askProof.error),
+    hasAskedProof: askProof.isSuccess,
+    isAsking: askProof.isPending,
   };
 }

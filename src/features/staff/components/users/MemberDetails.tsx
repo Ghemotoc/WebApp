@@ -2,9 +2,8 @@
  * MemberDetails: the account page's "Member details" panel (bundle ADMIN-EDIT; Robert, 28 Nov
  * 2026: "Yes, admins can edit member details"). One row per detail staff may change (username, pen
  * name, bio, avatar, country, language), each with a Change button that opens MemberDetailForm.
- * The date of birth row never shows the date (staff see the age group only): Change corrects the
- * day and month (DOB-1); the year changes only through the age check, with proof, and the panel
- * says so.
+ * The date of birth row never shows the date (staff see the age group only): Change corrects it,
+ * year included, and AskBirthDateProof asks for the document an earlier date needs (S1-E2-28).
  *
  * Who shows it: AccountPage. Everyone who may open the account reads the rows; the Change buttons
  * show only for a role that may act (owner, admin, moderator; mayAct), and the database checks
@@ -29,6 +28,7 @@ import {
 import { useMemberDetails } from '../../hooks/useMemberDetails';
 import { placeFromValue, placeToValue, regionalRulesOf } from '../../lib/memberPlace';
 
+import { AskBirthDateProof } from './AskBirthDateProof';
 import { MemberDetailForm } from './MemberDetailForm';
 
 /**
@@ -185,6 +185,14 @@ export function MemberDetails({ userId, mayAct }: { userId: string; mayAct: bool
             setOpenDetail(null);
           }}
           onCancel={() => setOpenDetail(null)}
+        />
+      )}
+      {openDetail === 'birth_date' && (
+        <AskBirthDateProof
+          failure={member.askFailure}
+          hasAsked={member.hasAskedProof}
+          isBusy={member.isAsking}
+          onAsk={member.askProof}
         />
       )}
       <p className="m-0 type-body text-ink-muted">{t('users.details.birthYear')}</p>

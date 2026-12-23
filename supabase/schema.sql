@@ -4152,6 +4152,42 @@ COMMENT ON FUNCTION "public"."admin_archive_landing_page"("target_page_id" "uuid
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_ask_birth_date_proof"("target_user_id" "uuid", "reason_given" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: a staff role that may act on accounts, a reason and a live account.
+  perform public.require_account_action_allowed(target_user_id, reason_given);
+  -- Step 2: one open check at a time.
+  if exists (select 1 from public.manual_age_checks
+             where manual_age_checks.user_id = target_user_id and manual_age_checks.status = 'open') then
+    raise exception 'This member can already send proof of age.'
+      using errcode = 'check_violation', hint = 'already_asked';
+  end if;
+  -- Step 3: only for a member who is under 18 on the date we hold.
+  if exists (select 1 from public.profiles where profiles.id = target_user_id
+             and public.person_age(profiles.birth_date, profiles.birth_year, profiles.birth_month,
+               (now() at time zone 'Europe/Bucharest')::date) >= 18) then
+    raise exception 'The account already says 18 or over, so no document is needed.'
+      using errcode = 'check_violation', hint = 'proof_not_needed';
+  end if;
+  -- Step 4: the check, the ticket and the audit row.
+  perform public.open_age_proof_ticket(target_user_id, true);
+  perform public.log_staff_action('account.birth_date_proof_asked', 'profiles', target_user_id::text,
+    target_user_id, btrim(reason_given));
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_ask_birth_date_proof"("target_user_id" "uuid", "reason_given" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_ask_birth_date_proof"("target_user_id" "uuid", "reason_given" "text") IS 'Staff ask a member for one document so a wrong date of birth can be corrected (S1-E2-28).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_ask_data_request_confirmation"("target_request_id" "uuid") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -4947,6 +4983,39 @@ ALTER FUNCTION "public"."admin_chapter_text"("target_chapter_id" "uuid") OWNER T
 
 
 COMMENT ON FUNCTION "public"."admin_chapter_text"("target_chapter_id" "uuid") IS 'A published chapter''s words, read-only, for staff who may change stories (S1-E11-08).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_check_birth_date_of_proof"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date" DEFAULT NULL::"date") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  request public.manual_age_checks;
+begin
+  -- Step 1: the same people who may decide.
+  if not public.staff_may('users', 'act') then
+    raise exception 'Only staff who handle accounts may decide manual age checks.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed';
+  end if;
+  -- Step 2: an open request, and a date that fits it when one is given or needed.
+  select * into request from public.manual_age_checks
+  where manual_age_checks.id = request_id and manual_age_checks.status = 'open';
+  if not found then
+    raise exception 'This manual check is already decided.' using errcode = 'check_violation', hint = 'not_open';
+  end if;
+  if corrected_birth_date is not null or request.is_for_birth_date then
+    perform public.check_birth_date_of_proof(request, decision, corrected_birth_date, btrim(coalesce(reason, '')));
+  end if;
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_check_birth_date_of_proof"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_check_birth_date_of_proof"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date") IS 'Staff check a decision with a date of birth before the document is deleted; saves nothing (S1-E2-28).';
 
 
 
@@ -6215,7 +6284,7 @@ COMMENT ON FUNCTION "public"."admin_decide_case"("target_case_id" "uuid", "chose
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text") RETURNS "jsonb"
+CREATE OR REPLACE FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date" DEFAULT NULL::"date") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -6250,6 +6319,9 @@ begin
              where age_proof_files.manual_age_check_id = request.id) then
     raise exception 'Delete the proof first.' using errcode = 'check_violation', hint = 'proof_not_deleted';
   end if;
+  if corrected_birth_date is not null or request.is_for_birth_date then
+    perform public.check_birth_date_of_proof(request, decision, corrected_birth_date, clean_reason);
+  end if;
   -- Step 3: the decision on the request, and the proof's rows go with their deletion date.
   deleted_on := case when request.proof_sent_at is null then null
                      else coalesce(request.proof_deleted_at, now()) end;
@@ -6267,22 +6339,27 @@ begin
     set age_check_result = after_result, age_checked_at = now(), age_check_method = 'manual'
     where profiles.id = request.user_id;
   end if;
+  -- Step 4b: the date of birth the document shows (S1-E2-28).
+  if corrected_birth_date is not null then
+    perform public.write_corrected_birth_date(request.user_id, corrected_birth_date, clean_reason);
+  end if;
   -- Step 5: the audit log, the ticket's answer and the member's notification.
   perform public.log_staff_action('manual_age_check.decided', 'manual_age_checks', request.id::text,
     request.user_id, clean_reason, jsonb_build_object('age_check_result', before_result),
     jsonb_build_object('age_check_result', after_result, 'decision', decision,
       'proof_route', request.proof_route));
-  perform public.answer_age_check_ticket(request.user_id, decision, clean_reason, deleted_on);
+  perform public.answer_age_check_ticket(request.user_id, decision, clean_reason, deleted_on,
+    request.is_for_birth_date);
   perform public.notify(request.user_id, 'age_check_decided', null, '{}'::jsonb);
   return jsonb_build_object('outcome', 'ok', 'result', after_result);
 end;
 $$;
 
 
-ALTER FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text") IS 'Staff: decides one manual age check once its proof is deleted; logged, the ticket answered and the person told (S1-E2-08b, DIDIT-1b).';
+COMMENT ON FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date") IS 'Staff decide a manual age check with a reason, and may correct the date of birth from the document (S1-E2-08b, DIDIT-1b, S1-E2-28).';
 
 
 
@@ -8362,7 +8439,7 @@ COMMENT ON FUNCTION "public"."admin_manual_age_check"("request_id" "uuid") IS 'S
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_manual_age_checks"() RETURNS TABLE("request_id" "uuid", "handle" "text", "birth_year" integer, "birth_month" integer, "age_band" "public"."age_band", "age_check_result" "public"."age_check_result", "requested_at" timestamp with time zone, "answer_by" "date", "attempts" "jsonb", "has_proof" boolean, "proof_expired" boolean)
+CREATE OR REPLACE FUNCTION "public"."admin_manual_age_checks"() RETURNS TABLE("request_id" "uuid", "handle" "text", "birth_year" integer, "birth_month" integer, "age_band" "public"."age_band", "age_check_result" "public"."age_check_result", "requested_at" timestamp with time zone, "answer_by" "date", "attempts" "jsonb", "has_proof" boolean, "proof_expired" boolean, "is_for_birth_date" boolean)
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -8377,7 +8454,7 @@ begin
   -- Step 2: each open request, the ones whose proof ran out first, then the oldest.
   for request in
     select manual_age_checks.id, manual_age_checks.user_id, manual_age_checks.created_at,
-      manual_age_checks.proof_deleted_at, profiles.handle, profiles.birth_year, profiles.birth_month,
+      manual_age_checks.proof_deleted_at, manual_age_checks.is_for_birth_date, profiles.handle, profiles.birth_year, profiles.birth_month,
       profiles.age_check_result,
       exists (select 1 from public.age_proof_files
               where age_proof_files.manual_age_check_id = manual_age_checks.id) as holds_proof
@@ -8401,6 +8478,7 @@ begin
     attempts := public.age_check_attempt_history(request.user_id);
     has_proof := request.holds_proof;
     proof_expired := request.proof_deleted_at is not null;
+    is_for_birth_date := request.is_for_birth_date;
     return next;
   end loop;
 end;
@@ -8410,7 +8488,7 @@ $$;
 ALTER FUNCTION "public"."admin_manual_age_checks"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_manual_age_checks"() IS 'Staff: the open manual age checks with the year of birth, attempts and proof state; each read logged (S1-E2-08b, DIDIT-1b).';
+COMMENT ON FUNCTION "public"."admin_manual_age_checks"() IS 'The open manual age checks for staff, with each year of birth logged as a sensitive read (S1-E2-08b, DIDIT-1b, S1-E2-28).';
 
 
 
@@ -12635,7 +12713,6 @@ CREATE OR REPLACE FUNCTION "public"."admin_set_birth_date"("target_user_id" "uui
     AS $$
 declare
   old_date date;
-  change_id uuid;
 begin
   -- Step 1: the shared checks: a staff role that may act on accounts, not their own, a reason,
   -- a live account.
@@ -12651,19 +12728,13 @@ begin
     raise exception 'That is already the account''s date of birth.'
       using errcode = 'check_violation', hint = 'unchanged';
   end if;
-  -- Step 3: save it; the trigger brings the year and month along.
-  update public.profiles set birth_date = new_birth_date where profiles.id = target_user_id;
-  -- Step 4: the record, the audit row and the notice, in the same transaction. The record that
-  -- other staff and the member's notice read keeps no dates (staff see the age group only,
-  -- architecture 1.8.3); the dates stay in the append-only audit log, which only admins read.
-  insert into public.profile_staff_changes (user_id, changed_by_user_id, detail, reason_text, before_value, after_value)
-  values (target_user_id, (select auth.uid()), 'birth_date', btrim(reason_given), null, null)
-  returning id into change_id;
-  perform public.log_staff_action(
-    'account.birth_date_changed_by_staff', 'profiles', target_user_id::text, target_user_id, btrim(reason_given),
-    jsonb_build_object('birth_date', old_date), jsonb_build_object('birth_date', new_birth_date));
-  insert into public.notifications (user_id, kind, profile_change_id, is_required)
-  values (target_user_id, 'profile_changed_by_staff', change_id, true);
+  -- Step 3: a date that makes the member older needs an accepted proof of age.
+  if public.birth_date_needs_proof(target_user_id, new_birth_date) then
+    raise exception 'A date of birth that makes the member older needs proof of age first.'
+      using errcode = 'check_violation', hint = 'proof_needed';
+  end if;
+  -- Step 4: save it, with the record, the audit row and the member's notice.
+  perform public.write_corrected_birth_date(target_user_id, new_birth_date, reason_given);
   return new_birth_date;
 end;
 $$;
@@ -12672,7 +12743,7 @@ $$;
 ALTER FUNCTION "public"."admin_set_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_set_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") IS 'Staff correct a member''s date of birth with a reason: recorded, logged and the member told (DOB-1).';
+COMMENT ON FUNCTION "public"."admin_set_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") IS 'Staff correct a member''s date of birth with a reason; a date that makes the member older needs an accepted proof of age (DOB-1; S1-E2-28).';
 
 
 
@@ -16120,7 +16191,7 @@ One row per account; id is the user ID from Supabase Auth (architecture 1.6). Mi
 
 
 
-COMMENT ON COLUMN "public"."profiles"."birth_year" IS 'Year of birth from sign-up; never changes. Empty only once the account is deleted (S1-E2-02, S1-E2-08).';
+COMMENT ON COLUMN "public"."profiles"."birth_year" IS 'Year of birth from sign-up. Only a correction by staff changes it (S1-E2-28). Empty once the account is deleted (S1-E2-02, S1-E2-08).';
 
 
 
@@ -16992,7 +17063,7 @@ COMMENT ON FUNCTION "public"."another_appeals_decider_exists"() IS 'Internal: tr
 
 
 
-CREATE OR REPLACE FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone) RETURNS "void"
+CREATE OR REPLACE FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone, "is_for_birth_date" boolean DEFAULT false) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -17010,8 +17081,11 @@ begin
   end if;
   -- Step 2: the canned reply in the ticket's language, filled in.
   select * into reply from public.support_canned_replies
-  where support_canned_replies.id = case when decision = 'refused'
-      then '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e02'::uuid else '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e01'::uuid end
+  where support_canned_replies.id = case
+      when is_for_birth_date and decision = 'refused' then '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e05'::uuid
+      when is_for_birth_date then '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e04'::uuid
+      when decision = 'refused' then '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e02'::uuid
+      else '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e01'::uuid end
     and support_canned_replies.deleted_at is null;
   if found then
     result_words := case when decision = 'passed_18' then '18+' else '13+' end;
@@ -17025,8 +17099,9 @@ begin
     insert into public.support_ticket_messages (ticket_id, kind, author_user_id, body, channel, is_automatic)
     values (ticket.id, 'staff_reply', null, body, 'in_app', true);
   end if;
-  -- Step 3: a pass ends the ticket; a refusal leaves it waiting on the member.
-  if decision <> 'refused' then
+  -- Step 3: a pass ends the ticket, and so does any answer about a wrong date of birth: that account
+  -- waits for nothing. Another refusal leaves the ticket waiting on the member.
+  if decision <> 'refused' or is_for_birth_date then
     update public.support_tickets set status = 'solved', solved_at = now(), last_message_at = now()
     where support_tickets.id = ticket.id;
     perform public.record_support_event(ticket.id, 'status', to_jsonb(ticket.status), to_jsonb('solved'::text));
@@ -17038,10 +17113,10 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone) OWNER TO "postgres";
+ALTER FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone, "is_for_birth_date" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone) IS 'Internal: the automatic answer on a member''s age-check ticket after a manual decision (DIDIT-1b).';
+COMMENT ON FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone, "is_for_birth_date" boolean) IS 'Internal: answers the member''s open age-check ticket with the decision on their proof (DIDIT-1b; S1-E2-28).';
 
 
 
@@ -18844,6 +18919,52 @@ ALTER FUNCTION "public"."bio_for_caller"("person" "public"."profiles") OWNER TO 
 
 
 COMMENT ON FUNCTION "public"."bio_for_caller"("person" "public"."profiles") IS 'Internal: the bio, or nothing when the owner keeps their profile from the caller (S1-E13-01).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."birth_date_needs_proof"("target_user_id" "uuid", "new_birth_date" "date") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  today date := (now() at time zone 'Europe/Bucharest')::date;
+  person public.profiles;
+  earliest_now date;
+  accepted text;
+begin
+  -- Step 1: the date on the account; with only a year (and month), its first possible day.
+  select * into person from public.profiles where profiles.id = target_user_id;
+  earliest_now := coalesce(person.birth_date,
+    make_date(person.birth_year::integer, coalesce(person.birth_month, 1)::integer, 1));
+  -- Step 2: the same age or younger: no document (GDPR art. 5(1)(c), no more data than needed).
+  if earliest_now is null or new_birth_date >= earliest_now then
+    return false;
+  end if;
+  -- Step 3: 18 or over on the date we hold: no rule changes above 18 (Vera, 23 Dec 2026). With only
+  -- a year, the youngest age it can mean (born on its last day).
+  if public.person_age(person.birth_date, person.birth_year, person.birth_month, today) >= 18 then
+    return false;
+  end if;
+  -- Step 4: the latest document staff accepted since the date last changed. One that showed under 18
+  -- opens nothing: it may show 14 while the new date says 17, which would skip a parent's yes (Nora,
+  -- SAFETY, 23 Dec 2026). Staff then ask again and save the date together with the decision.
+  select checks.status into accepted from public.manual_age_checks as checks
+  where checks.user_id = target_user_id and checks.status in ('passed_13', 'passed_18')
+    and checks.proof_sent_at is not null
+    and checks.decided_at > coalesce((
+      select max(changes.created_at) from public.profile_staff_changes as changes
+      where changes.user_id = target_user_id and changes.detail = 'birth_date'), '-infinity')
+  order by checks.decided_at desc
+  limit 1;
+  return accepted is distinct from 'passed_18';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."birth_date_needs_proof"("target_user_id" "uuid", "new_birth_date" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."birth_date_needs_proof"("target_user_id" "uuid", "new_birth_date" "date") IS 'Internal: whether a corrected date of birth makes a member under 18 older without an accepted proof of age (S1-E2-28).';
 
 
 
@@ -22021,6 +22142,104 @@ ALTER FUNCTION "public"."check_bible_text"("body" "text") OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."check_bible_text"("body" "text") IS 'Internal: refuses over-long, HTML and script-link entry text; corrects ş/ţ (S1-E17-18, rule 8).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."manual_age_checks" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "status" "text" DEFAULT 'open'::"text" NOT NULL,
+    "decision_reason" "text",
+    "decided_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "proof_route" "text",
+    "proof_sent_at" timestamp with time zone,
+    "proof_deleted_at" timestamp with time zone,
+    "guardian_confirmed" boolean DEFAULT false NOT NULL,
+    "is_for_birth_date" boolean DEFAULT false NOT NULL,
+    CONSTRAINT "manual_age_checks_decided_together" CHECK (((("status" = 'open'::"text") = ("decided_at" IS NULL)) AND (("status" = 'open'::"text") = ("decision_reason" IS NULL)))),
+    CONSTRAINT "manual_age_checks_proof_route_known" CHECK ((("proof_route" IS NULL) OR ("proof_route" = ANY (ARRAY['own'::"text", 'guardian'::"text"])))),
+    CONSTRAINT "manual_age_checks_reason_length" CHECK ((("decision_reason" IS NULL) OR (("char_length"("decision_reason") >= 1) AND ("char_length"("decision_reason") <= 1000)))),
+    CONSTRAINT "manual_age_checks_status_known" CHECK (("status" = ANY (ARRAY['open'::"text", 'passed_13'::"text", 'passed_18'::"text", 'refused'::"text"])))
+);
+
+
+ALTER TABLE "public"."manual_age_checks" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."manual_age_checks" IS 'kind: user_action
+A request for a manual age check after a failed Yoti check, and the staff decision (S1-E2-08b). Who decided is in the audit log only.';
+
+
+
+COMMENT ON COLUMN "public"."manual_age_checks"."user_id" IS 'The person asking; never shown publicly (rule 15).';
+
+
+
+COMMENT ON COLUMN "public"."manual_age_checks"."proof_route" IS 'Who sent the proof: own (the member''s document) or guardian (a parent''s or guardian''s ID and the birth certificate); kept as the method (DIDIT-1b).';
+
+
+
+COMMENT ON COLUMN "public"."manual_age_checks"."proof_sent_at" IS 'When the latest proof arrived; the files go 30 days after it at the latest (DIDIT-1b).';
+
+
+
+COMMENT ON COLUMN "public"."manual_age_checks"."proof_deleted_at" IS 'When the proof files were deleted: at the decision, or by the nightly job after 30 days (DIDIT-1b).';
+
+
+
+COMMENT ON COLUMN "public"."manual_age_checks"."guardian_confirmed" IS 'The parent or guardian ticked that they are the member''s parent or guardian (board H21).';
+
+
+
+COMMENT ON COLUMN "public"."manual_age_checks"."is_for_birth_date" IS 'True when staff asked for the document to correct a wrong date of birth, so the account itself waits for nothing (S1-E2-28).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."check_birth_date_of_proof"("request" "public"."manual_age_checks", "decision" "text", "corrected_birth_date" "date", "reason_given" "text") RETURNS "void"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  new_age integer;
+begin
+  -- Step 1: a refusal changes no date; accepting a document sent for a wrong date needs the date.
+  if decision = 'refused' then
+    if corrected_birth_date is not null then
+      raise exception 'A refused document can''t correct the date of birth.'
+        using errcode = 'check_violation', hint = 'date_with_refusal';
+    end if;
+    return;
+  end if;
+  if corrected_birth_date is null then
+    raise exception 'Type the date of birth the document shows.' using errcode = 'check_violation', hint = 'date_needed';
+  end if;
+  -- Step 2: who may act on this account, and a real past day that is new.
+  perform public.require_account_action_allowed(request.user_id, reason_given);
+  if public.birth_date_problem(corrected_birth_date) is not null then
+    raise exception 'A date of birth must be a day in the past.' using errcode = 'check_violation', hint = 'not_a_past_day';
+  end if;
+  if exists (select 1 from public.profiles
+             where profiles.id = request.user_id and profiles.birth_date = corrected_birth_date) then
+    raise exception 'That is already the account''s date of birth.' using errcode = 'check_violation', hint = 'unchanged';
+  end if;
+  -- Step 3: the document itself, and an age that fits the decision.
+  if request.proof_sent_at is null then
+    raise exception 'The member hasn''t sent a document yet.' using errcode = 'check_violation', hint = 'proof_needed';
+  end if;
+  new_age := public.age_on(corrected_birth_date, (now() at time zone 'Europe/Bucharest')::date);
+  if (decision = 'passed_18') <> (new_age >= 18) or new_age < 13 then
+    raise exception 'The date doesn''t fit the decision.' using errcode = 'check_violation', hint = 'date_does_not_fit';
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."check_birth_date_of_proof"("request" "public"."manual_age_checks", "decision" "text", "corrected_birth_date" "date", "reason_given" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."check_birth_date_of_proof"("request" "public"."manual_age_checks", "decision" "text", "corrected_birth_date" "date", "reason_given" "text") IS 'Internal: checks the date of birth staff read on a document before the decision is saved (S1-E2-28).';
 
 
 
@@ -37840,11 +38059,12 @@ begin
     raise exception 'A date of birth must be a day in the past.'
       using errcode = 'check_violation', hint = 'not_a_past_day';
   end if;
-  -- Step 2: the year of birth set at sign-up never changes, for anyone (S1-E2-12; Robert,
-  -- 25 Oct 2026), and nor does a month given with it, so the full date must agree with them.
-  -- profiles_birth_year_never_changes only fires when a statement names birth_year, so the
-  -- check is repeated here for a statement that names only birth_date.
-  if tg_op = 'UPDATE' and old.birth_year is not null and (
+  -- Step 2: the year of birth set at sign-up, and a month given with it, change only through staff
+  -- (S1-E2-28; Laura, LEGAL, 23 Dec 2026; Terms, section 2; GDPR art. 16), so any other full date
+  -- must agree with them. profiles_birth_year_never_changes only fires when a statement names
+  -- birth_year, so the check is repeated here for a statement that names only birth_date.
+  if tg_op = 'UPDATE' and old.birth_year is not null
+     and coalesce(current_setting('app.birth_date_correction', true), '') <> old.id::text and (
        extract(year from new.birth_date)::smallint <> old.birth_year
        or (old.birth_month is not null and extract(month from new.birth_date)::smallint <> old.birth_month)) then
     raise exception 'The date of birth must match the year of birth given at sign-up.'
@@ -37861,7 +38081,7 @@ $$;
 ALTER FUNCTION "public"."keep_birth_year_with_birth_date"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."keep_birth_year_with_birth_date"() IS 'Trigger: refuses a future date of birth or one that disagrees with the year (and month) given at sign-up, and keeps birth_year and birth_month in step with birth_date (DOB-1).';
+COMMENT ON FUNCTION "public"."keep_birth_year_with_birth_date"() IS 'Trigger: refuses a future date of birth, or one that disagrees with the year (and month) given at sign-up unless staff correct it (S1-E2-28), and keeps birth_year and birth_month in step with birth_date (DOB-1).';
 
 
 
@@ -48002,7 +48222,7 @@ COMMENT ON FUNCTION "public"."open_age_check_ticket_of"("person_id" "uuid") IS '
 
 
 
-CREATE OR REPLACE FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid") RETURNS "void"
+CREATE OR REPLACE FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid", "is_for_birth_date" boolean DEFAULT false) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -48015,7 +48235,8 @@ begin
   -- Step 1: the manual check staff decide, unless one is already open.
   if not exists (select 1 from public.manual_age_checks
                  where manual_age_checks.user_id = person_id and manual_age_checks.status = 'open') then
-    insert into public.manual_age_checks (user_id) values (person_id);
+    insert into public.manual_age_checks (user_id, is_for_birth_date)
+    values (person_id, open_age_proof_ticket.is_for_birth_date);
   end if;
   -- Step 2: one open age-check ticket at a time.
   if exists (select 1 from public.support_tickets
@@ -48028,7 +48249,8 @@ begin
   select public.written_language_for(profiles.locale) into ticket_language
   from public.profiles where profiles.id = person_id;
   ticket_language := coalesce(ticket_language, 'ro');
-  subject_text := coalesce(public.setting_value('age_check_proof_ticket_subject') ->> ticket_language,
+  subject_text := coalesce(public.setting_value(case when is_for_birth_date then 'birth_date_ticket_subject'
+    else 'age_check_proof_ticket_subject' end) ->> ticket_language,
                            'Age check');
   insert into public.support_tickets (requester_user_id, language, subject, channel, status, priority,
     category, tags)
@@ -48041,7 +48263,8 @@ begin
   -- by {{name}} like every canned reply: the pen name they chose, or else @username, never a
   -- real name (Robert, 11 Dec 2026).
   select * into reply from public.support_canned_replies
-  where support_canned_replies.id = '2cc63418-aefb-434d-aa47-d8ad153116a8'
+  where support_canned_replies.id = case when is_for_birth_date
+      then '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e03'::uuid else '2cc63418-aefb-434d-aa47-d8ad153116a8'::uuid end
     and support_canned_replies.deleted_at is null;
   if found then
     insert into public.support_ticket_messages (ticket_id, kind, author_user_id, body, channel, is_automatic)
@@ -48054,10 +48277,10 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid") OWNER TO "postgres";
+ALTER FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid", "is_for_birth_date" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid") IS 'Internal: after a face age check that doesn''t match, opens a manual age check and a ticket asking for proof of age (DIDIT-1).';
+COMMENT ON FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid", "is_for_birth_date" boolean) IS 'Internal: the manual age check and the support ticket that ask for proof of age, after a face check that didn''t match (DIDIT-1) or to correct a date of birth (S1-E2-28).';
 
 
 
@@ -55558,6 +55781,43 @@ ALTER FUNCTION "public"."renumber_story_chapters"("target_story_id" "uuid") OWNE
 
 
 COMMENT ON FUNCTION "public"."renumber_story_chapters"("target_story_id" "uuid") IS 'Internal: a story''s live chapters numbered 1, 2, 3… with no gaps (S1-E3-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."reopen_adult_story_of"("statement" "public"."statements_of_reasons") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  earlier_visibility text;
+begin
+  -- Step 1: the record of the closing, written in the same transaction as the statement.
+  select audit_log.before_values ->> 'visibility' into earlier_visibility from public.audit_log
+  where audit_log.action in ('story.adult_closed_under_18', 'chapter.adult_closed_under_18')
+    and audit_log.target_user_id = statement.user_id and audit_log.created_at = statement.created_at
+    and (audit_log.target_id = statement.story_id::text or statement.item_type = 'chapter')
+  limit 1;
+  if not found then
+    return;
+  end if;
+  -- Step 2: the rule itself has no exception (Robert, 22 Dec 2026), so the date comes first.
+  if public.writer_is_known_under_18(statement.user_id) then
+    raise exception 'The account still says under 18. Correct the date of birth first.'
+      using errcode = 'check_violation', hint = 'still_under_18';
+  end if;
+  -- Step 3: the story as it was, unless the writer or staff changed it since.
+  if statement.item_type = 'story' then
+    update public.stories set visibility = earlier_visibility::public.story_visibility
+    where stories.id = statement.story_id and stories.visibility = 'private' and stories.deleted_at is null;
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."reopen_adult_story_of"("statement" "public"."statements_of_reasons") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reopen_adult_story_of"("statement" "public"."statements_of_reasons") IS 'Internal: a won appeal opens a story the site closed because of a wrong date of birth (S1-E2-28; S1-E10-17).';
 
 
 
@@ -73419,6 +73679,10 @@ begin
                                          where cases.id = statement.case_id and cases.item_type = 'story')
       and story_restrictions.lifted_at is null;
   end if;
+  -- Step 6: a story the site closed because the date of birth was wrong opens as it was (S1-E2-28).
+  if statement.automated_decision and statement.ground_key = 'rating_rules' then
+    perform public.reopen_adult_story_of(statement);
+  end if;
 end;
 $$;
 
@@ -76204,6 +76468,48 @@ ALTER FUNCTION "public"."write_contest_certificate"("contest" "public"."contests
 
 
 COMMENT ON FUNCTION "public"."write_contest_certificate"("contest" "public"."contests", "entry" "public"."contest_entries") IS 'Internal: writes one writer''s contest certificate (S1-E11-15 criterion 9).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."write_corrected_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  old_date date;
+  needed_consent boolean := coalesce(public.needs_country_consent(target_user_id), false);
+  change_id uuid;
+begin
+  -- Step 1: the date; the trigger brings the year and month along for this one account. Adult work
+  -- closes through profiles_close_adult_work when the writer is now under 18.
+  select profiles.birth_date into old_date from public.profiles where profiles.id = target_user_id for update;
+  perform set_config('app.birth_date_correction', target_user_id::text, true);
+  update public.profiles set birth_date = new_birth_date where profiles.id = target_user_id;
+  perform set_config('app.birth_date_correction', '', true);
+  -- Step 2: a parent's yes this age newly needs is needed at once. The 14 days to get it count from
+  -- today: without this, tonight's clean-up would delete an account that joined longer ago.
+  if public.needs_country_consent(target_user_id) and not needed_consent then
+    update public.profiles set consent_grace_until = now() where profiles.id = target_user_id;
+  end if;
+  -- Step 3: the record, the audit row and the notice, in the same transaction. The record that
+  -- other staff and the member's notice read keeps no dates (staff see the age group only,
+  -- architecture 1.8.3); the dates stay in the append-only audit log, which only admins read.
+  insert into public.profile_staff_changes (user_id, changed_by_user_id, detail, reason_text, before_value, after_value)
+  values (target_user_id, (select auth.uid()), 'birth_date', btrim(reason_given), null, null)
+  returning id into change_id;
+  perform public.log_staff_action(
+    'account.birth_date_changed_by_staff', 'profiles', target_user_id::text, target_user_id, btrim(reason_given),
+    jsonb_build_object('birth_date', old_date), jsonb_build_object('birth_date', new_birth_date));
+  insert into public.notifications (user_id, kind, profile_change_id, is_required)
+  values (target_user_id, 'profile_changed_by_staff', change_id, true);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."write_corrected_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."write_corrected_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") IS 'Internal: saves a date of birth staff corrected, year included, with its record, audit row and notice (S1-E2-28).';
 
 
 
@@ -79691,53 +79997,6 @@ ALTER TABLE "public"."live_sessions" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."live_sessions" IS 'kind: platform
 Live sessions listed on the Writers'' hub: staff-written title and place in Romanian and English, the start, the language, the youngest age group and an optional link (GAPS-12h). No personal data.';
-
-
-
-CREATE TABLE IF NOT EXISTS "public"."manual_age_checks" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "user_id" "uuid" NOT NULL,
-    "status" "text" DEFAULT 'open'::"text" NOT NULL,
-    "decision_reason" "text",
-    "decided_at" timestamp with time zone,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "proof_route" "text",
-    "proof_sent_at" timestamp with time zone,
-    "proof_deleted_at" timestamp with time zone,
-    "guardian_confirmed" boolean DEFAULT false NOT NULL,
-    CONSTRAINT "manual_age_checks_decided_together" CHECK (((("status" = 'open'::"text") = ("decided_at" IS NULL)) AND (("status" = 'open'::"text") = ("decision_reason" IS NULL)))),
-    CONSTRAINT "manual_age_checks_proof_route_known" CHECK ((("proof_route" IS NULL) OR ("proof_route" = ANY (ARRAY['own'::"text", 'guardian'::"text"])))),
-    CONSTRAINT "manual_age_checks_reason_length" CHECK ((("decision_reason" IS NULL) OR (("char_length"("decision_reason") >= 1) AND ("char_length"("decision_reason") <= 1000)))),
-    CONSTRAINT "manual_age_checks_status_known" CHECK (("status" = ANY (ARRAY['open'::"text", 'passed_13'::"text", 'passed_18'::"text", 'refused'::"text"])))
-);
-
-
-ALTER TABLE "public"."manual_age_checks" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."manual_age_checks" IS 'kind: user_action
-A request for a manual age check after a failed Yoti check, and the staff decision (S1-E2-08b). Who decided is in the audit log only.';
-
-
-
-COMMENT ON COLUMN "public"."manual_age_checks"."user_id" IS 'The person asking; never shown publicly (rule 15).';
-
-
-
-COMMENT ON COLUMN "public"."manual_age_checks"."proof_route" IS 'Who sent the proof: own (the member''s document) or guardian (a parent''s or guardian''s ID and the birth certificate); kept as the method (DIDIT-1b).';
-
-
-
-COMMENT ON COLUMN "public"."manual_age_checks"."proof_sent_at" IS 'When the latest proof arrived; the files go 30 days after it at the latest (DIDIT-1b).';
-
-
-
-COMMENT ON COLUMN "public"."manual_age_checks"."proof_deleted_at" IS 'When the proof files were deleted: at the decision, or by the nightly job after 30 days (DIDIT-1b).';
-
-
-
-COMMENT ON COLUMN "public"."manual_age_checks"."guardian_confirmed" IS 'The parent or guardian ticked that they are the member''s parent or guardian (board H21).';
 
 
 
@@ -92126,6 +92385,11 @@ GRANT ALL ON FUNCTION "public"."admin_archive_landing_page"("target_page_id" "uu
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_ask_birth_date_proof"("target_user_id" "uuid", "reason_given" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_ask_birth_date_proof"("target_user_id" "uuid", "reason_given" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_ask_data_request_confirmation"("target_request_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_ask_data_request_confirmation"("target_request_id" "uuid") TO "authenticated";
 
@@ -92233,6 +92497,11 @@ GRANT ALL ON FUNCTION "public"."admin_change_story_settings"("target_story_id" "
 
 REVOKE ALL ON FUNCTION "public"."admin_chapter_text"("target_chapter_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_chapter_text"("target_chapter_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_check_birth_date_of_proof"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_check_birth_date_of_proof"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date") TO "authenticated";
 
 
 
@@ -92403,8 +92672,8 @@ GRANT ALL ON FUNCTION "public"."admin_decide_case"("target_case_id" "uuid", "cho
 
 
 
-REVOKE ALL ON FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text", "corrected_birth_date" "date") TO "authenticated";
 
 
 
@@ -93769,7 +94038,7 @@ REVOKE ALL ON FUNCTION "public"."another_appeals_decider_exists"() FROM PUBLIC;
 
 
 
-REVOKE ALL ON FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone) FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone, "is_for_birth_date" boolean) FROM PUBLIC;
 
 
 
@@ -93988,6 +94257,10 @@ REVOKE ALL ON FUNCTION "public"."best_edition_id"("first_edition_id" "uuid", "wa
 
 
 REVOKE ALL ON FUNCTION "public"."bio_for_caller"("person" "public"."profiles") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."birth_date_needs_proof"("target_user_id" "uuid", "new_birth_date" "date") FROM PUBLIC;
 
 
 
@@ -94415,6 +94688,15 @@ REVOKE ALL ON FUNCTION "public"."chat_partner_story"("partner_id" "uuid") FROM P
 
 
 REVOKE ALL ON FUNCTION "public"."check_bible_text"("body" "text") FROM PUBLIC;
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."manual_age_checks" TO "service_role";
+GRANT SELECT ON TABLE "public"."manual_age_checks" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."check_birth_date_of_proof"("request" "public"."manual_age_checks", "decision" "text", "corrected_birth_date" "date", "reason_given" "text") FROM PUBLIC;
 
 
 
@@ -97956,7 +98238,7 @@ REVOKE ALL ON FUNCTION "public"."open_age_check_ticket_of"("person_id" "uuid") F
 
 
 
-REVOKE ALL ON FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid") FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid", "is_for_birth_date" boolean) FROM PUBLIC;
 
 
 
@@ -99005,6 +99287,10 @@ REVOKE ALL ON FUNCTION "public"."renumber_series"("target_series_id" "uuid") FRO
 
 
 REVOKE ALL ON FUNCTION "public"."renumber_story_chapters"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."reopen_adult_story_of"("statement" "public"."statements_of_reasons") FROM PUBLIC;
 
 
 
@@ -101582,6 +101868,10 @@ REVOKE ALL ON FUNCTION "public"."write_contest_certificate"("contest" "public"."
 
 
 
+REVOKE ALL ON FUNCTION "public"."write_corrected_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."write_forum_names"("target_forum_id" "uuid", "names" "jsonb") FROM PUBLIC;
 
 
@@ -102221,11 +102511,6 @@ GRANT SELECT ON TABLE "public"."live_session_reminders" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."live_sessions" TO "service_role";
 GRANT SELECT ON TABLE "public"."live_sessions" TO "authenticated";
-
-
-
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."manual_age_checks" TO "service_role";
-GRANT SELECT ON TABLE "public"."manual_age_checks" TO "authenticated";
 
 
 

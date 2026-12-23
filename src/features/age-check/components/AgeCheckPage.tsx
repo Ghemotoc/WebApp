@@ -6,7 +6,8 @@
  * What it shows: the line being checked (13 or 18, from my_age_check()), the selfie, what we
  * keep and "Continue with Didit" (AgeCheckStartPanel) in the card of the lilac joining band (board
  * H09, NEWLOOK-11), with "One quick check." and the three steps at the left. A check
- * already done shows its result instead; with nothing to check it says so. Signed out, it asks
+ * already done shows its result instead, after the way to send a document when staff asked for one
+ * (S1-E2-28); with nothing to check it says so. Signed out, it asks
  * the person to log in. After a check that didn't work, ManualCheckPanel offers a manual check
  * (part 08b).
  */
@@ -41,6 +42,7 @@ const linkButtonClass =
  */
 function NoCheckToDo({ check }: { check: MyAgeCheck }) {
   const { t } = useTranslation('account');
+  if (check.proof?.canSend === true) return <ManualCheckPanel check={check} />;
   if (check.result === '18_or_over' || check.result === '13_or_over') {
     return <AgeCheckResultSummary check={check} />;
   }
