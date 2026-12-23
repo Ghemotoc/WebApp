@@ -7,14 +7,14 @@
 - Scrie liber și poartă-te cu grijă cu oamenii.
 - O poveste poate arăta orice are nevoie o poveste bună. Nu poate fi folosită ca să facă rău unor oameni reali.
 - Păstrează-i pe toți în siguranță, mai ales pe cei sub 18 ani.
-- Publică ce ai scris tu, clasifică cinstit și marchează fan fiction-ul, parodia și ajutorul de la IA.
+- Publică ce ai scris tu, clasifică cinstit și marchează fan fiction-ul, parodia și ajutorul de la AI.
 - Raportează ce e în neregulă. Un om citește fiecare raportare.
 
 ## De ce avem reguli
 
 ghemotoc este un loc în care să scrii, iar poveștile întunecate, ciudate și dureroase sunt și ele binevenite. Oamenii publică și spun ce cred doar când se simt în siguranță. De aceea, aceste reguli le dau poveștilor tale multă libertate și îți cer să te porți cu grijă cu ceilalți.
 
-Se aplică peste tot: povești, capitole, comentarii, forumuri, spații, profiluri, nume de utilizator, imagini și mesaje private. Se aplică la fel pentru ce ai făcut tu și pentru ce e făcut cu IA. Se aplică și conturilor echipei.
+Se aplică peste tot: povești, capitole, comentarii, forumuri, spații, profiluri, nume de utilizator, imagini și mesaje private. Se aplică la fel pentru ce ai făcut tu și pentru ce e făcut cu AI. Se aplică și conturilor echipei.
 
 ## 1. Ficțiunea e liberă, oamenii sunt reali
 
@@ -103,7 +103,7 @@ Fan fiction-ul și parodia sunt binevenite când sunt scrise de tine, nu sunt v�
 
 Ficțiunea despre persoane publice reale e permisă când e marcată clar ca ficțiune. Nu poate fi niciodată sexuală, nu poate dezvălui informații private și nu poate ținti persoane private.
 
-IA. Spune dacă te-a ajutat IA: „Fără IA”, „IA pentru idei sau schiță” sau „Scris parțial cu IA”.
+AI. Spune dacă te-a ajutat AI: „Fără AI”, „AI pentru idei sau schiță” sau „Scrisă parțial cu AI”.
 
 Clasificări. Clasifică fiecare poveste după partea ei cea mai puternică. Dacă nu ești sigur, alege clasificarea mai mare. Dacă o clasificare e prea mică, o putem ridica și îți spunem de ce. Nu o coborâm niciodată pe a ta. Pe site vezi patru clasificări. Toate vârstele și 13+ intră la Pentru toți, 16+ este Young Adult și 18+ este Adulți.
 

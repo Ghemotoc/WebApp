@@ -387,7 +387,7 @@ For an important change, we tell you on ghemotoc and by email what changed and w
 
 A change never applies to things that happened before it. A typo fix or clearer wording that changes no meaning takes effect when we publish it.
 
-These terms are in Romanian and English, and both are equally valid. If they ever differ, the one more favorable to you applies. If a short version and the full text seem to disagree, the full text applies and we fix the short version.
+You can read these terms in every language that ghemotoc offers. All versions are equally valid. If they ever differ, the one more favorable to you applies. If a short version and the full text seem to disagree, the full text applies and we fix the short version.
 
 ## 15. Leaving, suspension and closure
 
@@ -472,6 +472,7 @@ If a court finds part of these terms invalid, the rest still applies. If we donâ
 ## Drafting notes for the lawyer
 
 - American spelling and words (23 December 2026; Robert, card, 07:38 UTC: "American spelling"). The meaning does not change. Official names and quotes keep their own spelling.
+- Version 1.1, section 14 (Laura, 23 December 2026): every language version is equally valid and the more favorable one applies (Directive 93/13/EEC art. 5). No language opens without its five legal pages.
 - Version 1.1, section 4 (Laura, 23 December 2026): "open to everyone" was too wide. Robots that collect text to train AI are asked not to read the classics' chapters (S1-E11-56), and some classics have an age limit or are hidden in some countries.
 - Version 1.1 (Robert, 23 December 2026, 06:42 UTC: "We delete a banned person's stories, but only after we give them a copy."): section 15 gives every banned person the copy with the notice, without asking (Robert, 06:45 UTC), also when the stories were the reason for the closure, except items that are illegal to share. More favourable to members. It goes live together with Privacy notice 1.4, Community guidelines 1.1 and the feature. Bans now end after 3 years, except after a sexual image of a child: the ban in the Terms then has no end, but the data about it still goes after 5 years. Robert, 23 December 2026, 06:52 UTC: "Whatever she thinks is right, she should set it live." Time limits by Laura (LEGAL) with Vera (PRIVACY): content 12 months after the ban or on request; ban, case and scrambled email 3 years, 5 years after a confirmed sexual image of a child (GDPR art. 5(1)(e), 6(1)(f), 17; Irish DPC, Twitter, 27 April 2022, paras 114 to 116). No law sets these numbers. Lawyer question: the numbers, and art. 10.
 - Version 1.0, added line (22 December 2026, approved by Robert at 23:43 UTC): writers can only publish at a rating open to their age, so nobody under 18 publishes Adult (Robert, 22 Dec 2026, 23:36 UTC: "Only over-18s can access it. Anybody under 18 cannot."). The under-16 limit on Young Adult already exists in the site. The line gives the ground for the notice to writers whose story is hidden (DSA art. 14(1) and 17). Lawyer question: whether section 14's 30 days apply, or its safety exception.

@@ -6,7 +6,7 @@
 
 - Acesta este acordul dintre tine și Robert Marian Stănescu, fondatorul care administrează ghemotoc.
 - Când te înscrii, dă-ne data ta reală de naștere. Dacă se dovedește falsă, închidem contul.
-- Ce scrii rămâne al tău. Ne dai o permisiune restrânsă și gratuită să arătăm ce scrii, care se încheie când ștergi textul. Nu îl folosim niciodată ca să antrenăm IA.
+- Ce scrii rămâne al tău. Ne dai o permisiune restrânsă și gratuită să arătăm ce scrii, care se încheie când ștergi textul. Nu îl folosim niciodată ca să antrenăm AI.
 - Clasifică-ți poveștile cinstit și respectă Regulile comunității.
 - Un om citește fiecare raportare. Putem ascunde sau limita un conținut ori tăia o parte ilegală, dar nu îți schimbăm niciodată cuvintele și îți spunem mereu de ce.
 - Poți contesta orice decizie și păstrezi toate drepturile pe care ți le dă legea ca consumator.
@@ -112,7 +112,7 @@ Poți avea un singur cont. Dacă ți-am închis un cont pentru încălcarea regu
 
 - Păstrezi toate drepturile pentru ce scrii.
 - Ne dai o permisiune restrânsă și gratuită să păstrăm textele și să le arătăm cititorilor pe care îi permit setările tale. Se încheie când ștergi textul.
-- Nu îți vindem și nu îți adaptăm niciodată textele. Nu le folosim niciodată ca să antrenăm IA și nu lăsăm pe altcineva să o facă.
+- Nu îți vindem și nu îți adaptăm niciodată textele. Nu le folosim niciodată ca să antrenăm AI și nu lăsăm pe altcineva să o facă.
 
 **Text complet**
 
@@ -122,17 +122,17 @@ Permisiunea pe care ne-o dai. Când salvezi sau publici ceva pe ghemotoc, ne dai
 
 - Ce acoperă. Îți putem păstra textele și le putem arăta cititorilor pe care îi permit setările tale. Le putem arăta pe site-ul ghemotoc și, când vor exista, în aplicațiile ghemotoc. Le putem copia doar cât e nevoie ca ghemotoc să funcționeze. Asta înseamnă baza noastră de date, copiile de siguranță și memoriile cache de scurtă durată. Memoriile cache sunt copii temporare care ajută paginile să se încarce mai repede.
 - Versiunile tehnice de care e nevoie pentru asta. Putem redimensiona imaginile și potrivi textul pe ecrane diferite. Putem arăta cardul poveștii (copertă, titlu, descriere și pseudonim) pe rafturi, în liste și în previzualizările linkurilor. Putem lăsa motoarele de căutare să vadă ce permit setările și vârsta ta. Putem include textele în fișierele de export pe care le ceri.
-- Ce nu acoperă niciodată. Nu avem voie să vindem textele tale, să le tipărim sau să facem din ele o carte electronică. Nu avem voie să le traducem, să le adaptăm sau să le edităm. Nu avem voie să le folosim în reclame în afara ghemotoc. Nu avem voie să le dăm cuiva ca să le folosească în scopurile lui. Nu avem voie să le folosim, nici să lăsăm pe altcineva să le folosească, ca să antreneze sau să îmbunătățească IA. Dacă vom vrea vreodată oricare dintre acestea, te întrebăm întâi, separat și în scris.
+- Ce nu acoperă niciodată. Nu avem voie să vindem textele tale, să le tipărim sau să facem din ele o carte electronică. Nu avem voie să le traducem, să le adaptăm sau să le edităm. Nu avem voie să le folosim în reclame în afara ghemotoc. Nu avem voie să le dăm cuiva ca să le folosească în scopurile lui. Nu avem voie să le folosim, nici să lăsăm pe altcineva să le folosească, ca să antreneze sau să îmbunătățească AI. Dacă vom vrea vreodată oricare dintre acestea, te întrebăm întâi, separat și în scris.
 - Neexclusivă, mondială și gratuită. Neexclusivă înseamnă că îți poți publica textele oriunde altundeva. Mondială înseamnă că cititorii le pot vedea oriunde e deschis ghemotoc. Gratuită înseamnă că niciunul dintre noi nu plătește licența.
 - Companiile care ne ajută. Unele companii găzduiesc și administrează ghemotoc pentru noi, iar Nota de confidențialitate le enumeră. Se pot ocupa de textele tale doar ca să facă acea treabă pentru noi.
 - Cât durează. Se încheie când ștergi textul sau când textul e șters odată cu contul tău. Copiile pot rămâne în cache cel mult 7 zile și în copiile de siguranță cel mult 30 de zile. Păstrăm o copie mai mult doar în două cazuri. Fie legea o cere, fie avem nevoie de ea pentru o raportare deschisă, un caz juridic ori un ordin al unei autorități. O păstrăm atunci doar cât durează acestea.
 - Cine o deține: operatorul numit pe pagina Contact. Dacă o companie preia ghemotoc mai târziu, licența trece la ea, în aceleași condiții.
 
-IA și extragerea automată. Ne rezervăm drepturile asupra textelor membrilor împotriva extragerii de text și date. Extragerea de text și date înseamnă folosirea unui program ca să analizeze cantități mari de text. Spunem asta în forma pe care legea UE o recunoaște și care poate fi citită automat, ca să o poată citi și programele.
+AI și extragerea automată. Ne rezervăm drepturile asupra textelor membrilor împotriva extragerii de text și date. Extragerea de text și date înseamnă folosirea unui program ca să analizeze cantități mari de text. Spunem asta în forma pe care legea UE o recunoaște și care poate fi citită automat, ca să o poată citi și programele.
 
-Textul poveștilor membrilor (capitolele lor) este închis tuturor crawlerelor de IA pe care le cunoaștem. Nu este folosit niciodată pentru a antrena IA. Fiecare companie care se ocupă de textele tale pentru noi este obligată prin contract să nu le folosească pentru a antrena IA.
+Textul poveștilor membrilor (capitolele lor) este închis tuturor crawlerelor de AI pe care le cunoaștem. Nu este folosit niciodată pentru a antrena AI. Fiecare companie care se ocupă de textele tale pentru noi este obligată prin contract să nu le folosească pentru a antrena AI.
 
-Motoarele de căutare și instrumentele de IA pot deschide pagina de prezentare a unei povești și profilurile membrilor adulți, ca oamenii să le poată găsi. Pagina de prezentare arată titlul, pseudonimul scriitorului, descrierea și etichetele. Motoarele de căutare și instrumentele de căutare cu IA pot citi și textul celor mai mulți clasici din domeniul public.
+Motoarele de căutare și instrumentele de AI pot deschide pagina de prezentare a unei povești și profilurile membrilor adulți, ca oamenii să le poată găsi. Pagina de prezentare arată titlul, pseudonimul scriitorului, descrierea și etichetele. Motoarele de căutare și instrumentele de căutare cu AI pot citi și textul celor mai mulți clasici din domeniul public.
 
 Postările de pe forum. Când îți ștergi contul, postările tale de pe forum rămân, ca discuțiile să aibă în continuare sens, și apar sub „Cont șters”. Licența pentru aceste postări durează cât timp rămân publicate. Șterge o postare înainte să pleci dacă vrei să dispară sau cere-ne să scoatem din ea informațiile tale personale.
 
@@ -146,7 +146,7 @@ Protecția la copiere. Oprim clicul dreapta și copierea pe textul capitolelor. 
 
 - Publică doar ce ai scris tu sau ce ai dreptul să împarți.
 - Clasifică fiecare poveste cinstit: Pentru toți, Young Adult sau Adulți.
-- Marchează fan fiction-ul, parodia și ajutorul de la IA.
+- Marchează fan fiction-ul, parodia și ajutorul de la AI.
 - O clasificare nu face niciodată permis un conținut interzis.
 
 **Text complet**
@@ -172,7 +172,7 @@ Oameni reali. Poți scrie ficțiune despre persoane publice reale dacă o marche
 
 Clasificări. Clasifică fiecare poveste Pentru toți, Young Adult sau Adulți, după partea ei cea mai puternică. „i”-ul de lângă fiecare clasificare spune pentru cine este, la fel ca Regulile comunității. Cititorii mai tineri decât o clasificare nu pot găsi și nu pot deschide povestea, iar scriitorii mai tineri decât ea nu pot publica la acea clasificare. Așadar, doar membrii de la 18 ani în sus pot citi sau publica povești pentru Adulți. Dacă credem că o clasificare e prea mică, o ridicăm și îți spunem de ce. Nu coborâm niciodată o clasificare aleasă de tine. O clasificare nu permite niciodată ceva ce Regulile comunității interzic.
 
-Scrisul cu IA. Când publici, alege „Fără IA”, „IA pentru idei sau schiță” sau „Scris parțial cu IA”. Uneori mai mulți cititori raportează că o poveste e scrisă cu IA, iar scriitorul nu a spus asta. Dacă moderatorii noștri confirmă, povestea primește eticheta „Scris cu IA, nedeclarat” și tu primești un avertisment. Nu folosim niciodată scorurile detectoarelor de IA ca să decidem, pentru că greșesc des.
+Scrisul cu AI. Când publici, alege „Fără AI”, „AI pentru idei sau schiță” sau „Scrisă parțial cu AI”. Uneori mai mulți cititori raportează că o poveste e scrisă cu AI, iar scriitorul nu a spus asta. Dacă moderatorii noștri confirmă, povestea primește eticheta „Scrisă cu AI, nedeclarat” și tu primești un avertisment. Nu folosim niciodată scorurile detectoarelor de AI ca să decidem, pentru că greșesc des.
 
 Imagini. Poți încărca orice imagine care nu arată o persoană reală și nu e niciodată nudă sau sexuală. Asta se aplică și poveștilor pentru Adulți. Putem verifica imaginile când sunt încărcate, iar un om se uită la fiecare imagine raportată. Dacă o imagine arată pe cineva sub 18 ani în mod sexual, o ștergem pe loc și închidem contul definitiv. O și raportăm acolo unde legea o cere.
 
@@ -193,7 +193,7 @@ Fie că ai cont, fie că nu, nu ai voie:
 - să trimiți spam, mesaje în lanț sau urmăriri în masă ori să faci reclamă în afara locurilor în care o permitem;
 - să umfli citirile, aprecierile, urmăritorii sau clasamentele cu roboți, conturi în plus sau schimburi;
 - să copiezi, să extragi, să parcurgi sau să descarci conținut de pe ghemotoc prin mijloace automate (motoarele de căutare pot parcurge ce permit setările noastre);
-- să folosești conținut de pe ghemotoc ca să construiești un set de date sau să antrenezi IA;
+- să folosești conținut de pe ghemotoc ca să construiești un set de date sau să antrenezi AI;
 - să ocolești regulile noastre de vârstă, funcțiile de siguranță, blocările, limitele sau o suspendare;
 - să deschizi un cont nou cât timp ai o interdicție;
 - să strici, să supraîncarci, să testezi sau să ataci ghemotoc;
@@ -385,7 +385,7 @@ Pentru o schimbare importantă, îți spunem pe ghemotoc și pe email ce s-a sch
 
 O schimbare nu se aplică niciodată lucrurilor petrecute înainte de ea. Corectarea unei greșeli de scriere sau o formulare mai clară care nu schimbă sensul se aplică din momentul în care o publicăm.
 
-Acești termeni există în română și engleză și ambele versiuni au aceeași valoare. Dacă vreodată diferă, se aplică versiunea mai favorabilă ție. Dacă versiunea scurtă și textul complet par să nu se potrivească, se aplică textul complet și corectăm versiunea scurtă.
+Poți citi acești termeni în fiecare limbă pe care o oferă ghemotoc. Toate versiunile au aceeași valoare. Dacă vreodată diferă, se aplică versiunea mai favorabilă ție. Dacă versiunea scurtă și textul complet par să nu se potrivească, se aplică textul complet și corectăm versiunea scurtă.
 
 ## 15. Plecarea, suspendarea și închiderea
 
