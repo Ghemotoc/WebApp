@@ -4749,32 +4749,44 @@ CREATE OR REPLACE FUNCTION "public"."admin_case_support_contacts"("target_case_i
     AS $$
 declare
   target public.cases;
-  wanted_country text;
-  found_country text;
+  person_country text;
+  shown_country text;
+  -- The contacts that help a young person in danger.
+  wanted_kinds text[] := array['child_helpline', 'emergency', 'crisis_youth', 'police_online_child'];
 begin
   select * into target from public.cases where id = target_case_id;
   if target.id is null or not public.may_see_case(target.is_safeguarding) then
     raise exception 'You can''t see this case.' using errcode = 'insufficient_privilege';
   end if;
-  -- Step 1: the person's country, or Romania; a country without contacts falls back to Romania.
-  select coalesce(profiles.country_code, 'RO') into wanted_country from public.profiles where profiles.id = target.user_id;
-  found_country := wanted_country;
-  if not exists (select 1 from public.safety_contacts where safety_contacts.country_code = wanted_country) then
-    perform public.note_safety_contact_gap(wanted_country);
-    found_country := 'RO';
+  -- Step 1: the person's country, or null when the account has none.
+  select nullif(btrim(profiles.country_code), '') into person_country
+  from public.profiles where profiles.id = target.user_id;
+  shown_country := person_country;
+  -- Step 2: with no contact of these kinds there, the international directories (ZZ), and the gap
+  -- is counted for staff when we know the country.
+  if not exists (
+    select 1 from public.safety_contacts
+    where safety_contacts.country_code = person_country and safety_contacts.kind::text = any (wanted_kinds)
+  ) then
+    if person_country is not null then
+      perform public.note_safety_contact_gap(person_country);
+    end if;
+    shown_country := 'ZZ';
+    -- INHOPE, the second directory, is where to report child sexual abuse material.
+    wanted_kinds := array['child_helpline', 'csam_hotline'];
   end if;
-  -- Step 2: the contacts that help a young person in danger.
+  -- Step 3: the contacts, in the order of the list.
   return jsonb_build_object(
-    'country_code', found_country,
-    'is_fallback', found_country <> wanted_country,
+    'country_code', person_country,
+    'is_fallback', shown_country = 'ZZ',
     'contacts', coalesce((
       select jsonb_agg(jsonb_build_object('kind', safety_contacts.kind, 'label', safety_contacts.label,
           'phone_number', safety_contacts.phone_number, 'link', safety_contacts.link,
           'opening_hours', safety_contacts.opening_hours, 'note', safety_contacts.note)
         order by safety_contacts.kind, safety_contacts.position)
       from public.safety_contacts
-      where safety_contacts.country_code = found_country
-        and safety_contacts.kind in ('child_helpline', 'emergency', 'crisis_youth', 'police_online_child')), '[]'::jsonb));
+      where safety_contacts.country_code = shown_country
+        and safety_contacts.kind::text = any (wanted_kinds)), '[]'::jsonb));
 end;
 $$;
 
@@ -4782,7 +4794,7 @@ $$;
 ALTER FUNCTION "public"."admin_case_support_contacts"("target_case_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_case_support_contacts"("target_case_id" "uuid") IS 'Staff: the child helpline and emergency contacts for the country of the account in a case (S1-E10-10, S1-E10-13a).';
+COMMENT ON FUNCTION "public"."admin_case_support_contacts"("target_case_id" "uuid") IS 'Staff: the child helpline and emergency contacts for the country of the account in a case, or the international directories (S1-E10-10, S1-E10-25).';
 
 
 

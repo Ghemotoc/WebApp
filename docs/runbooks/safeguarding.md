@@ -16,7 +16,8 @@ the reason. After that only safeguarding staff see it.
 1. **Is anyone at risk right now?** Read the reports and the content.
 2. **If a life is at risk, call 112 first.** Then carry on in the app.
 3. **Support contacts.** The case page lists the children's helpline and the emergency numbers for
-   the person's country (Romania's when we have none for their country). Put the right one in
+   the person's country (two international directories when we have none for that country, or don't know it:
+   then find the local emergency number for the message to the person, S1-E10-25). Put the right one in
    "What we tell the person", in their language.
 4. **Evidence pack.** If the police or a helpline needs it, press **Build the evidence pack** and
    say why. It downloads a file with the content, the account's details (including the email),

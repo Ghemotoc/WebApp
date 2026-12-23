@@ -314,13 +314,17 @@
       "decide": "Decide cazul. Decizia și motivarea urmează regulile obișnuite."
     },
     "contactsHeading": "Contacte de sprijin pentru persoană ({{country}})",
-    "contactsFallback": "Nu avem încă contacte pentru țara lor, deci acestea sunt ale României. Lipsa e notată în lista contactelor de siguranță.",
+    "contactsHeadingUnknown": "Contacte de sprijin pentru persoană (țară necunoscută)",
+    "contactsEmergency": "Caută numărul local de urgență pentru mesajul către persoană.",
+    "contactsFallback": "Nu avem încă contacte pentru această țară, deci acestea sunt două directoare internaționale. Lipsa e notată în lista contactelor de siguranță.",
+    "contactsUnknownCountry": "Contul nu are o țară, deci acestea sunt două directoare internaționale.",
     "noContacts": "Nu avem contacte pentru această țară.",
     "kinds": {
       "child_helpline": "Telefonul copilului",
       "emergency": "Număr de urgență",
       "crisis_youth": "Linie de criză pentru tineri",
-      "police_online_child": "Poliție: siguranța copiilor online"
+      "police_online_child": "Poliție: siguranța copiilor online",
+      "csam_hotline": "Linie pentru raportarea imaginilor sexuale cu copii"
     },
     "packHeading": "Pachet de probe",
     "packIntro": "Un fișier cu conținutul, datele contului, raportările și fiecare oră, pentru poliție sau o linie de ajutor. Pregătirea lui este înregistrată ca citire sensibilă. Conține emailul contului: păstrează-l doar cât e nevoie pentru sesizare.",

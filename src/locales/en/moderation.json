@@ -314,13 +314,17 @@
       "decide": "Decide the case. The decision and the statement of reasons follow the usual rules."
     },
     "contactsHeading": "Support contacts for the person ({{country}})",
-    "contactsFallback": "No contacts for their country yet, so these are Romania’s. The gap is noted for the safety contacts list.",
+    "contactsHeadingUnknown": "Support contacts for the person (country not known)",
+    "contactsEmergency": "Find the local emergency number for the message to the person.",
+    "contactsFallback": "No contacts for this country yet, so these are two international directories. The gap is noted in the safety contacts list.",
+    "contactsUnknownCountry": "The account has no country, so these are two international directories.",
     "noContacts": "No contacts are stored for this country.",
     "kinds": {
       "child_helpline": "Children’s helpline",
       "emergency": "Emergency number",
       "crisis_youth": "Crisis line for young people",
-      "police_online_child": "Police: online child safety"
+      "police_online_child": "Police: online child safety",
+      "csam_hotline": "Hotline for sexual images of children"
     },
     "packHeading": "Evidence pack",
     "packIntro": "A file with the content, the account’s details, the reports and every timestamp, to hand to the police or a helpline. Building it is logged as a sensitive read. It holds the account’s email: keep it only as long as the referral needs it.",

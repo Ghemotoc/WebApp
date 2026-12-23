@@ -1324,8 +1324,9 @@ CasePage → RemovalOrderPanel: admin_order_timeline() · Emergency disable → 
 
 CasePage → SafeguardingPanel (safeguarding cases) or MoveToSafeguarding (any other open case)
   │  …_s1_e10_10_safeguarding.sql: admin_mark_safeguarding(), admin_case_support_contacts()
-  │  (the person's country, Romania's as the fallback), admin_build_evidence_pack() (logged as a
-  │  sensitive read; never stored), admin_log_referral() → safeguarding_referrals
+  │  (the person's country, or the international directories, never another country's numbers,
+  │  S1-E10-25), admin_build_evidence_pack() (logged as a sensitive read; never stored),
+  │  admin_log_referral() → safeguarding_referrals
 ```
 
 Runbooks: `docs/runbooks/removal-orders.md` and `docs/runbooks/safeguarding.md`. Tests:
