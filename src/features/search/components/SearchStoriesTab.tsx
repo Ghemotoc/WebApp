@@ -7,7 +7,8 @@
  * "Sorted by best match", one row per story, then "Show more results". Below 1024 px:
  * "Filter and sort · 1" opens the same fields in a sheet, with the number of filters on.
  * No banner sits between results (Robert, 20 Nov 2026, 17:43). With nothing found: "No stories
- * match “salt”", three suggestions and Clear filters. A misspelt search (SEARCH-2a) adds
+ * match “salt”" ("… with these filters" when any is on, S1-E5-16), three suggestions and Clear
+ * filters. A misspelt search (SEARCH-2a) adds
  * "Did you mean …?" or the "Showing results for …" box above the heading (SearchCorrectionLine).
  * A search in plain words (SEARCH-2c, board A08b) puts the filters it named above them, as chips
  * the reader can take off (SearchUnderstoodChips), and the heading drops the words: "3 stories".
@@ -26,7 +27,7 @@ import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import type { ListRequest } from '@/features/discovery/api/storyLists';
 import type { useStoryList } from '@/features/discovery/hooks/useStoryList';
 
-import { filtersOn, searchSorts, sortInUse } from '../lib/searchFilters';
+import { filtersOn, searchSorts, sortInUse, withoutFilters } from '../lib/searchFilters';
 import type { UnderstoodFilter, UnderstoodKind } from '../lib/searchUnderstanding';
 import { useSearchTranslation } from '../registerSearchTranslations';
 
@@ -94,25 +95,30 @@ function NoStories({
   onChange,
 }: Omit<SearchStoriesTabProps, 'list' | 'isSettling'>) {
   const { t } = useSearchTranslation();
-  const isFiltered = understood.length > 0;
+  // S1-E5-16: with a filter on, stories for the words may well exist, so the line says that the
+  // filters are part of the reason. Filters read from the words have their own line (SEARCH-2c).
+  const hasFilters = filtersOn(request) > 0;
+  const emptyLine = hasFilters
+    ? t('stories.noneWithFilters', { term })
+    : t('stories.none', { term });
   return (
     <div className="flex flex-col gap-4 border-t border-hairline pt-6">
       <SearchUnderstoodChips filters={understood} onRemove={onRemoveFilter} />
       {/* After "Search for … instead", the suggestion still stands above (SEARCH-2a). */}
       <SearchCorrectionLine correction={correction} />
       <h3 className="m-0 type-subheading text-ink-heading">
-        {isFiltered ? t('stories.noneFiltered') : t('stories.none', { term })}
+        {understood.length > 0 ? t('stories.noneFiltered') : emptyLine}
       </h3>
       <ul className="m-0 flex list-disc flex-col gap-2 pl-6 type-body text-ink-muted">
         <li>{t('stories.tipSpelling')}</li>
         <li>{t('stories.tipFewer')}</li>
         <li>{t('stories.tipTag')}</li>
       </ul>
-      {filtersOn(request) > 0 && (
+      {hasFilters && (
         <Button
           variant="secondary"
           className="self-start"
-          onClick={() => onChange({ ...request, completion: null, languageCode: null })}
+          onClick={() => onChange(withoutFilters(request))}
         >
           {t('filters.clear')}
         </Button>

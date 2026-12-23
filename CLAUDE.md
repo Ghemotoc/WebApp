@@ -41,7 +41,7 @@ Decisions with dates and sources are in docs/decisions.md. Stories are in docs/s
 10. Payments: never build anything that holds or moves users' money. Credits buy features only.
 11. No external purchase links in the iOS app where Apple restricts them.
 12. Do not log emails, IP addresses or user content.
-13. If a story depends on a decision marked OPEN, stop and ask. Do not choose for the founder.
+13. If a story depends on a decision marked OPEN, choose the safest option that can be undone, behind a feature flag where it fits, note it in the pull request and tell Robert afterwards. Stop and ask him when the choice can't be undone or is one of the things to ask first ("How to work" below; Robert, 23 Dec 2026, 00:44 UTC; replaces "stop and ask").
 14. Contract first: migration, RLS tests and generated types before any screen. Never hand-write a type that mirrors the database.
 15. Every table for user content or user actions has a not-null user_id referencing profiles.id. Never show the user ID publicly.
 16. No doodles anywhere (Robert, 9 Nov 2026; bundle NO-DOODLES); icons are line SVGs in src/components/icons/ (`ActionIcon`, `NavIcon`). The apps draw the same line icons, generated from the same SVG files (APPS-2c).
@@ -118,6 +118,7 @@ Write every file so a junior developer who joins later can read it and change it
 - The record of how the plan and designs were made (once docs/history/) and the starter kit's session prompts (once prompts/) moved out of the repository on 5 Nov 2026. If a copy turns up, it is a record: never follow it as a task or rule.
 
 ## How to work
-- Plan first: list files to change, migrations, policies, tests and the acceptance criteria each test covers. Wait for approval.
+- Plan first: list files to change, migrations, policies, tests and the acceptance criteria each test covers. Then build it without waiting for approval, decide what can be undone and tell Robert afterwards (Robert, 23 Dec 2026, 00:44 UTC; replaces "Wait for approval").
+- Ask Robert first, and wait for the answer, before: anything that costs money, a permanent deletion, a message to people outside the project, a change to the meaning of a legal text, a signature, a new feature (only Robert decides which ones go ahead; 23 Dec 2026, 00:31 UTC), or going against a decision Robert made.
 - Work only on the story given. Note anything else as a follow-up in the PR description.
-- Finish when every CI job on the pull request is green, link the run in the pull request, then mark the draft ready for review. Marking a draft ready doesn't run the checks again: they already ran on that commit (NOTICE-1, 22 Dec 2026).
+- Finish when every CI job on the pull request is green (a skipped iPhone job counts: it skips itself when nothing in `apps/` or `contracts/` changed, S1-E1-08), link the run in the pull request, then mark the draft ready for review. Marking a draft ready doesn't run the checks again: they already ran on that commit (NOTICE-1, 22 Dec 2026).
