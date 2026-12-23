@@ -99064,7 +99064,94 @@ REVOKE ALL ON FUNCTION "public"."certificate_class_for_teacher"("slug" "text") F
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."certificates" TO "service_role";
-GRANT SELECT ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("space_id") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("teacher_user_id") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("programme_name") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("result") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("class_name") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("school_name") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("teacher_name") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("code") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("signed_at") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("revoked_at") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("revoke_reason") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("contest_id") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("look_colour") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("look_pattern") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("look_seal") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("look_crest_colours") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("crest_picture_id") ON TABLE "public"."certificates" TO "authenticated";
+
+
+
+GRANT SELECT("award_slot") ON TABLE "public"."certificates" TO "authenticated";
 
 
 
@@ -100842,7 +100929,74 @@ GRANT SELECT ON TABLE "public"."forum_posts" TO "authenticated";
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."forum_threads" TO "service_role";
-GRANT SELECT ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("forum_id") ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("thread_number") ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("title") ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("last_post_number") ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("last_post_at") ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("deleted_at") ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("is_sticky") ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("locked_at") ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("lock_reason") ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("bumped_at") ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("answer_post_id") ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("continues_in_thread_id") ON TABLE "public"."forum_threads" TO "authenticated";
+
+
+
+GRANT SELECT("due_at") ON TABLE "public"."forum_threads" TO "authenticated";
 
 
 
@@ -104450,8 +104604,81 @@ REVOKE ALL ON FUNCTION "public"."safeguarding_evidence_target"("evidence_id" "uu
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."safety_contacts" TO "service_role";
-GRANT SELECT ON TABLE "public"."safety_contacts" TO "anon";
-GRANT SELECT ON TABLE "public"."safety_contacts" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."safety_contacts" TO "anon";
+GRANT SELECT("id") ON TABLE "public"."safety_contacts" TO "authenticated";
+
+
+
+GRANT SELECT("country_code") ON TABLE "public"."safety_contacts" TO "anon";
+GRANT SELECT("country_code") ON TABLE "public"."safety_contacts" TO "authenticated";
+
+
+
+GRANT SELECT("kind") ON TABLE "public"."safety_contacts" TO "anon";
+GRANT SELECT("kind") ON TABLE "public"."safety_contacts" TO "authenticated";
+
+
+
+GRANT SELECT("position") ON TABLE "public"."safety_contacts" TO "anon";
+GRANT SELECT("position") ON TABLE "public"."safety_contacts" TO "authenticated";
+
+
+
+GRANT SELECT("label") ON TABLE "public"."safety_contacts" TO "anon";
+GRANT SELECT("label") ON TABLE "public"."safety_contacts" TO "authenticated";
+
+
+
+GRANT SELECT("phone_number") ON TABLE "public"."safety_contacts" TO "anon";
+GRANT SELECT("phone_number") ON TABLE "public"."safety_contacts" TO "authenticated";
+
+
+
+GRANT SELECT("link") ON TABLE "public"."safety_contacts" TO "anon";
+GRANT SELECT("link") ON TABLE "public"."safety_contacts" TO "authenticated";
+
+
+
+GRANT SELECT("opening_hours") ON TABLE "public"."safety_contacts" TO "anon";
+GRANT SELECT("opening_hours") ON TABLE "public"."safety_contacts" TO "authenticated";
+
+
+
+GRANT SELECT("note") ON TABLE "public"."safety_contacts" TO "anon";
+GRANT SELECT("note") ON TABLE "public"."safety_contacts" TO "authenticated";
+
+
+
+GRANT SELECT("confidence") ON TABLE "public"."safety_contacts" TO "anon";
+GRANT SELECT("confidence") ON TABLE "public"."safety_contacts" TO "authenticated";
+
+
+
+GRANT SELECT("last_checked_on") ON TABLE "public"."safety_contacts" TO "anon";
+GRANT SELECT("last_checked_on") ON TABLE "public"."safety_contacts" TO "authenticated";
+
+
+
+GRANT SELECT("checked_by") ON TABLE "public"."safety_contacts" TO "anon";
+GRANT SELECT("checked_by") ON TABLE "public"."safety_contacts" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."safety_contacts" TO "anon";
+GRANT SELECT("created_at") ON TABLE "public"."safety_contacts" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."safety_contacts" TO "anon";
+GRANT SELECT("updated_at") ON TABLE "public"."safety_contacts" TO "authenticated";
+
+
+
+GRANT SELECT("opening_hours_ro") ON TABLE "public"."safety_contacts" TO "anon";
+GRANT SELECT("opening_hours_ro") ON TABLE "public"."safety_contacts" TO "authenticated";
 
 
 
@@ -106715,7 +106942,62 @@ REVOKE ALL ON FUNCTION "public"."write_class_certificate"("space" "public"."spac
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."contest_entries" TO "service_role";
-GRANT SELECT ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("contest_id") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("story_id") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("status") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("entered_at") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("withdrawn_at") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("disqualified_at") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("statement_id") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("award") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("prize_sent_at") ON TABLE "public"."contest_entries" TO "authenticated";
+
+
+
+GRANT SELECT("prize_parent_consent") ON TABLE "public"."contest_entries" TO "authenticated";
 
 
 
@@ -106800,7 +107082,50 @@ REVOKE ALL ON FUNCTION "public"."writer_reader_stops"("target_chapter_id" "uuid"
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."writer_spotlights" TO "service_role";
-GRANT SELECT ON TABLE "public"."writer_spotlights" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."writer_spotlights" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."writer_spotlights" TO "authenticated";
+
+
+
+GRANT SELECT("starts_on") ON TABLE "public"."writer_spotlights" TO "authenticated";
+
+
+
+GRANT SELECT("reason_ro") ON TABLE "public"."writer_spotlights" TO "authenticated";
+
+
+
+GRANT SELECT("reason_en") ON TABLE "public"."writer_spotlights" TO "authenticated";
+
+
+
+GRANT SELECT("agreed_at") ON TABLE "public"."writer_spotlights" TO "authenticated";
+
+
+
+GRANT SELECT("declined_at") ON TABLE "public"."writer_spotlights" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."writer_spotlights" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."writer_spotlights" TO "authenticated";
+
+
+
+GRANT SELECT("deleted_at") ON TABLE "public"."writer_spotlights" TO "authenticated";
+
+
+
+GRANT SELECT("interview_url") ON TABLE "public"."writer_spotlights" TO "authenticated";
 
 
 
@@ -107034,7 +107359,34 @@ GRANT SELECT ON TABLE "public"."chapter_reads_by_source" TO "authenticated";
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."chapter_revisions" TO "service_role";
-GRANT SELECT ON TABLE "public"."chapter_revisions" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."chapter_revisions" TO "authenticated";
+
+
+
+GRANT SELECT("chapter_id") ON TABLE "public"."chapter_revisions" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."chapter_revisions" TO "authenticated";
+
+
+
+GRANT SELECT("reason") ON TABLE "public"."chapter_revisions" TO "authenticated";
+
+
+
+GRANT SELECT("title") ON TABLE "public"."chapter_revisions" TO "authenticated";
+
+
+
+GRANT SELECT("body") ON TABLE "public"."chapter_revisions" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."chapter_revisions" TO "authenticated";
 
 
 
@@ -107079,7 +107431,54 @@ GRANT SELECT ON TABLE "public"."class_point_flags" TO "authenticated";
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."class_point_gifts" TO "service_role";
-GRANT SELECT ON TABLE "public"."class_point_gifts" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."class_point_gifts" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."class_point_gifts" TO "authenticated";
+
+
+
+GRANT SELECT("space_id") ON TABLE "public"."class_point_gifts" TO "authenticated";
+
+
+
+GRANT SELECT("chapter_id") ON TABLE "public"."class_point_gifts" TO "authenticated";
+
+
+
+GRANT SELECT("receiver_user_id") ON TABLE "public"."class_point_gifts" TO "authenticated";
+
+
+
+GRANT SELECT("week_start") ON TABLE "public"."class_point_gifts" TO "authenticated";
+
+
+
+GRANT SELECT("points") ON TABLE "public"."class_point_gifts" TO "authenticated";
+
+
+
+GRANT SELECT("note") ON TABLE "public"."class_point_gifts" TO "authenticated";
+
+
+
+GRANT SELECT("removed_at") ON TABLE "public"."class_point_gifts" TO "authenticated";
+
+
+
+GRANT SELECT("removed_reason") ON TABLE "public"."class_point_gifts" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."class_point_gifts" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."class_point_gifts" TO "authenticated";
 
 
 
@@ -107150,7 +107549,46 @@ GRANT SELECT ON TABLE "public"."copied_work_notes" TO "authenticated";
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."customisation_change_requests" TO "service_role";
-GRANT SELECT ON TABLE "public"."customisation_change_requests" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."customisation_change_requests" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."customisation_change_requests" TO "authenticated";
+
+
+
+GRANT SELECT("item") ON TABLE "public"."customisation_change_requests" TO "authenticated";
+
+
+
+GRANT SELECT("space_id") ON TABLE "public"."customisation_change_requests" TO "authenticated";
+
+
+
+GRANT SELECT("reason") ON TABLE "public"."customisation_change_requests" TO "authenticated";
+
+
+
+GRANT SELECT("due_at") ON TABLE "public"."customisation_change_requests" TO "authenticated";
+
+
+
+GRANT SELECT("resolved_at") ON TABLE "public"."customisation_change_requests" TO "authenticated";
+
+
+
+GRANT SELECT("outcome") ON TABLE "public"."customisation_change_requests" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."customisation_change_requests" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."customisation_change_requests" TO "authenticated";
 
 
 
@@ -107272,7 +107710,38 @@ GRANT SELECT ON TABLE "public"."historical_document_acceptances" TO "authenticat
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."home_comment_picks" TO "service_role";
-GRANT SELECT ON TABLE "public"."home_comment_picks" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."home_comment_picks" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."home_comment_picks" TO "authenticated";
+
+
+
+GRANT SELECT("comment_id") ON TABLE "public"."home_comment_picks" TO "authenticated";
+
+
+
+GRANT SELECT("agreed_at") ON TABLE "public"."home_comment_picks" TO "authenticated";
+
+
+
+GRANT SELECT("declined_at") ON TABLE "public"."home_comment_picks" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."home_comment_picks" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."home_comment_picks" TO "authenticated";
+
+
+
+GRANT SELECT("deleted_at") ON TABLE "public"."home_comment_picks" TO "authenticated";
 
 
 
@@ -107323,7 +107792,46 @@ GRANT SELECT ON TABLE "public"."learning_path_progress" TO "authenticated";
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."learning_path_steps" TO "service_role";
-GRANT SELECT ON TABLE "public"."learning_path_steps" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."learning_path_steps" TO "authenticated";
+
+
+
+GRANT SELECT("day_number") ON TABLE "public"."learning_path_steps" TO "authenticated";
+
+
+
+GRANT SELECT("title_ro") ON TABLE "public"."learning_path_steps" TO "authenticated";
+
+
+
+GRANT SELECT("title_en") ON TABLE "public"."learning_path_steps" TO "authenticated";
+
+
+
+GRANT SELECT("lesson_ro") ON TABLE "public"."learning_path_steps" TO "authenticated";
+
+
+
+GRANT SELECT("lesson_en") ON TABLE "public"."learning_path_steps" TO "authenticated";
+
+
+
+GRANT SELECT("task_ro") ON TABLE "public"."learning_path_steps" TO "authenticated";
+
+
+
+GRANT SELECT("task_en") ON TABLE "public"."learning_path_steps" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."learning_path_steps" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."learning_path_steps" TO "authenticated";
 
 
 
@@ -107506,7 +108014,42 @@ GRANT SELECT ON TABLE "public"."removed_passages" TO "authenticated";
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."report_detail_requests" TO "service_role";
-GRANT SELECT ON TABLE "public"."report_detail_requests" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."report_detail_requests" TO "authenticated";
+
+
+
+GRANT SELECT("user_id") ON TABLE "public"."report_detail_requests" TO "authenticated";
+
+
+
+GRANT SELECT("report_id") ON TABLE "public"."report_detail_requests" TO "authenticated";
+
+
+
+GRANT SELECT("case_id") ON TABLE "public"."report_detail_requests" TO "authenticated";
+
+
+
+GRANT SELECT("question") ON TABLE "public"."report_detail_requests" TO "authenticated";
+
+
+
+GRANT SELECT("answer") ON TABLE "public"."report_detail_requests" TO "authenticated";
+
+
+
+GRANT SELECT("answered_at") ON TABLE "public"."report_detail_requests" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."report_detail_requests" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."report_detail_requests" TO "authenticated";
 
 
 
@@ -107792,14 +108335,95 @@ GRANT SELECT ON TABLE "public"."support_ticket_messages" TO "authenticated";
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."tag_names" TO "service_role";
-GRANT SELECT ON TABLE "public"."tag_names" TO "anon";
-GRANT SELECT ON TABLE "public"."tag_names" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."tag_names" TO "anon";
+GRANT SELECT("id") ON TABLE "public"."tag_names" TO "authenticated";
+
+
+
+GRANT SELECT("tag_id") ON TABLE "public"."tag_names" TO "anon";
+GRANT SELECT("tag_id") ON TABLE "public"."tag_names" TO "authenticated";
+
+
+
+GRANT SELECT("language_code") ON TABLE "public"."tag_names" TO "anon";
+GRANT SELECT("language_code") ON TABLE "public"."tag_names" TO "authenticated";
+
+
+
+GRANT SELECT("name") ON TABLE "public"."tag_names" TO "anon";
+GRANT SELECT("name") ON TABLE "public"."tag_names" TO "authenticated";
+
+
+
+GRANT SELECT("normalised_name") ON TABLE "public"."tag_names" TO "anon";
+GRANT SELECT("normalised_name") ON TABLE "public"."tag_names" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."tag_names" TO "anon";
+GRANT SELECT("created_at") ON TABLE "public"."tag_names" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."tag_names" TO "anon";
+GRANT SELECT("updated_at") ON TABLE "public"."tag_names" TO "authenticated";
 
 
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."tags" TO "service_role";
-GRANT SELECT ON TABLE "public"."tags" TO "anon";
-GRANT SELECT ON TABLE "public"."tags" TO "authenticated";
+
+
+
+GRANT SELECT("id") ON TABLE "public"."tags" TO "anon";
+GRANT SELECT("id") ON TABLE "public"."tags" TO "authenticated";
+
+
+
+GRANT SELECT("name") ON TABLE "public"."tags" TO "anon";
+GRANT SELECT("name") ON TABLE "public"."tags" TO "authenticated";
+
+
+
+GRANT SELECT("normalised_name") ON TABLE "public"."tags" TO "anon";
+GRANT SELECT("normalised_name") ON TABLE "public"."tags" TO "authenticated";
+
+
+
+GRANT SELECT("created_at") ON TABLE "public"."tags" TO "anon";
+GRANT SELECT("created_at") ON TABLE "public"."tags" TO "authenticated";
+
+
+
+GRANT SELECT("updated_at") ON TABLE "public"."tags" TO "anon";
+GRANT SELECT("updated_at") ON TABLE "public"."tags" TO "authenticated";
+
+
+
+GRANT SELECT("status") ON TABLE "public"."tags" TO "anon";
+GRANT SELECT("status") ON TABLE "public"."tags" TO "authenticated";
+
+
+
+GRANT SELECT("is_recommended") ON TABLE "public"."tags" TO "anon";
+GRANT SELECT("is_recommended") ON TABLE "public"."tags" TO "authenticated";
+
+
+
+GRANT SELECT("decided_at") ON TABLE "public"."tags" TO "anon";
+GRANT SELECT("decided_at") ON TABLE "public"."tags" TO "authenticated";
+
+
+
+GRANT SELECT("genre_slug") ON TABLE "public"."tags" TO "anon";
+GRANT SELECT("genre_slug") ON TABLE "public"."tags" TO "authenticated";
+
+
+
+GRANT SELECT("mood_slug") ON TABLE "public"."tags" TO "anon";
+GRANT SELECT("mood_slug") ON TABLE "public"."tags" TO "authenticated";
 
 
 
