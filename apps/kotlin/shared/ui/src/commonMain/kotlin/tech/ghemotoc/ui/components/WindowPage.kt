@@ -59,6 +59,7 @@ import tech.ghemotoc.ui.theme.WithTextLimit
  * @param buttons its buttons, the main one first; null when picking something closes it.
  * @param mustAnswer true for a question in front of a page that is closed: there is no cross and a
  *   tap outside does nothing. Swiping it down and Back still call [onClose], which leaves the page.
+ * @param darkensPage false when the reader looks at the page while choosing, as in the text window.
  * @param contentKey the step on screen, so that the next one starts at its top.
  * @param content what it holds; it scrolls when it is taller than the screen.
  */
@@ -70,6 +71,7 @@ fun WindowPage(
     onBack: (() -> Unit)? = null,
     buttons: (@Composable () -> Unit)? = null,
     mustAnswer: Boolean = false,
+    darkensPage: Boolean = true,
     contentKey: Any? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -84,13 +86,20 @@ fun WindowPage(
         // Apple's windows have no handle.
         dragHandle = if (isAndroid) ({ Handle() }) else null,
         // The page behind a question is closed already, so it isn't darkened as well.
-        scrimColor = if (mustAnswer) Color.Transparent else BottomSheetDefaults.ScrimColor,
+        scrimColor = when {
+            mustAnswer -> Color.Transparent
+            darkensPage -> BottomSheetDefaults.ScrimColor
+            else -> BottomSheetDefaults.ScrimColor.copy(alpha = FAINT_SCRIM)
+        },
         properties = ModalBottomSheetProperties(shouldDismissOnClickOutside = !mustAnswer),
     ) {
         // A window is outside the page's theme on some phones, so the limit on large text is set again.
         WithTextLimit { WindowContent(title, onClose.takeUnless { mustAnswer }, onBack, buttons, contentKey, content) }
     }
 }
+
+/** Enough to see where a white window starts on a white page, and no more. */
+private const val FAINT_SCRIM = 0.1f
 
 /** The corners at the top of a window on iPhone. */
 private val IphoneShape = RoundedCornerShape(topStart = GhemotocRadii.dialog, topEnd = GhemotocRadii.dialog)

@@ -14,25 +14,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.DpSize
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.database.ReadingLineSpacing
 import tech.ghemotoc.core.database.ReadingLineWidth
 import tech.ghemotoc.core.database.ReadingPaper
-import tech.ghemotoc.core.rules.LARGEST_TEXT_SIZE
-import tech.ghemotoc.core.rules.SMALLEST_TEXT_SIZE
 import tech.ghemotoc.data.DataProblem
 import tech.ghemotoc.data.ReadingSettings
 import tech.ghemotoc.data.ReadingSettingsChange
@@ -44,6 +37,7 @@ import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.components.SwitchRow
 import tech.ghemotoc.ui.components.windowSize
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
+import tech.ghemotoc.ui.reading.SizeSlider
 import tech.ghemotoc.ui.reading.fontName
 import tech.ghemotoc.ui.reading.fontsInOrder
 import tech.ghemotoc.ui.reading.paperColours
@@ -82,9 +76,6 @@ import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
 import tech.ghemotoc.ui.theme.phoneTextScale
-
-/** Steps between the smallest and the largest size, for the slider's stops. */
-private const val STOPS_BETWEEN = LARGEST_TEXT_SIZE - SMALLEST_TEXT_SIZE - 1
 
 /** The page. @param modifier size and padding from the frame. */
 @Composable
@@ -176,16 +167,7 @@ private fun TextSize(settings: ReadingSettings, window: DpSize, onChange: (Readi
     Column {
         SectionTitle(label)
         HintLine(value, Modifier.clearAndSetSemantics { })
-        Slider(
-            value = size.toFloat(),
-            onValueChange = { picked -> onChange { it.copy(textSize = picked.roundToInt()) } },
-            Modifier.fillMaxWidth().semantics {
-                contentDescription = label
-                stateDescription = value
-            },
-            valueRange = SMALLEST_TEXT_SIZE.toFloat()..LARGEST_TEXT_SIZE.toFloat(),
-            steps = STOPS_BETWEEN,
-        )
+        SizeSlider(size, spokenSize = value) { picked -> onChange { it.copy(textSize = picked) } }
         SwitchRow(
             stringResource(Res.string.readingSettings__settings__followDevice),
             hint = null,

@@ -1,10 +1,10 @@
 {
   "text": "Text",
   "textButton": "Text size, page and font",
-  "chapterDone": "Chapter done",
-  "poemDone": "Poem done",
-  "storyDone": "Story done",
   "theEnd": "The end",
-  "contents": "Contents",
-  "newerApp": "This page has details this version of the app can’t show. Update the app to read it."
+  "newerApp": "This page has details this version of the app can’t show. Update the app to read it.",
+  "endOfChapter": "End of chapter {{number}}",
+  "font": "Font",
+  "joinToRead": "Join free to read on",
+  "readItIn": "Read it in {{language}}"
 }

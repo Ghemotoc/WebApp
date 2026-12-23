@@ -15,4 +15,6 @@
     <string name="appStory__addToShelf">Add to shelf</string>
     <string name="appStory__reportStory">Report story</string>
     <string name="appStory__gone">It was removed or made private, or the link is wrong.</string>
+    <!-- %1 = number, %2 = language -->
+    <string name="appStory__onlyIn">Chapter %1$s is only in %2$s</string>
 </resources>

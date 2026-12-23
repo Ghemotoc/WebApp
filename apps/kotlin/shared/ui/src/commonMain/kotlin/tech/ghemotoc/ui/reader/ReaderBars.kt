@@ -41,8 +41,8 @@ import tech.ghemotoc.ui.components.MenuLine
 import tech.ghemotoc.ui.components.MoreOptionsButton
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appReader__contents
 import tech.ghemotoc.ui.resources.appReader__textButton
+import tech.ghemotoc.ui.resources.editions__readInList
 import tech.ghemotoc.ui.resources.reading__storyPage__reportShort
 import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.theme.GhemotocFixed
@@ -55,7 +55,7 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 class ReaderActions(
     val openChapter: (String) -> Unit,
     val openText: () -> Unit,
-    val openContents: () -> Unit,
+    val openLanguages: () -> Unit,
     val openStory: () -> Unit,
     val share: () -> Unit,
     val report: () -> Unit,
@@ -68,7 +68,7 @@ private const val TEXT_SIGN = "Aa"
 /** Back, the chapter's name, the text settings and the menu. */
 @Composable
 internal fun ReaderBar(chapter: ChapterAnswer, pageColour: Color, actions: ReaderActions) {
-    ScreenTopBar(titleOf(chapter), chapter.story.title, chapter.story.languageCode, pageColour) {
+    ScreenTopBar(titleOf(chapter), titleLanguage = chapter.story.languageCode, background = pageColour) {
         val spokenName = stringResource(Res.string.appReader__textButton)
         IconButtonBox(actions.openText, Modifier.semantics { contentDescription = spokenName }) {
             Text(
@@ -82,7 +82,7 @@ internal fun ReaderBar(chapter: ChapterAnswer, pageColour: Color, actions: Reade
     }
 }
 
-/** Contents, Share and Report. */
+/** Read in, Share and Report. The list of chapters is on the story's page. */
 @Composable
 private fun ReaderMenu(chapter: ChapterAnswer, actions: ReaderActions) {
     var isOpen by remember { mutableStateOf(false) }
@@ -90,7 +90,9 @@ private fun ReaderMenu(chapter: ChapterAnswer, actions: ReaderActions) {
     Box {
         MoreOptionsButton { isOpen = true }
         DropdownMenu(expanded = isOpen, onDismissRequest = close, containerColor = GhemotocTokens.colors.paper) {
-            MenuLine(stringResource(Res.string.appReader__contents), close, onPick = actions.openContents)
+            if (chapter.readableEditions.size > 1) {
+                MenuLine(stringResource(Res.string.editions__readInList), close, onPick = actions.openLanguages)
+            }
             MenuLine(stringResource(Res.string.sharing__button__button), close, onPick = actions.share)
             // Writers can't report their own chapter.
             if (chapter.isOwner != true) {
@@ -103,13 +105,16 @@ private fun ReaderMenu(chapter: ChapterAnswer, actions: ReaderActions) {
 /**
  * The line that fills as the reader goes, with the minutes left beside it.
  *
+ * Once the text is read, and under a first part, only the strip behind the phone's own bar stays:
+ * there is nothing left to count.
+ *
  * @param isWhole false while the bars are hidden: only a thin line at the edge stays (board X11).
  */
 @Composable
 internal fun ReaderFoot(chapter: ChapterAnswer, percent: Int, pageColour: Color, isWhole: Boolean, modifier: Modifier = Modifier) {
-    // Empty over a first part: the end of what a visitor can read is not the end of the chapter.
-    val shownPercent = if (chapter.isFirstPartOnly) 0 else percent
+    val words = progressWords(chapter, percent)
     Box(modifier.fillMaxWidth().background(pageColour).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))) {
+        if (words == null) return@Box
         if (isWhole) {
             Row(
                 Modifier.fillMaxWidth()
@@ -118,11 +123,11 @@ internal fun ReaderFoot(chapter: ChapterAnswer, percent: Int, pageColour: Color,
                 horizontalArrangement = Arrangement.spacedBy(GhemotocSpace.medium),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                ProgressLine(shownPercent, Modifier.weight(1f).clip(RoundedCornerShape(GhemotocFixed.cornerProgress)))
-                Text(progressWords(chapter, percent), style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
+                ProgressLine(percent, Modifier.weight(1f).clip(RoundedCornerShape(GhemotocFixed.cornerProgress)))
+                Text(words, style = GhemotocText.meta, color = GhemotocTokens.colors.meta)
             }
         } else {
-            ProgressLine(shownPercent, Modifier.fillMaxWidth())
+            ProgressLine(percent, Modifier.fillMaxWidth())
         }
     }
 }

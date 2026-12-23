@@ -15,4 +15,6 @@
     <string name="appStory__addToShelf">Adaugă pe un raft</string>
     <string name="appStory__reportStory">Raportează povestea</string>
     <string name="appStory__gone">A fost ștearsă sau făcută privată ori linkul e greșit.</string>
+    <!-- %1 = number, %2 = language -->
+    <string name="appStory__onlyIn">Capitolul %1$s există doar în %2$s</string>
 </resources>

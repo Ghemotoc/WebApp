@@ -34,6 +34,7 @@ class ScreenPicturesTest {
         photograph(person = null, visitorShots() + partsShots())
         photograph("newcomer", newcomerShots())
         photograph("story-pages", storyPageShots())
+        photograph("reader-pages", readerShots())
         photograph(READER, memberShots() + mainScreensInOtherLooks() + windowShots())
     }
 
@@ -80,6 +81,27 @@ class ScreenPicturesTest {
             gate.copy(name = "gate-mature-by-law", route = AppRoute.Story("mature-by-law")),
             gate.copy(name = "gate-historical", route = AppRoute.Story("historical")),
             gate.copy(name = "gate-historical-large", route = AppRoute.Story("historical"), textSize = LARGEST_TEXT),
+        )
+    }
+
+    /** The other forms of a chapter and its windows (answers/reader-pages.json, written by hand). */
+    private fun readerShots(): List<Shot> {
+        fun chapterOf(story: String) = AppRoute.Chapter(story, "rdr1")
+        val ends = Shot("reader-end", route = chapterOf("ends"))
+        val translated = Shot("reader-translated", route = chapterOf("translated"))
+        val historical = Shot("reader-historical", route = chapterOf("historical"))
+        return listOf(
+            ends,
+            ends.copy(name = "reader-end-ro-large", language = "ro", textSize = LARGEST_TEXT),
+            ends.copy(name = "reader-end-night", device = Device.PhoneNight),
+            Shot("reader-story-end", route = chapterOf("last")),
+            Shot("reader-latest", route = chapterOf("latest")),
+            translated,
+            translated.copy(name = "window-read-in", taps = listOf("More options", "Read in")),
+            Shot("reader-classic", route = chapterOf("classic")),
+            Shot("reader-missing-language", route = chapterOf("missing")),
+            historical,
+            historical.copy(name = "reader-historical-large", textSize = LARGEST_TEXT),
         )
     }
 
@@ -147,6 +169,7 @@ class ScreenPicturesTest {
     /** The windows that come from the bottom, opened as a member opens them. */
     private fun windowShots(): List<Shot> {
         val writer = Shot("window-report", route = AppRoute.Writer("adult_writer"), taps = listOf("More options", "Report"))
+        val text = Shot("window-text", route = AppRoute.Chapter("sample-1", "smp00101"), taps = listOf("Text size, page and font"))
         val shelf = Shot("window-new-shelf", TopLevelDestination.Library, taps = listOf("New shelf"))
         return listOf(
             writer,
@@ -154,7 +177,8 @@ class ScreenPicturesTest {
             writer.copy(name = "window-report-details", taps = writer.taps + "Other"),
             writer.copy(name = "window-report-large", taps = writer.taps + "Other", textSize = LARGEST_TEXT),
             writer.copy(name = "window-block", taps = listOf("More options", "Block @adult_writer")),
-            Shot("window-text", route = AppRoute.Chapter("sample-1", "smp00101"), taps = listOf("Text size, page and font")),
+            text,
+            text.copy(name = "window-text-large", textSize = LARGEST_TEXT),
             shelf,
             shelf.copy(name = "window-new-shelf-tablet", device = Device.Tablet),
             Shot("window-delete-shelf", TopLevelDestination.Library, AppRoute.EditShelf(SHELF), taps = listOf("Delete shelf")),

@@ -11,5 +11,6 @@
   "details": "Detalii",
   "addToShelf": "Adaugă pe un raft",
   "reportStory": "Raportează povestea",
-  "gone": "A fost ștearsă sau făcută privată ori linkul e greșit."
+  "gone": "A fost ștearsă sau făcută privată ori linkul e greșit.",
+  "onlyIn": "Capitolul {{number}} există doar în {{language}}"
 }

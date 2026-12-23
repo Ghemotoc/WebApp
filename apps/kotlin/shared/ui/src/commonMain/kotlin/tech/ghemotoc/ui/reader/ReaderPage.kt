@@ -168,12 +168,12 @@ private fun LazyListScope.textItems(text: ReaderText, look: TextLook) {
     }
 }
 
-/** The credit line and, where there is one, the context note and the offer to go back to a saved place. */
+/** What stands over the text, if anything: a credit, the context note, the offer to go back to a saved place. */
 @Composable
 private fun HeadItems(content: ReaderContent.Chapter, isOfferOpen: Boolean, onGo: (Double) -> Unit) {
     val chapter = content.answer
-    Column(verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
-        ChapterCredit(chapter)
+    Column(Modifier.padding(top = GhemotocSpace.small), verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large)) {
+        if (chapter.needsCredit) ChapterCredit(chapter)
         if (chapter.story.historicalDocument != null) HistoricalNote(isFirstChapter = chapter.previousCode == null)
         val saved = content.savedPercent
         if (saved != null && isOfferOpen) SavedPlaceOffer(saved, chapter.isAPoem) { onGo(saved) }

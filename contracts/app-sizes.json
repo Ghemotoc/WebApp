@@ -427,10 +427,6 @@
       "value": 56,
       "use": "The same for a date part and a digit of the code."
     },
-    "choice": {
-      "value": 56,
-      "use": "One choice of paper or font in the text sheet."
-    },
     "row": {
       "value": {
         "phone": 56,

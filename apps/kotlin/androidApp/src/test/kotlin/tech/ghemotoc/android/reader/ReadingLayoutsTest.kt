@@ -36,10 +36,10 @@ class ReadingLayoutsTest {
     }
 
     @Test
-    fun `an italic paragraph is a direction, and the first under a heading sets the scene`() {
+    fun `an italic paragraph is a direction`() {
         val parts = play("## Act one\n\n*A kitchen.*\n\n*She sits.*\n\n**Mara:** *softly* No.")
-        assertEquals(true, assertIs<PlayPart.Direction>(parts[1]).isSetting)
-        assertEquals(false, assertIs<PlayPart.Direction>(parts[2]).isSetting)
+        assertIs<PlayPart.Direction>(parts[1])
+        assertIs<PlayPart.Direction>(parts[2])
         assertIs<PlayPart.Speech>(parts[3])
     }
 

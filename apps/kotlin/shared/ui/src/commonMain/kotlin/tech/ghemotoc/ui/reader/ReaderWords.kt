@@ -13,19 +13,16 @@ import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.ui.covers.coverWriterName
 import tech.ghemotoc.ui.platform.languageName
 import tech.ghemotoc.ui.resources.Res
-import tech.ghemotoc.ui.resources.appReader__chapterDone
-import tech.ghemotoc.ui.resources.appReader__poemDone
-import tech.ghemotoc.ui.resources.appReader__storyDone
+import tech.ghemotoc.ui.resources.appReader__endOfChapter
 import tech.ghemotoc.ui.resources.editions__translatedBy
 import tech.ghemotoc.ui.resources.reading__editions__translatedFromBy
 import tech.ghemotoc.ui.resources.reading__reader__by
 import tech.ghemotoc.ui.resources.reading__reader__minutesLeft
-import tech.ghemotoc.ui.resources.reading__reader__readNext
+import tech.ghemotoc.ui.resources.reading__reader__nextChapter
 import tech.ghemotoc.ui.resources.reading__reader__readNextNamed
 import tech.ghemotoc.ui.resources.reading__reader__readNext_poem
 import tech.ghemotoc.ui.resources.reading__reader__reportLabel
 import tech.ghemotoc.ui.resources.reading__reader__reportLabelNamed
-import tech.ghemotoc.ui.resources.sharedLink__teaser__firstPart
 import tech.ghemotoc.ui.stories.NUMBERED_CHAPTER
 import tech.ghemotoc.ui.stories.chapterKindName
 import tech.ghemotoc.ui.stories.metaLine
@@ -56,7 +53,11 @@ internal fun titleOf(chapter: ChapterAnswer): String =
 internal val ChapterAnswer.shownWriter: String
     get() = story.writer.classicAuthor?.name ?: coverWriterName(story.writer.handle, story.writer.displayName)
 
-/** "Under the Lift by Lia" and who translated it, for the line under the title. */
+/** True for a classic and for a translation: their author and translator are named above the text (board B27). */
+internal val ChapterAnswer.needsCredit: Boolean
+    get() = story.writer.classicAuthor != null || edition?.isOriginal == false
+
+/** "Under the Lift by Lia" and who translated it, for the line above the text. */
 @Composable
 internal fun creditLine(chapter: ChapterAnswer): String {
     val by = "${chapter.story.title} ${stringResource(Res.string.reading__reader__by)} ${chapter.shownWriter}"
@@ -74,28 +75,29 @@ internal fun creditLine(chapter: ChapterAnswer): String {
     return metaLine(by, translated)
 }
 
-/** "9 min left", what is done once the end is on screen, or that this is only the first part. */
+/** "9 min left"; null once the text is read, and for a first part, whose end isn't the chapter's. */
 @Composable
-internal fun progressWords(chapter: ChapterAnswer, percent: Int): String {
-    val minutes = minutesLeft(chapter.minutesToRead, percent.toDouble())
-    return when {
-        chapter.isFirstPartOnly -> stringResource(Res.string.sharedLink__teaser__firstPart)
-        minutes != null -> pluralStringResource(Res.plurals.reading__reader__minutesLeft, minutes, minutes)
-        chapter.isStoryEnd -> stringResource(Res.string.appReader__storyDone)
-        chapter.isAPoem -> stringResource(Res.string.appReader__poemDone)
-        else -> stringResource(Res.string.appReader__chapterDone)
-    }
+internal fun progressWords(chapter: ChapterAnswer, percent: Int): String? {
+    if (chapter.isFirstPartOnly) return null
+    val minutes = minutesLeft(chapter.minutesToRead, percent.toDouble()) ?: return null
+    return pluralStringResource(Res.plurals.reading__reader__minutesLeft, minutes, minutes)
 }
 
-/** "Next: chapter 16", "Next: poem 4" or "Next: Epilogue". */
+/** "End of chapter 14"; null for a poem or a named chapter, which have no number to say. */
+@Composable
+internal fun endOfChapterWords(chapter: ChapterAnswer): String? =
+    if (chapter.isAPoem || chapter.shownKind != NUMBERED_CHAPTER) null
+    else stringResource(Res.string.appReader__endOfChapter, chapter.shownNumber)
+
+/** "Next chapter", "Next: poem 4" or "Next: Epilogue". */
 @Composable
 internal fun nextWords(chapter: ChapterAnswer): String {
     val kind = chapter.nextKind ?: NUMBERED_CHAPTER
     if (kind != NUMBERED_CHAPTER) {
         return stringResource(Res.string.reading__reader__readNextNamed, stringResource(chapterKindName(kind)))
     }
-    val words = if (chapter.isAPoem) Res.string.reading__reader__readNext_poem else Res.string.reading__reader__readNext
-    return stringResource(words, chapter.nextKindNumber ?: (chapter.number + 1))
+    if (!chapter.isAPoem) return stringResource(Res.string.reading__reader__nextChapter)
+    return stringResource(Res.string.reading__reader__readNext_poem, chapter.nextKindNumber ?: (chapter.number + 1))
 }
 
 /** "chapter 15 of Under the Lift", for the Report sheet. */

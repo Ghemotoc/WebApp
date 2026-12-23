@@ -26,6 +26,7 @@ answer. It doesn't compare pictures: a person looks at them.
   and to the seed persona `teacher`. Everything in them is invented. `answers/newcomer.json` is
   written by hand: a member on the day of joining, whom the seed doesn’t have. So is
   `answers/story-pages.json`: stories with 15 chapters, two languages, poems and a question in front.
+  `answers/reader-pages.json`: the ends of a chapter, a translation, a classic and a historical document.
 
 ## Record the answers again
 

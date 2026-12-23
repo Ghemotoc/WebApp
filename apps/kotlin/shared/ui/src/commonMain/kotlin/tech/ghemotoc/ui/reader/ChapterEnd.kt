@@ -1,6 +1,7 @@
 /*
- * What comes after a chapter's last words: the like, the next chapter or the end of the story, or a
- * line for visitors who see only the first part (APPS-HUB-3; boards B03, B27 and B27b).
+ * What comes after a chapter's last words: the next chapter or the end of the story and the like,
+ * or the ways in for visitors who see only the first part (APPS-HUB-3; in this look since
+ * S1-E16-18f; boards B03, B05 and X07).
  * Who calls it: ReaderPage.
  * What it calls next: ReaderActions.
  */
@@ -12,29 +13,27 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.core.GhemotocBrand
 import tech.ghemotoc.core.api.ChapterAnswer
 import tech.ghemotoc.ui.components.ButtonGroup
 import tech.ghemotoc.ui.components.Chip
-import tech.ghemotoc.ui.components.LinkButton
+import tech.ghemotoc.ui.components.ContentCard
 import tech.ghemotoc.ui.components.MainButton
-import tech.ghemotoc.ui.components.SectionTitle
 import tech.ghemotoc.ui.resources.Res
+import tech.ghemotoc.ui.resources.appReader__joinToRead
 import tech.ghemotoc.ui.resources.appReader__theEnd
-import tech.ghemotoc.ui.resources.discovery__card__chapters
 import tech.ghemotoc.ui.resources.reading__likes__count
 import tech.ghemotoc.ui.resources.reading__likes__like
 import tech.ghemotoc.ui.resources.reading__likes__likeWord
 import tech.ghemotoc.ui.resources.reading__likes__liked
 import tech.ghemotoc.ui.resources.reading__reader__backToStory
 import tech.ghemotoc.ui.resources.reading__reader__latestChapter
-import tech.ghemotoc.ui.resources.reading__reader__previousChapter
-import tech.ghemotoc.ui.resources.reading__storyPage__poemCountFact
-import tech.ghemotoc.ui.resources.sharedLink__teaser__promptBody
-import tech.ghemotoc.ui.resources.sharedLink__teaser__promptTitle
 import tech.ghemotoc.ui.signin.JoinOrLogIn
 import tech.ghemotoc.ui.stories.metaLine
 import tech.ghemotoc.ui.theme.GhemotocIcons
@@ -47,58 +46,70 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
 internal fun ChapterEnd(content: ReaderContent.Chapter, actions: ReaderActions) {
     val chapter = content.answer
     Column(
-        Modifier.fillMaxWidth().padding(top = GhemotocSpace.medium, bottom = GhemotocSpace.section),
-        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.large),
+        Modifier.fillMaxWidth().padding(top = GhemotocSpace.small, bottom = GhemotocSpace.section),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(GhemotocSpace.section),
     ) {
         if (chapter.isFirstPartOnly) {
             TeaserEnd()
             return@Column
         }
+        WhatComesNext(chapter, actions)
         val like = content.like
         // Writers don't like their own chapters; the database refuses it too.
         if (like != null && chapter.isOwner != true) LikeButton(like, actions.like)
-        WhatComesNext(chapter, actions)
-        chapter.previousCode?.let { code ->
-            LinkButton(stringResource(Res.string.reading__reader__previousChapter), onClick = { actions.openChapter(code) })
-        }
     }
 }
 
-/** The next chapter, "The end", or word that no more is out yet. */
+/** The next chapter, "The end", or word that no more is out yet, with one button. */
 @Composable
 private fun WhatComesNext(chapter: ChapterAnswer, actions: ReaderActions) {
     val next = chapter.nextCode
     when {
-        next != null -> ButtonGroup { MainButton(nextWords(chapter), onClick = { actions.openChapter(next) }) }
+        next != null -> {
+            endOfChapterWords(chapter)?.let { QuietLine(it) }
+            ButtonGroup { MainButton(nextWords(chapter), onClick = { actions.openChapter(next) }) }
+        }
         chapter.isStoryEnd -> {
-            SectionTitle(stringResource(Res.string.appReader__theEnd))
-            val count = if (chapter.isAPoem) Res.plurals.reading__storyPage__poemCountFact else Res.plurals.discovery__card__chapters
-            QuietLine(metaLine(chapter.story.title, pluralStringResource(count, chapter.total, chapter.total)))
-            ButtonGroup { MainButton(stringResource(Res.string.reading__reader__backToStory), actions.openStory) }
+            Text(
+                stringResource(Res.string.appReader__theEnd),
+                Modifier.semantics { heading() },
+                style = GhemotocText.titleMessage,
+                color = GhemotocTokens.colors.heading,
+            )
+            BackToStory(actions)
         }
         else -> {
             QuietLine(stringResource(Res.string.reading__reader__latestChapter))
-            ButtonGroup { MainButton(stringResource(Res.string.reading__reader__backToStory), actions.openStory) }
+            BackToStory(actions)
         }
     }
 }
 
+/** The way back when there is nothing more to read. */
+@Composable
+private fun BackToStory(actions: ReaderActions) =
+    ButtonGroup { MainButton(stringResource(Res.string.reading__reader__backToStory), actions.openStory) }
+
 /** Visitors read the first part; an account opens the rest, so the two ways in stand right here. */
 @Composable
 private fun TeaserEnd() {
-    SectionTitle(stringResource(Res.string.sharedLink__teaser__promptTitle))
-    Text(
-        stringResource(Res.string.sharedLink__teaser__promptBody, GhemotocBrand.productName),
-        style = GhemotocText.body,
-        color = GhemotocTokens.colors.body,
-    )
-    JoinOrLogIn()
+    ContentCard(color = GhemotocTokens.colors.cardPink, gap = GhemotocSpace.large) {
+        Text(
+            stringResource(Res.string.appReader__joinToRead),
+            Modifier.fillMaxWidth().semantics { heading() },
+            style = GhemotocText.titleCard,
+            color = GhemotocTokens.colors.onCard,
+            textAlign = TextAlign.Center,
+        )
+        JoinOrLogIn()
+    }
 }
 
-/** One small line. */
+/** One small line in the middle. */
 @Composable
 private fun QuietLine(words: String) {
-    Text(words, style = GhemotocText.body, color = GhemotocTokens.colors.meta)
+    Text(words, style = GhemotocText.meta, color = GhemotocTokens.colors.meta, textAlign = TextAlign.Center)
 }
 
 /** "Like · 214"; pressed, it turns to the selected colours, says Liked and shows a tick. */

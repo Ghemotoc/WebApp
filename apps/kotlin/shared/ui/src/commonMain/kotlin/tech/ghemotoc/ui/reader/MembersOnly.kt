@@ -7,15 +7,14 @@
  */
 package tech.ghemotoc.ui.reader
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.stringResource
-import tech.ghemotoc.ui.components.PageSection
-import tech.ghemotoc.ui.components.SectionTitle
+import tech.ghemotoc.ui.components.StartMessage
+import tech.ghemotoc.ui.components.StartPage
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.adultGate__adultGate__membersOnly
 import tech.ghemotoc.ui.resources.adultGate__adultGate__title
@@ -23,7 +22,7 @@ import tech.ghemotoc.ui.resources.matureGate__matureGate__checkAgeMeta
 import tech.ghemotoc.ui.resources.matureGate__matureGate__lawAsks
 import tech.ghemotoc.ui.resources.matureGate__matureGate__logInFirst
 import tech.ghemotoc.ui.signin.JoinOrLogIn
-import tech.ghemotoc.ui.theme.GhemotocSpace
+import tech.ghemotoc.ui.theme.GhemotocSize
 import tech.ghemotoc.ui.theme.GhemotocText
 import tech.ghemotoc.ui.theme.GhemotocTokens
 
@@ -33,25 +32,17 @@ import tech.ghemotoc.ui.theme.GhemotocTokens
  * @param needsAgeCheck true where the law asks for an age check before the work opens.
  */
 @Composable
-internal fun MembersOnly(needsAgeCheck: Boolean) {
-    Column(Modifier.verticalScroll(rememberScrollState())) {
-        PageSection(top = GhemotocSpace.section) { SectionTitle(stringResource(Res.string.adultGate__adultGate__title)) }
-        PageSection(top = GhemotocSpace.small) {
-            Text(
-                membersOnlyWords(needsAgeCheck),
-                style = GhemotocText.body,
-                color = GhemotocTokens.colors.body,
-            )
-        }
-        PageSection(top = GhemotocSpace.large) { JoinOrLogIn() }
+internal fun MembersOnly(needsAgeCheck: Boolean) = StartPage {
+    StartMessage(stringResource(Res.string.adultGate__adultGate__title), membersOnlyWords(needsAgeCheck), isWholePage = true) {
+        JoinOrLogIn()
         if (needsAgeCheck) {
-            PageSection(top = GhemotocSpace.medium) {
-                Text(
-                    stringResource(Res.string.matureGate__matureGate__checkAgeMeta),
-                    style = GhemotocText.meta,
-                    color = GhemotocTokens.colors.meta,
-                )
-            }
+            Text(
+                stringResource(Res.string.matureGate__matureGate__checkAgeMeta),
+                Modifier.widthIn(max = GhemotocSize.widestMessage),
+                style = GhemotocText.meta,
+                color = GhemotocTokens.colors.meta,
+                textAlign = TextAlign.Center,
+            )
         }
     }
 }

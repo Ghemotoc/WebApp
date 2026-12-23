@@ -51,7 +51,6 @@ import tech.ghemotoc.ui.components.StatusBarStrip
 import tech.ghemotoc.ui.data.LocalGhemotocBackend
 import tech.ghemotoc.ui.navigation.AppRoute
 import tech.ghemotoc.ui.navigation.LocalAppNavigator
-import tech.ghemotoc.ui.navigation.SettingsPage
 import tech.ghemotoc.ui.platform.rememberShareText
 import tech.ghemotoc.ui.reading.paperColours
 import tech.ghemotoc.ui.reporting.ReportSheet
@@ -73,6 +72,9 @@ import tech.ghemotoc.ui.story.StoryMessage
 import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocTheme
 
+/** Puts another chapter in place of this one: the story's address, then the chapter's code. */
+private typealias OpenChapterAt = (storySlug: String, chapterCode: String) -> Unit
+
 /** From this width on the short side, the place is saved as read on a tablet. */
 private val TabletWidth = GhemotocFixed.sideMenuFromWidth
 
@@ -80,7 +82,7 @@ private val TabletWidth = GhemotocFixed.sideMenuFromWidth
 private val LongestSettingsWait = 1.seconds
 
 /** What is open over the page. */
-private enum class ReaderOverlay { TEXT, REPORT }
+private enum class ReaderOverlay { TEXT, LANGUAGES, REPORT }
 
 /**
  * The reader.
@@ -91,10 +93,16 @@ private enum class ReaderOverlay { TEXT, REPORT }
  */
 @Composable
 fun ReaderScreen(storySlug: String, chapterCode: String, modifier: Modifier = Modifier) {
+    // Another language of the story has an address of its own.
+    var openSlug by rememberSaveable(storySlug) { mutableStateOf(storySlug) }
     var openCode by rememberSaveable(chapterCode) { mutableStateOf(chapterCode) }
-    val address = ReaderAddress(storySlug, openCode, deviceKind())
+    val address = ReaderAddress(openSlug, openCode, deviceKind())
+    val open = { slug: String, code: String ->
+        openSlug = slug
+        openCode = code
+    }
     // A new key starts the next chapter at its top, with nothing left open from the last one.
-    key(openCode) { ReaderForChapter(address, modifier) { openCode = it } }
+    key(openSlug, openCode) { ReaderForChapter(address, modifier, open) }
 }
 
 /** "tablet" or "phone", the words save_reading_position() takes. */
@@ -114,13 +122,12 @@ private fun deviceKind(): String {
 internal class ChapterLook(
     val settings: ReadingSettings,
     val pageColour: Color,
-    val isPhoneDark: Boolean,
     val couldNotSave: Boolean,
 )
 
 /** One chapter with its page colour, from loading to its last line. */
 @Composable
-private fun ReaderForChapter(address: ReaderAddress, modifier: Modifier, onOpenChapter: (String) -> Unit) {
+private fun ReaderForChapter(address: ReaderAddress, modifier: Modifier, onOpen: OpenChapterAt) {
     val backend = LocalGhemotocBackend.current
     val reader = viewModel(key = "chapter-${address.storySlug}-${address.chapterCode}") { ReaderViewModel(backend, address) }.reader
     val state by reader.loader.state.collectAsStateWithLifecycle()
@@ -137,9 +144,9 @@ private fun ReaderForChapter(address: ReaderAddress, modifier: Modifier, onOpenC
         StatusBarStrip()
         GhemotocTheme(night = isPhoneDark || paper == ReadingPaper.BLACK) {
             val pageColour = paperColours(paper).page
-            val look = ChapterLook(reading.settings.copy(paper = paper), pageColour, isPhoneDark, reading.couldNotSave)
+            val look = ChapterLook(reading.settings.copy(paper = paper), pageColour, reading.couldNotSave)
             Box(Modifier.fillMaxSize().background(pageColour)) {
-                ReaderBody(shownState(state, reading), reader, address, look, { pickedPaper = it.name }, onOpenChapter)
+                ReaderBody(shownState(state, reading), reader, address, look, { pickedPaper = it.name }, onOpen)
                 ReaderNoticeLine(reader, Modifier.align(Alignment.BottomCenter))
             }
         }
@@ -166,13 +173,15 @@ private fun ReaderBody(
     address: ReaderAddress,
     look: ChapterLook,
     onPaper: (ReadingPaper) -> Unit,
-    onOpenChapter: (String) -> Unit,
+    onOpen: OpenChapterAt,
 ) {
     val failedTries = rememberFailedTries(state)
     when (state) {
         is ScreenState.Ready -> when (val content = state.value) {
-            is ReaderContent.NotTranslated -> MissingTranslationPage(content.answer, look.pageColour, onOpenChapter)
-            is ReaderContent.Chapter -> OpenChapter(content, reader, address, look, onPaper, onOpenChapter)
+            is ReaderContent.NotTranslated -> MissingTranslationPage(content.answer, look.pageColour) {
+                content.answer.original.let { onOpen(it.slug, it.code) }
+            }
+            is ReaderContent.Chapter -> OpenChapter(content, reader, address, look, onPaper, onOpen)
         }
         else -> Column {
             ScreenTopBar(background = look.pageColour)
@@ -201,14 +210,14 @@ private fun OpenChapter(
     address: ReaderAddress,
     look: ChapterLook,
     onPaper: (ReadingPaper) -> Unit,
-    onOpenChapter: (String) -> Unit,
+    onOpen: OpenChapterAt,
 ) {
     // Saved by name, because the iPhone keeps only plain values.
     var overlayName by rememberSaveable { mutableStateOf<String?>(null) }
     var footnote by remember { mutableStateOf<TextRun.Footnote?>(null) }
     var reportedPicture by remember { mutableStateOf<ChapterPart.Picture?>(null) }
     val chapter = content.answer
-    val actions = readerActions(content, reader, address, onOpenChapter) { overlayName = it.name }
+    val actions = readerActions(content, reader, address, onOpen) { overlayName = it.name }
     val reportPicture = pictureReport(content) { reportedPicture = it }
     val textLook = textLook(look.settings, chapter.story.languageCode, { footnote = it }, reportPicture)
 
@@ -240,7 +249,9 @@ private fun OpenChapter(
     val close = { overlayName = null }
     when (overlayName) {
         ReaderOverlay.TEXT.name ->
-            TextSheet(look.settings, look.isPhoneDark, look.couldNotSave, textSheetActions(onPaper, close))
+            TextSheet(look.settings, look.couldNotSave, textSheetActions(onPaper, close))
+        ReaderOverlay.LANGUAGES.name ->
+            ReadInSheet(chapter, onOpen = { edition -> edition.chapterCode?.let { onOpen(edition.slug, it) } }, close)
         ReaderOverlay.REPORT.name ->
             ReportSheet(ReportedItem(ReportableType.CHAPTER, chapter.id, reportLabel(chapter)), close)
     }
@@ -250,7 +261,6 @@ private fun OpenChapter(
 @Composable
 private fun textSheetActions(onPaper: (ReadingPaper) -> Unit, close: () -> Unit): TextSheetActions {
     val keeper = LocalGhemotocBackend.current.readingSettings
-    val navigator = LocalAppNavigator.current
     return TextSheetActions(
         pickPaper = { paper ->
             // Picked by hand it wins over night by the clock until the next chapter.
@@ -258,10 +268,6 @@ private fun textSheetActions(onPaper: (ReadingPaper) -> Unit, close: () -> Unit)
             keeper.change { it.copy(paper = paper) }
         },
         change = keeper::change,
-        openMore = {
-            close()
-            navigator.open(AppRoute.SettingsPart(SettingsPage.Reading))
-        },
         close = close,
     )
 }
@@ -294,7 +300,7 @@ private fun readerActions(
     content: ReaderContent.Chapter,
     reader: ReaderLoader,
     address: ReaderAddress,
-    onOpenChapter: (String) -> Unit,
+    onOpen: OpenChapterAt,
     onOverlay: (ReaderOverlay) -> Unit,
 ): ReaderActions {
     val navigator = LocalAppNavigator.current
@@ -302,9 +308,9 @@ private fun readerActions(
     val share = rememberShareText()
     val slug = address.storySlug
     return ReaderActions(
-        openChapter = onOpenChapter,
+        openChapter = { code -> onOpen(slug, code) },
         openText = { onOverlay(ReaderOverlay.TEXT) },
-        openContents = { navigator.open(AppRoute.StoryContents(slug)) },
+        openLanguages = { onOverlay(ReaderOverlay.LANGUAGES) },
         openStory = { navigator.open(AppRoute.Story(slug)) },
         share = { share("${GhemotocBrand.siteUrl}/s/$slug/${address.chapterCode}") },
         // Without an account, the website's form takes the report (DSA art. 16: anyone can report).

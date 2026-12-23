@@ -11,5 +11,6 @@
   "details": "Details",
   "addToShelf": "Add to shelf",
   "reportStory": "Report story",
-  "gone": "It was removed or made private, or the link is wrong."
+  "gone": "It was removed or made private, or the link is wrong.",
+  "onlyIn": "Chapter {{number}} is only in {{language}}"
 }

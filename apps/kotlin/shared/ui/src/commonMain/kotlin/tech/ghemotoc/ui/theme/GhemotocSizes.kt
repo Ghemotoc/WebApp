@@ -279,10 +279,6 @@ object GhemotocSize {
     val fieldTall: Dp
         @Composable get() = 56.dp
 
-    /** One choice of paper or font in the text sheet. */
-    val choice: Dp
-        @Composable get() = 56.dp
-
     /** The least height of a row with two lines. */
     val row: Dp
         @Composable get() = forWindow(phone = 56.dp, smallTablet = 72.dp, tablet = 72.dp)

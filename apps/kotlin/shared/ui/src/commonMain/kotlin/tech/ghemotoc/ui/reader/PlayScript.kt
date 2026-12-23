@@ -17,25 +17,20 @@ sealed interface PlayPart {
     /** What someone says, with their name above it. */
     data class Speech(val name: String, val line: List<TextRun>) : PlayPart
 
-    /** What happens on stage; [isSetting] for the first one under an act or a scene. */
-    data class Direction(val runs: List<TextRun>, val isSetting: Boolean) : PlayPart
+    /** What happens on stage. */
+    data class Direction(val runs: List<TextRun>) : PlayPart
 
     /** Anything else keeps its ordinary look. */
     data class Other(val part: ChapterPart) : PlayPart
 }
 
 /** Reads a chapter's parts as a play. */
-fun playParts(parts: List<ChapterPart>): List<PlayPart> {
-    var isAfterHeading = false
-    return parts.map { part ->
-        val opensScene = isAfterHeading
-        isAfterHeading = part is ChapterPart.Heading
-        val runs = (part as? ChapterPart.Paragraph)?.runs
-        when {
-            runs == null -> PlayPart.Other(part)
-            isDirection(runs) -> PlayPart.Direction(runs, opensScene)
-            else -> speech(runs) ?: PlayPart.Other(part)
-        }
+fun playParts(parts: List<ChapterPart>): List<PlayPart> = parts.map { part ->
+    val runs = (part as? ChapterPart.Paragraph)?.runs
+    when {
+        runs == null -> PlayPart.Other(part)
+        isDirection(runs) -> PlayPart.Direction(runs)
+        else -> speech(runs) ?: PlayPart.Other(part)
     }
 }
 
