@@ -17,6 +17,15 @@ import { ModerationError, type ModerationFailure } from './moderationQueue';
 /** The kinds as the database lists them. */
 export type SanctionKind = Enums<'sanction_kind'>;
 
+/** Why staff close an account because of age (S1-E2-32), as sanctions.age_reason holds it. */
+export const ageClosingReasons = [
+  'proof_missing',
+  'date_false',
+  'below_joining_age',
+  'parent_missing',
+] as const;
+export type AgeClosingReason = (typeof ageClosingReasons)[number];
+
 /** One sanction on an account, as staff see it. */
 export interface AccountSanction {
   id: string;
@@ -30,6 +39,8 @@ export interface AccountSanction {
   isLive: boolean;
   /** For a ban: the person was under 18 that day, so may ask to end it early (S1-E13-12). */
   wasUnder18: boolean;
+  /** For a ban because of age: which of the four reasons (S1-E2-32); null for every other sanction. */
+  ageReason: AgeClosingReason | null;
 }
 
 /** What staff hid or removed through a case, if anything. */
@@ -76,6 +87,7 @@ export async function listAccountSanctions(
     caseReference: row.case_reference,
     isLive: row.is_live,
     wasUnder18: row.was_under_18 === true,
+    ageReason: ageClosingReasons.find((reason) => reason === row.age_reason) ?? null,
   }));
 }
 

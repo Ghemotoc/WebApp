@@ -22,8 +22,8 @@ import { useMissingField } from '@/lib/forms/useMissingField';
 
 import type { AccountAction } from '../../api/userManagement';
 
-/** The actions the page offers, in board order. */
-export type AccountActionKind = AccountAction['kind'];
+/** The actions this form does, in board order; closing because of age has its own (CloseForAge). */
+export type AccountActionKind = Exclude<AccountAction['kind'], 'close_for_age'>;
 
 /** The suspension lengths the database accepts (setting suspension_day_choices, S1-E10-06). */
 const suspensionDays = ['1', '7', '30'] as const;

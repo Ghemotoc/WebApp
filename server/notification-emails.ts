@@ -436,8 +436,7 @@ function paragraphsOf(item: EmailNotificationItem, read: ReadText, language: str
   const { ban_reasons: reasons, account_copy: copy, account_deletion: deletion } = item;
   // The letter before a deletion has its own order: what goes, the copy, what stays (S1-E13-11).
   if (deletion !== undefined) {
-    const date = dateInWords(deletion.delete_on, language);
-    return accountDeletionParagraphs(deletion, copy, read, date);
+    return accountDeletionParagraphs(deletion, copy, read, (day) => dateInWords(day, language));
   }
   const { appeal_outcome: appeal } = item;
   if (appeal !== undefined) {

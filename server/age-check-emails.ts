@@ -1,12 +1,15 @@
 /**
- * The two emails about a missing age check (story S1-E2-31; Laura, LEGAL, 23 Dec 2026), so nobody
- * loses their stories without a warning.
+ * The emails about a missing age check (story S1-E2-31), missing proof of age outside the countries with
+ * a check, and a missing parent's yes (S1-E2-32; Laura, LEGAL, 23 Dec 2026), so nobody loses their
+ * stories without a warning.
  *
  * How it works (handleAgeCheckEmails, POST /api/age-check-emails):
  * 1. the database wakes us every hour while an email is due (run_age_check_email_worker(), with the
  *    notification emails' worker key), so only a call with that key is answered;
  * 2. age_check_email_claim() hands over the due emails: "new_country" once a member's country changes
- *    to one that asks for the check, "seven_days_left" 7 days before the last day to do it;
+ *    to one that asks for the check, "seven_days_left" 7 days before the last day to do it, "closing_seven_days_left"
+ *    where staff close the account and nothing is deleted, "parent_seven_days_left" while a parent's
+ *    yes is missing;
  * 3. each is written in the member's language and sent from the support inbox;
  * 4. age_check_email_mark_sent() marks each one that left; a failed one stays due and is tried again
  *    on the next run.
@@ -45,14 +48,26 @@ export interface AgeCheckEmailOptions {
   readOverrides: (locale: string) => Promise<Map<string, string>>;
 }
 
+/** Which email it is (age_check_email_due()). */
+type AgeCheckEmailKind =
+  'new_country' | 'seven_days_left' | 'closing_seven_days_left' | 'parent_seven_days_left';
+
+/** Each email's subject in email.json "ageCheckEmail". */
+const subjects: Record<AgeCheckEmailKind, string> = {
+  new_country: 'countrySubject',
+  seven_days_left: 'warningSubject',
+  closing_seven_days_left: 'closingSubject',
+  parent_seven_days_left: 'parentSubject',
+};
+
 /** One due email, as age_check_email_claim() answers it. */
 export interface ClaimedAgeCheckEmail {
   id: string;
-  kind: 'new_country' | 'seven_days_left';
+  kind: AgeCheckEmailKind;
   to: string;
   language: 'ro' | 'en';
   country_code: string;
-  /** The last whole day to act, "2027-01-06"; the account is deleted after it. */
+  /** The last whole day to act, "2027-01-06"; the account is deleted or closed after it. */
   last_day: string;
   /** True when we asked for proof of age, so the button opens that page. */
   can_send_proof: boolean;
@@ -109,6 +124,13 @@ function countryInWords(countryCode: string, language: 'ro' | 'en'): string {
 
 /** The texts an email is made of, in order: its lines after the subject. */
 function linesFor(claimed: ClaimedAgeCheckEmail): string[] {
+  // S1-E2-32: a parent's yes and proof of age each have one page to act on.
+  if (claimed.kind === 'parent_seven_days_left') {
+    return ['parentBody', 'parentAction', 'parentHelp', 'download', 'help'];
+  }
+  if (claimed.kind === 'closing_seven_days_left') {
+    return ['closingBody', 'proofAction', 'proofHelp', 'download', 'help'];
+  }
   const start =
     claimed.kind === 'new_country'
       ? ['countryBody', 'countryDeadline']
@@ -117,6 +139,13 @@ function linesFor(claimed: ClaimedAgeCheckEmail): string[] {
     ? ['proofAction', 'proofHelp']
     : ['checkAction', 'checkHelp'];
   return [...start, ...action, 'download', 'help'];
+}
+
+/** The page where the member can act. */
+function actionPath(claimed: ClaimedAgeCheckEmail): string {
+  if (claimed.kind === 'parent_seven_days_left') return '/parent-consent';
+  const isAboutProof = claimed.can_send_proof || claimed.kind === 'closing_seven_days_left';
+  return isAboutProof ? '/age-check/proof' : '/age-check';
 }
 
 /**
@@ -139,16 +168,15 @@ export async function ageCheckEmail(
   const values = {
     country: countryInWords(claimed.country_code, language),
     date: dayInWords(claimed.last_day, language),
-    link: `${siteUrl}${claimed.can_send_proof ? '/age-check/proof' : '/age-check'}`,
+    link: `${siteUrl}${actionPath(claimed)}`,
     downloadLink: `${siteUrl}/settings#download-my-data`,
   };
   const read = (path: string) =>
     fillPlaceholders(textOf(defaultTexts[language], overrides, path, names), values);
   // Step 2: the plain text and the branded layout (server/letter-email.ts).
-  const subject = claimed.kind === 'new_country' ? 'countrySubject' : 'warningSubject';
   return letterEmail({
     to: claimed.to,
-    subject: read(`ageCheckEmail.${subject}`),
+    subject: read(`ageCheckEmail.${subjects[claimed.kind]}`),
     language,
     lines: linesFor(claimed).map((line) => read(`ageCheckEmail.${line}`)),
     signOff: read('signOff'),

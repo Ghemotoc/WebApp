@@ -163,7 +163,11 @@
     "appealOutcomeElsewhere": "Poți merge și la un organism de soluționare extrajudicială sau în instanță.",
     "appealOutcomeAccountOpen": "Contul e deschis din nou.",
     "appealOutcomeDeleted": "Conținutul a fost șters pe {{date}} și nu mai poate fi recuperat.",
-    "appealOutcomeSignIn": "Conectează-te: {{link}}"
+    "appealOutcomeSignIn": "Conectează-te: {{link}}",
+    "accountDeletionTermDays": "Acest cont a fost închis din cauza regulilor despre vârstă. Conținutul lui se păstrează {{days}} de zile. Acest termen se încheie pe {{date}}.",
+    "accountDeletionWaitsFully": "Există o contestație deschisă despre închiderea contului. Nimic nu se șterge până la decizia despre ea.",
+    "accountDeletionKeptUntil": "Ce păstrăm: interdicția și o formă amestecată a adresei de email. Le păstrăm până pe {{date}}. Ele împiedică o persoană cu interdicție să se înscrie din nou.",
+    "accountDeletionBanToo": "Interdicția și forma amestecată a adresei de email se șterg în aceeași zi."
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} te roagă să fii de acord cu contul său {{productName}}",
@@ -223,7 +227,13 @@
     "proofAction": "Trimite dovada vârstei: {{link}}",
     "proofHelp": "După ce o trimiți, contul rămâne cât timp o verifică un om.",
     "download": "Ca să păstrezi o copie a poveștilor și a datelor tale, descarc-o din Setări: {{downloadLink}}",
-    "help": "Ai nevoie de ajutor? Răspunde la acest email."
+    "help": "Ai nevoie de ajutor? Răspunde la acest email.",
+    "closingSubject": "Trimite dovada vârstei până pe {{date}} ca să păstrezi contul deschis",
+    "closingBody": "Am cerut o dovadă a vârstei pentru contul tău {{productName}} și nu a ajuns. Fără ea, închidem contul după {{date}}. În acea zi nu se șterge nimic.",
+    "parentSubject": "Un părinte sau tutore trebuie să fie de acord până pe {{date}} ca să păstrezi contul",
+    "parentBody": "Contul tău {{productName}} așteaptă acordul unui părinte sau tutore. Fără acest acord, ștergem contul și poveștile din el după {{date}}.",
+    "parentAction": "Cere acordul unui părinte sau tutore: {{link}}",
+    "parentHelp": "După ce este de acord, contul rămâne și poți scrie din nou."
   },
   "supportTickets": {
     "acknowledgementSubject": "Cerere primită [#{{number}}] · {{productName}}",

@@ -34,6 +34,7 @@ function draw(changes: Partial<AccountSanction>) {
     caseReference: null,
     isLive: true,
     wasUnder18: true,
+    ageReason: null,
     ...changes,
   };
   const sanctions = { sanctions: [sanction], lift: vi.fn(), liftFailure: null, isBusy: false };
@@ -74,5 +75,11 @@ describe('a ban on a person who was under 18', () => {
     draw({ wasUnder18: false });
     draw({ id: 'ban-2', isLive: false, liftedAt: '2026-12-02T10:00:00Z' });
     expect(screen.queryByText(/may ask to end the ban early/)).toBeNull();
+  });
+
+  it('says why an account was closed because of age, and what lifting does while it is live', () => {
+    draw({ wasUnder18: false, ageReason: 'proof_missing' });
+    expect(screen.getByText('Closed because of age: No proof of age arrived')).toBeVisible();
+    expect(screen.getByText(/14 new days to send proof of age/)).toBeVisible();
   });
 });

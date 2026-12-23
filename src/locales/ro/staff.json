@@ -562,7 +562,8 @@
         "approve_username": "Gata. Persoana poate salva acum numele.",
         "correct_birthday": "Gata. Ziua de naștere e salvată.",
         "withdraw_parental_consent": "Gata. Acordul e retras, iar contul e doar pentru citit.",
-        "withdraw_spotlight_consent": "Gata. Nu mai recomandăm acest autor altor cititori."
+        "withdraw_spotlight_consent": "Gata. Nu mai recomandăm acest autor altor cititori.",
+        "close_for_age": "Gata. Contul este închis din cauza vârstei."
       },
       "dataRequests": "Exportul și ștergerea datelor: deschide o cerere în Cereri privind datele.",
       "message": "Ce îi spunem persoanei",
@@ -603,7 +604,11 @@
       "refused": "Nu s-a salvat. Sancțiunea poate exista deja sau lipsește un câmp.",
       "unreachable": "Nu am putut ajunge la server. Încearcă din nou.",
       "no_consent": "Contul nu are un acord al părintelui de retras.",
-      "no_spotlight": "Acest cont nu are un acord pentru recomandări de retras."
+      "no_spotlight": "Acest cont nu are un acord pentru recomandări de retras.",
+      "not_yet": "Nu se folosește încă.",
+      "proof_waiting": "Un document așteaptă. Decide întâi în Verificări manuale ale vârstei.",
+      "proof_not_due": "Prea devreme: persoana mai are timp să trimită dovada vârstei.",
+      "unknown_reason": "Alege unul dintre motive."
     },
     "notes": {
       "heading": "Notițele echipei",
@@ -789,6 +794,26 @@
         "not_allowed": "Rolul acesta nu poate trimite linkul.",
         "unreachable": "Linkul nu s-a putut trimite. Încearcă din nou."
       }
+    },
+    "ageClosing": {
+      "open": "Închide din cauza vârstei",
+      "explain": "Folosește asta când data nașterii e pusă la îndoială și nu a sosit nicio dovadă sau când persoana nu poate avea un cont. Persoana primește prin email motivul și o copie a datelor și poate contesta.",
+      "reason": "De ce",
+      "reasons": {
+        "proof_missing": "Nu a sosit nicio dovadă a vârstei",
+        "date_false": "Data nașterii este falsă",
+        "below_joining_age": "Sub vârsta de înscriere",
+        "parent_missing": "Un părinte sau tutore trebuie să fie de acord și nu a fost"
+      },
+      "kept": {
+        "proof_missing": "După 12 luni, conținutul, interdicția și adresa de email amestecată se șterg împreună.",
+        "date_false": "Conținutul se șterge după 12 luni. Interdicția rămâne 3 ani.",
+        "below_joining_age": "Conținutul și profilul se șterg după 30 de zile.",
+        "parent_missing": "Conținutul și profilul se șterg după 30 de zile."
+      },
+      "messageHint": "Scris în limba contului. Adaugă ce se potrivește acestei persoane. Primește aceste cuvinte prin email.",
+      "confirm": "Închide contul",
+      "loadFailed": "Formularul nu s-a putut încărca. Reîncarcă pagina."
     }
   },
   "waitlist": {
@@ -1513,7 +1538,20 @@
     "forBirthDate": "Cerut de echipă ca să corecteze o dată a nașterii greșită.",
     "documentDate": "Data nașterii din document",
     "dateNeededNote": "Necesară ca să confirmi.",
-    "dateOptionalNote": "Doar dacă data din cont e greșită."
+    "dateOptionalNote": "Doar dacă data din cont e greșită.",
+    "waiting": {
+      "heading": "Conturi care așteaptă o decizie",
+      "intro": "Verificarea vârstei nu a reușit și nu a sosit nicio dovadă în 14 zile sau dovada a fost refuzată. Nu se șterge nimic: contul poate doar citi. Deschide contul și decide până în ziua din listă.",
+      "loadFailed": "Conturile care așteaptă nu s-au putut încărca. Reîncarcă pagina.",
+      "openAccount": "Deschide contul @{{handle}}",
+      "country": "Țara",
+      "asked": "Dovadă cerută",
+      "neverAsked": "Niciodată cerută",
+      "state": "Stare",
+      "proofMissing": "14 zile fără dovadă",
+      "other": "Nicio cerere deschisă",
+      "decideBy": "Decide până la"
+    }
   },
   "teacherChecks": {
     "documentTitle": "Verifică profesorii",

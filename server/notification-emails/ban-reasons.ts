@@ -51,11 +51,15 @@ function dateOf(isoTime: string, language: string): string {
 }
 
 /**
- * The rule: our community guidelines or the law, with the rule's name.
+ * The rule: our community guidelines, the Terms (age) or the law, with the rule's name.
  *
  * @returns the sentence
  */
 function ruleLine(reasons: BanReasons, read: ReadText): string {
+  // The age rules are in the Terms, not in the community guidelines (S1-E2-32).
+  if (reasons.ground_key === 'age_rules') {
+    return read(`${decisions}.ruleAge`, { rule: read(`${decisions}.rules.age_rules`) });
+  }
   const known = read(`${decisions}.rules.${reasons.ground_key}`);
   const rule = known === '' ? read(`${decisions}.rules.community_rules`) : known;
   return read(`${decisions}.${reasons.ground === 'law' ? 'ruleLaw' : 'ruleTerms'}`, { rule });

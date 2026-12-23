@@ -31,10 +31,19 @@ export interface AccountDeletion {
   username: string | null;
   /** How long content is kept after a ban; only when that time is over and nobody asked (S1-E13-12). */
   kept_months?: number;
+  /** The same in days, for an account closed because nobody of that age can have one (S1-E2-32). */
+  kept_days?: number;
+  /** The day the ban ends, yyyy-mm-dd, when it was only for missing proof of age (S1-E2-32). */
+  ban_ends_on?: string;
+  /** True while an appeal against a closing for age is open: the whole deletion waits (S1-E2-32). */
+  waits_fully?: boolean;
 }
 
 /** Reads one email text by its path and fills its placeholders. */
 type ReadText = (path: string, values?: Record<string, string | number>) => string;
+
+/** Writes a day (yyyy-mm-dd) in words, in the letter's language. */
+type DayInWords = (day: string) => string;
 
 /**
  * The first paragraph: whose account it is, why we write and what is deleted on which day.
@@ -52,6 +61,11 @@ function whatIsDeleted(deletion: AccountDeletion, read: ReadText, date: string):
     const months = deletion.kept_months;
     return `${read('notificationEmails.accountDeletionTerm', { months, date })} ${what}`;
   }
+  // The account was closed because of age: the shorter time is over (S1-E2-32).
+  if (deletion.kept_days !== undefined) {
+    const days = deletion.kept_days;
+    return `${read('notificationEmails.accountDeletionTermDays', { days, date })} ${what}`;
+  }
   if (deletion.reference === null) return what;
   const reference = deletion.reference;
   return `${read('notificationEmails.accountDeletionRequest', { reference })} ${what}`;
@@ -65,7 +79,41 @@ function whatIsDeleted(deletion: AccountDeletion, read: ReadText, date: string):
  */
 function replyKeyOf(deletion: AccountDeletion, copy: AccountCopyLink | undefined): string {
   if (copy === undefined) return 'accountDeletionReplyParent';
-  return deletion.kept_months === undefined ? 'accountDeletionReply' : 'accountDeletionReplyTerm';
+  const hasAsked = deletion.kept_months === undefined && deletion.kept_days === undefined;
+  return hasAsked ? 'accountDeletionReply' : 'accountDeletionReplyTerm';
+}
+
+/**
+ * What waits for an open appeal, case or order: all of it for a closing for age, else only what it is
+ * about.
+ *
+ * @returns the text's key, or null when nothing waits
+ */
+function waitsKeyOf(deletion: AccountDeletion): string | null {
+  if (deletion.waits_fully === true) return 'accountDeletionWaitsFully';
+  return deletion.waits ? 'accountDeletionWaits' : null;
+}
+
+/**
+ * What is kept and for how long. A ban only for missing proof of age ends with the content, so there
+ * the letter names a day and no years (S1-E2-32; Laura, LEGAL, 23 Dec 2026).
+ *
+ * @returns the paragraph
+ */
+function whatIsKept(deletion: AccountDeletion, read: ReadText, dayInWords: DayInWords): string {
+  // A parent's letter gives no number and no date, the same for every ban, so nothing in it tells what
+  // the ban was for (Laura, LEGAL, and Nora, SAFETY, 23 Dec 2026).
+  const years = deletion.keep_years;
+  if (years === null || deletion.username !== null) {
+    return read('notificationEmails.accountDeletionKeptParent');
+  }
+  const banEnd = deletion.ban_ends_on;
+  if (banEnd === undefined) {
+    return read('notificationEmails.accountDeletionKept', { years });
+  }
+  // Both days are yyyy-mm-dd, so comparing the text compares the dates.
+  if (banEnd <= deletion.delete_on) return read('notificationEmails.accountDeletionBanToo');
+  return read('notificationEmails.accountDeletionKeptUntil', { date: dayInWords(banEnd) });
 }
 
 /**
@@ -74,28 +122,26 @@ function replyKeyOf(deletion: AccountDeletion, copy: AccountCopyLink | undefined
  * @param deletion - the planned deletion
  * @param copy - the link to the copy of the data; undefined in a parent's letter
  * @param read - the text reader in the letter's language
- * @param date - the day of the deletion, in words
+ * @param dayInWords - writes a day in words, in the letter's language
  * @returns one string for each paragraph
  */
 export function accountDeletionParagraphs(
   deletion: AccountDeletion,
   copy: AccountCopyLink | undefined,
   read: ReadText,
-  date: string,
+  dayInWords: DayInWords,
 ): string[] {
   const text = (key: string) => read(`notificationEmails.${key}`);
+  const waitsKey = waitsKeyOf(deletion);
   return [
     // Step 1: what goes, when, and that it is final.
-    whatIsDeleted(deletion, read, date),
+    whatIsDeleted(deletion, read, dayInWords(deletion.delete_on)),
     text('accountDeletionFinal'),
-    ...(deletion.waits ? [text('accountDeletionWaits')] : []),
+    ...(waitsKey === null ? [] : [text(waitsKey)]),
     // Step 2: the copy, because it has to be downloaded before that day.
     ...(copy === undefined ? [] : accountCopyParagraphs(copy, read)),
     // Step 3: what is kept, for how long and why (GDPR art. 12(4) and 13(2)(a)).
-    // A parent's letter gives no number and points to the Privacy notice, whatever the ban was for.
-    deletion.keep_years === null || deletion.username !== null
-      ? text('accountDeletionKeptParent')
-      : read('notificationEmails.accountDeletionKept', { years: deletion.keep_years }),
+    whatIsKept(deletion, read, dayInWords),
     // The text about evidence names the Privacy notice itself, so the general line isn't needed with it.
     text(deletion.keeps_evidence ? 'accountDeletionEvidence' : 'accountDeletionOther'),
     // Step 4: how to stop it, hurry it, object (art. 21) or complain (art. 77).

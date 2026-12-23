@@ -55,6 +55,24 @@ function SanctionMeta({ sanction }: { sanction: AccountSanction }) {
 }
 
 /**
+ * Why an account was closed because of age and, while the ban is live, what lifting it does (S1-E2-32):
+ * a member who can prove the date sends the document on the site, never by email.
+ *
+ * @returns the lines, or null for every other sanction
+ */
+function AgeReasonLines({ sanction }: { sanction: AccountSanction }) {
+  const { t } = useTranslation('moderation');
+  if (sanction.ageReason === null) return null;
+  const reason = t(`sanctions.age.reasons.${sanction.ageReason}`);
+  return (
+    <>
+      <p className="m-0 text-ink-muted">{`${t('sanctions.age.heading')}: ${reason}`}</p>
+      {sanction.isLive && <p className="m-0 text-ink-muted">{t('sanctions.age.lifting')}</p>}
+    </>
+  );
+}
+
+/**
  * One sanction and, while live, its Lift action.
  *
  * @returns a list item
@@ -73,6 +91,7 @@ function SanctionRow({ sanction, sanctions }: { sanction: AccountSanction; sanct
       </div>
       <SanctionMeta sanction={sanction} />
       <p className="m-0 text-ink-muted">{sanction.note}</p>
+      <AgeReasonLines sanction={sanction} />
       {sanction.isLive && !isLiftOpen && (
         <div>
           <Button variant="secondary" onClick={() => setIsLiftOpen(true)}>

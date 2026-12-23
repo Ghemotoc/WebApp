@@ -726,6 +726,25 @@ describe('the letter before the data of a banned account is deleted (S1-E13-11)'
     expect(romanian?.text).toContain('se păstrează 12 luni');
   });
 
+  it('says 30 days and what waits for an account closed because of age (S1-E2-32)', async () => {
+    const changes = { reference: null, kept_days: 30, waits: true, waits_fully: true };
+    const email = await letter(changes, 'en');
+    expect(email?.text).toContain('Its content is kept for 30 days. That time ends on 6 January');
+    expect(email?.text).toContain('Nothing is deleted until it is decided');
+    expect(email?.text).not.toContain('The rest is deleted on time');
+    expect(email?.text).toContain('for 3 years after the ban');
+    expect(email?.text).toContain('object to the deletion');
+    expect((await letter(changes, 'ro'))?.text).toContain('se păstrează 30 de zile');
+  });
+
+  it('names no years for a ban that ends with the content (S1-E2-32)', async () => {
+    const sameDay = await letter({ kept_months: 12, ban_ends_on: '2027-01-05' }, 'en');
+    expect(sameDay?.text).toContain('are deleted on the same day');
+    expect(sameDay?.text).not.toContain('3 years');
+    const later = await letter({ ban_ends_on: '2027-12-01' }, 'en');
+    expect(later?.text).toContain('We keep them until 1 December 2027');
+  });
+
   it('goes to a parent with the username and without the copy or how to hurry it', async () => {
     const email = await letter({ username: 'inkwolf', keep_years: null }, 'en', false);
     expect(email?.text).toContain('The account “inkwolf”');
@@ -735,6 +754,9 @@ describe('the letter before the data of a banned account is deleted (S1-E13-11)'
     // No number of years: five would tell the parent about a child image case.
     expect(email?.text).toContain('Section 5 of the Privacy notice says for how long');
     expect(email?.text).not.toMatch(/\d+ years/);
+    // Nor a date: the paragraph is the same for every ban (S1-E13-11; Laura, LEGAL).
+    const forAge = { username: 'inkwolf', keep_years: null, ban_ends_on: '2027-12-01' };
+    expect((await letter(forAge, 'en', false))?.text).toBe(email?.text);
   });
 });
 

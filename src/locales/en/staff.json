@@ -562,7 +562,8 @@
         "approve_username": "Done. The person can now save that name.",
         "correct_birthday": "Done. The birthday is saved.",
         "withdraw_parental_consent": "Done. The consent is withdrawn and the account is read-only.",
-        "withdraw_spotlight_consent": "Done. We no longer suggest this writer to other readers."
+        "withdraw_spotlight_consent": "Done. We no longer suggest this writer to other readers.",
+        "close_for_age": "Done. The account is closed because of age."
       },
       "dataRequests": "Data export and deletion: open a request in Data requests.",
       "message": "What we tell the person",
@@ -603,7 +604,11 @@
       "refused": "Not saved. The sanction may already exist, or a field is missing.",
       "unreachable": "Couldn’t reach our server. Try again.",
       "no_consent": "This account has no parental consent to withdraw.",
-      "no_spotlight": "This account has no yes to suggestions to withdraw."
+      "no_spotlight": "This account has no yes to suggestions to withdraw.",
+      "not_yet": "This isn’t in use yet.",
+      "proof_waiting": "A document waits. Decide it first in Manual age checks.",
+      "proof_not_due": "Too early: the person still has time to send proof of age.",
+      "unknown_reason": "Pick one of the reasons."
     },
     "notes": {
       "heading": "Staff notes",
@@ -789,6 +794,26 @@
         "not_allowed": "This role cannot send the link.",
         "unreachable": "The link could not be sent. Try again."
       }
+    },
+    "ageClosing": {
+      "open": "Close because of age",
+      "explain": "Use this when the date of birth is in doubt and no proof came, or when the person can’t have an account. The person gets the reason and a copy of the data by email, and can appeal.",
+      "reason": "Why",
+      "reasons": {
+        "proof_missing": "No proof of age arrived",
+        "date_false": "The date of birth is false",
+        "below_joining_age": "Below the joining age",
+        "parent_missing": "A parent or guardian must agree and hasn’t"
+      },
+      "kept": {
+        "proof_missing": "After 12 months the content, the ban and the scrambled email address are deleted together.",
+        "date_false": "The content is deleted after 12 months. The ban stays for 3 years.",
+        "below_joining_age": "The content and the profile are deleted after 30 days.",
+        "parent_missing": "The content and the profile are deleted after 30 days."
+      },
+      "messageHint": "Written in the language of the account. Add what fits this person. They get these words by email.",
+      "confirm": "Close the account",
+      "loadFailed": "Couldn’t load the form. Reload the page."
     }
   },
   "waitlist": {
@@ -1513,7 +1538,20 @@
     "forBirthDate": "Asked for by staff to correct a wrong date of birth.",
     "documentDate": "Date of birth on the document",
     "dateNeededNote": "Needed to confirm.",
-    "dateOptionalNote": "Only if the date on the account is wrong."
+    "dateOptionalNote": "Only if the date on the account is wrong.",
+    "waiting": {
+      "heading": "Accounts that wait for a decision",
+      "intro": "The age check failed and no proof came in 14 days, or the proof was refused. Nothing is deleted: the account stays read-only. Open the account and decide by the day in the list.",
+      "loadFailed": "Couldn’t load the accounts that wait. Reload the page.",
+      "openAccount": "Open the account of @{{handle}}",
+      "country": "Country",
+      "asked": "Proof asked",
+      "neverAsked": "Never asked",
+      "state": "State",
+      "proofMissing": "14 days without proof",
+      "other": "No open request",
+      "decideBy": "Decide by"
+    }
   },
   "teacherChecks": {
     "documentTitle": "Verify teachers",

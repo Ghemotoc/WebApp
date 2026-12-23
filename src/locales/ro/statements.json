@@ -77,12 +77,14 @@
       "picture_check": "imagini care nu sunt permise",
       "community_rules": "regulile comunității",
       "rating_rules": "clasificarea poveștilor",
-      "contest_rules": "regulamentul concursului"
+      "contest_rules": "regulamentul concursului",
+      "age_rules": "vârsta și acordul unui părinte"
     },
     "howFound": "Cum am aflat",
     "foundByPerson": "Cineva a raportat-o sau a văzut-o echipa. Un moderator a citit-o și a decis; niciun instrument automat nu a luat decizia.",
     "foundAutomatically": "Verificarea automată a imaginilor a semnalat-o. Un moderator s-a uitat și a decis; niciun instrument automat nu a luat decizia.",
-    "decidedAutomatically": "Site-ul a găsit și a decis asta automat. Un om citește fiecare contestație."
+    "decidedAutomatically": "Site-ul a găsit și a decis asta automat. Un om citește fiecare contestație.",
+    "ruleAge": "Termenii, secțiunea 2: {{rule}}"
   },
   "reports": {
     "heading": "Raportările trimise de tine",

@@ -79,10 +79,13 @@
     <string name="statements__decisions__rules__community_rules">the community guidelines</string>
     <string name="statements__decisions__rules__rating_rules">story ratings</string>
     <string name="statements__decisions__rules__contest_rules">the contest’s rules</string>
+    <string name="statements__decisions__rules__age_rules">age and a parent’s consent</string>
     <string name="statements__decisions__howFound">How we found it</string>
     <string name="statements__decisions__foundByPerson">Someone reported it or our team saw it. A moderator read it and decided; no automated tools made this decision.</string>
     <string name="statements__decisions__foundAutomatically">Our automatic picture check flagged it. A moderator looked and decided; no automated tools made this decision.</string>
     <string name="statements__decisions__decidedAutomatically">The site found and decided this automatically. A person reads every appeal.</string>
+    <!-- %1 = rule -->
+    <string name="statements__decisions__ruleAge">The Terms, section 2: %1$s</string>
     <string name="statements__reports__heading">Reports you sent</string>
     <string name="statements__reports__empty">You haven’t sent any reports.</string>
     <string name="statements__reports__status__waiting">Waiting for a moderator</string>

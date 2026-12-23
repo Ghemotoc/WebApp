@@ -226,6 +226,16 @@
       "suspension": "Suspendare",
       "ban": "Interdicție",
       "reporting_pause": "Raportare suspendată"
+    },
+    "age": {
+      "heading": "Închis din cauza vârstei",
+      "reasons": {
+        "proof_missing": "Nu a sosit nicio dovadă a vârstei",
+        "date_false": "Data nașterii este falsă",
+        "below_joining_age": "Sub vârsta de înscriere",
+        "parent_missing": "Un părinte sau tutore trebuie să fie de acord și nu a fost"
+      },
+      "lifting": "Ridicarea interdicției deschide contul doar pentru citit. Persoana are alte 14 zile ca să trimită pe site dovada vârstei sau acordul unui părinte. Nu cere niciodată un document prin email."
     }
   },
   "moderatedItem": {

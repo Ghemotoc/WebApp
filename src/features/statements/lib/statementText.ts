@@ -46,7 +46,7 @@ export function whatWeDidText(
 }
 
 /**
- * "The rule": our community guidelines or the law, with the rule's name.
+ * "The rule": our community guidelines, the Terms (age) or the law, with the rule's name.
  *
  * @param statement - the statement
  * @param t - the statements translator
@@ -56,6 +56,8 @@ export function ruleText(statement: StatementOfReasons, t: TFunction<'statements
   const rule = t(`decisions.rules.${statement.groundKey}`, {
     defaultValue: t('decisions.rules.community_rules'),
   });
+  // The age rules are in the Terms, not in the community guidelines (S1-E2-32).
+  if (statement.groundKey === 'age_rules') return t('decisions.ruleAge', { rule });
   return t(statement.ground === 'law' ? 'decisions.ruleLaw' : 'decisions.ruleTerms', { rule });
 }
 

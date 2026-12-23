@@ -364,7 +364,7 @@
       "ban": "The ban",
       "request": "Data request {{reference}}",
       "closing": "The person closed the account",
-      "twelve_months": "The content is deleted after 12 months"
+      "twelve_months": "The time limit for the content is near"
     }
   }
 }

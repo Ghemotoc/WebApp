@@ -163,7 +163,11 @@
     "appealOutcomeElsewhere": "You can also go to an out-of-court dispute body or to a court.",
     "appealOutcomeAccountOpen": "The account is open again.",
     "appealOutcomeDeleted": "The content was deleted on {{date}} and can’t be brought back.",
-    "appealOutcomeSignIn": "Log in: {{link}}"
+    "appealOutcomeSignIn": "Log in: {{link}}",
+    "accountDeletionTermDays": "This account was closed because of the age rules. Its content is kept for {{days}} days. That time ends on {{date}}.",
+    "accountDeletionWaitsFully": "There is an open appeal against the closing of the account. Nothing is deleted until it is decided.",
+    "accountDeletionKeptUntil": "What we keep: the ban and a scrambled form of the email address. We keep them until {{date}}. They keep a banned person from joining again.",
+    "accountDeletionBanToo": "The ban and the scrambled form of the email address are deleted on the same day."
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} asked you to agree to their {{productName}} account",
@@ -223,7 +227,13 @@
     "proofAction": "Send proof of age: {{link}}",
     "proofHelp": "Once you send it, the account stays while a person checks it.",
     "download": "To keep a copy of your stories and data, download it in Settings: {{downloadLink}}",
-    "help": "Need help? Reply to this email."
+    "help": "Need help? Reply to this email.",
+    "closingSubject": "Send proof of age by {{date}} to keep your account open",
+    "closingBody": "We asked for proof of age for your {{productName}} account and it hasn’t arrived. Without it, we close the account after {{date}}. Nothing is deleted on that day.",
+    "parentSubject": "A parent or guardian must agree by {{date}} to keep your account",
+    "parentBody": "Your {{productName}} account waits for a parent or guardian to agree. Without their yes, we delete the account and its stories after {{date}}.",
+    "parentAction": "Ask a parent or guardian: {{link}}",
+    "parentHelp": "Once they agree, the account stays and you can write again."
   },
   "supportTickets": {
     "acknowledgementSubject": "Request received [#{{number}}] · {{productName}}",

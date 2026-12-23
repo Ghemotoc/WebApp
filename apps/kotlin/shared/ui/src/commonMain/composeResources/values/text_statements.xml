@@ -79,10 +79,13 @@
     <string name="statements__decisions__rules__community_rules">regulile comunității</string>
     <string name="statements__decisions__rules__rating_rules">clasificarea poveștilor</string>
     <string name="statements__decisions__rules__contest_rules">regulamentul concursului</string>
+    <string name="statements__decisions__rules__age_rules">vârsta și acordul unui părinte</string>
     <string name="statements__decisions__howFound">Cum am aflat</string>
     <string name="statements__decisions__foundByPerson">Cineva a raportat-o sau a văzut-o echipa. Un moderator a citit-o și a decis; niciun instrument automat nu a luat decizia.</string>
     <string name="statements__decisions__foundAutomatically">Verificarea automată a imaginilor a semnalat-o. Un moderator s-a uitat și a decis; niciun instrument automat nu a luat decizia.</string>
     <string name="statements__decisions__decidedAutomatically">Site-ul a găsit și a decis asta automat. Un om citește fiecare contestație.</string>
+    <!-- %1 = rule -->
+    <string name="statements__decisions__ruleAge">Termenii, secțiunea 2: %1$s</string>
     <string name="statements__reports__heading">Raportările trimise de tine</string>
     <string name="statements__reports__empty">Nu ai trimis nicio raportare.</string>
     <string name="statements__reports__status__waiting">Așteaptă un moderator</string>

@@ -226,6 +226,16 @@
       "suspension": "Suspension",
       "ban": "Ban",
       "reporting_pause": "Reporting paused"
+    },
+    "age": {
+      "heading": "Closed because of age",
+      "reasons": {
+        "proof_missing": "No proof of age arrived",
+        "date_false": "The date of birth is false",
+        "below_joining_age": "Below the joining age",
+        "parent_missing": "A parent or guardian must agree and hasn’t"
+      },
+      "lifting": "Lifting the ban opens the account for reading only. The person has 14 new days to send proof of age or a parent’s yes on the site. Never ask for a document by email."
     }
   },
   "moderatedItem": {
