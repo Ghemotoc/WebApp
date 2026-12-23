@@ -11,6 +11,7 @@ import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -59,8 +60,17 @@ class SampleDatabase(private val person: String, private val live: LocalDatabase
             missing.add(question)
             return DataResult.Failure(DataProblem.ServerError)
         }
-        return DataResult.Success(read(answer, result))
+        return DataResult.Success(read(if (question.startsWith(FLAGS_QUESTION)) withCompanyButtons(answer) else answer, result))
     }
+
+    /** The local database keeps Google and Apple off for the older tests; the pictures show both. */
+    private fun withCompanyButtons(flags: JsonElement): JsonElement =
+        JsonArray(
+            flags.jsonArray.map { row ->
+                val isCompany = row.jsonObject["key"]?.jsonPrimitive?.content in COMPANY_FLAGS
+                if (isCompany) JsonObject(row.jsonObject + ("is_enabled" to JsonPrimitive(true))) else row
+            },
+        )
 
     /** Reads [answer]; a function that answers nothing is read as Unit. */
     @Suppress("UNCHECKED_CAST")
@@ -76,6 +86,10 @@ class SampleDatabase(private val person: String, private val live: LocalDatabase
 
     private companion object {
         const val SETTINGS_QUESTION = "settings?"
+        const val FLAGS_QUESTION = "feature_flags?"
+
+        /** Read by SignInCompaniesRepository. */
+        val COMPANY_FLAGS = setOf("social_login", "social_login_google", "social_login_apple")
 
         /** Looked up by MyProfileRepository and JoinRulesRepository. */
         val SETTINGS_THE_APP_READS = setOf("handle_change_days", "pen_name_change_days", "age_check_countries")

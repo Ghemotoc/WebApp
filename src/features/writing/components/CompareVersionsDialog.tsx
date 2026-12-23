@@ -4,8 +4,9 @@
  *
  * What it shows: the two versions side by side (stacked on phones), this device's on the left
  * and the other device's (the one the server has) on the right, each with its title, its words
- * and when it was saved, and a "Keep this one" button under each. Choosing one closes the
- * dialog; the screen then saves this device's text over the other, or loads the other one.
+ * and when it was saved, and a "Keep this one" button under each. Choosing one puts the other in
+ * History first (S1-E3-16); then the dialog closes and the screen saves this device's text over
+ * the other, or loads the other one. When History can't keep it, the dialog stays and says so.
  * It is a native <dialog>: focus stays inside, Escape closes it and nothing is chosen.
  * Who uses it: ChapterEditorPage. What it calls: api/chapters.ts → the writer's own chapter row,
  * read fresh when the dialog opens.
@@ -40,6 +41,10 @@ export interface CompareVersionsDialogProps {
   onKeepThisDevice: () => void;
   onKeepOther: (other: MyChapter) => void;
   onClose: () => void;
+  /** True while the version that loses goes in History (S1-E3-16). */
+  isPicking: boolean;
+  /** True when History couldn't keep it, so nothing changed. */
+  hasKeepFailed: boolean;
 }
 
 /** One column: a heading, the saved time, the title, the words and the button. */
@@ -48,6 +53,7 @@ function VersionColumn(props: {
   side: VersionSide;
   onKeep: () => void;
   headingId: string;
+  isPicking: boolean;
 }) {
   const { t, i18n } = useEditorTranslation();
   const savedLine =
@@ -71,10 +77,38 @@ function VersionColumn(props: {
           {props.side.text}
         </p>
       </div>
-      <Button onClick={props.onKeep} className="self-start">
+      <Button onClick={props.onKeep} disabled={props.isPicking} className="self-start">
         {t('compare.keepThis')}
       </Button>
     </section>
+  );
+}
+
+/** Both versions side by side (stacked on phones), each with its "Keep this one". */
+function VersionColumns(props: CompareVersionsDialogProps & { other: MyChapter }) {
+  const { t } = useEditorTranslation();
+  const { other } = props;
+  return (
+    <div className="flex flex-col gap-6 md:flex-row">
+      <VersionColumn
+        heading={t('compare.thisDevice')}
+        headingId="compare-this"
+        side={props.thisDevice}
+        onKeep={props.onKeepThisDevice}
+        isPicking={props.isPicking}
+      />
+      <VersionColumn
+        heading={t('compare.otherDevice')}
+        headingId="compare-other"
+        side={{
+          title: other.draftTitle,
+          text: markdownToPlainText(other.draftBody),
+          savedAt: other.draftSavedAt,
+        }}
+        onKeep={() => props.onKeepOther(other)}
+        isPicking={props.isPicking}
+      />
+    </div>
   );
 }
 
@@ -119,6 +153,10 @@ export function CompareVersionsDialog(props: CompareVersionsDialogProps) {
       ref={dialogRef}
       aria-labelledby="compare-heading"
       onClose={props.onClose}
+      // Escape waits while a pick runs, so nobody types into a text that is about to change.
+      onCancel={(event) => {
+        if (props.isPicking) event.preventDefault();
+      }}
       className="m-auto w-[min(94vw,960px)] rounded-card border border-border bg-surface p-6 text-ink shadow-card backdrop:bg-ink/40"
     >
       <div className="flex flex-col gap-4">
@@ -129,31 +167,18 @@ export function CompareVersionsDialog(props: CompareVersionsDialogProps) {
           {t('compare.heading')}
         </h2>
         <p className="m-0 type-body text-ink-muted">{t('compare.intro')}</p>
+        {props.hasKeepFailed && <Notice tone="error">{t('conflict.keepFailed')}</Notice>}
         {failed && <Notice tone="error">{t('compare.loadFailed')}</Notice>}
         {!failed && other === null && (
           <p className="m-0 type-body text-ink-muted">{t('compare.loading')}</p>
         )}
-        {other !== null && (
-          <div className="flex flex-col gap-6 md:flex-row">
-            <VersionColumn
-              heading={t('compare.thisDevice')}
-              headingId="compare-this"
-              side={props.thisDevice}
-              onKeep={props.onKeepThisDevice}
-            />
-            <VersionColumn
-              heading={t('compare.otherDevice')}
-              headingId="compare-other"
-              side={{
-                title: other.draftTitle,
-                text: markdownToPlainText(other.draftBody),
-                savedAt: other.draftSavedAt,
-              }}
-              onKeep={() => props.onKeepOther(other)}
-            />
-          </div>
-        )}
-        <Button variant="secondary" onClick={props.onClose} className="self-start">
+        {other !== null && <VersionColumns {...props} other={other} />}
+        <Button
+          variant="secondary"
+          onClick={props.onClose}
+          disabled={props.isPicking}
+          className="self-start"
+        >
           {t('compare.cancel')}
         </Button>
       </div>

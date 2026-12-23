@@ -86,16 +86,16 @@ class SignInRepositoryTest {
     fun anAccountForTheWebsiteOnlyIsSignedOutAgain() = runTest {
         val auth = FakeAuthCalls()
         val calls = database("my_app_access" to "\"website_only\"")
-        val result = SignInRepository(auth, calls).withCompany(SignInCompany.Google, "a token", nonce = null)
+        val result = SignInRepository(auth, calls).withCompanyReturn("$COMPANY_RETURN_ADDRESS?code=abc")
         assertEquals(SignInResult.WebsiteOnly, result)
-        assertEquals(listOf("company Google", "sign out"), auth.made)
+        assertEquals(listOf("company code abc", "sign out"), auth.made)
     }
 
     @Test
-    fun aNewAppleAccountGoesOnToJoin() = runTest {
+    fun aNewGoogleOrAppleAccountGoesOnToJoin() = runTest {
         val auth = FakeAuthCalls()
         val calls = database("my_app_access" to "\"not_joined\"")
-        val result = SignInRepository(auth, calls).withCompany(SignInCompany.Apple, "a token", nonce = "n")
+        val result = SignInRepository(auth, calls).withCompanyReturn("$COMPANY_RETURN_ADDRESS?code=abc")
         assertEquals(SignInResult.NeedsToJoin, result)
         assertFalse("sign out" in auth.made)
     }

@@ -23,19 +23,6 @@ import { PopularInNote } from './PopularInNote';
 import { PopularInSelect } from './PopularInSelect';
 
 /**
- * The note under the heading, only when the country asked for had too few ranked stories, so the
- * row doesn't keep an empty space above it the rest of the time.
- *
- * @param props.request - the row's list
- * @returns the note, or nothing
- */
-function PopularNoteToolbar({ request }: { request: ListRequest }) {
-  // The same cached list as the shelf, so this asks the server for nothing more.
-  const { shelf } = useStoryShelf(request);
-  return <PopularInNote request={request} rankedCountry={shelf?.popularIn} />;
-}
-
-/**
  * The row for one country. Board A04 (NEWLOOK-4) puts "Popular in" and its drop-down in the
  * heading row, before "View 54"; the note, when there is one, sits under the heading.
  *
@@ -65,7 +52,10 @@ function PopularRow({
       headerAction={
         <PopularInSelect id="discover-popular-in" value={country} onChange={onChange} />
       }
-      toolbar={fellBack ? <PopularNoteToolbar request={request} /> : undefined}
+      // The note gets the answer it speaks about, so it doesn't ask for the list again.
+      toolbar={
+        fellBack ? <PopularInNote request={request} rankedCountry={shelf.popularIn} /> : undefined
+      }
     />
   );
 }

@@ -1,6 +1,6 @@
 /**
- * LegalSectionCard: one numbered section of a legal document (story S1-E14-01; board J08 of the
- * user stories, bundle 10).
+ * LegalSectionCard: one part of a legal document, numbered or not (story S1-E14-01; board J08 of
+ * the user stories, bundle 10).
  *
  * Board values (J08-Legal, NEWLOOK-12b; kit `.setcard.lgpart`): each part is a box with the heading
  * "1. Who runs the site", the short version first on the white inner box under the label "In short"
@@ -13,8 +13,9 @@
  * when the address names it.
  * Drafting notes stay off the page (AUDIT-1, Robert, 28 Nov 2026: "internal notes in public text,
  * hide them now; the lawyer review is separate"): no "Proposed section" or "After the invited test"
- * label, no "draft for lawyer review" on the fold, and a note without a number (the drafts'
- * "Proposed additional sections" introduction) isn't shown.
+ * label, no "draft for lawyer review" on the fold, and a drafting note (the drafts' "Proposed
+ * additional sections" introduction) isn't shown. Every other part without a number is approved
+ * text and shows where it stands, such as "What we believe" before section 1 (S1-E14-10).
  * A numbered section short enough to need no summary (Terms 1.0, section 13; Community guidelines
  * 1.0, section 5) shows its whole text at once, without a fold (LEGAL-PLAIN-1, 23 Dec 2026).
  * Who uses it: LegalDocumentView, once per section.
@@ -125,8 +126,8 @@ export function LegalSectionCard({ section, textLanguage }: LegalSectionCardProp
   const titleId = useId();
   const anchor = section.number === null ? null : `section-${section.number}`;
   const { sectionRef, isNamed } = useScrollWhenNamed(anchor);
-  // A note between sections, without a number, is a drafting note (AUDIT-1): it stays off the page.
-  if (section.number === null) return null;
+  // A drafting note stays off the page (AUDIT-1).
+  if (section.isDraftingNote) return null;
   const hasShortVersion = section.shortMarkdown !== '';
 
   return (
@@ -136,7 +137,7 @@ export function LegalSectionCard({ section, textLanguage }: LegalSectionCardProp
       aria-labelledby={titleId}
       className="flex min-w-0 scroll-mt-6 flex-col gap-3 rounded-card bg-surface px-6 py-6"
     >
-      {/* Step 1: the numbered heading, as on the board ("1. Who we are"). */}
+      {/* Step 1: the heading, with its number when it has one ("1. Who we are"), as on the board. */}
       <h3
         id={titleId}
         {...languageAttributes(textLanguage)}

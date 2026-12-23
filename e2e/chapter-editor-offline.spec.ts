@@ -9,7 +9,8 @@
  *   (design books item 13, "Small moments"; user story 5.5);
  * - two devices: the second save is a conflict with "Keep this version" and "Compare versions";
  *   Compare shows both versions side by side, "Keep this one" on the other device's loads it;
- *   "Keep this version" saves this device's words over the other's;
+ *   "Keep this version" saves this device's words over the other's; the version that isn't picked
+ *   goes in History first, and nothing changes when it can't (S1-E3-16);
  * - pasting from Word keeps headings, bold, italic, lists and links, nothing else;
  * - the compare dialog passes axe at 390 and 1440 px.
  * Test data: chapters made in SQL on the seed story "Stația meteo"; deleted after.
@@ -72,6 +73,15 @@ async function typeAndLeave(page: Page, words: string) {
   await page.keyboard.press('Control+End');
   await page.keyboard.type(words);
   await page.getByRole('textbox', { name: 'Chapter title' }).focus();
+}
+
+/** How many versions in the chapter's History hold exactly these words. */
+function versionsSaying(code: string, words: string): string {
+  return runSql(
+    `select count(*) from public.chapter_revisions
+     join public.chapters on chapters.id = chapter_revisions.chapter_id
+     where chapters.code = '${code}' and chapter_revisions.body = '${words}'`,
+  );
 }
 
 /** The stored body of a chapter. */
@@ -155,6 +165,7 @@ test.describe('the chapter editor offline, in a conflict and on paste (S1-E3-02b
       .first()
       .click();
     const dialog = phonePage.getByRole('dialog', { name: 'Compare versions' });
+    await expect(dialog).toContainText('The other stays in History.');
     const thisDevice = dialog.getByRole('region', { name: 'This device' });
     const otherDevice = dialog.getByRole('region', { name: 'The other device' });
     await expect(thisDevice).toContainText('De pe telefon.');
@@ -179,8 +190,19 @@ test.describe('the chapter editor offline, in a conflict and on paste (S1-E3-02b
       ).toEqual([]);
     }
 
+    // History can't keep this device's words: nothing changes and the dialog says so (S1-E3-16).
+    const keepAddress = '**/rest/v1/rpc/keep_unpicked_chapter_version';
+    await phonePage.route(keepAddress, (route) =>
+      route.fulfill({ status: 500, body: '{"message":"broken on purpose"}' }),
+    );
+    await otherDevice.getByRole('button', { name: 'Keep this one' }).click();
+    await expect(dialog).toContainText('Couldn’t put the other version in History');
+    await expect(phonePage.locator('[aria-label="Chapter text"]')).toContainText('De pe telefon.');
+    await phonePage.unroute(keepAddress);
+
     await otherDevice.getByRole('button', { name: 'Keep this one' }).click();
     await expect(dialog).toBeHidden();
+    expect(versionsSaying(code, 'Început. De pe telefon.')).toBe('1');
     const text = phonePage.getByRole('textbox', { name: 'Chapter text' });
     await expect(text).toContainText('De pe laptop.');
     await expect(text).not.toContainText('De pe telefon.');
@@ -209,6 +231,8 @@ test.describe('the chapter editor offline, in a conflict and on paste (S1-E3-02b
     await phonePage.getByRole('button', { name: 'Keep this version' }).click();
     await expect(saveStatus(phonePage)).toHaveText(/Saved at \d/);
     expect(storedBody(code)).toBe('Început. De pe telefon.');
+    // The laptop's words stay in History, although an automatic version was kept a moment ago.
+    expect(versionsSaying(code, 'Început. De pe laptop.')).toBe('1');
     await laptop.close();
     await phone.close();
   });

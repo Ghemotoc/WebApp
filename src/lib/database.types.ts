@@ -17902,7 +17902,20 @@ export type Database = {
       };
       jsonb_values_text: { Args: { document: Json }; Returns: string };
       keep_abuse_image_addresses: { Args: { target_evidence_id: string }; Returns: undefined };
+      keep_chapter_words: {
+        Args: {
+          kept_body: string;
+          kept_title: string;
+          target_chapter_id: string;
+          writer_id: string;
+        };
+        Returns: boolean;
+      };
       keep_setting: { Args: { default_value: number; setting_key: string }; Returns: number };
+      keep_unpicked_chapter_version: {
+        Args: { chapter_code: string; unpicked_body?: string; unpicked_title?: string };
+        Returns: Json;
+      };
       landing_about_lines_problems: {
         Args: {
           block: Json;

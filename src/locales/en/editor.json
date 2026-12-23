@@ -56,7 +56,7 @@
     "saving": "Saving…",
     "savedJustNow": "Saved now.",
     "savedAt": "Saved at {{time}}.",
-    "conflict": "Changed on another device. Saving paused so nothing is lost. Choose a version to keep.",
+    "conflict": "Changed on another device. Saving paused so nothing is lost. Choose a version to keep. The other stays in History.",
     "failed": "Not saved yet. Retrying in 10 seconds; the text stays on this device.",
     "notActive": "This account can’t save chapters yet.",
     "offline": "Saved on this device. Syncs when back online.",
@@ -145,11 +145,12 @@
   },
   "conflict": {
     "keepMine": "Keep this version",
-    "compare": "Compare versions"
+    "compare": "Compare versions",
+    "keepFailed": "Couldn’t put the other version in History, so nothing changed. Both are still here. Try again."
   },
   "compare": {
     "heading": "Compare versions",
-    "intro": "Pick the version to keep. The other is replaced.",
+    "intro": "Pick the version to keep. The other stays in History.",
     "thisDevice": "This device",
     "otherDevice": "The other device",
     "savedAt": "Saved {{time}}",

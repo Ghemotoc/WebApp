@@ -197,6 +197,18 @@ data class MarketsRow(
     @SerialName("updated_at") val updatedAt: String,
 )
 
+/** A row of the moods table. */
+@Serializable
+data class MoodsRow(
+    @SerialName("created_at") val createdAt: String,
+    @SerialName("id") val id: String,
+    @SerialName("name_en") val nameEn: String,
+    @SerialName("name_ro") val nameRo: String,
+    @SerialName("position") val position: Double,
+    @SerialName("slug") val slug: String,
+    @SerialName("updated_at") val updatedAt: String,
+)
+
 /** A row of the profiles table. */
 @Serializable
 data class ProfilesRow(

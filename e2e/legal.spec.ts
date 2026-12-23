@@ -1,11 +1,13 @@
 /**
- * The Legal centre in a real browser (story S1-E14-01).
+ * The Legal centre in a real browser (stories S1-E14-01 and S1-E14-10).
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (the local Supabase is started first).
  * What it proves:
  * - a signed-out visitor reaches the terms, privacy notice and guidelines from the footer, in
  *   Romanian and in English, with no "Draft" label, version history or drafting notes (AUDIT-1;
  *   Robert, 9 Dec 2026);
+ * - every approved word shows, also without JavaScript, in the address's own language, and the
+ *   cookies address opens the cookies section (S1-E14-10);
  * - after a new important version of the terms, adult_writer sees "We've updated our Terms", can
  *   still read, accepts, and the notice goes;
  * - axe finds no serious issue and nothing scrolls sideways at 390, 768 and 1440 px.
@@ -87,6 +89,60 @@ test('each document opens from the list of documents, and English is one choice 
     page,
     /no story may describe sexual activity involving anyone under 18/,
   );
+});
+
+test.describe('every approved word, in the address’s own language (S1-E14-10)', () => {
+  /** The unnumbered part that opens a document, and the document's first numbered section. */
+  const openingParts = [
+    { path: '/legal/terms', language: 'en-GB', opening: 'What we believe' },
+    { path: '/ro/legal/terms', language: 'ro-RO', opening: 'Ce credem' },
+    { path: '/legal/guidelines', language: 'en-GB', opening: 'Why we have rules' },
+    { path: '/ro/legal/guidelines', language: 'ro-RO', opening: 'De ce avem reguli' },
+  ];
+
+  for (const { path, language, opening } of openingParts) {
+    test(`${path} shows "${opening}" before section 1, with and without JavaScript`, async ({
+      browser,
+      request,
+    }) => {
+      // Step 1: the first HTML, which a crawler and a browser without JavaScript read.
+      const html = await (await request.get(path)).text();
+      expect(html).toContain(`<html lang="${language.slice(0, 2)}">`);
+      expect(html).toContain(opening);
+      expect(html).not.toContain('{{');
+      expect(html).not.toMatch(/Proposed additional sections|Secțiuni suplimentare propuse/);
+      // Step 2: the page itself; the sections' headings are the third level.
+      const context = await browser.newContext({ locale: language });
+      const page = await context.newPage();
+      await page.goto(path);
+      const headings = page.getByRole('main').getByRole('heading', { level: 3 });
+      await expect(headings.filter({ hasText: opening })).toBeVisible();
+      const titles = await headings.allInnerTexts();
+      const firstNumbered = titles.findIndex((title) => title.startsWith('1. '));
+      expect(titles.indexOf(opening)).toBeGreaterThanOrEqual(0);
+      expect(titles.indexOf(opening)).toBeLessThan(firstNumbered);
+      await context.close();
+    });
+  }
+
+  test('a visitor whose browser reads Romanian ends on the Romanian text', async ({ page }) => {
+    await page.goto('/legal/terms');
+    await expect(page).toHaveURL(/\/ro\/legal\/terms$/);
+    await expect(
+      page.getByRole('heading', { level: 2, name: 'Termeni de utilizare' }),
+    ).toHaveAttribute('lang', 'ro');
+  });
+
+  test('the cookies address opens the cookies section of the privacy notice', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ locale: 'en-GB' });
+    const page = await context.newPage();
+    await page.goto('/legal/cookies');
+    await expect(page).toHaveURL(/\/legal\/privacy#section-7$/);
+    await expect(page.locator('#section-7')).toBeInViewport();
+    await context.close();
+  });
 });
 
 test.describe('after a new important version of the terms', () => {

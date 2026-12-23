@@ -63,10 +63,11 @@ function loadedVersions(versions: LegalVersion[]) {
 /** Opens the Legal centre at an address. */
 function openLegalCentre(path: string, language: 'ro' | 'en' = 'en') {
   const router = createMemoryRouter(
-    [{ path: '/legal/:documentSlug', element: <LegalCentrePage /> }],
-    {
-      initialEntries: [path],
-    },
+    ['/legal/:documentSlug', '/ro/legal/:documentSlug'].map((address) => ({
+      path: address,
+      element: <LegalCentrePage />,
+    })),
+    { initialEntries: [path] },
   );
   return renderWithProviders(<RouterProvider router={router} />, language);
 }
@@ -139,6 +140,14 @@ describe('LegalCentrePage', () => {
     expect(screen.getByRole('link', { name: 'Privacy notice' })).not.toHaveAttribute(
       'aria-current',
     );
+  });
+
+  it('keeps the reader on Romanian addresses at a Romanian address (S1-E14-10)', () => {
+    loadedVersions([version('en'), version('ro')]);
+    openLegalCentre('/ro/legal/terms', 'ro');
+    const terms = screen.getByRole('link', { name: 'Termeni' });
+    expect(terms).toHaveAttribute('href', '/ro/legal/terms');
+    expect(terms).toHaveAttribute('aria-current', 'page');
   });
 
   it('says plainly when the page could not load, and offers to try again', () => {

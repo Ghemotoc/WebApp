@@ -38155,9 +38155,8 @@ begin
   ) then
     return new;
   end if;
-  -- Step 5: keep the words as they stood until now.
-  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
-  values (new.id, new.user_id, caller_id, 'autosave', old.draft_title, old.draft_body);
+  -- Step 5: keep the words as they stood until now, once.
+  perform public.keep_chapter_words(new.id, new.user_id, old.draft_title, old.draft_body);
   return new;
 end;
 $$;
@@ -38167,6 +38166,47 @@ ALTER FUNCTION "public"."keep_chapter_autosave"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."keep_chapter_autosave"() IS 'Trigger: keeps the words a writer''s own save replaces as an autosave revision, at most once every 10 minutes (NEWLOOK-7b, board D20).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."keep_chapter_words"("target_chapter_id" "uuid", "writer_id" "uuid", "kept_title" "text", "kept_body" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  same_words public.chapter_revisions;
+begin
+  -- Step 1: look for the same words among the versions History lists.
+  select listed.* into same_words
+  from (
+    select * from public.chapter_revisions
+    where chapter_revisions.chapter_id = target_chapter_id
+      and chapter_revisions.created_at > now() - interval '90 days'
+    order by chapter_revisions.created_at desc
+    limit 50
+  ) as listed
+  where listed.title = kept_title and listed.body = kept_body
+  order by listed.created_at desc
+  limit 1;
+  -- Step 2: new words become a new version.
+  if same_words.id is null then
+    insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
+    values (target_chapter_id, writer_id, writer_id, 'autosave', kept_title, kept_body);
+    return true;
+  end if;
+  -- Step 3: the same words again: an automatic version starts its 90 days anew.
+  if same_words.reason = 'autosave' then
+    update public.chapter_revisions set created_at = now() where chapter_revisions.id = same_words.id;
+  end if;
+  return false;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_chapter_words"("target_chapter_id" "uuid", "writer_id" "uuid", "kept_title" "text", "kept_body" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."keep_chapter_words"("target_chapter_id" "uuid", "writer_id" "uuid", "kept_title" "text", "kept_body" "text") IS 'Puts a chapter''s words in History as an automatic version, never twice; true when a version was added. Called by keep_chapter_autosave() and keep_unpicked_chapter_version() (S1-E3-16).';
 
 
 
@@ -38326,6 +38366,70 @@ ALTER FUNCTION "public"."keep_story_genres_within_rating"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."keep_story_genres_within_rating"() IS 'Trigger: an 18+ genre comes off a story that isn''t rated 18+ (S1-E3-01, rule 18).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text" DEFAULT NULL::"text", "unpicked_body" "text" DEFAULT NULL::"text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  chapter public.chapters;
+  keeps_saved_draft boolean := unpicked_title is null and unpicked_body is null;
+  kept_title text;
+  kept_body text;
+begin
+  -- Step 1: a signed-in writer who may write (is_active_member, S1-E1-02).
+  if caller_id is null then
+    raise exception 'Sign in to keep a version.' using errcode = 'insufficient_privilege';
+  end if;
+  if not public.is_active_member() then
+    return jsonb_build_object('status', 'not_active');
+  end if;
+  -- Step 2: their own live chapter, locked so two calls at once can't keep the same words twice.
+  select * into chapter from public.chapters
+  where chapters.code = chapter_code and chapters.user_id = caller_id and chapters.deleted_at is null
+  for update;
+  if not found then
+    return jsonb_build_object('status', 'not_found');
+  end if;
+  -- Step 3: the words that lose: the saved draft, or this device's text under a save's rules.
+  if keeps_saved_draft then
+    kept_title := chapter.draft_title;
+    kept_body := chapter.draft_body;
+  else
+    kept_title := public.normalise_romanian_letters(
+      regexp_replace(btrim(coalesce(unpicked_title, '')), '\s+', ' ', 'g'));
+    if char_length(kept_title) > 200 then
+      raise exception 'A chapter title can have at most 200 characters (TITLES-1).' using errcode = 'check_violation';
+    end if;
+    kept_body := public.check_chapter_text(coalesce(unpicked_body, ''));
+    perform public.check_chapter_pictures(kept_body, caller_id);
+    perform public.check_chapter_embeds(kept_body, caller_id);
+  end if;
+  -- Step 4: nothing to keep, or the draft already says the same.
+  if btrim(coalesce(kept_title, '')) = '' and btrim(coalesce(kept_body, '')) = '' then
+    return jsonb_build_object('status', 'nothing_to_keep');
+  end if;
+  if not keeps_saved_draft and kept_title = chapter.draft_title and kept_body = chapter.draft_body then
+    return jsonb_build_object('status', 'already_kept');
+  end if;
+  -- Step 5: the hourly limit, so nobody can fill History with it (S1-E10-12).
+  perform public.take_rate_limit('chapter_pick');
+  -- Step 6: into History, once.
+  if public.keep_chapter_words(chapter.id, caller_id, kept_title, kept_body) then
+    return jsonb_build_object('status', 'kept');
+  end if;
+  return jsonb_build_object('status', 'already_kept');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text") IS 'Keeps the version a writer didn''t pick in the chapter''s History, before the pick is applied: the saved draft when title and body are left out, else the given words: {status: kept | already_kept | nothing_to_keep | not_active | not_found} (S1-E3-16).';
 
 
 
@@ -97077,6 +97181,10 @@ REVOKE ALL ON FUNCTION "public"."keep_chapter_autosave"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."keep_chapter_words"("target_chapter_id" "uuid", "writer_id" "uuid", "kept_title" "text", "kept_body" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."keep_furthest_reading_place"() FROM PUBLIC;
 
 
@@ -97090,6 +97198,11 @@ REVOKE ALL ON FUNCTION "public"."keep_sign_up_sketch"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."keep_story_genres_within_rating"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."keep_unpicked_chapter_version"("chapter_code" "text", "unpicked_title" "text", "unpicked_body" "text") TO "authenticated";
 
 
 

@@ -6,17 +6,20 @@
 package tech.ghemotoc.ui.reader
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -28,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -35,14 +39,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import tech.ghemotoc.core.api.ChapterAnswer
-import tech.ghemotoc.ui.components.BarButton
 import tech.ghemotoc.ui.components.MenuLine
+import tech.ghemotoc.ui.components.MoreOptionsButton
 import tech.ghemotoc.ui.components.ScreenTopBar
 import tech.ghemotoc.ui.resources.Res
 import tech.ghemotoc.ui.resources.appReader__about
 import tech.ghemotoc.ui.resources.appReader__contents
 import tech.ghemotoc.ui.resources.appReader__textButton
-import tech.ghemotoc.ui.resources.appStory__moreOptions
 import tech.ghemotoc.ui.resources.reading__storyPage__reportShort
 import tech.ghemotoc.ui.resources.sharing__button__button
 import tech.ghemotoc.ui.theme.GhemotocIcons
@@ -66,7 +69,7 @@ private const val TEXT_SIGN = "Aa"
 /** Back, the chapter's name, the text settings and the menu. */
 @Composable
 internal fun ReaderBar(chapter: ChapterAnswer, pageColour: Color, actions: ReaderActions) {
-    ScreenTopBar(titleOf(chapter), chapter.story.title, background = pageColour) {
+    ScreenTopBar(titleOf(chapter), chapter.story.title, chapter.story.languageCode, pageColour) {
         val spokenName = stringResource(Res.string.appReader__textButton)
         IconButton(actions.openText, Modifier.size(48.dp).semantics { contentDescription = spokenName }) {
             Text(
@@ -86,7 +89,7 @@ private fun ReaderMenu(chapter: ChapterAnswer, actions: ReaderActions) {
     var isOpen by remember { mutableStateOf(false) }
     val close = { isOpen = false }
     Box {
-        BarButton(GhemotocIcons.More, stringResource(Res.string.appStory__moreOptions), onClick = { isOpen = true })
+        MoreOptionsButton { isOpen = true }
         DropdownMenu(expanded = isOpen, onDismissRequest = close, containerColor = GhemotocTokens.colors.paper) {
             MenuLine(stringResource(Res.string.appReader__contents), GhemotocIcons.List, close, onPick = actions.openContents)
             MenuLine(stringResource(Res.string.appReader__about), GhemotocIcons.Info, close, onPick = actions.openAbout)
@@ -100,29 +103,37 @@ private fun ReaderMenu(chapter: ChapterAnswer, actions: ReaderActions) {
 }
 
 /**
- * The line that fills as the reader goes, and the minutes left. The line stays empty over a first
- * part: the end of what a visitor can read is not the end of the chapter.
+ * The line that fills as the reader goes, with the minutes left beside it.
  *
- * @param isWhole false while the bars are hidden: only the thin line stays (board X11).
+ * @param isWhole false while the bars are hidden: only a thin line at the edge stays (board X11).
  */
 @Composable
 internal fun ReaderFoot(chapter: ChapterAnswer, percent: Int, pageColour: Color, isWhole: Boolean, modifier: Modifier = Modifier) {
-    val colors = GhemotocTokens.colors
+    // Empty over a first part: the end of what a visitor can read is not the end of the chapter.
     val shownPercent = if (chapter.isFirstPartOnly) 0 else percent
-    Column(
-        modifier.fillMaxWidth().background(pageColour)
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)),
-    ) {
-        Box(Modifier.fillMaxWidth().height(3.dp).background(colors.track)) {
-            Box(Modifier.fillMaxWidth(shownPercent / FULLY_READ.toFloat()).height(3.dp).background(colors.progressFrom))
-        }
+    Box(modifier.fillMaxWidth().background(pageColour).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))) {
         if (isWhole) {
-            Text(
-                progressWords(chapter, percent),
-                Modifier.align(Alignment.CenterHorizontally).padding(vertical = 10.dp),
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.meta,
-            )
+            Row(
+                Modifier.fillMaxWidth()
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                    .heightIn(min = 44.dp).padding(horizontal = 24.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                ProgressLine(shownPercent, Modifier.weight(1f).clip(RoundedCornerShape(2.dp)))
+                Text(progressWords(chapter, percent), style = MaterialTheme.typography.bodySmall, color = GhemotocTokens.colors.meta)
+            }
+        } else {
+            ProgressLine(shownPercent, Modifier.fillMaxWidth())
         }
+    }
+}
+
+/** The line, filled as far as the reader has come. */
+@Composable
+private fun ProgressLine(percent: Int, modifier: Modifier) {
+    val colors = GhemotocTokens.colors
+    Box(modifier.height(3.dp).background(colors.border)) {
+        Box(Modifier.fillMaxWidth(percent / FULLY_READ.toFloat()).height(3.dp).background(colors.progressFrom))
     }
 }

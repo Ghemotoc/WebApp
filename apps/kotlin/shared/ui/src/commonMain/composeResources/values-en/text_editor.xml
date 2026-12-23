@@ -52,7 +52,7 @@
     <string name="editor__saving__savedJustNow">Saved now.</string>
     <!-- %1 = time -->
     <string name="editor__saving__savedAt">Saved at %1$s.</string>
-    <string name="editor__saving__conflict">Changed on another device. Saving paused so nothing is lost. Choose a version to keep.</string>
+    <string name="editor__saving__conflict">Changed on another device. Saving paused so nothing is lost. Choose a version to keep. The other stays in History.</string>
     <string name="editor__saving__failed">Not saved yet. Retrying in 10 seconds; the text stays on this device.</string>
     <string name="editor__saving__notActive">This account can’t save chapters yet.</string>
     <string name="editor__saving__offline">Saved on this device. Syncs when back online.</string>
@@ -144,8 +144,9 @@
     <string name="editor__errors__footnoteTooLong">Footnotes stop at 600 characters.</string>
     <string name="editor__conflict__keepMine">Keep this version</string>
     <string name="editor__conflict__compare">Compare versions</string>
+    <string name="editor__conflict__keepFailed">Couldn’t put the other version in History, so nothing changed. Both are still here. Try again.</string>
     <string name="editor__compare__heading">Compare versions</string>
-    <string name="editor__compare__intro">Pick the version to keep. The other is replaced.</string>
+    <string name="editor__compare__intro">Pick the version to keep. The other stays in History.</string>
     <string name="editor__compare__thisDevice">This device</string>
     <string name="editor__compare__otherDevice">The other device</string>
     <!-- %1 = time -->

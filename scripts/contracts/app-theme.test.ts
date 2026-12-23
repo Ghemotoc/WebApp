@@ -8,6 +8,7 @@ import {
   circlePath,
   drawingShapes,
   iconsOfFile,
+  readBrandLogo,
   kotlinIconName,
   readAppIcons,
   rectanglePath,
@@ -106,6 +107,19 @@ describe('app icons', () => {
       expect(icons.has(name)).toBe(true);
     expect(icons.get('profile')).toEqual(icons.get('person'));
     expect(kotlinIconName('openBook')).toBe('OpenBook');
+  });
+
+  it("keeps a company logo's own colours, and refuses a file it can't draw whole", () => {
+    const start = '<svg viewBox="0 0 48 24" aria-hidden="true">';
+    const logo = readBrandLogo(`${start}<path fill="#ea4335" d="M1 1h2z"/></svg>`);
+    expect(logo).toEqual({
+      width: 48,
+      height: 24,
+      shapes: [{ colour: 'EA4335', pathData: 'M1 1h2z' }],
+    });
+    expect(() =>
+      readBrandLogo(`${start}<path fill="#ea4335" d="M1 1z"/><circle r="2"/></svg>`),
+    ).toThrow('filled paths only');
   });
 
   it('writes the iPhone tab image sets as template vectors', () => {

@@ -19,6 +19,7 @@
 import { lazy, type ReactNode } from 'react';
 
 import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
+import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
 import { formatCalendarDate } from '@/lib/local-time';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
 import { safeLandingLink } from '@/schemas/landingPages';
@@ -158,12 +159,13 @@ function WhoCanEnter({ block, language }: BlockProps) {
  */
 function Rules({ block, language }: BlockProps) {
   const body = wordsOf(block, language, 'body');
+  const linkTo = useWebsiteLink();
   return (
     <section className="flex flex-col gap-3">
       <h2 className="m-0 type-h2 text-ink-heading">{wordsOf(block, language, 'heading')}</h2>
       {body !== '' && <CmsMarkdown markdown={body} language={language} />}
       <a
-        href={safeLandingLink(block.link)}
+        href={linkTo(safeLandingLink(block.link))}
         className="inline-flex min-h-11 w-fit items-center font-semibold text-link underline"
       >
         {wordsOf(block, language, 'link_label')}

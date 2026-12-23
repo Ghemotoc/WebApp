@@ -54,6 +54,10 @@ kotlin {
             implementation(libs.coil.compose)
             implementation(libs.coil.network.ktor3)
         }
+        // The browser tab for Continue with Google and Apple (APPS-SOCIAL-1); iOS has its own sheet.
+        androidMain.dependencies {
+            implementation(libs.androidx.browser)
+        }
     }
 }
 
