@@ -143,7 +143,7 @@
     "settingsHeading": "Limbă",
     "settingsIntro": "Butoane, meniuri și e-mailuri. Se aplică pe orice dispozitiv.",
     "settingsLegend": "Limba interfeței",
-    "settingsNote": "Fără cont, site-ul se deschide în limba țării: română în România și Republica Moldova, engleză în rest. Fiecare poveste are limba aleasă de autor.",
+    "settingsNote": "La prima vizită, site-ul se deschide în limba browserului sau în engleză, dacă site-ul nu are acea limbă. Fiecare poveste are limba aleasă de autor.",
     "readingHeading": "Limbile în care citesc",
     "readingIntro": "Citește și paginile de genuri arată povești în aceste limbi. Niciuna aleasă: {{interface}} și engleză.",
     "readingIntroEnglish": "Citește și paginile de genuri arată povești în aceste limbi. Niciuna aleasă: engleză.",

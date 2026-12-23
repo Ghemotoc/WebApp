@@ -6,7 +6,7 @@
     <string name="parentConsent__band__lead">Un părinte sau tutore își dă acordul înainte de publicare, comentarii, postări și mesaje. Cititul merge între timp.</string>
     <string name="parentConsent__documentTitle">Roagă un părinte sau tutore</string>
     <string name="parentConsent__heading">Roagă un părinte sau tutore</string>
-    <string name="parentConsent__intro">Sub 16 ani: un părinte sau tutore trebuie să fie de acord. Îi trimitem un link pe email.</string>
+    <string name="parentConsent__intro">Un părinte sau tutore trebuie să fie de acord. Îi trimitem un link pe email.</string>
     <string name="parentConsent__emailLabel">Email</string>
     <string name="parentConsent__languageLabel">Limba emailului</string>
     <string name="parentConsent__languages__ro">Română</string>
@@ -48,7 +48,7 @@
     <!-- %1 = productName -->
     <string name="parentConsent__parent__heading">Copilul tău vrea să intre pe %1$s</string>
     <!-- %1 = handle, %2 = email, %3 = year -->
-    <string name="parentConsent__parent__intro">@%1$s (%2$s) te-a numit părinte sau tutore. A dat %3$s ca an al nașterii și a trecut verificarea vârstei. Contul rămâne limitat până răspunzi.</string>
+    <string name="parentConsent__parent__intro">@%1$s (%2$s) te-a numit părinte sau tutore. Anul nașterii pe care l-a dat este %3$s. Contul rămâne limitat până răspunzi.</string>
     <!-- %1 = productName -->
     <string name="parentConsent__parent__whatHeading">Ce este %1$s</string>
     <string name="parentConsent__parent__whatBody">Scris și citit gratuit de povești, poezii, piese și non-ficțiune. Scriitorii își păstrează drepturile.</string>
@@ -57,9 +57,9 @@
     <string name="parentConsent__parent__protectHeading">Cum îi protejăm pe cei sub 18 ani</string>
     <string name="parentConsent__parent__protectMessages">Adulții nu pot scrie niciodată cuiva sub 16 ani. La 16 sau 17 ani, mesajele adulților sunt oprite până le pornește membrul.</string>
     <string name="parentConsent__parent__protectReports">Pot bloca și raporta pe oricine. Un om citește fiecare raport.</string>
-    <string name="parentConsent__parent__protectRatings">Poveștile au clasificări: Toate vârstele, 13+, 16+ sau 18+. Copilul vede doar ce e potrivit vârstei.</string>
+    <string name="parentConsent__parent__protectRatings">Poveștile au clasificări: Pentru toți, Young Adult (de la 16 ani) sau Adulți (de la 18 ani). Copilul vede doar ce e potrivit vârstei.</string>
     <string name="parentConsent__parent__protectAds">Eventualele reclame țin de pagină, aceleași pentru toți, fără profilul copilului.</string>
-    <string name="parentConsent__parent__legalIntro">Citește-le înainte să răspunzi. Ambele în română și engleză.</string>
+    <string name="parentConsent__parent__legalIntro">Citește-le înainte să răspunzi.</string>
     <!-- %1 = version -->
     <string name="parentConsent__parent__privacyLink">Nota de confidențialitate (versiunea %1$s)</string>
     <!-- %1 = version -->
@@ -111,7 +111,7 @@
     <string name="parentConsent__spotlight__documentTitle">Recomandări către alți cititori</string>
     <string name="parentConsent__spotlight__heading">Putem recomanda contul copilului dvs. altor cititori?</string>
     <!-- %1 = handle -->
-    <string name="parentConsent__spotlight__intro">@%1$s vrea să fie recomandat altor cititori. Are sub 16 ani, deci doar cu acordul dvs.</string>
+    <string name="parentConsent__spotlight__intro">@%1$s vrea să fie recomandat altor cititori. O facem doar cu acordul tău.</string>
     <string name="parentConsent__spotlight__whereShown">Unde: liste ca Scriitori noi în ascensiune și Scriitori de urmărit.</string>
     <string name="parentConsent__spotlight__whatShown">Ce văd cititorii: numele de utilizator sau pseudonimul, avatarul și poveștile publicate.</string>
     <string name="parentConsent__spotlight__whatNot">Niciodată emailul, vârsta sau ceva privat. Un nu nu schimbă nimic altceva.</string>

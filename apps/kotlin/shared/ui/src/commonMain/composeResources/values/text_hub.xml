@@ -259,10 +259,10 @@
     <string name="hub__hub__sessions__timeNote">Orele sunt cele de pe ceasul acestui dispozitiv.</string>
     <string name="hub__hub__sessions__language__en">Engleză</string>
     <string name="hub__hub__sessions__language__ro">Română</string>
-    <string name="hub__hub__sessions__rating__all_ages">Toate vârstele</string>
-    <string name="hub__hub__sessions__rating__13_plus">13+</string>
-    <string name="hub__hub__sessions__rating__16_plus">16+</string>
-    <string name="hub__hub__sessions__rating__18_plus">18+</string>
+    <string name="hub__hub__sessions__rating__all_ages">Pentru toți</string>
+    <string name="hub__hub__sessions__rating__13_plus">Pentru toți</string>
+    <string name="hub__hub__sessions__rating__16_plus">Young Adult</string>
+    <string name="hub__hub__sessions__rating__18_plus">Adulți</string>
     <string name="hub__hub__sessions__remindFailed">Nu am putut schimba mementoul. Poate sesiunea a început.</string>
     <string name="hub__hub__sessions__loadFailed">Nu am putut încărca sesiunile live. Încearcă din nou.</string>
     <string name="hub__hub__sessions__kind">Sesiune</string>

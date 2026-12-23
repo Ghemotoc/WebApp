@@ -37,6 +37,8 @@ export interface FieldLayoutState {
   isEmpty: () => boolean;
   /** A written chapter's paragraphs become the steps; a picture is a paragraph in stored form. */
   startFromText: (text: string) => void;
+  /** Shows fields the server already has, after the writer keeps the other device's version. */
+  load: (serverFields: unknown) => void;
   /**
    * Checks the fields before publishing.
    *

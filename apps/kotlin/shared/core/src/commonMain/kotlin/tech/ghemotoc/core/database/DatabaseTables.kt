@@ -279,6 +279,7 @@ data class ProfilesRow(
     @SerialName("suggest_me") val suggestMe: Boolean? = null,
     @SerialName("suggests_from_reading") val suggestsFromReading: Boolean? = null,
     @SerialName("teacher_badge_since") val teacherBadgeSince: String? = null,
+    @SerialName("time_zone") val timeZone: String? = null,
     @SerialName("updated_at") val updatedAt: String,
     @SerialName("website_url") val websiteUrl: String? = null,
     @SerialName("age_check_can_ask_manual") val ageCheckCanAskManual: Boolean? = null,

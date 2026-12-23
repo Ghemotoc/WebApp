@@ -147,7 +147,7 @@ describe('the story statement', () => {
   it("closes a classic's page and reader with the classic's line", () => {
     const place = { isClassic: true, chapterName: 'Chapter 3' };
     expect(statementClosingLine(english, factsWith({}), place, 'Brand')).toBe(
-      "Read The Weather Station by Lia Writes free online on Brand: the full text, with no download. Every classic is matched word for word to its source, named with its licence on the book's page.",
+      "Read The Weather Station by Lia Writes free online on Brand: the full text, with no download. The source and license are named on the book's page.",
     );
   });
 });

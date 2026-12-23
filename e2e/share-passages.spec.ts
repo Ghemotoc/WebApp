@@ -293,7 +293,7 @@ test.describe('share a passage or a picture (S1-E4-11)', () => {
     expect(description).not.toContain(paragraphs[1]);
     // Previews treat every rating the same and never show an age (Robert, 11 Nov 2026; S1-E11-36):
     // a 16+ story's preview has no age number and no note, only the title, writer and blurb.
-    expect(description).not.toContain('16+');
+    expect(description).not.toContain('Young Adult');
     setStory(`rating = 'all_ages'`);
     await page.context().close();
   });

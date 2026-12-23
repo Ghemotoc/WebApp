@@ -56,7 +56,7 @@
     <string name="account__settings__legalText">Terms, Privacy notice and Community guidelines, with earlier versions.</string>
     <string name="account__settings__legalLink">Open the Legal centre</string>
     <string name="account__settings__noHandle">Choose a username first.</string>
-    <string name="account__settings__contactLink">Contact and company details</string>
+    <string name="account__settings__contactLink">Contact and legal details</string>
     <string name="account__settings__contactUsLink">Contact us</string>
     <string name="account__settings__groupsLabel">Settings sections</string>
     <string name="account__settings__myReportsLink">Reports sent</string>
@@ -204,6 +204,9 @@
     <string name="account__ageCheck__manual__refusedTitle">Couldn’t confirm the age by hand.</string>
     <!-- %1 = reason -->
     <string name="account__ageCheck__manual__refusedBody">Reason: %1$s Start a new check with Didit.</string>
+    <string name="account__ageCheck__birthDateNotice__heading">Send one document</string>
+    <string name="account__ageCheck__birthDateNotice__body">Support needs it to correct the date of birth. Nothing else changes meanwhile.</string>
+    <string name="account__ageCheck__birthDateNotice__action">Send document</string>
     <string name="account__parentConsent__withdrawnHeading">Your parent or guardian withdrew their consent</string>
     <string name="account__parentConsent__notice__heading">Ask a parent or guardian</string>
     <string name="account__parentConsent__notice__body">A parent or guardian must agree before publishing, comments, posts and messages open. Age and country set this.</string>
@@ -259,7 +262,7 @@
     <string name="account__onboarding__safety__guidelineKind">Be kind. No bullying, threats or hate.</string>
     <string name="account__onboarding__safety__guidelineOwnWork">Post only your own work. You answer for it.</string>
     <string name="account__onboarding__safety__guidelinePrivate">Keep address, school and phone number private.</string>
-    <string name="account__onboarding__safety__guidelineRate">Rate each story: All ages, 13+, 16+ or 18+.</string>
+    <string name="account__onboarding__safety__guidelineRate">Rate each story: Everyone, Young Adult or Adult.</string>
     <string name="account__onboarding__safety__fullGuidelines">Read the guidelines</string>
     <string name="account__onboarding__notice__heading">Finish setting up your profile</string>
     <string name="account__onboarding__notice__body">Pick a language and favourite genres for a better Read page. One minute, every step optional.</string>

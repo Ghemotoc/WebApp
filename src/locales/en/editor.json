@@ -56,7 +56,7 @@
     "saving": "Saving…",
     "savedJustNow": "Saved now.",
     "savedAt": "Saved at {{time}}.",
-    "conflict": "Changed on another device. Saving paused so nothing is lost. Choose a version to keep.",
+    "conflict": "Changed on another device. Saving paused so nothing is lost. Choose a version to keep. The other stays in History.",
     "failed": "Not saved yet. Retrying in 10 seconds; the text stays on this device.",
     "notActive": "This account can’t save chapters yet.",
     "offline": "Saved on this device. Syncs when back online.",
@@ -101,7 +101,7 @@
       "notActive": "This account can’t publish yet.",
       "originalNotPublished": "Publish the original chapter first.",
       "notLast": "A later chapter is out or scheduled, so this can’t be the last.",
-      "adultNeeds18": "18+ is for writers of 18 and over. To publish, change what makes it 18+, then lower the rating.",
+      "adultNeeds18": "Adult is for writers of 18 and over. To publish, change what makes it Adult, then lower the rating.",
       "failed": "Couldn’t do that. Try again."
     },
     "webReadingNote": "Logged-in readers read it in the browser until the apps arrive. Copying is harder; screenshots still work.",
@@ -145,11 +145,12 @@
   },
   "conflict": {
     "keepMine": "Keep this version",
-    "compare": "Compare versions"
+    "compare": "Compare versions",
+    "keepFailed": "Couldn’t put the other version in History, so nothing changed. Both are still here. Try again."
   },
   "compare": {
     "heading": "Compare versions",
-    "intro": "Pick the version to keep. The other is replaced.",
+    "intro": "Pick the version to keep. The other stays in History.",
     "thisDevice": "This device",
     "otherDevice": "The other device",
     "savedAt": "Saved {{time}}",

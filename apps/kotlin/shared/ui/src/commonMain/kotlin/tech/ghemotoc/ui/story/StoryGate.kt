@@ -83,7 +83,7 @@ private const val TERMS_ADDRESS = "${GhemotocBrand.siteUrl}/legal/terms#section-
  * What the box says about the work.
  *
  * @property contentNote the writer's own note, or blank.
- * @property asksAgeOnly true for the question before a 16+ or 18+ text, which isn't mature content.
+ * @property asksAgeOnly true for the question before a Young Adult or Adult text, which isn't mature content.
  * @property historical set when the work is published as a historical document.
  */
 data class GateWork(

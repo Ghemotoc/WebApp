@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { newStorySchema, storySettingsSchema } from './story';
+import { isForEveryone, newStorySchema, ratingChoicesFor, storySettingsSchema } from './story';
 
 const good = {
   storyId: '00000000-0000-4000-9000-000000000099',
@@ -211,5 +211,23 @@ describe('newStorySchema: genres (S1-E3-01)', () => {
     expect(issuesOf({ ...good, moodSlugs: ['Not a mood'] })).toEqual([
       ['moodSlugs.0', 'errors.moodInvalid'],
     ]);
+  });
+});
+
+describe('the three rating choices (S1-E3-15)', () => {
+  it('offers Everyone, Young Adult and Adult, and Everyone saves all_ages', () => {
+    expect(ratingChoicesFor(null)).toEqual(['all_ages', '16_plus', '18_plus']);
+    expect(ratingChoicesFor('18_plus')).toEqual(['all_ages', '16_plus', '18_plus']);
+  });
+
+  it('a story saved as 13_plus keeps that value under Everyone until its writer picks again', () => {
+    expect(ratingChoicesFor('13_plus')).toEqual(['13_plus', '16_plus', '18_plus']);
+  });
+
+  it('counts all_ages and 13_plus as Everyone, and no other rating', () => {
+    expect(isForEveryone('all_ages')).toBe(true);
+    expect(isForEveryone('13_plus')).toBe(true);
+    expect(isForEveryone('16_plus')).toBe(false);
+    expect(isForEveryone('18_plus')).toBe(false);
   });
 });

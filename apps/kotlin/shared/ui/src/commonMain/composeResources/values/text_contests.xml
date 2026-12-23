@@ -25,7 +25,7 @@
     <string name="contests__card__problems__class_only">Este vizibilă doar pentru clasă.</string>
     <string name="contests__card__problems__fan_fiction">Etichetată fan fiction. Concursurile primesc doar povești originale.</string>
     <string name="contests__card__problems__language">Limba ei nu e acceptată aici.</string>
-    <string name="contests__card__problems__rating">Deschis și autorilor sub 16 ani, deci doar povești pentru toate vârstele sau 13+.</string>
+    <string name="contests__card__problems__rating">Deschis și autorilor sub 16 ani, deci doar povești clasificate Pentru toți.</string>
     <string name="contests__card__problems__word_limit">Capitolele publicate depășesc limita de cuvinte.</string>
     <string name="contests__card__entrySaved">Poveste înscrisă. Mult succes!</string>
     <string name="contests__card__withdrawn">Înscriere retrasă. Te poți înscrie din nou până la închidere.</string>
@@ -39,7 +39,7 @@
     <string name="contests__card__failures__class_only">Împărtășită doar cu clasa.</string>
     <string name="contests__card__failures__fan_fiction">Etichetată fan fiction. Concursurile primesc doar povești originale.</string>
     <string name="contests__card__failures__language">Poveștile în această limbă nu sunt acceptate aici.</string>
-    <string name="contests__card__failures__rating">Doar povești pentru toate vârstele sau 13+.</string>
+    <string name="contests__card__failures__rating">Doar povești clasificate Pentru toți.</string>
     <string name="contests__card__failures__word_limit">Depășește limita de cuvinte.</string>
     <string name="contests__card__failures__failed">Nu a mers. Încearcă din nou.</string>
 </resources>

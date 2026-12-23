@@ -3,7 +3,7 @@
  * user story 5.1).
  *
  * The row: a 72 px cover, the title as a link to the story's chapters (Manage chapters), and the
- * meta line ("Ongoing · 13+ · 3 chapters out · 153 reads", writerStoryFacts). An open row, as the
+ * meta line ("Ongoing · Young Adult · 3 chapters out · 153 reads", writerStoryFacts). An open row, as the
  * board draws the first story, adds "Chapters" and "See all stats" at its right and the numbers per
  * chapter under it (ChapterStatsTable). A closed row has the small quiet "Open" button instead and
  * names the chapter waiting in draft ("· chapter 8 in draft"). "Open" is a disclosure: it opens

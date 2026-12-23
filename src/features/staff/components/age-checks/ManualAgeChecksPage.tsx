@@ -50,9 +50,7 @@ function ManualChecksBody({ checks }: { checks: ManualChecks }) {
             key={request.requestId}
             request={request}
             isDeciding={checks.isDeciding}
-            onDecide={(decision, reason) =>
-              checks.decide({ requestId: request.requestId, decision, reason })
-            }
+            onDecide={checks.decide}
           />
         ))}
       </ul>

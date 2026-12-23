@@ -109,7 +109,7 @@ test.describe('the prompt of the week (GAPS-12c)', () => {
     await startNewStory(page, { title: storyTitle });
     // The rating and the AI answer sit on the last step (NEWLOOK-7a, board D02).
     await goToLastNewStoryStep(page);
-    await page.getByRole('radio', { name: 'Toate vârstele', exact: true }).click();
+    await page.getByRole('radio', { name: 'Pentru toți', exact: true }).click();
     // Board D07: "Did you use AI?" is a drop-down row (NEWLOOK-7a).
     await page.getByRole('combobox', { name: /Ai folosit AI\?/ }).selectOption('no_ai');
     await page.getByRole('button', { name: 'Creează și scrie primul capitol' }).click();

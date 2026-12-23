@@ -38,7 +38,8 @@ export interface SharedPassageRequest {
  * taken out.
  *
  * @param markdown - one block of chapter text
- * @returns its words on one line
+ * @returns its words on one line; a poem's lines with " / " between them (S1-E5-20), as a preview
+ *   in a chat can't hold line breaks
  */
 export function plainWords(markdown: string): string {
   return markdown
@@ -46,6 +47,7 @@ export function plainWords(markdown: string): string {
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/^\s{0,3}(?:#{1,6}\s+|>\s?|[-*+]\s+|\d+[.)]\s+)/gm, '')
     .replace(/[*_~`]+/g, '')
+    .replace(/(?: {2,}|\\)\n/g, ' / ')
     .replace(/\\(.)/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();

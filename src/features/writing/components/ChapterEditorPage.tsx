@@ -49,6 +49,7 @@ import type { MyChapter } from '../api/chapters';
 import type { MyStory } from '../api/stories';
 import { useAutosave } from '../hooks/useAutosave';
 import { useChapterDraft } from '../hooks/useChapterDraft';
+import { useConflictChoices, type ConflictChoices } from '../hooks/useConflictChoices';
 import { useChapterKind, type ChapterKindState } from '../hooks/useChapterKind';
 import { useChapterEditor } from '../hooks/useChapterEditor';
 import { useEditorHistory } from '../hooks/useEditorHistory';
@@ -84,6 +85,7 @@ import { HowToFieldsEditor } from './HowToFieldsEditor';
 import { HowToSettingsBox } from './HowToSettingsBox';
 import { RecipeFieldsEditor } from './RecipeFieldsEditor';
 import { RecipeTicksBox } from './RecipeTicksBox';
+import { markdownToPlainText } from '../lib/chapterMarkdown';
 import { publishChapterLine } from '../lib/publishChapterLine';
 import { SaveStatus } from './SaveStatus';
 
@@ -150,6 +152,8 @@ interface ReplacingText {
   body: string;
   wordCount: number;
   version: number;
+  /** The boxes of a Recipe or a How-to; left out by History, whose versions hold words only. */
+  layoutFields?: unknown;
 }
 
 /**
@@ -189,29 +193,46 @@ function useTextHelpers(
   return { footnotes, playCast, playCaret, ...poemBox };
 }
 
+/**
+ * The words and characters of the text on screen.
+ *
+ * @returns wordCount and characterCount (for the long-chapter warning, S1-E17-23; the start is
+ *   close enough), countText (both, from plain text), countWordsOf (words only) and setWordCount
+ */
+function useTextCounts(chapter: MyChapter, start: EditorStart) {
+  const [wordCount, setWordCount] = useState(chapter.wordCount);
+  const [characterCount, setCharacterCount] = useState(start.body.length);
+  const countWordsOf = (text: string) => setWordCount(countWords(text));
+  /** Counts what the writer just typed. */
+  function countText(text: string) {
+    countWordsOf(text);
+    setCharacterCount(text.length);
+  }
+  return { wordCount, characterCount, countText, countWordsOf, setWordCount };
+}
+
 /** The loaded editor's state: the title, the word count, the TipTap editor and the autosave. */
 function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
   const { t } = useEditorTranslation();
   const { isOnline } = useOnlineStatus();
   const [title, setTitle] = useState(start.title);
-  const [wordCount, setWordCount] = useState(chapter.wordCount);
-  // The characters in the text, for the long-chapter warning (S1-E17-23); the start is close enough.
-  const [characterCount, setCharacterCount] = useState(start.body.length);
+  const counts = useTextCounts(chapter, start);
   const autosave = useAutosave({
     chapterCode: chapter.code,
     initialVersion: start.version,
     startsWithChanges: start.hasUnsavedText,
-    // A recipe's or a how-to's text is written from its boxes (COOK-2a, COOK-3a); every other
-    // layout's is the editor's.
-    readDraft: () => ({ title, body: fields.active()?.readMarkdown() ?? editing.readBody() }),
+    readDraft: () => readDraft(),
     readLayoutFields: () => fields.active()?.readFields() ?? null,
     isOnline,
   });
+  // The words as they are saved: a Recipe's or a How-to's boxes, else the editor's text.
+  const readBody = () => fields.active()?.readMarkdown() ?? editing.readBody();
+  const readDraft = () => ({ title, body: readBody() });
   // The Layout (LAYOUTS-1) and the boxes of a Recipe (COOK-2a, K04) or a How-to (COOK-3a, K02).
   const fields = useFieldLayouts(chapter, {
     markChanged: () => autosave.markChanged(),
     readEditing: () => editing,
-    showWordsOf: (text) => setWordCount(countWords(text)),
+    showWordsOf: counts.countWordsOf,
   });
   const kind = useChapterKind(chapter); // CHAPTER-KINDS: only a Chapter is numbered.
   const editing = useChapterEditor({
@@ -221,14 +242,11 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     layout: fields.layout.layout,
     onChange: () => {
       autosave.markChanged();
-      const text = editing.editor?.getText() ?? '';
-      setWordCount(countWords(text));
-      setCharacterCount(text.length);
+      counts.countText(editing.editor?.getText() ?? '');
     },
     // Leaving the text saves at once (board 4.3: "when you click away from the text").
     onBlur: () => void autosave.saveNow(),
   });
-  // The caret, footnotes, a play's cast and caret, and a poem's box.
   const textHelpers = useTextHelpers(chapter, editing.editor, fields.layout.layout);
   /** A title change: keep it and mark the draft as changed. */
   function changeTitle(value: string) {
@@ -240,16 +258,17 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
   function replaceText(saved: ReplacingText) {
     setTitle(saved.title);
     editing.loadBody(saved.body);
-    setWordCount(saved.wordCount);
+    if (saved.layoutFields !== undefined) fields.active()?.load(saved.layoutFields);
+    counts.setWordCount(saved.wordCount);
     autosave.acceptOther(saved.version);
   }
   return {
     title,
     changeTitle,
-    wordCount,
-    characterCount,
+    ...counts,
     autosave,
     editing,
+    readDraft,
     replaceText,
     layout: fields.layout,
     kind,
@@ -260,36 +279,18 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
   };
 }
 
-/** The conflict's two choices and the compare dialog's open state (S1-E3-02b). */
-function useConflictChoices(loaded: ReturnType<typeof useLoadedEditor>) {
-  const [isComparing, setComparing] = useState(false);
-  const serverVersion =
-    loaded.autosave.state.kind === 'conflict' ? loaded.autosave.state.serverVersion : null;
-  return {
-    isComparing,
-    openCompare: () => setComparing(true),
-    closeCompare: () => setComparing(false),
-    keepMine: () => {
-      setComparing(false);
-      if (serverVersion !== null) void loaded.autosave.keepMine(serverVersion);
-    },
-    keepOther: (other: MyChapter) => {
-      setComparing(false);
-      loaded.replaceText({
-        title: other.draftTitle,
-        body: other.draftBody,
-        wordCount: other.wordCount,
-        version: other.draftVersion,
-      });
-    },
-  };
+/** This device's words without their formatting, from the boxes or from the editor. */
+function plainTextOnScreen({ fields, editing }: ReturnType<typeof useLoadedEditor>): string {
+  const boxes = fields.active();
+  if (boxes !== null) return markdownToPlainText(boxes.readMarkdown());
+  return editing.editor?.getText({ blockSeparator: '\n\n' }) ?? '';
 }
 
 /** The link dialog and the compare dialog, which sit outside the page's flow. */
 function EditorDialogs(props: {
   chapterCode: string;
   loaded: ReturnType<typeof useLoadedEditor>;
-  conflict: ReturnType<typeof useConflictChoices>;
+  conflict: ConflictChoices;
 }) {
   const { editing, title } = props.loaded;
   return (
@@ -306,15 +307,28 @@ function EditorDialogs(props: {
         chapterCode={props.chapterCode}
         thisDevice={{
           title,
-          text: editing.editor?.getText({ blockSeparator: '\n\n' }) ?? '',
+          text: plainTextOnScreen(props.loaded),
           savedAt: null,
         }}
         onKeepThisDevice={props.conflict.keepMine}
         onKeepOther={props.conflict.keepOther}
         onClose={props.conflict.closeCompare}
+        isPicking={props.conflict.isPicking}
+        hasKeepFailed={props.conflict.hasKeepFailed}
       />
     </>
   );
+}
+
+/** The conflict's choices, wired to the loaded editor. */
+function useLoadedConflict(chapterCode: string, loaded: ReturnType<typeof useLoadedEditor>) {
+  return useConflictChoices({
+    chapterCode,
+    saveState: loaded.autosave.state,
+    readDraft: loaded.readDraft,
+    keepMine: loaded.autosave.keepMine,
+    replaceText: loaded.replaceText,
+  });
 }
 
 /** The editor's open panels: preview, publish, the plan (beside or as a sheet) and focus mode. */
@@ -390,10 +404,31 @@ function LayoutPanel({
   );
 }
 
+/**
+ * The two choices of a conflict, and the plain line when History couldn't keep the version that
+ * loses, so nothing changed (S1-E3-16).
+ */
+function ConflictButtons({ conflict }: { conflict: ConflictChoices }) {
+  const { t } = useEditorTranslation();
+  return (
+    <>
+      {conflict.hasKeepFailed && <Notice tone="error">{t('conflict.keepFailed')}</Notice>}
+      <ButtonRow>
+        <Button onClick={conflict.keepMine} isLoading={conflict.isPicking}>
+          {t('conflict.keepMine')}
+        </Button>
+        <Button variant="secondary" onClick={conflict.openCompare} disabled={conflict.isPicking}>
+          {t('conflict.compare')}
+        </Button>
+      </ButtonRow>
+    </>
+  );
+}
+
 /** What shows above the paper: a save the writer must act on, and a failed layout change. */
 function AboveThePaper(props: {
   loaded: ReturnType<typeof useLoadedEditor>;
-  conflict: ReturnType<typeof useConflictChoices>;
+  conflict: ConflictChoices;
   /** "The version from Yesterday, 21:40 is back in the draft" after History's restore. */
   restoredNotice: string | null;
 }) {
@@ -411,14 +446,7 @@ function AboveThePaper(props: {
           </Button>
         </ButtonRow>
       )}
-      {autosave.state.kind === 'conflict' && (
-        <ButtonRow>
-          <Button onClick={props.conflict.keepMine}>{t('conflict.keepMine')}</Button>
-          <Button variant="secondary" onClick={props.conflict.openCompare}>
-            {t('conflict.compare')}
-          </Button>
-        </ButtonRow>
-      )}
+      {autosave.state.kind === 'conflict' && <ConflictButtons conflict={props.conflict} />}
       {layout.hasFailed && <Notice tone="error">{t('layout.failed')}</Notice>}
       {props.loaded.kind.hasFailed && <Notice tone="error">{t('kind.failed')}</Notice>}
       {props.loaded.poemAlignment.hasFailed && (
@@ -467,7 +495,7 @@ function PaperToolbar(props: {
 function PaperColumn(props: {
   chapter: MyChapter;
   loaded: ReturnType<typeof useLoadedEditor>;
-  conflict: ReturnType<typeof useConflictChoices>;
+  conflict: ConflictChoices;
   onOpenPlan: () => void;
   onOpenHistory: () => void;
   restoredNotice: string | null;
@@ -589,7 +617,7 @@ function usePublishHeading(props: {
 function EditorSheets(props: {
   chapter: MyChapter;
   loaded: ReturnType<typeof useLoadedEditor>;
-  conflict: ReturnType<typeof useConflictChoices>;
+  conflict: ConflictChoices;
   publishing: ReturnType<typeof useChapterPublishing>;
   panels: ReturnType<typeof usePanels>;
   language: string;
@@ -743,7 +771,7 @@ interface EditorColumnsProps {
   story: MyStory | null;
   heading: string;
   loaded: ReturnType<typeof useLoadedEditor>;
-  conflict: ReturnType<typeof useConflictChoices>;
+  conflict: ConflictChoices;
   panels: ReturnType<typeof usePanels>;
   publishing: ReturnType<typeof useChapterPublishing>;
   unit: ChapterUnit;
@@ -802,7 +830,7 @@ function EditorColumns(props: EditorColumnsProps) {
  */
 function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorStart }) {
   const loaded = useLoadedEditor(chapter, start);
-  const conflict = useConflictChoices(loaded);
+  const conflict = useLoadedConflict(chapter.code, loaded);
   const panels = usePanels();
   // A recipe or a how-to checks its own fields before going live; a refused publish closes the
   // dialog and lands on the list of what is missing (COOK-2a, COOK-3a, COOK-QA).

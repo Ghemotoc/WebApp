@@ -25,6 +25,11 @@ describe('a classic’s opening line', () => {
     expect((line ?? '').length).toBeLessThanOrEqual(OPENING_LINE_LENGTH);
   });
 
+  it('quotes a poem’s first line, without the stanza’s number (S1-E5-20)', () => {
+    const chapter = 'I  \nIn plenty and in time of need  \nWhen this fair land was young';
+    expect(openingLine(chapter)).toBe('In plenty and in time of need');
+  });
+
   it('gives nothing to quote when the chapter has no prose', () => {
     expect(openingLine('I.\n\nII.')).toBeNull();
     expect(openingLine(null)).toBeNull();

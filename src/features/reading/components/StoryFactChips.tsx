@@ -3,9 +3,8 @@
  * the category, Ongoing or Completed, a fan fiction or parody tick, staff's "AI not disclosed"
  * label, and the rating with an "i" that says what it means.
  *
- * The board's genre box ("Mystery") and its Everyone / Young Adult / Adult words come with the
- * database part (docs/board-fixes.md, "B01 facts"); until then the rating says the ratings the
- * database has (All ages, 13+, 16+, 18+). Where the story can be read moved to "Labels from the
+ * The rating says Everyone, Young Adult or Adult (S1-E3-15). The board's genre box ("Mystery")
+ * comes with the database part (docs/board-fixes.md, "B01 facts"). Where the story can be read moved to "Labels from the
  * writer", as on the board.
  * The category box is a link to the category's page, which the old breadcrumb gave ("Read /
  * Fiction / title"; docs/board-fixes.md, "B01 breadcrumb").

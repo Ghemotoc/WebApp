@@ -197,6 +197,28 @@ export function textOf(
     .join(names.supportEmail ?? '{{supportEmail}}');
 }
 
+/**
+ * One text of statements.json, for an email that gives the reasons for a decision (S1-E13-14): the
+ * admin's override when there is one, else the file text.
+ *
+ * @param texts - statements.json in the email's language
+ * @param overrides - the live overrides
+ * @param path - the full key, for example "statements:decisions.did.ban"
+ * @returns the text, or an empty text for a key that doesn't exist
+ */
+export function statementTextOf(
+  texts: object,
+  overrides: Map<string, string>,
+  path: string,
+): string {
+  let found: unknown = texts;
+  // Walk down one level for each part of the key.
+  for (const part of path.replace(/^statements:/, '').split('.')) {
+    found = (found as Record<string, unknown> | undefined)?.[part];
+  }
+  return overrides.get(path) ?? (typeof found === 'string' ? found : '');
+}
+
 /** What composing an Auth email needs besides its words: the brand and the language. */
 export interface AuthEmailContext {
   /** Reads one text by its path ("confirmation.body"), in the person's language. */
@@ -480,8 +502,11 @@ export async function handleSendEmailHook(
   return Response.json({});
 }
 
+/** The texts emails are made of: their own, and the words of a decision (S1-E13-14). */
+const emailTextPrefixes = ['email:', 'statements:decisions.'];
+
 /**
- * Reads the live "email:" overrides of a locale from the database with the public key.
+ * Reads the live overrides of the emails' texts in a locale from the database with the public key.
  *
  * @param supabaseUrl - the project's address
  * @param anonKey - the public anon key (never the service key)
@@ -502,7 +527,7 @@ export function overridesFromDatabase(supabaseUrl: string, anonKey: string) {
     const rows = (await response.json()) as { text_key: string; text: string }[];
     return new Map(
       rows
-        .filter((row) => row.text_key.startsWith('email:'))
+        .filter((row) => emailTextPrefixes.some((prefix) => row.text_key.startsWith(prefix)))
         .map((row) => [row.text_key, row.text]),
     );
   };

@@ -118,11 +118,17 @@
     "subjectAccountUnusedMonth": "Contul {{productName}} se închide peste 30 de zile",
     "subjectAccountUnusedClosed": "Contul {{productName}} s-a închis: descarcă datele în 14 zile",
     "accountUnusedSignIn": "Conectează-te ca să-l păstrezi: {{link}}",
-    "accountUnusedDownload": "Conectează-te ca să descarci datele: {{link}}"
+    "accountUnusedDownload": "Conectează-te ca să descarci datele: {{link}}",
+    "accountClosedDecision": "Contul de pe {{productName}} e închis în urma unei decizii de moderare.",
+    "accountClosedAppeal": "Ca să contești decizia, răspunde la acest email până la {{date}}. Contestația este gratuită. Poți merge și la un organism de soluționare extrajudicială sau în instanță.",
+    "accountClosedTerms": "Citește Termenii: {{link}}",
+    "subjectAccountClosed": "Contul este închis",
+    "accountClosedItemMessage": "Un mesaj privat",
+    "accountClosedItemOther": "Un element"
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} te roagă să fii de acord cu contul său {{productName}}",
-    "requestBody": "Cineva înscris pe {{productName}} ca @{{handle}} a dat acest email ca părinte sau tutore. Are sub 16 ani, deci are nevoie de acordul tău înainte să publice, comenteze, posteze sau trimită mesaje. Până atunci poate doar citi.",
+    "requestBody": "Cineva înscris pe {{productName}} ca @{{handle}} a dat acest email ca părinte sau tutore. La vârsta lui, are nevoie de acordul tău înainte să publice, comenteze, posteze sau trimită mesaje. Până atunci poate doar citi.",
     "requestAction": "Citește ce păstrăm și cum îi protejăm pe cei sub 18 ani, apoi răspunde: {{link}}",
     "requestDeadline": "Dacă nimeni nu spune da până pe {{deadline}}, ștergem contul și datele lui.",
     "agreedSubject": "Ai fost de acord cu contul lui @{{handle}}",
@@ -134,7 +140,7 @@
     "refusedBody": "Părintele sau tutorele nu a fost de acord, deci am șters contul {{productName}} și datele lui. Te poți înscrie din nou mai târziu și poți cere acordul altui părinte sau tutore.",
     "agreedSpotlight": "Ați fost de acord și să recomandăm contul @{{handle}} și poveștile lui altor cititori, de exemplu în Scriitori noi în ascensiune. Ca să retrageți doar acest acord: {{spotlightLink}}",
     "spotlightRequestSubject": "Putem recomanda contul @{{handle}} altor cititori?",
-    "spotlightRequestBody": "@{{handle}} ar vrea ca {{productName}} să-i recomande contul și poveștile altor cititori, de exemplu în Scriitori noi în ascensiune. Are sub 16 ani, deci doar dacă spuneți da. Un nu nu schimbă nimic altceva.",
+    "spotlightRequestBody": "@{{handle}} ar vrea ca {{productName}} să-i recomande contul și poveștile altor cititori, de exemplu în Scriitori noi în ascensiune. La vârsta lui, o facem doar dacă spui da. Un nu nu schimbă nimic altceva.",
     "spotlightRequestAction": "Citiți ce înseamnă și răspundeți aici: {{link}}",
     "spotlightRequestNoAnswer": "Fără răspuns, nu recomandăm contul. Vă puteți răzgândi oricând, de pe aceeași pagină.",
     "spotlightAgreedSubject": "Ați fost de acord să recomandăm contul @{{handle}}",

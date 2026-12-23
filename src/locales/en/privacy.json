@@ -79,7 +79,7 @@
   "suggest": {
     "label": "Suggest me and my stories to others",
     "hint": "Appear in Writers to follow and New and rising writers. Turning it off removes you at once. On for adults, off under 18.",
-    "askParent": "Under 16: a parent or guardian must also say yes. We’ll email them one question.",
+    "askParent": "A parent or guardian must also say yes. We’ll email them one question.",
     "askButton": "Ask a parent",
     "waiting": "Waiting for the parent’s yes.",
     "askAgain": "Send the email again",

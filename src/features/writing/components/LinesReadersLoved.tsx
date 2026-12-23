@@ -15,6 +15,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { Notice } from '@/components/ui/Notice';
+import { PassageLines } from '@/components/ui/PassageLines';
 
 import type { DashboardChapter } from '../api/dashboard';
 import type { LovedLine } from '../api/insights';
@@ -57,7 +58,8 @@ function LovedLineCard({ line, place }: { line: LovedLine; place: LinePlace }) {
     <figure className="m-0 flex max-w-[440px] flex-col gap-1 self-start rounded-card bg-card-yellow px-4 py-3 text-on-card">
       <figcaption className="type-meta font-semibold text-on-card">{caption}</figcaption>
       <blockquote className="m-0 font-story type-long text-on-card">
-        {t('linesLoved.quote', { text: line.excerpt })}
+        {/* S1-E5-20: a stanza keeps its lines. */}
+        <PassageLines passage={t('linesLoved.quote', { text: line.excerpt })} />
       </blockquote>
     </figure>
   );

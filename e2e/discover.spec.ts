@@ -189,9 +189,9 @@ test.describe('Discover and story lists (S1-E5-01, S1-E5-09)', () => {
     await page.goto(`/discover/t/${tag}?language=any`);
     await expect(page.getByRole('link', { name: /Noaptea lungă/ })).toBeVisible();
     await page.getByRole('button', { name: 'Filter and sort' }).click();
-    // "Ratings up to 13+" leaves the 16+ story out and goes into the address.
-    await page.getByLabel('Ratings up to').selectOption({ label: '13+' });
-    await expect(page).toHaveURL(/upto=13_plus/);
+    // "Ratings up to: Everyone" leaves the Young Adult story out and goes into the address.
+    await page.getByLabel('Ratings up to').selectOption({ label: 'Everyone' });
+    await expect(page).toHaveURL(/upto=all_ages/);
     await expect(page.getByRole('link', { name: /Noaptea lungă/ })).toHaveCount(0);
     // A "Leave out" chip shows it is pressed by aria-pressed and goes into the address too.
     const drugs = page.getByRole('group', { name: 'Leave out' }).getByRole('button', {
@@ -201,7 +201,7 @@ test.describe('Discover and story lists (S1-E5-01, S1-E5-09)', () => {
     await expect(drugs).toHaveAttribute('aria-pressed', 'true');
     await expect(page).toHaveURL(/without=drugs/);
     await page.getByRole('button', { name: 'Done' }).click();
-    await expect(page.getByText(/Up to 13\+ · Leaving out 1 label/)).toBeVisible();
+    await expect(page.getByText(/Everyone · Leaving out 1 label/)).toBeVisible();
     await expect(page.getByRole('link', { name: /Tide Tables/ })).toBeVisible();
   });
 
