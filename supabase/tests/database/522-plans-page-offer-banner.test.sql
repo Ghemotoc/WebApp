@@ -17,7 +17,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(29);
+select plan(30);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -65,8 +65,13 @@ select is(
 select is(
   (select words from public.join_prompt_promotions
    where placement = 'offer_banner' and language_code = 'ro'),
-  'Înscrie-te până pe 31 ianuarie 2027: Pro gratuit 12 luni, după ce pornesc planurile.',
+  'Înscrie-te până pe 31 ianuarie 2027: Pro gratuit 12 luni.',
   'and has its Romanian line');
+select is(
+  (select words from public.join_prompt_promotions
+   where placement = 'offer_banner' and language_code = 'en'),
+  'Join by 31 January 2027: Pro free for 12 months.',
+  'neither line says that the 12 months wait for the plans: they count from the day of joining');
 select ok(exists (select 1 from public.feature_flags where key = 'offer_banner'),
   'the offer_banner flag exists, so staff can switch the banner off');
 

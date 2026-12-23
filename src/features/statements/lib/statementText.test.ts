@@ -34,13 +34,13 @@ describe('howFoundText', () => {
 });
 
 describe('whatWeDidText', () => {
-  it('a ban says it is for good, until bans can end (S1-E13-10)', () => {
+  it('a ban never promises that it lasts for good (LEGAL, 23 Dec 2026)', () => {
     const i18n = createI18n('en');
     registerStatementsTranslations(i18n);
     const t = i18n.getFixedT('en', 'statements');
     const wordsOf = (json: { ban_can_end: boolean }) =>
       whatWeDidText(statementFromJson({ action: 'ban', ...json }) as StatementOfReasons, t, 'en');
-    expect(wordsOf({ ban_can_end: false })).toContain('closed for good');
+    expect(wordsOf({ ban_can_end: false })).toContain('while the ban lasts');
     expect(wordsOf({ ban_can_end: true })).toContain('say how long the ban lasts');
   });
 });
