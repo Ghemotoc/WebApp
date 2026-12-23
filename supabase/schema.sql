@@ -20418,6 +20418,84 @@ COMMENT ON FUNCTION "public"."chapter_paragraphs"("body" "text") IS 'Internal: a
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."picture_checks" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "bucket" "text" NOT NULL,
+    "path" "text" NOT NULL,
+    "kind" "public"."picture_kind" NOT NULL,
+    "story_id" "uuid",
+    "status" "public"."picture_status" DEFAULT 'pending'::"public"."picture_status" NOT NULL,
+    "flags" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "provider" "text",
+    "attempts" integer DEFAULT 0 NOT NULL,
+    "checked_at" timestamp with time zone,
+    "case_id" "uuid",
+    "preserve_until" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "deleted_at" timestamp with time zone,
+    "chapter_id" "uuid",
+    "rights_confirmed_at" timestamp with time zone,
+    "file_sha256" "text",
+    "uploader_ip_scrambled" "text",
+    "uploader_ip_period" "text",
+    CONSTRAINT "picture_checks_bucket_is_known" CHECK (("bucket" = ANY (ARRAY['covers'::"text", 'avatars'::"text", 'chapter-images'::"text", 'atlas-images'::"text", 'space-banners'::"text", 'signature-pictures'::"text", 'landing-pictures'::"text", 'sponsor-creatives'::"text", 'brand-assets'::"text", 'quote-card-pictures'::"text"]))),
+    CONSTRAINT "picture_checks_file_sha256_shape" CHECK ((("file_sha256" IS NULL) OR ("file_sha256" ~ '^[0-9a-f]{64}$'::"text"))),
+    CONSTRAINT "picture_checks_ip_period_shape" CHECK ((("uploader_ip_period" IS NULL) OR ("uploader_ip_period" ~ '^[0-9]{4}-[0-9]{2}$'::"text"))),
+    CONSTRAINT "picture_checks_ip_shape" CHECK ((("uploader_ip_scrambled" IS NULL) OR ("uploader_ip_scrambled" ~ '^[0-9a-f]{64}$'::"text"))),
+    CONSTRAINT "picture_checks_kind_matches_bucket" CHECK (((("kind" = 'cover'::"public"."picture_kind") AND ("bucket" = 'covers'::"text")) OR (("kind" = 'avatar'::"public"."picture_kind") AND ("bucket" = 'avatars'::"text")) OR (("kind" = ANY (ARRAY['chapter_picture'::"public"."picture_kind", 'drawing'::"public"."picture_kind"])) AND ("bucket" = 'chapter-images'::"text")) OR (("kind" = 'atlas_image'::"public"."picture_kind") AND ("bucket" = 'atlas-images'::"text")) OR (("kind" = ANY (ARRAY['space_banner'::"public"."picture_kind", 'space_logo'::"public"."picture_kind", 'certificate_crest'::"public"."picture_kind"])) AND ("bucket" = 'space-banners'::"text")) OR (("kind" = 'signature_picture'::"public"."picture_kind") AND ("bucket" = 'signature-pictures'::"text")) OR (("kind" = 'landing_picture'::"public"."picture_kind") AND ("bucket" = 'landing-pictures'::"text")) OR (("kind" = 'sponsor_creative'::"public"."picture_kind") AND ("bucket" = 'sponsor-creatives'::"text")) OR (("kind" = 'brand_asset'::"public"."picture_kind") AND ("bucket" = 'brand-assets'::"text")) OR (("kind" = 'quote_card'::"public"."picture_kind") AND ("bucket" = 'quote-card-pictures'::"text"))))
+);
+
+
+ALTER TABLE "public"."picture_checks" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."picture_checks" IS 'kind: user_content; reportable: picture
+Every uploaded picture and its check: pending, passed, held, approved or removed (S1-E10-05).';
+
+
+
+COMMENT ON COLUMN "public"."picture_checks"."chapter_id" IS 'The chapter a chapter picture was uploaded for (S1-E3-09).';
+
+
+
+COMMENT ON COLUMN "public"."picture_checks"."rights_confirmed_at" IS 'When the writer ticked "I have the right to use this picture" (S1-E3-09); null for pictures added after the tick box was removed (Robert, 2 Nov 2026).';
+
+
+
+COMMENT ON COLUMN "public"."picture_checks"."file_sha256" IS 'SHA-256 of the file as the picture check read it (ADMIN-2e2b); copied into abuse_image_evidence when needed.';
+
+
+
+COMMENT ON COLUMN "public"."picture_checks"."uploader_ip_scrambled" IS 'The uploader''s IP address, scrambled with a monthly key; blanked after 30 days (Q48, ADMIN-2e2b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."chapter_picture_may_show"("picture" "public"."picture_checks") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.staff_may('moderation', 'view')
+    -- The chapter it was uploaded in comes first: nearly every picture is there, so the writer's
+    -- other chapters are rarely searched.
+    or public.chapter_shows_picture(picture.chapter_id, picture.id)
+    or exists (
+      select 1 from public.chapters
+      where chapters.user_id = picture.user_id
+        and chapters.status = 'published'
+        and chapters.id is distinct from picture.chapter_id
+        and public.chapter_shows_picture(chapters.id, picture.id));
+$$;
+
+
+ALTER FUNCTION "public"."chapter_picture_may_show"("picture" "public"."picture_checks") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_picture_may_show"("picture" "public"."picture_checks") IS 'Internal: true when a published chapter the caller can read shows the picture, or for moderation staff (STORAGE-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."chapter_picture_references"("body" "text") RETURNS TABLE("picture_id" "uuid", "alt_text" "text")
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -20643,6 +20721,30 @@ ALTER FUNCTION "public"."chapter_scenes_json"("target_chapter_id" "uuid") OWNER 
 
 
 COMMENT ON FUNCTION "public"."chapter_scenes_json"("target_chapter_id" "uuid") IS 'Internal: a chapter''s scenes in order (S1-E17-25).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."chapter_shows_picture"("target_chapter_id" "uuid", "target_picture_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.chapters
+    join public.stories on stories.id = chapters.story_id
+    where chapters.id = target_chapter_id
+      and chapters.status = 'published'
+      -- The text names a picture as "picture:<ID>" (chapter_picture_references()).
+      and position('picture:' || target_picture_id::text in chapters.published_body) > 0
+      and public.chapter_is_readable(chapters.id)
+      and public.rating_allows(stories.rating)
+      and not public.is_blocked_with(stories.user_id));
+$$;
+
+
+ALTER FUNCTION "public"."chapter_shows_picture"("target_chapter_id" "uuid", "target_picture_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_shows_picture"("target_chapter_id" "uuid", "target_picture_id" "uuid") IS 'Internal: true when the caller can read this published chapter and it shows the picture (STORAGE-1).';
 
 
 
@@ -30840,14 +30942,16 @@ CREATE OR REPLACE FUNCTION "public"."export_parent_link_open_allowed"("object_na
       and exports.state = 'ready'
       and exports.expires_at > now()
       and data_requests.goes_to_parent
-      and data_requests.parent_copy_opened_at > now() - interval '1 hour');
+      and data_requests.parent_copy_opened_at > now() - interval '1 hour'
+      and data_requests.parent_copy_token_hash = encode(extensions.digest(
+        nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-parent-copy-token', 'sha256'), 'hex'));
 $$;
 
 
 ALTER FUNCTION "public"."export_parent_link_open_allowed"("object_name" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."export_parent_link_open_allowed"("object_name" "text") IS 'True for a parent''s data request file within the hour after the one-time link was opened (S1-E11-09).';
+COMMENT ON FUNCTION "public"."export_parent_link_open_allowed"("object_name" "text") IS 'True when the request carries the token of the parent''s link that opens this copy (S1-E11-09, STORAGE-1).';
 
 
 
@@ -46749,60 +46853,6 @@ COMMENT ON FUNCTION "public"."open_manual_age_check_for_proof"("person_id" "uuid
 
 
 
-CREATE TABLE IF NOT EXISTS "public"."picture_checks" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "user_id" "uuid" NOT NULL,
-    "bucket" "text" NOT NULL,
-    "path" "text" NOT NULL,
-    "kind" "public"."picture_kind" NOT NULL,
-    "story_id" "uuid",
-    "status" "public"."picture_status" DEFAULT 'pending'::"public"."picture_status" NOT NULL,
-    "flags" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
-    "provider" "text",
-    "attempts" integer DEFAULT 0 NOT NULL,
-    "checked_at" timestamp with time zone,
-    "case_id" "uuid",
-    "preserve_until" timestamp with time zone,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "deleted_at" timestamp with time zone,
-    "chapter_id" "uuid",
-    "rights_confirmed_at" timestamp with time zone,
-    "file_sha256" "text",
-    "uploader_ip_scrambled" "text",
-    "uploader_ip_period" "text",
-    CONSTRAINT "picture_checks_bucket_is_known" CHECK (("bucket" = ANY (ARRAY['covers'::"text", 'avatars'::"text", 'chapter-images'::"text", 'atlas-images'::"text", 'space-banners'::"text", 'signature-pictures'::"text", 'landing-pictures'::"text", 'sponsor-creatives'::"text", 'brand-assets'::"text", 'quote-card-pictures'::"text"]))),
-    CONSTRAINT "picture_checks_file_sha256_shape" CHECK ((("file_sha256" IS NULL) OR ("file_sha256" ~ '^[0-9a-f]{64}$'::"text"))),
-    CONSTRAINT "picture_checks_ip_period_shape" CHECK ((("uploader_ip_period" IS NULL) OR ("uploader_ip_period" ~ '^[0-9]{4}-[0-9]{2}$'::"text"))),
-    CONSTRAINT "picture_checks_ip_shape" CHECK ((("uploader_ip_scrambled" IS NULL) OR ("uploader_ip_scrambled" ~ '^[0-9a-f]{64}$'::"text"))),
-    CONSTRAINT "picture_checks_kind_matches_bucket" CHECK (((("kind" = 'cover'::"public"."picture_kind") AND ("bucket" = 'covers'::"text")) OR (("kind" = 'avatar'::"public"."picture_kind") AND ("bucket" = 'avatars'::"text")) OR (("kind" = ANY (ARRAY['chapter_picture'::"public"."picture_kind", 'drawing'::"public"."picture_kind"])) AND ("bucket" = 'chapter-images'::"text")) OR (("kind" = 'atlas_image'::"public"."picture_kind") AND ("bucket" = 'atlas-images'::"text")) OR (("kind" = ANY (ARRAY['space_banner'::"public"."picture_kind", 'space_logo'::"public"."picture_kind", 'certificate_crest'::"public"."picture_kind"])) AND ("bucket" = 'space-banners'::"text")) OR (("kind" = 'signature_picture'::"public"."picture_kind") AND ("bucket" = 'signature-pictures'::"text")) OR (("kind" = 'landing_picture'::"public"."picture_kind") AND ("bucket" = 'landing-pictures'::"text")) OR (("kind" = 'sponsor_creative'::"public"."picture_kind") AND ("bucket" = 'sponsor-creatives'::"text")) OR (("kind" = 'brand_asset'::"public"."picture_kind") AND ("bucket" = 'brand-assets'::"text")) OR (("kind" = 'quote_card'::"public"."picture_kind") AND ("bucket" = 'quote-card-pictures'::"text"))))
-);
-
-
-ALTER TABLE "public"."picture_checks" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."picture_checks" IS 'kind: user_content; reportable: picture
-Every uploaded picture and its check: pending, passed, held, approved or removed (S1-E10-05).';
-
-
-
-COMMENT ON COLUMN "public"."picture_checks"."chapter_id" IS 'The chapter a chapter picture was uploaded for (S1-E3-09).';
-
-
-
-COMMENT ON COLUMN "public"."picture_checks"."rights_confirmed_at" IS 'When the writer ticked "I have the right to use this picture" (S1-E3-09); null for pictures added after the tick box was removed (Robert, 2 Nov 2026).';
-
-
-
-COMMENT ON COLUMN "public"."picture_checks"."file_sha256" IS 'SHA-256 of the file as the picture check read it (ADMIN-2e2b); copied into abuse_image_evidence when needed.';
-
-
-
-COMMENT ON COLUMN "public"."picture_checks"."uploader_ip_scrambled" IS 'The uploader''s IP address, scrambled with a monthly key; blanked after 30 days (Q48, ADMIN-2e2b).';
-
-
-
 CREATE OR REPLACE FUNCTION "public"."open_picture_case"("picture" "public"."picture_checks", "is_match" boolean) RETURNS "uuid"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -47592,13 +47642,8 @@ CREATE OR REPLACE FUNCTION "public"."picture_is_visible"("bucket" "text", "path"
       and picture_checks.status in ('passed', 'approved')
       and picture_checks.deleted_at is null
       and not public.is_moderated_away('picture', picture_checks.id)
-      -- Step 2: a story's picture follows the story's rating and blocks (CLAUDE.md rule 18,
-      -- rule 6), exactly as the story itself does.
-      and (picture_checks.story_id is null or exists (
-        select 1 from public.stories
-        where stories.id = picture_checks.story_id
-          and public.rating_allows(stories.rating)
-          and not public.is_blocked_with(stories.user_id))))
+      -- Step 2: the caller may open the story, chapter or space it is on.
+      and public.picture_page_may_show(picture_checks))
     -- Step 3: a cover staff hid shows the automatic cover instead (ADMIN2-b3).
     and not exists (
       select 1 from public.stories
@@ -47611,7 +47656,7 @@ $$;
 ALTER FUNCTION "public"."picture_is_visible"("bucket" "text", "path" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."picture_is_visible"("bucket" "text", "path" "text") IS 'True when a picture passed its check or was approved, and isn''t deleted or hidden (S1-E10-05).';
+COMMENT ON FUNCTION "public"."picture_is_visible"("bucket" "text", "path" "text") IS 'True when a picture passed its check or was approved, isn''t deleted or hidden, and the caller may open the page it is on (S1-E10-05, STORAGE-1).';
 
 
 
@@ -47673,6 +47718,26 @@ ALTER FUNCTION "public"."picture_open_alert_recipients"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."picture_open_alert_recipients"() IS 'Internal: every owner plus the usernames in picture_open_alert_handles (ADMIN-2e2a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."picture_page_may_show"("picture" "public"."picture_checks") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case picture.bucket
+    when 'covers' then public.story_cover_may_show(picture.story_id)
+    when 'chapter-images' then public.chapter_picture_may_show(picture)
+    when 'space-banners' then public.space_picture_may_show(picture.id)
+    else picture.story_id is null or public.story_cover_may_show(picture.story_id)
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."picture_page_may_show"("picture" "public"."picture_checks") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."picture_page_may_show"("picture" "public"."picture_checks") IS 'Internal: true when the caller may open the story, chapter or space the picture belongs to (STORAGE-1).';
 
 
 
@@ -64136,6 +64201,28 @@ COMMENT ON FUNCTION "public"."space_page"("slug" "text") IS 'One space for its p
 
 
 
+CREATE OR REPLACE FUNCTION "public"."space_picture_may_show"("target_picture_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+      select 1 from public.spaces
+      where target_picture_id in (spaces.banner_picture_id, spaces.logo_picture_id, spaces.crest_picture_id)
+        and public.space_card_visible(spaces))
+    or exists (
+      select 1 from public.certificates
+      where certificates.crest_picture_id = target_picture_id
+        and (select auth.uid()) in (certificates.user_id, certificates.teacher_user_id));
+$$;
+
+
+ALTER FUNCTION "public"."space_picture_may_show"("target_picture_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."space_picture_may_show"("target_picture_id" "uuid") IS 'Internal: true when the caller sees the space or holds the certificate that shows the picture (STORAGE-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."space_post_for_moderation"("post_id" "uuid", "reason" "text") RETURNS "public"."forum_posts"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -66109,6 +66196,22 @@ COMMENT ON FUNCTION "public"."storage_files_to_sweep"("max_files" integer) IS 'L
 
 
 
+CREATE OR REPLACE FUNCTION "public"."storage_reads_one_file"() RETURNS boolean
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select regexp_replace(coalesce(current_setting('storage.operation', true), ''), '^storage\.', '')
+    in ('object.get_authenticated', 'object.get_authenticated_info', 'object.sign');
+$$;
+
+
+ALTER FUNCTION "public"."storage_reads_one_file"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."storage_reads_one_file"() IS 'True while Storage reads or signs one named file; the public read rules need it (STORAGE-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."stories_classic_cover"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -67033,6 +67136,22 @@ ALTER FUNCTION "public"."story_country_signals"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."story_country_signals"() IS 'Internal: each story''s reads, likes, comments and read-through in each "Popular in" country (MARKETS-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_cover_may_show"("target_story_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select target_story_id is not null
+    and (public.plan_story_readable(target_story_id) or public.staff_may('stories', 'view'));
+$$;
+
+
+ALTER FUNCTION "public"."story_cover_may_show"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_cover_may_show"("target_story_id" "uuid") IS 'Internal: true when the caller can read the story a cover belongs to, or is staff for stories (STORAGE-1).';
 
 
 
@@ -91596,6 +91715,15 @@ REVOKE ALL ON FUNCTION "public"."chapter_paragraphs"("body" "text") FROM PUBLIC;
 
 
 
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."picture_checks" TO "service_role";
+GRANT SELECT ON TABLE "public"."picture_checks" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."chapter_picture_may_show"("picture" "public"."picture_checks") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."chapter_picture_references"("body" "text") FROM PUBLIC;
 
 
@@ -91631,6 +91759,10 @@ REVOKE ALL ON FUNCTION "public"."chapter_readers_reached_end"("target_chapter_id
 
 
 REVOKE ALL ON FUNCTION "public"."chapter_scenes_json"("target_chapter_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."chapter_shows_picture"("target_chapter_id" "uuid", "target_picture_id" "uuid") FROM PUBLIC;
 
 
 
@@ -95178,11 +95310,6 @@ REVOKE ALL ON FUNCTION "public"."open_manual_age_check_for_proof"("person_id" "u
 
 
 
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."picture_checks" TO "service_role";
-GRANT SELECT ON TABLE "public"."picture_checks" TO "authenticated";
-
-
-
 REVOKE ALL ON FUNCTION "public"."open_picture_case"("picture" "public"."picture_checks", "is_match" boolean) FROM PUBLIC;
 
 
@@ -95321,6 +95448,10 @@ REVOKE ALL ON FUNCTION "public"."picture_needs_person"("picture" "public"."pictu
 
 
 REVOKE ALL ON FUNCTION "public"."picture_open_alert_recipients"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."picture_page_may_show"("picture" "public"."picture_checks") FROM PUBLIC;
 
 
 
@@ -97500,6 +97631,10 @@ GRANT ALL ON FUNCTION "public"."space_page"("slug" "text") TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."space_picture_may_show"("target_picture_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."space_post_for_moderation"("post_id" "uuid", "reason" "text") FROM PUBLIC;
 
 
@@ -97730,6 +97865,12 @@ GRANT ALL ON FUNCTION "public"."storage_files_to_sweep"("max_files" integer) TO 
 
 
 
+REVOKE ALL ON FUNCTION "public"."storage_reads_one_file"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."storage_reads_one_file"() TO "anon";
+GRANT ALL ON FUNCTION "public"."storage_reads_one_file"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."stories_classic_cover"() FROM PUBLIC;
 
 
@@ -97835,6 +97976,10 @@ REVOKE ALL ON FUNCTION "public"."story_cookbook_kind"("target_story_id" "uuid") 
 
 
 REVOKE ALL ON FUNCTION "public"."story_country_signals"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_cover_may_show"("target_story_id" "uuid") FROM PUBLIC;
 
 
 

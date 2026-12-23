@@ -14,6 +14,8 @@
 -- Personas: adult_writer (…01), admin (…09), moderator (…10).
 -- Test data: made here; rolled back.
 begin;
+-- Files are read as Storage reads one named file (STORAGE-1: the public read rules need it).
+set local storage.operation = 'storage.object.get_authenticated';
 
 create extension if not exists pgtap with schema extensions;
 
