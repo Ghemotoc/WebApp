@@ -171,6 +171,55 @@ begin
 end;
 $flags$;
 
+-- pg_temp.save_classic_reasons(story_id, work, owner_id): the pack's "rating_reasons" (S1-E5-22,
+-- 23 Dec 2026), such as ["dark_themes"] for a historical document, so the site's own default
+-- (an 18+ story with no reason gets sexual_content, SPONSORS-f) doesn't apply. Only names on the
+-- database's own list (public.story_rating_reason) are taken; any other stops the part. A reason
+-- staff chose is never replaced: only an empty list, or sexual_content alone (the default), is.
+-- The site's trigger still empties the list of a story rated below 16+. Without the field nothing
+-- changes. Called on a first load (after the story and its rating are saved, in the same
+-- transaction, so no reader sees the default), on a details_only re-run and on a flags_only row.
+-- Returns true when it changed the list.
+create or replace function pg_temp.save_classic_reasons(target_story_id uuid, work jsonb, owner_id uuid)
+  returns boolean
+language plpgsql as $reasons$
+declare
+  -- text[], not the enum, so this file still loads on a database without SPONSORS-f.
+  wanted text[];
+  before text[];
+  unknown text;
+begin
+  if not work ? 'rating_reasons' then
+    return false;
+  end if;
+  if jsonb_typeof(work -> 'rating_reasons') <> 'array' then
+    raise exception 'rating_reasons must be a list (%)', work ->> 'id';
+  end if;
+  select reason into unknown from jsonb_array_elements_text(work -> 'rating_reasons') as reason
+  where reason not in (select unnest(enum_range(null::public.story_rating_reason))::text) limit 1;
+  if unknown is not null then
+    raise exception 'rating_reasons: "%" is not on the database''s list (%)', unknown, work ->> 'id';
+  end if;
+  select coalesce(array_agg(distinct reason order by reason), '{}')
+  into wanted from jsonb_array_elements_text(work -> 'rating_reasons') as reason;
+  select stories.rating_reasons::text[] into before from public.stories where stories.id = target_story_id;
+  if cardinality(wanted) = 0 or before = wanted
+     or not (cardinality(before) = 0 or before = array['sexual_content']) then
+    return false;
+  end if;
+  update public.stories set rating_reasons = wanted::public.story_rating_reason[]
+  where stories.id = target_story_id and stories.rating in ('16_plus', '18_plus');
+  if not found then
+    return false;
+  end if;
+  insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, before_values, after_values)
+  values (owner_id, 'classics.work_saved', 'stories', target_story_id::text, public.classics_account_id(),
+    'Rating reasons from the pack (S1-E5-22, 23 Dec 2026)',
+    jsonb_build_object('rating_reasons', to_jsonb(before)), jsonb_build_object('rating_reasons', to_jsonb(wanted)));
+  return true;
+end;
+$reasons$;
+
 -- pg_temp.fill_translator(story_id, work, owner_id): gives a loaded classic the pack's translator
 -- credit where it has none (LABELS-1; Robert, 23 Dec 2026: the translator goes in the credit, never
 -- on the cover label). Only empty fields are filled, and only while the story names no translator or
@@ -433,7 +482,8 @@ begin
   if saved_story_id is not null and coalesce((work ->> 'flags_only')::boolean, false) then
     repaired := (pg_temp.save_classic_countries(saved_story_id, work, owner_id))::integer
       + (pg_temp.fill_translator(saved_story_id, work, owner_id))::integer
-      + (pg_temp.save_classic_flags(saved_story_id, work, owner_id))::integer;
+      + (pg_temp.save_classic_flags(saved_story_id, work, owner_id))::integer
+      + (pg_temp.save_classic_reasons(saved_story_id, work, owner_id))::integer;
     return clean_title || case when repaired > 0 then ': flags saved' else ': flags already right' end;
   end if;
   -- The work's form: Plays exists from FORMS-1 (27 Nov 2026); a database without it yet files a
@@ -560,6 +610,8 @@ begin
   -- (MATURE-1). On a first load and on a details_only re-run; an empty context_note takes the
   -- work out from behind the gate (its rating stays). A work without the fields is left as it is.
   perform pg_temp.save_classic_flags(saved_story_id, work, owner_id);
+  -- S1-E5-22: the rating reasons, saved right after the rating, before anything goes live.
+  perform pg_temp.save_classic_reasons(saved_story_id, work, owner_id);
   -- Step 3h: a Chinese classic's language tag picks its font face (FONTS-SCRIPTS, PR 932): lzh,
   -- zh-TW, zh-HK and yue get the Traditional face, plain zh the Simplified one. A classic loaded
   -- before its pack was retagged (18 Dec 2026) takes the pack's tag on a first load or a
