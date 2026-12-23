@@ -19,7 +19,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -82,6 +81,7 @@ import tech.ghemotoc.ui.theme.GhemotocFixed
 import tech.ghemotoc.ui.theme.GhemotocRadii
 import tech.ghemotoc.ui.theme.GhemotocSpace
 import tech.ghemotoc.ui.theme.GhemotocTokens
+import tech.ghemotoc.ui.theme.phoneTextScale
 
 /** Steps between the smallest and the largest size, for the slider's stops. */
 private const val STOPS_BETWEEN = LARGEST_TEXT_SIZE - SMALLEST_TEXT_SIZE - 1
@@ -162,7 +162,7 @@ private fun Preview(settings: ReadingSettings, window: DpSize) {
 /** The slider, and the switch that follows the phone's own text size. */
 @Composable
 private fun TextSize(settings: ReadingSettings, window: DpSize, onChange: (ReadingSettingsChange) -> Unit) {
-    val size = readingTextSize(settings, LocalDensity.current.fontScale, window)
+    val size = readingTextSize(settings, phoneTextScale(), window)
     val isFromDevice = settings.textSize == null
     val label = stringResource(Res.string.readingSettings__settings__textSize)
     val value = stringResource(

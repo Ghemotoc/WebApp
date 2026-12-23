@@ -47,6 +47,8 @@ object GhemotocTokens {
  * - inverse: the footer band (Revolver by day).
  *
  * @param colors the day or night tokens.
+ * Interface text inside it stops growing at 2 times its normal size (TextLimit.kt).
+ *
  * @param night true for the dark scheme.
  * @returns the Material colour scheme.
  */
@@ -88,6 +90,8 @@ fun ghemotocColorScheme(colors: GhemotocColors, night: Boolean): ColorScheme {
 /**
  * Wraps content in the new look, by day or at night.
  *
+ * Interface text inside it stops growing at 2 times its normal size (TextLimit.kt).
+ *
  * @param night true for the night colours; follows the phone's dark mode unless a member picks
  *   otherwise in Settings › Appearance.
  * @param content the screens.
@@ -100,7 +104,6 @@ fun GhemotocTheme(night: Boolean = isSystemInDarkTheme(), content: @Composable (
         MaterialTheme(
             colorScheme = ghemotocColorScheme(colors, night),
             typography = ghemotocTypography(fonts),
-            content = content,
-        )
+        ) { WithTextLimit(content) }
     }
 }
