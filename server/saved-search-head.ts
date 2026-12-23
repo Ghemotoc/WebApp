@@ -24,6 +24,7 @@ import {
 } from '../src/lib/listFormWords.ts';
 import type { DatabaseSettings } from './link-preview.ts';
 import type { AppPageLanguage } from './app-page-language.ts';
+import { readForPage } from './page-read.ts';
 
 /** The shape saved_search_head() answers with. */
 interface SavedSearchRow {
@@ -105,15 +106,19 @@ export async function fetchSavedSearchAnswer(
   language: AppPageLanguage,
 ): Promise<SavedSearchAnswer | null> {
   // Step 1: the public read, as a visitor (the anon key).
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/saved_search_head`, {
-    method: 'POST',
-    headers: {
-      apikey: settings.anonKey,
-      Authorization: `Bearer ${settings.anonKey}`,
-      'Content-Type': 'application/json',
+  const response = await readForPage(
+    settings,
+    `${settings.supabaseUrl}/rest/v1/rpc/saved_search_head`,
+    {
+      method: 'POST',
+      headers: {
+        apikey: settings.anonKey,
+        Authorization: `Bearer ${settings.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ list_key: key }),
     },
-    body: JSON.stringify({ list_key: key }),
-  });
+  );
   if (!response.ok) throw new Error(`saved_search_head answered ${response.status}`);
   // Step 2: no such saved search has no head.
   const row = (await response.json()) as SavedSearchRow | null;

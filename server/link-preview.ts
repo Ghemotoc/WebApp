@@ -54,6 +54,7 @@ import { parseSpot, type SpotRange } from '../src/lib/chapter-blocks.ts';
 import { chapterTextHtml } from './chapter-text-html.ts';
 import type { AppPageLanguage } from './app-page-language.ts';
 import { bookContentsHtml, type BookChapter } from './book-contents-html.ts';
+import { readForPage, standInPage } from './page-read.ts';
 import { moreLinksHtml, type MoreLink } from './story-more-links.ts';
 import {
   shortenForDescription,
@@ -182,6 +183,8 @@ export function linkCardFrom(
 export interface DatabaseSettings {
   supabaseUrl: string;
   anonKey: string;
+  /** Ends every read of one page together, so a slow database never holds it (page-read.ts). */
+  giveUp?: AbortSignal;
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
@@ -285,15 +288,19 @@ export async function fetchLinkPreview(
   address: SharedAddress,
 ): Promise<LinkPreview | null> {
   // Step 1: call the function through Supabase's REST endpoint, as a visitor (the anon key).
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/get_link_preview`, {
-    method: 'POST',
-    headers: {
-      apikey: settings.anonKey,
-      Authorization: `Bearer ${settings.anonKey}`,
-      'Content-Type': 'application/json',
+  const response = await readForPage(
+    settings,
+    `${settings.supabaseUrl}/rest/v1/rpc/get_link_preview`,
+    {
+      method: 'POST',
+      headers: {
+        apikey: settings.anonKey,
+        Authorization: `Bearer ${settings.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ story_slug: address.storySlug, chapter_code: address.chapterCode }),
     },
-    body: JSON.stringify({ story_slug: address.storySlug, chapter_code: address.chapterCode }),
-  });
+  );
   if (!response.ok) throw new Error(`get_link_preview answered ${response.status}`);
   // Step 2: turn the database's names into ours.
   const row = (await response.json()) as PreviewRow | null;
@@ -991,7 +998,7 @@ export async function handleSharedLink(request: Request, host: SharedLinkHost): 
     console.warn(
       'Link preview: the database could not be reached; the page went out without tags.',
     );
-    return new Response(html, { status: page.status, headers });
+    return standInPage(html, page.status, headers);
   }
   // Step 3: an unknown or hidden address: no preview, and not indexable.
   if (preview === null) {

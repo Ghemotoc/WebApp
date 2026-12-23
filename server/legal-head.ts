@@ -32,6 +32,7 @@ import {
   siteNameOf,
   type DatabaseSettings,
 } from './link-preview.ts';
+import { readForPage, standInPage } from './page-read.ts';
 import {
   documentTitleOf,
   visibleWordsHtml,
@@ -107,9 +108,13 @@ export async function fetchLegalHead(
     language: 'in.(ro,en)',
     order: 'published_at.desc',
   });
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/legal_document_versions?${query}`, {
-    headers: { apikey: settings.anonKey, Authorization: `Bearer ${settings.anonKey}` },
-  });
+  const response = await readForPage(
+    settings,
+    `${settings.supabaseUrl}/rest/v1/legal_document_versions?${query}`,
+    {
+      headers: { apikey: settings.anonKey, Authorization: `Bearer ${settings.anonKey}` },
+    },
+  );
   if (!response.ok) throw new Error(`legal_document_versions answered ${response.status}`);
   // Step 2: the newest Romanian version, else the newest English one.
   const rows = (await response.json()) as LegalVersionRow[];
@@ -187,7 +192,7 @@ export async function handleLegalPage(request: Request, host: LegalHeadHost): Pr
     head = await host.findHead(slug);
   } catch {
     console.warn('Legal head: the database could not be reached; the page went out without tags.');
-    return new Response(html, { status: page.status, headers });
+    return standInPage(html, page.status, headers);
   }
   // Step 3: no such document: nothing to list.
   if (head === null) {

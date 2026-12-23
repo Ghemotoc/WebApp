@@ -19,6 +19,7 @@
  * Never logged: the request, the visitor or the book's text (CLAUDE.md rule 12).
  */
 import type { DatabaseSettings } from './link-preview.ts';
+import { readForPage } from './page-read.ts';
 
 /** One chapter of the book's contents, as get_story_page() lists it for a visitor. */
 export interface BookChapter {
@@ -67,15 +68,19 @@ export async function fetchBookContents(
   storySlug: string,
 ): Promise<BookChapter[]> {
   // Step 1: the same read the book page makes, through Supabase's REST endpoint with the anon key.
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/get_story_page`, {
-    method: 'POST',
-    headers: {
-      apikey: settings.anonKey,
-      Authorization: `Bearer ${settings.anonKey}`,
-      'Content-Type': 'application/json',
+  const response = await readForPage(
+    settings,
+    `${settings.supabaseUrl}/rest/v1/rpc/get_story_page`,
+    {
+      method: 'POST',
+      headers: {
+        apikey: settings.anonKey,
+        Authorization: `Bearer ${settings.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ story_slug: storySlug }),
     },
-    body: JSON.stringify({ story_slug: storySlug }),
-  });
+  );
   if (!response.ok) throw new Error(`get_story_page answered ${response.status}`);
   // Step 2: no contents where a visitor gets no chapters (COUNTRY-3, GAPS-15).
   const row = (await response.json()) as StoryPageRow | null;

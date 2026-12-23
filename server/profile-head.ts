@@ -32,6 +32,7 @@ import {
   type DatabaseSettings,
   type LinkCard,
 } from './link-preview.ts';
+import { readForPage, standInPage } from './page-read.ts';
 
 /** What a profile's head says. */
 export interface ProfileHead {
@@ -115,15 +116,19 @@ export async function fetchProfileHead(
   handle: string,
 ): Promise<ProfileHead | null> {
   // Step 1: call the public read through Supabase's REST endpoint, as a visitor (the anon key).
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/profile_search_head`, {
-    method: 'POST',
-    headers: {
-      apikey: settings.anonKey,
-      Authorization: `Bearer ${settings.anonKey}`,
-      'Content-Type': 'application/json',
+  const response = await readForPage(
+    settings,
+    `${settings.supabaseUrl}/rest/v1/rpc/profile_search_head`,
+    {
+      method: 'POST',
+      headers: {
+        apikey: settings.anonKey,
+        Authorization: `Bearer ${settings.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ wanted_handle: handle }),
     },
-    body: JSON.stringify({ wanted_handle: handle }),
-  });
+  );
   if (!response.ok) throw new Error(`profile_search_head answered ${response.status}`);
   // Step 2: no profile, or one without a name, has no head.
   const row = (await response.json()) as ProfileHeadRow | null;
@@ -234,7 +239,7 @@ export async function handleProfilePage(
     console.warn(
       'Profile head: the database could not be reached; the page went out without tags.',
     );
-    return new Response(html, { status: page.status, headers });
+    return standInPage(html, page.status, headers);
   }
   // Step 3: no such profile: not indexable.
   if (head === null) {

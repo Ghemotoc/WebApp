@@ -56,6 +56,7 @@ import {
   siteNameOf,
   type DatabaseSettings,
 } from './link-preview.ts';
+import { readForPage, standInPage } from './page-read.ts';
 import {
   documentTitleOf,
   visibleWordsHtml,
@@ -231,15 +232,19 @@ export async function fetchListPageHead(
   // SAVED-1: a saved search has its own function and answer.
   if (address.kind === 'saved') return fetchSavedSearchHead(settings, address);
   // Step 1: the public read, as a visitor (the anon key).
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/story_list_search_head`, {
-    method: 'POST',
-    headers: {
-      apikey: settings.anonKey,
-      Authorization: `Bearer ${settings.anonKey}`,
-      'Content-Type': 'application/json',
+  const response = await readForPage(
+    settings,
+    `${settings.supabaseUrl}/rest/v1/rpc/story_list_search_head`,
+    {
+      method: 'POST',
+      headers: {
+        apikey: settings.anonKey,
+        Authorization: `Bearer ${settings.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ list_kind: address.kind, list_key: address.key }),
     },
-    body: JSON.stringify({ list_kind: address.kind, list_key: address.key }),
-  });
+  );
   if (!response.ok) throw new Error(`story_list_search_head answered ${response.status}`);
   // Step 2: no such list has no head.
   const row = (await response.json()) as ListHeadRow | null;
@@ -296,7 +301,7 @@ async function fetchMoodEnglishName(
   slug: string,
 ): Promise<string | null> {
   const query = `slug=eq.${encodeURIComponent(slug)}&select=name_en`;
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/moods?${query}`, {
+  const response = await readForPage(settings, `${settings.supabaseUrl}/rest/v1/moods?${query}`, {
     headers: { apikey: settings.anonKey, Authorization: `Bearer ${settings.anonKey}` },
   });
   if (!response.ok) return null;
@@ -331,7 +336,7 @@ async function fetchGenreDetails(
   slug: string,
 ): Promise<{ nameEnglish: string | null; groupKey: string | null } | null> {
   const query = `slug=eq.${encodeURIComponent(slug)}&select=name_en,group_key`;
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/genres?${query}`, {
+  const response = await readForPage(settings, `${settings.supabaseUrl}/rest/v1/genres?${query}`, {
     headers: { apikey: settings.anonKey, Authorization: `Bearer ${settings.anonKey}` },
   });
   if (!response.ok) return null;
@@ -588,7 +593,7 @@ export async function handleListPage(request: Request, host: ListPageHeadHost): 
     console.warn(
       'List page head: the database could not be reached; the page went out without tags.',
     );
-    return new Response(html, { status: page.status, headers });
+    return standInPage(html, page.status, headers);
   }
   // Step 3: no such category or tag: nothing to list.
   if (head === null) {
