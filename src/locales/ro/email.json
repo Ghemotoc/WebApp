@@ -154,7 +154,16 @@
     "accountDeletionReplyTerm": "Răspunde la acest email ca să te opui ștergerii sau față de ce păstrăm. După ce copia e salvată, poți cere în răspuns și ștergerea imediată a tuturor datelor. Fiecare răspuns e citit de o persoană, care îți scrie înapoi.",
     "accountDeletionComplain": "Poți face plângere și la o autoritate pentru protecția datelor sau în instanță.",
     "accountDeletionPrivacy": "Citește Nota de confidențialitate: {{link}}",
-    "accountCopyOpen": "Mergi la pagina de descărcare: {{link}}"
+    "accountCopyOpen": "Mergi la pagina de descărcare: {{link}}",
+    "subjectAppealOutcome": "Răspunsul la contestația {{reference}}",
+    "appealOutcomeUpheld": "Am analizat din nou decizia după contestația {{reference}}. Decizia rămâne.",
+    "appealOutcomeOverturned": "Am analizat din nou decizia după contestația {{reference}}. Am schimbat decizia.",
+    "appealOutcomeOther": "S-a uitat la ea un moderator care nu a luat prima decizie.",
+    "appealOutcomeWhy": "De ce: {{message}}",
+    "appealOutcomeElsewhere": "Poți merge și la un organism de soluționare extrajudicială sau în instanță.",
+    "appealOutcomeAccountOpen": "Contul e deschis din nou.",
+    "appealOutcomeDeleted": "Conținutul a fost șters pe {{date}} și nu mai poate fi recuperat.",
+    "appealOutcomeSignIn": "Conectează-te: {{link}}"
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} te roagă să fii de acord cu contul său {{productName}}",

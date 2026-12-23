@@ -512,6 +512,12 @@
       "title_hidden": "Titlu ascuns",
       "cover_hidden": "Copertă ascunsă",
       "contest_disqualified": "Înscriere descalificată din concurs"
+    },
+    "receivedOn": "Primită prin email",
+    "recordedBy": "Înregistrată de",
+    "answerBy": {
+      "email": "Persoana nu se poate conecta, așa că mesajul îi ajunge prin email. Nu cita un mesaj privat.",
+      "hand": "Adresa de email a contului e ștearsă. După decizie, trimite mesajul manual din căsuța de suport."
     }
   },
   "embed": {
@@ -708,6 +714,37 @@
     "holdUntil": "Ultima zi de așteptare",
     "holdSave": "Salvează cererea",
     "fieldMissing": "Completează întâi aici."
+  },
+  "banAppeal": {
+    "section": "Contestație prin email",
+    "intro": "O persoană cu contul închis nu se poate conecta, așa că trimite contestația ca răspuns la emailul despre închidere. Înregistreaz-o aici. Apoi o decide alt moderator, iar persoana primește răspunsul prin email.",
+    "until": "Se poate contesta până la",
+    "notTold": "O contestație nu poate fi înregistrată încă. Un moderator poate spune de ce.",
+    "noEmail": "Adresa de email a contului e deja ștearsă. Răspunsul trebuie trimis manual din căsuța de suport.",
+    "latest": "Contestația {{reference}}, primită pe {{date}}",
+    "open": "Înregistrează o contestație",
+    "receivedOn": "Ziua în care a sosit emailul",
+    "receivedOnHint": "Ziua aceasta arată dacă termenul e respectat, nu ziua de azi.",
+    "message": "Mesajul persoanei",
+    "messageHint": "Lipește cuvintele așa cum sunt. Verifică dacă emailul vine de la adresa contului.",
+    "confirm": "Înregistrează contestația",
+    "saving": "Se salvează…",
+    "cancel": "Renunță",
+    "done": "Contestația {{reference}} e în listă.",
+    "missing": {
+      "receivedOn": "Alege ziua în care a sosit emailul.",
+      "message": "Lipește mesajul."
+    },
+    "failures": {
+      "not_banned": "Contul nu mai e închis acum.",
+      "not_told": "O contestație nu poate fi înregistrată încă. Un moderator poate spune de ce.",
+      "received_on": "Alege o zi între data deciziei și azi.",
+      "too_late": "Emailul a sosit după ultima zi pentru contestații. Răspunde-i persoanei din căsuța de suport.",
+      "explanation": "Lipește mesajul, în cel mult 4.000 de caractere.",
+      "already_open": "O contestație pentru acest cont e deja deschisă.",
+      "not_allowed": "Rolul acesta nu poate înregistra contestații.",
+      "unreachable": "Nu am putut ajunge la serverul nostru. Încearcă din nou."
+    }
   },
   "undeletedFiles": {
     "waiting_one": "Fișierul unei posibile imagini sexuale cu un minor nu e șters încă. Imaginea e ascunsă, iar dovada e salvată. Apasă „Încearcă din nou” ca să ștergi fișierul.",

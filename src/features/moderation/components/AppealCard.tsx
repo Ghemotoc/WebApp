@@ -30,12 +30,36 @@ export interface AppealCardProps {
 }
 
 /**
+ * When an appeal came by email and who recorded it (S1-E10-30).
+ *
+ * @returns label and value pairs; none for an appeal sent on the site
+ */
+function useEmailedRows(appeal: StaffAppeal) {
+  const { t, i18n } = useTranslation('moderation');
+  if (appeal.receivedOn === null) return [];
+  // A calendar day, so it is read and written in UTC and never moves by a time zone.
+  const receivedOn = new Intl.DateTimeFormat(dateLocaleFor(i18n.language), {
+    dateStyle: 'medium',
+    timeZone: 'UTC',
+  }).format(new Date(`${appeal.receivedOn}T00:00:00Z`));
+  const { recordedByHandle } = appeal;
+  return [
+    { label: t('appeals.receivedOn'), value: receivedOn },
+    {
+      label: t('appeals.recordedBy'),
+      value: recordedByHandle === null ? t('appeals.noHandle') : `@${recordedByHandle}`,
+    },
+  ];
+}
+
+/**
  * The rows that describe the appeal.
  *
  * @returns label and value pairs
  */
 function useAppealRows(appeal: StaffAppeal) {
   const { t, i18n } = useTranslation('moderation');
+  const emailedRows = useEmailedRows(appeal);
   const sent = new Intl.DateTimeFormat(dateLocaleFor(i18n.language), {
     dateStyle: 'medium',
     timeStyle: 'short',
@@ -51,6 +75,7 @@ function useAppealRows(appeal: StaffAppeal) {
       value: appeal.appellantHandle === null ? t('appeals.noHandle') : `@${appeal.appellantHandle}`,
     },
     { label: t('appeals.sent'), value: sent },
+    ...emailedRows,
     {
       label: t('appeals.why'),
       value: <span className="whitespace-pre-line">{appeal.explanation}</span>,
@@ -114,6 +139,7 @@ export function AppealCard({
       {appeal.status === 'open' && appeal.mayDecide && (
         <AppealDecisionForm
           reference={appeal.reference}
+          answerBy={appeal.answerBy}
           isDeciding={isDeciding}
           onDecide={(decision) => onDecide(appeal.id, decision)}
         />

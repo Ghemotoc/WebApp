@@ -27,6 +27,8 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { CustomisationChangeForm } from '@/features/forums/components/CustomisationChangeForm';
 import { useStaffAccountCopy } from '@/features/account-copy/hooks/useStaffAccountCopy';
 import { AccountSanctions } from '@/features/moderation/components/AccountSanctions';
+import { BanAppealPanel } from '@/features/moderation/components/BanAppealPanel';
+import { useBanAppeal } from '@/features/moderation/hooks/useBanAppeal';
 import { registerModerationTranslations } from '@/features/moderation/registerModerationTranslations';
 
 import { useAccount } from '../../hooks/useAccount';
@@ -92,6 +94,26 @@ function dataCopySection(
 }
 
 /**
+ * The Appeal by email section (S1-E10-30): only for a banned account, and only for staff who may record
+ * an appeal (moderation and support).
+ *
+ * @returns the section, or null
+ */
+function banAppealSection(
+  state: ReturnType<typeof useBanAppeal>,
+  t: TFunction<'moderation'>,
+): RecordSection | null {
+  const hasNothing = state.banAppeal === null && state.loadFailure === null;
+  if (hasNothing || state.loadFailure === 'not_allowed') return null;
+  return {
+    id: 'ban_appeal',
+    title: t('banAppeal.section'),
+    isOpenByDefault: true,
+    content: <BanAppealPanel state={state} />,
+  };
+}
+
+/**
  * The Cases section, for a role that may see open cases.
  *
  * @returns the section, or null
@@ -118,8 +140,11 @@ function useAccountSections(
   actions: ReturnType<typeof useAccountActions>,
 ): RecordSection[] {
   const { t } = useTranslation('staff');
+  const { t: moderationText } = useTranslation('moderation');
   const userId = summary.userId;
-  const dataCopy = useStaffAccountCopy(userId, summary.status === 'banned');
+  const isBanned = summary.status === 'banned';
+  const dataCopy = useStaffAccountCopy(userId, isBanned);
+  const banAppeal = useBanAppeal(userId, isBanned);
   const handle = summary.handle ?? t('shell.noHandle');
   const sections: (RecordSection | null)[] = [
     {
@@ -135,6 +160,7 @@ function useAccountSections(
       ),
     },
     sanctionsSection(account, summary, actions, t),
+    banAppealSection(banAppeal, moderationText),
     dataCopySection(dataCopy, t),
     casesSection(account, t),
     {

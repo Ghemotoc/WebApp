@@ -512,6 +512,12 @@
       "title_hidden": "Title hidden",
       "cover_hidden": "Cover hidden",
       "contest_disqualified": "Contest entry disqualified"
+    },
+    "receivedOn": "Received by email",
+    "recordedBy": "Recorded by",
+    "answerBy": {
+      "email": "The person can’t sign in, so this message goes to them by email. Don’t quote a private message.",
+      "hand": "The email address of the account is deleted. After deciding, send this message by hand from the support mailbox."
     }
   },
   "embed": {
@@ -708,6 +714,37 @@
     "holdUntil": "Last day to wait",
     "holdSave": "Save the request",
     "fieldMissing": "Fill this in first."
+  },
+  "banAppeal": {
+    "section": "Appeal by email",
+    "intro": "A banned person can’t sign in, so an appeal comes as a reply to the email about the ban. Record it here. Another moderator then decides it, and the person gets the answer by email.",
+    "until": "Appeal possible until",
+    "notTold": "An appeal can’t be recorded yet. A moderator can say why.",
+    "noEmail": "The email address of the account is already deleted. The answer has to be sent by hand from the support mailbox.",
+    "latest": "Appeal {{reference}}, received {{date}}",
+    "open": "Record an appeal",
+    "receivedOn": "Day the email arrived",
+    "receivedOnHint": "This day decides if the appeal is in time, not today.",
+    "message": "Message from the person",
+    "messageHint": "Paste the words as they are. Check that the email comes from the address of the account.",
+    "confirm": "Record the appeal",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "done": "Appeal {{reference}} is in the queue.",
+    "missing": {
+      "receivedOn": "Choose the day the email arrived.",
+      "message": "Paste the message."
+    },
+    "failures": {
+      "not_banned": "The account is not banned now.",
+      "not_told": "An appeal can’t be recorded yet. A moderator can say why.",
+      "received_on": "Choose a day between the decision and today.",
+      "too_late": "The email arrived after the last day to appeal. Answer the person from the support mailbox.",
+      "explanation": "Paste the message, in at most 4,000 characters.",
+      "already_open": "An appeal against this ban is already open.",
+      "not_allowed": "This role can’t record appeals.",
+      "unreachable": "Couldn’t reach our server. Try again."
+    }
   },
   "undeletedFiles": {
     "waiting_one": "The file of a suspected sexual image of a minor is not deleted yet. The picture is hidden and the record is saved. Press “Try again” to delete the file.",

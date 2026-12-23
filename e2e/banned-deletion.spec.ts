@@ -12,6 +12,8 @@
  * - the ban still works: nobody can sign up again with the same address;
  * - while the twelve-month deletion only counts, support see the number (S1-E13-12), and a moderator can
  *   keep the ban of a person who was under 18, with a reason;
+ * - support record an appeal that came by email, an admin keeps the ban, and the person gets the answer by
+ *   email (S1-E10-30);
  * - the request's page passes axe and doesn't scroll sideways at every width.
  * Test data: one throwaway account per run with one story. The switch is off again afterwards.
  */
@@ -126,6 +128,55 @@ test.describe('The deletion a banned person asks for (S1-E13-11)', () => {
     await page.getByRole('button', { name: 'Keep the ban' }).click();
     await expect(page.getByText('The ban stays. The reason is in the staff log.')).toBeVisible();
     runSql(`update public.profiles set locale = 'ro' where handle = 'moderator';`);
+  });
+
+  test('support record an appeal that came by email; an admin decides it and the answer goes by email', async ({
+    browser,
+    request,
+  }) => {
+    // Step 1: support paste the message on the account.
+    runSql(`update public.profiles set locale = 'en' where handle in ('support', 'admin');`);
+    const supportContext = await browser.newContext();
+    await useSessionInBrowser(supportContext, (await signInPersona('support')).session);
+    const support = await supportContext.newPage();
+    const accountAddress = `/staff/users/${userId}`;
+    await checkScreen(support, {
+      address: accountAddress,
+      width: 1440,
+      theme: 'light',
+      language: 'en',
+    });
+    await support.getByRole('button', { name: 'Record an appeal' }).click();
+    const today = runSql(`select (now() at time zone 'Europe/Bucharest')::date;`).trim();
+    await support.getByLabel('Day the email arrived').fill(today);
+    await support.getByLabel('Message from the person').fill('It was one link.');
+    await support.getByRole('button', { name: 'Record the appeal' }).click();
+    await expect(support.getByText(/Appeal A-\d{6} is in the queue/)).toBeVisible();
+    await supportContext.close();
+    // Step 2: the admin, who didn't ban the person, keeps the decision.
+    const adminContext = await browser.newContext();
+    await useSessionInBrowser(adminContext, (await signInPersona('admin')).session);
+    const admin = await adminContext.newPage();
+    await checkScreen(admin, {
+      address: '/staff/appeals',
+      width: 1440,
+      theme: 'night',
+      language: 'en',
+    });
+    const card = admin.getByRole('listitem').filter({ hasText: `@${handle}` });
+    await expect(card).toContainText('Received by email');
+    await card.getByText('Keep the decision').click();
+    await card.getByLabel('Note for the team').fill('Forty comments, one link.');
+    await card.getByLabel('What we tell the person').fill('The link was in 40 comments.');
+    await expect(card).toContainText('goes to them by email');
+    await card.getByRole('button', { name: 'Send the decision' }).click();
+    await expect(card).toHaveCount(0);
+    await adminContext.close();
+    // Step 3: the person's email.
+    await sendEmails(request);
+    const answer = await waitForEmail(email, 15_000, 'A-0');
+    expect(answer.Text).toContain('The link was in 40 comments.');
+    runSql(`update public.profiles set locale = 'ro' where handle in ('support', 'admin');`);
   });
 
   for (const view of everyView([`/staff/data-requests/${requestId}`])) {

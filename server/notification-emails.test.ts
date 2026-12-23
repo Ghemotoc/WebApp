@@ -774,3 +774,70 @@ describe('the one-click unsubscribe', () => {
     expect(opened.status).toBe(405);
   });
 });
+
+describe('the outcome of an appeal, to a person who can’t sign in (S1-E10-30)', () => {
+  const nobody = { actors: [], actor_count: 0, story: null, chapter: null, comment_excerpt: null };
+  const upheld = {
+    reference: 'A-000123',
+    outcome: 'upheld',
+    message: 'The link was in 40 comments.',
+    by_another_moderator: true,
+    is_open: false,
+    content_deleted_on: null,
+  } as const;
+
+  /** Writes the email and returns it. */
+  async function answer(
+    changes: Partial<NonNullable<EmailNotificationItem['appeal_outcome']>>,
+    language: 'ro' | 'en' = 'en',
+  ) {
+    const item: EmailNotificationItem = {
+      ...nobody,
+      kind: 'appeal_outcome',
+      appeal_outcome: { ...upheld, ...changes },
+    };
+    const [email] = await sendOnce([
+      claimed({ language, delivery: 'required', unsubscribe_key: null, items: [item] }),
+    ]);
+    return email;
+  }
+
+  it('says that the decision stands, why, who looked at it and where else to complain', async () => {
+    const email = await answer({});
+    expect(email?.subject).toBe('The answer to appeal A-000123');
+    for (const words of [
+      'after appeal A-000123. The decision stands.',
+      'A moderator who didn’t make the first decision',
+      'Why: The link was in 40 comments.',
+      'out-of-court dispute body or to a court',
+      'https://site.test/legal/terms',
+    ]) {
+      expect(email?.text).toContain(words);
+    }
+  });
+
+  it('says that the account is open again, with the log-in page', async () => {
+    const email = await answer({ outcome: 'overturned', is_open: true });
+    expect(email?.text).toContain('We changed the decision.');
+    expect(email?.text).toContain('The account is open again.');
+    expect(email?.text).toContain('Log in: https://site.test/sign-in');
+    expect(email?.text).not.toContain('brought back');
+    expect(email?.text).not.toContain('out-of-court');
+  });
+
+  it('says so when the content was deleted before the appeal was won', async () => {
+    const email = await answer({
+      outcome: 'overturned',
+      is_open: true,
+      content_deleted_on: '2027-01-06',
+    });
+    expect(email?.text).toContain('deleted on 6 January 2027 and can’t be brought back');
+  });
+
+  it('never claims another moderator when nobody else could decide, and is in Romanian for a Romanian account', async () => {
+    const email = await answer({ by_another_moderator: false }, 'ro');
+    expect(email?.subject).toBe('Răspunsul la contestația A-000123');
+    expect(email?.text).toContain('Decizia rămâne.');
+    expect(email?.text).not.toContain('prima decizie');
+  });
+});

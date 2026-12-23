@@ -12,13 +12,16 @@ import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { ChoiceChips } from '@/components/ui/ChoiceChips';
+import { Notice } from '@/components/ui/Notice';
 import { Textarea } from '@/components/ui/Textarea';
 
-import type { AppealDecision } from '../api/appeals';
+import type { AppealDecision, StaffAppeal } from '../api/appeals';
 
 /** What the form needs. */
 export interface AppealDecisionFormProps {
   reference: string;
+  /** How the answer reaches a person who can't sign in (S1-E10-30); null when they read it on the site. */
+  answerBy: StaffAppeal['answerBy'];
   isDeciding: boolean;
   onDecide: (decision: AppealDecision) => Promise<unknown>;
 }
@@ -28,7 +31,12 @@ export interface AppealDecisionFormProps {
  *
  * @returns the form
  */
-export function AppealDecisionForm({ reference, isDeciding, onDecide }: AppealDecisionFormProps) {
+export function AppealDecisionForm({
+  reference,
+  answerBy,
+  isDeciding,
+  onDecide,
+}: AppealDecisionFormProps) {
   const { t } = useTranslation('moderation');
   const [outcome, setOutcome] = useState<AppealDecision['outcome'] | ''>('');
   const [note, setNote] = useState('');
@@ -77,6 +85,7 @@ export function AppealDecisionForm({ reference, isDeciding, onDecide }: AppealDe
         value={message}
         onChange={(event) => setMessage(event.target.value)}
       />
+      {answerBy !== null && <Notice tone="info">{t(`appeals.answerBy.${answerBy}`)}</Notice>}
       <div>
         <Button type="submit" disabled={isDeciding || !isComplete}>
           {isDeciding ? t('appeals.deciding') : t('appeals.decide')}

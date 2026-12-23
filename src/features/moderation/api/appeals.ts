@@ -45,6 +45,11 @@ export interface StaffAppeal {
   needsOwnerReview: boolean;
   /** True only for an owner, on an appeal that needs the review. */
   mayMarkReviewed: boolean;
+  /** The day it arrived by email, yyyy-mm-dd; null when the person sent it on the site (S1-E10-30). */
+  receivedOn: string | null;
+  recordedByHandle: string | null;
+  /** How the answer reaches a person who can't sign in; null when they read it on the site. */
+  answerBy: 'email' | 'hand' | null;
 }
 
 /** A decision on an appeal. */
@@ -54,6 +59,15 @@ export interface AppealDecision {
   note: string;
   /** What the person reads: the reasons (art. 20(5)). */
   messageToPerson: string;
+}
+
+/**
+ * How the answer goes, from the database's word.
+ *
+ * @returns 'email', 'hand', or null
+ */
+function answerRouteFrom(word: string | null): StaffAppeal['answerBy'] {
+  return word === 'email' || word === 'hand' ? word : null;
 }
 
 /**
@@ -92,6 +106,9 @@ export async function listAppeals(
     decidedByOriginalDecider: row.decided_by_original_decider,
     needsOwnerReview: row.needs_owner_review,
     mayMarkReviewed: row.may_mark_reviewed,
+    receivedOn: row.received_on,
+    recordedByHandle: row.recorded_by_handle,
+    answerBy: answerRouteFrom(row.answer_by),
   }));
 }
 

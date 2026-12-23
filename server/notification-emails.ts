@@ -50,6 +50,7 @@ import {
   accountDeletionParagraphs,
   type AccountDeletion,
 } from './notification-emails/account-deletion';
+import { appealOutcomeParagraphs, type AppealOutcome } from './notification-emails/appeal-outcome';
 import { banReasonsParagraphs, type BanReasons } from './notification-emails/ban-reasons';
 import { emailBrandOf, statementTextOf, textOf } from './send-email';
 import { ACCOUNT_CLOSING_PATH } from '../src/lib/account-closing-path';
@@ -88,6 +89,7 @@ export interface EmailNotificationItem {
     | 'account_unused_closed'
     | 'account_copy'
     | 'account_deletion'
+    | 'appeal_outcome'
     | 'new_message';
   actors: { handle: string; display_name: string }[];
   actor_count: number;
@@ -106,6 +108,8 @@ export interface EmailNotificationItem {
   account_copy?: AccountCopyLink;
   /** The planned deletion of a banned account, to the person or a parent (S1-E13-11). */
   account_deletion?: AccountDeletion;
+  /** The outcome of an appeal, to a person who can't sign in to read it (S1-E10-30). */
+  appeal_outcome?: AppealOutcome;
 }
 
 /** One claimed email, as email_worker_claim() answers it. */
@@ -163,6 +167,7 @@ const lineKeys: Record<EmailNotificationItem['kind'], string> = {
   account_unused_closed: 'accountUnusedClosed',
   account_copy: 'accountCopyReady',
   account_deletion: 'accountDeletionWhat',
+  appeal_outcome: 'appealOutcomeUpheld',
   new_message: 'newMessage',
 };
 
@@ -186,6 +191,7 @@ const accountKinds = new Set<EmailNotificationItem['kind']>([
   'account_unused_closed',
   'account_copy',
   'account_deletion',
+  'appeal_outcome',
 ]);
 
 /** The subject of each kind that is always sent (delivery 'required'), by its email.json key. */
@@ -401,6 +407,15 @@ function accountDeletionOf(claimed: ClaimedEmail): AccountDeletion | null {
 }
 
 /**
+ * The outcome of an appeal, when the email tells it (S1-E10-30).
+ *
+ * @returns the outcome, or null
+ */
+function appealOutcomeOf(claimed: ClaimedEmail): AppealOutcome | null {
+  return claimed.items.find((item) => item.appeal_outcome !== undefined)?.appeal_outcome ?? null;
+}
+
+/**
  * Whether an email is about a closed account: it holds the reasons, the data copy or both.
  *
  * @returns true for such an email
@@ -424,6 +439,11 @@ function paragraphsOf(item: EmailNotificationItem, read: ReadText, language: str
     const date = dateInWords(deletion.delete_on, language);
     return accountDeletionParagraphs(deletion, copy, read, date);
   }
+  const { appeal_outcome: appeal } = item;
+  if (appeal !== undefined) {
+    const { content_deleted_on: deletedOn } = appeal;
+    return appealOutcomeParagraphs(appeal, read, dateInWords(deletedOn ?? undefined, language));
+  }
   if (reasons === undefined && copy === undefined) return [notificationLine(item, read, language)];
   const isDecision = item.kind === 'moderation_decision' || reasons !== undefined;
   return [
@@ -444,6 +464,11 @@ function closedAccountSubjectOf(claimed: ClaimedEmail, read: ReadText): string |
   if (deletion !== null) {
     const date = dateInWords(deletion.delete_on, claimed.language);
     return read('notificationEmails.subjectAccountDeletion', { date });
+  }
+  // The answer to an appeal (S1-E10-30) names the appeal, never the outcome: an inbox can be read by others.
+  const appeal = appealOutcomeOf(claimed);
+  if (appeal !== null) {
+    return read('notificationEmails.subjectAppealOutcome', { reference: appeal.reference });
   }
   // A closed account with a copy of the data (S1-E13-10) says both in the subject.
   if (accountCopyOf(claimed) !== null) return read('notificationEmails.subjectAccountCopy');
@@ -523,7 +548,12 @@ function closedAccountLinkOf(claimed: ClaimedEmail, siteUrl: string): LineWithLi
   if (accountDeletionOf(claimed) !== null) {
     return { path: 'notificationEmails.accountDeletionPrivacy', link: `${siteUrl}/legal/privacy` };
   }
-  if (!isAboutClosedAccount(claimed)) return null;
+  // After an appeal: the log-in page when the account is open again, else the Terms (S1-E10-30).
+  const appeal = appealOutcomeOf(claimed);
+  if (appeal !== null && appeal.is_open) {
+    return { path: 'notificationEmails.appealOutcomeSignIn', link: `${siteUrl}/sign-in` };
+  }
+  if (appeal === null && !isAboutClosedAccount(claimed)) return null;
   return { path: 'notificationEmails.accountClosedTerms', link: `${siteUrl}/legal/terms` };
 }
 

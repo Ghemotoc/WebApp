@@ -154,7 +154,16 @@
     "accountDeletionReplyTerm": "Reply to this email to object to the deletion or to what we keep. Once the copy is saved, a reply can also ask us to delete everything right away. A person reads every reply and answers it.",
     "accountDeletionComplain": "A complaint can also go to a data protection authority or to a court.",
     "accountDeletionPrivacy": "Read the Privacy notice: {{link}}",
-    "accountCopyOpen": "Go to the download page: {{link}}"
+    "accountCopyOpen": "Go to the download page: {{link}}",
+    "subjectAppealOutcome": "The answer to appeal {{reference}}",
+    "appealOutcomeUpheld": "We looked again at the decision after appeal {{reference}}. The decision stands.",
+    "appealOutcomeOverturned": "We looked again at the decision after appeal {{reference}}. We changed the decision.",
+    "appealOutcomeOther": "A moderator who didn’t make the first decision looked at it.",
+    "appealOutcomeWhy": "Why: {{message}}",
+    "appealOutcomeElsewhere": "You can also go to an out-of-court dispute body or to a court.",
+    "appealOutcomeAccountOpen": "The account is open again.",
+    "appealOutcomeDeleted": "The content was deleted on {{date}} and can’t be brought back.",
+    "appealOutcomeSignIn": "Log in: {{link}}"
   },
   "parentConsent": {
     "requestSubject": "@{{handle}} asked you to agree to their {{productName}} account",
