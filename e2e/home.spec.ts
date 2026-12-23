@@ -11,7 +11,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './support/test';
 
-import { brand } from '../src/config/brand';
 
 /** The three widths every screen is checked at, with a typical height for each. */
 const screenSizes = [
@@ -29,10 +28,9 @@ test('the Romanian home page at /ro has the CMS headline and its search title in
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Citește mai mult. Scrie mai mult. Discută cu lumea.',
   );
-  // SEO-FIX-4: the search title, then the product's name, within 60 characters.
-  await expect(page).toHaveTitle(
-    `Citește și scrie povești, poezii și clasici · ${brand.productName}`,
-  );
+  // SEO-FIX-4: the search title. The product's name would take it past 60 characters, so it is
+  // left out (src/lib/searchTitle.ts; the title is S1-E11-85's).
+  await expect(page).toHaveTitle('Citește și scrie povești și poezii online, gratuit');
 });
 
 for (const size of screenSizes) {

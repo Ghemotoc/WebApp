@@ -67,6 +67,12 @@ export const homePageLimits = {
   stayTitle: 60,
   stayBody: 200,
   stayLink: 30,
+  // The home page in the look of About us (S1-E11-85): Together's marked line and the words after
+  // it, the class tools beside the figure, and the last band.
+  markedLine: 80,
+  markedLineRest: 160,
+  classPoint: 30,
+  closingBody: 260,
 } as const;
 
 /**
@@ -137,8 +143,19 @@ const storyPartsSchema = z.object({
   lede: z.string(),
   write: storyPartSchema.extend({ button: z.string() }),
   read: storyPartSchema,
-  together: storyPartSchema.extend({ note: z.string(), answer: z.string() }),
-  classes: storyPartSchema.extend({ figure: z.string(), figureLabel: z.string() }),
+  together: storyPartSchema.extend({
+    note: z.string(),
+    answer: z.string(),
+    /** The sentence the reader marked and the words after it (S1-E11-85); both empty hides them. */
+    line: z.string().default(''),
+    lineRest: z.string().default(''),
+  }),
+  classes: storyPartSchema.extend({
+    figure: z.string(),
+    figureLabel: z.string(),
+    /** The three class tools listed beside the figure (S1-E11-85). */
+    points: z.array(z.string()).default([]),
+  }),
 });
 export type HomeStoryParts = z.infer<typeof storyPartsSchema>;
 
@@ -161,6 +178,18 @@ const staySchema = z.object({
   answer: z.string(),
 });
 export type HomeStay = z.infer<typeof staySchema>;
+
+/**
+ * The last band of the home page (S1-E11-85): "Every story starts tangled.", a line about the
+ * guides and two buttons. The page leaves it out while its heading is empty.
+ */
+const closingSchema = z.object({
+  heading: z.string(),
+  body: z.string(),
+  primaryButton: z.string(),
+  secondaryButton: z.string(),
+});
+export type HomeClosing = z.infer<typeof closingSchema>;
 
 /** The home page, one per market and language. */
 export const homePageContentSchema = z.object({
@@ -197,6 +226,7 @@ export const homePageContentSchema = z.object({
   storyParts: storyPartsSchema.optional(),
   steps: stepsSchema.optional(),
   stay: staySchema.optional(),
+  closing: closingSchema.optional(),
   /** The search and share fields (S1-E11-37). */
   search: pageSearchSchema.optional(),
 });

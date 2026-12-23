@@ -336,7 +336,8 @@
       "guessButton": "Which story is this?",
       "guessHeading": "Which story is this?",
       "guessRight": "Right: it is <b>{{title}}</b> by {{author}}.",
-      "guessWrong": "Not this one. It is <b>{{title}}</b> by {{author}}."
+      "guessWrong": "Not this one. It is <b>{{title}}</b> by {{author}}.",
+      "quoteMark": "“"
     },
     "allGenres": "Every genre",
     "genreChips": "Show trending stories by genre",

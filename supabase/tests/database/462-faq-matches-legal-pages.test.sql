@@ -1,6 +1,7 @@
 -- Database test: the website's questions and pages say only what the legal pages say
 -- (bundle FAQ-LEGAL-1; Robert, 4 Dec 2026).
--- Covers: the ten questions (eight since FAQ-LEGAL-1, two more since OFFER-1) are live in the
+-- Covers: the eleven questions (eight since FAQ-LEGAL-1, two more since OFFER-1, and "What is
+-- {{productName}}?" first since S1-E11-85, 23 Dec 2026) are live in the
 -- approved order in English and Romanian, with the
 -- new AI question marked as legal wording; "Can readers support writers?" is taken down; "Is it
 -- free?" has a version from 1 Feb 2027 without the offer line (OFFER-1: the offer runs to 31 Jan 2027); and the stale-phrase guard:
@@ -17,18 +18,18 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(8);
 
--- 1. A visitor reads the ten questions in the approved order, in both languages (OFFER-1).
+-- 1. A visitor reads the eleven questions in the approved order, in both languages (S1-E11-85).
 set local role anon;
 select is(
   (select array_agg(live.entry_key order by (live.content ->> 'position')::integer)
    from public.website_content('question', 'RO', 'en') as live),
-  array['is-it-free', 'who-owns-my-story', 'ai-training', 'who-can-join', 'age-check',
+  array['what-is-the-site', 'is-it-free', 'who-owns-my-story', 'ai-training', 'who-can-join', 'age-check',
         'keeping-safe', 'how-do-ads-work', 'class-space', 'read-without-account', 'pro-and-premium'],
-  'a visitor reads the ten questions in the approved order in English (OFFER-1 adds two)');
+  'a visitor reads the eleven questions in the approved order in English (S1-E11-85 adds the first)');
 select is(
   (select count(*)::integer from public.website_content('question', 'RO', 'ro') as live
    where live.language_code = 'ro'),
-  10, 'the ten questions are live in Romanian too');
+  11, 'the eleven questions are live in Romanian too');
 select is(
   (select live.content ->> 'isLegal' from public.website_content('question', 'RO', 'en') as live
    where live.entry_key = 'ai-training'),

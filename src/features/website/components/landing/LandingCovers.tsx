@@ -42,18 +42,18 @@ function requestFor(kind: ListRequest['kind']): ListRequest {
 }
 
 /**
- * Renders the covers.
+ * Renders the covers: three equal columns, centered in whatever holds them.
  *
  * @param props.kind - the list to draw from: popular for the Read band, classics for the card
- * @param props.coverClassName - each cover's width
+ * @param props.className - more classes for the row, such as its widest size
  * @returns the list of linked covers, or nothing
  */
 export function LandingCovers({
   kind,
-  coverClassName,
+  className = '',
 }: {
   kind: ListRequest['kind'];
-  coverClassName: string;
+  className?: string;
 }) {
   const { shelf } = useStoryShelf(requestFor(kind));
   // Step 1: this page load's random order of the first page, then the first three of it.
@@ -63,9 +63,9 @@ export function LandingCovers({
   // and the writer (canvas V92). The name holds the visible words in the same order, so a voice
   // user can say what they see (WCAG 2.5.3; axe label-content-name-mismatch).
   return (
-    <ul className="m-0 flex list-none items-end justify-center gap-4 p-0">
+    <ul className={`m-0 mx-auto grid w-full list-none grid-cols-3 gap-3 p-0 sm:gap-4 ${className}`}>
       {stories.map((story) => (
-        <li key={story.id} className={coverClassName}>
+        <li key={story.id} className="min-w-0">
           <Link
             to={`/s/${story.slug}`}
             aria-label={`${story.title} ${coverWriterName(story.writer)}`.trim()}

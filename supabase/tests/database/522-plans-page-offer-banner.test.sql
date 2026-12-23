@@ -65,7 +65,7 @@ select is(
 select is(
   (select words from public.join_prompt_promotions
    where placement = 'offer_banner' and language_code = 'ro'),
-  'Înscrie-te până pe 31 ianuarie 2027: Pro gratuit 12 luni când se deschid planurile.',
+  'Înscrie-te până pe 31 ianuarie 2027: Pro gratuit 12 luni, după ce pornesc planurile.',
   'and has its Romanian line');
 select ok(exists (select 1 from public.feature_flags where key = 'offer_banner'),
   'the offer_banner flag exists, so staff can switch the banner off');

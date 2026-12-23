@@ -5,8 +5,9 @@
  * Every part works, so a visitor can try the editor before joining (BUGS, Robert, 12 Dec 2026,
  * and his note the same morning: "the mini writer did not copy all the features that we have in
  * the design canvas"):
- * - Prose, Poem and Play are a real radio group; the pick changes the title's and the story
- *   field's prompts and the story field's look (a poem's stanza lines, a play's spacing).
+ * - Prose, Poem, Play, Recipe and How-to are a real radio group; the pick changes the title's and
+ *   the story field's prompts and the story field's look (a poem's stanza lines, a play's
+ *   spacing). Recipe and How-to show their own boxes instead (LandingSketchFields, S1-E11-85).
  * - Bold, Italic, Heading, Quote, List, Scene break, Link and Undo format the text as the chapter
  *   editor does (sketchEditor.ts). There is no Picture button until members can add pictures
  *   (Robert, 13 Dec 2026). Under 600 px the
@@ -18,6 +19,7 @@
  * Nothing is sent anywhere while the visitor types. Join free keeps the title, the formatted text
  * (as chapter Markdown) and the layout in this browser, the sign-up sends them, and the new
  * account finds them in Write as a draft with the same formatting (KEEPIT-1).
+ * Since S1-E11-85 the whole editor is one paper color, with no edges and no shadow.
  * Who uses it: LandingStoryParts. What it calls: LandingSketchToolbar, LandingSketchEditor,
  * LandingSketchRows, sketchEditor and keepFormattedSketch.
  */
@@ -29,17 +31,25 @@ import { keepFormattedSketch, SKETCH_TITLE_LIMIT } from '@/lib/keptSketch';
 import { useIsNear } from '@/lib/use-is-near';
 
 import {
+  isFieldKind,
   sketchPlaceholderKeys,
   sketchTitlePlaceholderKeys,
   sketchSizeStyles,
   type SketchKind,
   type SketchSize,
+  type SketchTextKind,
 } from '../../lib/sketchChoices';
 import type { SketchControls } from '../../lib/sketchEditor';
+import {
+  countSketchFieldWords,
+  sketchFieldsMarkdown,
+  type SketchFieldValues,
+} from '../../lib/sketchFields';
 import type { SketchTool } from '../../lib/sketchTools';
 
 import { useSketchTranslation } from '../../registerSketchTranslations';
 import type { SketchSnapshot } from './LandingSketchEditor';
+import { LandingSketchFields } from './LandingSketchFields';
 import { SketchLinkRow } from './LandingSketchRows';
 import { LandingSketchToolbar } from './LandingSketchToolbar';
 
@@ -64,7 +74,7 @@ const emptySnapshot: SketchSnapshot = { words: 0, pressed: [], isEmpty: true };
  * @returns the placeholder
  */
 function LoadingField({ prompt }: { prompt: string }) {
-  return <p className="m-0 min-h-[204px] font-story type-reading text-ink-muted">{prompt}</p>;
+  return <p className="m-0 min-h-[140px] font-story type-reading text-ink-muted">{prompt}</p>;
 }
 
 /**
@@ -100,6 +110,7 @@ function useSketchState() {
   const [isReady, setIsReady] = useState(false);
   const [snapshot, setSnapshot] = useState<SketchSnapshot>(emptySnapshot);
   const [openRow, setOpenRow] = useState<OpenRow>('none');
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
   const onReady = useCallback((controls: SketchControls) => {
     controlsRef.current = controls;
     setIsReady(true);
@@ -139,6 +150,8 @@ function useSketchState() {
     onReady,
     onTool,
     onAddLink,
+    isMoreOpen,
+    toggleMore: () => setIsMoreOpen((open) => !open),
   };
 }
 
@@ -161,8 +174,8 @@ function SketchFooter({
 }) {
   const { t } = useSketchTranslation();
   return (
-    <div className="flex flex-wrap items-center gap-3 border-t border-hairline bg-paper px-4 py-3 lg:pl-8">
-      <p className="m-0 flex-1 type-meta text-ink-muted" aria-live="polite">
+    <div className="flex flex-wrap items-center gap-3 px-4 py-3">
+      <p className="m-0 flex-1 type-meta whitespace-nowrap text-ink-muted" aria-live="polite">
         {t('words', { count: words })}
       </p>
       <Link to="/sign-up" onClick={onJoin} className={buttonClassName()}>
@@ -173,6 +186,57 @@ function SketchFooter({
 }
 
 /**
+ * The title's field, whose prompt follows the layout.
+ *
+ * @returns the hidden label and the field
+ */
+function SketchTitle({
+  kind,
+  title,
+  onChange,
+}: {
+  kind: SketchKind;
+  title: string;
+  onChange: (title: string) => void;
+}) {
+  const { t } = useSketchTranslation();
+  return (
+    <>
+      <label htmlFor="landing-sketch-title" className="sr-only">
+        {t('titleLabel')}
+      </label>
+      <input
+        id="landing-sketch-title"
+        value={title}
+        maxLength={SKETCH_TITLE_LIMIT}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder={t(sketchTitlePlaceholderKeys[kind])}
+        className="w-full border-0 bg-transparent p-0 font-story type-heading font-semibold text-ink-heading placeholder:text-ink-muted"
+      />
+    </>
+  );
+}
+
+/**
+ * What the visitor chose and typed outside the story field: title, layout, size and boxes.
+ *
+ * @returns the choices; textKind is the text field's last layout while a layout with boxes is open
+ */
+function useSketchChoices() {
+  const [title, setTitle] = useState('');
+  const [kind, setKind] = useState<SketchKind>('prose');
+  const [textKind, setTextKind] = useState<SketchTextKind>('prose');
+  const [size, setSize] = useState<SketchSize>('medium');
+  const [fields, setFields] = useState<SketchFieldValues>({});
+  /** Opens a layout; what was typed in the others stays. */
+  function pickKind(picked: SketchKind) {
+    setKind(picked);
+    if (!isFieldKind(picked)) setTextKind(picked);
+  }
+  return { title, setTitle, kind, textKind, pickKind, size, setSize, fields, setFields };
+}
+
+/**
  * Renders the small editor.
  *
  * @param props.button - the join link's words, from the CMS
@@ -180,62 +244,61 @@ function SketchFooter({
  */
 export function LandingWriteSketch({ button }: { button: string }) {
   const { t } = useSketchTranslation();
-  const [title, setTitle] = useState('');
-  const [kind, setKind] = useState<SketchKind>('prose');
-  const [size, setSize] = useState<SketchSize>('medium');
-  const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const choices = useSketchChoices();
+  const { title, kind, textKind, size, fields } = choices;
   const sketch = useSketchState();
   // SPEED-2: the editor's code (about 130 KB) downloads only once the band nears the screen.
   const band = useRef<HTMLDivElement>(null);
   const isNear = useIsNear(band, EDITOR_LOAD_MARGIN);
   /** Keeps the sketch on the way to the sign-up; a visitor who never joins leaves nothing. */
   function keepIt() {
+    if (isFieldKind(kind)) {
+      const body = sketchFieldsMarkdown(kind, fields, (name) => t(`fields.${name}`));
+      keepFormattedSketch({ title, body, layout: 'prose' });
+      return;
+    }
     const body = sketch.controlsRef.current?.markdown(kind) ?? '';
     keepFormattedSketch({ title, body, layout: kind });
   }
+  const words = isFieldKind(kind) ? countSketchFieldWords(kind, fields) : sketch.snapshot.words;
   return (
     <div
       ref={band}
-      className="flex min-w-0 flex-col overflow-hidden rounded-card border border-hairline bg-story-paper text-ink shadow-popover"
+      className="flex min-w-0 flex-col overflow-hidden rounded-card bg-story-paper text-ink"
     >
       <LandingSketchToolbar
         kind={kind}
-        onKindChange={setKind}
+        onKindChange={choices.pickKind}
         size={size}
-        onSizeChange={setSize}
+        onSizeChange={choices.setSize}
         pressed={sketch.pressed}
         isReady={sketch.isReady}
         onTool={sketch.onTool}
-        isMoreOpen={isMoreOpen}
-        onMoreToggle={() => setIsMoreOpen((open) => !open)}
+        isMoreOpen={sketch.isMoreOpen}
+        onMoreToggle={sketch.toggleMore}
       />
-      {sketch.openRow === 'link' ? (
+      {sketch.openRow === 'link' && !isFieldKind(kind) ? (
         <SketchLinkRow onAdd={sketch.onAddLink} onClose={() => sketch.setOpenRow('none')} />
       ) : null}
-      <div className="flex flex-col gap-3 px-6 py-6 lg:px-8">
-        <label htmlFor="landing-sketch-title" className="sr-only">
-          {t('titleLabel')}
-        </label>
-        <input
-          id="landing-sketch-title"
-          value={title}
-          maxLength={SKETCH_TITLE_LIMIT}
-          onChange={(event) => setTitle(event.target.value)}
-          placeholder={t(sketchTitlePlaceholderKeys[kind])}
-          className="w-full border-0 bg-transparent p-0 font-story type-h2 text-ink-heading placeholder:text-ink-muted"
-        />
-        <SketchField
-          isNear={isNear}
-          label={t('textLabel')}
-          placeholder={t(sketchPlaceholderKeys[kind])}
-          layout={kind}
-          isCentred={sketch.isCentred}
-          sizeStyle={sketchSizeStyles[size]}
-          onReady={sketch.onReady}
-          onChange={sketch.setSnapshot}
-        />
+      <div className="flex flex-col gap-3 p-5 sm:p-8">
+        <SketchTitle kind={kind} title={title} onChange={choices.setTitle} />
+        {isFieldKind(kind) && (
+          <LandingSketchFields kind={kind} values={fields} onChange={choices.setFields} />
+        )}
+        <div hidden={isFieldKind(kind)}>
+          <SketchField
+            isNear={isNear}
+            label={t('textLabel')}
+            placeholder={t(sketchPlaceholderKeys[textKind])}
+            layout={textKind}
+            isCentred={sketch.isCentred}
+            sizeStyle={sketchSizeStyles[size]}
+            onReady={sketch.onReady}
+            onChange={sketch.setSnapshot}
+          />
+        </div>
       </div>
-      <SketchFooter words={sketch.snapshot.words} button={button} onJoin={keepIt} />
+      <SketchFooter words={words} button={button} onJoin={keepIt} />
     </div>
   );
 }

@@ -314,6 +314,7 @@
     <string name="common__website__landing__guessRight">Right: it is &lt;b&gt;%1$s&lt;/b&gt; by %2$s.</string>
     <!-- %1 = title, %2 = author -->
     <string name="common__website__landing__guessWrong">Not this one. It is &lt;b&gt;%1$s&lt;/b&gt; by %2$s.</string>
+    <string name="common__website__landing__quoteMark">“</string>
     <!-- %1 = count -->
     <plurals name="common__website__landing__writingNow">
         <item quantity="one">%1$s person writing right now</item>

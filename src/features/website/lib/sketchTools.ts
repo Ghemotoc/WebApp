@@ -34,7 +34,7 @@ export type SketchTool = (typeof sketchTools)[number];
  * The bar for each layout, as the chapter editor's bar changes with it (Robert, 13 Dec 2026):
  * prose keeps board A02's tools; a poem has Poem title, Stanza break and Centre (board D15); a
  * play has Act, Scene, Character and Direction (board D14), drawn as words like the chapter
- * editor's play buttons.
+ * editor's play buttons. Recipe and How-to are filled in box by box, so they have none.
  */
 export const sketchToolsByLayout: Record<SketchLayout, readonly SketchTool[]> = {
   prose: ['bold', 'italic', 'heading', 'quote', 'list', 'sceneBreak', 'link', 'undo'],

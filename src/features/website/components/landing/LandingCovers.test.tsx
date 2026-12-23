@@ -30,10 +30,9 @@ vi.mock('@/features/discovery/hooks/useStoryShelf', () => ({
 
 /** Draws the covers inside a router, as the home page does. */
 function renderCovers() {
-  const router = createMemoryRouter(
-    [{ path: '/', element: <LandingCovers kind="classics" coverClassName="w-20" /> }],
-    { initialEntries: ['/'] },
-  );
+  const router = createMemoryRouter([{ path: '/', element: <LandingCovers kind="classics" /> }], {
+    initialEntries: ['/'],
+  });
   renderWithProviders(<RouterProvider router={router} />, 'en');
 }
 
@@ -54,7 +53,7 @@ describe('LandingCovers', () => {
     for (let load = 0; load < 20; load += 1) {
       const { unmount } = (() => {
         const router = createMemoryRouter(
-          [{ path: '/', element: <LandingCovers kind="classics" coverClassName="w-20" /> }],
+          [{ path: '/', element: <LandingCovers kind="classics" /> }],
           { initialEntries: ['/'] },
         );
         return renderWithProviders(<RouterProvider router={router} />, 'en');

@@ -10,7 +10,8 @@
  * them, Space picks, and the group's name comes from its (hidden) legend.
  * A segment may carry a small swatch (Paper's colours) or its own font class (a typeface shows in
  * its own letters, as the board draws Literata).
- * Who uses it: ReadingSettingsBar (the reader's second bar). What it calls: nothing; it reports
+ * Who uses it: ReadingSettingsBar (the reader's second bar) and LandingSketchToolbar (the home
+ * page's small editor). What it calls: nothing; it reports
  * the pick upwards.
  */
 import type { ReactNode } from 'react';
@@ -36,6 +37,8 @@ export interface CompactSegmentsProps<Value extends string> {
   options: readonly CompactSegment<Value>[];
   value: Value;
   onChange: (value: Value) => void;
+  /** True draws narrower segments under 600 px, so five fit one line on a phone (S1-E11-85). */
+  isTightOnPhones?: boolean;
 }
 
 /** A segment: 36 px tall, 12 px corner, Inter 600 13/18; picked, the selected fill (kit .seg). */
@@ -56,14 +59,23 @@ export function CompactSegments<Value extends string>({
   options,
   value,
   onChange,
+  isTightOnPhones = false,
 }: CompactSegmentsProps<Value>) {
   return (
     <fieldset className="m-0 min-w-0 border-0 p-0">
       <legend className="sr-only">{legend}</legend>
       {/* The track: the quiet fill with the control edge, 4 px inside (kit .seg, 3 px drawn). */}
-      <div className="inline-flex flex-wrap gap-1 rounded-field border border-control-border bg-field p-1">
+      <div
+        className={cn(
+          'inline-flex flex-wrap gap-1 rounded-field border border-control-border bg-field p-1',
+          isTightOnPhones && 'max-[599px]:gap-0',
+        )}
+      >
         {options.map((option) => (
-          <label key={option.value} className={segmentClass}>
+          <label
+            key={option.value}
+            className={cn(segmentClass, isTightOnPhones && 'max-[599px]:px-2')}
+          >
             <input
               type="radio"
               name={name}

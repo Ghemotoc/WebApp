@@ -336,7 +336,8 @@
       "guessButton": "Din ce poveste e?",
       "guessHeading": "Din ce poveste e?",
       "guessRight": "Corect: este <b>{{title}}</b> de {{author}}.",
-      "guessWrong": "Nu aceasta. Este <b>{{title}}</b> de {{author}}."
+      "guessWrong": "Nu aceasta. Este <b>{{title}}</b> de {{author}}.",
+      "quoteMark": "”"
     },
     "allGenres": "Orice gen",
     "genreChips": "Arată poveștile populare pe genuri",

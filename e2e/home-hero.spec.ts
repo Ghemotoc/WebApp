@@ -10,7 +10,8 @@
  *   "Another passage" moving to another classic;
  * - the blocks come in Robert's order (4 Dec 2026, 12:52 UTC): "Everything a story needs",
  *   Trending, "Start in 3 steps", Completed, "What you get, free" (the stay block, renamed in
- *   LANDING-FIX-1a), then the questions; and the page shows no advert;
+ *   LANDING-FIX-1a), then the questions and the last band (S1-E11-85); and the page shows no advert;
+ * - the headline keeps its three lines from 320 to 1920 px, in both languages (S1-E11-85);
  * - the faces strip shows members writing right now, each a link to the profile, while the flag
  *   writing_now_row is on (HERO-2);
  * - the four tabs answer the arrow keys, Home and End, and the small editor counts the words typed
@@ -153,7 +154,7 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
     const headings = page.getByRole('heading', { level: 2 });
     await expect(headings.filter({ hasText: 'Ce primești, gratuit' })).toBeVisible();
     const expectedOrder = [
-      'Tot ce îi trebuie unei povești, într-un singur loc',
+      'Tot ce-i trebuie unei povești',
       'Populare săptămâna asta',
       'Începe în 3 pași',
       'Povești terminate',
@@ -174,15 +175,37 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
     const questionsTop = await page.locator('#questions').boundingBox();
     const stayTop = await page.locator('#landing-stay-heading').boundingBox();
     expect(questionsTop !== null && stayTop !== null && questionsTop.y > stayTop.y).toBe(true);
+    // The last band comes after them, with its picture loaded only when it is near (S1-E11-85).
+    const closing = page.getByRole('region', { name: 'Orice poveste începe încâlcită.' });
+    const closingTop = await closing.boundingBox();
+    expect(closingTop !== null && questionsTop !== null && closingTop.y > questionsTop.y).toBe(
+      true,
+    );
+    await expect(closing.locator('img')).toHaveAttribute('loading', 'lazy');
     // No adverts anywhere on this page (Robert, 4 Dec 2026, 12:52 UTC).
     await expect(page.locator('[data-ad]')).toHaveCount(0);
     await page.context().close();
   });
 
+  test('the headline keeps its three lines at every width (S1-E11-85)', async ({ browser }) => {
+    for (const language of ['en', 'ro'] as const) {
+      const page = await openLanding(browser, language);
+      for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+        await page.setViewportSize({ width, height: 1000 });
+        const lines = await page.getByRole('heading', { level: 1 }).evaluate((heading) => {
+          const lineHeight = Number.parseFloat(getComputedStyle(heading).lineHeight);
+          return Math.round(heading.getBoundingClientRect().height / lineHeight);
+        });
+        expect(lines, `${language} at ${width} px`).toBe(3);
+      }
+      await page.context().close();
+    }
+  });
+
   test('the tabs answer the arrow keys and the small editor counts words', async ({ browser }) => {
     const page = await openLanding(browser, 'ro');
     const tabs = page.getByRole('tablist', {
-      name: 'Tot ce îi trebuie unei povești, într-un singur loc',
+      name: 'Tot ce-i trebuie unei povești',
     });
     const write = tabs.getByRole('tab', { name: 'Scrie' });
     await expect(write).toHaveAttribute('aria-selected', 'true');
@@ -197,7 +220,7 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
     await page.keyboard.press('ArrowRight');
     await expect(tabs.getByRole('tab', { name: 'Citește' })).toBeFocused();
     await expect(
-      panel.getByRole('heading', { name: 'Citește gratuit, capitol cu capitol' }),
+      panel.getByRole('heading', { name: 'Citește povești online gratuit, capitol cu capitol' }),
     ).toBeVisible();
     await page.keyboard.press('End');
     await expect(tabs.getByRole('tab', { name: 'Clase' })).toHaveAttribute('aria-selected', 'true');
@@ -250,4 +273,20 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
       await expectNoDoodles(page);
     });
   }
+});
+
+test('both passage buttons stay whole inside the card on the smallest phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/');
+  const card = page.locator('.landing-passage').locator('..');
+  await expect(card.getByRole('button')).toHaveCount(2);
+  // Inside the card on both sides: a cut button lost its first word (S1-E11-85).
+  const areWhole = await card.evaluate((element) => {
+    const place = element.getBoundingClientRect();
+    return Array.from(element.querySelectorAll('button')).map((button) => {
+      const box = button.getBoundingClientRect();
+      return box.left >= place.left && box.right <= place.right;
+    });
+  });
+  expect(areWhole).toEqual([true, true]);
 });

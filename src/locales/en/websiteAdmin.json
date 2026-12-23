@@ -116,7 +116,7 @@
     "preview": "Preview",
     "heroLegend": "Hero",
     "partsLegend": "Everything a story needs (leave it empty to hide it)",
-    "lowerLegend": "Start in 3 steps, why people stay and the questions",
+    "lowerLegend": "Start in 3 steps, what people get, the questions and the last band",
     "fields": {
       "eyebrow": "Line above the headline",
       "headlineFirst": "Headline, first line",
@@ -139,7 +139,10 @@
         "note": "{{part}}: reader’s note",
         "answer": "{{part}}: writer’s answer",
         "figure": "{{part}}: figure",
-        "figureLabel": "{{part}}: words beside the figure"
+        "figureLabel": "{{part}}: words beside the figure",
+        "line": "{{part}}: the line the reader marks",
+        "lineRest": "{{part}}: the words after it",
+        "points": "{{part}}: class tool {{number}}"
       },
       "partNames": {
         "write": "Write",
@@ -166,6 +169,12 @@
         "answer": "Card 2: writer’s answer"
       },
       "questionsHeading": "Questions: heading",
+      "closing": {
+        "heading": "Last band: heading (leave it empty to hide it)",
+        "body": "Last band: text",
+        "primaryButton": "Last band: first button",
+        "secondaryButton": "Last band: second button"
+      },
       "search": {
         "title": "Search title",
         "description": "Search description",

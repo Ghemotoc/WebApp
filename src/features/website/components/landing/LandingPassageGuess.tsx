@@ -8,6 +8,8 @@
  * other classics, from landing_passage()); a press on one marks it, shows the right one and says
  * whether the guess was right, with "Read from here" to the chapter. Nothing is kept or counted:
  * the guess lives only in this component's state.
+ * Since S1-E11-85 the two buttons share one line at every width: on a narrow card they lose their
+ * icons first, then some of their size.
  * Who shows it: LandingPassagePanel's PassageCard, only when the passage came with three choices.
  * What it calls: nothing outside React and the locale files.
  */
@@ -129,6 +131,16 @@ function GuessResult({ passage, wasRight }: { passage: LandingPassage; wasRight:
 }
 
 /**
+ * The two buttons' look: side by side, stepping down with the card, and one under the other on a
+ * card too narrow for both, so neither is cut off (container queries:
+ * the card, not the screen, decides).
+ */
+const passageButtonClass = buttonClassName(
+  { variant: 'secondary' },
+  'whitespace-nowrap px-4 @max-[420px]:px-2 @max-[420px]:gap-1 @max-[350px]:flex-auto @max-[350px]:type-meta @max-[350px]:font-semibold @max-[350px]:text-ink-heading @max-[290px]:px-1',
+);
+
+/**
  * "Another passage": asks for a passage from another story, which starts a new guess.
  *
  * @returns the button
@@ -136,11 +148,8 @@ function GuessResult({ passage, wasRight }: { passage: LandingPassage; wasRight:
 function AnotherPassageButton({ onAnother }: { onAnother: () => void }) {
   const { t } = useTranslation();
   return (
-    <button
-      type="button"
-      onClick={onAnother}
-      className={buttonClassName({ variant: 'secondary', size: 'small' })}
-    >
+    <button type="button" onClick={onAnother} className={passageButtonClass}>
+      <ActionIcon name="shuffle" size={20} className="shrink-0 @max-[350px]:hidden" />
       {t('website.landing.anotherPassage')}
     </button>
   );
@@ -154,14 +163,9 @@ function AnotherPassageButton({ onAnother }: { onAnother: () => void }) {
 function GuessStart({ onOpen, anotherButton }: { onOpen: () => void; anotherButton: ReactNode }) {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-wrap items-center gap-2 border-t border-hairline pt-4">
-      <button
-        type="button"
-        aria-expanded={false}
-        onClick={onOpen}
-        className={buttonClassName({ variant: 'secondary', size: 'small' })}
-      >
-        <ActionIcon name="eye" size={18} aria-hidden="true" />
+    <div className="relative flex justify-center gap-2 @max-[290px]:gap-1 @max-[260px]:flex-col @max-[260px]:gap-2">
+      <button type="button" aria-expanded={false} onClick={onOpen} className={passageButtonClass}>
+        <ActionIcon name="eye" size={20} className="shrink-0 @max-[350px]:hidden" />
         {t('website.landing.guessButton')}
       </button>
       {anotherButton}
@@ -204,7 +208,7 @@ export function LandingPassageGuess({
   // Step 2: the three choices, then the answer once one is picked.
   const pickedChoice = pickedIndex === null ? undefined : passage.choices[pickedIndex];
   return (
-    <div className="flex flex-col gap-3 border-t border-hairline pt-4">
+    <div className="relative flex flex-col gap-3">
       <p id={headingId} className="m-0 font-semibold text-ink-heading">
         {t('website.landing.guessHeading')}
       </p>

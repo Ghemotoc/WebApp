@@ -60,9 +60,9 @@ test.describe('Website CMS (S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08)', () => {
     );
     // The note under the buttons comes from the CMS too; the safety lines it replaced are no
     // longer drawn on the landing (NEWLOOK-3b, board A02). HEADLINE-1 (…101044) made it
-    // "Gratuit la citit și scris." and AGEFREE-2 (…101045) made the "Start in 3 steps" first step
+    // "Gratuit la citit și scris." (since S1-E11-85 "Cititul și scrisul sunt gratuite.") and AGEFREE-2 (…101045) made the "Start in 3 steps" first step
     // say the minimum age differs by country, since public copy names no fixed age.
-    await expect(page.getByText('Gratuit la citit și scris.').first()).toBeVisible();
+    await expect(page.getByText('Cititul și scrisul sunt gratuite.').first()).toBeVisible();
     await expect(
       page.getByText('Vârsta minimă diferă de la o țară la alta.', { exact: false }).first(),
     ).toBeVisible();
@@ -82,7 +82,7 @@ test.describe('Website CMS (S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08)', () => {
     // The shared page opens in English, the main language (LOCALISE-1).
     await expect(page.getByRole('radio', { name: 'English' })).toBeChecked();
     const lede = page.getByRole('textbox', { name: 'Line under the headline' });
-    await expect(lede).toHaveValue(/Post your stories/);
+    await expect(lede).toHaveValue(/^Write and publish stories/);
     // Step 1: an empty field stops the publish, named.
     await lede.fill('');
     await page.getByRole('button', { name: 'Publish' }).click();
